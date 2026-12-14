@@ -33,6 +33,7 @@ Maths | Number | More or Less | maths/more-or-less.html | ⚖️
 Questions | Asking | Ask and Find Out | questions/ask-and-find-out.html | 🦉
 
 Writing | Sentences | Sentence Studio | writing/sentence-studio.html | 🧱
+Writing | Adjectives | Describing Studio | writing/describing-studio.html | 🎨
 
 Story Time | Storyline Online | Calvin Can't Fly | story-time/story.html?s=calvin-cant-fly | https://covers.openlibrary.org/b/isbn/9781454915751-L.jpg?default=false
 Story Time | Storyline Online | Room on the Broom | story-time/story.html?s=room-on-the-broom | https://covers.openlibrary.org/b/isbn/9780142501122-L.jpg?default=false
