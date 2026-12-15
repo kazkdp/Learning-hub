@@ -6,7 +6,7 @@ Every game and page on the hub follows these rules, so hundreds of separately bu
 - Everything else is how the hub already works. If there's a good reason to change a rule, change it here, never in just one game.
 - The technical contract (stars.js, the safety line, `list.txt`, the checker) is in `AI-INSTRUCTIONS.md`. The research behind these rules is kept with Kas's project notes.
 
-Last updated: 22 Nov 2026.
+Last updated: 28 Nov 2026.
 
 ## 1. The hub frame: the same in every game
 
@@ -26,7 +26,7 @@ A child who has played one game already knows how every other game starts, shows
 5. **The same help** (§5).
 6. **The same grown-ups button 👪** and panel (§8), in a corner away from the play area. It opens only with a press-and-hold of about a second (mark the button `data-grownups`; `kit/kit.js` does the rest), so a child can't change his stage with one tap (22 Nov 2026: that is how Addition's stage 5 was reached).
 7. **The same voice and sound.** en-GB voice; soft sounds; one sound on/off that follows the shared `sounds` setting; read-aloud follows the shared `readAloud` setting; "reduce motion" is respected.
-8. **The same characters** *(proposed, Kas to confirm)*. Ollie the owl is the guide in every game: he does the demos, introduces new kinds and celebrates at the end. Leo, Maya, Milo the cat and Rex the dog are the cast for scenes. Reuse the drawn characters (`writing/sentences/cast.js`, `writing/sentences/friends.js`); never draw a new Ollie.
+8. 🔒 **The same characters** (Kas, 28 Nov 2026: one Ollie). Ollie the owl is the guide in every game: he does the demos, introduces new kinds and celebrates at the end. There is one Ollie, drawn once in `kit/ollie.js` (Sentence Studio rigs him; Ask and Find Out and Patterns use `Ollie.still()`); never draw a new one. Leo, Maya, Milo the cat and Rex the dog are the cast for scenes. Reuse the drawn characters (`writing/sentences/cast.js`, `writing/sentences/friends.js`).
 9. **The same saving.** `Stars.save()` / `Stars.load()` only, with `level` (a number) and `label` ("Stage N of M: *name*") so the tiles show where the child is. A game on the ladder gets this from `kit/ladder.js`, which also names stages by id.
 10. 🔒 **No links off the site.** No links to YouTube, Storyline Online or anywhere else. Credits are plain text. Videos play inside the page in the hub's locked player.
 
@@ -55,7 +55,7 @@ A child who has played one game already knows how every other game starts, shows
 
 ### The ladder: every game with stages uses `kit/ladder.js`
 
-One engine, so every game starts, moves on, finds a child's level and comes back the same way (22 Nov 2026; Sentence Studio, Addition and Taking Away are on it, the other games move over one at a time). The game draws the puzzles, cards and demos; the ladder decides what comes next and keeps the saved progress. Its numbers are in `Ladder.RULES`; a game passes only what differs (a two-choice game needs a stricter gate).
+One engine, so every game starts, moves on, finds a child's level and comes back the same way (22 Nov 2026; Sentence Studio, Addition, Taking Away and, since 28 Nov, More or Less are on it; the other games move over one at a time). The game draws the puzzles and plays its demo steps; the ladder decides what comes next and keeps the saved progress; `kit/coach.js` shows the cards, banners, pretend finger and 👪 panel the same way in every game that uses it (Addition, Taking Away, More or Less). Its numbers are in `Ladder.RULES`; a game passes only what differs (a two-choice game needs a stricter gate).
 
 | Rule | The ladder's default |
 |---|---|
@@ -63,7 +63,7 @@ One engine, so every game starts, moves on, finds a child's level and comes back
 | Harder | The first 2 at a step right first time → the next step; otherwise 4 of the last 5 |
 | Easier | 2 misses in a row → one step easier; one slip holds steady |
 | Next stage | At the top step: the first 5 there all right first time, or 8 of the last 10 and the last one right (about 80%) |
-| Two-choice questions | 9 of the last 10 at the top (guessing alone gets half right) |
+| Two-choice questions | 9 of the last 10 at the top (guessing alone gets half right), and stricter steps and challenges (More or Less: first 3 right, first 6 at the top, 4 challenges in a row). A stage with more choices sets its own `gateNeed` (More or Less's "The same?": 8 of 10) |
 | Finding his level | After the first 2 right at a step, ⬆️ challenge items from up to 2 stages ahead; 3 in a row right first time → he moves there, landing just below the top of that stage. A missed challenge costs nothing. Never into or over a stage marked `noJump` or `fluent` |
 | Step back | After a jump, 3 misses before 5 right → back to the first stage he skipped. Skipped stages come back as reviews: 3 right confirms one; 3 missed (more missed than right) → back to it. The 👪 panel can undo the last jump |
 | Harder kinds | A stage marked `fluent` opens by itself only when he is fluent: the stage before passed, 8 of his last 10 reviews right, and the stage before played on 3 different days. Until then he keeps practising, with a review every 2nd item |
@@ -112,7 +112,7 @@ Games not yet on the ladder keep their own `RULES` table at the top of the scrip
 
 - One star for each thing right first time, given only by `kit/stars.js`. Exactly one `Stars.win` or `Stars.miss` per item; `Stars.miss` at the first mistake.
 - No stars, points, coins, streaks or win sounds of the game's own.
-- Skill names: 3–8 per game, plain words a parent understands. Where two games practise the same skill, use the same name, so My Stars can follow one skill across games. Names in use are listed in §10.
+- Skill names: about 3–12 per game (one for each kind of question), plain words a parent understands. Where two games practise the same skill, use the same name, so My Stars can follow one skill across games. Names in use are listed in §11.
 - Questions from a fixed list get an id (`Stars.win('Skill', 'id')`), so each pays once a day.
 
 ## 7. Content
@@ -139,9 +139,11 @@ The same contents, in this order:
 6. Sounds on/off and voice on/off (plus calm mode if the game has it).
 7. Start again from stage 1: tap twice; stars are kept.
 
+My Stars › For grown-ups (also press-and-hold) has what applies to the whole hub: what's easy and harder by skill, every sitting (with **Remove** for a test that slipped through), **🧪 Testing on this device** (3 hours of trying games without saving anything; the bar says "Testing"), and backups.
+
 ## 9. Before publishing
 
-- [ ] `node tools/check-game.mjs <file>` says OK.
+- [ ] `node tools/check-game.mjs <file>` says OK, and `node tools/check-all.mjs` (the whole hub) says OK.
 - [ ] A complete beginner can start and gets the first items right.
 - [ ] On the ladder (`kit/ladder.js`), with the ladder written as in §3 and simulated.
 - [ ] Every new kind has its card and demo; the harder kinds come near the end.
@@ -154,7 +156,16 @@ The same contents, in this order:
 - [ ] Own script files linked with `?v=N` (bumped when changed); a test hook `window.<name>Game`.
 - [ ] One line added to `list.txt`; checked live after publishing (the bar shows the section and a star flies).
 
-## 10. Skill names in use
+## 10. Built so accounts can come later
+
+One day parents will sign in and progress will be saved online, for other families too (Kas, 28 Nov 2026: far in the future). Every game is built so that needs no change to it:
+
+- Save only through `Stars.win/miss/save/load` (or the ladder). No storage of the game's own; nothing saved that `stars.js` doesn't know about.
+- Every stage has an id that never changes, and every question from a fixed list has an id (`Stars.win('Skill', 'id')`).
+- No personal details in games: no names typed in and kept, no photos, no location. A child's own words (Ask and Find Out's Wonder Jar) stay in the 👪 panel only.
+- No links off the site and nothing from another site that tracks (🔒 §1).
+
+## 11. Skill names in use
 
 Reuse these where a new game practises the same thing.
 
@@ -162,7 +173,7 @@ Reuse these where a new game practises the same thing.
 |---|---|
 | Addition | Counting · Putting together · Taking just enough · One more · Counting on · Counting on: bigger numbers · Turned round · Number bonds · Missing number · Missing number: hidden · Adding without balls |
 | Taking Away | Counting · Taking away · Crossing out · One less · Counting back · Counting back: bigger numbers · Taking away from 10 · Taking away: missing number · Taking away: hidden · Taking away without balls |
-| More or Less | Which has more · More: close numbers · Which has less · More or less: mixed · Symbols < = > |
+| More or Less | Which has more · More: close numbers · Which has less · Less: close numbers · More or less: mixed · The same · Comparing numbers |
 | Ask and Find Out | Asking what · Asking where · Asking who · Asking why · Using the reason · Asking my own questions · Asking a real person |
 | Sentence Studio | Who and doing · Adding what · Adding where · In, on, under · Word by word · Asking questions · Joining words · Fixing sentences · Saying why |
 | School Work (the Crayons books) | Finding facts · Problems and fixes · Feelings · Pictures and feelings · Who said it · Putting it together |
