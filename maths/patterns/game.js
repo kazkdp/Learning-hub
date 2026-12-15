@@ -423,8 +423,9 @@
     if (!V.demo) record(star);
     sound(V.demo ? 'tick' : (star ? 'right' : 'tick'));
     drawPlay();
-    let text = star ? pick(['Yes!', 'That’s right!', 'Well done!', 'Brilliant!', 'You got it!']) + ' ' + PZ.explain : (clean ? '' : 'That’s it. ') + PZ.explain;
-    if (V.demo) text = 'See? ' + PZ.explain + ' Now it’s your turn.';
+    // Kas, 15 Dec 2026: a few words only once it is solved. The reason (PZ.explain) shows only when the answer is given after 3 misses.
+    let text = star ? pick(['Yes!', 'That’s right!', 'Well done!', 'Brilliant!', 'You got it!']) : 'That’s it.';
+    if (V.demo) text = 'Now it’s your turn.';
     text += eventText();
     setMsg(text, V.demo ? 'demo' : 'good');
     drawButtons(); drawTop();
@@ -442,7 +443,7 @@
     if (PZ.mech === 'select') V.sel = new Set(PZ.want);
     if (!V.demo) record(false);
     drawPlay();
-    setMsg((lead || 'Here’s the answer. ') + PZ.explain + eventText(), 'info');
+    setMsg(((lead || 'Here’s the answer. ') + PZ.explain).trim() + eventText(), 'info');
     drawButtons(); drawTop();
     lightUp();
   }

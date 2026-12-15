@@ -128,7 +128,7 @@
         slots: bottom.map(c => c.id), palette: shuffle(s.pieces.concat(s.spare)),
         hints: [{ show: 'units', text: 'Do one carriage at a time. Look at the top train, then find the same piece.' },
           { show: 'ghost', text: 'I’ve shown faintly where each piece goes.' }],
-        explain: `Same as the top train. The bit that repeats is ${bitNames(s)}.`,
+        explain: 'Same as the top train.',
       };
     },
   });
@@ -141,7 +141,7 @@
       return {
         prompt: 'What comes next?', mech: 'choose', scene: line([{ cells }], { unit: s.L }), target: q.id,
         opts: tokOpts(q.tok, s.pieces.concat(s.spare), ch), hints: seqHints(s),
-        explain: `The bit that repeats is ${bitNames(s)}. So next is ${NAME(q.tok)}.`,
+        explain: `Next is ${NAME(q.tok)}.`,
       };
     },
   });
@@ -154,7 +154,7 @@
       return {
         prompt: 'Carry on the pattern.', mech: 'fill', scene: line([{ cells }], { unit: s.L }), slots,
         palette: shuffle(s.pieces.concat(s.spare)), hints: seqHints(s),
-        explain: `The bit that repeats is ${bitNames(s)}.`,
+        explain: '',
       };
     },
   });
@@ -166,7 +166,7 @@
       return {
         prompt: 'What is missing?', mech: 'choose', scene: line([{ cells }], { unit: s.L }), target: q.id,
         opts: tokOpts(q.tok, s.pieces.concat(s.spare), ch), hints: seqHints(s),
-        explain: `The bit that repeats is ${bitNames(s)}. So the missing one is ${NAME(q.tok)}.`,
+        explain: `The missing one is ${NAME(q.tok)}.`,
       };
     },
   });
@@ -180,7 +180,7 @@
       return {
         prompt: 'Fill the gaps.', mech: 'fill', scene: line([{ cells }], { unit: s.L }),
         slots: at.map(i => cells[i].id), palette: shuffle(s.pieces.concat(s.spare)), hints: seqHints(s),
-        explain: `The bit that repeats is ${bitNames(s)}.`,
+        explain: '',
       };
     },
   });
@@ -278,7 +278,7 @@
       return {
         prompt: 'One carriage is wrong. Tap it.', mech: 'tap', scene: line([{ cells }], { unit: s.L }), rightIds: [c.id],
         hints: seqHints(s, 'Say the pattern from the start. Stop when it sounds wrong.'),
-        explain: `It should be ${NAME(c.fixTo)}. The bit that repeats is ${bitNames(s)}.`,
+        explain: `It should be ${NAME(c.fixTo)}.`,
       };
     },
   });
@@ -358,7 +358,7 @@
           if (new Set(keys).size < 2) return { ok: false, msg: 'Use at least 2 different pieces.' };
           const per = periodOf(keys);
           if (!per) return { ok: false, msg: 'It doesn’t repeat yet. Make a bit, then make the same bit again.' };
-          return { ok: true, explain: `It’s a pattern! The bit that repeats is ${words(built.slice(0, per).map(NAME))}.` };
+          return { ok: true, explain: 'It’s a pattern!' };
         },
         hints: [{ text: 'Choose a bit, like red, blue. Then do the same bit again, and again.' }],
         explain: 'It’s a pattern!',
@@ -380,7 +380,7 @@
         prompt: 'Which bead goes on next?', mech: 'choose', scene: ring(cells, { unit: s.L }), target: cells[m].id,
         opts: tokOpts(cells[m].tok, s.pieces.concat(s.spare), ch),
         hints: seqHints(s, 'Start at the clasp at the top and go round the same way as a clock.'),
-        explain: `The bit that repeats is ${bitNames(s)}. So next is the ${NAME(cells[m].tok)}.`,
+        explain: `Next is the ${NAME(cells[m].tok)}.`,
       };
     },
   });
@@ -393,7 +393,7 @@
         prompt: 'Which bead is missing?', mech: 'choose', scene: ring(cells, { unit: s.L }), target: q.id,
         opts: tokOpts(q.tok, s.pieces.concat(s.spare), ch),
         hints: seqHints(s, 'Look at the beads on both sides of the gap.'),
-        explain: `The bit that repeats is ${bitNames(s)}. So the missing bead is the ${NAME(q.tok)}.`,
+        explain: `The missing bead is the ${NAME(q.tok)}.`,
       };
     },
   });
@@ -407,7 +407,7 @@
       return {
         prompt: 'Finish the necklace.', mech: 'fill', scene: ring(cells, { unit: s.L, join: true }), slots,
         palette: shuffle(s.pieces.concat(s.spare)), hints: seqHints(s, 'Keep going round. The last bead must fit next to the first one.'),
-        explain: `The bit that repeats is ${bitNames(s)}, and it joins up at the clasp.`,
+        explain: 'It joins up at the clasp.',
       };
     },
   });
@@ -421,7 +421,7 @@
       return {
         prompt: 'One bead is wrong. Tap it.', mech: 'tap', scene: ring(cells, { unit: s.L }), rightIds: [c.id],
         hints: seqHints(s, 'Go round from the clasp, saying the beads. Stop when it sounds wrong.'),
-        explain: `It should be the ${NAME(c.fixTo)}. The bit that repeats is ${bitNames(s)}.`,
+        explain: `It should be the ${NAME(c.fixTo)}.`,
       };
     },
   });
