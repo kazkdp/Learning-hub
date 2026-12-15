@@ -301,39 +301,6 @@
     }
     .ds-scene-svg { width: 100%; height: 100%; max-height: 100%; display: block; overflow: visible; }
 
-    /* Mode: Comparing Lineup (Stage 10: 2 items for -er, 3 items for -est) */
-    .mode-compare { gap: 14px; align-items: flex-end; }
-    .cmp-card {
-      position: relative; flex: 1 1 0; max-width: 310px; height: min(100%, 295px);
-      background: rgba(255, 255, 255, 0.82); border: 2.5px solid #e2dac9; border-radius: 20px;
-      padding: 26px 10px 32px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-      transition: transform 0.25s ease, border-color 0.25s, box-shadow 0.25s;
-    }
-    .mode-compare.cols-3 .cmp-card { max-width: 260px; }
-    .cmp-card.spotlight {
-      background: #ffffff; border: 4px solid #e8b326;
-      box-shadow: 0 0 0 5px rgba(240, 188, 46, 0.24);
-    }
-    .cmp-card.spotlight.won {
-      border-color: var(--green);
-      box-shadow: 0 0 0 6px rgba(47, 133, 90, 0.22);
-      transform: scale(1.04);
-    }
-    .cmp-cap {
-      position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%);
-      background: #f3ede2; color: var(--ink); border-radius: 999px;
-      padding: 2px 12px; font-size: 0.92rem; font-weight: 700; white-space: nowrap;
-    }
-    .cmp-card.spotlight .cmp-cap { background: #fff5cc; color: #704e00; border: 1.5px solid #e8b326; }
-    .cmp-card.spotlight.won .cmp-cap { background: var(--green-soft); color: var(--green-dark); border-color: var(--green); }
-
-    /* Mode: Composite Spatial Scene (Stages 11 & 12) */
-    .showcase.composite {
-      width: min(580px, 94%); height: min(100%, 310px);
-      padding: 8px 12px;
-    }
-    .ds-scene-svg { width: 100%; height: 100%; max-height: 100%; display: block; overflow: visible; }
-
     /* ---------- Single Instruction Strip + Single Speaker Button ---------- */
     .tray {
       flex: none; padding: 12px 16px; display: flex; align-items: center; gap: 12px;
@@ -408,22 +375,6 @@
     .slot-lab { font-size: 0.74rem; font-weight: 700; color: var(--adj-ink); opacity: 0.9; line-height: 1; margin-bottom: 2px; }
     .slot-cloud { display: inline-flex; align-items: center; justify-content: center; }
     .slot-val { display: inline-flex; align-items: center; gap: 7px; color: var(--adj-ink); }
-
-    /* Colourful Semantics role variants (Stage 11: Naming word & Where / With?) */
-    .cloud-slot.r-noun { border-color: var(--noun-line); background: rgba(241, 247, 237, 0.82); color: var(--noun-ink); }
-    .cloud-slot.r-noun.next { box-shadow: 0 0 0 4px rgba(91, 143, 86, 0.25); background: #ffffff; }
-    .cloud-slot.r-noun.filled { border-color: var(--noun-line); background: var(--noun-bg); }
-    .cloud-slot.r-noun .slot-lab, .cloud-slot.r-noun .slot-val { color: var(--noun-ink); }
-
-    .cloud-slot.r-where { border-color: var(--where-line); background: rgba(232, 243, 255, 0.82); color: var(--where-ink); min-width: 158px; }
-    .cloud-slot.r-where.next { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.24); background: #ffffff; }
-    .cloud-slot.r-where.filled { border-color: var(--where-line); background: var(--where-bg); }
-    .cloud-slot.r-where .slot-lab, .cloud-slot.r-where .slot-val { color: var(--where-ink); }
-
-    .cloud-slot.r-tile { border-color: #94a3b8; background: rgba(255, 255, 255, 0.85); color: var(--ink); min-width: 90px; }
-    .cloud-slot.r-tile.next { border-color: var(--adj-line); box-shadow: 0 0 0 4px var(--adj-glow); background: #ffffff; }
-    .cloud-slot.r-tile.filled { border-color: var(--adj-line); background: #ffffff; color: var(--ink); }
-    .cloud-slot.r-tile .slot-val { color: var(--ink); }
 
     /* Colourful Semantics role variants (Stage 11: Naming word & Where / With?) */
     .cloud-slot.r-noun { border-color: var(--noun-line); background: rgba(241, 247, 237, 0.82); color: var(--noun-ink); }

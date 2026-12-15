@@ -461,12 +461,15 @@
   var lastUtterance = null;   // kept so Chrome doesn't drop it before it finishes
   var currentAudio = null;
   var currentSource = null;
+  var currentFinish = null;
   var audioPlaying = false;
   var speakToken = 0;
 
   function stopSpeaking() {
     speakToken++;
     audioPlaying = false;
+    var pendingFinish = currentFinish;
+    currentFinish = null;
     if (currentSource) {
       try {
         currentSource.onended = null;
@@ -483,6 +486,9 @@
       currentAudio = null;
     }
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    if (pendingFinish) {
+      try { pendingFinish(); } catch (e) {}
+    }
   }
 
   function isSpeaking() {
@@ -505,15 +511,18 @@
       u.rate = (opts && opts.rate) || 0.9;
       u.pitch = (opts && opts.pitch) || 1;
       var finished = false;
-      u.onstart = function () {
-        if (token === speakToken && onstart) onstart();
-      };
-      u.onend = u.onerror = function () {
+      var finish = function () {
         if (finished) return;
         finished = true;
+        if (currentFinish === finish) currentFinish = null;
         if (lastUtterance === u) lastUtterance = null;
         if (onend) onend();
       };
+      currentFinish = finish;
+      u.onstart = function () {
+        if (token === speakToken && onstart) onstart();
+      };
+      u.onend = u.onerror = finish;
       lastUtterance = u;
       window.speechSynthesis.speak(u);
       return true;
@@ -524,7 +533,8 @@
   }
 
   /* Kit.speak(text) / Kit.playVoice(text, opts) plays a pre-baked warm British clip
-     (v2 Audio Sprite via Web Audio or v1 MP3 clip), falling back smoothly to en-GB Web Speech. */
+     (v2 Audio Sprite via Web Audio or v1 MP3 clip), falling back smoothly to en-GB Web Speech.
+     Calls opts.onend once when playback finishes or is stopped. */
   function playVoice(text, opts) {
     opts = opts || {};
     var onstart = typeof opts.onstart === 'function' ? opts.onstart : null;
@@ -538,12 +548,22 @@
       var ctx = getVoiceCtx();
       if (ctx) {
         audioPlaying = true;
+        var settled = false;
+        var finish = function () {
+          if (settled) return;
+          settled = true;
+          if (currentFinish === finish) currentFinish = null;
+          audioPlaying = false;
+          if (onend) onend();
+        };
+        currentFinish = finish;
         var resumeP = ctx.state === 'suspended' ? ctx.resume().catch(function () {}) : Promise.resolve();
         Promise.all([resumeP, loadSpriteBuffer(entry.url)]).then(function (res) {
-          if (token !== speakToken) return;
+          if (token !== speakToken || settled) return;
           var buf = res[1];
           if (!buf || ctx.state === 'suspended') {
             audioPlaying = false;
+            if (currentFinish === finish) currentFinish = null;
             speakViaSynth(text, opts, token);
             return;
           }
@@ -562,19 +582,16 @@
           src.connect(gain);
           gain.connect(ctx.destination);
           currentSource = src;
-          var settled = false;
-          var finish = function () {
-            if (settled) return;
-            settled = true;
-            if (currentSource === src) { currentSource = null; audioPlaying = false; }
-            if (onend) onend();
+          src.onended = function () {
+            if (currentSource === src) currentSource = null;
+            finish();
           };
-          src.onended = finish;
           src.start(now, start, dur);
           if (onstart) onstart();
         }).catch(function () {
-          if (token !== speakToken) return;
+          if (token !== speakToken || settled) return;
           audioPlaying = false;
+          if (currentFinish === finish) currentFinish = null;
           speakViaSynth(text, opts, token);
         });
         return true;
@@ -587,29 +604,32 @@
         a.preload = 'auto';
         currentAudio = a;
         audioPlaying = true;
-        var settled = false;
-        var finish = function () {
-          if (settled) return;
-          settled = true;
+        var clipSettled = false;
+        var clipFinish = function () {
+          if (clipSettled) return;
+          clipSettled = true;
+          if (currentFinish === clipFinish) currentFinish = null;
           if (currentAudio === a) { currentAudio = null; audioPlaying = false; }
           if (onend) onend();
         };
+        currentFinish = clipFinish;
         var fallback = function () {
-          if (settled) return;
+          if (clipSettled) return;
           if (currentAudio === a) { currentAudio = null; audioPlaying = false; }
-          if (token !== speakToken) { settled = true; if (onend) onend(); return; }
-          settled = true;
+          if (currentFinish === clipFinish) currentFinish = null;
+          if (token !== speakToken) { clipFinish(); return; }
+          clipSettled = true;
           speakViaSynth(text, opts, token);
         };
         a.onplay = function () {
           if (token === speakToken && onstart) onstart();
         };
-        a.onended = finish;
+        a.onended = clipFinish;
         a.onerror = fallback;
         var p = a.play();
         if (p && typeof p.catch === 'function') {
           p.catch(function (err) {
-            if (err && err.name === 'NotAllowedError') finish();
+            if (err && err.name === 'NotAllowedError') clipFinish();
             else fallback();
           });
         }
