@@ -6,7 +6,7 @@ Every game and page on the hub follows these rules, so hundreds of separately bu
 - Everything else is how the hub already works. If there's a good reason to change a rule, change it here, never in just one game.
 - The technical contract (stars.js, the safety line, `list.txt`, the checker) is in `AI-INSTRUCTIONS.md`. The research behind these rules is kept with Kas's project notes.
 
-Last updated: 28 Nov 2026.
+Last updated: 15 Dec 2026.
 
 ## 1. The hub frame: the same in every game
 
@@ -28,7 +28,7 @@ A child who has played one game already knows how every other game starts, shows
 7. **The same voice and sound.** en-GB voice; soft sounds; one sound on/off that follows the shared `sounds` setting; read-aloud follows the shared `readAloud` setting; "reduce motion" is respected.
 8. 🔒 **The same characters** (Kas, 28 Nov 2026: one Ollie). Ollie the owl is the guide in every game: he does the demos, introduces new kinds and celebrates at the end. There is one Ollie, drawn once in `kit/ollie.js` (Sentence Studio rigs him; Ask and Find Out and Patterns use `Ollie.still()`); never draw a new one. Leo, Maya, Milo the cat and Rex the dog are the cast for scenes. Reuse the drawn characters (`writing/sentences/cast.js`, `writing/sentences/friends.js`).
 9. **The same saving.** `Stars.save()` / `Stars.load()` only, with `level` (a number) and `label` ("Stage N of M: *name*") so the tiles show where the child is. A game on the ladder gets this from `kit/ladder.js`, which also names stages by id.
-10. 🔒 **No links off the site.** No links to YouTube, Storyline Online or anywhere else. Credits are plain text. Videos play inside the page in the hub's locked player.
+10. 🔒 **No links off the site.** No links to YouTube, Storyline Online or anywhere else. The one exception is Read Along on the home page, which opens Google's Read Along (Kas, 15 Dec 2026); don't switch it off, and don't add others. Credits are plain text. Videos play inside the page in the hub's locked player.
 
 **What may differ between games:** the art and setting (within §2), the puzzle mechanics, the number of stages and levels, and the sitting length when there's a reason (Ask and Find Out uses 8).
 

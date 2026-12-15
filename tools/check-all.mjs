@@ -17,6 +17,9 @@ const OLDER = new Set([
   'story-time/story.html',
 ]);
 
+// Pages that only open another site, so there are no stars to check (Read Along: Kas's one exception, DESIGN-RULES §1.10).
+const NOT_GAMES = new Set(['read-along.html']);
+
 const problems = [];
 const notes = [];
 const node = process.execPath;
@@ -44,7 +47,7 @@ for (const line of list) {
 
 // 2. games
 for (const page of [...pages].sort()) {
-  if (/(^|\/)index\.html$/.test(page)) continue;
+  if (/(^|\/)index\.html$/.test(page) || NOT_GAMES.has(page)) continue;
   const r = run('tools/check-game.mjs', [page]);
   if (r.ok) continue;
   if (OLDER.has(page)) notes.push(`${page}: still on the older star system (planned to move to stars.js)`);

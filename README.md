@@ -38,7 +38,7 @@ Live at https://kazkdp.github.io/Learning-hub/ (GitHub Pages from `main`).
 | `school/` – School Work (the Crayons books; code in `school/crayons/`) | kit | `stars.js` | – |
 | `my-stars.html`, the home and section pages | kit | – | – |
 
-`read-along.html` is switched off in `list.txt` (it opens Google's site, which breaks the no-links rule).
+`read-along.html` opens Google's Read Along. It is the one exception to the no-links rule (Kas, 15 Dec 2026).
 
 The older games move onto `stars.js` and the ladder one at a time, each once Kas has agreed its ladder.
 Both ways of saving stars write to the same record, so My Stars and the tiles count every star.
