@@ -843,6 +843,186 @@
     }
   };
 
+  /* =====================================================================
+     NANO BANANA PICTURE-BOOK ARTWORK MANIFEST & LAYERED ANIMATION ENGINE
+     Pre-baked static WebP illustrations (100% GitHub Pages / Chromebook ready)
+     paired with live CSS/SVG overlays & bulletproof fallback to inline SVG.
+     ===================================================================== */
+  const PB_BASE = 'adjectives/img/';
+
+  // Map canonical item:state -> { file, col? (native art colour when colour-specific) }
+  const PB_ITEMS = {
+    'dog:happy':        { file: 'dog-happy.webp' },
+    'dog:sleepy':       { file: 'dog-sleepy.webp' },
+    'dog:muddy':        { file: 'dog-muddy.webp' },
+    'dog:wet':          { file: 'dog-wet.webp' },
+    'dog:soaked':       { file: 'dog-soaked.webp' },
+    'dog:dry':          { file: 'dog-dry.webp' },
+    'cat:happy':        { file: 'cat-happy.webp' },
+    'cat:delighted':    { file: 'cat-delighted.webp' },
+    'cat:sleepy':       { file: 'cat-sleepy.webp' },
+    'boot:muddy':       { file: 'boot-muddy.webp', col: 'yellow' },
+    'boot:clean':       { file: 'boot-clean.webp', col: 'yellow' },
+    'boot:wet':         { file: 'boot-wet.webp', col: 'blue' },
+    'boot:dry':         { file: 'boot-dry.webp', col: 'blue' },
+    'boot:soaked':      { file: 'boot-soaked.webp', col: 'blue' },
+    'bucket:full':      { file: 'bucket-full.webp', col: 'blue' },
+    'bucket:empty':     { file: 'bucket-empty.webp', col: 'blue' },
+    'mug:hot':          { file: 'mug-hot.webp', col: 'red' },
+    'mug:steaming':     { file: 'mug-steaming.webp', col: 'red' },
+    'mug:cold':         { file: 'mug-cold.webp', col: 'blue' },
+    'mug:freezing':     { file: 'mug-freezing.webp', col: 'blue' },
+    'mug:full':         { file: 'mug-full.webp', col: 'yellow' },
+    'mug:empty':        { file: 'mug-empty.webp', col: 'yellow' },
+    'box:open':         { file: 'box-open.webp' },
+    'box:closed':       { file: 'box-closed.webp' },
+    'book:open':        { file: 'book-open.webp' },
+    'book:closed':      { file: 'book-closed.webp' },
+    'car:shiny':        { file: 'car-shiny.webp', col: 'red' },
+    'car:sparkling':    { file: 'car-sparkling.webp', col: 'blue' },
+    'car:muddy':        { file: 'car-muddy.webp', col: 'red' },
+    'car:clean':        { file: 'car-clean.webp', col: 'red' },
+    'car:fast':         { file: 'car-fast.webp', col: 'red' },
+    'car:speedy':       { file: 'car-speedy.webp', col: 'red' },
+    'car:broken':       { file: 'car-broken.webp', col: 'red' },
+    'clock:broken':     { file: 'clock-broken.webp' },
+    'umbrella:dry':     { file: 'umbrella-dry.webp' },
+    'umbrella:wet':     { file: 'umbrella-wet.webp' },
+    'umbrella:soaked':  { file: 'umbrella-soaked.webp' }
+  };
+
+  // Map expanded spatial scenes (rel:subject:prop) -> pre-baked 4:3 picture-book scene
+  const PB_SCENES = {
+    'under:dog:tree':       { file: 'scene-dog-under-tree.webp', fx: 'muddy' },
+    'in:cat:box':           { file: 'scene-cat-in-box.webp', fx: 'sleepy' },
+    'by:ball:hat':          { file: 'scene-ball-by-hat.webp', fx: '' },
+    'on:mug:book':          { file: 'scene-mug-on-book.webp', fx: 'hot' },
+    'by:frog:bucket':       { file: 'scene-frog-by-bucket.webp', fx: 'happy' },
+    'on:cake:box':          { file: 'scene-cake-on-box.webp', fx: 'shiny' },
+    'on:cat:cushion':       { file: 'scene-cat-on-cushion.webp', fx: 'sleepy' },
+    'by:car:house':         { file: 'scene-car-by-house.webp', fx: 'sparkling' },
+    'under:boot:umbrella':  { file: 'scene-boot-under-umbrella.webp', fx: 'wet' },
+    'in:flower:bucket':     { file: 'scene-flower-in-bucket.webp', fx: '' },
+    'under:ball:tree':      { file: 'scene-ball-under-tree.webp', fx: '' }
+  };
+
+  function matchPictureBookItem(spec) {
+    if (!spec || !spec.item || !spec.state || spec.state === 'plain') return null;
+    if (spec.pattern || spec.size || typeof spec.scale === 'number') return null;
+    const entry = PB_ITEMS[`${spec.item}:${spec.state}`];
+    if (!entry) return null;
+    // Respect explicit colour contrast (e.g. Stage 10 "green boot" vs "blue boot")
+    if (entry.col && spec.colour && spec.colour !== entry.col && spec.strictColour) return null;
+    // In Stage 10 comparative lineups where colours identify each item, skip mismatched colours
+    if (entry.col && spec.colour && spec.colour !== entry.col && spec.aria && spec.aria.toLowerCase().includes(spec.colour.toLowerCase())) {
+      return null;
+    }
+    return entry;
+  }
+
+  function matchPictureBookScene(scene) {
+    if (!scene || !scene.subject || !scene.prop) return null;
+    const key = `${scene.rel || 'by'}:${scene.subject.item}:${scene.prop.item}`;
+    return PB_SCENES[key] || null;
+  }
+
+  /* Crisp animated SVG overlay tailored for picture-book frames (rain, steam, Zzz, hearts, snow, shine) */
+  function pbOverlaySvg(state, celebrate, wide) {
+    const W = wide ? 380 : 220;
+    const H = wide ? 240 : 220;
+    const cx = W / 2, cy = H / 2, r = wide ? 78 : 66;
+    let fx = '';
+    if (state === 'wet' || state === 'soaked') {
+      const heavy = state === 'soaked';
+      const drops = heavy
+        ? [[34, 24, 0], [66, 16, 0.25], [98, 22, 0.5], [130, 14, 0.15], [162, 24, 0.4], [190, 18, 0.7], [50, 74, 0.55], [176, 70, 0.3], [114, 58, 0.85]]
+        : [[48, 30, 0], [166, 26, 0.45], [84, 52, 0.9], [142, 46, 1.3]];
+      const sx = wide ? 1.65 : 1;
+      fx += `<g class="ds-fx ds-fx-wet">${drops.map(([x, y, d]) => {
+        const px = (x * sx).toFixed(1);
+        return `<path class="ds-rain" style="animation-delay:${d}s" d="M${px} ${y - 8} C${Number(px) + 4.5} ${y - 1} ${Number(px) + 4.5} ${y + 5} ${px} ${y + 5} C${Number(px) - 4.5} ${y + 5} ${Number(px) - 4.5} ${y - 1} ${px} ${y - 8}Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.3" opacity="0.88"/>`;
+      }).join('')}</g>`;
+    } else if (state === 'hot' || state === 'steaming') {
+      const heavy = state === 'steaming';
+      const plumes = heavy ? [[-34, 0], [-12, 0.45], [12, 0.9], [34, 1.35]] : [[-20, 0], [0, 0.55], [20, 1.1]];
+      fx += `<g class="ds-fx ds-fx-hot">${plumes.map(([dx, d]) =>
+        `<path class="ds-steam" style="animation-delay:${d}s" d="M${cx + dx} ${cy - 36} Q${cx + dx - 10} ${cy - 54} ${cx + dx} ${cy - 70} Q${cx + dx + 10} ${cy - 86} ${cx + dx} ${cy - 100}" fill="none" stroke="${heavy ? '#ea580c' : '#fb923c'}" stroke-width="${heavy ? 4.4 : 3.4}" stroke-linecap="round" opacity="0.72"/>`
+      ).join('')}</g>`;
+    } else if (state === 'cold' || state === 'freezing') {
+      const heavy = state === 'freezing';
+      const flake = (x, y, s, delay) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><g class="ds-snow" style="animation-delay:${delay}s" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
+        <line x1="${-8 * s}" y1="0" x2="${8 * s}" y2="0"/><line x1="0" y1="${-8 * s}" x2="0" y2="${8 * s}"/>
+        <line x1="${-5.5 * s}" y1="${-5.5 * s}" x2="${5.5 * s}" y2="${5.5 * s}"/><line x1="${-5.5 * s}" y1="${5.5 * s}" x2="${5.5 * s}" y2="${-5.5 * s}"/>
+      </g></g>`;
+      fx += `<g class="ds-fx ds-fx-cold">
+        ${flake(cx - r, cy - r * 0.72, heavy ? 1.15 : 0.95, 0)}
+        ${flake(cx + r, cy - r * 0.58, heavy ? 1.1 : 0.9, 0.7)}
+        ${flake(cx - r * 0.25, cy - r * 1.12, 0.95, 1.3)}
+        ${heavy ? flake(cx - r * 0.88, cy + r * 0.35, 0.9, 0.35) + flake(cx + r * 0.92, cy + r * 0.3, 0.95, 1.05) : ''}
+      </g>`;
+    } else if (state === 'happy' || state === 'delighted') {
+      const heavy = state === 'delighted';
+      const heart = (x, y, s, d) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><path class="ds-float-up" style="animation-delay:${d}s" transform="scale(${s})" d="M0 6 C-7 0 -10 -6 -5 -10 C-2 -12 0 -8 0 -8 C0 -8 2 -12 5 -10 C10 -6 7 0 0 6Z" fill="#ef5b6c" stroke="#be123c" stroke-width="1"/></g>`;
+      const star = (x, y, s, d) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><path class="ds-twinkle" style="animation-delay:${d}s" d="M0 ${-9 * s} L${2.4 * s} ${-2.4 * s} L${9 * s} 0 L${2.4 * s} ${2.4 * s} L0 ${9 * s} L${-2.4 * s} ${2.4 * s} L${-9 * s} 0 L${-2.4 * s} ${-2.4 * s}Z" fill="#ffd84d" stroke="#d99a00" stroke-width="1"/></g>`;
+      fx += `<g class="ds-fx ds-fx-happy">
+        ${heart(cx + r * 0.92, cy - r * 0.72, 1.0, 0)}
+        ${heart(cx - r * 0.88, cy - r * 0.82, 0.85, 0.75)}
+        ${star(cx + r * 0.55, cy - r * 1.05, 0.95, 0.35)}
+        ${heavy ? heart(cx - r * 0.2, cy - r * 1.12, 1.0, 0.4) + star(cx - r * 0.95, cy - r * 0.1, 0.9, 1.05) : ''}
+      </g>`;
+    } else if (state === 'sleepy') {
+      fx += `<g class="ds-fx ds-fx-sleep" font-family="Quicksand,sans-serif" font-weight="700" fill="#475569">
+        <text class="ds-zzz" style="animation-delay:0s" x="${(cx + r * 0.42).toFixed(1)}" y="${(cy - r * 0.48).toFixed(1)}" font-size="18">z</text>
+        <text class="ds-zzz" style="animation-delay:0.8s" x="${(cx + r * 0.68).toFixed(1)}" y="${(cy - r * 0.78).toFixed(1)}" font-size="23">z</text>
+        <text class="ds-zzz" style="animation-delay:1.6s" x="${(cx + r * 0.92).toFixed(1)}" y="${(cy - r * 1.08).toFixed(1)}" font-size="28">Z</text>
+      </g>`;
+    } else if (state === 'shiny' || state === 'sparkling' || state === 'clean') {
+      const isSpark = state === 'sparkling';
+      const sp = (x, y, s, delay) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><path class="ds-twinkle" style="animation-delay:${delay}s" d="M0 ${-11 * s} L${2.8 * s} ${-2.8 * s} L${11 * s} 0 L${2.8 * s} ${2.8 * s} L0 ${11 * s} L${-2.8 * s} ${2.8 * s} L${-11 * s} 0 L${-2.8 * s} ${-2.8 * s}Z" fill="#ffd84d" stroke="#d99a00" stroke-width="1.2"/></g>`;
+      fx += `<g class="ds-fx ds-fx-shine">
+        ${sp(cx - r * 0.95, cy - r * 0.68, isSpark ? 1.2 : 0.95, 0)}
+        ${sp(cx + r * 0.95, cy - r * 0.45, isSpark ? 1.15 : 0.85, 0.55)}
+        ${sp(cx + r * 0.35, cy - r * 1.02, 0.85, 1.1)}
+        ${isSpark ? sp(cx - r * 0.85, cy + r * 0.38, 0.95, 0.3) + sp(cx + r * 0.88, cy + r * 0.36, 0.9, 0.85) : ''}
+      </g>`;
+    } else if (state === 'fast' || state === 'speedy') {
+      const heavy = state === 'speedy';
+      fx += `<g class="ds-fx ds-fx-fast">
+        <g class="ds-zoom" stroke="#2563eb" stroke-width="${heavy ? 4 : 3}" stroke-linecap="round" opacity="0.72">
+          <line x1="12" y1="${cy - 22}" x2="54" y2="${cy - 22}"/>
+          <line x1="6" y1="${cy}" x2="48" y2="${cy}"/>
+          <line x1="16" y1="${cy + 22}" x2="52" y2="${cy + 22}"/>
+        </g>
+      </g>`;
+    } else if (state === 'dry') {
+      const rays = [0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
+        const rad = (a * Math.PI) / 180;
+        return `<line x1="${(Math.cos(rad) * 14).toFixed(1)}" y1="${(Math.sin(rad) * 14).toFixed(1)}" x2="${(Math.cos(rad) * 21).toFixed(1)}" y2="${(Math.sin(rad) * 21).toFixed(1)}" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round"/>`;
+      }).join('');
+      fx += `<g class="ds-fx ds-fx-dry" transform="translate(${W - 34},34)">
+        <g class="ds-sun-spin">${rays}</g>
+        <circle cx="0" cy="0" r="11" fill="#fde047" stroke="#f59e0b" stroke-width="2.2"/>
+      </g>`;
+    }
+
+    if (celebrate) {
+      fx += stateOverlay('sparkling', cx, cy, r * 0.9, '');
+    }
+    if (!fx) return '';
+    return `<svg class="ds-pb-fx" viewBox="0 0 ${W} ${H}" aria-hidden="true">${fx}</svg>`;
+  }
+
+  function pbMotionClass(state) {
+    if (state === 'happy' || state === 'delighted') return 'ds-pb-joy';
+    if (state === 'sleepy') return 'ds-pb-sleep';
+    if (state === 'soaked' || state === 'freezing') return 'ds-pb-shiver';
+    if (state === 'fast' || state === 'speedy') return 'ds-pb-speed';
+    if (state === 'broken') return 'ds-pb-wobble';
+    if (state === 'shiny' || state === 'sparkling' || state === 'clean') return 'ds-pb-sheen';
+    if (state === 'full' || state === 'open' || state === 'hot' || state === 'steaming') return 'ds-pb-gentle';
+    return '';
+  }
+
   /* Dramatic, unmistakable scale ratios grounded on a shared baseline */
   function sizeScale(size) {
     if (size === 'enormous') return 1.32;
@@ -852,8 +1032,8 @@
     return 0.96;
   }
 
-  /* Render a standalone parametric item SVG with shared ground baseline + gentle continuous animations */
-  function itemSvg(spec, opts) {
+  /* Parametric SVG fallback renderer (used for dynamic colour/size/pattern drills & guaranteed fallback) */
+  function renderVectorItemSvg(spec, opts) {
     opts = opts || {};
     const drawer = ITEMS[spec.item] || ITEMS.ball;
     const drawn = drawer(spec);
@@ -866,7 +1046,6 @@
     const sparkle = opts.celebrate ? stateOverlay('sparkling', 110, 98, 56, spec.item) : '';
     const shiver = spec.state === 'freezing' ? ' ds-shiver' : '';
     const showBaseline = spec.baseline || ['big', 'small', 'enormous', 'tiny', 'tall', 'short'].includes(spec.size);
-    // Keep base grounded smoothly at y=154 when scaling so big vs small & tall vs short compare cleanly
     const tx = 110 * (1 - sc);
     const ty = 154 * (1 - sc);
     return `<svg class="ds-item-svg" viewBox="0 0 220 180" role="img" aria-label="${esc(spec.aria || spec.item)}">
@@ -882,8 +1061,27 @@
     </svg>`;
   }
 
-  /* Render a rich animated composite spatial scene for Stages 11–12 (under / in / on / by) */
-  function compositeSvg(scene, opts) {
+  /* Render a standalone item: prefers pre-baked Nano Banana picture-book art + animated FX when available */
+  function itemSvg(spec, opts) {
+    opts = opts || {};
+    const pb = !opts.forceVector ? matchPictureBookItem(spec) : null;
+    if (pb) {
+      const motion = pbMotionClass(spec.state);
+      const ghostCls = opts.ghost ? ' is-ghost' : '';
+      const celebCls = opts.celebrate ? ' is-celebrate' : '';
+      const overlay = pbOverlaySvg(spec.state, !!opts.celebrate, false);
+      const fallbackSvg = renderVectorItemSvg(spec, opts);
+      return `<div class="ds-pb-frame ${motion}${ghostCls}${celebCls}" data-pb-key="${esc(spec.item + ':' + spec.state)}">
+        <img class="ds-pb-img" src="${PB_BASE}${pb.file}" alt="${esc(spec.aria || (spec.state + ' ' + spec.item))}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('pb-fallback')">
+        ${overlay}
+        <div class="ds-pb-fallback" aria-hidden="true">${fallbackSvg}</div>
+      </div>`;
+    }
+    return renderVectorItemSvg(spec, opts);
+  }
+
+  /* Parametric composite spatial scene fallback */
+  function renderVectorCompositeSvg(scene, opts) {
     opts = opts || {};
     const rel = scene.rel || 'by';
     const subSpec = scene.subject || { item: 'dog', colour: 'brown' };
@@ -903,7 +1101,6 @@
     }
 
     const defs = [propDrawn && propDrawn.defs, subDrawn.defs].filter(Boolean).join('');
-    // Place an item (whose ground base sits at (110, 154) in local coords) at target ground (gx, gy) with scale sc
     const place = (gx, gy, sc) => `translate(${(gx - 110 * sc).toFixed(1)},${(gy - 154 * sc).toFixed(1)}) scale(${sc.toFixed(3)})`;
     const subBaseScale = subSpec.size === 'big' ? 0.88 : subSpec.size === 'small' ? 0.56 : 0.72;
 
@@ -915,7 +1112,6 @@
         <ellipse cx="190" cy="172" rx="60" ry="9" fill="rgba(31,41,55,0.12)"/>
         <g class="ds-item-root${subShiver}" transform="${place(190, 168, subBaseScale * 1.18)}">${subBg}${subDrawn.body}${subFx}</g>`;
     } else if (rel === 'under') {
-      // Tall prop (tree / umbrella) arches over the subject tucked safely underneath
       const propSc = propSpec.item === 'tree' ? 1.15 : 1.08;
       const subSc = subBaseScale * 0.86;
       celebX = 212; celebY = 130;
@@ -925,7 +1121,6 @@
         <ellipse cx="222" cy="178" rx="44" ry="8" fill="rgba(31,41,55,0.14)"/>
         <g class="ds-item-root${subShiver}" transform="${place(222, 174, subSc)}">${subBg}${subDrawn.body}${subFx}</g>`;
     } else if (rel === 'in') {
-      // Subject nestled visibly peeking out of an open container (box / bucket)
       const propSc = 1.05;
       const subSc = subBaseScale * 0.82;
       celebX = 190; celebY = 86;
@@ -934,7 +1129,6 @@
         <g transform="${place(190, 174, propSc)}">${propBg}${propDrawn.body}${propFx}</g>
         <g class="ds-item-root${subShiver}" transform="${place(190, 126, subSc)}">${subBg}${subDrawn.body}${subFx}</g>`;
     } else if (rel === 'on') {
-      // Prop sits as a soft pedestal/surface (cushion / book / box), subject perched directly on top
       const propSc = 0.94;
       const subSc = subBaseScale * 0.88;
       celebX = 190; celebY = 86;
@@ -944,7 +1138,6 @@
         <ellipse cx="190" cy="126" rx="36" ry="6" fill="rgba(31,41,55,0.12)"/>
         <g class="ds-item-root${subShiver}" transform="${place(190, 124, subSc)}">${subBg}${subDrawn.body}${subFx}</g>`;
     } else {
-      // 'by' / 'beside': prop on the left, subject right beside it on the shared ground plane
       const propSc = propSpec.size === 'tall' ? 1.05 : 0.92;
       const subSc = subBaseScale * 0.98;
       celebX = 252; celebY = 114;
@@ -963,6 +1156,24 @@
       ${layers}
       ${sparkle}
     </svg>`;
+  }
+
+  /* Render an expanded spatial scene (Stages 11–12): uses pre-baked 4:3 Nano Banana picture-book scenes! */
+  function compositeSvg(scene, opts) {
+    opts = opts || {};
+    const pb = !opts.forceVector ? matchPictureBookScene(scene) : null;
+    if (pb) {
+      const fxState = pb.fx || (scene.subject && scene.subject.state) || '';
+      const overlay = pbOverlaySvg(fxState, !!opts.celebrate, true);
+      const celebCls = opts.celebrate ? ' is-celebrate' : '';
+      const fallbackSvg = renderVectorCompositeSvg(scene, opts);
+      return `<div class="ds-pb-frame ds-pb-scene${celebCls}">
+        <img class="ds-pb-img" src="${PB_BASE}${pb.file}" alt="${esc(scene.aria || 'scene')}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('pb-fallback')">
+        ${overlay}
+        <div class="ds-pb-fallback" aria-hidden="true">${fallbackSvg}</div>
+      </div>`;
+    }
+    return renderVectorCompositeSvg(scene, opts);
   }
 
   function esc(s) {
@@ -1005,6 +1216,8 @@
   window.DSArt = {
     COLOURS,
     ITEMS,
+    PB_ITEMS,
+    PB_SCENES,
     cloudSvg,
     itemSvg,
     compositeSvg,

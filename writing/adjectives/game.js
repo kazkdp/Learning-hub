@@ -75,14 +75,14 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, FAST ? Math.min(ms, 15) : ms));
 
   /* =====================================================================
-     3. TALKING – calm en-GB voice, Ollie beak sync
+     3. TALKING – warm British pre-baked MP3 clips + en-GB fallback, Ollie beak sync
      ===================================================================== */
   let voice = null;
   function pickVoice() {
     if (!('speechSynthesis' in window)) return;
     const vs = window.speechSynthesis.getVoices() || [];
-    voice = vs.find((v) => /en-GB/i.test(v.lang) && /female|libby|sonia|hazel|serena|google uk english female/i.test(v.name)) ||
-      vs.find((v) => /en-GB/i.test(v.lang)) || vs.find((v) => /^en/i.test(v.lang)) || null;
+    voice = vs.find((v) => /en[-_]GB/i.test(v.lang) && /google uk english female|libby|sonia|serena|kate|martha|hazel|female/i.test(v.name)) ||
+      vs.find((v) => /en[-_]GB/i.test(v.lang)) || vs.find((v) => /^en/i.test(v.lang)) || null;
   }
   if ('speechSynthesis' in window) {
     pickVoice();
@@ -98,11 +98,18 @@
     return String(t || '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim();
   }
   const speaking = () => {
-    try { return !FAST && 'speechSynthesis' in window && window.speechSynthesis.speaking; } catch (e) { return false; }
+    try {
+      if (FAST) return false;
+      if (window.Kit && typeof Kit.isSpeaking === 'function') return Kit.isSpeaking();
+      return 'speechSynthesis' in window && window.speechSynthesis.speaking;
+    } catch (e) { return false; }
   };
   function stopTalk() {
     talkGen++;
-    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    try {
+      if (window.Kit && typeof Kit.stopSpeaking === 'function') Kit.stopSpeaking();
+      else if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    } catch (e) {}
     if (talker) { talker.talking = false; talker = null; }
   }
   function talk(text, opts) {
@@ -111,43 +118,79 @@
     const readMs = Math.max(680, clean.length * 55);
     if (!clean) return Promise.resolve(true);
     const who = opts.who || null;
-    if (FAST || !voiceOn() || !('speechSynthesis' in window)) return wait(FAST ? 10 : Math.min(readMs, 2400)).then(() => true);
+    if (FAST || !voiceOn()) return wait(FAST ? 10 : Math.min(readMs, 2400)).then(() => true);
     const my = ++talkGen;
-    return new Promise((resolve) => {
-      let done = false, guard = null, started = false;
-      const finish = () => {
-        if (done) return;
-        done = true;
-        clearTimeout(guard);
-        if (who) who.talking = false;
-        resolve(my === talkGen);
-      };
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(clean);
-        if (voice) u.voice = voice;
-        u.lang = (voice && voice.lang) || 'en-GB';
-        u.rate = opts.rate || 0.9;
-        u.pitch = opts.pitch || 1;
-        u.onstart = () => {
-          started = true;
-          if (who && my === talkGen) { talker = who; who.talking = true; }
+    const ready = (window.Kit && typeof Kit.readyVoicePacks === 'function') ? Kit.readyVoicePacks(350) : Promise.resolve();
+    return ready.then(() => {
+      if (my !== talkGen) return false;
+      return new Promise((resolve) => {
+        let done = false, guard = null, started = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
           clearTimeout(guard);
-          guard = setTimeout(finish, readMs * 2 + 2500);
+          if (who) who.talking = false;
+          resolve(my === talkGen);
         };
-        u.onend = finish;
-        u.onerror = () => { if (started) finish(); else setTimeout(finish, Math.min(readMs, 2400)); };
-        keepU.push(u);
-        if (keepU.length > 6) keepU.shift();
-        window.speechSynthesis.speak(u);
-        guard = setTimeout(() => {
-          if (!started) {
-            try { window.speechSynthesis.cancel(); } catch (e) {}
-            setTimeout(finish, Math.min(readMs, 2200));
+        if (window.Kit && typeof Kit.playVoice === 'function') {
+          const ok = Kit.playVoice(clean, {
+            rate: opts.rate || 0.9,
+            pitch: opts.pitch || 1,
+            onstart: () => {
+              started = true;
+              if (who && my === talkGen) { talker = who; who.talking = true; }
+              clearTimeout(guard);
+              guard = setTimeout(finish, Math.max(6500, readMs * 2 + 3000));
+            },
+            onend: finish
+          });
+          if (!ok) {
+            setTimeout(finish, Math.min(readMs, 2000));
+          } else {
+            guard = setTimeout(() => { if (!started) finish(); }, 3500);
           }
-        }, 2200);
-      } catch (e) { finish(); }
+          return;
+        }
+        if (!('speechSynthesis' in window)) return wait(Math.min(readMs, 2400)).then(finish);
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(clean);
+          if (voice) u.voice = voice;
+          u.lang = (voice && voice.lang) || 'en-GB';
+          u.rate = opts.rate || 0.9;
+          u.pitch = opts.pitch || 1;
+          u.onstart = () => {
+            started = true;
+            if (who && my === talkGen) { talker = who; who.talking = true; }
+            clearTimeout(guard);
+            guard = setTimeout(finish, readMs * 2 + 2500);
+          };
+          u.onend = finish;
+          u.onerror = () => { if (started) finish(); else setTimeout(finish, Math.min(readMs, 2400)); };
+          keepU.push(u);
+          if (keepU.length > 6) keepU.shift();
+          window.speechSynthesis.speak(u);
+          guard = setTimeout(() => {
+            if (!started) {
+              try { window.speechSynthesis.cancel(); } catch (e) {}
+              setTimeout(finish, Math.min(readMs, 2200));
+            }
+          }, 2200);
+        } catch (e) { finish(); }
+      });
     });
+  }
+
+  /* Speak a sequence of short pre-baked phrases cleanly (stops immediately if interrupted) */
+  async function talkSeq(parts, opts) {
+    const list = (Array.isArray(parts) ? parts : [parts]).map(speakable).filter(Boolean);
+    if (!list.length) return true;
+    for (let idx = 0; idx < list.length; idx++) {
+      const ok = await talk(list[idx], opts);
+      if (!ok) return false;
+      if (idx < list.length - 1) await wait(160);
+    }
+    return true;
   }
 
   function playSound(kind, n) {
@@ -160,6 +203,7 @@
      4. SAVED PROGRESS & HUB LADDER
      ===================================================================== */
   const st = { recent: [], built: [], seenPairs: [], createMode: 'tiles' };
+  const stageHeard = {};
   let ladder = null, sittingBuilt = [], started = false;
   let jumpNote = '', jumpSay = '', plan = null, cardPlan = null;
 
@@ -263,7 +307,9 @@
       help: flags.help != null ? flags.help : L.help,
       adj: targetAdj, noun: item.noun, items,
       phrase: `The ${targetAdj} ${item.noun}!`,
-      promptSpeak: `Tap the ${targetAdj} ${item.noun}.`,
+      promptIntro: 'Tap the matching colour.',
+      promptStem: `The ${targetAdj} ${item.noun}.`,
+      promptSpeak: `The ${targetAdj} ${item.noun}.`,
       warm: !!flags.warm, review: !!flags.review, demo: !!flags.demo, challenge: !!flags.challenge
     };
   }
@@ -300,7 +346,9 @@
       help: flags.help != null ? flags.help : L.help,
       adj: targetV.adj, noun: base.noun, items,
       phrase: `The ${targetV.adj} ${base.noun}!`,
-      promptSpeak: `Tap the ${targetV.adj} ${base.noun}.`,
+      promptIntro: 'Tap the matching size.',
+      promptStem: `The ${targetV.adj} ${base.noun}.`,
+      promptSpeak: `The ${targetV.adj} ${base.noun}.`,
       warm: !!flags.warm, review: !!flags.review, demo: !!flags.demo, challenge: !!flags.challenge
     };
   }
@@ -335,7 +383,9 @@
       help: flags.help != null ? flags.help : L.help,
       adj: targetV.adj, noun: base.noun, items,
       phrase: `The ${targetV.adj} ${base.noun}!`,
-      promptSpeak: `Tap the ${targetV.adj} ${base.noun}.`,
+      promptIntro: 'Tap the matching picture.',
+      promptStem: `The ${targetV.adj} ${base.noun}.`,
+      promptSpeak: `The ${targetV.adj} ${base.noun}.`,
       warm: !!flags.warm, review: !!flags.review, demo: !!flags.demo, challenge: !!flags.challenge
     };
   }
@@ -354,7 +404,9 @@
       compareSpec: item.compareSpec ? Object.assign({ aria: `comparison ${item.noun}` }, item.compareSpec) : null,
       adj: item.adj, noun: item.noun, cards,
       phrase: `The ${item.adj} ${item.noun}.`,
-      promptSpeak: `Which word describes the ${item.noun}?`,
+      promptIntro: 'Look at the picture. Which word describes it?',
+      promptStem: `The ${item.noun} is...`,
+      promptSpeak: `The ${item.noun} is...`,
       warm: !!flags.warm, review: !!flags.review, demo: !!flags.demo, challenge: !!flags.challenge
     };
   }
@@ -375,7 +427,9 @@
       noun: item.noun, specA, specB, adjA: item.a.adj, adj: item.b.adj, cards,
       phrase: `${item.a.adj} and ${item.b.adj}!`,
       shortPhrase: `The ${item.a.adj} ${item.noun} → the ${item.b.adj} ${item.noun}`,
-      promptSpeak: `${item.a.adj}, and what is the opposite?`,
+      promptIntro: 'Find the opposite describing word.',
+      promptStem: `${item.a.adj}, and the opposite is?`,
+      promptSpeak: `${item.a.adj}, and the opposite is?`,
       warm: !!flags.warm, review: !!flags.review, demo: !!flags.demo, challenge: !!flags.challenge
     };
   }
@@ -401,7 +455,9 @@
       spec: Object.assign({ aria: fullSentence }, item.spec),
       before: item.before, after: item.after, adj: item.adj, cards,
       phrase: fullSentence,
-      promptSpeak: `Pick the adjective to finish the sentence.`,
+      promptIntro: 'Finish the sentence.',
+      promptStem: `${item.before}...`,
+      promptSpeak: `${item.before}...`,
       warm: !!flags.warm, review: !!flags.review, demo: !!flags.demo, challenge: !!flags.challenge
     };
   }
@@ -433,7 +489,9 @@
         help: flags.help != null ? flags.help : L.help,
         adj1: item.size, adj2: item.colour, noun: item.noun, items,
         phrase: `The ${item.size} ${item.colour} ${item.noun}!`,
-        promptSpeak: `Tap the ${item.size} ${item.colour} ${item.noun}.`,
+        promptIntro: 'Tap the matching picture.',
+        promptStem: `The ${item.size} ${item.colour} ${item.noun}.`,
+        promptSpeak: `The ${item.size} ${item.colour} ${item.noun}.`,
         warm: !!flags.warm, review: !!flags.review, demo: !!flags.demo, challenge: !!flags.challenge
       };
     }
@@ -458,7 +516,9 @@
       slotLabels: ['Size', 'Colour'],
       cards,
       phrase: fullSentence,
-      promptSpeak: `Pick size first, then colour.`,
+      promptIntro: 'Pick size first, then colour.',
+      promptStem: `A... ${item.noun}.`,
+      promptSpeak: `A... ${item.noun}.`,
       warm: !!flags.warm, review: !!flags.review, demo: !!flags.demo, challenge: !!flags.challenge
     };
   }
@@ -473,7 +533,7 @@
       pool = C.DETECTIVE_ITEMS.filter((x) => x.adj.length === 1 && !!x.long === !!L.long);
     }
     const item = flags.entry || fresh(pool);
-    const fullSentence = item.words.join(' ');
+    const fullSentence = item.words.join(' ').replace(/\s+([.!?])/g, '$1');
     return {
       id: item.id,
       recentKey: item.id,
@@ -486,9 +546,9 @@
       nounAt: item.nounAt,
       verbs: (item.verbs || []).slice(),
       phrase: fullSentence,
-      promptSpeak: item.adj.length === 2
-        ? `Tap both adjectives. ${fullSentence}`
-        : `Tap the adjective. ${fullSentence}`,
+      promptIntro: item.adj.length === 2 ? 'Tap both adjectives.' : 'Tap the describing word in the sentence.',
+      promptStem: fullSentence,
+      promptSpeak: fullSentence,
       warm: !!flags.warm, review: !!flags.review, demo: !!flags.demo, challenge: !!flags.challenge
     };
   }
@@ -519,9 +579,11 @@
       before: item.before, after: item.after,
       starterWord, isFix, adj: item.strong, cards,
       phrase: fullSentence,
-      promptSpeak: isFix
-        ? `Fix the adjective to match the picture.`
-        : `Pick a stronger adjective than ${starterWord}.`,
+      promptIntro: isFix
+        ? 'Fix the adjective to match the picture.'
+        : 'Pick an even stronger describing word.',
+      promptStem: `${item.before}...`,
+      promptSpeak: `${item.before}...`,
       warm: !!flags.warm, review: !!flags.review, demo: !!flags.demo, challenge: !!flags.challenge
     };
   }
@@ -537,7 +599,9 @@
     const wrong = [item.wrong[0]].concat(restWrong).slice(0, n - 1);
     const cards = makeWordCards([item.adj].concat(wrong));
     const items = flags.keepOrder ? item.items.slice() : shuffle(item.items);
-    const fullSentence = `${item.before} ${item.adj}${item.after || '.'}`;
+    const fullSentence = (!item.after || item.after === '.')
+      ? `${item.before} ${item.adj}.`
+      : `${item.before} ${item.adj} ${item.after}`;
     return {
       id: item.id,
       recentKey: item.id,
@@ -551,9 +615,9 @@
       counterpart: item.wrong[0],
       cards,
       phrase: fullSentence,
-      promptSpeak: item.kind === 'er'
-        ? 'Compare the two pictures and pick the right word.'
-        : 'Compare all three pictures and pick the right word.',
+      promptIntro: 'Compare the pictures to finish the sentence.',
+      promptStem: `${item.before}...`,
+      promptSpeak: `${item.before}...`,
       warm: !!flags.warm, review: !!flags.review, demo: !!flags.demo, challenge: !!flags.challenge
     };
   }
@@ -585,7 +649,9 @@
       slotRoles: item.parts.map((pt) => pt.role),
       cards,
       phrase: fullSentence,
-      promptSpeak: 'Build the phrase to match the scene.',
+      promptIntro: 'Build the phrase to match the picture.',
+      promptStem: '',
+      promptSpeak: 'Build the phrase to match the picture.',
       warm: !!flags.warm, review: !!flags.review, demo: !!flags.demo, challenge: !!flags.challenge
     };
   }
@@ -622,11 +688,9 @@
       example: item.example,
       cards,
       phrase: item.example,
-      promptSpeak: item.needPlace
-        ? 'Describe the picture using two adjectives and say where it is.'
-        : item.needAdj >= 2
-          ? 'Describe the picture using two adjectives.'
-          : 'Describe the picture with an adjective.',
+      promptIntro: 'Build a sentence to describe the picture.',
+      promptStem: '',
+      promptSpeak: 'Build a sentence to describe the picture.',
       warm: !!flags.warm, review: !!flags.review, demo: !!flags.demo, challenge: !!flags.challenge
     };
   }
@@ -1203,6 +1267,22 @@
     armIdle();
   }
 
+  /* Choose what the voice speaks for a puzzle:
+     - Puzzle 1 of a stage (or explicit speaker tap): short orientation + natural stem
+     - Puzzle 2+ of a stage: ONLY the crisp natural stem (e.g. "Milo is...", "The dog is..."),
+       or silent on Stages 11-12 so he can build freely without repetitive chatter. */
+  function promptPartsFor(p, includeIntro) {
+    if (!p) return [];
+    const intro = p.promptIntro || '';
+    const stem = p.promptStem != null ? p.promptStem : (p.promptSpeak || '');
+    const out = [];
+    if (includeIntro && intro) out.push(intro);
+    if (stem && (!out.length || speakable(stem).toLowerCase() !== speakable(out[0]).toLowerCase())) {
+      out.push(stem);
+    }
+    return out;
+  }
+
   function startPuzzle(p) {
     stopTalk();
     stopIdle();
@@ -1234,19 +1314,26 @@
     renderBank();
     tip('');
 
+    const stageKey = p.sid + (p.mode === 'grid2' ? ':grid' : p.mode === 'vivid' && p.isFix ? ':fix' : '');
+    const isFirstInStage = !stageHeard[stageKey];
+    if (!p.demo) stageHeard[stageKey] = (stageHeard[stageKey] || 0) + 1;
+
     if (needsPreview) {
       updateTop();
       runPairPreview(g);
       return g;
     }
 
-    if (p.challenge) {
-      tip('⬆️ Challenge!');
-      if (!p.demo) talk('A challenge! ' + p.promptSpeak);
-    } else if (!p.demo) {
-      talk(p.promptSpeak);
+    if (!p.demo) {
+      const parts = promptPartsFor(p, isFirstInStage);
+      if (p.challenge) {
+        tip('⬆️ Challenge!');
+        talkSeq(['A challenge!'].concat(parts.length ? parts : [p.promptIntro || p.promptSpeak]));
+      } else if (parts.length) {
+        talkSeq(parts);
+      }
+      armIdle();
     }
-    if (!p.demo) armIdle();
     updateTop();
     return g;
   }
@@ -1657,7 +1744,7 @@
   }
 
   /* ---- Completion & Auto-Advance ---- */
-  const PRAISE = ['Brilliant! 🎉', 'Well spotted! 👏', 'Great! 🎉', 'You got it! 🎉', 'Super! 👏'];
+  const PRAISE = ['Brilliant! 🎉', 'Spot on! 👏', 'Great! 🎉', 'You got it! 🎉', 'Super! 👏'];
 
   async function complete(fromDemo) {
     const g = gen;
@@ -1732,8 +1819,12 @@
     owlSeq(where, back ? [[act, 0], ['idle', back]] : [[act, 0]]);
   }
 
-  /* Bespoke Describing Studio Start Showcase (Ollie between cycling animated contrast pairs) */
+  /* Bespoke Describing Studio Start Showcase (Ollie between cycling animated Nano Banana pairs) */
   const SHOWCASE_PAIRS = [
+    {
+      left: { word: 'happy', spec: { item: 'dog', colour: 'brown', state: 'happy', aria: 'happy dog' } },
+      right: { word: 'sleepy', spec: { item: 'dog', colour: 'brown', state: 'sleepy', aria: 'sleepy dog' } }
+    },
     {
       left: { word: 'full', spec: { item: 'bucket', colour: 'blue', state: 'full', aria: 'full bucket' } },
       right: { word: 'empty', spec: { item: 'bucket', colour: 'blue', state: 'empty', aria: 'empty bucket' } }
@@ -1741,10 +1832,6 @@
     {
       left: { word: 'hot', spec: { item: 'mug', colour: 'red', state: 'hot', aria: 'hot mug' } },
       right: { word: 'cold', spec: { item: 'mug', colour: 'red', state: 'cold', aria: 'cold mug' } }
-    },
-    {
-      left: { word: 'happy', spec: { item: 'dog', colour: 'brown', state: 'happy', aria: 'happy dog' } },
-      right: { word: 'sleepy', spec: { item: 'dog', colour: 'brown', state: 'sleepy', aria: 'sleepy dog' } }
     },
     {
       left: { word: 'wet', spec: { item: 'umbrella', colour: 'teal', state: 'wet', aria: 'wet umbrella' } },
@@ -2010,34 +2097,6 @@
         if (k < p.targets.length - 1) await wait(260);
       }
       $('finger').classList.remove('show');
-    } else if (p.mode === 'compare') {
-      await coach('Comparing two balls: the red ball is bigger!', dg);
-      const r = rightCard();
-      await fingerTo(document.querySelector(`#bank [data-id="${r.id}"]`), dg);
-      if (dg !== demoGen) return;
-      $('finger').classList.remove('show');
-      await onCard(r.id, true);
-    } else if (p.mode === 'expand') {
-      const cues = ['Adjective first: muddy!', 'Naming word: dog!', 'Where is it? Under the tree!'];
-      for (let k = 0; k < p.targets.length; k++) {
-        await coach(cues[k] || p.targets[k], dg);
-        const r = rightCard();
-        await fingerTo(document.querySelector(`#bank [data-id="${r.id}"]`), dg);
-        if (dg !== demoGen) return;
-        await onCard(r.id, true);
-        if (k < p.targets.length - 1) await wait(320);
-      }
-      $('finger').classList.remove('show');
-    } else if (p.mode === 'create') {
-      await coach('Build your own sentence with the tiles — or tap Type anytime!', dg);
-      for (let k = 0; k < p.targets.length; k++) {
-        const r = rightCard();
-        await fingerTo(document.querySelector(`#bank [data-id="${r.id}"]`), dg);
-        if (dg !== demoGen) return;
-        await onCard(r.id, true);
-        if (k < p.targets.length - 1) await wait(260);
-      }
-      $('finger').classList.remove('show');
     }
 
     if (dg !== demoGen) return;
@@ -2094,7 +2153,8 @@
         const sl = document.querySelector(`#strip [data-slot="${T.at}"]`);
         if (sl) { sl.classList.remove('ask'); void sl.offsetWidth; sl.classList.add('ask'); }
       }
-      talk(P.promptSpeak);
+      const nudge = P.promptStem || P.promptIntro || P.promptSpeak;
+      if (nudge) talk(nudge);
       armIdle();
     }, RULES.idleHintMs);
   }
@@ -2111,12 +2171,13 @@
       await talk(P.phrase);
       return;
     }
+    const parts = promptPartsFor(P, true);
     if (P.mode === 'contrast' || P.mode === 'grid2' || P.mode === 'detective' || (P.mode === 'create' && st.createMode === 'type')) {
-      await talk(P.promptSpeak);
+      await talkSeq(parts);
       armIdle();
       return;
     }
-    const okPrompt = await talk(P.promptSpeak);
+    const okPrompt = await talkSeq(parts);
     if (!okPrompt || !alive(g) || !T || T.phase !== 'build') return;
     for (const c of P.cards) {
       if (T.used.has(c.id) || T.out.has(c.id) || !alive(g)) continue;
@@ -2336,6 +2397,9 @@
      13. START
      ===================================================================== */
   function init() {
+    if (window.Kit && typeof Kit.loadVoicePack === 'function') {
+      Kit.loadVoicePack('adjectives/audio');
+    }
     if (ART && ART.setSoundCheck) ART.setSoundCheck(soundsOn);
     makeLadder();
     updateTop();
@@ -2354,6 +2418,7 @@
     get own() { return st; },
     get P() { return P; },
     get T() { return T; },
+    stageHeard, promptPartsFor,
     RULES, LADDER_RULES, STAGES, STAGE_LIST, SID, SNUM,
     saveState,
     loadState: () => makeLadder(),

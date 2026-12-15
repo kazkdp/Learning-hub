@@ -317,13 +317,14 @@
     return data.settings[name];
   }
 
-  /* ---------- Read aloud ---------- */
+  /* ---------- Read aloud (Pre-baked Warm British MP3 sprite packs + en-GB Speech fallback) ---------- */
   var chosenVoice = null;
   function pickVoice() {
     if (!('speechSynthesis' in window)) return;
     var voices = window.speechSynthesis.getVoices() || [];
     chosenVoice =
-      voices.find(function (v) { return /en[-_]GB/i.test(v.lang) && /female|libby|sonia|hazel|serena|kate|martha|google uk english female/i.test(v.name); }) ||
+      voices.find(function (v) { return /en[-_]GB/i.test(v.lang) && /google uk english female|libby|sonia|serena|kate|martha|hazel|female/i.test(v.name); }) ||
+      voices.find(function (v) { return /en[-_]GB/i.test(v.lang) && /google uk english|daniel|arthur|oliver|natural/i.test(v.name); }) ||
       voices.find(function (v) { return /en[-_]GB/i.test(v.lang); }) ||
       voices.find(function (v) { return /^en/i.test(v.lang); }) ||
       null;
@@ -335,19 +336,178 @@
     }
   }
 
-  /* Kit.speak(text) reads text out loud. Kit.speak(text, { onend: fn }) also calls fn once
-     when it finishes or is stopped (used to read a story one sentence at a time). */
+  function normSpeechKey(text) {
+    return String(text || '')
+      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu, '')
+      .replace(/[’‘]/g, "'")
+      .replace(/[“”]/g, '"')
+      .replace(/…/g, '...')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  var voiceEntries = {};       // normKey -> { type:'sprite', url, start, dur } | { type:'clip', url }
+  var voicePacksLoaded = {};   // baseDir -> Promise
+  var pendingVoicePacks = [];
+  var spriteRawCache = {};     // packUrl -> Promise<ArrayBuffer>
+  var spriteBufCache = {};     // packUrl -> Promise<AudioBuffer>
+
+  function prefetchRawPack(packUrl) {
+    if (spriteRawCache[packUrl]) return spriteRawCache[packUrl];
+    if (typeof fetch !== 'function') return Promise.reject(new Error('no-fetch'));
+    spriteRawCache[packUrl] = fetch(packUrl).then(function (r) {
+      if (!r.ok) throw new Error('pack-http-' + r.status);
+      return r.arrayBuffer();
+    });
+    spriteRawCache[packUrl].catch(function () { delete spriteRawCache[packUrl]; });
+    return spriteRawCache[packUrl];
+  }
+
+  function getVoiceCtx() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audioCtx = audioCtx || new AC();
+    return audioCtx;
+  }
+
+  function loadSpriteBuffer(packUrl) {
+    if (spriteBufCache[packUrl]) return spriteBufCache[packUrl];
+    var ctx = getVoiceCtx();
+    if (!ctx) return Promise.reject(new Error('no-audio-ctx'));
+    spriteBufCache[packUrl] = prefetchRawPack(packUrl).then(function (arr) {
+      return ctx.decodeAudioData(arr.slice(0));
+    });
+    spriteBufCache[packUrl].catch(function () { delete spriteBufCache[packUrl]; });
+    return spriteBufCache[packUrl];
+  }
+
+  function loadVoicePack(dirUrl) {
+    var base = String(dirUrl || '').replace(/\/+$/, '');
+    if (!base) return Promise.resolve(0);
+    if (voicePacksLoaded[base]) return voicePacksLoaded[base];
+    if (typeof fetch !== 'function') return Promise.resolve(0);
+    var p = fetch(base + '/manifest.json')
+      .then(function (r) { if (!r.ok) throw new Error('manifest'); return r.json(); })
+      .then(function (m) {
+        var count = 0;
+        if (m && m.v === 2 && Array.isArray(m.packs) && m.sprites) {
+          Object.keys(m.sprites).forEach(function (k) {
+            var sp = m.sprites[k];
+            if (Array.isArray(sp) && sp.length >= 3 && m.packs[sp[0]]) {
+              voiceEntries[k] = {
+                type: 'sprite',
+                url: base + '/' + m.packs[sp[0]],
+                start: Number(sp[1]) || 0,
+                dur: Number(sp[2]) || 0
+              };
+              count++;
+            }
+          });
+          // Warm-fetch the pack bytes gently in background so first click plays with ~0ms lag
+          m.packs.forEach(function (file) {
+            if (file) prefetchRawPack(base + '/' + file).catch(function () {});
+          });
+        } else if (m && m.clips) {
+          Object.keys(m.clips).forEach(function (k) {
+            if (m.clips[k]) {
+              voiceEntries[k] = { type: 'clip', url: base + '/' + m.clips[k] };
+              count++;
+            }
+          });
+        }
+        return count;
+      })
+      .catch(function () { return 0; });
+    voicePacksLoaded[base] = p;
+    pendingVoicePacks.push(p);
+    p.then(function () {
+      var idx = pendingVoicePacks.indexOf(p);
+      if (idx >= 0) pendingVoicePacks.splice(idx, 1);
+    });
+    return p;
+  }
+
+  function readyVoicePacks(timeoutMs) {
+    if (!pendingVoicePacks.length) return Promise.resolve();
+    var all = Promise.all(pendingVoicePacks.slice());
+    var ms = typeof timeoutMs === 'number' ? timeoutMs : 350;
+    return Promise.race([all, new Promise(function (r) { setTimeout(r, ms); })]);
+  }
+
+  function lookupVoiceEntry(text) {
+    var k = normSpeechKey(text);
+    if (!k) return null;
+    if (voiceEntries[k]) return voiceEntries[k];
+    if (k.slice(-1) === '!' && voiceEntries[k.slice(0, -1) + '.']) return voiceEntries[k.slice(0, -1) + '.'];
+    if (k.slice(-1) === '.' && voiceEntries[k.slice(0, -1) + '!']) return voiceEntries[k.slice(0, -1) + '!'];
+    var bare = k.replace(/[.!?]+$/, '');
+    if (bare && voiceEntries[bare]) return voiceEntries[bare];
+    if (bare && voiceEntries[bare + '.']) return voiceEntries[bare + '.'];
+    return null;
+  }
+
+  function lookupVoiceClip(text) {
+    var e = lookupVoiceEntry(text);
+    return e ? e.url : null;
+  }
+
+  function hasVoiceClip(text) { return !!lookupVoiceEntry(text); }
+
+  if (typeof document !== 'undefined' && typeof fetch === 'function') {
+    loadVoicePack(url('kit/audio'));
+  }
+
   var lastUtterance = null;   // kept so Chrome doesn't drop it before it finishes
-  function speak(text, opts) {
+  var currentAudio = null;
+  var currentSource = null;
+  var audioPlaying = false;
+  var speakToken = 0;
+
+  function stopSpeaking() {
+    speakToken++;
+    audioPlaying = false;
+    if (currentSource) {
+      try {
+        currentSource.onended = null;
+        currentSource.stop();
+      } catch (e) {}
+      currentSource = null;
+    }
+    if (currentAudio) {
+      try {
+        currentAudio.onplay = currentAudio.onended = currentAudio.onerror = null;
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      } catch (e) {}
+      currentAudio = null;
+    }
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+
+  function isSpeaking() {
+    if (audioPlaying) return true;
+    try { return 'speechSynthesis' in window && window.speechSynthesis.speaking; } catch (e) { return false; }
+  }
+
+  function speakViaSynth(text, opts, token) {
+    var onstart = opts && typeof opts.onstart === 'function' ? opts.onstart : null;
     var onend = opts && typeof opts.onend === 'function' ? opts.onend : null;
-    if (!('speechSynthesis' in window) || !text) return false;
+    if (!('speechSynthesis' in window) || !text) {
+      if (onend) onend();
+      return false;
+    }
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(String(text));
       if (chosenVoice) u.voice = chosenVoice;
       u.lang = (chosenVoice && chosenVoice.lang) || 'en-GB';
-      u.rate = 0.9;
+      u.rate = (opts && opts.rate) || 0.9;
+      u.pitch = (opts && opts.pitch) || 1;
       var finished = false;
+      u.onstart = function () {
+        if (token === speakToken && onstart) onstart();
+      };
       u.onend = u.onerror = function () {
         if (finished) return;
         finished = true;
@@ -358,13 +518,111 @@
       window.speechSynthesis.speak(u);
       return true;
     } catch (e) {
+      if (onend) onend();
       return false;
     }
   }
 
-  function stopSpeaking() {
-    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+  /* Kit.speak(text) / Kit.playVoice(text, opts) plays a pre-baked warm British clip
+     (v2 Audio Sprite via Web Audio or v1 MP3 clip), falling back smoothly to en-GB Web Speech. */
+  function playVoice(text, opts) {
+    opts = opts || {};
+    var onstart = typeof opts.onstart === 'function' ? opts.onstart : null;
+    var onend = typeof opts.onend === 'function' ? opts.onend : null;
+    if (!text) { if (onend) onend(); return false; }
+    stopSpeaking();
+    var token = speakToken;
+    var entry = opts.preferAudio === false ? null : lookupVoiceEntry(text);
+
+    if (entry && entry.type === 'sprite') {
+      var ctx = getVoiceCtx();
+      if (ctx) {
+        audioPlaying = true;
+        var resumeP = ctx.state === 'suspended' ? ctx.resume().catch(function () {}) : Promise.resolve();
+        Promise.all([resumeP, loadSpriteBuffer(entry.url)]).then(function (res) {
+          if (token !== speakToken) return;
+          var buf = res[1];
+          if (!buf || ctx.state === 'suspended') {
+            audioPlaying = false;
+            speakViaSynth(text, opts, token);
+            return;
+          }
+          var start = Math.max(0, Math.min(entry.start, Math.max(0, buf.duration - 0.05)));
+          var dur = Math.max(0.05, Math.min(entry.dur, buf.duration - start));
+          var src = ctx.createBufferSource();
+          var gain = ctx.createGain();
+          var now = ctx.currentTime;
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(1.0, now + 0.008);
+          if (dur > 0.03) {
+            gain.gain.setValueAtTime(1.0, now + dur - 0.012);
+            gain.gain.linearRampToValueAtTime(0.001, now + dur);
+          }
+          src.buffer = buf;
+          src.connect(gain);
+          gain.connect(ctx.destination);
+          currentSource = src;
+          var settled = false;
+          var finish = function () {
+            if (settled) return;
+            settled = true;
+            if (currentSource === src) { currentSource = null; audioPlaying = false; }
+            if (onend) onend();
+          };
+          src.onended = finish;
+          src.start(now, start, dur);
+          if (onstart) onstart();
+        }).catch(function () {
+          if (token !== speakToken) return;
+          audioPlaying = false;
+          speakViaSynth(text, opts, token);
+        });
+        return true;
+      }
+    }
+
+    if (entry && entry.type === 'clip' && typeof Audio === 'function') {
+      try {
+        var a = new Audio(entry.url);
+        a.preload = 'auto';
+        currentAudio = a;
+        audioPlaying = true;
+        var settled = false;
+        var finish = function () {
+          if (settled) return;
+          settled = true;
+          if (currentAudio === a) { currentAudio = null; audioPlaying = false; }
+          if (onend) onend();
+        };
+        var fallback = function () {
+          if (settled) return;
+          if (currentAudio === a) { currentAudio = null; audioPlaying = false; }
+          if (token !== speakToken) { settled = true; if (onend) onend(); return; }
+          settled = true;
+          speakViaSynth(text, opts, token);
+        };
+        a.onplay = function () {
+          if (token === speakToken && onstart) onstart();
+        };
+        a.onended = finish;
+        a.onerror = fallback;
+        var p = a.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function (err) {
+            if (err && err.name === 'NotAllowedError') finish();
+            else fallback();
+          });
+        }
+        return true;
+      } catch (e) {
+        return speakViaSynth(text, opts, token);
+      }
+    }
+
+    return speakViaSynth(text, opts, token);
   }
+
+  function speak(text, opts) { return playVoice(text, opts); }
 
   /* ---------- Soft sounds ---------- */
   var audioCtx = null;
@@ -509,8 +767,15 @@
     exportData: exportData,
     importData: importData,
     setting: setting,
+    normSpeechKey: normSpeechKey,
+    loadVoicePack: loadVoicePack,
+    readyVoicePacks: readyVoicePacks,
+    lookupVoiceClip: lookupVoiceClip,
+    hasVoiceClip: hasVoiceClip,
+    playVoice: playVoice,
     speak: speak,
     stopSpeaking: stopSpeaking,
+    isSpeaking: isSpeaking,
     chime: chime,
     soundsOn: soundsOn,
     voice: function () { return chosenVoice; },

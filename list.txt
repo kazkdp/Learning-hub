@@ -30,6 +30,7 @@ Maths | Patterns | Patterns | maths/patterns.html | 🧩
 Maths | Number | Addition | maths/addition.html | ➕
 Maths | Number | Taking Away | maths/subtraction.html | ➖
 Maths | Number | More or Less | maths/more-or-less.html | ⚖️
+Maths | Time | Time Studio | maths/time-studio.html | 🕐
 
 Questions | Asking | Ask and Find Out | questions/ask-and-find-out.html | 🦉
 
