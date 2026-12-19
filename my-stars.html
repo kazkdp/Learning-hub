@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="kit/kit.css?v=8">
+  <link rel="stylesheet" href="kit/kit.css?v=9">
   <style>
     .total {
       display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
@@ -65,6 +65,14 @@
       <!-- The summary opens with a press-and-hold (kit.js), like the 👪 button in every game. -->
 
       <div class="panel">
+        <h3>Full Parent &amp; Curriculum Report</h3>
+        <p class="hint">See his UK Key Stage progression toward GCSE, stage-by-stage mastery, focus areas being reinforced, recent vs. all-time growth, and home practice ideas for every game.</p>
+        <div class="backup">
+          <a class="btn-primary" href="parent-report.html">Open Parent Report →</a>
+        </div>
+      </div>
+
+      <div class="panel">
         <h3>What's easy and what's harder</h3>
         <p class="hint">How often each kind of question was right first time, from everything so far.</p>
         <div id="skills"></div>
@@ -100,7 +108,8 @@
     </details>
   </main>
 
-  <script src="kit/kit.js?v=8"></script>
+  <script src="kit/hub-core.js?v=1"></script>
+  <script src="kit/kit.js?v=12"></script>
   <script>
     (function () {
       var esc = Kit.esc;
@@ -212,7 +221,7 @@
           var sec = it ? sections.filter(function (s) { return s.name === it.section; })[0] : null;
           var emoji = it && !isImage(it.picture) ? it.picture : sec ? sec.emoji : '⭐';
           var name = it ? (it.section ? it.section + ': ' : '') + it.title : g.title;
-          return '<h4 class="skills-title">' + esc(emoji) + ' ' + esc(name) + '</h4><div class="skills">' + body + '</div>';
+          return '<h4 class="skills-title">' + esc(emoji) + ' ' + esc(name) + ' · <a href="parent-report.html?game=' + encodeURIComponent(page) + '">Full report →</a></h4><div class="skills">' + body + '</div>';
         }).join('');
         var html = (stories ? '<h4 class="skills-title">📺 Story Time</h4><div class="skills">' + stories + '</div>' : '') +
           (reading ? '<h4 class="skills-title">🔍 Reading Detective</h4><div class="skills">' + reading + '</div>' : '') +
@@ -224,8 +233,16 @@
 
       function renderHistory(results) {
         var rows = results.slice().reverse().slice(0, 50).map(function (r) {
+          var starsCell = '⭐ ' + esc(r.score);
+          if (Array.isArray(r.items) && r.items.length) {
+            var nonImp = r.items.filter(function (it) { return it && !it.impulsive; });
+            var first = nonImp.filter(function (it) { return it.firstTry; }).length;
+            if (nonImp.length) starsCell += ' <small style="color:var(--muted);font-weight:600">(' + first + '/' + nonImp.length + ' first try)</small>';
+          } else if (r.total) {
+            starsCell += ' <small style="color:var(--muted);font-weight:600">(' + esc(r.total) + ' tried)</small>';
+          }
           return '<tr><td>' + esc(niceDate(r.finishedAt)) + '</td><td>' + esc(r.section || '') + '</td><td>' + esc(r.title || r.activity) +
-            '</td><td>⭐ ' + esc(r.score) + ' / ' + esc(r.total) + '</td>' +
+            '</td><td>' + starsCell + '</td>' +
             '<td><button type="button" class="remove" data-act="' + esc(r.activity) + '" data-session="' + esc(r.session || '') +
             '" data-at="' + esc(r.finishedAt || '') + '">Remove</button></td></tr>';
         }).join('');

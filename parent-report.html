@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-root=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+  <title>Parent Report – Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --accent: #1b4332;
+      --accent-mid: #2d6a4f;
+      --accent-soft: #ecfdf5;
+      --good: #15803d;
+      --good-bg: #f0fdf4;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --alert: #b91c1c;
+      --alert-bg: #fef2f2;
+      --info: #1d4ed8;
+      --info-bg: #eff6ff;
+      --radius: 12px;
+      --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+
+    body {
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--canvas);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-mid); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; }
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+    /* ---------- Top Bar (3-zone contract) ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; color: var(--accent-mid); }
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      overflow-x: auto;
+    }
+    .topnav a, .topnav button {
+      background: none;
+      border: none;
+      padding: 6px 2px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border-bottom: 2px solid transparent;
+    }
+    .topnav a:hover, .topnav button:hover { color: var(--ink); text-decoration: none; }
+    .topnav .is-active { color: var(--accent); border-bottom-color: var(--accent); }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      min-height: 40px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .btn:hover { background: var(--surface-soft); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-mid); border-color: var(--accent-mid); color: #fff; }
+    .btn-subtle {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+      padding-inline: 10px;
+    }
+    .btn-subtle:hover { background: var(--surface-soft); color: var(--ink); }
+
+    /* ---------- Page Shell ---------- */
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .page-head h1 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+    .page-sub {
+      margin: 6px 0 0;
+      color: var(--muted);
+      max-width: 68ch;
+      font-size: 15px;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--subtle);
+      margin-bottom: 6px;
+    }
+
+    /* ---------- Sections & Flat Single-Elevation Panels ---------- */
+    .section {
+      margin-top: 32px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .section-note {
+      margin: 0;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+
+    /* ---------- 4-Column Metric Strip ---------- */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .kpi-label {
+      font-size: 13px;
+      color: var(--subtle);
+      font-weight: 500;
+    }
+    .kpi-value {
+      margin-top: 6px;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ---------- GCSE Curriculum Spine (11-Band Rail) ---------- */
+    .pathway-list {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .pathway-row {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .pathway-row:last-child { border-bottom: none; }
+    .pathway-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .pathway-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .pathway-subject {
+      font-size: 13px;
+      color: var(--subtle);
+      margin-right: 6px;
+      font-weight: 600;
+    }
+    .pathway-status {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .band-rail {
+      display: grid;
+      grid-template-columns: repeat(11, minmax(0, 1fr));
+      gap: 4px;
+      margin: 10px 0 12px;
+    }
+    .band-cell {
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--subtle);
+      background: var(--surface-soft);
+      border-radius: 5px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .band-cell.is-reached {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #bbf7d0;
+    }
+    .band-cell.is-working {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .chapter-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .chapter-link {
+      font-weight: 600;
+      color: var(--accent-mid);
+    }
+    .chapter-planned {
+      color: var(--subtle);
+    }
+
+    /* ---------- Two-Column Split (Strengths vs Focus Areas) ---------- */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+    .list-clean {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .list-clean li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .list-clean li:first-child { padding-top: 2px; }
+    .list-clean li:last-child { border-bottom: none; padding-bottom: 2px; }
+    .item-main { min-width: 0; }
+    .item-title { font-weight: 600; color: var(--ink); font-size: 14px; }
+    .item-meta { font-size: 13px; color: var(--subtle); margin-top: 2px; }
+    .item-stat { text-align: right; flex-shrink: 0; font-size: 13px; font-weight: 600; }
+
+    /* ---------- Filter Segmented Controls ---------- */
+    .filter-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-soft);
+      border-radius: 9px;
+      border: 1px solid var(--line);
+    }
+    .filter-btn {
+      background: transparent;
+      border: none;
+      padding: 6px 12px;
+      min-height: 34px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* ---------- Clickable Games Directory Table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--subtle);
+      background: #f8fafc;
+      white-space: nowrap;
+    }
+    td.right, th.right { text-align: right; }
+    tbody tr.clickable { cursor: pointer; transition: background 120ms ease; }
+    tbody tr.clickable:hover { background: #f8fafc; }
+    tbody tr.is-current { background: #f0fdf4; }
+    tbody tr.is-focus { background: #fffbeb; }
+
+    /* Semantic state text (color + explicit word, zero pill clutter) */
+    .state-text { font-weight: 600; white-space: nowrap; }
+    .tone-great { color: var(--good); }
+    .tone-good  { color: var(--accent-mid); }
+    .tone-info  { color: var(--info); }
+    .tone-warn  { color: var(--warn); }
+    .tone-alert { color: var(--alert); }
+    .tone-muted { color: var(--subtle); }
+
+    /* Mini progress bar inside table */
+    .bar-track {
+      width: 96px;
+      height: 7px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .bar-fill {
+      display: block;
+      height: 100%;
+      background: var(--accent-mid);
+      border-radius: 999px;
+    }
+    .bar-fill.is-warn { background: var(--warn); }
+    .bar-fill.is-alert { background: var(--alert); }
+
+    /* ---------- Game Switcher & Breadcrumb in Detail View ---------- */
+    .detail-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .select-game {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 8px 12px;
+      min-height: 40px;
+      max-width: 100%;
+    }
+
+    /* ---------- Weekly Chart (SVG) ---------- */
+    .chart-box {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .chart-svg {
+      display: block;
+      width: 100%;
+      max-width: 720px;
+      height: 180px;
+    }
+
+    /* ---------- Home Tips & Notice Blocks ---------- */
+    .notice {
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .notice.is-warn {
+      background: var(--warn-bg);
+      border-color: #fde68a;
+      color: #78350f;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .tip-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .tip-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .tip-body {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--muted);
+    }
+    .empty-state h3 { margin: 0 0 8px; font-size: 16px; color: var(--ink); }
+    .empty-state p { margin: 0 0 16px; font-size: 14px; }
+
+    .tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-mid);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-2 { grid-template-columns: 1fr; }
+      .band-rail { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 12px; gap: 8px; flex-wrap: nowrap; }
+      .brand { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; max-width: 175px; }
+      .topnav { display: none; }
+      .top-actions { gap: 6px; }
+      .top-actions .btn { padding: 7px 10px; min-height: 36px; font-size: 12.5px; }
+      .shell { padding: 18px 12px 48px; }
+      .detail-bar { flex-direction: column; align-items: stretch; }
+      .detail-switch { width: 100%; }
+      .detail-switch select { flex: 1; min-width: 0; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi { padding: 12px 14px; }
+      .kpi-value { font-size: 21px; }
+      .band-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      th, td { padding: 10px 10px; font-size: 13px; }
+      .bar-track { display: none; }
+    }
+
+    /* ---------- Planner, Sensory, Visibility & Device Sync Controls ---------- */
+    .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 10px 0; border-top: 1px solid var(--line); }
+    .ctrl-row:first-of-type { border-top: none; padding-top: 2px; }
+    .ctrl-label { font-weight: 600; font-size: 14px; color: var(--ink); }
+    .ctrl-sub { font-size: 12.5px; color: var(--subtle); margin-top: 2px; }
+    .seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--surface-soft); border-radius: 8px; border: 1px solid var(--line); }
+    .seg button {
+      border: none; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600;
+      padding: 6px 11px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+    }
+    .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(15,23,42,.08); }
+    .toggle-btn {
+      min-width: 66px; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted);
+    }
+    .toggle-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .plan-list { list-style: none; padding: 0; margin: 10px 0 12px; }
+    .plan-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; background: var(--canvas);
+    }
+    .plan-item.is-done { opacity: 0.72; }
+    .plan-add-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .plan-add-row select { flex: 1; min-width: 180px; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 8px; font: inherit; background: var(--surface); }
+    .vis-select {
+      padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: 6px; font: 500 12.5px var(--font);
+      background: var(--surface); color: var(--ink); max-width: 155px;
+    }
+    .sync-box {
+      width: 100%; min-height: 76px; padding: 10px 12px; margin-top: 10px;
+      font: 500 12px/1.4 var(--mono); color: var(--ink); background: var(--canvas);
+      border: 1px solid var(--line-strong); border-radius: 8px; resize: vertical;
+    }
+    .print-only { display: none; }
+    .print-head {
+      border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+    }
+    .print-name-input {
+      padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 8px;
+      font: inherit; min-width: 210px; background: var(--surface); color: var(--ink);
+    }
+
+    /* ---------- Print / Teacher & SENCO Summary ---------- */
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      .topbar, .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .shell { max-width: none; padding: 0; }
+      .panel, .kpi, .pathway-list, .table-wrap, .tip-item {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      a { color: var(--ink); text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="parent-report.html" id="brandLink">Learning Hub · Parent Report</a>
+      <nav class="topnav" aria-label="Report sections">
+        <button type="button" data-nav="overview" class="is-active">Overview</button>
+        <a href="#planner" data-jump="planner">Now &amp; Next</a>
+        <a href="#pathways" data-jump="pathways">GCSE Spine</a>
+        <a href="#games" data-jump="games">Chapters</a>
+        <a href="#tools" data-jump="tools">Sync &amp; Tools</a>
+      </nav>
+      <div class="top-actions">
+        <a class="btn btn-subtle" href="index.html">Home</a>
+        <button type="button" class="btn btn-primary" id="printBtn">Print SENCO Summary</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ==================== VIEW 1: HUB OVERVIEW ==================== -->
+    <div id="overviewView">
+      <div class="print-only">
+        <div class="print-head">
+          <div>
+            <div style="font-size:11px;color:#475569;font-weight:600">LEARNING HUB · PARENT &amp; SENCO / EHCP PROGRESS SUMMARY</div>
+            <h1 style="margin:4px 0 0;font-size:20px" id="printTitle">Learner Progress Summary</h1>
+          </div>
+          <div style="text-align:right;font-size:11px;color:#475569" id="printDateLine"></div>
+        </div>
+      </div>
+
+      <div class="page-head">
+        <div>
+          <div class="meta-line" id="overviewMeta"></div>
+          <h1>Progress &amp; Curriculum Report</h1>
+          <p class="page-sub">Tracks where he is secure, which UK Key Stage bands he is working across (Pre-Key Stage through GCSE), and any focus branches being strengthened gently in the background.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="overviewKpis"></div>
+
+      <div id="impulsiveBanner" class="section" hidden></div>
+
+      <section class="section no-print" id="planner">
+        <div class="section-head">
+          <h2>Now &amp; Next Schedule &amp; Sensory Profile</h2>
+          <p class="section-note">Optional daily structure for guided sessions — leave empty for completely free choice on Home.</p>
+        </div>
+        <div class="split-2">
+          <div class="panel">
+            <div class="section-head" style="margin-bottom:6px">
+              <h3 style="margin:0;font-size:16px">Now &amp; Next (Today’s Plan)</h3>
+              <span class="section-note" id="planStatusText">Free choice mode</span>
+            </div>
+            <p class="section-note">Pick 1–4 activities to show calmly at the top of the Home page. Each step ticks off automatically when he finishes a sitting.</p>
+            <ul class="plan-list" id="planList"></ul>
+            <div class="plan-add-row">
+              <select id="planAddSelect" aria-label="Choose an activity to add to Now and Next"></select>
+              <button type="button" class="btn" id="planAddBtn">Add step</button>
+            </div>
+            <div class="tools-row" style="margin-top:12px">
+              <button type="button" class="btn" id="planSuggestBtn">Suggest from Focus Areas</button>
+              <button type="button" class="btn btn-subtle" id="planClearBtn">Clear plan (Free choice)</button>
+            </div>
+            <div class="ctrl-row" style="margin-top:8px">
+              <div>
+                <div class="ctrl-label">Keep plan across days until finished</div>
+                <div class="ctrl-sub">Off clears automatically each morning.</div>
+              </div>
+              <button type="button" class="toggle-btn" id="planKeepToggle" aria-pressed="false">Off</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="section-head" style="margin-bottom:6px">
+              <h3 style="margin:0;font-size:16px">Child Sensory Profile</h3>
+              <span class="section-note">Applies across every game</span>
+            </div>
+            <div class="ctrl-row">
+              <div>
+                <div class="ctrl-label">Voice speed</div>
+                <div class="ctrl-sub">Calm slow (0.85×) eases auditory processing.</div>
+              </div>
+              <div class="seg" role="group" aria-label="Voice speed">
+                <button type="button" data-voice-rate="0.85" aria-pressed="false">0.85× Calm</button>
+                <button type="button" data-voice-rate="1" aria-pressed="true">1.0× Natural</button>
+              </div>
+            </div>
+            <div class="ctrl-row">
+              <div>
+                <div class="ctrl-label">Sitting length</div>
+                <div class="ctrl-sub">Shorter sittings keep tired days winnable.</div>
+              </div>
+              <div class="seg" role="group" aria-label="Items per sitting">
+                <button type="button" data-sitting-len="5" aria-pressed="false">5</button>
+                <button type="button" data-sitting-len="8" aria-pressed="false">8</button>
+                <button type="button" data-sitting-len="10" aria-pressed="true">10</button>
+              </div>
+            </div>
+            <div class="ctrl-row">
+              <div>
+                <div class="ctrl-label">Extra-calm visuals</div>
+                <div class="ctrl-sub">Matte warm paper canvas, no flying stars or motion.</div>
+              </div>
+              <button type="button" class="toggle-btn" id="calmVisualsToggle" aria-pressed="false">Off</button>
+            </div>
+            <div class="ctrl-row">
+              <div>
+                <div class="ctrl-label">Spacious reading text</div>
+                <div class="ctrl-sub">Wider letter, word and line spacing across pages.</div>
+              </div>
+              <button type="button" class="toggle-btn" id="spaciousTextToggle" aria-pressed="false">Off</button>
+            </div>
+            <div class="ctrl-row">
+              <div>
+                <div class="ctrl-label">Reading ruler</div>
+                <div class="ctrl-sub">Subtle line-highlight band inside reading stories.</div>
+              </div>
+              <button type="button" class="toggle-btn" id="readingRulerToggle" aria-pressed="false">Off</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pathways">
+        <div class="section-head">
+          <h2>UK Curriculum Spine (Pre-Key Stage to GCSE)</h2>
+          <p class="section-note">Spiky profiles are expected — each subject builds chapter by chapter toward Key Stage 4.</p>
+        </div>
+        <div class="pathway-list" id="pathwayList"></div>
+      </section>
+
+      <section class="section">
+        <div class="split-2">
+          <div class="panel">
+            <div class="section-head" style="margin-bottom:8px">
+              <h2>What’s Strong</h2>
+              <span class="section-note">Secure or mastered across days</span>
+            </div>
+            <ul class="list-clean" id="strengthsList"></ul>
+          </div>
+          <div class="panel">
+            <div class="section-head" style="margin-bottom:8px">
+              <h2>Focus Areas</h2>
+              <span class="section-note">Prioritised gently in reviews</span>
+            </div>
+            <ul class="list-clean" id="focusList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="kitchenTable">
+        <div class="section-head">
+          <h2>This Week at the Kitchen Table</h2>
+          <p class="section-note">Short 2-minute off-screen activities matched to his current focus areas and working stages.</p>
+        </div>
+        <div class="tips-grid" id="kitchenGrid"></div>
+      </section>
+
+      <section class="section" id="games">
+        <div class="section-head">
+          <h2>All Chapters &amp; Visibility</h2>
+          <div class="filter-bar no-print" role="group" aria-label="Filter games by type">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="ladder" aria-pressed="false">Ladder</button>
+            <button type="button" class="filter-btn" data-filter="standalone" aria-pressed="false">Standalone</button>
+            <button type="button" class="filter-btn" data-filter="started" aria-pressed="false">Started</button>
+          </div>
+        </div>
+        <p class="section-note" style="margin-bottom:12px">Mastered chapters move gently into a tucked-away Completed shelf; newer chapters auto-unlock when prerequisites are secure. You can override any chapter on the right.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Chapter</th>
+                <th>UK Band</th>
+                <th>Where He Is</th>
+                <th class="right">Recent</th>
+                <th class="right">All-time</th>
+                <th>Focus</th>
+                <th class="no-print">Child View</th>
+              </tr>
+            </thead>
+            <tbody id="gamesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section no-print" id="tools">
+        <div class="section-head">
+          <h2>SENCO Print Options, Device Sync &amp; Backup</h2>
+          <p class="section-note">Everything stays privately in this browser unless you choose to transfer or print.</p>
+        </div>
+        <div class="split-2">
+          <div class="panel">
+            <h3 style="margin:0 0 6px;font-size:15px">Move to Another Device (Sync Code)</h3>
+            <p class="section-note">Copy a checksum-verified code to move stars, levels, and sensory settings between a Chromebook and tablet with no account needed.</p>
+            <div class="tools-row" style="margin-top:10px">
+              <button type="button" class="btn btn-primary" id="makeSyncBtn">Create sync code</button>
+              <button type="button" class="btn" id="copySyncBtn" hidden>Copy code</button>
+            </div>
+            <textarea id="syncCodeBox" class="sync-box" placeholder="Click Create sync code above, or paste a code from another device here…"></textarea>
+            <div class="tools-row" style="margin-top:8px">
+              <button type="button" class="btn" id="mergeSyncBtn">Import &amp; merge</button>
+              <button type="button" class="btn btn-subtle" id="replaceSyncBtn">Replace this device</button>
+            </div>
+            <p class="status-msg" id="syncMsg" hidden></p>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin:0 0 6px;font-size:15px">Teacher / EHCP Print Label</h3>
+            <p class="section-note">Optional name shown strictly on the printed report — never saved to browser storage.</p>
+            <div class="tools-row" style="margin-top:10px">
+              <input type="text" id="printNameInput" class="print-name-input" placeholder="Learner name (print only)" maxlength="40" autocomplete="off">
+              <button type="button" class="btn btn-primary" id="printBtn2">Print Summary</button>
+            </div>
+
+            <h3 style="margin:18px 0 6px;font-size:15px">Testing &amp; JSON Backup</h3>
+            <p class="section-note" id="testingState">Checking…</p>
+            <p class="section-note" id="backupInfo" style="margin-top:4px">Loading…</p>
+            <div class="tools-row" style="margin-top:10px">
+              <button type="button" class="btn" id="testOnBtn">Start testing (3h)</button>
+              <button type="button" class="btn" id="testOffBtn" hidden>Stop testing</button>
+              <button type="button" class="btn" id="exportBtn">Save JSON</button>
+              <label class="btn" for="importFile">Load JSON</label>
+              <input type="file" id="importFile" accept=".json,application/json" hidden>
+            </div>
+            <p class="status-msg" id="backupMsg" hidden></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 2: PER-GAME DEEP-DIVE REPORT ==================== -->
+    <div id="detailView" hidden>
+      <div class="detail-bar no-print">
+        <button type="button" class="btn" id="backOverviewBtn">← All Games</button>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <label for="gameSelect" class="section-note">Switch game:</label>
+          <select id="gameSelect" class="select-game"></select>
+          <a class="btn btn-primary" id="openGameLink" href="#">Open Game</a>
+        </div>
+      </div>
+
+      <div class="page-head">
+        <div>
+          <div class="meta-line" id="detailMeta"></div>
+          <h1 id="detailTitle">Game Report</h1>
+          <p class="page-sub" id="detailHeadline"></p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="detailKpis"></div>
+
+      <section class="section" id="detailFocusSection" hidden>
+        <div class="section-head">
+          <h2>Active Focus Areas &amp; Tricky Patterns</h2>
+          <p class="section-note">Prioritised gently in reviews until he clears 4 of 5 across 2+ days.</p>
+        </div>
+        <div class="split-2" id="detailFocusGrid"></div>
+      </section>
+
+      <section class="section" id="detailStagesSection">
+        <div class="section-head">
+          <h2 id="detailStagesHeading">Stage-by-Stage Mastery</h2>
+          <p class="section-note" id="detailStagesNote">Recent accuracy (last 10) shown beside all-time so growth stands out.</p>
+        </div>
+        <div class="table-wrap">
+          <table id="detailStagesTable"></table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="split-2">
+          <div class="panel">
+            <div class="section-head" style="margin-bottom:8px">
+              <h2>Progress Over Time</h2>
+              <span class="section-note">Weekly first-try accuracy</span>
+            </div>
+            <div class="chart-box" id="detailChart"></div>
+          </div>
+          <div class="panel">
+            <div class="section-head" style="margin-bottom:8px">
+              <h2>What’s Next on the Pathway</h2>
+              <span class="section-note">Towards Key Stage 4 (GCSE)</span>
+            </div>
+            <div id="detailPathway"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>How to Help at Home</h2>
+          <p class="section-note">Everyday off-screen prompts matched to his current stage and focus branches.</p>
+        </div>
+        <div class="tips-grid" id="detailTips"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="kit/hub-core.js?v=1"></script>
+  <script src="kit/kit.js?v=12"></script>
+  <script src="kit/curriculum.js?v=2"></script>
+  <script>
+    (function () {
+      'use strict';
+      var esc = Kit.esc;
+      var C = window.Curriculum;
+      var activeFilter = 'all';
+      var currentGame = null;
+      var hubCache = null;
+
+      function fmtDate(iso) {
+        if (!iso) return '—';
+        var d = new Date(iso);
+        if (isNaN(d)) return String(iso).slice(0, 10);
+        return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+      }
+      function fmtSec(ms) {
+        if (!ms) return '—';
+        return (ms / 1000).toFixed(1) + 's';
+      }
+      function fmtPct(v) { return v == null ? '—' : v + '%'; }
+
+      function getParam(name) {
+        try { return new URLSearchParams(window.location.search).get(name) || ''; } catch (e) { return ''; }
+      }
+
+      function setRoute(gameAct) {
+        currentGame = gameAct || null;
+        try {
+          var url = new URL(window.location.href);
+          if (currentGame) url.searchParams.set('game', currentGame);
+          else url.searchParams.delete('game');
+          window.history.pushState({ game: currentGame }, '', url.toString());
+        } catch (e) {}
+        render();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      window.addEventListener('popstate', function () {
+        currentGame = getParam('game') || null;
+        render();
+      });
+
+      /* ---------- Render Overview ---------- */
+      function renderOverview(hub) {
+        var totalStars = Kit.starSummary().total;
+        var startedGames = Object.keys(hub.games).filter(function (k) { return hub.games[k].started; }).length;
+        var totalStagesMastered = Object.keys(hub.games).reduce(function (s, k) { return s + (hub.games[k].masteredCount || 0); }, 0);
+
+        document.getElementById('overviewMeta').innerHTML =
+          '<span>Updated ' + esc(fmtDate(new Date().toISOString())) + '</span>' +
+          '<span aria-hidden="true">·</span>' +
+          '<span>' + totalStars + ' stars earned</span>' +
+          '<span aria-hidden="true">·</span>' +
+          '<span>' + startedGames + ' of ' + Object.keys(hub.games).length + ' activities started</span>';
+
+        document.getElementById('overviewKpis').innerHTML =
+          '<div class="kpi"><div class="kpi-label">Active days this week</div>' +
+            '<div class="kpi-value num">' + hub.daysThisWeek + ' / 7</div>' +
+            '<div class="kpi-sub">' + hub.activeDaysCount + ' total active ' + (hub.activeDaysCount === 1 ? 'day' : 'days') + '</div></div>' +
+          '<div class="kpi"><div class="kpi-label">This week’s accuracy</div>' +
+            '<div class="kpi-value num">' + fmtPct(hub.weekPct) + '</div>' +
+            '<div class="kpi-sub">' + (hub.weekTried ? hub.weekFirst + ' of ' + hub.weekTried + ' right first time' : 'No items yet this week') + '</div></div>' +
+          '<div class="kpi"><div class="kpi-label">Secure &amp; mastered stages</div>' +
+            '<div class="kpi-value num">' + totalStagesMastered + '</div>' +
+            '<div class="kpi-sub">Across progressive ladder games</div></div>' +
+          '<div class="kpi"><div class="kpi-label">Active focus areas</div>' +
+            '<div class="kpi-value num">' + hub.focusAreas.length + '</div>' +
+            '<div class="kpi-sub">' + (hub.focusAreas.length ? 'Practised gently in reviews' : 'All current branches clear') + '</div></div>';
+
+        var impEl = document.getElementById('impulsiveBanner');
+        if (hub.weekImpulsive > 0) {
+          impEl.hidden = false;
+          impEl.innerHTML = '<div class="notice is-warn"><strong>Pacing note:</strong> Fast or rapid tapping was spotted on <span class="num">' +
+            hub.weekImpulsive + '</span> ' + (hub.weekImpulsive === 1 ? 'item' : 'items') +
+            ' this week. The hub paused calmly and kept those taps out of his level and accuracy so lucky clicks don’t push him ahead too early. Shorter sittings or a sensory break can help.</div>';
+        } else {
+          impEl.hidden = true;
+        }
+
+        // Pathways rail (11 UK bands Pre-KS -> GCSE Higher)
+        document.getElementById('pathwayList').innerHTML = hub.pathways.map(function (pw) {
+          var secureOrder = pw.highestSecureBand ? pw.highestSecureBand.order : -1;
+          var workOrder = pw.workingBand ? pw.workingBand.order : -1;
+          var statusText = pw.workingBand
+            ? ('Working at ' + pw.workingBand.name + (pw.highestSecureBand ? ' · Secure to ' + pw.highestSecureBand.short : ''))
+            : 'Not started yet';
+
+          var rail = hub.bands.map(function (b) {
+            var cls = 'band-cell';
+            if (b.order === workOrder) cls += ' is-working';
+            else if (secureOrder >= 0 && b.order <= secureOrder) cls += ' is-reached';
+            return '<div class="' + cls + '" title="' + esc(b.name + ' (' + b.ks + ')') + '">' + esc(b.short) + '</div>';
+          }).join('');
+
+          var chaps = pw.chapters.map(function (ch) {
+            var rangeLabel = C.bandInfo(ch.range[0]).short + '–' + C.bandInfo(ch.range[1]).short;
+            if (ch.live && ch.activity) {
+              return '<a class="chapter-link" href="?game=' + encodeURIComponent(ch.activity) + '" data-open-game="' + esc(ch.activity) + '">' +
+                esc(ch.title) + ' (' + esc(rangeLabel) + ')</a>';
+            }
+            return '<span class="chapter-planned">' + esc(ch.title) + ' (' + esc(rangeLabel) + ', planned)</span>';
+          }).join('<span aria-hidden="true">→</span>');
+
+          return '<div class="pathway-row">' +
+            '<div class="pathway-top">' +
+              '<div><span class="pathway-subject">' + esc(pw.subject) + '</span><span class="pathway-title">' + esc(pw.name) + '</span></div>' +
+              '<div class="pathway-status">' + esc(statusText) + '</div>' +
+            '</div>' +
+            '<div class="band-rail" aria-label="UK curriculum progression from Pre-Key Stage to GCSE Higher">' + rail + '</div>' +
+            '<div class="chapter-line">' + chaps + '</div>' +
+          '</div>';
+        }).join('');
+
+        // Strengths
+        var strEl = document.getElementById('strengthsList');
+        if (hub.strengths.length) {
+          strEl.innerHTML = hub.strengths.map(function (s) {
+            return '<li>' +
+              '<div class="item-main"><div class="item-title"><a href="?game=' + encodeURIComponent(s.activity) + '" data-open-game="' + esc(s.activity) + '">' +
+                esc(s.name) + '</a></div>' +
+                '<div class="item-meta">' + esc(s.gameTitle) + (s.band ? ' · ' + esc(s.band) : '') + ' · ' + esc(s.state) + '</div></div>' +
+              '<div class="item-stat num tone-great">' + fmtPct(s.pct) + '</div>' +
+            '</li>';
+          }).join('');
+        } else {
+          strEl.innerHTML = '<li class="item-meta">Strengths appear here as he completes stages and holds them across days.</li>';
+        }
+
+        // Focus areas
+        var focEl = document.getElementById('focusList');
+        if (hub.focusAreas.length) {
+          focEl.innerHTML = hub.focusAreas.map(function (f) {
+            return '<li>' +
+              '<div class="item-main"><div class="item-title"><a href="?game=' + encodeURIComponent(f.activity) + '" data-open-game="' + esc(f.activity) + '">' +
+                esc(f.name) + '</a></div>' +
+                '<div class="item-meta">' + esc(f.gameTitle) + ' · ' + esc(C.bandInfo(f.band).short) + ' · ' + esc(f.reason) + '</div></div>' +
+              '<div class="item-stat num tone-warn">' + fmtPct(f.recPct) + '</div>' +
+            '</li>';
+          }).join('');
+        } else {
+          focEl.innerHTML = '<li class="item-meta">No focus branches flagged right now. Any tricky branch will appear here automatically and be woven into reviews.</li>';
+        }
+
+        // Kitchen Table real-world coaching tips
+        var kitIdeas = window.HubCore && HubCore.kitchenTableIdeas ? HubCore.kitchenTableIdeas(hub) : [];
+        document.getElementById('kitchenGrid').innerHTML = kitIdeas.map(function (tip) {
+          return '<div class="tip-item">' +
+            '<div class="tip-title">' + esc(tip.title) + ' <span class="tone-muted" style="font-weight:500">· ' + esc(tip.minutes) + '</span></div>' +
+            '<p class="tip-body">' + esc(tip.text) + '</p>' +
+            (tip.linkedTo ? '<div class="item-meta" style="margin-top:6px">Matched to: ' + esc(tip.linkedTo) + '</div>' : '') +
+          '</div>';
+        }).join('');
+
+        // Print-only SENCO / EHCP summary header
+        var nameInput = document.getElementById('printNameInput');
+        var learnerName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : '';
+        document.getElementById('printTitle').textContent = learnerName ? (learnerName + ' — Progress Summary') : 'Learner Progress Summary';
+        document.getElementById('printDateLine').textContent = 'Printed ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+        renderPlanner(hub);
+        renderSensoryControls();
+        renderGamesTable(hub);
+      }
+
+      var GAME_EMOJIS = {
+        'maths/addition.html': '➕', 'maths/subtraction.html': '➖', 'maths/more-or-less.html': '⚖️',
+        'maths/time-studio.html': '🕐', 'maths/patterns.html': '🧩', 'maths/tally-charts.html': '📊',
+        'maths/place-value.html': '🧱', 'maths/uk-coins.html': '🪙',
+        'writing/sentence-studio.html': '🧱', 'writing/describing-studio.html': '🎨',
+        'questions/ask-and-find-out.html': '🦉', 'reading/reading-detective.html': '🔍',
+        'story-time/story.html': '📺', 'science/planets.html': '🪐', 'science/habitats.html': '🌿',
+        'geography/world-explorer.html': '🌍'
+      };
+
+      function renderPlanner(hub) {
+        var plan = Kit.getPlan();
+        var listEl = document.getElementById('planList');
+        var statusEl = document.getElementById('planStatusText');
+        var sel = document.getElementById('planAddSelect');
+        var keepBtn = document.getElementById('planKeepToggle');
+
+        sel.innerHTML = Object.keys(hub.games).map(function (act) {
+          var g = hub.games[act];
+          return '<option value="' + esc(act) + '">' + esc((GAME_EMOJIS[act] || '⭐') + ' ' + g.section + ' · ' + g.title) + '</option>';
+        }).join('');
+
+        if (!plan || !plan.steps || !plan.steps.length) {
+          statusEl.textContent = 'Free choice mode';
+          listEl.innerHTML = '<li class="section-note" style="padding:6px 2px">No plan set — the Home screen shows free choice with no schedule bar.</li>';
+          keepBtn.setAttribute('aria-pressed', 'false');
+          keepBtn.textContent = 'Off';
+        } else {
+          var doneN = plan.steps.filter(function (s) { return s.done; }).length;
+          statusEl.textContent = doneN === plan.steps.length ? 'All done today' : (doneN + ' of ' + plan.steps.length + ' done');
+          keepBtn.setAttribute('aria-pressed', plan.keepUntilDone ? 'true' : 'false');
+          keepBtn.textContent = plan.keepUntilDone ? 'On' : 'Off';
+          listEl.innerHTML = plan.steps.map(function (st, idx) {
+            return '<li class="plan-item' + (st.done ? ' is-done' : '') + '">' +
+              '<div><strong>' + (idx + 1) + '. ' + esc(st.emoji || '⭐') + ' ' + esc(st.title) + '</strong>' +
+                '<span class="item-meta"> · ' + (st.done ? '✓ Done' : (idx === 0 ? 'Now' : 'Next')) + '</span></div>' +
+              '<button type="button" class="btn btn-subtle" data-remove-step="' + idx + '" aria-label="Remove ' + esc(st.title) + '">Remove</button>' +
+            '</li>';
+          }).join('');
+        }
+      }
+
+      function renderSensoryControls() {
+        var s = Kit.sensory();
+        document.querySelectorAll('[data-voice-rate]').forEach(function (btn) {
+          var v = Number(btn.getAttribute('data-voice-rate'));
+          btn.setAttribute('aria-pressed', Math.abs(v - s.voiceRate) < 0.05 ? 'true' : 'false');
+        });
+        document.querySelectorAll('[data-sitting-len]').forEach(function (btn) {
+          var v = Number(btn.getAttribute('data-sitting-len'));
+          btn.setAttribute('aria-pressed', v === s.sittingLength ? 'true' : 'false');
+        });
+        function syncToggle(id, on) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.setAttribute('aria-pressed', on ? 'true' : 'false');
+          el.textContent = on ? 'On' : 'Off';
+        }
+        syncToggle('calmVisualsToggle', s.calmVisuals);
+        syncToggle('spaciousTextToggle', s.spaciousText);
+        syncToggle('readingRulerToggle', s.readingRuler);
+      }
+
+      function renderGamesTable(hub) {
+        var store = Kit.rawStore();
+        var rows = Object.keys(hub.games).map(function (k) { return hub.games[k]; }).filter(function (rep) {
+          if (activeFilter === 'ladder') return rep.kind === 'ladder';
+          if (activeFilter === 'standalone') return rep.kind !== 'ladder';
+          if (activeFilter === 'started') return rep.started;
+          return true;
+        });
+
+        var body = document.getElementById('gamesBody');
+        if (!rows.length) {
+          body.innerHTML = '<tr><td colspan="7" class="empty-state">No chapters match this filter yet.</td></tr>';
+          return;
+        }
+
+        body.innerHTML = rows.map(function (rep) {
+          var rangeStr = rep.rangeInfo ? (rep.rangeInfo[0].short + ' → ' + rep.rangeInfo[1].short) : '—';
+          var whereStr = !rep.started
+            ? '<span class="tone-muted">Not started</span>'
+            : rep.expert
+              ? '<span class="state-text tone-great">All ' + rep.stages.length + ' stages complete</span>'
+              : rep.currentStage
+                ? 'Stage ' + rep.currentStage.n + ' of ' + rep.stages.length + ': ' + esc(rep.currentStage.name) +
+                  ' <span class="tone-muted">(' + esc(rep.currentStage.bandInfo.short) + ')</span>'
+                : rep.deckSummary
+                  ? rep.deckSummary.mastered + ' of ' + rep.deckSummary.total + ' cards mastered'
+                  : rep.totalTried + ' items · ' + rep.activeDays.length + ' ' + (rep.activeDays.length === 1 ? 'day' : 'days');
+
+          var focusStr = rep.focusAreas.length
+            ? '<span class="state-text tone-warn">' + rep.focusAreas.length + ' focus ' + (rep.focusAreas.length === 1 ? 'area' : 'areas') + '</span>'
+            : (rep.started ? '<span class="tone-muted">On track</span>' : '<span class="tone-muted">—</span>');
+
+          var vis = C.chapterVisibility(rep.activity, store);
+          var visLabel = vis.status === 'completed' ? 'Completed shelf' : (vis.status === 'locked' ? 'Hidden until unlocked' : 'Active');
+          var ov = vis.override || 'auto';
+
+          return '<tr class="clickable" data-open-game="' + esc(rep.activity) + '">' +
+            '<td><a href="?game=' + encodeURIComponent(rep.activity) + '" data-open-game="' + esc(rep.activity) + '" style="font-weight:700;color:var(--ink)">' +
+              esc(rep.title) + '</a><div class="item-meta">' + esc(rep.section) + ' · ' + (rep.kind === 'ladder' ? 'Ladder' : rep.kind === 'deck' ? 'Knowledge Deck' : 'Standalone') + '</div></td>' +
+            '<td class="num">' + esc(rangeStr) + '</td>' +
+            '<td>' + whereStr + '</td>' +
+            '<td class="right num">' + fmtPct(rep.recentPct) + '</td>' +
+            '<td class="right num">' + fmtPct(rep.allTimePct) + '</td>' +
+            '<td>' + focusStr + '</td>' +
+            '<td class="no-print" data-stop-row>' +
+              '<select class="vis-select" data-vis-act="' + esc(rep.activity) + '" aria-label="Visibility for ' + esc(rep.title) + '">' +
+                '<option value="auto"' + (ov === 'auto' ? ' selected' : '') + '>Auto (' + esc(visLabel) + ')</option>' +
+                '<option value="active"' + (ov === 'active' ? ' selected' : '') + '>Keep active</option>' +
+                '<option value="completed"' + (ov === 'completed' ? ' selected' : '') + '>Completed shelf</option>' +
+                '<option value="locked"' + (ov === 'locked' ? ' selected' : '') + '>Hide from child</option>' +
+              '</select>' +
+              '<div class="item-meta" style="margin-top:3px">' + esc(vis.reason) + '</div>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      /* ---------- Render Per-Game Deep-Dive Report ---------- */
+      function renderDetail(hub, act) {
+        var rep = hub.games[act] || C.summarizeGame(act, Kit.rawStore());
+        var select = document.getElementById('gameSelect');
+        select.innerHTML = Object.keys(hub.games).map(function (k) {
+          var g = hub.games[k];
+          return '<option value="' + esc(k) + '"' + (k === act ? ' selected' : '') + '>' + esc(g.section + ' · ' + g.title) + '</option>';
+        }).join('');
+
+        document.getElementById('openGameLink').href = Kit.url(rep.activity);
+        document.getElementById('detailTitle').textContent = rep.title;
+        document.getElementById('detailHeadline').textContent = rep.headline;
+
+        var rangeStr = rep.rangeInfo ? (rep.rangeInfo[0].name + ' → ' + rep.rangeInfo[1].name) : '';
+        document.getElementById('detailMeta').innerHTML =
+          '<span>' + esc(rep.section) + '</span>' +
+          '<span aria-hidden="true">·</span>' +
+          '<span>' + (rep.kind === 'ladder' ? 'Progressive ladder' : 'Standalone activity') + '</span>' +
+          (rangeStr ? '<span aria-hidden="true">·</span><span>UK Curriculum: ' + esc(rangeStr) + '</span>' : '');
+
+        var growthNote = (rep.recentPct != null && rep.allTimePct != null)
+          ? (rep.recentPct > rep.allTimePct + 4 ? 'Trending up from ' + rep.allTimePct + '% all-time'
+            : rep.recentPct < rep.allTimePct - 6 ? 'Dipping slightly vs ' + rep.allTimePct + '% all-time'
+            : 'Steady with ' + rep.allTimePct + '% all-time')
+          : (rep.totalTried ? rep.totalFirst + ' of ' + rep.totalTried + ' right first time' : 'No attempts logged yet');
+
+        document.getElementById('detailKpis').innerHTML =
+          '<div class="kpi"><div class="kpi-label">Working UK Band</div>' +
+            '<div class="kpi-value">' + esc(rep.workingBand ? rep.workingBand.name : 'Not started') + '</div>' +
+            '<div class="kpi-sub">' + (rep.highestSecureBand ? 'Secure up to ' + esc(rep.highestSecureBand.name) : 'Building first band') + '</div></div>' +
+          '<div class="kpi"><div class="kpi-label">Recent accuracy</div>' +
+            '<div class="kpi-value num">' + fmtPct(rep.recentPct != null ? rep.recentPct : rep.allTimePct) + '</div>' +
+            '<div class="kpi-sub">' + esc(growthNote) + '</div></div>' +
+          '<div class="kpi"><div class="kpi-label">Consistency</div>' +
+            '<div class="kpi-value num">' + rep.activeDays.length + (rep.activeDays.length === 1 ? ' day' : ' days') + '</div>' +
+            '<div class="kpi-sub">' + rep.totalTried + ' total items · ' + rep.daysThisWeek + ' ' + (rep.daysThisWeek === 1 ? 'day' : 'days') + ' this week</div></div>' +
+          '<div class="kpi"><div class="kpi-label">Calm pacing</div>' +
+            '<div class="kpi-value num">' + (rep.avgMs ? fmtSec(rep.avgMs) : (rep.impulsiveTotal ? rep.impulsiveTotal + ' fast' : 'Calm')) + '</div>' +
+            '<div class="kpi-sub">' + (rep.impulsiveTotal ? rep.impulsiveTotal + ' rapid-tap resets (excluded)' : 'Avg response time · no rushing') + '</div></div>';
+
+        // Focus areas & tricky patterns
+        var focusSec = document.getElementById('detailFocusSection');
+        if (rep.focusAreas.length || rep.trickyPatterns.length || rep.recentErrors.length) {
+          focusSec.hidden = false;
+          var leftHtml = '<div class="panel"><h3 style="margin:0 0 8px;font-size:15px">Focus Branches</h3>';
+          if (rep.focusAreas.length) {
+            leftHtml += '<ul class="list-clean">' + rep.focusAreas.map(function (f) {
+              return '<li><div class="item-main"><div class="item-title">' + esc(f.name) + '</div>' +
+                '<div class="item-meta">' + esc(C.bandInfo(f.band).name) + ' · ' + esc(f.reason) + '</div></div>' +
+                '<div class="item-stat num tone-warn">' + fmtPct(f.recPct) + '</div></li>';
+            }).join('') + '</ul>';
+          } else {
+            leftHtml += '<p class="section-note">No focus branches are holding him back in this game right now.</p>';
+          }
+          leftHtml += '</div>';
+
+          var rightHtml = '<div class="panel"><h3 style="margin:0 0 8px;font-size:15px">Tricky Patterns &amp; Recent Misses</h3>';
+          if (rep.trickyPatterns.length) {
+            rightHtml += '<ul class="list-clean">' + rep.trickyPatterns.map(function (p) {
+              var label = p.errorType ? p.errorType.replace(/[-_]+/g, ' ') : p.skill;
+              var ex = p.examples.length ? ('Examples: ' + p.examples.join(' · ')) : p.skill;
+              return '<li><div class="item-main"><div class="item-title">' + esc(label) + '</div>' +
+                '<div class="item-meta">' + esc(ex) + '</div></div>' +
+                '<div class="item-stat num tone-alert">' + p.count + '×</div></li>';
+            }).join('') + '</ul>';
+          } else {
+            rightHtml += '<p class="section-note">Detailed mistake patterns will appear here automatically as he plays.</p>';
+          }
+          rightHtml += '</div>';
+          document.getElementById('detailFocusGrid').innerHTML = leftHtml + rightHtml;
+        } else {
+          focusSec.hidden = true;
+        }
+
+        // Stages table (Ladder games) OR Skills table (Standalone games)
+        var tbl = document.getElementById('detailStagesTable');
+        if (rep.stages.length) {
+          document.getElementById('detailStagesHeading').textContent = 'Stage-by-Stage Mastery (' + rep.masteredCount + ' of ' + rep.stages.length + ' secure)';
+          document.getElementById('detailStagesNote').textContent = 'Shows each stage’s UK Band, SEND mastery state, recent vs. all-time accuracy, and spaced review schedule.';
+          tbl.innerHTML =
+            '<thead><tr><th>#</th><th>Stage</th><th>UK Band</th><th>Mastery State</th><th class="right">Recent</th><th class="right">All-time</th><th class="right">Days</th><th>Next review</th></tr></thead>' +
+            '<tbody>' + rep.stages.map(function (s) {
+              var cls = s.focus ? 'is-focus' : (s.current ? 'is-current' : '');
+              var fillCls = s.recPct != null && s.recPct < 65 ? 'is-alert' : (s.recPct != null && s.recPct < 80 ? 'is-warn' : '');
+              var bar = s.recPct != null
+                ? '<span class="bar-track" aria-hidden="true"><span class="bar-fill ' + fillCls + '" style="width:' + s.recPct + '%"></span></span>'
+                : '';
+              var curNote = s.current ? ' · Current' : (s.skipped ? ' · Checking via reviews' : '');
+              return '<tr class="' + cls + '">' +
+                '<td class="num">' + s.n + '</td>' +
+                '<td><strong>' + esc(s.name) + '</strong><span class="item-meta">' + esc(curNote) + '</span></td>' +
+                '<td class="num">' + esc(s.bandInfo.short) + '</td>' +
+                '<td><span class="state-text tone-' + esc(s.state.tone) + '">' + esc(s.state.label) + '</span></td>' +
+                '<td class="right num">' + bar + fmtPct(s.recPct) + '</td>' +
+                '<td class="right num">' + (s.tried ? (s.allPct + '% (' + s.first + '/' + s.tried + ')') : '—') + '</td>' +
+                '<td class="right num">' + (s.days || '—') + '</td>' +
+                '<td class="num">' + esc(s.nextDue ? fmtDate(s.nextDue) : (s.passed ? 'Scheduled' : '—')) + '</td>' +
+              '</tr>';
+            }).join('') + '</tbody>';
+        } else {
+          document.getElementById('detailStagesHeading').textContent = 'Skill & Topic Breakdown';
+          document.getElementById('detailStagesNote').textContent = 'Standalone activity — tracks mastery per skill without a fixed stage ladder.';
+          if (rep.skills.length) {
+            tbl.innerHTML =
+              '<thead><tr><th>Skill / Topic</th><th>Mastery State</th><th class="right">Recent</th><th class="right">All-time</th><th class="right">Items</th></tr></thead>' +
+              '<tbody>' + rep.skills.map(function (sk) {
+                return '<tr>' +
+                  '<td><strong>' + esc(sk.name) + '</strong></td>' +
+                  '<td><span class="state-text tone-' + esc(sk.state.tone) + '">' + esc(sk.state.label) + '</span></td>' +
+                  '<td class="right num">' + fmtPct(sk.recPct) + '</td>' +
+                  '<td class="right num">' + fmtPct(sk.allPct) + '</td>' +
+                  '<td class="right num">' + sk.first + ' / ' + sk.tried + '</td>' +
+                '</tr>';
+              }).join('') + '</tbody>';
+          } else {
+            tbl.innerHTML = '<tbody><tr><td class="empty-state">No attempts logged yet for this activity.</td></tr></tbody>';
+          }
+        }
+
+        // Weekly accuracy SVG chart
+        renderWeeklyChart(rep.weeks);
+
+        // Pathway context toward GCSE
+        var pwBox = document.getElementById('detailPathway');
+        var pw = rep.manifest ? hub.pathways.filter(function (p) { return p.id === rep.manifest.pathway; })[0] : null;
+        if (pw) {
+          pwBox.innerHTML =
+            '<p style="margin:0 0 10px;font-size:14px;color:var(--muted)"><strong>' + esc(pw.subject + ': ' + pw.name) + '</strong> — ' + esc(pw.goal) + '.</p>' +
+            '<ul class="list-clean">' + pw.chapters.map(function (ch) {
+              var isThis = ch.activity === rep.activity;
+              var range = C.bandInfo(ch.range[0]).short + '–' + C.bandInfo(ch.range[1]).short;
+              return '<li><div class="item-main"><div class="item-title">' +
+                (isThis ? esc(ch.title) + ' (this game)' : (ch.live && ch.activity
+                  ? '<a href="?game=' + encodeURIComponent(ch.activity) + '" data-open-game="' + esc(ch.activity) + '">' + esc(ch.title) + '</a>'
+                  : '<span class="tone-muted">' + esc(ch.title) + '</span>')) +
+                '</div></div><div class="item-stat num ' + (isThis ? 'tone-good' : 'tone-muted') + '">' + esc(range) + '</div></li>';
+            }).join('') + '</ul>';
+        } else {
+          pwBox.innerHTML = '<p class="section-note">' + esc((rep.manifest && rep.manifest.nextChapter) ? 'Next chapter: ' + rep.manifest.nextChapter : 'Part of the Learning Hub curriculum.') + '</p>';
+        }
+
+        // Home tips
+        var tipsEl = document.getElementById('detailTips');
+        if (rep.homeTips.length) {
+          tipsEl.innerHTML = rep.homeTips.map(function (t) {
+            return '<div class="tip-item"><div class="tip-title">' + esc(t.title) + '</div><p class="tip-body">' + esc(t.text) + '</p></div>';
+          }).join('');
+        } else {
+          tipsEl.innerHTML = '<div class="tip-item"><div class="tip-title">Keep it calm and short</div><p class="tip-body">Short 10-item sittings across several days build stronger retention than one long session.</p></div>';
+        }
+      }
+
+      function renderWeeklyChart(weeks) {
+        var box = document.getElementById('detailChart');
+        if (!weeks || !weeks.length) {
+          box.innerHTML = '<div class="empty-state" style="padding:20px 8px"><p style="margin:0">Weekly trend appears once he plays across a few sittings.</p></div>';
+          return;
+        }
+        var W = 520, H = 168, padL = 36, padR = 16, padT = 16, padB = 34;
+        var innerW = W - padL - padR, innerH = H - padT - padB;
+        var n = weeks.length;
+        var barW = Math.min(44, Math.max(18, Math.floor(innerW / Math.max(n, 4)) - 14));
+        var stepX = innerW / Math.max(n, 1);
+
+        // 80% target line
+        var y80 = padT + innerH * 0.2;
+        var svg = '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Weekly first-try accuracy chart">';
+        svg += '<line x1="' + padL + '" y1="' + y80 + '" x2="' + (W - padR) + '" y2="' + y80 + '" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>';
+        svg += '<text x="' + (padL - 6) + '" y="' + (y80 + 4) + '" text-anchor="end" font-size="10" fill="#64748b" font-family="IBM Plex Mono, monospace">80%</text>';
+        svg += '<line x1="' + padL + '" y1="' + (padT + innerH) + '" x2="' + (W - padR) + '" y2="' + (padT + innerH) + '" stroke="#e2e8f0" stroke-width="1"/>';
+
+        weeks.forEach(function (w, i) {
+          var cx = padL + stepX * i + stepX / 2;
+          var h = Math.max(4, Math.round(innerH * (w.pct / 100)));
+          var y = padT + innerH - h;
+          var fill = w.pct >= 80 ? '#2d6a4f' : (w.pct >= 65 ? '#b45309' : '#b91c1c');
+          svg += '<rect x="' + (cx - barW / 2) + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="4" fill="' + fill + '"/>';
+          svg += '<text x="' + cx + '" y="' + Math.max(12, y - 5) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a" font-family="IBM Plex Mono, monospace">' + w.pct + '%</text>';
+          svg += '<text x="' + cx + '" y="' + (H - 14) + '" text-anchor="middle" font-size="10" fill="#64748b">' + esc(fmtDate(w.week)) + '</text>';
+          svg += '<text x="' + cx + '" y="' + (H - 2) + '" text-anchor="middle" font-size="9" fill="#94a3b8" font-family="IBM Plex Mono, monospace">' + w.tried + ' items</text>';
+        });
+        svg += '</svg>';
+        box.innerHTML = svg;
+      }
+
+      /* ---------- Tools (Testing & Backup) ---------- */
+      function renderTools() {
+        var until = Kit.testingUntil();
+        document.getElementById('testingState').textContent = until
+          ? 'Testing is ON until ' + new Date(until).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' }) + ' — nothing is saved.'
+          : 'Testing is off: stars, mastery and reports save normally.';
+        document.getElementById('testOnBtn').hidden = !!until;
+        document.getElementById('testOffBtn').hidden = !until;
+
+        var last = Kit.setting('backup:last');
+        var days = last ? Math.floor((Date.now() - new Date(last).getTime()) / 86400000) : null;
+        document.getElementById('backupInfo').textContent = last
+          ? 'Last backup saved ' + (days === 0 ? 'today.' : days === 1 ? 'yesterday.' : days + ' days ago.')
+          : 'No backup saved on this device yet.';
+      }
+
+      function render() {
+        hubCache = C.summarizeHub(Kit.rawStore());
+        var showDetail = !!(currentGame && (hubCache.games[currentGame] || C.game(currentGame)));
+        document.getElementById('overviewView').hidden = showDetail;
+        document.getElementById('detailView').hidden = !showDetail;
+        if (showDetail) renderDetail(hubCache, currentGame);
+        else renderOverview(hubCache);
+        renderTools();
+      }
+
+      /* ---------- Event Wiring ---------- */
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('[data-stop-row]')) return;
+
+        var remStep = e.target.closest('[data-remove-step]');
+        if (remStep) {
+          var curPlan = Kit.getPlan();
+          if (curPlan && curPlan.steps) {
+            var idx = Number(remStep.getAttribute('data-remove-step'));
+            var nextSteps = curPlan.steps.filter(function (_, i) { return i !== idx; });
+            if (nextSteps.length) Kit.setPlan(nextSteps, { keepUntilDone: curPlan.keepUntilDone });
+            else Kit.clearPlan();
+            if (hubCache) renderPlanner(hubCache);
+          }
+          return;
+        }
+
+        var vr = e.target.closest('[data-voice-rate]');
+        if (vr) {
+          Kit.setSensory({ voiceRate: Number(vr.getAttribute('data-voice-rate')) });
+          renderSensoryControls();
+          return;
+        }
+
+        var sl = e.target.closest('[data-sitting-len]');
+        if (sl) {
+          Kit.setSensory({ sittingLength: Number(sl.getAttribute('data-sitting-len')) });
+          renderSensoryControls();
+          return;
+        }
+
+        var opener = e.target.closest('[data-open-game]');
+        if (opener) {
+          e.preventDefault();
+          setRoute(opener.getAttribute('data-open-game'));
+          return;
+        }
+        var nav = e.target.closest('[data-nav="overview"]');
+        if (nav) {
+          e.preventDefault();
+          setRoute(null);
+          return;
+        }
+        var jump = e.target.closest('[data-jump]');
+        if (jump && currentGame) {
+          e.preventDefault();
+          var targetId = jump.getAttribute('data-jump');
+          setRoute(null);
+          setTimeout(function () {
+            var el = document.getElementById(targetId);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 40);
+          return;
+        }
+        var flt = e.target.closest('[data-filter]');
+        if (flt) {
+          activeFilter = flt.getAttribute('data-filter');
+          document.querySelectorAll('[data-filter]').forEach(function (b) {
+            b.setAttribute('aria-pressed', b === flt ? 'true' : 'false');
+          });
+          if (hubCache) renderGamesTable(hubCache);
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        var vs = e.target.closest('[data-vis-act]');
+        if (vs) {
+          var act = vs.getAttribute('data-vis-act');
+          var val = vs.value;
+          var ov = Object.assign({}, Kit.setting('chapters:overrides') || {});
+          if (val === 'auto') delete ov[act];
+          else ov[act] = val;
+          Kit.setting('chapters:overrides', ov);
+          if (hubCache) renderGamesTable(hubCache);
+        }
+      });
+
+      document.getElementById('planAddBtn').addEventListener('click', function () {
+        if (!hubCache) return;
+        var act = document.getElementById('planAddSelect').value;
+        var g = hubCache.games[act];
+        if (!g) return;
+        var cur = Kit.getPlan();
+        var steps = (cur && cur.steps) ? cur.steps.slice() : [];
+        if (steps.length >= 4) return;
+        steps.push({ activity: act, href: act, title: g.title, emoji: GAME_EMOJIS[act] || '⭐', section: g.section, done: false });
+        Kit.setPlan(steps, { keepUntilDone: !!(cur && cur.keepUntilDone) });
+        renderPlanner(hubCache);
+      });
+
+      document.getElementById('planSuggestBtn').addEventListener('click', function () {
+        if (!hubCache) return;
+        var picked = [];
+        var seen = {};
+        (hubCache.focusAreas || []).forEach(function (f) {
+          if (picked.length < 2 && f.activity && !seen[f.activity] && hubCache.games[f.activity]) {
+            seen[f.activity] = 1;
+            var g = hubCache.games[f.activity];
+            picked.push({ activity: f.activity, href: f.activity, title: g.title, emoji: GAME_EMOJIS[f.activity] || '⭐', section: g.section, done: false });
+          }
+        });
+        ['maths/addition.html', 'science/planets.html', 'writing/describing-studio.html'].forEach(function (fallback) {
+          if (picked.length < 2 && !seen[fallback] && hubCache.games[fallback]) {
+            seen[fallback] = 1;
+            var g = hubCache.games[fallback];
+            picked.push({ activity: fallback, href: fallback, title: g.title, emoji: GAME_EMOJIS[fallback] || '⭐', section: g.section, done: false });
+          }
+        });
+        var cur = Kit.getPlan();
+        Kit.setPlan(picked, { keepUntilDone: !!(cur && cur.keepUntilDone) });
+        renderPlanner(hubCache);
+      });
+
+      document.getElementById('planClearBtn').addEventListener('click', function () {
+        Kit.clearPlan();
+        if (hubCache) renderPlanner(hubCache);
+      });
+
+      document.getElementById('planKeepToggle').addEventListener('click', function () {
+        var cur = Kit.getPlan();
+        if (!cur || !cur.steps || !cur.steps.length) return;
+        Kit.setPlan(cur.steps, { keepUntilDone: !cur.keepUntilDone });
+        if (hubCache) renderPlanner(hubCache);
+      });
+
+      document.getElementById('calmVisualsToggle').addEventListener('click', function () {
+        Kit.setSensory({ calmVisuals: !Kit.sensory().calmVisuals });
+        renderSensoryControls();
+      });
+      document.getElementById('spaciousTextToggle').addEventListener('click', function () {
+        Kit.setSensory({ spaciousText: !Kit.sensory().spaciousText });
+        renderSensoryControls();
+      });
+      document.getElementById('readingRulerToggle').addEventListener('click', function () {
+        Kit.setSensory({ readingRuler: !Kit.sensory().readingRuler });
+        renderSensoryControls();
+      });
+
+      document.getElementById('brandLink').addEventListener('click', function (e) {
+        if (currentGame) { e.preventDefault(); setRoute(null); }
+      });
+      document.getElementById('backOverviewBtn').addEventListener('click', function () { setRoute(null); });
+      document.getElementById('gameSelect').addEventListener('change', function (e) { setRoute(e.target.value); });
+
+      function doPrint() {
+        var val = (document.getElementById('printNameInput').value || '').trim();
+        document.getElementById('printTitle').textContent = val ? (val + ' — Progress Summary') : 'Learner Progress Summary';
+        document.getElementById('printDateLine').textContent = 'Printed ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        window.print();
+      }
+      document.getElementById('printBtn').addEventListener('click', doPrint);
+      document.getElementById('printBtn2').addEventListener('click', doPrint);
+
+      // Device Sync Code wiring
+      var syncMsg = document.getElementById('syncMsg');
+      function saySync(text) { syncMsg.textContent = text; syncMsg.hidden = false; }
+      var syncBox = document.getElementById('syncCodeBox');
+      var copySyncBtn = document.getElementById('copySyncBtn');
+
+      document.getElementById('makeSyncBtn').addEventListener('click', function () {
+        var code = Kit.encodeSyncCode();
+        syncBox.value = code;
+        copySyncBtn.hidden = !code;
+        saySync('Sync code created (' + code.length + ' characters). Copy it and paste on the other device.');
+      });
+      copySyncBtn.addEventListener('click', function () {
+        if (!syncBox.value) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(syncBox.value).then(function () { saySync('Copied to clipboard.'); }).catch(function () { syncBox.select(); saySync('Code selected — press Ctrl+C / Cmd+C to copy.'); });
+        } else {
+          syncBox.select();
+          saySync('Code selected — press Ctrl+C / Cmd+C to copy.');
+        }
+      });
+      document.getElementById('mergeSyncBtn').addEventListener('click', function () {
+        var res = Kit.applySyncCode(syncBox.value, 'merge');
+        if (!res.ok) { saySync(res.error || 'Could not import that sync code.'); return; }
+        saySync('Progress merged cleanly onto this device.');
+        render();
+      });
+      document.getElementById('replaceSyncBtn').addEventListener('click', function () {
+        var res = Kit.applySyncCode(syncBox.value, 'replace');
+        if (!res.ok) { saySync(res.error || 'Could not import that sync code.'); return; }
+        saySync('This device has been updated with ' + (res.count || 0) + ' saved sittings.');
+        render();
+      });
+
+      document.getElementById('testOnBtn').addEventListener('click', function () { Kit.setTesting(180); renderTools(); });
+      document.getElementById('testOffBtn').addEventListener('click', function () { Kit.setTesting(0); renderTools(); });
+
+      var bMsg = document.getElementById('backupMsg');
+      function sayBackup(text) { bMsg.textContent = text; bMsg.hidden = false; }
+
+      document.getElementById('exportBtn').addEventListener('click', function () {
+        var blob = new Blob([JSON.stringify(Kit.exportData(), null, 1)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'learning-hub-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        Kit.setting('backup:last', new Date().toISOString());
+        renderTools();
+        sayBackup('Saved to your Downloads folder.');
+      });
+
+      document.getElementById('importFile').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var added = -1;
+          try { added = Kit.importData(JSON.parse(reader.result)); } catch (err) { added = -1; }
+          if (added < 0) { sayBackup('That file is not a Learning Hub backup.'); return; }
+          sayBackup(added === 0 ? 'All results in that file were already here.' : 'Imported ' + added + (added === 1 ? ' sitting.' : ' sittings.'));
+          render();
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      currentGame = getParam('game') || null;
+      render();
+    })();
+  </script>
+</body>
+</html>

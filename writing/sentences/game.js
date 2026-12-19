@@ -149,27 +149,54 @@
   function speakable(t) {
     return String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}️‍]/gu, '').replace(/\s+/g, ' ').trim();
   }
-  const speaking = () => { try { return !FAST && 'speechSynthesis' in window && window.speechSynthesis.speaking; } catch (e) { return false; } };
-  function stopTalk() { talkGen++; try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {} if (talker) talker.talking = false; }
+  const speaking = () => {
+    try {
+      if (FAST) return false;
+      if (window.Kit && typeof Kit.isSpeaking === 'function' && Kit.isSpeaking()) return true;
+      return 'speechSynthesis' in window && window.speechSynthesis.speaking;
+    } catch (e) { return false; }
+  };
+  function stopTalk() {
+    talkGen++;
+    try {
+      if (window.Kit && typeof Kit.stopSpeaking === 'function') Kit.stopSpeaking();
+      else if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    } catch (e) {}
+    if (talker) talker.talking = false;
+  }
   function talk(text, opts) {
     opts = opts || {};
     const clean = speakable(text);
     const readMs = Math.max(700, clean.length * 55);
     if (!clean) return Promise.resolve();
     const who = opts.who || null;
-    if (FAST || !voiceOn() || !('speechSynthesis' in window)) return wait(FAST ? 10 : Math.min(readMs, 2600));
+    if (FAST || !voiceOn()) return wait(FAST ? 10 : Math.min(readMs, 2600));
     const my = ++talkGen;
     return new Promise((resolve) => {
       let done = false, guard = null, started = false;
       const finish = () => { if (done) return; done = true; clearTimeout(guard); if (who) who.talking = false; resolve(my === talkGen); };
+      const onStart = () => {
+        started = true;
+        if (who && my === talkGen) { talker = who; who.talking = true; }
+        clearTimeout(guard);
+        guard = setTimeout(finish, readMs * 2 + 2500);
+      };
       try {
+        if (window.Kit && typeof Kit.playVoice === 'function') {
+          const ok = Kit.playVoice(clean, { rate: opts.rate || 0.9, pitch: opts.pitch || 1, onstart: onStart, onend: finish });
+          if (ok) {
+            guard = setTimeout(() => { if (!started) finish(); }, 2500);
+            return;
+          }
+        }
+        if (!('speechSynthesis' in window)) { setTimeout(finish, Math.min(readMs, 2600)); return; }
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(clean);
         if (voice) u.voice = voice;
         u.lang = (voice && voice.lang) || 'en-GB';
         u.rate = opts.rate || 0.9;
         u.pitch = opts.pitch || 1;
-        u.onstart = () => { started = true; if (who && my === talkGen) { talker = who; who.talking = true; } clearTimeout(guard); guard = setTimeout(finish, readMs * 2 + 2500); };
+        u.onstart = onStart;
         u.onend = finish;
         u.onerror = () => { if (started) finish(); else setTimeout(finish, Math.min(readMs, 2600)); };
         keepU.push(u); if (keepU.length > 6) keepU.shift();
@@ -479,6 +506,7 @@
       tip('Does it ASK something? Then it ends with a question mark ?');
     }
     if (!p.demo) armIdle();
+    if (!p.demo && guard) guard.startItem();
     updateTop();
     return g;
   }
@@ -511,11 +539,42 @@
     return 'What comes next?';
   }
 
+  const guard = window.Guard && !FAST ? window.Guard.create({
+    onCalmReset: (info) => {
+      tip(info.message);
+      if (window.Guard.showCalmBanner) Guard.showCalmBanner(info.message);
+    }
+  }) : null;
+
+  function diagMeta(extra) {
+    const sid = P ? SID(P.stage) : '';
+    const promptText = P ? (P.kind === 'fix' ? P.parts.map((x) => x.text).join(' ') + P.end : sentenceText(P.parts, P.end)) : '';
+    const out = Object.assign({
+      stageId: sid,
+      step: P ? (P.step || 0) : 0,
+      mode: P ? (P.mode || P.kind || '') : '',
+      prompt: promptText
+    }, extra || {});
+    if (window.Curriculum && sid) {
+      const gDef = Curriculum.game('writing/sentence-studio.html');
+      const sDef = gDef && gDef.stages && gDef.stages.find((x) => x.id === sid);
+      if (sDef) {
+        out.band = sDef.band;
+        if (!out.branch && sDef.branch) out.branch = sDef.branch;
+      }
+    }
+    return out;
+  }
+
   function cardById(id) { return P.cards.find((c) => c.id === id); }
   function onCard(id, fromDemo) {
     if (!P || P.kind !== 'build' || !T || T.phase !== 'build') return;
     if (T.demo && !fromDemo) return;
     if (!fromDemo && Date.now() < T.lock) return;
+    if (!fromDemo && guard) {
+      const chk = guard.checkTap('card:' + id);
+      if (!chk.ok) return;
+    }
     const c = cardById(id); if (!c || T.used.has(id)) return;
     const n = P.parts.length, i = T.at;
     const ok = i < n ? (c.kind === 'part' && c.text === P.parts[i].text) : (c.kind === 'end' && c.text === P.end);
@@ -572,7 +631,14 @@
     const g = gen;
     const n = P.parts.length;
     T.mistakes++;
-    if (T.mistakes === 1 && !T.demo && !P.missed) { P.missed = true; try { Stars.miss(P.skill); } catch (e) {} }
+    const bias = guard && !T.demo ? guard.recordMiss('card:' + c.id) : null;
+    if (T.mistakes === 1 && !T.demo && !P.missed) {
+      P.missed = true;
+      const expectedRole = i < n ? P.parts[i].role : 'punctuation';
+      const errType = bias && bias.positionBias ? 'position-habit'
+        : (c.kind === 'end' ? 'punctuation-timing' : (c.kind === 'extra' ? 'distractor-' + (c.role || 'card') : 'slot-' + (expectedRole || 'order')));
+      try { Stars.miss(P.skill, diagMeta({ errorType: errType, branch: expectedRole || undefined })); } catch (e) {}
+    }
     T.slotMiss[i] = (T.slotMiss[i] || 0) + 1;
     T.lock = Date.now() + (FAST ? 0 : RULES.tapLockMs);
     ART.sound('soft');
@@ -610,8 +676,10 @@
     stopIdle();
     const clean = T.mistakes === 0;
     if (!T.demo) {
-      if (clean) { try { Stars.win(P.skill); } catch (e) {} } else ART.sound('yay');
-      recordResult(clean);
+      const gRes = guard ? guard.finishItem(clean) : { ms: null, impulsive: false };
+      const meta = diagMeta({ ms: gRes.ms, impulsive: !!gRes.impulsive });
+      if (clean) { try { Stars.win(P.skill, meta); } catch (e) {} } else ART.sound('yay');
+      recordResult(clean, meta);
       if (jumpNote) { ART.sound('magic'); }
     } else ART.sound('sparkle');
     const text = P.kind === 'fix' ? P.parts.map((p) => p.text).join(' ') + P.end : sentenceText(P.parts, P.end);
@@ -677,12 +745,12 @@
   /* Ollie does something now; `back` ms later he goes back to standing. */
   function owlAct(where, act, back) { owlSeq(where, back ? [[act, 0], ['idle', back]] : [[act, 0]]); }
 
-  function recordResult(clean) {
+  function recordResult(clean, meta) {
     const text = P.kind === 'fix' ? P.parts.map((p) => p.text).join(' ') + P.end : sentenceText(P.parts, P.end);
     st.built.push({ t: text, ok: clean ? 1 : 0, s: SID(P.stage), d: today() });
     if (st.built.length > RULES.builtKeep) st.built.shift();
     sittingBuilt.push({ t: text, ok: clean });
-    const out = ladder.result(plan || { stage: P.stage, step: P.step }, clean);   // the ladder decides what happens next
+    const out = ladder.result(plan || { stage: P.stage, step: P.step }, clean, meta);   // the ladder decides what happens next
     jumpNote = out.note; jumpSay = out.say;
   }
 
@@ -700,6 +768,10 @@
     if (!P || P.kind !== 'fix' || !T || T.phase !== 'build') return;
     if (T.demo && !fromDemo) return;
     if (!fromDemo && Date.now() < T.lock) return;
+    if (!fromDemo && guard) {
+      const chk = guard.checkTap('tok:' + i);
+      if (!chk.ok) return;
+    }
     stopIdle();
     const g = gen;
     if (P.at.includes(i)) {
@@ -715,7 +787,11 @@
       return complete(fromDemo);
     }
     T.mistakes++;
-    if (T.mistakes === 1 && !T.demo && !P.missed) { P.missed = true; try { Stars.miss(P.skill); } catch (e) {} }
+    const bias = guard && !T.demo ? guard.recordMiss('tok:' + i) : null;
+    if (T.mistakes === 1 && !T.demo && !P.missed) {
+      P.missed = true;
+      try { Stars.miss(P.skill, diagMeta({ errorType: bias && bias.positionBias ? 'position-habit' : ('fix-' + (P.type || 'proofread')) })); } catch (e) {}
+    }
     T.lock = Date.now() + (FAST ? 0 : RULES.tapLockMs);
     ART.sound('soft');
     P.toks[i].okd = true;
@@ -918,9 +994,19 @@
   let resetArmed = false;
   function renderGrownups() {
     const g = ladder.panel();   // the same words in every game on the ladder
-    $('gpStatus').textContent = g.where;
+    let bandSuffix = '';
+    if (window.Curriculum) {
+      const gDef = Curriculum.game('writing/sentence-studio.html');
+      const sDef = gDef && gDef.stages && gDef.stages.find((x) => x.id === SID(ladder.stage));
+      const b = sDef && Curriculum.band(sDef.band);
+      if (b) bandSuffix = ` · UK ${b.short}`;
+    }
+    const focusNote = g.focusAreas && g.focusAreas.length
+      ? ' Focus areas being practised: ' + g.focusAreas.map((f) => f.name).join(', ') + '.'
+      : '';
+    $('gpStatus').textContent = g.where + bandSuffix;
     $('gpRule').textContent = g.rule;
-    $('gpJump').textContent = g.chal;
+    $('gpJump').textContent = (g.chal || '') + focusNote;
     $('gpUndoJump').hidden = !g.canUndo;
     $('gpStages').innerHTML = g.stages.map((x) => `<button type="button" class="btn-tool" data-stage="${x.n}"${x.current ? ' aria-current="true"' : ''}>${x.n}. ${esc(x.name)}</button>`).join('');
     $('gpVoice').textContent = 'Voice: ' + (voiceOn() ? 'on' : 'off');

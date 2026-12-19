@@ -20,9 +20,25 @@
 
   var LETTERS = ['A', 'B', 'C', 'D'];
   var PARTS = [['beginning', 'Beginning'], ['middle', 'Middle'], ['end', 'End']];
+  var guard = window.Guard ? Guard.create({ minMs: 750, burstCount: 4, burstMs: 2200 }) : null;
+
+  function skillForQuestion(q) {
+    var t = String((q && q.type) || '').toLowerCase();
+    if (t === 'why' || t === 'how') return 'Why & How';
+    if (t === 'feelings' || t === 'feeling') return 'Feelings';
+    if (t === 'order' || t === 'sequence') return 'Story order';
+    if (t === 'meaning' || t === 'vocab' || t === 'word') return 'Word meaning';
+    if (t === 'predict' || t === 'infer') return 'Predicting & inferring';
+    return 'Story details';
+  }
+  function effortForQuestion(q) {
+    var t = String((q && q.type) || '').toLowerCase();
+    if (t === 'why' || t === 'how' || t === 'predict' || t === 'infer') return 85;
+    if (t === 'feelings' || t === 'feeling' || t === 'meaning' || t === 'order') return 80;
+    return 70;
+  }
 
   var story = null;
-  var activity = '';
   var player = null;
   var videoFailed = false;
   var state = null;
@@ -391,6 +407,7 @@
       i: 0,
       tries: new Array(n).fill(0),
       result: new Array(n).fill(null),
+      starsEarned: 0,
       options: story.questions.map(optionsFor),
       startedAt: new Date().toISOString()
     };
@@ -403,6 +420,7 @@
     var opts = state.options[state.i];
     var n = story.questions.length;
     state.answered = false;
+    if (guard) guard.startItem();
     renderDots();
 
     quiz.innerHTML =
@@ -436,14 +454,42 @@
 
   function choose(k, btn) {
     if (state.answered) return;
+    var fb = document.getElementById('feedback');
+    if (guard) {
+      var check = guard.checkTap('opt-' + k);
+      if (check.pause) {
+        fb.className = 'feedback clue';
+        fb.innerHTML = '<span class="tag">✋ Hold on a second</span>' + esc(check.message);
+        fb.hidden = false;
+        return;
+      }
+    }
     var q = story.questions[state.i];
     var o = state.options[state.i][k];
-    var fb = document.getElementById('feedback');
     state.tries[state.i]++;
 
     if (o.correct) {
       state.answered = true;
       var first = state.tries[state.i] === 1;
+      var g = guard ? guard.finishItem(first) : { ms: 0, impulsive: false };
+      var skill = skillForQuestion(q);
+      var itemId = story.id + ':' + (q.id || (state.i + 1));
+      var meta = {
+        band: 'y1',
+        effort: effortForQuestion(q),
+        stageId: story.id,
+        branch: q.part || '',
+        ms: g.ms,
+        impulsive: g.impulsive
+      };
+      var starWon = false;
+      if (first) {
+        starWon = Stars.win(skill, itemId, meta);
+        state.starsEarned += (Stars.lastAward ? Stars.lastAward().stars : 0);
+      } else {
+        Stars.miss(skill, itemId, Object.assign({}, meta, { errorType: q.type || 'detail', prompt: q.q }));
+      }
+
       state.result[state.i] = first ? 'star' : 'done';
       btn.classList.add('is-correct');
       btn.querySelector('.key').textContent = '✓';
@@ -451,7 +497,7 @@
       fb.className = 'feedback good';
       fb.innerHTML = '<span class="tag">' + (first ? '⭐ Yes! First try!' : '✅ Yes, that\'s right!') + '</span>' + esc(q.yes || '');
       fb.hidden = false;
-      Kit.chime(first);
+      if (!starWon) Kit.chime(false);
       renderDots();
       var nextBtn = document.getElementById('next');
       nextBtn.hidden = false;
@@ -459,6 +505,7 @@
       nextBtn.scrollIntoView({ block: 'nearest' });
       if (autoRead()) Kit.speak((first ? 'Yes! First try! ' : 'Yes, that is right! ') + (q.yes || ''));
     } else {
+      if (guard) guard.recordMiss(q.type || 'detail');
       btn.classList.add('is-wrong');
       btn.disabled = true;
       btn.insertAdjacentHTML('beforeend', '<span class="opt-note">Not this one</span>');
@@ -487,30 +534,23 @@
 
   function finish() {
     var n = story.questions.length;
-    var stars = state.result.filter(function (r) { return r === 'star'; }).length;
+    var firstCount = state.result.filter(function (r) { return r === 'star'; }).length;
     state.phase = 'done';
     renderDots();
 
-    Kit.saveResult({
-      activity: 'story-time/story.html?s=' + story.id,
-      section: 'Story Time',
-      title: story.title,
-      kind: 'story-quiz',
-      score: stars,
-      total: n,
-      startedAt: state.startedAt,
-      items: story.questions.map(function (q, k) {
-        return { id: q.id, type: q.type || '', part: q.part || '', firstTry: state.result[k] === 'star', tries: state.tries[k] };
-      })
-    });
+    var bonus = Stars.done({ kind: 'story', storyId: story.id, tried: n, quiet: true }) || 0;
+    state.starsEarned += bonus;
 
-    var message = stars >= n - 2 ? 'Brilliant! You remembered nearly everything.'
-      : stars >= Math.ceil(n * 0.66) ? 'Great listening! You remembered lots.'
+    var message = firstCount >= n - 2 ? 'Brilliant! You remembered nearly everything.'
+      : firstCount >= Math.ceil(n * 0.66) ? 'Great listening! You remembered lots.'
       : 'Good try! Watching the story again can help.';
+    var earnedNote = state.starsEarned > 0
+      ? ' You won ' + state.starsEarned + (state.starsEarned === 1 ? ' star' : ' stars') + '!'
+      : '';
 
     quiz.innerHTML =
-      '<div class="score"><div><h2>All done! 🌟</h2><p>' + esc(message) + '</p></div>' +
-      '<div class="big">' + stars + ' / ' + n + ' ⭐</div></div>' +
+      '<div class="score"><div><h2>All done! 🌟</h2><p>' + esc(message + earnedNote) + '</p></div>' +
+      '<div class="big">' + firstCount + ' / ' + n + ' ⭐</div></div>' +
       '<div class="actions">' +
         '<a class="btn-primary" href="./">📺 Pick another story</a>' +
         '<button class="btn-secondary" type="button" id="again">Try again</button>' +
@@ -530,7 +570,7 @@
     quiz.scrollTop = 0;
     document.getElementById('again').addEventListener('click', function () { showIntro(); });
     document.getElementById('print').addEventListener('click', function () { window.print(); });
-    if (autoRead()) Kit.speak('All done! You got ' + stars + ' stars out of ' + n + '. ' + message);
+    if (autoRead()) Kit.speak('All done! You got ' + firstCount + ' right first time out of ' + n + '.' + earnedNote + ' ' + message);
   }
 
   function showError(text) {

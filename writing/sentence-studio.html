@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../kit/kit.css?v=8">
+  <link rel="stylesheet" href="../kit/kit.css?v=9">
   <style>
     html, body { height: 100%; }
     body { display: flex; flex-direction: column; overflow: hidden; min-height: 0; -webkit-tap-highlight-color: transparent; }
@@ -338,6 +338,7 @@
         <li>When a sentence is finished it is read back once, then the next one comes by itself after a moment (or tap Next). There are no extra facts after each sentence, so all his attention stays on building it.</li>
       </ul>
       <div class="gp-row">
+        <a class="btn-tool" href="../parent-report.html?game=writing%2Fsentence-studio.html" style="text-decoration:none;display:inline-flex;align-items:center;">📊 Open full parent report →</a>
         <button type="button" class="btn-tool" id="gpReset">Start again from stage 1</button>
       </div>
       <p class="small">Stars are never taken away. One star for each sentence built (or fixed) right first time.</p>
@@ -347,15 +348,18 @@
 
   <div class="finger" id="finger" aria-hidden="true"><div class="finger-dot"></div></div>
 
-  <script src="../kit/kit.js?v=8"></script>
+  <script src="../kit/hub-core.js?v=1"></script>
+  <script src="../kit/kit.js?v=12"></script>
   <script src="../kit/stars.js"></script>
   <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
-  <script src="../kit/ladder.js?v=2"></script>
+  <script src="../kit/curriculum.js?v=2"></script>
+  <script src="../kit/guard.js?v=1"></script>
+  <script src="../kit/ladder.js?v=3"></script>
   <script src="../kit/ollie.js?v=1"></script>
   <script src="sentences/cast.js?v=6"></script>
   <script src="sentences/things.js?v=6"></script>
   <script src="sentences/friends.js?v=7"></script>
   <script src="sentences/content.js?v=6"></script>
-  <script src="sentences/game.js?v=8"></script>
+  <script src="sentences/game.js?v=10"></script>
 </body>
 </html>

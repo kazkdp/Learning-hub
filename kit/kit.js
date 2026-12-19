@@ -130,6 +130,16 @@
     path = String(path || '').replace(/^\/+/, '');
     return root === '.' ? path : root.replace(/\/+$/, '') + '/' + path;
   }
+  /* Resolve kit/ folder directly from this script's URL so shared assets (e.g. kit/audio)
+     always load from the hub root even on older pages that omit data-root="..". */
+  var kitBaseUrl = '';
+  try {
+    var curScript = document.currentScript && document.currentScript.src;
+    if (curScript) {
+      var kitMatch = String(curScript).match(/^(.*)\/kit\.js(?:[?#].*)?$/);
+      if (kitMatch) kitBaseUrl = kitMatch[1];
+    }
+  } catch (e) {}
 
   /* ---------- Contents list (list.txt) ----------
      "@ Section | picture | short text | link"   describes a section tile
@@ -299,6 +309,24 @@
         data.settings[k] = theirs;
       }
     });
+    // Merge permanent analytics rollups (keep whichever activity has more total evidence)
+    var theirAn = theirSettings['analytics:v1'];
+    if (theirAn && typeof theirAn === 'object') {
+      var myAn = data.settings['analytics:v1'];
+      if (!myAn || typeof myAn !== 'object') myAn = data.settings['analytics:v1'] = {};
+      Object.keys(theirAn).forEach(function (act) {
+        var t = theirAn[act], m = myAn[act];
+        if (!t || typeof t !== 'object') return;
+        var tCount = Object.keys(t.skills || {}).reduce(function (s, k) { return s + (Number(t.skills[k].t) || 0); }, 0);
+        var mCount = m ? Object.keys(m.skills || {}).reduce(function (s, k) { return s + (Number(m.skills[k].t) || 0); }, 0) : -1;
+        if (!m || tCount > mCount) myAn[act] = clone(t);
+      });
+    }
+    if (theirSettings['stars:effort'] != null) {
+      var mineEff = Number(data.settings['stars:effort']) || 0;
+      var theirEff = Number(theirSettings['stars:effort']) || 0;
+      if (theirEff > mineEff && theirEff < 100) data.settings['stars:effort'] = theirEff;
+    }
     var bankNow = bankOf(data);
     data.results = data.results.filter(function (r) { return !banked(bankNow, r); });
     data.results.sort(byTime);
@@ -387,7 +415,7 @@
     if (!base) return Promise.resolve(0);
     if (voicePacksLoaded[base]) return voicePacksLoaded[base];
     if (typeof fetch !== 'function') return Promise.resolve(0);
-    var p = fetch(base + '/manifest.json')
+    var p = fetch(base + '/manifest.json?v=3')
       .then(function (r) { if (!r.ok) throw new Error('manifest'); return r.json(); })
       .then(function (m) {
         var count = 0;
@@ -397,7 +425,7 @@
             if (Array.isArray(sp) && sp.length >= 3 && m.packs[sp[0]]) {
               voiceEntries[k] = {
                 type: 'sprite',
-                url: base + '/' + m.packs[sp[0]],
+                url: base + '/' + m.packs[sp[0]] + '?v=3',
                 start: Number(sp[1]) || 0,
                 dur: Number(sp[2]) || 0
               };
@@ -406,7 +434,7 @@
           });
           // Warm-fetch the pack bytes gently in background so first click plays with ~0ms lag
           m.packs.forEach(function (file) {
-            if (file) prefetchRawPack(base + '/' + file).catch(function () {});
+            if (file) prefetchRawPack(base + '/' + file + '?v=3').catch(function () {});
           });
         } else if (m && m.clips) {
           Object.keys(m.clips).forEach(function (k) {
@@ -435,6 +463,11 @@
     return Promise.race([all, new Promise(function (r) { setTimeout(r, ms); })]);
   }
 
+  var NUM_WORDS = [
+    'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+    'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'
+  ];
+
   function lookupVoiceEntry(text) {
     var k = normSpeechKey(text);
     if (!k) return null;
@@ -444,6 +477,10 @@
     var bare = k.replace(/[.!?]+$/, '');
     if (bare && voiceEntries[bare]) return voiceEntries[bare];
     if (bare && voiceEntries[bare + '.']) return voiceEntries[bare + '.'];
+    if (/^\d{1,2}$/.test(bare)) {
+      var n = parseInt(bare, 10);
+      if (n >= 0 && n < NUM_WORDS.length && voiceEntries[NUM_WORDS[n]]) return voiceEntries[NUM_WORDS[n]];
+    }
     return null;
   }
 
@@ -455,7 +492,7 @@
   function hasVoiceClip(text) { return !!lookupVoiceEntry(text); }
 
   if (typeof document !== 'undefined' && typeof fetch === 'function') {
-    loadVoicePack(url('kit/audio'));
+    loadVoicePack(kitBaseUrl ? (kitBaseUrl + '/audio') : url('kit/audio'));
   }
 
   var lastUtterance = null;   // kept so Chrome doesn't drop it before it finishes
@@ -508,7 +545,9 @@
       var u = new SpeechSynthesisUtterance(String(text));
       if (chosenVoice) u.voice = chosenVoice;
       u.lang = (chosenVoice && chosenVoice.lang) || 'en-GB';
-      u.rate = (opts && opts.rate) || 0.9;
+      var baseRate = (opts && opts.rate) || 0.9;
+      var sRate = sensory().voiceRate;
+      u.rate = Math.max(0.65, Math.min(1.25, baseRate * sRate));
       u.pitch = (opts && opts.pitch) || 1;
       var finished = false;
       var finish = function () {
@@ -570,13 +609,16 @@
           var start = Math.max(0, Math.min(entry.start, Math.max(0, buf.duration - 0.05)));
           var dur = Math.max(0.05, Math.min(entry.dur, buf.duration - start));
           var src = ctx.createBufferSource();
+          var rate = sensory().voiceRate || 1.0;
+          src.playbackRate.value = rate;
           var gain = ctx.createGain();
           var now = ctx.currentTime;
+          var playDur = dur / rate;
           gain.gain.setValueAtTime(0.001, now);
           gain.gain.linearRampToValueAtTime(1.0, now + 0.008);
-          if (dur > 0.03) {
-            gain.gain.setValueAtTime(1.0, now + dur - 0.012);
-            gain.gain.linearRampToValueAtTime(0.001, now + dur);
+          if (playDur > 0.03) {
+            gain.gain.setValueAtTime(1.0, now + playDur - 0.012);
+            gain.gain.linearRampToValueAtTime(0.001, now + playDur);
           }
           src.buffer = buf;
           src.connect(gain);
@@ -602,6 +644,7 @@
       try {
         var a = new Audio(entry.url);
         a.preload = 'auto';
+        a.playbackRate = sensory().voiceRate || 1.0;
         currentAudio = a;
         audioPlaying = true;
         var clipSettled = false;
@@ -730,30 +773,237 @@
     }, true);
   })();
 
+  /* ---------- Sensory Profile (applied hub-wide from 👪 panel) ---------- */
+  function sensory() {
+    var raw = setting('sensory');
+    if (window.HubCore && HubCore.normalizeSensory) return HubCore.normalizeSensory(raw);
+    var s = raw && typeof raw === 'object' ? raw : {};
+    var rate = Number(s.voiceRate);
+    rate = (rate > 0 && rate <= 0.92) ? 0.85 : 1.0;
+    var len = Number(s.sittingLength);
+    if (len !== 5 && len !== 8 && len !== 10) len = 10;
+    return {
+      voiceRate: rate,
+      calmVisuals: !!s.calmVisuals,
+      readingRuler: !!s.readingRuler,
+      spaciousText: !!s.spaciousText,
+      sittingLength: len
+    };
+  }
+  function applySensory() {
+    var s = sensory();
+    if (typeof document === 'undefined' || !document.documentElement) return s;
+    var el = document.documentElement;
+    if (s.calmVisuals) el.setAttribute('data-calm', '1'); else el.removeAttribute('data-calm');
+    if (s.spaciousText) el.setAttribute('data-spacious', '1'); else el.removeAttribute('data-spacious');
+    if (s.readingRuler) el.setAttribute('data-ruler', '1'); else el.removeAttribute('data-ruler');
+    return s;
+  }
+  function setSensory(patch) {
+    var cur = sensory();
+    var next = Object.assign({}, cur, patch || {});
+    setting('sensory', next);
+    return applySensory();
+  }
+  function sittingLength() { return sensory().sittingLength || 10; }
+  applySensory();
+
+  /* ---------- Optional "Now & Next" Visual Schedule ---------- */
+  function isoDay() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function getPlan() {
+    var raw = setting('plan:today');
+    if (window.HubCore && HubCore.normalizePlan) return HubCore.normalizePlan(raw);
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.steps) || !raw.steps.length) return null;
+    if (!raw.keepUntilDone && raw.date && raw.date !== isoDay()) return null;
+    return raw;
+  }
+  function setPlan(steps, opts) {
+    opts = opts || {};
+    var p = window.HubCore && HubCore.createPlan
+      ? HubCore.createPlan(steps, opts)
+      : (Array.isArray(steps) && steps.length ? { date: opts.date || isoDay(), keepUntilDone: !!opts.keepUntilDone, steps: steps.slice(0, 4) } : null);
+    setting('plan:today', p);
+    return p;
+  }
+  function clearPlan() { setting('plan:today', null); }
+  function tickPlan(activity) {
+    var cur = getPlan();
+    if (!cur) return { changed: false, allDone: false, plan: null };
+    if (window.HubCore && HubCore.tickPlanStep) {
+      var res = HubCore.tickPlanStep(cur, activity);
+      if (res.changed) setting('plan:today', res.plan);
+      return res;
+    }
+    var key = String(activity || '').replace(/^\/+/, '').split(/[?#]/)[0];
+    var changed = false;
+    cur.steps.forEach(function (st) {
+      if (!changed && !st.done && String(st.activity || '').replace(/^\/+/, '').split(/[?#]/)[0] === key) {
+        st.done = true;
+        changed = true;
+      }
+    });
+    if (changed) setting('plan:today', cur);
+    return { changed: changed, allDone: cur.steps.every(function (st) { return !!st.done; }), plan: cur };
+  }
+
+  function renderNowNext(hostId) {
+    var host = typeof hostId === 'string' ? document.getElementById(hostId) : hostId;
+    if (!host) return;
+    var plan = getPlan();
+    if (!plan || !plan.steps || !plan.steps.length) {
+      host.innerHTML = '';
+      host.hidden = true;
+      return;
+    }
+    var doneCount = plan.steps.filter(function (st) { return !!st.done; }).length;
+    var allDone = doneCount === plan.steps.length;
+    var firstTodo = -1;
+    for (var i = 0; i < plan.steps.length; i++) {
+      if (!plan.steps[i].done) { firstTodo = i; break; }
+    }
+    host.hidden = false;
+    if (allDone) {
+      host.innerHTML = '<section class="now-next" aria-label="Now and Next plan">' +
+        '<div class="nn-done-banner">' +
+        '<div class="nn-done-text"><strong>All done for today!</strong> You finished all ' + plan.steps.length + ' steps. Pick anything you like next.</div>' +
+        '<button type="button" class="btn-secondary" id="nnClearDone">Free choice</button>' +
+        '</div></section>';
+      var btn = document.getElementById('nnClearDone');
+      if (btn) btn.addEventListener('click', function () { clearPlan(); renderNowNext(host); });
+      return;
+    }
+    var cards = plan.steps.map(function (st, idx) {
+      var cls = st.done ? 'nn-step is-done' : (idx === firstTodo ? 'nn-step is-now' : 'nn-step');
+      var kicker = st.done ? '✓ Done' : (idx === firstTodo ? 'Now' : (idx === firstTodo + 1 ? 'Next' : 'Then'));
+      return '<a class="' + cls + '" href="' + esc(url(st.href || st.activity)) + '">' +
+        '<span class="nn-step-emoji" aria-hidden="true">' + esc(st.emoji || '⭐') + '</span>' +
+        '<span class="nn-step-body">' +
+          '<span class="nn-step-kicker">' + kicker + '</span>' +
+          '<span class="nn-step-name">' + esc(st.title) + '</span>' +
+        '</span></a>';
+    }).join('');
+    host.innerHTML = '<section class="now-next" aria-label="Now and Next plan">' +
+      '<div class="nn-head">' +
+        '<h2 class="nn-title">Now &amp; Next</h2>' +
+        '<span class="nn-meta">' + doneCount + ' of ' + plan.steps.length + ' done · or pick anything below</span>' +
+      '</div>' +
+      '<div class="nn-steps">' + cards + '</div>' +
+      '</section>';
+  }
+
+  /* ---------- Portable Device Sync Codes ---------- */
+  function encodeSyncCode() {
+    if (window.HubCore && HubCore.encodeSyncCode) return HubCore.encodeSyncCode(readStore());
+    return '';
+  }
+  function decodeSyncCode(raw) {
+    if (window.HubCore && HubCore.decodeSyncCode) return HubCore.decodeSyncCode(raw);
+    return { ok: false, error: 'Sync helper not loaded.' };
+  }
+  function applySyncCode(raw, mode) {
+    var dec = decodeSyncCode(raw);
+    if (!dec.ok) return dec;
+    if (mode === 'replace') {
+      writeStore(dec.data);
+      applySensory();
+      return { ok: true, mode: 'replace', count: dec.data.results.length };
+    }
+    var r = importData(JSON.stringify(dec.data));
+    applySensory();
+    return Object.assign({ ok: true, mode: 'merge' }, r);
+  }
+
+  /* ---------- Progressive Chapter Visibility (Active vs. Completed Shelf) ---------- */
+  function localChapterStatus(page, store) {
+    var clean = String(page || '').split(/[?#]/)[0];
+    if (window.Curriculum && typeof Curriculum.chapterVisibility === 'function') {
+      return Curriculum.chapterVisibility(clean, store);
+    }
+    var st = (store && store.settings) || {};
+    var ov = (st['chapters:overrides'] && st['chapters:overrides'][clean]) || 'auto';
+    var prog = st['progress:' + clean];
+    var auto = 'active';
+    if (prog && prog.expert) auto = 'completed';
+    if (clean === 'maths/more-or-less.html') {
+      var addProg = st['progress:maths/addition.html'];
+      if (addProg && (addProg.expert || (Number(addProg.level) || 0) >= 8)) auto = 'completed';
+    }
+    if (clean === 'maths/place-value.html' && !(prog && (Number(prog.level) > 0 || Number(prog.rounds) > 0))) {
+      var addP = st['progress:maths/addition.html'];
+      if (!addP || (!addP.expert && (Number(addP.level) || 0) < 6)) auto = 'locked';
+    }
+    var status = (ov === 'active' || ov === 'completed' || ov === 'locked') ? ov : auto;
+    return { activity: clean, status: status, autoStatus: auto, override: ov };
+  }
+
   /* ---------- Section pages ----------
      Every section page (maths/, reading/ …) is the same: its tiles come from list.txt.
-     Kit.renderSection({ section: 'Maths', emoji: '🔢', box: 'games', empty: 'No maths games yet.' }) */
+     Mastered or superseded chapters tuck quietly into a collapsible Completed shelf below;
+     upcoming locked chapters stay hidden until unlocked automatically or by a grown-up. */
   function renderSection(o) {
     var box = document.getElementById(o.box || 'games');
     if (!box) return;
+    var store = readStore();
     var acts = starSummary().acts;
-    function badgeFor(page) {
+    function badgeFor(page, isCompleted) {
       var a = acts[page];
       var progress = setting('progress:' + page);
+      if (isCompleted) {
+        var cStars = a ? a.stars : 0;
+        return '<span class="tile-level">Completed · tap to revisit</span>' +
+          (cStars ? '<span class="tile-badge">⭐ ' + cStars + (cStars === 1 ? ' star' : ' stars') + '</span>' : '');
+      }
       if (!a && !progress) return '<span class="tile-badge is-new">New</span>';
       var stars = a ? a.stars : 0;
       return (progress && (progress.label || progress.level) ? '<span class="tile-level">' + esc(progress.label || 'Level ' + progress.level) + '</span>' : '') +
         '<span class="tile-badge">⭐ ' + stars + (stars === 1 ? ' star' : ' stars') + '</span>';
     }
+    function tileHtml(it, isCompleted) {
+      return '<a class="tile" href="' + esc(url(it.page)) + '">' +
+        picture(it.picture, o.emoji || '⭐') +
+        '<span class="tile-title">' + esc(it.title) + '</span>' +
+        badgeFor(it.page, isCompleted) +
+        '</a>';
+    }
     loadList().then(function (list) {
       var items = list.items.filter(function (it) { return it.section === o.section; });
-      box.innerHTML = items.map(function (it) {
-        return '<a class="tile" href="' + esc(url(it.page)) + '">' +
-          picture(it.picture, o.emoji || '⭐') +
-          '<span class="tile-title">' + esc(it.title) + '</span>' +
-          badgeFor(it.page) +
-          '</a>';
-      }).join('') || '<p class="message-box">' + esc(o.empty || 'Nothing here yet.') + '</p>';
+      var active = [], completed = [];
+      items.forEach(function (it) {
+        var vis = localChapterStatus(it.page, store);
+        if (vis.status === 'completed') completed.push(it);
+        else if (vis.status !== 'locked') active.push(it);
+      });
+      box.innerHTML = active.map(function (it) { return tileHtml(it, false); }).join('') ||
+        (completed.length ? '<p class="message-box">You have completed everything in this section! Open Completed below to play any game again.</p>'
+          : '<p class="message-box">' + esc(o.empty || 'Nothing here yet.') + '</p>');
+
+      // Remove any previous Completed shelf before inserting fresh one
+      var oldShelf = document.getElementById('completed-shelf');
+      if (oldShelf && oldShelf.parentNode) oldShelf.parentNode.removeChild(oldShelf);
+      if (completed.length && box.parentNode) {
+        var shelf = document.createElement('section');
+        shelf.id = 'completed-shelf';
+        shelf.className = 'completed-shelf';
+        shelf.setAttribute('aria-label', 'Completed games');
+        shelf.innerHTML =
+          '<button type="button" class="completed-toggle" aria-expanded="false" aria-controls="completed-grid">' +
+            '<span aria-hidden="true">✓</span> Completed · ' + completed.length +
+          '</button>' +
+          '<div class="completed-grid" id="completed-grid" hidden>' +
+            completed.map(function (it) { return tileHtml(it, true); }).join('') +
+          '</div>';
+        box.parentNode.insertBefore(shelf, box.nextSibling);
+        var toggle = shelf.querySelector('.completed-toggle');
+        var grid = shelf.querySelector('.completed-grid');
+        toggle.addEventListener('click', function () {
+          var open = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!open));
+          grid.hidden = open;
+        });
+      }
     }).catch(function () {
       box.innerHTML = '<p class="message-box">' + esc(o.failed || 'Sorry, this page did not load. Try refreshing the page.') + '</p>';
     });
@@ -772,6 +1022,86 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showTesting);
   else showTesting();
 
+  /* Shared Hub Phrase Bank: every phrase below is pre-baked in kit/audio/ (warm British Kore voice). */
+  var PHRASES = {
+    start: [
+      "Let's begin!", "Ready? Let's start!", "Let's play!",
+      'Watch me do the first one.', "Let's watch how to do it.",
+      "Watch me, then it's your turn.", "That's how you do it. Now it's your turn!",
+      "Now it's your turn!", 'Your turn!', 'New kind of puzzle!', 'Next stage!',
+      'Here is a challenge!', 'A challenge! Give it a go.',
+      "Let's try the next one.", 'Next question.', 'Have a look first.',
+      'Listen carefully.', 'Where shall we explore?'
+    ],
+    praise: [
+      'Brilliant!', 'Spot on!', 'Great!', 'You got it!', 'Super!', 'Well done!',
+      "Yes, that's right!", 'Yes, that is right!', 'Yes! First try!',
+      'Nice work!', 'Good thinking!', 'Lovely!', 'Fantastic!', 'You did it!',
+      'Great spotting!', 'Great listening!', 'Great reading!', 'Great counting!'
+    ],
+    retry: [
+      'Try again.', 'Look closely.', 'Have another look.',
+      'Not that one. Try another.', 'Not that one. Here is a clue.',
+      'Almost! Have another try.', 'Take your time.', 'Have a think.',
+      "Let's look together.", "Let's try that one together.",
+      "That's okay. Try another one.", 'Close! Have one more look.',
+      'Here is a little clue.', 'Tap the glowing one to keep going.'
+    ],
+    calm: [
+      "Slow down — let's look together.",
+      'Take a slow breath and look closely.',
+      'Take a slow breath and look at the map.',
+      'Pause a moment, then choose.',
+      'No rush — look carefully first.',
+      "Let's slow down a little."
+    ],
+    finish: [
+      'All done! Well done!', 'All ten done! Well done!',
+      'All ten done! Brilliant describing!',
+      'Well done for finishing that challenge!',
+      "That's ten questions! Well done.",
+      "That's ten questions! Have a rest, or keep going.",
+      "That's ten sums! Well done.",
+      "That's ten sentences! Have a rest, or keep going.",
+      "That's ten space cards! Well done.",
+      "That's ten places! Well done.",
+      'Have a rest, or keep going.', 'Great work today!',
+      'You earned a star!', 'You finished the whole set! Well done!'
+    ],
+    stem: [
+      'Which one is right?', 'Tap the right answer.', 'Find the mistake and tap it.',
+      'How many?', 'Which has more?', 'Which has less?', 'Are they the same?',
+      'What comes next?', 'Which planet is this?', 'What is this in space?',
+      'Which continent is highlighted on the map?',
+      'Which country is marked on the map?',
+      'Which country does this flag belong to?'
+    ],
+    number: [
+      'Zero', 'One', 'Two', 'Three', 'Four', 'Five',
+      'Six', 'Seven', 'Eight', 'Nine', 'Ten',
+      'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen',
+      'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'
+    ]
+  };
+  var lastPhraseByGroup = {};
+  function pickPhrase(group, subset) {
+    var list = Array.isArray(subset) && subset.length ? subset : PHRASES[group];
+    if (!list || !list.length) return '';
+    if (list.length === 1) return list[0];
+    var prev = lastPhraseByGroup[group];
+    var pick = list[Math.floor(Math.random() * list.length)];
+    for (var i = 0; i < 4 && pick === prev; i++) {
+      pick = list[Math.floor(Math.random() * list.length)];
+    }
+    lastPhraseByGroup[group] = pick;
+    return pick;
+  }
+  function sayPhrase(group, opts) {
+    var text = pickPhrase(group, opts && opts.subset);
+    if (text) playVoice(text, opts);
+    return text;
+  }
+
   window.Kit = {
     esc: esc,
     url: url,
@@ -783,6 +1113,8 @@
     saveResult: saveResult,
     resultsFor: resultsFor,
     allResults: allResults,
+    rawStore: function () { return clone(readStore()); },
+    load: function () { return clone(readStore()); },
     starSummary: starSummary,
     exportData: exportData,
     importData: importData,
@@ -792,6 +1124,9 @@
     readyVoicePacks: readyVoicePacks,
     lookupVoiceClip: lookupVoiceClip,
     hasVoiceClip: hasVoiceClip,
+    PHRASES: PHRASES,
+    pickPhrase: pickPhrase,
+    sayPhrase: sayPhrase,
     playVoice: playVoice,
     speak: speak,
     stopSpeaking: stopSpeaking,
@@ -800,6 +1135,18 @@
     soundsOn: soundsOn,
     voice: function () { return chosenVoice; },
     renderSection: renderSection,
+    sensory: sensory,
+    setSensory: setSensory,
+    applySensory: applySensory,
+    sittingLength: sittingLength,
+    getPlan: getPlan,
+    setPlan: setPlan,
+    clearPlan: clearPlan,
+    tickPlan: tickPlan,
+    renderNowNext: renderNowNext,
+    encodeSyncCode: encodeSyncCode,
+    decodeSyncCode: decodeSyncCode,
+    applySyncCode: applySyncCode,
     removeResult: removeResult,
     testingUntil: testingUntil,
     setTesting: setTesting,

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "items": {
+    "scene:walk": "scene-walk.webp",
+    "scene:school": "scene-school.webp",
+    "scene:break": "scene-break.webp",
+    "scene:wake": "scene-wake.webp",
+    "scene:breakfast": "scene-breakfast.webp",
+    "scene:afternoon-club": "scene-afternoon-club.webp",
+    "scene:morning-story": "scene-morning-story.webp",
+    "scene:lunch": "scene-lunch.webp",
+    "scene:painting": "scene-painting.webp",
+    "scene:hometime": "scene-hometime.webp",
+    "scene:park": "scene-park.webp",
+    "scene:bath": "scene-bath.webp",
+    "scene:bedtime": "scene-bedtime.webp",
+    "scene:dinner": "scene-dinner.webp",
+    "scene:bedtime-story": "scene-bedtime-story.webp",
+    "scene:stars": "scene-stars.webp",
+    "scene:midnight": "scene-midnight.webp"
+  }
+}

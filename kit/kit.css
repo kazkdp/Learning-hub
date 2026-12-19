@@ -220,3 +220,165 @@ p { margin: 0; }
   margin-left: auto; font-size: 0.9rem; font-weight: 700; color: #7c2d12;
   background: #ffedd5; border: 2px dashed #fb923c; border-radius: 999px; padding: 4px 12px; white-space: nowrap;
 }
+
+/* ---------- Sensory Profile Modes (set via 👪 panel, applied hub-wide) ---------- */
+html[data-calm="1"] {
+  --bg-1: #f4f2ec;
+  --bg-2: #f4f2ec;
+  --card: #fbfaf7;
+  --line: #dfe5e0;
+  --shadow: 0 2px 6px rgba(31, 41, 55, 0.04);
+}
+html[data-calm="1"] body {
+  background: #f4f2ec;
+}
+html[data-calm="1"] *,
+html[data-calm="1"] *::before,
+html[data-calm="1"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html[data-spacious="1"] body {
+  letter-spacing: 0.03em;
+  word-spacing: 0.14em;
+  line-height: 1.7;
+}
+
+/* ---------- Optional "Now & Next" Visual Schedule (TEACCH) ---------- */
+.now-next {
+  margin-bottom: 26px;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 2px solid #c7e6d2;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.nn-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+.nn-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+.nn-meta {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.nn-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.nn-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  min-height: 76px;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  background: #f8fafb;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+.nn-step:hover { border-color: var(--green); }
+.nn-step.is-now {
+  background: var(--green-soft);
+  border-color: var(--green);
+  box-shadow: 0 4px 14px rgba(45, 106, 79, 0.14);
+}
+.nn-step.is-done {
+  background: #f4f7f5;
+  border-color: #d5e6da;
+  color: var(--muted);
+}
+.nn-step-emoji { font-size: 2rem; line-height: 1; flex: none; }
+.nn-step-body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.nn-step-kicker {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--green);
+}
+.nn-step.is-done .nn-step-kicker { color: var(--muted); }
+.nn-step-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nn-done-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+}
+.nn-done-text {
+  font-size: 1.15rem;
+  color: var(--green-dark);
+}
+
+/* ---------- Tucked-Away Completed Shelf (Section Pages) ---------- */
+.completed-shelf {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.completed-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  min-height: 46px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.completed-toggle:hover { border-color: var(--green); color: var(--ink); }
+.completed-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+.completed-grid .tile {
+  min-height: 130px;
+  padding: 16px 18px;
+  opacity: 0.88;
+  border-width: 2px;
+}
+.completed-grid .tile:hover { opacity: 1; }
+.completed-grid .tile-emoji { font-size: 2.2rem; }
+.completed-grid .tile-title { font-size: 1.15rem; }
+
+/* ---------- Older-Learner Studio Palette (Y2 -> GCSE visual chapters) ---------- */
+body.studio-mode {
+  --bg-1: #f8fafc;
+  --bg-2: #f1f5f9;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #dbe4ee;
+  --green: #0f4c5c;
+  --green-dark: #0a3642;
+  --green-soft: #e6f4f7;
+  font-family: 'Plus Jakarta Sans', 'Quicksand', system-ui, -apple-system, sans-serif;
+  background: #f8fafc;
+}
+body.studio-mode .num { font-variant-numeric: tabular-nums; }
+

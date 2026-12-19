@@ -97,13 +97,19 @@
       .replace(/\b([A-Z]{2,})\b/g, (m) => m.toLowerCase()).replace(/\s+/g, ' ').trim();
   }
   function stopTalk() { talkGen++; hush(); }
-  function hush() { try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {} if (OWL) OWL.talk(false); }
+  function hush() {
+    try {
+      if (window.Kit && typeof Kit.stopSpeaking === 'function') Kit.stopSpeaking();
+      else if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    } catch (e) {}
+    if (OWL) OWL.talk(false);
+  }
   function talk(text, opts) {
     opts = opts || {};
     const clean = speakable(text);
     const readMs = Math.max(900, clean.length * 55);
     if (!clean) return Promise.resolve();
-    if (FAST || !voiceOn() || !('speechSynthesis' in window)) {
+    if (FAST || !voiceOn()) {
       if (opts.owl && OWL && !FAST) { OWL.talk(true); return wait(Math.min(readMs, 3200)).then(() => OWL.talk(false)); }
       return wait(Math.min(readMs, 3200));
     }
@@ -111,18 +117,27 @@
     return new Promise((resolve) => {
       let done = false, guard = null, started = false;
       const finish = () => { if (done) return; done = true; clearTimeout(guard); if (opts.owl && OWL) OWL.talk(false); resolve(); };
+      const onStart = () => {
+        started = true;
+        if (opts.owl && OWL && my === talkGen) OWL.talk(true);
+        clearTimeout(guard);
+        guard = setTimeout(finish, readMs * 2 + 2500);
+      };
       try {
+        if (window.Kit && typeof Kit.playVoice === 'function' && (!opts.pitch || opts.pitch === 1)) {
+          const ok = Kit.playVoice(clean, { rate: opts.rate || 0.92, pitch: opts.pitch || 1, onstart: onStart, onend: finish });
+          if (ok) {
+            guard = setTimeout(() => { if (!started) finish(); }, 2500);
+            return;
+          }
+        }
+        if (!('speechSynthesis' in window)) { setTimeout(finish, Math.min(readMs, 3200)); return; }
         const u = new SpeechSynthesisUtterance(clean);
         if (voice) u.voice = voice;
         u.lang = (voice && voice.lang) || 'en-GB';
         u.rate = opts.rate || 0.92;
         u.pitch = opts.pitch || 1;
-        u.onstart = () => {
-          started = true;
-          if (opts.owl && OWL && my === talkGen) OWL.talk(true);
-          clearTimeout(guard);
-          guard = setTimeout(finish, readMs * 2 + 2500);
-        };
+        u.onstart = onStart;
         u.onend = finish;
         u.onerror = (ev) => {
           const stopped = ev && /interrupted|canceled|cancelled/i.test(ev.error || '');

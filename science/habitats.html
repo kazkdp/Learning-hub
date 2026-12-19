@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-root="..">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Living Things &amp; Habitats – Learning Hub</title>
+<meta name="description" content="Explore British and world habitats, living things, adaptations and simple food chains at your own pace with spaced-repetition cards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css?v=9">
+<style>
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .hab-shell {
+    flex: 1;
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 12px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hud-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .mode-tabs {
+    display: inline-flex;
+    background: #eef3f8;
+    border: 1.5px solid #d5e0ea;
+    border-radius: 14px;
+    padding: 3px;
+    gap: 4px;
+  }
+  .mode-tab {
+    min-height: 44px;
+    padding: 6px 16px;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: .96rem;
+    cursor: pointer;
+  }
+  .mode-tab[aria-pressed="true"] {
+    background: #ffffff;
+    color: var(--green-dark);
+    box-shadow: 0 2px 6px rgba(31, 41, 55, .08);
+  }
+  .hud-tools { display: flex; gap: 8px; margin-left: auto; }
+
+  .stage-card {
+    background: #ffffff;
+    border: 2px solid #d9e3ec;
+    border-radius: 22px;
+    padding: 26px 22px;
+    max-width: 620px;
+    width: 100%;
+    margin: auto;
+    text-align: center;
+    box-shadow: 0 10px 26px rgba(31, 41, 55, .06);
+  }
+  .stage-card .ollie-box { width: 84px; height: 84px; margin: 0 auto 10px; }
+  .stage-card h2 { margin: 0 0 8px; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+  .stage-card p { margin: 0 auto 18px; max-width: 44ch; color: var(--muted); font-size: 1.05rem; line-height: 1.5; }
+  .card-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+  .card-actions .btn-primary, .card-actions .btn-secondary { min-height: 54px; padding: 12px 24px; font-size: 1.08rem; }
+
+  /* ---------- Explore Deck ---------- */
+  .explore-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #ffffff;
+    border: 2px solid #d9e3ec;
+    border-radius: 22px;
+    padding: 18px 20px;
+    box-shadow: 0 8px 24px rgba(31, 41, 55, .05);
+  }
+  .card-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .strip-btn {
+    flex: none;
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    border: 2px solid #d9e3ec;
+    background: #fbfcfe;
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .strip-btn.now { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); }
+  .strip-btn.known { border-color: var(--gold); }
+
+  .explore-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+  }
+  .art-frame {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 10px;
+  }
+  .hab-svg { width: 100%; height: auto; display: block; border-radius: 12px; }
+
+  .info-col { display: flex; flex-direction: column; gap: 10px; }
+  .group-badge {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    font-size: .86rem;
+    font-weight: 700;
+  }
+  .info-col h2 { margin: 0; font-size: 1.65rem; color: var(--ink); }
+  .info-fact { margin: 0; font-size: 1.08rem; line-height: 1.55; color: #334155; }
+  .meta-list {
+    display: grid;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    font-size: .94rem;
+  }
+  .meta-list div b { color: var(--green-dark); }
+
+  .explore-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1.5px solid #edf2f7;
+  }
+  .explore-foot .btn-secondary, .explore-foot .btn-primary { min-height: 50px; padding: 10px 18px; }
+
+  /* ---------- Play Quiz Mode ---------- */
+  .quiz-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #ffffff;
+    border: 2px solid #d9e3ec;
+    border-radius: 22px;
+    padding: 18px 20px;
+    box-shadow: 0 8px 24px rgba(31, 41, 55, .05);
+  }
+  .progress-dots { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+  .p-dot { width: 14px; height: 14px; border-radius: 50%; background: #e2e8f0; border: 1.5px solid #cbd5e1; }
+  .p-dot.done { background: var(--green); border-color: var(--green); }
+  .p-dot.now { background: var(--gold); border-color: var(--gold); transform: scale(1.18); }
+
+  .prompt-row { display: flex; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+  .prompt-text { margin: 0; font-size: clamp(1.15rem, 2.4vw, 1.45rem); font-weight: 700; color: var(--ink); max-width: 44ch; }
+  .say-btn {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    border: 2px solid #d9e3ec;
+    background: #f8fafc;
+    font-size: 1.25rem;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  .quiz-art {
+    max-width: 360px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 8px;
+    border-radius: 18px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+  }
+  .choices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .choice-btn {
+    min-height: 60px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    border: 3px solid #d9e3ec;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 1.12rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, opacity .2s;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--green); background: var(--green-soft); }
+  .choice-btn.is-right { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-ink); }
+  .choice-btn.is-wrong { opacity: .42; border-style: dashed; }
+  .choice-btn.is-glow { border-color: var(--green); box-shadow: 0 0 0 4px rgba(45, 106, 79, .24); }
+
+  .feedback-bar {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: #f4f7fa;
+    text-align: center;
+  }
+  .feedback-bar.good { background: var(--gold-soft); color: var(--gold-ink); }
+  .feedback-bar.tip { background: var(--clue); color: var(--clue-ink); }
+  .feedback-bar.calm { background: #eef2f6; color: #334155; }
+
+  dialog.gp-dlg {
+    width: min(560px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: 2px solid #d9e3ec;
+    border-radius: 20px;
+    background: #ffffff;
+    color: var(--ink);
+  }
+  dialog.gp-dlg::backdrop { background: rgba(31, 41, 55, .4); }
+  .gp-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 2px solid #edf2f7; }
+  .gp-head h2 { margin: 0; font-size: 1.25rem; color: var(--green); }
+  .gp-body { padding: 14px 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .gp-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 720px) {
+    .hab-shell { padding: 8px 10px 18px; }
+    .explore-grid { grid-template-columns: 1fr; gap: 12px; }
+    .choices-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="btn-home" href="../index.html">🏠 Home</a>
+    <a class="btn-tool" href="./">🪐 Science</a>
+    <h1 class="topbar-title">🌿 Living Things &amp; Habitats</h1>
+  </header>
+
+  <main class="hab-shell">
+    <div class="hud-strip">
+      <div class="mode-tabs" role="group" aria-label="Choose mode">
+        <button type="button" class="mode-tab" id="tabExplore" aria-pressed="false">📖 Explore cards</button>
+        <button type="button" class="mode-tab" id="tabPlay" aria-pressed="false">⭐ Play quiz</button>
+      </div>
+      <div class="hud-tools">
+        <button type="button" class="btn-tool" id="soundBtn" aria-label="Sounds on or off">🔔 Sounds</button>
+        <button type="button" class="btn-tool" id="grownBtn" data-grownups title="Grown-ups (press and hold)">👪 Grown-ups</button>
+      </div>
+    </div>
+
+    <section class="stage-card" id="cardView">
+      <div class="ollie-box" id="cardOllie" aria-hidden="true"></div>
+      <h2 id="cardTitle">Living Things &amp; Habitats</h2>
+      <p id="cardBody">Explore 12 British and world habitats, amazing animals, adaptations and food chains — then play a calm quiz to remember them.</p>
+      <div class="card-actions" id="cardActions">
+        <button type="button" class="btn-primary" id="startPlayBtn">Start</button>
+        <button type="button" class="btn-secondary" id="startExploreBtn">📖 Explore first</button>
+      </div>
+    </section>
+
+    <section class="explore-panel" id="exploreView" hidden>
+      <div class="card-strip" id="cardStrip"></div>
+      <div class="explore-grid">
+        <div class="art-frame" id="exploreArt"></div>
+        <div class="info-col">
+          <span class="group-badge" id="exploreGroup"></span>
+          <h2 id="exploreName"></h2>
+          <p class="info-fact" id="exploreFact"></p>
+          <div class="meta-list" id="exploreMeta"></div>
+        </div>
+      </div>
+      <div class="explore-foot">
+        <button type="button" class="btn-secondary" id="prevCardBtn">⬅ Previous</button>
+        <button type="button" class="btn-secondary" id="readCardBtn">🔊 Read aloud</button>
+        <button type="button" class="btn-secondary" id="nextCardBtn">Next ➜</button>
+        <button type="button" class="btn-primary" id="goQuizBtn">⭐ Play quiz</button>
+      </div>
+    </section>
+
+    <section class="quiz-panel" id="quizView" hidden>
+      <div class="progress-dots" id="progressDots" aria-label="Progress in this sitting"></div>
+      <div class="prompt-row">
+        <h2 class="prompt-text" id="promptText">Which habitat is this?</h2>
+        <button type="button" class="say-btn" id="sayQuizBtn" aria-label="Read aloud" title="Read aloud">🔊</button>
+      </div>
+      <div class="quiz-art" id="quizArt" hidden></div>
+      <div class="choices-grid" id="choicesGrid"></div>
+      <div class="feedback-bar" id="feedbackBar" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <dialog class="gp-dlg" id="gpDlg" aria-labelledby="gpTitle">
+    <div class="gp-head">
+      <h2 id="gpTitle">👪 For grown-ups</h2>
+      <button type="button" class="btn-secondary" id="gpClose">Done</button>
+    </div>
+    <div class="gp-body" id="gpBody"></div>
+  </dialog>
+
+<script src="../kit/stars.js"></script>
+<script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
+<script src="../kit/hub-core.js?v=1"></script>
+<script src="../kit/kit.js?v=12"></script>
+<script src="../kit/curriculum.js?v=2"></script>
+<script src="../kit/ladder.js?v=3"></script>
+<script src="../kit/guard.js?v=1"></script>
+<script src="../kit/ollie.js?v=1"></script>
+<script src="habitats-data.js?v=1"></script>
+<script>
+(() => {
+  'use strict';
+
+  const HD = window.HabitatsData;
+  const CARDS = HD.CARDS;
+  const $ = (s) => document.querySelector(s);
+
+  const SITTING_LEN = (window.Kit && window.Kit.sittingLength) ? window.Kit.sittingLength(10) : 10;
+  if (window.Kit && window.Kit.loadVoicePack) window.Kit.loadVoicePack(window.Kit.url('science/audio'));
+
+  let deck = window.Ladder.createDeck({
+    items: CARDS,
+    rules: { sitting: SITTING_LEN, introBatch: 3 }
+  });
+  const guard = window.Guard.create({ settleMs: 650, rapidCount: 4, rapidWindowMs: 2200 });
+
+  let mode = 'start'; // 'start' | 'explore' | 'play' | 'end'
+  let exploreIdx = 0;
+  let currentPlan = null;
+  let currentQ = null;
+  let misses = 0;
+  let locked = false;
+  let hadImpulsive = false;
+  let resetArmed = false;
+  let autoNextTimer = null;
+
+  const cardView = $('#cardView');
+  const exploreView = $('#exploreView');
+  const quizView = $('#quizView');
+  const tabExplore = $('#tabExplore');
+  const tabPlay = $('#tabPlay');
+
+  if (window.Ollie && window.Ollie.still) {
+    $('#cardOllie').innerHTML = window.Ollie.still({ size: 84 });
+  }
+
+  function say(text) {
+    if (!text) return;
+    if (window.Kit && window.Kit.speak) window.Kit.speak(text);
+  }
+
+  function updateSoundBtn() {
+    const on = Kit.setting('sounds', true) !== false;
+    $('#soundBtn').textContent = on ? '🔔 Sounds' : '🔕 Muted';
+  }
+  updateSoundBtn();
+
+  function setMode(nextMode) {
+    if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+    mode = nextMode;
+    cardView.hidden = !(mode === 'start' || mode === 'end');
+    exploreView.hidden = mode !== 'explore';
+    quizView.hidden = mode !== 'play';
+    tabExplore.setAttribute('aria-pressed', String(mode === 'explore'));
+    tabPlay.setAttribute('aria-pressed', String(mode === 'play'));
+  }
+
+  function renderExplore() {
+    setMode('explore');
+    const c = CARDS[exploreIdx];
+    const sum = deck.summary();
+    const knownIds = new Set((sum.knownIds || []));
+    $('#cardStrip').innerHTML = CARDS.map((item, i) =>
+      `<button type="button" class="strip-btn${i === exploreIdx ? ' now' : ''}${knownIds.has(item.id) ? ' known' : ''}" data-idx="${i}">${Kit.esc(item.name)}</button>`
+    ).join('');
+    $('#cardStrip').querySelectorAll('[data-idx]').forEach((b) => {
+      b.addEventListener('click', () => { exploreIdx = Number(b.dataset.idx); renderExplore(); });
+    });
+    $('#exploreArt').innerHTML = HD.cardSVG(c.id);
+    $('#exploreGroup').textContent = c.group + ' · ' + c.climate;
+    $('#exploreName').textContent = c.name;
+    $('#exploreFact').textContent = c.fact;
+    $('#exploreMeta').innerHTML = `
+      <div><b>Found here:</b> ${Kit.esc(c.livesHere)}</div>
+      <div><b>Food chain:</b> ${Kit.esc(c.foodChain)}</div>
+    `;
+  }
+
+  function renderProgressDots() {
+    const done = deck.sitting();
+    let html = '';
+    for (let i = 0; i < SITTING_LEN; i++) {
+      const cls = i < done ? 'p-dot done' : (i === done ? 'p-dot now' : 'p-dot');
+      html += `<span class="${cls}"></span>`;
+    }
+    $('#progressDots').innerHTML = html;
+  }
+
+  function setFeedback(text, kind) {
+    const el = $('#feedbackBar');
+    el.textContent = text || '';
+    el.className = 'feedback-bar' + (kind ? ' ' + kind : '');
+  }
+
+  function nextQuizCard() {
+    if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+    currentPlan = deck.next();
+    if (currentPlan.card === 'end') {
+      Stars.done();
+      setMode('end');
+      const sum = deck.summary();
+      $('#cardTitle').textContent = `That's ${SITTING_LEN} nature cards! 🎉`;
+      $('#cardBody').textContent = `You know ${sum.known} of ${CARDS.length} cards so far. Have a rest, or keep going.`;
+      $('#cardActions').innerHTML = `
+        <button type="button" class="btn-primary" id="keepGoingBtn">Keep going</button>
+        <button type="button" class="btn-secondary" id="backExploreBtn">📖 Explore cards</button>
+        <a class="btn-secondary" href="../my-stars.html">⭐ My Stars</a>
+      `;
+      $('#keepGoingBtn').addEventListener('click', () => { deck.newSitting(); nextQuizCard(); });
+      $('#backExploreBtn').addEventListener('click', () => renderExplore());
+      say("That's ten nature cards! Well done.");
+      return;
+    }
+
+    setMode('play');
+    renderProgressDots();
+    currentQ = HD.buildQuestion(currentPlan.id);
+    misses = 0;
+    hadImpulsive = false;
+    locked = false;
+    guard.startItem();
+
+    $('#promptText').textContent = currentQ.prompt;
+    const artEl = $('#quizArt');
+    if (currentQ.showArt) {
+      artEl.hidden = false;
+      artEl.innerHTML = HD.cardSVG(currentQ.id);
+    } else {
+      artEl.hidden = true;
+      artEl.innerHTML = '';
+    }
+
+    const grid = $('#choicesGrid');
+    grid.innerHTML = currentQ.options.map((opt) =>
+      `<button type="button" class="choice-btn" data-id="${opt.id}">${Kit.esc(opt.label)}</button>`
+    ).join('');
+    grid.querySelectorAll('.choice-btn').forEach((btn) => {
+      btn.addEventListener('click', () => handleChoice(btn));
+    });
+    setFeedback('', '');
+    if (Kit.setting('readAloud', false)) say(currentQ.prompt);
+  }
+
+  function handleChoice(btn) {
+    if (locked || btn.disabled) return;
+    const g = guard.checkTap();
+    if (g.blocked) {
+      hadImpulsive = true;
+      setFeedback(g.message || "Slow down — let's look together.", 'calm');
+      say("Slow down — let's look together.");
+      return;
+    }
+    const chosenId = btn.dataset.id;
+    if (chosenId === currentQ.answerId) {
+      locked = true;
+      btn.classList.add('is-right');
+      const clean = misses === 0;
+      if (clean) Stars.win(currentQ.skill, 'hab-' + currentQ.id + '-' + currentQ.kind, { effort: currentQ.effort, el: btn });
+      const card = HD.byId(currentQ.answerId);
+      setFeedback(clean ? `Spot on! ${card.name}.` : `Yes — ${card.name}.`, 'good');
+      deck.result(currentPlan, clean, { impulsive: hadImpulsive });
+      renderProgressDots();
+      autoNextTimer = setTimeout(() => nextQuizCard(), 1300);
+      return;
+    }
+
+    misses++;
+    btn.disabled = true;
+    btn.classList.add('is-wrong');
+    if (misses === 1) Stars.miss(currentQ.skill);
+    Kit.softThud && Kit.softThud();
+    if (misses === 1) {
+      setFeedback('Not that one. Clue: ' + currentQ.tip, 'tip');
+    } else if (misses === 2) {
+      const rightBtn = $('#choicesGrid').querySelector(`[data-id="${currentQ.answerId}"]`);
+      if (rightBtn) rightBtn.classList.add('is-glow');
+      setFeedback('Tap the highlighted card to carry on.', 'tip');
+    } else {
+      locked = true;
+      const rightBtn = $('#choicesGrid').querySelector(`[data-id="${currentQ.answerId}"]`);
+      if (rightBtn) rightBtn.classList.add('is-right');
+      const card = HD.byId(currentQ.answerId);
+      setFeedback(`This is ${card.name}.`, 'tip');
+      deck.result(currentPlan, false, { impulsive: hadImpulsive });
+      renderProgressDots();
+      autoNextTimer = setTimeout(() => nextQuizCard(), 1500);
+    }
+  }
+
+  /* ---------- Grown-ups Panel ---------- */
+  const gpDlg = $('#gpDlg');
+  function openGrownups() {
+    resetArmed = false;
+    const sum = deck.summary();
+    const soundOn = Kit.setting('sounds', true) !== false;
+    const readOn = Kit.setting('readAloud', false) === true;
+    $('#gpBody').innerHTML = `
+      <p style="margin:0;color:var(--muted)"><b>Cards remembered:</b> ${sum.known} of ${CARDS.length}. Tricky cards return gently using Leitner spaced repetition.</p>
+      <div class="gp-row">
+        <button type="button" class="btn-secondary" id="gpSound">Sounds: ${soundOn ? 'on' : 'off'}</button>
+        <button type="button" class="btn-secondary" id="gpRead">Auto-read: ${readOn ? 'on' : 'off'}</button>
+        <button type="button" class="btn-secondary" id="gpReset">Reset card progress</button>
+      </div>
+    `;
+    $('#gpSound').addEventListener('click', () => { Kit.setSetting('sounds', !soundOn); updateSoundBtn(); openGrownups(); });
+    $('#gpRead').addEventListener('click', () => { Kit.setSetting('readAloud', !readOn); openGrownups(); });
+    $('#gpReset').addEventListener('click', (e) => {
+      if (!resetArmed) { resetArmed = true; e.target.textContent = 'Tap again to reset deck'; return; }
+      Stars.save({ kind: 'deck', cards: {}, solved: 0, sitting: { done: 0 }, impulsiveCount: 0, level: 0, label: `0 of ${CARDS.length} known` });
+      deck = window.Ladder.createDeck({ items: CARDS, rules: { sitting: SITTING_LEN, introBatch: 3 } });
+      gpDlg.close();
+      renderExplore();
+    });
+    if (typeof gpDlg.showModal === 'function') gpDlg.showModal();
+    else gpDlg.setAttribute('open', '');
+  }
+
+  $('#gpClose').addEventListener('click', () => gpDlg.close());
+  $('#grownBtn').addEventListener('click', openGrownups);
+  $('#soundBtn').addEventListener('click', () => {
+    const on = Kit.setting('sounds', true) !== false;
+    Kit.setSetting('sounds', !on);
+    updateSoundBtn();
+  });
+
+  $('#tabExplore').addEventListener('click', () => renderExplore());
+  $('#tabPlay').addEventListener('click', () => nextQuizCard());
+  $('#startPlayBtn').addEventListener('click', () => nextQuizCard());
+  $('#startExploreBtn').addEventListener('click', () => renderExplore());
+  $('#goQuizBtn').addEventListener('click', () => nextQuizCard());
+  $('#prevCardBtn').addEventListener('click', () => { exploreIdx = (exploreIdx - 1 + CARDS.length) % CARDS.length; renderExplore(); });
+  $('#nextCardBtn').addEventListener('click', () => { exploreIdx = (exploreIdx + 1) % CARDS.length; renderExplore(); });
+  $('#readCardBtn').addEventListener('click', () => { const c = CARDS[exploreIdx]; say(c.name + '. ' + c.fact); });
+  $('#sayQuizBtn').addEventListener('click', () => { if (currentQ) say(currentQ.prompt); });
+
+  window.habitatsGame = {
+    deck,
+    getState: () => ({ mode, exploreIdx, sitting: deck.sitting(), currentQ }),
+    explore: (i) => { if (typeof i === 'number') exploreIdx = i; renderExplore(); },
+    startQuiz: () => nextQuizCard()
+  };
+
+  if (new URLSearchParams(location.search).get('autostart') === '1') {
+    nextQuizCard();
+  }
+})();
+</script>
+</body>
+</html>

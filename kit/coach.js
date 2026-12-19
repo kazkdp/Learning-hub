@@ -41,8 +41,16 @@
     function soundsOn() { return setting('sounds') !== false; }
     function voiceOn() { return setting('readAloud') !== false; }
     function say(text, force) {
-      if (!('speechSynthesis' in window)) return;
+      if (!text) return;
       if (!voiceOn() && !force) return;
+      if (window.Kit && typeof Kit.speak === 'function') {
+        Kit.speak(String(text), {
+          rate: (o.voice && o.voice.rate) || 0.95,
+          pitch: (o.voice && o.voice.pitch) || 1.05
+        });
+        return;
+      }
+      if (!('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
         var u = new SpeechSynthesisUtterance(String(text));
@@ -192,18 +200,92 @@
       });
     }
 
+    /* ---------- calm input guard & curriculum metadata ---------- */
+    var guard = window.Guard ? window.Guard.create({
+      onCalmReset: function (info) {
+        if (window.Guard && Guard.showCalmBanner) Guard.showCalmBanner(info.message);
+        else showBanner('note', info.message);
+      }
+    }) : null;
+
+    function activityPath() {
+      if (window.Kit && Kit.activity) return Kit.activity();
+      return '';
+    }
+    function metaFor(stageNum, extra) {
+      var stg = stage(stageNum);
+      var out = Object.assign({
+        stageId: stg.id || '',
+        mode: stg.mode || ''
+      }, extra || {});
+      var act = activityPath();
+      if (window.Curriculum && act && stg.id) {
+        var game = Curriculum.game(act);
+        if (game && game.stages) {
+          for (var i = 0; i < game.stages.length; i++) {
+            if (game.stages[i].id === stg.id) {
+              out.band = game.stages[i].band;
+              if (!out.branch && game.stages[i].branch) out.branch = game.stages[i].branch;
+              break;
+            }
+          }
+        }
+      }
+      return out;
+    }
+
     /* ---------- the 👪 panel ---------- */
     function closePanel() {
       $('grownupsDock').classList.remove('open');
       $('grownupsBtn').setAttribute('aria-expanded', 'false');
     }
+    function ensureReportLink() {
+      var panel = $('grownupsPanel');
+      if (!panel || $('gpReportLink')) return;
+      var act = activityPath();
+      var href = '../parent-report.html' + (act ? '?game=' + encodeURIComponent(act) : '');
+      var wrap = document.createElement('div');
+      wrap.className = 'gp-row';
+      wrap.style.marginTop = '8px';
+      var a = document.createElement('a');
+      a.id = 'gpReportLink';
+      a.className = 'gp-btn';
+      a.href = href;
+      a.style.textDecoration = 'none';
+      a.style.display = 'inline-block';
+      a.textContent = '📊 Open full parent report →';
+      wrap.appendChild(a);
+      var reset = $('gpReset');
+      if (reset && reset.parentNode) panel.insertBefore(wrap, reset.parentNode);
+      else panel.appendChild(wrap);
+    }
     function updatePanel() {
       var lad = L();
       if (!lad) return;
+      ensureReportLink();
       var g = lad.panel();
-      $('gpStatus').textContent = g.where;
+      var act = activityPath();
+      var bandSuffix = '';
+      if (window.Curriculum && act) {
+        var stg = stage(lad.stage);
+        var game = Curriculum.game(act);
+        if (game && game.stages && stg && stg.id) {
+          for (var i = 0; i < game.stages.length; i++) {
+            if (game.stages[i].id === stg.id) {
+              var b = Curriculum.band(game.stages[i].band);
+              if (b) bandSuffix = ' · UK ' + b.short;
+              break;
+            }
+          }
+        }
+      }
+      $('gpStatus').textContent = g.where + bandSuffix;
       $('gpRule').textContent = g.rule;
-      $('gpJump').textContent = g.chal;
+      var focusNote = '';
+      if (g.focusAreas && g.focusAreas.length) {
+        focusNote = ' Focus areas being practised alongside progress: ' + g.focusAreas.map(function (f) { return f.name; }).join(', ') + '.';
+      }
+      $('gpJump').textContent = (g.chal || '') + focusNote;
       $('gpUndoJump').hidden = !g.canUndo;
       document.querySelectorAll('#gpStages .gp-btn').forEach(function (btn) {
         btn.classList.toggle('active', Number(btn.dataset.stage) === lad.stage);
@@ -269,7 +351,10 @@
       $('gpSounds').addEventListener('click', function () { if (window.Kit) Kit.setting('sounds', !soundsOn()); updatePanel(); });
       $('gpVoice').addEventListener('click', function () {
         if (window.Kit) Kit.setting('readAloud', !voiceOn());
-        if (!voiceOn() && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (!voiceOn()) {
+          if (window.Kit && Kit.stopSpeaking) Kit.stopSpeaking();
+          else if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
         updatePanel();
       });
       // Start again: tap twice (stars are kept)
@@ -291,7 +376,7 @@
     }
 
     return {
-      demo: demo, say: say, soundsOn: soundsOn, voiceOn: voiceOn,
+      demo: demo, guard: guard, metaFor: metaFor, say: say, soundsOn: soundsOn, voiceOn: voiceOn,
       showCard: showCard, hideCard: hideCard, hideAllCards: hideAllCards, cardShowing: cardShowing,
       showBanner: showBanner, hideBanner: hideBanner, kindCard: kindCard, endCard: endCard, endSitting: endSitting,
       stageCard: stageCard, wait: wait, until: until, stopDemo: stopDemo, shellRect: shellRect, centre: centre,

@@ -6,7 +6,7 @@ Every game and page on the hub follows these rules, so hundreds of separately bu
 - Everything else is how the hub already works. If there's a good reason to change a rule, change it here, never in just one game.
 - The technical contract (stars.js, the safety line, `list.txt`, the checker) is in `AI-INSTRUCTIONS.md`. The research behind these rules is kept with Kas's project notes.
 
-Last updated: 15 Dec 2026.
+Last updated: 18 Dec 2026.
 
 ## 1. The hub frame: the same in every game
 
@@ -108,12 +108,14 @@ Games not yet on the ladder keep their own `RULES` table at the top of the scrip
 - Design out guessing: shuffle answer positions; make wrong answers about as long as the right one (the longest answer mustn't be a clue); make "tap everything" fail (in Addition stage 2, one ball too many and they all bounce back out).
 - **Next** appears only once it's solved, and play moves on by itself after about 2 seconds.
 
-## 6. Stars (site rule)
+## 6. Stars (Universal Balanced Star Economy)
 
-- One star for each thing right first time, given only by `kit/stars.js`. Exactly one `Stars.win` or `Stars.miss` per item; `Stars.miss` at the first mistake.
+- Every star is awarded solely by `kit/stars.js` via a fair **effort-point charge meter** (`100` effort points = `1 ⭐`), so a quick sum and a multi-step story or problem pay proportionally to real thinking effort rather than raw tap count.
+- Games call `Stars.win(skill, id, { effort })` (or pass a `curriculum` stage key so `kit/curriculum.js` supplies the effort weight automatically) and `Stars.miss(skill)` at the first mistake. Effort carries calmly across items and sittings in the subtle golden charge bar beside the ⭐ total.
 - No stars, points, coins, streaks or win sounds of the game's own.
-- Skill names: about 3–12 per game (one for each kind of question), plain words a parent understands. Where two games practise the same skill, use the same name, so My Stars can follow one skill across games. Names in use are listed in §11.
+- Skill names: about 3–12 per game (one for each kind of question), plain words a parent understands. Where two games practise the same skill, use the same name, so My Stars and the Parent Report can follow one skill across games. Names in use are listed in §11.
 - Questions from a fixed list get an id (`Stars.win('Skill', 'id')`), so each pays once a day.
+- Impulsive rapid-tapping protection: games use `kit/guard.js` to gently pause and prompt a slow breath ("Slow down — let's look together") without penalties or red crosses.
 
 ## 7. Content
 
@@ -139,7 +141,11 @@ The same contents, in this order:
 6. Sounds on/off and voice on/off (plus calm mode if the game has it).
 7. Start again from stage 1: tap twice; stars are kept.
 
-My Stars › For grown-ups (also press-and-hold) has what applies to the whole hub: what's easy and harder by skill, every sitting (with **Remove** for a test that slipped through), **🧪 Testing on this device** (3 hours of trying games without saving anything; the bar says "Testing"), and backups.
+My Stars › For grown-ups and the Parent Report (`parent-report.html`, both press-and-hold `data-grownups`) hold hub-wide controls:
+- **Now & Next visual schedule (optional)**: grown-ups can pick 1–4 short steps for today. When set, a calm strip appears on the Home screen and ticks off automatically as each sitting finishes. When left empty, the strip stays hidden and the child has free choice.
+- **Sensory Profile**: voice speed (`0.85×` / `1.0×`), sitting length (`5`, `8`, or `10` items), extra-calm visuals (disables flying stars & animations), spacious reading text, and a line-by-line Reading Ruler.
+- **Chapter visibility & Completed shelf**: chapters with prerequisites auto-unlock once the earlier chapter reaches its readiness stage, and mastered early chapters graduate cleanly to a tucked-away `Completed` shelf at the bottom of their section. Grown-ups can override any chapter (`Auto`, `Keep active`, `Completed shelf`, `Hide from child`).
+- **Printable SENCO / EHCP summary**, **Kitchen Table off-screen tips**, **Device Sync Code** (offline checksummed transfer between Chromebook/tablet/phone), **🧪 Testing on this device**, and JSON backups.
 
 ## 9. Before publishing
 
@@ -177,3 +183,9 @@ Reuse these where a new game practises the same thing.
 | Ask and Find Out | Asking what · Asking where · Asking who · Asking why · Using the reason · Asking my own questions · Asking a real person |
 | Sentence Studio | Who and doing · Adding what · Adding where · In, on, under · Word by word · Asking questions · Joining words · Fixing sentences · Saying why |
 | School Work (the Crayons books) | Finding facts · Problems and fixes · Feelings · Pictures and feelings · Who said it · Putting it together |
+| Time Studio | O'clock times · Half past · Quarter past & to · 5-minute intervals · Digital & 12-hour · Elapsed time |
+| Place Value & Bar Models | Tens & ones · Building numbers · Comparing to 100 · Hundreds, tens & ones · Bar model: whole · Bar model: missing part |
+| UK Coins & Shopping | Recognising coins · Counting pence · Paying exact amounts · Counting pounds & pence · Paying with pounds · Simple change |
+| Solar System | Planets in order · Rocky & gas planets · Space facts |
+| Living Things & Habitats | British habitats · World habitats · Adaptations · Food chains |
+| World Explorer | Continents · Countries & capitals · Flags · Landmarks |

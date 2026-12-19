@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-root="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Solar System Explorer: explore the Sun, Moon and eight planets at your own pace, then play calm spaced-repetition rounds.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%AA%90%3C/text%3E%3C/svg%3E">
+  <title>Solar System Explorer – Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../kit/kit.css?v=9">
+  <style>
+    :root {
+      --space-bg: #0F172A;
+      --space-panel: #162238;
+      --space-card: #1C2B47;
+      --space-line: #2E4166;
+      --space-ink: #F8FAFC;
+      --space-soft: #CBD5E1;
+      --space-gold: #F59E0B;
+      --space-gold-soft: #FDE68A;
+      --space-good: #34D399;
+      --space-good-bg: #123B32;
+      --space-btn-bg: #223557;
+      --space-btn-edge: #0B1324;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background:
+        radial-gradient(circle at 14% 22%, rgba(255,255,255,.16) 0 1.2px, transparent 1.6px),
+        radial-gradient(circle at 84% 18%, rgba(255,255,255,.14) 0 1px, transparent 1.4px),
+        radial-gradient(circle at 68% 78%, rgba(255,255,255,.12) 0 1.2px, transparent 1.6px),
+        radial-gradient(circle at 26% 84%, rgba(255,255,255,.12) 0 1px, transparent 1.4px),
+        radial-gradient(circle at 52% 10%, #1E2E4D 0%, var(--space-bg) 62%);
+      color: var(--space-ink);
+      font-family: var(--font, 'Quicksand', system-ui, sans-serif);
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+    button { font-family: inherit; }
+
+    /* Top bar: calm dark observatory bar, compatible with kit/stars.js mounting */
+    .topbar {
+      background: #131F36;
+      border-bottom: 2px solid var(--space-line);
+      color: var(--space-ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      flex-wrap: wrap;
+      flex: none;
+    }
+    .topbar .btn-home,
+    .topbar .nav-btn,
+    .topbar .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--space-card);
+      border: 2px solid var(--space-line);
+      color: var(--space-ink);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .topbar .btn-home:hover,
+    .topbar .nav-btn:hover,
+    .topbar .icon-btn:hover { background: #263A60; }
+    .topbar .icon-btn { min-width: 44px; padding: 0 12px; }
+    .topbar-title {
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 700;
+      margin: 0 4px;
+      color: var(--space-ink);
+      white-space: nowrap;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: #0D1628;
+      border: 2px solid var(--space-line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+      margin-left: auto;
+    }
+    .mode-btn {
+      min-height: 38px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--space-soft);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .mode-btn[aria-pressed="true"] {
+      background: var(--space-gold);
+      color: #1F1500;
+    }
+    .topbar-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    /* Keep kit/stars.js pill crisp on dark bar */
+    .topbar .lh-stars {
+      background: #FFF6DC;
+      color: #5E3F00;
+      border-color: #E7C368;
+    }
+
+    /* Main workspace */
+    .workspace {
+      flex: 1 1 auto;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hidden { display: none !important; }
+
+    /* Orrery strip (always calm, single row scrollable on narrow screens) */
+    .orrery-wrap {
+      background: var(--space-panel);
+      border: 2px solid var(--space-line);
+      border-radius: 22px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .orrery-track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 640px;
+      padding: 2px 4px;
+    }
+    .orrery-track::before {
+      content: "";
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      top: 28px;
+      height: 2px;
+      background: rgba(148, 163, 184, .25);
+      pointer-events: none;
+    }
+    .orb-btn {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 56px;
+      min-height: 64px;
+      padding: 4px 6px;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--space-soft);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, transform .15s;
+    }
+    .orb-btn:hover:not([disabled]) { background: rgba(255,255,255,.07); }
+    .orb-btn.is-active {
+      background: rgba(245, 158, 11, .16);
+      border-color: var(--space-gold);
+      color: var(--space-gold-soft);
+    }
+    .orb-btn.is-clue {
+      background: rgba(245, 158, 11, .22);
+      border-color: var(--space-gold);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, .25);
+    }
+    .orb-btn.is-known::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--space-good);
+    }
+    .orb-btn[disabled] { cursor: default; }
+    .orb-icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .orb-mystery {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(245, 158, 11, .2);
+      border: 2.5px dashed var(--space-gold);
+      color: var(--space-gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .orb-num {
+      font-size: 11px;
+      color: #94A3B8;
+      line-height: 1;
+    }
+
+    /* Card surface */
+    .stage-card {
+      background: var(--space-panel);
+      border: 2px solid var(--space-line);
+      border-radius: 26px;
+      padding: clamp(18px, 3vw, 28px);
+      box-shadow: 0 12px 32px rgba(2, 6, 23, .38);
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Start / End cards with Ollie */
+    .welcome-card {
+      text-align: center;
+      align-items: center;
+      gap: 14px;
+      max-width: 680px;
+      margin: auto;
+      width: 100%;
+    }
+    .ollie-box {
+      width: 116px;
+      height: 116px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .welcome-card h2 {
+      font-size: clamp(24px, 3.6vw, 34px);
+      margin: 0;
+      color: var(--space-ink);
+    }
+    .welcome-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--space-soft);
+      margin: 0;
+      max-width: 48ch;
+      line-height: 1.5;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .btn-primary {
+      min-height: 56px;
+      min-width: 180px;
+      padding: 0 28px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--space-gold);
+      color: #1F1500;
+      font-weight: 700;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #B47205;
+    }
+    .btn-primary:hover { background: #FBBF24; }
+    .btn-primary:active { transform: translateY(2px); box-shadow: 0 3px 0 #B47205; }
+    .btn-secondary {
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 2px solid var(--space-line);
+      background: var(--space-card);
+      color: var(--space-ink);
+      font-weight: 700;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #263A60; }
+
+    /* Explore screen */
+    .explore-grid {
+      display: grid;
+      grid-template-columns: minmax(210px, 280px) 1fr;
+      gap: clamp(18px, 3vw, 32px);
+      align-items: center;
+    }
+    .planet-showcase {
+      background: radial-gradient(circle at 50% 50%, #1F3154 0%, #121D33 74%);
+      border: 2px solid var(--space-line);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+    }
+    .explore-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+    .explore-kind {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--space-gold-soft);
+    }
+    .explore-name {
+      font-size: clamp(28px, 4vw, 40px);
+      margin: 0;
+      line-height: 1.1;
+    }
+    .explore-tagline {
+      font-size: 18px;
+      font-weight: 700;
+      color: #93C5FD;
+      margin: 0;
+    }
+    .explore-fact {
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.55;
+      color: var(--space-ink);
+      margin: 0;
+      background: rgba(15, 23, 42, .5);
+      border: 1px solid var(--space-line);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .explore-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    /* Play screen */
+    .play-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #475D87;
+      background: transparent;
+    }
+    .dot.done { background: var(--space-good); border-color: var(--space-good); }
+    .dot.now { background: var(--space-gold); border-color: var(--space-gold-soft); transform: scale(1.18); }
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 2px solid var(--space-line);
+      background: var(--space-card);
+      color: var(--space-ink);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .speak-btn:hover { background: #263A60; }
+
+    .play-layout {
+      display: grid;
+      grid-template-columns: minmax(190px, 260px) 1fr;
+      gap: clamp(16px, 3vw, 28px);
+      align-items: center;
+    }
+    .play-layout.no-pic {
+      grid-template-columns: 1fr;
+      max-width: 720px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .play-visual {
+      background: radial-gradient(circle at 50% 50%, #1F3154 0%, #121D33 74%);
+      border: 2px solid var(--space-line);
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+    .play-main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .prompt {
+      font-size: clamp(22px, 3.2vw, 30px);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+      color: var(--space-ink);
+    }
+    .feedback {
+      min-height: 30px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--space-gold-soft);
+      margin: 0;
+    }
+    .feedback.is-good { color: var(--space-good); }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .opt-btn {
+      min-height: 60px;
+      padding: 12px 18px;
+      border-radius: 18px;
+      border: 2.5px solid #3B5280;
+      background: var(--space-btn-bg);
+      color: var(--space-ink);
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--space-btn-edge);
+      transition: background .12s, border-color .12s, opacity .18s, transform .1s;
+    }
+    .opt-btn:hover:not([disabled]) { background: #2B426B; border-color: #60A5FA; }
+    .opt-btn:active:not([disabled]) { transform: translateY(2px); }
+    .opt-btn.is-wrong {
+      opacity: .34;
+      background: #182338;
+      border-color: #2A3854;
+      box-shadow: none;
+    }
+    .opt-btn.is-hint {
+      border-color: var(--space-gold);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, .32), 0 4px 0 var(--space-btn-edge);
+      background: #2C3E61;
+    }
+    .opt-btn.is-right {
+      background: var(--space-good-bg);
+      border-color: var(--space-good);
+      color: #ECFDF5;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, .28);
+    }
+    .opt-btn[disabled] { cursor: default; }
+
+    /* Grown-ups modal (light readable card) */
+    dialog.grownups {
+      border: 0;
+      border-radius: 22px;
+      padding: 0;
+      max-width: 540px;
+      width: calc(100% - 28px);
+      background: #FFFFFF;
+      color: #1E293B;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+    }
+    dialog.grownups::backdrop { background: rgba(15, 23, 42, .68); }
+    .gu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .gu-head h2 { margin: 0; font-size: 20px; color: #0F172A; }
+    .gu-close {
+      min-width: 44px; min-height: 44px;
+      border-radius: 12px; border: 1px solid #CBD5E1;
+      background: #F8FAFC; color: #0F172A;
+      font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .gu-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 16px; }
+    .gu-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    }
+    .gu-stat {
+      background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px;
+      padding: 10px 12px; text-align: center;
+    }
+    .gu-stat strong { display: block; font-size: 22px; color: #0F172A; }
+    .gu-stat span { font-size: 12.5px; color: #475569; font-weight: 600; }
+    .gu-section h3 { margin: 0 0 6px; font-size: 15px; color: #334155; }
+    .gu-section p { margin: 0; font-size: 14.5px; color: #475569; line-height: 1.5; }
+    .gu-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .gu-table td, .gu-table th { text-align: left; padding: 6px 8px; border-bottom: 1px solid #E2E8F0; }
+    .gu-table th { color: #475569; font-weight: 700; }
+    .gu-toggles { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gu-toggle {
+      min-height: 44px; padding: 0 14px; border-radius: 12px;
+      border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #0F172A;
+      font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .gu-toggle[aria-pressed="true"] { background: #E0F2FE; border-color: #0284C7; color: #0369A1; }
+    .gu-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 6px; }
+    .gu-report-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 44px; padding: 0 16px; border-radius: 12px;
+      background: #0F172A; color: #FFFFFF; font-weight: 700; font-size: 14.5px;
+      text-decoration: none;
+    }
+    .gu-reset {
+      min-height: 44px; padding: 0 14px; border-radius: 12px;
+      border: 1.5px solid #FCA5A5; background: #FEF2F2; color: #991B1B;
+      font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+
+    @media (max-width: 760px) {
+      .topbar { padding: 8px 10px; gap: 6px; }
+      .topbar-title { font-size: 17px; }
+      .mode-switch { order: 3; width: 100%; justify-content: center; margin-left: 0; }
+      .mode-btn { flex: 1; }
+      .explore-grid, .play-layout { grid-template-columns: 1fr; }
+      .planet-showcase, .play-visual { min-height: 176px; padding: 12px; }
+      .options { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="btn-home" href="../index.html">🏠 Home</a>
+    <a class="nav-btn" href="index.html">🪐 Science</a>
+    <h1 class="topbar-title">Solar System Explorer</h1>
+    <div class="mode-switch" role="group" aria-label="Choose mode">
+      <button type="button" class="mode-btn" id="tabExplore" aria-pressed="false">🔭 Explore</button>
+      <button type="button" class="mode-btn" id="tabPlay" aria-pressed="true">⭐ Play</button>
+    </div>
+    <div class="topbar-tools">
+      <button type="button" class="icon-btn" id="btnSound" aria-label="Sound effects on" aria-pressed="true">🔊</button>
+      <button type="button" class="icon-btn" id="btnGrownups" data-grownups aria-label="For grown-ups (hold for 1 second)">👪</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="orrery-wrap hidden" id="orreryWrap" aria-label="Solar System map">
+      <div class="orrery-track" id="orreryTrack"></div>
+    </section>
+
+    <!-- Start screen -->
+    <section class="stage-card welcome-card" id="startScreen">
+      <div class="ollie-box" id="ollieStart" aria-hidden="true"></div>
+      <h2>Solar System Explorer</h2>
+      <p class="welcome-sub">Meet the Sun, the Moon and all eight planets. Explore freely first, or play a calm 10-card round to remember them.</p>
+      <div class="cta-row">
+        <button type="button" class="btn-primary" id="btnStartPlay">Start</button>
+        <button type="button" class="btn-secondary" id="btnStartExplore">🔭 Explore freely</button>
+      </div>
+    </section>
+
+    <!-- Explore screen -->
+    <section class="stage-card hidden" id="exploreScreen" aria-label="Explore the Solar System">
+      <div class="explore-grid">
+        <div class="planet-showcase" id="exploreArt"></div>
+        <div class="explore-info">
+          <div class="explore-kind" id="exploreKind"></div>
+          <h2 class="explore-name" id="exploreName"></h2>
+          <p class="explore-tagline" id="exploreTagline"></p>
+          <p class="explore-fact" id="exploreFact"></p>
+          <div class="explore-actions">
+            <button type="button" class="btn-secondary" id="btnExploreRead">🔊 Read aloud</button>
+            <button type="button" class="btn-secondary" id="btnExplorePrev">◀ Previous</button>
+            <button type="button" class="btn-secondary" id="btnExploreNext">Next ▶</button>
+            <button type="button" class="btn-primary" id="btnExploreToPlay">⭐ Play cards</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Play screen -->
+    <section class="stage-card hidden" id="playScreen" aria-label="Play Solar System cards">
+      <div class="play-top">
+        <ol class="dots" id="sittingDots" aria-label="Cards in this round"></ol>
+        <button type="button" class="speak-btn" id="btnReadQ">🔊 Listen</button>
+      </div>
+      <div class="play-layout" id="playLayout">
+        <div class="play-visual" id="playVisual"></div>
+        <div class="play-main">
+          <h2 class="prompt" id="playPrompt"></h2>
+          <div class="options" id="playOptions"></div>
+          <p class="feedback" id="playFeedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- End of sitting screen -->
+    <section class="stage-card welcome-card hidden" id="endScreen">
+      <div class="ollie-box" id="ollieEnd" aria-hidden="true"></div>
+      <h2>That’s 10 space cards! 🎉</h2>
+      <p class="welcome-sub">Great exploring. Have a rest, look around the Solar System, or play another 10 cards.</p>
+      <div class="cta-row">
+        <button type="button" class="btn-primary" id="btnKeepGoing">Keep going</button>
+        <button type="button" class="btn-secondary" id="btnEndExplore">🔭 Explore space</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="grownups" id="grownupsDialog" aria-labelledby="guTitle">
+    <div class="gu-head">
+      <h2 id="guTitle">👪 For grown-ups · Solar System Explorer</h2>
+      <button type="button" class="gu-close" id="btnGuClose" aria-label="Close">✕</button>
+    </div>
+    <div class="gu-body">
+      <div class="gu-stats">
+        <div class="gu-stat"><strong id="guKnown">0 / 10</strong><span>Known</span></div>
+        <div class="gu-stat"><strong id="guMastered">0 / 10</strong><span>Solid memory</span></div>
+        <div class="gu-stat"><strong id="guAccuracy">–</strong><span>Right 1st time</span></div>
+      </div>
+      <div class="gu-section">
+        <h3>Working on next</h3>
+        <p id="guTricky">Start a round to see which planets need extra practice.</p>
+      </div>
+      <div class="gu-section">
+        <h3>By skill</h3>
+        <table class="gu-table">
+          <thead><tr><th>Skill</th><th>Tried</th><th>Right 1st time</th></tr></thead>
+          <tbody id="guSkills"></tbody>
+        </table>
+      </div>
+      <div class="gu-section">
+        <h3>Settings</h3>
+        <div class="gu-toggles">
+          <button type="button" class="gu-toggle" id="guSoundToggle" aria-pressed="true">🔊 Sound effects: On</button>
+          <button type="button" class="gu-toggle" id="guReadToggle" aria-pressed="false">🗣️ Auto read questions: Off</button>
+        </div>
+      </div>
+      <div class="gu-actions">
+        <a class="gu-report-link" href="../parent-report.html?game=science%2Fplanets.html">📊 Open full parent report →</a>
+        <button type="button" class="gu-reset" id="btnGuReset">Reset Solar System progress</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../kit/stars.js"></script>
+  <script>window.Stars = window.Stars || { win:function(){ return false; }, miss:function(){}, done:function(){}, save:function(){}, load:function(){ return null; }, total:function(){ return 0; } };</script>
+  <script src="../kit/hub-core.js?v=1"></script>
+  <script src="../kit/kit.js?v=12"></script>
+  <script src="../kit/curriculum.js?v=2"></script>
+  <script src="../kit/guard.js?v=1"></script>
+  <script src="../kit/ladder.js?v=3"></script>
+  <script src="../kit/ollie.js"></script>
+  <script src="planets-data.js?v=1"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var PD = window.PlanetsData;
+      var BODIES = PD.BODIES;
+      var SITTING_LEN = (window.Kit && window.Kit.sittingLength) ? window.Kit.sittingLength(10) : 10;
+      if (window.Kit && window.Kit.loadVoicePack) window.Kit.loadVoicePack(window.Kit.url('science/audio'));
+
+      var deck = window.Ladder.createDeck({
+        items: BODIES,
+        rules: { sitting: SITTING_LEN, introBatch: 3 }
+      });
+      var guard = window.Guard.create({ settleMs: 650, rapidCount: 4, rapidWindowMs: 2200 });
+
+      var mode = 'start'; // 'start' | 'explore' | 'play' | 'end'
+      var exploreIndex = 0;
+      var currentPlan = null;
+      var currentQ = null;
+      var missesOnCard = 0;
+      var hadImpulsive = false;
+      var cardStartMs = 0;
+      var locked = false;
+      var sittingDoneFlag = false;
+      var resetArmed = false;
+
+      var soundOn = window.Kit.setting('planets.sound', true) !== false;
+      var autoRead = window.Kit.setting('planets.autoRead', false) === true;
+
+      var audioCtx = null;
+      function playTone(kind) {
+        if (!soundOn) return;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          var now = audioCtx.currentTime;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          if (kind === 'good') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.14);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.start(now);
+            osc.stop(now + 0.29);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(320, now);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+            osc.start(now);
+            osc.stop(now + 0.17);
+          }
+        } catch (e) {}
+      }
+
+      function speak(text) {
+        if (!text) return;
+        if (window.Kit && typeof window.Kit.speak === 'function') {
+          window.Kit.speak(text, { rate: 0.92 });
+          return;
+        }
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = 'en-GB';
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function el(id) { return document.getElementById(id); }
+
+      function mountOllie() {
+        var svg = '<svg viewBox="-60 0 120 120" width="110" height="110" aria-hidden="true">' +
+          (window.Ollie ? window.Ollie.still({ y: 112 }) : '') + '</svg>';
+        el('ollieStart').innerHTML = svg;
+        el('ollieEnd').innerHTML = svg;
+      }
+
+      function syncSoundUI() {
+        var b = el('btnSound');
+        b.textContent = soundOn ? '🔊' : '🔇';
+        b.setAttribute('aria-pressed', String(soundOn));
+        b.setAttribute('aria-label', soundOn ? 'Sound effects on' : 'Sound effects off');
+        var g = el('guSoundToggle');
+        if (g) {
+          g.textContent = soundOn ? '🔊 Sound effects: On' : '🔇 Sound effects: Off';
+          g.setAttribute('aria-pressed', String(soundOn));
+        }
+        var r = el('guReadToggle');
+        if (r) {
+          r.textContent = autoRead ? '🗣️ Auto read questions: On' : '🗣️ Auto read questions: Off';
+          r.setAttribute('aria-pressed', String(autoRead));
+        }
+      }
+
+      function setVisibleScreen(nextMode) {
+        mode = nextMode;
+        el('startScreen').classList.toggle('hidden', mode !== 'start');
+        el('exploreScreen').classList.toggle('hidden', mode !== 'explore');
+        el('playScreen').classList.toggle('hidden', mode !== 'play');
+        el('endScreen').classList.toggle('hidden', mode !== 'end');
+        el('orreryWrap').classList.toggle('hidden', mode === 'start' || mode === 'end');
+        el('tabExplore').setAttribute('aria-pressed', String(mode === 'explore'));
+        el('tabPlay').setAttribute('aria-pressed', String(mode === 'play' || mode === 'start' || mode === 'end'));
+      }
+
+      function renderOrrery() {
+        var track = el('orreryTrack');
+        var cards = (deck.state && deck.state.cards) || {};
+        var isExplore = mode === 'explore';
+        var showClueSlot = !isExplore && currentQ && (currentQ.mode === 'order' || missesOnCard >= 2);
+        var hideTargetIcon = !isExplore && currentQ && currentQ.mode === 'order';
+
+        track.innerHTML = BODIES.map(function (b, idx) {
+          var card = cards[b.id];
+          var isKnown = card && card.box >= 1;
+          var isSelected = isExplore && idx === exploreIndex;
+          var isTargetSlot = !isExplore && currentQ && currentQ.item.id === b.id;
+          var cls = 'orb-btn' +
+            (isSelected ? ' is-active' : '') +
+            (isKnown && isExplore ? ' is-known' : '') +
+            (showClueSlot && isTargetSlot ? ' is-clue' : '');
+
+          var iconHtml;
+          if (hideTargetIcon && isTargetSlot) {
+            iconHtml = '<div class="orb-mystery">?</div>';
+          } else {
+            var sz = Math.max(28, Math.min(44, Math.round(b.size * 0.85)));
+            iconHtml = '<div class="orb-icon">' + PD.bodySVG(b.id, sz, 'orr_' + idx) + '</div>';
+          }
+
+          var labelHtml = isExplore
+            ? '<span>' + b.short + '</span>'
+            : (b.kind === 'planet' ? '<span class="orb-num">' + b.order + '</span>' : '<span class="orb-num">·</span>');
+
+          return '<button type="button" class="' + cls + '" data-orb="' + idx + '"' +
+            (isExplore ? '' : ' disabled tabindex="-1"') +
+            ' aria-label="' + (isExplore ? b.name : 'Solar System position') + '">' +
+            iconHtml + labelHtml + '</button>';
+        }).join('');
+      }
+
+      function renderExplore() {
+        var b = BODIES[exploreIndex];
+        var kindLabel = b.kind === 'star' ? 'Our Star' : b.kind === 'moon' ? 'Earth’s Moon' : 'Planet ' + b.order + ' of 8';
+        el('exploreArt').innerHTML = PD.bodySVG(b.id, 196, 'exp_' + b.id);
+        el('exploreKind').textContent = kindLabel;
+        el('exploreName').textContent = b.name;
+        el('exploreTagline').textContent = b.tagline;
+        el('exploreFact').textContent = b.fact;
+        renderOrrery();
+      }
+
+      function renderSittingDots() {
+        var done = Math.min(SITTING_LEN, Number(deck.sitting()) || 0);
+        var html = [];
+        for (var i = 0; i < SITTING_LEN; i++) {
+          var c = i < done ? 'dot done' : i === done ? 'dot now' : 'dot';
+          html.push('<li class="' + c + '" aria-hidden="true"></li>');
+        }
+        el('sittingDots').innerHTML = html.join('');
+      }
+
+      function renderQuestion() {
+        var q = currentQ;
+        renderSittingDots();
+        renderOrrery();
+
+        var layout = el('playLayout');
+        var vis = el('playVisual');
+        if (q.showTargetPicture) {
+          layout.classList.remove('no-pic');
+          vis.classList.remove('hidden');
+          vis.innerHTML = PD.bodySVG(q.item.id, 186, 'play_' + q.item.id);
+        } else {
+          layout.classList.add('no-pic');
+          vis.classList.add('hidden');
+          vis.innerHTML = '';
+        }
+
+        el('playPrompt').textContent = q.prompt;
+        var fb = el('playFeedback');
+        fb.textContent = '';
+        fb.classList.remove('is-good');
+
+        el('playOptions').innerHTML = q.options.map(function (opt, idx) {
+          return '<button type="button" class="opt-btn" data-opt="' + idx + '" data-id="' + opt.id + '">' +
+            opt.label + '</button>';
+        }).join('');
+
+        if (autoRead) speak(q.prompt);
+      }
+
+      function nextCard() {
+        locked = false;
+        missesOnCard = 0;
+        hadImpulsive = false;
+        var plan = deck.next();
+        if (plan.card === 'end') {
+          if (!sittingDoneFlag) {
+            sittingDoneFlag = true;
+            window.Stars.done({ tried: SITTING_LEN });
+          }
+          setVisibleScreen('end');
+          if (soundOn) speak("That's ten space cards! Well done.");
+          return;
+        }
+        currentPlan = plan;
+        var cState = (deck.state && deck.state.cards && deck.state.cards[plan.item.id]) || { box: 0 };
+        currentQ = PD.buildQuestion(plan.item, cState.box);
+        cardStartMs = Date.now();
+        guard.startItem();
+        setVisibleScreen('play');
+        renderQuestion();
+      }
+
+      function handleAnswer(optIdx) {
+        if (mode !== 'play' || locked || !currentQ) return;
+        var opt = currentQ.options[optIdx];
+        if (!opt) return;
+        var btns = el('playOptions').querySelectorAll('.opt-btn');
+        var btn = btns[optIdx];
+        if (!btn || btn.disabled) return;
+
+        var ms = Date.now() - cardStartMs;
+        var check = guard.checkTap(optIdx);
+        var fb = el('playFeedback');
+
+        if (!check.allow) {
+          if (check.impulsive) {
+            hadImpulsive = true;
+            fb.classList.remove('is-good');
+            var calmMsg = check.message || 'Take a slow breath and look closely.';
+            fb.textContent = calmMsg;
+            if (soundOn) speak(calmMsg);
+            window.Stars.miss(currentQ.skill, currentQ.item.id + ':' + currentQ.mode, {
+              band: currentQ.band, branch: currentQ.item.id, ms: ms, impulsive: true
+            });
+            locked = true;
+            setTimeout(function () { locked = false; }, Math.max(700, check.pauseMs || 1400));
+          }
+          return;
+        }
+
+        if (opt.correct) {
+          locked = true;
+          playTone('good');
+          btn.classList.add('is-right');
+          btns.forEach(function (b) { b.disabled = true; });
+          fb.classList.add('is-good');
+          fb.textContent = 'Yes — ' + currentQ.item.name + '!';
+          if (soundOn && window.Kit && window.Kit.sayPhrase) {
+            window.Kit.sayPhrase('praise', { subset: ['Brilliant!', 'Spot on!', 'Great!', 'You got it!', 'Super!', 'Well done!', 'Nice work!', 'Good thinking!'] });
+          }
+
+          var clean = missesOnCard === 0;
+          var fin = guard.finishItem(clean);
+          var isImp = hadImpulsive || fin.impulsive;
+          if (clean && !isImp) {
+            window.Stars.win(currentQ.skill, currentQ.item.id + ':' + currentQ.mode, {
+              band: currentQ.band, effort: currentQ.effort, branch: currentQ.item.id, ms: fin.ms || ms, impulsive: false
+            });
+          }
+          deck.result(currentPlan, clean, { impulsive: isImp });
+          renderSittingDots();
+          setTimeout(nextCard, 1050);
+          return;
+        }
+
+        // Wrong answer — calm stepped help (no buzzers, no red crosses)
+        missesOnCard++;
+        guard.recordMiss(optIdx);
+        playTone('soft');
+        btn.disabled = true;
+        btn.classList.add('is-wrong');
+        fb.classList.remove('is-good');
+
+        window.Stars.miss(currentQ.skill, currentQ.item.id + ':' + currentQ.mode, {
+          band: currentQ.band, branch: currentQ.item.id, ms: ms, impulsive: false
+        });
+
+        var rightIdx = currentQ.options.findIndex(function (o) { return o.correct; });
+        if (missesOnCard >= 3 && rightIdx >= 0) {
+          btns[rightIdx].classList.add('is-hint');
+          fb.textContent = 'Tap ' + currentQ.item.name + ' to continue.';
+        } else if (missesOnCard === 2 && rightIdx >= 0) {
+          btns[rightIdx].classList.add('is-hint');
+          fb.textContent = currentQ.clue;
+          renderOrrery();
+        } else {
+          fb.textContent = currentQ.clue;
+        }
+
+        locked = true;
+        setTimeout(function () { locked = false; }, 650);
+      }
+
+      function startPlay() {
+        sittingDoneFlag = false;
+        if ((Number(deck.sitting()) || 0) >= SITTING_LEN) deck.newSitting();
+        nextCard();
+      }
+
+      function startExplore(idx) {
+        if (typeof idx === 'number' && idx >= 0 && idx < BODIES.length) exploreIndex = idx;
+        setVisibleScreen('explore');
+        renderExplore();
+      }
+
+      function openGrownups() {
+        resetArmed = false;
+        el('btnGuReset').textContent = 'Reset Solar System progress';
+        var sum = deck.summary();
+        el('guKnown').textContent = sum.known + ' / ' + sum.total;
+        el('guMastered').textContent = sum.mastered + ' / ' + sum.total;
+
+        var store = window.Kit && window.Kit.load ? window.Kit.load() : { results: [], settings: {} };
+        var rep = window.Curriculum ? window.Curriculum.summarizeGame('science/planets.html', store) : null;
+        el('guAccuracy').textContent = rep && rep.allTimePct != null ? rep.allTimePct + '%' : '–';
+
+        if (sum.tricky && sum.tricky.length) {
+          el('guTricky').textContent = 'Gently revisiting: ' + sum.tricky.map(function (t) {
+            return (t && t.name) ? t.name : String(t);
+          }).join(', ') + '.';
+        } else if (sum.known > 0) {
+          el('guTricky').textContent = 'No tricky space cards right now — steady recall across the Solar System.';
+        } else {
+          el('guTricky').textContent = 'Play a round to see which planets need extra practice.';
+        }
+
+        var tbody = el('guSkills');
+        var skills = (rep && rep.skills && rep.skills.length) ? rep.skills : [];
+        if (skills.length) {
+          tbody.innerHTML = skills.map(function (sk) {
+            return '<tr><td>' + sk.name + '</td><td>' + sk.tried + '</td><td>' +
+              (sk.allPct != null ? sk.allPct + '%' : '–') + '</td></tr>';
+          }).join('');
+        } else {
+          tbody.innerHTML = '<tr><td colspan="3">No cards tried yet.</td></tr>';
+        }
+
+        syncSoundUI();
+        el('grownupsDialog').showModal();
+      }
+
+      // Wire events
+      el('btnStartPlay').addEventListener('click', startPlay);
+      el('btnStartExplore').addEventListener('click', function () { startExplore(0); });
+      el('tabExplore').addEventListener('click', function () { startExplore(exploreIndex); });
+      el('tabPlay').addEventListener('click', function () {
+        if (mode === 'play') return;
+        startPlay();
+      });
+      el('btnExploreToPlay').addEventListener('click', startPlay);
+      el('btnExplorePrev').addEventListener('click', function () {
+        exploreIndex = (exploreIndex - 1 + BODIES.length) % BODIES.length;
+        renderExplore();
+      });
+      el('btnExploreNext').addEventListener('click', function () {
+        exploreIndex = (exploreIndex + 1) % BODIES.length;
+        renderExplore();
+      });
+      el('btnExploreRead').addEventListener('click', function () {
+        var b = BODIES[exploreIndex];
+        speak(b.name + '. ' + b.fact);
+      });
+      el('orreryTrack').addEventListener('click', function (e) {
+        if (mode !== 'explore') return;
+        var btn = e.target.closest('[data-orb]');
+        if (!btn) return;
+        exploreIndex = Number(btn.getAttribute('data-orb')) || 0;
+        renderExplore();
+      });
+      el('playOptions').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-opt]');
+        if (!btn) return;
+        handleAnswer(Number(btn.getAttribute('data-opt')));
+      });
+      el('btnReadQ').addEventListener('click', function () {
+        if (currentQ) speak(currentQ.prompt);
+      });
+      el('btnKeepGoing').addEventListener('click', function () {
+        sittingDoneFlag = false;
+        deck.newSitting();
+        nextCard();
+      });
+      el('btnEndExplore').addEventListener('click', function () { startExplore(0); });
+
+      el('btnSound').addEventListener('click', function () {
+        soundOn = !soundOn;
+        window.Kit.setting('planets.sound', soundOn);
+        syncSoundUI();
+      });
+      el('guSoundToggle').addEventListener('click', function () {
+        soundOn = !soundOn;
+        window.Kit.setting('planets.sound', soundOn);
+        syncSoundUI();
+      });
+      el('guReadToggle').addEventListener('click', function () {
+        autoRead = !autoRead;
+        window.Kit.setting('planets.autoRead', autoRead);
+        syncSoundUI();
+      });
+
+      el('btnGrownups').addEventListener('click', openGrownups);
+      el('btnGuClose').addEventListener('click', function () { el('grownupsDialog').close(); });
+      el('btnGuReset').addEventListener('click', function () {
+        if (!resetArmed) {
+          resetArmed = true;
+          el('btnGuReset').textContent = 'Tap again to reset (keeps stars)';
+          return;
+        }
+        resetArmed = false;
+        window.Stars.save({ kind: 'deck', cards: {}, solved: 0, sitting: { done: 0 }, impulsiveCount: 0, level: 0, label: '0 of ' + BODIES.length + ' known' });
+        deck = window.Ladder.createDeck({ items: BODIES, rules: { sitting: SITTING_LEN, introBatch: 3 } });
+        el('grownupsDialog').close();
+        setVisibleScreen('start');
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (mode === 'play' && !locked && currentQ) {
+          var n = Number(e.key);
+          if (n >= 1 && n <= currentQ.options.length) handleAnswer(n - 1);
+        } else if (mode === 'explore') {
+          if (e.key === 'ArrowRight') { exploreIndex = (exploreIndex + 1) % BODIES.length; renderExplore(); }
+          if (e.key === 'ArrowLeft') { exploreIndex = (exploreIndex - 1 + BODIES.length) % BODIES.length; renderExplore(); }
+        }
+      });
+
+      // Expose clean test hook
+      window.planetsGame = {
+        getMode: function () { return mode; },
+        getQuestion: function () { return currentQ; },
+        getSummary: function () { return deck.summary(); },
+        startPlay: startPlay,
+        startExplore: startExplore,
+        selectExplore: function (idx) { startExplore(idx); },
+        answer: handleAnswer
+      };
+
+      mountOllie();
+      syncSoundUI();
+      setVisibleScreen('start');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-root="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="World Explorer: discover continents, countries and world flags on a calm interactive atlas, then play spaced-repetition rounds.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E">
+  <title>World Explorer – Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../kit/kit.css?v=9">
+  <style>
+    :root {
+      --atlas-bg: #F3F7F4;
+      --atlas-card: #FFFFFF;
+      --atlas-line: #CFE0D5;
+      --atlas-edge: #BDD3C5;
+      --atlas-ink: #183028;
+      --atlas-soft: #486357;
+      --atlas-green: #1E6F50;
+      --atlas-green-dark: #14503A;
+      --atlas-amber: #D97706;
+      --atlas-amber-bg: #FEF3C7;
+      --atlas-good-bg: #ECFDF5;
+      --atlas-good-line: #10B981;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--atlas-bg);
+      color: var(--atlas-ink);
+      font-family: var(--font, 'Quicksand', system-ui, sans-serif);
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+    button { font-family: inherit; }
+
+    /* Calm atlas top bar, compatible with kit/stars.js */
+    .topbar {
+      background: var(--atlas-card);
+      border-bottom: 2px solid var(--atlas-line);
+      color: var(--atlas-ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      flex-wrap: wrap;
+      flex: none;
+    }
+    .topbar .btn-home,
+    .topbar .nav-btn,
+    .topbar .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: #F6FAF7;
+      border: 2px solid var(--atlas-line);
+      color: var(--atlas-ink);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .topbar .btn-home:hover,
+    .topbar .nav-btn:hover,
+    .topbar .icon-btn:hover { background: #E9F3EC; }
+    .topbar .icon-btn { min-width: 44px; padding: 0 12px; }
+    .topbar-title {
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 700;
+      margin: 0 4px;
+      color: var(--atlas-ink);
+      white-space: nowrap;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: #EAF2EC;
+      border: 2px solid var(--atlas-line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+      margin-left: auto;
+    }
+    .mode-btn {
+      min-height: 38px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--atlas-soft);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .mode-btn[aria-pressed="true"] {
+      background: var(--atlas-green);
+      color: #FFFFFF;
+    }
+    .topbar-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .workspace {
+      flex: 1 1 auto;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hidden { display: none !important; }
+
+    .stage-card {
+      background: var(--atlas-card);
+      border: 2px solid var(--atlas-line);
+      border-radius: 24px;
+      padding: clamp(16px, 2.6vw, 26px);
+      box-shadow: 0 6px 0 var(--atlas-edge);
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Topic segmented control */
+    .topic-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: #EAF2EC;
+      border: 2px solid var(--atlas-line);
+      border-radius: 16px;
+      padding: 4px;
+    }
+    .topic-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 0;
+      background: transparent;
+      color: var(--atlas-soft);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .topic-btn[aria-pressed="true"] {
+      background: var(--atlas-card);
+      color: var(--atlas-green-dark);
+      box-shadow: 0 2px 6px rgba(24, 48, 40, .12);
+    }
+
+    /* Welcome & End cards */
+    .welcome-card {
+      text-align: center;
+      align-items: center;
+      gap: 14px;
+      max-width: 680px;
+      margin: auto;
+      width: 100%;
+    }
+    .ollie-box {
+      width: 116px;
+      height: 116px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .welcome-card h2 {
+      font-size: clamp(24px, 3.6vw, 34px);
+      margin: 0;
+      color: var(--atlas-ink);
+    }
+    .welcome-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--atlas-soft);
+      margin: 0;
+      max-width: 48ch;
+      line-height: 1.5;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .btn-primary {
+      min-height: 56px;
+      min-width: 180px;
+      padding: 0 28px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--atlas-green);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--atlas-green-dark);
+    }
+    .btn-primary:hover { background: #237F5C; }
+    .btn-primary:active { transform: translateY(2px); box-shadow: 0 3px 0 var(--atlas-green-dark); }
+    .btn-secondary {
+      min-height: 52px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 2px solid var(--atlas-line);
+      background: #F6FAF7;
+      color: var(--atlas-ink);
+      font-weight: 700;
+      font-size: 16.5px;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #E9F3EC; }
+
+    /* Shared SVG World Map styling */
+    .world-map {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      border: 2px solid #C5DFEC;
+    }
+    .world-map .map-lbl {
+      font-family: var(--font, 'Quicksand', system-ui, sans-serif);
+      font-size: 13px;
+      font-weight: 700;
+      pointer-events: none;
+      user-select: none;
+    }
+    .world-map .is-click { cursor: pointer; transition: filter .15s; }
+    .world-map .map-cont.is-click:hover { filter: brightness(.95); }
+    .world-map .map-pin.is-click:hover circle { stroke-width: 3.5; }
+    .flag-svg {
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(24, 48, 40, .14);
+      display: block;
+    }
+
+    /* Explore screen */
+    .explore-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .explore-hint {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--atlas-soft);
+      margin: 0;
+    }
+    .explore-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 1.35fr) minmax(260px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .info-panel {
+      background: #F7FBF8;
+      border: 2px solid var(--atlas-line);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .info-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .info-kicker {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--atlas-green);
+    }
+    .info-title {
+      font-size: clamp(24px, 3vw, 32px);
+      margin: 0;
+      line-height: 1.15;
+    }
+    .info-tagline {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--atlas-soft);
+      margin: 0;
+    }
+    .info-fact {
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: var(--atlas-ink);
+      margin: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--atlas-line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .info-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .quick-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .place-btn {
+      min-height: 44px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 2px solid var(--atlas-line);
+      background: #FFFFFF;
+      color: var(--atlas-ink);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .place-btn:hover { background: #EDF6F0; }
+    .place-btn.is-active {
+      background: var(--atlas-green);
+      border-color: var(--atlas-green-dark);
+      color: #FFFFFF;
+    }
+
+    /* Play screen */
+    .play-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #B2CBB9;
+      background: transparent;
+    }
+    .dot.done { background: var(--atlas-green); border-color: var(--atlas-green); }
+    .dot.now { background: var(--atlas-amber); border-color: var(--atlas-amber); transform: scale(1.18); }
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 2px solid var(--atlas-line);
+      background: #F6FAF7;
+      color: var(--atlas-ink);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .speak-btn:hover { background: #E9F3EC; }
+
+    .play-layout {
+      display: grid;
+      grid-template-columns: minmax(300px, 1.3fr) minmax(260px, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+    .play-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .flag-stage {
+      background: #F4F9F6;
+      border: 2px solid var(--atlas-line);
+      border-radius: 18px;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .play-main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .prompt {
+      font-size: clamp(21px, 2.8vw, 28px);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+      color: var(--atlas-ink);
+    }
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .opt-btn {
+      min-height: 56px;
+      padding: 10px 18px;
+      border-radius: 16px;
+      border: 2.5px solid var(--atlas-line);
+      background: #FFFFFF;
+      color: var(--atlas-ink);
+      font-size: clamp(17px, 2vw, 20px);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--atlas-edge);
+      text-align: left;
+      transition: background .12s, border-color .12s, opacity .18s, transform .1s;
+    }
+    .opt-btn:hover:not([disabled]) { background: #F0F8F3; border-color: var(--atlas-green); }
+    .opt-btn:active:not([disabled]) { transform: translateY(2px); }
+    .opt-btn.is-wrong {
+      opacity: .36;
+      background: #F1F5F2;
+      box-shadow: none;
+    }
+    .opt-btn.is-hint {
+      background: var(--atlas-amber-bg);
+      border-color: var(--atlas-amber);
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, .24);
+    }
+    .opt-btn.is-right {
+      background: var(--atlas-good-bg);
+      border-color: var(--atlas-good-line);
+      color: #065F46;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, .24);
+    }
+    .opt-btn[disabled] { cursor: default; }
+    .feedback {
+      min-height: 28px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #9A5504;
+      margin: 0;
+    }
+    .feedback.is-good { color: #047857; }
+
+    /* Grown-ups modal */
+    dialog.grownups {
+      border: 0;
+      border-radius: 22px;
+      padding: 0;
+      max-width: 540px;
+      width: calc(100% - 28px);
+      background: #FFFFFF;
+      color: #1E293B;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+    }
+    dialog.grownups::backdrop { background: rgba(15, 23, 42, .56); }
+    .gu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .gu-head h2 { margin: 0; font-size: 20px; color: #0F172A; }
+    .gu-close {
+      min-width: 44px; min-height: 44px;
+      border-radius: 12px; border: 1px solid #CBD5E1;
+      background: #F8FAFC; color: #0F172A;
+      font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .gu-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 16px; }
+    .gu-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .gu-stat {
+      background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px;
+      padding: 10px 12px; text-align: center;
+    }
+    .gu-stat strong { display: block; font-size: 22px; color: #0F172A; }
+    .gu-stat span { font-size: 12.5px; color: #475569; font-weight: 600; }
+    .gu-section h3 { margin: 0 0 6px; font-size: 15px; color: #334155; }
+    .gu-section p { margin: 0; font-size: 14.5px; color: #475569; line-height: 1.5; }
+    .gu-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .gu-table td, .gu-table th { text-align: left; padding: 6px 8px; border-bottom: 1px solid #E2E8F0; }
+    .gu-table th { color: #475569; font-weight: 700; }
+    .gu-toggles { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gu-toggle {
+      min-height: 44px; padding: 0 14px; border-radius: 12px;
+      border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #0F172A;
+      font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .gu-toggle[aria-pressed="true"] { background: #E0F2FE; border-color: #0284C7; color: #0369A1; }
+    .gu-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 6px; }
+    .gu-report-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 44px; padding: 0 16px; border-radius: 12px;
+      background: #183028; color: #FFFFFF; font-weight: 700; font-size: 14.5px;
+      text-decoration: none;
+    }
+    .gu-reset {
+      min-height: 44px; padding: 0 14px; border-radius: 12px;
+      border: 1.5px solid #FCA5A5; background: #FEF2F2; color: #991B1B;
+      font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+
+    @media (max-width: 820px) {
+      .topbar { padding: 8px 10px; gap: 6px; }
+      .topbar-title { font-size: 17px; }
+      .mode-switch { order: 3; width: 100%; justify-content: center; margin-left: 0; }
+      .mode-btn { flex: 1; }
+      .explore-layout, .play-layout { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="btn-home" href="../index.html">🏠 Home</a>
+    <a class="nav-btn" href="index.html">🌍 Geography</a>
+    <h1 class="topbar-title">World Explorer</h1>
+    <div class="mode-switch" role="group" aria-label="Choose mode">
+      <button type="button" class="mode-btn" id="tabExplore" aria-pressed="false">🗺️ Explore</button>
+      <button type="button" class="mode-btn" id="tabPlay" aria-pressed="true">⭐ Play</button>
+    </div>
+    <div class="topbar-tools">
+      <button type="button" class="icon-btn" id="btnSound" aria-label="Sound effects on" aria-pressed="true">🔊</button>
+      <button type="button" class="icon-btn" id="btnGrownups" data-grownups aria-label="For grown-ups (hold for 1 second)">👪</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Start screen -->
+    <section class="stage-card welcome-card" id="startScreen">
+      <div class="ollie-box" id="ollieStart" aria-hidden="true"></div>
+      <h2>World Explorer</h2>
+      <p class="welcome-sub">Explore the 7 continents, 12 countries and their flags on the world map — then play calm 10-card rounds to remember them.</p>
+      <div class="topic-bar" id="startTopics" role="group" aria-label="Choose places to explore">
+        <button type="button" class="topic-btn" data-topic="all" aria-pressed="true">All (19)</button>
+        <button type="button" class="topic-btn" data-topic="continents" aria-pressed="false">Continents (7)</button>
+        <button type="button" class="topic-btn" data-topic="countries" aria-pressed="false">Countries (12)</button>
+      </div>
+      <div class="cta-row">
+        <button type="button" class="btn-primary" id="btnStartPlay">Start</button>
+        <button type="button" class="btn-secondary" id="btnStartExplore">🗺️ Explore the Atlas</button>
+      </div>
+    </section>
+
+    <!-- Explore screen -->
+    <section class="stage-card hidden" id="exploreScreen" aria-label="Explore the world atlas">
+      <div class="explore-head">
+        <p class="explore-hint">Tap any continent or green country pin on the map, or pick a place below.</p>
+        <div class="topic-bar" id="exploreTopics" role="group" aria-label="Filter places">
+          <button type="button" class="topic-btn" data-topic="all" aria-pressed="true">All (19)</button>
+          <button type="button" class="topic-btn" data-topic="continents" aria-pressed="false">Continents (7)</button>
+          <button type="button" class="topic-btn" data-topic="countries" aria-pressed="false">Countries (12)</button>
+        </div>
+      </div>
+      <div class="explore-layout">
+        <div>
+          <div id="exploreMapWrap"></div>
+          <div class="quick-list" id="exploreQuickList" aria-label="Choose a place"></div>
+        </div>
+        <aside class="info-panel" aria-live="polite">
+          <div class="info-top">
+            <div id="exploreFlagWrap"></div>
+            <div>
+              <div class="info-kicker" id="exploreKicker"></div>
+              <h2 class="info-title" id="exploreTitle"></h2>
+            </div>
+          </div>
+          <p class="info-tagline" id="exploreTagline"></p>
+          <p class="info-fact" id="exploreFact"></p>
+          <div class="info-actions">
+            <button type="button" class="btn-secondary" id="btnExploreRead">🔊 Read aloud</button>
+            <button type="button" class="btn-primary" id="btnExploreToPlay">⭐ Play cards</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Play screen -->
+    <section class="stage-card hidden" id="playScreen" aria-label="Play World Explorer cards">
+      <div class="play-top">
+        <ol class="dots" id="sittingDots" aria-label="Cards in this round"></ol>
+        <button type="button" class="speak-btn" id="btnReadQ">🔊 Listen</button>
+      </div>
+      <div class="play-layout">
+        <div class="play-visual">
+          <div class="flag-stage hidden" id="playFlagStage"></div>
+          <div id="playMapWrap" style="width:100%"></div>
+        </div>
+        <div class="play-main">
+          <h2 class="prompt" id="playPrompt"></h2>
+          <div class="options" id="playOptions"></div>
+          <p class="feedback" id="playFeedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- End of sitting screen -->
+    <section class="stage-card welcome-card hidden" id="endScreen">
+      <div class="ollie-box" id="ollieEnd" aria-hidden="true"></div>
+      <h2>That’s 10 places! 🎉</h2>
+      <p class="welcome-sub">Brilliant atlas work. Have a rest, explore the world map, or play another 10 cards.</p>
+      <div class="cta-row">
+        <button type="button" class="btn-primary" id="btnKeepGoing">Keep going</button>
+        <button type="button" class="btn-secondary" id="btnEndExplore">🗺️ Explore the Atlas</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="grownups" id="grownupsDialog" aria-labelledby="guTitle">
+    <div class="gu-head">
+      <h2 id="guTitle">👪 For grown-ups · World Explorer</h2>
+      <button type="button" class="gu-close" id="btnGuClose" aria-label="Close">✕</button>
+    </div>
+    <div class="gu-body">
+      <div class="gu-stats">
+        <div class="gu-stat"><strong id="guKnown">0 / 19</strong><span>Known</span></div>
+        <div class="gu-stat"><strong id="guMastered">0 / 19</strong><span>Solid memory</span></div>
+        <div class="gu-stat"><strong id="guAccuracy">–</strong><span>Right 1st time</span></div>
+      </div>
+      <div class="gu-section">
+        <h3>Working on next</h3>
+        <p id="guTricky">Play a round to see which continents, countries or flags need extra practice.</p>
+      </div>
+      <div class="gu-section">
+        <h3>By skill</h3>
+        <table class="gu-table">
+          <thead><tr><th>Skill</th><th>Tried</th><th>Right 1st time</th></tr></thead>
+          <tbody id="guSkills"></tbody>
+        </table>
+      </div>
+      <div class="gu-section">
+        <h3>Settings</h3>
+        <div class="gu-toggles">
+          <button type="button" class="gu-toggle" id="guSoundToggle" aria-pressed="true">🔊 Sound effects: On</button>
+          <button type="button" class="gu-toggle" id="guReadToggle" aria-pressed="false">🗣️ Auto read questions: Off</button>
+        </div>
+      </div>
+      <div class="gu-actions">
+        <a class="gu-report-link" href="../parent-report.html?game=geography%2Fworld-explorer.html">📊 Open full parent report →</a>
+        <button type="button" class="gu-reset" id="btnGuReset">Reset World Explorer progress</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../kit/stars.js"></script>
+  <script>window.Stars = window.Stars || { win:function(){ return false; }, miss:function(){}, done:function(){}, save:function(){}, load:function(){ return null; }, total:function(){ return 0; } };</script>
+  <script src="../kit/hub-core.js?v=1"></script>
+  <script src="../kit/kit.js?v=12"></script>
+  <script src="../kit/curriculum.js?v=2"></script>
+  <script src="../kit/guard.js?v=1"></script>
+  <script src="../kit/ladder.js?v=3"></script>
+  <script src="../kit/ollie.js"></script>
+  <script src="world-data.js?v=1"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var WD = window.WorldData;
+      var SITTING_LEN = 10;
+
+      var topic = window.Kit.setting('world.topic', 'all') || 'all';
+      if (topic !== 'all' && topic !== 'continents' && topic !== 'countries') topic = 'all';
+      if (window.Kit && window.Kit.sittingLength) SITTING_LEN = window.Kit.sittingLength(10);
+      if (window.Kit && window.Kit.loadVoicePack) window.Kit.loadVoicePack(window.Kit.url('geography/audio'));
+
+      function itemsForTopic(t) {
+        if (t === 'continents') return WD.CONTINENTS;
+        if (t === 'countries') return WD.COUNTRIES;
+        return WD.ALL_ITEMS;
+      }
+
+      var deck = window.Ladder.createDeck({
+        items: itemsForTopic(topic),
+        rules: { sitting: SITTING_LEN, introBatch: 3 }
+      });
+      var guard = window.Guard.create({ settleMs: 650, rapidCount: 4, rapidWindowMs: 2200 });
+
+      var mode = 'start'; // 'start' | 'explore' | 'play' | 'end'
+      var exploreId = 'uk';
+      var currentPlan = null;
+      var currentQ = null;
+      var missesOnCard = 0;
+      var hadImpulsive = false;
+      var cardStartMs = 0;
+      var locked = false;
+      var sittingDoneFlag = false;
+      var resetArmed = false;
+
+      var soundOn = window.Kit.setting('world.sound', true) !== false;
+      var autoRead = window.Kit.setting('world.autoRead', false) === true;
+
+      var audioCtx = null;
+      function playTone(kind) {
+        if (!soundOn) return;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          var now = audioCtx.currentTime;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          if (kind === 'good') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.14);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.start(now);
+            osc.stop(now + 0.29);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(320, now);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+            osc.start(now);
+            osc.stop(now + 0.17);
+          }
+        } catch (e) {}
+      }
+
+      function speak(text) {
+        if (!text) return;
+        if (window.Kit && typeof window.Kit.speak === 'function') {
+          window.Kit.speak(text, { rate: 0.92 });
+          return;
+        }
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = 'en-GB';
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function el(id) { return document.getElementById(id); }
+
+      function mountOllie() {
+        var svg = '<svg viewBox="-60 0 120 120" width="110" height="110" aria-hidden="true">' +
+          (window.Ollie ? window.Ollie.still({ y: 112 }) : '') + '</svg>';
+        el('ollieStart').innerHTML = svg;
+        el('ollieEnd').innerHTML = svg;
+      }
+
+      function syncSoundUI() {
+        var b = el('btnSound');
+        b.textContent = soundOn ? '🔊' : '🔇';
+        b.setAttribute('aria-pressed', String(soundOn));
+        b.setAttribute('aria-label', soundOn ? 'Sound effects on' : 'Sound effects off');
+        var g = el('guSoundToggle');
+        if (g) {
+          g.textContent = soundOn ? '🔊 Sound effects: On' : '🔇 Sound effects: Off';
+          g.setAttribute('aria-pressed', String(soundOn));
+        }
+        var r = el('guReadToggle');
+        if (r) {
+          r.textContent = autoRead ? '🗣️ Auto read questions: On' : '🗣️ Auto read questions: Off';
+          r.setAttribute('aria-pressed', String(autoRead));
+        }
+      }
+
+      function syncTopicUI() {
+        document.querySelectorAll('[data-topic]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.getAttribute('data-topic') === topic));
+        });
+      }
+
+      function setTopic(nextTopic) {
+        if (nextTopic !== 'all' && nextTopic !== 'continents' && nextTopic !== 'countries') return;
+        topic = nextTopic;
+        window.Kit.setting('world.topic', topic);
+        deck = window.Ladder.createDeck({
+          items: itemsForTopic(topic),
+          rules: { sitting: SITTING_LEN, introBatch: 3 }
+        });
+        syncTopicUI();
+        var list = itemsForTopic(topic);
+        if (!list.some(function (x) { return x.id === exploreId; })) {
+          exploreId = list[0].id;
+        }
+        if (mode === 'explore') renderExplore();
+      }
+
+      function setVisibleScreen(nextMode) {
+        mode = nextMode;
+        el('startScreen').classList.toggle('hidden', mode !== 'start');
+        el('exploreScreen').classList.toggle('hidden', mode !== 'explore');
+        el('playScreen').classList.toggle('hidden', mode !== 'play');
+        el('endScreen').classList.toggle('hidden', mode !== 'end');
+        el('tabExplore').setAttribute('aria-pressed', String(mode === 'explore'));
+        el('tabPlay').setAttribute('aria-pressed', String(mode === 'play' || mode === 'start' || mode === 'end'));
+      }
+
+      function renderExplore() {
+        var list = itemsForTopic(topic);
+        var item = WD.byId(exploreId) || list[0];
+        exploreId = item.id;
+
+        var isCountry = item.group === 'country';
+        el('exploreMapWrap').innerHTML = WD.worldMapSVG({
+          highlightContinent: isCountry ? '' : item.id,
+          clueContinent: isCountry ? item.continent : '',
+          highlightCountry: isCountry ? item.id : '',
+          showLabels: true,
+          showPins: topic !== 'continents',
+          interactive: true
+        });
+
+        el('exploreQuickList').innerHTML = list.map(function (it) {
+          return '<button type="button" class="place-btn' + (it.id === item.id ? ' is-active' : '') +
+            '" data-place="' + it.id + '">' + it.name + '</button>';
+        }).join('');
+
+        var flagWrap = el('exploreFlagWrap');
+        if (isCountry) {
+          flagWrap.innerHTML = WD.flagSVG(item.id, 96, 64);
+          el('exploreKicker').textContent = 'Country · ' + WD.continentName(item.continent);
+        } else {
+          flagWrap.innerHTML = '';
+          el('exploreKicker').textContent = 'Continent';
+        }
+        el('exploreTitle').textContent = item.name;
+        el('exploreTagline').textContent = item.tagline;
+        el('exploreFact').textContent = item.fact;
+      }
+
+      function renderSittingDots() {
+        var done = Math.min(SITTING_LEN, Number(deck.sitting()) || 0);
+        var html = [];
+        for (var i = 0; i < SITTING_LEN; i++) {
+          var c = i < done ? 'dot done' : i === done ? 'dot now' : 'dot';
+          html.push('<li class="' + c + '" aria-hidden="true"></li>');
+        }
+        el('sittingDots').innerHTML = html.join('');
+      }
+
+      function renderPlayVisual(showClue) {
+        var q = currentQ;
+        var flagStage = el('playFlagStage');
+        if (q.showFlag) {
+          flagStage.classList.remove('hidden');
+          flagStage.innerHTML = WD.flagSVG(q.item.id, 180, 120);
+        } else {
+          flagStage.classList.add('hidden');
+          flagStage.innerHTML = '';
+        }
+
+        // For pure flag questions, show map calmly once a clue is needed (or as a quiet continent reference)
+        el('playMapWrap').innerHTML = WD.worldMapSVG({
+          highlightContinent: q.highlightContinent || '',
+          clueContinent: showClue ? (q.clueContinent || '') : '',
+          highlightCountry: q.highlightCountry || '',
+          showLabels: false,
+          showPins: !!q.highlightCountry,
+          pinFilter: q.highlightCountry ? [q.highlightCountry] : [],
+          interactive: false
+        });
+      }
+
+      function renderQuestion() {
+        var q = currentQ;
+        renderSittingDots();
+        renderPlayVisual(false);
+
+        el('playPrompt').textContent = q.prompt;
+        var fb = el('playFeedback');
+        fb.textContent = '';
+        fb.classList.remove('is-good');
+
+        el('playOptions').innerHTML = q.options.map(function (opt, idx) {
+          return '<button type="button" class="opt-btn" data-opt="' + idx + '" data-id="' + opt.id + '">' +
+            opt.label + '</button>';
+        }).join('');
+
+        if (autoRead) speak(q.prompt);
+      }
+
+      function nextCard() {
+        locked = false;
+        missesOnCard = 0;
+        hadImpulsive = false;
+        var plan = deck.next();
+        if (plan.card === 'end') {
+          if (!sittingDoneFlag) {
+            sittingDoneFlag = true;
+            window.Stars.done({ tried: SITTING_LEN });
+          }
+          setVisibleScreen('end');
+          if (soundOn) speak("That's ten places! Well done.");
+          return;
+        }
+        currentPlan = plan;
+        var cState = (deck.state && deck.state.cards && deck.state.cards[plan.item.id]) || { box: 0 };
+        currentQ = WD.buildQuestion(plan.item, cState.box);
+        cardStartMs = Date.now();
+        guard.startItem();
+        setVisibleScreen('play');
+        renderQuestion();
+      }
+
+      function handleAnswer(optIdx) {
+        if (mode !== 'play' || locked || !currentQ) return;
+        var opt = currentQ.options[optIdx];
+        if (!opt) return;
+        var btns = el('playOptions').querySelectorAll('.opt-btn');
+        var btn = btns[optIdx];
+        if (!btn || btn.disabled) return;
+
+        var ms = Date.now() - cardStartMs;
+        var check = guard.checkTap(optIdx);
+        var fb = el('playFeedback');
+
+        if (!check.allow) {
+          if (check.impulsive) {
+            hadImpulsive = true;
+            fb.classList.remove('is-good');
+            var calmMsg = check.message || 'Take a slow breath and look at the map.';
+            fb.textContent = calmMsg;
+            if (soundOn) speak(calmMsg);
+            window.Stars.miss(currentQ.skill, currentQ.item.id + ':' + currentQ.mode, {
+              band: currentQ.band, branch: currentQ.item.id, ms: ms, impulsive: true
+            });
+            locked = true;
+            setTimeout(function () { locked = false; }, Math.max(700, check.pauseMs || 1400));
+          }
+          return;
+        }
+
+        if (opt.correct) {
+          locked = true;
+          playTone('good');
+          btn.classList.add('is-right');
+          btns.forEach(function (b) { b.disabled = true; });
+          fb.classList.add('is-good');
+          fb.textContent = 'Yes — ' + opt.label + '!';
+          if (soundOn && window.Kit && window.Kit.sayPhrase) {
+            window.Kit.sayPhrase('praise', { subset: ['Brilliant!', 'Spot on!', 'Great!', 'You got it!', 'Super!', 'Well done!', 'Nice work!', 'Great spotting!'] });
+          }
+
+          var clean = missesOnCard === 0;
+          var fin = guard.finishItem(clean);
+          var isImp = hadImpulsive || fin.impulsive;
+          if (clean && !isImp) {
+            window.Stars.win(currentQ.skill, currentQ.item.id + ':' + currentQ.mode, {
+              band: currentQ.band, effort: currentQ.effort, branch: currentQ.item.id, ms: fin.ms || ms, impulsive: false
+            });
+          }
+          deck.result(currentPlan, clean, { impulsive: isImp });
+          renderSittingDots();
+          setTimeout(nextCard, 1050);
+          return;
+        }
+
+        // Wrong answer: calm stepped help, zero buzzers or red crosses
+        missesOnCard++;
+        guard.recordMiss(optIdx);
+        playTone('soft');
+        btn.disabled = true;
+        btn.classList.add('is-wrong');
+        fb.classList.remove('is-good');
+
+        window.Stars.miss(currentQ.skill, currentQ.item.id + ':' + currentQ.mode, {
+          band: currentQ.band, branch: currentQ.item.id, ms: ms, impulsive: false
+        });
+
+        renderPlayVisual(true);
+        var rightIdx = currentQ.options.findIndex(function (o) { return o.correct; });
+        var rightLabel = rightIdx >= 0 ? currentQ.options[rightIdx].label : currentQ.item.name;
+        if (missesOnCard >= 3 && rightIdx >= 0) {
+          btns[rightIdx].classList.add('is-hint');
+          fb.textContent = 'Tap ' + rightLabel + ' to continue.';
+        } else if (missesOnCard === 2 && rightIdx >= 0) {
+          btns[rightIdx].classList.add('is-hint');
+          fb.textContent = currentQ.clue;
+        } else {
+          fb.textContent = currentQ.clue;
+        }
+
+        locked = true;
+        setTimeout(function () { locked = false; }, 650);
+      }
+
+      function startPlay() {
+        sittingDoneFlag = false;
+        if ((Number(deck.sitting()) || 0) >= SITTING_LEN) deck.newSitting();
+        nextCard();
+      }
+
+      function startExplore(id) {
+        if (id && WD.byId(id)) exploreId = id;
+        setVisibleScreen('explore');
+        renderExplore();
+      }
+
+      function openGrownups() {
+        resetArmed = false;
+        el('btnGuReset').textContent = 'Reset World Explorer progress';
+        // Always summarize across ALL 19 places for grown-ups
+        var fullDeck = window.Ladder.createDeck({ items: WD.ALL_ITEMS, rules: { sitting: SITTING_LEN, introBatch: 3 } });
+        var sum = fullDeck.summary();
+        el('guKnown').textContent = sum.known + ' / ' + sum.total;
+        el('guMastered').textContent = sum.mastered + ' / ' + sum.total;
+
+        var store = window.Kit && window.Kit.load ? window.Kit.load() : { results: [], settings: {} };
+        var rep = window.Curriculum ? window.Curriculum.summarizeGame('geography/world-explorer.html', store) : null;
+        el('guAccuracy').textContent = rep && rep.allTimePct != null ? rep.allTimePct + '%' : '–';
+
+        if (sum.tricky && sum.tricky.length) {
+          el('guTricky').textContent = 'Gently revisiting: ' + sum.tricky.map(function (t) {
+            return (t && t.name) ? t.name : String(t);
+          }).join(', ') + '.';
+        } else if (sum.known > 0) {
+          el('guTricky').textContent = 'No tricky places right now — steady recall across continents, countries and flags.';
+        } else {
+          el('guTricky').textContent = 'Play a round to see which places or flags need extra practice.';
+        }
+
+        var tbody = el('guSkills');
+        var skills = (rep && rep.skills && rep.skills.length) ? rep.skills : [];
+        if (skills.length) {
+          tbody.innerHTML = skills.map(function (sk) {
+            return '<tr><td>' + sk.name + '</td><td>' + sk.tried + '</td><td>' +
+              (sk.allPct != null ? sk.allPct + '%' : '–') + '</td></tr>';
+          }).join('');
+        } else {
+          tbody.innerHTML = '<tr><td colspan="3">No cards tried yet.</td></tr>';
+        }
+
+        syncSoundUI();
+        el('grownupsDialog').showModal();
+      }
+
+      // Wire events
+      document.querySelectorAll('[data-topic]').forEach(function (btn) {
+        btn.addEventListener('click', function () { setTopic(btn.getAttribute('data-topic')); });
+      });
+      el('btnStartPlay').addEventListener('click', startPlay);
+      el('btnStartExplore').addEventListener('click', function () { startExplore(exploreId); });
+      el('tabExplore').addEventListener('click', function () { startExplore(exploreId); });
+      el('tabPlay').addEventListener('click', function () {
+        if (mode === 'play') return;
+        startPlay();
+      });
+      el('btnExploreToPlay').addEventListener('click', startPlay);
+      el('btnExploreRead').addEventListener('click', function () {
+        var it = WD.byId(exploreId);
+        if (it) speak(it.name + '. ' + it.fact);
+      });
+      el('exploreMapWrap').addEventListener('click', function (e) {
+        var target = e.target.closest('[data-map-id]');
+        if (!target) return;
+        var id = target.getAttribute('data-map-id');
+        if (id && WD.byId(id)) {
+          exploreId = id;
+          renderExplore();
+        }
+      });
+      el('exploreQuickList').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-place]');
+        if (!btn) return;
+        exploreId = btn.getAttribute('data-place');
+        renderExplore();
+      });
+      el('playOptions').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-opt]');
+        if (!btn) return;
+        handleAnswer(Number(btn.getAttribute('data-opt')));
+      });
+      el('btnReadQ').addEventListener('click', function () {
+        if (currentQ) speak(currentQ.prompt);
+      });
+      el('btnKeepGoing').addEventListener('click', function () {
+        sittingDoneFlag = false;
+        deck.newSitting();
+        nextCard();
+      });
+      el('btnEndExplore').addEventListener('click', function () { startExplore(exploreId); });
+
+      el('btnSound').addEventListener('click', function () {
+        soundOn = !soundOn;
+        window.Kit.setting('world.sound', soundOn);
+        syncSoundUI();
+      });
+      el('guSoundToggle').addEventListener('click', function () {
+        soundOn = !soundOn;
+        window.Kit.setting('world.sound', soundOn);
+        syncSoundUI();
+      });
+      el('guReadToggle').addEventListener('click', function () {
+        autoRead = !autoRead;
+        window.Kit.setting('world.autoRead', autoRead);
+        syncSoundUI();
+      });
+
+      el('btnGrownups').addEventListener('click', openGrownups);
+      el('btnGuClose').addEventListener('click', function () { el('grownupsDialog').close(); });
+      el('btnGuReset').addEventListener('click', function () {
+        if (!resetArmed) {
+          resetArmed = true;
+          el('btnGuReset').textContent = 'Tap again to reset (keeps stars)';
+          return;
+        }
+        resetArmed = false;
+        window.Stars.save({ kind: 'deck', cards: {}, solved: 0, impulsiveCount: 0, level: 0, label: '0 of ' + WD.ALL_ITEMS.length + ' known' });
+        deck = window.Ladder.createDeck({ items: itemsForTopic(topic), rules: { sitting: SITTING_LEN, introBatch: 3 } });
+        el('grownupsDialog').close();
+        setVisibleScreen('start');
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (mode === 'play' && !locked && currentQ) {
+          var n = Number(e.key);
+          if (n >= 1 && n <= currentQ.options.length) handleAnswer(n - 1);
+        }
+      });
+
+      window.worldExplorerGame = {
+        getMode: function () { return mode; },
+        getTopic: function () { return topic; },
+        setTopic: setTopic,
+        getQuestion: function () { return currentQ; },
+        getSummary: function () { return deck.summary(); },
+        startPlay: startPlay,
+        startExplore: startExplore,
+        answer: handleAnswer
+      };
+
+      mountOllie();
+      syncSoundUI();
+      syncTopicUI();
+      setVisibleScreen('start');
+    })();
+  </script>
+</body>
+</html>

@@ -9,13 +9,8 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 
-// Games that still save with Kit.saveResult (README "What each page uses"). Remove a line when a game moves to stars.js.
-const OLDER = new Set([
-  'maths/patterns.html',
-  'maths/tally-charts.html',
-  'reading/reading-detective.html',
-  'story-time/story.html',
-]);
+// Games that still save with Kit.saveResult. All live games now use kit/stars.js.
+const OLDER = new Set([]);
 
 // Pages that only open another site, so there are no stars to check (Read Along: Kas's one exception, DESIGN-RULES §1.10).
 const NOT_GAMES = new Set(['read-along.html']);

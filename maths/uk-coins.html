@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-root="..">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>UK Coins &amp; Shopping – Learning Hub</title>
+<meta name="description" content="Practical British money maths for autistic and SEND learners: recognise UK coins 1p to £2, count mixed coins, pay exact prices in a calm shop tray, and give simple change.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css?v=9">
+<style>
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .coin-shell {
+    flex: 1;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 8px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hud-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stage-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    border: 1.5px solid #bfe0cc;
+    color: var(--green-dark);
+    font-size: .92rem;
+    font-weight: 700;
+  }
+  .progress-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .p-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    border: 1.5px solid #cbd5e1;
+  }
+  .p-dot.done { background: var(--green); border-color: var(--green); }
+  .p-dot.now { background: var(--gold); border-color: var(--gold); transform: scale(1.18); }
+  .hud-tools { display: flex; gap: 8px; margin-left: auto; }
+
+  .stage-card {
+    background: #ffffff;
+    border: 2px solid #d9e3ec;
+    border-radius: 22px;
+    padding: 24px 22px;
+    max-width: 620px;
+    width: 100%;
+    margin: auto;
+    text-align: center;
+    box-shadow: 0 10px 26px rgba(31, 41, 55, .06);
+  }
+  .stage-card .ollie-box { width: 80px; height: 80px; margin: 0 auto 8px; }
+  .stage-card h2 { margin: 0 0 8px; font-size: clamp(1.35rem, 3vw, 1.75rem); color: var(--ink); }
+  .stage-card p { margin: 0 auto 16px; max-width: 44ch; color: var(--muted); font-size: 1.04rem; line-height: 1.5; }
+  .stage-card .btn-primary { min-height: 54px; padding: 12px 28px; font-size: 1.1rem; }
+  .card-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #ffffff;
+    border: 2px solid #d9e3ec;
+    border-radius: 20px;
+    padding: 12px 18px 14px;
+    box-shadow: 0 8px 24px rgba(31, 41, 55, .05);
+  }
+
+  .demo-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: var(--clue);
+    border: 2px solid var(--clue-line);
+    color: var(--clue-ink);
+    font-weight: 700;
+  }
+  .demo-banner.turn { background: var(--green-soft); border-color: #9fd2b3; color: var(--green-dark); }
+
+  .prompt-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+  }
+  .prompt-text { margin: 0; font-size: clamp(1.15rem, 2.3vw, 1.4rem); font-weight: 700; color: var(--ink); }
+  .say-btn {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 2px solid #d9e3ec;
+    background: #f8fafc;
+    font-size: 1.15rem;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  /* ---------- Coin Display & Shop Counter ---------- */
+  .counter-mat {
+    min-height: 124px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: #fbf8f1;
+    border: 2px solid #e7decb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .coin-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .coin-svg { display: block; filter: drop-shadow(0 3px 5px rgba(31, 41, 55, .14)); }
+
+  .shop-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 2px solid #d9e3ec;
+    box-shadow: 0 3px 8px rgba(31, 41, 55, .04);
+  }
+  .shop-emoji { font-size: 1.9rem; line-height: 1; }
+  .shop-price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    background: var(--green-soft);
+    padding: 3px 10px;
+    border-radius: 10px;
+  }
+
+  .tray-mat {
+    width: 100%;
+    max-width: 560px;
+    min-height: 68px;
+    padding: 6px 12px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 2.5px dashed #b8c7d9;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .tray-empty { color: var(--muted); font-weight: 600; font-size: .94rem; }
+  .tray-coin-btn {
+    border: 0;
+    background: none;
+    padding: 2px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform .12s;
+  }
+  .tray-coin-btn:hover { transform: scale(1.08); }
+  .tray-total {
+    font-size: .98rem;
+    font-weight: 700;
+    color: #334155;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1.5px solid #d9e3ec;
+  }
+
+  .purse-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .purse-btn {
+    min-width: 64px;
+    min-height: 64px;
+    padding: 5px 7px;
+    border-radius: 14px;
+    border: 2.5px solid #d9e3ec;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    transition: border-color .15s, transform .12s;
+  }
+  .purse-btn:hover:not(:disabled) { border-color: var(--green); transform: translateY(-2px); }
+  .purse-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .purse-actions .btn-primary, .purse-actions .btn-secondary { min-height: 50px; padding: 8px 20px; font-size: 1.02rem; }
+
+  .choices-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .choice-btn {
+    min-height: 62px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    border: 3px solid #d9e3ec;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 1.35rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, opacity .2s;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--green); background: var(--green-soft); }
+  .choice-btn.is-right { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-ink); }
+  .choice-btn.is-wrong { opacity: .42; border-style: dashed; }
+  .choice-btn.is-glow { border-color: var(--green); box-shadow: 0 0 0 4px rgba(45, 106, 79, .24); }
+
+  .feedback-bar {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: #f4f7fa;
+    text-align: center;
+  }
+  .feedback-bar.good { background: var(--gold-soft); color: var(--gold-ink); }
+  .feedback-bar.tip { background: var(--clue); color: var(--clue-ink); }
+  .feedback-bar.calm { background: #eef2f6; color: #334155; }
+
+  /* ---------- Grown-ups Dialog ---------- */
+  dialog.gp-dlg {
+    width: min(600px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: 2px solid #d9e3ec;
+    border-radius: 20px;
+    background: #ffffff;
+    color: var(--ink);
+    box-shadow: 0 24px 60px rgba(31, 41, 55, .25);
+  }
+  dialog.gp-dlg::backdrop { background: rgba(31, 41, 55, .4); }
+  .gp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: #ffffff;
+    border-bottom: 2px solid #edf2f7;
+  }
+  .gp-head h2 { margin: 0; font-size: 1.25rem; color: var(--green); }
+  .gp-body { padding: 14px 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .gp-sec { border-bottom: 1.5px solid #edf2f7; padding-bottom: 12px; }
+  .gp-sec:last-child { border-bottom: 0; padding-bottom: 0; }
+  .gp-sec h3 { margin: 0 0 6px; font-size: 1rem; }
+  .gp-sec p { margin: 4px 0; font-size: .94rem; color: var(--muted); line-height: 1.45; }
+  .gp-stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-top: 8px; }
+  .gp-stage-btn {
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 2px solid #d9e3ec;
+    background: #fbfcfe;
+    text-align: left;
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .gp-stage-btn.now { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); }
+  .gp-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+  @media (max-width: 640px) {
+    .coin-shell { padding: 8px 10px 18px; }
+    .workspace { padding: 14px 12px; }
+    .choices-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .purse-btn { min-width: 60px; min-height: 68px; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="btn-home" href="../index.html">🏠 Home</a>
+    <a class="btn-tool" href="./">🔢 Maths</a>
+    <h1 class="topbar-title">🪙 UK Coins &amp; Shopping</h1>
+  </header>
+
+  <main class="coin-shell">
+    <div class="hud-strip">
+      <span class="stage-pill" id="stagePill">Stage 1 of 6</span>
+      <div class="progress-dots" id="progressDots" aria-label="Progress in this sitting"></div>
+      <div class="hud-tools">
+        <button type="button" class="btn-tool" id="soundBtn" aria-label="Sounds on or off">🔔 Sounds</button>
+        <button type="button" class="btn-tool" id="grownBtn" data-grownups title="Grown-ups (press and hold)">👪 Grown-ups</button>
+      </div>
+    </div>
+
+    <section class="stage-card" id="cardView">
+      <div class="ollie-box" id="cardOllie" aria-hidden="true"></div>
+      <h2 id="cardTitle">UK Coins &amp; Shopping</h2>
+      <p id="cardBody">Spot British coins, count pence and pounds, and pay exact amounts in our calm little shop.</p>
+      <div class="card-actions" id="cardActions">
+        <button type="button" class="btn-primary" id="startBtn">Start</button>
+      </div>
+    </section>
+
+    <section class="workspace" id="playView" hidden>
+      <div class="demo-banner" id="demoBanner" hidden>
+        <span id="demoText">👀 Watch me – this is a demo. You don't need to press anything yet.</span>
+        <button type="button" class="btn-primary" id="yourTurnBtn" hidden>Your turn →</button>
+      </div>
+
+      <div class="prompt-row">
+        <h2 class="prompt-text" id="promptText">Which coin is this?</h2>
+        <button type="button" class="say-btn" id="sayBtn" aria-label="Read aloud" title="Read aloud">🔊</button>
+      </div>
+
+      <div class="counter-mat" id="counterMat"></div>
+
+      <div id="controlsArea"></div>
+
+      <div class="feedback-bar" id="feedbackBar" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <dialog class="gp-dlg" id="gpDlg" aria-labelledby="gpTitle">
+    <div class="gp-head">
+      <h2 id="gpTitle">👪 For grown-ups</h2>
+      <button type="button" class="btn-secondary" id="gpClose">Done</button>
+    </div>
+    <div class="gp-body" id="gpBody"></div>
+  </dialog>
+
+<script src="../kit/stars.js"></script>
+<script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
+<script src="../kit/hub-core.js?v=1"></script>
+<script src="../kit/kit.js?v=12"></script>
+<script src="../kit/curriculum.js?v=2"></script>
+<script src="../kit/ladder.js?v=3"></script>
+<script src="../kit/guard.js?v=1"></script>
+<script src="../kit/ollie.js?v=1"></script>
+<script src="coins-data.js?v=1"></script>
+<script>
+(() => {
+  'use strict';
+
+  const CD = window.CoinsData;
+  const $ = (s) => document.querySelector(s);
+
+  if (window.Kit && window.Kit.loadVoicePack) window.Kit.loadVoicePack(window.Kit.url('maths/audio'));
+
+  const ladder = window.Ladder.create({
+    stages: CD.STAGES,
+    words: { item: 'coin puzzle', items: 'coin puzzles', expert: 'UK Coins & Shopping' }
+  });
+  const guard = window.Guard.create({ settleMs: 650, rapidCount: 4, rapidWindowMs: 2200 });
+
+  let plan = null;
+  let item = null;
+  let tray = [];
+  let misses = 0;
+  let locked = false;
+  let demoMode = false;
+  let hadImpulsive = false;
+  let resetArmed = false;
+  let autoNextTimer = null;
+  let demoTimers = [];
+
+  const cardView = $('#cardView');
+  const playView = $('#playView');
+  const stagePill = $('#stagePill');
+  const progressDots = $('#progressDots');
+  const demoBanner = $('#demoBanner');
+  const demoText = $('#demoText');
+  const yourTurnBtn = $('#yourTurnBtn');
+  const promptText = $('#promptText');
+  const counterMat = $('#counterMat');
+  const controlsArea = $('#controlsArea');
+  const feedbackBar = $('#feedbackBar');
+
+  if (window.Ollie && window.Ollie.still) {
+    $('#cardOllie').innerHTML = window.Ollie.still({ size: 84 });
+  }
+
+  function clearTimers() {
+    if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+    demoTimers.forEach((t) => clearTimeout(t));
+    demoTimers = [];
+  }
+
+  function say(text) {
+    if (!text) return;
+    if (window.Kit && window.Kit.speak) window.Kit.speak(text);
+  }
+
+  function updateSoundBtn() {
+    const on = Kit.setting('sounds', true) !== false;
+    $('#soundBtn').textContent = on ? '🔔 Sounds' : '🔕 Muted';
+  }
+  updateSoundBtn();
+
+  function renderHud() {
+    const s = ladder.S(ladder.stage);
+    stagePill.textContent = `Stage ${ladder.stage} of ${ladder.top}: ${s.name}`;
+    const total = ladder.RULES.sitting;
+    const done = ladder.sitting();
+    let html = '';
+    for (let i = 0; i < total; i++) {
+      const cls = i < done ? 'p-dot done' : (i === done && !playView.hidden ? 'p-dot now' : 'p-dot');
+      html += `<span class="${cls}"></span>`;
+    }
+    progressDots.innerHTML = html;
+  }
+
+  function setFeedback(text, kind) {
+    feedbackBar.textContent = text || '';
+    feedbackBar.className = 'feedback-bar' + (kind ? ' ' + kind : '');
+  }
+
+  function showCard(title, body, primaryLabel, onPrimary, extraHtml) {
+    clearTimers();
+    playView.hidden = true;
+    cardView.hidden = false;
+    $('#cardTitle').textContent = title;
+    $('#cardBody').textContent = body;
+    const actions = $('#cardActions');
+    actions.innerHTML = `<button type="button" class="btn-primary" id="cardPrimary">${Kit.esc(primaryLabel)}</button>${extraHtml || ''}`;
+    $('#cardPrimary').addEventListener('click', onPrimary);
+    renderHud();
+  }
+
+  function greedyCoins(target, available) {
+    const sorted = available.slice().sort((a, b) => b - a);
+    const out = [];
+    let rem = target;
+    for (let i = 0; i < sorted.length; i++) {
+      while (rem >= sorted[i]) { out.push(sorted[i]); rem -= sorted[i]; }
+    }
+    return out;
+  }
+
+  function runDemo(stageNum, pendingPlan) {
+    clearTimers();
+    demoMode = true;
+    locked = true;
+    cardView.hidden = true;
+    playView.hidden = false;
+    demoBanner.hidden = false;
+    demoBanner.className = 'demo-banner';
+    demoText.textContent = "👀 Watch me – this is a demo. You don't need to press anything yet.";
+    yourTurnBtn.hidden = true;
+
+    const st = ladder.S(stageNum);
+    const demoItem = CD.makeItem(stageNum - 1, 0, () => 0.4);
+    item = demoItem;
+    tray = [];
+    renderItem(demoItem, true);
+    setFeedback(st.intro, 'tip');
+    say('Watch me do the first one. ' + st.intro);
+
+    if (demoItem.kind === 'pay-exact') {
+      const sample = greedyCoins(demoItem.target, demoItem.trayCoins);
+      demoTimers.push(setTimeout(() => {
+        tray = sample;
+        renderTrayMat(demoItem);
+        setFeedback(`That makes ${CD.formatMoney(demoItem.target)} exactly!`, 'good');
+      }, 1500));
+    } else {
+      demoTimers.push(setTimeout(() => {
+        const rightBtn = controlsArea.querySelector(`[data-val="${demoItem.answer}"]`);
+        if (rightBtn) rightBtn.classList.add('is-right');
+        setFeedback(`The answer is ${CD.formatMoney(demoItem.answer)}.`, 'good');
+      }, 1500));
+    }
+
+    demoTimers.push(setTimeout(() => {
+      demoBanner.className = 'demo-banner turn';
+      demoText.textContent = "That's how you do it. Now it's your turn!";
+      yourTurnBtn.hidden = false;
+      yourTurnBtn.onclick = () => {
+        demoMode = false;
+        demoBanner.hidden = true;
+        ladder.shown(pendingPlan);
+        nextStep();
+      };
+      say("That's how you do it. Now it's your turn!");
+    }, 2700));
+  }
+
+  function nextStep() {
+    clearTimers();
+    plan = ladder.next();
+    renderHud();
+
+    if (plan.card === 'end') {
+      Stars.done();
+      const total = ladder.RULES.sitting;
+      showCard(
+        `That's ${total} coin puzzles! 🎉`,
+        'Have a rest, or keep going.',
+        'Keep going',
+        () => { ladder.newSitting(); nextStep(); },
+        `<a class="btn-secondary" href="../my-stars.html">⭐ My Stars</a>`
+      );
+      say('All done! Well done!');
+      return;
+    }
+
+    if (plan.card === 'expert') {
+      showCard(
+        'UK Coins & Shopping expert! 🏆',
+        'You know every British coin and can pay and give change cleanly.',
+        'Keep going',
+        () => nextStep()
+      );
+      say('Great work today!');
+      return;
+    }
+
+    if (plan.card === 'new' || plan.card === 'review' || plan.card === 'challenge' || plan.card === 'again') {
+      const st = ladder.S(plan.stage);
+      const heading = plan.card === 'challenge' ? '⬆️ Challenge!' : (plan.card === 'again' ? '👀 Let’s watch once more' : '✨ New kind of puzzle!');
+      showCard(
+        heading,
+        `${st.name} — ${st.intro} Stage ${plan.stage} of ${ladder.top}. Watch me do the first one.`,
+        'Watch demo',
+        () => runDemo(plan.stage, plan)
+      );
+      say(plan.card === 'challenge' ? 'Here is a challenge!' : 'New kind of puzzle!');
+      return;
+    }
+
+    demoMode = false;
+    demoBanner.hidden = true;
+    cardView.hidden = true;
+    playView.hidden = false;
+    item = CD.makeItem(plan.stage - 1, plan.step);
+    tray = [];
+    misses = 0;
+    hadImpulsive = false;
+    locked = false;
+    guard.startItem();
+    renderItem(item, false);
+    setFeedback('', '');
+    if (Kit.setting('readAloud', false)) say(item.prompt);
+  }
+
+  function traySum() {
+    return tray.reduce((s, v) => s + v, 0);
+  }
+
+  function renderTrayMat(it) {
+    const sum = traySum();
+    counterMat.innerHTML = `
+      <div class="shop-tag">
+        <span class="shop-emoji" aria-hidden="true">${it.item.emoji}</span>
+        <span>${Kit.esc(it.item.name)}</span>
+        <span class="shop-price">${CD.formatMoney(it.target)}</span>
+      </div>
+      <div class="tray-mat" id="trayMat" aria-label="Shop coin tray">
+        ${tray.length ? tray.map((v, idx) =>
+          `<button type="button" class="tray-coin-btn" data-rm="${idx}" title="Remove ${CD.formatMoney(v)}" aria-label="Remove ${CD.formatMoney(v)} coin">${CD.coinSVG(v, 54)}</button>`
+        ).join('') : '<span class="tray-empty">Tap coins below to place them on the tray</span>'}
+      </div>
+      <div class="tray-total">On tray: ${CD.formatMoney(sum)}</div>
+    `;
+    if (!demoMode) {
+      counterMat.querySelectorAll('[data-rm]').forEach((b) => {
+        b.addEventListener('click', () => {
+          if (locked) return;
+          tray.splice(Number(b.dataset.rm), 1);
+          renderTrayMat(it);
+        });
+      });
+    }
+  }
+
+  function renderItem(it, isDemo) {
+    promptText.textContent = it.prompt;
+    controlsArea.innerHTML = '';
+
+    if (it.kind === 'spot-coin') {
+      counterMat.innerHTML = `<div class="coin-line">${CD.coinSVG(it.coin, 108)}</div>`;
+      controlsArea.innerHTML = `<div class="choices-grid">${it.choices.map((v) =>
+        `<button type="button" class="choice-btn" data-val="${v}"${isDemo ? ' disabled' : ''}>${CD.formatMoney(v)}</button>`
+      ).join('')}</div>`;
+      if (!isDemo) bindChoiceButtons();
+      return;
+    }
+
+    if (it.kind === 'count-coins') {
+      counterMat.innerHTML = `<div class="coin-line">${it.coins.map((v) => CD.coinSVG(v, 76)).join('')}</div>`;
+      controlsArea.innerHTML = `<div class="choices-grid">${it.choices.map((v) =>
+        `<button type="button" class="choice-btn" data-val="${v}"${isDemo ? ' disabled' : ''}>${CD.formatMoney(v)}</button>`
+      ).join('')}</div>`;
+      if (!isDemo) bindChoiceButtons();
+      return;
+    }
+
+    if (it.kind === 'change') {
+      counterMat.innerHTML = `
+        <div class="shop-tag">
+          <span class="shop-emoji" aria-hidden="true">${it.item.emoji}</span>
+          <span>Price:</span>
+          <span class="shop-price">${CD.formatMoney(it.price)}</span>
+        </div>
+        <div class="coin-line" style="font-weight:700;color:#475569">
+          <span>You pay with:</span>
+          ${CD.coinSVG(it.paid, 76)}
+        </div>
+      `;
+      controlsArea.innerHTML = `<div class="choices-grid">${it.choices.map((v) =>
+        `<button type="button" class="choice-btn" data-val="${v}"${isDemo ? ' disabled' : ''}>${CD.formatMoney(v)}</button>`
+      ).join('')}</div>`;
+      if (!isDemo) bindChoiceButtons();
+      return;
+    }
+
+    // pay-exact
+    renderTrayMat(it);
+    controlsArea.innerHTML = `
+      <div class="purse-row">
+        ${it.trayCoins.map((v) =>
+          `<button type="button" class="purse-btn" data-add="${v}" aria-label="Add ${CD.formatMoney(v)}"${isDemo ? ' disabled' : ''}>${CD.coinSVG(v, 52)}</button>`
+        ).join('')}
+      </div>
+      <div class="purse-actions">
+        <button type="button" class="btn-secondary" id="clearTray"${isDemo ? ' disabled' : ''}>Clear tray</button>
+        <button type="button" class="btn-primary" id="payBtn"${isDemo ? ' disabled' : ''}>Pay ${CD.formatMoney(it.target)} ✓</button>
+      </div>
+    `;
+    if (!isDemo) {
+      controlsArea.querySelectorAll('[data-add]').forEach((b) => {
+        b.addEventListener('click', () => {
+          if (locked) return;
+          if (tray.length >= 12) return;
+          tray.push(Number(b.dataset.add));
+          Kit.chime(false);
+          renderTrayMat(it);
+        });
+      });
+      $('#clearTray').addEventListener('click', () => { if (!locked) { tray = []; renderTrayMat(it); } });
+      $('#payBtn').addEventListener('click', checkTrayPayment);
+    }
+  }
+
+  function checkTrayPayment() {
+    if (locked || demoMode) return;
+    const g = guard.checkTap();
+    if (g.blocked) {
+      hadImpulsive = true;
+      setFeedback(g.message || "Slow down — let's look together.", 'calm');
+      say("Slow down — let's look together.");
+      return;
+    }
+    const sum = traySum();
+    if (sum === item.target) {
+      handleWin($('#payBtn'));
+      return;
+    }
+    misses++;
+    if (misses === 1) Stars.miss(item.skill);
+    Kit.softThud && Kit.softThud();
+    if (sum > item.target) {
+      setFeedback(`Too much on the tray (${CD.formatMoney(sum)}). Tap a coin on the tray to take it off.`, 'tip');
+    } else {
+      setFeedback(`You have ${CD.formatMoney(sum)} — add ${CD.formatMoney(item.target - sum)} more.`, 'tip');
+    }
+    if (misses >= 3) {
+      tray = greedyCoins(item.target, item.trayCoins);
+      renderTrayMat(item);
+      setFeedback(`Here is ${CD.formatMoney(item.target)} on the tray.`, 'tip');
+      finishItem(false);
+    }
+  }
+
+  function bindChoiceButtons() {
+    controlsArea.querySelectorAll('.choice-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (locked || demoMode || btn.disabled) return;
+        const g = guard.checkTap();
+        if (g.blocked) {
+          hadImpulsive = true;
+          setFeedback(g.message || "Slow down — let's look together.", 'calm');
+          say("Slow down — let's look together.");
+          return;
+        }
+        const val = Number(btn.dataset.val);
+        if (val === item.answer) handleWin(btn);
+        else handleMiss(btn);
+      });
+    });
+  }
+
+  function handleWin(el) {
+    locked = true;
+    if (el) el.classList.add('is-right');
+    const clean = misses === 0;
+    if (clean) Stars.win(item.skill, item.id, { effort: item.effort, el });
+    setFeedback(clean ? 'Spot on!' : `Yes — ${CD.formatMoney(item.answer)}.`, 'good');
+    finishItem(clean);
+  }
+
+  function handleMiss(btn) {
+    misses++;
+    btn.disabled = true;
+    btn.classList.add('is-wrong');
+    if (misses === 1) Stars.miss(item.skill);
+    Kit.softThud && Kit.softThud();
+    if (misses === 1) {
+      setFeedback(item.tip, 'tip');
+    } else if (misses === 2) {
+      const rightBtn = controlsArea.querySelector(`[data-val="${item.answer}"]`);
+      if (rightBtn) rightBtn.classList.add('is-glow');
+      setFeedback('Tap the highlighted coin amount to carry on.', 'tip');
+    } else {
+      const rightBtn = controlsArea.querySelector(`[data-val="${item.answer}"]`);
+      if (rightBtn) rightBtn.classList.add('is-right');
+      setFeedback(`The answer is ${CD.formatMoney(item.answer)}.`, 'tip');
+      finishItem(false);
+    }
+  }
+
+  function finishItem(clean) {
+    locked = true;
+    ladder.result(plan, clean, { impulsive: hadImpulsive });
+    renderHud();
+    autoNextTimer = setTimeout(() => nextStep(), 1350);
+  }
+
+  /* ---------- Grown-ups Panel ---------- */
+  const gpDlg = $('#gpDlg');
+  function openGrownups() {
+    resetArmed = false;
+    const p = ladder.panel();
+    const soundOn = Kit.setting('sounds', true) !== false;
+    const readOn = Kit.setting('readAloud', false) === true;
+    $('#gpBody').innerHTML = `
+      <div class="gp-sec">
+        <h3>Where your child is</h3>
+        <p>${Kit.esc(p.where)}</p>
+        <p>${Kit.esc(p.rule || '')}</p>
+      </div>
+      <div class="gp-sec">
+        <h3>Jump to any stage</h3>
+        <div class="gp-stages">
+          ${p.stages.map((st) => `<button type="button" class="gp-stage-btn${st.current ? ' now' : ''}" data-move="${st.n}">Stage ${st.n}: ${Kit.esc(st.name)}</button>`).join('')}
+        </div>
+        <div class="gp-row">
+          <button type="button" class="btn-secondary" id="gpEasier">Step easier</button>
+          <button type="button" class="btn-secondary" id="gpHarder">Step harder</button>
+          <button type="button" class="btn-secondary" id="gpDemo">Replay demo</button>
+        </div>
+      </div>
+      <div class="gp-sec">
+        <h3>Sounds &amp; voice</h3>
+        <div class="gp-row">
+          <button type="button" class="btn-secondary" id="gpSound">Sounds: ${soundOn ? 'on' : 'off'}</button>
+          <button type="button" class="btn-secondary" id="gpRead">Auto-read: ${readOn ? 'on' : 'off'}</button>
+          <button type="button" class="btn-secondary" id="gpReset">Start again from Stage 1</button>
+        </div>
+      </div>
+    `;
+    gpDlg.querySelectorAll('[data-move]').forEach((b) => {
+      b.addEventListener('click', () => { ladder.moveTo(Number(b.dataset.move)); gpDlg.close(); nextStep(); });
+    });
+    $('#gpEasier').addEventListener('click', () => { ladder.easier(); gpDlg.close(); nextStep(); });
+    $('#gpHarder').addEventListener('click', () => { ladder.harder(); gpDlg.close(); nextStep(); });
+    $('#gpDemo').addEventListener('click', () => { gpDlg.close(); runDemo(ladder.stage, { card: 'again', stage: ladder.stage }); });
+    $('#gpSound').addEventListener('click', () => { Kit.setSetting('sounds', !soundOn); updateSoundBtn(); openGrownups(); });
+    $('#gpRead').addEventListener('click', () => { Kit.setSetting('readAloud', !readOn); openGrownups(); });
+    $('#gpReset').addEventListener('click', (e) => {
+      if (!resetArmed) { resetArmed = true; e.target.textContent = 'Tap again to reset to Stage 1'; return; }
+      ladder.restart(); gpDlg.close(); nextStep();
+    });
+    if (typeof gpDlg.showModal === 'function') gpDlg.showModal();
+    else gpDlg.setAttribute('open', '');
+  }
+
+  $('#gpClose').addEventListener('click', () => gpDlg.close());
+  $('#grownBtn').addEventListener('click', openGrownups);
+  $('#soundBtn').addEventListener('click', () => {
+    const on = Kit.setting('sounds', true) !== false;
+    Kit.setSetting('sounds', !on);
+    updateSoundBtn();
+  });
+  $('#sayBtn').addEventListener('click', () => { if (item) say(item.prompt); });
+  $('#startBtn').addEventListener('click', () => nextStep());
+
+  window.coinsGame = {
+    ladder,
+    getState: () => ({ stage: ladder.stage, step: ladder.step, sitting: ladder.sitting(), item, tray: tray.slice() }),
+    start: () => nextStep()
+  };
+
+  renderHud();
+  if (new URLSearchParams(location.search).get('autostart') === '1') {
+    nextStep();
+  }
+})();
+</script>
+</body>
+</html>

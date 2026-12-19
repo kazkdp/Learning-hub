@@ -9,6 +9,7 @@ Several AI agents work here at the same time, usually on different games. These 
 | For | Read |
 |---|---|
 | What each file and page is | `README.md` |
+| Mission, architecture, confirmed decisions & roadmap | `HANDOVER.md` |
 | How every game must look, teach, help and reward | `DESIGN-RULES.md` (🔒 = Kas's own rule: ask him before changing it) |
 | Stars, saving, the top bar, the ladder | `AI-INSTRUCTIONS.md` |
 | Story Time question files | `story-time/AI-INSTRUCTIONS.md` |
@@ -30,12 +31,17 @@ Rules live in those files only. Don't copy them here.
 | Game | Its files |
 |---|---|
 | Addition · Taking Away · More or Less | `maths/addition.html` · `maths/subtraction.html` · `maths/more-or-less.html` |
+| Place Value & Bar Models | `maths/place-value.html`, `maths/place-value-data.js` |
+| UK Coins & Shopping | `maths/uk-coins.html`, `maths/coins-data.js` |
+| Time Studio | `maths/time-studio.html`, `maths/time/` |
 | Patterns | `maths/patterns.html`, `maths/patterns/` |
 | Tallies and Bar Charts | `maths/tally-charts.html` |
 | Sentence Studio | `writing/sentence-studio.html`, `writing/sentences/` |
 | Describing Studio | `writing/describing-studio.html`, `writing/adjectives/` |
 | Ask and Find Out | `questions/ask-and-find-out.html`, `questions/ask/` |
 | Reading Detective | `reading/reading-detective.html`, `reading/stories.js` |
+| Solar System · Living Things & Habitats | `science/planets.html`, `science/planets-data.js` · `science/habitats.html`, `science/habitats-data.js` |
+| World Explorer | `geography/world-explorer.html`, `geography/world-data.js` |
 | Story Time | `story-time/` |
 | School Work (the Crayons books) | `school/` |
 

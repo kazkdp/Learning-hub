@@ -1,22 +1,33 @@
-/* Learning Hub – stars.js: one star system for every page and game.
+/* Learning Hub – stars.js: one balanced star system for every page and game.
 
    Add it to any page with one line (it works from any folder, and on other
    websites in practice mode):
      <script src="https://kazkdp.github.io/Learning-hub/kit/stars.js"></script>
 
    A game then only ever calls:
-     Stars.win('Skill name')          right on the first go -> one star
-     Stars.miss('Skill name')         not right first go -> no star (grown-ups see what is hard)
-     Stars.win('Skill name', 'id')    the same for a question from a fixed list: pays once a day
-     Stars.done()                     end of a round or game -> a small "well done"
-     Stars.save(data), Stars.load()   remember the game's level (kept in backups)
-     Stars.total()                    the total stars, if a game wants to say it
+     Stars.win('Skill name', meta)       right on the first go -> effort points -> stars!
+     Stars.miss('Skill name', meta)      not right first go -> no star (grown-ups see what is hard)
+     Stars.win('Skill name', 'id', meta) the same for a question from a fixed list: pays once a day
+     Stars.done(meta)                    end of a sitting or story -> completion bonus + "well done"
+     Stars.save(data), Stars.load()      remember the game's level (kept in backups)
+     Stars.total()                       the total stars, if a game wants to say it
+
+   Universal Balanced Star Economy:
+     Every clean answer earns effort points based on task complexity (100 pts = 1 ⭐):
+       - Quick / Pre-KS / EYFS (e.g. 1+1, 2-choice tap):  35–40 pts (~3 clean wins = 1 ⭐)
+       - Standard / Y1–Y2 (clocks, sentences, story Qs):  60–75 pts (~3 clean wins = 2 ⭐)
+       - Thinking / Y3–Y4 (bar charts, patterns, proofs): 100–115 pts (1 ⭐ each)
+       - Deep / Y5–KS3 (multi-step reasoning, algebra):   135–170 pts (1.5 ⭐ each)
+       - Mastery / GCSE Foundation & Higher:              185–200 pts (2 ⭐ each)
+     Partial effort stays safely banked in the calm golden charge bar across games and sittings
+     so no hard work is ever lost. Finishing a full sitting or story adds a calm completion bonus,
+     rewarding persistence even on tough tasks. Impulsive rapid taps earn 0 effort.
 
    This file does everything else: the bar across the top (Home, section,
-   game name, star counter), the flying star and chime, and saving into the
-   hub's shared record (the same one kit.js uses), so My Stars, the home page
-   and the section tiles count these stars with no extra work. The star rules
-   live here only (RULES below), so changing them here changes every game.
+   game name, star counter + calm charge bar), the flying star and chime, and
+   saving into the hub's shared record (the same one kit.js uses). The star rules
+   live here only (RULES / EFFORT_TIERS / BAND_EFFORT below), so changing them
+   here rebalances every game across the entire hub.
 
    On the hub, stars are saved in this browser. Anywhere else (an AI's
    preview, a file opened on the computer, or a page marked
@@ -25,16 +36,117 @@
 (function () {
   'use strict';
 
-  // Loaded twice? Keep the first one.
-  if (window.Stars && window.Stars.__hub) return;
-
-  /* ---------- The star rules for the whole site ---------- */
+  /* ---------- The universal balanced star rules for the whole site ---------- */
   var RULES = {
-    starsPerWin: 1,         // one star for each thing right on the first go
+    starsPerWin: 1,         // baseline 1 star per 100 effort points
+    starCost: 100,          // effort points needed for 1 whole ⭐ (unused pts bank cleanly)
     maxPerMinute: 30,       // more than this in one minute is a bug, not a child: not counted
-    sittingGapMinutes: 30   // after a break this long, a new line starts in the history
+    sittingGapMinutes: 30,  // after a break this long, a new line starts in the history
+    maxVisualStars: 3       // cap simultaneous flying ⭐ so celebrations stay calm
     // A question with an id – Stars.win('Skill', 'id') – pays at most once a day.
   };
+
+  var EFFORT_TIERS = {
+    quick: 35,     // Pre-KS / EYFS single tap -> ~3 wins = 1 ⭐
+    standard: 65,  // Y1–Y2 structured step -> ~3 wins = 2 ⭐
+    thinking: 100, // Y3–Y4 multi-step problem -> 1 ⭐ each
+    deep: 150,     // Y5–Y6 / KS3 complex reasoning -> 1.5 ⭐ each
+    mastery: 200   // GCSE Foundation / Higher -> 2 ⭐ each
+  };
+
+  var BAND_EFFORT = {
+    'pre-ks': 35,
+    'eyfs': 40,
+    'y1': 60,
+    'y2': 75,
+    'y3': 100,
+    'y4': 115,
+    'y5': 135,
+    'y6': 150,
+    'ks3': 170,
+    'gcse-f': 185,
+    'gcse-h': 200
+  };
+
+  function clampNum(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  /* Pure calculation: how many effort points a single clean answer is worth.
+     100 pts = 1 ⭐. Accepts explicit meta.effort (tier name or number), or
+     auto-infers from meta.band (UK curriculum band) + mode/hints. */
+  function effortFor(meta) {
+    var m = meta && typeof meta === 'object' ? meta : {};
+    if (m.impulsive) return 0;
+
+    var base = EFFORT_TIERS.standard; // fair default (65 pts) for untagged games
+    if (typeof m.effort === 'number' && isFinite(m.effort)) {
+      base = clampNum(Math.round(m.effort), 10, 300);
+    } else if (typeof m.effort === 'string' && EFFORT_TIERS[m.effort.toLowerCase()] != null) {
+      base = EFFORT_TIERS[m.effort.toLowerCase()];
+    } else if (m.band && BAND_EFFORT[String(m.band).toLowerCase()] != null) {
+      base = BAND_EFFORT[String(m.band).toLowerCase()];
+    }
+
+    var mult = 1;
+    var mode = m.mode ? String(m.mode).toLowerCase() : '';
+    if (mode === 'warm' || mode === 'review' || mode === 'momentum' || mode === 'practice') mult *= 0.85;
+    else if (mode === 'challenge' || mode === 'twist') mult *= 1.25;
+
+    if (m.hints && Number(m.hints) > 0) mult *= 0.75;
+
+    return clampNum(Math.round(base * mult), 20, 300);
+  }
+
+  /* Pure calculation: add effort points to banked charge (0..99) -> whole stars + new charge. */
+  function applyEffort(currentCharge, addedEffort) {
+    var bank = clampNum(Math.round(Number(currentCharge) || 0), 0, RULES.starCost - 1);
+    var add = Math.max(0, Math.round(Number(addedEffort) || 0));
+    var totalPts = bank + add;
+    var stars = Math.floor(totalPts / RULES.starCost);
+    var charge = totalPts % RULES.starCost;
+    return { stars: stars, charge: charge, added: add };
+  }
+
+  /* Pure calculation: completion bonus when finishing a sitting or story.
+     Rewards persistence & sticking with a full task, scaled to task weight. */
+  function sittingBonus(opts) {
+    var o = opts && typeof opts === 'object' ? opts : {};
+    if (o.bonus === false) return 0;
+    var tried = Math.max(0, Math.round(Number(o.tried) || 0));
+    var avgEffort = Number(o.avgEffort) || EFFORT_TIERS.standard;
+    var kind = o.kind ? String(o.kind).toLowerCase() : 'sitting';
+
+    if (kind === 'story') {
+      if (tried < 1) return 0;
+      return tried >= 6 ? 150 : 100;
+    }
+    if (tried < 4) return 0;
+    if (tried >= 8) {
+      if (avgEffort >= 135) return 150;
+      if (avgEffort >= 55) return 100;
+      return 50;
+    }
+    return avgEffort >= 55 ? 50 : 35;
+  }
+
+  // Node/CommonJS export for deterministic unit testing without a DOM.
+  if (typeof window === 'undefined') {
+    if (typeof module !== 'undefined' && module.exports) {
+      module.exports = {
+        RULES: RULES,
+        EFFORT_TIERS: EFFORT_TIERS,
+        BAND_EFFORT: BAND_EFFORT,
+        effortFor: effortFor,
+        applyEffort: applyEffort,
+        sittingBonus: sittingBonus
+      };
+    }
+    return;
+  }
+
+  // Loaded twice in a browser? Keep the first one.
+  if (window.Stars && window.Stars.__hub) return;
 
   var HUB = 'https://kazkdp.github.io/Learning-hub/';
   var STORE_KEY = 'learninghub:v1';   // shared with kit.js, same format
@@ -63,15 +175,25 @@
   var practice = !onHub || document.documentElement.getAttribute('data-stars') === 'practice';
 
   // The page's name in the saved record, e.g. "maths/flags.html" – the same as its line in list.txt.
-  var activity = 'practice';
+  var baseActivity = 'practice';
   if (onHub) {
-    activity = here.slice(root.length);
-    try { activity = decodeURI(activity); } catch (e) {}
-    if (!activity || /\/$/.test(activity)) activity += 'index.html';
-    else if (!/\.[a-z0-9]+$/i.test(activity)) activity += '.html';
+    baseActivity = here.slice(root.length);
+    try { baseActivity = decodeURI(baseActivity); } catch (e) {}
+    if (!baseActivity || /\/$/.test(baseActivity)) baseActivity += 'index.html';
+    else if (!/\.[a-z0-9]+$/i.test(baseActivity)) baseActivity += '.html';
   }
-  var progressKey = 'progress:' + activity;
-  var folder = (/^([^\/]+)\//.exec(activity) || [])[1] || '';
+  // Multi-item player pages (e.g. story-time/story.html?s=room-on-the-broom) keep their ?s= key so
+  // each book tile in list.txt shows its own stars, while analytics rolls up cleanly under baseActivity.
+  var activity = baseActivity;
+  try {
+    var qParam = document.documentElement.getAttribute('data-stars-query') || (baseActivity === 'story-time/story.html' ? 's' : '');
+    if (onHub && qParam) {
+      var qVal = (new URLSearchParams(location.search).get(qParam) || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+      if (qVal) activity = baseActivity + '?' + qParam + '=' + qVal;
+    }
+  } catch (e) {}
+  var progressKey = 'progress:' + baseActivity;
+  var folder = (/^([^\/]+)\//.exec(baseActivity) || [])[1] || '';
 
   /* ---------- The saved record (same format as kit.js) ---------- */
   // Testing on this device (My Stars › For grown-ups): everything works, starting from the child's real
@@ -169,6 +291,10 @@
     return total;
   }
   function total() { return starTotal(readStore()); }
+  function currentCharge(d) {
+    var store = d || readStore();
+    return clampNum(Math.round(Number(store.settings['stars:effort']) || 0), 0, RULES.starCost - 1);
+  }
 
   /* ---------- The page's name and section (from list.txt) ---------- */
   function words(name) {
@@ -183,8 +309,8 @@
     sectionEmoji: ''
   };
   function pageTitle() {
-    var t = String(document.title || '').replace(/\s*[–—|-]\s*Learning Hub\s*$/i, '').trim();
-    return info.title || t || words(activity.split('/').pop()) || 'Game';
+    var t = String(document.title || '').replace(/\s*[–—|-]\s*(Learning Hub|Story Time)\s*$/i, '').trim();
+    return info.title || t || words(baseActivity.split('/').pop()) || 'Game';
   }
 
   function parseList(text) {
@@ -210,7 +336,10 @@
       .then(function (text) {
         var list = parseList(text), item = null, sec = null, i;
         for (i = 0; i < list.items.length && !item; i++) {
-          if (list.items[i].page.split(/[?#]/)[0] === activity) item = list.items[i];
+          if (list.items[i].page === activity) item = list.items[i];
+        }
+        for (i = 0; i < list.items.length && !item; i++) {
+          if (list.items[i].page.split(/[?#]/)[0] === baseActivity) item = list.items[i];
         }
         if (item) { info.title = item.title; info.section = item.section; }
         for (i = 0; i < list.sections.length && !sec; i++) {
@@ -228,13 +357,15 @@
   /* ---------- Sittings: one line in the history per sitting ---------- */
   var session = null;
   var recentWins = [];
+  var lastAwardInfo = { accepted: false, effort: 0, stars: 0, charge: 0 };
 
   function sittingFor(now) {
     if (!session || now - session.lastAt > RULES.sittingGapMinutes * 60000) {
       session = {
         id: now.toString(36) + Math.random().toString(36).slice(2, 7),
         startedAt: new Date(now).toISOString(),
-        stars: 0, tried: 0, items: [], lastAt: now
+        stars: 0, tried: 0, cleanTried: 0, effortSum: 0, effortCount: 0,
+        items: [], lastAt: now
       };
     }
     session.lastAt = now;
@@ -258,6 +389,7 @@
     var d = readStore();
     if (change) change(d);
     var s = session;
+    if (!s) { writeStore(d); return d; }
     var result = {
       finishedAt: new Date().toISOString(),
       activity: activity, section: info.section, title: pageTitle(),
@@ -278,62 +410,271 @@
     return d;
   }
 
-  function record(firstTry, skill, id) {
+  function cleanMeta(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var out = {};
+    if (raw.stageId) out.stageId = String(raw.stageId).slice(0, 40);
+    if (raw.step != null && isFinite(Number(raw.step))) out.step = Number(raw.step);
+    if (raw.band) out.band = String(raw.band).slice(0, 20);
+    if (raw.mode) out.mode = String(raw.mode).slice(0, 24);
+    if (raw.branch) out.branch = String(raw.branch).slice(0, 40);
+    if (raw.effort != null) {
+      if (typeof raw.effort === 'number' && isFinite(raw.effort)) out.effort = clampNum(Math.round(raw.effort), 10, 300);
+      else if (typeof raw.effort === 'string' && EFFORT_TIERS[raw.effort.toLowerCase()] != null) out.effort = raw.effort.toLowerCase();
+    }
+    if (raw.ms != null && isFinite(Number(raw.ms)) && Number(raw.ms) > 0 && Number(raw.ms) < 30000) out.ms = Math.round(Number(raw.ms));
+    if (raw.hints != null && Number(raw.hints) > 0) out.hints = Math.min(20, Math.round(Number(raw.hints)));
+    if (raw.errorType) out.errorType = String(raw.errorType).slice(0, 60);
+    if (raw.prompt) out.prompt = String(raw.prompt).slice(0, 120);
+    if (raw.impulsive) out.impulsive = true;
+    return Object.keys(out).length ? out : null;
+  }
+
+  function weekMondayIso() {
+    var d = new Date();
+    var u = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = u.getUTCDay() || 7;
+    u.setUTCDate(u.getUTCDate() - day + 1);
+    return u.toISOString().slice(0, 10);
+  }
+
+  // Permanent compact rollup per activity (uses baseActivity so multi-story players roll up together).
+  function updateAnalytics(d, item) {
+    var rootMap = d.settings['analytics:v1'];
+    if (!rootMap || typeof rootMap !== 'object') rootMap = d.settings['analytics:v1'] = {};
+    var a = rootMap[baseActivity];
+    if (!a || typeof a !== 'object') a = rootMap[baseActivity] = { days: [], weekly: {}, skills: {}, errors: [] };
+    if (!Array.isArray(a.days)) a.days = [];
+    if (!a.weekly || typeof a.weekly !== 'object') a.weekly = {};
+    if (!a.skills || typeof a.skills !== 'object') a.skills = {};
+    if (!Array.isArray(a.errors)) a.errors = [];
+
+    var day = today();
+    if (a.days[a.days.length - 1] !== day) {
+      a.days.push(day);
+      while (a.days.length > 365) a.days.shift();
+    }
+
+    var wk = weekMondayIso();
+    var w = a.weekly[wk] || (a.weekly[wk] = { t: 0, f: 0, imp: 0 });
+    var sk = a.skills[item.type] || (a.skills[item.type] = { t: 0, f: 0, recent: [], hints: 0, imp: 0, msSum: 0, msCount: 0 });
+    if (!Array.isArray(sk.recent)) sk.recent = [];
+
+    if (item.impulsive) {
+      w.imp = (w.imp || 0) + 1;
+      sk.imp = (sk.imp || 0) + 1;
+    } else {
+      w.t = (w.t || 0) + 1;
+      sk.t = (sk.t || 0) + 1;
+      if (item.firstTry) {
+        w.f = (w.f || 0) + 1;
+        sk.f = (sk.f || 0) + 1;
+      }
+      sk.recent.push(item.firstTry ? 1 : 0);
+      while (sk.recent.length > 20) sk.recent.shift();
+      if (item.hints) sk.hints = (sk.hints || 0) + item.hints;
+      if (item.ms) { sk.msSum = (sk.msSum || 0) + item.ms; sk.msCount = (sk.msCount || 0) + 1; }
+    }
+
+    if (!item.firstTry && !item.impulsive && (item.errorType || item.prompt)) {
+      a.errors.push({
+        at: new Date().toISOString(),
+        skill: item.type,
+        stageId: item.stageId || '',
+        errorType: item.errorType || '',
+        prompt: item.prompt || ''
+      });
+      while (a.errors.length > 25) a.errors.shift();
+    }
+
+    var wks = Object.keys(a.weekly).sort();
+    while (wks.length > 16) { delete a.weekly[wks.shift()]; }
+  }
+
+  function record(firstTry, skill, id, meta) {
+    if (id && typeof id === 'object' && meta === undefined) { meta = id; id = ''; }
     var s = sittingFor(Date.now());
     var name = String(skill == null ? '' : skill).replace(/\s+/g, ' ').trim().slice(0, 60) || 'Other';
     var q = id == null ? '' : String(id).trim().slice(0, 80);
     var item = { type: name, firstTry: firstTry };
     if (q) item.id = q;
+    var cm = cleanMeta(meta);
+    if (cm) Object.assign(item, cm);
     s.tried++;
+    if (!item.impulsive) {
+      s.cleanTried++;
+      s.effortSum += effortFor(item);
+      s.effortCount++;
+    }
     s.items.push(item);
     if (s.items.length > MAX_ITEMS) s.items.shift();
-    return { s: s, q: q };
+    return { s: s, q: q, item: item };
+  }
+
+  function claimDailyKey(d, key) {
+    var day = today();
+    var book = d.settings['stars:paid'];
+    if (!book || typeof book !== 'object' || book.day !== day || !book.keys) {
+      book = d.settings['stars:paid'] = { day: day, keys: {} };
+    }
+    if (book.keys[key]) return false;
+    book.keys[key] = 1;
+    return true;
   }
 
   /* ---------- What games call ---------- */
-  function win(skill, id) {
+  function win(skill, id, meta) {
     var now = Date.now();
     recentWins = recentWins.filter(function (t) { return now - t < 60000; });
-    var r = record(true, skill, id);
-    var paid = recentWins.length < RULES.maxPerMinute, again = false;
+    var r = record(true, skill, id, meta);
+    var eligible = !r.item.impulsive && recentWins.length < RULES.maxPerMinute;
+    var again = false;
+    var awardedStars = 0;
+    var earnedEffort = 0;
+    var newCharge = 0;
+
     var d = commit(function (d) {
       bumpRounds(d);
-      if (paid && r.q) {
-        var day = today(), key = activity + '|' + r.q;
-        var book = d.settings['stars:paid'];
-        if (!book || typeof book !== 'object' || book.day !== day || !book.keys) {
-          book = d.settings['stars:paid'] = { day: day, keys: {} };
+      updateAnalytics(d, r.item);
+      newCharge = currentCharge(d);
+      if (eligible && r.q) {
+        if (!claimDailyKey(d, activity + '|' + r.q)) {
+          eligible = false;
+          again = true;
         }
-        if (book.keys[key]) { paid = false; again = true; } else book.keys[key] = 1;
       }
-      if (paid) r.s.stars += RULES.starsPerWin;
+      if (eligible) {
+        earnedEffort = effortFor(r.item);
+        var res = applyEffort(newCharge, earnedEffort);
+        awardedStars = res.stars;
+        newCharge = res.charge;
+        d.settings['stars:effort'] = newCharge;
+        if (awardedStars > 0) r.s.stars += awardedStars;
+      }
     });
-    if (paid) {
+
+    lastAwardInfo = {
+      accepted: eligible,
+      effort: earnedEffort,
+      stars: awardedStars,
+      charge: newCharge
+    };
+
+    if (eligible) {
       recentWins.push(now);
-      showWin(starTotal(d), d.settings.sounds !== false);
+      if (awardedStars > 0) {
+        showWin(starTotal(d), d.settings.sounds !== false, awardedStars, newCharge);
+      } else {
+        showCharge(newCharge);
+      }
+    } else if (r.item.impulsive) {
+      message('Slow down — take your time to look! 👀');
     } else if (again) {
       message('You already won a star for this one today 👍');
     } else if (window.console) {
-      console.warn('stars.js: more than ' + RULES.maxPerMinute + ' stars in a minute, so this one was not counted.');
+      console.warn('stars.js: more than ' + RULES.maxPerMinute + ' wins in a minute, so this one was not counted.');
     }
-    return paid;
+    return awardedStars > 0;
   }
 
-  function miss(skill, id) {
-    record(false, skill, id);
-    commit(bumpRounds);
+  function miss(skill, id, meta) {
+    var r = record(false, skill, id, meta);
+    commit(function (d) {
+      bumpRounds(d);
+      updateAnalytics(d, r.item);
+    });
     return false;
   }
 
-  function done() {
+  function done(meta) {
+    var m = meta && typeof meta === 'object' ? meta : {};
     var s = session;
-    if (!s || !s.tried) return;
-    session = null;   // the next question starts a new sitting
-    var d = readStore(), t = starTotal(d), n = s.stars;
-    setCount(t);
-    message(n ? '🎉 Well done! ' + n + (n === 1 ? ' star' : ' stars') + ' this time. ' + t + ' altogether!'
-      : 'Well done for practising! 💪', 4500);
-    if (n && d.settings.sounds !== false) chime(true);
+    if (!s && m.kind !== 'story') return 0;
+    var tried = m.tried != null ? Number(m.tried) : (s ? s.cleanTried : 0);
+    var avgEffort = s && s.effortCount ? (s.effortSum / s.effortCount) : effortFor(m);
+    var bonusPts = sittingBonus({
+      kind: m.kind || 'sitting',
+      tried: tried,
+      avgEffort: avgEffort,
+      bonus: m.bonus
+    });
+
+    var bonusStars = 0;
+    var newCharge = 0;
+    var totalNow = 0;
+    var soundOn = true;
+
+    if (bonusPts > 0) {
+      if (!s) s = sittingFor(Date.now());
+      var d = commit(function (d) {
+        newCharge = currentCharge(d);
+        var canPay = true;
+        if (m.storyId) canPay = claimDailyKey(d, 'done|' + activity + '|' + String(m.storyId));
+        if (canPay) {
+          var res = applyEffort(newCharge, bonusPts);
+          bonusStars = res.stars;
+          newCharge = res.charge;
+          d.settings['stars:effort'] = newCharge;
+          if (bonusStars > 0) s.stars += bonusStars;
+        }
+      });
+      totalNow = starTotal(d);
+      soundOn = d.settings.sounds !== false;
+    } else {
+      var d0 = readStore();
+      totalNow = starTotal(d0);
+      newCharge = currentCharge(d0);
+      soundOn = d0.settings.sounds !== false;
+    }
+
+    // Auto-tick matching "Now & Next" plan step when a sitting finishes
+    var planTicked = false;
+    var planAllDone = false;
+    try {
+      var pd = readStore();
+      var plan = pd.settings && pd.settings['plan:today'];
+      if (plan && Array.isArray(plan.steps) && plan.steps.length && (plan.keepUntilDone || !plan.date || plan.date === today())) {
+        var cleanAct = String(baseActivity || activity || '').replace(/^\/+/, '').split(/[?#]/)[0];
+        for (var pi = 0; pi < plan.steps.length; pi++) {
+          var pst = plan.steps[pi];
+          if (pst && !pst.done && String(pst.activity || '').replace(/^\/+/, '').split(/[?#]/)[0] === cleanAct) {
+            pst.done = true;
+            planTicked = true;
+            break;
+          }
+        }
+        if (planTicked) {
+          planAllDone = plan.steps.every(function (st) { return !!(st && st.done); });
+          writeStore(pd);
+        }
+      }
+    } catch (e) {}
+
+    var sittingStars = s ? s.stars : 0;
+    if (!m.keepSession) session = null;
+
+    if (bonusStars > 0) {
+      showWin(totalNow, soundOn, bonusStars, newCharge);
+    } else {
+      setCount(totalNow);
+      setChargeUI(newCharge);
+      if (sittingStars && soundOn && !m.quiet) chime(true);
+    }
+
+    if (!m.quiet) {
+      if (planTicked && planAllDone) {
+        message('🌟 Today\'s Now & Next plan is all done! ' + totalNow + ' stars altogether!', 4800);
+      } else if (planTicked) {
+        message('✓ Step done on your Now & Next plan! ' + totalNow + ' stars altogether!', 4500);
+      } else if (m.kind === 'story' && bonusStars > 0) {
+        message('🌟 Story finished! +' + bonusStars + (bonusStars === 1 ? ' bonus star' : ' bonus stars') + '. ' + totalNow + ' altogether!', 4200);
+      } else if (sittingStars > 0) {
+        message('🎉 Well done! ' + sittingStars + (sittingStars === 1 ? ' star' : ' stars') + ' this time. ' + totalNow + ' altogether!', 4500);
+      } else {
+        message('Well done for practising! 💪', 4200);
+      }
+    }
+    return bonusStars;
   }
 
   function save(data) {
@@ -361,8 +702,9 @@
     return JSON.parse(JSON.stringify(p.data));
   }
 
-  /* ---------- The bar, the flying star and messages ---------- */
-  var ui = { bar: null, starBtn: null, count: null, section: null, title: null, fx: null, live: null,
+  /* ---------- The bar, the calm star-charge bar, flying stars and messages ---------- */
+  var ui = { bar: null, starBtn: null, count: null, chargeTrack: null, chargeFill: null,
+    section: null, title: null, fx: null, live: null,
     topbar: null, shown: 0, target: 0, toast: null, toastTimer: 0 };
   var lastPoint = null;   // where the last tap was, so the star flies from there
   document.addEventListener('pointerdown', function (e) {
@@ -387,15 +729,22 @@
     '.chip{flex:none;font-size:13px;color:#586776;background:#f4f7fa;border:1px dashed #b8c6d2;' +
       'border-radius:999px;padding:4px 10px;white-space:nowrap}' +
     '.chip.testing{color:#7c2d12;background:#ffedd5;border:2px dashed #fb923c}' +
-    '.stars{background:#fff6d6;color:#6b4a00;border-color:#ffd666;font-size:18px}.stars:hover{background:#ffefb3}' +
+    '.stars{position:relative;overflow:hidden;background:#fff6d6;color:#6b4a00;border-color:#ffd666;font-size:18px}' +
+    '.stars:hover{background:#ffefb3}' +
     '.count{font-variant-numeric:tabular-nums}' +
-    '.pop{animation:pop .5s ease}@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.3)}100%{transform:scale(1)}}' +
+    '.charge{position:absolute;left:6px;right:6px;bottom:3px;height:4px;border-radius:999px;background:rgba(178,107,0,.16);overflow:hidden;opacity:0;transition:opacity .25s ease}' +
+    '.charge.on{opacity:1}' +
+    '.charge-fill{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#eab308);transition:width .4s ease}' +
+    '.pop{animation:pop .5s ease}@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.26)}100%{transform:scale(1)}}' +
+    '.glow{animation:glow .45s ease}@keyframes glow{0%{box-shadow:0 0 0 0 rgba(245,158,11,.45)}50%{box-shadow:0 0 0 6px rgba(245,158,11,.25)}100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}}' +
     '@media (max-width:600px){.bar{gap:6px;padding:0 8px}.label{display:none}.btn{padding:0 11px}.title{font-size:17px}}' +
-    '@media (prefers-reduced-motion:reduce){.pop{animation:none}}';
+    '@media (prefers-reduced-motion:reduce){.pop,.glow{animation:none}.charge,.charge-fill{transition:none}}';
   var FX_CSS =
     ':host{all:initial}' +
     '.fly{position:fixed;font-size:34px;line-height:1;pointer-events:none;will-change:transform,opacity;' +
       'filter:drop-shadow(0 2px 6px rgba(178,107,0,.4))}' +
+    '.spark{position:fixed;font-size:20px;line-height:1;pointer-events:none;will-change:transform,opacity;' +
+      'filter:drop-shadow(0 1px 4px rgba(245,158,11,.45))}' +
     '.toast{position:fixed;left:50%;transform:translate(-50%,-10px);opacity:0;transition:opacity .25s ease,transform .25s ease;' +
       'max-width:min(92vw,520px);background:#fff6d6;color:#6b4a00;border:2px solid #ffd666;border-radius:16px;' +
       'padding:10px 18px;font:700 17px/1.35 ' + FONT + ';text-align:center;box-shadow:0 8px 24px rgba(31,41,55,.14)}' +
@@ -414,7 +763,12 @@
     if (practice) { a.target = '_blank'; a.rel = 'noopener'; }
   }
   function reducedMotion() {
-    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+    try {
+      if (document.documentElement && document.documentElement.getAttribute('data-calm') === '1') return true;
+      var s = readStore().settings && readStore().settings.sensory;
+      if (s && s.calmVisuals) return true;
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (e) { return false; }
   }
 
   function addFont() {
@@ -425,7 +779,7 @@
     (document.head || document.documentElement).appendChild(l);
   }
 
-  // The bar sits outside <body>, so a game that redraws its whole body can't wipe it.
+  // The bar sits outside <body> (or inside an existing hub topbar / [data-stars-slot]).
   function buildUI() {
     if (ui.fx || !document.body || !Element.prototype.attachShadow) return;
     var html = document.documentElement;
@@ -440,12 +794,13 @@
     ui.fx.appendChild(ui.live);
 
     var host = document.createElement('lh-stars');
+    var slot = document.querySelector('[data-stars-slot]');
     var homeBtn = document.querySelector('.topbar .btn-home');
-    ui.topbar = homeBtn ? homeBtn.closest('.topbar') : null;
+    ui.topbar = slot ? (slot.closest('header') || slot) : (homeBtn ? homeBtn.closest('.topbar') : null);
     var shadow;
-    if (ui.topbar) {
-      // A hub page that already has its top bar: just add the star button to it.
-      host.setAttribute('style', 'all:initial;display:inline-flex;align-items:center;');
+    if (slot || ui.topbar) {
+      // A hub page that already has its own top bar: just add the star button to it.
+      host.setAttribute('style', 'all:initial;display:inline-flex;align-items:center;flex:none;');
       shadow = host.attachShadow({ mode: 'open' });
       ui.bar = make('div', 'row');
     } else {
@@ -471,16 +826,22 @@
       ui.bar.appendChild(chip);
     }
     ui.starBtn = make('a', 'btn stars');
-    ui.starBtn.innerHTML = '<span aria-hidden="true">⭐</span><span class="count">0</span>';
+    ui.starBtn.innerHTML = '<span aria-hidden="true">⭐</span><span class="count">0</span>' +
+      '<span class="charge" aria-hidden="true"><span class="charge-fill"></span></span>';
     ui.count = ui.starBtn.querySelector('.count');
+    ui.chargeTrack = ui.starBtn.querySelector('.charge');
+    ui.chargeFill = ui.starBtn.querySelector('.charge-fill');
     setLink(ui.starBtn, 'my-stars.html');
     ui.bar.appendChild(ui.starBtn);
     shadow.appendChild(ui.bar);
 
-    if (ui.topbar) ui.topbar.appendChild(host);
+    if (slot) { slot.textContent = ''; slot.appendChild(host); }
+    else if (ui.topbar) ui.topbar.appendChild(host);
     else { html.insertBefore(host, document.body); padBody(); }
     html.insertBefore(fxHost, document.body);
-    setCount(total());
+    var d0 = readStore();
+    setCount(starTotal(d0));
+    setChargeUI(currentCharge(d0));
     drawBar();
   }
 
@@ -512,51 +873,116 @@
   }
   function setCount(t) { ui.shown = ui.target = t; showCount(); }
 
+  function setChargeUI(charge) {
+    if (!ui.chargeTrack || !ui.chargeFill) return;
+    var pct = clampNum(Math.round((Number(charge) || 0) * 100 / RULES.starCost), 0, 100);
+    ui.chargeTrack.classList.toggle('on', pct > 0);
+    ui.chargeFill.style.width = pct + '%';
+  }
+
   function say(text) {
     if (!ui.live) return;
     ui.live.textContent = '';
     setTimeout(function () { ui.live.textContent = text; }, 30);
   }
 
-  function landed() {
-    ui.shown = Math.min(ui.shown + RULES.starsPerWin, ui.target);
+  function starTargetPoint() {
+    if (!ui.starBtn) return { x: window.innerWidth - 48, y: 28 };
+    var r = ui.starBtn.getBoundingClientRect();
+    return r.width && r.bottom > 0 && r.top < window.innerHeight
+      ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : { x: window.innerWidth - 48, y: 28 };
+  }
+
+  function tapOriginPoint() {
+    return lastPoint && Date.now() - lastPoint.t < 4000 ? lastPoint : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+  }
+
+  function landed(step, finalCharge) {
+    ui.shown = Math.min(ui.shown + (step || 1), ui.target);
     showCount();
+    if (finalCharge != null) setChargeUI(finalCharge);
     if (!ui.starBtn) return;
     ui.starBtn.classList.remove('pop');
     void ui.starBtn.offsetWidth;
     ui.starBtn.classList.add('pop');
   }
 
-  function showWin(t, sound) {
-    if (sound) chime(false);
-    ui.target = t;
-    say('Star won! You have ' + t + (t === 1 ? ' star.' : ' stars.'));
-    if (!ui.count) { ui.shown = t; return; }
-    if (reducedMotion() || !Element.prototype.animate) { landed(); return; }
-    var r = ui.starBtn.getBoundingClientRect();
-    var to = r.width && r.bottom > 0 && r.top < window.innerHeight
-      ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : { x: window.innerWidth - 48, y: 28 };
-    var from = lastPoint && Date.now() - lastPoint.t < 4000 ? lastPoint : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-    var star = make('span', 'fly', '⭐');
-    star.style.left = from.x + 'px';
-    star.style.top = from.y + 'px';
-    ui.fx.appendChild(star);
+  /* Calm visual feedback for partial effort (golden charge bar fills gently, no full chime). */
+  function showCharge(newCharge) {
+    if (!ui.starBtn) return;
+    if (reducedMotion() || !Element.prototype.animate) {
+      setChargeUI(newCharge);
+      return;
+    }
+    var to = starTargetPoint();
+    var from = tapOriginPoint();
+    var sp = make('span', 'spark', '✨');
+    sp.style.left = from.x + 'px';
+    sp.style.top = from.y + 'px';
+    ui.fx.appendChild(sp);
     var finished = false;
     function end() {
       if (finished) return;
       finished = true;
-      if (star.parentNode) star.parentNode.removeChild(star);
-      landed();
+      if (sp.parentNode) sp.parentNode.removeChild(sp);
+      setChargeUI(newCharge);
+      if (ui.starBtn) {
+        ui.starBtn.classList.remove('glow');
+        void ui.starBtn.offsetWidth;
+        ui.starBtn.classList.add('glow');
+      }
     }
     try {
-      var anim = star.animate([
-        { transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 },
-        { transform: 'translate(-50%,-50%) translate(0,-46px) scale(1.7)', opacity: 1, offset: 0.28 },
-        { transform: 'translate(-50%,-50%) translate(' + (to.x - from.x) + 'px,' + (to.y - from.y) + 'px) scale(.65)', opacity: 0.95 }
-      ], { duration: 950, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' });
+      var anim = sp.animate([
+        { transform: 'translate(-50%,-50%) scale(.5)', opacity: 0 },
+        { transform: 'translate(-50%,-50%) translate(0,-24px) scale(1.1)', opacity: .9, offset: 0.25 },
+        { transform: 'translate(-50%,-50%) translate(' + (to.x - from.x) + 'px,' + (to.y - from.y) + 'px) scale(.6)', opacity: 0.85 }
+      ], { duration: 680, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' });
       anim.onfinish = end;
     } catch (e) { end(); }
-    setTimeout(end, 1600);
+    setTimeout(end, 1100);
+  }
+
+  function showWin(t, sound, count, finalCharge) {
+    var n = Math.max(1, Math.round(Number(count) || 1));
+    if (sound) chime(n > 1);
+    ui.target = t;
+    say((n === 1 ? 'Star won! ' : n + ' stars won! ') + 'You have ' + t + (t === 1 ? ' star.' : ' stars.'));
+    if (!ui.count) { ui.shown = t; return; }
+    if (reducedMotion() || !Element.prototype.animate) { landed(n, finalCharge); return; }
+
+    var to = starTargetPoint();
+    var from = tapOriginPoint();
+    var visual = Math.min(n, RULES.maxVisualStars);
+    var perVisual = Math.floor(n / visual);
+    var rem = n % visual;
+
+    for (var k = 0; k < visual; k++) {
+      (function (idx, inc) {
+        setTimeout(function () {
+          var star = make('span', 'fly', '⭐');
+          star.style.left = (from.x + (idx - (visual - 1) / 2) * 18) + 'px';
+          star.style.top = from.y + 'px';
+          ui.fx.appendChild(star);
+          var finished = false;
+          function end() {
+            if (finished) return;
+            finished = true;
+            if (star.parentNode) star.parentNode.removeChild(star);
+            landed(inc, idx === visual - 1 ? finalCharge : null);
+          }
+          try {
+            var anim = star.animate([
+              { transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 },
+              { transform: 'translate(-50%,-50%) translate(0,-46px) scale(1.7)', opacity: 1, offset: 0.28 },
+              { transform: 'translate(-50%,-50%) translate(' + (to.x - from.x) + 'px,' + (to.y - from.y) + 'px) scale(.65)', opacity: 0.95 }
+            ], { duration: 950, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' });
+            anim.onfinish = end;
+          } catch (e) { end(); }
+          setTimeout(end, 1600);
+        }, idx * 160);
+      })(k, perVisual + (k === visual - 1 ? rem : 0));
+    }
   }
 
   function message(text, ms) {
@@ -616,12 +1042,20 @@
 
   window.Stars = {
     __hub: true,
-    version: 1,
+    version: 2,
     practice: practice,
     testing: testing,
+    RULES: RULES,
+    EFFORT_TIERS: EFFORT_TIERS,
+    BAND_EFFORT: BAND_EFFORT,
+    effortFor: safe(effortFor, 65),
+    applyEffort: safe(applyEffort, { stars: 0, charge: 0, added: 0 }),
+    sittingBonus: safe(sittingBonus, 0),
+    charge: safe(function () { return currentCharge(); }, 0),
+    lastAward: safe(function () { return Object.assign({}, lastAwardInfo); }, { accepted: false, effort: 0, stars: 0, charge: 0 }),
     win: safe(win, false),
     miss: safe(miss, false),
-    done: safe(done),
+    done: safe(done, 0),
     save: safe(save, false),
     load: safe(load, null),
     total: safe(total, 0)
@@ -630,6 +1064,12 @@
   function start() { safe(buildUI)(); safe(loadInfo)(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
-  // Coming back to the page with the Back button: show the latest total.
-  window.addEventListener('pageshow', function (e) { if (e.persisted) safe(function () { setCount(total()); })(); });
+  // Coming back to the page with the Back button: show the latest total and charge.
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) safe(function () {
+      var d = readStore();
+      setCount(starTotal(d));
+      setChargeUI(currentCharge(d));
+    })();
+  });
 })();

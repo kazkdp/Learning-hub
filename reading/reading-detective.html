@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../kit/kit.css?v=8">
+<link rel="stylesheet" href="../kit/kit.css?v=9">
 <style>
   /* ============================================================
      Reading Detective. The story on the left, its 3 questions on
@@ -133,6 +133,29 @@
   .story-text .sent.proved { background: var(--hi-proved); box-shadow: 0 0 0 2px var(--hi-proved-line); }
   .story-text .sent.miss { animation: miss .9s ease-out; }
   @keyframes miss { 0%, 55% { background: #e7ebf0; box-shadow: 0 0 0 2px #aab5c3; } }
+
+  /* Reading Ruler (Sensory Profile): dims surrounding sentences so one sentence stands out clearly */
+  html[data-ruler="1"] .story-text .sent {
+    display: inline-block;
+    width: 100%;
+    padding: 6px 10px;
+    margin: 3px 0;
+    opacity: .56;
+    border-left: 4px solid transparent;
+  }
+  html[data-ruler="1"] .story-text .sent:hover,
+  html[data-ruler="1"] .story-text .sent:focus-visible,
+  html[data-ruler="1"] .story-text .sent.reading,
+  html[data-ruler="1"] .story-text .sent.clue,
+  html[data-ruler="1"] .story-text .sent.proved {
+    opacity: 1;
+    background: #fff9e6;
+    border-left-color: #d99b00;
+    box-shadow: 0 0 0 2px rgba(217, 155, 0, .28);
+  }
+  html[data-ruler="1"] .story-text .sent.reading { background: var(--hi-read); border-left-color: var(--hi-read-line); }
+  html[data-ruler="1"] .story-text .sent.clue { background: var(--hi-clue); border-left-color: var(--hi-clue-line); }
+  html[data-ruler="1"] .story-text .sent.proved { background: var(--hi-proved); border-left-color: var(--hi-proved-line); }
 
   .clue-bar {
     flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -510,18 +533,23 @@
     </form>
   </dialog>
 
-<script src="../kit/kit.js?v=8"></script>
+<script src="../kit/stars.js"></script>
+<script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
+<script src="../kit/hub-core.js?v=1"></script>
+<script src="../kit/kit.js?v=12"></script>
+<script src="../kit/curriculum.js?v=2"></script>
+<script src="../kit/guard.js?v=1"></script>
 <script src="stories.js?v=1"></script>
 <script>
 (() => {
   'use strict';
 
   const ACTIVITY = 'reading/reading-detective.html';
-  const TITLE = 'Reading Detective';
-  const SECTION = 'Reading';
   const PROGRESS_KEY = 'progress:' + ACTIVITY;
   const ROUND_SIZE = 10;
   const LETTERS = ['A', 'B', 'C'];
+  const guard = window.Guard ? Guard.create({ minMs: 850, burstCount: 4, burstMs: 2200 }) : null;
+  const bandForStory = s => (s.id <= 50 ? 'y1' : s.id <= 90 ? 'y2' : 'y3');
 
   const esc = Kit.esc;
   const $ = (s, el = document) => el.querySelector(s);
@@ -558,7 +586,7 @@
     random:  { emoji: '🎲', name: 'Any 10', text: '10 stories picked at random' },
   };
 
-  // Kinds of question, for the grown-ups panel and My Stars
+  // Kinds of question, for the grown-ups panel and Parent Report
   const KIND_NAMES = [
     ['rd-fact', 'Finding facts (who, what, where)'],
     ['rd-how', '“How” questions'],
@@ -566,6 +594,20 @@
     ['rd-feel', 'Feelings'],
     ['rd-prove', 'Tapping the sentence that proves it'],
   ];
+  const SKILL_NAME = {
+    'rd-fact': 'Finding facts',
+    'rd-how': 'How questions',
+    'rd-why': 'Why questions',
+    'rd-feel': 'Feelings',
+    'rd-prove': 'Proving from text',
+  };
+  const SKILL_EFFORT = {
+    'rd-fact': 70,
+    'rd-how': 95,
+    'rd-why': 100,
+    'rd-feel': 95,
+    'rd-prove': 90,
+  };
   // "How did he feel?" is a feelings question when the answer is a feeling (not "Scratchy" or "Sticky")
   const FEELINGS = /\b(happy|proud|calm|sleepy|hungry|helpful|brave|comfortable|scared|excited|cosy|safe|sad|angry|cross|tired|nervous|worried|surprised|upset|lonely|bored|shy)\b/;
   function kindOf(q) {
@@ -577,13 +619,12 @@
   }
 
   /* ============================================================
-     Progress. Kept with the rest of the hub's progress (setting
-     "progress:reading/reading-detective.html"), so the My Stars
-     backup keeps it: stories finished, this round, own stories.
+     Progress. Kept via Stars.save ("progress:reading/reading-detective.html"),
+     so the My Stars backup keeps it: stories finished, this round, own stories.
      ============================================================ */
   const blankProgress = () => ({ v: 1, rounds: 0, stars: 0, seen: [], custom: [], round: null });
   function loadProgress() {
-    const saved = Kit.setting(PROGRESS_KEY);
+    const saved = Stars.load() || Kit.setting(PROGRESS_KEY);
     const p = Object.assign(blankProgress(), saved && typeof saved === 'object' ? saved : {});
     if (!Array.isArray(p.seen)) p.seen = [];
     if (!Array.isArray(p.custom)) p.custom = [];
@@ -596,7 +637,7 @@
 
   function saveProgress() {
     P.label = `${finishedCount()} of ${allStories().length} stories done`;   // shown in My Stars
-    Kit.setting(PROGRESS_KEY, P);
+    Stars.save(P);
   }
 
   function freshStoryProgress(story) {
@@ -847,9 +888,14 @@
     let kind = 'info', text;
     if (pr.done) {
       kind = 'good';
-      text = ui.finished && ui.finished.id === story.id
-        ? `⭐ You finished the story and won a star! You have ${plural(ui.finished.total, 'star', 'stars')} now.`
-        : '⭐ Story finished. You won a star for it.';
+      if (ui.finished && ui.finished.id === story.id) {
+        const g = ui.finished.gained;
+        text = g > 0
+          ? `⭐ You finished the story and won ${plural(g, 'star', 'stars')}! You have ${plural(ui.finished.total, 'star', 'stars')} now.`
+          : `⭐ Story finished! You have ${plural(ui.finished.total, 'star', 'stars')} now.`;
+      } else {
+        text = '⭐ Story finished!';
+      }
     } else if (!pr.read) text = 'Read the story first, then tap “I’ve read it”.';
     else if (pq !== -1) { kind = 'clue'; text = '👆 Tap the sentence in the story that proves it.'; }
     else if (ui.wrongQ === ai) { kind = 'clue'; text = '💡 Have another go!'; }
@@ -871,6 +917,7 @@
     const story = currentStory(), pr = progOf(story);
     if (pr.read) return;
     pr.read = true;
+    if (guard) guard.startItem();
     saveProgress();
     Kit.chime(false);
     renderQuestions();
@@ -880,13 +927,25 @@
   function pick(qi, oi) {
     const story = currentStory(), pr = progOf(story), st = pr.qs[qi], q = story.questions[qi];
     if (!st || st.answered || st.proving || isLocked(pr, qi) || st.wrong.includes(oi)) return;
+    if (guard) {
+      const check = guard.checkTap('q' + qi + '-o' + oi);
+      if (check.pause) {
+        footMsg.dataset.kind = 'clue';
+        footMsg.textContent = check.message;
+        return;
+      }
+    }
     stopReading();
     ui.proveMiss = -1;
     if (oi === st.right) {
+      const g = guard ? guard.finishItem(!st.firstWrong && !st.clueFirst) : { ms: 0, impulsive: false };
+      st.ms = g.ms;
+      st.impulsive = g.impulsive;
       ui.wrongQ = -1;
       ui.clue = null;
       if (q.proveSentence) {
         st.proving = true;            // right answer: now find the sentence that proves it
+        if (guard) guard.startItem();
         Kit.chime(false);
         saveProgress();
         renderStory();
@@ -899,6 +958,7 @@
     } else {
       st.firstWrong = true;
       st.wrong.push(oi);
+      if (guard) guard.recordMiss(kindOf(q));
       ui.wrongQ = qi;
       ui.clue = { si: q.clueSentence, qi };   // no buzzer: the sentence with the answer lights up
       saveProgress();
@@ -911,10 +971,21 @@
   function tapSentence(si) {
     const story = currentStory(), pr = progOf(story), pq = provingIndex(pr);
     if (pq === -1) return;   // tapping a sentence stays silent; only the 🔊 buttons read aloud
+    if (guard) {
+      const check = guard.checkTap('sent-' + si);
+      if (check.pause) {
+        footMsg.dataset.kind = 'clue';
+        footMsg.textContent = check.message;
+        return;
+      }
+    }
     const st = pr.qs[pq], q = story.questions[pq];
     stopReading();
     st.proofTries++;
     if (si === q.clueSentence) {
+      const g = guard ? guard.finishItem(st.proofTries === 1 && !st.proofClue) : { ms: 0, impulsive: false };
+      st.proofMs = g.ms;
+      st.proofImpulsive = g.impulsive;
       st.proving = false;
       st.answered = true;
       ui.clue = null;
@@ -926,6 +997,7 @@
       }, 1800);
       afterAnswer(story, pr);
     } else {
+      if (guard) guard.recordMiss('rd-prove');
       ui.proveMiss = si;
       saveProgress();
       renderStory();
@@ -936,40 +1008,72 @@
 
   function afterAnswer(story, pr) {
     if (pr.qs.every(q => q.answered)) finishStory(story, pr);
-    else Kit.chime(false);
+    else {
+      if (guard) guard.startItem();
+      Kit.chime(false);
+    }
     saveProgress();
     render();
     showActiveQuestion();
     maybeAutoRead();
   }
 
-  /* One star for every story finished. The round is saved to the hub after
-     every story (one line per round in My Stars), so stopping half-way keeps
-     the stars, and every finished story counts. */
+  /* Balanced stars via kit/stars.js: every question answered right first time
+     earns effort weighted by comprehension depth (facts, how/why, feelings,
+     proving from text), plus a completion bonus for finishing the whole story. */
   function finishStory(story, pr) {
     if (pr.done) return;
     const R = P.round;
     pr.done = true;
-    R.stars = (R.stars || 0) + 1;
-    P.stars = (P.stars || 0) + 1;
     P.rounds = (P.rounds || 0) + 1;
     if (!P.seen.includes(story.id)) P.seen.push(story.id);
+
+    const band = bandForStory(story);
+    let storyStars = 0;
     story.questions.forEach((q, i) => {
       const st = pr.qs[i];
-      R.items.push({ type: kindOf(q), firstTry: !st.firstWrong && !st.clueFirst });
-      if (q.proveSentence) R.items.push({ type: 'rd-prove', firstTry: st.proofTries === 1 && !st.proofClue });
+      const kind = kindOf(q);
+      const skill = SKILL_NAME[kind] || 'Finding facts';
+      const first = !st.firstWrong && !st.clueFirst;
+      R.items.push({ type: kind, firstTry: first });
+      const meta = {
+        band, effort: SKILL_EFFORT[kind] || 75,
+        stageId: 'story-' + story.id, branch: kind,
+        ms: st.ms || 0, impulsive: !!st.impulsive,
+      };
+      if (first) {
+        Stars.win(skill, 's' + story.id + 'q' + i, meta);
+        storyStars += (Stars.lastAward ? Stars.lastAward().stars : 0);
+      } else {
+        Stars.miss(skill, 's' + story.id + 'q' + i, Object.assign({}, meta, { errorType: kind, prompt: q.q }));
+      }
+      if (q.proveSentence) {
+        const proofFirst = st.proofTries === 1 && !st.proofClue;
+        R.items.push({ type: 'rd-prove', firstTry: proofFirst });
+        const pMeta = {
+          band, effort: SKILL_EFFORT['rd-prove'],
+          stageId: 'story-' + story.id, branch: 'rd-prove',
+          ms: st.proofMs || 0, impulsive: !!st.proofImpulsive,
+        };
+        if (proofFirst) {
+          Stars.win(SKILL_NAME['rd-prove'], 's' + story.id + 'p' + i, pMeta);
+          storyStars += (Stars.lastAward ? Stars.lastAward().stars : 0);
+        } else {
+          Stars.miss(SKILL_NAME['rd-prove'], 's' + story.id + 'p' + i, Object.assign({}, pMeta, { errorType: 'rd-prove', prompt: q.q }));
+        }
+      }
     });
+
+    const bonus = Stars.done({ kind: 'story', storyId: 'rd-' + story.id, tried: story.questions.length, keepSession: true, quiet: true }) || 0;
+    storyStars += bonus;
+    R.stars = (R.stars || 0) + storyStars;
+    P.stars = (P.stars || 0) + storyStars;
     saveProgress();
-    Kit.saveResult({
-      activity: ACTIVITY, section: SECTION, title: TITLE, kind: 'reading-round', adds: true,
-      session: R.id, startedAt: R.startedAt,
-      score: R.stars, total: Math.max(R.ids.length, R.stars), rounds: R.stars,
-      items: R.items,
-    });
-    ui.finished = { id: story.id, total: Kit.starSummary().total };
+
+    ui.finished = { id: story.id, gained: storyStars, total: Stars.total() };
     ui.popId = story.id;
     Kit.chime(true);
-    if (autoRead()) speak(`You finished the story and won a star! You have ${plural(ui.finished.total, 'star', 'stars')} now.`);
+    if (autoRead()) speak(`You finished the story and won ${plural(storyStars, 'star', 'stars')}! You have ${plural(ui.finished.total, 'star', 'stars')} now.`);
   }
 
   function showClue(qi) {
@@ -992,6 +1096,7 @@
     stopReading();
     resetUi();
     R.at = i;
+    if (guard) guard.startItem();
     saveProgress();
     render();
     questionsBox.scrollTop = 0;
@@ -1010,6 +1115,7 @@
     resetUi();
     ui.autoKey = '';
     buildRound(mode);
+    if (guard) guard.startItem();
     render();
     questionsBox.scrollTop = 0;
     maybeAutoRead();
@@ -1033,12 +1139,13 @@
 
   function showSummary() {
     stopReading();
+    Stars.done({ bonus: false, quiet: true });
     const R = P.round, n = R.ids.length;
     const finished = R.ids.filter(id => R.prog[id] && R.prog[id].done).length;
     const questions = (R.items || []).filter(it => it.type !== 'rd-prove');
     const firstTime = questions.filter(it => it.firstTry).length;
     const stars = R.stars || 0, all = finished === n;
-    const total = Kit.starSummary().total;
+    const total = Stars.total();
     $('#sum-trophy').textContent = all ? '🏆' : '📖';
     $('#sum-title').textContent = all ? 'Great reading!' : finished ? 'Good reading!' : 'Ready to read?';
     $('#sum-stars').textContent = `⭐ ${stars}`;
@@ -1100,9 +1207,12 @@
       const d = P.custom.filter(x => seen.has(x.id)).length;
       sets += statRow('Our own stories', d, P.custom.length, `${d} of ${P.custom.length}`);
     }
+    const nameToKey = {};
+    Object.keys(SKILL_NAME).forEach(k => { nameToKey[SKILL_NAME[k]] = k; nameToKey[k] = k; });
     const tally = {};
     Kit.resultsFor(ACTIVITY).forEach(r => (r.items || []).forEach(it => {
-      const t = tally[it.type] || (tally[it.type] = [0, 0]);
+      const key = nameToKey[it.type] || it.type;
+      const t = tally[key] || (tally[key] = [0, 0]);
       t[0]++;
       if (it.firstTry) t[1]++;
     }));
@@ -1117,12 +1227,13 @@
       <section class="g-sec">
         <h3>How the stars work</h3>
         <ul class="g-how">
-          <li>He wins <b>one star for every story he finishes</b> (all 3 questions answered). The stars go into My Stars with all his other stars.</li>
-          <li>Every finished story counts, even one he has read before. A round is 10 stories; “✨ Next 10 new stories” picks stories he hasn’t finished yet first.</li>
+          <li>Stars follow the shared hub balance: each question answered right first time earns effort weighted by reading depth (facts, “how/why”, feelings, and proving from the text), plus a completion bonus when a story is finished.</li>
+          <li>A round is 10 stories; “✨ Next 10 new stories” picks stories he hasn’t finished yet first.</li>
           <li>A wrong answer is greyed out and the sentence with the answer lights up in blue. No buzzer, and no stars are taken away.</li>
           <li>From story 51, the questions open once he has read the story (or listened to it), and some answers must be proved by tapping the sentence that says so.</li>
-          <li>“Right first time” below means right on the first go without pressing 🔍 first. It doesn’t change the stars.</li>
+          <li>“Right first time” below means right on the first go without pressing 🔍 first.</li>
         </ul>
+        <p style="margin-top:12px"><a class="btn-secondary" href="../parent-report.html?game=reading%2Freading-detective.html" style="text-decoration:none">📊 Open full parent report →</a></p>
       </section>
       <section class="g-sec">
         <h3>Stories finished</h3>
@@ -1132,7 +1243,7 @@
       <section class="g-sec">
         <h3>Right first time</h3>
         ${kinds}
-        <p class="g-small">From every round so far. My Stars shows the same.</p>
+        <p class="g-small">From every round so far. The Parent Report shows trends and tricky questions.</p>
       </section>
       <section class="g-sec">
         <h3>Our own stories</h3>
@@ -1302,6 +1413,7 @@
   };
 
   showSoundButton();
+  if (guard) guard.startItem();
   saveProgress();
   render();
   maybeAutoRead();

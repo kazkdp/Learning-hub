@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>Addition</title>
-  <script src="https://kazkdp.github.io/Learning-hub/kit/stars.js"></script>
+  <script src="../kit/stars.js"></script>
   <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
-  <script src="../kit/kit.js?v=8"></script>
-  <script src="../kit/ladder.js?v=2"></script>
-  <script src="../kit/coach.js?v=1"></script>
+  <script src="../kit/hub-core.js?v=1"></script>
+  <script src="../kit/kit.js?v=12"></script>
+  <script src="../kit/curriculum.js?v=2"></script>
+  <script src="../kit/guard.js?v=1"></script>
+  <script src="../kit/ladder.js?v=3"></script>
+  <script src="../kit/coach.js?v=3"></script>
   <!-- Made by another AI as "Visual Math Sandbox"; joined to the hub's stars.js on 15 Nov 2026.
        22 Nov 2026: rebuilt on the hub's ladder (kit/ladder.js) – 12 stages, one new idea at a time. -->
   <link rel="stylesheet" href="../kit/nightsky.css?v=1">
@@ -856,6 +859,7 @@ function updateGrownupsUI() { coach.updatePanel(); }
       state.hadErrorThisRound = false;
       state.countedStep = 0;
       state.lastCountedBall = null;
+      if (coach.guard && state.kind !== 'demo') coach.guard.startItem();
 
       document.getElementById('pot').classList.remove('pot-unified', 'pot-overfill', 'drag-over', 'pot-quiet');
       document.getElementById('centerLightPool').classList.remove('unified-pool');
@@ -1101,14 +1105,22 @@ function updateGrownupsUI() { coach.updatePanel(); }
     }
 
     // The first mistake in a sum: no star for this one (the hub's grown-ups page sees which kind was hard).
-    function noteMistake() {
+    function noteMistake(reason) {
       if (state.kind === 'demo' || state.hadErrorThisRound) return;
       state.hadErrorThisRound = true;
-      Stars.miss(STAGES[state.activeStage].skill);
+      if (coach.guard) coach.guard.recordMiss(reason || 'answer');
+      const promptStr = state.mode === 'count' ? `Count ${state.targetAnswer}`
+        : (state.answerSlot === 'B' ? `${state.showA} + ? = ${state.numA + state.numB}` : `${state.showA} + ${state.showB} = ?`);
+      Stars.miss(STAGES[state.activeStage].skill, coach.metaFor(state.activeStage, {
+        step: state.problem ? state.problem.step : 0,
+        hints: state.hintsGiven || 0,
+        errorType: reason || 'wrong-answer',
+        prompt: promptStr
+      }));
     }
 
     function triggerOverfillSpill(group) {
-      noteMistake();
+      noteMistake('overfill');
 
       if (state.freezeTimer) {
         clearTimeout(state.freezeTimer);
@@ -1504,14 +1516,24 @@ function updateGrownupsUI() { coach.updatePanel(); }
 
       // One star call per sum: right first time -> Stars.win (a miss was already sent by noteMistake)
       const cleanFirstTry = !state.hadErrorThisRound;
+      const gRes = coach.guard ? coach.guard.finishItem(cleanFirstTry) : { ms: null, impulsive: false };
+      const promptStr = state.mode === 'count' ? `Count ${state.targetAnswer}`
+        : (state.answerSlot === 'B' ? `${state.showA} + ? = ${state.numA + state.numB}` : `${state.showA} + ${state.showB} = ?`);
+      const diagMeta = coach.metaFor(state.activeStage, {
+        step: state.problem ? state.problem.step : 0,
+        ms: gRes.ms,
+        hints: state.hintsGiven || 0,
+        impulsive: !!gRes.impulsive,
+        prompt: promptStr
+      });
       let starWon = false;
-      if (cleanFirstTry) starWon = !!Stars.win(STAGES[state.activeStage].skill);
+      if (cleanFirstTry) starWon = !!Stars.win(STAGES[state.activeStage].skill, diagMeta);
       if (!starWon) playSuccessFanfare();   // with a star, the hub plays its own chime instead
       if (hidden) revealHidden(); else speakOut(state.targetAnswer);
       hideBanner();
 
       // The ladder decides what happens next (and says if he moves up a stage)
-      const out = ladder.result(plan || { stage: state.activeStage, step: state.problem.step }, cleanFirstTry);
+      const out = ladder.result(plan || { stage: state.activeStage, step: state.problem.step }, cleanFirstTry, diagMeta);
       plan = null;
       if (out.note) {
         showBanner('note', out.note);
@@ -1532,6 +1554,10 @@ function updateGrownupsUI() { coach.updatePanel(); }
     function handleDigitEntry(digitChar, fromDemo) {
       ensureAudio();
       if ((state.paused || demo.running) && !fromDemo) return;
+      if (!fromDemo && coach.guard) {
+        const chk = coach.guard.checkTap('k' + digitChar);
+        if (!chk.ok) return;
+      }
       if (state.combinePending && !state.combined && state.inPotA === state.numA && state.inPotB === state.numB) {
         lockPotIntoEmeraldCombine();
       }

@@ -17,6 +17,8 @@
 @ Writing | ✏️ | Build sentences and write your own | writing/
 @ Maths | 🔢 | Number games that get harder as you go | maths/
 @ Questions | ❓ | Ask questions and find things out | questions/
+@ Science | 🪐 | Explore space, nature and how things work | science/
+@ Geography | 🌍 | Discover continents, countries and world flags | geography/
 # Read Along opens Google's site: the one exception to the no-links rule (Kas, 15 Dec 2026). Keep it on.
 @ Read Along | 🗣️ | Read stories out loud with a reading helper | read-along.html
 
@@ -30,12 +32,19 @@ Maths | Patterns | Patterns | maths/patterns.html | 🧩
 Maths | Number | Addition | maths/addition.html | ➕
 Maths | Number | Taking Away | maths/subtraction.html | ➖
 Maths | Number | More or Less | maths/more-or-less.html | ⚖️
+Maths | Number | Place Value & Bar Models | maths/place-value.html | 🧱
 Maths | Time | Time Studio | maths/time-studio.html | 🕐
+Maths | Money | UK Coins & Shopping | maths/uk-coins.html | 🪙
 
 Questions | Asking | Ask and Find Out | questions/ask-and-find-out.html | 🦉
 
 Writing | Sentences | Sentence Studio | writing/sentence-studio.html | 🧱
 Writing | Adjectives | Describing Studio | writing/describing-studio.html | 🎨
+
+Science | Space | Solar System Explorer | science/planets.html | 🪐
+Science | Nature | Living Things & Habitats | science/habitats.html | 🌿
+
+Geography | World | World Explorer | geography/world-explorer.html | 🌍
 
 Story Time | Storyline Online | Calvin Can't Fly | story-time/story.html?s=calvin-cant-fly | https://covers.openlibrary.org/b/isbn/9781454915751-L.jpg?default=false
 Story Time | Storyline Online | Room on the Broom | story-time/story.html?s=room-on-the-broom | https://covers.openlibrary.org/b/isbn/9780142501122-L.jpg?default=false

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../kit/kit.css?v=8">
+<link rel="stylesheet" href="../kit/kit.css?v=9">
 <style>
   /* ============================================================
      Tallies and Bar Charts. Looks like his maths book: squared paper,
@@ -567,27 +567,29 @@
     <div class="grown-body" id="grown-body"></div>
   </dialog>
 
-<script src="../kit/kit.js?v=8"></script>
+<script src="../kit/stars.js"></script>
+<script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
+<script src="../kit/hub-core.js?v=1"></script>
+<script src="../kit/kit.js?v=12"></script>
+<script src="../kit/curriculum.js?v=2"></script>
+<script src="../kit/guard.js?v=1"></script>
 <script>
 (() => {
   'use strict';
 
   /* ============================================================
      How this game fits into the Learning Hub
-       - Every part of a round he gets right first time (tally chart,
-         bar chart, questions) earns a star – up to 3 a round, like
-         one star per question in Story Time.
-       - Each sitting is saved to the hub after every round, so the
-         stars appear in My Stars straight away. Every round counts,
-         because every round is new.
-       - His level is saved with his stars (setting "progress:<page>"),
+       - Uses kit/stars.js, kit/curriculum.js and kit/guard.js so
+         every tally chart, bar chart and question awards balanced
+         stars and feeds the Parent Report.
+       - His level is saved via Stars.save (setting "progress:<page>"),
          so a My Stars backup carries it to another device.
      ============================================================ */
   const ACTIVITY = 'maths/tally-charts.html';
-  const TITLE = 'Tallies and Bar Charts';
-  const SECTION = 'Maths';
   const PROGRESS_KEY = 'progress:' + ACTIVITY;
   const SESSION_ROUNDS = 5;
+  const guard = window.Guard ? Guard.create({ minMs: 850, burstCount: 4, burstMs: 2200 }) : null;
+  const bandForLevel = n => (n <= 6 ? 'y1' : n <= 15 ? 'y2' : 'y3');
 
   /* ============================================================
      Small helpers
@@ -670,10 +672,13 @@
     recent: [],        // last 20 rounds
   });
   let P = blankProgress();
-  const savedProgress = Kit.setting(PROGRESS_KEY);
+  const savedProgress = Stars.load() || Kit.setting(PROGRESS_KEY);
   if (savedProgress && typeof savedProgress === 'object') P = Object.assign(blankProgress(), savedProgress);
   P.level = clamp(Math.round(P.level) || 1, 1, TOP);
-  const saveProgress = () => Kit.setting(PROGRESS_KEY, P);
+  const saveProgress = () => {
+    P.label = `Level ${P.level} of ${TOP}`;
+    Stars.save(P);
+  };
   const countUp = (obj, key, ok) => { const s = obj[key] || [0, 0]; s[0]++; if (ok) s[1]++; obj[key] = s; };
 
   /* ============================================================
@@ -855,7 +860,7 @@
 
   function startSession() {
     const now = new Date().toISOString();
-    S.session = { id: now, startedAt: now, rounds: 0, stars: 0, max: 0, items: [], results: [], startLevel: P.level };
+    S.session = { id: now, startedAt: now, rounds: 0, stars: 0, earned: 0, max: 0, items: [], results: [], startLevel: P.level };
     $('#summary').hidden = true;
     stage.hidden = false;
     $('#actionbar').hidden = false;
@@ -936,6 +941,8 @@
     clearTimeout(fivesTimer); clearTimeout(glowTimer); clearTimeout(overlayTimer);
     document.body.classList.remove('show-fives');
     S.overlay = null;
+    S.lastTallyError = '';
+    if (guard) guard.startItem();
     const st = step();
     stage.className = 'stage ' + ({ tally: 'step-1', twist: 'step-1', chart: 'step-2', questions: 'step-3' })[st];
     ({ tally: renderTally, twist: renderTwist, chart: renderChartStep, questions: renderQuestions })[st]();
@@ -1110,7 +1117,24 @@
 
     if (problem.every(p => !p)) {
       S.done[st] = true;
-      playSound('step');
+      const g = guard ? guard.finishItem(!S.stepMiss[st]) : { ms: 0, impulsive: false };
+      const R = S.round;
+      const band = bandForLevel(R.levelNo);
+      const skill = st === 'twist' ? 'Reading bar charts' : 'Making tallies';
+      const meta = {
+        band, effort: 'thinking',
+        mode: R.flavour === 'challenge' ? 'challenge' : R.flavour === 'practice' ? 'practice' : 'normal',
+        stageId: st + '-L' + R.levelNo, branch: st === 'twist' ? 'reading' : 'tally',
+        ms: g.ms, impulsive: g.impulsive,
+      };
+      let starWon = false;
+      if (!S.stepMiss[st]) {
+        starWon = Stars.win(skill, meta);
+        S.session.earned += (Stars.lastAward ? Stars.lastAward().stars : 0);
+      } else {
+        Stars.miss(skill, Object.assign({}, meta, { errorType: S.lastTallyError || 'count' }));
+      }
+      if (!starWon) playSound('step');
       const star = S.stepMiss[st] ? '' : ' ⭐';
       setMsg('ok', st === 'twist'
         ? `Your tally chart matches the bar chart!${star} Now answer the questions.`
@@ -1119,9 +1143,11 @@
     } else {
       S.mistakes++;
       S.stepMiss[st] = (S.stepMiss[st] || 0) + 1;
-      playSound('wrong');
       const recount = cats.filter((c, i) => problem[i] === 'count').map(c => c.many);
       const retotal = cats.filter((c, i) => problem[i] === 'total').map(c => c.many);
+      S.lastTallyError = recount.length ? (st === 'twist' ? 'chart-read' : 'count') : 'total';
+      if (guard) guard.recordMiss(S.lastTallyError);
+      playSound('wrong');
       if (recount.length && st === 'twist') {
         setMsg('fix', `The ${listNames(recount)} ${recount.length === 1 ? "row doesn't" : "rows don't"} match the bar chart yet.`);
       } else if (recount.length) {
@@ -1240,11 +1266,28 @@
     const wrong = cats.filter((c, i) => S.barState[i] === 'fix').map(c => c.many);
     if (!wrong.length) {
       S.done.chart = true;
-      playSound('step');
+      const g = guard ? guard.finishItem(!S.stepMiss.chart) : { ms: 0, impulsive: false };
+      const R = S.round;
+      const band = bandForLevel(R.levelNo);
+      const meta = {
+        band, effort: 'thinking',
+        mode: R.flavour === 'challenge' ? 'challenge' : R.flavour === 'practice' ? 'practice' : 'normal',
+        stageId: 'chart-L' + R.levelNo, branch: 'chart',
+        ms: g.ms, impulsive: g.impulsive,
+      };
+      let starWon = false;
+      if (!S.stepMiss.chart) {
+        starWon = Stars.win('Drawing bar charts', meta);
+        S.session.earned += (Stars.lastAward ? Stars.lastAward().stars : 0);
+      } else {
+        Stars.miss('Drawing bar charts', Object.assign({}, meta, { errorType: 'bar-height' }));
+      }
+      if (!starWon) playSound('step');
       setMsg('ok', `Brilliant bar chart!${S.stepMiss.chart ? '' : ' ⭐'} Now answer the questions about it.`);
     } else {
       S.mistakes++;
       S.stepMiss.chart = (S.stepMiss.chart || 0) + 1;
+      if (guard) guard.recordMiss('bar-height');
       playSound('wrong');
       setMsg('fix', wrong.length === 1
         ? `The ${wrong[0]} bar doesn't match your tally chart yet.`
@@ -1530,6 +1573,10 @@
 
   function chooseAnswer(i) {
     if (S.done.questions) return;
+    if (guard) {
+      const check = guard.checkTap('choice-' + i);
+      if (check.pause) { setMsg('info', check.message); return; }
+    }
     S.q2 = i;
     right.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
     playSound('tick');
@@ -1566,6 +1613,7 @@
     if (ok1 && ok2) { finishRound(); return; }
     S.mistakes++;
     S.stepMiss.questions = (S.stepMiss.questions || 0) + 1;
+    if (guard) guard.recordMiss(!ok1 ? 'adding' : q2.type);
     playSound('wrong');
     if (!ok1 && !ok2) setMsg('fix', 'Have another go at both questions.');
     else if (!ok1) setMsg('fix', "Question 1 isn't right yet. Try adding again.");
@@ -1613,36 +1661,55 @@
     if (P.recent.length > 20) P.recent.shift();
     saveProgress();
 
-    // This sitting, saved to the hub after every round
+    const band = bandForLevel(R.levelNo);
+    const g = guard ? guard.finishItem(!S.qMiss[0] && !S.qMiss[1]) : { ms: 0, impulsive: false };
+    const mode = R.flavour === 'challenge' ? 'challenge' : R.flavour === 'practice' ? 'practice' : 'normal';
+    let qStarWon = false;
+    const q1Meta = {
+      band, effort: 65, mode, stageId: 'q1-L' + R.levelNo, branch: R.q1.type,
+      ms: g.ms, impulsive: g.impulsive,
+    };
+    if (!S.qMiss[0]) {
+      qStarWon = Stars.win('Adding from charts', q1Meta) || qStarWon;
+      S.session.earned += (Stars.lastAward ? Stars.lastAward().stars : 0);
+    } else {
+      Stars.miss('Adding from charts', Object.assign({}, q1Meta, { errorType: R.q1.type, prompt: q1Text(R.q1) }));
+    }
+    const q2Meta = {
+      band, effort: 75, mode, stageId: 'q2-L' + R.levelNo, branch: R.q2.type,
+      ms: g.ms, impulsive: g.impulsive,
+    };
+    if (!S.qMiss[1]) {
+      qStarWon = Stars.win('Comparing bars', q2Meta) || qStarWon;
+      S.session.earned += (Stars.lastAward ? Stars.lastAward().stars : 0);
+    } else {
+      Stars.miss('Comparing bars', Object.assign({}, q2Meta, { errorType: R.q2.type, prompt: q2Text(R.q2) }));
+    }
+
+    // This sitting summary state
     const ses = S.session;
     ses.rounds++;
     ses.stars += stars;
     ses.max += max;
     ses.items.push(...items);
     ses.results.push({ stars, max, challenge: R.flavour === 'challenge' });
-    Kit.saveResult({
-      activity: ACTIVITY, section: SECTION, title: TITLE, kind: 'maths-game', adds: true,
-      session: ses.id, startedAt: ses.startedAt,
-      score: ses.stars, total: ses.max, rounds: ses.rounds, level: P.level,
-      items: ses.items,
-    });
-    return { stars, max, levelUp };
+    return { stars, max, levelUp, qStarWon };
   }
 
   function finishRound() {
     S.done.questions = true;
-    const { stars, max, levelUp } = recordRound();
+    const { stars, max, levelUp, qStarWon } = recordRound();
     const starRow = '⭐'.repeat(stars);
     right.querySelectorAll('input, .choice').forEach(el => { el.disabled = true; });
     if (levelUp) {
       playSound('levelup');
-      setMsg('ok', `Level up! You're on level ${P.level} now! 🎉 ${plural(stars, 'star', 'stars')} this round.`);
+      setMsg('ok', `Level up! You're on level ${P.level} now! 🎉 ${plural(stars, 'part', 'parts')} right first time.`);
     } else {
-      playSound('correct');
-      if (S.round.flavour === 'challenge' && stars) setMsg('ok', `Challenge done! ${plural(stars, 'star', 'stars')} ${starRow} – they count double towards the next level!`);
-      else if (stars === max) setMsg('ok', `Everything right first time! ${plural(stars, 'star', 'stars')} ${starRow}`);
-      else if (stars) setMsg('ok', `${plural(stars, 'star', 'stars')} this round ${starRow}. Well done for fixing the rest!`);
-      else setMsg('ok', 'All fixed – well done! Get a part right first time to win a star.');
+      if (!qStarWon) playSound('correct');
+      if (S.round.flavour === 'challenge' && stars) setMsg('ok', `Challenge done! ${starRow} – counts double towards the next level!`);
+      else if (stars === max) setMsg('ok', `Everything right first time! ${starRow}`);
+      else if (stars) setMsg('ok', `Nice work ${starRow} – well done for fixing the rest!`);
+      else setMsg('ok', 'All fixed – well done!');
     }
     renderTop();
     updateMainBtn();
@@ -1652,6 +1719,8 @@
   }
 
   function showSessionSummary() {
+    const bonus = Stars.done({ quiet: true, tried: S.session.rounds * 3 });
+    S.session.earned += (bonus || 0);
     playSound('correct');
     stage.hidden = true;
     $('#actionbar').hidden = true;
@@ -1664,16 +1733,17 @@
 
   function renderSummary() {
     const ses = S.session;
-    $('#summary-stars').textContent = `⭐ ${ses.stars}`;
-    $('#summary-stars-word').textContent = ses.stars === 1 ? 'star today' : 'stars today';
+    const shownStars = ses.earned || ses.stars;
+    $('#summary-stars').textContent = `⭐ ${shownStars}`;
+    $('#summary-stars-word').textContent = shownStars === 1 ? 'star today' : 'stars today';
     $('#summary-rounds').innerHTML = ses.results.map((r, i) =>
-      `<li><span>Round ${i + 1}</span><span class="rs" aria-label="${plural(r.stars, 'star', 'stars')} out of ${r.max}">${'⭐'.repeat(r.stars)}${'<span class="off">⭐</span>'.repeat(r.max - r.stars)}</span></li>`).join('');
+      `<li><span>Round ${i + 1}</span><span class="rs" aria-label="${plural(r.stars, 'part', 'parts')} right first time out of ${r.max}">${'⭐'.repeat(r.stars)}${'<span class="off">⭐</span>'.repeat(r.max - r.stars)}</span></li>`).join('');
     $('#summary-badge').textContent = `Level ${P.level}`;
     $('#summary-meter').innerHTML = meterHTML();
     const up = P.level - ses.startLevel;
     const need = LADDER[P.level - 1].need;
     let text = up > 0 ? `You moved up ${up === 1 ? 'a level' : up + ' levels'}! ` : '';
-    if (need) text += `${plural(Math.max(0, need - P.points), 'more star', 'more stars')} to reach level ${P.level + 1}. `;
+    if (need) text += `${plural(Math.max(0, need - P.points), 'more point', 'more points')} to reach level ${P.level + 1}. `;
     text += 'Your stars are in My Stars.';
     $('#summary-text').textContent = text;
   }
@@ -1808,15 +1878,15 @@
         <h3>How the stars and levels work</h3>
         <ul class="g-how">
           <li>Every round is made up fresh, so the pictures, numbers and questions are different each time.</li>
-          <li>Each part right first time wins a star: the tally chart, the bar chart and the questions (up to 3 a round, 2 in a twist round). It's like Story Time's one star per question, and a sitting of ${SESSION_ROUNDS} rounds is worth about the same as a story.</li>
-          <li>Every round's stars go into My Stars, because every round is new.</li>
-          <li>He moves up a level after collecting ${minNeed}–${maxNeed} stars at his level. Mistakes never take stars away.</li>
-          <li>If two rounds in a row are hard (two or more mistakes each), the next round is quietly easier. His level stays the same, and those stars don't count towards the next level.</li>
-          <li>Now and then (about one round in six), when he's doing well, he gets a 🚀 challenge from the next level. Its stars count double towards moving up.</li>
+          <li>Stars follow the shared hub balance: multi-step tally charts, bar charts and questions earn effort towards full stars, plus a bonus for finishing a 5-round sitting.</li>
+          <li>He moves up a level after collecting ${minNeed}–${maxNeed} clean parts at his level. Mistakes never take stars away.</li>
+          <li>If two rounds in a row are hard (two or more mistakes each), the next round is quietly easier. His level stays the same, and those parts don't count towards the next level.</li>
+          <li>Now and then (about one round in six), when he's doing well, he gets a 🚀 challenge from the next level. Its clean parts count double towards moving up.</li>
           <li>From level ${TWIST_FROM}, some rounds are 🔄 twists: he reads a bar chart and makes the tally chart.</li>
           <li>Question types he finds harder come up more often.</li>
           <li>His level is saved with his stars, so the backup in My Stars keeps it too.</li>
         </ul>
+        <p style="margin-top:12px"><a class="btn-secondary" href="../parent-report.html?game=maths%2Ftally-charts.html" style="text-decoration:none">📊 Open full parent report →</a></p>
       </section>
       <section class="g-sec">
         <button type="button" class="text-btn${resetArmed ? ' confirm' : ''}" data-g="reset">${resetArmed ? 'Tap again to start again from level 1' : 'Start again from level 1'}</button>

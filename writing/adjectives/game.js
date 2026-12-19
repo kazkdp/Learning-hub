@@ -1334,6 +1334,7 @@
       }
       armIdle();
     }
+    if (!p.demo && guard) guard.startItem();
     updateTop();
     return g;
   }
@@ -1364,11 +1365,43 @@
     return anim.finished.catch(() => {}).then(() => clone.remove());
   }
 
-  function recordMiss() {
+  const guard = window.Guard && !FAST ? window.Guard.create({
+    onCalmReset: (info) => {
+      tip(info.message);
+      if (window.Guard.showCalmBanner) Guard.showCalmBanner(info.message);
+    }
+  }) : null;
+
+  function diagMeta(extra) {
+    const sid = P ? SID(P.stage) : '';
+    const out = Object.assign({
+      stageId: sid,
+      step: P ? (P.step || 0) : 0,
+      mode: P ? (P.mode || '') : '',
+      prompt: P ? (P.shortPhrase || P.phrase || '') : ''
+    }, extra || {});
+    if (window.Curriculum && sid) {
+      const gDef = Curriculum.game('writing/describing-studio.html');
+      const sDef = gDef && gDef.stages && gDef.stages.find((x) => x.id === sid);
+      if (sDef) {
+        out.band = sDef.band;
+        if (!out.branch && sDef.branch) out.branch = sDef.branch;
+      }
+    }
+    return out;
+  }
+
+  function recordMiss(slot, errorType, branch) {
     T.mistakes++;
+    const bias = guard && !T.demo ? guard.recordMiss(slot || 'choice') : null;
     if (T.mistakes === 1 && !T.demo && !P.missed) {
       P.missed = true;
-      try { Stars.miss(P.skill); } catch (e) {}
+      try {
+        Stars.miss(P.skill, diagMeta({
+          errorType: bias && bias.positionBias ? 'position-habit' : (errorType || (P && P.mode) || 'wrong-choice'),
+          branch: branch || undefined
+        }));
+      } catch (e) {}
     }
     T.lock = Date.now() + (FAST ? 0 : RULES.tapLockMs);
     playSound('soft');
@@ -1379,6 +1412,10 @@
     if (!P || (P.mode !== 'contrast' && P.mode !== 'grid2') || !T || T.phase !== 'build') return;
     if (T.demo && !fromDemo) return;
     if (!fromDemo && Date.now() < T.lock) return;
+    if (!fromDemo && guard) {
+      const chk = guard.checkTap('pic:' + id);
+      if (!chk.ok) return;
+    }
     const item = P.items.find((x) => x.id === id);
     if (!item || T.out.has(id)) return;
     stopIdle();
@@ -1388,7 +1425,7 @@
       complete(fromDemo);
       return;
     }
-    recordMiss();
+    recordMiss('pic:' + id, P.mode === 'grid2' ? 'two-trait-grid' : 'contrast-pick');
     T.out.add(id);
     const el = document.querySelector(`#stage [data-pic="${id}"]`);
     if (el) {
@@ -1439,6 +1476,10 @@
     if (!P || !P.cards || !T || T.phase !== 'build') return;
     if (T.demo && !fromDemo) return;
     if (!fromDemo && Date.now() < T.lock) return;
+    if (!fromDemo && guard) {
+      const chk = guard.checkTap('card:' + id);
+      if (!chk.ok) return;
+    }
     const c = P.cards.find((x) => x.id === id);
     if (!c || T.used.has(id) || T.out.has(id)) return;
     stopIdle();
@@ -1479,7 +1520,13 @@
     }
 
     // Wrong card
-    recordMiss();
+    const missLab = P.mode === 'expand' && P.slotLabels ? P.slotLabels[i] : '';
+    const errType = P.mode === 'two' && i === 0 && c.text === P.targets[1] ? 'adjective-order'
+      : P.mode === 'compare' && c.text === P.counterpart ? 'er-vs-est'
+      : missLab === 'Where / With?' ? 'where-phrase'
+      : (P.mode || 'wrong-word');
+    const missBranch = missLab === 'Where / With?' ? 'where' : undefined;
+    recordMiss('card:' + id, errType, missBranch);
     T.slotMiss[i] = (T.slotMiss[i] || 0) + 1;
     const keepVisible = isMultiSlot();
     if (!keepVisible) T.out.add(c.id);
@@ -1682,6 +1729,10 @@
     if (!P || P.mode !== 'detective' || !T || T.phase !== 'build') return;
     if (T.demo && !fromDemo) return;
     if (!fromDemo && Date.now() < T.lock) return;
+    if (!fromDemo && guard) {
+      const chk = guard.checkTap('tok:' + idx);
+      if (!chk.ok) return;
+    }
     if (T.found.has(idx) || T.checked.has(idx)) return;
     stopIdle();
     const g = gen;
@@ -1700,7 +1751,7 @@
       return;
     }
 
-    recordMiss();
+    recordMiss('tok:' + idx, idx === P.nounAt ? 'picked-noun' : (P.verbs && P.verbs.includes(idx) ? 'picked-verb' : 'picked-helper'));
     T.checked.add(idx);
     renderStrip();
     const el = document.querySelector(`#strip [data-tok="${idx}"]`);
@@ -1752,12 +1803,14 @@
     stopIdle();
     const clean = T.mistakes === 0;
     if (!T.demo) {
+      const gRes = guard ? guard.finishItem(clean) : { ms: null, impulsive: false };
+      const meta = diagMeta({ ms: gRes.ms, impulsive: !!gRes.impulsive });
       if (clean) {
-        try { Stars.win(P.skill); } catch (e) {}
+        try { Stars.win(P.skill, meta); } catch (e) {}
       } else {
         playSound('yay');
       }
-      recordResult(clean);
+      recordResult(clean, meta);
       if (jumpNote) playSound('magic');
     } else {
       playSound('sparkle');
@@ -1788,12 +1841,12 @@
     }, RULES.autoNextMs);
   }
 
-  function recordResult(clean) {
+  function recordResult(clean, meta) {
     const text = P.shortPhrase || P.phrase;
     st.built.push({ t: text, ok: clean ? 1 : 0, s: SID(P.stage), d: today() });
     if (st.built.length > RULES.builtKeep) st.built.shift();
     sittingBuilt.push({ t: text, ok: clean });
-    const out = ladder.result(plan || { stage: P.stage, step: P.step }, clean);
+    const out = ladder.result(plan || { stage: P.stage, step: P.step }, clean, meta);
     jumpNote = out.note;
     jumpSay = out.say;
   }
@@ -2205,9 +2258,19 @@
 
   function renderGrownups() {
     const g = ladder.panel();
-    $('gpStatus').textContent = g.where;
+    let bandSuffix = '';
+    if (window.Curriculum) {
+      const gDef = Curriculum.game('writing/describing-studio.html');
+      const sDef = gDef && gDef.stages && gDef.stages.find((x) => x.id === SID(ladder.stage));
+      const b = sDef && Curriculum.band(sDef.band);
+      if (b) bandSuffix = ` · UK ${b.short}`;
+    }
+    const focusNote = g.focusAreas && g.focusAreas.length
+      ? ' Focus areas being practised: ' + g.focusAreas.map((f) => f.name).join(', ') + '.'
+      : '';
+    $('gpStatus').textContent = g.where + bandSuffix;
     $('gpRule').textContent = g.rule;
-    $('gpJump').textContent = g.chal;
+    $('gpJump').textContent = (g.chal || '') + focusNote;
     $('gpUndoJump').hidden = !g.canUndo;
     $('gpStages').innerHTML = g.stages.map((x) => `<button type="button" class="btn-tool" data-stage="${x.n}"${x.current ? ' aria-current="true"' : ''}>${x.n}. ${esc(x.name)}</button>`).join('');
     $('gpVoice').textContent = 'Voice: ' + (voiceOn() ? 'on' : 'off');

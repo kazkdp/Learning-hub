@@ -68,10 +68,18 @@
     Kit.speak(t);
   }
 
+  /* ---------- calm input guard & UK band mapping ---------- */
+  const guard = window.Guard ? Guard.create({
+    rules: { settleMs: 420, missLockMs: 650, rapidCount: 4, rapidWindowMs: 1300, calmPauseMs: 1500 },
+    onCalmReset(info) { setMsg(info.message || 'Slow down — take your time to look.', 'info'); }
+  }) : null;
+  const WORLD_BAND = ['eyfs', 'y1', 'y1', 'y2', 'y2', 'y3', 'y3', 'y4'];
+  const WORLD_EFFORT = [45, 60, 65, 80, 85, 100, 100, 120];
+
   /* ---------- progress ---------- */
   function blank() { return { v: 5, level: 1, win: [], got: {}, at: 0, jumpFrom: 0, rounds: 0, stars: 0, skills: {}, seen: {}, recent: [], cards: {}, expert: false }; }
   let P = blank();
-  const stored = Kit.setting(PROGRESS_KEY);
+  const stored = Stars.load() || Kit.setting(PROGRESS_KEY);
   let hasSaved = !!stored;
   // Put him at the start of the block found at the same point (0 to 1) through a world.
   const blockAt = (w, frac) => { const W = WORLDS[w], n = W.first + Math.floor(Math.min(1, Math.max(0, frac)) * (W.last - W.first)); return LADDER[n - 1].blockStart; };
@@ -103,14 +111,14 @@
     hasSaved = true;
     const L = cur();
     P.label = `${WORLDS[L.w].short} level ${L.inWorld}`;
-    Kit.setting(PROGRESS_KEY, P);
+    Stars.save(P);
   }
   const rateOf = k => { const s = P.skills[k]; return s && s[0] >= 2 ? s[1] / s[0] : 0.6; };
 
   /* ---------- a sitting and planning the next puzzle ---------- */
   let session = null;
   function newSession() {
-    session = { id: 'pat-' + Date.now().toString(36), startedAt: new Date().toISOString(), count: 0, stars: 0, items: [], dots: [], frontier: 0, needReview: false };
+    session = { id: 'pat-' + Date.now().toString(36), startedAt: new Date().toISOString(), count: 0, firstTry: 0, stars: 0, dots: [], frontier: 0, needReview: false };
   }
   function paramsFor(lvl, e, help) {
     let p = Object.assign({}, LADDER[lvl - 1].p, typeof e === 'object' ? e : {});
@@ -192,10 +200,6 @@
       $('#dots').innerHTML = d;
       $('#dots').setAttribute('aria-label', `Puzzle ${Math.min(session.count + 1, SITTING)} of ${SITTING} in this sitting`);
     }
-    let total = P.stars;
-    try { const s = Kit.starSummary(); if (s && typeof s.total === 'number') total = s.total; } catch (e) { /* keep this game's count */ }
-    $('#star-count').textContent = total;
-    $('#stars').setAttribute('aria-label', `${total} stars`);
     $('#sound-btn').innerHTML = A.icon(Kit.soundsOn() ? 'speak' : 'mute', 22);
     $('#sound-btn').setAttribute('aria-pressed', Kit.soundsOn() ? 'true' : 'false');
   }
@@ -217,6 +221,7 @@
     PZ = PW.makePuzzle(kind, paramsFor(plan.lvl, plan.e, plan.help));
     V = freshV(o);
     if (plan.help && !o.demo) { const h = PZ.hints.find(x => x.show && x.show !== 'ghost'); if (h) { V.vis.add(h.show); } }
+    if (guard && !o.demo) guard.startItem();
     screen('play');
     drawAll();
     setMsg(openingText(), o.demo ? 'demo' : 'info');
@@ -309,6 +314,7 @@
   function missed(el, text) {
     sound('soft');
     V.cool = Date.now() + 700;
+    if (guard) guard.recordMiss(el ? (el.dataset.i || el.dataset.id || '') : '');
     if (el) { el.classList.remove('nudge'); void el.offsetWidth; el.classList.add('nudge'); }
     setMsg(text || pick(['Not that one. Have another look.', 'Not quite. Look again.', 'Have another look.']), 'try');
   }
@@ -316,8 +322,12 @@
     const b = ev.target.closest('[data-act]');
     if (!b || !V || V.locked || V.solved || V.revealed || b.getAttribute('aria-disabled') === 'true') return;
     if (Date.now() < V.cool) return;
-    audio();
     const act = b.dataset.act;
+    if (guard && (act === 'opt' || act === 'check' || (act === 'cell' && (PZ.mech === 'tap' || PZ.mech === 'order')))) {
+      const chk = guard.checkTap(b.dataset.i || b.dataset.id || act);
+      if (!chk.ok) return;
+    }
+    audio();
     if (act === 'opt') pickOption(+b.dataset.i, b);
     else if (act === 'pal') pickPalette(+b.dataset.i, b);
     else if (act === 'cell') tapCell(b.dataset.id, b);
@@ -420,8 +430,9 @@
     V.solved = true; V.lit = !PZ.noLight;
     const star = clean && !V.demo;
     V.star = star;
-    if (!V.demo) record(star);
-    sound(V.demo ? 'tick' : (star ? 'right' : 'tick'));
+    let flyingStar = false;
+    if (!V.demo) flyingStar = record(star);
+    if (!flyingStar) sound(V.demo ? 'tick' : (star ? 'right' : 'tick'));
     drawPlay();
     // Kas, 15 Dec 2026: a few words only once it is solved. The reason (PZ.explain) shows only when the answer is given after 3 misses.
     let text = star ? pick(['Yes!', 'That’s right!', 'Well done!', 'Brilliant!', 'You got it!']) : 'That’s it.';
@@ -482,14 +493,15 @@
 
   /* ---------- recording: stars, saving, moving up ---------- */
   function record(star) {
-    const plan = PLAN, kind = PZ.kind, own = star && V.hints === 0 && plan.flavour !== 'practice';
-    const s = P.skills[kind] || [0, 0]; s[0]++; if (star) s[1]++; P.skills[kind] = s;
-    P.rounds++; if (star) P.stars++;
-    session.count++; if (star) session.stars++;
-    session.dots.push(star ? 'star' : 'soft');
-    session.items.push({ type: 'pat-' + WORLDS[PZ.w].id, firstTry: star });
-    if (session.items.length > 200) session.items = session.items.slice(-200);
-    P.recent.push({ l: plan.lvl, k: kind, ok: star ? 1 : 0, f: plan.flavour }); if (P.recent.length > 40) P.recent = P.recent.slice(-40);
+    const plan = PLAN, kind = PZ.kind, W = WORLDS[PZ.w];
+    const gInfo = guard ? guard.finishItem(star) : { impulsive: false, ms: 0 };
+    const clean = star && !gInfo.impulsive;
+    const own = clean && V.hints === 0 && plan.flavour !== 'practice';
+    const s = P.skills[kind] || [0, 0]; s[0]++; if (clean) s[1]++; P.skills[kind] = s;
+    P.rounds++; if (clean) P.stars++;
+    session.count++; if (clean) session.firstTry++;
+    session.dots.push(clean ? 'star' : 'soft');
+    P.recent.push({ l: plan.lvl, k: kind, ok: clean ? 1 : 0, f: plan.flavour }); if (P.recent.length > 40) P.recent = P.recent.slice(-40);
     if (plan.flavour === 'level' || plan.flavour === 'retry' || plan.flavour === 'practice') {
       session.frontier++;
       if (session.frontier % 4 === 0) session.needReview = true;
@@ -497,27 +509,44 @@
     let event = null;
     if (plan.flavour === 'level' || plan.flavour === 'retry') {
       if (plan.flavour === 'level') P.at++;
-      if (plan.lvl === P.level) {
+      if (plan.lvl === P.level && !gInfo.impulsive) {
         const L = cur();
         P.win.push(own ? 1 : 0); if (P.win.length > L.win) P.win = P.win.slice(-L.win);
         if (own) P.got[kind] = 1;
-        P.again = star ? null : (plan.flavour === 'level' ? { step: 'retry', lvl: plan.lvl, e: plan.e } : { step: 'practice', lvl: plan.lvl, e: plan.e, misses: 0, n: 0 });
+        P.again = clean ? null : (plan.flavour === 'level' ? { step: 'retry', lvl: plan.lvl, e: plan.e } : { step: 'practice', lvl: plan.lvl, e: plan.e, misses: 0, n: 0 });
         event = checkLevel();
       }
     } else if (plan.flavour === 'practice') {
       const a = P.again || { step: 'practice', lvl: plan.lvl, e: plan.e, misses: 0, n: 0 };
       a.n++;
       if (plan.demoAgain) a.demoed = true;
-      if (star) P.again = null;
+      if (clean) P.again = null;
       else { a.misses++; P.again = a.n >= 3 ? null : a; }
     }
     V.event = event;
     save();
-    Kit.saveResult({
-      activity: ACTIVITY, section: SECTION, title: TITLE, kind: 'maths-game', adds: true,
-      session: session.id, startedAt: session.startedAt, score: session.stars, total: session.count,
-      rounds: session.count, level: P.level, items: session.items,
-    });
+
+    const meta = {
+      stageId: kind,
+      branch: W.id,
+      band: WORLD_BAND[PZ.w] || 'y1',
+      effort: WORLD_EFFORT[PZ.w] || 65,
+      mode: plan.flavour,
+      hints: V.hints,
+      ms: gInfo.ms || undefined,
+      impulsive: gInfo.impulsive || undefined,
+      errorType: !clean ? (KINDS[kind] ? KINDS[kind].name : kind) : undefined,
+      prompt: !clean ? PZ.prompt : undefined
+    };
+    let starWon = false;
+    if (star) {
+      starWon = !!Stars.win(W.name, meta);
+      const aw = Stars.lastAward ? Stars.lastAward() : null;
+      if (aw && aw.stars) session.stars += aw.stars;
+    } else {
+      Stars.miss(W.name, meta);
+    }
+    return starWon;
   }
   // Moving up: 8 of his last 10 at this level right first time on his own.
   // If his first 10 at a level are all right, he jumps ahead (up to 5 levels, but never past the
@@ -777,14 +806,16 @@
   function showSummary() {
     hideOwl();
     screen('summary');
-    const L = cur(), W = WORLDS[L.w], n = session.stars;
+    const bonus = Stars.done({ quiet: true }) || 0;
+    session.stars += bonus;
+    const L = cur(), W = WORLDS[L.w], n = session.stars, ft = session.firstTry;
     const pct = Math.min(100, Math.round(100 * sum(P.win) / L.need));
     $('#summary').innerHTML = `<div class="sum-in"><div class="sum-star">${A.starIcon(110)}</div>` +
-      `<h2>${n} ${n === 1 ? 'star' : 'stars'}</h2><p class="sum-sub">${n === SITTING ? 'Every one right first time!' : `You got ${n} of ${SITTING} right first time.`}</p>` +
+      `<h2>${n} ${n === 1 ? 'star' : 'stars'}</h2><p class="sum-sub">${ft === SITTING ? 'Every one right first time!' : `You got ${ft} of ${SITTING} right first time.`}</p>` +
       `<p class="sum-where">${esc(W.name)} · level ${L.inWorld} of ${L.ofWorld}</p><div class="meter big"><span style="width:${pct}%"></span></div>` +
       `<div class="sum-btns"><button type="button" class="tool" id="to-map">${A.icon('map', 22)}Journey map</button><a class="tool" href="../my-stars.html">${A.starIcon(22)}My Stars</a></div></div>`;
     $('#to-map').addEventListener('click', () => showMap());
-    setMsg(n >= 8 ? `Brilliant! ${n} stars.` : n >= 5 ? `Well done! ${n} stars.` : `Good work. ${n} ${n === 1 ? 'star' : 'stars'}. Every puzzle helps you learn.`, 'good');
+    setMsg(ft >= 8 ? `Brilliant! ${n} ${n === 1 ? 'star' : 'stars'}.` : ft >= 5 ? `Well done! ${n} ${n === 1 ? 'star' : 'stars'}.` : `Good work. ${n} ${n === 1 ? 'star' : 'stars'}. Every puzzle helps you learn.`, 'good');
     drawTop(); drawButtons();
     if (autoRead()) speak(msgText);
   }
@@ -834,7 +865,8 @@
       '<li>He moves up after 8 of his last 10 right first time on his own. If his first 10 at a level are all right, he jumps ahead up to 5 levels, so a child who finds it easy moves through quickly. A jump never skips the hardest level of a kind of puzzle. If a jump was too much (fewer than 6 of the next 10 right), he goes back to the levels he skipped. Otherwise the level never goes down.</li>' +
       '<li>Each sitting is 10 puzzles: 2 easier warm-ups first, then after every 4 puzzles one kind he has already finished, marked “Remember this one?”.</li>' +
       '<li>One mistake: another one like it. Two in a row: an easier practice one with a clue on. If that is hard too, the owl shows it again.</li>' +
-      '<li>One star for each puzzle right first time. Stars show in My Stars like every other game.</li></ul></section>' +
+      '<li>Harder pattern worlds earn more star energy than quick warm-up trains, and finishing a 10-puzzle sitting adds a completion bonus. Stars save to My Stars and the Parent Report like every other game.</li></ul></section>' +
+      `<section><h3>Parent report</h3><p><a class="tool" href="../parent-report.html?game=maths%2Fpatterns.html">📊 Open full parent report →</a></p></section>` +
       `<section><h3>Start again</h3><p>Back to the first level. His stars stay.</p><button type="button" class="tool warn" data-g="reset">Start again from level 1</button></section>`;
   }
   function setLevel(n) {
@@ -874,7 +906,6 @@
     document.body.classList.toggle('calm', SET.calm);
     $('#home-icon').innerHTML = A.icon('home', 22);
     $('#maths-icon').innerHTML = A.icon('maths', 22);
-    $('#star-icon').innerHTML = A.starIcon(28);
     $('#grown-btn').innerHTML = A.icon('people', 22);
     $('#say-btn').innerHTML = A.icon('speak', 22);
     $('#hint-btn').innerHTML = `${A.icon('bulb', 22)}Hint`;

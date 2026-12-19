@@ -8,12 +8,14 @@ Live at https://kazkdp.github.io/Learning-hub/ (GitHub Pages from `main`).
 | File | What it holds |
 |---|---|
 | `AGENTS.md` | Start here if you are an AI working in this repo: how several agents work at once without undoing each other's work. |
+| `HANDOVER.md` | Concise AI handover: the mission, confirmed product decisions, shared architecture, and the next-phase roadmap. |
 | `DESIGN-RULES.md` | How every game looks, starts, moves on, shows how, helps and rewards, and how to write a game's ladder. Change a rule here, never in just one game. |
 | `AI-INSTRUCTIONS.md` | What to give another AI that makes a game: the technical contract (stars, saving, the top bar, the ladder). |
 | `story-time/AI-INSTRUCTIONS.md` | The format for Story Time question files. |
 | `list.txt` | The contents. Every section and activity is one line; the home page and section pages are built from it. |
-| `kit/kit.css`, `kit/kit.js` | The shared look, the one voice (`Kit.voice()`), sounds, settings and saving, the section pages (`Kit.renderSection`), testing on a device, and the grown-ups lock (a button marked `data-grownups` opens only with a press-and-hold). |
-| `kit/stars.js` | Stars: the bar across the top and `Stars.win / miss / done / save / load`. One star for each thing right first time. |
+| `kit/kit.css`, `kit/kit.js`, `kit/hub-core.js` | The shared look, warm British voice packs + fallback, Sensory Profile, optional Now & Next strip, section pages with Completed shelf (`Kit.renderSection`), Device Sync Codes, testing mode, and the press-and-hold grown-ups lock (`data-grownups`). |
+| `kit/stars.js` | Universal Balanced Star Economy: the bar + subtle golden charge meter across the top and `Stars.win / miss / done / save / load`. |
+| `kit/curriculum.js`, `kit/guard.js`, `parent-report.html` | Pre-KS to GCSE curriculum spine, progressive chapter unlocking & Completed shelf rules, calm anti-rapid-tap input guard, and the Grown-ups Parent Report (Now & Next planner, Sensory Profile, Kitchen Table tips, Printable SENCO summary, Sync Codes). |
 | `kit/coach.js` | The hub frame for a game on the ladder: Start / New kind / Next stage / end / Expert cards, the Watch-me and Your-turn banners, the pretend finger and demo timing, the 👪 panel from `ladder.panel()`, the voice and Enter/Space. |
 | `kit/nightsky.css` | The night-sky look shared by Addition, Taking Away and More or Less. |
 | `kit/ollie.js` | Ollie the owl, drawn once (🔒 one Ollie in every game): Sentence Studio rigs him, other games use `Ollie.still()`. |
@@ -51,7 +53,7 @@ Both ways of saving stars write to the same record, so My Stars and the tiles co
 
 ## Versions
 
-Pages link `kit/kit.css?v=8`, `kit/kit.js?v=8`, `kit/ladder.js?v=2`, `kit/coach.js?v=1`, `kit/nightsky.css?v=1` and `kit/ollie.js?v=1`, and a game's own script files carry their own `?v=N`.
+Pages link `kit/kit.css?v=9`, `kit/hub-core.js?v=1`, `kit/kit.js?v=12`, `kit/curriculum.js?v=2`, `kit/ladder.js?v=3`, `kit/guard.js?v=1`, `kit/coach.js?v=1`, `kit/nightsky.css?v=1` and `kit/ollie.js?v=1`, and a game's own script files carry their own `?v=N`.
 When one of these files changes, raise its number on every page that loads it, so browsers fetch the new copy.
 `kit/stars.js` has no number on purpose: a change reaches every game within about 10 minutes.
 
