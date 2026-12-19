@@ -288,6 +288,72 @@
       gap: 4px;
       margin: 10px 0 12px;
     }
+    .band-rail-primary {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+    .senco-details {
+      margin-top: 32px;
+      scroll-margin-top: 72px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+    }
+    .senco-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      user-select: none;
+    }
+    .senco-summary::-webkit-details-marker { display: none; }
+    .senco-summary-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .senco-summary-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .senco-toggle-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid #bbf7d0;
+    }
+    .senco-details[open] .senco-toggle-label::after { content: ' ▴'; }
+    .senco-details:not([open]) .senco-toggle-label::after { content: ' ▾'; }
+    .senco-body {
+      padding: 4px 22px 24px;
+      border-top: 1px solid var(--line);
+    }
+    .senco-body .section:first-child { margin-top: 18px; }
+    .backup-nudge {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      background: var(--info-bg);
+      border: 1px solid #bfdbfe;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .backup-nudge-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+    .senco-col, .senco-meta, .senco-inline { display: none; }
+    #detailStagesSection.show-senco .senco-col { display: table-cell; }
+    #detailStagesSection.show-senco .senco-meta { display: block; }
     .band-cell {
       padding: 6px 4px;
       text-align: center;
@@ -716,6 +782,9 @@
       .kpi { padding: 12px 14px; }
       .kpi-value { font-size: 21px; }
       .band-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .band-rail-primary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .senco-summary { padding: 14px 16px; }
+      .senco-body { padding: 4px 14px 18px; }
       .filter-bar { flex-wrap: wrap; max-width: 100%; }
       .filter-btn { padding: 6px 10px; font-size: 12.5px; }
       .plan-add-row select { min-width: 0; width: 100%; }
@@ -798,6 +867,13 @@
         break-inside: avoid;
       }
       a { color: var(--ink); text-decoration: none; }
+      .senco-details { border: none; background: transparent; margin-top: 20px; }
+      .senco-summary { padding: 0 0 8px; border-bottom: 1px solid var(--line-strong); }
+      .senco-toggle-label { display: none; }
+      .senco-body { padding: 0; border-top: none; }
+      .senco-col { display: table-cell !important; }
+      .senco-meta { display: block !important; }
+      .senco-inline { display: inline !important; }
     }
   </style>
 </head>
@@ -808,9 +884,9 @@
       <nav class="topnav" aria-label="Report sections">
         <a href="#story" data-jump="story" class="is-active">This Week</a>
         <a href="#planner" data-jump="planner">Now &amp; Next</a>
-        <a href="#pathways" data-jump="pathways">UK Spine</a>
-        <a href="#aet" data-jump="aet">Autism (AET)</a>
+        <a href="#ukOverview" data-jump="ukOverview">UK Progress</a>
         <a href="#games" data-jump="games">Chapters</a>
+        <a href="#sencoDetails" data-jump="sencoDetails">SENCO Summary</a>
       </nav>
       <div class="top-actions">
         <a class="btn btn-subtle" href="index.html">Home</a>
@@ -836,13 +912,15 @@
         <div>
           <div class="meta-line" id="overviewMeta"></div>
           <h1>Progress &amp; Curriculum Report</h1>
-          <p class="page-sub">Tracks where he is secure, which UK Key Stage bands he is working across (Pre-Key Stage through GCSE), and any focus branches being strengthened gently in the background.</p>
+          <p class="page-sub">Plain-English view of where he is secure, what feels tricky, and what to try next. Statutory DfE/NCETM codes and the full AET profile are tucked into the SENCO Summary below and included automatically when you print.</p>
         </div>
       </div>
 
       <div class="kpi-grid" id="overviewKpis"></div>
 
       <div id="impulsiveBanner" class="section" hidden></div>
+
+      <div id="backupNudgeBanner" class="section no-print" hidden></div>
 
       <div id="retireBanner" class="section no-print" hidden></div>
 
@@ -999,20 +1077,12 @@
         </div>
       </section>
 
-      <section class="section" id="pathways">
+      <section class="section no-print" id="ukOverview">
         <div class="section-head">
-          <h2>Layer 1 · UK Academic Spine (Pre-Key Stage 1–6 to GCSE)</h2>
-          <p class="section-note">Spiky profiles are expected — each subject tracks official DfE / NCETM / Functional Skills stages independently.</p>
+          <h2>UK Curriculum Progress (Pre-Key Stage to Key Stage 2)</h2>
+          <p class="section-note">Everyday primary view across Pre-KS, EYFS, KS1 (Y1–Y2), and KS2 (Y3–Y6). Open the SENCO Summary below for Entry Level, KS3 &amp; GCSE rails.</p>
         </div>
-        <div class="pathway-list" id="pathwayList"></div>
-      </section>
-
-      <section class="section" id="aet">
-        <div class="section-head">
-          <h2>Layer 2 · Autism &amp; Independence Profile (AET Framework &amp; PfA)</h2>
-          <p class="section-note">Tracks the 8 Autism Education Trust branches by independence and support level — ready for SENCO &amp; EHCP reviews.</p>
-        </div>
-        <div class="aet-grid" id="aetGrid"></div>
+        <div class="pathway-list" id="everydayBandList"></div>
       </section>
 
       <section class="section">
@@ -1070,6 +1140,33 @@
           </table>
         </div>
       </section>
+
+      <details class="senco-details" id="sencoDetails">
+        <summary class="senco-summary">
+          <div>
+            <div class="senco-summary-title">School / SENCO / EHCP Summary</div>
+            <div class="senco-summary-sub">Full 12-band UK Spine (Pre-Key Stage 1–6 to GCSE), statutory DfE/NCETM codes, and 8-branch Autism Education Trust (AET) Profile. Opens automatically when printing.</div>
+          </div>
+          <span class="senco-toggle-label">SENCO &amp; EHCP details</span>
+        </summary>
+        <div class="senco-body">
+          <section class="section" id="pathways">
+            <div class="section-head">
+              <h2>Layer 1 · Full UK Academic Spine (Pre-Key Stage 1–6 to GCSE)</h2>
+              <p class="section-note">Spiky profiles are expected — each subject tracks official DfE / NCETM / Functional Skills stages independently.</p>
+            </div>
+            <div class="pathway-list" id="pathwayList"></div>
+          </section>
+
+          <section class="section" id="aet">
+            <div class="section-head">
+              <h2>Layer 2 · Autism &amp; Independence Profile (AET Framework &amp; PfA)</h2>
+              <p class="section-note">Tracks the 8 Autism Education Trust branches by independence and support level — ready for SENCO &amp; EHCP reviews.</p>
+            </div>
+            <div class="aet-grid" id="aetGrid"></div>
+          </section>
+        </div>
+      </details>
 
       <section class="section no-print" id="tools">
         <div class="section-head">
@@ -1136,6 +1233,7 @@
       </div>
 
       <div class="kpi-grid" id="detailKpis"></div>
+      <div id="detailAlertBanner" class="section" style="display:grid;gap:10px" hidden></div>
 
       <section class="section" id="detailFocusSection" hidden>
         <div class="section-head">
@@ -1147,8 +1245,11 @@
 
       <section class="section" id="detailStagesSection">
         <div class="section-head">
-          <h2 id="detailStagesHeading">Stage-by-Stage Mastery</h2>
-          <p class="section-note" id="detailStagesNote">Recent accuracy (last 10) shown beside all-time so growth stands out.</p>
+          <div>
+            <h2 id="detailStagesHeading">Stage-by-Stage Mastery</h2>
+            <p class="section-note" id="detailStagesNote">Recent accuracy (last 10) shown beside all-time so growth stands out.</p>
+          </div>
+          <button type="button" class="btn-mini no-print" id="detailSencoToggle" aria-pressed="false" hidden>Show SENCO codes</button>
         </div>
         <div class="table-wrap">
           <table id="detailStagesTable"></table>
@@ -1184,9 +1285,10 @@
     </div>
   </main>
 
+  <script src="kit/store.js?v=1"></script>
   <script src="kit/hub-core.js?v=2"></script>
-  <script src="kit/kit.js?v=15"></script>
-  <script src="kit/curriculum.js?v=6"></script>
+  <script src="kit/kit.js?v=16"></script>
+  <script src="kit/curriculum.js?v=7"></script>
   <script>
     (function () {
       'use strict';
@@ -1268,8 +1370,48 @@
         }
 
         renderLearningStory();
+        renderBackupNudge(hub, totalStars);
 
-        // Pathways rail (11 UK bands Pre-KS -> GCSE Higher)
+        // Tier 1 Everyday Primary UK Bands (Pre-KS 1–6 -> EYFS -> KS1 Y1–Y2 -> KS2 Y3–Y6)
+        var PRIMARY_IDS = { 'pre-ks': 1, 'eyfs': 1, 'y1': 1, 'y2': 1, 'y3': 1, 'y4': 1, 'y5': 1, 'y6': 1 };
+        var primaryBands = hub.bands.filter(function (b) { return !!PRIMARY_IDS[b.id]; });
+        var maxPrimaryOrder = primaryBands.length ? primaryBands[primaryBands.length - 1].order : 7;
+        var ebEl = document.getElementById('everydayBandList');
+        if (ebEl) {
+          ebEl.innerHTML = hub.pathways.map(function (pw) {
+            var secureOrder = pw.highestSecureBand ? pw.highestSecureBand.order : -1;
+            var workOrder = pw.workingBand ? pw.workingBand.order : -1;
+            var statusText = pw.workingBand
+              ? (workOrder > maxPrimaryOrder
+                ? ('Working beyond KS2 (' + pw.workingBand.name + ')')
+                : ('Working at ' + pw.workingBand.name + (pw.highestSecureBand ? ' · Secure to ' + pw.highestSecureBand.short : '')))
+              : 'Not started yet';
+
+            var rail = primaryBands.map(function (b) {
+              var cls = 'band-cell';
+              if (b.order === workOrder) cls += ' is-working';
+              else if ((secureOrder >= 0 && b.order <= secureOrder) || workOrder > maxPrimaryOrder) cls += ' is-reached';
+              return '<div class="' + cls + '" title="' + esc(b.name + ' (' + b.ks + ')') + '">' + esc(b.short) + '</div>';
+            }).join('');
+
+            var liveChaps = pw.chapters.filter(function (ch) { return ch.live && ch.activity; }).map(function (ch) {
+              var rangeLabel = C.bandInfo(ch.range[0]).short + '–' + C.bandInfo(ch.range[1]).short;
+              return '<a class="chapter-link" href="?game=' + encodeURIComponent(ch.activity) + '" data-open-game="' + esc(ch.activity) + '">' +
+                esc(ch.title) + ' (' + esc(rangeLabel) + ')</a>';
+            }).join('<span aria-hidden="true"> · </span>');
+
+            return '<div class="pathway-row">' +
+              '<div class="pathway-top">' +
+                '<div><span class="pathway-subject">' + esc(pw.subject) + '</span><span class="pathway-title">' + esc(pw.name) + '</span></div>' +
+                '<div class="pathway-status">' + esc(statusText) + '</div>' +
+              '</div>' +
+              '<div class="band-rail band-rail-primary" aria-label="UK Primary curriculum progression from Pre-Key Stage to Year 6">' + rail + '</div>' +
+              (liveChaps ? '<div class="chapter-line">' + liveChaps + '</div>' : '') +
+            '</div>';
+          }).join('');
+        }
+
+        // Tier 2 SENCO Pathways rail (Full 12 UK bands Pre-KS -> GCSE Higher)
         document.getElementById('pathwayList').innerHTML = hub.pathways.map(function (pw) {
           var secureOrder = pw.highestSecureBand ? pw.highestSecureBand.order : -1;
           var workOrder = pw.workingBand ? pw.workingBand.order : -1;
@@ -1449,7 +1591,7 @@
             return '<li>' +
               '<div class="item-main">' +
                 '<div class="item-title"><a href="?game=' + encodeURIComponent(item.activity) + '" data-open-game="' + esc(item.activity) + '">' + esc(item.name) + '</a></div>' +
-                '<div class="item-meta">' + esc(item.gameTitle) + ' · ' + esc(item.bandShort) + (item.ukCode ? ' · <span class="uk-code" title="' + esc(item.ukTitle || '') + '">' + esc(item.ukCode) + '</span>' : '') + '</div>' +
+                '<div class="item-meta">' + esc(item.gameTitle) + ' · ' + esc(item.bandShort) + (item.ukCode ? '<span class="senco-inline"> · <span class="uk-code" title="' + esc(item.ukTitle || '') + '">' + esc(item.ukCode) + '</span></span>' : '') + '</div>' +
                 '<div class="example-line">' + esc(item.detail) + '</div>' +
               '</div>' +
               '<div class="item-stat num tone-great">' + esc(item.at ? fmtDate(item.at) : 'New') + '</div>' +
@@ -1468,7 +1610,9 @@
           sEl.innerHTML = story.struggling.map(function (item) {
             var exHtml = item.examples && item.examples.length
               ? '<div class="example-line">Examples: ' + esc(item.examples.join(' · ')) + '</div>'
-              : '';
+              : (item.kind === 'stuck' && item.homeTip
+                ? '<div class="example-line">Coaching tip: ' + esc(item.homeTip) + '</div>'
+                : '');
             return '<li>' +
               '<div class="item-main">' +
                 '<div class="item-title"><a href="?game=' + encodeURIComponent(item.activity) + '" data-open-game="' + esc(item.activity) + '">' + esc(item.name) + '</a></div>' +
@@ -1612,14 +1756,16 @@
           var rangeStr = rep.rangeInfo ? (rep.rangeInfo[0].short + ' → ' + rep.rangeInfo[1].short) : '—';
           var whereStr = !rep.started
             ? '<span class="tone-muted">Not started</span>'
-            : rep.expert
-              ? '<span class="state-text tone-great">All ' + rep.stages.length + ' stages complete</span>'
-              : rep.currentStage
-                ? 'Stage ' + rep.currentStage.n + ' of ' + rep.stages.length + ': ' + esc(rep.currentStage.name) +
-                  ' <span class="tone-muted">(' + esc(rep.currentStage.bandInfo.short) + ')</span>'
-                : rep.deckSummary
-                  ? rep.deckSummary.mastered + ' of ' + rep.deckSummary.total + ' cards mastered'
-                  : rep.totalTried + ' items · ' + rep.activeDays.length + ' ' + (rep.activeDays.length === 1 ? 'day' : 'days');
+            : rep.placing
+              ? '<span class="tone-muted">Finding starting level…</span>'
+              : rep.expert
+                ? '<span class="state-text tone-great">All ' + rep.stages.length + ' stages complete</span>'
+                : rep.currentStage
+                  ? 'Stage ' + rep.currentStage.n + ' of ' + rep.stages.length + ': ' + esc(rep.currentStage.name) +
+                    ' <span class="tone-muted">(' + esc(rep.currentStage.bandInfo.short) + ')</span>'
+                  : rep.deckSummary
+                    ? rep.deckSummary.mastered + ' of ' + rep.deckSummary.total + ' cards mastered'
+                    : rep.totalTried + ' items · ' + rep.activeDays.length + ' ' + (rep.activeDays.length === 1 ? 'day' : 'days');
 
           var focusStr = rep.focusAreas.length
             ? '<span class="state-text tone-warn">' + rep.focusAreas.length + ' focus ' + (rep.focusAreas.length === 1 ? 'area' : 'areas') + '</span>'
@@ -1695,6 +1841,23 @@
             '<div class="kpi-value num">' + (rep.avgMs ? fmtSec(rep.avgMs) : (rep.impulsiveTotal ? rep.impulsiveTotal + ' fast' : 'Calm')) + '</div>' +
             '<div class="kpi-sub">' + (rep.impulsiveTotal ? rep.impulsiveTotal + ' rapid-tap resets (excluded)' : 'Avg response time · no rushing') + '</div></div>';
 
+        var alertBanner = document.getElementById('detailAlertBanner');
+        var alertParts = [];
+        if (rep.stuckAlert) {
+          alertParts.push('<div class="notice is-warn"><div><strong>Foundational step holding steady — ' + esc(rep.stuckAlert.name) + ':</strong> ' +
+            esc(rep.stuckAlert.reason) + (rep.stuckAlert.homeTip ? ' <em>Coaching tip: ' + esc(rep.stuckAlert.homeTip) + '</em>' : '') + '</div></div>');
+        }
+        if (rep.promptNote) {
+          alertParts.push('<div class="notice is-warn"><div><strong>Gentle independence note:</strong> ' + esc(rep.promptNote) + '</div></div>');
+        }
+        if (alertParts.length) {
+          alertBanner.hidden = false;
+          alertBanner.innerHTML = alertParts.join('');
+        } else {
+          alertBanner.hidden = true;
+          alertBanner.innerHTML = '';
+        }
+
         // Focus areas & tricky patterns
         var focusSec = document.getElementById('detailFocusSection');
         if (rep.focusAreas.length || rep.trickyPatterns.length || rep.recentErrors.length) {
@@ -1731,11 +1894,13 @@
 
         // Stages table (Ladder games) OR Skills table (Standalone games)
         var tbl = document.getElementById('detailStagesTable');
+        var sencoToggle = document.getElementById('detailSencoToggle');
         if (rep.stages.length) {
+          if (sencoToggle) sencoToggle.hidden = false;
           document.getElementById('detailStagesHeading').textContent = 'Stage-by-Stage Mastery (' + rep.masteredCount + ' of ' + rep.stages.length + ' secure)';
-          document.getElementById('detailStagesNote').textContent = 'Shows each stage’s UK Band, verified DfE/NCETM objective code, SEND mastery & AET independence state, and spaced review schedule.';
+          document.getElementById('detailStagesNote').textContent = 'Plain-English progress and spaced review dates. Toggle SENCO codes for DfE/NCETM references and AET independence levels (always included when printed).';
           tbl.innerHTML =
-            '<thead><tr><th>#</th><th>Stage</th><th>UK Band</th><th>UK Code</th><th>Mastery &amp; Independence</th><th class="right">Recent</th><th class="right">All-time</th><th class="right">Days</th><th>Next review</th></tr></thead>' +
+            '<thead><tr><th>#</th><th>Stage</th><th>UK Band</th><th class="senco-col">UK Code</th><th>Mastery</th><th class="right">Recent</th><th class="right">All-time</th><th class="right">Days</th><th>Next review</th></tr></thead>' +
             '<tbody>' + rep.stages.map(function (s) {
               var cls = s.focus ? 'is-focus' : (s.current ? 'is-current' : '');
               var fillCls = s.recPct != null && s.recPct < 65 ? 'is-alert' : (s.recPct != null && s.recPct < 80 ? 'is-warn' : '');
@@ -1744,12 +1909,12 @@
                 : '';
               var curNote = s.current ? ' · Current' : (s.skipped ? ' · Checking via reviews' : '');
               var objTitle = s.ukObjective ? (s.ukObjective.framework + ': ' + s.ukObjective.title) : '';
-              var indepNote = s.independence && s.independence.rank > 0 ? ('<div class="item-meta">AET: ' + esc(s.independence.short) + '</div>') : '';
+              var indepNote = s.independence && s.independence.rank > 0 ? ('<div class="item-meta senco-meta">AET: ' + esc(s.independence.short) + '</div>') : '';
               return '<tr class="' + cls + '">' +
                 '<td class="num">' + s.n + '</td>' +
                 '<td><strong>' + esc(s.name) + '</strong><span class="item-meta">' + esc(curNote) + '</span></td>' +
                 '<td class="num">' + esc(s.bandInfo.short) + '</td>' +
-                '<td><span class="uk-code" title="' + esc(objTitle) + '">' + esc(s.ukCode || '—') + '</span></td>' +
+                '<td class="senco-col"><span class="uk-code" title="' + esc(objTitle) + '">' + esc(s.ukCode || '—') + '</span></td>' +
                 '<td><span class="state-text tone-' + esc(s.state.tone) + '">' + esc(s.state.label) + '</span>' + indepNote + '</td>' +
                 '<td class="right num">' + bar + fmtPct(s.recPct) + '</td>' +
                 '<td class="right num">' + (s.tried ? (s.allPct + '% (' + s.first + '/' + s.tried + ')') : '—') + '</td>' +
@@ -1758,6 +1923,7 @@
               '</tr>';
             }).join('') + '</tbody>';
         } else {
+          if (sencoToggle) sencoToggle.hidden = true;
           document.getElementById('detailStagesHeading').textContent = 'Skill & Topic Breakdown';
           document.getElementById('detailStagesNote').textContent = 'Standalone activity — tracks mastery per skill without a fixed stage ladder.';
           if (rep.skills.length) {
@@ -1843,6 +2009,43 @@
         box.innerHTML = svg;
       }
 
+      /* ---------- Gentle Backup Nudge (Parent Report only, never on child screens) ---------- */
+      function renderBackupNudge(hub, totalStars) {
+        var host = document.getElementById('backupNudgeBanner');
+        if (!host) return;
+        var totalLogged = Object.keys(hub.games || {}).reduce(function (s, k) {
+          return s + (Number(hub.games[k].totalTried) || 0);
+        }, 0);
+        var hasEnoughProgress = totalStars >= 20 || totalLogged >= 50;
+        if (!hasEnoughProgress) { host.hidden = true; host.innerHTML = ''; return; }
+
+        var last = Kit.setting('backup:last');
+        var daysSince = last ? Math.floor((Date.now() - new Date(last).getTime()) / 86400000) : null;
+        var needsBackup = !last || !isFinite(daysSince) || daysSince >= 14;
+
+        var dismissedAt = Kit.setting('backup:nudgeDismissed');
+        var daysSinceDismiss = dismissedAt ? Math.floor((Date.now() - new Date(dismissedAt).getTime()) / 86400000) : null;
+        if (!needsBackup || (daysSinceDismiss != null && isFinite(daysSinceDismiss) && daysSinceDismiss < 7)) {
+          host.hidden = true;
+          host.innerHTML = '';
+          return;
+        }
+
+        var ageText = !last
+          ? 'no backup has been saved from this browser yet'
+          : ('the last backup was ' + daysSince + ' days ago');
+        host.hidden = false;
+        host.innerHTML = '<div class="backup-nudge" role="region" aria-label="Backup reminder">' +
+          '<div><strong>Save a quick backup?</strong> He has <span class="num">' + totalStars + '</span> stars' +
+            (totalLogged ? ' (<span class="num">' + totalLogged + '</span> logged items)' : '') +
+            ' stored on this device, and ' + esc(ageText) + '. Keeping a JSON copy protects progress if the browser clears.</div>' +
+          '<div class="backup-nudge-actions">' +
+            '<button type="button" class="btn btn-primary" data-nudge-backup>Save JSON backup</button>' +
+            '<button type="button" class="btn btn-subtle" data-nudge-dismiss>Remind me later</button>' +
+          '</div>' +
+        '</div>';
+      }
+
       /* ---------- Tools (Testing & Backup) ---------- */
       function renderTools() {
         var until = Kit.testingUntil();
@@ -1913,14 +2116,33 @@
           return;
         }
         var jump = e.target.closest('[data-jump]');
-        if (jump && currentGame) {
-          e.preventDefault();
+        if (jump) {
           var targetId = jump.getAttribute('data-jump');
-          setRoute(null);
-          setTimeout(function () {
-            var el = document.getElementById(targetId);
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-          }, 40);
+          if (currentGame) {
+            e.preventDefault();
+            setRoute(null);
+            setTimeout(function () {
+              var el = document.getElementById(targetId);
+              if (targetId === 'sencoDetails' && el) el.open = true;
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }, 40);
+            return;
+          }
+          if (targetId === 'sencoDetails') {
+            var sd = document.getElementById('sencoDetails');
+            if (sd) sd.open = true;
+          }
+        }
+        var nudgeBackup = e.target.closest('[data-nudge-backup]');
+        if (nudgeBackup) {
+          triggerJsonExport();
+          return;
+        }
+        var nudgeDismiss = e.target.closest('[data-nudge-dismiss]');
+        if (nudgeDismiss) {
+          Kit.setting('backup:nudgeDismissed', new Date().toISOString());
+          var nb = document.getElementById('backupNudgeBanner');
+          if (nb) { nb.hidden = true; nb.innerHTML = ''; }
           return;
         }
         var storyWinBtn = e.target.closest('[data-story-window]');
@@ -2077,10 +2299,37 @@
       document.getElementById('backOverviewBtn').addEventListener('click', function () { setRoute(null); });
       document.getElementById('gameSelect').addEventListener('change', function (e) { setRoute(e.target.value); });
 
-      function doPrint() {
+      var detailSencoToggle = document.getElementById('detailSencoToggle');
+      if (detailSencoToggle) {
+        detailSencoToggle.addEventListener('click', function () {
+          var sec = document.getElementById('detailStagesSection');
+          var next = !sec.classList.contains('show-senco');
+          sec.classList.toggle('show-senco', next);
+          detailSencoToggle.setAttribute('aria-pressed', next ? 'true' : 'false');
+          detailSencoToggle.textContent = next ? 'Hide SENCO codes' : 'Show SENCO codes';
+        });
+      }
+
+      var sencoWasOpenBeforePrint = false;
+      function prepareForPrint() {
         var val = (document.getElementById('printNameInput').value || '').trim();
         document.getElementById('printTitle').textContent = val ? (val + ' — Progress Summary') : 'Learner Progress Summary';
         document.getElementById('printDateLine').textContent = 'Printed ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        var sd = document.getElementById('sencoDetails');
+        if (sd) {
+          sencoWasOpenBeforePrint = sd.open;
+          sd.open = true;
+        }
+      }
+      function restoreAfterPrint() {
+        var sd = document.getElementById('sencoDetails');
+        if (sd) sd.open = sencoWasOpenBeforePrint;
+      }
+      window.addEventListener('beforeprint', prepareForPrint);
+      window.addEventListener('afterprint', restoreAfterPrint);
+
+      function doPrint() {
+        prepareForPrint();
         window.print();
       }
       document.getElementById('printBtn').addEventListener('click', doPrint);
@@ -2127,7 +2376,7 @@
       var bMsg = document.getElementById('backupMsg');
       function sayBackup(text) { bMsg.textContent = text; bMsg.hidden = false; }
 
-      document.getElementById('exportBtn').addEventListener('click', function () {
+      function triggerJsonExport() {
         var blob = new Blob([JSON.stringify(Kit.exportData(), null, 1)], { type: 'application/json' });
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -2137,8 +2386,11 @@
         setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
         Kit.setting('backup:last', new Date().toISOString());
         renderTools();
+        if (hubCache) renderBackupNudge(hubCache, Kit.starSummary().total);
         sayBackup('Saved to your Downloads folder.');
-      });
+      }
+
+      document.getElementById('exportBtn').addEventListener('click', triggerJsonExport);
 
       document.getElementById('importFile').addEventListener('change', function (e) {
         var file = e.target.files && e.target.files[0];

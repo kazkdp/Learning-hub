@@ -1,53 +1,67 @@
-/* Learning Hub – the ladder v3 (kit/ladder.js)
-   One adaptive mastery engine shared by every progressive game (DESIGN-RULES §3), plus an optional
-   standalone spaced-repetition deck (Ladder.createDeck) for topic explorers (Planets, Countries, Flags).
+/* Learning Hub – the ladder v4 (kit/ladder.js)
+   Clean 5-rule adaptive mastery engine shared by every progressive game (BACKBONE-SPEC §4),
+   plus an optional standalone spaced-repetition deck (Ladder.createDeck) for Knowledge Decks.
 
-   Evidence-based autism & SEND learning science built in:
-   - Gradual start & prompt fading inside each stage (80% mastery bar, stricter for 2-choice games).
-   - Fast placement via ⬆️ challenges (up to 2 stages ahead) with automatic step-back safety nets.
-   - Multi-day fluency gates (fluent: true) so abstract kinds open only after cross-day consolidation.
-   - True Spaced Repetition (Leitner memory boxes: 1d -> 3d -> 7d -> 21d -> 60d) per stage.
-   - Weak-Branch / Focus-Area remediation: if one branch (e.g. "where" or "quarter to") is tricky,
-     the child is never trapped on a wall forever — it is flagged as a Focus Area, prioritised in
-     reviews with Behavioural Momentum (high-p easy wins mixed in), and gently strengthened until
-     he clears its cross-day mastery boundary (4 of 5 clean across 2+ days).
-   - Impulsive / rapid-tap protection: attempts flagged meta.impulsive never trigger jumps, pass
-     stages, or corrupt mastery accuracy.
-   - 100% backward-compatible with v2 saved progress and existing game calls.
+   The 5 Rules:
+   1. Steps inside a stage:
+      - First 2 clean independent items at a step, or 4 of last 5 -> step up.
+      - 2 misses in a row -> step down 1 micro-step (stronger visual scaffolding).
+      - 3 misses in a row -> replay Watch-me demo once per sitting + 1 Behavioural Momentum easy win.
+   2. Stage mastery gate:
+      - At top step: first 5 clean independent items, or 8 of last 10 (or stage.gateNeed) with final clean -> stage passed.
+   3. One-stage-ahead quiet placement peeks:
+      - After first peekAfter (default 2) clean independent items on Stage N, serve peekNeed (default 3)
+        gentle peeks from Stage N+1 only (never into fluent/noJump stages).
+      - Missed peek costs nothing, returns immediately to Stage N, and pauses peeks for the rest of the sitting.
+      - All peekNeed clean independent peeks -> slide smoothly into Stage N+1 at chalStep(N+1).
+   4. Settled-placement Baseline:
+      - New saves start with placing: true and baseline: null (never lock on Question 1).
+      - Lock baseline once placement settles: missed peek, 2 misses on current stage, or first full
+        sitting finished with no active peek / ongoing climb.
+   5. Stairs vs. Side-by-Side + Spaced Review + Same-Branch FIRe-lite + 3-Level Prompt Support:
+      - Side-by-Side (sidetrackable: true): after >= 7 sticky items (< 65%), move on & loop Focus Area
+        every 3 items until 4 of 5 clean independent across 2+ days.
+      - Stairs (sidetrackable: false, default): NEVER push forward; hold, drop to step 0 scaffolding,
+        weave easy wins, and raise stuckAlert after >= 8 items (< 65%) until recovery >= 75% or pass.
+      - Same-branch FIRe-lite (encompasses): passing or cleanly reviewing Stage B pushes listed earlier
+        non-focus stages' Leitner due dates forward by 14 days.
+      - 3-level prompt support (none | prompted | assisted): prompted wins count calmly without
+        advancing mastery or peeks, and track m.prompted for Parent Report.
 
+   100% backward-compatible with v2/v3 saved progress and all existing game APIs.
    Works in both browser (window.Ladder) and Node unit tests (module.exports). */
 (function (root) {
   'use strict';
 
   var RULES = {
     sitting: 10,                    // items in a sitting, then the end card
-    upFirst: 2,                     // the first 2 at a step right first time -> the next step straight away
-    upWindow: 5, upNeed: 4,         // otherwise 4 of the last 5 at a step -> the next step
-    downMisses: 2,                  // 2 misses in a row -> one step easier
-    fastTop: 5,                     // next stage: the first 5 at the top step all right first time...
-    gateTop: 10, gateTopNeed: 8,    // ...or 8 of the last 10 there and the last one right (about 80%)
-    replayAfterMisses: 3,           // 3 misses in a row -> the demo again (once a sitting)
-    reviewEvery: 4,                 // after every 4 items, one from an earlier stage
-    focusReviewEvery: 3,            // when an active Focus Area exists, weave reviews in slightly more often
-    warmups: 2,                     // each visit starts with 2 easier ones
-    chalAfter: 2,                   // the first 2 at a step right first time -> ⬆️ challenges from further up
-    chalNeed: 3,                    // 3 challenges in a row right first time -> he moves up there
-    chalStages: 2,                  // at most 2 stages at once
-    chalRest: 8,                    // after a missed challenge, no new one for 8 items
-    backMiss: 3, backSafe: 5,       // after a jump: 3 misses before 5 right -> back to the first stage he skipped
-    skipOk: 3, skipBackMiss: 3,     // skipped stages come back as reviews: 3 right -> confirmed;
-                                    // 3 missed (and more missed than right) -> back to that stage
-    fluentReviews: 10, fluentNeed: 8,   // a harder kind opens once 8 of his last 10 reviews were right...
-    fluentDays: 3,                  // ...and he has played the stage before it on at least 3 different days
-    waitReviewEvery: 2,             // while a harder kind waits, every 2nd item is a review (sideways, not up)
+    upFirst: 2,                     // Rule 1: first 2 clean independent items at a step -> step up
+    upWindow: 5, upNeed: 4,         // Rule 1: or 4 of last 5 clean independent -> step up
+    downMisses: 2,                  // Rule 1: 2 misses in a row -> one step easier
+    replayAfterMisses: 3,           // Rule 1: 3 misses in a row -> Watch-me demo once/sitting + 1 easy win
+    fastTop: 5,                     // Rule 2: top step first 5 clean independent -> stage passed
+    gateTop: 10, gateTopNeed: 8,    // Rule 2: or 8 of last 10 (or stage.gateNeed) with final clean -> stage passed
+    peekAfter: 2,                   // Rule 3: first 2 clean independent items of Stage N -> peek Stage N+1
+    peekNeed: 3,                    // Rule 3: 3 clean independent peeks -> slide smoothly into Stage N+1
+    chalAfter: 2,                   // alias kept for games inspecting RULES.chalAfter
+    chalNeed: 3,                    // alias kept for games inspecting RULES.chalNeed
+    reviewEvery: 4,                 // Rule 5: spaced review cadence
+    focusReviewEvery: 3,            // Rule 5: active Focus Area review cadence
+    warmups: 2,                     // each visit starts with 2 easier items (high-p momentum)
+    fluentReviews: 10, fluentNeed: 8, // fluent stage opens once 8 of last 10 reviews clean...
+    fluentDays: 3,                  // ...and current stage played on >= 3 different days (0 focus areas)
+    waitReviewEvery: 2,             // while a fluent stage waits, every 2nd item is a review
     srsDays: [1, 3, 7, 21, 60],     // Leitner spaced-repetition intervals by memory box (1..5)
-    focusClearWindow: 5,            // Focus Area clears once 4 of last 5 clean...
-    focusClearNeed: 4,              // ...across at least 2 different days (maintenance & generalisation)
+    encompassDays: 14,              // Rule 5: same-branch FIRe-lite refresh interval (days)
+    focusClearWindow: 5,            // Focus Area clears once 4 of last 5 clean independent...
+    focusClearNeed: 4,              // ...across at least 2 different days
     focusClearDays: 2,
-    sidetrackAfter: 18,             // if stuck on a non-fluent stage >= 18 items with low recent accuracy,
-    sidetrackMaxPct: 65,            // flag it as a Focus Area & let him explore the next stage while keeping
-    autoSidetrack: true,            // this branch prioritised in reviews (prevents frustration dead-ends!)
-    momentumAfterMisses: 2          // Behavioural Momentum: after 2 misses, offer 1 high-confidence win
+    sidetrackAfter: 7,              // Rule 5: Side-by-Side (sidetrackable: true) sticky threshold
+    sidetrackMaxPct: 65,
+    stuckAfter: 8,                  // Rule 5: Stair (sidetrackable: false) coaching alert threshold
+    stuckMaxPct: 65,
+    stuckRecoverPct: 75,
+    momentumAfterMisses: 3          // Rule 1: 3 misses in a row -> demo + 1 Behavioural Momentum win
   };
 
   var has = function (a, x) { return a.indexOf(x) >= 0; };
@@ -68,12 +82,35 @@
     return d.toISOString().slice(0, 10);
   }
 
+  function detectActivity(explicit) {
+    if (explicit) return String(explicit).split(/[?#]/)[0];
+    if (typeof window !== 'undefined' && window.Kit && typeof window.Kit.activity === 'function') {
+      return String(window.Kit.activity() || '').split(/[?#]/)[0];
+    }
+    if (typeof location !== 'undefined' && location.pathname) {
+      var p = String(location.pathname).replace(/^\/+/, '').replace(/^Learning-hub\//i, '');
+      if (!p || /\/$/.test(p)) p += 'index.html';
+      else if (!/\.[a-z0-9]+$/i.test(p)) p += '.html';
+      return p;
+    }
+    return '';
+  }
+
   function create(o) {
-    var R = Object.assign({}, RULES, o.rules || {});
-    if ((!o.rules || o.rules.sitting == null) && typeof window !== 'undefined' && window.Kit && typeof window.Kit.sittingLength === 'function') {
+    o = o || {};
+    var custom = o.rules || {};
+    var R = Object.assign({}, RULES, custom);
+    // Honour game-passed chalAfter / chalNeed aliases seamlessly
+    if (custom.peekAfter == null && custom.chalAfter != null) R.peekAfter = custom.chalAfter;
+    if (custom.peekNeed == null && custom.chalNeed != null) R.peekNeed = custom.chalNeed;
+    R.chalAfter = R.peekAfter;
+    R.chalNeed = R.peekNeed;
+
+    if (custom.sitting == null && typeof window !== 'undefined' && window.Kit && typeof window.Kit.sittingLength === 'function') {
       var prefLen = Number(window.Kit.sittingLength());
       if (prefLen === 5 || prefLen === 8 || prefLen === 10) R.sitting = prefLen;
     }
+
     var LIST = o.stages, N = LIST.length;
     var W = Object.assign({ item: 'item', items: 'items', expert: 'Expert' }, o.words || {});
     var today = o.today || todayLocal;
@@ -82,6 +119,7 @@
       load: function () { return root && root.Stars ? root.Stars.load() : null; },
       save: function (d) { if (root && root.Stars) root.Stars.save(d); }
     };
+    var actPath = detectActivity(o.activity);
 
     var S = function (n) { return LIST[n - 1]; };
     var id = function (n) { return LIST[n - 1] ? LIST[n - 1].id : ''; };
@@ -94,29 +132,56 @@
     var pick = function (n) { return Math.floor(rand() * n); };
     var branchOf = function (n) { var s = S(n); return (s && (s.branch || s.skill || s.id)) || ''; };
 
+    function curMeta(n) {
+      var s = S(n);
+      if (!s) return null;
+      var C = o.curriculum || (root && root.Curriculum);
+      if (!C || typeof C.stageMeta !== 'function') return null;
+      var act = actPath || detectActivity('');
+      return act ? C.stageMeta(act, s.id) : null;
+    }
+
+    function isSidetrackable(n) {
+      var s = S(n);
+      if (s && typeof s.sidetrackable === 'boolean') return s.sidetrackable;
+      var cm = curMeta(n);
+      return !!(cm && cm.sidetrackable === true);
+    }
+
+    function encompassesOf(n) {
+      var s = S(n);
+      if (s && Array.isArray(s.encompasses)) return s.encompasses;
+      var cm = curMeta(n);
+      return (cm && Array.isArray(cm.encompasses)) ? cm.encompasses : [];
+    }
+
     function fresh() {
       return {
-        v: 3, stage: 1, step: 0, stepHist: [], stageHist: [], topHist: [], topCount: 0, missRun: 0, replay: false,
-        seen: [], expert: false, sinceReview: 0, solved: 0, skills: {}, last10: [], chal: null, chalRest: 0,
-        jump: null, skipped: [], skipMiss: {}, skipGood: {}, jumps: [], revHist: [], stageDays: [], wait: false,
-        // v3 fields (spaced repetition, weak-branch focus areas, impulsive tracking, behavioural momentum, baseline)
-        mem: {}, focus: {}, branches: {}, impulsiveCount: 0, stageTried: 0, baseline: null
+        v: 4, stage: 1, step: 0, stepHist: [], stageHist: [], topHist: [], topCount: 0, missRun: 0, replay: false,
+        seen: [], expert: false, sinceReview: 0, solved: 0, skills: {}, last10: [], chal: null,
+        revHist: [], stageDays: [], wait: false,
+        mem: {}, focus: {}, branches: {}, impulsiveCount: 0, stageTried: 0, stageMisses: 0,
+        placing: true, baseline: null, stuckAlert: null
       };
     }
 
     var st = fresh();
-    var visitWarm = 0, sitting = 0, replayed = false, expertNext = false, pendingReview = 0, needMomentum = false;
-    var msg = { note: '', say: '', moved: '', impulsive: false };
+    var visitWarm = 0, sitting = 0, replayed = false, peekPaused = false;
+    var expertNext = false, pendingReview = 0, needMomentum = false;
+    var msg = { note: '', say: '', moved: '', impulsive: false, focusCleared: false };
 
-    function ensureBaseline() {
-      if (st.baseline && typeof st.baseline === 'object' && st.baseline.at) return st.baseline;
-      st.baseline = {
-        at: today(),
-        stage: st.stage,
-        sid: id(st.stage),
-        step: st.step,
-        expert: !!st.expert
-      };
+    function settleBaseline() {
+      if (!st.placing && st.baseline && st.baseline.at) return st.baseline;
+      st.placing = false;
+      if (!st.baseline || !st.baseline.at) {
+        st.baseline = {
+          at: today(),
+          stage: st.stage,
+          sid: id(st.stage),
+          step: st.step,
+          expert: !!st.expert
+        };
+      }
       return st.baseline;
     }
 
@@ -124,10 +189,14 @@
       if (!stageId) return null;
       var m = st.mem[stageId];
       if (!m || typeof m !== 'object') {
-        m = st.mem[stageId] = { box: 0, due: '', recent: [], days: [], t: 0, f: 0, slips: 0, impulsive: 0, firstAt: '', passedAt: '', masteredAt: '' };
+        m = st.mem[stageId] = {
+          box: 0, due: '', recent: [], days: [], t: 0, f: 0, slips: 0,
+          impulsive: 0, prompted: 0, firstAt: '', passedAt: '', masteredAt: '', placedAt: ''
+        };
       }
       if (!Array.isArray(m.recent)) m.recent = [];
       if (!Array.isArray(m.days)) m.days = [];
+      if (m.prompted == null) m.prompted = 0;
       return m;
     }
 
@@ -147,6 +216,23 @@
         if (f && f.active && ok(n) && n !== st.stage) out.push(n);
       });
       return out.sort(function (a, b) { return a - b; });
+    }
+
+    function applyEncompasses(stageNum, dNow) {
+      var list = encompassesOf(stageNum);
+      if (!list || !list.length) return;
+      var refreshedDue = addDays(dNow, R.encompassDays);
+      for (var i = 0; i < list.length; i++) {
+        var targetId = String(list[i] || '');
+        var targetNum = num(targetId);
+        if (!ok(targetNum) || targetNum >= stageNum) continue;
+        // Active Focus Areas are NEVER pushed out by FIRe-lite
+        if (st.focus[targetId] && st.focus[targetId].active) continue;
+        var tm = ensureMem(targetId);
+        if (!tm) continue;
+        if (!tm.due || tm.due < refreshedDue) tm.due = refreshedDue;
+        if (!tm.box || tm.box < 2) tm.box = 2;
+      }
     }
 
     function flagFocus(stageOrId, reason) {
@@ -179,7 +265,6 @@
       }
       var bKey = branchOf(n);
       if (st.branches[bKey]) {
-        // Only clear branch focus if no other stage on this branch is active focus
         var stillActive = Object.keys(st.focus).some(function (k) {
           var kn = num(k);
           return kn && branchOf(kn) === bKey && st.focus[k] && st.focus[k].active;
@@ -190,7 +275,7 @@
       return true;
     }
 
-    /* ---------- saved progress (by stage id, v2 & v3 compatible) ---------- */
+    /* ---------- saved progress (by stage id, v2 / v3 / v4 compatible) ---------- */
     function load() {
       var s = null;
       try { s = storage.load(); } catch (e) { s = null; }
@@ -202,7 +287,7 @@
       st.step = Math.min(topStep(st.stage), Math.max(0, Math.round(numv(s.step, 0))));
       st.stepHist = bits(s.stepHist, 60); st.stageHist = bits(s.stageHist, 10); st.topHist = bits(s.topHist, R.gateTop);
       st.last10 = bits(s.last10, 10); st.revHist = bits(s.revHist, R.fluentReviews);
-      ['missRun', 'sinceReview', 'solved', 'topCount', 'chalRest', 'impulsiveCount', 'stageTried'].forEach(function (k) {
+      ['missRun', 'sinceReview', 'solved', 'topCount', 'impulsiveCount', 'stageTried', 'stageMisses'].forEach(function (k) {
         st[k] = Math.max(0, Math.round(numv(s[k], 0)));
       });
       st.expert = !!s.expert; st.wait = !!s.wait;
@@ -212,23 +297,17 @@
         var v = s.skills[k];
         if (num(k) && v && typeof v === 'object') st.skills[k] = { t: Math.max(0, numv(v.t, 0)), f: Math.max(0, numv(v.f, 0)) };
       });
-      if (s.chal) { var to = n(s.chal.to); if (ok(to) && to > st.stage) st.chal = { to: to, ok: Math.max(0, numv(s.chal.ok, 0)), demo: !!s.chal.demo }; }
-      if (s.jump) {
-        var jf = n(s.jump.from), jt = n(s.jump.to);
-        if (ok(jf) && jt === st.stage) st.jump = { from: jf, fromStep: Math.max(0, numv(s.jump.fromStep, 0)), to: jt, miss: numv(s.jump.miss, 0), right: numv(s.jump.right, 0) };
+      // Only restore 1-stage-ahead peeks (retire any legacy 2-stage challenges or jumps)
+      if (s.chal) {
+        var to = n(s.chal.to);
+        if (ok(to) && to === st.stage + 1 && !hard(to)) {
+          st.chal = { to: to, ok: Math.max(0, numv(s.chal.ok, 0)), demo: !!s.chal.demo };
+        }
       }
-      st.skipped = (Array.isArray(s.skipped) ? s.skipped : []).map(n).filter(function (k) { return ok(k) && k < st.stage; })
-        .filter(function (x, i, a) { return a.indexOf(x) === i; }).sort(function (a, b) { return a - b; });
-      ['skipMiss', 'skipGood'].forEach(function (k) {
-        st[k] = {};
-        if (s[k] && typeof s[k] === 'object') Object.keys(s[k]).forEach(function (x) { var m = n(x); if (m) st[k][m] = numv(s[k][x], 0); });
-      });
-      st.jumps = (Array.isArray(s.jumps) ? s.jumps : []).slice(-10).map(function (j) {
-        return { from: n(j.from), fromStep: j.fromStep, to: n(j.to), d: String(j.d || today()), back: j.back ? n(j.back) : 0 };
-      }).filter(function (j) { return j.from && j.to; });
       st.stageDays = (Array.isArray(s.stageDays) ? s.stageDays : []).map(String).slice(-30);
 
-      // Load v3 spaced-repetition memory, focus areas & branches
+      // Load spaced-repetition memory, focus areas & branches
+      var legacySkipped = (Array.isArray(s.skipped) ? s.skipped : []).map(n).filter(ok);
       st.mem = {};
       if (s.mem && typeof s.mem === 'object') {
         Object.keys(s.mem).forEach(function (k) {
@@ -243,20 +322,22 @@
               f: Math.max(0, numv(v.f, 0)),
               slips: Math.max(0, numv(v.slips, 0)),
               impulsive: Math.max(0, numv(v.impulsive, 0)),
+              prompted: Math.max(0, numv(v.prompted, 0)),
               firstAt: String(v.firstAt || ''),
               passedAt: String(v.passedAt || ''),
-              masteredAt: String(v.masteredAt || '')
+              masteredAt: String(v.masteredAt || ''),
+              placedAt: String(v.placedAt || '')
             };
           }
         });
       } else {
-        // Seed memory boxes smoothly from v2 progress so upgrading preserves everything
         for (var i = 1; i < st.stage; i++) {
-          if (!has(st.skipped, i)) {
+          if (!has(legacySkipped, i)) {
             var sid = id(i), sk = st.skills[sid];
             st.mem[sid] = {
               box: 2, due: addDays(today(), 3), recent: [], days: [],
-              t: sk ? sk.t : 0, f: sk ? sk.f : 0, slips: 0, impulsive: 0
+              t: sk ? sk.t : 0, f: sk ? sk.f : 0, slips: 0, impulsive: 0, prompted: 0,
+              firstAt: '', passedAt: '', masteredAt: '', placedAt: ''
             };
           }
         }
@@ -295,12 +376,30 @@
       }
 
       if (s.baseline && typeof s.baseline === 'object' && s.baseline.at) {
+        var bStage = Math.max(1, Math.min(N, Math.round(numv(s.baseline.stage, 1))));
         st.baseline = {
           at: String(s.baseline.at).slice(0, 10),
-          stage: Math.max(1, Math.min(N, Math.round(numv(s.baseline.stage, 1)))),
-          sid: String(s.baseline.sid || id(Math.max(1, Math.min(N, Math.round(numv(s.baseline.stage, 1)))))),
+          stage: bStage,
+          sid: String(s.baseline.sid || id(bStage)),
           step: Math.max(0, Math.round(numv(s.baseline.step, 0))),
           expert: !!s.baseline.expert
+        };
+      }
+
+      if (typeof s.placing === 'boolean') {
+        st.placing = s.placing;
+      } else {
+        // Legacy v2/v3 saves that already have progress are already settled
+        st.placing = !(st.baseline || st.solved > 0 || st.stage > 1 || st.expert);
+      }
+
+      if (s.stuckAlert && typeof s.stuckAlert === 'object' && s.stuckAlert.sid && num(s.stuckAlert.sid) === st.stage) {
+        st.stuckAlert = {
+          sid: String(s.stuckAlert.sid),
+          stage: st.stage,
+          name: String(s.stuckAlert.name || S(st.stage).name),
+          since: String(s.stuckAlert.since || today()).slice(0, 10),
+          reason: String(s.stuckAlert.reason || '')
         };
       }
 
@@ -310,18 +409,15 @@
 
     function save() {
       var ids = function (a) { return a.map(id).filter(Boolean); };
-      var byId = function (obj) { var out = {}; Object.keys(obj || {}).forEach(function (k) { var i = id(Number(k)); if (i) out[i] = obj[k]; }); return out; };
       var data = Object.assign({}, o.keep && o.keep.save ? o.keep.save() : {}, {
-        v: 3, level: st.stage, sid: id(st.stage), label: label(),
+        v: 4, level: st.stage, sid: id(st.stage), label: label(),
         step: st.step, stepHist: st.stepHist, stageHist: st.stageHist, topHist: st.topHist, topCount: st.topCount, missRun: st.missRun,
         seen: ids(st.seen), expert: st.expert, sinceReview: st.sinceReview, solved: st.solved,
-        chal: st.chal ? { to: id(st.chal.to), ok: st.chal.ok, demo: st.chal.demo } : null, chalRest: st.chalRest,
-        jump: st.jump ? { from: id(st.jump.from), fromStep: st.jump.fromStep, to: id(st.jump.to), miss: st.jump.miss, right: st.jump.right } : null,
-        skipped: ids(st.skipped), skipMiss: byId(st.skipMiss), skipGood: byId(st.skipGood),
-        jumps: st.jumps.map(function (j) { return { from: id(j.from), fromStep: j.fromStep, to: id(j.to), d: j.d, back: j.back ? id(j.back) : 0 }; }),
+        chal: st.chal ? { to: id(st.chal.to), ok: st.chal.ok, demo: st.chal.demo } : null,
         skills: st.skills, last10: st.last10, revHist: st.revHist, stageDays: st.stageDays, wait: st.wait,
-        mem: st.mem, focus: st.focus, branches: st.branches, impulsiveCount: st.impulsiveCount, stageTried: st.stageTried,
-        baseline: st.baseline
+        mem: st.mem, focus: st.focus, branches: st.branches, impulsiveCount: st.impulsiveCount,
+        stageTried: st.stageTried, stageMisses: st.stageMisses,
+        placing: !!st.placing, baseline: st.baseline, stuckAlert: st.stuckAlert
       });
       try { storage.save(data); } catch (e) {}
       if (o.onChange) o.onChange();
@@ -329,15 +425,14 @@
 
     function label() { return 'Stage ' + st.stage + ' of ' + N + ': ' + S(st.stage).name; }
 
-    /* ---------- picking the smartest review (Focus -> Skipped -> Overdue SRS -> Weakest earlier) ---------- */
+    /* ---------- picking the smartest review (Focus -> Overdue SRS -> Lowest box earlier) ---------- */
     function pickReviewStage() {
       var maxReview = st.expert ? N : st.stage - 1;
       if (maxReview < 1) return 0;
 
-      // 1. Active Focus Areas get top priority (strengthens weak branches gently!)
+      // 1. Active Focus Areas get top priority
       var focusList = activeFocusStages().filter(function (k) { return k <= maxReview; });
       if (focusList.length) {
-        // Pick the focus stage with the lowest recent accuracy (or fewest recent clears)
         focusList.sort(function (a, b) {
           var ma = ensureMem(id(a)), mb = ensureMem(id(b));
           var pa = ma.recent.length ? sum(ma.recent) / ma.recent.length : 0;
@@ -347,11 +442,7 @@
         return focusList[0];
       }
 
-      // 2. Stages jumped over still awaiting verification
-      var sk = st.skipped.filter(function (k) { return k < st.stage; });
-      if (sk.length) return sk[pick(sk.length)];
-
-      // 3. Overdue Spaced-Repetition stages (due <= today, lowest box & oldest due first)
+      // 2. Overdue Spaced-Repetition stages (due <= today, lowest box & oldest due first)
       var dNow = today();
       var overdue = [];
       for (var k = 1; k <= maxReview; k++) {
@@ -359,15 +450,12 @@
         if (!m.due || m.due <= dNow) overdue.push({ n: k, box: m.box || 0, due: m.due || '' });
       }
       if (overdue.length) {
-        overdue.sort(function (a, b) {
-          return a.box - b.box || a.due.localeCompare(b.due);
-        });
-        // Pick among the top 2 most overdue so reviews still feel varied
+        overdue.sort(function (a, b) { return a.box - b.box || a.due.localeCompare(b.due); });
         var topPool = overdue.slice(0, Math.min(2, overdue.length));
         return topPool[pick(topPool.length)].n;
       }
 
-      // 4. Otherwise pick lowest-box earlier stage (with gentle variety)
+      // 3. Lowest-box earlier stage for calm maintenance
       var allEarlier = [];
       for (var j = 1; j <= maxReview; j++) {
         var mj = ensureMem(id(j));
@@ -378,14 +466,14 @@
       return pool[pick(pool.length)].n;
     }
 
-    /* Pick a calm, high-confidence ("high-p") stage for Behavioural Momentum after a struggle */
+    /* Pick a calm, high-confidence ("high-p") earlier stage for Behavioural Momentum */
     function pickMomentumStage() {
       var candidates = [];
       for (var k = 1; k < st.stage; k++) {
         var sid = id(k);
         var f = st.focus[sid];
         if (f && f.active) continue;
-        if (!has(st.seen, k) || has(st.skipped, k)) continue;
+        if (!has(st.seen, k)) continue;
         var m = ensureMem(sid);
         var recOk = !m.recent.length || sum(m.recent) / m.recent.length >= 0.75;
         if (m.box >= 2 && recOk) candidates.push(k);
@@ -394,22 +482,25 @@
       return candidates[pick(candidates.length)];
     }
 
-    /* ---------- what comes next ---------- */
     var reviewStep = function (n) {
       var sid = id(n);
-      if (st.focus[sid] && st.focus[sid].active) return chalStep(n); // slightly supported step for focus branch!
-      return has(st.skipped, n) ? chalStep(n) : topStep(n);
+      if (st.focus[sid] && st.focus[sid].active) return chalStep(n);
+      return topStep(n);
     };
 
+    /* ---------- what comes next ---------- */
     function next() {
       if (sitting >= R.sitting) return { card: 'end' };
       if (!has(st.seen, st.stage)) return { card: 'new', stage: st.stage };
       if (st.replay) { st.replay = false; return { card: 'again', stage: st.stage }; }
       if (expertNext) { expertNext = false; return { card: 'expert' }; }
-      if (pendingReview) { var pr = pendingReview; pendingReview = 0; return { stage: pr, step: reviewStep(pr), review: true, focus: !!(st.focus[id(pr)] && st.focus[id(pr)].active) }; }
+      if (pendingReview) {
+        var pr = pendingReview; pendingReview = 0;
+        return { stage: pr, step: reviewStep(pr), review: true, focus: !!(st.focus[id(pr)] && st.focus[id(pr)].active) };
+      }
 
-      // Warm-ups at the start of each visit: easier than where he is (high-p behavioural momentum!)
-      if (visitWarm < R.warmups && st.solved > 0 && (st.stage > 1 || st.step > 0)) {
+      // Warm-ups at the start of each visit (only once placement has settled)
+      if (!st.placing && visitWarm < R.warmups && st.solved > 0 && (st.stage > 1 || st.step > 0)) {
         visitWarm++;
         if (st.step > 0) return { stage: st.stage, step: st.step - 1, warm: true };
         var mom = pickMomentumStage();
@@ -419,18 +510,18 @@
       }
       visitWarm = R.warmups;
 
-      // Behavioural Momentum: after a tough struggle, slip in one confident win to prevent frustration spirals
+      // Behavioural Momentum: after 3 misses in a row, missed focus review, or stuck on Stair
       if (needMomentum) {
         needMomentum = false;
         var ms = pickMomentumStage();
         if (ms) return { stage: ms, step: topStep(ms), warm: true, momentum: true };
       }
 
-      // ⬆️ challenges from further up (a new kind gets its card and demo first)
+      // Rule 3: One-stage-ahead quiet placement peeks (Stage N+1 only)
       if (st.chal) {
         var to = st.chal.to;
         if (!has(st.seen, to) && !st.chal.demo) { st.chal.demo = true; save(); return { card: 'challenge', stage: to }; }
-        return { stage: to, step: chalStep(to), challenge: true };
+        return { stage: to, step: chalStep(to), challenge: true, peek: true };
       }
 
       // Spaced-repetition & Focus-Area reviews
@@ -449,7 +540,10 @@
     }
 
     function shown(plan) {
-      if (plan && (plan.card === 'new' || plan.card === 'review') && !has(st.seen, plan.stage)) { st.seen.push(plan.stage); save(); }
+      if (plan && (plan.card === 'new' || plan.card === 'review') && !has(st.seen, plan.stage)) {
+        st.seen.push(plan.stage);
+        save();
+      }
     }
 
     /* ---------- after each item ---------- */
@@ -468,7 +562,6 @@
       push(m.recent, clean ? 1 : 0, 10);
       if (m.days[m.days.length - 1] !== dNow) push(m.days, dNow, 30);
 
-      // Update sub-skill branch stats
       var bKey = branchOf(stageNum);
       var b = ensureBranch(bKey);
       if (b) {
@@ -477,18 +570,18 @@
         push(b.recent, clean ? 1 : 0, 12);
       }
 
-      // Update Spaced Repetition box on reviews (and seed box 1 on first clean practice)
       if (isReview) {
         if (clean) {
           m.box = Math.min(R.srsDays.length, Math.max(1, (m.box || 1)) + 1);
           m.due = addDays(dNow, R.srsDays[m.box - 1]);
           m.slips = Math.max(0, (m.slips || 0) - 1);
           if (m.box >= 3 && m.days.length >= 2 && !m.masteredAt) m.masteredAt = dNow;
+          // Rule 5: Same-branch FIRe-lite refresh on clean review
+          applyEncompasses(stageNum, dNow);
         } else {
           m.box = 1;
           m.due = dNow;
           m.slips = (m.slips || 0) + 1;
-          // If a previously passed stage slips repeatedly in reviews, gently elevate it to a Focus Area
           var recPct = m.recent.length >= 4 ? (100 * sum(m.recent) / m.recent.length) : 100;
           if ((m.slips >= 2 || recPct < 65) && !(st.focus[sid] && st.focus[sid].active)) {
             st.focus[sid] = {
@@ -506,7 +599,7 @@
         m.due = addDays(dNow, R.srsDays[0]);
       }
 
-      // Track Focus Area clearing boundary (4 of last 5 clean across >= 2 different days)
+      // Track Focus Area clearing boundary (4 of last 5 clean independent across >= 2 different days)
       var f = st.focus[sid];
       if (f && f.active) {
         push(f.clearRun, clean ? 1 : 0, R.focusClearWindow);
@@ -517,7 +610,6 @@
           m.box = Math.max(2, m.box || 2);
           m.due = addDays(dNow, R.srsDays[m.box - 1]);
           m.slips = 0;
-          // Refresh branch focus flag
           if (b) {
             b.focus = Object.keys(st.focus).some(function (k) {
               var kn = num(k);
@@ -535,7 +627,7 @@
       msg = { note: '', say: '', moved: '', impulsive: false, focusCleared: false };
       var dNow = today();
 
-      // Anti-impulsive protection: rapid/random tapping never jumps stages or corrupts mastery!
+      // Anti-impulsive protection: rapid/random tapping never advances or corrupts mastery
       if (meta.impulsive) {
         st.impulsiveCount = (st.impulsiveCount || 0) + 1;
         updateMemory(plan.stage, false, !!plan.review, true);
@@ -545,35 +637,60 @@
         return msg;
       }
 
-      ensureBaseline();
+      // Rule 5: Optional 3-level prompt support (none | prompted | assisted)
+      var support = (meta.support === 'prompted' || meta.support === 'assisted') ? meta.support : 'none';
+      var independent = !!(clean && support === 'none');
+
+      if (clean && !independent) {
+        // Prompted/assisted win: record calm support, do NOT count as a miss, do NOT advance mastery or peeks
+        var pm = ensureMem(id(plan.stage));
+        if (pm) {
+          pm.prompted = (pm.prompted || 0) + 1;
+          if (!pm.firstAt) pm.firstAt = dNow;
+          if (pm.days[pm.days.length - 1] !== dNow) push(pm.days, dNow, 30);
+        }
+        st.solved++;
+        sitting++;
+        if (st.placing && sitting >= R.sitting && !st.chal) settleBaseline();
+        save();
+        return { note: '', say: '', moved: '', impulsive: false, focusCleared: false, prompted: true };
+      }
+
       var sk = st.skills[id(plan.stage)] || (st.skills[id(plan.stage)] = { t: 0, f: 0 });
-      sk.t++; if (clean) sk.f++;
-      push(st.last10, clean ? 1 : 0, 10);
+      sk.t++; if (independent) sk.f++;
+      push(st.last10, independent ? 1 : 0, 10);
       st.solved++; sitting++;
       if (st.stageDays[st.stageDays.length - 1] !== dNow) push(st.stageDays, dNow, 30);
-      if (plan.review) push(st.revHist, clean ? 1 : 0, R.fluentReviews);
+      if (plan.review) push(st.revHist, independent ? 1 : 0, R.fluentReviews);
 
-      updateMemory(plan.stage, clean, !!plan.review, false);
+      updateMemory(plan.stage, independent, !!plan.review, false);
 
-      if (plan.challenge) challengeResult(clean);
-      else if (plan.review && has(st.skipped, plan.stage)) skippedResult(plan.stage, clean);
-      else if (!plan.warm && !plan.review) levelResult(clean);
-      else st.missRun = clean ? 0 : st.missRun + 1;
-
-      // Behavioural Momentum trigger: if a tough focus review or normal item caused consecutive misses, slip in an easy win
-      if (!clean && (plan.focus || st.missRun >= R.momentumAfterMisses)) {
+      var promotedByPeek = false;
+      if (plan.challenge || plan.peek) {
+        promotedByPeek = peekResult(independent);
+      } else if (!plan.warm && !plan.review) {
+        levelResult(independent);
+      } else if (!independent && plan.focus) {
         needMomentum = true;
       }
 
       if (st.wait && fluentReady()) nextStage();
+
+      // Rule 4: Settle baseline when first full sitting finishes without an active peek or ongoing peek climb
+      if (st.placing && sitting >= R.sitting && !st.chal && !(promotedByPeek && peekTarget() > 0)) {
+        settleBaseline();
+      }
+
       save();
       return { note: msg.note, say: msg.say, moved: msg.moved, impulsive: false, focusCleared: !!msg.focusCleared };
     }
 
     function resetStage(step) {
       st.step = step; st.stepHist = []; st.stageHist = []; st.topHist = []; st.topCount = 0;
-      st.missRun = 0; st.sinceReview = 0; st.stageDays = []; st.wait = false; st.stageTried = 0;
+      st.missRun = 0; st.sinceReview = 0; st.stageDays = []; st.wait = false;
+      st.stageTried = 0; st.stageMisses = 0;
     }
+
     function setStep(s) {
       st.step = Math.max(0, Math.min(topStep(st.stage), s)); st.stepHist = [];
       if (st.step < topStep(st.stage)) { st.topHist = []; st.topCount = 0; }
@@ -583,18 +700,24 @@
       var r = clean ? 1 : 0;
       st.missRun = clean ? 0 : st.missRun + 1;
       st.stageTried = (st.stageTried || 0) + 1;
-      if (st.chalRest > 0) st.chalRest--;
+      if (!clean) st.stageMisses = (st.stageMisses || 0) + 1;
 
-      // Just jumped? Too many misses before settling in -> back to the first stage he skipped
-      if (st.jump && st.jump.to === st.stage) {
-        if (clean) st.jump.right++; else st.jump.miss++;
-        if (st.jump.miss >= R.backMiss && st.jump.right < R.backSafe) { stepBack(); return; }
-        if (st.jump.right >= R.backSafe) st.jump = null;
+      // Rule 4: 2 misses on current stage settles placement baseline
+      if (st.placing && st.stageMisses >= 2) settleBaseline();
+
+      // Rule 3: Check if first peekAfter clean independent items on current stage triggers Stage N+1 peek
+      var firstRun = st.step < topStep(st.stage) ? st.stepHist : st.topHist;
+      if (clean && firstRun.length + 1 === R.peekAfter && sum(firstRun) + 1 === R.peekAfter) {
+        offerPeek();
       }
 
-      var firstRun = st.step < topStep(st.stage) ? st.stepHist : st.topHist;
-      if (clean && firstRun.length + 1 === R.chalAfter && sum(firstRun) + 1 === R.chalAfter) offerChallenge();
-      if (st.missRun >= R.replayAfterMisses) { st.missRun = 0; if (!replayed) { st.replay = true; replayed = true; } }
+      // Rule 1: 3 misses in a row -> replay Watch-me demo once/sitting + 1 Behavioural Momentum easy win
+      if (st.missRun >= R.replayAfterMisses) {
+        st.missRun = 0;
+        if (!replayed) { st.replay = true; replayed = true; }
+        needMomentum = true;
+      }
+
       push(st.stageHist, r, 10);
       st.sinceReview++;
 
@@ -602,8 +725,11 @@
       if (st.step < top) {
         st.stepHist.push(r);
         var h = st.stepHist, last = h.slice(-R.upWindow);
-        if ((h.length === R.upFirst && sum(h) === R.upFirst) || (last.length >= R.upWindow && sum(last) >= R.upNeed)) setStep(st.step + 1);
-        else if (st.step > 0 && h.length >= R.downMisses && h.slice(-R.downMisses).every(function (x) { return x === 0; })) setStep(st.step - 1);
+        if ((h.length === R.upFirst && sum(h) === R.upFirst) || (last.length >= R.upWindow && sum(last) >= R.upNeed)) {
+          setStep(st.step + 1);
+        } else if (st.step > 0 && h.length >= R.downMisses && h.slice(-R.downMisses).every(function (x) { return x === 0; })) {
+          setStep(st.step - 1);
+        }
       } else {
         push(st.topHist, r, R.gateTop);
         var t = st.topHist;
@@ -612,21 +738,39 @@
         var steady = t.length >= R.gateTop && sum(t) >= need(st.stage) && clean;
         if ((fast || steady) && !st.wait) {
           if (st.stage < N && S(st.stage + 1).fluent && !fluentReady()) st.wait = true;
-          else nextStage();
+          else { nextStage(); return; }
         } else if (t.length >= R.downMisses && t.slice(-R.downMisses).every(function (x) { return x === 0; }) && top > 0) {
           setStep(top - 1);
         }
       }
 
-      // Non-blocking weak-branch relief ("Don't get trapped on one tricky branch forever, don't drop it either!"):
-      // If he has tried >= sidetrackAfter items on a non-fluent stage without clearing it (and recent accuracy < 65%),
-      // and the next stage is a regular (non-fluent) stage, flag this stage as a Focus Area and let him explore onward
-      // while keeping this exact branch prioritised in reviews until he clears its boundary!
-      if (R.autoSidetrack && st.stage < N && !S(st.stage).fluent && !S(st.stage + 1).fluent &&
-          st.stageTried >= R.sidetrackAfter && st.stageHist.length >= 10) {
-        var recentStagePct = Math.round(100 * sum(st.stageHist) / st.stageHist.length);
-        if (recentStagePct < R.sidetrackMaxPct) {
+      // Rule 5: Stairs (sidetrackable: false) vs. Side-by-Side (sidetrackable: true)
+      var recentStagePct = st.stageHist.length ? Math.round(100 * sum(st.stageHist) / st.stageHist.length) : 100;
+
+      // Clear Stair stuckAlert automatically once recent accuracy recovers >= 75%
+      if (st.stuckAlert && st.stuckAlert.sid === id(st.stage) && st.stageHist.length >= 4 && recentStagePct >= R.stuckRecoverPct) {
+        st.stuckAlert = null;
+      }
+
+      if (isSidetrackable(st.stage)) {
+        // Side-by-Side: move on smoothly after >= 7 sticky items (< 65%) and keep Focus Area in review loop
+        if (st.stage < N && !S(st.stage).fluent && !S(st.stage + 1).fluent &&
+            st.stageTried >= R.sidetrackAfter && st.stageHist.length >= R.sidetrackAfter && recentStagePct < R.sidetrackMaxPct) {
           sidetrackCurrent('Tricky branch — kept in priority practice while exploring ahead');
+        }
+      } else {
+        // Stair: NEVER push forward. Hold on Stage N, scaffold down to step 0, weave easy wins, raise stuckAlert.
+        if (st.stageTried >= R.stuckAfter && st.stageHist.length >= R.stuckAfter && recentStagePct < R.stuckMaxPct) {
+          if (st.step > 0) setStep(0);
+          var sid = id(st.stage);
+          st.stuckAlert = {
+            sid: sid,
+            stage: st.stage,
+            name: S(st.stage).name,
+            since: (st.stuckAlert && st.stuckAlert.sid === sid && st.stuckAlert.since) || today(),
+            reason: 'Holding with full visual support (' + recentStagePct + '% recent across ' + st.stageTried + ' items)'
+          };
+          if (!clean) needMomentum = true;
         }
       }
     }
@@ -648,13 +792,12 @@
       if (m) { m.box = 1; m.due = dNow; }
       st.stage++;
       resetStage(0);
-      st.jump = null; st.chal = null;
+      st.chal = null;
+      st.stuckAlert = null;
       msg = { note: 'Let’s try a fresh kind too — we’ll keep practising that one gently!', say: '', moved: 'sidetrack', impulsive: false };
       return true;
     }
 
-    // Fluent enough for a harder kind: top of this stage secure, 8 of last 10 reviews right,
-    // played on >= 3 different days, AND no active Focus Areas still un-cleared!
     function fluentReady() {
       var rev = st.revHist.slice(-R.fluentReviews), t = st.topHist.slice(-R.gateTop);
       var topOk = st.step === topStep(st.stage) && t.length >= R.fastTop && sum(t) * R.gateTop >= t.length * need(st.stage);
@@ -664,112 +807,109 @@
 
     function nextStage() {
       st.wait = false;
+      st.stuckAlert = null;
       var dNow = today();
-      // Record spaced-repetition box and pass date on the completed stage
-      var m = ensureMem(id(st.stage));
+      var doneStage = st.stage;
+      var m = ensureMem(id(doneStage));
       if (m) {
         m.box = Math.max(2, m.box || 2);
         m.due = addDays(dNow, R.srsDays[m.box - 1]);
-        if (!m.passedAt) m.passedAt = dNow;
+        if (!st.placing && !m.passedAt) m.passedAt = dNow;
+        if (st.placing && !m.placedAt) m.placedAt = dNow;
         if (m.box >= 3 && m.days.length >= 2 && !m.masteredAt) m.masteredAt = dNow;
       }
+      applyEncompasses(doneStage, dNow);
+
       if (st.stage >= N) {
         if (!st.expert) { st.expert = true; expertNext = true; }
         st.stageHist = []; st.topHist = []; st.topCount = 0;
+        if (st.placing) settleBaseline();
         return;
       }
-      st.stage++; resetStage(0); st.jump = null; st.chal = null;
+      st.stage++;
+      resetStage(0);
+      st.chal = null;
       msg.moved = 'up';
     }
 
-    /* ---------- finding his level: challenges, jumps and the safety nets ---------- */
-    function challengeTarget() {
-      var to = st.stage;
-      for (var k = 1; k <= R.chalStages && st.stage + k <= N; k++) { if (hard(st.stage + k)) break; to = st.stage + k; }
-      return to > st.stage ? to : 0;
+    /* ---------- Rule 3: One-stage-ahead quiet placement peeks ---------- */
+    function peekTarget() {
+      var to = st.stage + 1;
+      if (to > N || hard(to)) return 0;
+      return to;
     }
-    function offerChallenge() {
-      if (st.chal || st.chalRest > 0 || st.jump || st.wait) return;
-      var to = challengeTarget();
+
+    function offerPeek() {
+      if (st.chal || peekPaused || st.wait) return;
+      var to = peekTarget();
       if (to) st.chal = { to: to, ok: 0, demo: false };
     }
-    function challengeResult(clean) {
-      if (!st.chal) return;
-      if (!clean) { st.chal = null; st.chalRest = R.chalRest; return; }
+
+    function peekResult(clean) {
+      if (!st.chal) return false;
+      if (!clean) {
+        // Missed peek: costs nothing, immediately return to Stage N, pause peeks for rest of sitting, settle baseline
+        st.chal = null;
+        peekPaused = true;
+        if (st.placing) settleBaseline();
+        return false;
+      }
       st.chal.ok++;
-      if (st.chal.ok >= R.chalNeed) doJump(st.chal.to);
+      if (st.chal.ok >= R.peekNeed) {
+        slideToStage(st.chal.to);
+        return true;
+      }
+      return false;
     }
-    function doJump(to) {
-      var from = st.stage, fromStep = st.step;
-      for (var k = from; k < to; k++) if (!has(st.skipped, k)) st.skipped.push(k);
-      st.skipped.sort(function (a, b) { return a - b; });
-      push(st.jumps, { from: from, fromStep: fromStep, to: to, d: today(), back: 0 }, 10);
-      st.jump = { from: from, fromStep: fromStep, to: to, miss: 0, right: 0 };
-      st.stage = to; resetStage(chalStep(to));
+
+    function slideToStage(to) {
+      var from = st.stage;
+      var dNow = today();
+      // Mark Stage N cleanly in spaced memory (placedAt during placement, passedAt afterwards)
+      var m = ensureMem(id(from));
+      if (m) {
+        m.box = Math.max(2, m.box || 2);
+        m.due = addDays(dNow, R.srsDays[m.box - 1]);
+        if (st.placing) { if (!m.placedAt) m.placedAt = dNow; }
+        else { if (!m.passedAt) m.passedAt = dNow; }
+      }
+      applyEncompasses(from, dNow);
+
+      st.stage = to;
+      resetStage(chalStep(to));
       if (!has(st.seen, to)) st.seen.push(to);
       st.chal = null;
-      msg = { note: '⬆️ Moving up to Stage ' + to + ': ' + S(to).name + '!', say: 'Brilliant! You’re moving up to stage ' + to + '.', moved: 'jump', impulsive: false };
-    }
-    function stepBack() {
-      var j = st.jump; st.jump = null;
-      var back = Math.min.apply(null, st.skipped.filter(function (k) { return k >= j.from && k < j.to; }).concat([j.from]));
-      st.skipped = st.skipped.filter(function (k) { return k < back; });
-      st.stage = back; resetStage(Math.min(chalStep(back), back === j.from ? j.fromStep : chalStep(back)));
-      st.chalRest = R.chalRest * 2;
-      var last = st.jumps[st.jumps.length - 1]; if (last) last.back = back;
-      msg = { note: 'Let’s practise this kind a bit more first.', say: '', moved: 'back', impulsive: false };
-    }
-    function skippedResult(stage, clean) {
-      st.missRun = clean ? 0 : st.missRun + 1;
-      if (clean) {
-        st.skipGood[stage] = (st.skipGood[stage] || 0) + 1;
-        if (st.skipGood[stage] >= R.skipOk) {
-          st.skipped = st.skipped.filter(function (k) { return k !== stage; });
-          delete st.skipGood[stage]; delete st.skipMiss[stage];
-          var m = ensureMem(id(stage));
-          if (m) {
-            var dNow = today();
-            m.box = Math.max(2, m.box || 2);
-            m.due = addDays(dNow, R.srsDays[m.box - 1]);
-            if (!m.passedAt) m.passedAt = dNow;
-          }
-        }
-        return;
-      }
-      st.skipMiss[stage] = (st.skipMiss[stage] || 0) + 1;
-      if (st.skipMiss[stage] >= R.skipBackMiss && st.skipMiss[stage] > (st.skipGood[stage] || 0)) {
-        st.skipped = st.skipped.filter(function (k) { return k < stage; }); delete st.skipMiss[stage]; delete st.skipGood[stage];
-        st.jump = null; st.chal = null; st.chalRest = R.chalRest * 2;
-        st.stage = stage; resetStage(chalStep(stage));
-        var last = st.jumps[st.jumps.length - 1]; if (last) last.back = stage;
-        msg = { note: 'Let’s practise this kind a bit more first.', say: '', moved: 'back', impulsive: false };
-      }
+      st.stuckAlert = null;
+      msg = { note: '⬆️ Moving up to Stage ' + to + ': ' + S(to).name + '!', say: 'Brilliant! You’re moving up to stage ' + to + '.', moved: 'up', impulsive: false };
     }
 
     /* ---------- grown-ups ---------- */
-    function canUndo() { var j = st.jumps[st.jumps.length - 1]; return !!(j && !j.back && j.to === st.stage); }
-    function undoJump() {
-      var last = st.jumps[st.jumps.length - 1];
-      if (!canUndo()) return;
-      st.jump = null; st.chal = null; st.chalRest = R.chalRest * 2;
-      st.skipped = st.skipped.filter(function (k) { return k < last.from; });
-      last.back = last.from;
-      st.stage = last.from; resetStage(Math.min(topStep(last.from), last.fromStep != null ? last.fromStep : chalStep(last.from)));
-      save();
-    }
+    function canUndo() { return false; }
+    function undoJump() { /* 2-stage jumps retired in Ladder v4 */ }
+
     function moveTo(n) {
       n = typeof n === 'string' && !/^\d+$/.test(n) ? num(n) : Math.round(Number(n));
       if (!(n >= 1)) return;
-      st.stage = Math.min(N, n); resetStage(0); st.replay = false; visitWarm = R.warmups; pendingReview = 0; needMomentum = false;
-      st.chal = null; st.jump = null; st.chalRest = 0; st.skipped = st.skipped.filter(function (k) { return k < st.stage; });
+      st.stage = Math.min(N, n);
+      resetStage(0);
+      st.replay = false;
+      visitWarm = R.warmups;
+      pendingReview = 0;
+      needMomentum = false;
+      peekPaused = false;
+      st.chal = null;
+      st.stuckAlert = null;
       save();
     }
+
     function restart() {
-      st.seen = []; st.expert = false; st.skipped = []; st.skipMiss = {}; st.skipGood = {}; st.jumps = []; st.revHist = [];
+      st.seen = []; st.expert = false; st.revHist = [];
       st.mem = {}; st.focus = {}; st.branches = {}; st.impulsiveCount = 0;
-      sitting = 0; replayed = false; expertNext = false; needMomentum = false;
+      st.placing = true; st.baseline = null; st.stuckAlert = null;
+      sitting = 0; replayed = false; peekPaused = false; expertNext = false; needMomentum = false;
       moveTo(1);
     }
+
     function easier() { setStep(st.step - 1); save(); }
     function harder() { setStep(st.step + 1); save(); }
 
@@ -777,7 +917,11 @@
       var s = st.stage, G = S(s), L = G.steps[st.step] || {};
       var curBand = (root && root.Curriculum && G.band) ? (' [' + root.Curriculum.bandInfo(G.band).name + ']') : '';
       var where = 'Stage ' + s + ' of ' + N + ': ' + G.name + curBand + ' — step ' + (st.step + 1) + ' of ' + G.steps.length + (L.note ? ': ' + L.note : '') + '.';
+      if (st.placing) where += ' Finding starting level.';
       if (st.last10.length) where += ' Right first time: ' + sum(st.last10) + ' of his last ' + st.last10.length + ' ' + W.items + '.';
+      if (st.stuckAlert && st.stuckAlert.sid === id(s)) {
+        where += ' Coaching note: holding here with full visual support until secure.';
+      }
       var focusNums = activeFocusStages();
       if (focusNums.length) {
         where += ' Priority focus ' + (focusNums.length === 1 ? 'area' : 'areas') + ' being practised gently in the background: ' +
@@ -787,32 +931,29 @@
         where += ' Fast/rushed taps spotted: ' + st.impulsiveCount + ' (not counted toward moving on).';
       }
 
-      var rule = 'Next step: the first ' + R.upFirst + ' at a step right first time, or ' + R.upNeed + ' of the last ' + R.upWindow + '. ' +
-        R.downMisses + ' misses in a row: one step easier. Next stage, from the last step: the first ' + R.fastTop + ' there all right first time, or ' +
-        need(s) + ' of the last ' + R.gateTop + ' right first time' + (need(s) === 8 ? ' (about 80%)' : '') + ' and the last one right.';
+      var rule = 'Next step: the first ' + R.upFirst + ' independent ' + W.items + ' right first time, or ' + R.upNeed + ' of the last ' + R.upWindow + '. ' +
+        R.downMisses + ' misses in a row: one step easier. Next stage, from the last step: the first ' + R.fastTop + ' right first time, or ' +
+        need(s) + ' of the last ' + R.gateTop + ' with the last one right.';
       rule += st.step === topStep(s) ? ' So far at the last step: ' + sum(st.topHist) + ' of his last ' + st.topHist.length + '.'
         : ' So far at this step: ' + sum(st.stepHist) + ' of ' + st.stepHist.length + '.';
       if (s < N && S(s + 1).fluent) {
         var rev = st.revHist.slice(-R.fluentReviews);
-        rule += ' Next comes ' + S(s + 1).name + ', a harder kind. It opens by itself once he is fluent: this stage passed, ' + R.fluentNeed + ' of his last ' +
-          R.fluentReviews + ' “remember this one?” ' + W.items + ' right (now ' + sum(rev) + ' of ' + rev.length + '), this stage played on at least ' +
+        rule += ' Next comes ' + S(s + 1).name + ', a harder kind. It opens once he is fluent: this stage passed, ' + R.fluentNeed + ' of his last ' +
+          R.fluentReviews + ' reviews right (now ' + sum(rev) + ' of ' + rev.length + '), played on at least ' +
           R.fluentDays + ' different days (now ' + st.stageDays.length + ')' +
           (focusNums.length ? ', and active focus areas cleared' : '') + '.' +
           (st.wait ? ' He has passed this stage; until then he keeps practising it, with more reviews mixed in.' : '');
       }
       if (st.expert) rule += ' He has finished all ' + N + ' stages (' + W.expert + ') – it keeps going with spaced reviews.';
 
-      var chal = 'Challenges: after the first ' + R.chalAfter + ' right at a step, ' + R.chalNeed + ' ⬆️ challenge ' + W.items + ' from up to ' + R.chalStages +
-        ' stages ahead (never into a harder kind); all ' + R.chalNeed + ' right first time → he moves up there. A missed challenge costs nothing.';
-      if (st.chal) chal += ' A challenge from stage ' + st.chal.to + ' is on (' + st.chal.ok + ' of ' + R.chalNeed + ' right).';
-      if (st.jumps.length) chal += ' Jumps: ' + st.jumps.map(function (j) {
-        return 'stage ' + j.from + ' → ' + j.to + ' (' + j.d.slice(8) + '/' + j.d.slice(5, 7) + ')' + (j.back ? ', went back to stage ' + j.back : '');
-      }).join('; ') + '.';
-      if (st.skipped.length) chal += ' Stages he jumped over (or that are new since he passed them), still being checked: ' +
-        st.skipped.map(function (k) { return k + '. ' + S(k).name; }).join(', ') + '.';
+      var chal = 'Gentle step-ahead peeks: after the first ' + R.peekAfter + ' clean independent ' + W.items +
+        ', he tries ' + R.peekNeed + ' quiet peeks from the next stage (never skipping stages). A missed peek costs nothing and returns straight back.';
+      if (st.chal) chal += ' Peeking at stage ' + st.chal.to + ' (' + st.chal.ok + ' of ' + R.peekNeed + ' right).';
 
       return {
-        where: where, rule: rule, chal: chal, canUndo: canUndo(),
+        where: where, rule: rule, chal: chal, canUndo: false,
+        placing: !!st.placing,
+        stuckAlert: st.stuckAlert ? Object.assign({}, st.stuckAlert) : null,
         focusAreas: focusNums.map(function (fn) {
           var sid = id(fn);
           return { n: fn, id: sid, name: S(fn).name, reason: (st.focus[sid] && st.focus[sid].reason) || '' };
@@ -824,7 +965,7 @@
         }),
         skills: LIST.map(function (G2) {
           var k = st.skills[G2.id], m = st.mem[G2.id];
-          return { name: G2.name, f: k ? k.f : 0, t: k ? k.t : 0, box: m ? m.box : 0, focus: !!(st.focus[G2.id] && st.focus[G2.id].active) };
+          return { name: G2.name, f: k ? k.f : 0, t: k ? k.t : 0, box: m ? m.box : 0, prompted: m ? (m.prompted || 0) : 0, focus: !!(st.focus[G2.id] && st.focus[G2.id].active) };
         })
       };
     }
@@ -832,6 +973,9 @@
     function report() {
       return {
         stage: st.stage, totalStages: N, step: st.step, expert: st.expert,
+        placing: !!st.placing,
+        baseline: st.baseline ? Object.assign({}, st.baseline) : null,
+        stuckAlert: st.stuckAlert ? Object.assign({}, st.stuckAlert) : null,
         impulsiveCount: st.impulsiveCount || 0,
         focusAreas: activeFocusStages().map(function (fn) { return { n: fn, id: id(fn), name: S(fn).name, meta: st.focus[id(fn)] }; }),
         mem: st.mem, branches: st.branches
@@ -846,14 +990,14 @@
       next: next, shown: shown, result: result, label: label, panel: panel, report: report,
       moveTo: moveTo, restart: restart, easier: easier, harder: harder, undoJump: undoJump, canUndo: canUndo,
       flagFocus: flagFocus, clearFocus: clearFocus, sidetrackCurrent: sidetrackCurrent,
-      newSitting: function () { sitting = 0; replayed = false; },
+      newSitting: function () { sitting = 0; replayed = false; peekPaused = false; },
       sitting: function () { return sitting; },
       fluentReady: fluentReady, save: save, load: load
     };
   }
 
-  /* ---------- Standalone Knowledge Deck (optional for non-ladder games like Planets, Countries, Flags) ----------
-     Uses the exact same Leitner spaced repetition (1d -> 3d -> 7d -> 21d -> 60d), Behavioural Momentum,
+  /* ---------- Standalone Knowledge Deck (optional for non-ladder games like Planets, Countries, Habitats) ----------
+     Uses Leitner spaced repetition (1d -> 3d -> 7d -> 21d -> 60d), Behavioural Momentum,
      and impulsive-tap protection without forcing linear stages! */
   function createDeck(o) {
     o = o || {};
@@ -897,7 +1041,7 @@
 
     function cardOf(itemId) {
       var c = st.cards[itemId];
-      if (!c) c = st.cards[itemId] = { box: 0, due: '', t: 0, f: 0, recent: [], days: [], firstAt: '', knownAt: '', masteredAt: '' };
+      if (!c) c = st.cards[itemId] = { box: 0, due: '', t: 0, f: 0, recent: [], days: [], prompted: 0, firstAt: '', knownAt: '', masteredAt: '' };
       return c;
     }
 
@@ -907,7 +1051,6 @@
       var pool = ITEMS.filter(function (it) { return it.id !== st.lastId; });
       if (!pool.length) pool = ITEMS.slice();
 
-      // Behavioural momentum: if last item was missed, give a confident known card if available
       if (needEasy) {
         needEasy = false;
         var easy = pool.filter(function (it) { var c = st.cards[it.id]; return c && c.box >= 2; });
@@ -918,7 +1061,6 @@
         }
       }
 
-      // 1. Due cards (box >= 1 and due <= today), lowest box first
       var due = pool.filter(function (it) { var c = st.cards[it.id]; return c && c.box >= 1 && (!c.due || c.due <= dNow); });
       if (due.length) {
         due.sort(function (a, b) { return (st.cards[a.id].box || 0) - (st.cards[b.id].box || 0); });
@@ -927,7 +1069,6 @@
         return { item: chosenDue, review: true };
       }
 
-      // 2. Introduce unseen items in gentle small batches (introBatch at a time)
       var unseen = pool.filter(function (it) { return !st.cards[it.id] || st.cards[it.id].t === 0; });
       if (unseen.length) {
         var batch = unseen.slice(0, R.introBatch);
@@ -936,7 +1077,6 @@
         return { item: chosenNew, fresh: true };
       }
 
-      // 3. Otherwise pick lowest-box card for steady maintenance
       pool.sort(function (a, b) { return (cardOf(a.id).box || 0) - (cardOf(b.id).box || 0); });
       var chosen = pool[Math.floor(rand() * Math.min(3, pool.length))];
       st.lastId = chosen.id;
@@ -963,6 +1103,15 @@
           if (cx && cx.box >= 3) mastered0++;
         });
         st.baseline = { at: dNow, known: known0, mastered: mastered0 };
+      }
+      var support = (meta.support === 'prompted' || meta.support === 'assisted') ? meta.support : 'none';
+      if (clean && support !== 'none') {
+        c.prompted = (c.prompted || 0) + 1;
+        if (!c.firstAt) c.firstAt = dNow;
+        if (c.days[c.days.length - 1] !== dNow) push(c.days, dNow, 20);
+        st.solved++; sitting++;
+        save();
+        return { impulsive: false, prompted: true, box: c.box, note: '' };
       }
       c.t++;
       if (clean) c.f++;
@@ -1007,7 +1156,7 @@
     };
   }
 
-  var api = { version: 3, create: create, createDeck: createDeck, RULES: RULES };
+  var api = { version: 4, create: create, createDeck: createDeck, RULES: RULES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (root) root.Ladder = api;
 })(typeof window !== 'undefined' ? window : null);

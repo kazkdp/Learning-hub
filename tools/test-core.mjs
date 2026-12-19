@@ -7,6 +7,7 @@ const Curriculum = require('../kit/curriculum.js');
 const Guard = require('../kit/guard.js');
 const Ladder = require('../kit/ladder.js');
 const StarsCore = require('../kit/stars.js');
+const Store = require('../kit/store.js');
 const PlanetsData = require('../science/planets-data.js');
 const WorldData = require('../geography/world-data.js');
 
@@ -220,12 +221,12 @@ test('Guard detects position stereotypy (3 consecutive misses on same slot)', ()
 });
 
 /* =========================================================================
-   3. LADDER v3 (v2 migration, Spaced Repetition, Weak-Branch Focus, Anti-Impulsive, Deck)
+   3. LADDER v4 (v2/v3 migration, Spaced Repetition, Weak-Branch Focus, Anti-Impulsive, Deck)
    ========================================================================= */
 function makeStages() {
   return [
     { id: 's1', name: 'Stage 1', branch: 'size', steps: [{}, {}, {}], gateNeed: 9 },
-    { id: 's2', name: 'Stage 2', branch: 'where', steps: [{}, {}] },
+    { id: 's2', name: 'Stage 2', branch: 'where', steps: [{}, {}], sidetrackable: true },
     { id: 's3', name: 'Stage 3', branch: 'colour', steps: [{}, {}] },
     { id: 's4', name: 'Stage 4', branch: 'vivid', steps: [{}, {}] },
     { id: 's5', name: 'Fluent Stage', branch: 'expand', steps: [{}, {}], fluent: true }
@@ -240,7 +241,7 @@ function memStorage(initial) {
   };
 }
 
-test('Ladder v3 upgrades legacy v2 saves cleanly without losing stage or skills', () => {
+test('Ladder v4 upgrades legacy v2 saves cleanly without losing stage or skills', () => {
   const v2 = {
     v: 2,
     sid: 's2',
@@ -250,11 +251,14 @@ test('Ladder v3 upgrades legacy v2 saves cleanly without losing stage or skills'
     skills: { s1: { f: 10, t: 10 }, s2: { f: 3, t: 4 } }
   };
   const lad = Ladder.create({ stages: makeStages(), storage: memStorage(v2) });
-  assert.equal(lad.state.v, 3);
+  assert.equal(lad.state.v, 4);
+  assert.equal(lad.state.placing, false, 'Legacy save with existing progress should not reopen placement');
   assert.equal(lad.stage, 2);
   assert.equal(lad.step, 1);
   assert.equal(lad.state.skills.s1.f, 10);
   assert.ok(lad.state.focus && lad.state.mem && lad.state.branches);
+  assert.equal(lad.canUndo(), false);
+  lad.undoJump(); // safe no-op
 });
 
 test('Ladder v3 protects against impulsive tapping (impulsive clean answers never advance or jump)', () => {
@@ -1242,6 +1246,505 @@ test('Curriculum.summarizeGame does not double-count impulsive taps logged in bo
   const rep = Curriculum.summarizeGame('maths/addition.html', store);
   assert.equal(rep.impulsiveTotal, 2, 'Should take max(results, prog.impulsiveCount) = 2 instead of summing to 4');
 });
+
+/* =========================================================================
+   14. LADDER v4 6-LEARNER SIMULATION, SETTLED BASELINE, STAIRS VS SIDE-BY-SIDE & FIRe-LITE
+   ========================================================================= */
+function makeAdditionStages() {
+  return Curriculum.game('maths/addition.html').stages.map((s) => ({
+    id: s.id,
+    name: s.name,
+    branch: s.branch,
+    encompasses: s.encompasses,
+    steps: [{}, {}, {}]
+  }));
+}
+
+test('Ladder v4 Learner 1 (Complete Beginner): stays safely at Stage 1 and settles Baseline at Stage 1 after 2 misses', () => {
+  const lad = Ladder.create({
+    stages: makeAdditionStages(),
+    storage: memStorage(),
+    today: () => '2026-12-18'
+  });
+  assert.equal(lad.state.placing, true);
+  assert.equal(lad.state.baseline, null, 'Baseline must not lock on Question 1');
+
+  // First item right -> still placing, baseline still null
+  const p1 = lad.next();
+  if (p1.card) lad.shown(p1);
+  const q1 = lad.next();
+  lad.result(q1, true);
+  assert.equal(lad.state.placing, true);
+  assert.equal(lad.state.baseline, null);
+
+  // Two misses on Stage 1 -> locks baseline cleanly at Stage 1
+  for (let i = 0; i < 2; i++) {
+    const p = lad.next();
+    if (p.card) { lad.shown(p); i--; continue; }
+    lad.result(p, false);
+  }
+  assert.equal(lad.stage, 1);
+  assert.equal(lad.state.placing, false);
+  assert.ok(lad.state.baseline && lad.state.baseline.stage === 1 && lad.state.baseline.sid === 'count');
+});
+
+test('Ladder v4 Learner 2 (Capable child knowing Stages 1-5): climbs via 1-stage peeks (~5 items/stage), never skips a stage, locks Baseline at Stage 5, and logs 0 fake learned stages', () => {
+  const stages = makeAdditionStages();
+  const storage = memStorage();
+  const lad = Ladder.create({
+    stages,
+    storage,
+    today: () => '2026-12-18'
+  });
+
+  const visitedStages = new Set([1]);
+  let itemsPlayed = 0;
+
+  // Child knows Stages 1..5 cleanly, and misses Stage 6 peek (their real learning frontier is Stage 5)
+  for (let safety = 0; safety < 80; safety++) {
+    const p = lad.next();
+    if (p.card === 'end') { lad.newSitting(); continue; }
+    if (p.card) { lad.shown(p); continue; }
+    visitedStages.add(p.stage);
+    itemsPlayed++;
+    if (p.peek) {
+      // Never leaps more than 1 stage ahead
+      assert.equal(p.stage, lad.stage + 1, 'Placement peeks must only ever be 1 stage ahead');
+    }
+    const knows = p.stage <= 5;
+    lad.result(p, knows);
+    if (!lad.state.placing) break;
+  }
+
+  assert.equal(lad.state.placing, false, 'Placement should settle when Stage 6 peek is missed');
+  assert.equal(lad.stage, 5, 'Should settle cleanly at Stage 5');
+  assert.ok(lad.state.baseline && lad.state.baseline.stage === 5 && lad.state.baseline.sid === 'one');
+  // Never skipped any stage 1..5
+  for (let n = 1; n <= 5; n++) assert.ok(visitedStages.has(n), `Must visit Stage ${n} without skipping`);
+  assert.ok(itemsPlayed <= 28, `Capable child should place to Stage 5 smoothly in ~20-25 items (got ${itemsPlayed})`);
+
+  // Verify Curriculum.learningStory reports 0 fake stages learned during placement
+  // even if a legacy auto-captured Stage 1 baseline:v1 existed from the same day!
+  const store = {
+    v: 1,
+    results: [{
+      activity: 'maths/addition.html',
+      finishedAt: '2026-12-18T10:00:00Z',
+      total: itemsPlayed,
+      score: itemsPlayed - 1,
+      items: [{ type: 'Counting', firstTry: true }]
+    }],
+    settings: {
+      'baseline:v1': {
+        startedAt: '2026-12-18',
+        label: 'Initial starting point',
+        games: { 'maths/addition.html': { at: '2026-12-18', stage: 1, sid: 'count', band: 'pre-ks', masteredCount: 0 } }
+      },
+      'progress:maths/addition.html': { data: storage.load() }
+    }
+  };
+  const story = Curriculum.learningStory(store, { window: 'since-baseline', today: '2026-12-18' });
+  const addLearned = story.learned.filter((x) => x.activity === 'maths/addition.html');
+  assert.equal(addLearned.length, 0, 'Placement climb must NOT report fake Newly Learned stages');
+  const addRow = story.baselineCompare.find((r) => r.activity === 'maths/addition.html');
+  assert.ok(addRow && addRow.startLabel.includes('Stage 5'), `Baseline should use settled Stage 5, got "${addRow && addRow.startLabel}"`);
+  assert.equal(addRow.stagesGained, 0, '0 stages gained right after placement settles');
+});
+
+test('Ladder v4 Learner 3 (Spiky profile on sidetrackable stage): moves on after ~7 sticky items and loops Focus Area back every 3 items', () => {
+  let day = '2026-12-18';
+  const stages = Curriculum.game('writing/sentence-studio.html').stages.map((s) => ({
+    id: s.id, name: s.name, branch: s.branch, sidetrackable: !!s.sidetrackable, steps: [{}, {}]
+  }));
+  const lad = Ladder.create({ stages, storage: memStorage(), today: () => day });
+  lad.moveTo(2); // Stage 2 ('what') is sidetrackable: true
+  lad.state.seen = [1, 2];
+
+  let stickyItems = 0;
+  for (let safety = 0; safety < 40 && lad.stage === 2; safety++) {
+    const p = lad.next();
+    if (p.card === 'end') { lad.newSitting(); continue; }
+    if (p.card) { lad.shown(p); continue; }
+    if (p.stage === 2 && !p.warm && !p.review) {
+      stickyItems++;
+      lad.result(p, stickyItems % 3 === 0);
+    } else {
+      lad.result(p, true);
+    }
+  }
+  assert.equal(lad.stage, 3, 'Sidetrackable Stage 2 moves on to Stage 3 after sticky items');
+  assert.ok(stickyItems >= 7 && stickyItems <= 9, `Should sidetrack around 7 items (got ${stickyItems})`);
+  assert.ok(lad.state.focus.what && lad.state.focus.what.active, 'Stage 2 flagged as active Focus Area');
+
+  // Show Stage 3 intro, then after 3 items on Stage 3, Focus Area loops back
+  const intro = lad.next();
+  if (intro.card) lad.shown(intro);
+  lad.state.sinceReview = 3;
+  const rev = lad.next();
+  assert.equal(rev.review, true);
+  assert.equal(rev.focus, true);
+  assert.equal(rev.stage, 2);
+});
+
+test('Ladder v4 Learner 4 (Stuck on a Stair): NEVER advances, drops to step 0 scaffolding, raises stuckAlert surfaced in Parent Report, and clears on recovery', () => {
+  const stages = makeAdditionStages(); // All Addition stages are Stairs (sidetrackable: false)
+  const storage = memStorage();
+  const lad = Ladder.create({ stages, storage, today: () => '2026-12-18' });
+  lad.moveTo(2); // Stage 2: put5 (hard Stair)
+  lad.state.step = 1;
+  lad.state.seen = [1, 2];
+
+  // 12 items at low accuracy (~25%)
+  let stage2Items = 0;
+  let sawReplay = false;
+  for (let safety = 0; safety < 45 && stage2Items < 12; safety++) {
+    const p = lad.next();
+    if (p.card === 'end') { lad.newSitting(); continue; }
+    if (p.card === 'again') { sawReplay = true; lad.shown(p); continue; }
+    if (p.card) { lad.shown(p); continue; }
+    if (p.stage === 2 && !p.warm && !p.review) {
+      stage2Items++;
+      lad.result(p, stage2Items % 4 === 0);
+    } else {
+      lad.result(p, true);
+    }
+  }
+
+  assert.equal(lad.stage, 2, 'Hard Stair must NEVER push forward to Stage 3');
+  assert.equal(lad.step, 0, 'Must step down to step 0 maximum visual scaffolding');
+  assert.equal(sawReplay, true, '3 misses in a row should replay Watch-me demo once');
+  assert.ok(lad.state.stuckAlert && lad.state.stuckAlert.sid === 'put5', 'Must record stuckAlert after 8+ sticky items');
+
+  // Verify Parent Report surfaces stuckAlert + homeTip
+  const store = { v: 1, results: [], settings: { 'progress:maths/addition.html': { data: storage.load() } } };
+  const rep = Curriculum.summarizeGame('maths/addition.html', store);
+  assert.ok(rep.stuckAlert && rep.stuckAlert.sid === 'put5' && rep.stuckAlert.homeTip.length > 10);
+  const story = Curriculum.learningStory(store, { window: 'week', today: '2026-12-18' });
+  const stuckItem = story.struggling.find((s) => s.kind === 'stuck' && s.activity === 'maths/addition.html');
+  assert.ok(stuckItem && stuckItem.homeTip.length > 10, 'Learning Story must surface stuck coaching alert with homeTip');
+
+  // Recovery: clean answers restore recent accuracy >= 75% (or pass the stage) and clear stuckAlert automatically
+  for (let k = 0; k < 30 && lad.state.stuckAlert; k++) {
+    const p = lad.next();
+    if (p.card === 'end') { lad.newSitting(); continue; }
+    if (p.card) { lad.shown(p); continue; }
+    lad.result(p, true);
+  }
+  assert.equal(lad.state.stuckAlert, null, 'stuckAlert should clear automatically once accuracy recovers >= 75%');
+});
+
+test('Ladder v4 Learner 5 (Prompt-dependent child): prompted answers earn 75% effort, do not advance mastery/peeks, and trigger calm promptNote', () => {
+  // StarsCore effort check
+  const indepY1 = StarsCore.effortFor({ band: 'y1', support: 'none' });
+  const promptedY1 = StarsCore.effortFor({ band: 'y1', support: 'prompted' });
+  assert.equal(indepY1, 60);
+  assert.equal(promptedY1, 45, 'Prompted answer earns 75% calm effort (60 * 0.75 = 45)');
+
+  const storage = memStorage();
+  const lad = Ladder.create({ stages: makeAdditionStages(), storage, today: () => '2026-12-18' });
+  const intro = lad.next();
+  if (intro.card) lad.shown(intro);
+
+  for (let i = 0; i < 6; i++) {
+    const p = lad.next();
+    if (p.card === 'end') { lad.newSitting(); continue; }
+    if (p.card) { lad.shown(p); continue; }
+    const out = lad.result(p, true, { support: 'prompted' });
+    assert.equal(out.prompted, true);
+  }
+
+  assert.equal(lad.stage, 1, 'Prompted answers must not advance stage');
+  assert.equal(lad.step, 0, 'Prompted answers must not advance step');
+  assert.equal(lad.state.chal, null, 'Prompted answers must not trigger placement peeks');
+  assert.equal(lad.state.mem.count.prompted, 6, 'Prompted count tracked in st.mem[sid]');
+
+  const rep = Curriculum.summarizeGame('maths/addition.html', {
+    v: 1, results: [], settings: { 'progress:maths/addition.html': { data: storage.load() } }
+  });
+  assert.equal(rep.totalPrompted, 6);
+  assert.ok(rep.promptNote.includes('6 items with a gentle clue'), 'Parent Report should surface gentle promptNote');
+});
+
+test('Ladder v4 Learner 6 (Random/rapid tapper): impulsive taps earn 0 effort stars and leave stage/accuracy uncorrupted', () => {
+  assert.equal(StarsCore.effortFor({ band: 'y1', impulsive: true }), 0);
+  const lad = Ladder.create({ stages: makeAdditionStages(), storage: memStorage(), today: () => '2026-12-18' });
+  const intro = lad.next();
+  if (intro.card) lad.shown(intro);
+
+  for (let i = 0; i < 10; i++) {
+    const p = lad.next();
+    if (p.card) { lad.shown(p); continue; }
+    lad.result(p, true, { impulsive: true });
+  }
+  assert.equal(lad.stage, 1);
+  assert.equal(lad.step, 0);
+  assert.equal(lad.state.impulsiveCount, 10);
+  assert.equal(lad.state.mem.count.t, 0, 'Impulsive taps must not pollute accuracy tried count');
+  assert.equal(lad.state.mem.count.f, 0, 'Impulsive taps must not pollute accuracy first-try count');
+  assert.equal(lad.state.mem.count.recent.length, 0, 'Impulsive taps must not pollute recent accuracy window');
+  assert.equal(lad.state.mem.count.impulsive, 10, 'Impulsive taps tracked separately');
+});
+
+test('Ladder v4 FIRe-lite (encompasses): pushes non-focus earlier stage due date +14 days and NEVER pushes active Focus Area', () => {
+  const day = '2026-12-10';
+  const stages = makeAdditionStages(); // put10 encompasses ['put5'], counton20 encompasses ['counton', 'one']
+  const lad = Ladder.create({ stages, storage: memStorage(), today: () => day });
+
+  lad.state.mem.counton = { box: 2, due: '2026-12-11', t: 8, f: 8, days: ['2026-12-09'], recent: [1, 1, 1, 1], slips: 0 };
+  lad.state.mem.one = { box: 1, due: '2026-12-10', t: 8, f: 4, days: ['2026-12-09'], recent: [0, 1, 0, 1], slips: 1 };
+  // Flag 'one' as an active Focus Area; keep 'counton' clean
+  lad.flagFocus('one', 'Needs extra practice');
+
+  // Clean review of Stage 7 (counton20) triggers encompasses -> counton pushed +14d (2026-12-24), 'one' untouched!
+  lad.result({ stage: 7, step: 2, review: true }, true);
+  assert.equal(lad.state.mem.counton.due, '2026-12-24', 'Non-focus encompassed stage pushed +14 days');
+  assert.equal(lad.state.mem.one.due, '2026-12-10', 'Active Focus Area must NEVER be pushed out by encompasses');
+});
+
+test('Curriculum.learningStory shows "Finding starting level…" while a ladder game is still placing', () => {
+  const store = {
+    v: 1,
+    results: [{
+      activity: 'maths/addition.html',
+      finishedAt: '2026-12-18T10:00:00Z',
+      total: 3, score: 3,
+      items: [{ type: 'Counting', firstTry: true }]
+    }],
+    settings: {
+      'progress:maths/addition.html': {
+        data: { v: 4, sid: 'put5', level: 2, step: 1, placing: true, baseline: null, mem: {} }
+      }
+    }
+  };
+  const rep = Curriculum.summarizeGame('maths/addition.html', store);
+  assert.equal(rep.placing, true);
+  assert.ok(rep.headline.includes('Finding starting level'));
+
+  const story = Curriculum.learningStory(store, { window: 'week', today: '2026-12-18' });
+  const row = story.baselineCompare.find((r) => r.activity === 'maths/addition.html');
+  assert.ok(row && row.placing === true);
+  assert.equal(row.startLabel, 'Finding starting level…');
+  assert.equal(row.gainText, 'Finding starting level…');
+  assert.equal(row.hasGain, false);
+});
+
+/* =========================================================================
+   15. KIT/STORE.JS: ATOMIC TRANSACT, COMPACTION, ANALYTICS REBUILD & IMPORT
+   ========================================================================= */
+test('Store.transact() performs atomic updates, compacts past MAX_RESULTS/KEEP_ITEMS, and preserves stars:bank totals', () => {
+  const mem = Store.makeMemoryStorage();
+  const st = Store.create(mem);
+
+  // Seed 1525 sittings (each adds: true with score: 2 -> expected total = 3050 stars)
+  st.transact((data) => {
+    for (let i = 0; i < 1525; i++) {
+      const ts = new Date(Date.UTC(2026, 0, 1, 0, i, 0)).toISOString();
+      data.results.push({
+        activity: 'maths/addition.html',
+        session: 'sess-' + i,
+        finishedAt: ts,
+        score: 2,
+        total: 5,
+        adds: true,
+        items: [{ type: 'Counting', firstTry: true }]
+      });
+    }
+    data.settings['stars:effort'] = 45;
+  });
+
+  const saved = st.read();
+  assert.equal(saved.results.length, Store.MAX_RESULTS, 'Compacts results[] down to MAX_RESULTS (1500)');
+  assert.equal(saved.settings['stars:effort'], 45, 'Atomic transact preserves setting mutations');
+
+  // Oldest 25 sittings folded cleanly into stars:bank
+  const bank = saved.settings['stars:bank']['maths/addition.html'];
+  assert.ok(bank && bank.times === 25 && bank.sum === 50 && bank.adds === true);
+
+  // Only the newest KEEP_ITEMS (600) results retain raw items[]
+  const withItems = saved.results.filter((r) => Array.isArray(r.items));
+  assert.equal(withItems.length, Store.KEEP_ITEMS, 'Retains raw items[] only on newest KEEP_ITEMS (600) sittings');
+  assert.equal(saved.results[0].items, undefined, 'Older retained sitting strips raw items[]');
+
+  // Star summary includes both banked (50) and live (1500 * 2 = 3000) -> exact 3050 stars
+  const sum = st.starSummary();
+  assert.equal(sum.total, 3050);
+  assert.equal(sum.acts['maths/addition.html'].stars, 3050);
+  assert.equal(sum.acts['maths/addition.html'].times, 1525);
+});
+
+test('Store.removeResult() removes sitting and rebuilds analytics:v1 cleanly without wiping compacted activities', () => {
+  const mem = Store.makeMemoryStorage();
+  const st = Store.create(mem);
+
+  st.transact((data) => {
+    // Real sitting for Addition: 3 clean items
+    data.results.push({
+      activity: 'maths/addition.html',
+      session: 'real-1',
+      finishedAt: '2026-12-18T10:00:00.000Z',
+      score: 2,
+      total: 3,
+      adds: true,
+      items: [
+        { type: 'Make 10', firstTry: true },
+        { type: 'Make 10', firstTry: true },
+        { type: 'Make 10', firstTry: true }
+      ]
+    });
+    // Adult test sitting for Addition: 2 wrong items with errorType
+    data.results.push({
+      activity: 'maths/addition.html',
+      session: 'test-2',
+      finishedAt: '2026-12-19T09:00:00.000Z',
+      score: 1,
+      total: 2,
+      adds: true,
+      items: [
+        { type: 'Make 10', firstTry: false, errorType: 'test-miss', prompt: '7 + 3' },
+        { type: 'Make 10', firstTry: false, errorType: 'test-miss', prompt: '6 + 4' }
+      ]
+    });
+    // Sole test sitting on a fresh game (Time Studio)
+    data.results.push({
+      activity: 'maths/time-studio.html',
+      session: 'time-test',
+      finishedAt: '2026-12-19T09:05:00.000Z',
+      score: 1,
+      total: 2,
+      adds: true,
+      items: [{ type: 'O-clock', firstTry: false, errorType: 'clock-test', prompt: '3:00' }]
+    });
+    // Older compacted activity (Patterns) with NO raw items[] left, only historical analytics
+    data.results.push({
+      activity: 'maths/patterns.html',
+      session: 'old-1',
+      finishedAt: '2026-10-01T10:00:00.000Z',
+      score: 5,
+      total: 10,
+      adds: true
+    });
+    data.settings['analytics:v1'] = {
+      'maths/addition.html': {
+        days: ['2026-12-18', '2026-12-19'],
+        weekly: { '2026-12-14': { t: 5, f: 3, imp: 0 } },
+        skills: { 'Make 10': { t: 5, f: 3, recent: [1, 1, 1, 0, 0], hints: 0, imp: 0, msSum: 0, msCount: 0 } },
+        errors: [{ at: '2026-12-19T09:00:00.000Z', skill: 'Make 10', errorType: 'test-miss', prompt: '7 + 3' }]
+      },
+      'maths/time-studio.html': {
+        days: ['2026-12-19'],
+        weekly: { '2026-12-14': { t: 1, f: 0, imp: 0 } },
+        skills: { 'O-clock': { t: 1, f: 0, recent: [0], hints: 0, imp: 0, msSum: 0, msCount: 0 } },
+        errors: [{ at: '2026-12-19T09:05:00.000Z', skill: 'O-clock', errorType: 'clock-test', prompt: '3:00' }]
+      },
+      'maths/patterns.html': {
+        days: ['2026-10-01'],
+        weekly: { '2026-09-28': { t: 10, f: 9, imp: 0 } },
+        skills: { 'ABAB': { t: 10, f: 9, recent: [1, 1, 1], hints: 0, imp: 0, msSum: 0, msCount: 0 } },
+        errors: []
+      }
+    };
+  });
+
+  // Delete the adult test sitting from Addition
+  assert.equal(st.removeResult('maths/addition.html', 'test-2'), true);
+  assert.equal(st.removeResult('maths/addition.html', 'non-existent'), false);
+
+  const after1 = st.read();
+  assert.equal(st.starSummary().acts['maths/addition.html'].stars, 2);
+  const addAn = after1.settings['analytics:v1']['maths/addition.html'];
+  assert.equal(addAn.skills['Make 10'].t, 3, 'Ghost test items removed from analytics:v1');
+  assert.equal(addAn.skills['Make 10'].f, 3, 'Accuracy rebuilt cleanly to 3/3');
+  assert.equal(addAn.errors.length, 0, 'Ghost test errors cleared');
+  assert.deepEqual(addAn.days, ['2026-12-18'], 'Ghost test day removed');
+
+  // Delete the sole sitting from Time Studio -> analytics entry removed completely
+  assert.equal(st.removeResult('maths/time-studio.html', 'time-test'), true);
+  const after2 = st.read();
+  assert.equal(after2.settings['analytics:v1']['maths/time-studio.html'], undefined, 'Empty activity analytics deleted');
+
+  // Compacted Patterns analytics remains preserved even on a full rebuildAnalytics(data)
+  Store.rebuildAnalytics(after2);
+  assert.equal(after2.settings['analytics:v1']['maths/patterns.html'].skills['ABAB'].t, 10, 'Compacted itemless activity preserves older analytics');
+});
+
+test('Store.importData() merges settings cleanly and normalizes legacy completed overrides to retired', () => {
+  const mem = Store.makeMemoryStorage();
+  const st = Store.create(mem);
+
+  st.transact((data) => {
+    data.results.push({
+      activity: 'maths/addition.html',
+      session: 's1',
+      finishedAt: '2026-12-10T10:00:00.000Z',
+      score: 3,
+      total: 5,
+      adds: true
+    });
+    data.settings['progress:maths/addition.html'] = { by: 'stars.js', rounds: 10, level: 2 };
+    data.settings['stars:effort'] = 30;
+    data.settings.sensory = { voiceRate: 1, sittingLength: 10 };
+  });
+
+  const backup = {
+    app: 'learning-hub',
+    version: 1,
+    data: {
+      v: 1,
+      results: [
+        { activity: 'maths/addition.html', session: 's1', finishedAt: '2026-12-10T10:05:00.000Z', score: 4, total: 6, adds: true },
+        { activity: 'maths/subtraction.html', session: 's2', finishedAt: '2026-12-12T10:00:00.000Z', score: 5, total: 8, adds: true }
+      ],
+      settings: {
+        'progress:maths/addition.html': { by: 'stars.js', rounds: 25, level: 4 },
+        'stars:effort': 75,
+        sensory: { voiceRate: 0.85, sittingLength: 8, readingRuler: true },
+        'plan:today': { date: '2026-12-19', steps: [{ activity: 'maths/addition.html', title: 'Addition', done: false }] },
+        'chapters:overrides': {
+          'maths/more-or-less.html': 'completed',
+          'maths/place-value.html': 'active',
+          'maths/uk-coins.html': 'locked'
+        }
+      }
+    }
+  };
+
+  assert.equal(st.importData({ bad: true }), -1);
+  const added = st.importData(backup);
+  assert.equal(added, 1, 'Adds only new session while updating newer copy of s1');
+
+  const merged = st.read();
+  assert.equal(merged.results.length, 2);
+  assert.equal(st.starSummary().total, 9, '4 (updated s1) + 5 (new s2) = 9 stars');
+  assert.equal(merged.settings['progress:maths/addition.html'].rounds, 25);
+  assert.equal(merged.settings['stars:effort'], 75);
+  assert.equal(merged.settings.sensory.voiceRate, 0.85);
+  assert.equal(merged.settings.sensory.readingRuler, true);
+  assert.equal(merged.settings['plan:today'].steps.length, 1);
+  assert.equal(merged.settings['chapters:overrides']['maths/more-or-less.html'], 'retired', 'Legacy completed override normalized to retired');
+  assert.equal(merged.settings['chapters:overrides']['maths/place-value.html'], 'active');
+  assert.equal(merged.settings['chapters:overrides']['maths/uk-coins.html'], 'locked');
+});
+
+test('Store testing-mode overlay isolates writes in memory without polluting underlying storage', () => {
+  const mem = Store.makeMemoryStorage();
+  const st = Store.create(mem);
+
+  st.saveResult({ activity: 'maths/addition.html', session: 'real', finishedAt: '2026-12-18T10:00:00.000Z', score: 3, total: 5, adds: true });
+  assert.equal(st.starSummary().total, 3);
+
+  assert.ok(st.setTesting(60) > Date.now());
+  assert.equal(st.isTesting(), true);
+
+  // Writes during testing mode stay in memory overlay only
+  st.saveResult({ activity: 'maths/addition.html', session: 'temp', finishedAt: '2026-12-19T10:00:00.000Z', score: 10, total: 10, adds: true });
+  assert.equal(st.starSummary().total, 13, 'Testing session sees in-memory overlay');
+
+  // Turning testing off discards overlay and restores untouched storage
+  assert.equal(st.setTesting(0), 0);
+  assert.equal(st.isTesting(), false);
+  assert.equal(st.starSummary().total, 3, 'Underlying storage was never polluted during testing');
+});
+
 
 
 

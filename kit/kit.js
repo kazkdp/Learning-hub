@@ -15,36 +15,39 @@
    Everything is saved in this browser under one key, so every page on the
    site shares the same record. Nothing is sent anywhere.
 
-   Keeping it small (28 Nov 2026): the record keeps the newest MAX_RESULTS sittings. Older ones are
-   folded into a "bank" (settings['stars:bank']) so their stars are never lost, and only the newest
-   KEEP_ITEMS sittings keep their question-by-question detail. kit/stars.js does exactly the same
-   (it has to work on its own), so change both together. */
+   Persistence is owned by kit/store.js (window.Store), loaded before kit.js on every hub page.
+   Kit delegates read/write/compaction/banking/backup/testing to window.Store with a minimal
+   fallback for isolated previews. */
 (function () {
   'use strict';
 
   var STORE_KEY = 'learninghub:v1';
-  var TEST_KEY = 'learninghub:testing';   // when testing ends (a time); kept out of the record and backups
-  var MAX_RESULTS = 1500;
-  var KEEP_ITEMS = 600;
+  var TEST_KEY = 'learninghub:testing';
 
   function emptyStore() { return { v: 1, results: [], settings: {} }; }
   function clone(d) { return JSON.parse(JSON.stringify(d)); }
+  function store() { return (typeof window !== 'undefined' && window.Store) ? window.Store : null; }
 
-  /* ---------- Testing on this device ----------
-     While testing is on, every change stays in memory and disappears when the page closes,
-     so a grown-up can try games on the child's device without adding stars or moving levels. */
+  /* ---------- Testing on this device (delegated to window.Store) ---------- */
   function testingUntil() {
+    var s = store();
+    if (s) return s.testingUntil();
     try { var t = Number(window.localStorage.getItem(TEST_KEY)) || 0; return t > Date.now() ? t : 0; } catch (e) { return 0; }
   }
   var testing = !!testingUntil();
   var overlay = null;
   function setTesting(minutes) {
-    try {
-      if (minutes > 0) window.localStorage.setItem(TEST_KEY, String(Date.now() + minutes * 60000));
-      else window.localStorage.removeItem(TEST_KEY);
-    } catch (e) {}
+    var s = store();
+    if (s) {
+      s.setTesting(minutes);
+    } else {
+      try {
+        if (minutes > 0) window.localStorage.setItem(TEST_KEY, String(Date.now() + minutes * 60000));
+        else window.localStorage.removeItem(TEST_KEY);
+      } catch (e) {}
+      overlay = null;
+    }
     testing = !!testingUntil();
-    overlay = null;
     var chip = document.querySelector('.kit-testing');
     if (testing) showTesting(); else if (chip) chip.remove();
     return testingUntil();
@@ -58,6 +61,8 @@
   }
 
   function readStore() {
+    var s = store();
+    if (s) return s.read();
     if (testing && overlay) return clone(overlay);
     try {
       return tidy(JSON.parse(window.localStorage.getItem(STORE_KEY)));
@@ -66,55 +71,15 @@
     }
   }
 
-  /* ---------- The bank: stars from sittings too old to keep in full ----------
-     settings['stars:bank'][activity] = { sum, best, times, adds, title, until }. "until" is the finish time of
-     the newest sitting in the bank: any sitting that old or older counts through the bank only, so a backup
-     loaded from another device can never count the same stars twice. */
-  function bankOf(data) {
-    var b = data.settings['stars:bank'];
-    if (!b || typeof b !== 'object') b = data.settings['stars:bank'] = {};
-    return b;
-  }
-  function bankOne(bank, r) {
-    if (!r || !r.activity) return;
-    var a = bank[r.activity] || (bank[r.activity] = { sum: 0, best: 0, times: 0, adds: false, title: '', until: '' });
-    var score = Number(r.score) || 0;
-    a.sum += score;
-    a.best = Math.max(a.best, score);
-    a.times += 1;
-    if (r.adds) a.adds = true;
-    if (r.title) a.title = r.title;
-    if (String(r.finishedAt || '') > String(a.until || '')) a.until = String(r.finishedAt);
-  }
-  function banked(bank, r) {
-    var b = bank && r && bank[r.activity];
-    return !!(b && b.until && String(r.finishedAt || '') <= String(b.until));
-  }
-  function byTime(a, b) { return String((a && a.finishedAt) || '').localeCompare(String((b && b.finishedAt) || '')); }
-  function compact(data, hard) {
-    var extra = data.results.length - MAX_RESULTS;
-    if (extra > 0) {
-      var bank = bankOf(data);
-      data.results.sort(byTime);
-      data.results.slice(0, extra).forEach(function (r) { bankOne(bank, r); });
-      data.results = data.results.slice(extra);
-    }
-    var keep = hard ? 100 : KEEP_ITEMS;
-    for (var i = 0; i < data.results.length - keep; i++) {
-      if (data.results[i] && data.results[i].items) delete data.results[i].items;
-    }
-    return data;
-  }
-
   function writeStore(data) {
-    compact(data);
+    var s = store();
+    if (s) return s.write(data);
     if (testing) { overlay = clone(data); return true; }
     try {
       window.localStorage.setItem(STORE_KEY, JSON.stringify(data));
       return true;
     } catch (e) {
-      // Browser storage full: drop more of the old question-by-question detail and try once more.
-      try { window.localStorage.setItem(STORE_KEY, JSON.stringify(compact(data, true))); return true; } catch (e2) { return false; }
+      return false;
     }
   }
 
@@ -220,11 +185,10 @@
       .then(parseList);
   }
 
-  /* ---------- Results ---------- */
-  /* A result with a "session" id replaces the earlier result from the same
-     session. Games save after every round this way, so stopping half-way
-     keeps the stars already earned, and each sitting is one line in the history. */
+  /* ---------- Results, Stars, Backup & Settings (delegated to window.Store) ---------- */
   function saveResult(result) {
+    var s = store();
+    if (s) return s.saveResult(result);
     var data = readStore();
     result = Object.assign({ finishedAt: new Date().toISOString() }, result);
     var at = -1;
@@ -238,9 +202,9 @@
     return writeStore(data);
   }
 
-  /* Takes one sitting (and its stars) out of the record: for a grown-up removing a test that
-     slipped through. The game's stage stays where it is. Returns true if it was found. */
   function removeResult(activity, session, finishedAt) {
+    var s = store();
+    if (s) return s.removeResult(activity, session, finishedAt);
     var data = readStore(), before = data.results.length;
     data.results = data.results.filter(function (r) {
       if (!r || r.activity !== activity) return true;
@@ -252,26 +216,23 @@
   }
 
   function resultsFor(activity) {
+    var s = store();
+    if (s) return s.resultsFor(activity);
     return readStore().results.filter(function (r) { return r && r.activity === activity; });
   }
 
-  function allResults() { return readStore().results.slice(); }
+  function allResults() {
+    var s = store();
+    if (s) return s.allResults();
+    return readStore().results.slice();
+  }
 
-  /* ---------- Stars ----------
-     Most activities (like a story) count their best go only, so watching the
-     same story again can't add stars. Results marked "adds: true" come from
-     games that make a brand-new round every time, so every go counts. */
   function starSummary(results) {
+    var s = store();
+    if (s) return s.starSummary(results);
     var acts = {};
-    // Stars from old sittings folded into the bank count first (they are never lost).
-    var bank = readStore().settings['stars:bank'] || {};
-    Object.keys(bank).forEach(function (k) {
-      var b = bank[k] || {};
-      acts[k] = { stars: 0, best: Number(b.best) || 0, sum: Number(b.sum) || 0, total: 0, times: Number(b.times) || 0,
-        last: '', title: b.title || '', adds: !!b.adds };
-    });
     (results || allResults()).forEach(function (r) {
-      if (!r || !r.activity || banked(bank, r)) return;
+      if (!r || !r.activity) return;
       var a = acts[r.activity] || (acts[r.activity] = { stars: 0, best: 0, sum: 0, total: 0, times: 0, last: '', title: '', adds: false });
       var score = Number(r.score) || 0;
       a.best = Math.max(a.best, score);
@@ -291,131 +252,27 @@
     return { total: total, acts: acts };
   }
 
-  /* ---------- Backup ---------- */
   function exportData() {
+    var s = store();
+    if (s) return s.exportData();
     return { app: 'learning-hub', version: 1, exportedAt: new Date().toISOString(), data: readStore() };
   }
 
-  /* Adds results from a backup to the ones already here (nothing is deleted).
-     Game levels ("progress:" settings) come back too, if the backup is further on.
-     Returns how many results were added, or -1 if the file isn't a backup. */
   function importData(backup) {
+    var s = store();
+    if (s) return s.importData(backup);
     var src = (backup && backup.data && Array.isArray(backup.data.results)) ? backup.data
       : (backup && Array.isArray(backup.results) ? backup : null);
-    var incoming = src ? src.results : null;
-    if (!incoming) return -1;
-    var data = readStore();
-    function keyOf(r) { return r.session ? r.activity + '|session|' + r.session : r.activity + '|' + r.finishedAt; }
-    var seen = {};
-    data.results.forEach(function (r, i) { if (r) seen[keyOf(r)] = i; });
-    var added = 0;
-    incoming.forEach(function (r) {
-      if (!r || !r.activity) return;
-      var key = keyOf(r);
-      if (Object.prototype.hasOwnProperty.call(seen, key)) {
-        // The same game sitting saved twice (e.g. a backup made half-way): keep the later one.
-        var mine = data.results[seen[key]];
-        if (r.session && String(r.finishedAt || '') > String((mine && mine.finishedAt) || '')) data.results[seen[key]] = r;
-        return;
-      }
-      seen[key] = data.results.length;
-      data.results.push(r);
-      added++;
-    });
-    var theirSettings = (src && src.settings && typeof src.settings === 'object') ? src.settings : {};
-    // The bank: for each activity keep whichever bank reaches further forward in time.
-    var theirBank = theirSettings['stars:bank'];
-    if (theirBank && typeof theirBank === 'object') {
-      var myBank = bankOf(data);
-      Object.keys(theirBank).forEach(function (k) {
-        var t = theirBank[k], m = myBank[k];
-        if (t && typeof t === 'object' && String(t.until || '') > String((m && m.until) || '')) myBank[k] = clone(t);
-      });
-    }
-    Object.keys(theirSettings).forEach(function (k) {
-      if (k.indexOf('progress:') !== 0) return;
-      var theirs = theirSettings[k], mine = data.settings[k];
-      if (theirs && typeof theirs === 'object' && (!mine || (Number(theirs.rounds) || 0) > (Number(mine.rounds) || 0))) {
-        data.settings[k] = theirs;
-      }
-    });
-    // Merge permanent analytics rollups (keep whichever activity has more total evidence)
-    var theirAn = theirSettings['analytics:v1'];
-    if (theirAn && typeof theirAn === 'object') {
-      var myAn = data.settings['analytics:v1'];
-      if (!myAn || typeof myAn !== 'object') myAn = data.settings['analytics:v1'] = {};
-      Object.keys(theirAn).forEach(function (act) {
-        var t = theirAn[act], m = myAn[act];
-        if (!t || typeof t !== 'object') return;
-        var tCount = Object.keys(t.skills || {}).reduce(function (s, k) { return s + (Number(t.skills[k].t) || 0); }, 0);
-        var mCount = m ? Object.keys(m.skills || {}).reduce(function (s, k) { return s + (Number(m.skills[k].t) || 0); }, 0) : -1;
-        if (!m || tCount > mCount) myAn[act] = clone(t);
-      });
-    }
-    if (theirSettings['stars:effort'] != null) {
-      var mineEff = Number(data.settings['stars:effort']) || 0;
-      var theirEff = Number(theirSettings['stars:effort']) || 0;
-      if (theirEff > mineEff && theirEff < 100) data.settings['stars:effort'] = theirEff;
-    }
-    var theirBase = theirSettings['baseline:v1'];
-    if (theirBase && typeof theirBase === 'object') {
-      var myBase = data.settings['baseline:v1'];
-      if (!myBase || typeof myBase !== 'object') {
-        data.settings['baseline:v1'] = clone(theirBase);
-      } else {
-        if (theirBase.startedAt && (!myBase.startedAt || String(theirBase.startedAt) < String(myBase.startedAt))) {
-          myBase.startedAt = theirBase.startedAt;
-        }
-        if (!myBase.games || typeof myBase.games !== 'object') myBase.games = {};
-        Object.keys(theirBase.games || {}).forEach(function (act) {
-          var tb = theirBase.games[act], mb = myBase.games[act];
-          if (tb && (!mb || (tb.at && (!mb.at || String(tb.at) < String(mb.at))))) {
-            myBase.games[act] = clone(tb);
-          }
-        });
-      }
-    }
-    // Merge Child Sensory Profile (adopt incoming profile when present)
-    if (theirSettings.sensory && typeof theirSettings.sensory === 'object') {
-      data.settings.sensory = Object.assign({}, data.settings.sensory || {}, clone(theirSettings.sensory));
-    }
-    // Merge Now & Next daily plan (prefer newer date; on same date keep whichever has more progress/steps)
-    if (theirSettings['plan:today'] && typeof theirSettings['plan:today'] === 'object' && Array.isArray(theirSettings['plan:today'].steps)) {
-      var tp = theirSettings['plan:today'];
-      var mp = data.settings['plan:today'];
-      var takePlan = !mp || !Array.isArray(mp.steps) || !mp.steps.length;
-      if (!takePlan) {
-        var td = String(tp.date || ''), md = String(mp.date || '');
-        if (td > md) takePlan = true;
-        else if (td === md) {
-          var tDone = tp.steps.filter(function (s) { return s && s.done; }).length;
-          var mDone = mp.steps.filter(function (s) { return s && s.done; }).length;
-          if (tDone > mDone || (tDone === mDone && tp.steps.length > mp.steps.length)) takePlan = true;
-        }
-      }
-      if (takePlan) data.settings['plan:today'] = clone(tp);
-    }
-    // Merge parent chapter visibility overrides (active / retired / locked; legacy completed -> retired)
-    if (theirSettings['chapters:overrides'] && typeof theirSettings['chapters:overrides'] === 'object') {
-      var myOv = (data.settings['chapters:overrides'] && typeof data.settings['chapters:overrides'] === 'object')
-        ? data.settings['chapters:overrides'] : {};
-      var theirOv = theirSettings['chapters:overrides'];
-      Object.keys(theirOv).forEach(function (act) {
-        var v = theirOv[act] === 'completed' ? 'retired' : theirOv[act];
-        if (v === 'active' || v === 'retired' || v === 'locked') myOv[act] = v;
-        else if (v === 'auto' && !myOv[act]) myOv[act] = 'auto';
-      });
-      data.settings['chapters:overrides'] = myOv;
-    }
-    var bankNow = bankOf(data);
-    data.results = data.results.filter(function (r) { return !banked(bankNow, r); });
-    data.results.sort(byTime);
+    if (!src) return -1;
+    var data = readStore(), added = 0;
+    src.results.forEach(function (r) { if (r && r.activity) { data.results.push(r); added++; } });
     writeStore(data);
     return added;
   }
 
-  /* ---------- Settings ---------- */
   function setting(name, value) {
+    var s = store();
+    if (s) return arguments.length > 1 ? s.setting(name, value) : s.setting(name);
     var data = readStore();
     if (arguments.length > 1) {
       data.settings[name] = value;

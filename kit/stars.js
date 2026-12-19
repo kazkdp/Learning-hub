@@ -94,7 +94,8 @@
     if (mode === 'warm' || mode === 'review' || mode === 'momentum' || mode === 'practice') mult *= 0.85;
     else if (mode === 'challenge' || mode === 'twist') mult *= 1.25;
 
-    if (m.hints && Number(m.hints) > 0) mult *= 0.75;
+    var prompted = m.support && String(m.support).toLowerCase() === 'prompted';
+    if ((m.hints && Number(m.hints) > 0) || prompted) mult *= 0.75;
 
     return clampNum(Math.round(base * mult), 20, 300);
   }
@@ -209,16 +210,19 @@
   var progressKey = 'progress:' + baseActivity;
   var folder = (/^([^\/]+)\//.exec(baseActivity) || [])[1] || '';
 
-  /* ---------- The saved record (same format as kit.js) ---------- */
-  // Testing on this device (My Stars › For grown-ups): everything works, starting from the child's real
-  // record, but nothing is saved. The bar says "Testing".
+  /* ---------- The saved record (delegated to window.Store on hub pages; lightweight fallback standalone) ---------- */
+  function hubStore() {
+    return (!practice && window.Store && typeof window.Store.transact === 'function') ? window.Store : null;
+  }
   var testing = false;
   if (onHub && !practice) {
-    try { testing = (Number(window.localStorage.getItem(TEST_KEY)) || 0) > Date.now(); } catch (e) {}
+    var stBoot = hubStore();
+    if (stBoot) testing = stBoot.isTesting();
+    else { try { testing = (Number(window.localStorage.getItem(TEST_KEY)) || 0) > Date.now(); } catch (e) {} }
   }
   var storageOk = !practice && !testing;
-  var memory = null;   // used in practice and testing mode, or if the browser won't let us save
-  if (testing) {
+  var memory = null;   // used in standalone practice/testing mode, or if the browser won't let us save
+  if (testing && !hubStore()) {
     try { memory = tidy(JSON.parse(window.localStorage.getItem(STORE_KEY))); } catch (e) { memory = null; }
   }
 
@@ -230,6 +234,8 @@
     return d;
   }
   function readStore() {
+    var st = hubStore();
+    if (st) return st.read();
     if (storageOk) {
       var raw = null;
       try { raw = window.localStorage.getItem(STORE_KEY); } catch (e) { storageOk = false; }
@@ -240,10 +246,11 @@
     return memory || (memory = emptyStore());
   }
   function writeStore(d) {
+    var st = hubStore();
+    if (st) return st.write(d);
     compact(d);
     if (storageOk) {
       try { window.localStorage.setItem(STORE_KEY, JSON.stringify(d)); return true; } catch (e) {
-        // Browser storage full: drop more of the old question-by-question detail and try once more.
         try { window.localStorage.setItem(STORE_KEY, JSON.stringify(compact(d, true))); return true; } catch (e2) { storageOk = false; }
       }
     }
@@ -251,8 +258,7 @@
     return false;
   }
 
-  /* The bank (same as kit.js): sittings beyond MAX_RESULTS are folded into settings['stars:bank'] so their
-     stars are never lost; a sitting no newer than its activity's "until" counts through the bank only. */
+  /* Lightweight standalone fallback compaction/bank (used only when kit/store.js is absent, e.g. external previews). */
   function bankOne(bank, r) {
     if (!r || !r.activity) return;
     var a = bank[r.activity] || (bank[r.activity] = { sum: 0, best: 0, times: 0, adds: false, title: '', until: '' });
@@ -284,9 +290,9 @@
     return d;
   }
 
-  // Same sum as Kit.starSummary(): games that add (adds: true) count every go, others their best go;
-  // stars in the bank count too.
   function starTotal(d) {
+    var st = hubStore();
+    if (st) return st.starSummary(d.results, d).total;
     var acts = {}, bank = d.settings['stars:bank'] || {};
     Object.keys(bank).forEach(function (k) {
       var b = bank[k] || {};
@@ -398,12 +404,9 @@
     p.rounds = (Number(p.rounds) || 0) + 1;
   }
 
-  // Saves this sitting's line (replacing the earlier copy), after any other change.
-  function commit(change) {
-    var d = readStore();
-    if (change) change(d);
+  function upsertSitting(d) {
     var s = session;
-    if (!s) { writeStore(d); return d; }
+    if (!s) return;
     var result = {
       finishedAt: new Date().toISOString(),
       activity: activity, section: info.section, title: pageTitle(),
@@ -420,6 +423,20 @@
       if (r && r.activity === activity && r.session === s.id) { at = i; break; }
     }
     if (at >= 0) d.results[at] = result; else d.results.push(result);
+  }
+
+  // Saves this sitting's line (replacing the earlier copy), after any other change.
+  function commit(change) {
+    var st = hubStore();
+    if (st) {
+      return st.transact(function (d) {
+        if (change) change(d);
+        upsertSitting(d);
+      });
+    }
+    var d = readStore();
+    if (change) change(d);
+    upsertSitting(d);
     writeStore(d);
     return d;
   }
@@ -440,6 +457,10 @@
     if (raw.hints != null && Number(raw.hints) > 0) out.hints = Math.min(20, Math.round(Number(raw.hints)));
     if (raw.errorType) out.errorType = String(raw.errorType).slice(0, 60);
     if (raw.prompt) out.prompt = String(raw.prompt).slice(0, 120);
+    if (raw.support) {
+      var sup = String(raw.support).toLowerCase();
+      if (sup === 'none' || sup === 'prompted' || sup === 'assisted') out.support = sup;
+    }
     if (raw.impulsive) out.impulsive = true;
     return Object.keys(out).length ? out : null;
   }
@@ -509,18 +530,20 @@
     if (!base.games[baseActivity]) {
       var pNow = d.settings[progressKey];
       var pd = (pNow && pNow.data && typeof pNow.data === 'object') ? pNow.data : pNow;
-      var startStage = pd && Number(pd.level) > 0 ? Number(pd.level) : 1;
-      var startSid = pd && pd.sid ? String(pd.sid) : (item.stageId || '');
-      base.games[baseActivity] = {
-        at: day,
-        stage: startStage,
-        sid: startSid,
-        band: item.band || '',
-        masteredCount: 0,
-        knownCards: 0,
-        accuracyPct: null,
-        independence: 'emerging'
-      };
+      if (!(pd && pd.placing === true)) {
+        var startStage = pd && Number(pd.level) > 0 ? Number(pd.level) : 1;
+        var startSid = pd && pd.sid ? String(pd.sid) : (item.stageId || '');
+        base.games[baseActivity] = {
+          at: day,
+          stage: startStage,
+          sid: startSid,
+          band: item.band || '',
+          masteredCount: 0,
+          knownCards: 0,
+          accuracyPct: null,
+          independence: 'emerging'
+        };
+      }
     }
 
     var wks = Object.keys(a.weekly).sort();
@@ -721,21 +744,29 @@
 
   function save(data) {
     var copy = data === undefined ? null : JSON.parse(JSON.stringify(data));
-    var d = readStore();
-    var old = d.settings[progressKey];
-    var p = {
-      by: 'stars.js',
-      rounds: old && typeof old === 'object' ? Number(old.rounds) || 0 : 0,
-      savedAt: new Date().toISOString(),
-      data: copy
-    };
-    if (copy && typeof copy === 'object') {
-      if (copy.level != null && copy.level !== '' && isFinite(Number(copy.level))) p.level = Number(copy.level);
-      if (typeof copy.label === 'string' && copy.label.trim()) p.label = copy.label.trim().slice(0, 60);
-      if (copy.expert) p.expert = true;
+    function applySave(d) {
+      var old = d.settings[progressKey];
+      var p = {
+        by: 'stars.js',
+        rounds: old && typeof old === 'object' ? Number(old.rounds) || 0 : 0,
+        savedAt: new Date().toISOString(),
+        data: copy
+      };
+      if (copy && typeof copy === 'object') {
+        if (copy.level != null && copy.level !== '' && isFinite(Number(copy.level))) p.level = Number(copy.level);
+        if (typeof copy.label === 'string' && copy.label.trim()) p.label = copy.label.trim().slice(0, 60);
+        if (copy.expert) p.expert = true;
+      }
+      d.settings[progressKey] = p;
     }
-    d.settings[progressKey] = p;
-    writeStore(d);
+    var st = hubStore();
+    if (st) {
+      st.transact(applySave);
+    } else {
+      var d = readStore();
+      applySave(d);
+      writeStore(d);
+    }
     return true;
   }
 

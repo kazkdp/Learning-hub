@@ -281,11 +281,11 @@
       stages: [
         { id: 'count',     name: 'How many?',             skill: 'Counting',                    band: 'pre-ks', ukCode: 'PKS-M1',       aet: ['aet-learn'], branch: 'counting',       homeTip: 'Count everyday objects by touching each one slowly (grapes, stairs, Lego bricks up to 5).' },
         { id: 'put5',      name: 'Put both in',           skill: 'Putting together',            band: 'eyfs',   ukCode: 'EYFS-N1',      aet: ['aet-learn'], branch: 'combine',        homeTip: 'Put two small groups of snacks together in one bowl and count the total.' },
-        { id: 'put10',     name: 'Put both in: up to 10', skill: 'Putting together',            band: 'eyfs',   ukCode: 'EYFS-N1',      aet: ['aet-learn'], branch: 'combine',        homeTip: 'Use fingers on both hands to combine two groups making up to 10.' },
+        { id: 'put10',     name: 'Put both in: up to 10', skill: 'Putting together',            band: 'eyfs',   ukCode: 'EYFS-N1',      aet: ['aet-learn'], branch: 'combine',        encompasses: ['put5'], homeTip: 'Use fingers on both hands to combine two groups making up to 10.' },
         { id: 'take',      name: 'Take just enough',      skill: 'Taking just enough',          band: 'eyfs',   ukCode: 'EYFS-N1',      aet: ['aet-indep'], branch: 'counting',       homeTip: 'Ask him to fetch an exact number from a bigger pile: “Can you hand me 4 spoons?”' },
         { id: 'one',       name: 'One more',              skill: 'One more',                    band: 'eyfs',   ukCode: 'EYFS-N1',      aet: ['aet-learn'], branch: 'counting-on',    homeTip: 'While counting anything, pause and ask: “What is one more than 6?”' },
         { id: 'counton',   name: 'Count on',              skill: 'Counting on',                 band: 'y1',     ukCode: 'NCETM-1NF-1',  aet: ['aet-learn'], branch: 'counting-on',    homeTip: 'Put the bigger number in his head (tap his head and say “6…”) then count on 2 fingers (“7, 8”).' },
-        { id: 'counton20', name: 'Count on to 20',        skill: 'Counting on: bigger numbers', band: 'y1',     ukCode: 'NCETM-1AS-2',  aet: ['aet-learn'], branch: 'counting-on',    homeTip: 'Practise counting on from teen numbers (e.g. start at 12 and count on 3 more).' },
+        { id: 'counton20', name: 'Count on to 20',        skill: 'Counting on: bigger numbers', band: 'y1',     ukCode: 'NCETM-1AS-2',  aet: ['aet-learn'], branch: 'counting-on',    encompasses: ['counton', 'one'], homeTip: 'Practise counting on from teen numbers (e.g. start at 12 and count on 3 more).' },
         { id: 'turn',      name: 'Turned round',          skill: 'Turned round',                band: 'y1',     ukCode: 'NCETM-1AS-1',  aet: ['aet-flex'],  branch: 'commutativity',  homeTip: 'Show with bricks that 2 + 7 and 7 + 2 make the same tower—always start from the bigger number.' },
         { id: 'bonds',     name: 'Number bonds',          skill: 'Number bonds',                band: 'y1',     ukCode: 'NCETM-1NF-1',  aet: ['aet-learn'], branch: 'bonds',          homeTip: 'Play “make 10” in the car: “I say 7, how many more to make 10?”' },
         { id: 'missing',   name: 'Missing number',        skill: 'Missing number',              band: 'y1',     ukCode: 'NCETM-1AS-1',  aet: ['aet-flex'],  branch: 'missing-number', homeTip: 'Hide some pennies in a cup: “We need 8 altogether and can see 5—how many more?”' },
@@ -308,11 +308,11 @@
       stages: [
         { id: 'count',   name: 'How many?',              skill: 'Counting',                      band: 'pre-ks', ukCode: 'PKS-M1',      aet: ['aet-learn'], branch: 'counting',       homeTip: 'Count small sets of 1–5 items accurately by touching each one.' },
         { id: 'take5',   name: 'Take away',              skill: 'Taking away',                   band: 'eyfs',   ukCode: 'EYFS-N1',     aet: ['aet-learn'], branch: 'take-away',      homeTip: 'At snack time: “You had 5 grapes and ate 2—how many are left?”' },
-        { id: 'take10',  name: 'Take away: up to 10',    skill: 'Taking away',                   band: 'eyfs',   ukCode: 'EYFS-N1',     aet: ['aet-learn'], branch: 'take-away',      homeTip: 'Line up 8–10 toys, move a few away, and count what remains.' },
+        { id: 'take10',  name: 'Take away: up to 10',    skill: 'Taking away',                   band: 'eyfs',   ukCode: 'EYFS-N1',     aet: ['aet-learn'], branch: 'take-away',      encompasses: ['take5'], homeTip: 'Line up 8–10 toys, move a few away, and count what remains.' },
         { id: 'cross',   name: 'Cross them out',         skill: 'Crossing out',                  band: 'eyfs',   ukCode: 'EYFS-N1',     aet: ['aet-learn'], branch: 'take-away',      homeTip: 'Draw simple dots on paper and cross some out to model subtraction visually.' },
         { id: 'one',     name: 'One less',               skill: 'One less',                      band: 'eyfs',   ukCode: 'EYFS-N1',     aet: ['aet-learn'], branch: 'counting-back',  homeTip: 'Count backwards on stairs or lifts: “We’re on 7—what is one less?”' },
         { id: 'back',    name: 'Count back',             skill: 'Counting back',                 band: 'y1',     ukCode: 'NCETM-1NF-1', aet: ['aet-learn'], branch: 'counting-back',  homeTip: 'Start at 8 and jump backwards 2 or 3 steps along a ruler or number line.' },
-        { id: 'back20',  name: 'Count back from 20',     skill: 'Counting back: bigger numbers', band: 'y1',     ukCode: 'NCETM-1AS-2', aet: ['aet-learn'], branch: 'counting-back',  homeTip: 'Practise counting backwards across 10 (e.g. 13, 12, 11, 10, 9).' },
+        { id: 'back20',  name: 'Count back from 20',     skill: 'Counting back: bigger numbers', band: 'y1',     ukCode: 'NCETM-1AS-2', aet: ['aet-learn'], branch: 'counting-back',  encompasses: ['back', 'one'], homeTip: 'Practise counting backwards across 10 (e.g. 13, 12, 11, 10, 9).' },
         { id: 'tens',    name: 'Take away from 10',      skill: 'Taking away from 10',           band: 'y1',     ukCode: 'NCETM-1NF-1', aet: ['aet-learn'], branch: 'bonds',          homeTip: 'Hold up 10 fingers, tuck some down, and spot how many stay up.' },
         { id: 'howmany', name: 'How many were taken?',   skill: 'Taking away: missing number',   band: 'y1',     ukCode: 'NCETM-1AS-1', aet: ['aet-flex'],  branch: 'missing-number', homeTip: 'Start with 7 biscuits, hide some so 4 remain, and ask how many disappeared.' },
         { id: 'hidden',  name: 'Hidden balls',           skill: 'Taking away: hidden',           band: 'y1',     ukCode: 'NCETM-1AS-1', aet: ['aet-learn'], branch: 'missing-number', homeTip: 'Cover part of a known group with a cloth and work out the hidden amount.' },
@@ -334,9 +334,9 @@
       summary: 'Builds visual magnitude comparison—more, less, mixed prompts (cognitive flexibility), equal amounts, and comparing written numbers to 20 (Pre-KS Std 2 -> NCETM 1NPV-2).',
       stages: [
         { id: 'more',      name: 'Which has more?',     skill: 'Which has more',      band: 'pre-ks', ukCode: 'PKS-M2',       aet: ['aet-learn'], branch: 'more',           homeTip: 'Compare two visibly different plates or piles and ask “Which has more?”' },
-        { id: 'moreClose', name: 'More: close numbers', skill: 'More: close numbers', band: 'eyfs',   ukCode: 'EYFS-NP1',     aet: ['aet-learn'], branch: 'more',           homeTip: 'Compare two close groups (like 7 vs 8) by lining them up side by side.' },
+        { id: 'moreClose', name: 'More: close numbers', skill: 'More: close numbers', band: 'eyfs',   ukCode: 'EYFS-NP1',     aet: ['aet-learn'], branch: 'more',           encompasses: ['more'], homeTip: 'Compare two close groups (like 7 vs 8) by lining them up side by side.' },
         { id: 'less',      name: 'Which has less?',     skill: 'Which has less',      band: 'eyfs',   ukCode: 'EYFS-NP1',     aet: ['aet-comm'],  branch: 'less',           homeTip: 'Practise the word “less” in calm everyday choices (“Which cup has less juice?”).' },
-        { id: 'lessClose', name: 'Less: close numbers', skill: 'Less: close numbers', band: 'eyfs',   ukCode: 'EYFS-NP1',     aet: ['aet-learn'], branch: 'less',           homeTip: 'Count both close groups slowly before deciding which has less.' },
+        { id: 'lessClose', name: 'Less: close numbers', skill: 'Less: close numbers', band: 'eyfs',   ukCode: 'EYFS-NP1',     aet: ['aet-learn'], branch: 'less',           encompasses: ['less'], homeTip: 'Count both close groups slowly before deciding which has less.' },
         { id: 'mixed',     name: 'More or less?',       skill: 'More or less: mixed', band: 'y1',     ukCode: 'NCETM-1NPV-2', aet: ['aet-flex'],  branch: 'listen-switch',  homeTip: 'Mix “more” and “less” questions back-to-back so he listens carefully to the key word.' },
         { id: 'same',      name: 'The same?',           skill: 'The same',            band: 'y1',     ukCode: 'NCETM-1NPV-2', aet: ['aet-flex'],  branch: 'equivalence',    homeTip: 'Make two equal piles (e.g. 6 each) in different shapes so he checks by counting, not guessing.' },
         { id: 'numbers',   name: 'Numbers too',         skill: 'Comparing numbers',   band: 'y1',     ukCode: 'NCETM-1NPV-2', aet: ['aet-learn'], branch: 'number-compare', homeTip: 'Compare house numbers or page numbers up to 20: “Which number is bigger, 14 or 17?”' }
@@ -358,7 +358,7 @@
         { id: 'one-hand-tap', name: 'Meet the hour hand',            skill: 'Hour hand',           band: 'pre-ks', ukCode: 'EYFS-M-Time',   aet: ['aet-indep'], branch: 'hour-hand',  homeTip: 'Point out just the short hour hand on a real wall clock and notice which number it points to.' },
         { id: 'one-hand-set', name: 'Turn the hour hand',            skill: 'Hour hand',           band: 'eyfs',   ukCode: 'EYFS-M-Time',   aet: ['aet-indep'], branch: 'hour-hand',  homeTip: 'Use a toy or paper clock with one short hand and move it to match mealtime hours.' },
         { id: 'oclock-pick',  name: 'Meet o’clock',                  skill: 'O’clock',             band: 'y1',     ukCode: 'DfE-Y1-M-Time', aet: ['aet-indep'], branch: 'oclock',     homeTip: 'Spot o’clock times on a real clock when the long hand points straight up to 12.' },
-        { id: 'oclock-read',  name: 'Read o’clock',                  skill: 'O’clock',             band: 'y1',     ukCode: 'DfE-Y1-M-Time', aet: ['aet-indep'], branch: 'oclock',     homeTip: 'Ask him to tell you the time whenever a clock hits an exact hour.' },
+        { id: 'oclock-read',  name: 'Read o’clock',                  skill: 'O’clock',             band: 'y1',     ukCode: 'DfE-Y1-M-Time', aet: ['aet-indep'], branch: 'oclock',     encompasses: ['oclock-pick'], homeTip: 'Ask him to tell you the time whenever a clock hits an exact hour.' },
         { id: 'half-past',    name: 'Half past',                     skill: 'Half past',           band: 'y1',     ukCode: 'DfE-Y1-M-Time', aet: ['aet-indep'], branch: 'half-past',  homeTip: 'Notice how the short hand sits halfway between two numbers at half past.' },
         { id: 'set-basic',    name: 'Help Ollie: set the clock',     skill: 'Setting the clock',   band: 'y1',     ukCode: 'DfE-Y1-M-Time', aet: ['aet-indep'], branch: 'clock-set',  homeTip: 'Match daily routine times (breakfast, bedtime) on a clock face.' },
         { id: 'quarter-past', name: 'Quarter past',                  skill: 'Quarter past and to', band: 'y2',     ukCode: 'DfE-Y2-M-Time', aet: ['aet-indep'], branch: 'quarters',   homeTip: 'Cut toast or pizza into quarters to connect “quarter past” with the 3 on a clock.' },
@@ -386,9 +386,9 @@
       summary: 'Colourful Semantics sentence building: Who + Doing, What, Where, prepositions, punctuation, questions, “and”, editing and “because” (Pre-KS Std 2 -> DfE Y2).',
       stages: [
         { id: 'who',     name: 'Who and doing',      skill: 'Who and doing',    band: 'pre-ks', ukCode: 'PKS-W1',        aet: ['aet-comm'], branch: 'who-doing',    homeTip: 'Look at a picture book together and build 2-part sentences: “Who is it? What are they doing?”' },
-        { id: 'what',    name: 'Adding what',        skill: 'Adding what',      band: 'eyfs',   ukCode: 'EYFS-W1',       aet: ['aet-comm'], branch: 'what',         homeTip: 'Expand everyday talk with “what”: “The dog is chasing — chasing what? A ball!”' },
-        { id: 'where',   name: 'Adding where',       skill: 'Adding where',     band: 'eyfs',   ukCode: 'EYFS-W1',       aet: ['aet-comm'], branch: 'where',        homeTip: 'Add a “where” ending to captions about photos: “Leo is swimming in the pool.”' },
-        { id: 'pos',     name: 'In, on, under',      skill: 'In, on, under',    band: 'y1',     ukCode: 'DfE-Y1-W-Sent', aet: ['aet-comm'], branch: 'where',        homeTip: 'Play quick hide-and-spot with a favourite toy: “Is it IN the box, ON the chair, or UNDER the table?”' },
+        { id: 'what',    name: 'Adding what',        skill: 'Adding what',      band: 'eyfs',   ukCode: 'EYFS-W1',       aet: ['aet-comm'], branch: 'what',         sidetrackable: true, homeTip: 'Expand everyday talk with “what”: “The dog is chasing — chasing what? A ball!”' },
+        { id: 'where',   name: 'Adding where',       skill: 'Adding where',     band: 'eyfs',   ukCode: 'EYFS-W1',       aet: ['aet-comm'], branch: 'where',        sidetrackable: true, homeTip: 'Add a “where” ending to captions about photos: “Leo is swimming in the pool.”' },
+        { id: 'pos',     name: 'In, on, under',      skill: 'In, on, under',    band: 'y1',     ukCode: 'DfE-Y1-W-Sent', aet: ['aet-comm'], branch: 'where',        sidetrackable: true, homeTip: 'Play quick hide-and-spot with a favourite toy: “Is it IN the box, ON the chair, or UNDER the table?”' },
         { id: 'word',    name: 'Word by word',       skill: 'Word by word',     band: 'y1',     ukCode: 'DfE-Y1-W-Sent', aet: ['aet-learn'],branch: 'word-order',   homeTip: 'Check two golden rules on any short sentence: capital letter at the start, full stop at the end.' },
         { id: 'ask',     name: 'Asking questions',   skill: 'Asking questions', band: 'y1',     ukCode: 'DfE-Y1-W-Sent', aet: ['aet-comm'], branch: 'questions',    homeTip: 'Contrast a telling sentence (.) with an asking sentence (?) when reading signs or books.' },
         { id: 'and',     name: 'Joining with and',   skill: 'Joining words',    band: 'y1',     ukCode: 'DfE-Y1-W-Join', aet: ['aet-comm'], branch: 'conjunctions', homeTip: 'Join two short ideas aloud using “and”: “Maya is painting and Milo is watching.”' },
@@ -409,11 +409,11 @@
       nextChapter: 'Clauses, Tenses & Punctuation Studio (Year 3–6)',
       summary: 'Evidence-based adjectives progression from concrete colours and visual contrasts through opposites, sentence slots, two-adjective order, comparatives, expanded noun phrases and scene writing (Pre-KS -> DfE Y4).',
       stages: [
-        { id: 'colours',   name: 'Colours',                    skill: 'Colours',                   band: 'pre-ks', ukCode: 'PKS-W1',       aet: ['aet-comm'], branch: 'attributes',   homeTip: 'Spot colour pairs on identical things (“Pass the blue mug, not the red mug”).' },
-        { id: 'size',      name: 'Size and pattern',           skill: 'Size and pattern',          band: 'eyfs',   ukCode: 'EYFS-W1',      aet: ['aet-comm'], branch: 'attributes',   homeTip: 'Compare size and pattern words side by side (spotty vs stripy socks, tall vs short trees).' },
-        { id: 'states',    name: 'How things look',            skill: 'How things look',           band: 'y1',     ukCode: 'DfE-Y1-W-Adj', aet: ['aet-comm'], branch: 'states',       homeTip: 'Name visible states during the day: wet/dry coat, full/empty glass, muddy/clean boots.' },
+        { id: 'colours',   name: 'Colours',                    skill: 'Colours',                   band: 'pre-ks', ukCode: 'PKS-W1',       aet: ['aet-comm'], branch: 'attributes',   sidetrackable: true, homeTip: 'Spot colour pairs on identical things (“Pass the blue mug, not the red mug”).' },
+        { id: 'size',      name: 'Size and pattern',           skill: 'Size and pattern',          band: 'eyfs',   ukCode: 'EYFS-W1',      aet: ['aet-comm'], branch: 'attributes',   sidetrackable: true, homeTip: 'Compare size and pattern words side by side (spotty vs stripy socks, tall vs short trees).' },
+        { id: 'states',    name: 'How things look',            skill: 'How things look',           band: 'y1',     ukCode: 'DfE-Y1-W-Adj', aet: ['aet-comm'], branch: 'states',       sidetrackable: true, homeTip: 'Name visible states during the day: wet/dry coat, full/empty glass, muddy/clean boots.' },
         { id: 'transform', name: 'Choose the describing word', skill: 'Choosing describing words', band: 'y1',     ukCode: 'DfE-Y1-W-Adj', aet: ['aet-comm'], branch: 'attributes',   homeTip: 'Point to an object and ask him to give you one describing word for it.' },
-        { id: 'opposites', name: 'Opposites (adjectives)',     skill: 'Opposites',                 band: 'y1',     ukCode: 'DfE-Y1-W-Adj', aet: ['aet-flex'], branch: 'opposites',    homeTip: 'Play quick opposite tennis: “I say hot, you say… I say tiny, you say…”' },
+        { id: 'opposites', name: 'Opposites (adjectives)',     skill: 'Opposites',                 band: 'y1',     ukCode: 'DfE-Y1-W-Adj', aet: ['aet-flex'], branch: 'opposites',    sidetrackable: true, homeTip: 'Play quick opposite tennis: “I say hot, you say… I say tiny, you say…”' },
         { id: 'upgrade',   name: 'Adjectives in sentences',    skill: 'Adjectives in sentences',   band: 'y2',     ukCode: 'DfE-Y2-W-Adj', aet: ['aet-comm'], branch: 'in-sentence',  homeTip: 'Notice adjectives both before a noun (“a muddy dog”) and after “is” (“the dog is muddy”).' },
         { id: 'two',       name: 'Two adjectives',             skill: 'Adjectives in sentences',   band: 'y2',     ukCode: 'DfE-Y2-W-Adj', aet: ['aet-learn'],branch: 'two-adj',      homeTip: 'On a walk, describe things with size FIRST, then colour: “a big red bus”, “a tiny white dog”.' },
         { id: 'detective', name: 'Adjective detective',        skill: 'Spotting adjectives',       band: 'y2',     ukCode: 'DfE-Y2-W-Adj', aet: ['aet-learn'],branch: 'word-class',   homeTip: 'Read a line from a book and ask: “Which word tells us what the thing is like?”' },
@@ -703,6 +703,7 @@
     var skillMap = {};
     var recentAll = [];
     var totalTried = 0, totalFirst = 0, totalImpulsive = 0, totalHints = 0;
+    var resultsPrompted = 0, memPrompted = 0;
     var msSum = 0, msCount = 0;
     var daySet = {};
     var recentErrors = [];
@@ -779,6 +780,7 @@
         if (!it) return;
         var ok = !!it.firstTry;
         var imp = !!it.impulsive;
+        if (it.support === 'prompted') resultsPrompted++;
         if (!imp) recentAll.push(ok ? 1 : 0);
         if (usedResultsForSkills) {
           var skName = it.type || 'Other';
@@ -848,6 +850,8 @@
         var firstAt = String(m.firstAt || (Array.isArray(m.days) && m.days.length ? m.days[0] : '') || '');
         var passedAt = String(m.passedAt || '');
         var masteredAt = String(m.masteredAt || '');
+        var promptedCount = Number(m.prompted) || 0;
+        memPrompted += promptedCount;
         var focusEntry = progFocus[stDef.id] || null;
         var clearedAt = (focusEntry && !focusEntry.active && focusEntry.clearedAt) ? String(focusEntry.clearedAt).slice(0, 10) : '';
 
@@ -866,6 +870,7 @@
           homeTip: stDef.homeTip || '',
           tried: tried,
           first: first,
+          prompted: promptedCount,
           allPct: allPct,
           recPct: recPct,
           recentCount: recent.length,
@@ -1044,12 +1049,37 @@
 
     var curStageObj = stages.filter(function (x) { return x.current; })[0] || null;
     var masteredCount = stages.filter(function (x) { return x.state.rank >= 5; }).length;
+    var isPlacing = !!(prog && prog.placing);
+    var totalPrompted = Math.max(memPrompted, resultsPrompted);
+    var promptNote = '';
+    if (totalPrompted >= 5 && (totalTried === 0 || totalPrompted / (totalTried + totalPrompted) >= 0.3)) {
+      promptNote = 'Completed ' + totalPrompted + ' items with a gentle clue or prompt — try pausing a few extra seconds before stepping in to help build independent recall.';
+    }
+    var stuckAlert = null;
+    if (prog && prog.stuckAlert && typeof prog.stuckAlert === 'object' && prog.stuckAlert.sid) {
+      var sa = prog.stuckAlert;
+      var saStage = stages.filter(function (s) { return s.id === sa.sid; })[0] || null;
+      stuckAlert = {
+        sid: String(sa.sid),
+        stage: saStage ? saStage.n : (Number(sa.stage) || 1),
+        name: saStage ? saStage.name : (sa.name || String(sa.sid)),
+        since: sa.since || '',
+        reason: sa.reason || 'Foundational step needs gentle hands-on support before moving on',
+        band: saStage ? saStage.band : (manifest ? manifest.range[0] : 'pre-ks'),
+        ukCode: saStage ? saStage.ukCode : '',
+        recPct: saStage ? saStage.recPct : recentPct,
+        homeTip: saStage ? saStage.homeTip : ''
+      };
+    }
+
     var headline = '';
     if (!totalTried && !prog) {
       headline = 'Not started yet. Starts gently at ' + (manifest ? bandInfo(manifest.range[0]).name : 'Foundations') + '.';
     } else if (prog && prog.expert && manifest) {
       headline = 'Completed all ' + stages.length + ' stages (' + bandInfo(manifest.range[1]).name + ' level) — keeping sharp with spaced reviews' +
         (focusAreas.length ? ' and strengthening ' + focusAreas.length + ' focus ' + (focusAreas.length === 1 ? 'area' : 'areas') + '.' : '.');
+    } else if (isPlacing && curStageObj) {
+      headline = 'Finding starting level (trying Stage ' + curStageObj.n + ': ' + curStageObj.name + ').';
     } else if (curStageObj) {
       headline = 'Working at ' + curStageObj.bandInfo.name + ' (Stage ' + curStageObj.n + ' of ' + stages.length + ': ' + curStageObj.name + '). ' +
         (masteredCount ? masteredCount + ' ' + (masteredCount === 1 ? 'stage' : 'stages') + ' secure so far.' : 'Building early confidence.') +
@@ -1095,6 +1125,7 @@
       aet: manifest && Array.isArray(manifest.aet) ? manifest.aet.slice() : [],
       independence: gameIndep,
       started: !!(totalTried > 0 || prog),
+      placing: isPlacing,
       expert: !!(prog && prog.expert),
       currentStage: curStageObj,
       currentStep: prog ? (Number(prog.step) || 0) : 0,
@@ -1103,6 +1134,9 @@
       rangeInfo: manifest ? [bandInfo(manifest.range[0]), bandInfo(manifest.range[1])] : null,
       totalTried: totalTried,
       totalFirst: totalFirst,
+      totalPrompted: totalPrompted,
+      promptNote: promptNote,
+      stuckAlert: stuckAlert,
       allTimePct: allTimePct,
       recentPct: recentPct,
       avgMs: msCount ? Math.round(msSum / msCount) : null,
@@ -1355,6 +1389,18 @@
           (st.aet || []).forEach(function (a) {
             if (!AET_MAP[a]) errors.push(act + ' stage ' + st.id + ': unknown AET branch "' + a + '"');
           });
+        });
+        (g.stages || []).forEach(function (st) {
+          if (st.encompasses != null) {
+            if (!Array.isArray(st.encompasses)) {
+              errors.push(act + ' stage ' + st.id + ': encompasses must be an array');
+            } else {
+              st.encompasses.forEach(function (encId) {
+                if (!seenIds[encId]) errors.push(act + ' stage ' + st.id + ': encompasses unknown stage "' + encId + '"');
+                if (encId === st.id) errors.push(act + ' stage ' + st.id + ': encompasses cannot reference itself');
+              });
+            }
+          }
         });
       }
     });
@@ -1631,6 +1677,7 @@
       if (!rep.started) return;
       gamesSnap[act] = {
         at: today,
+        manual: true,
         stage: rep.currentStage ? rep.currentStage.n : (rep.expert && rep.stages.length ? rep.stages.length : 1),
         sid: rep.currentStage ? rep.currentStage.id : '',
         stageName: rep.currentStage ? rep.currentStage.name : '',
@@ -1658,28 +1705,36 @@
     var progWrap = settings['progress:' + act];
     var prog = progWrap && progWrap.data && typeof progWrap.data === 'object' ? progWrap.data : null;
     var pBase = prog && prog.baseline && typeof prog.baseline === 'object' ? prog.baseline : null;
+    var isPlacing = !!(prog && prog.placing === true);
     var earliestDay = rep.activeDays && rep.activeDays.length ? rep.activeDays[0] : '';
 
-    var at = (gBase && gBase.at) || (pBase && pBase.at) || earliestDay || (hubBase && hubBase.startedAt) || '';
-    var stageNum = (gBase && Number(gBase.stage) > 0) ? Number(gBase.stage)
-      : (pBase && Number(pBase.stage) > 0) ? Number(pBase.stage) : 1;
+    // Prefer a settled v4 ladder baseline over an auto-captured Day-1 Stage-1 snapshot,
+    // unless a parent explicitly clicked "Set Today as Starting Point" (manual: true) or gBase is newer.
+    var usePBase = !!(pBase && pBase.at && !isPlacing && (!gBase || (!gBase.manual && !(String(gBase.at || '') > String(pBase.at || '')))));
+
+    var at = (usePBase ? pBase.at : ((gBase && gBase.at) || (pBase && pBase.at))) || earliestDay || (hubBase && hubBase.startedAt) || '';
+    var stageNum = usePBase
+      ? (Number(pBase.stage) > 0 ? Number(pBase.stage) : 1)
+      : ((gBase && Number(gBase.stage) > 0) ? Number(gBase.stage)
+        : (pBase && Number(pBase.stage) > 0) ? Number(pBase.stage) : 1);
     var stageObj = rep.stages && rep.stages.length ? (rep.stages[Math.max(0, Math.min(rep.stages.length - 1, stageNum - 1))] || rep.stages[0]) : null;
-    var bandId = (gBase && gBase.band && BAND_MAP[gBase.band]) ? gBase.band
+    var bandId = (!usePBase && gBase && gBase.band && BAND_MAP[gBase.band]) ? gBase.band
       : (stageObj ? stageObj.band : (rep.manifest ? rep.manifest.range[0] : 'pre-ks'));
-    var masteredCount = gBase && gBase.masteredCount != null ? Number(gBase.masteredCount) : Math.max(0, stageNum - 1);
-    var knownCards = gBase && gBase.knownCards != null ? Number(gBase.knownCards)
+    var masteredCount = (!usePBase && gBase && gBase.masteredCount != null) ? Number(gBase.masteredCount) : Math.max(0, stageNum - 1);
+    var knownCards = (!usePBase && gBase && gBase.knownCards != null) ? Number(gBase.knownCards)
       : (pBase && pBase.known != null ? Number(pBase.known) : 0);
-    var masteredCards = gBase && gBase.masteredCards != null ? Number(gBase.masteredCards)
+    var masteredCards = (!usePBase && gBase && gBase.masteredCards != null) ? Number(gBase.masteredCards)
       : (pBase && pBase.mastered != null ? Number(pBase.mastered) : 0);
-    var accThen = gBase && gBase.accuracyPct != null ? Number(gBase.accuracyPct)
+    var accThen = (!usePBase && gBase && gBase.accuracyPct != null) ? Number(gBase.accuracyPct)
       : (rep.weeks && rep.weeks.length > 1 ? rep.weeks[0].pct : null);
-    var indepCode = (gBase && gBase.independence && AET_STAGES[gBase.independence]) ? gBase.independence : 'emerging';
+    var indepCode = (!usePBase && gBase && gBase.independence && AET_STAGES[gBase.independence]) ? gBase.independence : 'emerging';
 
     return {
       at: at,
+      placing: isPlacing,
       inferred: !gBase && !pBase,
       stage: stageNum,
-      stageName: (gBase && gBase.stageName) || (stageObj ? stageObj.name : ''),
+      stageName: (!usePBase && gBase && gBase.stageName) || (stageObj ? stageObj.name : ''),
       band: bandId,
       bandInfo: bandInfo(bandId),
       masteredCount: masteredCount,
@@ -1773,21 +1828,24 @@
 
       if (rep.started) {
         var base = resolveGameBaseline(act, rep, store);
+        var isPlacing = !!(base.placing || rep.placing);
         var nowStageNum = rep.expert && rep.stages.length ? rep.stages.length
           : (rep.currentStage ? rep.currentStage.n : 1);
         var nowBand = rep.workingBand || (rep.manifest ? bandInfo(rep.manifest.range[0]) : bandInfo('pre-ks'));
-        var stagesGained = rep.stages.length ? Math.max(0, (rep.masteredCount || 0) - (base.masteredCount || 0)) : 0;
-        if (rep.stages.length && nowStageNum > base.stage) {
+        var stagesGained = (!isPlacing && rep.stages.length) ? Math.max(0, (rep.masteredCount || 0) - (base.masteredCount || 0)) : 0;
+        if (!isPlacing && rep.stages.length && nowStageNum > base.stage) {
           stagesGained = Math.max(stagesGained, nowStageNum - base.stage);
         }
         var cardsGained = rep.deckSummary ? Math.max(0, rep.deckSummary.known - (base.knownCards || 0)) : 0;
-        var bandImproved = nowBand.order > base.bandInfo.order;
-        var indepImproved = rep.independence.rank > base.independence.rank;
+        var bandImproved = !isPlacing && (nowBand.order > base.bandInfo.order);
+        var indepImproved = !isPlacing && (rep.independence.rank > base.independence.rank);
 
-        var startDesc = rep.stages.length
-          ? ('Stage ' + base.stage + ': ' + (base.stageName || rep.stages[0].name))
-          : (rep.deckSummary ? (base.knownCards + ' of ' + rep.deckSummary.total + ' cards')
-            : (base.accuracyPct != null ? (base.accuracyPct + '% first-try') : 'First session'));
+        var startDesc = isPlacing
+          ? 'Finding starting level…'
+          : (rep.stages.length
+            ? ('Stage ' + base.stage + ': ' + (base.stageName || rep.stages[0].name))
+            : (rep.deckSummary ? (base.knownCards + ' of ' + rep.deckSummary.total + ' cards')
+              : (base.accuracyPct != null ? (base.accuracyPct + '% first-try') : 'First session')));
         var nowDesc = rep.stages.length
           ? (rep.expert ? ('All ' + rep.stages.length + ' stages complete') : ('Stage ' + nowStageNum + ': ' + (rep.currentStage ? rep.currentStage.name : '')))
           : (rep.deckSummary ? (rep.deckSummary.known + ' of ' + rep.deckSummary.total + ' cards known')
@@ -1798,18 +1856,21 @@
         if (cardsGained > 0) gainedParts.push('+' + cardsGained + ' new ' + (cardsGained === 1 ? 'card' : 'cards'));
         if (bandImproved) gainedParts.push(base.bandInfo.short + ' → ' + nowBand.short);
         if (indepImproved) gainedParts.push(base.independence.short + ' → ' + rep.independence.short);
-        var gainText = gainedParts.length ? gainedParts.join(' · ')
-          : (rep.totalTried >= 5 ? ('Building fluency (' + rep.totalTried + ' items)') : 'Just started');
+        var gainText = isPlacing
+          ? 'Finding starting level…'
+          : (gainedParts.length ? gainedParts.join(' · ')
+            : (rep.totalTried >= 5 ? ('Building fluency (' + rep.totalTried + ' items)') : 'Just started'));
 
         baselineCompare.push({
           activity: act,
           title: rep.title,
           section: rep.section,
           kind: rep.kind,
+          placing: isPlacing,
           startedAt: base.at,
           inferred: base.inferred,
           startLabel: startDesc,
-          startBand: base.bandInfo.short,
+          startBand: isPlacing ? '—' : base.bandInfo.short,
           nowLabel: nowDesc,
           nowBand: nowBand.short,
           stagesGained: stagesGained,
@@ -1818,7 +1879,7 @@
           indepStart: base.independence,
           indepNow: rep.independence,
           gainText: gainText,
-          hasGain: stagesGained > 0 || cardsGained > 0 || bandImproved || indepImproved,
+          hasGain: !isPlacing && (stagesGained > 0 || cardsGained > 0 || bandImproved || indepImproved),
           accuracyNow: rep.recentPct != null ? rep.recentPct : rep.allTimePct
         });
 
@@ -1841,6 +1902,8 @@
             });
             return;
           }
+          if (isPlacing) return;
+          if (st.n < base.stage) return;
           var passDate = st.passedAt || st.masteredAt || '';
           var learnedInWindow = passDate && passDate >= sinceDate && passDate <= today;
           // In "since-baseline" view, also credit stages passed beyond the starting stage even if legacy save had no passedAt
@@ -1911,6 +1974,40 @@
           });
         }
 
+        // Stuck-on-Stair coaching alert (hard foundational step held with full scaffolding)
+        if (rep.stuckAlert) {
+          var sa = rep.stuckAlert;
+          struggling.push({
+            kind: 'stuck',
+            activity: act,
+            gameTitle: rep.title,
+            section: rep.section,
+            name: sa.name,
+            bandShort: bandInfo(sa.band).short,
+            ukCode: sa.ukCode || '',
+            pct: sa.recPct,
+            why: sa.reason,
+            examples: [],
+            homeTip: sa.homeTip || ''
+          });
+          var saKey = act + '|' + sa.sid;
+          if (!nextSeen[saKey]) {
+            nextSeen[saKey] = 1;
+            nextToTeach.push({
+              priority: 6,
+              activity: act,
+              gameTitle: rep.title,
+              section: rep.section,
+              skillName: sa.name,
+              bandShort: bandInfo(sa.band).short,
+              ukCode: sa.ukCode || '',
+              ukTitle: sa.ukCode && OBJECTIVES[sa.ukCode] ? OBJECTIVES[sa.ukCode].title : '',
+              reason: 'Foundational step — gentle hands-on practice before moving on',
+              homeTip: sa.homeTip || ''
+            });
+          }
+        }
+
         // Struggling items (Focus Areas + Tricky Error Patterns)
         rep.focusAreas.forEach(function (f) {
           var pattern = rep.trickyPatterns.filter(function (tp) {
@@ -1931,7 +2028,7 @@
           });
         });
 
-        if (!rep.focusAreas.length && rep.trickyPatterns.length) {
+        if (!rep.focusAreas.length && !rep.stuckAlert && rep.trickyPatterns.length) {
           var topPat = rep.trickyPatterns[0];
           if (topPat.count >= 2) {
             struggling.push({
@@ -2093,7 +2190,7 @@
   }
 
   var api = {
-    version: 6,
+    version: 7,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

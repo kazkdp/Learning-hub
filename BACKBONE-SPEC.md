@@ -8,7 +8,7 @@ This document records the locked v2 platform backbone decisions for the Learning
 
 - **Direct editing workflow**: Edits happen directly in Google AI Studio against the latest synced repository. Kas reviews in preview and publishes to GitHub `main` manually.
 - **100% static GitHub Pages**: The live site (`https://kazkdp.github.io/Learning-hub/`) is plain HTML, CSS, and JavaScript with zero server dependency, zero build step, and zero data leaving the device. `server.js`, `package.json`, `bun.lock`, and `metadata.json` exist strictly for local/AI Studio preview and must never be depended on by any game.
-- **Plain synchronous `<script>` tags**: Shared modules load via standard synchronous `<script src="...kit/<module>.js?v=N"></script>` tags (never a dynamic async script loader). Cache-busting versions (`?v=N`) are kept uniform across all HTML pages via a version-bump helper script / automated check (`tools/check-curriculum.mjs`, `tools/check-all.mjs`). `kit/stars.js` intentionally carries **no** `?v=N`.
+- **Plain synchronous `<script>` tags**: Shared modules load via standard synchronous `<script src="...kit/<module>.js?v=N"></script>` tags (never a dynamic async script loader). Cache-busting versions (`?v=N`) are managed from a single source of truth (`tools/kit-versions.json`), synced across every HTML page via `node tools/bump-versions.mjs [kit/<file>]`, and enforced by `tools/check-all.mjs`. `kit/stars.js` intentionally carries **no** `?v=N`.
 
 ---
 
@@ -16,7 +16,8 @@ This document records the locked v2 platform backbone decisions for the Learning
 
 **Keep the invisible backbone simple, uniform, and rock-solid while keeping individual games freely craftable.**
 
-- Shared modules (`kit/stars.js`, `kit/hub-core.js`, `kit/kit.js`, `kit/guard.js`, `kit/ladder.js`, `kit/curriculum.js`) own storage, star fairness, sensory accommodations, input protection, adaptive progression, and curriculum reporting.
+- Shared modules (`kit/store.js`, `kit/stars.js`, `kit/hub-core.js`, `kit/kit.js`, `kit/guard.js`, `kit/ladder.js`, `kit/curriculum.js`) own storage, star fairness, sensory accommodations, input protection, adaptive progression, and curriculum reporting.
+- `kit/store.js` (`window.Store`) is the sole synchronous owner of `learninghub:v1` (atomic `transact`, compaction, `stars:bank`, testing overlay, `removeResult` with `analytics:v1` rebuild, import/export, and silent `navigator.storage.persist()` protection). `kit/kit.js` and `kit/stars.js` delegate to `window.Store` on hub pages while `kit/stars.js` keeps a lightweight fallback for standalone external previews.
 - There is **no heavy monolithic UI shell** — each game stays free to craft the best visual model, layout, and interaction for its subject (clocks, Base-10 blocks, UK coins, world maps, Colourful Semantics, story pages).
 
 ---
@@ -37,9 +38,9 @@ Every activity on the hub fits one of three clear archetypes:
 
 ---
 
-## 4. Target Simplified 5-Rule Ladder v4 (Batch 2 Implementation Target)
+## 4. Simplified 5-Rule Ladder v4 (`kit/ladder.js`, Implemented in Phase 2)
 
-To replace accumulated v3 complexity with a calmer, transparent, autism-friendly engine in Batch 2:
+A calm, transparent, autism-friendly adaptive engine:
 
 1. **1-stage-ahead quiet placement peeks**: Gently check readiness one stage ahead without jarring leaps. Remove 2-stage leaps, multi-stage skips, `stepBack`, and `undoJump`.
 2. **Settled-placement Baseline**: Never lock a chapter's Baseline on Question 1. Wait until initial placement settles before freezing the starting point for "Started vs Now" comparisons.
@@ -78,5 +79,13 @@ To replace accumulated v3 complexity with a calmer, transparent, autism-friendly
   - Switching on sensory accommodations (`0.85×` calm voice, `5`/`8`-item sittings, extra-calm visuals, spacious text, Reading Ruler) **never downgrades** `aet-sensory` from `Achieved` to `Developing`.
   - Accommodations are reported neutrally as **active access supports** (just like wearing glasses), preserving the child's independence rating once they are using the hub.
 - **Two-Tier Parent Report (`parent-report.html`)**:
-  - **On-screen default**: Everyday Plain English focused on what he learned, what feels tricky, what to practise next, Now & Next, Sensory Profile, and chapter visibility.
-  - **Printable SENCO / EHCP Summary**: Official DfE / NCETM / Pre-KS codes and the 8-branch Autism Education Trust (AET) + PfA independence framework formatted cleanly for school and EHCP meetings (child's name is print-only and never stored).
+  - **Tier 1 (On-screen Everyday Parent View)**: Plain English focused on KPIs, a gentle dismissible Backup Nudge (only on Parent Report when `>= 20` stars or `>= 50` items with no backup in `>= 14` days), 5-second Learning Story (Started vs Now, Newly Learned, Tricky Right Now including Stuck-Stair Coaching Alerts & Prompt-Dependency notes, Teach Next), Ready-to-Retire suggestions, Now & Next, Sensory Profile, simplified Primary UK Bands (`Pre-KS → EYFS → KS1 → KS2`), What's Strong / Focus Areas, Kitchen Table tips, Chapter Visibility, and Backup / Device Sync.
+  - **Tier 2 (School / SENCO / EHCP Summary)**: Full 12-band `Pre-KS → GCSE` rails, statutory DfE/NCETM/Pre-KS codes, and the 8-branch Autism Education Trust (AET) + PfA independence framework tucked cleanly into a collapsible `<details>` disclosure on screen (plus a `"Show SENCO codes"` toggle on per-game stage tables) that **auto-opens automatically on Print** (`beforeprint`/`afterprint` + `@media print`; child's name is print-only and never stored).
+
+---
+
+## 7. Phase 2 Backbone Status (Complete)
+
+- **Batch 1**: Backbone Spec & doc sync, fair effort-weighted `sittingBonus()` for 5/8/10-item Sensory Profile sittings, neuro-affirming AET sensory reporting, and single-source-of-truth parent-controlled retirement (`Curriculum.chapterVisibility`).
+- **Batch 2**: `kit/ladder.js` v4 (5-rule adaptive engine with 1-stage-ahead quiet placement peeks, settled-placement Baseline, Stairs vs. Side-by-Side skills, FIRe-lite 14-day refresh, and 3-level `support` tracking) + `kit/curriculum.js` Stuck-Stair Coaching Alerts & Prompt-Dependency notes.
+- **Batch 3**: `kit/store.js` sole synchronous owner of `learninghub:v1` (wired into `kit/kit.js` & `kit/stars.js`), Two-Tier `parent-report.html` with gentle Backup Nudge, and `tools/kit-versions.json` + `tools/bump-versions.mjs` enforced by `tools/check-all.mjs`.

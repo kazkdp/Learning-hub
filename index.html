@@ -40,14 +40,24 @@
     </div>
   </main>
 
+  <script src="kit/store.js?v=1"></script>
   <script src="kit/hub-core.js?v=2"></script>
-  <script src="kit/kit.js?v=15"></script>
+  <script src="kit/curriculum.js?v=7"></script>
+  <script src="kit/kit.js?v=16"></script>
   <script>
     (function () {
-      Kit.renderNowNext('nowNextHost');
-      window.addEventListener('pageshow', function () { Kit.renderNowNext('nowNextHost'); });
       var box = document.getElementById('sections');
-      Kit.loadList().then(function (list) {
+      var cachedList = null;
+
+      function isActiveItem(it, store) {
+        if (!window.Curriculum || typeof Curriculum.chapterVisibility !== 'function') return true;
+        var vis = Curriculum.chapterVisibility(it.page, store);
+        return !vis || vis.status === 'active';
+      }
+
+      function renderSections(list) {
+        if (!list) return;
+        var store = Kit.rawStore();
         // My Stars always comes first.
         var stars = Kit.starSummary().total;
         var html = '<a class="tile" href="my-stars.html">' +
@@ -59,7 +69,9 @@
         // Then each section. A section whose link is a page (not a folder) is shown even with no activities,
         // e.g. Read Along, which opens another website or app in a new tab.
         html += list.sections.map(function (s) {
-          var count = list.items.filter(function (it) { return it.section === s.name; }).length;
+          var count = list.items.filter(function (it) {
+            return it.section === s.name && isActiveItem(it, store);
+          }).length;
           var isPage = !/\/$/.test(s.link);
           if (!count && !isPage) return '';
           var badge = count ? (count === 1 ? '1 thing to do' : count + ' things to do') : 'Opens in a new tab';
@@ -71,6 +83,17 @@
             '</a>';
         }).join('');
         box.innerHTML = html;
+      }
+
+      Kit.renderNowNext('nowNextHost');
+      window.addEventListener('pageshow', function () {
+        Kit.renderNowNext('nowNextHost');
+        if (cachedList) renderSections(cachedList);
+      });
+
+      Kit.loadList().then(function (list) {
+        cachedList = list;
+        renderSections(list);
       }).catch(function () {
         box.innerHTML = '<p class="message-box">Sorry, the list of activities did not load. Try refreshing the page.</p>';
       });

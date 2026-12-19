@@ -60,27 +60,56 @@ if (storyWarnings) notes.push(`Story Time: ${storyWarnings} warning(s), see node
 const htmlFiles = [];
 (function walk(dir) {
   for (const f of readdirSync(dir, { withFileTypes: true })) {
-    if (f.name.startsWith('.')) continue;
+    if (f.name.startsWith('.') || f.name === 'node_modules' || f.name === 'dist') continue;
     const p = join(dir, f.name);
     if (f.isDirectory()) walk(p);
     else if (f.name.endsWith('.html')) htmlFiles.push(p);
   }
 })('.');
+const kitVersions = JSON.parse(readFileSync('tools/kit-versions.json', 'utf8'));
 for (const page of htmlFiles) {
   const html = readFileSync(page, 'utf8');
+  const loadedKitScripts = [];
   for (const m of html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)=["']([^"':]+\.(?:js|css))(\?[^"']*)?["']/gi)) {
-    const target = join(dirname(page), m[1]);
-    if (!existsSync(target)) problems.push(`${page} links to ${m[1]}, which doesn't exist`);
+    const rawPath = m[1];
+    const query = m[2] || '';
+    const target = join(dirname(page), rawPath);
+    if (!existsSync(target)) problems.push(`${page} links to ${rawPath}, which doesn't exist`);
+    const norm = target.replace(/\\/g, '/').replace(/^\.\//, '');
+    if (norm === 'kit/stars.js') {
+      loadedKitScripts.push(norm);
+      if (query) problems.push(`${page} loads kit/stars.js with "${query}" — kit/stars.js must stay unversioned`);
+    } else if (Object.prototype.hasOwnProperty.call(kitVersions, norm)) {
+      if (norm.endsWith('.js')) loadedKitScripts.push(norm);
+      const want = `?v=${kitVersions[norm]}`;
+      if (query !== want) {
+        problems.push(`${page} loads ${norm}${query} (expected ${norm}${want}; run: node tools/bump-versions.mjs)`);
+      }
+    }
+  }
+  const kitIdx = loadedKitScripts.indexOf('kit/kit.js');
+  if (kitIdx >= 0) {
+    const storeIdx = loadedKitScripts.indexOf('kit/store.js');
+    if (storeIdx < 0) {
+      problems.push(`${page} loads kit/kit.js without loading kit/store.js first`);
+    } else if (storeIdx > kitIdx) {
+      problems.push(`${page} loads kit/store.js after kit/kit.js (store.js must load first)`);
+    }
+    const starsIdx = loadedKitScripts.indexOf('kit/stars.js');
+    if (storeIdx >= 0 && starsIdx >= 0 && storeIdx > starsIdx) {
+      problems.push(`${page} loads kit/store.js after kit/stars.js (store.js must load before stars.js)`);
+    }
   }
 }
 
-// 5. kit.js and stars.js agree on how the record is kept
-const kit = readFileSync('kit/kit.js', 'utf8');
+// 5. store.js and stars.js agree on how the record is kept
+const storeJs = readFileSync('kit/store.js', 'utf8');
 const stars = readFileSync('kit/stars.js', 'utf8');
 for (const name of ['STORE_KEY', 'TEST_KEY', 'MAX_RESULTS', 'KEEP_ITEMS']) {
-  const a = (kit.match(new RegExp(name + "\\s*=\\s*([^;]+);")) || [])[1];
-  const b = (stars.match(new RegExp(name + "\\s*=\\s*([^;]+);")) || [])[1];
-  if (!a || !b || a.trim() !== b.trim()) problems.push(`kit.js and stars.js disagree on ${name} (${a} / ${b})`);
+  const re = new RegExp('\\bvar\\s+' + name + '\\s*=\\s*([^;]+);');
+  const a = (storeJs.match(re) || [])[1];
+  const b = (stars.match(re) || [])[1];
+  if (!a || !b || a.trim() !== b.trim()) problems.push(`store.js and stars.js disagree on ${name} (${a} / ${b})`);
 }
 
 // 6. Dual-layer UK Curriculum & Autism (AET) blueprint stays 1-to-1 synced with every live game

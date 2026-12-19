@@ -285,12 +285,16 @@
       }
       $('gpStatus').textContent = g.where + bandSuffix;
       $('gpRule').textContent = g.rule;
-      var focusNote = '';
-      if (g.focusAreas && g.focusAreas.length) {
-        focusNote = ' Focus areas being practised alongside progress: ' + g.focusAreas.map(function (f) { return f.name; }).join(', ') + '.';
+      var notes = [];
+      if (g.chal) notes.push(g.chal);
+      if (g.stuckAlert) {
+        notes.push('Coaching note: holding on ' + g.stuckAlert.name + ' with full visual support so this foundational step feels secure before moving on.');
       }
-      $('gpJump').textContent = (g.chal || '') + focusNote;
-      $('gpUndoJump').hidden = !g.canUndo;
+      if (g.focusAreas && g.focusAreas.length) {
+        notes.push('Focus areas being practised alongside progress: ' + g.focusAreas.map(function (f) { return f.name; }).join(', ') + '.');
+      }
+      $('gpJump').textContent = notes.join(' ');
+      $('gpUndoJump').hidden = true;
       document.querySelectorAll('#gpStages .gp-btn').forEach(function (btn) {
         btn.classList.toggle('active', Number(btn.dataset.stage) === lad.stage);
       });

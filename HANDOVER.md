@@ -34,13 +34,14 @@ Last updated: 19 Dec 2026.
 
 | Module | Role |
 |---|---|
-| `kit/stars.js` (unversioned) | **Universal Balanced Star Economy**: effort-point charge meter (`100` pts = `1 ⭐`, subtle golden charge bar) with fair full completion bonuses for `5`-item, `8`-item, and `10`-item Sensory Profile sittings. Sole storage writer (`learninghub:v1`). Auto-ticks Now & Next on `Stars.done()`. |
-| `kit/ladder.js?v=3` | **Adaptive Mastery Engine v3** (planned simplification to 5-rule Ladder v4 in `BACKBONE-SPEC.md`): 80% mastery gates, Leitner spaced repetition (`1d → 3d → 7d → 21d → 60d`), Focus Area weak-branch sidetracking + cross-day clearance, Behavioural Momentum easy wins, plus `Ladder.createDeck()` for standalone Knowledge Decks. |
+| `kit/store.js?v=1` | **Sole Synchronous Storage Owner (`window.Store`)**: owns `learninghub:v1` (`read`, `write`, `transact`), compaction (`MAX_RESULTS = 1500`, `KEEP_ITEMS = 600`, `stars:bank`), single `starSummary()`, in-memory testing overlay (`learninghub:testing`), `removeResult()` with `analytics:v1` rebuild, multi-device `exportData`/`importData`, and silent `navigator.storage.persist()` protection. |
+| `kit/stars.js` (unversioned) | **Universal Balanced Star Economy**: effort-point charge meter (`100` pts = `1 ⭐`, subtle golden charge bar) with fair full completion bonuses for `5`-item, `8`-item, and `10`-item Sensory Profile sittings. Routes persistence through `window.Store` on hub pages (lightweight fallback standalone). Auto-ticks Now & Next on `Stars.done()`. |
+| `kit/ladder.js?v=5` | **Adaptive Mastery Engine v4 (5 Clear Rules)**: micro-step scaffolding & Behavioural Momentum, 80% mastery gates, 1-stage-ahead quiet placement peeks, settled-placement Baseline, explicit Stairs (`sidetrackable: false` -> coaching alert) vs. Side-by-Side (`sidetrackable: true` -> background review loop), Leitner spaced repetition + 14-day FIRe-lite `encompasses` refresh, 3-level `support` tracking, plus `Ladder.createDeck()`. |
 | `kit/guard.js?v=1` | Calm input guard: settling window, rapid-tap burst detection ("Slow down — let's look together"), position-habit detection. Impulsive taps never advance stages or corrupt accuracy. |
-| `kit/curriculum.js?v=6` | **Dual-Layer UK Curriculum & Autism (AET) Spine** (`CURRICULUM-BLUEPRINT.md`): 12 UK academic bands (`Pre-KS 1–6 → EYFS → Y1–Y6 → Entry/Functional → KS3 → GCSE F/H`), verified DfE/NCETM objective codes, 8 AET Autism branches with neuro-affirming sensory access reporting, cross-chapter progression graph, and single-source-of-truth `chapterVisibility` (parent-controlled retirement). Verified 1-to-1 by `tools/check-curriculum.mjs`. |
+| `kit/curriculum.js?v=7` | **Dual-Layer UK Curriculum & Autism (AET) Spine** (`CURRICULUM-BLUEPRINT.md`): 12 UK academic bands (`Pre-KS 1–6 → EYFS → Y1–Y6 → Entry/Functional → KS3 → GCSE F/H`), verified DfE/NCETM objective codes, 8 AET Autism branches with neuro-affirming sensory access reporting, Stuck-Stair Coaching Alerts & Prompt-Dependency notes, cross-chapter progression graph, and single-source-of-truth `chapterVisibility` (parent-controlled retirement). Verified 1-to-1 by `tools/check-curriculum.mjs`. |
 | `kit/hub-core.js?v=2` | Pure Node+browser module for **Sensory Profile** (`voiceRate: 0.85|1.0`, `sittingLength: 5|8|10`, `calmVisuals`, `spaciousText`, `readingRuler`), **Now & Next** plan logic, **Device Sync Codes** (`LH1-<fnv1a>-<base64url>` offline transfer), and **Kitchen Table** 2-minute off-screen tips. |
-| `kit/kit.js?v=15` & `kit/kit.css?v=9` | Shared top bar, press-and-hold `data-grownups` lock, voice sprite player + `en-GB` fallback, `renderNowNext`, `renderSection` (hides locked & parent-retired chapters with no child Completed shelf), Sensory Profile DOM hooks, and `body.studio-mode` tokens. |
-| `parent-report.html` | Grown-ups dashboard: Learning Story, "Ready to retire" suggestions, Now & Next planner, Sensory Profile controls, Kitchen Table tips, Spiky Profile & Focus Areas, Chapter Visibility overrides, **Printable SENCO / EHCP Summary** (never stores child's name), and offline Device Sync Code export/import. |
+| `kit/kit.js?v=16` & `kit/kit.css?v=9` | Shared top bar, press-and-hold `data-grownups` lock, voice sprite player + `en-GB` fallback, `renderNowNext`, `renderSection` (hides locked & parent-retired chapters with no child Completed shelf), Sensory Profile DOM hooks, and `body.studio-mode` tokens. Delegates persistence to `window.Store`. |
+| `parent-report.html` | **Two-Tier Grown-Ups Dashboard**: Tier 1 Everyday Parent View (KPIs, gentle Backup Nudge, Learning Story, Ready-to-Retire suggestions, Now & Next, Sensory Profile, Primary Pre-KS→KS2 overview, Kitchen Table tips, Chapter Visibility, Backup/Sync) + Tier 2 collapsible **School / SENCO / EHCP Summary** (full 12-band spine, statutory DfE/NCETM codes, 8-branch AET profile — auto-opens on print; child's name is print-only and never stored). |
 | `kit/audio/`, `maths/audio/`, `science/audio/`, `geography/audio/` | Pre-baked 64kbps mono MP3 Audio Sprites (`v2` manifests, warm `en-GB` Kore voice). |
 
 ### Live Chapters Today (27 entries in `list.txt`)
@@ -74,9 +75,11 @@ Wait for Kas's feedback after real playtesting first, then build in small, verif
 ## 5. Verification Checklist Before Any Publish
 
 ```bash
+node tools/bump-versions.mjs [kit/<changed-file>]
 node --test tools/test-core.mjs
+node tools/check-curriculum.mjs
 node tools/check-game.mjs <changed-game.html>
 node tools/check-all.mjs
 ```
 
-Always check modified pages in headless Chromium on **1366×650** (Chromebook) and **390×844** (phone) with zero console errors and zero 404s, bump `?v=N` on any modified shared script/CSS (`kit/stars.js` stays unversioned), and ask Kas before pushing to `main`.
+Always check modified pages in headless Chromium on **1366×650** (Chromebook) and **390×844** (phone) with zero console errors and zero 404s, use `node tools/bump-versions.mjs kit/<file>` (backed by `tools/kit-versions.json`) whenever a shared `kit/` file changes (`kit/stars.js` stays unversioned), and ask Kas before pushing to `main`.
