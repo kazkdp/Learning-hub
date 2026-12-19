@@ -1,35 +1,42 @@
-/* Learning Hub – Universal UK Curriculum Spine & Mastery Map (kit/curriculum.js)
-   One shared curriculum framework spanning Pre-Key Stage Foundations through Key Stage 4 (GCSE),
-   used by grown-up reports, linked subject chapters, and ladder diagnostics.
-   Shown to grown-ups only (never on the child's play screen – DESIGN-RULES §2).
+/* Learning Hub – Dual-Layer UK Curriculum & Autism (AET) Spine (kit/curriculum.js)
+   Combines two official UK frameworks side by side to support autistic learners' spiky profiles:
+     Layer 1 (Academic Staircase):
+       DfE Engagement & Pre-Key Stage Standards 1–6 -> EYFS -> Y1–Y6 (NC & NCETM Ready-to-Progress)
+       -> Entry Level 1–3 / Functional Skills -> Key Stage 3 -> GCSE Foundation & Higher.
+     Layer 2 (Autism & Independence Branches):
+       Autism Education Trust (AET) 8 Progression Branches + Preparing for Adulthood (PfA) 4 Pillars,
+       measured by independence/support level (Not Yet Developed -> Emerging -> Developing -> Achieved).
 
-   Works both in the browser (window.Curriculum) and in Node tests (module.exports). */
+   Shown to grown-ups / SENCOs only (never on the child's play screen – DESIGN-RULES §2).
+   Works both in the browser (window.Curriculum) and in Node tests / validators (module.exports). */
 (function (root) {
   'use strict';
 
-  /* ---------- 1. The 11 UK Progression Bands (Pre-KS -> GCSE Higher) ---------- */
+  /* ---------- 1. Layer 1: The 12 UK Academic Progression Bands (Pre-KS 1–6 -> GCSE Higher) ---------- */
   var BANDS = [
-    { id: 'pre-ks', name: 'Pre-Key Stage',    short: 'Pre-KS', ks: 'Pre-Key Stage', age: 'Foundations', order: 0,
-      desc: 'Concrete, visual-first foundations before Year 1 national curriculum standards (Pre-KS 1–4).' },
-    { id: 'eyfs',   name: 'Reception (EYFS)', short: 'EYFS',   ks: 'EYFS',          age: '4–5',         order: 1,
-      desc: 'Early Learning Goals: concrete objects, simple visual rules, counting and naming.' },
-    { id: 'y1',     name: 'Year 1',           short: 'Y1',     ks: 'Key Stage 1',   age: '5–6',         order: 2,
-      desc: 'Early Key Stage 1: core symbols, sentences, o’clock/half past, addition and subtraction to 20.' },
-    { id: 'y2',     name: 'Year 2',           short: 'Y2',     ks: 'Key Stage 1',   age: '6–7',         order: 3,
-      desc: 'End of Key Stage 1: mental fluency, 5-minute time, adjectives, conjunctions, early reasoning.' },
-    { id: 'y3',     name: 'Year 3',           short: 'Y3',     ks: 'Lower KS2',     age: '7–8',         order: 4,
-      desc: 'Lower Key Stage 2: 24-hour clock bridge, 3-digit place value, richer vocabulary and clauses.' },
-    { id: 'y4',     name: 'Year 4',           short: 'Y4',     ks: 'Lower KS2',     age: '8–9',         order: 5,
-      desc: 'End of Lower KS2: expanded noun phrases with prepositions, elapsed time, fluent multiplication.' },
-    { id: 'y5',     name: 'Year 5',           short: 'Y5',     ks: 'Upper KS2',     age: '9–10',        order: 6,
+    { id: 'pre-ks', name: 'Pre-Key Stage (Std 1–4)', short: 'Pre-KS', ks: 'Pre-Key Stage', age: 'Foundations', order: 0,
+      desc: 'DfE Pre-Key Stage Standards 1–4: concrete, visual-first subject foundations before Year 1.' },
+    { id: 'eyfs',   name: 'Reception (EYFS)',        short: 'EYFS',   ks: 'EYFS',          age: '4–5',         order: 1,
+      desc: 'Early Learning Goals & Pre-KS Standard 4–5 bridge: concrete objects, simple visual rules, counting and naming.' },
+    { id: 'y1',     name: 'Year 1',                  short: 'Y1',     ks: 'Key Stage 1',   age: '5–6',         order: 2,
+      desc: 'Early Key Stage 1 (Pre-KS Standard 5 bridge): core symbols, sentences, o’clock/half past, addition & subtraction to 20.' },
+    { id: 'y2',     name: 'Year 2',                  short: 'Y2',     ks: 'Key Stage 1',   age: '6–7',         order: 3,
+      desc: 'End of Key Stage 1 (Pre-KS Standard 6 equivalent): mental fluency, 5-minute time, place value, adjectives & conjunctions.' },
+    { id: 'y3',     name: 'Year 3',                  short: 'Y3',     ks: 'Lower KS2',     age: '7–8',         order: 4,
+      desc: 'Lower Key Stage 2: 3-digit place value, bar models, UK change, digital/am-pm time, richer vocabulary and clauses.' },
+    { id: 'y4',     name: 'Year 4',                  short: 'Y4',     ks: 'Lower KS2',     age: '8–9',         order: 5,
+      desc: 'End of Lower KS2: expanded noun phrases with prepositions, 24-hour & elapsed time, habitats and reasoning.' },
+    { id: 'y5',     name: 'Year 5',                  short: 'Y5',     ks: 'Upper KS2',     age: '9–10',        order: 6,
       desc: 'Upper Key Stage 2: multi-step reasoning, fractions/decimals, morphology and precise style.' },
-    { id: 'y6',     name: 'Year 6',           short: 'Y6',     ks: 'Upper KS2',     age: '10–11',       order: 7,
-      desc: 'End of Key Stage 2: independent KS2 SATs mastery across Maths, SPaG, Reading and Science.' },
-    { id: 'ks3',    name: 'Key Stage 3',      short: 'KS3',    ks: 'Key Stage 3',   age: '11–14',       order: 8,
+    { id: 'y6',     name: 'Year 6',                  short: 'Y6',     ks: 'Upper KS2',     age: '10–11',       order: 7,
+      desc: 'End of Key Stage 2: independent KS2 mastery across Maths, SPaG, Reading and Science.' },
+    { id: 'entry',  name: 'Entry Level / Functional', short: 'Entry', ks: 'Entry 1–3',     age: 'Functional',  order: 8,
+      desc: 'UK Entry Level Certificates (ELC 1–3) & Functional Skills: practical real-world Maths, English & independence milestone.' },
+    { id: 'ks3',    name: 'Key Stage 3',             short: 'KS3',    ks: 'Key Stage 3',   age: '11–14',       order: 9,
       desc: 'Secondary Years 7–9: algebra, ratio, formal analysis, scientific enquiry and abstract models.' },
-    { id: 'gcse-f', name: 'GCSE Foundation',  short: 'GCSE F', ks: 'Key Stage 4',   age: '14–16',       order: 9,
+    { id: 'gcse-f', name: 'GCSE Foundation',         short: 'GCSE F', ks: 'Key Stage 4',   age: '14–16',       order: 10,
       desc: 'Key Stage 4 GCSE Foundation tier (Grades 1–5): structured exam-ready application.' },
-    { id: 'gcse-h', name: 'GCSE Higher',      short: 'GCSE H', ks: 'Key Stage 4',   age: '14–16',       order: 10,
+    { id: 'gcse-h', name: 'GCSE Higher',             short: 'GCSE H', ks: 'Key Stage 4',   age: '14–16',       order: 11,
       desc: 'Key Stage 4 GCSE Higher tier (Grades 4–9): multi-step synthesis, proof and extended writing.' }
   ];
 
@@ -39,33 +46,170 @@
   function bandInfo(id) { return BAND_MAP[id] || BANDS[0]; }
   function bandIndex(id) { return BAND_MAP[id] ? BAND_MAP[id].order : 0; }
 
-  /* ---------- 2. Subject Pathways (Linked Game Chapters -> GCSE) ---------- */
+  /* ---------- 1b. DfE Pre-Key Stage Standards 1–6 (England Statutory SEND Reference) ---------- */
+  var PRE_KS_STANDARDS = [
+    { std: 1, label: 'Pre-KS Standard 1', desc: 'Early subject-specific foundations: counting to 5, one-to-one matching, recognising familiar words/symbols.' },
+    { std: 2, label: 'Pre-KS Standard 2', desc: 'Joining small groups, identifying more/less, matching simple words/phrases to pictures.' },
+    { std: 3, label: 'Pre-KS Standard 3', desc: 'Adding/subtracting within 10 with objects, building simple two-part sentences, literal picture retrieval.' },
+    { std: 4, label: 'Pre-KS Standard 4', desc: 'Counting and comparing to 20, telling o’clock/half past, forming simple sentences with capitals and full stops.' },
+    { std: 5, label: 'Pre-KS Standard 5', desc: 'Working towards end of KS1: number bonds, 2-digit numbers, joining clauses with “and”, literal & early inference.' },
+    { std: 6, label: 'Pre-KS Standard 6', desc: 'Core end of KS1 (Year 2): place value in tens & ones, money totals, adjectives/conjunctions, reading with understanding.' }
+  ];
+
+  /* ---------- 2. Layer 2: Autism Education Trust (AET) 8 Branches + PfA Pillars ---------- */
+  var PFA_PILLARS = [
+    { id: 'pfa-indep',  name: 'Independent Living',  desc: 'Money, telling time, daily routines, shopping and home skills.' },
+    { id: 'pfa-comm',   name: 'Community Inclusion', desc: 'Communication, asking questions, reading signs, social understanding.' },
+    { id: 'pfa-health', name: 'Good Health',         desc: 'Emotional regulation, calm sensory environments and self-care.' },
+    { id: 'pfa-employ', name: 'Employment & Study',  desc: 'Organising tasks, persistence, functional literacy & numeracy.' }
+  ];
+
+  var AET_STAGES = {
+    'nyd':        { code: 'nyd',        label: 'Not started',                     short: 'Not started', tone: 'muted', rank: 0 },
+    'emerging':   { code: 'emerging',   label: 'Emerging (with visual support)',  short: 'Emerging',    tone: 'warn',  rank: 1 },
+    'developing': { code: 'developing', label: 'Developing (light prompts)',      short: 'Developing',  tone: 'info',  rank: 2 },
+    'achieved':   { code: 'achieved',   label: 'Achieved (independent)',          short: 'Achieved',    tone: 'great', rank: 3 }
+  };
+
+  var AET_BRANCHES = [
+    {
+      id: 'aet-comm',
+      name: 'Social Communication',
+      pfa: 'pfa-comm',
+      desc: 'Understanding and using clear language, asking who/what/where/why questions, and building structured sentences.'
+    },
+    {
+      id: 'aet-social',
+      name: 'Social Interaction & Perspective',
+      pfa: 'pfa-comm',
+      desc: 'Recognising characters’ feelings, motives and viewpoints in stories and everyday situations.'
+    },
+    {
+      id: 'aet-flex',
+      name: 'Flexibility & Information Processing',
+      pfa: 'pfa-employ',
+      desc: 'Switching smoothly between rules (e.g. more vs less, patterns, transitions) and following predictable Now & Next plans.'
+    },
+    {
+      id: 'aet-reg',
+      name: 'Emotional Regulation & Pacing',
+      pfa: 'pfa-health',
+      desc: 'Sustaining calm, unhurried attention, pausing after fast taps, and persisting steadily after mistakes.'
+    },
+    {
+      id: 'aet-sensory',
+      name: 'Sensory Processing & Access',
+      pfa: 'pfa-health',
+      desc: 'Using tailored calm visuals, slower British voice speed, shorter sittings and the Reading Ruler to reduce overload.'
+    },
+    {
+      id: 'aet-indep',
+      name: 'Independence & Community Life',
+      pfa: 'pfa-indep',
+      desc: 'Real-world British money & shopping, telling the time (analogue, digital, 24h) and everyday signs.'
+    },
+    {
+      id: 'aet-pfa',
+      name: 'Preparing for Adulthood (Functional)',
+      pfa: 'pfa-employ',
+      desc: 'Applying practical numeracy, reading evidence and world knowledge to real-life choices and independence.'
+    },
+    {
+      id: 'aet-learn',
+      name: 'Learning & Cognition (Access)',
+      pfa: 'pfa-employ',
+      desc: 'Working through multi-step visual models (Base-10, bar models, spaced recall) and holding knowledge across days.'
+    }
+  ];
+
+  var AET_MAP = {};
+  AET_BRANCHES.forEach(function (b) { AET_MAP[b.id] = b; });
+
+  /* ---------- 3. Verified UK Statutory Objective Registry (DfE / NCETM / Pre-KS / Functional / GCSE) ---------- */
+  var OBJECTIVES = {
+    // Maths – DfE Pre-Key Stage Standards & EYFS ELG
+    'PKS-M1':       { code: 'PKS-M1',       framework: 'DfE Pre-KS',  band: 'pre-ks', preKsStd: 1, title: 'Count up to 5 objects reliably with one-to-one correspondence' },
+    'PKS-M2':       { code: 'PKS-M2',       framework: 'DfE Pre-KS',  band: 'pre-ks', preKsStd: 2, title: 'Identify which of two small sets has more or fewer objects' },
+    'EYFS-N1':      { code: 'EYFS-N1',      framework: 'DfE EYFS',    band: 'eyfs',   preKsStd: 3, title: 'Deep understanding of numbers to 10; combine and take away concrete sets' },
+    'EYFS-NP1':     { code: 'EYFS-NP1',     framework: 'DfE EYFS',    band: 'eyfs',   preKsStd: 3, title: 'Compare quantities up to 10 (greater than, less than, same) and spot patterns' },
+    'EYFS-M-Time':  { code: 'EYFS-M-Time',  framework: 'DfE EYFS',    band: 'eyfs',   preKsStd: 2, title: 'Sequence familiar daily events and identify the short hour hand on a clock' },
+    'EYFS-M-Coin':  { code: 'EYFS-M-Coin',  framework: 'DfE EYFS',    band: 'eyfs',   preKsStd: 3, title: 'Recognise and sort common UK coins by colour, shape and value' },
+
+    // Maths – NCETM Ready-to-Progress & DfE National Curriculum KS1–KS2
+    'NCETM-1NPV-2': { code: 'NCETM-1NPV-2', framework: 'NCETM RtP',   band: 'y1',     preKsStd: 4, title: 'Reason about the location of numbers to 20 and compare magnitudes' },
+    'NCETM-1NF-1':  { code: 'NCETM-1NF-1',  framework: 'NCETM RtP',   band: 'y1',     preKsStd: 5, title: 'Develop fluency in addition and subtraction facts within 10 (bonds & counting on/back)' },
+    'NCETM-1AS-1':  { code: 'NCETM-1AS-1',  framework: 'NCETM RtP',   band: 'y1',     preKsStd: 5, title: 'Compose and partition numbers to 20; recognise commutativity and missing parts' },
+    'NCETM-1AS-2':  { code: 'NCETM-1AS-2',  framework: 'NCETM RtP',   band: 'y1',     preKsStd: 5, title: 'Read, write and interpret additive and subtractive equations within 20' },
+    'DfE-Y1-M-Time':{ code: 'DfE-Y1-M-Time',framework: 'DfE NC',      band: 'y1',     preKsStd: 4, title: 'Tell and set the time to the hour and half past the hour' },
+    'DfE-Y1-M-Coin':{ code: 'DfE-Y1-M-Coin',framework: 'DfE NC',      band: 'y1',     preKsStd: 5, title: 'Recognise and know the value of different denominations of UK coins' },
+    'NCETM-2NPV-1': { code: 'NCETM-2NPV-1', framework: 'NCETM RtP',   band: 'y2',     preKsStd: 6, title: 'Recognise the place value of each digit in two-digit numbers (tens and ones)' },
+    'NCETM-2NPV-2': { code: 'NCETM-2NPV-2', framework: 'NCETM RtP',   band: 'y2',     preKsStd: 6, title: 'Reason about and compare two-digit numbers to 100' },
+    'DfE-Y2-M-Time':{ code: 'DfE-Y2-M-Time',framework: 'DfE NC',      band: 'y2',     preKsStd: 6, title: 'Tell and write the time to five minutes, including quarter past/to the hour' },
+    'DfE-Y2-M-Coin':{ code: 'DfE-Y2-M-Coin',framework: 'DfE NC',      band: 'y2',     preKsStd: 6, title: 'Combine UK coins to make values up to £2 and solve simple shopping totals' },
+    'DfE-Y2-M-Stat':{ code: 'DfE-Y2-M-Stat',framework: 'DfE NC',      band: 'y2',     preKsStd: 6, title: 'Interpret and construct tally charts, pictograms and simple bar charts' },
+    'DfE-Y2-M-Pat': { code: 'DfE-Y2-M-Pat', framework: 'DfE NC',      band: 'y2',     preKsStd: 6, title: 'Order and arrange combinations of objects and numbers in repeating & growing patterns' },
+    'NCETM-3NPV-2': { code: 'NCETM-3NPV-2', framework: 'NCETM RtP',   band: 'y3',     title: 'Recognise the place value of each digit in three-digit numbers (hundreds, tens, ones)' },
+    'NCETM-3AS-1':  { code: 'NCETM-3AS-1',  framework: 'NCETM RtP',   band: 'y3',     title: 'Use part-whole bar models and number complements to calculate totals accurately' },
+    'DfE-Y3-M-Time':{ code: 'DfE-Y3-M-Time',framework: 'DfE NC',      band: 'y3',     title: 'Tell and write time from analogue and 12-hour digital clocks using am and pm' },
+    'DfE-Y3-M-Coin':{ code: 'DfE-Y3-M-Coin',framework: 'DfE NC',      band: 'y3',     title: 'Add and subtract amounts of UK money to give change in practical contexts' },
+    'NCETM-4AS-1':  { code: 'NCETM-4AS-1',  framework: 'NCETM RtP',   band: 'y4',     title: 'Solve missing-part and inverse calculation problems using bar models' },
+    'DfE-Y4-M-Time':{ code: 'DfE-Y4-M-Time',framework: 'DfE NC',      band: 'y4',     title: 'Convert between 12-hour and 24-hour clocks and solve elapsed-time problems' },
+    'FS-M-E1':      { code: 'FS-M-E1',      framework: 'DfE Func.',   band: 'entry',  title: 'Entry Level Functional Maths: practical money, time and number in everyday life' },
+
+    // English Writing & Grammar – DfE Pre-KS & National Curriculum Appendix 2
+    'PKS-W1':       { code: 'PKS-W1',       framework: 'DfE Pre-KS',  band: 'pre-ks', preKsStd: 2, title: 'Build core Subject + Verb (Who + Doing) phrases and name concrete attributes' },
+    'EYFS-W1':      { code: 'EYFS-W1',      framework: 'DfE EYFS',    band: 'eyfs',   preKsStd: 3, title: 'Expand spoken and visual sentences with What, Where and everyday describing words' },
+    'DfE-Y1-W-Sent':{ code: 'DfE-Y1-W-Sent',framework: 'DfE NC',      band: 'y1',     preKsStd: 4, title: 'Sequence words into sentences with capitals, full stops, question marks and prepositions' },
+    'DfE-Y1-W-Join':{ code: 'DfE-Y1-W-Join',framework: 'DfE NC',      band: 'y1',     preKsStd: 5, title: 'Join words and clauses using “and”' },
+    'DfE-Y1-W-Adj': { code: 'DfE-Y1-W-Adj', framework: 'DfE NC',      band: 'y1',     preKsStd: 4, title: 'Choose accurate describing words (states, attributes and opposites) for objects' },
+    'DfE-Y2-W-Edit':{ code: 'DfE-Y2-W-Edit',framework: 'DfE NC',      band: 'y2',     preKsStd: 6, title: 'Check and edit punctuation/grammar and use subordination (“because”) to explain why' },
+    'DfE-Y2-W-Adj': { code: 'DfE-Y2-W-Adj', framework: 'DfE NC',      band: 'y2',     preKsStd: 6, title: 'Use adjectives in sentences, adjective pairs, word classes and comparatives (-er/-est)' },
+    'DfE-Y3-W-Voc': { code: 'DfE-Y3-W-Voc', framework: 'DfE NC',      band: 'y3',     title: 'Select richer, more precise synonyms to sharpen description' },
+    'DfE-Y4-W-ENP': { code: 'DfE-Y4-W-ENP', framework: 'DfE NC',      band: 'y4',     title: 'Expand noun phrases with modifying adjectives and prepositional phrases; compose scene sentences' },
+
+    // English Reading & Communication – DfE Pre-KS & National Curriculum
+    'EYFS-R-Talk':  { code: 'EYFS-R-Talk',  framework: 'DfE EYFS',    band: 'eyfs',   preKsStd: 3, title: 'Listen to stories and ask/answer who, what, where and why questions' },
+    'DfE-Y1-R-Ret': { code: 'DfE-Y1-R-Ret', framework: 'DfE NC',      band: 'y1',     preKsStd: 5, title: 'Retrieve clear facts and characters’ feelings from read-aloud and short stories' },
+    'DfE-Y2-R-Inf': { code: 'DfE-Y2-R-Inf', framework: 'DfE NC',      band: 'y2',     preKsStd: 6, title: 'Make simple inferences about feelings/events and point to the sentence that proves it' },
+    'DfE-Y3-R-Ev':  { code: 'DfE-Y3-R-Ev',  framework: 'DfE NC',      band: 'y3',     title: 'Retrieve, infer and justify answers with text evidence across short stories and class books' },
+
+    // Science & Geography – DfE National Curriculum KS1–KS2
+    'DfE-S-Space':  { code: 'DfE-S-Space',  framework: 'DfE NC',      band: 'y3',     title: 'Earth & Space: name and order the Sun, Moon and 8 planets and identify key features' },
+    'DfE-S-Hab':    { code: 'DfE-S-Hab',    framework: 'DfE NC',      band: 'y4',     title: 'Living Things & Habitats: identify UK/world habitats, adaptations and simple food chains' },
+    'DfE-G-World':  { code: 'DfE-G-World',  framework: 'DfE NC',      band: 'y2',     title: 'Locational Knowledge: name and locate the 7 continents, key world countries and flags' }
+  };
+
+  function objectiveInfo(code) { return OBJECTIVES[code] || null; }
+
+  /* ---------- 4. Subject Pathways (Linked Game Chapters -> Entry/Functional -> KS3 -> GCSE) ---------- */
   var PATHWAYS = [
     {
       id: 'maths-number',
       subject: 'Maths',
       name: 'Number & Calculation',
-      goal: 'Pre-KS counting to GCSE algebra & problem solving',
+      goal: 'Pre-KS 1–4 counting through NCETM mastery & Entry Functional to GCSE algebra',
       chapters: [
         { activity: 'maths/more-or-less.html', title: 'More or Less', range: ['pre-ks', 'y1'], live: true },
         { activity: 'maths/addition.html',     title: 'Addition',     range: ['pre-ks', 'y1'], live: true },
         { activity: 'maths/subtraction.html',  title: 'Taking Away',  range: ['pre-ks', 'y1'], live: true },
         { activity: 'maths/place-value.html',  title: 'Place Value & Bar Models', range: ['y2', 'y4'], live: true },
+        { activity: null, title: 'Multiplication & Division Arrays', range: ['y2', 'y4'], live: false },
         { activity: null, title: 'Fractions, Decimals & Negatives', range: ['y4', 'y6'], live: false },
-        { activity: null, title: 'Pre-Algebra & Equations', range: ['ks3', 'gcse-h'], live: false }
+        { activity: null, title: 'Entry Functional Number & Pre-Algebra', range: ['entry', 'ks3'], live: false },
+        { activity: null, title: 'Equations, Ratio & GCSE Problem Solving', range: ['ks3', 'gcse-h'], live: false }
       ]
     },
     {
       id: 'maths-measure-data',
       subject: 'Maths',
       name: 'Time, Money, Patterns & Data',
-      goal: 'Pre-KS clocks, coins & patterns to GCSE graphs & statistics',
+      goal: 'Pre-KS clocks & coins through Entry Level Functional life skills to GCSE statistics',
       chapters: [
         { activity: 'maths/time-studio.html',  title: 'Time Studio',            range: ['pre-ks', 'y4'], live: true },
         { activity: 'maths/uk-coins.html',     title: 'UK Coins & Shopping',    range: ['eyfs', 'y3'],   live: true },
         { activity: 'maths/patterns.html',     title: 'Patterns',               range: ['eyfs', 'y3'],   live: true },
         { activity: 'maths/tally-charts.html', title: 'Tallies and Bar Charts', range: ['y1', 'y3'],     live: true },
-        { activity: null, title: 'Timetables, Measures & Conversions', range: ['y4', 'y6'], live: false },
+        { activity: null, title: 'Timetables, Measures & Functional Budgeting', range: ['y4', 'entry'], live: false },
         { activity: null, title: 'Sequences, Graphs & Probability', range: ['ks3', 'gcse-h'], live: false }
       ]
     },
@@ -73,45 +217,46 @@
       id: 'english-writing',
       subject: 'Writing',
       name: 'Sentences, Grammar & Craft',
-      goal: 'Colourful Semantics to GCSE analytical & creative writing',
+      goal: 'Colourful Semantics & Pre-KS writing to Functional English & GCSE analysis',
       chapters: [
         { activity: 'writing/sentence-studio.html',   title: 'Sentence Studio',   range: ['pre-ks', 'y2'], live: true },
         { activity: 'writing/describing-studio.html', title: 'Describing Studio', range: ['pre-ks', 'y4'], live: true },
+        { activity: null, title: 'Phonics, Spelling & Word Building', range: ['y1', 'y4'], live: false },
         { activity: null, title: 'Clauses, Tenses & Punctuation Studio', range: ['y3', 'y6'], live: false },
-        { activity: null, title: 'Writer’s Craft & Figurative Language', range: ['y5', 'ks3'], live: false },
+        { activity: null, title: 'Functional Writing & KS3 Writer’s Craft', range: ['entry', 'ks3'], live: false },
         { activity: null, title: 'GCSE Language Analysis & Rhetoric',    range: ['gcse-f', 'gcse-h'], live: false }
       ]
     },
     {
       id: 'english-reading',
       subject: 'Reading',
-      name: 'Reading & Comprehension',
-      goal: 'Literal retrieval to GCSE inference & evaluation',
+      name: 'Reading, Questions & Comprehension',
+      goal: 'Literal retrieval & social questions to Functional Reading & GCSE comparison',
       chapters: [
         { activity: 'story-time/story.html',         title: 'Story Time',        range: ['eyfs', 'y2'], live: true },
-        { activity: 'reading/reading-detective.html', title: 'Reading Detective', range: ['y1', 'y4'],   live: true },
         { activity: 'questions/ask-and-find-out.html', title: 'Ask and Find Out', range: ['eyfs', 'y2'], live: true },
-        { activity: null, title: 'Inference & Text Evidence', range: ['y4', 'y6'], live: false },
-        { activity: null, title: 'GCSE Unseen Comprehension & Comparison', range: ['ks3', 'gcse-h'], live: false }
+        { activity: 'reading/reading-detective.html', title: 'Reading Detective', range: ['y1', 'y4'],   live: true },
+        { activity: null, title: 'Inference, Text Evidence & Functional Reading', range: ['y4', 'entry'], live: false },
+        { activity: null, title: 'KS3 & GCSE Unseen Comprehension', range: ['ks3', 'gcse-h'], live: false }
       ]
     },
     {
       id: 'science',
       subject: 'Science',
       name: 'Science & Enquiry',
-      goal: 'Everyday observations & standalone facts to GCSE Combined Science',
+      goal: 'Everyday observations & habitats through Working Scientifically to GCSE Science',
       chapters: [
         { activity: 'science/planets.html',  title: 'Solar System Explorer',    range: ['eyfs', 'y3'], live: true },
         { activity: 'science/habitats.html', title: 'Living Things & Habitats', range: ['eyfs', 'y4'], live: true },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
-        { activity: null, title: 'KS3 & GCSE Biology, Chemistry & Physics', range: ['ks3', 'gcse-h'], live: false }
+        { activity: null, title: 'Working Scientifically, KS3 & GCSE Science', range: ['ks3', 'gcse-h'], live: false }
       ]
     },
     {
       id: 'geography',
       subject: 'Geography',
       name: 'Geography & World Knowledge',
-      goal: 'Countries, maps & weather to GCSE physical & human geography',
+      goal: 'Continents, flags & maps to KS3 & GCSE physical & human geography',
       chapters: [
         { activity: 'geography/world-explorer.html', title: 'World Explorer (Continents, Countries & Flags)', range: ['eyfs', 'y3'], live: true },
         { activity: null, title: 'Maps, Climate, Rivers & Settlements', range: ['y2', 'y6'], live: false },
@@ -120,29 +265,32 @@
     }
   ];
 
-  /* ---------- 3. Game Manifest (Every Live Game, Its Stages, UK Bands & Home Tips) ---------- */
+  /* ---------- 5. Game Manifest (Verified UK Codes, AET Branches, Stage Sources & Prerequisite Graph) ---------- */
   var GAMES = {
     'maths/addition.html': {
       title: 'Addition',
       section: 'Maths',
       pathway: 'maths-number',
       kind: 'ladder',
+      stageSource: 'maths/addition.html',
       range: ['pre-ks', 'y1'],
-      nextChapter: 'Mental & Written Calculation (Year 2–4)',
-      summary: 'Builds from counting physical objects up to 5 through counting on, number bonds, missing numbers and mental sums to 20.',
+      aet: ['aet-learn', 'aet-reg'],
+      feedsInto: ['maths/place-value.html', 'maths/uk-coins.html'],
+      nextChapter: 'Place Value & Bar Models (Year 2–4)',
+      summary: 'Builds from counting physical objects up to 5 (Pre-KS Std 1) through counting on, number bonds, missing numbers and mental sums to 20 (NCETM 1AS-1/2).',
       stages: [
-        { id: 'count',     name: 'How many?',             skill: 'Counting',                    band: 'pre-ks', branch: 'counting',       homeTip: 'Count everyday objects by touching each one slowly (grapes, stairs, Lego bricks up to 5).' },
-        { id: 'put5',      name: 'Put both in',           skill: 'Putting together',            band: 'eyfs',   branch: 'combine',        homeTip: 'Put two small groups of snacks together in one bowl and count the total.' },
-        { id: 'put10',     name: 'Put both in: up to 10', skill: 'Putting together',            band: 'eyfs',   branch: 'combine',        homeTip: 'Use fingers on both hands to combine two groups making up to 10.' },
-        { id: 'take',      name: 'Take just enough',      skill: 'Taking just enough',          band: 'eyfs',   branch: 'counting',       homeTip: 'Ask him to fetch an exact number from a bigger pile: “Can you hand me 4 spoons?”' },
-        { id: 'one',       name: 'One more',              skill: 'One more',                    band: 'eyfs',   branch: 'counting-on',    homeTip: 'While counting anything, pause and ask: “What is one more than 6?”' },
-        { id: 'counton',   name: 'Count on',              skill: 'Counting on',                 band: 'y1',     branch: 'counting-on',    homeTip: 'Put the bigger number in his head (tap his head and say “6…”) then count on 2 fingers (“7, 8”).' },
-        { id: 'counton20', name: 'Count on to 20',        skill: 'Counting on: bigger numbers', band: 'y1',     branch: 'counting-on',    homeTip: 'Practise counting on from teen numbers (e.g. start at 12 and count on 3 more).' },
-        { id: 'turn',      name: 'Turned round',          skill: 'Turned round',                band: 'y1',     branch: 'commutativity',  homeTip: 'Show with bricks that 2 + 7 and 7 + 2 make the same tower—always start from the bigger number.' },
-        { id: 'bonds',     name: 'Number bonds',          skill: 'Number bonds',                band: 'y1',     branch: 'bonds',          homeTip: 'Play “make 10” in the car: “I say 7, how many more to make 10?”' },
-        { id: 'missing',   name: 'Missing number',        skill: 'Missing number',              band: 'y1',     branch: 'missing-number', homeTip: 'Hide some pennies in a cup: “We need 8 altogether and can see 5—how many more?”' },
-        { id: 'hidden',    name: 'Hidden balls',          skill: 'Missing number: hidden',      band: 'y1',     branch: 'missing-number', homeTip: 'Put 6 toys out, cover 2 with a tea towel, and ask how many are hiding underneath.' },
-        { id: 'numbers',   name: 'Numbers only',          skill: 'Adding without balls',        band: 'y1',     branch: 'mental-add',     homeTip: 'Ask quick, calm mental sums up to 20 during daily routines—give plenty of thinking time.' }
+        { id: 'count',     name: 'How many?',             skill: 'Counting',                    band: 'pre-ks', ukCode: 'PKS-M1',       aet: ['aet-learn'], branch: 'counting',       homeTip: 'Count everyday objects by touching each one slowly (grapes, stairs, Lego bricks up to 5).' },
+        { id: 'put5',      name: 'Put both in',           skill: 'Putting together',            band: 'eyfs',   ukCode: 'EYFS-N1',      aet: ['aet-learn'], branch: 'combine',        homeTip: 'Put two small groups of snacks together in one bowl and count the total.' },
+        { id: 'put10',     name: 'Put both in: up to 10', skill: 'Putting together',            band: 'eyfs',   ukCode: 'EYFS-N1',      aet: ['aet-learn'], branch: 'combine',        homeTip: 'Use fingers on both hands to combine two groups making up to 10.' },
+        { id: 'take',      name: 'Take just enough',      skill: 'Taking just enough',          band: 'eyfs',   ukCode: 'EYFS-N1',      aet: ['aet-indep'], branch: 'counting',       homeTip: 'Ask him to fetch an exact number from a bigger pile: “Can you hand me 4 spoons?”' },
+        { id: 'one',       name: 'One more',              skill: 'One more',                    band: 'eyfs',   ukCode: 'EYFS-N1',      aet: ['aet-learn'], branch: 'counting-on',    homeTip: 'While counting anything, pause and ask: “What is one more than 6?”' },
+        { id: 'counton',   name: 'Count on',              skill: 'Counting on',                 band: 'y1',     ukCode: 'NCETM-1NF-1',  aet: ['aet-learn'], branch: 'counting-on',    homeTip: 'Put the bigger number in his head (tap his head and say “6…”) then count on 2 fingers (“7, 8”).' },
+        { id: 'counton20', name: 'Count on to 20',        skill: 'Counting on: bigger numbers', band: 'y1',     ukCode: 'NCETM-1AS-2',  aet: ['aet-learn'], branch: 'counting-on',    homeTip: 'Practise counting on from teen numbers (e.g. start at 12 and count on 3 more).' },
+        { id: 'turn',      name: 'Turned round',          skill: 'Turned round',                band: 'y1',     ukCode: 'NCETM-1AS-1',  aet: ['aet-flex'],  branch: 'commutativity',  homeTip: 'Show with bricks that 2 + 7 and 7 + 2 make the same tower—always start from the bigger number.' },
+        { id: 'bonds',     name: 'Number bonds',          skill: 'Number bonds',                band: 'y1',     ukCode: 'NCETM-1NF-1',  aet: ['aet-learn'], branch: 'bonds',          homeTip: 'Play “make 10” in the car: “I say 7, how many more to make 10?”' },
+        { id: 'missing',   name: 'Missing number',        skill: 'Missing number',              band: 'y1',     ukCode: 'NCETM-1AS-1',  aet: ['aet-flex'],  branch: 'missing-number', homeTip: 'Hide some pennies in a cup: “We need 8 altogether and can see 5—how many more?”' },
+        { id: 'hidden',    name: 'Hidden balls',          skill: 'Missing number: hidden',      band: 'y1',     ukCode: 'NCETM-1AS-1',  aet: ['aet-learn'], branch: 'missing-number', homeTip: 'Put 6 toys out, cover 2 with a tea towel, and ask how many are hiding underneath.' },
+        { id: 'numbers',   name: 'Numbers only',          skill: 'Adding without balls',        band: 'y1',     ukCode: 'NCETM-1AS-2',  aet: ['aet-learn'], branch: 'mental-add',     homeTip: 'Ask quick, calm mental sums up to 20 during daily routines—give plenty of thinking time.' }
       ]
     },
 
@@ -151,21 +299,24 @@
       section: 'Maths',
       pathway: 'maths-number',
       kind: 'ladder',
+      stageSource: 'maths/subtraction.html',
       range: ['pre-ks', 'y1'],
-      nextChapter: 'Mental & Written Calculation (Year 2–4)',
-      summary: 'Builds from removing concrete balls up to 5 through crossing out, counting back from 20, missing subtrahends and mental subtraction.',
+      aet: ['aet-learn', 'aet-reg'],
+      feedsInto: ['maths/place-value.html', 'maths/uk-coins.html'],
+      nextChapter: 'Place Value & Bar Models (Year 2–4)',
+      summary: 'Builds from removing concrete balls up to 5 (Pre-KS Std 1) through crossing out, counting back from 20, missing subtrahends and mental subtraction (NCETM 1AS-1/2).',
       stages: [
-        { id: 'count',   name: 'How many?',              skill: 'Counting',                      band: 'pre-ks', branch: 'counting',       homeTip: 'Count small sets of 1–5 items accurately by touching each one.' },
-        { id: 'take5',   name: 'Take away',              skill: 'Taking away',                   band: 'eyfs',   branch: 'take-away',      homeTip: 'At snack time: “You had 5 grapes and ate 2—how many are left?”' },
-        { id: 'take10',  name: 'Take away: up to 10',    skill: 'Taking away',                   band: 'eyfs',   branch: 'take-away',      homeTip: 'Line up 8–10 toys, move a few away, and count what remains.' },
-        { id: 'cross',   name: 'Cross them out',         skill: 'Crossing out',                  band: 'eyfs',   branch: 'take-away',      homeTip: 'Draw simple dots on paper and cross some out to model subtraction visually.' },
-        { id: 'one',     name: 'One less',               skill: 'One less',                      band: 'eyfs',   branch: 'counting-back',  homeTip: 'Count backwards on stairs or lifts: “We’re on 7—what is one less?”' },
-        { id: 'back',    name: 'Count back',             skill: 'Counting back',                 band: 'y1',     branch: 'counting-back',  homeTip: 'Start at 8 and jump backwards 2 or 3 steps along a ruler or number line.' },
-        { id: 'back20',  name: 'Count back from 20',     skill: 'Counting back: bigger numbers', band: 'y1',     branch: 'counting-back',  homeTip: 'Practise counting backwards across 10 (e.g. 13, 12, 11, 10, 9).' },
-        { id: 'tens',    name: 'Take away from 10',      skill: 'Taking away from 10',           band: 'y1',     branch: 'bonds',          homeTip: 'Hold up 10 fingers, tuck some down, and spot how many stay up.' },
-        { id: 'howmany', name: 'How many were taken?',   skill: 'Taking away: missing number',   band: 'y1',     branch: 'missing-number', homeTip: 'Start with 7 biscuits, hide some so 4 remain, and ask how many disappeared.' },
-        { id: 'hidden',  name: 'Hidden balls',           skill: 'Taking away: hidden',           band: 'y1',     branch: 'missing-number', homeTip: 'Cover part of a known group with a cloth and work out the hidden amount.' },
-        { id: 'numbers', name: 'Numbers only',           skill: 'Taking away without balls',     band: 'y1',     branch: 'mental-sub',     homeTip: 'Do calm mental takeaways from numbers up to 20, linking back to addition bonds.' }
+        { id: 'count',   name: 'How many?',              skill: 'Counting',                      band: 'pre-ks', ukCode: 'PKS-M1',      aet: ['aet-learn'], branch: 'counting',       homeTip: 'Count small sets of 1–5 items accurately by touching each one.' },
+        { id: 'take5',   name: 'Take away',              skill: 'Taking away',                   band: 'eyfs',   ukCode: 'EYFS-N1',     aet: ['aet-learn'], branch: 'take-away',      homeTip: 'At snack time: “You had 5 grapes and ate 2—how many are left?”' },
+        { id: 'take10',  name: 'Take away: up to 10',    skill: 'Taking away',                   band: 'eyfs',   ukCode: 'EYFS-N1',     aet: ['aet-learn'], branch: 'take-away',      homeTip: 'Line up 8–10 toys, move a few away, and count what remains.' },
+        { id: 'cross',   name: 'Cross them out',         skill: 'Crossing out',                  band: 'eyfs',   ukCode: 'EYFS-N1',     aet: ['aet-learn'], branch: 'take-away',      homeTip: 'Draw simple dots on paper and cross some out to model subtraction visually.' },
+        { id: 'one',     name: 'One less',               skill: 'One less',                      band: 'eyfs',   ukCode: 'EYFS-N1',     aet: ['aet-learn'], branch: 'counting-back',  homeTip: 'Count backwards on stairs or lifts: “We’re on 7—what is one less?”' },
+        { id: 'back',    name: 'Count back',             skill: 'Counting back',                 band: 'y1',     ukCode: 'NCETM-1NF-1', aet: ['aet-learn'], branch: 'counting-back',  homeTip: 'Start at 8 and jump backwards 2 or 3 steps along a ruler or number line.' },
+        { id: 'back20',  name: 'Count back from 20',     skill: 'Counting back: bigger numbers', band: 'y1',     ukCode: 'NCETM-1AS-2', aet: ['aet-learn'], branch: 'counting-back',  homeTip: 'Practise counting backwards across 10 (e.g. 13, 12, 11, 10, 9).' },
+        { id: 'tens',    name: 'Take away from 10',      skill: 'Taking away from 10',           band: 'y1',     ukCode: 'NCETM-1NF-1', aet: ['aet-learn'], branch: 'bonds',          homeTip: 'Hold up 10 fingers, tuck some down, and spot how many stay up.' },
+        { id: 'howmany', name: 'How many were taken?',   skill: 'Taking away: missing number',   band: 'y1',     ukCode: 'NCETM-1AS-1', aet: ['aet-flex'],  branch: 'missing-number', homeTip: 'Start with 7 biscuits, hide some so 4 remain, and ask how many disappeared.' },
+        { id: 'hidden',  name: 'Hidden balls',           skill: 'Taking away: hidden',           band: 'y1',     ukCode: 'NCETM-1AS-1', aet: ['aet-learn'], branch: 'missing-number', homeTip: 'Cover part of a known group with a cloth and work out the hidden amount.' },
+        { id: 'numbers', name: 'Numbers only',           skill: 'Taking away without balls',     band: 'y1',     ukCode: 'NCETM-1AS-2', aet: ['aet-learn'], branch: 'mental-sub',     homeTip: 'Do calm mental takeaways from numbers up to 20, linking back to addition bonds.' }
       ]
     },
 
@@ -174,18 +325,21 @@
       section: 'Maths',
       pathway: 'maths-number',
       kind: 'ladder',
+      stageSource: 'maths/more-or-less.html',
       range: ['pre-ks', 'y1'],
+      aet: ['aet-flex', 'aet-learn'],
+      feedsInto: ['maths/addition.html', 'maths/place-value.html'],
       nextChapter: 'Place Value & Bar Models (Year 2–4)',
       supersededBy: [{ activity: 'maths/addition.html', minStage: 8, label: 'Addition Stage 8+' }],
-      summary: 'Builds visual magnitude comparison—more, less, mixed prompts, equal amounts, and comparing written numbers to 20 without confusing symbols.',
+      summary: 'Builds visual magnitude comparison—more, less, mixed prompts (cognitive flexibility), equal amounts, and comparing written numbers to 20 (Pre-KS Std 2 -> NCETM 1NPV-2).',
       stages: [
-        { id: 'more',      name: 'Which has more?',    skill: 'Which has more',      band: 'pre-ks', branch: 'more',           homeTip: 'Compare two visibly different plates or piles and ask “Which has more?”' },
-        { id: 'moreClose', name: 'More: close numbers', skill: 'More: close numbers', band: 'eyfs',  branch: 'more',           homeTip: 'Compare two close groups (like 7 vs 8) by lining them up side by side.' },
-        { id: 'less',      name: 'Which has less?',    skill: 'Which has less',      band: 'eyfs',   branch: 'less',           homeTip: 'Practise the word “less” in calm everyday choices (“Which cup has less juice?”).' },
-        { id: 'lessClose', name: 'Less: close numbers', skill: 'Less: close numbers', band: 'eyfs',  branch: 'less',           homeTip: 'Count both close groups slowly before deciding which has less.' },
-        { id: 'mixed',     name: 'More or less?',      skill: 'More or less: mixed', band: 'y1',     branch: 'listen-switch',  homeTip: 'Mix “more” and “less” questions back-to-back so he listens carefully to the key word.' },
-        { id: 'same',      name: 'The same?',          skill: 'The same',            band: 'y1',     branch: 'equivalence',    homeTip: 'Make two equal piles (e.g. 6 each) in different shapes so he checks by counting, not guessing.' },
-        { id: 'numbers',   name: 'Numbers too',        skill: 'Comparing numbers',   band: 'y1',     branch: 'number-compare', homeTip: 'Compare house numbers or page numbers up to 20: “Which number is bigger, 14 or 17?”' }
+        { id: 'more',      name: 'Which has more?',     skill: 'Which has more',      band: 'pre-ks', ukCode: 'PKS-M2',       aet: ['aet-learn'], branch: 'more',           homeTip: 'Compare two visibly different plates or piles and ask “Which has more?”' },
+        { id: 'moreClose', name: 'More: close numbers', skill: 'More: close numbers', band: 'eyfs',   ukCode: 'EYFS-NP1',     aet: ['aet-learn'], branch: 'more',           homeTip: 'Compare two close groups (like 7 vs 8) by lining them up side by side.' },
+        { id: 'less',      name: 'Which has less?',     skill: 'Which has less',      band: 'eyfs',   ukCode: 'EYFS-NP1',     aet: ['aet-comm'],  branch: 'less',           homeTip: 'Practise the word “less” in calm everyday choices (“Which cup has less juice?”).' },
+        { id: 'lessClose', name: 'Less: close numbers', skill: 'Less: close numbers', band: 'eyfs',   ukCode: 'EYFS-NP1',     aet: ['aet-learn'], branch: 'less',           homeTip: 'Count both close groups slowly before deciding which has less.' },
+        { id: 'mixed',     name: 'More or less?',       skill: 'More or less: mixed', band: 'y1',     ukCode: 'NCETM-1NPV-2', aet: ['aet-flex'],  branch: 'listen-switch',  homeTip: 'Mix “more” and “less” questions back-to-back so he listens carefully to the key word.' },
+        { id: 'same',      name: 'The same?',           skill: 'The same',            band: 'y1',     ukCode: 'NCETM-1NPV-2', aet: ['aet-flex'],  branch: 'equivalence',    homeTip: 'Make two equal piles (e.g. 6 each) in different shapes so he checks by counting, not guessing.' },
+        { id: 'numbers',   name: 'Numbers too',         skill: 'Comparing numbers',   band: 'y1',     ukCode: 'NCETM-1NPV-2', aet: ['aet-learn'], branch: 'number-compare', homeTip: 'Compare house numbers or page numbers up to 20: “Which number is bigger, 14 or 17?”' }
       ]
     },
 
@@ -194,25 +348,28 @@
       section: 'Maths',
       pathway: 'maths-measure-data',
       kind: 'ladder',
+      stageSource: 'maths/time/content.js',
       range: ['pre-ks', 'y4'],
-      nextChapter: 'Timetables, Measures & Conversions (Year 5–6)',
-      summary: 'Visual-first telling the time from a single hour hand through o’clock, half past, quarters, 5-minute intervals, digital, am/pm, 24-hour clocks and elapsed time.',
+      aet: ['aet-indep', 'aet-pfa', 'aet-flex'],
+      feedsInto: [],
+      nextChapter: 'Timetables, Measures & Functional Budgeting (Year 4–Entry)',
+      summary: 'Visual-first telling the time from a single hour hand through o’clock, half past, quarters, 5-minute intervals, digital, am/pm, 24-hour clocks and elapsed time (DfE Y1–Y4 + AET Independence).',
       stages: [
-        { id: 'one-hand-tap', name: 'Meet the hour hand',              skill: 'Hour hand',          band: 'pre-ks', branch: 'hour-hand',  homeTip: 'Point out just the short hour hand on a real wall clock and notice which number it points to.' },
-        { id: 'one-hand-set', name: 'Turn the hour hand',              skill: 'Hour hand',          band: 'eyfs',   branch: 'hour-hand',  homeTip: 'Use a toy or paper clock with one short hand and move it to match mealtime hours.' },
-        { id: 'oclock-pick',  name: 'Meet o’clock',                    skill: 'O’clock',            band: 'y1',     branch: 'oclock',     homeTip: 'Spot o’clock times on a real clock when the long hand points straight up to 12.' },
-        { id: 'oclock-read',  name: 'Read o’clock',                    skill: 'O’clock',            band: 'y1',     branch: 'oclock',     homeTip: 'Ask him to tell you the time whenever a clock hits an exact hour.' },
-        { id: 'half-past',    name: 'Half past',                       skill: 'Half past',          band: 'y1',     branch: 'half-past',  homeTip: 'Notice how the short hand sits halfway between two numbers at half past.' },
-        { id: 'set-basic',    name: 'Help Ollie: set the clock',       skill: 'Setting the clock',  band: 'y1',     branch: 'clock-set',  homeTip: 'Match daily routine times (breakfast, bedtime) on a clock face.' },
-        { id: 'quarter-past', name: 'Quarter past',                    skill: 'Quarter past and to', band: 'y2',    branch: 'quarters',   homeTip: 'Cut toast or pizza into quarters to connect “quarter past” with the 3 on a clock.' },
-        { id: 'quarter-to',   name: 'Quarter to',                      skill: 'Quarter past and to', band: 'y2',    branch: 'quarter-to', homeTip: 'Emphasise that quarter to points toward the NEXT hour (at 3:45 it is nearly 4, so quarter to 4).' },
-        { id: 'five-past',    name: 'Minutes past (in 5s)',            skill: 'Minutes in 5s',      band: 'y2',     branch: 'five-past',  homeTip: 'Count round the clock in 5s from 12 together: 5, 10, 15, 20, 25, 30.' },
-        { id: 'five-to',      name: 'Minutes to the hour',             skill: 'Minutes in 5s',      band: 'y2',     branch: 'five-to',    homeTip: 'Count the 5-minute jumps LEFT to 12 and name the upcoming hour.' },
-        { id: 'digital',      name: 'Analogue and digital',            skill: 'Digital time',       band: 'y3',     branch: 'digital',    homeTip: 'Compare a phone/oven digital clock with an analogue wall clock side by side.' },
-        { id: 'set-five',     name: 'Set any 5-minute time',           skill: 'Setting the clock',  band: 'y3',     branch: 'clock-set',  homeTip: 'Say a digital time like 4:25 and challenge him to show it on an analogue clock.' },
-        { id: 'day-routine',  name: 'Morning (am) & afternoon (pm)',   skill: 'Day and 24-hour time', band: 'y3',   branch: 'ampm',       homeTip: 'Notice whether daily events happen on Lap 1 (morning, am) or Lap 2 (afternoon/evening, pm).' },
-        { id: 'two-lap-24h',  name: 'Two laps: 12-hour to 24-hour',    skill: 'Day and 24-hour time', band: 'y4',   branch: '24-hour',    homeTip: 'Use bus/train times or microwave clocks: “After lunch, add 12 — so 3 pm is 15:00.”' },
-        { id: 'elapsed',      name: 'How long & what time next?',      skill: 'Time problems',      band: 'y4',     branch: 'elapsed',    homeTip: 'Ask real duration questions: “Your show starts at 4:15 and lasts 30 minutes—when does it finish?”' }
+        { id: 'one-hand-tap', name: 'Meet the hour hand',            skill: 'Hour hand',           band: 'pre-ks', ukCode: 'EYFS-M-Time',   aet: ['aet-indep'], branch: 'hour-hand',  homeTip: 'Point out just the short hour hand on a real wall clock and notice which number it points to.' },
+        { id: 'one-hand-set', name: 'Turn the hour hand',            skill: 'Hour hand',           band: 'eyfs',   ukCode: 'EYFS-M-Time',   aet: ['aet-indep'], branch: 'hour-hand',  homeTip: 'Use a toy or paper clock with one short hand and move it to match mealtime hours.' },
+        { id: 'oclock-pick',  name: 'Meet o’clock',                  skill: 'O’clock',             band: 'y1',     ukCode: 'DfE-Y1-M-Time', aet: ['aet-indep'], branch: 'oclock',     homeTip: 'Spot o’clock times on a real clock when the long hand points straight up to 12.' },
+        { id: 'oclock-read',  name: 'Read o’clock',                  skill: 'O’clock',             band: 'y1',     ukCode: 'DfE-Y1-M-Time', aet: ['aet-indep'], branch: 'oclock',     homeTip: 'Ask him to tell you the time whenever a clock hits an exact hour.' },
+        { id: 'half-past',    name: 'Half past',                     skill: 'Half past',           band: 'y1',     ukCode: 'DfE-Y1-M-Time', aet: ['aet-indep'], branch: 'half-past',  homeTip: 'Notice how the short hand sits halfway between two numbers at half past.' },
+        { id: 'set-basic',    name: 'Help Ollie: set the clock',     skill: 'Setting the clock',   band: 'y1',     ukCode: 'DfE-Y1-M-Time', aet: ['aet-indep'], branch: 'clock-set',  homeTip: 'Match daily routine times (breakfast, bedtime) on a clock face.' },
+        { id: 'quarter-past', name: 'Quarter past',                  skill: 'Quarter past and to', band: 'y2',     ukCode: 'DfE-Y2-M-Time', aet: ['aet-indep'], branch: 'quarters',   homeTip: 'Cut toast or pizza into quarters to connect “quarter past” with the 3 on a clock.' },
+        { id: 'quarter-to',   name: 'Quarter to',                    skill: 'Quarter past and to', band: 'y2',     ukCode: 'DfE-Y2-M-Time', aet: ['aet-flex'],  branch: 'quarter-to', homeTip: 'Emphasise that quarter to points toward the NEXT hour (at 3:45 it is nearly 4, so quarter to 4).' },
+        { id: 'five-past',    name: 'Minutes past (in 5s)',          skill: 'Minutes in 5s',       band: 'y2',     ukCode: 'DfE-Y2-M-Time', aet: ['aet-indep'], branch: 'five-past',  homeTip: 'Count round the clock in 5s from 12 together: 5, 10, 15, 20, 25, 30.' },
+        { id: 'five-to',      name: 'Minutes to the hour',           skill: 'Minutes in 5s',       band: 'y2',     ukCode: 'DfE-Y2-M-Time', aet: ['aet-flex'],  branch: 'five-to',    homeTip: 'Count the 5-minute jumps LEFT to 12 and name the upcoming hour.' },
+        { id: 'digital',      name: 'Analogue and digital',          skill: 'Digital time',        band: 'y3',     ukCode: 'DfE-Y3-M-Time', aet: ['aet-indep', 'aet-pfa'], branch: 'digital', homeTip: 'Compare a phone/oven digital clock with an analogue wall clock side by side.' },
+        { id: 'set-five',     name: 'Set any 5-minute time',         skill: 'Setting the clock',   band: 'y3',     ukCode: 'DfE-Y3-M-Time', aet: ['aet-indep'], branch: 'clock-set',  homeTip: 'Say a digital time like 4:25 and challenge him to show it on an analogue clock.' },
+        { id: 'day-routine',  name: 'Morning (am) & afternoon (pm)', skill: 'Day and 24-hour time',band: 'y3',     ukCode: 'DfE-Y3-M-Time', aet: ['aet-indep', 'aet-flex'], branch: 'ampm', homeTip: 'Notice whether daily events happen on Lap 1 (morning, am) or Lap 2 (afternoon/evening, pm).' },
+        { id: 'two-lap-24h',  name: 'Two laps: 12-hour to 24-hour',  skill: 'Day and 24-hour time',band: 'y4',     ukCode: 'DfE-Y4-M-Time', aet: ['aet-indep', 'aet-pfa'], branch: '24-hour', homeTip: 'Use bus/train times or microwave clocks: “After lunch, add 12 — so 3 pm is 15:00.”' },
+        { id: 'elapsed',      name: 'How long & what time next?',    skill: 'Time problems',       band: 'y4',     ukCode: 'DfE-Y4-M-Time', aet: ['aet-pfa', 'aet-flex'], branch: 'elapsed', homeTip: 'Ask real duration questions: “Your show starts at 4:15 and lasts 30 minutes—when does it finish?”' }
       ]
     },
 
@@ -221,19 +378,22 @@
       section: 'Writing',
       pathway: 'english-writing',
       kind: 'ladder',
+      stageSource: 'writing/sentences/game.js',
       range: ['pre-ks', 'y2'],
+      aet: ['aet-comm', 'aet-learn'],
+      feedsInto: ['writing/describing-studio.html'],
       nextChapter: 'Describing Studio (Y1–Y4) & Clauses Studio (Y3–Y6)',
-      summary: 'Colourful Semantics sentence building: Who + Doing, What, Where, prepositions (in/on/under), word-by-word capitals/full stops, questions, “and”, editing and “because”.',
+      summary: 'Colourful Semantics sentence building: Who + Doing, What, Where, prepositions, punctuation, questions, “and”, editing and “because” (Pre-KS Std 2 -> DfE Y2).',
       stages: [
-        { id: 'who',     name: 'Who and doing',      skill: 'Who and doing',    band: 'pre-ks', branch: 'who-doing',    homeTip: 'Look at a picture book together and build 2-part sentences: “Who is it? What are they doing?”' },
-        { id: 'what',    name: 'Adding what',        skill: 'Adding what',      band: 'eyfs',   branch: 'what',         homeTip: 'Expand everyday talk with “what”: “The dog is chasing — chasing what? A ball!”' },
-        { id: 'where',   name: 'Adding where',       skill: 'Adding where',     band: 'eyfs',   branch: 'where',        homeTip: 'Add a “where” ending to captions about photos: “Leo is swimming in the pool.”' },
-        { id: 'pos',     name: 'In, on, under',      skill: 'In, on, under',    band: 'y1',     branch: 'where',        homeTip: 'Play quick hide-and-spot with a favourite toy: “Is it IN the box, ON the chair, or UNDER the table?”' },
-        { id: 'word',    name: 'Word by word',       skill: 'Word by word',     band: 'y1',     branch: 'word-order',   homeTip: 'Check two golden rules on any short sentence: capital letter at the start, full stop at the end.' },
-        { id: 'ask',     name: 'Asking questions',   skill: 'Asking questions', band: 'y1',     branch: 'questions',    homeTip: 'Contrast a telling sentence (.) with an asking sentence (?) when reading signs or books.' },
-        { id: 'and',     name: 'Joining with and',   skill: 'Joining words',    band: 'y1',     branch: 'conjunctions', homeTip: 'Join two short ideas aloud using “and”: “Maya is painting and Milo is watching.”' },
-        { id: 'detect',  name: 'Sentence detective', skill: 'Fixing sentences', band: 'y2',     branch: 'editing',      homeTip: 'Write a silly sentence missing a full stop or name capital and let him be the detective to fix it.' },
-        { id: 'because', name: 'Saying why',         skill: 'Saying why',       band: 'y2',     branch: 'reasoning',    homeTip: 'Finish real-life “because” sentences where the reason is visible: “We took umbrellas because…”' }
+        { id: 'who',     name: 'Who and doing',      skill: 'Who and doing',    band: 'pre-ks', ukCode: 'PKS-W1',        aet: ['aet-comm'], branch: 'who-doing',    homeTip: 'Look at a picture book together and build 2-part sentences: “Who is it? What are they doing?”' },
+        { id: 'what',    name: 'Adding what',        skill: 'Adding what',      band: 'eyfs',   ukCode: 'EYFS-W1',       aet: ['aet-comm'], branch: 'what',         homeTip: 'Expand everyday talk with “what”: “The dog is chasing — chasing what? A ball!”' },
+        { id: 'where',   name: 'Adding where',       skill: 'Adding where',     band: 'eyfs',   ukCode: 'EYFS-W1',       aet: ['aet-comm'], branch: 'where',        homeTip: 'Add a “where” ending to captions about photos: “Leo is swimming in the pool.”' },
+        { id: 'pos',     name: 'In, on, under',      skill: 'In, on, under',    band: 'y1',     ukCode: 'DfE-Y1-W-Sent', aet: ['aet-comm'], branch: 'where',        homeTip: 'Play quick hide-and-spot with a favourite toy: “Is it IN the box, ON the chair, or UNDER the table?”' },
+        { id: 'word',    name: 'Word by word',       skill: 'Word by word',     band: 'y1',     ukCode: 'DfE-Y1-W-Sent', aet: ['aet-learn'],branch: 'word-order',   homeTip: 'Check two golden rules on any short sentence: capital letter at the start, full stop at the end.' },
+        { id: 'ask',     name: 'Asking questions',   skill: 'Asking questions', band: 'y1',     ukCode: 'DfE-Y1-W-Sent', aet: ['aet-comm'], branch: 'questions',    homeTip: 'Contrast a telling sentence (.) with an asking sentence (?) when reading signs or books.' },
+        { id: 'and',     name: 'Joining with and',   skill: 'Joining words',    band: 'y1',     ukCode: 'DfE-Y1-W-Join', aet: ['aet-comm'], branch: 'conjunctions', homeTip: 'Join two short ideas aloud using “and”: “Maya is painting and Milo is watching.”' },
+        { id: 'detect',  name: 'Sentence detective', skill: 'Fixing sentences', band: 'y2',     ukCode: 'DfE-Y2-W-Edit', aet: ['aet-learn'],branch: 'editing',      homeTip: 'Write a silly sentence missing a full stop or name capital and let him be the detective to fix it.' },
+        { id: 'because', name: 'Saying why',         skill: 'Saying why',       band: 'y2',     ukCode: 'DfE-Y2-W-Edit', aet: ['aet-comm', 'aet-social'], branch: 'reasoning', homeTip: 'Finish real-life “because” sentences where the reason is visible: “We took umbrellas because…”' }
       ]
     },
 
@@ -242,22 +402,25 @@
       section: 'Writing',
       pathway: 'english-writing',
       kind: 'ladder',
+      stageSource: 'writing/adjectives/content.js',
       range: ['pre-ks', 'y4'],
-      nextChapter: 'Writer’s Craft & Figurative Language (Year 5–KS3)',
-      summary: 'Evidence-based adjectives progression from concrete colours and visual contrasts through opposites, sentence slots, two-adjective order, comparatives (-er/-est), expanded noun phrases and independent scene writing.',
+      aet: ['aet-comm', 'aet-learn'],
+      feedsInto: [],
+      nextChapter: 'Clauses, Tenses & Punctuation Studio (Year 3–6)',
+      summary: 'Evidence-based adjectives progression from concrete colours and visual contrasts through opposites, sentence slots, two-adjective order, comparatives, expanded noun phrases and scene writing (Pre-KS -> DfE Y4).',
       stages: [
-        { id: 'colours',   name: 'Colours',                    skill: 'Colours',                   band: 'pre-ks', branch: 'attributes',   homeTip: 'Spot colour pairs on identical things (“Pass the blue mug, not the red mug”).' },
-        { id: 'size',      name: 'Size and pattern',           skill: 'Size and pattern',          band: 'eyfs',   branch: 'attributes',   homeTip: 'Compare size and pattern words side by side (spotty vs stripy socks, tall vs short trees).' },
-        { id: 'states',    name: 'How things look',            skill: 'How things look',           band: 'y1',     branch: 'states',       homeTip: 'Name visible states during the day: wet/dry coat, full/empty glass, muddy/clean boots.' },
-        { id: 'transform', name: 'Choose the describing word', skill: 'Choosing describing words', band: 'y1',     branch: 'attributes',   homeTip: 'Point to an object and ask him to give you one describing word for it.' },
-        { id: 'opposites', name: 'Opposites (adjectives)',     skill: 'Opposites',                 band: 'y1',     branch: 'opposites',    homeTip: 'Play quick opposite tennis: “I say hot, you say… I say tiny, you say…”' },
-        { id: 'upgrade',   name: 'Adjectives in sentences',    skill: 'Adjectives in sentences',   band: 'y2',     branch: 'in-sentence',  homeTip: 'Notice adjectives both before a noun (“a muddy dog”) and after “is” (“the dog is muddy”).' },
-        { id: 'two',       name: 'Two adjectives',             skill: 'Adjectives in sentences',   band: 'y2',     branch: 'two-adj',      homeTip: 'On a walk, describe things with size FIRST, then colour: “a big red bus”, “a tiny white dog”.' },
-        { id: 'detective', name: 'Adjective detective',        skill: 'Spotting adjectives',       band: 'y2',     branch: 'word-class',   homeTip: 'Read a line from a book and ask: “Which word tells us what the thing is like?”' },
-        { id: 'vivid',     name: 'Stronger adjectives',        skill: 'Stronger adjectives',       band: 'y3',     branch: 'synonyms',     homeTip: 'Upgrade everyday words together: “Instead of big, could we say enormous or gigantic?”' },
-        { id: 'compare',   name: 'Comparing things',           skill: 'Comparing things',          band: 'y2',     branch: 'comparatives', homeTip: 'Line up 3 household objects: big, bigger (-er for 2), biggest (-est for 3).' },
-        { id: 'expand',    name: 'Expanded noun phrases',      skill: 'Expanded noun phrases',     band: 'y4',     branch: 'where',        homeTip: 'Add a “where / with” tail after a noun: “the fluffy cat ON the sofa” or “the tall boy WITH a blue hat”.' },
-        { id: 'create',    name: 'Describe the scene',         skill: 'Independent describing',    band: 'y4',     branch: 'composition',  homeTip: 'Look at a favourite photo or comic panel and let him invent one full descriptive sentence.' }
+        { id: 'colours',   name: 'Colours',                    skill: 'Colours',                   band: 'pre-ks', ukCode: 'PKS-W1',       aet: ['aet-comm'], branch: 'attributes',   homeTip: 'Spot colour pairs on identical things (“Pass the blue mug, not the red mug”).' },
+        { id: 'size',      name: 'Size and pattern',           skill: 'Size and pattern',          band: 'eyfs',   ukCode: 'EYFS-W1',      aet: ['aet-comm'], branch: 'attributes',   homeTip: 'Compare size and pattern words side by side (spotty vs stripy socks, tall vs short trees).' },
+        { id: 'states',    name: 'How things look',            skill: 'How things look',           band: 'y1',     ukCode: 'DfE-Y1-W-Adj', aet: ['aet-comm'], branch: 'states',       homeTip: 'Name visible states during the day: wet/dry coat, full/empty glass, muddy/clean boots.' },
+        { id: 'transform', name: 'Choose the describing word', skill: 'Choosing describing words', band: 'y1',     ukCode: 'DfE-Y1-W-Adj', aet: ['aet-comm'], branch: 'attributes',   homeTip: 'Point to an object and ask him to give you one describing word for it.' },
+        { id: 'opposites', name: 'Opposites (adjectives)',     skill: 'Opposites',                 band: 'y1',     ukCode: 'DfE-Y1-W-Adj', aet: ['aet-flex'], branch: 'opposites',    homeTip: 'Play quick opposite tennis: “I say hot, you say… I say tiny, you say…”' },
+        { id: 'upgrade',   name: 'Adjectives in sentences',    skill: 'Adjectives in sentences',   band: 'y2',     ukCode: 'DfE-Y2-W-Adj', aet: ['aet-comm'], branch: 'in-sentence',  homeTip: 'Notice adjectives both before a noun (“a muddy dog”) and after “is” (“the dog is muddy”).' },
+        { id: 'two',       name: 'Two adjectives',             skill: 'Adjectives in sentences',   band: 'y2',     ukCode: 'DfE-Y2-W-Adj', aet: ['aet-learn'],branch: 'two-adj',      homeTip: 'On a walk, describe things with size FIRST, then colour: “a big red bus”, “a tiny white dog”.' },
+        { id: 'detective', name: 'Adjective detective',        skill: 'Spotting adjectives',       band: 'y2',     ukCode: 'DfE-Y2-W-Adj', aet: ['aet-learn'],branch: 'word-class',   homeTip: 'Read a line from a book and ask: “Which word tells us what the thing is like?”' },
+        { id: 'vivid',     name: 'Stronger adjectives',        skill: 'Stronger adjectives',       band: 'y3',     ukCode: 'DfE-Y3-W-Voc', aet: ['aet-comm'], branch: 'synonyms',     homeTip: 'Upgrade everyday words together: “Instead of big, could we say enormous or gigantic?”' },
+        { id: 'compare',   name: 'Comparing things',           skill: 'Comparing things',          band: 'y2',     ukCode: 'DfE-Y2-W-Adj', aet: ['aet-flex'], branch: 'comparatives', homeTip: 'Line up 3 household objects: big, bigger (-er for 2), biggest (-est for 3).' },
+        { id: 'expand',    name: 'Expanded noun phrases',      skill: 'Expanded noun phrases',     band: 'y4',     ukCode: 'DfE-Y4-W-ENP', aet: ['aet-learn'],branch: 'where',        homeTip: 'Add a “where / with” tail after a noun: “the fluffy cat ON the sofa” or “the tall boy WITH a blue hat”.' },
+        { id: 'create',    name: 'Describe the scene',         skill: 'Independent describing',    band: 'y4',     ukCode: 'DfE-Y4-W-ENP', aet: ['aet-comm', 'aet-pfa'], branch: 'composition', homeTip: 'Look at a favourite photo or comic panel and let him invent one full descriptive sentence.' }
       ]
     },
 
@@ -267,8 +430,10 @@
       pathway: 'maths-measure-data',
       kind: 'standalone',
       range: ['eyfs', 'y3'],
+      ukCode: 'DfE-Y2-M-Pat',
+      aet: ['aet-flex', 'aet-learn'],
       nextChapter: 'Sequences & Rules (Year 4–KS3)',
-      summary: 'Visual, repeating, growing, mirror and number patterns across trains, necklaces, tiles and machines.'
+      summary: 'Visual, repeating, growing, mirror and number patterns across trains, necklaces, tiles and machines (EYFS–Y3 + cognitive flexibility).'
     },
 
     'maths/tally-charts.html': {
@@ -277,8 +442,10 @@
       pathway: 'maths-measure-data',
       kind: 'standalone',
       range: ['y1', 'y3'],
+      ukCode: 'DfE-Y2-M-Stat',
+      aet: ['aet-learn', 'aet-pfa'],
       nextChapter: 'Line Graphs & Statistics (Year 4–KS3)',
-      summary: 'Counting in 5s with tally gates, building bar charts, reading scales and comparing amounts.'
+      summary: 'Counting in 5s with tally gates, building bar charts, reading scales and comparing amounts (DfE Y2–Y3 Statistics).'
     },
 
     'reading/reading-detective.html': {
@@ -287,8 +454,10 @@
       pathway: 'english-reading',
       kind: 'standalone',
       range: ['y1', 'y4'],
-      nextChapter: 'Inference & Text Evidence (Year 4–6)',
-      summary: '100 short stories practising literal retrieval, how/why questions, feelings and tapping the sentence that proves the answer.'
+      ukCode: 'DfE-Y3-R-Ev',
+      aet: ['aet-social', 'aet-comm', 'aet-pfa'],
+      nextChapter: 'Inference, Text Evidence & Functional Reading (Year 4–Entry)',
+      summary: '100 short stories practising literal retrieval, how/why questions, characters’ feelings and tapping the sentence that proves the answer.'
     },
 
     'questions/ask-and-find-out.html': {
@@ -297,8 +466,11 @@
       pathway: 'english-reading',
       kind: 'standalone',
       range: ['eyfs', 'y2'],
-      nextChapter: 'Enquiry & Reasoning (Year 3–6)',
-      summary: 'Practises choosing what, where, who and why questions to uncover real answers and spark curiosity.'
+      ukCode: 'EYFS-R-Talk',
+      aet: ['aet-comm', 'aet-social'],
+      feedsInto: ['reading/reading-detective.html'],
+      nextChapter: 'Reading Detective (Year 1–4)',
+      summary: 'Practises choosing what, where, who and why questions to uncover real answers and build functional social curiosity.'
     },
 
     'story-time/story.html': {
@@ -307,6 +479,9 @@
       pathway: 'english-reading',
       kind: 'standalone',
       range: ['eyfs', 'y2'],
+      ukCode: 'DfE-Y1-R-Ret',
+      aet: ['aet-comm', 'aet-social'],
+      feedsInto: ['reading/reading-detective.html'],
       nextChapter: 'Reading Detective (Year 1–4)',
       summary: 'Listen to read-aloud picture books and answer who, what, where, when, why and feelings comprehension questions.'
     },
@@ -317,6 +492,8 @@
       pathway: 'english-reading',
       kind: 'standalone',
       range: ['y1', 'y3'],
+      ukCode: 'DfE-Y2-R-Inf',
+      aet: ['aet-social', 'aet-comm'],
       summary: 'Class book comprehension: finding facts, problems and fixes, feelings and who said it.'
     },
 
@@ -326,6 +503,8 @@
       pathway: 'english-reading',
       kind: 'standalone',
       range: ['y1', 'y3'],
+      ukCode: 'DfE-Y2-R-Inf',
+      aet: ['aet-social', 'aet-comm'],
       summary: 'Class book comprehension: finding facts, problems and fixes, feelings and putting it together.'
     },
 
@@ -334,9 +513,12 @@
       section: 'Science',
       pathway: 'science',
       kind: 'deck',
+      deckSource: 'science/planets-data.js',
       deckTotal: 10,
       range: ['eyfs', 'y3'],
-      nextChapter: 'Living Things, Forces & States of Matter (Year 2–6)',
+      ukCode: 'DfE-S-Space',
+      aet: ['aet-learn'],
+      nextChapter: 'Forces, Materials & States of Matter (Year 3–6)',
       homeTip: 'Spot the Moon at dusk or line up 8 balls/fruits on the table in order from the Sun (Mercury to Neptune).',
       summary: 'Standalone spaced-repetition explorer for the Sun, Moon and eight planets: free exploration plus calm recall of names, order from the Sun, and key features.'
     },
@@ -346,8 +528,11 @@
       section: 'Geography',
       pathway: 'geography',
       kind: 'deck',
+      deckSource: 'geography/world-data.js',
       deckTotal: 19,
       range: ['eyfs', 'y3'],
+      ukCode: 'DfE-G-World',
+      aet: ['aet-learn', 'aet-pfa'],
       nextChapter: 'Maps, Climate, Rivers & Settlements (Year 2–6)',
       homeTip: 'Look at a globe or map together when a country comes up on TV, football or food labels, and point to its continent first.',
       summary: 'Standalone interactive atlas and spaced-repetition explorer covering the 7 continents, 12 key countries and their flags.'
@@ -358,18 +543,21 @@
       section: 'Maths',
       pathway: 'maths-number',
       kind: 'ladder',
+      stageSource: 'maths/place-value-data.js',
       studio: true,
       range: ['y2', 'y4'],
+      aet: ['aet-learn', 'aet-pfa'],
       prereqs: [{ activity: 'maths/addition.html', minStage: 6, label: 'Addition Stage 6' }],
-      nextChapter: 'Fractions, Decimals & Negatives (Year 4–6)',
-      summary: 'Interactive Base-10 blocks and Singapore bar models bridging Year 2 tens-and-ones to Year 4 hundreds, partitioning and missing-part equations.',
+      feedsInto: [],
+      nextChapter: 'Multiplication & Division Arrays (Year 2–4)',
+      summary: 'Interactive Base-10 blocks and Singapore bar models bridging Year 2 tens-and-ones (NCETM 2NPV-1) to Year 4 hundreds, partitioning and missing-part equations (NCETM 3NPV-2, 4AS-1).',
       stages: [
-        { id: 'read-tens',     name: 'Read tens and ones',      skill: 'Place value: tens and ones', band: 'y2', branch: 'tens-ones',    homeTip: 'Bundle 10 spoons or Lego bricks together so he sees 24 as two full tens and four loose ones.' },
-        { id: 'build-tens',    name: 'Build with Base-10',      skill: 'Building tens and ones',     band: 'y2', branch: 'tens-ones',    homeTip: 'Ask him to build numbers like 36 or 52 using tens rods first, then ones.' },
-        { id: 'compare-100',   name: 'Compare 2-digit numbers', skill: 'Comparing to 100',           band: 'y2', branch: 'compare-pv',   homeTip: 'Compare house or bus numbers by checking the tens digit first before the ones.' },
-        { id: 'hundreds',      name: 'Hundreds, tens and ones', skill: 'Place value: to 1000',       band: 'y3', branch: 'hundreds',     homeTip: 'Talk about 3-digit numbers like 245 as 200 + 40 + 5 (expanded form).' },
-        { id: 'bar-whole',     name: 'Bar models: find whole',  skill: 'Bar models: combining',      band: 'y3', branch: 'bar-models',   homeTip: 'Sketch two bars joined side by side to show how two parts combine into one total.' },
-        { id: 'bar-missing',   name: 'Bar models: missing part',skill: 'Bar models: missing part',   band: 'y4', branch: 'bar-models',   homeTip: 'When a whole bar and one part are known, trace the gap together to find the missing part.' }
+        { id: 'read-tens',   name: 'Read tens and ones',       skill: 'Place value: tens and ones', band: 'y2', ukCode: 'NCETM-2NPV-1', aet: ['aet-learn'], branch: 'tens-ones',  homeTip: 'Bundle 10 spoons or Lego bricks together so he sees 24 as two full tens and four loose ones.' },
+        { id: 'build-tens',  name: 'Build with Base-10',       skill: 'Building tens and ones',     band: 'y2', ukCode: 'NCETM-2NPV-1', aet: ['aet-learn'], branch: 'tens-ones',  homeTip: 'Ask him to build numbers like 36 or 52 using tens rods first, then ones.' },
+        { id: 'compare-100', name: 'Compare 2-digit numbers',  skill: 'Comparing to 100',           band: 'y2', ukCode: 'NCETM-2NPV-2', aet: ['aet-flex'],  branch: 'compare-pv', homeTip: 'Compare house or bus numbers by checking the tens digit first before the ones.' },
+        { id: 'hundreds',    name: 'Hundreds, tens and ones',  skill: 'Place value: to 1000',       band: 'y3', ukCode: 'NCETM-3NPV-2', aet: ['aet-learn'], branch: 'hundreds',   homeTip: 'Talk about 3-digit numbers like 245 as 200 + 40 + 5 (expanded form).' },
+        { id: 'bar-whole',   name: 'Bar models: find whole',   skill: 'Bar models: combining',      band: 'y3', ukCode: 'NCETM-3AS-1',  aet: ['aet-learn'], branch: 'bar-models', homeTip: 'Sketch two bars joined side by side to show how two parts combine into one total.' },
+        { id: 'bar-missing', name: 'Bar models: missing part', skill: 'Bar models: missing part',   band: 'y4', ukCode: 'NCETM-4AS-1',  aet: ['aet-learn', 'aet-pfa'], branch: 'bar-models', homeTip: 'When a whole bar and one part are known, trace the gap together to find the missing part.' }
       ]
     },
 
@@ -378,16 +566,19 @@
       section: 'Maths',
       pathway: 'maths-measure-data',
       kind: 'ladder',
+      stageSource: 'maths/coins-data.js',
       range: ['eyfs', 'y3'],
-      nextChapter: 'Timetables, Measures & Conversions (Year 4–6)',
-      summary: 'Practical British money maths from recognising 1p–£2 coins through counting mixed totals, building exact prices in a calm shop tray, and giving simple change.',
+      aet: ['aet-indep', 'aet-pfa'],
+      feedsInto: [],
+      nextChapter: 'Timetables, Measures & Functional Budgeting (Year 4–Entry)',
+      summary: 'Practical British money maths from recognising 1p–£2 coins through counting mixed totals, building exact prices in a calm shop tray, and giving simple change (DfE Y1–Y3 + Entry Functional).',
       stages: [
-        { id: 'spot-coin',   name: 'Meet UK coins',        skill: 'Recognising UK coins',  band: 'eyfs', branch: 'coin-id',     homeTip: 'Sort real 1p, 2p, 5p, 10p, 20p, 50p, £1 and £2 coins by colour, size and edges on the table.' },
-        { id: 'count-small', name: 'Count coins to 20p',   skill: 'Counting coins',        band: 'y1',   branch: 'coin-count',  homeTip: 'Always line coins up biggest value first (10p, then 5p, then 2p, then 1p) before counting on.' },
-        { id: 'pay-exact',   name: 'Pay the exact price',  skill: 'Paying exact amounts',  band: 'y1',   branch: 'coin-pay',    homeTip: 'Play a 2-minute kitchen shop where snacks cost 12p, 15p or 25p and he puts exact coins on a plate.' },
-        { id: 'count-pound', name: 'Count up to £2',       skill: 'Counting to £2',        band: 'y2',   branch: 'coin-count',  homeTip: 'Show that two 50p coins or five 20p coins make £1 (100p).' },
-        { id: 'pay-pound',   name: 'Shop up to £2',        skill: 'Shopping to £2',        band: 'y2',   branch: 'coin-pay',    homeTip: 'Use a £1 coin plus silver coins to build prices like £1.25 or £1.40.' },
-        { id: 'change',      name: 'Give the right change',skill: 'Giving change',         band: 'y3',   branch: 'coin-change', homeTip: 'Count UP from the price to the coin paid (e.g. 35p to 50p: +5p to 40p, +10p to 50p = 15p).' }
+        { id: 'spot-coin',   name: 'Meet UK coins',        skill: 'Recognising UK coins',  band: 'eyfs', ukCode: 'EYFS-M-Coin',  aet: ['aet-indep'], branch: 'coin-id',     homeTip: 'Sort real 1p, 2p, 5p, 10p, 20p, 50p, £1 and £2 coins by colour, size and edges on the table.' },
+        { id: 'count-small', name: 'Count coins to 20p',   skill: 'Counting coins',        band: 'y1',   ukCode: 'DfE-Y1-M-Coin',aet: ['aet-indep'], branch: 'coin-count',  homeTip: 'Always line coins up biggest value first (10p, then 5p, then 2p, then 1p) before counting on.' },
+        { id: 'pay-exact',   name: 'Pay the exact price',  skill: 'Paying exact amounts',  band: 'y1',   ukCode: 'DfE-Y1-M-Coin',aet: ['aet-indep', 'aet-pfa'], branch: 'coin-pay', homeTip: 'Play a 2-minute kitchen shop where snacks cost 12p, 15p or 25p and he puts exact coins on a plate.' },
+        { id: 'count-pound', name: 'Count up to £2',       skill: 'Counting to £2',        band: 'y2',   ukCode: 'DfE-Y2-M-Coin',aet: ['aet-indep'], branch: 'coin-count',  homeTip: 'Show that two 50p coins or five 20p coins make £1 (100p).' },
+        { id: 'pay-pound',   name: 'Shop up to £2',        skill: 'Shopping to £2',        band: 'y2',   ukCode: 'DfE-Y2-M-Coin',aet: ['aet-indep', 'aet-pfa'], branch: 'coin-pay', homeTip: 'Use a £1 coin plus silver coins to build prices like £1.25 or £1.40.' },
+        { id: 'change',      name: 'Give the right change',skill: 'Giving change',         band: 'y3',   ukCode: 'DfE-Y3-M-Coin',aet: ['aet-indep', 'aet-pfa'], branch: 'coin-change', homeTip: 'Count UP from the price to the coin paid (e.g. 35p to 50p: +5p to 40p, +10p to 50p = 15p).' }
       ]
     },
 
@@ -396,8 +587,11 @@
       section: 'Science',
       pathway: 'science',
       kind: 'deck',
+      deckSource: 'science/habitats-data.js',
       deckTotal: 12,
       range: ['eyfs', 'y4'],
+      ukCode: 'DfE-S-Hab',
+      aet: ['aet-learn'],
       nextChapter: 'Forces, Materials & States of Matter (Year 3–6)',
       homeTip: 'Spot one living thing, its shelter and what it eats whenever you walk past a park, garden or pond.',
       summary: 'Standalone interactive visual guide and spaced-repetition deck exploring 12 UK and world habitats, living things, adaptations and simple food chains.'
@@ -419,8 +613,7 @@
     return null;
   }
 
-  /* ---------- 4. SEND-Friendly Mastery State Classification (B Squared / Maintenance Model) ----------
-     Uses recent accuracy, cross-day retention, focus flag, and spaced-repetition box—never just a flat lifetime %. */
+  /* ---------- 6. SEND-Friendly Mastery State Classification (B Squared / Maintenance Model) ---------- */
   var MASTERY_META = {
     'not-started':   { code: 'not-started',   label: 'Not started',        tone: 'muted',  rank: 0 },
     'exploring':     { code: 'exploring',     label: 'Exploring',          tone: 'info',   rank: 1 },
@@ -459,16 +652,38 @@
     return MASTERY_META['building'];
   }
 
-  /* ---------- 5. Whole-Game & Whole-Hub Analytics Builders (for Parent Hub) ---------- */
-  function isoToday() {
+  /* Maps SEND mastery + hint/support ratio onto AET Independence scale (NYD -> Emerging -> Developing -> Achieved) */
+  function independenceStage(opts) {
+    opts = opts || {};
+    var tried = Number(opts.tried) || 0;
+    var pct = opts.pct != null ? Number(opts.pct) : null;
+    var days = Number(opts.days) || 0;
+    var hints = Number(opts.hints) || 0;
+    var passed = !!opts.passed;
+    if (tried === 0 && !passed) return AET_STAGES['nyd'];
+    var hintRate = tried ? (hints / tried) : 0;
+    if ((passed || (tried >= 6 && days >= 2)) && (pct == null || pct >= 82) && hintRate <= 0.15) {
+      return AET_STAGES['achieved'];
+    }
+    if (tried >= 4 && (pct == null || pct >= 68) && hintRate <= 0.35) {
+      return AET_STAGES['developing'];
+    }
+    return AET_STAGES['emerging'];
+  }
+
+  /* ---------- 7. Whole-Game, AET Profile & Whole-Hub Analytics Builders ---------- */
+  function isoToday(refIso) {
+    if (refIso && /^\d{4}-\d{2}-\d{2}/.test(String(refIso))) return String(refIso).slice(0, 10);
     var d = new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
 
-  function daysAgoIso(n) {
-    var d = new Date();
-    d.setDate(d.getDate() - n);
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  function daysAgoIso(n, refIso) {
+    var base = refIso && /^\d{4}-\d{2}-\d{2}/.test(String(refIso))
+      ? new Date(String(refIso).slice(0, 10) + 'T12:00:00Z')
+      : new Date();
+    base.setUTCDate(base.getUTCDate() - n);
+    return base.getUTCFullYear() + '-' + String(base.getUTCMonth() + 1).padStart(2, '0') + '-' + String(base.getUTCDate()).padStart(2, '0');
   }
 
   function summarizeGame(activity, store) {
@@ -485,7 +700,6 @@
       return r && String(r.activity || '').split(/[?#]/)[0] === cleanAct;
     });
 
-    // Aggregate per-skill & per-stage stats from results + analytics rollup
     var skillMap = {};
     var recentAll = [];
     var totalTried = 0, totalFirst = 0, totalImpulsive = 0, totalHints = 0;
@@ -504,7 +718,6 @@
       return tmp.toISOString().slice(0, 10);
     }
 
-    // Seed from permanent analytics rollup if present (survives 600-sitting compaction)
     if (analyticsAll && typeof analyticsAll === 'object') {
       if (Array.isArray(analyticsAll.days)) analyticsAll.days.forEach(function (d) { daySet[d] = 1; });
       if (analyticsAll.weekly && typeof analyticsAll.weekly === 'object') {
@@ -540,7 +753,6 @@
       }
     }
 
-    // If no analytics rollup yet (older saves!), build cleanly from results[]
     var usedResultsForSkills = !analyticsAll || !analyticsAll.skills || Object.keys(analyticsAll.skills).length === 0;
     gameResults.forEach(function (r) {
       if (r.finishedAt) {
@@ -585,7 +797,6 @@
       });
     });
 
-    // Build stage-by-stage breakdown for ladder games
     var stages = [];
     var currentStageNum = prog ? (Number(prog.level) || 1) : 0;
     var currentStageId = prog ? String(prog.sid || '') : '';
@@ -598,18 +809,20 @@
       var progSkills = (prog && prog.skills) || {};
       var progFocus = (prog && prog.focus) || {};
       var skippedIds = (prog && Array.isArray(prog.skipped)) ? prog.skipped : [];
+      var hasMatchingSid = !!(currentStageId && manifest.stages.some(function (s) { return s.id === currentStageId; }));
 
       manifest.stages.forEach(function (stDef, idx) {
         var n = idx + 1;
         var m = mem[stDef.id] || {};
         var ps = progSkills[stDef.id] || {};
         var skFallback = skillMap[stDef.skill] || null;
-        var tried = Number(ps.t) || Number(m.t) || (skFallback && manifest.stages.filter(function (x) { return x.skill === stDef.skill; }).length === 1 ? skFallback.t : 0);
-        var first = Number(ps.f) || Number(m.f) || (skFallback && manifest.stages.filter(function (x) { return x.skill === stDef.skill; }).length === 1 ? skFallback.f : 0);
+        var singleSkill = manifest.stages.filter(function (x) { return x.skill === stDef.skill; }).length === 1;
+        var tried = Number(ps.t) || Number(m.t) || (skFallback && singleSkill ? skFallback.t : 0);
+        var first = Number(ps.f) || Number(m.f) || (skFallback && singleSkill ? skFallback.f : 0);
         var recent = Array.isArray(m.recent) && m.recent.length ? m.recent.slice(-10)
-          : (skFallback && manifest.stages.filter(function (x) { return x.skill === stDef.skill; }).length === 1 ? skFallback.recent.slice(-10) : []);
+          : (skFallback && singleSkill ? skFallback.recent.slice(-10) : []);
         var passed = !!(prog && (prog.expert || n < currentStageNum) && skippedIds.indexOf(stDef.id) < 0);
-        var isCurrent = !!(prog && (stDef.id === currentStageId || (!currentStageId && n === currentStageNum)));
+        var isCurrent = !!(prog && (stDef.id === currentStageId || (!hasMatchingSid && n === currentStageNum)));
         var isFocus = !!(progFocus[stDef.id] && progFocus[stDef.id].active);
         var isSkipped = skippedIds.indexOf(stDef.id) >= 0;
         var daysCount = Array.isArray(m.days) ? m.days.length : (passed ? 1 : 0);
@@ -623,6 +836,20 @@
 
         var recPct = recent.length ? Math.round(100 * recent.reduce(function (a, b) { return a + (b ? 1 : 0); }, 0) / recent.length) : null;
         var allPct = tried ? Math.round(100 * first / tried) : null;
+        var obj = stDef.ukCode ? objectiveInfo(stDef.ukCode) : null;
+        var indep = independenceStage({
+          tried: tried,
+          pct: recPct != null ? recPct : allPct,
+          days: daysCount,
+          hints: skFallback && singleSkill ? skFallback.hints : 0,
+          passed: passed
+        });
+
+        var firstAt = String(m.firstAt || (Array.isArray(m.days) && m.days.length ? m.days[0] : '') || '');
+        var passedAt = String(m.passedAt || '');
+        var masteredAt = String(m.masteredAt || '');
+        var focusEntry = progFocus[stDef.id] || null;
+        var clearedAt = (focusEntry && !focusEntry.active && focusEntry.clearedAt) ? String(focusEntry.clearedAt).slice(0, 10) : '';
 
         var row = {
           n: n,
@@ -632,6 +859,10 @@
           branch: stDef.branch || stDef.id,
           band: stDef.band,
           bandInfo: bandInfo(stDef.band),
+          ukCode: stDef.ukCode || '',
+          ukObjective: obj,
+          aet: Array.isArray(stDef.aet) ? stDef.aet.slice() : [],
+          independence: indep,
           homeTip: stDef.homeTip || '',
           tried: tried,
           first: first,
@@ -641,11 +872,15 @@
           days: daysCount,
           box: box,
           nextDue: m.due || '',
+          firstAt: firstAt,
+          passedAt: passedAt,
+          masteredAt: masteredAt,
+          clearedAt: clearedAt,
           passed: passed,
           current: isCurrent,
           skipped: isSkipped,
           focus: isFocus,
-          focusMeta: isFocus ? progFocus[stDef.id] : null,
+          focusMeta: isFocus ? focusEntry : null,
           state: state
         };
         stages.push(row);
@@ -656,7 +891,8 @@
             name: stDef.name,
             branch: row.branch,
             band: stDef.band,
-            reason: isFocus ? (progFocus[stDef.id].reason || 'Needs steady practice') : 'Slipped in a recent review',
+            ukCode: stDef.ukCode || '',
+            reason: isFocus ? (focusEntry.reason || 'Needs steady practice') : 'Slipped in a recent review',
             recPct: recPct,
             homeTip: stDef.homeTip || ''
           });
@@ -669,7 +905,6 @@
       });
     }
 
-    // Standalone Knowledge Deck (spaced-repetition cards: planets, countries, flags)
     var deckSummary = null;
     if (prog && prog.kind === 'deck' && prog.cards && typeof prog.cards === 'object') {
       var cardIds = Object.keys(prog.cards);
@@ -693,6 +928,7 @@
             name: niceName,
             branch: cid,
             band: manifest ? manifest.range[0] : 'y1',
+            ukCode: (manifest && manifest.ukCode) || '',
             reason: 'Card missed recently (' + recPct + '% recent) — comes back gently',
             recPct: recPct,
             homeTip: (manifest && manifest.homeTip) || ''
@@ -712,7 +948,6 @@
       }
     }
 
-    // Standalone / non-ladder fallback working band
     if (!workingBand && manifest && totalTried > 0) {
       var overallPct = totalTried ? Math.round(100 * totalFirst / totalTried) : 0;
       workingBand = overallPct >= 80 ? manifest.range[1] : manifest.range[0];
@@ -720,7 +955,6 @@
       else if (overallPct >= 70 && totalTried >= 5) highestSecureBand = manifest.range[0];
     }
 
-    // Branch / sub-skill rollups (from ladder state or stage grouping)
     var branchMap = {};
     stages.forEach(function (stRow) {
       var b = branchMap[stRow.branch] || (branchMap[stRow.branch] = { id: stRow.branch, stages: [], t: 0, f: 0, focus: false });
@@ -740,7 +974,6 @@
       });
     }
 
-    // Group tricky error patterns
     var errorCounts = {};
     recentErrors.slice(-30).forEach(function (e) {
       var key = (e.errorType || e.skill || 'General') + '|' + (e.stageId || '');
@@ -758,13 +991,11 @@
     var trickyPatterns = Object.keys(errorCounts).map(function (k) { return errorCounts[k]; })
       .sort(function (a, b) { return b.count - a.count; }).slice(0, 6);
 
-    // Build sorted weekly trend (last 8 weeks)
     var weeks = Object.keys(weeklyMap).sort().slice(-8).map(function (wk) {
       var w = weeklyMap[wk];
       return { week: wk, tried: w.t, first: w.f, pct: w.t ? Math.round(100 * w.f / w.t) : 0, imp: w.imp || 0 };
     });
 
-    // Skills array (sorted by weakest recent first if tried)
     var skills = Object.keys(skillMap).map(function (k) {
       var sm = skillMap[k];
       var recPct = sm.recent.length ? Math.round(100 * sm.recent.reduce(function (a, b) { return a + (b ? 1 : 0); }, 0) / sm.recent.length) : null;
@@ -778,7 +1009,6 @@
       };
     });
 
-    // Reconcile with ladder stage totals when raw results[] has fewer entries (e.g. legacy v2 save or compacted results)
     if (stages.length) {
       var stTried = 0, stFirst = 0, stRecBits = [];
       stages.forEach(function (stRow) {
@@ -810,9 +1040,8 @@
     var activeDays = Object.keys(daySet).sort();
     var weekCut = daysAgoIso(6);
     var daysThisWeek = activeDays.filter(function (d) { return d >= weekCut; }).length;
-    var impulsiveTotal = totalImpulsive + (prog ? (Number(prog.impulsiveCount) || 0) : 0);
+    var impulsiveTotal = Math.max(totalImpulsive, prog ? (Number(prog.impulsiveCount) || 0) : 0);
 
-    // Current stage object & plain-English headline
     var curStageObj = stages.filter(function (x) { return x.current; })[0] || null;
     var masteredCount = stages.filter(function (x) { return x.state.rank >= 5; }).length;
     var headline = '';
@@ -834,7 +1063,6 @@
         (activeDays.length ? ' on ' + activeDays.length + (activeDays.length === 1 ? ' day.' : ' days.') : '.');
     }
 
-    // Home tips: current stage + any focus areas (deduplicated, up to 3)
     var tips = [];
     if (curStageObj && curStageObj.homeTip) tips.push({ title: 'Current stage: ' + curStageObj.name, text: curStageObj.homeTip });
     focusAreas.forEach(function (f) {
@@ -849,12 +1077,23 @@
       tips.push({ title: 'Getting started: ' + manifest.stages[0].name, text: manifest.stages[0].homeTip });
     }
 
+    var gameIndep = independenceStage({
+      tried: totalTried,
+      pct: recentPct != null ? recentPct : allTimePct,
+      days: activeDays.length,
+      hints: totalHints,
+      passed: !!(prog && prog.expert) || (deckSummary && deckSummary.known >= Math.ceil(deckSummary.total * 0.6))
+    });
+
     return {
       activity: cleanAct,
       manifest: manifest,
       title: manifest ? manifest.title : cleanAct,
       section: manifest ? manifest.section : '',
       kind: manifest ? manifest.kind : 'standalone',
+      ukCode: (manifest && manifest.ukCode) || (curStageObj && curStageObj.ukCode) || '',
+      aet: manifest && Array.isArray(manifest.aet) ? manifest.aet.slice() : [],
+      independence: gameIndep,
       started: !!(totalTried > 0 || prog),
       expert: !!(prog && prog.expert),
       currentStage: curStageObj,
@@ -888,6 +1127,255 @@
     };
   }
 
+  /* ---------- 7b. Autism Education Trust (AET) 8-Branch Profile Builder ---------- */
+  function summarizeAET(store, gameReports) {
+    store = store || { results: [], settings: {} };
+    var settings = store.settings || {};
+    var sensory = settings.sensory && typeof settings.sensory === 'object' ? settings.sensory : {};
+    var plan = settings['plan:today'] && typeof settings['plan:today'] === 'object' ? settings['plan:today'] : null;
+
+    var buckets = {};
+    AET_BRANCHES.forEach(function (b) {
+      buckets[b.id] = {
+        id: b.id,
+        name: b.name,
+        pfa: b.pfa,
+        desc: b.desc,
+        tried: 0,
+        first: 0,
+        hints: 0,
+        impulsive: 0,
+        days: {},
+        secureStages: 0,
+        chapters: [],
+        seenChapters: {}
+      };
+    });
+
+    function addChapter(bid, rep) {
+      var bk = buckets[bid];
+      if (!bk || bk.seenChapters[rep.activity]) return;
+      bk.seenChapters[rep.activity] = 1;
+      bk.chapters.push({ activity: rep.activity, title: rep.title, started: rep.started });
+    }
+
+    var totalHubTried = 0, totalHubFirst = 0, totalHubImp = 0, hubDays = {};
+
+    Object.keys(GAMES).forEach(function (act) {
+      var g = GAMES[act];
+      var rep = gameReports[act] || summarizeGame(act, store);
+      totalHubTried += rep.totalTried;
+      totalHubFirst += rep.totalFirst;
+      totalHubImp += rep.impulsiveTotal;
+      rep.activeDays.forEach(function (d) { hubDays[d] = 1; });
+
+      // Attach game-level AET tags
+      (g.aet || []).forEach(function (bid) { addChapter(bid, rep); });
+
+      if (rep.stages.length) {
+        rep.stages.forEach(function (st) {
+          var tags = st.aet && st.aet.length ? st.aet : (g.aet || []);
+          tags.forEach(function (bid) {
+            var bk = buckets[bid];
+            if (!bk) return;
+            addChapter(bid, rep);
+            if (st.tried > 0 || st.passed) {
+              bk.tried += st.tried || (st.passed ? 4 : 0);
+              bk.first += st.first || (st.passed ? 4 : 0);
+              if (st.state.rank >= 5) bk.secureStages++;
+              rep.activeDays.forEach(function (d) { bk.days[d] = 1; });
+            }
+          });
+        });
+      } else if (rep.started) {
+        (g.aet || []).forEach(function (bid) {
+          var bk = buckets[bid];
+          if (!bk) return;
+          bk.tried += rep.totalTried;
+          bk.first += rep.totalFirst;
+          bk.hints += rep.totalHints;
+          if (rep.deckSummary && rep.deckSummary.known >= Math.ceil(rep.deckSummary.total * 0.5)) bk.secureStages++;
+          else if (rep.allTimePct != null && rep.allTimePct >= 80 && rep.totalTried >= 6) bk.secureStages++;
+          rep.activeDays.forEach(function (d) { bk.days[d] = 1; });
+        });
+      }
+    });
+
+    // Build final 8-branch AET profile rows
+    return AET_BRANCHES.map(function (b) {
+      var bk = buckets[b.id];
+      var dayCount = Object.keys(bk.days).length;
+      var pct = bk.tried ? Math.round(100 * bk.first / bk.tried) : null;
+      var stage = independenceStage({
+        tried: bk.tried,
+        pct: pct,
+        days: dayCount,
+        hints: bk.hints,
+        passed: bk.secureStages >= 2
+      });
+      var supportNote = '';
+
+      if (b.id === 'aet-sensory') {
+        var activeSupports = [];
+        if (sensory.voiceRate && Number(sensory.voiceRate) < 0.95) activeSupports.push('0.85× calm voice');
+        if (sensory.sittingLength && Number(sensory.sittingLength) < 10) activeSupports.push(sensory.sittingLength + '-item sittings');
+        if (sensory.calmVisuals) activeSupports.push('extra-calm visuals');
+        if (sensory.spaciousText) activeSupports.push('spacious reading text');
+        if (sensory.readingRuler) activeSupports.push('reading ruler');
+        if (activeSupports.length) {
+          stage = AET_STAGES['developing'];
+          supportNote = 'Active adjustments: ' + activeSupports.join(', ') + '.';
+        } else if (totalHubTried > 0) {
+          stage = AET_STAGES['achieved'];
+          supportNote = 'Accessing standard calm hub settings independently.';
+        } else {
+          stage = AET_STAGES['nyd'];
+          supportNote = 'Sensory Profile ready to tailor whenever needed.';
+        }
+      } else if (b.id === 'aet-reg') {
+        var hubDayCount = Object.keys(hubDays).length;
+        if (totalHubTried === 0) {
+          stage = AET_STAGES['nyd'];
+          supportNote = 'Pacing and calm-focus data builds as he plays.';
+        } else {
+          var impRatio = totalHubTried ? (totalHubImp / (totalHubTried + totalHubImp)) : 0;
+          if (impRatio > 0.15) {
+            stage = AET_STAGES['emerging'];
+            supportNote = totalHubImp + ' calm pause(s) triggered on rapid taps — shorter sittings help.';
+          } else if (impRatio > 0.04 || hubDayCount < 2) {
+            stage = AET_STAGES['developing'];
+            supportNote = 'Mostly steady pacing across ' + totalHubTried + ' items (' + totalHubImp + ' fast-tap pause' + (totalHubImp === 1 ? '' : 's') + ').';
+          } else {
+            stage = AET_STAGES['achieved'];
+            supportNote = 'Sustained calm, unhurried pacing across ' + hubDayCount + ' days (' + totalHubTried + ' items).';
+          }
+        }
+      } else {
+        if (b.id === 'aet-flex' && plan && Array.isArray(plan.steps) && plan.steps.length) {
+          var doneSteps = plan.steps.filter(function (s) { return s && s.done; }).length;
+          supportNote = 'Now & Next active (' + doneSteps + '/' + plan.steps.length + ' done)' +
+            (pct != null ? ' · ' + pct + '% first-try on mixed-rule tasks.' : '.');
+          if (stage.rank === 0 && doneSteps > 0) stage = AET_STAGES['developing'];
+        } else if (bk.tried > 0) {
+          supportNote = pct + '% independent first-try across ' + bk.tried + ' items' +
+            (bk.secureStages ? ' · ' + bk.secureStages + ' secure step' + (bk.secureStages === 1 ? '' : 's') : '') + '.';
+        } else {
+          supportNote = 'Linked to ' + bk.chapters.map(function (c) { return c.title; }).slice(0, 3).join(', ') + '.';
+        }
+      }
+
+      return {
+        id: b.id,
+        name: b.name,
+        pfa: b.pfa,
+        desc: b.desc,
+        stage: stage,
+        pct: pct,
+        tried: bk.tried,
+        days: dayCount,
+        secureStages: bk.secureStages,
+        supportNote: supportNote,
+        chapters: bk.chapters
+      };
+    });
+  }
+
+  /* ---------- 8. Cross-Chapter Progression Graph & Blueprint Self-Validator ---------- */
+  function progressionGraph(store) {
+    store = store || { results: [], settings: {} };
+    var edges = [];
+    var readyNext = [];
+
+    Object.keys(GAMES).forEach(function (act) {
+      var g = GAMES[act];
+      var vis = chapterVisibility(act, store);
+      (g.prereqs || []).forEach(function (pr) {
+        edges.push({ from: pr.activity, to: act, kind: 'unlocks', minStage: pr.minStage || 1, label: pr.label || '' });
+      });
+      (g.supersededBy || []).forEach(function (sup) {
+        edges.push({ from: sup.activity, to: act, kind: 'graduates', minStage: sup.minStage || 1, label: sup.label || '' });
+      });
+      (g.feedsInto || []).forEach(function (target) {
+        edges.push({ from: act, to: target, kind: 'feedsInto', label: g.title + ' → ' + (GAMES[target] ? GAMES[target].title : target) });
+      });
+      if (vis.status === 'active' && !vis.started && g.prereqs && g.prereqs.length) {
+        readyNext.push({ activity: act, title: g.title, reason: 'Newly unlocked from prerequisite progress' });
+      }
+    });
+
+    return { edges: edges, readyNext: readyNext };
+  }
+
+  function validateBlueprint() {
+    var errors = [];
+    var pathwayIds = {};
+    PATHWAYS.forEach(function (p) { pathwayIds[p.id] = 1; });
+
+    Object.keys(GAMES).forEach(function (act) {
+      var g = GAMES[act];
+      if (!pathwayIds[g.pathway]) errors.push(act + ': unknown pathway "' + g.pathway + '"');
+      if (!Array.isArray(g.range) || g.range.length !== 2 || !BAND_MAP[g.range[0]] || !BAND_MAP[g.range[1]]) {
+        errors.push(act + ': invalid range');
+      } else if (bandIndex(g.range[0]) > bandIndex(g.range[1])) {
+        errors.push(act + ': range start exceeds range end');
+      }
+      if (g.ukCode && !OBJECTIVES[g.ukCode]) errors.push(act + ': unknown ukCode "' + g.ukCode + '"');
+      (g.aet || []).forEach(function (a) {
+        if (!AET_MAP[a]) errors.push(act + ': unknown AET branch "' + a + '"');
+      });
+      (g.prereqs || []).forEach(function (pr) {
+        var target = GAMES[pr.activity];
+        if (!target) errors.push(act + ': prereq targets missing game "' + pr.activity + '"');
+        else if (target.stages && pr.minStage > target.stages.length) {
+          errors.push(act + ': prereq minStage ' + pr.minStage + ' exceeds ' + pr.activity + ' stages (' + target.stages.length + ')');
+        }
+      });
+      (g.supersededBy || []).forEach(function (sup) {
+        var target = GAMES[sup.activity];
+        if (!target) errors.push(act + ': supersededBy targets missing game "' + sup.activity + '"');
+        else if (target.stages && sup.minStage > target.stages.length) {
+          errors.push(act + ': supersededBy minStage ' + sup.minStage + ' exceeds ' + sup.activity + ' stages (' + target.stages.length + ')');
+        }
+      });
+      (g.feedsInto || []).forEach(function (fi) {
+        if (!GAMES[fi]) errors.push(act + ': feedsInto targets missing game "' + fi + '"');
+      });
+
+      if (g.kind === 'ladder') {
+        if (!Array.isArray(g.stages) || !g.stages.length) errors.push(act + ': ladder game has no stages[]');
+        var seenIds = {};
+        (g.stages || []).forEach(function (st, idx) {
+          if (!st.id) errors.push(act + ': stage #' + (idx + 1) + ' missing id');
+          if (seenIds[st.id]) errors.push(act + ': duplicate stage id "' + st.id + '"');
+          seenIds[st.id] = 1;
+          if (!BAND_MAP[st.band]) errors.push(act + ' stage ' + st.id + ': unknown band "' + st.band + '"');
+          if (!st.ukCode || !OBJECTIVES[st.ukCode]) errors.push(act + ' stage ' + st.id + ': missing or unknown ukCode "' + st.ukCode + '"');
+          if (!Array.isArray(st.aet) || !st.aet.length) errors.push(act + ' stage ' + st.id + ': missing aet[] tags');
+          (st.aet || []).forEach(function (a) {
+            if (!AET_MAP[a]) errors.push(act + ' stage ' + st.id + ': unknown AET branch "' + a + '"');
+          });
+        });
+      }
+    });
+
+    // Detect cycles in prereqs graph
+    var visiting = {}, visited = {};
+    function dfs(node) {
+      if (visiting[node]) { errors.push('Cycle detected in prereqs involving ' + node); return; }
+      if (visited[node]) return;
+      visiting[node] = 1;
+      var g = GAMES[node];
+      if (g && Array.isArray(g.prereqs)) {
+        g.prereqs.forEach(function (pr) { if (GAMES[pr.activity]) dfs(pr.activity); });
+      }
+      delete visiting[node];
+      visited[node] = 1;
+    }
+    Object.keys(GAMES).forEach(dfs);
+
+    return { ok: errors.length === 0, errors: errors };
+  }
+
   function summarizeHub(store) {
     store = store || { results: [], settings: {} };
     var gameReports = {};
@@ -908,7 +1396,7 @@
         if (s.state.rank >= 5 && s.tried >= 5) {
           allStrengths.push({
             activity: act, gameTitle: rep.title, section: rep.section,
-            name: s.name, band: s.bandInfo.short, pct: s.recPct != null ? s.recPct : s.allPct,
+            name: s.name, band: s.bandInfo.short, ukCode: s.ukCode, pct: s.recPct != null ? s.recPct : s.allPct,
             state: s.state.label, rank: s.state.rank
           });
         }
@@ -918,13 +1406,13 @@
           if (sk.tried >= 5 && (sk.recPct != null ? sk.recPct : sk.allPct) >= 85) {
             allStrengths.push({
               activity: act, gameTitle: rep.title, section: rep.section,
-              name: sk.name, band: rep.workingBand ? rep.workingBand.short : '', pct: sk.recPct != null ? sk.recPct : sk.allPct,
+              name: sk.name, band: rep.workingBand ? rep.workingBand.short : '', ukCode: rep.ukCode, pct: sk.recPct != null ? sk.recPct : sk.allPct,
               state: sk.state.label, rank: sk.state.rank
             });
           } else if (sk.tried >= 4 && (sk.recPct != null ? sk.recPct : sk.allPct) < 65) {
             allFocus.push({
               activity: act, gameTitle: rep.title, section: rep.section,
-              name: sk.name, band: rep.workingBand ? rep.workingBand.id : 'y1',
+              name: sk.name, band: rep.workingBand ? rep.workingBand.id : 'y1', ukCode: rep.ukCode,
               reason: 'Needs steady practice (' + (sk.recPct != null ? sk.recPct : sk.allPct) + '% recently)',
               recPct: sk.recPct
             });
@@ -933,7 +1421,6 @@
       }
     });
 
-    // Weekly totals directly from recent results (accurate for last 7 days, independent of star weighting)
     (store.results || []).forEach(function (r) {
       if (!r || !r.finishedAt || String(r.finishedAt).slice(0, 10) < weekCut) return;
       if (Array.isArray(r.items) && r.items.length) {
@@ -949,7 +1436,6 @@
       }
     });
 
-    // Pathway progression toward GCSE
     var pathways = PATHWAYS.map(function (pw) {
       var highestBand = null;
       var workingBand = null;
@@ -978,12 +1464,15 @@
 
     var activeDaysList = Object.keys(allDays).sort();
     var daysThisWeek = activeDaysList.filter(function (d) { return d >= weekCut; }).length;
-
     allStrengths.sort(function (a, b) { return b.rank - a.rank || (b.pct || 0) - (a.pct || 0); });
 
     return {
       bands: BANDS,
       pathways: pathways,
+      aetProfile: summarizeAET(store, gameReports),
+      aetBranches: AET_BRANCHES,
+      pfaPillars: PFA_PILLARS,
+      progression: progressionGraph(store),
       games: gameReports,
       strengths: allStrengths.slice(0, 6),
       focusAreas: allFocus.slice(0, 6),
@@ -996,9 +1485,7 @@
     };
   }
 
-  /* ---------- 6. Progressive Chapter Visibility & Completed Shelf Engine ----------
-     Determines whether a chapter is 'active', 'completed' (tucked away in the section's
-     Completed shelf), or 'locked' (hidden from child until prerequisites met, unlockable by parent). */
+  /* ---------- 9. Progressive Chapter Visibility & Completed Shelf Engine ---------- */
   function chapterVisibility(activity, store) {
     store = store || { results: [], settings: {} };
     var settings = store.settings || {};
@@ -1008,7 +1495,6 @@
       ? settings['chapters:overrides'] : {};
     var override = overrides[cleanAct] || 'auto';
 
-    // 1. Automatic status from mastery + prerequisites + superseding rules
     function unwrapProg(raw) {
       if (!raw || typeof raw !== 'object') return null;
       return (raw.data && typeof raw.data === 'object') ? raw.data : raw;
@@ -1026,7 +1512,6 @@
       }
     }
 
-    // Check own mastery (expert on ladder or all deck cards mastered)
     var ownCompleted = false;
     if (prog && prog.expert) {
       ownCompleted = true;
@@ -1043,7 +1528,6 @@
       }
     }
 
-    // Check cross-chapter superseding rules (e.g. Addition Stage 8+ supersedes More or Less)
     if (!ownCompleted && manifest && Array.isArray(manifest.supersededBy)) {
       for (var s = 0; s < manifest.supersededBy.length; s++) {
         var sup = manifest.supersededBy[s];
@@ -1099,22 +1583,508 @@
     return { active: active, completed: completed, locked: locked };
   }
 
+  /* ---------- 10. Baseline vs Now & Weekly Learning Story Engine ---------- */
+  function captureBaseline(store, opts) {
+    store = store || { results: [], settings: {} };
+    opts = opts || {};
+    var today = isoToday(opts.today);
+    var label = String(opts.label || 'Starting point snapshot').slice(0, 60);
+    var gamesSnap = {};
+
+    Object.keys(GAMES).forEach(function (act) {
+      var rep = summarizeGame(act, store);
+      if (!rep.started) return;
+      gamesSnap[act] = {
+        at: today,
+        stage: rep.currentStage ? rep.currentStage.n : (rep.expert && rep.stages.length ? rep.stages.length : 1),
+        sid: rep.currentStage ? rep.currentStage.id : '',
+        stageName: rep.currentStage ? rep.currentStage.name : '',
+        expert: !!rep.expert,
+        band: rep.workingBand ? rep.workingBand.id : (rep.manifest ? rep.manifest.range[0] : 'pre-ks'),
+        masteredCount: rep.masteredCount || 0,
+        knownCards: rep.deckSummary ? rep.deckSummary.known : 0,
+        masteredCards: rep.deckSummary ? rep.deckSummary.mastered : 0,
+        accuracyPct: rep.recentPct != null ? rep.recentPct : rep.allTimePct,
+        independence: rep.independence ? rep.independence.code : 'emerging'
+      };
+    });
+
+    return {
+      startedAt: today,
+      label: label,
+      games: gamesSnap
+    };
+  }
+
+  function resolveGameBaseline(act, rep, store) {
+    var settings = (store && store.settings) || {};
+    var hubBase = settings['baseline:v1'] && typeof settings['baseline:v1'] === 'object' ? settings['baseline:v1'] : null;
+    var gBase = hubBase && hubBase.games && hubBase.games[act] ? hubBase.games[act] : null;
+    var progWrap = settings['progress:' + act];
+    var prog = progWrap && progWrap.data && typeof progWrap.data === 'object' ? progWrap.data : null;
+    var pBase = prog && prog.baseline && typeof prog.baseline === 'object' ? prog.baseline : null;
+    var earliestDay = rep.activeDays && rep.activeDays.length ? rep.activeDays[0] : '';
+
+    var at = (gBase && gBase.at) || (pBase && pBase.at) || earliestDay || (hubBase && hubBase.startedAt) || '';
+    var stageNum = (gBase && Number(gBase.stage) > 0) ? Number(gBase.stage)
+      : (pBase && Number(pBase.stage) > 0) ? Number(pBase.stage) : 1;
+    var stageObj = rep.stages && rep.stages.length ? (rep.stages[Math.max(0, Math.min(rep.stages.length - 1, stageNum - 1))] || rep.stages[0]) : null;
+    var bandId = (gBase && gBase.band && BAND_MAP[gBase.band]) ? gBase.band
+      : (stageObj ? stageObj.band : (rep.manifest ? rep.manifest.range[0] : 'pre-ks'));
+    var masteredCount = gBase && gBase.masteredCount != null ? Number(gBase.masteredCount) : Math.max(0, stageNum - 1);
+    var knownCards = gBase && gBase.knownCards != null ? Number(gBase.knownCards)
+      : (pBase && pBase.known != null ? Number(pBase.known) : 0);
+    var masteredCards = gBase && gBase.masteredCards != null ? Number(gBase.masteredCards)
+      : (pBase && pBase.mastered != null ? Number(pBase.mastered) : 0);
+    var accThen = gBase && gBase.accuracyPct != null ? Number(gBase.accuracyPct)
+      : (rep.weeks && rep.weeks.length > 1 ? rep.weeks[0].pct : null);
+    var indepCode = (gBase && gBase.independence && AET_STAGES[gBase.independence]) ? gBase.independence : 'emerging';
+
+    return {
+      at: at,
+      inferred: !gBase && !pBase,
+      stage: stageNum,
+      stageName: (gBase && gBase.stageName) || (stageObj ? stageObj.name : ''),
+      band: bandId,
+      bandInfo: bandInfo(bandId),
+      masteredCount: masteredCount,
+      knownCards: knownCards,
+      masteredCards: masteredCards,
+      accuracyPct: accThen,
+      independence: AET_STAGES[indepCode] || AET_STAGES['emerging']
+    };
+  }
+
+  function learningStory(store, opts) {
+    store = store || { results: [], settings: {} };
+    opts = opts || {};
+    var today = isoToday(opts.today);
+    var win = opts.window === 'month' ? 'month' : (opts.window === 'since-baseline' ? 'since-baseline' : 'week');
+    var settings = store.settings || {};
+    var hubBase = settings['baseline:v1'] && typeof settings['baseline:v1'] === 'object' ? settings['baseline:v1'] : null;
+
+    // Gather all game reports once
+    var gameReports = {};
+    var earliestHubDay = '';
+    Object.keys(GAMES).forEach(function (act) {
+      var rep = summarizeGame(act, store);
+      gameReports[act] = rep;
+      if (rep.activeDays.length && (!earliestHubDay || rep.activeDays[0] < earliestHubDay)) {
+        earliestHubDay = rep.activeDays[0];
+      }
+    });
+
+    var baselineDate = (hubBase && hubBase.startedAt) || earliestHubDay || today;
+    var baselineLabel = (hubBase && hubBase.label) || (earliestHubDay ? 'First recorded session' : 'Not started yet');
+    var sinceDate = win === 'week' ? daysAgoIso(6, today)
+      : (win === 'month' ? daysAgoIso(29, today) : baselineDate);
+    var prevSinceDate = win === 'week' ? daysAgoIso(13, today)
+      : (win === 'month' ? daysAgoIso(59, today) : '');
+    var windowLabel = win === 'week' ? 'Last 7 days'
+      : (win === 'month' ? 'Last 30 days' : 'Since starting point');
+
+    // Window activity stats from results[]
+    var wTried = 0, wFirst = 0, wImp = 0, pTried = 0, pFirst = 0;
+    var wDays = {}, wGames = {};
+    (store.results || []).forEach(function (r) {
+      if (!r || !r.finishedAt) return;
+      var day = String(r.finishedAt).slice(0, 10);
+      if (day > today) return;
+      var act = String(r.activity || '').split(/[?#]/)[0];
+      var inCur = day >= sinceDate;
+      var inPrev = prevSinceDate && day >= prevSinceDate && day < sinceDate;
+      if (!inCur && !inPrev) return;
+
+      var t = 0, f = 0, imp = 0;
+      if (Array.isArray(r.items) && r.items.length) {
+        r.items.forEach(function (it) {
+          if (!it) return;
+          if (it.impulsive) { imp++; return; }
+          t++;
+          if (it.firstTry) f++;
+        });
+      } else {
+        t = Number(r.total) || 0;
+        f = Math.min(t, Number(r.score) || 0);
+      }
+
+      if (inCur) {
+        wTried += t; wFirst += f; wImp += imp;
+        wDays[day] = 1;
+        if (act) wGames[act] = 1;
+      } else if (inPrev) {
+        pTried += t; pFirst += f;
+      }
+    });
+
+    var wAcc = wTried ? Math.round(100 * wFirst / wTried) : null;
+    var pAcc = pTried ? Math.round(100 * pFirst / pTried) : null;
+    var accDelta = (wAcc != null && pAcc != null) ? (wAcc - pAcc) : null;
+
+    // 1. What He Learned (new stages passed/mastered, Focus Areas cleared, new deck cards, strong skills)
+    var learned = [];
+    // 2. Baseline vs Now comparison per started chapter
+    var baselineCompare = [];
+    // 3. What's Struggling Right Now (concept focus areas + tricky patterns + pacing)
+    var struggling = [];
+    // 4. What to Teach Next (exact upcoming stages, focus branches, or newly unlocked chapters)
+    var nextToTeach = [];
+    var nextSeen = {};
+
+    Object.keys(GAMES).forEach(function (act) {
+      var rep = gameReports[act];
+      var progWrap = settings['progress:' + act];
+      var prog = progWrap && progWrap.data && typeof progWrap.data === 'object' ? progWrap.data : null;
+
+      if (rep.started) {
+        var base = resolveGameBaseline(act, rep, store);
+        var nowStageNum = rep.expert && rep.stages.length ? rep.stages.length
+          : (rep.currentStage ? rep.currentStage.n : 1);
+        var nowBand = rep.workingBand || (rep.manifest ? bandInfo(rep.manifest.range[0]) : bandInfo('pre-ks'));
+        var stagesGained = rep.stages.length ? Math.max(0, (rep.masteredCount || 0) - (base.masteredCount || 0)) : 0;
+        if (rep.stages.length && nowStageNum > base.stage) {
+          stagesGained = Math.max(stagesGained, nowStageNum - base.stage);
+        }
+        var cardsGained = rep.deckSummary ? Math.max(0, rep.deckSummary.known - (base.knownCards || 0)) : 0;
+        var bandImproved = nowBand.order > base.bandInfo.order;
+        var indepImproved = rep.independence.rank > base.independence.rank;
+
+        var startDesc = rep.stages.length
+          ? ('Stage ' + base.stage + ': ' + (base.stageName || rep.stages[0].name))
+          : (rep.deckSummary ? (base.knownCards + ' of ' + rep.deckSummary.total + ' cards')
+            : (base.accuracyPct != null ? (base.accuracyPct + '% first-try') : 'First session'));
+        var nowDesc = rep.stages.length
+          ? (rep.expert ? ('All ' + rep.stages.length + ' stages complete') : ('Stage ' + nowStageNum + ': ' + (rep.currentStage ? rep.currentStage.name : '')))
+          : (rep.deckSummary ? (rep.deckSummary.known + ' of ' + rep.deckSummary.total + ' cards known')
+            : ((rep.recentPct != null ? rep.recentPct : rep.allTimePct) != null ? ((rep.recentPct != null ? rep.recentPct : rep.allTimePct) + '% first-try') : 'Practising'));
+
+        var gainedParts = [];
+        if (stagesGained > 0) gainedParts.push('+' + stagesGained + ' ' + (stagesGained === 1 ? 'stage' : 'stages'));
+        if (cardsGained > 0) gainedParts.push('+' + cardsGained + ' new ' + (cardsGained === 1 ? 'card' : 'cards'));
+        if (bandImproved) gainedParts.push(base.bandInfo.short + ' → ' + nowBand.short);
+        if (indepImproved) gainedParts.push(base.independence.short + ' → ' + rep.independence.short);
+        var gainText = gainedParts.length ? gainedParts.join(' · ')
+          : (rep.totalTried >= 5 ? ('Building fluency (' + rep.totalTried + ' items)') : 'Just started');
+
+        baselineCompare.push({
+          activity: act,
+          title: rep.title,
+          section: rep.section,
+          kind: rep.kind,
+          startedAt: base.at,
+          inferred: base.inferred,
+          startLabel: startDesc,
+          startBand: base.bandInfo.short,
+          nowLabel: nowDesc,
+          nowBand: nowBand.short,
+          stagesGained: stagesGained,
+          cardsGained: cardsGained,
+          bandImproved: bandImproved,
+          indepStart: base.independence,
+          indepNow: rep.independence,
+          gainText: gainText,
+          hasGain: stagesGained > 0 || cardsGained > 0 || bandImproved || indepImproved,
+          accuracyNow: rep.recentPct != null ? rep.recentPct : rep.allTimePct
+        });
+
+        // Newly learned ladder stages & cleared Focus Areas within timeframe
+        rep.stages.forEach(function (st) {
+          var focusClearedInWindow = !!(st.clearedAt && st.clearedAt >= sinceDate && st.clearedAt <= today);
+          if (focusClearedInWindow) {
+            learned.push({
+              kind: 'focus-cleared',
+              priority: 4,
+              activity: act,
+              gameTitle: rep.title,
+              section: rep.section,
+              name: st.name + ' (Focus area cleared)',
+              bandShort: st.bandInfo.short,
+              ukCode: st.ukCode,
+              ukTitle: st.ukObjective ? st.ukObjective.title : '',
+              at: st.clearedAt,
+              detail: 'Previously tricky — now cleared cleanly across multiple days!'
+            });
+            return;
+          }
+          var passDate = st.passedAt || st.masteredAt || '';
+          var learnedInWindow = passDate && passDate >= sinceDate && passDate <= today;
+          // In "since-baseline" view, also credit stages passed beyond the starting stage even if legacy save had no passedAt
+          if (!learnedInWindow && win === 'since-baseline' && st.passed && st.n >= base.stage && st.n < nowStageNum) {
+            learnedInWindow = true;
+            passDate = passDate || (st.firstAt || rep.lastPlayedAt.slice(0, 10) || '');
+          }
+          if (learnedInWindow) {
+            learned.push({
+              kind: 'stage',
+              priority: st.masteredAt && st.masteredAt >= sinceDate ? 3 : 2,
+              activity: act,
+              gameTitle: rep.title,
+              section: rep.section,
+              name: st.name,
+              bandShort: st.bandInfo.short,
+              ukCode: st.ukCode,
+              ukTitle: st.ukObjective ? st.ukObjective.title : '',
+              at: passDate,
+              detail: st.state.rank >= 6 ? 'Mastered independently across days' : 'Stage passed & moving into spaced review'
+            });
+          }
+        });
+
+        // Newly learned Knowledge Deck cards in timeframe
+        if (rep.deckSummary && prog && prog.cards) {
+          var newCards = [];
+          Object.keys(prog.cards).forEach(function (cid) {
+            var c = prog.cards[cid];
+            if (!c) return;
+            var hitDate = c.knownAt || c.masteredAt || (Array.isArray(c.days) && c.days.length && c.box >= 2 ? c.days[c.days.length - 1] : '');
+            if (hitDate && hitDate >= sinceDate && hitDate <= today && Number(c.box) >= 2) {
+              newCards.push({ id: cid, at: hitDate });
+            }
+          });
+          if (newCards.length) {
+            var latestCardAt = newCards.map(function (x) { return x.at; }).sort().slice(-1)[0];
+            learned.push({
+              kind: 'deck',
+              priority: 2,
+              activity: act,
+              gameTitle: rep.title,
+              section: rep.section,
+              name: newCards.length + ' new ' + (newCards.length === 1 ? 'card' : 'cards') + ' learned',
+              bandShort: nowBand.short,
+              ukCode: rep.ukCode,
+              ukTitle: rep.ukCode && OBJECTIVES[rep.ukCode] ? OBJECTIVES[rep.ukCode].title : '',
+              at: latestCardAt,
+              detail: rep.deckSummary.known + ' of ' + rep.deckSummary.total + ' cards now recognised confidently'
+            });
+          }
+        }
+
+        // Standalone games active in window with strong mastery
+        if (!rep.stages.length && !rep.deckSummary && wGames[act] && rep.allTimePct != null && rep.allTimePct >= 80 && rep.totalTried >= 4) {
+          learned.push({
+            kind: 'standalone',
+            priority: 1,
+            activity: act,
+            gameTitle: rep.title,
+            section: rep.section,
+            name: rep.title + ' (' + (rep.recentPct != null ? rep.recentPct : rep.allTimePct) + '% first-try)',
+            bandShort: nowBand.short,
+            ukCode: rep.ukCode,
+            ukTitle: rep.ukCode && OBJECTIVES[rep.ukCode] ? OBJECTIVES[rep.ukCode].title : '',
+            at: rep.lastPlayedAt ? rep.lastPlayedAt.slice(0, 10) : today,
+            detail: 'Strong independent comprehension & accuracy this period'
+          });
+        }
+
+        // Struggling items (Focus Areas + Tricky Error Patterns)
+        rep.focusAreas.forEach(function (f) {
+          var pattern = rep.trickyPatterns.filter(function (tp) {
+            return tp.stageId === f.stageId || tp.skill.toLowerCase() === String(f.name || '').toLowerCase();
+          })[0] || null;
+          struggling.push({
+            kind: 'focus',
+            activity: act,
+            gameTitle: rep.title,
+            section: rep.section,
+            name: f.name,
+            bandShort: bandInfo(f.band).short,
+            ukCode: f.ukCode || '',
+            pct: f.recPct,
+            why: f.reason || 'Needs steady practice',
+            examples: pattern && pattern.examples.length ? pattern.examples.slice(0, 2) : [],
+            homeTip: f.homeTip || ''
+          });
+        });
+
+        if (!rep.focusAreas.length && rep.trickyPatterns.length) {
+          var topPat = rep.trickyPatterns[0];
+          if (topPat.count >= 2) {
+            struggling.push({
+              kind: 'pattern',
+              activity: act,
+              gameTitle: rep.title,
+              section: rep.section,
+              name: topPat.errorType ? topPat.errorType.replace(/[-_]+/g, ' ') : topPat.skill,
+              bandShort: nowBand.short,
+              ukCode: rep.ukCode || '',
+              pct: rep.recentPct,
+              why: 'Missed ' + topPat.count + ' times recently',
+              examples: topPat.examples.slice(0, 2),
+              homeTip: (rep.homeTips[0] && rep.homeTips[0].text) || ''
+            });
+          }
+        }
+
+        // Next to Teach: current working stage OR next unmastered stage
+        if (rep.currentStage && !rep.expert) {
+          var cs = rep.currentStage;
+          var key = act + '|' + cs.id;
+          if (!nextSeen[key]) {
+            nextSeen[key] = 1;
+            nextToTeach.push({
+              priority: cs.focus ? 4 : (wGames[act] ? 3 : 2),
+              activity: act,
+              gameTitle: rep.title,
+              section: rep.section,
+              skillName: cs.name,
+              bandShort: cs.bandInfo.short,
+              ukCode: cs.ukCode,
+              ukTitle: cs.ukObjective ? cs.ukObjective.title : '',
+              reason: cs.focus ? 'Active focus area — gentle daily reps help most'
+                : ('Current step (Stage ' + cs.n + ' of ' + rep.stages.length + ')'),
+              homeTip: cs.homeTip || ''
+            });
+          }
+        }
+      }
+    });
+
+    // Also surface newly unlocked chapters in Next to Teach
+    var graph = progressionGraph(store);
+    graph.readyNext.forEach(function (rn) {
+      var g = GAMES[rn.activity];
+      if (!g || nextSeen[rn.activity]) return;
+      nextSeen[rn.activity] = 1;
+      var firstStage = g.stages && g.stages[0] ? g.stages[0] : null;
+      nextToTeach.push({
+        priority: 3,
+        activity: rn.activity,
+        gameTitle: g.title,
+        section: g.section,
+        skillName: firstStage ? firstStage.name : g.title,
+        bandShort: bandInfo(g.range[0]).short,
+        ukCode: (firstStage && firstStage.ukCode) || g.ukCode || '',
+        ukTitle: firstStage && firstStage.ukCode && OBJECTIVES[firstStage.ukCode] ? OBJECTIVES[firstStage.ukCode].title : '',
+        reason: rn.reason,
+        homeTip: (firstStage && firstStage.homeTip) || g.homeTip || ''
+      });
+    });
+
+    // Prioritize focus areas into Next to Teach too if not already listed
+    struggling.forEach(function (st) {
+      var k = st.activity + '|' + st.name;
+      if (st.kind === 'focus' && !nextSeen[k]) {
+        nextSeen[k] = 1;
+        nextToTeach.push({
+          priority: 5,
+          activity: st.activity,
+          gameTitle: st.gameTitle,
+          section: st.section,
+          skillName: st.name,
+          bandShort: st.bandShort,
+          ukCode: st.ukCode,
+          ukTitle: st.ukCode && OBJECTIVES[st.ukCode] ? OBJECTIVES[st.ukCode].title : '',
+          reason: 'Focus area needing gentle reinforcement',
+          homeTip: st.homeTip
+        });
+      }
+    });
+
+    // Sort lists cleanly
+    learned.sort(function (a, b) { return b.priority - a.priority || String(b.at || '').localeCompare(String(a.at || '')); });
+    baselineCompare.sort(function (a, b) {
+      return (b.hasGain ? 1 : 0) - (a.hasGain ? 1 : 0) || b.stagesGained - a.stagesGained || b.cardsGained - a.cardsGained || a.title.localeCompare(b.title);
+    });
+    nextToTeach.sort(function (a, b) { return b.priority - a.priority; });
+
+    // Deduplicate Next to Teach by activity so parent gets varied actionable suggestions (up to 4)
+    var uniqueNext = [];
+    var usedAct = {};
+    nextToTeach.forEach(function (item) {
+      if (uniqueNext.length >= 4 || usedAct[item.activity]) return;
+      usedAct[item.activity] = 1;
+      uniqueNext.push(item);
+    });
+
+    // Build human 5-second headline summary
+    var activeDayCount = Object.keys(wDays).length;
+    var gamesPlayedCount = Object.keys(wGames).length;
+    var headline = '';
+    if (wTried === 0 && baselineCompare.length === 0) {
+      headline = 'No sessions recorded yet. As soon as he plays his first game, his starting point is saved automatically so you can compare where he started against every new skill he learns.';
+    } else if (wTried === 0) {
+      var emptyLead = win === 'since-baseline' ? 'No new sessions logged since his baseline reset' : ('No sessions logged in the ' + windowLabel.toLowerCase() + ' yet');
+      headline = emptyLead + '. Switch to "Since Start" to review his baseline progress across ' + baselineCompare.length + ' started ' + (baselineCompare.length === 1 ? 'chapter' : 'chapters') + '.';
+    } else {
+      var parts = [];
+      var leadPrefix = win === 'since-baseline' ? 'Since his starting point' : ('In the ' + windowLabel.toLowerCase());
+      parts.push(leadPrefix + ', he practised on ' + activeDayCount + ' ' + (activeDayCount === 1 ? 'day' : 'days') + ' across ' + gamesPlayedCount + ' ' + (gamesPlayedCount === 1 ? 'chapter' : 'chapters') + ' (' + wAcc + '% right first time)');
+      if (learned.length) {
+        var topNames = learned.slice(0, 2).map(function (l) { return l.name; }).join(' and ');
+        parts.push('unlocked ' + learned.length + ' new ' + (learned.length === 1 ? 'milestone' : 'milestones') + ' including ' + topNames);
+      } else {
+        parts.push('built steady fluency on ' + wTried + ' items');
+      }
+      if (struggling.length) {
+        parts.push('has ' + struggling.length + ' gentle focus ' + (struggling.length === 1 ? 'area' : 'areas') + ' queued for extra practice');
+      } else {
+        parts.push('has no tricky focus areas holding him back');
+      }
+      headline = parts[0] + ', ' + parts[1] + ', and ' + parts[2] + '.';
+    }
+
+    var pacingNote = '';
+    if (wImp > 0) {
+      pacingNote = 'Fast/rapid tapping happened on ' + wImp + ' ' + (wImp === 1 ? 'item' : 'items') + ' in this period — kept separate from his real understanding so rushing isn’t mistaken for not knowing.';
+    } else if (wTried > 0) {
+      pacingNote = 'Calm, steady pacing throughout this period (no rapid-tap resets).';
+    }
+
+    return {
+      window: win,
+      windowLabel: windowLabel,
+      today: today,
+      sinceDate: sinceDate,
+      baselineDate: baselineDate,
+      baselineLabel: baselineLabel,
+      hasSavedBaseline: !!hubBase,
+      headline: headline,
+      pacingNote: pacingNote,
+      windowStats: {
+        activeDays: activeDayCount,
+        gamesPlayed: gamesPlayedCount,
+        tried: wTried,
+        first: wFirst,
+        accuracyPct: wAcc,
+        prevAccuracyPct: pAcc,
+        accuracyDelta: accDelta,
+        impulsive: wImp
+      },
+      learned: learned.slice(0, 8),
+      baselineCompare: baselineCompare,
+      struggling: struggling.slice(0, 6),
+      nextToTeach: uniqueNext
+    };
+  }
+
   var api = {
-    version: 2,
+    version: 5,
     BANDS: BANDS,
+    PRE_KS_STANDARDS: PRE_KS_STANDARDS,
+    AET_BRANCHES: AET_BRANCHES,
+    AET_STAGES: AET_STAGES,
+    PFA_PILLARS: PFA_PILLARS,
+    OBJECTIVES: OBJECTIVES,
     PATHWAYS: PATHWAYS,
     GAMES: GAMES,
     MASTERY_META: MASTERY_META,
     band: bandInfo,
     bandInfo: bandInfo,
     bandIndex: bandIndex,
+    objective: objectiveInfo,
     game: game,
     stageMeta: stageMeta,
     masteryState: masteryState,
+    independenceStage: independenceStage,
+    summarizeAET: summarizeAET,
     summarizeGame: summarizeGame,
     summarizeHub: summarizeHub,
+    progressionGraph: progressionGraph,
+    validateBlueprint: validateBlueprint,
     chapterVisibility: chapterVisibility,
-    sectionVisibility: sectionVisibility
+    sectionVisibility: sectionVisibility,
+    captureBaseline: captureBaseline,
+    learningStory: learningStory
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -209,8 +209,12 @@
     }) : null;
 
     function activityPath() {
-      if (window.Kit && Kit.activity) return Kit.activity();
-      return '';
+      if (window.Kit && typeof Kit.activity === 'function') return Kit.activity();
+      if (typeof location === 'undefined') return '';
+      var p = String(location.pathname || '').replace(/^\/+/, '').replace(/^Learning-hub\//i, '');
+      if (!p || /\/$/.test(p)) p += 'index.html';
+      else if (!/\.[a-z0-9]+$/i.test(p)) p += '.html';
+      return p;
     }
     function metaFor(stageNum, extra) {
       var stg = stage(stageNum);

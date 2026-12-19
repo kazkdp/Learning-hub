@@ -185,6 +185,7 @@
     /* ---------- Sections & Flat Single-Elevation Panels ---------- */
     .section {
       margin-top: 32px;
+      scroll-margin-top: 72px;
     }
     .section-head {
       display: flex;
@@ -283,7 +284,7 @@
     }
     .band-rail {
       display: grid;
-      grid-template-columns: repeat(11, minmax(0, 1fr));
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 4px;
       margin: 10px 0 12px;
     }
@@ -324,6 +325,161 @@
     }
     .chapter-planned {
       color: var(--subtle);
+    }
+
+    /* ---------- Autism Education Trust (AET) 8-Branch Independence Grid ---------- */
+    .aet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .aet-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .aet-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .aet-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .aet-pfa {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--subtle);
+    }
+    .aet-note {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .aet-links {
+      font-size: 12.5px;
+      color: var(--subtle);
+      margin-top: 2px;
+    }
+    .uk-code {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ---------- Learning Story & Baseline vs Now ---------- */
+    .story-lead {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+    }
+    .story-headline {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.5;
+      max-width: 78ch;
+    }
+    .story-submeta {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+    .story-col {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .story-col-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .story-col-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 10px;
+      min-height: 32px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--accent);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .btn-mini:hover { background: var(--accent-soft); border-color: var(--accent-mid); }
+    .btn-mini[disabled] { background: var(--surface-soft); color: var(--good); border-color: var(--line); cursor: default; }
+    .baseline-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin: 18px 0 10px;
+    }
+    .baseline-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .baseline-confirm {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .example-line {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--muted);
     }
 
     /* ---------- Two-Column Split (Strengths vs Focus Areas) ---------- */
@@ -537,15 +693,19 @@
     }
 
     /* ---------- Responsive ---------- */
+    .story-col, .panel, .aet-card, .kpi, .tip-item, .section { min-width: 0; }
+    @media (max-width: 960px) {
+      .story-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 900px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .split-2 { grid-template-columns: 1fr; }
+      .split-2, .aet-grid { grid-template-columns: 1fr; }
       .band-rail { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .topbar-inner { padding: 10px 12px; gap: 8px; flex-wrap: nowrap; }
-      .brand { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; max-width: 175px; }
-      .topnav { display: none; }
+      .brand { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; max-width: 155px; }
+      .topnav, .hide-sm { display: none; }
       .top-actions { gap: 6px; }
       .top-actions .btn { padding: 7px 10px; min-height: 36px; font-size: 12.5px; }
       .shell { padding: 18px 12px 48px; }
@@ -556,7 +716,11 @@
       .kpi { padding: 12px 14px; }
       .kpi-value { font-size: 21px; }
       .band-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .filter-bar { flex-wrap: wrap; max-width: 100%; }
+      .filter-btn { padding: 6px 10px; font-size: 12.5px; }
+      .plan-add-row select { min-width: 0; width: 100%; }
+      .print-name-input { min-width: 0; width: 100%; max-width: 100%; }
+      .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
       th, td { padding: 10px 10px; font-size: 13px; }
       .bar-track { display: none; }
     }
@@ -623,15 +787,15 @@
     <div class="topbar-inner">
       <a class="brand" href="parent-report.html" id="brandLink">Learning Hub · Parent Report</a>
       <nav class="topnav" aria-label="Report sections">
-        <button type="button" data-nav="overview" class="is-active">Overview</button>
+        <a href="#story" data-jump="story" class="is-active">This Week</a>
         <a href="#planner" data-jump="planner">Now &amp; Next</a>
-        <a href="#pathways" data-jump="pathways">GCSE Spine</a>
+        <a href="#pathways" data-jump="pathways">UK Spine</a>
+        <a href="#aet" data-jump="aet">Autism (AET)</a>
         <a href="#games" data-jump="games">Chapters</a>
-        <a href="#tools" data-jump="tools">Sync &amp; Tools</a>
       </nav>
       <div class="top-actions">
         <a class="btn btn-subtle" href="index.html">Home</a>
-        <button type="button" class="btn btn-primary" id="printBtn">Print SENCO Summary</button>
+        <button type="button" class="btn btn-primary" id="printBtn">Print <span class="hide-sm">SENCO </span>Summary</button>
       </div>
     </div>
   </header>
@@ -660,6 +824,78 @@
       <div class="kpi-grid" id="overviewKpis"></div>
 
       <div id="impulsiveBanner" class="section" hidden></div>
+
+      <section class="section" id="story">
+        <div class="section-head">
+          <div>
+            <h2>Learning Story: Started vs Now</h2>
+            <p class="section-note" id="storyRangeNote">What he has newly learned, where he started vs today, what feels tricky, and what to teach next.</p>
+          </div>
+          <div class="filter-bar no-print" role="group" aria-label="Choose progress timeframe">
+            <button type="button" class="filter-btn" data-story-window="week" aria-pressed="true">This Week</button>
+            <button type="button" class="filter-btn" data-story-window="month" aria-pressed="false">Last 30 Days</button>
+            <button type="button" class="filter-btn" data-story-window="since-baseline" aria-pressed="false">Since Start</button>
+          </div>
+        </div>
+
+        <div class="story-lead">
+          <p class="story-headline" id="storyHeadline">Loading learning summary…</p>
+          <div class="story-submeta" id="storySubmeta"></div>
+        </div>
+
+        <div class="story-grid">
+          <div class="story-col">
+            <div class="story-col-head">
+              <h3>Newly Learned</h3>
+              <span class="section-note num" id="storyLearnedCount"></span>
+            </div>
+            <ul class="list-clean" id="storyLearnedList"></ul>
+          </div>
+          <div class="story-col">
+            <div class="story-col-head">
+              <h3>Tricky Right Now</h3>
+              <span class="section-note num" id="storyStruggleCount"></span>
+            </div>
+            <ul class="list-clean" id="storyStruggleList"></ul>
+          </div>
+          <div class="story-col">
+            <div class="story-col-head">
+              <h3>Teach Next</h3>
+              <span class="section-note" id="storyNextCount">Upcoming skills</span>
+            </div>
+            <ul class="list-clean" id="storyNextList"></ul>
+          </div>
+        </div>
+
+        <div class="baseline-head">
+          <div>
+            <h3>Started vs Now (Baseline Comparison)</h3>
+            <p class="section-note" id="baselineMeta">Comparing his initial starting point against where he is today — ready for parent check-ins and EHCP / SENCO reviews.</p>
+          </div>
+          <button type="button" class="btn no-print" id="openBaselineConfirmBtn">Start New Term Baseline</button>
+        </div>
+
+        <div class="baseline-confirm no-print" id="baselineConfirmBox" hidden>
+          <span>Freeze today’s stages &amp; independence levels as a new term starting point? (All stars, history, and mastered stages stay untouched.)</span>
+          <button type="button" class="btn btn-primary" id="saveBaselineBtn">Save New Baseline</button>
+          <button type="button" class="btn btn-subtle" id="cancelBaselineBtn">Cancel</button>
+        </div>
+
+        <div class="table-wrap" id="baselineTableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Chapter</th>
+                <th>When He Started</th>
+                <th>Where He Is Now</th>
+                <th>Progress Gained</th>
+                <th>Independence (AET)</th>
+              </tr>
+            </thead>
+            <tbody id="baselineBody"></tbody>
+          </table>
+        </div>
+      </section>
 
       <section class="section no-print" id="planner">
         <div class="section-head">
@@ -744,10 +980,18 @@
 
       <section class="section" id="pathways">
         <div class="section-head">
-          <h2>UK Curriculum Spine (Pre-Key Stage to GCSE)</h2>
-          <p class="section-note">Spiky profiles are expected — each subject builds chapter by chapter toward Key Stage 4.</p>
+          <h2>Layer 1 · UK Academic Spine (Pre-Key Stage 1–6 to GCSE)</h2>
+          <p class="section-note">Spiky profiles are expected — each subject tracks official DfE / NCETM / Functional Skills stages independently.</p>
         </div>
         <div class="pathway-list" id="pathwayList"></div>
+      </section>
+
+      <section class="section" id="aet">
+        <div class="section-head">
+          <h2>Layer 2 · Autism &amp; Independence Profile (AET Framework &amp; PfA)</h2>
+          <p class="section-note">Tracks the 8 Autism Education Trust branches by independence and support level — ready for SENCO &amp; EHCP reviews.</p>
+        </div>
+        <div class="aet-grid" id="aetGrid"></div>
       </section>
 
       <section class="section">
@@ -919,15 +1163,16 @@
     </div>
   </main>
 
-  <script src="kit/hub-core.js?v=1"></script>
-  <script src="kit/kit.js?v=12"></script>
-  <script src="kit/curriculum.js?v=2"></script>
+  <script src="kit/hub-core.js?v=2"></script>
+  <script src="kit/kit.js?v=14"></script>
+  <script src="kit/curriculum.js?v=5"></script>
   <script>
     (function () {
       'use strict';
       var esc = Kit.esc;
       var C = window.Curriculum;
       var activeFilter = 'all';
+      var activeStoryWindow = 'week';
       var currentGame = null;
       var hubCache = null;
 
@@ -1001,6 +1246,8 @@
           impEl.hidden = true;
         }
 
+        renderLearningStory();
+
         // Pathways rail (11 UK bands Pre-KS -> GCSE Higher)
         document.getElementById('pathwayList').innerHTML = hub.pathways.map(function (pw) {
           var secureOrder = pw.highestSecureBand ? pw.highestSecureBand.order : -1;
@@ -1034,6 +1281,28 @@
             '<div class="chapter-line">' + chaps + '</div>' +
           '</div>';
         }).join('');
+
+        // Layer 2: Autism Education Trust (AET) 8-Branch Profile
+        var pfaMap = {};
+        (hub.pfaPillars || []).forEach(function (p) { pfaMap[p.id] = p.name; });
+        var aetEl = document.getElementById('aetGrid');
+        if (aetEl && Array.isArray(hub.aetProfile)) {
+          aetEl.innerHTML = hub.aetProfile.map(function (br) {
+            var pfaName = pfaMap[br.pfa] || '';
+            var chapLinks = (br.chapters || []).slice(0, 4).map(function (c) {
+              return '<a href="?game=' + encodeURIComponent(c.activity) + '" data-open-game="' + esc(c.activity) + '">' + esc(c.title) + '</a>';
+            }).join(' · ');
+            return '<div class="aet-card">' +
+              '<div class="aet-head">' +
+                '<div class="aet-name">' + esc(br.name) + '</div>' +
+                '<span class="state-text tone-' + esc(br.stage.tone) + '">' + esc(br.stage.short) + '</span>' +
+              '</div>' +
+              '<div class="aet-pfa">' + (pfaName ? 'PfA: ' + esc(pfaName) + ' · ' : '') + esc(br.stage.label) + '</div>' +
+              '<p class="aet-note">' + esc(br.supportNote) + '</p>' +
+              (chapLinks ? '<div class="aet-links">Evidence from: ' + chapLinks + '</div>' : '') +
+            '</div>';
+          }).join('');
+        }
 
         // Strengths
         var strEl = document.getElementById('strengthsList');
@@ -1084,6 +1353,122 @@
         renderPlanner(hub);
         renderSensoryControls();
         renderGamesTable(hub);
+      }
+
+      /* ---------- Render Learning Story & Baseline vs Now ---------- */
+      function renderLearningStory() {
+        var store = Kit.rawStore();
+        var story = C.learningStory(store, { window: activeStoryWindow });
+        var curPlan = Kit.getPlan();
+        var plannedActs = {};
+        if (curPlan && Array.isArray(curPlan.steps)) {
+          curPlan.steps.forEach(function (st) {
+            if (st && st.activity && !st.done) plannedActs[st.activity] = 1;
+          });
+        }
+
+        document.getElementById('storyHeadline').textContent = story.headline;
+
+        var metaBits = [];
+        metaBits.push('<span>' + esc(story.windowLabel) + ' (from ' + esc(fmtDate(story.sinceDate)) + ')</span>');
+        if (story.windowStats.tried > 0) {
+          metaBits.push('<span class="num">' + story.windowStats.tried + ' items · ' + story.windowStats.accuracyPct + '% first-try</span>');
+          if (story.windowStats.accuracyDelta != null && story.windowStats.accuracyDelta !== 0) {
+            var sign = story.windowStats.accuracyDelta > 0 ? '+' : '';
+            var dTone = story.windowStats.accuracyDelta > 0 ? 'tone-great' : 'tone-warn';
+            metaBits.push('<span class="num ' + dTone + '">' + sign + story.windowStats.accuracyDelta + '% vs prior period</span>');
+          }
+        }
+        if (story.pacingNote) metaBits.push('<span>' + esc(story.pacingNote) + '</span>');
+        document.getElementById('storySubmeta').innerHTML = metaBits.join('<span aria-hidden="true">·</span>');
+
+        // 1. Newly Learned
+        document.getElementById('storyLearnedCount').textContent = story.learned.length ? (story.learned.length + ' new') : 'Building';
+        var lEl = document.getElementById('storyLearnedList');
+        if (story.learned.length) {
+          lEl.innerHTML = story.learned.map(function (item) {
+            return '<li>' +
+              '<div class="item-main">' +
+                '<div class="item-title"><a href="?game=' + encodeURIComponent(item.activity) + '" data-open-game="' + esc(item.activity) + '">' + esc(item.name) + '</a></div>' +
+                '<div class="item-meta">' + esc(item.gameTitle) + ' · ' + esc(item.bandShort) + (item.ukCode ? ' · <span class="uk-code" title="' + esc(item.ukTitle || '') + '">' + esc(item.ukCode) + '</span>' : '') + '</div>' +
+                '<div class="example-line">' + esc(item.detail) + '</div>' +
+              '</div>' +
+              '<div class="item-stat num tone-great">' + esc(item.at ? fmtDate(item.at) : 'New') + '</div>' +
+            '</li>';
+          }).join('');
+        } else {
+          lEl.innerHTML = '<li class="item-meta">' + (story.windowStats.tried > 0
+            ? 'Building steady confidence — newly passed stages, cleared focus areas, and learned cards appear here as he completes them.'
+            : 'Newly mastered stages and skills will appear here automatically as he plays.') + '</li>';
+        }
+
+        // 2. Tricky Right Now
+        document.getElementById('storyStruggleCount').textContent = story.struggling.length ? (story.struggling.length + ' flagged') : 'All clear';
+        var sEl = document.getElementById('storyStruggleList');
+        if (story.struggling.length) {
+          sEl.innerHTML = story.struggling.map(function (item) {
+            var exHtml = item.examples && item.examples.length
+              ? '<div class="example-line">Examples: ' + esc(item.examples.join(' · ')) + '</div>'
+              : '';
+            return '<li>' +
+              '<div class="item-main">' +
+                '<div class="item-title"><a href="?game=' + encodeURIComponent(item.activity) + '" data-open-game="' + esc(item.activity) + '">' + esc(item.name) + '</a></div>' +
+                '<div class="item-meta">' + esc(item.gameTitle) + ' · ' + esc(item.bandShort) + ' · ' + esc(item.why) + '</div>' +
+                exHtml +
+              '</div>' +
+              '<div class="item-stat num tone-warn">' + fmtPct(item.pct) + '</div>' +
+            '</li>';
+          }).join('');
+        } else {
+          sEl.innerHTML = '<li class="item-meta">Nothing is tripping him up right now. Any tricky skill or repeated mistake pattern is flagged here gently and woven into reviews.</li>';
+        }
+
+        // 3. Teach Next (with 1-click Add to Now & Next)
+        var nEl = document.getElementById('storyNextList');
+        if (story.nextToTeach.length) {
+          nEl.innerHTML = story.nextToTeach.map(function (item) {
+            var inPlan = !!plannedActs[item.activity];
+            return '<li>' +
+              '<div class="item-main">' +
+                '<div class="item-title"><a href="?game=' + encodeURIComponent(item.activity) + '" data-open-game="' + esc(item.activity) + '">' + esc(item.skillName) + '</a></div>' +
+                '<div class="item-meta">' + esc(item.gameTitle) + ' · ' + esc(item.bandShort) + ' · ' + esc(item.reason) + '</div>' +
+                (item.ukTitle ? '<div class="example-line">' + esc(item.ukTitle) + '</div>' : '') +
+              '</div>' +
+              '<button type="button" class="btn-mini no-print" data-add-plan="' + esc(item.activity) + '"' + (inPlan ? ' disabled' : '') + '>' +
+                (inPlan ? '✓ In Plan' : '+ Now & Next') +
+              '</button>' +
+            '</li>';
+          }).join('');
+        } else {
+          nEl.innerHTML = '<li class="item-meta">Once he tries a chapter, the exact next UK curriculum step will appear here with a one-click button to add it to Now &amp; Next.</li>';
+        }
+
+        // 4. Started vs Now (Baseline Comparison Table)
+        var baseMeta = document.getElementById('baselineMeta');
+        baseMeta.textContent = story.baselineCompare.length
+          ? (story.baselineLabel + ' · ' + fmtDate(story.baselineDate) + ' compared against today (' + fmtDate(story.today) + ').')
+          : 'His starting point is captured automatically on his very first session in each chapter.';
+
+        var bBody = document.getElementById('baselineBody');
+        if (!story.baselineCompare.length) {
+          bBody.innerHTML = '<tr><td colspan="5" class="empty-state">No chapters started yet — play any game to record his starting baseline automatically.</td></tr>';
+        } else {
+          bBody.innerHTML = story.baselineCompare.map(function (row) {
+            var gainTone = row.hasGain ? 'tone-great' : 'tone-muted';
+            var indepText = row.indepNow.rank > row.indepStart.rank
+              ? (row.indepStart.short + ' → ' + row.indepNow.short)
+              : row.indepNow.short;
+            var indepTone = row.indepNow.tone || 'muted';
+            return '<tr class="clickable" data-open-game="' + esc(row.activity) + '">' +
+              '<td><a href="?game=' + encodeURIComponent(row.activity) + '" data-open-game="' + esc(row.activity) + '" style="font-weight:700;color:var(--ink)">' + esc(row.title) + '</a>' +
+                '<div class="item-meta">' + esc(row.section) + (row.startedAt ? ' · since ' + esc(fmtDate(row.startedAt)) : '') + '</div></td>' +
+              '<td><div>' + esc(row.startLabel) + '</div><div class="item-meta num">' + esc(row.startBand) + '</div></td>' +
+              '<td><div><strong>' + esc(row.nowLabel) + '</strong></div><div class="item-meta num">' + esc(row.nowBand) + (row.accuracyNow != null ? ' · ' + row.accuracyNow + '% recent' : '') + '</div></td>' +
+              '<td><span class="state-text ' + gainTone + '">' + esc(row.gainText) + '</span></td>' +
+              '<td><span class="state-text tone-' + esc(indepTone) + '">' + esc(indepText) + '</span></td>' +
+            '</tr>';
+          }).join('');
+        }
       }
 
       var GAME_EMOJIS = {
@@ -1220,11 +1605,16 @@
         document.getElementById('detailHeadline').textContent = rep.headline;
 
         var rangeStr = rep.rangeInfo ? (rep.rangeInfo[0].name + ' → ' + rep.rangeInfo[1].name) : '';
+        var aetNames = (rep.aet || []).map(function (aid) {
+          var found = (hub.aetBranches || []).filter(function (b) { return b.id === aid; })[0];
+          return found ? found.name : aid;
+        });
         document.getElementById('detailMeta').innerHTML =
           '<span>' + esc(rep.section) + '</span>' +
           '<span aria-hidden="true">·</span>' +
-          '<span>' + (rep.kind === 'ladder' ? 'Progressive ladder' : 'Standalone activity') + '</span>' +
-          (rangeStr ? '<span aria-hidden="true">·</span><span>UK Curriculum: ' + esc(rangeStr) + '</span>' : '');
+          '<span>' + (rep.kind === 'ladder' ? 'Progressive ladder' : rep.kind === 'deck' ? 'Knowledge deck' : 'Standalone activity') + '</span>' +
+          (rangeStr ? '<span aria-hidden="true">·</span><span>UK Curriculum: ' + esc(rangeStr) + '</span>' : '') +
+          (aetNames.length ? '<span aria-hidden="true">·</span><span>AET: ' + esc(aetNames.join(', ')) + '</span>' : '');
 
         var growthNote = (rep.recentPct != null && rep.allTimePct != null)
           ? (rep.recentPct > rep.allTimePct + 4 ? 'Trending up from ' + rep.allTimePct + '% all-time'
@@ -1284,9 +1674,9 @@
         var tbl = document.getElementById('detailStagesTable');
         if (rep.stages.length) {
           document.getElementById('detailStagesHeading').textContent = 'Stage-by-Stage Mastery (' + rep.masteredCount + ' of ' + rep.stages.length + ' secure)';
-          document.getElementById('detailStagesNote').textContent = 'Shows each stage’s UK Band, SEND mastery state, recent vs. all-time accuracy, and spaced review schedule.';
+          document.getElementById('detailStagesNote').textContent = 'Shows each stage’s UK Band, verified DfE/NCETM objective code, SEND mastery & AET independence state, and spaced review schedule.';
           tbl.innerHTML =
-            '<thead><tr><th>#</th><th>Stage</th><th>UK Band</th><th>Mastery State</th><th class="right">Recent</th><th class="right">All-time</th><th class="right">Days</th><th>Next review</th></tr></thead>' +
+            '<thead><tr><th>#</th><th>Stage</th><th>UK Band</th><th>UK Code</th><th>Mastery &amp; Independence</th><th class="right">Recent</th><th class="right">All-time</th><th class="right">Days</th><th>Next review</th></tr></thead>' +
             '<tbody>' + rep.stages.map(function (s) {
               var cls = s.focus ? 'is-focus' : (s.current ? 'is-current' : '');
               var fillCls = s.recPct != null && s.recPct < 65 ? 'is-alert' : (s.recPct != null && s.recPct < 80 ? 'is-warn' : '');
@@ -1294,11 +1684,14 @@
                 ? '<span class="bar-track" aria-hidden="true"><span class="bar-fill ' + fillCls + '" style="width:' + s.recPct + '%"></span></span>'
                 : '';
               var curNote = s.current ? ' · Current' : (s.skipped ? ' · Checking via reviews' : '');
+              var objTitle = s.ukObjective ? (s.ukObjective.framework + ': ' + s.ukObjective.title) : '';
+              var indepNote = s.independence && s.independence.rank > 0 ? ('<div class="item-meta">AET: ' + esc(s.independence.short) + '</div>') : '';
               return '<tr class="' + cls + '">' +
                 '<td class="num">' + s.n + '</td>' +
                 '<td><strong>' + esc(s.name) + '</strong><span class="item-meta">' + esc(curNote) + '</span></td>' +
                 '<td class="num">' + esc(s.bandInfo.short) + '</td>' +
-                '<td><span class="state-text tone-' + esc(s.state.tone) + '">' + esc(s.state.label) + '</span></td>' +
+                '<td><span class="uk-code" title="' + esc(objTitle) + '">' + esc(s.ukCode || '—') + '</span></td>' +
+                '<td><span class="state-text tone-' + esc(s.state.tone) + '">' + esc(s.state.label) + '</span>' + indepNote + '</td>' +
                 '<td class="right num">' + bar + fmtPct(s.recPct) + '</td>' +
                 '<td class="right num">' + (s.tried ? (s.allPct + '% (' + s.first + '/' + s.tried + ')') : '—') + '</td>' +
                 '<td class="right num">' + (s.days || '—') + '</td>' +
@@ -1429,7 +1822,7 @@
             var nextSteps = curPlan.steps.filter(function (_, i) { return i !== idx; });
             if (nextSteps.length) Kit.setPlan(nextSteps, { keepUntilDone: curPlan.keepUntilDone });
             else Kit.clearPlan();
-            if (hubCache) renderPlanner(hubCache);
+            if (hubCache) { renderPlanner(hubCache); renderLearningStory(); }
           }
           return;
         }
@@ -1471,6 +1864,34 @@
           }, 40);
           return;
         }
+        var storyWinBtn = e.target.closest('[data-story-window]');
+        if (storyWinBtn) {
+          activeStoryWindow = storyWinBtn.getAttribute('data-story-window') || 'week';
+          document.querySelectorAll('[data-story-window]').forEach(function (b) {
+            b.setAttribute('aria-pressed', b === storyWinBtn ? 'true' : 'false');
+          });
+          renderLearningStory();
+          return;
+        }
+
+        var addPlanBtn = e.target.closest('[data-add-plan]');
+        if (addPlanBtn && hubCache) {
+          var actToAdd = addPlanBtn.getAttribute('data-add-plan');
+          var gInfo = hubCache.games[actToAdd];
+          if (gInfo) {
+            var curP = Kit.getPlan();
+            var stList = (curP && curP.steps) ? curP.steps.slice() : [];
+            var already = stList.some(function (x) { return x && !x.done && x.activity === actToAdd; });
+            if (!already && stList.length < 4) {
+              stList.push({ activity: actToAdd, href: actToAdd, title: gInfo.title, emoji: GAME_EMOJIS[actToAdd] || '⭐', section: gInfo.section, done: false });
+              Kit.setPlan(stList, { keepUntilDone: !!(curP && curP.keepUntilDone) });
+              renderPlanner(hubCache);
+              renderLearningStory();
+            }
+          }
+          return;
+        }
+
         var flt = e.target.closest('[data-filter]');
         if (flt) {
           activeFilter = flt.getAttribute('data-filter');
@@ -1505,6 +1926,7 @@
         steps.push({ activity: act, href: act, title: g.title, emoji: GAME_EMOJIS[act] || '⭐', section: g.section, done: false });
         Kit.setPlan(steps, { keepUntilDone: !!(cur && cur.keepUntilDone) });
         renderPlanner(hubCache);
+        renderLearningStory();
       });
 
       document.getElementById('planSuggestBtn').addEventListener('click', function () {
@@ -1528,11 +1950,26 @@
         var cur = Kit.getPlan();
         Kit.setPlan(picked, { keepUntilDone: !!(cur && cur.keepUntilDone) });
         renderPlanner(hubCache);
+        renderLearningStory();
       });
 
       document.getElementById('planClearBtn').addEventListener('click', function () {
         Kit.clearPlan();
-        if (hubCache) renderPlanner(hubCache);
+        if (hubCache) { renderPlanner(hubCache); renderLearningStory(); }
+      });
+
+      document.getElementById('openBaselineConfirmBtn').addEventListener('click', function () {
+        var box = document.getElementById('baselineConfirmBox');
+        box.hidden = !box.hidden;
+      });
+      document.getElementById('cancelBaselineBtn').addEventListener('click', function () {
+        document.getElementById('baselineConfirmBox').hidden = true;
+      });
+      document.getElementById('saveBaselineBtn').addEventListener('click', function () {
+        var snap = C.captureBaseline(Kit.rawStore(), { label: 'New term baseline' });
+        Kit.setting('baseline:v1', snap);
+        document.getElementById('baselineConfirmBox').hidden = true;
+        renderLearningStory();
       });
 
       document.getElementById('planKeepToggle').addEventListener('click', function () {
@@ -1594,7 +2031,8 @@
       document.getElementById('mergeSyncBtn').addEventListener('click', function () {
         var res = Kit.applySyncCode(syncBox.value, 'merge');
         if (!res.ok) { saySync(res.error || 'Could not import that sync code.'); return; }
-        saySync('Progress merged cleanly onto this device.');
+        var n = Number(res.added) || 0;
+        saySync('Progress merged cleanly onto this device' + (n > 0 ? ' (' + n + ' new ' + (n === 1 ? 'sitting' : 'sittings') + ' added).' : ' (settings & levels synced).'));
         render();
       });
       document.getElementById('replaceSyncBtn').addEventListener('click', function () {

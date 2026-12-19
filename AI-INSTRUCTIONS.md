@@ -1,13 +1,13 @@
 # Learning Hub – rules for making a game or page
 
-You are making one learning page (a game, quiz or activity) for the Learning Hub, a website where a 10-year-old in the UK learns at home. The hub already does the stars, the saving, the Home button and the bar across the top. Your job is only the game itself. Follow these rules exactly.
+You are making one learning page (a game, quiz or activity) for the Learning Hub, a website where an autistic / SEND learner in the UK learns at home. The hub already does the stars, the saving, the Home button, the sensory profile, the calm tap guard and the bar across the top. Your job is only the game itself. Follow these rules exactly.
 
-## 1. One file, starting like this
+## 1. One file (or clean folder), starting like this
 
-Make one self-contained HTML file (HTML, CSS and JavaScript together; no build step, nothing to install). It must work on a Chromebook and a phone, with touch and a mouse. Start it exactly like this:
+No build step, no server, nothing to install — plain static HTML, CSS and JavaScript that work on GitHub Pages, on a Chromebook (1366×650) and a phone (390×844), with touch and a mouse. Start every game page like this:
 
     <!DOCTYPE html>
-    <html lang="en-GB">
+    <html lang="en-GB" data-root="..">
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,89 +16,115 @@ Make one self-contained HTML file (HTML, CSS and JavaScript together; no build s
       <script src="https://kazkdp.github.io/Learning-hub/kit/stars.js"></script>
       <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
 
-The first script is the hub's star system. The second line keeps the game working if the first can't load (for example in a preview). Keep both lines exactly as they are.
+`kit/stars.js` has **no `?v=N` version number on purpose**. The fallback line keeps the game working in offline previews. Keep both lines intact.
 
-## 2. Stars: one call per question
+### Shared hub scripts (add the ones your game uses, matching current `?v=N` across the repo)
 
-For every question or puzzle, call exactly one of these, once:
+| Script | Purpose | When to load it |
+|---|---|---|
+| `kit/stars.js` | Top bar, star economy, saving, analytics & baseline capture | **Every game** (no `?v=N`) |
+| `kit/hub-core.js?v=N` | Sensory Profile (`0.85×` voice, calm visuals, sitting length), Now & Next, Sync | Every hub & game page |
+| `kit/kit.js?v=N` | Warm British voice packs (`Kit.speak`), press-and-hold `data-grownups`, `Kit.activity()` | Every hub & game page |
+| `kit/guard.js?v=N` | Calm tap guard (settling window, rapid-tap pause, position stereotypy) | Interactive multiple-choice / tapping games |
+| `kit/ladder.js?v=N` | Progressive stages (`Ladder.create`) OR spaced-repetition knowledge decks (`Ladder.createDeck`) | Ladder games & deck explorers |
+| `kit/curriculum.js?v=N` | Official UK curriculum bands (`Pre-KS` → `GCSE H`), DfE/NCETM codes, AET branches, prerequisites | All ladder/deck games, section pages & reports |
+| `kit/coach.js?v=N` | Shared Nightsky frame (cards, demo finger, 👪 panel with UK band & Parent Report link) | Nightsky-style ladder games |
 
-- Right on the FIRST go: `Stars.win('Skill name')`
-- Wrong on the first go (even if right later): `Stars.miss('Skill name')`
+## 2. Stars: fair effort-point economy (one call per question)
 
-That is the star rule for the whole site: one star for each thing right first time. Never call `Stars.win()` for anything else: not for finishing, bonuses, streaks or levels.
+For every question or puzzle, call **exactly one** of these, once:
 
-`'Skill name'` is a short, plain name for what the question practises, like `'Adding up'`, `'Capital cities'` or `'Reading the clock'`. Use the same 3 to 12 names all through the game (one for each kind of question). The grown-ups' page uses them to show what is easy and what is harder.
+- Right on the FIRST go: `Stars.win('Skill name', id, meta)`
+- Wrong on the first go (even if right later): `Stars.miss('Skill name', id, meta)`
 
-If the questions come from a fixed list (the same questions every time), give each one a short id that never changes. Then a question pays a star only once a day:
+### How effort points work (`kit/stars.js`)
 
-    Stars.win('Capital cities', 'france')
-    Stars.miss('Capital cities', 'france')
+The hub uses an **effort-weighted star economy** (`100 effort points = 1 whole star`), banked smoothly across questions and games in the gold charge bar under the star counter:
 
-If the game makes new questions each time, leave the id out.
+- Simple games can still call `Stars.win('Skill name')` with no metadata (defaults to `100` effort points = `1` whole star).
+- Curriculum games pass optional `meta` so quick early-stage taps and harder multi-step KS2/KS3/GCSE questions stay fair, and so the Parent Report can track UK bands, exact mistake examples, and pacing:
 
-When a round or the whole game ends, call `Stars.done()`. The hub shows a small "well done" with the stars won.
+    Stars.win('Count on to 20', null, {
+      band: 'y1',          // UK band id from kit/curriculum.js ('pre-ks', 'eyfs', 'y1'..'y6', 'entry', 'ks3', 'gcse-f', 'gcse-h')
+      stageId: 'counton20',
+      branch: 'counting-on',
+      effort: 80,          // optional explicit effort override (otherwise derived from band)
+      impulsive: false     // true if kit/guard.js flagged a rapid/impulsive tap (kept out of stars & accuracy)
+    });
+
+    Stars.miss('Two adjectives', null, {
+      band: 'y2',
+      stageId: 'two',
+      branch: 'adjective-order',
+      errorType: 'word-order',
+      prompt: 'the soft little cat',
+      impulsive: false
+    });
+
+- **Never** call `Stars.win()` for bonuses, streaks, or level-ups.
+- `'Skill name'` is a short, plain name (3 to 12 consistent names per game) used in the Parent Report.
+- If questions come from a fixed list (same questions every visit), pass a stable `id` (e.g. `'france'`) so each fixed question pays once per day. Leave `id` as `null`/`undefined` for freshly generated questions.
+- When a sitting or full story finishes, call `Stars.done({ kind: 'sitting', tried })` (or `Stars.done({ kind: 'story', storyId })` for a complete story). The hub awards any fair sitting/story completion bonus, ticks off matching **Now & Next** steps automatically, and shows a calm toast.
 
 ## 3. Don't build these – the hub does them
 
-- No star counter, score, points, coins or reward screen of your own, and no sound for winning a star (the hub plays one). "Correct!" and "Well done!" messages are fine.
-- No Home button and no bar at the top. The hub adds a bar 56px tall across the top with Home, the section, the game's name (from your `<title>`) and the stars.
-- Nothing fixed or sticky at the top of the screen (it would sit under the hub's bar). If the game fills the whole screen, make it 56px shorter: `height: calc(100vh - 56px)`.
-- Don't use localStorage, sessionStorage or cookies.
-- The grown-ups button (👪, for settings and progress) must open only with a press-and-hold, so a child can't change his level with one tap. Don't build that yourself: mark the button `data-grownups` and add `<script src="https://kazkdp.github.io/Learning-hub/kit/kit.js"></script>` after the two lines in §1.
+- No star counter, score, points, coins or reward screen of your own, and no sound for winning a star (the hub plays one). Calm "Correct!" / "Well done!" feedback is fine.
+- No Home button and no bar at the top. The hub adds a 56px bar across the top with Home, the section, the game's name (from `<title>`) and the star counter + effort charge bar.
+- Nothing fixed or sticky at the top of the screen (it would sit under the hub's bar). Full-height layouts use `height: calc(100vh - 56px)`.
+- Don't use `localStorage`, `sessionStorage` or cookies directly — always go through `Stars.save()` / `Stars.load()` or `Kit.setting()`.
+- The grown-ups button (`👪`) must open only with a press-and-hold, so a child can't change stages with one tap. Mark the button `data-grownups` and load `kit/kit.js?v=N` — `kit.js` handles the 900ms hold automatically.
+- Respect the hub's **Sensory Profile**: use `Kit.sittingLength()` (5 / 8 / 10) for sitting length, `Kit.speak()` for read-aloud (which applies `0.85×` calm voice speed and warm British audio packs automatically), and let `data-calm` / `data-spacious` / `data-ruler` work cleanly.
 
-## 4. Levels: use the hub's ladder (only if the game has levels)
+## 4. Levels & Knowledge Decks (`kit/ladder.js` + `kit/curriculum.js`)
 
-Every hub game with levels moves on the same way, using the hub's ladder. Add one more line after the two above:
+### Progressive Ladder games (`Ladder.create`)
 
-      <script src="https://kazkdp.github.io/Learning-hub/kit/ladder.js"></script>
-
-Describe the stages (stage 1 must be the very simplest thing; one new idea per stage; 3–4 steps in each, every step changing one thing), then ask the ladder what comes next and tell it how each question went. It saves the level itself (with `Stars.save`), so don't save it yourself.
+Every game with progressive stages uses `kit/ladder.js` (never hand-roll level progression). Describe stages from the very simplest starting point (`Pre-KS` / `EYFS`) upward (one new idea per stage; 3–4 steps per stage):
 
     const ladder = Ladder.create({
       stages: [
         { id: 'small', name: 'Small numbers', skill: 'Adding up', steps: [{ note: 'up to 5' }, { note: 'up to 10' }, { note: 'up to 20' }] },
-        { id: 'tens', name: 'Adding tens', skill: 'Adding tens', steps: [{ note: '10 + 20' }, { note: '30 + 40' }, { note: 'any tens' }] }
+        { id: 'tens',  name: 'Adding tens',   skill: 'Adding tens', steps: [{ note: '10 + 20' }, { note: '30 + 40' }, { note: 'any tens' }] }
       ],
       words: { items: 'sums', expert: 'Adding expert' }
     });
 
     function next() {
       const plan = ladder.next();
-      if (plan.card === 'end')    { Stars.done(); /* show "That's 10! Have a rest, or keep going." */ ladder.newSitting(); return; }
+      if (plan.card === 'end')    { Stars.done(); /* show sitting-end card */ ladder.newSitting(); return; }
       if (plan.card === 'expert') { /* show "Expert! 🏆" once, then carry on */ return; }
-      if (plan.card)              { /* "✨ New kind of puzzle!" + a short demo of plan.stage */ ladder.shown(plan); return; }
-      showQuestion(plan.stage, plan.step, plan);   // make one question for that stage and step
+      if (plan.card)              { /* "✨ New kind of puzzle!" + short demo of plan.stage */ ladder.shown(plan); return; }
+      showQuestion(plan.stage, plan.step, plan);
     }
-    // when the question is solved:
-    const out = ladder.result(plan, rightFirstTime);   // out.note: a line to show, like "⬆️ Moving up to Stage 2!"
+    // when solved:
+    const out = ladder.result(plan, rightFirstTime, { impulsive: isImpulsive });
 
-Mark a stage `same: true` if it's the same idea with bigger numbers (no new demo), `noJump: true` if it is a new idea he may not know yet, and `fluent: true` for the harder, more abstract kinds near the end (they open only once he is fluent). Give every stage an `id` that never changes.
+- Give every stage a permanent `id` that **never changes**, and register the exact same stage IDs in `kit/curriculum.js` (`GAMES['section/page.html']`) with verified UK objective codes (`ukCode`), AET branches (`aet`), and any prerequisite chapters (`prereqs`).
+- Run `node tools/check-curriculum.mjs` to confirm stage IDs, UK codes, AET branches and `?v=N` versions stay 100% synced.
+- Mark stages `same: true` (same idea, bigger numbers), `noJump: true` (brand-new concept), or `fluent: true` (abstract stage requiring cross-day fluency and zero active Focus Areas).
+- Ladder v3 automatically tracks spaced-repetition boxes, non-blocking weak-branch **Focus Areas**, initial starting-point (`baseline`), and per-stage `firstAt`/`passedAt`/`masteredAt` dates for the Parent Report.
 
-If the ladder can't load (some previews), start at the first stage and keep going: `const ladder = window.Ladder ? Ladder.create({ … }) : null;`.
+### Knowledge Deck games (`Ladder.createDeck`)
 
-Without levels, nothing to save. (A game that keeps something else between visits can still use `Stars.save({ … })` and `Stars.load()`.)
+For topic-based explorers without a linear stage ladder (e.g. Solar System, World Explorer, Habitats), use `Ladder.createDeck({ items, sitting })` instead of forcing a fake ladder. It manages Leitner spaced-repetition boxes, tricky cards, baseline snapshots, and `knownAt`/`masteredAt` dates automatically.
 
-## 5. How the games should feel
+### Calm tap protection (`kit/guard.js`)
 
-- Start easy enough for any child who has never met the topic. The ladder (§4) only moves him on when he is confident; give each kind of question plenty of steps.
-- A new kind of question gets a big, clear "New kind of puzzle!" message, then a short demo that plays by itself and obviously says it is a demo, then "Your turn".
-- Wrong answers: no buzzer and no "Wrong!". Grey out the choice and let him try again. Hints point to where to look; they never give the answer.
-- Big buttons (at least 48px tall), plain words, British spelling, calm friendly colours.
-- The full rules for how every hub game looks, levels up, shows how and helps are in `DESIGN-RULES.md` (live copy: https://kazkdp.github.io/Learning-hub/DESIGN-RULES.md). Follow them too. Where it and this file differ, this file wins on the technical parts (stars, saving, the top bar).
+Use `Guard.create()` on choice-based games so accidental double-taps during the settling window are ignored without penalty, and rapid machine-gun tapping triggers a calm non-punitive pause (`impulsive: true` passed to both `Stars.win`/`Stars.miss` and `ladder.result` so rushing never skews levels or accuracy).
 
-## 6. Check it, then tell Kas three things
+## 5. How every game should feel
 
-If you can preview the page, the bar at the top says "Practice" (stars only save once the page is on the hub) and a star flies up to the counter for each thing right first time. In some previews the bar can't load at all; the game must still work without it.
+- Start easy enough for a learner who has never met the topic. Use a clear "New kind of puzzle!" card and a short, obvious self-playing demo before "Your turn".
+- Wrong answers: **no buzzer and no "Wrong!"**. Grey out the choice gently and let him try again. Hints show where to look; they never give away the answer.
+- Big touch targets (at least 48px tall), plain British English, calm low-stimulus colours, and `DESIGN-RULES.md` (🔒 rules belong to Kas). Where `DESIGN-RULES.md` and this file differ on technical plumbing (`Stars`, `Ladder`, `Curriculum`, top bar), this file wins.
 
-When it's finished, tell Kas:
+## 6. Check it before finishing
 
-1. the file name, lowercase with dashes (for example `telling-the-time.html`)
-2. which section it belongs in (Maths, Reading, Story Time, Questions, or a new one such as Geography)
-3. one line for the hub's contents list, in this form:
+1. Run `node --test tools/test-core.mjs`, `node tools/check-curriculum.mjs`, and `node tools/check-all.mjs`.
+2. Play through the game in a real browser on Chromebook (`1366×650`) and phone (`390×844`) sizes with zero console errors.
+3. Add only your game's line to `list.txt` (in `Section | Group | Title | section/page.html | emoji` format) and its row to `AGENTS.md` if it is a new game.
 
-        Maths | Time | Telling the Time | maths/telling-the-time.html | 🕒
-
-## Small example
+## Minimal standalone example
 
     <p>What is the capital of France?</p>
     <button onclick="answer(this, true)">Paris</button>
@@ -107,13 +133,13 @@ When it's finished, tell Kas:
       let missed = false;
       function answer(button, right) {
         if (!right) {
-          if (!missed) Stars.miss('Capital cities', 'france');
+          if (!missed) Stars.miss('Capital cities', 'france', { band: 'y2', prompt: 'Capital of France' });
           missed = true;
-          button.disabled = true;   // grey it out and let him try again
+          button.disabled = true;   // grey it out calmly and let him try again
           return;
         }
-        if (!missed) Stars.win('Capital cities', 'france');
+        if (!missed) Stars.win('Capital cities', 'france', { band: 'y2' });
         missed = false;
-        // say "Correct!" and go on to the next question
+        // calm "Correct!" and move to the next question
       }
     </script>

@@ -133,13 +133,41 @@
   /* Resolve kit/ folder directly from this script's URL so shared assets (e.g. kit/audio)
      always load from the hub root even on older pages that omit data-root="..". */
   var kitBaseUrl = '';
+  var hubRootUrl = '';
   try {
     var curScript = document.currentScript && document.currentScript.src;
+    if (!curScript && typeof document !== 'undefined') {
+      var allScripts = document.getElementsByTagName('script');
+      for (var si = allScripts.length - 1; si >= 0; si--) {
+        if (/\/kit\/kit\.js(?:[?#]|$)/i.test(allScripts[si].src || '')) { curScript = allScripts[si].src; break; }
+      }
+    }
     if (curScript) {
       var kitMatch = String(curScript).match(/^(.*)\/kit\.js(?:[?#].*)?$/);
-      if (kitMatch) kitBaseUrl = kitMatch[1];
+      if (kitMatch) {
+        kitBaseUrl = kitMatch[1];
+        hubRootUrl = new URL('../', kitBaseUrl + '/').href;
+      }
     }
   } catch (e) {}
+
+  /* Relative hub activity path (e.g. "maths/addition.html"), matching kit/stars.js. */
+  function activity() {
+    if (typeof location === 'undefined') return '';
+    var here = String(location.href || '').split('#')[0].split('?')[0];
+    if (hubRootUrl && here.indexOf(hubRootUrl) === 0) {
+      var rel = here.slice(hubRootUrl.length);
+      try { rel = decodeURI(rel); } catch (e) {}
+      if (!rel || /\/$/.test(rel)) rel += 'index.html';
+      else if (!/\.[a-z0-9]+$/i.test(rel)) rel += '.html';
+      return rel.replace(/^\/+/, '');
+    }
+    var p = String(location.pathname || '').replace(/^\/+/, '');
+    p = p.replace(/^Learning-hub\//i, '');
+    if (!p || /\/$/.test(p)) p += 'index.html';
+    else if (!/\.[a-z0-9]+$/i.test(p)) p += '.html';
+    return p;
+  }
 
   /* ---------- Contents list (list.txt) ----------
      "@ Section | picture | short text | link"   describes a section tile
@@ -272,7 +300,9 @@
      Game levels ("progress:" settings) come back too, if the backup is further on.
      Returns how many results were added, or -1 if the file isn't a backup. */
   function importData(backup) {
-    var incoming = backup && backup.data && Array.isArray(backup.data.results) ? backup.data.results : null;
+    var src = (backup && backup.data && Array.isArray(backup.data.results)) ? backup.data
+      : (backup && Array.isArray(backup.results) ? backup : null);
+    var incoming = src ? src.results : null;
     if (!incoming) return -1;
     var data = readStore();
     function keyOf(r) { return r.session ? r.activity + '|session|' + r.session : r.activity + '|' + r.finishedAt; }
@@ -292,7 +322,7 @@
       data.results.push(r);
       added++;
     });
-    var theirSettings = (backup.data && backup.data.settings) || {};
+    var theirSettings = (src && src.settings && typeof src.settings === 'object') ? src.settings : {};
     // The bank: for each activity keep whichever bank reaches further forward in time.
     var theirBank = theirSettings['stars:bank'];
     if (theirBank && typeof theirBank === 'object') {
@@ -326,6 +356,56 @@
       var mineEff = Number(data.settings['stars:effort']) || 0;
       var theirEff = Number(theirSettings['stars:effort']) || 0;
       if (theirEff > mineEff && theirEff < 100) data.settings['stars:effort'] = theirEff;
+    }
+    var theirBase = theirSettings['baseline:v1'];
+    if (theirBase && typeof theirBase === 'object') {
+      var myBase = data.settings['baseline:v1'];
+      if (!myBase || typeof myBase !== 'object') {
+        data.settings['baseline:v1'] = clone(theirBase);
+      } else {
+        if (theirBase.startedAt && (!myBase.startedAt || String(theirBase.startedAt) < String(myBase.startedAt))) {
+          myBase.startedAt = theirBase.startedAt;
+        }
+        if (!myBase.games || typeof myBase.games !== 'object') myBase.games = {};
+        Object.keys(theirBase.games || {}).forEach(function (act) {
+          var tb = theirBase.games[act], mb = myBase.games[act];
+          if (tb && (!mb || (tb.at && (!mb.at || String(tb.at) < String(mb.at))))) {
+            myBase.games[act] = clone(tb);
+          }
+        });
+      }
+    }
+    // Merge Child Sensory Profile (adopt incoming profile when present)
+    if (theirSettings.sensory && typeof theirSettings.sensory === 'object') {
+      data.settings.sensory = Object.assign({}, data.settings.sensory || {}, clone(theirSettings.sensory));
+    }
+    // Merge Now & Next daily plan (prefer newer date; on same date keep whichever has more progress/steps)
+    if (theirSettings['plan:today'] && typeof theirSettings['plan:today'] === 'object' && Array.isArray(theirSettings['plan:today'].steps)) {
+      var tp = theirSettings['plan:today'];
+      var mp = data.settings['plan:today'];
+      var takePlan = !mp || !Array.isArray(mp.steps) || !mp.steps.length;
+      if (!takePlan) {
+        var td = String(tp.date || ''), md = String(mp.date || '');
+        if (td > md) takePlan = true;
+        else if (td === md) {
+          var tDone = tp.steps.filter(function (s) { return s && s.done; }).length;
+          var mDone = mp.steps.filter(function (s) { return s && s.done; }).length;
+          if (tDone > mDone || (tDone === mDone && tp.steps.length > mp.steps.length)) takePlan = true;
+        }
+      }
+      if (takePlan) data.settings['plan:today'] = clone(tp);
+    }
+    // Merge parent chapter visibility overrides (active / completed / locked)
+    if (theirSettings['chapters:overrides'] && typeof theirSettings['chapters:overrides'] === 'object') {
+      var myOv = (data.settings['chapters:overrides'] && typeof data.settings['chapters:overrides'] === 'object')
+        ? data.settings['chapters:overrides'] : {};
+      var theirOv = theirSettings['chapters:overrides'];
+      Object.keys(theirOv).forEach(function (act) {
+        var v = theirOv[act];
+        if (v === 'active' || v === 'completed' || v === 'locked') myOv[act] = v;
+        else if (v === 'auto' && !myOv[act]) myOv[act] = 'auto';
+      });
+      data.settings['chapters:overrides'] = myOv;
     }
     var bankNow = bankOf(data);
     data.results = data.results.filter(function (r) { return !banked(bankNow, r); });
@@ -911,12 +991,17 @@
       applySensory();
       return { ok: true, mode: 'replace', count: dec.data.results.length };
     }
-    var r = importData(JSON.stringify(dec.data));
+    var added = importData({ data: dec.data });
+    if (added < 0) return { ok: false, error: 'Could not merge that sync code.' };
     applySensory();
-    return Object.assign({ ok: true, mode: 'merge' }, r);
+    return { ok: true, mode: 'merge', added: added, count: dec.data.results.length };
   }
 
   /* ---------- Progressive Chapter Visibility (Active vs. Completed Shelf) ---------- */
+  function unwrapProgress(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    return (raw.data && typeof raw.data === 'object') ? Object.assign({}, raw, raw.data) : raw;
+  }
   function localChapterStatus(page, store) {
     var clean = String(page || '').split(/[?#]/)[0];
     if (window.Curriculum && typeof Curriculum.chapterVisibility === 'function') {
@@ -924,15 +1009,15 @@
     }
     var st = (store && store.settings) || {};
     var ov = (st['chapters:overrides'] && st['chapters:overrides'][clean]) || 'auto';
-    var prog = st['progress:' + clean];
+    var prog = unwrapProgress(st['progress:' + clean]);
     var auto = 'active';
     if (prog && prog.expert) auto = 'completed';
     if (clean === 'maths/more-or-less.html') {
-      var addProg = st['progress:maths/addition.html'];
+      var addProg = unwrapProgress(st['progress:maths/addition.html']);
       if (addProg && (addProg.expert || (Number(addProg.level) || 0) >= 8)) auto = 'completed';
     }
     if (clean === 'maths/place-value.html' && !(prog && (Number(prog.level) > 0 || Number(prog.rounds) > 0))) {
-      var addP = st['progress:maths/addition.html'];
+      var addP = unwrapProgress(st['progress:maths/addition.html']);
       if (!addP || (!addP.expert && (Number(addP.level) || 0) < 6)) auto = 'locked';
     }
     var status = (ov === 'active' || ov === 'completed' || ov === 'locked') ? ov : auto;
@@ -1106,6 +1191,7 @@
     esc: esc,
     url: url,
     root: root,
+    activity: activity,
     parseList: parseList,
     loadList: loadList,
     picture: picture,

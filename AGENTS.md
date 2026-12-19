@@ -10,6 +10,7 @@ Several AI agents work here at the same time, usually on different games. These 
 |---|---|
 | What each file and page is | `README.md` |
 | Mission, architecture, confirmed decisions & roadmap | `HANDOVER.md` |
+| UK Curriculum & Autism (AET) Blueprint (official DfE/NCETM/AET codes) | `CURRICULUM-BLUEPRINT.md` |
 | How every game must look, teach, help and reward | `DESIGN-RULES.md` (🔒 = Kas's own rule: ask him before changing it) |
 | Stars, saving, the top bar, the ladder | `AI-INSTRUCTIONS.md` |
 | Story Time question files | `story-time/AI-INSTRUCTIONS.md` |

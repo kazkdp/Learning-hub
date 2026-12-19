@@ -13,14 +13,17 @@ const WorldData = require('../geography/world-data.js');
 /* =========================================================================
    1. CURRICULUM SPINE (Pre-KS -> GCSE Higher) & PARENT ANALYTICS
    ========================================================================= */
-test('Curriculum defines all 11 UK progression bands from Pre-KS to GCSE Higher', () => {
-  assert.equal(Curriculum.BANDS.length, 11);
+test('Curriculum defines all 12 UK progression bands from Pre-KS 1–6 through Entry/Functional to GCSE Higher', () => {
+  assert.equal(Curriculum.BANDS.length, 12);
   assert.equal(Curriculum.BANDS[0].id, 'pre-ks');
   assert.equal(Curriculum.BANDS[Curriculum.BANDS.length - 1].id, 'gcse-h');
-  assert.equal(Curriculum.bandIndex('gcse-h'), 10);
+  assert.equal(Curriculum.bandIndex('entry'), 8);
+  assert.equal(Curriculum.bandIndex('gcse-h'), 11);
+  assert.equal(Curriculum.band('entry').short, 'Entry');
   assert.equal(Curriculum.band('ks3').short, 'KS3');
   assert.equal(Curriculum.band('gcse-f').short, 'GCSE F');
   assert.equal(Curriculum.bandInfo('gcse-h').short, 'GCSE H');
+  assert.equal(Curriculum.PRE_KS_STANDARDS.length, 6);
 });
 
 test('Curriculum maps all 6 GCSE subject pathways and all core live games', () => {
@@ -823,6 +826,294 @@ test('Per-game warm British voice packs exist and have valid manifests and MP3 s
     }
   }
 });
+
+/* =========================================================================
+   11. DUAL-LAYER UK CURRICULUM & AUTISM EDUCATION TRUST (AET) BLUEPRINT
+   ========================================================================= */
+test('Curriculum.validateBlueprint verifies all UK objective codes, AET branches, pathways and DAG prereqs', () => {
+  const res = Curriculum.validateBlueprint();
+  assert.equal(res.ok, true, `Blueprint errors: ${res.errors.join('; ')}`);
+  assert.equal(Curriculum.AET_BRANCHES.length, 8);
+  assert.equal(Curriculum.PFA_PILLARS.length, 4);
+  assert.ok(Object.keys(Curriculum.OBJECTIVES).length >= 30);
+
+  // Entry Level / Functional Skills effort fits cleanly between Y6 and KS3
+  const y6 = StarsCore.effortFor({ band: 'y6' });
+  const entry = StarsCore.effortFor({ band: 'entry' });
+  const ks3 = StarsCore.effortFor({ band: 'ks3' });
+  assert.ok(y6 < entry && entry < ks3, `Expected y6 (${y6}) < entry (${entry}) < ks3 (${ks3})`);
+});
+
+test('Curriculum.summarizeHub computes 8-branch AET Independence Profile & cross-chapter progression graph', () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const store = {
+    v: 1,
+    results: [
+      {
+        activity: 'maths/uk-coins.html',
+        finishedAt: today + 'T10:00:00Z',
+        total: 6,
+        score: 5,
+        items: [
+          { type: 'Recognising UK coins', firstTry: true, stageId: 'spot-coin' },
+          { type: 'Recognising UK coins', firstTry: true, stageId: 'spot-coin' },
+          { type: 'Counting coins', firstTry: true, stageId: 'count-small' },
+          { type: 'Counting coins', firstTry: true, stageId: 'count-small' },
+          { type: 'Counting coins', firstTry: true, stageId: 'count-small' },
+          { type: 'Counting coins', firstTry: false, stageId: 'count-small' }
+        ]
+      }
+    ],
+    settings: {
+      sensory: { voiceRate: 0.85, readingRuler: true, sittingLength: 8 },
+      'plan:today': { date: today, steps: [{ activity: 'maths/uk-coins.html', title: 'UK Coins', done: true }, { activity: 'maths/addition.html', title: 'Addition', done: false }] },
+      'progress:maths/addition.html': {
+        data: { v: 3, level: 6, step: 0, sid: 'counton', skills: { count: { f: 8, t: 8 }, put5: { f: 8, t: 8 } } }
+      },
+      'progress:maths/uk-coins.html': {
+        data: {
+          v: 3, level: 3, step: 0, sid: 'pay-exact',
+          mem: {
+            'spot-coin': { box: 3, t: 8, f: 8, days: ['2026-12-17', today], recent: [1, 1, 1, 1, 1, 1, 1, 1] },
+            'count-small': { box: 2, t: 6, f: 5, days: ['2026-12-18', today], recent: [1, 1, 1, 1, 1, 0] }
+          }
+        }
+      }
+    }
+  };
+
+  const hub = Curriculum.summarizeHub(store);
+  assert.equal(hub.aetProfile.length, 8);
+
+  const indep = hub.aetProfile.find((b) => b.id === 'aet-indep');
+  assert.ok(indep && indep.stage.rank >= 2, 'UK Coins progress should advance AET Independence branch');
+
+  const sensory = hub.aetProfile.find((b) => b.id === 'aet-sensory');
+  assert.equal(sensory.stage.code, 'developing');
+  assert.ok(sensory.supportNote.includes('0.85× calm voice') && sensory.supportNote.includes('reading ruler'));
+
+  const flex = hub.aetProfile.find((b) => b.id === 'aet-flex');
+  assert.ok(flex.supportNote.includes('Now & Next active'));
+
+  // Place Value should appear as newly unlocked via Addition Stage 6 in the progression graph
+  assert.ok(hub.progression.edges.length >= 6);
+  assert.ok(hub.progression.readyNext.some((r) => r.activity === 'maths/place-value.html'));
+});
+
+/* =========================================================================
+   12. BASELINE VS NOW & WEEKLY LEARNING STORY ENGINE
+   ========================================================================= */
+test('Ladder v3 & createDeck automatically record baseline and firstAt/passedAt/masteredAt milestone dates', () => {
+  let day = '2026-12-10';
+  const store = memStorage();
+  const lad = Ladder.create({ stages: makeStages(), storage: store, today: () => day });
+
+  // Pass Stage 1 cleanly through its steps (decline optional jump challenge so Stage 1 itself completes)
+  for (let i = 0; i < 20 && lad.stage === 1; i++) {
+    const p = lad.next();
+    if (p.card) { lad.shown(p); continue; }
+    lad.result(p, p.challenge ? false : true);
+    if (lad.sitting() >= 10) lad.newSitting();
+  }
+
+  assert.equal(lad.stage, 2, 'Should advance cleanly to Stage 2');
+  assert.ok(lad.state.baseline && lad.state.baseline.at === '2026-12-10' && lad.state.baseline.stage === 1);
+  assert.equal(lad.state.mem.s1.firstAt, '2026-12-10');
+  assert.equal(lad.state.mem.s1.passedAt, '2026-12-10');
+
+  // Review Stage 1 on a later day -> reaches box >= 3 across 2 days -> stamps masteredAt
+  day = '2026-12-14';
+  lad.result({ stage: 1, step: 2, review: true }, true);
+  assert.equal(lad.state.mem.s1.masteredAt, '2026-12-14');
+
+  // Reloading preserves baseline and milestone dates
+  const lad2 = Ladder.create({ stages: makeStages(), storage: store, today: () => day });
+  assert.equal(lad2.state.baseline.at, '2026-12-10');
+  assert.equal(lad2.state.mem.s1.passedAt, '2026-12-10');
+  assert.equal(lad2.state.mem.s1.masteredAt, '2026-12-14');
+
+  // Deck stamps baseline, firstAt, knownAt, masteredAt
+  const deckStore = memStorage();
+  const deck = Ladder.createDeck({
+    items: [{ id: 'earth', name: 'Earth' }, { id: 'mars', name: 'Mars' }],
+    storage: deckStore,
+    today: () => day
+  });
+  deck.result({ item: { id: 'earth', name: 'Earth' } }, true); // box 1
+  deck.result({ item: { id: 'earth', name: 'Earth' } }, true); // box 2 -> knownAt
+  deck.result({ item: { id: 'earth', name: 'Earth' } }, true); // box 3 -> masteredAt
+  assert.equal(deck.state.baseline.at, '2026-12-14');
+  assert.equal(deck.state.cards.earth.firstAt, '2026-12-14');
+  assert.equal(deck.state.cards.earth.knownAt, '2026-12-14');
+  assert.equal(deck.state.cards.earth.masteredAt, '2026-12-14');
+});
+
+test('Curriculum.learningStory & captureBaseline summarize Started vs Now, Newly Learned, Struggling, and Teach Next accurately', () => {
+  // 1. Clean empty state
+  const emptyStory = Curriculum.learningStory({ v: 1, results: [], settings: {} }, { window: 'week', today: '2026-12-19' });
+  assert.equal(emptyStory.learned.length, 0);
+  assert.equal(emptyStory.baselineCompare.length, 0);
+  assert.ok(emptyStory.headline.includes('No sessions recorded yet'));
+
+  // 2. Populated 2-week journey
+  const store = {
+    v: 1,
+    results: [
+      {
+        activity: 'maths/addition.html',
+        finishedAt: '2026-12-08T10:00:00Z',
+        total: 6, score: 4,
+        items: [
+          { type: 'Count & join', firstTry: true },
+          { type: 'Count & join', firstTry: true },
+          { type: 'Count & join', firstTry: false },
+          { type: 'Count & join', firstTry: true },
+          { type: 'Count & join', firstTry: false },
+          { type: 'Count & join', firstTry: true }
+        ]
+      },
+      {
+        activity: 'maths/addition.html',
+        finishedAt: '2026-12-17T10:00:00Z',
+        total: 6, score: 6,
+        items: [
+          { type: 'Make 10', firstTry: true },
+          { type: 'Make 10', firstTry: true },
+          { type: 'Make 10', firstTry: true },
+          { type: 'Make 10', firstTry: true },
+          { type: 'Make 10', firstTry: true },
+          { type: 'Make 10', firstTry: true }
+        ]
+      },
+      {
+        activity: 'writing/describing-studio.html',
+        finishedAt: '2026-12-18T11:00:00Z',
+        total: 5, score: 3,
+        items: [
+          { type: 'Two describing words', firstTry: false, stageId: 'two', errorType: 'word-order', prompt: 'the soft little cat' },
+          { type: 'Two describing words', firstTry: false, stageId: 'two', errorType: 'word-order', prompt: 'the muddy brown dog' },
+          { type: 'Opposites', firstTry: true, stageId: 'opposites' },
+          { type: 'Opposites', firstTry: true, stageId: 'opposites' },
+          { type: 'Opposites', firstTry: true, stageId: 'opposites' }
+        ]
+      }
+    ],
+    settings: {
+      'baseline:v1': {
+        startedAt: '2026-12-08',
+        label: 'Initial starting point',
+        games: {
+          'maths/addition.html': { at: '2026-12-08', stage: 1, sid: 'count', band: 'pre-ks', masteredCount: 0, independence: 'emerging' },
+          'writing/describing-studio.html': { at: '2026-12-08', stage: 4, sid: 'transform', band: 'y1', masteredCount: 3, independence: 'emerging' }
+        }
+      },
+      'progress:maths/addition.html': {
+        data: {
+          v: 3, level: 7, sid: 'counton20', step: 0,
+          mem: {
+            count: { box: 3, t: 8, f: 8, days: ['2026-12-08', '2026-12-10'], recent: [1, 1, 1, 1, 1, 1], firstAt: '2026-12-08', passedAt: '2026-12-08', masteredAt: '2026-12-10' },
+            counton: { box: 2, t: 10, f: 9, days: ['2026-12-16', '2026-12-17'], recent: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0], firstAt: '2026-12-16', passedAt: '2026-12-17' }
+          },
+          focus: {
+            put10: { active: false, reason: 'Slipped earlier', since: '2026-12-11', clearedAt: '2026-12-16' }
+          }
+        }
+      },
+      'progress:writing/describing-studio.html': {
+        data: {
+          v: 3, level: 8, sid: 'detective', step: 0,
+          mem: {
+            opposites: { box: 3, t: 10, f: 9, days: ['2026-12-14', '2026-12-18'], recent: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0], firstAt: '2026-12-14', passedAt: '2026-12-18', masteredAt: '2026-12-18' },
+            two: { box: 1, t: 12, f: 5, days: ['2026-12-18'], recent: [0, 1, 0, 0, 1, 0], firstAt: '2026-12-15' }
+          },
+          focus: {
+            two: { active: true, reason: 'Tricky branch — kept in priority practice', since: '2026-12-18' }
+          }
+        }
+      }
+    }
+  };
+
+  const weekStory = Curriculum.learningStory(store, { window: 'week', today: '2026-12-19' });
+  assert.equal(weekStory.windowStats.activeDays, 2);
+  assert.equal(weekStory.windowStats.tried, 11);
+  assert.ok(weekStory.windowStats.accuracyDelta > 0, 'Accuracy improved vs prior week');
+  assert.ok(weekStory.learned.some((x) => x.kind === 'focus-cleared'), 'Cleared focus area should appear in Newly Learned');
+  assert.ok(weekStory.learned.some((x) => x.activity === 'maths/addition.html' && x.kind === 'stage'), 'Newly passed Addition stage appears in This Week');
+  assert.ok(!weekStory.learned.some((x) => x.name === 'Count together (up to 5)'), 'Old Dec 8 pass should not appear in 7-day window');
+
+  // Since Start includes baseline comparison & earlier passes
+  const fullStory = Curriculum.learningStory(store, { window: 'since-baseline', today: '2026-12-19' });
+  const addRow = fullStory.baselineCompare.find((r) => r.activity === 'maths/addition.html');
+  assert.ok(addRow && addRow.stagesGained >= 6 && addRow.bandImproved, 'Addition should show +6 stages & Pre-KS -> Y1 jump');
+
+  // Struggling includes Describing Studio 'two' with real prompt examples
+  const struggle = weekStory.struggling.find((s) => s.activity === 'writing/describing-studio.html');
+  assert.ok(struggle && struggle.examples.length >= 1, 'Struggling should include concrete prompt examples');
+
+  // Next to Teach surfaces actionable upcoming skills & newly unlocked Place Value
+  assert.ok(weekStory.nextToTeach.length >= 2);
+  assert.ok(weekStory.nextToTeach.some((n) => n.activity === 'maths/place-value.html' || n.activity === 'writing/describing-studio.html'));
+
+  // captureBaseline freezes current state cleanly for a new term
+  const snap = Curriculum.captureBaseline(store, { label: 'Spring term', today: '2026-12-19' });
+  assert.equal(snap.startedAt, '2026-12-19');
+  assert.equal(snap.games['maths/addition.html'].stage, 7);
+});
+
+/* =========================================================================
+   13. SYNC CODE BANKING/MERGE, IMPULSIVE NON-DOUBLE-COUNT & KIT HELPERS
+   ========================================================================= */
+test('HubCore.encodeSyncCode banks sittings beyond 250 into stars:bank without losing stars', () => {
+  const HubCore = require('../kit/hub-core.js');
+  const results = [];
+  for (let i = 0; i < 270; i++) {
+    const d = new Date(Date.UTC(2026, 0, 1 + i)).toISOString();
+    results.push({ activity: 'maths/addition.html', title: 'Addition', score: 2, total: 10, adds: true, finishedAt: d });
+  }
+  const store = { v: 1, results, settings: { sensory: { voiceRate: 0.85, calmVisuals: true } } };
+  const code = HubCore.encodeSyncCode(store);
+  const dec = HubCore.decodeSyncCode(code);
+  assert.equal(dec.ok, true);
+  assert.equal(dec.data.results.length, 250);
+  const bank = dec.data.settings['stars:bank']['maths/addition.html'];
+  assert.ok(bank, 'Dropped 20 sittings must be banked into stars:bank');
+  assert.equal(bank.times, 20);
+  assert.equal(bank.sum, 40);
+  assert.equal(bank.adds, true);
+  const keptStars = dec.data.results.reduce((s, r) => s + r.score, 0);
+  assert.equal(bank.sum + keptStars, 540, 'Total stars across banked + kept must equal original 540');
+});
+
+test('Curriculum.summarizeGame does not double-count impulsive taps logged in both results and ladder progress', () => {
+  const store = {
+    v: 1,
+    results: [
+      {
+        activity: 'maths/addition.html',
+        finishedAt: '2026-12-18T10:00:00Z',
+        total: 5, score: 3,
+        items: [
+          { type: 'Counting', firstTry: true },
+          { type: 'Counting', firstTry: true },
+          { type: 'Counting', firstTry: true },
+          { type: 'Counting', firstTry: false, impulsive: true },
+          { type: 'Counting', firstTry: false, impulsive: true }
+        ]
+      }
+    ],
+    settings: {
+      'progress:maths/addition.html': {
+        rounds: 5,
+        data: { v: 3, level: 2, sid: 'put5', impulsiveCount: 2, mem: {} }
+      }
+    }
+  };
+  const rep = Curriculum.summarizeGame('maths/addition.html', store);
+  assert.equal(rep.impulsiveTotal, 2, 'Should take max(results, prog.impulsiveCount) = 2 instead of summing to 4');
+});
+
+
 
 
 

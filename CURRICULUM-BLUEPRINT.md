@@ -1,0 +1,84 @@
+# UK Curriculum & Autism (AET) Blueprint
+
+This is the single source of truth for how every Learning Hub chapter connects to official **UK statutory education frameworks** and **autism / SEND progression**.
+
+Read this **before designing or coding any new chapter**. Every live game is verified automatically against `kit/curriculum.js` by `node tools/check-curriculum.mjs` (also run by `node tools/check-all.mjs`).
+
+---
+
+## 1. Why a Dual-Layer Blueprint? (The Spiky Profile)
+
+Autistic learners rarely progress in a straight, age-based line. A child can be secure at Year 4 in Maths or Science while needing Pre-Key Stage or Year 1 scaffolding in writing, transitions, or social communication.
+
+Therefore, the Learning Hub never flattens a child into one "overall year group". Every chapter and stage maps onto **two official UK layers side by side**:
+
+### Layer 1 — Official UK Academic Staircase (12 Bands)
+| Band ID | Label | Official UK Framework |
+|---|---|---|
+| `pre-ks` | **Pre-Key Stage (Std 1–4)** | DfE Pre-Key Stage Standards 1–4 (subject-specific foundations below KS1) |
+| `eyfs` | **Reception (EYFS)** | DfE Early Learning Goals + Pre-KS Standard 4–5 bridge |
+| `y1` | **Year 1** | DfE National Curriculum KS1 + NCETM Ready-to-Progress (`1NPV`, `1NF`, `1AS`) |
+| `y2` | **Year 2** | End of KS1 / **Pre-KS Standard 6** equivalent + NCETM (`2NPV`, `2AS`) |
+| `y3` | **Year 3** | Lower KS2 + NCETM (`3NPV`, `3AS`, `3NF`) |
+| `y4` | **Year 4** | End of Lower KS2 + NCETM (`4NPV`, `4AS`, `4MD`) |
+| `y5` | **Year 5** | Upper KS2 + NCETM (`5NPV`, `5F`) |
+| `y6` | **Year 6** | End of KS2 SATs mastery + NCETM (`6AS/MD`, `6F`) |
+| `entry` | **Entry Level / Functional** | UK Entry Level Certificates (ELC 1–3) & Functional Skills (real-world Maths & English bridge) |
+| `ks3` | **Key Stage 3** | Secondary Years 7–9 DfE Programmes of Study |
+| `gcse-f` | **GCSE Foundation** | Key Stage 4 GCSE Foundation tier (Grades 1–5, e.g. AQA / Edexcel specs) |
+| `gcse-h` | **GCSE Higher** | Key Stage 4 GCSE Higher tier (Grades 4–9) |
+
+*(Learners working below Pre-KS Standard 1 are recognised under the DfE **Engagement Model**: Exploration, Realisation, Anticipation, Persistence, Initiation.)*
+
+### Layer 2 — Autism Education Trust (AET) 8 Progression Branches + PfA
+Mapped alongside the 4 statutory **Preparing for Adulthood (PfA)** pillars (*Independent Living, Community Inclusion, Good Health, Employment & Study*):
+
+| Branch ID | AET Branch | PfA Pillar | How the Hub Tracks & Builds It |
+|---|---|---|---|
+| `aet-comm` | **Social Communication** | Community Inclusion | *Sentence Studio*, *Describing Studio*, *Ask & Find Out*, *Story Time* |
+| `aet-social` | **Social Interaction & Perspective** | Community Inclusion | *Reading Detective* (feelings/motives), *Story Time*, *School Work*, *Ask & Find Out* |
+| `aet-flex` | **Flexibility & Information Processing** | Employment & Study | *Now & Next* visual schedule, mixed-rule switching (*More or Less*, *Patterns*, *Time Studio* quarter-to/elapsed) |
+| `aet-reg` | **Emotional Regulation & Pacing** | Good Health | Calm pacing metrics & non-punitive anti-rapid-tap pauses (`kit/guard.js`) across all games |
+| `aet-sensory` | **Sensory Processing & Access** | Good Health | *Sensory Profile* adjustments (0.85× voice, extra-calm visuals, shorter sittings, spacious text, Reading Ruler) |
+| `aet-indep` | **Independence & Community Life** | Independent Living | *UK Coins & Shopping*, *Time Studio* (analogue, digital, 24h), exact fetching/counting |
+| `aet-pfa` | **Preparing for Adulthood (Functional)** | Employment & Study | Functional money, time duration, data reading, reading evidence & world knowledge |
+| `aet-learn` | **Learning & Cognition (Access)** | Employment & Study | Multi-step visual models (*Place Value*, *Bar Models*), editing, spaced retention across days |
+
+**Independence Scale (AET & EHCP Language):**
+Instead of only reporting right/wrong percentages, the report classifies independence across 4 AET levels:
+- **Not started** → **Emerging (with visual support)** → **Developing (light prompts)** → **Achieved (independent across days)**
+
+---
+
+## 2. Mandatory Workflow for Adding Any New Chapter
+
+Whenever a new chapter (KS1, KS2, Entry Level, KS3, or GCSE) is designed:
+
+1. **Verify statutory objectives first (never guess from memory):**
+   - Look up the exact DfE Programme of Study statement, **NCETM Ready-to-Progress** code (Maths), Pre-KS Standard 1–6, Functional Skills statement, or AQA/Edexcel GCSE topic code.
+   - Add any new official codes to `OBJECTIVES` in `kit/curriculum.js`.
+2. **Design SEND Concrete → Pictorial → Abstract (CPA) steps:**
+   - One calm visual model per stage, gradual prompt fading, zero timers or buzzers (`DESIGN-RULES.md`).
+   - For **KS3 & GCSE chapters**, go beyond simple multiple choice where appropriate: include calm scaffolded **constructed responses** (number/expression keypad, plotting on axes, balance-scale steps, matching method steps).
+3. **Wire the chapter into `kit/curriculum.js`:**
+   - Add it to `PATHWAYS` (`live: true`) and `GAMES` with:
+     - `stageSource` (for ladder games) or `deckSource` + `deckTotal` (for knowledge decks)
+     - `ukCode` and `aet` tags on every stage (or game level for decks/standalones)
+     - `prereqs` (when it auto-unlocks), `supersededBy` (when earlier games move to the Completed shelf), and `feedsInto` (which next chapters it prepares for).
+4. **Bump `?v=N` on `kit/curriculum.js`** if changed, and run the automated checks:
+   ```bash
+   node tools/check-curriculum.mjs
+   node --test tools/test-core.mjs
+   node tools/check-all.mjs
+   ```
+
+---
+
+## 3. Automated Sync Guarantee (`tools/check-curriculum.mjs`)
+
+To prevent games and the curriculum map from ever drifting out of sync, `tools/check-curriculum.mjs` automatically verifies:
+1. Every live game in `list.txt` is registered in `kit/curriculum.js`.
+2. Every ladder game's `STAGE_LIST` / `STAGES` IDs match `kit/curriculum.js` **1-to-1 in exact order**.
+3. Every Knowledge Deck's `deckTotal` matches the actual item count in its data file.
+4. Every `band`, `ukCode`, `aet` branch, `pathway`, and cross-chapter `prereqs` / `supersededBy` / `feedsInto` link is valid and cycle-free.
+5. Every HTML page loading `kit/curriculum.js` uses the current cache-busting `?v=N`.

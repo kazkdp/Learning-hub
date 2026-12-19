@@ -83,6 +83,12 @@ for (const name of ['STORE_KEY', 'TEST_KEY', 'MAX_RESULTS', 'KEEP_ITEMS']) {
   if (!a || !b || a.trim() !== b.trim()) problems.push(`kit.js and stars.js disagree on ${name} (${a} / ${b})`);
 }
 
+// 6. Dual-layer UK Curriculum & Autism (AET) blueprint stays 1-to-1 synced with every live game
+const cur = run('tools/check-curriculum.mjs', []);
+if (!cur.ok) {
+  problems.push('Curriculum sync check failed:\n' + cur.out.trim().split('\n').filter((l) => /PROBLEM/.test(l)).join('\n'));
+}
+
 notes.forEach((n) => console.log('note: ' + n));
 if (problems.length) {
   problems.forEach((p) => console.log('PROBLEM: ' + p));

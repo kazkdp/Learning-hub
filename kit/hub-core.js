@@ -163,11 +163,41 @@
   }
 
   function encodeSyncCode(store) {
+    var allResults = Array.isArray(store && store.results) ? store.results.slice() : [];
+    var settingsCopy = (store && store.settings && typeof store.settings === 'object')
+      ? JSON.parse(JSON.stringify(store.settings)) : {};
+    var keptResults = allResults;
+
+    if (allResults.length > 250) {
+      allResults.sort(function (a, b) {
+        return String((a && a.finishedAt) || '').localeCompare(String((b && b.finishedAt) || ''));
+      });
+      var cut = allResults.length - 250;
+      var dropped = allResults.slice(0, cut);
+      keptResults = allResults.slice(cut);
+
+      var bank = settingsCopy['stars:bank'];
+      if (!bank || typeof bank !== 'object') bank = settingsCopy['stars:bank'] = {};
+      dropped.forEach(function (r) {
+        if (!r || !r.activity) return;
+        var existing = bank[r.activity];
+        if (existing && existing.until && String(r.finishedAt || '') <= String(existing.until)) return;
+        var a = existing || (bank[r.activity] = { sum: 0, best: 0, times: 0, adds: false, title: '', until: '' });
+        var score = Number(r.score) || 0;
+        a.sum += score;
+        a.best = Math.max(a.best, score);
+        a.times += 1;
+        if (r.adds) a.adds = true;
+        if (r.title) a.title = r.title;
+        if (String(r.finishedAt || '') > String(a.until || '')) a.until = String(r.finishedAt);
+      });
+    }
+
     var clean = {
       v: 1,
       exportedAt: new Date().toISOString().slice(0, 10),
-      results: Array.isArray(store && store.results) ? store.results.slice(-250) : [],
-      settings: (store && store.settings && typeof store.settings === 'object') ? store.settings : {}
+      results: keptResults,
+      settings: settingsCopy
     };
     var json = JSON.stringify(clean);
     var b64 = toBase64Utf8(json).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');

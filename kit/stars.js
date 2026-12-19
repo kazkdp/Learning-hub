@@ -63,6 +63,7 @@
     'y4': 115,
     'y5': 135,
     'y6': 150,
+    'entry': 155,
     'ks3': 170,
     'gcse-f': 185,
     'gcse-h': 200
@@ -487,6 +488,28 @@
       while (a.errors.length > 25) a.errors.shift();
     }
 
+    // Auto-capture each activity's true starting point (baseline) on first real attempt
+    var base = d.settings['baseline:v1'];
+    if (!base || typeof base !== 'object') base = d.settings['baseline:v1'] = { startedAt: day, label: 'Initial starting point', games: {} };
+    if (!base.games || typeof base.games !== 'object') base.games = {};
+    if (!base.startedAt) base.startedAt = day;
+    if (!base.games[baseActivity]) {
+      var pNow = d.settings[progressKey];
+      var pd = (pNow && pNow.data && typeof pNow.data === 'object') ? pNow.data : pNow;
+      var startStage = pd && Number(pd.level) > 0 ? Number(pd.level) : 1;
+      var startSid = pd && pd.sid ? String(pd.sid) : (item.stageId || '');
+      base.games[baseActivity] = {
+        at: day,
+        stage: startStage,
+        sid: startSid,
+        band: item.band || '',
+        masteredCount: 0,
+        knownCards: 0,
+        accuracyPct: null,
+        independence: 'emerging'
+      };
+    }
+
     var wks = Object.keys(a.weekly).sort();
     while (wks.length > 16) { delete a.weekly[wks.shift()]; }
   }
@@ -690,6 +713,7 @@
     if (copy && typeof copy === 'object') {
       if (copy.level != null && copy.level !== '' && isFinite(Number(copy.level))) p.level = Number(copy.level);
       if (typeof copy.label === 'string' && copy.label.trim()) p.label = copy.label.trim().slice(0, 60);
+      if (copy.expert) p.expert = true;
     }
     d.settings[progressKey] = p;
     writeStore(d);

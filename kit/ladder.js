@@ -99,8 +99,8 @@
         v: 3, stage: 1, step: 0, stepHist: [], stageHist: [], topHist: [], topCount: 0, missRun: 0, replay: false,
         seen: [], expert: false, sinceReview: 0, solved: 0, skills: {}, last10: [], chal: null, chalRest: 0,
         jump: null, skipped: [], skipMiss: {}, skipGood: {}, jumps: [], revHist: [], stageDays: [], wait: false,
-        // v3 fields (spaced repetition, weak-branch focus areas, impulsive tracking, behavioural momentum)
-        mem: {}, focus: {}, branches: {}, impulsiveCount: 0, stageTried: 0
+        // v3 fields (spaced repetition, weak-branch focus areas, impulsive tracking, behavioural momentum, baseline)
+        mem: {}, focus: {}, branches: {}, impulsiveCount: 0, stageTried: 0, baseline: null
       };
     }
 
@@ -108,11 +108,23 @@
     var visitWarm = 0, sitting = 0, replayed = false, expertNext = false, pendingReview = 0, needMomentum = false;
     var msg = { note: '', say: '', moved: '', impulsive: false };
 
+    function ensureBaseline() {
+      if (st.baseline && typeof st.baseline === 'object' && st.baseline.at) return st.baseline;
+      st.baseline = {
+        at: today(),
+        stage: st.stage,
+        sid: id(st.stage),
+        step: st.step,
+        expert: !!st.expert
+      };
+      return st.baseline;
+    }
+
     function ensureMem(stageId) {
       if (!stageId) return null;
       var m = st.mem[stageId];
       if (!m || typeof m !== 'object') {
-        m = st.mem[stageId] = { box: 0, due: '', recent: [], days: [], t: 0, f: 0, slips: 0, impulsive: 0 };
+        m = st.mem[stageId] = { box: 0, due: '', recent: [], days: [], t: 0, f: 0, slips: 0, impulsive: 0, firstAt: '', passedAt: '', masteredAt: '' };
       }
       if (!Array.isArray(m.recent)) m.recent = [];
       if (!Array.isArray(m.days)) m.days = [];
@@ -230,7 +242,10 @@
               t: Math.max(0, numv(v.t, 0)),
               f: Math.max(0, numv(v.f, 0)),
               slips: Math.max(0, numv(v.slips, 0)),
-              impulsive: Math.max(0, numv(v.impulsive, 0))
+              impulsive: Math.max(0, numv(v.impulsive, 0)),
+              firstAt: String(v.firstAt || ''),
+              passedAt: String(v.passedAt || ''),
+              masteredAt: String(v.masteredAt || '')
             };
           }
         });
@@ -279,6 +294,16 @@
         });
       }
 
+      if (s.baseline && typeof s.baseline === 'object' && s.baseline.at) {
+        st.baseline = {
+          at: String(s.baseline.at).slice(0, 10),
+          stage: Math.max(1, Math.min(N, Math.round(numv(s.baseline.stage, 1)))),
+          sid: String(s.baseline.sid || id(Math.max(1, Math.min(N, Math.round(numv(s.baseline.stage, 1)))))),
+          step: Math.max(0, Math.round(numv(s.baseline.step, 0))),
+          expert: !!s.baseline.expert
+        };
+      }
+
       if (st.expert && st.stage < N) st.expert = false;
       if (o.keep && o.keep.load) o.keep.load(s);
     }
@@ -295,7 +320,8 @@
         skipped: ids(st.skipped), skipMiss: byId(st.skipMiss), skipGood: byId(st.skipGood),
         jumps: st.jumps.map(function (j) { return { from: id(j.from), fromStep: j.fromStep, to: id(j.to), d: j.d, back: j.back ? id(j.back) : 0 }; }),
         skills: st.skills, last10: st.last10, revHist: st.revHist, stageDays: st.stageDays, wait: st.wait,
-        mem: st.mem, focus: st.focus, branches: st.branches, impulsiveCount: st.impulsiveCount, stageTried: st.stageTried
+        mem: st.mem, focus: st.focus, branches: st.branches, impulsiveCount: st.impulsiveCount, stageTried: st.stageTried,
+        baseline: st.baseline
       });
       try { storage.save(data); } catch (e) {}
       if (o.onChange) o.onChange();
@@ -438,6 +464,7 @@
       }
       m.t++;
       if (clean) m.f++;
+      if (!m.firstAt) m.firstAt = dNow;
       push(m.recent, clean ? 1 : 0, 10);
       if (m.days[m.days.length - 1] !== dNow) push(m.days, dNow, 30);
 
@@ -456,6 +483,7 @@
           m.box = Math.min(R.srsDays.length, Math.max(1, (m.box || 1)) + 1);
           m.due = addDays(dNow, R.srsDays[m.box - 1]);
           m.slips = Math.max(0, (m.slips || 0) - 1);
+          if (m.box >= 3 && m.days.length >= 2 && !m.masteredAt) m.masteredAt = dNow;
         } else {
           m.box = 1;
           m.due = dNow;
@@ -517,6 +545,7 @@
         return msg;
       }
 
+      ensureBaseline();
       var sk = st.skills[id(plan.stage)] || (st.skills[id(plan.stage)] = { t: 0, f: 0 });
       sk.t++; if (clean) sk.f++;
       push(st.last10, clean ? 1 : 0, 10);
@@ -635,11 +664,14 @@
 
     function nextStage() {
       st.wait = false;
-      // Record spaced-repetition box on the completed stage
+      var dNow = today();
+      // Record spaced-repetition box and pass date on the completed stage
       var m = ensureMem(id(st.stage));
       if (m) {
         m.box = Math.max(2, m.box || 2);
-        m.due = addDays(today(), R.srsDays[m.box - 1]);
+        m.due = addDays(dNow, R.srsDays[m.box - 1]);
+        if (!m.passedAt) m.passedAt = dNow;
+        if (m.box >= 3 && m.days.length >= 2 && !m.masteredAt) m.masteredAt = dNow;
       }
       if (st.stage >= N) {
         if (!st.expert) { st.expert = true; expertNext = true; }
@@ -695,7 +727,12 @@
           st.skipped = st.skipped.filter(function (k) { return k !== stage; });
           delete st.skipGood[stage]; delete st.skipMiss[stage];
           var m = ensureMem(id(stage));
-          if (m) { m.box = Math.max(2, m.box || 2); m.due = addDays(today(), R.srsDays[m.box - 1]); }
+          if (m) {
+            var dNow = today();
+            m.box = Math.max(2, m.box || 2);
+            m.due = addDays(dNow, R.srsDays[m.box - 1]);
+            if (!m.passedAt) m.passedAt = dNow;
+          }
         }
         return;
       }
@@ -829,7 +866,7 @@
       save: function (d) { if (root && root.Stars) root.Stars.save(d); }
     };
 
-    var st = { v: 1, kind: 'deck', cards: {}, lastId: '', impulsiveCount: 0, solved: 0 };
+    var st = { v: 1, kind: 'deck', cards: {}, lastId: '', impulsiveCount: 0, solved: 0, baseline: null };
     var sitting = 0, needEasy = false;
 
     function load() {
@@ -839,6 +876,13 @@
       st.cards = (s.cards && typeof s.cards === 'object') ? s.cards : {};
       st.impulsiveCount = Math.max(0, numv(s.impulsiveCount, 0));
       st.solved = Math.max(0, numv(s.solved, 0));
+      if (s.baseline && typeof s.baseline === 'object' && s.baseline.at) {
+        st.baseline = {
+          at: String(s.baseline.at).slice(0, 10),
+          known: Math.max(0, numv(s.baseline.known, 0)),
+          mastered: Math.max(0, numv(s.baseline.mastered, 0))
+        };
+      }
     }
 
     function save() {
@@ -853,7 +897,7 @@
 
     function cardOf(itemId) {
       var c = st.cards[itemId];
-      if (!c) c = st.cards[itemId] = { box: 0, due: '', t: 0, f: 0, recent: [], days: [] };
+      if (!c) c = st.cards[itemId] = { box: 0, due: '', t: 0, f: 0, recent: [], days: [], firstAt: '', knownAt: '', masteredAt: '' };
       return c;
     }
 
@@ -911,13 +955,25 @@
       if (!it) return { impulsive: false, note: '' };
       var c = cardOf(it.id);
       var dNow = today();
+      if (!st.baseline) {
+        var known0 = 0, mastered0 = 0;
+        ITEMS.forEach(function (x) {
+          var cx = st.cards[x.id];
+          if (cx && cx.box >= 2) known0++;
+          if (cx && cx.box >= 3) mastered0++;
+        });
+        st.baseline = { at: dNow, known: known0, mastered: mastered0 };
+      }
       c.t++;
       if (clean) c.f++;
+      if (!c.firstAt) c.firstAt = dNow;
       push(c.recent, clean ? 1 : 0, 8);
       if (c.days[c.days.length - 1] !== dNow) push(c.days, dNow, 20);
       if (clean) {
         c.box = Math.min(R.srsDays.length, (c.box || 0) + 1);
         c.due = addDays(dNow, R.srsDays[c.box - 1]);
+        if (c.box >= 2 && !c.knownAt) c.knownAt = dNow;
+        if (c.box >= 3 && !c.masteredAt) c.masteredAt = dNow;
       } else {
         c.box = 1;
         c.due = dNow;
