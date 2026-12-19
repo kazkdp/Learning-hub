@@ -39,10 +39,10 @@ For every question or puzzle, call **exactly one** of these, once:
 
 ### How effort points work (`kit/stars.js`)
 
-The hub uses an **effort-weighted star economy** (`100 effort points = 1 whole star`), banked smoothly across questions and games in the gold charge bar under the star counter:
+The hub uses a **fair effort-weighted star economy** (`100 effort points = 1 whole star`), banked smoothly across questions and games in the gold charge bar under the star counter (there is no flat "1 star per right answer" rule):
 
-- Simple games can still call `Stars.win('Skill name')` with no metadata (defaults to `100` effort points = `1` whole star).
-- Curriculum games pass optional `meta` so quick early-stage taps and harder multi-step KS2/KS3/GCSE questions stay fair, and so the Parent Report can track UK bands, exact mistake examples, and pacing:
+- Untagged `Stars.win('Skill name')` calls default to `65` effort points (`EFFORT_TIERS.standard`).
+- Curriculum games pass optional `meta` so quick early-stage taps (`35–40` pts) and harder multi-step KS2/KS3/GCSE questions (`100–200` pts) stay fair, and so the Parent Report can track UK bands, exact mistake examples, and pacing:
 
     Stars.win('Count on to 20', null, {
       band: 'y1',          // UK band id from kit/curriculum.js ('pre-ks', 'eyfs', 'y1'..'y6', 'entry', 'ks3', 'gcse-f', 'gcse-h')
@@ -64,7 +64,7 @@ The hub uses an **effort-weighted star economy** (`100 effort points = 1 whole s
 - **Never** call `Stars.win()` for bonuses, streaks, or level-ups.
 - `'Skill name'` is a short, plain name (3 to 12 consistent names per game) used in the Parent Report.
 - If questions come from a fixed list (same questions every visit), pass a stable `id` (e.g. `'france'`) so each fixed question pays once per day. Leave `id` as `null`/`undefined` for freshly generated questions.
-- When a sitting or full story finishes, call `Stars.done({ kind: 'sitting', tried })` (or `Stars.done({ kind: 'story', storyId })` for a complete story). The hub awards any fair sitting/story completion bonus, ticks off matching **Now & Next** steps automatically, and shows a calm toast.
+- When a sitting or full story finishes, call `Stars.done({ kind: 'sitting', tried })` (or `Stars.done({ kind: 'story', storyId, tried })` for a complete story). `kit/stars.js` reads the child's configured Sensory Profile `sittingLength` (`5`, `8`, or `10`) automatically so completing 100% of a shorter `5`-item or `8`-item sitting always earns the **full** sitting completion bonus with zero penalty, ticks off matching **Now & Next** steps, and shows a calm toast.
 
 ## 3. Don't build these – the hub does them
 
@@ -73,13 +73,16 @@ The hub uses an **effort-weighted star economy** (`100 effort points = 1 whole s
 - Nothing fixed or sticky at the top of the screen (it would sit under the hub's bar). Full-height layouts use `height: calc(100vh - 56px)`.
 - Don't use `localStorage`, `sessionStorage` or cookies directly — always go through `Stars.save()` / `Stars.load()` or `Kit.setting()`.
 - The grown-ups button (`👪`) must open only with a press-and-hold, so a child can't change stages with one tap. Mark the button `data-grownups` and load `kit/kit.js?v=N` — `kit.js` handles the 900ms hold automatically.
-- Respect the hub's **Sensory Profile**: use `Kit.sittingLength()` (5 / 8 / 10) for sitting length, `Kit.speak()` for read-aloud (which applies `0.85×` calm voice speed and warm British audio packs automatically), and let `data-calm` / `data-spacious` / `data-ruler` work cleanly.
+- Respect the hub's **Sensory Profile** (`kit/hub-core.js`): use `Kit.sittingLength()` (`5` / `8` / `10`) for sitting length, `Kit.speak()` for read-aloud (which applies `0.85×` calm voice speed and warm British audio packs automatically), and let `data-calm` / `data-spacious` / `data-ruler` work cleanly.
+- Never load shared scripts via a dynamic async loader — use plain synchronous `<script src="...">` tags with matching `?v=N` across the repo (`kit/stars.js` stays unversioned). See `BACKBONE-SPEC.md` for the full v2 platform rules.
 
-## 4. Levels & Knowledge Decks (`kit/ladder.js` + `kit/curriculum.js`)
+## 4. Three Standard App Archetypes (`kit/ladder.js` + `kit/curriculum.js`)
 
-### Progressive Ladder games (`Ladder.create`)
+Every learning page fits one of the hub's three standard archetypes while staying freely craftable in its visual model and interaction:
 
-Every game with progressive stages uses `kit/ladder.js` (never hand-roll level progression). Describe stages from the very simplest starting point (`Pre-KS` / `EYFS`) upward (one new idea per stage; 3–4 steps per stage):
+### Archetype 1: Progressive Mastery Ladder (`Ladder.create`)
+
+Every game with progressive stages uses `kit/ladder.js` (never hand-roll level progression). Describe stages from the simplest starting point (`Pre-KS` / `EYFS`) upward (one new idea per stage; higher chapters use a **Short Bridge** of 1–2 concrete ramp stages + **Natural Embed** rather than long lower-KS revision drills):
 
     const ladder = Ladder.create({
       stages: [
@@ -101,12 +104,15 @@ Every game with progressive stages uses `kit/ladder.js` (never hand-roll level p
 
 - Give every stage a permanent `id` that **never changes**, and register the exact same stage IDs in `kit/curriculum.js` (`GAMES['section/page.html']`) with verified UK objective codes (`ukCode`), AET branches (`aet`), and any prerequisite chapters (`prereqs`).
 - Run `node tools/check-curriculum.mjs` to confirm stage IDs, UK codes, AET branches and `?v=N` versions stay 100% synced.
-- Mark stages `same: true` (same idea, bigger numbers), `noJump: true` (brand-new concept), or `fluent: true` (abstract stage requiring cross-day fluency and zero active Focus Areas).
-- Ladder v3 automatically tracks spaced-repetition boxes, non-blocking weak-branch **Focus Areas**, initial starting-point (`baseline`), and per-stage `firstAt`/`passedAt`/`masteredAt` dates for the Parent Report.
+- Ladder automatically tracks Leitner spaced-repetition boxes, Focus Areas, baseline snapshots, and per-stage `firstAt`/`passedAt`/`masteredAt` dates for the Parent Report. Chapters are **never auto-retired** — Parent Report surfaces "Ready to retire" once multi-day ceiling retention (0 open Focus Areas) or a superseding chapter milestone is met, and only the parent can hide a chapter.
 
-### Knowledge Deck games (`Ladder.createDeck`)
+### Archetype 2: Standalone Knowledge Deck (`Ladder.createDeck`)
 
-For topic-based explorers without a linear stage ladder (e.g. Solar System, World Explorer, Habitats), use `Ladder.createDeck({ items, sitting })` instead of forcing a fake ladder. It manages Leitner spaced-repetition boxes, tricky cards, baseline snapshots, and `knownAt`/`masteredAt` dates automatically.
+For topic-based explorers without a linear stage ladder (e.g. Solar System, World Explorer, Habitats), use `Ladder.createDeck({ items, sitting })` instead of forcing a fake ladder. Register the deck in `kit/curriculum.js` with `kind: 'deck'`, UK Key Stage tags (`range`, `ukCode`, `aet`), and `deckTotal` — with **no retirement chain**.
+
+### Archetype 3: Story & Comprehension Activity
+
+For story and reading activities (e.g. Story Time, Reading Detective, School Work), tag each story with its explicit **per-story UK text band** (`band`) and tag every question with one of the 5 standard comprehension skills: `literal`, `sequence`, `feelings`, `why`, or `evidence`. Never infer top-of-range mastery from easy stories alone.
 
 ### Calm tap protection (`kit/guard.js`)
 
@@ -116,7 +122,7 @@ Use `Guard.create()` on choice-based games so accidental double-taps during the 
 
 - Start easy enough for a learner who has never met the topic. Use a clear "New kind of puzzle!" card and a short, obvious self-playing demo before "Your turn".
 - Wrong answers: **no buzzer and no "Wrong!"**. Grey out the choice gently and let him try again. Hints show where to look; they never give away the answer.
-- Big touch targets (at least 48px tall), plain British English, calm low-stimulus colours, and `DESIGN-RULES.md` (🔒 rules belong to Kas). Where `DESIGN-RULES.md` and this file differ on technical plumbing (`Stars`, `Ladder`, `Curriculum`, top bar), this file wins.
+- Big touch targets (at least 48px tall), plain British English, calm low-stimulus colours, and `DESIGN-RULES.md` (🔒 rules belong to Kas). Where `DESIGN-RULES.md` and this file differ on technical plumbing (`Stars`, `Ladder`, `Curriculum`, top bar), this file and `BACKBONE-SPEC.md` win.
 
 ## 6. Check it before finishing
 

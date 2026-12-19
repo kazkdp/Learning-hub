@@ -395,14 +395,14 @@
       }
       if (takePlan) data.settings['plan:today'] = clone(tp);
     }
-    // Merge parent chapter visibility overrides (active / completed / locked)
+    // Merge parent chapter visibility overrides (active / retired / locked; legacy completed -> retired)
     if (theirSettings['chapters:overrides'] && typeof theirSettings['chapters:overrides'] === 'object') {
       var myOv = (data.settings['chapters:overrides'] && typeof data.settings['chapters:overrides'] === 'object')
         ? data.settings['chapters:overrides'] : {};
       var theirOv = theirSettings['chapters:overrides'];
       Object.keys(theirOv).forEach(function (act) {
-        var v = theirOv[act];
-        if (v === 'active' || v === 'completed' || v === 'locked') myOv[act] = v;
+        var v = theirOv[act] === 'completed' ? 'retired' : theirOv[act];
+        if (v === 'active' || v === 'retired' || v === 'locked') myOv[act] = v;
         else if (v === 'auto' && !myOv[act]) myOv[act] = 'auto';
       });
       data.settings['chapters:overrides'] = myOv;
@@ -997,98 +997,55 @@
     return { ok: true, mode: 'merge', added: added, count: dec.data.results.length };
   }
 
-  /* ---------- Progressive Chapter Visibility (Active vs. Completed Shelf) ---------- */
-  function unwrapProgress(raw) {
-    if (!raw || typeof raw !== 'object') return null;
-    return (raw.data && typeof raw.data === 'object') ? Object.assign({}, raw, raw.data) : raw;
-  }
+  /* ---------- Progressive Chapter Visibility (Curriculum.chapterVisibility is single source of truth) ---------- */
   function localChapterStatus(page, store) {
     var clean = String(page || '').split(/[?#]/)[0];
     if (window.Curriculum && typeof Curriculum.chapterVisibility === 'function') {
       return Curriculum.chapterVisibility(clean, store);
     }
     var st = (store && store.settings) || {};
-    var ov = (st['chapters:overrides'] && st['chapters:overrides'][clean]) || 'auto';
-    var prog = unwrapProgress(st['progress:' + clean]);
-    var auto = 'active';
-    if (prog && prog.expert) auto = 'completed';
-    if (clean === 'maths/more-or-less.html') {
-      var addProg = unwrapProgress(st['progress:maths/addition.html']);
-      if (addProg && (addProg.expert || (Number(addProg.level) || 0) >= 8)) auto = 'completed';
-    }
-    if (clean === 'maths/place-value.html' && !(prog && (Number(prog.level) > 0 || Number(prog.rounds) > 0))) {
-      var addP = unwrapProgress(st['progress:maths/addition.html']);
-      if (!addP || (!addP.expert && (Number(addP.level) || 0) < 6)) auto = 'locked';
-    }
-    var status = (ov === 'active' || ov === 'completed' || ov === 'locked') ? ov : auto;
-    return { activity: clean, status: status, autoStatus: auto, override: ov };
+    var rawOv = (st['chapters:overrides'] && st['chapters:overrides'][clean]) || 'auto';
+    var ov = rawOv === 'completed' ? 'retired' : rawOv;
+    var status = (ov === 'active' || ov === 'retired' || ov === 'locked') ? ov : 'active';
+    return { activity: clean, status: status, autoStatus: 'active', override: ov, readyToRetire: false, retireReason: '' };
   }
 
   /* ---------- Section pages ----------
      Every section page (maths/, reading/ …) is the same: its tiles come from list.txt.
-     Mastered or superseded chapters tuck quietly into a collapsible Completed shelf below;
-     upcoming locked chapters stay hidden until unlocked automatically or by a grown-up. */
+     Both parent-retired chapters and locked prerequisite chapters stay completely hidden
+     from the child's view (no child-facing Completed shelf; preserved in Parent Report). */
   function renderSection(o) {
     var box = document.getElementById(o.box || 'games');
     if (!box) return;
     var store = readStore();
     var acts = starSummary().acts;
-    function badgeFor(page, isCompleted) {
+    function badgeFor(page) {
       var a = acts[page];
       var progress = setting('progress:' + page);
-      if (isCompleted) {
-        var cStars = a ? a.stars : 0;
-        return '<span class="tile-level">Completed · tap to revisit</span>' +
-          (cStars ? '<span class="tile-badge">⭐ ' + cStars + (cStars === 1 ? ' star' : ' stars') + '</span>' : '');
-      }
       if (!a && !progress) return '<span class="tile-badge is-new">New</span>';
       var stars = a ? a.stars : 0;
       return (progress && (progress.label || progress.level) ? '<span class="tile-level">' + esc(progress.label || 'Level ' + progress.level) + '</span>' : '') +
         '<span class="tile-badge">⭐ ' + stars + (stars === 1 ? ' star' : ' stars') + '</span>';
     }
-    function tileHtml(it, isCompleted) {
+    function tileHtml(it) {
       return '<a class="tile" href="' + esc(url(it.page)) + '">' +
         picture(it.picture, o.emoji || '⭐') +
         '<span class="tile-title">' + esc(it.title) + '</span>' +
-        badgeFor(it.page, isCompleted) +
+        badgeFor(it.page) +
         '</a>';
     }
     loadList().then(function (list) {
       var items = list.items.filter(function (it) { return it.section === o.section; });
-      var active = [], completed = [];
+      var active = [];
       items.forEach(function (it) {
         var vis = localChapterStatus(it.page, store);
-        if (vis.status === 'completed') completed.push(it);
-        else if (vis.status !== 'locked') active.push(it);
+        if (vis.status !== 'locked' && vis.status !== 'retired') active.push(it);
       });
-      box.innerHTML = active.map(function (it) { return tileHtml(it, false); }).join('') ||
-        (completed.length ? '<p class="message-box">You have completed everything in this section! Open Completed below to play any game again.</p>'
-          : '<p class="message-box">' + esc(o.empty || 'Nothing here yet.') + '</p>');
+      box.innerHTML = active.map(function (it) { return tileHtml(it); }).join('') ||
+        '<p class="message-box">' + esc(o.empty || 'Nothing here yet.') + '</p>';
 
-      // Remove any previous Completed shelf before inserting fresh one
       var oldShelf = document.getElementById('completed-shelf');
       if (oldShelf && oldShelf.parentNode) oldShelf.parentNode.removeChild(oldShelf);
-      if (completed.length && box.parentNode) {
-        var shelf = document.createElement('section');
-        shelf.id = 'completed-shelf';
-        shelf.className = 'completed-shelf';
-        shelf.setAttribute('aria-label', 'Completed games');
-        shelf.innerHTML =
-          '<button type="button" class="completed-toggle" aria-expanded="false" aria-controls="completed-grid">' +
-            '<span aria-hidden="true">✓</span> Completed · ' + completed.length +
-          '</button>' +
-          '<div class="completed-grid" id="completed-grid" hidden>' +
-            completed.map(function (it) { return tileHtml(it, true); }).join('') +
-          '</div>';
-        box.parentNode.insertBefore(shelf, box.nextSibling);
-        var toggle = shelf.querySelector('.completed-toggle');
-        var grid = shelf.querySelector('.completed-grid');
-        toggle.addEventListener('click', function () {
-          var open = toggle.getAttribute('aria-expanded') === 'true';
-          toggle.setAttribute('aria-expanded', String(!open));
-          grid.hidden = open;
-        });
-      }
     }).catch(function () {
       box.innerHTML = '<p class="message-box">' + esc(o.failed || 'Sorry, this page did not load. Try refreshing the page.') + '</p>';
     });

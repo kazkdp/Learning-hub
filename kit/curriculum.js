@@ -1222,15 +1222,16 @@
         if (sensory.calmVisuals) activeSupports.push('extra-calm visuals');
         if (sensory.spaciousText) activeSupports.push('spacious reading text');
         if (sensory.readingRuler) activeSupports.push('reading ruler');
-        if (activeSupports.length) {
-          stage = AET_STAGES['developing'];
-          supportNote = 'Active adjustments: ' + activeSupports.join(', ') + '.';
-        } else if (totalHubTried > 0) {
+        if (totalHubTried > 0) {
           stage = AET_STAGES['achieved'];
-          supportNote = 'Accessing standard calm hub settings independently.';
+          supportNote = activeSupports.length
+            ? ('Accessing learning independently with active access supports: ' + activeSupports.join(', ') + '.')
+            : 'Accessing learning independently with standard calm hub settings.';
         } else {
           stage = AET_STAGES['nyd'];
-          supportNote = 'Sensory Profile ready to tailor whenever needed.';
+          supportNote = activeSupports.length
+            ? ('Active access supports ready: ' + activeSupports.join(', ') + '.')
+            : 'Sensory Profile ready to tailor whenever needed.';
         }
       } else if (b.id === 'aet-reg') {
         var hubDayCount = Object.keys(hubDays).length;
@@ -1485,7 +1486,7 @@
     };
   }
 
-  /* ---------- 9. Progressive Chapter Visibility & Completed Shelf Engine ---------- */
+  /* ---------- 9. Progressive Chapter Visibility & Parent-Controlled Retirement Engine ---------- */
   function chapterVisibility(activity, store) {
     store = store || { results: [], settings: {} };
     var settings = store.settings || {};
@@ -1493,7 +1494,10 @@
     var manifest = GAMES[cleanAct] || null;
     var overrides = settings['chapters:overrides'] && typeof settings['chapters:overrides'] === 'object'
       ? settings['chapters:overrides'] : {};
-    var override = overrides[cleanAct] || 'auto';
+    var rawOverride = overrides[cleanAct] || 'auto';
+    // Treat any legacy saved 'completed' override cleanly as 'retired'
+    var override = rawOverride === 'completed' ? 'retired'
+      : (rawOverride === 'active' || rawOverride === 'retired' || rawOverride === 'locked' ? rawOverride : 'auto');
 
     function unwrapProg(raw) {
       if (!raw || typeof raw !== 'object') return null;
@@ -1501,21 +1505,48 @@
     }
     var autoStatus = 'active';
     var autoReason = 'Ready to play';
+    var readyToRetire = false;
+    var retireReason = '';
     var prog = unwrapProg(settings['progress:' + cleanAct]);
     var started = !!(prog && (Number(prog.level) > 0 || Number(prog.rounds) > 0 || (prog.cards && Object.keys(prog.cards).length)));
-    if (!started && Array.isArray(store.results)) {
+    var activeDaysMap = {};
+
+    if (prog && prog.mem && typeof prog.mem === 'object') {
+      Object.keys(prog.mem).forEach(function (sid) {
+        var m = prog.mem[sid];
+        if (m && Array.isArray(m.days)) {
+          m.days.forEach(function (d) { if (d) activeDaysMap[String(d).slice(0, 10)] = 1; });
+        }
+      });
+    }
+    var anMap = settings['analytics:v1'] && settings['analytics:v1'][cleanAct];
+    if (anMap && Array.isArray(anMap.days)) {
+      anMap.days.forEach(function (d) { if (d) activeDaysMap[String(d).slice(0, 10)] = 1; });
+    }
+    if (Array.isArray(store.results)) {
       for (var r = 0; r < store.results.length; r++) {
-        if (store.results[r] && String(store.results[r].activity || '').split(/[?#]/)[0] === cleanAct) {
+        var res = store.results[r];
+        if (res && String(res.activity || '').split(/[?#]/)[0] === cleanAct) {
           started = true;
-          break;
+          if (res.finishedAt) activeDaysMap[String(res.finishedAt).slice(0, 10)] = 1;
         }
       }
     }
 
-    var ownCompleted = false;
+    // Never auto-retire or auto-hide a mastered/superseded game.
+    // Instead surface readyToRetire + plain-English retireReason for the parent in Parent Report.
     if (prog && prog.expert) {
-      ownCompleted = true;
-      autoReason = 'Mastered every stage';
+      var activeFocusCount = 0;
+      if (prog.focus && typeof prog.focus === 'object') {
+        Object.keys(prog.focus).forEach(function (fid) {
+          if (prog.focus[fid] && prog.focus[fid].active) activeFocusCount++;
+        });
+      }
+      var confirmedDays = Object.keys(activeDaysMap).length;
+      if (confirmedDays >= 2 && activeFocusCount === 0) {
+        readyToRetire = true;
+        retireReason = 'Mastered every stage across ' + confirmedDays + ' days with no open focus areas';
+      }
     } else if (manifest && manifest.kind === 'deck' && prog && prog.cards && manifest.deckTotal) {
       var mCards = 0;
       Object.keys(prog.cards).forEach(function (cid) {
@@ -1523,26 +1554,24 @@
         if (c && ((Number(c.box) || 0) >= 3 || ((Number(c.f) || 0) >= 2 && (Number(c.t) || 0) >= 2 && c.f / c.t >= 0.8))) mCards++;
       });
       if (mCards >= manifest.deckTotal) {
-        ownCompleted = true;
-        autoReason = 'All ' + manifest.deckTotal + ' cards mastered';
+        readyToRetire = true;
+        retireReason = 'All ' + manifest.deckTotal + ' cards mastered';
       }
     }
 
-    if (!ownCompleted && manifest && Array.isArray(manifest.supersededBy)) {
+    if (!readyToRetire && manifest && Array.isArray(manifest.supersededBy)) {
       for (var s = 0; s < manifest.supersededBy.length; s++) {
         var sup = manifest.supersededBy[s];
         var supProg = unwrapProg(settings['progress:' + sup.activity]);
         if (supProg && (supProg.expert || (Number(supProg.level) || 0) >= Number(sup.minStage || 99))) {
-          ownCompleted = true;
-          autoReason = 'Graduated via ' + (sup.label || sup.activity);
+          readyToRetire = true;
+          retireReason = 'Covered by ' + (sup.label || sup.activity);
           break;
         }
       }
     }
 
-    if (ownCompleted) {
-      autoStatus = 'completed';
-    } else if (!started && manifest && Array.isArray(manifest.prereqs) && manifest.prereqs.length) {
+    if (!started && manifest && Array.isArray(manifest.prereqs) && manifest.prereqs.length) {
       var unmet = [];
       manifest.prereqs.forEach(function (pr) {
         var prProg = unwrapProg(settings['progress:' + pr.activity]);
@@ -1555,9 +1584,13 @@
       }
     }
 
-    var finalStatus = (override === 'active' || override === 'completed' || override === 'locked') ? override : autoStatus;
+    if (autoStatus === 'active' && readyToRetire) {
+      autoReason = 'Ready to retire · ' + retireReason;
+    }
+
+    var finalStatus = (override === 'active' || override === 'retired' || override === 'locked') ? override : autoStatus;
     var reason = override !== 'auto'
-      ? (override === 'active' ? 'Kept active by grown-up' : override === 'completed' ? 'Moved to Completed by grown-up' : 'Hidden by grown-up')
+      ? (override === 'active' ? 'Kept active by grown-up' : override === 'retired' ? 'Retired (hidden from child)' : 'Locked (hidden from child)')
       : autoReason;
 
     return {
@@ -1566,21 +1599,23 @@
       autoStatus: autoStatus,
       override: override,
       reason: reason,
+      readyToRetire: readyToRetire,
+      retireReason: retireReason,
       started: started,
       studio: !!(manifest && manifest.studio)
     };
   }
 
   function sectionVisibility(items, store) {
-    var active = [], completed = [], locked = [];
+    var active = [], retired = [], locked = [];
     (items || []).forEach(function (it) {
       var vis = chapterVisibility(it.page || it.activity, store);
       var entry = Object.assign({}, it, { visibility: vis });
-      if (vis.status === 'completed') completed.push(entry);
+      if (vis.status === 'retired') retired.push(entry);
       else if (vis.status === 'locked') locked.push(entry);
       else active.push(entry);
     });
-    return { active: active, completed: completed, locked: locked };
+    return { active: active, retired: retired, locked: locked };
   }
 
   /* ---------- 10. Baseline vs Now & Weekly Learning Story Engine ---------- */
@@ -2058,7 +2093,7 @@
   }
 
   var api = {
-    version: 5,
+    version: 6,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

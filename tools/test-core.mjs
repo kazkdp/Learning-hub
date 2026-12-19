@@ -454,6 +454,27 @@ test('StarsCore.sittingBonus rewards finishing full stories and sittings fairly 
   assert.ok(storyStars > quickSumStars, `10-question story (${storyStars}⭐) must earn more than 10 quick 1+1 taps (${quickSumStars}⭐)`);
 });
 
+test('StarsCore.sittingBonus gives full completion bonus for 5-item and 8-item Sensory Profile sittings without penalty', () => {
+  // 5-item Sensory Profile sitting completed 100% -> full completion bonus (100 standard / 150 deep / 50 quick)
+  assert.equal(StarsCore.sittingBonus({ tried: 5, targetSitting: 5 }), 100);
+  assert.equal(StarsCore.sittingBonus({ tried: 5, targetSitting: 5, avgEffort: 150 }), 150);
+  assert.equal(StarsCore.sittingBonus({ tried: 5, targetSitting: 5, avgEffort: 35 }), 50);
+  assert.equal(StarsCore.sittingBonus({ tried: 5, settings: { sensory: { sittingLength: 5 } } }), 100);
+
+  // 8-item Sensory Profile sitting completed 100% -> full completion bonus
+  assert.equal(StarsCore.sittingBonus({ tried: 8, targetSitting: 8 }), 100);
+  assert.equal(StarsCore.sittingBonus({ tried: 8, targetSitting: 8, avgEffort: 150 }), 150);
+  assert.equal(StarsCore.sittingBonus({ tried: 8, settings: { sensory: { sittingLength: 8 } } }), 100);
+
+  // Explicit fullSitting flag also awards full bonus (once >= 4 items tried)
+  assert.equal(StarsCore.sittingBonus({ tried: 5, fullSitting: true }), 100);
+  assert.equal(StarsCore.sittingBonus({ tried: 3, fullSitting: true }), 0);
+
+  // Partial 5-item or 10-item sitting still awards partial credit
+  assert.equal(StarsCore.sittingBonus({ tried: 4, targetSitting: 5 }), 50);
+  assert.equal(StarsCore.sittingBonus({ tried: 6, targetSitting: 10 }), 50);
+});
+
 test('Curriculum.summarizeGame and summarizeHub compute weekly accuracy from items[].firstTry, independent of star weights', () => {
   const now = new Date().toISOString();
   const store = {
@@ -702,12 +723,18 @@ test('HubCore manages Sensory Profile, optional Now & Next plan lifecycle, Devic
 });
 
 /* =========================================================================
-   8. PROGRESSIVE CHAPTER UNLOCKING & COMPLETED SHELF
+   8. PROGRESSIVE CHAPTER UNLOCKING & PARENT-CONTROLLED RETIREMENT
    ========================================================================= */
-test('Curriculum.chapterVisibility locks Place Value until Addition Stage 6, graduates More or Less at Stage 8, and honours parent overrides', () => {
+test('Curriculum.chapterVisibility locks unmet prereqs, never auto-retires, surfaces readyToRetire, and hides parent-retired chapters', () => {
   const freshStore = { results: [], settings: {} };
-  assert.equal(Curriculum.chapterVisibility('maths/place-value.html', freshStore).status, 'locked');
-  assert.equal(Curriculum.chapterVisibility('maths/more-or-less.html', freshStore).status, 'active');
+  const pvFresh = Curriculum.chapterVisibility('maths/place-value.html', freshStore);
+  assert.equal(pvFresh.status, 'locked');
+  assert.equal(pvFresh.autoStatus, 'locked');
+  assert.equal(pvFresh.readyToRetire, false);
+
+  const mlFresh = Curriculum.chapterVisibility('maths/more-or-less.html', freshStore);
+  assert.equal(mlFresh.status, 'active');
+  assert.equal(mlFresh.readyToRetire, false);
 
   // Addition at Stage 6 unlocks Place Value while More or Less remains active
   const stage6Store = {
@@ -716,29 +743,106 @@ test('Curriculum.chapterVisibility locks Place Value until Addition Stage 6, gra
   };
   assert.equal(Curriculum.chapterVisibility('maths/place-value.html', stage6Store).status, 'active');
   assert.equal(Curriculum.chapterVisibility('maths/more-or-less.html', stage6Store).status, 'active');
+  assert.equal(Curriculum.chapterVisibility('maths/more-or-less.html', stage6Store).readyToRetire, false);
 
-  // Addition at Stage 8 graduates More or Less to the tucked-away Completed shelf!
+  // Addition at Stage 8 NEVER auto-hides More or Less: stays active + sets readyToRetire: true
   const stage8Store = {
     results: [],
     settings: { 'progress:maths/addition.html': { data: { v: 3, level: 8, step: 0, sid: 'turn' } } }
   };
-  assert.equal(Curriculum.chapterVisibility('maths/more-or-less.html', stage8Store).status, 'completed');
+  const mlSup = Curriculum.chapterVisibility('maths/more-or-less.html', stage8Store);
+  assert.equal(mlSup.status, 'active', 'Superseded chapter must stay active until parent clicks Retire');
+  assert.equal(mlSup.autoStatus, 'active');
+  assert.equal(mlSup.readyToRetire, true);
+  assert.ok(mlSup.retireReason.includes('Addition Stage 8+'));
   assert.equal(Curriculum.chapterVisibility('maths/place-value.html', stage8Store).status, 'active');
 
-  // Parent overrides win cleanly
+  // Ladder expert requires >= 2 active days AND 0 open focus areas to surface readyToRetire
+  const oneDayExpert = {
+    results: [],
+    settings: {
+      'progress:maths/addition.html': {
+        data: { v: 3, level: 12, expert: true, mem: { numbers: { days: ['2026-12-18'] } }, focus: {} }
+      }
+    }
+  };
+  assert.equal(Curriculum.chapterVisibility('maths/addition.html', oneDayExpert).readyToRetire, false);
+
+  const focusOpenExpert = {
+    results: [],
+    settings: {
+      'progress:maths/addition.html': {
+        data: {
+          v: 3, level: 12, expert: true,
+          mem: { numbers: { days: ['2026-12-17', '2026-12-18'] } },
+          focus: { bonds: { active: true } }
+        }
+      }
+    }
+  };
+  assert.equal(Curriculum.chapterVisibility('maths/addition.html', focusOpenExpert).readyToRetire, false);
+
+  const multiDayClearExpert = {
+    results: [],
+    settings: {
+      'progress:maths/addition.html': {
+        data: {
+          v: 3, level: 12, expert: true,
+          mem: { numbers: { days: ['2026-12-17', '2026-12-18'] } },
+          focus: { bonds: { active: false } }
+        }
+      }
+    }
+  };
+  const addReady = Curriculum.chapterVisibility('maths/addition.html', multiDayClearExpert);
+  assert.equal(addReady.status, 'active');
+  assert.equal(addReady.readyToRetire, true);
+  assert.ok(addReady.retireReason.includes('2 days'));
+
+  // Knowledge deck with all cards mastered surfaces readyToRetire while staying active
+  const allPlanets = {};
+  PlanetsData.BODIES.forEach((b) => { allPlanets[b.id] = { box: 3, t: 3, f: 3 }; });
+  const deckStore = {
+    results: [],
+    settings: { 'progress:science/planets.html': { data: { kind: 'deck', cards: allPlanets } } }
+  };
+  const planetsVis = Curriculum.chapterVisibility('science/planets.html', deckStore);
+  assert.equal(planetsVis.status, 'active');
+  assert.equal(planetsVis.readyToRetire, true);
+  assert.ok(planetsVis.retireReason.includes('All 10 cards mastered'));
+
+  // Parent overrides win cleanly: retired hides completely, legacy 'completed' maps cleanly to 'retired'
   const overrideStore = {
     results: [],
     settings: {
       'chapters:overrides': {
         'maths/place-value.html': 'active',
-        'maths/more-or-less.html': 'active',
+        'maths/more-or-less.html': 'retired',
+        'maths/subtraction.html': 'completed',
         'maths/uk-coins.html': 'locked'
       }
     }
   };
   assert.equal(Curriculum.chapterVisibility('maths/place-value.html', overrideStore).status, 'active');
-  assert.equal(Curriculum.chapterVisibility('maths/more-or-less.html', overrideStore).status, 'active');
+  const mlRet = Curriculum.chapterVisibility('maths/more-or-less.html', overrideStore);
+  assert.equal(mlRet.status, 'retired');
+  assert.equal(mlRet.override, 'retired');
+
+  const subLegacy = Curriculum.chapterVisibility('maths/subtraction.html', overrideStore);
+  assert.equal(subLegacy.status, 'retired', 'Legacy completed override must normalize cleanly to retired');
+  assert.equal(subLegacy.override, 'retired');
+
   assert.equal(Curriculum.chapterVisibility('maths/uk-coins.html', overrideStore).status, 'locked');
+
+  const secVis = Curriculum.sectionVisibility([
+    { page: 'maths/place-value.html' },
+    { page: 'maths/more-or-less.html' },
+    { page: 'maths/subtraction.html' },
+    { page: 'maths/uk-coins.html' }
+  ], overrideStore);
+  assert.equal(secVis.active.length, 1);
+  assert.equal(secVis.retired.length, 2);
+  assert.equal(secVis.locked.length, 1);
 });
 
 /* =========================================================================
@@ -889,8 +993,8 @@ test('Curriculum.summarizeHub computes 8-branch AET Independence Profile & cross
   assert.ok(indep && indep.stage.rank >= 2, 'UK Coins progress should advance AET Independence branch');
 
   const sensory = hub.aetProfile.find((b) => b.id === 'aet-sensory');
-  assert.equal(sensory.stage.code, 'developing');
-  assert.ok(sensory.supportNote.includes('0.85× calm voice') && sensory.supportNote.includes('reading ruler'));
+  assert.equal(sensory.stage.code, 'achieved', 'Active sensory accommodations must not downgrade aet-sensory independence');
+  assert.ok(sensory.supportNote.includes('0.85× calm voice') && sensory.supportNote.includes('reading ruler') && sensory.supportNote.includes('8-item sittings'));
 
   const flex = hub.aetProfile.find((b) => b.id === 'aet-flex');
   assert.ok(flex.supportNote.includes('Now & Next active'));
@@ -898,6 +1002,32 @@ test('Curriculum.summarizeHub computes 8-branch AET Independence Profile & cross
   // Place Value should appear as newly unlocked via Addition Stage 6 in the progression graph
   assert.ok(hub.progression.edges.length >= 6);
   assert.ok(hub.progression.readyNext.some((r) => r.activity === 'maths/place-value.html'));
+});
+
+test('Curriculum.summarizeAET reports all sensory accommodations neutrally without downgrading independence', () => {
+  const allSupports = { voiceRate: 0.85, sittingLength: 5, calmVisuals: true, spaciousText: true, readingRuler: true };
+  // Before any hub use -> nyd, noting supports ready
+  const beforeUse = Curriculum.summarizeHub({ v: 1, results: [], settings: { sensory: allSupports } });
+  const sensBefore = beforeUse.aetProfile.find((b) => b.id === 'aet-sensory');
+  assert.equal(sensBefore.stage.code, 'nyd');
+  assert.ok(sensBefore.supportNote.includes('0.85× calm voice') && sensBefore.supportNote.includes('5-item sittings'));
+
+  // Once child is using the hub -> achieved with neutral access supports note
+  const activeUse = Curriculum.summarizeHub({
+    v: 1,
+    results: [{
+      activity: 'maths/addition.html',
+      finishedAt: '2026-12-18T10:00:00Z',
+      total: 5,
+      score: 5,
+      items: [{ type: 'Counting', firstTry: true }]
+    }],
+    settings: { sensory: allSupports }
+  });
+  const sensAfter = activeUse.aetProfile.find((b) => b.id === 'aet-sensory');
+  assert.equal(sensAfter.stage.code, 'achieved');
+  assert.ok(sensAfter.supportNote.includes('active access supports'));
+  assert.ok(sensAfter.supportNote.includes('extra-calm visuals') && sensAfter.supportNote.includes('spacious reading text'));
 });
 
 /* =========================================================================

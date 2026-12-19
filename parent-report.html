@@ -751,8 +751,27 @@
     .plan-add-row select { flex: 1; min-width: 180px; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 8px; font: inherit; background: var(--surface); }
     .vis-select {
       padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: 6px; font: 500 12.5px var(--font);
-      background: var(--surface); color: var(--ink); max-width: 155px;
+      background: var(--surface); color: var(--ink); max-width: 195px;
     }
+    .retire-box {
+      background: var(--surface);
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid var(--accent-mid);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+    }
+    .retire-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px;
+      margin-bottom: 10px;
+    }
+    .retire-head h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--accent); }
+    .retire-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px;
+      padding: 10px 0; border-top: 1px solid var(--line);
+    }
+    .retire-row:first-of-type { border-top: none; padding-top: 2px; }
+    .retire-row:last-of-type { padding-bottom: 2px; }
+    .retire-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
     .sync-box {
       width: 100%; min-height: 76px; padding: 10px 12px; margin-top: 10px;
       font: 500 12px/1.4 var(--mono); color: var(--ink); background: var(--canvas);
@@ -824,6 +843,8 @@
       <div class="kpi-grid" id="overviewKpis"></div>
 
       <div id="impulsiveBanner" class="section" hidden></div>
+
+      <div id="retireBanner" class="section no-print" hidden></div>
 
       <section class="section" id="story">
         <div class="section-head">
@@ -1031,7 +1052,7 @@
             <button type="button" class="filter-btn" data-filter="started" aria-pressed="false">Started</button>
           </div>
         </div>
-        <p class="section-note" style="margin-bottom:12px">Mastered chapters move gently into a tucked-away Completed shelf; newer chapters auto-unlock when prerequisites are secure. You can override any chapter on the right.</p>
+        <p class="section-note" style="margin-bottom:12px">Chapters stay active until you choose to retire them; newer chapters unlock automatically when prerequisites are secure. Retired and locked chapters are completely hidden from the child and can be restored here anytime.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -1164,8 +1185,8 @@
   </main>
 
   <script src="kit/hub-core.js?v=2"></script>
-  <script src="kit/kit.js?v=14"></script>
-  <script src="kit/curriculum.js?v=5"></script>
+  <script src="kit/kit.js?v=15"></script>
+  <script src="kit/curriculum.js?v=6"></script>
   <script>
     (function () {
       'use strict';
@@ -1350,9 +1371,47 @@
         document.getElementById('printTitle').textContent = learnerName ? (learnerName + ' — Progress Summary') : 'Learner Progress Summary';
         document.getElementById('printDateLine').textContent = 'Printed ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
+        renderRetireSuggestions(hub);
         renderPlanner(hub);
         renderSensoryControls();
         renderGamesTable(hub);
+      }
+
+      function renderRetireSuggestions(hub) {
+        var host = document.getElementById('retireBanner');
+        if (!host) return;
+        var store = Kit.rawStore();
+        var candidates = [];
+        Object.keys(hub.games).forEach(function (act) {
+          var vis = C.chapterVisibility(act, store);
+          if (vis.readyToRetire && vis.status !== 'retired' && vis.override !== 'active') {
+            candidates.push({ rep: hub.games[act], vis: vis });
+          }
+        });
+        if (!candidates.length) {
+          host.hidden = true;
+          host.innerHTML = '';
+          return;
+        }
+        host.hidden = false;
+        host.innerHTML = '<div class="retire-box" role="region" aria-label="Chapters ready to retire">' +
+          '<div class="retire-head">' +
+            '<h2>Ready to retire</h2>' +
+            '<span class="section-note">Nothing is hidden automatically — retiring hides a chapter from the child while keeping all progress here.</span>' +
+          '</div>' +
+          candidates.map(function (c) {
+            return '<div class="retire-row">' +
+              '<div class="item-main">' +
+                '<div class="item-title"><a href="?game=' + encodeURIComponent(c.rep.activity) + '" data-open-game="' + esc(c.rep.activity) + '">' + esc(c.rep.title) + '</a> <span class="tone-muted" style="font-weight:500">· ' + esc(c.rep.section) + '</span></div>' +
+                '<div class="item-meta">' + esc(c.vis.retireReason) + '</div>' +
+              '</div>' +
+              '<div class="retire-actions">' +
+                '<button type="button" class="btn btn-primary" data-retire-act="' + esc(c.rep.activity) + '">Retire (hide from child)</button>' +
+                '<button type="button" class="btn" data-keep-act="' + esc(c.rep.activity) + '">Keep active</button>' +
+              '</div>' +
+            '</div>';
+          }).join('') +
+        '</div>';
       }
 
       /* ---------- Render Learning Story & Baseline vs Now ---------- */
@@ -1567,7 +1626,7 @@
             : (rep.started ? '<span class="tone-muted">On track</span>' : '<span class="tone-muted">—</span>');
 
           var vis = C.chapterVisibility(rep.activity, store);
-          var visLabel = vis.status === 'completed' ? 'Completed shelf' : (vis.status === 'locked' ? 'Hidden until unlocked' : 'Active');
+          var visLabel = vis.autoStatus === 'locked' ? 'Locked' : (vis.readyToRetire ? 'Active · Ready to retire' : 'Active');
           var ov = vis.override || 'auto';
 
           return '<tr class="clickable" data-open-game="' + esc(rep.activity) + '">' +
@@ -1582,8 +1641,8 @@
               '<select class="vis-select" data-vis-act="' + esc(rep.activity) + '" aria-label="Visibility for ' + esc(rep.title) + '">' +
                 '<option value="auto"' + (ov === 'auto' ? ' selected' : '') + '>Auto (' + esc(visLabel) + ')</option>' +
                 '<option value="active"' + (ov === 'active' ? ' selected' : '') + '>Keep active</option>' +
-                '<option value="completed"' + (ov === 'completed' ? ' selected' : '') + '>Completed shelf</option>' +
-                '<option value="locked"' + (ov === 'locked' ? ' selected' : '') + '>Hide from child</option>' +
+                '<option value="retired"' + (ov === 'retired' ? ' selected' : '') + '>Retired (hidden from child)</option>' +
+                '<option value="locked"' + (ov === 'locked' ? ' selected' : '') + '>Locked (hidden from child)</option>' +
               '</select>' +
               '<div class="item-meta" style="margin-top:3px">' + esc(vis.reason) + '</div>' +
             '</td>' +
@@ -1892,6 +1951,26 @@
           return;
         }
 
+        var retireBtn = e.target.closest('[data-retire-act]');
+        if (retireBtn) {
+          var rAct = retireBtn.getAttribute('data-retire-act');
+          var rOv = Object.assign({}, Kit.setting('chapters:overrides') || {});
+          rOv[rAct] = 'retired';
+          Kit.setting('chapters:overrides', rOv);
+          if (hubCache) { renderRetireSuggestions(hubCache); renderGamesTable(hubCache); }
+          return;
+        }
+
+        var keepBtn = e.target.closest('[data-keep-act]');
+        if (keepBtn) {
+          var kAct = keepBtn.getAttribute('data-keep-act');
+          var kOv = Object.assign({}, Kit.setting('chapters:overrides') || {});
+          kOv[kAct] = 'active';
+          Kit.setting('chapters:overrides', kOv);
+          if (hubCache) { renderRetireSuggestions(hubCache); renderGamesTable(hubCache); }
+          return;
+        }
+
         var flt = e.target.closest('[data-filter]');
         if (flt) {
           activeFilter = flt.getAttribute('data-filter');
@@ -1911,7 +1990,7 @@
           if (val === 'auto') delete ov[act];
           else ov[act] = val;
           Kit.setting('chapters:overrides', ov);
-          if (hubCache) renderGamesTable(hubCache);
+          if (hubCache) { renderRetireSuggestions(hubCache); renderGamesTable(hubCache); }
         }
       });
 

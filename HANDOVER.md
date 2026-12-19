@@ -1,6 +1,6 @@
 # Learning Hub – AI Handover & Grand Plan
 
-Read this alongside `AGENTS.md` and `DESIGN-RULES.md` before proposing features or building new chapters. This captures the mission, architecture, and product decisions already agreed with Kas so we pick up seamlessly instead of re-deciding them.
+Read this alongside `BACKBONE-SPEC.md`, `AGENTS.md`, and `DESIGN-RULES.md` before proposing features or building new chapters. This captures the mission, architecture, and product decisions already agreed with Kas so we pick up seamlessly instead of re-deciding them.
 
 Last updated: 19 Dec 2026.
 
@@ -21,12 +21,12 @@ Last updated: 19 Dec 2026.
 ## 2. Confirmed Product Decisions (Already Agreed with Kas)
 
 1. **Keep the GCSE (KS4) curriculum ceiling** (`Pre-KS → EYFS → Y1–Y6 → KS3 → GCSE F/H`) using richer visual models (Base-10 blocks, Singapore bar models, visual fraction bars, algebra balance scales) and the calmer **Older-Learner Studio** look (`body.studio-mode`) for Y2+ chapters.
-2. **Mastered early chapters move to a tucked-away `Completed` shelf** at the bottom of their section (never deleted, still revisitable). Example: `More or Less` auto-graduates once `Addition` reaches Stage 8+.
-3. **Auto-unlock harder chapters + Parent override**: chapters with prerequisites stay cleanly hidden until the earlier chapter hits its readiness stage (e.g., `Place Value & Bar Models` unlocks at `Addition` Stage 6+), and grown-ups can override any chapter (`Auto`, `Keep active`, `Completed shelf`, `Hide from child`) in `parent-report.html`.
+2. **Parent-controlled retirement (no auto-hiding, no child Completed shelf)**: the hub never auto-hides a mastered or superseded game. Instead, Parent Report surfaces a calm **"Ready to retire"** suggestion once multi-day mastery (0 open Focus Areas) or a superseding chapter milestone is met (e.g., `Addition` Stage 8+ for `More or Less`). Only when a parent clicks **Retire** is the chapter completely hidden from the child — full history stays preserved and restorable in Parent Report (see `BACKBONE-SPEC.md`).
+3. **Auto-unlock harder chapters + Parent override**: unstarted chapters with unmet prerequisites stay completely hidden from the child until unlocked (e.g., `Place Value & Bar Models` unlocks at `Addition` Stage 6+), and grown-ups can override any chapter (`Auto`, `Keep active`, `Retired (hidden from child)`, `Locked (hidden from child)`) in `parent-report.html`.
 4. **Optional "Now & Next" Visual Schedule**: grown-ups can set 1–4 steps for today in `parent-report.html`. When set, a calm strip appears on `index.html` and auto-ticks as sittings finish (`Stars.done()`). **When empty, it stays completely hidden** so the child has free choice whenever parents are busy.
 5. **Defer special-interest themes**: preserve the calm minimal colour palette for now; focus effort on curriculum depth, visual manipulatives, and SEND usability.
 6. **Pre-baked offline voice architecture**: zero runtime TTS costs. One shared British (`en-GB`, voice `Kore`) hub voice pack (`kit/audio/`) plus compact per-section packs (`science/audio/`, `geography/audio/`, `maths/audio/`) baked offline at build time via `tools/bake-shared-voice.mjs` and `tools/bake-game-voices.mjs`.
-7. **Publish gate**: never assume work is live until pushed to `main` after Kas says publish.
+7. **Publish gate**: edits happen in Google AI Studio; Kas reviews in preview and publishes to `main` manually.
 
 ---
 
@@ -34,13 +34,13 @@ Last updated: 19 Dec 2026.
 
 | Module | Role |
 |---|---|
-| `kit/stars.js` (unversioned) | **Universal Balanced Star Economy**: effort-point charge meter (`100` pts = `1 ⭐`, subtle golden charge bar) so quick 1+1 sums and deep multi-step stories/problems reward fairly. Sole storage writer (`learninghub:v1`). Auto-ticks Now & Next on `Stars.done()`. |
-| `kit/ladder.js?v=3` | **Adaptive Mastery Engine v3**: 80% mastery gates, ⬆️ fast-placement challenges with step-back safety net, Leitner spaced repetition (`1d → 3d → 7d → 21d → 60d`), Focus Area weak-branch sidetracking + cross-day clearance, Behavioural Momentum easy wins, plus `Ladder.createDeck()` for non-linear Knowledge Decks. |
+| `kit/stars.js` (unversioned) | **Universal Balanced Star Economy**: effort-point charge meter (`100` pts = `1 ⭐`, subtle golden charge bar) with fair full completion bonuses for `5`-item, `8`-item, and `10`-item Sensory Profile sittings. Sole storage writer (`learninghub:v1`). Auto-ticks Now & Next on `Stars.done()`. |
+| `kit/ladder.js?v=3` | **Adaptive Mastery Engine v3** (planned simplification to 5-rule Ladder v4 in `BACKBONE-SPEC.md`): 80% mastery gates, Leitner spaced repetition (`1d → 3d → 7d → 21d → 60d`), Focus Area weak-branch sidetracking + cross-day clearance, Behavioural Momentum easy wins, plus `Ladder.createDeck()` for standalone Knowledge Decks. |
 | `kit/guard.js?v=1` | Calm input guard: settling window, rapid-tap burst detection ("Slow down — let's look together"), position-habit detection. Impulsive taps never advance stages or corrupt accuracy. |
-| `kit/curriculum.js?v=3` | **Dual-Layer UK Curriculum & Autism (AET) Spine** (`CURRICULUM-BLUEPRINT.md`): 12 UK academic bands (`Pre-KS 1–6 → EYFS → Y1–Y6 → Entry/Functional → KS3 → GCSE F/H`), verified DfE/NCETM objective codes, 8 AET Autism branches + PfA independence tracking, cross-chapter progression graph, and progressive visibility (`chapterVisibility`). Verified 1-to-1 by `tools/check-curriculum.mjs`. |
-| `kit/hub-core.js?v=1` | Pure Node+browser module for **Sensory Profile** (`voiceRate: 0.85|1.0`, `sittingLength: 5|8|10`, `calmVisuals`, `spaciousText`, `readingRuler`), **Now & Next** plan logic, **Device Sync Codes** (`LH1-<fnv1a>-<base64url>` offline transfer), and **Kitchen Table** 2-minute off-screen tips. |
-| `kit/kit.js?v=12` & `kit.css?v=9` | Shared top bar, press-and-hold `data-grownups` lock, voice sprite player + `en-GB` fallback, `renderNowNext`, `renderSection` (with `Completed` shelf), Sensory Profile DOM hooks, and `body.studio-mode` tokens. |
-| `parent-report.html` | Grown-ups dashboard: Now & Next planner, Sensory Profile controls, Kitchen Table tips, Spiky Profile & Focus Areas, Chapter Visibility overrides, **Printable SENCO / EHCP Summary** (never stores child's name), and offline Device Sync Code export/import. |
+| `kit/curriculum.js?v=6` | **Dual-Layer UK Curriculum & Autism (AET) Spine** (`CURRICULUM-BLUEPRINT.md`): 12 UK academic bands (`Pre-KS 1–6 → EYFS → Y1–Y6 → Entry/Functional → KS3 → GCSE F/H`), verified DfE/NCETM objective codes, 8 AET Autism branches with neuro-affirming sensory access reporting, cross-chapter progression graph, and single-source-of-truth `chapterVisibility` (parent-controlled retirement). Verified 1-to-1 by `tools/check-curriculum.mjs`. |
+| `kit/hub-core.js?v=2` | Pure Node+browser module for **Sensory Profile** (`voiceRate: 0.85|1.0`, `sittingLength: 5|8|10`, `calmVisuals`, `spaciousText`, `readingRuler`), **Now & Next** plan logic, **Device Sync Codes** (`LH1-<fnv1a>-<base64url>` offline transfer), and **Kitchen Table** 2-minute off-screen tips. |
+| `kit/kit.js?v=15` & `kit/kit.css?v=9` | Shared top bar, press-and-hold `data-grownups` lock, voice sprite player + `en-GB` fallback, `renderNowNext`, `renderSection` (hides locked & parent-retired chapters with no child Completed shelf), Sensory Profile DOM hooks, and `body.studio-mode` tokens. |
+| `parent-report.html` | Grown-ups dashboard: Learning Story, "Ready to retire" suggestions, Now & Next planner, Sensory Profile controls, Kitchen Table tips, Spiky Profile & Focus Areas, Chapter Visibility overrides, **Printable SENCO / EHCP Summary** (never stores child's name), and offline Device Sync Code export/import. |
 | `kit/audio/`, `maths/audio/`, `science/audio/`, `geography/audio/` | Pre-baked 64kbps mono MP3 Audio Sprites (`v2` manifests, warm `en-GB` Kore voice). |
 
 ### Live Chapters Today (27 entries in `list.txt`)

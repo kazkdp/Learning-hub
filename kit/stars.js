@@ -110,7 +110,9 @@
   }
 
   /* Pure calculation: completion bonus when finishing a sitting or story.
-     Rewards persistence & sticking with a full task, scaled to task weight. */
+     Rewards persistence & sticking with a full task, scaled to task weight.
+     Never penalises a child whose Sensory Profile sets sittingLength to 5 or 8:
+     finishing 100% of their configured sitting earns the full completion bonus. */
   function sittingBonus(opts) {
     var o = opts && typeof opts === 'object' ? opts : {};
     if (o.bonus === false) return 0;
@@ -122,8 +124,19 @@
       if (tried < 1) return 0;
       return tried >= 6 ? 150 : 100;
     }
+
+    var rawTarget = o.targetSitting != null ? o.targetSitting
+      : (o.sittingLength != null ? o.sittingLength
+      : (o.sensory && o.sensory.sittingLength != null ? o.sensory.sittingLength
+      : (o.settings && o.settings.sensory && o.settings.sensory.sittingLength != null ? o.settings.sensory.sittingLength : 10)));
+    var targetSitting = Number(rawTarget);
+    if (!isFinite(targetSitting) || targetSitting <= 0) targetSitting = 10;
+    targetSitting = clampNum(Math.round(targetSitting), 4, 20);
+
     if (tried < 4) return 0;
-    if (tried >= 8) {
+
+    var fullThreshold = Math.min(8, targetSitting);
+    if (o.fullSitting === true || tried >= fullThreshold) {
       if (avgEffort >= 135) return 150;
       if (avgEffort >= 55) return 100;
       return 50;
@@ -615,10 +628,16 @@
     if (!s && m.kind !== 'story') return 0;
     var tried = m.tried != null ? Number(m.tried) : (s ? s.cleanTried : 0);
     var avgEffort = s && s.effortCount ? (s.effortSum / s.effortCount) : effortFor(m);
+    var dPre = readStore();
+    var sensoryLen = Number(dPre.settings && dPre.settings.sensory && dPre.settings.sensory.sittingLength);
+    var configuredSitting = (sensoryLen === 5 || sensoryLen === 8 || sensoryLen === 10) ? sensoryLen : 10;
+    var targetSitting = m.targetSitting != null ? Number(m.targetSitting) : configuredSitting;
     var bonusPts = sittingBonus({
       kind: m.kind || 'sitting',
       tried: tried,
       avgEffort: avgEffort,
+      targetSitting: targetSitting,
+      fullSitting: m.fullSitting,
       bonus: m.bonus
     });
 
