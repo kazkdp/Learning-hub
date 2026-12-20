@@ -41,9 +41,9 @@ Wait for Kas's feedback from real play first, then in small steps:
 Found 20 Dec 2026. Each is a small job; tick it off here when done.
 
 **Games that don't yet follow `RULES.md`:**
-- Patterns and Tallies still have their own top bars; they move to `kit/topbar.css` with their ladders. Describing Studio's demo banner uses its own words (§2).
+- Patterns still has its own top bar; it moves to `kit/topbar.css` with its ladder. Describing Studio's demo banner uses its own words (§2).
 - Games still use `kit/kit.css`, not the shared UI kit (§3).
-- Patterns and Tallies are not on the shared ladder yet (stage plans waiting for Kas).
+- Patterns is not on the shared ladder yet (it needs its own plan: 8 worlds, about 60 kinds). Tallies moved over on 20 Dec 2026 (8 stages Kas agreed).
 
 **Bugs:**
 - The Library tile shows on the home page with no books yet (Kas: leave it for now).

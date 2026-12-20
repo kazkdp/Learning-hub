@@ -266,7 +266,12 @@ for (const [act, g] of Object.entries(Curriculum.GAMES)) {
 }
 
 // 4. Check all HTML pages load kit/curriculum.js with current ?v=<version>
-const expectedVer = `curriculum.js?v=${Curriculum.version}`;
+// The one source of truth for ?v= numbers is tools/kit-versions.json (node tools/bump-versions.mjs keeps pages in step).
+const kitVersions = JSON.parse(readFileSync(new URL('./kit-versions.json', import.meta.url), 'utf8'));
+const expectedVer = `curriculum.js?v=${kitVersions['kit/curriculum.js']}`;
+if (Number(kitVersions['kit/curriculum.js']) !== Number(Curriculum.version)) {
+  problems.push(`kit/curriculum.js says version ${Curriculum.version} but tools/kit-versions.json says ${kitVersions['kit/curriculum.js']}: make them the same`);
+}
 const htmlFiles = [];
 (function walk(dir) {
   for (const f of readdirSync(dir, { withFileTypes: true })) {
