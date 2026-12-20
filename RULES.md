@@ -137,7 +137,7 @@ Every game with stages uses the one ladder, so every game starts, moves on, find
 | Year 5–6, Entry level, KS3 | 135–170 | 1½ ⭐ each |
 | GCSE | 185–200 | 2 ⭐ each |
 
-- Warm-ups and reviews earn a little less (×0.85), placement peeks a little more (×1.25), a right answer after a hint ×0.75, with full help or flagged `impulsive` nothing.
+- A right answer after a hint earns ×0.75; with full help, or flagged `impulsive` by the tap guard, nothing. Warm-ups, reviews and placement peeks earn the same as any other item.
 - **Finishing a sitting** adds a bonus (50–150 points by how hard the work was), the same for a 5-, 8- or 10-item sitting, so a shorter Sensory Profile sitting never earns less. **Finishing a story** adds 100 (150 for 6 or more questions), once a day per story.
 - A question from a fixed list carries an id, so it pays once a day.
 - More than 30 wins in a minute is a bug, not a child: not counted.

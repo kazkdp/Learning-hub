@@ -22,10 +22,7 @@ Before other families use it: a privacy notice and the UK Children's Code. Befor
 - Claude leads the hub (shared files, rules, checks, publishing) as one ongoing thread, with Kas (20 Dec 2026). Usually Claude builds a game's first version and registers it, then Google AI Studio fills it out inside that game's files (`AGENTS.md`).
 - Keep it simple: no build step or publishing gate for now. A GitHub check that stops a broken change going live is one setting away, for the day other families use the hub.
 - Old progress doesn't need keeping while only his son uses the hub; rebuilt games needn't convert old saves.
-
-## Open questions for Kas
-
-- Special-interest themes (his interests as worlds and topics): on hold, or start using them?
+- Special-interest themes (his interests as worlds and topics): later, not now (20 Dec 2026).
 
 ## Next to build
 
@@ -43,22 +40,16 @@ Wait for Kas's feedback from real play first, then in small steps:
 Found 20 Dec 2026. Each is a small job; tick it off here when done.
 
 **Games that don't yet follow `RULES.md`:**
-- UK Coins and Place Value make the child press "Watch demo"; the demo must play by itself (🔒 §5).
 - The top bar, sound and 👪 buttons sit differently in almost every game, and Describing Studio's demo banner uses its own words (§2).
 - Games still use `kit/kit.css`, not the shared UI kit (§3).
 - Patterns and Tallies are not on the ladder yet.
-- Reading Detective's first round for a new child can include the hardest stories; it shows many buttons at once.
+- Reading Detective shows many buttons at once (10 story numbers, dice, books, bell, 👪) and all three questions together.
 - World Explorer's continents are rough shapes (🔒 objects drawn really well).
 
 **Bugs:**
-- Phone held sideways (844×390): the Start button is off the screen and can't be reached in Describing Studio and Time Studio.
-- With Focus Lock on, the home page shows "Pick something to do" with nothing under it.
-- The Library tile shows on the home page with no books yet.
-- `kit/coach.js` sends the stage's own `mode` with each answer, so warm-ups and reviews in Addition, Taking Away and More or Less earn full effort points instead of ×0.85.
-- `kit/ui-kit.html` has no `noindex` line.
+- The Library tile shows on the home page with no books yet (Kas: leave it for now).
 
 **Tidying:**
 - Each ladder game's stages are written twice (in the game and in `kit/curriculum.js`); the check keeps them in step, but one copy would be simpler.
-- Seven unused images in `public/assets/aistudio/` (screenshots from AI Studio, about 5 MB) are on the public site.
-- Fonts load from Google; host them in `kit/` before other families use the hub.
+- Fonts load from Google; host them in `kit/` before other families use the hub (Kas: not yet).
 - Old merged branches on GitHub can be deleted (Kas): `hub-ladder-cleanup`, `review-fixes`, `sentence-studio`, `sentence-studio-calm`, `sentence-studio-friends`, `sentence-studio-ladder`, `sentence-studio-level`, `taking-away`.
