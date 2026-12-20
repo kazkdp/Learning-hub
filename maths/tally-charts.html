@@ -594,7 +594,7 @@
 <script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
 <script src="../kit/hub-core.js?v=5"></script>
 <script src="../kit/kit.js?v=22"></script>
-<script src="../kit/curriculum.js?v=14"></script>
+<script src="../kit/curriculum.js?v=15"></script>
 <script src="../kit/guard.js?v=1"></script>
 <script src="../kit/ladder.js?v=6"></script>
 <script src="../kit/ollie.js?v=2"></script>
@@ -608,8 +608,8 @@
          every tally chart, bar chart and question awards balanced
          stars and feeds the Parent Report.
        - Moving on is the hub's shared ladder (kit/ladder.js, RULES.md §4): 8 stages Kas agreed on
-         20 Dec 2026, each round's parts (tally, bar chart, two questions) are its items. The ladder's
-         progress is kept inside this game's saved record (P.ladder) via Stars.save.
+         20 Dec 2026, each round's parts (tally, bar chart, two questions) are its items. The ladder
+         saves with Stars.save and keeps this game's own record beside it ("tal").
        - The hub frame (RULES.md §2): Start card, New-kind card + a demo that plays by itself,
          Next-stage card, end of sitting, Expert card, the 👪 panel, kit/topbar.css.
      ============================================================ */
@@ -714,8 +714,9 @@
   let soundOn = Kit.soundsOn();
   let helpers = Kit.setting('mathsHelpers') !== false;
 
+  // The ladder saves its own state with Stars.save (so the Parent Report can read it), and keeps
+  // this game's own record beside it under "tal".
   const blankProgress = () => ({
-    ladder: null,      // the shared ladder's own saved state (kit/ladder.js)
     lastKind: '', lastQ: '',
     rounds: 0, stars: 0, perfect: 0,
     skills: {},        // skill -> [rounds, right first time]
@@ -724,21 +725,27 @@
   });
   let P = blankProgress();
   const savedProgress = Stars.load();
-  // Saves from before the ladder (20 Dec 2026) start again at stage 1 (Kas: old progress needn't be kept).
-  if (savedProgress && typeof savedProgress === 'object' && 'ladder' in savedProgress) P = Object.assign(blankProgress(), savedProgress);
-  let ladder = null;
-  const saveProgress = () => {
-    if (ladder) { P.level = ladder.stage; P.label = ladder.label(); }
-    Stars.save(P);
-  };
-  ladder = Ladder.create({
+  let ladderSave = null;
+  if (savedProgress && typeof savedProgress === 'object') {
+    if (savedProgress.tal && typeof savedProgress.tal === 'object') {
+      P = Object.assign(blankProgress(), savedProgress.tal); ladderSave = savedProgress;
+    } else if (savedProgress.ladder && typeof savedProgress.ladder === 'object') {
+      // The first days of the ladder (20 Dec 2026) kept the ladder inside "ladder": move it out.
+      const { ladder: L, level, label, ...rest } = savedProgress;
+      P = Object.assign(blankProgress(), rest); ladderSave = L;
+    }
+    // Saves from before the ladder start again at stage 1 (Kas: old progress needn't be kept).
+  }
+  const ladder = Ladder.create({
     stages: STAGE_LIST,
     words: { item: 'part', items: 'parts', expert: 'Tallies expert' },
     // A round gives 3 or 4 items (tally chart, bar chart, two questions), so the gaps are counted in parts.
     // The game ends a sitting itself after sittingRounds() rounds.
     rules: { sitting: 999, warmups: 1, reviewEvery: 10, focusReviewEvery: 8, waitReviewEvery: 7, replayAfterMisses: 4 },
-    storage: { load: () => P.ladder, save: d => { P.ladder = d; saveProgress(); } },
+    keep: { save: () => ({ tal: P }) },
+    storage: { load: () => ladderSave, save: d => Stars.save(d) },
   });
+  const saveProgress = () => ladder.save();
   const countUp = (obj, key, ok) => { const s = obj[key] || [0, 0]; s[0]++; if (ok) s[1]++; obj[key] = s; };
 
   /* ============================================================
