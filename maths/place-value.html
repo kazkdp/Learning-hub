@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit/kit.css?v=10">
+  <link rel="stylesheet" href="../kit/topbar.css?v=1">
 <style>
   body.studio-mode {
     min-height: 100vh;
@@ -33,48 +34,7 @@
     gap: 12px;
   }
 
-  .hud-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .stage-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: #eef2ff;
-    border: 1.5px solid #c7d2fe;
-    color: #312e81;
-    font-size: .92rem;
-    font-weight: 700;
-  }
-  .hud-tools {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-left: auto;
-  }
 
-  .progress-dots {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .p-dot {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #e2e8f0;
-    border: 1.5px solid #cbd5e1;
-    transition: background .2s, transform .2s;
-  }
-  .p-dot.done { background: #1e6b52; border-color: #1e6b52; }
-  .p-dot.now { background: #4f46e5; border-color: #4f46e5; transform: scale(1.18); }
 
   /* ---------- Start / Intro / End Cards ---------- */
   .stage-card {
@@ -401,21 +361,15 @@
 </style>
 </head>
 <body class="studio-mode">
-  <header class="topbar">
-    <a class="btn-home" href="../index.html">🏠 Home</a>
-    <a class="btn-tool" href="./">🔢 Maths</a>
-    <h1 class="topbar-title">🧱 Place Value &amp; Bar Models</h1>
+  <header class="topbar" id="topbar">
+    <a class="btn-home" href="../index.html"><span aria-hidden="true">🏠</span><span class="bar-label">Home</span></a>
+    <a class="btn-tool" href="./"><span aria-hidden="true">🔢</span><span class="bar-label">Maths</span></a>
+    <div class="game-id"><h1 class="topbar-title">🧱 Place Value &amp; Bar Models</h1><span class="stage-line" id="stagePill"></span></div>
+    <button type="button" class="btn-tool" id="soundBtn" aria-label="Sounds on or off"><span class="ico">🔔</span><span class="tool-text">Sound on</span></button>
+    <button type="button" class="btn-tool" id="grownBtn" data-grownups title="Grown-ups (press and hold)"><span class="ico">👪</span><span class="tool-text">Grown-ups</span></button>
   </header>
 
   <main class="studio-shell">
-    <div class="hud-strip">
-      <span class="stage-pill" id="stagePill">Stage 1 of 6</span>
-      <div class="progress-dots" id="progressDots" aria-label="Progress in this sitting"></div>
-      <div class="hud-tools">
-        <button type="button" class="btn-tool" id="soundBtn" aria-label="Sounds on or off">🔔 Sounds</button>
-        <button type="button" class="btn-tool" id="grownBtn" data-grownups title="Grown-ups (press and hold)">👪 Grown-ups</button>
-      </div>
-    </div>
 
     <!-- Start / New Kind / Expert / End Card -->
     <section class="stage-card" id="cardView">
@@ -536,7 +490,7 @@
 
   function updateSoundBtn() {
     const on = Kit.setting('sounds', true) !== false;
-    $('#soundBtn').textContent = on ? '🔔 Sounds' : '🔕 Muted';
+    $('#soundBtn').innerHTML = on ? '<span class="ico">🔔</span><span class="tool-text">Sound on</span>' : '<span class="ico">🔕</span><span class="tool-text">Sound off</span>';
   }
   updateSoundBtn();
 
@@ -550,7 +504,7 @@
       const cls = i < done ? 'p-dot done' : (i === done && !playView.hidden ? 'p-dot now' : 'p-dot');
       html += `<span class="${cls}"></span>`;
     }
-    progressDots.innerHTML = html;
+    if (progressDots) progressDots.innerHTML = html;   // the sitting dots left the top bar (one bar for every game)
   }
 
   function setFeedback(text, kind) {
