@@ -14,6 +14,8 @@ Several AI agents work here at the same time, usually on different games. These 
 
 **How a game usually comes together (Kas, 20 Dec 2026):** Claude builds the first version from Kas's idea and registers it; Google AI Studio then fills it out and improves it, inside that game's files.
 
+**Library books (Kas, 20 Dec 2026):** Antigravity makes the Library's picture books and only uploads them: `books/<slug>/`, the shared word bank in `books/_words/` and its entry in `books/catalog.json`, following `books/LIBRARY-RULES.md`. It never touches the Library pages (`library/`), `list.txt`, `kit/` or anything else, and leaves its changes for Kas to review and publish.
+
 **Starting an AI Studio chat:** begin with "Follow AGENTS.md. Work only in `<the game's files>`." and pull from GitHub into AI Studio first.
 
 ## Read before you change anything
@@ -60,7 +62,8 @@ Pull from GitHub into AI Studio before every editing session. If the sync shows 
 | World Explorer (Kas's unfinished test: leave alone) | `geography/world-explorer.html`, `geography/world-data.js` |
 | Story Time | `story-time/` |
 | School Work (the Crayons books) | `school/` |
-| Library (reader and books) | `library/`, `books/` |
+| Library books (Antigravity only) | `books/` |
+| Library reader | `library/` |
 
 Add a row when you add a game.
 
