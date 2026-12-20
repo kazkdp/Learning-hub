@@ -2386,60 +2386,32 @@ test('HubCore.normalizePlan safely filters out removed games when Curriculum.GAM
 /* =========================================================================
    16. PHASE 3 BATCH 3: STANDALONE PER-BAND TRACKING & PROMPTED SUPPORT
    ========================================================================= */
-test('Curriculum.summarizeGame computes honest per-band mastery for Patterns (eyfs..y3), never inferring fake Y3; Tallies is a ladder', () => {
+test('Curriculum.summarizeGame reports Patterns from its ladder (eyfs..y3), never inferring fake Y3; Tallies and Patterns are ladders', () => {
   const today = new Date().toISOString().slice(0, 10);
 
-  // 1. Patterns: 10/10 independent EYFS puzzles -> EYFS Secure, NEVER fake Year 3!
-  const patStore = {
-    v: 1,
-    results: [
-      {
-        activity: 'maths/patterns.html',
-        session: 'pat-eyfs-1',
-        finishedAt: today + 'T09:00:00.000Z',
-        score: 10,
-        total: 10,
-        adds: true,
-        items: Array.from({ length: 10 }, (_, i) => ({
-          type: i % 2 === 0 ? 'Copy the train' : 'AB beads',
-          band: 'eyfs',
-          firstTry: true
-        }))
-      }
-    ],
-    settings: {}
-  };
-  Store.rebuildAnalytics(patStore, 'maths/patterns.html');
-
-  const patRep = Curriculum.summarizeGame('maths/patterns.html', patStore);
-  assert.equal(patRep.kind, 'standalone');
-  assert.equal(patRep.workingBand.id, 'eyfs');
-  assert.equal(patRep.highestSecureBand.id, 'eyfs', '10/10 EYFS Patterns must report EYFS Secure, NEVER fake Year 3');
-  assert.equal(patRep.bandBreakdown.length, 1);
-  assert.equal(patRep.bandBreakdown[0].band, 'eyfs');
-  assert.equal(patRep.bandBreakdown[0].state.code, 'secure');
-  assert.ok(patRep.headline.includes('Reception'), 'Headline reflects actual Reception/EYFS band');
-
-  // Add 2 Y2 puzzles (< 3 threshold) + 1 prompted Y3 puzzle -> workingBand stays EYFS, highestSecureBand stays EYFS
-  patStore.results.push({
-    activity: 'maths/patterns.html',
-    session: 'pat-mix-2',
-    finishedAt: today + 'T09:30:00.000Z',
-    score: 2,
-    total: 3,
-    adds: true,
-    items: [
-      { type: 'Growing blocks', band: 'y2', firstTry: true },
-      { type: 'Mirror tiles', band: 'y2', firstTry: true },
-      { type: 'Rule machine', band: 'y3', firstTry: true, support: 'prompted' }
-    ]
+  // 1. Patterns (a ladder since 20 Dec 2026): 10/10 right at stage 1 -> working in Reception, NEVER fake Year 3
+  const patProgress = (level, sid, t, f) => ({
+    v: 1, results: [],
+    settings: {
+      'progress:maths/patterns.html': { data: {
+        v: 4, level, sid, label: 'Stage ' + level + ' of 16', step: 0, seen: [sid],
+        skills: { [sid]: { t, f } },
+        mem: { [sid]: { t, f, recent: Array.from({ length: Math.min(t, 10) }, (_, i) => (i < f ? 1 : 0)), days: [today], box: 1 } },
+        focus: {}, pat: { v: 6, rounds: t, stars: f, kinds: {}, met: {}, recent: [], rot: {} }
+      } }
+    }
   });
-  Store.rebuildAnalytics(patStore, 'maths/patterns.html');
-  const patRep2 = Curriculum.summarizeGame('maths/patterns.html', patStore);
-  assert.equal(patRep2.workingBand.id, 'eyfs', 'Only 2 Y2 items keeps workingBand at EYFS until >= 3');
-  assert.equal(patRep2.highestSecureBand.id, 'eyfs');
-  const y3Row = patRep2.bandBreakdown.find((b) => b.band === 'y3');
-  assert.ok(y3Row && y3Row.tried === 0 && y3Row.prompted === 1, 'Prompted Y3 puzzle counted separately without inflating independent band mastery');
+  const patRep = Curriculum.summarizeGame('maths/patterns.html', patProgress(1, 'copy', 10, 10));
+  assert.equal(patRep.kind, 'ladder');
+  assert.equal(patRep.workingBand.id, 'eyfs', '10/10 at stage 1 is Reception work, NEVER fake Year 3');
+  assert.notEqual(patRep.highestSecureBand && patRep.highestSecureBand.id, 'y3');
+  const cur = patRep.stages.find((st) => st.current);
+  assert.equal(cur && cur.id, 'copy');
+
+  // At stage 8 (Counting patterns) he is working at Year 2
+  const patRep2 = Curriculum.summarizeGame('maths/patterns.html', patProgress(8, 'count', 4, 3));
+  assert.equal(patRep2.workingBand.id, 'y2');
+  assert.ok(patRep2.stages.slice(0, 7).every((st) => st.passed), 'Stages before the current one count as passed');
 
   // 2. Tallies & Bar Charts moved onto the shared ladder (20 Dec 2026): 8 stages, Year 2 to Year 3
   const tallyGame = Curriculum.game('maths/tally-charts.html');
@@ -2447,6 +2419,15 @@ test('Curriculum.summarizeGame computes honest per-band mastery for Patterns (ey
   assert.deepEqual(tallyGame.stages.map((st) => st.id), ['chart', 'fewest', 'fives', 'twist', 'four', 'pair', 'more', 'fewer']);
   assert.equal(tallyGame.stages[0].band, 'y2');
   assert.equal(tallyGame.stages[7].band, 'y3');
+
+  // 3. Patterns moved onto the shared ladder (20 Dec 2026): 16 stages, Reception to Year 3
+  const patGame = Curriculum.game('maths/patterns.html');
+  assert.equal(patGame.kind, 'ladder');
+  assert.equal(patGame.stages.length, 16);
+  assert.equal(patGame.stages[0].id, 'copy');
+  assert.equal(patGame.stages[0].band, 'eyfs');
+  assert.equal(patGame.stages[15].id, 'machine');
+  assert.equal(patGame.stages[15].band, 'y3');
 });
 
 test('Stars.win({ band: y1, support: prompted }) + ladder.result(plan, true, { support: prompted }) exclude prompted wins from independent band/stage mastery while recording prompted counts cleanly', async () => {

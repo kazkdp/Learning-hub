@@ -30,7 +30,7 @@ Before other families use it: a privacy notice and the UK Children's Code. Befor
 Wait for Kas's feedback from real play first, then in small steps:
 
 1. Fixes from real playtesting.
-2. Maths: Multiplication & Division (equal groups → arrays → times tables → division); Fractions, Decimals & Percentages; Pre-algebra (balance scales → missing numbers → equations).
+2. Maths: Multiplication & Division (equal groups → arrays → times tables → division); Fractions, Decimals & Percentages; Pre-algebra (balance scales → missing numbers → equations). Sequences & Rules for older learners, from the hardest Patterns puzzles kept in `maths/patterns/worlds.js` (rules for any step, shape grids, “this changes to that”).
 3. English: Clauses & Punctuation; Reading Inference & Evidence (after Reading Detective).
 4. Science and Geography decks: Forces, Materials & States of Matter; UK & World Physical Geography.
 5. The first Library books.
@@ -41,9 +41,9 @@ Wait for Kas's feedback from real play first, then in small steps:
 Found 20 Dec 2026. Each is a small job; tick it off here when done.
 
 **Games that don't yet follow `RULES.md`:**
-- Patterns still has its own top bar; it moves to `kit/topbar.css` with its ladder. Describing Studio's demo banner uses its own words (§2).
+- Describing Studio's demo banner uses its own words (§2).
 - Games still use `kit/kit.css`, not the shared UI kit (§3).
-- Patterns is not on the shared ladder yet (it needs its own plan: 8 worlds, about 60 kinds). Tallies moved over on 20 Dec 2026 (8 stages Kas agreed).
+- `kit/stars.js` gives warm-ups and reviews 0.85 of the points when a game passes `mode` (Addition, Taking Away, Time Studio, Describing Studio and others still do), but §7 says they earn the same.
 
 **Bugs:**
 - The Library tile shows on the home page with no books yet (Kas: leave it for now).

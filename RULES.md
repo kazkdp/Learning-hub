@@ -161,10 +161,10 @@ Every live page is registered in `kit/curriculum.js` (rules for that in `CURRICU
 
 | Kind | What it is | Moving on | Examples |
 |---|---|---|---|
-| `ladder` | Stages in school order | `Ladder.create` (§4); stage ids registered 1-to-1 | Addition, Sentence Studio, Time Studio, Tallies and Bar Charts |
+| `ladder` | Stages in school order | `Ladder.create` (§4); stage ids registered 1-to-1 | Addition, Sentence Studio, Time Studio, Tallies and Bar Charts, Patterns |
 | `deck` | A topic to explore and remember | `Ladder.createDeck`: spaced repetition, no stages | Solar System, Habitats, World Explorer |
 | `comprehension` | Stories with questions | Child picks the story; never locked behind stages | Story Time, Reading Detective, School Work |
-| `standalone` | A game with its own levels, not yet on the ladder | Its own, with the same numbers where they fit | Patterns |
+| `standalone` | A game with its own levels, not yet on the ladder | Its own, with the same numbers where they fit | None now (Patterns moved to the ladder, 20 Dec 2026) |
 | `reading` | Picture books to read | No questions or scores (`books/LIBRARY-RULES.md`) | Library |
 
 - **Stories:** every story carries a school band, and every question one of five skill tags: `literal`, `sequence`, `feelings`, `why`, `evidence`. A child is only reported secure at a band from stories he has actually read at that band (6 or more independent answers at 80%).
@@ -232,6 +232,7 @@ Reuse these where a new game practises the same thing.
 | Time Studio | O'clock times · Half past · Quarter past & to · 5-minute intervals · Digital & 12-hour · Elapsed time |
 | UK Coins & Shopping | Recognising coins · Counting pence · Paying exact amounts · Counting pounds & pence · Paying with pounds · Simple change |
 | Tallies and Bar Charts | Making tallies · Reading bar charts · Drawing bar charts · Adding from charts · Comparing bars |
+| Patterns | Copying patterns · What comes next · Carrying on patterns · Bits of three · Size patterns · Tile patterns · Longer patterns · Counting patterns · Growing patterns · Turns and flips · Mirror pictures · Finding what is missing · Spotting the wrong one · Finding the bit that repeats · Far along a pattern · Number machines |
 | Describing Studio | Colours · Size and pattern · How things look · Choosing describing words · Opposites · Adjectives in sentences · Spotting adjectives · Stronger adjectives · Comparing things · Expanded noun phrases · Independent describing |
 | Sentence Studio | Who and doing · Adding what · Adding where · In, on, under · Word by word · Asking questions · Joining words · Fixing sentences · Saying why |
 | School Work (the Crayons books) | Finding facts · Problems and fixes · Feelings · Pictures and feelings · Who said it · Putting it together |
