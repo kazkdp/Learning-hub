@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit/kit.css?v=10">
+  <link rel="stylesheet" href="../kit/topbar.css?v=1">
 <style>
   /* ============================================================
      Reading Detective. The story on the left, its 3 questions on
@@ -36,47 +37,10 @@
   button { cursor: pointer; }
   button:disabled { cursor: default; }
 
-  /* ---------- Top bar: Home, Reading, which story, the 10 stories, tools ---------- */
-  .topbar { flex: none; gap: 10px 14px; }
-  .game-id { margin-right: auto; min-width: 0; }
-  .game-id .topbar-title { margin: 0; white-space: nowrap; }
-  .sub-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 3px; }
-  .round-label { font-size: 15px; font-weight: 700; color: var(--muted); white-space: nowrap; }
-  .set-chip {
-    padding: 2px 10px; border-radius: 999px; white-space: nowrap;
-    font-size: 14px; font-weight: 700;
-    background: var(--green-soft); color: var(--green-dark); border: 1px solid #c7e6d2;
-  }
+  /* ---------- Top bar: kit/topbar.css (the stage line says which story and which set) ---------- */
+  .set-chip { white-space: nowrap; }
 
-  .dots { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-  .dots button {
-    width: 32px; height: 32px; padding: 0; border-radius: 50%;
-    display: grid; place-items: center;
-    font-size: 14px; font-weight: 700; line-height: 1;
-    background: #fff; color: #8a97a8; border: 2px solid var(--edge);
-  }
-  .dots button:hover { border-color: var(--green); color: var(--green-dark); }
-  .dots li.star button { background: var(--gold-soft); border-color: var(--gold); font-size: 15px; }
-  .dots li.now button { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 0 0 0 3px #cfe8d9; }
-  .dots li.now.star button { background: var(--gold-soft); color: inherit; }
-  .dots li.pop button { animation: pop .7s ease-out; }
-  @keyframes pop { 0% { transform: scale(.4); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
-
-  .tools { flex: none; display: flex; gap: 8px; }
-  .tools .btn-tool { min-width: 46px; padding: 8px 12px; }
-  .ico { font-size: 20px; line-height: 1; }
-  .tool-text { display: none; }
-  @media (min-width: 1500px) { .tool-text { display: inline; } }
-
-  .menu-wrap { position: relative; }
-  .menu {
-    position: absolute; right: 0; top: calc(100% + 8px); z-index: 40;
-    width: min(350px, calc(100vw - 24px));
-    padding: 8px;
-    background: #fff; border: 2px solid var(--edge); border-radius: 18px;
-    box-shadow: 0 16px 40px rgba(31, 41, 55, .18);
-  }
-  .menu-title { padding: 4px 10px 6px; font-size: .85rem; font-weight: 700; color: var(--muted); }
+  /* ---------- Picking 10 stories (in the grown-ups panel) ---------- */
   .menu-item {
     display: flex; align-items: flex-start; gap: 10px;
     width: 100%; padding: 9px 10px; text-align: left;
@@ -161,7 +125,6 @@
   html[data-spacious="1"] .story-text { letter-spacing: .04em; word-spacing: .16em; line-height: 2.15; }
   html[data-spacious="1"] .q-text { letter-spacing: .03em; word-spacing: .12em; line-height: 1.55; }
   html[data-calm="1"] .story-text { background: #f8f5ec; border-color: #dfd8c7; }
-  html[data-calm="1"] .dots li.pop button,
   html[data-calm="1"] .story-text .sent.miss { animation: none; }
 
   .clue-bar {
@@ -212,6 +175,8 @@
     -webkit-user-select: none; user-select: none;
   }
   .qcard.locked { opacity: .38; filter: grayscale(.4); }
+  .qcard ~ .qcard.locked { display: none; }   /* one question at a time: the next one appears when this one is answered */
+  .g-modes { display: grid; gap: 6px; }
   .qcard.locked .option, .qcard.locked .mini { pointer-events: none; }
   .qcard.proving { border-color: var(--hi-clue-line); background: #f5f9ff; }
   .qcard.answered { border-color: #f3d57c; background: #fffdf5; }
@@ -354,9 +319,6 @@
   .f-error { margin: 0 0 12px; padding: 8px 12px; border-radius: 12px; background: #fdecea; color: #8a1c13; }
 
   /* ---------- Smaller screens ---------- */
-  @media (max-width: 1150px) {
-    .dots { order: 5; width: 100%; justify-content: center; }
-  }
   @media (max-width: 900px), (max-height: 540px) {
     body { height: auto; min-height: 100vh; }
     .reader { flex: none; grid-template-columns: 1fr; }
@@ -380,34 +342,19 @@
 </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="btn-home" href="../index.html">🏠 Home</a>
-    <a class="btn-tool" href="./">📖 Reading</a>
+  <header class="topbar" id="topbar">
+    <a class="btn-home" href="../index.html"><span aria-hidden="true">🏠</span><span class="bar-label">Home</span></a>
+    <a class="btn-tool" href="./"><span aria-hidden="true">📖</span><span class="bar-label">Reading</span></a>
     <div class="game-id">
       <h1 class="topbar-title">🔍 Reading Detective</h1>
-      <div class="sub-line">
-        <span class="round-label" id="round-label"></span>
-        <span class="set-chip" id="set-chip"></span>
-      </div>
+      <span class="stage-line"><span id="round-label"></span> · <span id="set-chip"></span></span>
     </div>
-    <ol class="dots" id="dots" aria-label="The 10 stories in this round"></ol>
-    <div class="tools">
-      <div class="menu-wrap">
-        <button type="button" class="btn-tool" id="new-btn" aria-haspopup="true" aria-expanded="false" aria-controls="new-menu" title="Pick 10 new stories">
-          <span class="ico" aria-hidden="true">🎲</span><span class="tool-text">New 10 stories</span>
-        </button>
-        <div class="menu" id="new-menu" hidden></div>
-      </div>
-      <button type="button" class="btn-tool" id="bank-btn" title="See all the stories">
-        <span class="ico" aria-hidden="true">📚</span><span class="tool-text">All stories</span>
-      </button>
-      <button type="button" class="btn-tool" id="sound-btn" title="Sounds on or off">
-        <span class="ico" aria-hidden="true" id="sound-icon">🔔</span><span class="tool-text" id="sound-text">Sounds on</span>
-      </button>
-      <button type="button" class="btn-tool" id="grown-btn" data-grownups title="Grown-ups (press and hold): progress, settings and adding stories">
-        <span class="ico" aria-hidden="true">👪</span><span class="tool-text">Grown-ups</span>
-      </button>
-    </div>
+    <button type="button" class="btn-tool" id="sound-btn" title="Sounds on or off">
+      <span class="ico" aria-hidden="true" id="sound-icon">🔔</span><span class="tool-text" id="sound-text">Sound on</span>
+    </button>
+    <button type="button" class="btn-tool" id="grown-btn" data-grownups title="Grown-ups (press and hold): progress, settings, picking stories and adding stories">
+      <span class="ico" aria-hidden="true">👪</span><span class="tool-text">Grown-ups</span>
+    </button>
   </header>
 
   <main class="reader">
@@ -430,6 +377,7 @@
       </div>
       <div class="story-foot">
         <button type="button" class="btn-secondary" id="read-btn" aria-pressed="false"></button>
+        <button type="button" class="btn-secondary" id="bank-btn" title="See all the stories"><span aria-hidden="true">📚</span> Choose a story</button>
       </div>
     </section>
 
@@ -823,12 +771,6 @@
     const R = P.round, story = currentStory();
     $('#round-label').textContent = `Story ${R.at + 1} of ${R.ids.length}`;
     $('#set-chip').textContent = story.category || 'Story';
-    $('#dots').innerHTML = R.ids.map((id, i) => {
-      const s = storyById(id), done = !!(R.prog[id] && R.prog[id].done);
-      const cls = [i === R.at ? 'now' : '', done ? 'star' : '', ui.popId === id ? 'pop' : ''].filter(Boolean).join(' ');
-      const label = `Story ${i + 1}: ${s.title}${done ? ', finished' : ''}`;
-      return `<li${cls ? ` class="${cls}"` : ''}><button type="button" data-go="${i}" title="${esc(label)}" aria-label="${esc(label)}"${i === R.at ? ' aria-current="step"' : ''}>${done ? '⭐' : i + 1}</button></li>`;
-    }).join('');
     ui.popId = null;
   }
 
@@ -1183,7 +1125,6 @@
   }
 
   function newRound(mode) {
-    closeMenu();
     stopReading();
     resetUi();
     ui.autoKey = '';
@@ -1300,7 +1241,7 @@
     const own = P.custom.length
       ? `<p class="g-small">${plural(P.custom.length, 'story', 'stories')} added so far: ${P.custom.map(s => esc(s.title)).join(', ')}.</p>` : '';
 
-    $('#grown-body').innerHTML = `
+    $('#grown-body').innerHTML = modesHtml() + `
       <section class="g-sec">
         <h3>How the stars work</h3>
         <ul class="g-how">
@@ -1404,27 +1345,15 @@
   readBtn.addEventListener('click', readStory);
   prevBtn.addEventListener('click', () => goTo(P.round.at - 1));
   nextBtn.addEventListener('click', next);
-  $('#dots').addEventListener('click', e => {
-    const b = e.target.closest('[data-go]');
-    if (b) goTo(Number(b.dataset.go));
-  });
 
-  // 🎲 New 10 stories
-  const menu = $('#new-menu'), menuBtn = $('#new-btn');
-  menu.innerHTML = '<p class="menu-title">Pick 10 stories</p>' + Object.keys(MODES).map(k =>
+  // 🎲 Picking the next 10 stories is in the grown-ups panel (the child picks any one story with "Choose a story")
+  const modesHtml = () => '<section class="g-sec"><h3>Pick the next 10 stories</h3><div class="g-modes">' + Object.keys(MODES).map(k =>
     `<button type="button" class="menu-item" data-mode="${k}"><span class="menu-emoji" aria-hidden="true">${MODES[k].emoji}</span>` +
-    `<span><b>${esc(MODES[k].name)}</b><small>${esc(MODES[k].text)}</small></span></button>`).join('');
-  function closeMenu() { menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); }
-  menuBtn.addEventListener('click', e => {
-    e.stopPropagation();
-    const open = menu.hidden;
-    menu.hidden = !open;
-    menuBtn.setAttribute('aria-expanded', String(open));
-    if (open) { const first = $('.menu-item', menu); if (first) first.focus(); }
+    `<span><b>${esc(MODES[k].name)}</b><small>${esc(MODES[k].text)}</small></span></button>`).join('') + '</div></section>';
+  $('#grown-body').addEventListener('click', e => {
+    const b = e.target.closest('[data-mode]');
+    if (b) { closeDialog($('#grownups')); newRound(b.dataset.mode); }
   });
-  menu.addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) newRound(b.dataset.mode); });
-  document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { closeMenu(); menuBtn.focus(); } });
 
   // 📚 All stories
   $('#bank-btn').addEventListener('click', () => { renderBank(); openDialog($('#bank')); });
@@ -1441,7 +1370,7 @@
     const on = Kit.soundsOn();
     soundBtn.setAttribute('aria-pressed', String(on));
     $('#sound-icon').textContent = on ? '🔔' : '🔕';
-    $('#sound-text').textContent = on ? 'Sounds on' : 'Sounds off';
+    $('#sound-text').textContent = on ? 'Sound on' : 'Sound off';
   }
   soundBtn.addEventListener('click', () => { Kit.setting('sounds', !Kit.soundsOn()); showSoundButton(); Kit.chime(false); });
 
