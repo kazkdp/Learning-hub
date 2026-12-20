@@ -1,29 +1,22 @@
 /* Patterns – the game itself (game.js): the journey map, each puzzle,
-   the owl's "Watch me", hints, stars, levels and the grown-ups panel.
+   the owl's "Watch me", hints, stars and the grown-ups panel.
 
-   The rules (asked for by Kas):
-   - Move up a level after 12 of the last 15 puzzles at the level are right
-     first time, on his own (no hint, not practice) – or 8 in a row – and he has
-     got every kind of puzzle on the level right at least once.
-   - A new kind of puzzle first gets a level of its own, with the simplest
-     version, and the owl shows it once ("Watch me").
-   - Each sitting is 10 puzzles: 2 warm-ups a little below his level first,
-     then after every 4 puzzles at his level, 1 old puzzle comes back.
-   - One mistake: another of the same kind. Two in a row: an easier practice
-     version (with the first hint showing) until he gets one; the owl shows
-     it again if practice is hard too. The level never drops by itself.
-   - Fast tapping does nothing: taps right after a mistake are ignored, a grid
-     that gets far too many squares starts again, and a star only comes when it
-     is right first time.
-   Stars are saved with Kit.saveResult after every puzzle, like Tallies. */
+   Moving on is the hub's shared ladder (kit/ladder.js, RULES.md §4) with the 16 stages
+   in stages.js (agreed with Kas, 20 Dec 2026). The ladder decides the stage and step,
+   warm-ups, reviews and peeks; this file picks the puzzle and plays it.
+   - Each step lists a few puzzles from different worlds; they come in turn.
+   - The owl shows each new kind of puzzle the first time it comes ("Watch me"), and again
+     after 3 misses in a row.
+   - One mistake: another one like it. Two in a row: the ladder goes one step easier.
+   - Fast tapping does nothing (kit/guard.js): taps right after a mistake are ignored, and a
+     star only comes when it is right first time.
+   - Kas, 15 Dec 2026: only a few words after a puzzle. */
 (function () {
   'use strict';
   const A = window.PArt, PW = window.PWorlds, SC = window.PScenes;
-  const { WORLDS, KINDS, LADDER, kindOf } = PW;
-  const TOP = LADDER.length;
-  const ACTIVITY = 'maths/patterns.html', TITLE = 'Patterns', SECTION = 'Maths';
-  const PROGRESS_KEY = 'progress:' + ACTIVITY;
-  const sittingLen = () => (window.Kit && typeof Kit.sittingLength === 'function' ? Kit.sittingLength() : 10);
+  const { WORLDS, KINDS, kindOf } = PW;
+  const { STAGES } = window.PStages;
+  const TOP = STAGES.length;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => Kit.esc(String(s));
@@ -69,131 +62,57 @@
     Kit.speak(t);
   }
 
-  /* ---------- calm input guard & UK band mapping ---------- */
+  /* ---------- calm input guard ---------- */
   const guard = window.Guard ? Guard.create({
     rules: { settleMs: 420, missLockMs: 650, rapidCount: 4, rapidWindowMs: 1300, calmPauseMs: 1500 },
     onCalmReset(info) { setMsg(info.message || 'Slow down — take your time to look.', 'info'); }
   }) : null;
-  const EYFS_KINDS = new Set(['copy']);
-  const SIMPLE_REPEAT_KINDS = new Set(['next', 'carry', 'ringNext', 'ringFinish']);
-  const Y1_KINDS = new Set([
-    'next', 'carry', 'missing', 'gaps', 'unit', 'bit', 'is', 'fix', 'same', 'letters', 'make', 'own',
-    'ringNext', 'ringMissing', 'ringFinish', 'ringFix', 'ringJoin', 'ringCount'
-  ]);
-  const Y2_KINDS = new Set([
-    'order', 'grow', 'growMissing', 'growBuild', 'growAdd', 'growCount', 'growTable',
-    'size', 'turnNext', 'turnMissing', 'flipNext', 'mirrorWhich', 'mirrorFinish', 'mirrorLine',
-    'tileMissing', 'tileGaps', 'tileFinish', 'tileFix', 'tileRow', 'tileMotif'
-  ]);
-  const Y3_KINDS = new Set([
-    'numNext', 'numMissing', 'numFix', 'gridNext', 'gridShape', 'special',
-    'machineOut', 'machineRule', 'machineIn', 'ruleFind', 'ruleUse', 'twoStep', 'nth',
-    'far', 'growFar', 'growRule',
-    'matrixLatin', 'matrixTwo', 'oddOne', 'analogy', 'twoThings'
-  ]);
-  function bandForPuzzle(pz, plan) {
-    const kind = pz && pz.kind ? pz.kind : '';
-    if (EYFS_KINDS.has(kind)) return 'eyfs';
-    if (SIMPLE_REPEAT_KINDS.has(kind)) {
-      const L = plan && LADDER[plan.lvl - 1];
-      const units = L && L.p && Array.isArray(L.p.units) ? L.p.units : null;
-      if (units && units.length > 0 && units.every(u => u === 'AB' || u === 'AABB')) return 'eyfs';
-      return 'y1';
-    }
-    if (Y3_KINDS.has(kind)) return 'y3';
-    if (Y2_KINDS.has(kind)) return 'y2';
-    if (Y1_KINDS.has(kind)) return 'y1';
-    return ['eyfs', 'y1', 'y2', 'y2', 'y3', 'y3', 'y2', 'y3'][pz ? pz.w : 1] || 'y1';
-  }
-  const WORLD_EFFORT = [45, 60, 65, 80, 85, 100, 100, 120];
 
-  /* ---------- progress ---------- */
-  function blank() { return { v: 5, level: 1, win: [], got: {}, at: 0, jumpFrom: 0, rounds: 0, stars: 0, skills: {}, seen: {}, recent: [], cards: {}, expert: false }; }
+  /* ---------- progress, and the shared ladder ---------- */
+  // The ladder saves its own state with Stars.save (so the Parent Report can read it), and keeps
+  // this game's own few things beside it under "pat" (kinds tried, kinds shown, recent puzzles).
+  // Kas, 20 Dec 2026: progress from the old levels does not need keeping, so older saves start again
+  // (a save without "pat" is from the old levels: its level number would mean something else).
+  function blank() { return { v: 6, rounds: 0, stars: 0, kinds: {}, met: {}, recent: [], rot: {} }; }
   let P = blank();
-  const stored = Stars.load() || Kit.setting(PROGRESS_KEY);
+  const stored = Stars.load() || null;
   let hasSaved = !!stored;
-  // Put him at the start of the block found at the same point (0 to 1) through a world.
-  const blockAt = (w, frac) => { const W = WORLDS[w], n = W.first + Math.floor(Math.min(1, Math.max(0, frac)) * (W.last - W.first)); return LADDER[n - 1].blockStart; };
-  if (stored && typeof stored === 'object') {
-    if (stored.v === 5) P = Object.assign(blank(), stored);
-    else if (stored.v === 3 || stored.v === 4) {
-      // Earlier versions of 15 Nov 2026 (132 and 253 levels): same world, same point in it, back to the start of that kind of puzzle.
-      const OLD = stored.v === 3 ? [27, 13, 13, 19, 15, 18, 14, 13] : [57, 29, 24, 35, 31, 30, 23, 24], old = Math.max(1, Math.round(stored.level) || 1);
-      let w = 0, first = 1;
-      while (w < OLD.length - 1 && old >= first + OLD[w]) { first += OLD[w]; w++; }
-      P = Object.assign(blank(), { rounds: stored.rounds || 0, stars: stored.stars || 0, skills: stored.skills || {}, seen: stored.seen || {}, recent: stored.recent || [], cards: stored.cards || {} });
-      P.level = blockAt(w, OLD[w] > 1 ? (old - first) / (OLD[w] - 1) : 0);
-    } else {
-      // The first Patterns (one long train ladder): keep his stars, and start him at the same place in the Train world.
-      const old = Math.max(1, Math.round(stored.level) || 1);
-      P.level = old <= 21 ? blockAt(0, (old - 1) / 20) : WORLDS[1].first;
-      P.rounds = stored.rounds || 0; P.stars = stored.stars || 0;
-      for (let i = 0; i < P.level - 1; i++) P.seen[LADDER[i].kind] = 1;
-      P.cards.intro0 = 1;
-    }
-  }
-  P.level = Math.min(TOP, Math.max(1, Math.round(P.level) || 1));
-  ['win', 'recent'].forEach(k => { if (!Array.isArray(P[k])) P[k] = []; });
-  ['got', 'skills', 'seen', 'cards'].forEach(k => { if (!P[k] || typeof P[k] !== 'object') P[k] = {}; });
-  P.again = null;
-  const cur = () => LADDER[P.level - 1];
-  function save() {
-    if (!hasSaved && !(P.rounds > 0 || P.level > 1 || Object.keys(P.seen).length)) return;
-    hasSaved = true;
-    const L = cur();
-    P.label = `${WORLDS[L.w].short} level ${L.inWorld}`;
-    Stars.save(P);
-  }
-  const rateOf = k => { const s = P.skills[k]; return s && s[0] >= 2 ? s[1] / s[0] : 0.6; };
+  const fresh = stored && typeof stored === 'object' && stored.pat && stored.pat.v === 6 ? stored : null;
+  if (fresh) P = Object.assign(blank(), fresh.pat);
+  ['recent'].forEach(k => { if (!Array.isArray(P[k])) P[k] = []; });
+  ['kinds', 'met', 'rot'].forEach(k => { if (!P[k] || typeof P[k] !== 'object') P[k] = {}; });
+  const ladder = Ladder.create({
+    stages: STAGES,
+    words: { item: 'puzzle', items: 'puzzles', expert: 'Pattern Expert' },
+    keep: { save: () => ({ pat: P }) },
+    storage: {
+      load: () => fresh,
+      save: d => { if (!hasSaved && !(P.rounds > 0)) return; hasSaved = true; Stars.save(d); },
+    },
+  });
+  const save = () => ladder.save();
+  const sitLen = () => ladder.RULES.sitting;
+  const stageOf = n => STAGES[n - 1];
 
-  /* ---------- a sitting and planning the next puzzle ---------- */
-  let session = null;
+  /* ---------- a sitting, and picking the next puzzle ---------- */
+  let session = null, lastMiss = null, demoNext = false;
   function newSession() {
-    session = { id: 'pat-' + Date.now().toString(36), startedAt: new Date().toISOString(), count: 0, nonImpulsive: 0, firstTry: 0, stars: 0, dots: [], frontier: 0, needReview: false };
+    session = { id: 'pat-' + Date.now().toString(36), startedAt: new Date().toISOString(), count: 0, nonImpulsive: 0, firstTry: 0, done: false };
+    ladder.newSitting();
   }
-  function paramsFor(lvl, e, help) {
-    let p = Object.assign({}, LADDER[lvl - 1].p, typeof e === 'object' ? e : {});
-    if (help) p = PW.easier(p);
-    return p;
-  }
-  function pickWarm() {
-    const lo = Math.max(1, P.level - 3), cands = [];
-    for (let n = lo; n < P.level; n++) LADDER[n - 1].deck.forEach(e => cands.push({ lvl: n, e }));
-    if (!cands.length) return null;
-    const sameW = cands.filter(c => LADDER[c.lvl - 1].w === cur().w), base = sameW.length ? sameW : cands;
-    const good = base.filter(c => rateOf(kindOf(c.e)) >= 0.6);
-    const c = pick(good.length ? good : base);
-    return { flavour: 'warm', lvl: c.lvl, e: c.e };
-  }
-  // "Remember this one?": a kind of puzzle he has already finished (never the one he is learning now),
-  // at a level he has passed. Kinds finished recently, and ones he finds harder, come up more often.
-  function pickReview() {
-    const L = cur(), byKind = new Map();
-    for (let n = 1; n < P.level; n++) {
-      const Lv = LADDER[n - 1];
-      if (Lv.kind === L.kind) continue;
-      if (!byKind.has(Lv.kind)) byKind.set(Lv.kind, []);
-      byKind.get(Lv.kind).push(n);
+  // The puzzle for a plan from the ladder: the step's puzzles in turn (one from each world),
+  // the same one again after a miss, and any one of them for a warm-up or a review.
+  function itemFor(plan) {
+    const stg = stageOf(plan.stage), step = Math.min(plan.step || 0, stg.steps.length - 1), items = stg.steps[step].items;
+    const frontier = !plan.warm && !plan.review;
+    if (frontier && lastMiss && lastMiss.stage === plan.stage && lastMiss.step === step) {
+      const it = lastMiss.item; lastMiss = null;
+      return { item: it, flavour: 'retry' };
     }
-    if (!byKind.size) return null;
-    const kinds = [...byKind.entries()].map(([k, lv]) => ({ k, lv, wt: (P.level - lv[lv.length - 1] <= 30 ? 2 : 1) * (1.5 - rateOf(k)) }));
-    let t = Math.random() * sum(kinds.map(c => c.wt)), c = kinds[kinds.length - 1];
-    for (const x of kinds) { t -= x.wt; if (t <= 0) { c = x; break; } }
-    return { flavour: 'review', lvl: pick(c.lv), e: c.k };
-  }
-  function makePlan() {
-    const L = cur();
-    if (session.count < 2 && P.level > 1 && !session.noWarm) { const w = pickWarm(); if (w) return w; }
-    if (P.again) {
-      const a = P.again;
-      if (a.step === 'retry') return { flavour: 'retry', lvl: a.lvl, e: a.e };
-      return { flavour: 'practice', lvl: a.lvl, e: a.e, help: true, demoAgain: a.misses >= 2 && !a.demoed };
-    }
-    if (session.needReview) { session.needReview = false; const r = pickReview(); if (r) return r; }
-    let e = L.deck[P.at % L.deck.length];
-    const missing = [...new Set(L.deck.map(kindOf))].filter(k => !P.got[k]);
-    if (missing.length && sum(P.win) >= L.need - 3 && !missing.includes(kindOf(e))) e = L.deck.find(x => kindOf(x) === missing[0]);
-    return { flavour: 'level', lvl: P.level, e };
+    if (!frontier) return { item: pick(items), flavour: plan.review ? 'review' : 'warm' };
+    const key = stg.id + ':' + step, i = P.rot[key] || 0;
+    P.rot[key] = i + 1;
+    return { item: items[i % items.length], flavour: 'level' };
   }
 
   /* ---------- screens ---------- */
@@ -212,30 +131,18 @@
     $('#avatar').hidden = !(V && V.demo && screenNow === 'play');
   }
 
-  /* ---------- top bar ---------- */
+  /* ---------- top bar: the stage line and the sound button ---------- */
   function drawTop() {
-    const L = cur(), W = WORLDS[L.w];
-    const pct = Math.min(100, Math.round(100 * sum(P.win) / L.need));
-    $('#sub').innerHTML = `<span class="chip world" style="--wc:${W.col}"><svg viewBox="-30 -30 60 60" aria-hidden="true"><circle r="29" fill="${W.col}"/>${A.worldIcon(L.w, W.col)}</svg>${esc(W.name)}</span>` +
-      `<span class="chip lvl">Level ${L.inWorld} of ${L.ofWorld}</span>` +
-      `<span class="meter" title="Moves up at ${L.need} of the last ${L.win} right first time on his own"><span style="width:${pct}%"></span></span>`;
-    const showDots = screenNow === 'play' || screenNow === 'summary';
-    $('#dots').hidden = !showDots;
-    if (showDots && session) {
-      const sit = sittingLen();
-      let d = '';
-      for (let i = 0; i < sit; i++) {
-        const s = session.dots[i];
-        d += s === 'star' ? `<li class="dot star">${A.starIcon(24)}</li>` : s === 'soft' ? '<li class="dot soft"><span></span></li>'
-          : i === session.count && screenNow === 'play' ? `<li class="dot now">${i + 1}</li>` : '<li class="dot"><span></span></li>';
-      }
-      $('#dots').innerHTML = d;
-      $('#dots').setAttribute('aria-label', `Puzzle ${Math.min(session.count + 1, sit)} of ${sit} in this sitting`);
+    const line = $('#stageLine');
+    if (line) {
+      const n = Math.min(ladder.sitting() + 1, sitLen());
+      line.textContent = V && V.demo && screenNow === 'play' ? 'Watch me' : ladder.label() + (screenNow === 'play' ? ` · Puzzle ${n} of ${sitLen()}` : '');
     }
-    $('#sound-btn').innerHTML = A.icon(Kit.soundsOn() ? 'speak' : 'mute', 22);
-    $('#sound-btn').setAttribute('aria-pressed', Kit.soundsOn() ? 'true' : 'false');
+    const on = Kit.soundsOn();
+    $('#sound-icon').textContent = on ? '🔔' : '🔕';
+    $('#sound-text').textContent = on ? 'Sound on' : 'Sound off';
+    $('#sound-btn').setAttribute('aria-pressed', on ? 'true' : 'false');
   }
-  const streak = () => { let n = 0; for (let i = P.win.length - 1; i >= 0 && P.win[i]; i--) n++; return n; };
 
   /* ---------- the puzzle screen ---------- */
   let PZ = null, PLAN = null, V = null;
@@ -244,15 +151,14 @@
       id: (V ? V.id : 0) + 1, demo: !!o.demo, locked: !!o.demo, solved: false, revealed: false, lit: false,
       filled: {}, fillAt: 0, justId: null, ghostSlots: new Set(), slotMiss: 0, vis: new Set(), marks: {},
       built: [], justBuilt: false, sel: new Set(), order: [], tries: 0, misses: 0, hints: 0, checks: 0,
-      cool: Date.now() + 400, star: false, event: null,
+      cool: Date.now() + 400, star: false, moved: false,
     };
   }
   function showPuzzle(plan, o = {}) {
     const kind = kindOf(plan.e);
     PLAN = plan;
-    PZ = PW.makePuzzle(kind, paramsFor(plan.lvl, plan.e, plan.help));
+    PZ = PW.makePuzzle(kind, Object.assign({}, plan.item.p));
     V = freshV(o);
-    if (plan.help && !o.demo) { const h = PZ.hints.find(x => x.show && x.show !== 'ghost'); if (h) { V.vis.add(h.show); } }
     if (guard && !o.demo) guard.startItem();
     screen('play');
     drawAll();
@@ -261,15 +167,14 @@
     if (o.demo) runDemo();
   }
   function openingText() {
-    if (V.demo) return P.seen[PZ.kind] ? 'Watch me again!' : 'Watch me first!';
+    if (V.demo) return P.met[PZ.kind] ? 'Watch me again!' : 'Watch me first!';
     const f = PLAN.flavour;
     if (f === 'warm') return 'A warm-up. ' + PZ.prompt;
     if (f === 'review') return 'Remember this one? ' + PZ.prompt;
-    if (f === 'practice') return 'Let’s practise this one. I’ve put a clue on.';
     if (f === 'retry') return 'Here’s another one like that.';
     return PZ.prompt;
   }
-  const FLAVOUR = { warm: 'Warm-up', review: 'Remember this one?', practice: 'Practice', retry: 'Another one like that' };
+  const FLAVOUR = { warm: 'Warm-up', review: 'Remember this one?', retry: 'Another one like that' };
   function drawAll() { drawTop(); drawPlay(); drawButtons(); }
   function drawPlay() {
     const W = WORLDS[PZ.w];
@@ -277,7 +182,7 @@
     const banner = $('#banner');
     banner.hidden = !V.demo;
     if (V.demo) {
-      const again = P.seen[PZ.kind];
+      const again = P.met[PZ.kind];
       banner.innerHTML = again ? `<span class="b-eye">${A.icon('eye', 26, '#FFFFFF', 2.4)}</span><span class="b-big">Let’s look at this one again</span>`
         : `<span class="b-eye">${A.starIcon(26, '#FFFFFF', '#3A2A00')}</span><span class="b-big">A new kind of puzzle</span>`;
       banner.classList.toggle('done', V.solved);
@@ -325,12 +230,12 @@
   function drawButtons() {
     const main = $('#main-btn'), hint = $('#hint-btn');
     let label = '';
-    const sit = sittingLen();
-    if (screenNow === 'map') label = session && session.count && session.count < sit ? 'Carry on' : 'Keep going';
+    const sit = sitLen();
+    if (screenNow === 'map') label = session && !session.done && session.count ? 'Carry on' : (P.rounds ? 'Keep going' : 'Let’s go');
     else if (screenNow === 'card') label = cardLabel;
     else if (screenNow === 'summary') label = `Play ${sit} more`;
     else if (V && V.demo) label = V.solved ? 'Your turn' : '';
-    else if (V && V.solved) label = session.count >= sit ? 'See my stars' : 'Next';
+    else if (V && V.solved) label = 'Next';
     main.hidden = !label;
     main.innerHTML = `${esc(label)}${A.icon('next', 24, '#FFFFFF', 3)}`;
     const canHint = screenNow === 'play' && V && !V.locked && !V.solved && !V.revealed && V.hints < PZ.hints.length;
@@ -470,10 +375,9 @@
     // Kas, 15 Dec 2026: a few words only once it is solved. The reason (PZ.explain) shows only when the answer is given after 3 misses.
     let text = star ? pick(['Yes!', 'That’s right!', 'Well done!', 'Brilliant!', 'You got it!']) : 'That’s it.';
     if (V.demo) text = 'Now it’s your turn.';
-    text += eventText();
     setMsg(text, V.demo ? 'demo' : 'good');
     drawButtons(); drawTop();
-    if (V.event && (V.event.type === 'level' || V.event.type === 'jump')) sound('level');
+    if (V.moved) sound('level');
     lightUp();
     if (autoRead() || V.demo) speak(text);
   }
@@ -487,20 +391,9 @@
     if (PZ.mech === 'select') V.sel = new Set(PZ.want);
     if (!V.demo) record(false);
     drawPlay();
-    setMsg(((lead || 'Here’s the answer. ') + PZ.explain).trim() + eventText(), 'info');
+    setMsg(((lead || 'Here’s the answer. ') + PZ.explain).trim(), 'info');
     drawButtons(); drawTop();
     lightUp();
-  }
-  function eventText() {
-    const ev = V.event;
-    if (!ev) return '';
-    const L = cur();
-    if (ev.type === 'level') return ` Level up! Now level ${L.inWorld} of the ${WORLDS[L.w].name}.`;
-    if (ev.type === 'jump') return ` You know this well, so you can jump ahead to level ${L.inWorld}!`;
-    if (ev.type === 'back') return ' Let’s practise a few steps before that one.';
-    if (ev.type === 'world') return ` You finished the ${WORLDS[ev.from].name}!`;
-    if (ev.type === 'expert') return ' You are a Pattern Expert!';
-    return '';
   }
 
   /* ---------- light up the bits that repeat, with a note for each piece ---------- */
@@ -524,49 +417,27 @@
     }
   }
 
-  /* ---------- recording: stars, saving, moving up ---------- */
+  /* ---------- recording: stars, saving, and telling the ladder ---------- */
   function record(star) {
-    const plan = PLAN, kind = PZ.kind, W = WORLDS[PZ.w];
+    const plan = PLAN, kind = PZ.kind, stg = stageOf(plan.stage);
     const gInfo = guard ? guard.finishItem(star) : { impulsive: false, ms: 0 };
     const clean = star && !gInfo.impulsive;
-    const own = clean && V.hints === 0 && plan.flavour !== 'practice';
-    const s = P.skills[kind] || [0, 0]; s[0]++; if (clean) s[1]++; P.skills[kind] = s;
+    const support = V.hints > 0 ? 'prompted' : 'none';
+    const s = P.kinds[kind] || [0, 0]; s[0]++; if (clean) s[1]++; P.kinds[kind] = s;
     P.rounds++; if (clean) P.stars++;
     session.count++; if (!gInfo.impulsive) session.nonImpulsive++; if (clean) session.firstTry++;
-    session.dots.push(clean ? 'star' : 'soft');
-    P.recent.push({ l: plan.lvl, k: kind, ok: clean ? 1 : 0, f: plan.flavour }); if (P.recent.length > 40) P.recent = P.recent.slice(-40);
-    if (plan.flavour === 'level' || plan.flavour === 'retry' || plan.flavour === 'practice') {
-      session.frontier++;
-      if (session.frontier % 4 === 0) session.needReview = true;
-    }
-    let event = null;
-    if (plan.flavour === 'level' || plan.flavour === 'retry') {
-      if (plan.flavour === 'level') P.at++;
-      if (plan.lvl === P.level && !gInfo.impulsive) {
-        const L = cur();
-        P.win.push(own ? 1 : 0); if (P.win.length > L.win) P.win = P.win.slice(-L.win);
-        if (own) P.got[kind] = 1;
-        P.again = clean ? null : (plan.flavour === 'level' ? { step: 'retry', lvl: plan.lvl, e: plan.e } : { step: 'practice', lvl: plan.lvl, e: plan.e, misses: 0, n: 0 });
-        event = checkLevel();
-      }
-    } else if (plan.flavour === 'practice') {
-      const a = P.again || { step: 'practice', lvl: plan.lvl, e: plan.e, misses: 0, n: 0 };
-      a.n++;
-      if (plan.demoAgain) a.demoed = true;
-      if (clean) P.again = null;
-      else { a.misses++; P.again = a.n >= 3 ? null : a; }
-    }
-    V.event = event;
+    P.recent.push({ s: plan.stage, k: kind, ok: clean ? 1 : 0, f: plan.flavour }); if (P.recent.length > 40) P.recent = P.recent.slice(-40);
+    const before = ladder.stage;
+    ladder.result(plan, clean, { support, impulsive: !!gInfo.impulsive });
+    // One miss: another one like it next (once). Two in a row: the ladder has gone a step easier.
+    lastMiss = !clean && plan.flavour === 'level' && !plan.peek ? { stage: plan.stage, step: Math.min(plan.step || 0, stg.steps.length - 1), item: plan.item } : null;
+    V.moved = ladder.stage !== before;
     save();
 
-    const band = bandForPuzzle(PZ, plan);
-    const support = (V.hints > 0 || plan.flavour === 'practice') ? 'prompted' : 'none';
     const meta = {
-      stageId: kind,
-      branch: W.id,
-      band,
-      effort: WORLD_EFFORT[PZ.w] || 65,
-      mode: plan.flavour,
+      stageId: stg.id,
+      branch: WORLDS[PZ.w].id,
+      band: stg.band,
       hints: V.hints,
       support,
       ms: gInfo.ms || undefined,
@@ -575,42 +446,12 @@
       prompt: PZ.prompt
     };
     let starWon = false;
-    if (star) {
-      starWon = !!Stars.win(W.name, meta);
-      const aw = Stars.lastAward ? Stars.lastAward() : null;
-      if (aw && aw.stars) session.stars += aw.stars;
-    } else {
-      Stars.miss(W.name, meta);
-    }
+    if (star) starWon = !!Stars.win(stg.skill, meta);
+    else Stars.miss(stg.skill, meta);
     return starWon;
   }
-  // Moving up: 8 of his last 10 at this level right first time on his own.
-  // If his first 10 at a level are all right, he jumps ahead (up to 5 levels, but never past the
-  // last level of this kind of puzzle, so he always plays its hardest level before something new).
-  // If a jump was too much (fewer than 6 of his next 10 right), he goes back to the first level he skipped.
-  function checkLevel() {
-    const L = cur(), n = P.win.length, right = sum(P.win);
-    if (P.jumpFrom && n - right > L.win - L.back) { // 5 misses: he can no longer get 6 of 10
-      P.level = P.jumpFrom + 1; P.jumpFrom = 0;
-      P.win = []; P.got = {}; P.at = 0; P.again = null;
-      return { type: 'back' };
-    }
-    if (n < L.win || right < L.need || !P.got[L.kind]) return null;
-    if (P.level >= TOP) {
-      if (P.expert) return null;
-      P.expert = true; P.win = [];
-      return { type: 'expert' };
-    }
-    const from = L.w, was = P.level, blockEnd = L.blockStart + L.subOf - 1;
-    let to = was + 1;
-    if (right === n) to = Math.max(was + 1, Math.min(was + L.jump, blockEnd));
-    P.jumpFrom = to > was + 1 ? was : 0;
-    P.level = to; P.win = []; P.got = {}; P.at = 0; P.again = null;
-    if (cur().w !== from) return { type: 'world', from, to: cur().w };
-    return { type: to > was + 1 ? 'jump' : 'level' };
-  }
 
-  /* ---------- the owl shows how (only for a new kind of puzzle) ---------- */
+  /* ---------- the owl shows how (a new kind of puzzle, or after 3 misses) ---------- */
   let owlPos = { x: 0, y: 0 };
   const owlTf = p => `translate(${Math.round(p.x - 48)}px, ${Math.round(p.y - 104)}px)`;
   const carryTf = p => `translate(${Math.round(p.x - 30)}px, ${Math.round(p.y - 26)}px)`;
@@ -679,7 +520,7 @@
     // looking at a sign somewhere else); then the bubble goes so it covers nothing.
     const home = { x: 90, y: box.height * 0.5 };
     await moveOwl(home);
-    owlSay(P.seen[PZ.kind] ? 'Watch me again!' : 'Watch me first!');
+    owlSay(P.met[PZ.kind] ? 'Watch me again!' : 'Watch me first!');
     await wait(motionOK() ? 1800 : 1200);
     owlSay('');
     if (V.id !== id) return;
@@ -732,17 +573,28 @@
   /* ---------- the flow ---------- */
   let cardLabel = 'Next', cardThen = null;
   function startSitting() {
-    if (!session || session.count >= sittingLen()) newSession();
+    if (!session || session.done) newSession();
     nextPuzzle();
   }
   function nextPuzzle() {
     hideOwl();
-    if (session.count >= sittingLen()) { showSummary(); return; }
-    const plan = makePlan(), kind = kindOf(plan.e), w = LADDER[plan.lvl - 1].w;
-    if (plan.flavour === 'level' && !P.cards['intro' + w]) { showCard('intro', { to: w }, () => nextPuzzle()); return; }
-    if (SET.watch && (!P.seen[kind] || plan.demoAgain)) { showPuzzle(plan, { demo: true }); return; }
-    P.seen[kind] = 1;
-    showPuzzle(plan);
+    const plan = ladder.next();
+    if (plan.card === 'end') { showSummary(); return; }
+    if (plan.card === 'expert') { showCard('expert', {}, () => nextPuzzle()); return; }
+    if (plan.card === 'again') { ladder.shown(plan); demoNext = true; nextPuzzle(); return; }
+    if (plan.card) {   // a stage he hasn't seen: new, a peek at the next one, or a review
+      const stg = stageOf(plan.stage);
+      showCard(stg.same && plan.card === 'new' ? 'next' : 'stage', { stage: plan.stage }, () => { ladder.shown(plan); nextPuzzle(); });
+      return;
+    }
+    const it = itemFor(plan);
+    const p = Object.assign({}, plan, it, { e: it.item.k });
+    const kind = it.item.k;
+    const again = demoNext && it.flavour !== 'warm' && it.flavour !== 'review';
+    if (again) demoNext = false;
+    if (SET.watch && (!P.met[kind] || again)) { showPuzzle(p, { demo: true }); return; }
+    P.met[kind] = 1;
+    showPuzzle(p);
   }
   function onMain() {
     audio();
@@ -750,44 +602,36 @@
     if (screenNow === 'card') { const f = cardThen; cardThen = null; if (f) f(); return; }
     if (!V || !V.solved) return;
     if (V.demo) {
-      P.seen[PZ.kind] = 1;
-      if (PLAN.demoAgain && P.again) P.again.demoed = true;
+      P.met[PZ.kind] = 1;
       save();
       showPuzzle(PLAN);
       return;
     }
-    const ev = V.event; V.event = null;
-    if (ev && ev.type === 'world') { showCard('done', ev, () => showCard('intro', { to: ev.to }, () => nextPuzzle())); return; }
-    if (ev && ev.type === 'expert') { showCard('expert', ev, () => nextPuzzle()); return; }
     nextPuzzle();
   }
 
-  /* ---------- cards: a new world, a world finished, Pattern Expert ---------- */
+  /* ---------- cards: a new stage, the next stage, Pattern Expert ---------- */
+  function stageIcon(n, size) {
+    const stg = stageOf(n), W = WORLDS[stg.w];
+    return `<svg class="card-icon" viewBox="-50 -50 100 100" aria-hidden="true"${size ? ` width="${size}" height="${size}"` : ''}><circle r="48" fill="${W.col}"/><g transform="scale(1.3)">${A.worldIcon(stg.w, W.col)}</g></svg>`;
+  }
   function showCard(type, ev, then) {
     hideOwl();
     screen('card');
     cardThen = then;
     let h = '';
-    if (type === 'intro') {
-      const W = WORLDS[ev.to];
-      P.cards['intro' + ev.to] = 1; save();
-      cardLabel = 'Let’s go';
-      h = `<div class="card-in"><svg class="card-icon" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" fill="${W.col}"/><g transform="scale(1.3)">${A.worldIcon(ev.to, W.col)}</g></svg>` +
-        `<p class="card-kicker">World ${ev.to + 1} of ${WORLDS.length}</p><h2>${esc(W.name)}</h2><p class="card-text">${esc(W.intro)}</p></div>`;
-      setMsg(`${W.name}. ${W.intro}`, 'info');
-    } else if (type === 'done') {
-      const W = WORLDS[ev.from];
-      cardLabel = 'Next';
-      sound('level');
-      h = `<div class="card-in"><svg class="card-icon" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" fill="#F4C452"/><g transform="scale(1.3)">${A.worldIcon(8, '#F4C452')}</g></svg>` +
-        `<p class="card-kicker">You finished the</p><h2>${esc(W.name)}</h2><p class="card-fact"><strong>Pattern fact:</strong> ${esc(W.fact)}</p></div>`;
-      setMsg(`You finished the ${W.name}! Pattern fact: ${W.fact}`, 'good');
+    if (type === 'stage' || type === 'next') {
+      const stg = stageOf(ev.stage);
+      cardLabel = type === 'next' ? 'Keep going' : 'Let’s go';
+      h = `<div class="card-in">${stageIcon(ev.stage)}` +
+        `<p class="card-kicker">${type === 'next' ? '⬆️ Next stage! ' : ''}Stage ${ev.stage} of ${TOP}</p><h2>${esc(stg.name)}</h2><p class="card-text">${esc(stg.line)}</p></div>`;
+      setMsg(stg.line, 'info');
     } else {
       cardLabel = 'Keep going';
       sound('level');
       h = `<div class="card-in"><svg class="card-icon" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" fill="#F4C452"/><g transform="scale(1.3)">${A.worldIcon(8, '#F4C452')}</g></svg>` +
-        '<p class="card-kicker">You finished all eight worlds</p><h2>Pattern Expert</h2><p class="card-text">You can spot patterns in lines, circles, grids, numbers, rules, mirrors and puzzles. You can keep playing the hardest puzzles here.</p></div>';
-      setMsg('You are a Pattern Expert! You can keep playing the hardest puzzles.', 'good');
+        `<p class="card-kicker">You finished all ${TOP} stages</p><h2>Pattern Expert</h2><p class="card-text">You can spot patterns in lines, circles, tiles, numbers, mirrors and machines.</p></div>`;
+      setMsg('You are a Pattern Expert!', 'good');
     }
     $('#card').innerHTML = h;
     drawTop(); drawButtons();
@@ -795,41 +639,57 @@
   }
 
   /* ---------- the journey map ---------- */
-  const STOPS = [[160, 236], [430, 190], [705, 236], [985, 190], [1160, 372], [885, 428], [605, 386], [330, 430], [128, 470]];
+  // 16 stops on a winding path: 4 rows of 4 on a wide screen, 2 columns of 8 on a phone held upright.
+  function mapLayout() {
+    const box = $('#map').getBoundingClientRect();
+    const tall = box.width > 0 && box.width < box.height * 0.95;
+    if (tall) {
+      const pts = [];
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 2; c++) pts.push([r % 2 ? [440, 160][c] : [160, 440][c], 76 + r * 146]);
+      return { w: 600, h: 1180, pts, r: 44, font: 25 };
+    }
+    const pts = [];
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) pts.push([r % 2 ? [1135, 820, 505, 190][c] : [190, 505, 820, 1135][c], 70 + r * 145]);
+    return { w: 1326, h: 590, pts, r: 42, font: 22 };
+  }
   function mapSVG() {
-    const L = cur(), now = L.w;
-    const pts = STOPS, seg = [];
+    const L = mapLayout(), now = ladder.stage - 1, expert = !!ladder.state.expert;
+    const pts = L.pts, seg = [];
     const p = [pts[0]].concat(pts, [pts[pts.length - 1]]);
     for (let i = 1; i < p.length - 2; i++) {
       const [p0, p1, p2, p3] = [p[i - 1], p[i], p[i + 1], p[i + 2]];
       seg.push(`M${p1[0]} ${p1[1]}C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0]} ${p2[1]}`);
     }
-    let s = '<svg class="map-svg" viewBox="0 0 1326 576" preserveAspectRatio="xMidYMid meet" role="group" aria-label="The pattern journey: eight worlds joined by a path.">' +
-      '<rect x="6" y="6" width="1314" height="564" rx="24" fill="#F8EEDB"/><rect x="18" y="18" width="1290" height="540" rx="20" fill="none" stroke="#E3CEA8" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"/>';
-    s += `<path d="${seg.join('')}" fill="none" stroke="#EDDDBD" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>`;
-    seg.forEach((d, i) => { s += `<path d="${d}" fill="none" stroke="${i < now ? '#E3A12A' : '#BF9761'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 18"/>`; });
+    let s = `<svg class="map-svg" viewBox="0 0 ${L.w} ${L.h}" preserveAspectRatio="xMidYMin meet" role="group" aria-label="The pattern journey: ${TOP} stages joined by a path.">` +
+      `<rect x="6" y="6" width="${L.w - 12}" height="${L.h - 12}" rx="24" fill="#F8EEDB"/>`;
+    s += `<path d="${seg.join('')}" fill="none" stroke="#EDDDBD" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>`;
+    seg.forEach((d, i) => { s += `<path d="${d}" fill="none" stroke="${i < now || expert ? '#E3A12A' : '#BF9761'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 16"/>`; });
+    const R = L.r;
     pts.forEach(([x, y], i) => {
-      const W = WORLDS[i], col = W ? W.col : '#E2B04A', state = i < now ? 'done' : i === now ? 'now' : (i === 8 && P.expert ? 'done' : 'later');
+      const stg = STAGES[i], W = WORLDS[stg.w], state = i < now || expert ? 'done' : i === now ? 'now' : 'later';
       let g = '';
-      if (state === 'now') g += `<g class="map-go" role="button" tabindex="0" aria-label="Go into the ${esc(W.name)}"><circle cx="${x}" cy="${y - 20}" r="${100}" fill="transparent"/><circle class="map-pulse" cx="${x}" cy="${y}" r="66" fill="none" stroke="#F4C452" stroke-width="7"/>`;
-      g += `<g${state === 'later' ? ' class="later"' : ''}><circle cx="${x}" cy="${y}" r="56" fill="#FFFDF7" stroke="#D9C29A" stroke-width="3"/><circle cx="${x}" cy="${y}" r="46" fill="${col}"/><g transform="translate(${x} ${y})">${A.worldIcon(i, col)}</g></g>`;
-      if (state === 'done') g += `<circle cx="${x + 38}" cy="${y - 38}" r="16" fill="#F4C452" stroke="#FFFDF7" stroke-width="3"/><path d="M${x + 31} ${y - 38}l5 5 9 -10" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-      const name = W ? W.name : 'Pattern Expert', w = Math.round(name.length * 10.4 + 30);
-      g += `<rect x="${x - w / 2}" y="${y + 60}" width="${w}" height="32" rx="16" fill="#FFFDF7" stroke="#E2CBA3" stroke-width="2"/><text x="${x}" y="${y + 82}" text-anchor="middle" class="map-label">${esc(name)}</text>`;
-      if (state === 'now') g += `<text x="${x}" y="${y + 116}" text-anchor="middle" class="map-sub">Level ${L.inWorld} of ${L.ofWorld}</text>` +
-        `<g transform="translate(${x} ${y - 80})"><rect x="-74" y="-18" width="148" height="36" rx="18" fill="#2F5DA8"/><path d="M-9 17L0 28L9 17Z" fill="#2F5DA8"/><text x="0" y="7" text-anchor="middle" class="map-tag">You are here</text></g></g>`;
+      if (state === 'now') g += `<g class="map-go" role="button" tabindex="0" aria-label="Go: stage ${i + 1}, ${esc(stg.name)}"><circle cx="${x}" cy="${y + 10}" r="${R + 44}" fill="transparent"/><circle class="map-pulse" cx="${x}" cy="${y}" r="${R + 12}" fill="none" stroke="#F4C452" stroke-width="7"/>`;
+      g += `<g${state === 'later' ? ' class="later"' : ''}><circle cx="${x}" cy="${y}" r="${R}" fill="#FFFDF7" stroke="#D9C29A" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${R - 8}" fill="${W.col}"/><g transform="translate(${x} ${y}) scale(${((R - 8) / 46).toFixed(2)})">${A.worldIcon(stg.w, W.col)}</g></g>`;
+      g += `<circle cx="${x - R * 0.72}" cy="${y - R * 0.72}" r="15" fill="${state === 'now' ? '#2F5DA8' : '#FFFDF7'}" stroke="${state === 'now' ? '#2F5DA8' : '#D9C29A'}" stroke-width="2.5"/><text x="${x - R * 0.72}" y="${y - R * 0.72 + 6}" text-anchor="middle" class="map-num${state === 'now' ? ' on' : ''}">${i + 1}</text>`;
+      if (state === 'done') g += `<circle cx="${x + R * 0.72}" cy="${y - R * 0.72}" r="15" fill="#F4C452" stroke="#FFFDF7" stroke-width="3"/><path d="M${x + R * 0.72 - 7} ${y - R * 0.72}l5 5 9 -10" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      const name = stg.short, w = Math.round(name.length * L.font * 0.52 + 26);
+      g += `<rect x="${x - w / 2}" y="${y + R + 6}" width="${w}" height="${L.font + 12}" rx="${(L.font + 12) / 2}" fill="${state === 'now' ? '#2F5DA8' : '#FFFDF7'}" stroke="${state === 'now' ? '#2F5DA8' : '#E2CBA3'}" stroke-width="2"/>` +
+        `<text x="${x}" y="${y + R + 6 + L.font * 0.98}" text-anchor="middle" class="map-label${state === 'now' ? ' on' : ''}" style="font-size:${L.font}px">${esc(name)}</text>`;
+      if (state === 'now') g += '</g>';
       s += g;
     });
-    const [cx, cy] = pts[now];
-    s += `<g transform="translate(${cx + 92} ${cy + 26}) scale(.56)"><g class="owl-bob">${A.owl(false)}</g></g>`;
+    const [cx, cy] = pts[Math.min(now, TOP - 1)];
+    const right = cx + R + 70 < L.w;
+    s += `<g transform="translate(${right ? cx + R + 34 : cx - R - 34} ${cy + 22}) scale(.42)"><g class="owl-bob">${A.owl(false)}</g></g>`;
     return s + '</svg>';
   }
   function showMap() {
     hideOwl();
     screen('map');
-    const L = cur(), W = WORLDS[L.w];
-    $('#map').innerHTML = `<div class="map-head"><h2>Your pattern journey</h2><p>Eight worlds. Each one starts easy.</p></div>${mapSVG()}`;
-    setMsg(P.rounds ? `You are in the ${W.name}, level ${L.inWorld} of ${L.ofWorld}. Tap the ${W.name} to go in.` : 'Welcome to Patterns! Tap the Train world to start.', 'info');
+    const stg = stageOf(ladder.stage);
+    $('#map').innerHTML = `<div class="map-head"><h2>Your pattern journey</h2><p>${TOP} stages. Each one starts easy.</p></div><div class="map-box"></div>`;
+    $('#map .map-box').innerHTML = mapSVG();
+    setMsg(P.rounds ? `Stage ${ladder.stage}: ${stg.name}. Tap it to go in.` : 'Welcome to Patterns! Tap stage 1 to start.', 'info');
     const go = $('#map .map-go');
     if (go) {
       go.addEventListener('click', onMain);
@@ -837,113 +697,111 @@
     }
     drawTop(); drawButtons();
   }
+  let mapTimer = 0;
+  window.addEventListener('resize', () => { clearTimeout(mapTimer); mapTimer = setTimeout(() => { if (screenNow === 'map') showMap(); }, 200); });
 
   /* ---------- end of a sitting ---------- */
   function showSummary() {
     hideOwl();
     screen('summary');
-    const sit = sittingLen();
-    const bonus = Stars.done({ quiet: true, kind: 'sitting', tried: session.nonImpulsive, targetSitting: sit, fullSitting: true }) || 0;
-    session.stars += bonus;
-    const L = cur(), W = WORLDS[L.w], n = session.stars, ft = session.firstTry;
-    const pct = Math.min(100, Math.round(100 * sum(P.win) / L.need));
+    session.done = true;
+    Stars.done({ quiet: true, kind: 'sitting', tried: session.nonImpulsive, targetSitting: sitLen(), fullSitting: true });
+    const n = session.count;
     $('#summary').innerHTML = `<div class="sum-in"><div class="sum-star">${A.starIcon(110)}</div>` +
-      `<h2>${n} ${n === 1 ? 'star' : 'stars'}</h2><p class="sum-sub">${ft === sit ? 'Every one right first time!' : `You got ${ft} of ${sit} right first time.`}</p>` +
-      `<p class="sum-where">${esc(W.name)} · level ${L.inWorld} of ${L.ofWorld}</p><div class="meter big"><span style="width:${pct}%"></span></div>` +
+      `<h2>That’s ${n} ${n === 1 ? 'puzzle' : 'puzzles'}! 🎉</h2><p class="sum-sub">Have a rest, or keep going.</p>` +
+      `<p class="sum-where">${esc(ladder.label())}</p>` +
       `<div class="sum-btns"><button type="button" class="tool" id="to-map">${A.icon('map', 22)}Journey map</button><a class="tool" href="../my-stars.html">${A.starIcon(22)}My Stars</a></div></div>`;
     $('#to-map').addEventListener('click', () => showMap());
-    setMsg(ft >= Math.ceil(sit * 0.8) ? `Brilliant! ${n} ${n === 1 ? 'star' : 'stars'}.` : ft >= Math.ceil(sit * 0.5) ? `Well done! ${n} ${n === 1 ? 'star' : 'stars'}.` : `Good work. ${n} ${n === 1 ? 'star' : 'stars'}. Every puzzle helps you learn.`, 'good');
+    setMsg('Well done! Have a rest, or keep going.', 'good');
     drawTop(); drawButtons();
     if (autoRead()) speak(msgText);
   }
 
   /* ---------- grown-ups panel ---------- */
+  let levelChanged = false, resetArmed = false, resetTimer = 0, showHow = false;
   function renderGrownups() {
-    const L = cur(), W = WORLDS[L.w], K = KINDS[L.kind];
-    let nextNew = null;
-    for (let n = L.n + 1; n <= TOP; n++) if (LADDER[n - 1].newKind) { nextNew = LADDER[n - 1]; break; }
-    let jump = '<select id="g-jump" aria-label="Jump to a level">';
-    WORLDS.forEach((Wd, w) => {
-      jump += `<optgroup label="${esc(Wd.name)}">`;
-      LADDER.forEach(Lv => {
-        if (Lv.w !== w) return;
-        const tag = Lv.newKind ? ' (new)' : Lv.harder ? ' (harder)' : '';
-        jump += `<option value="${Lv.n}"${Lv.n === P.level ? ' selected' : ''}>${Lv.inWorld}. ${esc(KINDS[Lv.kind].name)}${tag}: ${esc(Lv.say)}</option>`;
-      });
-      jump += '</optgroup>';
-    });
-    jump += '</select>';
-    const byWorld = WORLDS.map((Wd, w) => {
-      let n = 0, r = 0;
-      Object.entries(P.skills).forEach(([k, s]) => { if (KINDS[k] && KINDS[k].w === w) { n += s[0]; r += s[1]; } });
-      return n ? `<tr><th>${esc(Wd.name)}</th><td>${Math.round(100 * r / n)}%</td><td>${r} of ${n}</td></tr>` : '';
-    }).join('');
+    const lp = ladder.panel();
+    const rows = lp.skills.map((k, i) => k.t ? `<tr><th>${i + 1}. ${esc(k.name)}</th><td>${Math.round(100 * k.f / k.t)}%</td><td>${k.f} of ${k.t}</td></tr>` : '').join('');
     const recent = P.recent.slice(-12).reverse().map(x => `<li><span class="${x.ok ? 'ok' : 'no'}">${x.ok ? '★' : '·'}</span> ${esc(KINDS[x.k] ? KINDS[x.k].name : x.k)}${x.f !== 'level' ? ` <em>(${esc(FLAVOUR[x.f] || x.f)})</em>` : ''}</li>`).join('');
     const tog = (key, label, on) => `<label class="g-toggle"><input type="checkbox" data-set="${key}"${on ? ' checked' : ''}> ${label}</label>`;
     const themes = PW.ALL_THEMES.map(t => {
       const first = Object.keys(A.THEMES[t].pieces)[0];
       return `<button type="button" class="g-theme" data-theme="${t}" aria-pressed="${SET.themes[t] !== false}">${A.svg({ theme: t, id: first }, 'pc')}${esc(A.THEMES[t].label)}</button>`;
     }).join('');
+    const stg = stageOf(ladder.stage), step = stg.steps[ladder.step] || stg.steps[0];
     $('#grown-body').innerHTML =
-      `<section><h3>Where he is</h3><p><strong>${esc(W.name)}</strong> (world ${L.w + 1} of 8), level ${L.inWorld} of ${L.ofWorld}. That is level ${L.n} of ${TOP} in all.</p>` +
-      `<p>This level: <strong>${esc(K.name)}</strong>${L.harder ? ' (a harder version of a kind he knows)' : ` (part ${L.sub} of ${L.subOf})`}: ${esc(L.say)}.</p>` +
-      `<p>${nextNew ? `Next new kind of puzzle: <strong>${esc(KINDS[nextNew.kind].name)}</strong>, in ${nextNew.n - L.n} level${nextNew.n - L.n === 1 ? '' : 's'}.` : 'No new kinds of puzzle are left. These are the hardest levels.'}</p>` +
-      `<p>He moves up after <strong>${L.need} of his last ${L.win}</strong> puzzles at this level are right first time on his own (no hint). If his first ${L.win} are all right, he jumps ahead up to ${L.jump} levels. So far: ${sum(P.win)} of the last ${P.win.length}.${P.jumpFrom ? ` He jumped here from level ${LADDER[P.jumpFrom - 1].inWorld}; if this is too hard (fewer than ${L.back} of ${L.win} right) he goes back to the levels he skipped.` : ''}</p>` +
-      `<div class="g-row"><button type="button" class="tool" data-g="down"${P.level <= 1 ? ' disabled' : ''}>− Easier level</button><button type="button" class="tool" data-g="up"${P.level >= TOP ? ' disabled' : ''}>Harder level +</button></div>` +
-      `<p class="g-label">Jump to any level:</p>${jump}</section>` +
+      `<section><h3>Where he is</h3><p><strong>${esc(lp.where)}</strong></p>` +
+      `<p>Puzzles at this step: ${esc(step.items.map(it => KINDS[it.k].name).filter((x, i, a) => a.indexOf(x) === i).join(', '))}.</p>` +
+      `<p>${esc(lp.rule)}</p><p>${esc(lp.chal)}</p>` +
+      `<p class="g-label">Move to a stage:</p><div class="g-stages">${lp.stages.map(st => `<button type="button" class="tool${st.current ? ' is-current' : ''}" data-g="stage" data-n="${st.n}"${st.current ? ' aria-current="true"' : ''}>${st.n}. ${esc(st.name)}</button>`).join('')}</div>` +
+      `<div class="g-row"><button type="button" class="tool" data-g="easier">− Easier step</button><button type="button" class="tool" data-g="harder">Harder step +</button><button type="button" class="tool" data-g="show">👀 Show how to play</button></div></section>` +
       `<section><h3>Settings</h3>${tog('watch', 'The owl shows each new kind of puzzle first (“Watch me”)', SET.watch)}${tog('read', 'Read questions out loud (all games)', autoRead())}` +
       `${tog('sounds', 'Sounds and chimes', Kit.soundsOn())}${tog('calm', 'Calm mode: less movement, no chimes', SET.calm)}</section>` +
       `<section><h3>Pieces he likes</h3><p>Repeating patterns use only the pieces switched on. Keep at least two on.</p><div class="g-themes">${themes}</div></section>` +
-      `<section><h3>Right first time</h3>${byWorld ? `<table class="g-table"><tbody>${byWorld}</tbody></table>` : '<p>Nothing yet.</p>'}` +
+      `<section><h3>Right first time</h3>${rows ? `<table class="g-table"><tbody>${rows}</tbody></table>` : '<p>Nothing yet.</p>'}` +
       `${recent ? `<p class="g-label">Recent puzzles:</p><ul class="g-recent">${recent}</ul>` : ''}</section>` +
-      '<section><h3>How it works</h3><ul class="g-how"><li>8 worlds and ' + TOP + ' levels. The first seven worlds teach one idea in different places (a train, a necklace, tiles, towers, numbers, machines, mirrors): carry the pattern on. Each world gets harder only through the pattern itself: more colours, longer bits, more answers to choose from, new pictures.</li>' +
-      '<li>The harder kinds of puzzle (what is missing, spot the wrong one, which bit repeats, pattern letters, rules for any step, puzzle grids) all come in the last world, Pattern detective, each starting at its simplest.</li>' +
-      '<li>The owl shows each new kind of puzzle once. Then he plays only that kind for several levels.</li>' +
-      '<li>He moves up after 8 of his last 10 right first time on his own. If his first 10 at a level are all right, he jumps ahead up to 5 levels, so a child who finds it easy moves through quickly. A jump never skips the hardest level of a kind of puzzle. If a jump was too much (fewer than 6 of the next 10 right), he goes back to the levels he skipped. Otherwise the level never goes down.</li>' +
-      '<li>Each sitting follows the Sensory Profile sitting length (currently ' + sittingLen() + ' puzzles): warm-ups first, then periodic reviews marked “Remember this one?”.</li>' +
-      '<li>One mistake: another one like it. Two in a row: an easier practice one with a clue on. If that is hard too, the owl shows it again.</li>' +
-      '<li>Harder pattern worlds earn more star energy than quick warm-up trains, and finishing a sitting adds a full completion bonus. Stars save to My Stars and the Parent Report like every other game.</li></ul></section>' +
-      `<section><h3>Parent report</h3><p><a class="tool" href="../parent-report.html?game=maths%2Fpatterns.html">📊 Open full parent report →</a></p></section>` +
-      `<section><h3>Start again</h3><p>Back to the first level. His stars stay.</p><button type="button" class="tool warn" data-g="reset">Start again from level 1</button></section>`;
-  }
-  function setLevel(n) {
-    P.level = Math.min(TOP, Math.max(1, n)); P.win = []; P.got = {}; P.at = 0; P.again = null; P.jumpFrom = 0;
-    save(); renderGrownups();
-    if (screenNow === 'map') showMap(); else drawTop();
+      '<section><h3>How it works</h3><ul class="g-how">' +
+      `<li>${TOP} stages in the school order of the ideas: copying and carrying on a pattern, bits of three, size, tiles, longer bits, counting patterns, growing patterns, turns, mirrors, then what is missing, spotting the wrong one, which bit repeats, far along the pattern and number machines.</li>` +
+      '<li>Every stage mixes the worlds, so the same idea comes on a train, a necklace, tiles or numbers. Each stage starts easy and gets harder in small steps.</li>' +
+      '<li>Moving on is the hub’s shared ladder. The last five stages are harder kinds: each opens only once he is fluent, on different days.</li>' +
+      '<li>The owl shows each new kind of puzzle once. One mistake: another one like it. Two in a row: one step easier. Three in a row: the owl shows it again.</li>' +
+      `<li>Each sitting follows the Sensory Profile sitting length (now ${sitLen()} puzzles), with warm-ups and reviews (“Remember this one?”). Stars follow the hub’s effort points and save to My Stars and the Parent Report.</li>` +
+      '<li>The hardest puzzles (rules for any step, shape grids, “this changes to that”) are kept for a later game for older learners.</li></ul>' +
+      `<p><a class="tool" href="../parent-report.html?game=maths%2Fpatterns.html">📊 Open full parent report →</a></p></section>` +
+      `<section><h3>Start again</h3><p>Back to stage 1. His stars stay.</p><button type="button" class="tool warn" data-g="reset">${resetArmed ? 'Tap again to start again from stage 1' : 'Start again from stage 1'}</button></section>`;
   }
   function onGrownClick(ev) {
     const b = ev.target.closest('button');
     if (!b) return;
-    if (b.dataset.g === 'up') setLevel(P.level + 1);
-    else if (b.dataset.g === 'down') setLevel(P.level - 1);
-    else if (b.dataset.g === 'reset') {
-      if (b.dataset.sure) { const keep = { rounds: P.rounds, stars: P.stars }; P = Object.assign(blank(), keep); save(); renderGrownups(); if (screenNow !== 'play') showMap(); }
-      else { b.dataset.sure = '1'; b.textContent = 'Press again to start again'; }
+    const g = b.dataset.g;
+    if (g) hasSaved = true;   // a grown-up's change is kept even before any puzzle
+    if (g === 'stage') { ladder.moveTo(+b.dataset.n); levelChanged = true; }
+    else if (g === 'easier') { ladder.easier(); levelChanged = true; }
+    else if (g === 'harder') { ladder.harder(); levelChanged = true; }
+    else if (g === 'show') { showHow = true; levelChanged = true; $('#grownups').close(); return; }
+    else if (g === 'reset') {
+      if (!resetArmed) {
+        resetArmed = true; clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => { resetArmed = false; if ($('#grownups').open) renderGrownups(); }, 3000);
+      } else {
+        resetArmed = false; ladder.restart(); lastMiss = null; levelChanged = true;
+      }
     } else if (b.dataset.theme) {
       const t = b.dataset.theme, on = SET.themes[t] !== false;
       if (on && themesOn().length <= 2) return;
       SET.themes[t] = !on; saveSet(); PW.setThemes(themesOn());
       b.setAttribute('aria-pressed', String(!on));
-    }
+      return;
+    } else return;
+    save();
+    renderGrownups();
   }
   function onGrownChange(ev) {
-    const t = ev.target;
-    if (t.id === 'g-jump') { setLevel(+t.value); return; }
-    const k = t.dataset.set;
+    const t = ev.target, k = t.dataset.set;
     if (!k) return;
     if (k === 'watch') { SET.watch = t.checked; saveSet(); }
     if (k === 'calm') { SET.calm = t.checked; saveSet(); document.body.classList.toggle('calm', SET.calm); }
     if (k === 'read') Kit.setting('readAloud', t.checked);
     if (k === 'sounds') { Kit.setting('sounds', t.checked); drawTop(); }
   }
+  function onGrownClose() {
+    const changed = levelChanged; levelChanged = false;
+    if (showHow) {
+      showHow = false;
+      if (screenNow === 'play' && PLAN && !V.demo) { showPuzzle(PLAN, { demo: true }); return; }
+      demoNext = true;
+    }
+    if (!changed) { if (screenNow === 'map') showMap(); else drawTop(); return; }
+    lastMiss = null;
+    if (screenNow === 'play') { if (!session || session.done) newSession(); nextPuzzle(); }
+    else if (screenNow === 'map') showMap();
+    else drawTop();
+  }
 
   /* ---------- start ---------- */
   function init() {
     document.body.insertAdjacentHTML('afterbegin', A.defs());
     document.body.classList.toggle('calm', SET.calm);
-    $('#home-icon').innerHTML = A.icon('home', 22);
-    $('#maths-icon').innerHTML = A.icon('maths', 22);
-    $('#grown-btn').innerHTML = A.icon('people', 22);
     $('#say-btn').innerHTML = A.icon('speak', 22);
     $('#hint-btn').innerHTML = `${A.icon('bulb', 22)}Hint`;
     $('#avatar').innerHTML = `<svg viewBox="-46 -60 92 92" aria-hidden="true">${A.owl(false)}</svg>`;
@@ -955,20 +813,20 @@
     $('#say-btn').addEventListener('click', () => { audio(); speak(screenNow === 'play' && V && !V.solved ? PZ.prompt + '. ' + (msgText !== PZ.prompt ? msgText : '') : msgText); });
     $('#sound-btn').addEventListener('click', () => { Kit.setting('sounds', !Kit.soundsOn()); drawTop(); if (Kit.soundsOn()) sound('tick'); });
     const dlg = $('#grownups');
-    $('#grown-btn').addEventListener('click', () => { renderGrownups(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
+    $('#grown-btn').addEventListener('click', () => { levelChanged = false; resetArmed = false; renderGrownups(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
     $('#grown-close').addEventListener('click', () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
     dlg.addEventListener('click', onGrownClick);
     dlg.addEventListener('change', onGrownChange);
-    dlg.addEventListener('close', () => { if (screenNow === 'map') showMap(); else drawTop(); });
+    dlg.addEventListener('close', onGrownClose);
     showMap();
   }
 
   // For testing in a browser: window.patternsGame
   window.patternsGame = {
     get progress() { return P; }, get view() { return V; }, get puzzle() { return PZ; }, get plan() { return PLAN; }, get session() { return session; }, get screen() { return screenNow; },
-    LADDER, WORLDS, KINDS,
-    show(kind, lvl, opts = {}) { if (!session) newSession(); const L = LADDER[(lvl || P.level) - 1]; const e = L.deck.find(x => kindOf(x) === kind) || kind; showPuzzle({ flavour: opts.flavour || 'level', lvl: L.n, e, help: !!opts.help }, opts); },
-    setLevel, start: startSitting, map: showMap,
+    ladder, STAGES, WORLDS, KINDS,
+    show(ref, opts = {}) { if (!session) newSession(); const it = window.PStages.entry(ref); showPuzzle({ stage: ladder.stage, step: ladder.step, item: it, e: it.k, flavour: opts.flavour || 'level' }, opts); },
+    start: startSitting, map: showMap,
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

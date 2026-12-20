@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Patterns: eight worlds of pattern puzzles, from copying a train to number rules.">
+<meta name="description" content="Patterns: 16 stages of pattern puzzles, from copying a train to number machines.">
 <title>Patterns – Learning Hub</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit/kit.css?v=10">
+<link rel="stylesheet" href="../kit/topbar.css?v=1">
 <style>
   /* Patterns: one calm screen. Plain backgrounds, so the pieces are what you notice. */
   :root {
@@ -23,30 +24,11 @@
   body { background: #F5EFE4; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; color: var(--ink); }
   button { font-family: inherit; }
 
-  /* ---------- top bar ---------- */
-  .ptop { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--paper); border-bottom: 2px solid #EDE3D2; }
+  /* ---------- top bar: kit/topbar.css. Round buttons below (read aloud, close) ---------- */
   .pbtn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 16px 0 12px; border-radius: 999px; background: #FFFFFF;
     border: 2px solid var(--line); box-shadow: 0 3px 0 var(--edge); font: 800 17px/1 var(--font); color: var(--ink); text-decoration: none; cursor: pointer; flex: none; }
   .pbtn:hover { background: #FFFBF3; }
   .pbtn.round { width: 46px; padding: 0; justify-content: center; }
-  .pbtn .ic { display: inline-flex; }
-  .ptitle { display: flex; flex-direction: column; gap: 4px; margin-left: 4px; min-width: 0; }
-  .ptitle h1 { font-size: 25px; line-height: 1; color: var(--ink); }
-  .sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px 0 4px; border-radius: 999px; font: 800 14px/1 var(--font); white-space: nowrap; }
-  .chip svg { width: 20px; height: 20px; }
-  .chip.world { background: color-mix(in srgb, var(--wc) 16%, #FFFFFF); border: 2px solid color-mix(in srgb, var(--wc) 40%, #FFFFFF); color: var(--ink); }
-  .chip.lvl { background: var(--ink); color: #FFFFFF; padding: 0 11px; }
-  .meter { display: inline-block; width: 96px; height: 10px; border-radius: 999px; background: #EDE3D2; overflow: hidden; vertical-align: middle; }
-  .meter span { display: block; height: 100%; border-radius: 999px; background: var(--gold); transition: width .5s; }
-  .spacer { flex: 1 1 0; }
-  .dots { display: flex; align-items: center; gap: 5px; list-style: none; margin: 0; padding: 0; flex: none; }
-  .dot { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
-  .dot span { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #D8CBB2; box-sizing: border-box; }
-  .dot.soft span { background: #B9C4D4; border-color: #B9C4D4; }
-  .dot.now { border-radius: 50%; border: 3px solid var(--blue); color: var(--blue); font: 900 13px/1 var(--font); }
-  .stars { display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 16px 0 10px; border-radius: 999px; background: #FFF3CF;
-    border: 2px solid #F2D27A; font: 700 21px/1 var(--font); color: var(--gold-ink); flex: none; }
 
   /* ---------- the stage ---------- */
   .stage { flex: 1 1 0; min-height: 0; margin: 12px 16px 0; border-radius: 26px; background: var(--paper); position: relative; overflow: hidden;
@@ -308,10 +290,11 @@
   .map-head { flex: none; }
   .map-head h2 { font-size: clamp(22px, 3.6dvh, 30px); color: #3A2E1F; }
   .map-head p { font: 700 16px/1.3 var(--font); color: var(--soft); }
-  .map-svg { flex: 1 1 0; min-height: 0; width: 100%; }
-  .map-label { font: 700 19px var(--font); fill: #3A2E1F; }
-  .map-sub { font: 800 16px var(--font); fill: var(--soft); }
-  .map-tag { font: 800 18px var(--font); fill: #FFFFFF; }
+  .map-box { flex: 1 1 0; min-height: 0; display: flex; }
+  .map-svg { flex: 1 1 0; min-height: 0; width: 100%; height: 100%; }
+  .map-label { font: 700 22px var(--font); fill: #3A2E1F; }
+  .map-label.on, .map-num.on { fill: #FFFFFF; }
+  .map-num { font: 800 17px var(--font); fill: #6B5A45; }
   .map-svg .later { opacity: .5; filter: saturate(.35); }
   .map-pulse { animation: pulse 2.4s ease-in-out infinite; }
   .map-go { cursor: pointer; outline: none; }
@@ -328,7 +311,6 @@
   .sum-in h2 { font-size: clamp(32px, 6dvh, 46px); }
   .sum-sub { font: 700 20px/1.3 var(--font); color: #3A4258; }
   .sum-where { font: 800 18px/1.3 var(--font); color: var(--soft); }
-  .meter.big { width: 260px; height: 14px; }
   .sum-btns { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
 
   /* ---------- the owl in "Watch me" ---------- */
@@ -360,7 +342,9 @@
   #grown-body p { margin: 4px 0; }
   .g-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
   .g-label { font-weight: 800; margin-top: 8px; }
-  #g-jump { width: 100%; font: 700 16px var(--font); padding: 8px; border-radius: 10px; border: 2px solid var(--line); background: #FFFFFF; color: var(--ink); }
+  .g-stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin: 6px 0 4px; }
+  .g-stages .tool { height: auto; min-height: 46px; padding: 8px 12px; font-size: 16px; text-align: left; }
+  .g-stages .tool.is-current { border-color: var(--blue); background: #EEF4FC; box-shadow: 0 4px 0 #BFD2EE; }
   .g-toggle { display: flex; gap: 10px; align-items: center; padding: 5px 0; cursor: pointer; }
   .g-toggle input { width: 22px; height: 22px; flex: none; }
   .g-themes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
@@ -395,18 +379,12 @@
   html[data-spacious="1"] .opt.k-text, html[data-spacious="1"] .opt.k-card { padding: 12px 24px; }
 
   /* ---------- smaller screens ---------- */
-  @media (max-width: 1100px) { .ptitle .sub .meter { display: none; } }
   @media (max-width: 900px), (max-height: 520px) {
     body { height: auto; min-height: 100dvh; overflow: auto; }
     .stage { flex: none; height: max(540px, 74dvh); }
-    .ptop { flex-wrap: wrap; row-gap: 8px; }
-    .dots { order: 20; width: 100%; justify-content: center; }
   }
   @media (max-width: 640px) {
     :root { --opt: 64px; --mini: 26px; }
-    .pbtn .t { display: none; }
-    .pbtn { padding: 0 12px; }
-    .ptitle h1 { font-size: 21px; }
     .stage { margin: 8px 8px 0; border-radius: 20px; height: max(520px, 78dvh); }
     .pbar { flex-wrap: wrap; margin: 10px 8px; }
     .msg { flex-basis: 100%; order: -1; }
@@ -419,11 +397,6 @@
   @media (max-width: 640px) and (min-height: 620px) {
     body { height: 100dvh; min-height: 0; overflow: hidden; }
     .stage { flex: 1 1 0; height: auto; min-height: 0; }
-    .ptop { padding: 8px 10px; gap: 8px; row-gap: 6px; }
-    .ptitle h1 { display: none; }
-    .ptitle { margin-left: 0; }
-    .chip.world { font-size: 0; gap: 0; padding: 0 3px; }
-    .stars { padding: 0 10px 0 6px; }
     .pbar { margin: 8px; min-height: 0; padding: 6px 8px; gap: 8px; row-gap: 6px; }
     .msg { font-size: 16px; padding: 6px 10px; }
     .go { height: 50px; }
@@ -432,15 +405,16 @@
 </style>
 </head>
 <body data-screen="map">
-<header class="ptop">
-  <a class="pbtn" href="../index.html"><span class="ic" id="home-icon"></span><span class="t">Home</span></a>
-  <a class="pbtn" href="./"><span class="ic" id="maths-icon"></span><span class="t">Maths</span></a>
-  <div class="ptitle"><h1>Patterns</h1><div class="sub" id="sub"></div></div>
-  <div class="spacer"></div>
-  <ol class="dots" id="dots" hidden></ol>
-  <div data-stars-slot></div>
-  <button class="pbtn round" id="sound-btn" type="button" aria-label="Sounds on or off"></button>
-  <button class="pbtn round" id="grown-btn" type="button" data-grownups aria-label="Grown-ups (press and hold): progress, level and settings"></button>
+<header class="topbar" id="topbar">
+  <a class="btn-home" href="../index.html"><span aria-hidden="true">🏠</span><span class="bar-label">Home</span></a>
+  <a class="btn-tool" href="./"><span aria-hidden="true">🔢</span><span class="bar-label">Maths</span></a>
+  <div class="game-id"><h1 class="topbar-title">🧩 Patterns</h1><span class="stage-line" id="stageLine"></span></div>
+  <button type="button" class="btn-tool" id="sound-btn" title="Sounds on or off">
+    <span class="ico" aria-hidden="true" id="sound-icon">🔔</span><span class="tool-text" id="sound-text">Sound on</span>
+  </button>
+  <button type="button" class="btn-tool" id="grown-btn" data-grownups title="Grown-ups (press and hold): where he is, stages and settings">
+    <span class="ico" aria-hidden="true">👪</span><span class="tool-text">Grown-ups</span>
+  </button>
 </header>
 <main class="stage" id="stage">
   <section class="screen" id="map" aria-label="Journey map"></section>
@@ -471,12 +445,14 @@
 <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
 <script src="../kit/hub-core.js?v=5"></script>
 <script src="../kit/kit.js?v=22"></script>
-<script src="../kit/curriculum.js?v=14"></script>
+<script src="../kit/curriculum.js?v=15"></script>
 <script src="../kit/guard.js?v=1"></script>
+<script src="../kit/ladder.js?v=6"></script>
 <script src="../kit/ollie.js?v=2"></script>
 <script src="patterns/art.js?v=2"></script>
 <script src="patterns/worlds.js?v=4"></script>
+<script src="patterns/stages.js?v=1"></script>
 <script src="patterns/scenes.js?v=1"></script>
-<script src="patterns/game.js?v=7"></script>
+<script src="patterns/game.js?v=8"></script>
 </body>
 </html>
