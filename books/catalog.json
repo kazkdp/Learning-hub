@@ -1,4 +1,14 @@
 {
   "version": 1,
-  "books": []
+  "books": [
+    {
+      "id": "pips-little-red-mitten",
+      "title": "Pip's Little Red Mitten",
+      "band": "eyfs",
+      "pageCount": 10,
+      "cover": "books/pips-little-red-mitten/cover.webp",
+      "book": "books/pips-little-red-mitten/book.json",
+      "topic": "Everyday"
+    }
+  ]
 }

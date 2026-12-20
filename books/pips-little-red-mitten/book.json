@@ -1,0 +1,1140 @@
+{
+  "id": "pips-little-red-mitten",
+  "title": "Pip's Little Red Mitten",
+  "band": "eyfs",
+  "topic": "Everyday",
+  "pageCount": 10,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    {
+      "page": 1,
+      "image": "art/p01.webp",
+      "audio": "audio/p01.mp3",
+      "text": "Pip was a very small mouse. Pip had one little red mitten. It was soft. It was warm.",
+      "words": [
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 360,
+          "e": 380
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 380,
+          "e": 660
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 660,
+          "e": 800
+        },
+        {
+          "t": "very",
+          "k": "very",
+          "s": 860,
+          "e": 1100
+        },
+        {
+          "t": "small",
+          "k": "small",
+          "s": 1100,
+          "e": 1420
+        },
+        {
+          "t": "mouse.",
+          "k": "mouse",
+          "s": 1420,
+          "e": 2060
+        },
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 3220,
+          "e": 3380
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 3560,
+          "e": 3680
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 3680,
+          "e": 3940
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 3940,
+          "e": 4280
+        },
+        {
+          "t": "red",
+          "k": "red",
+          "s": 4280,
+          "e": 4500
+        },
+        {
+          "t": "mitten.",
+          "k": "mitten",
+          "s": 4500,
+          "e": 4960
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 6200,
+          "e": 6320
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 6320,
+          "e": 6460
+        },
+        {
+          "t": "soft.",
+          "k": "soft",
+          "s": 6460,
+          "e": 6810
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 8220,
+          "e": 8340
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 8340,
+          "e": 8520
+        },
+        {
+          "t": "warm.",
+          "k": "warm",
+          "s": 8520,
+          "e": 8970
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "image": "art/p02.webp",
+      "audio": "audio/p02.mp3",
+      "text": "Pip put the mitten on his left paw. Snug! Pip looked at his right paw. Oh, no! It was cold!",
+      "words": [
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 380,
+          "e": 480
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 480,
+          "e": 720
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 720,
+          "e": 860
+        },
+        {
+          "t": "mitten",
+          "k": "mitten",
+          "s": 860,
+          "e": 1140
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 1140,
+          "e": 1360
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 1360,
+          "e": 1520
+        },
+        {
+          "t": "left",
+          "k": "left",
+          "s": 1520,
+          "e": 1740
+        },
+        {
+          "t": "paw.",
+          "k": "paw",
+          "s": 1740,
+          "e": 2260
+        },
+        {
+          "t": "Snug!",
+          "k": "snug",
+          "s": 3020,
+          "e": 3440
+        },
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 4600,
+          "e": 4720
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 4720,
+          "e": 4900
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 4900,
+          "e": 5080
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 5120,
+          "e": 5260
+        },
+        {
+          "t": "right",
+          "k": "right",
+          "s": 5260,
+          "e": 5460
+        },
+        {
+          "t": "paw.",
+          "k": "paw",
+          "s": 5460,
+          "e": 5910
+        },
+        {
+          "t": "Oh,",
+          "k": "oh",
+          "s": 6240,
+          "e": 6480
+        },
+        {
+          "t": "no!",
+          "k": "no",
+          "s": 6480,
+          "e": 6880
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 7100,
+          "e": 7220
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 7220,
+          "e": 7360
+        },
+        {
+          "t": "cold!",
+          "k": "cold",
+          "s": 7360,
+          "e": 7900
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "image": "art/p03.webp",
+      "audio": "audio/p03.mp3",
+      "text": "Pip went tip-tap, tip-tap to the big brown basket. He looked inside. Just a dry leaf. No mitten.",
+      "words": [
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 620,
+          "e": 760
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 760,
+          "e": 1060
+        },
+        {
+          "t": "tip-tap,",
+          "k": "tip-tap",
+          "s": 1060,
+          "e": 1700
+        },
+        {
+          "t": "tip-tap",
+          "k": "tip-tap",
+          "s": 2060,
+          "e": 2260
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 2260,
+          "e": 2480
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2480,
+          "e": 2580
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 2580,
+          "e": 2740
+        },
+        {
+          "t": "brown",
+          "k": "brown",
+          "s": 2740,
+          "e": 3060
+        },
+        {
+          "t": "basket.",
+          "k": "basket",
+          "s": 3060,
+          "e": 3610
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 4320,
+          "e": 4420
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 4420,
+          "e": 4580
+        },
+        {
+          "t": "inside.",
+          "k": "inside",
+          "s": 4580,
+          "e": 4980
+        },
+        {
+          "t": "Just",
+          "k": "just",
+          "s": 5820,
+          "e": 5960
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 5960,
+          "e": 6120
+        },
+        {
+          "t": "dry",
+          "k": "dry",
+          "s": 6120,
+          "e": 6360
+        },
+        {
+          "t": "leaf.",
+          "k": "leaf",
+          "s": 6360,
+          "e": 6700
+        },
+        {
+          "t": "No",
+          "k": "no",
+          "s": 7440,
+          "e": 7600
+        },
+        {
+          "t": "mitten.",
+          "k": "mitten",
+          "s": 7600,
+          "e": 8080
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "image": "art/p04.webp",
+      "audio": "audio/p04.mp3",
+      "text": "Pip went tip-tap, tip-tap under the soft blue rug. He peeked underneath. Just a round button. No mitten.",
+      "words": [
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 700,
+          "e": 720
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 720,
+          "e": 1020
+        },
+        {
+          "t": "tip-tap,",
+          "k": "tip-tap",
+          "s": 1020,
+          "e": 1720
+        },
+        {
+          "t": "tip-tap",
+          "k": "tip-tap",
+          "s": 2020,
+          "e": 2360
+        },
+        {
+          "t": "under",
+          "k": "under",
+          "s": 2360,
+          "e": 2720
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2720,
+          "e": 2900
+        },
+        {
+          "t": "soft",
+          "k": "soft",
+          "s": 2920,
+          "e": 3200
+        },
+        {
+          "t": "blue",
+          "k": "blue",
+          "s": 3200,
+          "e": 3500
+        },
+        {
+          "t": "rug.",
+          "k": "rug",
+          "s": 3500,
+          "e": 3900
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 4460,
+          "e": 4560
+        },
+        {
+          "t": "peeked",
+          "k": "peeked",
+          "s": 4560,
+          "e": 4980
+        },
+        {
+          "t": "underneath.",
+          "k": "underneath",
+          "s": 4980,
+          "e": 5460
+        },
+        {
+          "t": "Just",
+          "k": "just",
+          "s": 6300,
+          "e": 6420
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 6420,
+          "e": 6560
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 6560,
+          "e": 6820
+        },
+        {
+          "t": "button.",
+          "k": "button",
+          "s": 6820,
+          "e": 7140
+        },
+        {
+          "t": "No",
+          "k": "no",
+          "s": 7780,
+          "e": 7900
+        },
+        {
+          "t": "mitten.",
+          "k": "mitten",
+          "s": 7900,
+          "e": 8180
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "image": "art/p05.webp",
+      "audio": "audio/p05.mp3",
+      "text": "Pip went tip-tap, tip-tap behind the yellow chair. He stretched his neck. Just a fluffy bit of wool. No mitten.",
+      "words": [
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 320,
+          "e": 360
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 360,
+          "e": 600
+        },
+        {
+          "t": "tip-tap,",
+          "k": "tip-tap",
+          "s": 600,
+          "e": 1200
+        },
+        {
+          "t": "tip-tap",
+          "k": "tip-tap",
+          "s": 1580,
+          "e": 1720
+        },
+        {
+          "t": "behind",
+          "k": "behind",
+          "s": 1720,
+          "e": 2040
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2040,
+          "e": 2280
+        },
+        {
+          "t": "yellow",
+          "k": "yellow",
+          "s": 2280,
+          "e": 2500
+        },
+        {
+          "t": "chair.",
+          "k": "chair",
+          "s": 2500,
+          "e": 3020
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 3240,
+          "e": 3320
+        },
+        {
+          "t": "stretched",
+          "k": "stretched",
+          "s": 3320,
+          "e": 3640
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 3640,
+          "e": 3900
+        },
+        {
+          "t": "neck.",
+          "k": "neck",
+          "s": 3900,
+          "e": 4160
+        },
+        {
+          "t": "Just",
+          "k": "just",
+          "s": 4620,
+          "e": 4760
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 4760,
+          "e": 4960
+        },
+        {
+          "t": "fluffy",
+          "k": "fluffy",
+          "s": 5100,
+          "e": 5280
+        },
+        {
+          "t": "bit",
+          "k": "bit",
+          "s": 5280,
+          "e": 5540
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 5540,
+          "e": 5720
+        },
+        {
+          "t": "wool.",
+          "k": "wool",
+          "s": 5720,
+          "e": 6080
+        },
+        {
+          "t": "No",
+          "k": "no",
+          "s": 6420,
+          "e": 6580
+        },
+        {
+          "t": "mitten.",
+          "k": "mitten",
+          "s": 6580,
+          "e": 7100
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "image": "art/p06.webp",
+      "audio": "audio/p06.mp3",
+      "text": "Pip sat down and gave a tiny sigh. Huff.",
+      "words": [
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 60,
+          "e": 160
+        },
+        {
+          "t": "sat",
+          "k": "sat",
+          "s": 160,
+          "e": 400
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 400,
+          "e": 760
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 760,
+          "e": 1200
+        },
+        {
+          "t": "gave",
+          "k": "gave",
+          "s": 1200,
+          "e": 1360
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1360,
+          "e": 1520
+        },
+        {
+          "t": "tiny",
+          "k": "tiny",
+          "s": 1520,
+          "e": 1820
+        },
+        {
+          "t": "sigh.",
+          "k": "sigh",
+          "s": 1820,
+          "e": 2220
+        },
+        {
+          "t": "Huff.",
+          "k": "huff",
+          "s": 3100,
+          "e": 3320
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "image": "art/p07.webp",
+      "audio": "audio/p07.mp3",
+      "text": "He rubbed his cold right paw against his coat. Bump! Something soft poked his tummy from inside his pocket.",
+      "words": [
+        {
+          "t": "He",
+          "k": "he",
+          "s": 640,
+          "e": 740
+        },
+        {
+          "t": "rubbed",
+          "k": "rubbed",
+          "s": 740,
+          "e": 1160
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 1160,
+          "e": 1240
+        },
+        {
+          "t": "cold",
+          "k": "cold",
+          "s": 1240,
+          "e": 1540
+        },
+        {
+          "t": "right",
+          "k": "right",
+          "s": 1540,
+          "e": 1860
+        },
+        {
+          "t": "paw",
+          "k": "paw",
+          "s": 1860,
+          "e": 2160
+        },
+        {
+          "t": "against",
+          "k": "against",
+          "s": 2160,
+          "e": 2520
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 2520,
+          "e": 2820
+        },
+        {
+          "t": "coat.",
+          "k": "coat",
+          "s": 2820,
+          "e": 3140
+        },
+        {
+          "t": "Bump!",
+          "k": "bump",
+          "s": 4120,
+          "e": 4380
+        },
+        {
+          "t": "Something",
+          "k": "something",
+          "s": 5300,
+          "e": 5580
+        },
+        {
+          "t": "soft",
+          "k": "soft",
+          "s": 5580,
+          "e": 5960
+        },
+        {
+          "t": "poked",
+          "k": "poked",
+          "s": 5960,
+          "e": 6380
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 6420,
+          "e": 6560
+        },
+        {
+          "t": "tummy",
+          "k": "tummy",
+          "s": 6560,
+          "e": 6760
+        },
+        {
+          "t": "from",
+          "k": "from",
+          "s": 6760,
+          "e": 7000
+        },
+        {
+          "t": "inside",
+          "k": "inside",
+          "s": 7000,
+          "e": 7360
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 7360,
+          "e": 7580
+        },
+        {
+          "t": "pocket.",
+          "k": "pocket",
+          "s": 7580,
+          "e": 8020
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "image": "art/p08.webp",
+      "audio": "audio/p08.mp3",
+      "text": "Pip reached in and pulled it out. It was his other little red mitten!",
+      "words": [
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 320,
+          "e": 420
+        },
+        {
+          "t": "reached",
+          "k": "reached",
+          "s": 420,
+          "e": 800
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 840,
+          "e": 1000
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 1000,
+          "e": 1160
+        },
+        {
+          "t": "pulled",
+          "k": "pulled",
+          "s": 1160,
+          "e": 1380
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 1380,
+          "e": 1540
+        },
+        {
+          "t": "out.",
+          "k": "out",
+          "s": 1540,
+          "e": 1780
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 2880,
+          "e": 2980
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2980,
+          "e": 3100
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 3100,
+          "e": 3300
+        },
+        {
+          "t": "other",
+          "k": "other",
+          "s": 3300,
+          "e": 3600
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 3600,
+          "e": 4020
+        },
+        {
+          "t": "red",
+          "k": "red",
+          "s": 4020,
+          "e": 4300
+        },
+        {
+          "t": "mitten!",
+          "k": "mitten",
+          "s": 4300,
+          "e": 4850
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "image": "art/p09.webp",
+      "audio": "audio/p09.mp3",
+      "text": "Pip slid it onto his right paw. Snug! He wiggled his left fingers. He wiggled his right fingers. Both paws were cosy and warm.",
+      "words": [
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 580,
+          "e": 720
+        },
+        {
+          "t": "slid",
+          "k": "slid",
+          "s": 720,
+          "e": 1080
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 1080,
+          "e": 1220
+        },
+        {
+          "t": "onto",
+          "k": "onto",
+          "s": 1240,
+          "e": 1360
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 1360,
+          "e": 1600
+        },
+        {
+          "t": "right",
+          "k": "right",
+          "s": 1640,
+          "e": 1800
+        },
+        {
+          "t": "paw.",
+          "k": "paw",
+          "s": 1800,
+          "e": 2200
+        },
+        {
+          "t": "Snug!",
+          "k": "snug",
+          "s": 3060,
+          "e": 3360
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 4020,
+          "e": 4120
+        },
+        {
+          "t": "wiggled",
+          "k": "wiggled",
+          "s": 4120,
+          "e": 4460
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 4460,
+          "e": 4620
+        },
+        {
+          "t": "left",
+          "k": "left",
+          "s": 4620,
+          "e": 4820
+        },
+        {
+          "t": "fingers.",
+          "k": "fingers",
+          "s": 4820,
+          "e": 5320
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 5800,
+          "e": 5880
+        },
+        {
+          "t": "wiggled",
+          "k": "wiggled",
+          "s": 5880,
+          "e": 6280
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 6280,
+          "e": 6420
+        },
+        {
+          "t": "right",
+          "k": "right",
+          "s": 6420,
+          "e": 6640
+        },
+        {
+          "t": "fingers.",
+          "k": "fingers",
+          "s": 6640,
+          "e": 7190
+        },
+        {
+          "t": "Both",
+          "k": "both",
+          "s": 7660,
+          "e": 7820
+        },
+        {
+          "t": "paws",
+          "k": "paws",
+          "s": 7820,
+          "e": 8120
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 8120,
+          "e": 8340
+        },
+        {
+          "t": "cosy",
+          "k": "cosy",
+          "s": 8400,
+          "e": 8840
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 8840,
+          "e": 8980
+        },
+        {
+          "t": "warm.",
+          "k": "warm",
+          "s": 8980,
+          "e": 9460
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "image": "art/p10.webp",
+      "audio": "audio/p10.mp3",
+      "text": "Pip patted his pocket twice. Pat, pat. Next time, he would look right there first.",
+      "words": [
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 200,
+          "e": 360
+        },
+        {
+          "t": "patted",
+          "k": "patted",
+          "s": 360,
+          "e": 700
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 700,
+          "e": 920
+        },
+        {
+          "t": "pocket",
+          "k": "pocket",
+          "s": 920,
+          "e": 1180
+        },
+        {
+          "t": "twice.",
+          "k": "twice",
+          "s": 1180,
+          "e": 1560
+        },
+        {
+          "t": "Pat,",
+          "k": "pat",
+          "s": 2220,
+          "e": 2400
+        },
+        {
+          "t": "pat.",
+          "k": "pat",
+          "s": 2640,
+          "e": 2900
+        },
+        {
+          "t": "Next",
+          "k": "next",
+          "s": 3460,
+          "e": 3620
+        },
+        {
+          "t": "time,",
+          "k": "time",
+          "s": 3620,
+          "e": 4080
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 4220,
+          "e": 4300
+        },
+        {
+          "t": "would",
+          "k": "would",
+          "s": 4300,
+          "e": 4460
+        },
+        {
+          "t": "look",
+          "k": "look",
+          "s": 4460,
+          "e": 4600
+        },
+        {
+          "t": "right",
+          "k": "right",
+          "s": 4600,
+          "e": 4900
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 4900,
+          "e": 5160
+        },
+        {
+          "t": "first.",
+          "k": "first",
+          "s": 5160,
+          "e": 5560
+        }
+      ]
+    }
+  ]
+}
