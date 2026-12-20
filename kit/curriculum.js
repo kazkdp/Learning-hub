@@ -147,6 +147,7 @@
     'DfE-Y2-M-Time':{ code: 'DfE-Y2-M-Time',framework: 'DfE NC',      band: 'y2',     preKsStd: 6, title: 'Tell and write the time to five minutes, including quarter past/to the hour' },
     'DfE-Y2-M-Coin':{ code: 'DfE-Y2-M-Coin',framework: 'DfE NC',      band: 'y2',     preKsStd: 6, title: 'Combine UK coins to make values up to £2 and solve simple shopping totals' },
     'DfE-Y2-M-Stat':{ code: 'DfE-Y2-M-Stat',framework: 'DfE NC',      band: 'y2',     preKsStd: 6, title: 'Interpret and construct tally charts, pictograms and simple bar charts' },
+    'DfE-Y3-M-Stat':{ code: 'DfE-Y3-M-Stat',framework: 'DfE NC',      band: 'y3',     title: 'Solve one-step and two-step questions such as "How many more?" and "How many fewer?" using bar charts, pictograms and tables' },
     'DfE-Y2-M-Pat': { code: 'DfE-Y2-M-Pat', framework: 'DfE NC',      band: 'y2',     preKsStd: 6, title: 'Order and arrange combinations of objects and numbers in repeating & growing patterns' },
     'NCETM-3NPV-2': { code: 'NCETM-3NPV-2', framework: 'NCETM RtP',   band: 'y3',     title: 'Recognise the place value of each digit in three-digit numbers (hundreds, tens, ones)' },
     'NCETM-3AS-1':  { code: 'NCETM-3AS-1',  framework: 'NCETM RtP',   band: 'y3',     title: 'Use part-whole bar models and number complements to calculate totals accurately' },
@@ -448,12 +449,23 @@
       emoji: '📊',
       section: 'Maths',
       pathway: 'maths-measure-data',
-      kind: 'standalone',
-      range: ['y1', 'y3'],
+      kind: 'ladder',
+      stageSource: 'maths/tally-charts.html',
+      range: ['y2', 'y3'],
       ukCode: 'DfE-Y2-M-Stat',
       aet: ['aet-learn', 'aet-pfa'],
       nextChapter: 'Line Graphs & Statistics (Year 4–KS3)',
-      summary: 'Counting in 5s with tally gates, building bar charts, reading scales and comparing amounts (DfE Y2–Y3 Statistics).'
+      summary: 'Tallying pictures, gates of five, drawing and reading bar charts, then adding and comparing from them: "how many altogether", "how many more" and "how many fewer" (DfE Y2–Y3 Statistics).',
+      stages: [
+        { id: 'chart',  name: 'Count and chart',  skill: 'Making tallies',     band: 'y2', ukCode: 'DfE-Y2-M-Stat', aet: ['aet-learn'], branch: 'tally',     homeTip: 'Make a tally of something you can see: red and blue cars going past, or spoons and forks in the drawer.' },
+        { id: 'fewest', name: 'The fewest',       skill: 'Comparing bars',     band: 'y2', ukCode: 'DfE-Y2-M-Stat', aet: ['aet-learn'], branch: 'compare',   homeTip: 'Line up two or three piles of toys and ask which pile has the fewest, then check by counting.' },
+        { id: 'fives',  name: 'Gates of five',    skill: 'Making tallies',     band: 'y2', ukCode: 'DfE-Y2-M-Stat', aet: ['aet-learn'], branch: 'tally', encompasses: ['chart'], homeTip: 'Tally up to 12 or 15 things and count the gates in fives: 5, 10, then the ones.' },
+        { id: 'twist',  name: 'Turn it round',    skill: 'Reading bar charts', band: 'y2', ukCode: 'DfE-Y2-M-Stat', aet: ['aet-learn', 'aet-flex'], branch: 'reading', homeTip: 'Draw a quick bar chart of three things and ask him to make the tally chart that matches it.' },
+        { id: 'four',   name: 'Four kinds',       skill: 'Making tallies',     band: 'y2', ukCode: 'DfE-Y2-M-Stat', aet: ['aet-learn'], branch: 'tally', encompasses: ['fives'], homeTip: 'Sort a bag of mixed things into four groups and tally each one.' },
+        { id: 'pair',   name: 'Altogether',       skill: 'Adding from charts', band: 'y2', ukCode: 'DfE-Y2-M-Stat', aet: ['aet-learn', 'aet-pfa'], branch: 'adding', homeTip: 'Ask how many of two kinds there are altogether, using a chart you made together.' },
+        { id: 'more',   name: 'How many more?',   skill: 'Comparing bars',     band: 'y3', ukCode: 'DfE-Y3-M-Stat', aet: ['aet-learn', 'aet-pfa'], branch: 'difference', homeTip: 'Compare two piles: "How many more cars than buses?" Count up from the smaller number.' },
+        { id: 'fewer',  name: 'How many fewer?',  skill: 'Comparing bars',     band: 'y3', ukCode: 'DfE-Y3-M-Stat', aet: ['aet-learn', 'aet-pfa'], branch: 'difference', encompasses: ['more'], homeTip: 'Ask the same the other way: "How many fewer buses than cars?" It is the same difference.' }
+      ]
     },
 
     'reading/reading-detective.html': {
@@ -2417,7 +2429,7 @@
   }
 
   var api = {
-    version: 13,
+    version: 14,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

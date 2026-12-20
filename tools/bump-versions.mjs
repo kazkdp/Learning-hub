@@ -47,6 +47,12 @@ if (cliArgs.length) {
     }
     versions[key] = Number(versions[key]) + 1;
     console.log(`Bumped ${key} -> v=${versions[key]}`);
+    // kit/curriculum.js also says its own version (the Parent Report and tools/check-curriculum.mjs read it)
+    if (key === 'kit/curriculum.js') {
+      const cur = path.join(ROOT, 'kit', 'curriculum.js');
+      const txt = fs.readFileSync(cur, 'utf8');
+      fs.writeFileSync(cur, txt.replace(/(\n\s*version:\s*)\d+(,)/, `$1${versions[key]}$2`), 'utf8');
+    }
   }
   saveVersions(versions);
 }

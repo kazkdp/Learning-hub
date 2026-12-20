@@ -2386,7 +2386,7 @@ test('HubCore.normalizePlan safely filters out removed games when Curriculum.GAM
 /* =========================================================================
    16. PHASE 3 BATCH 3: STANDALONE PER-BAND TRACKING & PROMPTED SUPPORT
    ========================================================================= */
-test('Curriculum.summarizeGame computes honest per-band mastery for Patterns (eyfs..y3) and Tallies & Bar Charts (y1..y3), never inferring fake Y3', () => {
+test('Curriculum.summarizeGame computes honest per-band mastery for Patterns (eyfs..y3), never inferring fake Y3; Tallies is a ladder', () => {
   const today = new Date().toISOString().slice(0, 10);
 
   // 1. Patterns: 10/10 independent EYFS puzzles -> EYFS Secure, NEVER fake Year 3!
@@ -2441,46 +2441,12 @@ test('Curriculum.summarizeGame computes honest per-band mastery for Patterns (ey
   const y3Row = patRep2.bandBreakdown.find((b) => b.band === 'y3');
   assert.ok(y3Row && y3Row.tried === 0 && y3Row.prompted === 1, 'Prompted Y3 puzzle counted separately without inflating independent band mastery');
 
-  // 2. Tallies & Bar Charts: 10/10 Y1 tally counting -> Y1 Secure, NEVER fake Year 3!
-  const tallyStore = {
-    v: 1,
-    results: [
-      {
-        activity: 'maths/tally-charts.html',
-        session: 'tally-y1-1',
-        finishedAt: today + 'T10:00:00.000Z',
-        score: 10,
-        total: 11,
-        adds: true,
-        items: [
-          ...Array.from({ length: 10 }, () => ({
-            type: 'Tally counting',
-            band: 'y1',
-            firstTry: true
-          })),
-          { type: 'Comparing charts', band: 'y3', firstTry: true, impulsive: true }
-        ]
-      }
-    ],
-    settings: {}
-  };
-  Store.rebuildAnalytics(tallyStore, 'maths/tally-charts.html');
-
-  const tallyRep = Curriculum.summarizeGame('maths/tally-charts.html', tallyStore);
-  assert.equal(tallyRep.kind, 'standalone');
-  assert.equal(tallyRep.workingBand.id, 'y1');
-  assert.equal(tallyRep.highestSecureBand.id, 'y1', '10/10 Y1 Tallies must report Year 1 Secure, NEVER fake Year 3');
-  assert.equal(tallyRep.bandBreakdown.length, 1);
-  assert.equal(tallyRep.bandBreakdown[0].band, 'y1');
-  assert.equal(tallyRep.bandBreakdown[0].state.code, 'secure');
-
-  // Verify honest per-band mastery survives raw item compaction
-  const tallyCompacted = JSON.parse(JSON.stringify(tallyStore));
-  delete tallyCompacted.results[0].items;
-  const tallyRepComp = Curriculum.summarizeGame('maths/tally-charts.html', tallyCompacted);
-  assert.equal(tallyRepComp.workingBand.id, 'y1');
-  assert.equal(tallyRepComp.highestSecureBand.id, 'y1');
-  assert.equal(tallyRepComp.bandBreakdown[0].tried, 10);
+  // 2. Tallies & Bar Charts moved onto the shared ladder (20 Dec 2026): 8 stages, Year 2 to Year 3
+  const tallyGame = Curriculum.game('maths/tally-charts.html');
+  assert.equal(tallyGame.kind, 'ladder');
+  assert.deepEqual(tallyGame.stages.map((st) => st.id), ['chart', 'fewest', 'fives', 'twist', 'four', 'pair', 'more', 'fewer']);
+  assert.equal(tallyGame.stages[0].band, 'y2');
+  assert.equal(tallyGame.stages[7].band, 'y3');
 });
 
 test('Stars.win({ band: y1, support: prompted }) + ladder.result(plan, true, { support: prompted }) exclude prompted wins from independent band/stage mastery while recording prompted counts cleanly', async () => {
