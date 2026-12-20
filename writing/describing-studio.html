@@ -716,6 +716,17 @@
         transition: none; animation: none;
       }
     }
+  
+    /* Phone held sideways: the whole Start card, Start button included, fits without scrolling (ROADMAP gap, 20 Dec 2026) */
+    @media (max-height: 460px) {
+      .card-box { padding: 10px 16px; gap: 8px; }
+      .card-box h2 { font-size: 1.35rem; }
+      .start-showcase { grid-template-columns: 1fr auto 1fr; padding: 6px 8px; gap: 6px; }
+      .sc-host { grid-column: auto; order: 0; }
+      .sc-art { height: 64px; }
+      .start-owl { width: 56px; height: 52px; }
+      .big-go { min-height: 52px; font-size: 1.15rem; }
+    }
   </style>
 </head>
 <body>
@@ -861,7 +872,7 @@
   <script src="../kit/curriculum.js?v=13"></script>
   <script src="../kit/guard.js?v=1"></script>
   <script src="../kit/ladder.js?v=6"></script>
-  <script src="../kit/ollie.js?v=1"></script>
+  <script src="../kit/ollie.js?v=2"></script>
   <script src="../kit/art/cast.js?v=1"></script>
   <script src="../kit/art/things.js?v=1"></script>
   <script src="../kit/art/friends.js?v=1"></script>
