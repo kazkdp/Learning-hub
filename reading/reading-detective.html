@@ -157,6 +157,13 @@
   html[data-ruler="1"] .story-text .sent.clue { background: var(--hi-clue); border-left-color: var(--hi-clue-line); }
   html[data-ruler="1"] .story-text .sent.proved { background: var(--hi-proved); border-left-color: var(--hi-proved-line); }
 
+  /* Spacious reading text & Extra-calm visuals (Sensory Profile) */
+  html[data-spacious="1"] .story-text { letter-spacing: .04em; word-spacing: .16em; line-height: 2.15; }
+  html[data-spacious="1"] .q-text { letter-spacing: .03em; word-spacing: .12em; line-height: 1.55; }
+  html[data-calm="1"] .story-text { background: #f8f5ec; border-color: #dfd8c7; }
+  html[data-calm="1"] .dots li.pop button,
+  html[data-calm="1"] .story-text .sent.miss { animation: none; }
+
   .clue-bar {
     flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 10px 14px; border-radius: 14px; font-size: 1.02rem;
@@ -533,14 +540,14 @@
     </form>
   </dialog>
 
-<script src="../kit/store.js?v=2"></script>
+<script src="../kit/store.js?v=3"></script>
 <script src="../kit/stars.js"></script>
 <script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
-<script src="../kit/hub-core.js?v=2"></script>
-<script src="../kit/kit.js?v=20"></script>
-<script src="../kit/curriculum.js?v=8"></script>
+<script src="../kit/hub-core.js?v=3"></script>
+<script src="../kit/kit.js?v=21"></script>
+<script src="../kit/curriculum.js?v=11"></script>
 <script src="../kit/guard.js?v=1"></script>
-<script src="stories.js?v=1"></script>
+<script src="stories.js?v=2"></script>
 <script>
 (() => {
   'use strict';
@@ -549,8 +556,21 @@
   const PROGRESS_KEY = 'progress:' + ACTIVITY;
   const ROUND_SIZE = 10;
   const LETTERS = ['A', 'B', 'C'];
-  const guard = window.Guard ? Guard.create({ minMs: 850, burstCount: 4, burstMs: 2200 }) : null;
-  const bandForStory = s => (s.id <= 50 ? 'y1' : s.id <= 90 ? 'y2' : 'y3');
+  const VALID_BANDS = new Set(['y1', 'y2', 'y3', 'y4']);
+  const guard = window.Guard ? Guard.create({
+    rules: { settleMs: 420, missLockMs: 650, rapidCount: 3, rapidWindowMs: 1400, calmPauseMs: 1500 },
+    onCalmReset: cue => {
+      Guard.showCalmBanner(cue.message, cue.pauseMs);
+      const fm = document.getElementById('foot-msg');
+      if (fm) { fm.dataset.kind = 'clue'; fm.textContent = cue.message; }
+    }
+  }) : null;
+  const bandForStory = s => {
+    if (s && s.band && VALID_BANDS.has(String(s.band).toLowerCase())) return String(s.band).toLowerCase();
+    if (!s) return 'y1';
+    if (Array.isArray(s.sentences) && s.sentences.length >= 6) return 'y3';
+    return s.readFirstGate ? 'y2' : 'y1';
+  };
 
   const esc = Kit.esc;
   const $ = (s, el = document) => el.querySelector(s);
@@ -587,37 +607,48 @@
     random:  { emoji: '🎲', name: 'Any 10', text: '10 stories picked at random' },
   };
 
-  // Kinds of question, for the grown-ups panel and Parent Report
+  // Standardised comprehension skill tags (literal | sequence | feelings | why | evidence)
+  const VALID_SKILL_TAGS = new Set(['literal', 'sequence', 'feelings', 'why', 'evidence']);
   const KIND_NAMES = [
-    ['rd-fact', 'Finding facts (who, what, where)'],
-    ['rd-how', '“How” questions'],
-    ['rd-why', '“Why” questions'],
-    ['rd-feel', 'Feelings'],
-    ['rd-prove', 'Tapping the sentence that proves it'],
+    ['literal', 'Finding facts (who, what, where)'],
+    ['sequence', 'Story order (first, next, last)'],
+    ['feelings', 'Feelings'],
+    ['why', 'Why & how'],
+    ['evidence', 'Proof sentence (tapping the sentence)'],
   ];
   const SKILL_NAME = {
-    'rd-fact': 'Finding facts',
-    'rd-how': 'How questions',
-    'rd-why': 'Why questions',
-    'rd-feel': 'Feelings',
-    'rd-prove': 'Proving from text',
+    literal: 'Finding facts',
+    sequence: 'Story order',
+    feelings: 'Feelings',
+    why: 'Why & how',
+    evidence: 'Proof sentence',
   };
   const SKILL_EFFORT = {
-    'rd-fact': 70,
-    'rd-how': 95,
-    'rd-why': 100,
-    'rd-feel': 95,
-    'rd-prove': 90,
+    literal: 70,
+    sequence: 80,
+    feelings: 95,
+    why: 100,
+    evidence: 90,
   };
   // "How did he feel?" is a feelings question when the answer is a feeling (not "Scratchy" or "Sticky")
-  const FEELINGS = /\b(happy|proud|calm|sleepy|hungry|helpful|brave|comfortable|scared|excited|cosy|safe|sad|angry|cross|tired|nervous|worried|surprised|upset|lonely|bored|shy)\b/;
-  function kindOf(q) {
-    const t = String(q.q || '').trim().toLowerCase(), answer = String(q.options[q.correct] || '').toLowerCase();
-    if (/^why\b/.test(t)) return 'rd-why';
-    if (/^how\b/.test(t) && /\b(feel|felt)\b/.test(t) && FEELINGS.test(answer)) return 'rd-feel';
-    if (/^how\b/.test(t)) return 'rd-how';
-    return 'rd-fact';
+  const FEELINGS = /\b(happy|proud|calm|sleepy|hungry|helpful|brave|comfortable|scared|excited|cosy|safe|sad|angry|cross|tired|nervous|worried|surprised|upset|lonely|bored|shy|glad|pleased|relaxed|curious|amazed)\b/;
+  const SEQUENCE_RE = /\b(first|next|last|finally)\b|\b(after|before)\s+\w+/;
+  function skillTagOf(q) {
+    if (q && q.skillTag && VALID_SKILL_TAGS.has(String(q.skillTag).toLowerCase())) {
+      return String(q.skillTag).toLowerCase();
+    }
+    const t = String((q && q.q) || '').trim().toLowerCase();
+    const answer = String((q && q.options && q.options[q.correct]) || '').toLowerCase();
+    if (/^why\b/.test(t)) return 'why';
+    if (/\b(feel|felt)\b/.test(t) && FEELINGS.test(answer)) return 'feelings';
+    if (/^how\b/.test(t)) {
+      if (/^how\s+(many|much|long|big|tall|old|far|strong)\b/.test(t)) return 'literal';
+      return 'why';
+    }
+    if (SEQUENCE_RE.test(t) && !/^where\b/.test(t)) return 'sequence';
+    return 'literal';
   }
+  const kindOf = skillTagOf;
 
   /* ============================================================
      Progress. Kept via Stars.save ("progress:reading/reading-detective.html"),
@@ -930,9 +961,11 @@
     if (!st || st.answered || st.proving || isLocked(pr, qi) || st.wrong.includes(oi)) return;
     if (guard) {
       const check = guard.checkTap('q' + qi + '-o' + oi);
-      if (check.pause) {
-        footMsg.dataset.kind = 'clue';
-        footMsg.textContent = check.message;
+      if (!check.allow) {
+        if (check.reason === 'rapid' && check.message) {
+          footMsg.dataset.kind = 'clue';
+          footMsg.textContent = check.message;
+        }
         return;
       }
     }
@@ -959,7 +992,7 @@
     } else {
       st.firstWrong = true;
       st.wrong.push(oi);
-      if (guard) guard.recordMiss(kindOf(q));
+      if (guard) guard.recordMiss('q' + qi + '-o' + oi);
       ui.wrongQ = qi;
       ui.clue = { si: q.clueSentence, qi };   // no buzzer: the sentence with the answer lights up
       saveProgress();
@@ -974,9 +1007,11 @@
     if (pq === -1) return;   // tapping a sentence stays silent; only the 🔊 buttons read aloud
     if (guard) {
       const check = guard.checkTap('sent-' + si);
-      if (check.pause) {
-        footMsg.dataset.kind = 'clue';
-        footMsg.textContent = check.message;
+      if (!check.allow) {
+        if (check.reason === 'rapid' && check.message) {
+          footMsg.dataset.kind = 'clue';
+          footMsg.textContent = check.message;
+        }
         return;
       }
     }
@@ -998,7 +1033,7 @@
       }, 1800);
       afterAnswer(story, pr);
     } else {
-      if (guard) guard.recordMiss('rd-prove');
+      if (guard) guard.recordMiss('sent-' + si);
       ui.proveMiss = si;
       saveProgress();
       renderStory();
@@ -1020,8 +1055,8 @@
   }
 
   /* Balanced stars via kit/stars.js: every question answered right first time
-     earns effort weighted by comprehension depth (facts, how/why, feelings,
-     proving from text), plus a completion bonus for finishing the whole story. */
+     earns effort weighted by comprehension depth (facts, story order, how/why,
+     feelings, proving from text), plus a completion bonus for finishing the whole story. */
   function finishStory(story, pr) {
     if (pr.done) return;
     const R = P.round;
@@ -1031,41 +1066,67 @@
 
     const band = bandForStory(story);
     let storyStars = 0;
+    let nonImpulsiveCount = 0;
     story.questions.forEach((q, i) => {
       const st = pr.qs[i];
-      const kind = kindOf(q);
-      const skill = SKILL_NAME[kind] || 'Finding facts';
+      const skillTag = skillTagOf(q);
+      const skill = SKILL_NAME[skillTag] || 'Finding facts';
+      const support = st.clueFirst ? 'prompted' : 'none';
       const first = !st.firstWrong && !st.clueFirst;
-      R.items.push({ type: kind, firstTry: first });
+      const impulsive = !!st.impulsive;
+      if (!impulsive) nonImpulsiveCount++;
+      R.items.push({ type: skillTag, firstTry: first, impulsive, support });
       const meta = {
-        band, effort: SKILL_EFFORT[kind] || 75,
-        stageId: 'story-' + story.id, branch: kind,
-        ms: st.ms || 0, impulsive: !!st.impulsive,
+        band,
+        skillTag,
+        effort: SKILL_EFFORT[skillTag] || 75,
+        stageId: 'story-' + story.id,
+        branch: skillTag,
+        prompt: q.q,
+        support,
+        ms: st.ms || 0,
+        impulsive,
       };
-      if (first) {
-        Stars.win(skill, 's' + story.id + 'q' + i, meta);
+      if (!st.firstWrong) {
+        Stars.win(skill, story.id + ':' + i, meta);
         storyStars += (Stars.lastAward ? Stars.lastAward().stars : 0);
       } else {
-        Stars.miss(skill, 's' + story.id + 'q' + i, Object.assign({}, meta, { errorType: kind, prompt: q.q }));
+        Stars.miss(skill, story.id + ':' + i, Object.assign({}, meta, { errorType: skillTag }));
       }
       if (q.proveSentence) {
+        const pSupport = st.proofClue ? 'prompted' : 'none';
         const proofFirst = st.proofTries === 1 && !st.proofClue;
-        R.items.push({ type: 'rd-prove', firstTry: proofFirst });
+        const pImpulsive = !!st.proofImpulsive;
+        if (!pImpulsive) nonImpulsiveCount++;
+        R.items.push({ type: 'evidence', firstTry: proofFirst, impulsive: pImpulsive, support: pSupport });
         const pMeta = {
-          band, effort: SKILL_EFFORT['rd-prove'],
-          stageId: 'story-' + story.id, branch: 'rd-prove',
-          ms: st.proofMs || 0, impulsive: !!st.proofImpulsive,
+          band,
+          skillTag: 'evidence',
+          effort: SKILL_EFFORT.evidence,
+          stageId: 'story-' + story.id,
+          branch: 'evidence',
+          prompt: q.q,
+          support: pSupport,
+          ms: st.proofMs || 0,
+          impulsive: pImpulsive,
         };
-        if (proofFirst) {
-          Stars.win(SKILL_NAME['rd-prove'], 's' + story.id + 'p' + i, pMeta);
+        if (st.proofTries === 1) {
+          Stars.win(SKILL_NAME.evidence, story.id + ':' + i + ':proof', pMeta);
           storyStars += (Stars.lastAward ? Stars.lastAward().stars : 0);
         } else {
-          Stars.miss(SKILL_NAME['rd-prove'], 's' + story.id + 'p' + i, Object.assign({}, pMeta, { errorType: 'rd-prove', prompt: q.q }));
+          Stars.miss(SKILL_NAME.evidence, story.id + ':' + i + ':proof', Object.assign({}, pMeta, { errorType: 'evidence' }));
         }
       }
     });
 
-    const bonus = Stars.done({ kind: 'story', storyId: 'rd-' + story.id, tried: story.questions.length, keepSession: true, quiet: true }) || 0;
+    const bonus = Stars.done({
+      kind: 'story',
+      storyId: story.id,
+      tried: nonImpulsiveCount,
+      fullSitting: true,
+      keepSession: true,
+      quiet: true,
+    }) || 0;
     storyStars += bonus;
     R.stars = (R.stars || 0) + storyStars;
     P.stars = (P.stars || 0) + storyStars;
@@ -1080,6 +1141,7 @@
   function showClue(qi) {
     const story = currentStory(), pr = progOf(story), st = pr.qs[qi];
     if (!st || st.answered || isLocked(pr, qi)) return;
+    if (guard) guard.noteHint();
     if (st.proving) st.proofClue = true; else st.clueFirst = true;
     ui.clue = { si: story.questions[qi].clueSentence, qi };
     saveProgress();
@@ -1143,7 +1205,7 @@
     Stars.done({ bonus: false, quiet: true });
     const R = P.round, n = R.ids.length;
     const finished = R.ids.filter(id => R.prog[id] && R.prog[id].done).length;
-    const questions = (R.items || []).filter(it => it.type !== 'rd-prove');
+    const questions = (R.items || []).filter(it => it.type !== 'rd-prove' && it.type !== 'evidence' && !it.impulsive && it.support !== 'prompted' && it.support !== 'assisted');
     const firstTime = questions.filter(it => it.firstTry).length;
     const stars = R.stars || 0, all = finished === n;
     const total = Stars.total();
@@ -1208,11 +1270,15 @@
       const d = P.custom.filter(x => seen.has(x.id)).length;
       sets += statRow('Our own stories', d, P.custom.length, `${d} of ${P.custom.length}`);
     }
-    const nameToKey = {};
+    const nameToKey = {
+      'rd-fact': 'literal', 'rd-how': 'why', 'rd-why': 'why', 'rd-feel': 'feelings', 'rd-prove': 'evidence',
+      'How questions': 'why', 'Why questions': 'why', 'Proving from text': 'evidence',
+    };
     Object.keys(SKILL_NAME).forEach(k => { nameToKey[SKILL_NAME[k]] = k; nameToKey[k] = k; });
     const tally = {};
     Kit.resultsFor(ACTIVITY).forEach(r => (r.items || []).forEach(it => {
-      const key = nameToKey[it.type] || it.type;
+      if (!it || it.impulsive || it.support === 'prompted' || it.support === 'assisted') return;
+      const key = (it.skillTag && VALID_SKILL_TAGS.has(it.skillTag)) ? it.skillTag : (nameToKey[it.type] || it.type);
       const t = tally[key] || (tally[key] = [0, 0]);
       t[0]++;
       if (it.firstTry) t[1]++;
@@ -1281,6 +1347,7 @@
     });
     const story = {
       id: allStories().reduce((m, s) => Math.max(m, s.id), 100) + 1,
+      band: 'y2',
       title: val('title'), emoji: val('emoji') || '🌟', category: 'Our own stories', readFirstGate: true,
       sentences: ['s1', 's2', 's3', 's4'].map(sentence),
       questions: [question(1), question(2), question(3)],

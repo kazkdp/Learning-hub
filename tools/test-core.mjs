@@ -39,13 +39,16 @@ test('Curriculum maps all 6 GCSE subject pathways and all core live games', () =
     'maths/patterns.html',
     'maths/tally-charts.html',
     'reading/reading-detective.html',
-    'questions/ask-and-find-out.html',
     'story-time/story.html'
   ];
   for (const act of expectedGames) {
     const g = Curriculum.game(act);
     assert.ok(g, `Missing game manifest for ${act}`);
     assert.ok(g.title && g.section && g.kind);
+  }
+  assert.equal(Curriculum.game('questions/ask-and-find-out.html'), null, 'Removed game must not exist in Curriculum.GAMES');
+  for (const [act, g] of Object.entries(Curriculum.GAMES)) {
+    assert.ok(g.emoji && String(g.emoji).trim().length > 0, `Curriculum.GAMES["${act}"] must define an emoji`);
   }
   assert.equal(Curriculum.game('writing/describing-studio.html').stages.length, 12);
   assert.equal(Curriculum.game('maths/time-studio.html').stages.length, 15);
@@ -2047,9 +2050,335 @@ test('Store.importData() adopts newer manual term baseline (protecting against o
   assert.equal(afterC.games['maths/addition.html'].stage, 4);
 });
 
+/* =========================================================================
+   14. PHASE 3 BATCH 1: HONEST PER-BAND COMPREHENSION & READING DETECTIVE
+   ========================================================================= */
+test('Reading Detective stories.js carries valid UK bands (y1..y4) and standardised skillTags on every question', async () => {
+  const fs = await import('node:fs');
+  const vm = await import('node:vm');
+  const code = fs.readFileSync('reading/stories.js', 'utf8');
+  const ctx = {};
+  vm.runInNewContext(code + '\n;this.S = DEFAULT_STORIES;', ctx);
+  const stories = ctx.S;
 
+  assert.equal(stories.length, 100);
+  const game = Curriculum.GAMES['reading/reading-detective.html'];
+  assert.equal(game.kind, 'comprehension');
+  assert.equal(game.storySource, 'reading/stories.js');
 
+  const minIdx = Curriculum.bandIndex(game.range[0]);
+  const maxIdx = Curriculum.bandIndex(game.range[1]);
+  const validTags = new Set(['literal', 'sequence', 'feelings', 'why', 'evidence']);
+  const seenBands = new Set();
+  const seenTags = new Set();
 
+  for (const s of stories) {
+    assert.ok(s.band, `Story #${s.id} must have a band`);
+    const bIdx = Curriculum.bandIndex(s.band);
+    assert.ok(bIdx >= minIdx && bIdx <= maxIdx, `Story #${s.id} band "${s.band}" within y1..y4`);
+    seenBands.add(s.band);
+    assert.ok(Array.isArray(s.questions) && s.questions.length >= 3, `Story #${s.id} has questions`);
+    for (const [qi, q] of s.questions.entries()) {
+      assert.ok(validTags.has(q.skillTag), `Story #${s.id} q${qi} valid skillTag (got "${q.skillTag}")`);
+      seenTags.add(q.skillTag);
+      assert.ok(q.clueSentence >= 0 && q.clueSentence < s.sentences.length, `Story #${s.id} q${qi} valid clueSentence`);
+      assert.ok(q.correct >= 0 && q.correct < q.options.length, `Story #${s.id} q${qi} valid correct index`);
+    }
+  }
+  assert.deepEqual([...seenBands].sort(), ['y1', 'y2', 'y3', 'y4'], 'All four UK reading bands y1..y4 are honestly represented');
+  assert.ok(seenTags.has('literal') && seenTags.has('sequence') && seenTags.has('feelings') && seenTags.has('why'));
+});
 
+test('Store.rebuildAnalytics() builds permanent per-band rollups excluding impulsive and prompted/assisted items', () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const data = {
+    v: 1,
+    results: [
+      {
+        activity: 'reading/reading-detective.html',
+        session: 'rd-band-test-1',
+        finishedAt: today + 'T11:00:00.000Z',
+        score: 3,
+        total: 8,
+        adds: true,
+        items: [
+          { type: 'Finding facts', skillTag: 'literal', band: 'y1', firstTry: true },
+          { type: 'Feelings', skillTag: 'feelings', band: 'y1', firstTry: false },
+          { type: 'Why & how', skillTag: 'why', band: 'y2', firstTry: true },
+          { type: 'Why & how', skillTag: 'why', band: 'y2', firstTry: true, support: 'prompted' },
+          { type: 'Proof sentence', skillTag: 'evidence', band: 'y2', firstTry: false, support: 'assisted' },
+          { type: 'Finding facts', skillTag: 'literal', band: 'y3', firstTry: true, support: 'prompted' },
+          { type: 'Why & how', skillTag: 'why', band: 'y4', firstTry: true, impulsive: true },
+          { type: 'Story order', skillTag: 'sequence', band: 'y1', firstTry: true }
+        ]
+      }
+    ],
+    settings: {}
+  };
 
+  Store.rebuildAnalytics(data, 'reading/reading-detective.html');
+  const bands = data.settings['analytics:v1']['reading/reading-detective.html'].bands;
+  assert.ok(bands && typeof bands === 'object', 'analytics:v1[act].bands exists');
 
+  assert.equal(bands.y1.t, 3);
+  assert.equal(bands.y1.f, 2);
+  assert.deepEqual(bands.y1.recent, [1, 0, 1]);
+  assert.equal(bands.y1.imp, 0);
+  assert.equal(bands.y1.prompted, 0);
+
+  assert.equal(bands.y2.t, 1, 'Only independent Y2 attempt counts in t');
+  assert.equal(bands.y2.f, 1);
+  assert.deepEqual(bands.y2.recent, [1]);
+  assert.equal(bands.y2.prompted, 2, 'Prompted and assisted Y2 items counted separately');
+
+  assert.equal(bands.y3.t, 0, 'Prompted-only Y3 item does not inflate independent t');
+  assert.equal(bands.y3.f, 0);
+  assert.equal(bands.y3.prompted, 1);
+
+  assert.equal(bands.y4.t, 0, 'Impulsive Y4 item does not inflate independent t');
+  assert.equal(bands.y4.f, 0);
+  assert.equal(bands.y4.imp, 1);
+});
+
+test('Curriculum.summarizeGame(reading-detective) reports honest per-band mastery (Y1 Secure, never fake Y4; Y2 Secure only at >=80% on >=6 Y2 items)', () => {
+  const today = new Date().toISOString().slice(0, 10);
+
+  // Scenario A: 10/10 independent Year 1 questions (100% accuracy) -> Year 1 Secure, NEVER fake Year 4!
+  const y1Items = Array.from({ length: 10 }, (_, i) => ({
+    type: i % 2 === 0 ? 'Finding facts' : 'Feelings',
+    skillTag: i % 2 === 0 ? 'literal' : 'feelings',
+    band: 'y1',
+    firstTry: true
+  }));
+  const storeA = {
+    v: 1,
+    results: [
+      {
+        activity: 'reading/reading-detective.html',
+        session: 'rd-y1',
+        finishedAt: today + 'T09:00:00.000Z',
+        score: 10,
+        total: 10,
+        adds: true,
+        items: y1Items
+      }
+    ],
+    settings: {}
+  };
+  Store.rebuildAnalytics(storeA, 'reading/reading-detective.html');
+
+  const repA = Curriculum.summarizeGame('reading/reading-detective.html', storeA);
+  assert.equal(repA.kind, 'comprehension');
+  assert.equal(repA.workingBand.id, 'y1');
+  assert.equal(repA.highestSecureBand.id, 'y1', '10/10 on Y1 stories must report Y1 Secure, never fake Y4');
+  assert.equal(repA.bandBreakdown.length, 1);
+  assert.equal(repA.bandBreakdown[0].band, 'y1');
+  assert.equal(repA.bandBreakdown[0].state.code, 'secure');
+  assert.ok(repA.headline.includes('Year 1'), 'Plain-English headline reflects actual Year 1 band');
+
+  // Verify bandBreakdown and honest mastery survive compaction (raw items stripped)
+  const compactedA = JSON.parse(JSON.stringify(storeA));
+  delete compactedA.results[0].items;
+  const repCompacted = Curriculum.summarizeGame('reading/reading-detective.html', compactedA);
+  assert.equal(repCompacted.workingBand.id, 'y1');
+  assert.equal(repCompacted.highestSecureBand.id, 'y1');
+  assert.equal(repCompacted.bandBreakdown.length, 1);
+  assert.equal(repCompacted.bandBreakdown[0].tried, 10);
+
+  // Scenario B: Add 3 perfect Y2 questions (< 6 threshold) -> workingBand moves to Y2, highestSecureBand stays Y1
+  const storeB = JSON.parse(JSON.stringify(storeA));
+  storeB.results.push({
+    activity: 'reading/reading-detective.html',
+    session: 'rd-y2-part1',
+    finishedAt: today + 'T10:00:00.000Z',
+    score: 3,
+    total: 3,
+    adds: true,
+    items: [
+      { type: 'Why & how', skillTag: 'why', band: 'y2', firstTry: true },
+      { type: 'Proof sentence', skillTag: 'evidence', band: 'y2', firstTry: true },
+      { type: 'Finding facts', skillTag: 'literal', band: 'y2', firstTry: true }
+    ]
+  });
+  Store.rebuildAnalytics(storeB, 'reading/reading-detective.html');
+  const repB = Curriculum.summarizeGame('reading/reading-detective.html', storeB);
+  assert.equal(repB.workingBand.id, 'y2', '3 independent Y2 questions sets workingBand to Y2');
+  assert.equal(repB.highestSecureBand.id, 'y1', 'Only 3 Y2 questions is not yet secure (needs >= 6)');
+
+  // Scenario C: Add 3 more Y2 questions (5/6 = 83% >= 80%) + 2 prompted/impulsive Y4 items -> Y2 Secure, NEVER Y4!
+  const storeC = JSON.parse(JSON.stringify(storeB));
+  storeC.results.push({
+    activity: 'reading/reading-detective.html',
+    session: 'rd-y2-part2',
+    finishedAt: today + 'T11:00:00.000Z',
+    score: 2,
+    total: 5,
+    adds: true,
+    items: [
+      { type: 'Why & how', skillTag: 'why', band: 'y2', firstTry: true },
+      { type: 'Proof sentence', skillTag: 'evidence', band: 'y2', firstTry: true },
+      { type: 'Story order', skillTag: 'sequence', band: 'y2', firstTry: false },
+      { type: 'Why & how', skillTag: 'why', band: 'y4', firstTry: true, support: 'prompted' },
+      { type: 'Finding facts', skillTag: 'literal', band: 'y4', firstTry: true, impulsive: true }
+    ]
+  });
+  Store.rebuildAnalytics(storeC, 'reading/reading-detective.html');
+  const repC = Curriculum.summarizeGame('reading/reading-detective.html', storeC);
+  assert.equal(repC.workingBand.id, 'y2', 'Prompted/impulsive Y4 items do not move workingBand to Y4');
+  assert.equal(repC.highestSecureBand.id, 'y2', '5/6 (83%) independent Y2 items achieves Year 2 Secure');
+  assert.ok(repC.headline.includes('Year 2') && repC.headline.includes('secure up to Year 2'));
+});
+
+/* =========================================================================
+   15. PHASE 3 BATCH 2: STORY TIME & SCHOOL WORK CRAYONS COMPREHENSION
+   ========================================================================= */
+test('All 24 Story Time JSON files carry honest UK bands (eyfs..y2) and every question maps to a standard skillTag', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const dir = 'story-time/stories';
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
+  assert.equal(files.length, 24);
+
+  const game = Curriculum.GAMES['story-time/story.html'];
+  assert.equal(game.kind, 'comprehension');
+  assert.equal(game.storiesDir, 'story-time/stories');
+  assert.deepEqual(game.range, ['eyfs', 'y2']);
+
+  const validBands = new Set(['eyfs', 'y1', 'y2']);
+  const validTags = new Set(['literal', 'sequence', 'feelings', 'why', 'evidence']);
+  const mapTag = (q) => {
+    if (q.skillTag) return String(q.skillTag).toLowerCase();
+    const t = String(q.type || '').toLowerCase();
+    if (['who', 'what', 'where', 'when'].includes(t)) return 'literal';
+    if (['sequence', 'order'].includes(t)) return 'sequence';
+    if (['feelings', 'feeling'].includes(t)) return 'feelings';
+    if (['why', 'how'].includes(t)) return 'why';
+    if (['evidence', 'prove'].includes(t)) return 'evidence';
+    return '';
+  };
+
+  const seenBands = new Set();
+  const seenTags = new Set();
+  for (const f of files) {
+    const s = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    assert.ok(validBands.has(s.band), `${f} must carry a valid UK band in eyfs..y2 (got "${s.band}")`);
+    seenBands.add(s.band);
+    assert.ok(Array.isArray(s.questions) && s.questions.length >= 10, `${f} has questions`);
+    for (const [qi, q] of s.questions.entries()) {
+      const tag = mapTag(q);
+      assert.ok(validTags.has(tag), `${f} Q${qi + 1} maps to valid skillTag (got "${tag}")`);
+      seenTags.add(tag);
+    }
+  }
+  assert.deepEqual([...seenBands].sort(), ['eyfs', 'y1', 'y2'], 'All three UK bands eyfs..y2 are represented across Story Time');
+  assert.ok(seenTags.has('literal') && seenTags.has('feelings') && seenTags.has('why'));
+});
+
+test('Curriculum.summarizeGame computes honest per-band mastery for Story Time & School Work Crayons (never inferring Y2/Y3 from EYFS/Y1)', () => {
+  const today = new Date().toISOString().slice(0, 10);
+
+  // 1. Story Time: 8/8 EYFS answers (e.g. Room on the Broom) -> EYFS Secure, NEVER fake Y2!
+  const stStore = {
+    v: 1,
+    results: [
+      {
+        activity: 'story-time/story.html?s=room-on-the-broom',
+        session: 'st-eyfs-1',
+        finishedAt: today + 'T09:00:00.000Z',
+        score: 8,
+        total: 9,
+        adds: true,
+        items: [
+          ...Array.from({ length: 8 }, (_, i) => ({
+            type: i % 2 === 0 ? 'Who' : 'What happened',
+            skillTag: 'literal',
+            band: 'eyfs',
+            firstTry: true
+          })),
+          // Impulsive Y2 tap must NOT inflate workingBand or highestSecureBand
+          { type: 'Why', skillTag: 'why', band: 'y2', firstTry: true, impulsive: true }
+        ]
+      }
+    ],
+    settings: {}
+  };
+  Store.rebuildAnalytics(stStore, 'story-time/story.html');
+  const stRep = Curriculum.summarizeGame('story-time/story.html', stStore);
+  assert.equal(stRep.kind, 'comprehension');
+  assert.equal(stRep.workingBand.id, 'eyfs');
+  assert.equal(stRep.highestSecureBand.id, 'eyfs', 'EYFS Story Time perfection must report EYFS Secure, never fake Y2');
+  assert.equal(stRep.bandBreakdown.length, 1);
+  assert.equal(stRep.bandBreakdown[0].band, 'eyfs');
+  assert.equal(stRep.bandBreakdown[0].state.code, 'secure');
+
+  // 2. School Work Crayons Quit: 8/8 Y1 fact answers + 2 Y2 feelings (< 6 threshold) -> workingBand Y1 (since Y2 has <3), highestSecureBand Y1, NEVER fake Y3!
+  const crGame = Curriculum.GAMES['school/crayons-quit.html'];
+  assert.equal(crGame.kind, 'comprehension');
+  assert.deepEqual(crGame.range, ['y1', 'y3']);
+
+  const crStore = {
+    v: 1,
+    results: [
+      {
+        activity: 'school/crayons-quit.html',
+        session: 'cr-y1-1',
+        finishedAt: today + 'T10:00:00.000Z',
+        score: 10,
+        total: 11,
+        adds: true,
+        items: [
+          ...Array.from({ length: 8 }, () => ({
+            type: 'Finding facts',
+            skillTag: 'literal',
+            band: 'y1',
+            firstTry: true
+          })),
+          { type: 'Feelings', skillTag: 'feelings', band: 'y2', firstTry: true },
+          { type: 'Problems and fixes', skillTag: 'why', band: 'y2', firstTry: true },
+          { type: 'Putting it together', skillTag: 'evidence', band: 'y3', firstTry: true, support: 'prompted' }
+        ]
+      }
+    ],
+    settings: {}
+  };
+  Store.rebuildAnalytics(crStore, 'school/crayons-quit.html');
+  const crRep = Curriculum.summarizeGame('school/crayons-quit.html', crStore);
+  assert.equal(crRep.kind, 'comprehension');
+  assert.equal(crRep.workingBand.id, 'y1', '8 Y1 items vs only 2 Y2 items keeps workingBand at Y1 until >=3 Y2 items');
+  assert.equal(crRep.highestSecureBand.id, 'y1', 'Never infer Y3 from Y1 fact answers or prompted Y3 item');
+  assert.equal(crRep.bandBreakdown.length, 3, 'Band breakdown lists played/prompted bands in order (y1, y2, y3)');
+  assert.equal(crRep.bandBreakdown[0].band, 'y1');
+  assert.equal(crRep.bandBreakdown[0].state.code, 'secure');
+  assert.equal(crRep.bandBreakdown[2].band, 'y3');
+  assert.equal(crRep.bandBreakdown[2].tried, 0);
+  assert.equal(crRep.bandBreakdown[2].prompted, 1);
+
+  // Survives raw item compaction
+  const crCompacted = JSON.parse(JSON.stringify(crStore));
+  delete crCompacted.results[0].items;
+  const crRepComp = Curriculum.summarizeGame('school/crayons-quit.html', crCompacted);
+  assert.equal(crRepComp.highestSecureBand.id, 'y1');
+  assert.equal(crRepComp.workingBand.id, 'y1');
+});
+
+test('HubCore.normalizePlan safely filters out removed games when Curriculum.GAMES is supplied', () => {
+  const HubCore = require('../kit/hub-core.js');
+  const today = new Date('2026-12-20T10:00:00Z');
+  const stalePlan = {
+    date: '2026-12-20',
+    steps: [
+      { activity: 'questions/ask-and-find-out.html', title: 'Ask and Find Out', emoji: '🦉', done: false },
+      { activity: 'maths/addition.html', title: 'Addition', emoji: '➕', done: false }
+    ]
+  };
+  const filtered = HubCore.normalizePlan(stalePlan, today, Curriculum.GAMES);
+  assert.ok(filtered, 'Plan keeps remaining valid steps');
+  assert.equal(filtered.steps.length, 1);
+  assert.equal(filtered.steps[0].activity, 'maths/addition.html');
+
+  const onlyStale = {
+    date: '2026-12-20',
+    steps: [{ activity: 'questions/ask-and-find-out.html', title: 'Ask and Find Out', emoji: '🦉', done: false }]
+  };
+  assert.equal(HubCore.normalizePlan(onlyStale, today, Curriculum.GAMES), null, 'Plan with only removed games normalizes to null');
+});

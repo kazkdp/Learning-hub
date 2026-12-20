@@ -448,6 +448,10 @@
     if (raw.stageId) out.stageId = String(raw.stageId).slice(0, 40);
     if (raw.step != null && isFinite(Number(raw.step))) out.step = Number(raw.step);
     if (raw.band) out.band = String(raw.band).slice(0, 20);
+    if (raw.skillTag) {
+      var stg = String(raw.skillTag).trim().toLowerCase().slice(0, 24);
+      if (stg) out.skillTag = stg;
+    }
     if (raw.mode) out.mode = String(raw.mode).slice(0, 24);
     if (raw.branch) out.branch = String(raw.branch).slice(0, 40);
     if (raw.effort != null) {
@@ -479,10 +483,11 @@
     var rootMap = d.settings['analytics:v1'];
     if (!rootMap || typeof rootMap !== 'object') rootMap = d.settings['analytics:v1'] = {};
     var a = rootMap[baseActivity];
-    if (!a || typeof a !== 'object') a = rootMap[baseActivity] = { days: [], weekly: {}, skills: {}, errors: [] };
+    if (!a || typeof a !== 'object') a = rootMap[baseActivity] = { days: [], weekly: {}, skills: {}, bands: {}, errors: [] };
     if (!Array.isArray(a.days)) a.days = [];
     if (!a.weekly || typeof a.weekly !== 'object') a.weekly = {};
     if (!a.skills || typeof a.skills !== 'object') a.skills = {};
+    if (!a.bands || typeof a.bands !== 'object') a.bands = {};
     if (!Array.isArray(a.errors)) a.errors = [];
 
     var day = today();
@@ -514,6 +519,22 @@
       while (sk.recent.length > 20) sk.recent.shift();
       if (item.hints) sk.hints = (sk.hints || 0) + item.hints;
       if (item.ms) { sk.msSum = (sk.msSum || 0) + item.ms; sk.msCount = (sk.msCount || 0) + 1; }
+    }
+
+    var bandKey = item.band ? String(item.band).trim().toLowerCase() : '';
+    if (bandKey && BAND_EFFORT[bandKey] != null) {
+      var b = a.bands[bandKey] || (a.bands[bandKey] = { t: 0, f: 0, recent: [], imp: 0, prompted: 0 });
+      if (!Array.isArray(b.recent)) b.recent = [];
+      if (item.impulsive) {
+        b.imp = (b.imp || 0) + 1;
+      } else if (isSupported) {
+        b.prompted = (b.prompted || 0) + 1;
+      } else {
+        b.t = (b.t || 0) + 1;
+        if (item.firstTry) b.f = (b.f || 0) + 1;
+        b.recent.push(item.firstTry ? 1 : 0);
+        while (b.recent.length > 20) b.recent.shift();
+      }
     }
 
     if (!item.firstTry && !item.impulsive && !isSupported && (item.errorType || item.prompt)) {

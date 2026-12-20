@@ -107,9 +107,14 @@
     return data;
   }
 
+  var VALID_BANDS = {
+    'pre-ks': 1, eyfs: 1, y1: 1, y2: 1, y3: 1, y4: 1,
+    y5: 1, y6: 1, entry: 1, ks3: 1, 'gcse-f': 1, 'gcse-h': 1
+  };
+
   /* ---------- Analytics rebuild (cleans ghost stats when a test sitting is deleted) ---------- */
   function rebuildActivityAnalytics(resultsForAct) {
-    var a = { days: [], weekly: {}, skills: {}, errors: [] };
+    var a = { days: [], weekly: {}, skills: {}, bands: {}, errors: [] };
     var daySet = {};
     var sorted = resultsForAct.slice().sort(byTime);
     sorted.forEach(function (r) {
@@ -151,6 +156,20 @@
           if (item.ms) {
             sk.msSum = (sk.msSum || 0) + Number(item.ms);
             sk.msCount = (sk.msCount || 0) + 1;
+          }
+        }
+        var bandKey = item.band ? String(item.band).trim().toLowerCase() : '';
+        if (bandKey && VALID_BANDS[bandKey]) {
+          var b = a.bands[bandKey] || (a.bands[bandKey] = { t: 0, f: 0, recent: [], imp: 0, prompted: 0 });
+          if (item.impulsive) {
+            b.imp = (b.imp || 0) + 1;
+          } else if (isSupported) {
+            b.prompted = (b.prompted || 0) + 1;
+          } else {
+            b.t = (b.t || 0) + 1;
+            if (item.firstTry) b.f = (b.f || 0) + 1;
+            b.recent.push(item.firstTry ? 1 : 0);
+            while (b.recent.length > 20) b.recent.shift();
           }
         }
         if (!item.firstTry && !item.impulsive && !isSupported && (item.errorType || item.prompt)) {

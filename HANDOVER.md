@@ -44,9 +44,9 @@ Last updated: 19 Dec 2026.
 | `parent-report.html` | **Two-Tier Grown-Ups Dashboard**: Tier 1 Everyday Parent View (KPIs, gentle Backup Nudge, Learning Story, Ready-to-Retire suggestions, Now & Next, Sensory Profile, Primary Pre-KS→KS2 overview, Kitchen Table tips, Chapter Visibility, Backup/Sync) + Tier 2 collapsible **School / SENCO / EHCP Summary** (full 12-band spine, statutory DfE/NCETM codes, 8-branch AET profile — auto-opens on print; child's name is print-only and never stored). |
 | `kit/audio/`, `maths/audio/`, `science/audio/`, `geography/audio/` | Pre-baked 64kbps mono MP3 Audio Sprites (`v2` manifests, warm `en-GB` Kore voice). |
 
-### Live Chapters Today (27 entries in `list.txt`)
+### Live Chapters Today (25 entries in `list.txt`)
 - **Maths**: Addition (12 stages), Taking Away (11), More or Less (7, graduates at Addition Stage 8), **Place Value & Bar Models** (6, Studio mode, Base-10 + Singapore Bar Models, unlocks at Addition Stage 6), Time Studio (15), **UK Coins & Shopping** (6, authentic UK SVG coins + shop tray), Patterns, Tallies & Bar Charts.
-- **English & Reading**: Sentence Studio (9), Describing Studio (12), Reading Detective (100 stories + Reading Ruler support), Ask and Find Out, Story Time (24 stories), School Work (Crayons books), Read Along (Google link — 🔒 keep on).
+- **English & Reading**: Sentence Studio (9), Describing Studio (12), Reading Detective (100 stories + Reading Ruler support), Story Time (24 stories), School Work (Crayons books), Read Along (Google link — 🔒 keep on).
 - **Science (Knowledge Decks)**: Solar System Explorer (10 cards), **Living Things & Habitats** (12 cards, custom SVG nature scenes + food chains).
 - **Geography (Knowledge Deck)**: World Explorer (19 cards: 7 continents + 12 countries/flags + interactive world map).
 

@@ -42,8 +42,7 @@ Live at https://kazkdp.github.io/Learning-hub/ (GitHub Pages from `main`).
 | `maths/patterns.html` – Patterns (code in `maths/patterns/`) | kit | `stars.js` | its own (planned for `ladder.js`) |
 | `maths/tally-charts.html` – Tallies and Bar Charts | kit | `stars.js` | its own (planned for `ladder.js`) |
 | `writing/sentence-studio.html` – Sentence Studio, 9 stages (code in `writing/sentences/`) | kit | `stars.js` | `ladder.js` |
-| `writing/describing-studio.html` – Describing Studio, 12 stages (code in `writing/adjectives/`; also loads the cast from `writing/sentences/`) | kit | `stars.js` | `ladder.js` |
-| `questions/ask-and-find-out.html` – Ask and Find Out (code in `questions/ask/`) | kit | `stars.js` | its own (planned for `ladder.js`) |
+| `writing/describing-studio.html` – Describing Studio, 12 stages (code in `writing/adjectives/`; shared cast in `kit/art/`) | kit | `stars.js` | `ladder.js` |
 | `reading/reading-detective.html` – Reading Detective (100 stories in `reading/stories.js`) | kit | `stars.js` | Story & Comprehension |
 | `story-time/story.html` – Story Time (one question file per story in `story-time/stories/`) | kit | `stars.js` | Story & Comprehension |
 | `science/planets.html` – Solar System Explorer (data in `science/planets-data.js`) | observatory | `stars.js` | `ladder.js` (`createDeck`) |

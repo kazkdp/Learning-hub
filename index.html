@@ -187,10 +187,10 @@
     </div>
   </main>
 
-  <script src="kit/store.js?v=2"></script>
-  <script src="kit/hub-core.js?v=2"></script>
-  <script src="kit/curriculum.js?v=8"></script>
-  <script src="kit/kit.js?v=20"></script>
+  <script src="kit/store.js?v=3"></script>
+  <script src="kit/hub-core.js?v=3"></script>
+  <script src="kit/curriculum.js?v=11"></script>
+  <script src="kit/kit.js?v=21"></script>
   <script>
     (function () {
       var shelvesRoot = document.getElementById('shelvesRoot');
@@ -204,7 +204,7 @@
       var SHELVES = [
         { id: 'core',    label: 'Core Learning',     layout: 'side', sections: ['Maths', 'Writing', 'School Work'] },
         { id: 'stories', label: 'Stories & Reading', layout: 'top',  sections: ['Story Time', 'Reading', 'Read Along'] },
-        { id: 'explore', label: 'Explore',           layout: 'top',  sections: ['Science', 'Geography', 'Questions'] }
+        { id: 'explore', label: 'Explore',           layout: 'top',  sections: ['Science', 'Geography'] }
       ];
 
       var SECTION_TINT = {
@@ -215,8 +215,7 @@
         'Reading':     'teal',
         'Read Along':  'gold',
         'Science':     'sage',
-        'Geography':   'blue',
-        'Questions':   'lavender'
+        'Geography':   'blue'
       };
 
       var FALLBACK_TINTS = ['blue', 'sage', 'teal', 'clay', 'lavender', 'gold'];
@@ -230,12 +229,11 @@
         'reading':     'kit/art/reading.webp',
         'read-along':  'kit/art/read-along.webp',
         'science':     'kit/art/science.webp',
-        'geography':   'kit/art/geography.webp',
-        'questions':   'kit/art/questions.webp'
+        'geography':   'kit/art/geography.webp'
       };
 
       /* Layered tactile Montessori SVG illustrations:
-         - Used directly for subjects awaiting Pass 2 art (Read Along, Geography, Questions)
+         - Used directly for subjects awaiting Pass 2 art (Read Along, Geography)
          - Also serve as resilient Zero-Broken-Image fallbacks under every generated WebP */
       var ART_SVG = {
         'maths':

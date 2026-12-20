@@ -54,13 +54,23 @@
     return String(act || '').replace(/^\/+/, '').split(/[?#]/)[0];
   }
 
-  function normalizePlan(raw, now) {
+  function normalizePlan(raw, now, validGames) {
     if (!raw || typeof raw !== 'object' || !Array.isArray(raw.steps) || !raw.steps.length) return null;
     var today = isoToday(now);
     // Keep persistent plans across days only if parent chose keepUntilDone; otherwise auto-clear next morning.
     if (!raw.keepUntilDone && raw.date && raw.date !== today) return null;
+    var gamesMap = validGames !== undefined
+      ? validGames
+      : (root && root.Curriculum && root.Curriculum.GAMES ? root.Curriculum.GAMES : null);
     var steps = raw.steps
-      .filter(function (st) { return st && st.activity && st.title; })
+      .filter(function (st) {
+        if (!st || !st.activity || !st.title) return false;
+        if (gamesMap && typeof gamesMap === 'object') {
+          var key = cleanActivityKey(st.activity);
+          if (!Object.prototype.hasOwnProperty.call(gamesMap, key)) return false;
+        }
+        return true;
+      })
       .slice(0, 4)
       .map(function (st) {
         return {

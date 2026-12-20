@@ -55,6 +55,7 @@ Use the **book**, not a film, TV or stage version. If a source describes a film 
 {
   "id": "calvin-cant-fly",
   "title": "Calvin Can't Fly",
+  "band": "y1",
   "emoji": "🐦",
   "author": "Jennifer Berne",
   "illustrator": "Keith Bendis",
@@ -90,6 +91,7 @@ Use the **book**, not a film, TV or stage version. If a source describes a film 
 
 Field notes:
 - `id`: the title in lower case, words joined with hyphens, no apostrophes or punctuation (`arnie-the-doughnut`, `room-on-the-broom`).
+- `band`: honest UK listening/comprehension band for grown-ups only (never shown to the child): `"eyfs"` (short concrete/rhythmic books), `"y1"` (mid-length clear narratives), or `"y2"` (longer multi-step or emotional-perspective stories).
 - `emoji`: one emoji that fits the book.
 - `minutes`: the video's run time from the Storyline Online page.
 - `intro`: one or two short sentences about the **start** of the story only. No spoilers.
@@ -98,6 +100,7 @@ Field notes:
 ## Step 5: Check before you answer
 
 - [ ] Every fact is in my sources. Nothing invented, nothing about pictures I can't see.
+- [ ] `"band"` is set honestly to `"eyfs"`, `"y1"`, or `"y2"`.
 - [ ] 10–15 questions, in story order, each with `part` and `type`.
 - [ ] Three answers each, right answer first, `answer` is 0.
 - [ ] The right answer is not usually the longest (or usually the shortest).

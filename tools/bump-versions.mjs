@@ -51,8 +51,8 @@ if (cliArgs.length) {
   saveVersions(versions);
 }
 
-// Match src="..." or href="..." pointing to any kit/<filename>(?v=N)?
-const ATTR_RE = /\b(src|href)=("([^"]*?\/?kit\/([a-z0-9._-]+)(?:\?v=\d+)?)"|'([^']*?\/?kit\/([a-z0-9._-]+)(?:\?v=\d+)?)')/gi;
+// Match src="..." or href="..." pointing to any kit/<path>(?v=N)? (including kit/art/*)
+const ATTR_RE = /\b(src|href)=("([^"]*?\/?kit\/([a-z0-9._/-]+)(?:\?v=\d+)?)"|'([^']*?\/?kit\/([a-z0-9._/-]+)(?:\?v=\d+)?)')/gi;
 
 const htmlFiles = walkHtml(ROOT).sort();
 let touchedFiles = 0;

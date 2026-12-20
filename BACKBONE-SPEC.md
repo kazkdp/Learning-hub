@@ -19,6 +19,12 @@ This document records the locked v2 platform backbone decisions for the Learning
 - Shared modules (`kit/store.js`, `kit/stars.js`, `kit/hub-core.js`, `kit/kit.js`, `kit/guard.js`, `kit/ladder.js`, `kit/curriculum.js`) own storage, star fairness, sensory accommodations, input protection, adaptive progression, and curriculum reporting.
 - `kit/store.js` (`window.Store`) is the sole synchronous owner of `learninghub:v1` (atomic `transact`, compaction, `stars:bank`, testing overlay, `removeResult` with `analytics:v1` rebuild, import/export, and silent `navigator.storage.persist()` protection). `kit/kit.js` and `kit/stars.js` delegate to `window.Store` on hub pages while `kit/stars.js` keeps a lightweight fallback for standalone external previews.
 - There is **no heavy monolithic UI shell** — each game stays free to craft the best visual model, layout, and interaction for its subject (clocks, Base-10 blocks, UK coins, world maps, Colourful Semantics, story pages).
+- **Clean folder & per-game asset isolation** (enforced automatically by `tools/check-all.mjs`):
+  - Shared code → `kit/`
+  - Shared artwork/characters used by 2+ games → `kit/art/` (`cast.js`, `things.js`, `friends.js`, section illustrations)
+  - Shared hub voice → `kit/audio/`
+  - Every new game → `<section>/<slug>.html` + one private folder `<section>/<slug>/` holding all its own data, scripts, images, and audio so deleting a game only touches that HTML file, its private folder, `list.txt`, and `kit/curriculum.js`.
+  - Existing game HTML URLs stay unchanged so saved `localStorage` progress keys are never broken.
 
 ---
 
@@ -32,9 +38,12 @@ Every activity on the hub fits one of three clear archetypes:
 2. **Standalone Knowledge Deck (`kind: 'deck'`)**
    - Topic-based explorers using spaced recall (`Ladder.createDeck`), UK Key Stage tagged in `kit/curriculum.js`, with **no retirement chain** unless a parent explicitly retires them.
    - Examples: Solar System Explorer, Living Things & Habitats, World Explorer.
-3. **Story & Comprehension Activity (`kind: 'story'` / standalone reading)**
-   - Explicit **per-story UK text band** plus **comprehension skill tags**: `literal`, `sequence`, `feelings`, `why`, `evidence`.
-   - **Never infer top-of-range mastery from easy stories** — progress reflects the actual text band and comprehension skills demonstrated.
+3. **Story & Comprehension Activity (`kind: 'comprehension'`)**
+   - **Two-Axis Reading Model**:
+     - *Axis 1 — Text Band*: every story carries an explicit UK text band bounded by the chapter's curriculum ceiling (e.g. `y1`–`y4` in Reading Detective, verified by `tools/check-curriculum.mjs`), logged permanently into `analytics:v1[act].bands`.
+     - *Axis 2 — Question Depth*: every question logs one of five standardised comprehension skill tags (`literal`, `sequence`, `feelings`, `why`, `evidence`) alongside independent vs. `prompted`/`assisted` support and anti-impulsive `Guard` checks.
+   - **Child choice preserved**: stories are never locked behind a rigid Maths-style stage ladder, and year-group labels or scores never appear on the child's screen.
+   - **Never infer top-of-range mastery from easy stories** — `workingBand` and `highestSecureBand` are computed strictly from bands actually played (`>= 6` independent items at `>= 80%` to count as secure).
 
 ---
 
@@ -89,3 +98,18 @@ A calm, transparent, autism-friendly adaptive engine:
 - **Batch 1**: Backbone Spec & doc sync, fair effort-weighted `sittingBonus()` for 5/8/10-item Sensory Profile sittings, neuro-affirming AET sensory reporting, and single-source-of-truth parent-controlled retirement (`Curriculum.chapterVisibility`).
 - **Batch 2**: `kit/ladder.js` v4 (5-rule adaptive engine with 1-stage-ahead quiet placement peeks, settled-placement Baseline, Stairs vs. Side-by-Side skills, FIRe-lite 14-day refresh, and 3-level `support` tracking) + `kit/curriculum.js` Stuck-Stair Coaching Alerts & Prompt-Dependency notes.
 - **Batch 3**: `kit/store.js` sole synchronous owner of `learninghub:v1` (wired into `kit/kit.js` & `kit/stars.js`), Two-Tier `parent-report.html` with gentle Backup Nudge, and `tools/kit-versions.json` + `tools/bump-versions.mjs` enforced by `tools/check-all.mjs`.
+
+---
+
+## 8. Planned Phase 3.5 — Guided Session Runner (Expanded Now & Next)
+
+Locked design decisions for upgrading the optional Now & Next schedule into a calm, finite Guided Session Runner:
+
+- **One-off Daily Plan or recurring Weekly Schedule**: parents can set a single-day plan or a light weekday routine with a target time budget that acts purely as a **calculator for finite work units** (e.g. number of sittings or stories).
+- **Soft elapsed-time check between sittings only**: any session time check runs quietly **only between natural sittings** — never mid-question, never mid-story, and never showing countdown clocks or timers to the child.
+- **Optional Focus Lock**:
+  - Enforces strict step order and hides off-plan activities on Home so the child sees a calm, uncluttered path.
+  - Keeps **book and story pickers accessible inside an active reading step** (e.g. choosing any story in Reading Detective or Story Time) so child agency is preserved inside the scheduled reading block.
+  - Replaces the open-ended *"Keep going"* loop with a calm full-screen handoff triggered cleanly via `Stars.done()`.
+- **Calm completion & unlock**: completing the final step shows an **"All done for today!"** card celebrating the stars earned in that plan, then unlocks normal free-choice Home automatically.
+

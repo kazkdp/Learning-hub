@@ -26,6 +26,54 @@
   };
 
   var KitX = window.Kit || { soundsOn: function () { return true; }, setting: function () { return undefined; } };
+  var guard = window.Guard ? Guard.create({
+    rules: { settleMs: 480, missLockMs: RULES.missLockMs, rapidCount: 3, rapidWindowMs: 1400, calmPauseMs: 1500 },
+    onCalmReset: function (cue) {
+      if (window.Guard && Guard.showCalmBanner) Guard.showCalmBanner(cue.message, cue.pauseMs);
+    }
+  }) : null;
+
+  var VALID_BANDS = { y1: 1, y2: 1, y3: 1 };
+  var VALID_SKILL_TAGS = { literal: 1, sequence: 1, feelings: 1, why: 1, evidence: 1 };
+  function bandForItem(it) {
+    if (it && it.q && it.q.band && VALID_BANDS[String(it.q.band).toLowerCase()]) {
+      return String(it.q.band).toLowerCase();
+    }
+    var key = String((it && it.p && it.p.key) || '');
+    var skill = String((it && it.p && it.p.skill) || '').toLowerCase();
+    if (key === 'caseFile' || key === 'opening' || skill === 'finding facts') return 'y1';
+    if (key === 'match' || key === 'final' || key === 'friendMatch' || key === 'bigPicture' || skill === 'putting it together') return 'y3';
+    return 'y2';
+  }
+  function skillTagForItem(it) {
+    if (it && it.q && it.q.skillTag && VALID_SKILL_TAGS[String(it.q.skillTag).toLowerCase()]) {
+      return String(it.q.skillTag).toLowerCase();
+    }
+    var key = String((it && it.p && it.p.key) || '');
+    var skill = String((it && it.p && it.p.skill) || '').toLowerCase();
+    var qText = String((it && it.q && it.q.q) || '');
+    if (key === 'crayonFeelings' || key === 'pictureFeelings' || /feeling/.test(skill)) return 'feelings';
+    if (key === 'fixProblem' || key === 'friendFix' || /problem|fix/.test(skill)) return 'why';
+    if (key === 'dinnerQuotes' || key === 'match' || key === 'friendMatch' || /who said/.test(skill)) return 'evidence';
+    if (key === 'final' || key === 'bigPicture' || /putting it together/.test(skill)) return 'why';
+    if (/\b(first|next|then|after|before|order)\b/i.test(qText)) return 'sequence';
+    return 'literal';
+  }
+  function buildMeta(it, g, extra) {
+    var m = {
+      band: bandForItem(it),
+      skillTag: skillTagForItem(it),
+      prompt: it && it.q ? it.q.q : '',
+      support: 'none',
+      stageId: it && it.s ? it.s.id : '',
+      branch: it && it.p ? it.p.key : '',
+      ms: g ? g.ms : 0,
+      impulsive: !!(g && g.impulsive)
+    };
+    if (extra) Object.assign(m, extra);
+    return m;
+  }
+
   var SECS = BOOK.sections;
   var LETTERS = SECS.filter(function (s) { return s.kind === 'letter'; });
 
@@ -165,7 +213,8 @@
       var u = new SpeechSynthesisUtterance(String(text));
       if (voice) u.voice = voice;
       u.lang = (voice && voice.lang) || 'en-GB';
-      u.rate = 0.9;
+      var sens = (window.Kit && typeof Kit.sensory === 'function') ? Kit.sensory() : null;
+      u.rate = (sens && Number(sens.voiceRate)) ? Number(sens.voiceRate) : 0.9;
       var fin = false;
       u.onend = u.onerror = function () {
         if (fin) return;
@@ -234,6 +283,7 @@
   document.body.appendChild(printBox);
 
   var screen = 'start', cur = -1, view = 'letter', Q = null, tokens = [], reading = false;
+  var sectionNonImpulsive = 0;
   var idleT = 0, autoT = 0, lookT = 0;
 
   function show(which) {
@@ -301,6 +351,7 @@
   function openSection(i) {
     stopEverything();
     cur = i;
+    sectionNonImpulsive = 0;
     var s = SECS[i];
     show('read');
     setColours($('clRead'), s);
@@ -445,6 +496,7 @@
     var it = s.items[k], q = it.q;
     Q = { k: k, it: it, tries: 0, wrongs: [], answered: false, lockUntil: 0,
       order: shuffle(q.options.map(function (_, i) { return i; })) };
+    if (guard) guard.startItem();
     renderQHead(k);
     $('clQBody').innerHTML = questionHtml(q, Q.order, it.p.intro);
     if (s.pictures) setView(isPic(q) ? 'pic' : 'letter');
@@ -463,15 +515,31 @@
   function lockAll() { $('clOpts').querySelectorAll('.cl-opt').forEach(function (b) { b.disabled = true; }); }
 
   function choose(oi) {
-    if (!Q || Q.answered || Date.now() < Q.lockUntil) return;
+    if (!Q || Q.answered) return;
     if (Q.wrongs.indexOf(oi) >= 0) return;
+    if (guard) {
+      var check = guard.checkTap('opt-' + oi);
+      if (!check.allow) {
+        if (check.reason === 'rapid') {
+          help(check.message || 'Slow down — let\u2019s look together.', '');
+        }
+        return;
+      }
+    } else if (Date.now() < Q.lockUntil) {
+      return;
+    }
     clearTimeout(idleT);
     var it = Q.it, q = it.q, s = SECS[cur], btn = optButton(oi);
     if (oi === q.correct) {
       Q.answered = true;
       var first = Q.tries === 0;
-      if (first) Stars.win(it.p.skill, it.id);
-      else sound('good');
+      var g = guard ? guard.finishItem(first) : { ms: 0, impulsive: false };
+      if (!g.impulsive) sectionNonImpulsive++;
+      if (first) Stars.win(it.p.skill, it.id, buildMeta(it, g));
+      else {
+        Stars.miss(it.p.skill, it.id, buildMeta(it, g, { errorType: it.p.key }));
+        sound('good');
+      }
       btn.classList.add('right');
       lockAll();
       help(q.yes || (first ? BOOK.say.right : fill(BOOK.say.second, q)), 'good');
@@ -479,7 +547,7 @@
       showNext(true);
       return;
     }
-    if (Q.tries === 0) Stars.miss(it.p.skill, it.id);
+    if (guard) guard.recordMiss('opt-' + oi);
     Q.tries++;
     Q.wrongs.push(oi);
     btn.classList.add('off', 'wobble');
@@ -489,6 +557,9 @@
     var left = q.options.map(function (_, i) { return i; }).filter(function (i) { return Q.wrongs.indexOf(i) < 0; });
     if (left.length <= 1) {
       Q.answered = true;
+      var gMiss = guard ? guard.finishItem(false) : { ms: 0, impulsive: false };
+      if (!gMiss.impulsive) sectionNonImpulsive++;
+      Stars.miss(it.p.skill, it.id, buildMeta(it, gMiss, { errorType: it.p.key }));
       var rb = optButton(q.correct);
       rb.classList.add('right', 'glow');
       lockAll();
@@ -547,6 +618,7 @@
         : '<button class="btn-primary" data-act="home">🖍️ All letters</button>') + '</div></div>';
   }
   function redoSection(s) {
+    sectionNonImpulsive = 0;
     s.items.forEach(function (it) { delete P.ans[it.id]; });
     saveP();
   }
@@ -554,7 +626,14 @@
   function finishSection() {
     var s = SECS[cur];
     Q = null;
-    try { Stars.done(); } catch (e) {}
+    try {
+      Stars.done({
+        kind: 'story',
+        storyId: (BOOK.id || 'crayons') + ':' + s.id,
+        tried: sectionNonImpulsive,
+        fullSitting: true
+      });
+    } catch (e) {}
     P.justDone = s.id;
     saveP();
     var allNow = SECS.every(isDone);

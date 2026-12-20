@@ -16,7 +16,6 @@
 @ Reading | 📖 | Read short stories and answer questions | reading/
 @ Writing | ✏️ | Build sentences and write your own | writing/
 @ Maths | 🔢 | Number games that get harder as you go | maths/
-@ Questions | ❓ | Ask questions and find things out | questions/
 @ Science | 🪐 | Explore space, nature and how things work | science/
 @ Geography | 🌍 | Discover continents, countries and world flags | geography/
 # Read Along opens Google's site: the one exception to the no-links rule (Kas, 15 Dec 2026). Keep it on.
@@ -35,8 +34,6 @@ Maths | Number | More or Less | maths/more-or-less.html | ⚖️
 Maths | Number | Place Value & Bar Models | maths/place-value.html | 🧱
 Maths | Time | Time Studio | maths/time-studio.html | 🕐
 Maths | Money | UK Coins & Shopping | maths/uk-coins.html | 🪙
-
-Questions | Asking | Ask and Find Out | questions/ask-and-find-out.html | 🦉
 
 Writing | Sentences | Sentence Studio | writing/sentence-studio.html | 🧱
 Writing | Adjectives | Describing Studio | writing/describing-studio.html | 🎨

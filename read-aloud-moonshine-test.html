@@ -307,6 +307,24 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 2px;
+      border: 2px solid transparent;
+      border-radius: 18px;
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 140ms ease, background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .ra-ollie-wrap:hover {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(59, 118, 184, 0.28);
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 6px 14px -10px rgba(59, 118, 184, 0.45);
+    }
+    .ra-ollie-wrap:active { transform: scale(0.97); }
+    .ra-ollie-wrap:focus-visible {
+      outline: 3px solid var(--lh-accent);
+      outline-offset: 2px;
     }
     .ra-ollie-svg {
       width: 100%;
@@ -509,11 +527,17 @@
       color: var(--lh-ink);
       box-shadow: 0 4px 14px -8px rgba(212, 160, 48, 0.65);
     }
-    /* Matched word: calm soft sage green */
+    /* Matched word: calm soft sage green (independent) */
     .ra-word.is-matched {
       background: var(--lh-sage-bg);
       border-color: var(--lh-sage-border);
       color: var(--lh-sage-ink);
+    }
+    /* Ollie helped / moved past: calm soft amber (practise, zero punishment) */
+    .ra-word.is-practise {
+      background: #FFF2D6;
+      border-color: #D49A2A;
+      color: #4A3408;
     }
     /* Active spoken word or tapped word help */
     .ra-word.is-speaking,
@@ -612,6 +636,94 @@
       font-size: 0.86rem;
       color: var(--lh-ink-soft);
       margin: -2px 0 0;
+    }
+
+    /* Calm End-of-Session Recap Card ("Words Ollie Helped With") */
+    .ra-recap {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+      border-color: rgba(94, 166, 120, 0.42);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF6 100%);
+    }
+    .ra-recap__title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--lh-ink);
+    }
+    .ra-recap__sub {
+      margin: -6px 0 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--lh-ink-soft);
+      max-width: 560px;
+    }
+    .ra-recap__chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .ra-recap-chip {
+      min-height: 54px;
+      padding: 10px 20px;
+      border-radius: 16px;
+      border: 2px solid #D49A2A;
+      background: #FFF2D6;
+      color: #4A3408;
+      font-family: inherit;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 120ms ease, box-shadow 140ms ease, background 140ms ease, border-color 140ms ease;
+    }
+    .ra-recap-chip:hover {
+      background: #FFEAbe;
+      box-shadow: 0 6px 14px -10px rgba(212, 154, 42, 0.7);
+    }
+    .ra-recap-chip:active { transform: scale(0.97); }
+    .ra-recap-chip:focus-visible {
+      outline: 3px solid var(--lh-accent);
+      outline-offset: 2px;
+    }
+    .ra-recap-chip.is-active {
+      background: var(--lh-sky-bg);
+      border-color: var(--lh-accent);
+      color: var(--lh-sky-ink);
+    }
+    .ra-recap__phonics {
+      width: 100%;
+      max-width: 540px;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: var(--lh-surface);
+      border: 1px solid var(--lh-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ra-recap__actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ra-recap__actions .lh-btn {
+      min-height: 54px;
+      padding: 0 26px;
+      font-size: 1rem;
     }
 
     /* Hold feedback toast */
@@ -825,10 +937,11 @@
       background: #EFEAE0;
       color: #4D463B;
     }
-    .gu-log-tag.is-match   { background: #E3F2E8; color: #245B3A; }
-    .gu-log-tag.is-partial { background: #E2EEF9; color: #234E7A; }
-    .gu-log-tag.is-miss    { background: #FBF0D3; color: #75530E; }
-    .gu-log-tag.is-sys     { background: #ECE8F4; color: #40326B; }
+    .gu-log-tag.is-match    { background: #E3F2E8; color: #245B3A; }
+    .gu-log-tag.is-partial  { background: #E2EEF9; color: #234E7A; }
+    .gu-log-tag.is-miss     { background: #FBF0D3; color: #75530E; }
+    .gu-log-tag.is-recovery { background: #FFF2D6; color: #6B4707; border: 1px solid #D49A2A; }
+    .gu-log-tag.is-sys      { background: #ECE8F4; color: #40326B; }
     .gu-log-msg {
       color: var(--lh-ink);
       overflow-wrap: anywhere;
@@ -923,9 +1036,9 @@
     <!-- Zone A: Ollie + single calm instruction + Page X of 6 -->
     <section class="ra-guide" aria-label="Reading guide">
       <div class="ra-guide-left">
-        <div class="ra-ollie-wrap" id="ollieWrap" aria-hidden="true">
-          <svg class="ra-ollie-svg" id="ollieSvg" viewBox="-50 -8 100 120"></svg>
-        </div>
+        <button type="button" class="ra-ollie-wrap" id="ollieWrap" aria-label="Tap Ollie to hear the whole sentence" title="Tap Ollie to hear the whole sentence">
+          <svg class="ra-ollie-svg" id="ollieSvg" viewBox="-50 -8 100 120" aria-hidden="true"></svg>
+        </button>
         <div class="ra-prompt-bubble">
           <p class="ra-prompt-text" id="promptText">Tap Read to Ollie, then read the sentence aloud.</p>
         </div>
@@ -972,6 +1085,18 @@
       <button type="button" class="lh-btn lh-btn--secondary" id="hearBtn">Hear sentence</button>
       <button type="button" class="lh-btn lh-btn--secondary" id="nextBtn">Next →</button>
     </section>
+
+    <!-- End-of-Session Calm Recap Card (shown after Page 6 finishes) -->
+    <section class="lh-card ra-recap" id="recapCard" hidden aria-live="polite" aria-label="Words Ollie helped with">
+      <h2 class="ra-recap__title" id="recapTitle">Lovely reading!</h2>
+      <p class="ra-recap__sub" id="recapSub">Tap any word below to hear Ollie say it. Tap a word twice to sound it out slowly.</p>
+      <div class="ra-recap__chips" id="recapChips"></div>
+      <div class="ra-recap__phonics" id="recapPhonics" hidden></div>
+      <div class="ra-recap__actions">
+        <button type="button" class="lh-btn lh-btn--primary" id="recapReadAgainBtn">Read again</button>
+      </div>
+    </section>
+
     <p class="ra-quiet-note" id="quietNote" hidden></p>
   </main>
 
@@ -1025,12 +1150,12 @@
       <div class="gu-toggles-grid" aria-label="Engine and matcher toggles">
         <div class="lh-card gu-toggle-card">
           <div>
-            <div class="gu-row-title">Backend</div>
-            <div class="gu-row-desc" id="backendToggleDesc">Try WebGPU first, fall back cleanly to single-threaded WASM</div>
+            <div class="gu-row-title">Model (A/B Test)</div>
+            <div class="gu-row-desc" id="modelToggleDesc">Compare fast Moonshine Tiny against larger Moonshine Base</div>
           </div>
-          <div class="lh-tabs" role="group" aria-label="Backend mode">
-            <button type="button" class="lh-tab is-active" id="backendAutoBtn" aria-pressed="true">Auto (WebGPU → WASM)</button>
-            <button type="button" class="lh-tab" id="backendWasmBtn" aria-pressed="false">Force WASM (CPU)</button>
+          <div class="lh-tabs" role="group" aria-label="Moonshine model">
+            <button type="button" class="lh-tab is-active" id="modelTinyBtn" aria-pressed="true">Moonshine Tiny (Default)</button>
+            <button type="button" class="lh-tab" id="modelBaseBtn" aria-pressed="false">Moonshine Base (A/B)</button>
           </div>
         </div>
 
@@ -1047,11 +1172,22 @@
 
         <div class="lh-card gu-toggle-card">
           <div>
+            <div class="gu-row-title">Backend</div>
+            <div class="gu-row-desc" id="backendToggleDesc">Try WebGPU first, fall back cleanly to single-threaded WASM</div>
+          </div>
+          <div class="lh-tabs" role="group" aria-label="Backend mode">
+            <button type="button" class="lh-tab is-active" id="backendAutoBtn" aria-pressed="true">Auto (WebGPU → WASM)</button>
+            <button type="button" class="lh-tab" id="backendWasmBtn" aria-pressed="false">Force WASM (CPU)</button>
+          </div>
+        </div>
+
+        <div class="lh-card gu-toggle-card">
+          <div>
             <div class="gu-row-title">Matcher</div>
-            <div class="gu-row-desc" id="matcherToggleDesc">Tight UK map, pair-join, content-word guard, partial phonics</div>
+            <div class="gu-row-desc" id="matcherToggleDesc">Zero-patch UK phonetic, stem, pair-join &amp; 2-word context recovery</div>
           </div>
           <div class="lh-tabs" role="group" aria-label="Matcher mode">
-            <button type="button" class="lh-tab is-active" id="matcherForgivingBtn" aria-pressed="true">Forgiving (Tight Map)</button>
+            <button type="button" class="lh-tab is-active" id="matcherForgivingBtn" aria-pressed="true">Forgiving (UK Generic)</button>
             <button type="button" class="lh-tab" id="matcherStrictBtn" aria-pressed="false">Strict Exact</button>
           </div>
         </div>
@@ -1059,7 +1195,7 @@
         <div class="lh-card gu-toggle-card">
           <div>
             <div class="gu-row-title">Stuck-word Ollie Help</div>
-            <div class="gu-row-desc" id="stuckToggleDesc">Step 1 at 5.5s (phonics), Step 2 at 11s (Ollie speaks word)</div>
+            <div class="gu-row-desc" id="stuckToggleDesc">5.5s phonics · 10.5s Ollie speaks once · +5s soft amber &amp; advance</div>
           </div>
           <div class="lh-tabs" role="group" aria-label="Stuck word help">
             <button type="button" class="lh-tab is-active" id="stuckOnBtn" aria-pressed="true">ON</button>
@@ -1112,7 +1248,7 @@
       'use strict';
 
       /* ======================================================================
-         1. Built-in 6 Test Pages & Tightened UK/Child WORDS_MAP
+         1. Built-in 6 Test Pages & Generic Zero-Patch Matcher Tables
          ====================================================================== */
       var TEST_PAGES = [
         {
@@ -1154,142 +1290,59 @@
       /* Only these tiny glue/function words may be skipped by 1-word lookahead */
       var FUNCTION_WORDS = {
         'the': true, 'a': true, 'an': true, 'in': true, 'on': true,
-        'to': true, 'and': true, 'of': true, 'it': true, 'so': true, 'his': true
+        'to': true, 'and': true, 'of': true, 'it': true, 'so': true,
+        'his': true, 'her': true, 'is': true, 'we': true
       };
 
-      /* Common distinct real English words that fuzzy Levenshtein/phonetic fallback must not conflate */
-      var COMMON_REAL_WORDS = {
-        'able': true, 'arm': true, 'bag': true, 'ball': true, 'bar': true, 'bat': true, 'beach': true,
-        'bed': true, 'beg': true, 'best': true, 'big': true, 'bike': true, 'bill': true, 'bite': true,
-        'black': true, 'blanket': true, 'block': true, 'blocks': true, 'blue': true, 'bold': true,
-        'bone': true, 'book': true, 'boss': true, 'box': true, 'brass': true, 'bride': true, 'brown': true,
-        'bug': true, 'can': true, 'car': true, 'carrot': true, 'cast': true, 'cat': true, 'catch': true,
-        'cheeks': true, 'chicks': true, 'circle': true, 'class': true, 'clean': true, 'clock': true,
-        'clocks': true, 'close': true, 'clown': true, 'clue': true, 'code': true, 'cold': true, 'cone': true,
-        'cover': true, 'craft': true, 'cross': true, 'cycle': true, 'dark': true, 'dawn': true, 'day': true,
-        'dig': true, 'dog': true, 'doll': true, 'dolls': true, 'done': true, 'drown': true, 'duck': true,
-        'early': true, 'eat': true, 'end': true, 'face': true, 'fact': true, 'fall': true, 'farm': true,
-        'fast': true, 'fat': true, 'fed': true, 'fig': true, 'fight': true, 'fill': true, 'first': true,
-        'fish': true, 'flash': true, 'flew': true, 'flu': true, 'for': true, 'form': true, 'four': true,
-        'fox': true, 'frog': true, 'front': true, 'gas': true, 'glass': true, 'gleam': true, 'glue': true,
-        'goals': true, 'gold': true, 'got': true, 'grain': true, 'grasp': true, 'gray': true, 'green': true,
-        'grey': true, 'grin': true, 'gross': true, 'grow': true, 'gun': true, 'hall': true, 'hand': true,
-        'hat': true, 'head': true, 'heal': true, 'heel': true, 'hell': true, 'her': true, 'hill': true,
-        'him': true, 'hold': true, 'holes': true, 'holly': true, 'house': true, 'icicle': true, 'ill': true,
-        'jar': true, 'kill': true, 'kite': true, 'last': true, 'later': true, 'led': true, 'left': true,
-        'lift': true, 'light': true, 'load': true, 'lock': true, 'locks': true, 'loft': true, 'loss': true,
-        'love': true, 'lover': true, 'match': true, 'math': true, 'maths': true, 'might': true, 'mode': true,
-        'moon': true, 'mouse': true, 'not': true, 'olive': true, 'orange': true, 'over': true, 'pace': true,
-        'pardon': true, 'part': true, 'pass': true, 'past': true, 'patch': true, 'path': true, 'peach': true,
-        'phone': true, 'pig': true, 'pill': true, 'pink': true, 'place': true, 'plane': true, 'planet': true,
-        'plant': true, 'plants': true, 'plate': true, 'play': true, 'post': true, 'purple': true, 'queen': true,
-        'race': true, 'raft': true, 'rain': true, 'reach': true, 'red': true, 'rid': true, 'ride': true,
-        'right': true, 'river': true, 'road': true, 'rock': true, 'rocks': true, 'rod': true, 'roll': true,
-        'rules': true, 'rum': true, 'run': true, 'say': true, 'science': true, 'see': true, 'shoe': true,
-        'shore': true, 'show': true, 'sight': true, 'silent': true, 'slow': true, 'small': true, 'smell': true,
-        'smile': true, 'snail': true, 'snow': true, 'snowy': true, 'socks': true, 'sort': true, 'space': true,
-        'spade': true, 'spice': true, 'star': true, 'stay': true, 'stole': true, 'stone': true, 'store': true,
-        'storm': true, 'story': true, 'sun': true, 'table': true, 'tall': true, 'teach': true, 'tight': true,
-        'today': true, 'told': true, 'tone': true, 'too': true, 'town': true, 'tree': true, 'true': true,
-        'two': true, 'wall': true, 'warm': true, 'warn': true, 'was': true, 'wash': true, 'watch': true,
-        'water': true, 'way': true, 'white': true, 'wig': true, 'will': true, 'winter': true, 'woke': true,
-        'work': true, 'world': true, 'worm': true, 'write': true, 'wrote': true, 'yellow': true
+      /* Tiny optional phonics overrides for a handful of irregular words only;
+         all other words (including custom pasted sentences) are split algorithmically. */
+      var PHONICS_OVERRIDES = {
+        'knight':    ['kn', 'igh', 't'],
+        'through':   ['th', 'r', 'ough'],
+        'bicycle':   ['bi', 'cy', 'cle'],
+        'astronaut': ['as', 'tro', 'naut'],
+        'ollie':     ['ol', 'lie']
       };
 
-      /* Pre-baked WORDS_MAP covering every word across all 6 test pages.
-         Tight forgiveness: homophones, British vowel confusions, mild articulation slips.
-         Never accepts wrong guesses, synonyms, or truncated words. */
-      var WORDS_MAP = {
-        /* Page 1 */
-        'the':        { phonics: ['th', 'e'],             accept: ['da', 'de', 'duh'], reject: ['they', 'this', 'that', 'then'] },
-        'big':        { phonics: ['b', 'i', 'g'],         accept: ['bic', 'bick'], reject: ['pig', 'dig', 'bag', 'bug', 'beg', 'wig', 'fig'] },
-        'red':        { phonics: ['r', 'e', 'd'],         accept: ['wed', 'read', 'wred'], reject: ['yellow', 'blue', 'green', 'bed', 'head', 'fed', 'led', 'rod', 'rid'] },
-        'apple':      { phonics: ['ap', 'ple'],           accept: ['apul', 'appo', 'appal', 'aple', 'apples'], partials: ['app', 'aple', 'ple'], reject: ['able', 'table', 'orange', 'banana'] },
-        'rolled':     { phonics: ['roll', 'ed'],          accept: ['roll', 'roled', 'rold', 'woled'], partials: ['rol'], reject: ['road', 'world', 'hold', 'bold', 'cold', 'gold', 'told'] },
-        'down':       { phonics: ['d', 'ow', 'n'],        accept: ['doun', 'dowun'], reject: ['town', 'done', 'drown', 'dawn', 'brown', 'clown'] },
-        'hill':       { phonics: ['h', 'i', 'll'],        accept: ['hills', 'hil'], reject: ['ill', 'heal', 'heel', 'fill', 'will', 'pill', 'bill', 'hall', 'hell'] },
+      /* Known character names treated as proper nouns even at sentence start */
+      var PROPER_NOUN_NAMES = { 'ollie': true };
 
-        /* Page 2 */
-        'ollie':      { phonics: ['ol', 'lie'],           accept: ['olly', 'oli', 'ali', 'allie', 'ollies', 'ollys'], partials: ['oll'], reject: ['holly', 'olive', 'early', 'molly', 'polly', 'dolly'] },
-        'splashed':   { phonics: ['splash', 'ed'],        accept: ['splash', 'splasht', 'splashes', 'spashed'], partials: ['spla', 'spash'], reject: ['flash', 'flashed', 'smashed', 'crashed', 'washed'] },
-        'in':         { phonics: ['i', 'n'],              accept: ['inn'], reject: ['on', 'an', 'out', 'into', 'is', 'it'] },
-        'warm':       { phonics: ['w', 'ar', 'm'],        accept: ['wom', 'wahm', 'warms'], reject: ['worm', 'warn', 'wore', 'wall', 'form', 'farm', 'arm', 'cold'] },
-        'bath':       { phonics: ['b', 'a', 'th'],        accept: ['baf', 'baff', 'barf', 'barth', 'baths', 'bathe'], reject: ['path', 'bass', 'math', 'maths', 'back', 'bat'] },
-        'water':      { phonics: ['wa', 'ter'],           accept: ['wata', 'wota', 'worter', 'warter', 'walta', 'waters', 'watah'], partials: ['wat', 'ter'], reject: ['daughter', 'quarter', 'later', 'waiter', 'better', 'winter', 'watch'] },
-
-        /* Page 3 */
-        'we':         { phonics: ['w', 'e'],              accept: ['wee', 'wi'], reject: ['he', 'me', 'she', 'be', 'see', 'wheat'] },
-        'walked':     { phonics: ['walk', 'ed'],          accept: ['walk', 'walkt', 'walks', 'wawked', 'wawk'], partials: ['wal'], reject: ['work', 'worked', 'woke', 'talked', 'warped'] },
-        'through':    { phonics: ['th', 'r', 'ough'],     accept: ['thru', 'threw', 'frew', 'froo', 'throo'], partials: ['thr'], reject: ['true', 'flew', 'two', 'too', 'though', 'thought'] },
-        'green':      { phonics: ['g', 'r', 'ee', 'n'],   accept: ['gween', 'greene', 'greens'], reject: ['gun', 'grin', 'queen', 'gleam', 'clean', 'grey', 'gray', 'red', 'blue', 'yellow'] },
-        'garden':     { phonics: ['gar', 'den'],          accept: ['gardin', 'gardan', 'gardon', 'gaden', 'gardens', 'gahden'], partials: ['gar', 'gard', 'den'], reject: ['guarding', 'pardon', 'warden', 'garage'] },
-        'past':       { phonics: ['p', 'a', 's', 't'],    accept: ['passed', 'parst', 'pahst'], reject: ['pass', 'fast', 'part', 'last', 'post', 'cast'] },
-        'grass':      { phonics: ['g', 'r', 'a', 'ss'],   accept: ['grars', 'grarse', 'gwass', 'grahss'], reject: ['glass', 'class', 'gas', 'grasp', 'gross', 'brass'] },
-
-        /* Page 4 */
-        'knight':     { phonics: ['kn', 'igh', 't'],      accept: ['night', 'nite', 'knite', 'knights', 'nights'], reject: ['might', 'light', 'right', 'fight', 'kite', 'sight', 'tight'] },
-        'laughed':    { phonics: ['laugh', 'ed'],         accept: ['laft', 'laugh', 'laffed', 'laff', 'larft', 'lahft', 'laughs'], partials: ['lau'], reject: ['left', 'loft', 'lift', 'raft', 'craft'] },
-        'and':        { phonics: ['a', 'n', 'd'],         accept: ['an'], reject: ['end', 'hand', 'ant', 'add', 'are'] },
-        'rode':       { phonics: ['r', 'o-e', 'd'],       accept: ['road', 'rowed', 'wode'], reject: ['wrote', 'roll', 'load', 'code', 'mode', 'ride', 'red'] },
-        'his':        { phonics: ['h', 'i', 's'],         accept: ['hiss'], reject: ['is', 'hes', 'this', 'her', 'has', 'him'] },
-        'blue':       { phonics: ['b', 'l', 'ue'],        accept: ['blew', 'bloo', 'blues'], reject: ['boo', 'glue', 'flu', 'clue', 'shoe', 'red', 'green', 'yellow'] },
-        'bicycle':    { phonics: ['bi', 'cy', 'cle'],     accept: ['bisicle', 'bysicle', 'bicycel', 'bicycles', 'bisykle', 'bicycal'], partials: ['bi', 'cy', 'cle', 'cycle', 'sicle', 'bicy', 'bicyc'], reject: ['bike', 'cycle', 'icicle', 'circle', 'tricycle', 'recycle'] },
-
-        /* Page 5 */
-        'an':         { phonics: ['a', 'n'],              accept: ['ann'], reject: ['and', 'in', 'on', 'at', 'am'] },
-        'astronaut':  { phonics: ['as', 'tro', 'naut'],   accept: ['astronaught', 'astronot', 'astonaut', 'astronawt', 'astronauts', 'astranaut'], partials: ['astro', 'astron', 'naut', 'naught', 'not'], reject: ['astro', 'ashton', 'asteroid', 'astronomy'] },
-        'saw':        { phonics: ['s', 'aw'],             accept: ['sore', 'soar', 'saws'], reject: ['so', 'shore', 'sort', 'sow', 'say', 'see', 'was'] },
-        'a':          { phonics: ['a'],                   accept: ['uh', 'ah'], reject: ['an', 'the', 'at', 'as', 'in'] },
-        'bright':     { phonics: ['b', 'r', 'igh', 't'],  accept: ['bwight', 'brite', 'brights'], reject: ['bite', 'right', 'write', 'bride', 'light', 'night', 'fight', 'brides'] },
-        'planet':     { phonics: ['plan', 'et'],          accept: ['planit', 'planat', 'plannet', 'planets', 'planett'], partials: ['plan', 'plane'], reject: ['plant', 'plants', 'blanket', 'plate', 'plane'] },
-        'from':       { phonics: ['f', 'r', 'o', 'm'],    accept: ['fwom', 'frum'], reject: ['form', 'rum', 'front', 'for', 'frog'] },
-        'space':      { phonics: ['s', 'p', 'a-e', 'ce'], accept: ['spase', 'spays', 'spaces'], reject: ['pace', 'face', 'spade', 'place', 'spice', 'race'] },
-
-        /* Page 6 — Multi-sentence Reading Ruler */
-        'small':      { phonics: ['s', 'm', 'a', 'll'],   accept: ['smol', 'smawl', 'smal'], reject: ['tall', 'ball', 'fall', 'wall', 'smell', 'smile', 'snail'] },
-        'rover':      { phonics: ['ro', 'ver'],           accept: ['rova', 'rovah', 'wover', 'rovers'], partials: ['rov', 'ver'], reject: ['over', 'river', 'cover', 'lover', 'clover', 'driver'] },
-        'rolls':      { phonics: ['r', 'o', 'll', 's'],   accept: ['roll', 'roles', 'role', 'wols', 'wolls'], reject: ['dolls', 'balls', 'holes', 'goals', 'rules', 'rails'] },
-        'slowly':     { phonics: ['slow', 'ly'],          accept: ['slowlee', 'slowli', 'sloly'], partials: ['slow'], reject: ['slow', 'lowly', 'solely', 'snowy', 'story'] },
-        'across':     { phonics: ['a', 'cross'],          accept: ['akross', 'acros'], partials: ['cross'], reject: ['cross', 'gross', 'loss', 'boss', 'close'] },
-        'rocks':      { phonics: ['r', 'o', 'ck', 's'],   accept: ['rock', 'roks', 'wocks', 'rox'], reject: ['box', 'fox', 'socks', 'clocks', 'locks', 'blocks', 'roads'] },
-
-        'it':         { phonics: ['i', 't'],              accept: ['itt'], reject: ['in', 'is', 'at', 'if', 'eat'] },
-        'cannot':     { phonics: ['can', 'not'],          accept: ['canot', 'cannott', 'cant', "can't"], partials: ['can', 'not'], reject: ['can', 'not', 'carrot', 'cannon'] },
-        'go':         { phonics: ['g', 'o'],              accept: ['gow'], reject: ['no', 'so', 'do', 'to', 'got', 'grow'] },
-        'fast':       { phonics: ['f', 'a', 's', 't'],    accept: ['farst', 'fahst'], reject: ['past', 'last', 'first', 'fat', 'cast', 'vast', 'fact'] },
-        'so':         { phonics: ['s', 'o'],              accept: ['sew', 'sow'], reject: ['no', 'go', 'to', 'do', 'saw', 'show'] },
-        'checks':     { phonics: ['ch', 'e', 'ck', 's'],  accept: ['check', 'cheks', 'cheque', 'cheques'], reject: ['cheeks', 'chicks', 'decks', 'necks', 'chairs'] },
-        'each':       { phonics: ['ea', 'ch'],            accept: ['eech'], reject: ['eat', 'peach', 'beach', 'reach', 'teach', 'itch'] },
-        'stone':      { phonics: ['s', 't', 'o-e', 'n'],  accept: ['stoan', 'stones'], reject: ['bone', 'cone', 'phone', 'store', 'stole', 'tone', 'storm'] },
-
-        'scientists': { phonics: ['sci', 'en', 'tists'],  accept: ['scientist', 'sientists', 'sientist', 'cyantists', 'scientests'], partials: ['sci', 'scien', 'science', 'tist', 'tists'], reject: ['science', 'silent', 'dentists', 'sentences'] },
-        'watch':      { phonics: ['w', 'a', 'tch'],       accept: ['wach', 'wotch', 'watches'], reject: ['wash', 'match', 'catch', 'patch', 'water', 'which', 'what'] },
-        'pictures':   { phonics: ['pic', 'tures'],        accept: ['picture', 'piktures', 'pikchers', 'pichers', 'pichas', 'picturs'], partials: ['pic', 'pict', 'ture', 'tures'], reject: ['pitchers', 'mixtures', 'pickles', 'peaches'] },
-        'far':        { phonics: ['f', 'ar'],             accept: ['fah'], reject: ['for', 'car', 'star', 'jar', 'bar', 'from', 'four'] },
-        'away':       { phonics: ['a', 'way'],            accept: ['awai', 'awey', 'awaye'], partials: ['way'], reject: ['way', 'play', 'stay', 'day', 'say', 'today', 'always'] }
-      };
-
+      /* Automatic bidirectional English contraction equivalents */
       var CONTRACTIONS = {
-        "can't":    ['cant', 'cannot'],
-        "cannot":   ['cant', "can't"],
-        "don't":    ['dont', 'donot'],
-        "won't":    ['wont', 'willnot'],
-        "didn't":   ['didnt', 'didnot'],
-        "couldn't": ['couldnt', 'couldnot'],
-        "wouldn't": ['wouldnt', 'wouldnot'],
-        "shouldn't":['shouldnt', 'shouldnot'],
-        "isn't":    ['isnt', 'isnot'],
-        "aren't":   ['arent', 'arenot'],
-        "wasn't":   ['wasnt', 'wasnot'],
-        "weren't":  ['werent', 'werenot'],
-        "it's":     ['its', 'itis'],
-        "i'm":      ['im', 'iam'],
-        "we're":    ['were', 'weare'],
-        "they're":  ['theyre', 'theyare']
+        "can't":     ['cant', 'cannot'],
+        "cannot":    ['cant', "can't"],
+        "don't":     ['dont', 'donot'],
+        "won't":     ['wont', 'willnot'],
+        "didn't":    ['didnt', 'didnot'],
+        "couldn't":  ['couldnt', 'couldnot'],
+        "wouldn't":  ['wouldnt', 'wouldnot'],
+        "shouldn't": ['shouldnt', 'shouldnot'],
+        "isn't":     ['isnt', 'isnot'],
+        "aren't":    ['arent', 'arenot'],
+        "wasn't":    ['wasnt', 'wasnot'],
+        "weren't":   ['werent', 'werenot'],
+        "it's":      ['its', 'itis'],
+        "he's":      ['hes', 'heis'],
+        "she's":     ['shes', 'sheis'],
+        "that's":    ['thats', 'thatis'],
+        "what's":    ['whats', 'whatis'],
+        "let's":     ['lets', 'letus'],
+        "i'm":       ['im', 'iam'],
+        "you're":    ['youre', 'youare'],
+        "we're":     ['were', 'weare'],
+        "they're":   ['theyre', 'theyare'],
+        "i've":      ['ive', 'ihave'],
+        "we've":     ['weve', 'wehave'],
+        "they've":   ['theyve', 'theyhave'],
+        "i'll":      ['ill', 'iwill'],
+        "he'll":     ['hell', 'hewill'],
+        "she'll":    ['shell', 'shewill'],
+        "we'll":     ['well', 'wewill'],
+        "they'll":   ['theyll', 'theywill']
       };
 
       /* ======================================================================
-         2. Text Helpers & Tightened Forgiveness Matcher
+         2. Generic Zero-Patch Matcher & Automatic English Syllable Splitter
          ====================================================================== */
       function esc(str) {
         return String(str == null ? '' : str)
@@ -1326,10 +1379,14 @@
         var idx = 0;
         while ((m = re.exec(clean)) !== null) {
           var display = m[0];
+          var norm = normaliseWord(display) || display.toLowerCase();
+          var bareDisplay = display.replace(/^[^a-zA-Z]+/, '');
+          var isMidCap = idx > 0 && /^[A-Z][a-z]/.test(bareDisplay);
           words.push({
             index: idx++,
             display: display,
-            norm: normaliseWord(display) || display.toLowerCase(),
+            norm: norm,
+            isProperNoun: isMidCap || !!PROPER_NOUN_NAMES[norm],
             start: m.index,
             end: m.index + display.length
           });
@@ -1337,50 +1394,227 @@
         return { text: clean, words: words };
       }
 
-      function getPhonicsChunks(word) {
+      /* Algorithmic English syllable splitter for any word (zero dictionary reliance) */
+      var ONSET_BLENDS = {
+        'bl': 1, 'br': 1, 'ch': 1, 'cl': 1, 'cr': 1, 'dr': 1, 'fl': 1, 'fr': 1,
+        'gh': 1, 'gl': 1, 'gr': 1, 'ph': 1, 'pl': 1, 'pr': 1, 'sc': 1, 'sh': 1,
+        'sk': 1, 'sl': 1, 'sm': 1, 'sn': 1, 'sp': 1, 'st': 1, 'sw': 1, 'th': 1,
+        'tr': 1, 'tw': 1, 'wh': 1, 'wr': 1, 'qu': 1
+      };
+
+      function splitSyllables(word) {
         var w = normaliseWord(word);
         if (!w) return [word];
-        if (WORDS_MAP[w] && WORDS_MAP[w].phonics) return WORDS_MAP[w].phonics;
+        if (PHONICS_OVERRIDES[w]) return PHONICS_OVERRIDES[w].slice();
         var clean = stripApostrophes(w);
-        if (clean.length <= 4) return [w];
-        var chunks = clean.match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy](?=[^aeiouy]))?/gi);
-        return (chunks && chunks.length > 1) ? chunks : [w];
+        if (PHONICS_OVERRIDES[clean]) return PHONICS_OVERRIDES[clean].slice();
+        if (clean.length <= 3) return [w];
+
+        /* Find vowel nuclei (treating initial 'y' as consonant and splitting hiatus pairs) */
+        var nuclei = [];
+        var i = 0;
+        while (i < clean.length) {
+          var ch = clean.charAt(i);
+          var isV = /[aeiou]/.test(ch) || (ch === 'y' && i > 0);
+          if (!isV) { i++; continue; }
+          var start = i;
+          i++;
+          while (i < clean.length) {
+            var nextCh = clean.charAt(i);
+            var nextIsV = /[aeiou]/.test(nextCh) || (nextCh === 'y' && i > 0);
+            if (!nextIsV) break;
+            var pair = clean.charAt(i - 1) + nextCh;
+            /* Split true vowel hiatus (e.g. gi-ant, ra-di-o, sci-en-tists) */
+            if (pair === 'ia' || pair === 'io' || pair === 'eo' || pair === 'ua' || pair === 'iu' ||
+                (pair === 'ie' && /^nt|^nc/.test(clean.slice(i + 1)))) {
+              break;
+            }
+            i++;
+          }
+          nuclei.push({ start: start, end: i });
+        }
+
+        if (nuclei.length <= 1) return [w];
+
+        /* Drop silent final -e nucleus (except consonant + le like ap-ple, ta-ble) */
+        var last = nuclei[nuclei.length - 1];
+        if (nuclei.length > 1 && last.start === clean.length - 1 && clean.charAt(last.start) === 'e') {
+          var prevChar = clean.charAt(last.start - 1);
+          var beforePrev = last.start >= 2 ? clean.charAt(last.start - 2) : '';
+          var isConsonantLe = prevChar === 'l' && beforePrev && !/[aeiouy]/.test(beforePrev);
+          if (!isConsonantLe) {
+            nuclei.pop();
+          }
+        }
+
+        /* Drop silent -ed nucleus when preceded by non-t/d consonant (e.g. stomped, walked) */
+        if (nuclei.length > 1) {
+          last = nuclei[nuclei.length - 1];
+          if (clean.slice(last.start) === 'ed') {
+            var beforeEd = clean.charAt(last.start - 1);
+            if (beforeEd && beforeEd !== 't' && beforeEd !== 'd' && !/[aeiouy]/.test(beforeEd)) {
+              nuclei.pop();
+            }
+          }
+        }
+
+        if (nuclei.length <= 1) return [w];
+
+        /* Determine clean split indices between consecutive vowel nuclei */
+        var cuts = [];
+        for (var n = 0; n < nuclei.length - 1; n++) {
+          var leftEnd = nuclei[n].end;
+          var rightStart = nuclei[n + 1].start;
+          var cluster = clean.slice(leftEnd, rightStart);
+          var cut;
+
+          if (cluster.length === 0) {
+            cut = rightStart;
+          } else if (cluster.length === 1) {
+            /* V-CV (e.g. e-nor-mous, di-no-saur, wa-ter, ro-ver) except x */
+            cut = cluster === 'x' ? rightStart : leftEnd;
+          } else if (cluster.length === 2) {
+            /* Keep indivisible onset blend when preceded by open prefix (a-cross) or -le ending */
+            if (ONSET_BLENDS[cluster] && (n === 0 && leftEnd <= 2)) {
+              cut = leftEnd;
+            } else {
+              cut = leftEnd + 1; /* VC-CV: ap-ple, mud-dy, gar-den, nor-mous, can-not, pic-tures */
+            }
+          } else {
+            /* 3+ consonants: keep 2-letter onset blend on right if valid */
+            var tail2 = cluster.slice(-2);
+            if (ONSET_BLENDS[tail2]) {
+              cut = rightStart - 2;
+            } else {
+              cut = leftEnd + 1;
+            }
+          }
+          cuts.push(cut);
+        }
+
+        var parts = [];
+        var prev = 0;
+        for (var c = 0; c < cuts.length; c++) {
+          if (cuts[c] > prev && cuts[c] < clean.length) {
+            parts.push(clean.slice(prev, cuts[c]));
+            prev = cuts[c];
+          }
+        }
+        parts.push(clean.slice(prev));
+        return parts.length > 1 ? parts : [w];
       }
 
-      /* Inflectional dropped-ending stem for 5+ letter words (e.g. splashed -> splash) */
+      function getPhonicsChunks(word) {
+        return splitSyllables(word);
+      }
+
+      /* Opening consonant/phonetic onset guard (blocks red/yellow, big/pig, green/gun) */
+      function onsetSound(raw) {
+        var s = stripApostrophes(raw);
+        if (!s) return '';
+        if (/^kn/.test(s)) return 'n';
+        if (/^wr/.test(s)) return 'r';
+        if (/^wh/.test(s)) return 'r';
+        if (/^ph/.test(s)) return 'f';
+        if (/^th/.test(s)) return 'f';
+        if (/^ch/.test(s)) return 'ch';
+        if (/^sh/.test(s)) return 'sh';
+        if (/^qu/.test(s)) return 'k';
+        if (/^c(?=[eiy])/.test(s)) return 's';
+        if (/^c/.test(s)) return 'k';
+        if (/^w/.test(s)) return 'r';
+        return s.charAt(0);
+      }
+
+      /* Inflectional morphological stem for 4+ letter words (-s, -es, -ed, -ing) */
       function stemWord(w) {
         var s = stripApostrophes(w);
-        if (s.length < 5) return s;
+        if (s.length < 4) return s;
         var out = s;
         if (/ing$/.test(out) && out.length >= 6) out = out.slice(0, -3);
         else if (/ied$/.test(out) && out.length >= 5) out = out.slice(0, -3) + 'y';
         else if (/ed$/.test(out) && out.length >= 5) out = out.slice(0, -2);
         else if (/es$/.test(out) && out.length >= 5) out = out.slice(0, -2);
-        else if (/s$/.test(out) && !/ss$/.test(out) && out.length >= 5) out = out.slice(0, -1);
+        else if (/s$/.test(out) && !/ss$/.test(out) && out.length >= 4) out = out.slice(0, -1);
         if (out.length >= 4 && out.charAt(out.length - 1) === out.charAt(out.length - 2) && !/[lsf]/.test(out.charAt(out.length - 1))) {
           out = out.slice(0, -1);
         }
         return out;
       }
 
-      function phoneticKey(raw) {
+      function isMorphologicalMatch(sPlain, tPlain) {
+        if (sPlain.length < 4 || tPlain.length < 4) return false;
+        var tStem = stemWord(tPlain);
+        var sStem = stemWord(sPlain);
+        if (tStem.length < 3 || sStem.length < 3) return false;
+        if (sPlain === tStem || sStem === tPlain || sStem === tStem) return true;
+        /* Handle silent-e stem drop (e.g. baked -> bak vs bake, pictures -> pictur vs picture) */
+        if (tStem + 'e' === sPlain || sStem + 'e' === tPlain || tStem + 'e' === sStem || sStem + 'e' === tStem) {
+          return true;
+        }
+        return false;
+      }
+
+      /* Generic UK-to-US phonetic normaliser (non-rhotic & broad-a classes, zero per-word patches) */
+      function ukPhoneticKey(raw) {
         var s = stripApostrophes(raw);
         if (!s) return '';
-        return s
+        /* 1. Silent letters, digraphs, and vowel+w / -ore classes (before consonant w->r) */
+        s = s
           .replace(/^kn/, 'n')
           .replace(/^wr/, 'r')
           .replace(/^wh/, 'w')
           .replace(/ph/g, 'f')
+          .replace(/augh(?=$|ed|s|t|ing)/g, 'af')
           .replace(/gh/g, '')
-          .replace(/th/g, 'f')
+          .replace(/tch/g, 'ch')
+          .replace(/dge/g, 'j')
           .replace(/ck/g, 'k')
           .replace(/qu/g, 'kw')
           .replace(/c(?=[eiy])/g, 's')
           .replace(/c/g, 'k')
-          .replace(/v/g, 'f')
-          .replace(/w/g, 'r')
-          .replace(/[aeiouy]+/g, 'a')
-          .replace(/(.)\1+/g, '$1');
+          .replace(/th/g, 'f')
+          .replace(/(?:ore|oar|oor|aw|au|oa|ow)/g, 'O')
+          .replace(/(?:oo|ue|ew|ou)/g, 'U')
+          .replace(/w/g, 'r');
+
+        /* 2. Past-tense -ed voicing assimilation (passed -> past, laughed -> laft, rowed -> rod) */
+        if (s.length >= 5 && /ed$/.test(s)) {
+          if (/[fkps]$|(?:sh|ch)$/.test(s.slice(0, -2))) {
+            s = s.slice(0, -2) + 't';
+          } else if (/[aeiouyO U]$/.test(s.slice(0, -2))) {
+            s = s.slice(0, -2) + 'd';
+          }
+        }
+
+        /* 3. Silent trailing -e on 4+ letter words (rode->rod, space->spas, grace->gras, apple->appl) */
+        if (s.length >= 4 && /[^aeiouyOU]e$/.test(s)) {
+          s = s.slice(0, -1);
+        }
+
+        /* 4. Non-rhotic & broad-a British vowel classes:
+              - O class: aw/au/ore/oar/oor/or/al(l|k)/oa/ow/o (saw ~ so ~ sore ~ soar; small ~ smol)
+              - A class: broad-a ass/ast/ath/ar/ah/ai/ay/a (grass ~ grars ~ grace; bath ~ barf; past ~ parst)
+              - Trailing non-rhotic -er/-ar/-ah -> A (water ~ wata; rover ~ rova) */
+        s = s
+          .replace(/(?:er|ar|ah)$/, 'A')
+          .replace(/al(?=[lk])/, 'Ol')
+          .replace(/or(?=[^aeiouy]|$)/g, 'O')
+          .replace(/ar(?=[^aeiouy]|$)/g, 'A')
+          .replace(/(?:ee|ea|ie|ey)$/, 'E')
+          .replace(/(?:ee|ea)/g, 'E')
+          .replace(/(?:ai|ay)/g, 'A')
+          .replace(/[iy]$/, 'E')
+          .replace(/a/g, 'A')
+          .replace(/e/g, 'E')
+          .replace(/i/g, 'I')
+          .replace(/o/g, 'O')
+          .replace(/u/g, 'U')
+          .replace(/y/g, 'I');
+
+        /* 5. Collapse doubled consonants and vowels */
+        s = s.replace(/(.)\1+/g, '$1');
+        return s;
       }
 
       function levenshtein(a, b) {
@@ -1410,115 +1644,27 @@
         if (sPlain && sPlain === tPlain) return true;
         var forms = CONTRACTIONS[targetNorm];
         if (forms && (forms.indexOf(spokenNorm) >= 0 || forms.indexOf(sPlain) >= 0)) return true;
+        var revForms = CONTRACTIONS[spokenNorm];
+        if (revForms && (revForms.indexOf(targetNorm) >= 0 || revForms.indexOf(tPlain) >= 0)) return true;
         return false;
       }
 
-      function isExplicitlyRejected(spokenNorm, targetNorm) {
-        var sPlain = stripApostrophes(spokenNorm);
-        var tPlain = stripApostrophes(targetNorm);
-        var entry = WORDS_MAP[targetNorm] || WORDS_MAP[tPlain];
-        if (!entry || !Array.isArray(entry.reject)) return false;
-        for (var i = 0; i < entry.reject.length; i++) {
-          var r = stripApostrophes(entry.reject[i]);
-          if (r === sPlain) return true;
-        }
-        return false;
-      }
-
-      function matchSingleWord(spokenNorm, targetNorm, mode) {
-        if (!spokenNorm || !targetNorm) return null;
-
-        if (exactNormalisedMatch(spokenNorm, targetNorm)) {
-          return { reason: 'exact' };
-        }
-        if (mode === 'strict') return null;
-
-        var sPlain = stripApostrophes(spokenNorm);
-        var tPlain = stripApostrophes(targetNorm);
-
-        /* Pre-baked tight aliases (homophones, UK vowels, mild articulation slips) */
-        var entry = WORDS_MAP[targetNorm] || WORDS_MAP[tPlain];
-        if (entry && Array.isArray(entry.accept)) {
-          for (var i = 0; i < entry.accept.length; i++) {
-            var alias = normaliseWord(entry.accept[i]);
-            if (alias === spokenNorm || stripApostrophes(alias) === sPlain) {
-              return { reason: 'tight alias' };
-            }
-          }
-        }
-
-        /* Never accept explicitly rejected wrong words, synonyms, or truncations */
-        if (isExplicitlyRejected(spokenNorm, targetNorm)) {
-          return null;
-        }
-
-        /* Dropped inflectional endings on 5+ letter words (e.g. splashed -> splash) */
-        if (tPlain.length >= 5) {
-          var tStem = stemWord(tPlain);
-          var sStem = stemWord(sPlain);
-          if (tStem.length >= 4 && (sPlain === tStem || sStem === tStem || sStem === tPlain)) {
-            return { reason: 'dropped ending' };
-          }
-        }
-
-        /* Block different common English words from sliding through phonetic/Levenshtein fallback */
-        var spokenIsDistinctRealWord = !!COMMON_REAL_WORDS[sPlain] && sPlain !== tPlain;
-
-        /* Lightweight UK/child phonetic key */
-        if (!spokenIsDistinctRealWord && tPlain.length >= 4 && sPlain.length >= 3) {
-          var tk = phoneticKey(tPlain);
-          var sk = phoneticKey(sPlain);
-          if (tk.length >= 3 && tk === sk) {
-            return { reason: 'phonetic key (' + tk + ')' };
-          }
-        }
-
-        /* Tightened Levenshtein edit distance: 1 for 5+ letters, 2 for 8+ letters */
-        var maxDist = tPlain.length >= 8 ? 2 : (tPlain.length >= 5 ? 1 : 0);
-        if (!spokenIsDistinctRealWord && maxDist > 0 && sPlain.length >= 4 && Math.abs(tPlain.length - sPlain.length) <= maxDist) {
-          var dist = levenshtein(sPlain, tPlain);
-          if (dist <= maxDist) {
-            return { reason: 'edit distance (d=' + dist + ')' };
-          }
-        }
-
-        return null;
-      }
-
-      /* Adjacent-pair join check (e.g. "bi" + "cycle" -> "bicycle", "can" + "not" -> "cannot") */
-      function matchAdjacentPair(tokA, tokB, targetNorm, mode) {
-        if (!tokA || !tokB || !targetNorm) return null;
-        var joined = stripApostrophes(tokA) + stripApostrophes(tokB);
-        if (!joined) return null;
-        if (exactNormalisedMatch(joined, targetNorm)) {
-          return { reason: 'pair-join', consumed: 2 };
-        }
-        if (mode === 'strict') return null;
-        var sub = matchSingleWord(joined, targetNorm, 'forgiving');
-        if (sub) {
-          return { reason: 'pair-join + ' + sub.reason, consumed: 2 };
-        }
-        return null;
-      }
-
-      /* Smart partial-word detector: detects partial chunks (e.g. "cycle" on "bicycle", "astro" on "astronaut") */
+      /* Smart partial-word detector: blocks truncated chunks ("cycle" for "bicycle", "astro" for "astronaut", "can" for "cannot")
+         from passing as full matches and immediately triggers calm phonics reveal instead. */
       function isPartialChunkOf(spokenNorm, targetNorm) {
         var sPlain = stripApostrophes(spokenNorm);
         var tPlain = stripApostrophes(targetNorm);
         if (!sPlain || !tPlain || sPlain === tPlain) return false;
-        if (tPlain.length < 5) return false;
+        if (tPlain.length < 5 || sPlain.length < 3 || sPlain.length >= tPlain.length) return false;
 
-        var entry = WORDS_MAP[targetNorm] || WORDS_MAP[tPlain];
-        if (entry && Array.isArray(entry.partials)) {
-          for (var i = 0; i < entry.partials.length; i++) {
-            if (stripApostrophes(entry.partials[i]) === sPlain) return true;
-          }
-        }
+        /* Morphological stems (-s/-es/-ed/-ing) are full variants, not truncated partial chunks */
+        if (isMorphologicalMatch(sPlain, tPlain)) return false;
 
-        /* Never treat tiny function words as accidental partials unless explicitly listed */
-        if (sPlain.length < 3 || FUNCTION_WORDS[sPlain]) return false;
+        /* Tiny glue words other than clear compound halves (e.g. "can" in "cannot") don't trigger partial reveal */
+        if (FUNCTION_WORDS[sPlain]) return false;
 
-        if (sPlain.length < tPlain.length && (tPlain.indexOf(sPlain) === 0 || tPlain.lastIndexOf(sPlain) === tPlain.length - sPlain.length)) {
+        /* Prefix or suffix chunk of the target word (cycle->bicycle, astro->astronaut, can->cannot, cross->across, way->away) */
+        if (tPlain.indexOf(sPlain) === 0 || tPlain.lastIndexOf(sPlain) === tPlain.length - sPlain.length) {
           return true;
         }
 
@@ -1534,84 +1680,219 @@
         return false;
       }
 
-      /* Turn-anchored monotonic alignment with FUNCTION-WORD-ONLY 1-word lookahead */
+      function matchSingleWord(spokenNorm, targetOrNorm, mode) {
+        var targetNorm = (typeof targetOrNorm === 'object' && targetOrNorm) ? targetOrNorm.norm : targetOrNorm;
+        var isProperNoun = (typeof targetOrNorm === 'object' && targetOrNorm) ? !!targetOrNorm.isProperNoun : !!PROPER_NOUN_NAMES[targetNorm];
+        if (!spokenNorm || !targetNorm) return null;
+
+        /* 1. Exact normalised & contraction match */
+        if (exactNormalisedMatch(spokenNorm, targetNorm)) {
+          return { reason: 'exact' };
+        }
+        if (mode === 'strict') return null;
+
+        var sPlain = stripApostrophes(spokenNorm);
+        var tPlain = stripApostrophes(targetNorm);
+        if (!sPlain || !tPlain) return null;
+
+        /* 2. Morphological stem match (4+ letter words: rolls/rolled, watch/watched, walked/walk) */
+        if (isMorphologicalMatch(sPlain, tPlain)) {
+          return { reason: 'stem' };
+        }
+
+        /* Strict anti-guess guard: truncated partial chunks MUST NEVER pass as full matches */
+        if (isPartialChunkOf(spokenNorm, targetNorm)) {
+          return null;
+        }
+
+        /* Short-word guard (<= 3 letters): must share opening consonant sound;
+           vowel-initial 2-letter glue words (in/on/an/it/is) require exact match (except a~uh/ah). */
+        if (tPlain.length <= 3) {
+          if (tPlain === 'a' && (sPlain === 'uh' || sPlain === 'ah')) return { reason: 'uk vowel' };
+          if (/^[aeiou]/.test(tPlain)) return null;
+          if (onsetSound(sPlain) !== onsetSound(tPlain)) return null;
+        }
+
+        /* 3. Generic UK-to-US phonetic key match */
+        var tk = ukPhoneticKey(tPlain);
+        var sk = ukPhoneticKey(sPlain);
+        if (tk && sk && tk === sk) {
+          /* Extra guard on 3-letter words so totally unrelated lengths (e.g. 6-letter word) don't collapse */
+          if (tPlain.length > 3 || Math.abs(sPlain.length - tPlain.length) <= 2) {
+            return { reason: 'uk phonetic (' + tk + ')' };
+          }
+        }
+
+        /* Broad-a UK grass~goss collision guard: 5+ letters sharing onset + final sibilant where vowel+r collapsed */
+        if (tPlain.length >= 5 && sPlain.length >= 4 && onsetSound(sPlain) === onsetSound(tPlain)) {
+          var tNoR = tk.replace(/r/g, '').replace(/[AO]/g, 'A');
+          var sNoR = sk.replace(/r/g, '').replace(/[AO]/g, 'A');
+          if (tNoR.length >= 3 && tNoR === sNoR && Math.abs(tPlain.length - sPlain.length) <= 1) {
+            return { reason: 'uk broad-a (' + tNoR + ')' };
+          }
+        }
+
+        /* 4. Tightened Levenshtein fallback (same opening letter/phonetic onset required):
+              distance 1 only for 5+ letters; distance 2 only for 8+ letters */
+        var sameOnset = (sPlain.charAt(0) === tPlain.charAt(0)) || (onsetSound(sPlain) === onsetSound(tPlain));
+        var maxDist = tPlain.length >= 8 ? 2 : (tPlain.length >= 5 ? 1 : 0);
+        if (sameOnset && maxDist > 0 && sPlain.length >= 4 && Math.abs(tPlain.length - sPlain.length) <= maxDist) {
+          var dist = levenshtein(sPlain, tPlain);
+          if (dist <= maxDist) {
+            return { reason: 'edit distance (d=' + dist + ')' };
+          }
+        }
+
+        /* 5. Proper-noun tolerance (capitalised mid-sentence or flagged character names like Ollie):
+              dist 1 on phonetic key for <= 5 letters (blocks Police!=Ollie so 2-word recovery handles it),
+              dist 1-2 on phonetic key for 6+ letters. */
+        if (isProperNoun && tk.length >= 3 && sk.length >= 3) {
+          var pnMaxDist = tPlain.length >= 6 ? 2 : 1;
+          var pnDist = levenshtein(sk, tk);
+          if (pnDist <= pnMaxDist && Math.abs(sk.length - tk.length) <= pnMaxDist) {
+            return { reason: 'proper noun (d=' + pnDist + ')' };
+          }
+        }
+
+        return null;
+      }
+
+      /* Adjacent-pair join check (e.g. "can" + "not" -> "cannot", "by" + "cycle" -> "bicycle", "it" + "is" -> "it's") */
+      function matchAdjacentPair(tokA, tokB, targetOrNorm, mode) {
+        var targetNorm = (typeof targetOrNorm === 'object' && targetOrNorm) ? targetOrNorm.norm : targetOrNorm;
+        if (!tokA || !tokB || !targetNorm) return null;
+        var joined = stripApostrophes(tokA) + stripApostrophes(tokB);
+        if (!joined) return null;
+        if (exactNormalisedMatch(joined, targetNorm)) {
+          return { reason: 'pair-join', consumed: 2 };
+        }
+        if (mode === 'strict') return null;
+        var sub = matchSingleWord(joined, targetOrNorm, 'forgiving');
+        if (sub) {
+          return { reason: 'pair-join + ' + sub.reason, consumed: 2 };
+        }
+        return null;
+      }
+
+      /* Try matching target word starting at tokens[tIdx] (exact -> pair-join -> forgiving) */
+      function tryMatchAt(tokens, tIdx, targetObj, mode) {
+        if (tIdx >= tokens.length || !targetObj) return null;
+        var tok = tokens[tIdx];
+        var nextTok = (tIdx + 1 < tokens.length) ? tokens[tIdx + 1] : '';
+
+        if (exactNormalisedMatch(tok, targetObj.norm)) {
+          return { reason: 'exact', consumed: 1, spoken: tok };
+        }
+        if (nextTok) {
+          var pairHit = matchAdjacentPair(tok, nextTok, targetObj, mode);
+          if (pairHit) {
+            return { reason: pairHit.reason, consumed: 2, spoken: tok + ' + ' + nextTok };
+          }
+        }
+        if (mode === 'forgiving') {
+          var forgiveHit = matchSingleWord(tok, targetObj, 'forgiving');
+          if (forgiveHit) {
+            return { reason: forgiveHit.reason, consumed: 1, spoken: tok };
+          }
+        }
+        return null;
+      }
+
+      /* Turn-anchored monotonic alignment:
+         - Function-word-only 1-word lookahead
+         - Generic 2-word context-confirmed recovery (if N misses, check if N+1 AND N+2 both match consecutively;
+           marks N soft amber/practise and advances cleanly without ever skipping a content word on 1 match). */
       function alignTranscript(transcript, words, turnStartCursor, mode) {
         var tokens = tokeniseSpeech(transcript);
         var cursor = turnStartCursor;
         var matches = [];
+        var recovered = [];
         var unmatched = [];
         var partialHit = null;
 
         for (var t = 0; t < tokens.length && cursor < words.length; t++) {
           var tok = tokens[t];
-          var nextTok = (t + 1 < tokens.length) ? tokens[t + 1] : '';
-          var hit = null;
-          var hitOffset = 0;
-          var consumed = 1;
 
-          /* Offset 0 (current word) is always checked.
-             Offset 1 (lookahead) is ONLY allowed in forgiving mode AND ONLY if words[cursor] is a tiny function word. */
-          var maxOff = (mode === 'forgiving' && FUNCTION_WORDS[words[cursor].norm] && (cursor + 1) < words.length) ? 1 : 0;
+          /* 1. Try current word (offset 0) */
+          var hit0 = tryMatchAt(tokens, t, words[cursor], mode);
+          if (hit0) {
+            matches.push({
+              targetIndex: cursor,
+              targetWord: words[cursor].display,
+              spoken: hit0.spoken,
+              reason: hit0.reason,
+              skippedFunctionWord: null
+            });
+            cursor += 1;
+            if (hit0.consumed === 2) t++;
+            continue;
+          }
 
-          for (var off = 0; off <= maxOff; off++) {
-            var target = words[cursor + off];
-
-            /* 1. Exact normalised match */
-            if (exactNormalisedMatch(tok, target.norm)) {
-              hit = { reason: 'exact' };
-              hitOffset = off;
-              consumed = 1;
-              break;
+          /* 2. Function-word-only 1-word lookahead */
+          if (mode === 'forgiving' && FUNCTION_WORDS[words[cursor].norm] && (cursor + 1) < words.length) {
+            var hit1 = tryMatchAt(tokens, t, words[cursor + 1], mode);
+            if (hit1) {
+              matches.push({
+                targetIndex: cursor + 1,
+                targetWord: words[cursor + 1].display,
+                spoken: hit1.spoken,
+                reason: hit1.reason,
+                skippedFunctionWord: words[cursor].display
+              });
+              cursor = cursor + 2;
+              if (hit1.consumed === 2) t++;
+              continue;
             }
+          }
 
-            /* 2. Adjacent-pair join check (e.g. "bi" + "cycle" -> "bicycle", "can" + "not" -> "cannot") */
-            if (nextTok) {
-              var pairHit = matchAdjacentPair(tok, nextTok, target.norm, mode);
-              if (pairHit) {
-                hit = pairHit;
-                hitOffset = off;
-                consumed = 2;
-                break;
-              }
-            }
-
-            /* 3. Tightened forgiving rules */
-            if (mode === 'forgiving') {
-              var forgiveHit = matchSingleWord(tok, target.norm, 'forgiving');
-              if (forgiveHit) {
-                hit = forgiveHit;
-                hitOffset = off;
-                consumed = 1;
-                break;
+          /* 3. Generic 2-word context-confirmed recovery (never skips on 1 word alone):
+                if tokens at t cleanly match BOTH words[cursor+1] AND words[cursor+2] consecutively,
+                mark words[cursor] soft amber (practise) and advance cleanly through both matches. */
+          if (mode === 'forgiving' && (cursor + 2) < words.length) {
+            var rec1 = tryMatchAt(tokens, t, words[cursor + 1], mode);
+            if (rec1) {
+              var tAfter1 = t + rec1.consumed;
+              var rec2 = tryMatchAt(tokens, tAfter1, words[cursor + 2], mode);
+              if (rec2) {
+                recovered.push({
+                  wordIndex: cursor,
+                  wordDisplay: words[cursor].display,
+                  wordNorm: words[cursor].norm,
+                  confirmedBy: [words[cursor + 1].display, words[cursor + 2].display]
+                });
+                matches.push({
+                  targetIndex: cursor + 1,
+                  targetWord: words[cursor + 1].display,
+                  spoken: rec1.spoken,
+                  reason: rec1.reason,
+                  skippedFunctionWord: null
+                });
+                matches.push({
+                  targetIndex: cursor + 2,
+                  targetWord: words[cursor + 2].display,
+                  spoken: rec2.spoken,
+                  reason: rec2.reason,
+                  skippedFunctionWord: null
+                });
+                cursor = cursor + 3;
+                t = tAfter1 + rec2.consumed - 1;
+                continue;
               }
             }
           }
 
-          if (hit) {
-            var skippedWord = hitOffset === 1 ? words[cursor].display : null;
-            matches.push({
-              targetIndex: cursor + hitOffset,
-              targetWord: words[cursor + hitOffset].display,
-              spoken: consumed === 2 ? (tok + ' + ' + nextTok) : tok,
-              reason: hit.reason,
-              skippedFunctionWord: skippedWord
-            });
-            cursor = cursor + hitOffset + 1;
-            if (consumed === 2) t++;
-          } else {
-            unmatched.push(tok);
-            if (!partialHit && cursor < words.length && isPartialChunkOf(tok, words[cursor].norm)) {
-              partialHit = {
-                wordIndex: cursor,
-                targetWord: words[cursor].display,
-                spokenChunk: tok,
-                phonics: getPhonicsChunks(words[cursor].norm)
-              };
-            }
+          unmatched.push(tok);
+          if (!partialHit && cursor < words.length && isPartialChunkOf(tok, words[cursor].norm)) {
+            partialHit = {
+              wordIndex: cursor,
+              targetWord: words[cursor].display,
+              spokenChunk: tok,
+              phonics: getPhonicsChunks(words[cursor].norm)
+            };
           }
         }
 
-        /* Re-verify partialHit belongs to the final stopped cursor (don't trigger if the word was matched later in the same phrase) */
+        /* Re-verify partialHit belongs to the final stopped cursor */
         if (partialHit && partialHit.wordIndex < cursor) {
           partialHit = null;
         }
@@ -1619,19 +1900,25 @@
         return {
           nextCursor: cursor,
           matches: matches,
+          recovered: recovered,
           unmatched: unmatched,
           partialHit: partialHit
         };
       }
 
       /* ======================================================================
-         3. Inline Module Web Worker Source (Moonshine Tiny ONNX via Transformers.js)
+         3. Inline Module Web Worker Source (Moonshine Tiny/Base ONNX via Transformers.js)
          ====================================================================== */
+      var MODELS = {
+        tiny: { id: 'onnx-community/moonshine-tiny-ONNX', shortName: 'moonshine-tiny-ONNX', label: 'Moonshine Tiny (Default)' },
+        base: { id: 'onnx-community/moonshine-base-ONNX', shortName: 'moonshine-base-ONNX', label: 'Moonshine Base (A/B)' }
+      };
+
       var MOONSHINE_WORKER_SOURCE = [
-        'const MODEL_ID = "onnx-community/moonshine-tiny-ONNX";',
         'const TRANSFORMERS_CDN = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";',
         'let transformersMod = null;',
         'let transcriber = null;',
+        'let activeModelId = "onnx-community/moonshine-tiny-ONNX";',
         'let activeDevice = null;',
         'let activeQuantKey = "fp32-q4";',
         'let activeDtype = { encoder_model: "fp32", decoder_model_merged: "q4" };',
@@ -1644,18 +1931,19 @@
         '  return { encoder_model: "fp32", decoder_model_merged: "q4" };',
         '}',
         '',
-        'async function checkHasCachedModel() {',
+        'async function checkHasCachedModel(modelId) {',
         '  try {',
         '    if (typeof caches === "undefined") return false;',
         '    const cache = await caches.open("transformers-cache");',
         '    const keys = await cache.keys();',
-        '    return keys.some((req) => req.url && req.url.includes("moonshine-tiny-ONNX"));',
+        '    const slug = (modelId || "").split("/").pop() || modelId;',
+        '    return keys.some((req) => req.url && req.url.includes(slug) && req.url.includes(".onnx"));',
         '  } catch (e) {',
         '    return false;',
         '  }',
         '}',
         '',
-        'async function loadPipeline(device, dtype, seq) {',
+        'async function loadPipeline(modelId, device, dtype, seq) {',
         '  const { pipeline, env } = transformersMod;',
         '  env.allowLocalModels = false;',
         '  env.useBrowserCache = true;',
@@ -1689,12 +1977,13 @@
         '      self.postMessage({ type: "progress", percent: pct, file: key, status: info.status || "loading", device });',
         '    }',
         '  };',
-        '  return await pipeline("automatic-speech-recognition", MODEL_ID, { device, dtype, progress_callback });',
+        '  return await pipeline("automatic-speech-recognition", modelId, { device, dtype, progress_callback });',
         '}',
         '',
         'async function initEngine(msg) {',
         '  const seq = ++initSeq;',
         '  const backendPref = msg.backendPref || "auto";',
+        '  activeModelId = msg.modelId || "onnx-community/moonshine-tiny-ONNX";',
         '  activeQuantKey = msg.quantKey || "fp32-q4";',
         '  activeDtype = getDtype(activeQuantKey);',
         '  transcriber = null;',
@@ -1708,7 +1997,7 @@
         '    }',
         '    if (seq !== initSeq) return;',
         '',
-        '    const wasCached = await checkHasCachedModel();',
+        '    const wasCached = await checkHasCachedModel(activeModelId);',
         '    let chosenDevice = "wasm";',
         '    let fallbackReason = null;',
         '',
@@ -1723,33 +2012,38 @@
         '      }',
         '      if (adapter) {',
         '        try {',
-        '          transcriber = await loadPipeline("webgpu", activeDtype, seq);',
+        '          transcriber = await loadPipeline(activeModelId, "webgpu", activeDtype, seq);',
         '          chosenDevice = "webgpu";',
         '        } catch (webgpuErr) {',
         '          fallbackReason = "WebGPU init failed, fell back to WASM (" + (webgpuErr && webgpuErr.message ? webgpuErr.message : String(webgpuErr)) + ")";',
         '          self.postMessage({ type: "log", tag: "ENGINE", msg: fallbackReason });',
-        '          transcriber = await loadPipeline("wasm", activeDtype, seq);',
+        '          transcriber = await loadPipeline(activeModelId, "wasm", activeDtype, seq);',
         '          chosenDevice = "wasm";',
         '        }',
         '      } else {',
         '        fallbackReason = fallbackReason || "WebGPU unavailable on this device; using single-threaded WASM";',
-        '        transcriber = await loadPipeline("wasm", activeDtype, seq);',
+        '        transcriber = await loadPipeline(activeModelId, "wasm", activeDtype, seq);',
         '        chosenDevice = "wasm";',
         '      }',
         '    } else {',
-        '      transcriber = await loadPipeline("wasm", activeDtype, seq);',
+        '      transcriber = await loadPipeline(activeModelId, "wasm", activeDtype, seq);',
         '      chosenDevice = "wasm";',
         '    }',
         '',
         '    if (seq !== initSeq) return;',
         '    activeDevice = chosenDevice;',
         '    const loadMs = Math.round(performance.now() - t0);',
+        '    const warmupKind = activeDevice === "webgpu" ? "GPU warmup" : "WASM warmup";',
+        '    const loadSource = (wasCached ? "Cached" : "Downloaded") + " + " + warmupKind;',
         '    self.postMessage({',
         '      type: "ready",',
+        '      modelId: activeModelId,',
         '      device: activeDevice,',
         '      quantKey: activeQuantKey,',
         '      dtype: activeDtype,',
-        '      loadSource: wasCached ? "Cached" : "Downloaded",',
+        '      wasCached,',
+        '      loadSource,',
+        '      loadLabel: loadSource + " (" + loadMs + " ms)",',
         '      loadMs,',
         '      fallbackReason',
         '    });',
@@ -1783,7 +2077,7 @@
         '    if (activeDevice === "webgpu") {',
         '      try {',
         '        self.postMessage({ type: "log", tag: "ENGINE", msg: "WebGPU inference error; falling back cleanly to WASM: " + (err && err.message ? err.message : String(err)) });',
-        '        transcriber = await loadPipeline("wasm", activeDtype, initSeq);',
+        '        transcriber = await loadPipeline(activeModelId, "wasm", activeDtype, initSeq);',
         '        activeDevice = "wasm";',
         '        self.postMessage({ type: "backend-changed", device: "wasm", reason: "WebGPU runtime fallback" });',
         '        const t1 = performance.now();',
@@ -2085,7 +2379,9 @@
         sentences: [],         /* array of parsed { text, words } */
         activeSentenceIdx: 0,
         sentenceCompleted: [], /* boolean per sentence */
+        wordStates: [],        /* array per sentence of null | 'independent' | 'practise' */
         pageCompleted: {},     /* map pageIndex -> true */
+        practiseWords: [],     /* session-wide unique soft-amber words: [{ norm, display }] */
 
         cursor: 0,             /* current target word index in active sentence */
         turnStartCursor: 0,    /* anchor for rolling transcript within a speech turn */
@@ -2094,6 +2390,7 @@
         voiceSpeed: 0.85,      /* 0.85 | 1 */
 
         /* Inspector toggles */
+        modelKey: 'tiny',      /* 'tiny' | 'base' */
         backendPref: 'auto',   /* 'auto' | 'wasm' */
         quantKey: 'fp32-q4',   /* 'fp32-q4' | 'q4-q4' */
         matcherMode: 'forgiving', /* 'forgiving' | 'strict' */
@@ -2107,6 +2404,7 @@
         modelError: null,
         activeBackend: 'Initialising…',
         loadSource: 'Loading…',
+        loadLabel: 'Loading…',
         loadMs: null,
         workerBusy: false,
         pendingTranscribe: false,
@@ -2130,9 +2428,15 @@
         nativeSampleRate: null,
         resampler: null,
 
-        /* Audio ring/turn buffers (16 kHz Float32Array chunks) */
-        preRollChunks: [],
-        preRollSamples: 0,
+        /* Noise floor auto-calibration (first 350 ms of listening) */
+        calibratingNoise: false,
+        calibrationStartAt: 0,
+        calibrationRmsList: [],
+        noiseFloor: null,
+        vadThreshold: 0.025,
+
+        /* Audio ring/turn buffers (16 kHz Float32Array) */
+        preRollRing: null,
         turnChunks: [],
         turnSamples: 0,
         speechDetectedInTurn: false,
@@ -2145,10 +2449,18 @@
         silenceWatchTimer: null,
         handoffResumeTimer: null,
 
-        /* Stuck-word escalation */
+        /* Stuck-word 3-step escalation (never loops Step 2 twice on same word) */
         stuckSince: 0,
-        stuckStep: 0,          /* 0 = waiting, 1 = phonics shown, 2 = spoken aloud */
+        stuckStep: 0,          /* 0 = waiting, 1 = phonics shown, 2 = spoken once (counting 5s to Step 3 amber) */
+        stuckStep2ResumedAt: 0,
         stuckTimer: null,
+
+        /* Two-tap word help state */
+        lastTappedKey: null,
+        lastTappedCount: 0,
+        lastRecapTapNorm: null,
+        lastRecapTapCount: 0,
+        recapVisible: false,
 
         /* Visual word highlight state */
         speakingSentenceIdx: -1,
@@ -2162,17 +2474,19 @@
         modalOpen: false
       };
 
-      /* Constants for 16 kHz VAD & Rolling Transcription */
+      /* Constants for 16 kHz VAD, Pre-Roll Ring Buffer & Stuck Escalation */
       var TARGET_SR = 16000;
-      var PRE_ROLL_MAX_SAMPLES = Math.round(TARGET_SR * 0.32);   /* 320 ms pre-speech lead-in */
+      var PRE_ROLL_MAX_SAMPLES = 7200;                           /* 450 ms circular pre-roll at 16 kHz */
       var TURN_MAX_SAMPLES = TARGET_SR * 10;                     /* Cap buffer at last 10 seconds */
-      var VAD_RMS_THRESHOLD = 0.014;
+      var NOISE_CAL_MS = 350;                                    /* 350 ms room noise floor calibration */
+      var VAD_MIN_THRESHOLD = 0.025;
       var ROLLING_TICK_MS = 800;
       var POST_SPEECH_FINAL_MS = 550;
       var TOTAL_SILENCE_LIMIT_MS = 30000;
       var OLLIE_HANDOFF_DELAY_MS = 250;
       var STUCK_STEP1_MS = 5500;
-      var STUCK_STEP2_MS = 11000;
+      var STUCK_STEP2_MS = 10500;
+      var STUCK_STEP3_AFTER_STEP2_MS = 5000;
 
       /* ======================================================================
          8. DOM References
@@ -2200,6 +2514,13 @@
         nextBtn: document.getElementById('nextBtn'),
         quietNote: document.getElementById('quietNote'),
 
+        recapCard: document.getElementById('recapCard'),
+        recapTitle: document.getElementById('recapTitle'),
+        recapSub: document.getElementById('recapSub'),
+        recapChips: document.getElementById('recapChips'),
+        recapPhonics: document.getElementById('recapPhonics'),
+        recapReadAgainBtn: document.getElementById('recapReadAgainBtn'),
+
         grownupsModal: document.getElementById('grownupsModal'),
         guCloseBtn: document.getElementById('guCloseBtn'),
         copyReportBtn: document.getElementById('copyReportBtn'),
@@ -2216,6 +2537,8 @@
         statMic: document.getElementById('statMic'),
         statMicSub: document.getElementById('statMicSub'),
 
+        modelTinyBtn: document.getElementById('modelTinyBtn'),
+        modelBaseBtn: document.getElementById('modelBaseBtn'),
         backendAutoBtn: document.getElementById('backendAutoBtn'),
         backendWasmBtn: document.getElementById('backendWasmBtn'),
         quantFp32Btn: document.getElementById('quantFp32Btn'),
@@ -2306,6 +2629,7 @@
           var item = state.logs[i];
           var cls = item.kind === 'match' ? 'is-match'
             : item.kind === 'partial' ? 'is-partial'
+            : item.kind === 'recovery' ? 'is-recovery'
             : item.kind === 'miss' ? 'is-miss'
             : 'is-sys';
           html.push(
@@ -2319,7 +2643,13 @@
         el.diagLogList.innerHTML = html.join('');
       }
 
+      function getActiveModelDef() {
+        return MODELS[state.modelKey] || MODELS.tiny;
+      }
+
       function updateInspectorCards() {
+        var modelDef = getActiveModelDef();
+
         /* Backend card */
         if (state.modelError) {
           el.statBackend.textContent = 'Error';
@@ -2337,21 +2667,21 @@
         }
 
         /* Model & dtype card */
-        el.statModel.textContent = 'moonshine-tiny-ONNX';
+        el.statModel.textContent = modelDef.shortName;
         el.statModelSub.textContent = state.quantKey === 'q4-q4'
           ? 'enc: q4 · dec: q4 (Smaller)'
           : 'enc: fp32 · dec: q4 (Recommended)';
 
-        /* Load status card */
+        /* Load status card (honest Cache vs GPU/WASM warmup) */
         if (state.modelReady) {
-          el.statLoad.textContent = state.loadSource + (state.loadMs != null ? ' · ' + state.loadMs + ' ms' : '');
-          el.statLoadSub.textContent = 'Stored in browser Cache Storage';
+          el.statLoad.textContent = state.loadLabel || (state.loadSource + (state.loadMs != null ? ' (' + state.loadMs + ' ms)' : ''));
+          el.statLoadSub.textContent = 'Checked transformers-cache (.onnx)';
         } else if (state.modelError) {
           el.statLoad.textContent = 'Load failed';
           el.statLoadSub.textContent = 'Check network or clear cache';
         } else {
           el.statLoad.textContent = state.loadSource;
-          el.statLoadSub.textContent = 'Downloading / warming ONNX';
+          el.statLoadSub.textContent = 'Inspecting cache / warming ONNX';
         }
 
         /* Inference latency card */
@@ -2367,13 +2697,16 @@
           el.statLatencySub.textContent = 'No passes yet';
         }
 
-        /* Mic sample rate card */
+        /* Mic sample rate & calibrated noise floor card */
         if (state.nativeSampleRate) {
           el.statMic.textContent = state.nativeSampleRate.toLocaleString('en-GB') + ' → 16,000 Hz';
-          el.statMicSub.textContent = 'Via ' + state.micCaptureMode + ' (raw PCM)';
+          var floorNote = state.noiseFloor != null
+            ? (' · Floor ' + state.noiseFloor.toFixed(4) + ' → VAD ' + state.vadThreshold.toFixed(3))
+            : ' · Calibrating floor…';
+          el.statMicSub.textContent = state.micCaptureMode + floorNote;
         } else {
           el.statMic.textContent = 'Not started';
-          el.statMicSub.textContent = 'Resamples native rate → 16 kHz';
+          el.statMicSub.textContent = '450 ms pre-roll · auto noise floor';
         }
       }
 
@@ -2444,11 +2777,12 @@
             state.modelError = null;
             state.activeBackend = msg.device;
             state.loadSource = msg.loadSource || 'Loaded';
+            state.loadLabel = msg.loadLabel || (state.loadSource + ' (' + msg.loadMs + ' ms)');
             state.loadMs = msg.loadMs;
             hideLoaderBar();
             addLog(
               'ENGINE',
-              'Ready on ' + msg.device.toUpperCase() + ' (' + state.quantKey + ', ' + state.loadSource + ' in ' + msg.loadMs + ' ms)' +
+              'Ready on ' + msg.device.toUpperCase() + ' (' + getActiveModelDef().shortName + ', ' + state.quantKey + ', ' + state.loadLabel + ')' +
                 (msg.fallbackReason ? ' — ' + msg.fallbackReason : ''),
               'match'
             );
@@ -2505,17 +2839,65 @@
           updateInspectorCards();
         };
 
-        addLog('ENGINE', 'Starting Moonshine worker (backend=' + state.backendPref + ', quant=' + state.quantKey + ')', 'sys');
+        var modelDef = getActiveModelDef();
+        addLog('ENGINE', 'Starting Moonshine worker (model=' + modelDef.shortName + ', backend=' + state.backendPref + ', quant=' + state.quantKey + ')', 'sys');
         state.worker.postMessage({
           type: 'init',
+          modelId: modelDef.id,
           backendPref: state.backendPref,
           quantKey: state.quantKey
         });
       }
 
       /* ======================================================================
-         12. Cross-Device 16 kHz Microphone Capture & Energy VAD
+         12. Cross-Device 16 kHz Mic Capture, 450 ms Pre-Roll Ring Buffer & Auto Noise Floor
          ====================================================================== */
+      function createPreRollRingBuffer(capacity) {
+        var buf = new Float32Array(capacity);
+        var writePos = 0;
+        var count = 0;
+        return {
+          capacity: capacity,
+          reset: function () {
+            writePos = 0;
+            count = 0;
+          },
+          push: function (samples) {
+            if (!samples || !samples.length) return;
+            var len = samples.length;
+            if (len >= capacity) {
+              buf.set(samples.subarray(len - capacity), 0);
+              writePos = 0;
+              count = capacity;
+              return;
+            }
+            var first = Math.min(len, capacity - writePos);
+            buf.set(samples.subarray(0, first), writePos);
+            if (first < len) {
+              buf.set(samples.subarray(first), 0);
+            }
+            writePos = (writePos + len) % capacity;
+            count = Math.min(capacity, count + len);
+          },
+          drain: function () {
+            if (count === 0) return new Float32Array(0);
+            var out = new Float32Array(count);
+            if (count < capacity) {
+              out.set(buf.subarray(0, count), 0);
+            } else {
+              var tailLen = capacity - writePos;
+              out.set(buf.subarray(writePos, capacity), 0);
+              if (writePos > 0) out.set(buf.subarray(0, writePos), tailLen);
+            }
+            writePos = 0;
+            count = 0;
+            return out;
+          }
+        };
+      }
+
+      state.preRollRing = createPreRollRingBuffer(PRE_ROLL_MAX_SAMPLES);
+
       function resetTurnAudio(anchorCursor) {
         state.turnChunks = [];
         state.turnSamples = 0;
@@ -2532,16 +2914,8 @@
         }
       }
 
-      function pushPreRoll(samples16k) {
-        state.preRollChunks.push(samples16k);
-        state.preRollSamples += samples16k.length;
-        while (state.preRollSamples > PRE_ROLL_MAX_SAMPLES && state.preRollChunks.length > 1) {
-          var dropped = state.preRollChunks.shift();
-          state.preRollSamples -= dropped.length;
-        }
-      }
-
       function appendTurnSamples(samples16k) {
+        if (!samples16k || !samples16k.length) return;
         state.turnChunks.push(samples16k);
         state.turnSamples += samples16k.length;
 
@@ -2580,7 +2954,25 @@
         if (!pcm16k.length) return;
 
         var now = performance.now();
-        var isSpeech = rms >= VAD_RMS_THRESHOLD;
+
+        /* Auto-calibrate room noise floor across the first 350 ms of listening */
+        if (state.calibratingNoise) {
+          state.preRollRing.push(pcm16k);
+          if (!state.calibrationStartAt) state.calibrationStartAt = now;
+          state.calibrationRmsList.push(rms);
+          if ((now - state.calibrationStartAt) >= NOISE_CAL_MS) {
+            var sorted = state.calibrationRmsList.slice().sort(function (a, b) { return a - b; });
+            var floor = sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0.008;
+            state.noiseFloor = floor;
+            state.vadThreshold = Math.max(VAD_MIN_THRESHOLD, floor * 2.5);
+            state.calibratingNoise = false;
+            addLog('VAD', 'Calibrated room noise floor: RMS ' + floor.toFixed(4) + ' → trigger ' + state.vadThreshold.toFixed(4), 'sys');
+            updateInspectorCards();
+          }
+          return;
+        }
+
+        var isSpeech = rms >= state.vadThreshold;
 
         if (isSpeech) {
           var wasIdle = !state.speechDetectedInTurn;
@@ -2590,13 +2982,12 @@
 
           if (wasIdle) {
             state.speechDetectedInTurn = true;
-            /* Prepend pre-roll so initial consonants are never clipped */
-            for (var i = 0; i < state.preRollChunks.length; i++) {
-              appendTurnSamples(state.preRollChunks[i]);
+            /* Prepend 450 ms circular pre-roll so soft opening syllables are never chopped */
+            var preRollAudio = state.preRollRing.drain();
+            if (preRollAudio.length) {
+              appendTurnSamples(preRollAudio);
             }
-            state.preRollChunks = [];
-            state.preRollSamples = 0;
-            addLog('VAD', 'Voice detected (RMS ' + rms.toFixed(3) + ')', 'sys');
+            addLog('VAD', 'Voice detected (RMS ' + rms.toFixed(3) + ' >= ' + state.vadThreshold.toFixed(3) + ', prepended ' + Math.round((preRollAudio.length / TARGET_SR) * 1000) + ' ms pre-roll)', 'sys');
           }
           appendTurnSamples(pcm16k);
 
@@ -2623,7 +3014,7 @@
               }, POST_SPEECH_FINAL_MS);
             }
           } else {
-            pushPreRoll(pcm16k);
+            state.preRollRing.push(pcm16k);
           }
         }
       }
@@ -2765,11 +3156,57 @@
       }
 
       /* ======================================================================
-         13. Stuck-Word 2-Step Escalation & Ollie Audio Handoff
+         13. 3-Step Graceful Stuck Flow & Ollie Audio Handoff (Zero Loop)
          ====================================================================== */
+      function recordPractiseWord(wordObj) {
+        if (!wordObj || !wordObj.norm) return;
+        var norm = wordObj.norm;
+        var cleanDisplay = String(wordObj.display || norm).replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '') || wordObj.display;
+        for (var i = 0; i < state.practiseWords.length; i++) {
+          if (state.practiseWords[i].norm === norm) return;
+        }
+        state.practiseWords.push({ norm: norm, display: cleanDisplay });
+      }
+
+      function markWordState(sIdx, wIdx, kind) {
+        if (!state.wordStates[sIdx]) return;
+        /* Never downgrade an amber practise word back to green during rolling re-alignment */
+        if (state.wordStates[sIdx][wIdx] === 'practise' && kind === 'independent') return;
+        state.wordStates[sIdx][wIdx] = kind;
+      }
+
+      function advanceStuckWordAsAmber() {
+        var sIdx = state.activeSentenceIdx;
+        var activeSent = state.sentences[sIdx];
+        if (!activeSent || state.cursor >= activeSent.words.length) return;
+        var target = activeSent.words[state.cursor];
+
+        markWordState(sIdx, state.cursor, 'practise');
+        recordPractiseWord(target);
+        addLog('STEP 3 AMBER', 'Marked "' + target.display + '" soft amber and moved on cleanly (no repeat loop)', 'recovery');
+
+        state.cursor++;
+        state.lastActivityAt = performance.now();
+        state.helpSentenceIdx = -1;
+        state.helpWordIdx = -1;
+        state.lastTappedKey = null;
+        state.lastTappedCount = 0;
+        resetTurnAudio(state.cursor);
+        resetStuckTimer();
+        resetPhonicsHint();
+        renderSentences();
+
+        if (state.cursor >= activeSent.words.length) {
+          onSentenceFinished();
+          return;
+        }
+        updatePromptAndControls();
+      }
+
       function resetStuckTimer() {
         state.stuckSince = performance.now();
         state.stuckStep = 0;
+        state.stuckStep2ResumedAt = 0;
         if (state.pulsingWordIdx !== -1) {
           state.pulsingWordIdx = -1;
           renderSentences();
@@ -2782,19 +3219,22 @@
           state.stuckTimer = null;
         }
         state.pulsingWordIdx = -1;
+        state.stuckStep2ResumedAt = 0;
       }
 
       function startStuckWatcher() {
         stopStuckWatcher();
         state.stuckSince = performance.now();
         state.stuckStep = 0;
+        state.stuckStep2ResumedAt = 0;
 
         state.stuckTimer = setInterval(function () {
           if (!state.listening || state.micPausedForOllie || state.ollieSpeaking || !state.stuckHelpEnabled) return;
           var activeSent = state.sentences[state.activeSentenceIdx];
           if (!activeSent || state.cursor >= activeSent.words.length) return;
 
-          var elapsed = performance.now() - state.stuckSince;
+          var now = performance.now();
+          var elapsed = now - state.stuckSince;
           var target = activeSent.words[state.cursor];
 
           if (state.stuckStep === 0 && elapsed >= STUCK_STEP1_MS) {
@@ -2805,17 +3245,19 @@
             addLog('STUCK', 'Step 1 (5.5s): Pulsing "' + target.display + '" & showing phonics ' + getPhonicsChunks(target.norm).join(' · '), 'partial');
           } else if (state.stuckStep === 1 && elapsed >= STUCK_STEP2_MS) {
             state.stuckStep = 2;
-            addLog('STUCK', 'Step 2 (11s): Ollie calmly speaks "' + target.display + '" with clean handoff', 'sys');
+            state.stuckStep2ResumedAt = 0;
+            addLog('STUCK', 'Step 2 (10.5s): Ollie calmly speaks "' + target.display + '" once with clean handoff', 'sys');
             speakWithCleanHandoff(target.display, {
               sentenceIdx: state.activeSentenceIdx,
               wordIdx: state.cursor,
               resumeListeningIfActive: true,
               afterResume: function () {
-                /* Wait another full cycle before offering again */
-                state.stuckSince = performance.now();
-                state.stuckStep = 0;
+                /* Start 5s Step 3 countdown — NEVER loop Step 2 again on this word */
+                state.stuckStep2ResumedAt = performance.now();
               }
             });
+          } else if (state.stuckStep === 2 && state.stuckStep2ResumedAt > 0 && (now - state.stuckStep2ResumedAt) >= STUCK_STEP3_AFTER_STEP2_MS) {
+            advanceStuckWordAsAmber();
           }
         }, 350);
       }
@@ -2844,7 +3286,9 @@
           renderSentences();
         }
 
-        AudioNarrator.speakText(text, state.voiceSpeed, {
+        var speakRate = typeof opts.rate === 'number' ? opts.rate : state.voiceSpeed;
+
+        AudioNarrator.speakText(text, speakRate, {
           words: opts.words || null,
           onWord: opts.words ? function (wIdx) {
             state.speakingSentenceIdx = typeof opts.sentenceIdx === 'number' ? opts.sentenceIdx : state.activeSentenceIdx;
@@ -2867,8 +3311,7 @@
                   startListening();
                 } else if (state.listening) {
                   if (state.resampler) state.resampler.reset();
-                  state.preRollChunks = [];
-                  state.preRollSamples = 0;
+                  state.preRollRing.reset();
                   resetTurnAudio(state.cursor);
                   state.micPausedForOllie = false;
                   state.lastActivityAt = performance.now();
@@ -2884,11 +3327,12 @@
       }
 
       /* ======================================================================
-         14. Processing Moonshine Results & Simulate Speech
+         14. Processing Moonshine Results, 2-Word Recovery & Simulate Speech
          ====================================================================== */
       function applyTranscript(transcript, meta) {
         meta = meta || {};
-        var activeSent = state.sentences[state.activeSentenceIdx];
+        var sIdx = state.activeSentenceIdx;
+        var activeSent = state.sentences[sIdx];
         if (!activeSent || state.cursor >= activeSent.words.length) return;
 
         var cleanText = String(transcript || '').trim();
@@ -2913,14 +3357,48 @@
           aligned.matches.length ? 'match' : (aligned.partialHit ? 'partial' : 'miss')
         );
 
+        /* Record any 2-word context-confirmed recoveries as soft amber (practise) */
+        if (aligned.recovered && aligned.recovered.length) {
+          for (var r = 0; r < aligned.recovered.length; r++) {
+            var rec = aligned.recovered[r];
+            var wasAlreadyPractise = state.wordStates[sIdx] && state.wordStates[sIdx][rec.wordIndex] === 'practise';
+            markWordState(sIdx, rec.wordIndex, 'practise');
+            recordPractiseWord(activeSent.words[rec.wordIndex]);
+            if (!wasAlreadyPractise) {
+              addLog(
+                'RECOVERY',
+                'Marked "' + rec.wordDisplay + '" soft amber after confirming "' + rec.confirmedBy.join('" + "') + '"',
+                'recovery'
+              );
+            }
+          }
+        }
+
+        /* Mark independently matched words as sage green (preserving any soft-amber words) */
+        for (var mi = 0; mi < aligned.matches.length; mi++) {
+          var m = aligned.matches[mi];
+          markWordState(sIdx, m.targetIndex, 'independent');
+          if (m.skippedFunctionWord && m.targetIndex > 0) {
+            markWordState(sIdx, m.targetIndex - 1, 'independent');
+          }
+        }
+
         var prevCursor = state.cursor;
         var nextCursor = Math.max(state.cursor, aligned.nextCursor);
 
         if (nextCursor > prevCursor) {
+          /* Fill any untouched words between prevCursor and nextCursor as independent if not amber */
+          for (var wi = prevCursor; wi < nextCursor; wi++) {
+            if (state.wordStates[sIdx] && !state.wordStates[sIdx][wi]) {
+              state.wordStates[sIdx][wi] = 'independent';
+            }
+          }
           state.cursor = nextCursor;
           state.lastActivityAt = performance.now();
           state.helpSentenceIdx = -1;
           state.helpWordIdx = -1;
+          state.lastTappedKey = null;
+          state.lastTappedCount = 0;
           resetStuckTimer();
 
           if (meta.simulated) {
@@ -2936,10 +3414,13 @@
             onSentenceFinished();
             return;
           }
-        } else if (aligned.partialHit) {
+        }
+
+        if (aligned.partialHit && aligned.partialHit.wordIndex === state.cursor) {
           /* Smart partial-word reaction: do NOT mark green — immediately reveal phonics chunks! */
           var p = aligned.partialHit;
           state.pulsingWordIdx = p.wordIndex;
+          if (state.stuckStep === 0) state.stuckStep = 1;
           showPhonicsHelper(p.targetWord, p.phonics);
           renderSentences();
           addLog(
@@ -2976,6 +3457,8 @@
           state.cursor = 0;
           state.helpSentenceIdx = -1;
           state.helpWordIdx = -1;
+          state.lastTappedKey = null;
+          state.lastTappedCount = 0;
           resetTurnAudio(0);
           resetStuckTimer();
           resetPhonicsHint();
@@ -2984,22 +3467,27 @@
           addLog('PAGE', 'Reading Ruler stepped to sentence ' + (state.activeSentenceIdx + 1) + ' of ' + state.sentences.length, 'match');
         } else {
           /* Whole page finished! */
+          var isFinalSessionPage = !state.customPage && state.pageIndex === (TEST_PAGES.length - 1);
           if (!state.customPage) state.pageCompleted[state.pageIndex] = true;
           stopListening(false);
           AudioNarrator.playPageCompleteChime();
           hopOllie();
           renderDots();
           renderSentences();
+          if (isFinalSessionPage) {
+            showRecapCard();
+          }
           updatePromptAndControls();
-          addLog('PAGE', 'Completed page cleanly!', 'match');
+          addLog('PAGE', isFinalSessionPage ? 'Completed final page — showing Words Ollie Helped With recap' : 'Completed page cleanly!', 'match');
         }
       }
 
       /* ======================================================================
-         15. Start / Pause Listening Loop
+         15. Start / Pause Listening Loop (with 350 ms Room Noise Calibration)
          ====================================================================== */
       async function startListening() {
         clearQuietNote();
+        hideRecapCard();
 
         /* If current page is already finished, reset it to read again */
         if (isWholePageFinished()) {
@@ -3025,15 +3513,21 @@
         state.lastActivityAt = performance.now();
         state.lastVoiceAt = 0;
 
+        /* Start 350 ms ambient room noise floor calibration */
+        state.calibratingNoise = true;
+        state.calibrationStartAt = 0;
+        state.calibrationRmsList = [];
+        state.noiseFloor = null;
+        state.vadThreshold = VAD_MIN_THRESHOLD;
+
         if (state.resampler) state.resampler.reset();
-        state.preRollChunks = [];
-        state.preRollSamples = 0;
+        state.preRollRing.reset();
         resetTurnAudio(state.cursor);
 
         /* Rolling transcription interval (~800ms) */
         if (state.rollingInterval) clearInterval(state.rollingInterval);
         state.rollingInterval = setInterval(function () {
-          if (!state.listening || state.micPausedForOllie) return;
+          if (!state.listening || state.micPausedForOllie || state.calibratingNoise) return;
           if (state.speechDetectedInTurn && state.turnSamples > state.samplesSentInTurn) {
             dispatchCurrentTurnBuffer(false);
           }
@@ -3118,8 +3612,12 @@
       }
 
       function resetCurrentPageProgress() {
+        hideRecapCard();
         state.activeSentenceIdx = 0;
         state.sentenceCompleted = state.sentences.map(function () { return false; });
+        state.wordStates = state.sentences.map(function (s) {
+          return s.words.map(function () { return null; });
+        });
         state.cursor = 0;
         state.turnStartCursor = 0;
         state.speakingSentenceIdx = -1;
@@ -3127,6 +3625,8 @@
         state.helpSentenceIdx = -1;
         state.helpWordIdx = -1;
         state.pulsingWordIdx = -1;
+        state.lastTappedKey = null;
+        state.lastTappedCount = 0;
         resetTurnAudio(0);
         resetStuckTimer();
       }
@@ -3143,7 +3643,7 @@
       }
 
       /* ======================================================================
-         17. Rendering (Dots, Sentence Tiles, Reading Ruler, Phonics Strip)
+         17. Rendering (Dots, 3 Calm Word States, Reading Ruler, Phonics Strip, Recap Card)
          ====================================================================== */
       function renderDots() {
         el.pageCountLabel.textContent = state.customPage
@@ -3184,10 +3684,12 @@
           for (var w = 0; w < sent.words.length; w++) {
             var wordObj = sent.words[w];
             var wCls = 'ra-word';
+            var wState = state.wordStates[s] ? state.wordStates[s][w] : null;
             var isDoneWord = state.sentenceCompleted[s] || (s === state.activeSentenceIdx && w < state.cursor);
             var isTargetWord = !state.sentenceCompleted[s] && s === state.activeSentenceIdx && w === state.cursor;
 
-            if (isDoneWord) wCls += ' is-matched';
+            if (wState === 'practise') wCls += ' is-practise';
+            else if (isDoneWord || wState === 'independent') wCls += ' is-matched';
             else if (isTargetWord) wCls += ' is-target';
 
             if (s === state.speakingSentenceIdx && w === state.speakingWordIdx) wCls += ' is-speaking';
@@ -3207,6 +3709,13 @@
         el.sentencesHost.innerHTML = rowsHtml.join('');
       }
 
+      function showWordOnlyStrip(displayWord) {
+        var cleanWord = displayWord.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '') || displayWord;
+        el.phonicsStrip.innerHTML =
+          '<span class="ra-phonics-word">' + esc(cleanWord) + '</span>' +
+          '<span class="ra-phonics-hint">Tap again to sound it out slowly.</span>';
+      }
+
       function showPhonicsHelper(displayWord, chunks) {
         var cleanWord = displayWord.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '') || displayWord;
         var chunksHtml = chunks.map(function (c) { return '<span>' + esc(c) + '</span>'; })
@@ -3217,7 +3726,37 @@
       }
 
       function resetPhonicsHint() {
-        el.phonicsStrip.innerHTML = '<span class="ra-phonics-hint">Tap any word if you want to hear it.</span>';
+        el.phonicsStrip.innerHTML = '<span class="ra-phonics-hint">Tap any word to hear it. Tap twice for phonics &amp; slow voice.</span>';
+      }
+
+      function showRecapCard() {
+        state.recapVisible = true;
+        state.lastRecapTapNorm = null;
+        state.lastRecapTapCount = 0;
+        el.recapPhonics.hidden = true;
+        el.recapPhonics.innerHTML = '';
+
+        if (state.practiseWords.length === 0) {
+          el.recapTitle.textContent = 'You read every word smoothly!';
+          el.recapSub.textContent = 'Well done finishing all 6 pages with Ollie.';
+          el.recapChips.innerHTML = '';
+          el.recapChips.hidden = true;
+        } else {
+          el.recapTitle.textContent = 'Words Ollie Helped With';
+          el.recapSub.textContent = 'Tap any word to hear Ollie say it. Tap a word twice to sound it out slowly.';
+          el.recapChips.hidden = false;
+          el.recapChips.innerHTML = state.practiseWords.map(function (pw) {
+            return '<button type="button" class="ra-recap-chip" data-recap-norm="' + esc(pw.norm) + '" data-recap-display="' + esc(pw.display) + '">' +
+              esc(pw.display) +
+            '</button>';
+          }).join('');
+        }
+        el.recapCard.hidden = false;
+      }
+
+      function hideRecapCard() {
+        state.recapVisible = false;
+        el.recapCard.hidden = true;
       }
 
       function showQuietNote(msg) {
@@ -3236,7 +3775,9 @@
 
         if (finished) {
           el.primaryBtnLabel.textContent = 'Read again';
-          el.promptText.textContent = 'Lovely reading! Tap Next to try another page.';
+          el.promptText.textContent = state.recapVisible
+            ? 'Lovely reading! Have a look at your recap below.'
+            : 'Lovely reading! Tap Next to try another page.';
           return;
         }
 
@@ -3265,7 +3806,7 @@
       }
 
       /* ======================================================================
-         18. Event Handlers (Child Controls, Tap-a-Word, Mode/Voice, Grown-Ups)
+         18. Event Handlers (Two-Tap Word Help, Tap Ollie, Recap Card, Grown-Ups)
          ====================================================================== */
       el.sentencesHost.addEventListener('click', function (ev) {
         var btn = ev.target.closest('.ra-word');
@@ -3276,16 +3817,39 @@
         if (!sent || !sent.words[wIdx]) return;
 
         var wordObj = sent.words[wIdx];
+        var tapKey = sIdx + ':' + wIdx;
+        if (state.lastTappedKey === tapKey) {
+          state.lastTappedCount++;
+        } else {
+          state.lastTappedKey = tapKey;
+          state.lastTappedCount = 1;
+        }
+
+        var isSecondTap = state.lastTappedCount >= 2;
+        var chunks = getPhonicsChunks(wordObj.norm);
+        var speakRate = isSecondTap ? 0.65 : state.voiceSpeed;
+
         state.helpSentenceIdx = sIdx;
         state.helpWordIdx = wIdx;
-        showPhonicsHelper(wordObj.display, getPhonicsChunks(wordObj.norm));
+        if (isSecondTap) {
+          showPhonicsHelper(wordObj.display, chunks);
+        } else {
+          showWordOnlyStrip(wordObj.display);
+        }
         renderSentences();
 
-        addLog('AUDIO', 'Tapped word "' + wordObj.display + '" → ' + getPhonicsChunks(wordObj.norm).join(' · '), 'sys');
+        addLog(
+          'AUDIO',
+          isSecondTap
+            ? ('2nd tap on "' + wordObj.display + '" → phonics ' + chunks.join(' · ') + ' (0.65× slow)')
+            : ('1st tap on "' + wordObj.display + '" → Ollie speaks at ' + speakRate + '×'),
+          isSecondTap ? 'partial' : 'sys'
+        );
 
         speakWithCleanHandoff(wordObj.display, {
           sentenceIdx: sIdx,
           wordIdx: wIdx,
+          rate: speakRate,
           resumeListeningIfActive: true,
           onSpeechFinished: function () {
             state.helpSentenceIdx = -1;
@@ -3293,6 +3857,60 @@
             renderSentences();
           }
         });
+      });
+
+      /* Tap Ollie's avatar to hear the entire active sentence aloud with word-by-word highlight */
+      el.ollieWrap.addEventListener('click', function () {
+        AudioNarrator.ensureCtx();
+        hopOllie();
+        addLog('AUDIO', 'Tapped Ollie → reading active sentence aloud', 'sys');
+        hearActiveSentence(false);
+      });
+
+      /* Recap Card tappable practice word chips (1st tap normal, 2nd tap slow 0.65x + phonics) */
+      el.recapChips.addEventListener('click', function (ev) {
+        var chip = ev.target.closest('.ra-recap-chip');
+        if (!chip) return;
+        var norm = chip.getAttribute('data-recap-norm');
+        var display = chip.getAttribute('data-recap-display') || norm;
+        if (state.lastRecapTapNorm === norm) {
+          state.lastRecapTapCount++;
+        } else {
+          state.lastRecapTapNorm = norm;
+          state.lastRecapTapCount = 1;
+        }
+        var isSlow = state.lastRecapTapCount >= 2;
+        var chunks = getPhonicsChunks(norm);
+        var rate = isSlow ? 0.65 : state.voiceSpeed;
+
+        el.recapChips.querySelectorAll('.ra-recap-chip').forEach(function (c) {
+          c.classList.toggle('is-active', c === chip);
+        });
+        el.recapPhonics.hidden = false;
+        if (isSlow) {
+          var chunksHtml = chunks.map(function (c) { return '<span>' + esc(c) + '</span>'; })
+            .join('<span class="ra-phonics-sep" aria-hidden="true">·</span>');
+          el.recapPhonics.innerHTML =
+            '<span class="ra-phonics-word">' + esc(display) + '</span>' +
+            '<span class="ra-phonics-chunks">' + chunksHtml + '</span>';
+        } else {
+          el.recapPhonics.innerHTML =
+            '<span class="ra-phonics-word">' + esc(display) + '</span>' +
+            '<span class="ra-phonics-hint">Tap again to sound it out slowly.</span>';
+        }
+
+        AudioNarrator.ensureCtx();
+        AudioNarrator.speakText(display, rate, {
+          onEnd: function () { chip.classList.remove('is-active'); }
+        });
+      });
+
+      el.recapReadAgainBtn.addEventListener('click', function () {
+        state.practiseWords = [];
+        state.pageCompleted = {};
+        hideRecapCard();
+        loadPage(0, null);
+        addLog('PAGE', 'Started fresh reading session from Recap Card', 'sys');
       });
 
       el.sentenceDots.addEventListener('click', function (ev) {
@@ -3436,6 +4054,22 @@
         inactiveBtn.setAttribute('aria-pressed', 'false');
       }
 
+      el.modelTinyBtn.addEventListener('click', function () {
+        if (state.modelKey === 'tiny') return;
+        state.modelKey = 'tiny';
+        setSegmentedPair(el.modelTinyBtn, el.modelBaseBtn);
+        if (state.listening) stopListening(false);
+        initMoonshineWorker();
+      });
+
+      el.modelBaseBtn.addEventListener('click', function () {
+        if (state.modelKey === 'base') return;
+        state.modelKey = 'base';
+        setSegmentedPair(el.modelBaseBtn, el.modelTinyBtn);
+        if (state.listening) stopListening(false);
+        initMoonshineWorker();
+      });
+
       el.backendAutoBtn.addEventListener('click', function () {
         if (state.backendPref === 'auto') return;
         state.backendPref = 'auto';
@@ -3471,7 +4105,7 @@
       el.matcherForgivingBtn.addEventListener('click', function () {
         state.matcherMode = 'forgiving';
         setSegmentedPair(el.matcherForgivingBtn, el.matcherStrictBtn);
-        addLog('MATCHER', 'Switched to Forgiving (Tight Map)', 'sys');
+        addLog('MATCHER', 'Switched to Forgiving (UK Generic)', 'sys');
       });
 
       el.matcherStrictBtn.addEventListener('click', function () {
@@ -3532,29 +4166,43 @@
       });
 
       /* Copy Test Report */
-      el.copyReportBtn.addEventListener('click', function () {
+      function buildTestReport() {
+        var modelDef = getActiveModelDef();
         var avgMs = state.inferenceHistory.length
           ? Math.round(state.inferenceHistory.reduce(function (a, b) { return a + b; }, 0) / state.inferenceHistory.length)
           : null;
+        var noiseText = state.noiseFloor != null
+          ? ('RMS ' + state.noiseFloor.toFixed(4) + ' -> VAD trigger ' + state.vadThreshold.toFixed(4))
+          : ('not calibrated yet (default trigger ' + VAD_MIN_THRESHOLD.toFixed(3) + ')');
+        var practiseText = state.practiseWords.length
+          ? state.practiseWords.map(function (p) { return p.display; }).join(', ')
+          : 'none';
 
-        var report = [
-          '=== Read with Ollie — Moonshine Tiny ONNX Test Report ===',
+        return [
+          '=== Read with Ollie — Moonshine ONNX Test Report ===',
           'Time: ' + new Date().toISOString(),
           'User Agent: ' + navigator.userAgent,
           'Viewport: ' + window.innerWidth + 'x' + window.innerHeight,
           'Active Backend: ' + state.activeBackend + ' (pref: ' + state.backendPref + ')',
-          'Model: onnx-community/moonshine-tiny-ONNX (' + state.quantKey + ')',
-          'Load Status: ' + state.loadSource + (state.loadMs != null ? ' (' + state.loadMs + ' ms)' : ''),
+          'Model: ' + modelDef.id + ' (' + state.quantKey + ')',
+          'Load Status: ' + (state.loadLabel || (state.loadSource + (state.loadMs != null ? ' (' + state.loadMs + ' ms)' : ''))),
           'Last Inference: ' + (state.lastInferenceMs != null ? (state.lastInferenceMs + ' ms, RTF ' + (state.lastRtf != null ? state.lastRtf.toFixed(2) : '0.00') + 'x') : 'none'),
           'Avg Inference: ' + (avgMs != null ? (avgMs + ' ms over ' + state.inferenceHistory.length + ' passes') : 'none'),
           'Mic Sample Rate: ' + (state.nativeSampleRate ? (state.nativeSampleRate + ' Hz -> 16000 Hz via ' + state.micCaptureMode) : 'not started'),
-          'Matcher: ' + state.matcherMode + ' | Stuck Help: ' + (state.stuckHelpEnabled ? 'ON' : 'OFF'),
+          'Noise Floor: ' + noiseText,
+          'Pre-Roll Buffer: 450 ms (7200 samples @ 16 kHz)',
+          'Matcher: ' + state.matcherMode + ' | Stuck Help: ' + (state.stuckHelpEnabled ? 'ON (3-step)' : 'OFF'),
+          'Practise Words: ' + practiseText,
           'Current Page: ' + (state.customPage ? 'Custom' : ('Page ' + (state.pageIndex + 1) + ' (' + TEST_PAGES[state.pageIndex].label + ')')),
           '',
           '--- Diagnostic Log (' + state.logs.length + ' events) ---'
         ].concat(state.logs.slice().reverse().map(function (l) {
           return '[' + l.time + '] [' + l.tag + '] ' + l.msg;
         })).join('\n');
+      }
+
+      el.copyReportBtn.addEventListener('click', function () {
+        var report = buildTestReport();
 
         function markCopied() {
           el.copyReportBtn.textContent = 'Copied!';
@@ -3591,6 +4239,7 @@
           setTimeout(function () { el.clearCacheBtn.textContent = 'Clear Cached Model'; }, 2000);
           addLog('CACHE', deleted ? 'Deleted transformers-cache from browser Cache Storage' : 'No transformers-cache entry found', 'sys');
           state.loadSource = 'Cache cleared';
+          state.loadLabel = 'Cache cleared';
           updateInspectorCards();
         } catch (err) {
           addLog('CACHE', 'Failed to clear cache: ' + (err && err.message ? err.message : String(err)), 'miss');
@@ -3613,7 +4262,11 @@
         closeInspector: closeGrownupsModal,
         simulate: function (text) { applyTranscript(text, { simulated: true }); },
         alignTranscript: alignTranscript,
-        getPhonicsChunks: getPhonicsChunks
+        getPhonicsChunks: getPhonicsChunks,
+        splitSyllables: splitSyllables,
+        matchSingleWord: matchSingleWord,
+        buildTestReport: buildTestReport,
+        advanceStuckWordAsAmber: advanceStuckWordAsAmber
       };
     })();
   </script>

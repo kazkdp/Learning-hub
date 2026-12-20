@@ -20,13 +20,37 @@
 
   var LETTERS = ['A', 'B', 'C', 'D'];
   var PARTS = [['beginning', 'Beginning'], ['middle', 'Middle'], ['end', 'End']];
-  var guard = window.Guard ? Guard.create({ minMs: 750, burstCount: 4, burstMs: 2200 }) : null;
+  var guard = window.Guard ? Guard.create({
+    rules: { settleMs: 480, missLockMs: 700, rapidCount: 3, rapidWindowMs: 1400, calmPauseMs: 1500 },
+    onCalmReset: function (cue) {
+      if (window.Guard && Guard.showCalmBanner) Guard.showCalmBanner(cue.message, cue.pauseMs);
+    }
+  }) : null;
 
+  var VALID_SKILL_TAGS = { literal: 1, sequence: 1, feelings: 1, why: 1, evidence: 1 };
+  function skillTagForQuestion(q) {
+    if (q && q.skillTag && VALID_SKILL_TAGS[String(q.skillTag).toLowerCase()]) {
+      return String(q.skillTag).toLowerCase();
+    }
+    var t = String((q && q.type) || '').toLowerCase();
+    var p = String((q && q.part) || '').toLowerCase();
+    if (t === 'who' || t === 'what' || t === 'where' || t === 'when') return 'literal';
+    if (t === 'sequence' || t === 'order' || p === 'sequence' || p === 'order') return 'sequence';
+    if (t === 'feelings' || t === 'feeling') return 'feelings';
+    if (t === 'why' || t === 'how') return 'why';
+    if (t === 'evidence' || t === 'prove') return 'evidence';
+    return 'literal';
+  }
   function skillForQuestion(q) {
     var t = String((q && q.type) || '').toLowerCase();
-    if (t === 'why' || t === 'how') return 'Why & How';
+    if (t === 'who') return 'Who';
+    if (t === 'what') return 'What happened';
+    if (t === 'where') return 'Where';
+    if (t === 'when') return 'When';
+    if (t === 'why' || t === 'how') return 'Why';
     if (t === 'feelings' || t === 'feeling') return 'Feelings';
     if (t === 'order' || t === 'sequence') return 'Story order';
+    if (t === 'evidence' || t === 'prove') return 'Proof sentence';
     if (t === 'meaning' || t === 'vocab' || t === 'word') return 'Word meaning';
     if (t === 'predict' || t === 'infer') return 'Predicting & inferring';
     return 'Story details';
@@ -34,7 +58,7 @@
   function effortForQuestion(q) {
     var t = String((q && q.type) || '').toLowerCase();
     if (t === 'why' || t === 'how' || t === 'predict' || t === 'infer') return 85;
-    if (t === 'feelings' || t === 'feeling' || t === 'meaning' || t === 'order') return 80;
+    if (t === 'feelings' || t === 'feeling' || t === 'meaning' || t === 'order' || t === 'sequence') return 80;
     return 70;
   }
 
@@ -408,6 +432,7 @@
       tries: new Array(n).fill(0),
       result: new Array(n).fill(null),
       starsEarned: 0,
+      nonImpulsive: 0,
       options: story.questions.map(optionsFor),
       startedAt: new Date().toISOString()
     };
@@ -457,10 +482,12 @@
     var fb = document.getElementById('feedback');
     if (guard) {
       var check = guard.checkTap('opt-' + k);
-      if (check.pause) {
-        fb.className = 'feedback clue';
-        fb.innerHTML = '<span class="tag">✋ Hold on a second</span>' + esc(check.message);
-        fb.hidden = false;
+      if (!check.allow) {
+        if (check.reason === 'rapid') {
+          fb.className = 'feedback clue';
+          fb.innerHTML = '<span class="tag">✋ Take a breath</span>' + esc(check.message || 'Slow down — let\u2019s look together.');
+          fb.hidden = false;
+        }
         return;
       }
     }
@@ -472,10 +499,15 @@
       state.answered = true;
       var first = state.tries[state.i] === 1;
       var g = guard ? guard.finishItem(first) : { ms: 0, impulsive: false };
+      if (!g.impulsive) state.nonImpulsive++;
       var skill = skillForQuestion(q);
+      var skillTag = skillTagForQuestion(q);
       var itemId = story.id + ':' + (q.id || (state.i + 1));
       var meta = {
-        band: 'y1',
+        band: story.band || 'y1',
+        skillTag: skillTag,
+        prompt: q.q,
+        support: 'none',
         effort: effortForQuestion(q),
         stageId: story.id,
         branch: q.part || '',
@@ -487,7 +519,7 @@
         starWon = Stars.win(skill, itemId, meta);
         state.starsEarned += (Stars.lastAward ? Stars.lastAward().stars : 0);
       } else {
-        Stars.miss(skill, itemId, Object.assign({}, meta, { errorType: q.type || 'detail', prompt: q.q }));
+        Stars.miss(skill, itemId, Object.assign({}, meta, { errorType: q.type || 'detail' }));
       }
 
       state.result[state.i] = first ? 'star' : 'done';
@@ -505,7 +537,7 @@
       nextBtn.scrollIntoView({ block: 'nearest' });
       if (autoRead()) Kit.speak((first ? 'Yes! First try! ' : 'Yes, that is right! ') + (q.yes || ''));
     } else {
-      if (guard) guard.recordMiss(q.type || 'detail');
+      if (guard) guard.recordMiss('opt-' + k);
       btn.classList.add('is-wrong');
       btn.disabled = true;
       btn.insertAdjacentHTML('beforeend', '<span class="opt-note">Not this one</span>');
@@ -538,7 +570,7 @@
     state.phase = 'done';
     renderDots();
 
-    var bonus = Stars.done({ kind: 'story', storyId: story.id, tried: n, quiet: true }) || 0;
+    var bonus = Stars.done({ kind: 'story', storyId: story.id, tried: state.nonImpulsive || 0, fullSitting: true, quiet: true }) || 0;
     state.starsEarned += bonus;
 
     var message = firstCount >= n - 2 ? 'Brilliant! You remembered nearly everything.'

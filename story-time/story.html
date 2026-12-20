@@ -204,6 +204,9 @@
       .story-grid { display: block; padding: 0; }
       .quiz-panel { box-shadow: none; border: none; overflow: visible; }
     }
+    html[data-spacious="1"] .q-text { font-size: 1.55rem; line-height: 1.55; letter-spacing: 0.015em; }
+    html[data-spacious="1"] .option { line-height: 1.5; letter-spacing: 0.01em; padding: 14px 18px; }
+    html[data-spacious="1"] .intro-text, html[data-spacious="1"] .feedback { line-height: 1.6; }
   </style>
 </head>
 <body>
@@ -236,13 +239,13 @@
     </section>
   </main>
 
-  <script src="../kit/store.js?v=2"></script>
+  <script src="../kit/store.js?v=3"></script>
   <script src="../kit/stars.js"></script>
   <script>window.Stars = window.Stars || { win: function () { return false; }, miss: function () {}, done: function () { return 0; }, save: function () {}, load: function () { return null; }, total: function () { return 0; }, lastAward: function () { return { stars: 0, effort: 0, charge: 0 }; } };</script>
-  <script src="../kit/hub-core.js?v=2"></script>
-  <script src="../kit/kit.js?v=20"></script>
-  <script src="../kit/curriculum.js?v=8"></script>
+  <script src="../kit/hub-core.js?v=3"></script>
+  <script src="../kit/kit.js?v=21"></script>
+  <script src="../kit/curriculum.js?v=11"></script>
   <script src="../kit/guard.js?v=1"></script>
-  <script src="player.js?v=6"></script>
+  <script src="player.js?v=7"></script>
 </body>
 </html>

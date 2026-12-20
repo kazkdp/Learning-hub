@@ -67,7 +67,14 @@ const htmlFiles = [];
   }
 })('.');
 const kitVersions = JSON.parse(readFileSync('tools/kit-versions.json', 'utf8'));
+const subfolderOwners = new Map(); // "<section>/<subFolder>" -> Set<normPage>
 for (const page of htmlFiles) {
+  const normPage = page.replace(/\\/g, '/').replace(/^\.\//, '');
+  const pageParts = normPage.split('/');
+  const isGamePage = pageParts.length === 2 && pageParts[0] !== 'kit' && pageParts[1] !== 'index.html';
+  const pageSection = isGamePage ? pageParts[0] : '';
+  const pageSlug = isGamePage ? pageParts[1].replace(/\.html$/i, '') : '';
+
   const html = readFileSync(page, 'utf8');
   const loadedKitScripts = [];
   for (const m of html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)=["']([^"':]+\.(?:js|css))(\?[^"']*)?["']/gi)) {
@@ -86,6 +93,24 @@ for (const page of htmlFiles) {
         problems.push(`${page} loads ${norm}${query} (expected ${norm}${want}; run: node tools/bump-versions.mjs)`);
       }
     }
+
+    // Asset ownership & isolation check for game HTML pages (<section>/<slug>.html):
+    // Local JS/CSS may only come from kit/ (including kit/art/) or the game's own <section>/ folder,
+    // and never from another game's private subfolder.
+    if (isGamePage) {
+      const inKit = norm.startsWith('kit/');
+      const inOwnSection = norm.startsWith(pageSection + '/');
+      if (!inKit && !inOwnSection) {
+        problems.push(`${normPage} loads "${norm}" from outside kit/ and ${pageSection}/ — move shared assets to kit/art/ or kit/`);
+      } else if (inOwnSection) {
+        const relParts = norm.slice(pageSection.length + 1).split('/');
+        if (relParts.length > 1) {
+          const subKey = `${pageSection}/${relParts[0]}`;
+          if (!subfolderOwners.has(subKey)) subfolderOwners.set(subKey, new Set());
+          subfolderOwners.get(subKey).add(normPage);
+        }
+      }
+    }
   }
   const kitIdx = loadedKitScripts.indexOf('kit/kit.js');
   if (kitIdx >= 0) {
@@ -98,6 +123,20 @@ for (const page of htmlFiles) {
     const starsIdx = loadedKitScripts.indexOf('kit/stars.js');
     if (storeIdx >= 0 && starsIdx >= 0 && storeIdx > starsIdx) {
       problems.push(`${page} loads kit/store.js after kit/stars.js (store.js must load before stars.js)`);
+    }
+  }
+}
+for (const [subKey, owners] of subfolderOwners.entries()) {
+  if (owners.size > 1) {
+    const subName = subKey.split('/')[1];
+    const ownerList = [...owners].sort();
+    // Allow intentional same-series pages (e.g. school/crayons-quit.html & school/crayons-made-friends.html sharing school/crayons/)
+    const sameSeries = ownerList.every((p) => {
+      const slug = p.split('/')[1].replace(/\.html$/i, '');
+      return slug === subName || slug.startsWith(subName + '-');
+    });
+    if (!sameSeries) {
+      problems.push(`Private subfolder "${subKey}/" is loaded by multiple games (${ownerList.join(', ')}) — move shared assets into kit/art/ or kit/`);
     }
   }
 }

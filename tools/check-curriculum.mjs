@@ -9,6 +9,7 @@
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { runInNewContext } from 'node:vm';
 
 const require = createRequire(import.meta.url);
 const Curriculum = require('../kit/curriculum.js');
@@ -115,9 +116,10 @@ for (const line of listLines) {
   }
 }
 
-// 3. Stage-ID 1-to-1 sync check for every ladder game + card count check for every Knowledge Deck
+// 3. Stage-ID 1-to-1 sync check for every ladder game + card count check for every Knowledge Deck + band check for Comprehension
 let ladderChecked = 0;
 let decksChecked = 0;
+let compChecked = 0;
 
 for (const [act, g] of Object.entries(Curriculum.GAMES)) {
   if (g.kind === 'ladder') {
@@ -160,6 +162,74 @@ for (const [act, g] of Object.entries(Curriculum.GAMES)) {
     } else {
       decksChecked++;
     }
+  } else if (g.kind === 'comprehension') {
+    const minIdx = Curriculum.bandIndex(g.range[0]);
+    const maxIdx = Curriculum.bandIndex(g.range[1]);
+    if (g.storySource) {
+      if (!existsSync(g.storySource)) {
+        problems.push(`${act}: comprehension game missing storySource "${g.storySource}"`);
+        continue;
+      }
+      const code = readFileSync(g.storySource, 'utf8');
+      const ctx = {};
+      try {
+        runInNewContext(code + '\n;this.__STORIES__ = typeof DEFAULT_STORIES !== "undefined" ? DEFAULT_STORIES : null;', ctx);
+      } catch (err) {
+        problems.push(`${act}: failed to parse ${g.storySource}: ${err.message}`);
+        continue;
+      }
+      const stories = ctx.__STORIES__;
+      if (!Array.isArray(stories) || !stories.length) {
+        problems.push(`${act}: ${g.storySource} does not define a non-empty DEFAULT_STORIES array`);
+        continue;
+      }
+      let storyErrs = 0;
+      for (const s of stories) {
+        const b = s && s.band ? String(s.band) : '';
+        const bIdx = Curriculum.bandIndex(b);
+        if (!b || !Curriculum.BANDS.some((x) => x.id === b)) {
+          problems.push(`${act}: story #${s && s.id} in ${g.storySource} has missing or invalid UK band "${b}"`);
+          storyErrs++;
+        } else if (bIdx < minIdx || bIdx > maxIdx) {
+          problems.push(`${act}: story #${s && s.id} band "${b}" is outside game range [${g.range[0]}..${g.range[1]}]`);
+          storyErrs++;
+        }
+      }
+      if (storyErrs === 0) compChecked++;
+    } else if (g.storiesDir) {
+      if (!existsSync(g.storiesDir)) {
+        problems.push(`${act}: comprehension game missing storiesDir "${g.storiesDir}"`);
+        continue;
+      }
+      const jsonFiles = readdirSync(g.storiesDir).filter((f) => f.endsWith('.json')).sort();
+      if (!jsonFiles.length) {
+        problems.push(`${act}: storiesDir "${g.storiesDir}" contains no .json story files`);
+        continue;
+      }
+      let storyErrs = 0;
+      for (const f of jsonFiles) {
+        let s;
+        try {
+          s = JSON.parse(readFileSync(join(g.storiesDir, f), 'utf8'));
+        } catch (err) {
+          problems.push(`${act}: failed to parse ${join(g.storiesDir, f)}: ${err.message}`);
+          storyErrs++;
+          continue;
+        }
+        const b = s && s.band ? String(s.band) : '';
+        const bIdx = Curriculum.bandIndex(b);
+        if (!b || !Curriculum.BANDS.some((x) => x.id === b)) {
+          problems.push(`${act}: ${f} in ${g.storiesDir} has missing or invalid UK band "${b}"`);
+          storyErrs++;
+        } else if (bIdx < minIdx || bIdx > maxIdx) {
+          problems.push(`${act}: ${f} band "${b}" is outside game range [${g.range[0]}..${g.range[1]}]`);
+          storyErrs++;
+        }
+      }
+      if (storyErrs === 0) compChecked++;
+    } else {
+      compChecked++;
+    }
   }
 }
 
@@ -193,5 +263,5 @@ if (problems.length) {
 }
 
 console.log(
-  `OK: Curriculum v${Curriculum.version} synced — ${Object.keys(Curriculum.GAMES).length} games (${ladderChecked} ladders 1-to-1, ${decksChecked} decks), ${Object.keys(Curriculum.OBJECTIVES).length} UK codes, ${Curriculum.AET_BRANCHES.length} AET branches, ${htmlLinksChecked} HTML refs.`
+  `OK: Curriculum v${Curriculum.version} synced — ${Object.keys(Curriculum.GAMES).length} games (${ladderChecked} ladders 1-to-1, ${decksChecked} decks, ${compChecked} comprehension), ${Object.keys(Curriculum.OBJECTIVES).length} UK codes, ${Curriculum.AET_BRANCHES.length} AET branches, ${htmlLinksChecked} HTML refs.`
 );

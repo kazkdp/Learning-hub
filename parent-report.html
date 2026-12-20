@@ -1052,6 +1052,20 @@
         <div class="split-2" id="detailFocusGrid"></div>
       </section>
 
+      <section class="section pr-section" id="detailBandsSection" hidden>
+        <div class="pr-section-head">
+          <div>
+            <h2>Reading Band Breakdown</h2>
+            <p class="pr-note">Per-band accuracy from stories actually played — easier bands never inflate higher band mastery.</p>
+          </div>
+        </div>
+        <div class="lh-card pr-table-card">
+          <div class="lh-table-wrap">
+            <table class="lh-table" id="detailBandsTable"></table>
+          </div>
+        </div>
+      </section>
+
       <section class="pr-section" id="detailStagesSection">
         <div class="pr-section-head">
           <div>
@@ -1096,10 +1110,10 @@
     </div>
   </main>
 
-  <script src="kit/store.js?v=2"></script>
-  <script src="kit/hub-core.js?v=2"></script>
-  <script src="kit/kit.js?v=20"></script>
-  <script src="kit/curriculum.js?v=8"></script>
+  <script src="kit/store.js?v=3"></script>
+  <script src="kit/hub-core.js?v=3"></script>
+  <script src="kit/kit.js?v=21"></script>
+  <script src="kit/curriculum.js?v=11"></script>
   <script>
     (function () {
       'use strict';
@@ -1507,15 +1521,9 @@
         }
       }
 
-      var GAME_EMOJIS = {
-        'maths/addition.html': '➕', 'maths/subtraction.html': '➖', 'maths/more-or-less.html': '⚖️',
-        'maths/time-studio.html': '🕐', 'maths/patterns.html': '🧩', 'maths/tally-charts.html': '📊',
-        'maths/place-value.html': '🧱', 'maths/uk-coins.html': '🪙',
-        'writing/sentence-studio.html': '🧱', 'writing/describing-studio.html': '🎨',
-        'questions/ask-and-find-out.html': '🦉', 'reading/reading-detective.html': '🔍',
-        'story-time/story.html': '📺', 'science/planets.html': '🪐', 'science/habitats.html': '🌿',
-        'geography/world-explorer.html': '🌍'
-      };
+      function gameEmoji(g) {
+        return (g && g.manifest && g.manifest.emoji) || '⭐';
+      }
 
       function renderPlanner(hub) {
         var plan = Kit.getPlan();
@@ -1526,7 +1534,7 @@
 
         sel.innerHTML = Object.keys(hub.games).map(function (act) {
           var g = hub.games[act];
-          return '<option value="' + esc(act) + '">' + esc((GAME_EMOJIS[act] || '⭐') + ' ' + g.section + ' · ' + g.title) + '</option>';
+          return '<option value="' + esc(act) + '">' + esc(gameEmoji(g) + ' ' + g.section + ' · ' + g.title) + '</option>';
         }).join('');
 
         if (!plan || !plan.steps || !plan.steps.length) {
@@ -1600,7 +1608,9 @@
                     ' <span class="tone-muted">(' + esc(rep.currentStage.bandInfo.short) + ')</span>'
                   : rep.deckSummary
                     ? rep.deckSummary.mastered + ' of ' + rep.deckSummary.total + ' cards mastered'
-                    : rep.totalTried + ' items · ' + rep.activeDays.length + ' ' + (rep.activeDays.length === 1 ? 'day' : 'days');
+                    : (rep.kind === 'comprehension' && rep.workingBand)
+                      ? esc(rep.workingBand.name) + ' · ' + rep.totalTried + ' ' + (rep.totalTried === 1 ? 'question' : 'questions')
+                      : rep.totalTried + ' items · ' + rep.activeDays.length + ' ' + (rep.activeDays.length === 1 ? 'day' : 'days');
 
           var focusStr = rep.focusAreas.length
             ? '<span class="lh-chip lh-chip--amber">' + rep.focusAreas.length + ' focus ' + (rep.focusAreas.length === 1 ? 'area' : 'areas') + '</span>'
@@ -1609,10 +1619,14 @@
           var vis = C.chapterVisibility(rep.activity, store);
           var visLabel = vis.autoStatus === 'locked' ? 'Locked' : (vis.readyToRetire ? 'Active · Ready to retire' : 'Active');
           var ov = vis.override || 'auto';
+          var kindLabel = rep.kind === 'ladder' ? 'Ladder'
+            : rep.kind === 'deck' ? 'Knowledge Deck'
+            : rep.kind === 'comprehension' ? 'Comprehension'
+            : 'Standalone';
 
           return '<tr class="clickable" data-open-game="' + esc(rep.activity) + '">' +
             '<td><a href="?game=' + encodeURIComponent(rep.activity) + '" data-open-game="' + esc(rep.activity) + '" style="font-weight:700;color:var(--lh-ink)">' +
-              esc(rep.title) + '</a><div class="item-meta">' + esc(rep.section) + ' · ' + (rep.kind === 'ladder' ? 'Ladder' : rep.kind === 'deck' ? 'Knowledge Deck' : 'Standalone') + '</div></td>' +
+              esc(rep.title) + '</a><div class="item-meta">' + esc(rep.section) + ' · ' + kindLabel + '</div></td>' +
             '<td class="num">' + esc(rangeStr) + '</td>' +
             '<td>' + whereStr + '</td>' +
             '<td class="right num">' + fmtPct(rep.recentPct) + '</td>' +
@@ -1649,10 +1663,14 @@
           var found = (hub.aetBranches || []).filter(function (b) { return b.id === aid; })[0];
           return found ? found.name : aid;
         });
+        var detailKindLabel = rep.kind === 'ladder' ? 'Progressive ladder'
+          : rep.kind === 'deck' ? 'Knowledge deck'
+          : rep.kind === 'comprehension' ? 'Comprehension'
+          : 'Standalone activity';
         document.getElementById('detailMeta').innerHTML =
           '<span>' + esc(rep.section) + '</span>' +
           '<span aria-hidden="true">·</span>' +
-          '<span>' + (rep.kind === 'ladder' ? 'Progressive ladder' : rep.kind === 'deck' ? 'Knowledge deck' : 'Standalone activity') + '</span>' +
+          '<span>' + detailKindLabel + '</span>' +
           (rangeStr ? '<span aria-hidden="true">·</span><span>UK Curriculum: ' + esc(rangeStr) + '</span>' : '') +
           (aetNames.length ? '<span aria-hidden="true">·</span><span>AET: ' + esc(aetNames.join(', ')) + '</span>' : '');
 
@@ -1727,7 +1745,31 @@
           focusSec.hidden = true;
         }
 
-        // Stages table (Ladder games) OR Skills table (Standalone games)
+        // Reading Band Breakdown (Comprehension & band-tracked non-ladder games)
+        var bandsSec = document.getElementById('detailBandsSection');
+        var bandsTbl = document.getElementById('detailBandsTable');
+        if (bandsSec && bandsTbl) {
+          if (!rep.stages.length && !rep.deckSummary && Array.isArray(rep.bandBreakdown) && rep.bandBreakdown.length) {
+            bandsSec.hidden = false;
+            bandsTbl.innerHTML =
+              '<thead><tr><th>UK Band</th><th>Mastery State</th><th class="right">Recent</th><th class="right">All-time</th><th class="right">Questions</th></tr></thead>' +
+              '<tbody>' + rep.bandBreakdown.map(function (b) {
+                var qText = b.first + ' / ' + b.tried + (b.prompted ? ' <span class="tone-muted">(+' + b.prompted + ' clued)</span>' : '');
+                return '<tr>' +
+                  '<td><strong>' + esc(b.bandInfo.name) + '</strong> <span class="tone-muted">(' + esc(b.bandInfo.ks) + ')</span></td>' +
+                  '<td><span class="' + chipClass(b.state.tone) + '">' + esc(b.state.label) + '</span></td>' +
+                  '<td class="right num">' + fmtPct(b.recPct) + '</td>' +
+                  '<td class="right num">' + fmtPct(b.allPct) + '</td>' +
+                  '<td class="right num">' + qText + '</td>' +
+                '</tr>';
+              }).join('') + '</tbody>';
+          } else {
+            bandsSec.hidden = true;
+            bandsTbl.innerHTML = '';
+          }
+        }
+
+        // Stages table (Ladder games) OR Skills table (Comprehension / Standalone games)
         var tbl = document.getElementById('detailStagesTable');
         var sencoToggle = document.getElementById('detailSencoToggle');
         if (rep.stages.length) {
@@ -1759,8 +1801,10 @@
             }).join('') + '</tbody>';
         } else {
           if (sencoToggle) sencoToggle.hidden = true;
-          document.getElementById('detailStagesHeading').textContent = 'Skill & Topic Breakdown';
-          document.getElementById('detailStagesNote').textContent = 'Standalone activity — tracks mastery per skill without a fixed stage ladder.';
+          document.getElementById('detailStagesHeading').textContent = rep.kind === 'comprehension' ? 'Comprehension Skill Breakdown' : 'Skill & Topic Breakdown';
+          document.getElementById('detailStagesNote').textContent = rep.kind === 'comprehension'
+            ? 'Tracks comprehension depth across all stories played while preserving free story choice.'
+            : 'Standalone activity — tracks mastery per skill without a fixed stage ladder.';
           if (rep.skills.length) {
             tbl.innerHTML =
               '<thead><tr><th>Skill / Topic</th><th>Mastery State</th><th class="right">Recent</th><th class="right">All-time</th><th class="right">Items</th></tr></thead>' +
@@ -2003,7 +2047,7 @@
             var stList = (curP && curP.steps) ? curP.steps.slice() : [];
             var already = stList.some(function (x) { return x && !x.done && x.activity === actToAdd; });
             if (!already && stList.length < 4) {
-              stList.push({ activity: actToAdd, href: actToAdd, title: gInfo.title, emoji: GAME_EMOJIS[actToAdd] || '⭐', section: gInfo.section, done: false });
+              stList.push({ activity: actToAdd, href: actToAdd, title: gInfo.title, emoji: gameEmoji(gInfo), section: gInfo.section, done: false });
               Kit.setPlan(stList, { keepUntilDone: !!(curP && curP.keepUntilDone) });
               renderPlanner(hubCache);
               renderLearningStory();
@@ -2065,7 +2109,7 @@
         var cur = Kit.getPlan();
         var steps = (cur && cur.steps) ? cur.steps.slice() : [];
         if (steps.length >= 4) return;
-        steps.push({ activity: act, href: act, title: g.title, emoji: GAME_EMOJIS[act] || '⭐', section: g.section, done: false });
+        steps.push({ activity: act, href: act, title: g.title, emoji: gameEmoji(g), section: g.section, done: false });
         Kit.setPlan(steps, { keepUntilDone: !!(cur && cur.keepUntilDone) });
         renderPlanner(hubCache);
         renderLearningStory();
@@ -2083,14 +2127,14 @@
           if (picked.length < 2 && f.activity && !seen[f.activity] && hubCache.games[f.activity] && isActiveChap(f.activity)) {
             seen[f.activity] = 1;
             var g = hubCache.games[f.activity];
-            picked.push({ activity: f.activity, href: f.activity, title: g.title, emoji: GAME_EMOJIS[f.activity] || '⭐', section: g.section, done: false });
+            picked.push({ activity: f.activity, href: f.activity, title: g.title, emoji: gameEmoji(g), section: g.section, done: false });
           }
         });
         ['maths/addition.html', 'science/planets.html', 'writing/describing-studio.html'].forEach(function (fallback) {
           if (picked.length < 2 && !seen[fallback] && hubCache.games[fallback] && isActiveChap(fallback)) {
             seen[fallback] = 1;
             var g = hubCache.games[fallback];
-            picked.push({ activity: fallback, href: fallback, title: g.title, emoji: GAME_EMOJIS[fallback] || '⭐', section: g.section, done: false });
+            picked.push({ activity: fallback, href: fallback, title: g.title, emoji: gameEmoji(g), section: g.section, done: false });
           }
         });
         if (picked.length < 2) {
@@ -2098,7 +2142,7 @@
             if (picked.length < 2 && !seen[act] && hubCache.games[act] && isActiveChap(act)) {
               seen[act] = 1;
               var g = hubCache.games[act];
-              picked.push({ activity: act, href: act, title: g.title, emoji: GAME_EMOJIS[act] || '⭐', section: g.section, done: false });
+              picked.push({ activity: act, href: act, title: g.title, emoji: gameEmoji(g), section: g.section, done: false });
             }
           });
         }

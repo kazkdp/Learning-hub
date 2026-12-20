@@ -26,11 +26,11 @@ A child who has played one game already knows how every other game starts, shows
 5. **The same help** (§5).
 6. **The same grown-ups button 👪** and panel (§8), in a corner away from the play area. It opens only with a press-and-hold of about a second (mark the button `data-grownups`; `kit/kit.js` does the rest), so a child can't change his stage with one tap (22 Nov 2026: that is how Addition's stage 5 was reached).
 7. **The same voice and sound.** en-GB voice; soft sounds; one sound on/off that follows the shared `sounds` setting; read-aloud follows the shared `readAloud` setting; "reduce motion" is respected.
-8. 🔒 **The same characters** (Kas, 28 Nov 2026: one Ollie). Ollie the owl is the guide in every game: he does the demos, introduces new kinds and celebrates at the end. There is one Ollie, drawn once in `kit/ollie.js` (Sentence Studio rigs him; Ask and Find Out and Patterns use `Ollie.still()`); never draw a new one. Leo, Maya, Milo the cat and Rex the dog are the cast for scenes. Reuse the drawn characters (`writing/sentences/cast.js`, `writing/sentences/friends.js`).
+8. 🔒 **The same characters** (Kas, 28 Nov 2026: one Ollie). Ollie the owl is the guide in every game: he does the demos, introduces new kinds and celebrates at the end. There is one Ollie, drawn once in `kit/ollie.js` (Sentence Studio rigs him; Patterns uses `Ollie.still()`); never draw a new one. Leo, Maya, Milo the cat and Rex the dog are the cast for scenes. Reuse the drawn characters (`kit/art/cast.js`, `kit/art/friends.js`).
 9. **The same saving.** `Stars.save()` / `Stars.load()` only, with `level` (a number) and `label` ("Stage N of M: *name*") so the tiles show where the child is. A game on the ladder gets this from `kit/ladder.js`, which also names stages by id.
 10. 🔒 **No links off the site.** No links to YouTube, Storyline Online or anywhere else. The one exception is Read Along on the home page, which opens Google's Read Along (Kas, 15 Dec 2026); don't switch it off, and don't add others. Credits are plain text. Videos play inside the page in the hub's locked player.
 
-**What may differ between games:** the art and setting (within §2), the puzzle mechanics, the number of stages and levels, and the sitting length when there's a reason (Ask and Find Out uses 8).
+**What may differ between games:** the art and setting (within §2), the puzzle mechanics, the number of stages and levels, and the sitting length when there's a reason.
 
 ## 2. Look and feel
 
@@ -126,7 +126,7 @@ Games not yet on the ladder keep their own `RULES` table at the top of the scrip
 ## 7. Content
 
 - 🔒 Teach something real. Facts must be true and checked; leave out anything unclear. Keep it at a level a primary-school child understands.
-- 🔒 No fun facts after each right answer: they pull the child away from what they are doing (Kas, 22 Nov 2026, after Sentence Studio's "I wonder…" facts). After a right answer: the star, the picture reacts, then on to the next. Where finding something out *is* the task (Ask and Find Out), the answer stays: it is the reward.
+- 🔒 No fun facts after each right answer: they pull the child away from what they are doing (Kas, 22 Nov 2026, after Sentence Studio's "I wonder…" facts). After a right answer: the star, the picture reacts, then on to the next. Where finding something out *is* the task, the answer stays: it is the reward.
 - Choice where it costs nothing: let the child pick the world, the box, the picture.
 - Use the child's interests as topics and worlds where possible.
 - Never the same puzzle twice in a row; mix the kinds; easy kinds come back between harder ones.
@@ -174,7 +174,7 @@ One day parents will sign in and progress will be saved online, for other famili
 
 - Save only through `Stars.win/miss/save/load` (or the ladder). No storage of the game's own; nothing saved that `stars.js` doesn't know about.
 - Every stage has an id that never changes, and every question from a fixed list has an id (`Stars.win('Skill', 'id')`).
-- No personal details in games: no names typed in and kept, no photos, no location. A child's own words (Ask and Find Out's Wonder Jar) stay in the 👪 panel only.
+- No personal details in games: no names typed in and kept, no photos, no location. Any child-typed notes stay in the 👪 panel only.
 - No links off the site and nothing from another site that tracks (🔒 §1).
 
 ## 11. Skill names in use
@@ -186,7 +186,6 @@ Reuse these where a new game practises the same thing.
 | Addition | Counting · Putting together · Taking just enough · One more · Counting on · Counting on: bigger numbers · Turned round · Number bonds · Missing number · Missing number: hidden · Adding without balls |
 | Taking Away | Counting · Taking away · Crossing out · One less · Counting back · Counting back: bigger numbers · Taking away from 10 · Taking away: missing number · Taking away: hidden · Taking away without balls |
 | More or Less | Which has more · More: close numbers · Which has less · Less: close numbers · More or less: mixed · The same · Comparing numbers |
-| Ask and Find Out | Asking what · Asking where · Asking who · Asking why · Using the reason · Asking my own questions · Asking a real person |
 | Sentence Studio | Who and doing · Adding what · Adding where · In, on, under · Word by word · Asking questions · Joining words · Fixing sentences · Saying why |
 | School Work (the Crayons books) | Finding facts · Problems and fixes · Feelings · Pictures and feelings · Who said it · Putting it together |
 | Time Studio | O'clock times · Half past · Quarter past & to · 5-minute intervals · Digital & 12-hour · Elapsed time |

@@ -3,8 +3,20 @@
 // Prints problems (must fix), warnings (worth a look) and the line for list.txt.
 import { readFileSync } from 'node:fs';
 
+const BANDS = ['eyfs', 'y1', 'y2'];
 const PARTS = ['beginning', 'middle', 'end'];
 const TYPES = ['who', 'where', 'when', 'what', 'why', 'feelings'];
+const SKILL_TAGS = new Set(['literal', 'sequence', 'feelings', 'why', 'evidence']);
+function mapSkillTag(q) {
+  if (q && q.skillTag) return String(q.skillTag).toLowerCase();
+  const t = String((q && q.type) || '').toLowerCase();
+  if (t === 'who' || t === 'what' || t === 'where' || t === 'when') return 'literal';
+  if (t === 'sequence' || t === 'order') return 'sequence';
+  if (t === 'feelings' || t === 'feeling') return 'feelings';
+  if (t === 'why' || t === 'how') return 'why';
+  if (t === 'evidence' || t === 'prove') return 'evidence';
+  return '';
+}
 const words = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 
 function check(path) {
@@ -20,6 +32,7 @@ function check(path) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s.id || '')) problems.push('id must be lower-case words joined with hyphens');
   if (!path.endsWith('/' + s.id + '.json') && !path.endsWith(s.id + '.json')) warnings.push(`file name should be ${s.id}.json`);
   if (!s.title) problems.push('title is missing');
+  if (!BANDS.includes(s.band)) problems.push(`band must be one of ${BANDS.join(', ')} (got "${s.band || ''}")`);
   if (!s.intro) problems.push('intro is missing');
   if (!s.source || !s.source.url) problems.push('source.url is missing');
   if (!/^[A-Za-z0-9_-]{11}$/.test(s.youtube || '')) warnings.push('youtube ID missing or not 11 characters: the video will not show');
@@ -44,6 +57,8 @@ function check(path) {
       lastPart = Math.max(lastPart, p);
     }
     if (!TYPES.includes(q.type)) problems.push(`${n}: type must be one of ${TYPES.join(', ')}`);
+    const tag = mapSkillTag(q);
+    if (!SKILL_TAGS.has(tag)) problems.push(`${n}: maps to invalid skillTag "${tag}"`);
     if (!q.q) problems.push(`${n}: question text missing`);
     else if (words(q.q) > 15) warnings.push(`${n}: question is ${words(q.q)} words (limit 15)`);
     if (!Array.isArray(q.options) || q.options.length !== 3) { problems.push(`${n}: needs exactly 3 answers`); return; }

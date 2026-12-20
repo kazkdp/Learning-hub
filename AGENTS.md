@@ -40,7 +40,6 @@ Rules live in those files only. Don't copy them here.
 | Tallies and Bar Charts | `maths/tally-charts.html` |
 | Sentence Studio | `writing/sentence-studio.html`, `writing/sentences/` |
 | Describing Studio | `writing/describing-studio.html`, `writing/adjectives/` |
-| Ask and Find Out | `questions/ask-and-find-out.html`, `questions/ask/` |
 | Reading Detective | `reading/reading-detective.html`, `reading/stories.js` |
 | Solar System · Living Things & Habitats | `science/planets.html`, `science/planets-data.js` · `science/habitats.html`, `science/habitats-data.js` |
 | World Explorer | `geography/world-explorer.html`, `geography/world-data.js` |
@@ -49,18 +48,26 @@ Rules live in those files only. Don't copy them here.
 
 Add a row when you add a game.
 
+## Clean folder & asset ownership rules
+
+- **Shared code** → `kit/`
+- **Shared artwork / characters used by 2+ games** → `kit/art/` (`kit/art/cast.js`, `kit/art/things.js`, `kit/art/friends.js`, section artwork; `friends.js` needs `kit/ollie.js` loaded before it)
+- **Shared hub voice** → `kit/audio/`
+- **Every new game** → `<section>/<slug>.html` + one private folder `<section>/<slug>/` holding all of its own data, scripts, images, and audio. Deleting a game should only ever touch that HTML file, its private folder, `list.txt`, and `kit/curriculum.js`.
+- **Never cross-import another game's private folder** (enforced automatically by `tools/check-all.mjs`).
+- **Existing game HTML URLs stay unchanged** so saved `localStorage` progress keys are never broken.
+
 ## Shared files: a change here reaches other games
 
-- `kit/` (every game), `my-stars.html`, `index.html`, the section `index.html` pages, `tools/`.
-- `writing/sentences/cast.js`, `things.js` and `friends.js`: used by Sentence Studio **and** Describing Studio. `friends.js` needs `kit/ollie.js` loaded before it.
+- `kit/` (including `kit/art/` and `kit/audio/`), `my-stars.html`, `parent-report.html`, `index.html`, the section `index.html` pages, `tools/`.
 - `list.txt`: add or change only your own game's line.
 
 When you change a shared file:
 
 1. Put it in its own commit and say in the message which games it touches.
-2. Find every page that loads it (`grep -rn "friends.js" --include=*.html .`) and raise its `?v=N` on all of them. `kit/stars.js` has no number on purpose.
+2. Run `node tools/bump-versions.mjs kit/<file>` (e.g. `node tools/bump-versions.mjs kit/art/friends.js`) to bump `tools/kit-versions.json` and sync `?v=N` across all HTML pages. `kit/stars.js` has no number on purpose.
 3. Open every one of those games and play a few questions, not only yours.
-4. Keep what's already there working. `Stars.win / miss / done / save / load / total` are never renamed or removed, stage ids never change, and `kit/kit.js` and `kit/stars.js` keep the record the same way, so change them together.
+4. Keep what's already there working. `Stars.win / miss / done / save / load / total` are never renamed or removed, stage ids never change, and `kit/store.js`, `kit/kit.js` and `kit/stars.js` keep the record the same way.
 
 ## Before it goes live
 

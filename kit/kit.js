@@ -763,12 +763,25 @@
     var d = new Date();
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
+  function filterValidPlanSteps(plan) {
+    if (!plan || !Array.isArray(plan.steps)) return null;
+    var games = window.Curriculum && window.Curriculum.GAMES ? window.Curriculum.GAMES : null;
+    var steps = plan.steps.filter(function (st) {
+      if (!st || !st.activity || !st.title) return false;
+      if (!games) return true;
+      var key = String(st.activity).replace(/^\/+/, '').split(/[?#]/)[0];
+      return Object.prototype.hasOwnProperty.call(games, key);
+    });
+    if (!steps.length) return null;
+    return Object.assign({}, plan, { steps: steps });
+  }
   function getPlan() {
     var raw = setting('plan:today');
-    if (window.HubCore && HubCore.normalizePlan) return HubCore.normalizePlan(raw);
+    var games = window.Curriculum && window.Curriculum.GAMES ? window.Curriculum.GAMES : null;
+    if (window.HubCore && HubCore.normalizePlan) return HubCore.normalizePlan(raw, undefined, games);
     if (!raw || typeof raw !== 'object' || !Array.isArray(raw.steps) || !raw.steps.length) return null;
     if (!raw.keepUntilDone && raw.date && raw.date !== isoDay()) return null;
-    return raw;
+    return filterValidPlanSteps(raw);
   }
   function setPlan(steps, opts) {
     opts = opts || {};
@@ -806,8 +819,7 @@
     'Science': 'sage',
     'Geography': 'sage',
     'Writing': 'clay',
-    'School Work': 'clay',
-    'Questions': 'lavender'
+    'School Work': 'clay'
   };
 
   function isUiKitMode() {
@@ -817,7 +829,7 @@
   function renderNowNext(hostId) {
     var host = typeof hostId === 'string' ? document.getElementById(hostId) : hostId;
     if (!host) return;
-    var plan = getPlan();
+    var plan = filterValidPlanSteps(getPlan());
     if (!plan || !plan.steps || !plan.steps.length) {
       host.innerHTML = '';
       host.hidden = true;

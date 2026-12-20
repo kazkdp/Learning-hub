@@ -234,7 +234,6 @@
       goal: 'Literal retrieval & social questions to Functional Reading & GCSE comparison',
       chapters: [
         { activity: 'story-time/story.html',         title: 'Story Time',        range: ['eyfs', 'y2'], live: true },
-        { activity: 'questions/ask-and-find-out.html', title: 'Ask and Find Out', range: ['eyfs', 'y2'], live: true },
         { activity: 'reading/reading-detective.html', title: 'Reading Detective', range: ['y1', 'y4'],   live: true },
         { activity: null, title: 'Inference, Text Evidence & Functional Reading', range: ['y4', 'entry'], live: false },
         { activity: null, title: 'KS3 & GCSE Unseen Comprehension', range: ['ks3', 'gcse-h'], live: false }
@@ -269,6 +268,7 @@
   var GAMES = {
     'maths/addition.html': {
       title: 'Addition',
+      emoji: '➕',
       section: 'Maths',
       pathway: 'maths-number',
       kind: 'ladder',
@@ -296,6 +296,7 @@
 
     'maths/subtraction.html': {
       title: 'Taking Away',
+      emoji: '➖',
       section: 'Maths',
       pathway: 'maths-number',
       kind: 'ladder',
@@ -322,6 +323,7 @@
 
     'maths/more-or-less.html': {
       title: 'More or Less',
+      emoji: '⚖️',
       section: 'Maths',
       pathway: 'maths-number',
       kind: 'ladder',
@@ -345,6 +347,7 @@
 
     'maths/time-studio.html': {
       title: 'Time Studio',
+      emoji: '🕐',
       section: 'Maths',
       pathway: 'maths-measure-data',
       kind: 'ladder',
@@ -375,6 +378,7 @@
 
     'writing/sentence-studio.html': {
       title: 'Sentence Studio',
+      emoji: '🧱',
       section: 'Writing',
       pathway: 'english-writing',
       kind: 'ladder',
@@ -399,6 +403,7 @@
 
     'writing/describing-studio.html': {
       title: 'Describing Studio',
+      emoji: '🎨',
       section: 'Writing',
       pathway: 'english-writing',
       kind: 'ladder',
@@ -426,6 +431,7 @@
 
     'maths/patterns.html': {
       title: 'Patterns',
+      emoji: '🧩',
       section: 'Maths',
       pathway: 'maths-measure-data',
       kind: 'standalone',
@@ -438,6 +444,7 @@
 
     'maths/tally-charts.html': {
       title: 'Tallies and Bar Charts',
+      emoji: '📊',
       section: 'Maths',
       pathway: 'maths-measure-data',
       kind: 'standalone',
@@ -450,34 +457,25 @@
 
     'reading/reading-detective.html': {
       title: 'Reading Detective',
+      emoji: '🔍',
       section: 'Reading',
       pathway: 'english-reading',
-      kind: 'standalone',
+      kind: 'comprehension',
+      storySource: 'reading/stories.js',
       range: ['y1', 'y4'],
       ukCode: 'DfE-Y3-R-Ev',
       aet: ['aet-social', 'aet-comm', 'aet-pfa'],
       nextChapter: 'Inference, Text Evidence & Functional Reading (Year 4–Entry)',
-      summary: '100 short stories practising literal retrieval, how/why questions, characters’ feelings and tapping the sentence that proves the answer.'
-    },
-
-    'questions/ask-and-find-out.html': {
-      title: 'Ask and Find Out',
-      section: 'Questions',
-      pathway: 'english-reading',
-      kind: 'standalone',
-      range: ['eyfs', 'y2'],
-      ukCode: 'EYFS-R-Talk',
-      aet: ['aet-comm', 'aet-social'],
-      feedsInto: ['reading/reading-detective.html'],
-      nextChapter: 'Reading Detective (Year 1–4)',
-      summary: 'Practises choosing what, where, who and why questions to uncover real answers and build functional social curiosity.'
+      summary: '100 short stories practising literal retrieval, story order, how/why questions, characters’ feelings and tapping the sentence that proves the answer.'
     },
 
     'story-time/story.html': {
       title: 'Story Time',
+      emoji: '📺',
       section: 'Story Time',
       pathway: 'english-reading',
-      kind: 'standalone',
+      kind: 'comprehension',
+      storiesDir: 'story-time/stories',
       range: ['eyfs', 'y2'],
       ukCode: 'DfE-Y1-R-Ret',
       aet: ['aet-comm', 'aet-social'],
@@ -488,9 +486,10 @@
 
     'school/crayons-quit.html': {
       title: 'The Day the Crayons Quit',
+      emoji: '🖍️',
       section: 'School Work',
       pathway: 'english-reading',
-      kind: 'standalone',
+      kind: 'comprehension',
       range: ['y1', 'y3'],
       ukCode: 'DfE-Y2-R-Inf',
       aet: ['aet-social', 'aet-comm'],
@@ -499,9 +498,10 @@
 
     'school/crayons-made-friends.html': {
       title: 'The Day the Crayons Made Friends',
+      emoji: '🤝',
       section: 'School Work',
       pathway: 'english-reading',
-      kind: 'standalone',
+      kind: 'comprehension',
       range: ['y1', 'y3'],
       ukCode: 'DfE-Y2-R-Inf',
       aet: ['aet-social', 'aet-comm'],
@@ -510,6 +510,7 @@
 
     'science/planets.html': {
       title: 'Solar System Explorer',
+      emoji: '🪐',
       section: 'Science',
       pathway: 'science',
       kind: 'deck',
@@ -525,6 +526,7 @@
 
     'geography/world-explorer.html': {
       title: 'World Explorer',
+      emoji: '🌍',
       section: 'Geography',
       pathway: 'geography',
       kind: 'deck',
@@ -540,6 +542,7 @@
 
     'maths/place-value.html': {
       title: 'Place Value & Bar Models',
+      emoji: '🧱',
       section: 'Maths',
       pathway: 'maths-number',
       kind: 'ladder',
@@ -563,6 +566,7 @@
 
     'maths/uk-coins.html': {
       title: 'UK Coins & Shopping',
+      emoji: '🪙',
       section: 'Maths',
       pathway: 'maths-measure-data',
       kind: 'ladder',
@@ -584,6 +588,7 @@
 
     'science/habitats.html': {
       title: 'Living Things & Habitats',
+      emoji: '🌿',
       section: 'Science',
       pathway: 'science',
       kind: 'deck',
@@ -958,7 +963,68 @@
       }
     }
 
-    if (!workingBand && manifest && totalTried > 0) {
+    var bandBreakdown = [];
+    if (!stages.length && !deckSummary) {
+      var rawBands = {};
+      var hasAnalyticsBands = !!(analyticsAll && analyticsAll.bands && typeof analyticsAll.bands === 'object' && Object.keys(analyticsAll.bands).length > 0);
+      if (hasAnalyticsBands) {
+        Object.keys(analyticsAll.bands).forEach(function (bk) {
+          var bv = analyticsAll.bands[bk];
+          if (!bv || !BAND_MAP[bk]) return;
+          rawBands[bk] = {
+            t: Number(bv.t) || 0,
+            f: Number(bv.f) || 0,
+            recent: Array.isArray(bv.recent) ? bv.recent.slice(-20) : [],
+            imp: Number(bv.imp) || 0,
+            prompted: Number(bv.prompted) || 0
+          };
+        });
+      } else {
+        gameResults.forEach(function (r) {
+          (r.items || []).forEach(function (it) {
+            if (!it || !it.band) return;
+            var bk = String(it.band).trim().toLowerCase();
+            if (!BAND_MAP[bk]) return;
+            var b = rawBands[bk] || (rawBands[bk] = { t: 0, f: 0, recent: [], imp: 0, prompted: 0 });
+            if (it.impulsive) { b.imp++; return; }
+            if (it.support === 'prompted' || it.support === 'assisted') { b.prompted++; return; }
+            b.t++;
+            if (it.firstTry) b.f++;
+            b.recent.push(it.firstTry ? 1 : 0);
+            if (b.recent.length > 20) b.recent.shift();
+          });
+        });
+      }
+
+      var workingBand3 = null;
+      var workingBand1 = null;
+      BANDS.forEach(function (bDef) {
+        var bv = rawBands[bDef.id];
+        if (!bv || (bv.t === 0 && bv.prompted === 0)) return;
+        var recPct = bv.recent.length ? Math.round(100 * bv.recent.reduce(function (a, x) { return a + (x ? 1 : 0); }, 0) / bv.recent.length) : null;
+        var allPct = bv.t ? Math.round(100 * bv.f / bv.t) : null;
+        var effPct = recPct != null ? recPct : allPct;
+        var st = masteryState({ tried: bv.t, first: bv.f, recent: bv.recent, days: Object.keys(daySet).length });
+        bandBreakdown.push({
+          band: bDef.id,
+          bandInfo: bDef,
+          tried: bv.t,
+          first: bv.f,
+          prompted: bv.prompted,
+          allPct: allPct,
+          recPct: recPct,
+          state: st
+        });
+        if (bv.t >= 6 && effPct != null && effPct >= 80) highestSecureBand = bDef.id;
+        if (bv.t >= 3) workingBand3 = bDef.id;
+        else if (bv.t >= 1) workingBand1 = bDef.id;
+      });
+      if (workingBand3 || workingBand1) {
+        workingBand = workingBand3 || workingBand1;
+      }
+    }
+
+    if (!workingBand && manifest && manifest.kind !== 'comprehension' && !bandBreakdown.length && totalTried > 0) {
       var overallPct = totalTried ? Math.round(100 * totalFirst / totalTried) : 0;
       workingBand = overallPct >= 80 ? manifest.range[1] : manifest.range[0];
       if (overallPct >= 80 && totalTried >= 10) highestSecureBand = manifest.range[1];
@@ -1093,6 +1159,17 @@
       headline = 'Recognises ' + deckSummary.known + ' of ' + deckSummary.total + ' cards confidently' +
         (deckSummary.mastered ? ' (' + deckSummary.mastered + ' in solid long-term memory).' : '.') +
         (focusAreas.length ? ' Gently revisiting: ' + focusAreas.map(function (f) { return f.name; }).slice(0, 3).join(', ') + '.' : '');
+    } else if (manifest && manifest.kind === 'comprehension') {
+      var compPct = recentPct != null ? recentPct : allTimePct;
+      if (workingBand && totalTried > 0) {
+        headline = 'Reading ' + bandInfo(workingBand).name + ' stories (' + compPct + '% right first time across ' + totalTried + ' ' +
+          (totalTried === 1 ? 'question' : 'questions') +
+          (highestSecureBand ? ' · secure up to ' + bandInfo(highestSecureBand).name : '') + ').';
+      } else if (totalTried > 0) {
+        headline = (allTimePct != null ? allTimePct + '% right first time across ' + totalTried + ' ' + (totalTried === 1 ? 'question' : 'questions') : 'In progress') + '.';
+      } else {
+        headline = 'Opened and exploring stories — comprehension mastery appears as independent questions are answered.';
+      }
     } else {
       headline = (allTimePct != null ? allTimePct + '% right first time across ' + totalTried + ' items' : 'In progress') +
         (activeDays.length ? ' on ' + activeDays.length + (activeDays.length === 1 ? ' day.' : ' days.') : '.');
@@ -1152,6 +1229,7 @@
       lastPlayedAt: lastPlayedAt,
       sittings: gameResults.length,
       stages: stages,
+      bandBreakdown: bandBreakdown,
       masteredCount: deckSummary ? deckSummary.mastered : masteredCount,
       deckSummary: deckSummary,
       focusAreas: focusAreas,
@@ -2197,7 +2275,7 @@
   }
 
   var api = {
-    version: 8,
+    version: 11,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
