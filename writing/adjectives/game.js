@@ -1306,7 +1306,8 @@
       phase: needsPreview ? 'preview' : 'build',
       demo: !!p.demo,
       lock: 0,
-      idle: 0
+      idle: 0,
+      idlePrompted: false
     };
     remember(p.recentKey || p.id);
     renderStage(false);
@@ -1804,7 +1805,11 @@
     const clean = T.mistakes === 0;
     if (!T.demo) {
       const gRes = guard ? guard.finishItem(clean) : { ms: null, impulsive: false };
-      const meta = diagMeta({ ms: gRes.ms, impulsive: !!gRes.impulsive });
+      const meta = diagMeta({
+        ms: gRes.ms,
+        impulsive: !!gRes.impulsive,
+        support: clean ? (T.idlePrompted ? 'prompted' : 'none') : undefined
+      });
       if (clean) {
         try { Stars.win(P.skill, meta); } catch (e) {}
       } else {
@@ -2176,7 +2181,8 @@
   function showEnd() {
     stopTalk();
     stopIdle();
-    try { Stars.done(); } catch (e) {}
+    const sitTarget = ladder && ladder.RULES && ladder.RULES.sitting ? ladder.RULES.sitting : 10;
+    try { Stars.done({ kind: 'sitting', fullSitting: true, targetSitting: sitTarget }); } catch (e) {}
     const n = sittingBuilt.length;
     $('endTitle').textContent = `That’s ${n} puzzle${n === 1 ? '' : 's'}! 🎉`;
     $('endLine').textContent = 'Have a rest, or keep going.';
@@ -2199,6 +2205,7 @@
     idleTimer = setTimeout(() => {
       if (!alive(g) || !T || T.demo || T.phase !== 'build' || anyCardOpen()) return;
       T.idle++;
+      T.idlePrompted = true;
       if (P.mode === 'contrast' || P.mode === 'grid2' || P.mode === 'detective') {
         const s = $('strip');
         if (s) { s.classList.remove('ask'); void s.offsetWidth; s.classList.add('ask'); }

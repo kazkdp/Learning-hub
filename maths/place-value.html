@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../kit/kit.css?v=9">
+<link rel="stylesheet" href="../kit/kit.css?v=10">
 <style>
   body.studio-mode {
     min-height: 100vh;
@@ -455,12 +455,12 @@
     <div class="gp-body" id="gpBody"></div>
   </dialog>
 
-<script src="../kit/store.js?v=3"></script>
+<script src="../kit/store.js?v=4"></script>
 <script src="../kit/stars.js"></script>
 <script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
-<script src="../kit/hub-core.js?v=3"></script>
-<script src="../kit/kit.js?v=21"></script>
-<script src="../kit/curriculum.js?v=11"></script>
+<script src="../kit/hub-core.js?v=5"></script>
+<script src="../kit/kit.js?v=22"></script>
+<script src="../kit/curriculum.js?v=13"></script>
 <script src="../kit/ladder.js?v=6"></script>
 <script src="../kit/guard.js?v=1"></script>
 <script src="../kit/ollie.js?v=1"></script>
@@ -478,7 +478,7 @@
     stages: PV.STAGES,
     words: { item: 'puzzle', items: 'puzzles', expert: 'Place Value & Bar Models' }
   });
-  const guard = window.Guard.create({ settleMs: 650, rapidCount: 4, rapidWindowMs: 2200 });
+  const guard = window.Guard.create({ rules: { settleMs: 650, rapidCount: 4, rapidWindowMs: 2200 } });
 
   let plan = null;
   let item = null;
@@ -488,8 +488,10 @@
   let buildTens = 0;
   let buildOnes = 0;
   let hadImpulsive = false;
+  let idlePrompted = false;
   let resetArmed = false;
   let autoNextTimer = null;
+  let idleTimer = null;
   let demoTimers = [];
 
   const cardView = $('#cardView');
@@ -510,8 +512,21 @@
 
   function clearTimers() {
     if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+    if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
     demoTimers.forEach((t) => clearTimeout(t));
     demoTimers = [];
+  }
+
+  function armIdle() {
+    if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
+    if (locked || demoMode || !item) return;
+    idleTimer = setTimeout(() => {
+      if (locked || demoMode || !item || playView.hidden) return;
+      idlePrompted = true;
+      setFeedback(item.tip || 'Take your time — look closely at the blocks.', 'tip');
+      say(item.prompt);
+      armIdle();
+    }, 12000);
   }
 
   function say(text) {
@@ -617,8 +632,8 @@
     renderHud();
 
     if (plan.card === 'end') {
-      const gained = Stars.done();
       const total = ladder.RULES.sitting;
+      Stars.done({ kind: 'sitting', fullSitting: true, targetSitting: total });
       showCard(
         `That's ${total} puzzles! 🎉`,
         'Have a rest, or keep going.',
@@ -662,6 +677,7 @@
     item = PV.makeItem(plan.stage - 1, plan.step);
     misses = 0;
     hadImpulsive = false;
+    idlePrompted = false;
     locked = false;
     buildTens = 0;
     buildOnes = 0;
@@ -669,6 +685,7 @@
     renderItem(item, false);
     setFeedback('', '');
     if (Kit.setting('readAloud', false)) say(item.prompt);
+    armIdle();
   }
 
   function renderBuildVisual(it) {
@@ -726,26 +743,40 @@
         <button type="button" class="b-check" id="checkBuild"${isDemo ? ' disabled' : ''}>Check ✓</button>
       </div>`;
       if (!isDemo) {
-        $('#plusTen').addEventListener('click', () => { if (locked) return; if (buildTens < 9) { buildTens++; renderBuildVisual(it); Kit.chime(false); } });
-        $('#minusTen').addEventListener('click', () => { if (locked) return; if (buildTens > 0) { buildTens--; renderBuildVisual(it); } });
-        $('#plusOne').addEventListener('click', () => { if (locked) return; if (buildOnes < 9) { buildOnes++; renderBuildVisual(it); Kit.chime(false); } });
-        $('#minusOne').addEventListener('click', () => { if (locked) return; if (buildOnes > 0) { buildOnes--; renderBuildVisual(it); } });
+        $('#plusTen').addEventListener('click', () => { if (locked) return; if (buildTens < 9) { buildTens++; renderBuildVisual(it); Kit.chime(false); armIdle(); } });
+        $('#minusTen').addEventListener('click', () => { if (locked) return; if (buildTens > 0) { buildTens--; renderBuildVisual(it); armIdle(); } });
+        $('#plusOne').addEventListener('click', () => { if (locked) return; if (buildOnes < 9) { buildOnes++; renderBuildVisual(it); Kit.chime(false); armIdle(); } });
+        $('#minusOne').addEventListener('click', () => { if (locked) return; if (buildOnes > 0) { buildOnes--; renderBuildVisual(it); armIdle(); } });
         $('#checkBuild').addEventListener('click', checkBuilder);
       }
     }
+  }
+
+  function itemMeta(extra) {
+    const st = plan ? ladder.S(plan.stage) : null;
+    const cStage = (window.Curriculum && st && typeof Curriculum.stageMeta === 'function')
+      ? Curriculum.stageMeta('maths/place-value.html', st.id) : null;
+    return Object.assign({
+      stageId: st ? st.id : undefined,
+      band: cStage ? cStage.band : undefined,
+      branch: cStage ? cStage.branch : undefined,
+      effort: item ? item.effort : undefined,
+      prompt: item ? item.prompt : undefined,
+      impulsive: hadImpulsive || undefined
+    }, extra || {});
   }
 
   function bindChoiceButtons() {
     document.querySelectorAll('.choice-btn, .cmp-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (locked || demoMode || btn.disabled) return;
-        const g = guard.checkTap();
-        if (g.blocked) {
-          hadImpulsive = true;
-          setFeedback(g.message || "Slow down — let's look together.", 'calm');
-          say("Slow down — let's look together.");
+        const g = guard.checkTap(btn.dataset.val);
+        if (!g.ok) {
+          if (g.reason === 'rapid' || g.impulsive) hadImpulsive = true;
+          if (g.message) { setFeedback(g.message, 'calm'); say(g.message); }
           return;
         }
+        armIdle();
         const val = Number(btn.dataset.val);
         if (val === item.answer) {
           handleWin(btn);
@@ -758,19 +789,20 @@
 
   function checkBuilder() {
     if (locked || demoMode) return;
-    const g = guard.checkTap();
-    if (g.blocked) {
-      hadImpulsive = true;
-      setFeedback(g.message || "Slow down — let's look together.", 'calm');
-      say("Slow down — let's look together.");
+    const g = guard.checkTap('check');
+    if (!g.ok) {
+      if (g.reason === 'rapid' || g.impulsive) hadImpulsive = true;
+      if (g.message) { setFeedback(g.message, 'calm'); say(g.message); }
       return;
     }
+    armIdle();
     const cur = buildTens * 10 + buildOnes;
     if (cur === item.target) {
       handleWin($('#checkBuild'));
     } else {
       misses++;
-      if (misses === 1) Stars.miss(item.skill);
+      guard.recordMiss('build');
+      if (misses === 1) Stars.miss(item.skill, item.id, itemMeta({ errorType: 'build-value' }));
       Kit.softThud && Kit.softThud();
       const hint = cur < item.target ? `You made ${cur} — add a little more. ${item.tip}` : `You made ${cur} — take a little off. ${item.tip}`;
       setFeedback(hint, 'tip');
@@ -786,23 +818,29 @@
 
   function handleWin(el) {
     locked = true;
+    clearTimers();
     if (el) el.classList.add('is-right');
     if (item.kind === 'bar-whole' || item.kind === 'bar-missing') {
       visualStage.innerHTML = PV.barModelSVG(item.whole, item.partA, item.partB, item.missing, true);
     }
     const clean = misses === 0;
+    const gRes = guard.finishItem(clean);
+    if (gRes && gRes.impulsive) hadImpulsive = true;
+    const support = clean ? (idlePrompted ? 'prompted' : 'none') : undefined;
+    const meta = itemMeta({ el, ms: gRes && gRes.ms || undefined, support });
     if (clean) {
-      Stars.win(item.skill, item.id, { effort: item.effort, el });
+      Stars.win(item.skill, item.id, meta);
     }
     setFeedback(clean ? 'Spot on!' : `Yes — the answer is ${item.answer}.`, 'good');
-    finishItem(clean);
+    finishItem(clean, meta);
   }
 
   function handleMiss(btn) {
     misses++;
     btn.disabled = true;
     btn.classList.add('is-wrong');
-    if (misses === 1) Stars.miss(item.skill);
+    guard.recordMiss(btn.dataset.val);
+    if (misses === 1) Stars.miss(item.skill, item.id, itemMeta({ errorType: item.kind || 'choice' }));
     Kit.softThud && Kit.softThud();
     if (misses === 1) {
       setFeedback(item.tip, 'tip');
@@ -818,9 +856,10 @@
     }
   }
 
-  function finishItem(clean) {
+  function finishItem(clean, meta) {
     locked = true;
-    ladder.result(plan, clean, { impulsive: hadImpulsive });
+    clearTimers();
+    ladder.result(plan, clean, meta || itemMeta());
     renderHud();
     autoNextTimer = setTimeout(() => nextStep(), 1350);
   }

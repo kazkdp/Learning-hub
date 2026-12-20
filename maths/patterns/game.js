@@ -22,7 +22,8 @@
   const { WORLDS, KINDS, LADDER, kindOf } = PW;
   const TOP = LADDER.length;
   const ACTIVITY = 'maths/patterns.html', TITLE = 'Patterns', SECTION = 'Maths';
-  const PROGRESS_KEY = 'progress:' + ACTIVITY, SITTING = 10;
+  const PROGRESS_KEY = 'progress:' + ACTIVITY;
+  const sittingLen = () => (window.Kit && typeof Kit.sittingLength === 'function' ? Kit.sittingLength() : 10);
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => Kit.esc(String(s));
@@ -37,7 +38,7 @@
   const themesOn = () => PW.ALL_THEMES.filter(t => SET.themes[t] !== false);
   PW.setThemes(themesOn());
   const autoRead = () => Kit.setting('readAloud') === true;
-  const motionOK = () => !SET.calm && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const motionOK = () => !SET.calm && document.documentElement.dataset.calm !== '1' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---------- sounds: soft tones, notes from one friendly scale ---------- */
   let actx = null;
@@ -73,7 +74,37 @@
     rules: { settleMs: 420, missLockMs: 650, rapidCount: 4, rapidWindowMs: 1300, calmPauseMs: 1500 },
     onCalmReset(info) { setMsg(info.message || 'Slow down — take your time to look.', 'info'); }
   }) : null;
-  const WORLD_BAND = ['eyfs', 'y1', 'y1', 'y2', 'y2', 'y3', 'y3', 'y4'];
+  const EYFS_KINDS = new Set(['copy']);
+  const SIMPLE_REPEAT_KINDS = new Set(['next', 'carry', 'ringNext', 'ringFinish']);
+  const Y1_KINDS = new Set([
+    'next', 'carry', 'missing', 'gaps', 'unit', 'bit', 'is', 'fix', 'same', 'letters', 'make', 'own',
+    'ringNext', 'ringMissing', 'ringFinish', 'ringFix', 'ringJoin', 'ringCount'
+  ]);
+  const Y2_KINDS = new Set([
+    'order', 'grow', 'growMissing', 'growBuild', 'growAdd', 'growCount', 'growTable',
+    'size', 'turnNext', 'turnMissing', 'flipNext', 'mirrorWhich', 'mirrorFinish', 'mirrorLine',
+    'tileMissing', 'tileGaps', 'tileFinish', 'tileFix', 'tileRow', 'tileMotif'
+  ]);
+  const Y3_KINDS = new Set([
+    'numNext', 'numMissing', 'numFix', 'gridNext', 'gridShape', 'special',
+    'machineOut', 'machineRule', 'machineIn', 'ruleFind', 'ruleUse', 'twoStep', 'nth',
+    'far', 'growFar', 'growRule',
+    'matrixLatin', 'matrixTwo', 'oddOne', 'analogy', 'twoThings'
+  ]);
+  function bandForPuzzle(pz, plan) {
+    const kind = pz && pz.kind ? pz.kind : '';
+    if (EYFS_KINDS.has(kind)) return 'eyfs';
+    if (SIMPLE_REPEAT_KINDS.has(kind)) {
+      const L = plan && LADDER[plan.lvl - 1];
+      const units = L && L.p && Array.isArray(L.p.units) ? L.p.units : null;
+      if (units && units.length > 0 && units.every(u => u === 'AB' || u === 'AABB')) return 'eyfs';
+      return 'y1';
+    }
+    if (Y3_KINDS.has(kind)) return 'y3';
+    if (Y2_KINDS.has(kind)) return 'y2';
+    if (Y1_KINDS.has(kind)) return 'y1';
+    return ['eyfs', 'y1', 'y2', 'y2', 'y3', 'y3', 'y2', 'y3'][pz ? pz.w : 1] || 'y1';
+  }
   const WORLD_EFFORT = [45, 60, 65, 80, 85, 100, 100, 120];
 
   /* ---------- progress ---------- */
@@ -118,7 +149,7 @@
   /* ---------- a sitting and planning the next puzzle ---------- */
   let session = null;
   function newSession() {
-    session = { id: 'pat-' + Date.now().toString(36), startedAt: new Date().toISOString(), count: 0, firstTry: 0, stars: 0, dots: [], frontier: 0, needReview: false };
+    session = { id: 'pat-' + Date.now().toString(36), startedAt: new Date().toISOString(), count: 0, nonImpulsive: 0, firstTry: 0, stars: 0, dots: [], frontier: 0, needReview: false };
   }
   function paramsFor(lvl, e, help) {
     let p = Object.assign({}, LADDER[lvl - 1].p, typeof e === 'object' ? e : {});
@@ -191,14 +222,15 @@
     const showDots = screenNow === 'play' || screenNow === 'summary';
     $('#dots').hidden = !showDots;
     if (showDots && session) {
+      const sit = sittingLen();
       let d = '';
-      for (let i = 0; i < SITTING; i++) {
+      for (let i = 0; i < sit; i++) {
         const s = session.dots[i];
         d += s === 'star' ? `<li class="dot star">${A.starIcon(24)}</li>` : s === 'soft' ? '<li class="dot soft"><span></span></li>'
           : i === session.count && screenNow === 'play' ? `<li class="dot now">${i + 1}</li>` : '<li class="dot"><span></span></li>';
       }
       $('#dots').innerHTML = d;
-      $('#dots').setAttribute('aria-label', `Puzzle ${Math.min(session.count + 1, SITTING)} of ${SITTING} in this sitting`);
+      $('#dots').setAttribute('aria-label', `Puzzle ${Math.min(session.count + 1, sit)} of ${sit} in this sitting`);
     }
     $('#sound-btn').innerHTML = A.icon(Kit.soundsOn() ? 'speak' : 'mute', 22);
     $('#sound-btn').setAttribute('aria-pressed', Kit.soundsOn() ? 'true' : 'false');
@@ -293,11 +325,12 @@
   function drawButtons() {
     const main = $('#main-btn'), hint = $('#hint-btn');
     let label = '';
-    if (screenNow === 'map') label = session && session.count && session.count < SITTING ? 'Carry on' : 'Keep going';
+    const sit = sittingLen();
+    if (screenNow === 'map') label = session && session.count && session.count < sit ? 'Carry on' : 'Keep going';
     else if (screenNow === 'card') label = cardLabel;
-    else if (screenNow === 'summary') label = 'Play 10 more';
+    else if (screenNow === 'summary') label = `Play ${sit} more`;
     else if (V && V.demo) label = V.solved ? 'Your turn' : '';
-    else if (V && V.solved) label = session.count >= SITTING ? 'See my stars' : 'Next';
+    else if (V && V.solved) label = session.count >= sit ? 'See my stars' : 'Next';
     main.hidden = !label;
     main.innerHTML = `${esc(label)}${A.icon('next', 24, '#FFFFFF', 3)}`;
     const canHint = screenNow === 'play' && V && !V.locked && !V.solved && !V.revealed && V.hints < PZ.hints.length;
@@ -323,7 +356,7 @@
     if (!b || !V || V.locked || V.solved || V.revealed || b.getAttribute('aria-disabled') === 'true') return;
     if (Date.now() < V.cool) return;
     const act = b.dataset.act;
-    if (guard && (act === 'opt' || act === 'check' || (act === 'cell' && (PZ.mech === 'tap' || PZ.mech === 'order')))) {
+    if (guard && (act === 'opt' || act === 'check' || (act === 'pal' && PZ.mech === 'fill') || (act === 'cell' && (PZ.mech === 'tap' || PZ.mech === 'order')))) {
       const chk = guard.checkTap(b.dataset.i || b.dataset.id || act);
       if (!chk.ok) return;
     }
@@ -499,7 +532,7 @@
     const own = clean && V.hints === 0 && plan.flavour !== 'practice';
     const s = P.skills[kind] || [0, 0]; s[0]++; if (clean) s[1]++; P.skills[kind] = s;
     P.rounds++; if (clean) P.stars++;
-    session.count++; if (clean) session.firstTry++;
+    session.count++; if (!gInfo.impulsive) session.nonImpulsive++; if (clean) session.firstTry++;
     session.dots.push(clean ? 'star' : 'soft');
     P.recent.push({ l: plan.lvl, k: kind, ok: clean ? 1 : 0, f: plan.flavour }); if (P.recent.length > 40) P.recent = P.recent.slice(-40);
     if (plan.flavour === 'level' || plan.flavour === 'retry' || plan.flavour === 'practice') {
@@ -526,17 +559,20 @@
     V.event = event;
     save();
 
+    const band = bandForPuzzle(PZ, plan);
+    const support = (V.hints > 0 || plan.flavour === 'practice') ? 'prompted' : 'none';
     const meta = {
       stageId: kind,
       branch: W.id,
-      band: WORLD_BAND[PZ.w] || 'y1',
+      band,
       effort: WORLD_EFFORT[PZ.w] || 65,
       mode: plan.flavour,
       hints: V.hints,
+      support,
       ms: gInfo.ms || undefined,
       impulsive: gInfo.impulsive || undefined,
       errorType: !clean ? (KINDS[kind] ? KINDS[kind].name : kind) : undefined,
-      prompt: !clean ? PZ.prompt : undefined
+      prompt: PZ.prompt
     };
     let starWon = false;
     if (star) {
@@ -696,12 +732,12 @@
   /* ---------- the flow ---------- */
   let cardLabel = 'Next', cardThen = null;
   function startSitting() {
-    if (!session || session.count >= SITTING) newSession();
+    if (!session || session.count >= sittingLen()) newSession();
     nextPuzzle();
   }
   function nextPuzzle() {
     hideOwl();
-    if (session.count >= SITTING) { showSummary(); return; }
+    if (session.count >= sittingLen()) { showSummary(); return; }
     const plan = makePlan(), kind = kindOf(plan.e), w = LADDER[plan.lvl - 1].w;
     if (plan.flavour === 'level' && !P.cards['intro' + w]) { showCard('intro', { to: w }, () => nextPuzzle()); return; }
     if (SET.watch && (!P.seen[kind] || plan.demoAgain)) { showPuzzle(plan, { demo: true }); return; }
@@ -806,16 +842,17 @@
   function showSummary() {
     hideOwl();
     screen('summary');
-    const bonus = Stars.done({ quiet: true }) || 0;
+    const sit = sittingLen();
+    const bonus = Stars.done({ quiet: true, kind: 'sitting', tried: session.nonImpulsive, targetSitting: sit, fullSitting: true }) || 0;
     session.stars += bonus;
     const L = cur(), W = WORLDS[L.w], n = session.stars, ft = session.firstTry;
     const pct = Math.min(100, Math.round(100 * sum(P.win) / L.need));
     $('#summary').innerHTML = `<div class="sum-in"><div class="sum-star">${A.starIcon(110)}</div>` +
-      `<h2>${n} ${n === 1 ? 'star' : 'stars'}</h2><p class="sum-sub">${ft === SITTING ? 'Every one right first time!' : `You got ${ft} of ${SITTING} right first time.`}</p>` +
+      `<h2>${n} ${n === 1 ? 'star' : 'stars'}</h2><p class="sum-sub">${ft === sit ? 'Every one right first time!' : `You got ${ft} of ${sit} right first time.`}</p>` +
       `<p class="sum-where">${esc(W.name)} · level ${L.inWorld} of ${L.ofWorld}</p><div class="meter big"><span style="width:${pct}%"></span></div>` +
       `<div class="sum-btns"><button type="button" class="tool" id="to-map">${A.icon('map', 22)}Journey map</button><a class="tool" href="../my-stars.html">${A.starIcon(22)}My Stars</a></div></div>`;
     $('#to-map').addEventListener('click', () => showMap());
-    setMsg(ft >= 8 ? `Brilliant! ${n} ${n === 1 ? 'star' : 'stars'}.` : ft >= 5 ? `Well done! ${n} ${n === 1 ? 'star' : 'stars'}.` : `Good work. ${n} ${n === 1 ? 'star' : 'stars'}. Every puzzle helps you learn.`, 'good');
+    setMsg(ft >= Math.ceil(sit * 0.8) ? `Brilliant! ${n} ${n === 1 ? 'star' : 'stars'}.` : ft >= Math.ceil(sit * 0.5) ? `Well done! ${n} ${n === 1 ? 'star' : 'stars'}.` : `Good work. ${n} ${n === 1 ? 'star' : 'stars'}. Every puzzle helps you learn.`, 'good');
     drawTop(); drawButtons();
     if (autoRead()) speak(msgText);
   }
@@ -863,9 +900,9 @@
       '<li>The harder kinds of puzzle (what is missing, spot the wrong one, which bit repeats, pattern letters, rules for any step, puzzle grids) all come in the last world, Pattern detective, each starting at its simplest.</li>' +
       '<li>The owl shows each new kind of puzzle once. Then he plays only that kind for several levels.</li>' +
       '<li>He moves up after 8 of his last 10 right first time on his own. If his first 10 at a level are all right, he jumps ahead up to 5 levels, so a child who finds it easy moves through quickly. A jump never skips the hardest level of a kind of puzzle. If a jump was too much (fewer than 6 of the next 10 right), he goes back to the levels he skipped. Otherwise the level never goes down.</li>' +
-      '<li>Each sitting is 10 puzzles: 2 easier warm-ups first, then after every 4 puzzles one kind he has already finished, marked “Remember this one?”.</li>' +
+      '<li>Each sitting follows the Sensory Profile sitting length (currently ' + sittingLen() + ' puzzles): warm-ups first, then periodic reviews marked “Remember this one?”.</li>' +
       '<li>One mistake: another one like it. Two in a row: an easier practice one with a clue on. If that is hard too, the owl shows it again.</li>' +
-      '<li>Harder pattern worlds earn more star energy than quick warm-up trains, and finishing a 10-puzzle sitting adds a completion bonus. Stars save to My Stars and the Parent Report like every other game.</li></ul></section>' +
+      '<li>Harder pattern worlds earn more star energy than quick warm-up trains, and finishing a sitting adds a full completion bonus. Stars save to My Stars and the Parent Report like every other game.</li></ul></section>' +
       `<section><h3>Parent report</h3><p><a class="tool" href="../parent-report.html?game=maths%2Fpatterns.html">📊 Open full parent report →</a></p></section>` +
       `<section><h3>Start again</h3><p>Back to the first level. His stars stay.</p><button type="button" class="tool warn" data-g="reset">Start again from level 1</button></section>`;
   }

@@ -120,6 +120,7 @@ for (const line of listLines) {
 let ladderChecked = 0;
 let decksChecked = 0;
 let compChecked = 0;
+let readingChecked = 0;
 
 for (const [act, g] of Object.entries(Curriculum.GAMES)) {
   if (g.kind === 'ladder') {
@@ -230,6 +231,37 @@ for (const [act, g] of Object.entries(Curriculum.GAMES)) {
     } else {
       compChecked++;
     }
+  } else if (g.kind === 'reading') {
+    const minIdx = Curriculum.bandIndex(g.range[0]);
+    const maxIdx = Curriculum.bandIndex(g.range[1]);
+    if (!g.catalogSource || !existsSync(g.catalogSource)) {
+      problems.push(`${act}: reading game missing catalogSource "${g.catalogSource || ''}"`);
+      continue;
+    }
+    let cat;
+    try {
+      cat = JSON.parse(readFileSync(g.catalogSource, 'utf8'));
+    } catch (err) {
+      problems.push(`${act}: failed to parse ${g.catalogSource}: ${err.message}`);
+      continue;
+    }
+    if (!cat || !Array.isArray(cat.books)) {
+      problems.push(`${act}: ${g.catalogSource} must contain a books[] array`);
+      continue;
+    }
+    let bookErrs = 0;
+    for (const b of cat.books) {
+      const band = b && b.band ? String(b.band) : '';
+      const bIdx = Curriculum.bandIndex(band);
+      if (!band || !Curriculum.BANDS.some((x) => x.id === band)) {
+        problems.push(`${act}: book "${b && b.id}" in ${g.catalogSource} has missing or invalid UK band "${band}"`);
+        bookErrs++;
+      } else if (bIdx < minIdx || bIdx > maxIdx) {
+        problems.push(`${act}: book "${b && b.id}" band "${band}" is outside game range [${g.range[0]}..${g.range[1]}]`);
+        bookErrs++;
+      }
+    }
+    if (bookErrs === 0) readingChecked++;
   }
 }
 
@@ -263,5 +295,5 @@ if (problems.length) {
 }
 
 console.log(
-  `OK: Curriculum v${Curriculum.version} synced — ${Object.keys(Curriculum.GAMES).length} games (${ladderChecked} ladders 1-to-1, ${decksChecked} decks, ${compChecked} comprehension), ${Object.keys(Curriculum.OBJECTIVES).length} UK codes, ${Curriculum.AET_BRANCHES.length} AET branches, ${htmlLinksChecked} HTML refs.`
+  `OK: Curriculum v${Curriculum.version} synced — ${Object.keys(Curriculum.GAMES).length} games (${ladderChecked} ladders 1-to-1, ${decksChecked} decks, ${compChecked} comprehension, ${readingChecked} reading), ${Object.keys(Curriculum.OBJECTIVES).length} UK codes, ${Curriculum.AET_BRANCHES.length} AET branches, ${htmlLinksChecked} HTML refs.`
 );

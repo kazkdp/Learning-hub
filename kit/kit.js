@@ -758,7 +758,7 @@
     document.addEventListener('DOMContentLoaded', applySensory);
   }
 
-  /* ---------- Optional "Now & Next" Visual Schedule ---------- */
+  /* ---------- Guided Session Runner ("Now & Next", Weekly Schedule & Focus Lock) ---------- */
   function isoDay() {
     var d = new Date();
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
@@ -775,28 +775,86 @@
     if (!steps.length) return null;
     return Object.assign({}, plan, { steps: steps });
   }
-  function getPlan() {
-    var raw = setting('plan:today');
+  function planHref(st) {
+    if (!st) return 'index.html';
+    if (st.href) {
+      var cleanA = String(st.activity || '').replace(/^\/+/, '').split(/[?#]/)[0];
+      var cleanH = String(st.href || '').replace(/^\/+/, '').split(/[?#]/)[0];
+      if (cleanA === 'story-time/story.html' && cleanH === 'story-time/story.html') return 'story-time/';
+      return st.href;
+    }
+    if (window.HubCore && HubCore.hrefForActivity) return HubCore.hrefForActivity(st.activity);
+    return st.activity;
+  }
+  function planOrdinal(idx) {
+    var labels = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
+    return labels[idx] || ((idx + 1) + 'th');
+  }
+  function planUnitBadge(st) {
+    var target = Number(st && st.targetUnits) || 1;
+    if (target <= 1) return '';
+    var done = Math.min(target, Math.max(0, Number(st && st.doneUnits) || 0));
+    var word = (window.HubCore && HubCore.unitLabel)
+      ? HubCore.unitLabel(st.kind, st.activity, target)
+      : 'sittings';
+    if (done > 0 && !st.done) return done + ' of ' + target + ' ' + word + ' done';
+    return target + ' ' + word;
+  }
+  function getWeeklyPlan() {
+    var raw = setting('plan:weekly');
     var games = window.Curriculum && window.Curriculum.GAMES ? window.Curriculum.GAMES : null;
-    if (window.HubCore && HubCore.normalizePlan) return HubCore.normalizePlan(raw, undefined, games);
-    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.steps) || !raw.steps.length) return null;
-    if (!raw.keepUntilDone && raw.date && raw.date !== isoDay()) return null;
-    return filterValidPlanSteps(raw);
+    if (window.HubCore && HubCore.normalizeWeekly) return HubCore.normalizeWeekly(raw, games);
+    return raw && typeof raw === 'object' ? raw : null;
+  }
+  function setWeeklyPlan(weekly) {
+    if (!weekly || typeof weekly !== 'object') {
+      setting('plan:weekly', null);
+      return null;
+    }
+    var games = window.Curriculum && window.Curriculum.GAMES ? window.Curriculum.GAMES : null;
+    var payload = Object.assign({}, weekly, { updatedAt: new Date().toISOString() });
+    var norm = (window.HubCore && HubCore.normalizeWeekly)
+      ? HubCore.normalizeWeekly(payload, games)
+      : payload;
+    setting('plan:weekly', norm);
+    return norm;
+  }
+  function getPlan() {
+    var rawToday = setting('plan:today');
+    var rawWeekly = setting('plan:weekly');
+    var clearedDate = setting('plan:clearedDate');
+    var games = window.Curriculum && window.Curriculum.GAMES ? window.Curriculum.GAMES : null;
+    if (window.HubCore && HubCore.resolveTodayPlan) {
+      var resolved = HubCore.resolveTodayPlan(rawToday, rawWeekly, clearedDate, undefined, games);
+      if (resolved && resolved.source === 'weekly' && (!rawToday || rawToday.date !== resolved.date)) {
+        setting('plan:today', resolved);
+      }
+      return resolved;
+    }
+    if (window.HubCore && HubCore.normalizePlan) return HubCore.normalizePlan(rawToday, undefined, games);
+    if (!rawToday || typeof rawToday !== 'object' || !Array.isArray(rawToday.steps) || !rawToday.steps.length) return null;
+    if (!rawToday.keepUntilDone && rawToday.date && rawToday.date !== isoDay()) return null;
+    return filterValidPlanSteps(rawToday);
   }
   function setPlan(steps, opts) {
     opts = opts || {};
     var p = window.HubCore && HubCore.createPlan
       ? HubCore.createPlan(steps, opts)
-      : (Array.isArray(steps) && steps.length ? { date: opts.date || isoDay(), keepUntilDone: !!opts.keepUntilDone, steps: steps.slice(0, 4) } : null);
+      : (Array.isArray(steps) && steps.length ? { date: opts.date || isoDay(), keepUntilDone: !!opts.keepUntilDone, lockToPlan: !!opts.lockToPlan, steps: steps.slice(0, 6) } : null);
     setting('plan:today', p);
+    if (p) setting('plan:clearedDate', null);
     return p;
   }
-  function clearPlan() { setting('plan:today', null); }
-  function tickPlan(activity) {
+  function clearTodayPlan() {
+    setting('plan:today', null);
+    setting('plan:clearedDate', isoDay());
+  }
+  function clearPlan() { clearTodayPlan(); }
+  function tickPlan(activity, opts) {
     var cur = getPlan();
-    if (!cur) return { changed: false, allDone: false, plan: null };
+    if (!cur) return { changed: false, stepCompleted: false, allDone: false, plan: null };
     if (window.HubCore && HubCore.tickPlanStep) {
-      var res = HubCore.tickPlanStep(cur, activity);
+      var res = HubCore.tickPlanStep(cur, activity, opts);
       if (res.changed) setting('plan:today', res.plan);
       return res;
     }
@@ -809,7 +867,7 @@
       }
     });
     if (changed) setting('plan:today', cur);
-    return { changed: changed, allDone: cur.steps.every(function (st) { return !!st.done; }), plan: cur };
+    return { changed: changed, stepCompleted: changed, allDone: cur.steps.every(function (st) { return !!st.done; }), plan: cur };
   }
 
   var SECTION_TINTS = {
@@ -826,49 +884,73 @@
     return typeof document !== 'undefined' && !!document.body && document.body.hasAttribute('data-mode');
   }
 
+  function setFreeChoiceHidden(hide) {
+    if (typeof document === 'undefined') return;
+    ['#sections', '.hello', '.hub-head', '#shelvesRoot'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) el.hidden = !!hide;
+    });
+  }
+
   function renderNowNext(hostId) {
     var host = typeof hostId === 'string' ? document.getElementById(hostId) : hostId;
     if (!host) return;
     var plan = filterValidPlanSteps(getPlan());
     if (!plan || !plan.steps || !plan.steps.length) {
+      setFreeChoiceHidden(false);
       host.innerHTML = '';
       host.hidden = true;
       return;
     }
     var doneCount = plan.steps.filter(function (st) { return !!st.done; }).length;
     var allDone = doneCount === plan.steps.length;
+    var lockedRunway = !!plan.lockToPlan && !allDone;
+    setFreeChoiceHidden(lockedRunway);
+
     var firstTodo = -1;
     for (var i = 0; i < plan.steps.length; i++) {
       if (!plan.steps[i].done) { firstTodo = i; break; }
     }
     host.hidden = false;
+    var starsNote = plan.starsEarned > 0
+      ? ' and earned ⭐ ' + plan.starsEarned + (plan.starsEarned === 1 ? ' star' : ' stars')
+      : '';
 
     if (isUiKitMode()) {
       if (allDone) {
         host.innerHTML = '<section class="lh-card lh-tint--sage nn-shell" aria-label="Now and Next plan">' +
           '<div class="nn-done-banner">' +
-            '<div class="nn-done-text"><span class="lh-eyebrow">Today\'s plan</span><p class="nn-done-copy"><strong>All done for today!</strong> You finished all ' + plan.steps.length + ' steps. Pick anything you like next.</p></div>' +
+            '<div class="nn-done-text"><span class="lh-eyebrow">Today\'s plan</span><p class="nn-done-copy"><strong>🎉 All done for today!</strong> You finished all ' + plan.steps.length + ' steps' + starsNote + '. Pick anything you like next.</p></div>' +
             '<button type="button" class="lh-btn lh-btn--secondary" id="nnClearDone">Free choice</button>' +
           '</div></section>';
         var doneBtn = document.getElementById('nnClearDone');
-        if (doneBtn) doneBtn.addEventListener('click', function () { clearPlan(); renderNowNext(host); });
+        if (doneBtn) doneBtn.addEventListener('click', function () { clearTodayPlan(); renderNowNext(host); });
         return;
       }
       var kitCards = plan.steps.map(function (st, idx) {
-        var tint = st.done ? ' lh-tint--sage' : (idx === firstTodo ? ' lh-tint--blue' : '');
-        var chipCls = st.done ? 'lh-chip lh-chip--sage' : (idx === firstTodo ? 'lh-chip lh-chip--sky' : 'lh-chip lh-chip--neutral');
-        var kicker = st.done ? '✓ Done' : (idx === firstTodo ? 'Now' : (idx === firstTodo + 1 ? 'Next' : 'Then'));
-        return '<a class="lh-card lh-card--link nn-step' + tint + (st.done ? ' is-done' : (idx === firstTodo ? ' is-now' : '')) + '" href="' + esc(url(st.href || st.activity)) + '">' +
-          '<span class="nn-step-emoji" aria-hidden="true">' + esc(st.emoji || '⭐') + '</span>' +
+        var isDone = !!st.done;
+        var isNow = idx === firstTodo;
+        var isWaiting = lockedRunway && !isDone && !isNow;
+        var ord = planOrdinal(idx);
+        var tint = isDone ? ' lh-tint--sage' : (isNow ? ' lh-tint--blue' : '');
+        var chipCls = isDone ? 'lh-chip lh-chip--sage' : (isNow ? 'lh-chip lh-chip--sky' : 'lh-chip lh-chip--neutral');
+        var kicker = isDone ? '✓ Done' : (isNow ? (lockedRunway ? ord + ' · Now' : 'Now') : (idx === firstTodo + 1 ? (lockedRunway ? ord + ' · Next' : 'Next') : (lockedRunway ? ord : 'Then')));
+        var unitText = planUnitBadge(st);
+        var inner = '<span class="nn-step-emoji" aria-hidden="true">' + esc(st.emoji || '⭐') + '</span>' +
           '<span class="nn-step-body">' +
-            '<span class="' + chipCls + '">' + kicker + '</span>' +
+            '<span class="' + chipCls + '">' + esc(kicker) + '</span>' +
             '<span class="nn-step-name">' + esc(st.title) + '</span>' +
-          '</span></a>';
+            (unitText ? '<span class="nn-step-units">' + esc(unitText) + '</span>' : '') +
+          '</span>';
+        if (isWaiting || (lockedRunway && isDone)) {
+          return '<div class="lh-card nn-step' + tint + (isDone ? ' is-done' : ' is-waiting') + '" aria-disabled="true">' + inner + '</div>';
+        }
+        return '<a class="lh-card lh-card--link nn-step' + tint + (isDone ? ' is-done' : (isNow ? ' is-now' : '')) + '" href="' + esc(url(planHref(st))) + '">' + inner + '</a>';
       }).join('');
-      host.innerHTML = '<section class="lh-card nn-shell" aria-label="Now and Next plan">' +
+      host.innerHTML = '<section class="lh-card nn-shell' + (lockedRunway ? ' nn-runway' : '') + '" aria-label="Today\'s Plan">' +
         '<div class="nn-head">' +
-          '<div><div class="lh-eyebrow">Visual schedule</div><h2 class="lh-title nn-title">Now &amp; Next</h2></div>' +
-          '<span class="lh-muted nn-meta">' + doneCount + ' of ' + plan.steps.length + ' finished · or pick anything below</span>' +
+          '<div><div class="lh-eyebrow">' + (lockedRunway ? 'Today\'s plan' : 'Visual schedule') + '</div><h2 class="lh-title nn-title">' + (lockedRunway ? 'Your plan for today' : 'Now &amp; Next') + '</h2></div>' +
+          '<span class="lh-muted nn-meta">' + doneCount + ' of ' + plan.steps.length + ' finished' + (lockedRunway ? '' : ' · or pick anything below') + '</span>' +
         '</div>' +
         '<div class="nn-steps">' + kitCards + '</div>' +
         '</section>';
@@ -878,27 +960,36 @@
     if (allDone) {
       host.innerHTML = '<section class="now-next" aria-label="Now and Next plan">' +
         '<div class="nn-done-banner">' +
-        '<div class="nn-done-text"><strong>All done for today!</strong> You finished all ' + plan.steps.length + ' steps. Pick anything you like next.</div>' +
+        '<div class="nn-done-text"><strong>🎉 All done for today!</strong> You finished all ' + plan.steps.length + ' steps' + starsNote + '. Pick anything you like next.</div>' +
         '<button type="button" class="btn-secondary" id="nnClearDone">Free choice</button>' +
         '</div></section>';
       var btn = document.getElementById('nnClearDone');
-      if (btn) btn.addEventListener('click', function () { clearPlan(); renderNowNext(host); });
+      if (btn) btn.addEventListener('click', function () { clearTodayPlan(); renderNowNext(host); });
       return;
     }
     var cards = plan.steps.map(function (st, idx) {
-      var cls = st.done ? 'nn-step is-done' : (idx === firstTodo ? 'nn-step is-now' : 'nn-step');
-      var kicker = st.done ? '✓ Done' : (idx === firstTodo ? 'Now' : (idx === firstTodo + 1 ? 'Next' : 'Then'));
-      return '<a class="' + cls + '" href="' + esc(url(st.href || st.activity)) + '">' +
-        '<span class="nn-step-emoji" aria-hidden="true">' + esc(st.emoji || '⭐') + '</span>' +
+      var isDone = !!st.done;
+      var isNow = idx === firstTodo;
+      var isWaiting = lockedRunway && !isDone && !isNow;
+      var ord = planOrdinal(idx);
+      var cls = isDone ? 'nn-step is-done' : (isNow ? 'nn-step is-now' : (isWaiting ? 'nn-step is-waiting' : 'nn-step'));
+      var kicker = isDone ? '✓ Done' : (isNow ? (lockedRunway ? ord + ' · Now' : 'Now') : (idx === firstTodo + 1 ? (lockedRunway ? ord + ' · Next' : 'Next') : (lockedRunway ? ord : 'Then')));
+      var unitText = planUnitBadge(st);
+      var inner = '<span class="nn-step-emoji" aria-hidden="true">' + esc(st.emoji || '⭐') + '</span>' +
         '<span class="nn-step-body">' +
-          '<span class="nn-step-kicker">' + kicker + '</span>' +
+          '<span class="nn-step-kicker">' + esc(kicker) + '</span>' +
           '<span class="nn-step-name">' + esc(st.title) + '</span>' +
-        '</span></a>';
+          (unitText ? '<span class="nn-step-units">' + esc(unitText) + '</span>' : '') +
+        '</span>';
+      if (isWaiting || (lockedRunway && isDone)) {
+        return '<div class="' + cls + '" aria-disabled="true">' + inner + '</div>';
+      }
+      return '<a class="' + cls + '" href="' + esc(url(planHref(st))) + '">' + inner + '</a>';
     }).join('');
-    host.innerHTML = '<section class="now-next" aria-label="Now and Next plan">' +
+    host.innerHTML = '<section class="now-next' + (lockedRunway ? ' nn-runway' : '') + '" aria-label="Today\'s Plan">' +
       '<div class="nn-head">' +
-        '<h2 class="nn-title">Now &amp; Next</h2>' +
-        '<span class="nn-meta">' + doneCount + ' of ' + plan.steps.length + ' done · or pick anything below</span>' +
+        '<h2 class="nn-title">' + (lockedRunway ? 'Today\'s Plan' : 'Now &amp; Next') + '</h2>' +
+        '<span class="nn-meta">' + doneCount + ' of ' + plan.steps.length + ' done' + (lockedRunway ? '' : ' · or pick anything below') + '</span>' +
       '</div>' +
       '<div class="nn-steps">' + cards + '</div>' +
       '</section>';
@@ -963,6 +1054,28 @@
       var summary = starSummary();
       var acts = summary.acts;
       syncStarPills(summary.total);
+
+      // Focus Lock guard for section pages (allows story-time/index.html when Story Time is active)
+      var plan = getPlan();
+      if (plan && plan.lockToPlan && window.HubCore && typeof HubCore.checkPlanAccess === 'function') {
+        var access = HubCore.checkPlanAccess(plan, activity());
+        if (access && access.locked && access.activeStep) {
+          var st = access.activeStep;
+          var goHref = url(planHref(st));
+          var homeHref = url('index.html');
+          box.innerHTML =
+            '<div class="' + (uiKit ? 'lh-card ' : '') + 'sec-plan-lock" role="region" aria-label="Today\'s Plan">' +
+              '<div class="sec-plan-lock__kicker">Today\'s Plan is on</div>' +
+              '<h2 class="sec-plan-lock__title">Next up (Step ' + (access.stepIndex + 1) + ' of ' + access.totalSteps + '): ' + esc(st.emoji || '⭐') + ' ' + esc(st.title) + '</h2>' +
+              '<p class="sec-plan-lock__body">Let\'s finish this step first, then Free Choice opens up.</p>' +
+              '<div class="sec-plan-lock__actions">' +
+                '<a class="' + (uiKit ? 'lh-btn lh-btn--primary ' : '') + 'sec-plan-lock__primary" href="' + esc(goHref) + '">Go to ' + esc(st.title) + ' →</a>' +
+                '<a class="' + (uiKit ? 'lh-btn lh-btn--ghost ' : '') + 'sec-plan-lock__secondary" href="' + esc(homeHref) + '">🏠 Today\'s Plan</a>' +
+              '</div>' +
+            '</div>';
+          return;
+        }
+      }
 
       function metaFor(page) {
         var a = acts[page];
@@ -1272,6 +1385,9 @@
     getPlan: getPlan,
     setPlan: setPlan,
     clearPlan: clearPlan,
+    clearTodayPlan: clearTodayPlan,
+    getWeeklyPlan: getWeeklyPlan,
+    setWeeklyPlan: setWeeklyPlan,
     tickPlan: tickPlan,
     renderNowNext: renderNowNext,
     encodeSyncCode: encodeSyncCode,

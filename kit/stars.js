@@ -609,6 +609,71 @@
     return true;
   }
 
+  /* ---------- Guided Session Runner helpers (Now & Next + Focus Lock) ---------- */
+  function cleanAct(path) {
+    if (window.HubCore && typeof window.HubCore.cleanActivityKey === 'function') {
+      return window.HubCore.cleanActivityKey(path);
+    }
+    return String(path || '').replace(/^\/+/, '').split(/[?#]/)[0];
+  }
+
+  function stepHref(st) {
+    if (!st) return 'index.html';
+    if (st.href) {
+      if (cleanAct(st.activity) === 'story-time/story.html' && cleanAct(st.href) === 'story-time/story.html') {
+        return 'story-time/';
+      }
+      return st.href;
+    }
+    if (window.HubCore && typeof window.HubCore.hrefForActivity === 'function') {
+      return window.HubCore.hrefForActivity(st.activity);
+    }
+    return cleanAct(st.activity) === 'story-time/story.html' ? 'story-time/' : st.activity;
+  }
+
+  function resolvePlanInStore(d) {
+    if (!d || !d.settings) return { plan: null, materialised: false };
+    var rawToday = d.settings['plan:today'];
+    if (window.HubCore && typeof window.HubCore.resolveTodayPlan === 'function') {
+      var resolved = window.HubCore.resolveTodayPlan(
+        rawToday,
+        d.settings['plan:weekly'],
+        d.settings['plan:clearedDate']
+      );
+      var wasMaterialised = !!(resolved && resolved.source === 'weekly' && (!rawToday || rawToday.date !== resolved.date));
+      if (wasMaterialised) d.settings['plan:today'] = resolved;
+      return { plan: resolved, materialised: wasMaterialised };
+    }
+    if (rawToday && Array.isArray(rawToday.steps) && rawToday.steps.length &&
+        (rawToday.keepUntilDone || !rawToday.date || rawToday.date === today())) {
+      return { plan: rawToday, materialised: false };
+    }
+    return { plan: null, materialised: false };
+  }
+
+  function stampPlanStepStart(d) {
+    try {
+      var res = resolvePlanInStore(d);
+      var plan = res.plan;
+      if (!plan || !Array.isArray(plan.steps)) return;
+      var curKey = cleanAct(baseActivity || activity);
+      var changed = false;
+      for (var i = 0; i < plan.steps.length; i++) {
+        var st = plan.steps[i];
+        if (!st || st.done) continue;
+        if (cleanAct(st.activity) === curKey) {
+          if (!st.startedAt) {
+            st.startedAt = new Date().toISOString();
+            changed = true;
+          }
+          break;
+        }
+        if (plan.lockToPlan) break;
+      }
+      if (changed) d.settings['plan:today'] = plan;
+    } catch (e) {}
+  }
+
   /* ---------- What games call ---------- */
   function win(skill, id, meta) {
     var now = Date.now();
@@ -623,6 +688,7 @@
     var d = commit(function (d) {
       bumpRounds(d);
       updateAnalytics(d, r.item);
+      stampPlanStepStart(d);
       newCharge = currentCharge(d);
       if (eligible && r.q) {
         if (!claimDailyKey(d, activity + '|' + r.q)) {
@@ -669,6 +735,7 @@
     commit(function (d) {
       bumpRounds(d);
       updateAnalytics(d, r.item);
+      stampPlanStepStart(d);
     });
     return false;
   }
@@ -720,30 +787,74 @@
       soundOn = d0.settings.sounds !== false;
     }
 
-    // Auto-tick matching "Now & Next" plan step when a sitting finishes
-    var planTicked = false;
-    var planAllDone = false;
+    var sittingStars = s ? s.stars : bonusStars;
+
+    // Auto-tick matching Guided Session Runner ("Now & Next") step when a sitting finishes
+    var planResult = null;
+    var planStepCurrent = null;
     try {
-      var pd = readStore();
-      var plan = pd.settings && pd.settings['plan:today'];
-      if (plan && Array.isArray(plan.steps) && plan.steps.length && (plan.keepUntilDone || !plan.date || plan.date === today())) {
-        var cleanAct = String(baseActivity || activity || '').replace(/^\/+/, '').split(/[?#]/)[0];
-        for (var pi = 0; pi < plan.steps.length; pi++) {
-          var pst = plan.steps[pi];
-          if (pst && !pst.done && String(pst.activity || '').replace(/^\/+/, '').split(/[?#]/)[0] === cleanAct) {
-            pst.done = true;
-            planTicked = true;
-            break;
+      var cleanCurAct = cleanAct(baseActivity || activity);
+      var applyPlanTick = function (pd) {
+        var resolved = resolvePlanInStore(pd);
+        var plan = resolved.plan;
+        if (!plan) return;
+        if (window.HubCore && typeof window.HubCore.tickPlanStep === 'function') {
+          var res = window.HubCore.tickPlanStep(plan, cleanCurAct, { starsEarned: sittingStars });
+          planResult = res;
+          if (res.changed || resolved.materialised) {
+            pd.settings['plan:today'] = res.plan;
+          }
+          if (res.changed && !res.stepCompleted && res.plan && Array.isArray(res.plan.steps)) {
+            for (var si = 0; si < res.plan.steps.length; si++) {
+              var sst = res.plan.steps[si];
+              if (sst && !sst.done && cleanAct(sst.activity) === cleanCurAct) {
+                planStepCurrent = sst;
+                break;
+              }
+            }
+          }
+        } else if (Array.isArray(plan.steps) && plan.steps.length) {
+          var ticked = false;
+          var doneStep = null;
+          for (var pi = 0; pi < plan.steps.length; pi++) {
+            var pst = plan.steps[pi];
+            if (pst && !pst.done && cleanAct(pst.activity) === cleanCurAct) {
+              pst.done = true;
+              pst.doneUnits = Math.max(1, Number(pst.targetUnits) || 1);
+              ticked = true;
+              doneStep = pst;
+              break;
+            }
+          }
+          if (ticked) {
+            var allFinished = plan.steps.every(function (st) { return !!(st && st.done); });
+            var nextS = null;
+            for (var ni = 0; ni < plan.steps.length; ni++) {
+              if (plan.steps[ni] && !plan.steps[ni].done) { nextS = plan.steps[ni]; break; }
+            }
+            planResult = {
+              plan: plan,
+              changed: true,
+              stepCompleted: true,
+              allDone: allFinished,
+              completedStep: doneStep,
+              nextStep: nextS,
+              planStars: Number(plan.starsEarned) || sittingStars
+            };
           }
         }
-        if (planTicked) {
-          planAllDone = plan.steps.every(function (st) { return !!(st && st.done); });
-          writeStore(pd);
-        }
+      };
+
+      var stObj = hubStore();
+      if (stObj) {
+        stObj.transact(applyPlanTick);
+      } else {
+        var pd = readStore();
+        applyPlanTick(pd);
+        if (planResult && planResult.changed) writeStore(pd);
       }
     } catch (e) {}
 
-    var sittingStars = s ? s.stars : 0;
     if (!m.keepSession) session = null;
 
     if (bonusStars > 0) {
@@ -754,11 +865,34 @@
       if (sittingStars && soundOn && !m.quiet) chime(true);
     }
 
-    if (!m.quiet) {
-      if (planTicked && planAllDone) {
+    var isLockedPlan = !!(planResult && planResult.plan && planResult.plan.lockToPlan);
+    if (isLockedPlan && planResult.stepCompleted) {
+      var doneCount = planResult.plan.steps.filter(function (st) { return st && st.done; }).length;
+      var totalSteps = planResult.plan.steps.length;
+      if (planResult.allDone) {
+        showPlanOverlay({
+          mode: 'allDone',
+          totalSteps: totalSteps,
+          planStars: planResult.planStars || sittingStars
+        });
+      } else if (planResult.nextStep) {
+        showPlanOverlay({
+          mode: 'handoff',
+          doneCount: doneCount,
+          totalSteps: totalSteps,
+          completedStep: planResult.completedStep,
+          nextStep: planResult.nextStep
+        });
+      }
+    } else if (!m.quiet) {
+      if (isLockedPlan && planResult.changed && !planResult.stepCompleted && planStepCurrent) {
+        message('✓ ' + planStepCurrent.doneUnits + ' of ' + planStepCurrent.targetUnits + ' done for ' + planStepCurrent.title + ' — tap Keep going for the next one!', 4800);
+      } else if (planResult && planResult.stepCompleted && planResult.allDone) {
         message('🌟 Today\'s Now & Next plan is all done! ' + totalNow + ' stars altogether!', 4800);
-      } else if (planTicked) {
+      } else if (planResult && planResult.stepCompleted) {
         message('✓ Step done on your Now & Next plan! ' + totalNow + ' stars altogether!', 4500);
+      } else if (planResult && planResult.changed && planStepCurrent) {
+        message('✓ ' + planStepCurrent.doneUnits + ' of ' + planStepCurrent.targetUnits + ' done for ' + planStepCurrent.title + '!', 4500);
       } else if (m.kind === 'story' && bonusStars > 0) {
         message('🌟 Story finished! +' + bonusStars + (bonusStars === 1 ? ' bonus star' : ' bonus stars') + '. ' + totalNow + ' altogether!', 4200);
       } else if (sittingStars > 0) {
@@ -842,7 +976,7 @@
     '@media (max-width:600px){.bar{gap:6px;padding:0 8px}.label{display:none}.btn{padding:0 11px}.title{font-size:17px}}' +
     '@media (prefers-reduced-motion:reduce){.pop,.glow{animation:none}.charge,.charge-fill{transition:none}}';
   var FX_CSS =
-    ':host{all:initial}' +
+    ':host{all:initial}*{box-sizing:border-box}' +
     '.fly{position:fixed;font-size:34px;line-height:1;pointer-events:none;will-change:transform,opacity;' +
       'filter:drop-shadow(0 2px 6px rgba(178,107,0,.4))}' +
     '.spark{position:fixed;font-size:20px;line-height:1;pointer-events:none;will-change:transform,opacity;' +
@@ -851,7 +985,29 @@
       'max-width:min(92vw,520px);background:#fff6d6;color:#6b4a00;border:2px solid #ffd666;border-radius:16px;' +
       'padding:10px 18px;font:700 17px/1.35 ' + FONT + ';text-align:center;box-shadow:0 8px 24px rgba(31,41,55,.14)}' +
     '.toast.show{opacity:1;transform:translate(-50%,0)}' +
+    '.plan-veil{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;' +
+      'background:rgba(247,244,238,.94);backdrop-filter:blur(4px);pointer-events:auto;font-family:' + FONT + ';color:#1d352b}' +
+    '.plan-card{width:100%;max-width:460px;background:#ffffff;border:2px solid #d9e4dc;border-radius:24px;' +
+      'padding:28px 24px;text-align:center;box-shadow:0 18px 42px rgba(29,53,43,.12)}' +
+    '.plan-card.is-all-done{border-color:#e8c768;background:#fffdf6}' +
+    '.plan-kicker{display:inline-block;margin:0 0 10px;padding:5px 12px;border-radius:999px;background:#eaf4ed;' +
+      'color:#1b4332;font:700 14px/1.2 ' + FONT + ';letter-spacing:.02em}' +
+    '.plan-card.is-all-done .plan-kicker{background:#fff3c4;color:#6b4a00}' +
+    '.plan-title{margin:0 0 10px;font:700 26px/1.25 ' + FONT + ';color:#1d352b}' +
+    '.plan-body{margin:0 0 22px;font:600 17px/1.45 ' + FONT + ';color:#475c53}' +
+    '.plan-next-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0 0 22px;' +
+      'padding:10px 18px;border-radius:16px;background:#f2f8f4;border:2px solid #cde5d5;font:700 18px/1.3 ' + FONT + ';color:#1b4332}' +
+    '.plan-actions{display:flex;flex-direction:column;gap:12px;align-items:center}' +
+    '.plan-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;' +
+      'padding:14px 22px;border-radius:16px;background:#2e6f56;color:#ffffff;text-decoration:none;border:2px solid #245a45;' +
+      'font:700 19px/1.2 ' + FONT + ';cursor:pointer;box-shadow:0 6px 16px rgba(46,111,86,.22)}' +
+    '.plan-primary:hover{background:#245a45}' +
+    '.plan-primary:focus-visible,.plan-secondary:focus-visible{outline:4px solid #4c8bf5;outline-offset:3px}' +
+    '.plan-secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;' +
+      'border-radius:12px;color:#475c53;text-decoration:none;font:700 15px/1.2 ' + FONT + ';background:transparent}' +
+    '.plan-secondary:hover{background:#edf3ef;color:#1d352b}' +
     '.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}' +
+    '@media (max-width:480px){.plan-card{padding:24px 18px}.plan-title{font-size:22px}.plan-primary{font-size:17px}}' +
     '@media (prefers-reduced-motion:reduce){.toast{transition:none}}';
 
   function make(tag, cls, text) {
@@ -945,6 +1101,109 @@
     setCount(starTotal(d0));
     setChargeUI(currentCharge(d0));
     drawBar();
+    checkFocusLock();
+  }
+
+  function clearPlanOverlay() {
+    if (ui.planOverlay && ui.planOverlay.parentNode) {
+      ui.planOverlay.parentNode.removeChild(ui.planOverlay);
+    }
+    ui.planOverlay = null;
+  }
+
+  function showPlanOverlay(spec) {
+    if (!ui.fx) return;
+    clearPlanOverlay();
+    var veil = make('div', 'plan-veil');
+    veil.setAttribute('role', 'dialog');
+    veil.setAttribute('aria-modal', 'true');
+    veil.setAttribute('data-plan-overlay', spec.mode || 'guided');
+    var card = make('div', 'plan-card' + (spec.mode === 'allDone' ? ' is-all-done' : ''));
+    var actions = make('div', 'plan-actions');
+
+    if (spec.mode === 'allDone') {
+      var n = Math.max(1, Number(spec.totalSteps) || 1);
+      var stCount = Math.max(0, Number(spec.planStars) || 0);
+      card.appendChild(make('div', 'plan-kicker', 'Today\'s Plan Complete'));
+      card.appendChild(make('h2', 'plan-title', '🎉 All done for today!'));
+      card.appendChild(make('p', 'plan-body',
+        'Well done! You finished all ' + n + (n === 1 ? ' activity' : ' activities') +
+        ' and earned ⭐ ' + stCount + (stCount === 1 ? ' star' : ' stars') + '. Free Choice is now open!'));
+      var homePrimary = make('a', 'plan-primary', 'Back to Home (Free Choice) →');
+      setLink(homePrimary, 'index.html');
+      actions.appendChild(homePrimary);
+      say('All done for today! You finished all ' + n + ' activities and earned ' + stCount + ' stars.');
+    } else if (spec.mode === 'handoff') {
+      var doneN = Math.max(1, Number(spec.doneCount) || 1);
+      var totN = Math.max(doneN, Number(spec.totalSteps) || doneN);
+      var doneTitle = (spec.completedStep && spec.completedStep.title) ? spec.completedStep.title : 'Step';
+      var next = spec.nextStep || {};
+      var nextTitle = next.title || 'Next activity';
+      var nextEmoji = next.emoji || '⭐';
+      card.appendChild(make('div', 'plan-kicker', 'Step ' + doneN + ' of ' + totN + ' finished'));
+      card.appendChild(make('h2', 'plan-title', '✓ ' + doneTitle + ' done!'));
+      card.appendChild(make('div', 'plan-next-pill', 'Next up: ' + nextEmoji + ' ' + nextTitle));
+      var nextBtn = make('a', 'plan-primary', 'Start ' + nextTitle + ' →');
+      setLink(nextBtn, stepHref(next));
+      actions.appendChild(nextBtn);
+      var backLink = make('a', 'plan-secondary', '🏠 Today\'s Plan');
+      setLink(backLink, 'index.html');
+      actions.appendChild(backLink);
+      say(doneTitle + ' done! Next up: ' + nextTitle + '.');
+    } else if (spec.mode === 'locked') {
+      var step = spec.activeStep || {};
+      var sIdx = (Number(spec.stepIndex) || 0) + 1;
+      var sTot = Math.max(sIdx, Number(spec.totalSteps) || sIdx);
+      var aTitle = step.title || 'Next step';
+      var aEmoji = step.emoji || '⭐';
+      card.appendChild(make('div', 'plan-kicker', 'Today\'s Plan is on'));
+      card.appendChild(make('h2', 'plan-title', 'Next up (Step ' + sIdx + ' of ' + sTot + ')'));
+      card.appendChild(make('div', 'plan-next-pill', aEmoji + ' ' + aTitle));
+      card.appendChild(make('p', 'plan-body', 'Let\'s finish this step first, then Free Choice opens up.'));
+      var goBtn = make('a', 'plan-primary', 'Go to ' + aTitle + ' →');
+      setLink(goBtn, stepHref(step));
+      actions.appendChild(goBtn);
+      var planHome = make('a', 'plan-secondary', '🏠 Today\'s Plan');
+      setLink(planHome, 'index.html');
+      actions.appendChild(planHome);
+      say('Today\'s Plan is on. Next up: ' + aTitle + '.');
+    }
+
+    card.appendChild(actions);
+    veil.appendChild(card);
+    ui.fx.appendChild(veil);
+    ui.planOverlay = veil;
+  }
+
+  function checkFocusLock() {
+    if (!onHub || practice) return;
+    if (!window.HubCore || typeof window.HubCore.checkPlanAccess !== 'function') return;
+    try {
+      var activePlan = null;
+      var stObj = hubStore();
+      if (stObj) {
+        stObj.transact(function (d) {
+          var resolved = resolvePlanInStore(d);
+          activePlan = resolved.plan;
+        });
+      } else {
+        var d0 = readStore();
+        var resolved0 = resolvePlanInStore(d0);
+        activePlan = resolved0.plan;
+        if (resolved0.materialised) writeStore(d0);
+      }
+      var access = window.HubCore.checkPlanAccess(activePlan, baseActivity);
+      if (access && access.locked) {
+        showPlanOverlay({
+          mode: 'locked',
+          activeStep: access.activeStep,
+          stepIndex: access.stepIndex,
+          totalSteps: access.totalSteps
+        });
+      } else if (ui.planOverlay && ui.planOverlay.getAttribute('data-plan-overlay') === 'locked') {
+        clearPlanOverlay();
+      }
+    } catch (e) {}
   }
 
   function padBody() {
@@ -1166,12 +1425,13 @@
   function start() { safe(buildUI)(); safe(loadInfo)(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
-  // Coming back to the page with the Back button: show the latest total and charge.
+  // Coming back to the page with the Back button: show the latest total, charge, and Focus Lock state.
   window.addEventListener('pageshow', function (e) {
     if (e.persisted) safe(function () {
       var d = readStore();
       setCount(starTotal(d));
       setChargeUI(currentCharge(d));
+      checkFocusLock();
     })();
   });
 })();

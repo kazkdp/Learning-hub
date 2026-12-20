@@ -93,23 +93,27 @@ A calm, transparent, autism-friendly adaptive engine:
 
 ---
 
-## 7. Phase 2 Backbone Status (Complete)
+## 7. Phase 2 & Phase 3 Backbone Status (Complete)
 
-- **Batch 1**: Backbone Spec & doc sync, fair effort-weighted `sittingBonus()` for 5/8/10-item Sensory Profile sittings, neuro-affirming AET sensory reporting, and single-source-of-truth parent-controlled retirement (`Curriculum.chapterVisibility`).
-- **Batch 2**: `kit/ladder.js` v4 (5-rule adaptive engine with 1-stage-ahead quiet placement peeks, settled-placement Baseline, Stairs vs. Side-by-Side skills, FIRe-lite 14-day refresh, and 3-level `support` tracking) + `kit/curriculum.js` Stuck-Stair Coaching Alerts & Prompt-Dependency notes.
-- **Batch 3**: `kit/store.js` sole synchronous owner of `learninghub:v1` (wired into `kit/kit.js` & `kit/stars.js`), Two-Tier `parent-report.html` with gentle Backup Nudge, and `tools/kit-versions.json` + `tools/bump-versions.mjs` enforced by `tools/check-all.mjs`.
+- **Phase 2 — Batch 1**: Backbone Spec & doc sync, fair effort-weighted `sittingBonus()` for 5/8/10-item Sensory Profile sittings, neuro-affirming AET sensory reporting, and single-source-of-truth parent-controlled retirement (`Curriculum.chapterVisibility`).
+- **Phase 2 — Batch 2**: `kit/ladder.js` v4 (5-rule adaptive engine with 1-stage-ahead quiet placement peeks, settled-placement Baseline, Stairs vs. Side-by-Side skills, FIRe-lite 14-day refresh, and 3-level `support` tracking) + `kit/curriculum.js` Stuck-Stair Coaching Alerts & Prompt-Dependency notes.
+- **Phase 2 — Batch 3**: `kit/store.js` sole synchronous owner of `learninghub:v1` (wired into `kit/kit.js` & `kit/stars.js`), Two-Tier `parent-report.html` with gentle Backup Nudge, and `tools/kit-versions.json` + `tools/bump-versions.mjs` enforced by `tools/check-all.mjs`.
+- **Phase 3 — Batch 1**: Reading Detective two-axis comprehension alignment (`y1..y4` per-story bands, standardised `skillTag`s, permanent `analytics:v1[act].bands` rollups, anti-impulsive `Guard`, and honest per-band `workingBand`/`highestSecureBand`).
+- **Phase 3 — Batch 2**: Story Time (24 JSON stories tagged `eyfs..y2`) and School Work Crayons (`y1..y3`) aligned to the two-axis comprehension model with `Guard`, `support` tracking, and `Stars.done()` sitting hooks.
+- **Phase 3 — Batch 3**: Honest per-band reporting for all standalone games in `kit/curriculum.js`, full backbone alignment for **Patterns** (`eyfs..y3`) and **Tallies & Bar Charts** (`y1..y3`) with `Guard`, dynamic `Kit.sittingLength()` (5/8/10), and `Stars.done({ kind: 'sitting', fullSitting: true })`, plus idle-pulse `support: 'prompted'` tracking and uniform sitting completion hooks across all 8 Ladder games — every live game on the hub is now ready for Phase 3.5.
 
 ---
 
-## 8. Planned Phase 3.5 — Guided Session Runner (Expanded Now & Next)
+## 8. Phase 3.5 — Guided Session Runner (Expanded Now & Next — Live)
 
-Locked design decisions for upgrading the optional Now & Next schedule into a calm, finite Guided Session Runner:
+Implemented across `kit/hub-core.js`, `kit/store.js`, `kit/stars.js`, `kit/kit.js`, `kit/kit.css`, `index.html`, and `parent-report.html` with zero edits required inside individual games:
 
-- **One-off Daily Plan or recurring Weekly Schedule**: parents can set a single-day plan or a light weekday routine with a target time budget that acts purely as a **calculator for finite work units** (e.g. number of sittings or stories).
-- **Soft elapsed-time check between sittings only**: any session time check runs quietly **only between natural sittings** — never mid-question, never mid-story, and never showing countdown clocks or timers to the child.
-- **Optional Focus Lock**:
-  - Enforces strict step order and hides off-plan activities on Home so the child sees a calm, uncluttered path.
-  - Keeps **book and story pickers accessible inside an active reading step** (e.g. choosing any story in Reading Detective or Story Time) so child agency is preserved inside the scheduled reading block.
-  - Replaces the open-ended *"Keep going"* loop with a calm full-screen handoff triggered cleanly via `Stars.done()`.
-- **Calm completion & unlock**: completing the final step shows an **"All done for today!"** card celebrating the stars earned in that plan, then unlocks normal free-choice Home automatically.
+- **One-off Daily Plan or recurring Weekly Schedule (`plan:today`, `plan:weekly`, `plan:clearedDate`)**: parents can set a single-day plan (up to 6 ordered active chapters) or a recurring weekday routine with a parent-only target time budget (`15m`, `20m`, `30m`, `45m`) and **Match time** auto-sizer that calculates finite work units (`sittings`, `rounds`, or `stories`) scaled to Sensory Profile sitting length (`5 / 8 / 10`).
+- **Soft elapsed-time check between sittings only**: `Stars.win()`/`Stars.miss()` silently stamp `startedAt` on the active plan step, and `HubCore.tickPlanStep()` runs a quiet elapsed-time check strictly **between natural sittings** — never mid-question, never mid-story, and never showing countdown clocks, timers, or minutes on any child screen.
+- **Optional Focus Lock (`lockToPlan: true`)**:
+  - Enforces strict step order (`1st · Now`, `2nd · Next`, …) and hides off-plan shelves on `index.html` and off-plan games/sections via calm, non-punitive redirect overlays in `kit/stars.js` and `kit/kit.js`.
+  - Keeps **book and story pickers accessible inside an active reading step** (`story-time/index.html` + `story-time/story.html`) so child agency is preserved inside the scheduled reading block.
+  - Triggers calm full-screen step handoff overlays (`✓ <Step> done! → Start <Next> →`) automatically from `Stars.done()`.
+- **Calm completion & unlock**: completing the final step shows an **"🎉 All done for today!"** celebration card with total stars earned in the plan, then unlocks normal free-choice Home automatically.
+
 

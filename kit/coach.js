@@ -114,7 +114,8 @@
       showCard('endCard');
     }
     function endSitting() {
-      if (window.Stars) Stars.done();
+      var n = L() && L().RULES ? L().RULES.sitting : 10;
+      if (window.Stars) Stars.done({ kind: 'sitting', fullSitting: true, targetSitting: n });
       if (L()) L().newSitting();   // the next item starts a new sitting
       endCard('sitting');
     }

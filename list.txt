@@ -12,6 +12,7 @@
 # Lines starting with # are notes and are ignored.
 
 @ School Work | 🏫 | What you're reading in class right now | school/
+@ Library | 📚 | Read calm picture books at your own pace | library/
 @ Story Time | 📺 | Watch a story, then answer questions | story-time/
 @ Reading | 📖 | Read short stories and answer questions | reading/
 @ Writing | ✏️ | Build sentences and write your own | writing/

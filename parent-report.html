@@ -415,13 +415,73 @@
     .ctrl-label { font-weight: 700; font-size: 0.9rem; color: var(--lh-ink); }
     .ctrl-sub { font-size: 0.8rem; color: var(--lh-ink-soft); margin-top: 2px; }
 
+    .plan-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin: 10px 0 8px;
+    }
+    .plan-budget-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 6px;
+    }
+    .plan-days-box {
+      margin: 8px 0 10px;
+      padding: 10px 12px;
+      border-radius: var(--lh-radius-control);
+      background: var(--lh-surface-soft);
+      border: 1px solid var(--lh-border);
+    }
+    .plan-days-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .plan-days-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .plan-day-pill {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-width: 40px;
+      min-height: 34px;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--lh-border-strong);
+      background: var(--lh-surface);
+      color: var(--lh-ink-soft);
+      cursor: pointer;
+    }
+    .plan-day-pill.is-active {
+      background: var(--lh-accent);
+      border-color: var(--lh-accent);
+      color: #fff;
+    }
+    .plan-estimate {
+      margin: 6px 0 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--lh-ink-soft);
+    }
     .plan-list { list-style: none; padding: 0; margin: 10px 0 12px; }
     .plan-item {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 8px 12px;
+      gap: 8px 10px;
+      padding: 9px 12px;
       border: 1px solid var(--lh-border);
       border-radius: var(--lh-radius-control);
       margin-bottom: 6px;
@@ -429,6 +489,50 @@
       font-size: 0.9rem;
     }
     .plan-item.is-done { opacity: 0.72; }
+    .plan-item-main { min-width: 0; flex: 1 1 170px; }
+    .plan-item-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .plan-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 4px;
+      border-radius: 10px;
+      background: var(--lh-surface);
+      border: 1px solid var(--lh-border-strong);
+    }
+    .plan-step-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-width: 28px;
+      min-height: 28px;
+      padding: 0 6px;
+      border-radius: 8px;
+      border: 1px solid var(--lh-border);
+      background: var(--lh-surface);
+      color: var(--lh-ink);
+      cursor: pointer;
+    }
+    .plan-step-btn:hover:not(:disabled) {
+      background: var(--lh-surface-soft);
+      border-color: var(--lh-border-strong);
+    }
+    .plan-step-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    .plan-stepper-val {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--lh-ink);
+      padding: 0 4px;
+      white-space: nowrap;
+    }
     .plan-add-row {
       display: flex;
       flex-wrap: wrap;
@@ -801,20 +905,73 @@
         <div class="split-2">
           <div class="lh-card">
             <div class="pr-section-head" style="margin-bottom:6px">
-              <h3>Now &amp; Next (Today’s Plan)</h3>
+              <h3>Guided Session Plan (Now &amp; Next)</h3>
               <span class="lh-chip lh-chip--neutral" id="planStatusText">Free choice mode</span>
             </div>
-            <p class="pr-note">Pick 1–4 activities to show calmly at the top of the Home page. Each step ticks off automatically when he finishes a sitting.</p>
+            <p class="pr-note">Pick 1–6 active chapters in order. Time budgets calculate finite work units for grown-ups only — no clocks or countdowns ever appear on the child’s screen.</p>
+
+            <div class="plan-toolbar">
+              <div class="lh-tabs" role="group" aria-label="Schedule scope">
+                <button type="button" class="lh-tab is-active" data-plan-scope="today" aria-pressed="true">Today only</button>
+                <button type="button" class="lh-tab" data-plan-scope="weekly" aria-pressed="false">Weekly schedule</button>
+              </div>
+              <div class="lh-tabs" role="group" aria-label="Target time budget">
+                <button type="button" class="lh-tab" data-plan-mins="15" aria-pressed="false">15m</button>
+                <button type="button" class="lh-tab is-active" data-plan-mins="20" aria-pressed="true">20m</button>
+                <button type="button" class="lh-tab" data-plan-mins="30" aria-pressed="false">30m</button>
+                <button type="button" class="lh-tab" data-plan-mins="45" aria-pressed="false">45m</button>
+              </div>
+            </div>
+
+            <div class="plan-days-box" id="planWeeklyBox" hidden>
+              <div class="plan-days-head">
+                <div>
+                  <div class="ctrl-label">Weekly routine</div>
+                  <div class="ctrl-sub">Auto-loads fresh each checked day until finished.</div>
+                </div>
+                <label class="lh-switch">
+                  <input type="checkbox" id="planWeeklyEnabled" aria-label="Weekly schedule active">
+                  <span class="lh-switch__track"><span class="lh-switch__thumb"></span></span>
+                </label>
+              </div>
+              <div class="plan-days-pills" role="group" aria-label="Days of the week">
+                <button type="button" class="plan-day-pill" data-plan-day="1" aria-pressed="true">Mon</button>
+                <button type="button" class="plan-day-pill" data-plan-day="2" aria-pressed="true">Tue</button>
+                <button type="button" class="plan-day-pill" data-plan-day="3" aria-pressed="true">Wed</button>
+                <button type="button" class="plan-day-pill" data-plan-day="4" aria-pressed="true">Thu</button>
+                <button type="button" class="plan-day-pill" data-plan-day="5" aria-pressed="true">Fri</button>
+                <button type="button" class="plan-day-pill" data-plan-day="6" aria-pressed="false">Sat</button>
+                <button type="button" class="plan-day-pill" data-plan-day="0" aria-pressed="false">Sun</button>
+              </div>
+            </div>
+
+            <div class="plan-budget-row">
+              <button type="button" class="lh-btn lh-btn--secondary pr-btn-sm" id="planAutoSizeBtn">Match time</button>
+              <span class="plan-estimate" id="planEstimateLine" style="margin:0"></span>
+            </div>
+
             <ul class="plan-list" id="planList"></ul>
+
             <div class="plan-add-row">
-              <select id="planAddSelect" class="pr-select" aria-label="Choose an activity to add to Now and Next"></select>
+              <select id="planAddSelect" class="pr-select" aria-label="Choose an activity to add to plan"></select>
               <button type="button" class="lh-btn lh-btn--secondary" id="planAddBtn">Add step</button>
             </div>
             <div class="pr-actions" style="margin-top:12px">
               <button type="button" class="lh-btn lh-btn--secondary" id="planSuggestBtn">Suggest from Focus Areas</button>
               <button type="button" class="lh-btn lh-btn--ghost" id="planClearBtn">Clear plan (Free choice)</button>
             </div>
+
             <div class="ctrl-row" style="margin-top:10px">
+              <div>
+                <div class="ctrl-label">Strict order · hide other games</div>
+                <div class="ctrl-sub">Shows only today’s plan in order until finished, then unlocks Free Choice.</div>
+              </div>
+              <label class="lh-switch">
+                <input type="checkbox" id="planFocusLockToggle" aria-label="Strict order, hide other games until plan is finished">
+                <span class="lh-switch__track"><span class="lh-switch__thumb"></span></span>
+              </label>
+            </div>
+            <div class="ctrl-row" id="planKeepRow">
               <div>
                 <div class="ctrl-label">Keep plan across days until finished</div>
                 <div class="ctrl-sub">Off clears automatically each morning.</div>
@@ -1110,10 +1267,10 @@
     </div>
   </main>
 
-  <script src="kit/store.js?v=3"></script>
-  <script src="kit/hub-core.js?v=3"></script>
-  <script src="kit/kit.js?v=21"></script>
-  <script src="kit/curriculum.js?v=11"></script>
+  <script src="kit/store.js?v=4"></script>
+  <script src="kit/hub-core.js?v=5"></script>
+  <script src="kit/kit.js?v=22"></script>
+  <script src="kit/curriculum.js?v=13"></script>
   <script>
     (function () {
       'use strict';
@@ -1121,6 +1278,8 @@
       var C = window.Curriculum;
       var activeFilter = 'all';
       var activeStoryWindow = 'week';
+      var planScope = 'today';
+      var planTargetMins = 20;
       var currentGame = null;
       var hubCache = null;
 
@@ -1525,36 +1684,225 @@
         return (g && g.manifest && g.manifest.emoji) || '⭐';
       }
 
+      function makePlanStep(act, g) {
+        var sitLen = Kit.sittingLength();
+        var kind = (g && g.kind) || 'ladder';
+        var mins = HubCore.estimateUnitMinutes(kind, act, sitLen);
+        return {
+          activity: act,
+          href: HubCore.hrefForActivity(act),
+          pickerHref: act === 'story-time/story.html' ? 'story-time/' : '',
+          title: g.title,
+          emoji: gameEmoji(g),
+          section: g.section,
+          kind: kind,
+          targetUnits: 1,
+          doneUnits: 0,
+          targetMinutes: mins,
+          startedAt: null,
+          starsEarned: 0,
+          done: false
+        };
+      }
+
+      function getWeeklyState() {
+        return Kit.getWeeklyPlan() || {
+          enabled: false,
+          days: [1, 2, 3, 4, 5],
+          targetMinutes: planTargetMins || 20,
+          lockToPlan: true,
+          steps: []
+        };
+      }
+
+      function getCurrentEditablePlan() {
+        if (planScope === 'weekly') return getWeeklyState();
+        var cur = Kit.getPlan();
+        if (cur) return cur;
+        return {
+          date: HubCore.isoToday(),
+          keepUntilDone: false,
+          lockToPlan: false,
+          targetMinutes: planTargetMins || 20,
+          steps: []
+        };
+      }
+
+      function saveEditablePlan(nextSteps, patch) {
+        var p = patch && typeof patch === 'object' ? patch : {};
+        var sitLen = Kit.sittingLength();
+        var cleanSteps = (Array.isArray(nextSteps) ? nextSteps : []).slice(0, 6).map(function (st) {
+          var units = Math.max(1, Number(st.targetUnits) || 1);
+          var unitMins = HubCore.estimateUnitMinutes(st.kind, st.activity, sitLen);
+          return Object.assign({}, st, {
+            href: st.href || HubCore.hrefForActivity(st.activity),
+            targetUnits: units,
+            targetMinutes: Math.round(unitMins * units * 10) / 10
+          });
+        });
+
+        if (planScope === 'weekly') {
+          var curW = getWeeklyState();
+          var nextW = {
+            enabled: p.enabled !== undefined ? !!p.enabled : (cleanSteps.length ? (curW.steps.length ? curW.enabled : true) : false),
+            days: Array.isArray(p.days) ? p.days : curW.days,
+            targetMinutes: p.targetMinutes !== undefined ? Number(p.targetMinutes) : (curW.targetMinutes || planTargetMins),
+            lockToPlan: p.lockToPlan !== undefined ? !!p.lockToPlan : curW.lockToPlan,
+            steps: cleanSteps
+          };
+          var savedW = Kit.setWeeklyPlan(nextW);
+          if (savedW && savedW.enabled && savedW.steps.length && savedW.days.indexOf(new Date().getDay()) !== -1) {
+            var freshToday = savedW.steps.map(function (st) {
+              return Object.assign({}, st, { doneUnits: 0, done: false, startedAt: null, starsEarned: 0 });
+            });
+            Kit.setPlan(freshToday, {
+              keepUntilDone: false,
+              lockToPlan: !!savedW.lockToPlan,
+              targetMinutes: savedW.targetMinutes,
+              source: 'weekly'
+            });
+          }
+          return;
+        }
+
+        var curT = Kit.getPlan();
+        if (!cleanSteps.length) {
+          Kit.clearTodayPlan();
+          return;
+        }
+        Kit.setPlan(cleanSteps, {
+          keepUntilDone: p.keepUntilDone !== undefined ? !!p.keepUntilDone : !!(curT && curT.keepUntilDone),
+          lockToPlan: p.lockToPlan !== undefined ? !!p.lockToPlan : !!(curT && curT.lockToPlan),
+          targetMinutes: p.targetMinutes !== undefined ? Number(p.targetMinutes) : planTargetMins,
+          starsEarned: curT ? (curT.starsEarned || 0) : 0
+        });
+      }
+
       function renderPlanner(hub) {
-        var plan = Kit.getPlan();
+        var store = Kit.rawStore();
+        var sitLen = Kit.sittingLength();
+        var todayPlan = Kit.getPlan();
+        var weeklyPlan = getWeeklyState();
+        var activeObj = planScope === 'weekly' ? weeklyPlan : todayPlan;
+        var steps = (activeObj && Array.isArray(activeObj.steps)) ? activeObj.steps : [];
+
+        if (activeObj && Number(activeObj.targetMinutes) > 0 && [15, 20, 30, 45].indexOf(Number(activeObj.targetMinutes)) !== -1) {
+          planTargetMins = Number(activeObj.targetMinutes);
+        }
+
         var listEl = document.getElementById('planList');
         var statusEl = document.getElementById('planStatusText');
         var sel = document.getElementById('planAddSelect');
+        var addBtn = document.getElementById('planAddBtn');
+        var autoBtn = document.getElementById('planAutoSizeBtn');
+        var estEl = document.getElementById('planEstimateLine');
+        var focusToggle = document.getElementById('planFocusLockToggle');
         var keepToggle = document.getElementById('planKeepToggle');
+        var keepRow = document.getElementById('planKeepRow');
+        var weeklyBox = document.getElementById('planWeeklyBox');
+        var weeklyEnabled = document.getElementById('planWeeklyEnabled');
 
-        sel.innerHTML = Object.keys(hub.games).map(function (act) {
+        document.querySelectorAll('[data-plan-scope]').forEach(function (b) {
+          var isCur = b.getAttribute('data-plan-scope') === planScope;
+          b.classList.toggle('is-active', isCur);
+          b.setAttribute('aria-pressed', isCur ? 'true' : 'false');
+        });
+        document.querySelectorAll('[data-plan-mins]').forEach(function (b) {
+          var isCur = Number(b.getAttribute('data-plan-mins')) === planTargetMins;
+          b.classList.toggle('is-active', isCur);
+          b.setAttribute('aria-pressed', isCur ? 'true' : 'false');
+        });
+
+        if (weeklyBox) weeklyBox.hidden = planScope !== 'weekly';
+        if (keepRow) keepRow.hidden = planScope === 'weekly';
+        if (weeklyEnabled) weeklyEnabled.checked = !!weeklyPlan.enabled;
+        document.querySelectorAll('[data-plan-day]').forEach(function (b) {
+          var dNum = Number(b.getAttribute('data-plan-day'));
+          var on = Array.isArray(weeklyPlan.days) && weeklyPlan.days.indexOf(dNum) !== -1;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+
+        var activeActs = Object.keys(hub.games).filter(function (act) {
+          return C.chapterVisibility(act, store).status === 'active';
+        });
+        var prevVal = sel.value;
+        sel.innerHTML = activeActs.map(function (act) {
           var g = hub.games[act];
           return '<option value="' + esc(act) + '">' + esc(gameEmoji(g) + ' ' + g.section + ' · ' + g.title) + '</option>';
         }).join('');
+        if (prevVal && activeActs.indexOf(prevVal) !== -1) sel.value = prevVal;
+        if (addBtn) addBtn.disabled = steps.length >= 6 || !activeActs.length;
+        if (autoBtn) autoBtn.disabled = !steps.length;
 
-        if (!plan || !plan.steps || !plan.steps.length) {
+        var totalEst = Math.round(steps.reduce(function (sum, st) {
+          return sum + (HubCore.estimateUnitMinutes(st.kind, st.activity, sitLen) * (Number(st.targetUnits) || 1));
+        }, 0));
+        if (estEl) {
+          estEl.textContent = steps.length
+            ? ('Estimated ~' + totalEst + ' mins across ' + steps.length + (steps.length === 1 ? ' activity' : ' activities'))
+            : 'Add 1–6 activities, then tap Match time to size sittings automatically.';
+        }
+
+        if (focusToggle) {
+          focusToggle.checked = planScope === 'weekly'
+            ? !!weeklyPlan.lockToPlan
+            : !!(todayPlan && todayPlan.lockToPlan);
+        }
+        if (keepToggle) keepToggle.checked = !!(todayPlan && todayPlan.keepUntilDone);
+
+        if (planScope === 'weekly') {
+          statusEl.textContent = weeklyPlan.enabled && steps.length
+            ? ('Weekly active · ' + weeklyPlan.days.length + 'd/wk')
+            : 'Weekly paused';
+          statusEl.className = weeklyPlan.enabled && steps.length ? 'lh-chip lh-chip--sage' : 'lh-chip lh-chip--neutral';
+        } else if (!steps.length) {
           statusEl.textContent = 'Free choice mode';
           statusEl.className = 'lh-chip lh-chip--neutral';
-          listEl.innerHTML = '<li class="pr-note" style="padding:6px 2px">No plan set — the Home screen shows free choice with no schedule bar.</li>';
-          if (keepToggle) keepToggle.checked = false;
         } else {
-          var doneN = plan.steps.filter(function (s) { return s.done; }).length;
-          statusEl.textContent = doneN === plan.steps.length ? 'All done today' : (doneN + ' of ' + plan.steps.length + ' done');
-          statusEl.className = doneN === plan.steps.length ? 'lh-chip lh-chip--sage' : 'lh-chip lh-chip--sky';
-          if (keepToggle) keepToggle.checked = !!plan.keepUntilDone;
-          listEl.innerHTML = plan.steps.map(function (st, idx) {
-            return '<li class="plan-item' + (st.done ? ' is-done' : '') + '">' +
-              '<div><strong>' + (idx + 1) + '. ' + esc(st.emoji || '⭐') + ' ' + esc(st.title) + '</strong>' +
-                '<span class="item-meta"> · ' + (st.done ? '✓ Done' : (idx === 0 ? 'Now' : 'Next')) + '</span></div>' +
-              '<button type="button" class="lh-btn lh-btn--ghost pr-btn-sm" data-remove-step="' + idx + '" aria-label="Remove ' + esc(st.title) + '">Remove</button>' +
-            '</li>';
-          }).join('');
+          var doneN = steps.filter(function (s) { return s.done; }).length;
+          statusEl.textContent = doneN === steps.length
+            ? 'All done today'
+            : ((todayPlan && todayPlan.lockToPlan ? 'Focus Lock · ' : '') + doneN + ' of ' + steps.length + ' done');
+          statusEl.className = doneN === steps.length ? 'lh-chip lh-chip--sage' : 'lh-chip lh-chip--sky';
         }
+
+        if (!steps.length) {
+          listEl.innerHTML = '<li class="pr-note" style="padding:6px 2px">' +
+            (planScope === 'weekly'
+              ? 'No weekly routine steps yet — add activities below or tap Suggest from Focus Areas.'
+              : 'No plan set — the Home screen shows free choice with no schedule bar.') +
+            '</li>';
+          return;
+        }
+
+        listEl.innerHTML = steps.map(function (st, idx) {
+          var units = Math.max(1, Number(st.targetUnits) || 1);
+          var maxU = st.activity === 'story-time/story.html' ? 2 : 5;
+          var uLabel = HubCore.unitLabel(st.kind, st.activity, units);
+          var estMins = Math.round(HubCore.estimateUnitMinutes(st.kind, st.activity, sitLen) * units);
+          var statusMeta = '';
+          if (planScope === 'today') {
+            statusMeta = st.done
+              ? ' · ✓ Done'
+              : (st.doneUnits > 0 ? (' · ' + st.doneUnits + '/' + units + ' done') : (idx === 0 ? ' · Now' : ' · Next'));
+          }
+          return '<li class="plan-item' + (planScope === 'today' && st.done ? ' is-done' : '') + '">' +
+            '<div class="plan-item-main"><strong>' + (idx + 1) + '. ' + esc(st.emoji || '⭐') + ' ' + esc(st.title) + '</strong>' +
+              (statusMeta ? '<span class="item-meta">' + esc(statusMeta) + '</span>' : '') +
+            '</div>' +
+            '<div class="plan-item-controls">' +
+              '<span class="plan-stepper">' +
+                '<button type="button" class="plan-step-btn" data-step-unit-dec="' + idx + '" aria-label="Fewer units for ' + esc(st.title) + '"' + (units <= 1 ? ' disabled' : '') + '>−</button>' +
+                '<span class="plan-stepper-val">' + units + ' ' + esc(uLabel) + ' · ~' + estMins + 'm</span>' +
+                '<button type="button" class="plan-step-btn" data-step-unit-inc="' + idx + '" aria-label="More units for ' + esc(st.title) + '"' + (units >= maxU ? ' disabled' : '') + '>+</button>' +
+              '</span>' +
+              '<button type="button" class="plan-step-btn" data-step-up="' + idx + '" aria-label="Move ' + esc(st.title) + ' up"' + (idx === 0 ? ' disabled' : '') + '>↑</button>' +
+              '<button type="button" class="plan-step-btn" data-step-down="' + idx + '" aria-label="Move ' + esc(st.title) + ' down"' + (idx === steps.length - 1 ? ' disabled' : '') + '>↓</button>' +
+              '<button type="button" class="lh-btn lh-btn--ghost pr-btn-sm" data-remove-step="' + idx + '" aria-label="Remove ' + esc(st.title) + '">Remove</button>' +
+            '</div>' +
+          '</li>';
+        }).join('');
       }
 
       function renderSensoryControls() {
@@ -1610,7 +1958,10 @@
                     ? rep.deckSummary.mastered + ' of ' + rep.deckSummary.total + ' cards mastered'
                     : (rep.kind === 'comprehension' && rep.workingBand)
                       ? esc(rep.workingBand.name) + ' · ' + rep.totalTried + ' ' + (rep.totalTried === 1 ? 'question' : 'questions')
-                      : rep.totalTried + ' items · ' + rep.activeDays.length + ' ' + (rep.activeDays.length === 1 ? 'day' : 'days');
+                      : (rep.kind === 'reading' && rep.readingSummary
+                        ? (rep.readingSummary.uniqueBooks + ' ' + (rep.readingSummary.uniqueBooks === 1 ? 'book' : 'books') + ' read' +
+                            (rep.workingBand ? ' · ' + esc(rep.workingBand.short) : ''))
+                        : rep.totalTried + ' items · ' + rep.activeDays.length + ' ' + (rep.activeDays.length === 1 ? 'day' : 'days'));
 
           var focusStr = rep.focusAreas.length
             ? '<span class="lh-chip lh-chip--amber">' + rep.focusAreas.length + ' focus ' + (rep.focusAreas.length === 1 ? 'area' : 'areas') + '</span>'
@@ -1622,6 +1973,7 @@
           var kindLabel = rep.kind === 'ladder' ? 'Ladder'
             : rep.kind === 'deck' ? 'Knowledge Deck'
             : rep.kind === 'comprehension' ? 'Comprehension'
+            : rep.kind === 'reading' ? 'Picture Books'
             : 'Standalone';
 
           return '<tr class="clickable" data-open-game="' + esc(rep.activity) + '">' +
@@ -1654,7 +2006,11 @@
           return '<option value="' + esc(k) + '"' + (k === act ? ' selected' : '') + '>' + esc(g.section + ' · ' + g.title) + '</option>';
         }).join('');
 
-        document.getElementById('openGameLink').href = Kit.url(rep.activity);
+        var openHref = (window.HubCore && HubCore.hrefForActivity)
+          ? HubCore.hrefForActivity(rep.activity)
+          : rep.activity;
+        document.getElementById('openGameLink').href = Kit.url(openHref);
+        document.getElementById('openGameLink').textContent = rep.kind === 'reading' ? 'Open Library' : 'Open Game';
         document.getElementById('detailTitle').textContent = rep.title;
         document.getElementById('detailHeadline').textContent = rep.headline;
 
@@ -1666,6 +2022,7 @@
         var detailKindLabel = rep.kind === 'ladder' ? 'Progressive ladder'
           : rep.kind === 'deck' ? 'Knowledge deck'
           : rep.kind === 'comprehension' ? 'Comprehension'
+          : rep.kind === 'reading' ? 'Picture book reading'
           : 'Standalone activity';
         document.getElementById('detailMeta').innerHTML =
           '<span>' + esc(rep.section) + '</span>' +
@@ -1674,25 +2031,42 @@
           (rangeStr ? '<span aria-hidden="true">·</span><span>UK Curriculum: ' + esc(rangeStr) + '</span>' : '') +
           (aetNames.length ? '<span aria-hidden="true">·</span><span>AET: ' + esc(aetNames.join(', ')) + '</span>' : '');
 
-        var growthNote = (rep.recentPct != null && rep.allTimePct != null)
-          ? (rep.recentPct > rep.allTimePct + 4 ? 'Trending up from ' + rep.allTimePct + '% all-time'
-            : rep.recentPct < rep.allTimePct - 6 ? 'Dipping slightly vs ' + rep.allTimePct + '% all-time'
-            : 'Steady with ' + rep.allTimePct + '% all-time')
-          : (rep.totalTried ? rep.totalFirst + ' of ' + rep.totalTried + ' right first time' : 'No attempts logged yet');
+        if (rep.kind === 'reading') {
+          var rs = rep.readingSummary || { uniqueBooks: 0, totalReads: 0, selfReads: 0, listenReads: 0, trickyWords: [] };
+          document.getElementById('detailKpis').innerHTML =
+            '<div class="lh-card"><div class="kpi-label">Working UK Band</div>' +
+              '<div class="kpi-value">' + esc(rep.workingBand ? rep.workingBand.name : 'Not started') + '</div>' +
+              '<div class="kpi-sub">' + (rep.highestSecureBand ? 'Reading independently up to ' + esc(rep.highestSecureBand.name) : 'Builds from books completed') + '</div></div>' +
+            '<div class="lh-card"><div class="kpi-label">Books Read</div>' +
+              '<div class="kpi-value num">' + rs.uniqueBooks + '</div>' +
+              '<div class="kpi-sub">' + rs.totalReads + ' total ' + (rs.totalReads === 1 ? 'read' : 'reads') + '</div></div>' +
+            '<div class="lh-card"><div class="kpi-label">Reading Mode</div>' +
+              '<div class="kpi-value num">' + rs.selfReads + ' / ' + rs.listenReads + '</div>' +
+              '<div class="kpi-sub">Read Myself · Read it to me</div></div>' +
+            '<div class="lh-card"><div class="kpi-label">Consistency</div>' +
+              '<div class="kpi-value num">' + rep.activeDays.length + (rep.activeDays.length === 1 ? ' day' : ' days') + '</div>' +
+              '<div class="kpi-sub">' + rs.trickyWords.length + ' ' + (rs.trickyWords.length === 1 ? 'word' : 'words') + ' tapped for help · ' + rep.daysThisWeek + ' ' + (rep.daysThisWeek === 1 ? 'day' : 'days') + ' this week</div></div>';
+        } else {
+          var growthNote = (rep.recentPct != null && rep.allTimePct != null)
+            ? (rep.recentPct > rep.allTimePct + 4 ? 'Trending up from ' + rep.allTimePct + '% all-time'
+              : rep.recentPct < rep.allTimePct - 6 ? 'Dipping slightly vs ' + rep.allTimePct + '% all-time'
+              : 'Steady with ' + rep.allTimePct + '% all-time')
+            : (rep.totalTried ? rep.totalFirst + ' of ' + rep.totalTried + ' right first time' : 'No attempts logged yet');
 
-        document.getElementById('detailKpis').innerHTML =
-          '<div class="lh-card"><div class="kpi-label">Working UK Band</div>' +
-            '<div class="kpi-value">' + esc(rep.workingBand ? rep.workingBand.name : 'Not started') + '</div>' +
-            '<div class="kpi-sub">' + (rep.highestSecureBand ? 'Secure up to ' + esc(rep.highestSecureBand.name) : 'Building first band') + '</div></div>' +
-          '<div class="lh-card"><div class="kpi-label">Recent accuracy</div>' +
-            '<div class="kpi-value num">' + fmtPct(rep.recentPct != null ? rep.recentPct : rep.allTimePct) + '</div>' +
-            '<div class="kpi-sub">' + esc(growthNote) + '</div></div>' +
-          '<div class="lh-card"><div class="kpi-label">Consistency</div>' +
-            '<div class="kpi-value num">' + rep.activeDays.length + (rep.activeDays.length === 1 ? ' day' : ' days') + '</div>' +
-            '<div class="kpi-sub">' + rep.totalTried + ' total items · ' + rep.daysThisWeek + ' ' + (rep.daysThisWeek === 1 ? 'day' : 'days') + ' this week</div></div>' +
-          '<div class="lh-card"><div class="kpi-label">Calm pacing</div>' +
-            '<div class="kpi-value num">' + (rep.avgMs ? fmtSec(rep.avgMs) : (rep.impulsiveTotal ? rep.impulsiveTotal + ' fast' : 'Calm')) + '</div>' +
-            '<div class="kpi-sub">' + (rep.impulsiveTotal ? rep.impulsiveTotal + ' rapid-tap resets (excluded)' : 'Avg response time · no rushing') + '</div></div>';
+          document.getElementById('detailKpis').innerHTML =
+            '<div class="lh-card"><div class="kpi-label">Working UK Band</div>' +
+              '<div class="kpi-value">' + esc(rep.workingBand ? rep.workingBand.name : 'Not started') + '</div>' +
+              '<div class="kpi-sub">' + (rep.highestSecureBand ? 'Secure up to ' + esc(rep.highestSecureBand.name) : 'Building first band') + '</div></div>' +
+            '<div class="lh-card"><div class="kpi-label">Recent accuracy</div>' +
+              '<div class="kpi-value num">' + fmtPct(rep.recentPct != null ? rep.recentPct : rep.allTimePct) + '</div>' +
+              '<div class="kpi-sub">' + esc(growthNote) + '</div></div>' +
+            '<div class="lh-card"><div class="kpi-label">Consistency</div>' +
+              '<div class="kpi-value num">' + rep.activeDays.length + (rep.activeDays.length === 1 ? ' day' : ' days') + '</div>' +
+              '<div class="kpi-sub">' + rep.totalTried + ' total items · ' + rep.daysThisWeek + ' ' + (rep.daysThisWeek === 1 ? 'day' : 'days') + ' this week</div></div>' +
+            '<div class="lh-card"><div class="kpi-label">Calm pacing</div>' +
+              '<div class="kpi-value num">' + (rep.avgMs ? fmtSec(rep.avgMs) : (rep.impulsiveTotal ? rep.impulsiveTotal + ' fast' : 'Calm')) + '</div>' +
+              '<div class="kpi-sub">' + (rep.impulsiveTotal ? rep.impulsiveTotal + ' rapid-tap resets (excluded)' : 'Avg response time · no rushing') + '</div></div>';
+        }
 
         var alertBanner = document.getElementById('detailAlertBanner');
         var alertParts = [];
@@ -1745,12 +2119,36 @@
           focusSec.hidden = true;
         }
 
-        // Reading Band Breakdown (Comprehension & band-tracked non-ladder games)
+        // Reading Band Breakdown (Library picture books OR Comprehension / band-tracked games)
         var bandsSec = document.getElementById('detailBandsSection');
         var bandsTbl = document.getElementById('detailBandsTable');
+        var bandsHeading = bandsSec ? bandsSec.querySelector('h2') : null;
+        var bandsNote = bandsSec ? bandsSec.querySelector('.pr-note') : null;
         if (bandsSec && bandsTbl) {
-          if (!rep.stages.length && !rep.deckSummary && Array.isArray(rep.bandBreakdown) && rep.bandBreakdown.length) {
+          if (rep.kind === 'reading') {
+            var rsBands = (rep.readingSummary && rep.readingSummary.booksByBand) || [];
             bandsSec.hidden = false;
+            if (bandsHeading) bandsHeading.textContent = 'Books Read by UK Band';
+            if (bandsNote) bandsNote.textContent = 'Tracks picture books finished by UK band and whether he chose Read Myself or Read it to me — never scored like a quiz.';
+            if (rsBands.length) {
+              bandsTbl.innerHTML =
+                '<thead><tr><th>UK Band</th><th class="right">Books Read</th><th class="right">Read Myself</th><th class="right">Read it to me</th><th class="right">Total Reads</th></tr></thead>' +
+                '<tbody>' + rsBands.map(function (b) {
+                  return '<tr>' +
+                    '<td><strong>' + esc(b.bandInfo.name) + '</strong> <span class="tone-muted">(' + esc(b.bandInfo.ks) + ')</span></td>' +
+                    '<td class="right num">' + b.uniqueBooks + '</td>' +
+                    '<td class="right num">' + b.selfReads + '</td>' +
+                    '<td class="right num">' + b.listenReads + '</td>' +
+                    '<td class="right num">' + b.totalReads + '</td>' +
+                  '</tr>';
+                }).join('') + '</tbody>';
+            } else {
+              bandsTbl.innerHTML = '<tbody><tr><td class="empty-state">No Library books completed yet — each finished book appears here by UK band.</td></tr></tbody>';
+            }
+          } else if (!rep.stages.length && !rep.deckSummary && Array.isArray(rep.bandBreakdown) && rep.bandBreakdown.length) {
+            bandsSec.hidden = false;
+            if (bandsHeading) bandsHeading.textContent = 'Reading Band Breakdown';
+            if (bandsNote) bandsNote.textContent = 'Per-band accuracy from stories actually played — easier bands never inflate higher band mastery.';
             bandsTbl.innerHTML =
               '<thead><tr><th>UK Band</th><th>Mastery State</th><th class="right">Recent</th><th class="right">All-time</th><th class="right">Questions</th></tr></thead>' +
               '<tbody>' + rep.bandBreakdown.map(function (b) {
@@ -1769,10 +2167,29 @@
           }
         }
 
-        // Stages table (Ladder games) OR Skills table (Comprehension / Standalone games)
+        // Stages table (Ladder) OR Words Tapped for Help (Library) OR Skills table (Comprehension / Standalone)
         var tbl = document.getElementById('detailStagesTable');
         var sencoToggle = document.getElementById('detailSencoToggle');
-        if (rep.stages.length) {
+        if (rep.kind === 'reading') {
+          if (sencoToggle) sencoToggle.hidden = true;
+          var rsWords = (rep.readingSummary && rep.readingSummary.trickyWords) || [];
+          document.getElementById('detailStagesHeading').textContent = 'Words Tapped for Help (' + rsWords.length + ')';
+          document.getElementById('detailStagesNote').textContent = 'Compact list of words tapped in the Library reader — ideal for relaxed 2-minute Kitchen Table phonics practice.';
+          if (rsWords.length) {
+            tbl.innerHTML =
+              '<thead><tr><th>Word</th><th>UK Band</th><th class="right">Times Tapped</th><th class="right">Last Tapped</th></tr></thead>' +
+              '<tbody>' + rsWords.map(function (w) {
+                return '<tr>' +
+                  '<td><strong>' + esc(w.word) + '</strong></td>' +
+                  '<td class="num">' + esc(w.band ? C.bandInfo(w.band).short : '—') + '</td>' +
+                  '<td class="right num">' + w.count + '×</td>' +
+                  '<td class="right num">' + esc(w.lastAt ? fmtDate(w.lastAt) : '—') + '</td>' +
+                '</tr>';
+              }).join('') + '</tbody>';
+          } else {
+            tbl.innerHTML = '<tbody><tr><td class="empty-state">No words tapped for help yet — tapped words will appear here quietly as he reads.</td></tr></tbody>';
+          }
+        } else if (rep.stages.length) {
           if (sencoToggle) sencoToggle.hidden = false;
           document.getElementById('detailStagesHeading').textContent = 'Stage-by-Stage Mastery (' + rep.masteredCount + ' of ' + rep.stages.length + ' secure)';
           document.getElementById('detailStagesNote').textContent = 'Plain-English progress and spaced review dates. Toggle SENCO codes for DfE/NCETM references and AET independence levels (always included when printed).';
@@ -1954,14 +2371,83 @@
       document.addEventListener('click', function (e) {
         if (e.target.closest('[data-stop-row]')) return;
 
+        var scopeBtn = e.target.closest('[data-plan-scope]');
+        if (scopeBtn) {
+          planScope = scopeBtn.getAttribute('data-plan-scope') === 'weekly' ? 'weekly' : 'today';
+          if (hubCache) renderPlanner(hubCache);
+          return;
+        }
+
+        var minsBtn = e.target.closest('[data-plan-mins]');
+        if (minsBtn) {
+          planTargetMins = Number(minsBtn.getAttribute('data-plan-mins')) || 20;
+          var curEd = getCurrentEditablePlan();
+          if (curEd && curEd.steps && curEd.steps.length) {
+            saveEditablePlan(curEd.steps, { targetMinutes: planTargetMins });
+          }
+          if (hubCache) renderPlanner(hubCache);
+          return;
+        }
+
+        var dayBtn = e.target.closest('[data-plan-day]');
+        if (dayBtn) {
+          var dayNum = Number(dayBtn.getAttribute('data-plan-day'));
+          var curW = getWeeklyState();
+          var nextDays = curW.days.slice();
+          var pos = nextDays.indexOf(dayNum);
+          if (pos === -1) nextDays.push(dayNum);
+          else nextDays.splice(pos, 1);
+          nextDays.sort(function (a, b) { return a - b; });
+          saveEditablePlan(curW.steps, { days: nextDays });
+          if (hubCache) renderPlanner(hubCache);
+          return;
+        }
+
+        var unitDec = e.target.closest('[data-step-unit-dec]');
+        var unitInc = e.target.closest('[data-step-unit-inc]');
+        if (unitDec || unitInc) {
+          var curU = getCurrentEditablePlan();
+          var uIdx = Number((unitDec || unitInc).getAttribute(unitDec ? 'data-step-unit-dec' : 'data-step-unit-inc'));
+          if (curU && curU.steps && curU.steps[uIdx]) {
+            var nextU = curU.steps.map(function (st, i) {
+              if (i !== uIdx) return Object.assign({}, st);
+              var cap = st.activity === 'story-time/story.html' ? 2 : 5;
+              var curVal = Math.max(1, Number(st.targetUnits) || 1);
+              var val = unitInc ? Math.min(cap, curVal + 1) : Math.max(1, curVal - 1);
+              return Object.assign({}, st, { targetUnits: val, done: (st.doneUnits || 0) >= val });
+            });
+            saveEditablePlan(nextU);
+            if (hubCache) renderPlanner(hubCache);
+          }
+          return;
+        }
+
+        var moveUp = e.target.closest('[data-step-up]');
+        var moveDown = e.target.closest('[data-step-down]');
+        if (moveUp || moveDown) {
+          var curM = getCurrentEditablePlan();
+          var mIdx = Number((moveUp || moveDown).getAttribute(moveUp ? 'data-step-up' : 'data-step-down'));
+          if (curM && curM.steps) {
+            var arr = curM.steps.slice();
+            var swap = moveUp ? mIdx - 1 : mIdx + 1;
+            if (swap >= 0 && swap < arr.length) {
+              var tmp = arr[mIdx];
+              arr[mIdx] = arr[swap];
+              arr[swap] = tmp;
+              saveEditablePlan(arr);
+              if (hubCache) renderPlanner(hubCache);
+            }
+          }
+          return;
+        }
+
         var remStep = e.target.closest('[data-remove-step]');
         if (remStep) {
-          var curPlan = Kit.getPlan();
+          var curPlan = getCurrentEditablePlan();
           if (curPlan && curPlan.steps) {
             var idx = Number(remStep.getAttribute('data-remove-step'));
             var nextSteps = curPlan.steps.filter(function (_, i) { return i !== idx; });
-            if (nextSteps.length) Kit.setPlan(nextSteps, { keepUntilDone: curPlan.keepUntilDone });
-            else Kit.clearPlan();
+            saveEditablePlan(nextSteps);
             if (hubCache) { renderPlanner(hubCache); renderLearningStory(); }
           }
           return;
@@ -1978,6 +2464,7 @@
         if (sl) {
           Kit.setSensory({ sittingLength: Number(sl.getAttribute('data-sitting-len')) });
           renderSensoryControls();
+          if (hubCache) renderPlanner(hubCache);
           return;
         }
 
@@ -2046,9 +2533,13 @@
             var curP = Kit.getPlan();
             var stList = (curP && curP.steps) ? curP.steps.slice() : [];
             var already = stList.some(function (x) { return x && !x.done && x.activity === actToAdd; });
-            if (!already && stList.length < 4) {
-              stList.push({ activity: actToAdd, href: actToAdd, title: gInfo.title, emoji: gameEmoji(gInfo), section: gInfo.section, done: false });
-              Kit.setPlan(stList, { keepUntilDone: !!(curP && curP.keepUntilDone) });
+            if (!already && stList.length < 6) {
+              stList.push(makePlanStep(actToAdd, gInfo));
+              Kit.setPlan(stList, {
+                keepUntilDone: !!(curP && curP.keepUntilDone),
+                lockToPlan: !!(curP && curP.lockToPlan),
+                targetMinutes: (curP && curP.targetMinutes) || planTargetMins
+              });
               renderPlanner(hubCache);
               renderLearningStory();
             }
@@ -2062,7 +2553,7 @@
           var rOv = Object.assign({}, Kit.setting('chapters:overrides') || {});
           rOv[rAct] = 'retired';
           Kit.setting('chapters:overrides', rOv);
-          if (hubCache) { renderRetireSuggestions(hubCache); renderGamesTable(hubCache); }
+          if (hubCache) { renderRetireSuggestions(hubCache); renderGamesTable(hubCache); renderPlanner(hubCache); }
           return;
         }
 
@@ -2072,7 +2563,7 @@
           var kOv = Object.assign({}, Kit.setting('chapters:overrides') || {});
           kOv[kAct] = 'active';
           Kit.setting('chapters:overrides', kOv);
-          if (hubCache) { renderRetireSuggestions(hubCache); renderGamesTable(hubCache); }
+          if (hubCache) { renderRetireSuggestions(hubCache); renderGamesTable(hubCache); renderPlanner(hubCache); }
           return;
         }
 
@@ -2097,7 +2588,7 @@
           if (val === 'auto') delete ov[act];
           else ov[act] = val;
           Kit.setting('chapters:overrides', ov);
-          if (hubCache) { renderRetireSuggestions(hubCache); renderGamesTable(hubCache); }
+          if (hubCache) { renderRetireSuggestions(hubCache); renderGamesTable(hubCache); renderPlanner(hubCache); }
         }
       });
 
@@ -2106,11 +2597,21 @@
         var act = document.getElementById('planAddSelect').value;
         var g = hubCache.games[act];
         if (!g) return;
-        var cur = Kit.getPlan();
+        var cur = getCurrentEditablePlan();
         var steps = (cur && cur.steps) ? cur.steps.slice() : [];
-        if (steps.length >= 4) return;
-        steps.push({ activity: act, href: act, title: g.title, emoji: gameEmoji(g), section: g.section, done: false });
-        Kit.setPlan(steps, { keepUntilDone: !!(cur && cur.keepUntilDone) });
+        if (steps.length >= 6) return;
+        steps.push(makePlanStep(act, g));
+        saveEditablePlan(steps, { targetMinutes: planTargetMins });
+        renderPlanner(hubCache);
+        renderLearningStory();
+      });
+
+      document.getElementById('planAutoSizeBtn').addEventListener('click', function () {
+        if (!hubCache) return;
+        var cur = getCurrentEditablePlan();
+        if (!cur || !cur.steps || !cur.steps.length) return;
+        var sized = HubCore.autoSizePlan(cur.steps, planTargetMins, { sittingLength: Kit.sittingLength() });
+        saveEditablePlan(sized.steps, { targetMinutes: planTargetMins });
         renderPlanner(hubCache);
         renderLearningStory();
       });
@@ -2121,39 +2622,42 @@
         function isActiveChap(act) {
           return C.chapterVisibility(act, store).status === 'active';
         }
+        var desiredCount = planTargetMins >= 30 ? 3 : 2;
         var picked = [];
         var seen = {};
         (hubCache.focusAreas || []).forEach(function (f) {
-          if (picked.length < 2 && f.activity && !seen[f.activity] && hubCache.games[f.activity] && isActiveChap(f.activity)) {
+          if (picked.length < desiredCount && f.activity && !seen[f.activity] && hubCache.games[f.activity] && isActiveChap(f.activity)) {
             seen[f.activity] = 1;
-            var g = hubCache.games[f.activity];
-            picked.push({ activity: f.activity, href: f.activity, title: g.title, emoji: gameEmoji(g), section: g.section, done: false });
+            picked.push(makePlanStep(f.activity, hubCache.games[f.activity]));
           }
         });
-        ['maths/addition.html', 'science/planets.html', 'writing/describing-studio.html'].forEach(function (fallback) {
-          if (picked.length < 2 && !seen[fallback] && hubCache.games[fallback] && isActiveChap(fallback)) {
+        ['maths/addition.html', 'science/planets.html', 'writing/describing-studio.html', 'story-time/story.html'].forEach(function (fallback) {
+          if (picked.length < desiredCount && !seen[fallback] && hubCache.games[fallback] && isActiveChap(fallback)) {
             seen[fallback] = 1;
-            var g = hubCache.games[fallback];
-            picked.push({ activity: fallback, href: fallback, title: g.title, emoji: gameEmoji(g), section: g.section, done: false });
+            picked.push(makePlanStep(fallback, hubCache.games[fallback]));
           }
         });
-        if (picked.length < 2) {
+        if (picked.length < desiredCount) {
           Object.keys(hubCache.games || {}).forEach(function (act) {
-            if (picked.length < 2 && !seen[act] && hubCache.games[act] && isActiveChap(act)) {
+            if (picked.length < desiredCount && !seen[act] && hubCache.games[act] && isActiveChap(act)) {
               seen[act] = 1;
-              var g = hubCache.games[act];
-              picked.push({ activity: act, href: act, title: g.title, emoji: gameEmoji(g), section: g.section, done: false });
+              picked.push(makePlanStep(act, hubCache.games[act]));
             }
           });
         }
-        var cur = Kit.getPlan();
-        Kit.setPlan(picked, { keepUntilDone: !!(cur && cur.keepUntilDone) });
+        var sized = HubCore.autoSizePlan(picked, planTargetMins, { sittingLength: Kit.sittingLength() });
+        saveEditablePlan(sized.steps, { targetMinutes: planTargetMins });
         renderPlanner(hubCache);
         renderLearningStory();
       });
 
       document.getElementById('planClearBtn').addEventListener('click', function () {
-        Kit.clearPlan();
+        if (planScope === 'weekly') {
+          var curW = getWeeklyState();
+          Kit.setWeeklyPlan(Object.assign({}, curW, { enabled: false, steps: [] }));
+        } else {
+          Kit.clearTodayPlan();
+        }
         if (hubCache) { renderPlanner(hubCache); renderLearningStory(); }
       });
 
@@ -2171,13 +2675,34 @@
         renderLearningStory();
       });
 
+      document.getElementById('planFocusLockToggle').addEventListener('change', function (e) {
+        var cur = getCurrentEditablePlan();
+        if (planScope === 'today' && (!cur || !cur.steps || !cur.steps.length)) {
+          e.target.checked = false;
+          return;
+        }
+        saveEditablePlan(cur.steps || [], { lockToPlan: !!e.target.checked });
+        if (hubCache) renderPlanner(hubCache);
+      });
+
+      document.getElementById('planWeeklyEnabled').addEventListener('change', function (e) {
+        var curW = getWeeklyState();
+        saveEditablePlan(curW.steps || [], { enabled: !!e.target.checked });
+        if (hubCache) renderPlanner(hubCache);
+      });
+
       document.getElementById('planKeepToggle').addEventListener('change', function (e) {
         var cur = Kit.getPlan();
         if (!cur || !cur.steps || !cur.steps.length) {
           e.target.checked = false;
           return;
         }
-        Kit.setPlan(cur.steps, { keepUntilDone: !!e.target.checked });
+        Kit.setPlan(cur.steps, {
+          keepUntilDone: !!e.target.checked,
+          lockToPlan: !!cur.lockToPlan,
+          targetMinutes: cur.targetMinutes,
+          starsEarned: cur.starsEarned || 0
+        });
         if (hubCache) renderPlanner(hubCache);
       });
 

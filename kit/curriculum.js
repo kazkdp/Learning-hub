@@ -233,6 +233,7 @@
       name: 'Reading, Questions & Comprehension',
       goal: 'Literal retrieval & social questions to Functional Reading & GCSE comparison',
       chapters: [
+        { activity: 'library/reader.html',           title: 'Library',           range: ['eyfs', 'y4'], live: true },
         { activity: 'story-time/story.html',         title: 'Story Time',        range: ['eyfs', 'y2'], live: true },
         { activity: 'reading/reading-detective.html', title: 'Reading Detective', range: ['y1', 'y4'],   live: true },
         { activity: null, title: 'Inference, Text Evidence & Functional Reading', range: ['y4', 'entry'], live: false },
@@ -600,6 +601,21 @@
       nextChapter: 'Forces, Materials & States of Matter (Year 3–6)',
       homeTip: 'Spot one living thing, its shelter and what it eats whenever you walk past a park, garden or pond.',
       summary: 'Standalone interactive visual guide and spaced-repetition deck exploring 12 UK and world habitats, living things, adaptations and simple food chains.'
+    },
+
+    'library/reader.html': {
+      title: 'Library',
+      emoji: '📚',
+      section: 'Library',
+      pathway: 'english-reading',
+      kind: 'reading',
+      catalogSource: 'books/catalog.json',
+      range: ['eyfs', 'y4'],
+      ukCode: 'DfE-Y1-R-Ret',
+      aet: ['aet-comm', 'aet-learn', 'aet-indep'],
+      nextChapter: 'Reading Detective & Independent Comprehension (Year 1–4)',
+      homeTip: 'Keep reading cosy and pressure-free — let him choose Read Myself or Read it to me, and revisit any words he tapped for help during a relaxed 2-minute chat later.',
+      summary: 'Calm native picture books written in literal British English with tap-a-word British voice clips, gentle phonics breakdown, and optional full-page narration (EYFS–Year 4).'
     }
   };
 
@@ -1024,7 +1040,102 @@
       }
     }
 
-    if (!workingBand && manifest && manifest.kind !== 'comprehension' && !bandBreakdown.length && totalTried > 0) {
+    // Native Library reading analytics (pure picture-book reading — never fake quiz accuracy)
+    var readingSummary = null;
+    if (manifest && manifest.kind === 'reading') {
+      var booksReadObj = (prog && prog.booksRead && typeof prog.booksRead === 'object') ? prog.booksRead : {};
+      var trickyObj = (prog && prog.trickyWords && typeof prog.trickyWords === 'object') ? prog.trickyWords : {};
+      var booksList = [];
+      var bandMap = {};
+      var totalReads = 0, selfReads = 0, listenReads = 0;
+
+      Object.keys(booksReadObj).forEach(function (bid) {
+        var b = booksReadObj[bid];
+        if (!b || typeof b !== 'object') return;
+        var bBand = BAND_MAP[b.band] ? b.band : 'y1';
+        var reads = Math.max(1, Number(b.reads) || 1);
+        var bModes = b.modes && typeof b.modes === 'object' ? b.modes : {};
+        var bSelf = Math.max(0, Number(bModes.self) || 0);
+        var bListen = Math.max(0, Number(bModes.listen) || 0);
+        if (bSelf + bListen === 0) {
+          if (b.lastMode === 'listen') bListen = reads;
+          else bSelf = reads;
+        }
+        totalReads += reads;
+        selfReads += bSelf;
+        listenReads += bListen;
+        if (b.lastAt) {
+          var dStr = String(b.lastAt).slice(0, 10);
+          daySet[dStr] = 1;
+          if (!lastPlayedAt || dStr > lastPlayedAt.slice(0, 10)) lastPlayedAt = String(b.lastAt);
+        }
+        booksList.push({
+          id: bid,
+          title: String(b.title || bid),
+          band: bBand,
+          bandInfo: bandInfo(bBand),
+          reads: reads,
+          selfReads: bSelf,
+          listenReads: bListen,
+          lastAt: b.lastAt ? String(b.lastAt) : '',
+          lastMode: b.lastMode === 'listen' ? 'listen' : 'self'
+        });
+        var bm = bandMap[bBand] || (bandMap[bBand] = { uniqueBooks: 0, totalReads: 0, selfReads: 0, listenReads: 0 });
+        bm.uniqueBooks += 1;
+        bm.totalReads += reads;
+        bm.selfReads += bSelf;
+        bm.listenReads += bListen;
+      });
+
+      booksList.sort(function (a, b) {
+        return String(b.lastAt || '').localeCompare(String(a.lastAt || '')) || a.title.localeCompare(b.title);
+      });
+
+      var booksByBand = [];
+      BANDS.forEach(function (bDef) {
+        var bm = bandMap[bDef.id];
+        if (!bm || bm.uniqueBooks === 0) return;
+        booksByBand.push({
+          band: bDef.id,
+          bandInfo: bDef,
+          uniqueBooks: bm.uniqueBooks,
+          totalReads: bm.totalReads,
+          selfReads: bm.selfReads,
+          listenReads: bm.listenReads
+        });
+        workingBand = bDef.id;
+        if (bm.selfReads >= 2 || (bm.uniqueBooks >= 2 && bm.selfReads >= 1)) {
+          highestSecureBand = bDef.id;
+        }
+      });
+
+      var trickyList = Object.keys(trickyObj).map(function (wKey) {
+        var tw = trickyObj[wKey];
+        if (!tw || typeof tw !== 'object') return null;
+        if (tw.lastAt) daySet[String(tw.lastAt).slice(0, 10)] = 1;
+        return {
+          word: wKey,
+          count: Math.max(1, Number(tw.count) || 1),
+          lastAt: tw.lastAt ? String(tw.lastAt) : '',
+          band: BAND_MAP[tw.band] ? tw.band : ''
+        };
+      }).filter(Boolean).sort(function (a, b) {
+        return b.count - a.count || String(b.lastAt || '').localeCompare(String(a.lastAt || '')) || a.word.localeCompare(b.word);
+      });
+
+      readingSummary = {
+        uniqueBooks: booksList.length,
+        totalReads: totalReads,
+        selfReads: selfReads,
+        listenReads: listenReads,
+        booksList: booksList,
+        booksByBand: booksByBand,
+        trickyWords: trickyList.slice(0, 30)
+      };
+    }
+
+    // Legacy fallback ONLY for pre-tagged saves where bandBreakdown is empty
+    if (!workingBand && manifest && manifest.kind !== 'comprehension' && manifest.kind !== 'reading' && !bandBreakdown.length && totalTried > 0) {
       var overallPct = totalTried ? Math.round(100 * totalFirst / totalTried) : 0;
       workingBand = overallPct >= 80 ? manifest.range[1] : manifest.range[0];
       if (overallPct >= 80 && totalTried >= 10) highestSecureBand = manifest.range[1];
@@ -1107,12 +1218,16 @@
     }
 
     var recentWindow = recentAll.slice(-20);
-    var recentPct = recentWindow.length >= 4
-      ? Math.round(100 * recentWindow.reduce(function (a, b) { return a + b; }, 0) / recentWindow.length)
-      : (prog && Array.isArray(prog.last10) && prog.last10.length
-        ? Math.round(100 * prog.last10.reduce(function (a, b) { return a + b; }, 0) / prog.last10.length)
-        : (recentWindow.length ? Math.round(100 * recentWindow.reduce(function (a, b) { return a + b; }, 0) / recentWindow.length) : (totalTried ? Math.round(100 * totalFirst / totalTried) : null)));
-    var allTimePct = totalTried ? Math.round(100 * totalFirst / totalTried) : null;
+    var recentPct = (manifest && manifest.kind === 'reading')
+      ? null
+      : (recentWindow.length >= 4
+        ? Math.round(100 * recentWindow.reduce(function (a, b) { return a + b; }, 0) / recentWindow.length)
+        : (prog && Array.isArray(prog.last10) && prog.last10.length
+          ? Math.round(100 * prog.last10.reduce(function (a, b) { return a + b; }, 0) / prog.last10.length)
+          : (recentWindow.length ? Math.round(100 * recentWindow.reduce(function (a, b) { return a + b; }, 0) / recentWindow.length) : (totalTried ? Math.round(100 * totalFirst / totalTried) : null))));
+    var allTimePct = (manifest && manifest.kind === 'reading')
+      ? null
+      : (totalTried ? Math.round(100 * totalFirst / totalTried) : null);
     var activeDays = Object.keys(daySet).sort();
     var weekCut = daysAgoIso(6);
     var daysThisWeek = activeDays.filter(function (d) { return d >= weekCut; }).length;
@@ -1144,7 +1259,20 @@
     }
 
     var headline = '';
-    if (!totalTried && !prog) {
+    if (manifest && manifest.kind === 'reading') {
+      if (readingSummary && readingSummary.uniqueBooks > 0) {
+        headline = 'Read ' + readingSummary.uniqueBooks + ' ' + (readingSummary.uniqueBooks === 1 ? 'book' : 'books') +
+          ' (' + readingSummary.totalReads + ' total ' + (readingSummary.totalReads === 1 ? 'read' : 'reads') + ': ' +
+          readingSummary.selfReads + ' Read Myself · ' + readingSummary.listenReads + ' Read it to me)' +
+          (workingBand ? ' · reading up to ' + bandInfo(workingBand).name : '') + '.';
+      } else if (readingSummary && readingSummary.trickyWords.length > 0) {
+        headline = 'Exploring Library books (' + readingSummary.trickyWords.length + ' ' +
+          (readingSummary.trickyWords.length === 1 ? 'word' : 'words') + ' tapped for help so far).';
+      } else {
+        headline = 'Not started yet. Calm picture books ready to read at his own pace (' +
+          bandInfo(manifest.range[0]).name + '–' + bandInfo(manifest.range[1]).name + ').';
+      }
+    } else if (!totalTried && !prog) {
       headline = 'Not started yet. Starts gently at ' + (manifest ? bandInfo(manifest.range[0]).name : 'Foundations') + '.';
     } else if (prog && prog.expert && manifest) {
       headline = 'Completed all ' + stages.length + ' stages (' + bandInfo(manifest.range[1]).name + ' level) — keeping sharp with spaced reviews' +
@@ -1170,6 +1298,11 @@
       } else {
         headline = 'Opened and exploring stories — comprehension mastery appears as independent questions are answered.';
       }
+    } else if (manifest && manifest.kind === 'standalone' && bandBreakdown.length > 0 && workingBand && totalTried > 0) {
+      var standPct = recentPct != null ? recentPct : allTimePct;
+      headline = 'Working at ' + bandInfo(workingBand).name + ' (' + standPct + '% right first time across ' + totalTried + ' ' +
+        (totalTried === 1 ? 'puzzle' : 'puzzles') +
+        (highestSecureBand ? ' · secure up to ' + bandInfo(highestSecureBand).name : '') + ').';
     } else {
       headline = (allTimePct != null ? allTimePct + '% right first time across ' + totalTried + ' items' : 'In progress') +
         (activeDays.length ? ' on ' + activeDays.length + (activeDays.length === 1 ? ' day.' : ' days.') : '.');
@@ -1206,7 +1339,9 @@
       ukCode: (manifest && manifest.ukCode) || (curStageObj && curStageObj.ukCode) || '',
       aet: manifest && Array.isArray(manifest.aet) ? manifest.aet.slice() : [],
       independence: gameIndep,
-      started: !!(totalTried > 0 || prog),
+      started: manifest && manifest.kind === 'reading'
+        ? !!(readingSummary && (readingSummary.uniqueBooks > 0 || readingSummary.trickyWords.length > 0)) || gameResults.length > 0
+        : !!(totalTried > 0 || prog),
       placing: isPlacing,
       expert: !!(prog && prog.expert),
       currentStage: curStageObj,
@@ -1230,6 +1365,7 @@
       sittings: gameResults.length,
       stages: stages,
       bandBreakdown: bandBreakdown,
+      readingSummary: readingSummary,
       masteredCount: deckSummary ? deckSummary.mastered : masteredCount,
       deckSummary: deckSummary,
       focusAreas: focusAreas,
@@ -1638,7 +1774,12 @@
     var readyToRetire = false;
     var retireReason = '';
     var prog = unwrapProg(settings['progress:' + cleanAct]);
-    var started = !!(prog && (Number(prog.level) > 0 || Number(prog.rounds) > 0 || (prog.cards && Object.keys(prog.cards).length)));
+    var started = !!(prog && (
+      Number(prog.level) > 0 ||
+      Number(prog.rounds) > 0 ||
+      (prog.cards && Object.keys(prog.cards).length) ||
+      (prog.booksRead && Object.keys(prog.booksRead).length)
+    ));
     var activeDaysMap = {};
 
     if (prog && prog.mem && typeof prog.mem === 'object') {
@@ -1934,7 +2075,8 @@
         var nowDesc = rep.stages.length
           ? (rep.expert ? ('All ' + rep.stages.length + ' stages complete') : ('Stage ' + nowStageNum + ': ' + (rep.currentStage ? rep.currentStage.name : '')))
           : (rep.deckSummary ? (rep.deckSummary.known + ' of ' + rep.deckSummary.total + ' cards known')
-            : ((rep.recentPct != null ? rep.recentPct : rep.allTimePct) != null ? ((rep.recentPct != null ? rep.recentPct : rep.allTimePct) + '% first-try') : 'Practising'));
+            : (rep.readingSummary ? (rep.readingSummary.uniqueBooks + ' ' + (rep.readingSummary.uniqueBooks === 1 ? 'book' : 'books') + ' read')
+              : ((rep.recentPct != null ? rep.recentPct : rep.allTimePct) != null ? ((rep.recentPct != null ? rep.recentPct : rep.allTimePct) + '% first-try') : 'Practising')));
 
         var gainedParts = [];
         if (stagesGained > 0) gainedParts.push('+' + stagesGained + ' ' + (stagesGained === 1 ? 'stage' : 'stages'));
@@ -2275,7 +2417,7 @@
   }
 
   var api = {
-    version: 11,
+    version: 13,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

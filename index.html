@@ -71,6 +71,15 @@
     .spotlight-card.is-done {
       opacity: 0.84;
     }
+    .spotlight-card.is-waiting {
+      opacity: 0.62;
+      cursor: default;
+      pointer-events: none;
+      filter: saturate(0.75);
+    }
+    .spotlight-card.is-now-locked {
+      box-shadow: 0 0 0 2px var(--lh-accent), var(--lh-shadow-card);
+    }
     .spotlight-kicker {
       font-size: 0.72rem;
       font-weight: 700;
@@ -80,6 +89,24 @@
     }
     .spotlight-card.is-done .spotlight-kicker {
       color: #245B3A;
+    }
+    .spotlight-card.is-waiting .spotlight-kicker {
+      color: var(--lh-ink-muted);
+    }
+    .spotlight-units {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--lh-ink-soft);
+    }
+    .spotlight-waiting-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--lh-ink-muted);
+    }
+    .spotlight-runway-head {
+      margin: 2px 0 18px;
     }
     .spotlight-done-banner {
       display: flex;
@@ -187,23 +214,24 @@
     </div>
   </main>
 
-  <script src="kit/store.js?v=3"></script>
-  <script src="kit/hub-core.js?v=3"></script>
-  <script src="kit/curriculum.js?v=11"></script>
-  <script src="kit/kit.js?v=21"></script>
+  <script src="kit/store.js?v=4"></script>
+  <script src="kit/hub-core.js?v=5"></script>
+  <script src="kit/curriculum.js?v=13"></script>
+  <script src="kit/kit.js?v=22"></script>
   <script>
     (function () {
       var shelvesRoot = document.getElementById('shelvesRoot');
       var nowNextHost = document.getElementById('nowNextHost');
       var topStars = document.getElementById('topStarsBtn');
       var cachedList = null;
+      var libraryBookCount = null;
 
       /* Grouped Shelf configuration:
          - "side" layout for Core Learning (wide horizontal cards, right-side arched pastel art)
          - "top" layout for Stories & Reading and Explore (top pastel banner cards, collapsing to side on phone) */
       var SHELVES = [
         { id: 'core',    label: 'Core Learning',     layout: 'side', sections: ['Maths', 'Writing', 'School Work'] },
-        { id: 'stories', label: 'Stories & Reading', layout: 'top',  sections: ['Story Time', 'Reading', 'Read Along'] },
+        { id: 'stories', label: 'Stories & Reading', layout: 'top',  sections: ['Library', 'Story Time', 'Reading', 'Read Along'] },
         { id: 'explore', label: 'Explore',           layout: 'top',  sections: ['Science', 'Geography'] }
       ];
 
@@ -211,6 +239,7 @@
         'Maths':       'blue',
         'Writing':     'clay',
         'School Work': 'gold',
+        'Library':     'sage',
         'Story Time':  'teal',
         'Reading':     'teal',
         'Read Along':  'gold',
@@ -277,6 +306,28 @@
             '<rect x="108" y="86" width="46" height="14" rx="4" fill="#92B2CC"/>' +
             '<rect x="106" y="72" width="48" height="14" rx="4" fill="#DC9B82"/>' +
             '<rect x="112" y="52" width="16" height="20" rx="5" fill="#D5B289"/>' +
+          '</svg>',
+
+        'library':
+          '<svg class="lh-art-panel__svg" viewBox="0 0 220 124" fill="none">' +
+            '<ellipse cx="110" cy="105" rx="76" ry="10" fill="#B2CBB7" opacity=".46"/>' +
+            '<!-- Warm wooden bookshelf base -->' +
+            '<rect x="34" y="88" width="152" height="11" rx="5" fill="#C9A47B"/>' +
+            '<rect x="34" y="84" width="152" height="10" rx="5" fill="#DFBE95"/>' +
+            '<!-- Upright matte pastel picture books -->' +
+            '<rect x="48" y="34" width="22" height="52" rx="5" fill="#8FB3CC"/>' +
+            '<rect x="52" y="42" width="14" height="5" rx="2.5" fill="#E9F2F8"/>' +
+            '<rect x="74" y="26" width="24" height="60" rx="5" fill="#CF8164"/>' +
+            '<rect x="79" y="36" width="14" height="6" rx="3" fill="#FAF4E8"/>' +
+            '<rect x="102" y="38" width="20" height="48" rx="5" fill="#E3BC6C"/>' +
+            '<rect x="106" y="46" width="12" height="4" rx="2" fill="#FFF8E8"/>' +
+            '<rect x="126" y="30" width="22" height="56" rx="5" fill="#7EA48C"/>' +
+            '<circle cx="137" cy="48" r="5" fill="#EEF6F0"/>' +
+            '<!-- Gently leaning book on the right -->' +
+            '<g transform="rotate(-14 162 60)">' +
+              '<rect x="150" y="34" width="20" height="52" rx="5" fill="#A693CE"/>' +
+              '<rect x="154" y="42" width="12" height="5" rx="2.5" fill="#F4F0FA"/>' +
+            '</g>' +
           '</svg>',
 
         'story-time':
@@ -412,6 +463,7 @@
           'maths':      'maths',
           'writing':    'writing',
           'school':     'school-work',
+          'library':    'library',
           'story-time': 'story-time',
           'reading':    'reading',
           'science':    'science',
@@ -428,6 +480,7 @@
           'maths':       'blue',
           'writing':     'clay',
           'school-work': 'gold',
+          'library':     'sage',
           'story-time':  'teal',
           'reading':     'teal',
           'read-along':  'gold',
@@ -459,6 +512,11 @@
       }
 
       function countLabel(sectionName, n, isStandalone) {
+        if (sectionName === 'Library') {
+          if (libraryBookCount === null) return 'Picture books';
+          if (libraryBookCount === 0) return 'Coming soon';
+          return libraryBookCount === 1 ? '1 book' : libraryBookCount + ' books';
+        }
         if (isStandalone) return 'Reading helper';
         if (sectionName === 'Story Time') return n === 1 ? '1 story' : n + ' stories';
         if (sectionName === 'School Work') return n === 1 ? '1 book' : n + ' books';
@@ -472,10 +530,41 @@
       }
 
       /* Zone 1 — Now & Next Spotlight (wide side-art cards; hidden when empty) */
+      function stepOrdinal(idx) {
+        var list = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
+        return list[idx] || ((idx + 1) + 'th');
+      }
+
+      function stepUnitText(st) {
+        var target = Number(st && st.targetUnits) || 1;
+        if (target <= 1) return '';
+        var done = Math.min(target, Math.max(0, Number(st && st.doneUnits) || 0));
+        var word = (window.HubCore && HubCore.unitLabel)
+          ? HubCore.unitLabel(st.kind, st.activity, target)
+          : 'sittings';
+        if (done > 0 && !st.done) return done + ' of ' + target + ' ' + word + ' done';
+        return target + ' ' + word;
+      }
+
+      function resolveStepHref(st) {
+        if (!st) return 'index.html';
+        if (st.href) {
+          var cleanA = String(st.activity || '').replace(/^\/+/, '').split(/[?#]/)[0];
+          var cleanH = String(st.href || '').replace(/^\/+/, '').split(/[?#]/)[0];
+          if (cleanA === 'story-time/story.html' && cleanH === 'story-time/story.html') return 'story-time/';
+          if (cleanA === 'library/reader.html' && cleanH === 'library/reader.html') return 'library/';
+          return st.href;
+        }
+        return (window.HubCore && HubCore.hrefForActivity) ? HubCore.hrefForActivity(st.activity) : st.activity;
+      }
+
       function renderSpotlight(store) {
+        var hubHead = document.querySelector('.hub-head');
         if (!nowNextHost) return;
         var plan = Kit.getPlan();
         if (!plan || !Array.isArray(plan.steps) || !plan.steps.length) {
+          if (hubHead) hubHead.hidden = false;
+          if (shelvesRoot) shelvesRoot.hidden = false;
           nowNextHost.innerHTML = '';
           nowNextHost.hidden = true;
           return;
@@ -483,18 +572,24 @@
 
         var doneCount = plan.steps.filter(function (st) { return !!st.done; }).length;
         var allDone = doneCount === plan.steps.length;
+        var isLockedRunway = !!plan.lockToPlan && !allDone;
+        if (hubHead) hubHead.hidden = isLockedRunway;
+        if (shelvesRoot) shelvesRoot.hidden = isLockedRunway;
         nowNextHost.hidden = false;
 
         if (allDone) {
+          var starText = plan.starsEarned > 0
+            ? ' You earned ⭐ ' + plan.starsEarned + (plan.starsEarned === 1 ? ' star' : ' stars') + ' in today\'s plan.'
+            : '';
           nowNextHost.innerHTML =
-            '<section class="spotlight-zone" aria-label="Now and Next">' +
+            '<section class="spotlight-zone" aria-label="Today\'s Plan">' +
               '<div class="zone-header">' +
-                '<div class="lh-eyebrow">Now &amp; Next</div>' +
+                '<div class="lh-eyebrow">Today\'s Plan</div>' +
               '</div>' +
               '<div class="lh-card lh-tint--sage spotlight-done-banner">' +
                 '<div>' +
-                  '<strong class="lh-art-card__title">All done for today</strong>' +
-                  '<p class="spotlight-done-copy">You finished your pinned plan. Pick anything you like below.</p>' +
+                  '<strong class="lh-art-card__title">🎉 All done for today!</strong>' +
+                  '<p class="spotlight-done-copy">You finished all ' + plan.steps.length + (plan.steps.length === 1 ? ' activity' : ' activities') + '.' + starText + ' Pick anything you like below.</p>' +
                 '</div>' +
                 '<button type="button" class="lh-btn lh-btn--secondary" id="nnClearDone">Free choice</button>' +
               '</div>' +
@@ -502,7 +597,7 @@
           var clearBtn = document.getElementById('nnClearDone');
           if (clearBtn) {
             clearBtn.addEventListener('click', function () {
-              Kit.clearPlan();
+              Kit.clearTodayPlan();
               refreshAll();
             });
           }
@@ -517,38 +612,62 @@
         var cardsHtml = plan.steps.map(function (st, idx) {
           var isDone = !!st.done;
           var isNow = idx === firstTodo;
-          var kicker = isDone ? 'Done' : (isNow ? 'Now' : (idx === firstTodo + 1 ? 'Next' : 'Then'));
+          var isWaiting = isLockedRunway && !isDone && !isNow;
+          var ord = stepOrdinal(idx);
+          var kicker = isDone
+            ? (isLockedRunway ? ord + ' · ✓ Done' : '✓ Done')
+            : (isNow
+                ? (isLockedRunway ? ord + ' · Now' : 'Now')
+                : (idx === firstTodo + 1
+                    ? (isLockedRunway ? ord + ' · Next' : 'Next')
+                    : (isLockedRunway ? ord : 'Then')));
           var tint = isDone ? 'sage' : (isNow ? 'blue' : inferTintFromStep(st));
           var artId = inferArtIdFromActivity(st);
           var started = hasStartedActivity(st.activity, store);
-          var ctaLabel = isDone ? 'Done ✓' : (started ? 'Continue →' : 'Open →');
+          var ctaLabel = isDone ? '✓ Done' : (isNow ? (started ? 'Continue →' : 'Start →') : 'Open →');
           var ctaClass = isDone ? 'lh-btn lh-btn--card' : (isNow ? 'lh-btn lh-btn--card-primary' : 'lh-btn lh-btn--card');
-          var href = Kit.url(st.href || st.activity);
+          var href = Kit.url(resolveStepHref(st));
           var sub = st.section || '';
+          var unitStr = stepUnitText(st);
 
-          return '<a class="lh-card lh-card--link lh-art-card lh-art-card--side lh-tint--' + Kit.esc(tint) + ' spotlight-card' + (isDone ? ' is-done' : '') + '" href="' + Kit.esc(href) + '">' +
+          var bodyInner =
             '<span class="lh-art-card__body">' +
               '<span class="lh-art-card__copy">' +
                 '<span class="spotlight-kicker">' + Kit.esc(kicker) + '</span>' +
                 '<span class="lh-art-card__title">' + Kit.esc(st.title) + '</span>' +
                 (sub ? '<span class="lh-art-card__desc">' + Kit.esc(sub) + '</span>' : '') +
+                (unitStr ? '<span class="spotlight-units">' + Kit.esc(unitStr) + '</span>' : '') +
               '</span>' +
               '<span class="lh-art-card__foot">' +
-                '<span class="' + ctaClass + '">' + ctaLabel + '</span>' +
+                (isWaiting
+                  ? '<span class="spotlight-waiting-label">' + (idx === firstTodo + 1 ? 'Up next' : 'Coming up') + '</span>'
+                  : (isLockedRunway && isDone
+                      ? '<span class="spotlight-waiting-label">✓ Done</span>'
+                      : '<span class="' + ctaClass + '">' + ctaLabel + '</span>')) +
               '</span>' +
             '</span>' +
-            artPanelHtml(artId) +
-          '</a>';
+            artPanelHtml(artId);
+
+          if (isWaiting || (isLockedRunway && isDone)) {
+            return '<div class="lh-card lh-art-card lh-art-card--side lh-tint--' + Kit.esc(tint) + ' spotlight-card' + (isDone ? ' is-done' : ' is-waiting') + '" aria-disabled="true">' + bodyInner + '</div>';
+          }
+
+          return '<a class="lh-card lh-card--link lh-art-card lh-art-card--side lh-tint--' + Kit.esc(tint) + ' spotlight-card' + (isDone ? ' is-done' : (isNow && isLockedRunway ? ' is-now-locked' : '')) + '" href="' + Kit.esc(href) + '">' + bodyInner + '</a>';
         }).join('');
 
-        var noteHtml = doneCount > 0
-          ? '<span class="zone-note">' + doneCount + ' finished</span>'
+        var noteHtml = isLockedRunway
+          ? '<span class="zone-note">Step ' + (firstTodo + 1) + ' of ' + plan.steps.length + '</span>'
+          : (doneCount > 0 ? '<span class="zone-note">' + doneCount + ' finished</span>' : '');
+
+        var runwayHeading = isLockedRunway
+          ? '<div class="spotlight-runway-head"><h1 class="lh-title hub-title">Today\'s Plan</h1><p class="lh-muted hub-lead">Finish each step in order, then Free Choice opens up.</p></div>'
           : '';
 
         nowNextHost.innerHTML =
-          '<section class="spotlight-zone" aria-label="Now and Next">' +
+          '<section class="spotlight-zone" aria-label="Today\'s Plan">' +
+            runwayHeading +
             '<div class="zone-header">' +
-              '<div class="lh-eyebrow">Now &amp; Next</div>' +
+              '<div class="lh-eyebrow">' + (isLockedRunway ? 'In order' : 'Now &amp; Next') + '</div>' +
               noteHtml +
             '</div>' +
             '<div class="spotlight-grid">' + cardsHtml + '</div>' +
@@ -571,6 +690,7 @@
 
         function isSectionVisible(s) {
           if (!s) return false;
+          if (s.link === 'library/') return true;
           var isFolder = /\/$/.test(s.link || '');
           if (isFolder && (counts[s.name] || 0) === 0) return false;
           return true;
@@ -669,6 +789,17 @@
       window.addEventListener('pageshow', function (e) {
         if (e && e.persisted) refreshAll();
       });
+
+      fetch(Kit.url('books/catalog.json'), { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          libraryBookCount = (data && Array.isArray(data.books)) ? data.books.length : 0;
+          if (cachedList) renderShelves(cachedList, Kit.rawStore());
+        })
+        .catch(function () {
+          libraryBookCount = 0;
+          if (cachedList) renderShelves(cachedList, Kit.rawStore());
+        });
 
       Kit.loadList().then(function (list) {
         cachedList = list;

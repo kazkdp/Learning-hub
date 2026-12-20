@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../kit/kit.css?v=9">
+<link rel="stylesheet" href="../kit/kit.css?v=10">
 <style>
   /* ============================================================
      Tallies and Bar Charts. Looks like his maths book: squared paper,
@@ -497,6 +497,10 @@
   @media (prefers-reduced-motion: reduce) {
     .tsvg path.draw { stroke-dashoffset: 0; }
   }
+  html[data-calm="1"] .tsvg path.draw { stroke-dashoffset: 0; animation: none; }
+  html[data-calm="1"] .pop, html[data-calm="1"] .pulse, html[data-calm="1"] .tok.glow { animation: none; }
+  html[data-spacious="1"] .q-text, html[data-spacious="1"] .msg p { line-height: 1.5; letter-spacing: 0.015em; }
+  html[data-spacious="1"] .choice { padding: 10px 18px; }
 </style>
 </head>
 <body>
@@ -567,12 +571,12 @@
     <div class="grown-body" id="grown-body"></div>
   </dialog>
 
-<script src="../kit/store.js?v=3"></script>
+<script src="../kit/store.js?v=4"></script>
 <script src="../kit/stars.js"></script>
 <script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
-<script src="../kit/hub-core.js?v=3"></script>
-<script src="../kit/kit.js?v=21"></script>
-<script src="../kit/curriculum.js?v=11"></script>
+<script src="../kit/hub-core.js?v=5"></script>
+<script src="../kit/kit.js?v=22"></script>
+<script src="../kit/curriculum.js?v=13"></script>
 <script src="../kit/guard.js?v=1"></script>
 <script>
 (() => {
@@ -588,9 +592,22 @@
      ============================================================ */
   const ACTIVITY = 'maths/tally-charts.html';
   const PROGRESS_KEY = 'progress:' + ACTIVITY;
-  const SESSION_ROUNDS = 5;
-  const guard = window.Guard ? Guard.create({ minMs: 850, burstCount: 4, burstMs: 2200 }) : null;
-  const bandForLevel = n => (n <= 6 ? 'y1' : n <= 15 ? 'y2' : 'y3');
+  const sittingRounds = () => {
+    const len = window.Kit && typeof Kit.sittingLength === 'function' ? Kit.sittingLength() : 10;
+    return Math.max(2, Math.round(len / 2));
+  };
+  const guard = window.Guard ? Guard.create({
+    rules: { settleMs: 420, missLockMs: 650, rapidCount: 4, rapidWindowMs: 1300, calmPauseMs: 1500 },
+    onCalmReset(info) { setMsg('info', info.message || 'Slow down — take your time to look.'); }
+  }) : null;
+  // Honest per-puzzle UK band mapping (y1..y3) by conceptual demand
+  const bandForStep = (st, R) => {
+    if (st === 'tally') return 'y1';
+    if (st === 'chart' || st === 'twist') return 'y2';
+    return R.levelNo <= 6 ? 'y1' : R.levelNo <= 15 ? 'y2' : 'y3';
+  };
+  const bandForQ1 = (R) => (R.q1.type === 'pair' || R.levelNo >= 7 ? 'y3' : 'y2');
+  const bandForQ2 = (R) => ((R.q2.type === 'more' || R.q2.type === 'fewer') ? 'y3' : 'y2');
 
   /* ============================================================
      Small helpers
@@ -836,7 +853,7 @@
      Game state
      ============================================================ */
   const S = {
-    round: null, stepIdx: 0, done: {}, stepMiss: {},
+    round: null, stepIdx: 0, done: {}, stepMiss: {}, stepHint: {},
     tokens: [], tallies: [], totals: [], bars: [],
     rowState: [], barState: [], q1: '', q2: null, qState: [null, null], qMiss: [false, false],
     mistakes: 0, hintTurn: 0, overlay: null,
@@ -861,7 +878,7 @@
 
   function startSession() {
     const now = new Date().toISOString();
-    S.session = { id: now, startedAt: now, rounds: 0, stars: 0, earned: 0, max: 0, items: [], results: [], startLevel: P.level };
+    S.session = { id: now, startedAt: now, rounds: 0, nonImpulsive: 0, stars: 0, earned: 0, max: 0, items: [], results: [], startLevel: P.level };
     $('#summary').hidden = true;
     stage.hidden = false;
     $('#actionbar').hidden = false;
@@ -884,7 +901,7 @@
     S.rowState = cats.map(() => null);
     S.barState = cats.map(() => null);
     S.q1 = ''; S.q2 = null; S.qState = [null, null];
-    if (!keepMistakes) { S.mistakes = 0; S.stepMiss = {}; S.qMiss = [false, false]; }
+    if (!keepMistakes) { S.mistakes = 0; S.stepMiss = {}; S.stepHint = {}; S.qMiss = [false, false]; }
     S.hintTurn = 0;
     S.overlay = null;
     renderStep();
@@ -910,8 +927,9 @@
     const meter = $('#meter');
     meter.innerHTML = meterHTML();
     meter.title = meterTitle();
-    const roundNo = Math.min(S.session.rounds + (S.done.questions ? 0 : 1), SESSION_ROUNDS);
-    $('#round-label').textContent = `Round ${roundNo} of ${SESSION_ROUNDS}`;
+    const totalRounds = sittingRounds();
+    const roundNo = Math.min(S.session.rounds + (S.done.questions ? 0 : 1), totalRounds);
+    $('#round-label').textContent = `Round ${roundNo} of ${totalRounds}`;
     const fl = $('#flavour');
     if (R.flavour === 'challenge') { fl.hidden = false; fl.className = 'flavour challenge'; fl.textContent = '🚀 Challenge'; }
     else if (R.kind === 'twist') { fl.hidden = false; fl.className = 'flavour twist'; fl.textContent = '🔄 Twist'; }
@@ -932,7 +950,7 @@
     } else if (S.stepIdx < steps.length - 1) {
       label = steps[S.stepIdx + 1] === 'chart' ? 'Next: bar chart' : 'Next: questions';
     } else {
-      label = S.session.rounds >= SESSION_ROUNDS ? "See today's stars" : 'Next round';
+      label = S.session.rounds >= sittingRounds() ? "See today's stars" : 'Next round';
     }
     mainBtn.textContent = label;
     hintBtn.disabled = !!S.done[st];
@@ -1119,14 +1137,20 @@
     if (problem.every(p => !p)) {
       S.done[st] = true;
       const g = guard ? guard.finishItem(!S.stepMiss[st]) : { ms: 0, impulsive: false };
+      if (!g.impulsive) S.session.nonImpulsive++;
       const R = S.round;
-      const band = bandForLevel(R.levelNo);
+      const band = bandForStep(st, R);
       const skill = st === 'twist' ? 'Reading bar charts' : 'Making tallies';
+      const support = (S.stepHint[st] || R.flavour === 'practice') ? 'prompted' : 'none';
+      const prompt = st === 'twist'
+        ? `Read bar chart and make tallies (${cats.map(c => c.many).join(', ')})`
+        : `Count pictures and make tallies (${cats.map(c => c.many).join(', ')})`;
       const meta = {
         band, effort: 'thinking',
         mode: R.flavour === 'challenge' ? 'challenge' : R.flavour === 'practice' ? 'practice' : 'normal',
         stageId: st + '-L' + R.levelNo, branch: st === 'twist' ? 'reading' : 'tally',
-        ms: g.ms, impulsive: g.impulsive,
+        support, prompt,
+        ms: g.ms || undefined, impulsive: g.impulsive || undefined,
       };
       let starWon = false;
       if (!S.stepMiss[st]) {
@@ -1268,13 +1292,16 @@
     if (!wrong.length) {
       S.done.chart = true;
       const g = guard ? guard.finishItem(!S.stepMiss.chart) : { ms: 0, impulsive: false };
+      if (!g.impulsive) S.session.nonImpulsive++;
       const R = S.round;
-      const band = bandForLevel(R.levelNo);
+      const band = bandForStep('chart', R);
+      const support = (S.stepHint.chart || R.flavour === 'practice') ? 'prompted' : 'none';
       const meta = {
         band, effort: 'thinking',
         mode: R.flavour === 'challenge' ? 'challenge' : R.flavour === 'practice' ? 'practice' : 'normal',
         stageId: 'chart-L' + R.levelNo, branch: 'chart',
-        ms: g.ms, impulsive: g.impulsive,
+        support, prompt: `Draw bar chart (${cats.map(c => c.many).join(', ')})`,
+        ms: g.ms || undefined, impulsive: g.impulsive || undefined,
       };
       let starWon = false;
       if (!S.stepMiss.chart) {
@@ -1576,7 +1603,7 @@
     if (S.done.questions) return;
     if (guard) {
       const check = guard.checkTap('choice-' + i);
-      if (check.pause) { setMsg('info', check.message); return; }
+      if (!check.ok) { if (check.message) setMsg('info', check.message); return; }
     }
     S.q2 = i;
     right.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
@@ -1662,29 +1689,32 @@
     if (P.recent.length > 20) P.recent.shift();
     saveProgress();
 
-    const band = bandForLevel(R.levelNo);
     const g = guard ? guard.finishItem(!S.qMiss[0] && !S.qMiss[1]) : { ms: 0, impulsive: false };
+    if (!g.impulsive) S.session.nonImpulsive += 2;
     const mode = R.flavour === 'challenge' ? 'challenge' : R.flavour === 'practice' ? 'practice' : 'normal';
+    const support = (S.stepHint.questions || R.flavour === 'practice') ? 'prompted' : 'none';
     let qStarWon = false;
     const q1Meta = {
-      band, effort: 65, mode, stageId: 'q1-L' + R.levelNo, branch: R.q1.type,
-      ms: g.ms, impulsive: g.impulsive,
+      band: bandForQ1(R), effort: 65, mode, stageId: 'q1-L' + R.levelNo, branch: R.q1.type,
+      support, prompt: q1Text(R.q1),
+      ms: g.ms || undefined, impulsive: g.impulsive || undefined,
     };
     if (!S.qMiss[0]) {
       qStarWon = Stars.win('Adding from charts', q1Meta) || qStarWon;
       S.session.earned += (Stars.lastAward ? Stars.lastAward().stars : 0);
     } else {
-      Stars.miss('Adding from charts', Object.assign({}, q1Meta, { errorType: R.q1.type, prompt: q1Text(R.q1) }));
+      Stars.miss('Adding from charts', Object.assign({}, q1Meta, { errorType: R.q1.type }));
     }
     const q2Meta = {
-      band, effort: 75, mode, stageId: 'q2-L' + R.levelNo, branch: R.q2.type,
-      ms: g.ms, impulsive: g.impulsive,
+      band: bandForQ2(R), effort: 75, mode, stageId: 'q2-L' + R.levelNo, branch: R.q2.type,
+      support, prompt: q2Text(R.q2),
+      ms: g.ms || undefined, impulsive: g.impulsive || undefined,
     };
     if (!S.qMiss[1]) {
       qStarWon = Stars.win('Comparing bars', q2Meta) || qStarWon;
       S.session.earned += (Stars.lastAward ? Stars.lastAward().stars : 0);
     } else {
-      Stars.miss('Comparing bars', Object.assign({}, q2Meta, { errorType: R.q2.type, prompt: q2Text(R.q2) }));
+      Stars.miss('Comparing bars', Object.assign({}, q2Meta, { errorType: R.q2.type }));
     }
 
     // This sitting summary state
@@ -1720,7 +1750,7 @@
   }
 
   function showSessionSummary() {
-    const bonus = Stars.done({ quiet: true, tried: S.session.rounds * 3 });
+    const bonus = Stars.done({ kind: 'sitting', quiet: true, tried: S.session.nonImpulsive, fullSitting: true });
     S.session.earned += (bonus || 0);
     playSound('correct');
     stage.hidden = true;
@@ -1747,6 +1777,8 @@
     if (need) text += `${plural(Math.max(0, need - P.points), 'more point', 'more points')} to reach level ${P.level + 1}. `;
     text += 'Your stars are in My Stars.';
     $('#summary-text').textContent = text;
+    const again = $('#again-btn');
+    if (again) again.textContent = `Play ${sittingRounds()} more rounds`;
   }
 
   /* ============================================================
@@ -1755,6 +1787,7 @@
   function showHint() {
     playSound('tally');
     const R = S.round, cats = R.cats, st = step();
+    S.stepHint[st] = true;
     if (st === 'tally') {
       const wrong = cats.map((c, i) => i).filter(i => S.tallies[i] !== cats[i].n);
       if (wrong.length) {
@@ -1879,7 +1912,7 @@
         <h3>How the stars and levels work</h3>
         <ul class="g-how">
           <li>Every round is made up fresh, so the pictures, numbers and questions are different each time.</li>
-          <li>Stars follow the shared hub balance: multi-step tally charts, bar charts and questions earn effort towards full stars, plus a bonus for finishing a 5-round sitting.</li>
+          <li>Stars follow the shared hub balance: multi-step tally charts, bar charts and questions earn effort towards full stars, plus a full completion bonus for finishing a ${sittingRounds()}-round sitting (follows your Sensory Profile sitting length).</li>
           <li>He moves up a level after collecting ${minNeed}–${maxNeed} clean parts at his level. Mistakes never take stars away.</li>
           <li>If two rounds in a row are hard (two or more mistakes each), the next round is quietly easier. His level stays the same, and those parts don't count towards the next level.</li>
           <li>Now and then (about one round in six), when he's doing well, he gets a 🚀 challenge from the next level. Its clean parts count double towards moving up.</li>
@@ -1944,13 +1977,17 @@
   mainBtn.addEventListener('click', () => {
     const st = step();
     if (!S.done[st]) {
+      if (guard) {
+        const chk = guard.checkTap('check-' + st);
+        if (!chk.ok) { if (chk.message) setMsg('info', chk.message); return; }
+      }
       if (st === 'tally' || st === 'twist') checkTallyChart();
       else if (st === 'chart') checkBarChart();
       else checkAnswers();
       return;
     }
     if (S.stepIdx < S.round.steps.length - 1) { S.stepIdx++; renderStep(); return; }
-    if (S.session.rounds >= SESSION_ROUNDS) showSessionSummary();
+    if (S.session.rounds >= sittingRounds()) showSessionSummary();
     else startRound(nextRound());
   });
 

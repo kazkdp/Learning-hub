@@ -1,0 +1,129 @@
+# Library Rules — Native Picture Books Contract
+
+This file locks the permanent rules for every custom picture book in the Learning Hub **Library** (`library/index.html`, `library/reader.html`, and `books/`). Every rule here holds from Book 1 onward so adding a new book never requires editing HTML, works 100% offline on Chromebook, Android, and iPad, integrates cleanly with `kit/store.js`, `kit/stars.js`, `kit/curriculum.js`, `parent-report.html`, and the Guided Session Runner, and stays ready for a future live-mic Read-Along layer without rebuilding any book.
+
+---
+
+## 1. Folder Layout
+
+```text
+books/
+├── LIBRARY-RULES.md          # This locked contract
+├── catalog.json              # Single shelf index read by library/index.html
+├── _words/
+│   ├── words-map.json        # Shared deduplicated single-word phonics + audio dictionary
+│   └── audio/
+│       └── <word>.mp3        # Reusable British Chirp 3: HD single-word clips
+└── <slug>/
+    ├── book.json             # Book metadata, page text, and word-level timestamps
+    ├── cover.webp            # Book cover artwork (text-free or clean title cover for shelf)
+    ├── art/
+    │   ├── p01.webp          # Clean, text-free page illustrations
+    │   └── ...
+    ├── audio/
+    │   ├── p01.mp3           # Full-page warm British narration (Chirp 3: HD)
+    │   └── ...
+    └── raw/                  # GITIGNORED local master files (hero.png, raw PNGs)
+```
+
+### Adding a new book
+1. Create `books/<slug>/` with `book.json`, `cover.webp`, `art/p01.webp`…`pNN.webp`, and `audio/p01.mp3`…`pNN.mp3`.
+2. Add any new single-word clips to `books/_words/audio/` and register them in `books/_words/words-map.json`.
+3. Append one entry to `books/catalog.json`.
+4. **Never edit `library/index.html`, `library/reader.html`, `index.html`, or `list.txt` to add a book.**
+
+---
+
+## 2. Strict Visual & Prose Rules (SEND & Autism Design)
+
+1. **Never bake text into illustrations.** Every `art/p01.webp`…`pNN.webp` file must be a clean, uncluttered, text-free illustration. Story prose always renders in the dedicated calm reading panel underneath so font size, line spacing, Reading Ruler, and word-tap phonics work reliably on every screen.
+2. **Upfront predictability (`DESIGN-RULES.md` §2).** Always display the exact page position (`Page 1 of N`) from the first page. Never add surprise scored quizzes, timers, countdowns, or UK year-group badges (`EYFS`, `Year 1`, etc.) on the child's Library shelf or reader screen.
+3. **Literal-first, concrete British English.** Use UK spelling (*colour*, *favourite*, *mum*, *lorry*, *biscuit*), concrete literal descriptions, and calm, predictable sentence structures matched explicitly to one UK curriculum band (`eyfs`, `y1`, `y2`, `y3`, or `y4`).
+4. **Default = Read Myself (NO Echo Mode).** Every page opens calm and silent so the child reads at their own pace.
+   - Tapping any word once plays its single-word British clip and silently logs it as a word tapped for help (grown-ups only).
+   - Tapping the same word a second time reveals a calm phonics breakdown (`as · tro · naut`) directly beside/above the word and gently replays the clip.
+   - **Read it to me** is always an explicit, separate button that plays the full-page narration with live word highlighting.
+
+---
+
+## 3. Locked Schemas
+
+### `books/catalog.json`
+```json
+{
+  "version": 1,
+  "books": [
+    {
+      "id": "book-slug",
+      "title": "Book Title",
+      "band": "y1",
+      "pageCount": 8,
+      "cover": "books/book-slug/cover.webp",
+      "book": "books/book-slug/book.json"
+    }
+  ]
+}
+```
+- `id`: lowercase URL-safe slug matching `books/<slug>/` (`^[a-z0-9-]+$`).
+- `band`: one of `"eyfs"`, `"y1"`, `"y2"`, `"y3"`, `"y4"` (used strictly in `kit/curriculum.js` and `parent-report.html`, never shown on child screens).
+- `pageCount`: positive integer matching `book.json`'s `pages.length`.
+
+### `books/_words/words-map.json`
+```json
+{
+  "astronaut": {
+    "phonics": ["as", "tro", "naut"],
+    "audio": "books/_words/audio/astronaut.mp3",
+    "accept": []
+  }
+}
+```
+- Keys are lowercase normalised word keys matching `words[].k` in `book.json`.
+- `phonics`: ordered array of child-friendly decodable chunks (rendered as `as · tro · naut`).
+- `audio`: root-relative path to the pre-baked British MP3 clip.
+- `accept`: optional array of acceptable pronunciation/ASR variants reserved for future live-mic Read-Along.
+
+### `books/<slug>/book.json`
+```json
+{
+  "id": "book-slug",
+  "title": "Book Title",
+  "band": "y1",
+  "pageCount": 8,
+  "voice": "en-GB-Chirp3-HD-Enceladus",
+  "pages": [
+    {
+      "page": 1,
+      "image": "art/p01.webp",
+      "audio": "audio/p01.mp3",
+      "text": "Full sentence text.",
+      "words": [
+        { "t": "Full", "k": "full", "s": 0, "e": 310 }
+      ]
+    }
+  ]
+}
+```
+- `pages[i].page`: 1-based sequential integer (`1..pageCount`).
+- `pages[i].image`: path relative to `books/<slug>/` (e.g. `art/p01.webp`).
+- `pages[i].audio`: path relative to `books/<slug>/` (e.g. `audio/p01.mp3`).
+- `pages[i].words[]`:
+  - `t`: display token including punctuation (e.g. `"rocket."`).
+  - `k`: lowercase lookup key into `books/_words/words-map.json` (e.g. `"rocket"`).
+  - `s`: start timestamp in milliseconds (`>= 0`).
+  - `e`: end timestamp in milliseconds (`>= s`).
+- **Reserved optional future fields** (omit on pure-reading books):
+  - Book-level `"questions": []` — reserved for optional post-story comprehension prompts.
+  - Page-level `"check": null` — reserved for optional gentle pause-and-talk prompts.
+
+---
+
+## 4. Web Audio API & Future Read-Along Contract
+
+1. **Zero HTML5 `<audio>` elements in `library/reader.html`.** All narration MP3s and single-word clips must be fetched as `ArrayBuffer`, decoded via `AudioContext.decodeAudioData()`, cached in memory, and played through `AudioBufferSourceNode`. This avoids iPad Safari / WebKit audio-session interruptions when a live microphone (`getUserMedia`) is active in future Read-Along mode.
+2. **Sensory Profile voice rate.** Narration `AudioBufferSourceNode.playbackRate.value` must match `Kit.sensory().voiceRate` (`0.85` calm slow or `1.0` natural), and word-highlight timing must scale by `playbackRate` (`elapsedMs = (ctx.currentTime - startTime) * 1000 * playbackRate`).
+3. **Word-span state hooks.** Every word renders as a button with `data-word-idx="<i>"` and `data-word-key="<k>"`, supporting three clean visual states:
+   - `.is-active` — currently spoken word (narration or future live-mic pointer)
+   - `.is-spoken` — words already passed on the current page
+   - `.is-help` — word currently showing its calm phonics breakdown pill
+4. **Equal calm reward.** Completing a book via **Read Myself** or **Read it to me** earns the exact same calm completion star via `Stars.done({ kind: 'story', storyId: book.id, tried: book.pageCount, fullSitting: true })`. Reading mode (`self` vs `listen`) and tapped words are logged silently via `Stars.save()` for `parent-report.html` only.

@@ -157,6 +157,12 @@ if (!cur.ok) {
   problems.push('Curriculum sync check failed:\n' + cur.out.trim().split('\n').filter((l) => /PROBLEM/.test(l)).join('\n'));
 }
 
+// 7. Native Library picture books contract & Web Audio reader check
+const lib = run('tools/check-library.mjs', []);
+if (!lib.ok) {
+  problems.push('Library check failed:\n' + lib.out.trim().split('\n').filter((l) => /PROBLEM/.test(l)).join('\n'));
+}
+
 notes.forEach((n) => console.log('note: ' + n));
 if (problems.length) {
   problems.forEach((p) => console.log('PROBLEM: ' + p));

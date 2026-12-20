@@ -44,7 +44,7 @@
     else el.removeAttribute('data-ruler');
   }
 
-  /* ---------- 2. Optional "Now & Next" Visual Schedule (TEACCH) ---------- */
+  /* ---------- 2. Guided Session Runner ("Now & Next", Weekly Schedule & Focus Lock) ---------- */
   function isoToday(now) {
     var d = now ? new Date(now) : new Date();
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
@@ -52,6 +52,173 @@
 
   function cleanActivityKey(act) {
     return String(act || '').replace(/^\/+/, '').split(/[?#]/)[0];
+  }
+
+  function hrefForActivity(activity) {
+    var key = cleanActivityKey(activity);
+    if (key === 'story-time/story.html') return 'story-time/';
+    if (key === 'library/reader.html') return 'library/';
+    return key;
+  }
+
+  function inferActivityKind(kind, activity, gamesMap) {
+    if (kind === 'ladder' || kind === 'deck' || kind === 'comprehension' || kind === 'standalone' || kind === 'reading') return kind;
+    var key = cleanActivityKey(activity);
+    if (gamesMap && gamesMap[key] && gamesMap[key].kind) return gamesMap[key].kind;
+    if (root && root.Curriculum && root.Curriculum.GAMES && root.Curriculum.GAMES[key]) {
+      return root.Curriculum.GAMES[key].kind || 'standalone';
+    }
+    if (key === 'library/reader.html' || key.indexOf('library/') === 0) return 'reading';
+    if (key === 'story-time/story.html' || key.indexOf('reading/') === 0 || key.indexOf('school/') === 0) {
+      return 'comprehension';
+    }
+    if (key.indexOf('science/') === 0 || key.indexOf('geography/') === 0) return 'deck';
+    return 'ladder';
+  }
+
+  function estimateUnitMinutes(kind, activity, sittingLength) {
+    var key = cleanActivityKey(activity);
+    var k = inferActivityKind(kind, key);
+    var len = Number(sittingLength);
+    if (len !== 5 && len !== 8 && len !== 10) len = 10;
+    if (k === 'reading' || key === 'library/reader.html') {
+      return 5;
+    }
+    if (k === 'comprehension') {
+      return key === 'story-time/story.html' ? 9 : 5;
+    }
+    if (k === 'deck') {
+      if (len === 5) return 2;
+      if (len === 8) return 2.5;
+      return 3;
+    }
+    // ladder or standalone
+    if (len === 5) return 2;
+    if (len === 8) return 3;
+    return 4;
+  }
+
+  function unitLabel(kind, activity, count) {
+    var key = cleanActivityKey(activity);
+    var k = inferActivityKind(kind, key);
+    var n = Math.max(1, Number(count) || 1);
+    if (key === 'library/reader.html' || k === 'reading') return n === 1 ? 'book' : 'books';
+    if (key === 'story-time/story.html') return n === 1 ? 'story' : 'stories';
+    if (k === 'comprehension') return n === 1 ? 'round' : 'rounds';
+    if (k === 'deck') return n === 1 ? 'round' : 'rounds';
+    return n === 1 ? 'sitting' : 'sittings';
+  }
+
+  function maxUnitsForActivity(activity) {
+    return cleanActivityKey(activity) === 'story-time/story.html' ? 2 : 5;
+  }
+
+  function normalizeStep(st, gamesMap, sittingLength) {
+    var key = cleanActivityKey(st.activity);
+    var kind = inferActivityKind(st.kind, key, gamesMap);
+    var cap = maxUnitsForActivity(key);
+    var targetUnits = Math.max(1, Math.min(cap, Math.round(Number(st.targetUnits) || 1)));
+    var doneUnitsRaw = st.doneUnits !== undefined && st.doneUnits !== null
+      ? Number(st.doneUnits)
+      : (st.done ? targetUnits : 0);
+    var doneUnits = Math.max(0, Math.round(isNaN(doneUnitsRaw) ? 0 : doneUnitsRaw));
+    var unitMins = estimateUnitMinutes(kind, key, sittingLength);
+    var targetMinutes = Number(st.targetMinutes);
+    if (!(targetMinutes > 0)) {
+      targetMinutes = Math.round(unitMins * targetUnits * 10) / 10;
+    }
+    var href = String(st.href || hrefForActivity(key));
+    if (key === 'story-time/story.html' && href === 'story-time/story.html') {
+      href = 'story-time/';
+    }
+    if (key === 'library/reader.html' && href === 'library/reader.html') {
+      href = 'library/';
+    }
+    var pickerHref = st.pickerHref
+      ? String(st.pickerHref)
+      : (key === 'story-time/story.html' ? 'story-time/' : (key === 'library/reader.html' ? 'library/' : ''));
+    return {
+      activity: key,
+      href: href,
+      pickerHref: pickerHref,
+      title: String(st.title).slice(0, 60),
+      emoji: String(st.emoji || '⭐').slice(0, 6),
+      section: String(st.section || '').slice(0, 30),
+      kind: kind,
+      targetUnits: targetUnits,
+      doneUnits: doneUnits,
+      targetMinutes: targetMinutes,
+      startedAt: st.startedAt ? String(st.startedAt) : null,
+      starsEarned: Math.max(0, Math.round(Number(st.starsEarned) || 0)),
+      done: !!st.done || doneUnits >= targetUnits
+    };
+  }
+
+  function autoSizePlan(steps, targetMinutes, opts) {
+    var o = opts && typeof opts === 'object' ? opts : {};
+    var len = Number(o.sittingLength);
+    if (len !== 5 && len !== 8 && len !== 10) len = 10;
+    var goal = Math.max(5, Math.min(90, Number(targetMinutes) || 20));
+    var list = (Array.isArray(steps) ? steps : []).slice(0, 6).map(function (st) {
+      var norm = normalizeStep(Object.assign({}, st, { targetUnits: 1, targetMinutes: 0 }), null, len);
+      norm.targetUnits = 1;
+      norm.doneUnits = Math.min(norm.doneUnits, 1);
+      return norm;
+    });
+    if (!list.length) return { steps: [], estimatedMinutes: 0 };
+
+    function unitMins(st) {
+      return estimateUnitMinutes(st.kind, st.activity, len);
+    }
+    function tier(st) {
+      if (st.activity === 'story-time/story.html') return 2;
+      if (st.kind === 'comprehension') return 1;
+      return 0;
+    }
+    function totalMins() {
+      var sum = 0;
+      for (var i = 0; i < list.length; i++) sum += list[i].targetUnits * unitMins(list[i]);
+      return sum;
+    }
+
+    var guard = 0;
+    while (totalMins() < goal && guard < 40) {
+      guard++;
+      var curTotal = totalMins();
+      var bestIdx = -1;
+      var bestTier = 99;
+      var bestAlloc = Infinity;
+      for (var i = 0; i < list.length; i++) {
+        var st = list[i];
+        if (st.targetUnits >= maxUnitsForActivity(st.activity)) continue;
+        var t = tier(st);
+        var alloc = st.targetUnits * unitMins(st);
+        if (t < bestTier || (t === bestTier && alloc < bestAlloc)) {
+          bestTier = t;
+          bestAlloc = alloc;
+          bestIdx = i;
+        }
+      }
+      if (bestIdx === -1) break;
+      var add = unitMins(list[bestIdx]);
+      var nextTotal = curTotal + add;
+      if (nextTotal > goal && (nextTotal - goal) > (goal - curTotal)) {
+        break;
+      }
+      list[bestIdx].targetUnits += 1;
+    }
+
+    var est = 0;
+    list.forEach(function (st) {
+      var mins = Math.round(st.targetUnits * unitMins(st) * 10) / 10;
+      st.targetMinutes = mins;
+      st.done = st.doneUnits >= st.targetUnits;
+      est += mins;
+    });
+    return {
+      steps: list,
+      estimatedMinutes: Math.round(est)
+    };
   }
 
   function normalizePlan(raw, now, validGames) {
@@ -71,21 +238,22 @@
         }
         return true;
       })
-      .slice(0, 4)
+      .slice(0, 6)
       .map(function (st) {
-        return {
-          activity: cleanActivityKey(st.activity),
-          href: String(st.href || st.activity),
-          title: String(st.title).slice(0, 60),
-          emoji: String(st.emoji || '⭐').slice(0, 6),
-          section: String(st.section || '').slice(0, 30),
-          done: !!st.done
-        };
+        return normalizeStep(st, gamesMap, 10);
       });
     if (!steps.length) return null;
+    var sumStepStars = steps.reduce(function (acc, st) { return acc + (st.starsEarned || 0); }, 0);
+    var planStars = Math.max(sumStepStars, Math.round(Number(raw.starsEarned) || 0));
+    var sumMins = Math.round(steps.reduce(function (acc, st) { return acc + (Number(st.targetMinutes) || 0); }, 0));
     return {
       date: raw.date || today,
       keepUntilDone: !!raw.keepUntilDone,
+      lockToPlan: !!raw.lockToPlan,
+      strictOrder: raw.strictOrder !== undefined ? !!raw.strictOrder : true,
+      source: raw.source === 'weekly' ? 'weekly' : 'manual',
+      targetMinutes: Number(raw.targetMinutes) > 0 ? Math.round(Number(raw.targetMinutes)) : sumMins,
+      starsEarned: planStars,
       steps: steps
     };
   }
@@ -95,38 +263,237 @@
     return normalizePlan({
       date: o.date || isoToday(o.now),
       keepUntilDone: !!o.keepUntilDone,
+      lockToPlan: !!o.lockToPlan,
+      strictOrder: o.strictOrder !== undefined ? !!o.strictOrder : true,
+      source: o.source === 'weekly' ? 'weekly' : 'manual',
+      targetMinutes: o.targetMinutes,
+      starsEarned: o.starsEarned || 0,
       steps: steps || []
     }, o.now);
   }
 
-  /* Mark the first incomplete matching step done when a sitting finishes.
-     Returns { plan, changed, allDone, completedStep }. */
-  function tickPlanStep(rawPlan, activity, now) {
-    var plan = normalizePlan(rawPlan, now);
-    if (!plan) return { plan: null, changed: false, allDone: false, completedStep: null };
-    var key = cleanActivityKey(activity);
-    var changed = false;
-    var completedStep = null;
-    var nextSteps = plan.steps.map(function (st) {
-      if (!changed && !st.done && cleanActivityKey(st.activity) === key) {
-        changed = true;
-        completedStep = Object.assign({}, st, { done: true });
-        return completedStep;
+  function normalizeWeekly(raw, validGames) {
+    if (!raw || typeof raw !== 'object') return null;
+    var gamesMap = validGames !== undefined
+      ? validGames
+      : (root && root.Curriculum && root.Curriculum.GAMES ? root.Curriculum.GAMES : null);
+    var daysRaw = Array.isArray(raw.days) ? raw.days : [1, 2, 3, 4, 5];
+    var daySet = {};
+    var days = [];
+    daysRaw.forEach(function (d) {
+      var n = Number(d);
+      if (Number.isInteger(n) && n >= 0 && n <= 6 && !daySet[n]) {
+        daySet[n] = 1;
+        days.push(n);
       }
-      return Object.assign({}, st);
     });
+    days.sort(function (a, b) { return a - b; });
+    var steps = (Array.isArray(raw.steps) ? raw.steps : [])
+      .filter(function (st) {
+        if (!st || !st.activity || !st.title) return false;
+        if (gamesMap && typeof gamesMap === 'object') {
+          var key = cleanActivityKey(st.activity);
+          if (!Object.prototype.hasOwnProperty.call(gamesMap, key)) return false;
+        }
+        return true;
+      })
+      .slice(0, 6)
+      .map(function (st) {
+        var norm = normalizeStep(Object.assign({}, st, { done: false, doneUnits: 0, startedAt: null, starsEarned: 0 }), gamesMap, 10);
+        norm.done = false;
+        norm.doneUnits = 0;
+        norm.startedAt = null;
+        norm.starsEarned = 0;
+        return norm;
+      });
+    return {
+      enabled: !!raw.enabled,
+      days: days,
+      targetMinutes: Math.max(5, Math.min(90, Math.round(Number(raw.targetMinutes) || 20))),
+      lockToPlan: raw.lockToPlan !== undefined ? !!raw.lockToPlan : true,
+      steps: steps,
+      updatedAt: raw.updatedAt ? String(raw.updatedAt) : ''
+    };
+  }
+
+  function resolveTodayPlan(todayPlan, weeklyPlan, clearedDate, now, validGames) {
+    var existing = normalizePlan(todayPlan, now, validGames);
+    if (existing) return existing;
+    var weekly = normalizeWeekly(weeklyPlan, validGames);
+    if (!weekly || !weekly.enabled || !weekly.steps.length) return null;
+    var today = isoToday(now);
+    if (String(clearedDate || '') === today) return null;
+    var d = now ? new Date(now) : new Date();
+    var weekday = d.getDay();
+    if (weekly.days.indexOf(weekday) === -1) return null;
+    var freshSteps = weekly.steps.map(function (st) {
+      return Object.assign({}, st, {
+        doneUnits: 0,
+        done: false,
+        startedAt: null,
+        starsEarned: 0
+      });
+    });
+    return normalizePlan({
+      date: today,
+      keepUntilDone: false,
+      lockToPlan: !!weekly.lockToPlan,
+      strictOrder: true,
+      source: 'weekly',
+      targetMinutes: weekly.targetMinutes,
+      starsEarned: 0,
+      steps: freshSteps
+    }, now, validGames);
+  }
+
+  /* Mark one unit done on the active / matching step when a sitting finishes.
+     Accepts opts = { now, starsEarned } (backward-compatible with (rawPlan, activity, now)).
+     Returns { plan, changed, stepCompleted, allDone, completedStep, nextStep, planStars }. */
+  function tickPlanStep(rawPlan, activity, optsOrNow) {
+    var opts = (optsOrNow && typeof optsOrNow === 'object' && !(optsOrNow instanceof Date))
+      ? optsOrNow
+      : { now: optsOrNow };
+    var plan = normalizePlan(rawPlan, opts.now);
+    if (!plan) {
+      return {
+        plan: null,
+        changed: false,
+        stepCompleted: false,
+        allDone: false,
+        completedStep: null,
+        nextStep: null,
+        planStars: 0
+      };
+    }
+    var key = cleanActivityKey(activity);
+    var earned = Math.max(0, Math.round(Number(opts.starsEarned) || 0));
+    var nowMs = opts.now ? new Date(opts.now).getTime() : Date.now();
+    var targetIdx = -1;
+
+    if (plan.lockToPlan) {
+      // Strict order: only the first incomplete step can tick.
+      for (var i = 0; i < plan.steps.length; i++) {
+        if (!plan.steps[i].done) {
+          if (cleanActivityKey(plan.steps[i].activity) === key) targetIdx = i;
+          break;
+        }
+      }
+    } else {
+      for (var j = 0; j < plan.steps.length; j++) {
+        if (!plan.steps[j].done && cleanActivityKey(plan.steps[j].activity) === key) {
+          targetIdx = j;
+          break;
+        }
+      }
+    }
+
+    var changed = false;
+    var stepCompleted = false;
+    var completedStep = null;
+
+    var nextSteps = plan.steps.map(function (st, idx) {
+      if (idx !== targetIdx) return Object.assign({}, st);
+      changed = true;
+      var doneUnits = (st.doneUnits || 0) + 1;
+      var stepStars = (st.starsEarned || 0) + earned;
+      var softDone = false;
+      if (doneUnits >= 1 && st.startedAt) {
+        var startedMs = new Date(st.startedAt).getTime();
+        if (!isNaN(startedMs) && nowMs >= startedMs) {
+          var elapsedMins = (nowMs - startedMs) / 60000;
+          var targetMins = Number(st.targetMinutes) || (estimateUnitMinutes(st.kind, st.activity, 10) * (st.targetUnits || 1));
+          var threshold = Math.max(targetMins * 1.5, targetMins + 4);
+          if (elapsedMins >= threshold) softDone = true;
+        }
+      }
+      var isDone = doneUnits >= (st.targetUnits || 1) || softDone;
+      var updatedStep = Object.assign({}, st, {
+        doneUnits: doneUnits,
+        starsEarned: stepStars,
+        done: isDone
+      });
+      if (isDone) {
+        stepCompleted = true;
+        completedStep = updatedStep;
+      }
+      return updatedStep;
+    });
+
+    var planStars = (plan.starsEarned || 0) + (changed ? earned : 0);
     var updated = {
       date: plan.date,
       keepUntilDone: plan.keepUntilDone,
+      lockToPlan: plan.lockToPlan,
+      strictOrder: plan.strictOrder,
+      source: plan.source,
+      targetMinutes: plan.targetMinutes,
+      starsEarned: planStars,
       steps: nextSteps
     };
     var allDone = nextSteps.every(function (st) { return st.done; });
-    return { plan: updated, changed: changed, allDone: allDone, completedStep: completedStep };
+    var nextStep = null;
+    for (var k = 0; k < nextSteps.length; k++) {
+      if (!nextSteps[k].done) {
+        nextStep = Object.assign({ index: k }, nextSteps[k]);
+        break;
+      }
+    }
+    return {
+      plan: updated,
+      changed: changed,
+      stepCompleted: stepCompleted,
+      allDone: allDone,
+      completedStep: completedStep,
+      nextStep: nextStep,
+      planStars: planStars
+    };
+  }
+
+  function checkPlanAccess(rawPlan, currentPath, now) {
+    var plan = normalizePlan(rawPlan, now);
+    if (!plan || !plan.lockToPlan) return { locked: false };
+    var stepIndex = -1;
+    for (var i = 0; i < plan.steps.length; i++) {
+      if (!plan.steps[i].done) { stepIndex = i; break; }
+    }
+    if (stepIndex === -1) return { locked: false };
+
+    var path = cleanActivityKey(currentPath);
+    if (!path || path === 'index.html' || path === 'parent-report.html' || path === 'my-stars.html') {
+      return { locked: false };
+    }
+    var activeStep = plan.steps[stepIndex];
+    var activeKey = cleanActivityKey(activeStep.activity);
+    if (path === activeKey) return { locked: false };
+    if (activeKey === 'story-time/story.html' && (path === 'story-time/index.html' || path === 'story-time/' || path === 'story-time')) {
+      return { locked: false };
+    }
+    if (activeKey === 'library/reader.html' && (path === 'library/index.html' || path === 'library/' || path === 'library')) {
+      return { locked: false };
+    }
+    return {
+      locked: true,
+      activeStep: Object.assign({ index: stepIndex }, activeStep),
+      stepIndex: stepIndex,
+      totalSteps: plan.steps.length
+    };
   }
 
   function planSummary(rawPlan, now) {
     var plan = normalizePlan(rawPlan, now);
-    if (!plan) return { active: false, plan: null, current: null, next: null, doneCount: 0, total: 0, allDone: false };
+    if (!plan) {
+      return {
+        active: false,
+        plan: null,
+        current: null,
+        next: null,
+        doneCount: 0,
+        total: 0,
+        allDone: false,
+        lockToPlan: false,
+        starsEarned: 0
+      };
+    }
     var doneCount = 0;
     var current = null;
     var next = null;
@@ -142,7 +509,9 @@
       next: next,
       doneCount: doneCount,
       total: plan.steps.length,
-      allDone: doneCount === plan.steps.length
+      allDone: doneCount === plan.steps.length,
+      lockToPlan: !!plan.lockToPlan,
+      starsEarned: plan.starsEarned || 0
     };
   }
 
@@ -374,9 +743,17 @@
     normalizeSensory: normalizeSensory,
     applySensoryToDom: applySensoryToDom,
     isoToday: isoToday,
+    cleanActivityKey: cleanActivityKey,
+    hrefForActivity: hrefForActivity,
+    estimateUnitMinutes: estimateUnitMinutes,
+    unitLabel: unitLabel,
+    autoSizePlan: autoSizePlan,
     normalizePlan: normalizePlan,
     createPlan: createPlan,
+    normalizeWeekly: normalizeWeekly,
+    resolveTodayPlan: resolveTodayPlan,
     tickPlanStep: tickPlanStep,
+    checkPlanAccess: checkPlanAccess,
     planSummary: planSummary,
     encodeSyncCode: encodeSyncCode,
     decodeSyncCode: decodeSyncCode,

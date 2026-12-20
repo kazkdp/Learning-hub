@@ -538,7 +538,7 @@
         data.settings.sensory = Object.assign({}, data.settings.sensory || {}, clone(theirSettings.sensory));
       }
 
-      // plan:today — prefer newer date; on same date keep more progress/steps
+      // plan:today — prefer newer date; on same date keep more progress (done steps, doneUnits, stars, step count)
       if (theirSettings['plan:today'] && typeof theirSettings['plan:today'] === 'object' && Array.isArray(theirSettings['plan:today'].steps)) {
         var tp = theirSettings['plan:today'];
         var mp = data.settings['plan:today'];
@@ -549,10 +549,30 @@
           else if (td === md) {
             var tDone = tp.steps.filter(function (s) { return s && s.done; }).length;
             var mDone = mp.steps.filter(function (s) { return s && s.done; }).length;
-            if (tDone > mDone || (tDone === mDone && tp.steps.length > mp.steps.length)) takePlan = true;
+            var tUnits = tp.steps.reduce(function (a, s) { return a + (s ? (Number(s.doneUnits) || (s.done ? 1 : 0)) : 0); }, 0);
+            var mUnits = mp.steps.reduce(function (a, s) { return a + (s ? (Number(s.doneUnits) || (s.done ? 1 : 0)) : 0); }, 0);
+            if (tDone > mDone || (tDone === mDone && tUnits > mUnits) || (tDone === mDone && tUnits === mUnits && tp.steps.length > mp.steps.length)) {
+              takePlan = true;
+            }
           }
         }
         if (takePlan) data.settings['plan:today'] = clone(tp);
+      }
+
+      // plan:weekly — prefer newer updatedAt
+      if (theirSettings['plan:weekly'] && typeof theirSettings['plan:weekly'] === 'object') {
+        var tw = theirSettings['plan:weekly'];
+        var mw = data.settings['plan:weekly'];
+        if (!mw || typeof mw !== 'object' || String(tw.updatedAt || '') > String(mw.updatedAt || '')) {
+          data.settings['plan:weekly'] = clone(tw);
+        }
+      }
+
+      // plan:clearedDate — prefer newer ISO date
+      if (typeof theirSettings['plan:clearedDate'] === 'string' && theirSettings['plan:clearedDate']) {
+        var tc = String(theirSettings['plan:clearedDate']);
+        var mc = String(data.settings['plan:clearedDate'] || '');
+        if (tc > mc) data.settings['plan:clearedDate'] = tc;
       }
 
       // chapters:overrides — merge parent visibility overrides (normalizing legacy 'completed' -> 'retired')

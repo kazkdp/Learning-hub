@@ -487,7 +487,7 @@
     stopTalk(); stopIdle();
     const g = ++gen;
     P = p;
-    T = { at: 0, filled: [], used: new Set(), mistakes: 0, slotMiss: {}, phase: 'build', demo: p.demo, lock: 0, idle: 0 };
+    T = { at: 0, filled: [], used: new Set(), mistakes: 0, slotMiss: {}, phase: 'build', demo: p.demo, lock: 0, idle: 0, idlePrompted: false };
     remember(p.scene.id);
     buildScene(p.scene);
     showSide('build');
@@ -677,7 +677,11 @@
     const clean = T.mistakes === 0;
     if (!T.demo) {
       const gRes = guard ? guard.finishItem(clean) : { ms: null, impulsive: false };
-      const meta = diagMeta({ ms: gRes.ms, impulsive: !!gRes.impulsive });
+      const meta = diagMeta({
+        ms: gRes.ms,
+        impulsive: !!gRes.impulsive,
+        support: clean ? (T.idlePrompted ? 'prompted' : 'none') : undefined
+      });
       if (clean) { try { Stars.win(P.skill, meta); } catch (e) {} } else ART.sound('yay');
       recordResult(clean, meta);
       if (jumpNote) { ART.sound('magic'); }
@@ -944,7 +948,8 @@
 
   function showEnd() {
     stopTalk(); stopIdle();
-    try { Stars.done(); } catch (e) {}
+    const sitTarget = ladder && ladder.RULES && ladder.RULES.sitting ? ladder.RULES.sitting : 10;
+    try { Stars.done({ kind: 'sitting', fullSitting: true, targetSitting: sitTarget }); } catch (e) {}
     const n = sittingBuilt.length;
     $('endTitle').textContent = `That’s ${n} sentence${n === 1 ? '' : 's'}! 🎉`;
     $('endLine').textContent = 'Have a rest, or keep going.';
@@ -966,6 +971,7 @@
     idleTimer = setTimeout(() => {
       if (!alive(g) || !T || T.demo || T.phase !== 'build' || anyCardOpen()) return;
       T.idle++;
+      T.idlePrompted = true;
       if (P.kind === 'fix') {
         tip(T.idle > 1 ? 'Check the start and the end of the sentence.' : 'Find the mistake and tap it.');
         talk($('tip').textContent);

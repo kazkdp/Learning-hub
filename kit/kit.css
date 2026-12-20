@@ -300,6 +300,14 @@ html[data-spacious="1"] body {
   border-color: #d5e6da;
   color: var(--muted);
 }
+.nn-step.is-waiting {
+  background: #f8f8f6;
+  border-color: #e4e6e3;
+  color: var(--muted);
+  opacity: 0.72;
+  cursor: default;
+  pointer-events: none;
+}
 .nn-step-emoji { font-size: 2rem; line-height: 1; flex: none; }
 .nn-step-body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .nn-step-kicker {
@@ -307,13 +315,19 @@ html[data-spacious="1"] body {
   font-weight: 700;
   color: var(--green);
 }
-.nn-step.is-done .nn-step-kicker { color: var(--muted); }
+.nn-step.is-done .nn-step-kicker,
+.nn-step.is-waiting .nn-step-kicker { color: var(--muted); }
 .nn-step-name {
   font-size: 1.08rem;
   font-weight: 700;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.nn-step-units {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
 }
 .nn-done-banner {
   display: flex;
@@ -326,6 +340,68 @@ html[data-spacious="1"] body {
 .nn-done-text {
   font-size: 1.15rem;
   color: var(--green-dark);
+}
+
+/* Section page Focus Lock calm redirect card */
+.sec-plan-lock {
+  max-width: 520px;
+  margin: 24px auto;
+  padding: 28px 24px;
+  text-align: center;
+  background: var(--card, #fff);
+  border: 2px solid var(--line, #d9e4dc);
+  border-radius: 22px;
+}
+.sec-plan-lock__kicker {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--green-soft, #eaf4ed);
+  color: var(--green-dark, #1b4332);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.sec-plan-lock__title {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  color: var(--ink, #1d352b);
+}
+.sec-plan-lock__body {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  color: var(--muted, #475c53);
+}
+.sec-plan-lock__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.sec-plan-lock__primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  width: 100%;
+  max-width: 340px;
+  padding: 12px 20px;
+  border-radius: 16px;
+  background: var(--green, #2e6f56);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.sec-plan-lock__secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  color: var(--muted, #475c53);
+  text-decoration: none;
+  font-weight: 700;
 }
 
 /* ---------- Tucked-Away Completed Shelf (Section Pages) ---------- */

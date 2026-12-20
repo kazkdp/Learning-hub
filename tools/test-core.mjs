@@ -2382,3 +2382,527 @@ test('HubCore.normalizePlan safely filters out removed games when Curriculum.GAM
   };
   assert.equal(HubCore.normalizePlan(onlyStale, today, Curriculum.GAMES), null, 'Plan with only removed games normalizes to null');
 });
+
+/* =========================================================================
+   16. PHASE 3 BATCH 3: STANDALONE PER-BAND TRACKING & PROMPTED SUPPORT
+   ========================================================================= */
+test('Curriculum.summarizeGame computes honest per-band mastery for Patterns (eyfs..y3) and Tallies & Bar Charts (y1..y3), never inferring fake Y3', () => {
+  const today = new Date().toISOString().slice(0, 10);
+
+  // 1. Patterns: 10/10 independent EYFS puzzles -> EYFS Secure, NEVER fake Year 3!
+  const patStore = {
+    v: 1,
+    results: [
+      {
+        activity: 'maths/patterns.html',
+        session: 'pat-eyfs-1',
+        finishedAt: today + 'T09:00:00.000Z',
+        score: 10,
+        total: 10,
+        adds: true,
+        items: Array.from({ length: 10 }, (_, i) => ({
+          type: i % 2 === 0 ? 'Copy the train' : 'AB beads',
+          band: 'eyfs',
+          firstTry: true
+        }))
+      }
+    ],
+    settings: {}
+  };
+  Store.rebuildAnalytics(patStore, 'maths/patterns.html');
+
+  const patRep = Curriculum.summarizeGame('maths/patterns.html', patStore);
+  assert.equal(patRep.kind, 'standalone');
+  assert.equal(patRep.workingBand.id, 'eyfs');
+  assert.equal(patRep.highestSecureBand.id, 'eyfs', '10/10 EYFS Patterns must report EYFS Secure, NEVER fake Year 3');
+  assert.equal(patRep.bandBreakdown.length, 1);
+  assert.equal(patRep.bandBreakdown[0].band, 'eyfs');
+  assert.equal(patRep.bandBreakdown[0].state.code, 'secure');
+  assert.ok(patRep.headline.includes('Reception'), 'Headline reflects actual Reception/EYFS band');
+
+  // Add 2 Y2 puzzles (< 3 threshold) + 1 prompted Y3 puzzle -> workingBand stays EYFS, highestSecureBand stays EYFS
+  patStore.results.push({
+    activity: 'maths/patterns.html',
+    session: 'pat-mix-2',
+    finishedAt: today + 'T09:30:00.000Z',
+    score: 2,
+    total: 3,
+    adds: true,
+    items: [
+      { type: 'Growing blocks', band: 'y2', firstTry: true },
+      { type: 'Mirror tiles', band: 'y2', firstTry: true },
+      { type: 'Rule machine', band: 'y3', firstTry: true, support: 'prompted' }
+    ]
+  });
+  Store.rebuildAnalytics(patStore, 'maths/patterns.html');
+  const patRep2 = Curriculum.summarizeGame('maths/patterns.html', patStore);
+  assert.equal(patRep2.workingBand.id, 'eyfs', 'Only 2 Y2 items keeps workingBand at EYFS until >= 3');
+  assert.equal(patRep2.highestSecureBand.id, 'eyfs');
+  const y3Row = patRep2.bandBreakdown.find((b) => b.band === 'y3');
+  assert.ok(y3Row && y3Row.tried === 0 && y3Row.prompted === 1, 'Prompted Y3 puzzle counted separately without inflating independent band mastery');
+
+  // 2. Tallies & Bar Charts: 10/10 Y1 tally counting -> Y1 Secure, NEVER fake Year 3!
+  const tallyStore = {
+    v: 1,
+    results: [
+      {
+        activity: 'maths/tally-charts.html',
+        session: 'tally-y1-1',
+        finishedAt: today + 'T10:00:00.000Z',
+        score: 10,
+        total: 11,
+        adds: true,
+        items: [
+          ...Array.from({ length: 10 }, () => ({
+            type: 'Tally counting',
+            band: 'y1',
+            firstTry: true
+          })),
+          { type: 'Comparing charts', band: 'y3', firstTry: true, impulsive: true }
+        ]
+      }
+    ],
+    settings: {}
+  };
+  Store.rebuildAnalytics(tallyStore, 'maths/tally-charts.html');
+
+  const tallyRep = Curriculum.summarizeGame('maths/tally-charts.html', tallyStore);
+  assert.equal(tallyRep.kind, 'standalone');
+  assert.equal(tallyRep.workingBand.id, 'y1');
+  assert.equal(tallyRep.highestSecureBand.id, 'y1', '10/10 Y1 Tallies must report Year 1 Secure, NEVER fake Year 3');
+  assert.equal(tallyRep.bandBreakdown.length, 1);
+  assert.equal(tallyRep.bandBreakdown[0].band, 'y1');
+  assert.equal(tallyRep.bandBreakdown[0].state.code, 'secure');
+
+  // Verify honest per-band mastery survives raw item compaction
+  const tallyCompacted = JSON.parse(JSON.stringify(tallyStore));
+  delete tallyCompacted.results[0].items;
+  const tallyRepComp = Curriculum.summarizeGame('maths/tally-charts.html', tallyCompacted);
+  assert.equal(tallyRepComp.workingBand.id, 'y1');
+  assert.equal(tallyRepComp.highestSecureBand.id, 'y1');
+  assert.equal(tallyRepComp.bandBreakdown[0].tried, 10);
+});
+
+test('Stars.win({ band: y1, support: prompted }) + ladder.result(plan, true, { support: prompted }) exclude prompted wins from independent band/stage mastery while recording prompted counts cleanly', async () => {
+  const fs = await import('node:fs');
+  const vm = await import('node:vm');
+
+  // 1. Run real kit/stars.js in a minimal browser sandbox to verify Stars.win with support: 'prompted'
+  const lsMap = new Map();
+  const fakeLocalStorage = {
+    getItem: (k) => (lsMap.has(k) ? lsMap.get(k) : null),
+    setItem: (k, v) => lsMap.set(k, String(v)),
+    removeItem: (k) => lsMap.delete(k)
+  };
+  const makeEl = () => ({
+    style: {},
+    dataset: {},
+    classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
+    setAttribute() {},
+    getAttribute: () => null,
+    appendChild(c) { return c; },
+    addEventListener() {},
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    attachShadow: () => ({ appendChild() {}, querySelector: () => null })
+  });
+  const doc = {
+    readyState: 'loading',
+    currentScript: { src: 'http://localhost:3000/kit/stars.js' },
+    documentElement: makeEl(),
+    head: makeEl(),
+    body: makeEl(),
+    title: 'Addition',
+    getElementsByTagName: () => [{ src: 'http://localhost:3000/kit/stars.js' }],
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    createElement: makeEl,
+    addEventListener() {}
+  };
+  const sandbox = {
+    console,
+    Date,
+    Math,
+    JSON,
+    URL,
+    URLSearchParams,
+    setTimeout: () => 0,
+    clearTimeout() {},
+    localStorage: fakeLocalStorage,
+    location: { href: 'http://localhost:3000/maths/addition.html', search: '', pathname: '/maths/addition.html' },
+    document: doc,
+    navigator: {},
+    matchMedia: () => ({ matches: false }),
+    addEventListener() {},
+    removeEventListener() {}
+  };
+  sandbox.window = sandbox;
+  sandbox.globalThis = sandbox;
+
+  // Load real store.js + curriculum.js + stars.js into sandbox
+  vm.runInNewContext(fs.readFileSync('kit/store.js', 'utf8'), sandbox);
+  vm.runInNewContext(fs.readFileSync('kit/curriculum.js', 'utf8'), sandbox);
+  vm.runInNewContext(fs.readFileSync('kit/stars.js', 'utf8'), sandbox);
+
+  // Record 6 prompted first-try wins at band 'y1' (should NOT grant independent Y1 band mastery!)
+  for (let i = 0; i < 6; i++) {
+    sandbox.Stars.win('Counting on', { band: 'y1', stageId: 'counton', support: 'prompted', prompt: `5 + ${i + 1}` });
+  }
+  const savedStore = JSON.parse(fakeLocalStorage.getItem('learninghub:v1'));
+  const analytics = savedStore.settings['analytics:v1']['maths/addition.html'];
+  assert.ok(analytics && analytics.bands && analytics.bands.y1, 'Stars.win records y1 band bucket');
+  assert.equal(analytics.bands.y1.t, 0, 'Prompted first-try wins must NOT increment independent band tried count');
+  assert.equal(analytics.bands.y1.f, 0, 'Prompted first-try wins must NOT increment independent band firstTry count');
+  assert.equal(analytics.bands.y1.prompted, 6, 'Prompted count recorded cleanly in band analytics');
+  assert.equal(analytics.skills['Counting on'].t, 0, 'Prompted first-try wins do not inflate independent skill tried');
+  assert.equal(analytics.skills['Counting on'].prompted, 6, 'Prompted count recorded cleanly in skill analytics');
+
+  // 2. Verify ladder.result(plan, true, { support: 'prompted' }) never advances step/stage mastery while recording prompted count
+  const stages = makeAdditionStages();
+  const lad = Ladder.create({ stages, storage: memStorage(), today: () => '2026-12-20' });
+  lad.moveTo(6); // Stage 6 ('counton', band y1)
+  lad.state.seen = [1, 2, 3, 4, 5, 6];
+  lad.state.placing = false;
+  const startStep = lad.step;
+  const startStage = lad.stage;
+
+  for (let i = 0; i < 8; i++) {
+    const p = lad.next();
+    if (p.card === 'end') { lad.newSitting(); i--; continue; }
+    if (p.card) { lad.shown(p); i--; continue; }
+    lad.result(p, true, { support: 'prompted' });
+  }
+  assert.equal(lad.stage, startStage, 'Prompted first-try wins must NEVER advance stage mastery');
+  assert.equal(lad.step, startStep, 'Prompted first-try wins must NEVER advance step mastery');
+  assert.ok(lad.state.mem.counton && lad.state.mem.counton.prompted >= 6, 'Ladder stage memory tracks prompted count cleanly');
+  assert.equal(lad.state.mem.counton.t || 0, 0, 'Prompted wins do not count as independent stage attempts');
+});
+
+/* =========================================================================
+   PHASE 3.5 — GUIDED SESSION RUNNER (AUTO-SIZER, WEEKLY SCHEDULE, FOCUS LOCK)
+   ========================================================================= */
+test('Phase 3.5 HubCore.autoSizePlan & estimateUnitMinutes size finite work units cleanly by sittingLength', () => {
+  const HubCore = require('../kit/hub-core.js');
+
+  // Unit minute estimates across sitting lengths
+  assert.equal(HubCore.estimateUnitMinutes('ladder', 'maths/addition.html', 10), 4);
+  assert.equal(HubCore.estimateUnitMinutes('ladder', 'maths/addition.html', 8), 3);
+  assert.equal(HubCore.estimateUnitMinutes('ladder', 'maths/addition.html', 5), 2);
+  assert.equal(HubCore.estimateUnitMinutes('deck', 'science/planets.html', 10), 3);
+  assert.equal(HubCore.estimateUnitMinutes('deck', 'science/planets.html', 8), 2.5);
+  assert.equal(HubCore.estimateUnitMinutes('deck', 'science/planets.html', 5), 2);
+  assert.equal(HubCore.estimateUnitMinutes('comprehension', 'story-time/story.html', 10), 9);
+  assert.equal(HubCore.estimateUnitMinutes('comprehension', 'reading/reading-detective.html', 10), 5);
+  assert.equal(HubCore.hrefForActivity('story-time/story.html'), 'story-time/');
+  assert.equal(HubCore.hrefForActivity('maths/addition.html'), 'maths/addition.html');
+
+  // 20m target with Addition (4m) + Story Time (9m) -> prefers adding Addition units (3 x 4m = 12m + 9m = 21m)
+  const sized20 = HubCore.autoSizePlan([
+    { activity: 'maths/addition.html', title: 'Addition', kind: 'ladder', emoji: '➕' },
+    { activity: 'story-time/story.html', title: 'Story Time', kind: 'comprehension', emoji: '📚' }
+  ], 20, { sittingLength: 10 });
+  assert.equal(sized20.steps[0].targetUnits, 3);
+  assert.equal(sized20.steps[1].targetUnits, 1);
+  assert.equal(sized20.steps[1].href, 'story-time/');
+  assert.equal(sized20.estimatedMinutes, 21);
+
+  // Respects max 2 units cap on Story Time alone even with 45m budget
+  const sizedStories = HubCore.autoSizePlan([
+    { activity: 'story-time/story.html', title: 'Story Time', kind: 'comprehension', emoji: '📚' }
+  ], 45, { sittingLength: 10 });
+  assert.equal(sizedStories.steps[0].targetUnits, 2);
+  assert.equal(sizedStories.estimatedMinutes, 18);
+
+  // Supports up to 6 steps in normalizePlan
+  const sixSteps = [
+    { activity: 'maths/addition.html', title: 'Addition' },
+    { activity: 'maths/subtraction.html', title: 'Taking Away' },
+    { activity: 'maths/uk-coins.html', title: 'UK Coins' },
+    { activity: 'science/planets.html', title: 'Solar System' },
+    { activity: 'geography/world-explorer.html', title: 'World Explorer' },
+    { activity: 'story-time/story.html', title: 'Story Time' },
+    { activity: 'maths/patterns.html', title: 'Patterns' }
+  ];
+  const p6 = HubCore.createPlan(sixSteps, { date: '2026-12-20', now: new Date('2026-12-20T09:00:00Z'), lockToPlan: true });
+  assert.equal(p6.steps.length, 6, 'Plan supports up to 6 steps and caps cleanly at 6');
+  assert.equal(p6.lockToPlan, true);
+  assert.equal(p6.strictOrder, true);
+});
+
+test('Phase 3.5 HubCore.tickPlanStep enforces strict order when locked, tracks multi-unit progress, stars, and soft between-sitting time cap', () => {
+  const HubCore = require('../kit/hub-core.js');
+  const start = new Date('2026-12-20T09:00:00Z');
+  const plan = HubCore.createPlan([
+    { activity: 'maths/addition.html', title: 'Addition', kind: 'ladder', targetUnits: 2, targetMinutes: 8, startedAt: '2026-12-20T09:00:00Z' },
+    { activity: 'story-time/story.html', title: 'Story Time', kind: 'comprehension', targetUnits: 1, targetMinutes: 9 }
+  ], { date: '2026-12-20', now: start, lockToPlan: true });
+
+  // Strict order: ticking Step 2 while Step 1 is incomplete is ignored
+  const wrongOrder = HubCore.tickPlanStep(plan, 'story-time/story.html', { now: new Date('2026-12-20T09:03:00Z'), starsEarned: 2 });
+  assert.equal(wrongOrder.changed, false);
+  assert.equal(wrongOrder.stepCompleted, false);
+
+  // Tick 1 of 2 on Step 1 within normal time (3 mins elapsed < 12m threshold) -> increments doneUnits, not stepCompleted yet
+  const t1 = HubCore.tickPlanStep(plan, 'maths/addition.html', { now: new Date('2026-12-20T09:03:00Z'), starsEarned: 2 });
+  assert.equal(t1.changed, true);
+  assert.equal(t1.stepCompleted, false);
+  assert.equal(t1.plan.steps[0].doneUnits, 1);
+  assert.equal(t1.plan.steps[0].done, false);
+  assert.equal(t1.planStars, 2);
+
+  // Tick 2 of 2 on Step 1 -> completes Step 1 and points nextStep to Story Time
+  const t2 = HubCore.tickPlanStep(t1.plan, 'maths/addition.html', { now: new Date('2026-12-20T09:07:00Z'), starsEarned: 3 });
+  assert.equal(t2.changed, true);
+  assert.equal(t2.stepCompleted, true);
+  assert.equal(t2.allDone, false);
+  assert.equal(t2.completedStep.activity, 'maths/addition.html');
+  assert.equal(t2.nextStep.activity, 'story-time/story.html');
+  assert.equal(t2.planStars, 5);
+
+  // Final step completes plan
+  const t3 = HubCore.tickPlanStep(t2.plan, 'story-time/story.html', { now: new Date('2026-12-20T09:16:00Z'), starsEarned: 4 });
+  assert.equal(t3.changed, true);
+  assert.equal(t3.stepCompleted, true);
+  assert.equal(t3.allDone, true);
+  assert.equal(t3.nextStep, null);
+  assert.equal(t3.planStars, 9);
+
+  // Soft between-sitting elapsed-time check: 1 unit finished after >= max(1.5x, +4m) cleanly marks step done early
+  const slowPlan = HubCore.createPlan([
+    { activity: 'maths/addition.html', title: 'Addition', kind: 'ladder', targetUnits: 3, targetMinutes: 8, startedAt: '2026-12-20T09:00:00Z' },
+    { activity: 'science/planets.html', title: 'Solar System', kind: 'deck', targetUnits: 1, targetMinutes: 3 }
+  ], { date: '2026-12-20', now: start, lockToPlan: true });
+  const softRes = HubCore.tickPlanStep(slowPlan, 'maths/addition.html', { now: new Date('2026-12-20T09:14:00Z'), starsEarned: 2 });
+  assert.equal(softRes.changed, true);
+  assert.equal(softRes.stepCompleted, true, 'Elapsed 14m >= 12m threshold marks multi-unit step complete between sittings');
+  assert.equal(softRes.plan.steps[0].doneUnits, 1);
+  assert.equal(softRes.nextStep.activity, 'science/planets.html');
+});
+
+test('Phase 3.5 HubCore.resolveTodayPlan weekly materialisation, clearedDate, and checkPlanAccess Focus Lock rules', () => {
+  const HubCore = require('../kit/hub-core.js');
+  // 2026-12-21 is Monday (getDay() === 1); 2026-12-20 is Sunday (getDay() === 0)
+  const monday = new Date('2026-12-21T08:30:00');
+  const sunday = new Date('2026-12-20T08:30:00');
+
+  const weekly = HubCore.normalizeWeekly({
+    enabled: true,
+    days: [1, 2, 3, 4, 5],
+    targetMinutes: 20,
+    lockToPlan: true,
+    steps: [
+      { activity: 'maths/addition.html', title: 'Addition', kind: 'ladder', targetUnits: 2 },
+      { activity: 'story-time/story.html', title: 'Story Time', kind: 'comprehension', targetUnits: 1 }
+    ]
+  });
+
+  // Sunday not in [1..5] -> null
+  assert.equal(HubCore.resolveTodayPlan(null, weekly, null, sunday), null);
+
+  // Monday in [1..5] -> materialises fresh plan with source: 'weekly'
+  const mat = HubCore.resolveTodayPlan(null, weekly, null, monday);
+  assert.ok(mat, 'Weekly schedule materialises on scheduled weekday');
+  assert.equal(mat.source, 'weekly');
+  assert.equal(mat.date, '2026-12-21');
+  assert.equal(mat.lockToPlan, true);
+  assert.equal(mat.steps[0].doneUnits, 0);
+
+  // Cleared today -> does not re-spawn on the same day, but will spawn on Tuesday
+  assert.equal(HubCore.resolveTodayPlan(null, weekly, '2026-12-21', monday), null);
+  const tuesday = new Date('2026-12-22T08:30:00');
+  const tueMat = HubCore.resolveTodayPlan(null, weekly, '2026-12-21', tuesday);
+  assert.ok(tueMat && tueMat.date === '2026-12-22', 'Resumes fresh on next scheduled weekday');
+
+  // checkPlanAccess when Step 1 (Addition) is active
+  assert.equal(HubCore.checkPlanAccess(mat, 'index.html', monday).locked, false);
+  assert.equal(HubCore.checkPlanAccess(mat, 'parent-report.html', monday).locked, false);
+  assert.equal(HubCore.checkPlanAccess(mat, 'my-stars.html', monday).locked, false);
+  assert.equal(HubCore.checkPlanAccess(mat, 'maths/addition.html', monday).locked, false);
+  const blockedGame = HubCore.checkPlanAccess(mat, 'maths/uk-coins.html', monday);
+  assert.equal(blockedGame.locked, true);
+  assert.equal(blockedGame.stepIndex, 0);
+  assert.equal(blockedGame.totalSteps, 2);
+  assert.equal(blockedGame.activeStep.activity, 'maths/addition.html');
+  assert.equal(HubCore.checkPlanAccess(mat, 'maths/index.html', monday).locked, true);
+
+  // After Step 1 completes, Step 2 (Story Time) allows BOTH story-time/index.html and story-time/story.html
+  mat.steps[0].done = true;
+  mat.steps[0].doneUnits = 2;
+  assert.equal(HubCore.checkPlanAccess(mat, 'story-time/index.html', monday).locked, false, 'Story Time picker allowed during Story Time step');
+  assert.equal(HubCore.checkPlanAccess(mat, 'story-time/story.html', monday).locked, false, 'Story Time player allowed during Story Time step');
+  assert.equal(HubCore.checkPlanAccess(mat, 'maths/addition.html', monday).locked, true, 'Completed Step 1 locked while Step 2 is active');
+
+  // Once all steps done, Focus Lock unlocks everything for Free Choice
+  mat.steps[1].done = true;
+  mat.steps[1].doneUnits = 1;
+  assert.equal(HubCore.checkPlanAccess(mat, 'maths/uk-coins.html', monday).locked, false);
+});
+
+test('Phase 3.5 Store.importData merges plan:weekly (newer updatedAt), plan:clearedDate (newer date), and multi-unit plan:today progress', () => {
+  const mem = {};
+  const fakeLS = {
+    getItem: (k) => (Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null),
+    setItem: (k, v) => { mem[k] = String(v); },
+    removeItem: (k) => { delete mem[k]; }
+  };
+  const fs = require('node:fs');
+  const vm = require('node:vm');
+  const box = { window: null, localStorage: fakeLS, navigator: {}, Date, Math, JSON };
+  box.window = box;
+  vm.runInNewContext(fs.readFileSync('kit/store.js', 'utf8'), box);
+  const S = box.Store;
+
+  S.write({
+    v: 1,
+    results: [],
+    settings: {
+      'plan:today': {
+        date: '2026-12-20',
+        lockToPlan: true,
+        steps: [
+          { activity: 'maths/addition.html', title: 'Addition', targetUnits: 2, doneUnits: 0, done: false }
+        ]
+      },
+      'plan:weekly': {
+        enabled: false,
+        days: [1, 2, 3],
+        updatedAt: '2026-12-18T10:00:00.000Z',
+        steps: []
+      },
+      'plan:clearedDate': '2026-12-18'
+    }
+  });
+
+  S.importData({
+    data: {
+      v: 1,
+      results: [],
+      settings: {
+        'plan:today': {
+          date: '2026-12-20',
+          lockToPlan: true,
+          starsEarned: 3,
+          steps: [
+            { activity: 'maths/addition.html', title: 'Addition', targetUnits: 2, doneUnits: 1, done: false, starsEarned: 3 }
+          ]
+        },
+        'plan:weekly': {
+          enabled: true,
+          days: [1, 2, 3, 4, 5],
+          targetMinutes: 20,
+          lockToPlan: true,
+          updatedAt: '2026-12-20T08:00:00.000Z',
+          steps: [{ activity: 'maths/addition.html', title: 'Addition', targetUnits: 2 }]
+        },
+        'plan:clearedDate': '2026-12-19'
+      }
+    }
+  });
+
+  const merged = S.read();
+  assert.equal(merged.settings['plan:today'].steps[0].doneUnits, 1, 'Keeps higher doneUnits progress on same day');
+  assert.equal(merged.settings['plan:today'].starsEarned, 3);
+  assert.equal(merged.settings['plan:weekly'].enabled, true, 'Adopts newer plan:weekly by updatedAt');
+  assert.equal(merged.settings['plan:weekly'].days.length, 5);
+  assert.equal(merged.settings['plan:clearedDate'], '2026-12-19', 'Adopts newer plan:clearedDate');
+});
+
+/* =========================================================================
+   14. NATIVE LIBRARY PICTURE BOOKS: CURRICULUM ANALYTICS & FOCUS LOCK
+   ========================================================================= */
+test('Curriculum.summarizeGame computes honest Library readingSummary without fake quiz accuracy', () => {
+  const store = {
+    v: 1,
+    results: [
+      { activity: 'library/reader.html', finishedAt: '2026-12-19T10:00:00Z', score: 1, total: 8, kind: 'story' }
+    ],
+    settings: {
+      'progress:library/reader.html': {
+        data: {
+          kind: 'library',
+          level: 2,
+          label: '2 books read',
+          booksRead: {
+            'little-bus': {
+              title: 'The Little Bus',
+              band: 'eyfs',
+              reads: 2,
+              lastAt: '2026-12-18',
+              lastMode: 'self',
+              modes: { self: 2, listen: 0 }
+            },
+            'space-picnic': {
+              title: 'Space Picnic',
+              band: 'y2',
+              reads: 1,
+              lastAt: '2026-12-19',
+              lastMode: 'listen',
+              modes: { self: 0, listen: 1 }
+            }
+          },
+          trickyWords: {
+            astronaut: { count: 4, lastAt: '2026-12-19', band: 'y2' },
+            biscuit: { count: 2, lastAt: '2026-12-18', band: 'y1' }
+          }
+        }
+      }
+    }
+  };
+
+  const rep = Curriculum.summarizeGame('library/reader.html', store);
+  assert.equal(rep.kind, 'reading');
+  assert.equal(rep.started, true);
+  assert.equal(rep.recentPct, null, 'Pure reading must never report fake quiz accuracy');
+  assert.equal(rep.allTimePct, null, 'Pure reading must never report fake quiz accuracy');
+  assert.equal(rep.workingBand.id, 'y2');
+  assert.equal(rep.highestSecureBand.id, 'eyfs');
+  assert.ok(rep.readingSummary);
+  assert.equal(rep.readingSummary.uniqueBooks, 2);
+  assert.equal(rep.readingSummary.totalReads, 3);
+  assert.equal(rep.readingSummary.selfReads, 2);
+  assert.equal(rep.readingSummary.listenReads, 1);
+  assert.equal(rep.readingSummary.booksByBand.length, 2);
+  assert.equal(rep.readingSummary.trickyWords[0].word, 'astronaut');
+  assert.equal(rep.readingSummary.trickyWords[0].count, 4);
+  assert.ok(rep.headline.includes('Read 2 books'));
+  assert.ok(rep.headline.includes('2 Read Myself'));
+  assert.ok(rep.headline.includes('1 Read it to me'));
+});
+
+test('HubCore Guided Session Runner handles library/reader.html href, minutes, labels, and Focus Lock', () => {
+  const HubCore = require('../kit/hub-core.js');
+  const today = new Date('2026-12-20T10:00:00Z');
+
+  assert.equal(HubCore.hrefForActivity('library/reader.html'), 'library/');
+  assert.equal(HubCore.estimateUnitMinutes(null, 'library/reader.html', 10), 5);
+  assert.equal(HubCore.unitLabel(null, 'library/reader.html', 1), 'book');
+  assert.equal(HubCore.unitLabel(null, 'library/reader.html', 2), 'books');
+
+  const plan = HubCore.createPlan([
+    { activity: 'library/reader.html', title: 'Library', emoji: '📚', section: 'Library' },
+    { activity: 'maths/addition.html', title: 'Addition', emoji: '➕', section: 'Maths' }
+  ], { date: '2026-12-20', now: today, lockToPlan: true });
+
+  assert.equal(plan.steps[0].href, 'library/');
+  assert.equal(plan.steps[0].kind, 'reading');
+
+  // When library/reader.html is the active locked step, BOTH library/index.html and library/reader.html are allowed
+  assert.equal(HubCore.checkPlanAccess(plan, 'library/index.html', today).locked, false);
+  assert.equal(HubCore.checkPlanAccess(plan, 'library/', today).locked, false);
+  assert.equal(HubCore.checkPlanAccess(plan, 'library/reader.html', today).locked, false);
+
+  // Other games stay locked while Library is the active step
+  const blocked = HubCore.checkPlanAccess(plan, 'maths/addition.html', today);
+  assert.equal(blocked.locked, true);
+  assert.equal(blocked.activeStep.activity, 'library/reader.html');
+
+  // When another game is active, library/index.html and library/reader.html are locked
+  const ticked = HubCore.tickPlanStep(plan, 'library/reader.html', { now: today, starsEarned: 1 });
+  assert.equal(ticked.stepCompleted, true);
+  assert.equal(HubCore.checkPlanAccess(ticked.plan, 'library/index.html', today).locked, true);
+  assert.equal(HubCore.checkPlanAccess(ticked.plan, 'library/reader.html', today).locked, true);
+  assert.equal(HubCore.checkPlanAccess(ticked.plan, 'maths/addition.html', today).locked, false);
+});
+
+
+

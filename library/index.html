@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-root="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+  <title>Library – Learning Hub</title>
+  <link rel="stylesheet" href="../kit/ui.css?v=2">
+  <style>
+    .sec-head { margin: 4px 0 18px; }
+    .sec-title { font-size: clamp(1.55rem, 2.6vw, 2rem); line-height: 1.15; }
+    .sec-sub { margin: 5px 0 0; font-size: 0.96rem; }
+
+    .lib-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .lib-grid > * { min-width: 0; }
+
+    .book-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding: 18px 16px;
+      min-height: 264px;
+      text-decoration: none;
+    }
+
+    .book-cover-wrap {
+      width: 100%;
+      max-width: 176px;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #F4EFE4;
+      border: 1px solid rgba(27, 32, 40, 0.08);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(27, 32, 40, 0.1);
+    }
+
+    .book-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .book-cover-fallback {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, #EEF6F0 0%, #E3F0E6 100%);
+      color: #4D735A;
+      font-size: 2.4rem;
+    }
+
+    .book-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .book-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--lh-ink);
+    }
+
+    .book-pages {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--lh-ink-muted);
+    }
+
+    .lib-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 32px 24px;
+      max-width: 540px;
+      margin: 12px auto;
+    }
+
+    .lib-empty-ollie {
+      width: 128px;
+      height: 132px;
+      display: block;
+    }
+
+    .lib-empty-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--lh-ink);
+    }
+
+    .lib-empty-copy {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--lh-ink-soft);
+      max-width: 40ch;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 1040px) {
+      .lib-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .lib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .book-card { min-height: 218px; padding: 14px 12px; }
+      .book-title { font-size: 0.96rem; }
+    }
+  </style>
+</head>
+<body data-mode="kid">
+  <header class="lh-topbar">
+    <div class="lh-topbar__inner">
+      <div class="lh-topbar__group">
+        <a class="lh-btn lh-btn--secondary" href="../index.html">← Home</a>
+        <span class="lh-brand"><span aria-hidden="true">📚</span><span>Library</span></span>
+      </div>
+      <div class="lh-topbar__group">
+        <a class="lh-btn lh-btn--star" href="../my-stars.html" data-hub-stars>⭐ 0 stars</a>
+        <a class="lh-btn lh-btn--gate" href="../parent-report.html" data-grownups aria-label="For grown-ups (press and hold)">
+          <span class="lh-hold-fill" aria-hidden="true"></span>
+          <span>👪 Grown-ups</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="lh-shell">
+    <div class="sec-head">
+      <h1 class="lh-title sec-title">Library</h1>
+      <p class="lh-muted sec-sub">Pick a picture book to read at your own pace.</p>
+    </div>
+
+    <div id="shelf" aria-live="polite">
+      <p class="lh-card lh-muted">Loading books…</p>
+    </div>
+  </main>
+
+  <script src="../kit/store.js?v=4"></script>
+  <script src="../kit/hub-core.js?v=5"></script>
+  <script src="../kit/curriculum.js?v=13"></script>
+  <script src="../kit/kit.js?v=22"></script>
+  <script src="../kit/ollie.js?v=1"></script>
+  <script>
+    (function () {
+      var shelf = document.getElementById('shelf');
+
+      // Honour Guided Session Runner Focus Lock cleanly (mirrors Kit.renderSection)
+      try {
+        var plan = Kit.getPlan();
+        if (plan && plan.lockToPlan && window.HubCore && typeof HubCore.checkPlanAccess === 'function') {
+          var access = HubCore.checkPlanAccess(plan, 'library/index.html');
+          if (access && access.locked) {
+            window.location.replace(Kit.url('index.html'));
+            return;
+          }
+        }
+      } catch (e) {}
+
+      function syncStars() {
+        var stars = Kit.starSummary().total;
+        document.querySelectorAll('[data-hub-stars]').forEach(function (el) {
+          el.textContent = '⭐ ' + stars + (stars === 1 ? ' star' : ' stars');
+        });
+      }
+
+      function ollieSvg() {
+        var body = (window.Ollie && typeof Ollie.still === 'function')
+          ? Ollie.still({ eyes: 'happy', mouth: 'smile', wings: 'open' })
+          : '';
+        return '<svg class="lib-empty-ollie" viewBox="-60 -118 120 124" aria-hidden="true">' + body + '</svg>';
+      }
+
+      function renderEmpty(title, copy) {
+        shelf.innerHTML =
+          '<section class="lh-card lh-tint--sage lib-empty" aria-label="Library shelf">' +
+            ollieSvg() +
+            '<h2 class="lib-empty-title">' + Kit.esc(title) + '</h2>' +
+            '<p class="lib-empty-copy">' + Kit.esc(copy) + '</p>' +
+            '<a class="lh-btn lh-btn--secondary" href="../index.html">Back to Home</a>' +
+          '</section>';
+      }
+
+      function coverPathFor(book) {
+        if (book && book.cover) {
+          var clean = String(book.cover).replace(/^\/+/, '');
+          return '../' + clean;
+        }
+        return '../books/' + encodeURIComponent(book.id) + '/cover.webp';
+      }
+
+      function renderBooks(books) {
+        if (!Array.isArray(books) || !books.length) {
+          renderEmpty(
+            'Our Library shelf is ready — first books coming soon!',
+            'Calm picture books you can read yourself or listen to will appear right here.'
+          );
+          return;
+        }
+
+        var cards = books.map(function (b) {
+          if (!b || !b.id || !b.title) return '';
+          var pages = Number(b.pageCount) || 0;
+          var pageLabel = pages === 1 ? '1 page' : (pages > 1 ? pages + ' pages' : '');
+          var href = 'reader.html?book=' + encodeURIComponent(String(b.id));
+          var cover = coverPathFor(b);
+          return '<a class="lh-card lh-card--link lh-tint--sage book-card" href="' + Kit.esc(href) + '">' +
+            '<div class="book-cover-wrap">' +
+              '<img class="book-cover" src="' + Kit.esc(cover) + '" alt="" loading="lazy" decoding="async" ' +
+                'onerror="this.parentNode.innerHTML=\'<div class=book-cover-fallback aria-hidden=true>📖</div>\'">' +
+            '</div>' +
+            '<div class="book-body">' +
+              '<span class="book-title">' + Kit.esc(b.title) + '</span>' +
+              (pageLabel ? '<span class="book-pages">' + Kit.esc(pageLabel) + '</span>' : '') +
+            '</div>' +
+          '</a>';
+        }).join('');
+
+        if (!cards) {
+          renderEmpty(
+            'Our Library shelf is ready — first books coming soon!',
+            'Calm picture books you can read yourself or listen to will appear right here.'
+          );
+          return;
+        }
+        shelf.innerHTML = '<div class="lib-grid">' + cards + '</div>';
+      }
+
+      syncStars();
+      window.addEventListener('pageshow', syncStars);
+
+      fetch('../books/catalog.json', { cache: 'no-cache' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('Catalog HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          var books = (data && Array.isArray(data.books)) ? data.books : [];
+          renderBooks(books);
+        })
+        .catch(function () {
+          renderEmpty(
+            'Could not open the bookshelf right now',
+            'Try refreshing the page, or head back home and pick another activity.'
+          );
+        });
+    })();
+  </script>
+</body>
+</html>

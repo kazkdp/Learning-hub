@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../kit/kit.css?v=9">
+<link rel="stylesheet" href="../kit/kit.css?v=10">
 <style>
   body {
     min-height: 100vh;
@@ -378,12 +378,12 @@
     <div class="gp-body" id="gpBody"></div>
   </dialog>
 
-<script src="../kit/store.js?v=3"></script>
+<script src="../kit/store.js?v=4"></script>
 <script src="../kit/stars.js"></script>
 <script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
-<script src="../kit/hub-core.js?v=3"></script>
-<script src="../kit/kit.js?v=21"></script>
-<script src="../kit/curriculum.js?v=11"></script>
+<script src="../kit/hub-core.js?v=5"></script>
+<script src="../kit/kit.js?v=22"></script>
+<script src="../kit/curriculum.js?v=13"></script>
 <script src="../kit/ladder.js?v=6"></script>
 <script src="../kit/guard.js?v=1"></script>
 <script src="../kit/ollie.js?v=1"></script>
@@ -401,7 +401,7 @@
     stages: CD.STAGES,
     words: { item: 'coin puzzle', items: 'coin puzzles', expert: 'UK Coins & Shopping' }
   });
-  const guard = window.Guard.create({ settleMs: 650, rapidCount: 4, rapidWindowMs: 2200 });
+  const guard = window.Guard.create({ rules: { settleMs: 650, rapidCount: 4, rapidWindowMs: 2200 } });
 
   let plan = null;
   let item = null;
@@ -410,8 +410,10 @@
   let locked = false;
   let demoMode = false;
   let hadImpulsive = false;
+  let idlePrompted = false;
   let resetArmed = false;
   let autoNextTimer = null;
+  let idleTimer = null;
   let demoTimers = [];
 
   const cardView = $('#cardView');
@@ -432,8 +434,21 @@
 
   function clearTimers() {
     if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+    if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
     demoTimers.forEach((t) => clearTimeout(t));
     demoTimers = [];
+  }
+
+  function armIdle() {
+    if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
+    if (locked || demoMode || !item) return;
+    idleTimer = setTimeout(() => {
+      if (locked || demoMode || !item || playView.hidden) return;
+      idlePrompted = true;
+      setFeedback(item.tip || 'Take your time — look closely at the coins.', 'tip');
+      say(item.prompt);
+      armIdle();
+    }, 12000);
   }
 
   function say(text) {
@@ -541,8 +556,8 @@
     renderHud();
 
     if (plan.card === 'end') {
-      Stars.done();
       const total = ladder.RULES.sitting;
+      Stars.done({ kind: 'sitting', fullSitting: true, targetSitting: total });
       showCard(
         `That's ${total} coin puzzles! 🎉`,
         'Have a rest, or keep going.',
@@ -586,11 +601,13 @@
     tray = [];
     misses = 0;
     hadImpulsive = false;
+    idlePrompted = false;
     locked = false;
     guard.startItem();
     renderItem(item, false);
     setFeedback('', '');
     if (Kit.setting('readAloud', false)) say(item.prompt);
+    armIdle();
   }
 
   function traySum() {
@@ -618,6 +635,7 @@
           if (locked) return;
           tray.splice(Number(b.dataset.rm), 1);
           renderTrayMat(it);
+          armIdle();
         });
       });
     }
@@ -685,29 +703,45 @@
           tray.push(Number(b.dataset.add));
           Kit.chime(false);
           renderTrayMat(it);
+          armIdle();
         });
       });
-      $('#clearTray').addEventListener('click', () => { if (!locked) { tray = []; renderTrayMat(it); } });
+      $('#clearTray').addEventListener('click', () => { if (!locked) { tray = []; renderTrayMat(it); armIdle(); } });
       $('#payBtn').addEventListener('click', checkTrayPayment);
     }
   }
 
+  function itemMeta(extra) {
+    const st = plan ? ladder.S(plan.stage) : null;
+    const cStage = (window.Curriculum && st && typeof Curriculum.stageMeta === 'function')
+      ? Curriculum.stageMeta('maths/uk-coins.html', st.id) : null;
+    return Object.assign({
+      stageId: st ? st.id : undefined,
+      band: cStage ? cStage.band : undefined,
+      branch: cStage ? cStage.branch : undefined,
+      effort: item ? item.effort : undefined,
+      prompt: item ? item.prompt : undefined,
+      impulsive: hadImpulsive || undefined
+    }, extra || {});
+  }
+
   function checkTrayPayment() {
     if (locked || demoMode) return;
-    const g = guard.checkTap();
-    if (g.blocked) {
-      hadImpulsive = true;
-      setFeedback(g.message || "Slow down — let's look together.", 'calm');
-      say("Slow down — let's look together.");
+    const g = guard.checkTap('pay');
+    if (!g.ok) {
+      if (g.reason === 'rapid' || g.impulsive) hadImpulsive = true;
+      if (g.message) { setFeedback(g.message, 'calm'); say(g.message); }
       return;
     }
+    armIdle();
     const sum = traySum();
     if (sum === item.target) {
       handleWin($('#payBtn'));
       return;
     }
     misses++;
-    if (misses === 1) Stars.miss(item.skill);
+    guard.recordMiss('pay');
+    if (misses === 1) Stars.miss(item.skill, item.id, itemMeta({ errorType: 'pay-exact' }));
     Kit.softThud && Kit.softThud();
     if (sum > item.target) {
       setFeedback(`Too much on the tray (${CD.formatMoney(sum)}). Tap a coin on the tray to take it off.`, 'tip');
@@ -726,13 +760,13 @@
     controlsArea.querySelectorAll('.choice-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (locked || demoMode || btn.disabled) return;
-        const g = guard.checkTap();
-        if (g.blocked) {
-          hadImpulsive = true;
-          setFeedback(g.message || "Slow down — let's look together.", 'calm');
-          say("Slow down — let's look together.");
+        const g = guard.checkTap(btn.dataset.val);
+        if (!g.ok) {
+          if (g.reason === 'rapid' || g.impulsive) hadImpulsive = true;
+          if (g.message) { setFeedback(g.message, 'calm'); say(g.message); }
           return;
         }
+        armIdle();
         const val = Number(btn.dataset.val);
         if (val === item.answer) handleWin(btn);
         else handleMiss(btn);
@@ -742,18 +776,24 @@
 
   function handleWin(el) {
     locked = true;
+    clearTimers();
     if (el) el.classList.add('is-right');
     const clean = misses === 0;
-    if (clean) Stars.win(item.skill, item.id, { effort: item.effort, el });
+    const gRes = guard.finishItem(clean);
+    if (gRes && gRes.impulsive) hadImpulsive = true;
+    const support = clean ? (idlePrompted ? 'prompted' : 'none') : undefined;
+    const meta = itemMeta({ el, ms: gRes && gRes.ms || undefined, support });
+    if (clean) Stars.win(item.skill, item.id, meta);
     setFeedback(clean ? 'Spot on!' : `Yes — ${CD.formatMoney(item.answer)}.`, 'good');
-    finishItem(clean);
+    finishItem(clean, meta);
   }
 
   function handleMiss(btn) {
     misses++;
     btn.disabled = true;
     btn.classList.add('is-wrong');
-    if (misses === 1) Stars.miss(item.skill);
+    guard.recordMiss(btn.dataset.val);
+    if (misses === 1) Stars.miss(item.skill, item.id, itemMeta({ errorType: item.kind || 'choice' }));
     Kit.softThud && Kit.softThud();
     if (misses === 1) {
       setFeedback(item.tip, 'tip');
@@ -769,9 +809,10 @@
     }
   }
 
-  function finishItem(clean) {
+  function finishItem(clean, meta) {
     locked = true;
-    ladder.result(plan, clean, { impulsive: hadImpulsive });
+    clearTimers();
+    ladder.result(plan, clean, meta || itemMeta());
     renderHud();
     autoNextTimer = setTimeout(() => nextStep(), 1350);
   }
