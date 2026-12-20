@@ -1,10 +1,12 @@
 // Checks the whole hub in one go, before publishing.
 // Usage: node tools/check-all.mjs
 //   - every page in list.txt exists, and every game passes tools/check-game.mjs
-//     (games still on the older star system are listed, not failed: they move to stars.js one at a time)
 //   - every Story Time file passes tools/check-story.mjs
 //   - every script or stylesheet a page links to exists
-//   - kit/kit.js and kit/stars.js keep the saved record the same way (they must, see kit.js's header)
+//   - kit/store.js, kit/kit.js and kit/stars.js keep the saved record the same way
+//   - kit/curriculum.js and the games agree (tools/check-curriculum.mjs), the Library is valid (tools/check-library.mjs)
+//   - the rule files only name files that exist (tools/check-docs.mjs)
+//   - the unit tests pass (tools/test-core.mjs)
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
@@ -12,7 +14,7 @@ import { dirname, join } from 'node:path';
 // Games that still save with Kit.saveResult. All live games now use kit/stars.js.
 const OLDER = new Set([]);
 
-// Pages that only open another site, so there are no stars to check (Read Along: Kas's one exception, DESIGN-RULES §1.10).
+// Pages that only open another site, so there are no stars to check (Read Along: Kas's one exception, RULES.md §2.10).
 const NOT_GAMES = new Set(['read-along.html']);
 
 const problems = [];
@@ -161,6 +163,16 @@ if (!cur.ok) {
 const lib = run('tools/check-library.mjs', []);
 if (!lib.ok) {
   problems.push('Library check failed:\n' + lib.out.trim().split('\n').filter((l) => /PROBLEM/.test(l)).join('\n'));
+}
+
+// 8. The rule files only name files that exist
+const docs = run('tools/check-docs.mjs', []);
+if (!docs.ok) problems.push('Rule files check failed:\n' + docs.out.trim());
+
+// 9. Unit tests for the shared parts
+const tests = run('--test', ['tools/test-core.mjs']);
+if (!tests.ok) {
+  problems.push('Unit tests failed:\n' + tests.out.trim().split('\n').filter((l) => /^not ok|# fail/.test(l)).join('\n'));
 }
 
 notes.forEach((n) => console.log('note: ' + n));
