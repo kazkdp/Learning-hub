@@ -32,6 +32,7 @@ Each file's header explains its functions.
 | `kit.js` | Voice (`Kit.speak`), settings, section pages, the press-and-hold 👪 lock, testing mode. |
 | `coach.js` | Cards, demo finger, banners and 👪 panel for ladder games (Addition, Taking Away, More or Less). |
 | `ollie.js`, `art/` | Ollie the owl and the cast (Leo, Maya, Milo, Rex), drawn once. Section pictures. |
+| `topbar.css` | The one top bar every game uses (Home, section, name and stage line, Sound, Grown-ups, ⭐). |
 | `ui.css`, `ui-kit.html` | The shared UI kit (`.lh-*` classes) and its showcase. |
 | `kit.css`, `nightsky.css` | The older game look, and the night-sky look of Addition, Taking Away and More or Less. |
 | `audio/` | The pre-recorded hub voice. |

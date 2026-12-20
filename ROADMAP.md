@@ -23,6 +23,7 @@ Before other families use it: a privacy notice and the UK Children's Code. Befor
 - Keep it simple: no build step or publishing gate for now. A GitHub check that stops a broken change going live is one setting away, for the day other families use the hub.
 - Old progress doesn't need keeping while only his son uses the hub; rebuilt games needn't convert old saves.
 - Special-interest themes (his interests as worlds and topics): later, not now (20 Dec 2026).
+- Solar System, Living Things & Habitats and World Explorer are Kas's unfinished tests, worked on separately: leave them alone until then (20 Dec 2026).
 
 ## Next to build
 
@@ -40,11 +41,9 @@ Wait for Kas's feedback from real play first, then in small steps:
 Found 20 Dec 2026. Each is a small job; tick it off here when done.
 
 **Games that don't yet follow `RULES.md`:**
-- The top bar, sound and 👪 buttons sit differently in almost every game, and Describing Studio's demo banner uses its own words (§2).
+- Patterns and Tallies still have their own top bars; they move to `kit/topbar.css` with their ladders. Describing Studio's demo banner uses its own words (§2).
 - Games still use `kit/kit.css`, not the shared UI kit (§3).
-- Patterns and Tallies are not on the ladder yet.
-- Reading Detective shows many buttons at once (10 story numbers, dice, books, bell, 👪) and all three questions together.
-- World Explorer's continents are rough shapes (🔒 objects drawn really well).
+- Patterns and Tallies are not on the shared ladder yet (stage plans waiting for Kas).
 
 **Bugs:**
 - The Library tile shows on the home page with no books yet (Kas: leave it for now).

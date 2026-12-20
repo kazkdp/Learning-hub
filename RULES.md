@@ -17,7 +17,7 @@ Built for autistic and SEND learners: Kas's son first (10, Chromebook), then his
 
 A child who has played one game already knows how every other game starts, shows, helps, rewards and ends.
 
-1. **Top bar.** `kit/stars.js` draws it: Home, section, game name, ⭐ total and the gold charge bar. Nothing else is fixed to the top of the screen.
+1. **Top bar.** One bar, the same in every game (`kit/topbar.css`, 20 Dec 2026): 🏠 Home, the section, the game's name with a short stage line under it ("Stage 4 of 12: One more"), 🔔 Sound, 👪 Grown-ups, then ⭐ and the gold charge bar (added by `kit/stars.js`). Nothing else goes in the bar (no story numbers, menus or extra buttons), and nothing else is fixed to the top of the screen.
 2. **The same flow.** Start card → for a new kind of puzzle, the New-kind card and a Watch-me demo → one item at a time → at the end of a sitting, `Stars.done()` and the end card → Keep going.
 3. **The same words.** Copy these exactly:
    - Start card: one big **Start** button (it also lets sound and voice play).
@@ -30,7 +30,7 @@ A child who has played one game already knows how every other game starts, shows
 4. **The same feedback.** Right first time: the hub's star or charge flies and chimes (no fanfare of the game's own when the hub plays one). Wrong: a soft sound, a small wobble, and the wrong choice greys out. No buzzer, no "Wrong!", no red crosses.
 5. **The same help** (§6).
 6. **The same grown-ups button 👪** in a corner away from the play area. It opens only with a press-and-hold of about a second (`data-grownups`), so a child can't change his stage with one tap (22 Nov 2026: that is how Addition's stage 5 was reached). Contents in §10.
-7. **The same voice and sound.** One warm en-GB voice (pre-recorded clips, with the browser's en-GB voice as fallback), played through `Kit.speak()` so the Sensory Profile's voice speed applies. Soft sounds; one sound on/off that follows the shared `sounds` setting; "reduce motion" is respected.
+7. **The same voice and sound.** One warm en-GB voice (pre-recorded clips, with the browser's en-GB voice as fallback), played through `Kit.speak()` so the Sensory Profile's voice speed applies. Soft sounds; the bar's 🔔 Sound button switches sounds (and voice, where the game has one) on or off through the shared `sounds` / `readAloud` settings; "reduce motion" is respected.
 8. 🔒 **The same characters** (Kas, 28 Nov 2026: one Ollie). Ollie the owl is the guide in every game: he does the demos, introduces new kinds and celebrates at the end. There is one Ollie, drawn once in `kit/ollie.js`; never draw a new one. Leo, Maya, Milo the cat and Rex the dog are the cast for scenes, drawn once in `kit/art/`.
 9. **The same saving.** Only through `Stars.*` and the ladder (§11).
 10. 🔒 **No links off the site.** No links to YouTube, Storyline Online or anywhere else. The one exception is Read Along on the home page, which opens Google's Read Along (Kas, 15 Dec 2026); don't switch it off, and don't add others. Credits are plain text. Videos play inside the page in the hub's locked player.

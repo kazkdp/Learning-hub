@@ -17,9 +17,17 @@ Plain static HTML, CSS and JavaScript: no build step, no server, nothing to inst
   <meta name="robots" content="noindex, nofollow">
   <title>Name of the Game</title>
   <link rel="stylesheet" href="../kit/kit.css?v=1">
+  <link rel="stylesheet" href="../kit/topbar.css?v=1">
   <style>/* only this game's playfield and layout */</style>
 </head>
 <body>
+  <header class="topbar" id="topbar">
+    <a class="btn-home" href="../index.html"><span aria-hidden="true">🏠</span><span class="bar-label">Home</span></a>
+    <a class="btn-tool" href="./"><span aria-hidden="true">🔢</span><span class="bar-label">Maths</span></a>
+    <div class="game-id"><h1 class="topbar-title">🧮 Name of the Game</h1><span class="stage-line" id="stageLine"></span></div>
+    <button type="button" class="btn-tool" id="soundBtn"><span class="ico">🔔</span><span class="tool-text">Sound on</span></button>
+    <button type="button" class="btn-tool" id="gpBtn" data-grownups><span class="ico">👪</span><span class="tool-text">Grown-ups</span></button>
+  </header>
   ... the game ...
   <script src="../kit/store.js?v=1"></script>
   <script src="../kit/stars.js"></script>
@@ -54,8 +62,9 @@ Plain static HTML, CSS and JavaScript: no build step, no server, nothing to inst
 
 ## 2. Don't build these – the hub does them
 
-- No top bar, Home button, star counter, score, points, coins, streaks or reward screen, and no sound for winning a star. A calm "Well done!" is fine.
-- Nothing fixed or sticky at the top of the screen. A full-height layout is `calc(100vh - 56px)` at most.
+- The top bar is exactly the one in the skeleton above (`kit/topbar.css`): Home, section, the game's name and stage line, 🔔 Sound, 👪 Grown-ups. `kit/stars.js` adds ⭐. Put the stage label ("Stage 2 of 6: …") in `#stageLine`; nothing else goes in the bar. A full-screen game uses `class="topbar is-fixed"`.
+- No star counter, score, points, coins, streaks or reward screen of your own, and no sound for winning a star. A calm "Well done!" is fine.
+- Nothing else fixed or sticky at the top of the screen. A full-height layout is `calc(100vh - var(--bar-h))` (the bar's height, kept up to date by stars.js).
 - No `localStorage`, `sessionStorage` or cookies: save with `Stars.save()` / `Stars.load()`, small settings with `Kit.setting(name, value)`.
 - No voice code of your own: `Kit.speak(text, { onend })` uses the hub voice (pre-recorded clips where they exist) and the Sensory Profile's speed.
 - No links to other websites, no videos or pictures loaded from other sites, no `alert()`/`confirm()`/`prompt()`.
