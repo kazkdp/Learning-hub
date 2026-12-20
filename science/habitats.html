@@ -339,7 +339,7 @@
 <script src="../kit/curriculum.js?v=13"></script>
 <script src="../kit/ladder.js?v=6"></script>
 <script src="../kit/guard.js?v=1"></script>
-<script src="../kit/ollie.js?v=1"></script>
+<script src="../kit/ollie.js?v=2"></script>
 <script src="habitats-data.js?v=1"></script>
 <script>
 (() => {
@@ -375,7 +375,7 @@
   const tabPlay = $('#tabPlay');
 
   if (window.Ollie && window.Ollie.still) {
-    $('#cardOllie').innerHTML = window.Ollie.still({ size: 84 });
+    $('#cardOllie').innerHTML = window.Ollie.svg({ size: 84 });
   }
 
   function say(text) {

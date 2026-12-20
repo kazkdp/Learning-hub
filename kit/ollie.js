@@ -8,6 +8,7 @@
        Ollie.still({ y: 56 })            moves him down so his feet are at y = 56 (Ask and Find Out, Patterns)
        Ollie.still({ lids: true })       includes the eyelids (for blinking; the game hides them at first)
        Ollie.still({ flap: true })       adds .wing-l / .wing-r to the wings (Patterns' flapping "Watch me" owl)
+       Ollie.svg({ size: 84 })           a whole <svg> picture of him, ready to put in a card (still() is only the inside)
    Feet at (0, 0); about 112 units tall. Never draw another owl: change him here. */
 (function () {
   'use strict';
@@ -93,5 +94,12 @@
       '</g></g>';
   }
 
-  window.Ollie = { C: C, WING: WING, headMarkup: headMarkup, rigMarkup: rigMarkup, still: still };
+  function svg(o) {
+    o = o || {};
+    var size = Number(o.size) || 110;
+    return '<svg viewBox="-60 -4 120 120" width="' + size + '" height="' + size + '" aria-hidden="true">' +
+      still({ y: 112, lids: o.lids, flap: o.flap }) + '</svg>';
+  }
+
+  window.Ollie = { C: C, WING: WING, headMarkup: headMarkup, rigMarkup: rigMarkup, still: still, svg: svg };
 })();
