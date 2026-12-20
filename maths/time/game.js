@@ -34,7 +34,7 @@
     builtKeep: 40
   };
 
-  /* Stricter 2-choice ladder rules (matching Describing Studio & DESIGN-RULES §3) */
+  /* Stricter 2-choice ladder rules (matching Describing Studio & RULES.md §4) */
   const LADDER_RULES = {
     upFirst: 3,
     upWindow: 6,

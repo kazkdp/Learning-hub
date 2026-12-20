@@ -194,7 +194,7 @@
   /* ---------- Voice ---------- */
   var voice = null, talking = null, talkKind = '';
   function pickVoice() {
-    // One voice for the whole hub: the kit's (DESIGN-RULES §1.7). The lines below are only for a preview without the kit.
+    // One voice for the whole hub: the kit's (RULES.md §2.7). The lines below are only for a preview without the kit.
     if (window.Kit && Kit.voice) { voice = Kit.voice(); return; }
     if (!('speechSynthesis' in window)) return;
     var v = window.speechSynthesis.getVoices() || [];

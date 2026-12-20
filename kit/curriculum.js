@@ -7,7 +7,7 @@
        Autism Education Trust (AET) 8 Progression Branches + Preparing for Adulthood (PfA) 4 Pillars,
        measured by independence/support level (Not Yet Developed -> Emerging -> Developing -> Achieved).
 
-   Shown to grown-ups / SENCOs only (never on the child's play screen – DESIGN-RULES §2).
+   Shown to grown-ups / SENCOs only (never on the child's play screen – RULES.md §3).
    Works both in the browser (window.Curriculum) and in Node tests / validators (module.exports). */
 (function (root) {
   'use strict';

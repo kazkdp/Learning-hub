@@ -1,5 +1,5 @@
 /* Learning Hub – the ladder v4 (kit/ladder.js)
-   Clean 5-rule adaptive mastery engine shared by every progressive game (BACKBONE-SPEC §4),
+   Clean 5-rule adaptive mastery engine shared by every progressive game (RULES.md §4),
    plus an optional standalone spaced-repetition deck (Ladder.createDeck) for Knowledge Decks.
 
    The 5 Rules:

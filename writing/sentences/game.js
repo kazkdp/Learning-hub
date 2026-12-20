@@ -5,7 +5,7 @@
    9 stages, one new thing each; inside a stage help fades step by step. Moving on needs about 80%.
    Stages have ids (who, what, where, pos, …) so new ones can be slotted in later without breaking saved progress.
    The order follows school order, stretched out for autistic children: concrete, picture-led steps first,
-   anything abstract much later (DESIGN-RULES §3).
+   anything abstract much later (RULES.md §4).
    When a sentence is finished it is read back once and play moves on by itself after about 2 seconds.
    No facts after each sentence: Kas found they pulled the child away from building it (22 Nov 2026). */
 (function () {
@@ -133,7 +133,7 @@
      ===================================================================== */
   let voice = null;
   function pickVoice() {
-    // One voice for the whole hub: the kit's (DESIGN-RULES §1.7). The lines below are only for a preview without the kit.
+    // One voice for the whole hub: the kit's (RULES.md §2.7). The lines below are only for a preview without the kit.
     if (window.Kit && Kit.voice) { voice = Kit.voice(); return; }
     if (!('speechSynthesis' in window)) return;
     const vs = window.speechSynthesis.getVoices() || [];

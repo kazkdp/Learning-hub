@@ -1,5 +1,5 @@
 /* Learning Hub – the coach (kit/coach.js): the hub frame for a game on the ladder, written once.
-   DESIGN-RULES §1, §4, §8: every game starts, shows how, helps and ends the same way. The game draws its
+   RULES.md §2, §5, §10: every game starts, shows how, helps and ends the same way. The game draws its
    puzzles and plays its own demo steps; the coach does the rest:
      - cards: Start, "✨ New kind of puzzle!" / "⬆️ Next stage!" / "👀 Let's watch it again", end of sitting, Expert
      - the Watch-me / Your-turn banner, the pretend finger and the demo's timing (stopped cleanly at any moment)

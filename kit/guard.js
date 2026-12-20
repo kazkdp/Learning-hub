@@ -16,7 +16,7 @@
 
   var DEFAULTS = {
     settleMs: 480,           // ignore accidental taps right after a new item renders
-    missLockMs: 700,         // post-miss breathing room (DESIGN-RULES §5)
+    missLockMs: 700,         // post-miss breathing room (RULES.md §6)
     rapidCount: 3,           // 3+ rapid choice taps within rapidWindowMs -> calm reset
     rapidWindowMs: 1400,     // window for burst tapping
     fastAnswerMs: 620,       // answers faster than this on 3 consecutive items suggest rushing

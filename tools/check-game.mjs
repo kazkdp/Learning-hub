@@ -43,7 +43,7 @@ function check(path) {
   if (!/<meta[^>]+name=["']viewport["']/i.test(html)) warnings.push('missing the viewport line, so it will look tiny on a phone');
   if (!/<title>\s*[^<\s][^<]*<\/title>/i.test(html)) warnings.push('missing a <title>: the hub bar shows it as the game\'s name');
   if (/\b(alert|confirm|prompt)\s*\(/.test(code)) warnings.push('uses alert(), confirm() or prompt(): use messages on the page instead');
-  // The hub's ladder (levels) and the grown-ups lock (DESIGN-RULES §1 and §3)
+  // The hub's ladder (levels) and the grown-ups lock (RULES.md §2 and §4)
   if (/\bLadder\.create\s*\(/.test(code) && !/<script[^>]+src=["'][^"']*kit\/ladder\.js/i.test(html)) {
     problems.push('uses Ladder.create(…) but never loads it: <script src="https://kazkdp.github.io/Learning-hub/kit/ladder.js"></script>');
   }
