@@ -13,9 +13,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../kit/kit.css?v=10">
-  <link rel="stylesheet" href="crayons/letters.css?v=3">
+  <link rel="stylesheet" href="../kit/topbar.css?v=1">
+  <link rel="stylesheet" href="crayons/letters.css?v=4">
 </head>
 <body>
+  <header class="topbar" id="topbar">
+    <a class="btn-home" href="../index.html"><span aria-hidden="true">🏠</span><span class="bar-label">Home</span></a>
+    <a class="btn-tool" href="./"><span aria-hidden="true">🏫</span><span class="bar-label">School Work</span></a>
+    <div class="game-id"><h1 class="topbar-title">🖍️ The Day the Crayons Quit</h1></div>
+    <button type="button" class="btn-tool" id="soundBtn" data-act="hubsound" aria-label="Sounds on or off"><span class="ico" aria-hidden="true">🔔</span><span class="tool-text">Sound on</span></button>
+    <button type="button" class="btn-tool" data-act="grown" data-grownups aria-label="For grown-ups (press and hold)" title="For grown-ups: press and hold"><span class="ico" aria-hidden="true">👪</span><span class="tool-text">Grown-ups</span></button>
+  </header>
   <div id="app"></div>
   <script src="../kit/store.js?v=4"></script>
   <script src="../kit/stars.js"></script>
@@ -25,6 +33,6 @@
   <script src="../kit/curriculum.js?v=13"></script>
   <script src="../kit/guard.js?v=1"></script>
   <script src="crayons/quit.js?v=2"></script>
-  <script src="crayons/letters.js?v=6"></script>
+  <script src="crayons/letters.js?v=7"></script>
 </body>
 </html>

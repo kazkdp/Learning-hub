@@ -258,6 +258,16 @@
     } catch (e) {}
   }
 
+  /* ---------- The top bar's sound button (kit/topbar.css) ---------- */
+  function drawHubSound() {
+    var b = document.getElementById('soundBtn');
+    if (!b) return;
+    var on = KitX.soundsOn();
+    b.innerHTML = '<span class="ico" aria-hidden="true">' + (on ? '🔔' : '🔕') + '</span><span class="tool-text">' + (on ? 'Sound on' : 'Sound off') + '</span>';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  drawHubSound();
+
   /* ---------- The page skeleton ---------- */
   var app = document.getElementById('app') || document.body.appendChild(document.createElement('div'));
   app.className = 'cl';
@@ -266,7 +276,7 @@
     '<div class="cl-screen" id="clRead"><div class="cl-read">' +
       '<div class="cl-readbar"><button class="cl-back" data-act="home">← All letters</button>' +
         '<div class="cl-where" id="clWhere"></div>' +
-        '<button class="cl-grown" data-act="grown" data-grownups aria-label="For grown-ups (press and hold)" title="For grown-ups: press and hold">👪</button></div>' +
+        '</div>' +   // 👪 is in the hub's top bar (kit/topbar.css)
       '<div class="cl-cols">' +
         '<section class="cl-card letter" id="clLetterCard" aria-label="The letter">' +
           '<div class="cl-lhead"><div class="cl-lname" id="clLName"></div><div class="cl-tools" id="clTools"></div></div>' +
@@ -322,8 +332,7 @@
     $('clHome').innerHTML =
       '<div class="cl-home">' +
         '<div class="cl-head"><div class="cl-head-text"><h1 class="cl-title">' + esc(BOOK.title) + '</h1>' +
-          '<p class="cl-lead">' + esc(BOOK.say.lead) + '</p></div>' +
-          '<button class="cl-grown" data-act="grown" data-grownups aria-label="For grown-ups (press and hold)" title="For grown-ups: press and hold">👪</button></div>' +
+          '<p class="cl-lead">' + esc(BOOK.say.lead) + '</p></div></div>' +
         '<div class="cl-box">' + boxSvg(drop) + '<div class="cl-box-line">' + n + ' of ' + LETTERS.length + ' letters read<small>' + esc(note) + '</small></div></div>' +
         '<div class="cl-grid">' + SECS.map(function (s, i) {
           var st = stateOf(s);
@@ -816,7 +825,8 @@
           if (screen === 'home') renderHome();
           else if (Q && !Q.answered) armIdle();
           return;
-        case 'psound': KitX.setting && KitX.setting('sounds', !KitX.soundsOn()); renderPanel(); return;
+        case 'psound': KitX.setting && KitX.setting('sounds', !KitX.soundsOn()); renderPanel(); drawHubSound(); return;
+        case 'hubsound': KitX.setting && KitX.setting('sounds', !KitX.soundsOn()); drawHubSound(); return;
         case 'pprint': printReport(); return;
         case 'popen': $('clPanelWrap').classList.remove('on'); openSection(Number(a.getAttribute('data-i'))); return;
         case 'predo':

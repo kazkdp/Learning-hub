@@ -1,6 +1,6 @@
 /* Crayon letters – shared look for the School Work crayon books (one page per book).
-   Uses the hub kit (kit.css) for the font, colours and buttons. stars.js draws the bar across the top
-   and adds 56px to the body's top padding, so heights here are worked out as calc(100vh - 56px - …). */
+   Uses the hub kit (kit.css) for the font, colours and buttons, and the hub top bar (kit/topbar.css); heights
+   here are worked out from the bar's height, --bar-h, which kit/stars.js keeps up to date. */
 
 .cl { --accent: #2d6a4f; --ink-c: #1b4332; --soft: #eaf4ed; -webkit-tap-highlight-color: transparent; }
 .cl button { font-family: inherit; }
@@ -13,12 +13,6 @@
 .cl-head-text { flex: 1; min-width: 0; }
 .cl-title { font-size: clamp(1.45rem, 3vw, 2rem); color: var(--green); }
 .cl-lead { color: var(--muted); font-size: 1.05rem; margin-top: 2px; }
-.cl-grown {
-  flex: none; width: 52px; height: 52px; border-radius: 50%;
-  border: 2px solid var(--line); background: #fff; font-size: 1.45rem; cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center; box-shadow: var(--shadow);
-}
-.cl-grown:hover { border-color: var(--green); }
 
 .cl-box {
   display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
@@ -190,12 +184,12 @@
 
 /* ---------- Picture made bigger ---------- */
 .cl-zoom { cursor: zoom-out; flex-direction: column; gap: 10px; background: rgba(15, 23, 42, 0.82); }
-.cl-zoom img { max-width: 96vw; max-height: calc(100vh - 56px - 110px); background: #fff; border-radius: 12px; object-fit: contain; }
+.cl-zoom img { max-width: 96vw; max-height: calc(100vh - var(--bar-h, 64px) - 110px); background: #fff; border-radius: 12px; object-fit: contain; }
 .cl-zoom .cl-zoom-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .cl-zoom.two img { max-width: 47vw; }
 
 /* ---------- Grown-ups panel ---------- */
-.cl-panel-wrap { justify-content: flex-end; align-items: stretch; padding: 56px 0 0; }
+.cl-panel-wrap { justify-content: flex-end; align-items: stretch; padding: var(--bar-h, 64px) 0 0; }
 .cl-panel {
   width: min(620px, 100%); background: #fff; overflow: auto; padding: 18px 20px 28px;
   box-shadow: -12px 0 40px rgba(31, 41, 55, 0.2); font-size: 1rem;
@@ -222,7 +216,7 @@
 
 /* ---------- Smaller screens ---------- */
 @media (min-width: 760px) {
-  .cl-cols { height: clamp(260px, calc(100vh - 56px - 92px), 860px); align-items: stretch; }
+  .cl-cols { height: clamp(260px, calc(100vh - var(--bar-h, 64px) - 92px), 860px); align-items: stretch; }
   .cl-card { height: 100%; }
   .cl-lbody.pic { overflow: hidden; }
 }
@@ -241,7 +235,7 @@
 }
 @media (max-height: 520px) and (min-width: 760px) {
   .cl-readbar { margin-bottom: 6px; }
-  .cl-cols { height: clamp(250px, calc(100vh - 56px - 78px), 860px); }
+  .cl-cols { height: clamp(250px, calc(100vh - var(--bar-h, 64px) - 78px), 860px); }
   .cl-opt { min-height: 50px; padding-top: 6px; padding-bottom: 6px; }
   .cl-tool .t { display: none; }
   .cl-lhead { padding-top: 8px; padding-bottom: 6px; }

@@ -10,20 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../kit/kit.css?v=10">
+  <link rel="stylesheet" href="../kit/topbar.css?v=1">
   <style>
     body { display: flex; flex-direction: column; height: 100vh; }
-
-    /* Progress dots */
-    .dots { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
-    .dot {
-      width: 26px; height: 26px; border-radius: 50%;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.75rem; font-weight: 700;
-      background: #edf2f7; color: #94a3b8; border: 2px solid transparent;
-    }
-    .dot.current { background: #fff; color: var(--green); border-color: var(--green); }
-    .dot.star { background: var(--gold-soft); border-color: var(--gold); font-size: 0.9rem; }
-    .dot.done { background: var(--clue); border-color: var(--clue-line); color: var(--clue-ink); }
 
     /* Two panels: video on the left, questions on the right */
     .story-grid {
@@ -188,7 +177,6 @@
       body { height: auto; min-height: 100vh; }
       .story-grid { grid-template-columns: minmax(0, 1fr); }
       .quiz-panel { overflow: visible; }
-      .dots { order: 5; width: 100%; }
     }
 
     @media (max-width: 520px) {
@@ -210,12 +198,11 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="btn-home" href="../index.html">🏠 Home</a>
-    <a class="btn-tool" href="./">📺 Stories</a>
-    <h1 class="topbar-title" id="story-title">Story Time</h1>
-    <div class="dots" id="dots" aria-hidden="true"></div>
-    <button class="btn-tool" id="btn-sounds" type="button" aria-pressed="true">🔔 Sounds on</button>
+  <header class="topbar" id="topbar">
+    <a class="btn-home" href="../index.html"><span aria-hidden="true">🏠</span><span class="bar-label">Home</span></a>
+    <a class="btn-tool" href="./"><span aria-hidden="true">📺</span><span class="bar-label">Stories</span></a>
+    <div class="game-id"><h1 class="topbar-title" id="story-title">Story Time</h1><span class="stage-line">📺 Story Time</span></div>
+    <button class="btn-tool" id="btn-sounds" type="button" aria-pressed="true"><span class="ico" aria-hidden="true">🔔</span><span class="tool-text">Sound on</span></button>
   </header>
 
   <main class="story-grid">
@@ -246,6 +233,6 @@
   <script src="../kit/kit.js?v=22"></script>
   <script src="../kit/curriculum.js?v=13"></script>
   <script src="../kit/guard.js?v=1"></script>
-  <script src="player.js?v=7"></script>
+  <script src="player.js?v=8"></script>
 </body>
 </html>

@@ -71,7 +71,7 @@
   function showSoundsButton() {
     var on = Kit.soundsOn();
     soundsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    soundsBtn.textContent = on ? '🔔 Sounds on' : '🔕 Sounds off';
+    soundsBtn.innerHTML = '<span class="ico" aria-hidden="true">' + (on ? '🔔' : '🔕') + '</span><span class="tool-text">' + (on ? 'Sound on' : 'Sound off') + '</span>';
   }
   soundsBtn.addEventListener('click', function () {
     Kit.setting('sounds', !Kit.soundsOn());
@@ -114,6 +114,7 @@
   }
 
   function renderDots() {
+    if (!dotsBox) return;   // the question dots left the top bar: the quiz says "Question N of M"
     var n = story.questions.length;
     var html = '';
     for (var k = 0; k < n; k++) {
