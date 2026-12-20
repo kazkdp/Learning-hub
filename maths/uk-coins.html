@@ -386,7 +386,7 @@
 <script src="../kit/curriculum.js?v=13"></script>
 <script src="../kit/ladder.js?v=6"></script>
 <script src="../kit/guard.js?v=1"></script>
-<script src="../kit/ollie.js?v=1"></script>
+<script src="../kit/ollie.js?v=2"></script>
 <script src="coins-data.js?v=1"></script>
 <script>
 (() => {
@@ -429,7 +429,7 @@
   const feedbackBar = $('#feedbackBar');
 
   if (window.Ollie && window.Ollie.still) {
-    $('#cardOllie').innerHTML = window.Ollie.still({ size: 84 });
+    $('#cardOllie').innerHTML = window.Ollie.svg({ size: 84 });
   }
 
   function clearTimers() {
@@ -487,8 +487,9 @@
     $('#cardTitle').textContent = title;
     $('#cardBody').textContent = body;
     const actions = $('#cardActions');
-    actions.innerHTML = `<button type="button" class="btn-primary" id="cardPrimary">${Kit.esc(primaryLabel)}</button>${extraHtml || ''}`;
-    $('#cardPrimary').addEventListener('click', onPrimary);
+    // No button label: the card only shows (a new kind's card, before its demo plays by itself: RULES.md §5)
+    actions.innerHTML = (primaryLabel ? `<button type="button" class="btn-primary" id="cardPrimary">${Kit.esc(primaryLabel)}</button>` : '') + (extraHtml || '');
+    if (primaryLabel) $('#cardPrimary').addEventListener('click', onPrimary);
     renderHud();
   }
 
@@ -586,10 +587,11 @@
       showCard(
         heading,
         `${st.name} — ${st.intro} Stage ${plan.stage} of ${ladder.top}. Watch me do the first one.`,
-        'Watch demo',
-        () => runDemo(plan.stage, plan)
+        null
       );
       say(plan.card === 'challenge' ? 'Here is a challenge!' : 'New kind of puzzle!');
+      // The demo plays by itself once the card has been read (RULES.md §5: nothing to press to start it)
+      demoTimers.push(setTimeout(() => runDemo(plan.stage, plan), 3800));
       return;
     }
 
