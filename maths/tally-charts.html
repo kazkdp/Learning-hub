@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit/kit.css?v=10">
+<link rel="stylesheet" href="../kit/topbar.css?v=1">
 <style>
   /* ============================================================
      Tallies and Bar Charts. Looks like his maths book: squared paper,
@@ -43,30 +44,7 @@
   button:disabled { cursor: default; }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
-  /* ---------- Top bar: Home, Maths, level, steps, tools ---------- */
-  .topbar { flex: none; gap: 10px 14px; }
-  .game-id { margin-right: auto; min-width: 0; }
-  .game-id .topbar-title { margin: 0; white-space: nowrap; }
-  .level-line { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
-  .level-badge {
-    padding: 2px 10px; border-radius: 999px;
-    font-size: 15px; font-weight: 700; color: #fff; white-space: nowrap;
-    background: var(--ink);
-  }
-  .level-badge.pop { animation: badgepop .9s ease-out; }
-  @keyframes badgepop { 35% { transform: scale(1.25); background: var(--good); } }
-  .meter { display: inline-flex; align-items: center; gap: 6px; }
-  .meter-bar { width: 64px; height: 10px; border-radius: 5px; background: #E6ECF3; overflow: hidden; }
-  .meter-fill { display: block; height: 100%; border-radius: 5px; background: var(--sun); transition: width .4s ease; }
-  .meter-num { font-size: 14px; font-weight: 700; color: var(--fix-dark); white-space: nowrap; }
-  .meter.pop .meter-fill { animation: meterpop .7s ease-out; }
-  @keyframes meterpop { 40% { background: var(--sun-dark); } }
-  .meter .top { font-size: 14px; font-weight: 700; color: var(--fix-dark); }
-  .round-label { font-size: 15px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
-  .flavour { padding: 2px 9px; border-radius: 999px; font-size: 14px; font-weight: 700; white-space: nowrap; }
-  .flavour.challenge { background: #FFE6D2; color: #8F3A00; }
-  .flavour.twist { background: #E7E2FA; color: #4A2E98; }
-
+  /* ---------- Top bar: kit/topbar.css. The round's steps sit in the action bar ---------- */
   .stepper { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 8px; }
   .stepper li { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; color: var(--ink-faint); white-space: nowrap; }
   .stepper li + li::before { content: ""; width: 30px; height: 3px; border-radius: 2px; background: var(--edge); margin-right: 2px; }
@@ -84,16 +62,6 @@
   .stepper li.done.star .dot { background: #FFF6D6; border-color: #E8A400; font-size: 16px; }
   .stepper li.done + li::before { background: var(--good); }
 
-  .tools { flex: none; display: flex; gap: 8px; }
-  .tools .btn-tool { min-width: 46px; padding: 8px 12px; }
-  .tools .ico { font-size: 20px; line-height: 1; }
-  .tools .btn-tool:disabled { opacity: .4; }
-  .tools .btn-tool.confirm { background: var(--fix-tint); border-color: var(--fix); color: var(--ink); }
-  .tool-text { display: none; }
-  .btn-tool.confirm .tool-text { display: inline; }
-  @media (min-width: 1500px) { .tool-text { display: inline; } }
-
-  /* ---------- Game area ---------- */
   .app {
     flex: 1; min-height: 0;
     width: 100%; max-width: 1600px;
@@ -398,10 +366,58 @@
   }
   .round-list .rs { font-size: 16px; letter-spacing: 1px; }
   .round-list .off { opacity: .25; filter: grayscale(1); }
-  .summary-level { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .summary-level .level-badge { font-size: 19px; padding: 4px 14px; }
   .summary p.note-line { margin: 0 0 18px; font-size: 18px; color: var(--ink-soft); }
   .summary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+  /* ---------- The hub frame: Start / New kind / Next stage / Expert cards, Watch-me banner, pretend finger ---------- */
+  .actionbar .stepper { flex: none; padding: 0 6px; }
+  .tcard-wrap {
+    position: fixed; left: 0; right: 0; bottom: 0; top: var(--bar-h, 64px); z-index: 60;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(247, 250, 253, .94);
+  }
+  .tcard-wrap[hidden] { display: none; }
+  .tcard {
+    width: min(560px, 100%); max-height: 100%; overflow: auto;
+    background: var(--paper); border: 2px solid var(--edge); border-radius: 24px;
+    box-shadow: 0 6px 0 var(--edge), 0 24px 60px rgba(29, 43, 79, .16);
+    padding: 22px 24px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .tcard .owl svg { display: block; }
+  .tcard .badge-new { background: #FFF6D6; color: #6B4A00; border: 2px solid #F3D27A; border-radius: 999px; padding: 5px 16px; font-weight: 700; font-size: 18px; }
+  .tcard h2 { font-size: 28px; color: var(--ink); margin: 0; }
+  .tcard p { margin: 0; font-size: 19px; }
+  .tcard .small { color: var(--ink-soft); font-size: 16px; }
+  .tcard .btn-primary { min-width: 220px; min-height: 60px; font-size: 22px; }
+  .demo-banner {
+    position: fixed; left: 50%; transform: translateX(-50%); top: calc(var(--bar-h, 64px) + 10px); z-index: 70;
+    background: #1E40AF; color: #fff; border-radius: 16px; padding: 10px 18px; text-align: center;
+    box-shadow: 0 10px 28px rgba(30, 64, 175, .28); max-width: min(92vw, 520px);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .demo-banner[hidden] { display: none; }
+  .demo-banner b { display: block; font-size: 19px; }
+  .demo-banner small { display: block; font-size: 15px; opacity: .9; }
+  .demo-banner.turn { background: #166534; box-shadow: 0 10px 28px rgba(22, 101, 52, .28); }
+  .demo-banner .btn-primary { background: #fff; color: #166534; min-height: 52px; white-space: nowrap; }
+  .demo-shield { position: fixed; inset: 0; z-index: 65; }
+  .demo-shield[hidden] { display: none; }
+  .finger {
+    position: fixed; z-index: 80; left: -100px; top: -100px; font-size: 44px; line-height: 1; pointer-events: none;
+    transform: translate(-30%, -10%); transition: left .7s ease, top .7s ease, opacity .3s;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .25));
+  }
+  .finger[hidden] { display: none; }
+  .finger.press { transform: translate(-30%, -10%) scale(.85); }
+  @media (prefers-reduced-motion: reduce) { .finger { transition: none; } }
+  @media (max-height: 560px) { .actionbar .stepper { display: none; } }   /* a phone held sideways: room for the game */
+  @media (max-height: 460px) {
+    .tcard { padding: 10px 16px; gap: 8px; }
+    .tcard h2 { font-size: 22px; }
+    .tcard .owl { display: none; }
+    .tcard .btn-primary { min-height: 52px; }
+  }
 
   /* ---------- Grown-ups panel ---------- */
   dialog.grown {
@@ -462,13 +478,14 @@
     .stepper li + li::before { width: 20px; }
   }
   @media (max-width: 1150px) {
-    .round-label, .stepper .lbl { display: none; }
+    .stepper .lbl { display: none; }
     .tally-table .nm { display: none; }
   }
   @media (max-width: 900px), (max-height: 560px) {
     body { height: auto; min-height: 100vh; }
     .app { flex: none; }
-    .stepper { order: 5; width: 100%; justify-content: center; }
+    .actionbar { flex-wrap: wrap; }
+    .actionbar .stepper { order: -1; width: 100%; justify-content: center; }
     .stepper li.now .lbl { display: inline; }
     .stage, .stage.step-2, .stage.step-3 { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
     .panel, .panel-body { overflow: visible; }
@@ -504,30 +521,16 @@
 </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="btn-home" href="../index.html">🏠 Home</a>
-    <a class="btn-tool" href="./">🔢 Maths</a>
-    <div class="game-id">
-      <h1 class="topbar-title">📊 Tallies and Bar Charts</h1>
-      <div class="level-line">
-        <span class="level-badge" id="level-badge">Level 1</span>
-        <span class="meter" id="meter"></span>
-        <span class="round-label" id="round-label"></span>
-        <span class="flavour" id="flavour" hidden></span>
-      </div>
-    </div>
-    <ol class="stepper" id="stepper" aria-label="Steps in this round"></ol>
-    <div class="tools">
-      <button type="button" class="btn-tool" id="sound-btn" title="Sounds on or off">
-        <span class="ico" aria-hidden="true" id="sound-icon">🔔</span><span class="tool-text" id="sound-text">Sounds on</span>
-      </button>
-      <button type="button" class="btn-tool" id="grown-btn" data-grownups title="Grown-ups (press and hold): progress, level and helpers">
-        <span class="ico" aria-hidden="true">👪</span><span class="tool-text">Grown-ups</span>
-      </button>
-      <button type="button" class="btn-tool" id="restart-btn" title="Start this round again">
-        <span class="ico" aria-hidden="true">↺</span><span class="tool-text" id="restart-text">Restart round</span>
-      </button>
-    </div>
+  <header class="topbar" id="topbar">
+    <a class="btn-home" href="../index.html"><span aria-hidden="true">🏠</span><span class="bar-label">Home</span></a>
+    <a class="btn-tool" href="./"><span aria-hidden="true">🔢</span><span class="bar-label">Maths</span></a>
+    <div class="game-id"><h1 class="topbar-title">📊 Tallies and Bar Charts</h1><span class="stage-line" id="stageLine"></span></div>
+    <button type="button" class="btn-tool" id="sound-btn" title="Sounds on or off">
+      <span class="ico" aria-hidden="true" id="sound-icon">🔔</span><span class="tool-text" id="sound-text">Sound on</span>
+    </button>
+    <button type="button" class="btn-tool" id="grown-btn" data-grownups title="Grown-ups (press and hold): where he is, stages and helpers">
+      <span class="ico" aria-hidden="true">👪</span><span class="tool-text">Grown-ups</span>
+    </button>
   </header>
 
   <div class="app">
@@ -538,20 +541,19 @@
 
     <section class="summary" id="summary" hidden>
       <div class="summary-card">
-        <div class="trophy" aria-hidden="true">🏆</div>
-        <h2>Great work today!</h2>
+        <div class="trophy" aria-hidden="true">🎉</div>
+        <h2 id="summary-title">That's 5 rounds! 🎉</h2>
+        <p class="note-line" id="summary-text">Have a rest, or keep going.</p>
         <p class="summary-stars"><b id="summary-stars">⭐ 0</b><span id="summary-stars-word">stars today</span></p>
-        <ol class="round-list" id="summary-rounds" aria-label="Stars from each round"></ol>
-        <div class="summary-level"><span class="level-badge" id="summary-badge"></span><span class="meter" id="summary-meter"></span></div>
-        <p class="note-line" id="summary-text"></p>
         <div class="summary-actions">
-          <button type="button" class="btn-primary" id="again-btn">Play 5 more rounds</button>
+          <button type="button" class="btn-primary" id="again-btn">Keep going</button>
           <a class="btn-secondary" href="../my-stars.html">⭐ My Stars</a>
         </div>
       </div>
     </section>
 
     <footer class="actionbar" id="actionbar">
+      <ol class="stepper" id="stepper" aria-label="Steps in this round"></ol>
       <div class="msg" id="msg" data-kind="info">
         <button type="button" class="say-btn" id="say-btn" aria-label="Read this out loud" title="Read this out loud">🔈</button>
         <p id="msg-text" aria-live="polite"></p>
@@ -563,6 +565,22 @@
     </footer>
   </div>
 
+  <div class="tcard-wrap" id="tcardWrap" hidden>
+    <div class="tcard" role="dialog" aria-live="polite">
+      <div class="owl" id="tcardOwl" aria-hidden="true"></div>
+      <span class="badge-new" id="tcardBadge" hidden></span>
+      <h2 id="tcardTitle"></h2>
+      <p id="tcardLine"></p>
+      <p class="small" id="tcardSmall"></p>
+      <button type="button" class="btn-primary" id="tcardBtn">Start</button>
+    </div>
+  </div>
+  <div class="demo-shield" id="demoShield" hidden></div>
+  <div class="demo-banner" id="demoBanner" role="status" hidden>
+    <span id="demoText"><b>👀 Watch me – this is a demo</b><small>You don't need to press anything yet</small></span>
+    <button type="button" class="btn-primary" id="turnBtn" hidden>Your turn →</button>
+  </div>
+  <div class="finger" id="finger" aria-hidden="true" hidden>👆</div>
   <dialog class="grown" id="grownups" aria-labelledby="grown-title">
     <div class="grown-head">
       <h2 id="grown-title">👪 For grown-ups</h2>
@@ -576,8 +594,10 @@
 <script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
 <script src="../kit/hub-core.js?v=5"></script>
 <script src="../kit/kit.js?v=22"></script>
-<script src="../kit/curriculum.js?v=13"></script>
+<script src="../kit/curriculum.js?v=14"></script>
 <script src="../kit/guard.js?v=1"></script>
+<script src="../kit/ladder.js?v=6"></script>
+<script src="../kit/ollie.js?v=2"></script>
 <script>
 (() => {
   'use strict';
@@ -587,8 +607,11 @@
        - Uses kit/stars.js, kit/curriculum.js and kit/guard.js so
          every tally chart, bar chart and question awards balanced
          stars and feeds the Parent Report.
-       - His level is saved via Stars.save (setting "progress:<page>"),
-         so a My Stars backup carries it to another device.
+       - Moving on is the hub's shared ladder (kit/ladder.js, RULES.md §4): 8 stages Kas agreed on
+         20 Dec 2026, each round's parts (tally, bar chart, two questions) are its items. The ladder's
+         progress is kept inside this game's saved record (P.ladder) via Stars.save.
+       - The hub frame (RULES.md §2): Start card, New-kind card + a demo that plays by itself,
+         Next-stage card, end of sitting, Expert card, the 👪 panel, kit/topbar.css.
      ============================================================ */
   const ACTIVITY = 'maths/tally-charts.html';
   const PROGRESS_KEY = 'progress:' + ACTIVITY;
@@ -600,14 +623,10 @@
     rules: { settleMs: 420, missLockMs: 650, rapidCount: 4, rapidWindowMs: 1300, calmPauseMs: 1500 },
     onCalmReset(info) { setMsg('info', info.message || 'Slow down — take your time to look.'); }
   }) : null;
-  // Honest per-puzzle UK band mapping (y1..y3) by conceptual demand
-  const bandForStep = (st, R) => {
-    if (st === 'tally') return 'y1';
-    if (st === 'chart' || st === 'twist') return 'y2';
-    return R.levelNo <= 6 ? 'y1' : R.levelNo <= 15 ? 'y2' : 'y3';
-  };
-  const bandForQ1 = (R) => (R.q1.type === 'pair' || R.levelNo >= 7 ? 'y3' : 'y2');
-  const bandForQ2 = (R) => ((R.q2.type === 'more' || R.q2.type === 'fewer') ? 'y3' : 'y2');
+  // The UK band of each stage (the same as kit/curriculum.js), used for effort points
+  const bandForStep = (st, R) => R.band;
+  const bandForQ1 = (R) => R.band;
+  const bandForQ2 = (R) => R.band;
 
   /* ============================================================
      Small helpers
@@ -626,6 +645,7 @@
     return items[items.length - 1];
   };
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const esc = t => (window.Kit && Kit.esc ? Kit.esc(String(t)) : String(t));
   const listNames = names => names.length === 1 ? names[0] : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   // A steady little wobble so tally marks look hand-drawn but never jiggle between redraws
@@ -640,37 +660,53 @@
        cap    – most pictures in one round
        need   – stars (parts right first time) to move up a level
      ============================================================ */
-  const LADDER = [
-    { kinds: 2, lo: 1, hi: 5,  cap: 10, need: 5 },            // 1
-    { kinds: 2, lo: 2, hi: 6,  cap: 12, need: 5 },            // 2
-    { kinds: 2, lo: 3, hi: 8,  cap: 15, need: 5 },            // 3
-    { kinds: 3, lo: 1, hi: 5,  cap: 12, need: 5 },            // 4
-    { kinds: 3, lo: 2, hi: 7,  cap: 18, need: 5 },            // 5
-    { kinds: 3, lo: 3, hi: 9,  cap: 22, need: 5 },            // 6
-    { kinds: 2, lo: 4, hi: 12, cap: 22, need: 8, big: 10 },   // 7
-    { kinds: 3, lo: 3, hi: 10, cap: 24, need: 8, big: 10 },   // 8
-    { kinds: 3, lo: 3, hi: 10, cap: 24, need: 8, big: 10 },   // 9
-    { kinds: 4, lo: 1, hi: 6,  cap: 18, need: 8 },            // 10
-    { kinds: 4, lo: 2, hi: 8,  cap: 24, need: 8 },            // 11
-    { kinds: 3, lo: 4, hi: 12, cap: 26, need: 8, big: 11 },   // 12
-    { kinds: 4, lo: 3, hi: 9,  cap: 26, need: 8 },            // 13
-    { kinds: 3, lo: 4, hi: 13, cap: 28, need: 8, big: 12 },   // 14
-    { kinds: 4, lo: 3, hi: 10, cap: 28, need: 8, big: 10 },   // 15
-    { kinds: 3, lo: 5, hi: 15, cap: 30, need: 8, big: 13 },   // 16
-    { kinds: 4, lo: 3, hi: 12, cap: 30, need: 8, big: 11 },   // 17
-    { kinds: 3, lo: 5, hi: 16, cap: 32, need: 8, big: 14 },   // 18
-    { kinds: 4, lo: 4, hi: 13, cap: 32, need: 8, big: 12 },   // 19
-    { kinds: 3, lo: 6, hi: 18, cap: 34, need: 8, big: 15 },   // 20
-    { kinds: 4, lo: 4, hi: 15, cap: 34, need: 8, big: 13 },   // 21
-    { kinds: 4, lo: 4, hi: 16, cap: 34, need: 8, big: 14 },   // 22
-    { kinds: 4, lo: 5, hi: 17, cap: 36, need: 8, big: 15 },   // 23
-    { kinds: 4, lo: 5, hi: 18, cap: 36, need: 0, big: 15 },   // 24 (top)
+  // The 8 stages (Kas, 20 Dec 2026). Each step changes one thing: more kinds of picture or bigger numbers.
+  // q2: the comparing questions this stage can ask (new: the one it introduces). pair: "How many X and Y
+  // altogether?" can come up. twist: 'always' = every round reads a bar chart and makes the tally chart,
+  // 'some' = now and then, for variety.
+  const STAGE_LIST = [
+    { id: 'chart', name: 'Count and chart', skill: 'Making tallies', band: 'y2', q2: ['most'],
+      line: 'Tap each picture and add a tally mark for it. Then colour the bar chart and answer two questions.',
+      steps: [{ kinds: 2, lo: 1, hi: 4, cap: 8, note: '2 kinds, up to 4 of each' },
+              { kinds: 2, lo: 2, hi: 7, cap: 13, note: '2 kinds, up to 7 of each' },
+              { kinds: 3, lo: 1, hi: 6, cap: 15, note: '3 kinds, up to 6 of each' }] },
+    { id: 'fewest', name: 'The fewest', skill: 'Comparing bars', band: 'y2', q2: ['most', 'fewest'], newQ: 'fewest',
+      line: 'A new question: which has the fewest?',
+      steps: [{ kinds: 3, lo: 1, hi: 6, cap: 15, note: '3 kinds, up to 6 of each' },
+              { kinds: 3, lo: 2, hi: 8, cap: 20, note: '3 kinds, up to 8 of each' },
+              { kinds: 3, lo: 3, hi: 9, cap: 22, note: '3 kinds, up to 9 of each' }] },
+    { id: 'fives', name: 'Gates of five', skill: 'Making tallies', band: 'y2', q2: ['most', 'fewest'], noJump: true,
+      line: 'Bigger groups. Every fifth mark goes across the other four, like a gate.',
+      steps: [{ kinds: 2, lo: 4, hi: 11, cap: 20, big: 10, note: '2 kinds, one of them 10 or more' },
+              { kinds: 3, lo: 3, hi: 12, cap: 26, big: 10, note: '3 kinds, up to 12' },
+              { kinds: 3, lo: 5, hi: 15, cap: 32, big: 12, note: '3 kinds, up to 15' }] },
+    { id: 'twist', name: 'Turn it round', skill: 'Reading bar charts', band: 'y2', q2: ['most', 'fewest'], twist: 'always', noJump: true,
+      line: 'Read the bar chart, then make the tally chart that matches it.',
+      steps: [{ kinds: 3, lo: 2, hi: 8, cap: 20, note: '3 kinds, up to 8' },
+              { kinds: 3, lo: 3, hi: 12, cap: 26, big: 10, note: '3 kinds, up to 12' },
+              { kinds: 4, lo: 2, hi: 10, cap: 28, note: '4 kinds, up to 10' }] },
+    { id: 'four', name: 'Four kinds', skill: 'Making tallies', band: 'y2', q2: ['most', 'fewest'], twist: 'some', same: 'fives',
+      line: 'The same, with four kinds of picture.',
+      steps: [{ kinds: 4, lo: 1, hi: 6, cap: 18, note: '4 kinds, up to 6' },
+              { kinds: 4, lo: 2, hi: 9, cap: 26, note: '4 kinds, up to 9' },
+              { kinds: 4, lo: 3, hi: 12, cap: 32, big: 10, note: '4 kinds, up to 12' }] },
+    { id: 'pair', name: 'Altogether', skill: 'Adding from charts', band: 'y2', q2: ['most', 'fewest'], twist: 'some', pair: true, fluent: true,
+      line: 'How many of two kinds altogether? Find both bars and add them.',
+      steps: [{ kinds: 3, lo: 2, hi: 9, cap: 24, note: '3 kinds, up to 9' },
+              { kinds: 4, lo: 2, hi: 10, cap: 30, note: '4 kinds, up to 10' },
+              { kinds: 4, lo: 3, hi: 13, cap: 34, big: 10, note: '4 kinds, up to 13' }] },
+    { id: 'more', name: 'How many more?', skill: 'Comparing bars', band: 'y3', q2: ['most', 'fewest', 'more'], newQ: 'more', twist: 'some', pair: true, fluent: true,
+      line: 'How many more of one kind than another? Find the difference between the two bars.',
+      steps: [{ kinds: 3, lo: 2, hi: 9, cap: 24, note: '3 kinds, up to 9' },
+              { kinds: 4, lo: 2, hi: 12, cap: 32, note: '4 kinds, up to 12' },
+              { kinds: 4, lo: 4, hi: 16, cap: 36, big: 12, note: '4 kinds, up to 16' }] },
+    { id: 'fewer', name: 'How many fewer?', skill: 'Comparing bars', band: 'y3', q2: ['most', 'fewest', 'more', 'fewer'], newQ: 'fewer', twist: 'some', pair: true, fluent: true,
+      line: 'How many fewer of one kind than another? The difference again, the other way round.',
+      steps: [{ kinds: 3, lo: 2, hi: 9, cap: 24, note: '3 kinds, up to 9' },
+              { kinds: 4, lo: 2, hi: 12, cap: 32, note: '4 kinds, up to 12' },
+              { kinds: 4, lo: 4, hi: 18, cap: 36, big: 12, note: '4 kinds, up to 18' }] },
   ];
-  const TOP = LADDER.length;
-  // The level each new kind of question first appears at
-  const Q_FROM = { most: 1, fewest: 2, more: 5, fewer: 11 };
-  const PAIR_FROM = 9;     // "How many apples and cars altogether?"
-  const TWIST_FROM = 6;    // twist rounds: read a bar chart, make the tally chart
+  const TOP = STAGE_LIST.length;
 
   /* ============================================================
      Settings and progress, kept with the rest of the hub's record
@@ -679,10 +715,7 @@
   let helpers = Kit.setting('mathsHelpers') !== false;
 
   const blankProgress = () => ({
-    level: 1,          // level he's on
-    points: 0,         // stars towards the next level
-    struggle: 0,       // rounds in a row with 2+ mistakes
-    sinceChallenge: 0, // rounds since the last challenge round
+    ladder: null,      // the shared ladder's own saved state (kit/ladder.js)
     lastKind: '', lastQ: '',
     rounds: 0, stars: 0, perfect: 0,
     skills: {},        // skill -> [rounds, right first time]
@@ -690,13 +723,22 @@
     recent: [],        // last 20 rounds
   });
   let P = blankProgress();
-  const savedProgress = Stars.load() || Kit.setting(PROGRESS_KEY);
-  if (savedProgress && typeof savedProgress === 'object') P = Object.assign(blankProgress(), savedProgress);
-  P.level = clamp(Math.round(P.level) || 1, 1, TOP);
+  const savedProgress = Stars.load();
+  // Saves from before the ladder (20 Dec 2026) start again at stage 1 (Kas: old progress needn't be kept).
+  if (savedProgress && typeof savedProgress === 'object' && 'ladder' in savedProgress) P = Object.assign(blankProgress(), savedProgress);
+  let ladder = null;
   const saveProgress = () => {
-    P.label = `Level ${P.level} of ${TOP}`;
+    if (ladder) { P.level = ladder.stage; P.label = ladder.label(); }
     Stars.save(P);
   };
+  ladder = Ladder.create({
+    stages: STAGE_LIST,
+    words: { item: 'part', items: 'parts', expert: 'Tallies expert' },
+    // A round gives 3 or 4 items (tally chart, bar chart, two questions), so the gaps are counted in parts.
+    // The game ends a sitting itself after sittingRounds() rounds.
+    rules: { sitting: 999, warmups: 1, reviewEvery: 10, focusReviewEvery: 8, waitReviewEvery: 7, replayAfterMisses: 4 },
+    storage: { load: () => P.ladder, save: d => { P.ladder = d; saveProgress(); } },
+  });
   const countUp = (obj, key, ok) => { const s = obj[key] || [0, 0]; s[0]++; if (ok) s[1]++; obj[key] = s; };
 
   /* ============================================================
@@ -785,68 +827,51 @@
   // How often a question type is right first time (0.5 until there's enough to go on)
   const rateOf = key => { const s = P.qtypes[key]; return s && s[0] >= 2 ? s[1] / s[0] : 0.5; };
 
-  // Question 1 is about adding
-  function pickQ1(levelNo, cats) {
-    if (levelNo >= PAIR_FROM && cats.length >= 3 && Math.random() < (rateOf('pair') < 0.6 ? 0.5 : 0.35)) {
+  // Question 1 is about adding: everything, or (from "Altogether" on) two kinds
+  function pickQ1(stg, own, cats) {
+    const chance = own && stg.id === 'pair' ? 0.6 : (rateOf('pair') < 0.6 ? 0.5 : 0.35);
+    if (stg.pair && cats.length >= 3 && Math.random() < chance) {
       const [a, b] = shuffle([...cats.keys()]).slice(0, 2).sort((x, y) => x - y);
       return { type: 'pair', a, b };
     }
     return { type: 'all' };
   }
 
-  // Question 2 is about comparing. Kinds he finds harder come up more often.
-  function pickQ2(levelNo, cats) {
-    const types = Object.keys(Q_FROM).filter(t => levelNo >= Q_FROM[t]);
-    const weights = types.map(t => {
-      let w = 0.4 + (1 - rateOf(t)) * 1.6;
-      if (t === P.lastQ && types.length > 1) w *= 0.35;
-      return w;
-    });
-    const type = weightedPick(types, weights);
+  // Question 2 compares. A stage's own new question comes up most; kinds he finds harder come up more often.
+  function pickQ2(stg, own, cats) {
+    let type;
+    if (own && stg.newQ && Math.random() < 0.6) type = stg.newQ;
+    else {
+      const types = stg.q2;
+      const weights = types.map(t => {
+        let w = 0.4 + (1 - rateOf(t)) * 1.6;
+        if (t === P.lastQ && types.length > 1) w *= 0.35;
+        return w;
+      });
+      type = weightedPick(types, weights);
+    }
     if (type === 'most' || type === 'fewest') return { type };
     const [a, b] = shuffle([...cats.keys()]).slice(0, 2);
     return cats[a].n > cats[b].n ? { type, big: a, small: b } : { type, big: b, small: a };
   }
 
-  function makeRound(levelNo, flavour, kind) {
-    const p = LADDER[levelNo - 1];
-    const counts = makeCounts(p);
-    const cats = shuffle(ITEMS).slice(0, p.kinds).map((it, i) => ({ ...it, ...COLOURS[i], n: counts[i] }));
+  // A round made from the ladder's plan: its stage, its step, and whether it's a warm-up, review or peek
+  function makeRound(plan, fixed) {
+    const stg = STAGE_LIST[plan.stage - 1];
+    const p = stg.steps[Math.min(plan.step || 0, stg.steps.length - 1)];
+    const own = !plan.warm && !plan.review;
+    const counts = fixed ? fixed.counts : makeCounts(p);
+    const cats = shuffle(ITEMS).slice(0, counts.length).map((it, i) => ({ ...it, ...COLOURS[i], n: counts[i] }));
     const scaleMax = Math.max(10, Math.ceil((Math.max(...counts) + 1) / 5) * 5);
+    const twist = fixed ? fixed.kind === 'twist'
+      : stg.twist === 'always' || (stg.twist === 'some' && own && P.lastKind !== 'twist' && Math.random() < 0.22);
+    const kind = twist ? 'twist' : 'count';
     return {
-      levelNo, flavour, kind, cats, scaleMax,
-      q1: pickQ1(levelNo, cats),
-      q2: pickQ2(levelNo, cats),
+      plan, stageNo: plan.stage, stage: stg, band: stg.band, kind, cats, scaleMax,
+      q1: fixed && fixed.q1 ? fixed.q1 : pickQ1(stg, own, cats),
+      q2: fixed && fixed.q2 ? fixed.q2 : pickQ2(stg, own, cats),
       steps: kind === 'twist' ? ['twist', 'questions'] : ['tally', 'chart', 'questions'],
     };
-  }
-
-  // Decide what the next round should be, from how he's been doing
-  function nextRound() {
-    let levelNo = P.level, flavour = 'normal';
-    if (P.struggle >= 2 && P.level > 1) {
-      // Two hard rounds in a row: a quieter, easier round. His level stays the same.
-      levelNo = Math.max(1, P.level - (P.struggle >= 4 ? 2 : 1));
-      flavour = 'practice';
-    } else if (P.level < TOP && P.struggle === 0 && P.sinceChallenge >= 3 && Math.random() < 0.5) {
-      // Now and then, when it's going well: one round from the next level up
-      levelNo = P.level + 1;
-      flavour = 'challenge';
-    }
-    const twist = flavour === 'normal' && levelNo >= TWIST_FROM && P.lastKind !== 'twist' && Math.random() < 0.22;
-    return makeRound(levelNo, flavour, twist ? 'twist' : 'count');
-  }
-
-  function describeLevel(n) {
-    const p = LADDER[n - 1];
-    const added = [];
-    if (n === Q_FROM.fewest) added.push('"which has the fewest?"');
-    if (n === Q_FROM.more) added.push('"how many more?"');
-    if (n === TWIST_FROM) added.push('twist rounds (bar chart to tally chart)');
-    if (n === PAIR_FROM) added.push('adding two kinds together');
-    if (n === Q_FROM.fewer) added.push('"how many fewer?"');
-    if (n === LADDER.findIndex(l => l.big) + 1) added.push('bigger numbers (two or more groups of five)');
-    return `${p.kinds} kinds of picture, ${p.lo} to ${p.hi} of each.` + (added.length ? ` New here: ${listNames(added)}.` : '');
   }
 
   /* ============================================================
@@ -865,7 +890,7 @@
   const stage = $('#stage'), left = $('#left'), right = $('#right');
   const msgBox = $('#msg'), msgText = $('#msg-text');
   const mainBtn = $('#main-btn'), hintBtn = $('#hint-btn');
-  const soundBtn = $('#sound-btn'), restartBtn = $('#restart-btn');
+  const soundBtn = $('#sound-btn');
   const stackedMQ = window.matchMedia('(max-width: 900px), (max-height: 560px)');
   let glowTimer = 0, fivesTimer = 0, overlayTimer = 0;
 
@@ -878,13 +903,13 @@
 
   function startSession() {
     const now = new Date().toISOString();
-    S.session = { id: now, startedAt: now, rounds: 0, nonImpulsive: 0, stars: 0, earned: 0, max: 0, items: [], results: [], startLevel: P.level };
+    S.session = { id: now, startedAt: now, rounds: 0, nonImpulsive: 0, stars: 0, earned: 0, max: 0, items: [], results: [], startStage: ladder.stage };
     $('#summary').hidden = true;
     stage.hidden = false;
     $('#actionbar').hidden = false;
     $('#stepper').hidden = false;
-    restartBtn.disabled = false;
-    startRound(nextRound());
+    ladder.newSitting();
+    nextItem();
   }
 
   function startRound(round, keepMistakes = false) {
@@ -901,7 +926,7 @@
     S.rowState = cats.map(() => null);
     S.barState = cats.map(() => null);
     S.q1 = ''; S.q2 = null; S.qState = [null, null];
-    if (!keepMistakes) { S.mistakes = 0; S.stepMiss = {}; S.stepHint = {}; S.qMiss = [false, false]; }
+    if (!keepMistakes) { S.mistakes = 0; S.stepMiss = {}; S.stepHint = {}; S.qMiss = [false, false]; S.partImp = {}; }
     S.hintTurn = 0;
     S.overlay = null;
     renderStep();
@@ -910,30 +935,11 @@
   /* ============================================================
      Top bar
      ============================================================ */
-  function meterHTML() {
-    const need = LADDER[P.level - 1].need;
-    if (!need) return '<span class="top">Top level!</span>';
-    const pct = Math.min(100, Math.round((100 * P.points) / need));
-    return `<span class="meter-bar" aria-hidden="true"><span class="meter-fill" style="width:${pct}%"></span></span><span class="meter-num">⭐ ${P.points}/${need}</span>`;
-  }
-  function meterTitle() {
-    const need = LADDER[P.level - 1].need;
-    return need ? `${plural(Math.max(0, need - P.points), 'more star', 'more stars')} to reach level ${P.level + 1}` : 'Top level';
-  }
-
   function renderTop() {
     const R = S.round;
-    $('#level-badge').textContent = `Level ${P.level}`;
-    const meter = $('#meter');
-    meter.innerHTML = meterHTML();
-    meter.title = meterTitle();
     const totalRounds = sittingRounds();
     const roundNo = Math.min(S.session.rounds + (S.done.questions ? 0 : 1), totalRounds);
-    $('#round-label').textContent = `Round ${roundNo} of ${totalRounds}`;
-    const fl = $('#flavour');
-    if (R.flavour === 'challenge') { fl.hidden = false; fl.className = 'flavour challenge'; fl.textContent = '🚀 Challenge'; }
-    else if (R.kind === 'twist') { fl.hidden = false; fl.className = 'flavour twist'; fl.textContent = '🔄 Twist'; }
-    else fl.hidden = true;
+    $('#stageLine').textContent = S.demo ? 'Watch me' : `${ladder.label()} · Round ${roundNo} of ${totalRounds}`;
     // A step done right first time shows a star, like the dots in Story Time
     $('#stepper').innerHTML = R.steps.map((st, i) => {
       const done = !!S.done[st], now = i === S.stepIdx, star = done && !S.stepMiss[st];
@@ -950,7 +956,7 @@
     } else if (S.stepIdx < steps.length - 1) {
       label = steps[S.stepIdx + 1] === 'chart' ? 'Next: bar chart' : 'Next: questions';
     } else {
-      label = S.session.rounds >= sittingRounds() ? "See today's stars" : 'Next round';
+      label = S.session.rounds >= sittingRounds() ? 'All done' : 'Next round';
     }
     mainBtn.textContent = label;
     hintBtn.disabled = !!S.done[st];
@@ -969,8 +975,7 @@
     updateMainBtn();
   }
 
-  // A challenge round says so at the start
-  const opening = text => (S.stepIdx === 0 && S.round.flavour === 'challenge') ? `Challenge round – a bit harder! ${text}` : text;
+  const opening = text => text;
 
   /* ============================================================
      Tally marks: four down, the fifth goes across (in red pen)
@@ -1137,18 +1142,18 @@
     if (problem.every(p => !p)) {
       S.done[st] = true;
       const g = guard ? guard.finishItem(!S.stepMiss[st]) : { ms: 0, impulsive: false };
+      S.partImp[st] = !!g.impulsive;
       if (!g.impulsive) S.session.nonImpulsive++;
       const R = S.round;
       const band = bandForStep(st, R);
       const skill = st === 'twist' ? 'Reading bar charts' : 'Making tallies';
-      const support = (S.stepHint[st] || R.flavour === 'practice') ? 'prompted' : 'none';
+      const support = S.stepHint[st] ? 'prompted' : 'none';
       const prompt = st === 'twist'
         ? `Read bar chart and make tallies (${cats.map(c => c.many).join(', ')})`
         : `Count pictures and make tallies (${cats.map(c => c.many).join(', ')})`;
       const meta = {
         band, effort: 'thinking',
-        mode: R.flavour === 'challenge' ? 'challenge' : R.flavour === 'practice' ? 'practice' : 'normal',
-        stageId: st + '-L' + R.levelNo, branch: st === 'twist' ? 'reading' : 'tally',
+        stageId: R.stage.id, branch: st === 'twist' ? 'reading' : 'tally',
         support, prompt,
         ms: g.ms || undefined, impulsive: g.impulsive || undefined,
       };
@@ -1292,14 +1297,14 @@
     if (!wrong.length) {
       S.done.chart = true;
       const g = guard ? guard.finishItem(!S.stepMiss.chart) : { ms: 0, impulsive: false };
+      S.partImp.chart = !!g.impulsive;
       if (!g.impulsive) S.session.nonImpulsive++;
       const R = S.round;
       const band = bandForStep('chart', R);
-      const support = (S.stepHint.chart || R.flavour === 'practice') ? 'prompted' : 'none';
+      const support = S.stepHint.chart ? 'prompted' : 'none';
       const meta = {
         band, effort: 'thinking',
-        mode: R.flavour === 'challenge' ? 'challenge' : R.flavour === 'practice' ? 'practice' : 'normal',
-        stageId: 'chart-L' + R.levelNo, branch: 'chart',
+        stageId: R.stage.id, branch: 'chart',
         support, prompt: `Draw bar chart (${cats.map(c => c.many).join(', ')})`,
         ms: g.ms || undefined, impulsive: g.impulsive || undefined,
       };
@@ -1673,29 +1678,16 @@
     countUp(P.qtypes, R.q2.type, !S.qMiss[1]);
     P.lastKind = R.kind;
     P.lastQ = R.q2.type;
-    P.sinceChallenge = R.flavour === 'challenge' ? 0 : P.sinceChallenge + 1;
-
-    // Moving up: stars at his level count, challenge stars count double,
-    // and the quieter practice rounds don't count towards the next level.
-    let levelUp = false;
-    if (R.flavour !== 'practice') {
-      P.points += stars * (R.flavour === 'challenge' ? 2 : 1);
-      const need = LADDER[P.level - 1].need;
-      if (need && P.points >= need) { P.level = Math.min(TOP, P.level + 1); P.points = 0; levelUp = true; }
-    }
-    if (S.mistakes === 0) P.struggle = 0;
-    else if (S.mistakes >= 2 && R.flavour !== 'challenge') P.struggle++;
-    P.recent.push({ l: R.levelNo, s: stars, m: max, f: R.flavour.charAt(0), k: R.kind.charAt(0) });
+    P.recent.push({ l: R.stageNo, s: stars, m: max, f: R.plan.warm ? 'w' : R.plan.review ? 'r' : R.plan.peek ? 'p' : '', k: R.kind.charAt(0) });
     if (P.recent.length > 20) P.recent.shift();
     saveProgress();
 
     const g = guard ? guard.finishItem(!S.qMiss[0] && !S.qMiss[1]) : { ms: 0, impulsive: false };
     if (!g.impulsive) S.session.nonImpulsive += 2;
-    const mode = R.flavour === 'challenge' ? 'challenge' : R.flavour === 'practice' ? 'practice' : 'normal';
-    const support = (S.stepHint.questions || R.flavour === 'practice') ? 'prompted' : 'none';
+    const support = S.stepHint.questions ? 'prompted' : 'none';
     let qStarWon = false;
     const q1Meta = {
-      band: bandForQ1(R), effort: 65, mode, stageId: 'q1-L' + R.levelNo, branch: R.q1.type,
+      band: bandForQ1(R), effort: 65, stageId: R.stage.id, branch: R.q1.type,
       support, prompt: q1Text(R.q1),
       ms: g.ms || undefined, impulsive: g.impulsive || undefined,
     };
@@ -1706,7 +1698,7 @@
       Stars.miss('Adding from charts', Object.assign({}, q1Meta, { errorType: R.q1.type }));
     }
     const q2Meta = {
-      band: bandForQ2(R), effort: 75, mode, stageId: 'q2-L' + R.levelNo, branch: R.q2.type,
+      band: bandForQ2(R), effort: 75, stageId: R.stage.id, branch: R.q2.type,
       support, prompt: q2Text(R.q2),
       ms: g.ms || undefined, impulsive: g.impulsive || undefined,
     };
@@ -1723,30 +1715,32 @@
     ses.stars += stars;
     ses.max += max;
     ses.items.push(...items);
-    ses.results.push({ stars, max, challenge: R.flavour === 'challenge' });
-    return { stars, max, levelUp, qStarWon };
+    ses.results.push({ stars, max });
+
+    // The shared ladder: one item for each part of the round, in order (RULES.md §4)
+    const parts = R.kind === 'twist' ? ['twist'] : ['tally', 'chart'];
+    let note = '';
+    parts.forEach(st => {
+      const out = ladder.result(R.plan, !S.stepMiss[st], { support: S.stepHint[st] ? 'prompted' : 'none', impulsive: !!S.partImp[st] });
+      if (out && out.note) note = out.note;
+    });
+    [0, 1].forEach(k => {
+      const out = ladder.result(R.plan, !S.qMiss[k], { support, impulsive: !!g.impulsive });
+      if (out && out.note) note = out.note;
+    });
+    saveProgress();
+    return { stars, max, note, qStarWon };
   }
 
   function finishRound() {
     S.done.questions = true;
-    const { stars, max, levelUp, qStarWon } = recordRound();
-    const starRow = '⭐'.repeat(stars);
+    const { stars, max, note, qStarWon } = recordRound();
     right.querySelectorAll('input, .choice').forEach(el => { el.disabled = true; });
-    if (levelUp) {
-      playSound('levelup');
-      setMsg('ok', `Level up! You're on level ${P.level} now! 🎉 ${plural(stars, 'part', 'parts')} right first time.`);
-    } else {
-      if (!qStarWon) playSound('correct');
-      if (S.round.flavour === 'challenge' && stars) setMsg('ok', `Challenge done! ${starRow} – counts double towards the next level!`);
-      else if (stars === max) setMsg('ok', `Everything right first time! ${starRow}`);
-      else if (stars) setMsg('ok', `Nice work ${starRow} – well done for fixing the rest!`);
-      else setMsg('ok', 'All fixed – well done!');
-    }
+    if (!qStarWon) playSound('correct');
+    const said = stars === max ? 'Everything right first time! 🎉' : stars ? 'Well done for fixing the rest!' : 'All fixed – well done!';
+    setMsg('ok', note ? `${said} ${note}` : said);
     renderTop();
     updateMainBtn();
-    if (levelUp) $('#level-badge').classList.add('pop');
-    else if (stars) $('#meter').classList.add('pop');
-    setTimeout(() => $('#meter').classList.remove('pop'), 800);
   }
 
   function showSessionSummary() {
@@ -1757,28 +1751,16 @@
     $('#actionbar').hidden = true;
     $('#stepper').hidden = true;
     $('#summary').hidden = false;
-    restartBtn.disabled = true;
     renderSummary();
     $('#again-btn').focus();
   }
 
   function renderSummary() {
     const ses = S.session;
-    const shownStars = ses.earned || ses.stars;
-    $('#summary-stars').textContent = `⭐ ${shownStars}`;
-    $('#summary-stars-word').textContent = shownStars === 1 ? 'star today' : 'stars today';
-    $('#summary-rounds').innerHTML = ses.results.map((r, i) =>
-      `<li><span>Round ${i + 1}</span><span class="rs" aria-label="${plural(r.stars, 'part', 'parts')} right first time out of ${r.max}">${'⭐'.repeat(r.stars)}${'<span class="off">⭐</span>'.repeat(r.max - r.stars)}</span></li>`).join('');
-    $('#summary-badge').textContent = `Level ${P.level}`;
-    $('#summary-meter').innerHTML = meterHTML();
-    const up = P.level - ses.startLevel;
-    const need = LADDER[P.level - 1].need;
-    let text = up > 0 ? `You moved up ${up === 1 ? 'a level' : up + ' levels'}! ` : '';
-    if (need) text += `${plural(Math.max(0, need - P.points), 'more point', 'more points')} to reach level ${P.level + 1}. `;
-    text += 'Your stars are in My Stars.';
-    $('#summary-text').textContent = text;
-    const again = $('#again-btn');
-    if (again) again.textContent = `Play ${sittingRounds()} more rounds`;
+    $('#summary-title').textContent = `That's ${plural(ses.rounds, 'round', 'rounds')}! 🎉`;
+    $('#summary-text').textContent = 'Have a rest, or keep going.';
+    $('#summary-stars').textContent = `⭐ ${ses.earned}`;
+    $('#summary-stars-word').textContent = ses.earned === 1 ? 'star today' : 'stars today';
   }
 
   /* ============================================================
@@ -1862,13 +1844,11 @@
     most: 'Which has the most?', fewest: 'Which has the fewest?',
     more: 'How many more?', fewer: 'How many fewer?',
   };
-  const needs = LADDER.map(l => l.need).filter(Boolean);
-  const minNeed = Math.min(...needs), maxNeed = Math.max(...needs);
   const dlg = $('#grownups');
-  let levelChanged = false, resetArmed = false, resetTimer = 0;
+  let levelChanged = false, resetArmed = false, resetTimer = 0, restartArmed = false;
 
   function renderGrownups() {
-    const need = LADDER[P.level - 1].need;
+    const lp = ladder.panel();
     const pct = s => (s && s[0] ? Math.round((100 * s[1]) / s[0]) : null);
     const skillRows = SKILLS.map(([k, label]) => {
       const s = P.skills[k], p = pct(s);
@@ -1878,16 +1858,20 @@
       .map(t => `<li><span>${Q_LABEL[t]}</span><b>${P.qtypes[t][1]} of ${P.qtypes[t][0]} right first time</b></li>`).join('')
       || '<li>No questions answered yet.</li>';
     const recent = P.recent.length
-      ? P.recent.map(r => `<li class="${r.s === r.m ? 'all' : ''}${r.f === 'c' ? ' ch' : ''}" title="Level ${r.l}: ${r.s} of ${r.m} stars${r.f === 'c' ? ', challenge' : r.f === 'p' ? ', easier practice' : ''}${r.k === 't' ? ', twist' : ''}">${r.s}/${r.m}</li>`).join('')
+      ? P.recent.map(r => `<li class="${r.s === r.m ? 'all' : ''}" title="Stage ${r.l}: ${r.s} of ${r.m} parts right first time${r.f === 'w' ? ', warm-up' : r.f === 'r' ? ', review' : r.f === 'p' ? ', peek at the next stage' : ''}${r.k === 't' ? ', chart to tally' : ''}">${r.s}/${r.m}</li>`).join('')
       : '<li class="none">No rounds yet.</li>';
     $('#grown-body').innerHTML = `
       <section class="g-sec">
-        <div class="g-level"><span class="g-num">Level ${P.level}</span><span class="g-of">of ${TOP}</span></div>
-        <p class="g-desc">${describeLevel(P.level)}</p>
-        <p class="g-desc">${need ? `${P.points} of ${need} stars towards level ${P.level + 1}.` : 'Top level: rounds keep coming at this level.'}</p>
+        <p class="g-desc"><b>${esc(lp.where)}</b></p>
+        <p class="g-desc">${esc(lp.rule)}</p>
+        <p class="g-desc">${esc(lp.chal)}</p>
+        <h3>Move to a stage</h3>
+        <div class="g-btns">${lp.stages.map(st => `<button type="button" class="btn-secondary${st.current ? ' is-current' : ''}" data-g="stage" data-n="${st.n}">${st.n}. ${esc(st.name)}</button>`).join('')}</div>
         <div class="g-btns">
-          <button type="button" class="btn-secondary" data-g="down"${P.level <= 1 ? ' disabled' : ''}>− Easier level</button>
-          <button type="button" class="btn-secondary" data-g="up"${P.level >= TOP ? ' disabled' : ''}>Harder level +</button>
+          <button type="button" class="btn-secondary" data-g="easier">− Easier step</button>
+          <button type="button" class="btn-secondary" data-g="harder">Harder step +</button>
+          <button type="button" class="btn-secondary" data-g="show">👀 Show how to play</button>
+          <button type="button" class="btn-secondary${restartArmed ? ' confirm' : ''}" data-g="restart-round">${restartArmed ? 'Tap again to start this round again' : '↺ Start this round again'}</button>
         </div>
       </section>
       <section class="g-sec">
@@ -1906,24 +1890,21 @@
       <section class="g-sec">
         <h3>Recent rounds</h3>
         <ol class="g-recent">${recent}</ol>
-        <p class="g-small">Stars won out of the stars possible. Gold: everything right first time. An orange ring means a challenge round.</p>
+        <p class="g-small">Parts right first time out of the parts in the round. Gold: everything right first time.</p>
       </section>
       <section class="g-sec">
-        <h3>How the stars and levels work</h3>
+        <h3>How it works</h3>
         <ul class="g-how">
-          <li>Every round is made up fresh, so the pictures, numbers and questions are different each time.</li>
-          <li>Stars follow the shared hub balance: multi-step tally charts, bar charts and questions earn effort towards full stars, plus a full completion bonus for finishing a ${sittingRounds()}-round sitting (follows your Sensory Profile sitting length).</li>
-          <li>He moves up a level after collecting ${minNeed}–${maxNeed} clean parts at his level. Mistakes never take stars away.</li>
-          <li>If two rounds in a row are hard (two or more mistakes each), the next round is quietly easier. His level stays the same, and those parts don't count towards the next level.</li>
-          <li>Now and then (about one round in six), when he's doing well, he gets a 🚀 challenge from the next level. Its clean parts count double towards moving up.</li>
-          <li>From level ${TWIST_FROM}, some rounds are 🔄 twists: he reads a bar chart and makes the tally chart.</li>
+          <li>Every round is made up fresh: a tally chart, a bar chart and two questions (or, in "Turn it round", a bar chart to read and a tally chart to make).</li>
+          <li>Moving on is the hub's shared ladder: 8 stages, each part of a round right first time counts. About 8 in 10 right moves him on; the harder questions (Altogether, How many more?, How many fewer?) open by themselves only when he's fluent, on different days.</li>
+          <li>Every new kind starts with its card and a short demo that plays by itself.</li>
+          <li>Stars follow the hub's effort points, plus a bonus for finishing a ${sittingRounds()}-round sitting (it follows the Sensory Profile's sitting length). Mistakes never take stars away.</li>
           <li>Question types he finds harder come up more often.</li>
-          <li>His level is saved with his stars, so the backup in My Stars keeps it too.</li>
         </ul>
         <p style="margin-top:12px"><a class="btn-secondary" href="../parent-report.html?game=maths%2Ftally-charts.html" style="text-decoration:none">📊 Open full parent report →</a></p>
       </section>
       <section class="g-sec">
-        <button type="button" class="text-btn${resetArmed ? ' confirm' : ''}" data-g="reset">${resetArmed ? 'Tap again to start again from level 1' : 'Start again from level 1'}</button>
+        <button type="button" class="text-btn${resetArmed ? ' confirm' : ''}" data-g="reset">${resetArmed ? 'Tap again to start again from stage 1' : 'Start again from stage 1'}</button>
         <p class="g-small">His stars in My Stars are kept.</p>
       </section>`;
   }
@@ -1931,6 +1912,7 @@
   $('#grown-btn').addEventListener('click', () => {
     levelChanged = false;
     resetArmed = false;
+    restartArmed = false;
     renderGrownups();
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   });
@@ -1938,7 +1920,9 @@
   dlg.addEventListener('close', () => {
     if (!levelChanged) return;
     levelChanged = false;
-    if ($('#summary').hidden) startRound(nextRound()); else renderSummary();
+    if (S.showHow) { S.showHow = false; runDemo(ladder.stage, () => nextItem()); return; }
+    if (S.restartRound) { S.restartRound = false; if (!S.done.questions) startRound(S.round, true); return; }
+    if ($('#summary').hidden) nextItem(); else renderSummary();
   });
   dlg.addEventListener('change', e => {
     if (e.target.id !== 'g-helpers') return;
@@ -1951,19 +1935,24 @@
     const b = e.target.closest('[data-g]');
     if (!b || b.disabled) return;
     const act = b.dataset.g;
-    if (act === 'down' || act === 'up') {
-      P.level = clamp(P.level + (act === 'up' ? 1 : -1), 1, TOP);
-      P.points = 0; P.struggle = 0;
-      saveProgress();
+    if (act === 'stage') {
+      ladder.moveTo(+b.dataset.n);
       levelChanged = true;
-    } else if (act === 'reset') {
+    } else if (act === 'easier' || act === 'harder') {
+      if (act === 'easier') ladder.easier(); else ladder.harder();
+      levelChanged = true;
+    } else if (act === 'show') {
+      S.showHow = true; levelChanged = true; dlg.close(); return;
+    } else if (act === 'restart-round') {
+      if (!restartArmed) { restartArmed = true; renderGrownups(); return; }
+      restartArmed = false; S.restartRound = true; levelChanged = true; dlg.close(); return;
       if (!resetArmed) {
         resetArmed = true;
         clearTimeout(resetTimer);
         resetTimer = setTimeout(() => { resetArmed = false; if (dlg.open) renderGrownups(); }, 3000);
       } else {
         resetArmed = false;
-        P = blankProgress();
+        ladder.restart();
         saveProgress();
         levelChanged = true;
       }
@@ -1988,7 +1977,7 @@
     }
     if (S.stepIdx < S.round.steps.length - 1) { S.stepIdx++; renderStep(); return; }
     if (S.session.rounds >= sittingRounds()) showSessionSummary();
-    else startRound(nextRound());
+    else nextItem();
   });
 
   hintBtn.addEventListener('click', showHint);
@@ -2036,7 +2025,7 @@
   function showSoundButton() {
     soundBtn.setAttribute('aria-pressed', String(soundOn));
     $('#sound-icon').textContent = soundOn ? '🔔' : '🔕';
-    $('#sound-text').textContent = soundOn ? 'Sounds on' : 'Sounds off';
+    $('#sound-text').textContent = soundOn ? 'Sound on' : 'Sound off';
   }
   soundBtn.addEventListener('click', () => {
     soundOn = !soundOn;
@@ -2045,22 +2034,6 @@
     playSound('tick');
   });
 
-  // Restart needs two taps, so a stray tap doesn't wipe his work
-  let restartTimer = 0;
-  const resetRestart = () => { restartBtn.classList.remove('confirm'); $('#restart-text').textContent = 'Restart round'; };
-  restartBtn.addEventListener('click', () => {
-    if (!restartBtn.classList.contains('confirm')) {
-      restartBtn.classList.add('confirm');
-      $('#restart-text').textContent = 'Tap again to restart';
-      clearTimeout(restartTimer);
-      restartTimer = setTimeout(resetRestart, 3000);
-      return;
-    }
-    clearTimeout(restartTimer);
-    resetRestart();
-    playSound('undo');
-    if (!S.done.questions) startRound(S.round, true);
-  });
 
   let resizeRaf = 0;
   window.addEventListener('resize', () => {
@@ -2070,12 +2043,238 @@
   // Redraw once the font has arrived, so chart labels measure correctly
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitTokens(); redrawCharts(); });
 
+  /* ============================================================
+     The hub frame (RULES.md §2 and §5): the Start card, a New-kind card with a demo
+     that plays by itself, the Next-stage card and the Expert card
+     ============================================================ */
+  const cardWrap = $('#tcardWrap'), demoBanner = $('#demoBanner'), demoShield = $('#demoShield');
+  const finger = $('#finger'), turnBtn = $('#turnBtn');
+  if (window.Ollie && Ollie.svg) $('#tcardOwl').innerHTML = Ollie.svg({ size: 84 });
+  let cardTimer = 0;
+
+  function showCard(o) {
+    clearTimeout(cardTimer);
+    const badge = $('#tcardBadge');
+    badge.hidden = !o.badge;
+    badge.textContent = o.badge || '';
+    $('#tcardTitle').textContent = o.title || '';
+    $('#tcardLine').textContent = o.line || '';
+    $('#tcardSmall').textContent = o.small || '';
+    const btn = $('#tcardBtn');
+    btn.hidden = !o.button;
+    btn.textContent = o.button || '';
+    btn.onclick = () => { hideCard(); o.onGo(); };
+    cardWrap.hidden = false;
+    if (o.auto) cardTimer = setTimeout(() => { hideCard(); o.onGo(); }, o.auto);
+    else btn.focus();
+  }
+  function hideCard() { clearTimeout(cardTimer); cardWrap.hidden = true; }
+
+  // What comes next: a card, or a round made from the ladder's plan
+  function nextItem() {
+    const plan = ladder.next();
+    if (plan.card === 'end') { ladder.newSitting(); nextItem(); return; }   // the game ends its own sittings
+    if (plan.card === 'expert') {
+      showCard({ title: 'Tallies expert! 🏆', line: 'You can do every kind of tally chart and bar chart.', button: 'Keep going', onGo: nextItem });
+      speak('Tallies expert!');
+      return;
+    }
+    if (plan.card) {
+      const stg = STAGE_LIST[plan.stage - 1];
+      const go = () => { ladder.shown(plan); nextItem(); };
+      if (stg.same && plan.card !== 'again') {   // a bigger version of a kind he knows: only the Next-stage card
+        showCard({ badge: '⬆️ Next stage!', title: stg.name, line: stg.line, small: `Stage ${plan.stage} of ${TOP}.`, button: 'Keep going', onGo: go });
+        speak('Next stage! ' + stg.line);
+        return;
+      }
+      const again = plan.card === 'again';
+      showCard({
+        badge: again ? '👀 Let’s watch it again' : '✨ New kind of puzzle!', title: stg.name, line: stg.line,
+        small: `Stage ${plan.stage} of ${TOP}. Watch me do the first one.`, auto: 4200,
+        onGo: () => runDemo(plan.stage, go),
+      });
+      speak((again ? 'Let’s watch it again. ' : 'New kind of puzzle! ') + stg.name + '.');
+      return;
+    }
+    startRound(makeRound(plan));
+  }
+
+  /* ---------- Demos: a pretend finger does a small, easy example; taps are ignored meanwhile ---------- */
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let demoRun = 0;
+  function stopIfOld(run) { if (run !== demoRun) throw new Error('demo stopped'); }
+  async function point(run, el) {
+    stopIfOld(run);
+    if (!el) return;
+    let r = el.getBoundingClientRect();
+    if (r.top < 70 || r.bottom > innerHeight - 140) {   // on a small screen, bring it into view first
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      await wait(450);
+      r = el.getBoundingClientRect();
+    }
+    finger.style.left = Math.round(r.left + r.width / 2) + 'px';
+    finger.style.top = Math.round(r.top + r.height / 2) + 'px';
+    await wait(750);
+    stopIfOld(run);
+    finger.classList.add('press');
+    await wait(160);
+    finger.classList.remove('press');
+  }
+  async function tell(run, text, ms) { stopIfOld(run); setMsg('info', text); speak(text); await wait(ms); }
+  const demoStep = () => { S.done[step()] = true; S.stepIdx++; renderStep(); };
+  const toQuestions = () => { S.round.steps.forEach(st => { if (st !== 'questions') S.done[st] = true; }); S.stepIdx = S.round.steps.length - 1; renderStep(); };
+  async function typeIn(run, el, value, onSet) { await point(run, el); el.value = String(value); onSet(String(value)); playSound('tick'); await wait(350); }
+  async function addMarks(run, i, n) {
+    for (let m = 0; m < n; m++) { await point(run, right.querySelector(`[data-act="add"][data-i="${i}"]`)); addMark(i, +1); }
+  }
+  async function writeTotals(run) {
+    const cats = S.round.cats;
+    for (let i = 0; i < cats.length; i++) {
+      await typeIn(run, right.querySelector(`input.num[data-i="${i}"]`), cats[i].n, v => { S.totals[i] = v; });
+    }
+  }
+  async function answerQ1(run) {
+    await typeIn(run, $('#q1-input'), q1Answer(), v => { S.q1 = v; });
+  }
+  async function answerQ2(run) {
+    const R = S.round, vals = R.cats.map(c => c.n);
+    if (R.q2.type === 'more' || R.q2.type === 'fewer') {
+      await typeIn(run, $('#q2-input'), vals[R.q2.big] - vals[R.q2.small], v => { S.q2 = v; });
+      return;
+    }
+    const i = vals.indexOf(R.q2.type === 'most' ? Math.max(...vals) : Math.min(...vals));
+    await point(run, right.querySelector(`.choice[data-i="${i}"]`));
+    S.q2 = i;
+    right.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+    playSound('tick');
+    await wait(400);
+  }
+  async function showChecked(run) {
+    await point(run, mainBtn);
+    playSound('correct');
+    await wait(500);
+  }
+
+  const DEMOS = {
+    async chart(run) {
+      startRound(makeRound({ stage: 1, step: 0 }, { counts: [2, 1], q2: { type: 'most' }, q1: { type: 'all' } }));
+      await tell(run, 'First I tap a picture, then I give it a tally mark.', 2600);
+      for (let k = 0; k < S.tokens.length; k++) {
+        const tok = left.querySelector(`.tok[data-k="${k}"]`);
+        await point(run, tok);
+        toggleToken(k, tok);
+        await addMarks(run, S.tokens[k].i, 1);
+      }
+      await tell(run, 'Then I count the marks and write how many.', 2400);
+      await writeTotals(run);
+      await showChecked(run);
+      demoStep();
+      await tell(run, 'Now the bar chart: one square for each one.', 2600);
+      for (let i = 0; i < S.round.cats.length; i++) {
+        for (let k = 1; k <= S.round.cats[i].n; k++) {
+          await point(run, right.querySelector(`[data-act="bar-up"][data-i="${i}"]`));
+          setBar(i, k);
+        }
+      }
+      await showChecked(run);
+      demoStep();
+      await tell(run, 'Last, I answer the questions from the bar chart.', 2600);
+      await answerQ1(run);
+      await answerQ2(run);
+      await showChecked(run);
+    },
+    async fewest(run) {
+      startRound(makeRound({ stage: 2, step: 0 }, { counts: [4, 2, 5], q2: { type: 'fewest' }, q1: { type: 'all' } }));
+      toQuestions();
+      await tell(run, 'Which has the fewest? I look for the shortest bar.', 3200);
+      await answerQ1(run);
+      await answerQ2(run);
+      await showChecked(run);
+    },
+    async fives(run) {
+      startRound(makeRound({ stage: 3, step: 0 }, { counts: [6, 3], q2: { type: 'most' }, q1: { type: 'all' } }));
+      await tell(run, 'Four marks go down. The fifth one goes across, like a gate.', 3200);
+      await addMarks(run, 0, 6);
+      await tell(run, 'A gate is 5. Five and one more makes 6.', 2800);
+      await typeIn(run, right.querySelector('input.num[data-i="0"]'), 6, v => { S.totals[0] = v; });
+    },
+    async twist(run) {
+      startRound(makeRound({ stage: 4, step: 0 }, { counts: [3, 5, 2], kind: 'twist', q2: { type: 'most' }, q1: { type: 'all' } }));
+      await tell(run, 'This time the bar chart is done. I read each bar and make the tally marks.', 3600);
+      for (let i = 0; i < S.round.cats.length; i++) await addMarks(run, i, S.round.cats[i].n);
+      await writeTotals(run);
+      await showChecked(run);
+    },
+    async pair(run) {
+      startRound(makeRound({ stage: 6, step: 0 }, { counts: [4, 3, 6], q1: { type: 'pair', a: 0, b: 2 }, q2: { type: 'most' } }));
+      toQuestions();
+      const c = S.round.cats;
+      await tell(run, `How many ${c[0].many} and ${c[2].many} altogether? I find both bars: ${c[0].n} and ${c[2].n}. Together they make ${c[0].n + c[2].n}.`, 4200);
+      await answerQ1(run);
+      await answerQ2(run);
+      await showChecked(run);
+    },
+    async more(run) {
+      startRound(makeRound({ stage: 7, step: 0 }, { counts: [7, 3, 5], q1: { type: 'all' }, q2: { type: 'more', big: 0, small: 1 } }));
+      toQuestions();
+      const c = S.round.cats;
+      await tell(run, `How many more ${c[0].many} than ${c[1].many}? I count up from ${c[1].n} to ${c[0].n}. That's ${c[0].n - c[1].n} more.`, 4400);
+      await answerQ1(run);
+      await answerQ2(run);
+      await showChecked(run);
+    },
+    async fewer(run) {
+      startRound(makeRound({ stage: 8, step: 0 }, { counts: [6, 2, 4], q1: { type: 'all' }, q2: { type: 'fewer', big: 0, small: 1 } }));
+      toQuestions();
+      const c = S.round.cats;
+      await tell(run, `How many fewer ${c[1].many} than ${c[0].many}? The difference between ${c[1].n} and ${c[0].n} is ${c[0].n - c[1].n}.`, 4400);
+      await answerQ1(run);
+      await answerQ2(run);
+      await showChecked(run);
+    },
+  };
+  DEMOS.four = DEMOS.fives;
+
+  async function runDemo(stageNo, after) {
+    const run = ++demoRun;
+    const stg = STAGE_LIST[stageNo - 1];
+    S.demo = true;
+    demoShield.hidden = false;
+    demoBanner.hidden = false;
+    demoBanner.className = 'demo-banner';
+    $('#demoText').innerHTML = '<b>👀 Watch me – this is a demo</b><small>You don’t need to press anything yet</small>';
+    turnBtn.hidden = true;
+    finger.hidden = false;
+    try { await DEMOS[stg.id](run); } catch (e) { if (run !== demoRun) return; }
+    if (run !== demoRun) return;
+    finger.hidden = true;
+    demoBanner.className = 'demo-banner turn';
+    $('#demoText').innerHTML = '<b>That’s how you do it. Now it’s your turn!</b>';
+    speak('That’s how you do it. Now it’s your turn!');
+    turnBtn.hidden = false;
+    turnBtn.focus();
+    turnBtn.onclick = () => {
+      demoBanner.hidden = true;
+      demoShield.hidden = true;
+      S.demo = false;
+      after();
+    };
+  }
+
   // A small hook so the game can be tested automatically; it changes nothing on its own
-  window.countingAdventure = { progress: () => JSON.parse(JSON.stringify(P)), round: () => S.round, stepIndex: () => S.stepIdx, LADDER, nextRound };
+  window.talliesGame = window.countingAdventure = {
+    ladder, progress: () => JSON.parse(JSON.stringify(P)), round: () => S.round, stepIndex: () => S.stepIdx,
+    STAGE_LIST, makeRound, nextItem, runDemo,
+  };
 
   applyHelpers();
   showSoundButton();
-  startSession();
+  // The Start card: one big Start button (it also lets sound and voice play)
+  showCard({
+    title: '📊 Tallies and Bar Charts',
+    line: 'Count pictures with tally marks, colour bar charts, and answer questions about them.',
+    button: 'Start', onGo: startSession,
+  });
 })();
 </script>
 </body>
