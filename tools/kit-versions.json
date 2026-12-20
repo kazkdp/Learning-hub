@@ -5,12 +5,13 @@
   "kit/curriculum.js": 13,
   "kit/guard.js": 1,
   "kit/ladder.js": 6,
-  "kit/coach.js": 6,
+  "kit/coach.js": 7,
   "kit/ollie.js": 2,
   "kit/art/cast.js": 1,
   "kit/art/things.js": 1,
   "kit/art/friends.js": 1,
   "kit/kit.css": 10,
   "kit/ui.css": 2,
-  "kit/nightsky.css": 1
+  "kit/nightsky.css": 2,
+  "kit/topbar.css": 1
 }

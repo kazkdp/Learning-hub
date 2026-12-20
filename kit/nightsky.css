@@ -11,7 +11,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* The hub's star bar (56px) sits above the page and adds 56px to the body's top padding,
+    /* The hub top bar (kit/topbar.css, fixed) sits above the page and kit/topbar.css pads the body by its height,
        so everything below is sized from the body (100%), never from the window height. */
     html, body {
       margin: 0;
@@ -720,6 +720,11 @@
     .grownups-dock.open .grownups-panel {
       display: flex;
     }
+
+    /* In the hub's top bar (kit/topbar.css): the 👪 button is a normal bar button and the panel opens under it,
+       on the right, in the night-sky colours. */
+    .topbar .grownups-dock { position: relative; top: auto; left: auto; z-index: auto; flex: none; }
+    .topbar .grownups-dock .grownups-panel { top: calc(100% + 10px); left: auto; right: 0; text-align: left; }
 
     .gp-title {
       font-weight: 800;

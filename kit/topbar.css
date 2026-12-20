@@ -1,0 +1,91 @@
+/* Learning Hub – the one top bar every game uses (kit/topbar.css). RULES.md §2.1.
+   Load it after the game's own look (kit.css or nightsky.css). The markup, in this order:
+
+   <header class="topbar" id="topbar">
+     <a class="btn-home" href="../index.html"><span aria-hidden="true">🏠</span><span class="bar-label">Home</span></a>
+     <a class="btn-tool" href="./"><span aria-hidden="true">🔢</span><span class="bar-label">Maths</span></a>
+     <div class="game-id"><h1 class="topbar-title">🕐 Time Studio</h1><span class="stage-line" id="stageLine"></span></div>
+     <button type="button" class="btn-tool" id="soundBtn"><span class="ico">🔔</span><span class="tool-text">Sound on</span></button>
+     <button type="button" class="btn-tool" id="gpBtn" data-grownups><span class="ico">👪</span><span class="tool-text">Grown-ups</span></button>
+   </header>
+
+   kit/stars.js adds the ⭐ button at the end and keeps --bar-h (the bar's height) up to date.
+   A full-screen game adds class="topbar is-fixed": the bar is fixed to the top and the body starts below it.
+   Nothing else goes in the bar: no stage dots, menus or extra buttons (they go in the game or the 👪 panel). */
+
+.topbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 64px;
+  padding: 8px 14px;
+  background: #ffffff;
+  border-bottom: 2px solid #edf2f7;
+  box-shadow: 0 8px 24px rgba(31, 41, 55, 0.08);
+  font-family: 'Quicksand', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 600;
+  color: #1f2937;
+  position: relative;
+  z-index: 50;
+  flex: none;
+}
+.topbar.is-fixed { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
+body:has(> .topbar.is-fixed) { padding-top: var(--bar-h, 64px) !important; }
+
+.topbar .btn-home,
+.topbar .btn-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  min-height: 46px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  border: 2px solid #dbe4ea;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.topbar .btn-home { background: #eaf4ed; color: #1b4332; border-color: #c7e6d2; }
+.topbar .btn-home:hover { background: #dcefe3; }
+.topbar .btn-tool { background: #f4f7fa; color: #586776; }
+.topbar .btn-tool:hover { background: #e9eff4; color: #1f2937; }
+.topbar .btn-tool[aria-pressed="false"] { opacity: 0.85; }
+.topbar .ico { font-size: 1.1rem; }
+
+.topbar .game-id { margin-right: auto; display: flex; flex-direction: column; min-width: 0; }
+.topbar .topbar-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #2d6a4f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar .stage-line {
+  color: #586776;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar .stage-line:empty { display: none; }
+.topbar :focus-visible { outline: 4px solid #4c8bf5; outline-offset: 2px; }
+
+@media (max-width: 1100px) { .topbar .tool-text { display: none; } }
+@media (max-width: 820px), (max-height: 560px) { .topbar .stage-line { display: none; } }
+@media (max-width: 640px) {
+  .topbar { gap: 6px; padding: 6px 8px; min-height: 58px; }
+  .topbar .bar-label { display: none; }
+  .topbar .btn-home, .topbar .btn-tool { padding: 6px 10px; min-height: 44px; }
+  .topbar .topbar-title { font-size: 1.05rem; }
+}

@@ -1094,7 +1094,7 @@
     shadow.appendChild(ui.bar);
 
     if (slot) { slot.textContent = ''; slot.appendChild(host); }
-    else if (ui.topbar) ui.topbar.appendChild(host);
+    else if (ui.topbar) { ui.topbar.appendChild(host); watchBarHeight(ui.topbar); }
     else { html.insertBefore(host, document.body); padBody(); }
     html.insertBefore(fxHost, document.body);
     var d0 = readStore();
@@ -1204,6 +1204,20 @@
         clearPlanOverlay();
       }
     } catch (e) {}
+  }
+
+  /* A game's own top bar (kit/topbar.css): keep --bar-h at the bar's bottom edge, so full-screen games and
+     cards can sit just below it however tall it is (one line, or two on a narrow phone). */
+  function watchBarHeight(bar) {
+    function set() {
+      try {
+        var h = Math.max(0, Math.round(bar.getBoundingClientRect().bottom));
+        document.documentElement.style.setProperty('--bar-h', h + 'px');
+      } catch (e) {}
+    }
+    set();
+    if (window.ResizeObserver) { try { new ResizeObserver(set).observe(bar); } catch (e) {} }
+    window.addEventListener('resize', set);
   }
 
   function padBody() {

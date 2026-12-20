@@ -11,6 +11,7 @@
    The page needs these ids: startCard startBtn · newKindCard newKindBadge newKindTitle newKindLine newKindSmall ·
    endCard endTitle endLine keepGoingBtn · turnBtn · demoBanner · finger · grownupsDock grownupsBtn gpStatus gpRule
    gpJump gpUndoJump gpStages gpEasier gpHarder gpShow gpSounds gpVoice gpSkills gpReset. (kit/nightsky.css styles them.)
+   The 👪 corner (grownupsDock with grownupsBtn) sits in the game's top bar (kit/topbar.css), with a soundBtn beside it.
 
    const coach = Coach.create({
      ladder: () => ladder,                 // the game's Ladder (a function: it may be made later)
@@ -264,6 +265,16 @@
       if (reset && reset.parentNode) panel.insertBefore(wrap, reset.parentNode);
       else panel.appendChild(wrap);
     }
+    /* The top bar's sound button (kit/topbar.css, id soundBtn): one switch for sounds and voice together,
+       the same as in every other game. The 👪 panel can still switch them one at a time. */
+    function drawSoundBtn() {
+      var btn = document.getElementById('soundBtn');
+      if (!btn) return;
+      var on = soundsOn() || voiceOn();
+      btn.innerHTML = '<span class="ico" aria-hidden="true">' + (on ? '🔔' : '🔕') + '</span><span class="tool-text">' + (on ? 'Sound on' : 'Sound off') + '</span>';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
     function updatePanel() {
       var lad = L();
       if (!lad) return;
@@ -299,6 +310,9 @@
       document.querySelectorAll('#gpStages .gp-btn').forEach(function (btn) {
         btn.classList.toggle('active', Number(btn.dataset.stage) === lad.stage);
       });
+      drawSoundBtn();
+      var stageLine = document.getElementById('stageLine');
+      if (stageLine && L() && L().label) stageLine.textContent = L().label();
       $('gpSounds').textContent = 'Sounds: ' + (soundsOn() ? 'on' : 'off');
       $('gpSounds').classList.toggle('active', soundsOn());
       $('gpVoice').textContent = 'Voice: ' + (voiceOn() ? 'on' : 'off');
@@ -358,6 +372,17 @@
       $('gpUndoJump').addEventListener('click', function () { L().undoJump(); restart(); });
       $('gpShow').addEventListener('click', function () { closePanel(); hideAllCards(); if (o.onShowHow) o.onShowHow(L().stage); });
       $('gpSounds').addEventListener('click', function () { if (window.Kit) Kit.setting('sounds', !soundsOn()); updatePanel(); });
+      var soundBtn = document.getElementById('soundBtn');
+      if (soundBtn) {
+        soundBtn.addEventListener('click', function () {
+          var on = !(soundsOn() || voiceOn());
+          if (window.Kit) { Kit.setting('sounds', on); Kit.setting('readAloud', on); }
+          if (!on && window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) {} }
+          if (!on && window.Kit && Kit.stopSpeaking) { try { Kit.stopSpeaking(); } catch (e) {} }
+          updatePanel();
+        });
+        drawSoundBtn();
+      }
       $('gpVoice').addEventListener('click', function () {
         if (window.Kit) Kit.setting('readAloud', !voiceOn());
         if (!voiceOn()) {
