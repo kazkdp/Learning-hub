@@ -13,12 +13,48 @@
   <script src="../kit/curriculum.js?v=13"></script>
   <script src="../kit/guard.js?v=1"></script>
   <script src="../kit/ladder.js?v=6"></script>
-  <script src="../kit/coach.js?v=6"></script>
+  <script src="../kit/coach.js?v=7"></script>
   <!-- Made by another AI as "Visual Math Sandbox"; joined to the hub's stars.js on 15 Nov 2026.
        22 Nov 2026: rebuilt on the hub's ladder (kit/ladder.js) – 12 stages, one new idea at a time. -->
-  <link rel="stylesheet" href="../kit/nightsky.css?v=1">
+  <link rel="stylesheet" href="../kit/nightsky.css?v=2">
+  <link rel="stylesheet" href="../kit/topbar.css?v=1">
 </head>
 <body>
+  <header class="topbar is-fixed" id="topbar">
+    <a class="btn-home" href="../index.html"><span aria-hidden="true">🏠</span><span class="bar-label">Home</span></a>
+    <a class="btn-tool" href="./"><span aria-hidden="true">🔢</span><span class="bar-label">Maths</span></a>
+    <div class="game-id"><h1 class="topbar-title">➕ Addition</h1><span class="stage-line" id="stageLine"></span></div>
+    <button type="button" class="btn-tool" id="soundBtn" aria-label="Sounds and voice on or off"><span class="ico" aria-hidden="true">🔔</span><span class="tool-text">Sound on</span></button>
+    <div id="grownupsDock" class="grownups-dock">
+      <button type="button" id="grownupsBtn" class="btn-tool" data-grownups aria-label="For grown-ups (press and hold)" aria-expanded="false" title="For grown-ups: press and hold"><span class="ico" aria-hidden="true">👪</span><span class="tool-text">Grown-ups</span></button>
+      <div id="grownupsPanel" class="grownups-panel" role="dialog" aria-label="For grown-ups">
+        <p class="gp-title">&#128106; For grown-ups</p>
+        <p id="gpStatus" class="gp-status"></p>
+        <p id="gpRule" class="gp-note"></p>
+        <p id="gpJump" class="gp-note"></p>
+        <div class="gp-row"><button type="button" class="gp-btn" id="gpUndoJump" hidden>Undo the last jump</button></div>
+        <p class="gp-label">Move to a stage (it starts at its first step, then the game decides again)</p>
+        <div class="gp-row" id="gpStages"></div>
+        <p class="gp-label">This stage</p>
+        <div class="gp-row">
+          <button type="button" class="gp-btn" id="gpEasier">Easier step</button>
+          <button type="button" class="gp-btn" id="gpHarder">Harder step</button>
+          <button type="button" class="gp-btn" id="gpShow">Show how to play</button>
+        </div>
+        <p class="gp-label">Sound (the same switches as the rest of the hub)</p>
+        <div class="gp-row">
+          <button type="button" class="gp-btn" id="gpSounds">Sounds: on</button>
+          <button type="button" class="gp-btn" id="gpVoice">Voice: on</button>
+        </div>
+        <p class="gp-label">What he finds easy and harder</p>
+        <ul id="gpSkills" class="gp-skills"></ul>
+        <div class="gp-row">
+          <button type="button" class="gp-btn" id="gpReset">Start again from stage 1</button>
+        </div>
+        <p class="gp-note">Stars are never taken away. Each sum right first time is a star; a sum is missed if too many balls go in or the first answer typed is wrong.</p>
+      </div>
+    </div>
+  </header>
   <!-- Ambient Background Pools -->
   <div class="ambient-layer" aria-hidden="true">
     <div class="light-pool pool-blue"></div>
@@ -110,35 +146,6 @@
     </div>
 
     <!-- 4. GROWN-UPS BUTTON AND PANEL -->
-    <div id="grownupsDock" class="grownups-dock">
-      <button type="button" id="grownupsBtn" class="grownups-btn" data-grownups aria-label="For grown-ups (press and hold)" aria-expanded="false" title="For grown-ups: press and hold">&#128106;</button>
-      <div id="grownupsPanel" class="grownups-panel" role="dialog" aria-label="For grown-ups">
-        <p class="gp-title">&#128106; For grown-ups</p>
-        <p id="gpStatus" class="gp-status"></p>
-        <p id="gpRule" class="gp-note"></p>
-        <p id="gpJump" class="gp-note"></p>
-        <div class="gp-row"><button type="button" class="gp-btn" id="gpUndoJump" hidden>Undo the last jump</button></div>
-        <p class="gp-label">Move to a stage (it starts at its first step, then the game decides again)</p>
-        <div class="gp-row" id="gpStages"></div>
-        <p class="gp-label">This stage</p>
-        <div class="gp-row">
-          <button type="button" class="gp-btn" id="gpEasier">Easier step</button>
-          <button type="button" class="gp-btn" id="gpHarder">Harder step</button>
-          <button type="button" class="gp-btn" id="gpShow">Show how to play</button>
-        </div>
-        <p class="gp-label">Sound (the same switches as the rest of the hub)</p>
-        <div class="gp-row">
-          <button type="button" class="gp-btn" id="gpSounds">Sounds: on</button>
-          <button type="button" class="gp-btn" id="gpVoice">Voice: on</button>
-        </div>
-        <p class="gp-label">What he finds easy and harder</p>
-        <ul id="gpSkills" class="gp-skills"></ul>
-        <div class="gp-row">
-          <button type="button" class="gp-btn" id="gpReset">Start again from stage 1</button>
-        </div>
-        <p class="gp-note">Stars are never taken away. Each sum right first time is a star; a sum is missed if too many balls go in or the first answer typed is wrong.</p>
-      </div>
-    </div>
 
     <!-- 5. CARDS -->
     <div id="startCard" class="overlay" role="dialog" aria-label="Addition">

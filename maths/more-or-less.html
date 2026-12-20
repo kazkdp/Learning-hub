@@ -13,9 +13,10 @@
   <script src="../kit/curriculum.js?v=13"></script>
   <script src="../kit/guard.js?v=1"></script>
   <script src="../kit/ladder.js?v=6"></script>
-  <script src="../kit/coach.js?v=6"></script>
+  <script src="../kit/coach.js?v=7"></script>
   <!-- Made by another AI as "Visual Quantity Sandbox - More or Less"; joined to the hub's stars.js and re-levelled on 15 Nov 2026. -->
-  <link rel="stylesheet" href="../kit/nightsky.css?v=1">
+  <link rel="stylesheet" href="../kit/nightsky.css?v=2">
+  <link rel="stylesheet" href="../kit/topbar.css?v=1">
   <style>
     /* More or Less's own look (the trays, the question in the middle, the buttons). The rest is kit/nightsky.css. */
     /* 28 Nov 2026: "The same" (stage 6), the numbers on the groups (stage 7) and the balls fading away */
@@ -648,16 +649,7 @@
       100% { transform: translateY(0) scale(1); opacity: 1; }
     }
 
-    /* Here the grown-ups button sits bottom left, clear of the two groups, and the panel opens upwards */
-    .grownups-dock {
-      top: auto;
-      bottom: max(14px, env(safe-area-inset-bottom));
-    }
-
-    .grownups-panel {
-      top: auto;
-      bottom: 56px;
-    }
+    /* The grown-ups button is in the top bar now (kit/topbar.css); its panel opens below it (kit/nightsky.css). */
 
     .demo-banner {
       top: 4px;
@@ -704,6 +696,41 @@
   </style>
 </head>
 <body>
+  <header class="topbar is-fixed" id="topbar">
+    <a class="btn-home" href="../index.html"><span aria-hidden="true">🏠</span><span class="bar-label">Home</span></a>
+    <a class="btn-tool" href="./"><span aria-hidden="true">🔢</span><span class="bar-label">Maths</span></a>
+    <div class="game-id"><h1 class="topbar-title">⚖️ More or Less</h1><span class="stage-line" id="stageLine"></span></div>
+    <button type="button" class="btn-tool" id="soundBtn" aria-label="Sounds and voice on or off"><span class="ico" aria-hidden="true">🔔</span><span class="tool-text">Sound on</span></button>
+    <div id="grownupsDock" class="grownups-dock">
+      <button type="button" id="grownupsBtn" class="btn-tool" data-grownups aria-label="For grown-ups (press and hold)" aria-expanded="false" title="For grown-ups: press and hold"><span class="ico" aria-hidden="true">👪</span><span class="tool-text">Grown-ups</span></button>
+      <div id="grownupsPanel" class="grownups-panel" role="dialog" aria-label="For grown-ups">
+        <p class="gp-title">&#128106; For grown-ups</p>
+        <p id="gpStatus" class="gp-status"></p>
+        <p id="gpRule" class="gp-note"></p>
+        <p id="gpJump" class="gp-note"></p>
+        <div class="gp-row"><button type="button" class="gp-btn" id="gpUndoJump" hidden>Undo the last jump</button></div>
+        <p class="gp-label">Move to a stage (it starts at its first step, then the game decides again)</p>
+        <div class="gp-row" id="gpStages"></div>
+        <p class="gp-label">This stage</p>
+        <div class="gp-row">
+          <button type="button" class="gp-btn" id="gpEasier">Easier step</button>
+          <button type="button" class="gp-btn" id="gpHarder">Harder step</button>
+          <button type="button" class="gp-btn" id="gpShow">Show how to play</button>
+        </div>
+        <p class="gp-label">Sound (the same switches as the rest of the hub)</p>
+        <div class="gp-row">
+          <button type="button" class="gp-btn" id="gpSounds">Sounds: on</button>
+          <button type="button" class="gp-btn" id="gpVoice">Voice: on</button>
+        </div>
+        <p class="gp-label">What he finds easy and harder</p>
+        <ul id="gpSkills" class="gp-skills"></ul>
+        <div class="gp-row">
+          <button type="button" class="gp-btn" id="gpReset">Start again from stage 1</button>
+        </div>
+        <p class="gp-note">Stars are never taken away. Each question right first time is a star; it is missed if the first group tapped is wrong.</p>
+      </div>
+    </div>
+  </header>
   <!-- Ambient Background Pools -->
   <div class="ambient-layer" aria-hidden="true">
     <div id="topPromptAura" class="light-pool pool-top-aura"></div>
@@ -751,35 +778,6 @@
     </div>
 
     <!-- 4. GROWN-UPS BUTTON AND PANEL -->
-    <div id="grownupsDock" class="grownups-dock">
-      <button type="button" id="grownupsBtn" class="grownups-btn" data-grownups aria-label="For grown-ups (press and hold)" aria-expanded="false" title="For grown-ups: press and hold">&#128106;</button>
-      <div id="grownupsPanel" class="grownups-panel" role="dialog" aria-label="For grown-ups">
-        <p class="gp-title">&#128106; For grown-ups</p>
-        <p id="gpStatus" class="gp-status"></p>
-        <p id="gpRule" class="gp-note"></p>
-        <p id="gpJump" class="gp-note"></p>
-        <div class="gp-row"><button type="button" class="gp-btn" id="gpUndoJump" hidden>Undo the last jump</button></div>
-        <p class="gp-label">Move to a stage (it starts at its first step, then the game decides again)</p>
-        <div class="gp-row" id="gpStages"></div>
-        <p class="gp-label">This stage</p>
-        <div class="gp-row">
-          <button type="button" class="gp-btn" id="gpEasier">Easier step</button>
-          <button type="button" class="gp-btn" id="gpHarder">Harder step</button>
-          <button type="button" class="gp-btn" id="gpShow">Show how to play</button>
-        </div>
-        <p class="gp-label">Sound (the same switches as the rest of the hub)</p>
-        <div class="gp-row">
-          <button type="button" class="gp-btn" id="gpSounds">Sounds: on</button>
-          <button type="button" class="gp-btn" id="gpVoice">Voice: on</button>
-        </div>
-        <p class="gp-label">What he finds easy and harder</p>
-        <ul id="gpSkills" class="gp-skills"></ul>
-        <div class="gp-row">
-          <button type="button" class="gp-btn" id="gpReset">Start again from stage 1</button>
-        </div>
-        <p class="gp-note">Stars are never taken away. Each question right first time is a star; it is missed if the first group tapped is wrong.</p>
-      </div>
-    </div>
 
     <!-- 5. CARDS -->
     <div id="startCard" class="overlay" role="dialog" aria-label="More or Less">
