@@ -699,7 +699,17 @@
     else if (mode === 'longer') pick = shuffle(range(91, 100)).slice(0, ROUND_SIZE);
     else if (mode === 'newMix') pick = shuffle(notDoneFirst(range(51, 90), 8).concat(notDoneFirst(range(91, 100), 2)));
     else if (mode === 'random') pick = shuffle(idsOf(stories)).slice(0, ROUND_SIZE);
-    else { mode = 'smart'; pick = notDoneFirst(idsOf(stories), ROUND_SIZE); }
+    else {
+      // Next 10 new stories, easiest school year first, so a new child starts with the short Year 1 stories
+      // (RULES.md §4: a very gradual start). Within a year the order is shuffled; finished stories come last.
+      mode = 'smart';
+      const BAND_ORDER = ['eyfs', 'y1', 'y2', 'y3', 'y4', 'y5', 'y6'];
+      const rank = id => { const i = BAND_ORDER.indexOf(bandForStory(storyById(id))); return i < 0 ? 99 : i; };
+      const byBand = list => shuffle(list).sort((a, b) => rank(a) - rank(b));
+      const all = idsOf(stories);
+      pick = byBand(all.filter(id => !seen.has(id))).concat(shuffle(all.filter(id => seen.has(id)))).slice(0, ROUND_SIZE);
+      pick = shuffle(pick);
+    }
     const now = new Date().toISOString();
     P.round = { id: now, startedAt: now, mode, ids: pick, at: 0, stars: 0, items: [], prog: {} };
     pick.forEach(id => { P.round.prog[id] = freshStoryProgress(storyById(id)); });
