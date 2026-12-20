@@ -703,7 +703,7 @@
     var skillMap = {};
     var recentAll = [];
     var totalTried = 0, totalFirst = 0, totalImpulsive = 0, totalHints = 0;
-    var resultsPrompted = 0, memPrompted = 0;
+    var resultsPrompted = 0, analyticsPrompted = 0, memPrompted = 0;
     var msSum = 0, msCount = 0;
     var daySet = {};
     var recentErrors = [];
@@ -724,7 +724,7 @@
       if (analyticsAll.weekly && typeof analyticsAll.weekly === 'object') {
         Object.keys(analyticsAll.weekly).forEach(function (wk) {
           var w = analyticsAll.weekly[wk];
-          if (w) weeklyMap[wk] = { t: Number(w.t) || 0, f: Number(w.f) || 0, imp: Number(w.imp) || 0 };
+          if (w) weeklyMap[wk] = { t: Number(w.t) || 0, f: Number(w.f) || 0, imp: Number(w.imp) || 0, prompted: Number(w.prompted) || 0 };
         });
       }
       if (Array.isArray(analyticsAll.errors)) {
@@ -741,6 +741,7 @@
             recent: Array.isArray(v.recent) ? v.recent.slice(-20) : [],
             hints: Number(v.hints) || 0,
             imp: Number(v.imp) || 0,
+            prompted: Number(v.prompted) || 0,
             msSum: Number(v.msSum) || 0,
             msCount: Number(v.msCount) || 0
           };
@@ -748,6 +749,7 @@
           totalFirst += skillMap[sk].f;
           totalImpulsive += skillMap[sk].imp;
           totalHints += skillMap[sk].hints;
+          analyticsPrompted += skillMap[sk].prompted;
           msSum += skillMap[sk].msSum;
           msCount += skillMap[sk].msCount;
         });
@@ -762,11 +764,12 @@
         if (String(r.finishedAt) > lastPlayedAt) lastPlayedAt = String(r.finishedAt);
         var wk = weekKey(r.finishedAt);
         if (wk && usedResultsForSkills) {
-          var w = weeklyMap[wk] || (weeklyMap[wk] = { t: 0, f: 0, imp: 0 });
+          var w = weeklyMap[wk] || (weeklyMap[wk] = { t: 0, f: 0, imp: 0, prompted: 0 });
           if (Array.isArray(r.items) && r.items.length) {
             r.items.forEach(function (it) {
               if (!it) return;
               if (it.impulsive) { w.imp++; return; }
+              if (it.support === 'prompted' || it.support === 'assisted') { w.prompted = (w.prompted || 0) + 1; return; }
               w.t++;
               if (it.firstTry) w.f++;
             });
@@ -780,12 +783,14 @@
         if (!it) return;
         var ok = !!it.firstTry;
         var imp = !!it.impulsive;
-        if (it.support === 'prompted') resultsPrompted++;
-        if (!imp) recentAll.push(ok ? 1 : 0);
+        var sup = it.support === 'prompted' || it.support === 'assisted';
+        if (sup) resultsPrompted++;
+        if (!imp && !sup) recentAll.push(ok ? 1 : 0);
         if (usedResultsForSkills) {
           var skName = it.type || 'Other';
-          var sm = skillMap[skName] || (skillMap[skName] = { name: skName, t: 0, f: 0, recent: [], hints: 0, imp: 0, msSum: 0, msCount: 0 });
+          var sm = skillMap[skName] || (skillMap[skName] = { name: skName, t: 0, f: 0, recent: [], hints: 0, imp: 0, prompted: 0, msSum: 0, msCount: 0 });
           if (imp) { sm.imp++; totalImpulsive++; return; }
+          if (sup) { sm.prompted = (sm.prompted || 0) + 1; return; }
           sm.t++; totalTried++;
           if (ok) { sm.f++; totalFirst++; }
           sm.recent.push(ok ? 1 : 0);
@@ -1050,7 +1055,7 @@
     var curStageObj = stages.filter(function (x) { return x.current; })[0] || null;
     var masteredCount = stages.filter(function (x) { return x.state.rank >= 5; }).length;
     var isPlacing = !!(prog && prog.placing);
-    var totalPrompted = Math.max(memPrompted, resultsPrompted);
+    var totalPrompted = Math.max(memPrompted, resultsPrompted, analyticsPrompted);
     var promptNote = '';
     if (totalPrompted >= 5 && (totalTried === 0 || totalPrompted / (totalTried + totalPrompted) >= 0.3)) {
       promptNote = 'Completed ' + totalPrompted + ' items with a gentle clue or prompt — try pausing a few extra seconds before stepping in to help build independent recall.';
@@ -1474,6 +1479,7 @@
         r.items.forEach(function (it) {
           if (!it) return;
           if (it.impulsive) { weekImpulsive++; return; }
+          if (it.support === 'prompted' || it.support === 'assisted') return;
           weekTried++;
           if (it.firstTry) weekFirst++;
         });
@@ -1790,6 +1796,7 @@
         r.items.forEach(function (it) {
           if (!it) return;
           if (it.impulsive) { imp++; return; }
+          if (it.support === 'prompted' || it.support === 'assisted') return;
           t++;
           if (it.firstTry) f++;
         });
@@ -2190,7 +2197,7 @@
   }
 
   var api = {
-    version: 7,
+    version: 8,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

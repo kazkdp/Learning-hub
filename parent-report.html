@@ -6,457 +6,182 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
   <title>Parent Report – Learning Hub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="kit/ui.css?v=2">
   <style>
-    :root {
-      --canvas: #f8fafc;
-      --surface: #ffffff;
-      --surface-soft: #f1f5f9;
-      --ink: #0f172a;
-      --muted: #475569;
-      --subtle: #64748b;
-      --line: #e2e8f0;
-      --line-strong: #cbd5e1;
-      --accent: #1b4332;
-      --accent-mid: #2d6a4f;
-      --accent-soft: #ecfdf5;
-      --good: #15803d;
-      --good-bg: #f0fdf4;
-      --warn: #b45309;
-      --warn-bg: #fffbeb;
-      --alert: #b91c1c;
-      --alert-bg: #fef2f2;
-      --info: #1d4ed8;
-      --info-bg: #eff6ff;
-      --radius: 12px;
-      --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
     [hidden] { display: none !important; }
-
-    body {
-      font-family: var(--font);
-      font-size: 15px;
-      line-height: 1.55;
-      color: var(--ink);
-      background: var(--canvas);
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: var(--accent-mid); text-decoration: none; }
+    a { color: var(--lh-accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    button { font-family: inherit; }
-    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
-    .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .num { font-variant-numeric: tabular-nums; }
 
-    /* ---------- Top Bar (3-zone contract) ---------- */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
+    /* Page layout & section rhythm */
+    .pr-head {
+      margin: 4px 0 20px;
     }
-    .topbar-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 12px 24px;
+    .pr-head h1 {
+      margin: 4px 0 0;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+    .pr-sub {
+      margin: 6px 0 0;
+      color: var(--lh-ink-soft);
+      max-width: 70ch;
+      font-size: 0.94rem;
+    }
+    .pr-meta-line {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      flex-shrink: 0;
-      text-decoration: none;
-    }
-    .brand:hover { text-decoration: none; color: var(--accent-mid); }
-    .topnav {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      overflow-x: auto;
-    }
-    .topnav a, .topnav button {
-      background: none;
-      border: none;
-      padding: 6px 2px;
-      font-size: 14px;
+      gap: 6px 10px;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      border-bottom: 2px solid transparent;
+      color: var(--lh-ink-muted);
     }
-    .topnav a:hover, .topnav button:hover { color: var(--ink); text-decoration: none; }
-    .topnav .is-active { color: var(--accent); border-bottom-color: var(--accent); }
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
+    .pr-section {
+      margin-top: 26px;
+      scroll-margin-top: 76px;
     }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 16px;
-      min-height: 40px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink);
-      text-decoration: none;
-      transition: background 140ms ease, border-color 140ms ease;
-    }
-    .btn:hover { background: var(--surface-soft); text-decoration: none; }
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--accent-mid); border-color: var(--accent-mid); color: #fff; }
-    .btn-subtle {
-      background: transparent;
-      border-color: transparent;
-      color: var(--muted);
-      padding-inline: 10px;
-    }
-    .btn-subtle:hover { background: var(--surface-soft); color: var(--ink); }
-
-    /* ---------- Page Shell ---------- */
-    .shell {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 28px 24px 64px;
-    }
-
-    .page-head {
+    .pr-section-head {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 10px 16px;
+      margin-bottom: 12px;
     }
-    .page-head h1 {
+    .pr-section-head h2 {
       margin: 0;
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      text-wrap: balance;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
     }
-    .page-sub {
-      margin: 6px 0 0;
-      color: var(--muted);
-      max-width: 68ch;
-      font-size: 15px;
+    .pr-section-head h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
     }
-    .meta-line {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--subtle);
-      margin-bottom: 6px;
+    .pr-note {
+      margin: 2px 0 0;
+      font-size: 0.86rem;
+      color: var(--lh-ink-soft);
     }
 
-    /* ---------- Sections & Flat Single-Elevation Panels ---------- */
-    .section {
-      margin-top: 32px;
-      scroll-margin-top: 72px;
-    }
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .section-head h2 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .section-note {
-      margin: 0;
-      font-size: 13px;
-      color: var(--subtle);
+    /* Compact inline action button built on .lh-btn */
+    .pr-btn-sm {
+      min-height: 34px;
+      padding: 0 12px;
+      font-size: 0.82rem;
     }
 
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-    }
-
-    /* ---------- 4-Column Metric Strip ---------- */
+    /* Grids (all children min-width: 0 to prevent mobile overflow) */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
+      align-items: stretch;
     }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px 18px;
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
     }
-    .kpi-label {
-      font-size: 13px;
-      color: var(--subtle);
-      font-weight: 500;
+    .aet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
-    .kpi-value {
-      margin-top: 6px;
-      font-size: 26px;
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      color: var(--ink);
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
     }
-    .kpi-sub {
-      margin-top: 4px;
-      font-size: 13px;
-      color: var(--muted);
+    .kpi-grid > *,
+    .story-grid > *,
+    .split-2 > *,
+    .aet-grid > *,
+    .tips-grid > *,
+    .pr-section {
+      min-width: 0;
     }
 
-    /* ---------- GCSE Curriculum Spine (11-Band Rail) ---------- */
-    .pathway-list {
+    /* Slim summary strip (.lh-card with 4 balanced stat cells + .lh-chip pills) */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .summary-cell {
+      padding: 14px 18px;
+      border-right: 1px solid var(--lh-border);
       display: flex;
       flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+      gap: 6px;
+      min-width: 0;
     }
-    .pathway-row {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--line);
-    }
-    .pathway-row:last-child { border-bottom: none; }
-    .pathway-top {
+    .summary-cell:last-child { border-right: none; }
+    .summary-top {
       display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .pathway-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .pathway-subject {
-      font-size: 13px;
-      color: var(--subtle);
-      margin-right: 6px;
-      font-weight: 600;
-    }
-    .pathway-status {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .band-rail {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 4px;
-      margin: 10px 0 12px;
-    }
-    .band-rail-primary {
-      grid-template-columns: repeat(8, minmax(0, 1fr));
-    }
-    .senco-details {
-      margin-top: 32px;
-      scroll-margin-top: 72px;
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius);
-    }
-    .senco-summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 18px 22px;
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px 16px;
-      user-select: none;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .senco-summary::-webkit-details-marker { display: none; }
-    .senco-summary-title {
-      font-size: 16px;
+    .kpi-label {
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--lh-ink-muted);
     }
-    .senco-summary-sub {
-      font-size: 13px;
-      color: var(--muted);
+    .kpi-value {
       margin-top: 2px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--lh-ink);
     }
-    .senco-toggle-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      white-space: nowrap;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: var(--accent-soft);
-      border: 1px solid #bbf7d0;
+    .kpi-sub {
+      margin-top: 2px;
+      font-size: 0.8rem;
+      color: var(--lh-ink-soft);
     }
-    .senco-details[open] .senco-toggle-label::after { content: ' ▴'; }
-    .senco-details:not([open]) .senco-toggle-label::after { content: ' ▾'; }
-    .senco-body {
-      padding: 4px 22px 24px;
-      border-top: 1px solid var(--line);
-    }
-    .senco-body .section:first-child { margin-top: 18px; }
-    .backup-nudge {
+
+    /* Banners & notices */
+    .pr-banner-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px 16px;
-      padding: 14px 18px;
-      border-radius: var(--radius);
-      background: var(--info-bg);
-      border: 1px solid #bfdbfe;
-      color: var(--ink);
-      font-size: 14px;
+      font-size: 0.92rem;
     }
-    .backup-nudge-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
-    .senco-col, .senco-meta, .senco-inline { display: none; }
-    #detailStagesSection.show-senco .senco-col { display: table-cell; }
-    #detailStagesSection.show-senco .senco-meta { display: block; }
-    .band-cell {
-      padding: 6px 4px;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--subtle);
-      background: var(--surface-soft);
-      border-radius: 5px;
-      border: 1px solid transparent;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .band-cell.is-reached {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: #bbf7d0;
-    }
-    .band-cell.is-working {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-    .chapter-line {
+    .pr-actions {
       display: flex;
       flex-wrap: wrap;
+      gap: 8px;
       align-items: center;
-      gap: 6px 14px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .chapter-link {
-      font-weight: 600;
-      color: var(--accent-mid);
-    }
-    .chapter-planned {
-      color: var(--subtle);
     }
 
-    /* ---------- Autism Education Trust (AET) 8-Branch Independence Grid ---------- */
-    .aet-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .aet-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .aet-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .aet-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .aet-pfa {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--subtle);
-    }
-    .aet-note {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-    .aet-links {
-      font-size: 12.5px;
-      color: var(--subtle);
-      margin-top: 2px;
-    }
-    .uk-code {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--accent);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    /* ---------- Learning Story & Baseline vs Now ---------- */
+    /* Learning Story */
     .story-lead {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px 22px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .story-headline {
       margin: 0;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.5;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.48;
       max-width: 78ch;
+      color: var(--lh-ink);
     }
     .story-submeta {
       margin-top: 8px;
@@ -464,57 +189,78 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px 10px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .story-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      align-items: stretch;
+      font-size: 0.84rem;
+      color: var(--lh-ink-soft);
     }
     .story-col {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px 20px;
       display: flex;
       flex-direction: column;
     }
     .story-col-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
       padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--lh-border);
     }
     .story-col-head h3 {
       margin: 0;
-      font-size: 15px;
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    /* Clean lists inside cards */
+    .list-clean {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .list-clean li {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--lh-border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .list-clean li:first-child { padding-top: 2px; }
+    .list-clean li:last-child { border-bottom: none; padding-bottom: 2px; }
+    .item-main { min-width: 0; }
+    .item-title {
       font-weight: 700;
-      color: var(--ink);
+      font-size: 0.92rem;
+      color: var(--lh-ink);
     }
-    .btn-mini {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 5px 10px;
-      min-height: 32px;
-      border-radius: 7px;
-      font-size: 12.5px;
-      font-weight: 600;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--accent);
-      cursor: pointer;
-      white-space: nowrap;
+    .item-title a { color: var(--lh-ink); }
+    .item-title a:hover { color: var(--lh-accent); }
+    .item-meta {
+      font-size: 0.82rem;
+      color: var(--lh-ink-soft);
+      margin-top: 2px;
+    }
+    .example-line {
+      margin-top: 3px;
+      font-size: 0.8rem;
+      color: var(--lh-ink-soft);
+    }
+    .item-stat {
+      text-align: right;
       flex-shrink: 0;
-      transition: background 140ms ease, border-color 140ms ease;
+      font-size: 0.84rem;
+      font-weight: 700;
     }
-    .btn-mini:hover { background: var(--accent-soft); border-color: var(--accent-mid); }
-    .btn-mini[disabled] { background: var(--surface-soft); color: var(--good); border-color: var(--line); cursor: default; }
+
+    /* Semantic text tones (paired with explicit words or .lh-chip) */
+    .tone-great { color: #245B3A; }
+    .tone-good  { color: #2F639E; }
+    .tone-info  { color: #234E7A; }
+    .tone-warn  { color: #8A5A0A; }
+    .tone-alert { color: #A63426; }
+    .tone-muted { color: var(--lh-ink-muted); }
+
+    /* Baseline comparison header & confirmation */
     .baseline-head {
       display: flex;
       flex-wrap: wrap;
@@ -525,131 +271,46 @@
     }
     .baseline-head h3 {
       margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
+      font-size: 0.98rem;
+      font-weight: 800;
     }
     .baseline-confirm {
+      margin-bottom: 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--line-strong);
-      border-radius: 10px;
-      font-size: 13px;
-      color: var(--ink);
-    }
-    .example-line {
-      margin-top: 3px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    /* ---------- Two-Column Split (Strengths vs Focus Areas) ---------- */
-    .split-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      align-items: stretch;
-    }
-    .list-clean {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .list-clean li {
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      font-size: 0.88rem;
     }
-    .list-clean li:first-child { padding-top: 2px; }
-    .list-clean li:last-child { border-bottom: none; padding-bottom: 2px; }
-    .item-main { min-width: 0; }
-    .item-title { font-weight: 600; color: var(--ink); font-size: 14px; }
-    .item-meta { font-size: 13px; color: var(--subtle); margin-top: 2px; }
-    .item-stat { text-align: right; flex-shrink: 0; font-size: 13px; font-weight: 600; }
 
-    /* ---------- Filter Segmented Controls ---------- */
-    .filter-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px;
-      background: var(--surface-soft);
-      border-radius: 9px;
-      border: 1px solid var(--line);
+    /* Table refinements on top of .lh-table */
+    .pr-table-card {
+      padding: 0;
+      overflow: hidden;
     }
-    .filter-btn {
-      background: transparent;
-      border: none;
-      padding: 6px 12px;
-      min-height: 34px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
+    .lh-table th.right,
+    .lh-table td.right {
+      text-align: right;
+    }
+    .lh-table tbody tr.clickable {
       cursor: pointer;
-      white-space: nowrap;
+      transition: background 120ms ease;
     }
-    .filter-btn[aria-pressed="true"] {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    .lh-table tbody tr.clickable:hover {
+      background: var(--lh-surface-soft);
     }
-
-    /* ---------- Clickable Games Directory Table ---------- */
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+    .lh-table tbody tr.is-current {
+      background: #F3F8F4;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
+    .lh-table tbody tr.is-focus {
+      background: #FDF8EC;
     }
-    th, td {
-      text-align: left;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: middle;
-    }
-    tbody tr:last-child td { border-bottom: none; }
-    th {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--subtle);
-      background: #f8fafc;
-      white-space: nowrap;
-    }
-    td.right, th.right { text-align: right; }
-    tbody tr.clickable { cursor: pointer; transition: background 120ms ease; }
-    tbody tr.clickable:hover { background: #f8fafc; }
-    tbody tr.is-current { background: #f0fdf4; }
-    tbody tr.is-focus { background: #fffbeb; }
-
-    /* Semantic state text (color + explicit word, zero pill clutter) */
-    .state-text { font-weight: 600; white-space: nowrap; }
-    .tone-great { color: var(--good); }
-    .tone-good  { color: var(--accent-mid); }
-    .tone-info  { color: var(--info); }
-    .tone-warn  { color: var(--warn); }
-    .tone-alert { color: var(--alert); }
-    .tone-muted { color: var(--subtle); }
-
-    /* Mini progress bar inside table */
     .bar-track {
-      width: 96px;
+      width: 84px;
       height: 7px;
-      background: var(--surface-soft);
-      border-radius: 999px;
+      background: var(--lh-surface-muted);
+      border-radius: var(--lh-radius-pill);
       overflow: hidden;
       display: inline-block;
       vertical-align: middle;
@@ -658,218 +319,347 @@
     .bar-fill {
       display: block;
       height: 100%;
-      background: var(--accent-mid);
-      border-radius: 999px;
+      background: #2E7D4F;
+      border-radius: var(--lh-radius-pill);
     }
-    .bar-fill.is-warn { background: var(--warn); }
-    .bar-fill.is-alert { background: var(--alert); }
+    .bar-fill.is-warn { background: #B87B14; }
+    .bar-fill.is-alert { background: #B8422A; }
 
-    /* ---------- Game Switcher & Breadcrumb in Detail View ---------- */
+    /* UK Curriculum Band Rails */
+    .pathway-card {
+      padding: 0;
+      overflow: hidden;
+    }
+    .pathway-row {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--lh-border);
+    }
+    .pathway-row:last-child { border-bottom: none; }
+    .pathway-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pathway-subject {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--lh-ink-muted);
+      margin-right: 8px;
+    }
+    .pathway-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--lh-ink);
+    }
+    .pathway-status {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--lh-ink-soft);
+    }
+    .band-rail {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 4px;
+      margin: 8px 0 10px;
+    }
+    .band-rail-primary {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+    .band-cell {
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--lh-ink-muted);
+      background: var(--lh-surface-muted);
+      border-radius: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .band-cell.is-reached {
+      background: #E3F2E8;
+      color: #245B3A;
+    }
+    .band-cell.is-working {
+      background: var(--lh-accent);
+      color: #FFFFFF;
+    }
+    .chapter-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      font-size: 0.84rem;
+      color: var(--lh-ink-soft);
+    }
+    .chapter-link { font-weight: 700; }
+    .chapter-planned { color: var(--lh-ink-muted); }
+
+    /* Planner, Sensory, Inputs & Retire rows */
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 11px 0;
+      border-top: 1px solid var(--lh-border);
+    }
+    .ctrl-row:first-of-type { border-top: none; padding-top: 2px; }
+    .ctrl-label { font-weight: 700; font-size: 0.9rem; color: var(--lh-ink); }
+    .ctrl-sub { font-size: 0.8rem; color: var(--lh-ink-soft); margin-top: 2px; }
+
+    .plan-list { list-style: none; padding: 0; margin: 10px 0 12px; }
+    .plan-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid var(--lh-border);
+      border-radius: var(--lh-radius-control);
+      margin-bottom: 6px;
+      background: var(--lh-surface-soft);
+      font-size: 0.9rem;
+    }
+    .plan-item.is-done { opacity: 0.72; }
+    .plan-add-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .pr-select,
+    .pr-input {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--lh-ink);
+      background: var(--lh-surface);
+      border: 1px solid var(--lh-border-strong);
+      border-radius: var(--lh-radius-control);
+      padding: 8px 12px;
+      min-height: var(--lh-tap);
+    }
+    .plan-add-row .pr-select {
+      flex: 1;
+      min-width: 180px;
+    }
+    .vis-select {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--lh-ink);
+      background: var(--lh-surface);
+      border: 1px solid var(--lh-border-strong);
+      border-radius: 10px;
+      padding: 6px 10px;
+      min-height: 36px;
+      max-width: 205px;
+    }
+    .sync-box {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--lh-ink);
+      background: var(--lh-surface-soft);
+      border: 1px solid var(--lh-border-strong);
+      border-radius: var(--lh-radius-control);
+      resize: vertical;
+      word-break: break-all;
+    }
+    .status-msg {
+      margin: 10px 0 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #245B3A;
+    }
+
+    /* Retire rows */
+    .retire-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 10px 0;
+      border-top: 1px solid var(--lh-border);
+    }
+    .retire-row:first-of-type { border-top: none; padding-top: 2px; }
+    .retire-row:last-of-type { padding-bottom: 2px; }
+
+    /* AET & Tips */
+    .aet-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .aet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .aet-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--lh-ink);
+    }
+    .aet-pfa {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--lh-ink-muted);
+    }
+    .aet-note {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--lh-ink-soft);
+    }
+    .aet-links {
+      font-size: 0.8rem;
+      color: var(--lh-ink-muted);
+      margin-top: 2px;
+    }
+    .tip-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--lh-ink);
+      margin-bottom: 6px;
+    }
+    .tip-body {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--lh-ink-soft);
+    }
+
+    /* Two-Tier SENCO Disclosure */
+    .senco-details {
+      margin-top: 26px;
+      scroll-margin-top: 76px;
+      padding: 0;
+      overflow: hidden;
+    }
+    .senco-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      user-select: none;
+    }
+    .senco-summary::-webkit-details-marker { display: none; }
+    .senco-summary-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--lh-ink);
+    }
+    .senco-summary-sub {
+      font-size: 0.84rem;
+      color: var(--lh-ink-soft);
+      margin-top: 2px;
+    }
+    .senco-details[open] .senco-toggle-chip::after { content: ' ▴'; }
+    .senco-details:not([open]) .senco-toggle-chip::after { content: ' ▾'; }
+    .senco-body {
+      padding: 4px 20px 20px;
+      border-top: 1px solid var(--lh-border);
+    }
+    .senco-body .pr-section:first-child { margin-top: 16px; }
+
+    .senco-col, .senco-meta, .senco-inline { display: none; }
+    #detailStagesSection.show-senco .senco-col { display: table-cell; }
+    #detailStagesSection.show-senco .senco-meta { display: block; }
+
+    /* Detail view bar & SVG chart */
     .detail-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    .select-game {
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 8px;
-      padding: 8px 12px;
-      min-height: 40px;
-      max-width: 100%;
-    }
-
-    /* ---------- Weekly Chart (SVG) ---------- */
-    .chart-box {
-      width: 100%;
-      overflow-x: auto;
-    }
-    .chart-svg {
-      display: block;
-      width: 100%;
-      max-width: 720px;
-      height: 180px;
-    }
-
-    /* ---------- Home Tips & Notice Blocks ---------- */
-    .notice {
-      padding: 14px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      font-size: 14px;
-      color: var(--ink);
-    }
-    .notice.is-warn {
-      background: var(--warn-bg);
-      border-color: #fde68a;
-      color: #78350f;
-    }
-
-    .tips-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .tip-item {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-    }
-    .tip-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .tip-body {
-      font-size: 14px;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 32px 20px;
-      color: var(--muted);
-    }
-    .empty-state h3 { margin: 0 0 8px; font-size: 16px; color: var(--ink); }
-    .empty-state p { margin: 0 0 16px; font-size: 14px; }
-
-    .tools-row {
+    .detail-switch {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
       align-items: center;
-      margin-top: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .status-msg {
-      margin-top: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent-mid);
+    .chart-box { width: 100%; overflow-x: auto; }
+    .chart-svg { display: block; width: 100%; max-width: 720px; height: 180px; }
+    .empty-state { text-align: center; padding: 24px 16px; color: var(--lh-ink-soft); }
+
+    .print-only { display: none; }
+    .print-head {
+      border-bottom: 2px solid var(--lh-ink);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
     }
 
-    /* ---------- Responsive ---------- */
-    .story-col, .panel, .aet-card, .kpi, .tip-item, .section { min-width: 0; }
-    @media (max-width: 960px) {
+    /* Responsive breakpoints */
+    @media (max-width: 980px) {
       .story-grid { grid-template-columns: 1fr; }
+      .pr-topnav { order: 3; width: 100%; }
     }
-    @media (max-width: 900px) {
+    @media (max-width: 860px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .summary-cell { border-right: none; border-bottom: 1px solid var(--lh-border); }
+      .summary-cell:nth-child(odd) { border-right: 1px solid var(--lh-border); }
+      .summary-cell:nth-last-child(-n+2) { border-bottom: none; }
       .split-2, .aet-grid { grid-template-columns: 1fr; }
       .band-rail { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      .topbar-inner { padding: 10px 12px; gap: 8px; flex-wrap: nowrap; }
-      .brand { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; max-width: 155px; }
-      .topnav, .hide-sm { display: none; }
-      .top-actions { gap: 6px; }
-      .top-actions .btn { padding: 7px 10px; min-height: 36px; font-size: 12.5px; }
-      .shell { padding: 18px 12px 48px; }
+      .hide-sm { display: none; }
+      .pr-topnav { display: none; }
+      #brandLink { font-size: 0.94rem; white-space: nowrap; }
+      .lh-topbar__inner { gap: 6px; padding-left: 12px; padding-right: 12px; }
+      .lh-topbar__group { gap: 6px; }
+      .lh-topbar .lh-btn { padding: 0 11px; font-size: 0.84rem; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-value { font-size: 1.28rem; }
+      .band-rail, .band-rail-primary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .pathway-row { padding: 14px; }
+      .senco-summary { padding: 14px 16px; }
+      .senco-body { padding: 4px 14px 16px; }
+      .plan-add-row .pr-select, .pr-input { min-width: 0; width: 100%; }
       .detail-bar { flex-direction: column; align-items: stretch; }
       .detail-switch { width: 100%; }
-      .detail-switch select { flex: 1; min-width: 0; }
-      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .kpi { padding: 12px 14px; }
-      .kpi-value { font-size: 21px; }
-      .band-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .band-rail-primary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .senco-summary { padding: 14px 16px; }
-      .senco-body { padding: 4px 14px 18px; }
-      .filter-bar { flex-wrap: wrap; max-width: 100%; }
-      .filter-btn { padding: 6px 10px; font-size: 12.5px; }
-      .plan-add-row select { min-width: 0; width: 100%; }
-      .print-name-input { min-width: 0; width: 100%; max-width: 100%; }
-      .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      th, td { padding: 10px 10px; font-size: 13px; }
+      .detail-switch .pr-select { flex: 1; min-width: 0; }
+      .lh-table th, .lh-table td { padding: 10px; font-size: 0.84rem; }
       .bar-track { display: none; }
     }
-
-    /* ---------- Planner, Sensory, Visibility & Device Sync Controls ---------- */
-    .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 10px 0; border-top: 1px solid var(--line); }
-    .ctrl-row:first-of-type { border-top: none; padding-top: 2px; }
-    .ctrl-label { font-weight: 600; font-size: 14px; color: var(--ink); }
-    .ctrl-sub { font-size: 12.5px; color: var(--subtle); margin-top: 2px; }
-    .seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--surface-soft); border-radius: 8px; border: 1px solid var(--line); }
-    .seg button {
-      border: none; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600;
-      padding: 6px 11px; border-radius: 6px; cursor: pointer; white-space: nowrap;
-    }
-    .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(15,23,42,.08); }
-    .toggle-btn {
-      min-width: 66px; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
-      border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted);
-    }
-    .toggle-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .plan-list { list-style: none; padding: 0; margin: 10px 0 12px; }
-    .plan-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; background: var(--canvas);
-    }
-    .plan-item.is-done { opacity: 0.72; }
-    .plan-add-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .plan-add-row select { flex: 1; min-width: 180px; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 8px; font: inherit; background: var(--surface); }
-    .vis-select {
-      padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: 6px; font: 500 12.5px var(--font);
-      background: var(--surface); color: var(--ink); max-width: 195px;
-    }
-    .retire-box {
-      background: var(--surface);
-      border: 1px solid #bbf7d0;
-      border-left: 4px solid var(--accent-mid);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-    }
-    .retire-head {
-      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px;
-      margin-bottom: 10px;
-    }
-    .retire-head h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--accent); }
-    .retire-row {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px;
-      padding: 10px 0; border-top: 1px solid var(--line);
-    }
-    .retire-row:first-of-type { border-top: none; padding-top: 2px; }
-    .retire-row:last-of-type { padding-bottom: 2px; }
-    .retire-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
-    .sync-box {
-      width: 100%; min-height: 76px; padding: 10px 12px; margin-top: 10px;
-      font: 500 12px/1.4 var(--mono); color: var(--ink); background: var(--canvas);
-      border: 1px solid var(--line-strong); border-radius: 8px; resize: vertical;
-    }
-    .print-only { display: none; }
-    .print-head {
-      border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 16px;
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
-    }
-    .print-name-input {
-      padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 8px;
-      font: inherit; min-width: 210px; background: var(--surface); color: var(--ink);
+    @media (max-width: 420px) {
+      .hide-xs { display: none; }
     }
 
-    /* ---------- Print / Teacher & SENCO Summary ---------- */
+    /* Clean Print / SENCO Summary */
     @media print {
-      body { background: #fff; font-size: 12px; }
-      .topbar, .no-print { display: none !important; }
       .print-only { display: block !important; }
-      .shell { max-width: none; padding: 0; }
-      .panel, .kpi, .pathway-list, .table-wrap, .tip-item {
-        box-shadow: none;
-        break-inside: avoid;
-      }
-      a { color: var(--ink); text-decoration: none; }
-      .senco-details { border: none; background: transparent; margin-top: 20px; }
-      .senco-summary { padding: 0 0 8px; border-bottom: 1px solid var(--line-strong); }
-      .senco-toggle-label { display: none; }
+      .no-print { display: none !important; }
+      .lh-shell { max-width: none; padding: 0; }
+      a { color: var(--lh-ink); text-decoration: none; }
+      .senco-details { border: none !important; margin-top: 20px; }
+      .senco-summary { padding: 0 0 8px; border-bottom: 1px solid #D5D5D5; }
+      .senco-toggle-chip { display: none; }
       .senco-body { padding: 0; border-top: none; }
       .senco-col { display: table-cell !important; }
       .senco-meta { display: block !important; }
@@ -877,90 +667,93 @@
     }
   </style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="parent-report.html" id="brandLink">Learning Hub · Parent Report</a>
-      <nav class="topnav" aria-label="Report sections">
-        <a href="#story" data-jump="story" class="is-active">This Week</a>
-        <a href="#planner" data-jump="planner">Now &amp; Next</a>
-        <a href="#ukOverview" data-jump="ukOverview">UK Progress</a>
-        <a href="#games" data-jump="games">Chapters</a>
-        <a href="#sencoDetails" data-jump="sencoDetails">SENCO Summary</a>
+<body data-mode="parent">
+  <header class="lh-topbar">
+    <div class="lh-topbar__inner">
+      <div class="lh-topbar__group">
+        <a class="lh-btn lh-btn--secondary" href="index.html">← Home</a>
+        <a class="lh-brand" href="parent-report.html" id="brandLink">
+          <span class="hide-xs" aria-hidden="true">🦉</span>
+          <span>Parent Report</span>
+        </a>
+      </div>
+      <nav class="lh-tabs pr-topnav" aria-label="Report sections">
+        <a class="lh-tab is-active" href="#story" data-jump="story">This Week</a>
+        <a class="lh-tab" href="#planner" data-jump="planner">Now &amp; Next</a>
+        <a class="lh-tab" href="#ukOverview" data-jump="ukOverview">UK Progress</a>
+        <a class="lh-tab" href="#games" data-jump="games">Chapters</a>
+        <a class="lh-tab" href="#sencoDetails" data-jump="sencoDetails">SENCO Summary</a>
       </nav>
-      <div class="top-actions">
-        <a class="btn btn-subtle" href="index.html">Home</a>
-        <button type="button" class="btn btn-primary" id="printBtn">Print <span class="hide-sm">SENCO </span>Summary</button>
+      <div class="lh-topbar__group">
+        <button type="button" class="lh-btn lh-btn--primary" id="printBtn"><span>Print<span class="hide-sm"> SENCO</span><span class="hide-xs"> Summary</span></span></button>
       </div>
     </div>
   </header>
 
-  <main class="shell">
+  <main class="lh-shell">
     <!-- ==================== VIEW 1: HUB OVERVIEW ==================== -->
     <div id="overviewView">
       <div class="print-only">
         <div class="print-head">
           <div>
-            <div style="font-size:11px;color:#475569;font-weight:600">LEARNING HUB · PARENT &amp; SENCO / EHCP PROGRESS SUMMARY</div>
-            <h1 style="margin:4px 0 0;font-size:20px" id="printTitle">Learner Progress Summary</h1>
+            <div class="lh-eyebrow">LEARNING HUB · PARENT &amp; SENCO / EHCP PROGRESS SUMMARY</div>
+            <h1 class="lh-title" style="margin-top:4px;font-size:20px" id="printTitle">Learner Progress Summary</h1>
           </div>
-          <div style="text-align:right;font-size:11px;color:#475569" id="printDateLine"></div>
+          <div class="lh-muted" style="text-align:right;font-size:11px" id="printDateLine"></div>
         </div>
       </div>
 
-      <div class="page-head">
-        <div>
-          <div class="meta-line" id="overviewMeta"></div>
-          <h1>Progress &amp; Curriculum Report</h1>
-          <p class="page-sub">Plain-English view of where he is secure, what feels tricky, and what to try next. Statutory DfE/NCETM codes and the full AET profile are tucked into the SENCO Summary below and included automatically when you print.</p>
-        </div>
+      <div class="pr-head">
+        <div class="pr-meta-line" id="overviewMeta"></div>
+        <h1 class="lh-title">Progress &amp; Curriculum Report</h1>
+        <p class="pr-sub">Plain-English view of where he is secure, what feels tricky, and what to try next. Statutory DfE/NCETM codes and the full AET profile are tucked into the SENCO Summary below and included automatically when you print.</p>
       </div>
 
-      <div class="kpi-grid" id="overviewKpis"></div>
+      <div class="lh-card summary-strip" id="overviewKpis"></div>
 
-      <div id="impulsiveBanner" class="section" hidden></div>
+      <div id="impulsiveBanner" class="pr-section" hidden></div>
 
-      <div id="backupNudgeBanner" class="section no-print" hidden></div>
+      <div id="backupNudgeBanner" class="pr-section no-print lh-no-print" hidden></div>
 
-      <div id="retireBanner" class="section no-print" hidden></div>
+      <div id="retireBanner" class="pr-section no-print lh-no-print" hidden></div>
 
-      <section class="section" id="story">
-        <div class="section-head">
+      <section class="pr-section" id="story">
+        <div class="pr-section-head">
           <div>
             <h2>Learning Story: Started vs Now</h2>
-            <p class="section-note" id="storyRangeNote">What he has newly learned, where he started vs today, what feels tricky, and what to teach next.</p>
+            <p class="pr-note" id="storyRangeNote">What he has newly learned, where he started vs today, what feels tricky, and what to teach next.</p>
           </div>
-          <div class="filter-bar no-print" role="group" aria-label="Choose progress timeframe">
-            <button type="button" class="filter-btn" data-story-window="week" aria-pressed="true">This Week</button>
-            <button type="button" class="filter-btn" data-story-window="month" aria-pressed="false">Last 30 Days</button>
-            <button type="button" class="filter-btn" data-story-window="since-baseline" aria-pressed="false">Since Start</button>
+          <div class="lh-tabs no-print lh-no-print" role="group" aria-label="Choose progress timeframe">
+            <button type="button" class="lh-tab is-active" data-story-window="week" aria-pressed="true">This Week</button>
+            <button type="button" class="lh-tab" data-story-window="month" aria-pressed="false">Last 30 Days</button>
+            <button type="button" class="lh-tab" data-story-window="since-baseline" aria-pressed="false">Since Start</button>
           </div>
         </div>
 
-        <div class="story-lead">
+        <div class="lh-card story-lead">
           <p class="story-headline" id="storyHeadline">Loading learning summary…</p>
           <div class="story-submeta" id="storySubmeta"></div>
         </div>
 
         <div class="story-grid">
-          <div class="story-col">
+          <div class="lh-card story-col">
             <div class="story-col-head">
               <h3>Newly Learned</h3>
-              <span class="section-note num" id="storyLearnedCount"></span>
+              <span class="lh-chip lh-chip--sage num" id="storyLearnedCount"></span>
             </div>
             <ul class="list-clean" id="storyLearnedList"></ul>
           </div>
-          <div class="story-col">
+          <div class="lh-card story-col">
             <div class="story-col-head">
               <h3>Tricky Right Now</h3>
-              <span class="section-note num" id="storyStruggleCount"></span>
+              <span class="lh-chip lh-chip--amber num" id="storyStruggleCount"></span>
             </div>
             <ul class="list-clean" id="storyStruggleList"></ul>
           </div>
-          <div class="story-col">
+          <div class="lh-card lh-tint--blue story-col">
             <div class="story-col-head">
               <h3>Teach Next</h3>
-              <span class="section-note" id="storyNextCount">Upcoming skills</span>
+              <span class="lh-chip lh-chip--sky" id="storyNextCount">Upcoming skills</span>
             </div>
             <ul class="list-clean" id="storyNextList"></ul>
           </div>
@@ -969,76 +762,83 @@
         <div class="baseline-head">
           <div>
             <h3>Started vs Now (Baseline Comparison)</h3>
-            <p class="section-note" id="baselineMeta">Comparing his initial starting point against where he is today — ready for parent check-ins and EHCP / SENCO reviews.</p>
+            <p class="pr-note" id="baselineMeta">Comparing his initial starting point against where he is today — ready for parent check-ins and EHCP / SENCO reviews.</p>
           </div>
-          <button type="button" class="btn no-print" id="openBaselineConfirmBtn">Start New Term Baseline</button>
+          <button type="button" class="lh-btn lh-btn--secondary no-print lh-no-print" id="openBaselineConfirmBtn">Start New Term Baseline</button>
         </div>
 
-        <div class="baseline-confirm no-print" id="baselineConfirmBox" hidden>
+        <div class="lh-card lh-tint--blue baseline-confirm no-print lh-no-print" id="baselineConfirmBox" hidden>
           <span>Freeze today’s stages &amp; independence levels as a new term starting point? (All stars, history, and mastered stages stay untouched.)</span>
-          <button type="button" class="btn btn-primary" id="saveBaselineBtn">Save New Baseline</button>
-          <button type="button" class="btn btn-subtle" id="cancelBaselineBtn">Cancel</button>
+          <div class="pr-actions">
+            <button type="button" class="lh-btn lh-btn--primary" id="saveBaselineBtn">Save New Baseline</button>
+            <button type="button" class="lh-btn lh-btn--ghost" id="cancelBaselineBtn">Cancel</button>
+          </div>
         </div>
 
-        <div class="table-wrap" id="baselineTableWrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Chapter</th>
-                <th>When He Started</th>
-                <th>Where He Is Now</th>
-                <th>Progress Gained</th>
-                <th>Independence (AET)</th>
-              </tr>
-            </thead>
-            <tbody id="baselineBody"></tbody>
-          </table>
+        <div class="lh-card pr-table-card" id="baselineTableWrap">
+          <div class="lh-table-wrap">
+            <table class="lh-table">
+              <thead>
+                <tr>
+                  <th>Chapter</th>
+                  <th>When He Started</th>
+                  <th>Where He Is Now</th>
+                  <th>Progress Gained</th>
+                  <th>Independence (AET)</th>
+                </tr>
+              </thead>
+              <tbody id="baselineBody"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <section class="section no-print" id="planner">
-        <div class="section-head">
+      <section class="pr-section no-print lh-no-print" id="planner">
+        <div class="pr-section-head">
           <h2>Now &amp; Next Schedule &amp; Sensory Profile</h2>
-          <p class="section-note">Optional daily structure for guided sessions — leave empty for completely free choice on Home.</p>
+          <p class="pr-note">Optional daily structure for guided sessions — leave empty for completely free choice on Home.</p>
         </div>
         <div class="split-2">
-          <div class="panel">
-            <div class="section-head" style="margin-bottom:6px">
-              <h3 style="margin:0;font-size:16px">Now &amp; Next (Today’s Plan)</h3>
-              <span class="section-note" id="planStatusText">Free choice mode</span>
+          <div class="lh-card">
+            <div class="pr-section-head" style="margin-bottom:6px">
+              <h3>Now &amp; Next (Today’s Plan)</h3>
+              <span class="lh-chip lh-chip--neutral" id="planStatusText">Free choice mode</span>
             </div>
-            <p class="section-note">Pick 1–4 activities to show calmly at the top of the Home page. Each step ticks off automatically when he finishes a sitting.</p>
+            <p class="pr-note">Pick 1–4 activities to show calmly at the top of the Home page. Each step ticks off automatically when he finishes a sitting.</p>
             <ul class="plan-list" id="planList"></ul>
             <div class="plan-add-row">
-              <select id="planAddSelect" aria-label="Choose an activity to add to Now and Next"></select>
-              <button type="button" class="btn" id="planAddBtn">Add step</button>
+              <select id="planAddSelect" class="pr-select" aria-label="Choose an activity to add to Now and Next"></select>
+              <button type="button" class="lh-btn lh-btn--secondary" id="planAddBtn">Add step</button>
             </div>
-            <div class="tools-row" style="margin-top:12px">
-              <button type="button" class="btn" id="planSuggestBtn">Suggest from Focus Areas</button>
-              <button type="button" class="btn btn-subtle" id="planClearBtn">Clear plan (Free choice)</button>
+            <div class="pr-actions" style="margin-top:12px">
+              <button type="button" class="lh-btn lh-btn--secondary" id="planSuggestBtn">Suggest from Focus Areas</button>
+              <button type="button" class="lh-btn lh-btn--ghost" id="planClearBtn">Clear plan (Free choice)</button>
             </div>
-            <div class="ctrl-row" style="margin-top:8px">
+            <div class="ctrl-row" style="margin-top:10px">
               <div>
                 <div class="ctrl-label">Keep plan across days until finished</div>
                 <div class="ctrl-sub">Off clears automatically each morning.</div>
               </div>
-              <button type="button" class="toggle-btn" id="planKeepToggle" aria-pressed="false">Off</button>
+              <label class="lh-switch">
+                <input type="checkbox" id="planKeepToggle" aria-label="Keep plan across days until finished">
+                <span class="lh-switch__track"><span class="lh-switch__thumb"></span></span>
+              </label>
             </div>
           </div>
 
-          <div class="panel">
-            <div class="section-head" style="margin-bottom:6px">
-              <h3 style="margin:0;font-size:16px">Child Sensory Profile</h3>
-              <span class="section-note">Applies across every game</span>
+          <div class="lh-card">
+            <div class="pr-section-head" style="margin-bottom:6px">
+              <h3>Child Sensory Profile</h3>
+              <span class="pr-note">Applies across every game</span>
             </div>
             <div class="ctrl-row">
               <div>
                 <div class="ctrl-label">Voice speed</div>
                 <div class="ctrl-sub">Calm slow (0.85×) eases auditory processing.</div>
               </div>
-              <div class="seg" role="group" aria-label="Voice speed">
-                <button type="button" data-voice-rate="0.85" aria-pressed="false">0.85× Calm</button>
-                <button type="button" data-voice-rate="1" aria-pressed="true">1.0× Natural</button>
+              <div class="lh-tabs" role="group" aria-label="Voice speed">
+                <button type="button" class="lh-tab" data-voice-rate="0.85" aria-pressed="false">0.85× Calm</button>
+                <button type="button" class="lh-tab is-active" data-voice-rate="1" aria-pressed="true">1.0× Natural</button>
               </div>
             </div>
             <div class="ctrl-row">
@@ -1046,10 +846,10 @@
                 <div class="ctrl-label">Sitting length</div>
                 <div class="ctrl-sub">Shorter sittings keep tired days winnable.</div>
               </div>
-              <div class="seg" role="group" aria-label="Items per sitting">
-                <button type="button" data-sitting-len="5" aria-pressed="false">5</button>
-                <button type="button" data-sitting-len="8" aria-pressed="false">8</button>
-                <button type="button" data-sitting-len="10" aria-pressed="true">10</button>
+              <div class="lh-tabs" role="group" aria-label="Items per sitting">
+                <button type="button" class="lh-tab" data-sitting-len="5" aria-pressed="false">5</button>
+                <button type="button" class="lh-tab" data-sitting-len="8" aria-pressed="false">8</button>
+                <button type="button" class="lh-tab is-active" data-sitting-len="10" aria-pressed="true">10</button>
               </div>
             </div>
             <div class="ctrl-row">
@@ -1057,154 +857,165 @@
                 <div class="ctrl-label">Extra-calm visuals</div>
                 <div class="ctrl-sub">Matte warm paper canvas, no flying stars or motion.</div>
               </div>
-              <button type="button" class="toggle-btn" id="calmVisualsToggle" aria-pressed="false">Off</button>
+              <label class="lh-switch">
+                <input type="checkbox" id="calmVisualsToggle" aria-label="Extra-calm visuals">
+                <span class="lh-switch__track"><span class="lh-switch__thumb"></span></span>
+              </label>
             </div>
             <div class="ctrl-row">
               <div>
                 <div class="ctrl-label">Spacious reading text</div>
                 <div class="ctrl-sub">Wider letter, word and line spacing across pages.</div>
               </div>
-              <button type="button" class="toggle-btn" id="spaciousTextToggle" aria-pressed="false">Off</button>
+              <label class="lh-switch">
+                <input type="checkbox" id="spaciousTextToggle" aria-label="Spacious reading text">
+                <span class="lh-switch__track"><span class="lh-switch__thumb"></span></span>
+              </label>
             </div>
             <div class="ctrl-row">
               <div>
                 <div class="ctrl-label">Reading ruler</div>
                 <div class="ctrl-sub">Subtle line-highlight band inside reading stories.</div>
               </div>
-              <button type="button" class="toggle-btn" id="readingRulerToggle" aria-pressed="false">Off</button>
+              <label class="lh-switch">
+                <input type="checkbox" id="readingRulerToggle" aria-label="Reading ruler">
+                <span class="lh-switch__track"><span class="lh-switch__thumb"></span></span>
+              </label>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section no-print" id="ukOverview">
-        <div class="section-head">
+      <section class="pr-section no-print lh-no-print" id="ukOverview">
+        <div class="pr-section-head">
           <h2>UK Curriculum Progress (Pre-Key Stage to Key Stage 2)</h2>
-          <p class="section-note">Everyday primary view across Pre-KS, EYFS, KS1 (Y1–Y2), and KS2 (Y3–Y6). Open the SENCO Summary below for Entry Level, KS3 &amp; GCSE rails.</p>
+          <p class="pr-note">Everyday primary view across Pre-KS, EYFS, KS1 (Y1–Y2), and KS2 (Y3–Y6). Open the SENCO Summary below for Entry Level, KS3 &amp; GCSE rails.</p>
         </div>
-        <div class="pathway-list" id="everydayBandList"></div>
+        <div class="lh-card pathway-card" id="everydayBandList"></div>
       </section>
 
-      <section class="section">
+      <section class="pr-section">
         <div class="split-2">
-          <div class="panel">
-            <div class="section-head" style="margin-bottom:8px">
+          <div class="lh-card">
+            <div class="pr-section-head" style="margin-bottom:8px">
               <h2>What’s Strong</h2>
-              <span class="section-note">Secure or mastered across days</span>
+              <span class="pr-note">Secure or mastered across days</span>
             </div>
             <ul class="list-clean" id="strengthsList"></ul>
           </div>
-          <div class="panel">
-            <div class="section-head" style="margin-bottom:8px">
+          <div class="lh-card">
+            <div class="pr-section-head" style="margin-bottom:8px">
               <h2>Focus Areas</h2>
-              <span class="section-note">Prioritised gently in reviews</span>
+              <span class="pr-note">Prioritised gently in reviews</span>
             </div>
             <ul class="list-clean" id="focusList"></ul>
           </div>
         </div>
       </section>
 
-      <section class="section" id="kitchenTable">
-        <div class="section-head">
+      <section class="pr-section" id="kitchenTable">
+        <div class="pr-section-head">
           <h2>This Week at the Kitchen Table</h2>
-          <p class="section-note">Short 2-minute off-screen activities matched to his current focus areas and working stages.</p>
+          <p class="pr-note">Short 2-minute off-screen activities matched to his current focus areas and working stages.</p>
         </div>
         <div class="tips-grid" id="kitchenGrid"></div>
       </section>
 
-      <section class="section" id="games">
-        <div class="section-head">
+      <section class="pr-section" id="games">
+        <div class="pr-section-head">
           <h2>All Chapters &amp; Visibility</h2>
-          <div class="filter-bar no-print" role="group" aria-label="Filter games by type">
-            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-btn" data-filter="ladder" aria-pressed="false">Ladder</button>
-            <button type="button" class="filter-btn" data-filter="standalone" aria-pressed="false">Standalone</button>
-            <button type="button" class="filter-btn" data-filter="started" aria-pressed="false">Started</button>
+          <div class="lh-tabs no-print lh-no-print" role="group" aria-label="Filter games by type">
+            <button type="button" class="lh-tab is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="lh-tab" data-filter="ladder" aria-pressed="false">Ladder</button>
+            <button type="button" class="lh-tab" data-filter="standalone" aria-pressed="false">Standalone</button>
+            <button type="button" class="lh-tab" data-filter="started" aria-pressed="false">Started</button>
           </div>
         </div>
-        <p class="section-note" style="margin-bottom:12px">Chapters stay active until you choose to retire them; newer chapters unlock automatically when prerequisites are secure. Retired and locked chapters are completely hidden from the child and can be restored here anytime.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Chapter</th>
-                <th>UK Band</th>
-                <th>Where He Is</th>
-                <th class="right">Recent</th>
-                <th class="right">All-time</th>
-                <th>Focus</th>
-                <th class="no-print">Child View</th>
-              </tr>
-            </thead>
-            <tbody id="gamesBody"></tbody>
-          </table>
+        <p class="pr-note" style="margin-bottom:12px">Chapters stay active until you choose to retire them; newer chapters unlock automatically when prerequisites are secure. Retired and locked chapters are completely hidden from the child and can be restored here anytime.</p>
+        <div class="lh-card pr-table-card">
+          <div class="lh-table-wrap">
+            <table class="lh-table">
+              <thead>
+                <tr>
+                  <th>Chapter</th>
+                  <th>UK Band</th>
+                  <th>Where He Is</th>
+                  <th class="right">Recent</th>
+                  <th class="right">All-time</th>
+                  <th>Focus</th>
+                  <th class="no-print lh-no-print">Child View</th>
+                </tr>
+              </thead>
+              <tbody id="gamesBody"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <details class="senco-details" id="sencoDetails">
+      <details class="lh-card senco-details" id="sencoDetails">
         <summary class="senco-summary">
           <div>
             <div class="senco-summary-title">School / SENCO / EHCP Summary</div>
             <div class="senco-summary-sub">Full 12-band UK Spine (Pre-Key Stage 1–6 to GCSE), statutory DfE/NCETM codes, and 8-branch Autism Education Trust (AET) Profile. Opens automatically when printing.</div>
           </div>
-          <span class="senco-toggle-label">SENCO &amp; EHCP details</span>
+          <span class="lh-chip lh-chip--sage senco-toggle-chip">SENCO &amp; EHCP details</span>
         </summary>
         <div class="senco-body">
-          <section class="section" id="pathways">
-            <div class="section-head">
+          <section class="pr-section" id="pathways">
+            <div class="pr-section-head">
               <h2>Layer 1 · Full UK Academic Spine (Pre-Key Stage 1–6 to GCSE)</h2>
-              <p class="section-note">Spiky profiles are expected — each subject tracks official DfE / NCETM / Functional Skills stages independently.</p>
+              <p class="pr-note">Spiky profiles are expected — each subject tracks official DfE / NCETM / Functional Skills stages independently.</p>
             </div>
-            <div class="pathway-list" id="pathwayList"></div>
+            <div class="lh-card pathway-card" id="pathwayList"></div>
           </section>
 
-          <section class="section" id="aet">
-            <div class="section-head">
+          <section class="pr-section" id="aet">
+            <div class="pr-section-head">
               <h2>Layer 2 · Autism &amp; Independence Profile (AET Framework &amp; PfA)</h2>
-              <p class="section-note">Tracks the 8 Autism Education Trust branches by independence and support level — ready for SENCO &amp; EHCP reviews.</p>
+              <p class="pr-note">Tracks the 8 Autism Education Trust branches by independence and support level — ready for SENCO &amp; EHCP reviews.</p>
             </div>
             <div class="aet-grid" id="aetGrid"></div>
           </section>
         </div>
       </details>
 
-      <section class="section no-print" id="tools">
-        <div class="section-head">
+      <section class="pr-section no-print lh-no-print" id="tools">
+        <div class="pr-section-head">
           <h2>SENCO Print Options, Device Sync &amp; Backup</h2>
-          <p class="section-note">Everything stays privately in this browser unless you choose to transfer or print.</p>
+          <p class="pr-note">Everything stays privately in this browser unless you choose to transfer or print.</p>
         </div>
         <div class="split-2">
-          <div class="panel">
-            <h3 style="margin:0 0 6px;font-size:15px">Move to Another Device (Sync Code)</h3>
-            <p class="section-note">Copy a checksum-verified code to move stars, levels, and sensory settings between a Chromebook and tablet with no account needed.</p>
-            <div class="tools-row" style="margin-top:10px">
-              <button type="button" class="btn btn-primary" id="makeSyncBtn">Create sync code</button>
-              <button type="button" class="btn" id="copySyncBtn" hidden>Copy code</button>
+          <div class="lh-card">
+            <h3 class="lh-title" style="font-size:0.98rem;margin-bottom:4px">Move to Another Device (Sync Code)</h3>
+            <p class="pr-note">Copy a checksum-verified code to move stars, levels, and sensory settings between a Chromebook and tablet with no account needed.</p>
+            <div class="pr-actions" style="margin-top:12px">
+              <button type="button" class="lh-btn lh-btn--primary" id="makeSyncBtn">Create sync code</button>
+              <button type="button" class="lh-btn lh-btn--secondary" id="copySyncBtn" hidden>Copy code</button>
             </div>
             <textarea id="syncCodeBox" class="sync-box" placeholder="Click Create sync code above, or paste a code from another device here…"></textarea>
-            <div class="tools-row" style="margin-top:8px">
-              <button type="button" class="btn" id="mergeSyncBtn">Import &amp; merge</button>
-              <button type="button" class="btn btn-subtle" id="replaceSyncBtn">Replace this device</button>
+            <div class="pr-actions" style="margin-top:10px">
+              <button type="button" class="lh-btn lh-btn--secondary" id="mergeSyncBtn">Import &amp; merge</button>
+              <button type="button" class="lh-btn lh-btn--ghost" id="replaceSyncBtn">Replace this device</button>
             </div>
             <p class="status-msg" id="syncMsg" hidden></p>
           </div>
 
-          <div class="panel">
-            <h3 style="margin:0 0 6px;font-size:15px">Teacher / EHCP Print Label</h3>
-            <p class="section-note">Optional name shown strictly on the printed report — never saved to browser storage.</p>
-            <div class="tools-row" style="margin-top:10px">
-              <input type="text" id="printNameInput" class="print-name-input" placeholder="Learner name (print only)" maxlength="40" autocomplete="off">
-              <button type="button" class="btn btn-primary" id="printBtn2">Print Summary</button>
+          <div class="lh-card">
+            <h3 class="lh-title" style="font-size:0.98rem;margin-bottom:4px">Teacher / EHCP Print Label</h3>
+            <p class="pr-note">Optional name shown strictly on the printed report — never saved to browser storage.</p>
+            <div class="pr-actions" style="margin-top:12px">
+              <input type="text" id="printNameInput" class="pr-input" placeholder="Learner name (print only)" maxlength="40" autocomplete="off">
+              <button type="button" class="lh-btn lh-btn--primary" id="printBtn2">Print Summary</button>
             </div>
 
-            <h3 style="margin:18px 0 6px;font-size:15px">Testing &amp; JSON Backup</h3>
-            <p class="section-note" id="testingState">Checking…</p>
-            <p class="section-note" id="backupInfo" style="margin-top:4px">Loading…</p>
-            <div class="tools-row" style="margin-top:10px">
-              <button type="button" class="btn" id="testOnBtn">Start testing (3h)</button>
-              <button type="button" class="btn" id="testOffBtn" hidden>Stop testing</button>
-              <button type="button" class="btn" id="exportBtn">Save JSON</button>
-              <label class="btn" for="importFile">Load JSON</label>
+            <h3 class="lh-title" style="font-size:0.98rem;margin:20px 0 4px">Testing &amp; JSON Backup</h3>
+            <p class="pr-note" id="testingState">Checking…</p>
+            <p class="pr-note" id="backupInfo" style="margin-top:4px">Loading…</p>
+            <div class="pr-actions" style="margin-top:12px">
+              <button type="button" class="lh-btn lh-btn--secondary" id="testOnBtn">Start testing (3h)</button>
+              <button type="button" class="lh-btn lh-btn--secondary" id="testOffBtn" hidden>Stop testing</button>
+              <button type="button" class="lh-btn lh-btn--secondary" id="exportBtn">Save JSON</button>
+              <label class="lh-btn lh-btn--secondary" for="importFile">Load JSON</label>
               <input type="file" id="importFile" accept=".json,application/json" hidden>
             </div>
             <p class="status-msg" id="backupMsg" hidden></p>
@@ -1215,80 +1026,80 @@
 
     <!-- ==================== VIEW 2: PER-GAME DEEP-DIVE REPORT ==================== -->
     <div id="detailView" hidden>
-      <div class="detail-bar no-print">
-        <button type="button" class="btn" id="backOverviewBtn">← All Games</button>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <label for="gameSelect" class="section-note">Switch game:</label>
-          <select id="gameSelect" class="select-game"></select>
-          <a class="btn btn-primary" id="openGameLink" href="#">Open Game</a>
+      <div class="detail-bar no-print lh-no-print">
+        <button type="button" class="lh-btn lh-btn--secondary" id="backOverviewBtn">← All Games</button>
+        <div class="detail-switch">
+          <label for="gameSelect" class="pr-note">Switch game:</label>
+          <select id="gameSelect" class="pr-select"></select>
+          <a class="lh-btn lh-btn--primary" id="openGameLink" href="#">Open Game</a>
         </div>
       </div>
 
-      <div class="page-head">
-        <div>
-          <div class="meta-line" id="detailMeta"></div>
-          <h1 id="detailTitle">Game Report</h1>
-          <p class="page-sub" id="detailHeadline"></p>
-        </div>
+      <div class="pr-head">
+        <div class="pr-meta-line" id="detailMeta"></div>
+        <h1 class="lh-title" id="detailTitle">Game Report</h1>
+        <p class="pr-sub" id="detailHeadline"></p>
       </div>
 
       <div class="kpi-grid" id="detailKpis"></div>
-      <div id="detailAlertBanner" class="section" style="display:grid;gap:10px" hidden></div>
+      <div id="detailAlertBanner" class="pr-section" style="display:grid;gap:10px" hidden></div>
 
-      <section class="section" id="detailFocusSection" hidden>
-        <div class="section-head">
+      <section class="pr-section" id="detailFocusSection" hidden>
+        <div class="pr-section-head">
           <h2>Active Focus Areas &amp; Tricky Patterns</h2>
-          <p class="section-note">Prioritised gently in reviews until he clears 4 of 5 across 2+ days.</p>
+          <p class="pr-note">Prioritised gently in reviews until he clears 4 of 5 across 2+ days.</p>
         </div>
         <div class="split-2" id="detailFocusGrid"></div>
       </section>
 
-      <section class="section" id="detailStagesSection">
-        <div class="section-head">
+      <section class="pr-section" id="detailStagesSection">
+        <div class="pr-section-head">
           <div>
             <h2 id="detailStagesHeading">Stage-by-Stage Mastery</h2>
-            <p class="section-note" id="detailStagesNote">Recent accuracy (last 10) shown beside all-time so growth stands out.</p>
+            <p class="pr-note" id="detailStagesNote">Recent accuracy (last 10) shown beside all-time so growth stands out.</p>
           </div>
-          <button type="button" class="btn-mini no-print" id="detailSencoToggle" aria-pressed="false" hidden>Show SENCO codes</button>
+          <button type="button" class="lh-btn lh-btn--secondary pr-btn-sm no-print lh-no-print" id="detailSencoToggle" aria-pressed="false" hidden>Show SENCO codes</button>
         </div>
-        <div class="table-wrap">
-          <table id="detailStagesTable"></table>
+        <div class="lh-card pr-table-card">
+          <div class="lh-table-wrap">
+            <table class="lh-table" id="detailStagesTable"></table>
+          </div>
         </div>
       </section>
 
-      <section class="section">
+      <section class="pr-section">
         <div class="split-2">
-          <div class="panel">
-            <div class="section-head" style="margin-bottom:8px">
+          <div class="lh-card">
+            <div class="pr-section-head" style="margin-bottom:8px">
               <h2>Progress Over Time</h2>
-              <span class="section-note">Weekly first-try accuracy</span>
+              <span class="pr-note">Weekly first-try accuracy</span>
             </div>
             <div class="chart-box" id="detailChart"></div>
           </div>
-          <div class="panel">
-            <div class="section-head" style="margin-bottom:8px">
+          <div class="lh-card">
+            <div class="pr-section-head" style="margin-bottom:8px">
               <h2>What’s Next on the Pathway</h2>
-              <span class="section-note">Towards Key Stage 4 (GCSE)</span>
+              <span class="pr-note">Towards Key Stage 4 (GCSE)</span>
             </div>
             <div id="detailPathway"></div>
           </div>
         </div>
       </section>
 
-      <section class="section">
-        <div class="section-head">
+      <section class="pr-section">
+        <div class="pr-section-head">
           <h2>How to Help at Home</h2>
-          <p class="section-note">Everyday off-screen prompts matched to his current stage and focus branches.</p>
+          <p class="pr-note">Everyday off-screen prompts matched to his current stage and focus branches.</p>
         </div>
         <div class="tips-grid" id="detailTips"></div>
       </section>
     </div>
   </main>
 
-  <script src="kit/store.js?v=1"></script>
+  <script src="kit/store.js?v=2"></script>
   <script src="kit/hub-core.js?v=2"></script>
-  <script src="kit/kit.js?v=16"></script>
-  <script src="kit/curriculum.js?v=7"></script>
+  <script src="kit/kit.js?v=20"></script>
+  <script src="kit/curriculum.js?v=8"></script>
   <script>
     (function () {
       'use strict';
@@ -1310,6 +1121,13 @@
         return (ms / 1000).toFixed(1) + 's';
       }
       function fmtPct(v) { return v == null ? '—' : v + '%'; }
+
+      function chipClass(tone) {
+        if (tone === 'great' || tone === 'good') return 'lh-chip lh-chip--sage';
+        if (tone === 'info') return 'lh-chip lh-chip--sky';
+        if (tone === 'warn' || tone === 'alert') return 'lh-chip lh-chip--amber';
+        return 'lh-chip lh-chip--neutral';
+      }
 
       function getParam(name) {
         try { return new URLSearchParams(window.location.search).get(name) || ''; } catch (e) { return ''; }
@@ -1341,28 +1159,43 @@
         document.getElementById('overviewMeta').innerHTML =
           '<span>Updated ' + esc(fmtDate(new Date().toISOString())) + '</span>' +
           '<span aria-hidden="true">·</span>' +
-          '<span>' + totalStars + ' stars earned</span>' +
+          '<span class="num">' + totalStars + ' stars earned</span>' +
           '<span aria-hidden="true">·</span>' +
-          '<span>' + startedGames + ' of ' + Object.keys(hub.games).length + ' activities started</span>';
+          '<span class="num">' + startedGames + ' of ' + Object.keys(hub.games).length + ' activities started</span>';
+
+        var accChip = hub.weekPct == null
+          ? '<span class="lh-chip lh-chip--neutral">No items yet</span>'
+          : (hub.weekPct >= 80
+            ? '<span class="lh-chip lh-chip--sage">Strong</span>'
+            : (hub.weekPct >= 65
+              ? '<span class="lh-chip lh-chip--sky">Building</span>'
+              : '<span class="lh-chip lh-chip--amber">Practising</span>'));
+        var focusChip = hub.focusAreas.length
+          ? '<span class="lh-chip lh-chip--amber">In review</span>'
+          : '<span class="lh-chip lh-chip--sage">All clear</span>';
 
         document.getElementById('overviewKpis').innerHTML =
-          '<div class="kpi"><div class="kpi-label">Active days this week</div>' +
+          '<div class="summary-cell">' +
+            '<div class="summary-top"><span class="kpi-label">Active days</span><span class="lh-chip lh-chip--sky num">' + hub.activeDaysCount + ' total</span></div>' +
             '<div class="kpi-value num">' + hub.daysThisWeek + ' / 7</div>' +
-            '<div class="kpi-sub">' + hub.activeDaysCount + ' total active ' + (hub.activeDaysCount === 1 ? 'day' : 'days') + '</div></div>' +
-          '<div class="kpi"><div class="kpi-label">This week’s accuracy</div>' +
+            '<div class="kpi-sub">This week</div></div>' +
+          '<div class="summary-cell">' +
+            '<div class="summary-top"><span class="kpi-label">This week’s accuracy</span>' + accChip + '</div>' +
             '<div class="kpi-value num">' + fmtPct(hub.weekPct) + '</div>' +
-            '<div class="kpi-sub">' + (hub.weekTried ? hub.weekFirst + ' of ' + hub.weekTried + ' right first time' : 'No items yet this week') + '</div></div>' +
-          '<div class="kpi"><div class="kpi-label">Secure &amp; mastered stages</div>' +
+            '<div class="kpi-sub">' + (hub.weekTried ? hub.weekFirst + ' of ' + hub.weekTried + ' right first time' : 'Awaiting first sitting') + '</div></div>' +
+          '<div class="summary-cell">' +
+            '<div class="summary-top"><span class="kpi-label">Mastered stages</span><span class="lh-chip lh-chip--sage">Ladders</span></div>' +
             '<div class="kpi-value num">' + totalStagesMastered + '</div>' +
-            '<div class="kpi-sub">Across progressive ladder games</div></div>' +
-          '<div class="kpi"><div class="kpi-label">Active focus areas</div>' +
+            '<div class="kpi-sub">Secure across days</div></div>' +
+          '<div class="summary-cell">' +
+            '<div class="summary-top"><span class="kpi-label">Active focus areas</span>' + focusChip + '</div>' +
             '<div class="kpi-value num">' + hub.focusAreas.length + '</div>' +
-            '<div class="kpi-sub">' + (hub.focusAreas.length ? 'Practised gently in reviews' : 'All current branches clear') + '</div></div>';
+            '<div class="kpi-sub">' + (hub.focusAreas.length ? 'Woven gently into reviews' : 'All current branches clear') + '</div></div>';
 
         var impEl = document.getElementById('impulsiveBanner');
         if (hub.weekImpulsive > 0) {
           impEl.hidden = false;
-          impEl.innerHTML = '<div class="notice is-warn"><strong>Pacing note:</strong> Fast or rapid tapping was spotted on <span class="num">' +
+          impEl.innerHTML = '<div class="lh-card lh-tint--gold"><strong>Pacing note:</strong> Fast or rapid tapping was spotted on <span class="num">' +
             hub.weekImpulsive + '</span> ' + (hub.weekImpulsive === 1 ? 'item' : 'items') +
             ' this week. The hub paused calmly and kept those taps out of his level and accuracy so lucky clicks don’t push him ahead too early. Shorter sittings or a sensory break can help.</div>';
         } else {
@@ -1455,10 +1288,10 @@
             var chapLinks = (br.chapters || []).slice(0, 4).map(function (c) {
               return '<a href="?game=' + encodeURIComponent(c.activity) + '" data-open-game="' + esc(c.activity) + '">' + esc(c.title) + '</a>';
             }).join(' · ');
-            return '<div class="aet-card">' +
+            return '<div class="lh-card aet-card">' +
               '<div class="aet-head">' +
                 '<div class="aet-name">' + esc(br.name) + '</div>' +
-                '<span class="state-text tone-' + esc(br.stage.tone) + '">' + esc(br.stage.short) + '</span>' +
+                '<span class="' + chipClass(br.stage.tone) + '">' + esc(br.stage.short) + '</span>' +
               '</div>' +
               '<div class="aet-pfa">' + (pfaName ? 'PfA: ' + esc(pfaName) + ' · ' : '') + esc(br.stage.label) + '</div>' +
               '<p class="aet-note">' + esc(br.supportNote) + '</p>' +
@@ -1500,8 +1333,8 @@
         // Kitchen Table real-world coaching tips
         var kitIdeas = window.HubCore && HubCore.kitchenTableIdeas ? HubCore.kitchenTableIdeas(hub) : [];
         document.getElementById('kitchenGrid').innerHTML = kitIdeas.map(function (tip) {
-          return '<div class="tip-item">' +
-            '<div class="tip-title">' + esc(tip.title) + ' <span class="tone-muted" style="font-weight:500">· ' + esc(tip.minutes) + '</span></div>' +
+          return '<div class="lh-card">' +
+            '<div class="tip-title">' + esc(tip.title) + ' <span class="tone-muted" style="font-weight:600">· ' + esc(tip.minutes) + '</span></div>' +
             '<p class="tip-body">' + esc(tip.text) + '</p>' +
             (tip.linkedTo ? '<div class="item-meta" style="margin-top:6px">Matched to: ' + esc(tip.linkedTo) + '</div>' : '') +
           '</div>';
@@ -1536,20 +1369,20 @@
           return;
         }
         host.hidden = false;
-        host.innerHTML = '<div class="retire-box" role="region" aria-label="Chapters ready to retire">' +
-          '<div class="retire-head">' +
+        host.innerHTML = '<div class="lh-card lh-tint--sage" role="region" aria-label="Chapters ready to retire">' +
+          '<div class="pr-section-head" style="margin-bottom:8px">' +
             '<h2>Ready to retire</h2>' +
-            '<span class="section-note">Nothing is hidden automatically — retiring hides a chapter from the child while keeping all progress here.</span>' +
+            '<span class="pr-note">Nothing is hidden automatically — retiring hides a chapter from the child while keeping all progress here.</span>' +
           '</div>' +
           candidates.map(function (c) {
             return '<div class="retire-row">' +
               '<div class="item-main">' +
-                '<div class="item-title"><a href="?game=' + encodeURIComponent(c.rep.activity) + '" data-open-game="' + esc(c.rep.activity) + '">' + esc(c.rep.title) + '</a> <span class="tone-muted" style="font-weight:500">· ' + esc(c.rep.section) + '</span></div>' +
+                '<div class="item-title"><a href="?game=' + encodeURIComponent(c.rep.activity) + '" data-open-game="' + esc(c.rep.activity) + '">' + esc(c.rep.title) + '</a> <span class="tone-muted" style="font-weight:600">· ' + esc(c.rep.section) + '</span></div>' +
                 '<div class="item-meta">' + esc(c.vis.retireReason) + '</div>' +
               '</div>' +
-              '<div class="retire-actions">' +
-                '<button type="button" class="btn btn-primary" data-retire-act="' + esc(c.rep.activity) + '">Retire (hide from child)</button>' +
-                '<button type="button" class="btn" data-keep-act="' + esc(c.rep.activity) + '">Keep active</button>' +
+              '<div class="pr-actions">' +
+                '<button type="button" class="lh-btn lh-btn--primary" data-retire-act="' + esc(c.rep.activity) + '">Retire (hide from child)</button>' +
+                '<button type="button" class="lh-btn lh-btn--secondary" data-keep-act="' + esc(c.rep.activity) + '">Keep active</button>' +
               '</div>' +
             '</div>';
           }).join('') +
@@ -1591,7 +1424,7 @@
             return '<li>' +
               '<div class="item-main">' +
                 '<div class="item-title"><a href="?game=' + encodeURIComponent(item.activity) + '" data-open-game="' + esc(item.activity) + '">' + esc(item.name) + '</a></div>' +
-                '<div class="item-meta">' + esc(item.gameTitle) + ' · ' + esc(item.bandShort) + (item.ukCode ? '<span class="senco-inline"> · <span class="uk-code" title="' + esc(item.ukTitle || '') + '">' + esc(item.ukCode) + '</span></span>' : '') + '</div>' +
+                '<div class="item-meta">' + esc(item.gameTitle) + ' · ' + esc(item.bandShort) + (item.ukCode ? '<span class="senco-inline"> · <span class="lh-chip lh-chip--neutral" title="' + esc(item.ukTitle || '') + '">' + esc(item.ukCode) + '</span></span>' : '') + '</div>' +
                 '<div class="example-line">' + esc(item.detail) + '</div>' +
               '</div>' +
               '<div class="item-stat num tone-great">' + esc(item.at ? fmtDate(item.at) : 'New') + '</div>' +
@@ -1637,7 +1470,7 @@
                 '<div class="item-meta">' + esc(item.gameTitle) + ' · ' + esc(item.bandShort) + ' · ' + esc(item.reason) + '</div>' +
                 (item.ukTitle ? '<div class="example-line">' + esc(item.ukTitle) + '</div>' : '') +
               '</div>' +
-              '<button type="button" class="btn-mini no-print" data-add-plan="' + esc(item.activity) + '"' + (inPlan ? ' disabled' : '') + '>' +
+              '<button type="button" class="lh-btn lh-btn--secondary pr-btn-sm no-print lh-no-print" data-add-plan="' + esc(item.activity) + '"' + (inPlan ? ' disabled' : '') + '>' +
                 (inPlan ? '✓ In Plan' : '+ Now & Next') +
               '</button>' +
             '</li>';
@@ -1650,25 +1483,25 @@
         var baseMeta = document.getElementById('baselineMeta');
         baseMeta.textContent = story.baselineCompare.length
           ? (story.baselineLabel + ' · ' + fmtDate(story.baselineDate) + ' compared against today (' + fmtDate(story.today) + ').')
-          : 'His starting point is captured automatically on his very first session in each chapter.';
+          : 'His starting point is captured automatically once placement settles in each chapter.';
 
         var bBody = document.getElementById('baselineBody');
         if (!story.baselineCompare.length) {
           bBody.innerHTML = '<tr><td colspan="5" class="empty-state">No chapters started yet — play any game to record his starting baseline automatically.</td></tr>';
         } else {
           bBody.innerHTML = story.baselineCompare.map(function (row) {
-            var gainTone = row.hasGain ? 'tone-great' : 'tone-muted';
+            var gainChip = row.hasGain ? 'lh-chip lh-chip--sage' : 'lh-chip lh-chip--neutral';
             var indepText = row.indepNow.rank > row.indepStart.rank
               ? (row.indepStart.short + ' → ' + row.indepNow.short)
               : row.indepNow.short;
-            var indepTone = row.indepNow.tone || 'muted';
+            var indepChip = chipClass(row.indepNow.tone);
             return '<tr class="clickable" data-open-game="' + esc(row.activity) + '">' +
-              '<td><a href="?game=' + encodeURIComponent(row.activity) + '" data-open-game="' + esc(row.activity) + '" style="font-weight:700;color:var(--ink)">' + esc(row.title) + '</a>' +
+              '<td><a href="?game=' + encodeURIComponent(row.activity) + '" data-open-game="' + esc(row.activity) + '" style="font-weight:700;color:var(--lh-ink)">' + esc(row.title) + '</a>' +
                 '<div class="item-meta">' + esc(row.section) + (row.startedAt ? ' · since ' + esc(fmtDate(row.startedAt)) : '') + '</div></td>' +
               '<td><div>' + esc(row.startLabel) + '</div><div class="item-meta num">' + esc(row.startBand) + '</div></td>' +
               '<td><div><strong>' + esc(row.nowLabel) + '</strong></div><div class="item-meta num">' + esc(row.nowBand) + (row.accuracyNow != null ? ' · ' + row.accuracyNow + '% recent' : '') + '</div></td>' +
-              '<td><span class="state-text ' + gainTone + '">' + esc(row.gainText) + '</span></td>' +
-              '<td><span class="state-text tone-' + esc(indepTone) + '">' + esc(indepText) + '</span></td>' +
+              '<td><span class="' + gainChip + '">' + esc(row.gainText) + '</span></td>' +
+              '<td><span class="' + indepChip + '">' + esc(indepText) + '</span></td>' +
             '</tr>';
           }).join('');
         }
@@ -1689,7 +1522,7 @@
         var listEl = document.getElementById('planList');
         var statusEl = document.getElementById('planStatusText');
         var sel = document.getElementById('planAddSelect');
-        var keepBtn = document.getElementById('planKeepToggle');
+        var keepToggle = document.getElementById('planKeepToggle');
 
         sel.innerHTML = Object.keys(hub.games).map(function (act) {
           var g = hub.games[act];
@@ -1698,19 +1531,19 @@
 
         if (!plan || !plan.steps || !plan.steps.length) {
           statusEl.textContent = 'Free choice mode';
-          listEl.innerHTML = '<li class="section-note" style="padding:6px 2px">No plan set — the Home screen shows free choice with no schedule bar.</li>';
-          keepBtn.setAttribute('aria-pressed', 'false');
-          keepBtn.textContent = 'Off';
+          statusEl.className = 'lh-chip lh-chip--neutral';
+          listEl.innerHTML = '<li class="pr-note" style="padding:6px 2px">No plan set — the Home screen shows free choice with no schedule bar.</li>';
+          if (keepToggle) keepToggle.checked = false;
         } else {
           var doneN = plan.steps.filter(function (s) { return s.done; }).length;
           statusEl.textContent = doneN === plan.steps.length ? 'All done today' : (doneN + ' of ' + plan.steps.length + ' done');
-          keepBtn.setAttribute('aria-pressed', plan.keepUntilDone ? 'true' : 'false');
-          keepBtn.textContent = plan.keepUntilDone ? 'On' : 'Off';
+          statusEl.className = doneN === plan.steps.length ? 'lh-chip lh-chip--sage' : 'lh-chip lh-chip--sky';
+          if (keepToggle) keepToggle.checked = !!plan.keepUntilDone;
           listEl.innerHTML = plan.steps.map(function (st, idx) {
             return '<li class="plan-item' + (st.done ? ' is-done' : '') + '">' +
               '<div><strong>' + (idx + 1) + '. ' + esc(st.emoji || '⭐') + ' ' + esc(st.title) + '</strong>' +
                 '<span class="item-meta"> · ' + (st.done ? '✓ Done' : (idx === 0 ? 'Now' : 'Next')) + '</span></div>' +
-              '<button type="button" class="btn btn-subtle" data-remove-step="' + idx + '" aria-label="Remove ' + esc(st.title) + '">Remove</button>' +
+              '<button type="button" class="lh-btn lh-btn--ghost pr-btn-sm" data-remove-step="' + idx + '" aria-label="Remove ' + esc(st.title) + '">Remove</button>' +
             '</li>';
           }).join('');
         }
@@ -1720,21 +1553,23 @@
         var s = Kit.sensory();
         document.querySelectorAll('[data-voice-rate]').forEach(function (btn) {
           var v = Number(btn.getAttribute('data-voice-rate'));
-          btn.setAttribute('aria-pressed', Math.abs(v - s.voiceRate) < 0.05 ? 'true' : 'false');
+          var active = Math.abs(v - s.voiceRate) < 0.05;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.classList.toggle('is-active', active);
         });
         document.querySelectorAll('[data-sitting-len]').forEach(function (btn) {
           var v = Number(btn.getAttribute('data-sitting-len'));
-          btn.setAttribute('aria-pressed', v === s.sittingLength ? 'true' : 'false');
+          var active = v === s.sittingLength;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.classList.toggle('is-active', active);
         });
-        function syncToggle(id, on) {
+        function syncSwitch(id, on) {
           var el = document.getElementById(id);
-          if (!el) return;
-          el.setAttribute('aria-pressed', on ? 'true' : 'false');
-          el.textContent = on ? 'On' : 'Off';
+          if (el) el.checked = !!on;
         }
-        syncToggle('calmVisualsToggle', s.calmVisuals);
-        syncToggle('spaciousTextToggle', s.spaciousText);
-        syncToggle('readingRulerToggle', s.readingRuler);
+        syncSwitch('calmVisualsToggle', s.calmVisuals);
+        syncSwitch('spaciousTextToggle', s.spaciousText);
+        syncSwitch('readingRulerToggle', s.readingRuler);
       }
 
       function renderGamesTable(hub) {
@@ -1759,7 +1594,7 @@
             : rep.placing
               ? '<span class="tone-muted">Finding starting level…</span>'
               : rep.expert
-                ? '<span class="state-text tone-great">All ' + rep.stages.length + ' stages complete</span>'
+                ? '<span class="lh-chip lh-chip--sage">All ' + rep.stages.length + ' stages complete</span>'
                 : rep.currentStage
                   ? 'Stage ' + rep.currentStage.n + ' of ' + rep.stages.length + ': ' + esc(rep.currentStage.name) +
                     ' <span class="tone-muted">(' + esc(rep.currentStage.bandInfo.short) + ')</span>'
@@ -1768,22 +1603,22 @@
                     : rep.totalTried + ' items · ' + rep.activeDays.length + ' ' + (rep.activeDays.length === 1 ? 'day' : 'days');
 
           var focusStr = rep.focusAreas.length
-            ? '<span class="state-text tone-warn">' + rep.focusAreas.length + ' focus ' + (rep.focusAreas.length === 1 ? 'area' : 'areas') + '</span>'
-            : (rep.started ? '<span class="tone-muted">On track</span>' : '<span class="tone-muted">—</span>');
+            ? '<span class="lh-chip lh-chip--amber">' + rep.focusAreas.length + ' focus ' + (rep.focusAreas.length === 1 ? 'area' : 'areas') + '</span>'
+            : (rep.started ? '<span class="lh-chip lh-chip--sage">On track</span>' : '<span class="tone-muted">—</span>');
 
           var vis = C.chapterVisibility(rep.activity, store);
           var visLabel = vis.autoStatus === 'locked' ? 'Locked' : (vis.readyToRetire ? 'Active · Ready to retire' : 'Active');
           var ov = vis.override || 'auto';
 
           return '<tr class="clickable" data-open-game="' + esc(rep.activity) + '">' +
-            '<td><a href="?game=' + encodeURIComponent(rep.activity) + '" data-open-game="' + esc(rep.activity) + '" style="font-weight:700;color:var(--ink)">' +
+            '<td><a href="?game=' + encodeURIComponent(rep.activity) + '" data-open-game="' + esc(rep.activity) + '" style="font-weight:700;color:var(--lh-ink)">' +
               esc(rep.title) + '</a><div class="item-meta">' + esc(rep.section) + ' · ' + (rep.kind === 'ladder' ? 'Ladder' : rep.kind === 'deck' ? 'Knowledge Deck' : 'Standalone') + '</div></td>' +
             '<td class="num">' + esc(rangeStr) + '</td>' +
             '<td>' + whereStr + '</td>' +
             '<td class="right num">' + fmtPct(rep.recentPct) + '</td>' +
             '<td class="right num">' + fmtPct(rep.allTimePct) + '</td>' +
             '<td>' + focusStr + '</td>' +
-            '<td class="no-print" data-stop-row>' +
+            '<td class="no-print lh-no-print" data-stop-row>' +
               '<select class="vis-select" data-vis-act="' + esc(rep.activity) + '" aria-label="Visibility for ' + esc(rep.title) + '">' +
                 '<option value="auto"' + (ov === 'auto' ? ' selected' : '') + '>Auto (' + esc(visLabel) + ')</option>' +
                 '<option value="active"' + (ov === 'active' ? ' selected' : '') + '>Keep active</option>' +
@@ -1828,27 +1663,27 @@
           : (rep.totalTried ? rep.totalFirst + ' of ' + rep.totalTried + ' right first time' : 'No attempts logged yet');
 
         document.getElementById('detailKpis').innerHTML =
-          '<div class="kpi"><div class="kpi-label">Working UK Band</div>' +
+          '<div class="lh-card"><div class="kpi-label">Working UK Band</div>' +
             '<div class="kpi-value">' + esc(rep.workingBand ? rep.workingBand.name : 'Not started') + '</div>' +
             '<div class="kpi-sub">' + (rep.highestSecureBand ? 'Secure up to ' + esc(rep.highestSecureBand.name) : 'Building first band') + '</div></div>' +
-          '<div class="kpi"><div class="kpi-label">Recent accuracy</div>' +
+          '<div class="lh-card"><div class="kpi-label">Recent accuracy</div>' +
             '<div class="kpi-value num">' + fmtPct(rep.recentPct != null ? rep.recentPct : rep.allTimePct) + '</div>' +
             '<div class="kpi-sub">' + esc(growthNote) + '</div></div>' +
-          '<div class="kpi"><div class="kpi-label">Consistency</div>' +
+          '<div class="lh-card"><div class="kpi-label">Consistency</div>' +
             '<div class="kpi-value num">' + rep.activeDays.length + (rep.activeDays.length === 1 ? ' day' : ' days') + '</div>' +
             '<div class="kpi-sub">' + rep.totalTried + ' total items · ' + rep.daysThisWeek + ' ' + (rep.daysThisWeek === 1 ? 'day' : 'days') + ' this week</div></div>' +
-          '<div class="kpi"><div class="kpi-label">Calm pacing</div>' +
+          '<div class="lh-card"><div class="kpi-label">Calm pacing</div>' +
             '<div class="kpi-value num">' + (rep.avgMs ? fmtSec(rep.avgMs) : (rep.impulsiveTotal ? rep.impulsiveTotal + ' fast' : 'Calm')) + '</div>' +
             '<div class="kpi-sub">' + (rep.impulsiveTotal ? rep.impulsiveTotal + ' rapid-tap resets (excluded)' : 'Avg response time · no rushing') + '</div></div>';
 
         var alertBanner = document.getElementById('detailAlertBanner');
         var alertParts = [];
         if (rep.stuckAlert) {
-          alertParts.push('<div class="notice is-warn"><div><strong>Foundational step holding steady — ' + esc(rep.stuckAlert.name) + ':</strong> ' +
+          alertParts.push('<div class="lh-card lh-tint--gold"><div><strong>Foundational step holding steady — ' + esc(rep.stuckAlert.name) + ':</strong> ' +
             esc(rep.stuckAlert.reason) + (rep.stuckAlert.homeTip ? ' <em>Coaching tip: ' + esc(rep.stuckAlert.homeTip) + '</em>' : '') + '</div></div>');
         }
         if (rep.promptNote) {
-          alertParts.push('<div class="notice is-warn"><div><strong>Gentle independence note:</strong> ' + esc(rep.promptNote) + '</div></div>');
+          alertParts.push('<div class="lh-card lh-tint--gold"><div><strong>Gentle independence note:</strong> ' + esc(rep.promptNote) + '</div></div>');
         }
         if (alertParts.length) {
           alertBanner.hidden = false;
@@ -1862,7 +1697,7 @@
         var focusSec = document.getElementById('detailFocusSection');
         if (rep.focusAreas.length || rep.trickyPatterns.length || rep.recentErrors.length) {
           focusSec.hidden = false;
-          var leftHtml = '<div class="panel"><h3 style="margin:0 0 8px;font-size:15px">Focus Branches</h3>';
+          var leftHtml = '<div class="lh-card"><h3 class="lh-title" style="margin:0 0 8px;font-size:0.96rem">Focus Branches</h3>';
           if (rep.focusAreas.length) {
             leftHtml += '<ul class="list-clean">' + rep.focusAreas.map(function (f) {
               return '<li><div class="item-main"><div class="item-title">' + esc(f.name) + '</div>' +
@@ -1870,11 +1705,11 @@
                 '<div class="item-stat num tone-warn">' + fmtPct(f.recPct) + '</div></li>';
             }).join('') + '</ul>';
           } else {
-            leftHtml += '<p class="section-note">No focus branches are holding him back in this game right now.</p>';
+            leftHtml += '<p class="pr-note">No focus branches are holding him back in this game right now.</p>';
           }
           leftHtml += '</div>';
 
-          var rightHtml = '<div class="panel"><h3 style="margin:0 0 8px;font-size:15px">Tricky Patterns &amp; Recent Misses</h3>';
+          var rightHtml = '<div class="lh-card"><h3 class="lh-title" style="margin:0 0 8px;font-size:0.96rem">Tricky Patterns &amp; Recent Misses</h3>';
           if (rep.trickyPatterns.length) {
             rightHtml += '<ul class="list-clean">' + rep.trickyPatterns.map(function (p) {
               var label = p.errorType ? p.errorType.replace(/[-_]+/g, ' ') : p.skill;
@@ -1884,7 +1719,7 @@
                 '<div class="item-stat num tone-alert">' + p.count + '×</div></li>';
             }).join('') + '</ul>';
           } else {
-            rightHtml += '<p class="section-note">Detailed mistake patterns will appear here automatically as he plays.</p>';
+            rightHtml += '<p class="pr-note">Detailed mistake patterns will appear here automatically as he plays.</p>';
           }
           rightHtml += '</div>';
           document.getElementById('detailFocusGrid').innerHTML = leftHtml + rightHtml;
@@ -1914,8 +1749,8 @@
                 '<td class="num">' + s.n + '</td>' +
                 '<td><strong>' + esc(s.name) + '</strong><span class="item-meta">' + esc(curNote) + '</span></td>' +
                 '<td class="num">' + esc(s.bandInfo.short) + '</td>' +
-                '<td class="senco-col"><span class="uk-code" title="' + esc(objTitle) + '">' + esc(s.ukCode || '—') + '</span></td>' +
-                '<td><span class="state-text tone-' + esc(s.state.tone) + '">' + esc(s.state.label) + '</span>' + indepNote + '</td>' +
+                '<td class="senco-col"><span class="lh-chip lh-chip--neutral num" title="' + esc(objTitle) + '">' + esc(s.ukCode || '—') + '</span></td>' +
+                '<td><span class="' + chipClass(s.state.tone) + '">' + esc(s.state.label) + '</span>' + indepNote + '</td>' +
                 '<td class="right num">' + bar + fmtPct(s.recPct) + '</td>' +
                 '<td class="right num">' + (s.tried ? (s.allPct + '% (' + s.first + '/' + s.tried + ')') : '—') + '</td>' +
                 '<td class="right num">' + (s.days || '—') + '</td>' +
@@ -1932,7 +1767,7 @@
               '<tbody>' + rep.skills.map(function (sk) {
                 return '<tr>' +
                   '<td><strong>' + esc(sk.name) + '</strong></td>' +
-                  '<td><span class="state-text tone-' + esc(sk.state.tone) + '">' + esc(sk.state.label) + '</span></td>' +
+                  '<td><span class="' + chipClass(sk.state.tone) + '">' + esc(sk.state.label) + '</span></td>' +
                   '<td class="right num">' + fmtPct(sk.recPct) + '</td>' +
                   '<td class="right num">' + fmtPct(sk.allPct) + '</td>' +
                   '<td class="right num">' + sk.first + ' / ' + sk.tried + '</td>' +
@@ -1951,7 +1786,7 @@
         var pw = rep.manifest ? hub.pathways.filter(function (p) { return p.id === rep.manifest.pathway; })[0] : null;
         if (pw) {
           pwBox.innerHTML =
-            '<p style="margin:0 0 10px;font-size:14px;color:var(--muted)"><strong>' + esc(pw.subject + ': ' + pw.name) + '</strong> — ' + esc(pw.goal) + '.</p>' +
+            '<p style="margin:0 0 10px;font-size:0.88rem;color:var(--lh-ink-soft)"><strong>' + esc(pw.subject + ': ' + pw.name) + '</strong> — ' + esc(pw.goal) + '.</p>' +
             '<ul class="list-clean">' + pw.chapters.map(function (ch) {
               var isThis = ch.activity === rep.activity;
               var range = C.bandInfo(ch.range[0]).short + '–' + C.bandInfo(ch.range[1]).short;
@@ -1962,17 +1797,17 @@
                 '</div></div><div class="item-stat num ' + (isThis ? 'tone-good' : 'tone-muted') + '">' + esc(range) + '</div></li>';
             }).join('') + '</ul>';
         } else {
-          pwBox.innerHTML = '<p class="section-note">' + esc((rep.manifest && rep.manifest.nextChapter) ? 'Next chapter: ' + rep.manifest.nextChapter : 'Part of the Learning Hub curriculum.') + '</p>';
+          pwBox.innerHTML = '<p class="pr-note">' + esc((rep.manifest && rep.manifest.nextChapter) ? 'Next chapter: ' + rep.manifest.nextChapter : 'Part of the Learning Hub curriculum.') + '</p>';
         }
 
         // Home tips
         var tipsEl = document.getElementById('detailTips');
         if (rep.homeTips.length) {
           tipsEl.innerHTML = rep.homeTips.map(function (t) {
-            return '<div class="tip-item"><div class="tip-title">' + esc(t.title) + '</div><p class="tip-body">' + esc(t.text) + '</p></div>';
+            return '<div class="lh-card"><div class="tip-title">' + esc(t.title) + '</div><p class="tip-body">' + esc(t.text) + '</p></div>';
           }).join('');
         } else {
-          tipsEl.innerHTML = '<div class="tip-item"><div class="tip-title">Keep it calm and short</div><p class="tip-body">Short 10-item sittings across several days build stronger retention than one long session.</p></div>';
+          tipsEl.innerHTML = '<div class="lh-card"><div class="tip-title">Keep it calm and short</div><p class="tip-body">Short 10-item sittings across several days build stronger retention than one long session.</p></div>';
         }
       }
 
@@ -1988,22 +1823,21 @@
         var barW = Math.min(44, Math.max(18, Math.floor(innerW / Math.max(n, 4)) - 14));
         var stepX = innerW / Math.max(n, 1);
 
-        // 80% target line
         var y80 = padT + innerH * 0.2;
         var svg = '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Weekly first-try accuracy chart">';
-        svg += '<line x1="' + padL + '" y1="' + y80 + '" x2="' + (W - padR) + '" y2="' + y80 + '" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>';
-        svg += '<text x="' + (padL - 6) + '" y="' + (y80 + 4) + '" text-anchor="end" font-size="10" fill="#64748b" font-family="IBM Plex Mono, monospace">80%</text>';
-        svg += '<line x1="' + padL + '" y1="' + (padT + innerH) + '" x2="' + (W - padR) + '" y2="' + (padT + innerH) + '" stroke="#e2e8f0" stroke-width="1"/>';
+        svg += '<line x1="' + padL + '" y1="' + y80 + '" x2="' + (W - padR) + '" y2="' + y80 + '" stroke="#D7D1C6" stroke-dasharray="4 4" stroke-width="1"/>';
+        svg += '<text x="' + (padL - 6) + '" y="' + (y80 + 4) + '" text-anchor="end" font-size="10" font-weight="700" fill="#767E8C" font-family="inherit">80%</text>';
+        svg += '<line x1="' + padL + '" y1="' + (padT + innerH) + '" x2="' + (W - padR) + '" y2="' + (padT + innerH) + '" stroke="#E4DED2" stroke-width="1"/>';
 
         weeks.forEach(function (w, i) {
           var cx = padL + stepX * i + stepX / 2;
           var h = Math.max(4, Math.round(innerH * (w.pct / 100)));
           var y = padT + innerH - h;
-          var fill = w.pct >= 80 ? '#2d6a4f' : (w.pct >= 65 ? '#b45309' : '#b91c1c');
-          svg += '<rect x="' + (cx - barW / 2) + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="4" fill="' + fill + '"/>';
-          svg += '<text x="' + cx + '" y="' + Math.max(12, y - 5) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a" font-family="IBM Plex Mono, monospace">' + w.pct + '%</text>';
-          svg += '<text x="' + cx + '" y="' + (H - 14) + '" text-anchor="middle" font-size="10" fill="#64748b">' + esc(fmtDate(w.week)) + '</text>';
-          svg += '<text x="' + cx + '" y="' + (H - 2) + '" text-anchor="middle" font-size="9" fill="#94a3b8" font-family="IBM Plex Mono, monospace">' + w.tried + ' items</text>';
+          var fill = w.pct >= 80 ? '#2E7D4F' : (w.pct >= 65 ? '#B87B14' : '#B8422A');
+          svg += '<rect x="' + (cx - barW / 2) + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="5" fill="' + fill + '"/>';
+          svg += '<text x="' + cx + '" y="' + Math.max(12, y - 5) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#1B2028" font-family="inherit">' + w.pct + '%</text>';
+          svg += '<text x="' + cx + '" y="' + (H - 14) + '" text-anchor="middle" font-size="10" fill="#57606E" font-family="inherit">' + esc(fmtDate(w.week)) + '</text>';
+          svg += '<text x="' + cx + '" y="' + (H - 2) + '" text-anchor="middle" font-size="9" fill="#767E8C" font-family="inherit">' + w.tried + ' items</text>';
         });
         svg += '</svg>';
         box.innerHTML = svg;
@@ -2035,13 +1869,13 @@
           ? 'no backup has been saved from this browser yet'
           : ('the last backup was ' + daysSince + ' days ago');
         host.hidden = false;
-        host.innerHTML = '<div class="backup-nudge" role="region" aria-label="Backup reminder">' +
+        host.innerHTML = '<div class="lh-card lh-tint--blue pr-banner-row" role="region" aria-label="Backup reminder">' +
           '<div><strong>Save a quick backup?</strong> He has <span class="num">' + totalStars + '</span> stars' +
             (totalLogged ? ' (<span class="num">' + totalLogged + '</span> logged items)' : '') +
             ' stored on this device, and ' + esc(ageText) + '. Keeping a JSON copy protects progress if the browser clears.</div>' +
-          '<div class="backup-nudge-actions">' +
-            '<button type="button" class="btn btn-primary" data-nudge-backup>Save JSON backup</button>' +
-            '<button type="button" class="btn btn-subtle" data-nudge-dismiss>Remind me later</button>' +
+          '<div class="pr-actions">' +
+            '<button type="button" class="lh-btn lh-btn--primary" data-nudge-backup>Save JSON backup</button>' +
+            '<button type="button" class="lh-btn lh-btn--ghost" data-nudge-dismiss>Remind me later</button>' +
           '</div>' +
         '</div>';
       }
@@ -2118,6 +1952,9 @@
         var jump = e.target.closest('[data-jump]');
         if (jump) {
           var targetId = jump.getAttribute('data-jump');
+          document.querySelectorAll('[data-jump]').forEach(function (a) {
+            a.classList.toggle('is-active', a === jump);
+          });
           if (currentGame) {
             e.preventDefault();
             setRoute(null);
@@ -2149,7 +1986,9 @@
         if (storyWinBtn) {
           activeStoryWindow = storyWinBtn.getAttribute('data-story-window') || 'week';
           document.querySelectorAll('[data-story-window]').forEach(function (b) {
-            b.setAttribute('aria-pressed', b === storyWinBtn ? 'true' : 'false');
+            var active = b === storyWinBtn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('is-active', active);
           });
           renderLearningStory();
           return;
@@ -2197,7 +2036,9 @@
         if (flt) {
           activeFilter = flt.getAttribute('data-filter');
           document.querySelectorAll('[data-filter]').forEach(function (b) {
-            b.setAttribute('aria-pressed', b === flt ? 'true' : 'false');
+            var active = b === flt;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('is-active', active);
           });
           if (hubCache) renderGamesTable(hubCache);
         }
@@ -2232,22 +2073,35 @@
 
       document.getElementById('planSuggestBtn').addEventListener('click', function () {
         if (!hubCache) return;
+        var store = Kit.rawStore();
+        function isActiveChap(act) {
+          return C.chapterVisibility(act, store).status === 'active';
+        }
         var picked = [];
         var seen = {};
         (hubCache.focusAreas || []).forEach(function (f) {
-          if (picked.length < 2 && f.activity && !seen[f.activity] && hubCache.games[f.activity]) {
+          if (picked.length < 2 && f.activity && !seen[f.activity] && hubCache.games[f.activity] && isActiveChap(f.activity)) {
             seen[f.activity] = 1;
             var g = hubCache.games[f.activity];
             picked.push({ activity: f.activity, href: f.activity, title: g.title, emoji: GAME_EMOJIS[f.activity] || '⭐', section: g.section, done: false });
           }
         });
         ['maths/addition.html', 'science/planets.html', 'writing/describing-studio.html'].forEach(function (fallback) {
-          if (picked.length < 2 && !seen[fallback] && hubCache.games[fallback]) {
+          if (picked.length < 2 && !seen[fallback] && hubCache.games[fallback] && isActiveChap(fallback)) {
             seen[fallback] = 1;
             var g = hubCache.games[fallback];
             picked.push({ activity: fallback, href: fallback, title: g.title, emoji: GAME_EMOJIS[fallback] || '⭐', section: g.section, done: false });
           }
         });
+        if (picked.length < 2) {
+          Object.keys(hubCache.games || {}).forEach(function (act) {
+            if (picked.length < 2 && !seen[act] && hubCache.games[act] && isActiveChap(act)) {
+              seen[act] = 1;
+              var g = hubCache.games[act];
+              picked.push({ activity: act, href: act, title: g.title, emoji: GAME_EMOJIS[act] || '⭐', section: g.section, done: false });
+            }
+          });
+        }
         var cur = Kit.getPlan();
         Kit.setPlan(picked, { keepUntilDone: !!(cur && cur.keepUntilDone) });
         renderPlanner(hubCache);
@@ -2273,23 +2127,26 @@
         renderLearningStory();
       });
 
-      document.getElementById('planKeepToggle').addEventListener('click', function () {
+      document.getElementById('planKeepToggle').addEventListener('change', function (e) {
         var cur = Kit.getPlan();
-        if (!cur || !cur.steps || !cur.steps.length) return;
-        Kit.setPlan(cur.steps, { keepUntilDone: !cur.keepUntilDone });
+        if (!cur || !cur.steps || !cur.steps.length) {
+          e.target.checked = false;
+          return;
+        }
+        Kit.setPlan(cur.steps, { keepUntilDone: !!e.target.checked });
         if (hubCache) renderPlanner(hubCache);
       });
 
-      document.getElementById('calmVisualsToggle').addEventListener('click', function () {
-        Kit.setSensory({ calmVisuals: !Kit.sensory().calmVisuals });
+      document.getElementById('calmVisualsToggle').addEventListener('change', function (e) {
+        Kit.setSensory({ calmVisuals: !!e.target.checked });
         renderSensoryControls();
       });
-      document.getElementById('spaciousTextToggle').addEventListener('click', function () {
-        Kit.setSensory({ spaciousText: !Kit.sensory().spaciousText });
+      document.getElementById('spaciousTextToggle').addEventListener('change', function (e) {
+        Kit.setSensory({ spaciousText: !!e.target.checked });
         renderSensoryControls();
       });
-      document.getElementById('readingRulerToggle').addEventListener('click', function () {
-        Kit.setSensory({ readingRuler: !Kit.sensory().readingRuler });
+      document.getElementById('readingRulerToggle').addEventListener('change', function (e) {
+        Kit.setSensory({ readingRuler: !!e.target.checked });
         renderSensoryControls();
       });
 

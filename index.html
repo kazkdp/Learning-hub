@@ -6,48 +6,439 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
   <title>Learning Hub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="kit/kit.css?v=9">
+  <link rel="stylesheet" href="kit/ui.css?v=2">
   <style>
-    .hello { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
-    .hello-emoji { font-size: 3.2rem; line-height: 1; }
-    .tiles.big .tile { min-height: 200px; }
-    .tiles.big .tile-emoji { font-size: 3.6rem; }
-    .tiles.big .tile-title { font-size: 1.6rem; }
+    /* Brand mark (clean inline SVG, single-line) */
+    .lh-brand {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .hub-brand-mark {
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: #E2EEF9;
+      color: var(--lh-accent);
+      flex: 0 0 auto;
+    }
+
+    /* Compact Home heading */
+    .hub-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin: 2px 0 16px;
+    }
+    .hub-title {
+      font-size: clamp(1.48rem, 2.3vw, 1.85rem);
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+    .hub-lead {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    /* Zone 1 — Now & Next Spotlight (hidden when empty) */
+    .spotlight-zone {
+      margin-bottom: 24px;
+    }
+    .zone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .zone-note {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--lh-ink-muted);
+    }
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: 16px;
+    }
+    .spotlight-grid > * {
+      min-width: 0;
+    }
+    .spotlight-card.is-done {
+      opacity: 0.84;
+    }
+    .spotlight-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--lh-accent);
+    }
+    .spotlight-card.is-done .spotlight-kicker {
+      color: #245B3A;
+    }
+    .spotlight-done-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 18px 20px;
+    }
+    .spotlight-done-copy {
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      color: var(--lh-ink);
+    }
+
+    /* Zone 2 — Grouped Shelves (auto-flowing 3 / 2 / 1 columns) */
+    .shelves-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .shelf-section {
+      min-width: 0;
+    }
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .shelf-grid > * {
+      min-width: 0;
+    }
+    .hub-empty {
+      margin: 0;
+    }
+
+    /* Tablet: 2 columns */
+    @media (max-width: 960px) {
+      .shelf-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    /* Phone: 1 column & crisp single-row topbar */
+    @media (max-width: 640px) {
+      .lh-topbar__inner {
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+      .lh-topbar__group {
+        gap: 6px;
+      }
+      .lh-topbar .lh-btn {
+        padding: 0 12px;
+        font-size: 0.84rem;
+      }
+      .hide-xs {
+        display: none;
+      }
+      .hub-head {
+        margin-bottom: 12px;
+      }
+      .shelves-stack {
+        gap: 18px;
+      }
+      .shelf-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
   </style>
 </head>
-<body>
-  <header class="topbar">
-    <h1 class="topbar-title">⭐ Learning Hub</h1>
-    <a class="btn-tool" href="parent-report.html" data-grownups aria-label="For grown-ups (press and hold)">👪 Grown-ups</a>
-  </header>
-
-  <main class="page">
-    <div id="nowNextHost" hidden></div>
-
-    <div class="hello">
-      <span class="hello-emoji" aria-hidden="true">👋</span>
-      <div>
-        <h2 class="page-title">Pick something to do</h2>
-        <p class="page-lead" style="margin:0">Tap a big tile to start.</p>
+<body data-mode="kid">
+  <header class="lh-topbar">
+    <div class="lh-topbar__inner">
+      <a class="lh-brand" href="index.html">
+        <span class="hub-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l2.6 5.4 6 .9-4.3 4.2 1 5.9L12 16.6 6.7 19.4l1-5.9-4.3-4.2 6-.9L12 3z"/>
+          </svg>
+        </span>
+        <span>Learning Hub</span>
+      </a>
+      <div class="lh-topbar__group">
+        <a class="lh-btn lh-btn--star" href="my-stars.html" id="topStarsBtn">⭐ 0 stars</a>
+        <a class="lh-btn lh-btn--gate" href="parent-report.html" data-grownups aria-label="For grown-ups (press and hold)">
+          <span class="lh-hold-fill" aria-hidden="true"></span>
+          <span>👪<span class="hide-xs"> Grown-ups</span></span>
+        </a>
       </div>
     </div>
+  </header>
 
-    <div class="tiles big" id="sections" aria-live="polite">
-      <p class="message-box">Loading…</p>
+  <main class="lh-shell">
+    <div id="nowNextHost" hidden></div>
+
+    <div class="hub-head">
+      <h1 class="lh-title hub-title">Pick something to do</h1>
+      <p class="lh-muted hub-lead">Short rounds, calm visuals, no timers.</p>
+    </div>
+
+    <div id="shelvesRoot" aria-live="polite">
+      <p class="lh-card lh-muted hub-empty">Loading…</p>
     </div>
   </main>
 
-  <script src="kit/store.js?v=1"></script>
+  <script src="kit/store.js?v=2"></script>
   <script src="kit/hub-core.js?v=2"></script>
-  <script src="kit/curriculum.js?v=7"></script>
-  <script src="kit/kit.js?v=16"></script>
+  <script src="kit/curriculum.js?v=8"></script>
+  <script src="kit/kit.js?v=20"></script>
   <script>
     (function () {
-      var box = document.getElementById('sections');
+      var shelvesRoot = document.getElementById('shelvesRoot');
+      var nowNextHost = document.getElementById('nowNextHost');
+      var topStars = document.getElementById('topStarsBtn');
       var cachedList = null;
+
+      /* Grouped Shelf configuration:
+         - "side" layout for Core Learning (wide horizontal cards, right-side arched pastel art)
+         - "top" layout for Stories & Reading and Explore (top pastel banner cards, collapsing to side on phone) */
+      var SHELVES = [
+        { id: 'core',    label: 'Core Learning',     layout: 'side', sections: ['Maths', 'Writing', 'School Work'] },
+        { id: 'stories', label: 'Stories & Reading', layout: 'top',  sections: ['Story Time', 'Reading', 'Read Along'] },
+        { id: 'explore', label: 'Explore',           layout: 'top',  sections: ['Science', 'Geography', 'Questions'] }
+      ];
+
+      var SECTION_TINT = {
+        'Maths':       'blue',
+        'Writing':     'clay',
+        'School Work': 'gold',
+        'Story Time':  'teal',
+        'Reading':     'teal',
+        'Read Along':  'gold',
+        'Science':     'sage',
+        'Geography':   'blue',
+        'Questions':   'lavender'
+      };
+
+      var FALLBACK_TINTS = ['blue', 'sage', 'teal', 'clay', 'lavender', 'gold'];
+
+      /* Bundled Montessori tactile 3D artwork (static local WebP in kit/art/) */
+      var GENERATED_ART = {
+        'maths':       'kit/art/maths.webp',
+        'writing':     'kit/art/writing.webp',
+        'school-work': 'kit/art/school-work.webp',
+        'story-time':  'kit/art/story-time.webp',
+        'reading':     'kit/art/reading.webp',
+        'read-along':  'kit/art/read-along.webp',
+        'science':     'kit/art/science.webp',
+        'geography':   'kit/art/geography.webp',
+        'questions':   'kit/art/questions.webp'
+      };
+
+      /* Layered tactile Montessori SVG illustrations:
+         - Used directly for subjects awaiting Pass 2 art (Read Along, Geography, Questions)
+         - Also serve as resilient Zero-Broken-Image fallbacks under every generated WebP */
+      var ART_SVG = {
+        'maths':
+          '<svg class="lh-art-panel__svg" viewBox="0 0 180 130" fill="none">' +
+            '<ellipse cx="90" cy="112" rx="64" ry="9" fill="#B5CCE0" opacity=".5"/>' +
+            '<rect x="26" y="42" width="38" height="38" rx="10" fill="#7CA0BF"/>' +
+            '<rect x="26" y="38" width="38" height="38" rx="10" fill="#92B4D1"/>' +
+            '<path d="M45 49v16M37 57h16" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<rect x="74" y="28" width="40" height="44" rx="10" fill="#CE7E63"/>' +
+            '<rect x="74" y="24" width="40" height="44" rx="10" fill="#DC9075"/>' +
+            '<rect x="74" y="76" width="40" height="32" rx="9" fill="#D4AA5B"/>' +
+            '<rect x="74" y="72" width="40" height="32" rx="9" fill="#E3BC71"/>' +
+            '<rect x="122" y="46" width="34" height="58" rx="9" fill="#82A98E"/>' +
+            '<rect x="122" y="42" width="34" height="58" rx="9" fill="#96BCA1"/>' +
+            '<circle cx="94" cy="46" r="6" fill="#FAF5EC"/><circle cx="139" cy="70" r="6" fill="#FAF5EC"/>' +
+          '</svg>',
+
+        'writing':
+          '<svg class="lh-art-panel__svg" viewBox="0 0 180 130" fill="none">' +
+            '<ellipse cx="92" cy="112" rx="62" ry="9" fill="#D5B8A8" opacity=".45"/>' +
+            '<rect x="46" y="22" width="66" height="84" rx="11" fill="#D9B79B"/>' +
+            '<rect x="46" y="18" width="66" height="82" rx="11" fill="#FAF6EE" stroke="#E4D7C5" stroke-width="2"/>' +
+            '<path d="M58 14v10M70 14v10M82 14v10M94 14v10M104 14v10" stroke="#A9998A" stroke-width="3.2" stroke-linecap="round"/>' +
+            '<path d="M60 44h38M60 58h34M60 72h26" stroke="#DDD2C2" stroke-width="3.5" stroke-linecap="round"/>' +
+            '<g transform="rotate(-32 134 68)">' +
+              '<rect x="122" y="28" width="18" height="62" rx="5" fill="#E7C167"/>' +
+              '<polygon points="122,90 140,90 131,106" fill="#E6CFAF"/>' +
+              '<polygon points="128,100 134,100 131,106" fill="#7D6B5D"/>' +
+            '</g>' +
+            '<rect x="18" y="68" width="26" height="26" rx="6" fill="#CF7E63"/>' +
+            '<text x="31" y="86" text-anchor="middle" fill="#FAF6EE" font-size="14" font-weight="800" font-family="system-ui,sans-serif">A</text>' +
+          '</svg>',
+
+        'school-work':
+          '<svg class="lh-art-panel__svg" viewBox="0 0 180 130" fill="none">' +
+            '<ellipse cx="90" cy="112" rx="64" ry="9" fill="#D6BE8A" opacity=".45"/>' +
+            '<rect x="34" y="54" width="66" height="54" rx="6" fill="#E2C7A2"/>' +
+            '<polygon points="26,56 67,22 108,56" fill="#CB8368"/>' +
+            '<rect x="58" y="76" width="18" height="32" rx="4" fill="#A98261"/>' +
+            '<circle cx="67" cy="46" r="6" fill="#7D5C43"/>' +
+            '<rect x="108" y="86" width="46" height="14" rx="4" fill="#92B2CC"/>' +
+            '<rect x="106" y="72" width="48" height="14" rx="4" fill="#DC9B82"/>' +
+            '<rect x="112" y="52" width="16" height="20" rx="5" fill="#D5B289"/>' +
+          '</svg>',
+
+        'story-time':
+          '<svg class="lh-art-panel__svg" viewBox="0 0 200 120" fill="none">' +
+            '<ellipse cx="100" cy="102" rx="74" ry="10" fill="#A9CDD0" opacity=".45"/>' +
+            '<path d="M36 88 Q70 76 100 88 Q130 76 164 88 L156 96 Q128 86 100 96 Q72 86 44 96 Z" fill="#D8C8AE"/>' +
+            '<path d="M40 84 Q72 72 100 84 Q128 72 160 84 L154 64 Q126 56 100 68 Q74 56 46 64 Z" fill="#FAF5EA"/>' +
+            '<rect x="82" y="42" width="36" height="34" rx="4" fill="#E2C9A8"/>' +
+            '<rect x="76" y="34" width="12" height="40" rx="3" fill="#D5B893"/>' +
+            '<rect x="112" y="34" width="12" height="40" rx="3" fill="#D5B893"/>' +
+            '<polygon points="74,34 82,20 90,34" fill="#8FB29A"/>' +
+            '<polygon points="110,34 118,20 126,34" fill="#8FB29A"/>' +
+            '<polygon points="91,42 100,24 109,42" fill="#92B3CC"/>' +
+            '<rect x="94" y="60" width="12" height="16" rx="6" fill="#A67E5D"/>' +
+          '</svg>',
+
+        'reading':
+          '<svg class="lh-art-panel__svg" viewBox="0 0 200 120" fill="none">' +
+            '<ellipse cx="100" cy="102" rx="74" ry="10" fill="#A9CDD0" opacity=".45"/>' +
+            '<path d="M34 82 Q68 68 96 82 Q124 68 158 82 L152 94 Q124 82 96 94 Q68 82 40 94 Z" fill="#C9BEB0"/>' +
+            '<path d="M38 78 Q70 64 96 78 Q122 64 154 78 L148 48 Q122 38 96 52 Q70 38 44 48 Z" fill="#FAF5EA"/>' +
+            '<path d="M96 52 V98 L103 93 L103 52 Z" fill="#D9A85B"/>' +
+            '<circle cx="152" cy="70" r="14" fill="#EAF4F5" stroke="#B79E68" stroke-width="4.5"/>' +
+            '<path d="M162 80 L176 94" stroke="#D1B086" stroke-width="7" stroke-linecap="round"/>' +
+          '</svg>',
+
+        'read-along':
+          '<svg class="lh-art-panel__svg" viewBox="0 0 220 124" fill="none">' +
+            '<ellipse cx="110" cy="104" rx="78" ry="11" fill="#D8C28E" opacity=".42"/>' +
+            '<!-- Stacked pastel books & open warm storybook -->' +
+            '<path d="M34 84 Q70 68 102 82 Q134 68 170 84 L164 96 Q132 82 102 96 Q72 82 40 96 Z" fill="#C9B293"/>' +
+            '<path d="M38 79 Q72 64 102 78 Q132 64 166 79 L158 46 Q128 35 102 49 Q76 35 46 46 Z" fill="#FFFBF2" stroke="#E6DAC5" stroke-width="1.5"/>' +
+            '<path d="M102 49 V94" stroke="#D8C7AE" stroke-width="2"/>' +
+            '<path d="M102 49 L109 52 L109 98 L102 92 Z" fill="#CF8164"/>' +
+            '<path d="M58 54 Q76 50 90 56 M58 64 Q76 60 88 66" stroke="#DFD3BF" stroke-width="3" stroke-linecap="round"/>' +
+            '<path d="M116 56 Q130 50 146 54 M116 66 Q128 60 142 64" stroke="#DFD3BF" stroke-width="3" stroke-linecap="round"/>' +
+            '<!-- Matte beechwood speaker / acoustic voice pebble & soft wooden sound arcs -->' +
+            '<rect x="150" y="34" width="26" height="30" rx="8" fill="#D5B187"/>' +
+            '<rect x="150" y="30" width="26" height="30" rx="8" fill="#E3C49E"/>' +
+            '<circle cx="163" cy="45" r="7" fill="#C89E72"/>' +
+            '<circle cx="163" cy="45" r="3" fill="#FAF4E8"/>' +
+            '<path d="M184 36 C191 41 191 49 184 54" stroke="#7EA48C" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<path d="M192 29 C203 38 203 52 192 61" stroke="#8EB0CC" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<circle cx="60" cy="30" r="6" fill="#E3BC6C" opacity=".88"/>' +
+            '<circle cx="76" cy="22" r="4" fill="#8EB0CC" opacity=".85"/>' +
+          '</svg>',
+
+        'science':
+          '<svg class="lh-art-panel__svg" viewBox="0 0 200 120" fill="none">' +
+            '<ellipse cx="100" cy="102" rx="74" ry="10" fill="#B2CBB7" opacity=".45"/>' +
+            '<circle cx="72" cy="56" r="24" fill="#DFC39B"/>' +
+            '<ellipse cx="72" cy="56" rx="44" ry="11" transform="rotate(-22 72 56)" stroke="#D79E58" stroke-width="6"/>' +
+            '<rect x="122" y="34" width="14" height="36" rx="5" fill="#D7B78E" transform="rotate(14 122 34)"/>' +
+            '<rect x="110" y="84" width="38" height="10" rx="5" fill="#C9A67C"/>' +
+            '<rect x="154" y="64" width="24" height="30" rx="12" fill="#EEF7F0" stroke="#C5D8C9" stroke-width="2.5"/>' +
+            '<path d="M166 86 V75 M166 78 C160 74 159 69 166 73 C173 69 172 74 166 78 Z" stroke="#75A67B" stroke-width="2.5" fill="#8BB890" stroke-linecap="round"/>' +
+          '</svg>',
+
+        'geography':
+          '<svg class="lh-art-panel__svg" viewBox="0 0 220 124" fill="none">' +
+            '<ellipse cx="110" cy="105" rx="72" ry="10" fill="#B4CCE0" opacity=".45"/>' +
+            '<!-- Turned beechwood globe stand -->' +
+            '<ellipse cx="108" cy="98" rx="28" ry="7" fill="#CAA47A"/>' +
+            '<ellipse cx="108" cy="95" rx="28" ry="7" fill="#DFBE95"/>' +
+            '<rect x="103" y="80" width="10" height="16" rx="3" fill="#D1AE83"/>' +
+            '<!-- Brushed brass meridian arc -->' +
+            '<path d="M108 17 A37 37 0 0 1 108 87" stroke="#C6A76C" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<path d="M108 15 V22 M108 82 V88" stroke="#B4945A" stroke-width="4" stroke-linecap="round"/>' +
+            '<!-- Matte painted wooden globe -->' +
+            '<circle cx="108" cy="52" r="30" fill="#8FB4CF"/>' +
+            '<circle cx="101" cy="45" r="24" fill="#A2C4DC" opacity=".45"/>' +
+            '<!-- Soft sage clay continents -->' +
+            '<path d="M88 42 C92 34 103 33 106 40 C108 46 101 51 103 57 C105 63 98 69 92 65 C87 60 85 49 88 42 Z" fill="#89B190"/>' +
+            '<path d="M114 35 C122 33 130 39 131 47 C131 54 124 58 119 55 C115 52 116 44 112 40 C110 38 111 36 114 35 Z" fill="#89B190"/>' +
+            '<path d="M118 62 C124 60 129 64 127 69 C124 73 117 72 116 67 C115 64 116 63 118 62 Z" fill="#9BBF9F"/>' +
+            '<!-- Tiny wooden compass token beside globe -->' +
+            '<circle cx="158" cy="84" r="14" fill="#D4B287"/>' +
+            '<circle cx="158" cy="81" r="13" fill="#FAF4E8" stroke="#DFC29B" stroke-width="2.5"/>' +
+            '<polygon points="158,72 162,81 158,83 154,81" fill="#CF8064"/>' +
+            '<polygon points="158,90 162,81 158,83 154,81" fill="#86A7C2"/>' +
+            '<circle cx="158" cy="81" r="2" fill="#7C644B"/>' +
+          '</svg>',
+
+        'questions':
+          '<svg class="lh-art-panel__svg" viewBox="0 0 220 124" fill="none">' +
+            '<ellipse cx="110" cy="105" rx="74" ry="10" fill="#C4B9DB" opacity=".44"/>' +
+            '<!-- Sculptural matte lavender-clay 3D question mark block -->' +
+            '<path d="M92 44 C92 31 102 22 115 22 C129 22 138 30 138 42 C138 53 128 57 121 62 C117 65 116 68 116 74" stroke="#8E79B8" stroke-width="15" stroke-linecap="round"/>' +
+            '<path d="M90 42 C90 29 100 20 113 20 C127 20 136 28 136 40 C136 51 126 55 119 60 C115 63 114 66 114 72" stroke="#A693CE" stroke-width="14" stroke-linecap="round"/>' +
+            '<circle cx="115" cy="91" r="8.5" fill="#8E79B8"/>' +
+            '<circle cx="113.5" cy="89.5" r="8" fill="#A693CE"/>' +
+            '<!-- Miniature wooden telescope on the left -->' +
+            '<g transform="rotate(-22 64 74)">' +
+              '<rect x="40" y="64" width="38" height="13" rx="5" fill="#DFBE95"/>' +
+              '<rect x="74" y="66" width="14" height="9" rx="3" fill="#C6A76C"/>' +
+              '<rect x="38" y="62" width="7" height="17" rx="3" fill="#C6A76C"/>' +
+            '</g>' +
+            '<path d="M62 79 L54 98 M64 79 L72 98" stroke="#C7A277" stroke-width="4" stroke-linecap="round"/>' +
+            '<!-- Small wooden magnifying glass on the right -->' +
+            '<circle cx="154" cy="70" r="14" fill="#F4F0FA" stroke="#C5A66D" stroke-width="4.5"/>' +
+            '<path d="M164 80 L177 93" stroke="#D5B187" stroke-width="7" stroke-linecap="round"/>' +
+            '<!-- Tiny pastel wooden star accent -->' +
+            '<circle cx="152" cy="36" r="5" fill="#E3BC6C"/>' +
+            '<circle cx="70" cy="36" r="4" fill="#92B4D1"/>' +
+          '</svg>',
+
+        'default':
+          '<svg class="lh-art-panel__svg" viewBox="0 0 180 120" fill="none">' +
+            '<ellipse cx="90" cy="100" rx="54" ry="9" fill="#C7C1B5" opacity=".4"/>' +
+            '<path d="M90 22 L103 48 L132 52 L111 72 L116 100 L90 86 L64 100 L69 72 L48 52 L77 48 Z" fill="#E2BA68"/>' +
+          '</svg>'
+      };
+
+      function slugify(name) {
+        return String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'default';
+      }
+
+      function artPanelHtml(artId) {
+        var id = slugify(artId);
+        var svg = ART_SVG[id] || ART_SVG['default'];
+        var artPath = GENERATED_ART[id];
+        var imgHtml = artPath
+          ? '<img class="lh-art-panel__img" src="' + Kit.esc(Kit.url(artPath)) + '" alt="" referrerpolicy="no-referrer" decoding="async" onload="this.parentNode.classList.add(\'has-art\')" onerror="this.remove()">'
+          : '';
+        return '<span class="lh-art-panel" aria-hidden="true">' + svg + imgHtml + '</span>';
+      }
+
+      function inferArtIdFromActivity(step) {
+        if (step.section) return slugify(step.section);
+        var act = String(step.activity || step.href || '').toLowerCase();
+        var folder = act.split('/')[0];
+        var map = {
+          'maths':      'maths',
+          'writing':    'writing',
+          'school':     'school-work',
+          'story-time': 'story-time',
+          'reading':    'reading',
+          'science':    'science',
+          'geography':  'geography',
+          'questions':  'questions'
+        };
+        return map[folder] || 'default';
+      }
+
+      function inferTintFromStep(step) {
+        if (step.section && SECTION_TINT[step.section]) return SECTION_TINT[step.section];
+        var id = inferArtIdFromActivity(step);
+        var byId = {
+          'maths':       'blue',
+          'writing':     'clay',
+          'school-work': 'gold',
+          'story-time':  'teal',
+          'reading':     'teal',
+          'read-along':  'gold',
+          'science':     'sage',
+          'geography':   'blue',
+          'questions':   'lavender'
+        };
+        return byId[id] || 'blue';
+      }
 
       function isActiveItem(it, store) {
         if (!window.Curriculum || typeof Curriculum.chapterVisibility !== 'function') return true;
@@ -55,47 +446,237 @@
         return !vis || vis.status === 'active';
       }
 
-      function renderSections(list) {
-        if (!list) return;
-        var store = Kit.rawStore();
-        // My Stars always comes first.
-        var stars = Kit.starSummary().total;
-        var html = '<a class="tile" href="my-stars.html">' +
-          '<span class="tile-emoji" aria-hidden="true">⭐</span>' +
-          '<span class="tile-title">My Stars</span>' +
-          '<span class="tile-text">See your stars and everything you have done</span>' +
-          '<span class="tile-badge">⭐ ' + stars + (stars === 1 ? ' star' : ' stars') + '</span>' +
-          '</a>';
-        // Then each section. A section whose link is a page (not a folder) is shown even with no activities,
-        // e.g. Read Along, which opens another website or app in a new tab.
-        html += list.sections.map(function (s) {
-          var count = list.items.filter(function (it) {
-            return it.section === s.name && isActiveItem(it, store);
-          }).length;
-          var isPage = !/\/$/.test(s.link);
-          if (!count && !isPage) return '';
-          var badge = count ? (count === 1 ? '1 thing to do' : count + ' things to do') : 'Opens in a new tab';
-          return '<a class="tile" href="' + Kit.esc(Kit.url(s.link)) + '"' + (isPage && !count ? ' target="_blank" rel="noopener"' : '') + '>' +
-            '<span class="tile-emoji" aria-hidden="true">' + Kit.esc(s.emoji) + '</span>' +
-            '<span class="tile-title">' + Kit.esc(s.name) + '</span>' +
-            '<span class="tile-text">' + Kit.esc(s.text) + '</span>' +
-            '<span class="tile-badge is-new">' + badge + '</span>' +
-            '</a>';
-        }).join('');
-        box.innerHTML = html;
+      function hasStartedActivity(activityKey, store) {
+        var clean = String(activityKey || '').replace(/^\/+/, '').split(/[?#]/)[0];
+        if (!clean || !store) return false;
+        if (store.settings && store.settings['progress:' + clean]) return true;
+        if (store.progress && store.progress[clean]) return true;
+        if (Array.isArray(store.results)) {
+          for (var i = 0; i < store.results.length; i++) {
+            var r = store.results[i];
+            if (r && String(r.activity || '').split(/[?#]/)[0] === clean) return true;
+          }
+        }
+        return false;
       }
 
-      Kit.renderNowNext('nowNextHost');
-      window.addEventListener('pageshow', function () {
-        Kit.renderNowNext('nowNextHost');
-        if (cachedList) renderSections(cachedList);
+      function countLabel(sectionName, n, isStandalone) {
+        if (isStandalone) return 'Reading helper';
+        if (sectionName === 'Story Time') return n === 1 ? '1 story' : n + ' stories';
+        if (sectionName === 'School Work') return n === 1 ? '1 book' : n + ' books';
+        return n === 1 ? '1 activity' : n + ' activities';
+      }
+
+      function hasActiveSpotlightPlan() {
+        var plan = Kit.getPlan();
+        if (!plan || !Array.isArray(plan.steps) || !plan.steps.length) return false;
+        return plan.steps.some(function (st) { return !st.done; });
+      }
+
+      /* Zone 1 — Now & Next Spotlight (wide side-art cards; hidden when empty) */
+      function renderSpotlight(store) {
+        if (!nowNextHost) return;
+        var plan = Kit.getPlan();
+        if (!plan || !Array.isArray(plan.steps) || !plan.steps.length) {
+          nowNextHost.innerHTML = '';
+          nowNextHost.hidden = true;
+          return;
+        }
+
+        var doneCount = plan.steps.filter(function (st) { return !!st.done; }).length;
+        var allDone = doneCount === plan.steps.length;
+        nowNextHost.hidden = false;
+
+        if (allDone) {
+          nowNextHost.innerHTML =
+            '<section class="spotlight-zone" aria-label="Now and Next">' +
+              '<div class="zone-header">' +
+                '<div class="lh-eyebrow">Now &amp; Next</div>' +
+              '</div>' +
+              '<div class="lh-card lh-tint--sage spotlight-done-banner">' +
+                '<div>' +
+                  '<strong class="lh-art-card__title">All done for today</strong>' +
+                  '<p class="spotlight-done-copy">You finished your pinned plan. Pick anything you like below.</p>' +
+                '</div>' +
+                '<button type="button" class="lh-btn lh-btn--secondary" id="nnClearDone">Free choice</button>' +
+              '</div>' +
+            '</section>';
+          var clearBtn = document.getElementById('nnClearDone');
+          if (clearBtn) {
+            clearBtn.addEventListener('click', function () {
+              Kit.clearPlan();
+              refreshAll();
+            });
+          }
+          return;
+        }
+
+        var firstTodo = -1;
+        for (var i = 0; i < plan.steps.length; i++) {
+          if (!plan.steps[i].done) { firstTodo = i; break; }
+        }
+
+        var cardsHtml = plan.steps.map(function (st, idx) {
+          var isDone = !!st.done;
+          var isNow = idx === firstTodo;
+          var kicker = isDone ? 'Done' : (isNow ? 'Now' : (idx === firstTodo + 1 ? 'Next' : 'Then'));
+          var tint = isDone ? 'sage' : (isNow ? 'blue' : inferTintFromStep(st));
+          var artId = inferArtIdFromActivity(st);
+          var started = hasStartedActivity(st.activity, store);
+          var ctaLabel = isDone ? 'Done ✓' : (started ? 'Continue →' : 'Open →');
+          var ctaClass = isDone ? 'lh-btn lh-btn--card' : (isNow ? 'lh-btn lh-btn--card-primary' : 'lh-btn lh-btn--card');
+          var href = Kit.url(st.href || st.activity);
+          var sub = st.section || '';
+
+          return '<a class="lh-card lh-card--link lh-art-card lh-art-card--side lh-tint--' + Kit.esc(tint) + ' spotlight-card' + (isDone ? ' is-done' : '') + '" href="' + Kit.esc(href) + '">' +
+            '<span class="lh-art-card__body">' +
+              '<span class="lh-art-card__copy">' +
+                '<span class="spotlight-kicker">' + Kit.esc(kicker) + '</span>' +
+                '<span class="lh-art-card__title">' + Kit.esc(st.title) + '</span>' +
+                (sub ? '<span class="lh-art-card__desc">' + Kit.esc(sub) + '</span>' : '') +
+              '</span>' +
+              '<span class="lh-art-card__foot">' +
+                '<span class="' + ctaClass + '">' + ctaLabel + '</span>' +
+              '</span>' +
+            '</span>' +
+            artPanelHtml(artId) +
+          '</a>';
+        }).join('');
+
+        var noteHtml = doneCount > 0
+          ? '<span class="zone-note">' + doneCount + ' finished</span>'
+          : '';
+
+        nowNextHost.innerHTML =
+          '<section class="spotlight-zone" aria-label="Now and Next">' +
+            '<div class="zone-header">' +
+              '<div class="lh-eyebrow">Now &amp; Next</div>' +
+              noteHtml +
+            '</div>' +
+            '<div class="spotlight-grid">' + cardsHtml + '</div>' +
+          '</section>';
+      }
+
+      /* Zone 2 — Grouped Shelves */
+      function renderShelves(list, store) {
+        if (!list) return;
+        var secMap = {};
+        var counts = {};
+        var spotlightHasFocal = hasActiveSpotlightPlan();
+
+        list.sections.forEach(function (s) {
+          secMap[s.name] = s;
+          counts[s.name] = list.items.filter(function (it) {
+            return it.section === s.name && isActiveItem(it, store);
+          }).length;
+        });
+
+        function isSectionVisible(s) {
+          if (!s) return false;
+          var isFolder = /\/$/.test(s.link || '');
+          if (isFolder && (counts[s.name] || 0) === 0) return false;
+          return true;
+        }
+
+        function shelfCardHtml(s, layout, fallbackIndex) {
+          var isStandalone = !/\/$/.test(s.link || '');
+          var n = counts[s.name] || 0;
+          var tint = SECTION_TINT[s.name] || FALLBACK_TINTS[fallbackIndex % FALLBACK_TINTS.length];
+          var artId = slugify(s.name);
+          var href = Kit.url(s.link);
+          var isFocal = !spotlightHasFocal && s.name === 'Maths';
+          var ctaLabel = isFocal ? 'Start →' : 'Open →';
+          var ctaClass = isFocal ? 'lh-btn lh-btn--card-primary' : 'lh-btn lh-btn--card';
+          var metaText = countLabel(s.name, n, isStandalone);
+
+          var bodyHtml =
+            '<span class="lh-art-card__body">' +
+              '<span class="lh-art-card__copy">' +
+                '<span class="lh-art-card__title">' + Kit.esc(s.name) + '</span>' +
+                (s.text ? '<span class="lh-art-card__desc">' + Kit.esc(s.text) + '</span>' : '') +
+              '</span>' +
+              '<span class="lh-art-card__foot">' +
+                '<span class="' + ctaClass + '">' + ctaLabel + '</span>' +
+                '<span class="lh-art-card__meta">' + Kit.esc(metaText) + '</span>' +
+              '</span>' +
+            '</span>';
+
+          if (layout === 'side') {
+            return '<a class="lh-card lh-card--link lh-art-card lh-art-card--side lh-tint--' + Kit.esc(tint) + '" href="' + Kit.esc(href) + '">' +
+              bodyHtml +
+              artPanelHtml(artId) +
+            '</a>';
+          }
+
+          return '<a class="lh-card lh-card--link lh-art-card lh-art-card--top lh-tint--' + Kit.esc(tint) + '" href="' + Kit.esc(href) + '">' +
+            artPanelHtml(artId) +
+            bodyHtml +
+          '</a>';
+        }
+
+        var assigned = {};
+        var htmlParts = [];
+
+        SHELVES.forEach(function (shelf) {
+          var visibleSections = [];
+          shelf.sections.forEach(function (name) {
+            assigned[name] = true;
+            var s = secMap[name];
+            if (isSectionVisible(s)) visibleSections.push(s);
+          });
+          if (!visibleSections.length) return;
+          htmlParts.push(
+            '<section class="shelf-section" aria-label="' + Kit.esc(shelf.label) + '">' +
+              '<div class="zone-header"><div class="lh-eyebrow">' + Kit.esc(shelf.label) + '</div></div>' +
+              '<div class="shelf-grid">' +
+                visibleSections.map(function (s, idx) { return shelfCardHtml(s, shelf.layout, idx); }).join('') +
+              '</div>' +
+            '</section>'
+          );
+        });
+
+        /* Any newly added or ungrouped section in list.txt flows cleanly into a fallback shelf */
+        var ungrouped = list.sections.filter(function (s) {
+          return !assigned[s.name] && isSectionVisible(s);
+        });
+        if (ungrouped.length) {
+          htmlParts.push(
+            '<section class="shelf-section" aria-label="More to Explore">' +
+              '<div class="zone-header"><div class="lh-eyebrow">More to Explore</div></div>' +
+              '<div class="shelf-grid">' +
+                ungrouped.map(function (s, idx) { return shelfCardHtml(s, 'top', idx); }).join('') +
+              '</div>' +
+            '</section>'
+          );
+        }
+
+        shelvesRoot.innerHTML = htmlParts.length
+          ? '<div class="shelves-stack">' + htmlParts.join('') + '</div>'
+          : '<p class="lh-card lh-muted hub-empty">No activities are active right now.</p>';
+      }
+
+      function syncHeaderStars() {
+        var stars = Kit.starSummary().total;
+        if (topStars) topStars.textContent = '⭐ ' + stars + (stars === 1 ? ' star' : ' stars');
+      }
+
+      function refreshAll() {
+        var store = Kit.rawStore();
+        syncHeaderStars();
+        renderSpotlight(store);
+        if (cachedList) renderShelves(cachedList, store);
+      }
+
+      refreshAll();
+      window.addEventListener('pageshow', function (e) {
+        if (e && e.persisted) refreshAll();
       });
 
       Kit.loadList().then(function (list) {
         cachedList = list;
-        renderSections(list);
+        renderShelves(list, Kit.rawStore());
       }).catch(function () {
-        box.innerHTML = '<p class="message-box">Sorry, the list of activities did not load. Try refreshing the page.</p>';
+        shelvesRoot.innerHTML = '<p class="lh-card lh-muted hub-empty">Sorry, the list of activities did not load. Try refreshing the page.</p>';
       });
     })();
   </script>

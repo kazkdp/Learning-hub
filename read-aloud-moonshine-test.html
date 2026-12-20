@@ -1,0 +1,3621 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-root=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A6%89%3C/text%3E%3C/svg%3E">
+  <title>Read with Ollie – Local Moonshine Prototype</title>
+  <link rel="stylesheet" href="kit/ui.css?v=2">
+  <style>
+    /* Standalone fallback tokens matching Learning Hub Warm Minimalist Bento */
+    :root {
+      --lh-bg: #F6F2EA;
+      --lh-surface: #FFFFFF;
+      --lh-surface-soft: #FAF8F4;
+      --lh-surface-muted: #EFEAE0;
+      --lh-ink: #1B2028;
+      --lh-ink-soft: #57606E;
+      --lh-ink-muted: #767E8C;
+      --lh-border: rgba(27, 32, 40, 0.08);
+      --lh-border-strong: rgba(27, 32, 40, 0.15);
+      --lh-accent: #3B76B8;
+      --lh-accent-hover: #2F639E;
+      --lh-sage-bg: #E4F3E9;
+      --lh-sage-border: #87BE99;
+      --lh-sage-ink: #1F5132;
+      --lh-warm-bg: #FFF6DC;
+      --lh-warm-border: #DDA73A;
+      --lh-sky-bg: #E3EFFB;
+      --lh-sky-ink: #1B3F68;
+      --lh-radius-card: 22px;
+      --lh-radius-control: 14px;
+      --lh-radius-pill: 999px;
+      --lh-tap: 48px;
+      --lh-tap-primary: 54px;
+      --lh-shadow: 0 1px 2px rgba(27, 32, 40, 0.03), 0 10px 24px -14px rgba(45, 38, 28, 0.12);
+      --lh-font: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      font-family: var(--lh-font);
+      color: var(--lh-ink);
+      line-height: 1.4;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(900px 480px at 8% 0%, rgba(235, 224, 205, 0.52), transparent 65%),
+        radial-gradient(800px 480px at 95% 100%, rgba(215, 232, 240, 0.42), transparent 65%),
+        var(--lh-bg);
+    }
+
+    /* ==========================================================================
+       Bulletproof Top Bar (zero clipping on 1366x650 and 390x844)
+       ========================================================================== */
+    .ra-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      background: rgba(246, 242, 234, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--lh-border);
+    }
+    .ra-topbar__inner {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      min-height: 60px;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+    .ra-topbar__left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .ra-topbar__right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+      flex-shrink: 0;
+    }
+    .ra-brand {
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--lh-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    /* Standalone button fallbacks matching kit/ui.css */
+    .lh-btn {
+      position: relative;
+      overflow: hidden;
+      min-height: var(--lh-tap);
+      padding: 0 18px;
+      border-radius: var(--lh-radius-pill);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: background 140ms ease, border-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+    }
+    .lh-btn:active { transform: scale(0.98); }
+    .lh-btn:focus-visible,
+    .lh-tab:focus-visible,
+    .ra-word:focus-visible,
+    .ra-dot:focus-visible {
+      outline: 3px solid var(--lh-accent);
+      outline-offset: 2px;
+    }
+    .lh-btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .lh-btn--primary {
+      min-height: var(--lh-tap-primary);
+      background: var(--lh-accent);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px -10px rgba(59, 118, 184, 0.75);
+    }
+    .lh-btn--primary:hover { background: var(--lh-accent-hover); }
+    .lh-btn--secondary {
+      background: var(--lh-surface);
+      border-color: var(--lh-border-strong);
+      color: var(--lh-ink);
+    }
+    .lh-btn--secondary:hover { background: var(--lh-surface-soft); }
+    .lh-btn--ghost {
+      background: transparent;
+      color: var(--lh-ink-soft);
+    }
+    .lh-btn--ghost:hover {
+      background: var(--lh-surface-muted);
+      color: var(--lh-ink);
+    }
+    .lh-btn--gate {
+      background: var(--lh-surface);
+      border-color: var(--lh-border-strong);
+      color: var(--lh-ink);
+    }
+    .lh-btn--gate .lh-hold-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: rgba(59, 118, 184, 0.18);
+      pointer-events: none;
+      transition: width 0ms linear;
+    }
+    .lh-btn--gate.is-holding .lh-hold-fill {
+      width: 100%;
+      transition: width 900ms linear;
+    }
+    .lh-btn--gate > span:not(.lh-hold-fill) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .lh-card {
+      background: var(--lh-surface);
+      border: 1px solid var(--lh-border);
+      border-radius: var(--lh-radius-card);
+      box-shadow: var(--lh-shadow);
+      padding: 20px;
+    }
+    .lh-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--lh-radius-pill);
+      background: var(--lh-surface-muted);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .lh-tab {
+      min-height: 38px;
+      padding: 0 14px;
+      border: none;
+      border-radius: var(--lh-radius-pill);
+      background: transparent;
+      color: var(--lh-ink-soft);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .lh-tab:hover { color: var(--lh-ink); }
+    .lh-tab.is-active {
+      background: var(--lh-surface);
+      color: var(--lh-ink);
+      box-shadow: 0 1px 3px rgba(27, 32, 40, 0.08);
+    }
+    .lh-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--lh-ink-muted);
+    }
+    .lh-title {
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--lh-ink);
+    }
+
+    /* ==========================================================================
+       Main Reading Layout (fits 1366x650 Chromebook cleanly without scrolling)
+       ========================================================================== */
+    .ra-main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Calm First-Load Bar ("Getting Ollie's ears ready...") */
+    .ra-loader {
+      background: var(--lh-surface);
+      border: 1px solid var(--lh-border);
+      border-radius: 16px;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 2px rgba(27, 32, 40, 0.03);
+    }
+    .ra-loader-copy {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--lh-ink);
+      margin: 0;
+    }
+    .ra-loader-track {
+      flex: 1 1 180px;
+      max-width: 300px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--lh-surface-muted);
+      overflow: hidden;
+    }
+    .ra-loader-fill {
+      height: 100%;
+      width: 6%;
+      border-radius: 999px;
+      background: var(--lh-accent);
+      transition: width 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Zone A — Guide strip: Ollie + single calm instruction + Page X of 6 */
+    .ra-guide {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ra-guide-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 320px;
+    }
+    .ra-ollie-wrap {
+      width: 64px;
+      height: 74px;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ra-ollie-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+    .ra-ollie-svg .o-lids { opacity: 0; transition: opacity 90ms ease; }
+    .ra-ollie-wrap.is-blinking .o-lids { opacity: 1; }
+    .ra-ollie-wrap.is-listening .o-all {
+      transform-origin: 0 -20px;
+      animation: ra-ollie-breathe 2.6s ease-in-out infinite;
+    }
+    .ra-ollie-wrap.is-happy .o-all {
+      transform-origin: 0 0;
+      animation: ra-ollie-hop 520ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes ra-ollie-breathe {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-2px) scale(1.012); }
+    }
+    @keyframes ra-ollie-hop {
+      0% { transform: translateY(0); }
+      40% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+
+    .ra-prompt-bubble {
+      background: var(--lh-surface);
+      border: 1px solid var(--lh-border);
+      border-radius: 18px;
+      padding: 10px 16px;
+      box-shadow: 0 1px 2px rgba(27, 32, 40, 0.03), 0 8px 18px -14px rgba(45, 38, 28, 0.14);
+      min-width: 0;
+    }
+    .ra-prompt-text {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--lh-ink);
+      line-height: 1.35;
+    }
+
+    .ra-progress-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 14px;
+      border-radius: var(--lh-radius-pill);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--lh-border);
+      flex-shrink: 0;
+    }
+    .ra-page-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--lh-ink-soft);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ra-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ra-dot {
+      width: 11px;
+      height: 11px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: #D7D1C6;
+      cursor: pointer;
+      transition: transform 140ms ease, background 140ms ease, width 140ms ease;
+    }
+    .ra-dot:hover { background: #B8B0A2; }
+    .ra-dot.is-current {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--lh-accent);
+    }
+    .ra-dot.is-done { background: #5EA678; }
+
+    /* Zone B — Main Sentence Stage Card */
+    .ra-stage {
+      padding: 16px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 180ms ease, background 220ms ease;
+    }
+    .ra-stage.is-listening {
+      border-color: rgba(59, 118, 184, 0.36);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FBFF 100%);
+    }
+    .ra-stage.is-complete {
+      border-color: rgba(94, 166, 120, 0.42);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F2FAF5 100%);
+    }
+
+    .ra-stage-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--lh-border);
+    }
+    .ra-toolbar-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ra-toolbar-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--lh-ink-muted);
+    }
+
+    /* Single-Sentence & Multi-Sentence Reading Ruler Container */
+    .ra-sentences-host {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 112px;
+      justify-content: center;
+    }
+    .ra-sentence-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 9px;
+      padding: 6px 4px;
+      border-radius: 16px;
+      transition: opacity 200ms ease, background 200ms ease, border-color 200ms ease;
+    }
+
+    /* Multi-sentence Reading Ruler styles (Page 6) */
+    .ra-sentences-host.is-multi {
+      gap: 8px;
+    }
+    .ra-sentences-host.is-multi .ra-sentence-row {
+      justify-content: flex-start;
+      padding: 10px 14px;
+      border: 1.5px solid transparent;
+    }
+    .ra-sentences-host.is-multi .ra-sentence-row.is-ruler-active {
+      background: #FFFDF8;
+      border-color: rgba(59, 118, 184, 0.28);
+      box-shadow: 0 6px 18px -12px rgba(59, 118, 184, 0.35);
+      opacity: 1;
+    }
+    .ra-sentences-host.is-multi .ra-sentence-row.is-ruler-done {
+      background: rgba(228, 243, 233, 0.42);
+      border-color: rgba(135, 190, 153, 0.28);
+      opacity: 0.78;
+    }
+    .ra-sentences-host.is-multi .ra-sentence-row.is-ruler-upcoming {
+      opacity: 0.44;
+    }
+    .ra-sentences-host.is-multi .ra-word {
+      min-height: 48px;
+      padding: 7px 13px;
+      font-size: clamp(1.12rem, 1.8vw, 1.4rem);
+      border-radius: 13px;
+    }
+
+    /* Large tappable word tiles (54px+ on single sentence) */
+    .ra-word {
+      min-height: 54px;
+      padding: 10px 18px;
+      border-radius: 16px;
+      border: 2px solid rgba(27, 32, 40, 0.09);
+      background: var(--lh-surface-soft);
+      color: var(--lh-ink);
+      font-family: inherit;
+      font-size: clamp(1.36rem, 2.4vw, 1.84rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 140ms ease, box-shadow 150ms ease;
+    }
+    .ra-word:hover {
+      background: #F4EFE5;
+      border-color: rgba(27, 32, 40, 0.18);
+    }
+    .ra-word:active { transform: scale(0.97); }
+
+    /* Current target word: gentle warm highlight */
+    .ra-word.is-target {
+      background: var(--lh-warm-bg);
+      border-color: var(--lh-warm-border);
+      color: var(--lh-ink);
+      box-shadow: 0 4px 14px -8px rgba(212, 160, 48, 0.65);
+    }
+    /* Matched word: calm soft sage green */
+    .ra-word.is-matched {
+      background: var(--lh-sage-bg);
+      border-color: var(--lh-sage-border);
+      color: var(--lh-sage-ink);
+    }
+    /* Active spoken word or tapped word help */
+    .ra-word.is-speaking,
+    .ra-word.is-help {
+      background: var(--lh-sky-bg);
+      border-color: var(--lh-accent);
+      color: var(--lh-sky-ink);
+      box-shadow: 0 4px 14px -8px rgba(59, 118, 184, 0.55);
+    }
+    /* Step 1 stuck-word / partial-word gentle pulse (calm, slow, non-punishing) */
+    .ra-word.is-stuck-pulse {
+      animation: ra-gentle-pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes ra-gentle-pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 118, 184, 0.28); }
+      50% { transform: scale(1.03); box-shadow: 0 0 0 6px rgba(59, 118, 184, 0.14); }
+    }
+
+    /* Calm phonics helper strip (fixed min-height prevents vertical jump) */
+    .ra-phonics-strip {
+      min-height: 50px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: var(--lh-surface-soft);
+      border: 1px solid var(--lh-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .ra-phonics-hint {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--lh-ink-muted);
+    }
+    .ra-phonics-word {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--lh-ink);
+    }
+    .ra-phonics-chunks {
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--lh-accent);
+    }
+    .ra-phonics-sep {
+      color: var(--lh-ink-muted);
+      font-weight: 600;
+      margin: 0 3px;
+    }
+
+    /* Zone C — Large child controls (56px touch targets) */
+    .ra-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ra-controls .lh-btn {
+      min-height: 56px;
+      padding: 0 24px;
+      font-size: 1.02rem;
+    }
+    .ra-primary-btn {
+      min-width: 232px;
+    }
+    .ra-primary-btn.is-listening {
+      background: #2B5E94;
+      box-shadow: 0 0 0 4px rgba(59, 118, 184, 0.22);
+    }
+    /* Calm listening dot: steady when idle-listening, brightens softly on voice energy */
+    .ra-mic-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.58);
+      flex: 0 0 auto;
+      display: none;
+      transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+    .ra-primary-btn.is-listening .ra-mic-dot {
+      display: inline-block;
+    }
+    .ra-primary-btn.is-listening.is-voice-active .ra-mic-dot {
+      background: #FFFFFF;
+      transform: scale(1.22);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.34);
+    }
+
+    .ra-quiet-note {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--lh-ink-soft);
+      margin: -2px 0 0;
+    }
+
+    /* Hold feedback toast */
+    .ra-hold-hint {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 45;
+      background: var(--lh-ink);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .ra-hold-hint.is-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       Grown-Ups Test Inspector Modal (900ms Press-and-Hold)
+       ========================================================================== */
+    .gu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(27, 32, 40, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 18px 14px;
+      overflow-y: auto;
+    }
+    .gu-panel {
+      width: 100%;
+      max-width: 1020px;
+      background: var(--lh-bg);
+      border: 1px solid var(--lh-border-strong);
+      border-radius: 20px;
+      box-shadow: 0 24px 56px -20px rgba(27, 32, 40, 0.35);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      --lh-radius-card: 16px;
+      --lh-tap: 42px;
+      --lh-tap-primary: 44px;
+    }
+    .gu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .gu-head-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gu-title {
+      font-size: 1.22rem;
+      margin-top: 2px;
+    }
+
+    .gu-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .gu-toggles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .gu-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .gu-stats-grid > *,
+    .gu-toggles-grid > *,
+    .gu-split > * {
+      min-width: 0;
+    }
+
+    .gu-stat-card {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .gu-stat-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--lh-ink);
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+    .gu-stat-sub {
+      font-size: 0.76rem;
+      color: var(--lh-ink-soft);
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gu-toggle-card {
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .gu-row-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--lh-ink);
+    }
+    .gu-row-desc {
+      font-size: 0.79rem;
+      color: var(--lh-ink-soft);
+      line-height: 1.35;
+    }
+
+    .gu-tool-card {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .gu-input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gu-input {
+      flex: 1 1 180px;
+      min-width: 0;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--lh-border-strong);
+      background: var(--lh-surface-soft);
+      color: var(--lh-ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .gu-input:focus {
+      outline: 3px solid rgba(59, 118, 184, 0.25);
+      border-color: var(--lh-accent);
+      background: var(--lh-surface);
+    }
+
+    .gu-log-card {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .gu-log-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .gu-log-list {
+      max-height: 230px;
+      overflow-y: auto;
+      border: 1px solid var(--lh-border);
+      border-radius: 12px;
+      background: var(--lh-surface-soft);
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.81rem;
+      line-height: 1.4;
+    }
+    .gu-log-item {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--lh-border);
+    }
+    .gu-log-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .gu-log-time {
+      flex: 0 0 auto;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--lh-ink-muted);
+      font-size: 0.74rem;
+    }
+    .gu-log-tag {
+      flex: 0 0 auto;
+      font-weight: 800;
+      font-size: 0.71rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #EFEAE0;
+      color: #4D463B;
+    }
+    .gu-log-tag.is-match   { background: #E3F2E8; color: #245B3A; }
+    .gu-log-tag.is-partial { background: #E2EEF9; color: #234E7A; }
+    .gu-log-tag.is-miss    { background: #FBF0D3; color: #75530E; }
+    .gu-log-tag.is-sys     { background: #ECE8F4; color: #40326B; }
+    .gu-log-msg {
+      color: var(--lh-ink);
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+    .gu-log-empty {
+      color: var(--lh-ink-muted);
+      margin: 8px 0;
+      text-align: center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .gu-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gu-toggles-grid { grid-template-columns: 1fr; }
+      .gu-split { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .ra-topbar__inner {
+        padding: 8px 10px;
+        gap: 6px;
+      }
+      .ra-topbar__left {
+        gap: 6px;
+      }
+      .ra-topbar .lh-btn {
+        min-height: 44px;
+        padding: 0 10px;
+        font-size: 0.78rem;
+        gap: 4px;
+      }
+      .ra-brand {
+        font-size: 0.88rem;
+      }
+      .ra-main {
+        padding: 10px 12px 22px;
+        gap: 10px;
+      }
+      .ra-ollie-wrap { width: 52px; height: 60px; }
+      .ra-prompt-bubble { padding: 9px 12px; }
+      .ra-prompt-text { font-size: 0.92rem; }
+      .ra-progress-cluster { width: 100%; justify-content: space-between; }
+      .ra-stage { padding: 13px 13px 15px; gap: 12px; }
+      .ra-stage-toolbar { padding-bottom: 10px; }
+      .ra-sentences-host { min-height: 92px; }
+      .ra-word { min-height: 52px; padding: 8px 13px; font-size: 1.24rem; }
+      .ra-sentences-host.is-multi .ra-word { min-height: 44px; padding: 6px 10px; font-size: 1.04rem; }
+      .ra-controls { flex-direction: column; align-items: stretch; }
+      .ra-controls .lh-btn { width: 100%; min-width: 0; }
+      .gu-stats-grid { grid-template-columns: 1fr; }
+      .gu-panel { padding: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ra-ollie-wrap.is-listening .o-all,
+      .ra-ollie-wrap.is-happy .o-all,
+      .ra-word.is-stuck-pulse {
+        animation: none !important;
+      }
+      .lh-btn, .ra-word, .ra-dot, .ra-mic-dot {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-mode="kid">
+  <header class="ra-topbar">
+    <div class="ra-topbar__inner">
+      <div class="ra-topbar__left">
+        <a class="lh-btn lh-btn--secondary" href="index.html">← Home</a>
+        <span class="ra-brand">Read with Ollie</span>
+      </div>
+      <div class="ra-topbar__right">
+        <button type="button" class="lh-btn lh-btn--gate" id="grownupsBtn" data-grownups aria-label="Hold for Grown-Ups (press and hold)">
+          <span class="lh-hold-fill" aria-hidden="true"></span>
+          <span>👪 Hold for Grown-Ups</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ra-main">
+    <!-- Calm first-load bar for on-device Moonshine model -->
+    <section class="ra-loader" id="modelLoaderBar" aria-live="polite">
+      <p class="ra-loader-copy" id="modelLoaderText">Getting Ollie's ears ready…</p>
+      <div class="ra-loader-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="6" id="modelLoaderProgress">
+        <div class="ra-loader-fill" id="modelLoaderFill"></div>
+      </div>
+    </section>
+
+    <!-- Zone A: Ollie + single calm instruction + Page X of 6 -->
+    <section class="ra-guide" aria-label="Reading guide">
+      <div class="ra-guide-left">
+        <div class="ra-ollie-wrap" id="ollieWrap" aria-hidden="true">
+          <svg class="ra-ollie-svg" id="ollieSvg" viewBox="-50 -8 100 120"></svg>
+        </div>
+        <div class="ra-prompt-bubble">
+          <p class="ra-prompt-text" id="promptText">Tap Read to Ollie, then read the sentence aloud.</p>
+        </div>
+      </div>
+      <div class="ra-progress-cluster">
+        <span class="ra-page-label" id="pageCountLabel">Page 1 of 6</span>
+        <nav class="ra-dots" id="sentenceDots" aria-label="Choose page"></nav>
+      </div>
+    </section>
+
+    <!-- Zone B: Sentence Stage Card -->
+    <section class="lh-card ra-stage" id="readingStage" aria-label="Sentence to read">
+      <div class="ra-stage-toolbar">
+        <div class="ra-toolbar-group">
+          <span class="ra-toolbar-label">Mode</span>
+          <div class="lh-tabs" role="group" aria-label="Reader mode">
+            <button type="button" class="lh-tab" data-reader-mode="listen" aria-pressed="false">Listen</button>
+            <button type="button" class="lh-tab" data-reader-mode="echo" aria-pressed="false">Echo</button>
+            <button type="button" class="lh-tab is-active" data-reader-mode="read" aria-pressed="true">Read</button>
+          </div>
+        </div>
+        <div class="ra-toolbar-group">
+          <span class="ra-toolbar-label">Voice</span>
+          <div class="lh-tabs" role="group" aria-label="Voice speed">
+            <button type="button" class="lh-tab is-active" data-voice-speed="0.85" aria-pressed="true">0.85×</button>
+            <button type="button" class="lh-tab" data-voice-speed="1" aria-pressed="false">1.0×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ra-sentences-host" id="sentencesHost" role="group" aria-label="Words to read"></div>
+
+      <div class="ra-phonics-strip" id="phonicsStrip" aria-live="polite">
+        <span class="ra-phonics-hint">Tap any word if you want to hear it.</span>
+      </div>
+    </section>
+
+    <!-- Zone C: Large Child Controls -->
+    <section class="ra-controls" aria-label="Reading controls">
+      <button type="button" class="lh-btn lh-btn--primary ra-primary-btn" id="primaryBtn">
+        <span class="ra-mic-dot" aria-hidden="true"></span>
+        <span id="primaryBtnLabel">Read to Ollie</span>
+      </button>
+      <button type="button" class="lh-btn lh-btn--secondary" id="hearBtn">Hear sentence</button>
+      <button type="button" class="lh-btn lh-btn--secondary" id="nextBtn">Next →</button>
+    </section>
+    <p class="ra-quiet-note" id="quietNote" hidden></p>
+  </main>
+
+  <div class="ra-hold-hint" id="holdHint" role="status" aria-live="polite">Keep holding for a moment to open Grown-Ups</div>
+
+  <!-- Grown-Ups Test Inspector (900ms Press-and-Hold) -->
+  <div class="gu-backdrop" id="grownupsModal" hidden role="dialog" aria-modal="true" aria-labelledby="guTitle">
+    <div class="gu-panel">
+      <div class="gu-head">
+        <div>
+          <div class="lh-eyebrow">Grown-Ups Test Inspector</div>
+          <h2 class="lh-title gu-title" id="guTitle">Moonshine On-Device Speech Diagnostics</h2>
+        </div>
+        <div class="gu-head-actions">
+          <button type="button" class="lh-btn lh-btn--secondary" id="clearCacheBtn">Clear Cached Model</button>
+          <button type="button" class="lh-btn lh-btn--primary" id="copyReportBtn">Copy Test Report</button>
+          <button type="button" class="lh-btn lh-btn--secondary" id="guCloseBtn">Close</button>
+        </div>
+      </div>
+
+      <!-- Live Status Cards -->
+      <div class="gu-stats-grid" aria-label="Engine status cards">
+        <div class="lh-card gu-stat-card">
+          <span class="lh-eyebrow">Active Backend</span>
+          <span class="gu-stat-val" id="statBackend">Initialising…</span>
+          <span class="gu-stat-sub" id="statBackendSub">Checking WebGPU adapter</span>
+        </div>
+        <div class="lh-card gu-stat-card">
+          <span class="lh-eyebrow">Model &amp; Dtype</span>
+          <span class="gu-stat-val" id="statModel">moonshine-tiny-ONNX</span>
+          <span class="gu-stat-sub" id="statModelSub">enc: fp32 · dec: q4</span>
+        </div>
+        <div class="lh-card gu-stat-card">
+          <span class="lh-eyebrow">Load Status</span>
+          <span class="gu-stat-val" id="statLoad">Loading…</span>
+          <span class="gu-stat-sub" id="statLoadSub">Checking Cache Storage</span>
+        </div>
+        <div class="lh-card gu-stat-card">
+          <span class="lh-eyebrow">Last Inference</span>
+          <span class="gu-stat-val" id="statLatency">—</span>
+          <span class="gu-stat-sub" id="statLatencySub">No passes yet</span>
+        </div>
+        <div class="lh-card gu-stat-card">
+          <span class="lh-eyebrow">Mic Sample Rate</span>
+          <span class="gu-stat-val" id="statMic">Not started</span>
+          <span class="gu-stat-sub" id="statMicSub">Resamples to 16 kHz PCM</span>
+        </div>
+      </div>
+
+      <!-- Toggles -->
+      <div class="gu-toggles-grid" aria-label="Engine and matcher toggles">
+        <div class="lh-card gu-toggle-card">
+          <div>
+            <div class="gu-row-title">Backend</div>
+            <div class="gu-row-desc" id="backendToggleDesc">Try WebGPU first, fall back cleanly to single-threaded WASM</div>
+          </div>
+          <div class="lh-tabs" role="group" aria-label="Backend mode">
+            <button type="button" class="lh-tab is-active" id="backendAutoBtn" aria-pressed="true">Auto (WebGPU → WASM)</button>
+            <button type="button" class="lh-tab" id="backendWasmBtn" aria-pressed="false">Force WASM (CPU)</button>
+          </div>
+        </div>
+
+        <div class="lh-card gu-toggle-card">
+          <div>
+            <div class="gu-row-title">Quantization</div>
+            <div class="gu-row-desc" id="quantToggleDesc">fp32 encoder + q4 decoder prevents known WebGPU/WASM bugs</div>
+          </div>
+          <div class="lh-tabs" role="group" aria-label="Quantization mode">
+            <button type="button" class="lh-tab is-active" id="quantFp32Btn" aria-pressed="true">fp32 / q4 (Recommended)</button>
+            <button type="button" class="lh-tab" id="quantQ4Btn" aria-pressed="false">q4 / q4 (Smaller)</button>
+          </div>
+        </div>
+
+        <div class="lh-card gu-toggle-card">
+          <div>
+            <div class="gu-row-title">Matcher</div>
+            <div class="gu-row-desc" id="matcherToggleDesc">Tight UK map, pair-join, content-word guard, partial phonics</div>
+          </div>
+          <div class="lh-tabs" role="group" aria-label="Matcher mode">
+            <button type="button" class="lh-tab is-active" id="matcherForgivingBtn" aria-pressed="true">Forgiving (Tight Map)</button>
+            <button type="button" class="lh-tab" id="matcherStrictBtn" aria-pressed="false">Strict Exact</button>
+          </div>
+        </div>
+
+        <div class="lh-card gu-toggle-card">
+          <div>
+            <div class="gu-row-title">Stuck-word Ollie Help</div>
+            <div class="gu-row-desc" id="stuckToggleDesc">Step 1 at 5.5s (phonics), Step 2 at 11s (Ollie speaks word)</div>
+          </div>
+          <div class="lh-tabs" role="group" aria-label="Stuck word help">
+            <button type="button" class="lh-tab is-active" id="stuckOnBtn" aria-pressed="true">ON</button>
+            <button type="button" class="lh-tab" id="stuckOffBtn" aria-pressed="false">OFF</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Sentence + Simulate Speech -->
+      <div class="gu-split">
+        <div class="lh-card gu-tool-card">
+          <span class="gu-row-title">Custom Sentence</span>
+          <span class="gu-row-desc">Paste one or more sentences (separate lines for multi-sentence Reading Ruler).</span>
+          <div class="gu-input-row">
+            <input type="text" class="gu-input" id="customSentenceInput" placeholder="e.g. The red apple rolled down the hill." aria-label="Custom sentence">
+            <button type="button" class="lh-btn lh-btn--primary" id="loadSentenceBtn">Load Sentence</button>
+          </div>
+        </div>
+        <div class="lh-card gu-tool-card">
+          <span class="gu-row-title">Simulate Speech</span>
+          <span class="gu-row-desc">Test matcher rules directly (e.g. "the yellow apple", "cycle", or "bi cycle").</span>
+          <div class="gu-input-row">
+            <input type="text" class="gu-input" id="simSpeechInput" placeholder="e.g. the yellow apple  or  cycle  or  bi cycle" aria-label="Simulated speech">
+            <button type="button" class="lh-btn lh-btn--secondary" id="simSpeechBtn">Simulate</button>
+            <button type="button" class="lh-btn lh-btn--ghost" id="resetSentenceBtn">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Diagnostic Log -->
+      <div class="lh-card gu-log-card">
+        <div class="gu-log-head">
+          <div>
+            <span class="gu-row-title">Live Diagnostic Log</span>
+            <span class="gu-row-desc" style="margin-left:8px" id="logCountLabel">0 events</span>
+          </div>
+          <button type="button" class="lh-btn lh-btn--ghost" id="clearLogBtn">Clear Log</button>
+        </div>
+        <div class="gu-log-list" id="diagLogList" aria-live="polite">
+          <p class="gu-log-empty">Start reading or run Simulate Speech to inspect Moonshine latency, VAD, and alignment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reuse Learning Hub Ollie if present; inline fallback SVG activates automatically if standalone -->
+  <script src="kit/ollie.js?v=1"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. Built-in 6 Test Pages & Tightened UK/Child WORDS_MAP
+         ====================================================================== */
+      var TEST_PAGES = [
+        {
+          id: 'eyfs',
+          label: 'EYFS & duplicate words',
+          sentences: ['The big red apple rolled down the hill.']
+        },
+        {
+          id: 'uk-vowels',
+          label: 'UK vowels',
+          sentences: ['Ollie splashed in the warm bath water.']
+        },
+        {
+          id: 'uk-ar',
+          label: 'UK a/r & duplicate the',
+          sentences: ['We walked through the green garden past the grass.']
+        },
+        {
+          id: 'silent-partial',
+          label: 'Silent letters & partial-word test',
+          sentences: ['The knight laughed and rode his blue bicycle.']
+        },
+        {
+          id: 'multi-syllable',
+          label: 'Multi-syllable',
+          sentences: ['An astronaut saw a bright planet from space.']
+        },
+        {
+          id: 'reading-ruler',
+          label: 'Multi-sentence Reading Ruler',
+          sentences: [
+            'A small rover rolls slowly across the red rocks.',
+            'It cannot go fast, so it checks each stone.',
+            'Scientists watch the pictures from far away.'
+          ]
+        }
+      ];
+
+      /* Only these tiny glue/function words may be skipped by 1-word lookahead */
+      var FUNCTION_WORDS = {
+        'the': true, 'a': true, 'an': true, 'in': true, 'on': true,
+        'to': true, 'and': true, 'of': true, 'it': true, 'so': true, 'his': true
+      };
+
+      /* Common distinct real English words that fuzzy Levenshtein/phonetic fallback must not conflate */
+      var COMMON_REAL_WORDS = {
+        'able': true, 'arm': true, 'bag': true, 'ball': true, 'bar': true, 'bat': true, 'beach': true,
+        'bed': true, 'beg': true, 'best': true, 'big': true, 'bike': true, 'bill': true, 'bite': true,
+        'black': true, 'blanket': true, 'block': true, 'blocks': true, 'blue': true, 'bold': true,
+        'bone': true, 'book': true, 'boss': true, 'box': true, 'brass': true, 'bride': true, 'brown': true,
+        'bug': true, 'can': true, 'car': true, 'carrot': true, 'cast': true, 'cat': true, 'catch': true,
+        'cheeks': true, 'chicks': true, 'circle': true, 'class': true, 'clean': true, 'clock': true,
+        'clocks': true, 'close': true, 'clown': true, 'clue': true, 'code': true, 'cold': true, 'cone': true,
+        'cover': true, 'craft': true, 'cross': true, 'cycle': true, 'dark': true, 'dawn': true, 'day': true,
+        'dig': true, 'dog': true, 'doll': true, 'dolls': true, 'done': true, 'drown': true, 'duck': true,
+        'early': true, 'eat': true, 'end': true, 'face': true, 'fact': true, 'fall': true, 'farm': true,
+        'fast': true, 'fat': true, 'fed': true, 'fig': true, 'fight': true, 'fill': true, 'first': true,
+        'fish': true, 'flash': true, 'flew': true, 'flu': true, 'for': true, 'form': true, 'four': true,
+        'fox': true, 'frog': true, 'front': true, 'gas': true, 'glass': true, 'gleam': true, 'glue': true,
+        'goals': true, 'gold': true, 'got': true, 'grain': true, 'grasp': true, 'gray': true, 'green': true,
+        'grey': true, 'grin': true, 'gross': true, 'grow': true, 'gun': true, 'hall': true, 'hand': true,
+        'hat': true, 'head': true, 'heal': true, 'heel': true, 'hell': true, 'her': true, 'hill': true,
+        'him': true, 'hold': true, 'holes': true, 'holly': true, 'house': true, 'icicle': true, 'ill': true,
+        'jar': true, 'kill': true, 'kite': true, 'last': true, 'later': true, 'led': true, 'left': true,
+        'lift': true, 'light': true, 'load': true, 'lock': true, 'locks': true, 'loft': true, 'loss': true,
+        'love': true, 'lover': true, 'match': true, 'math': true, 'maths': true, 'might': true, 'mode': true,
+        'moon': true, 'mouse': true, 'not': true, 'olive': true, 'orange': true, 'over': true, 'pace': true,
+        'pardon': true, 'part': true, 'pass': true, 'past': true, 'patch': true, 'path': true, 'peach': true,
+        'phone': true, 'pig': true, 'pill': true, 'pink': true, 'place': true, 'plane': true, 'planet': true,
+        'plant': true, 'plants': true, 'plate': true, 'play': true, 'post': true, 'purple': true, 'queen': true,
+        'race': true, 'raft': true, 'rain': true, 'reach': true, 'red': true, 'rid': true, 'ride': true,
+        'right': true, 'river': true, 'road': true, 'rock': true, 'rocks': true, 'rod': true, 'roll': true,
+        'rules': true, 'rum': true, 'run': true, 'say': true, 'science': true, 'see': true, 'shoe': true,
+        'shore': true, 'show': true, 'sight': true, 'silent': true, 'slow': true, 'small': true, 'smell': true,
+        'smile': true, 'snail': true, 'snow': true, 'snowy': true, 'socks': true, 'sort': true, 'space': true,
+        'spade': true, 'spice': true, 'star': true, 'stay': true, 'stole': true, 'stone': true, 'store': true,
+        'storm': true, 'story': true, 'sun': true, 'table': true, 'tall': true, 'teach': true, 'tight': true,
+        'today': true, 'told': true, 'tone': true, 'too': true, 'town': true, 'tree': true, 'true': true,
+        'two': true, 'wall': true, 'warm': true, 'warn': true, 'was': true, 'wash': true, 'watch': true,
+        'water': true, 'way': true, 'white': true, 'wig': true, 'will': true, 'winter': true, 'woke': true,
+        'work': true, 'world': true, 'worm': true, 'write': true, 'wrote': true, 'yellow': true
+      };
+
+      /* Pre-baked WORDS_MAP covering every word across all 6 test pages.
+         Tight forgiveness: homophones, British vowel confusions, mild articulation slips.
+         Never accepts wrong guesses, synonyms, or truncated words. */
+      var WORDS_MAP = {
+        /* Page 1 */
+        'the':        { phonics: ['th', 'e'],             accept: ['da', 'de', 'duh'], reject: ['they', 'this', 'that', 'then'] },
+        'big':        { phonics: ['b', 'i', 'g'],         accept: ['bic', 'bick'], reject: ['pig', 'dig', 'bag', 'bug', 'beg', 'wig', 'fig'] },
+        'red':        { phonics: ['r', 'e', 'd'],         accept: ['wed', 'read', 'wred'], reject: ['yellow', 'blue', 'green', 'bed', 'head', 'fed', 'led', 'rod', 'rid'] },
+        'apple':      { phonics: ['ap', 'ple'],           accept: ['apul', 'appo', 'appal', 'aple', 'apples'], partials: ['app', 'aple', 'ple'], reject: ['able', 'table', 'orange', 'banana'] },
+        'rolled':     { phonics: ['roll', 'ed'],          accept: ['roll', 'roled', 'rold', 'woled'], partials: ['rol'], reject: ['road', 'world', 'hold', 'bold', 'cold', 'gold', 'told'] },
+        'down':       { phonics: ['d', 'ow', 'n'],        accept: ['doun', 'dowun'], reject: ['town', 'done', 'drown', 'dawn', 'brown', 'clown'] },
+        'hill':       { phonics: ['h', 'i', 'll'],        accept: ['hills', 'hil'], reject: ['ill', 'heal', 'heel', 'fill', 'will', 'pill', 'bill', 'hall', 'hell'] },
+
+        /* Page 2 */
+        'ollie':      { phonics: ['ol', 'lie'],           accept: ['olly', 'oli', 'ali', 'allie', 'ollies', 'ollys'], partials: ['oll'], reject: ['holly', 'olive', 'early', 'molly', 'polly', 'dolly'] },
+        'splashed':   { phonics: ['splash', 'ed'],        accept: ['splash', 'splasht', 'splashes', 'spashed'], partials: ['spla', 'spash'], reject: ['flash', 'flashed', 'smashed', 'crashed', 'washed'] },
+        'in':         { phonics: ['i', 'n'],              accept: ['inn'], reject: ['on', 'an', 'out', 'into', 'is', 'it'] },
+        'warm':       { phonics: ['w', 'ar', 'm'],        accept: ['wom', 'wahm', 'warms'], reject: ['worm', 'warn', 'wore', 'wall', 'form', 'farm', 'arm', 'cold'] },
+        'bath':       { phonics: ['b', 'a', 'th'],        accept: ['baf', 'baff', 'barf', 'barth', 'baths', 'bathe'], reject: ['path', 'bass', 'math', 'maths', 'back', 'bat'] },
+        'water':      { phonics: ['wa', 'ter'],           accept: ['wata', 'wota', 'worter', 'warter', 'walta', 'waters', 'watah'], partials: ['wat', 'ter'], reject: ['daughter', 'quarter', 'later', 'waiter', 'better', 'winter', 'watch'] },
+
+        /* Page 3 */
+        'we':         { phonics: ['w', 'e'],              accept: ['wee', 'wi'], reject: ['he', 'me', 'she', 'be', 'see', 'wheat'] },
+        'walked':     { phonics: ['walk', 'ed'],          accept: ['walk', 'walkt', 'walks', 'wawked', 'wawk'], partials: ['wal'], reject: ['work', 'worked', 'woke', 'talked', 'warped'] },
+        'through':    { phonics: ['th', 'r', 'ough'],     accept: ['thru', 'threw', 'frew', 'froo', 'throo'], partials: ['thr'], reject: ['true', 'flew', 'two', 'too', 'though', 'thought'] },
+        'green':      { phonics: ['g', 'r', 'ee', 'n'],   accept: ['gween', 'greene', 'greens'], reject: ['gun', 'grin', 'queen', 'gleam', 'clean', 'grey', 'gray', 'red', 'blue', 'yellow'] },
+        'garden':     { phonics: ['gar', 'den'],          accept: ['gardin', 'gardan', 'gardon', 'gaden', 'gardens', 'gahden'], partials: ['gar', 'gard', 'den'], reject: ['guarding', 'pardon', 'warden', 'garage'] },
+        'past':       { phonics: ['p', 'a', 's', 't'],    accept: ['passed', 'parst', 'pahst'], reject: ['pass', 'fast', 'part', 'last', 'post', 'cast'] },
+        'grass':      { phonics: ['g', 'r', 'a', 'ss'],   accept: ['grars', 'grarse', 'gwass', 'grahss'], reject: ['glass', 'class', 'gas', 'grasp', 'gross', 'brass'] },
+
+        /* Page 4 */
+        'knight':     { phonics: ['kn', 'igh', 't'],      accept: ['night', 'nite', 'knite', 'knights', 'nights'], reject: ['might', 'light', 'right', 'fight', 'kite', 'sight', 'tight'] },
+        'laughed':    { phonics: ['laugh', 'ed'],         accept: ['laft', 'laugh', 'laffed', 'laff', 'larft', 'lahft', 'laughs'], partials: ['lau'], reject: ['left', 'loft', 'lift', 'raft', 'craft'] },
+        'and':        { phonics: ['a', 'n', 'd'],         accept: ['an'], reject: ['end', 'hand', 'ant', 'add', 'are'] },
+        'rode':       { phonics: ['r', 'o-e', 'd'],       accept: ['road', 'rowed', 'wode'], reject: ['wrote', 'roll', 'load', 'code', 'mode', 'ride', 'red'] },
+        'his':        { phonics: ['h', 'i', 's'],         accept: ['hiss'], reject: ['is', 'hes', 'this', 'her', 'has', 'him'] },
+        'blue':       { phonics: ['b', 'l', 'ue'],        accept: ['blew', 'bloo', 'blues'], reject: ['boo', 'glue', 'flu', 'clue', 'shoe', 'red', 'green', 'yellow'] },
+        'bicycle':    { phonics: ['bi', 'cy', 'cle'],     accept: ['bisicle', 'bysicle', 'bicycel', 'bicycles', 'bisykle', 'bicycal'], partials: ['bi', 'cy', 'cle', 'cycle', 'sicle', 'bicy', 'bicyc'], reject: ['bike', 'cycle', 'icicle', 'circle', 'tricycle', 'recycle'] },
+
+        /* Page 5 */
+        'an':         { phonics: ['a', 'n'],              accept: ['ann'], reject: ['and', 'in', 'on', 'at', 'am'] },
+        'astronaut':  { phonics: ['as', 'tro', 'naut'],   accept: ['astronaught', 'astronot', 'astonaut', 'astronawt', 'astronauts', 'astranaut'], partials: ['astro', 'astron', 'naut', 'naught', 'not'], reject: ['astro', 'ashton', 'asteroid', 'astronomy'] },
+        'saw':        { phonics: ['s', 'aw'],             accept: ['sore', 'soar', 'saws'], reject: ['so', 'shore', 'sort', 'sow', 'say', 'see', 'was'] },
+        'a':          { phonics: ['a'],                   accept: ['uh', 'ah'], reject: ['an', 'the', 'at', 'as', 'in'] },
+        'bright':     { phonics: ['b', 'r', 'igh', 't'],  accept: ['bwight', 'brite', 'brights'], reject: ['bite', 'right', 'write', 'bride', 'light', 'night', 'fight', 'brides'] },
+        'planet':     { phonics: ['plan', 'et'],          accept: ['planit', 'planat', 'plannet', 'planets', 'planett'], partials: ['plan', 'plane'], reject: ['plant', 'plants', 'blanket', 'plate', 'plane'] },
+        'from':       { phonics: ['f', 'r', 'o', 'm'],    accept: ['fwom', 'frum'], reject: ['form', 'rum', 'front', 'for', 'frog'] },
+        'space':      { phonics: ['s', 'p', 'a-e', 'ce'], accept: ['spase', 'spays', 'spaces'], reject: ['pace', 'face', 'spade', 'place', 'spice', 'race'] },
+
+        /* Page 6 — Multi-sentence Reading Ruler */
+        'small':      { phonics: ['s', 'm', 'a', 'll'],   accept: ['smol', 'smawl', 'smal'], reject: ['tall', 'ball', 'fall', 'wall', 'smell', 'smile', 'snail'] },
+        'rover':      { phonics: ['ro', 'ver'],           accept: ['rova', 'rovah', 'wover', 'rovers'], partials: ['rov', 'ver'], reject: ['over', 'river', 'cover', 'lover', 'clover', 'driver'] },
+        'rolls':      { phonics: ['r', 'o', 'll', 's'],   accept: ['roll', 'roles', 'role', 'wols', 'wolls'], reject: ['dolls', 'balls', 'holes', 'goals', 'rules', 'rails'] },
+        'slowly':     { phonics: ['slow', 'ly'],          accept: ['slowlee', 'slowli', 'sloly'], partials: ['slow'], reject: ['slow', 'lowly', 'solely', 'snowy', 'story'] },
+        'across':     { phonics: ['a', 'cross'],          accept: ['akross', 'acros'], partials: ['cross'], reject: ['cross', 'gross', 'loss', 'boss', 'close'] },
+        'rocks':      { phonics: ['r', 'o', 'ck', 's'],   accept: ['rock', 'roks', 'wocks', 'rox'], reject: ['box', 'fox', 'socks', 'clocks', 'locks', 'blocks', 'roads'] },
+
+        'it':         { phonics: ['i', 't'],              accept: ['itt'], reject: ['in', 'is', 'at', 'if', 'eat'] },
+        'cannot':     { phonics: ['can', 'not'],          accept: ['canot', 'cannott', 'cant', "can't"], partials: ['can', 'not'], reject: ['can', 'not', 'carrot', 'cannon'] },
+        'go':         { phonics: ['g', 'o'],              accept: ['gow'], reject: ['no', 'so', 'do', 'to', 'got', 'grow'] },
+        'fast':       { phonics: ['f', 'a', 's', 't'],    accept: ['farst', 'fahst'], reject: ['past', 'last', 'first', 'fat', 'cast', 'vast', 'fact'] },
+        'so':         { phonics: ['s', 'o'],              accept: ['sew', 'sow'], reject: ['no', 'go', 'to', 'do', 'saw', 'show'] },
+        'checks':     { phonics: ['ch', 'e', 'ck', 's'],  accept: ['check', 'cheks', 'cheque', 'cheques'], reject: ['cheeks', 'chicks', 'decks', 'necks', 'chairs'] },
+        'each':       { phonics: ['ea', 'ch'],            accept: ['eech'], reject: ['eat', 'peach', 'beach', 'reach', 'teach', 'itch'] },
+        'stone':      { phonics: ['s', 't', 'o-e', 'n'],  accept: ['stoan', 'stones'], reject: ['bone', 'cone', 'phone', 'store', 'stole', 'tone', 'storm'] },
+
+        'scientists': { phonics: ['sci', 'en', 'tists'],  accept: ['scientist', 'sientists', 'sientist', 'cyantists', 'scientests'], partials: ['sci', 'scien', 'science', 'tist', 'tists'], reject: ['science', 'silent', 'dentists', 'sentences'] },
+        'watch':      { phonics: ['w', 'a', 'tch'],       accept: ['wach', 'wotch', 'watches'], reject: ['wash', 'match', 'catch', 'patch', 'water', 'which', 'what'] },
+        'pictures':   { phonics: ['pic', 'tures'],        accept: ['picture', 'piktures', 'pikchers', 'pichers', 'pichas', 'picturs'], partials: ['pic', 'pict', 'ture', 'tures'], reject: ['pitchers', 'mixtures', 'pickles', 'peaches'] },
+        'far':        { phonics: ['f', 'ar'],             accept: ['fah'], reject: ['for', 'car', 'star', 'jar', 'bar', 'from', 'four'] },
+        'away':       { phonics: ['a', 'way'],            accept: ['awai', 'awey', 'awaye'], partials: ['way'], reject: ['way', 'play', 'stay', 'day', 'say', 'today', 'always'] }
+      };
+
+      var CONTRACTIONS = {
+        "can't":    ['cant', 'cannot'],
+        "cannot":   ['cant', "can't"],
+        "don't":    ['dont', 'donot'],
+        "won't":    ['wont', 'willnot'],
+        "didn't":   ['didnt', 'didnot'],
+        "couldn't": ['couldnt', 'couldnot'],
+        "wouldn't": ['wouldnt', 'wouldnot'],
+        "shouldn't":['shouldnt', 'shouldnot'],
+        "isn't":    ['isnt', 'isnot'],
+        "aren't":   ['arent', 'arenot'],
+        "wasn't":   ['wasnt', 'wasnot'],
+        "weren't":  ['werent', 'werenot'],
+        "it's":     ['its', 'itis'],
+        "i'm":      ['im', 'iam'],
+        "we're":    ['were', 'weare'],
+        "they're":  ['theyre', 'theyare']
+      };
+
+      /* ======================================================================
+         2. Text Helpers & Tightened Forgiveness Matcher
+         ====================================================================== */
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function normaliseWord(raw) {
+        return String(raw || '')
+          .toLowerCase()
+          .replace(/[\u2018\u2019\u2032]/g, "'")
+          .replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, '');
+      }
+
+      function stripApostrophes(w) {
+        return normaliseWord(w).replace(/'/g, '');
+      }
+
+      function tokeniseSpeech(text) {
+        return String(text || '')
+          .replace(/[\u2018\u2019\u2032]/g, "'")
+          .replace(/[^a-zA-Z0-9'\s-]+/g, ' ')
+          .replace(/-/g, ' ')
+          .split(/\s+/)
+          .map(normaliseWord)
+          .filter(Boolean);
+      }
+
+      function parseSentence(text) {
+        var clean = String(text || '').trim().replace(/\s+/g, ' ');
+        var words = [];
+        var re = /\S+/g;
+        var m;
+        var idx = 0;
+        while ((m = re.exec(clean)) !== null) {
+          var display = m[0];
+          words.push({
+            index: idx++,
+            display: display,
+            norm: normaliseWord(display) || display.toLowerCase(),
+            start: m.index,
+            end: m.index + display.length
+          });
+        }
+        return { text: clean, words: words };
+      }
+
+      function getPhonicsChunks(word) {
+        var w = normaliseWord(word);
+        if (!w) return [word];
+        if (WORDS_MAP[w] && WORDS_MAP[w].phonics) return WORDS_MAP[w].phonics;
+        var clean = stripApostrophes(w);
+        if (clean.length <= 4) return [w];
+        var chunks = clean.match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy](?=[^aeiouy]))?/gi);
+        return (chunks && chunks.length > 1) ? chunks : [w];
+      }
+
+      /* Inflectional dropped-ending stem for 5+ letter words (e.g. splashed -> splash) */
+      function stemWord(w) {
+        var s = stripApostrophes(w);
+        if (s.length < 5) return s;
+        var out = s;
+        if (/ing$/.test(out) && out.length >= 6) out = out.slice(0, -3);
+        else if (/ied$/.test(out) && out.length >= 5) out = out.slice(0, -3) + 'y';
+        else if (/ed$/.test(out) && out.length >= 5) out = out.slice(0, -2);
+        else if (/es$/.test(out) && out.length >= 5) out = out.slice(0, -2);
+        else if (/s$/.test(out) && !/ss$/.test(out) && out.length >= 5) out = out.slice(0, -1);
+        if (out.length >= 4 && out.charAt(out.length - 1) === out.charAt(out.length - 2) && !/[lsf]/.test(out.charAt(out.length - 1))) {
+          out = out.slice(0, -1);
+        }
+        return out;
+      }
+
+      function phoneticKey(raw) {
+        var s = stripApostrophes(raw);
+        if (!s) return '';
+        return s
+          .replace(/^kn/, 'n')
+          .replace(/^wr/, 'r')
+          .replace(/^wh/, 'w')
+          .replace(/ph/g, 'f')
+          .replace(/gh/g, '')
+          .replace(/th/g, 'f')
+          .replace(/ck/g, 'k')
+          .replace(/qu/g, 'kw')
+          .replace(/c(?=[eiy])/g, 's')
+          .replace(/c/g, 'k')
+          .replace(/v/g, 'f')
+          .replace(/w/g, 'r')
+          .replace(/[aeiouy]+/g, 'a')
+          .replace(/(.)\1+/g, '$1');
+      }
+
+      function levenshtein(a, b) {
+        var m = a.length, n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        var prev = new Array(n + 1);
+        var curr = new Array(n + 1);
+        for (var j = 0; j <= n; j++) prev[j] = j;
+        for (var i = 1; i <= m; i++) {
+          curr[0] = i;
+          var ca = a.charCodeAt(i - 1);
+          for (var k = 1; k <= n; k++) {
+            var cost = ca === b.charCodeAt(k - 1) ? 0 : 1;
+            curr[k] = Math.min(prev[k] + 1, curr[k - 1] + 1, prev[k - 1] + cost);
+          }
+          var tmp = prev; prev = curr; curr = tmp;
+        }
+        return prev[n];
+      }
+
+      function exactNormalisedMatch(spokenNorm, targetNorm) {
+        if (!spokenNorm || !targetNorm) return false;
+        if (spokenNorm === targetNorm) return true;
+        var sPlain = stripApostrophes(spokenNorm);
+        var tPlain = stripApostrophes(targetNorm);
+        if (sPlain && sPlain === tPlain) return true;
+        var forms = CONTRACTIONS[targetNorm];
+        if (forms && (forms.indexOf(spokenNorm) >= 0 || forms.indexOf(sPlain) >= 0)) return true;
+        return false;
+      }
+
+      function isExplicitlyRejected(spokenNorm, targetNorm) {
+        var sPlain = stripApostrophes(spokenNorm);
+        var tPlain = stripApostrophes(targetNorm);
+        var entry = WORDS_MAP[targetNorm] || WORDS_MAP[tPlain];
+        if (!entry || !Array.isArray(entry.reject)) return false;
+        for (var i = 0; i < entry.reject.length; i++) {
+          var r = stripApostrophes(entry.reject[i]);
+          if (r === sPlain) return true;
+        }
+        return false;
+      }
+
+      function matchSingleWord(spokenNorm, targetNorm, mode) {
+        if (!spokenNorm || !targetNorm) return null;
+
+        if (exactNormalisedMatch(spokenNorm, targetNorm)) {
+          return { reason: 'exact' };
+        }
+        if (mode === 'strict') return null;
+
+        var sPlain = stripApostrophes(spokenNorm);
+        var tPlain = stripApostrophes(targetNorm);
+
+        /* Pre-baked tight aliases (homophones, UK vowels, mild articulation slips) */
+        var entry = WORDS_MAP[targetNorm] || WORDS_MAP[tPlain];
+        if (entry && Array.isArray(entry.accept)) {
+          for (var i = 0; i < entry.accept.length; i++) {
+            var alias = normaliseWord(entry.accept[i]);
+            if (alias === spokenNorm || stripApostrophes(alias) === sPlain) {
+              return { reason: 'tight alias' };
+            }
+          }
+        }
+
+        /* Never accept explicitly rejected wrong words, synonyms, or truncations */
+        if (isExplicitlyRejected(spokenNorm, targetNorm)) {
+          return null;
+        }
+
+        /* Dropped inflectional endings on 5+ letter words (e.g. splashed -> splash) */
+        if (tPlain.length >= 5) {
+          var tStem = stemWord(tPlain);
+          var sStem = stemWord(sPlain);
+          if (tStem.length >= 4 && (sPlain === tStem || sStem === tStem || sStem === tPlain)) {
+            return { reason: 'dropped ending' };
+          }
+        }
+
+        /* Block different common English words from sliding through phonetic/Levenshtein fallback */
+        var spokenIsDistinctRealWord = !!COMMON_REAL_WORDS[sPlain] && sPlain !== tPlain;
+
+        /* Lightweight UK/child phonetic key */
+        if (!spokenIsDistinctRealWord && tPlain.length >= 4 && sPlain.length >= 3) {
+          var tk = phoneticKey(tPlain);
+          var sk = phoneticKey(sPlain);
+          if (tk.length >= 3 && tk === sk) {
+            return { reason: 'phonetic key (' + tk + ')' };
+          }
+        }
+
+        /* Tightened Levenshtein edit distance: 1 for 5+ letters, 2 for 8+ letters */
+        var maxDist = tPlain.length >= 8 ? 2 : (tPlain.length >= 5 ? 1 : 0);
+        if (!spokenIsDistinctRealWord && maxDist > 0 && sPlain.length >= 4 && Math.abs(tPlain.length - sPlain.length) <= maxDist) {
+          var dist = levenshtein(sPlain, tPlain);
+          if (dist <= maxDist) {
+            return { reason: 'edit distance (d=' + dist + ')' };
+          }
+        }
+
+        return null;
+      }
+
+      /* Adjacent-pair join check (e.g. "bi" + "cycle" -> "bicycle", "can" + "not" -> "cannot") */
+      function matchAdjacentPair(tokA, tokB, targetNorm, mode) {
+        if (!tokA || !tokB || !targetNorm) return null;
+        var joined = stripApostrophes(tokA) + stripApostrophes(tokB);
+        if (!joined) return null;
+        if (exactNormalisedMatch(joined, targetNorm)) {
+          return { reason: 'pair-join', consumed: 2 };
+        }
+        if (mode === 'strict') return null;
+        var sub = matchSingleWord(joined, targetNorm, 'forgiving');
+        if (sub) {
+          return { reason: 'pair-join + ' + sub.reason, consumed: 2 };
+        }
+        return null;
+      }
+
+      /* Smart partial-word detector: detects partial chunks (e.g. "cycle" on "bicycle", "astro" on "astronaut") */
+      function isPartialChunkOf(spokenNorm, targetNorm) {
+        var sPlain = stripApostrophes(spokenNorm);
+        var tPlain = stripApostrophes(targetNorm);
+        if (!sPlain || !tPlain || sPlain === tPlain) return false;
+        if (tPlain.length < 5) return false;
+
+        var entry = WORDS_MAP[targetNorm] || WORDS_MAP[tPlain];
+        if (entry && Array.isArray(entry.partials)) {
+          for (var i = 0; i < entry.partials.length; i++) {
+            if (stripApostrophes(entry.partials[i]) === sPlain) return true;
+          }
+        }
+
+        /* Never treat tiny function words as accidental partials unless explicitly listed */
+        if (sPlain.length < 3 || FUNCTION_WORDS[sPlain]) return false;
+
+        if (sPlain.length < tPlain.length && (tPlain.indexOf(sPlain) === 0 || tPlain.lastIndexOf(sPlain) === tPlain.length - sPlain.length)) {
+          return true;
+        }
+
+        var chunks = getPhonicsChunks(targetNorm);
+        for (var c = 0; c < chunks.length; c++) {
+          var ch = stripApostrophes(chunks[c]);
+          if (ch.length >= 3 && ch === sPlain) return true;
+          if (c + 1 < chunks.length) {
+            var two = ch + stripApostrophes(chunks[c + 1]);
+            if (two.length >= 3 && two.length < tPlain.length && two === sPlain) return true;
+          }
+        }
+        return false;
+      }
+
+      /* Turn-anchored monotonic alignment with FUNCTION-WORD-ONLY 1-word lookahead */
+      function alignTranscript(transcript, words, turnStartCursor, mode) {
+        var tokens = tokeniseSpeech(transcript);
+        var cursor = turnStartCursor;
+        var matches = [];
+        var unmatched = [];
+        var partialHit = null;
+
+        for (var t = 0; t < tokens.length && cursor < words.length; t++) {
+          var tok = tokens[t];
+          var nextTok = (t + 1 < tokens.length) ? tokens[t + 1] : '';
+          var hit = null;
+          var hitOffset = 0;
+          var consumed = 1;
+
+          /* Offset 0 (current word) is always checked.
+             Offset 1 (lookahead) is ONLY allowed in forgiving mode AND ONLY if words[cursor] is a tiny function word. */
+          var maxOff = (mode === 'forgiving' && FUNCTION_WORDS[words[cursor].norm] && (cursor + 1) < words.length) ? 1 : 0;
+
+          for (var off = 0; off <= maxOff; off++) {
+            var target = words[cursor + off];
+
+            /* 1. Exact normalised match */
+            if (exactNormalisedMatch(tok, target.norm)) {
+              hit = { reason: 'exact' };
+              hitOffset = off;
+              consumed = 1;
+              break;
+            }
+
+            /* 2. Adjacent-pair join check (e.g. "bi" + "cycle" -> "bicycle", "can" + "not" -> "cannot") */
+            if (nextTok) {
+              var pairHit = matchAdjacentPair(tok, nextTok, target.norm, mode);
+              if (pairHit) {
+                hit = pairHit;
+                hitOffset = off;
+                consumed = 2;
+                break;
+              }
+            }
+
+            /* 3. Tightened forgiving rules */
+            if (mode === 'forgiving') {
+              var forgiveHit = matchSingleWord(tok, target.norm, 'forgiving');
+              if (forgiveHit) {
+                hit = forgiveHit;
+                hitOffset = off;
+                consumed = 1;
+                break;
+              }
+            }
+          }
+
+          if (hit) {
+            var skippedWord = hitOffset === 1 ? words[cursor].display : null;
+            matches.push({
+              targetIndex: cursor + hitOffset,
+              targetWord: words[cursor + hitOffset].display,
+              spoken: consumed === 2 ? (tok + ' + ' + nextTok) : tok,
+              reason: hit.reason,
+              skippedFunctionWord: skippedWord
+            });
+            cursor = cursor + hitOffset + 1;
+            if (consumed === 2) t++;
+          } else {
+            unmatched.push(tok);
+            if (!partialHit && cursor < words.length && isPartialChunkOf(tok, words[cursor].norm)) {
+              partialHit = {
+                wordIndex: cursor,
+                targetWord: words[cursor].display,
+                spokenChunk: tok,
+                phonics: getPhonicsChunks(words[cursor].norm)
+              };
+            }
+          }
+        }
+
+        /* Re-verify partialHit belongs to the final stopped cursor (don't trigger if the word was matched later in the same phrase) */
+        if (partialHit && partialHit.wordIndex < cursor) {
+          partialHit = null;
+        }
+
+        return {
+          nextCursor: cursor,
+          matches: matches,
+          unmatched: unmatched,
+          partialHit: partialHit
+        };
+      }
+
+      /* ======================================================================
+         3. Inline Module Web Worker Source (Moonshine Tiny ONNX via Transformers.js)
+         ====================================================================== */
+      var MOONSHINE_WORKER_SOURCE = [
+        'const MODEL_ID = "onnx-community/moonshine-tiny-ONNX";',
+        'const TRANSFORMERS_CDN = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";',
+        'let transformersMod = null;',
+        'let transcriber = null;',
+        'let activeDevice = null;',
+        'let activeQuantKey = "fp32-q4";',
+        'let activeDtype = { encoder_model: "fp32", decoder_model_merged: "q4" };',
+        'let initSeq = 0;',
+        '',
+        'function getDtype(quantKey) {',
+        '  if (quantKey === "q4-q4") {',
+        '    return { encoder_model: "q4", decoder_model_merged: "q4" };',
+        '  }',
+        '  return { encoder_model: "fp32", decoder_model_merged: "q4" };',
+        '}',
+        '',
+        'async function checkHasCachedModel() {',
+        '  try {',
+        '    if (typeof caches === "undefined") return false;',
+        '    const cache = await caches.open("transformers-cache");',
+        '    const keys = await cache.keys();',
+        '    return keys.some((req) => req.url && req.url.includes("moonshine-tiny-ONNX"));',
+        '  } catch (e) {',
+        '    return false;',
+        '  }',
+        '}',
+        '',
+        'async function loadPipeline(device, dtype, seq) {',
+        '  const { pipeline, env } = transformersMod;',
+        '  env.allowLocalModels = false;',
+        '  env.useBrowserCache = true;',
+        '  if ("useWasmCache" in env) env.useWasmCache = true;',
+        '  if (env.backends && env.backends.onnx && env.backends.onnx.wasm) {',
+        '    env.backends.onnx.wasm.numThreads = 1;',
+        '    env.backends.onnx.wasm.proxy = false;',
+        '  }',
+        '  const fileMap = Object.create(null);',
+        '  let lastSentPct = -1;',
+        '  const progress_callback = (info) => {',
+        '    if (seq !== initSeq || !info) return;',
+        '    const key = info.file || "model";',
+        '    if (info.status === "progress" && typeof info.total === "number" && info.total > 0) {',
+        '      fileMap[key] = { loaded: info.loaded || 0, total: info.total };',
+        '    } else if (info.status === "done") {',
+        '      const prev = fileMap[key];',
+        '      const total = prev && prev.total ? prev.total : 1;',
+        '      fileMap[key] = { loaded: total, total: total };',
+        '    } else if (typeof info.progress === "number") {',
+        '      fileMap[key] = { loaded: info.progress, total: 100 };',
+        '    }',
+        '    let sumLoaded = 0, sumTotal = 0;',
+        '    for (const k in fileMap) {',
+        '      sumLoaded += fileMap[k].loaded;',
+        '      sumTotal += fileMap[k].total;',
+        '    }',
+        '    const pct = sumTotal > 0 ? Math.min(99, Math.max(4, Math.round((sumLoaded / sumTotal) * 100))) : 8;',
+        '    if (pct !== lastSentPct) {',
+        '      lastSentPct = pct;',
+        '      self.postMessage({ type: "progress", percent: pct, file: key, status: info.status || "loading", device });',
+        '    }',
+        '  };',
+        '  return await pipeline("automatic-speech-recognition", MODEL_ID, { device, dtype, progress_callback });',
+        '}',
+        '',
+        'async function initEngine(msg) {',
+        '  const seq = ++initSeq;',
+        '  const backendPref = msg.backendPref || "auto";',
+        '  activeQuantKey = msg.quantKey || "fp32-q4";',
+        '  activeDtype = getDtype(activeQuantKey);',
+        '  transcriber = null;',
+        '  activeDevice = null;',
+        '  const t0 = performance.now();',
+        '',
+        '  try {',
+        '    if (!transformersMod) {',
+        '      self.postMessage({ type: "progress", percent: 5, file: "transformers.js", status: "importing" });',
+        '      transformersMod = await import(TRANSFORMERS_CDN);',
+        '    }',
+        '    if (seq !== initSeq) return;',
+        '',
+        '    const wasCached = await checkHasCachedModel();',
+        '    let chosenDevice = "wasm";',
+        '    let fallbackReason = null;',
+        '',
+        '    if (backendPref === "auto") {',
+        '      let adapter = null;',
+        '      try {',
+        '        if (typeof navigator !== "undefined" && navigator.gpu) {',
+        '          adapter = await navigator.gpu.requestAdapter();',
+        '        }',
+        '      } catch (gpuErr) {',
+        '        fallbackReason = "WebGPU adapter check failed: " + (gpuErr && gpuErr.message ? gpuErr.message : String(gpuErr));',
+        '      }',
+        '      if (adapter) {',
+        '        try {',
+        '          transcriber = await loadPipeline("webgpu", activeDtype, seq);',
+        '          chosenDevice = "webgpu";',
+        '        } catch (webgpuErr) {',
+        '          fallbackReason = "WebGPU init failed, fell back to WASM (" + (webgpuErr && webgpuErr.message ? webgpuErr.message : String(webgpuErr)) + ")";',
+        '          self.postMessage({ type: "log", tag: "ENGINE", msg: fallbackReason });',
+        '          transcriber = await loadPipeline("wasm", activeDtype, seq);',
+        '          chosenDevice = "wasm";',
+        '        }',
+        '      } else {',
+        '        fallbackReason = fallbackReason || "WebGPU unavailable on this device; using single-threaded WASM";',
+        '        transcriber = await loadPipeline("wasm", activeDtype, seq);',
+        '        chosenDevice = "wasm";',
+        '      }',
+        '    } else {',
+        '      transcriber = await loadPipeline("wasm", activeDtype, seq);',
+        '      chosenDevice = "wasm";',
+        '    }',
+        '',
+        '    if (seq !== initSeq) return;',
+        '    activeDevice = chosenDevice;',
+        '    const loadMs = Math.round(performance.now() - t0);',
+        '    self.postMessage({',
+        '      type: "ready",',
+        '      device: activeDevice,',
+        '      quantKey: activeQuantKey,',
+        '      dtype: activeDtype,',
+        '      loadSource: wasCached ? "Cached" : "Downloaded",',
+        '      loadMs,',
+        '      fallbackReason',
+        '    });',
+        '  } catch (err) {',
+        '    if (seq !== initSeq) return;',
+        '    self.postMessage({',
+        '      type: "error",',
+        '      stage: "init",',
+        '      message: err && err.message ? err.message : String(err)',
+        '    });',
+        '  }',
+        '}',
+        '',
+        'async function handleTranscribe(msg) {',
+        '  if (!transcriber) {',
+        '    self.postMessage({ type: "error", id: msg.id, stage: "transcribe", message: "Model not ready" });',
+        '    return;',
+        '  }',
+        '  const audio = msg.audio;',
+        '  const audioDurationMs = Math.round((audio.length / 16000) * 1000);',
+        '  const t0 = performance.now();',
+        '  try {',
+        '    const out = await transcriber(audio);',
+        '    const inferenceMs = Math.round(performance.now() - t0);',
+        '    const rawText = (out && typeof out.text === "string") ? out.text : "";',
+        '    const text = rawText.replace(/<\\|[^|]+\\|>/g, " ").replace(/\\s+/g, " ").trim();',
+        '    const rtf = audioDurationMs > 0 ? (inferenceMs / audioDurationMs) : 0;',
+        '    self.postMessage({ type: "result", id: msg.id, text, rawText, inferenceMs, audioDurationMs, rtf, device: activeDevice });',
+        '  } catch (err) {',
+        '    /* Runtime WebGPU shader fallback to WASM */',
+        '    if (activeDevice === "webgpu") {',
+        '      try {',
+        '        self.postMessage({ type: "log", tag: "ENGINE", msg: "WebGPU inference error; falling back cleanly to WASM: " + (err && err.message ? err.message : String(err)) });',
+        '        transcriber = await loadPipeline("wasm", activeDtype, initSeq);',
+        '        activeDevice = "wasm";',
+        '        self.postMessage({ type: "backend-changed", device: "wasm", reason: "WebGPU runtime fallback" });',
+        '        const t1 = performance.now();',
+        '        const out2 = await transcriber(audio);',
+        '        const inferenceMs2 = Math.round(performance.now() - t1);',
+        '        const rawText2 = (out2 && typeof out2.text === "string") ? out2.text : "";',
+        '        const text2 = rawText2.replace(/<\\|[^|]+\\|>/g, " ").replace(/\\s+/g, " ").trim();',
+        '        const rtf2 = audioDurationMs > 0 ? (inferenceMs2 / audioDurationMs) : 0;',
+        '        self.postMessage({ type: "result", id: msg.id, text: text2, rawText: rawText2, inferenceMs: inferenceMs2, audioDurationMs, rtf: rtf2, device: activeDevice });',
+        '        return;',
+        '      } catch (err2) {',
+        '        self.postMessage({ type: "error", id: msg.id, stage: "transcribe", message: err2 && err2.message ? err2.message : String(err2) });',
+        '        return;',
+        '      }',
+        '    }',
+        '    self.postMessage({ type: "error", id: msg.id, stage: "transcribe", message: err && err.message ? err.message : String(err) });',
+        '  }',
+        '}',
+        '',
+        'self.onmessage = (ev) => {',
+        '  const msg = ev.data || {};',
+        '  if (msg.type === "init") {',
+        '    initEngine(msg);',
+        '  } else if (msg.type === "transcribe") {',
+        '    handleTranscribe(msg);',
+        '  }',
+        '};'
+      ].join('\n');
+
+      /* ======================================================================
+         4. Inline Blob AudioWorkletProcessor Source (Mono PCM + RMS VAD)
+         ====================================================================== */
+      var WORKLET_PROCESSOR_SOURCE = [
+        'class OllieMicProcessor extends AudioWorkletProcessor {',
+        '  constructor() {',
+        '    super();',
+        '    this._buf = new Float32Array(2048);',
+        '    this._offset = 0;',
+        '  }',
+        '  process(inputs) {',
+        '    const input = inputs && inputs[0] && inputs[0][0];',
+        '    if (!input || !input.length) return true;',
+        '    let i = 0;',
+        '    while (i < input.length) {',
+        '      const space = this._buf.length - this._offset;',
+        '      const take = Math.min(space, input.length - i);',
+        '      this._buf.set(input.subarray(i, i + take), this._offset);',
+        '      this._offset += take;',
+        '      i += take;',
+        '      if (this._offset >= this._buf.length) {',
+        '        const out = this._buf;',
+        '        let sumSq = 0;',
+        '        for (let k = 0; k < out.length; k++) sumSq += out[k] * out[k];',
+        '        const rms = Math.sqrt(sumSq / out.length);',
+        '        this.port.postMessage({ samples: out, rms }, [out.buffer]);',
+        '        this._buf = new Float32Array(2048);',
+        '        this._offset = 0;',
+        '      }',
+        '    }',
+        '    return true;',
+        '  }',
+        '}',
+        'registerProcessor("ollie-mic-processor", OllieMicProcessor);'
+      ].join('\n');
+
+      /* ======================================================================
+         5. Streaming PCM Resampler (Native Sample Rate -> Exact 16,000 Hz)
+         ====================================================================== */
+      function createResampler16k(inputRate) {
+        var targetRate = 16000;
+        var ratio = inputRate / targetRate;
+        var carry = new Float32Array(0);
+        var phase = 0;
+
+        return {
+          reset: function () {
+            carry = new Float32Array(0);
+            phase = 0;
+          },
+          push: function (chunk) {
+            if (!chunk || !chunk.length) return new Float32Array(0);
+            if (Math.abs(inputRate - targetRate) < 1) {
+              return new Float32Array(chunk);
+            }
+            var combined = new Float32Array(carry.length + chunk.length);
+            combined.set(carry, 0);
+            combined.set(chunk, carry.length);
+
+            var out = [];
+            var halfWin = ratio > 1.5 ? Math.floor(ratio * 0.5) : 0;
+            var limit = combined.length - 1 - halfWin;
+
+            while (phase < limit) {
+              var idx = Math.floor(phase);
+              var frac = phase - idx;
+              var sample;
+              if (halfWin >= 1 && idx >= halfWin) {
+                /* Box-averaged anti-aliasing around fractional index */
+                var start = Math.max(0, Math.floor(phase - ratio * 0.5));
+                var end = Math.min(combined.length - 1, Math.ceil(phase + ratio * 0.5));
+                var sum = 0;
+                var cnt = 0;
+                for (var j = start; j <= end; j++) {
+                  sum += combined[j];
+                  cnt++;
+                }
+                sample = cnt > 0 ? (sum / cnt) : combined[idx];
+              } else {
+                sample = combined[idx] + (combined[idx + 1] - combined[idx]) * frac;
+              }
+              out.push(sample);
+              phase += ratio;
+            }
+
+            var keepFrom = Math.max(0, Math.floor(phase) - halfWin - 1);
+            carry = combined.slice(keepFrom);
+            phase = phase - keepFrom;
+            return new Float32Array(out);
+          }
+        };
+      }
+
+      /* ======================================================================
+         6. Gentle Web Audio Chimes & British Speech Synthesis Narrator
+         ====================================================================== */
+      var AudioNarrator = (function () {
+        var audioCtx = null;
+        var chosenVoice = null;
+        var speechSeq = 0;
+        var fallbackTimers = [];
+        var boundaryKickTimer = null;
+
+        function ensureCtx() {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') {
+            try { audioCtx.resume(); } catch (e) {}
+          }
+          return audioCtx;
+        }
+
+        function pickBritishVoice() {
+          if (!('speechSynthesis' in window)) return null;
+          var voices = [];
+          try { voices = window.speechSynthesis.getVoices() || []; } catch (e) {}
+          if (!voices.length) return null;
+          var preferred = ['serena', 'martha', 'arthur', 'daniel', 'google uk english female', 'kate', 'libby', 'sonia'];
+          var gb = voices.filter(function (v) { return /^en[-_]GB/i.test(v.lang || ''); });
+          for (var i = 0; i < preferred.length; i++) {
+            for (var j = 0; j < gb.length; j++) {
+              if ((gb[j].name || '').toLowerCase().indexOf(preferred[i]) >= 0) return gb[j];
+            }
+          }
+          if (gb.length) return gb[0];
+          var en = voices.filter(function (v) { return /^en/i.test(v.lang || ''); });
+          return en.length ? en[0] : voices[0];
+        }
+
+        if ('speechSynthesis' in window) {
+          chosenVoice = pickBritishVoice();
+          window.speechSynthesis.onvoiceschanged = function () {
+            chosenVoice = pickBritishVoice();
+          };
+        }
+
+        function clearTimers() {
+          for (var i = 0; i < fallbackTimers.length; i++) clearTimeout(fallbackTimers[i]);
+          fallbackTimers = [];
+          if (boundaryKickTimer) { clearTimeout(boundaryKickTimer); boundaryKickTimer = null; }
+        }
+
+        function stopSpeaking() {
+          speechSeq++;
+          clearTimers();
+          if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+          }
+        }
+
+        function playChime(notes) {
+          var c = ensureCtx();
+          if (!c) return;
+          var now = c.currentTime;
+          notes.forEach(function (n, idx) {
+            var osc = c.createOscillator();
+            var gain = c.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(n.freq, now + idx * n.step);
+            gain.gain.setValueAtTime(0.0001, now + idx * n.step);
+            gain.gain.exponentialRampToValueAtTime(n.vol || 0.08, now + idx * n.step + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * n.step + (n.dur || 0.36));
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(now + idx * n.step);
+            osc.stop(now + idx * n.step + (n.dur || 0.36) + 0.02);
+          });
+        }
+
+        function playPageCompleteChime() {
+          playChime([
+            { freq: 523.25, step: 0.09, dur: 0.34, vol: 0.075 },
+            { freq: 659.25, step: 0.09, dur: 0.36, vol: 0.075 },
+            { freq: 783.99, step: 0.09, dur: 0.46, vol: 0.085 }
+          ]);
+        }
+
+        function playSentenceStepChime() {
+          playChime([
+            { freq: 523.25, step: 0.08, dur: 0.25, vol: 0.055 },
+            { freq: 659.25, step: 0.08, dur: 0.30, vol: 0.06 }
+          ]);
+        }
+
+        function speakText(text, rate, opts) {
+          opts = opts || {};
+          stopSpeaking();
+          var mySeq = speechSeq;
+
+          if (!('speechSynthesis' in window)) {
+            if (opts.onEnd) setTimeout(function () { if (mySeq === speechSeq) opts.onEnd(); }, 250);
+            return;
+          }
+
+          var utt = new SpeechSynthesisUtterance(text);
+          if (!chosenVoice) chosenVoice = pickBritishVoice();
+          if (chosenVoice) utt.voice = chosenVoice;
+          utt.lang = 'en-GB';
+          utt.rate = rate || 0.85;
+          utt.pitch = 1.02;
+
+          var gotBoundary = false;
+          var ended = false;
+          var words = opts.words || null;
+
+          function finish() {
+            if (ended || mySeq !== speechSeq) return;
+            ended = true;
+            clearTimers();
+            if (opts.onEnd) opts.onEnd();
+          }
+
+          if (words && words.length && opts.onWord) {
+            utt.onboundary = function (ev) {
+              if (mySeq !== speechSeq) return;
+              if (ev.name && ev.name !== 'word') return;
+              gotBoundary = true;
+              if (boundaryKickTimer) { clearTimeout(boundaryKickTimer); boundaryKickTimer = null; }
+              var charIdx = typeof ev.charIndex === 'number' ? ev.charIndex : 0;
+              var matchedIdx = 0;
+              for (var i = 0; i < words.length; i++) {
+                if (charIdx >= words[i].start) matchedIdx = i;
+              }
+              opts.onWord(matchedIdx);
+            };
+
+            /* Fallback word stepper when a browser does not fire onboundary */
+            boundaryKickTimer = setTimeout(function () {
+              if (gotBoundary || mySeq !== speechSeq || ended) return;
+              var msPerWord = Math.round(420 / (rate || 0.85));
+              words.forEach(function (w, idx) {
+                var tid = setTimeout(function () {
+                  if (!gotBoundary && mySeq === speechSeq && !ended) opts.onWord(idx);
+                }, idx * msPerWord);
+                fallbackTimers.push(tid);
+              });
+            }, 340);
+          }
+
+          utt.onend = finish;
+          utt.onerror = finish;
+
+          /* Safety timeout in case Safari speechSynthesis stalls without firing onend */
+          var estMs = Math.max(2200, Math.round((text.length * 115) / (rate || 0.85)) + 1600);
+          fallbackTimers.push(setTimeout(finish, estMs));
+
+          try {
+            window.speechSynthesis.speak(utt);
+          } catch (e) {
+            finish();
+          }
+        }
+
+        return {
+          ensureCtx: ensureCtx,
+          stopSpeaking: stopSpeaking,
+          speakText: speakText,
+          playPageCompleteChime: playPageCompleteChime,
+          playSentenceStepChime: playSentenceStepChime
+        };
+      })();
+
+      /* ======================================================================
+         7. Application State
+         ====================================================================== */
+      var state = {
+        pageIndex: 0,
+        customPage: null,
+        sentences: [],         /* array of parsed { text, words } */
+        activeSentenceIdx: 0,
+        sentenceCompleted: [], /* boolean per sentence */
+        pageCompleted: {},     /* map pageIndex -> true */
+
+        cursor: 0,             /* current target word index in active sentence */
+        turnStartCursor: 0,    /* anchor for rolling transcript within a speech turn */
+
+        readerMode: 'read',    /* 'listen' | 'echo' | 'read' */
+        voiceSpeed: 0.85,      /* 0.85 | 1 */
+
+        /* Inspector toggles */
+        backendPref: 'auto',   /* 'auto' | 'wasm' */
+        quantKey: 'fp32-q4',   /* 'fp32-q4' | 'q4-q4' */
+        matcherMode: 'forgiving', /* 'forgiving' | 'strict' */
+        stuckHelpEnabled: true,
+
+        /* Engine status */
+        worker: null,
+        workerUrl: null,
+        modelReady: false,
+        modelLoading: false,
+        modelError: null,
+        activeBackend: 'Initialising…',
+        loadSource: 'Loading…',
+        loadMs: null,
+        workerBusy: false,
+        pendingTranscribe: false,
+        transcribeReqId: 0,
+        turnGeneration: 0,
+        lastInferenceMs: null,
+        lastRtf: null,
+        inferenceHistory: [],
+
+        /* Mic & VAD status */
+        listening: false,
+        pendingStartAfterLoad: false,
+        micPausedForOllie: false,
+        ollieSpeaking: false,
+        micStream: null,
+        micCtx: null,
+        micSource: null,
+        micNode: null,
+        micGain: null,
+        micCaptureMode: '—',
+        nativeSampleRate: null,
+        resampler: null,
+
+        /* Audio ring/turn buffers (16 kHz Float32Array chunks) */
+        preRollChunks: [],
+        preRollSamples: 0,
+        turnChunks: [],
+        turnSamples: 0,
+        speechDetectedInTurn: false,
+        samplesSentInTurn: 0,
+        voiceActive: false,
+        lastVoiceAt: 0,
+        lastActivityAt: 0,
+        rollingInterval: null,
+        postSpeechTimer: null,
+        silenceWatchTimer: null,
+        handoffResumeTimer: null,
+
+        /* Stuck-word escalation */
+        stuckSince: 0,
+        stuckStep: 0,          /* 0 = waiting, 1 = phonics shown, 2 = spoken aloud */
+        stuckTimer: null,
+
+        /* Visual word highlight state */
+        speakingSentenceIdx: -1,
+        speakingWordIdx: -1,
+        helpSentenceIdx: -1,
+        helpWordIdx: -1,
+        pulsingWordIdx: -1,
+
+        /* Diagnostics */
+        logs: [],
+        modalOpen: false
+      };
+
+      /* Constants for 16 kHz VAD & Rolling Transcription */
+      var TARGET_SR = 16000;
+      var PRE_ROLL_MAX_SAMPLES = Math.round(TARGET_SR * 0.32);   /* 320 ms pre-speech lead-in */
+      var TURN_MAX_SAMPLES = TARGET_SR * 10;                     /* Cap buffer at last 10 seconds */
+      var VAD_RMS_THRESHOLD = 0.014;
+      var ROLLING_TICK_MS = 800;
+      var POST_SPEECH_FINAL_MS = 550;
+      var TOTAL_SILENCE_LIMIT_MS = 30000;
+      var OLLIE_HANDOFF_DELAY_MS = 250;
+      var STUCK_STEP1_MS = 5500;
+      var STUCK_STEP2_MS = 11000;
+
+      /* ======================================================================
+         8. DOM References
+         ====================================================================== */
+      var el = {
+        grownupsBtn: document.getElementById('grownupsBtn'),
+        holdHint: document.getElementById('holdHint'),
+        modelLoaderBar: document.getElementById('modelLoaderBar'),
+        modelLoaderText: document.getElementById('modelLoaderText'),
+        modelLoaderProgress: document.getElementById('modelLoaderProgress'),
+        modelLoaderFill: document.getElementById('modelLoaderFill'),
+
+        ollieWrap: document.getElementById('ollieWrap'),
+        ollieSvg: document.getElementById('ollieSvg'),
+        promptText: document.getElementById('promptText'),
+        pageCountLabel: document.getElementById('pageCountLabel'),
+        sentenceDots: document.getElementById('sentenceDots'),
+
+        readingStage: document.getElementById('readingStage'),
+        sentencesHost: document.getElementById('sentencesHost'),
+        phonicsStrip: document.getElementById('phonicsStrip'),
+        primaryBtn: document.getElementById('primaryBtn'),
+        primaryBtnLabel: document.getElementById('primaryBtnLabel'),
+        hearBtn: document.getElementById('hearBtn'),
+        nextBtn: document.getElementById('nextBtn'),
+        quietNote: document.getElementById('quietNote'),
+
+        grownupsModal: document.getElementById('grownupsModal'),
+        guCloseBtn: document.getElementById('guCloseBtn'),
+        copyReportBtn: document.getElementById('copyReportBtn'),
+        clearCacheBtn: document.getElementById('clearCacheBtn'),
+
+        statBackend: document.getElementById('statBackend'),
+        statBackendSub: document.getElementById('statBackendSub'),
+        statModel: document.getElementById('statModel'),
+        statModelSub: document.getElementById('statModelSub'),
+        statLoad: document.getElementById('statLoad'),
+        statLoadSub: document.getElementById('statLoadSub'),
+        statLatency: document.getElementById('statLatency'),
+        statLatencySub: document.getElementById('statLatencySub'),
+        statMic: document.getElementById('statMic'),
+        statMicSub: document.getElementById('statMicSub'),
+
+        backendAutoBtn: document.getElementById('backendAutoBtn'),
+        backendWasmBtn: document.getElementById('backendWasmBtn'),
+        quantFp32Btn: document.getElementById('quantFp32Btn'),
+        quantQ4Btn: document.getElementById('quantQ4Btn'),
+        matcherForgivingBtn: document.getElementById('matcherForgivingBtn'),
+        matcherStrictBtn: document.getElementById('matcherStrictBtn'),
+        stuckOnBtn: document.getElementById('stuckOnBtn'),
+        stuckOffBtn: document.getElementById('stuckOffBtn'),
+
+        customSentenceInput: document.getElementById('customSentenceInput'),
+        loadSentenceBtn: document.getElementById('loadSentenceBtn'),
+        simSpeechInput: document.getElementById('simSpeechInput'),
+        simSpeechBtn: document.getElementById('simSpeechBtn'),
+        resetSentenceBtn: document.getElementById('resetSentenceBtn'),
+        diagLogList: document.getElementById('diagLogList'),
+        logCountLabel: document.getElementById('logCountLabel'),
+        clearLogBtn: document.getElementById('clearLogBtn')
+      };
+
+      /* ======================================================================
+         9. Ollie Mascot (kit/ollie.js with clean inline SVG fallback)
+         ====================================================================== */
+      function renderOllie() {
+        if (window.Ollie && typeof window.Ollie.still === 'function') {
+          el.ollieSvg.innerHTML = window.Ollie.still({ y: 108, lids: true });
+        } else {
+          /* Lightweight standalone fallback matching Learning Hub Ollie palette */
+          el.ollieSvg.innerHTML =
+            '<g transform="translate(0 108)"><g class="o-all">' +
+            '<ellipse cx="-13" cy="-5" rx="9" ry="5" fill="#F0A33A"/><ellipse cx="13" cy="-5" rx="9" ry="5" fill="#F0A33A"/>' +
+            '<ellipse cx="0" cy="-52" rx="40" ry="47" fill="#A0704F"/>' +
+            '<ellipse cx="0" cy="-35" rx="26" ry="27" fill="#F6E1BF"/>' +
+            '<path d="M-33 -82L-29 -111L-11 -95Z" fill="#7A5038"/><path d="M33 -82L29 -111L11 -95Z" fill="#7A5038"/>' +
+            '<ellipse cx="0" cy="-72" rx="38" ry="26" fill="#A0704F"/>' +
+            '<circle cx="-15" cy="-69" r="17" fill="#F6E1BF"/><circle cx="15" cy="-69" r="17" fill="#F6E1BF"/>' +
+            '<circle cx="-15" cy="-69" r="11" fill="#fff"/><circle cx="15" cy="-69" r="11" fill="#fff"/>' +
+            '<circle cx="-13" cy="-68" r="6" fill="#2A2440"/><circle cx="17" cy="-68" r="6" fill="#2A2440"/>' +
+            '<circle cx="-10.5" cy="-70.5" r="2.2" fill="#fff"/><circle cx="19.5" cy="-70.5" r="2.2" fill="#fff"/>' +
+            '<g class="o-lids"><ellipse cx="-15" cy="-69" rx="12" ry="12" fill="#F6E1BF"/><ellipse cx="15" cy="-69" rx="12" ry="12" fill="#F6E1BF"/></g>' +
+            '<path d="M-6 -58L6 -58L0 -49Z" fill="#F0A33A"/>' +
+            '</g></g>';
+        }
+      }
+
+      function scheduleOllieBlink() {
+        var delay = 3200 + Math.round(Math.random() * 3400);
+        setTimeout(function () {
+          el.ollieWrap.classList.add('is-blinking');
+          setTimeout(function () {
+            el.ollieWrap.classList.remove('is-blinking');
+            scheduleOllieBlink();
+          }, 150);
+        }, delay);
+      }
+
+      function hopOllie() {
+        el.ollieWrap.classList.remove('is-happy');
+        void el.ollieWrap.offsetWidth;
+        el.ollieWrap.classList.add('is-happy');
+        setTimeout(function () { el.ollieWrap.classList.remove('is-happy'); }, 600);
+      }
+
+      /* ======================================================================
+         10. Diagnostic Logging & Inspector UI Sync
+         ====================================================================== */
+      function formatTime() {
+        var d = new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' +
+          String(d.getMinutes()).padStart(2, '0') + ':' +
+          String(d.getSeconds()).padStart(2, '0');
+      }
+
+      function addLog(tag, msg, kind) {
+        var entry = { time: formatTime(), tag: tag, msg: msg, kind: kind || 'sys' };
+        state.logs.unshift(entry);
+        if (state.logs.length > 160) state.logs.length = 160;
+        renderLogs();
+      }
+
+      function renderLogs() {
+        el.logCountLabel.textContent = state.logs.length + (state.logs.length === 1 ? ' event' : ' events');
+        if (!state.logs.length) {
+          el.diagLogList.innerHTML = '<p class="gu-log-empty">Start reading or run Simulate Speech to inspect Moonshine latency, VAD, and alignment.</p>';
+          return;
+        }
+        var html = [];
+        for (var i = 0; i < state.logs.length; i++) {
+          var item = state.logs[i];
+          var cls = item.kind === 'match' ? 'is-match'
+            : item.kind === 'partial' ? 'is-partial'
+            : item.kind === 'miss' ? 'is-miss'
+            : 'is-sys';
+          html.push(
+            '<div class="gu-log-item">' +
+              '<span class="gu-log-time">' + esc(item.time) + '</span>' +
+              '<span class="gu-log-tag ' + cls + '">' + esc(item.tag) + '</span>' +
+              '<span class="gu-log-msg">' + esc(item.msg) + '</span>' +
+            '</div>'
+          );
+        }
+        el.diagLogList.innerHTML = html.join('');
+      }
+
+      function updateInspectorCards() {
+        /* Backend card */
+        if (state.modelError) {
+          el.statBackend.textContent = 'Error';
+          el.statBackendSub.textContent = state.modelError;
+        } else if (state.modelReady) {
+          el.statBackend.textContent = state.activeBackend === 'webgpu' ? 'WebGPU' : 'WASM (CPU)';
+          el.statBackendSub.textContent = state.activeBackend === 'webgpu'
+            ? 'GPU accelerated'
+            : 'Single-threaded (numThreads = 1)';
+        } else {
+          el.statBackend.textContent = 'Loading…';
+          el.statBackendSub.textContent = state.backendPref === 'auto'
+            ? 'Auto: trying WebGPU → WASM'
+            : 'Forced WASM (numThreads = 1)';
+        }
+
+        /* Model & dtype card */
+        el.statModel.textContent = 'moonshine-tiny-ONNX';
+        el.statModelSub.textContent = state.quantKey === 'q4-q4'
+          ? 'enc: q4 · dec: q4 (Smaller)'
+          : 'enc: fp32 · dec: q4 (Recommended)';
+
+        /* Load status card */
+        if (state.modelReady) {
+          el.statLoad.textContent = state.loadSource + (state.loadMs != null ? ' · ' + state.loadMs + ' ms' : '');
+          el.statLoadSub.textContent = 'Stored in browser Cache Storage';
+        } else if (state.modelError) {
+          el.statLoad.textContent = 'Load failed';
+          el.statLoadSub.textContent = 'Check network or clear cache';
+        } else {
+          el.statLoad.textContent = state.loadSource;
+          el.statLoadSub.textContent = 'Downloading / warming ONNX';
+        }
+
+        /* Inference latency card */
+        if (state.lastInferenceMs != null) {
+          var rtfStr = state.lastRtf != null ? state.lastRtf.toFixed(2) + '×' : '—';
+          el.statLatency.textContent = state.lastInferenceMs + ' ms · RTF ' + rtfStr;
+          var sum = 0;
+          for (var i = 0; i < state.inferenceHistory.length; i++) sum += state.inferenceHistory[i];
+          var avg = state.inferenceHistory.length ? Math.round(sum / state.inferenceHistory.length) : state.lastInferenceMs;
+          el.statLatencySub.textContent = 'Avg ' + avg + ' ms over ' + state.inferenceHistory.length + ' pass' + (state.inferenceHistory.length === 1 ? '' : 'es');
+        } else {
+          el.statLatency.textContent = '—';
+          el.statLatencySub.textContent = 'No passes yet';
+        }
+
+        /* Mic sample rate card */
+        if (state.nativeSampleRate) {
+          el.statMic.textContent = state.nativeSampleRate.toLocaleString('en-GB') + ' → 16,000 Hz';
+          el.statMicSub.textContent = 'Via ' + state.micCaptureMode + ' (raw PCM)';
+        } else {
+          el.statMic.textContent = 'Not started';
+          el.statMicSub.textContent = 'Resamples native rate → 16 kHz';
+        }
+      }
+
+      /* ======================================================================
+         11. Moonshine Web Worker Lifecycle (Single-Flight)
+         ====================================================================== */
+      function setLoaderProgress(percent, text) {
+        el.modelLoaderBar.hidden = false;
+        el.modelLoaderText.textContent = text || "Getting Ollie's ears ready…";
+        var p = Math.max(4, Math.min(100, Math.round(percent)));
+        el.modelLoaderFill.style.width = p + '%';
+        el.modelLoaderProgress.setAttribute('aria-valuenow', String(p));
+      }
+
+      function hideLoaderBar() {
+        el.modelLoaderBar.hidden = true;
+      }
+
+      function initMoonshineWorker() {
+        if (state.worker) {
+          try { state.worker.terminate(); } catch (e) {}
+          state.worker = null;
+        }
+        if (state.workerUrl) {
+          try { URL.revokeObjectURL(state.workerUrl); } catch (e) {}
+          state.workerUrl = null;
+        }
+
+        state.modelReady = false;
+        state.modelLoading = true;
+        state.modelError = null;
+        state.workerBusy = false;
+        state.pendingTranscribe = false;
+        state.loadSource = 'Loading…';
+        state.loadMs = null;
+
+        setLoaderProgress(6, "Getting Ollie's ears ready…");
+        updateInspectorCards();
+
+        try {
+          var blob = new Blob([MOONSHINE_WORKER_SOURCE], { type: 'text/javascript' });
+          state.workerUrl = URL.createObjectURL(blob);
+          state.worker = new Worker(state.workerUrl, { type: 'module' });
+        } catch (err) {
+          state.modelLoading = false;
+          state.modelError = 'Module Worker blocked: ' + (err && err.message ? err.message : String(err));
+          setLoaderProgress(100, 'Ollie could not start his listening engine in this browser.');
+          addLog('ENGINE', state.modelError, 'miss');
+          updateInspectorCards();
+          return;
+        }
+
+        state.worker.onmessage = function (ev) {
+          var msg = ev.data || {};
+          if (msg.type === 'progress') {
+            state.loadSource = 'Loading ' + msg.percent + '%';
+            setLoaderProgress(msg.percent, "Getting Ollie's ears ready…");
+            updateInspectorCards();
+          } else if (msg.type === 'log') {
+            addLog(msg.tag || 'ENGINE', msg.msg || '', 'sys');
+          } else if (msg.type === 'backend-changed') {
+            state.activeBackend = msg.device;
+            addLog('ENGINE', 'Switched backend to ' + msg.device.toUpperCase() + ' (' + (msg.reason || '') + ')', 'sys');
+            updateInspectorCards();
+          } else if (msg.type === 'ready') {
+            state.modelReady = true;
+            state.modelLoading = false;
+            state.modelError = null;
+            state.activeBackend = msg.device;
+            state.loadSource = msg.loadSource || 'Loaded';
+            state.loadMs = msg.loadMs;
+            hideLoaderBar();
+            addLog(
+              'ENGINE',
+              'Ready on ' + msg.device.toUpperCase() + ' (' + state.quantKey + ', ' + state.loadSource + ' in ' + msg.loadMs + ' ms)' +
+                (msg.fallbackReason ? ' — ' + msg.fallbackReason : ''),
+              'match'
+            );
+            updateInspectorCards();
+            if (state.pendingStartAfterLoad) {
+              state.pendingStartAfterLoad = false;
+              startListening();
+            } else {
+              updatePromptAndControls();
+            }
+          } else if (msg.type === 'result') {
+            state.workerBusy = false;
+            state.lastInferenceMs = msg.inferenceMs;
+            state.lastRtf = msg.rtf;
+            state.inferenceHistory.push(msg.inferenceMs);
+            if (state.inferenceHistory.length > 50) state.inferenceHistory.shift();
+            updateInspectorCards();
+
+            /* Ignore stale results from before a reset, page change, or Ollie handoff */
+            if (msg.id !== state.transcribeReqId || !state.listening || state.micPausedForOllie) {
+              if (state.pendingTranscribe && state.listening && !state.micPausedForOllie) {
+                state.pendingTranscribe = false;
+                dispatchCurrentTurnBuffer(false);
+              }
+              return;
+            }
+
+            handleMoonshineResult(msg);
+
+            if (state.pendingTranscribe && state.listening && !state.micPausedForOllie) {
+              state.pendingTranscribe = false;
+              dispatchCurrentTurnBuffer(false);
+            }
+          } else if (msg.type === 'error') {
+            state.workerBusy = false;
+            if (msg.stage === 'init') {
+              state.modelLoading = false;
+              state.modelReady = false;
+              state.modelError = msg.message || 'Model init failed';
+              setLoaderProgress(100, 'Ollie needs an internet connection the first time to get his ears ready.');
+              addLog('ENGINE', 'Init error: ' + state.modelError, 'miss');
+              updateInspectorCards();
+            } else {
+              addLog('ENGINE', 'Transcribe error: ' + (msg.message || 'Unknown'), 'miss');
+            }
+          }
+        };
+
+        state.worker.onerror = function (err) {
+          state.workerBusy = false;
+          state.modelLoading = false;
+          state.modelError = (err && err.message) ? err.message : 'Worker runtime error';
+          addLog('ENGINE', 'Worker error: ' + state.modelError, 'miss');
+          updateInspectorCards();
+        };
+
+        addLog('ENGINE', 'Starting Moonshine worker (backend=' + state.backendPref + ', quant=' + state.quantKey + ')', 'sys');
+        state.worker.postMessage({
+          type: 'init',
+          backendPref: state.backendPref,
+          quantKey: state.quantKey
+        });
+      }
+
+      /* ======================================================================
+         12. Cross-Device 16 kHz Microphone Capture & Energy VAD
+         ====================================================================== */
+      function resetTurnAudio(anchorCursor) {
+        state.turnChunks = [];
+        state.turnSamples = 0;
+        state.speechDetectedInTurn = false;
+        state.samplesSentInTurn = 0;
+        state.pendingTranscribe = false;
+        state.turnGeneration++;
+        if (typeof anchorCursor === 'number') {
+          state.turnStartCursor = anchorCursor;
+        }
+        if (state.postSpeechTimer) {
+          clearTimeout(state.postSpeechTimer);
+          state.postSpeechTimer = null;
+        }
+      }
+
+      function pushPreRoll(samples16k) {
+        state.preRollChunks.push(samples16k);
+        state.preRollSamples += samples16k.length;
+        while (state.preRollSamples > PRE_ROLL_MAX_SAMPLES && state.preRollChunks.length > 1) {
+          var dropped = state.preRollChunks.shift();
+          state.preRollSamples -= dropped.length;
+        }
+      }
+
+      function appendTurnSamples(samples16k) {
+        state.turnChunks.push(samples16k);
+        state.turnSamples += samples16k.length;
+
+        /* Cap buffer to last 10 seconds to keep Moonshine latency fast */
+        var trimmed = false;
+        while (state.turnSamples > TURN_MAX_SAMPLES && state.turnChunks.length > 1) {
+          var removed = state.turnChunks.shift();
+          state.turnSamples -= removed.length;
+          trimmed = true;
+        }
+        if (trimmed && state.cursor > state.turnStartCursor) {
+          state.turnStartCursor = state.cursor;
+        }
+      }
+
+      function flattenChunks(chunks, totalLen) {
+        var out = new Float32Array(totalLen);
+        var off = 0;
+        for (var i = 0; i < chunks.length; i++) {
+          out.set(chunks[i], off);
+          off += chunks[i].length;
+        }
+        return out;
+      }
+
+      function setVoiceDotActive(active) {
+        if (state.voiceActive === active) return;
+        state.voiceActive = active;
+        el.primaryBtn.classList.toggle('is-voice-active', active);
+      }
+
+      function handleAudioFrame(rawSamples, rms) {
+        if (!state.listening || state.micPausedForOllie || !state.resampler) return;
+
+        var pcm16k = state.resampler.push(rawSamples);
+        if (!pcm16k.length) return;
+
+        var now = performance.now();
+        var isSpeech = rms >= VAD_RMS_THRESHOLD;
+
+        if (isSpeech) {
+          var wasIdle = !state.speechDetectedInTurn;
+          state.lastVoiceAt = now;
+          state.lastActivityAt = now;
+          setVoiceDotActive(true);
+
+          if (wasIdle) {
+            state.speechDetectedInTurn = true;
+            /* Prepend pre-roll so initial consonants are never clipped */
+            for (var i = 0; i < state.preRollChunks.length; i++) {
+              appendTurnSamples(state.preRollChunks[i]);
+            }
+            state.preRollChunks = [];
+            state.preRollSamples = 0;
+            addLog('VAD', 'Voice detected (RMS ' + rms.toFixed(3) + ')', 'sys');
+          }
+          appendTurnSamples(pcm16k);
+
+          /* Reset post-speech final pass timer while user is speaking */
+          if (state.postSpeechTimer) {
+            clearTimeout(state.postSpeechTimer);
+            state.postSpeechTimer = null;
+          }
+        } else {
+          if (state.voiceActive && (now - state.lastVoiceAt) > 220) {
+            setVoiceDotActive(false);
+          }
+
+          if (state.speechDetectedInTurn) {
+            /* Keep short trailing tail (~550ms) so final phonemes finish cleanly */
+            if ((now - state.lastVoiceAt) <= POST_SPEECH_FINAL_MS + 100) {
+              appendTurnSamples(pcm16k);
+            }
+            if (!state.postSpeechTimer) {
+              state.postSpeechTimer = setTimeout(function () {
+                state.postSpeechTimer = null;
+                if (!state.listening || state.micPausedForOllie || !state.speechDetectedInTurn) return;
+                dispatchCurrentTurnBuffer(true);
+              }, POST_SPEECH_FINAL_MS);
+            }
+          } else {
+            pushPreRoll(pcm16k);
+          }
+        }
+      }
+
+      function dispatchCurrentTurnBuffer(isFinalPass) {
+        if (!state.modelReady || !state.worker || !state.listening || state.micPausedForOllie) return;
+        if (!state.speechDetectedInTurn || state.turnSamples < 2400) return; /* >= 150ms of speech */
+
+        /* Skip duplicate rolling tick if no new audio has arrived since last dispatch */
+        if (!isFinalPass && state.turnSamples === state.samplesSentInTurn) return;
+
+        if (state.workerBusy) {
+          state.pendingTranscribe = true;
+          return;
+        }
+
+        var audioBuffer = flattenChunks(state.turnChunks, state.turnSamples);
+        state.samplesSentInTurn = state.turnSamples;
+        state.workerBusy = true;
+        state.transcribeReqId++;
+        var reqId = state.transcribeReqId;
+
+        state._pendingFinalPassReqId = isFinalPass ? reqId : -1;
+
+        state.worker.postMessage(
+          { type: 'transcribe', id: reqId, audio: audioBuffer, sampleRate: TARGET_SR },
+          [audioBuffer.buffer]
+        );
+      }
+
+      async function ensureMicReady() {
+        if (state.micStream && state.micCtx && state.micNode) {
+          if (state.micCtx.state === 'suspended') {
+            try { await state.micCtx.resume(); } catch (e) {}
+          }
+          return true;
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showQuietNote('Microphone access is not available in this browser.');
+          addLog('AUDIO', 'navigator.mediaDevices.getUserMedia unavailable', 'miss');
+          return false;
+        }
+
+        var stream = null;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true,
+              channelCount: 1
+            }
+          });
+        } catch (err1) {
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({
+              audio: {
+                echoCancellation: true,
+                noiseSuppression: true,
+                autoGainControl: true
+              }
+            });
+          } catch (err2) {
+            showQuietNote('Please allow microphone access so Ollie can hear you read.');
+            addLog('AUDIO', 'Mic permission denied or unavailable: ' + (err2 && err2.message ? err2.message : String(err2)), 'miss');
+            return false;
+          }
+        }
+
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) {
+          showQuietNote('AudioContext is not supported in this browser.');
+          return false;
+        }
+
+        var ctx = new AC();
+        if (ctx.state === 'suspended') {
+          try { await ctx.resume(); } catch (e) {}
+        }
+
+        state.micStream = stream;
+        state.micCtx = ctx;
+        state.nativeSampleRate = ctx.sampleRate;
+        state.resampler = createResampler16k(ctx.sampleRate);
+
+        var source = ctx.createMediaStreamSource(stream);
+        var silentGain = ctx.createGain();
+        silentGain.gain.value = 0;
+
+        var captureNode = null;
+        var usedWorklet = false;
+
+        if (ctx.audioWorklet && typeof AudioWorkletNode !== 'undefined') {
+          try {
+            var wBlob = new Blob([WORKLET_PROCESSOR_SOURCE], { type: 'application/javascript' });
+            var wUrl = URL.createObjectURL(wBlob);
+            await ctx.audioWorklet.addModule(wUrl);
+            URL.revokeObjectURL(wUrl);
+            captureNode = new AudioWorkletNode(ctx, 'ollie-mic-processor');
+            captureNode.port.onmessage = function (ev) {
+              var d = ev.data;
+              if (d && d.samples) handleAudioFrame(d.samples, d.rms || 0);
+            };
+            usedWorklet = true;
+          } catch (workletErr) {
+            addLog('AUDIO', 'AudioWorklet fallback to ScriptProcessor: ' + (workletErr && workletErr.message ? workletErr.message : String(workletErr)), 'sys');
+          }
+        }
+
+        if (!usedWorklet && typeof ctx.createScriptProcessor === 'function') {
+          captureNode = ctx.createScriptProcessor(2048, 1, 1);
+          captureNode.onaudioprocess = function (ev) {
+            var input = ev.inputBuffer.getChannelData(0);
+            var sumSq = 0;
+            for (var i = 0; i < input.length; i++) sumSq += input[i] * input[i];
+            var rms = Math.sqrt(sumSq / input.length);
+            handleAudioFrame(new Float32Array(input), rms);
+          };
+        }
+
+        if (!captureNode) {
+          showQuietNote('Could not start audio capture on this device.');
+          return false;
+        }
+
+        source.connect(captureNode);
+        captureNode.connect(silentGain);
+        silentGain.connect(ctx.destination);
+
+        state.micSource = source;
+        state.micNode = captureNode;
+        state.micGain = silentGain;
+        state.micCaptureMode = usedWorklet ? 'AudioWorkletNode' : 'ScriptProcessorNode';
+
+        addLog('AUDIO', 'Mic ready: ' + state.nativeSampleRate + ' Hz → 16,000 Hz (' + state.micCaptureMode + ')', 'match');
+        updateInspectorCards();
+        return true;
+      }
+
+      /* ======================================================================
+         13. Stuck-Word 2-Step Escalation & Ollie Audio Handoff
+         ====================================================================== */
+      function resetStuckTimer() {
+        state.stuckSince = performance.now();
+        state.stuckStep = 0;
+        if (state.pulsingWordIdx !== -1) {
+          state.pulsingWordIdx = -1;
+          renderSentences();
+        }
+      }
+
+      function stopStuckWatcher() {
+        if (state.stuckTimer) {
+          clearInterval(state.stuckTimer);
+          state.stuckTimer = null;
+        }
+        state.pulsingWordIdx = -1;
+      }
+
+      function startStuckWatcher() {
+        stopStuckWatcher();
+        state.stuckSince = performance.now();
+        state.stuckStep = 0;
+
+        state.stuckTimer = setInterval(function () {
+          if (!state.listening || state.micPausedForOllie || state.ollieSpeaking || !state.stuckHelpEnabled) return;
+          var activeSent = state.sentences[state.activeSentenceIdx];
+          if (!activeSent || state.cursor >= activeSent.words.length) return;
+
+          var elapsed = performance.now() - state.stuckSince;
+          var target = activeSent.words[state.cursor];
+
+          if (state.stuckStep === 0 && elapsed >= STUCK_STEP1_MS) {
+            state.stuckStep = 1;
+            state.pulsingWordIdx = state.cursor;
+            showPhonicsHelper(target.display, getPhonicsChunks(target.norm));
+            renderSentences();
+            addLog('STUCK', 'Step 1 (5.5s): Pulsing "' + target.display + '" & showing phonics ' + getPhonicsChunks(target.norm).join(' · '), 'partial');
+          } else if (state.stuckStep === 1 && elapsed >= STUCK_STEP2_MS) {
+            state.stuckStep = 2;
+            addLog('STUCK', 'Step 2 (11s): Ollie calmly speaks "' + target.display + '" with clean handoff', 'sys');
+            speakWithCleanHandoff(target.display, {
+              sentenceIdx: state.activeSentenceIdx,
+              wordIdx: state.cursor,
+              resumeListeningIfActive: true,
+              afterResume: function () {
+                /* Wait another full cycle before offering again */
+                state.stuckSince = performance.now();
+                state.stuckStep = 0;
+              }
+            });
+          }
+        }, 350);
+      }
+
+      /* Clean Ollie audio handoff:
+         Mutes/pauses mic accumulation BEFORE speaking, waits 250ms after speech ends,
+         clears turn buffer (without tearing down mic permissions), and resumes cleanly. */
+      function speakWithCleanHandoff(text, opts) {
+        opts = opts || {};
+        var wasListening = state.listening;
+
+        if (state.handoffResumeTimer) {
+          clearTimeout(state.handoffResumeTimer);
+          state.handoffResumeTimer = null;
+        }
+
+        /* Mute mic accumulation immediately before Ollie speaks */
+        state.micPausedForOllie = true;
+        state.ollieSpeaking = true;
+        setVoiceDotActive(false);
+        resetTurnAudio(state.cursor);
+
+        if (typeof opts.wordIdx === 'number') {
+          state.speakingSentenceIdx = typeof opts.sentenceIdx === 'number' ? opts.sentenceIdx : state.activeSentenceIdx;
+          state.speakingWordIdx = opts.wordIdx;
+          renderSentences();
+        }
+
+        AudioNarrator.speakText(text, state.voiceSpeed, {
+          words: opts.words || null,
+          onWord: opts.words ? function (wIdx) {
+            state.speakingSentenceIdx = typeof opts.sentenceIdx === 'number' ? opts.sentenceIdx : state.activeSentenceIdx;
+            state.speakingWordIdx = wIdx;
+            renderSentences();
+          } : null,
+          onEnd: function () {
+            state.ollieSpeaking = false;
+            state.speakingSentenceIdx = -1;
+            state.speakingWordIdx = -1;
+            renderSentences();
+
+            if (opts.onSpeechFinished) opts.onSpeechFinished();
+
+            if (opts.startListeningAfter || (wasListening && opts.resumeListeningIfActive !== false)) {
+              state.handoffResumeTimer = setTimeout(function () {
+                state.handoffResumeTimer = null;
+                if (opts.startListeningAfter) {
+                  state.micPausedForOllie = false;
+                  startListening();
+                } else if (state.listening) {
+                  if (state.resampler) state.resampler.reset();
+                  state.preRollChunks = [];
+                  state.preRollSamples = 0;
+                  resetTurnAudio(state.cursor);
+                  state.micPausedForOllie = false;
+                  state.lastActivityAt = performance.now();
+                  if (opts.afterResume) opts.afterResume();
+                  addLog('AUDIO', 'Resumed mic listening cleanly (+250 ms post-Ollie handoff)', 'sys');
+                }
+              }, OLLIE_HANDOFF_DELAY_MS);
+            } else {
+              state.micPausedForOllie = false;
+            }
+          }
+        });
+      }
+
+      /* ======================================================================
+         14. Processing Moonshine Results & Simulate Speech
+         ====================================================================== */
+      function applyTranscript(transcript, meta) {
+        meta = meta || {};
+        var activeSent = state.sentences[state.activeSentenceIdx];
+        if (!activeSent || state.cursor >= activeSent.words.length) return;
+
+        var cleanText = String(transcript || '').trim();
+        if (!cleanText) return;
+
+        var anchor = meta.simulated ? state.cursor : state.turnStartCursor;
+        var aligned = alignTranscript(cleanText, activeSent.words, anchor, state.matcherMode);
+
+        var latencyNote = (meta.inferenceMs != null)
+          ? ' [' + meta.inferenceMs + ' ms, RTF ' + (meta.rtf != null ? meta.rtf.toFixed(2) : '0.00') + '×]'
+          : ' [simulated]';
+
+        var matchSummary = aligned.matches.length
+          ? aligned.matches.map(function (m) {
+              return '"' + m.spoken + '" → ' + m.targetWord + ' (' + m.reason + (m.skippedFunctionWord ? ', skipped glue "' + m.skippedFunctionWord + '"' : '') + ')';
+            }).join('; ')
+          : 'no advance';
+
+        addLog(
+          meta.simulated ? 'SIM' : 'TRANSCRIPT',
+          '"' + cleanText + '"' + latencyNote + ' → ' + matchSummary,
+          aligned.matches.length ? 'match' : (aligned.partialHit ? 'partial' : 'miss')
+        );
+
+        var prevCursor = state.cursor;
+        var nextCursor = Math.max(state.cursor, aligned.nextCursor);
+
+        if (nextCursor > prevCursor) {
+          state.cursor = nextCursor;
+          state.lastActivityAt = performance.now();
+          state.helpSentenceIdx = -1;
+          state.helpWordIdx = -1;
+          resetStuckTimer();
+
+          if (meta.simulated) {
+            state.turnStartCursor = state.cursor;
+          }
+
+          /* Clear phonics helper strip once the word moves on */
+          resetPhonicsHint();
+          renderSentences();
+
+          /* Did we finish the active sentence? */
+          if (state.cursor >= activeSent.words.length) {
+            onSentenceFinished();
+            return;
+          }
+        } else if (aligned.partialHit) {
+          /* Smart partial-word reaction: do NOT mark green — immediately reveal phonics chunks! */
+          var p = aligned.partialHit;
+          state.pulsingWordIdx = p.wordIndex;
+          showPhonicsHelper(p.targetWord, p.phonics);
+          renderSentences();
+          addLog(
+            'PARTIAL',
+            '"' + p.spokenChunk + '" is part of "' + p.targetWord + '" — revealed ' + p.phonics.join(' · ') + ' (not marked green)',
+            'partial'
+          );
+        }
+
+        updatePromptAndControls();
+      }
+
+      function handleMoonshineResult(msg) {
+        var isFinal = (msg.id === state._pendingFinalPassReqId);
+        applyTranscript(msg.text, {
+          simulated: false,
+          inferenceMs: msg.inferenceMs,
+          rtf: msg.rtf
+        });
+
+        /* After a post-speech final pass, cleanly close this speech turn and anchor next turn at current cursor */
+        if (isFinal && state.listening) {
+          resetTurnAudio(state.cursor);
+        }
+      }
+
+      function onSentenceFinished() {
+        state.sentenceCompleted[state.activeSentenceIdx] = true;
+        var hasMoreSentences = (state.activeSentenceIdx + 1) < state.sentences.length;
+
+        if (hasMoreSentences) {
+          AudioNarrator.playSentenceStepChime();
+          state.activeSentenceIdx++;
+          state.cursor = 0;
+          state.helpSentenceIdx = -1;
+          state.helpWordIdx = -1;
+          resetTurnAudio(0);
+          resetStuckTimer();
+          resetPhonicsHint();
+          renderSentences();
+          updatePromptAndControls();
+          addLog('PAGE', 'Reading Ruler stepped to sentence ' + (state.activeSentenceIdx + 1) + ' of ' + state.sentences.length, 'match');
+        } else {
+          /* Whole page finished! */
+          if (!state.customPage) state.pageCompleted[state.pageIndex] = true;
+          stopListening(false);
+          AudioNarrator.playPageCompleteChime();
+          hopOllie();
+          renderDots();
+          renderSentences();
+          updatePromptAndControls();
+          addLog('PAGE', 'Completed page cleanly!', 'match');
+        }
+      }
+
+      /* ======================================================================
+         15. Start / Pause Listening Loop
+         ====================================================================== */
+      async function startListening() {
+        clearQuietNote();
+
+        /* If current page is already finished, reset it to read again */
+        if (isWholePageFinished()) {
+          resetCurrentPageProgress();
+        }
+
+        AudioNarrator.ensureCtx();
+
+        if (!state.modelReady) {
+          state.pendingStartAfterLoad = true;
+          el.promptText.textContent = "Ollie's ears are almost ready — starting in a moment…";
+          addLog('ENGINE', 'Waiting for Moonshine model to finish loading before starting mic', 'sys');
+          return;
+        }
+
+        var ok = await ensureMicReady();
+        if (!ok) return;
+
+        AudioNarrator.stopSpeaking();
+        state.ollieSpeaking = false;
+        state.micPausedForOllie = false;
+        state.listening = true;
+        state.lastActivityAt = performance.now();
+        state.lastVoiceAt = 0;
+
+        if (state.resampler) state.resampler.reset();
+        state.preRollChunks = [];
+        state.preRollSamples = 0;
+        resetTurnAudio(state.cursor);
+
+        /* Rolling transcription interval (~800ms) */
+        if (state.rollingInterval) clearInterval(state.rollingInterval);
+        state.rollingInterval = setInterval(function () {
+          if (!state.listening || state.micPausedForOllie) return;
+          if (state.speechDetectedInTurn && state.turnSamples > state.samplesSentInTurn) {
+            dispatchCurrentTurnBuffer(false);
+          }
+        }, ROLLING_TICK_MS);
+
+        /* Calm 30-second total silence auto-pause */
+        if (state.silenceWatchTimer) clearInterval(state.silenceWatchTimer);
+        state.silenceWatchTimer = setInterval(function () {
+          if (!state.listening || state.micPausedForOllie) return;
+          if (performance.now() - state.lastActivityAt >= TOTAL_SILENCE_LIMIT_MS) {
+            addLog('VAD', 'Paused cleanly after 30 seconds of silence', 'sys');
+            stopListening(true);
+            el.promptText.textContent = 'Ollie paused for a breather. Tap Read to Ollie when you are ready.';
+          }
+        }, 1000);
+
+        startStuckWatcher();
+        el.ollieWrap.classList.add('is-listening');
+        updatePromptAndControls();
+        renderSentences();
+      }
+
+      function stopListening(silentPause) {
+        state.listening = false;
+        state.pendingStartAfterLoad = false;
+        state.micPausedForOllie = false;
+        setVoiceDotActive(false);
+
+        if (state.rollingInterval) { clearInterval(state.rollingInterval); state.rollingInterval = null; }
+        if (state.silenceWatchTimer) { clearInterval(state.silenceWatchTimer); state.silenceWatchTimer = null; }
+        if (state.handoffResumeTimer) { clearTimeout(state.handoffResumeTimer); state.handoffResumeTimer = null; }
+        stopStuckWatcher();
+        resetTurnAudio(state.cursor);
+
+        el.ollieWrap.classList.remove('is-listening');
+        if (!silentPause) updatePromptAndControls();
+        renderSentences();
+      }
+
+      /* ======================================================================
+         16. Page & Sentence Management
+         ====================================================================== */
+      function getCurrentPageDef() {
+        return state.customPage || TEST_PAGES[state.pageIndex];
+      }
+
+      function isWholePageFinished() {
+        if (!state.sentences.length) return false;
+        for (var i = 0; i < state.sentences.length; i++) {
+          if (!state.sentenceCompleted[i]) return false;
+        }
+        return true;
+      }
+
+      function loadPage(index, customDef) {
+        AudioNarrator.stopSpeaking();
+        stopListening(true);
+
+        if (customDef) {
+          state.customPage = customDef;
+        } else {
+          state.customPage = null;
+          state.pageIndex = ((index % TEST_PAGES.length) + TEST_PAGES.length) % TEST_PAGES.length;
+        }
+
+        var def = getCurrentPageDef();
+        state.sentences = def.sentences.map(parseSentence).filter(function (s) { return s.words.length > 0; });
+        if (!state.sentences.length) {
+          state.sentences = [parseSentence('The big red apple rolled down the hill.')];
+        }
+        resetCurrentPageProgress();
+        renderDots();
+        renderSentences();
+        resetPhonicsHint();
+        updatePromptAndControls();
+        clearQuietNote();
+
+        /* In Listen or Echo mode, automatically read when navigating if user isn't in the inspector */
+        if (!state.modalOpen && state.readerMode === 'listen') {
+          hearActiveSentence(false);
+        }
+      }
+
+      function resetCurrentPageProgress() {
+        state.activeSentenceIdx = 0;
+        state.sentenceCompleted = state.sentences.map(function () { return false; });
+        state.cursor = 0;
+        state.turnStartCursor = 0;
+        state.speakingSentenceIdx = -1;
+        state.speakingWordIdx = -1;
+        state.helpSentenceIdx = -1;
+        state.helpWordIdx = -1;
+        state.pulsingWordIdx = -1;
+        resetTurnAudio(0);
+        resetStuckTimer();
+      }
+
+      function hearActiveSentence(thenListen) {
+        var activeSent = state.sentences[state.activeSentenceIdx];
+        if (!activeSent) return;
+        speakWithCleanHandoff(activeSent.text, {
+          sentenceIdx: state.activeSentenceIdx,
+          words: activeSent.words,
+          startListeningAfter: !!thenListen,
+          resumeListeningIfActive: !thenListen
+        });
+      }
+
+      /* ======================================================================
+         17. Rendering (Dots, Sentence Tiles, Reading Ruler, Phonics Strip)
+         ====================================================================== */
+      function renderDots() {
+        el.pageCountLabel.textContent = state.customPage
+          ? 'Custom page'
+          : ('Page ' + (state.pageIndex + 1) + ' of ' + TEST_PAGES.length);
+
+        var html = [];
+        for (var i = 0; i < TEST_PAGES.length; i++) {
+          var cls = 'ra-dot';
+          if (!state.customPage && i === state.pageIndex) cls += ' is-current';
+          else if (state.pageCompleted[i]) cls += ' is-done';
+          html.push(
+            '<button type="button" class="' + cls + '" data-page-idx="' + i + '" ' +
+            'aria-label="Page ' + (i + 1) + ': ' + esc(TEST_PAGES[i].label) + '" ' +
+            'title="Page ' + (i + 1) + ': ' + esc(TEST_PAGES[i].label) + '"></button>'
+          );
+        }
+        el.sentenceDots.innerHTML = html.join('');
+      }
+
+      function renderSentences() {
+        var isMulti = state.sentences.length > 1;
+        el.sentencesHost.classList.toggle('is-multi', isMulti);
+        el.readingStage.classList.toggle('is-listening', state.listening);
+        el.readingStage.classList.toggle('is-complete', isWholePageFinished());
+
+        var rowsHtml = [];
+        for (var s = 0; s < state.sentences.length; s++) {
+          var sent = state.sentences[s];
+          var rowCls = 'ra-sentence-row';
+          if (isMulti) {
+            if (state.sentenceCompleted[s]) rowCls += ' is-ruler-done';
+            else if (s === state.activeSentenceIdx) rowCls += ' is-ruler-active';
+            else rowCls += ' is-ruler-upcoming';
+          }
+
+          var wordsHtml = [];
+          for (var w = 0; w < sent.words.length; w++) {
+            var wordObj = sent.words[w];
+            var wCls = 'ra-word';
+            var isDoneWord = state.sentenceCompleted[s] || (s === state.activeSentenceIdx && w < state.cursor);
+            var isTargetWord = !state.sentenceCompleted[s] && s === state.activeSentenceIdx && w === state.cursor;
+
+            if (isDoneWord) wCls += ' is-matched';
+            else if (isTargetWord) wCls += ' is-target';
+
+            if (s === state.speakingSentenceIdx && w === state.speakingWordIdx) wCls += ' is-speaking';
+            if (s === state.helpSentenceIdx && w === state.helpWordIdx) wCls += ' is-help';
+            if (s === state.activeSentenceIdx && w === state.pulsingWordIdx && isTargetWord) wCls += ' is-stuck-pulse';
+
+            wordsHtml.push(
+              '<button type="button" class="' + wCls + '" data-s-idx="' + s + '" data-w-idx="' + w + '">' +
+                esc(wordObj.display) +
+              '</button>'
+            );
+          }
+
+          rowsHtml.push('<div class="' + rowCls + '" data-row-idx="' + s + '">' + wordsHtml.join('') + '</div>');
+        }
+
+        el.sentencesHost.innerHTML = rowsHtml.join('');
+      }
+
+      function showPhonicsHelper(displayWord, chunks) {
+        var cleanWord = displayWord.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '') || displayWord;
+        var chunksHtml = chunks.map(function (c) { return '<span>' + esc(c) + '</span>'; })
+          .join('<span class="ra-phonics-sep" aria-hidden="true">·</span>');
+        el.phonicsStrip.innerHTML =
+          '<span class="ra-phonics-word">' + esc(cleanWord) + '</span>' +
+          '<span class="ra-phonics-chunks">' + chunksHtml + '</span>';
+      }
+
+      function resetPhonicsHint() {
+        el.phonicsStrip.innerHTML = '<span class="ra-phonics-hint">Tap any word if you want to hear it.</span>';
+      }
+
+      function showQuietNote(msg) {
+        el.quietNote.textContent = msg;
+        el.quietNote.hidden = false;
+      }
+
+      function clearQuietNote() {
+        el.quietNote.textContent = '';
+        el.quietNote.hidden = true;
+      }
+
+      function updatePromptAndControls() {
+        var finished = isWholePageFinished();
+        el.primaryBtn.classList.toggle('is-listening', state.listening);
+
+        if (finished) {
+          el.primaryBtnLabel.textContent = 'Read again';
+          el.promptText.textContent = 'Lovely reading! Tap Next to try another page.';
+          return;
+        }
+
+        if (state.listening) {
+          el.primaryBtnLabel.textContent = 'Pause listening';
+          if (state.sentences.length > 1) {
+            el.promptText.textContent = 'Ollie is listening — read sentence ' + (state.activeSentenceIdx + 1) + ' of ' + state.sentences.length + '.';
+          } else {
+            el.promptText.textContent = 'Ollie is listening. Take your time and read aloud.';
+          }
+          return;
+        }
+
+        if (state.readerMode === 'listen') {
+          el.primaryBtnLabel.textContent = 'Listen to Ollie';
+          el.promptText.textContent = 'Tap Listen to Ollie and follow the highlighted words.';
+        } else if (state.readerMode === 'echo') {
+          el.primaryBtnLabel.textContent = 'Echo Ollie';
+          el.promptText.textContent = 'Tap Echo Ollie: Ollie reads first, then it is your turn.';
+        } else {
+          el.primaryBtnLabel.textContent = 'Read to Ollie';
+          el.promptText.textContent = state.sentences.length > 1
+            ? 'Tap Read to Ollie, then read the highlighted line aloud.'
+            : 'Tap Read to Ollie, then read the sentence aloud.';
+        }
+      }
+
+      /* ======================================================================
+         18. Event Handlers (Child Controls, Tap-a-Word, Mode/Voice, Grown-Ups)
+         ====================================================================== */
+      el.sentencesHost.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('.ra-word');
+        if (!btn) return;
+        var sIdx = Number(btn.getAttribute('data-s-idx'));
+        var wIdx = Number(btn.getAttribute('data-w-idx'));
+        var sent = state.sentences[sIdx];
+        if (!sent || !sent.words[wIdx]) return;
+
+        var wordObj = sent.words[wIdx];
+        state.helpSentenceIdx = sIdx;
+        state.helpWordIdx = wIdx;
+        showPhonicsHelper(wordObj.display, getPhonicsChunks(wordObj.norm));
+        renderSentences();
+
+        addLog('AUDIO', 'Tapped word "' + wordObj.display + '" → ' + getPhonicsChunks(wordObj.norm).join(' · '), 'sys');
+
+        speakWithCleanHandoff(wordObj.display, {
+          sentenceIdx: sIdx,
+          wordIdx: wIdx,
+          resumeListeningIfActive: true,
+          onSpeechFinished: function () {
+            state.helpSentenceIdx = -1;
+            state.helpWordIdx = -1;
+            renderSentences();
+          }
+        });
+      });
+
+      el.sentenceDots.addEventListener('click', function (ev) {
+        var dot = ev.target.closest('.ra-dot');
+        if (!dot) return;
+        var idx = Number(dot.getAttribute('data-page-idx'));
+        if (!isNaN(idx)) loadPage(idx, null);
+      });
+
+      el.primaryBtn.addEventListener('click', function () {
+        AudioNarrator.ensureCtx();
+        if (state.listening) {
+          stopListening(false);
+          return;
+        }
+        if (isWholePageFinished()) {
+          resetCurrentPageProgress();
+          renderSentences();
+          resetPhonicsHint();
+        }
+        if (state.readerMode === 'listen') {
+          hearActiveSentence(false);
+        } else if (state.readerMode === 'echo') {
+          hearActiveSentence(true);
+        } else {
+          startListening();
+        }
+      });
+
+      el.hearBtn.addEventListener('click', function () {
+        AudioNarrator.ensureCtx();
+        hearActiveSentence(false);
+      });
+
+      el.nextBtn.addEventListener('click', function () {
+        if (state.customPage) {
+          loadPage(state.pageIndex, null);
+        } else {
+          loadPage(state.pageIndex + 1, null);
+        }
+      });
+
+      /* Mode switcher (Listen / Echo / Read) */
+      document.querySelectorAll('[data-reader-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-reader-mode');
+          state.readerMode = mode;
+          document.querySelectorAll('[data-reader-mode]').forEach(function (b) {
+            var active = b.getAttribute('data-reader-mode') === mode;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          if (state.listening) stopListening(true);
+          updatePromptAndControls();
+        });
+      });
+
+      /* Voice speed toggle (0.85x / 1.0x) */
+      document.querySelectorAll('[data-voice-speed]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var spd = parseFloat(btn.getAttribute('data-voice-speed')) || 0.85;
+          state.voiceSpeed = spd;
+          document.querySelectorAll('[data-voice-speed]').forEach(function (b) {
+            var active = parseFloat(b.getAttribute('data-voice-speed')) === spd;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        });
+      });
+
+      /* 900ms Press-and-Hold Grown-Ups Gate */
+      (function setupHoldGate() {
+        var holdTimer = null;
+        var hintTimer = null;
+        var holding = false;
+        var triggered = false;
+
+        function showHoldHint() {
+          el.holdHint.classList.add('is-show');
+          if (hintTimer) clearTimeout(hintTimer);
+          hintTimer = setTimeout(function () { el.holdHint.classList.remove('is-show'); }, 1800);
+        }
+
+        function startHold(ev) {
+          if (ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ') return;
+          if (ev.type === 'keydown') ev.preventDefault();
+          if (holding) return;
+          holding = true;
+          triggered = false;
+          el.grownupsBtn.classList.add('is-holding');
+          holdTimer = setTimeout(function () {
+            triggered = true;
+            holding = false;
+            el.grownupsBtn.classList.remove('is-holding');
+            openGrownupsModal();
+          }, 900);
+        }
+
+        function cancelHold(showHint) {
+          if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+          if (holding && !triggered && showHint) showHoldHint();
+          holding = false;
+          el.grownupsBtn.classList.remove('is-holding');
+        }
+
+        el.grownupsBtn.addEventListener('pointerdown', startHold);
+        el.grownupsBtn.addEventListener('pointerup', function () { cancelHold(true); });
+        el.grownupsBtn.addEventListener('pointerleave', function () { cancelHold(false); });
+        el.grownupsBtn.addEventListener('pointercancel', function () { cancelHold(false); });
+        el.grownupsBtn.addEventListener('keydown', startHold);
+        el.grownupsBtn.addEventListener('keyup', function () { cancelHold(true); });
+        el.grownupsBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      })();
+
+      function openGrownupsModal() {
+        state.modalOpen = true;
+        updateInspectorCards();
+        renderLogs();
+        el.grownupsModal.hidden = false;
+        el.guCloseBtn.focus();
+      }
+
+      function closeGrownupsModal() {
+        state.modalOpen = false;
+        el.grownupsModal.hidden = true;
+      }
+
+      el.guCloseBtn.addEventListener('click', closeGrownupsModal);
+      el.grownupsModal.addEventListener('click', function (ev) {
+        if (ev.target === el.grownupsModal) closeGrownupsModal();
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && state.modalOpen) closeGrownupsModal();
+      });
+
+      /* Grown-Ups Inspector Controls */
+      function setSegmentedPair(activeBtn, inactiveBtn) {
+        activeBtn.classList.add('is-active');
+        activeBtn.setAttribute('aria-pressed', 'true');
+        inactiveBtn.classList.remove('is-active');
+        inactiveBtn.setAttribute('aria-pressed', 'false');
+      }
+
+      el.backendAutoBtn.addEventListener('click', function () {
+        if (state.backendPref === 'auto') return;
+        state.backendPref = 'auto';
+        setSegmentedPair(el.backendAutoBtn, el.backendWasmBtn);
+        if (state.listening) stopListening(false);
+        initMoonshineWorker();
+      });
+
+      el.backendWasmBtn.addEventListener('click', function () {
+        if (state.backendPref === 'wasm') return;
+        state.backendPref = 'wasm';
+        setSegmentedPair(el.backendWasmBtn, el.backendAutoBtn);
+        if (state.listening) stopListening(false);
+        initMoonshineWorker();
+      });
+
+      el.quantFp32Btn.addEventListener('click', function () {
+        if (state.quantKey === 'fp32-q4') return;
+        state.quantKey = 'fp32-q4';
+        setSegmentedPair(el.quantFp32Btn, el.quantQ4Btn);
+        if (state.listening) stopListening(false);
+        initMoonshineWorker();
+      });
+
+      el.quantQ4Btn.addEventListener('click', function () {
+        if (state.quantKey === 'q4-q4') return;
+        state.quantKey = 'q4-q4';
+        setSegmentedPair(el.quantQ4Btn, el.quantFp32Btn);
+        if (state.listening) stopListening(false);
+        initMoonshineWorker();
+      });
+
+      el.matcherForgivingBtn.addEventListener('click', function () {
+        state.matcherMode = 'forgiving';
+        setSegmentedPair(el.matcherForgivingBtn, el.matcherStrictBtn);
+        addLog('MATCHER', 'Switched to Forgiving (Tight Map)', 'sys');
+      });
+
+      el.matcherStrictBtn.addEventListener('click', function () {
+        state.matcherMode = 'strict';
+        setSegmentedPair(el.matcherStrictBtn, el.matcherForgivingBtn);
+        addLog('MATCHER', 'Switched to Strict Exact', 'sys');
+      });
+
+      el.stuckOnBtn.addEventListener('click', function () {
+        state.stuckHelpEnabled = true;
+        setSegmentedPair(el.stuckOnBtn, el.stuckOffBtn);
+        addLog('STUCK', 'Stuck-word Ollie Help: ON', 'sys');
+      });
+
+      el.stuckOffBtn.addEventListener('click', function () {
+        state.stuckHelpEnabled = false;
+        setSegmentedPair(el.stuckOffBtn, el.stuckOnBtn);
+        addLog('STUCK', 'Stuck-word Ollie Help: OFF', 'sys');
+      });
+
+      /* Custom sentence loader */
+      function loadCustomFromInput() {
+        var raw = (el.customSentenceInput.value || '').trim();
+        if (!raw) return;
+        var lines = raw.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean);
+        loadPage(state.pageIndex, { id: 'custom', label: 'Custom sentence', sentences: lines });
+        addLog('PAGE', 'Loaded custom text (' + lines.length + ' sentence' + (lines.length === 1 ? '' : 's') + ')', 'sys');
+      }
+
+      el.loadSentenceBtn.addEventListener('click', loadCustomFromInput);
+      el.customSentenceInput.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') loadCustomFromInput();
+      });
+
+      /* Simulate Speech */
+      function runSimulatedSpeech() {
+        var raw = (el.simSpeechInput.value || '').trim();
+        if (!raw) return;
+        applyTranscript(raw, { simulated: true });
+      }
+
+      el.simSpeechBtn.addEventListener('click', runSimulatedSpeech);
+      el.simSpeechInput.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') runSimulatedSpeech();
+      });
+
+      el.resetSentenceBtn.addEventListener('click', function () {
+        resetCurrentPageProgress();
+        renderSentences();
+        resetPhonicsHint();
+        updatePromptAndControls();
+        addLog('PAGE', 'Reset current page progress', 'sys');
+      });
+
+      el.clearLogBtn.addEventListener('click', function () {
+        state.logs = [];
+        renderLogs();
+      });
+
+      /* Copy Test Report */
+      el.copyReportBtn.addEventListener('click', function () {
+        var avgMs = state.inferenceHistory.length
+          ? Math.round(state.inferenceHistory.reduce(function (a, b) { return a + b; }, 0) / state.inferenceHistory.length)
+          : null;
+
+        var report = [
+          '=== Read with Ollie — Moonshine Tiny ONNX Test Report ===',
+          'Time: ' + new Date().toISOString(),
+          'User Agent: ' + navigator.userAgent,
+          'Viewport: ' + window.innerWidth + 'x' + window.innerHeight,
+          'Active Backend: ' + state.activeBackend + ' (pref: ' + state.backendPref + ')',
+          'Model: onnx-community/moonshine-tiny-ONNX (' + state.quantKey + ')',
+          'Load Status: ' + state.loadSource + (state.loadMs != null ? ' (' + state.loadMs + ' ms)' : ''),
+          'Last Inference: ' + (state.lastInferenceMs != null ? (state.lastInferenceMs + ' ms, RTF ' + (state.lastRtf != null ? state.lastRtf.toFixed(2) : '0.00') + 'x') : 'none'),
+          'Avg Inference: ' + (avgMs != null ? (avgMs + ' ms over ' + state.inferenceHistory.length + ' passes') : 'none'),
+          'Mic Sample Rate: ' + (state.nativeSampleRate ? (state.nativeSampleRate + ' Hz -> 16000 Hz via ' + state.micCaptureMode) : 'not started'),
+          'Matcher: ' + state.matcherMode + ' | Stuck Help: ' + (state.stuckHelpEnabled ? 'ON' : 'OFF'),
+          'Current Page: ' + (state.customPage ? 'Custom' : ('Page ' + (state.pageIndex + 1) + ' (' + TEST_PAGES[state.pageIndex].label + ')')),
+          '',
+          '--- Diagnostic Log (' + state.logs.length + ' events) ---'
+        ].concat(state.logs.slice().reverse().map(function (l) {
+          return '[' + l.time + '] [' + l.tag + '] ' + l.msg;
+        })).join('\n');
+
+        function markCopied() {
+          el.copyReportBtn.textContent = 'Copied!';
+          setTimeout(function () { el.copyReportBtn.textContent = 'Copy Test Report'; }, 1800);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(report).then(markCopied).catch(function () {
+            addLog('REPORT', 'Clipboard blocked; report printed to console', 'sys');
+            console.log(report);
+          });
+        } else {
+          console.log(report);
+          markCopied();
+        }
+      });
+
+      /* Clear Cached Model */
+      el.clearCacheBtn.addEventListener('click', async function () {
+        if (typeof caches === 'undefined') {
+          addLog('CACHE', 'Cache Storage API not available in this context', 'miss');
+          return;
+        }
+        try {
+          var deleted = await caches.delete('transformers-cache');
+          var keys = await caches.keys();
+          for (var i = 0; i < keys.length; i++) {
+            if (keys[i].toLowerCase().indexOf('transformers') >= 0) {
+              await caches.delete(keys[i]);
+              deleted = true;
+            }
+          }
+          el.clearCacheBtn.textContent = deleted ? 'Cache Cleared' : 'No Cache Found';
+          setTimeout(function () { el.clearCacheBtn.textContent = 'Clear Cached Model'; }, 2000);
+          addLog('CACHE', deleted ? 'Deleted transformers-cache from browser Cache Storage' : 'No transformers-cache entry found', 'sys');
+          state.loadSource = 'Cache cleared';
+          updateInspectorCards();
+        } catch (err) {
+          addLog('CACHE', 'Failed to clear cache: ' + (err && err.message ? err.message : String(err)), 'miss');
+        }
+      });
+
+      /* ======================================================================
+         19. Bootstrap
+         ====================================================================== */
+      renderOllie();
+      scheduleOllieBlink();
+      loadPage(0, null);
+      initMoonshineWorker();
+
+      /* Expose lightweight test hook for automated verification */
+      window.moonshineTest = {
+        state: state,
+        loadPage: loadPage,
+        openInspector: openGrownupsModal,
+        closeInspector: closeGrownupsModal,
+        simulate: function (text) { applyTranscript(text, { simulated: true }); },
+        alignTranscript: alignTranscript,
+        getPhonicsChunks: getPhonicsChunks
+      };
+    })();
+  </script>
+</body>
+</html>

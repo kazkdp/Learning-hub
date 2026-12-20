@@ -1745,6 +1745,308 @@ test('Store testing-mode overlay isolates writes in memory without polluting und
   assert.equal(st.starSummary().total, 3, 'Underlying storage was never polluted during testing');
 });
 
+/* =========================================================================
+   9. PHASE 1 + PHASE 2 AUDIT POLISH TESTS
+   ========================================================================= */
+
+test('Ladder v4 keeps placing=true across a 100%-accurate Sitting 1 when a next peekable stage exists', () => {
+  const stages = [
+    { id: 's1', name: 'Stage 1', steps: 2 },
+    { id: 's2', name: 'Stage 2', steps: 2 },
+    { id: 's3', name: 'Stage 3', steps: 2 },
+    { id: 's4', name: 'Stage 4', steps: 2 }
+  ];
+  const lad = Ladder.create({
+    stages,
+    storage: memStorage(),
+    today: () => '2026-12-19',
+    rules: { sitting: 8, peekAfter: 3, peekNeed: 4 }
+  });
+  assert.equal(lad.state.placing, true);
+  assert.equal(lad.state.baseline, null);
+
+  // Sitting 1: 3 clean on Stage 1 + 4 clean peeks on Stage 2 (slides to Stage 2) + 1 clean on Stage 2 = 8 items, 100% clean
+  let answered = 0;
+  let lastStage = 1;
+  while (answered < 8) {
+    const plan = lad.next();
+    if (plan.card) { lad.shown(plan); continue; }
+    lastStage = plan.stage;
+    lad.result(plan, true);
+    answered++;
+  }
+  assert.equal(lastStage, 2);
+  assert.equal(lad.stage, 2);
+  assert.equal(lad.state.placing, true, '100% accurate sitting with next stage peekable stays placing into Sitting 2');
+  assert.equal(lad.state.baseline, null, 'Baseline not prematurely locked at Stage 2');
+
+  // Sitting 2: 2 more clean on Stage 2 -> peeks Stage 3 -> misses Stage 3 peek -> friction settles Baseline at Stage 2
+  lad.newSitting();
+  for (let i = 0; i < 2; i++) {
+    let p = lad.next();
+    while (p.card) { lad.shown(p); p = lad.next(); }
+    lad.result(p, true);
+  }
+  let peek3 = lad.next();
+  while (peek3.card) { lad.shown(peek3); peek3 = lad.next(); }
+  assert.equal(peek3.stage, 3);
+  assert.equal(peek3.peek, true);
+  lad.result(peek3, false);
+
+  assert.equal(lad.stage, 2);
+  assert.equal(lad.state.placing, false, 'Friction on Stage 3 peek settles placement');
+  assert.ok(lad.state.baseline && lad.state.baseline.stage === 2, 'Baseline settles cleanly at Stage 2');
+});
+
+test('Ladder v4 settles baseline cleanly on prompted peek, manual moveTo, and fluent wait gate (while restart resets placing)', () => {
+  const stages = [
+    { id: 's1', name: 'Stage 1', steps: 2 },
+    { id: 's2', name: 'Stage 2', steps: 2 },
+    { id: 's3', name: 'Stage 3', steps: 2 }
+  ];
+
+  // A. Prompted answer during active placement peek -> returns calmly to Stage 1 and settles baseline
+  const ladA = Ladder.create({
+    stages,
+    storage: memStorage(),
+    today: () => '2026-12-19',
+    rules: { sitting: 10, peekAfter: 2, peekNeed: 3 }
+  });
+  for (let i = 0; i < 2; i++) {
+    let p = ladA.next();
+    while (p.card) { ladA.shown(p); p = ladA.next(); }
+    ladA.result(p, true);
+  }
+  let peekPlan = ladA.next();
+  while (peekPlan.card) { ladA.shown(peekPlan); peekPlan = ladA.next(); }
+  assert.equal(peekPlan.stage, 2);
+  assert.equal(peekPlan.peek, true);
+  ladA.result(peekPlan, true, { support: 'prompted' });
+
+  assert.equal(ladA.stage, 1, 'Prompted peek returns cleanly to Stage 1');
+  assert.equal(ladA.state.chal, null, 'Prompted peek clears active challenge');
+  assert.equal(ladA.state.placing, false, 'Prompted peek settles placement');
+  assert.ok(ladA.state.baseline && ladA.state.baseline.stage === 1, 'Baseline locked at Stage 1');
+  let nextAfterPrompt = ladA.next();
+  while (nextAfterPrompt.card) { ladA.shown(nextAfterPrompt); nextAfterPrompt = ladA.next(); }
+  assert.equal(nextAfterPrompt.stage, 1, 'Peeks paused for rest of sitting after prompted peek');
+  assert.ok(!nextAfterPrompt.peek);
+
+  // B. Manual moveTo(3) during placement settles baseline to Stage 3; restart() resets placing=true and baseline=null
+  const ladB = Ladder.create({ stages, storage: memStorage(), today: () => '2026-12-19' });
+  assert.equal(ladB.state.placing, true);
+  ladB.moveTo(3);
+  assert.equal(ladB.stage, 3);
+  assert.equal(ladB.state.placing, false, 'Manual moveTo settles placement');
+  assert.ok(ladB.state.baseline && ladB.state.baseline.stage === 3);
+
+  ladB.restart();
+  assert.equal(ladB.stage, 1);
+  assert.equal(ladB.state.placing, true, 'restart() restores placing=true');
+  assert.equal(ladB.state.baseline, null, 'restart() clears baseline');
+
+  // C. Entering st.wait = true (before a fluent stage) while placing=true settles baseline
+  const fluentStages = [
+    { id: 'f1', name: 'Core', steps: 1, gateNeed: 5 },
+    { id: 'f2', name: 'Fluent stretch', steps: 1, fluent: true }
+  ];
+  const ladC = Ladder.create({
+    stages: fluentStages,
+    storage: memStorage(),
+    today: () => '2026-12-19',
+    rules: { sitting: 10 }
+  });
+  for (let i = 0; i < 5; i++) {
+    let p = ladC.next();
+    while (p.card) { ladC.shown(p); p = ladC.next(); }
+    ladC.result(p, true);
+  }
+  assert.equal(ladC.state.wait, true, 'Waits at fluent boundary until multi-day fluency');
+  assert.equal(ladC.state.placing, false, 'Entering fluent wait gate settles placement');
+  assert.ok(ladC.state.baseline && ladC.state.baseline.stage === 1);
+});
+
+test('Prompted and assisted items stay out of independent accuracy across StarsCore, Store, and Curriculum (surviving compaction)', () => {
+  // 1. StarsCore.effortFor
+  const indepEffort = StarsCore.effortFor({ band: 'y1', support: 'none' });
+  const promptedEffort = StarsCore.effortFor({ band: 'y1', support: 'prompted' });
+  const assistedEffort = StarsCore.effortFor({ band: 'y1', support: 'assisted' });
+  assert.ok(indepEffort > 0);
+  assert.equal(assistedEffort, 0, 'Assisted (modeled/shown answer) earns 0 effort');
+  assert.equal(promptedEffort, Math.round(indepEffort * 0.75), 'Prompted keeps 0.75x calm effort');
+
+  // 2. Store.rebuildAnalytics routes prompted/assisted to prompted counters without touching t/f/recent/errors
+  const today = new Date().toISOString().slice(0, 10);
+  const data = {
+    v: 1,
+    results: [
+      {
+        activity: 'maths/addition.html',
+        session: 'mix-1',
+        finishedAt: today + 'T10:00:00.000Z',
+        score: 2,
+        total: 7,
+        adds: true,
+        items: [
+          { type: 'Make 10', firstTry: true, stageId: 'make10' },
+          { type: 'Make 10', firstTry: false, stageId: 'make10', errorType: 'off-by-one', prompt: '7 + 3' },
+          { type: 'Make 10', firstTry: true, support: 'prompted', stageId: 'make10' },
+          { type: 'Make 10', firstTry: true, support: 'prompted', stageId: 'make10' },
+          { type: 'Make 10', firstTry: true, support: 'prompted', stageId: 'make10' },
+          { type: 'Make 10', firstTry: true, support: 'prompted', stageId: 'make10' },
+          { type: 'Make 10', firstTry: false, support: 'assisted', stageId: 'make10', errorType: 'modeled', prompt: '6 + 4' }
+        ]
+      }
+    ],
+    settings: {}
+  };
+  Store.rebuildAnalytics(data, 'maths/addition.html');
+  const an = data.settings['analytics:v1']['maths/addition.html'];
+  const sk = an.skills['Make 10'];
+  assert.equal(sk.t, 2, 'Only independent items count toward tried (t)');
+  assert.equal(sk.f, 1, 'Only independent first-try items count toward first (f)');
+  assert.deepEqual(sk.recent, [1, 0], 'Prompted/assisted excluded from sk.recent');
+  assert.equal(sk.prompted, 5, 'Both prompted and assisted tracked in sk.prompted');
+  assert.equal(an.errors.length, 1, 'Assisted miss excluded from independent error log');
+  const wkKey = Object.keys(an.weekly)[0];
+  assert.equal(an.weekly[wkKey].t, 2);
+  assert.equal(an.weekly[wkKey].f, 1);
+  assert.equal(an.weekly[wkKey].prompted, 5);
+
+  // 3. Curriculum.summarizeGame / summarizeHub / learningStory before AND after compaction
+  const repBefore = Curriculum.summarizeGame('maths/addition.html', data);
+  assert.equal(repBefore.allTimePct, 50, 'Independent accuracy is 1/2 = 50%');
+  assert.equal(repBefore.recentPct, 50);
+  assert.equal(repBefore.totalPrompted, 5);
+  assert.ok(repBefore.promptNote && repBefore.promptNote.includes('5'));
+
+  const hubBefore = Curriculum.summarizeHub(data);
+  assert.equal(hubBefore.weekTried, 2, 'summarizeHub excludes prompted/assisted from weekTried');
+  assert.equal(hubBefore.weekFirst, 1, 'summarizeHub excludes prompted/assisted from weekFirst');
+
+  const storyBefore = Curriculum.learningStory(data, { window: 'week', today });
+  assert.equal(storyBefore.windowStats.tried, 2, 'learningStory excludes prompted/assisted from independent item total');
+  assert.equal(storyBefore.windowStats.first, 1);
+
+  // Strip raw items[] to simulate Store compaction past KEEP_ITEMS
+  const compacted = JSON.parse(JSON.stringify(data));
+  delete compacted.results[0].items;
+  const repAfter = Curriculum.summarizeGame('maths/addition.html', compacted);
+  assert.equal(repAfter.allTimePct, 50, 'Independent accuracy survives compaction');
+  assert.equal(repAfter.totalPrompted, 5, 'Prompted count survives compaction via analytics:v1');
+  assert.ok(repAfter.promptNote && repAfter.promptNote.includes('5'), 'promptNote survives compaction');
+});
+
+test('Store.importData() adopts newer manual term baseline (protecting against older auto baseline) and rebuilds merged analytics', () => {
+  const mem = Store.makeMemoryStorage();
+  const st = Store.create(mem);
+
+  // Device A: older auto baseline + Sitting 1 (2/2 independent)
+  st.transact((data) => {
+    data.results.push({
+      activity: 'maths/addition.html',
+      session: 'devA-1',
+      finishedAt: '2026-12-14T10:00:00.000Z',
+      score: 2,
+      total: 2,
+      adds: true,
+      items: [
+        { type: 'Make 10', firstTry: true },
+        { type: 'Make 10', firstTry: true }
+      ]
+    });
+    data.settings['baseline:v1'] = {
+      startedAt: '2026-12-01',
+      label: 'First recorded session',
+      games: {
+        'maths/addition.html': { at: '2026-12-01', stage: 1, stageName: 'Add to 5' }
+      }
+    };
+    Store.rebuildAnalytics(data, 'maths/addition.html');
+  });
+
+  // Device B backup: newer manual term baseline + Sitting 2 (1/2 independent)
+  const deviceB = {
+    app: 'learning-hub',
+    version: 1,
+    data: {
+      v: 1,
+      results: [
+        {
+          activity: 'maths/addition.html',
+          session: 'devB-1',
+          finishedAt: '2026-12-16T10:00:00.000Z',
+          score: 1,
+          total: 2,
+          adds: true,
+          items: [
+            { type: 'Make 10', firstTry: true },
+            { type: 'Make 10', firstTry: false }
+          ]
+        }
+      ],
+      settings: {
+        'baseline:v1': {
+          startedAt: '2026-12-15',
+          label: 'Spring term baseline',
+          games: {
+            'maths/addition.html': { at: '2026-12-15', manual: true, stage: 4, stageName: 'Make 10' }
+          }
+        },
+        'analytics:v1': {
+          'maths/addition.html': {
+            days: ['2026-12-16'],
+            weekly: { '2026-12-14': { t: 2, f: 1, imp: 0 } },
+            skills: { 'Make 10': { t: 2, f: 1, recent: [1, 0], hints: 0, imp: 0, msSum: 0, msCount: 0 } },
+            errors: []
+          }
+        }
+      }
+    }
+  };
+
+  assert.equal(st.importData(deviceB), 1);
+  const merged = st.read();
+
+  // Manual term baseline adopted
+  const base = merged.settings['baseline:v1'];
+  assert.equal(base.startedAt, '2026-12-15');
+  assert.equal(base.label, 'Spring term baseline');
+  assert.equal(base.games['maths/addition.html'].manual, true);
+  assert.equal(base.games['maths/addition.html'].stage, 4);
+
+  // Analytics rebuilt from BOTH Device A + Device B sittings (4 items, 3 firstTry)
+  const an = merged.settings['analytics:v1']['maths/addition.html'];
+  assert.equal(an.skills['Make 10'].t, 4, 'Merged analytics combines items from both devices');
+  assert.equal(an.skills['Make 10'].f, 3, 'Merged analytics combines first-try accuracy from both devices');
+  assert.deepEqual(an.days, ['2026-12-14', '2026-12-16']);
+
+  // Importing an older automatic baseline from Device C must NOT overwrite the manual baseline
+  const deviceC = {
+    app: 'learning-hub',
+    version: 1,
+    data: {
+      v: 1,
+      results: [],
+      settings: {
+        'baseline:v1': {
+          startedAt: '2026-11-20',
+          label: 'Older auto baseline',
+          games: {
+            'maths/addition.html': { at: '2026-11-20', stage: 1, stageName: 'Add to 5' }
+          }
+        }
+      }
+    }
+  };
+  assert.equal(st.importData(deviceC), 0);
+  const afterC = st.read().settings['baseline:v1'];
+  assert.equal(afterC.startedAt, '2026-12-15', 'Older auto baseline does not regress manual baseline startedAt');
+  assert.equal(afterC.label, 'Spring term baseline');
+  assert.equal(afterC.games['maths/addition.html'].manual, true);
+  assert.equal(afterC.games['maths/addition.html'].stage, 4);
+});
+
 
 
 

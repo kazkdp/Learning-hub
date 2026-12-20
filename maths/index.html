@@ -6,39 +6,230 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
   <title>Maths – Learning Hub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../kit/kit.css?v=9">
+  <link rel="stylesheet" href="../kit/ui.css?v=2">
+  <style>
+    .sec-head { margin: 4px 0 20px; }
+    .sec-title { font-size: clamp(1.6rem, 2.6vw, 2.05rem); line-height: 1.15; }
+    .sec-sub { margin: 5px 0 0; font-size: 0.96rem; }
+
+    .sec-group { margin-bottom: 24px; }
+    .sec-group:last-child { margin-bottom: 0; }
+    .sec-group-label { margin-bottom: 10px; }
+
+    .sec-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .sec-grid > * { min-width: 0; }
+    .sec-grid--cols-1 { grid-template-columns: minmax(0, 680px); }
+    .sec-grid--cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sec-grid--cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sec-grid--cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    /* Compact 4-column top-banner proportions for Everyday Maths */
+    .sec-grid--cols-4 .lh-art-card--top .lh-art-panel {
+      aspect-ratio: 16 / 10;
+      max-height: 146px;
+    }
+    .sec-grid--cols-4 .lh-art-card__title {
+      font-size: 1.04rem;
+    }
+
+    .sec-empty { margin: 0; }
+    .sec-note { margin: 20px 0 0; font-size: 0.88rem; }
+
+    @media (max-width: 1020px) {
+      .sec-grid--cols-3,
+      .sec-grid--cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    }
+    @media (max-width: 640px) {
+      .lh-topbar__inner { flex-wrap: nowrap; gap: 8px; }
+      .lh-topbar__group { gap: 6px; }
+      .lh-topbar .lh-btn { padding: 0 12px; font-size: 0.84rem; }
+      .hide-xs { display: none; }
+      .sec-grid--cols-2,
+      .sec-grid--cols-3,
+      .sec-grid--cols-4 { grid-template-columns: 1fr; gap: 12px; }
+    }
+  </style>
 </head>
-<body>
-  <header class="topbar">
-    <a class="btn-home" href="../index.html">🏠 Home</a>
-    <h1 class="topbar-title">🔢 Maths</h1>
+<body data-mode="kid">
+  <header class="lh-topbar">
+    <div class="lh-topbar__inner">
+      <div class="lh-topbar__group">
+        <a class="lh-btn lh-btn--secondary" href="../index.html">← Home</a>
+      </div>
+      <div class="lh-topbar__group">
+        <a class="lh-btn lh-btn--star" href="../my-stars.html" data-hub-stars>⭐ 0 stars</a>
+        <a class="lh-btn lh-btn--gate" href="../parent-report.html" data-grownups aria-label="For grown-ups (press and hold)">
+          <span class="lh-hold-fill" aria-hidden="true"></span>
+          <span>👪<span class="hide-xs"> Grown-ups</span></span>
+        </a>
+      </div>
+    </div>
   </header>
 
-  <main class="page">
-    <h2 class="page-title">Pick a maths game</h2>
-    <ol class="how" aria-label="How the maths games work">
-      <li><span class="num">1</span> Pick a game</li>
-      <li><span class="num">2</span> Play a few short rounds</li>
-      <li><span class="num">3</span> Build stars as you solve puzzles</li>
-    </ol>
-
-    <div class="tiles" id="games" aria-live="polite">
-      <p class="message-box">Loading…</p>
+  <main class="lh-shell">
+    <div class="sec-head">
+      <h1 class="lh-title sec-title">Maths Studio</h1>
+      <p class="lh-muted sec-sub">Pick a game to play. Short rounds, no timers.</p>
     </div>
 
-    <p class="note">The games start easy and get a little harder as you get better.</p>
+    <div id="games" aria-live="polite">
+      <p class="lh-card lh-muted sec-empty">Loading…</p>
+    </div>
+
+    <p class="lh-muted sec-note">Every round adapts quietly at your own pace.</p>
   </main>
 
-  <script src="../kit/store.js?v=1"></script>
+  <script src="../kit/store.js?v=2"></script>
   <script src="../kit/hub-core.js?v=2"></script>
-  <script src="../kit/curriculum.js?v=7"></script>
-  <script src="../kit/kit.js?v=16"></script>
+  <script src="../kit/curriculum.js?v=8"></script>
+  <script src="../kit/kit.js?v=20"></script>
   <script>
-    Kit.renderSection({ section: "Maths", emoji: "🔢", box: "games",
-      empty: "No maths games yet.", failed: "Sorry, the maths games did not load. Try refreshing the page." });
+    Kit.renderSection({
+      section: "Maths",
+      emoji: "🔢",
+      tint: "blue",
+      box: "games",
+      artCards: true,
+      leadCta: "Start →",
+      cardCta: "Play →",
+      groups: [
+        {
+          eyebrow: "Core Numbers",
+          match: [
+            "maths/addition.html",
+            "maths/subtraction.html",
+            "maths/more-or-less.html",
+            "maths/place-value.html"
+          ]
+        },
+        {
+          eyebrow: "Patterns, Data & Everyday Maths",
+          layout: "top",
+          match: [
+            "maths/patterns.html",
+            "maths/tally-charts.html",
+            "maths/time-studio.html",
+            "maths/uk-coins.html"
+          ]
+        }
+      ],
+      cardTints: {
+        "maths/addition.html": "blue",
+        "maths/subtraction.html": "clay",
+        "maths/more-or-less.html": "gold",
+        "maths/place-value.html": "sage",
+        "maths/patterns.html": "gold",
+        "maths/tally-charts.html": "blue",
+        "maths/time-studio.html": "lavender",
+        "maths/uk-coins.html": "gold"
+      },
+      cardArt: {
+        "maths/addition.html": "kit/art/maths-addition.webp",
+        "maths/subtraction.html": "kit/art/maths-subtraction.webp",
+        "maths/more-or-less.html": "kit/art/maths-more-or-less.webp"
+      },
+      cardFallbackSvg: {
+        "maths/addition.html":
+          '<svg class="lh-art-panel__svg" viewBox="0 0 180 130" fill="none">' +
+            '<ellipse cx="90" cy="112" rx="60" ry="8" fill="#B5CCE0" opacity=".45"/>' +
+            '<path d="M90 30v54M63 57h54" stroke="#80A4C2" stroke-width="20" stroke-linecap="round"/>' +
+            '<rect x="34" y="76" width="22" height="22" rx="5" fill="#D58A6E"/>' +
+            '<rect x="122" y="76" width="22" height="22" rx="5" fill="#E3BC6C"/>' +
+            '<rect x="134" y="58" width="20" height="20" rx="5" fill="#8BB296"/>' +
+          '</svg>',
+        "maths/subtraction.html":
+          '<svg class="lh-art-panel__svg" viewBox="0 0 180 130" fill="none">' +
+            '<ellipse cx="96" cy="112" rx="60" ry="8" fill="#D8BAA9" opacity=".45"/>' +
+            '<rect x="24" y="64" width="44" height="16" rx="8" fill="#D48469"/>' +
+            '<rect x="88" y="34" width="60" height="68" rx="8" stroke="#CEAB82" stroke-width="8" fill="none"/>' +
+            '<line x1="92" y1="54" x2="144" y2="54" stroke="#B6B1A8" stroke-width="3"/>' +
+            '<line x1="92" y1="72" x2="144" y2="72" stroke="#B6B1A8" stroke-width="3"/>' +
+            '<circle cx="106" cy="54" r="6" fill="#E3BC6C"/><circle cx="120" cy="54" r="6" fill="#E3BC6C"/><circle cx="106" cy="72" r="6" fill="#D48469"/>' +
+          '</svg>',
+        "maths/more-or-less.html":
+          '<svg class="lh-art-panel__svg" viewBox="0 0 180 130" fill="none">' +
+            '<ellipse cx="90" cy="112" rx="56" ry="8" fill="#D9C18D" opacity=".45"/>' +
+            '<rect x="85" y="36" width="10" height="64" rx="4" fill="#D5B287"/>' +
+            '<ellipse cx="90" cy="102" rx="26" ry="8" fill="#D5B287"/>' +
+            '<path d="M44 48 Q90 36 136 48" stroke="#C5A66D" stroke-width="7" stroke-linecap="round"/>' +
+            '<path d="M44 48 L34 80 H56 Z" stroke="#C8A97E" stroke-width="2.5" fill="none"/>' +
+            '<path d="M136 48 L124 80 H148 Z" stroke="#C8A97E" stroke-width="2.5" fill="none"/>' +
+            '<circle cx="44" cy="74" r="7" fill="#8BAEC9"/><circle cx="136" cy="74" r="7" fill="#D48469"/>' +
+          '</svg>',
+        "maths/place-value.html":
+          '<svg class="lh-art-panel__svg" viewBox="0 0 180 130" fill="none">' +
+            '<ellipse cx="90" cy="110" rx="64" ry="9" fill="#B2CBB7" opacity=".45"/>' +
+            '<rect x="34" y="24" width="18" height="78" rx="5" fill="#7EA68B"/>' +
+            '<rect x="58" y="24" width="18" height="78" rx="5" fill="#92B89D"/>' +
+            '<rect x="82" y="24" width="18" height="78" rx="5" fill="#8BB0CC"/>' +
+            '<rect x="112" y="80" width="18" height="18" rx="4" fill="#E3BC6C"/>' +
+            '<rect x="134" y="80" width="18" height="18" rx="4" fill="#D48469"/>' +
+            '<rect x="123" y="58" width="18" height="18" rx="4" fill="#E3BC6C"/>' +
+          '</svg>',
+        "maths/patterns.html":
+          '<svg class="lh-art-panel__svg" viewBox="0 0 220 116" fill="none">' +
+            '<ellipse cx="110" cy="84" rx="92" ry="10" fill="#DAC390" opacity=".36"/>' +
+            '<circle cx="28" cy="60" r="15" fill="#D7B790"/>' +
+            '<polygon points="64,44 79,74 49,74" fill="#82A7C4"/>' +
+            '<rect x="86" y="45" width="28" height="28" rx="6" fill="#D2856A"/>' +
+            '<path d="M135 42 L139 53 L151 54 L142 62 L145 74 L135 67 L125 74 L128 62 L119 54 L131 53 Z" fill="#E4BC66"/>' +
+            '<polygon points="168,44 183,74 153,74" fill="#8AB294"/>' +
+            '<path d="M198 44 L202 54 L213 55 L204 62 L207 73 L198 67 L189 73 L192 62 L183 55 L194 54 Z" fill="#D6B58D"/>' +
+          '</svg>',
+        "maths/tally-charts.html":
+          '<svg class="lh-art-panel__svg" viewBox="0 0 220 120" fill="none">' +
+            '<ellipse cx="110" cy="100" rx="76" ry="9" fill="#B5CCE0" opacity=".45"/>' +
+            '<rect x="44" y="64" width="26" height="34" rx="5" fill="#D3856A"/>' +
+            '<rect x="78" y="46" width="26" height="52" rx="5" fill="#E2BA6A"/>' +
+            '<rect x="112" y="54" width="26" height="44" rx="5" fill="#8DB497"/>' +
+            '<rect x="146" y="28" width="26" height="70" rx="5" fill="#81A6C3"/>' +
+            '<path d="M50 76v12M55 76v12M60 76v12M48 86l16-8" stroke="#7A4432" stroke-width="2" stroke-linecap="round"/>' +
+            '<path d="M84 64v12M89 64v12M94 64v12M82 74l16-8" stroke="#8B6824" stroke-width="2" stroke-linecap="round"/>' +
+            '<path d="M119 72v12M124 72v12M129 72v12" stroke="#3F6649" stroke-width="2" stroke-linecap="round"/>' +
+          '</svg>',
+        "maths/time-studio.html":
+          '<svg class="lh-art-panel__svg" viewBox="0 0 220 120" fill="none">' +
+            '<ellipse cx="110" cy="102" rx="48" ry="8" fill="#C4B9DB" opacity=".45"/>' +
+            '<circle cx="110" cy="58" r="42" fill="#D6B68D"/>' +
+            '<circle cx="110" cy="58" r="35" fill="#FAF6EE"/>' +
+            '<circle cx="110" cy="30" r="2.2" fill="#6F675E"/><circle cx="138" cy="58" r="2.2" fill="#6F675E"/>' +
+            '<circle cx="110" cy="86" r="2.2" fill="#6F675E"/><circle cx="82" cy="58" r="2.2" fill="#6F675E"/>' +
+            '<path d="M110 58 L96 48" stroke="#534D46" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<path d="M110 58 L128 46" stroke="#534D46" stroke-width="3.2" stroke-linecap="round"/>' +
+            '<circle cx="110" cy="58" r="3.5" fill="#C6A76C"/>' +
+          '</svg>',
+        "maths/uk-coins.html":
+          '<svg class="lh-art-panel__svg" viewBox="0 0 220 120" fill="none">' +
+            '<ellipse cx="110" cy="100" rx="76" ry="9" fill="#D9C18D" opacity=".42"/>' +
+            '<!-- Mini linen shopping tote -->' +
+            '<path d="M132 42 C132 28 158 28 158 42" stroke="#CDBBA3" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+            '<rect x="122" y="42" width="46" height="52" rx="7" fill="#EFE4D2" stroke="#D8C7AE" stroke-width="2"/>' +
+            '<!-- Stacked UK gold & silver coins -->' +
+            '<ellipse cx="86" cy="86" rx="22" ry="8" fill="#C6A156"/>' +
+            '<ellipse cx="86" cy="78" rx="22" ry="8" fill="#D7B46A"/>' +
+            '<ellipse cx="86" cy="70" rx="22" ry="8" fill="#E4C67E"/>' +
+            '<ellipse cx="114" cy="92" rx="18" ry="6.5" fill="#AEB5BC"/>' +
+            '<ellipse cx="114" cy="85" rx="18" ry="6.5" fill="#C7CDD3"/>' +
+            '<circle cx="64" cy="84" r="19" fill="#D9B66B" stroke="#E8CE8E" stroke-width="3"/>' +
+            '<text x="64" y="89" text-anchor="middle" fill="#8C6B28" font-size="14" font-weight="800" font-family="system-ui,sans-serif">£1</text>' +
+          '</svg>'
+      },
+      descriptions: {
+        "maths/addition.html": "Count on and put numbers together",
+        "maths/subtraction.html": "Subtract step by step with visuals",
+        "maths/more-or-less.html": "Compare groups and see what is bigger",
+        "maths/place-value.html": "Build tens, ones and bar models",
+        "maths/patterns.html": "Spot and finish repeating shapes",
+        "maths/tally-charts.html": "Count items and read simple charts",
+        "maths/time-studio.html": "Read clocks and everyday times",
+        "maths/uk-coins.html": "Count British coins and pay at the shop"
+      },
+      empty: "No maths games yet.",
+      failed: "Sorry, the maths games did not load. Try refreshing the page."
+    });
   </script>
 </body>
 </html>

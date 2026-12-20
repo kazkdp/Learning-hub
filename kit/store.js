@@ -121,14 +121,23 @@
         a.days.push(day);
       }
       var wk = weekMondayIso(ts);
-      var w = a.weekly[wk] || (a.weekly[wk] = { t: 0, f: 0, imp: 0 });
+      var w = a.weekly[wk] || (a.weekly[wk] = { t: 0, f: 0, imp: 0, prompted: 0 });
       r.items.forEach(function (item) {
         if (!item || typeof item !== 'object') return;
         var type = String(item.type || 'Other').trim() || 'Other';
-        var sk = a.skills[type] || (a.skills[type] = { t: 0, f: 0, recent: [], hints: 0, imp: 0, msSum: 0, msCount: 0 });
+        var sk = a.skills[type] || (a.skills[type] = { t: 0, f: 0, recent: [], hints: 0, imp: 0, prompted: 0, msSum: 0, msCount: 0 });
+        var isSupported = item.support === 'prompted' || item.support === 'assisted';
         if (item.impulsive) {
           w.imp = (w.imp || 0) + 1;
           sk.imp = (sk.imp || 0) + 1;
+        } else if (isSupported) {
+          w.prompted = (w.prompted || 0) + 1;
+          sk.prompted = (sk.prompted || 0) + 1;
+          if (item.hints) sk.hints = (sk.hints || 0) + Number(item.hints);
+          if (item.ms) {
+            sk.msSum = (sk.msSum || 0) + Number(item.ms);
+            sk.msCount = (sk.msCount || 0) + 1;
+          }
         } else {
           w.t = (w.t || 0) + 1;
           sk.t = (sk.t || 0) + 1;
@@ -144,7 +153,7 @@
             sk.msCount = (sk.msCount || 0) + 1;
           }
         }
-        if (!item.firstTry && !item.impulsive && (item.errorType || item.prompt)) {
+        if (!item.firstTry && !item.impulsive && !isSupported && (item.errorType || item.prompt)) {
           a.errors.push({
             at: ts || new Date().toISOString(),
             skill: type,
@@ -396,6 +405,7 @@
       var seen = {};
       data.results.forEach(function (r, i) { if (r) seen[keyOf(r)] = i; });
       var added = 0;
+      var touchedWithItems = {};
       incoming.forEach(function (r) {
         if (!r || !r.activity) return;
         var key = keyOf(r);
@@ -403,12 +413,18 @@
           var mine = data.results[seen[key]];
           if (r.session && String(r.finishedAt || '') > String((mine && mine.finishedAt) || '')) {
             data.results[seen[key]] = clone(r);
+            if (Array.isArray(r.items) && r.items.length > 0) {
+              touchedWithItems[baseActivityOf(r.activity)] = true;
+            }
           }
           return;
         }
         seen[key] = data.results.length;
         data.results.push(clone(r));
         added++;
+        if (Array.isArray(r.items) && r.items.length > 0) {
+          touchedWithItems[baseActivityOf(r.activity)] = true;
+        }
       });
 
       var theirSettings = (src && src.settings && typeof src.settings === 'object') ? src.settings : {};
@@ -455,23 +471,46 @@
         if (theirEff > mineEff && theirEff < 100) data.settings['stars:effort'] = theirEff;
       }
 
-      // baseline:v1 — keep earliest recorded baseline
+      // baseline:v1 — keep earliest automatic baseline, but prefer newer manual term baselines
       var theirBase = theirSettings['baseline:v1'];
       if (theirBase && typeof theirBase === 'object') {
         var myBase = data.settings['baseline:v1'];
         if (!myBase || typeof myBase !== 'object') {
           data.settings['baseline:v1'] = clone(theirBase);
         } else {
-          if (theirBase.startedAt && (!myBase.startedAt || String(theirBase.startedAt) < String(myBase.startedAt))) {
-            myBase.startedAt = theirBase.startedAt;
-          }
           if (!myBase.games || typeof myBase.games !== 'object') myBase.games = {};
+          var myHasManual = Object.keys(myBase.games).some(function (k) {
+            return myBase.games[k] && myBase.games[k].manual === true;
+          });
+          var theirHasManual = Object.keys(theirBase.games || {}).some(function (k) {
+            return theirBase.games[k] && theirBase.games[k].manual === true;
+          });
+          var adoptedNewerManual = false;
+          var newestManualAt = '';
           Object.keys(theirBase.games || {}).forEach(function (act) {
             var tb = theirBase.games[act], mb = myBase.games[act];
-            if (tb && (!mb || (tb.at && (!mb.at || String(tb.at) < String(mb.at))))) {
+            if (!tb || typeof tb !== 'object') return;
+            var tbAt = String(tb.at || '');
+            var mbAt = String((mb && mb.at) || '');
+            if (tb.manual === true) {
+              if (!mb || !mb.manual || tbAt > mbAt) {
+                myBase.games[act] = clone(tb);
+                adoptedNewerManual = true;
+                if (tbAt > newestManualAt) newestManualAt = tbAt;
+              }
+            } else if (!mb || (!mb.manual && tbAt && (!mbAt || tbAt < mbAt))) {
               myBase.games[act] = clone(tb);
             }
           });
+          if (adoptedNewerManual) {
+            var nextStart = String(theirBase.startedAt || newestManualAt || '');
+            if (nextStart && (!myBase.startedAt || nextStart > String(myBase.startedAt))) {
+              myBase.startedAt = nextStart;
+            }
+            if (theirBase.label) myBase.label = theirBase.label;
+          } else if (!myHasManual && !theirHasManual && theirBase.startedAt && (!myBase.startedAt || String(theirBase.startedAt) < String(myBase.startedAt))) {
+            myBase.startedAt = theirBase.startedAt;
+          }
         }
       }
 
@@ -513,6 +552,9 @@
       var bankNow = bankOf(data);
       data.results = data.results.filter(function (r) { return !banked(bankNow, r); });
       data.results.sort(byTime);
+      Object.keys(touchedWithItems).forEach(function (baseAct) {
+        rebuildAnalytics(data, baseAct);
+      });
       write(data);
       return added;
     }

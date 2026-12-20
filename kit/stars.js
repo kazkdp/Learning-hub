@@ -78,7 +78,8 @@
      auto-infers from meta.band (UK curriculum band) + mode/hints. */
   function effortFor(meta) {
     var m = meta && typeof meta === 'object' ? meta : {};
-    if (m.impulsive) return 0;
+    var sup = m.support ? String(m.support).toLowerCase() : '';
+    if (m.impulsive || sup === 'assisted') return 0;
 
     var base = EFFORT_TIERS.standard; // fair default (65 pts) for untagged games
     if (typeof m.effort === 'number' && isFinite(m.effort)) {
@@ -94,7 +95,7 @@
     if (mode === 'warm' || mode === 'review' || mode === 'momentum' || mode === 'practice') mult *= 0.85;
     else if (mode === 'challenge' || mode === 'twist') mult *= 1.25;
 
-    var prompted = m.support && String(m.support).toLowerCase() === 'prompted';
+    var prompted = sup === 'prompted';
     if ((m.hints && Number(m.hints) > 0) || prompted) mult *= 0.75;
 
     return clampNum(Math.round(base * mult), 20, 300);
@@ -495,9 +496,13 @@
     var sk = a.skills[item.type] || (a.skills[item.type] = { t: 0, f: 0, recent: [], hints: 0, imp: 0, msSum: 0, msCount: 0 });
     if (!Array.isArray(sk.recent)) sk.recent = [];
 
+    var isSupported = item.support === 'prompted' || item.support === 'assisted';
     if (item.impulsive) {
       w.imp = (w.imp || 0) + 1;
       sk.imp = (sk.imp || 0) + 1;
+    } else if (isSupported) {
+      w.prompted = (w.prompted || 0) + 1;
+      sk.prompted = (sk.prompted || 0) + 1;
     } else {
       w.t = (w.t || 0) + 1;
       sk.t = (sk.t || 0) + 1;
@@ -511,7 +516,7 @@
       if (item.ms) { sk.msSum = (sk.msSum || 0) + item.ms; sk.msCount = (sk.msCount || 0) + 1; }
     }
 
-    if (!item.firstTry && !item.impulsive && (item.errorType || item.prompt)) {
+    if (!item.firstTry && !item.impulsive && !isSupported && (item.errorType || item.prompt)) {
       a.errors.push({
         at: new Date().toISOString(),
         skill: item.type,
@@ -522,7 +527,7 @@
       while (a.errors.length > 25) a.errors.shift();
     }
 
-    // Auto-capture each activity's true starting point (baseline) on first real attempt
+    // Auto-capture each non-ladder activity's starting point (ladder games own their settled baseline)
     var base = d.settings['baseline:v1'];
     if (!base || typeof base !== 'object') base = d.settings['baseline:v1'] = { startedAt: day, label: 'Initial starting point', games: {} };
     if (!base.games || typeof base.games !== 'object') base.games = {};
@@ -530,7 +535,9 @@
     if (!base.games[baseActivity]) {
       var pNow = d.settings[progressKey];
       var pd = (pNow && pNow.data && typeof pNow.data === 'object') ? pNow.data : pNow;
-      if (!(pd && pd.placing === true)) {
+      var curGame = (window.Curriculum && typeof window.Curriculum.game === 'function') ? window.Curriculum.game(baseActivity) : null;
+      var isLadder = !!(curGame && curGame.kind === 'ladder');
+      if (!(pd && pd.placing === true) && !isLadder) {
         var startStage = pd && Number(pd.level) > 0 ? Number(pd.level) : 1;
         var startSid = pd && pd.sid ? String(pd.sid) : (item.stageId || '');
         base.games[baseActivity] = {

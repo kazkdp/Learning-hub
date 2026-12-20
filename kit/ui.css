@@ -1,0 +1,619 @@
+/* ==========================================================================
+   Learning Hub — Shared UI Kit (Warm Minimalist Bento)
+   Activate on any page with <body data-mode="kid"> or <body data-mode="parent">
+   Optional sensory accommodation: data-calm="true"
+   ========================================================================== */
+
+:root {
+  --lh-bg: #F6F2EA;
+  --lh-surface: #FFFFFF;
+  --lh-surface-soft: #FAF8F4;
+  --lh-surface-muted: #EFEAE0;
+
+  --lh-ink: #1B2028;
+  --lh-ink-soft: #57606E;
+  --lh-ink-muted: #767E8C;
+
+  --lh-border: rgba(27, 32, 40, 0.08);
+  --lh-border-strong: rgba(27, 32, 40, 0.15);
+
+  --lh-accent: #3B76B8;
+  --lh-accent-hover: #2F639E;
+
+  --lh-radius-card: 22px;
+  --lh-radius-control: 14px;
+  --lh-radius-pill: 999px;
+
+  --lh-tap: 48px;
+  --lh-tap-primary: 52px;
+
+  --lh-shadow: 0 1px 2px rgba(27, 32, 40, 0.03), 0 10px 24px -14px rgba(45, 38, 28, 0.12);
+  --lh-shadow-hover: 0 4px 10px rgba(27, 32, 40, 0.05), 0 16px 32px -16px rgba(45, 38, 28, 0.18);
+
+  --lh-font: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* Parent mode: same language, slightly tighter density for tables & controls */
+body[data-mode="parent"] {
+  --lh-radius-card: 16px;
+  --lh-tap: 40px;
+  --lh-tap-primary: 42px;
+}
+
+/* Base Canvas (only activates on opted-in pages) */
+body[data-mode] {
+  margin: 0;
+  font-family: var(--lh-font);
+  color: var(--lh-ink);
+  line-height: 1.4;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(900px 480px at 8% 0%, rgba(235, 224, 205, 0.52), transparent 65%),
+    radial-gradient(800px 480px at 95% 100%, rgba(215, 232, 240, 0.42), transparent 65%),
+    var(--lh-bg);
+}
+
+body[data-mode] *,
+body[data-mode] *::before,
+body[data-mode] *::after {
+  box-sizing: border-box;
+}
+
+/* Extra-Calm Sensory Mode (applies globally to kid & parent screens) */
+body[data-calm="true"] {
+  background: var(--lh-bg) !important;
+}
+body[data-calm="true"] .lh-card,
+body[data-calm="true"] .lh-btn {
+  box-shadow: none !important;
+  transition: none !important;
+}
+body[data-calm="true"] .lh-card {
+  border-color: var(--lh-border-strong);
+  background: var(--lh-surface) !important;
+}
+body[data-calm="true"] .lh-card--link:hover,
+body[data-calm="true"] .lh-btn:hover {
+  transform: none !important;
+}
+
+/* Layout Shell */
+.lh-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 24px 28px;
+}
+
+/* Shared Top Bar */
+.lh-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(246, 242, 234, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--lh-border);
+}
+.lh-topbar__inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  min-height: 60px;
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lh-topbar__group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lh-brand {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lh-ink);
+  text-decoration: none;
+}
+
+/* Typography Helpers */
+.lh-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lh-ink-muted);
+}
+.lh-title {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--lh-ink);
+}
+.lh-muted {
+  color: var(--lh-ink-soft);
+}
+
+/* ==========================================================================
+   Universal Buttons (6 variants — use everywhere: hubs, books, games, parent)
+   ========================================================================== */
+.lh-btn {
+  position: relative;
+  overflow: hidden;
+  min-height: var(--lh-tap);
+  padding: 0 18px;
+  border-radius: var(--lh-radius-pill);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+.lh-btn:active { transform: scale(0.98); }
+.lh-btn:focus-visible,
+.lh-card--link:focus-visible,
+.lh-tab:focus-visible {
+  outline: 3px solid var(--lh-accent);
+  outline-offset: 2px;
+}
+.lh-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 1. Primary (max one focal CTA per block) */
+.lh-btn--primary {
+  min-height: var(--lh-tap-primary);
+  background: var(--lh-accent);
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px -10px rgba(59, 118, 184, 0.75);
+}
+.lh-btn--primary:hover { background: var(--lh-accent-hover); }
+
+/* 2. Secondary (standard action everywhere) */
+.lh-btn--secondary {
+  background: var(--lh-surface);
+  border-color: var(--lh-border-strong);
+  color: var(--lh-ink);
+}
+.lh-btn--secondary:hover { background: var(--lh-surface-soft); }
+
+/* 3. Ghost (quiet / cancel / low-priority) */
+.lh-btn--ghost {
+  background: transparent;
+  color: var(--lh-ink-soft);
+}
+.lh-btn--ghost:hover {
+  background: var(--lh-surface-muted);
+  color: var(--lh-ink);
+}
+
+/* 4. Icon Button (audio, replay, book pages — works square or with short label) */
+.lh-btn--icon {
+  min-width: var(--lh-tap);
+  padding: 0 14px;
+  border-radius: var(--lh-radius-control);
+  background: var(--lh-surface);
+  border-color: var(--lh-border-strong);
+  color: var(--lh-ink);
+}
+.lh-btn--icon:hover { background: var(--lh-surface-soft); }
+.lh-btn--icon.is-square { padding: 0; width: var(--lh-tap); }
+
+/* 5. Star Pill */
+.lh-btn--star {
+  background: #FFFBF0;
+  border-color: rgba(212, 160, 48, 0.36);
+  color: #6B4F0E;
+}
+.lh-btn--star:hover { background: #FDF4DB; }
+
+/* 6. Grown-ups Press-and-Hold Gate (data-grownups) */
+.lh-btn--gate {
+  background: var(--lh-surface);
+  border-color: var(--lh-border-strong);
+  color: var(--lh-ink);
+}
+.lh-btn--gate .lh-hold-fill {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: rgba(59, 118, 184, 0.16);
+  pointer-events: none;
+  transition: width 0ms linear;
+}
+.lh-btn--gate.is-holding .lh-hold-fill {
+  width: 100%;
+  transition: width 900ms linear;
+}
+
+/* ==========================================================================
+   Segmented Tabs (Parent nav & Story/Book filters)
+   ========================================================================== */
+.lh-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--lh-radius-pill);
+  background: var(--lh-surface-muted);
+  max-width: 100%;
+  overflow-x: auto;
+}
+.lh-tab {
+  min-height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--lh-radius-pill);
+  background: transparent;
+  color: var(--lh-ink-soft);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lh-tab:hover { color: var(--lh-ink); }
+.lh-tab.is-active {
+  background: var(--lh-surface);
+  color: var(--lh-ink);
+  box-shadow: 0 1px 3px rgba(27, 32, 40, 0.08);
+}
+
+/* ==========================================================================
+   Cards & Soft Corner Tints
+   ========================================================================== */
+.lh-card {
+  background: var(--lh-surface);
+  border: 1px solid var(--lh-border);
+  border-radius: var(--lh-radius-card);
+  box-shadow: var(--lh-shadow);
+  padding: 20px;
+}
+.lh-card--link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+.lh-card--link:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--lh-shadow-hover);
+  border-color: var(--lh-border-strong);
+}
+
+.lh-tint--blue     { background: linear-gradient(115deg, #FFFFFF 50%, #E1EEF9 100%); }
+.lh-tint--gold     { background: linear-gradient(115deg, #FFFFFF 50%, #FBF0D3 100%); }
+.lh-tint--teal     { background: linear-gradient(115deg, #FFFFFF 50%, #DEF0F2 100%); }
+.lh-tint--sage     { background: linear-gradient(115deg, #FFFFFF 50%, #E3F0E6 100%); }
+.lh-tint--clay     { background: linear-gradient(115deg, #FFFFFF 50%, #F8E6DE 100%); }
+.lh-tint--lavender { background: linear-gradient(115deg, #FFFFFF 50%, #EFEAF8 100%); }
+
+/* ==========================================================================
+   Tactile Art Cards (Side-Art Wide Cards & Top-Banner Vertical Cards)
+   Reusable across Home shelves, Spotlight, and Section studios
+   ========================================================================== */
+.lh-art-card {
+  position: relative;
+  display: flex;
+  padding: 0;
+  overflow: hidden;
+  background: var(--lh-surface);
+  --lh-art-wash: #E1EEF9;
+  --lh-art-halo: rgba(255, 255, 255, 0.56);
+}
+.lh-art-card.lh-tint--blue     { --lh-art-wash: #DDECF8; background: linear-gradient(108deg, #FFFFFF 46%, #E8F2FB 100%); }
+.lh-art-card.lh-tint--clay     { --lh-art-wash: #F4E1D6; background: linear-gradient(108deg, #FFFFFF 46%, #FAF0EA 100%); }
+.lh-art-card.lh-tint--gold     { --lh-art-wash: #F5E6C4; background: linear-gradient(108deg, #FFFFFF 46%, #FCF5E3 100%); }
+.lh-art-card.lh-tint--teal     { --lh-art-wash: #D4EAEB; background: linear-gradient(108deg, #FFFFFF 46%, #E8F5F6 100%); }
+.lh-art-card.lh-tint--sage     { --lh-art-wash: #DBEADC; background: linear-gradient(108deg, #FFFFFF 46%, #EDF5EE 100%); }
+.lh-art-card.lh-tint--lavender { --lh-art-wash: #E7E1F4; background: linear-gradient(108deg, #FFFFFF 46%, #F3EFFA 100%); }
+
+/* Wide horizontal card: text + CTA left, arched pastel illustration right */
+.lh-art-card--side {
+  flex-direction: row;
+  align-items: stretch;
+  min-height: 154px;
+}
+.lh-art-card--side .lh-art-card__body {
+  flex: 1 1 54%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 10px 18px 20px;
+  z-index: 1;
+}
+.lh-art-card--side .lh-art-panel {
+  flex: 0 0 46%;
+  min-height: 142px;
+  margin: 6px 6px 6px 0;
+  border-radius: 92px 16px 16px 92px;
+}
+
+/* Tall vertical card: rounded pastel art banner top, crisp white body below */
+.lh-art-card--top {
+  flex-direction: column;
+  background: var(--lh-surface) !important;
+  padding: 8px 8px 0;
+}
+.lh-art-card--top .lh-art-panel {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 158px;
+  border-radius: 15px;
+}
+.lh-art-card--top .lh-art-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 12px 16px;
+}
+
+/* Shared pastel illustration panel with soft circular studio halo */
+.lh-art-panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 52% 52%, var(--lh-art-halo) 0%, var(--lh-art-halo) 42%, transparent 68%),
+    var(--lh-art-wash);
+}
+.lh-art-panel__svg {
+  width: 78%;
+  height: 78%;
+  max-width: 164px;
+  max-height: 128px;
+  display: block;
+  transition: opacity 150ms ease;
+}
+.lh-art-panel__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lh-art-panel.has-art .lh-art-panel__svg {
+  opacity: 0;
+}
+.lh-art-panel.has-art .lh-art-panel__img {
+  opacity: 1;
+}
+.lh-card--link:hover .lh-art-panel.has-art .lh-art-panel__img {
+  transform: scale(1.03);
+}
+body[data-calm="true"] .lh-card--link:hover .lh-art-panel.has-art .lh-art-panel__img {
+  transform: none;
+}
+
+.lh-art-card__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.lh-art-card__title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  color: var(--lh-ink);
+}
+.lh-art-card__desc {
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: var(--lh-ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lh-art-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lh-art-card__meta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--lh-ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Compact tactile card CTA (visual pill inside full-card tappable link) */
+.lh-btn--card {
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: #FFFFFF;
+  border: 1px solid rgba(27, 32, 40, 0.14);
+  color: var(--lh-ink);
+  box-shadow: 0 1px 2px rgba(27, 32, 40, 0.05);
+}
+.lh-card--link:hover .lh-btn--card {
+  border-color: rgba(27, 32, 40, 0.24);
+  background: #FAF8F4;
+}
+.lh-btn--card-primary {
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: linear-gradient(180deg, #4A85C6 0%, #346BA8 100%);
+  border: 1px solid rgba(35, 78, 122, 0.22);
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px -8px rgba(45, 99, 158, 0.78);
+}
+.lh-card--link:hover .lh-btn--card-primary {
+  background: linear-gradient(180deg, #3F79BA 0%, #2C5E96 100%);
+}
+
+
+/* ==========================================================================
+   Status Chips (replaces monospace debug tags)
+   ========================================================================== */
+.lh-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--lh-radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.lh-chip--neutral { background: #F1EDE5; color: #544D42; }
+.lh-chip--sage    { background: #E3F2E8; color: #245B3A; }
+.lh-chip--sky     { background: #E2EEF9; color: #234E7A; }
+.lh-chip--amber   { background: #FBF0D3; color: #75530E; }
+
+/* ==========================================================================
+   Toggle Switch (Sensory Profile & Parent Settings)
+   ========================================================================== */
+.lh-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.lh-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.lh-switch__track {
+  width: 48px;
+  height: 28px;
+  border-radius: var(--lh-radius-pill);
+  background: #D7D1C6;
+  padding: 3px;
+  transition: background 150ms ease;
+  display: flex;
+  align-items: center;
+}
+.lh-switch__thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 150ms ease;
+}
+.lh-switch input:checked + .lh-switch__track { background: var(--lh-accent); }
+.lh-switch input:checked + .lh-switch__track .lh-switch__thumb { transform: translateX(20px); }
+.lh-switch input:focus-visible + .lh-switch__track {
+  outline: 3px solid var(--lh-accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Clean Tables (Parent Report)
+   ========================================================================== */
+.lh-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.lh-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+.lh-table th {
+  padding: 10px 14px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--lh-ink-muted);
+  border-bottom: 1px solid var(--lh-border);
+  white-space: nowrap;
+}
+.lh-table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--lh-border);
+  vertical-align: middle;
+}
+.lh-table tbody tr:last-child td { border-bottom: none; }
+
+/* Responsive Phone Tweaks (390x844) */
+@media (max-width: 640px) {
+  .lh-shell { padding: 14px 14px 24px; }
+  .lh-topbar__inner { padding: 8px 14px; }
+  .lh-card { padding: 16px; }
+  .lh-art-card,
+  .lh-art-card--top {
+    padding: 0;
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 118px;
+  }
+  .lh-art-card--side .lh-art-card__body,
+  .lh-art-card--top .lh-art-card__body {
+    flex: 1 1 auto;
+    padding: 13px 8px 13px 15px;
+    gap: 8px;
+  }
+  .lh-art-card--side .lh-art-panel,
+  .lh-art-card--top .lh-art-panel {
+    order: 2;
+    flex: 0 0 124px;
+    width: 124px;
+    min-height: 106px;
+    max-height: none;
+    aspect-ratio: auto;
+    margin: 6px 6px 6px 0;
+    border-radius: 66px 14px 14px 66px;
+  }
+  .lh-art-card__title { font-size: 1.02rem; }
+  .lh-art-card__desc { font-size: 0.82rem; -webkit-line-clamp: 2; }
+  .lh-btn--card,
+  .lh-btn--card-primary {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 0.82rem;
+    border-radius: 10px;
+  }
+}
+
+/* Clean SENCO Print Output */
+@media print {
+  body[data-mode] { background: #FFFFFF !important; }
+  .lh-topbar, .lh-no-print { display: none !important; }
+  .lh-card { box-shadow: none !important; border: 1px solid #D5D5D5 !important; break-inside: avoid; }
+}

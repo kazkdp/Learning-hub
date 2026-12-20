@@ -4,20 +4,87 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
   <title>Read Along – Learning Hub</title>
-  <link rel="stylesheet" href="kit/kit.css?v=9">
+  <link rel="stylesheet" href="kit/ui.css?v=2">
+  <style>
+    .ra-wrap {
+      min-height: calc(100vh - 64px);
+      display: grid;
+      place-items: center;
+    }
+    .ra-card {
+      max-width: 480px;
+      width: 100%;
+      padding: 10px 10px 26px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .ra-art {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      background: #F5E6C4;
+    }
+    .ra-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ra-body {
+      padding: 0 16px;
+    }
+    .ra-title {
+      font-size: 1.5rem;
+    }
+    .ra-lead {
+      margin: 8px 0 22px;
+      font-size: 0.98rem;
+      line-height: 1.45;
+    }
+    .ra-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
 </head>
-<body>
-  <main class="page" style="text-align:center">
-    <p style="font-size:3rem">🗣️</p>
-    <h1 class="page-title">Opening Read Along…</h1>
-    <p class="page-lead">If nothing happens, tap the button.</p>
-    <p><a class="btn-primary" id="go" href="https://readalong.google.com/">Open Read Along</a></p>
+<body data-mode="kid">
+  <header class="lh-topbar">
+    <div class="lh-topbar__inner">
+      <div class="lh-topbar__group">
+        <a class="lh-btn lh-btn--secondary" href="index.html">← Home</a>
+        <span class="lh-brand"><span>Read Along</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="lh-shell ra-wrap">
+    <section class="lh-card ra-card">
+      <div class="ra-art" aria-hidden="true">
+        <img src="kit/art/read-along.webp" alt="" referrerpolicy="no-referrer" decoding="async" onerror="this.parentNode.style.display='none'">
+      </div>
+      <div class="ra-body">
+        <h1 class="lh-title ra-title" id="raTitle">Opening Read Along…</h1>
+        <p class="lh-muted ra-lead" id="raLead">If nothing happens, tap the button below.</p>
+        <div class="ra-actions">
+          <a class="lh-btn lh-btn--primary" id="go" href="https://readalong.google.com/">Open Read Along</a>
+          <a class="lh-btn lh-btn--secondary" href="index.html">Back to Home</a>
+        </div>
+      </div>
+    </section>
   </main>
+
   <script>
     // On Android phones and tablets, ask Android to open the Read Along app if it is installed;
     // if it isn't, Chrome goes to the website instead. Everywhere else, open the website.
-    // (On a Chromebook with the app installed, Chrome may offer "Open in app" in the address bar.)
+    // Inside an embedded preview iframe, Google Read Along blocks framing (X-Frame-Options),
+    // so stay on this calm launcher card and open Read Along cleanly in a new tab instead.
     (function () {
       var web = 'https://readalong.google.com/';
       var target = web;
@@ -25,8 +92,23 @@
         target = 'intent://readalong.google.com/#Intent;scheme=https;package=com.google.android.apps.seekh;' +
                  'S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
       }
-      document.getElementById('go').href = target;
-      window.location.replace(target);
+      var go = document.getElementById('go');
+      var title = document.getElementById('raTitle');
+      var lead = document.getElementById('raLead');
+      go.href = target;
+
+      var inIframe = false;
+      try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+
+      if (inIframe) {
+        go.target = '_blank';
+        go.rel = 'noopener noreferrer';
+        go.textContent = 'Open Read Along ↗';
+        if (title) title.textContent = 'Read Along with Google';
+        if (lead) lead.textContent = 'Google Read Along cannot open inside a preview frame — tap below to launch it in a new tab.';
+      } else {
+        window.location.replace(target);
+      }
     })();
   </script>
 </body>

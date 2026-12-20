@@ -6,39 +6,93 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
   <title>School Work – Learning Hub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../kit/kit.css?v=9">
+  <link rel="stylesheet" href="../kit/ui.css?v=2">
+  <style>
+    .sec-head { margin: 4px 0 18px; }
+    .sec-title { font-size: clamp(1.55rem, 2.6vw, 2rem); line-height: 1.15; }
+    .sec-sub { margin: 5px 0 0; font-size: 0.96rem; }
+    .sec-grid { display: grid; gap: 16px; }
+    .sec-grid > * { min-width: 0; }
+    .sec-grid--cols-1 { grid-template-columns: minmax(0, 680px); }
+    .sec-grid--cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sec-grid--cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sec-tile {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 18px;
+      min-height: 156px;
+    }
+    .sec-tile-media { flex: 0 0 auto; display: grid; place-items: center; }
+    .tile-emoji { font-size: 2.6rem; line-height: 1; }
+    .tile-img {
+      width: 82px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(27, 32, 40, 0.14);
+      display: block;
+    }
+    .sec-tile-body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+    .sec-tile-title { font-size: 1.14rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; color: var(--lh-ink); }
+    .sec-tile-desc { font-size: 0.88rem; }
+    .sec-tile-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 4px; }
+    .sec-tile-stage { font-size: 0.84rem; font-weight: 600; }
+    .sec-empty { margin: 0; }
+    .sec-note { margin: 20px 0 0; font-size: 0.88rem; }
+    @media (max-width: 720px) {
+      .sec-grid--cols-2, .sec-grid--cols-3 { grid-template-columns: 1fr; gap: 12px; }
+      .sec-tile { min-height: 126px; }
+    }
+  </style>
 </head>
-<body>
-  <header class="topbar">
-    <a class="btn-home" href="../index.html">🏠 Home</a>
-    <h1 class="topbar-title">🏫 School Work</h1>
+<body data-mode="kid">
+  <header class="lh-topbar">
+    <div class="lh-topbar__inner">
+      <div class="lh-topbar__group">
+        <a class="lh-btn lh-btn--secondary" href="../index.html">← Home</a>
+        <span class="lh-brand"><span aria-hidden="true">🏫</span><span>School Work</span></span>
+      </div>
+      <div class="lh-topbar__group">
+        <a class="lh-btn lh-btn--star" href="../my-stars.html" data-hub-stars>⭐ 0 stars</a>
+        <a class="lh-btn lh-btn--gate" href="../parent-report.html" data-grownups aria-label="For grown-ups (press and hold)">
+          <span class="lh-hold-fill" aria-hidden="true"></span>
+          <span>👪 Grown-ups</span>
+        </a>
+      </div>
+    </div>
   </header>
 
-  <main class="page">
-    <h2 class="page-title">What you're reading in class</h2>
-    <ol class="how" aria-label="How School Work works">
-      <li><span class="num">1</span> Pick your class book</li>
-      <li><span class="num">2</span> Read a crayon's letter</li>
-      <li><span class="num">3</span> Get a star for each answer right first time</li>
-    </ol>
-
-    <div class="tiles" id="games" aria-live="polite">
-      <p class="message-box">Loading…</p>
+  <main class="lh-shell">
+    <div class="sec-head">
+      <h1 class="lh-title sec-title">School Work</h1>
+      <p class="lh-muted sec-sub">Read the crayon letters from your class books and answer the questions.</p>
     </div>
 
-    <p class="note">Each book has its own letters and questions. Read the letter yourself, then answer.</p>
+    <div id="games" aria-live="polite">
+      <p class="lh-card lh-muted sec-empty">Loading…</p>
+    </div>
+
+    <p class="lh-muted sec-note">Each book has its own letters and questions.</p>
   </main>
 
-  <script src="../kit/store.js?v=1"></script>
+  <script src="../kit/store.js?v=2"></script>
   <script src="../kit/hub-core.js?v=2"></script>
-  <script src="../kit/curriculum.js?v=7"></script>
-  <script src="../kit/kit.js?v=16"></script>
+  <script src="../kit/curriculum.js?v=8"></script>
+  <script src="../kit/kit.js?v=20"></script>
   <script>
-    Kit.renderSection({ section: "School Work", emoji: "🏫", box: "games",
-      empty: "Nothing here yet.", failed: "Sorry, the school work did not load. Try refreshing the page." });
+    Kit.renderSection({
+      section: "School Work",
+      emoji: "🏫",
+      tint: "clay",
+      box: "games",
+      descriptions: {
+        "school/crayons-quit.html": "Read each crayon's letter to Duncan and answer questions",
+        "school/crayons-made-friends.html": "Explore the letters and feelings in the second Crayons book"
+      },
+      empty: "Nothing here yet.",
+      failed: "Sorry, the school work did not load. Try refreshing the page."
+    });
   </script>
 </body>
 </html>

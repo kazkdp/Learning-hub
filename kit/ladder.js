@@ -649,6 +649,12 @@
           if (!pm.firstAt) pm.firstAt = dNow;
           if (pm.days[pm.days.length - 1] !== dNow) push(pm.days, dNow, 30);
         }
+        // Needing a clue during a placement peek means he isn't ready to slide up yet (zero penalty)
+        if (plan.peek || plan.challenge) {
+          st.chal = null;
+          peekPaused = true;
+          if (st.placing) settleBaseline();
+        }
         st.solved++;
         sitting++;
         if (st.placing && sitting >= R.sitting && !st.chal) settleBaseline();
@@ -665,9 +671,8 @@
 
       updateMemory(plan.stage, independent, !!plan.review, false);
 
-      var promotedByPeek = false;
       if (plan.challenge || plan.peek) {
-        promotedByPeek = peekResult(independent);
+        peekResult(independent);
       } else if (!plan.warm && !plan.review) {
         levelResult(independent);
       } else if (!independent && plan.focus) {
@@ -676,8 +681,9 @@
 
       if (st.wait && fluentReady()) nextStage();
 
-      // Rule 4: Settle baseline when first full sitting finishes without an active peek or ongoing peek climb
-      if (st.placing && sitting >= R.sitting && !st.chal && !(promotedByPeek && peekTarget() > 0)) {
+      // Rule 4: Settle baseline at end of a sitting only when placement hit friction or a ceiling
+      if (st.placing && sitting >= R.sitting && !st.chal &&
+          (st.stageMisses > 0 || peekPaused || !peekTarget() || st.last10.indexOf(0) >= 0)) {
         settleBaseline();
       }
 
@@ -737,8 +743,13 @@
         var fast = st.topCount === R.fastTop && t.length === R.fastTop && sum(t) === R.fastTop;
         var steady = t.length >= R.gateTop && sum(t) >= need(st.stage) && clean;
         if ((fast || steady) && !st.wait) {
-          if (st.stage < N && S(st.stage + 1).fluent && !fluentReady()) st.wait = true;
-          else { nextStage(); return; }
+          if (st.stage < N && S(st.stage + 1).fluent && !fluentReady()) {
+            st.wait = true;
+            if (st.placing) settleBaseline();
+          } else {
+            nextStage();
+            return;
+          }
         } else if (t.length >= R.downMisses && t.slice(-R.downMisses).every(function (x) { return x === 0; }) && top > 0) {
           setStep(top - 1);
         }
@@ -887,7 +898,7 @@
     function canUndo() { return false; }
     function undoJump() { /* 2-stage jumps retired in Ladder v4 */ }
 
-    function moveTo(n) {
+    function applyMove(n, keepPlacing) {
       n = typeof n === 'string' && !/^\d+$/.test(n) ? num(n) : Math.round(Number(n));
       if (!(n >= 1)) return;
       st.stage = Math.min(N, n);
@@ -899,15 +910,18 @@
       peekPaused = false;
       st.chal = null;
       st.stuckAlert = null;
+      if (!keepPlacing && st.placing) settleBaseline();
       save();
     }
+
+    function moveTo(n) { applyMove(n, false); }
 
     function restart() {
       st.seen = []; st.expert = false; st.revHist = [];
       st.mem = {}; st.focus = {}; st.branches = {}; st.impulsiveCount = 0;
       st.placing = true; st.baseline = null; st.stuckAlert = null;
       sitting = 0; replayed = false; peekPaused = false; expertNext = false; needMomentum = false;
-      moveTo(1);
+      applyMove(1, true);
     }
 
     function easier() { setStep(st.step - 1); save(); }

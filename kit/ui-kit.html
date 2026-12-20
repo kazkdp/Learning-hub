@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning Hub — Shared UI Kit</title>
+  <link rel="stylesheet" href="../kit/ui.css?v=2">
+  <style>
+    /* Page layout grids only — all chrome & controls come from kit/ui.css */
+    .kit-stack { display: grid; gap: 20px; }
+    .kit-stack > *, .kit-two-col > *, .kit-bento > * { min-width: 0; }
+    .kit-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .kit-hero__copy { max-width: 62ch; display: grid; gap: 6px; }
+    .kit-hero__copy p { margin: 0; }
+    .kit-hero__controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .kit-calm-label { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 700; }
+    .kit-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .kit-section-head p { margin: 0; font-size: 0.9rem; }
+    .kit-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .kit-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .kit-bento {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .kit-tile { display: grid; gap: 8px; align-content: start; text-align: left; font-family: inherit; }
+    .kit-tile__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kit-tile__emoji { font-size: 1.5rem; line-height: 1; }
+    .kit-tile h3 { margin: 0; font-size: 1.04rem; }
+    .kit-tile p { margin: 0; font-size: 0.88rem; }
+    .kit-setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--lh-border);
+    }
+    .kit-setting-row:first-child { padding-top: 0; }
+    .kit-setting-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .kit-setting-row strong { display: block; font-size: 0.94rem; }
+    .kit-setting-row span { font-size: 0.84rem; }
+    .kit-feedback { margin: 12px 0 0; font-size: 0.86rem; }
+    .kit-num { font-variant-numeric: tabular-nums; }
+    .kit-panel-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--lh-border); }
+    .kit-panel-box p { margin: 4px 0 0; font-size: 0.9rem; }
+    @media (max-width: 900px) {
+      .kit-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kit-two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .kit-bento { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-mode="kid">
+  <header class="lh-topbar">
+    <div class="lh-topbar__inner">
+      <div class="lh-topbar__group">
+        <a class="lh-brand" href="../index.html">
+          <span aria-hidden="true">🦉</span>
+          <span>Learning Hub</span>
+        </a>
+      </div>
+      <div class="lh-topbar__group">
+        <a class="lh-btn lh-btn--star" href="../my-stars.html">
+          <span aria-hidden="true">⭐</span>
+          <span class="kit-num">142</span>
+        </a>
+        <button type="button" class="lh-btn lh-btn--gate" data-grownups id="topbarGateBtn">
+          <span class="lh-hold-fill" aria-hidden="true"></span>
+          <span aria-hidden="true">👪</span>
+          <span>Grown-ups</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="lh-shell kit-stack">
+    <section class="lh-card kit-hero" aria-labelledby="kitTitle">
+      <div class="kit-hero__copy">
+        <span class="lh-eyebrow">Shared UI Kit · kit/ui.css</span>
+        <h1 class="lh-title" id="kitTitle">Warm Minimalist Bento</h1>
+        <p class="lh-muted">
+          Living reference for every hub page, book player, game frame, and parent screen.
+          Switch between Kid and Parent density or test Extra-Calm Sensory Mode here.
+        </p>
+      </div>
+      <div class="kit-hero__controls">
+        <div class="lh-tabs" role="tablist" aria-label="Preview density mode">
+          <button type="button" class="lh-tab is-active" role="tab" aria-selected="true" data-set-mode="kid">Kid mode</button>
+          <button type="button" class="lh-tab" role="tab" aria-selected="false" data-set-mode="parent">Parent mode</button>
+        </div>
+        <label class="kit-calm-label" for="heroCalmToggle">
+          <span>Extra-Calm mode</span>
+          <span class="lh-switch">
+            <input type="checkbox" id="heroCalmToggle" data-calm-toggle>
+            <span class="lh-switch__track" aria-hidden="true"><span class="lh-switch__thumb"></span></span>
+          </span>
+        </label>
+        <a class="lh-btn lh-btn--secondary" href="../index.html">Back to Hub</a>
+      </div>
+    </section>
+
+    <section class="lh-card" aria-labelledby="buttonsHeading">
+      <div class="kit-section-head">
+        <div>
+          <span class="lh-eyebrow">Controls</span>
+          <h2 class="lh-title" id="buttonsHeading">Universal Buttons</h2>
+        </div>
+        <p class="lh-muted">Six standard variants — max one primary action per block.</p>
+      </div>
+      <div class="kit-row">
+        <button type="button" class="lh-btn lh-btn--primary" data-demo-btn="Primary CTA">Start activity</button>
+        <button type="button" class="lh-btn lh-btn--secondary" data-demo-btn="Secondary">Keep going</button>
+        <button type="button" class="lh-btn lh-btn--ghost" data-demo-btn="Ghost">Not now</button>
+        <button type="button" class="lh-btn lh-btn--icon" data-demo-btn="Icon + label">
+          <span aria-hidden="true">🔊</span>
+          <span>Read aloud</span>
+        </button>
+        <button type="button" class="lh-btn lh-btn--icon is-square" aria-label="Replay demo" data-demo-btn="Square icon">
+          <span aria-hidden="true">↺</span>
+        </button>
+        <button type="button" class="lh-btn lh-btn--star" data-demo-btn="Star pill">
+          <span aria-hidden="true">⭐</span>
+          <span class="kit-num">142 stars</span>
+        </button>
+        <button type="button" class="lh-btn lh-btn--gate" data-grownups id="demoGateBtn">
+          <span class="lh-hold-fill" aria-hidden="true"></span>
+          <span aria-hidden="true">👪</span>
+          <span>Hold for grown-ups</span>
+        </button>
+        <button type="button" class="lh-btn lh-btn--secondary" disabled>Disabled</button>
+      </div>
+      <p class="lh-muted kit-feedback" id="buttonFeedback" role="status" aria-live="polite">
+        Tap any button to test focus and response. Press and hold a Grown-ups gate for 0.9 seconds to unlock.
+      </p>
+    </section>
+
+    <div class="kit-two-col">
+      <section class="lh-card" aria-labelledby="tabsHeading">
+        <div class="kit-section-head">
+          <div>
+            <span class="lh-eyebrow">Navigation</span>
+            <h2 class="lh-title" id="tabsHeading">Segmented Tabs</h2>
+          </div>
+        </div>
+        <div class="lh-tabs" role="tablist" aria-label="Sample sections">
+          <button type="button" class="lh-tab is-active" role="tab" aria-selected="true" data-demo-tab="overview">Overview</button>
+          <button type="button" class="lh-tab" role="tab" aria-selected="false" data-demo-tab="maths">Maths</button>
+          <button type="button" class="lh-tab" role="tab" aria-selected="false" data-demo-tab="reading">Reading</button>
+          <button type="button" class="lh-tab" role="tab" aria-selected="false" data-demo-tab="sensory">Sensory</button>
+        </div>
+        <div class="kit-panel-box" id="demoTabPanel">
+          <strong>Overview</strong>
+          <p class="lh-muted">Use segmented tabs for parent report sections and story or book filters.</p>
+        </div>
+      </section>
+
+      <section class="lh-card" aria-labelledby="chipsHeading">
+        <div class="kit-section-head">
+          <div>
+            <span class="lh-eyebrow">Status Labels</span>
+            <h2 class="lh-title" id="chipsHeading">Status Chips</h2>
+          </div>
+        </div>
+        <div class="kit-row">
+          <span class="lh-chip lh-chip--neutral">Not started</span>
+          <span class="lh-chip lh-chip--sky">Finding starting level</span>
+          <span class="lh-chip lh-chip--amber">Needs practice</span>
+          <span class="lh-chip lh-chip--sage">Mastered</span>
+        </div>
+        <p class="lh-muted kit-feedback">
+          Plain-language labels with soft contrast. Never use monospace tags for child or parent status badges.
+        </p>
+      </section>
+    </div>
+
+    <section aria-labelledby="cardsHeading">
+      <div class="kit-section-head">
+        <div>
+          <span class="lh-eyebrow">Surfaces</span>
+          <h2 class="lh-title" id="cardsHeading">Cards &amp; Soft Corner Tints</h2>
+        </div>
+        <p class="lh-muted" id="tileFeedback" role="status" aria-live="polite">Six gentle tints that flatten to pure white in Extra-Calm mode.</p>
+      </div>
+      <div class="kit-bento">
+        <button type="button" class="lh-card lh-card--link lh-tint--blue kit-tile" data-demo-tile="Maths · Blue tint">
+          <div class="kit-tile__top">
+            <span class="kit-tile__emoji" aria-hidden="true">🔢</span>
+            <span class="lh-chip lh-chip--sky">Stage 4 of 12</span>
+          </div>
+          <h3>Maths</h3>
+          <p class="lh-muted">Soft sky corner tint (.lh-tint--blue)</p>
+        </button>
+
+        <button type="button" class="lh-card lh-card--link lh-tint--gold kit-tile" data-demo-tile="Story Time · Gold tint">
+          <div class="kit-tile__top">
+            <span class="kit-tile__emoji" aria-hidden="true">📺</span>
+            <span class="lh-chip lh-chip--amber">24 stories</span>
+          </div>
+          <h3>Story Time</h3>
+          <p class="lh-muted">Warm parchment gold tint (.lh-tint--gold)</p>
+        </button>
+
+        <button type="button" class="lh-card lh-card--link lh-tint--teal kit-tile" data-demo-tile="Reading · Teal tint">
+          <div class="kit-tile__top">
+            <span class="kit-tile__emoji" aria-hidden="true">📖</span>
+            <span class="lh-chip lh-chip--sky">Year 1–2</span>
+          </div>
+          <h3>Reading</h3>
+          <p class="lh-muted">Calm coastal teal tint (.lh-tint--teal)</p>
+        </button>
+
+        <button type="button" class="lh-card lh-card--link lh-tint--sage kit-tile" data-demo-tile="Science · Sage tint">
+          <div class="kit-tile__top">
+            <span class="kit-tile__emoji" aria-hidden="true">🌿</span>
+            <span class="lh-chip lh-chip--sage">Active deck</span>
+          </div>
+          <h3>Science</h3>
+          <p class="lh-muted">Botanical sage tint (.lh-tint--sage)</p>
+        </button>
+
+        <button type="button" class="lh-card lh-card--link lh-tint--clay kit-tile" data-demo-tile="Writing · Clay tint">
+          <div class="kit-tile__top">
+            <span class="kit-tile__emoji" aria-hidden="true">✏️</span>
+            <span class="lh-chip lh-chip--neutral">12 stages</span>
+          </div>
+          <h3>Writing</h3>
+          <p class="lh-muted">Warm terracotta clay tint (.lh-tint--clay)</p>
+        </button>
+
+        <button type="button" class="lh-card lh-card--link lh-tint--lavender kit-tile" data-demo-tile="Questions · Lavender tint">
+          <div class="kit-tile__top">
+            <span class="kit-tile__emoji" aria-hidden="true">🦉</span>
+            <span class="lh-chip lh-chip--neutral">Ask &amp; learn</span>
+          </div>
+          <h3>Questions</h3>
+          <p class="lh-muted">Quiet twilight lavender tint (.lh-tint--lavender)</p>
+        </button>
+      </div>
+    </section>
+
+    <div class="kit-two-col">
+      <section class="lh-card" aria-labelledby="switchesHeading">
+        <div class="kit-section-head">
+          <div>
+            <span class="lh-eyebrow">Sensory Profile</span>
+            <h2 class="lh-title" id="switchesHeading">Toggle Switches</h2>
+          </div>
+        </div>
+        <div>
+          <div class="kit-setting-row">
+            <div>
+              <strong>Extra-Calm visuals</strong>
+              <span class="lh-muted">Flat canvas, zero shadows, no hover lift</span>
+            </div>
+            <label class="lh-switch">
+              <input type="checkbox" data-calm-toggle aria-label="Toggle Extra-Calm visuals">
+              <span class="lh-switch__track" aria-hidden="true"><span class="lh-switch__thumb"></span></span>
+            </label>
+          </div>
+          <div class="kit-setting-row">
+            <div>
+              <strong>Read questions aloud</strong>
+              <span class="lh-muted">Warm British voice at steady pace</span>
+            </div>
+            <label class="lh-switch">
+              <input type="checkbox" checked data-sample-switch="Read questions aloud" aria-label="Toggle read questions aloud">
+              <span class="lh-switch__track" aria-hidden="true"><span class="lh-switch__thumb"></span></span>
+            </label>
+          </div>
+          <div class="kit-setting-row">
+            <div>
+              <strong>Spacious reading text</strong>
+              <span class="lh-muted">Extra letter and line breathing room</span>
+            </div>
+            <label class="lh-switch">
+              <input type="checkbox" data-sample-switch="Spacious reading text" aria-label="Toggle spacious reading text">
+              <span class="lh-switch__track" aria-hidden="true"><span class="lh-switch__thumb"></span></span>
+            </label>
+          </div>
+        </div>
+        <p class="lh-muted kit-feedback" id="switchFeedback" role="status" aria-live="polite">
+          Extra-Calm mode is currently off.
+        </p>
+      </section>
+
+      <section class="lh-card" aria-labelledby="tableHeading">
+        <div class="kit-section-head">
+          <div>
+            <span class="lh-eyebrow">Parent Report</span>
+            <h2 class="lh-title" id="tableHeading">Clean Table</h2>
+          </div>
+        </div>
+        <div class="lh-table-wrap">
+          <table class="lh-table">
+            <thead>
+              <tr>
+                <th scope="col">Activity</th>
+                <th scope="col">Status</th>
+                <th scope="col">Accuracy</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Addition</strong></td>
+                <td><span class="lh-chip lh-chip--sage">Mastered</span></td>
+                <td class="kit-num">92%</td>
+                <td><button type="button" class="lh-btn lh-btn--ghost" data-table-act="Addition">View</button></td>
+              </tr>
+              <tr>
+                <td><strong>Describing Studio</strong></td>
+                <td><span class="lh-chip lh-chip--sky">Building</span></td>
+                <td class="kit-num">84%</td>
+                <td><button type="button" class="lh-btn lh-btn--ghost" data-table-act="Describing Studio">View</button></td>
+              </tr>
+              <tr>
+                <td><strong>Place Value &amp; Bar Models</strong></td>
+                <td><span class="lh-chip lh-chip--amber">Needs practice</span></td>
+                <td class="kit-num">68%</td>
+                <td><button type="button" class="lh-btn lh-btn--ghost" data-table-act="Place Value &amp; Bar Models">View</button></td>
+              </tr>
+              <tr>
+                <td><strong>UK Coins &amp; Shopping</strong></td>
+                <td><span class="lh-chip lh-chip--neutral">Not started</span></td>
+                <td class="kit-num">—</td>
+                <td><button type="button" class="lh-btn lh-btn--ghost" data-table-act="UK Coins &amp; Shopping">View</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lh-muted kit-feedback" id="tableFeedback" role="status" aria-live="polite">
+          Tables stay single-line on desktop and scroll cleanly inside .lh-table-wrap on phones.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script src="../kit/store.js?v=2"></script>
+  <script src="../kit/kit.js?v=20"></script>
+  <script>
+    (function () {
+      var modeButtons = document.querySelectorAll('[data-set-mode]');
+      var calmInputs = document.querySelectorAll('[data-calm-toggle]');
+      var buttonFeedback = document.getElementById('buttonFeedback');
+      var switchFeedback = document.getElementById('switchFeedback');
+      var tileFeedback = document.getElementById('tileFeedback');
+      var tableFeedback = document.getElementById('tableFeedback');
+      var demoTabPanel = document.getElementById('demoTabPanel');
+
+      var tabCopy = {
+        overview: {
+          title: 'Overview',
+          body: 'Use segmented tabs for parent report sections and story or book filters.'
+        },
+        maths: {
+          title: 'Maths',
+          body: 'Progressive ladders from Pre-KS counting through Year 3 place value, coins, and time.'
+        },
+        reading: {
+          title: 'Reading',
+          body: 'Short comprehension stories tagged by UK text band and comprehension skill.'
+        },
+        sensory: {
+          title: 'Sensory',
+          body: 'Voice pace, sitting length, spacious text, and Extra-Calm visuals apply hub-wide.'
+        }
+      };
+
+      function syncCalmUI(on) {
+        if (on) document.body.setAttribute('data-calm', 'true');
+        else document.body.removeAttribute('data-calm');
+        calmInputs.forEach(function (inp) { inp.checked = !!on; });
+        switchFeedback.textContent = on
+          ? 'Extra-Calm mode is on (body[data-calm="true"]).'
+          : 'Extra-Calm mode is currently off.';
+      }
+
+      // Reflect existing hub sensory setting if enabled
+      if (document.body.getAttribute('data-calm') === 'true') {
+        syncCalmUI(true);
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-set-mode');
+          document.body.setAttribute('data-mode', mode);
+          modeButtons.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+        });
+      });
+
+      calmInputs.forEach(function (inp) {
+        inp.addEventListener('change', function () {
+          syncCalmUI(inp.checked);
+        });
+      });
+
+      document.querySelectorAll('[data-sample-switch]').forEach(function (inp) {
+        inp.addEventListener('change', function () {
+          var label = inp.getAttribute('data-sample-switch');
+          switchFeedback.textContent = label + ' is now ' + (inp.checked ? 'on' : 'off') + '.';
+        });
+      });
+
+      document.querySelectorAll('[data-demo-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          buttonFeedback.textContent = 'Activated: ' + btn.getAttribute('data-demo-btn') + '.';
+        });
+      });
+
+      ['topbarGateBtn', 'demoGateBtn'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', function () {
+            buttonFeedback.textContent = 'Grown-ups gate unlocked after full 0.9s press-and-hold.';
+          });
+        }
+      });
+
+      var demoTabs = document.querySelectorAll('[data-demo-tab]');
+      demoTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-demo-tab');
+          demoTabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          var info = tabCopy[key] || tabCopy.overview;
+          demoTabPanel.innerHTML = '<strong>' + info.title + '</strong><p class="lh-muted">' + info.body + '</p>';
+        });
+      });
+
+      document.querySelectorAll('[data-demo-tile]').forEach(function (tile) {
+        tile.addEventListener('click', function () {
+          tileFeedback.textContent = 'Selected card: ' + tile.getAttribute('data-demo-tile') + '.';
+        });
+      });
+
+      document.querySelectorAll('[data-table-act]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tableFeedback.textContent = 'Inspecting row: ' + btn.getAttribute('data-table-act') + '.';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

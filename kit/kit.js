@@ -680,10 +680,14 @@
       clearTimeout(tipTimer);
       tipTimer = setTimeout(function () { tip.classList.remove('show'); }, 1800);
     }
-    function stop() { clearTimeout(timer); if (holding) holding.classList.remove('kit-holding'); holding = null; }
+    function stop() {
+      clearTimeout(timer);
+      if (holding) { holding.classList.remove('kit-holding'); holding.classList.remove('is-holding'); }
+      holding = null;
+    }
     function start(el) {
       stop(); style();
-      holding = el; el.classList.add('kit-holding');
+      holding = el; el.classList.add('kit-holding'); el.classList.add('is-holding');
       timer = setTimeout(function () {
         stop();
         opening = el;
@@ -727,6 +731,11 @@
       sittingLength: len
     };
   }
+  function syncBodyCalm(on) {
+    if (typeof document === 'undefined' || !document.body) return;
+    if (on) document.body.setAttribute('data-calm', 'true');
+    else document.body.removeAttribute('data-calm');
+  }
   function applySensory() {
     var s = sensory();
     if (typeof document === 'undefined' || !document.documentElement) return s;
@@ -734,6 +743,7 @@
     if (s.calmVisuals) el.setAttribute('data-calm', '1'); else el.removeAttribute('data-calm');
     if (s.spaciousText) el.setAttribute('data-spacious', '1'); else el.removeAttribute('data-spacious');
     if (s.readingRuler) el.setAttribute('data-ruler', '1'); else el.removeAttribute('data-ruler');
+    syncBodyCalm(s.calmVisuals);
     return s;
   }
   function setSensory(patch) {
@@ -744,6 +754,9 @@
   }
   function sittingLength() { return sensory().sittingLength || 10; }
   applySensory();
+  if (typeof document !== 'undefined' && !document.body) {
+    document.addEventListener('DOMContentLoaded', applySensory);
+  }
 
   /* ---------- Optional "Now & Next" Visual Schedule ---------- */
   function isoDay() {
@@ -786,6 +799,21 @@
     return { changed: changed, allDone: cur.steps.every(function (st) { return !!st.done; }), plan: cur };
   }
 
+  var SECTION_TINTS = {
+    'Maths': 'blue',
+    'Story Time': 'gold',
+    'Reading': 'teal',
+    'Science': 'sage',
+    'Geography': 'sage',
+    'Writing': 'clay',
+    'School Work': 'clay',
+    'Questions': 'lavender'
+  };
+
+  function isUiKitMode() {
+    return typeof document !== 'undefined' && !!document.body && document.body.hasAttribute('data-mode');
+  }
+
   function renderNowNext(hostId) {
     var host = typeof hostId === 'string' ? document.getElementById(hostId) : hostId;
     if (!host) return;
@@ -802,6 +830,39 @@
       if (!plan.steps[i].done) { firstTodo = i; break; }
     }
     host.hidden = false;
+
+    if (isUiKitMode()) {
+      if (allDone) {
+        host.innerHTML = '<section class="lh-card lh-tint--sage nn-shell" aria-label="Now and Next plan">' +
+          '<div class="nn-done-banner">' +
+            '<div class="nn-done-text"><span class="lh-eyebrow">Today\'s plan</span><p class="nn-done-copy"><strong>All done for today!</strong> You finished all ' + plan.steps.length + ' steps. Pick anything you like next.</p></div>' +
+            '<button type="button" class="lh-btn lh-btn--secondary" id="nnClearDone">Free choice</button>' +
+          '</div></section>';
+        var doneBtn = document.getElementById('nnClearDone');
+        if (doneBtn) doneBtn.addEventListener('click', function () { clearPlan(); renderNowNext(host); });
+        return;
+      }
+      var kitCards = plan.steps.map(function (st, idx) {
+        var tint = st.done ? ' lh-tint--sage' : (idx === firstTodo ? ' lh-tint--blue' : '');
+        var chipCls = st.done ? 'lh-chip lh-chip--sage' : (idx === firstTodo ? 'lh-chip lh-chip--sky' : 'lh-chip lh-chip--neutral');
+        var kicker = st.done ? '✓ Done' : (idx === firstTodo ? 'Now' : (idx === firstTodo + 1 ? 'Next' : 'Then'));
+        return '<a class="lh-card lh-card--link nn-step' + tint + (st.done ? ' is-done' : (idx === firstTodo ? ' is-now' : '')) + '" href="' + esc(url(st.href || st.activity)) + '">' +
+          '<span class="nn-step-emoji" aria-hidden="true">' + esc(st.emoji || '⭐') + '</span>' +
+          '<span class="nn-step-body">' +
+            '<span class="' + chipCls + '">' + kicker + '</span>' +
+            '<span class="nn-step-name">' + esc(st.title) + '</span>' +
+          '</span></a>';
+      }).join('');
+      host.innerHTML = '<section class="lh-card nn-shell" aria-label="Now and Next plan">' +
+        '<div class="nn-head">' +
+          '<div><div class="lh-eyebrow">Visual schedule</div><h2 class="lh-title nn-title">Now &amp; Next</h2></div>' +
+          '<span class="lh-muted nn-meta">' + doneCount + ' of ' + plan.steps.length + ' finished · or pick anything below</span>' +
+        '</div>' +
+        '<div class="nn-steps">' + kitCards + '</div>' +
+        '</section>';
+      return;
+    }
+
     if (allDone) {
       host.innerHTML = '<section class="now-next" aria-label="Now and Next plan">' +
         '<div class="nn-done-banner">' +
@@ -874,47 +935,204 @@
   function renderSection(o) {
     var box = document.getElementById(o.box || 'games');
     if (!box) return;
-    var store = readStore();
-    var acts = starSummary().acts;
-    function badgeFor(page) {
-      var a = acts[page];
-      var progress = setting('progress:' + page);
-      if (!a && !progress) return '<span class="tile-badge is-new">New</span>';
-      var stars = a ? a.stars : 0;
-      return (progress && (progress.label || progress.level) ? '<span class="tile-level">' + esc(progress.label || 'Level ' + progress.level) + '</span>' : '') +
-        '<span class="tile-badge">⭐ ' + stars + (stars === 1 ? ' star' : ' stars') + '</span>';
+    var uiKit = isUiKitMode();
+    var tint = o.tint || SECTION_TINTS[o.section] || 'blue';
+    var activeFilter = 'all';
+
+    function syncStarPills(total) {
+      var els = document.querySelectorAll('[data-hub-stars]');
+      for (var i = 0; i < els.length; i++) {
+        els[i].textContent = '⭐ ' + total + (total === 1 ? ' star' : ' stars');
+      }
     }
-    function tileHtml(it) {
-      return '<a class="tile" href="' + esc(url(it.page)) + '">' +
-        picture(it.picture, o.emoji || '⭐') +
-        '<span class="tile-title">' + esc(it.title) + '</span>' +
-        badgeFor(it.page) +
-        '</a>';
-    }
-    loadList().then(function (list) {
+
+    function draw(list) {
+      var store = readStore();
+      var summary = starSummary();
+      var acts = summary.acts;
+      syncStarPills(summary.total);
+
+      function metaFor(page) {
+        var a = acts[page];
+        var progress = setting('progress:' + page);
+        if (uiKit) {
+          var parts = [];
+          if (progress && (progress.label || progress.level)) {
+            parts.push('<span class="sec-tile-stage lh-muted">' + esc(progress.label || 'Stage ' + progress.level) + '</span>');
+          }
+          if (a && a.stars > 0) {
+            parts.push('<span class="lh-chip lh-chip--amber">⭐ ' + a.stars + (a.stars === 1 ? ' star' : ' stars') + '</span>');
+          }
+          return parts.length ? '<div class="sec-tile-meta">' + parts.join('') + '</div>' : '';
+        }
+        if (!a && !progress) return '<span class="tile-badge is-new">New</span>';
+        var stars = a ? a.stars : 0;
+        return (progress && (progress.label || progress.level) ? '<span class="tile-level">' + esc(progress.label || 'Level ' + progress.level) + '</span>' : '') +
+          '<span class="tile-badge">⭐ ' + stars + (stars === 1 ? ' star' : ' stars') + '</span>';
+      }
+
+      function tileHtml(it, wide, idx, grpIdx) {
+        if (uiKit && o.artCards) {
+          var cardTint = (o.cardTints && o.cardTints[it.page]) || tint;
+          var desc = o.descriptions && o.descriptions[it.page] ? '<span class="lh-art-card__desc">' + esc(o.descriptions[it.page]) + '</span>' : '';
+          var artPath = o.cardArt && o.cardArt[it.page];
+          var fallbackSvg = (o.cardFallbackSvg && o.cardFallbackSvg[it.page]) || '';
+          var imgHtml = artPath
+            ? '<img class="lh-art-panel__img" src="' + esc(url(artPath)) + '" alt="" referrerpolicy="no-referrer" decoding="async" onload="this.parentNode.classList.add(\'has-art\')" onerror="this.remove()">'
+            : '';
+          var panelHtml = '<span class="lh-art-panel" aria-hidden="true">' + fallbackSvg + imgHtml + '</span>';
+          var isLead = (grpIdx === 0 && idx === 0);
+          var ctaLabel = isLead ? (o.leadCta || 'Start →') : (o.cardCta || 'Play →');
+          var ctaClass = isLead ? 'lh-btn lh-btn--card-primary' : 'lh-btn lh-btn--card';
+          var a = acts[it.page];
+          var progress = setting('progress:' + it.page);
+          var rightMeta = '';
+          if (a && a.stars > 0) {
+            rightMeta = '<span class="lh-chip lh-chip--amber">⭐ ' + a.stars + (a.stars === 1 ? ' star' : ' stars') + '</span>';
+          } else if (progress && (progress.label || progress.level)) {
+            rightMeta = '<span class="lh-art-card__meta">' + esc(progress.label || 'Stage ' + progress.level) + '</span>';
+          }
+          var bodyHtml =
+            '<span class="lh-art-card__body">' +
+              '<span class="lh-art-card__copy">' +
+                '<span class="lh-art-card__title">' + esc(it.title) + '</span>' +
+                desc +
+              '</span>' +
+              '<span class="lh-art-card__foot">' +
+                '<span class="' + ctaClass + '">' + ctaLabel + '</span>' +
+                rightMeta +
+              '</span>' +
+            '</span>';
+          if (wide) {
+            return '<a class="lh-card lh-card--link lh-art-card lh-art-card--side lh-tint--' + esc(cardTint) + '" href="' + esc(url(it.page)) + '">' +
+              bodyHtml + panelHtml +
+            '</a>';
+          }
+          return '<a class="lh-card lh-card--link lh-art-card lh-art-card--top lh-tint--' + esc(cardTint) + '" href="' + esc(url(it.page)) + '">' +
+            panelHtml + bodyHtml +
+          '</a>';
+        }
+        if (uiKit) {
+          var descPlain = o.descriptions && o.descriptions[it.page] ? '<span class="sec-tile-desc lh-muted">' + esc(o.descriptions[it.page]) + '</span>' : '';
+          return '<a class="lh-card lh-card--link lh-tint--' + esc(tint) + ' sec-tile' + (wide ? ' sec-tile--wide' : '') + '" href="' + esc(url(it.page)) + '">' +
+            '<div class="sec-tile-media">' + picture(it.picture, o.emoji || '⭐') + '</div>' +
+            '<div class="sec-tile-body">' +
+              '<span class="sec-tile-title">' + esc(it.title) + '</span>' +
+              descPlain +
+              metaFor(it.page) +
+            '</div>' +
+          '</a>';
+        }
+        return '<a class="tile" href="' + esc(url(it.page)) + '">' +
+          picture(it.picture, o.emoji || '⭐') +
+          '<span class="tile-title">' + esc(it.title) + '</span>' +
+          metaFor(it.page) +
+          '</a>';
+      }
+
       var items = list.items.filter(function (it) { return it.section === o.section; });
       var active = [];
       items.forEach(function (it) {
         var vis = localChapterStatus(it.page, store);
         if (vis.status !== 'locked' && vis.status !== 'retired') active.push(it);
       });
-      box.innerHTML = active.map(function (it) { return tileHtml(it); }).join('') ||
-        '<p class="message-box">' + esc(o.empty || 'Nothing here yet.') + '</p>';
+
+      if (!active.length) {
+        box.innerHTML = uiKit
+          ? '<p class="lh-card lh-muted sec-empty">' + esc(o.empty || 'Nothing here yet.') + '</p>'
+          : '<p class="message-box">' + esc(o.empty || 'Nothing here yet.') + '</p>';
+      } else if (uiKit && Array.isArray(o.groups) && o.groups.length) {
+        var used = {};
+        var sectionsHtml = o.groups.map(function (grp, grpIdx) {
+          var grpItems = active.filter(function (it) {
+            if (used[it.page]) return false;
+            var hit = typeof grp.match === 'function'
+              ? grp.match(it)
+              : (Array.isArray(grp.match) && grp.match.indexOf(it.page) >= 0);
+            if (hit) used[it.page] = 1;
+            return hit;
+          });
+          if (!grpItems.length) return '';
+          var colsClass = grpItems.length <= 3 ? 'sec-grid--cols-' + grpItems.length : 'sec-grid--cols-4';
+          var useWide = grp.layout ? (grp.layout === 'side') : (grpItems.length <= 3);
+          return '<section class="sec-group">' +
+            '<div class="lh-eyebrow sec-group-label">' + esc(grp.eyebrow) + '</div>' +
+            '<div class="sec-grid ' + colsClass + '">' +
+              grpItems.map(function (it, idx) { return tileHtml(it, useWide, idx, grpIdx); }).join('') +
+            '</div></section>';
+        }).join('');
+        var leftovers = active.filter(function (it) { return !used[it.page]; });
+        if (leftovers.length) {
+          sectionsHtml += '<section class="sec-group"><div class="sec-grid">' +
+            leftovers.map(function (it, idx) { return tileHtml(it, leftovers.length <= 3, idx, 99); }).join('') +
+            '</div></section>';
+        }
+        box.innerHTML = sectionsHtml;
+      } else if (uiKit && o.filterTabs && active.length >= 8) {
+        var watchedCount = active.filter(function (it) { return !!acts[it.page]; }).length;
+        var unwatchedCount = active.length - watchedCount;
+        var filtered = active.filter(function (it) {
+          if (activeFilter === 'watched') return !!acts[it.page];
+          if (activeFilter === 'todo') return !acts[it.page];
+          return true;
+        });
+        var tabsHtml = '<div class="sec-filter-row">' +
+          '<div class="lh-tabs" role="tablist" aria-label="Filter items">' +
+            '<button type="button" class="lh-tab' + (activeFilter === 'all' ? ' is-active' : '') + '" data-sec-filter="all" aria-pressed="' + (activeFilter === 'all') + '">All (' + active.length + ')</button>' +
+            '<button type="button" class="lh-tab' + (activeFilter === 'todo' ? ' is-active' : '') + '" data-sec-filter="todo" aria-pressed="' + (activeFilter === 'todo') + '">To watch (' + unwatchedCount + ')</button>' +
+            '<button type="button" class="lh-tab' + (activeFilter === 'watched' ? ' is-active' : '') + '" data-sec-filter="watched" aria-pressed="' + (activeFilter === 'watched') + '">Watched (' + watchedCount + ')</button>' +
+          '</div></div>';
+        var gridHtml = filtered.length
+          ? '<div class="sec-grid sec-grid--dense">' + filtered.map(function (it) { return tileHtml(it, false); }).join('') + '</div>'
+          : '<p class="lh-card lh-muted sec-empty">No stories in this tab yet.</p>';
+        box.innerHTML = tabsHtml + gridHtml;
+      } else if (uiKit) {
+        var isWide = active.length <= 3;
+        var colsCls = isWide ? ('sec-grid--wide sec-grid--cols-' + active.length) : 'sec-grid--cols-4';
+        box.innerHTML = '<div class="sec-grid ' + colsCls + '">' +
+          active.map(function (it) { return tileHtml(it, isWide); }).join('') +
+          '</div>';
+      } else {
+        box.innerHTML = active.map(function (it) { return tileHtml(it, false); }).join('');
+      }
 
       var oldShelf = document.getElementById('completed-shelf');
       if (oldShelf && oldShelf.parentNode) oldShelf.parentNode.removeChild(oldShelf);
+    }
+
+    var cachedList = null;
+    if (uiKit) {
+      box.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-sec-filter]');
+        if (!btn || !cachedList) return;
+        activeFilter = btn.getAttribute('data-sec-filter') || 'all';
+        draw(cachedList);
+      });
+    }
+
+    loadList().then(function (list) {
+      cachedList = list;
+      draw(list);
     }).catch(function () {
-      box.innerHTML = '<p class="message-box">' + esc(o.failed || 'Sorry, this page did not load. Try refreshing the page.') + '</p>';
+      box.innerHTML = uiKit
+        ? '<p class="lh-card lh-muted sec-empty">' + esc(o.failed || 'Sorry, this page did not load. Try refreshing the page.') + '</p>'
+        : '<p class="message-box">' + esc(o.failed || 'Sorry, this page did not load. Try refreshing the page.') + '</p>';
+    });
+
+    window.addEventListener('pageshow', function () {
+      if (cachedList) draw(cachedList);
     });
   }
 
   /* While testing, hub pages with the kit's top bar say so. (Games show it in the stars bar.) */
   function showTesting() {
     if (!testing || document.querySelector('.kit-testing')) return;
-    var bar = document.querySelector('.topbar');
+    var bar = document.querySelector('.lh-topbar__group:last-child') ||
+      document.querySelector('.lh-topbar__inner') ||
+      document.querySelector('.topbar');
     if (!bar) return;
     var chip = document.createElement('span');
-    chip.className = 'kit-testing';
+    chip.className = isUiKitMode() ? 'lh-chip lh-chip--amber kit-testing' : 'kit-testing';
     chip.textContent = '🧪 Testing – stars not saved';
     bar.appendChild(chip);
   }

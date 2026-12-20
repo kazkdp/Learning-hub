@@ -6,7 +6,7 @@ Every game and page on the hub follows these rules, so hundreds of separately bu
 - Everything else is how the hub already works. If there's a good reason to change a rule, change it here, never in just one game.
 - The technical contract (stars.js, the safety line, `list.txt`, the checker) is in `AI-INSTRUCTIONS.md`. The research behind these rules is kept with Kas's project notes.
 
-Last updated: 18 Dec 2026.
+Last updated: 19 Dec 2026.
 
 ## 1. The hub frame: the same in every game
 
@@ -41,6 +41,12 @@ A child who has played one game already knows how every other game starts, shows
 - Chromebook first, and it must also work on tablets and phones. Laptop and tablet fit without scrolling; a phone held upright fits one screen where possible.
 - Plain words, British spelling.
 - Scores, skill numbers and percentages are for grown-ups only (the 👪 panel), never on the child's screen.
+
+## Shared UI Kit (`kit/ui.css`) 🔒
+- Every hub, book player, game chrome, and parent page must load `kit/ui.css?v=N` and set `<body data-mode="kid">` or `<body data-mode="parent">`.
+- Never invent page-local CSS for top bars, buttons, tabs, cards, status chips, toggles, or tables — compose exclusively from `.lh-*` classes shown in `kit/ui-kit.html`.
+- Never use `monospace` fonts for badges or progress labels; use `.lh-chip--neutral | sage | sky | amber`.
+- Keep page `<style>` blocks strictly for game-specific playfield mechanics and layout grids.
 
 ## 3. Starting and moving on
 
