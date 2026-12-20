@@ -96,7 +96,6 @@ const ladder = Ladder.create({
   stages: STAGE_LIST,
   words: { item: 'sum', items: 'sums', expert: 'Adding expert' },
   // rules: { gateTopNeed: 9 },   // only for two-choice games
-  // legacy: (oldSave) => ...     // only when replacing an older game
 });
 
 function nextItem() {
@@ -132,27 +131,10 @@ Pass `g.impulsive` and `g.ms` into `Stars.win`/`Stars.miss` and `ladder.result`.
 
 ## 6. What to hand back
 
-1. The page and its folder.
-2. Its line for `list.txt`: `Section | Group | Title | section/slug.html | emoji`.
-3. Its entry for `kit/curriculum.js`, so the hub knows where it sits in the school years (Claude or Kas adds it):
+1. The page and its own folder. Change nothing outside them.
+2. A short note: the section (Maths, Writing, Reading, Science, Geography, School Work, Story Time), the title and emoji, the school years it covers, and its stages (id, name, skill, school year each) or its cards.
 
-```js
-'section/slug.html': {
-  title: 'Name of the Game', emoji: '🧮', section: 'Maths',
-  pathway: 'maths-number',   // maths-number, maths-measure-data, english-writing, english-reading, science, geography
-  kind: 'ladder',            // ladder, deck, comprehension or standalone (RULES.md §9)
-  stageSource: 'section/slug.html',          // ladder: the file with STAGE_LIST
-  range: ['eyfs', 'y2'],
-  aet: ['aet-learn'],        // aet-comm, aet-social, aet-flex, aet-reg, aet-sensory, aet-indep, aet-pfa, aet-learn
-  summary: 'One sentence for grown-ups.',
-  stages: [                  // ladder only: the same ids, in the same order, as STAGE_LIST
-    { id: 'small', name: 'Small numbers', skill: 'Adding up', band: 'eyfs', ukCode: 'EYFS-N1', aet: ['aet-learn'], branch: 'adding',
-      homeTip: 'One off-screen thing a parent can do at home.' }
-  ]
-}
-```
-
-   `ukCode` must be a real code from `OBJECTIVES` in `kit/curriculum.js`. If none fits, say so and give the official DfE / NCETM statement: never invent one.
+Claude then registers it: the hub's contents (`list.txt`), its place in the curriculum map (`kit/curriculum.js`), `AGENTS.md`, the version numbers, the checks and publishing. A game may **read** anything in `kit/` (school bands and codes from `kit/curriculum.js`, the cast, the voice), but never changes those files; if it needs something new there, say what in the note.
 
 ## 7. Check it
 

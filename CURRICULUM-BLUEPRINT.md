@@ -66,8 +66,30 @@ Whenever a new chapter (KS1, KS2, Entry Level, KS3, or GCSE) is designed:
      - `stageSource` (for ladder games) or `deckSource` + `deckTotal` (for knowledge decks)
      - `ukCode` and `aet` tags on every stage (or game level for decks/standalones)
      - `prereqs` (it stays hidden from the child until these are met), `supersededBy` (the Parent Report suggests retiring it once a later game reaches this stage; only a grown-up retires it), and `feedsInto` (which next chapters it prepares for).
-   - The entry template is in `AI-INSTRUCTIONS.md` §6.
+   - Claude adds the entry when registering a game (template below).
 4. **Bump `?v=N` on `kit/curriculum.js`** (`node tools/bump-versions.mjs kit/curriculum.js`) and run `node tools/check-all.mjs`, which includes the curriculum check and the unit tests.
+
+---
+
+### Entry template (`GAMES` in `kit/curriculum.js`)
+
+```js
+'section/slug.html': {
+  title: 'Name of the Game', emoji: '🧮', section: 'Maths',
+  pathway: 'maths-number',   // maths-number, maths-measure-data, english-writing, english-reading, science, geography
+  kind: 'ladder',            // ladder, deck, comprehension, standalone or reading (RULES.md §9)
+  stageSource: 'section/slug.html',          // ladder: the file with STAGE_LIST
+  range: ['eyfs', 'y2'],
+  aet: ['aet-learn'],        // aet-comm, aet-social, aet-flex, aet-reg, aet-sensory, aet-indep, aet-pfa, aet-learn
+  summary: 'One sentence for grown-ups.',
+  stages: [                  // ladder only: the same ids, in the same order, as STAGE_LIST
+    { id: 'small', name: 'Small numbers', skill: 'Adding up', band: 'eyfs', ukCode: 'EYFS-N1', aet: ['aet-learn'], branch: 'adding',
+      homeTip: 'One off-screen thing a parent can do at home.' }
+  ]
+}
+```
+
+`ukCode` must be in `OBJECTIVES`; add a new official code there first (never invent one).
 
 ---
 

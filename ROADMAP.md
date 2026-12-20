@@ -19,7 +19,9 @@ Before other families use it: a privacy notice and the UK Children's Code. Befor
 - The curriculum goes up to GCSE, with a calmer look for older learners' chapters.
 - The hub never hides a game by itself; grown-ups retire games from the Parent Report.
 - Voices are recorded in advance (one warm en-GB voice), never generated while a child plays.
-- Claude leads the hub (shared files, rules, checks, publishing) as one ongoing thread, with Kas (20 Dec 2026). Other AIs build single games (`AGENTS.md`).
+- Claude leads the hub (shared files, rules, checks, publishing) as one ongoing thread, with Kas (20 Dec 2026). Usually Claude builds a game's first version and registers it, then Google AI Studio fills it out inside that game's files (`AGENTS.md`).
+- Keep it simple: no build step or publishing gate for now. A GitHub check that stops a broken change going live is one setting away, for the day other families use the hub.
+- Old progress doesn't need keeping while only his son uses the hub; rebuilt games needn't convert old saves.
 
 ## Open questions for Kas
 

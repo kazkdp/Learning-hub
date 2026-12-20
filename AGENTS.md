@@ -4,6 +4,18 @@ The Learning Hub is one website made of many separate games, built for autistic 
 It is live at https://kazkdp.github.io/Learning-hub/, and **whatever is on `main` is what children use**.
 Several AI agents work here at the same time, usually on different games. These rules stop us undoing each other's work.
 
+## The main rules (every AI)
+
+1. **The core is Claude's and Kas's.** Don't change these without Kas saying so in the chat: `kit/`, `tools/`, `index.html`, the section `index.html` pages, `my-stars.html`, `parent-report.html`, `list.txt`, and the rule files (`AGENTS.md`, `RULES.md`, `AI-INSTRUCTIONS.md`, `CURRICULUM-BLUEPRINT.md`, `ROADMAP.md`, `README.md`).
+2. **Work only in your game's own files** (table below). Read anything in the core (codes, cast, voice), but never change it to suit one game.
+3. **Need something in the core?** Say what and why in your reply; Claude adds it.
+4. **New game?** Build it in its own folder following `AI-INSTRUCTIONS.md`. Claude registers it (contents, curriculum map, versions) and publishes it.
+5. **Follow `RULES.md`.** 🔒 rules are Kas's own.
+
+**How a game usually comes together (Kas, 20 Dec 2026):** Claude builds the first version from Kas's idea and registers it; Google AI Studio then fills it out and improves it, inside that game's files.
+
+**Starting an AI Studio chat:** begin with "Follow AGENTS.md. Work only in `<the game's files>`." and pull from GitHub into AI Studio first.
+
 ## Read before you change anything
 
 | For | Read |
@@ -17,11 +29,9 @@ Several AI agents work here at the same time, usually on different games. These 
 
 Each rule lives in one of those files only. Don't copy rules here or into a game. `node tools/check-docs.mjs` (part of `check-all`) fails if a rule file names a file that doesn't exist.
 
-## Who looks after what
+## AI Studio's GitHub sync
 
-- **Claude leads the hub with Kas** (20 Dec 2026): the shared files (`kit/`, `tools/`, the home, section, My Stars and Parent Report pages), the rule files and publishing.
-- **Other AIs** (Google AI Studio, other chats) build or change one game at a time, following `AI-INSTRUCTIONS.md`. A change they need in a shared file is described to Kas and made by Claude, so two tools never edit the same shared file at once.
-- **Google AI Studio's GitHub sync:** pull from GitHub into AI Studio before every editing session. If the sync shows "changes in both", don't press Keep on AI Studio's side for a file you didn't change in AI Studio: that replaces the other agent's work.
+Pull from GitHub into AI Studio before every editing session. If the sync shows "changes in both", don't press Keep on AI Studio's side for a file you didn't change in AI Studio: that replaces the other agent's work.
 
 ## Working at the same time as other agents
 
@@ -61,7 +71,7 @@ Add a row when you add a game.
 - **Shared hub voice** → `kit/audio/`
 - **Every new game** → `<section>/<slug>.html` + one private folder `<section>/<slug>/` holding all of its own data, scripts, images, and audio. Deleting a game should only ever touch that HTML file, its private folder, `list.txt`, and `kit/curriculum.js`.
 - **Never cross-import another game's private folder** (enforced automatically by `tools/check-all.mjs`).
-- **Existing game HTML URLs stay unchanged** so saved `localStorage` progress keys are never broken.
+- **Keep a game's page address** where possible (saved progress is keyed by it; losing old progress is fine for now, `RULES.md` §11).
 
 ## Shared files: a change here reaches other games
 

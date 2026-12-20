@@ -98,7 +98,7 @@ Every game with stages uses the one ladder, so every game starts, moves on, find
 5. **A new idea he may not know yet** is marked `noJump`: placement never peeks into it.
 6. **The harder, more abstract kinds** come at the end, marked `fluent`.
 7. **Stairs or side skill:** leave stages as stairs unless later stages truly don't depend on it; then mark it `sidetrackable`.
-8. **Every stage has an id that never changes.** A stage added later slots in without moving anyone; old saves are carried over by a small `legacy` function, never to a stage higher than where the child was. The same ids are registered in `kit/curriculum.js` (§9).
+8. **Every stage has an id that never changes.** A stage added later slots in without moving anyone. The same ids are registered in `kit/curriculum.js` (§9). A rebuilt game doesn't need to carry old saves over: losing old progress is fine for now (Kas, 20 Dec 2026).
 9. **Simulate pretend children before publishing** (always right; 9, 8 and 7 in 10; knows the first few stages; a beginner; one tapping at random): the random tapper stays at the start, a beginner stays at the start, a capable child is placed within about 40–50 items (10–15 minutes), and the harder kinds wait for different days. Keep the scripts outside the repo.
 
 ## 5. Showing how (demos)
@@ -196,7 +196,7 @@ Every live page is registered in `kit/curriculum.js` (rules for that in `CURRICU
 
 - Progress is saved in the browser on the device, in one record (`learninghub:v1`) owned by `kit/store.js`. Nothing is sent anywhere.
 - Games save only through `Stars.win / miss / done / save / load` (or the ladder). No `localStorage`, cookies or storage of their own.
-- Every stage and every fixed question has an id that never changes; existing page addresses never change (saved progress is keyed by them).
+- Every stage and every fixed question has an id that never changes. Keep page addresses where possible (saved progress is keyed by them). For now old progress doesn't need keeping (Kas, 20 Dec 2026: only his son uses the hub); once other families use it, it must be kept.
 - No personal details in games: no names typed in and kept, no photos, no location. Any child-typed notes stay in the 👪 panel.
 - Nothing from another site that tracks (§2.10).
 - Built so parent accounts and selling access can come later without touching the games: only `kit/store.js`, `kit/stars.js`, `kit/kit.js` and the grown-ups pages change (`ROADMAP.md`).
