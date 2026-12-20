@@ -147,6 +147,7 @@ Every game with stages uses the one ladder, so every game starts, moves on, find
 
 - 🔒 Teach something real. Facts must be true and checked; leave out anything unclear. Keep it at a level a primary-school child understands.
 - 🔒 No fun facts after each right answer: they pull the child away from what they are doing (Kas, 22 Nov 2026). After a right answer: the star, the picture reacts, then on to the next. Where finding something out *is* the task, the answer stays: it is the reward.
+- 🔒 After a puzzle, only a few words ("Well done!", "That's it."), never an explanation such as "The bit that repeats is…". A short reason shows only when the answer is given after misses (Kas, 15 Dec 2026, Patterns).
 - 🔒 Story questions: about 80% right first time, and only things that are definitely in the story. Full rules: `story-time/AI-INSTRUCTIONS.md`.
 - 🔒 A class book's page only asks about that book, never another one (School Work, Kas, Nov 2026).
 - Choice where it costs nothing: let the child pick the world, the box, the picture.
