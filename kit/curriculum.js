@@ -148,7 +148,9 @@
     'DfE-Y2-M-Coin':{ code: 'DfE-Y2-M-Coin',framework: 'DfE NC',      band: 'y2',     preKsStd: 6, title: 'Combine UK coins to make values up to £2 and solve simple shopping totals' },
     'DfE-Y2-M-Stat':{ code: 'DfE-Y2-M-Stat',framework: 'DfE NC',      band: 'y2',     preKsStd: 6, title: 'Interpret and construct tally charts, pictograms and simple bar charts' },
     'DfE-Y3-M-Stat':{ code: 'DfE-Y3-M-Stat',framework: 'DfE NC',      band: 'y3',     title: 'Solve one-step and two-step questions such as "How many more?" and "How many fewer?" using bar charts, pictograms and tables' },
+    'DfE-Y1-M-Pat': { code: 'DfE-Y1-M-Pat', framework: 'DfE NC',      band: 'y1',     preKsStd: 5, title: 'Recognise, copy and continue repeating patterns with objects, shapes and pictures' },
     'DfE-Y2-M-Pat': { code: 'DfE-Y2-M-Pat', framework: 'DfE NC',      band: 'y2',     preKsStd: 6, title: 'Order and arrange combinations of objects and numbers in repeating & growing patterns' },
+    'DfE-Y3-M-Seq': { code: 'DfE-Y3-M-Seq', framework: 'DfE NC',      band: 'y3',     title: 'Find terms far along a pattern, missing numbers and the rule of simple number machines' },
     'NCETM-3NPV-2': { code: 'NCETM-3NPV-2', framework: 'NCETM RtP',   band: 'y3',     title: 'Recognise the place value of each digit in three-digit numbers (hundreds, tens, ones)' },
     'NCETM-3AS-1':  { code: 'NCETM-3AS-1',  framework: 'NCETM RtP',   band: 'y3',     title: 'Use part-whole bar models and number complements to calculate totals accurately' },
     'DfE-Y3-M-Time':{ code: 'DfE-Y3-M-Time',framework: 'DfE NC',      band: 'y3',     title: 'Tell and write time from analogue and 12-hour digital clocks using am and pm' },
@@ -436,12 +438,31 @@
       emoji: '🧩',
       section: 'Maths',
       pathway: 'maths-measure-data',
-      kind: 'standalone',
+      kind: 'ladder',
+      stageSource: 'maths/patterns/stages.js',
       range: ['eyfs', 'y3'],
       ukCode: 'DfE-Y2-M-Pat',
       aet: ['aet-flex', 'aet-learn'],
       nextChapter: 'Sequences & Rules (Year 4–KS3)',
-      summary: 'Visual, repeating, growing, mirror and number patterns across trains, necklaces, tiles and machines (EYFS–Y3 + cognitive flexibility).'
+      summary: 'Repeating, size, tile, growing, turning, mirror and number patterns in 16 stages, each mixing trains, necklaces, tiles, blocks and machines; then what is missing, the wrong one, the bit that repeats, far along and number machines (EYFS–Y3 + cognitive flexibility).',
+      stages: [
+        { id: 'copy', name: 'Copy the pattern', skill: 'Copying patterns', band: 'eyfs', ukCode: 'EYFS-NP1', aet: ['aet-learn'], branch: 'repeat', homeTip: 'Make a short line of two kinds of toys (car, block, car, block) and ask him to make one the same.' },
+        { id: 'next', name: 'What comes next?', skill: 'What comes next', band: 'eyfs', ukCode: 'EYFS-NP1', aet: ['aet-learn'], branch: 'repeat', homeTip: 'Line up spoons and forks in turn and stop: what comes next?' },
+        { id: 'carry', name: 'Carry on the pattern', skill: 'Carrying on patterns', band: 'eyfs', ukCode: 'EYFS-NP1', aet: ['aet-learn'], branch: 'repeat', homeTip: 'Start a bead or Lego pattern and let him carry it on to the end.' },
+        { id: 'three', name: 'Bits of three', skill: 'Bits of three', band: 'y1', ukCode: 'DfE-Y1-M-Pat', aet: ['aet-learn'], branch: 'repeat', encompasses: ['next', 'carry'], homeTip: 'Clap, clap, stamp. Clap, clap, stamp. Can he carry on the sound pattern?' },
+        { id: 'size', name: 'Small and big', skill: 'Size patterns', band: 'y1', ukCode: 'DfE-Y1-M-Pat', aet: ['aet-learn'], branch: 'size', homeTip: 'Line up cups or toys small, big, small, big, or order three towers from shortest to tallest.' },
+        { id: 'tiles', name: 'Across and down', skill: 'Tile patterns', band: 'y1', ukCode: 'DfE-Y1-M-Pat', aet: ['aet-learn', 'aet-flex'], branch: 'tiles', homeTip: 'Look for patterns on floor tiles, brick walls or a chessboard: what repeats across, and down?' },
+        { id: 'long', name: 'Bits of four and five', skill: 'Longer patterns', band: 'y2', ukCode: 'DfE-Y2-M-Pat', aet: ['aet-learn'], branch: 'repeat', encompasses: ['three'], homeTip: 'Make a longer pattern (red, red, blue, blue) and stop half-way through a bit.' },
+        { id: 'count', name: 'Counting patterns', skill: 'Counting patterns', band: 'y2', ukCode: 'DfE-Y2-M-Pat', aet: ['aet-learn'], branch: 'number', homeTip: 'Count in 2s on the stairs, or in 10s with coins, and stop: what number comes next?' },
+        { id: 'grow', name: 'Growing patterns', skill: 'Growing patterns', band: 'y2', ukCode: 'DfE-Y2-M-Pat', aet: ['aet-learn'], branch: 'grow', homeTip: 'Build towers of 1, 2 and 3 blocks: how big is the next one?' },
+        { id: 'turns', name: 'Turns and flips', skill: 'Turns and flips', band: 'y2', ukCode: 'DfE-Y2-M-Pat', aet: ['aet-flex'], branch: 'turns', homeTip: 'Turn a toy a quarter turn at a time: where will it point next?' },
+        { id: 'mirror', name: 'Mirror pictures', skill: 'Mirror pictures', band: 'y2', ukCode: 'DfE-Y2-M-Pat', aet: ['aet-flex'], branch: 'turns', homeTip: 'Fold a painted paper in half to make a mirror picture, or finish half a face drawn by you.' },
+        { id: 'missing', name: 'What is missing?', skill: 'Finding what is missing', band: 'y2', ukCode: 'DfE-Y2-M-Pat', aet: ['aet-learn'], branch: 'detective', homeTip: 'Make a pattern, hide one piece while he looks away, and ask what is missing.' },
+        { id: 'wrong', name: 'Spot the wrong one', skill: 'Spotting the wrong one', band: 'y2', ukCode: 'DfE-Y2-M-Pat', aet: ['aet-learn'], branch: 'detective', homeTip: 'Make a pattern with one piece wrong and ask him to find and fix it.' },
+        { id: 'repeat', name: 'Which bit repeats?', skill: 'Finding the bit that repeats', band: 'y2', ukCode: 'DfE-Y2-M-Pat', aet: ['aet-learn', 'aet-flex'], branch: 'repeat', homeTip: 'Point to a pattern on clothes or wallpaper: which bit repeats? Make the same pattern with other things.' },
+        { id: 'far', name: 'Far along the pattern', skill: 'Far along a pattern', band: 'y3', ukCode: 'DfE-Y3-M-Seq', aet: ['aet-learn'], branch: 'grow', homeTip: 'Red, blue, red, blue: what colour is the 10th one? Check by making it.' },
+        { id: 'machine', name: 'Number machines', skill: 'Number machines', band: 'y3', ukCode: 'DfE-Y3-M-Seq', aet: ['aet-learn', 'aet-flex'], branch: 'number', homeTip: 'Play "I am a machine": he says a number, you add 2 and say it back. Can he guess your rule?' },
+      ]
     },
 
     'maths/tally-charts.html': {
@@ -2429,7 +2450,7 @@
   }
 
   var api = {
-    version: 14,
+    version: 15,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
