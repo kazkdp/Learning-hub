@@ -35,9 +35,9 @@ Mapped alongside the 4 statutory **Preparing for Adulthood (PfA)** pillars (*Ind
 
 | Branch ID | AET Branch | PfA Pillar | How the Hub Tracks & Builds It |
 |---|---|---|---|
-| `aet-comm` | **Social Communication** | Community Inclusion | *Sentence Studio*, *Describing Studio*, *Ask & Find Out*, *Story Time* |
-| `aet-social` | **Social Interaction & Perspective** | Community Inclusion | *Reading Detective* (feelings/motives), *Story Time*, *School Work*, *Ask & Find Out* |
-| `aet-flex` | **Flexibility & Information Processing** | Employment & Study | *Now & Next* visual schedule, mixed-rule switching (*More or Less*, *Patterns*, *Time Studio* quarter-to/elapsed) |
+| `aet-comm` | **Social Communication** | Community Inclusion | *Sentence Studio*, *Describing Studio*, *Story Time* |
+| `aet-social` | **Social Interaction & Perspective** | Community Inclusion | *Reading Detective* (feelings/motives), *Story Time*, *School Work* |
+| `aet-flex` | **Flexibility & Information Processing** | Employment & Study | *Today's Plan* visual schedule, mixed-rule switching (*More or Less*, *Patterns*, *Time Studio* quarter-to/elapsed) |
 | `aet-reg` | **Emotional Regulation & Pacing** | Good Health | Calm pacing metrics & non-punitive anti-rapid-tap pauses (`kit/guard.js`) across all games |
 | `aet-sensory` | **Sensory Processing & Access** | Good Health | *Sensory Profile* adjustments (0.85× voice, extra-calm visuals, shorter sittings, spacious text, Reading Ruler) |
 | `aet-indep` | **Independence & Community Life** | Independent Living | *UK Coins & Shopping*, *Time Studio* (analogue, digital, 24h), exact fetching/counting |
@@ -58,19 +58,16 @@ Whenever a new chapter (KS1, KS2, Entry Level, KS3, or GCSE) is designed:
    - Look up the exact DfE Programme of Study statement, **NCETM Ready-to-Progress** code (Maths), Pre-KS Standard 1–6, Functional Skills statement, or AQA/Edexcel GCSE topic code.
    - Add any new official codes to `OBJECTIVES` in `kit/curriculum.js`.
 2. **Design SEND Concrete → Pictorial → Abstract (CPA) steps:**
-   - One calm visual model per stage, gradual prompt fading, zero timers or buzzers (`DESIGN-RULES.md`).
+   - One calm visual model per stage, gradual prompt fading, zero timers or buzzers (`RULES.md`).
    - For **KS3 & GCSE chapters**, go beyond simple multiple choice where appropriate: include calm scaffolded **constructed responses** (number/expression keypad, plotting on axes, balance-scale steps, matching method steps).
 3. **Wire the chapter into `kit/curriculum.js`:**
    - Add it to `PATHWAYS` (`live: true`) and `GAMES` with:
+     - `kind`: `ladder`, `deck`, `comprehension`, `standalone` or `reading` (`RULES.md` §9)
      - `stageSource` (for ladder games) or `deckSource` + `deckTotal` (for knowledge decks)
      - `ukCode` and `aet` tags on every stage (or game level for decks/standalones)
-     - `prereqs` (when it auto-unlocks), `supersededBy` (when earlier games move to the Completed shelf), and `feedsInto` (which next chapters it prepares for).
-4. **Bump `?v=N` on `kit/curriculum.js`** if changed, and run the automated checks:
-   ```bash
-   node tools/check-curriculum.mjs
-   node --test tools/test-core.mjs
-   node tools/check-all.mjs
-   ```
+     - `prereqs` (it stays hidden from the child until these are met), `supersededBy` (the Parent Report suggests retiring it once a later game reaches this stage; only a grown-up retires it), and `feedsInto` (which next chapters it prepares for).
+   - The entry template is in `AI-INSTRUCTIONS.md` §6.
+4. **Bump `?v=N` on `kit/curriculum.js`** (`node tools/bump-versions.mjs kit/curriculum.js`) and run `node tools/check-all.mjs`, which includes the curriculum check and the unit tests.
 
 ---
 

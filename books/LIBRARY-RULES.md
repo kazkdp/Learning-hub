@@ -37,7 +37,7 @@ books/
 ## 2. Strict Visual & Prose Rules (SEND & Autism Design)
 
 1. **Never bake text into illustrations.** Every `art/p01.webp`…`pNN.webp` file must be a clean, uncluttered, text-free illustration. Story prose always renders in the dedicated calm reading panel underneath so font size, line spacing, Reading Ruler, and word-tap phonics work reliably on every screen.
-2. **Upfront predictability (`DESIGN-RULES.md` §2).** Always display the exact page position (`Page 1 of N`) from the first page. Never add surprise scored quizzes, timers, countdowns, or UK year-group badges (`EYFS`, `Year 1`, etc.) on the child's Library shelf or reader screen.
+2. **Upfront predictability (`RULES.md` §3).** Always display the exact page position (`Page 1 of N`) from the first page. Never add surprise scored quizzes, timers, countdowns, or UK year-group badges (`EYFS`, `Year 1`, etc.) on the child's Library shelf or reader screen.
 3. **Literal-first, concrete British English.** Use UK spelling (*colour*, *favourite*, *mum*, *lorry*, *biscuit*), concrete literal descriptions, and calm, predictable sentence structures matched explicitly to one UK curriculum band (`eyfs`, `y1`, `y2`, `y3`, or `y4`).
 4. **Default = Read Myself (NO Echo Mode).** Every page opens calm and silent so the child reads at their own pace.
    - Tapping any word once plays its single-word British clip and silently logs it as a word tapped for help (grown-ups only).

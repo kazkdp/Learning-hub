@@ -1,0 +1,240 @@
+# Learning Hub – the rules
+
+The one rulebook for how every page on the hub looks, teaches, helps, rewards and saves. It covers what the child and the grown-ups see. The code for building a game (scripts, calls, file layout) is in `AI-INSTRUCTIONS.md`; how agents work in the repo is in `AGENTS.md`.
+
+- 🔒 = Kas's own rule. Don't change it or work around it without asking him.
+- Everything else is how the hub works today. To change a rule, change it here (and the code), never in just one game.
+- Where this file and the code disagree, the code is wrong or this file is out of date: fix one of them in the same commit.
+- The research behind these rules is in Kas's project notes (`claude/research.md`). Don't research autism, SEND or learning design again unless it isn't covered there.
+
+Last updated: 20 Dec 2026.
+
+## 1. Who it's for
+
+Built for autistic and SEND learners: Kas's son first (10, Chromebook), then his class and other children, and 🔒 a paid product one day (Kas, 20 Dec 2026). Children may be on a Chromebook, tablet or phone. School order, UK curriculum, British English.
+
+## 2. The frame: the same in every game
+
+A child who has played one game already knows how every other game starts, shows, helps, rewards and ends.
+
+1. **Top bar.** `kit/stars.js` draws it: Home, section, game name, ⭐ total and the gold charge bar. Nothing else is fixed to the top of the screen.
+2. **The same flow.** Start card → for a new kind of puzzle, the New-kind card and a Watch-me demo → one item at a time → at the end of a sitting, `Stars.done()` and the end card → Keep going.
+3. **The same words.** Copy these exactly:
+   - Start card: one big **Start** button (it also lets sound and voice play).
+   - New kind: **✨ New kind of puzzle!**, the stage name, one line saying what's new, then "Stage N of *[number of stages]*. Watch me do the first one."
+   - Demo banner: **👀 Watch me – this is a demo** / "You don't need to press anything yet".
+   - After the demo: "That's how you do it. Now it's your turn!" and a big **Your turn →** button.
+   - Harder version of a kind already learned: **⬆️ Next stage!** and one line saying what's new.
+   - End of sitting: "That's *[N] [sums / questions / sentences]*! 🎉 Have a rest, or keep going." with **Keep going**.
+   - Top of the game: one "*[Name]* expert! 🏆" card, then it carries on.
+4. **The same feedback.** Right first time: the hub's star or charge flies and chimes (no fanfare of the game's own when the hub plays one). Wrong: a soft sound, a small wobble, and the wrong choice greys out. No buzzer, no "Wrong!", no red crosses.
+5. **The same help** (§6).
+6. **The same grown-ups button 👪** in a corner away from the play area. It opens only with a press-and-hold of about a second (`data-grownups`), so a child can't change his stage with one tap (22 Nov 2026: that is how Addition's stage 5 was reached). Contents in §10.
+7. **The same voice and sound.** One warm en-GB voice (pre-recorded clips, with the browser's en-GB voice as fallback), played through `Kit.speak()` so the Sensory Profile's voice speed applies. Soft sounds; one sound on/off that follows the shared `sounds` setting; "reduce motion" is respected.
+8. 🔒 **The same characters** (Kas, 28 Nov 2026: one Ollie). Ollie the owl is the guide in every game: he does the demos, introduces new kinds and celebrates at the end. There is one Ollie, drawn once in `kit/ollie.js`; never draw a new one. Leo, Maya, Milo the cat and Rex the dog are the cast for scenes, drawn once in `kit/art/`.
+9. **The same saving.** Only through `Stars.*` and the ladder (§11).
+10. 🔒 **No links off the site.** No links to YouTube, Storyline Online or anywhere else. The one exception is Read Along on the home page, which opens Google's Read Along (Kas, 15 Dec 2026); don't switch it off, and don't add others. Credits are plain text. Videos play inside the page in the hub's locked player.
+
+**What may differ between games:** the art and setting (within §3), the puzzle mechanics, the number of stages and levels.
+
+## 3. Look and feel
+
+- 🔒 Premium but calm: plain backgrounds, few colours, not much happening at once, and the objects themselves drawn really well. Too bright or busy distracts.
+- 🔒 Only one thing on screen telling the child what to do, placed where they are looking.
+- One thing moving at a time. Movement slow and smooth enough to follow; nothing whizzing or flashing.
+- Big targets: at least 48px; keypads and main buttons 52px or more. Works with touch, mouse and keyboard.
+- Chromebook first (1366×650), and it must also work on tablets and phones, upright and sideways. Laptop and tablet fit without scrolling; a phone held upright fits one screen where possible; buttons are never out of reach.
+- Plain words, British spelling.
+- Scores, percentages, school years and skill numbers are for grown-ups only, never on the child's screen.
+
+### The shared UI kit 🔒
+
+- Every hub page, book player, game chrome and grown-ups page loads `kit/ui.css` and sets `<body data-mode="kid">` or `<body data-mode="parent">`.
+- Never invent page-local CSS for top bars, buttons, tabs, cards, status chips, toggles or tables: build them from the `.lh-*` classes shown in `kit/ui-kit.html`.
+- No `monospace` fonts for badges or progress labels; use `.lh-chip--neutral | sage | sky | amber`.
+- A page's own `<style>` is only for its playfield and layout.
+- Today the home, section, My Stars, Parent Report and Library pages are on the kit. Games still use `kit/kit.css` and move over when they are next worked on (`ROADMAP.md`).
+
+## 4. Starting and moving on
+
+- 🔒 A very gradual start. A child who has never met the topic must be able to start and succeed from the first screen.
+- 🔒 Inside a stage, make it harder through the content (bigger numbers, more colours, longer bits, more pieces), not with new kinds of question.
+- 🔒 New kinds of puzzle come slowly, with plenty of levels of each before the next new kind. The harder kinds (what's missing, spot the wrong one, find the mistake) come near the end of the game.
+- 🔒 Don't move on until the child is confident. A child who is clearly getting it moves faster.
+- 🔒 Aim for about 80% right first time. Every game moves on at about 80% (8 of the last 10; two-choice questions 9 of 10, because guessing alone gets half right). Fluency comes from variety and reviews, not a higher bar.
+- 🔒 **Autistic children first: fluency before anything abstract** (Kas, 22 Nov 2026). Follow the school order, but stretch it out: the concrete basics take a long time and must be fluent (right across many different pictures, characters and sittings) before anything harder or more abstract. When a child is ready to move, move *sideways* first (new pictures, characters, places, longer versions of the same thing) before *up*. Topics autistic children find especially hard come very late, one at a time, with the picture showing the meaning. In English: names long before he/she/they, and I/you last; plurals by counting things you can see long before the "belongs to" apostrophe (Rex's bone); tense only when the picture shows the time; mixing look-alikes (dogs / dog's) at the very end. A quick start may skip only what the child already does well; it never jumps into a new, harder kind.
+- 🔒 **Harder kinds open by themselves, only when he's fluent** (Kas, 22 Nov 2026). No grown-up switch: when the child is fluent at what comes before, the next harder kind is introduced slowly (its own card and demo, lots of small steps) and he gets plenty of time to become fluent with it before anything else new.
+- 🔒 Show the same idea on different things (a pattern on a train, a necklace, tiles…) so the child learns the idea, not one picture.
+
+### The ladder (`kit/ladder.js`)
+
+Every game with stages uses the one ladder, so every game starts, moves on, finds a child's level and comes back the same way. The game draws the puzzles and plays its demo; the ladder decides what comes next and keeps the saved progress. The numbers live in `Ladder.RULES`; a game passes only what differs.
+
+| Rule | What the ladder does |
+|---|---|
+| Steps | Each stage has 3–4 steps; each step changes one thing (bigger numbers, more parts, less help) |
+| Harder step | The first 2 at a step right first time, or 4 of the last 5 |
+| Easier step | 2 misses in a row → one step easier; one slip holds steady |
+| Next stage | At the top step: the first 5 there all right first time, or 8 of the last 10 and the last one right. A stage can set its own `gateNeed` (two-choice: 9) |
+| Finding his level | After the first 2 right at a step, up to 3 "peek" items from the **next stage only**. 3 right → he slides into that stage one step below its top. A missed peek costs nothing, sends him straight back and stops peeks for the rest of the sitting. Never peeks into a stage marked `noJump` or `fluent` |
+| Starting point | The ladder records where he started ("Started vs Now" in the Parent Report) only once his place has settled: a missed peek, 2 misses at a stage, or a first full sitting |
+| Harder kinds | A stage marked `fluent` opens by itself only when the stage before is passed, 8 of his last 10 reviews are right, he has played the stage before on 3 different days, and nothing is stuck. Until then he keeps practising, with a review every 2nd item |
+| Stuck on a foundation | Stages are "stairs" by default: after 8 items below 65% he stays, drops to the easiest step, gets easy wins, and the Parent Report shows a coaching note. The note clears at 75% or when he passes |
+| Stuck on a side skill | A stage marked `sidetrackable` (later stages don't depend on it): after 7 items below 65% he moves on and the tricky stage comes back as a priority review every 3rd item, until 4 of 5 right across 2 days |
+| Warm-ups | 2 easier items at the start of every visit, never a kind he hasn't been shown |
+| Reviews | 1 earlier stage after every 4 items, chosen by spaced repetition (1, 3, 7, 21, 60 days). Passing a higher stage in the same branch (`encompasses`) pushes the lower ones' reviews back 14 days |
+| Don't count | Warm-ups and reviews give stars but don't move the level. A right answer after a hint (`prompted`) or with help (`assisted`) is recorded as supported and never moves him up |
+| Demo again | After 3 misses in a row (once a sitting), plus one easy win |
+| Rapid tapping | Items flagged `impulsive` by the tap guard (§6) never move the level |
+| Sitting | The Sensory Profile's length (5, 8 or 10 items; default 10), then `Stars.done()` and the end card |
+| Expert | After the last stage: one Expert card, then it carries on with reviews |
+
+### Writing a game's ladder
+
+1. **Stage 1 is the very simplest thing**, which a child who has never met the topic can do from the first screen (How many balls? 1 + 1. "Leo is jumping.").
+2. **One new idea per stage**, in school order, stretched out: things to see and move first, then pictures, then numbers and symbols only.
+3. **Inside a stage, 3–4 steps**, each changing one thing: bigger numbers, more parts, or less help (coloured → plain, pictures → none, a reminder → none). Give each step a plain `note` for the 👪 panel.
+4. **The same idea with bigger numbers** is its own stage marked `same`: the "⬆️ Next stage!" card, no new demo.
+5. **A new idea he may not know yet** is marked `noJump`: placement never peeks into it.
+6. **The harder, more abstract kinds** come at the end, marked `fluent`.
+7. **Stairs or side skill:** leave stages as stairs unless later stages truly don't depend on it; then mark it `sidetrackable`.
+8. **Every stage has an id that never changes.** A stage added later slots in without moving anyone; old saves are carried over by a small `legacy` function, never to a stage higher than where the child was. The same ids are registered in `kit/curriculum.js` (§9).
+9. **Simulate pretend children before publishing** (always right; 9, 8 and 7 in 10; knows the first few stages; a beginner; one tapping at random): the random tapper stays at the start, a beginner stays at the start, a capable child is placed within about 40–50 items (10–15 minutes), and the harder kinds wait for different days. Keep the scripts outside the repo.
+
+## 5. Showing how (demos)
+
+- 🔒 Every new kind of puzzle gets a big, centred "✨ New kind of puzzle!" card, never tucked at the side.
+- 🔒 Then a demo that plays by itself and is obviously a demo: the blue Watch-me banner, a pretend finger (or Ollie) doing a small, easy example, and the voice saying each step. Nothing to press to start it; taps are ignored while it plays.
+- Then the green "your turn" banner and the big **Your turn →** button.
+- A harder version of a kind already learned (a stage marked `same`) gets only the "⬆️ Next stage!" card.
+- The demo plays again after 3 misses in a row, and grown-ups can replay it from the 👪 panel.
+
+## 6. Mistakes, help and the tap guard
+
+- Never punish: no buzzer, no "Wrong!", no red crosses, no lost stars or levels for one slip. Every attempt gets a friendly response.
+- The wrong choice greys out or wobbles back, so the same mistake can't be repeated.
+- Help comes in steps, and the answer is never the first help:
+  1. Nothing tapped for about 9–15 seconds: gently pulse where to look and say the question again (the item is then recorded as `prompted`).
+  2. After a miss: a short tip saying where to look.
+  3. After 2–3 misses: the right part of the picture, or the right card, glows.
+  4. After 3–5 misses on the same thing: it's shown or done for the child, and play carries on.
+- Design out guessing: shuffle answer positions; make wrong answers about as long as the right one (the longest answer mustn't be a clue); make "tap everything" fail (in Addition stage 2, one ball too many and they all bounce back out).
+- **Next** appears only once it's solved, and play moves on by itself after about 2 seconds.
+- **The tap guard** (`kit/guard.js`) on every choice game: taps in the first half-second of a new item and for 0.7 s after a miss are ignored; 3 taps on different choices within 1.4 s, or 3 answers in a row under 0.6 s, pause play calmly ("Slow down — let's look together") and mark the item `impulsive`: no stars, no effect on the level or the grown-ups' figures. 3 misses in a row on the same position (always the left button) signal the game to add a clearer visual cue.
+
+## 7. Stars
+
+🔒 Stars measure effort, not taps (Kas, 20 Dec 2026: one star per right answer gave his son thousands of stars a week).
+
+- Only `kit/stars.js` gives stars. Games make exactly one `Stars.win` (right first time) or `Stars.miss` (wrong first time) per item, and call `Stars.done()` at the end of a sitting or story. No stars, points, coins, streaks or win sounds of the game's own.
+- **Effort points:** each right-first-time answer earns points by how hard it is; every 100 points is one ⭐, and the rest waits in the gold charge bar (carried across games and days). Points come from the stage's school band in `kit/curriculum.js`:
+
+| Band | Points per right answer | About |
+|---|---|---|
+| Below Reception (`pre-ks`), Reception (`eyfs`) | 35–40 | 3 right answers = 1 ⭐ |
+| Year 1–2 | 60–75 | 3 right answers = 2 ⭐ |
+| Year 3–4 | 100–115 | 1 ⭐ each |
+| Year 5–6, Entry level, KS3 | 135–170 | 1½ ⭐ each |
+| GCSE | 185–200 | 2 ⭐ each |
+
+- Warm-ups and reviews earn a little less (×0.85), placement peeks a little more (×1.25), a right answer after a hint ×0.75, with full help or flagged `impulsive` nothing.
+- **Finishing a sitting** adds a bonus (50–150 points by how hard the work was), the same for a 5-, 8- or 10-item sitting, so a shorter Sensory Profile sitting never earns less. **Finishing a story** adds 100 (150 for 6 or more questions), once a day per story.
+- A question from a fixed list carries an id, so it pays once a day.
+- More than 30 wins in a minute is a bug, not a child: not counted.
+- Skill names: 3–12 per game, one per kind of question, plain words a parent understands. Where two games practise the same skill, use the same name. Names in use are in §14.
+
+## 8. Content
+
+- 🔒 Teach something real. Facts must be true and checked; leave out anything unclear. Keep it at a level a primary-school child understands.
+- 🔒 No fun facts after each right answer: they pull the child away from what they are doing (Kas, 22 Nov 2026). After a right answer: the star, the picture reacts, then on to the next. Where finding something out *is* the task, the answer stays: it is the reward.
+- 🔒 Story questions: about 80% right first time, and only things that are definitely in the story. Full rules: `story-time/AI-INSTRUCTIONS.md`.
+- 🔒 A class book's page only asks about that book, never another one (School Work, Kas, Nov 2026).
+- Choice where it costs nothing: let the child pick the world, the box, the picture.
+- Never the same puzzle twice in a row; mix the kinds; easy kinds come back between harder ones.
+- Make the answer the reward where possible: the box opens, the scene reacts, the reason fixes the problem.
+- Where it fits, end a sitting with something to do in real life.
+
+## 9. Kinds of activity and the curriculum map
+
+Every live page is registered in `kit/curriculum.js` (rules for that in `CURRICULUM-BLUEPRINT.md`). It is one of these kinds:
+
+| Kind | What it is | Moving on | Examples |
+|---|---|---|---|
+| `ladder` | Stages in school order | `Ladder.create` (§4); stage ids registered 1-to-1 | Addition, Sentence Studio, Time Studio |
+| `deck` | A topic to explore and remember | `Ladder.createDeck`: spaced repetition, no stages | Solar System, Habitats, World Explorer |
+| `comprehension` | Stories with questions | Child picks the story; never locked behind stages | Story Time, Reading Detective, School Work |
+| `standalone` | A game with its own levels, not yet on the ladder | Its own, with the same numbers where they fit | Patterns, Tallies and Bar Charts |
+| `reading` | Picture books to read | No questions or scores (`books/LIBRARY-RULES.md`) | Library |
+
+- **Stories:** every story carries a school band, and every question one of five skill tags: `literal`, `sequence`, `feelings`, `why`, `evidence`. A child is only reported secure at a band from stories he has actually read at that band (6 or more independent answers at 80%).
+- **Unlocking:** a chapter with `prereqs` stays hidden from the child until he reaches them (Place Value & Bar Models: Addition stage 6).
+- **Retiring:** the hub never hides a game by itself. When a game is mastered (ladder: expert on 2 different days with nothing stuck; deck: every card mastered) or a later game takes over (More or Less once Addition reaches stage 8), the Parent Report suggests **Ready to retire**. Only a grown-up retires it; a retired or locked game is completely hidden from the child, its history kept and restorable.
+
+## 10. Grown-ups
+
+**The 👪 panel in each game**, in this order:
+
+1. Where the child is, in plain words ("Stage 4 of 12: Take just enough — step 2 of 3: sums up to 8").
+2. Right first time in the last 10, and by skill.
+3. The moving-on rule with progress ("7 of the last 10 – needs 8") and when the next harder kind will open. Ladder games get 1–3 from `ladder.panel()`.
+4. Move to any stage; easier / harder step.
+5. Show how to play (replays the demo).
+6. Sounds on/off and voice on/off.
+7. Start again from stage 1: tap twice; stars are kept.
+
+**Hub-wide, in My Stars › For grown-ups and the Parent Report** (both press-and-hold):
+
+- **Parent Report:** everyday view (this week, Started vs Now, newly learned, tricky right now, teach next, ready to retire, kitchen-table tips) and a printable School / SENCO summary with the UK codes and autism (AET) profile. The child's name is typed for printing only, never stored.
+- **Today's Plan:** 1–6 activities in order for today or each weekday, with an optional time budget (15, 20, 30 or 45 minutes) that the hub turns into sittings, rounds or stories; the child never sees minutes or timers. It ticks off by itself as each sitting finishes. **Focus Lock** (optional) keeps the child to the plan in order with calm "Next up" cards, then opens free choice after "All done for today!". With no plan, nothing shows and the child has free choice.
+- **Sensory Profile:** voice speed (0.85× or 1×), sitting length (5, 8 or 10), extra-calm visuals (no flying stars or animations), spacious text, reading ruler. Supports are reported as access supports, never as a lower level.
+- **Chapters:** Auto, Keep active, Retired or Locked for each game (§9).
+- **🧪 Testing on this device:** 3 hours where nothing is saved; the bar says "Testing". A sitting that slipped through can be removed.
+- **Backups and Sync Codes** to move progress between devices.
+
+## 11. Saving, privacy and later accounts
+
+- Progress is saved in the browser on the device, in one record (`learninghub:v1`) owned by `kit/store.js`. Nothing is sent anywhere.
+- Games save only through `Stars.win / miss / done / save / load` (or the ladder). No `localStorage`, cookies or storage of their own.
+- Every stage and every fixed question has an id that never changes; existing page addresses never change (saved progress is keyed by them).
+- No personal details in games: no names typed in and kept, no photos, no location. Any child-typed notes stay in the 👪 panel.
+- Nothing from another site that tracks (§2.10).
+- Built so parent accounts and selling access can come later without touching the games: only `kit/store.js`, `kit/stars.js`, `kit/kit.js` and the grown-ups pages change (`ROADMAP.md`).
+
+## 12. Before publishing
+
+- [ ] `node tools/check-all.mjs` passes (it runs every check: pages, games, stories, curriculum, library, rule files, unit tests).
+- [ ] A complete beginner can start and gets the first items right.
+- [ ] On the ladder with the ladder written as in §4 and simulated; stage ids registered in `kit/curriculum.js`.
+- [ ] Every new kind has its card and a demo that plays by itself; the harder kinds come near the end.
+- [ ] Wrong answers: no buzzer, greyed out, help steps up, the answer is never the first help; tap guard on.
+- [ ] The frame (§2): same words, 👪 panel, end card, `Stars.done()`.
+- [ ] Calm: one thing moving, one instruction, no scores on the child's screen.
+- [ ] Screen sizes, clicking only what can be seen: 1366×650, 1024×768, 1920×1080, 768×1024, 390×844, 844×390. No console errors.
+- [ ] Works in practice mode, and works when stars.js can't load.
+- [ ] No links off the site; facts checked.
+- [ ] One line in `list.txt`; checked live after publishing (the bar shows the section and a star or charge flies).
+
+## 13. Words for the child's screen
+
+Plain, short and kind. Say what to do, not what went wrong. No school years, percentages, "levels failed" or "wrong". Use the exact frame words in §2.3.
+
+## 14. Skill names in use
+
+Reuse these where a new game practises the same thing.
+
+| Game | Skill names |
+|---|---|
+| Addition | Counting · Putting together · Taking just enough · One more · Counting on · Counting on: bigger numbers · Turned round · Number bonds · Missing number · Missing number: hidden · Adding without balls |
+| Taking Away | Counting · Taking away · Crossing out · One less · Counting back · Counting back: bigger numbers · Taking away from 10 · Taking away: missing number · Taking away: hidden · Taking away without balls |
+| More or Less | Which has more · More: close numbers · Which has less · Less: close numbers · More or less: mixed · The same · Comparing numbers |
+| Place Value & Bar Models | Tens & ones · Building numbers · Comparing to 100 · Hundreds, tens & ones · Bar model: whole · Bar model: missing part |
+| Time Studio | O'clock times · Half past · Quarter past & to · 5-minute intervals · Digital & 12-hour · Elapsed time |
+| UK Coins & Shopping | Recognising coins · Counting pence · Paying exact amounts · Counting pounds & pence · Paying with pounds · Simple change |
+| Tallies and Bar Charts | Drawing bar charts · Adding from charts · Comparing bars |
+| Describing Studio | Colours · Size and pattern · How things look · Choosing describing words · Opposites · Adjectives in sentences · Spotting adjectives · Stronger adjectives · Comparing things · Expanded noun phrases · Independent describing |
+| Sentence Studio | Who and doing · Adding what · Adding where · In, on, under · Word by word · Asking questions · Joining words · Fixing sentences · Saying why |
+| School Work (the Crayons books) | Finding facts · Problems and fixes · Feelings · Pictures and feelings · Who said it · Putting it together |
+| Reading (story skill tags) | Finding facts · Story order · Feelings · Why & how · Proof sentence |
+| Solar System | Planets in order · Rocky & gas planets · Space facts |
+| Living Things & Habitats | British habitats · World habitats · Adaptations · Food chains |
+| World Explorer | Continents · Countries & capitals · Flags · Landmarks |

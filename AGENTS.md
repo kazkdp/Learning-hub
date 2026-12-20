@@ -8,15 +8,20 @@ Several AI agents work here at the same time, usually on different games. These 
 
 | For | Read |
 |---|---|
+| How every page looks, teaches, helps, rewards and saves (🔒 = Kas's own rule: ask him before changing it) | `RULES.md` |
+| How to build a game: the page, the shared scripts, the calls, what to hand back | `AI-INSTRUCTIONS.md` |
+| Where each game sits in the UK curriculum and how to register it | `CURRICULUM-BLUEPRINT.md` |
+| Where the hub is going, what's decided, known gaps | `ROADMAP.md` |
 | What each file and page is | `README.md` |
-| Mission, architecture, confirmed decisions & roadmap | `HANDOVER.md` |
-| Locked v2 backbone rules, archetypes & retirement policy | `BACKBONE-SPEC.md` |
-| UK Curriculum & Autism (AET) Blueprint (official DfE/NCETM/AET codes) | `CURRICULUM-BLUEPRINT.md` |
-| How every game must look, teach, help and reward | `DESIGN-RULES.md` (🔒 = Kas's own rule: ask him before changing it) |
-| Stars, saving, the top bar, the ladder | `AI-INSTRUCTIONS.md` |
-| Story Time question files | `story-time/AI-INSTRUCTIONS.md` |
+| Story Time question files · Library books | `story-time/AI-INSTRUCTIONS.md` · `books/LIBRARY-RULES.md` |
 
-Rules live in those files only. Don't copy them here.
+Each rule lives in one of those files only. Don't copy rules here or into a game. `node tools/check-docs.mjs` (part of `check-all`) fails if a rule file names a file that doesn't exist.
+
+## Who looks after what
+
+- **Claude leads the hub with Kas** (20 Dec 2026): the shared files (`kit/`, `tools/`, the home, section, My Stars and Parent Report pages), the rule files and publishing.
+- **Other AIs** (Google AI Studio, other chats) build or change one game at a time, following `AI-INSTRUCTIONS.md`. A change they need in a shared file is described to Kas and made by Claude, so two tools never edit the same shared file at once.
+- **Google AI Studio's GitHub sync:** pull from GitHub into AI Studio before every editing session. If the sync shows "changes in both", don't press Keep on AI Studio's side for a file you didn't change in AI Studio: that replaces the other agent's work.
 
 ## Working at the same time as other agents
 
@@ -45,6 +50,7 @@ Rules live in those files only. Don't copy them here.
 | World Explorer | `geography/world-explorer.html`, `geography/world-data.js` |
 | Story Time | `story-time/` |
 | School Work (the Crayons books) | `school/` |
+| Library (reader and books) | `library/`, `books/` |
 
 Add a row when you add a game.
 
@@ -71,7 +77,7 @@ When you change a shared file:
 
 ## Before it goes live
 
-- `node tools/check-game.mjs <your page>` and `node tools/check-all.mjs` pass.
+- `node tools/check-game.mjs <your page>` and `node tools/check-all.mjs` pass (`check-all` runs every check, the unit tests included).
 - You have looked at screenshots and played it in a browser, clicking only what can be seen (a scripted click can press a button a child can't see), on a Chromebook size (1366×650) and a phone size (390×844), with no errors in the console.
 - Kas has said "publish" or "go live". Then push to `main`, wait up to 10 minutes, and check the live page.
 
