@@ -1946,6 +1946,7 @@
     } else if (act === 'restart-round') {
       if (!restartArmed) { restartArmed = true; renderGrownups(); return; }
       restartArmed = false; S.restartRound = true; levelChanged = true; dlg.close(); return;
+    } else if (act === 'reset') {
       if (!resetArmed) {
         resetArmed = true;
         clearTimeout(resetTimer);
