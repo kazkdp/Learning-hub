@@ -37,7 +37,7 @@
     const w = b[2] > b[3] ? b[2] * 1.6 : Math.max(b[2] * 1.9, Math.min(b[2] * 3, b[3] * room * 0.98)), x = b[0] - (w - b[2]) / 2;
     return [x, b[1], w, b[3]];
   }
-  const U = (view) => viewBox(view)[3] / 900;   // one "unit" of size in this view (front view = 1)
+  const U = (view) => A.box(view)[3] / 900;   // one "unit" of size in this view (front view = 1); the height never changes with the labels
 
   /* ---------- which parts are near each other (kept apart in early steps) ---------- */
   const GROUP = { arm: 'arm', hand: 'arm', elbow: 'arm', shoulder: 'arm', wrist: 'arm', leg: 'leg', knee: 'leg', foot: 'leg', thigh: 'leg', shin: 'leg', ankle: 'leg', hip: 'leg', calf: 'leg', heel: 'leg',
@@ -58,7 +58,9 @@
     windpipe: 'airway', bronchi: 'airway', bronchiole: 'airway', diaphragm: 'diaphragm', airSacs: 'sacs', alveoli: 'sacs', capillaries: 'blood',
     jar: 'jar', tube: 'tube', yTube: 'tube', balloons: 'balloons', sheet: 'sheet',
     eyelid: 'lid', eyeWhite: 'white', iris: 'iris', pupil: 'pupil', lamp: 'lamp', ball: 'ball', cornea: 'front', lens: 'lens', retina: 'back', opticNerve: 'nerve',
-    outerEar: 'outer', earCanal: 'canal', eardrum: 'drum', earBones: 'middle', cochlea: 'inner', hearingNerve: 'nerve' };
+    outerEar: 'outer', earCanal: 'canal', eardrum: 'drum', earBones: 'middle', cochlea: 'inner', hearingNerve: 'nerve',
+    cellMembrane: 'edge', cytoplasm: 'jelly', nucleus: 'nucleus', mitochondria: 'mito', nerveCell: 'nerveC', muscleCell: 'muscleC', ciliatedCell: 'ciliaC',
+    cellL: 'L1', tissue: 'L2', organL: 'L3', system: 'L4', organism: 'L5' };
 
   // A part's area in its view (small parts are checked first when a tap could be two parts).
   function areaOf(view, id) {
@@ -248,7 +250,9 @@
       const others = pool.filter((p) => shown.indexOf(p) < 0 && GROUP[p] !== GROUP[it.wrongAt]);
       // the wrong word is another part of the same picture (never a word from somewhere else on the body)
       const samePic = Object.keys(A.hits(it.view)).filter((p) => AT.BY[p] && shown.indexOf(p) < 0 && AT.BY[p].band === AT.BY[it.wrongAt].band);
-      it.wrongWord = others.length ? pick(others) : samePic.length ? pick(samePic) : pick(AT.PARTS.filter((p) => shown.indexOf(p.id) < 0)).id;
+      // last of all: a part of the same school year from elsewhere (never 'head' on a picture of a cell)
+      const sameBand = AT.PARTS.filter((p) => shown.indexOf(p.id) < 0 && p.band === AT.BY[it.wrongAt].band && GROUP[p.id] !== GROUP[it.wrongAt]).map((p) => p.id);
+      it.wrongWord = others.length ? pick(others) : samePic.length ? pick(samePic) : sameBand.length ? pick(sameBand) : pick(AT.PARTS.filter((p) => shown.indexOf(p.id) < 0)).id;
     }
     return it;
   }
@@ -378,6 +382,7 @@
   function orderItem(it) {
     shuffle(it.seq).forEach((id) => addCard({ word: optionInfo(id).word, id, order: true, onTap: (b) => orderTap(id, b) }));
     if (it.seq.indexOf('out') >= 0) $('cards').classList.add('is-long');
+    if (it.spec.ask) return { text: it.spec.ask, voice: it.spec.ask };   // an order that is not a journey (smallest to biggest)
     const th = it.spec.thing || 'food';   // whose journey: the food's, the blood's, the air's
     return { text: 'Put the ' + th + '\u2019s journey in order. Tap the parts, first to last.', voice: 'Put the ' + th + '\u2019s journey in order. Tap the parts, from the first to the last.' };
   }
@@ -699,7 +704,10 @@
     sound('soft'); wobble(btn);
     const prev = it.done ? optionInfo(it.seq[it.done - 1]).word : '';
     const th = it.spec.thing || 'food';
-    if (it.stepMisses === 1) tip(it.done ? 'Where does the ' + th + ' go after the ' + prev + '?' : th === 'food' ? 'Where does the food go in first?' : 'Where does the ' + th + ' go first?');
+    if (it.stepMisses === 1) {
+      if (it.spec.ask) tip(it.done ? 'What comes after ' + prev + '? It is a little bigger.' : 'Start with the smallest.');
+      else tip(it.done ? 'Where does the ' + th + ' go after the ' + prev + '?' : th === 'food' ? 'Where does the food go in first?' : 'Where does the ' + th + ' go first?');
+    }
     else if (it.stepMisses === 2) { const b = cardFor(it.seq[it.done]); if (b) b.classList.add('is-hint'); tip('Look at the name that glows.'); }
     else { S.support = 'assisted'; const b = cardFor(it.seq[it.done]); if (b) orderTap(it.seq[it.done], b); }
   }
@@ -926,18 +934,38 @@
      ====================================================================== */
   function explorer() {
     document.body.classList.add('is-explorer');
-    const views = [['front', 'Front'], ['back', 'Back'], ['face', 'Face'], ['hand', 'Hand'], ['palm', 'Palm'], ['foot', 'Foot'], ['inside', 'Inside'], ['mouth', 'Mouth'], ['teeth', 'Teeth'], ['skeleton', 'Skeleton'], ['muscles', 'Muscles'], ['musclesBack', 'Muscles (back)'], ['armBent', 'Arm'], ['chestIn', 'Chest'], ['circulation', 'Blood vessels'], ['loops', 'Two loops'], ['heart', 'Heart'], ['blood', 'Blood'], ['alveoli', 'Air sacs'], ['belljar', 'Bell jar']]
-      .filter(([v]) => A.box(v));
-    let view = 'front', tone = 0;
+    // the pictures, in a few groups: one row of groups, then the pictures of the group chosen (never 25 buttons at once)
+    const GROUPS = [
+      ['Outside', [['front', 'Front'], ['back', 'Back'], ['face', 'Face'], ['hand', 'Hand'], ['palm', 'Palm'], ['foot', 'Foot']]],
+      ['Food', [['mouth', 'Mouth'], ['teeth', 'Teeth'], ['inside', 'Inside']]],
+      ['Bones and muscles', [['skeleton', 'Skeleton'], ['muscles', 'Muscles'], ['musclesBack', 'Muscles (back)'], ['armBent', 'Arm']]],
+      ['Heart and lungs', [['chestIn', 'Chest'], ['circulation', 'Blood vessels'], ['loops', 'Two loops'], ['heart', 'Heart'], ['blood', 'Blood'], ['alveoli', 'Air sacs']]],
+      ['Eye and ear', [['eye', 'Eye'], ['eyeSection', 'Inside the eye'], ['earSection', 'Inside the ear']]],
+      ['Cells', [['cell', 'A cell'], ['special', 'Special cells']]],
+    ].map(([g, vs]) => [g, vs.filter(([v]) => A.box(v))]).filter(([, vs]) => vs.length);
+    let group = 0, view = 'front', tone = 0;
     const bar = $('viewBar');
-    views.forEach(([v, name]) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'lh-btn lh-btn--secondary view-btn'; b.textContent = name; b.dataset.view = v;
-      b.addEventListener('click', () => { view = v; draw(); });
-      bar.appendChild(b);
+    const groupRow = document.createElement('div'); groupRow.className = 'view-groups';
+    const viewRow = document.createElement('div'); viewRow.className = 'view-list';
+    bar.appendChild(groupRow); bar.appendChild(viewRow);
+    GROUPS.forEach(([g], i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'lh-btn lh-btn--secondary view-btn group-btn'; b.textContent = g; b.dataset.group = i;
+      b.addEventListener('click', () => { group = i; view = GROUPS[i][1][0][0]; showViews(); draw(); });
+      groupRow.appendChild(b);
     });
-    const tb = document.createElement('button'); tb.type = 'button'; tb.className = 'lh-btn lh-btn--ghost view-btn'; tb.textContent = 'Skin colour';
-    tb.addEventListener('click', () => { tone = (tone + 1) % 4; draw(); });
-    bar.appendChild(tb);
+    function showViews() {
+      groupRow.querySelectorAll('[data-group]').forEach((b) => b.classList.toggle('is-on', +b.dataset.group === group));
+      viewRow.innerHTML = '';
+      GROUPS[group][1].forEach(([v, name]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'lh-btn lh-btn--ghost view-btn'; b.textContent = name; b.dataset.view = v;
+        b.addEventListener('click', () => { view = v; draw(); });
+        viewRow.appendChild(b);
+      });
+      const tb = document.createElement('button'); tb.type = 'button'; tb.className = 'lh-btn lh-btn--ghost view-btn'; tb.textContent = 'Skin colour';
+      tb.addEventListener('click', () => { tone = (tone + 1) % 4; draw(); });
+      viewRow.appendChild(tb);
+    }
+    showViews();
     function draw() {
       bar.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('is-on', b.dataset.view === view));
       const vb = viewBox(view, 'explore');

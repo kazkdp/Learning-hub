@@ -248,7 +248,10 @@
     body.is-explorer .app-shell { grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "prompt prompt" "figure cards"; }
   }
   .view-bar { grid-area: prompt; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
-  .view-btn.lh-btn { min-height: 48px; font-family: inherit; font-size: 1rem; }
+  .view-btn.lh-btn { min-height: 52px; font-family: inherit; font-size: 1rem; }
+  .view-groups, .view-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; }
+  .view-list { padding-top: 2px; }
+  .view-list .view-btn.is-on { background: var(--blue-wash); color: var(--ink, #1f2a37); border-color: var(--blue); }
   .view-btn.is-on { background: var(--blue); color: #fff; border-color: var(--blue); }
   .chapter-side { grid-area: cards; flex-direction: column; justify-content: center; gap: 10px; }
   .chapter-side p { margin: 0; color: var(--soft); font-weight: 700; font-size: 1.1rem; text-align: center; }
@@ -343,7 +346,7 @@
 <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
 <script src="../kit/hub-core.js?v=6"></script>
 <script src="../kit/kit.js?v=23"></script>
-<script src="../kit/curriculum.js?v=21"></script>
+<script src="../kit/curriculum.js?v=22"></script>
 <script src="../kit/guard.js?v=1"></script>
 <script src="../kit/ladder.js?v=7"></script>
 <script src="../kit/coach.js?v=7"></script>
@@ -351,8 +354,9 @@
 <script src="human-body/inside-art.js?v=1"></script>
 <script src="human-body/frame-art.js?v=1"></script>
 <script src="human-body/heart-art.js?v=1"></script>
-<script src="human-body/senses-art.js?v=1"></script>
-<script src="human-body/atlas.js?v=4"></script>
+<script src="human-body/senses-art.js?v=2"></script>
+<script src="human-body/cells-art.js?v=1"></script>
+<script src="human-body/atlas.js?v=5"></script>
 <script src="human-body/ch-outside.js?v=1"></script>
 <script src="human-body/ch-teeth.js?v=1"></script>
 <script src="human-body/ch-food.js?v=1"></script>
@@ -361,6 +365,7 @@
 <script src="human-body/ch-heart.js?v=1"></script>
 <script src="human-body/ch-breathing.js?v=1"></script>
 <script src="human-body/ch-senses.js?v=1"></script>
-<script src="human-body/game.js?v=4"></script>
+<script src="human-body/ch-cells.js?v=1"></script>
+<script src="human-body/game.js?v=6"></script>
 </body>
 </html>

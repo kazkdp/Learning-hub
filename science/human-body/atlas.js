@@ -142,7 +142,7 @@
     P('pulmonaryVein', 'pulmonary vein', 'the', ['heart'], 'Look at the red tube that comes in from the side, on your right.', 'y8', { noun: 'blood vessel', job: 'brings blood from the lungs to the heart', jobCard: 'bringing blood back from the lungs' }),
     P('valves', 'valves', 'the', ['heart'], 'Look at the little white flaps between the top and bottom chambers.', 'y8', { many: true, job: 'stop the blood flowing backwards', jobCard: 'stopping the blood flowing backwards' }),
     // what blood is made of (KS3)
-    P('redBloodCell', 'red blood cell', 'a', ['blood'], 'Look at the round red cells. There are lots of them.', 'y7', { noun: 'cell', job: 'carries oxygen round the body', jobCard: 'carrying oxygen' }),
+    P('redBloodCell', 'red blood cell', 'a', ['blood', 'special'], 'Look at the round red cells. There are lots of them.', 'y7', { whereBy: { special: 'Look at the red disc on the left.' }, noun: 'cell', job: 'carries oxygen round the body', jobCard: 'carrying oxygen' }),
     P('whiteBloodCell', 'white blood cell', 'a', ['blood'], 'Look at the big pale cells.', 'y7', { noun: 'cell', job: 'fights germs', jobCard: 'fighting germs' }),
     P('platelet', 'platelet', 'a', ['blood'], 'Look at the tiny purple bits.', 'y7', { job: 'helps a cut to stop bleeding', jobCard: 'helping a cut to stop bleeding' }),
     P('plasma', 'plasma', 'the', ['blood'], 'Look at the yellow liquid all round the cells.', 'y7', { job: 'carries the cells, food and water round the body', jobCard: 'carrying the cells, food and water' }),
@@ -180,6 +180,20 @@
     P('earBones', 'ear bones', 'the', ['earSection'], 'Look at the three tiny bones just after the eardrum.', 'y8', { noun: 'bone', many: true, job: 'pass the vibrations on to the cochlea', jobCard: 'passing the vibrations on to the cochlea' }),
     P('cochlea', 'cochlea', 'the', ['earSection'], 'Look at the snail shape.', 'y8', { job: 'turns the vibrations into messages for the brain', jobCard: 'turning the vibrations into messages' }),
     P('hearingNerve', 'hearing nerve', 'the', ['earSection'], 'Look at the yellow tube going from the snail shape to the top on the right.', 'y8', { job: 'carries messages from the ear to the brain', jobCard: 'carrying messages to the brain' }),
+    // cells (KS3: "cells as the fundamental unit of living organisms", "the functions of the cell membrane, cytoplasm,
+    // nucleus and mitochondria", "the hierarchical organisation of multicellular organisms"). Human cells only.
+    P('cellMembrane', 'cell membrane', 'the', ['cell'], 'Look at the thin edge all round the cell.', 'y7', { job: 'controls what goes in and out of the cell', jobCard: 'controlling what goes in and out' }),
+    P('cytoplasm', 'cytoplasm', 'the', ['cell'], 'Look at the jelly that fills the cell, round the other parts.', 'y7', { job: 'is a jelly where most of the cell’s chemical reactions happen', jobCard: 'holding the cell’s chemical reactions' }),
+    P('nucleus', 'nucleus', 'the', ['cell'], 'Look at the big purple circle in the middle.', 'y7', { job: 'controls the cell and holds its instructions (DNA)', jobCard: 'controlling the cell' }),
+    P('mitochondria', 'mitochondria', 'the', ['cell'], 'Look at the small orange shapes with wiggly lines inside.', 'y7', { many: true, job: 'release energy from food (respiration)', jobCard: 'releasing energy from food' }),
+    P('nerveCell', 'nerve cell', 'a', ['special'], 'Look at the cell with branches and one long thin part.', 'y7', { noun: 'cell', job: 'carries messages round the body', jobCard: 'carrying messages round the body' }),
+    P('muscleCell', 'muscle cell', 'a', ['special'], 'Look at the long cell with stripes.', 'y7', { noun: 'cell', job: 'gets shorter to move the body', jobCard: 'getting shorter to move the body' }),
+    P('ciliatedCell', 'ciliated cell', 'a', ['special'], 'Look at the cell on the right, with tiny hairs on top. The hairs are called cilia.', 'y7', { noun: 'cell', job: 'sweeps dirt and germs up out of the windpipe', jobCard: 'sweeping dirt out of the windpipe' }),
+    P('cellL', 'cell', 'a', ['levels'], 'Look at the first box.', 'y7'),
+    P('tissue', 'tissue', 'a', ['levels'], 'Look at the box with lots of the same cells together.', 'y7'),
+    P('organL', 'organ', 'an', ['levels'], 'Look at the box with the stomach in it.', 'y7'),
+    P('system', 'organ system', 'an', ['levels'], 'Look at the box with the whole food tube in it.', 'y7'),
+    P('organism', 'organism', 'an', ['levels'], 'Look at the box with a whole person in it.', 'y7'),
   ];
   const BY = {}; PARTS.forEach(p => { BY[p.id] = p; });
 
