@@ -51,7 +51,12 @@
     upperArmBone: 'armB', humerus: 'armB', forearmBones: 'armB', radius: 'armB', ulna: 'armB', handBones: 'handB', pelvis: 'hipB',
     thighBone: 'legB', femur: 'legB', kneecap: 'legB', shinBones: 'legB', tibia: 'legB', fibula: 'legB', footBones: 'footB',
     shoulderMuscle: 'armM', biceps: 'armM', triceps: 'armM', forearmMuscles: 'armM', chestMuscle: 'bodyM', tummyMuscles: 'bodyM', backMuscles: 'bodyM',
-    bottomMuscle: 'hipM', thighMuscle: 'legM', quadriceps: 'legM', hamstrings: 'legM', shinMuscle: 'legM', calfMuscle: 'legM', tendon: 'armM' };
+    bottomMuscle: 'hipM', thighMuscle: 'legM', quadriceps: 'legM', hamstrings: 'legM', shinMuscle: 'legM', calfMuscle: 'legM', tendon: 'armM',
+    heart: 'heart', lungs: 'lungs', arteries: 'artery', veins: 'vein', bodyBox: 'bodyBox', rightSide: 'rightH', leftSide: 'leftH',
+    rightAtrium: 'rightH', rightVentricle: 'rightH', leftAtrium: 'leftH', leftVentricle: 'leftH', aorta: 'artery', pulmonaryArtery: 'artery', venaCava: 'vein', pulmonaryVein: 'vein', valves: 'valve',
+    redBloodCell: 'red', whiteBloodCell: 'white', platelet: 'platelet', plasma: 'plasma',
+    windpipe: 'airway', bronchi: 'airway', bronchiole: 'airway', diaphragm: 'diaphragm', airSacs: 'sacs', alveoli: 'sacs', capillaries: 'blood',
+    jar: 'jar', tube: 'tube', yTube: 'tube', balloons: 'balloons', sheet: 'sheet' };
 
   // A part's area in its view (small parts are checked first when a tap could be two parts).
   function areaOf(view, id) {
@@ -280,7 +285,7 @@
       const q = it.q;
       fig().className = 'is-quiet';
       fig().innerHTML = '<div class="big-pic" aria-hidden="true">' + (q.crop ? cropSvg(q.crop, it.tone).replace('class="crop-svg"', 'class="crop-svg wide"')
-        : q.view ? A.svg(q.view, { tone: it.tone }).replace('class="body-svg"', 'class="crop-svg wide"')
+        : q.view ? A.svg(q.view, Object.assign({ tone: it.tone }, q.art || {})).replace('class="body-svg"', 'class="crop-svg wide"')
           // a part the question is about can glow in the picture ("Look at the biceps…")
           .replace('<g class="glows"></g>', '<g class="glows">' + (q.glow || []).map((id) => '<g class="glow target">' + A.shapeSvg(q.view, id, 'vector-effect="non-scaling-stroke"') + '</g>').join('') + '</g>')
           : '<span class="big-emoji">' + (q.pic || '') + '</span>') + '</div>';
@@ -371,7 +376,8 @@
   function orderItem(it) {
     shuffle(it.seq).forEach((id) => addCard({ word: optionInfo(id).word, id, order: true, onTap: (b) => orderTap(id, b) }));
     if (it.seq.indexOf('out') >= 0) $('cards').classList.add('is-long');
-    return { text: 'Put the food\u2019s journey in order. Tap the parts, first to last.', voice: 'Put the food\u2019s journey in order. Tap the parts, from the first to the last.' };
+    const th = it.spec.thing || 'food';   // whose journey: the food's, the blood's, the air's
+    return { text: 'Put the ' + th + '\u2019s journey in order. Tap the parts, first to last.', voice: 'Put the ' + th + '\u2019s journey in order. Tap the parts, from the first to the last.' };
   }
   function chooseItem(it) {
     const q = it.q;
@@ -690,7 +696,8 @@
     S.misses++; it.stepMisses++;
     sound('soft'); wobble(btn);
     const prev = it.done ? optionInfo(it.seq[it.done - 1]).word : '';
-    if (it.stepMisses === 1) tip(it.done ? 'Where does the food go after the ' + prev + '?' : 'Where does the food go in first?');
+    const th = it.spec.thing || 'food';
+    if (it.stepMisses === 1) tip(it.done ? 'Where does the ' + th + ' go after the ' + prev + '?' : th === 'food' ? 'Where does the food go in first?' : 'Where does the ' + th + ' go first?');
     else if (it.stepMisses === 2) { const b = cardFor(it.seq[it.done]); if (b) b.classList.add('is-hint'); tip('Look at the name that glows.'); }
     else { S.support = 'assisted'; const b = cardFor(it.seq[it.done]); if (b) orderTap(it.seq[it.done], b); }
   }
@@ -705,10 +712,9 @@
   /* ---------- help that steps up (never the answer first) ---------- */
   function helpAfterMiss(labelId) {
     const it = current, m = S.misses;
-    const where = it.target && AT.BY[it.target] ? AT.BY[it.target].where : '';
+    const where = it.target && AT.BY[it.target] ? AT.whereIn(it.target, it.view) : '';
     if (it.kind === 'label' || it.kind === 'place') {
-      const p = AT.BY[labelId];
-      if ((S.labelMisses || 0) === 1) { tip(p.where); return; }
+      if ((S.labelMisses || 0) === 1) { tip(AT.whereIn(labelId, it.view)); return; }
       const d = layer('marks').querySelector('.dot[data-part="' + labelId + '"]'); if (d) d.classList.add('hint');
       tip('Look at the dot that glows.');
       if ((S.labelMisses || 0) >= 3) { S.support = 'assisted'; }
@@ -738,7 +744,7 @@
       return;
     }
     if (it.kind === 'missing') {
-      if (m === 1) tip(AT.BY[it.gap].where);
+      if (m === 1) tip(AT.whereIn(it.gap, it.view));
       else if (m === 2) { const b = cardFor(it.gap); if (b) b.classList.add('is-hint'); glow(it.gap, 'hint'); tip('Look at the part that glows.'); }
       else showAnswer();
       return;
@@ -918,7 +924,7 @@
      ====================================================================== */
   function explorer() {
     document.body.classList.add('is-explorer');
-    const views = [['front', 'Front'], ['back', 'Back'], ['face', 'Face'], ['hand', 'Hand'], ['palm', 'Palm'], ['foot', 'Foot'], ['inside', 'Inside'], ['mouth', 'Mouth'], ['teeth', 'Teeth'], ['skeleton', 'Skeleton'], ['muscles', 'Muscles'], ['musclesBack', 'Muscles (back)'], ['armBent', 'Arm']]
+    const views = [['front', 'Front'], ['back', 'Back'], ['face', 'Face'], ['hand', 'Hand'], ['palm', 'Palm'], ['foot', 'Foot'], ['inside', 'Inside'], ['mouth', 'Mouth'], ['teeth', 'Teeth'], ['skeleton', 'Skeleton'], ['muscles', 'Muscles'], ['musclesBack', 'Muscles (back)'], ['armBent', 'Arm'], ['chestIn', 'Chest'], ['circulation', 'Blood vessels'], ['loops', 'Two loops'], ['heart', 'Heart'], ['blood', 'Blood'], ['alveoli', 'Air sacs'], ['belljar', 'Bell jar']]
       .filter(([v]) => A.box(v));
     let view = 'front', tone = 0;
     const bar = $('viewBar');
