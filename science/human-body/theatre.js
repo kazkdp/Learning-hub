@@ -18,7 +18,11 @@
   'use strict';
   const A = window.BodyArt, AT = window.BodyAtlas;
   const NS = 'http://www.w3.org/2000/svg';
-  const W = 1600, H = 1000;
+  // Two stages: wide (laptops, iPads on their side) and tall (an iPad held upright). The scene's moves read
+  // their places from LAY, so the same scene fills either screen.
+  let W = 1600, H = 1000, LAY = null;
+  const WIDE = { W: 1600, H: 1000, bodyH: 900, bodyY: 50, aside: { x: 330, s: 1 }, card: { x: 1040, top: 150, maxW: 540, maxH: 740 }, say: null };
+  const TALL = { W: 1000, H: 1500, bodyH: 1200, bodyY: 140, aside: { x: 500, y: 290, s: 0.4 }, card: { x: 500, top: 560, maxW: 560, maxH: 760 }, say: { x: 20, y: 20 } };
   let root = null, stage = null, ink = null, K = 1, run = 0, opts = {};
   let body = null, close = null, props = [], labels = [], sayEl = null;
 
@@ -52,11 +56,14 @@
   function build() {
     root = document.getElementById('theatre');
     if (!root) { root = document.createElement('div'); root.id = 'theatre'; (document.querySelector('.app-shell') || document.body).appendChild(root); }
-    root.innerHTML = '<div class="th-stage"></div>';
+    LAY = root.clientWidth && root.clientHeight && root.clientWidth / root.clientHeight < 0.95 ? TALL : WIDE;
+    W = LAY.W; H = LAY.H;
+    root.innerHTML = '<div class="th-stage" style="width:' + W + 'px;height:' + H + 'px"></div>';
     root.setAttribute('aria-live', 'polite');
     stage = root.firstChild;
     ink = document.createElementNS(NS, 'svg');
     ink.setAttribute('class', 'th-ink'); ink.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    ink.style.width = W + 'px'; ink.style.height = H + 'px';
     ink.innerHTML = '<defs><filter id="thPencil" x="-5%" y="-5%" width="110%" height="110%">' +
       '<feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4" result="n"/>' +
       '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></defs>';
@@ -112,16 +119,16 @@
   }
   // the whole body, standing in the middle of the page
   function makeBody(view) {
-    const b = A.box(view), h = 900, k = h / b[3], w = b[2] * k;
+    const b = A.box(view), h = LAY.bodyH, k = h / b[3], w = b[2] * k;
     const d = el('div', 'th-fig'); d.innerHTML = figureInner(view);
     const f = mover(d, w, h);
-    Object.assign(f, { view, b, k, kind: 'body', home: W / 2 });
-    f.set({ x: W / 2, y: 50 + h / 2 });
+    Object.assign(f, { view, b, k, kind: 'body', home: W / 2, homeY: LAY.bodyY + h / 2 });
+    f.set({ x: W / 2, y: f.homeY });
     return f;
   }
   // a close-up as a paper card (it lifts off the body, glides across and grows)
   function makeClose(view) {
-    const b = A.box(view), maxW = 540, maxH = 740;
+    const b = A.box(view), maxW = LAY.card.maxW, maxH = LAY.card.maxH;
     const k = Math.min(maxW / b[2], maxH / b[3]), w = b[2] * k, h = b[3] * k;
     const d = el('div', 'th-card');
     const sh = el('div', 'th-card-shadow', d);
@@ -167,9 +174,14 @@
     const f = body;
     const head = f ? partPoint(f, 'head') : [W / 2, 120];
     sayEl.textContent = text;
-    const x = head ? head[0] + 70 : W / 2, y = 26;
-    sayEl.style.left = Math.min(x, W - 620) + 'px'; sayEl.style.top = y + 'px';
-    sayEl.classList.toggle('tail-left', x < W - 620);
+    if (LAY.say) {   // the tall stage: the words sit top left, clear of the small figure
+      sayEl.style.left = LAY.say.x + 'px'; sayEl.style.top = LAY.say.y + 'px'; sayEl.style.maxWidth = (W / 2 - 100) + 'px';
+      sayEl.classList.remove('tail-left');
+    } else {
+      const x = head ? head[0] + 70 : W / 2, y = 26;
+      sayEl.style.left = Math.min(x, W - 620) + 'px'; sayEl.style.top = y + 'px';
+      sayEl.classList.toggle('tail-left', x < W - 620);
+    }
     sayEl.style.opacity = 1;
     return speak(text);
   }
@@ -334,8 +346,9 @@
     c.set({ x: from[0], y: from[1], s: small, o: 0, lift: 0 });
     await c.to({ o: 1, lift: 1 }, 260);
     close = c;
-    const bodyGo = body ? body.to({ x: 330 }, 900) : Promise.resolve(true);
-    const cardGo = c.to({ x: 1040, y: 120 + c.h / 2 + 30, s: 1 }, 900, ease, 60);
+    const aside = Object.assign({ y: body ? body.y : 0 }, LAY.aside);
+    const bodyGo = body ? body.to(aside, 900) : Promise.resolve(true);
+    const cardGo = c.to({ x: LAY.card.x, y: LAY.card.top + c.h / 2, s: 1 }, 900, ease, 60);
     const ok = (await Promise.all([bodyGo, cardGo])).every(Boolean);
     await c.to({ lift: 0 }, 260, easeOut);
     return ok;
@@ -349,7 +362,7 @@
     const back = (body && partPoint(body, to || 'head')) || [W / 2, H / 2];
     const ok = await c.to({ x: back[0], y: back[1], s: Math.max(0.12, 120 / c.w), o: 0 }, 700, ease, 50);
     c.el.remove();
-    if (body) await body.to({ x: body.home }, 600);
+    if (body) await body.to({ x: body.home, y: body.homeY, s: 1 }, 600);
     return ok;
   }
   // Turn over: the card or the body squashes to its edge, shows its other side, and opens again (front → back, hand → palm).
@@ -424,6 +437,8 @@
     stop();
     opts = o || {};
     const my = run;
+    root = document.getElementById('theatre') || root;
+    if (root) root.classList.add('show');   // shown first, so build() can measure the screen and pick the stage
     build();
     document.body.classList.add('th-on');
     root.classList.add('show');
