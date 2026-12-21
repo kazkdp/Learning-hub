@@ -125,78 +125,6 @@
       gap: 10px;
       align-items: center;
     }
-    .ms-skills-title {
-      margin: 16px 0 8px;
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--lh-ink);
-    }
-    .ms-skills-title:first-child {
-      margin-top: 0;
-    }
-    .ms-skills-title a {
-      color: var(--lh-accent);
-      text-decoration: none;
-      font-weight: 700;
-    }
-    .ms-skills-title a:hover {
-      text-decoration: underline;
-    }
-    .ms-skills {
-      display: grid;
-      grid-template-columns: minmax(140px, 220px) 1fr max-content;
-      gap: 10px 14px;
-      align-items: center;
-      font-size: 0.9rem;
-    }
-    .ms-bar {
-      height: 10px;
-      background: var(--lh-surface-muted);
-      border-radius: var(--lh-radius-pill);
-      overflow: hidden;
-    }
-    .ms-bar span {
-      display: block;
-      height: 100%;
-      background: var(--lh-accent);
-      border-radius: var(--lh-radius-pill);
-    }
-    .ms-level {
-      font-size: 0.84rem;
-      color: var(--lh-ink-soft);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-    .ms-hist-sub {
-      color: var(--lh-ink-soft);
-      font-size: 0.82rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-    .ms-remove {
-      min-height: 36px;
-      padding: 0 12px;
-      font-size: 0.84rem;
-    }
-    .ms-remove.sure {
-      background: #B8422A;
-      border-color: #B8422A;
-      color: #FFFFFF;
-    }
-    .ms-testing-state {
-      margin: 0 0 12px;
-      font-weight: 700;
-      font-size: 0.94rem;
-    }
-    .ms-testing-state.on {
-      color: #8A4B08;
-    }
-    .ms-backup-msg {
-      margin: 12px 0 0;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #245B3A;
-    }
     .ms-due {
       color: #8A4B08;
       font-weight: 800;
@@ -209,10 +137,6 @@
       .ms-tile {
         min-height: 152px;
         padding: 14px;
-      }
-      .ms-skills {
-        grid-template-columns: 1fr;
-        gap: 6px;
       }
     }
   </style>
@@ -248,53 +172,21 @@
 
       <div class="ms-grownup-stack">
         <section class="lh-card">
-          <h3 class="lh-title ms-card-title">Full Parent &amp; Curriculum Report</h3>
-          <p class="lh-muted ms-hint">See UK Key Stage progression, stage-by-stage mastery, focus areas being reinforced, recent vs. all-time growth, and home practice ideas for every game.</p>
+          <h3 class="lh-title ms-card-title">Everything for grown-ups is in one place</h3>
+          <p class="lh-muted ms-hint">Progress, Now &amp; Next, the school report, backups and testing.</p>
           <div class="ms-actions">
-            <a class="lh-btn lh-btn--primary" href="parent-report.html">Open Parent Report →</a>
+            <a class="lh-btn lh-btn--primary" href="parent-report.html#week">Open grown-ups →</a>
+            <a class="lh-btn lh-btn--secondary" href="parent-report.html#plan">🗓️ Now &amp; Next</a>
+            <a class="lh-btn lh-btn--secondary" href="parent-report.html#data">💾 Backup &amp; testing</a>
           </div>
-        </section>
-
-        <section class="lh-card">
-          <h3 class="lh-title ms-card-title">What's easy and what's harder</h3>
-          <p class="lh-muted ms-hint">How often each kind of question was right first time, from everything so far.</p>
-          <div id="skills"></div>
-        </section>
-
-        <section class="lh-card">
-          <h3 class="lh-title ms-card-title">Everything so far</h3>
-          <p class="lh-muted ms-hint">The newest 50 sittings. If a test slipped through, <strong>Remove</strong> takes that sitting and its stars out (tap twice). The game's stage stays where it is.</p>
-          <div id="history"></div>
-        </section>
-
-        <section class="lh-card">
-          <h3 class="lh-title ms-card-title">🧪 Testing on this device</h3>
-          <p class="lh-muted ms-hint">For trying a game on this device without adding stars or moving anyone's level. Everything works, but nothing is saved, and the bar at the top says “Testing”. It switches itself off after 3 hours.</p>
-          <p class="ms-testing-state" id="testing-state"></p>
-          <div class="ms-actions">
-            <button class="lh-btn lh-btn--secondary" type="button" id="testing-on">🧪 Start testing (3 hours)</button>
-            <button class="lh-btn lh-btn--secondary" type="button" id="testing-off">Stop testing now</button>
-          </div>
-        </section>
-
-        <section class="lh-card">
-          <h3 class="lh-title ms-card-title">Backup</h3>
-          <p class="lh-muted ms-hint">Stars are kept in this browser only. Save a backup now and then (about once a month). Loading a backup adds its stars to the ones already here, which is also how to move stars to another device.</p>
-          <p class="lh-muted ms-hint" id="last-backup"></p>
-          <div class="ms-actions">
-            <button class="lh-btn lh-btn--secondary" type="button" id="save">💾 Save my stars</button>
-            <label class="lh-btn lh-btn--secondary" for="load-file">📂 Load stars from a file</label>
-            <input type="file" id="load-file" accept=".json,application/json" hidden>
-          </div>
-          <p class="ms-backup-msg" id="backup-msg" hidden></p>
         </section>
       </div>
     </details>
   </main>
 
-  <script src="kit/store.js?v=4"></script>
+  <script src="kit/store.js?v=5"></script>
   <script src="kit/hub-core.js?v=5"></script>
-  <script src="kit/curriculum.js?v=15"></script>
+  <script src="kit/curriculum.js?v=16"></script>
   <script src="kit/kit.js?v=22"></script>
   <script>
     (function () {
@@ -310,17 +202,6 @@
         'School Work': 'clay',
         'Questions': 'lavender'
       };
-      var TYPE_NAMES = { who: 'Who', where: 'Where', when: 'When', what: 'What happened', why: 'Why', feelings: 'Feelings' };
-      var PART_NAMES = { beginning: 'Beginning of the story', middle: 'Middle of the story', end: 'End of the story' };
-      var MATHS_NAMES = { tally: 'Tally charts', chart: 'Drawing bar charts', reading: 'Reading bar charts', adding: 'Adding up', comparing: 'Comparing amounts' };
-      var PATTERN_NAMES = { 'pat-train': 'Patterns in a line (train)', 'pat-necklace': 'Patterns that go round (necklace)', 'pat-tiles': 'Patterns across and down (tiles)', 'pat-blocks': 'Growing patterns (blocks)', 'pat-numbers': 'Number patterns', 'pat-machine': 'Rules and machines', 'pat-mirror': 'Turns, flips and mirrors', 'pat-grids': 'Puzzle grids', 'pat-copy': 'Copying and carrying on', 'pat-next': 'What comes next, what is missing', 'pat-unit': 'Finding the bit that repeats', 'pat-same': 'Same pattern, different things', 'pat-size': 'Size, turning and growing', 'pat-number': 'Number patterns', 'pat-rule': 'Finding and using the rule', 'pat-hard': 'Harder patterns' };
-      var READING_NAMES = { 'rd-fact': 'Finding facts (who, what, where)', 'rd-how': '“How” questions', 'rd-why': '“Why” questions', 'rd-feel': 'Feelings', 'rd-prove': 'Tapping the sentence that proves it' };
-
-      function niceDate(iso) {
-        var d = new Date(iso);
-        if (isNaN(d)) return '';
-        return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-      }
 
       function isActiveItem(it, store) {
         if (!window.Curriculum || typeof Curriculum.chapterVisibility !== 'function') return true;
@@ -377,126 +258,10 @@
         box.innerHTML = html || '<p class="lh-card lh-muted">Nothing here yet.</p>';
       }
 
-      function level(pct) {
-        return pct >= 85 ? 'Strong' : pct >= 65 ? 'Getting there' : 'Still learning';
-      }
-
-      function isImage(v) {
-        return /^(https?:)?\/\//i.test(v) || /\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(v);
-      }
-
-      function renderSkills(results, list) {
-        var types = {}, parts = {}, games = {}, gameOrder = [];
-        results.forEach(function (r) {
-          if (r && r.kind === 'game') {
-            var g = games[r.activity];
-            if (!g) { g = games[r.activity] = { title: r.title || r.activity, skills: {}, names: {} }; gameOrder.push(r.activity); }
-            if (r.title) g.title = r.title;
-            (r.items || []).forEach(function (it) {
-              if (!it || !it.type) return;
-              var s = g.skills[it.type] || (g.skills[it.type] = { n: 0, first: 0 });
-              g.names[it.type] = it.type;
-              s.n++;
-              if (it.firstTry) s.first++;
-            });
-            return;
-          }
-          (r.items || []).forEach(function (it) {
-            if (it.type) { var t = types[it.type] || (types[it.type] = { n: 0, first: 0 }); t.n++; if (it.firstTry) t.first++; }
-            if (it.part) { var p = parts[it.part] || (parts[it.part] = { n: 0, first: 0 }); p.n++; if (it.firstTry) p.first++; }
-          });
-        });
-        function rows(group, names) {
-          return Object.keys(names).filter(function (k) { return group[k] && group[k].n >= 3; }).map(function (k) {
-            var pct = Math.round(100 * group[k].first / group[k].n);
-            return '<span>' + esc(names[k]) + '</span>' +
-              '<div class="ms-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' +
-              '<span class="ms-level">' + level(pct) + ' · ' + pct + '% (' + group[k].first + ' of ' + group[k].n + ')</span>';
-          }).join('');
-        }
-        var stories = rows(types, TYPE_NAMES) + rows(parts, PART_NAMES);
-        var maths = rows(types, MATHS_NAMES);
-        var patterns = rows(types, PATTERN_NAMES);
-        var reading = rows(types, READING_NAMES);
-        var items = (list && list.items) || [], sections = (list && list.sections) || [];
-        function where(page) {
-          for (var i = 0; i < items.length; i++) if (items[i].page === page) return i;
-          return items.length;
-        }
-        gameOrder.sort(function (a, b) { return where(a) - where(b); });
-        var others = gameOrder.map(function (page) {
-          var g = games[page], body = rows(g.skills, g.names);
-          if (!body) return '';
-          var it = items[where(page)];
-          var sec = it ? sections.filter(function (s) { return s.name === it.section; })[0] : null;
-          var emoji = it && !isImage(it.picture) ? it.picture : sec ? sec.emoji : '⭐';
-          var name = it ? (it.section ? it.section + ': ' : '') + it.title : g.title;
-          return '<h4 class="ms-skills-title">' + esc(emoji) + ' ' + esc(name) + ' · <a href="parent-report.html?game=' + encodeURIComponent(page) + '">Full report →</a></h4><div class="ms-skills">' + body + '</div>';
-        }).join('');
-        var html = (stories ? '<h4 class="ms-skills-title">📺 Story Time</h4><div class="ms-skills">' + stories + '</div>' : '') +
-          (reading ? '<h4 class="ms-skills-title">🔍 Reading Detective</h4><div class="ms-skills">' + reading + '</div>' : '') +
-          (maths ? '<h4 class="ms-skills-title">📊 Maths: Tallies and Bar Charts</h4><div class="ms-skills">' + maths + '</div>' : '') +
-          (patterns ? '<h4 class="ms-skills-title">🧩 Maths: Patterns</h4><div class="ms-skills">' + patterns + '</div>' : '') +
-          others;
-        document.getElementById('skills').innerHTML = html || '<p class="lh-muted ms-hint">This fills in after a few stories or games.</p>';
-      }
-
-      function renderHistory(results) {
-        var rows = results.slice().reverse().slice(0, 50).map(function (r) {
-          var starsCell = '<span class="lh-chip lh-chip--amber">⭐ ' + esc(r.score) + '</span>';
-          if (Array.isArray(r.items) && r.items.length) {
-            var nonImp = r.items.filter(function (it) { return it && !it.impulsive; });
-            var first = nonImp.filter(function (it) { return it.firstTry; }).length;
-            if (nonImp.length) starsCell += ' <span class="ms-hist-sub">' + first + ' of ' + nonImp.length + ' first try</span>';
-          } else if (r.total) {
-            starsCell += ' <span class="ms-hist-sub">' + esc(r.total) + ' tried</span>';
-          }
-          var secCell = r.section ? '<span class="lh-chip lh-chip--neutral">' + esc(r.section) + '</span>' : '';
-          return '<tr><td>' + esc(niceDate(r.finishedAt)) + '</td><td>' + secCell + '</td><td><strong>' + esc(r.title || r.activity) +
-            '</strong></td><td>' + starsCell + '</td>' +
-            '<td><button type="button" class="lh-btn lh-btn--ghost ms-remove" data-act="' + esc(r.activity) + '" data-session="' + esc(r.session || '') +
-            '" data-at="' + esc(r.finishedAt || '') + '">Remove</button></td></tr>';
-        }).join('');
-        document.getElementById('history').innerHTML = rows
-          ? '<div class="lh-table-wrap"><table class="lh-table"><thead><tr><th>Day</th><th>Section</th><th>Activity</th><th>Stars</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>'
-          : '<p class="lh-muted ms-hint">Nothing yet.</p>';
-      }
-
-      // Remove a sitting: the first tap asks, the second (within 4 seconds) removes it.
-      document.getElementById('history').addEventListener('click', function (e) {
-        var b = e.target.closest('.ms-remove');
-        if (!b) return;
-        if (!b.classList.contains('sure')) {
-          b.classList.add('sure');
-          b.textContent = 'Tap again to remove';
-          setTimeout(function () { if (b.isConnected) { b.classList.remove('sure'); b.textContent = 'Remove'; } }, 4000);
-          return;
-        }
-        Kit.removeResult(b.getAttribute('data-act'), b.getAttribute('data-session'), b.getAttribute('data-at'));
-        renderAll(listCache);
-      });
-
-      /* Testing on this device */
-      function renderTesting() {
-        var until = Kit.testingUntil(), el = document.getElementById('testing-state');
-        el.className = 'ms-testing-state' + (until ? ' on' : '');
-        el.textContent = until
-          ? 'Testing is ON until ' + new Date(until).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' }) + '. Nothing is saved on this device until then.'
-          : 'Testing is off: stars and levels are saved as normal.';
-        document.getElementById('testing-on').hidden = !!until;
-        document.getElementById('testing-off').hidden = !until;
-      }
-      document.getElementById('testing-on').addEventListener('click', function () { Kit.setTesting(180); renderTesting(); });
-      document.getElementById('testing-off').addEventListener('click', function () { Kit.setTesting(0); renderTesting(); });
-      renderTesting();
-
       /* When the last backup was saved */
       function renderBackupDate(total) {
         var last = Kit.setting('backup:last');
         var days = last ? Math.floor((Date.now() - new Date(last).getTime()) / 86400000) : null;
-        document.getElementById('last-backup').textContent = last
-          ? 'Last backup saved ' + (days === 0 ? 'today.' : days === 1 ? 'yesterday.' : days + ' days ago.')
-          : 'No backup saved on this device yet.';
         var due = total >= 20 && (days === null || days > 30);
         document.getElementById('due').innerHTML = due ? '· <span class="ms-due">backup due</span>' : '';
       }
@@ -506,8 +271,6 @@
         var summary = Kit.starSummary(results);
         renderTotal(summary);
         renderShelves(list, summary.acts);
-        renderSkills(results, list);
-        renderHistory(results);
         renderBackupDate(summary.total);
       }
 
@@ -519,37 +282,6 @@
         if (listCache && listCache.items && listCache.items.length) renderAll(listCache);
       });
 
-      /* Backup */
-      var msg = document.getElementById('backup-msg');
-      function say(text) { msg.textContent = text; msg.hidden = false; }
-
-      document.getElementById('save').addEventListener('click', function () {
-        var blob = new Blob([JSON.stringify(Kit.exportData(), null, 1)], { type: 'application/json' });
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'learning-hub-stars-' + new Date().toISOString().slice(0, 10) + '.json';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-        Kit.setting('backup:last', new Date().toISOString());
-        renderBackupDate(Kit.starSummary().total);
-        say('Saved. Look in your Downloads folder.');
-      });
-
-      document.getElementById('load-file').addEventListener('change', function (e) {
-        var file = e.target.files && e.target.files[0];
-        if (!file) return;
-        var reader = new FileReader();
-        reader.onload = function () {
-          var added = -1;
-          try { added = Kit.importData(JSON.parse(reader.result)); } catch (err) { added = -1; }
-          if (added < 0) { say('That file isn\'t a Learning Hub backup.'); return; }
-          say(added === 0 ? 'Nothing new in that file – these stars are already here.' : 'Added ' + added + (added === 1 ? ' result.' : ' results.'));
-          renderAll(listCache);
-        };
-        reader.readAsText(file);
-        e.target.value = '';
-      });
     })();
   </script>
 </body>

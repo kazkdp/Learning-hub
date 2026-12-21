@@ -7,11 +7,13 @@ The one rulebook for how every page on the hub looks, teaches, helps, rewards an
 - Where this file and the code disagree, the code is wrong or this file is out of date: fix one of them in the same commit.
 - The research behind these rules is in Kas's project notes (`claude/research.md`). Don't research autism, SEND or learning design again unless it isn't covered there.
 
-Last updated: 20 Dec 2026.
+Last updated: 21 Dec 2026.
 
 ## 1. Who it's for
 
 Built for autistic and SEND learners: Kas's son first (10, Chromebook), then his class and other children, and 🔒 a paid product one day (Kas, 20 Dec 2026). Children may be on a Chromebook, tablet or phone. School order, UK curriculum, British English.
+
+🔒 **The hub ends at Year 9**, the end of Key Stage 3 (Kas, 21 Dec 2026). Its school bands run from below Reception to Year 9 (`kit/curriculum.js`); there is no Entry Level, Functional Skills or GCSE, and no page is built above Year 9.
 
 ## 2. The frame: the same in every game
 
@@ -134,8 +136,8 @@ Every game with stages uses the one ladder, so every game starts, moves on, find
 | Below Reception (`pre-ks`), Reception (`eyfs`) | 35–40 | 3 right answers = 1 ⭐ |
 | Year 1–2 | 60–75 | 3 right answers = 2 ⭐ |
 | Year 3–4 | 100–115 | 1 ⭐ each |
-| Year 5–6, Entry level, KS3 | 135–170 | 1½ ⭐ each |
-| GCSE | 185–200 | 2 ⭐ each |
+| Year 5–6 | 135–150 | 1½ ⭐ each |
+| Year 7–9 (KS3) | 155–175 | 1½ ⭐ each |
 
 - A right answer after a hint earns ×0.75; with full help, or flagged `impulsive` by the tap guard, nothing. Warm-ups, reviews and placement peeks earn the same as any other item.
 - **Finishing a sitting** adds a bonus (50–150 points by how hard the work was), the same for a 5-, 8- or 10-item sitting, so a shorter Sensory Profile sitting never earns less. **Finishing a story** adds 100 (150 for 6 or more questions), once a day per story.
@@ -169,7 +171,7 @@ Every live page is registered in `kit/curriculum.js` (rules for that in `CURRICU
 
 - **Stories:** every story carries a school band, and every question one of five skill tags: `literal`, `sequence`, `feelings`, `why`, `evidence`. A child is only reported secure at a band from stories he has actually read at that band (6 or more independent answers at 80%).
 - **Unlocking:** a chapter with `prereqs` stays hidden from the child until he reaches them (Place Value & Bar Models: Addition stage 6).
-- **Retiring:** the hub never hides a game by itself. When a game is mastered (ladder: expert on 2 different days with nothing stuck; deck: every card mastered) or a later game takes over (More or Less once Addition reaches stage 8), the Parent Report suggests **Ready to retire**. Only a grown-up retires it; a retired or locked game is completely hidden from the child, its history kept and restorable.
+- **Retiring:** the hub never hides a game by itself. When a game is known ("knows it", §11: ladder, every stage done and the top stage right again on a later day, with nothing stuck; deck, every card mastered) or a later game takes over (More or Less once Addition reaches stage 8), the Parent Report suggests **Ready to retire**. Only a grown-up retires it; a retired or locked game is completely hidden from the child, its history kept and restorable.
 
 ## 10. Grown-ups
 
@@ -183,18 +185,22 @@ Every live page is registered in `kit/curriculum.js` (rules for that in `CURRICU
 6. Sounds on/off and voice on/off.
 7. Start again from stage 1: tap twice; stars are kept.
 
-**Hub-wide, in My Stars › For grown-ups and the Parent Report** (both press-and-hold):
+**Hub-wide, on the grown-ups page** (`parent-report.html`, behind the press-and-hold 👪 button; My Stars › For grown-ups only links to it). One sidebar of sections, one section on screen at a time, and each thing has exactly one home (Kas, 21 Dec 2026: "we don't need that on every page"). Colour means the same everywhere: green secure, amber needs a grown-up, blue information.
 
-- **Parent Report:** everyday view (this week, Started vs Now, newly learned, tricky right now, teach next, ready to retire, kitchen-table tips) and a printable School / SENCO summary with the UK codes and autism (AET) profile. The child's name is typed for printing only, never stored.
-- **Today's Plan:** 1–6 activities in order for today or each weekday, with an optional time budget (15, 20, 30 or 45 minutes) that the hub turns into sittings, rounds or stories; the child never sees minutes or timers. It ticks off by itself as each sitting finishes. **Focus Lock** (optional) keeps the child to the plan in order with calm "Next up" cards, then opens free choice after "All done for today!". With no plan, nothing shows and the child has free choice.
-- **Sensory Profile:** voice speed (0.85× or 1×), sitting length (5, 8 or 10), extra-calm visuals (no flying stars or animations), spacious text, reading ruler. Supports are reported as access supports, never as a lower level.
-- **Chapters:** Auto, Keep active, Retired or Locked for each game (§9).
-- **🧪 Testing on this device:** 3 hours where nothing is saved; the bar says "Testing". A sitting that slipped through can be removed.
-- **Backups and Sync Codes** to move progress between devices.
+- **This week:** a one-line summary, days played, right first time, stages secure, a **Needs you** list (ready to retire, backup due, testing on), newly learned, tricky right now, teach next (one tap adds it to Now & Next).
+- **Now & Next** (Today's Plan) controls only the plan, and must stay this simple: tap 1–6 games in order, "Choose for me", and three options: about how long (15, 20, 30 or 45 minutes, which the hub turns into sittings, rounds or stories; the child never sees minutes or timers), **only these games until they're done** (Focus Lock: calm "Next up" cards, then free choice after "All done for today!") and **same plan every week** on chosen days. It ticks off by itself as each sitting finishes. With no plan, nothing shows and the child has free choice.
+- **Ideas for home:** kitchen-table tips matched to what he is learning.
+- **Progress:** every started game by subject (tap one for its full report: stages, week by week, what comes after), Started vs Now, and the UK curriculum rail to Year 6.
+- **School report:** the only page that prints: summary, strong and focus areas, Started vs Now, the full UK rail to Year 9 with codes, and the autism (AET) profile. The child's name is typed for printing only, never stored.
+- **Show or hide games:** Automatic, Always show, Retired or Locked for each game (§9).
+- **Comfort settings** (Sensory Profile): voice speed (0.85× or 1×), sitting length (5, 8 or 10), extra-calm visuals (no flying stars or animations), spacious text, reading ruler. Supports are reported as access supports, never as a lower level.
+- **Backup & devices:** backups, Sync Codes to move progress between devices, 🧪 Testing on this device (3 hours where nothing is saved; the bar says "Testing"), and removing a sitting that slipped through.
 
 ## 11. Saving, privacy and later accounts
 
 - Progress is saved in the browser on the device, in one record (`learninghub:v1`) owned by `kit/store.js`. Nothing is sent anywhere.
+- 🔒 **Every page keeps the same progress record** (Kas, 20 Dec 2026). Later pages (up to Year 9) are built from it, so for every topic it must say which stages or cards he finished, which were easy (right first time, quick) and which were hard (misses, slow, stuck), how much help he needed, and when he last did each. A page gets this by saving only through the ladder or deck and one `Stars.win` / `Stars.miss` per item with `stageId` (or the card's id), `support`, `ms` and `impulsive` (`AI-INSTRUCTIONS.md` §3); `tools/check-game.mjs` warns when these are missing. No topic chains or carry-over system: when he nears the next Key Stage of a topic, its new page is built from this record.
+- 🔒 **"Knows it"** means every stage (or every card) is done **and** he got it right again, without help, on a later day. Only then does the Parent Report suggest Ready to retire; a grown-up retires it or keeps it active (§9).
 - Games save only through `Stars.win / miss / done / save / load` (or the ladder). No `localStorage`, cookies or storage of their own.
 - Every stage and every fixed question has an id that never changes. Keep page addresses where possible (saved progress is keyed by them). For now old progress doesn't need keeping (Kas, 20 Dec 2026: only his son uses the hub); once other families use it, it must be kept.
 - No personal details in games: no names typed in and kept, no photos, no location. Any child-typed notes stay in the 👪 panel.

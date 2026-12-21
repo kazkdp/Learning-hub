@@ -109,7 +109,7 @@
 
   var VALID_BANDS = {
     'pre-ks': 1, eyfs: 1, y1: 1, y2: 1, y3: 1, y4: 1,
-    y5: 1, y6: 1, entry: 1, ks3: 1, 'gcse-f': 1, 'gcse-h': 1
+    y5: 1, y6: 1, y7: 1, y8: 1, y9: 1
   };
 
   /* ---------- Analytics rebuild (cleans ghost stats when a test sitting is deleted) ---------- */

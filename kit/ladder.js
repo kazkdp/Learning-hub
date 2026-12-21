@@ -158,7 +158,7 @@
     function fresh() {
       return {
         v: 4, stage: 1, step: 0, stepHist: [], stageHist: [], topHist: [], topCount: 0, missRun: 0, replay: false,
-        seen: [], expert: false, sinceReview: 0, solved: 0, skills: {}, last10: [], chal: null,
+        seen: [], expert: false, expertAt: '', checkedAt: '', sinceReview: 0, solved: 0, skills: {}, last10: [], chal: null,
         revHist: [], stageDays: [], wait: false,
         mem: {}, focus: {}, branches: {}, impulsiveCount: 0, stageTried: 0, stageMisses: 0,
         placing: true, baseline: null, stuckAlert: null
@@ -291,6 +291,10 @@
         st[k] = Math.max(0, Math.round(numv(s[k], 0)));
       });
       st.expert = !!s.expert; st.wait = !!s.wait;
+      // "Knows it" (RULES.md §11): the day he first finished the top stage, then the later day he got it right again.
+      // An older save that is already expert starts counting from today, so it still needs a later check.
+      st.expertAt = st.expert ? String(s.expertAt || today()).slice(0, 10) : '';
+      st.checkedAt = st.expert && s.checkedAt ? String(s.checkedAt).slice(0, 10) : '';
       st.seen = (Array.isArray(s.seen) ? s.seen : []).map(n).filter(ok).filter(function (x, i, a) { return a.indexOf(x) === i; });
       st.skills = {};
       if (s.skills && typeof s.skills === 'object') Object.keys(s.skills).forEach(function (k) {
@@ -403,7 +407,7 @@
         };
       }
 
-      if (st.expert && st.stage < N) st.expert = false;
+      if (st.expert && st.stage < N) { st.expert = false; st.expertAt = ''; st.checkedAt = ''; }
       if (o.keep && o.keep.load) o.keep.load(s);
     }
 
@@ -412,7 +416,7 @@
       var data = Object.assign({}, o.keep && o.keep.save ? o.keep.save() : {}, {
         v: 4, level: st.stage, sid: id(st.stage), label: label(),
         step: st.step, stepHist: st.stepHist, stageHist: st.stageHist, topHist: st.topHist, topCount: st.topCount, missRun: st.missRun,
-        seen: ids(st.seen), expert: st.expert, sinceReview: st.sinceReview, solved: st.solved,
+        seen: ids(st.seen), expert: st.expert, expertAt: st.expertAt, checkedAt: st.checkedAt, sinceReview: st.sinceReview, solved: st.solved,
         chal: st.chal ? { to: id(st.chal.to), ok: st.chal.ok, demo: st.chal.demo } : null,
         skills: st.skills, last10: st.last10, revHist: st.revHist, stageDays: st.stageDays, wait: st.wait,
         mem: st.mem, focus: st.focus, branches: st.branches, impulsiveCount: st.impulsiveCount,
@@ -671,6 +675,9 @@
 
       updateMemory(plan.stage, independent, !!plan.review, false);
 
+      // The later check: right first time, without help, on the top stage, on a day after he became expert
+      if (st.expert && independent && plan.stage === N && st.expertAt && dNow > st.expertAt && !st.checkedAt) st.checkedAt = dNow;
+
       if (plan.challenge || plan.peek) {
         peekResult(independent);
       } else if (!plan.warm && !plan.review) {
@@ -832,7 +839,7 @@
       applyEncompasses(doneStage, dNow);
 
       if (st.stage >= N) {
-        if (!st.expert) { st.expert = true; expertNext = true; }
+        if (!st.expert) { st.expert = true; st.expertAt = dNow; st.checkedAt = ''; expertNext = true; }
         st.stageHist = []; st.topHist = []; st.topCount = 0;
         if (st.placing) settleBaseline();
         return;
@@ -917,7 +924,7 @@
     function moveTo(n) { applyMove(n, false); }
 
     function restart() {
-      st.seen = []; st.expert = false; st.revHist = [];
+      st.seen = []; st.expert = false; st.expertAt = ''; st.checkedAt = ''; st.revHist = [];
       st.mem = {}; st.focus = {}; st.branches = {}; st.impulsiveCount = 0;
       st.placing = true; st.baseline = null; st.stuckAlert = null;
       sitting = 0; replayed = false; peekPaused = false; expertNext = false; needMomentum = false;
