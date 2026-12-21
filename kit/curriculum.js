@@ -183,6 +183,9 @@
     'DfE-Y4-S-Digest': { code: 'DfE-Y4-S-Digest', framework: 'DfE NC', band: 'y4',     title: 'Animals including humans: describe the simple functions of the basic parts of the digestive system in humans' },
     'KS3-S-Digest': { code: 'KS3-S-Digest', framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: the organs of the digestive system, their adaptations, and how it digests food (enzymes as biological catalysts)' },
     'KS3-S-Absorb': { code: 'KS3-S-Absorb', framework: 'DfE NC',      band: 'y8',     title: 'KS3 Biology: absorption of digested food into the blood, and the importance of bacteria in the human digestive system' },
+    'DfE-Y3-S-Skel': { code: 'DfE-Y3-S-Skel', framework: 'DfE NC',  band: 'y3',     title: 'Animals including humans: identify that humans and some other animals have skeletons and muscles for support, protection and movement' },
+    'KS3-S-Skel':   { code: 'KS3-S-Skel',   framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: the structure and functions of the human skeleton: support, protection, movement and making blood cells' },
+    'KS3-S-Muscle': { code: 'KS3-S-Muscle', framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: biomechanics, the function of muscles and examples of antagonistic muscles, and measuring the force muscles exert' },
     'DfE-G-World':  { code: 'DfE-G-World',  framework: 'DfE NC',      band: 'y2',     title: 'Locational Knowledge: name and locate the 7 continents, key world countries and flags' }
   };
 
@@ -258,7 +261,9 @@
         { activity: 'science/human-body/outside.html', title: 'My Body: the outside of my body', range: ['eyfs', 'y2'], live: true },
         { activity: 'science/human-body/teeth.html', title: 'My Body: my teeth', range: ['y1', 'y4'], live: true },
         { activity: 'science/human-body/food.html', title: 'My Body: the food’s journey', range: ['y4', 'y8'], live: true },
-        { activity: null, title: 'My Body: bones, muscles, heart, lungs, senses and cells', range: ['y1', 'y9'], live: false },
+        { activity: 'science/human-body/bones.html', title: 'My Body: my bones', range: ['y3', 'y7'], live: true },
+        { activity: 'science/human-body/muscles.html', title: 'My Body: my muscles', range: ['y3', 'y7'], live: true },
+        { activity: null, title: 'My Body: heart, lungs, senses and cells', range: ['y2', 'y9'], live: false },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
         { activity: null, title: 'Working Scientifically & KS3 Science', range: ['y7', 'y9'], live: false }
       ]
@@ -645,6 +650,7 @@
       range: ['y4', 'y8'],
       ukCode: 'DfE-Y4-S-Digest',
       aet: ['aet-learn'],
+      nextChapter: 'My Body: my bones (Year 3 to KS3)',
       summary: 'Where food goes in and how it leaves the body, the journey from the mouth to the large intestine, labelling the organs and their jobs, then KS3: big and small molecules, enzymes, villi and the blood, gut bacteria, and explaining digestion. Year 4 to Year 8.',
       stages: [
         { id: 'inout',    name: 'In and out',                          skill: 'The food’s journey',             band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'After a meal, ask: “Where did the food go in? Where is it now?” and point to the tummy.' },
@@ -659,6 +665,53 @@
         { id: 'blood',    name: 'Into the blood',                      skill: 'Into the blood',                 band: 'y8', ukCode: 'KS3-S-Absorb',    aet: ['aet-learn'], homeTip: 'Compare a flat towel and a towel with loops: the loops are like villi, with much more surface.' },
         { id: 'bacteria', name: 'The large intestine and gut bacteria', skill: 'Gut bacteria',                  band: 'y8', ukCode: 'KS3-S-Absorb',    aet: ['aet-learn'], homeTip: 'Explain plainly that tiny helpful living things (bacteria) live in everyone’s large intestine.' },
         { id: 'explain',  name: 'Explain digestion',                   skill: 'Explaining digestion',           band: 'y8', ukCode: 'KS3-S-Digest',    aet: ['aet-comm'],  homeTip: 'Ask one “why” question at a time: “Why is the small intestine so long?” and wait.' }
+      ]
+    },
+    'science/human-body/bones.html': {
+      title: 'My Body: my bones',
+      emoji: '🦴',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/human-body/ch-bones.js',
+      href: 'science/human-body.html?ch=bones',
+      appOf: 'science/human-body.html',
+      range: ['y3', 'y7'],
+      ukCode: 'DfE-Y3-S-Skel',
+      aet: ['aet-learn'],
+      nextChapter: 'My Body: my muscles (Year 3 to KS3)',
+      summary: 'Finding, naming and labelling the bones of the skeleton (plain names), what bones do, building the skeleton, joints, animals with and without a skeleton, then KS3: the science names and the four jobs of the skeleton.',
+      stages: [
+        { id: 'feel',    name: 'Feel your bones',            skill: 'Bones',                      band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-sensory'], homeTip: 'Press gently together on your head, your ribs and your knee: feel the hard bones under the skin.' },
+        { id: 'label',   name: 'Label the skeleton',         skill: 'Labelling the skeleton',     band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Point to one bone on your own body and ask its name: skull, ribs, backbone.' },
+        { id: 'jobs',    name: 'What bones do',              skill: 'What bones do',              band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Ask one job at a time: “What does the skull protect?” “The brain.”' },
+        { id: 'build',   name: 'Build the skeleton',         skill: 'Where the bones are',        band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Draw a body outline and let him draw the skull, ribs and backbone in their places.' },
+        { id: 'joints',  name: 'Joints',                     skill: 'Joints',                     band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-sensory'], homeTip: 'Bend one joint at a time together, slowly, and name it: elbow, knee, shoulder, hip.' },
+        { id: 'animals', name: 'With or without a skeleton', skill: 'Animal skeletons',           band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-flex'],    homeTip: 'With animal pictures, sort them: bones inside, a hard shell outside, or no bones.' },
+        { id: 'science', name: 'The science names',          skill: 'Science names of the bones', band: 'y7', ukCode: 'KS3-S-Skel',    aet: ['aet-learn'],   homeTip: 'Pair each plain name with its science name on cards: thigh bone and femur.' },
+        { id: 'blood',   name: 'Bones make blood',           skill: 'Bones and joints',           band: 'y7', ukCode: 'KS3-S-Skel',    aet: ['aet-comm'],    homeTip: 'Ask him to say the four jobs of the skeleton in his own words, one at a time.' }
+      ]
+    },
+    'science/human-body/muscles.html': {
+      title: 'My Body: my muscles',
+      emoji: '💪',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/human-body/ch-muscles.js',
+      href: 'science/human-body.html?ch=muscles',
+      appOf: 'science/human-body.html',
+      range: ['y3', 'y7'],
+      ukCode: 'DfE-Y3-S-Skel',
+      aet: ['aet-learn'],
+      summary: 'How muscles move bones (the biceps short and fat in a bent arm), labelling the muscles front and back, tendons and pulling, muscles that work by themselves, then KS3: antagonistic pairs, the arm as a lever and measuring force.',
+      stages: [
+        { id: 'move',   name: 'Muscles move bones',              skill: 'Muscles',                  band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-sensory'], homeTip: 'Hold his upper arm gently while he bends it slowly: feel the biceps get shorter and fatter.' },
+        { id: 'label',  name: 'Label the muscles',               skill: 'Labelling the muscles',    band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Point to one muscle at a time on your own body and name it: biceps, thigh muscle, calf muscle.' },
+        { id: 'pull',   name: 'Muscles pull',                    skill: 'How muscles work',         band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Feel the tendon at the back of the ankle together: it joins the calf muscle to the heel bone.' },
+        { id: 'byself', name: 'Muscles that work by themselves', skill: 'Muscles inside the body',  band: 'y4', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Feel the heartbeat in the wrist or chest together: a muscle working without being told.' },
+        { id: 'pairs',  name: 'Muscle pairs',                    skill: 'Antagonistic muscles',     band: 'y7', ukCode: 'KS3-S-Muscle',  aet: ['aet-learn'],   homeTip: 'Bend and straighten the arm slowly with a hand on the biceps, then on the triceps.' },
+        { id: 'levers', name: 'Joints and levers',               skill: 'Muscles and levers',       band: 'y7', ukCode: 'KS3-S-Muscle',  aet: ['aet-comm'],    homeTip: 'Lift a cup together and name the pivot (elbow), the effort (biceps) and the load (cup).' }
       ]
     },
 
@@ -2554,7 +2607,7 @@
   }
 
   var api = {
-    version: 18,
+    version: 19,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
