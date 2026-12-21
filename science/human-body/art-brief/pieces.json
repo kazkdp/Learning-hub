@@ -1,0 +1,59 @@
+{
+  "_read_me": "Every picture My Body needs from Antigravity. 'file' is the name of the raw picture you save in incoming/ (as .png) and of the finished picture in ../art/ (as .webp). 'view' is the picture in the app it belongs to. 'kind': plate = fills the whole picture; piece = one separate part placed on top (organs, flaps). 'frame' says where the app's picture sits on the guide canvas, in pixels. Only make the pieces of the batch you were asked for.",
+  "edgePx": 6,
+  "edgeColour": "#FAF7F0",
+  "batches": {
+    "1": {
+      "name": "The outside of the body",
+      "testFirst": "body-front",
+      "pieces": [
+        {
+          "file": "body-front", "view": "front", "kind": "plate",
+          "guide": "guides/body-front.png",
+          "canvas": [1152, 2048], "frame": { "x": 191, "y": 61, "w": 770, "h": 1925, "scale": 2.139, "box": [70, 8, 360, 900] },
+          "shows": "The whole body from the front, standing straight, arms down by the sides with a small gap, palms facing forward, feet slightly apart, exactly as in the guide.",
+          "check": ["5 fingers and a thumb on each hand", "5 toes on each foot", "2 ears, 2 eyebrows, eyelashes", "knees and elbows where the guide has them", "a simple small belly button", "no hair on the head, no body hair", "no nipples, no private parts", "no text or marks of any kind"]
+        },
+        {
+          "file": "body-back", "view": "back", "kind": "plate",
+          "guide": "guides/body-back.png",
+          "canvas": [1152, 2048], "frame": { "x": 191, "y": 61, "w": 770, "h": 1925, "scale": 2.139, "box": [70, 8, 360, 900] },
+          "shows": "The same body from behind, the same pose, so the hands and feet sit in the same places. Heels, the backs of the knees, shoulder blades and the bottom as one smooth simple shape.",
+          "check": ["the same body as body-front", "5 fingers on each hand", "heels showing", "no hair", "no crease or line between the buttocks beyond one soft simple curve", "no text"]
+        },
+        {
+          "file": "face", "view": "face", "kind": "plate",
+          "guide": "guides/face.png",
+          "canvas": [1024, 1280], "frame": { "x": 31, "y": 76, "w": 963, "h": 1128, "scale": 7.52, "box": [186, 22, 128, 150] },
+          "shows": "The head and neck from the front: eyes open, eyebrows, eyelashes, both ears, nose, cheeks, chin, forehead. A gentle smile with the lips a little apart and the top teeth showing (the app asks for the teeth on this picture).",
+          "check": ["the same face as body-front", "top teeth visible", "both ears visible", "no hair on the head", "calm, friendly, neither clearly a man nor a woman", "no text"]
+        },
+        {
+          "file": "hand-back", "view": "hand", "kind": "plate",
+          "guide": "guides/hand-back.png",
+          "canvas": [1024, 1280], "frame": { "x": 47, "y": 38, "w": 930, "h": 1203, "scale": 2.7345, "box": [40, 30, 340, 440] },
+          "shows": "One hand seen from the back, fingers a little apart, nails and knuckles clear, the wrist at the bottom.",
+          "check": ["4 fingers and 1 thumb", "a nail on every finger and the thumb", "knuckles", "no rings, no text"]
+        },
+        {
+          "file": "hand-palm", "view": "palm", "kind": "plate",
+          "guide": "guides/hand-palm.png",
+          "canvas": [1024, 1280], "frame": { "x": 47, "y": 38, "w": 930, "h": 1203, "scale": 2.7345, "box": [40, 30, 340, 440] },
+          "shows": "The same hand turned over: the palm, fingers, thumb and wrist. A few soft palm lines only.",
+          "check": ["4 fingers and 1 thumb", "no nails showing on the palm side", "no text"]
+        },
+        {
+          "file": "foot", "view": "foot", "kind": "plate",
+          "guide": "guides/foot.png",
+          "canvas": [1536, 1024], "frame": { "x": 62, "y": 31, "w": 1412, "h": 963, "scale": 3.2085, "box": [60, -20, 440, 300] },
+          "shows": "One bare foot seen from the side, so the toes, toenails, heel, ankle and sole all show.",
+          "check": ["toes with toenails", "heel, ankle and sole clear", "no sock or shoe", "no text"]
+        }
+      ]
+    },
+    "2": {
+      "name": "Inside the body (heart, lungs, food's journey)",
+      "status": "Not yet. Claude adds this batch's guides and pieces once batch 1 is approved. Every organ will be its own piece, so the app can move it."
+    }
+  }
+}

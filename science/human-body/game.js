@@ -186,7 +186,7 @@
   } });
   const S = {
     plan: null, item: null, missed: false, misses: 0, solved: false, paused: true, started: false,
-    support: 'none', idleTimer: 0, nextTimer: 0, turn: {}, lastTarget: '', tone: rand(4), picked: null, demo: false
+    support: 'none', idleTimer: 0, nextTimer: 0, turn: {}, lastTarget: '', tone: 0, picked: null, demo: false
   };
   const coach = Coach.create({
     ladder: () => ladder, stages: STG, top: TOP, shell: '.app-shell',
@@ -234,7 +234,7 @@
   }
   function makeItem(plan, forDemo) {
     const spec = specFor(plan.stage, forDemo ? 0 : plan.step);
-    S.tone = (S.tone + 1 + rand(3)) % 4;   // a different skin tone each time
+    // One skin tone everywhere (Kas, 21 Dec 2026): the same body in every picture.
     const it = { spec, stage: plan.stage, kind: spec.k, tone: S.tone };
     const view = it.view = pick(spec.views || ['front']);
     if (spec.k === 'sense' || spec.k === 'senseWord' || spec.k === 'scene') return makeSense(it);
@@ -1071,7 +1071,8 @@
       ['Cells', [['cell', 'A cell'], ['special', 'Special cells']]],
       ['Growing up', [['lifeStages', 'Growing up']]],
     ].map(([g, vs]) => [g, vs.filter(([v]) => A.box(v))]).filter(([, vs]) => vs.length);
-    let group = 0, view = 'front', tone = 0;
+    let group = 0, view = 'front';
+    const tone = 0;
     const bar = $('viewBar');
     const groupRow = document.createElement('div'); groupRow.className = 'view-groups';
     const viewRow = document.createElement('div'); viewRow.className = 'view-list';
@@ -1089,9 +1090,6 @@
         b.addEventListener('click', () => { view = v; draw(); });
         viewRow.appendChild(b);
       });
-      const tb = document.createElement('button'); tb.type = 'button'; tb.className = 'lh-btn lh-btn--ghost view-btn'; tb.textContent = 'Skin colour';
-      tb.addEventListener('click', () => { tone = (tone + 1) % 4; draw(); });
-      viewRow.appendChild(tb);
     }
     showViews();
     function draw() {

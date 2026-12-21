@@ -369,10 +369,11 @@
     else if (view === 'palm') inner = handClose(T, true);
     else if (view === 'foot') inner = footClose(T);
     else if (EXTRA[view]) inner = EXTRA[view](T, opts);
-    // A painted plate (science/human-body/plates.js), once one is approved, takes the place of the drawing.
+    // A painted plate (human-body/art/manifest.js, made by art-brief/prepare.py) takes the place of the drawing.
     // It fills the picture's own frame, so taps, glows and labels stay where they are.
-    const plate = plateSvg(view, b, opts.tone || 0);
+    const plate = plateSvg(view, b);
     if (plate) inner = plate;
+    inner += piecesSvg(view);
     return '<svg class="body-svg" viewBox="' + b.join(' ') + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A drawing of a body">' +
       '<g class="skin">' + inner + '</g>' + (opts.flaps ? '<g class="flaps">' + flapsSvg(view, T) + '</g>' : '') +
       '<g class="glows"></g><g class="marks"></g>' + (opts.extra || '') + '</svg>';
@@ -401,14 +402,24 @@
       : '<path d="' + smooth(sh.p, true) + '" ' + attrs + '/>').join('');
   }
 
-  /* ---------- painted art (Kas's papercraft plates) ----------
-     window.BodyPlates[view] = { src: 'human-body/art/body-front-tone{t}.webp', tones: 4 }: the file fills the view's
-     frame (its canvas is the frame at a fixed scale). Until a plate is listed there, the drawing above is used. */
-  function plateSvg(view, b, tone) {
+  /* ---------- painted art (Kas's papercraft pictures, made by Antigravity) ----------
+     human-body/art/manifest.js is written by art-brief/prepare.py, never by hand:
+       window.BodyPlates[view] = { src }: a plate fills the view's whole frame (its pixels are the frame at a fixed scale).
+       window.BodyPieces[view] = [{ part, src, x, y, w, h, z }]: separate painted parts on top, in the view's own units,
+       each in its own <g data-art-part> so a later animation can move it.
+     Until a view has a plate, the drawing above is used. Taps, glows and labels never depend on the art. */
+  const PAPER_SHADOW = '<defs><filter id="paperShadow" x="-5%" y="-5%" width="110%" height="110%">' +
+    '<feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#3c2814" flood-opacity="0.18"/></filter></defs>';
+  function plateSvg(view, b) {
     const P = (window.BodyPlates || {})[view];
     if (!P || !P.src) return '';
-    const t = P.tones ? (tone % P.tones) + 1 : 1;
-    return '<image href="' + P.src.replace('{t}', t) + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" preserveAspectRatio="none"/>';
+    return PAPER_SHADOW + '<image href="' + P.src + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] +
+      '" preserveAspectRatio="none" filter="url(#paperShadow)"/>';
+  }
+  function piecesSvg(view) {
+    const L = ((window.BodyPieces || {})[view] || []).slice().sort((p, q) => (p.z || 0) - (q.z || 0));
+    return L.map((p) => '<g data-art-part="' + p.part + '"><image href="' + p.src + '" x="' + p.x + '" y="' + p.y +
+      '" width="' + p.w + '" height="' + p.h + '" preserveAspectRatio="none"/></g>').join('');
   }
 
   /* ---------- lift-the-flap pieces ----------
