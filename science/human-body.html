@@ -260,7 +260,9 @@
   body.is-explorer .play-only { display: none !important; }
   body.is-explorer .app-shell { grid-template-rows: auto minmax(220px, 1fr) auto; grid-template-areas: "prompt" "figure" "cards"; }
   @media (min-aspect-ratio: 5/4) {
-    body.is-explorer .app-shell { grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "prompt prompt" "figure cards"; }
+    /* laptops and iPads: the picture gets the whole height; the picture buttons go above the chapters, beside it */
+    body.is-explorer .app-shell { grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "figure prompt" "figure cards"; }
+    body.is-explorer .view-bar { align-content: flex-start; padding-top: 6px; }
   }
   .view-bar { grid-area: prompt; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
   .view-btn.lh-btn { min-height: 52px; font-family: inherit; font-size: 1rem; }
