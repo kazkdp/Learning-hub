@@ -83,7 +83,7 @@
   ];
   // Close-up crops of the face and hand for the senses cards (viewBox in body-art.js coordinates).
   const CROPS = {
-    eye: { view: 'face', box: [214, 66, 72, 40] }, ear: { view: 'face', box: [284, 64, 36, 54] },
+    eye: { view: 'face', box: [214, 66, 72, 40] }, ear: { view: 'face', box: [278, 62, 46, 56] },
     nose: { view: 'face', box: [228, 86, 44, 34] }, mouth: { view: 'face', box: [226, 110, 48, 28] },
     hand: { view: 'palm', box: [40, 30, 340, 440] },
   };
