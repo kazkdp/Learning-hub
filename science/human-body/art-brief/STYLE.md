@@ -56,7 +56,7 @@ Then the green copy. Each pose is its own picture: the app swaps one for another
 
 For `sheet-face`, attach the new `face` plate as the reference and add: "Paint the mouths and the eye at exactly the size, skin and lip colour of the attached face." For `sheet-senses`, attach `../art/body-front.webp`.
 
-## Inside the body (batch 3 and later)
+## Inside the body (batch 4 and later)
 
 Organs and flaps sit **on the body**, not on the page, so each one is its own cut-out piece: painted alone on flat #00FF00 green (or a transparent background), where it sits, so the app can move it later (a beating heart, lungs breathing). Same paper style, same edges. Colours stay the same everywhere, and neighbours differ clearly in colour **and** lightness:
 
