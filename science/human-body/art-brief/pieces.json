@@ -205,38 +205,35 @@
     "2": {
       "name": "The paper theatre: the outside of the body",
       "testFirst": "body-front-clothed",
-      "status": "Kas, 21 Dec 2026: the figure wears a vest and shorts in the outside chapter (views frontClothed, backClothed); the inside chapters keep the unclothed body-front and body-back. Plates and poses go through the usual plate steps (page picture + green copy). Sheets are new: see BRIEF.md, Batch 2.",
+      "status": "Kas, 21 Dec 2026: his chosen figure (top bare, sage shorts) is THE body: view front, guide body-front-v2 (made from it). Poses are edits of it. body-back-clothed (the same figure from behind, in the shorts) is still to paint. Sheets: see BRIEF.md, Batch 2.",
       "pieces": [
         {
-          "view": "frontClothed",
+          "view": "front",
           "kind": "plate",
-          "guide": "guides/body-front.png",
+          "guide": "guides/body-front-v2.png",
           "canvas": [
-            1152,
-            2048
+            1728,
+            3072
           ],
           "frame": {
-            "x": 191,
-            "y": 61,
-            "w": 770,
-            "h": 1925,
-            "scale": 2.139,
+            "x": 386,
+            "y": 530,
+            "w": 953,
+            "h": 2042,
+            "scale": 2.2693,
             "box": [
-              70,
+              40,
               8,
-              360,
+              420,
               900
             ]
           },
           "file": "body-front-clothed",
-          "shows": "The approved body-front figure, now dressed: a plain cream sleeveless vest and plain sage-green shorts, in the same paper style. Everything else exactly as body-front.",
+          "shows": "Kas's chosen figure (21 Dec 2026): calm, gender-neutral adult, top bare, plain sage shorts, palms forward. It is the main body in every chapter.",
           "check": [
-            "the same figure, face and proportions as the approved body-front",
-            "a plain sleeveless vest (#FAF6EE) and plain shorts to just above the knee (#8A957E): no logos, seams only where paper layers meet",
-            "arms, hands, legs and feet bare, exactly where the guide has them",
-            "4 fingers and 1 thumb on each hand, 5 toes on each foot",
-            "no hair, no text",
-            "calm neutral face: no blush, no big smile, neither man nor woman"
+            "calm neutral face, no hair, no text",
+            "plain sage shorts",
+            "4 fingers and 1 thumb on each hand, 5 toes on each foot"
           ]
         },
         {
@@ -261,9 +258,9 @@
             ]
           },
           "file": "body-back-clothed",
-          "shows": "The approved body-back figure, dressed in the same vest and shorts, seen from behind.",
+          "shows": "The same figure as body-front-clothed seen from behind: top half bare, the same plain sage shorts, bald, arms slightly out.",
           "check": [
-            "a plain sleeveless vest (#FAF6EE) and plain shorts to just above the knee (#8A957E): no logos, seams only where paper layers meet",
+            "plain sage shorts (#8A957E) like the front; the top half bare",
             "arms, hands, legs and feet bare, exactly where the guide has them",
             "4 fingers and 1 thumb on each hand, 5 toes on each foot",
             "no hair, no text",
@@ -272,23 +269,23 @@
           ]
         },
         {
-          "view": "frontClothed",
+          "view": "front",
           "kind": "plate",
-          "guide": "guides/body-front.png",
+          "guide": "guides/body-front-v2.png",
           "canvas": [
-            1152,
-            2048
+            1728,
+            3072
           ],
           "frame": {
-            "x": 191,
-            "y": 61,
-            "w": 770,
-            "h": 1925,
-            "scale": 2.139,
+            "x": 386,
+            "y": 530,
+            "w": 953,
+            "h": 2042,
+            "scale": 2.2693,
             "box": [
-              70,
+              40,
               8,
-              360,
+              420,
               900
             ]
           },
@@ -307,23 +304,23 @@
           "editOf": "body-front-clothed"
         },
         {
-          "view": "frontClothed",
+          "view": "front",
           "kind": "plate",
-          "guide": "guides/body-front.png",
+          "guide": "guides/body-front-v2.png",
           "canvas": [
-            1152,
-            2048
+            1728,
+            3072
           ],
           "frame": {
-            "x": 191,
-            "y": 61,
-            "w": 770,
-            "h": 1925,
-            "scale": 2.139,
+            "x": 386,
+            "y": 530,
+            "w": 953,
+            "h": 2042,
+            "scale": 2.2693,
             "box": [
-              70,
+              40,
               8,
-              360,
+              420,
               900
             ]
           },
@@ -342,23 +339,23 @@
           "editOf": "body-front-clothed"
         },
         {
-          "view": "frontClothed",
+          "view": "front",
           "kind": "plate",
-          "guide": "guides/body-front.png",
+          "guide": "guides/body-front-v2.png",
           "canvas": [
-            1152,
-            2048
+            1728,
+            3072
           ],
           "frame": {
-            "x": 191,
-            "y": 61,
-            "w": 770,
-            "h": 1925,
-            "scale": 2.139,
+            "x": 386,
+            "y": 530,
+            "w": 953,
+            "h": 2042,
+            "scale": 2.2693,
             "box": [
-              70,
+              40,
               8,
-              360,
+              420,
               900
             ]
           },
@@ -377,23 +374,23 @@
           "editOf": "body-front-clothed"
         },
         {
-          "view": "frontClothed",
+          "view": "front",
           "kind": "plate",
-          "guide": "guides/body-front.png",
+          "guide": "guides/body-front-v2.png",
           "canvas": [
-            1152,
-            2048
+            1728,
+            3072
           ],
           "frame": {
-            "x": 191,
-            "y": 61,
-            "w": 770,
-            "h": 1925,
-            "scale": 2.139,
+            "x": 386,
+            "y": 530,
+            "w": 953,
+            "h": 2042,
+            "scale": 2.2693,
             "box": [
-              70,
+              40,
               8,
-              360,
+              420,
               900
             ]
           },
@@ -412,23 +409,23 @@
           "editOf": "body-front-clothed"
         },
         {
-          "view": "frontClothed",
+          "view": "front",
           "kind": "plate",
-          "guide": "guides/body-front.png",
+          "guide": "guides/body-front-v2.png",
           "canvas": [
-            1152,
-            2048
+            1728,
+            3072
           ],
           "frame": {
-            "x": 191,
-            "y": 61,
-            "w": 770,
-            "h": 1925,
-            "scale": 2.139,
+            "x": 386,
+            "y": 530,
+            "w": 953,
+            "h": 2042,
+            "scale": 2.2693,
             "box": [
-              70,
+              40,
               8,
-              360,
+              420,
               900
             ]
           },
@@ -468,7 +465,7 @@
               150
             ]
           },
-          "shows": "Repaint of the face close-up (the first one read as a mask): the same calm face as body-front-clothed, in natural proportions. The head, ears and neck are ONE paper piece with a normal thin cut edge: no pale backing card or thick rim round the head. The vest’s neckline shows at the bottom. Lips gently closed.",
+          "shows": "Repaint of the face close-up (the first one read as a mask): the same calm face as body-front-clothed, in natural proportions. The head, ears and neck are ONE paper piece with a normal thin cut edge: no pale backing card or thick rim round the head. The bare shoulders start at the bottom. Lips gently closed.",
           "check": [
             "the same face as body-front-clothed",
             "no pale rim or backing card round the head",

@@ -30,7 +30,7 @@ The app never shows the green copy. `prepare.py` uses it to find the body's outl
 
 - **Trace the guide.** The app's tap areas fit the guide's adult body. A child's proportions, another pose or a bigger head won't line up, and `prepare.py` will refuse it.
 - **One adult, one skin tone, no hair, no private parts, gender-neutral** (Kas, 21 Dec 2026). The app never asks about hair.
-- **Clothes: a vest and shorts in the outside chapter, unclothed inside** (Kas, 21 Dec 2026). The child points to the chest, tummy and hips through the clothes, as in children's books. The inside chapters keep the unclothed `body-front` and `body-back`, because the organs sit on the body.
+- **The body (Kas's final choice, 21 Dec 2026): `body-front-clothed` is THE figure in every chapter.** A calm, gender-neutral adult with the top half bare and plain sage shorts (#8A957E) on the lower half, palms forward. The bare top lets the inside (heart, lungs, food) be shown on it. Attach `../art/body-front-clothed.webp` as the reference for every new picture of the body; its guide is `guides/body-front-v2.png` (made from it). Still to paint: `body-back-clothed`, the same figure from behind in the same shorts. The older unclothed `body-front` is kept aside, unused.
 - **The body must stand out from the page.** The children are autistic: a figure that is nearly the page's colour is harder to find. The skin is a little darker and warmer than the page, and the layers' shadows make the outline clear.
 - **No text, ever.** All words in the app are real text, read aloud.
 - **Easy to tell apart.** Each part is clearly its own shape and colour, with a clear edge between neighbours. Nothing busy or decorative that isn't part of the body.
@@ -38,9 +38,9 @@ The app never shows the green copy. `prepare.py` uses it to find the body's outl
 
 ## Batch 2: clothes, poses and cut-out sheets
 
-**Clothed plates** (`body-front-clothed`, `body-back-clothed`): attach the approved `../art/body-front.webp` (or `body-back.webp`) and its guide, and ask:
+**The back** (`body-back-clothed`): attach `../art/body-front-clothed.webp` and `guides/body-back.png`, choose 9:16, and ask:
 
-> Dress this exact figure, changing nothing else: the same face, body, pose, size and place on the page, the same paper style and page. Add a plain sleeveless vest in soft cream linen paper (#FAF6EE) and plain shorts to just above the knee in muted dusty sage-olive linen paper (#8A957E), each its own layer of card with a crisp off-white cut edge and a soft shadow onto the body. No logos, patterns, pockets, buttons or stitching. Arms, hands, legs and feet stay bare. ABSOLUTELY NO text.
+> Paint this exact figure seen from behind, in the same paper style, page, size and place: the same head, body, arms and legs, the same plain sage shorts, top half bare, standing the same way with arms slightly out. Back of the head smooth and bald, no hair. ABSOLUTELY NO text.
 
 Then the green copy, as above.
 

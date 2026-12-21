@@ -1,4 +1,5 @@
 {
+  "cutouts": {},
   "pieces": {},
   "plates": {
     "back": {
@@ -17,6 +18,11 @@
       "src": "human-body/art/foot.webp?v=46151ef0"
     },
     "front": {
+      "file": "body-front-clothed",
+      "page": "#F6F0E4",
+      "src": "human-body/art/body-front-clothed.webp?v=1a4d569c"
+    },
+    "frontBare": {
       "file": "body-front",
       "page": "#F6F0E4",
       "src": "human-body/art/body-front.webp?v=d6b0923b"
@@ -31,5 +37,6 @@
       "page": "#F6F0E4",
       "src": "human-body/art/hand-palm.webp?v=4c96b4c4"
     }
-  }
+  },
+  "poses": {}
 }
