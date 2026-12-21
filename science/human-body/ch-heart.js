@@ -61,7 +61,7 @@
         { note: 'Running and resting', mix: [{ k: 'choose', bank: 'pulse', n: 3 }, { k: 'choose', bank: 'faster', n: 3 }] },
       ] },
     // ---------- KS3 ----------
-    { id: 'blood', name: 'What blood is made of', short: 'Blood', band: 'y7', skill: 'Blood cells', noJump: true,
+    { id: 'blood', name: 'What blood is made of', short: 'Blood', band: 'y7', skill: 'Blood cells', noJump: true, fluent: true,
       line: 'Under a microscope, blood has red blood cells, white blood cells and tiny platelets, floating in a yellow liquid called plasma. Red blood cells carry oxygen. White blood cells fight germs. Platelets help a cut to stop bleeding. Plasma carries the cells, food and water.',
       steps: [
         { note: 'Find them: 2 glow', mix: [{ k: 'tap', pool: BLOOD_PARTS, n: 2, views: BV }] },

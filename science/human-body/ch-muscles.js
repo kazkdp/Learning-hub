@@ -45,7 +45,7 @@
         { note: 'Which muscles work by themselves?', mix: [{ k: 'choose', bank: 'byself', n: 3 }, { k: 'tap', pool: ['stomach', 'oesophagus'], n: 2, views: ['inside'] }] },
       ] },
     // ---------- KS3 ----------
-    { id: 'pairs', name: 'Muscle pairs', short: 'Pairs', band: 'y7', skill: 'Antagonistic muscles', noJump: true,
+    { id: 'pairs', name: 'Muscle pairs', short: 'Pairs', band: 'y7', skill: 'Antagonistic muscles', noJump: true, fluent: true,
       line: 'Muscles work in pairs. To bend the arm, the biceps contracts and the triceps relaxes. To straighten it, the triceps contracts and the biceps relaxes. Two muscles that work as a pair like this are called antagonistic muscles. In the thigh, the quadriceps straightens the leg and the hamstrings bend it.',
       steps: [
         { note: 'Which muscle bends the arm? Which straightens it?', mix: [{ k: 'jobTap', pool: ['biceps', 'triceps'], n: 2, views: ARM }, { k: 'choose', bank: 'pairs', n: 2 }] },

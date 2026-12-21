@@ -66,7 +66,7 @@
         { note: 'Inside, outside or none', mix: [{ k: 'choose', bank: 'animals', n: 3 }, { k: 'choose', bank: 'outside', n: 3 }] },
       ] },
     // ---------- KS3 ----------
-    { id: 'science', name: 'The science names', short: 'Science names', band: 'y7', skill: 'Science names of the bones', noJump: true,
+    { id: 'science', name: 'The science names', short: 'Science names', band: 'y7', skill: 'Science names of the bones', noJump: true, fluent: true,
       line: 'Each bone has a science name. The thigh bone is the femur. The upper arm bone is the humerus. The breastbone is the sternum. The collarbone is the clavicle, and the shoulder blade is the scapula. The backbone is made of vertebrae. The shin bones are the tibia and the fibula. The forearm bones are the radius and the ulna.',
       steps: [
         { note: '3 science names, with faint guides', mix: [{ k: 'label', pool: ['humerus', 'femur', 'sternum'], n: 3, guide: true, views: SK }] },

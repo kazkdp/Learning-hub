@@ -39,7 +39,7 @@
         { note: 'The air\u2019s journey: 3 steps', mix: [{ k: 'order', path: AIR, n: 3, thing: 'air', views: CH }, { k: 'tap', pool: ['windpipe', 'lungs', 'heart', 'ribs'], n: 3, views: CH }] },
       ] },
     // ---------- KS3 ----------
-    { id: 'label', name: 'The parts for breathing', short: 'Labels', band: 'y7', skill: 'The gas exchange system', noJump: true,
+    { id: 'label', name: 'The parts for breathing', short: 'Labels', band: 'y7', skill: 'The gas exchange system', noJump: true, fluent: true,
       line: 'The windpipe splits into two tubes called bronchi, one for each lung. Under the lungs is a curved sheet of muscle called the diaphragm.',
       steps: [
         { note: 'Bronchi and diaphragm: 2 glow', mix: [{ k: 'tap', pool: ['bronchi', 'diaphragm', 'windpipe'], n: 2, views: CH }] },
@@ -151,6 +151,8 @@
 
   window.BodyChapters = window.BodyChapters || {};
   window.BodyChapters.breathing = {
+    // The KS3 stages build on the blood carrying oxygen and food (the heart chapter, up to stage 3).
+    ks3Needs: { heart: 4 },
     id: 'breathing', title: 'Breathing', short: 'Breathing', emoji: '\uD83C\uDF2C\uFE0F', STAGES, BANKS, OPTS,
     words: { item: 'question', items: 'questions', expert: 'Breathing expert', expertLine: 'You know the parts for breathing, how the chest moves, and how the gases swap in the lungs.' },
   };

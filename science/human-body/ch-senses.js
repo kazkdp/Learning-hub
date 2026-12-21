@@ -50,7 +50,7 @@
         { note: 'Why?', mix: [{ k: 'choose', bank: 'pupil', n: 3 }, { k: 'job', pool: ['pupil', 'iris', 'eyelid'], n: 3, views: EYE }] },
       ] },
     // ---------- KS3 ----------
-    { id: 'eyeInside', name: 'Inside the eye', short: 'Inside the eye', band: 'y8', skill: 'The parts of the eye', noJump: true,
+    { id: 'eyeInside', name: 'Inside the eye', short: 'Inside the eye', band: 'y8', skill: 'The parts of the eye', noJump: true, fluent: true,
       line: 'Light goes in through the cornea and the pupil. The lens bends it to make a sharp picture on the retina, at the back. The optic nerve takes the messages to the brain.',
       steps: [
         { note: 'Find them: 2 glow', mix: [{ k: 'tap', pool: ['lens', 'retina', 'cornea'], n: 2, views: ES }] },

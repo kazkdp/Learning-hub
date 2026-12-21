@@ -89,12 +89,13 @@
   /* ======================================================================
      A CHAPTER ON THE LADDER
      ====================================================================== */
-  /* Fair to the learner's key stage: a chapter's KS3 stages (Year 7 to 9) wait until the child has shown
-     upper-KS2 science, that is, has reached stage 5 of the heart chapter (its Year 6 stages done). Until then the
-     chapter ends at its last primary stage, Expert card and all, and its KS3 stages join by themselves later.
-     The heart chapter's own KS3 stages already come after its Year 6 ones; Cells and The whole body are all KS3
-     and open only after the heart chapter anyway (kit/curriculum.js prereqs). Progress already saved further on
-     is never taken away. */
+  /* Fair to the learner's key stage. A chapter climbs from primary into KS3 by itself, as every hub app does,
+     but two things hold the step: the first KS3 stage of a chapter is a fluent stage (the primary part must be
+     right again and again, over 3 play days, before it opens), and a chapter whose KS3 work stands on another
+     chapter waits for it (ks3Needs: food and breathing need the blood carrying oxygen and food, the heart
+     chapter up to stage 3). Systems that stand on their own (bones, muscles, senses) wait for nothing else.
+     Until a need is met the chapter ends at its last primary stage; the KS3 stages join by themselves later,
+     and progress already saved further on is never taken away. */
   const KS3 = ['y7', 'y8', 'y9'];
   function progressOf(ch) {
     try {
@@ -105,16 +106,84 @@
     } catch (e) { return { level: 0, expert: false }; }
   }
   function chapterStages() {
-    const all = CH.STAGES;
+    const all = CH.STAGES, needs = CH.ks3Needs || {};
     const firstKs3 = all.findIndex((x) => KS3.indexOf(x.band) >= 0);
-    if (firstKs3 <= 0 || chId === 'heart') return all;
-    const heart = progressOf('heart'), own = progressOf(chId);
-    if (heart.expert || heart.level >= 5 || own.level > firstKs3) return all;
-    return all.slice(0, firstKs3);
+    if (firstKs3 <= 0) return all;
+    if (progressOf(chId).level > firstKs3) return all;
+    const met = Object.keys(needs).every((ch) => { const p = progressOf(ch); return p.expert || p.level >= needs[ch]; });
+    return met ? all : all.slice(0, firstKs3);
   }
+  /* ---------- one fact at a time (autism first: no paragraph before a puzzle) ----------
+     A stage's line is its teaching. The stage card shows only its first sentence or two, plus any sentence no
+     puzzle in the stage leads to. Every other sentence is taught where it is needed: the first time a puzzle
+     needs it, it shows above the question ("📖 ...") and is read out first; that puzzle counts as prompted.
+     After a miss the same sentence comes back as "Remember: ...". Met sentences are saved with the chapter. */
+  function words(t) {
+    const STOP = ['what', 'which', 'does', 'this', 'that', 'they', 'them', 'there', 'with', 'from', 'into', 'your', 'have', 'when', 'where', 'look', 'part', 'parts', 'body', 'the', 'and', 'are', 'you', 'can', 'its', 'for', 'has', 'not', 'but', 'all', 'one', 'out', 'how', 'who', 'why', 'was', 'very', 'some', 'more', 'than', 'then', 'each', 'like', 'make', 'makes', 'only', 'also', 'both', 'it'];
+    return String(t).toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && STOP.indexOf(w) < 0).map((w) => w.replace(/([^su])s$/, '$1').replace(/e$/, ''));
+  }
+  const sentencesOf = (line) => (String(line || '').match(/[^.!?]+[.!?]/g) || []).map((x) => x.trim());
+  // The sentence (this stage's line first, then the stages before it) that holds a word of the answer; the
+  // question's words break ties. Never a sentence without the answer in it.
+  function bestSentence(stageNo, answerWord, question) {
+    let cand = [];
+    for (let n = stageNo; n >= 1; n--) cand = cand.concat(sentencesOf(STG[n] && STG[n].full));
+    const ans = words(answerWord), qw = words(question || '');
+    let best = '', score = 0;
+    cand.forEach((x) => {
+      // (a note about the picture, or a "use everything" line, never answers a question)
+      if (/^Use everything/.test(x) || /\bin (the|these) pictures?\b/i.test(x)) return;
+      const w = words(x), a = ans.filter((k) => w.indexOf(k) >= 0).length;
+      const n = a ? a * 2 + qw.filter((k) => w.indexOf(k) >= 0).length : 0;
+      if (n > score) { score = n; best = x; }
+    });
+    return best;
+  }
+  // What a puzzle's answer is, in words (for finding the sentence that teaches it).
+  function partWord(id, withJob) { const p = AT.BY[id]; return p ? p.name + (withJob && p.job ? ' ' + p.job : '') : ''; }
+  function answersOf(spec, stageNo) {
+    if (spec.k === 'choose') return ((CH.BANKS || {})[spec.bank] || []).map((q) => [optionWord(q.a), q.q]);
+    if (['tap', 'name', 'job', 'jobTap', 'label', 'place', 'missing'].indexOf(spec.k) >= 0) return (spec.pool || []).map((id) => [partWord(id, spec.k === 'job' || spec.k === 'jobTap'), '']);
+    return [];
+  }
+  function optionWord(id) { return (CH.OPTS && CH.OPTS[id] && CH.OPTS[id].word) || (id === 'out' ? 'out of the body, when you go to the toilet' : AT.word(id)); }
+  // The card: the lead (first sentence, then more while it stays short) and any sentence no puzzle reaches.
+  function cardOf(st, stageNo) {
+    const all = sentencesOf(st.line);
+    if (all.join(' ').length <= 150) return st.line;
+    const lead = [all[0]];
+    for (let i = 1; i < all.length && (lead.join(' ') + ' ' + all[i]).length <= 150; i++) lead.push(all[i]);
+    const reached = new Set();
+    st.steps.forEach((sp) => sp.mix.forEach((m) => answersOf(m, stageNo).forEach(([a, q]) => { const b = bestSentence(stageNo, a, q); if (b) reached.add(b); })));
+    return all.filter((x) => lead.indexOf(x) >= 0 || !reached.has(x)).join(' ');
+  }
+  const MET = {};
+  const keyOf = (t) => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  // The sentence to teach before this puzzle, the first time it is needed ('' when nothing new is needed).
+  function learnFirst(it) {
+    let cands = [];
+    if (it.kind === 'choose') cands = [[optionWord(it.q.a), it.q.q]];
+    else if (['tap', 'name', 'job', 'jobTap'].indexOf(it.kind) >= 0 && it.target) cands = [[partWord(it.target, it.kind === 'job' || it.kind === 'jobTap'), '']];
+    else if ((it.kind === 'label' || it.kind === 'place') && it.labels) cands = it.labels.map((l) => [partWord(l.id), '']);
+    else if (it.kind === 'missing' && it.gap) cands = [[partWord(it.gap), '']];
+    // a sentence already on this stage's card, or an earlier stage's card, has been taught
+    const cards = STG.slice(1, it.stage + 1).map((x) => x.line).join(' ');
+    for (const [a, q] of cands) {
+      const b = bestSentence(it.stage, a, q);
+      if (!b || cards.indexOf(b) >= 0 || MET[keyOf(b)]) continue;
+      MET[keyOf(b)] = 1;
+      return b;
+    }
+    return '';
+  }
+
   const STAGES = chapterStages(), TOP = STAGES.length;
-  const STG = [null].concat(STAGES);
-  const ladder = Ladder.create({ stages: STAGES, words: CH.words });
+  const STG = [null].concat(STAGES.map((st) => Object.assign({}, st, { full: st.line })));
+  STAGES.forEach((st, i) => { STG[i + 1].line = cardOf(STG[i + 1], i + 1); });
+  const ladder = Ladder.create({ stages: STAGES, words: CH.words, keep: {
+    save: () => ({ met: Object.keys(MET) }),
+    load: (d) => { (d && Array.isArray(d.met) ? d.met : []).forEach((k) => { MET[k] = 1; }); },
+  } });
   const S = {
     plan: null, item: null, missed: false, misses: 0, solved: false, paused: true, started: false,
     support: 'none', idleTimer: 0, nextTimer: 0, turn: {}, lastTarget: '', tone: rand(4), picked: null, demo: false
@@ -297,9 +366,13 @@
     const say = { tap: tapItem, name: nameItem, sense: senseItem, senseWord: senseWordItem, scene: sceneItem, label: labelItem, missing: missingItem, wrong: wrongItem, side: sideItem,
       job: jobItem, jobTap: jobTapItem, next: nextItem, order: orderItem, place: labelItem, choose: chooseItem }[it.kind](it);
     setPrompt(say.text, say.pic);
+    const learn = demo ? '' : learnFirst(it);
+    $('learnLine').hidden = !learn;
+    $('learnLine').textContent = learn ? '\u{1F4D6} ' + learn : '';
+    if (learn) S.support = 'prompted';
     if (!demo) {
       if (coach.guard) coach.guard.startItem();
-      coach.say(say.voice || say.text);
+      coach.say((learn ? learn + ' ' : '') + (say.voice || say.text));
       armIdle(say.voice || say.text);
     }
     coach.updatePanel();
@@ -745,22 +818,9 @@
 
   /* After a miss on a fact question, teach it again: the sentence of the stage's own line that fits the
      question best ("Remember: ..."). Nothing new is said, only what the stage card taught. */
-  const STOP = ['what', 'which', 'does', 'this', 'that', 'they', 'them', 'there', 'with', 'from', 'into', 'your', 'have', 'when', 'where', 'look', 'part', 'parts', 'body', 'the', 'and', 'are', 'you', 'can', 'its', 'for', 'has', 'not', 'but', 'all', 'one', 'out', 'how', 'who', 'why', 'was', 'very', 'some', 'more', 'than', 'then', 'each', 'like', 'make', 'makes', 'only', 'also', 'both', 'it'];
-  const words = (t) => String(t).toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && STOP.indexOf(w) < 0).map((w) => w.replace(/([^su])s$/, '$1').replace(/e$/, ''));
   function teachHint(it, answerWord) {
-    // this stage's line first, then the lines of the stages before it in the chapter (a check stage asks those)
-    let sents = [];
-    for (let n = it.stage; n >= 1; n--) sents = sents.concat((STG[n] && STG[n].line || '').match(/[^.!?]+[.!?]/g) || []);
-    // the sentence must hold a word of the answer (so it never points at a wrong fact); the question's words break ties
-    const ans = words(answerWord), qw = words(it.q ? it.q.q : '');
-    let best = '', score = 0;
-    sents.forEach((x) => {
-      if (/^\s*Use everything/.test(x)) return;
-      const w = words(x), a = ans.filter((k) => w.indexOf(k) >= 0).length;
-      const n = a ? a * 2 + qw.filter((k) => w.indexOf(k) >= 0).length : 0;
-      if (n > score) { score = n; best = x.trim(); }
-    });
-    return score ? 'Remember: ' + best : '';
+    const best = bestSentence(it.stage, answerWord, it.q ? it.q.q : '');
+    return best ? 'Remember: ' + best : '';
   }
 
   /* ---------- help that steps up (never the answer first) ---------- */
@@ -994,7 +1054,7 @@
   coach.updatePanel();
   $('startCard').classList.add('show');
   // test hook
-  window.myBodyGame = { ladder, coach, S, get current() { return current; }, makeItem, next, show, STAGES };
+  window.myBodyGame = { ladder, coach, S, get current() { return current; }, makeItem, next, show, STAGES, STG, MET };
 
   /* ======================================================================
      THE BODY EXPLORER
