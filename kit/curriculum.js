@@ -193,6 +193,8 @@
     'DfE-Y4-S-Sound': { code: 'DfE-Y4-S-Sound', framework: 'DfE NC', band: 'y4',     title: 'Sound: identify how sounds are made by something vibrating; recognise that vibrations from sounds travel through a medium to the ear; sounds get fainter further from the source' },
     'DfE-Y6-S-Light': { code: 'DfE-Y6-S-Light', framework: 'DfE NC', band: 'y6',     title: 'Light: light appears to travel in straight lines; objects are seen because they give out or reflect light into the eye' },
     'KS3-S-EyeEar': { code: 'KS3-S-EyeEar', framework: 'DfE NC',      band: 'y8',     title: 'KS3 Physics (light and sound): the human eye, light focused by a lens onto the retina; the human ear, eardrum and inner ear; the auditory range of humans and animals' },
+    'KS3-S-Cells':  { code: 'KS3-S-Cells',  framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: cells as the fundamental unit of living organisms; the functions of the cell membrane, cytoplasm, nucleus and mitochondria; specialised cells; cells to tissues to organs to systems to organisms' },
+    'KS3-S-Resp':   { code: 'KS3-S-Resp',   framework: 'DfE NC',      band: 'y8',     title: 'KS3 Biology: aerobic and anaerobic respiration in humans, and the word summary of aerobic respiration' },
     'KS3-S-Blood':  { code: 'KS3-S-Blood',  framework: 'DfE NC',      band: 'y8',     title: 'KS3 Biology (cells and organisation, gas exchange): what blood is made of, and how the heart pumps it to the lungs and the body; the chambers and the double circulation go a little beyond the statutory list, as most KS3 schemes do' },
     'DfE-G-World':  { code: 'DfE-G-World',  framework: 'DfE NC',      band: 'y2',     title: 'Locational Knowledge: name and locate the 7 continents, key world countries and flags' }
   };
@@ -274,7 +276,8 @@
         { activity: 'science/human-body/heart.html', title: 'My Body: my heart and blood', range: ['y6', 'y8'], live: true },
         { activity: 'science/human-body/breathing.html', title: 'My Body: breathing', range: ['y2', 'y8'], live: true },
         { activity: 'science/human-body/senses.html', title: 'My Body: seeing and hearing', range: ['y3', 'y8'], live: true },
-        { activity: null, title: 'My Body: cells, growing and the whole body', range: ['y2', 'y9'], live: false },
+        { activity: 'science/human-body/cells.html', title: 'My Body: cells', range: ['y7', 'y8'], live: true },
+        { activity: null, title: 'My Body: growing up and the whole body', range: ['y2', 'y9'], live: false },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
         { activity: null, title: 'Working Scientifically & KS3 Science', range: ['y7', 'y9'], live: false }
       ]
@@ -798,6 +801,30 @@
         { id: 'earInside', name: 'Inside the ear',            skill: 'The parts of the ear',           band: 'y8', ukCode: 'KS3-S-EyeEar',   aet: ['aet-learn'],   homeTip: 'Ask him to tell you the sound’s path: outer ear, ear canal, eardrum, ear bones, cochlea.' },
         { id: 'range',     name: 'High and low sounds',       skill: 'Auditory range',                 band: 'y8', ukCode: 'KS3-S-EyeEar',   aet: ['aet-learn'],   homeTip: 'Hum a low note and a high note together, and say which has the higher pitch.' },
         { id: 'check',     name: 'Seeing and hearing: check', skill: 'Seeing and hearing: everything', band: 'y8', ukCode: 'KS3-S-EyeEar',   aet: ['aet-comm'],    homeTip: 'Let him explain how you see a ball, in his own words, from the lamp to the brain.' }
+      ]
+    },
+
+    'science/human-body/cells.html': {
+      title: 'My Body: cells',
+      emoji: '🔬',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/human-body/ch-cells.js',
+      href: 'science/human-body.html?ch=cells',
+      appOf: 'science/human-body.html',
+      range: ['y7', 'y8'],
+      ukCode: 'KS3-S-Cells',
+      aet: ['aet-learn'],
+      summary: 'The body is made of tiny cells; the parts of a human cell and their jobs; special cells (red blood, nerve, muscle, ciliated); cells to tissues to organs to systems to a person; aerobic and anaerobic respiration.',
+      stages: [
+        { id: 'tiny',    name: 'Made of cells',            skill: 'Cells',                              band: 'y7', ukCode: 'KS3-S-Cells', aet: ['aet-learn'], homeTip: 'If you have a magnifying glass, look at the skin on the back of a hand: the cells are still too small to see.' },
+        { id: 'parts',   name: 'The parts of a cell',      skill: 'The parts of a cell',                band: 'y7', ukCode: 'KS3-S-Cells', aet: ['aet-learn'], homeTip: 'Draw a cell together and label it: cell membrane, cytoplasm, nucleus, mitochondria.' },
+        { id: 'jobs',    name: 'What the parts do',        skill: 'What the parts of a cell do',        band: 'y7', ukCode: 'KS3-S-Cells', aet: ['aet-learn'], homeTip: 'Ask one at a time: “What does the nucleus do?” “It controls the cell.”' },
+        { id: 'special', name: 'Special cells',            skill: 'Specialised cells',                  band: 'y7', ukCode: 'KS3-S-Cells', aet: ['aet-learn'], homeTip: 'Ask why a nerve cell is long: it reaches far to carry messages.' },
+        { id: 'levels',  name: 'From cells to a person',   skill: 'Cells, tissues, organs and systems', band: 'y7', ukCode: 'KS3-S-Cells', aet: ['aet-comm'],  homeTip: 'Say the ladder together, smallest first: cell, tissue, organ, organ system, organism.' },
+        { id: 'respire', name: 'Respiration',              skill: 'Respiration',                        band: 'y8', ukCode: 'KS3-S-Resp',  aet: ['aet-learn'], homeTip: 'Say the word summary together: glucose plus oxygen gives carbon dioxide plus water, and energy.' },
+        { id: 'check',   name: 'Cells: check',             skill: 'Cells: everything',                  band: 'y8', ukCode: 'KS3-S-Resp',  aet: ['aet-comm'],  homeTip: 'Let him explain what a cell is, in his own words, from the membrane to the mitochondria.' }
       ]
     },
 
@@ -2693,7 +2720,7 @@
   }
 
   var api = {
-    version: 21,
+    version: 22,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
