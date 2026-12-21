@@ -1,5 +1,7 @@
 # My Body: art brief for Antigravity
 
+> **Paused (Kas, 21 Dec 2026).** ChatGPT paints the pictures now, from `REQUEST.md`. This brief, `BATCH-2.md` and `BATCH-3.md` are kept as the record of how the earlier pictures were made.
+
 You paint and prepare the pictures for **My Body**, the Learning Hub's human body app (`science/human-body.html`). You are a delivery system: you make pictures and put them in one folder. You never change the app.
 
 Read first: `../../../AGENTS.md` (how this repo works), then `STYLE.md` (the look), then `pieces.json` (what to make).

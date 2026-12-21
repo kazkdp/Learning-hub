@@ -712,8 +712,423 @@
    ]
   },
   "4": {
-   "name": "Inside the body (heart, lungs, food’s journey)",
-   "status": "Not yet. After batch 2. Every organ is its own cut-out on a specimen sheet, so the app can lift it out, grow it and put it back."
+   "name": "Inside the body, part 1 (ChatGPT, REQUEST.md)",
+   "status": "Asked for 21 Dec 2026. The figure plates get their own views (…Fig), so they line up with the main body; their tap areas are made from the finished pictures.",
+   "pieces": [
+    {
+     "file": "skeleton",
+     "view": "skeletonFig",
+     "kind": "plate",
+     "guide": "guides/body-front-v2.png",
+     "canvas": [
+      1728,
+      3072
+     ],
+     "frame": {
+      "x": 386,
+      "y": 530,
+      "w": 953,
+      "h": 2042,
+      "scale": 2.2693,
+      "box": [
+       40,
+       8,
+       420,
+       900
+      ]
+     },
+     "shows": "The main figure with its skeleton showing, as cream paper bones on a plain sand-coloured paper body.",
+     "check": [
+      "skull, jaw, collarbones, shoulder blades, ribs, breastbone, backbone, arm bones (one upper, two lower), hands, pelvis, thigh bones, kneecaps, shin bones (two in each lower leg), feet",
+      "a calm skull, not a scary one",
+      "the head, arms, hands, legs and feet are exactly where the reference figure has them",
+      "one plain sand-coloured paper body with no private parts",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "muscles-front",
+     "view": "musclesFig",
+     "kind": "plate",
+     "guide": "guides/body-front-v2.png",
+     "canvas": [
+      1728,
+      3072
+     ],
+     "frame": {
+      "x": 386,
+      "y": 530,
+      "w": 953,
+      "h": 2042,
+      "scale": 2.2693,
+      "box": [
+       40,
+       8,
+       420,
+       900
+      ]
+     },
+     "shows": "The main figure with its main front muscles showing, as muted red paper on a plain sand-coloured paper body.",
+     "check": [
+      "shoulder, chest, tummy, biceps, forearm, front thigh and shin muscles, each its own piece, the same on both sides",
+      "the head, arms, hands, legs and feet are exactly where the reference figure has them",
+      "one plain sand-coloured paper body with no private parts",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "muscles-back",
+     "view": "musclesBackFig",
+     "kind": "plate",
+     "guide": "guides/body-back-v2.png",
+     "canvas": [
+      1728,
+      3072
+     ],
+     "frame": {
+      "x": 386,
+      "y": 530,
+      "w": 953,
+      "h": 2042,
+      "scale": 2.2693,
+      "box": [
+       40,
+       8,
+       420,
+       900
+      ]
+     },
+     "shows": "The main figure from behind with its main back muscles showing.",
+     "check": [
+      "upper back and neck, wide back, triceps, bottom, back thigh and calf muscles, each its own piece, the same on both sides",
+      "the head, arms, hands, legs and feet are exactly where the reference figure has them",
+      "one plain sand-coloured paper body with no private parts",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "inside",
+     "view": "inside",
+     "kind": "plate",
+     "guide": "guides/inside.png",
+     "canvas": [
+      1024,
+      1536
+     ],
+     "frame": {
+      "x": 182,
+      "y": 49,
+      "w": 661,
+      "h": 1438,
+      "scale": 2.9,
+      "box": [
+       136,
+       12,
+       228,
+       496
+      ]
+     },
+     "shows": "The figure from the head to the hips with the parts that food travels through.",
+     "check": [
+      "the food pipe goes from the mouth to the stomach",
+      "the stomach is on the viewer’s right, the liver on the viewer’s left",
+      "the small intestine is coiled in the middle with the large intestine round it",
+      "the end of the large intestine goes down in the middle and is not hidden",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "sheet-organs",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "heart",
+       "lungs",
+       "stomach",
+       "liver"
+      ],
+      [
+       "smallIntestine",
+       "largeIntestine",
+       "brain",
+       ""
+      ]
+     ],
+     "shows": "The organs as separate paper cut-outs, to lift out of the body and put back.",
+     "sizes": {
+      "heart": {
+       "w": 200
+      },
+      "lungs": {
+       "w": 260
+      },
+      "stomach": {
+       "w": 220
+      },
+      "liver": {
+       "w": 240
+      },
+      "smallIntestine": {
+       "w": 220
+      },
+      "largeIntestine": {
+       "w": 240
+      },
+      "brain": {
+       "w": 240
+      }
+     },
+     "check": [
+      "each cut-out alone in its own cell, well apart",
+      "flat #00FF00 green everywhere else, no shadows on the green",
+      "each organ in its own colour",
+      "no text, letters or labels"
+     ]
+    }
+   ]
+  },
+  "5": {
+   "name": "Inside the body, part 2 (ChatGPT, REQUEST.md)",
+   "status": "Asked for 21 Dec 2026, after part 1.",
+   "pieces": [
+    {
+     "file": "teeth",
+     "view": "teeth",
+     "kind": "plate",
+     "guide": "guides/teeth.png",
+     "canvas": [
+      1024,
+      1024
+     ],
+     "frame": {
+      "x": 53,
+      "y": 67,
+      "w": 918,
+      "h": 891,
+      "scale": 2.7,
+      "box": [
+       30,
+       30,
+       340,
+       330
+      ]
+     },
+     "shows": "The bottom teeth from above, in a pink gum arch, with the tongue in the middle.",
+     "check": [
+      "14 teeth: from the middle outwards on each side 2 flat cutting teeth, 1 pointed tooth, 2 smaller grinding teeth, 2 big grinding teeth",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "sheet-teeth",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "incisor",
+       "canine",
+       "premolar",
+       "molar"
+      ]
+     ],
+     "shows": "One tooth of each kind from the side, standing in a small block of pink gum.",
+     "sizes": {
+      "incisor": {
+       "w": 150
+      },
+      "canine": {
+       "w": 150
+      },
+      "premolar": {
+       "w": 150
+      },
+      "molar": {
+       "w": 170
+      }
+     },
+     "check": [
+      "each cut-out alone in its own cell, well apart",
+      "flat #00FF00 green everywhere else, no shadows on the green",
+      "the root shows inside the gum block; the molar has two roots",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "eye",
+     "view": "eye",
+     "kind": "plate",
+     "guide": "guides/eye.png",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "frame": {
+      "x": 88,
+      "y": 70,
+      "w": 1360,
+      "h": 884,
+      "scale": 3.4,
+      "box": [
+       0,
+       0,
+       400,
+       260
+      ]
+     },
+     "shows": "A close-up of one eye on a rounded rectangle card of skin.",
+     "check": [
+      "eyebrow, eyelids, eyelashes, white, brown iris and round black pupil, each easy to tell apart",
+      "the pupil is exactly round and in the middle of the iris",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "ear",
+     "view": "earSection",
+     "kind": "plate",
+     "guide": "guides/ear.png",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "frame": {
+      "x": 66,
+      "y": 80,
+      "w": 1404,
+      "h": 864,
+      "scale": 2.7,
+      "box": [
+       0,
+       0,
+       520,
+       320
+      ]
+     },
+     "shows": "A cut-away of the ear from the outside (left) to the inside (right).",
+     "check": [
+      "in order from the left: outer ear, ear canal, thin eardrum, three tiny bones, coiled cochlea, yellow nerve",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "arm",
+     "view": "arm",
+     "kind": "plate",
+     "guide": "guides/arm.png",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "frame": {
+      "x": 75,
+      "y": 83,
+      "w": 1386,
+      "h": 858,
+      "scale": 3.3,
+      "box": [
+       0,
+       60,
+       420,
+       260
+      ]
+     },
+     "shows": "A straight arm from the side with its bones and two muscles.",
+     "check": [
+      "biceps on top long and thin, triceps below fatter; white tendons join them to the bones",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "arm-bent",
+     "view": "armBent",
+     "kind": "plate",
+     "guide": "guides/arm-bent.png",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "frame": {
+      "x": 117,
+      "y": 47,
+      "w": 1302,
+      "h": 930,
+      "scale": 3.1,
+      "box": [
+       0,
+       0,
+       420,
+       300
+      ]
+     },
+     "shows": "The same arm bent at the elbow.",
+     "check": [
+      "the same arm as the picture before; biceps on top short and fat, triceps below long and thin",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "sheet-gap",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "shoe",
+       "spoon",
+       "teapot",
+       "umbrella"
+      ],
+      [
+       "sock",
+       "ball",
+       "key",
+       ""
+      ]
+     ],
+     "shows": "Everyday things that are clearly not part of a body, for the fill-the-gap game.",
+     "sizes": {
+      "shoe": {
+       "w": 210
+      },
+      "spoon": {
+       "w": 90
+      },
+      "teapot": {
+       "w": 230
+      },
+      "umbrella": {
+       "w": 200
+      },
+      "sock": {
+       "w": 170
+      },
+      "ball": {
+       "w": 180
+      },
+      "key": {
+       "w": 150
+      }
+     },
+     "check": [
+      "each cut-out alone in its own cell, well apart",
+      "flat #00FF00 green everywhere else, no shadows on the green",
+      "calm, plain, friendly things",
+      "no text, letters or labels"
+     ]
+    }
+   ]
   }
  },
  "pageColour": "#F6F0E4"
