@@ -718,7 +718,7 @@
       ukCode: 'DfE-Y3-S-Skel',
       aet: ['aet-learn'],
       nextChapter: 'My Body: my muscles (Year 3 to KS3)',
-      summary: 'Finding, naming and labelling the bones of the skeleton (plain names), what bones do, building the skeleton, joints, animals with and without a skeleton, then KS3: the science names and the four jobs of the skeleton.',
+      summary: 'Finding, naming and labelling the bones of the skeleton (plain names), what bones do, building the skeleton, joints, animals with and without a skeleton, then KS3: the science names, the four jobs of the skeleton and kinds of joint.',
       stages: [
         { id: 'feel',    name: 'Feel your bones',            skill: 'Bones',                      band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-sensory'], homeTip: 'Press gently together on your head, your ribs and your knee: feel the hard bones under the skin.' },
         { id: 'label',   name: 'Label the skeleton',         skill: 'Labelling the skeleton',     band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Point to one bone on your own body and ask its name: skull, ribs, backbone.' },
@@ -727,7 +727,8 @@
         { id: 'joints',  name: 'Joints',                     skill: 'Joints',                     band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-sensory'], homeTip: 'Bend one joint at a time together, slowly, and name it: elbow, knee, shoulder, hip.' },
         { id: 'animals', name: 'With or without a skeleton', skill: 'Animal skeletons',           band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-flex'],    homeTip: 'With animal pictures, sort them: bones inside, a hard shell outside, or no bones.' },
         { id: 'science', name: 'The science names',          skill: 'Science names of the bones', band: 'y7', ukCode: 'KS3-S-Skel',    aet: ['aet-learn'],   homeTip: 'Pair each plain name with its science name on cards: thigh bone and femur.' },
-        { id: 'blood',   name: 'Bones make blood',           skill: 'Bones and joints',           band: 'y7', ukCode: 'KS3-S-Skel',    aet: ['aet-comm'],    homeTip: 'Ask him to say the four jobs of the skeleton in his own words, one at a time.' }
+        { id: 'blood',   name: 'Bones make blood',           skill: 'The four jobs of the skeleton', band: 'y7', ukCode: 'KS3-S-Skel', aet: ['aet-comm'],    homeTip: 'Ask him to say the four jobs of the skeleton in his own words, one at a time.' },
+        { id: 'jointKinds', name: 'Kinds of joint',          skill: 'Kinds of joint',             band: 'y7', ukCode: 'KS3-S-Skel',    aet: ['aet-sensory'], homeTip: 'Move your shoulder round in a circle together, then bend your elbow: one goes round, one only bends like a door.' }
       ]
     },
     'science/human-body/muscles.html': {
@@ -2764,7 +2765,7 @@
   }
 
   var api = {
-    version: 24,
+    version: 25,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
