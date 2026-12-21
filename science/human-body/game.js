@@ -1,7 +1,12 @@
 /* My Body – the app (game.js).
    One app, a ladder per chapter (Kas, 21 Dec 2026): science/human-body.html?ch=outside is chapter 1, saved and
    reported as "science/human-body/outside.html" (kit/stars.js and kit/kit.js read <html data-chapter-param="ch">).
-   With no chapter in the address it is the Body Explorer: tap any part to hear its name, then pick a chapter.
+   With no chapter in the address it is the front page: "Carry on" and the chapters (Kas, 21 Dec 2026: the free-tap
+   Explorer went, because the lessons already ask the child to tap the parts).
+
+   Teach first (Kas, 21 Dec 2026): each stage starts with its scene (scenes.js, played by theatre.js): the figure
+   shows and names the parts by itself, nothing can be pressed, then the "your turn" chime, then the questions.
+   A new kind of puzzle still gets its "Watch me" demo after the scene. "Watch again" replays the scene.
 
    The ladder (kit/ladder.js) decides what comes next; the coach (kit/coach.js) does the cards, the demo finger,
    the banner and the 👪 panel; the tap guard (kit/guard.js) ignores fast tapping. This file makes each puzzle
@@ -24,6 +29,7 @@
 
   const chId = (new URLSearchParams(location.search).get('ch') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   const CH = (window.BodyChapters || {})[chId];
+  const SCENES = (window.BodyScenes || {})[chId] || {};
 
   /* ---------- the picture box for each view: wide enough for labels on both sides ---------- */
   // Puzzles with labels get room for them on both sides; every other puzzle shows the picture as big as it fits.
@@ -82,9 +88,9 @@
   const inView = (view, ids) => ids.filter((id) => A.hits(view)[id] && AT.BY[id]);
 
   /* ======================================================================
-     THE BODY EXPLORER (no chapter in the address)
+     THE FRONT PAGE (no chapter in the address)
      ====================================================================== */
-  if (!CH) { explorer(); return; }
+  if (!CH) { home(); return; }
 
   /* ======================================================================
      A CHAPTER ON THE LADDER
@@ -179,6 +185,7 @@
 
   const STAGES = chapterStages(), TOP = STAGES.length;
   const STG = [null].concat(STAGES.map((st) => Object.assign({}, st, { full: st.line })));
+  const sceneOf = (n) => (STG[n] && SCENES[STG[n].id]) || null;   // the stage's scene (scenes.js), if it has one
   STAGES.forEach((st, i) => { STG[i + 1].line = cardOf(STG[i + 1], i + 1); });
   const ladder = Ladder.create({ stages: STAGES, words: CH.words, keep: {
     save: () => ({ met: Object.keys(MET) }),
@@ -197,8 +204,8 @@
     onKeepGoing: () => { coach.hideAllCards(); next(); },
     canNext: () => S.solved && !S.paused && !coach.demo.running,
     onNext: () => next(),
-    onRestart: () => { if (!S.started) return; coach.stopDemo(); coach.hideAllCards(); coach.hideBanner(); $('turnBtn').classList.remove('visible'); next(); },
-    onShowHow: (n) => { S.started = true; runDemo({ card: 'again', stage: n }); },
+    onRestart: () => { if (!S.started) return; if (window.Theatre) Theatre.stop(); coach.stopDemo(); coach.hideAllCards(); coach.hideBanner(); $('turnBtn').classList.remove('visible'); next(); },
+    onShowHow: (n) => { S.started = true; if (window.Theatre) Theatre.stop(); runDemo({ card: 'again', stage: n }); },
     onStopDemo: () => { S.demo = false; },
   });
   document.title = 'My Body: ' + CH.title;
@@ -217,6 +224,7 @@
     if (plan.card === 'expert') { S.paused = true; coach.endCard('expert'); return; }
     if (plan.card) {
       const st = STG[plan.stage];
+      if ((plan.card === 'new' || plan.card === 'again') && sceneOf(plan.stage) && window.Theatre) { playScene(plan); return; }
       if (st.same && plan.card !== 'again') { stageCard(plan).then(ok => { if (ok) { S.paused = false; next(); } }); return; }
       runDemo(plan);
       return;
@@ -360,6 +368,7 @@
   function show(it, demo) {
     current = it; S.item = it; S.missed = false; S.misses = 0; S.solved = false; S.support = 'none'; S.picked = null;
     S.paused = false; S.demo = !!demo;
+    $('sceneBtn').hidden = !!demo || !sceneOf(it.stage);
     $('cards').innerHTML = ''; $('cards').className = 'cards';
     $('tip').textContent = '';
     drawFigure(it);
@@ -959,20 +968,50 @@
   }
 
   /* ======================================================================
+     THE SCENE: the stage's teaching, played by itself before its questions
+     ====================================================================== */
+  async function playScene(plan) {
+    coach.stopDemo();
+    clearTimers();
+    const tok = coach.demo.token;
+    S.paused = true;
+    coach.hideAllCards(); coach.hideBanner();
+    $('turnBtn').classList.remove('visible');
+    $('sceneBtn').hidden = true;
+    const ok = await Theatre.play(sceneOf(plan.stage), { clothed: chId === 'outside' });
+    if (!ok || tok !== coach.demo.token) return;
+    if (STG[plan.stage].same) { ladder.shown(plan); S.paused = false; next(); return; }
+    runDemo(plan, true);
+  }
+  // "Watch again": the scene once more, then the same kind of question
+  function replayScene() {
+    if (!S.plan || S.paused || coach.demo.running || !sceneOf(S.plan.stage)) return;
+    const plan = S.plan, tok = coach.demo.token;
+    clearTimers(); S.paused = true;
+    $('sceneBtn').hidden = true;
+    Theatre.play(sceneOf(plan.stage), { clothed: chId === 'outside' }).then((ok) => {
+      if (!ok || tok !== coach.demo.token) return;
+      show(makeItem(plan), false);
+    });
+  }
+
+  /* ======================================================================
      WATCH ME: the demo plays by itself for each new kind (RULES.md §5)
      ====================================================================== */
-  async function runDemo(plan) {
+  async function runDemo(plan, afterScene) {
     coach.stopDemo();
     const tok = coach.demo.token;
     coach.demo.running = true;
     S.paused = true;
-    coach.kindCard(plan.stage, plan.card === 'again' ? 'again' : (plan.card === 'challenge' ? 'challenge' : 'new'));
-    coach.showCard('newKindCard');
-    const said = (plan.card === 'again' ? 'Let\u2019s watch it again. ' : 'New kind of puzzle! ') + STG[plan.stage].line;
-    coach.say(said);
-    await cardWait(said, tok);
-    if (tok !== coach.demo.token) return;
-    coach.hideCard('newKindCard');
+    if (!afterScene) {
+      coach.kindCard(plan.stage, plan.card === 'again' ? 'again' : (plan.card === 'challenge' ? 'challenge' : 'new'));
+      coach.showCard('newKindCard');
+      const said = (plan.card === 'again' ? 'Let\u2019s watch it again. ' : 'New kind of puzzle! ') + STG[plan.stage].line;
+      coach.say(said);
+      await cardWait(said, tok);
+      if (tok !== coach.demo.token) return;
+      coach.hideCard('newKindCard');
+    }
     const it = makeItem({ stage: plan.stage, step: 0 }, true);
     show(it, true);
     coach.showBanner('watch', '\u{1F440} Watch me \u2013 this is a demo', 'You don\u2019t need to press anything yet');
@@ -1050,6 +1089,7 @@
   }
 
   /* ---------- start ---------- */
+  $('sceneBtn').addEventListener('click', replayScene);
   coach.bind();
   coach.updatePanel();
   $('startCard').classList.add('show');
@@ -1057,121 +1097,55 @@
   window.myBodyGame = { ladder, coach, S, get current() { return current; }, makeItem, next, show, STAGES, STG, MET };
 
   /* ======================================================================
-     THE BODY EXPLORER
+     THE FRONT PAGE: one job (Kas, 21 Dec 2026). A big "Carry on" for the chapter he is in, then the chapters
+     with how far each has got. A chapter opens when the one it builds on is far enough along (its prereqs in
+     kit/curriculum.js), the way the hub hides a locked page; a grown-up can open or hide any chapter in the
+     Parent Report.
      ====================================================================== */
-  function explorer() {
-    document.body.classList.add('is-explorer');
-    // the pictures, in a few groups: one row of groups, then the pictures of the group chosen (never 25 buttons at once)
-    const GROUPS = [
-      ['Outside', [['front', 'Front'], ['back', 'Back'], ['face', 'Face'], ['hand', 'Hand'], ['palm', 'Palm'], ['foot', 'Foot']]],
-      ['Food', [['mouth', 'Mouth'], ['teeth', 'Teeth'], ['inside', 'Inside']]],
-      ['Bones and muscles', [['skeleton', 'Skeleton'], ['muscles', 'Muscles'], ['musclesBack', 'Muscles (back)'], ['armBent', 'Arm']]],
-      ['Heart and lungs', [['chestIn', 'Chest'], ['circulation', 'Blood vessels'], ['loops', 'Two loops'], ['heart', 'Heart'], ['blood', 'Blood'], ['alveoli', 'Air sacs']]],
-      ['Eye and ear', [['eye', 'Eye'], ['eyeSection', 'Inside the eye'], ['earSection', 'Inside the ear']]],
-      ['Cells', [['cell', 'A cell'], ['special', 'Special cells']]],
-      ['Growing up', [['lifeStages', 'Growing up']]],
-    ].map(([g, vs]) => [g, vs.filter(([v]) => A.box(v))]).filter(([, vs]) => vs.length);
-    let group = 0, view = 'front';
-    const tone = 0;
-    const bar = $('viewBar');
-    const groupRow = document.createElement('div'); groupRow.className = 'view-groups';
-    const viewRow = document.createElement('div'); viewRow.className = 'view-list';
-    bar.appendChild(groupRow); bar.appendChild(viewRow);
-    GROUPS.forEach(([g], i) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'lh-btn lh-btn--secondary view-btn group-btn'; b.textContent = g; b.dataset.group = i;
-      b.addEventListener('click', () => { group = i; view = GROUPS[i][1][0][0]; showViews(); draw(); });
-      groupRow.appendChild(b);
-    });
-    function showViews() {
-      groupRow.querySelectorAll('[data-group]').forEach((b) => b.classList.toggle('is-on', +b.dataset.group === group));
-      viewRow.innerHTML = '';
-      GROUPS[group][1].forEach(([v, name]) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'lh-btn lh-btn--ghost view-btn'; b.textContent = name; b.dataset.view = v;
-        b.addEventListener('click', () => { view = v; draw(); });
-        viewRow.appendChild(b);
-      });
-    }
-    showViews();
-    function draw() {
-      bar.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('is-on', b.dataset.view === view));
-      const vb = viewBox(view, 'explore');
-      $('figure').innerHTML = A.svg(view, { tone, flaps: true });
-      const svg = $('figure').querySelector('svg');
-      svg.setAttribute('viewBox', vb.join(' '));
-      svg.addEventListener('pointerdown', (e) => {
-        const flap = e.target.closest && e.target.closest('.flap');
-        if (flap) { foldFlap(flap); return; }
-        const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-        const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-        // a bone with a plain name and a science name: the plain name (the one met first) is said
-        const ids = bySize(view, inView(view, Object.keys(A.hits(view))).sort((a, b) => (AT.BY[a].band < AT.BY[b].band ? -1 : AT.BY[a].band > AT.BY[b].band ? 1 : 0)));
-        const id = A.partAt(view, p.x, p.y, ids);
-        if (!id) return;
-        const u = U(view), name = AT.BY[id].name;
-        const at = [p.x, p.y];
-        svg.querySelector('.marks').innerHTML = '<circle cx="' + at[0] + '" cy="' + at[1] + '" r="' + (9 * u) + '" class="dot-mark" vector-effect="non-scaling-stroke"/>' +
-          '<g class="explore-tag"><rect x="' + (at[0] - name.length * 9 * u - 16 * u) + '" y="' + (at[1] - 74 * u) + '" width="' + (name.length * 18 * u + 32 * u) + '" height="' + (46 * u) + '" rx="' + (12 * u) + '" class="tag-box" vector-effect="non-scaling-stroke"/>' +
-          '<text x="' + at[0] + '" y="' + (at[1] - 42 * u) + '" font-size="' + (28 * u) + '" text-anchor="middle">' + esc(name) + '</text></g>';
-        svg.querySelector('.glows').innerHTML = '<g class="glow found">' + A.shapeSvg(view, id, 'vector-effect="non-scaling-stroke"') + '</g>';
-        if (window.Kit && Kit.setting('readAloud') !== false) Kit.speak(cap(name) + '.');
-      });
-    }
-    draw();
-
-    /* Lift the flap: a 2D fold on its top hinge. It squashes to the hinge, turns to its plain paper back,
-       and settles as a thin folded strip; tapped again, it folds back down. One thing moves; calm settings
-       (or reduced motion) make it instant. */
-    function foldFlap(g) {
-      if (g.dataset.busy) return;
-      const face = g.querySelector('.flap-face');
-      const opening = !g.classList.contains('is-open');
-      const calm = document.body.dataset.calm === 'true' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-      const FOLDED = 'scaleY(-0.04)';
-      g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 0';
-      const swap = () => {
-        g.classList.toggle('is-open', opening);
-        if (!face.dataset.front) face.dataset.front = face.getAttribute('fill');
-        face.setAttribute('fill', opening ? face.dataset.back : face.dataset.front);
-      };
-      const end = () => { g.style.transform = opening ? FOLDED : ''; delete g.dataset.busy; };
-      if (window.Kit && Kit.setting('readAloud') !== false) Kit.speak(opening ? 'Now you can see inside.' : 'The skin covers it again.');
-      if (calm || !g.animate) { swap(); end(); return; }
-      g.dataset.busy = '1';
-      const from = opening ? 'scaleY(1)' : FOLDED;
-      const a1 = g.animate([{ transform: from }, { transform: 'scaleY(0)' }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
-      a1.onfinish = () => {
-        swap();
-        const a2 = g.animate([{ transform: 'scaleY(0)' }, { transform: opening ? FOLDED : 'scaleY(1)' }], { duration: 320, easing: 'ease-out', fill: 'forwards' });
-        a2.onfinish = () => { end(); a1.cancel(); a2.cancel(); };
-      };
-    }
-    // A chapter opens when the one it builds on is far enough along (its prereqs in kit/curriculum.js), the same
-    // way the hub hides a locked page; a grown-up can open or hide any chapter in the Parent Report.
-    const list = $('chapterList');
+  function home() {
+    document.body.classList.add('is-home');
     let store = null;
     try { store = window.Kit && Kit.rawStore ? Kit.rawStore() : null; } catch (e) { store = null; }
-    let hidden = 0;
-    Object.keys(window.BodyChapters || {}).forEach((k) => {
-      const c = window.BodyChapters[k];
-      let open = true;
+    const all = window.BodyChapters || {};
+    const open = Object.keys(all).filter((k) => {
       try {
         if (store && window.Curriculum && Curriculum.chapterVisibility) {
           const vis = Curriculum.chapterVisibility('science/human-body/' + k + '.html', store);
-          open = !vis || vis.status === 'active';
+          return !vis || vis.status === 'active';
         }
-      } catch (e) { open = true; }
-      if (!open) { hidden++; return; }
+      } catch (e) { /* show it */ }
+      return true;
+    });
+    const info = (k) => {
+      const p = progressOf(k), n = all[k].STAGES.length;
+      return { k, c: all[k], n, level: Math.min(p.level, n), done: p.expert, started: p.level > 0 || p.expert };   // level = the stage he is on (1 to n)
+    };
+    const rows = open.map(info);
+    // carry on: the chapter he is part-way through, else the first one not finished
+    const go = rows.find((r) => r.started && !r.done) || rows.find((r) => !r.done) || rows[0];
+    const carry = $('carryOn');
+    if (go) {
+      carry.href = '?ch=' + encodeURIComponent(go.k);
+      carry.innerHTML = '<span class="carry-small">' + (go.started ? 'Carry on' : 'Start') + '</span><span class="carry-title">' +
+        esc(go.c.emoji + ' ' + go.c.title) + '</span>';
+    } else carry.hidden = true;
+    const list = $('chapterList');
+    rows.forEach((r) => {
       const a = document.createElement('a');
-      a.className = 'lh-btn lh-btn--primary chapter-btn';
-      a.href = '?ch=' + encodeURIComponent(k);
-      a.textContent = c.emoji + ' ' + c.title;
+      a.className = 'chapter-card' + (r === go ? ' is-next' : '') + (r.done ? ' is-done' : '');
+      a.href = '?ch=' + encodeURIComponent(r.k);
+      const pct = r.done ? 100 : (r.started ? Math.max(4, Math.round(100 * (r.level - 1) / r.n)) : 0);
+      const state = r.done ? '\u2B50 Finished' : (r.started ? 'Stage ' + r.level + ' of ' + r.n : r.n + ' stages');
+      a.innerHTML = '<span class="cc-emoji" aria-hidden="true">' + r.c.emoji + '</span><span class="cc-words"><span class="cc-title">' + esc(r.c.title) +
+        '</span><span class="cc-state">' + state + '</span><span class="cc-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span></span>';
       list.appendChild(a);
     });
+    const hidden = Object.keys(all).length - open.length;
     if (hidden) {
       const p = document.createElement('p');
       p.className = 'chapter-more';
       p.textContent = 'More chapters open as you learn.';
-      list.appendChild(p);
+      list.parentNode.appendChild(p);
     }
   }
 })();

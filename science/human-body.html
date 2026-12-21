@@ -254,28 +254,67 @@
   .gp-note { margin: 0; font-size: 0.84rem; color: var(--soft); }
   .gp-skills { margin: 0; padding-left: 1.2em; }
 
-  /* ---------- the Body Explorer (no chapter chosen) ---------- */
-  .explorer-only { display: none; }
-  body.is-explorer .explorer-only { display: flex; }
-  body.is-explorer .play-only { display: none !important; }
-  body.is-explorer .app-shell { grid-template-rows: auto minmax(220px, 1fr) auto; grid-template-areas: "prompt" "figure" "cards"; }
-  @media (min-aspect-ratio: 5/4) {
-    /* laptops and iPads: the picture gets the whole height; the picture buttons go above the chapters, beside it */
-    body.is-explorer .app-shell { grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "figure prompt" "figure cards"; }
-    body.is-explorer .view-bar { align-content: flex-start; padding-top: 6px; }
-  }
-  .view-bar { grid-area: prompt; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
-  .view-btn.lh-btn { min-height: 52px; font-family: inherit; font-size: 1rem; }
-  .view-groups, .view-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; }
-  .view-list { padding-top: 2px; }
-  .view-list .view-btn.is-on { background: var(--blue-wash); color: var(--ink, #1f2a37); border-color: var(--blue); }
-  .view-btn.is-on { background: var(--blue); color: #fff; border-color: var(--blue); }
-  .chapter-side { grid-area: cards; flex-direction: column; justify-content: center; gap: 10px; }
-  .chapter-side p { margin: 0; color: var(--soft); font-weight: 700; font-size: 1.1rem; text-align: center; }
-  .chapter-list { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
-  .chapter-btn.lh-btn { min-height: 60px; font-size: 1.2rem; font-family: inherit; }
+  /* ---------- the front page (no chapter chosen): one big "Carry on", then the chapters ---------- */
+  .home-only { display: none; }
+  body.is-home .play-only, body.is-home #figure, body.is-home .tip-row { display: none !important; }
+  body.is-home .app-shell { display: block; overflow: auto; height: auto; min-height: calc(100dvh - var(--bar-h, 64px)); }
+  body.is-home .home-only { display: flex; }
+  .home { flex-direction: column; align-items: stretch; gap: 18px; max-width: 920px; margin: 0 auto; padding: 12px 8px 30px; }
+  .home-title { margin: 6px 0 0; text-align: center; font-size: clamp(1.8rem, 3.4vw, 2.4rem); }
+  .carry-on { display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: #fff;
+    background: var(--blue); border-radius: 26px; padding: 18px 28px 20px; box-shadow: 0 4px 0 #1f4767, 0 14px 30px -12px rgba(30, 50, 80, .45); }
+  .carry-on:focus-visible { outline: 4px solid var(--amber); outline-offset: 3px; }
+  .carry-small { font-size: 1.05rem; font-weight: 700; opacity: .9; }
+  .carry-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
+  .chapter-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .chapter-card { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 16px; border-radius: 18px; text-decoration: none; color: var(--ink);
+    background: #FBF7EF; border: 1px solid #E6DDCC; box-shadow: 0 2px 0 #E3D8C4, 0 8px 18px -10px rgba(60, 40, 20, .25); }
+  .chapter-card.is-next { border: 2px solid var(--blue); }
+  .chapter-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .cc-emoji { font-size: 2rem; line-height: 1; flex: none; }
+  .cc-words { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .cc-title { font-weight: 700; font-size: 1.12rem; line-height: 1.2; }
+  .cc-state { color: var(--soft); font-weight: 600; font-size: .95rem; }
+  .cc-bar { display: block; height: 6px; border-radius: 3px; background: #ECE3D3; overflow: hidden; }
+  .cc-bar span { display: block; height: 100%; background: var(--green); border-radius: 3px; }
+  .chapter-more { margin: 2px 0 0; color: var(--soft); font-size: 1.05rem; text-align: center; }
+
+  /* ---------- the paper theatre: the stage's scene, on its own page over the app (theatre.js) ---------- */
+  #theatre { position: fixed; left: 0; right: 0; bottom: 0; top: var(--bar-h, 64px); z-index: 170; display: none; overflow: hidden; background: var(--page); touch-action: none; user-select: none; -webkit-user-select: none; }
+  #theatre.show { display: block; }
+  .th-stage { position: absolute; left: 0; top: 0; width: 1600px; height: 1000px; transform-origin: 0 0; }
+  .th-fig, .th-card, .th-prop { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform; pointer-events: none; }
+  .th-fig { z-index: 2; }
+  .th-plate { display: block; width: 100%; height: 100%; -webkit-user-drag: none; }
+  .th-card { z-index: 3; }
+  .th-card-face { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; background: var(--page); border: 7px solid #FAF8F4;
+    box-shadow: 0 1px 0 #E6DCC8 inset; }
+  .th-card-shadow { position: absolute; inset: 0; border-radius: 22px; background: rgba(60, 40, 22, .22); filter: blur(14px); }
+  .th-prop { z-index: 5; }
+  .th-prop-face, .th-prop-face img, .th-prop-face svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .th-prop-shadow { position: absolute; display: block; }
+  .th-prop-shadow.soft { inset: 0; filter: brightness(0) blur(6px); opacity: .3; }
+  .th-prop-shadow.soft svg { width: 100%; height: 100%; display: block; }
+  .th-ink { position: absolute; left: 0; top: 0; width: 1600px; height: 1000px; z-index: 4; overflow: visible; pointer-events: none; }
+  .th-line { fill: none; stroke: #5d564f; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .th-glow { transition: opacity .3s; }
+  .th-glow path, .th-glow circle { fill: rgba(217, 146, 26, .16); stroke: rgba(217, 146, 26, .75); stroke-width: 3; }
+  .th-tag { position: absolute; z-index: 6; padding: 8px 20px 10px; background: #FBF7EF; border: 1px solid #E6DDCC; border-radius: 8px; opacity: 0;
+    box-shadow: 0 2px 0 #E3D8C4, 0 8px 18px rgba(60, 40, 20, .13); font-weight: 700; font-size: 32px; white-space: nowrap; color: var(--ink); }
+  .th-tag.fixed { border-color: var(--green); }
+  .th-say { position: absolute; z-index: 7; max-width: 600px; padding: 14px 24px 16px; background: #fff; border-radius: 22px; border: 1px solid #E6DDCC; opacity: 0;
+    box-shadow: 0 2px 0 #E3D8C4, 0 10px 24px rgba(60, 40, 20, .12); font-weight: 700; font-size: 34px; line-height: 1.25; color: var(--ink); transition: opacity .25s; }
+  .th-say.tail-left::before { content: ""; position: absolute; left: -14px; top: 26px; border: 14px solid transparent; border-right-color: #fff; border-left: 0; }
+  .th-turn { position: absolute; z-index: 8; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; opacity: 0;
+    padding: 12px 30px 12px 18px; background: #FBF7EF; border: 3px solid var(--amber); border-radius: 40px; font-weight: 700; font-size: 34px; color: var(--ink);
+    animation: thGlow 1.6s ease-in-out infinite; }
+  @keyframes thGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(217, 146, 26, .35); } 50% { box-shadow: 0 0 0 14px rgba(217, 146, 26, 0); } }
+  body[data-calm="true"] .th-turn { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .th-turn { animation: none; } }
+  .scene-btn { font: inherit; font-weight: 700; font-size: 1rem; min-height: 48px; padding: 0 18px; border-radius: 14px; border: 1px solid #DCCFB8;
+    background: #FBF7EF; color: var(--ink); box-shadow: 0 2px 0 #E0D4BE; cursor: pointer; }
+  .scene-btn[hidden] { display: none; }
   .flap { cursor: pointer; }
-  .chapter-more { margin: 6px 0 0; color: var(--soft); font-size: 1.05rem; text-align: center; }
 
   body[data-calm="true"] .glow, body[data-calm="true"] .answer-card, body[data-calm="true"] .overlay.show { animation: none !important; }
   @media (prefers-reduced-motion: reduce) {
@@ -313,7 +352,7 @@
       <p class="gp-label">What is easy and what is harder</p>
       <ul id="gpSkills" class="gp-skills"></ul>
       <div class="gp-row"><button type="button" class="gp-btn" id="gpReset">Start again from stage 1</button></div>
-      <p class="gp-note">Stars are never taken away. A question right first time is a star. The body is one grown-up, drawn science-book style with no hair and no private parts; the skin colour changes from question to question.</p>
+      <p class="gp-note">Stars are never taken away. A question right first time is a star. The body is one grown-up, drawn science-book style with no hair and no private parts; it has one skin colour all the way through.</p>
     </div>
   </div>
 </header>
@@ -321,24 +360,26 @@
 <div class="app-shell">
   <span class="sr-only" id="chapterTitle"></span>
   <div class="prompt play-only" aria-live="polite"><span id="promptPic" hidden></span><div class="prompt-words"><p id="learnLine" class="learn-line" hidden></p><h2 id="promptText"></h2></div></div>
-  <div class="view-bar explorer-only" id="viewBar" aria-label="Which picture"></div>
   <div id="figure" aria-label="The body"></div>
   <div id="cards" class="cards play-only"></div>
-  <div class="chapter-side explorer-only">
-    <p>Tap any part to hear its name.</p>
+  <section class="home home-only" aria-label="My Body chapters">
+    <h1 class="home-title">My Body</h1>
+    <a class="carry-on" id="carryOn" href="?ch=outside"></a>
     <div class="chapter-list" id="chapterList"></div>
-  </div>
+  </section>
   <div class="tip-row play-only">
     <p id="tip" aria-live="polite"></p>
     <div id="demoBanner" class="demo-banner" role="status" aria-live="polite"></div>
     <button type="button" id="turnBtn" class="lh-btn lh-btn--primary big-btn">Your turn &rarr;</button>
+    <button type="button" id="sceneBtn" class="scene-btn" hidden>&#127916; Watch again</button>
   </div>
+  <div id="theatre" aria-label="The body shows you"></div>
 
   <div id="startCard" class="overlay play-only" role="dialog" aria-label="Start">
     <div class="card">
       <p class="eyebrow">🧍 My Body</p>
       <h2 id="startTitle">My Body</h2>
-      <p>Look at the body, then tap what the question asks for.</p>
+      <p>Watch and listen first. Then it’s your turn.</p>
       <button type="button" class="lh-btn lh-btn--primary big-btn" id="startBtn">Start</button>
     </div>
   </div>
@@ -389,6 +430,8 @@
 <script src="human-body/ch-senses.js?v=3"></script>
 <script src="human-body/ch-cells.js?v=3"></script>
 <script src="human-body/ch-body.js?v=2"></script>
-<script src="human-body/game.js?v=12"></script>
+<script src="human-body/scenes.js?v=1"></script>
+<script src="human-body/theatre.js?v=1"></script>
+<script src="human-body/game.js?v=13"></script>
 </body>
 </html>
