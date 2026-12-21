@@ -179,6 +179,10 @@
     'EYFS-S-Body':  { code: 'EYFS-S-Body',  framework: 'DfE EYFS',    band: 'eyfs',   title: 'Understanding the World / Physical Development: name the main parts of the body and face' },
     'DfE-Y1-S-Body': { code: 'DfE-Y1-S-Body', framework: 'DfE NC',    band: 'y1',     title: 'Animals including humans: identify, name, draw and label the basic parts of the human body' },
     'DfE-Y1-S-Sense': { code: 'DfE-Y1-S-Sense', framework: 'DfE NC',  band: 'y1',     title: 'Animals including humans: say which part of the body is associated with each sense' },
+    'DfE-Y4-S-Teeth': { code: 'DfE-Y4-S-Teeth', framework: 'DfE NC',  band: 'y4',     title: 'Animals including humans: identify the different types of teeth in humans and their simple functions' },
+    'DfE-Y4-S-Digest': { code: 'DfE-Y4-S-Digest', framework: 'DfE NC', band: 'y4',     title: 'Animals including humans: describe the simple functions of the basic parts of the digestive system in humans' },
+    'KS3-S-Digest': { code: 'KS3-S-Digest', framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: the organs of the digestive system, their adaptations, and how it digests food (enzymes as biological catalysts)' },
+    'KS3-S-Absorb': { code: 'KS3-S-Absorb', framework: 'DfE NC',      band: 'y8',     title: 'KS3 Biology: absorption of digested food into the blood, and the importance of bacteria in the human digestive system' },
     'DfE-G-World':  { code: 'DfE-G-World',  framework: 'DfE NC',      band: 'y2',     title: 'Locational Knowledge: name and locate the 7 continents, key world countries and flags' }
   };
 
@@ -252,7 +256,9 @@
         { activity: 'science/planets.html',  title: 'Solar System Explorer',    range: ['eyfs', 'y3'], live: true },
         { activity: 'science/habitats.html', title: 'Living Things & Habitats', range: ['eyfs', 'y4'], live: true },
         { activity: 'science/human-body/outside.html', title: 'My Body: the outside of my body', range: ['eyfs', 'y2'], live: true },
-        { activity: null, title: 'My Body: inside (teeth, food’s journey, bones, heart, lungs, cells)', range: ['y2', 'y9'], live: false },
+        { activity: 'science/human-body/teeth.html', title: 'My Body: my teeth', range: ['y1', 'y4'], live: true },
+        { activity: 'science/human-body/food.html', title: 'My Body: the food’s journey', range: ['y4', 'y8'], live: true },
+        { activity: null, title: 'My Body: bones, muscles, heart, lungs, senses and cells', range: ['y1', 'y9'], live: false },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
         { activity: null, title: 'Working Scientifically & KS3 Science', range: ['y7', 'y9'], live: false }
       ]
@@ -586,7 +592,7 @@
       range: ['eyfs', 'y2'],
       ukCode: 'DfE-Y1-S-Body',
       aet: ['aet-learn', 'aet-comm'],
-      nextChapter: 'My Body: inside the body (teeth and the food’s journey, Year 2–4)',
+      nextChapter: 'My Body: my teeth (Year 1–4)',
       summary: 'Pointing to, naming and labelling the parts of the body (big parts, face, hands, feet, back), the five senses, left and right, then what is missing and which label is wrong. Reception to Year 2.',
       stages: [
         { id: 'big',       name: 'Big parts',             skill: 'Body parts',              band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'Play “touch your head, touch your feet” slowly, one part at a time.' },
@@ -603,6 +609,56 @@
         { id: 'scenes',    name: 'Which sense?',          skill: 'Senses',                  band: 'y2',   ukCode: 'DfE-Y1-S-Sense', aet: ['aet-sensory'], homeTip: 'When something happens (a doorbell, a smell of toast), ask “Which part told you?”' },
         { id: 'missing',   name: 'What is missing?',      skill: 'Finding what is missing', band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Cover one label on a labelled body picture and ask which word goes there.' },
         { id: 'wrong',     name: 'Spot the wrong label',  skill: 'Spotting the wrong one',  band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Put one sticky-note label on the wrong part on purpose and let him find it.' }
+      ]
+    },
+    'science/human-body/teeth.html': {
+      title: 'My Body: my teeth',
+      emoji: '🦷',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/human-body/ch-teeth.js',
+      href: 'science/human-body.html?ch=teeth',
+      appOf: 'science/human-body.html',
+      range: ['y1', 'y4'],
+      ukCode: 'DfE-Y4-S-Teeth',
+      aet: ['aet-learn', 'aet-comm'],
+      nextChapter: 'My Body: the food’s journey (Year 4–8)',
+      summary: 'The parts of the mouth, then the four kinds of teeth (incisors, canines, premolars, molars), what each kind does, which teeth suit which food, and the teeth of meat-eaters and plant-eaters. Year 1 to Year 4.',
+      stages: [
+        { id: 'mouth',   name: 'Inside my mouth',              skill: 'Parts of the mouth',        band: 'y1', ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],  homeTip: 'In a mirror, point to your lips, teeth, tongue and gums and name each one.' },
+        { id: 'kinds',   name: 'Kinds of teeth',               skill: 'Kinds of teeth',            band: 'y4', ukCode: 'DfE-Y4-S-Teeth', aet: ['aet-learn'], homeTip: 'In a mirror, find the flat front teeth (incisors) and the pointed ones (canines).' },
+        { id: 'jobs',    name: 'What teeth do',                skill: 'What teeth do',             band: 'y4', ukCode: 'DfE-Y4-S-Teeth', aet: ['aet-learn'], homeTip: 'At a meal, name the teeth you use: “I bite with my incisors, I chew with my molars.”' },
+        { id: 'food',    name: 'Which teeth for this food?',   skill: 'Which teeth for this food', band: 'y4', ukCode: 'DfE-Y4-S-Teeth', aet: ['aet-learn'], homeTip: 'Bite an apple slowly together: which teeth bite, and which teeth chew?' },
+        { id: 'animals', name: 'Meat-eaters and plant-eaters', skill: 'Animal teeth',              band: 'y4', ukCode: 'DfE-Y4-S-Teeth', aet: ['aet-flex'],  homeTip: 'Look at a picture of a dog’s or cat’s teeth and find the long pointed canines.' }
+      ]
+    },
+    'science/human-body/food.html': {
+      title: 'My Body: the food’s journey',
+      emoji: '🍎',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/human-body/ch-food.js',
+      href: 'science/human-body.html?ch=food',
+      appOf: 'science/human-body.html',
+      range: ['y4', 'y8'],
+      ukCode: 'DfE-Y4-S-Digest',
+      aet: ['aet-learn'],
+      summary: 'Where food goes in and how it leaves the body, the journey from the mouth to the large intestine, labelling the organs and their jobs, then KS3: big and small molecules, enzymes, villi and the blood, gut bacteria, and explaining digestion. Year 4 to Year 8.',
+      stages: [
+        { id: 'inout',    name: 'In and out',                          skill: 'The food’s journey',             band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'After a meal, ask: “Where did the food go in? Where is it now?” and point to the tummy.' },
+        { id: 'journey',  name: 'The food’s journey',                  skill: 'The food’s journey',             band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Trace the journey on his body with a finger: mouth, down the food pipe, stomach, intestines.' },
+        { id: 'label',    name: 'Label the inside',                    skill: 'Labelling the digestive system', band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Draw a simple body outline together and add the stomach and food pipe.' },
+        { id: 'place',    name: 'Put the parts in place',              skill: 'Where the organs are',           band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Ask him to point to where his stomach is on his own body (under the ribs, a little to the left).' },
+        { id: 'jobs',     name: 'What each part does',                 skill: 'What each part does',            band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Name one part and ask for its one job: “The stomach…?” “Churns the food.”' },
+        { id: 'order',    name: 'Put it in order',                     skill: 'The food’s journey',             band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Write the parts on cards and lay them out in order from the mouth.' },
+        { id: 'check',    name: 'What’s missing? Which is wrong?',     skill: 'Spotting the wrong one',         band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-flex'],  homeTip: 'Swap two of the cards on purpose and let him find the mistake.' },
+        { id: 'broken',   name: 'Big molecules, small molecules',      skill: 'Digesting food',                 band: 'y7', ukCode: 'KS3-S-Digest',    aet: ['aet-learn'], homeTip: 'Use a chain of beads: the whole chain is starch, one bead is a sugar. Digestion breaks the chain.' },
+        { id: 'enzymes',  name: 'Enzymes',                             skill: 'Enzymes',                        band: 'y7', ukCode: 'KS3-S-Digest',    aet: ['aet-learn'], homeTip: 'Cut a bead chain with scissors: the scissors are the enzyme, and they are not used up.' },
+        { id: 'blood',    name: 'Into the blood',                      skill: 'Into the blood',                 band: 'y8', ukCode: 'KS3-S-Absorb',    aet: ['aet-learn'], homeTip: 'Compare a flat towel and a towel with loops: the loops are like villi, with much more surface.' },
+        { id: 'bacteria', name: 'The large intestine and gut bacteria', skill: 'Gut bacteria',                  band: 'y8', ukCode: 'KS3-S-Absorb',    aet: ['aet-learn'], homeTip: 'Explain plainly that tiny helpful living things (bacteria) live in everyone’s large intestine.' },
+        { id: 'explain',  name: 'Explain digestion',                   skill: 'Explaining digestion',           band: 'y8', ukCode: 'KS3-S-Digest',    aet: ['aet-comm'],  homeTip: 'Ask one “why” question at a time: “Why is the small intestine so long?” and wait.' }
       ]
     },
 
@@ -2498,7 +2554,7 @@
   }
 
   var api = {
-    version: 17,
+    version: 18,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
