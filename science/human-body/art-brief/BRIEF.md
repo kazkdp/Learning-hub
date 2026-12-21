@@ -16,7 +16,7 @@ If something in the brief is wrong or missing, stop and say so. Don't work round
 
 ## How to make one batch
 
-1. `git fetch origin` and start your branch from `origin/main`.
+1. `git fetch origin` and start your branch from `origin/main`. Until My Body is published, it is only on `origin/claude/project-thread-ua5cy4`: start from that instead.
 2. `pip install pillow numpy` (once).
 3. **Test plate first.** In a new batch, make only the piece named `testFirst` in `pieces.json` (batch 1: `body-front`). Deliver it (steps 4 to 8) and **stop**. Claude checks it in the app and Kas approves the look before you make the rest.
 4. For each piece: give Nano Banana 3 the prompt from `STYLE.md`, the piece's guide from `guides/`, the "shows" text from `pieces.json`, and (once it exists) the approved `../art/body-front.webp` as the style reference. Ask for the **same aspect ratio as the guide** (the `canvas` in `pieces.json`: 9:16, 4:5 or 3:2).
