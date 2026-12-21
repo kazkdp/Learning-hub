@@ -24,7 +24,7 @@
 
   const STAGES = [
     { id: 'feel', name: 'Feel your bones', short: 'Find the bones', band: 'y3', skill: 'Bones',
-      line: 'Inside your body there are hard bones. All the bones together are called the skeleton. Press gently on your head: that hard part is your skull. The ribs go round your chest. The backbone goes down your back. The pelvis is at your hips. The thigh bone is at the top of your leg, and the kneecap is at the front of your knee.',
+      line: 'Inside your body there are hard bones. All the bones together are called the skeleton. Press gently on your head: that hard part is your skull. Your ribs go round your chest, and your backbone goes down your back.',
       steps: [
         { note: '2 bones glow, far apart', mix: [{ k: 'tap', pool: FIRST, n: 2, far: true, views: SK }] },
         { note: '3 bones glow', mix: [{ k: 'tap', pool: FIRST, n: 3, views: SK }] },
@@ -60,7 +60,7 @@
         { note: 'No glows', mix: [{ k: 'tap', pool: JOINTS, n: 0, views: SK }, { k: 'choose', bank: 'joints', n: 4 }] },
       ] },
     { id: 'animals', name: 'With or without a skeleton', short: 'Animal skeletons', band: 'y3', skill: 'Animal skeletons', same: true,
-      line: 'People have a skeleton inside the body. Many animals do too. Some animals, like worms and octopuses, have no bones at all.',
+      line: 'People have a skeleton inside the body. Many animals do too, like dogs, fish, birds and frogs. Some animals, like crabs and beetles, have a hard skeleton on the outside. Some animals, like worms and octopuses, have no bones at all.',
       steps: [
         { note: 'Which animal has a skeleton inside?', mix: [{ k: 'choose', bank: 'animals', n: 3 }] },
         { note: 'Inside, outside or none', mix: [{ k: 'choose', bank: 'animals', n: 3 }, { k: 'choose', bank: 'outside', n: 3 }] },

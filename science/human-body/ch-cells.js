@@ -39,7 +39,7 @@
         { note: 'Pick its job from 3; the other way round', mix: [{ k: 'job', pool: PARTS, n: 3, views: CV }, { k: 'jobTap', pool: PARTS, n: 3, views: CV }] },
       ] },
     { id: 'special', name: 'Special cells', short: 'Special cells', band: 'y7', skill: 'Specialised cells',
-      line: 'Different cells have different shapes, for different jobs. A nerve cell is long, to carry messages. A red blood cell has no nucleus, to make room for oxygen.',
+      line: 'Different cells have different shapes, for different jobs. A nerve cell is long, to carry messages. A red blood cell has no nucleus, to make room for oxygen. A muscle cell can get shorter, to move the body. A ciliated cell has tiny hairs (cilia) that sweep dirt and germs up out of the windpipe.',
       steps: [
         { note: 'Find them: 2 glow', mix: [{ k: 'tap', pool: SPECIAL, n: 2, views: SP }] },
         { note: 'Name it; its job', mix: [{ k: 'name', pool: SPECIAL, n: 3, views: SP }, { k: 'job', pool: SPECIAL, n: 3, views: SP }] },
@@ -52,7 +52,7 @@
         { note: 'Smallest to biggest', mix: [{ k: 'order', path: LEVELS, n: 5, ask: ASK, askFirst: 'Start with the smallest.', askHint: 'It is a little bigger.', views: CV }, { k: 'choose', bank: 'levels', n: 3 }] },
       ] },
     { id: 'respire', name: 'Respiration', short: 'Respiration', band: 'y8', skill: 'Respiration', noJump: true,
-      line: 'Every cell needs energy. In the mitochondria, glucose (sugar from food) and oxygen react. This releases energy, and makes carbon dioxide and water. It is called aerobic respiration. Breathing is not the same thing.',
+      line: 'Every cell needs energy. In the mitochondria, glucose (sugar from food) and oxygen react. This releases energy, and makes carbon dioxide and water. It is called aerobic respiration. When muscles work very hard and run short of oxygen, they use anaerobic respiration. It releases less energy and makes lactic acid. Breathing is not the same thing as respiration.',
       steps: [
         { note: 'Where and what', mix: [{ k: 'jobTap', pool: ['mitochondria'], n: 0, views: CV }, { k: 'choose', bank: 'respire', n: 3 }] },
         { note: 'With and without oxygen', mix: [{ k: 'choose', bank: 'respire', n: 2 }, { k: 'choose', bank: 'anaerobic', n: 2 }] },

@@ -369,8 +369,13 @@
     else if (view === 'palm') inner = handClose(T, true);
     else if (view === 'foot') inner = footClose(T);
     else if (EXTRA[view]) inner = EXTRA[view](T, opts);
+    // A painted plate (science/human-body/plates.js), once one is approved, takes the place of the drawing.
+    // It fills the picture's own frame, so taps, glows and labels stay where they are.
+    const plate = plateSvg(view, b, opts.tone || 0);
+    if (plate) inner = plate;
     return '<svg class="body-svg" viewBox="' + b.join(' ') + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A drawing of a body">' +
-      '<g class="skin">' + inner + '</g><g class="glows"></g><g class="marks"></g>' + (opts.extra || '') + '</svg>';
+      '<g class="skin">' + inner + '</g>' + (opts.flaps ? '<g class="flaps">' + flapsSvg(view, T) + '</g>' : '') +
+      '<g class="glows"></g><g class="marks"></g>' + (opts.extra || '') + '</svg>';
   }
 
   // Is a point inside one of the part's shapes?
@@ -396,19 +401,46 @@
       : '<path d="' + smooth(sh.p, true) + '" ' + attrs + '/>').join('');
   }
 
+  /* ---------- painted art (Kas's papercraft plates) ----------
+     window.BodyPlates[view] = { src: 'human-body/art/body-front-tone{t}.webp', tones: 4 }: the file fills the view's
+     frame (its canvas is the frame at a fixed scale). Until a plate is listed there, the drawing above is used. */
+  function plateSvg(view, b, tone) {
+    const P = (window.BodyPlates || {})[view];
+    if (!P || !P.src) return '';
+    const t = P.tones ? (tone % P.tones) + 1 : 1;
+    return '<image href="' + P.src.replace('{t}', t) + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" preserveAspectRatio="none"/>';
+  }
+
+  /* ---------- lift-the-flap pieces ----------
+     A flap is a paper piece over part of a view, hinged on its top edge. It folds up in 2D (no CSS 3D, which is
+     unreliable inside SVG): it squashes to its hinge, shows its plain paper back, and settles as a thin folded
+     strip. game.js does the folding; this draws it. Its own soft shadow moves with it (no filter on anything moving). */
+  const FLAPS = {};
+  function flapsSvg(view, T) {
+    return (FLAPS[view] || []).map((f) => {
+      const d = typeof f.d === 'function' ? f.d(T) : f.d;
+      return '<g class="flap" data-flap="' + f.id + '" role="button" aria-label="' + (f.label || 'Lift the flap') + '">' +
+        '<path d="' + d + '" fill="rgba(60,40,20,0.13)" transform="translate(3 5)"/>' +
+        '<path class="flap-face" d="' + d + '" fill="' + (f.fill ? f.fill(T) : T.skin) + '" data-back="' + (f.back || '#efe5d3') + '" stroke="#fffaf2" stroke-width="3" stroke-linejoin="round"/>' +
+        '</g>';
+    }).join('');
+  }
+
   // More pictures (the inside of the body, the mouth, the teeth…) are added by other files in this folder:
   // BodyArt.addView(name, { box, hits, anchors, draw(T, opts) -> svg string }).
   const EXTRA = {};
   function addView(name, v) {
     BOX[name] = v.box; HITS[name] = v.hits || {}; ANCHORS[name] = v.anchors || {}; EXTRA[name] = v.draw;
+    if (v.flaps) FLAPS[name] = v.flaps;
     window.BodyArt.views = Object.keys(BOX);
   }
 
   window.BodyArt = {
     TONES, svg, partAt, shapeSvg, sideOf, inShape, addView,
     hits: v => HITS[v] || {}, anchor: (v, id) => (ANCHORS[v] || {})[id], box: v => BOX[v],
+    flaps: v => FLAPS[v] || [],
     views: Object.keys(BOX),
     // the drawing helpers, for the files that add views
-    kit: { smooth, line, seg, bodySkin, face }
+    kit: { smooth, line, seg, bodySkin, face, TORSO }
   };
 })();

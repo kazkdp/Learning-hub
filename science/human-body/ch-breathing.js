@@ -54,7 +54,7 @@
         { note: 'The diaphragm and the ribs', mix: [{ k: 'choose', bank: 'inOut', n: 2 }, { k: 'choose', bank: 'how', n: 3 }, { k: 'tap', pool: ['diaphragm', 'ribs', 'lungs'], n: 3, views: BOTH }] },
       ] },
     { id: 'gas', name: 'Swapping gases', short: 'Gases', band: 'y7', skill: 'Gas exchange', noJump: true,
-      line: 'At the end of the smallest air tubes are tiny air sacs called alveoli. Oxygen goes from the air into the blood. Carbon dioxide goes from the blood into the air, and you breathe it out.',
+      line: 'At the end of the smallest air tubes are tiny air sacs called alveoli. Oxygen goes from the air into the blood. Carbon dioxide goes from the blood into the air, and you breathe it out. The walls of the air sacs are very thin, only one cell thick, so the gases pass through easily.',
       steps: [
         { note: 'Find them: 2 glow', mix: [{ k: 'tap', pool: ['bronchiole', 'alveoli', 'capillaries'], n: 2, views: AV }] },
         { note: '3 labels, with faint guides', mix: [{ k: 'label', pool: ['bronchiole', 'alveoli', 'capillaries'], n: 3, guide: true, views: AV }, { k: 'choose', bank: 'gas', n: 2 }] },
@@ -67,7 +67,7 @@
         { note: 'Exercise and asthma', mix: [{ k: 'choose', bank: 'exercise', n: 2 }, { k: 'choose', bank: 'asthma', n: 2 }] },
       ] },
     { id: 'model', name: 'The bell-jar model', short: 'Model', band: 'y8', skill: 'A model of breathing', fluent: true,
-      line: 'Scientists use a model to show how breathing works. The jar is like the chest. The balloons are like the lungs. The rubber sheet is like the diaphragm. Pull the sheet down, and the balloons fill with air.',
+      line: 'Scientists use a model to show how breathing works. The jar is like the chest. The balloons are like the lungs. The glass tube is like the windpipe. The rubber sheet is like the diaphragm. Pull the sheet down: the space inside gets bigger and the pressure drops. Air always moves from high pressure to low pressure, so air rushes into the balloons.',
       steps: [
         { note: 'The parts of the model', mix: [{ k: 'label', pool: ['jar', 'tube', 'balloons', 'sheet'], n: 4, guide: true, views: JAR }, { k: 'choose', bank: 'model', n: 3 }] },
         { note: 'What is it like? Pressure', mix: [{ k: 'choose', bank: 'model', n: 3 }, { k: 'choose', bank: 'pressure', n: 2 }] },

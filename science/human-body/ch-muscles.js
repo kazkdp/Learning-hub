@@ -19,7 +19,7 @@
 
   const STAGES = [
     { id: 'move', name: 'Muscles move bones', short: 'Muscles move', band: 'y3', skill: 'Muscles',
-      line: 'Muscles are joined to the bones. When a muscle gets shorter, it pulls a bone and the body moves. The biceps bends the arm. The triceps straightens it.',
+      line: 'Muscles are joined to the bones. When a muscle gets shorter, it pulls a bone and the body moves. The biceps bends the arm: it gets short and fat. When the arm is straight, the biceps is long and thin. The triceps straightens the arm.',
       steps: [
         { note: 'The biceps or the bone?', mix: [{ k: 'tap', pool: ['biceps', 'upperArmBone'], n: 2, views: ARM }] },
         { note: 'Straight arm, bent arm', mix: [{ k: 'choose', bank: 'shape', n: 2 }, { k: 'tap', pool: ['biceps', 'triceps', 'upperArmBone'], n: 3, views: ARM }] },
@@ -40,7 +40,7 @@
         { note: 'Pull, not push', mix: [{ k: 'choose', bank: 'pull', n: 3 }, { k: 'jobTap', pool: ['tendon', 'biceps', 'triceps'], n: 3, views: ARM }] },
       ] },
     { id: 'byself', name: 'Muscles that work by themselves', short: 'By themselves', band: 'y4', skill: 'Muscles inside the body', same: true,
-      line: 'Some muscles work by themselves, without you thinking about it. The heart is a muscle. The stomach and the oesophagus have muscles too.',
+      line: 'Some muscles work by themselves, without you thinking about it. The heart is a muscle. The stomach and the oesophagus have muscles too: the stomach\u2019s muscles churn the food, and the oesophagus squeezes it down.',
       steps: [
         { note: 'Which muscles work by themselves?', mix: [{ k: 'choose', bank: 'byself', n: 3 }, { k: 'tap', pool: ['stomach', 'oesophagus'], n: 2, views: ['inside'] }] },
       ] },

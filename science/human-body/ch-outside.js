@@ -98,7 +98,7 @@
         { note: 'Label 8, no guides', mix: [{ k: 'label', pool: EVERY.concat(LABEL1), n: 8, views: ['front'] }, { k: 'label', pool: BACKV, n: 6, views: ['back'] }] },
       ] },
     { id: 'sides', name: 'Left and right', short: 'Left and right', band: 'y2', skill: 'Left and right', fluent: true, sidetrackable: true, gateNeed: 9,
-      line: 'The body\u2019s own left and right. From the back, its left is on your left.',
+      line: 'The body\u2019s own left and right. From the back, its left is on your left. From the front, its left is on your right.',
       steps: [
         { note: 'From the back: hands and feet', mix: [{ k: 'side', pool: ['hand', 'foot'], views: ['back'] }] },
         { note: 'From the back: any pair', mix: [{ k: 'side', pool: PAIRS, views: ['back'] }] },

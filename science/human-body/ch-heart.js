@@ -55,24 +55,30 @@
         { note: '5 steps, back to the start', mix: [{ k: 'order', path: ROUND, n: 5, thing: 'blood', views: LOOPS }, { k: 'choose', bank: 'round', n: 2 }] },
       ] },
     { id: 'pulse', name: 'Your pulse', short: 'Pulse', band: 'y6', skill: 'The pulse', same: true,
-      line: 'Every time your heart pumps, you can feel a beat on the inside of your wrist, or on your neck. This is your pulse. When you run, your heart beats faster, because your muscles need more oxygen.',
+      line: 'Every time your heart pumps, you can feel a beat on the inside of your wrist, or on your neck. This is your pulse. We count it in beats per minute. When you run, your heart beats faster, because your muscles need more oxygen.',
       steps: [
         { note: 'What the pulse is', mix: [{ k: 'choose', bank: 'pulse', n: 3 }] },
         { note: 'Running and resting', mix: [{ k: 'choose', bank: 'pulse', n: 3 }, { k: 'choose', bank: 'faster', n: 3 }] },
       ] },
     // ---------- KS3 ----------
     { id: 'blood', name: 'What blood is made of', short: 'Blood', band: 'y7', skill: 'Blood cells', noJump: true,
-      line: 'Under a microscope, blood has red blood cells, white blood cells and tiny platelets, floating in a yellow liquid called plasma.',
+      line: 'Under a microscope, blood has red blood cells, white blood cells and tiny platelets, floating in a yellow liquid called plasma. Red blood cells carry oxygen. White blood cells fight germs. Platelets help a cut to stop bleeding. Plasma carries the cells, food and water.',
       steps: [
         { note: 'Find them: 2 glow', mix: [{ k: 'tap', pool: BLOOD_PARTS, n: 2, views: BV }] },
         { note: '4 labels, with faint guides', mix: [{ k: 'label', pool: BLOOD_PARTS, n: 4, guide: true, views: BV }, { k: 'tap', pool: BLOOD_PARTS, n: 3, views: BV }] },
         { note: 'Their jobs', mix: [{ k: 'job', pool: BLOOD_PARTS, n: 3, views: BV }, { k: 'jobTap', pool: BLOOD_PARTS, n: 3, views: BV }, { k: 'choose', bank: 'cells', n: 2 }] },
       ] },
-    { id: 'inside', name: 'Inside the heart', short: 'Inside', band: 'y8', skill: 'The heart\u2019s chambers and valves', noJump: true,
-      line: 'The heart has four chambers. The two at the top are the atria. The two at the bottom are the ventricles. The heart in the picture faces you, so its right side is on your left.',
+    { id: 'inside', name: 'Inside the heart', short: 'Inside', band: 'y8', skill: 'The heart\u2019s chambers', noJump: true,
+      line: 'The heart has four chambers. The two at the top are the atria. The right atrium collects blood from the body, and the left atrium collects blood from the lungs. The two at the bottom are the ventricles. The right ventricle pumps blood to the lungs, and the left ventricle pumps it to the whole body. The heart in the picture faces you, so its right side is on your left.',
       steps: [
         { note: 'Find the chambers: 2 glow', mix: [{ k: 'tap', pool: CHAMBERS, n: 2, views: HV }] },
         { note: '4 chambers, with faint guides', mix: [{ k: 'label', pool: CHAMBERS, n: 4, guide: true, views: HV }] },
+        { note: 'Their jobs', mix: [{ k: 'job', pool: CHAMBERS, n: 3, views: HV }, { k: 'tap', pool: CHAMBERS, n: 4, views: HV }] },
+      ] },
+    { id: 'tubes', name: 'The heart\u2019s tubes and valves', short: 'Tubes and valves', band: 'y8', skill: 'The heart\u2019s blood vessels and valves', noJump: true,
+      line: 'Four big blood vessels join the heart. The vena cava brings blood from the body. The pulmonary artery takes it to the lungs. The pulmonary vein brings it back from the lungs. The aorta takes it out to the body. Valves stop the blood flowing backwards.',
+      steps: [
+        { note: 'The tubes, with faint guides', mix: [{ k: 'label', pool: TUBES, n: 4, guide: true, views: HV }] },
         { note: 'The tubes and the valves', mix: [{ k: 'label', pool: TUBES, n: 4, views: HV }, { k: 'tap', pool: ['valves', 'aorta', 'venaCava', 'pulmonaryArtery'], n: 3, views: HV }] },
         // (the jobs are asked of the chambers and the valves only: "pumping blood to the lungs" and "carrying blood to
         // the lungs" side by side would be two right-sounding answers)

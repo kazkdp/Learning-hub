@@ -89,7 +89,30 @@
   /* ======================================================================
      A CHAPTER ON THE LADDER
      ====================================================================== */
-  const STAGES = CH.STAGES, TOP = STAGES.length;
+  /* Fair to the learner's key stage: a chapter's KS3 stages (Year 7 to 9) wait until the child has shown
+     upper-KS2 science, that is, has reached stage 5 of the heart chapter (its Year 6 stages done). Until then the
+     chapter ends at its last primary stage, Expert card and all, and its KS3 stages join by themselves later.
+     The heart chapter's own KS3 stages already come after its Year 6 ones; Cells and The whole body are all KS3
+     and open only after the heart chapter anyway (kit/curriculum.js prereqs). Progress already saved further on
+     is never taken away. */
+  const KS3 = ['y7', 'y8', 'y9'];
+  function progressOf(ch) {
+    try {
+      const st = window.Kit && Kit.rawStore ? Kit.rawStore() : null;
+      const raw = st && st.settings && st.settings['progress:science/human-body/' + ch + '.html'];
+      const d = raw && (raw.data && typeof raw.data === 'object' ? raw.data : raw);
+      return d ? { level: Number(d.level) || 0, expert: !!d.expert } : { level: 0, expert: false };
+    } catch (e) { return { level: 0, expert: false }; }
+  }
+  function chapterStages() {
+    const all = CH.STAGES;
+    const firstKs3 = all.findIndex((x) => KS3.indexOf(x.band) >= 0);
+    if (firstKs3 <= 0 || chId === 'heart') return all;
+    const heart = progressOf('heart'), own = progressOf(chId);
+    if (heart.expert || heart.level >= 5 || own.level > firstKs3) return all;
+    return all.slice(0, firstKs3);
+  }
+  const STAGES = chapterStages(), TOP = STAGES.length;
   const STG = [null].concat(STAGES);
   const ladder = Ladder.create({ stages: STAGES, words: CH.words });
   const S = {
@@ -720,6 +743,26 @@
     return it.sense ? it.sense.id : null;
   }
 
+  /* After a miss on a fact question, teach it again: the sentence of the stage's own line that fits the
+     question best ("Remember: ..."). Nothing new is said, only what the stage card taught. */
+  const STOP = ['what', 'which', 'does', 'this', 'that', 'they', 'them', 'there', 'with', 'from', 'into', 'your', 'have', 'when', 'where', 'look', 'part', 'parts', 'body', 'the', 'and', 'are', 'you', 'can', 'its', 'for', 'has', 'not', 'but', 'all', 'one', 'out', 'how', 'who', 'why', 'was', 'very', 'some', 'more', 'than', 'then', 'each', 'like', 'make', 'makes', 'only', 'also', 'both', 'it'];
+  const words = (t) => String(t).toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && STOP.indexOf(w) < 0).map((w) => w.replace(/([^su])s$/, '$1').replace(/e$/, ''));
+  function teachHint(it, answerWord) {
+    // this stage's line first, then the lines of the stages before it in the chapter (a check stage asks those)
+    let sents = [];
+    for (let n = it.stage; n >= 1; n--) sents = sents.concat((STG[n] && STG[n].line || '').match(/[^.!?]+[.!?]/g) || []);
+    // the sentence must hold a word of the answer (so it never points at a wrong fact); the question's words break ties
+    const ans = words(answerWord), qw = words(it.q ? it.q.q : '');
+    let best = '', score = 0;
+    sents.forEach((x) => {
+      if (/^\s*Use everything/.test(x)) return;
+      const w = words(x), a = ans.filter((k) => w.indexOf(k) >= 0).length;
+      const n = a ? a * 2 + qw.filter((k) => w.indexOf(k) >= 0).length : 0;
+      if (n > score) { score = n; best = x.trim(); }
+    });
+    return score ? 'Remember: ' + best : '';
+  }
+
   /* ---------- help that steps up (never the answer first) ---------- */
   function helpAfterMiss(labelId) {
     const it = current, m = S.misses;
@@ -749,7 +792,7 @@
       return;
     }
     if (it.kind === 'choose') {
-      if (m === 1) tip(it.q.tip || 'Read the question again, slowly.');
+      if (m === 1) tip(it.q.tip || teachHint(it, optionInfo(it.q.a).word) || 'Read the question again, slowly.');
       else if (m === 2) { const b = cardFor(it.q.a); if (b) b.classList.add('is-hint'); tip('Look at the card that glows.'); }
       else showAnswer();
       return;
@@ -766,7 +809,7 @@
       return;
     }
     // tap and name
-    if (m === 1) tip(where);
+    if (m === 1) tip((it.kind === 'job' && teachHint(it, AT.BY[it.target].name + ' ' + (AT.BY[it.target].job || ''))) || where);
     else if (m === 2) {
       if (it.kind === 'name' || it.kind === 'job') { const b = cardFor(it.target); if (b) b.classList.add('is-hint'); tip('Look at the card that glows.'); }
       else { const g = glowFor(it.target) || glow(it.target, 'choice'); g.setAttribute('class', 'glow hint'); tip('Look at the part that glows.'); }
@@ -994,10 +1037,12 @@
     function draw() {
       bar.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('is-on', b.dataset.view === view));
       const vb = viewBox(view, 'explore');
-      $('figure').innerHTML = A.svg(view, { tone });
+      $('figure').innerHTML = A.svg(view, { tone, flaps: true });
       const svg = $('figure').querySelector('svg');
       svg.setAttribute('viewBox', vb.join(' '));
       svg.addEventListener('pointerdown', (e) => {
+        const flap = e.target.closest && e.target.closest('.flap');
+        if (flap) { foldFlap(flap); return; }
         const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
         const p = pt.matrixTransform(svg.getScreenCTM().inverse());
         // a bone with a plain name and a science name: the plain name (the one met first) is said
@@ -1014,14 +1059,61 @@
       });
     }
     draw();
+
+    /* Lift the flap: a 2D fold on its top hinge. It squashes to the hinge, turns to its plain paper back,
+       and settles as a thin folded strip; tapped again, it folds back down. One thing moves; calm settings
+       (or reduced motion) make it instant. */
+    function foldFlap(g) {
+      if (g.dataset.busy) return;
+      const face = g.querySelector('.flap-face');
+      const opening = !g.classList.contains('is-open');
+      const calm = document.body.dataset.calm === 'true' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const FOLDED = 'scaleY(-0.04)';
+      g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 0';
+      const swap = () => {
+        g.classList.toggle('is-open', opening);
+        if (!face.dataset.front) face.dataset.front = face.getAttribute('fill');
+        face.setAttribute('fill', opening ? face.dataset.back : face.dataset.front);
+      };
+      const end = () => { g.style.transform = opening ? FOLDED : ''; delete g.dataset.busy; };
+      if (window.Kit && Kit.setting('readAloud') !== false) Kit.speak(opening ? 'Now you can see inside.' : 'The skin covers it again.');
+      if (calm || !g.animate) { swap(); end(); return; }
+      g.dataset.busy = '1';
+      const from = opening ? 'scaleY(1)' : FOLDED;
+      const a1 = g.animate([{ transform: from }, { transform: 'scaleY(0)' }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
+      a1.onfinish = () => {
+        swap();
+        const a2 = g.animate([{ transform: 'scaleY(0)' }, { transform: opening ? FOLDED : 'scaleY(1)' }], { duration: 320, easing: 'ease-out', fill: 'forwards' });
+        a2.onfinish = () => { end(); a1.cancel(); a2.cancel(); };
+      };
+    }
+    // A chapter opens when the one it builds on is far enough along (its prereqs in kit/curriculum.js), the same
+    // way the hub hides a locked page; a grown-up can open or hide any chapter in the Parent Report.
     const list = $('chapterList');
+    let store = null;
+    try { store = window.Kit && Kit.rawStore ? Kit.rawStore() : null; } catch (e) { store = null; }
+    let hidden = 0;
     Object.keys(window.BodyChapters || {}).forEach((k) => {
       const c = window.BodyChapters[k];
+      let open = true;
+      try {
+        if (store && window.Curriculum && Curriculum.chapterVisibility) {
+          const vis = Curriculum.chapterVisibility('science/human-body/' + k + '.html', store);
+          open = !vis || vis.status === 'active';
+        }
+      } catch (e) { open = true; }
+      if (!open) { hidden++; return; }
       const a = document.createElement('a');
       a.className = 'lh-btn lh-btn--primary chapter-btn';
       a.href = '?ch=' + encodeURIComponent(k);
       a.textContent = c.emoji + ' ' + c.title;
       list.appendChild(a);
     });
+    if (hidden) {
+      const p = document.createElement('p');
+      p.className = 'chapter-more';
+      p.textContent = 'More chapters open as you learn.';
+      list.appendChild(p);
+    }
   }
 })();

@@ -16,7 +16,7 @@
         { note: 'Which system? 3 choices', mix: [{ k: 'choose', bank: 'system3', n: 3 }] },
       ] },
     { id: 'together', name: 'Systems working together', short: 'Together', band: 'y8', skill: 'How the systems work together', noJump: true,
-      line: 'The systems need each other. The digestive system gives the blood food. The breathing system gives the blood oxygen. The circulatory system takes both to every cell, and the cells respire.',
+      line: 'The systems need each other. The digestive system gives the blood food. The breathing system gives the blood oxygen. The circulatory system takes both to every cell, and the cells respire. The muscles pull on the bones to move you, and the bones hold you up.',
       steps: [
         { note: 'Working together', mix: [{ k: 'choose', bank: 'together', n: 3 }] },
         { note: 'Working together, and which system', mix: [{ k: 'choose', bank: 'together', n: 3 }, { k: 'choose', bank: 'system3', n: 2 }] },

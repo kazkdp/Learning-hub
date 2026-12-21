@@ -90,6 +90,8 @@
   };
   A.addView('inside', {
     box: [136, 12, 228, 496],
+    // the skin of the chest and tummy, as a paper flap to lift (placeholder until the painted flap arrives)
+    flaps: [{ id: 'skin', label: 'Lift the skin to see inside', d: K.TORSO }],
     draw: drawInside,
     hits: {
       mouth: [{ c: [250, 124], r: 15 }],
