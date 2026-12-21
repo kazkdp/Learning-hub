@@ -26,9 +26,14 @@
   const CH = (window.BodyChapters || {})[chId];
 
   /* ---------- the picture box for each view: wide enough for labels on both sides ---------- */
-  function viewBox(view) {
+  // Puzzles with labels get room for them on both sides; every other puzzle shows the picture as big as it fits.
+  const LABEL_KINDS = ['label', 'missing', 'wrong', 'place'];
+  function viewBox(view, kind) {
     const b = A.box(view);
-    const w = b[2] * 1.9, x = b[0] - (w - b[2]) / 2;
+    if (kind && LABEL_KINDS.indexOf(kind) < 0) return b.slice();
+    // at least 1.9 times as wide; wider still when the screen has the room (the labels then sit clear of the body)
+    const f = fig(), room = f && f.clientHeight ? f.clientWidth / f.clientHeight : 0;
+    const w = Math.max(b[2] * 1.9, Math.min(b[2] * 3, b[3] * room * 0.98)), x = b[0] - (w - b[2]) / 2;
     return [x, b[1], w, b[3]];
   }
   const U = (view) => viewBox(view)[3] / 900;   // one "unit" of size in this view (front view = 1)
@@ -37,7 +42,10 @@
   const GROUP = { arm: 'arm', hand: 'arm', elbow: 'arm', shoulder: 'arm', wrist: 'arm', leg: 'leg', knee: 'leg', foot: 'leg', thigh: 'leg', shin: 'leg', ankle: 'leg', hip: 'leg', calf: 'leg', heel: 'leg',
     head: 'head', neck: 'head', ear: 'head', chest: 'body', tummy: 'body', back: 'body', bottom: 'body',
     eye: 'top', eyebrow: 'top', eyelash: 'top', forehead: 'top', nose: 'mid', cheek: 'mid', mouth: 'low', lips: 'low', teeth: 'low', chin: 'low',
-    finger: 'tip', nail: 'tip', thumb: 'side', knuckle: 'mid', palm: 'mid', toe: 'front', toenail: 'front', sole: 'under', heel2: 'back', ankle2: 'back' };
+    finger: 'tip', nail: 'tip', thumb: 'side', knuckle: 'mid', palm: 'mid', toe: 'front', toenail: 'front', sole: 'under', heel2: 'back', ankle2: 'back',
+    gums: 'inmouth', tongue: 'tongue', incisor: 'front', canine: 'corner', premolar: 'cheek', molar: 'cheek',
+    oesophagus: 'oesophagus', stomach: 'stomach', liver: 'liver', smallIntestine: 'small', largeIntestine: 'large', rectum: 'end', anus: 'end',
+    villus: 'villus', bloodVessel: 'blood' };
 
   // A part's area in its view (small parts are checked first when a tap could be two parts).
   function areaOf(view, id) {
@@ -122,6 +130,9 @@
     const it = { spec, stage: plan.stage, kind: spec.k, tone: S.tone };
     const view = it.view = pick(spec.views || ['front']);
     if (spec.k === 'sense' || spec.k === 'senseWord' || spec.k === 'scene') return makeSense(it);
+    if (spec.k === 'choose') return makeChoose(it);
+    if (spec.k === 'next') return makeNext(it);
+    if (spec.k === 'order') { it.seq = spec.path.slice(0, spec.n || spec.path.length); it.done = 0; it.stepMisses = 0; return it; }
     let pool = inView(view, spec.pool);
     if (spec.k === 'side') {
       it.target = pick(pool.filter((p) => p !== S.lastTarget).length ? pool.filter((p) => p !== S.lastTarget) : pool);
@@ -129,7 +140,7 @@
       S.lastTarget = it.target;
       return it;
     }
-    if (spec.k === 'label' || spec.k === 'missing' || spec.k === 'wrong') return makeLabels(it, pool);
+    if (spec.k === 'label' || spec.k === 'missing' || spec.k === 'wrong' || spec.k === 'place') return makeLabels(it, pool);
     const others = pool.filter((p) => p !== S.lastTarget);
     it.target = pick(others.length ? others : pool);
     S.lastTarget = it.target;
@@ -139,12 +150,45 @@
       if (spec.near) { const near = rest.filter((p) => GROUP[p] === GROUP[it.target]); rest = shuffle(near).concat(shuffle(rest.filter((p) => near.indexOf(p) < 0))); }
       else rest = shuffle(rest);
       const chosen = [it.target];
-      for (const p of rest) { if (chosen.length >= spec.n) break; if (it.kind !== 'tap' || chosen.every((c) => !overlaps(view, c, p))) chosen.push(p); }
+      // jobs: every choice has a different job ("crush and grind" is the job of two kinds of teeth)
+      const jobOK = (p) => !(it.kind === 'job' || it.kind === 'jobTap') || (AT.BY[p].job && chosen.every((c) => AT.BY[c].job !== AT.BY[p].job));
+      if (it.kind === 'job' || it.kind === 'jobTap') rest = rest.filter((p) => AT.BY[p].job);
+      for (const p of rest) { if (chosen.length >= spec.n) break; if (jobOK(p) && ((it.kind !== 'tap' && it.kind !== 'jobTap') || chosen.every((c) => !overlaps(view, c, p)))) chosen.push(p); }
+      if (it.kind === 'job' || it.kind === 'jobTap') rest = rest.filter(jobOK);
       for (const p of rest) { if (chosen.length >= spec.n) break; if (chosen.indexOf(p) < 0) chosen.push(p); }
       it.choices = shuffle(chosen);
     } else it.choices = pool.slice();
     return it;
   }
+  // A question from the chapter's question bank (CH.BANKS): a picture, a question, 2 to 4 answers.
+  function makeChoose(it) {
+    const bank = CH.BANKS[it.spec.bank];
+    const others = bank.filter((q) => q.q !== S.lastTarget);
+    const q = pick(others.length ? others : bank);
+    S.lastTarget = q.q;
+    it.q = q;
+    const n = Math.min(it.spec.n || q.opts.length, q.opts.length);
+    it.options = shuffle([q.a].concat(shuffle(q.opts.filter((o) => o !== q.a)).slice(0, n - 1)));
+    return it;
+  }
+  // Where does the food go next? The food is in one part; the answer is the next part on the path.
+  function makeNext(it) {
+    const path = it.spec.path, last = path.length - 2;
+    const starts = []; for (let i = 0; i <= last; i++) if (path[i] !== S.lastTarget) starts.push(i);
+    const i = pick(starts.length ? starts : [0]);
+    it.cur = path[i]; it.target = path[i + 1]; S.lastTarget = it.cur;
+    const rest = shuffle(path.filter((p) => p !== it.cur && p !== it.target));
+    it.options = shuffle([it.target].concat(rest.slice(0, (it.spec.n || 2) - 1)));
+    return it;
+  }
+  // The words and small pictures for an answer: a part of the body, 'out', or one of the chapter's own (CH.OPTS).
+  function optionInfo(id) {
+    if (CH.OPTS && CH.OPTS[id]) return CH.OPTS[id];
+    if (id === 'out') return { word: 'out of the body, when you go to the toilet' };
+    return { word: AT.word(id), crop: AT.CROPS[id] ? id : null };
+  }
+  const optPic = (o, tone) => o.crop ? cropSvg(o.crop, tone) : (o.pic ? '<span class="emoji-pic small" aria-hidden="true">' + o.pic + '</span>' : '');
+
   function makeSense(it) {
     const spec = it.spec;
     let sense;
@@ -189,7 +233,9 @@
       it.wrongAt = pick(it.labels).id;
       const shown = it.labels.map((l) => l.id);
       const others = pool.filter((p) => shown.indexOf(p) < 0 && GROUP[p] !== GROUP[it.wrongAt]);
-      it.wrongWord = others.length ? pick(others) : pick(AT.PARTS.filter((p) => shown.indexOf(p.id) < 0)).id;
+      // the wrong word is another part of the same picture (never a word from somewhere else on the body)
+      const samePic = Object.keys(A.hits(it.view)).filter((p) => AT.BY[p] && shown.indexOf(p) < 0 && AT.BY[p].band === AT.BY[it.wrongAt].band);
+      it.wrongWord = others.length ? pick(others) : samePic.length ? pick(samePic) : pick(AT.PARTS.filter((p) => shown.indexOf(p.id) < 0)).id;
     }
     return it;
   }
@@ -207,7 +253,8 @@
     $('cards').innerHTML = ''; $('cards').className = 'cards';
     $('tip').textContent = '';
     drawFigure(it);
-    const say = { tap: tapItem, name: nameItem, sense: senseItem, senseWord: senseWordItem, scene: sceneItem, label: labelItem, missing: missingItem, wrong: wrongItem, side: sideItem }[it.kind](it);
+    const say = { tap: tapItem, name: nameItem, sense: senseItem, senseWord: senseWordItem, scene: sceneItem, label: labelItem, missing: missingItem, wrong: wrongItem, side: sideItem,
+      job: jobItem, jobTap: jobTapItem, next: nextItem, order: orderItem, place: labelItem, choose: chooseItem }[it.kind](it);
     setPrompt(say.text, say.pic);
     if (!demo) {
       if (coach.guard) coach.guard.startItem();
@@ -223,6 +270,13 @@
   }
   function drawFigure(it) {
     fig().className = '';
+    if (it.kind === 'choose') {
+      const q = it.q;
+      fig().className = 'is-quiet';
+      fig().innerHTML = '<div class="big-pic" aria-hidden="true">' + (q.crop ? cropSvg(q.crop, it.tone).replace('class="crop-svg"', 'class="crop-svg wide"')
+        : q.view ? A.svg(q.view, { tone: it.tone }).replace('class="body-svg"', 'class="crop-svg wide"') : '<span class="big-emoji">' + (q.pic || '') + '</span>') + '</div>';
+      return;
+    }
     if (it.kind === 'sense' || it.kind === 'scene' || it.kind === 'senseWord') {
       // The senses: one big picture of the thing (or of the part), nothing else (the cards are the choices).
       fig().className = 'is-quiet';
@@ -230,8 +284,11 @@
         : '<span class="big-emoji">' + (it.kind === 'scene' ? it.scene.pic : it.sense.pic) + '</span>') + '</div>';
       return;
     }
-    const vb = viewBox(it.view);
-    fig().innerHTML = A.svg(it.view, { tone: it.tone });
+    const vb = viewBox(it.view, it.kind);
+    const opts = { tone: it.tone };
+    if (it.kind === 'place') opts.hide = it.labels.map((l) => l.id);
+    if (it.kind === 'next' && A.foodAt) opts.food = A.foodAt[it.cur];
+    fig().innerHTML = A.svg(it.view, opts);
     const svg = svgEl();
     svg.setAttribute('viewBox', vb.join(' '));
     svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
@@ -263,7 +320,7 @@
   function sideItem(it) {
     glow(it.target, 'choice');
     if (it.spec.remind) {
-      const vb = viewBox(it.view), u = labelUnit();
+      const vb = viewBox(it.view, it.kind), u = labelUnit();
       // a reminder beside the body: which side is the body's own left (it faces you, so its left is on your right)
       const y = 760, fs = 26 * u, back = it.view === 'back';
       const note = (x, words) => '<text x="' + x + '" y="' + y + '" font-size="' + fs + '" text-anchor="' + (x > 250 ? 'start' : 'end') + '">' + words + '</text>';
@@ -274,9 +331,42 @@
   }
   function nameItem(it) {
     glow(it.target, 'target');
-    const words = it.choices.map((id) => AT.BY[id].name);
-    it.choices.forEach((id) => addCard({ word: AT.BY[id].name, id, onTap: () => answerCard(id === it.target, id) }));
-    return { text: 'What is this part called?', voice: 'What is this part called? ' + words.join(', or ') + '?' };
+    const teeth = AT.BY[it.target].teeth;
+    const w = (id) => teeth ? AT.word(id) : AT.BY[id].name;
+    it.choices.forEach((id) => addCard({ word: w(id), id, onTap: () => answerCard(id === it.target, id) }));
+    const q = teeth ? 'What are these teeth called?' : 'What is this part called?';
+    return { text: q, voice: q + ' ' + it.choices.map(w).join(', or ') + '?' };
+  }
+  // What does it do? The part glows; the cards are jobs.
+  function jobItem(it) {
+    glow(it.target, 'target');
+    it.choices.forEach((id) => addCard({ word: AT.BY[id].job, id, onTap: () => answerCard(id === it.target, id) }));
+    $('cards').classList.add('is-long');
+    const q = AT.BY[it.target].teeth ? 'What do these teeth do?' : 'What does this part do?';
+    return { text: q, voice: q + ' ' + it.choices.map((id) => AT.BY[id].job).join('. Or, ') + '?' };
+  }
+  // Which part does this job? Tap it.
+  function jobTapItem(it) {
+    if (it.spec.n > 0) it.choices.forEach((id) => glow(id, 'choice'));
+    return { text: AT.jobQuestion(it.target) + (AT.BY[it.target].teeth ? ' Tap one of them.' : ' Tap it.') };
+  }
+  function nextItem(it) {
+    glow(it.cur, 'found');
+    it.options.forEach((id) => addCard({ word: optionInfo(id).word, id, onTap: () => answerCard(id === it.target, id) }));
+    if (it.options.indexOf('out') >= 0) $('cards').classList.add('is-long');
+    const t = 'The food is in the ' + AT.BY[it.cur].name + '. Where does it go next?';
+    return { text: t, voice: t + ' ' + it.options.map((id) => optionInfo(id).word).join(', or ') + '?' };
+  }
+  function orderItem(it) {
+    shuffle(it.seq).forEach((id) => addCard({ word: optionInfo(id).word, id, order: true, onTap: (b) => orderTap(id, b) }));
+    if (it.seq.indexOf('out') >= 0) $('cards').classList.add('is-long');
+    return { text: 'Put the food\u2019s journey in order. Tap the parts, first to last.', voice: 'Put the food\u2019s journey in order. Tap the parts, from the first to the last.' };
+  }
+  function chooseItem(it) {
+    const q = it.q;
+    it.options.forEach((id) => { const o = optionInfo(id); addCard({ word: o.word, pic: optPic(o, it.tone), id, onTap: () => answerCard(id === q.a, id) }); });
+    if (it.options.some((id) => optionInfo(id).word.length > 22)) $('cards').classList.add('is-long');
+    return { text: q.q, voice: q.say || (q.q + ' ' + it.options.map((id) => optionInfo(id).word).join('. Or, ') + '?') };
   }
   function senseItem(it) {
     const s = it.sense;
@@ -299,7 +389,7 @@
   }
   function drawHelpers() { /* the big picture is drawn in drawFigure */ }
   function cropSvg(part, tone) {
-    const c = AT.CROPS[part];
+    const c = typeof part === 'string' ? AT.CROPS[part] : part;
     return A.svg(c.view, { tone }).replace(/viewBox="[^"]*"/, 'viewBox="' + c.box.join(' ') + '"').replace('class="body-svg"', 'class="crop-svg"');
   }
 
@@ -312,7 +402,7 @@
     return fontPx / (26 * a);
   }
   function labelGeometry(it) {
-    const u = labelUnit(), vb = viewBox(it.view);
+    const u = labelUnit(), vb = viewBox(it.view, it.kind);
     const mid = it.view === 'foot' ? 280 : (it.view === 'hand' || it.view === 'palm' ? 210 : 250);
     const colL = vb[0] + vb[2] * 0.03, colR = vb[0] + vb[2] * 0.97;
     const sides = { L: [], R: [] };
@@ -347,6 +437,7 @@
     it.placed = {};
     let s = '';
     it.labels.forEach((l) => {
+      if (it.kind === 'place') { s += dotSvg(l, u); return; }   // the part's place: its ghost and a dot on it
       if (it.spec.guide) s += '<g class="guide">' + tagSvg(l, AT.BY[l.id].name, u) + '</g>';
       else s += '<line x1="' + l.at[0] + '" y1="' + l.at[1] + '" x2="' + (l.side === 'L' ? l.tx + 70 * u : l.tx - 70 * u) + '" y2="' + l.ty + '" class="tag-line faint" vector-effect="non-scaling-stroke"/>';
       s += dotSvg(l, u);
@@ -354,6 +445,7 @@
     layer('marks').innerHTML = s;
     shuffle(it.labels).forEach((l) => addCard({ word: AT.BY[l.id].name, id: l.id, label: true, onTap: (btn) => pickLabel(l.id, btn) }));
     $('cards').classList.add('is-labels');
+    if (it.kind === 'place') return { text: 'Put each part in its place.', voice: 'Put each part in its place. Tap a name, then tap its place on the body.' };
     return { text: 'Put the names on the picture.', voice: 'Put the names on the picture. Tap a name, then tap its dot.' };
   }
   function missingItem(it) {
@@ -391,7 +483,7 @@
     // Picking up a name to place is not an answer, so the tap guard only watches where it is put (the dot).
     b.addEventListener('click', () => {
       if (S.demo && !c.fromDemo) return;
-      if (c.label ? (S.paused || S.solved) : !canTap('c' + c.id)) return;
+      if ((c.label || c.order) ? (S.paused || S.solved || S.demo) : !canTap('c' + c.id)) return;
       c.onTap(b);
     });
     $('cards').appendChild(b);
@@ -412,7 +504,7 @@
     if (!current || S.solved || S.paused) return;
     if (S.demo) return;
     const p = svgPoint(e), it = current;
-    if (it.kind === 'tap') {
+    if (it.kind === 'tap' || it.kind === 'jobTap') {
       const order = bySize(it.view, it.choices);
       const id = A.partAt(it.view, p.x, p.y, order);
       if (!id) return;   // a tap on nothing we asked about: nothing happens
@@ -424,9 +516,9 @@
       const side = A.sideOf(it.view, p.x);
       if (!canTap('s' + side)) return;
       if (side === it.side) right({ x: p.x, y: p.y }); else wrongSide(side);
-    } else if (it.kind === 'label') {
-      const dot = e.target.closest && e.target.closest('.dot');
-      if (dot && S.picked) placeLabel(dot.dataset.part);
+    } else if (it.kind === 'label' || it.kind === 'place') {
+      const dot = e.target.closest && (e.target.closest('.dot') || e.target.closest('.organ.ghost'));
+      if (dot && S.picked) placeLabel(dot.dataset.part || dot.dataset.organ);
     }
   }
 
@@ -435,7 +527,7 @@
     S.solved = true;
     clearTimeout(S.idleTimer);
     const it = current;
-    if (it.kind === 'tap' || it.kind === 'side') {
+    if (it.kind === 'tap' || it.kind === 'side' || it.kind === 'jobTap') {
       const g = glowFor(it.target); if (g) g.setAttribute('class', 'glow found');
       if (it.kind === 'side') {
         layer('glows').innerHTML = '';
@@ -444,7 +536,8 @@
       }
       nudgePart(it.target);
     }
-    if (it.kind === 'name' || it.kind === 'missing') { const g = glowFor(it.target); if (g) g.setAttribute('class', 'glow found'); }
+    if (it.kind === 'name' || it.kind === 'missing' || it.kind === 'job') { const g = glowFor(it.target); if (g) g.setAttribute('class', 'glow found'); }
+    if (it.kind === 'next') moveFood(it.target);
     if (it.kind === 'missing') fillGap();
     if (S.demo) return;
     const res = coach.guard ? coach.guard.finishItem(!S.missed) : { ms: null, impulsive: false };
@@ -456,7 +549,10 @@
     sound('right');
     const words = S.missed ? 'That\u2019s it.' : pick(['Well done!', 'That\u2019s it.', 'Yes!']);
     $('tip').textContent = (out && out.note) ? out.note : words;
-    coach.say(S.missed ? words : (it.kind === 'name' || it.kind === 'missing' ? AT.BY[it.target || it.gap].name + '. ' + words : words));
+    const said = it.kind === 'name' || it.kind === 'missing' ? AT.BY[it.target || it.gap].name + '. '
+      : it.kind === 'next' ? cap(optionInfo(it.target).word) + '. ' : it.kind === 'choose' && it.q.after ? it.q.after + ' ' : '';
+    if (it.kind === 'choose' && it.q.after) $('tip').textContent = it.q.after;
+    coach.say(S.missed ? words : said + words);
     coach.updatePanel();
     S.nextTimer = setTimeout(() => { if (!S.paused) next(); }, 2200);
   }
@@ -530,8 +626,8 @@
       it.placed[id] = true;
       sound('tick');
       const l = it.labels.find((x) => x.id === id), u = it.u;
-      const g = document.createElementNS(NS, 'g'); g.innerHTML = tagSvg(l, AT.BY[id].name, u, 'placed');
-      layer('marks').appendChild(g.firstChild);
+      if (it.kind === 'place') unGhost(id);
+      else { const g = document.createElementNS(NS, 'g'); g.innerHTML = tagSvg(l, AT.BY[id].name, u, 'placed'); layer('marks').appendChild(g.firstChild); }
       const d = layer('marks').querySelector('.dot[data-part="' + id + '"]'); if (d) d.classList.add('done');
       const gd = layer('marks').querySelector('.guide [data-part="' + id + '"]'); if (gd) gd.parentNode.remove();
       if (btn) { btn.classList.add('is-used'); btn.disabled = true; }   // its place stays: the other names don't move
@@ -550,11 +646,52 @@
     helpAfterMiss(id);
   }
 
+  function unGhost(id) { const o = svgEl() && svgEl().querySelector('.organ[data-organ="' + id + '"]'); if (o) o.setAttribute('class', 'organ placed-organ'); }
+  // The food moves on to the next part (or leaves the body): the answer is the reward.
+  function moveFood(to) {
+    const dot = svgEl() && svgEl().querySelector('.food-dot circle'); if (!dot) return;
+    const at = A.foodAt[to];
+    if (!at) { dot.parentNode.classList.add('gone'); return; }
+    dot.parentNode.style.transform = 'translate(' + (at[0] - dot.cx.baseVal.value) + 'px,' + (at[1] - dot.cy.baseVal.value) + 'px)';
+    const g = glowFor(current.cur); if (g) g.remove();
+    glow(to, 'found');
+  }
+  // Put it in order: each right tap numbers the card and lights the part on the body.
+  function orderTap(id, btn) {
+    const it = current;
+    if (id === it.seq[it.done]) {
+      it.done++; it.stepMisses = 0;
+      btn.classList.add('is-right'); btn.disabled = true;
+      btn.insertAdjacentHTML('afterbegin', '<span class="order-no">' + it.done + '</span>');
+      $('cards').querySelectorAll('.answer-card').forEach((b) => b.classList.remove('is-hint'));
+      sound('tick');
+      if (A.hits(it.view)[id]) glow(id, 'found');
+      $('tip').textContent = '';
+      if (it.done === it.seq.length) right();
+      return;
+    }
+    if (coach.guard) coach.guard.recordMiss('o' + id);
+    firstMiss('order: ' + id + ' at ' + (it.done + 1));
+    S.misses++; it.stepMisses++;
+    sound('soft'); wobble(btn);
+    const prev = it.done ? optionInfo(it.seq[it.done - 1]).word : '';
+    if (it.stepMisses === 1) tip(it.done ? 'Where does the food go after the ' + prev + '?' : 'Where does the food go in first?');
+    else if (it.stepMisses === 2) { const b = cardFor(it.seq[it.done]); if (b) b.classList.add('is-hint'); tip('Look at the name that glows.'); }
+    else { S.support = 'assisted'; const b = cardFor(it.seq[it.done]); if (b) orderTap(it.seq[it.done], b); }
+  }
+  // The id of the right card, for the help and the demo.
+  function answerId(it) {
+    if (it.kind === 'name' || it.kind === 'job' || it.kind === 'next') return it.target;
+    if (it.kind === 'missing') return it.gap;
+    if (it.kind === 'choose') return it.q.a;
+    return it.sense ? it.sense.id : null;
+  }
+
   /* ---------- help that steps up (never the answer first) ---------- */
   function helpAfterMiss(labelId) {
     const it = current, m = S.misses;
     const where = it.target && AT.BY[it.target] ? AT.BY[it.target].where : '';
-    if (it.kind === 'label') {
+    if (it.kind === 'label' || it.kind === 'place') {
       const p = AT.BY[labelId];
       if ((S.labelMisses || 0) === 1) { tip(p.where); return; }
       const d = layer('marks').querySelector('.dot[data-part="' + labelId + '"]'); if (d) d.classList.add('hint');
@@ -573,6 +710,18 @@
       else showAnswer();
       return;
     }
+    if (it.kind === 'next') {
+      if (m === 1) tip('Follow the tube from the ' + AT.BY[it.cur].name + '. Food goes through one part after another.');
+      else if (m === 2) { const b = cardFor(it.target); if (b) b.classList.add('is-hint'); tip('Look at the card that glows.'); }
+      else showAnswer();
+      return;
+    }
+    if (it.kind === 'choose') {
+      if (m === 1) tip(it.q.tip || 'Read the question again, slowly.');
+      else if (m === 2) { const b = cardFor(it.q.a); if (b) b.classList.add('is-hint'); tip('Look at the card that glows.'); }
+      else showAnswer();
+      return;
+    }
     if (it.kind === 'missing') {
       if (m === 1) tip(AT.BY[it.gap].where);
       else if (m === 2) { const b = cardFor(it.gap); if (b) b.classList.add('is-hint'); glow(it.gap, 'hint'); tip('Look at the part that glows.'); }
@@ -587,7 +736,7 @@
     // tap and name
     if (m === 1) tip(where);
     else if (m === 2) {
-      if (it.kind === 'name') { const b = cardFor(it.target); if (b) b.classList.add('is-hint'); tip('Look at the card that glows.'); }
+      if (it.kind === 'name' || it.kind === 'job') { const b = cardFor(it.target); if (b) b.classList.add('is-hint'); tip('Look at the card that glows.'); }
       else { const g = glowFor(it.target) || glow(it.target, 'choice'); g.setAttribute('class', 'glow hint'); tip('Look at the part that glows.'); }
     } else showAnswer();
   }
@@ -596,8 +745,9 @@
   function showAnswer() {
     S.support = 'assisted';
     const it = current;
-    if (it.kind === 'name' || it.kind === 'sense' || it.kind === 'scene' || it.kind === 'senseWord' || it.kind === 'missing') {
-      const id = it.kind === 'name' ? it.target : (it.kind === 'missing' ? it.gap : it.sense.id);
+    const cardId = answerId(it);
+    if (cardId) {
+      const id = cardId;
       const b = cardFor(id);
       if (b) { b.classList.add('is-hint'); coach.point(b, coach.demo.token, null).then(() => { coach.hideFinger(); answerCard(true, id); }); }
       return;
@@ -614,7 +764,7 @@
       if (coach.guard) coach.guard.noteHint();
       coach.say(text);
       const it = current;
-      if (it.kind === 'tap' || it.kind === 'side') layer('glows').querySelectorAll('.glow.choice').forEach((g) => { g.classList.remove('pulse'); void g.getBBox(); g.classList.add('pulse'); });
+      if (it.kind === 'tap' || it.kind === 'side' || it.kind === 'jobTap') layer('glows').querySelectorAll('.glow.choice').forEach((g) => { g.classList.remove('pulse'); void g.getBBox(); g.classList.add('pulse'); });
       else $('cards').querySelectorAll('.answer-card:not(.is-greyed)').forEach((b) => coach.pulse(b));
     }, 9000);
   }
@@ -674,11 +824,19 @@
     if (tok !== coach.demo.token) return;
     const sh = coach.shellRect();
     coach.showFinger(sh.width / 2, sh.height * 0.8);
-    if (it.kind === 'tap' || it.kind === 'side') {
-      const g = it.kind === 'side' ? glow(it.target, 'choice', it.side) : glowFor(it.target);
+    if (it.kind === 'tap' || it.kind === 'side' || it.kind === 'jobTap') {
+      const g = it.kind === 'side' ? glow(it.target, 'choice', it.side) : (glowFor(it.target) || glow(it.target, 'choice'));
       await coach.point(g || fig(), tok, null);
       right();
-    } else if (it.kind === 'label') {
+    } else if (it.kind === 'order') {
+      for (const id of it.seq) {
+        if (tok !== coach.demo.token) return;
+        const b = cardFor(id);
+        await coach.point(b, tok, optionInfo(id).word);
+        S.demo = false; S.paused = false; orderTapDemo(id, b); S.demo = true; S.paused = true;
+        await coach.wait(400, tok);
+      }
+    } else if (it.kind === 'label' || it.kind === 'place') {
       for (const l of it.labels) {
         if (tok !== coach.demo.token) return;
         const b = cardFor(l.id);
@@ -696,12 +854,13 @@
       const t = g.querySelector('text'); if (t) t.textContent = AT.BY[it.wrongAt].name;
       g.setAttribute('class', 'tag fixed');
     } else {
-      const id = it.kind === 'name' ? it.target : (it.kind === 'missing' ? it.gap : it.sense.id);
+      const id = answerId(it);
       const b = cardFor(id);
       await coach.point(b, tok, b.querySelector('.card-word').textContent);
       b.classList.add('is-right');
       if (it.kind === 'missing') fillGap();
-      const g = glowFor(it.target); if (g) g.setAttribute('class', 'glow found');
+      if (it.kind === 'next') moveFood(it.target);
+      else { const g = it.target && glowFor(it.target); if (g) g.setAttribute('class', 'glow found'); }
     }
     if (tok !== coach.demo.token) return;
     coach.hideFinger();
@@ -713,12 +872,19 @@
     coach.say('That\u2019s how you do it. Now it\u2019s your turn!');
     $('turnBtn').classList.add('visible');
   }
+  // The same as a right tap in the order, without stars (the demo).
+  function orderTapDemo(id, btn) {
+    const it = current; it.done++;
+    btn.classList.add('is-right'); btn.disabled = true;
+    btn.insertAdjacentHTML('afterbegin', '<span class="order-no">' + it.done + '</span>');
+    if (A.hits(it.view)[id]) glow(id, 'found');
+  }
   // The same as placing a label, without stars (the demo).
   function placeLabelDemo(id) {
     const it = current, l = it.labels.find((x) => x.id === id), u = it.u;
     it.placed[id] = true;
-    const g = document.createElementNS(NS, 'g'); g.innerHTML = tagSvg(l, AT.BY[id].name, u, 'placed');
-    layer('marks').appendChild(g.firstChild);
+    if (it.kind === 'place') unGhost(id);
+    else { const g = document.createElementNS(NS, 'g'); g.innerHTML = tagSvg(l, AT.BY[id].name, u, 'placed'); layer('marks').appendChild(g.firstChild); }
     const d = layer('marks').querySelector('.dot[data-part="' + id + '"]'); if (d) d.classList.add('done');
     const gd = layer('marks').querySelector('.guide [data-part="' + id + '"]'); if (gd) gd.parentNode.remove();
     const b = cardFor(id); if (b) { b.classList.add('is-used'); b.disabled = true; }
@@ -737,7 +903,8 @@
      ====================================================================== */
   function explorer() {
     document.body.classList.add('is-explorer');
-    const views = [['front', 'Front'], ['back', 'Back'], ['face', 'Face'], ['hand', 'Hand'], ['palm', 'Palm'], ['foot', 'Foot']];
+    const views = [['front', 'Front'], ['back', 'Back'], ['face', 'Face'], ['hand', 'Hand'], ['palm', 'Palm'], ['foot', 'Foot'], ['inside', 'Inside'], ['mouth', 'Mouth'], ['teeth', 'Teeth']]
+      .filter(([v]) => A.box(v));
     let view = 'front', tone = 0;
     const bar = $('viewBar');
     views.forEach(([v, name]) => {
@@ -750,7 +917,7 @@
     bar.appendChild(tb);
     function draw() {
       bar.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('is-on', b.dataset.view === view));
-      const vb = viewBox(view);
+      const vb = viewBox(view, 'explore');
       $('figure').innerHTML = A.svg(view, { tone });
       const svg = $('figure').querySelector('svg');
       svg.setAttribute('viewBox', vb.join(' '));

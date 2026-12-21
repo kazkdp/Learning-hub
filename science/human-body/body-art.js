@@ -7,7 +7,8 @@
    LEFT side is on the viewer's RIGHT (x > 250), as in every science book.
    Each part the app asks about has a name (atlas.js) and, per view, a tap area and a label point here.
 
-   BodyArt.svg(view, opts) -> an <svg> string. view: 'front' | 'back' | 'face' | 'hand' | 'palm' | 'foot'.
+   BodyArt.svg(view, opts) -> an <svg> string. view: 'front' | 'back' | 'face' | 'hand' | 'palm' | 'foot', or a view
+   another file added with BodyArt.addView ('inside', 'mouth', 'teeth', 'toothkinds', 'jaws', 'villi': inside-art.js).
    opts: { tone: 0..3 (skin tone), glow: [partIds], dim: bool, extra: svg string drawn on top }
    BodyArt.hits(view)   -> { partId: [shapes] } shapes are {c:[x,y],r} circles or {p:[[x,y]...]} polygons
    BodyArt.anchor(view, partId) -> [x, y] where a label line points
@@ -367,6 +368,7 @@
     else if (view === 'hand') inner = handClose(T, false);
     else if (view === 'palm') inner = handClose(T, true);
     else if (view === 'foot') inner = footClose(T);
+    else if (EXTRA[view]) inner = EXTRA[view](T, opts);
     return '<svg class="body-svg" viewBox="' + b.join(' ') + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A drawing of a body">' +
       '<g class="skin">' + inner + '</g><g class="glows"></g><g class="marks"></g>' + (opts.extra || '') + '</svg>';
   }
@@ -394,9 +396,19 @@
       : '<path d="' + smooth(sh.p, true) + '" ' + attrs + '/>').join('');
   }
 
+  // More pictures (the inside of the body, the mouth, the teeth…) are added by other files in this folder:
+  // BodyArt.addView(name, { box, hits, anchors, draw(T, opts) -> svg string }).
+  const EXTRA = {};
+  function addView(name, v) {
+    BOX[name] = v.box; HITS[name] = v.hits || {}; ANCHORS[name] = v.anchors || {}; EXTRA[name] = v.draw;
+    window.BodyArt.views = Object.keys(BOX);
+  }
+
   window.BodyArt = {
-    TONES, svg, partAt, shapeSvg, sideOf, inShape,
+    TONES, svg, partAt, shapeSvg, sideOf, inShape, addView,
     hits: v => HITS[v] || {}, anchor: (v, id) => (ANCHORS[v] || {})[id], box: v => BOX[v],
-    views: Object.keys(BOX)
+    views: Object.keys(BOX),
+    // the drawing helpers, for the files that add views
+    kit: { smooth, line, seg, bodySkin, face }
   };
 })();

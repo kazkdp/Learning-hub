@@ -64,7 +64,8 @@
     min-height: 64px; min-width: 120px; padding: 8px 22px; border-radius: 18px;
     font-size: clamp(1.2rem, 2.4vw, 1.45rem); font-weight: 700; font-family: inherit;
     background: #fff; color: var(--ink); border: 2.5px solid var(--line);
-    display: inline-flex; flex-direction: column; gap: 4px; line-height: 1.1;
+    display: inline-flex; flex-direction: column; gap: 4px; line-height: 1.15;
+    white-space: normal; text-align: center; max-width: 100%;
   }
   .answer-card.has-pic { min-width: 132px; padding: 10px 14px; }
   .answer-card .card-pic { display: block; }
@@ -101,10 +102,15 @@
     .app-shell { padding: 6px 10px 8px; gap: 6px 12px; }
     .prompt { min-height: 44px; }
     #promptText { font-size: 1.15rem; }
-    .answer-card.lh-btn { min-height: 52px; padding: 6px 14px; font-size: 1.1rem; }
+    .answer-card.lh-btn, .cards.is-labels .answer-card.lh-btn { min-height: 52px; min-width: 0; padding: 6px 14px; font-size: 1.05rem; }
     .answer-card.has-pic { min-width: 118px; min-height: 50px; padding: 4px 10px; flex-direction: row; gap: 8px; }
     .answer-card .card-pic .crop-svg { width: 50px; height: 36px; }
     .emoji-pic { font-size: 2rem; }
+  }
+  /* a phone on its side: give the cards half the width, so long lists fit two to a row */
+  @media (max-height: 460px) and (min-aspect-ratio: 5/4) {
+    .app-shell { grid-template-columns: minmax(0, 1fr) minmax(240px, 50%); }
+    .cards { gap: 8px; }
   }
 
   /* ---------- the body picture ---------- */
@@ -140,6 +146,19 @@
   .dot.still, .dot.gap { pointer-events: none; }
   .dot.still .dot-mark, .dot.gap .dot-mark { fill: #6B7480; stroke: #6B7480; }
   .dot.gap .dot-mark { fill: var(--amber); stroke: var(--amber); }
+  /* the inside of the body */
+  .organ.ghost > * { fill: rgba(255, 255, 255, 0.55) !important; stroke: #8a929c !important; stroke-dasharray: 6 5; stroke-width: 2.5 !important; }
+  .organ.ghost { cursor: pointer; }
+  .organ.ghost > path[fill="none"] { fill: none !important; }
+  .organ.placed-organ { animation: fadeIn 0.5s ease; }
+  .food-dot { transition: transform 0.9s ease, opacity 0.6s ease; }
+  .food-dot.gone { opacity: 0; }
+  .answer-card .order-no {
+    display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--green); color: #fff; font-size: 1rem; margin-bottom: 2px;
+  }
+  .cards.is-long .answer-card.lh-btn { max-width: 420px; white-space: normal; text-align: center; line-height: 1.25; font-size: clamp(1.05rem, 2vw, 1.2rem); }
+  .big-pic .crop-svg.wide { width: min(90%, 520px); }
   .side-note text { fill: var(--soft); font-weight: 700; font-family: 'Quicksand', system-ui, sans-serif; }
   .explore-tag text { fill: var(--ink); font-weight: 700; font-family: 'Quicksand', system-ui, sans-serif; }
   #figure.is-quiet { pointer-events: none; align-items: center; }
@@ -324,13 +343,16 @@
 <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
 <script src="../kit/hub-core.js?v=6"></script>
 <script src="../kit/kit.js?v=23"></script>
-<script src="../kit/curriculum.js?v=17"></script>
+<script src="../kit/curriculum.js?v=18"></script>
 <script src="../kit/guard.js?v=1"></script>
 <script src="../kit/ladder.js?v=7"></script>
 <script src="../kit/coach.js?v=7"></script>
-<script src="human-body/body-art.js?v=1"></script>
-<script src="human-body/atlas.js?v=1"></script>
+<script src="human-body/body-art.js?v=2"></script>
+<script src="human-body/inside-art.js?v=1"></script>
+<script src="human-body/atlas.js?v=2"></script>
 <script src="human-body/ch-outside.js?v=1"></script>
-<script src="human-body/game.js?v=1"></script>
+<script src="human-body/ch-teeth.js?v=1"></script>
+<script src="human-body/ch-food.js?v=1"></script>
+<script src="human-body/game.js?v=2"></script>
 </body>
 </html>
