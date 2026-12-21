@@ -20,7 +20,7 @@
     P('foot', 'foot', 'a', ['front', 'back'], 'Look at the very bottom of the body.', 'eyfs'),
     P('tummy', 'tummy', 'the', ['front'], 'Look at the middle of the body, at the front.', 'eyfs'),
     // the face (Reception)
-    P('eye', 'eye', 'an', ['face'], 'Look at the top half of the face.', 'eyfs'),
+    P('eye', 'eye', 'an', ['face', 'seeing'], 'Look at the top half of the face.', 'eyfs', { whereBy: { seeing: 'Look at the face on the right.' } }),
     P('nose', 'nose', 'the', ['face', 'chest', 'chestIn'], 'Look at the middle of the face.', 'eyfs'),
     P('ear', 'ear', 'an', ['face', 'front', 'back'], 'Look at the sides of the head.', 'eyfs'),
     // Year 1 (the National Curriculum's own list: neck, elbows, knees, teeth…)
@@ -47,7 +47,7 @@
     P('chin', 'chin', 'the', ['face'], 'Look at the very bottom of the face.', 'y2'),
     P('cheek', 'cheek', 'a', ['face'], 'Look at the sides of the face, below the eyes.', 'y2'),
     P('forehead', 'forehead', 'the', ['face'], 'Look above the eyes.', 'y2'),
-    P('eyebrow', 'eyebrow', 'an', ['face'], 'Look just above the eyes.', 'y2'),
+    P('eyebrow', 'eyebrow', 'an', ['face', 'eye', 'eyeBright', 'eyeDim'], 'Look just above the eyes.', 'y2', { whereBy: { eye: 'Look at the very top of the picture.', eyeBright: 'Look at the very top of the picture.', eyeDim: 'Look at the very top of the picture.' } }),
     P('eyelash', 'eyelashes', 'the', ['face'], 'Look at the edge of the eye.', 'y2'),
     P('lips', 'lips', 'the', ['face', 'mouth'], 'Look round the edge of the mouth.', 'y2'),
     // more of the body (Year 2)
@@ -160,6 +160,26 @@
     P('yTube', 'Y-shaped tube', 'the', ['belljar', 'belljarIn'], 'Look where the tube splits into two.', 'y8'),
     P('balloons', 'balloons', 'the', ['belljar', 'belljarIn'], 'Look at the two pink balloons inside the jar.', 'y8', { many: true }),
     P('sheet', 'rubber sheet', 'the', ['belljar', 'belljarIn'], 'Look at the stretchy sheet across the bottom of the jar.', 'y8'),
+    // the eye and the ear. Year 3 and Year 6 (light: "objects are seen because they give out or reflect light into the
+    // eye"), Year 4 (sound: "vibrations from sounds travel through a medium to the ear"), KS3 (the eye and the ear).
+    P('eyelid', 'eyelid', 'the', ['eye', 'eyeBright', 'eyeDim'], 'Look at the skin just above the eye.', 'y3', { job: 'closes to keep the eye safe', jobCard: 'closing to keep the eye safe' }),
+    P('eyeWhite', 'white of the eye', 'the', ['eye', 'eyeBright', 'eyeDim'], 'Look at the white parts, on each side of the coloured ring.', 'y3'),
+    P('iris', 'iris', 'the', ['eye', 'eyeBright', 'eyeDim', 'eyeSection'], 'Look at the coloured ring round the pupil.', 'y3',
+      { job: 'makes the pupil bigger or smaller', jobCard: 'making the pupil bigger or smaller', whereBy: { eyeSection: 'Look at the two brown flaps at the front, one each side of the gap.' } }),
+    P('pupil', 'pupil', 'the', ['eye', 'eyeBright', 'eyeDim', 'eyeSection'], 'Look at the black circle in the middle of the eye.', 'y3',
+      { job: 'lets light into the eye', jobCard: 'letting light into the eye', whereBy: { eyeSection: 'Look at the gap between the two brown flaps.' } }),
+    P('lamp', 'lamp', 'the', ['seeing'], 'Look at the light at the top on the left.', 'y6'),
+    P('ball', 'ball', 'the', ['seeing'], 'Look at the red ball on the floor.', 'y6'),
+    P('cornea', 'cornea', 'the', ['eyeSection'], 'Look at the clear curved front of the eye, on the left.', 'y8', { job: 'lets the light in and starts to bend it', jobCard: 'letting the light in' }),
+    P('lens', 'lens', 'the', ['eyeSection'], 'Look at the clear oval just behind the gap.', 'y8', { job: 'bends the light to make a sharp picture on the retina', jobCard: 'focusing the light onto the retina' }),
+    P('retina', 'retina', 'the', ['eyeSection'], 'Look at the pink layer round the back of the eye.', 'y8', { job: 'senses the light and sends messages to the brain', jobCard: 'sensing the light' }),
+    P('opticNerve', 'optic nerve', 'the', ['eyeSection'], 'Look at the yellow tube coming out of the back of the eye.', 'y8', { job: 'carries messages from the eye to the brain', jobCard: 'carrying messages to the brain' }),
+    P('outerEar', 'outer ear', 'the', ['earSection'], 'Look at the curved part on the left. It is the part of the ear you can see.', 'y4', { job: 'collects sound and sends it into the ear', jobCard: 'collecting sound' }),
+    P('earCanal', 'ear canal', 'the', ['earSection'], 'Look at the tube that goes into the head from the outer ear.', 'y4', { job: 'carries the sound to the eardrum', jobCard: 'carrying the sound to the eardrum' }),
+    P('eardrum', 'eardrum', 'the', ['earSection'], 'Look at the thin skin at the end of the ear canal.', 'y4', { job: 'vibrates when the sound reaches it', jobCard: 'vibrating when the sound reaches it' }),
+    P('earBones', 'ear bones', 'the', ['earSection'], 'Look at the three tiny bones just after the eardrum.', 'y8', { noun: 'bone', many: true, job: 'pass the vibrations on to the cochlea', jobCard: 'passing the vibrations on to the cochlea' }),
+    P('cochlea', 'cochlea', 'the', ['earSection'], 'Look at the snail shape.', 'y8', { job: 'turns the vibrations into messages for the brain', jobCard: 'turning the vibrations into messages' }),
+    P('hearingNerve', 'hearing nerve', 'the', ['earSection'], 'Look at the yellow tube going from the snail shape to the top on the right.', 'y8', { job: 'carries messages from the ear to the brain', jobCard: 'carrying messages to the brain' }),
   ];
   const BY = {}; PARTS.forEach(p => { BY[p.id] = p; });
 

@@ -56,7 +56,9 @@
     rightAtrium: 'rightH', rightVentricle: 'rightH', leftAtrium: 'leftH', leftVentricle: 'leftH', aorta: 'artery', pulmonaryArtery: 'artery', venaCava: 'vein', pulmonaryVein: 'vein', valves: 'valve',
     redBloodCell: 'red', whiteBloodCell: 'white', platelet: 'platelet', plasma: 'plasma',
     windpipe: 'airway', bronchi: 'airway', bronchiole: 'airway', diaphragm: 'diaphragm', airSacs: 'sacs', alveoli: 'sacs', capillaries: 'blood',
-    jar: 'jar', tube: 'tube', yTube: 'tube', balloons: 'balloons', sheet: 'sheet' };
+    jar: 'jar', tube: 'tube', yTube: 'tube', balloons: 'balloons', sheet: 'sheet',
+    eyelid: 'lid', eyeWhite: 'white', iris: 'iris', pupil: 'pupil', lamp: 'lamp', ball: 'ball', cornea: 'front', lens: 'lens', retina: 'back', opticNerve: 'nerve',
+    outerEar: 'outer', earCanal: 'canal', eardrum: 'drum', earBones: 'middle', cochlea: 'inner', hearingNerve: 'nerve' };
 
   // A part's area in its view (small parts are checked first when a tap could be two parts).
   function areaOf(view, id) {
