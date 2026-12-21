@@ -195,6 +195,8 @@
     'KS3-S-EyeEar': { code: 'KS3-S-EyeEar', framework: 'DfE NC',      band: 'y8',     title: 'KS3 Physics (light and sound): the human eye, light focused by a lens onto the retina; the human ear, eardrum and inner ear; the auditory range of humans and animals' },
     'KS3-S-Cells':  { code: 'KS3-S-Cells',  framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: cells as the fundamental unit of living organisms; the functions of the cell membrane, cytoplasm, nucleus and mitochondria; specialised cells; cells to tissues to organs to systems to organisms' },
     'KS3-S-Resp':   { code: 'KS3-S-Resp',   framework: 'DfE NC',      band: 'y8',     title: 'KS3 Biology: aerobic and anaerobic respiration in humans, and the word summary of aerobic respiration' },
+    'DfE-Y2-S-Grow': { code: 'DfE-Y2-S-Grow', framework: 'DfE NC',   band: 'y2',     title: 'Animals including humans: notice that animals, including humans, have offspring which grow into adults' },
+    'DfE-Y5-S-Age':  { code: 'DfE-Y5-S-Age',  framework: 'DfE NC',   band: 'y5',     title: 'Animals including humans: describe the changes as humans develop to old age' },
     'KS3-S-Blood':  { code: 'KS3-S-Blood',  framework: 'DfE NC',      band: 'y8',     title: 'KS3 Biology (cells and organisation, gas exchange): what blood is made of, and how the heart pumps it to the lungs and the body; the chambers and the double circulation go a little beyond the statutory list, as most KS3 schemes do' },
     'DfE-G-World':  { code: 'DfE-G-World',  framework: 'DfE NC',      band: 'y2',     title: 'Locational Knowledge: name and locate the 7 continents, key world countries and flags' }
   };
@@ -277,7 +279,8 @@
         { activity: 'science/human-body/breathing.html', title: 'My Body: breathing', range: ['y2', 'y8'], live: true },
         { activity: 'science/human-body/senses.html', title: 'My Body: seeing and hearing', range: ['y3', 'y8'], live: true },
         { activity: 'science/human-body/cells.html', title: 'My Body: cells', range: ['y7', 'y8'], live: true },
-        { activity: null, title: 'My Body: growing up and the whole body', range: ['y2', 'y9'], live: false },
+        { activity: 'science/human-body/growing.html', title: 'My Body: growing up', range: ['y2', 'y5'], live: true },
+        { activity: null, title: 'My Body: the whole body', range: ['y7', 'y9'], live: false },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
         { activity: null, title: 'Working Scientifically & KS3 Science', range: ['y7', 'y9'], live: false }
       ]
@@ -630,6 +633,27 @@
         { id: 'wrong',     name: 'Spot the wrong label',  skill: 'Spotting the wrong one',  band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Put one sticky-note label on the wrong part on purpose and let him find it.' }
       ]
     },
+    'science/human-body/growing.html': {
+      title: 'My Body: growing up',
+      emoji: '🌱',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/human-body/ch-growing.js',
+      href: 'science/human-body.html?ch=growing',
+      appOf: 'science/human-body.html',
+      range: ['y2', 'y5'],
+      ukCode: 'DfE-Y2-S-Grow',
+      aet: ['aet-learn'],
+      summary: 'Babies grow into children and adults; putting people in order from the youngest to the oldest; the six stages of a life; how the body changes as it grows and grows old (no puberty).',
+      stages: [
+        { id: 'grow',    name: 'Babies grow up',        skill: 'Growing up',                     band: 'y2', ukCode: 'DfE-Y2-S-Grow', aet: ['aet-learn'], homeTip: 'Look at a photo of him as a baby together, and talk about how he has grown.' },
+        { id: 'order',   name: 'From baby to adult',    skill: 'Growing up in order',            band: 'y2', ukCode: 'DfE-Y2-S-Grow', aet: ['aet-flex'],  homeTip: 'Put family photos in order from the youngest to the oldest.' },
+        { id: 'stages',  name: 'The stages of life',    skill: 'The stages of a human life',     band: 'y5', ukCode: 'DfE-Y5-S-Age',  aet: ['aet-learn'], homeTip: 'Name the stage for people you know: a baby, a toddler, a child, a teenager, an adult, an older adult.' },
+        { id: 'changes', name: 'How the body changes',  skill: 'How the body changes with age', band: 'y5', ukCode: 'DfE-Y5-S-Age',  aet: ['aet-learn'], homeTip: 'Measure his height against a door frame and mark it, to see the bones growing over the months.' }
+      ]
+    },
+
     'science/human-body/teeth.html': {
       title: 'My Body: my teeth',
       emoji: '🦷',
@@ -2720,7 +2744,7 @@
   }
 
   var api = {
-    version: 22,
+    version: 23,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
