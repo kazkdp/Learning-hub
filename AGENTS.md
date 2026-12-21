@@ -16,6 +16,8 @@ Several AI agents work here at the same time, usually on different games. These 
 
 **Library books (Kas, 20 Dec 2026):** Antigravity makes the Library's picture books and only uploads them: `books/<slug>/`, the shared word bank in `books/_words/` and its entry in `books/catalog.json`, following `books/LIBRARY-RULES.md`. It never touches the Library pages (`library/`), `list.txt`, `kit/` or anything else, and leaves its changes for Kas to review and publish.
 
+**My Body pictures (Kas, 21 Dec 2026):** Antigravity paints My Body's pictures with Nano Banana and prepares them with `science/human-body/art-brief/prepare.py`, following `science/human-body/art-brief/BRIEF.md`. It only writes `science/human-body/art/` and `science/human-body/art-brief/review/`, on its own branch, and leaves them for Claude to check in the app and Kas to publish.
+
 **Starting an AI Studio chat:** begin with "Follow AGENTS.md. Work only in `<the game's files>`." and pull from GitHub into AI Studio first.
 
 ## Read before you change anything
