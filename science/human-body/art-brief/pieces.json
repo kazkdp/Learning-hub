@@ -1,5 +1,5 @@
 {
-  "_read_me": "Every picture My Body needs from Antigravity. 'file' is the name of the raw picture you save in incoming/ (as .png) and of the finished picture in ../art/ (as .webp). 'view' is the picture in the app it belongs to. 'kind': plate = fills the whole picture; piece = one separate part placed on top (organs, flaps). 'frame' says where the app's picture sits on the guide canvas, in pixels. Only make the pieces of the batch you were asked for. Plates are painted on the cream paper page (pageColour) and come with a green copy for measuring; see STYLE.md.",
+  "_read_me": "Every picture My Body needs from Antigravity. 'file' is the name of the raw picture you save in incoming/ (as .png) and of the finished picture in ../art/ (as .webp). 'view' is the picture in the app it belongs to. 'kind': plate = fills the whole picture; piece = one separate part placed on top (organs, flaps). 'frame' says where the app's picture sits on the guide canvas, in pixels. Only make the pieces of the batch you were asked for. Plates are painted on the cream paper page (pageColour) and come with a green copy for measuring; see STYLE.md. Canvases use only Nano Banana's ratios: 9:16 (body), 3:4 (face, hands), 3:2 (foot).",
   "edgePx": 6,
   "edgeColour": "#FAF7F0",
   "batches": {
@@ -84,11 +84,11 @@
           "guide": "guides/face.png",
           "canvas": [
             1024,
-            1280
+            1365
           ],
           "frame": {
             "x": 31,
-            "y": 76,
+            "y": 118,
             "w": 963,
             "h": 1128,
             "scale": 7.52,
@@ -118,11 +118,11 @@
           "guide": "guides/hand-back.png",
           "canvas": [
             1024,
-            1280
+            1365
           ],
           "frame": {
             "x": 47,
-            "y": 38,
+            "y": 80,
             "w": 930,
             "h": 1203,
             "scale": 2.7345,
@@ -148,11 +148,11 @@
           "guide": "guides/hand-palm.png",
           "canvas": [
             1024,
-            1280
+            1365
           ],
           "frame": {
             "x": 47,
-            "y": 38,
+            "y": 80,
             "w": 930,
             "h": 1203,
             "scale": 2.7345,
