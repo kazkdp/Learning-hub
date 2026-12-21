@@ -186,6 +186,10 @@
     'DfE-Y3-S-Skel': { code: 'DfE-Y3-S-Skel', framework: 'DfE NC',  band: 'y3',     title: 'Animals including humans: identify that humans and some other animals have skeletons and muscles for support, protection and movement' },
     'KS3-S-Skel':   { code: 'KS3-S-Skel',   framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: the structure and functions of the human skeleton: support, protection, movement and making blood cells' },
     'KS3-S-Muscle': { code: 'KS3-S-Muscle', framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: biomechanics, the function of muscles and examples of antagonistic muscles, and measuring the force muscles exert' },
+    'DfE-Y2-S-Needs': { code: 'DfE-Y2-S-Needs', framework: 'DfE NC',  band: 'y2',     title: 'Animals including humans: find out about and describe the basic needs of animals, including humans, for survival (water, food and air)' },
+    'DfE-Y6-S-Circ': { code: 'DfE-Y6-S-Circ', framework: 'DfE NC',    band: 'y6',     title: 'Animals including humans: identify and name the main parts of the human circulatory system, and describe the functions of the heart, blood vessels and blood; describe how nutrients and water are transported within the body' },
+    'KS3-S-Gas':    { code: 'KS3-S-Gas',    framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: the structure and functions of the gas exchange system, the mechanism of breathing (a pressure model), and the impact of exercise and asthma' },
+    'KS3-S-Blood':  { code: 'KS3-S-Blood',  framework: 'DfE NC',      band: 'y8',     title: 'KS3 Biology (cells and organisation, gas exchange): what blood is made of, and how the heart pumps it to the lungs and the body; the chambers and the double circulation go a little beyond the statutory list, as most KS3 schemes do' },
     'DfE-G-World':  { code: 'DfE-G-World',  framework: 'DfE NC',      band: 'y2',     title: 'Locational Knowledge: name and locate the 7 continents, key world countries and flags' }
   };
 
@@ -263,7 +267,9 @@
         { activity: 'science/human-body/food.html', title: 'My Body: the food’s journey', range: ['y4', 'y8'], live: true },
         { activity: 'science/human-body/bones.html', title: 'My Body: my bones', range: ['y3', 'y7'], live: true },
         { activity: 'science/human-body/muscles.html', title: 'My Body: my muscles', range: ['y3', 'y7'], live: true },
-        { activity: null, title: 'My Body: heart, lungs, senses and cells', range: ['y2', 'y9'], live: false },
+        { activity: 'science/human-body/heart.html', title: 'My Body: my heart and blood', range: ['y6', 'y8'], live: true },
+        { activity: 'science/human-body/breathing.html', title: 'My Body: breathing', range: ['y2', 'y8'], live: true },
+        { activity: null, title: 'My Body: senses, cells and the whole body', range: ['y1', 'y9'], live: false },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
         { activity: null, title: 'Working Scientifically & KS3 Science', range: ['y7', 'y9'], live: false }
       ]
@@ -712,6 +718,56 @@
         { id: 'byself', name: 'Muscles that work by themselves', skill: 'Muscles inside the body',  band: 'y4', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Feel the heartbeat in the wrist or chest together: a muscle working without being told.' },
         { id: 'pairs',  name: 'Muscle pairs',                    skill: 'Antagonistic muscles',     band: 'y7', ukCode: 'KS3-S-Muscle',  aet: ['aet-learn'],   homeTip: 'Bend and straighten the arm slowly with a hand on the biceps, then on the triceps.' },
         { id: 'levers', name: 'Joints and levers',               skill: 'Muscles and levers',       band: 'y7', ukCode: 'KS3-S-Muscle',  aet: ['aet-comm'],    homeTip: 'Lift a cup together and name the pivot (elbow), the effort (biceps) and the load (cup).' }
+      ]
+    },
+
+    'science/human-body/heart.html': {
+      title: 'My Body: my heart and blood',
+      emoji: '🫀',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/human-body/ch-heart.js',
+      href: 'science/human-body.html?ch=heart',
+      appOf: 'science/human-body.html',
+      range: ['y6', 'y8'],
+      ukCode: 'DfE-Y6-S-Circ',
+      aet: ['aet-learn'],
+      summary: 'Where the heart is and what it does, the arteries and veins (red and blue in pictures; real blood is always red), what the blood carries, the blood going round, the pulse, then KS3: what blood is made of, the four chambers and valves, and the two loops.',
+      stages: [
+        { id: 'myheart', name: 'Your heart',            skill: 'The heart',                          band: 'y6', ukCode: 'DfE-Y6-S-Circ', aet: ['aet-sensory'], homeTip: 'Put his hand flat on the left of his chest, then on yours: feel the heart beating.' },
+        { id: 'vessels', name: 'Blood vessels',         skill: 'The circulatory system',             band: 'y6', ukCode: 'DfE-Y6-S-Circ', aet: ['aet-learn'],   homeTip: 'Look at the blue lines on the inside of a wrist together: those are veins. Real blood is red.' },
+        { id: 'carries', name: 'What the blood carries', skill: 'What the heart, blood vessels and blood do', band: 'y6', ukCode: 'DfE-Y6-S-Circ', aet: ['aet-learn'], homeTip: 'Ask one at a time: “What does the blood carry?” “Oxygen, food and water.”' },
+        { id: 'journey', name: 'Round and round',       skill: 'The blood’s journey',                band: 'y6', ukCode: 'DfE-Y6-S-Circ', aet: ['aet-learn'],   homeTip: 'Draw a loop together: heart, arteries, body, veins, back to the heart.' },
+        { id: 'pulse',   name: 'Your pulse',            skill: 'The pulse',                          band: 'y6', ukCode: 'DfE-Y6-S-Circ', aet: ['aet-sensory'], homeTip: 'Find the pulse on the inside of his wrist with two fingers, before and after jumping 20 times.' },
+        { id: 'blood',   name: 'What blood is made of', skill: 'Blood cells',                        band: 'y7', ukCode: 'KS3-S-Blood',   aet: ['aet-learn'],   homeTip: 'Name one part at a time and its job: red cells carry oxygen, white cells fight germs, platelets stop a cut bleeding.' },
+        { id: 'inside',  name: 'Inside the heart',      skill: 'The heart’s chambers and valves',    band: 'y8', ukCode: 'KS3-S-Blood',   aet: ['aet-learn'],   homeTip: 'Remind him that a picture of the heart faces you, so its right side is on your left.' },
+        { id: 'loops',   name: 'Two loops',             skill: 'The double circulation',             band: 'y8', ukCode: 'KS3-S-Blood',   aet: ['aet-comm'],    homeTip: 'Ask him to tell you the two loops: right side to the lungs, left side to the body.' }
+      ]
+    },
+
+    'science/human-body/breathing.html': {
+      title: 'My Body: breathing',
+      emoji: '🌬️',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/human-body/ch-breathing.js',
+      href: 'science/human-body.html?ch=breathing',
+      appOf: 'science/human-body.html',
+      range: ['y2', 'y8'],
+      ukCode: 'DfE-Y2-S-Needs',
+      aet: ['aet-learn'],
+      summary: 'Breathing air in through the nose and mouth, the air going down the windpipe to the lungs, then KS3: the bronchi and diaphragm, how the chest moves to breathe in and out, the air sacs swapping oxygen and carbon dioxide, exercise and asthma, and the bell-jar model.',
+      stages: [
+        { id: 'air',      name: 'You breathe air',         skill: 'Breathing',               band: 'y2', ukCode: 'DfE-Y2-S-Needs', aet: ['aet-sensory'], homeTip: 'Breathe in slowly together with a hand on the chest: feel it get bigger.' },
+        { id: 'airway',   name: 'Where the air goes',      skill: 'The air’s journey',       band: 'y6', ukCode: 'DfE-Y6-S-Circ',  aet: ['aet-learn'],   homeTip: 'Trace the path on his body with one finger: nose, down the neck (windpipe), into the chest (lungs).' },
+        { id: 'label',    name: 'The parts for breathing', skill: 'The gas exchange system', band: 'y7', ukCode: 'KS3-S-Gas',      aet: ['aet-learn'],   homeTip: 'Name one part at a time: windpipe, bronchi, lungs, diaphragm.' },
+        { id: 'how',      name: 'Breathing in and out',    skill: 'How breathing works',     band: 'y7', ukCode: 'KS3-S-Gas',      aet: ['aet-sensory'], homeTip: 'Hands on the lowest ribs together: breathe in and feel them move up and out.' },
+        { id: 'gas',      name: 'Swapping gases',          skill: 'Gas exchange',            band: 'y7', ukCode: 'KS3-S-Gas',      aet: ['aet-learn'],   homeTip: 'Ask: “Which gas goes into the blood?” “Oxygen.” “Which comes out?” “Carbon dioxide.”' },
+        { id: 'exercise', name: 'Exercise and asthma',     skill: 'Exercise and asthma',     band: 'y8', ukCode: 'KS3-S-Gas',      aet: ['aet-learn'],   homeTip: 'Count breaths in one minute sitting, then after jumping: more breaths, because the muscles need more oxygen.' },
+        { id: 'model',    name: 'The bell-jar model',      skill: 'A model of breathing',    band: 'y8', ukCode: 'KS3-S-Gas',      aet: ['aet-comm'],    homeTip: 'Ask what each part of the model is like: jar = chest, balloons = lungs, sheet = diaphragm.' },
+        { id: 'check',    name: 'Breathing: check',        skill: 'Breathing: everything',   band: 'y8', ukCode: 'KS3-S-Gas',      aet: ['aet-comm'],    homeTip: 'Let him explain breathing in to you, in his own words, from the diaphragm to the air coming in.' }
       ]
     },
 
@@ -2607,7 +2663,7 @@
   }
 
   var api = {
-    version: 19,
+    version: 20,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
