@@ -309,25 +309,36 @@
     if (!P) return '';
     return P.src ? '<img class="paper-pic" alt="" src="' + P.src + '" draggable="false">' : P.svg.replace('<svg ', '<svg class="paper-pic" aria-hidden="true" ');
   }
-  function makeProp(name) {
+  function makeProp(name, o) {
     const P = propImage(name);
     if (!P) return null;
     const w = P.w, h = w * P.nat[1] / P.nat[0];
-    const d = el('div', 'th-prop');
-    let sh = null;
-    if (P.shadow) { sh = el('img', 'th-prop-shadow', d); sh.src = P.shadow; const pad = (P.pad || 0) * w / P.nat[0]; Object.assign(sh.style, { left: -pad + 'px', top: -pad + 'px', width: (w + 2 * pad) + 'px', height: (h + 2 * pad) + 'px' }); }
-    else { sh = el('div', 'th-prop-shadow soft', d); sh.innerHTML = P.svg; }
-    const face = el('div', 'th-prop-face', d);
-    face.innerHTML = P.src ? '<img alt="" src="' + P.src + '" draggable="false">' : P.svg;
+    const d = el('div', 'th-prop'), sh = el('div', 'th-prop-shadow', d), face = el('div', 'th-prop-face', d);
+    const flip = o && o.flip;
+    // The picture, and its shadow, in a box x to x + bw wide (as tall as the prop).
+    const dress = (Q, x, bw) => {
+      face.innerHTML = Q.src ? '<img alt="" src="' + Q.src + '" draggable="false">' : Q.svg;
+      Object.assign(face.style, { left: x + 'px', width: bw + 'px', right: 'auto', transform: flip ? 'scaleX(-1)' : '' });
+      const pad = Q.shadow ? (Q.pad || 0) * bw / Q.nat[0] : 0;
+      sh.classList.toggle('soft', !Q.shadow);
+      sh.innerHTML = Q.shadow ? '<img alt="" src="' + Q.shadow + '" draggable="false" style="width:100%;height:100%;display:block' + (flip ? ';transform:scaleX(-1)' : '') + '">' : Q.svg;
+      Object.assign(sh.style, { inset: 'auto', left: x - pad + 'px', top: -pad + 'px', width: bw + 2 * pad + 'px', height: h + 2 * pad + 'px' });
+    };
+    dress(P, 0, w);
     const m = mover(d, w, h, sh);
     m.name = name; m.face = face; m.shadowEl = sh;
-    m.swap = (n2) => { const Q = propImage(n2); if (!Q) return; face.innerHTML = Q.src ? '<img alt="" src="' + Q.src + '" draggable="false">' : Q.svg; if (!Q.src && sh.classList.contains('soft')) sh.innerHTML = Q.svg; m.name = n2; };
+    // Change the picture for another of the same height (bitten apple, lit lamp). keep: the edge that stays still.
+    m.swap = (n2, keep) => {
+      const Q = propImage(n2); if (!Q) return;
+      const bw = Q.src ? h * Q.nat[0] / Q.nat[1] : w, atRight = (keep === 'right') !== !!flip;
+      dress(Q, keep && atRight ? w - bw : keep ? 0 : (w - bw) / 2, bw); m.name = n2;
+    };
     return m;
   }
   // A prop comes onto the page, lifts, and glides to the part that uses it (just beside it, never over it).
   async function prop(beat) {
     const f = current();
-    const m = makeProp(beat.prop);
+    const m = makeProp(beat.prop, beat);
     if (!m || !f) return true;
     props.push(m);
     const onCard = beat.at === 'card';   // on the open page beside the figure (after { aside: true })
@@ -351,10 +362,10 @@
     const m = on || props[props.length - 1];
     if (!m) return true;
     if (kind === 'ring') { for (let i = 0; i < 3; i++) { await m.to({ r: 14 }, 140); await m.to({ r: -14 }, 220); } return m.to({ r: 0 }, 140); }
-    if (kind === 'bite') { await m.to({ x: m.x - 18 }, 160); m.swap(m.name + '-bitten'); return m.to({ x: m.x + 18 }, 220); }
+    if (kind === 'bite') { await m.to({ x: m.x - 18 }, 160); m.swap(m.name + '-bitten', 'right'); return m.to({ x: m.x + 18 }, 220); }
     if (kind === 'sniff') { for (let i = 0; i < 2; i++) { await m.to({ y: m.y - 10 }, 260); await m.to({ y: m.y + 10 }, 260); } return true; }
     if (kind === 'land') { await m.to({ r: -8, y: m.y + 14 }, 420, easeOut); return m.to({ lift: 0, r: -4 }, 300); }
-    if (kind === 'shine') { m.swap('lamp-on'); return wait(200); }
+    if (kind === 'shine') { m.swap('lamp-on', 'left'); return wait(200); }
     if (kind === 'split') { const c = props.find((q) => q.name === 'chain') || m; await c.to({ s: 1.06 }, 200); c.swap('beads'); return c.to({ s: 1 }, 300, easeOut); }
     if (kind === 'cut') { await m.to({ x: m.x - 60 }, 300); return m.to({ x: m.x + 60 }, 300); }
     return true;

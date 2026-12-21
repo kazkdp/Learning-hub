@@ -266,6 +266,21 @@ def even_page(rgb, figure, page):
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
+def clean_rim(rgba, px=2):
+    """The last pixels of a cut-out are part paint, part green, and come out dark. They take the paint colour just
+    inside them instead, so the paper edge meets clean paint."""
+    solid = Image.fromarray(np.where(rgba[..., 3] > 200, 255, 0).astype(np.uint8))
+    core = np.array(solid.filter(ImageFilter.MinFilter(2 * px + 1))) > 0
+    soft = lambda a: np.array(Image.fromarray(a.astype(np.uint8)).filter(ImageFilter.GaussianBlur(px)), np.float32)
+    near = soft(core * 255.0)
+    rim = ~core & (rgba[..., 3] > 0) & (near > 6)
+    out = rgba.copy()
+    for c in range(3):
+        paint = soft(rgba[..., c] * core)
+        out[..., c][rim] = np.clip(paint[rim] / near[rim] * 255, 0, 255).astype(np.uint8)
+    return out
+
+
 def paper_edge(rgba, px, colour):
     """The same thin off-white cut-paper edge round every shape."""
     alpha = Image.fromarray(rgba[..., 3])
@@ -527,10 +542,12 @@ def prepare_sheet(name, spec):
     mask = rgba[..., 3] > 128
     found = {}
     for size, (x0, y0, x1, y1) in sorted(components(mask), reverse=True):
-        if size * 16 < W * H * 0.002:                    # crumbs
+        if size * 16 < W * H * 0.0004:                   # crumbs
             continue
         r, c = min(rows - 1, int((y0 + y1) / 2 / H * rows)), min(cols - 1, int((x0 + x1) / 2 / W * cols))
         cell = grid[r][c] if c < len(grid[r]) else ''
+        if not cell and size * 16 < W * H * 0.002:
+            continue
         if not cell:
             notes.append(f'WARN a shape in row {r + 1}, column {c + 1}, where no cut-out is named: left out'); continue
         if cell in found:                                # a second shape in the same cell (a loose leaf, a stalk): join it in
@@ -544,7 +561,8 @@ def prepare_sheet(name, spec):
     man = read_manifest()
     cut = man.setdefault('cutouts', {})
     sizes = spec.get('sizes', {})
-    edged = paper_edge(rgba, SPEC.get('edgePx', 6), hex_rgb(SPEC.get('edgeColour', '#FAF7F0')))
+    # (edgePx on a sheet: less edge to add when the painting already has its own)
+    edged = paper_edge(clean_rim(rgba), spec.get('edgePx', SPEC.get('edgePx', 6)), hex_rgb(SPEC.get('edgeColour', '#FAF7F0')))
     ART.mkdir(exist_ok=True)
     total = 0
     for n in want:

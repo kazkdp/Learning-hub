@@ -586,7 +586,8 @@
       "flat #00FF00 green everywhere else, no shadows on the green",
       "the bite is on the apple’s LEFT side",
       "no text"
-     ]
+     ],
+     "edgePx": 2
     }
    ]
   },
@@ -705,7 +706,8 @@
       "each one clearly older than the one before",
       "the same style and skin as body-front-clothed",
       "no hair, no text"
-     ]
+     ],
+     "edgePx": 2
     }
    ]
   },

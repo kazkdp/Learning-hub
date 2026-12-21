@@ -14,7 +14,7 @@
      { close: view, from: id, say }       a close-up lifts off the body at that part and glides across
      { back: id | true }                  the close-up goes back into the body
      { turn: view, which: 'body', say }   turn over (front to back, hand to palm)
-     { prop, to: id, off: [x, y], say }   a paper prop glides to beside a part; { act: ring | bite | sniff | land | shine }
+     { prop, to: id, off: [x, y], flip, say }   a paper prop (flip: mirrored) glides to beside a part; { act: ring | bite | sniff | land | shine }
      { fix: id, tag, say }                a label's word changes
      { person: name, at: 0 to 1, say }    a person walks on to that place on the page, or moves to it
      { air: [ids], say }                  a pencil arrow for the air, through those parts
@@ -91,7 +91,7 @@
       { act: 'land', say: 'Soft! I feel with my skin.' },
       { clear: 'all' },
       { close: 'face', from: 'head' },
-      { prop: 'lamp-off', to: 'eye', off: [1, -0.6] },
+      { prop: 'lamp-off', to: 'eye', off: [1, -0.6], flip: true },
       { act: 'shine' },
       { label: 'eye', place: 'left', say: 'I see with my eyes.' },
       { clear: 'all' },

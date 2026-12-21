@@ -25,8 +25,20 @@
     s += '<path d="M' + (x - 5) + ',' + (g - 56) + ' Q' + x + ',' + (g - 53) + ' ' + (x + 5) + ',' + (g - 56) + '" fill="none" stroke="' + line + '" stroke-width="1.6" stroke-linecap="round"/>';
     return { svg: s, box: [x - 34, g - 88, 68, 90] };
   }
+  // A painted person (art/manifest.js: BodyCutouts, cut from sheet-life), with its paper shadow. The painting carries
+  // how tall each one is; the drawings below stand in until there is one.
+  function painted(id, x, h) {
+    const C = (window.BodyCutouts || {})[id];
+    if (!C || !C.src) return null;
+    const k = h / C.px[1], w = C.px[0] * k, pad = (C.shadowPad || 0) * k, y = GROUND - h;
+    const img = (src, l, t, iw, ih) => '<image href="' + src + '" x="' + l + '" y="' + t + '" width="' + iw + '" height="' + ih + '" preserveAspectRatio="none"/>';
+    return { svg: (C.shadow ? img(C.shadow, x - w / 2 - pad + 2, y - pad + 3, w + 2 * pad, h + 2 * pad) : '') + img(C.src, x - w / 2, y, w, h),
+      box: [x - w / 2 - 4, y - 4, w + 8, h + 6] };
+  }
   function person(T, x, h, hr, opts) {
     const o = opts || {}, lean = o.stoop ? 6 : 0;
+    const art = painted(o.id, x, o.paintH || h);
+    if (art) return art;
     if (o.sit) return baby(T, x);
     const head = h * hr, neckY = GROUND - h + head * 2;
     const hip = GROUND - h * 0.47, sh = neckY + h * 0.03, w = h * (o.wide || 0.13);
@@ -50,13 +62,15 @@
     return { svg: s, box: [x - w * 1.9, GROUND - h - 6, w * 3.8 + (o.stick ? 10 : 0), h + 8] };
   }
   const PEOPLE = {
-    baby: { h: 84, hr: 0.25, sit: true },
-    toddler: { h: 90, hr: 0.2, wide: 0.17 },
+    // (paintH: the height of the painting, on the same scale as the 214 of the adult)
+    baby: { h: 84, hr: 0.25, sit: true, paintH: 80 },
+    toddler: { h: 90, hr: 0.2, wide: 0.17, paintH: 108 },
     child: { h: 140, hr: 0.15 },
     teenager: { h: 178, hr: 0.135, wide: 0.115 },
     adult: { h: 214, hr: 0.12 },
     olderAdult: { h: 204, hr: 0.12, stoop: true, stick: true, lines: true },
   };
+  Object.keys(PEOPLE).forEach((id) => { PEOPLE[id].id = id; });
   const ORDER = ['baby', 'toddler', 'child', 'teenager', 'adult', 'olderAdult'];
   const MIXED = ['child', 'olderAdult', 'baby', 'adult', 'toddler', 'teenager'];
   const XS = [60, 160, 270, 390, 510, 630];
@@ -90,7 +104,7 @@
     const T = A.TONES[0];
     if (id === 'asleep') return { w: 330, h: 110, svg: ASLEEP(T) };
     const p = PEOPLE[id]; if (!p) return null;
-    const q = person(T, 0, p.h, p.hr, p), b = q.box, top = GROUND - p.h - 6;
+    const q = person(T, 0, p.h, p.hr, p), b = q.box, top = GROUND - (p.paintH || p.h) - 6;
     return { w: b[2], h: GROUND - top + 4, svg: '<g transform="translate(' + (-b[0]) + ' ' + (-top) + ')">' + q.svg + '</g>' };
   };
 })();
