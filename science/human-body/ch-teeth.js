@@ -22,7 +22,7 @@
         { note: 'Name it from 3; the whole mouth', mix: [{ k: 'name', pool: MOUTH, n: 3, views: ['mouth'] }, { k: 'tap', pool: MOUTH, n: 0, views: ['mouth'] }] },
       ] },
     { id: 'kinds', name: 'Kinds of teeth', short: 'Kinds of teeth', band: 'y4', skill: 'Kinds of teeth', noJump: true,
-      line: 'We have different kinds of teeth: incisors at the front, pointed canines, and big molars at the back.',
+      line: 'We have different kinds of teeth: incisors at the front, pointed canines, and big molars at the back. Premolars sit between the canines and the molars.',
       steps: [
         { note: 'Incisors or molars', mix: [{ k: 'tap', pool: ['incisor', 'molar'], n: 2, views: ['teeth'] }, { k: 'tap', pool: ['incisor', 'molar'], n: 2, views: ['toothkinds'] }] },
         { note: 'Incisors, canines or molars', mix: [{ k: 'tap', pool: KINDS3, n: 3, views: ['teeth'] }, { k: 'tap', pool: KINDS3, n: 3, views: ['toothkinds'] }] },

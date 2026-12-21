@@ -125,7 +125,7 @@
     if (plan.card === 'expert') { S.paused = true; coach.endCard('expert'); return; }
     if (plan.card) {
       const st = STG[plan.stage];
-      if (st.same && plan.card !== 'again') { coach.stageCard(plan).then(() => { S.paused = false; next(); }); return; }
+      if (st.same && plan.card !== 'again') { stageCard(plan).then(ok => { if (ok) { S.paused = false; next(); } }); return; }
       runDemo(plan);
       return;
     }
@@ -833,6 +833,28 @@
     } catch (e) { /* no sound: carry on */ }
   }
 
+  /* The stage card holds the stage's teaching line, so it stays up long enough
+     to be read and heard to the end (a fixed 4 s cut long lines off). */
+  async function cardWait(text, tok) {
+    await coach.wait(Math.min(22000, Math.max(4200, 1800 + 60 * text.length)), tok);
+    for (let n = 0; n < 50 && window.Kit && Kit.isSpeaking && Kit.isSpeaking(); n++) await coach.wait(300, tok);
+    await coach.wait(600, tok);
+  }
+  // A stage done the same way as the one before: the "Next stage!" card, then on.
+  async function stageCard(plan) {
+    coach.stopDemo();
+    const tok = coach.demo.token;
+    coach.kindCard(plan.stage, 'next');
+    coach.showCard('newKindCard');
+    const said = 'Next stage! ' + STG[plan.stage].line;
+    coach.say(said);
+    await cardWait(said, tok);
+    if (tok !== coach.demo.token) return false;
+    coach.hideCard('newKindCard');
+    ladder.shown(plan);
+    return true;
+  }
+
   /* ======================================================================
      WATCH ME: the demo plays by itself for each new kind (RULES.md §5)
      ====================================================================== */
@@ -843,8 +865,9 @@
     S.paused = true;
     coach.kindCard(plan.stage, plan.card === 'again' ? 'again' : (plan.card === 'challenge' ? 'challenge' : 'new'));
     coach.showCard('newKindCard');
-    coach.say((plan.card === 'again' ? 'Let\u2019s watch it again. ' : 'New kind of puzzle! ') + STG[plan.stage].line);
-    await coach.wait(4200, tok);
+    const said = (plan.card === 'again' ? 'Let\u2019s watch it again. ' : 'New kind of puzzle! ') + STG[plan.stage].line;
+    coach.say(said);
+    await cardWait(said, tok);
     if (tok !== coach.demo.token) return;
     coach.hideCard('newKindCard');
     const it = makeItem({ stage: plan.stage, step: 0 }, true);

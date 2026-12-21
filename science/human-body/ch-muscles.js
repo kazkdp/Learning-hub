@@ -19,7 +19,7 @@
 
   const STAGES = [
     { id: 'move', name: 'Muscles move bones', short: 'Muscles move', band: 'y3', skill: 'Muscles',
-      line: 'Muscles are joined to the bones. When a muscle gets shorter, it pulls a bone and the body moves. The biceps bends the arm.',
+      line: 'Muscles are joined to the bones. When a muscle gets shorter, it pulls a bone and the body moves. The biceps bends the arm. The triceps straightens it.',
       steps: [
         { note: 'The biceps or the bone?', mix: [{ k: 'tap', pool: ['biceps', 'upperArmBone'], n: 2, views: ARM }] },
         { note: 'Straight arm, bent arm', mix: [{ k: 'choose', bank: 'shape', n: 2 }, { k: 'tap', pool: ['biceps', 'triceps', 'upperArmBone'], n: 3, views: ARM }] },
@@ -46,14 +46,14 @@
       ] },
     // ---------- KS3 ----------
     { id: 'pairs', name: 'Muscle pairs', short: 'Pairs', band: 'y7', skill: 'Antagonistic muscles', noJump: true,
-      line: 'Muscles work in pairs. To bend the arm, the biceps contracts and the triceps relaxes. To straighten it, the triceps contracts and the biceps relaxes.',
+      line: 'Muscles work in pairs. To bend the arm, the biceps contracts and the triceps relaxes. To straighten it, the triceps contracts and the biceps relaxes. Two muscles that work as a pair like this are called antagonistic muscles. In the thigh, the quadriceps straightens the leg and the hamstrings bend it.',
       steps: [
         { note: 'Which muscle bends the arm? Which straightens it?', mix: [{ k: 'jobTap', pool: ['biceps', 'triceps'], n: 2, views: ARM }, { k: 'choose', bank: 'pairs', n: 2 }] },
         { note: 'Contract and relax', mix: [{ k: 'choose', bank: 'pairs', n: 3 }, { k: 'jobTap', pool: ['biceps', 'triceps'], n: 2, views: ARM }] },
         { note: 'The thigh: quadriceps and hamstrings', mix: [{ k: 'jobTap', pool: ['quadriceps'], n: 0, views: ['muscles'] }, { k: 'jobTap', pool: ['hamstrings'], n: 0, views: ['musclesBack'] }, { k: 'choose', bank: 'thigh', n: 3 }] },
       ] },
     { id: 'levers', name: 'Joints and levers', short: 'Levers', band: 'y7', skill: 'Muscles and levers', fluent: true,
-      line: 'The arm is a lever. The elbow is the pivot. The biceps gives the pull (the effort), and the cup in the hand is the load.',
+      line: 'The arm is a lever. The elbow is the pivot. The biceps gives the pull (the effort), and the cup in the hand is the load. A force meter (newton meter) measures how hard a muscle pulls. Force is measured in newtons.',
       steps: [
         { note: 'Pivot, effort and load', mix: [{ k: 'choose', bank: 'levers', n: 3 }, { k: 'label', pool: ['biceps', 'triceps', 'elbow', 'upperArmBone'], n: 4, views: ['armBent'] }] },
         { note: 'Measuring force; every label', mix: [{ k: 'choose', bank: 'levers', n: 3 }, { k: 'choose', bank: 'force', n: 3 }, { k: 'label', pool: KS3F, n: 4, views: ['muscles'] }, { k: 'label', pool: ['triceps', 'hamstrings', 'calfMuscle', 'bottomMuscle'], n: 4, views: ['musclesBack'] }] },
@@ -66,9 +66,10 @@
     musclesPull: O('muscles pulling on them'), skinPush: O('the skin pushing them'), bloodMove: O('the blood flowing past them'),
     onlyPull: O('No. Muscles can only pull.'), push: O('Yes. Muscles push and pull.'),
     pullsUp: O('It gets shorter and pulls the forearm up.'), pushesUp: O('It gets longer and pushes the forearm up.'),
-    toBone: O('to the bones, by tendons'), toSkin: O('to the skin, by hairs'), toNothing: O('to nothing: they float'),
+    toBone: O('the bones'), toSkin: O('the hair'), toNothing: O('nothing: they float'),
     heart: O('the heart', '🫀'), thinkBiceps: O('the biceps'), thinkThigh: O('a thigh muscle'),
-    churn: O('It churns the food.'), kick: O('It kicks the ball.'), wave: O('It waves hello.'),
+    churn: O('They churn the food.'), kick: O('They kick a ball.'), wave: O('They wave hello.'),
+    relaxT: O('They relax and get longer.'), contractT: O('They contract too.'), pushT: O('They push the leg straight.'),
     relaxes: O('It relaxes and gets longer.'), contractsToo: O('It contracts too.'), breaks: O('It pushes the forearm down.'),
     shorter: O('It gets shorter and pulls.'), longer: O('It gets longer and pushes.'), still: O('It stays the same.'),
     antagonistic: O('antagonistic muscles'), twin: O('twin muscles'), helper: O('helper muscles'),
@@ -105,7 +106,7 @@
     thigh: [
       { q: 'Which muscle straightens the leg at the knee?', view: 'muscles', a: 'quadriceps', opts: ['quadriceps', 'hamstrings', 'calfMuscle'] },
       { q: 'Which muscles bend the leg at the knee?', view: 'musclesBack', a: 'hamstrings', opts: ['hamstrings', 'quadriceps', 'shinMuscle'] },
-      { q: 'The quadriceps contracts to kick a ball. What do the hamstrings do?', view: 'muscles', glow: ['quadriceps'], a: 'relaxes', opts: ['relaxes', 'contractsToo', 'breaks'] },
+      { q: 'The quadriceps contracts to kick a ball. What do the hamstrings do?', view: 'muscles', glow: ['quadriceps'], a: 'relaxT', opts: ['relaxT', 'contractT', 'pushT'] },
     ],
     levers: [
       { q: 'The arm lifts a cup. What is the pivot?', view: 'armCup', a: 'elbowPivot', opts: ['elbowPivot', 'bicepsEffort', 'cupLoad'] },

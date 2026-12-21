@@ -69,7 +69,7 @@
         { note: '6 labels, no guides', mix: [{ k: 'label', pool: LABEL1, n: 6, views: ['front'] }] },
       ] },
     { id: 'handsfeet', name: 'Hands and feet', short: 'Hands and feet', band: 'y1', skill: 'Hands and feet', same: true,
-      line: 'A close look at the hand and the foot.',
+      line: 'A close look at the hand and the foot. The hand has fingers, a thumb, nails, knuckles, a palm and a wrist. The foot has toes, toenails, a heel, an ankle and a sole.',
       steps: [
         { note: 'Tap it, 2 parts glow', mix: [{ k: 'tap', pool: HAND, n: 2, far: true, views: ['hand'] }, { k: 'tap', pool: FOOT, n: 2, far: true, views: ['foot'] }, { k: 'tap', pool: PALM, n: 2, far: true, views: ['palm'] }] },
         { note: 'Tap it from 3; name it from 2', mix: [{ k: 'tap', pool: HAND, n: 3, views: ['hand'] }, { k: 'name', pool: FOOT, n: 2, views: ['foot'] }, { k: 'tap', pool: PALM, n: 3, views: ['palm'] }, { k: 'name', pool: HAND, n: 2, views: ['hand'] }] },

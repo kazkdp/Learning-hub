@@ -24,7 +24,7 @@
 
   const STAGES = [
     { id: 'feel', name: 'Feel your bones', short: 'Find the bones', band: 'y3', skill: 'Bones',
-      line: 'Inside your body there are hard bones. All the bones together are called the skeleton. Press gently on your head: that hard part is your skull.',
+      line: 'Inside your body there are hard bones. All the bones together are called the skeleton. Press gently on your head: that hard part is your skull. The ribs go round your chest. The backbone goes down your back. The pelvis is at your hips. The thigh bone is at the top of your leg, and the kneecap is at the front of your knee.',
       steps: [
         { note: '2 bones glow, far apart', mix: [{ k: 'tap', pool: FIRST, n: 2, far: true, views: SK }] },
         { note: '3 bones glow', mix: [{ k: 'tap', pool: FIRST, n: 3, views: SK }] },
@@ -32,14 +32,14 @@
         { note: 'Name it from 3', mix: [{ k: 'name', pool: SIX, n: 3, views: SK }, { k: 'tap', pool: SIX, n: 4, views: SK }] },
       ] },
     { id: 'label', name: 'Label the skeleton', short: 'Labels', band: 'y3', skill: 'Labelling the skeleton',
-      line: 'Put the names of the bones on the skeleton.',
+      line: 'Put the names of the bones on the skeleton. Some bones are new: the jaw, the collarbone, the upper arm bone, the forearm bones, the hand bones, the shin bones and the foot bones.',
       steps: [
         { note: '3 labels, with faint guides', mix: [{ k: 'label', pool: FIRST, n: 3, guide: true, views: SK }] },
         { note: '4 labels', mix: [{ k: 'label', pool: SIX, n: 4, views: SK }, { k: 'tap', pool: PLAIN, n: 3, views: SK }] },
         { note: '6 labels, arm and leg bones too', mix: [{ k: 'label', pool: PLAIN, n: 6, views: SK }, { k: 'tap', pool: PLAIN, n: 4, views: SK }] },
       ] },
     { id: 'jobs', name: 'What bones do', short: 'What bones do', band: 'y3', skill: 'What bones do',
-      line: 'Bones hold the body up, protect the soft parts inside, and help us move. The skull protects the brain. The ribs protect the heart and lungs.',
+      line: 'Bones hold the body up, protect the soft parts inside, and help us move. The skull protects the brain. The ribs protect the heart and lungs. The kneecap protects the front of the knee. The backbone and the thigh bone hold the body up.',
       steps: [
         { note: 'Pick its job from 2', mix: [{ k: 'job', pool: JOBS3, n: 2, views: SK }] },
         { note: 'Pick its job from 3', mix: [{ k: 'job', pool: JOBS, n: 3, views: SK }, { k: 'choose', bank: 'bonesDo', n: 3 }] },
@@ -67,18 +67,24 @@
       ] },
     // ---------- KS3 ----------
     { id: 'science', name: 'The science names', short: 'Science names', band: 'y7', skill: 'Science names of the bones', noJump: true,
-      line: 'Each bone has a science name. The thigh bone is the femur. The upper arm bone is the humerus. The breastbone is the sternum.',
+      line: 'Each bone has a science name. The thigh bone is the femur. The upper arm bone is the humerus. The breastbone is the sternum. The collarbone is the clavicle, and the shoulder blade is the scapula. The backbone is made of vertebrae. The shin bones are the tibia and the fibula. The forearm bones are the radius and the ulna.',
       steps: [
         { note: '3 science names, with faint guides', mix: [{ k: 'label', pool: ['humerus', 'femur', 'sternum'], n: 3, guide: true, views: SK }] },
         { note: 'Tap it by its science name', mix: [{ k: 'tap', pool: KS3TAP, n: 3, views: SK }, { k: 'label', pool: KS3, n: 4, views: SK }] },
         { note: 'The arm: humerus, radius, ulna', mix: [{ k: 'label', pool: KS3ARM, n: 4, guide: true, views: ['arm'] }, { k: 'tap', pool: KS3TAP, n: 4, views: SK }] },
         { note: '6 science names', mix: [{ k: 'label', pool: KS3, n: 6, views: SK }, { k: 'label', pool: KS3ARM, n: 4, views: ['arm'] }] },
       ] },
-    { id: 'blood', name: 'Bones make blood', short: 'Bones and joints', band: 'y7', skill: 'Bones and joints', fluent: true,
-      line: 'Bones have four jobs: support, protection, movement and making blood cells. New blood cells are made in the bone marrow.',
+    { id: 'blood', name: 'Bones make blood', short: 'Bones make blood', band: 'y7', skill: 'The four jobs of the skeleton', noJump: true,
+      line: 'Bones have four jobs: support, protection, movement and making blood cells. New blood cells are made in the bone marrow, inside some bones. The vertebrae protect the spinal cord. The femur is the longest bone.',
       steps: [
-        { note: 'Jobs, marrow and joints', mix: [{ k: 'choose', bank: 'ks3', n: 3 }, { k: 'jobTap', pool: ['ribs', 'skull'], n: 2, views: SK }] },
-        { note: 'Missing or wrong label', mix: [{ k: 'choose', bank: 'ks3', n: 3 }, { k: 'missing', pool: KS3, n: 5, views: SK }, { k: 'wrong', pool: KS3, n: 5, views: SK }] },
+        { note: 'Jobs and marrow', mix: [{ k: 'choose', bank: 'ks3', n: 3 }, { k: 'jobTap', pool: ['ribs', 'skull'], n: 2, views: SK }] },
+        { note: 'Missing label', mix: [{ k: 'choose', bank: 'ks3', n: 3 }, { k: 'missing', pool: KS3, n: 5, views: SK }] },
+      ] },
+    { id: 'jointKinds', name: 'Kinds of joint', short: 'Kinds of joint', band: 'y7', skill: 'Kinds of joint', fluent: true,
+      line: 'The shoulder and the hip are ball and socket joints: they can move round in a circle. The elbow and the knee are hinge joints: they bend one way, like a door. Ligaments hold the bones together at a joint. Cartilage stops the bones rubbing.',
+      steps: [
+        { note: 'Ball and socket, or hinge', mix: [{ k: 'choose', bank: 'jointKinds', n: 3 }] },
+        { note: 'Joints, and the wrong label', mix: [{ k: 'choose', bank: 'jointKinds', n: 3 }, { k: 'choose', bank: 'ks3', n: 3 }, { k: 'wrong', pool: KS3, n: 5, views: SK }] },
       ] },
   ];
 
@@ -128,12 +134,15 @@
     ks3: [
       { q: 'Bones have four jobs. Which list is right?', crop: SK_PIC, a: 'fourJobs', opts: ['fourJobs', 'fourWrong', 'fourWarm'] },
       { q: 'Where are new blood cells made?', crop: SK_PIC, a: 'marrow', opts: ['marrow', 'heartBlood', 'skinBlood'] },
+      { q: 'Which bones protect the spinal cord?', crop: SK_PIC, a: 'vertebrae', opts: ['vertebrae', 'sternum', 'femur'] },
+      { q: 'Which bone is the longest in the body?', crop: SK_PIC, a: 'femur', opts: ['femur', 'humerus', 'tibia'] },
+    ],
+    jointKinds: [
       { q: 'The shoulder can move round in a circle. What kind of joint is it?', crop: SK_PIC, a: 'ballSocket', opts: ['ballSocket', 'hinge', 'fixed'] },
       { q: 'The elbow and the knee bend one way only, like the hinge of a door. What kind of joint are they?', crop: SK_PIC, a: 'hinge', opts: ['hinge', 'ballSocket', 'fixed'] },
       { q: 'What do ligaments do?', crop: SK_PIC, a: 'ligament', opts: ['ligament', 'tendonJob', 'bloodJob'], tip: 'Tendons join muscles to bones. Ligaments are different.' },
       { q: 'What does the cartilage at the ends of the bones do?', crop: SK_PIC, a: 'cartilage', opts: ['cartilage', 'colour', 'heavy'] },
-      { q: 'Which bones protect the spinal cord?', crop: SK_PIC, a: 'vertebrae', opts: ['vertebrae', 'sternum', 'femur'] },
-      { q: 'Which bone is the longest in the body?', crop: SK_PIC, a: 'femur', opts: ['femur', 'humerus', 'tibia'] },
+      { q: 'The hip can move round in a circle. What kind of joint is it?', crop: SK_PIC, a: 'ballSocket', opts: ['ballSocket', 'hinge', 'fixed'] },
     ],
   };
 

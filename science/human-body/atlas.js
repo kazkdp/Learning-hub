@@ -230,8 +230,8 @@
   const SCENES = [
     { text: 'The music is loud.', sense: 'hear', pic: '🎵' }, { text: 'The dog is barking.', sense: 'hear', pic: '🐕' },
     { text: 'The bread smells nice.', sense: 'smell', pic: '🍞' }, { text: 'The soap smells of flowers.', sense: 'smell', pic: '🧼' },
-    { text: 'The sky is blue.', sense: 'see', pic: '☁️' }, { text: 'The red car is far away.', sense: 'see', pic: '🚗' },
-    { text: 'The orange is sweet.', sense: 'taste', pic: '🍊' }, { text: 'The crisps are salty.', sense: 'taste', pic: '🥔' },
+    { text: 'The rainbow has lots of colours.', sense: 'see', pic: '🌈' }, { text: 'The red car is far away.', sense: 'see', pic: '🚗' },
+    { text: 'The orange is sweet.', sense: 'taste', pic: '🍊' }, { text: 'The chips are salty.', sense: 'taste', pic: '🍟' },
     { text: 'The ice is cold.', sense: 'touch', pic: '🧊' }, { text: 'The cat\u2019s fur is soft.', sense: 'touch', pic: '🐈' },
   ];
   // Close-up crops of the face and hand for the senses cards (viewBox in body-art.js coordinates).

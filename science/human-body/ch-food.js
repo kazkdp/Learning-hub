@@ -33,7 +33,7 @@
         { note: 'Tap it on the body', mix: [{ k: 'next', path: PATH, n: 3, views: IN }, { k: 'tap', pool: TUBE, n: 3, views: IN }] },
       ] },
     { id: 'label', name: 'Label the inside', short: 'Labels', band: 'y4', skill: 'Labelling the digestive system',
-      line: 'Put the names on the picture of the inside of the body.',
+      line: 'Put the names on the picture of the inside of the body. One part is new: the liver. It is the big part next to the stomach.',
       steps: [
         { note: '2 labels, with faint guides', mix: [{ k: 'label', pool: TUBE, n: 2, guide: true, views: IN }] },
         { note: '4 labels', mix: [{ k: 'label', pool: ORGANS, n: 4, views: IN }, { k: 'name', pool: ORGANS, n: 3, views: IN }] },
@@ -47,7 +47,7 @@
         { note: '5 parts', mix: [{ k: 'place', pool: ['stomach', 'liver', 'smallIntestine', 'largeIntestine', 'oesophagus'], n: 5, views: IN }] },
       ] },
     { id: 'jobs', name: 'What each part does', short: 'Jobs', band: 'y4', skill: 'What each part does',
-      line: 'Each part has a job. The stomach churns the food. The small intestine takes the goodness into the blood.',
+      line: 'Each part has a job. The mouth chews the food. The oesophagus squeezes it down. The stomach churns it. The small intestine takes the goodness into the blood. The large intestine takes water back out.',
       steps: [
         { note: 'Pick its job from 2', mix: [{ k: 'job', pool: TUBE, n: 2, views: IN }] },
         { note: 'Pick its job from 3', mix: [{ k: 'job', pool: TUBE, n: 3, views: IN }] },
@@ -68,13 +68,13 @@
       ] },
     // ---------- KS3 ----------
     { id: 'broken', name: 'Big molecules, small molecules', short: 'Small molecules', band: 'y7', skill: 'Digesting food', noJump: true,
-      line: 'Food is made of big molecules: carbohydrates, proteins and fats. Digestion breaks them into small molecules.',
+      line: 'Food is made of big molecules: carbohydrates, proteins and fats. Digestion breaks them into small molecules. Carbohydrates, like starch, are broken into sugars, such as glucose. Proteins are broken into amino acids. Fats are broken into fatty acids and glycerol.',
       steps: [
         { note: 'Big and small molecules', mix: [{ k: 'choose', bank: 'bigSmall', n: 3 }] },
         { note: 'What each one is broken into', mix: [{ k: 'choose', bank: 'bigSmall', n: 2 }, { k: 'choose', bank: 'brokenInto', n: 4 }] },
       ] },
     { id: 'enzymes', name: 'Enzymes', short: 'Enzymes', band: 'y7', skill: 'Enzymes', noJump: true,
-      line: 'Enzymes are like tiny scissors. They cut big food molecules into small ones, so they can pass into the blood.',
+      line: 'Enzymes are like tiny scissors. They cut big food molecules into small ones, so they can pass into the blood. Amylase cuts starch. Protease cuts proteins. Lipase cuts fats. Spit has amylase in it, so digestion starts in the mouth. The stomach makes acid, and the liver makes bile.',
       steps: [
         { note: 'Which enzyme?', mix: [{ k: 'choose', bank: 'enzymes', n: 3 }] },
         { note: 'Where, and why?', mix: [{ k: 'choose', bank: 'enzymes', n: 3 }, { k: 'choose', bank: 'enzymeWhy', n: 3 }] },
@@ -86,12 +86,12 @@
         { note: 'How the villi work', mix: [{ k: 'choose', bank: 'blood', n: 3 }] },
       ] },
     { id: 'bacteria', name: 'The large intestine and gut bacteria', short: 'Gut bacteria', band: 'y8', skill: 'Gut bacteria', same: true,
-      line: 'Helpful bacteria live in the large intestine. The large intestine takes water back out of what is left.',
+      line: 'Helpful bacteria live in the large intestine. They break down some fibre and make some vitamins. The large intestine takes water back out of what is left.',
       steps: [
         { note: '3 answers', mix: [{ k: 'choose', bank: 'bacteria', n: 3 }] },
       ] },
     { id: 'explain', name: 'Explain digestion', short: 'Explain it', band: 'y8', skill: 'Explaining digestion', fluent: true,
-      line: 'Why is each part the way it is? And the last parts of the tube: the rectum and the anus.',
+      line: 'Why is each part the way it is? Chewing makes small pieces, so enzymes work faster. Stomach acid kills germs. The small intestine is long and folded, so it has a big surface. And the last parts of the tube: the rectum and the anus.',
       steps: [
         { note: 'Why? and every label', mix: [{ k: 'choose', bank: 'explain', n: 3 }, { k: 'label', pool: KS3, n: 6, views: IN }] },
         { note: 'Why? and the whole journey', mix: [{ k: 'choose', bank: 'explain', n: 3 }, { k: 'order', path: ['mouth', 'oesophagus', 'stomach', 'smallIntestine', 'largeIntestine', 'rectum', 'anus'], n: 7, views: IN }, { k: 'jobTap', pool: KS3, n: 4, views: IN }] },
