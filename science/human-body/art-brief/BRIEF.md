@@ -37,6 +37,8 @@ The app now acts out short scenes: the figure speaks, moves an arm, and paper cu
 | **Kas, in Gemini or ChatGPT** | Paints the raw pictures with the prompts in `STYLE.md` and puts them in `art-brief/incoming/`, named as `file` in `pieces.json` (`.png`). |
 | **Antigravity** | Runs `prepare.py`, checks every line of each `check` list, says which pictures must be painted again and why, then commits and pushes (steps 6 to 9 above). It never paints, crops or edits a picture itself. |
 
+**Kas, 21 Dec 2026 (later): Antigravity may also paint batch 2 itself with Nano Banana. The whole job, with every prompt and reference, is in `BATCH-2.md`.** `body-front-clothed` is done and approved: it is now the app's body.
+
 Which tool for which picture:
 - **Plates and poses** (`kind: plate`): Gemini (Nano Banana), because only it offers 9:16 and 3:4. Each needs its green copy.
 - **Sheets** (`kind: sheet`): Gemini or ChatGPT, whichever is cheaper. 3:2, no green copy needed: the sheet itself is painted on flat #00FF00.
