@@ -49,7 +49,7 @@
       line: 'Cells of the same kind work together as a tissue. Tissues make an organ, like the stomach. Organs work together as an organ system, like the digestive system. All the systems make an organism: you.',
       steps: [
         { note: 'Which is which?', mix: [{ k: 'tap', pool: LEVELS, n: 2, views: ['levels'] }, { k: 'choose', bank: 'levels', n: 2 }] },
-        { note: 'Smallest to biggest', mix: [{ k: 'order', path: LEVELS, n: 5, ask: ASK, views: CV }, { k: 'choose', bank: 'levels', n: 3 }] },
+        { note: 'Smallest to biggest', mix: [{ k: 'order', path: LEVELS, n: 5, ask: ASK, askFirst: 'Start with the smallest.', askHint: 'It is a little bigger.', views: CV }, { k: 'choose', bank: 'levels', n: 3 }] },
       ] },
     { id: 'respire', name: 'Respiration', short: 'Respiration', band: 'y8', skill: 'Respiration', noJump: true,
       line: 'Every cell needs energy. In the mitochondria, glucose (sugar from food) and oxygen react. This releases energy, and makes carbon dioxide and water. It is called aerobic respiration. Breathing is not the same thing.',
@@ -61,7 +61,7 @@
       line: 'Use everything you know about cells.',
       steps: [
         { note: 'Missing or wrong label', mix: [{ k: 'missing', pool: PARTS, n: 4, views: CV }, { k: 'wrong', pool: PARTS, n: 3, views: CV }, { k: 'choose', bank: 'special', n: 2 }] },
-        { note: 'Everything', mix: [{ k: 'order', path: LEVELS, n: 5, ask: ASK, views: CV }, { k: 'choose', bank: 'respire', n: 2 }, { k: 'choose', bank: 'anaerobic', n: 2 }, { k: 'missing', pool: SPECIAL, n: 4, views: SP }] },
+        { note: 'Everything', mix: [{ k: 'order', path: LEVELS, n: 5, ask: ASK, askFirst: 'Start with the smallest.', askHint: 'It is a little bigger.', views: CV }, { k: 'choose', bank: 'respire', n: 2 }, { k: 'choose', bank: 'anaerobic', n: 2 }, { k: 'missing', pool: SPECIAL, n: 4, views: SP }] },
       ] },
   ];
 

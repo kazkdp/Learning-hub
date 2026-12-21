@@ -194,6 +194,14 @@
     P('organL', 'organ', 'an', ['levels'], 'Look at the box with the stomach in it.', 'y7'),
     P('system', 'organ system', 'an', ['levels'], 'Look at the box with the whole food tube in it.', 'y7'),
     P('organism', 'organism', 'an', ['levels'], 'Look at the box with a whole person in it.', 'y7'),
+    // growing up (Year 2: "animals, including humans, have offspring which grow into adults"; Year 5: "the changes as
+    // humans develop to old age"). Life stages only: puberty is left out (Kas, 21 Dec 2026).
+    P('baby', 'baby', 'a', ['lifeStages', 'lifeMixed'], 'Look at the smallest person, sitting on the floor.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('toddler', 'toddler', 'a', ['lifeStages', 'lifeMixed'], 'Look at the very small person who can stand up.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('child', 'child', 'a', ['lifeStages', 'lifeMixed'], 'Look at the person who is bigger than the toddler, but much smaller than the adults.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('teenager', 'teenager', 'a', ['lifeStages', 'lifeMixed'], 'Look at the thin person, nearly as tall as an adult.', 'y5', { nameAsk: 'Which stage of life is this person at?' }),
+    P('adult', 'adult', 'an', ['lifeStages', 'lifeMixed'], 'Look at the tallest person.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('olderAdult', 'older adult', 'an', ['lifeStages', 'lifeMixed'], 'Look at the person with a walking stick.', 'y5', { nameAsk: 'Which stage of life is this person at?' }),
   ];
   const BY = {}; PARTS.forEach(p => { BY[p.id] = p; });
 

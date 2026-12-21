@@ -60,7 +60,8 @@
     eyelid: 'lid', eyeWhite: 'white', iris: 'iris', pupil: 'pupil', lamp: 'lamp', ball: 'ball', cornea: 'front', lens: 'lens', retina: 'back', opticNerve: 'nerve',
     outerEar: 'outer', earCanal: 'canal', eardrum: 'drum', earBones: 'middle', cochlea: 'inner', hearingNerve: 'nerve',
     cellMembrane: 'edge', cytoplasm: 'jelly', nucleus: 'nucleus', mitochondria: 'mito', nerveCell: 'nerveC', muscleCell: 'muscleC', ciliatedCell: 'ciliaC',
-    cellL: 'L1', tissue: 'L2', organL: 'L3', system: 'L4', organism: 'L5' };
+    cellL: 'L1', tissue: 'L2', organL: 'L3', system: 'L4', organism: 'L5',
+    baby: 'age1', toddler: 'age2', child: 'age3', teenager: 'age4', adult: 'age5', olderAdult: 'age6' };
 
   // A part's area in its view (small parts are checked first when a tap could be two parts).
   function areaOf(view, id) {
@@ -355,7 +356,7 @@
     const w = (id) => teeth ? AT.word(id) : AT.BY[id].name;
     it.choices.forEach((id) => addCard({ word: w(id), id, onTap: () => answerCard(id === it.target, id) }));
     const p = AT.BY[it.target], noun = p.noun || 'part';
-    const q = teeth ? 'What are these teeth called?' : p.many ? 'What are these ' + noun + 's called?' : 'What is this ' + noun + ' called?';
+    const q = p.nameAsk ? p.nameAsk : teeth ? 'What are these teeth called?' : p.many ? 'What are these ' + noun + 's called?' : 'What is this ' + noun + ' called?';
     return { text: q, voice: q + ' ' + it.choices.map(w).join(', or ') + '?' };
   }
   // What does it do? The part glows; the cards are jobs.
@@ -705,7 +706,7 @@
     const prev = it.done ? optionInfo(it.seq[it.done - 1]).word : '';
     const th = it.spec.thing || 'food';
     if (it.stepMisses === 1) {
-      if (it.spec.ask) tip(it.done ? 'What comes after ' + prev + '? It is a little bigger.' : 'Start with the smallest.');
+      if (it.spec.ask) tip(it.done ? 'What comes after ' + prev + '?' + (it.spec.askHint ? ' ' + it.spec.askHint : '') : it.spec.askFirst || 'Which comes first?');
       else tip(it.done ? 'Where does the ' + th + ' go after the ' + prev + '?' : th === 'food' ? 'Where does the food go in first?' : 'Where does the ' + th + ' go first?');
     }
     else if (it.stepMisses === 2) { const b = cardFor(it.seq[it.done]); if (b) b.classList.add('is-hint'); tip('Look at the name that glows.'); }
@@ -942,6 +943,7 @@
       ['Heart and lungs', [['chestIn', 'Chest'], ['circulation', 'Blood vessels'], ['loops', 'Two loops'], ['heart', 'Heart'], ['blood', 'Blood'], ['alveoli', 'Air sacs']]],
       ['Eye and ear', [['eye', 'Eye'], ['eyeSection', 'Inside the eye'], ['earSection', 'Inside the ear']]],
       ['Cells', [['cell', 'A cell'], ['special', 'Special cells']]],
+      ['Growing up', [['lifeStages', 'Growing up']]],
     ].map(([g, vs]) => [g, vs.filter(([v]) => A.box(v))]).filter(([, vs]) => vs.length);
     let group = 0, view = 'front', tone = 0;
     const bar = $('viewBar');
