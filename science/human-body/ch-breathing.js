@@ -29,8 +29,8 @@
       line: 'You breathe air in through your nose and your mouth. The air goes down into your lungs. Your body needs air all the time.',
       steps: [
         { note: '2 parts glow', mix: [{ k: 'tap', pool: ['nose', 'mouth', 'lungs'], n: 2, far: true, views: CH }] },
-        { note: '3 parts glow', mix: [{ k: 'tap', pool: ['nose', 'mouth', 'lungs', 'windpipe'], n: 3, views: CH }, { k: 'choose', bank: 'air', n: 2 }] },
-        { note: 'What do you need?', mix: [{ k: 'choose', bank: 'air', n: 3 }, { k: 'tap', pool: ['nose', 'mouth', 'lungs', 'windpipe', 'heart'], n: 3, views: CH }] },
+        { note: '3 parts glow', mix: [{ k: 'tap', pool: ['nose', 'mouth', 'lungs'], n: 3, views: CH }, { k: 'choose', bank: 'air', n: 2 }] },
+        { note: 'What do you need?', mix: [{ k: 'choose', bank: 'air', n: 3 }, { k: 'tap', pool: ['nose', 'mouth', 'lungs', 'heart'], n: 3, views: CH }] },
       ] },
     { id: 'airway', name: 'Where the air goes', short: 'The airway', band: 'y6', skill: 'The air\u2019s journey',
       line: 'Air goes in through your nose, down a tube in your neck called the windpipe, and into your lungs.',
@@ -45,7 +45,7 @@
         { note: 'Bronchi and diaphragm: 2 glow', mix: [{ k: 'tap', pool: ['bronchi', 'diaphragm', 'windpipe'], n: 2, views: CH }] },
         { note: '4 labels, with faint guides', mix: [{ k: 'label', pool: PARTS, n: 4, guide: true, views: CH }] },
         { note: '5 labels; their jobs', mix: [{ k: 'label', pool: ALL, n: 5, views: CH }, { k: 'job', pool: PARTS, n: 3, views: CH }] },
-        { note: 'The air\u2019s journey: 5 steps', mix: [{ k: 'order', path: AIR_KS3, n: 5, thing: 'air', views: CH }, { k: 'jobTap', pool: PARTS, n: 3, views: CH }] },
+        { note: 'The air\u2019s journey: 4 steps', mix: [{ k: 'order', path: ['nose', 'windpipe', 'bronchi', 'lungs'], n: 4, thing: 'air', views: CH }, { k: 'jobTap', pool: PARTS, n: 3, views: CH }] },
       ] },
     { id: 'how', name: 'Breathing in and out', short: 'In and out', band: 'y7', skill: 'How breathing works',
       line: 'To breathe in, the diaphragm pulls down and the ribs move up and out. The chest gets bigger, and air comes in. To breathe out, they go back. The chest gets smaller, and air is pushed out.',
@@ -99,6 +99,7 @@
     opensTubes: O('It helps to open the air tubes.'), cleansTeeth: O('It cleans the teeth.'), slowsHeart: O('It makes the heart beat slower.'),
     fillUp: O('They fill with air and get bigger.'), getSmaller: O('They let the air out and get smaller.'), staySame: O('They stay the same size as before.'),
     pressureDown: O('It goes down, so air comes in.'), pressureUp: O('It goes up, so air goes out.'),
+    chestW: O('chest'),
     highToLow: O('from high pressure to low pressure'), lowToHigh: O('from low pressure to high pressure'),
   };
   const BANKS = {
@@ -110,8 +111,8 @@
     ],
     // the picture shows the arrow, and the child looks at what the diaphragm and lungs do
     inOut: [
-      { q: 'Look at the arrow by the nose. Is this body breathing in or breathing out?', view: 'chestIn', art: IN, glow: ['diaphragm'], a: 'breathIn', opts: ['breathIn', 'breathOut'] },
-      { q: 'Look at the arrow by the nose. Is this body breathing in or breathing out?', view: 'chest', art: IN, glow: ['diaphragm'], a: 'breathOut', opts: ['breathOut', 'breathIn'] },
+      { q: 'Look at the arrow by the nose. Is this body breathing in or breathing out?', view: 'chestIn', art: IN, a: 'breathIn', opts: ['breathIn', 'breathOut'] },
+      { q: 'Look at the arrow by the nose. Is this body breathing in or breathing out?', view: 'chest', art: IN, a: 'breathOut', opts: ['breathOut', 'breathIn'] },
       { q: 'This body is breathing in. What does the diaphragm do?', view: 'chestIn', art: IN, glow: ['diaphragm'], a: 'pullsDown', opts: ['pullsDown', 'domesUp', 'staysStill'] },
     ],
     how: [
@@ -139,7 +140,7 @@
       { q: 'In the model, what are the balloons like?', view: 'belljar', glow: ['balloons'], a: 'lungs', opts: ['lungs', 'heart', 'stomach'] },
       { q: 'In the model, what is the rubber sheet like?', view: 'belljar', glow: ['sheet'], a: 'diaphragm', opts: ['diaphragm', 'lungs', 'heart'] },
       { q: 'In the model, what is the glass tube like?', view: 'belljar', glow: ['tube'], a: 'windpipe', opts: ['windpipe', 'oesophagus', 'diaphragm'] },
-      { q: 'In the model, what is the jar like?', view: 'belljar', glow: ['jar'], a: 'ribs', opts: ['ribs', 'stomach', 'heart'] },
+      { q: 'In the model, what is the jar like?', view: 'belljar', glow: ['jar'], a: 'chestW', opts: ['chestW', 'stomach', 'heart'] },
       { q: 'The sheet is pulled down. What happens to the balloons?', view: 'belljarIn', glow: ['sheet'], a: 'fillUp', opts: ['fillUp', 'getSmaller', 'staySame'] },
     ],
     pressure: [

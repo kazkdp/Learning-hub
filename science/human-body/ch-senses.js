@@ -25,14 +25,14 @@
 
   const STAGES = [
     { id: 'myeye', name: 'Your eye', short: 'The eye', band: 'y3', skill: 'The eye',
-      line: 'Look at an eye up close. The black circle in the middle is the pupil. The coloured ring round it is the iris.',
+      line: 'Look at an eye up close. The black circle in the middle is the pupil. The coloured ring round it is the iris. The white part is the white of the eye. The skin that closes over the eye is the eyelid. The line of hair above the eye is the eyebrow.',
       steps: [
         { note: '2 parts glow, far apart', mix: [{ k: 'tap', pool: ['pupil', 'iris', 'eyebrow'], n: 2, far: true, views: EYE }] },
         { note: '3 parts glow', mix: [{ k: 'tap', pool: OUT, n: 3, views: EYE }, { k: 'label', pool: ['pupil', 'iris', 'eyebrow'], n: 3, guide: true, views: EYE }] },
         { note: '5 labels; name it', mix: [{ k: 'label', pool: OUT, n: 5, views: EYE }, { k: 'name', pool: OUT, n: 3, views: EYE }] },
       ] },
     { id: 'hear', name: 'How you hear', short: 'Hearing', band: 'y4', skill: 'How we hear',
-      line: 'A sound is made when something vibrates (shakes very fast). The vibrations travel through the air into your ear. The ear canal takes them to the eardrum.',
+      line: 'A sound is made when something vibrates (shakes very fast). The vibrations travel through the air into your ear. The outer ear is the part of the ear you can see. The ear canal takes them to the eardrum.',
       steps: [
         { note: 'Sounds and the ear', mix: [{ k: 'choose', bank: 'hear', n: 2 }, { k: 'tap', pool: ['outerEar', 'earCanal', 'eardrum'], n: 2, views: EAR }] },
         { note: '3 labels; the sound\u2019s journey', mix: [{ k: 'label', pool: ['outerEar', 'earCanal', 'eardrum'], n: 3, guide: true, views: EAR }, { k: 'order', path: ['outerEar', 'earCanal', 'eardrum'], n: 3, thing: 'sound', views: EAR }, { k: 'choose', bank: 'hear', n: 2 }] },

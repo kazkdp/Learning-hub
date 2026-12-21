@@ -74,7 +74,9 @@
         { note: 'Find the chambers: 2 glow', mix: [{ k: 'tap', pool: CHAMBERS, n: 2, views: HV }] },
         { note: '4 chambers, with faint guides', mix: [{ k: 'label', pool: CHAMBERS, n: 4, guide: true, views: HV }] },
         { note: 'The tubes and the valves', mix: [{ k: 'label', pool: TUBES, n: 4, views: HV }, { k: 'tap', pool: ['valves', 'aorta', 'venaCava', 'pulmonaryArtery'], n: 3, views: HV }] },
-        { note: 'Their jobs', mix: [{ k: 'job', pool: HEART_ALL, n: 3, views: HV }, { k: 'choose', bank: 'inside', n: 3 }] },
+        // (the jobs are asked of the chambers and the valves only: "pumping blood to the lungs" and "carrying blood to
+        // the lungs" side by side would be two right-sounding answers)
+        { note: 'Their jobs', mix: [{ k: 'job', pool: CHAMBERS.concat(['valves']), n: 3, views: HV }, { k: 'choose', bank: 'inside', n: 3 }] },
       ] },
     { id: 'loops', name: 'Two loops', short: 'Two loops', band: 'y8', skill: 'The double circulation', fluent: true,
       line: 'Blood goes round two loops. The right side of the heart pumps it to the lungs, to pick up oxygen. The left side pumps it round the body.',
