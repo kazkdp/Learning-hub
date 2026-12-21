@@ -13,6 +13,7 @@
      { turn: view, which: 'body', say }   turn over (front to back, hand to palm)
      { prop, to: id, off: [x, y], say }   a paper prop glides to beside a part; { act: ring | bite | sniff | land | shine }
      { fix: id, tag, say }                a label's word changes
+     { putBack: id, say }                 his turn inside the scene: drag the close-up back to that part
      { glow: id }, { clear: true | 'all' }, { pause: ms }, { pose: name }
    What a scene teaches is what the stage's questions ask (the same names and the same senses as atlas.js). */
 (function () {
@@ -193,5 +194,102 @@
       { fix: 'hand', tag: 'hand', say: 'No! It is my hand.' },
       { clear: true },
     ], turn: 'Your turn. Find the wrong one.' },
+  };
+})();
+
+/* Chapter: the heart and blood (Year 6 to Year 8). The heart lifts out of the chest, beats, and goes back. */
+(function () {
+  'use strict';
+  const S = window.BodyScenes = window.BodyScenes || {};
+  S.heart = {
+    myheart: { beats: [
+      { enter: 'front' },
+      { move: 'Put your hand on your chest. Can you feel a beat?', hold: 2200 },
+      { close: 'chestIn', from: 'chest', say: 'Inside my chest are my lungs and my heart.' },
+      { label: 'lungs', place: 'left', say: 'These are my lungs.' },
+      { label: 'heart', say: 'This is my heart, between my lungs.' },
+      { label: 'ribs', say: 'My ribs keep them safe.' },
+      { label: 'windpipe', place: 'left' },
+      { back: 'chest' },
+      { close: 'heart', from: 'chest', bare: true, say: 'My heart is a muscle.' },
+      { act: 'beat', say: 'It pumps blood all the time.' },
+      { act: 'beat', say: 'Even when I am asleep.' },
+      { putBack: 'chest', say: 'Put my heart back in my chest.' },
+    ], turn: 'Well done! Now the questions.' },
+
+    vessels: { beats: [
+      { enter: 'front' },
+      { close: 'loops', from: 'chest', say: 'Blood moves round me in tubes.' },
+      { say: 'They are called blood vessels.' },
+      { label: 'heart', say: 'Here is my heart.' },
+      { label: 'arteries', say: 'Arteries take blood away from my heart.' },
+      { label: 'veins', place: 'left', say: 'Veins bring blood back to my heart.' },
+      { say: 'Red and blue are only a key. Real blood is red.' },
+    ], turn: 'Your turn. Arteries or veins?' },
+
+    carries: { beats: [
+      { enter: 'front' },
+      { close: 'loops', from: 'chest' },
+      { label: 'heart', say: 'My heart pumps the blood.' },
+      { label: 'lungs', say: 'Blood picks up oxygen in my lungs.' },
+      { label: 'bodyBox', tag: 'body', say: 'It carries oxygen, food and water everywhere.' },
+    ], turn: 'Your turn!' },
+
+    journey: { beats: [
+      { enter: 'front' },
+      { close: 'loops', from: 'chest', say: 'Let\u2019s follow my blood round.' },
+      { glow: 'heart', say: 'My heart pumps it.' },
+      { glow: 'arteries', say: 'Into the arteries.' },
+      { glow: 'bodyBox', say: 'Out to my body.' },
+      { glow: 'veins', say: 'The veins bring it back.' },
+      { glow: 'heart', say: 'Back to my heart. Round and round!' },
+    ], turn: 'Your turn. What comes next?' },
+
+    pulse: { beats: [
+      { enter: 'front' },
+      { label: 'wrist', tag: 'pulse', say: 'Each heartbeat makes a beat in my wrist.' },
+      { label: 'neck', tag: 'pulse', place: 'left', say: 'And in my neck. That beat is my pulse.' },
+      { move: 'Find the pulse in your own wrist!', hold: 3000 },
+      { say: 'When I run, my heart beats faster.' },
+      { say: 'My muscles need more oxygen.' },
+    ], turn: 'Your turn!' },
+
+    blood: { beats: [
+      { enter: 'front' },
+      { close: 'blood', from: 'arm', say: 'This is a drop of my blood, very big.' },
+      { label: 'redBloodCell', say: 'Red blood cells carry oxygen.' },
+      { label: 'whiteBloodCell', say: 'White blood cells fight germs.' },
+      { label: 'platelet', place: 'left', say: 'Platelets help a cut stop bleeding.' },
+      { label: 'plasma', place: 'left', say: 'Plasma is the yellow liquid they float in.' },
+    ], turn: 'Your turn!' },
+
+    inside: { beats: [
+      { enter: 'front' },
+      { close: 'heart', from: 'chest', bare: true, say: 'My heart has four rooms called chambers.' },
+      { label: 'rightAtrium', place: 'left', say: 'Right atrium: blood from my body comes in.' },
+      { label: 'leftAtrium', say: 'Left atrium: blood from my lungs comes in.' },
+      { label: 'rightVentricle', place: 'left', say: 'Right ventricle: it pumps blood to my lungs.' },
+      { label: 'leftVentricle', say: 'Left ventricle: it pumps blood to my body.' },
+      { say: 'My heart faces you, so its right is on your left.' },
+    ], turn: 'Your turn!' },
+
+    tubes: { beats: [
+      { enter: 'front' },
+      { close: 'heart', from: 'chest', bare: true, say: 'Four big tubes join my heart.' },
+      { label: 'venaCava', place: 'left', say: 'The vena cava brings blood from my body.' },
+      { label: 'pulmonaryArtery', place: 'left', say: 'The pulmonary artery takes it to my lungs.' },
+      { label: 'pulmonaryVein', say: 'The pulmonary vein brings it back.' },
+      { label: 'aorta', say: 'The aorta takes it out to my body.' },
+      { label: 'valves', say: 'Valves stop blood going backwards.' },
+    ], turn: 'Your turn!' },
+
+    loops: { beats: [
+      { enter: 'front' },
+      { close: 'loops', from: 'chest', say: 'My blood goes round two loops.' },
+      { glow: 'rightSide', say: 'My right side pumps blood to my lungs.' },
+      { glow: 'lungs', say: 'It picks up oxygen there.' },
+      { glow: 'leftSide', say: 'My left side pumps it round my body.' },
+      { glow: 'bodyBox' },
+    ], turn: 'Your turn!' },
   };
 })();
