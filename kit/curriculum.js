@@ -2,7 +2,7 @@
    Combines two official UK frameworks side by side to support autistic learners' spiky profiles:
      Layer 1 (Academic Staircase):
        DfE Engagement & Pre-Key Stage Standards 1–6 -> EYFS -> Y1–Y6 (NC & NCETM Ready-to-Progress)
-       -> Entry Level 1–3 / Functional Skills -> Key Stage 3 -> GCSE Foundation & Higher.
+       -> Key Stage 3 (Y7–Y9). The hub ends at Year 9: no Entry Level or GCSE (Kas, 21 Dec 2026).
      Layer 2 (Autism & Independence Branches):
        Autism Education Trust (AET) 8 Progression Branches + Preparing for Adulthood (PfA) 4 Pillars,
        measured by independence/support level (Not Yet Developed -> Emerging -> Developing -> Achieved).
@@ -12,7 +12,7 @@
 (function (root) {
   'use strict';
 
-  /* ---------- 1. Layer 1: The 12 UK Academic Progression Bands (Pre-KS 1–6 -> GCSE Higher) ---------- */
+  /* ---------- 1. Layer 1: The 11 UK Academic Progression Bands (Pre-KS 1–6 -> Year 9) ---------- */
   var BANDS = [
     { id: 'pre-ks', name: 'Pre-Key Stage (Std 1–4)', short: 'Pre-KS', ks: 'Pre-Key Stage', age: 'Foundations', order: 0,
       desc: 'DfE Pre-Key Stage Standards 1–4: concrete, visual-first subject foundations before Year 1.' },
@@ -30,14 +30,12 @@
       desc: 'Upper Key Stage 2: multi-step reasoning, fractions/decimals, morphology and precise style.' },
     { id: 'y6',     name: 'Year 6',                  short: 'Y6',     ks: 'Upper KS2',     age: '10–11',       order: 7,
       desc: 'End of Key Stage 2: independent KS2 mastery across Maths, SPaG, Reading and Science.' },
-    { id: 'entry',  name: 'Entry Level / Functional', short: 'Entry', ks: 'Entry 1–3',     age: 'Functional',  order: 8,
-      desc: 'UK Entry Level Certificates (ELC 1–3) & Functional Skills: practical real-world Maths, English & independence milestone.' },
-    { id: 'ks3',    name: 'Key Stage 3',             short: 'KS3',    ks: 'Key Stage 3',   age: '11–14',       order: 9,
-      desc: 'Secondary Years 7–9: algebra, ratio, formal analysis, scientific enquiry and abstract models.' },
-    { id: 'gcse-f', name: 'GCSE Foundation',         short: 'GCSE F', ks: 'Key Stage 4',   age: '14–16',       order: 10,
-      desc: 'Key Stage 4 GCSE Foundation tier (Grades 1–5): structured exam-ready application.' },
-    { id: 'gcse-h', name: 'GCSE Higher',             short: 'GCSE H', ks: 'Key Stage 4',   age: '14–16',       order: 11,
-      desc: 'Key Stage 4 GCSE Higher tier (Grades 4–9): multi-step synthesis, proof and extended writing.' }
+    { id: 'y7',     name: 'Year 7',                  short: 'Y7',     ks: 'Key Stage 3',   age: '11–12',       order: 8,
+      desc: 'Start of Key Stage 3: secure KS2 basics used in new ways, early algebra, ratio and more formal writing.' },
+    { id: 'y8',     name: 'Year 8',                  short: 'Y8',     ks: 'Key Stage 3',   age: '12–13',       order: 9,
+      desc: 'Middle of Key Stage 3: equations, proportion, analysing texts and planning scientific enquiry.' },
+    { id: 'y9',     name: 'Year 9',                  short: 'Y9',     ks: 'Key Stage 3',   age: '13–14',       order: 10,
+      desc: 'End of Key Stage 3, the top of the hub: confident reasoning, abstract models and independent extended writing.' }
   ];
 
   var BAND_MAP = {};
@@ -125,7 +123,7 @@
   var AET_MAP = {};
   AET_BRANCHES.forEach(function (b) { AET_MAP[b.id] = b; });
 
-  /* ---------- 3. Verified UK Statutory Objective Registry (DfE / NCETM / Pre-KS / Functional / GCSE) ---------- */
+  /* ---------- 3. Verified UK Statutory Objective Registry (DfE / NCETM / Pre-KS) ---------- */
   var OBJECTIVES = {
     // Maths – DfE Pre-Key Stage Standards & EYFS ELG
     'PKS-M1':       { code: 'PKS-M1',       framework: 'DfE Pre-KS',  band: 'pre-ks', preKsStd: 1, title: 'Count up to 5 objects reliably with one-to-one correspondence' },
@@ -157,7 +155,6 @@
     'DfE-Y3-M-Coin':{ code: 'DfE-Y3-M-Coin',framework: 'DfE NC',      band: 'y3',     title: 'Add and subtract amounts of UK money to give change in practical contexts' },
     'NCETM-4AS-1':  { code: 'NCETM-4AS-1',  framework: 'NCETM RtP',   band: 'y4',     title: 'Solve missing-part and inverse calculation problems using bar models' },
     'DfE-Y4-M-Time':{ code: 'DfE-Y4-M-Time',framework: 'DfE NC',      band: 'y4',     title: 'Convert between 12-hour and 24-hour clocks and solve elapsed-time problems' },
-    'FS-M-E1':      { code: 'FS-M-E1',      framework: 'DfE Func.',   band: 'entry',  title: 'Entry Level Functional Maths: practical money, time and number in everyday life' },
 
     // English Writing & Grammar – DfE Pre-KS & National Curriculum Appendix 2
     'PKS-W1':       { code: 'PKS-W1',       framework: 'DfE Pre-KS',  band: 'pre-ks', preKsStd: 2, title: 'Build core Subject + Verb (Who + Doing) phrases and name concrete attributes' },
@@ -184,13 +181,13 @@
 
   function objectiveInfo(code) { return OBJECTIVES[code] || null; }
 
-  /* ---------- 4. Subject Pathways (Linked Game Chapters -> Entry/Functional -> KS3 -> GCSE) ---------- */
+  /* ---------- 4. Subject Pathways (Linked Game Chapters -> KS2 -> KS3, up to Year 9) ---------- */
   var PATHWAYS = [
     {
       id: 'maths-number',
       subject: 'Maths',
       name: 'Number & Calculation',
-      goal: 'Pre-KS 1–4 counting through NCETM mastery & Entry Functional to GCSE algebra',
+      goal: 'Pre-KS 1–4 counting through NCETM mastery to KS3 algebra',
       chapters: [
         { activity: 'maths/more-or-less.html', title: 'More or Less', range: ['pre-ks', 'y1'], live: true },
         { activity: 'maths/addition.html',     title: 'Addition',     range: ['pre-ks', 'y1'], live: true },
@@ -198,72 +195,72 @@
         { activity: 'maths/place-value.html',  title: 'Place Value & Bar Models', range: ['y2', 'y4'], live: true },
         { activity: null, title: 'Multiplication & Division Arrays', range: ['y2', 'y4'], live: false },
         { activity: null, title: 'Fractions, Decimals & Negatives', range: ['y4', 'y6'], live: false },
-        { activity: null, title: 'Entry Functional Number & Pre-Algebra', range: ['entry', 'ks3'], live: false },
-        { activity: null, title: 'Equations, Ratio & GCSE Problem Solving', range: ['ks3', 'gcse-h'], live: false }
+        { activity: null, title: 'Number Sense & Pre-Algebra', range: ['y6', 'y7'], live: false },
+        { activity: null, title: 'Equations, Ratio & Problem Solving', range: ['y7', 'y9'], live: false }
       ]
     },
     {
       id: 'maths-measure-data',
       subject: 'Maths',
       name: 'Time, Money, Patterns & Data',
-      goal: 'Pre-KS clocks & coins through Entry Level Functional life skills to GCSE statistics',
+      goal: 'Pre-KS clocks & coins through everyday life skills to KS3 statistics',
       chapters: [
         { activity: 'maths/time-studio.html',  title: 'Time Studio',            range: ['pre-ks', 'y4'], live: true },
         { activity: 'maths/uk-coins.html',     title: 'UK Coins & Shopping',    range: ['eyfs', 'y3'],   live: true },
         { activity: 'maths/patterns.html',     title: 'Patterns',               range: ['eyfs', 'y3'],   live: true },
         { activity: 'maths/tally-charts.html', title: 'Tallies and Bar Charts', range: ['y1', 'y3'],     live: true },
-        { activity: null, title: 'Timetables, Measures & Functional Budgeting', range: ['y4', 'entry'], live: false },
-        { activity: null, title: 'Sequences, Graphs & Probability', range: ['ks3', 'gcse-h'], live: false }
+        { activity: null, title: 'Timetables, Measures & Budgeting', range: ['y4', 'y6'], live: false },
+        { activity: null, title: 'Sequences, Graphs & Probability', range: ['y7', 'y9'], live: false }
       ]
     },
     {
       id: 'english-writing',
       subject: 'Writing',
       name: 'Sentences, Grammar & Craft',
-      goal: 'Colourful Semantics & Pre-KS writing to Functional English & GCSE analysis',
+      goal: 'Colourful Semantics & Pre-KS writing to KS3 writer’s craft',
       chapters: [
         { activity: 'writing/sentence-studio.html',   title: 'Sentence Studio',   range: ['pre-ks', 'y2'], live: true },
         { activity: 'writing/describing-studio.html', title: 'Describing Studio', range: ['pre-ks', 'y4'], live: true },
         { activity: null, title: 'Phonics, Spelling & Word Building', range: ['y1', 'y4'], live: false },
         { activity: null, title: 'Clauses, Tenses & Punctuation Studio', range: ['y3', 'y6'], live: false },
-        { activity: null, title: 'Functional Writing & KS3 Writer’s Craft', range: ['entry', 'ks3'], live: false },
-        { activity: null, title: 'GCSE Language Analysis & Rhetoric',    range: ['gcse-f', 'gcse-h'], live: false }
+        { activity: null, title: 'Everyday Writing & Writer’s Craft', range: ['y6', 'y8'], live: false },
+        { activity: null, title: 'Language Analysis & Persuasion', range: ['y8', 'y9'], live: false }
       ]
     },
     {
       id: 'english-reading',
       subject: 'Reading',
       name: 'Reading, Questions & Comprehension',
-      goal: 'Literal retrieval & social questions to Functional Reading & GCSE comparison',
+      goal: 'Literal retrieval & social questions to KS3 inference and comparison',
       chapters: [
         { activity: 'library/reader.html',           title: 'Library',           range: ['eyfs', 'y4'], live: true },
         { activity: 'story-time/story.html',         title: 'Story Time',        range: ['eyfs', 'y2'], live: true },
         { activity: 'reading/reading-detective.html', title: 'Reading Detective', range: ['y1', 'y4'],   live: true },
-        { activity: null, title: 'Inference, Text Evidence & Functional Reading', range: ['y4', 'entry'], live: false },
-        { activity: null, title: 'KS3 & GCSE Unseen Comprehension', range: ['ks3', 'gcse-h'], live: false }
+        { activity: null, title: 'Inference & Text Evidence', range: ['y4', 'y6'], live: false },
+        { activity: null, title: 'KS3 Unseen Comprehension', range: ['y7', 'y9'], live: false }
       ]
     },
     {
       id: 'science',
       subject: 'Science',
       name: 'Science & Enquiry',
-      goal: 'Everyday observations & habitats through Working Scientifically to GCSE Science',
+      goal: 'Everyday observations & habitats through Working Scientifically to KS3 Science',
       chapters: [
         { activity: 'science/planets.html',  title: 'Solar System Explorer',    range: ['eyfs', 'y3'], live: true },
         { activity: 'science/habitats.html', title: 'Living Things & Habitats', range: ['eyfs', 'y4'], live: true },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
-        { activity: null, title: 'Working Scientifically, KS3 & GCSE Science', range: ['ks3', 'gcse-h'], live: false }
+        { activity: null, title: 'Working Scientifically & KS3 Science', range: ['y7', 'y9'], live: false }
       ]
     },
     {
       id: 'geography',
       subject: 'Geography',
       name: 'Geography & World Knowledge',
-      goal: 'Continents, flags & maps to KS3 & GCSE physical & human geography',
+      goal: 'Continents, flags & maps to KS3 physical & human geography',
       chapters: [
         { activity: 'geography/world-explorer.html', title: 'World Explorer (Continents, Countries & Flags)', range: ['eyfs', 'y3'], live: true },
         { activity: null, title: 'Maps, Climate, Rivers & Settlements', range: ['y2', 'y6'], live: false },
-        { activity: null, title: 'KS3 & GCSE Physical & Human Geography', range: ['ks3', 'gcse-h'], live: false }
+        { activity: null, title: 'KS3 Physical & Human Geography', range: ['y7', 'y9'], live: false }
       ]
     }
   ];
@@ -359,7 +356,7 @@
       range: ['pre-ks', 'y4'],
       aet: ['aet-indep', 'aet-pfa', 'aet-flex'],
       feedsInto: [],
-      nextChapter: 'Timetables, Measures & Functional Budgeting (Year 4–Entry)',
+      nextChapter: 'Timetables, Measures & Budgeting (Year 4–6)',
       summary: 'Visual-first telling the time from a single hour hand through o’clock, half past, quarters, 5-minute intervals, digital, am/pm, 24-hour clocks and elapsed time (DfE Y1–Y4 + AET Independence).',
       stages: [
         { id: 'one-hand-tap', name: 'Meet the hour hand',            skill: 'Hour hand',           band: 'pre-ks', ukCode: 'EYFS-M-Time',   aet: ['aet-indep'], branch: 'hour-hand',  homeTip: 'Point out just the short hour hand on a real wall clock and notice which number it points to.' },
@@ -443,7 +440,7 @@
       range: ['eyfs', 'y3'],
       ukCode: 'DfE-Y2-M-Pat',
       aet: ['aet-flex', 'aet-learn'],
-      nextChapter: 'Sequences & Rules (Year 4–KS3)',
+      nextChapter: 'Sequences & Rules (Year 4–9)',
       summary: 'Repeating, size, tile, growing, turning, mirror and number patterns in 16 stages, each mixing trains, necklaces, tiles, blocks and machines; then what is missing, the wrong one, the bit that repeats, far along and number machines (EYFS–Y3 + cognitive flexibility).',
       stages: [
         { id: 'copy', name: 'Copy the pattern', skill: 'Copying patterns', band: 'eyfs', ukCode: 'EYFS-NP1', aet: ['aet-learn'], branch: 'repeat', homeTip: 'Make a short line of two kinds of toys (car, block, car, block) and ask him to make one the same.' },
@@ -475,7 +472,7 @@
       range: ['y2', 'y3'],
       ukCode: 'DfE-Y2-M-Stat',
       aet: ['aet-learn', 'aet-pfa'],
-      nextChapter: 'Line Graphs & Statistics (Year 4–KS3)',
+      nextChapter: 'Line Graphs & Statistics (Year 4–9)',
       summary: 'Tallying pictures, gates of five, drawing and reading bar charts, then adding and comparing from them: "how many altogether", "how many more" and "how many fewer" (DfE Y2–Y3 Statistics).',
       stages: [
         { id: 'chart',  name: 'Count and chart',  skill: 'Making tallies',     band: 'y2', ukCode: 'DfE-Y2-M-Stat', aet: ['aet-learn'], branch: 'tally',     homeTip: 'Make a tally of something you can see: red and blue cars going past, or spoons and forks in the drawer.' },
@@ -499,7 +496,7 @@
       range: ['y1', 'y4'],
       ukCode: 'DfE-Y3-R-Ev',
       aet: ['aet-social', 'aet-comm', 'aet-pfa'],
-      nextChapter: 'Inference, Text Evidence & Functional Reading (Year 4–Entry)',
+      nextChapter: 'Inference & Text Evidence (Year 4–6)',
       summary: '100 short stories practising literal retrieval, story order, how/why questions, characters’ feelings and tapping the sentence that proves the answer.'
     },
 
@@ -608,8 +605,8 @@
       range: ['eyfs', 'y3'],
       aet: ['aet-indep', 'aet-pfa'],
       feedsInto: [],
-      nextChapter: 'Timetables, Measures & Functional Budgeting (Year 4–Entry)',
-      summary: 'Practical British money maths from recognising 1p–£2 coins through counting mixed totals, building exact prices in a calm shop tray, and giving simple change (DfE Y1–Y3 + Entry Functional).',
+      nextChapter: 'Timetables, Measures & Budgeting (Year 4–6)',
+      summary: 'Practical British money maths from recognising 1p–£2 coins through counting mixed totals, building exact prices in a calm shop tray, and giving simple change (DfE Y1–Y3).',
       stages: [
         { id: 'spot-coin',   name: 'Meet UK coins',        skill: 'Recognising UK coins',  band: 'eyfs', ukCode: 'EYFS-M-Coin',  aet: ['aet-indep'], branch: 'coin-id',     homeTip: 'Sort real 1p, 2p, 5p, 10p, 20p, 50p, £1 and £2 coins by colour, size and edges on the table.' },
         { id: 'count-small', name: 'Count coins to 20p',   skill: 'Counting coins',        band: 'y1',   ukCode: 'DfE-Y1-M-Coin',aet: ['aet-indep'], branch: 'coin-count',  homeTip: 'Always line coins up biggest value first (10p, then 5p, then 2p, then 1p) before counting on.' },
@@ -1846,10 +1843,10 @@
           if (prog.focus[fid] && prog.focus[fid].active) activeFocusCount++;
         });
       }
-      var confirmedDays = Object.keys(activeDaysMap).length;
-      if (confirmedDays >= 2 && activeFocusCount === 0) {
+      // "Knows it" (RULES.md §11): every stage done, then right again on a later day (prog.checkedAt), nothing stuck.
+      if (prog.checkedAt && activeFocusCount === 0) {
         readyToRetire = true;
-        retireReason = 'Mastered every stage across ' + confirmedDays + ' days with no open focus areas';
+        retireReason = 'Finished every stage, then got it right again on a later day (' + String(prog.checkedAt).slice(0, 10) + '), with nothing stuck';
       }
     } else if (manifest && manifest.kind === 'deck' && prog && prog.cards && manifest.deckTotal) {
       var mCards = 0;
@@ -2450,7 +2447,7 @@
   }
 
   var api = {
-    version: 15,
+    version: 16,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

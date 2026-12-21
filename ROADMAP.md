@@ -2,7 +2,7 @@
 
 Where the hub is going, what is decided, and what is known to need fixing. Rules are in `RULES.md`; this file is for direction and status only.
 
-Last updated: 20 Dec 2026.
+Last updated: 21 Dec 2026.
 
 ## Where it's going
 
@@ -14,9 +14,9 @@ Before other families use it: a privacy notice and the UK Children's Code. Befor
 
 ## Decided (Kas)
 
-- The backbone (Dec 2026): one saved record (`kit/store.js`), effort-point stars (`kit/stars.js`), one ladder (`kit/ladder.js`), the curriculum map from below Reception to GCSE (`kit/curriculum.js`), the Parent Report, Today's Plan with Focus Lock, the Sensory Profile, the shared UI kit.
+- The backbone (Dec 2026): one saved record (`kit/store.js`), effort-point stars (`kit/stars.js`), one ladder (`kit/ladder.js`), the curriculum map from below Reception to Year 9 (`kit/curriculum.js`), the Parent Report, Today's Plan with Focus Lock, the Sensory Profile, the shared UI kit.
 - Effort-point stars, because one star per right answer gave thousands of stars a week (20 Dec 2026).
-- The curriculum goes up to GCSE, with a calmer look for older learners' chapters.
+- The hub ends at Year 9, the end of Key Stage 3, with no Entry Level or GCSE (21 Dec 2026, `RULES.md` §1). KS3 chapters get a calmer look for older learners.
 - The hub never hides a game by itself; grown-ups retire games from the Parent Report.
 - Voices are recorded in advance (one warm en-GB voice), never generated while a child plays.
 - Claude leads the hub (shared files, rules, checks, publishing) as one ongoing thread, with Kas (20 Dec 2026). Usually Claude builds a game's first version and registers it, then Google AI Studio fills it out inside that game's files (`AGENTS.md`).

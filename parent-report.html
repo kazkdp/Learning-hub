@@ -363,7 +363,7 @@
     }
     .band-rail {
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-columns: repeat(11, minmax(0, 1fr));
       gap: 4px;
       margin: 8px 0 10px;
     }
@@ -1046,7 +1046,7 @@
       <section class="pr-section no-print lh-no-print" id="ukOverview">
         <div class="pr-section-head">
           <h2>UK Curriculum Progress (Pre-Key Stage to Key Stage 2)</h2>
-          <p class="pr-note">Everyday primary view across Pre-KS, EYFS, KS1 (Y1–Y2), and KS2 (Y3–Y6). Open the SENCO Summary below for Entry Level, KS3 &amp; GCSE rails.</p>
+          <p class="pr-note">Everyday primary view across Pre-KS, EYFS, KS1 (Y1–Y2), and KS2 (Y3–Y6). Open the SENCO Summary below for the full rail up to KS3 (Y7–Y9).</p>
         </div>
         <div class="lh-card pathway-card" id="everydayBandList"></div>
       </section>
@@ -1113,15 +1113,15 @@
         <summary class="senco-summary">
           <div>
             <div class="senco-summary-title">School / SENCO / EHCP Summary</div>
-            <div class="senco-summary-sub">Full 12-band UK Spine (Pre-Key Stage 1–6 to GCSE), statutory DfE/NCETM codes, and 8-branch Autism Education Trust (AET) Profile. Opens automatically when printing.</div>
+            <div class="senco-summary-sub">Full 11-band UK Spine (Pre-Key Stage 1–6 to Year 9), statutory DfE/NCETM codes, and 8-branch Autism Education Trust (AET) Profile. Opens automatically when printing.</div>
           </div>
           <span class="lh-chip lh-chip--sage senco-toggle-chip">SENCO &amp; EHCP details</span>
         </summary>
         <div class="senco-body">
           <section class="pr-section" id="pathways">
             <div class="pr-section-head">
-              <h2>Layer 1 · Full UK Academic Spine (Pre-Key Stage 1–6 to GCSE)</h2>
-              <p class="pr-note">Spiky profiles are expected — each subject tracks official DfE / NCETM / Functional Skills stages independently.</p>
+              <h2>Layer 1 · Full UK Academic Spine (Pre-Key Stage 1–6 to Year 9)</h2>
+              <p class="pr-note">Spiky profiles are expected — each subject tracks official DfE / NCETM stages independently.</p>
             </div>
             <div class="lh-card pathway-card" id="pathwayList"></div>
           </section>
@@ -1250,7 +1250,7 @@
           <div class="lh-card">
             <div class="pr-section-head" style="margin-bottom:8px">
               <h2>What’s Next on the Pathway</h2>
-              <span class="pr-note">Towards Key Stage 4 (GCSE)</span>
+              <span class="pr-note">Towards the end of Key Stage 3 (Year 9)</span>
             </div>
             <div id="detailPathway"></div>
           </div>
@@ -1267,10 +1267,10 @@
     </div>
   </main>
 
-  <script src="kit/store.js?v=4"></script>
+  <script src="kit/store.js?v=5"></script>
   <script src="kit/hub-core.js?v=5"></script>
   <script src="kit/kit.js?v=22"></script>
-  <script src="kit/curriculum.js?v=15"></script>
+  <script src="kit/curriculum.js?v=16"></script>
   <script>
     (function () {
       'use strict';
@@ -1417,7 +1417,7 @@
           }).join('');
         }
 
-        // Tier 2 SENCO Pathways rail (Full 12 UK bands Pre-KS -> GCSE Higher)
+        // Tier 2 SENCO Pathways rail (all 11 UK bands, Pre-KS -> Year 9)
         document.getElementById('pathwayList').innerHTML = hub.pathways.map(function (pw) {
           var secureOrder = pw.highestSecureBand ? pw.highestSecureBand.order : -1;
           var workOrder = pw.workingBand ? pw.workingBand.order : -1;
@@ -1446,7 +1446,7 @@
               '<div><span class="pathway-subject">' + esc(pw.subject) + '</span><span class="pathway-title">' + esc(pw.name) + '</span></div>' +
               '<div class="pathway-status">' + esc(statusText) + '</div>' +
             '</div>' +
-            '<div class="band-rail" aria-label="UK curriculum progression from Pre-Key Stage to GCSE Higher">' + rail + '</div>' +
+            '<div class="band-rail" aria-label="UK curriculum progression from Pre-Key Stage to Year 9">' + rail + '</div>' +
             '<div class="chapter-line">' + chaps + '</div>' +
           '</div>';
         }).join('');
@@ -2242,7 +2242,7 @@
         // Weekly accuracy SVG chart
         renderWeeklyChart(rep.weeks);
 
-        // Pathway context toward GCSE
+        // Pathway context toward Year 9
         var pwBox = document.getElementById('detailPathway');
         var pw = rep.manifest ? hub.pathways.filter(function (p) { return p.id === rep.manifest.pathway; })[0] : null;
         if (pw) {

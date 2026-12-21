@@ -12,7 +12,10 @@ Autistic learners rarely progress in a straight, age-based line. A child can be 
 
 Therefore, the Learning Hub never flattens a child into one "overall year group". Every chapter and stage maps onto **two official UK layers side by side**:
 
-### Layer 1 — Official UK Academic Staircase (12 Bands)
+### Layer 1 — Official UK Academic Staircase (11 Bands)
+
+The hub ends at Year 9, the end of Key Stage 3 (`RULES.md` §1): no Entry Level, Functional Skills or GCSE bands.
+
 | Band ID | Label | Official UK Framework |
 |---|---|---|
 | `pre-ks` | **Pre-Key Stage (Std 1–4)** | DfE Pre-Key Stage Standards 1–4 (subject-specific foundations below KS1) |
@@ -23,10 +26,9 @@ Therefore, the Learning Hub never flattens a child into one "overall year group"
 | `y4` | **Year 4** | End of Lower KS2 + NCETM (`4NPV`, `4AS`, `4MD`) |
 | `y5` | **Year 5** | Upper KS2 + NCETM (`5NPV`, `5F`) |
 | `y6` | **Year 6** | End of KS2 SATs mastery + NCETM (`6AS/MD`, `6F`) |
-| `entry` | **Entry Level / Functional** | UK Entry Level Certificates (ELC 1–3) & Functional Skills (real-world Maths & English bridge) |
-| `ks3` | **Key Stage 3** | Secondary Years 7–9 DfE Programmes of Study |
-| `gcse-f` | **GCSE Foundation** | Key Stage 4 GCSE Foundation tier (Grades 1–5, e.g. AQA / Edexcel specs) |
-| `gcse-h` | **GCSE Higher** | Key Stage 4 GCSE Higher tier (Grades 4–9) |
+| `y7` | **Year 7** | Start of KS3: DfE Key Stage 3 Programmes of Study |
+| `y8` | **Year 8** | Middle of KS3: DfE Key Stage 3 Programmes of Study |
+| `y9` | **Year 9** | End of KS3, the top of the hub: DfE Key Stage 3 Programmes of Study |
 
 *(Learners working below Pre-KS Standard 1 are recognised under the DfE **Engagement Model**: Exploration, Realisation, Anticipation, Persistence, Initiation.)*
 
@@ -52,14 +54,14 @@ Instead of only reporting right/wrong percentages, the report classifies indepen
 
 ## 2. Mandatory Workflow for Adding Any New Chapter
 
-Whenever a new chapter (KS1, KS2, Entry Level, KS3, or GCSE) is designed:
+Whenever a new chapter (EYFS, KS1, KS2 or KS3 up to Year 9) is designed:
 
 1. **Verify statutory objectives first (never guess from memory):**
-   - Look up the exact DfE Programme of Study statement, **NCETM Ready-to-Progress** code (Maths), Pre-KS Standard 1–6, Functional Skills statement, or AQA/Edexcel GCSE topic code.
+   - Look up the exact DfE Programme of Study statement, **NCETM Ready-to-Progress** code (Maths), Pre-KS Standard 1–6, or Key Stage 3 Programme of Study statement.
    - Add any new official codes to `OBJECTIVES` in `kit/curriculum.js`.
 2. **Design SEND Concrete → Pictorial → Abstract (CPA) steps:**
    - One calm visual model per stage, gradual prompt fading, zero timers or buzzers (`RULES.md`).
-   - For **KS3 & GCSE chapters**, go beyond simple multiple choice where appropriate: include calm scaffolded **constructed responses** (number/expression keypad, plotting on axes, balance-scale steps, matching method steps).
+   - For **KS3 chapters (Y7–Y9)**, go beyond simple multiple choice where appropriate: include calm scaffolded **constructed responses** (number/expression keypad, plotting on axes, balance-scale steps, matching method steps).
 3. **Wire the chapter into `kit/curriculum.js`:**
    - Add it to `PATHWAYS` (`live: true`) and `GAMES` with:
      - `kind`: `ladder`, `deck`, `comprehension`, `standalone` or `reading` (`RULES.md` §9)

@@ -83,8 +83,8 @@ Stars.miss('Skill name', id, meta);   // wrong on the first go (even if right la
 
 - `'Skill name'`: plain words a parent understands, 3–12 per game, one per kind of question. Reuse names from `RULES.md` §14 where a skill is the same.
 - `id`: for a question from a fixed list, a stable id (`'france'`), so it pays once a day. `null` for freshly made questions.
-- `meta` (all optional): `{ stageId, band, branch, step, support, hints, impulsive, ms, prompt, errorType }`.
-  - `band` decides the effort points (`RULES.md` §7). A ladder game gets it from `kit/curriculum.js` by `stageId`; otherwise pass the school band: `'pre-ks'`, `'eyfs'`, `'y1'` … `'y6'`, `'entry'`, `'ks3'`, `'gcse-f'`, `'gcse-h'`.
+- `meta`: `{ stageId, band, branch, step, support, hints, impulsive, ms, prompt, errorType }`. Always pass `stageId` (or the card's id), `support`, and `ms` and `impulsive` from the tap guard: they make up the progress record the Parent Report keeps for years (`RULES.md` §11), and `tools/check-game.mjs` warns when they are missing. The rest are optional.
+  - `band` decides the effort points (`RULES.md` §7). A ladder game gets it from `kit/curriculum.js` by `stageId`; otherwise pass the school band: `'pre-ks'`, `'eyfs'`, `'y1'` … `'y9'` (the hub ends at Year 9).
   - `support`: `'none'`, `'prompted'` (right after an idle hint) or `'assisted'` (right after being shown).
   - `impulsive`, `ms`: from the tap guard (§5).
   - `prompt`, `errorType`: what was asked and what went wrong, for the Parent Report.

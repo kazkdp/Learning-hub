@@ -12,22 +12,27 @@ const PlanetsData = require('../science/planets-data.js');
 const WorldData = require('../geography/world-data.js');
 
 /* =========================================================================
-   1. CURRICULUM SPINE (Pre-KS -> GCSE Higher) & PARENT ANALYTICS
+   1. CURRICULUM SPINE (Pre-KS -> Year 9) & PARENT ANALYTICS
    ========================================================================= */
-test('Curriculum defines all 12 UK progression bands from Pre-KS 1–6 through Entry/Functional to GCSE Higher', () => {
-  assert.equal(Curriculum.BANDS.length, 12);
+test('Curriculum defines 11 UK progression bands from Pre-KS 1–6 to Year 9, and nothing above (RULES.md §1)', () => {
+  assert.equal(Curriculum.BANDS.length, 11);
   assert.equal(Curriculum.BANDS[0].id, 'pre-ks');
-  assert.equal(Curriculum.BANDS[Curriculum.BANDS.length - 1].id, 'gcse-h');
-  assert.equal(Curriculum.bandIndex('entry'), 8);
-  assert.equal(Curriculum.bandIndex('gcse-h'), 11);
-  assert.equal(Curriculum.band('entry').short, 'Entry');
-  assert.equal(Curriculum.band('ks3').short, 'KS3');
-  assert.equal(Curriculum.band('gcse-f').short, 'GCSE F');
-  assert.equal(Curriculum.bandInfo('gcse-h').short, 'GCSE H');
+  assert.equal(Curriculum.BANDS[Curriculum.BANDS.length - 1].id, 'y9');
+  assert.equal(Curriculum.bandIndex('y7'), 8);
+  assert.equal(Curriculum.bandIndex('y9'), 10);
+  assert.equal(Curriculum.band('y7').short, 'Y7');
+  assert.equal(Curriculum.band('y8').ks, 'Key Stage 3');
+  assert.equal(Curriculum.bandInfo('y9').short, 'Y9');
+  ['entry', 'ks3', 'gcse-f', 'gcse-h'].forEach((id) => {
+    assert.ok(!Curriculum.BANDS.some((b) => b.id === id), `band ${id} must not exist`);
+  });
+  Curriculum.PATHWAYS.forEach((pw) => pw.chapters.forEach((ch) => ch.range.forEach((r) => {
+    assert.ok(Curriculum.BANDS.some((b) => b.id === r), `${ch.title} uses unknown band ${r}`);
+  })));
   assert.equal(Curriculum.PRE_KS_STANDARDS.length, 6);
 });
 
-test('Curriculum maps all 6 GCSE subject pathways and all core live games', () => {
+test('Curriculum maps all 6 subject pathways and all core live games', () => {
   assert.equal(Curriculum.PATHWAYS.length, 6);
   const expectedGames = [
     'maths/addition.html',
@@ -264,6 +269,29 @@ test('Ladder v4 upgrades legacy v2 saves cleanly without losing stage or skills'
   lad.undoJump(); // safe no-op
 });
 
+test('Ladder records "knows it": expert day first, then a later-day check on the top stage (RULES.md §11)', () => {
+  let day = '2026-12-17';
+  const store = memStorage({ v: 4, level: 5, sid: 's5', step: 1, seen: ['s1', 's2', 's3', 's4', 's5'], expert: true, expertAt: '2026-12-17' });
+  const lad = Ladder.create({ stages: makeStages(), storage: store, today: () => day });
+  assert.equal(lad.state.expertAt, '2026-12-17');
+  const top = { stage: 5, step: 1 };
+  lad.result(top, true, { support: 'none' });
+  assert.equal(lad.state.checkedAt, '', 'Same day as becoming expert is not a later check');
+  day = '2026-12-19';
+  lad.result(top, true, { support: 'prompted' });
+  assert.equal(lad.state.checkedAt, '', 'A right answer after a hint is not the check');
+  lad.result(top, false, { support: 'none' });
+  assert.equal(lad.state.checkedAt, '', 'A miss is not the check');
+  lad.result(top, true, { support: 'none' });
+  assert.equal(lad.state.checkedAt, '2026-12-19');
+  assert.equal(store.load().checkedAt, '2026-12-19', 'Saved in the progress record');
+
+  // An older expert save with no date starts counting from today
+  const old = Ladder.create({ stages: makeStages(), storage: memStorage({ v: 4, level: 5, sid: 's5', expert: true }), today: () => '2026-12-20' });
+  assert.equal(old.state.expertAt, '2026-12-20');
+  assert.equal(old.state.checkedAt, '');
+});
+
 test('Ladder v3 protects against impulsive tapping (impulsive clean answers never advance or jump)', () => {
   const lad = Ladder.create({ stages: makeStages(), storage: memStorage(), today: () => '2026-12-17' });
   for (let i = 0; i < 15; i++) {
@@ -389,16 +417,16 @@ test('Ladder.createDeck manages standalone knowledge cards (Planets / Countries)
 /* =========================================================================
    4. UNIVERSAL BALANCED STAR ECONOMY (kit/stars.js)
    ========================================================================= */
-test('StarsCore.effortFor scales effort fairly from quick Pre-KS taps up to GCSE Higher', () => {
+test('StarsCore.effortFor scales effort fairly from quick Pre-KS taps up to Year 9', () => {
   const preKs = StarsCore.effortFor({ band: 'pre-ks' });
   const y1 = StarsCore.effortFor({ band: 'y1' });
   const y3 = StarsCore.effortFor({ band: 'y3' });
-  const ks3 = StarsCore.effortFor({ band: 'ks3' });
-  const gcseH = StarsCore.effortFor({ band: 'gcse-h' });
+  const y7 = StarsCore.effortFor({ band: 'y7' });
+  const y9 = StarsCore.effortFor({ band: 'y9' });
 
-  assert.ok(preKs < y1 && y1 < y3 && y3 < ks3 && ks3 < gcseH, 'Higher curriculum bands should earn strictly more effort');
+  assert.ok(preKs < y1 && y1 < y3 && y3 < y7 && y7 < y9, 'Higher curriculum bands should earn strictly more effort');
   assert.equal(preKs, 35, 'Pre-KS quick task earns 35 pts (~3 wins = 1 star)');
-  assert.equal(gcseH, 200, 'GCSE Higher task earns 200 pts (2 stars)');
+  assert.equal(y9, 175, 'Year 9 task earns 175 pts');
 
   // Named tiers & explicit numbers
   assert.equal(StarsCore.effortFor({ effort: 'quick' }), 35);
@@ -415,7 +443,7 @@ test('StarsCore.effortFor scales effort fairly from quick Pre-KS taps up to GCSE
   assert.ok(pracY2 < normalY2 && momY2 < normalY2, 'Practice and momentum modes earn gentler effort');
 
   // Impulsive rapid taps earn 0 effort
-  assert.equal(StarsCore.effortFor({ band: 'gcse-h', impulsive: true }), 0);
+  assert.equal(StarsCore.effortFor({ band: 'y9', impulsive: true }), 0);
 });
 
 test('StarsCore.applyEffort banks leftover charge across wins and converts every 100 pts into whole stars', () => {
@@ -429,7 +457,7 @@ test('StarsCore.applyEffort banks leftover charge across wins and converts every
   r = StarsCore.applyEffort(r.charge, 35);
   assert.deepEqual(r, { stars: 1, charge: 5, added: 35 });
 
-  // A GCSE Higher win (200) adds 2 whole stars and preserves the 5 banked charge
+  // A 200-point win adds 2 whole stars and preserves the 5 banked charge
   r = StarsCore.applyEffort(r.charge, 200);
   assert.deepEqual(r, { stars: 2, charge: 5, added: 200 });
 
@@ -764,7 +792,7 @@ test('Curriculum.chapterVisibility locks unmet prereqs, never auto-retires, surf
   assert.ok(mlSup.retireReason.includes('Addition Stage 8+'));
   assert.equal(Curriculum.chapterVisibility('maths/place-value.html', stage8Store).status, 'active');
 
-  // Ladder expert requires >= 2 active days AND 0 open focus areas to surface readyToRetire
+  // Ladder expert needs a later check (checkedAt) AND 0 open focus areas to surface readyToRetire (RULES.md §11)
   const oneDayExpert = {
     results: [],
     settings: {
@@ -781,6 +809,7 @@ test('Curriculum.chapterVisibility locks unmet prereqs, never auto-retires, surf
       'progress:maths/addition.html': {
         data: {
           v: 3, level: 12, expert: true,
+          expertAt: '2026-12-17', checkedAt: '2026-12-18',
           mem: { numbers: { days: ['2026-12-17', '2026-12-18'] } },
           focus: { bonds: { active: true } }
         }
@@ -789,12 +818,27 @@ test('Curriculum.chapterVisibility locks unmet prereqs, never auto-retires, surf
   };
   assert.equal(Curriculum.chapterVisibility('maths/addition.html', focusOpenExpert).readyToRetire, false);
 
+  // Played on many days but no check after becoming expert: not yet
+  const noLaterCheck = {
+    results: [],
+    settings: {
+      'progress:maths/addition.html': {
+        data: {
+          v: 4, level: 12, expert: true, expertAt: '2026-12-18',
+          mem: { numbers: { days: ['2026-12-10', '2026-12-14', '2026-12-18'] } },
+          focus: {}
+        }
+      }
+    }
+  };
+  assert.equal(Curriculum.chapterVisibility('maths/addition.html', noLaterCheck).readyToRetire, false);
+
   const multiDayClearExpert = {
     results: [],
     settings: {
       'progress:maths/addition.html': {
         data: {
-          v: 3, level: 12, expert: true,
+          v: 4, level: 12, expert: true, expertAt: '2026-12-17', checkedAt: '2026-12-18',
           mem: { numbers: { days: ['2026-12-17', '2026-12-18'] } },
           focus: { bonds: { active: false } }
         }
@@ -804,7 +848,7 @@ test('Curriculum.chapterVisibility locks unmet prereqs, never auto-retires, surf
   const addReady = Curriculum.chapterVisibility('maths/addition.html', multiDayClearExpert);
   assert.equal(addReady.status, 'active');
   assert.equal(addReady.readyToRetire, true);
-  assert.ok(addReady.retireReason.includes('2 days'));
+  assert.ok(addReady.retireReason.includes('later day'));
 
   // Knowledge deck with all cards mastered surfaces readyToRetire while staying active
   const allPlanets = {};
@@ -948,11 +992,11 @@ test('Curriculum.validateBlueprint verifies all UK objective codes, AET branches
   assert.equal(Curriculum.PFA_PILLARS.length, 4);
   assert.ok(Object.keys(Curriculum.OBJECTIVES).length >= 30);
 
-  // Entry Level / Functional Skills effort fits cleanly between Y6 and KS3
+  // Key Stage 3 (Y7–Y9) effort carries on cleanly above Y6
   const y6 = StarsCore.effortFor({ band: 'y6' });
-  const entry = StarsCore.effortFor({ band: 'entry' });
-  const ks3 = StarsCore.effortFor({ band: 'ks3' });
-  assert.ok(y6 < entry && entry < ks3, `Expected y6 (${y6}) < entry (${entry}) < ks3 (${ks3})`);
+  const y7 = StarsCore.effortFor({ band: 'y7' });
+  const y8 = StarsCore.effortFor({ band: 'y8' });
+  assert.ok(y6 < y7 && y7 < y8, `Expected y6 (${y6}) < y7 (${y7}) < y8 (${y8})`);
 });
 
 test('Curriculum.summarizeHub computes 8-branch AET Independence Profile & cross-chapter progression graph', () => {

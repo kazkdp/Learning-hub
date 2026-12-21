@@ -35,6 +35,11 @@ function check(path) {
   }
   if (!/Stars\.win\s*\(/.test(code)) problems.push('never calls Stars.win(…), so it can never give a star');
   if (!/Stars\.miss\s*\(/.test(code)) warnings.push('never calls Stars.miss(…): grown-ups won\'t see what is hard');
+  // The progress record (RULES.md §11): help used and the stage or card behind every answer.
+  if (/Stars\.(win|miss)\s*\(/.test(code)) {
+    if (!/\bsupport\b/.test(code)) warnings.push('Stars.win / Stars.miss never pass support (\'none\' / \'prompted\' / \'assisted\'): the Parent Report can\'t see when he needed help (RULES.md §11)');
+    if (!/\bstageId\b|Ladder\.create(Deck)?\s*\(/.test(code)) warnings.push('answers carry no stageId and the game has no ladder or deck: the Parent Report can\'t tell which stage was easy or hard (RULES.md §11)');
+  }
   if (/\blocalStorage\b|\bsessionStorage\b|document\.cookie/.test(code)) {
     problems.push('uses localStorage, sessionStorage or cookies: use Stars.save() and Stars.load() instead');
   }

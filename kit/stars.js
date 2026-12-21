@@ -17,8 +17,8 @@
        - Quick / Pre-KS / EYFS (e.g. 1+1, 2-choice tap):  35–40 pts (~3 clean wins = 1 ⭐)
        - Standard / Y1–Y2 (clocks, sentences, story Qs):  60–75 pts (~3 clean wins = 2 ⭐)
        - Thinking / Y3–Y4 (bar charts, patterns, proofs): 100–115 pts (1 ⭐ each)
-       - Deep / Y5–KS3 (multi-step reasoning, algebra):   135–170 pts (1.5 ⭐ each)
-       - Mastery / GCSE Foundation & Higher:              185–200 pts (2 ⭐ each)
+       - Deep / Y5–Y9 (multi-step reasoning, algebra):    135–175 pts (1.5 ⭐ each)
+     The hub ends at Year 9 (end of Key Stage 3).
      Partial effort stays safely banked in the calm golden charge bar across games and sittings
      so no hard work is ever lost. Finishing a full sitting or story adds a calm completion bonus,
      rewarding persistence even on tough tasks. Impulsive rapid taps earn 0 effort.
@@ -50,8 +50,8 @@
     quick: 35,     // Pre-KS / EYFS single tap -> ~3 wins = 1 ⭐
     standard: 65,  // Y1–Y2 structured step -> ~3 wins = 2 ⭐
     thinking: 100, // Y3–Y4 multi-step problem -> 1 ⭐ each
-    deep: 150,     // Y5–Y6 / KS3 complex reasoning -> 1.5 ⭐ each
-    mastery: 200   // GCSE Foundation / Higher -> 2 ⭐ each
+    deep: 150,     // Y5–Y9 complex reasoning -> 1.5 ⭐ each
+    mastery: 200   // the hardest single tasks -> 2 ⭐ each (kept for games that pass effort: 'mastery')
   };
 
   var BAND_EFFORT = {
@@ -63,10 +63,9 @@
     'y4': 115,
     'y5': 135,
     'y6': 150,
-    'entry': 155,
-    'ks3': 170,
-    'gcse-f': 185,
-    'gcse-h': 200
+    'y7': 155,
+    'y8': 165,
+    'y9': 175
   };
 
   function clampNum(v, lo, hi) {
