@@ -189,6 +189,10 @@
     'DfE-Y2-S-Needs': { code: 'DfE-Y2-S-Needs', framework: 'DfE NC',  band: 'y2',     title: 'Animals including humans: find out about and describe the basic needs of animals, including humans, for survival (water, food and air)' },
     'DfE-Y6-S-Circ': { code: 'DfE-Y6-S-Circ', framework: 'DfE NC',    band: 'y6',     title: 'Animals including humans: identify and name the main parts of the human circulatory system, and describe the functions of the heart, blood vessels and blood; describe how nutrients and water are transported within the body' },
     'KS3-S-Gas':    { code: 'KS3-S-Gas',    framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: the structure and functions of the gas exchange system, the mechanism of breathing (a pressure model), and the impact of exercise and asthma' },
+    'DfE-Y3-S-Light': { code: 'DfE-Y3-S-Light', framework: 'DfE NC', band: 'y3',     title: 'Light: recognise that they need light in order to see things' },
+    'DfE-Y4-S-Sound': { code: 'DfE-Y4-S-Sound', framework: 'DfE NC', band: 'y4',     title: 'Sound: identify how sounds are made by something vibrating; recognise that vibrations from sounds travel through a medium to the ear; sounds get fainter further from the source' },
+    'DfE-Y6-S-Light': { code: 'DfE-Y6-S-Light', framework: 'DfE NC', band: 'y6',     title: 'Light: light appears to travel in straight lines; objects are seen because they give out or reflect light into the eye' },
+    'KS3-S-EyeEar': { code: 'KS3-S-EyeEar', framework: 'DfE NC',      band: 'y8',     title: 'KS3 Physics (light and sound): the human eye, light focused by a lens onto the retina; the human ear, eardrum and inner ear; the auditory range of humans and animals' },
     'KS3-S-Blood':  { code: 'KS3-S-Blood',  framework: 'DfE NC',      band: 'y8',     title: 'KS3 Biology (cells and organisation, gas exchange): what blood is made of, and how the heart pumps it to the lungs and the body; the chambers and the double circulation go a little beyond the statutory list, as most KS3 schemes do' },
     'DfE-G-World':  { code: 'DfE-G-World',  framework: 'DfE NC',      band: 'y2',     title: 'Locational Knowledge: name and locate the 7 continents, key world countries and flags' }
   };
@@ -269,7 +273,8 @@
         { activity: 'science/human-body/muscles.html', title: 'My Body: my muscles', range: ['y3', 'y7'], live: true },
         { activity: 'science/human-body/heart.html', title: 'My Body: my heart and blood', range: ['y6', 'y8'], live: true },
         { activity: 'science/human-body/breathing.html', title: 'My Body: breathing', range: ['y2', 'y8'], live: true },
-        { activity: null, title: 'My Body: senses, cells and the whole body', range: ['y1', 'y9'], live: false },
+        { activity: 'science/human-body/senses.html', title: 'My Body: seeing and hearing', range: ['y3', 'y8'], live: true },
+        { activity: null, title: 'My Body: cells, growing and the whole body', range: ['y2', 'y9'], live: false },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
         { activity: null, title: 'Working Scientifically & KS3 Science', range: ['y7', 'y9'], live: false }
       ]
@@ -768,6 +773,31 @@
         { id: 'exercise', name: 'Exercise and asthma',     skill: 'Exercise and asthma',     band: 'y8', ukCode: 'KS3-S-Gas',      aet: ['aet-learn'],   homeTip: 'Count breaths in one minute sitting, then after jumping: more breaths, because the muscles need more oxygen.' },
         { id: 'model',    name: 'The bell-jar model',      skill: 'A model of breathing',    band: 'y8', ukCode: 'KS3-S-Gas',      aet: ['aet-comm'],    homeTip: 'Ask what each part of the model is like: jar = chest, balloons = lungs, sheet = diaphragm.' },
         { id: 'check',    name: 'Breathing: check',        skill: 'Breathing: everything',   band: 'y8', ukCode: 'KS3-S-Gas',      aet: ['aet-comm'],    homeTip: 'Let him explain breathing in to you, in his own words, from the diaphragm to the air coming in.' }
+      ]
+    },
+
+    'science/human-body/senses.html': {
+      title: 'My Body: seeing and hearing',
+      emoji: '👁️',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/human-body/ch-senses.js',
+      href: 'science/human-body.html?ch=senses',
+      appOf: 'science/human-body.html',
+      range: ['y3', 'y8'],
+      ukCode: 'DfE-Y3-S-Light',
+      aet: ['aet-learn'],
+      summary: 'The parts of the eye you can see, how sound gets into the ear, how light bounces off things into the eye, the pupil in bright and dim light, then KS3: inside the eye (cornea, lens, retina, optic nerve), inside the ear (eardrum, ear bones, cochlea) and hearing ranges.',
+      stages: [
+        { id: 'myeye',     name: 'Your eye',                  skill: 'The eye',                        band: 'y3', ukCode: 'DfE-Y3-S-Light', aet: ['aet-sensory'], homeTip: 'Look at each other’s eyes in a mirror and name the pupil and the iris.' },
+        { id: 'hear',      name: 'How you hear',              skill: 'How we hear',                    band: 'y4', ukCode: 'DfE-Y4-S-Sound', aet: ['aet-sensory'], homeTip: 'Twang a ruler on a table edge together: see it vibrate and hear the sound.' },
+        { id: 'see',       name: 'How you see',               skill: 'How we see',                     band: 'y6', ukCode: 'DfE-Y6-S-Light', aet: ['aet-learn'],   homeTip: 'Shine a torch on a toy in a dark room: the light bounces off the toy into your eyes.' },
+        { id: 'pupil',     name: 'Bright and dim',            skill: 'The pupil',                      band: 'y6', ukCode: 'DfE-Y6-S-Light', aet: ['aet-sensory'], homeTip: 'In a mirror, look at the pupils in a dim room, then turn the light on: they get smaller.' },
+        { id: 'eyeInside', name: 'Inside the eye',            skill: 'The parts of the eye',           band: 'y8', ukCode: 'KS3-S-EyeEar',   aet: ['aet-learn'],   homeTip: 'Ask him to tell you the light’s path: cornea, pupil, lens, retina.' },
+        { id: 'earInside', name: 'Inside the ear',            skill: 'The parts of the ear',           band: 'y8', ukCode: 'KS3-S-EyeEar',   aet: ['aet-learn'],   homeTip: 'Ask him to tell you the sound’s path: outer ear, ear canal, eardrum, ear bones, cochlea.' },
+        { id: 'range',     name: 'High and low sounds',       skill: 'Auditory range',                 band: 'y8', ukCode: 'KS3-S-EyeEar',   aet: ['aet-learn'],   homeTip: 'Hum a low note and a high note together, and say which has the higher pitch.' },
+        { id: 'check',     name: 'Seeing and hearing: check', skill: 'Seeing and hearing: everything', band: 'y8', ukCode: 'KS3-S-EyeEar',   aet: ['aet-comm'],    homeTip: 'Let him explain how you see a ball, in his own words, from the lamp to the brain.' }
       ]
     },
 
@@ -2663,7 +2693,7 @@
   }
 
   var api = {
-    version: 20,
+    version: 21,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
