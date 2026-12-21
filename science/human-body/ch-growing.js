@@ -11,22 +11,27 @@
 
   const LS = ['lifeStages'];
   const MIX = ['lifeMixed'];
+  const THREE = ['baby', 'child', 'adult'];
+  const L3 = ['lifeThree'];
   const ALL = ['baby', 'toddler', 'child', 'teenager', 'adult', 'olderAdult'];
   const ORDER = { ask: 'Put them in order, from the youngest to the oldest. Tap the words.', askFirst: 'Start with the youngest.', askHint: 'It is a little older.' };
   const ord = (path, n) => Object.assign({ k: 'order', path, n, views: MIX }, ORDER);
 
+  const line3 = { k: 'order', path: THREE, n: 3, views: L3, build: true, ask: 'Who comes first? Tap the youngest first.', askFirst: 'Look for the smallest one.', askHint: 'It is a little older.' };
+
   const STAGES = [
-    { id: 'grow', name: 'Babies grow up', short: 'Growing', band: 'y2', skill: 'Growing up',
+    { id: 'grow', name: 'Babies grow up', short: 'Growing', band: 'y2', skill: 'Growing up', same: true,
       line: 'Every person starts as a baby. A baby grows into a child, and a child grows into an adult.',
       steps: [
-        { note: 'Baby or adult? 2 glow', mix: [{ k: 'tap', pool: ['baby', 'adult'], n: 2, views: LS }] },
-        { note: 'Baby, child, adult', mix: [{ k: 'tap', pool: ['baby', 'child', 'adult'], n: 3, views: LS }, { k: 'choose', bank: 'grow', n: 2 }] },
+        { note: '2 of them glow', mix: [{ k: 'tap', pool: THREE, n: 2, views: L3 }] },
+        { note: 'Baby, child, adult', mix: [{ k: 'tap', pool: THREE, n: 0, views: L3 }, { k: 'choose', bank: 'grow', n: 2 }] },
       ] },
     { id: 'order', name: 'From baby to adult', short: 'In order', band: 'y2', skill: 'Growing up in order',
       line: 'Put the people in order: the youngest first, the oldest last.',
       steps: [
-        { note: '3 people', mix: [ord(['baby', 'child', 'adult'], 3)] },
-        { note: '4 people', mix: [ord(['baby', 'toddler', 'child', 'adult'], 4), { k: 'choose', bank: 'grow', n: 2 }] },
+        // the pictures are the choices; each one stands on the line when it is tapped
+        { note: '3 people', mix: [line3] },
+        { note: '3 people, and what comes next', mix: [line3, { k: 'choose', bank: 'grow', n: 2 }] },
       ] },
     { id: 'stages', name: 'The stages of life', short: 'Life stages', band: 'y5', skill: 'The stages of a human life',
       line: 'People go through stages as they grow up and grow old: baby, toddler, child, teenager, adult and older adult.',
@@ -46,8 +51,7 @@
 
   const O = (word, pic) => ({ word, pic });
   const OPTS = {
-    growsUp: O('a child, and then an adult'), puppy: O('a puppy, and then a dog'), staysBaby: O('nothing: it stays a baby'),
-    everyone: O('Yes. Every person was once a baby.'), someAdults: O('No. Some people start as adults.'),
+    yes: O('Yes'), no: O('No'),
     longer: O('They grow longer.'), shorter: O('They get shorter.'), sameBones: O('They stay the same.'),
     adultTeeth: O('Adult teeth grow in their place.'), noTeeth: O('No more teeth grow.'), backAgain: O('The same baby teeth grow back.'),
     wrinkles: O('It gets wrinkles.'), green: O('It turns green.'), smoother: O('It gets thicker and smoother.'),
@@ -55,9 +59,9 @@
   };
   const BANKS = {
     grow: [
-      { q: 'What does a baby grow into?', view: 'lifeStages', glow: ['baby'], a: 'growsUp', opts: ['growsUp', 'puppy', 'staysBaby'] },
-      { q: 'Was every adult once a baby?', view: 'lifeStages', a: 'everyone', opts: ['everyone', 'someAdults'] },
-      { q: 'Who is taller: a baby or an adult?', view: 'lifeStages', a: 'adult', opts: ['adult', 'baby'] },
+      { q: 'What does a baby grow into?', prop: 'baby', a: 'child', opts: ['child', 'baby'], after: 'A baby grows into a child.' },
+      { q: 'What does a child grow into?', prop: 'child', a: 'adult', opts: ['adult', 'baby'], after: 'A child grows into an adult.' },
+      { q: 'Was every adult once a baby?', prop: 'adult', a: 'yes', opts: ['yes', 'no'], after: 'Every adult was once a baby.' },
     ],
     next: [
       { q: 'Which stage comes after being a child?', view: 'lifeStages', a: 'teenager', opts: ['teenager', 'toddler', 'baby'] },

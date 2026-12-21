@@ -196,12 +196,12 @@
     P('organism', 'organism', 'an', ['levels'], 'Look at the box with a whole person in it.', 'y7'),
     // growing up (Year 2: "animals, including humans, have offspring which grow into adults"; Year 5: "the changes as
     // humans develop to old age"). Life stages only: puberty is left out (Kas, 21 Dec 2026).
-    P('baby', 'baby', 'a', ['lifeStages', 'lifeMixed'], 'Look at the smallest person, sitting on the floor.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
-    P('toddler', 'toddler', 'a', ['lifeStages', 'lifeMixed'], 'Look at the very small person who can stand up.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
-    P('child', 'child', 'a', ['lifeStages', 'lifeMixed'], 'Look at the person who is bigger than the toddler, but much smaller than the adults.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
-    P('teenager', 'teenager', 'a', ['lifeStages', 'lifeMixed'], 'Look at the thin person, nearly as tall as an adult.', 'y5', { nameAsk: 'Which stage of life is this person at?' }),
-    P('adult', 'adult', 'an', ['lifeStages', 'lifeMixed'], 'Look at the tallest person.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
-    P('olderAdult', 'older adult', 'an', ['lifeStages', 'lifeMixed'], 'Look at the person with a walking stick.', 'y5', { nameAsk: 'Which stage of life is this person at?' }),
+    P('baby', 'baby', 'the', ['lifeStages', 'lifeMixed', 'lifeThree'], 'Look at the smallest person, sitting on the floor.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('toddler', 'toddler', 'the', ['lifeStages', 'lifeMixed'], 'Look at the very small person who can stand up.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('child', 'child', 'the', ['lifeStages', 'lifeMixed', 'lifeThree'], 'Look at the person who is bigger than the toddler, but much smaller than the adults.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('teenager', 'teenager', 'the', ['lifeStages', 'lifeMixed'], 'Look at the thin person, nearly as tall as an adult.', 'y5', { nameAsk: 'Which stage of life is this person at?' }),
+    P('adult', 'adult', 'the', ['lifeStages', 'lifeMixed', 'lifeThree'], 'Look at the tallest person.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('olderAdult', 'older adult', 'the', ['lifeStages', 'lifeMixed'], 'Look at the person with a walking stick.', 'y5', { nameAsk: 'Which stage of life is this person at?' }),
   ];
   const BY = {}; PARTS.forEach(p => { BY[p.id] = p; });
 
@@ -218,27 +218,33 @@
   const jobWord = id => BY[id].jobCard || BY[id].job;
   const jobAsk = id => { const p = BY[id]; if (p.jobCard) return 'What is the job of ' + (p.many ? 'these ' + (p.noun || 'part') + 's' : 'this ' + (p.noun || 'part')) + '?'; return p.teeth ? 'What do these teeth do?' : p.many ? 'What do these ' + (p.noun || 'part') + 's do?' : 'What does this ' + (p.noun || 'part') + ' do?'; };
 
-  /* The senses (Year 1): which part, and a picture for each. Plain words only. */
+  /* The senses (Year 1): the part for each, and the question. Plain words only. */
+  // Four of them are tapped on the face. We feel with the skin, all over the body, so that one is asked as "which
+  // part felt it?", with three small pictures to choose from.
   const SENSES = [
-    { id: 'see', verb: 'see', part: 'eye', thing: 'the rainbow', pic: '🌈', partWord: 'eyes' },
-    { id: 'hear', verb: 'hear', part: 'ear', thing: 'the bell', pic: '🔔', partWord: 'ears' },
-    { id: 'smell', verb: 'smell', part: 'nose', thing: 'the flower', pic: '🌸', partWord: 'nose' },
-    { id: 'taste', verb: 'taste', part: 'mouth', thing: 'the lemon', pic: '🍋', partWord: 'mouth' },
-    { id: 'touch', verb: 'feel', part: 'hand', thing: 'the soft teddy', pic: '🧸', partWord: 'hands' },
+    { id: 'see', part: 'eye', ask: 'Tap the part you see with.' },
+    { id: 'hear', part: 'ear', ask: 'Tap the part you hear with.' },
+    { id: 'smell', part: 'nose', ask: 'Tap the part you smell with.' },
+    { id: 'taste', part: 'mouth', ask: 'Tap the part you taste with.' },
+    { id: 'touch', part: 'hand', ask: 'You pick up a feather. Which part feels it?', prop: 'feather' },
   ];
-  // Things that happen, for "Which sense?" (Year 2): each needs one sense only.
+  // Things that happen, for "Which sense?" (Year 2): each needs one sense only. For touch the hand is what touches.
   const SCENES = [
-    { text: 'The music is loud.', sense: 'hear', pic: '🎵' }, { text: 'The dog is barking.', sense: 'hear', pic: '🐕' },
-    { text: 'The bread smells nice.', sense: 'smell', pic: '🍞' }, { text: 'The soap smells of flowers.', sense: 'smell', pic: '🧼' },
-    { text: 'The rainbow has lots of colours.', sense: 'see', pic: '🌈' }, { text: 'The red car is far away.', sense: 'see', pic: '🚗' },
-    { text: 'The orange is sweet.', sense: 'taste', pic: '🍊' }, { text: 'The chips are salty.', sense: 'taste', pic: '🍟' },
-    { text: 'The ice is cold.', sense: 'touch', pic: '🧊' }, { text: 'The cat\u2019s fur is soft.', sense: 'touch', pic: '🐈' },
+    { text: 'The music is loud.', sense: 'hear' }, { text: 'The dog is barking.', sense: 'hear' }, { text: 'The bell rings.', sense: 'hear' },
+    { text: 'The bread smells nice.', sense: 'smell' }, { text: 'The soap smells of flowers.', sense: 'smell' },
+    { text: 'The rainbow has lots of colours.', sense: 'see' }, { text: 'The red car is far away.', sense: 'see' },
+    { text: 'The apple is sweet.', sense: 'taste' }, { text: 'The chips are salty.', sense: 'taste' },
+    { text: 'You hold some ice. It is cold.', sense: 'touch' }, { text: 'You stroke a cat. Its fur is soft.', sense: 'touch' },
   ];
   // Close-up crops of the face and hand for the senses cards (viewBox in body-art.js coordinates).
   const CROPS = {
     eye: { view: 'face', box: [214, 66, 72, 40] }, ear: { view: 'face', box: [278, 62, 46, 56] },
     nose: { view: 'face', box: [228, 86, 44, 34] }, mouth: { view: 'face', box: [226, 110, 48, 28] },
     hand: { view: 'palm', box: [40, 30, 340, 440] },
+    // people of every age, all to the same scale
+    baby: { view: 'lifeStages', box: [10, 80, 100, 226] }, toddler: { view: 'lifeStages', box: [110, 80, 100, 226] },
+    child: { view: 'lifeStages', box: [220, 80, 100, 226] }, teenager: { view: 'lifeStages', box: [340, 80, 100, 226] },
+    adult: { view: 'lifeStages', box: [460, 80, 100, 226] }, olderAdult: { view: 'lifeStages', box: [578, 80, 104, 226] },
     incisor: { view: 'toothkinds', box: [5, 26, 90, 66] }, canine: { view: 'toothkinds', box: [105, 24, 90, 66] },
     premolar: { view: 'toothkinds', box: [205, 30, 90, 66] }, molar: { view: 'toothkinds', box: [305, 30, 90, 66] },
     meat: { view: 'jaws', box: [0, 30, 215, 130] }, plant: { view: 'jaws', box: [210, 30, 215, 130] },

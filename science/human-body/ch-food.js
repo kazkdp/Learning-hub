@@ -172,8 +172,6 @@
 
   window.BodyChapters = window.BodyChapters || {};
   window.BodyChapters.food = {
-    // The KS3 stages build on the blood carrying oxygen and food (the heart chapter, up to stage 3).
-    ks3Needs: { heart: 4 },
     id: 'food', title: 'The food\u2019s journey', short: 'Food', emoji: '🍎', STAGES, BANKS, OPTS,
     words: { item: 'question', items: 'questions', expert: 'Digestion expert', expertLine: 'You know the whole journey of the food, and why each part works.' },
   };

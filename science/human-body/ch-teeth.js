@@ -14,7 +14,7 @@
   const KINDS4 = ['incisor', 'canine', 'premolar', 'molar'];
 
   const STAGES = [
-    { id: 'mouth', name: 'Inside my mouth', short: 'My mouth', band: 'y1', skill: 'Parts of the mouth',
+    { id: 'mouth', name: 'Inside my mouth', short: 'My mouth', band: 'y1', skill: 'Parts of the mouth', same: true,
       line: 'Look inside the mouth: lips, tongue, gums and teeth.',
       steps: [
         { note: '2 parts glow, far apart', mix: [{ k: 'tap', pool: MOUTH, n: 2, far: true, views: ['mouth'] }] },

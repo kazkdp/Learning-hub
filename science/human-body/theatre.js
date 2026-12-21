@@ -13,7 +13,10 @@
    BodyPoses), a simple paper placeholder drawn here stands in, or the beat is left out.
 
    Autism first: one thing moves at a time; every line is short and spoken; nothing flashes; calm settings
-   (or reduced motion) make every move nearly instant; the scene never asks for anything before its end. */
+   (or reduced motion) make every move nearly instant. Most scenes end with "his turn": the amber card and a chime,
+   then one thing to do (tap a part, pick a word, drag a name). Only that can be pressed, a miss is never "wrong",
+   and after a miss or a pause the answer glows. A new kind of action is shown first by the pretend finger, under
+   the blue "Watch me" card ({ watch: true }), so the scene is also the kind's demo (RULES.md §5). */
 (function () {
   'use strict';
   const A = window.BodyArt, AT = window.BodyAtlas;
@@ -21,8 +24,8 @@
   // Two stages: wide (laptops, iPads on their side) and tall (an iPad held upright). The scene's moves read
   // their places from LAY, so the same scene fills either screen.
   let W = 1600, H = 1000, LAY = null;
-  const WIDE = { W: 1600, H: 1000, bodyH: 900, bodyY: 50, aside: { x: 330, s: 1 }, card: { x: 1040, top: 150, maxW: 540, maxH: 740 }, say: null };
-  const TALL = { W: 1000, H: 1500, bodyH: 1200, bodyY: 140, aside: { x: 500, y: 290, s: 0.4 }, card: { x: 500, top: 560, maxW: 560, maxH: 760 }, say: { x: 20, y: 20 } };
+  const WIDE = { W: 1600, H: 1000, ground: 850, bodyH: 900, bodyY: 50, aside: { x: 330, s: 1 }, card: { x: 1040, top: 150, maxW: 540, maxH: 740 }, say: null };
+  const TALL = { W: 1000, H: 1500, ground: 1150, bodyH: 1200, bodyY: 140, aside: { x: 500, y: 290, s: 0.4 }, card: { x: 500, top: 560, maxW: 560, maxH: 760 }, say: { x: 20, y: 20 } };
   let root = null, stage = null, ink = null, K = 1, run = 0, opts = {};
   let body = null, close = null, props = [], labels = [], sayEl = null;
 
@@ -281,6 +284,8 @@
     bell: [150, 170, '<path d="M75 22c-34 0-50 30-50 66 0 20-8 34-18 44h136c-10-10-18-24-18-44 0-36-16-66-50-66z" fill="#C9A24A"/><path d="M48 60c-6 12-8 26-8 40" stroke="#E6CB86" stroke-width="9" stroke-linecap="round" fill="none"/><rect x="6" y="130" width="138" height="14" rx="7" fill="#A9853A"/><circle cx="75" cy="156" r="12" fill="#8C6D2E"/><rect x="66" y="4" width="18" height="22" rx="8" fill="#8C6D2E"/>'],
     feather: [210, 120, '<path d="M14 104C60 56 130 18 198 12c-22 52-82 92-160 92z" fill="#ECE7DE"/><path d="M14 104C70 72 130 40 196 14" stroke="#B8AE9E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M60 80l10-22M90 64l12-22M120 48l12-20M150 34l10-16M76 88l20 2M108 76l22 0M138 60l22-4" stroke="#D6CEC0" stroke-width="3" stroke-linecap="round"/>'],
     'lamp-off': [260, 240, '<rect x="60" y="214" width="140" height="18" rx="9" fill="#7E8B92"/><path d="M130 214V120" stroke="#7E8B92" stroke-width="12" stroke-linecap="round"/><path d="M70 40h120l26 84H44z" fill="#9FB3BE"/><path d="M80 52h40" stroke="#C6D5DC" stroke-width="8" stroke-linecap="round"/>'],
+    water: [130, 170, '<path d="M18 16h94l-12 142H30z" fill="#EAF1F3"/><path d="M23 62h84l-8 90H31z" fill="#8FB6C9"/><path d="M23 62c14-8 28 8 42 0s28 8 42 0v12H24z" fill="#A9CBDA"/><path d="M18 16h94l-12 142H30z" fill="none" stroke="#B9CDD4" stroke-width="5" stroke-linejoin="round"/>'],
+    air: [200, 140, '<g fill="none" stroke="#7E9CAB" stroke-width="11" stroke-linecap="round"><path d="M14 52h104c28 0 28-38 2-36-14 1-18 14-12 22"/><path d="M34 80h128c30 0 30 40 2 38-14-1-18-14-10-22"/><path d="M14 106h72"/></g>'],
     food: [90, 80, '<path d="M14 44c-2-18 14-34 34-32 20-2 34 12 30 30-2 18-18 30-36 28-16-2-27-12-28-26z" fill="#C99A5B"/><path d="M26 32c8-8 20-10 30-6" stroke="#E2BE86" stroke-width="7" fill="none" stroke-linecap="round"/>'],
     chain: [300, 90, [0, 1, 2, 3, 4, 5].map((i) => '<circle cx="' + (30 + i * 48) + '" cy="45" r="22" fill="' + ['#D9A441', '#C87B54', '#8FA36A'][i % 3] + '"/>').join('') + '<path d="M52 45h4M100 45h4M148 45h4M196 45h4M244 45h4" stroke="#7a5a3a" stroke-width="8" stroke-linecap="round"/>'],
     beads: [340, 120, [0, 1, 2, 3, 4, 5].map((i) => '<circle cx="' + (30 + i * 56) + '" cy="' + (i % 2 ? 80 : 40) + '" r="22" fill="' + ['#D9A441', '#C87B54', '#8FA36A'][i % 3] + '"/>').join('')],
@@ -290,10 +295,17 @@
   function propImage(name) {
     const C = (window.BodyCutouts || {})[name];
     if (C && C.src) return { src: C.src, shadow: C.shadow, w: (C.size && C.size.w) || 180, nat: C.px, pad: C.shadowPad };
-    const ph = PH[name];
+    const person = A.person && A.person(name);   // people of every age, until sheet-life is painted
+    const ph = person ? [person.w, person.h, person.svg] : PH[name];
     if (!ph) return null;
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + ph[0] + ' ' + ph[1] + '">' + ph[2] + '</svg>';
     return { svg, w: ph[0], nat: [ph[0], ph[1]], placeholder: true };
+  }
+  // A paper picture for a question or an answer card in the app (game.js): the same props as in the scenes.
+  function picture(name) {
+    const P = propImage(name);
+    if (!P) return '';
+    return P.src ? '<img class="paper-pic" alt="" src="' + P.src + '" draggable="false">' : P.svg.replace('<svg ', '<svg class="paper-pic" aria-hidden="true" ');
   }
   function makeProp(name) {
     const P = propImage(name);
@@ -328,13 +340,13 @@
     await m.to({ lift: 0.25 }, 220);
     return true;
   }
-  async function act(kind) {
+  async function act(kind, on) {
     if (kind === 'beat') {   // the close-up beats: three soft squeezes
       const c = close; if (!c) return true;
       for (let i = 0; i < 3; i++) { if (!await c.to({ s: 1.07 }, 170, easeOut)) return false; await c.to({ s: 1 }, 330); await wait(160); }
       return true;
     }
-    const m = props[props.length - 1];
+    const m = on || props[props.length - 1];
     if (!m) return true;
     if (kind === 'ring') { for (let i = 0; i < 3; i++) { await m.to({ r: 14 }, 140); await m.to({ r: -14 }, 220); } return m.to({ r: 0 }, 140); }
     if (kind === 'bite') { await m.to({ x: m.x - 18 }, 160); m.swap(m.name + '-bitten'); return m.to({ x: m.x + 18 }, 220); }
@@ -344,6 +356,35 @@
     if (kind === 'split') { const c = props.find((q) => q.name === 'chain') || m; await c.to({ s: 1.06 }, 200); c.swap('beads'); return c.to({ s: 1 }, 300, easeOut); }
     if (kind === 'cut') { await m.to({ x: m.x - 60 }, 300); return m.to({ x: m.x + 60 }, 300); }
     return true;
+  }
+  /* ---------- people on the page (growing up): each stands on the ground line, as tall as it really looks ---------- */
+  const TALLNESS = { baby: 0.24, toddler: 0.27, child: 0.41, teenager: 0.54, adult: 0.62, olderAdult: 0.59, asleep: 0.22 };
+  async function person(b) {
+    let m = props.find((q) => q.name === b.person);
+    const x = b.at * W;
+    if (!m) {
+      m = makeProp(b.person);
+      if (!m) return true;
+      props.push(m);
+      const s = (TALLNESS[b.person] || 0.5) * 1000 / m.h;
+      m.set({ x: W - 60, y: LAY.ground - m.h * s / 2, s, o: 0 });
+      if (!await m.to({ o: 1, x }, 800, ease)) return false;
+    } else if (!await m.to({ x }, 900, ease, 40)) return false;
+    return b.say ? say(b.say) : wait(200);
+  }
+  /* ---------- air: a pencil arrow through the parts, from the nose down to the lungs ---------- */
+  async function airWay(b) {
+    const f = current(), P = b.air.map((id) => partPoint(f, id)).filter(Boolean);
+    if (P.length < 2) return true;
+    let d = 'M' + P[0].join(' ');
+    for (let i = 1; i < P.length; i++) d += ' Q' + P[i - 1][0] + ' ' + (P[i - 1][1] + P[i][1]) / 2 + ' ' + P[i][0] + ' ' + P[i][1];
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'th-air'); ink.appendChild(g);
+    labels.push({ id: '_air', el: null, g, x: -999, y: -999, tw: 0 });
+    const said = b.say ? say(b.say) : null;
+    if (!await drawOn(pathEl(d, g), 1600)) return false;
+    const a = P[P.length - 1], z = P[P.length - 2], w = Math.atan2(a[1] - (z[1] + a[1]) / 2, a[0] - z[0]);
+    pathEl('M' + (a[0] - 26 * Math.cos(w - 0.5)) + ' ' + (a[1] - 26 * Math.sin(w - 0.5)) + ' L' + a[0] + ' ' + a[1] + ' L' + (a[0] - 26 * Math.cos(w + 0.5)) + ' ' + (a[1] - 26 * Math.sin(w + 0.5)), g);
+    return said ? said : wait(400);
   }
   async function clearProps() {
     const P = props; props = [];
@@ -411,67 +452,29 @@
     p.setAttribute('class', 'th-line th-ring');
     return p;
   }
-  function placeBack(b) {
+  async function placeBack(b) {
     const c = close, f = body;
-    if (!c || !f) return Promise.resolve(true);
-    const my = run;
-    hush();
+    if (!c || !f) return true;
     const target = partPoint(f, b.putBack) || [f.x, f.y];
-    const ring = ringAt(target[0], target[1], 46);
-    const t = el('div', 'th-turn'); t.innerHTML = HAND + '<span>' + esc(b.say) + '</span>';
-    if (window.Kit && Kit.chime) Kit.chime();
-    tween(300, (k) => { t.style.opacity = k; }, easeOut);
+    const t = turnCard(b.say);
     speak(b.say);
-    const home = { x: c.x, y: c.y, s: c.s };
-    const toStage = (e) => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / K, (e.clientY - r.top) / K]; };
-    c.el.classList.add('grab');
-    return new Promise((res) => {
-      let drag = null, done = false;
-      const finish = (ok) => { if (done) return; done = true; c.el.classList.remove('grab'); c.el.onpointerdown = null; t.remove(); ring.remove(); res(ok); };
-      const check = setInterval(() => { if (!live(my)) { clearInterval(check); finish(false); } }, 300);
-      c.el.onpointerdown = (e) => {
-        if (drag || done) return;
-        e.preventDefault();
-        const p = toStage(e);
-        drag = { dx: c.x - p[0], dy: c.y - p[1], id: e.pointerId };
-        try { c.el.setPointerCapture(e.pointerId); } catch (x) { /* fine */ }
-        c.to({ s: Math.max(0.35, 150 / c.w), lift: 1 }, 180);
-      };
-      c.el.onpointermove = (e) => { if (!drag || e.pointerId !== drag.id) return; const p = toStage(e); c.set({ x: p[0] + drag.dx * c.s, y: p[1] + drag.dy * c.s }); };
-      c.el.onpointerup = c.el.onpointercancel = async (e) => {
-        if (!drag || e.pointerId !== drag.id) return;
-        drag = null;
-        if (Math.hypot(c.x - target[0], c.y - target[1]) < 110) {
-          clearInterval(check);
-          if (window.Kit && Kit.chime) Kit.chime(true);
-          await c.to({ x: target[0], y: target[1], s: Math.max(0.1, 70 / c.w), lift: 0 }, 420, easeOut);
-          await c.to({ o: 0 }, 300);
-          c.el.remove(); close = null;
-          if (f) await f.to({ x: f.home, y: f.homeY, s: 1 }, 600);
-          finish(live(my));
-        } else {
-          await c.to(Object.assign({ lift: 0 }, home), 520, ease, 40);
-          ring.classList.add('glow');
-        }
-      };
-    });
+    const ok = await dragTo(c, target, { held: Math.max(0.35, 150 / c.w), placed: async () => {
+      await c.to({ x: target[0], y: target[1], s: Math.max(0.1, 70 / c.w), lift: 0 }, 420, easeOut);
+      await c.to({ o: 0 }, 300);
+      c.el.remove(); close = null;
+      await f.to({ x: f.home, y: f.homeY, s: 1 }, 600);
+    } });
+    t.remove();
+    return ok;
   }
 
   /* ---------- a journey: a piece of food travels part to part (on the close-up); with tap: true the child moves it
      on by tapping the part that glows next. Only that part works; every other tap does nothing. ---------- */
-  function partHit(f, id, e) {
-    const r = stage.getBoundingClientRect(), sx = (e.clientX - r.left) / K, sy = (e.clientY - r.top) / K;
+  function partHit(f, id, e, side) {
+    const [sx, sy] = spot(e);
     const left = f.x - f.w * f.s / 2, top = f.y - f.h * f.s / 2, k = f.k * f.s;
     const vx = f.b[0] + (sx - left) / k, vy = f.b[1] + (sy - top) / k;
-    return (A.hits(f.view)[id] || []).some((sh) => A.inShape(sh, vx, vy));
-  }
-  function waitTap(f, id) {
-    const my = run;
-    return new Promise((res) => {
-      const done = (ok) => { root.onpointerdown = null; clearInterval(chk); res(ok); };
-      const chk = setInterval(() => { if (!live(my)) done(false); }, 300);
-      root.onpointerdown = (e) => { if (partHit(f, id, e)) done(true); };
-    });
+    return (A.hits(f.view)[id] || []).some((sh) => A.inShape(sh, vx, vy)) && (!side || A.sideOf(f.view, vx) === side);
   }
   async function journey(b) {
     const f = current();
@@ -489,14 +492,8 @@
       const id = ids[i];
       if (b.tap) {
         glow(f, id);
-        if (!turn) {
-          hush();
-          turn = el('div', 'th-turn'); turn.innerHTML = HAND + '<span>' + esc(b.ask || 'Tap where it goes next.') + '</span>';
-          if (window.Kit && Kit.chime) Kit.chime();
-          tween(300, (k) => { turn.style.opacity = k; }, easeOut);
-          speak(b.ask || 'Tap where it goes next.');
-        }
-        if (!await waitTap(f, id)) { if (turn) turn.remove(); return false; }
+        if (!turn) { turn = turnCard(b.ask || 'Tap where it goes next.'); speak(b.ask || 'Tap where it goes next.'); }
+        if (!await waitFor((e) => partHit(f, id, e), () => glow(f, id))) { if (turn) turn.remove(); return false; }
       }
       const q = pt(id);
       if (!await m.to({ x: q[0], y: q[1], lift: 0.4 }, 800, ease, 20)) return false;
@@ -511,12 +508,165 @@
 
   /* ---------- your turn: a chime and a glowing card; nothing can be pressed before it ---------- */
   const HAND = '<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 24V9.5a3 3 0 0 1 6 0V22m0-2.5a3 3 0 0 1 6 0V23m0-1.5a3 3 0 0 1 6 0V25m0-1a3 3 0 0 1 6 0v8c0 7-5 12-12 12h-2c-5 0-8-3-11-7l-5-7a3 3 0 0 1 4.5-4l3.5 3.5" fill="#FBF7EF" stroke="#2b2622" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  async function yourTurn(text) {
-    const t = el('div', 'th-turn');
-    t.innerHTML = HAND + '<span>' + esc(text || 'Your turn!') + '</span>';
+  // the card sits below the page's middle; when the whole body stands there, at the side, so it never covers its feet
+  const cardClass = () => 'th-turn' + (LAY === WIDE && body && !close && Math.abs(body.x - W / 2) < 200 ? ' at-side' : '');
+  function turnCard(text) {
+    hush();
+    const t = el('div', cardClass());
+    t.innerHTML = HAND + '<span>' + esc(text) + '</span>';
     if (window.Kit && Kit.chime) Kit.chime();
-    await tween(300, (k) => { t.style.opacity = k; }, easeOut);
-    return speak(text || 'Your turn!');
+    tween(300, (k) => { t.style.opacity = k; }, easeOut);
+    return t;
+  }
+  function yourTurn(text) { turnCard(text || 'Your turn!'); return speak(text || 'Your turn!'); }
+
+  /* ---------- his turn: one thing to do, and only that can be pressed ----------
+     Every kind has the same shape: the amber card and the chime; the right tap (or drag) is followed by a chime and a
+     green glow; a miss is never "wrong". After a miss, or 8 seconds with nothing tapped, the answer glows and the
+     words are said again. With { watch: true } the pretend finger does it instead, under the blue "Watch me" card. */
+  const spot = (e) => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / K, (e.clientY - r.top) / K]; };
+  function waitFor(test, help) {
+    const my = run;
+    return new Promise((res) => {
+      let idle = 0;
+      const arm = () => { clearTimeout(idle); idle = setTimeout(() => { if (live(my)) { help(); arm(); } }, 8000); };
+      const done = (v) => { root.onpointerdown = null; clearInterval(chk); clearTimeout(idle); res(v); };
+      const chk = setInterval(() => { if (!live(my)) done(false); }, 300);
+      root.onpointerdown = (e) => { const v = test(e); if (v) done(v); else { help(); arm(); } };
+      arm();
+    });
+  }
+  // The pretend finger: comes in from below, goes to a place, presses once.
+  async function finger(to, drag) {
+    const f = el('div', 'th-finger'), m = mover(f, 64, 64);
+    m.set({ x: drag ? drag.x : to[0], y: drag ? drag.y : Math.min(H - 60, to[1] + 260), o: 0 });
+    const ok = await m.to({ o: 1 }, 250) && (drag ? true : await m.to({ x: to[0], y: to[1] }, 900));
+    if (!ok) return false;
+    await m.to({ s: 0.72 }, 160);
+    if (drag) await Promise.all([drag.to({ x: to[0], y: to[1], lift: 0 }, 1200), m.to({ x: to[0], y: to[1] }, 1200)]);
+    await m.to({ s: 1 }, 200);
+    m.to({ o: 0 }, 400).then(() => f.remove());
+    return true;
+  }
+  function watchCard() {
+    const t = el('div', cardClass() + ' th-watch');
+    t.innerHTML = '<span>\u{1F440} Watch me</span>';
+    tween(300, (k) => { t.style.opacity = k; }, easeOut);
+    return t;
+  }
+  const good = (g) => { if (g) g.classList.add('good'); if (window.Kit && Kit.chime) Kit.chime(); };
+  // One action, his or the finger's. a: { at: [x, y] where it is, test(e), help(), done() }
+  async function doOne(b, a) {
+    if (b.watch) {
+      const w = watchCard();
+      if (b.say && !await say(b.say)) return false;
+      if (!await finger(a.at)) return false;
+      a.done();
+      const ok = await wait(1100);
+      w.remove();
+      return ok;
+    }
+    const t = turnCard(b.ask);
+    speak(a.voice || b.ask);
+    const ok = await waitFor(a.test, () => { a.help(); speak(a.voice || b.ask); });
+    t.remove();
+    if (!ok) return false;
+    a.done();
+    return b.then ? say(b.then) : wait(900);
+  }
+  // Tap a part of the picture (side: the body's own left or right).
+  function tapPart(b) {
+    const f = current(), id = b.tap;
+    return doOne(b, { at: partPoint(f, id, b.side), test: (e) => partHit(f, id, e, b.side), help: () => glow(f, id, b.side), done: () => good(glow(f, id, b.side)) });
+  }
+  // Tap a prop or a person on the page; then it can glide somewhere ({ to: [x, y] }) or do something ({ act }).
+  async function tapThing(b) {
+    const m = props.find((q) => q.name === b.touch);
+    if (!m) return true;
+    const near = (e) => { const p = spot(e); return Math.abs(p[0] - m.x) < m.w * m.s / 2 + 24 && Math.abs(p[1] - m.y) < m.h * m.s / 2 + 24; };
+    const ok = await doOne(Object.assign({}, b, { then: null }), { at: [m.x, m.y], test: near, help: () => m.to({ lift: 1 }, 250).then(() => m.to({ lift: 0 }, 350)), done: () => good() });
+    if (!ok) return false;
+    if (b.act && !await act(b.act, m)) return false;
+    if (b.at != null) await m.to({ x: b.at * W }, 900, ease, 40);
+    return b.then ? say(b.then) : true;
+  }
+  // Pick a word: two or three paper words, all read out; the wrong one greys out.
+  async function pickWord(b) {
+    const x = LAY === TALL ? W - 130 : W * 0.8, y0 = H * 0.4;
+    const tags = b.words.map((w, i) => {
+      const d = el('div', 'th-word'); d.textContent = w; d.dataset.word = w;
+      d.style.left = x + 'px'; d.style.top = (y0 + i * 120) + 'px';
+      tween(300, (k) => { d.style.opacity = k; }, easeOut);
+      return d;
+    });
+    const right = tags.find((d) => d.dataset.word === b.answer);
+    const ok = await doOne(b, {
+      at: [x, y0 + b.words.indexOf(b.answer) * 120], voice: (b.ask || '') + ' ' + b.words.join(', or ') + '?',
+      test: (e) => { const d = e.target.closest && e.target.closest('.th-word'); if (d && d !== right) d.classList.add('greyed'); return d === right; },
+      help: () => right.classList.add('hint'), done: () => { right.classList.add('right'); good(); },
+    });
+    tags.forEach((d) => d.remove());
+    return ok;
+  }
+  // Tap the label that is wrong.
+  function tapTag(b) {
+    const L = labels.find((l) => l.id === b.tapTag && l.el);
+    if (!L) return Promise.resolve(true);
+    return doOne(b, { at: [L.x, L.y], test: (e) => e.target === L.el, help: () => L.el.classList.add('hint'), done: () => { L.el.classList.remove('hint'); good(); } });
+  }
+  // Drag a thing to its place, marked with a pencil ring. A miss glides it back, and then the ring glows.
+  function dragTo(m, target, o) {
+    const my = run, home = { x: m.x, y: m.y, s: m.s };
+    const ring = ringAt(target[0], target[1], 46);
+    m.el.classList.add('grab');
+    return new Promise((res) => {
+      let drag = null, done = false;
+      const finish = (ok) => { if (done) return; done = true; clearInterval(check); m.el.classList.remove('grab'); m.el.onpointerdown = m.el.onpointermove = m.el.onpointerup = m.el.onpointercancel = null; ring.remove(); res(ok); };
+      const check = setInterval(() => { if (!live(my)) finish(false); }, 300);
+      m.el.onpointerdown = (e) => {
+        if (drag || done) return;
+        e.preventDefault();
+        const p = spot(e);
+        drag = { dx: m.x - p[0], dy: m.y - p[1], id: e.pointerId };
+        try { m.el.setPointerCapture(e.pointerId); } catch (x) { /* fine */ }
+        m.to({ s: o.held || m.s, lift: 1 }, 180);
+      };
+      m.el.onpointermove = (e) => { if (!drag || e.pointerId !== drag.id) return; const p = spot(e); m.set({ x: p[0] + drag.dx * m.s, y: p[1] + drag.dy * m.s }); };
+      m.el.onpointerup = m.el.onpointercancel = async (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        drag = null;
+        if (Math.hypot(m.x - target[0], m.y - target[1]) < 110) {
+          if (window.Kit && Kit.chime) Kit.chime();
+          await o.placed();
+          finish(live(my));
+        } else {
+          await m.to(Object.assign({ lift: 0 }, home), 520, ease, 40);
+          ring.classList.add('glow');
+        }
+      };
+    });
+  }
+  // Put a name on the picture: he drags the paper word to its part (the same as in the puzzles).
+  async function dragTag(b) {
+    const f = current(), id = b.dragTag, word = AT.BY[id].name, target = partPoint(f, id);
+    const d = el('div', 'th-prop th-loose'); d.innerHTML = '<div class="th-word">' + esc(word) + '</div>';
+    const m = mover(d, 60 + word.length * 22, 84);
+    m.set({ x: LAY === TALL ? W - 140 : W * 0.8, y: H * 0.5, o: 0 });
+    await m.to({ o: 1 }, 300);
+    const put = async () => { await m.to({ o: 0 }, 160); d.remove(); return label(id, { glow: false }); };
+    if (b.watch) {
+      const w = watchCard();
+      if (b.say && !await say(b.say)) return false;
+      if (!await finger(target, m)) return false;
+      if (window.Kit && Kit.chime) Kit.chime();
+      await put(); w.remove();
+      return wait(500);
+    }
+    const t = turnCard(b.ask);
+    speak(b.ask);
+    const ok = await dragTo(m, target, { placed: put });
+    t.remove();
+    return ok && (b.then ? say(b.then) : wait(600));
   }
 
   /* ---------- one scene: its beats in order ---------- */
@@ -534,6 +684,13 @@
       for (const id of ids) if (!await label(id, b)) return false;
       return sayP ? sayP : wait(400);
     }
+    if (b.tap) return tapPart(b);
+    if (b.touch) return tapThing(b);
+    if (b.words) return pickWord(b);
+    if (b.tapTag) return tapTag(b);
+    if (b.dragTag) return dragTag(b);
+    if (b.person) return person(b);
+    if (b.air) return airWay(b);
     if (b.putBack) return placeBack(b);
     if (b.journey) return journey(b);
     if (b.aside) { if (!body) return true; const ok = await body.to(Object.assign({ y: body.y }, LAY.aside), 800); if (b.say) return say(b.say); return ok; }
@@ -574,8 +731,8 @@
       if (ok === false || !live(my)) return false;
     }
     if (!live(my)) return false;
-    hush();
-    await yourTurn(scene.turn);
+    // he has had his turn in the scene: a few warm words; if not, the chime and "Your turn"
+    if (scene.end) await say(scene.end); else { hush(); await yourTurn(scene.turn); }
     if (!live(my)) return false;
     await wait(500);
     await hide();
@@ -591,7 +748,7 @@
   function stop() {
     run++;
     if (window.Kit && Kit.stopSpeaking) try { Kit.stopSpeaking(); } catch (e) {}
-    if (root) { root.classList.remove('show'); root.style.opacity = ''; }
+    if (root) { root.classList.remove('show'); root.style.opacity = ''; root.onpointerdown = null; }
     document.body.classList.remove('th-on');
   }
 
@@ -600,11 +757,15 @@
     const out = [];
     Object.keys(scenes || {}).forEach((ch) => Object.keys(scenes[ch]).forEach((st) => {
       const s = scenes[ch][st];
-      (s.beats || []).forEach((b) => { ['say', 'move'].forEach((k) => { if (b[k]) out.push(b[k]); }); });
-      out.push(s.turn || 'Your turn!');
+      (s.beats || []).forEach((b) => {
+        ['say', 'move', 'then', 'out'].forEach((k) => { if (b[k]) out.push(b[k]); });
+        if (b.ask) out.push(b.ask + (b.words ? ' ' + b.words.join(', or ') + '?' : ''));
+        Object.keys(b.says || {}).forEach((k) => out.push(b.says[k]));
+      });
+      out.push(s.end || s.turn || 'Your turn!');
     }));
     return out.filter((x, i) => out.indexOf(x) === i);
   }
 
-  window.Theatre = { play, stop, lines, get playing() { return !!(root && root.classList.contains('show')); } };
+  window.Theatre = { play, stop, lines, picture, get playing() { return !!(root && root.classList.contains('show')); } };
 })();
