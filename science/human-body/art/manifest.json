@@ -1,4 +1,10 @@
 {
   "pieces": {},
-  "plates": {}
+  "plates": {
+    "front": {
+      "file": "body-front",
+      "page": "#F6F0E4",
+      "src": "human-body/art/body-front.webp?v=fc3984dd"
+    }
+  }
 }
