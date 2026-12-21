@@ -33,7 +33,8 @@
     if (kind && LABEL_KINDS.indexOf(kind) < 0) return b.slice();
     // at least 1.9 times as wide; wider still when the screen has the room (the labels then sit clear of the body)
     const f = fig(), room = f && f.clientHeight ? f.clientWidth / f.clientHeight : 0;
-    const w = Math.max(b[2] * 1.9, Math.min(b[2] * 3, b[3] * room * 0.98)), x = b[0] - (w - b[2]) / 2;
+    // (a wide picture, like the arm from the side, needs less: its labels sit beside a short picture)
+    const w = b[2] > b[3] ? b[2] * 1.6 : Math.max(b[2] * 1.9, Math.min(b[2] * 3, b[3] * room * 0.98)), x = b[0] - (w - b[2]) / 2;
     return [x, b[1], w, b[3]];
   }
   const U = (view) => viewBox(view)[3] / 900;   // one "unit" of size in this view (front view = 1)
@@ -45,7 +46,12 @@
     finger: 'tip', nail: 'tip', thumb: 'side', knuckle: 'mid', palm: 'mid', toe: 'front', toenail: 'front', sole: 'under', heel2: 'back', ankle2: 'back',
     gums: 'inmouth', tongue: 'tongue', incisor: 'front', canine: 'corner', premolar: 'cheek', molar: 'cheek',
     oesophagus: 'oesophagus', stomach: 'stomach', liver: 'liver', smallIntestine: 'small', largeIntestine: 'large', rectum: 'end', anus: 'end',
-    villus: 'villus', bloodVessel: 'blood' };
+    villus: 'villus', bloodVessel: 'blood',
+    skull: 'skull', jaw: 'skull', backbone: 'spine', vertebrae: 'spine', ribs: 'ribs', sternum: 'ribs', breastbone: 'ribs', collarbone: 'shoulderB', clavicle: 'shoulderB', scapula: 'shoulderB',
+    upperArmBone: 'armB', humerus: 'armB', forearmBones: 'armB', radius: 'armB', ulna: 'armB', handBones: 'handB', pelvis: 'hipB',
+    thighBone: 'legB', femur: 'legB', kneecap: 'legB', shinBones: 'legB', tibia: 'legB', fibula: 'legB', footBones: 'footB',
+    shoulderMuscle: 'armM', biceps: 'armM', triceps: 'armM', forearmMuscles: 'armM', chestMuscle: 'bodyM', tummyMuscles: 'bodyM', backMuscles: 'bodyM',
+    bottomMuscle: 'hipM', thighMuscle: 'legM', quadriceps: 'legM', hamstrings: 'legM', shinMuscle: 'legM', calfMuscle: 'legM', tendon: 'armM' };
 
   // A part's area in its view (small parts are checked first when a tap could be two parts).
   function areaOf(view, id) {
@@ -274,7 +280,10 @@
       const q = it.q;
       fig().className = 'is-quiet';
       fig().innerHTML = '<div class="big-pic" aria-hidden="true">' + (q.crop ? cropSvg(q.crop, it.tone).replace('class="crop-svg"', 'class="crop-svg wide"')
-        : q.view ? A.svg(q.view, { tone: it.tone }).replace('class="body-svg"', 'class="crop-svg wide"') : '<span class="big-emoji">' + (q.pic || '') + '</span>') + '</div>';
+        : q.view ? A.svg(q.view, { tone: it.tone }).replace('class="body-svg"', 'class="crop-svg wide"')
+          // a part the question is about can glow in the picture ("Look at the biceps…")
+          .replace('<g class="glows"></g>', '<g class="glows">' + (q.glow || []).map((id) => '<g class="glow target">' + A.shapeSvg(q.view, id, 'vector-effect="non-scaling-stroke"') + '</g>').join('') + '</g>')
+          : '<span class="big-emoji">' + (q.pic || '') + '</span>') + '</div>';
       return;
     }
     if (it.kind === 'sense' || it.kind === 'scene' || it.kind === 'senseWord') {
@@ -334,21 +343,23 @@
     const teeth = AT.BY[it.target].teeth;
     const w = (id) => teeth ? AT.word(id) : AT.BY[id].name;
     it.choices.forEach((id) => addCard({ word: w(id), id, onTap: () => answerCard(id === it.target, id) }));
-    const q = teeth ? 'What are these teeth called?' : 'What is this part called?';
+    const p = AT.BY[it.target], noun = p.noun || 'part';
+    const q = teeth ? 'What are these teeth called?' : p.many ? 'What are these ' + noun + 's called?' : 'What is this ' + noun + ' called?';
     return { text: q, voice: q + ' ' + it.choices.map(w).join(', or ') + '?' };
   }
   // What does it do? The part glows; the cards are jobs.
   function jobItem(it) {
     glow(it.target, 'target');
-    it.choices.forEach((id) => addCard({ word: AT.BY[id].job, id, onTap: () => answerCard(id === it.target, id) }));
+    it.choices.forEach((id) => addCard({ word: AT.jobWord(id), id, onTap: () => answerCard(id === it.target, id) }));
     $('cards').classList.add('is-long');
-    const q = AT.BY[it.target].teeth ? 'What do these teeth do?' : 'What does this part do?';
-    return { text: q, voice: q + ' ' + it.choices.map((id) => AT.BY[id].job).join('. Or, ') + '?' };
+    const q = AT.jobAsk(it.target);
+    return { text: q, voice: q + ' ' + it.choices.map((id) => AT.jobWord(id)).join('. Or, ') + '?' };
   }
   // Which part does this job? Tap it.
   function jobTapItem(it) {
     if (it.spec.n > 0) it.choices.forEach((id) => glow(id, 'choice'));
-    return { text: AT.jobQuestion(it.target) + (AT.BY[it.target].teeth ? ' Tap one of them.' : ' Tap it.') };
+    const p = AT.BY[it.target];
+    return { text: AT.jobQuestion(it.target) + (p.teeth ? ' Tap one of them.' : p.many ? ' Tap them.' : ' Tap it.') };
   }
   function nextItem(it) {
     glow(it.cur, 'found');
@@ -518,7 +529,11 @@
       if (side === it.side) right({ x: p.x, y: p.y }); else wrongSide(side);
     } else if (it.kind === 'label' || it.kind === 'place') {
       const dot = e.target.closest && (e.target.closest('.dot') || e.target.closest('.organ.ghost'));
-      if (dot && S.picked) placeLabel(dot.dataset.part || dot.dataset.organ);
+      if (!dot || !S.picked) return;
+      // two dots close together: the tap goes to the nearest one still empty, not to whichever was drawn last
+      let id = dot.dataset.part || dot.dataset.organ, best = Infinity;
+      if (dot.classList.contains('dot')) it.labels.forEach((l) => { if (it.placed[l.id]) return; const d = Math.hypot(l.at[0] - p.x, l.at[1] - p.y); if (d < best && d <= 40 * (it.u || 1)) { best = d; id = l.id; } });
+      placeLabel(id);
     }
   }
 
@@ -646,7 +661,7 @@
     helpAfterMiss(id);
   }
 
-  function unGhost(id) { const o = svgEl() && svgEl().querySelector('.organ[data-organ="' + id + '"]'); if (o) o.setAttribute('class', 'organ placed-organ'); }
+  function unGhost(id) { if (svgEl()) svgEl().querySelectorAll('.organ[data-organ="' + id + '"], .organ[data-part="' + id + '"]').forEach((o) => o.setAttribute('class', 'organ placed-organ')); }
   // The food moves on to the next part (or leaves the body): the answer is the reward.
   function moveFood(to) {
     const dot = svgEl() && svgEl().querySelector('.food-dot circle'); if (!dot) return;
@@ -903,7 +918,7 @@
      ====================================================================== */
   function explorer() {
     document.body.classList.add('is-explorer');
-    const views = [['front', 'Front'], ['back', 'Back'], ['face', 'Face'], ['hand', 'Hand'], ['palm', 'Palm'], ['foot', 'Foot'], ['inside', 'Inside'], ['mouth', 'Mouth'], ['teeth', 'Teeth']]
+    const views = [['front', 'Front'], ['back', 'Back'], ['face', 'Face'], ['hand', 'Hand'], ['palm', 'Palm'], ['foot', 'Foot'], ['inside', 'Inside'], ['mouth', 'Mouth'], ['teeth', 'Teeth'], ['skeleton', 'Skeleton'], ['muscles', 'Muscles'], ['musclesBack', 'Muscles (back)'], ['armBent', 'Arm']]
       .filter(([v]) => A.box(v));
     let view = 'front', tone = 0;
     const bar = $('viewBar');
@@ -924,7 +939,8 @@
       svg.addEventListener('pointerdown', (e) => {
         const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
         const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-        const ids = bySize(view, inView(view, Object.keys(A.hits(view))));
+        // a bone with a plain name and a science name: the plain name (the one met first) is said
+        const ids = bySize(view, inView(view, Object.keys(A.hits(view))).sort((a, b) => (AT.BY[a].band < AT.BY[b].band ? -1 : AT.BY[a].band > AT.BY[b].band ? 1 : 0)));
         const id = A.partAt(view, p.x, p.y, ids);
         if (!id) return;
         const u = U(view), name = AT.BY[id].name;

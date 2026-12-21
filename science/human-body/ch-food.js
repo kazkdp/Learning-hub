@@ -1,4 +1,4 @@
-/* My Body – chapter: the food's journey (ch-food.js). 13 stages, Year 4 to Year 8.
+/* My Body – chapter: the food's journey (ch-food.js). 12 stages, Year 4 to Year 8.
    Year 4 (National Curriculum): "describe the simple functions of the basic parts of the digestive system in
    humans". KS3: "the tissues and organs of the human digestive system, including adaptations to function and
    how the digestive system digests food (enzymes simply as biological catalysts)" and "the importance of

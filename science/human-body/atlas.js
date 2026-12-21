@@ -25,9 +25,9 @@
     P('ear', 'ear', 'an', ['face', 'front', 'back'], 'Look at the sides of the head.', 'eyfs'),
     // Year 1 (the National Curriculum's own list: neck, elbows, knees, teeth…)
     P('neck', 'neck', 'the', ['front', 'back', 'face'], 'Look between the head and the shoulders.', 'y1'),
-    P('shoulder', 'shoulder', 'a', ['front', 'back'], 'Look at the top of an arm.', 'y1'),
-    P('elbow', 'elbow', 'an', ['front', 'back'], 'Look half-way down an arm, where it bends.', 'y1'),
-    P('knee', 'knee', 'a', ['front', 'back'], 'Look half-way down a leg, where it bends.', 'y1'),
+    P('shoulder', 'shoulder', 'a', ['front', 'back', 'skeleton'], 'Look at the top of an arm.', 'y1'),
+    P('elbow', 'elbow', 'an', ['front', 'back', 'skeleton', 'arm', 'armBent'], 'Look half-way down an arm, where it bends.', 'y1'),
+    P('knee', 'knee', 'a', ['front', 'back', 'skeleton'], 'Look half-way down a leg, where it bends.', 'y1'),
     P('chest', 'chest', 'the', ['front'], 'Look at the top of the body, below the neck.', 'y1'),
     P('teeth', 'teeth', 'the', ['face', 'mouth'], 'Look inside the mouth.', 'y1', { job: 'bite and chew food' }),
     P('back', 'back', 'the', ['back'], 'This is the body from behind. Look at the middle.', 'y1'),
@@ -53,7 +53,7 @@
     // more of the body (Year 2)
     P('bottom', 'bottom', 'the', ['back'], 'This is the body from behind. Look just above the legs.', 'y2'),
     P('calf', 'calf', 'a', ['back'], 'This is the body from behind. Look at the back of a leg, below the knee.', 'y2'),
-    P('hip', 'hip', 'a', ['front'], 'Look at the sides of the body, at the top of the legs.', 'y2'),
+    P('hip', 'hip', 'a', ['front', 'skeleton'], 'Look at the sides of the body, at the top of the legs.', 'y2'),
     P('thigh', 'thigh', 'a', ['front'], 'Look at the top part of a leg.', 'y2'),
     P('shin', 'shin', 'a', ['front'], 'Look at the front of a leg, below the knee.', 'y2'),
     // inside the mouth (Year 1) and the kinds of teeth (Year 4). Teeth jobs are said as "these teeth …".
@@ -75,17 +75,61 @@
     // the lining of the small intestine (KS3)
     P('villus', 'villus', 'a', ['villi'], 'Look at one of the finger shapes.', 'y8', { plural: 'villi' }),
     P('bloodVessel', 'blood vessel', 'the', ['villi'], 'Look at the red tube along the bottom.', 'y8'),
+    // the skeleton (Year 3): plain names first. noun 'bone' makes the questions "Which bone…?"
+    P('skull', 'skull', 'the', ['skeleton'], 'Look at the very top of the skeleton.', 'y3', { noun: 'bone', job: 'protects the brain', jobCard: 'protecting the brain' }),
+    P('jaw', 'jaw', 'the', ['skeleton'], 'Look at the bottom of the skull, where the bottom teeth are.', 'y3', { noun: 'bone', job: 'holds the bottom teeth and moves when you chew', jobCard: 'holding the bottom teeth' }),
+    P('backbone', 'backbone', 'the', ['skeleton'], 'Look down the middle, below the ribs.', 'y3', { noun: 'bone', job: 'holds the body up', jobCard: 'holding the body up' }),
+    P('ribs', 'ribs', 'the', ['skeleton'], 'Look at the curved bones round the chest.', 'y3', { noun: 'bone', many: true, job: 'protect the heart and lungs', jobCard: 'protecting the heart and lungs' }),
+    P('collarbone', 'collarbone', 'a', ['skeleton'], 'Look at the top of the chest, going out to the shoulder.', 'y3', { noun: 'bone' }),
+    P('pelvis', 'pelvis', 'the', ['skeleton'], 'Look at the wide bones at the hips.', 'y3', { noun: 'bone', job: 'holds up the top of the body and joins the legs to it', jobCard: 'joining the legs to the body' }),
+    P('upperArmBone', 'upper arm bone', 'an', ['skeleton', 'arm', 'armBent'], 'Look between the shoulder and the elbow.', 'y3', { noun: 'bone' }),
+    P('forearmBones', 'forearm bones', 'the', ['skeleton', 'arm', 'armBent'], 'Look between the elbow and the wrist.', 'y3', { noun: 'bone', many: true }),
+    P('handBones', 'hand bones', 'the', ['skeleton'], 'Look at the end of an arm.', 'y3', { noun: 'bone', many: true }),
+    P('thighBone', 'thigh bone', 'a', ['skeleton'], 'Look between the hip and the knee. It is the longest bone.', 'y3', { noun: 'bone', job: 'holds up the weight of the body', jobCard: 'holding up the weight of the body' }),
+    P('kneecap', 'kneecap', 'a', ['skeleton'], 'Look at the small round bone at the front of the knee.', 'y3', { noun: 'bone', job: 'protects the front of the knee', jobCard: 'protecting the front of the knee' }),
+    P('shinBones', 'shin bones', 'the', ['skeleton'], 'Look between the knee and the ankle.', 'y3', { noun: 'bone', many: true }),
+    P('footBones', 'foot bones', 'the', ['skeleton'], 'Look at the very bottom of the skeleton.', 'y3', { noun: 'bone', many: true }),
+    // the science names of the bones (KS3)
+    P('humerus', 'humerus', 'a', ['skeleton', 'arm', 'armBent'], 'Look between the shoulder and the elbow.', 'y7', { noun: 'bone' }),
+    P('radius', 'radius', 'the', ['arm', 'armBent'], 'Look at the forearm bone on the thumb side, where the biceps joins it.', 'y7', { noun: 'bone' }),
+    P('ulna', 'ulna', 'the', ['arm', 'armBent'], 'Look at the forearm bone that makes the point of the elbow.', 'y7', { noun: 'bone' }),
+    P('femur', 'femur', 'a', ['skeleton'], 'Look between the hip and the knee.', 'y7', { noun: 'bone' }),
+    P('tibia', 'tibia', 'a', ['skeleton'], 'Look at the thick bone between the knee and the ankle, on the inside.', 'y7', { noun: 'bone' }),
+    P('fibula', 'fibula', 'a', ['skeleton'], 'Look at the thin bone between the knee and the ankle, on the outside.', 'y7', { noun: 'bone' }),
+    P('sternum', 'sternum', 'the', ['skeleton'], 'Look down the middle of the chest, where the ribs join.', 'y7', { noun: 'bone' }),
+    P('clavicle', 'clavicle', 'a', ['skeleton'], 'Look at the top of the chest, going out to the shoulder.', 'y7', { noun: 'bone' }),
+    P('scapula', 'scapula', 'a', ['skeleton', 'arm', 'armBent'], 'Look at the flat bone behind the top of the ribs, by the shoulder.', 'y7', { noun: 'bone' }),
+    P('vertebrae', 'vertebrae', 'the', ['skeleton'], 'Look at the small bones down the middle.', 'y7', { noun: 'bone', many: true }),
+    // the muscles (Year 3; the pairs and the science names at KS3)
+    P('shoulderMuscle', 'shoulder muscle', 'a', ['muscles'], 'Look at the top of an arm.', 'y3', { noun: 'muscle' }),
+    P('chestMuscle', 'chest muscle', 'a', ['muscles'], 'Look at the top of the body, below the neck.', 'y3', { noun: 'muscle' }),
+    P('biceps', 'biceps', 'the', ['muscles', 'arm', 'armBent'], 'Look at the front of the upper arm, on top of the bone.', 'y3', { noun: 'muscle', job: 'bends the arm', jobCard: 'bending the arm' }),
+    P('triceps', 'triceps', 'the', ['musclesBack', 'arm', 'armBent'], 'Look at the back of the upper arm, under the bone.', 'y3', { noun: 'muscle', job: 'straightens the arm', jobCard: 'straightening the arm' }),
+    P('tummyMuscles', 'tummy muscles', 'the', ['muscles'], 'Look at the middle of the body, at the front.', 'y3', { noun: 'muscle', many: true }),
+    P('thighMuscle', 'thigh muscle', 'a', ['muscles'], 'Look at the top half of a leg, at the front.', 'y3', { noun: 'muscle' }),
+    P('shinMuscle', 'shin muscle', 'a', ['muscles'], 'Look at the front of a leg, below the knee.', 'y3', { noun: 'muscle' }),
+    P('backMuscles', 'back muscles', 'the', ['musclesBack'], 'This is the body from behind. Look at the middle of the back.', 'y3', { noun: 'muscle', many: true }),
+    P('bottomMuscle', 'bottom muscle', 'a', ['musclesBack'], 'This is the body from behind. Look just above the legs.', 'y3', { noun: 'muscle' }),
+    P('calfMuscle', 'calf muscle', 'a', ['musclesBack'], 'This is the body from behind. Look at the back of a leg, below the knee.', 'y3', { noun: 'muscle' }),
+    P('forearmMuscles', 'forearm muscles', 'the', ['muscles'], 'Look between the elbow and the wrist.', 'y3', { noun: 'muscle', many: true }),
+    P('tendon', 'tendon', 'a', ['arm', 'armBent'], 'Look at the white strip at the end of the biceps, by the elbow.', 'y3', { job: 'joins a muscle to a bone', jobCard: 'joining a muscle to a bone' }),
+    P('quadriceps', 'quadriceps', 'the', ['muscles'], 'Look at the front of a thigh.', 'y7', { noun: 'muscle', job: 'straightens the leg at the knee', jobCard: 'straightening the leg' }),
+    P('hamstrings', 'hamstrings', 'the', ['musclesBack'], 'This is the body from behind. Look at the back of a thigh.', 'y7', { noun: 'muscle', many: true, job: 'bend the leg at the knee', jobCard: 'bending the leg' }),
   ];
   const BY = {}; PARTS.forEach(p => { BY[p.id] = p; });
 
   // "the nose", "a hand", "an elbow" (an instruction is always "Tap …")
   const phrase = id => { const p = BY[id]; return (p.art === 'a' || p.art === 'an') ? p.art + ' ' + p.name : 'the ' + p.name; };
   // Is the word a plural one ("the teeth are", "the lips")?
-  const plural = id => ['teeth', 'lips', 'eyelashes', 'gums'].indexOf(BY[id].name) >= 0;
+  const plural = id => !!BY[id].many || ['teeth', 'lips', 'eyelashes', 'gums'].indexOf(BY[id].name) >= 0;
   // The word for a card: "incisors" for kinds of teeth, the part's name for everything else.
   const word = id => (BY[id] && (BY[id].plural || BY[id].name)) || id;
   // "Which part churns the food…?" / "Which teeth tear food?"
-  const jobQuestion = id => (BY[id].teeth ? 'Which teeth ' : 'Which part ') + BY[id].job + '?';
+  const jobQuestion = id => { const p = BY[id]; return 'Which ' + (p.teeth ? 'teeth' : (p.noun || 'part') + (p.many ? 's' : '')) + ' ' + p.job + '?'; };
+  // "What do these teeth do?" / "What does this part do?"; for bones and muscles, whose jobs mix one and many,
+  // "What is the job of this bone?" with the jobs as -ing words on the cards, so the grammar never gives the answer away
+  const jobWord = id => BY[id].jobCard || BY[id].job;
+  const jobAsk = id => { const p = BY[id]; if (p.jobCard) return 'What is the job of ' + (p.many ? 'these ' + p.noun + 's' : 'this ' + (p.noun || 'part')) + '?'; return p.teeth ? 'What do these teeth do?' : p.many ? 'What do these ' + (p.noun || 'part') + 's do?' : 'What does this ' + (p.noun || 'part') + ' do?'; };
 
   /* The senses (Year 1): which part, and a picture for each. Plain words only. */
   const SENSES = [
@@ -113,5 +157,5 @@
     meat: { view: 'jaws', box: [0, 30, 215, 130] }, plant: { view: 'jaws', box: [210, 30, 215, 130] },
   };
 
-  window.BodyAtlas = { PARTS, BY, phrase, plural, word, jobQuestion, SENSES, SCENES, CROPS, part: id => BY[id] };
+  window.BodyAtlas = { PARTS, BY, phrase, plural, word, jobQuestion, jobAsk, jobWord, SENSES, SCENES, CROPS, part: id => BY[id] };
 })();
