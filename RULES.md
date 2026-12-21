@@ -176,7 +176,7 @@ Every live page is registered in `kit/curriculum.js` (rules for that in `CURRICU
   - The front page is one big "Carry on" and one calm "Pick a topic", which opens only chapters he has reached. Chapters don't unlock each other with `prereqs`: the route does it.
   - It is built in waves by school year (Reception–Year 2, Years 3–4, Years 5–6, Years 7–9); each wave is planned, agreed, painted, built and tried by a child before it goes live.
   - Skill apps (maths, English) stay separate ladders: children's skills are spiky, and Now & Next schedules a single skill.
-  - My Body is the first program. Until its route is built it is registered as `kind: 'standalone'`, with chapter `prereqs`.
+  - My Body is the first program (`kind: 'program'`; its route is `science/human-body/route.js`).
 - **Unlocking:** a chapter with `prereqs` stays hidden from the child until he reaches them (Place Value & Bar Models: Addition stage 6).
 - **Retiring:** the hub never hides a game by itself. When a game is known ("knows it", §11: ladder, every stage done and the top stage right again on a later day, with nothing stuck; deck, every card mastered) or a later game takes over (More or Less once Addition reaches stage 8), the Parent Report suggests **Ready to retire**. Only a grown-up retires it; a retired or locked game is completely hidden from the child, its history kept and restorable.
 

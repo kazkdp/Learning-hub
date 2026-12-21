@@ -72,7 +72,7 @@
   }
 
   function inferActivityKind(kind, activity, gamesMap) {
-    if (kind === 'ladder' || kind === 'deck' || kind === 'comprehension' || kind === 'standalone' || kind === 'reading') return kind;
+    if (kind === 'ladder' || kind === 'deck' || kind === 'comprehension' || kind === 'standalone' || kind === 'program' || kind === 'reading') return kind;
     var key = cleanActivityKey(activity);
     if (gamesMap && gamesMap[key] && gamesMap[key].kind) return gamesMap[key].kind;
     if (root && root.Curriculum && root.Curriculum.GAMES && root.Curriculum.GAMES[key]) {
@@ -102,7 +102,7 @@
       if (len === 8) return 2.5;
       return 3;
     }
-    // ladder or standalone
+    // ladder, program or standalone
     if (len === 5) return 2;
     if (len === 8) return 3;
     return 4;
