@@ -10,7 +10,7 @@ Run from anywhere:
 Needs Python 3.9+ with Pillow and numpy:  pip install pillow numpy
 
 For each picture it:
-  1. reads incoming/<file>.png (transparent background, or flat bright green #00FF00);
+  1. reads incoming/<file>.png, .webp or .jpg (transparent background, or flat bright green #00FF00);
   2. checks the canvas shape matches the guide, and scales it to the guide's size;
   3. lines the painted body up with the guide's outline, and measures how well it fits;
   4. adds the same thin off-white paper edge to every piece;
@@ -22,7 +22,7 @@ It stops with FAIL when a picture can't be used, and says why. WARN means: look 
 
 Two more kinds (batch 2, the paper theatre):
   - a POSE plate ("lineUp": "core") is the same figure with its arms in another place. It is lined up by its head,
-    body and feet only, so a raised hand doesn't throw it off, and it must sit exactly where the standing plate does.
+    body and feet only, so a raised hand doesn't throw it off, and it must sit exactly where the standing plate does. It needs no green copy.
   - a SHEET is one picture with several separate cut-outs on flat green, in a grid. Each cell becomes its own
     cut-out (../art/<name>.webp) with its own soft paper shadow (../art/<name>-shadow.webp), trimmed, edged and listed
     in the manifest (window.BodyCutouts), so the app can lift, glide and grow it.
@@ -91,6 +91,14 @@ def load_rgba(path):
     return np.dstack([rgb, alpha]), 'green'
 
 
+def source(stem):
+    """The raw picture in incoming/, whatever it was saved as (or None)."""
+    for ext in ('.png', '.webp', '.jpg', '.jpeg'):
+        if (INCOMING / (stem + ext)).exists():
+            return INCOMING / (stem + ext)
+    return None
+
+
 def bbox(mask):
     ys, xs = np.nonzero(mask)
     if len(xs) == 0:
@@ -150,6 +158,64 @@ def core_fit(a, b):
     return fit(a[:, c0:c1], b[:, c0:c1])
 
 
+def rough_figure(rgb, page):
+    """The painted figure with its shadow, found from the cream page itself (skin and cloth are more colourful than the
+    paper). Good enough for evening out the page and for lining a pose up; not for measuring an outline."""
+    H, W = rgb.shape[:2]
+    k = 4
+    def tint(a):
+        ref = np.array(Image.fromarray(a).resize((W // k, H // k), Image.BOX).filter(ImageFilter.MedianFilter(5))).astype(np.float32)
+        edge = max(3, W // k // 40)
+        ref /= np.median(np.concatenate([ref[:edge].reshape(-1, 3), ref[-edge:].reshape(-1, 3), ref[:, :edge].reshape(-1, 3), ref[:, -edge:].reshape(-1, 3)]), axis=0)
+        return (ref.max(-1) - ref.min(-1)) / ref.max(-1) > 0.055
+    def biggest(m):                                   # only the largest shape: no specks, no smudges in the corners
+        m = np.array(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))) > 0
+        boxes = components(m, 1)
+        if not boxes:
+            raise ValueError('no figure found on the cream page')
+        x0, y0, x1, y1 = max(boxes)[1]
+        out = np.zeros_like(m); out[y0:y1, x0:x1] = m[y0:y1, x0:x1]
+        return np.array(Image.fromarray((out * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)) > 128
+    m = biggest(tint(rgb))
+    return biggest(tint(even_page(rgb, m, page)))     # once more with the page evened out
+
+
+def line_up_pose(rgb, figure, ref_rgb, ref_figure):
+    """Line a pose up with the finished standing plate it was copied from, by comparing the two pictures over the head,
+    body and legs (no green copy needed). Returns (line-up, how alike the two are there, 0 to 1)."""
+    s, dx, dy, _ = line_up_core(figure, ref_figure)
+    c0, c1, _ = core_cols(ref_figure)
+    H, W = ref_figure.shape
+    k = 6
+    def grey(a):
+        g = np.array(Image.fromarray(a).convert('L').resize((W // k, H // k), Image.BOX)).astype(np.float32)
+        return g
+    want, where = grey(ref_rgb), np.array(Image.fromarray((ref_figure * 255).astype(np.uint8)).resize((W // k, H // k), Image.BOX)) > 128
+    where[:, :c0 // k] = False; where[:, c1 // k:] = False
+    b = want[where] - want[where].mean()
+    pic = Image.fromarray(rgb).convert('L')
+    def alike(p):                                     # correlation with the standing plate at this line-up
+        s, dx, dy = p
+        got = pic.transform((W // k, H // k), Image.AFFINE, (k / s, 0, -dx / s, 0, k / s, -dy / s), Image.BILINEAR)
+        a = np.array(got, np.float32)[where]; a = a - a.mean()
+        return float((a * b).sum() / (np.sqrt((a * a).sum() * (b * b).sum()) + 1e-6))
+    best, score = (s, dx, dy), alike((s, dx, dy))
+    cx, cy = W / 2, H / 2
+    for step in (16, 8, 4, 2, 1):                     # small moves and stretches, finer and finer
+        moved = True
+        while moved:
+            moved = False
+            s, dx, dy = best
+            tries = [(s, dx + step, dy), (s, dx - step, dy), (s, dx, dy + step), (s, dx, dy - step)]
+            for f in (1 + step / 1600, 1 - step / 1600):   # stretch about the middle of the page
+                tries.append((s * f, cx - (cx - dx) * f, cy - (cy - dy) * f))
+            for t in tries:
+                v = alike(t)
+                if v > score + 1e-6:
+                    best, score, moved = t, v, True
+    return best + (0.0,), score
+
+
 def move(rgba, params, shape, fill):
     s, cx, cy, _ = params
     H, W = shape
@@ -192,7 +258,9 @@ def even_page(rgb, figure, page):
         field[..., c] = blur(np.where(keep, small[..., c], 0).astype(np.float32)) / np.maximum(wsum, 1e-3)
     field = np.array(Image.fromarray(np.clip(field, 1, 255).astype(np.uint8)).resize((w, h), Image.BILINEAR), dtype=np.float32)
     out = rgb.astype(np.float32) * (np.array(page, np.float32) / np.maximum(field, 1))
-    far = np.array(Image.fromarray((~figure * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(61))) > 0
+    # (well away from the figure: worked out at 1/8 size, or it takes half a minute)
+    far = np.array(Image.fromarray((~figure * 255).astype(np.uint8)).resize((w // k, h // k), Image.BOX)
+                   .filter(ImageFilter.MinFilter(9)).resize((w, h), Image.NEAREST)) == 255
     if far.any():                                     # then match the open page exactly
         out *= np.array(page, np.float32) / np.median(out[far], axis=0)
     return np.clip(out, 0, 255).astype(np.uint8)
@@ -290,36 +358,50 @@ def calm_page(img, figure, page, near=24, far=90):
 
 
 def prepare_page_plate(name, spec, page_src, green_src):
-    """A plate painted on the cream paper page, with its real paper shadows. The green copy is only for measuring."""
+    """A plate painted on the cream paper page, with its real paper shadows. The green copy is only for measuring; a
+    pose doesn't need one, because it is lined up with the finished standing plate it was copied from (editOf)."""
     notes = []
     W, H = spec['canvas']
     page = hex_rgb(SPEC['pageColour'])
+    f = spec['frame']
     rgb = to_canvas(np.array(Image.open(page_src).convert('RGB')), W, H, 'RGB')
-    green, _ = load_rgba(green_src)
-    green = to_canvas(green, W, H, 'RGBA')
-    figure = green[..., 3] > 128
-    # the green copy must be the same picture
-    a, b = rgb[figure].astype(np.int16), green[..., :3][figure].astype(np.int16)
-    diff = np.abs(a - b).mean()
-    if diff > 30:
-        raise ValueError(f'{green_src.name} is not the same picture as {page_src.name} (they differ by {diff:.0f}). Make the green copy by only swapping the page for green.')
     guide = np.array(Image.open(HERE / spec['guide']).convert('RGB'))
     gmask = key_alpha(guide)[1] > 128
     core = spec.get('lineUp') == 'core'
-    params = (line_up_core if core else line_up)(figure, gmask)
-    if params[3] > 0.06:
-        notes.append(f'WARN the body is {params[3] * 100:.0f}% wider or narrower than the guide')
-    rgb = even_page(rgb, figure, page)
+    if green_src:
+        green, _ = load_rgba(green_src)
+        green = to_canvas(green, W, H, 'RGBA')
+        figure = green[..., 3] > 128
+        # the green copy must be the same picture
+        a, b = rgb[figure].astype(np.int16), green[..., :3][figure].astype(np.int16)
+        diff = np.abs(a - b).mean()
+        if diff > 30:
+            raise ValueError(f'{green_src.name} is not the same picture as {page_src.name} (they differ by {diff:.0f}). Make the green copy by only swapping the page for green.')
+        params = (line_up_core if core else line_up)(figure, gmask)
+        if params[3] > 0.06:
+            notes.append(f'WARN the body is {params[3] * 100:.0f}% wider or narrower than the guide')
+        rgb = even_page(rgb, figure, page)
+        score = None
+    else:
+        standing = ART / f"{spec['editOf']}.webp"
+        if not standing.exists():
+            raise ValueError(f'the standing plate {standing.name} is not in ../art/ yet: prepare that one first')
+        ref = Image.new('RGB', (W, H), page)
+        ref.paste(Image.open(standing).convert('RGB'), (f['x'], f['y']))
+        ref = np.array(ref)
+        figure = rough_figure(rgb, page)
+        rgb = even_page(rgb, figure, page)
+        params, score = line_up_pose(rgb, figure, ref, rough_figure(ref, page))
     placed = move(np.dstack([rgb, np.full(figure.shape, 255, np.uint8)]), params, (H, W), page + (255,))
     pmask = move(np.dstack([rgb, figure.astype(np.uint8) * 255]), params, (H, W), (0, 0, 0, 0))[..., 3] > 128
-    score = (core_fit if core else fit)(pmask, gmask)
-    review_sheet(name, guide, gmask, placed, spec.get('frame'))
+    if score is None:
+        score = (core_fit if core else fit)(pmask, gmask)
+    review_sheet(name, guide, gmask, placed, f)
     if score < FIT_FAIL:
         what = 'head, body and legs' if core else 'outline'
         raise ValueError(f'the {what} only match the guide {score * 100:.0f}% (needs {FIT_FAIL * 100:.0f}%). Repaint keeping the guide\'s exact proportions and place' + (' (only the arms may move)' if core else ' and pose') + f'. See review/{name}.jpg')
     if score < FIT_WARN:
         notes.append(f'WARN the outline matches the guide {score * 100:.0f}%: check review/{name}.jpg')
-    f = spec['frame']
     img = Image.fromarray(placed[..., :3]).crop((f['x'], f['y'], f['x'] + f['w'], f['y'] + f['h']))
     img = calm_page(img, pmask[f['y']:f['y'] + f['h'], f['x']:f['x'] + f['w']], page)
     out = ART / f'{name}.webp'
@@ -339,17 +421,12 @@ def prepare_page_plate(name, spec, page_src, green_src):
 def prepare(name, spec):
     if spec['kind'] == 'sheet':
         return prepare_sheet(name, spec)
-    green_src = INCOMING / f'{name}-green.png'
-    page_src = INCOMING / f'{name}.png'
-    if spec['kind'] == 'plate' and green_src.exists() and page_src.exists():
-        return prepare_page_plate(name, spec, page_src, green_src)
+    src, green_src = source(name), source(f'{name}-green')
+    if not src:
+        raise ValueError(f'no picture at {INCOMING / name}.png (or .webp, .jpg)')
+    if spec['kind'] == 'plate' and (green_src or (spec.get('pose') and spec.get('editOf'))):
+        return prepare_page_plate(name, spec, src, green_src)
     notes = []
-    src = INCOMING / f'{name}.png'
-    if not src.exists():
-        alt = [p for p in INCOMING.glob(f'{name}.*')]
-        if not alt:
-            raise ValueError(f'no picture at {src}')
-        src = alt[0]
     rgba, bg = load_rgba(src)
     W, H = spec['canvas']
     h0, w0 = rgba.shape[:2]
@@ -436,9 +513,9 @@ def components(mask, k=4):
 def prepare_sheet(name, spec):
     """Cut a specimen sheet into its cut-outs: each grid cell holds one, named in spec['grid'] row by row."""
     notes = []
-    src = INCOMING / f'{name}.png'
-    if not src.exists():
-        raise ValueError(f'no picture at {src}')
+    src = source(name)
+    if not src:
+        raise ValueError(f'no picture at {INCOMING / name}.png (or .webp, .jpg)')
     rgba, bg = load_rgba(src)
     H, W = rgba.shape[:2]
     grid = spec['grid']                                  # rows of names ('' = an empty cell)

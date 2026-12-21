@@ -48,7 +48,7 @@ Then the green copy, as above.
 
 > Make an exact copy of this picture, changing ONLY the figure's right arm (on the viewer's left): [the piece's "shows" text]. The head, face, body, clothes, the other arm, the legs and feet, the page and the shadows stay exactly the same, in exactly the same place and size. The moved arm is the same paper card, with the same edge and a soft shadow; it keeps 4 fingers and 1 thumb. ABSOLUTELY NO text.
 
-Then the green copy. Each pose is its own picture: the app swaps one for another, like stop-motion, so they must match.
+No green copy: `prepare.py` lines a pose up with the finished standing plate. Each pose is its own picture: the app swaps one for another, like stop-motion, so they must match.
 
 **Sheets** (`sheet-face`, `sheet-senses`): 3:2, and ask:
 

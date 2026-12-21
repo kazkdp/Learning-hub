@@ -31,7 +31,7 @@ Attach `refs/figure-front-original.jpg` and `guides/face.png`, then paste:
 
 Save as **`face.png`** and **`face-green.png`**.
 
-## 3. Five arm poses (9:16, + green copy each)
+## 3. Five arm poses (9:16, NO green copy)
 
 For each one, start fresh, attach `refs/figure-front-9x16.jpg` and paste the line below, putting the pose's words in the gap:
 
@@ -45,7 +45,7 @@ For each one, start fresh, attach `refs/figure-front-9x16.jpg` and paste the lin
 | `pose-ear` | hand raised and cupped just behind the ear, as if listening |
 | `pose-feel` | hand held out in front at waist height, palm up, fingers open and relaxed |
 
-Save each as **`pose-….png`** and **`pose-…-green.png`**.
+Save each as **`pose-….png`**. A pose needs no green copy: `prepare.py` lines it up with the standing figure by itself.
 
 ## 4. The sense props (3:2, no green copy)
 
