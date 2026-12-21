@@ -54,8 +54,18 @@
     return String(act || '').replace(/^\/+/, '').split(/[?#]/)[0];
   }
 
+  // A chapter of an app (science/human-body/bones.html) counts as its app page for Today's Plan.
+  function appOfActivity(activity) {
+    var key = cleanActivityKey(activity);
+    var games = root && root.Curriculum && root.Curriculum.GAMES;
+    return games && games[key] && games[key].appOf ? games[key].appOf : key;
+  }
+
   function hrefForActivity(activity) {
     var key = cleanActivityKey(activity);
+    // A chapter of an app (science/human-body/bones.html) opens its page with the chapter in the address.
+    var games = root && root.Curriculum && root.Curriculum.GAMES;
+    if (games && games[key] && games[key].href) return games[key].href;
     if (key === 'story-time/story.html') return 'story-time/';
     if (key === 'library/reader.html') return 'library/';
     return key;
@@ -374,13 +384,13 @@
       // Strict order: only the first incomplete step can tick.
       for (var i = 0; i < plan.steps.length; i++) {
         if (!plan.steps[i].done) {
-          if (cleanActivityKey(plan.steps[i].activity) === key) targetIdx = i;
+          if (cleanActivityKey(plan.steps[i].activity) === key || cleanActivityKey(plan.steps[i].activity) === appOfActivity(key)) targetIdx = i;
           break;
         }
       }
     } else {
       for (var j = 0; j < plan.steps.length; j++) {
-        if (!plan.steps[j].done && cleanActivityKey(plan.steps[j].activity) === key) {
+        if (!plan.steps[j].done && (cleanActivityKey(plan.steps[j].activity) === key || cleanActivityKey(plan.steps[j].activity) === appOfActivity(key))) {
           targetIdx = j;
           break;
         }
@@ -464,7 +474,7 @@
     }
     var activeStep = plan.steps[stepIndex];
     var activeKey = cleanActivityKey(activeStep.activity);
-    if (path === activeKey) return { locked: false };
+    if (path === activeKey || appOfActivity(path) === activeKey) return { locked: false };
     if (activeKey === 'story-time/story.html' && (path === 'story-time/index.html' || path === 'story-time/' || path === 'story-time')) {
       return { locked: false };
     }
@@ -745,6 +755,7 @@
     isoToday: isoToday,
     cleanActivityKey: cleanActivityKey,
     hrefForActivity: hrefForActivity,
+    appOfActivity: appOfActivity,
     estimateUnitMinutes: estimateUnitMinutes,
     unitLabel: unitLabel,
     autoSizePlan: autoSizePlan,

@@ -116,8 +116,19 @@
     }
   } catch (e) {}
 
+  /* An app with chapters (<html data-chapter-param="ch">, page?ch=bones) names each chapter as its own
+     activity: "science/human-body.html" -> "science/human-body/bones.html", matching kit/stars.js. */
+  function chapterActivity(rel) {
+    try {
+      var name = document.documentElement.getAttribute('data-chapter-param');
+      if (!name || !/\.html$/.test(rel)) return rel;
+      var v = (new URLSearchParams(location.search).get(name) || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+      return v ? rel.replace(/\.html$/, '') + '/' + v + '.html' : rel;
+    } catch (e) { return rel; }
+  }
   /* Relative hub activity path (e.g. "maths/addition.html"), matching kit/stars.js. */
-  function activity() {
+  function activity() { return chapterActivity(pageActivity()); }
+  function pageActivity() {
     if (typeof location === 'undefined') return '';
     var here = String(location.href || '').split('#')[0].split('?')[0];
     if (hubRootUrl && here.indexOf(hubRootUrl) === 0) {

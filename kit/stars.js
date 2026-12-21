@@ -197,6 +197,15 @@
     if (!baseActivity || /\/$/.test(baseActivity)) baseActivity += 'index.html';
     else if (!/\.[a-z0-9]+$/i.test(baseActivity)) baseActivity += '.html';
   }
+  // Apps with chapters (e.g. science/human-body.html?ch=outside, with <html data-chapter-param="ch">) keep
+  // each chapter as its own activity, "science/human-body/outside.html", with its own ladder, record and report.
+  // kit/kit.js activity() does the same, and kit/curriculum.js registers each chapter (with an href back).
+  var pageActivity = baseActivity;
+  try {
+    var chParam = onHub ? document.documentElement.getAttribute('data-chapter-param') : '';
+    var chVal = chParam ? (new URLSearchParams(location.search).get(chParam) || '').toLowerCase().replace(/[^a-z0-9-]/g, '') : '';
+    if (chVal && /\.html$/.test(baseActivity)) baseActivity = baseActivity.replace(/\.html$/, '') + '/' + chVal + '.html';
+  } catch (e) {}
   // Multi-item player pages (e.g. story-time/story.html?s=room-on-the-broom) keep their ?s= key so
   // each book tile in list.txt shows its own stars, while analytics rolls up cleanly under baseActivity.
   var activity = baseActivity;
@@ -360,6 +369,9 @@
         }
         for (i = 0; i < list.items.length && !item; i++) {
           if (list.items[i].page.split(/[?#]/)[0] === baseActivity) item = list.items[i];
+        }
+        for (i = 0; i < list.items.length && !item; i++) {
+          if (list.items[i].page.split(/[?#]/)[0] === pageActivity) item = list.items[i];
         }
         if (item) { info.title = item.title; info.section = item.section; }
         for (i = 0; i < list.sections.length && !sec; i++) {
