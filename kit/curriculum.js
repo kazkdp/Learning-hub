@@ -280,7 +280,7 @@
         { activity: 'science/human-body/senses.html', title: 'My Body: seeing and hearing', range: ['y3', 'y8'], live: true },
         { activity: 'science/human-body/cells.html', title: 'My Body: cells', range: ['y7', 'y8'], live: true },
         { activity: 'science/human-body/growing.html', title: 'My Body: growing up', range: ['y2', 'y5'], live: true },
-        { activity: null, title: 'My Body: the whole body', range: ['y7', 'y9'], live: false },
+        { activity: 'science/human-body/body.html', title: 'My Body: the whole body', range: ['y7', 'y9'], live: true },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
         { activity: null, title: 'Working Scientifically & KS3 Science', range: ['y7', 'y9'], live: false }
       ]
@@ -849,6 +849,26 @@
         { id: 'levels',  name: 'From cells to a person',   skill: 'Cells, tissues, organs and systems', band: 'y7', ukCode: 'KS3-S-Cells', aet: ['aet-comm'],  homeTip: 'Say the ladder together, smallest first: cell, tissue, organ, organ system, organism.' },
         { id: 'respire', name: 'Respiration',              skill: 'Respiration',                        band: 'y8', ukCode: 'KS3-S-Resp',  aet: ['aet-learn'], homeTip: 'Say the word summary together: glucose plus oxygen gives carbon dioxide plus water, and energy.' },
         { id: 'check',   name: 'Cells: check',             skill: 'Cells: everything',                  band: 'y8', ukCode: 'KS3-S-Resp',  aet: ['aet-comm'],  homeTip: 'Let him explain what a cell is, in his own words, from the membrane to the mitochondria.' }
+      ]
+    },
+
+    'science/human-body/body.html': {
+      title: 'My Body: the whole body',
+      emoji: '🧩',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/human-body/ch-body.js',
+      href: 'science/human-body.html?ch=body',
+      appOf: 'science/human-body.html',
+      range: ['y7', 'y9'],
+      ukCode: 'KS3-S-Cells',
+      aet: ['aet-learn'],
+      summary: 'Which organ system each part belongs to, how the systems work together to bring food and oxygen to every cell, and a check across the whole body.',
+      stages: [
+        { id: 'systems',  name: 'Organ systems',            skill: 'Organ systems',                 band: 'y7', ukCode: 'KS3-S-Cells', aet: ['aet-learn'], homeTip: 'Name one organ at a time and ask which system it is part of: the stomach, the lungs, the heart.' },
+        { id: 'together', name: 'Systems working together', skill: 'How the systems work together', band: 'y8', ukCode: 'KS3-S-Resp',  aet: ['aet-comm'],  homeTip: 'Ask how a sandwich ends up giving his leg muscles energy: digestion, blood, respiration.' },
+        { id: 'check',    name: 'The whole body: check',    skill: 'The whole body',                band: 'y9', ukCode: 'KS3-S-Resp',  aet: ['aet-comm'],  homeTip: 'Let him explain one system to you in his own words.' }
       ]
     },
 
@@ -2744,7 +2764,7 @@
   }
 
   var api = {
-    version: 23,
+    version: 24,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
