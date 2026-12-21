@@ -4,7 +4,7 @@ window.BodyPlates = {
   "front": {
     "file": "body-front",
     "page": "#F6F0E4",
-    "src": "human-body/art/body-front.webp?v=fc3984dd"
+    "src": "human-body/art/body-front.webp?v=d6b0923b"
   }
 };
 window.BodyPieces = {};

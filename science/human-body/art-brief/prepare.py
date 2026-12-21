@@ -228,6 +228,22 @@ def to_canvas(arr, W, H, mode):
     return np.array(Image.fromarray(arr, mode).resize((W, H), Image.LANCZOS)) if (w0, h0) != (W, H) else arr
 
 
+def calm_page(img, figure, page, near=24, far=90):
+    """Keep the paper's grain and shadows close round the figure, and let the open page settle into the plain,
+    exact page colour further out, so the plate's edge never shows on the app's page."""
+    a = np.array(img.convert('RGB')).astype(np.float32)
+    hh, ww = figure.shape
+    k = 4
+    m = Image.fromarray((figure * 255).astype(np.uint8)).resize((ww // k, hh // k), Image.BOX)
+    m = m.filter(ImageFilter.MaxFilter(2 * (near // k) + 1)).filter(ImageFilter.GaussianBlur((far - near) / k / 2))
+    w = np.array(m.resize((ww, hh), Image.BILINEAR), np.float32) / 255
+    w = np.clip(w * 2.2, 0, 1)
+    yy, xx = np.mgrid[0:hh, 0:ww]                     # and the outermost pixels always end exactly on the page colour
+    w *= np.clip(np.minimum.reduce([xx, yy, ww - 1 - xx, hh - 1 - yy]) / 10, 0, 1)
+    w = w[..., None]
+    return Image.fromarray((a * w + np.array(page, np.float32) * (1 - w)).clip(0, 255).astype(np.uint8))
+
+
 def prepare_page_plate(name, spec, page_src, green_src):
     """A plate painted on the cream paper page, with its real paper shadows. The green copy is only for measuring."""
     notes = []
@@ -258,11 +274,7 @@ def prepare_page_plate(name, spec, page_src, green_src):
         notes.append(f'WARN the outline matches the guide {score * 100:.0f}%: check review/{name}.jpg')
     f = spec['frame']
     img = Image.fromarray(placed[..., :3]).crop((f['x'], f['y'], f['x'] + f['w'], f['y'] + f['h']))
-    # fade the outermost few pixels into the exact page colour, so the plate never shows a seam
-    a = np.array(img).astype(np.float32); hh, ww = a.shape[:2]; band = 14
-    yy, xx = np.mgrid[0:hh, 0:ww]
-    t = np.clip(np.minimum.reduce([xx, yy, ww - 1 - xx, hh - 1 - yy]) / band, 0, 1)[..., None]
-    img = Image.fromarray((a * t + np.array(page, np.float32) * (1 - t)).astype(np.uint8))
+    img = calm_page(img, pmask[f['y']:f['y'] + f['h'], f['x']:f['x'] + f['w']], page)
     out = ART / f'{name}.webp'
     ART.mkdir(exist_ok=True)
     kb = save_webp(img, out, PLATE_KB_WARN, PLATE_KB_FAIL, notes)
