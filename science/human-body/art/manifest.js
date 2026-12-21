@@ -40,5 +40,33 @@ window.BodyPlates = {
   }
 };
 window.BodyPieces = {};
-window.BodyPoses = {};
+window.BodyPoses = {
+  "front": {
+    "ear": {
+      "file": "pose-ear",
+      "page": "#F6F0E4",
+      "src": "human-body/art/pose-ear.webp?v=92044c50"
+    },
+    "feel": {
+      "file": "pose-feel",
+      "page": "#F6F0E4",
+      "src": "human-body/art/pose-feel.webp?v=037f5da7"
+    },
+    "mouth": {
+      "file": "pose-mouth",
+      "page": "#F6F0E4",
+      "src": "human-body/art/pose-mouth.webp?v=e14c6382"
+    },
+    "nose": {
+      "file": "pose-nose",
+      "page": "#F6F0E4",
+      "src": "human-body/art/pose-nose.webp?v=6d27b0bf"
+    },
+    "wave": {
+      "file": "pose-wave",
+      "page": "#F6F0E4",
+      "src": "human-body/art/pose-wave.webp?v=0879f7da"
+    }
+  }
+};
 window.BodyCutouts = {};
