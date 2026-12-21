@@ -19,7 +19,7 @@ If something in the brief is wrong or missing, stop and say so. Don't work round
 1. `git fetch origin` and start your branch from `origin/main`. Until My Body is published, it is only on `origin/claude/project-thread-ua5cy4`: start from that instead.
 2. `pip install pillow numpy` (once).
 3. **Test plate first.** In a new batch, make only the piece named `testFirst` in `pieces.json` (batch 1: `body-front`, and its green copy). Deliver it (steps 4 to 8) and **stop**. Claude checks it in the app and Kas approves the look before you make the rest.
-4. For each piece: give Nano Banana 3 the prompt from `STYLE.md`, the piece's guide from `guides/`, the "shows" text from `pieces.json`, and (once it exists) the approved `../art/body-front.webp` as the style reference. Ask for the **same aspect ratio as the guide** (the `canvas` in `pieces.json`: 9:16, 4:5 or 3:2).
+4. For each piece: give Nano Banana 3 the prompt from `STYLE.md`, the piece's guide from `guides/`, the "shows" text from `pieces.json`, and (once it exists) the approved `../art/body-front.webp` as the style reference. Ask for the **same aspect ratio as the guide** (the `canvas` in `pieces.json`: 9:16 body, 3:4 face and hands, 3:2 foot; all are ratios Nano Banana offers).
 5. Save the result as `art-brief/incoming/<file>.png` (the `file` name from `pieces.json`). For a **plate** (the body on its paper page), also make the green copy described in `STYLE.md` and save it as `art-brief/incoming/<file>-green.png`. Organs and flaps (pieces) are painted on green or transparent, so they need no copy.
 6. Run `python3 science/human-body/art-brief/prepare.py <file>`.
    - **OK** means it's in. **WARN** means look at `review/<file>.jpg` before you go on.
