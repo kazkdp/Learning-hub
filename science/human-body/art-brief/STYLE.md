@@ -29,13 +29,34 @@ The app never shows the green copy. `prepare.py` uses it to find the body's outl
 ## The rules behind it
 
 - **Trace the guide.** The app's tap areas fit the guide's adult body. A child's proportions, another pose or a bigger head won't line up, and `prepare.py` will refuse it.
-- **One adult, one skin tone, no hair, no clothes, no private parts, gender-neutral** (Kas, 21 Dec 2026). The app never asks about hair. Clothes would hide the chest, tummy, hip, thigh and bottom, which the app asks for.
+- **One adult, one skin tone, no hair, no private parts, gender-neutral** (Kas, 21 Dec 2026). The app never asks about hair.
+- **Clothes: a vest and shorts in the outside chapter, unclothed inside** (Kas, 21 Dec 2026). The child points to the chest, tummy and hips through the clothes, as in children's books. The inside chapters keep the unclothed `body-front` and `body-back`, because the organs sit on the body.
 - **The body must stand out from the page.** The children are autistic: a figure that is nearly the page's colour is harder to find. The skin is a little darker and warmer than the page, and the layers' shadows make the outline clear.
 - **No text, ever.** All words in the app are real text, read aloud.
 - **Easy to tell apart.** Each part is clearly its own shape and colour, with a clear edge between neighbours. Nothing busy or decorative that isn't part of the body.
 - **The quality bar is high:** the best printed paper-craft anatomy books. If it looks like clip art, a cartoon or a smooth digital painting, try again.
 
-## Inside the body (batch 2 and later)
+## Batch 2: clothes, poses and cut-out sheets
+
+**Clothed plates** (`body-front-clothed`, `body-back-clothed`): attach the approved `../art/body-front.webp` (or `body-back.webp`) and its guide, and ask:
+
+> Dress this exact figure, changing nothing else: the same face, body, pose, size and place on the page, the same paper style and page. Add a plain sleeveless vest in soft cream linen paper (#FAF6EE) and plain shorts to just above the knee in muted dusty sage-olive linen paper (#8A957E), each its own layer of card with a crisp off-white cut edge and a soft shadow onto the body. No logos, patterns, pockets, buttons or stitching. Arms, hands, legs and feet stay bare. ABSOLUTELY NO text.
+
+Then the green copy, as above.
+
+**Poses** (`pose-wave`, `pose-nose`, `pose-mouth`, `pose-ear`, `pose-feel`): attach the approved `body-front-clothed` picture and ask:
+
+> Make an exact copy of this picture, changing ONLY the figure's right arm (on the viewer's left): [the piece's "shows" text]. The head, face, body, clothes, the other arm, the legs and feet, the page and the shadows stay exactly the same, in exactly the same place and size. The moved arm is the same paper card, with the same edge and a soft shadow; it keeps 4 fingers and 1 thumb. ABSOLUTELY NO text.
+
+Then the green copy. Each pose is its own picture: the app swaps one for another, like stop-motion, so they must match.
+
+**Sheets** (`sheet-face`, `sheet-senses`): 3:2, and ask:
+
+> A specimen sheet of separate paper cut-outs in the same physical paper-relief style as the attached reference: heavy linen-textured card, matte watercolour and gouache washes, crisp slightly off-white die-cut edges showing the card's thickness, subtle embossing. Lay them out in a grid of [columns] across and [rows] down, one cut-out in the middle of each cell, well apart and not touching: [the cells, row by row, from the piece's "grid" and "shows"]. Flat, straight-on overhead view. The background is flat plain #00FF00 green everywhere, with no shadows, texture or paper on it. ABSOLUTELY NO text, letters, numbers or labels.
+
+For `sheet-face`, attach the new `face` plate as the reference and add: "Paint the mouths and the eye at exactly the size, skin and lip colour of the attached face." For `sheet-senses`, attach `../art/body-front.webp`.
+
+## Inside the body (batch 3 and later)
 
 Organs and flaps sit **on the body**, not on the page, so each one is its own cut-out piece: painted alone on flat #00FF00 green (or a transparent background), where it sits, so the app can move it later (a beating heart, lungs breathing). Same paper style, same edges. Colours stay the same everywhere, and neighbours differ clearly in colour **and** lightness:
 

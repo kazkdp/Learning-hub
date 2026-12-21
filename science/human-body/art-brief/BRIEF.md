@@ -16,10 +16,10 @@ If something in the brief is wrong or missing, stop and say so. Don't work round
 
 ## How to make one batch
 
-1. `git fetch origin` and start your branch from `origin/main`. Until My Body is published, it is only on `origin/claude/project-thread-ua5cy4`: start from that instead.
+1. `git fetch origin` and start your branch from the branch Kas names (for batch 2: `origin/claude/project-thread-lwbwv7`), otherwise from `origin/main`.
 2. `pip install pillow numpy` (once).
 3. **Test plate first.** In a new batch, make only the piece named `testFirst` in `pieces.json` (batch 1: `body-front`, and its green copy). Deliver it (steps 4 to 8) and **stop**. Claude checks it in the app and Kas approves the look before you make the rest.
-4. For each piece: give Nano Banana 3 the prompt from `STYLE.md`, the piece's guide from `guides/`, the "shows" text from `pieces.json`, and (once it exists) the approved `../art/body-front.webp` as the style reference. Ask for the **same aspect ratio as the guide** (the `canvas` in `pieces.json`: 9:16 body, 3:4 face and hands, 3:2 foot; all are ratios Nano Banana offers).
+4. For each piece: give the image tool (batch 2: see below) the prompt from `STYLE.md`, the piece's guide from `guides/`, the "shows" text from `pieces.json`, and (once it exists) the approved `../art/body-front.webp` as the style reference. Ask for the **same aspect ratio as the guide** (the `canvas` in `pieces.json`: 9:16 body, 3:4 face and hands, 3:2 foot and sheets).
 5. Save the result as `art-brief/incoming/<file>.png` (the `file` name from `pieces.json`). For a **plate** (the body on its paper page), also make the green copy described in `STYLE.md` and save it as `art-brief/incoming/<file>-green.png`. Organs and flaps (pieces) are painted on green or transparent, so they need no copy.
 6. Run `python3 science/human-body/art-brief/prepare.py <file>`.
    - **OK** means it's in. **WARN** means look at `review/<file>.jpg` before you go on.
@@ -27,6 +27,27 @@ If something in the brief is wrong or missing, stop and say so. Don't work round
 7. Look at `review/<file>.jpg`: the guide, your piece over the guide's outline (pink), and your piece. Then check every line of the piece's `check` list in `pieces.json` yourself (count the fingers and toes). Paint it again if any line fails.
 8. When the pieces you were asked for are done, run `python3 science/human-body/art-brief/prepare.py --check` (it must print no FAIL). Commit only `science/human-body/art/` and `science/human-body/art-brief/review/`, with a message starting `My Body art:` (for example `My Body art: batch 1 test plate, body-front`). Push your branch.
 9. Tell Kas: the branch name, what you made, and anything that was hard. Say plainly: **"this is NOT live yet"**. Claude checks it in the app and Kas says publish.
+
+## Batch 2: the paper theatre (Kas, 21 Dec 2026)
+
+The app now acts out short scenes: the figure speaks, moves an arm, and paper cut-outs lift off the page, glide, grow and go back. Batch 2 makes the pieces for the outside chapter. The work is split in two:
+
+| Who | Does |
+|---|---|
+| **Kas, in Gemini or ChatGPT** | Paints the raw pictures with the prompts in `STYLE.md` and puts them in `art-brief/incoming/`, named as `file` in `pieces.json` (`.png`). |
+| **Antigravity** | Runs `prepare.py`, checks every line of each `check` list, says which pictures must be painted again and why, then commits and pushes (steps 6 to 9 above). It never paints, crops or edits a picture itself. |
+
+Which tool for which picture:
+- **Plates and poses** (`kind: plate`): Gemini (Nano Banana), because only it offers 9:16 and 3:4. Each needs its green copy.
+- **Sheets** (`kind: sheet`): Gemini or ChatGPT, whichever is cheaper. 3:2, no green copy needed: the sheet itself is painted on flat #00FF00.
+
+The order:
+1. **`body-front-clothed` first, then stop** for Claude to check it and Kas to approve the clothes.
+2. Then `body-back-clothed` and the five poses. Each pose is an **edit** of the approved `body-front-clothed` picture (`editOf`): attach that picture, not the guide, and use the pose prompt in `STYLE.md`. Only the right arm moves; `prepare.py` lines poses up by the head, body and legs, and fails one where those moved.
+3. The new `face` (it replaces the one that read as a mask), then `sheet-face` with the new face attached, so its mouths and eye match.
+4. `sheet-senses`.
+
+Sheets: one cut-out in the middle of each cell of the `grid` (row by row, left to right; `""` = leave that cell empty), well apart, on flat #00FF00 with no shadows on the green. `prepare.py sheet-face` cuts each one out, adds its paper edge and makes its soft shadow (`art/<name>.webp` and `<name>-shadow.webp`). Its review sheet shows a blue box and name round each cut-out: check every name is on the right picture. Claude places the cut-outs in the app.
 
 ## Good to know
 

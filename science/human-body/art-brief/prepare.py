@@ -5,6 +5,7 @@ Run from anywhere:
     python3 science/human-body/art-brief/prepare.py body-front        # one picture
     python3 science/human-body/art-brief/prepare.py --batch 1         # every picture of batch 1 found in incoming/
     python3 science/human-body/art-brief/prepare.py --check           # check everything already in ../art/
+    python3 science/human-body/art-brief/prepare.py sheet-senses      # a specimen sheet: cuts it into its cut-outs
 
 Needs Python 3.9+ with Pillow and numpy:  pip install pillow numpy
 
@@ -18,6 +19,13 @@ For each picture it:
   7. updates ../art/manifest.js, which the app reads by itself;
   8. saves review/<file>.jpg: the guide, the result over the guide's outline, and the result.
 It stops with FAIL when a picture can't be used, and says why. WARN means: look at the review picture.
+
+Two more kinds (batch 2, the paper theatre):
+  - a POSE plate ("lineUp": "core") is the same figure with its arms in another place. It is lined up by its head,
+    body and feet only, so a raised hand doesn't throw it off, and it must sit exactly where the standing plate does.
+  - a SHEET is one picture with several separate cut-outs on flat green, in a grid. Each cell becomes its own
+    cut-out (../art/<name>.webp) with its own soft paper shadow (../art/<name>-shadow.webp), trimmed, edged and listed
+    in the manifest (window.BodyCutouts), so the app can lift, glide and grow it.
 """
 import json, sys, hashlib, argparse
 from pathlib import Path
@@ -110,6 +118,36 @@ def line_up(mask, guide_mask):
     s = (gy1 - gy0) / (oy1 - oy0)                     # match the height (the pose sets the width)
     sw = (gx1 - gx0) / (ox1 - ox0)
     return s, (gx0 + gx1) / 2 - ((ox0 + ox1) / 2) * s, gy0 - oy0 * s, abs(sw / s - 1)
+
+
+def core_cols(mask):
+    """The figure's middle: the columns of its head, body and legs, found from the feet (arms and hands left out)."""
+    ys, xs = np.nonzero(mask)
+    y0, y1 = ys.min(), ys.max() + 1
+    low = mask[y1 - (y1 - y0) // 5:y1]                 # the bottom fifth: the legs and feet
+    lx = np.nonzero(low.any(axis=0))[0]
+    cx = (lx.min() + lx.max() + 1) / 2
+    half = (lx.max() + 1 - lx.min()) / 2 * 1.15         # about the width of the hips
+    return int(max(0, cx - half)), int(min(mask.shape[1], cx + half)), cx
+
+
+def line_up_core(mask, guide_mask):
+    """Like line_up, but by the head, body and legs only (a pose's arms can be anywhere)."""
+    def core(m):
+        c0, c1, cx = core_cols(m)
+        band = np.zeros_like(m); band[:, c0:c1] = m[:, c0:c1]
+        ys = np.nonzero(band.any(axis=1))[0]
+        return ys.min(), ys.max() + 1, cx
+    gy0, gy1, gcx = core(guide_mask)
+    oy0, oy1, ocx = core(mask)
+    s = (gy1 - gy0) / (oy1 - oy0)
+    return s, gcx - ocx * s, gy0 - oy0 * s, 0.0
+
+
+def core_fit(a, b):
+    """Fit of two figures over the guide's middle columns only (the arms of a pose don't count)."""
+    c0, c1, _ = core_cols(b)
+    return fit(a[:, c0:c1], b[:, c0:c1])
 
 
 def move(rgba, params, shape, fill):
@@ -208,16 +246,23 @@ def review_sheet(name, guide_rgb, guide_mask, placed, frame):
 
 def read_manifest():
     p = ART / 'manifest.json'
-    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {'plates': {}, 'pieces': {}}
+    man = json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
+    for k in ('plates', 'pieces', 'poses', 'cutouts'):
+        man.setdefault(k, {})
+    return man
 
 
 def write_manifest(man):
     ART.mkdir(exist_ok=True)
     (ART / 'manifest.json').write_text(json.dumps(man, indent=2, sort_keys=True) + '\n', encoding='utf-8')
     js = ('/* My Body: the painted art the app uses. WRITTEN BY art-brief/prepare.py: do not edit by hand.\n'
-          '   plates fill a picture\'s whole frame; pieces sit on top at x, y, w, h (the picture\'s own units). */\n'
+          '   plates fill a picture\'s whole frame; pieces sit on top at x, y, w, h (the picture\'s own units);\n'
+          '   poses are other plates of the same view (the same figure, arms elsewhere); cutouts are the paper theatre\'s\n'
+          '   loose pieces (props, swap pieces, organs to lift out), each with its own soft shadow. */\n'
           'window.BodyPlates = ' + json.dumps(man['plates'], indent=2, sort_keys=True) + ';\n'
-          'window.BodyPieces = ' + json.dumps(man['pieces'], indent=2, sort_keys=True) + ';\n')
+          'window.BodyPieces = ' + json.dumps(man['pieces'], indent=2, sort_keys=True) + ';\n'
+          'window.BodyPoses = ' + json.dumps(man.get('poses', {}), indent=2, sort_keys=True) + ';\n'
+          'window.BodyCutouts = ' + json.dumps(man.get('cutouts', {}), indent=2, sort_keys=True) + ';\n')
     (ART / 'manifest.js').write_text(js, encoding='utf-8')
 
 
@@ -260,16 +305,18 @@ def prepare_page_plate(name, spec, page_src, green_src):
         raise ValueError(f'{green_src.name} is not the same picture as {page_src.name} (they differ by {diff:.0f}). Make the green copy by only swapping the page for green.')
     guide = np.array(Image.open(HERE / spec['guide']).convert('RGB'))
     gmask = key_alpha(guide)[1] > 128
-    params = line_up(figure, gmask)
+    core = spec.get('lineUp') == 'core'
+    params = (line_up_core if core else line_up)(figure, gmask)
     if params[3] > 0.06:
         notes.append(f'WARN the body is {params[3] * 100:.0f}% wider or narrower than the guide')
     rgb = even_page(rgb, figure, page)
     placed = move(np.dstack([rgb, np.full(figure.shape, 255, np.uint8)]), params, (H, W), page + (255,))
     pmask = move(np.dstack([rgb, figure.astype(np.uint8) * 255]), params, (H, W), (0, 0, 0, 0))[..., 3] > 128
-    score = fit(pmask, gmask)
+    score = (core_fit if core else fit)(pmask, gmask)
     review_sheet(name, guide, gmask, placed, spec.get('frame'))
     if score < FIT_FAIL:
-        raise ValueError(f'the outline only matches the guide {score * 100:.0f}% (needs {FIT_FAIL * 100:.0f}%). Repaint keeping the guide\'s exact pose, proportions and outline. See review/{name}.jpg')
+        what = 'head, body and legs' if core else 'outline'
+        raise ValueError(f'the {what} only match the guide {score * 100:.0f}% (needs {FIT_FAIL * 100:.0f}%). Repaint keeping the guide\'s exact proportions and place' + (' (only the arms may move)' if core else ' and pose') + f'. See review/{name}.jpg')
     if score < FIT_WARN:
         notes.append(f'WARN the outline matches the guide {score * 100:.0f}%: check review/{name}.jpg')
     f = spec['frame']
@@ -280,12 +327,18 @@ def prepare_page_plate(name, spec, page_src, green_src):
     kb = save_webp(img, out, PLATE_KB_WARN, PLATE_KB_FAIL, notes)
     v = hashlib.sha1(out.read_bytes()).hexdigest()[:8]
     man = read_manifest()
-    man['plates'][spec['view']] = {'src': f'human-body/art/{name}.webp?v={v}', 'file': name, 'page': SPEC['pageColour']}
+    entry = {'src': f'human-body/art/{name}.webp?v={v}', 'file': name, 'page': SPEC['pageColour']}
+    if spec.get('pose'):                               # a pose of a view: the app swaps to it during a scene
+        man.setdefault('poses', {}).setdefault(spec['view'], {})[spec['pose']] = entry
+    else:
+        man['plates'][spec['view']] = entry
     write_manifest(man)
     return score, kb, 'paper page', notes
 
 
 def prepare(name, spec):
+    if spec['kind'] == 'sheet':
+        return prepare_sheet(name, spec)
     green_src = INCOMING / f'{name}-green.png'
     page_src = INCOMING / f'{name}.png'
     if spec['kind'] == 'plate' and green_src.exists() and page_src.exists():
@@ -346,6 +399,102 @@ def prepare(name, spec):
     return score, kb, bg, notes
 
 
+def shadow_of(img):
+    """A soft paper shadow from a cut-out's own shape: the app slides it further out when the piece lifts."""
+    a = img.split()[3]
+    m = max(img.size)
+    pad, blur = max(8, round(m * .05)), max(3, m * .015)
+    big = Image.new('L', (img.width + 2 * pad, img.height + 2 * pad), 0)
+    big.paste(a, (pad, pad))
+    big = big.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: int(v * .42))
+    sh = Image.new('RGBA', big.size, (60, 40, 22, 0))
+    sh.putalpha(big)
+    return sh, pad
+
+
+def components(mask, k=4):
+    """The separate shapes on a sheet (found on a 1/k copy, so it stays quick): their boxes in full pixels."""
+    small = np.array(Image.fromarray((mask * 255).astype(np.uint8)).resize((mask.shape[1] // k, mask.shape[0] // k), Image.BOX)) > 40
+    lab = np.zeros(small.shape, np.int32)
+    boxes, n = [], 0
+    for y, x in zip(*np.nonzero(small)):
+        if lab[y, x]:
+            continue
+        n += 1
+        stack, x0, y0, x1, y1, size = [(y, x)], x, y, x, y, 0
+        lab[y, x] = n
+        while stack:
+            cy, cx = stack.pop(); size += 1
+            x0, y0, x1, y1 = min(x0, cx), min(y0, cy), max(x1, cx), max(y1, cy)
+            for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+                if 0 <= ny < small.shape[0] and 0 <= nx < small.shape[1] and small[ny, nx] and not lab[ny, nx]:
+                    lab[ny, nx] = n; stack.append((ny, nx))
+        boxes.append((size, (x0 * k, y0 * k, (x1 + 1) * k, (y1 + 1) * k)))
+    return boxes
+
+
+def prepare_sheet(name, spec):
+    """Cut a specimen sheet into its cut-outs: each grid cell holds one, named in spec['grid'] row by row."""
+    notes = []
+    src = INCOMING / f'{name}.png'
+    if not src.exists():
+        raise ValueError(f'no picture at {src}')
+    rgba, bg = load_rgba(src)
+    H, W = rgba.shape[:2]
+    grid = spec['grid']                                  # rows of names ('' = an empty cell)
+    rows, cols = len(grid), max(len(r) for r in grid)
+    mask = rgba[..., 3] > 128
+    found = {}
+    for size, (x0, y0, x1, y1) in sorted(components(mask), reverse=True):
+        if size * 16 < W * H * 0.002:                    # crumbs
+            continue
+        r, c = min(rows - 1, int((y0 + y1) / 2 / H * rows)), min(cols - 1, int((x0 + x1) / 2 / W * cols))
+        cell = grid[r][c] if c < len(grid[r]) else ''
+        if not cell:
+            notes.append(f'WARN a shape in row {r + 1}, column {c + 1}, where no cut-out is named: left out'); continue
+        if cell in found:                                # a second shape in the same cell (a loose leaf, a stalk): join it in
+            fx0, fy0, fx1, fy1 = found[cell]; found[cell] = (min(fx0, x0), min(fy0, y0), max(fx1, x1), max(fy1, y1))
+        else:
+            found[cell] = (x0, y0, x1, y1)
+    want = [n for r in grid for n in r if n]
+    missing = [n for n in want if n not in found]
+    if missing:
+        raise ValueError(f'no shape found for {", ".join(missing)}. Paint one cut-out in the middle of each cell of the {cols}x{rows} grid, well apart, on flat #00FF00.')
+    man = read_manifest()
+    cut = man.setdefault('cutouts', {})
+    sizes = spec.get('sizes', {})
+    edged = paper_edge(rgba, SPEC.get('edgePx', 6), hex_rgb(SPEC.get('edgeColour', '#FAF7F0')))
+    ART.mkdir(exist_ok=True)
+    total = 0
+    for n in want:
+        x0, y0, x1, y1 = found[n]
+        pad = 10
+        box = (max(0, x0 - pad), max(0, y0 - pad), min(W, x1 + pad), min(H, y1 + pad))
+        piece = Image.fromarray(edged, 'RGBA').crop(box)
+        a = np.array(piece)[..., 3]
+        piece = piece.crop(bbox(a > 8))                  # trim to the shape and its edge
+        if max(piece.size) > 900:                        # plenty for an iPad at its biggest
+            k = 900 / max(piece.size); piece = piece.resize((round(piece.width * k), round(piece.height * k)), Image.LANCZOS)
+        sh, spad = shadow_of(piece)
+        out, sout = ART / f'{n}.webp', ART / f'{n}-shadow.webp'
+        kb = save_webp(piece, out, PIECE_KB_WARN, PIECE_KB_FAIL, notes)
+        sh.save(sout, 'WEBP', quality=70, method=6)
+        total += kb
+        v = hashlib.sha1(out.read_bytes()).hexdigest()[:8]
+        sv = hashlib.sha1(sout.read_bytes()).hexdigest()[:8]
+        cut[n] = {'file': n, 'sheet': name, 'src': f'human-body/art/{n}.webp?v={v}', 'shadow': f'human-body/art/{n}-shadow.webp?v={sv}',
+                  'px': [piece.width, piece.height], 'shadowPad': spad, 'size': sizes.get(n)}
+    write_manifest(man)
+    # the review: the sheet with each cell's name and the box that was cut
+    rev = Image.new('RGB', (W, H), (246, 242, 234)); rev.paste(Image.fromarray(edged, 'RGBA'), (0, 0), Image.fromarray(edged, 'RGBA'))
+    d = ImageDraw.Draw(rev)
+    for n in want:
+        d.rectangle(found[n], outline=(0, 120, 255), width=4); d.text((found[n][0] + 6, found[n][1] + 6), n, fill=(0, 60, 160))
+    k = 1400 / max(W, H); REVIEW.mkdir(exist_ok=True)
+    rev.resize((int(W * k), int(H * k)), Image.LANCZOS).save(REVIEW / f'{name}.jpg', quality=78)
+    return 1.0, total, bg, notes + [f'cut {len(want)}: ' + ', '.join(want)]
+
+
 def check():
     """Everything in ../art/ is listed, every listed file exists, and sizes are in budget."""
     man = read_manifest()
@@ -356,7 +505,19 @@ def check():
     for view, ps in man['pieces'].items():
         for p in ps:
             listed.add(p['file'])
+    for view, ps in man['poses'].items():
+        for p in ps.values():
+            listed.add(p['file'])
     pieces = all_pieces()
+    for n, c in man['cutouts'].items():                  # a cut-out comes from a sheet in pieces.json, with its shadow
+        if c.get('sheet') not in pieces:
+            problems.append(f'{n}: its sheet {c.get("sheet")} is not in pieces.json')
+        for f in (ART / f'{n}.webp', ART / f'{n}-shadow.webp'):
+            if not f.exists():
+                problems.append(f'{n}: {f.name} is missing')
+        if (ART / f'{n}.webp').exists() and (ART / f'{n}.webp').stat().st_size / 1024 > PIECE_KB_FAIL:
+            problems.append(f'{n}: over {PIECE_KB_FAIL} KB')
+    cut_files = set(man['cutouts']) | {n + '-shadow' for n in man['cutouts']}
     for name in listed:
         f = ART / f'{name}.webp'
         if not f.exists():
@@ -373,12 +534,12 @@ def check():
             if (w, h) != (spec['frame']['w'], spec['frame']['h']):
                 problems.append(f'{name}: {w}x{h}, should be {spec["frame"]["w"]}x{spec["frame"]["h"]}')
     for f in ART.glob('*'):
-        if f.suffix == '.webp' and f.stem not in listed:
+        if f.suffix == '.webp' and f.stem not in listed and f.stem not in cut_files:
             problems.append(f'{f.name}: in art/ but not in the manifest')
         if f.suffix not in ('.webp', '.js', '.json'):
             problems.append(f'{f.name}: only .webp pictures and the manifest belong in art/')
     total = sum(f.stat().st_size for f in ART.glob('*.webp')) / 1024
-    print(f'{len(listed)} pictures, {total:.0f} KB in all')
+    print(f'{len(listed)} pictures and {len(man["cutouts"])} cut-outs, {total:.0f} KB in all')
     for p in problems:
         print('FAIL', p)
     return not problems

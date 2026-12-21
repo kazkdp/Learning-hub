@@ -1,5 +1,5 @@
 {
-  "_read_me": "Every picture My Body needs from Antigravity. 'file' is the name of the raw picture you save in incoming/ (as .png) and of the finished picture in ../art/ (as .webp). 'view' is the picture in the app it belongs to. 'kind': plate = fills the whole picture; piece = one separate part placed on top (organs, flaps). 'frame' says where the app's picture sits on the guide canvas, in pixels. Only make the pieces of the batch you were asked for. Plates are painted on the cream paper page (pageColour) and come with a green copy for measuring; see STYLE.md. Canvases use only Nano Banana's ratios: 9:16 (body), 3:4 (face, hands), 3:2 (foot).",
+  "_read_me": "Every picture My Body needs from Antigravity. 'file' is the name of the raw picture you save in incoming/ (as .png) and of the finished picture in ../art/ (as .webp). 'view' is the picture in the app it belongs to. 'kind': plate = fills the whole picture; piece = one separate part placed on top (organs, flaps). 'frame' says where the app's picture sits on the guide canvas, in pixels. Only make the pieces of the batch you were asked for. Plates are painted on the cream paper page (pageColour) and come with a green copy for measuring; see STYLE.md. Canvases use only Nano Banana's ratios: 9:16 (body), 3:4 (face, hands), 3:2 (foot). 'kind': sheet = several separate cut-outs on flat green in a grid; prepare.py cuts each cell into its own cut-out with its own shadow. 'pose' plates are the same figure with one arm moved ('editOf' names the plate to edit).",
   "edgePx": 6,
   "edgeColour": "#FAF7F0",
   "batches": {
@@ -203,8 +203,398 @@
       ]
     },
     "2": {
-      "name": "Inside the body (heart, lungs, food's journey)",
-      "status": "Not yet. Claude adds this batch's guides and pieces once batch 1 is approved. Every organ will be its own piece, so the app can move it."
+      "name": "The paper theatre: the outside of the body",
+      "testFirst": "body-front-clothed",
+      "status": "Kas, 21 Dec 2026: the figure wears a vest and shorts in the outside chapter (views frontClothed, backClothed); the inside chapters keep the unclothed body-front and body-back. Plates and poses go through the usual plate steps (page picture + green copy). Sheets are new: see BRIEF.md, Batch 2.",
+      "pieces": [
+        {
+          "view": "frontClothed",
+          "kind": "plate",
+          "guide": "guides/body-front.png",
+          "canvas": [
+            1152,
+            2048
+          ],
+          "frame": {
+            "x": 191,
+            "y": 61,
+            "w": 770,
+            "h": 1925,
+            "scale": 2.139,
+            "box": [
+              70,
+              8,
+              360,
+              900
+            ]
+          },
+          "file": "body-front-clothed",
+          "shows": "The approved body-front figure, now dressed: a plain cream sleeveless vest and plain sage-green shorts, in the same paper style. Everything else exactly as body-front.",
+          "check": [
+            "the same figure, face and proportions as the approved body-front",
+            "a plain sleeveless vest (#FAF6EE) and plain shorts to just above the knee (#8A957E): no logos, seams only where paper layers meet",
+            "arms, hands, legs and feet bare, exactly where the guide has them",
+            "4 fingers and 1 thumb on each hand, 5 toes on each foot",
+            "no hair, no text",
+            "calm neutral face: no blush, no big smile, neither man nor woman"
+          ]
+        },
+        {
+          "view": "backClothed",
+          "kind": "plate",
+          "guide": "guides/body-back.png",
+          "canvas": [
+            1152,
+            2048
+          ],
+          "frame": {
+            "x": 191,
+            "y": 61,
+            "w": 770,
+            "h": 1925,
+            "scale": 2.139,
+            "box": [
+              70,
+              8,
+              360,
+              900
+            ]
+          },
+          "file": "body-back-clothed",
+          "shows": "The approved body-back figure, dressed in the same vest and shorts, seen from behind.",
+          "check": [
+            "a plain sleeveless vest (#FAF6EE) and plain shorts to just above the knee (#8A957E): no logos, seams only where paper layers meet",
+            "arms, hands, legs and feet bare, exactly where the guide has them",
+            "4 fingers and 1 thumb on each hand, 5 toes on each foot",
+            "no hair, no text",
+            "calm neutral face: no blush, no big smile, neither man nor woman",
+            "the same figure as body-back"
+          ]
+        },
+        {
+          "view": "frontClothed",
+          "kind": "plate",
+          "guide": "guides/body-front.png",
+          "canvas": [
+            1152,
+            2048
+          ],
+          "frame": {
+            "x": 191,
+            "y": 61,
+            "w": 770,
+            "h": 1925,
+            "scale": 2.139,
+            "box": [
+              70,
+              8,
+              360,
+              900
+            ]
+          },
+          "file": "pose-wave",
+          "shows": "The right arm (viewer’s left) raised in a friendly wave: elbow bent, hand beside the head at ear height, palm facing the viewer, fingers apart.",
+          "check": [
+            "the same figure as body-front-clothed: the same face, clothes, size and place on the page",
+            "ONLY the right arm (on the viewer’s left) has moved; the other arm, the body, head and legs are exactly as in body-front-clothed",
+            "the hand stays below the top of the head and does not cover the eyes, nose or mouth",
+            "4 fingers and 1 thumb on the moving hand",
+            "no prop in the hand: the app adds it",
+            "no text"
+          ],
+          "pose": "wave",
+          "lineUp": "core",
+          "editOf": "body-front-clothed"
+        },
+        {
+          "view": "frontClothed",
+          "kind": "plate",
+          "guide": "guides/body-front.png",
+          "canvas": [
+            1152,
+            2048
+          ],
+          "frame": {
+            "x": 191,
+            "y": 61,
+            "w": 770,
+            "h": 1925,
+            "scale": 2.139,
+            "box": [
+              70,
+              8,
+              360,
+              900
+            ]
+          },
+          "file": "pose-nose",
+          "shows": "The right hand raised to just below the nose, fingers lightly curled as if holding the stalk of a small flower (no flower painted).",
+          "check": [
+            "the same figure as body-front-clothed: the same face, clothes, size and place on the page",
+            "ONLY the right arm (on the viewer’s left) has moved; the other arm, the body, head and legs are exactly as in body-front-clothed",
+            "the hand stays below the top of the head and does not cover the eyes, nose or mouth",
+            "4 fingers and 1 thumb on the moving hand",
+            "no prop in the hand: the app adds it",
+            "no text"
+          ],
+          "pose": "nose",
+          "lineUp": "core",
+          "editOf": "body-front-clothed"
+        },
+        {
+          "view": "frontClothed",
+          "kind": "plate",
+          "guide": "guides/body-front.png",
+          "canvas": [
+            1152,
+            2048
+          ],
+          "frame": {
+            "x": 191,
+            "y": 61,
+            "w": 770,
+            "h": 1925,
+            "scale": 2.139,
+            "box": [
+              70,
+              8,
+              360,
+              900
+            ]
+          },
+          "file": "pose-mouth",
+          "shows": "The right hand raised beside the mouth, fingers curled as if holding a small apple (no apple painted), not covering the mouth.",
+          "check": [
+            "the same figure as body-front-clothed: the same face, clothes, size and place on the page",
+            "ONLY the right arm (on the viewer’s left) has moved; the other arm, the body, head and legs are exactly as in body-front-clothed",
+            "the hand stays below the top of the head and does not cover the eyes, nose or mouth",
+            "4 fingers and 1 thumb on the moving hand",
+            "no prop in the hand: the app adds it",
+            "no text"
+          ],
+          "pose": "mouth",
+          "lineUp": "core",
+          "editOf": "body-front-clothed"
+        },
+        {
+          "view": "frontClothed",
+          "kind": "plate",
+          "guide": "guides/body-front.png",
+          "canvas": [
+            1152,
+            2048
+          ],
+          "frame": {
+            "x": 191,
+            "y": 61,
+            "w": 770,
+            "h": 1925,
+            "scale": 2.139,
+            "box": [
+              70,
+              8,
+              360,
+              900
+            ]
+          },
+          "file": "pose-ear",
+          "shows": "The right hand raised and cupped just behind the right ear, as if listening.",
+          "check": [
+            "the same figure as body-front-clothed: the same face, clothes, size and place on the page",
+            "ONLY the right arm (on the viewer’s left) has moved; the other arm, the body, head and legs are exactly as in body-front-clothed",
+            "the hand stays below the top of the head and does not cover the eyes, nose or mouth",
+            "4 fingers and 1 thumb on the moving hand",
+            "no prop in the hand: the app adds it",
+            "no text"
+          ],
+          "pose": "ear",
+          "lineUp": "core",
+          "editOf": "body-front-clothed"
+        },
+        {
+          "view": "frontClothed",
+          "kind": "plate",
+          "guide": "guides/body-front.png",
+          "canvas": [
+            1152,
+            2048
+          ],
+          "frame": {
+            "x": 191,
+            "y": 61,
+            "w": 770,
+            "h": 1925,
+            "scale": 2.139,
+            "box": [
+              70,
+              8,
+              360,
+              900
+            ]
+          },
+          "file": "pose-feel",
+          "shows": "The right hand held out in front at waist height, palm up, fingers open and relaxed (as if a feather is about to land on it).",
+          "check": [
+            "the same figure as body-front-clothed: the same face, clothes, size and place on the page",
+            "ONLY the right arm (on the viewer’s left) has moved; the other arm, the body, head and legs are exactly as in body-front-clothed",
+            "the hand stays below the top of the head and does not cover the eyes, nose or mouth",
+            "4 fingers and 1 thumb on the moving hand",
+            "no prop in the hand: the app adds it",
+            "no text"
+          ],
+          "pose": "feel",
+          "lineUp": "core",
+          "editOf": "body-front-clothed"
+        },
+        {
+          "file": "face",
+          "view": "face",
+          "kind": "plate",
+          "guide": "guides/face.png",
+          "canvas": [
+            1024,
+            1365
+          ],
+          "frame": {
+            "x": 31,
+            "y": 118,
+            "w": 963,
+            "h": 1128,
+            "scale": 7.52,
+            "box": [
+              186,
+              22,
+              128,
+              150
+            ]
+          },
+          "shows": "Repaint of the face close-up (the first one read as a mask): the same calm face as body-front-clothed, in natural proportions. The head, ears and neck are ONE paper piece with a normal thin cut edge: no pale backing card or thick rim round the head. The vest’s neckline shows at the bottom. Lips gently closed.",
+          "check": [
+            "the same face as body-front-clothed",
+            "no pale rim or backing card round the head",
+            "ears attached naturally at eye level",
+            "lips gently closed, no teeth showing",
+            "no hair, no blush, no text"
+          ]
+        },
+        {
+          "file": "sheet-face",
+          "kind": "sheet",
+          "canvas": [
+            1536,
+            1024
+          ],
+          "grid": [
+            [
+              "mouth-closed",
+              "mouth-open",
+              "mouth-tongue"
+            ],
+            [
+              "eye-closed",
+              "",
+              ""
+            ]
+          ],
+          "shows": "Swap pieces for the face close-up, painted to match the new face plate exactly (same lip colour, same skin, same scale as its mouth and eyes): lips gently closed; mouth open with the top teeth showing; mouth open with the tongue out over the lower lip; one closed eye (eyelid and lashes), the size of one of the face’s eyes.",
+          "sizes": {
+            "mouth-closed": {
+              "view": "face",
+              "fromPlate": "face",
+              "cx": 481,
+              "cy": 778,
+              "w": 270
+            },
+            "mouth-open": {
+              "view": "face",
+              "fromPlate": "face",
+              "cx": 481,
+              "cy": 778,
+              "w": 270
+            },
+            "mouth-tongue": {
+              "view": "face",
+              "fromPlate": "face",
+              "cx": 481,
+              "cy": 778,
+              "w": 270,
+              "anchor": "top"
+            },
+            "eye-closed": {
+              "view": "face",
+              "fromPlate": "face",
+              "cx": [
+                350,
+                622
+              ],
+              "cy": 482,
+              "w": 190
+            }
+          },
+          "check": [
+            "each piece alone in its own cell, well apart",
+            "flat #00FF00 green everywhere else, no shadows on the green",
+            "the same paper style and colours as the face plate",
+            "no text"
+          ]
+        },
+        {
+          "file": "sheet-senses",
+          "kind": "sheet",
+          "canvas": [
+            1536,
+            1024
+          ],
+          "grid": [
+            [
+              "apple",
+              "apple-bitten",
+              "flower",
+              "bell"
+            ],
+            [
+              "feather",
+              "lamp-off",
+              "lamp-on",
+              ""
+            ]
+          ],
+          "shows": "Props for the five senses, as paper cut-outs: a red apple with a leaf; the same apple with one bite taken out of its LEFT side (cream flesh, two pips); a simple daisy with a short stalk and one leaf; a small brass hand bell; a soft white-grey feather; a small desk lamp switched off; the same lamp switched on, with a few soft pale-yellow paper rays.",
+          "sizes": {
+            "apple": {
+              "w": 190
+            },
+            "apple-bitten": {
+              "w": 190
+            },
+            "flower": {
+              "w": 150
+            },
+            "bell": {
+              "w": 150
+            },
+            "feather": {
+              "w": 210
+            },
+            "lamp-off": {
+              "w": 260
+            },
+            "lamp-on": {
+              "w": 300
+            }
+          },
+          "check": [
+            "each prop alone in its own cell, well apart",
+            "flat #00FF00 green everywhere else, no shadows on the green",
+            "the bite is on the apple’s LEFT side",
+            "no text"
+          ]
+        }
+      ]
+    },
+    "3": {
+      "name": "Inside the body (heart, lungs, food’s journey)",
+      "status": "Not yet. After batch 2. Every organ is its own cut-out on a specimen sheet, so the app can lift it out, grow it and put it back."
     }
   },
   "pageColour": "#F6F0E4"
