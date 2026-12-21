@@ -176,6 +176,9 @@
     // Science & Geography – DfE National Curriculum KS1–KS2
     'DfE-S-Space':  { code: 'DfE-S-Space',  framework: 'DfE NC',      band: 'y3',     title: 'Earth & Space: name and order the Sun, Moon and 8 planets and identify key features' },
     'DfE-S-Hab':    { code: 'DfE-S-Hab',    framework: 'DfE NC',      band: 'y4',     title: 'Living Things & Habitats: identify UK/world habitats, adaptations and simple food chains' },
+    'EYFS-S-Body':  { code: 'EYFS-S-Body',  framework: 'DfE EYFS',    band: 'eyfs',   title: 'Understanding the World / Physical Development: name the main parts of the body and face' },
+    'DfE-Y1-S-Body': { code: 'DfE-Y1-S-Body', framework: 'DfE NC',    band: 'y1',     title: 'Animals including humans: identify, name, draw and label the basic parts of the human body' },
+    'DfE-Y1-S-Sense': { code: 'DfE-Y1-S-Sense', framework: 'DfE NC',  band: 'y1',     title: 'Animals including humans: say which part of the body is associated with each sense' },
     'DfE-G-World':  { code: 'DfE-G-World',  framework: 'DfE NC',      band: 'y2',     title: 'Locational Knowledge: name and locate the 7 continents, key world countries and flags' }
   };
 
@@ -248,6 +251,8 @@
       chapters: [
         { activity: 'science/planets.html',  title: 'Solar System Explorer',    range: ['eyfs', 'y3'], live: true },
         { activity: 'science/habitats.html', title: 'Living Things & Habitats', range: ['eyfs', 'y4'], live: true },
+        { activity: 'science/human-body/outside.html', title: 'My Body: the outside of my body', range: ['eyfs', 'y2'], live: true },
+        { activity: null, title: 'My Body: inside (teeth, food’s journey, bones, heart, lungs, cells)', range: ['y2', 'y9'], live: false },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
         { activity: null, title: 'Working Scientifically & KS3 Science', range: ['y7', 'y9'], live: false }
       ]
@@ -553,6 +558,52 @@
       nextChapter: 'Forces, Materials & States of Matter (Year 3–6)',
       homeTip: 'Spot the Moon at dusk or line up 8 balls/fruits on the table in order from the Sun (Mercury to Neptune).',
       summary: 'Standalone spaced-repetition explorer for the Sun, Moon and eight planets: free exploration plus calm recall of names, order from the Sun, and key features.'
+    },
+
+    // My Body: one app, one ladder per chapter (Kas, 21 Dec 2026). The page is science/human-body.html; each
+    // chapter is its own activity, science/human-body/<chapter>.html, opened as science/human-body.html?ch=<chapter>.
+    'science/human-body.html': {
+      title: 'My Body',
+      emoji: '🧍',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'standalone',
+      range: ['eyfs', 'y9'],
+      ukCode: 'DfE-Y1-S-Body',
+      aet: ['aet-learn'],
+      homeTip: 'Name body parts in the bath or while dressing: “Arm in the sleeve. Where is your elbow?”',
+      summary: 'The Body Explorer: tap any part of the body to hear its name, then choose a chapter. Each chapter has its own ladder.'
+    },
+    'science/human-body/outside.html': {
+      title: 'My Body: the outside of my body',
+      emoji: '🧍',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/human-body/ch-outside.js',
+      href: 'science/human-body.html?ch=outside',
+      appOf: 'science/human-body.html',
+      range: ['eyfs', 'y2'],
+      ukCode: 'DfE-Y1-S-Body',
+      aet: ['aet-learn', 'aet-comm'],
+      nextChapter: 'My Body: inside the body (teeth and the food’s journey, Year 2–4)',
+      summary: 'Pointing to, naming and labelling the parts of the body (big parts, face, hands, feet, back), the five senses, left and right, then what is missing and which label is wrong. Reception to Year 2.',
+      stages: [
+        { id: 'big',       name: 'Big parts',             skill: 'Body parts',              band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'Play “touch your head, touch your feet” slowly, one part at a time.' },
+        { id: 'face',      name: 'My face',               skill: 'Parts of the face',       band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'In a mirror, point to your eyes, nose, mouth and ears and name each one.' },
+        { id: 'name',      name: 'What is it called?',    skill: 'Naming body parts',       band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'Point to a part of your own body and wait for him to say its name.' },
+        { id: 'more',      name: 'More parts',            skill: 'Body parts',              band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Bend and name: elbows, knees and neck while getting dressed.' },
+        { id: 'senses',    name: 'My senses',             skill: 'Senses',                  band: 'y1',   ukCode: 'DfE-Y1-S-Sense', aet: ['aet-sensory'], homeTip: 'At snack time ask one question at a time: “Which part tells you it is crunchy? It is sweet?”' },
+        { id: 'label',     name: 'Label the body',        skill: 'Labelling the body',      band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Draw round him on a big sheet of paper and stick on sticky-note labels together.' },
+        { id: 'handsfeet', name: 'Hands and feet',        skill: 'Hands and feet',          band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Name thumb, fingers, nails, heel and toes while washing hands or putting on socks.' },
+        { id: 'facesmall', name: 'The whole face',        skill: 'Parts of the face',       band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Name chin, cheeks, forehead and eyebrows while washing his face.' },
+        { id: 'back',      name: 'Front and back',        skill: 'Body parts',              band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Look at a back view of a doll or a photo: where is the back, the bottom, the heel?' },
+        { id: 'every',     name: 'Every part',            skill: 'Labelling the body',      band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Label a drawing of a body together, then cover one label and ask which it was.' },
+        { id: 'sides',     name: 'Left and right',        skill: 'Left and right',          band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-flex'],    homeTip: 'Stand side by side (not facing him) and raise your left hand together.' },
+        { id: 'scenes',    name: 'Which sense?',          skill: 'Senses',                  band: 'y2',   ukCode: 'DfE-Y1-S-Sense', aet: ['aet-sensory'], homeTip: 'When something happens (a doorbell, a smell of toast), ask “Which part told you?”' },
+        { id: 'missing',   name: 'What is missing?',      skill: 'Finding what is missing', band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Cover one label on a labelled body picture and ask which word goes there.' },
+        { id: 'wrong',     name: 'Spot the wrong label',  skill: 'Spotting the wrong one',  band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Put one sticky-note label on the wrong part on purpose and let him find it.' }
+      ]
     },
 
     'geography/world-explorer.html': {
@@ -2447,7 +2498,7 @@
   }
 
   var api = {
-    version: 16,
+    version: 17,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

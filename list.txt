@@ -41,6 +41,7 @@ Writing | Adjectives | Describing Studio | writing/describing-studio.html | 🎨
 
 Science | Space | Solar System Explorer | science/planets.html | 🪐
 Science | Nature | Living Things & Habitats | science/habitats.html | 🌿
+Science | Body | My Body | science/human-body.html | 🧍
 
 Geography | World | World Explorer | geography/world-explorer.html | 🌍
 

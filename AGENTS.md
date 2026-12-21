@@ -60,6 +60,7 @@ Pull from GitHub into AI Studio before every editing session. If the sync shows 
 | Reading Detective | `reading/reading-detective.html`, `reading/stories.js` |
 | Solar System · Living Things & Habitats (Kas's unfinished tests: leave alone) | `science/planets.html`, `science/planets-data.js` · `science/habitats.html`, `science/habitats-data.js` |
 | World Explorer (Kas's unfinished test: leave alone) | `geography/world-explorer.html`, `geography/world-data.js` |
+| My Body (one app, a ladder per chapter) | `science/human-body.html`, `science/human-body/` |
 | Story Time | `story-time/` |
 | School Work (the Crayons books) | `school/` |
 | Library books (Antigravity only) | `books/` |
