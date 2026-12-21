@@ -413,8 +413,9 @@
   function plateSvg(view, b) {
     const P = (window.BodyPlates || {})[view];
     if (!P || !P.src) return '';
-    return PAPER_SHADOW + '<image href="' + P.src + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] +
-      '" preserveAspectRatio="none" filter="url(#paperShadow)"/>';
+    // A plate painted on the paper page (P.page) carries its own paper shadows; a cut-out plate gets one soft shadow.
+    return (P.page ? '' : PAPER_SHADOW) + '<image href="' + P.src + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] +
+      '" preserveAspectRatio="none"' + (P.page ? '' : ' filter="url(#paperShadow)"') + '/>';
   }
   function piecesSvg(view) {
     const L = ((window.BodyPieces || {})[view] || []).slice().sort((p, q) => (p.z || 0) - (q.z || 0));

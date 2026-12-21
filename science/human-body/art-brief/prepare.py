@@ -97,26 +97,67 @@ def fit(a, b):
     return inter / union if union else 0.0
 
 
-def register(rgba, guide_mask):
+def register(rgba, guide_mask, fill=(0, 0, 0, 0)):
     """Scale and move the painted picture so its outline sits on the guide's. Returns the moved picture."""
-    H, W = guide_mask.shape
+    params = line_up(rgba[..., 3] > 128, guide_mask)
+    return move(rgba, params, guide_mask.shape, fill), params[0], params[3]
+
+
+def line_up(mask, guide_mask):
+    """How to scale and move a picture so its outline (mask) sits on the guide's: (scale, dx, dy, width difference)."""
     gx0, gy0, gx1, gy1 = bbox(guide_mask)
-    m = rgba[..., 3] > 128
-    ox0, oy0, ox1, oy1 = bbox(m)
+    ox0, oy0, ox1, oy1 = bbox(mask)
     s = (gy1 - gy0) / (oy1 - oy0)                     # match the height (the pose sets the width)
     sw = (gx1 - gx0) / (ox1 - ox0)
+    return s, (gx0 + gx1) / 2 - ((ox0 + ox1) / 2) * s, gy0 - oy0 * s, abs(sw / s - 1)
+
+
+def move(rgba, params, shape, fill):
+    s, cx, cy, _ = params
+    H, W = shape
     im = Image.fromarray(rgba, 'RGBA')
     nw, nh = max(1, round(im.width * s)), max(1, round(im.height * s))
     im = im.resize((nw, nh), Image.LANCZOS)
-    cx = (gx0 + gx1) / 2 - ((ox0 + ox1) / 2) * s
-    cy = gy0 - oy0 * s
-    canvas = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    canvas = Image.new('RGBA', (W, H), fill)
     dx, dy = int(round(cx)), int(round(cy))
     sx0, sy0 = max(0, -dx), max(0, -dy)                 # the part of the moved picture that lands on the canvas
     sx1, sy1 = min(nw, W - dx), min(nh, H - dy)
     if sx1 > sx0 and sy1 > sy0:
         canvas.alpha_composite(im.crop((sx0, sy0, sx1, sy1)), (dx + sx0, dy + sy0))
-    return np.array(canvas), s, abs(sw / s - 1)
+    return np.array(canvas)
+
+
+def even_page(rgb, figure, page):
+    """Make the paper page one exact colour everywhere (Nano Banana's page changes colour and darkens at the corners),
+    keeping the paper's own shadows. Works on the page round the figure, then applies the same correction to all of it."""
+    h, w = figure.shape
+    k = 8                                             # work at 1/8 size: the correction is very smooth
+    small = np.array(Image.fromarray(rgb).resize((w // k, h // k), Image.BOX)).astype(np.float32)
+    keep = np.array(Image.fromarray((~figure * 255).astype(np.uint8)).resize((w // k, h // k), Image.BOX)
+                    .filter(ImageFilter.MinFilter(11))) > 250        # the open page only: well away from the figure and its shadow
+    sigma = max(w, h) / k / 6
+    r = max(1, int(sigma))
+    def box(a, axis):                                 # a running mean of width 2r+1, edges held
+        pad = [(0, 0)] * a.ndim; pad[axis] = (r + 1, r)
+        c = np.cumsum(np.pad(a, pad, mode='edge'), axis=axis)
+        hi = np.take(c, range(2 * r + 1, c.shape[axis]), axis=axis)
+        lo = np.take(c, range(0, c.shape[axis] - 2 * r - 1), axis=axis)
+        return (hi - lo) / (2 * r + 1)
+    def blur(a):                                      # three box blurs make a smooth Gaussian-like blur
+        a = a.astype(np.float64)
+        for _ in range(3):
+            a = box(box(a, 0), 1)
+        return a.astype(np.float32)
+    field = np.empty_like(small)
+    wsum = blur(keep.astype(np.float32))
+    for c in range(3):
+        field[..., c] = blur(np.where(keep, small[..., c], 0).astype(np.float32)) / np.maximum(wsum, 1e-3)
+    field = np.array(Image.fromarray(np.clip(field, 1, 255).astype(np.uint8)).resize((w, h), Image.BILINEAR), dtype=np.float32)
+    out = rgb.astype(np.float32) * (np.array(page, np.float32) / np.maximum(field, 1))
+    far = np.array(Image.fromarray((~figure * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(61))) > 0
+    if far.any():                                     # then match the open page exactly
+        out *= np.array(page, np.float32) / np.median(out[far], axis=0)
+    return np.clip(out, 0, 255).astype(np.uint8)
 
 
 def paper_edge(rgba, px, colour):
@@ -180,7 +221,63 @@ def write_manifest(man):
     (ART / 'manifest.js').write_text(js, encoding='utf-8')
 
 
+def to_canvas(arr, W, H, mode):
+    h0, w0 = arr.shape[:2]
+    if abs((w0 / h0) / (W / H) - 1) > 0.03:
+        raise ValueError(f'canvas is {w0}x{h0}, but it must be the guide\'s shape, {W}x{H} ({W / H:.3f}). Ask for the same aspect ratio as the guide.')
+    return np.array(Image.fromarray(arr, mode).resize((W, H), Image.LANCZOS)) if (w0, h0) != (W, H) else arr
+
+
+def prepare_page_plate(name, spec, page_src, green_src):
+    """A plate painted on the cream paper page, with its real paper shadows. The green copy is only for measuring."""
+    notes = []
+    W, H = spec['canvas']
+    page = hex_rgb(SPEC['pageColour'])
+    rgb = to_canvas(np.array(Image.open(page_src).convert('RGB')), W, H, 'RGB')
+    green, _ = load_rgba(green_src)
+    green = to_canvas(green, W, H, 'RGBA')
+    figure = green[..., 3] > 128
+    # the green copy must be the same picture
+    a, b = rgb[figure].astype(np.int16), green[..., :3][figure].astype(np.int16)
+    diff = np.abs(a - b).mean()
+    if diff > 30:
+        raise ValueError(f'{green_src.name} is not the same picture as {page_src.name} (they differ by {diff:.0f}). Make the green copy by only swapping the page for green.')
+    guide = np.array(Image.open(HERE / spec['guide']).convert('RGB'))
+    gmask = key_alpha(guide)[1] > 128
+    params = line_up(figure, gmask)
+    if params[3] > 0.06:
+        notes.append(f'WARN the body is {params[3] * 100:.0f}% wider or narrower than the guide')
+    rgb = even_page(rgb, figure, page)
+    placed = move(np.dstack([rgb, np.full(figure.shape, 255, np.uint8)]), params, (H, W), page + (255,))
+    pmask = move(np.dstack([rgb, figure.astype(np.uint8) * 255]), params, (H, W), (0, 0, 0, 0))[..., 3] > 128
+    score = fit(pmask, gmask)
+    review_sheet(name, guide, gmask, placed, spec.get('frame'))
+    if score < FIT_FAIL:
+        raise ValueError(f'the outline only matches the guide {score * 100:.0f}% (needs {FIT_FAIL * 100:.0f}%). Repaint keeping the guide\'s exact pose, proportions and outline. See review/{name}.jpg')
+    if score < FIT_WARN:
+        notes.append(f'WARN the outline matches the guide {score * 100:.0f}%: check review/{name}.jpg')
+    f = spec['frame']
+    img = Image.fromarray(placed[..., :3]).crop((f['x'], f['y'], f['x'] + f['w'], f['y'] + f['h']))
+    # fade the outermost few pixels into the exact page colour, so the plate never shows a seam
+    a = np.array(img).astype(np.float32); hh, ww = a.shape[:2]; band = 14
+    yy, xx = np.mgrid[0:hh, 0:ww]
+    t = np.clip(np.minimum.reduce([xx, yy, ww - 1 - xx, hh - 1 - yy]) / band, 0, 1)[..., None]
+    img = Image.fromarray((a * t + np.array(page, np.float32) * (1 - t)).astype(np.uint8))
+    out = ART / f'{name}.webp'
+    ART.mkdir(exist_ok=True)
+    kb = save_webp(img, out, PLATE_KB_WARN, PLATE_KB_FAIL, notes)
+    v = hashlib.sha1(out.read_bytes()).hexdigest()[:8]
+    man = read_manifest()
+    man['plates'][spec['view']] = {'src': f'human-body/art/{name}.webp?v={v}', 'file': name, 'page': SPEC['pageColour']}
+    write_manifest(man)
+    return score, kb, 'paper page', notes
+
+
 def prepare(name, spec):
+    green_src = INCOMING / f'{name}-green.png'
+    page_src = INCOMING / f'{name}.png'
+    if spec['kind'] == 'plate' and green_src.exists() and page_src.exists():
+        return prepare_page_plate(name, spec, page_src, green_src)
     notes = []
     src = INCOMING / f'{name}.png'
     if not src.exists():

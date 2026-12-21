@@ -1,36 +1,55 @@
 # My Body: the look
 
-One look for every picture in the app. Paste the **prompt** below at the start of every Nano Banana 3 request, and attach the piece's guide (and, once one is approved, `../art/body-front.webp` as the style reference). Style drift across many pieces is the biggest risk, and one fixed reference is what stops it.
+One look for every picture in the app: **linen-textured paper and artisanal paper relief** (Kas, 21 Dec 2026). Paste the prompt below into every Nano Banana 3 request, and attach the piece's guide. Once one plate is approved, attach `../art/body-front.webp` too as the style reference. Style drift across many pieces is the biggest risk, and one fixed reference is what stops it.
 
-## The prompt
+## The prompt (plates: the body on its paper page)
 
-> Repaint the attached guide as a page from a premium children's anatomy book made of layered cut paper. Fine matte gouache on thick cotton cardstock: soft paper grain, gentle recessed depth where one layer sits under another, clean confident shapes, very high craft and fine detail. Keep exactly the same pose, outline, proportions, size and position on the canvas as the guide: trace it, don't redesign it. One calm adult with realistic proportions, about seven heads tall, smooth and unclothed like a science-book figure: no hair on the head, no body hair, no nipples, no private parts, nothing that shows whether they are a man or a woman. A calm, friendly face with open eyes, eyebrows and eyelashes. One warm light skin tone, the same as the guide's. Soft, even light from the front; no dark painted shadows, no cast shadow on the ground, no shine. Nothing gory or medical-photo realistic. Do not paint an outline or white edge round the figure. Absolutely no text, letters, numbers, arrows, labels, pins, bolts or symbols anywhere. Transparent background. If transparency isn't available, a perfectly flat, plain #00FF00 green background with nothing else on it.
+> Repaint the attached guide as physical 3D papercraft: an artisanal paper-relief figure made from heavy, fibrous linen-textured paper, handmade cotton paper and multi-tiered watercolour cardstock.
+>
+> MATERIALS: visible tactile cross-hatch linen texture and natural paper-fibre grain; matte, dry-brushed gouache and watercolour washes. No digital airbrushing, no smooth plastic or vector gradients, no glow, no gloss, no 3D-render look. Every surface is real, matte paper card.
+>
+> CONSTRUCTION: stacked cardstock layers with visible paper thickness (2–3 mm a layer) giving genuine depth. Clean, crisp, slightly off-white die-cut edges (#FAF8F4) round every separate piece, showing the card's thickness. Subtle blind-embossed crease lines only where the body really bends. Soft, natural shadows cast by the paper layers onto the page beneath them. No split-pins, no stitching, no fold lines across the body.
+>
+> FIGURE: trace the guide exactly: the same pose, outline, proportions, size and position on the canvas. One calm ADULT with realistic adult proportions (about seven heads tall, as in the guide), standing straight, arms relaxed slightly out, palms forward, both bare feet on the page, looking straight at the viewer. Completely gender-neutral: neither man nor woman. Unclothed and smooth like a science-book figure: no clothes, no nipples, no private parts, no body hair, and a smooth completely bald head. Quiet, calm, neutral face with calm open eyes, eyebrows, eyelashes and a natural mouth (closed, except on the face close-up, where the top teeth just show). No rosy cheeks, no blush, no make-up, no big smile.
+>
+> COLOURS: warm natural sand skin (#E9CDB1), clearly a little darker and warmer than the page, so the body stands out. Off-white paper edges (#FAF8F4). Shading only through paper-pigment washes and the real shadows of the layers.
+>
+> PAGE AND FRAMING: flat, straight-on overhead view. The figure lies on one clean, warm, light cream textured paper page (#F6F0E4), evenly lit, filling the whole picture, with generous empty margins. No desk, no scissors, no hands, nothing else.
+>
+> ABSOLUTELY NO text, letters, numbers, labels, arrows or symbols anywhere.
+
+## The green copy (for measuring only)
+
+Straight after each plate, in the same Nano Banana chat, ask:
+
+> Make an exact copy of this picture with nothing changed except the paper page: replace the whole page, including the shadows on it, with flat plain #00FF00 green. Keep the figure exactly the same, in exactly the same place and size.
+
+The app never shows the green copy. `prepare.py` uses it to find the body's outline, line it up with the tap areas, and check the two pictures match.
 
 ## The rules behind it
 
-- **Trace the guide.** The app's tap areas are fixed to the guide. A body that is even a little taller, wider or in another pose won't line up, and `prepare.py` will refuse it.
-- **One adult, one skin tone, no hair, no clothes, no private parts** (Kas, 21 Dec 2026). The app never asks about hair. Clothes would cover the chest, tummy, hips and thighs that the app teaches.
-- **No text, ever.** All words in the app are real text, read aloud. Painted letters are always wrong.
-- **No paper edge, no drop shadow round the figure.** `prepare.py` adds the same exact off-white cut edge to every piece and the app adds one soft shadow, so every piece looks cut from the same card.
-- **Nothing that a literal reader could take as a real part.** No split-pins at the joints, no fold lines across the body, no stitching.
-- **Easy to tell apart.** The children are autistic. Each part must be clearly its own shape and colour, with a clear edge between neighbours. Nothing busy, nothing decorative that isn't part of the body.
-- **The quality bar is high.** Think of the best printed lift-the-flap anatomy books: real craft and fine detail, but calm. If it looks like clip art or a cartoon, try again.
+- **Trace the guide.** The app's tap areas fit the guide's adult body. A child's proportions, another pose or a bigger head won't line up, and `prepare.py` will refuse it.
+- **One adult, one skin tone, no hair, no clothes, no private parts, gender-neutral** (Kas, 21 Dec 2026). The app never asks about hair. Clothes would hide the chest, tummy, hip, thigh and bottom, which the app asks for.
+- **The body must stand out from the page.** The children are autistic: a figure that is nearly the page's colour is harder to find. The skin is a little darker and warmer than the page, and the layers' shadows make the outline clear.
+- **No text, ever.** All words in the app are real text, read aloud.
+- **Easy to tell apart.** Each part is clearly its own shape and colour, with a clear edge between neighbours. Nothing busy or decorative that isn't part of the body.
+- **The quality bar is high:** the best printed paper-craft anatomy books. If it looks like clip art, a cartoon or a smooth digital painting, try again.
 
 ## Inside the body (batch 2 and later)
 
-Every organ is its **own piece**, painted on its own on the full canvas where it sits, so the app can move it later (a beating heart, lungs breathing). Organ colours stay the same everywhere, and neighbours always differ clearly in colour **and** in lightness:
+Organs and flaps sit **on the body**, not on the page, so each one is its own cut-out piece: painted alone on flat #00FF00 green (or a transparent background), where it sits, so the app can move it later (a beating heart, lungs breathing). Same paper style, same edges. Colours stay the same everywhere, and neighbours differ clearly in colour **and** lightness:
 
 | Part | Colour |
 |---|---|
 | Brain | soft pink-lilac, light |
 | Windpipe | pale blue-grey with cream rings |
-| Lungs | light blush pink |
-| Heart | muted red, mid-dark |
-| Liver | deep chestnut brown, dark |
-| Stomach | warm ochre yellow, light-mid |
-| Small intestine | light coral |
+| Lungs | pale blush pink, light |
+| Heart | muted brick red, mid-dark |
+| Liver | earthy chestnut brown, dark |
+| Stomach | warm ochre, light-mid |
+| Small intestine | light coral-tan |
 | Large intestine | terracotta, mid |
-| Bones | cream |
+| Bones | warm cream |
 | Arteries / veins | red / muted blue (the app says blue is only a key) |
 
 No permanent open flaps in lessons: the inside is shown as clean recessed layers. A peel is only for the first reveal and in the Explorer.
