@@ -281,6 +281,10 @@
     bell: [150, 170, '<path d="M75 22c-34 0-50 30-50 66 0 20-8 34-18 44h136c-10-10-18-24-18-44 0-36-16-66-50-66z" fill="#C9A24A"/><path d="M48 60c-6 12-8 26-8 40" stroke="#E6CB86" stroke-width="9" stroke-linecap="round" fill="none"/><rect x="6" y="130" width="138" height="14" rx="7" fill="#A9853A"/><circle cx="75" cy="156" r="12" fill="#8C6D2E"/><rect x="66" y="4" width="18" height="22" rx="8" fill="#8C6D2E"/>'],
     feather: [210, 120, '<path d="M14 104C60 56 130 18 198 12c-22 52-82 92-160 92z" fill="#ECE7DE"/><path d="M14 104C70 72 130 40 196 14" stroke="#B8AE9E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M60 80l10-22M90 64l12-22M120 48l12-20M150 34l10-16M76 88l20 2M108 76l22 0M138 60l22-4" stroke="#D6CEC0" stroke-width="3" stroke-linecap="round"/>'],
     'lamp-off': [260, 240, '<rect x="60" y="214" width="140" height="18" rx="9" fill="#7E8B92"/><path d="M130 214V120" stroke="#7E8B92" stroke-width="12" stroke-linecap="round"/><path d="M70 40h120l26 84H44z" fill="#9FB3BE"/><path d="M80 52h40" stroke="#C6D5DC" stroke-width="8" stroke-linecap="round"/>'],
+    food: [90, 80, '<path d="M14 44c-2-18 14-34 34-32 20-2 34 12 30 30-2 18-18 30-36 28-16-2-27-12-28-26z" fill="#C99A5B"/><path d="M26 32c8-8 20-10 30-6" stroke="#E2BE86" stroke-width="7" fill="none" stroke-linecap="round"/>'],
+    chain: [300, 90, [0, 1, 2, 3, 4, 5].map((i) => '<circle cx="' + (30 + i * 48) + '" cy="45" r="22" fill="' + ['#D9A441', '#C87B54', '#8FA36A'][i % 3] + '"/>').join('') + '<path d="M52 45h4M100 45h4M148 45h4M196 45h4M244 45h4" stroke="#7a5a3a" stroke-width="8" stroke-linecap="round"/>'],
+    beads: [340, 120, [0, 1, 2, 3, 4, 5].map((i) => '<circle cx="' + (30 + i * 56) + '" cy="' + (i % 2 ? 80 : 40) + '" r="22" fill="' + ['#D9A441', '#C87B54', '#8FA36A'][i % 3] + '"/>').join('')],
+    scissors: [160, 110, '<circle cx="34" cy="30" r="20" fill="none" stroke="#5E7C93" stroke-width="10"/><circle cx="34" cy="82" r="20" fill="none" stroke="#5E7C93" stroke-width="10"/><path d="M50 40l100 40M50 72l100-40" stroke="#A9B4BC" stroke-width="10" stroke-linecap="round"/>'],
     'lamp-on': [300, 280, '<g transform="translate(20 20)"><path d="M44 124l-40 120M100 128l-10 130M160 128l14 130M216 124l44 120" stroke="#F3DE9A" stroke-width="22" stroke-linecap="round" opacity=".75"/><rect x="60" y="214" width="140" height="18" rx="9" fill="#7E8B92"/><path d="M130 214V120" stroke="#7E8B92" stroke-width="12" stroke-linecap="round"/><path d="M70 40h120l26 84H44z" fill="#9FB3BE"/><ellipse cx="130" cy="124" rx="78" ry="12" fill="#FFF1B8"/></g>'],
   };
   function propImage(name) {
@@ -312,8 +316,10 @@
     const m = makeProp(beat.prop);
     if (!m || !f) return true;
     props.push(m);
-    const p = partPoint(f, beat.to, beat.side) || [f.x, f.y];
-    const off = beat.off || [beat.from === 'left' ? -1 : 1, 0];
+    const onCard = beat.at === 'card';   // on the open page beside the figure (after { aside: true })
+    const p = onCard ? [LAY.card.x, LAY.card.top + 200 + (beat.dy || 0)] :
+      (beat.to && partPoint(f, beat.to, beat.side)) || (beat.at ? [beat.at[0] * W, beat.at[1] * H] : [f.x, f.y]);
+    const off = onCard ? [0, 0] : beat.off || [beat.from === 'left' ? -1 : 1, 0];
     const tx = p[0] + off[0] * (m.w * 0.55 + 20), ty = p[1] + off[1] * (m.h * 0.55 + 20);
     m.set({ x: beat.from === 'left' ? 120 : W - 150, y: H - 120, s: 0.9, o: 0, lift: 0 });
     await m.to({ o: 1 }, 250);
@@ -335,6 +341,8 @@
     if (kind === 'sniff') { for (let i = 0; i < 2; i++) { await m.to({ y: m.y - 10 }, 260); await m.to({ y: m.y + 10 }, 260); } return true; }
     if (kind === 'land') { await m.to({ r: -8, y: m.y + 14 }, 420, easeOut); return m.to({ lift: 0, r: -4 }, 300); }
     if (kind === 'shine') { m.swap('lamp-on'); return wait(200); }
+    if (kind === 'split') { const c = props.find((q) => q.name === 'chain') || m; await c.to({ s: 1.06 }, 200); c.swap('beads'); return c.to({ s: 1 }, 300, easeOut); }
+    if (kind === 'cut') { await m.to({ x: m.x - 60 }, 300); return m.to({ x: m.x + 60 }, 300); }
     return true;
   }
   async function clearProps() {
@@ -449,6 +457,58 @@
     });
   }
 
+  /* ---------- a journey: a piece of food travels part to part (on the close-up); with tap: true the child moves it
+     on by tapping the part that glows next. Only that part works; every other tap does nothing. ---------- */
+  function partHit(f, id, e) {
+    const r = stage.getBoundingClientRect(), sx = (e.clientX - r.left) / K, sy = (e.clientY - r.top) / K;
+    const left = f.x - f.w * f.s / 2, top = f.y - f.h * f.s / 2, k = f.k * f.s;
+    const vx = f.b[0] + (sx - left) / k, vy = f.b[1] + (sy - top) / k;
+    return (A.hits(f.view)[id] || []).some((sh) => A.inShape(sh, vx, vy));
+  }
+  function waitTap(f, id) {
+    const my = run;
+    return new Promise((res) => {
+      const done = (ok) => { root.onpointerdown = null; clearInterval(chk); res(ok); };
+      const chk = setInterval(() => { if (!live(my)) done(false); }, 300);
+      root.onpointerdown = (e) => { if (partHit(f, id, e)) done(true); };
+    });
+  }
+  async function journey(b) {
+    const f = current();
+    const m = makeProp(b.prop || 'food');
+    if (!f || !m) return true;
+    props.push(m);
+    const ids = b.journey, says = b.says || {};
+    const pt = (id) => partPoint(f, id) || [f.x, f.y];
+    const p0 = pt(ids[0]);
+    m.set({ x: p0[0], y: p0[1], s: 0.4, o: 0 });
+    await m.to({ o: 1, s: b.size || 0.6 }, 300, easeOut);
+    if (says[ids[0]]) { glow(f, ids[0]); await say(says[ids[0]]); }
+    let turn = null;
+    for (let i = 1; i < ids.length; i++) {
+      const id = ids[i];
+      if (b.tap) {
+        glow(f, id);
+        if (!turn) {
+          hush();
+          turn = el('div', 'th-turn'); turn.innerHTML = HAND + '<span>' + esc(b.ask || 'Tap where it goes next.') + '</span>';
+          if (window.Kit && Kit.chime) Kit.chime();
+          tween(300, (k) => { turn.style.opacity = k; }, easeOut);
+          speak(b.ask || 'Tap where it goes next.');
+        }
+        if (!await waitTap(f, id)) { if (turn) turn.remove(); return false; }
+      }
+      const q = pt(id);
+      if (!await m.to({ x: q[0], y: q[1], lift: 0.4 }, 800, ease, 20)) return false;
+      await m.to({ lift: 0 }, 160);
+      if (!b.tap) glow(f, id);
+      if (says[id]) { if (!await say(says[id])) return false; } else await wait(400);
+    }
+    if (turn) turn.remove();
+    if (b.out) { await m.to({ y: m.y + 60, o: 0 }, 700); if (!await say(b.out)) return false; }
+    return true;
+  }
+
   /* ---------- your turn: a chime and a glowing card; nothing can be pressed before it ---------- */
   const HAND = '<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 24V9.5a3 3 0 0 1 6 0V22m0-2.5a3 3 0 0 1 6 0V23m0-1.5a3 3 0 0 1 6 0V25m0-1a3 3 0 0 1 6 0v8c0 7-5 12-12 12h-2c-5 0-8-3-11-7l-5-7a3 3 0 0 1 4.5-4l3.5 3.5" fill="#FBF7EF" stroke="#2b2622" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   async function yourTurn(text) {
@@ -475,6 +535,8 @@
       return sayP ? sayP : wait(400);
     }
     if (b.putBack) return placeBack(b);
+    if (b.journey) return journey(b);
+    if (b.aside) { if (!body) return true; const ok = await body.to(Object.assign({ y: body.y }, LAY.aside), 800); if (b.say) return say(b.say); return ok; }
     if (b.fix) {   // a label's word changes: a missing word arrives, a wrong one is put right
       const L = labels.find((l) => l.id === b.fix && l.el);
       if (L) {

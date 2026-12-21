@@ -292,4 +292,124 @@
       { glow: 'bodyBox' },
     ], turn: 'Your turn!' },
   };
+
+  /* ---------- Food's journey: a piece of food travels through the inside; in "order" he moves it along ---------- */
+  const GUT = ['mouth', 'oesophagus', 'stomach', 'smallIntestine', 'largeIntestine'];
+  S.food = {
+    inout: { beats: [
+      { enter: 'front' },
+      { move: 'Rub your tummy!', hold: 1800 },
+      { close: 'inside', from: 'tummy', say: 'Inside me, food goes on a journey.' },
+      { label: 'mouth', say: 'Food goes in at my mouth.' },
+      { journey: ['mouth', 'oesophagus', 'stomach'], says: { stomach: 'It goes down to my stomach.' } },
+      { label: 'stomach', place: 'left' },
+      { say: 'What I don\u2019t use leaves when I go to the toilet.' },
+    ], turn: 'Your turn!' },
+
+    journey: { beats: [
+      { enter: 'front' },
+      { close: 'inside', from: 'tummy', say: 'Let\u2019s follow my food.' },
+      { journey: GUT, says: {
+        mouth: 'I chew it in my mouth.',
+        oesophagus: 'It goes down my food pipe, the oesophagus.',
+        stomach: 'Into my stomach.',
+        smallIntestine: 'Then into my small intestine.',
+        largeIntestine: 'Then into my large intestine.',
+      }, out: 'The rest leaves when I go to the toilet.' },
+    ], turn: 'Your turn. Where does it go?' },
+
+    label: { beats: [
+      { enter: 'front' },
+      { close: 'inside', from: 'tummy', say: 'Here are the parts we know.' },
+      { label: ['mouth', 'oesophagus', 'stomach', 'smallIntestine', 'largeIntestine'], glow: false },
+      { label: 'liver', place: 'left', say: 'This one is new. It is my liver.' },
+      { glow: 'liver', say: 'It is big, next to my stomach.' },
+    ], turn: 'Your turn. Put the names on.' },
+
+    place: { beats: [
+      { enter: 'front' },
+      { close: 'inside', from: 'tummy', say: 'Every part has its own place.' },
+      { glow: 'stomach', say: 'My stomach is high up, under my ribs.' },
+      { glow: 'liver', say: 'My liver is beside it.' },
+      { glow: 'smallIntestine', say: 'My small intestine is in the middle, all folded.' },
+      { glow: 'largeIntestine', say: 'My large intestine goes round it.' },
+    ], turn: 'Your turn. Put them back.' },
+
+    jobs: { beats: [
+      { enter: 'front' },
+      { close: 'inside', from: 'tummy', say: 'Each part has a job.' },
+      { journey: GUT, says: {
+        mouth: 'My mouth chews the food.',
+        oesophagus: 'My oesophagus squeezes it down.',
+        stomach: 'My stomach churns it.',
+        smallIntestine: 'My small intestine takes the goodness into my blood.',
+        largeIntestine: 'My large intestine takes the water back.',
+      } },
+    ], turn: 'Your turn. Which part does that job?' },
+
+    order: { beats: [
+      { enter: 'front' },
+      { close: 'inside', from: 'tummy', say: 'Now you move my food along.' },
+      { journey: GUT, tap: true, ask: 'Tap where my food goes next.', says: {
+        mouth: 'It starts in my mouth.',
+        oesophagus: 'Oesophagus!', stomach: 'Stomach!', smallIntestine: 'Small intestine!', largeIntestine: 'Large intestine!',
+      }, out: 'And out when I go to the toilet.' },
+    ], turn: 'Well done! Now put them in order.' },
+
+    check: { beats: [
+      { enter: 'front' },
+      { close: 'inside', from: 'tummy', say: 'Look at my labels.' },
+      { label: ['mouth', 'oesophagus', 'smallIntestine'], glow: false },
+      { label: 'stomach', tag: 'liver', place: 'left', say: 'Hmm. Is that right?' },
+      { glow: 'stomach', say: 'No! That is my stomach.' },
+      { fix: 'stomach', tag: 'stomach', say: 'Now it is right.' },
+    ], turn: 'Your turn. Find the wrong one.' },
+
+    broken: { beats: [
+      { enter: 'front' },
+      { aside: true, say: 'My food is made of big molecules.' },
+      { prop: 'chain', at: 'card', say: 'They are like long chains.' },
+      { act: 'split', say: 'Digestion breaks them into small ones.' },
+      { say: 'Starch breaks into sugars, like glucose.' },
+      { say: 'Proteins break into amino acids.' },
+      { say: 'Fats break into fatty acids and glycerol.' },
+    ], turn: 'Your turn!' },
+
+    enzymes: { beats: [
+      { enter: 'front' },
+      { aside: true, say: 'Enzymes are like tiny scissors.' },
+      { prop: 'chain', at: 'card' },
+      { prop: 'scissors', at: 'card', dy: -150 },
+      { act: 'cut', say: 'They cut big molecules into small ones.' },
+      { act: 'split' },
+      { say: 'Amylase cuts starch. It is in my spit.' },
+      { say: 'Protease cuts proteins. Lipase cuts fats.' },
+      { say: 'My stomach makes acid. My liver makes bile.' },
+    ], turn: 'Your turn!' },
+
+    blood: { beats: [
+      { enter: 'front' },
+      { close: 'villi', from: 'tummy', say: 'This is inside my small intestine, very close up.' },
+      { label: 'villus', say: 'These tiny finger shapes are villi.' },
+      { label: 'bloodVessel', place: 'left', say: 'Goodness passes through them into my blood.' },
+    ], turn: 'Your turn!' },
+
+    bacteria: { beats: [
+      { enter: 'front' },
+      { close: 'inside', from: 'tummy' },
+      { glow: 'largeIntestine', say: 'Helpful bacteria live in my large intestine.' },
+      { say: 'They break down fibre and make some vitamins.' },
+      { say: 'My large intestine takes water back.' },
+    ], turn: 'Your turn!' },
+
+    explain: { beats: [
+      { enter: 'front' },
+      { close: 'inside', from: 'tummy', say: 'Every part is just right for its job.' },
+      { glow: 'mouth', say: 'Chewing makes small pieces, so enzymes work faster.' },
+      { glow: 'stomach', say: 'My stomach acid kills germs.' },
+      { glow: 'smallIntestine', say: 'My small intestine is long and folded.' },
+      { label: 'rectum', place: 'left', say: 'The end of the tube is my rectum.' },
+      { label: 'anus', say: 'The way out is my anus.' },
+    ], turn: 'Your turn!' },
+  };
 })();
