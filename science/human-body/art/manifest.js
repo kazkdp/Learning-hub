@@ -4,14 +4,14 @@
    loose pieces (props, swap pieces, organs to lift out), each with its own soft shadow. */
 window.BodyPlates = {
   "back": {
-    "file": "body-back",
+    "file": "body-back-clothed",
     "page": "#F6F0E4",
-    "src": "human-body/art/body-back.webp?v=5d4d8928"
+    "src": "human-body/art/body-back-clothed.webp?v=e9195562"
   },
   "face": {
     "file": "face",
     "page": "#F6F0E4",
-    "src": "human-body/art/face.webp?v=6bdfef8d"
+    "src": "human-body/art/face.webp?v=0272e8e5"
   },
   "foot": {
     "file": "foot",
