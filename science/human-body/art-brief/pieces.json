@@ -237,23 +237,23 @@
           ]
         },
         {
-          "view": "backClothed",
+          "view": "back",
           "kind": "plate",
-          "guide": "guides/body-back.png",
+          "guide": "guides/body-back-v2.png",
           "canvas": [
-            1152,
-            2048
+            1728,
+            3072
           ],
           "frame": {
-            "x": 191,
-            "y": 61,
-            "w": 770,
-            "h": 1925,
-            "scale": 2.139,
+            "x": 386,
+            "y": 530,
+            "w": 953,
+            "h": 2042,
+            "scale": 2.2693,
             "box": [
-              70,
+              40,
               8,
-              360,
+              420,
               900
             ]
           },
