@@ -185,14 +185,16 @@ Every live page is registered in `kit/curriculum.js` (rules for that in `CURRICU
 6. Sounds on/off and voice on/off.
 7. Start again from stage 1: tap twice; stars are kept.
 
-**Hub-wide, in My Stars › For grown-ups and the Parent Report** (both press-and-hold):
+**Hub-wide, on the grown-ups page** (`parent-report.html`, behind the press-and-hold 👪 button; My Stars › For grown-ups only links to it). One sidebar of sections, one section on screen at a time, and each thing has exactly one home (Kas, 21 Dec 2026: "we don't need that on every page"). Colour means the same everywhere: green secure, amber needs a grown-up, blue information.
 
-- **Parent Report:** everyday view (this week, Started vs Now, newly learned, tricky right now, teach next, ready to retire, kitchen-table tips) and a printable School / SENCO summary with the UK codes and autism (AET) profile. The child's name is typed for printing only, never stored.
-- **Today's Plan:** 1–6 activities in order for today or each weekday, with an optional time budget (15, 20, 30 or 45 minutes) that the hub turns into sittings, rounds or stories; the child never sees minutes or timers. It ticks off by itself as each sitting finishes. **Focus Lock** (optional) keeps the child to the plan in order with calm "Next up" cards, then opens free choice after "All done for today!". With no plan, nothing shows and the child has free choice.
-- **Sensory Profile:** voice speed (0.85× or 1×), sitting length (5, 8 or 10), extra-calm visuals (no flying stars or animations), spacious text, reading ruler. Supports are reported as access supports, never as a lower level.
-- **Chapters:** Auto, Keep active, Retired or Locked for each game (§9).
-- **🧪 Testing on this device:** 3 hours where nothing is saved; the bar says "Testing". A sitting that slipped through can be removed.
-- **Backups and Sync Codes** to move progress between devices.
+- **This week:** a one-line summary, days played, right first time, stages secure, a **Needs you** list (ready to retire, backup due, testing on), newly learned, tricky right now, teach next (one tap adds it to Now & Next).
+- **Now & Next** (Today's Plan) controls only the plan, and must stay this simple: tap 1–6 games in order, "Choose for me", and three options: about how long (15, 20, 30 or 45 minutes, which the hub turns into sittings, rounds or stories; the child never sees minutes or timers), **only these games until they're done** (Focus Lock: calm "Next up" cards, then free choice after "All done for today!") and **same plan every week** on chosen days. It ticks off by itself as each sitting finishes. With no plan, nothing shows and the child has free choice.
+- **Ideas for home:** kitchen-table tips matched to what he is learning.
+- **Progress:** every started game by subject (tap one for its full report: stages, week by week, what comes after), Started vs Now, and the UK curriculum rail to Year 6.
+- **School report:** the only page that prints: summary, strong and focus areas, Started vs Now, the full UK rail to Year 9 with codes, and the autism (AET) profile. The child's name is typed for printing only, never stored.
+- **Show or hide games:** Automatic, Always show, Retired or Locked for each game (§9).
+- **Comfort settings** (Sensory Profile): voice speed (0.85× or 1×), sitting length (5, 8 or 10), extra-calm visuals (no flying stars or animations), spacious text, reading ruler. Supports are reported as access supports, never as a lower level.
+- **Backup & devices:** backups, Sync Codes to move progress between devices, 🧪 Testing on this device (3 hours where nothing is saved; the bar says "Testing"), and removing a sitting that slipped through.
 
 ## 11. Saving, privacy and later accounts
 

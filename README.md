@@ -60,4 +60,4 @@ Each file's header explains its functions.
 
 ## Testing on a child's device
 
-My Stars › For grown-ups › 🧪 Start testing: for 3 hours nothing is saved and the bar says "Testing". A sitting that slipped through can be removed there.
+Grown-ups › Backup & devices › 🧪 Start testing: for 3 hours nothing is saved and the bar says "Testing". A sitting that slipped through can be removed there.
