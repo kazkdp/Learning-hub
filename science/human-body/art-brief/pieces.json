@@ -441,7 +441,8 @@
      ],
      "pose": "feel",
      "lineUp": "core",
-     "editOf": "body-front-clothed"
+     "editOf": "body-front-clothed",
+     "wide": 200
     },
     {
      "file": "face",

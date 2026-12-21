@@ -402,14 +402,18 @@ def prepare_page_plate(name, spec, page_src, green_src):
         raise ValueError(f'the {what} only match the guide {score * 100:.0f}% (needs {FIT_FAIL * 100:.0f}%). Repaint keeping the guide\'s exact proportions and place' + (' (only the arms may move)' if core else ' and pose') + f'. See review/{name}.jpg')
     if score < FIT_WARN:
         notes.append(f'WARN the outline matches the guide {score * 100:.0f}%: check review/{name}.jpg')
-    img = Image.fromarray(placed[..., :3]).crop((f['x'], f['y'], f['x'] + f['w'], f['y'] + f['h']))
-    img = calm_page(img, pmask[f['y']:f['y'] + f['h'], f['x']:f['x'] + f['w']], page)
+    wide = spec.get('wide', 0)                         # a pose whose hand reaches past the frame: extra paper each side
+    x0, x1 = f['x'] - wide, f['x'] + f['w'] + wide
+    img = Image.fromarray(placed[..., :3]).crop((x0, f['y'], x1, f['y'] + f['h']))
+    img = calm_page(img, pmask[f['y']:f['y'] + f['h'], x0:x1], page)
     out = ART / f'{name}.webp'
     ART.mkdir(exist_ok=True)
     kb = save_webp(img, out, PLATE_KB_WARN, PLATE_KB_FAIL, notes)
     v = hashlib.sha1(out.read_bytes()).hexdigest()[:8]
     man = read_manifest()
     entry = {'src': f'human-body/art/{name}.webp?v={v}', 'file': name, 'page': SPEC['pageColour']}
+    if wide:
+        entry['wide'] = round(wide / f['w'], 4)        # as a part of the frame's width
     if spec.get('pose'):                               # a pose of a view: the app swaps to it during a scene
         man.setdefault('poses', {}).setdefault(spec['view'], {})[spec['pose']] = entry
     else:
@@ -608,8 +612,9 @@ def check():
             problems.append(f'{name}: {kb:.0f} KB, over {lim} KB')
         if spec['kind'] == 'plate':
             w, h = Image.open(f).size
-            if (w, h) != (spec['frame']['w'], spec['frame']['h']):
-                problems.append(f'{name}: {w}x{h}, should be {spec["frame"]["w"]}x{spec["frame"]["h"]}')
+            want = (spec['frame']['w'] + 2 * spec.get('wide', 0), spec['frame']['h'])
+            if (w, h) != want:
+                problems.append(f'{name}: {w}x{h}, should be {want[0]}x{want[1]}: run prepare.py {name} again')
     for f in ART.glob('*'):
         if f.suffix == '.webp' and f.stem not in listed and f.stem not in cut_files:
             problems.append(f'{f.name}: in art/ but not in the manifest')

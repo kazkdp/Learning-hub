@@ -114,10 +114,12 @@
     if (opts.clothed && (view === 'front' || view === 'back') && PLATE(view + 'Clothed')) return PLATE(view + 'Clothed');
     return PLATE(view);
   }
+  const posesOf = (view) => { const all = window.BodyPoses || {}; return (opts.clothed && all[view + 'Clothed']) || all[view] || {}; };
   function figureInner(view, pose, bare) {
-    const poses = (window.BodyPoses || {})[(opts.clothed ? view + 'Clothed' : view)] || {};
-    const P = (pose && poses[pose]) || plateOf(view);
-    if (P && P.src) return '<img class="th-plate" alt="" src="' + P.src + '" draggable="false">';
+    const P = (pose && posesOf(view)[pose]) || plateOf(view);
+    // (wide: extra paper at each side, for a pose whose hand reaches past the frame)
+    const wide = P && P.wide ? ' style="position:relative;left:' + (-100 * P.wide) + '%;width:' + (100 + 200 * P.wide) + '%;max-width:none"' : '';
+    if (P && P.src) return '<img class="th-plate" alt="" src="' + P.src + '"' + wide + ' draggable="false">';
     let svg = A.svg(view, { tone: 0 }).replace('class="body-svg"', 'class="body-svg th-plate"');
     // an organ on its own (bare): the drawing's own page is left out, so only the organ lifts off
     if (bare) svg = svg.replace(/<rect x="0" y="0" width="\d+" height="\d+"( rx="\d+")? fill="#fbf8f4"\/>/, '');
@@ -433,10 +435,20 @@
     return f.to({ sx: 1 }, 300, easeOut);
   }
   // A pose: the figure swaps to another painted pose (stop-motion). Left out until it is painted.
-  function pose(name) {
-    if (!body) return;
-    const poses = (window.BodyPoses || {})[(opts.clothed ? body.view + 'Clothed' : body.view)] || {};
-    if (name === 'rest' || poses[name]) body.el.innerHTML = figureInner(body.view, name === 'rest' ? null : name);
+  // The new picture is loaded first and laid over the old one, so the figure never blinks out.
+  async function pose(name) {
+    const f = body, P = f && (name === 'rest' ? plateOf(f.view) : posesOf(f.view)[name]);
+    if (!P || !P.src) return true;
+    const my = run, img = new Image();
+    img.src = P.src;
+    try { await img.decode(); } catch (e) { return my === run; }
+    if (my !== run) return false;
+    f.el.innerHTML = figureInner(f.view, name === 'rest' ? null : name);
+    return true;
+  }
+  // The scene's poses are fetched while it starts, so each one is ready in time.
+  function fetchPoses(scene) {
+    scene.beats.forEach((b) => { const P = b.pose && posesOf('front')[b.pose]; if (P) new Image().src = P.src; });
   }
   async function enter(view) {
     body = makeBody(view || 'front');
@@ -675,7 +687,7 @@
     if (b.close) { const ok = await closeUp(b.close, b.from, b.bare); if (b.say) return say(b.say); return ok; }
     if (b.back) return closeBack(b.back === true ? null : b.back);
     if (b.turn) { const ok = await turnTo(b.turn, b.which); if (b.say) return say(b.say); return ok; }
-    if (b.pose) { pose(b.pose); if (b.say) return say(b.say); return wait(350); }
+    if (b.pose) { if (!await pose(b.pose)) return false; return b.say ? say(b.say) : wait(350); }
     if (b.prop) { const ok = await prop(b); if (!ok) return false; if (b.say) return say(b.say); return true; }
     if (b.act) { const ok = await act(b.act); if (b.say) return say(b.say); return ok; }
     if (b.label) {
@@ -722,6 +734,7 @@
     root = document.getElementById('theatre') || root;
     if (root) root.classList.add('show');   // shown first, so build() can measure the screen and pick the stage
     build();
+    fetchPoses(scene);
     document.body.classList.add('th-on');
     root.classList.add('show');
     await wait(60); fit();
