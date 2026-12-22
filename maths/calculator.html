@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-root="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A7%AE%3C/text%3E%3C/svg%3E">
+  <title>Calculator Studio</title>
+  <!-- Calculator Studio (22 Dec 2026): learning to use a calculator, with every key press shown as real dots.
+       28 stages from finding a number key to the % key (kit/ladder.js). Its files, in maths/calculator/:
+       stages.js (the lesson plan and every puzzle) · calc.js (how the calculator thinks) · dots.js (the dots) ·
+       game.js (play, help, demos) · look.css. The lesson plan in words: README.md there. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../kit/ui.css?v=2">
+  <link rel="stylesheet" href="../kit/topbar.css?v=1">
+  <link rel="stylesheet" href="calculator/look.css?v=1">
+</head>
+<body data-mode="kid" class="skin-ink">
+  <header class="topbar is-fixed" id="topbar">
+    <a class="btn-home" href="../index.html"><span aria-hidden="true">🏠</span><span class="bar-label">Home</span></a>
+    <a class="btn-tool" href="./"><span aria-hidden="true">🔢</span><span class="bar-label">Maths</span></a>
+    <div class="game-id"><h1 class="topbar-title">🧮 Calculator Studio</h1><span class="stage-line" id="stageLine"></span></div>
+    <button type="button" class="btn-tool" id="soundBtn" aria-label="Sounds and voice on or off"><span class="ico" aria-hidden="true">🔔</span><span class="tool-text">Sound on</span></button>
+    <div id="grownupsDock" class="grownups-dock">
+      <button type="button" id="grownupsBtn" class="btn-tool" data-grownups aria-label="For grown-ups (press and hold)" aria-expanded="false" title="For grown-ups: press and hold"><span class="ico" aria-hidden="true">👪</span><span class="tool-text">Grown-ups</span></button>
+      <div id="grownupsPanel" class="grownups-panel" role="dialog" aria-label="For grown-ups">
+        <p class="gp-title">👪 For grown-ups</p>
+        <p id="gpStatus"></p>
+        <p id="gpRule" class="gp-note"></p>
+        <p id="gpJump" class="gp-note"></p>
+        <button type="button" class="gp-btn" id="gpUndoJump" hidden>Undo the last jump</button>
+        <p class="gp-label">Move to a stage (it starts at its first step, then the app decides again)</p>
+        <div class="gp-row" id="gpStages"></div>
+        <p class="gp-label">This stage</p>
+        <div class="gp-row">
+          <button type="button" class="gp-btn" id="gpEasier">Easier step</button>
+          <button type="button" class="gp-btn" id="gpHarder">Harder step</button>
+          <button type="button" class="gp-btn" id="gpShow">Show how to play</button>
+        </div>
+        <p class="gp-label">Sound (the same switches as the rest of the hub)</p>
+        <div class="gp-row">
+          <button type="button" class="gp-btn" id="gpSounds">Sounds: on</button>
+          <button type="button" class="gp-btn" id="gpVoice">Voice: on</button>
+        </div>
+        <p class="gp-label">What is easy and what is harder</p>
+        <ul id="gpSkills" class="gp-skills"></ul>
+        <div class="gp-row"><button type="button" class="gp-btn" id="gpReset">Start again from stage 1</button></div>
+        <p class="gp-note">Stars are never taken away. Real calculators differ: some say AC or CE instead of C, and some have no ⌫. This one works a sum out in the order the keys are pressed, like most simple calculators.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell" id="shell">
+    <section class="left">
+      <div class="task" id="task" aria-live="polite">
+        <button type="button" class="hear" id="hearBtn" aria-label="Say it again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.600 9.500z" fill="currentColor"/><path d="M15.500 8.700a4.500 4.500 0 0 1 0 6.600M18 6.200a8 8 0 0 1 0 11.600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <p class="ask" id="ask"></p>
+        <div class="model" id="model"></div>
+      </div>
+      <div class="tray" id="tray">
+        <canvas id="dots" role="img" aria-label="Dots showing the sum"></canvas>
+        <div class="ollie" id="ollie" aria-hidden="true"></div>
+        <button type="button" class="lh-btn lh-btn--secondary again" id="againBtn" hidden>↻ Watch again</button>
+      </div>
+      <div class="picks" id="picks">
+        <button type="button" class="lh-btn lh-btn--primary go" id="nextBtn" hidden>Next →</button>
+        <button type="button" class="lh-btn lh-btn--primary go turn" id="turnBtn">Your turn →</button>
+      </div>
+    </section>
+    <section class="calc" id="calc" aria-label="Calculator">
+      <div class="calc-top" aria-hidden="true"><span class="solar"><i></i><i></i><i></i><i></i></span></div>
+      <div class="screen" id="screen" role="status"><div class="trail" id="trail"></div><div class="digits" id="digits">0</div></div>
+      <div class="keys" id="keys" role="group" aria-label="Calculator keys"></div>
+    </section>
+
+    <div id="demoBanner" class="demo-banner" role="status" aria-live="polite"></div>
+    <div id="finger" class="finger" aria-hidden="true"><svg viewBox="0 0 48 60"><path d="M18 4c-3.300 0-5.500 2.500-5.500 5.500V33l-3.400-3.600c-2-2-5-2.200-6.800-.4-1.800 1.900-1.500 4.600 0 6.700l10 14.500C15 54.300 19 57 24.500 57h6C39 57 45 51 45 42.500V28c0-3-2-5-4.600-5-1 0-2 .300-2.700.900C37 21.700 35 20.300 32.800 20.300c-1.200 0-2.300.400-3.200 1.100-.9-1.700-2.500-2.700-4.500-2.700-.6 0-1.100.1-1.600.3V9.500C23.500 6.500 21.300 4 18 4z" fill="#fff" stroke="#33415c" stroke-width="2.600" stroke-linejoin="round"/></svg></div>
+
+    <div id="startCard" class="overlay" role="dialog" aria-label="Calculator Studio">
+      <div class="sheet">
+        <div class="hero" id="hero" aria-hidden="true"></div>
+        <h2>Calculator Studio</h2>
+        <p>Press the keys. Watch the dots do the sum.</p>
+        <button type="button" class="lh-btn lh-btn--primary go" id="startBtn">Start</button>
+        <div class="skins" id="skins" role="group" aria-label="Pick your calculator"></div>
+        <button type="button" class="lh-btn lh-btn--ghost" id="freeBtn">Free calculator: try any sum</button>
+      </div>
+    </div>
+    <div id="newKindCard" class="overlay" role="dialog" aria-live="assertive">
+      <div class="sheet">
+        <div class="sheet-owl" id="kindOwl" aria-hidden="true"></div>
+        <span class="new-badge" id="newKindBadge">✨ New kind of puzzle!</span>
+        <h2 id="newKindTitle"></h2>
+        <p id="newKindLine"></p>
+        <p class="small" id="newKindSmall"></p>
+      </div>
+    </div>
+    <div id="endCard" class="overlay" role="dialog">
+      <div class="sheet">
+        <div class="sheet-owl" id="endOwl" aria-hidden="true"></div>
+        <h2 id="endTitle">Well done!</h2>
+        <p id="endLine"></p>
+        <button type="button" class="lh-btn lh-btn--primary go" id="keepGoingBtn">Keep going</button>
+        <button type="button" class="lh-btn lh-btn--ghost" id="freeBtn2">Free calculator: try any sum</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="../kit/store.js?v=5"></script>
+  <script src="../kit/stars.js"></script>
+  <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
+  <script src="../kit/hub-core.js?v=7"></script>
+  <script src="../kit/kit.js?v=23"></script>
+  <script src="../kit/curriculum.js?v=31"></script>
+  <script src="../kit/guard.js?v=1"></script>
+  <script src="../kit/ladder.js?v=7"></script>
+  <script src="../kit/coach.js?v=7"></script>
+  <script src="../kit/ollie.js?v=2"></script>
+  <script src="calculator/calc.js?v=1"></script>
+  <script src="calculator/stages.js?v=1"></script>
+  <script src="calculator/art.js?v=1"></script>
+  <script src="calculator/dots.js?v=1"></script>
+  <script src="calculator/game.js?v=1"></script>
+</body>
+</html>

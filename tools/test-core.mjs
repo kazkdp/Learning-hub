@@ -56,7 +56,7 @@ test('Curriculum maps all 6 subject pathways and all core live games', () => {
     assert.ok(g.emoji && String(g.emoji).trim().length > 0, `Curriculum.GAMES["${act}"] must define an emoji`);
   }
   assert.equal(Curriculum.game('writing/describing-studio.html').stages.length, 12);
-  assert.equal(Curriculum.game('maths/time-studio.html').stages.length, 15);
+  assert.equal(Curriculum.game('maths/time-studio.html').stages.length, 24);
   assert.equal(Curriculum.game('maths/addition.html').stages.length, 12);
 });
 
@@ -90,7 +90,7 @@ test('Curriculum.summarizeHub & summarizeGame compute spiky profiles, focus area
         finishedAt: today + 'T11:00:00Z',
         total: 1,
         score: 1,
-        items: [{ type: 'Half past', firstTry: true, stageId: 'half-past', ms: 2100 }]
+        items: [{ type: 'Digital time', firstTry: true, stageId: 'dhour', ms: 2100 }]
       }
     ],
     settings: {
