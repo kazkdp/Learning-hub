@@ -97,7 +97,7 @@ body[data-look="trip"] .matwrap .reach { width: 74cqw; margin: 5cqh 0 0; } body[
   body[data-look="trip"] .app-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1.25fr) minmax(0, auto) auto; grid-template-areas: "plan" "ask" "scene" "side" "tip"; gap: 8px; }
   body[data-look="trip"] #tray { flex-direction: row; } body[data-look="trip"] .choices { flex-direction: row; } body[data-look="trip"] .prompt { padding: 0 58px; }
   body[data-look="trip"] #tray:has(.kp) { flex-direction: column; } .tripplan { gap: 8px; } .tripplan li { padding: 4px 8px 5px 5px; gap: 5px; font-size: .92rem; } .tripplan .pic { width: 28px; height: 28px; }
-  .front { height: calc(var(--w) * 1.75); --w: min(31cqw, 50cqh); } .homeplace .place { width: min(29cqw, 48cqh); } #tray .mylist { flex: 1 1 200px; min-width: 0; }
+  .front { height: calc(var(--w) * 1.75); --w: min(31cqw, 50cqh); } .homeplace .place { width: min(28cqw, 48cqh); } .kitchen { gap: 3cqw; padding-left: 2cqw; padding-right: 2cqw; } #tray .mylist { flex: 1 1 200px; min-width: 0; }
 }
 @media (max-width: 700px) and (orientation: portrait) {
   .tripplan { gap: 5px; } .tripplan li { padding: 4px 6px; } .tripplan b { display: none; } .tripplan .pic { width: 28px; height: 28px; }
