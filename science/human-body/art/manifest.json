@@ -84,6 +84,20 @@
       },
       "src": "human-body/art/ball.webp?v=88475aa7"
     },
+    "beetle": {
+      "file": "beetle",
+      "px": [
+        276,
+        285
+      ],
+      "shadow": "human-body/art/beetle-shadow.webp?v=4b84059d",
+      "shadowPad": 14,
+      "sheet": "sheet-animals",
+      "size": {
+        "w": 180
+      },
+      "src": "human-body/art/beetle.webp?v=6b3481c5"
+    },
     "bell": {
       "file": "bell",
       "px": [
@@ -97,6 +111,20 @@
         "w": 150
       },
       "src": "human-body/art/bell.webp?v=d18c4448"
+    },
+    "bird": {
+      "file": "bird",
+      "px": [
+        303,
+        256
+      ],
+      "shadow": "human-body/art/bird-shadow.webp?v=856ddad2",
+      "shadowPad": 15,
+      "sheet": "sheet-faces",
+      "size": {
+        "w": 210
+      },
+      "src": "human-body/art/bird.webp?v=b77cd367"
     },
     "brain": {
       "file": "brain",
@@ -112,6 +140,20 @@
       },
       "src": "human-body/art/brain.webp?v=03137588"
     },
+    "brainFront": {
+      "file": "brainFront",
+      "px": [
+        291,
+        265
+      ],
+      "shadow": "human-body/art/brainFront-shadow.webp?v=7906704d",
+      "shadowPad": 15,
+      "sheet": "sheet-faces",
+      "size": {
+        "w": 170
+      },
+      "src": "human-body/art/brainFront.webp?v=3b24bfc7"
+    },
     "canine": {
       "file": "canine",
       "px": [
@@ -125,6 +167,48 @@
         "w": 150
       },
       "src": "human-body/art/canine.webp?v=6a55de86"
+    },
+    "carrot": {
+      "file": "carrot",
+      "px": [
+        399,
+        148
+      ],
+      "shadow": "human-body/art/carrot-shadow.webp?v=11f6e646",
+      "shadowPad": 20,
+      "sheet": "sheet-food",
+      "size": {
+        "w": 220
+      },
+      "src": "human-body/art/carrot.webp?v=974fec01"
+    },
+    "cereal": {
+      "file": "cereal",
+      "px": [
+        381,
+        293
+      ],
+      "shadow": "human-body/art/cereal-shadow.webp?v=e267028f",
+      "shadowPad": 19,
+      "sheet": "sheet-food",
+      "size": {
+        "w": 220
+      },
+      "src": "human-body/art/cereal.webp?v=85bff19d"
+    },
+    "chicken": {
+      "file": "chicken",
+      "px": [
+        391,
+        200
+      ],
+      "shadow": "human-body/art/chicken-shadow.webp?v=166c2e7c",
+      "shadowPad": 20,
+      "sheet": "sheet-food",
+      "size": {
+        "w": 220
+      },
+      "src": "human-body/art/chicken.webp?v=ff39ae4e"
     },
     "child": {
       "file": "child",
@@ -140,6 +224,76 @@
       },
       "src": "human-body/art/child.webp?v=05e67820"
     },
+    "cow": {
+      "file": "cow",
+      "px": [
+        338,
+        279
+      ],
+      "shadow": "human-body/art/cow-shadow.webp?v=18f4d13c",
+      "shadowPad": 17,
+      "sheet": "sheet-faces",
+      "size": {
+        "w": 210
+      },
+      "src": "human-body/art/cow.webp?v=d5417e15"
+    },
+    "crab": {
+      "file": "crab",
+      "px": [
+        333,
+        260
+      ],
+      "shadow": "human-body/art/crab-shadow.webp?v=1d7d04fd",
+      "shadowPad": 17,
+      "sheet": "sheet-animals",
+      "size": {
+        "w": 240
+      },
+      "src": "human-body/art/crab.webp?v=d45a7bb9"
+    },
+    "dog": {
+      "file": "dog",
+      "px": [
+        332,
+        272
+      ],
+      "shadow": "human-body/art/dog-shadow.webp?v=f3970983",
+      "shadowPad": 17,
+      "sheet": "sheet-animals",
+      "size": {
+        "w": 230
+      },
+      "src": "human-body/art/dog.webp?v=93e76494"
+    },
+    "dog-bones": {
+      "file": "dog-bones",
+      "px": [
+        334,
+        271
+      ],
+      "shadow": "human-body/art/dog-bones-shadow.webp?v=737a6e9b",
+      "shadowPad": 17,
+      "sheet": "sheet-animals",
+      "size": {
+        "w": 230
+      },
+      "src": "human-body/art/dog-bones.webp?v=eb4e34c1"
+    },
+    "drum": {
+      "file": "drum",
+      "px": [
+        273,
+        274
+      ],
+      "shadow": "human-body/art/drum-shadow.webp?v=3fca44b2",
+      "shadowPad": 14,
+      "sheet": "sheet-faces",
+      "size": {
+        "w": 230
+      },
+      "src": "human-body/art/drum.webp?v=e5a98657"
+    },
     "feather": {
       "file": "feather",
       "px": [
@@ -153,6 +307,34 @@
         "w": 210
       },
       "src": "human-body/art/feather.webp?v=7358ef99"
+    },
+    "fish": {
+      "file": "fish",
+      "px": [
+        323,
+        174
+      ],
+      "shadow": "human-body/art/fish-shadow.webp?v=bcc660cb",
+      "shadowPad": 16,
+      "sheet": "sheet-animals",
+      "size": {
+        "w": 230
+      },
+      "src": "human-body/art/fish.webp?v=808ae95f"
+    },
+    "fish-bones": {
+      "file": "fish-bones",
+      "px": [
+        317,
+        174
+      ],
+      "shadow": "human-body/art/fish-bones-shadow.webp?v=ebbf345e",
+      "shadowPad": 16,
+      "sheet": "sheet-animals",
+      "size": {
+        "w": 230
+      },
+      "src": "human-body/art/fish-bones.webp?v=9ccae52e"
     },
     "flower": {
       "file": "flower",
@@ -195,6 +377,20 @@
         "w": 150
       },
       "src": "human-body/art/incisor.webp?v=40b6d327"
+    },
+    "jellyfish": {
+      "file": "jellyfish",
+      "px": [
+        233,
+        311
+      ],
+      "shadow": "human-body/art/jellyfish-shadow.webp?v=37e43736",
+      "shadowPad": 16,
+      "sheet": "sheet-animals",
+      "size": {
+        "w": 170
+      },
+      "src": "human-body/art/jellyfish.webp?v=2d15d4f7"
     },
     "key": {
       "file": "key",
@@ -252,6 +448,20 @@
       },
       "src": "human-body/art/largeIntestine.webp?v=76e197a7"
     },
+    "lion": {
+      "file": "lion",
+      "px": [
+        311,
+        323
+      ],
+      "shadow": "human-body/art/lion-shadow.webp?v=93f102b3",
+      "shadowPad": 16,
+      "sheet": "sheet-faces",
+      "size": {
+        "w": 200
+      },
+      "src": "human-body/art/lion.webp?v=bca75f92"
+    },
     "liver": {
       "file": "liver",
       "px": [
@@ -280,6 +490,20 @@
       },
       "src": "human-body/art/lungs.webp?v=536f68e0"
     },
+    "meat": {
+      "file": "meat",
+      "px": [
+        370,
+        265
+      ],
+      "shadow": "human-body/art/meat-shadow.webp?v=2ad4f609",
+      "shadowPad": 18,
+      "sheet": "sheet-food",
+      "size": {
+        "w": 220
+      },
+      "src": "human-body/art/meat.webp?v=45ff4480"
+    },
     "molar": {
       "file": "molar",
       "px": [
@@ -293,6 +517,20 @@
         "w": 170
       },
       "src": "human-body/art/molar.webp?v=e336398a"
+    },
+    "nuts": {
+      "file": "nuts",
+      "px": [
+        327,
+        293
+      ],
+      "shadow": "human-body/art/nuts-shadow.webp?v=d9f20df3",
+      "shadowPad": 16,
+      "sheet": "sheet-food",
+      "size": {
+        "w": 220
+      },
+      "src": "human-body/art/nuts.webp?v=2ecb1029"
     },
     "olderAdult": {
       "file": "olderAdult",
@@ -321,6 +559,20 @@
         "w": 150
       },
       "src": "human-body/art/premolar.webp?v=cede760e"
+    },
+    "sheep": {
+      "file": "sheep",
+      "px": [
+        311,
+        289
+      ],
+      "shadow": "human-body/art/sheep-shadow.webp?v=b58dd34b",
+      "shadowPad": 16,
+      "sheet": "sheet-faces",
+      "size": {
+        "w": 200
+      },
+      "src": "human-body/art/sheep.webp?v=d1e297c8"
     },
     "shoe": {
       "file": "shoe",
@@ -447,6 +699,34 @@
         "w": 200
       },
       "src": "human-body/art/umbrella.webp?v=f2e48a90"
+    },
+    "wolf": {
+      "file": "wolf",
+      "px": [
+        286,
+        307
+      ],
+      "shadow": "human-body/art/wolf-shadow.webp?v=d148e9d1",
+      "shadowPad": 15,
+      "sheet": "sheet-faces",
+      "size": {
+        "w": 200
+      },
+      "src": "human-body/art/wolf.webp?v=3e234a11"
+    },
+    "worm": {
+      "file": "worm",
+      "px": [
+        337,
+        106
+      ],
+      "shadow": "human-body/art/worm-shadow.webp?v=45c6ce17",
+      "shadowPad": 17,
+      "sheet": "sheet-animals",
+      "size": {
+        "w": 230
+      },
+      "src": "human-body/art/worm.webp?v=bf123aae"
     }
   },
   "pieces": {},
@@ -479,7 +759,12 @@
     "eye": {
       "file": "eye",
       "page": "#F6F0E4",
-      "src": "human-body/art/eye.webp?v=032af714"
+      "src": "human-body/art/eye.webp?v=bdaeaf7c"
+    },
+    "eyeBrain": {
+      "file": "head-side",
+      "page": "#F6F0E4",
+      "src": "human-body/art/head-side.webp?v=5c144947"
     },
     "face": {
       "file": "face",
@@ -510,6 +795,11 @@
       "file": "inside",
       "page": "#F6F0E4",
       "src": "human-body/art/inside.webp?v=e06306f6"
+    },
+    "jaws": {
+      "file": "jaws",
+      "page": "#F6F0E4",
+      "src": "human-body/art/jaws.webp?v=b64c8b2d"
     },
     "mouth": {
       "file": "mouth",
