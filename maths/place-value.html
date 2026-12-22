@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB" data-root="..">
+<html lang="en-GB" data-root=".." data-voice="ollie">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit/kit.css?v=10">
   <link rel="stylesheet" href="../kit/topbar.css?v=1">
+<link rel="stylesheet" href="../kit/turn.css?v=4">
 <style>
   body.studio-mode {
     min-height: 100vh;
@@ -92,25 +93,11 @@
     box-shadow: 0 8px 24px rgba(15, 23, 42, .05);
   }
 
-  .demo-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 14px;
-    border-radius: 14px;
-    background: #eff6ff;
-    border: 2px solid #93c5fd;
-    color: #1e3a8a;
-    font-weight: 700;
-    font-size: .98rem;
-  }
-  .demo-banner.turn {
-    background: #ecfdf5;
-    border-color: #86efac;
-    color: #14532d;
-  }
-
+  /* while Ollie counts, the piece he points at lights up */
+  .pv-svg rect.is-counted, .bar-svg .is-counted, .pv-svg .is-counted rect { stroke: #E8A400; stroke-width: 4; }
+  .workspace { position: relative; }
+  .workspace:has(.turn-again:not([hidden])) .prompt-row { padding: 0 52px; }
+  .b-btn.is-right { border-color: #e8a400; background: #fef3c7; }
   .prompt-row {
     display: flex;
     align-items: center;
@@ -369,7 +356,7 @@
     <button type="button" class="btn-tool" id="grownBtn" data-grownups title="Grown-ups (press and hold)"><span class="ico">👪</span><span class="tool-text">Grown-ups</span></button>
   </header>
 
-  <main class="studio-shell">
+  <main class="studio-shell turn-room">
 
     <!-- Start / New Kind / Expert / End Card -->
     <section class="stage-card" id="cardView">
@@ -383,11 +370,6 @@
 
     <!-- Active Puzzle Workspace -->
     <section class="workspace" id="playView" hidden>
-      <div class="demo-banner" id="demoBanner" hidden>
-        <span id="demoText">👀 Watch me – this is a demo. You don't need to press anything yet.</span>
-        <button type="button" class="btn-primary" id="yourTurnBtn" hidden>Your turn →</button>
-      </div>
-
       <div class="prompt-row">
         <h2 class="prompt-text" id="promptText">What number do these blocks show?</h2>
         <button type="button" class="say-btn" id="sayBtn" aria-label="Read aloud" title="Read aloud">🔊</button>
@@ -413,12 +395,13 @@
 <script src="../kit/stars.js"></script>
 <script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
 <script src="../kit/hub-core.js?v=7"></script>
-<script src="../kit/kit.js?v=23"></script>
-<script src="../kit/curriculum.js?v=33"></script>
+<script src="../kit/kit.js?v=25"></script>
+<script src="../kit/curriculum.js?v=34"></script>
+<script src="../kit/turn.js?v=3"></script>
 <script src="../kit/ladder.js?v=7"></script>
 <script src="../kit/guard.js?v=1"></script>
 <script src="../kit/ollie.js?v=2"></script>
-<script src="place-value-data.js?v=1"></script>
+<script src="place-value-data.js?v=2"></script>
 <script>
 (() => {
   'use strict';
@@ -426,7 +409,7 @@
   const PV = window.PlaceValueData;
   const $ = (s) => document.querySelector(s);
 
-  if (window.Kit && window.Kit.loadVoicePack) window.Kit.loadVoicePack(window.Kit.url('maths/audio'));
+  if (window.Kit && window.Kit.loadVoicePack) window.Kit.loadVoicePack(window.Kit.url('maths/place-value/audio'));
 
   const ladder = window.Ladder.create({
     stages: PV.STAGES,
@@ -439,6 +422,8 @@
   let misses = 0;
   let locked = false;
   let demoMode = false;
+  let copying = false;   // the first go after "Watch me": the same puzzle Ollie did; no star, and the ladder isn't told
+  let resume = null;     // what to go back to after "Show me again"
   let buildTens = 0;
   let buildOnes = 0;
   let hadImpulsive = false;
@@ -452,13 +437,14 @@
   const playView = $('#playView');
   const stagePill = $('#stagePill');
   const progressDots = $('#progressDots');
-  const demoBanner = $('#demoBanner');
-  const demoText = $('#demoText');
-  const yourTurnBtn = $('#yourTurnBtn');
   const promptText = $('#promptText');
   const visualStage = $('#visualStage');
   const controlsArea = $('#controlsArea');
   const feedbackBar = $('#feedbackBar');
+
+  // "Watch me": Ollie holds the paper hand while it is his turn, then gives it to the child (kit/turn.js)
+  const show = Turn.show({ curtain: '#2A8C86', top: '#F8EBCF' });
+  const againBtn = show.againButton(playView, () => showMeAgain());
 
   if (window.Ollie && window.Ollie.still) {
     $('#cardOllie').innerHTML = window.Ollie.svg({ size: 84 });
@@ -469,6 +455,7 @@
     if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
     demoTimers.forEach((t) => clearTimeout(t));
     demoTimers = [];
+    show.stop();
   }
 
   function armIdle() {
@@ -478,7 +465,7 @@
       if (locked || demoMode || !item || playView.hidden) return;
       idlePrompted = true;
       setFeedback(item.tip || 'Take your time — look closely at the blocks.', 'tip');
-      say(item.prompt);
+      say(item.say || item.prompt);
       armIdle();
     }, 12000);
   }
@@ -525,60 +512,142 @@
     renderHud();
   }
 
+  /* ---------- Watch me ---------- */
+  // Small, clear examples, the same every time
+  const DEMO_ROLLS = { 'bar-whole': [0.5, 0.2], 'bar-missing': [0, 0.7] };
+  function demoItem(stageNum) {
+    const rolls = (DEMO_ROLLS[ladder.S(stageNum).kind] || []).slice();
+    return PV.makeItem(stageNum - 1, 0, () => (rolls.length ? rolls.shift() : 0.35));
+  }
+  const all = (sel) => [...visualStage.querySelectorAll(sel)];
+  const button = (v) => document.querySelector(`#playView [data-val="${v}"]`);
+  // He touches each block and counts on from what he has: "Ten." "Twenty."
+  async function countUp(s, sel, from, by) {
+    let n = from;
+    for (const el of all(sel)) {
+      n += by;
+      await s.tap(el, { quick: true, then: () => el.classList.add('is-counted'), say: `${n}.` });
+    }
+    return n;
+  }
+  async function pressAnswer(s, it, words) {
+    await s.go(() => button(it.answer), { low: 0.84 });
+    await s.tell(words);
+    await s.tap(() => button(it.answer), { low: 0.84, then: () => button(it.answer).classList.add('is-right') });
+    s.bead();
+  }
+  const DEMOS = {
+    'read-tens': { parts: 3, async act(s, it) {
+      await s.tell('I count the tens.');
+      const n = await countUp(s, '.pv-ten', 0, 10); s.bead();
+      await s.tell('Now I count the ones.');
+      await countUp(s, '.pv-one', n, 1); s.bead();
+      await pressAnswer(s, it, `I press ${it.answer}.`);
+    } },
+    'build-tens': { parts: 3, async act(s, it) {
+      await s.tell(`I make ${it.target}.`);
+      for (let i = 0; i < it.targetTens; i++) await s.tap($('#plusTen'), { quick: true, then: () => { buildTens++; renderBuildVisual(it); }, say: `${(i + 1) * 10}.` });
+      s.bead();
+      for (let i = 0; i < it.targetOnes; i++) await s.tap($('#plusOne'), { quick: true, then: () => { buildOnes++; renderBuildVisual(it); }, say: `${it.targetTens * 10 + i + 1}.` });
+      s.bead();
+      await s.go($('#checkBuild'));
+      await s.tell('I press Check.');
+      await s.tap($('#checkBuild'), { then: () => $('#checkBuild').classList.add('is-right') });
+      s.bead();
+    } },
+    'compare-100': { parts: 3, async act(s, it) {
+      await s.tell('I look for the greater number.');
+      for (const v of it.choices) { await s.go(button(v)); await s.tell(`${Math.floor(v / 10)} tens.`); s.bead(); }
+      await pressAnswer(s, it, `${Math.floor(it.answer / 10)} tens is more. I press ${it.answer}.`);
+    } },
+    hundreds: { parts: 3, async act(s, it) {
+      await s.tell('I count the hundreds.');
+      const n = await countUp(s, '.pv-hun', 0, 100); s.bead();
+      await s.tell('Now I count the tens.');
+      await countUp(s, '.pv-ten', n, 10); s.bead();
+      await pressAnswer(s, it, `I press ${it.answer}.`);
+    } },
+    'bar-whole': { parts: 3, async act(s, it) {
+      await s.go(() => $('.bar-a')); $('.bar-a').classList.add('is-counted');
+      await s.tell(`This part is ${it.partA}.`); s.bead();
+      await s.go(() => $('.bar-b')); $('.bar-b').classList.add('is-counted');
+      await s.tell(`This part is ${it.partB}.`); s.bead();
+      await s.go(() => $('.bar-whole'));
+      await s.tell(`I put them together. That’s ${it.answer}.`);
+      await pressAnswer(s, it, `I press ${it.answer}.`);
+      visualStage.innerHTML = PV.barModelSVG(it.whole, it.partA, it.partB, it.missing, true);
+    } },
+    'bar-missing': { parts: 3, async act(s, it) {
+      await s.go(() => $('.bar-whole')); $('.bar-whole').classList.add('is-counted');
+      await s.tell(`The whole bar is ${it.whole}.`); s.bead();
+      await s.go(() => $('.bar-a')); $('.bar-a').classList.add('is-counted');
+      await s.tell(`This part is ${it.partA}.`); s.bead();
+      await s.go(() => $('.bar-b'));
+      await s.tell(`I count on from ${it.partA}.`);
+      for (let n = it.partA + 1; n <= it.whole; n++) await s.tell(`${n}.`);
+      await s.tell(`That’s ${it.answer} more.`);
+      await pressAnswer(s, it, `I press ${it.answer}.`);
+      visualStage.innerHTML = PV.barModelSVG(it.whole, it.partA, it.partB, it.missing, true);
+    } }
+  };
+
   function runDemo(stageNum, pendingPlan) {
     clearTimers();
     demoMode = true;
     locked = true;
-    cardView.hidden = true;
-    playView.hidden = false;
-    demoBanner.hidden = false;
-    demoBanner.className = 'demo-banner';
-    demoText.textContent = "👀 Watch me – this is a demo. You don't need to press anything yet.";
-    yourTurnBtn.hidden = true;
-
-    const st = ladder.S(stageNum);
-    const demoItem = PV.makeItem(stageNum - 1, 0, () => 0.35);
-    item = demoItem;
+    const it = demoItem(stageNum), d = DEMOS[it.kind];
+    return show.run({
+      again: !!pendingPlan && pendingPlan.card === 'again',
+      parts: d.parts,
+      set() {
+        againBtn.hidden = true;
+        cardView.hidden = true;
+        playView.hidden = false;
+        setUp(it, true);
+        window.scrollTo(0, 0);
+      },
+      act: (s) => d.act(s, it),
+      yours: () => yourTurn(it, pendingPlan)
+    });
+  }
+  // The child has the hand: the very same puzzle, to copy; then on (or back to the puzzle he asked for help with: afterCopy)
+  function yourTurn(it, pendingPlan) {
+    demoMode = false;
+    if (pendingPlan) ladder.shown(pendingPlan);
+    setUp(it, false);
+    copying = true;
+    againBtn.hidden = false;
+    armIdle();
+  }
+  function afterCopy() {
+    if (!resume) { nextStep(); return; }
+    clearTimers();
+    const back = resume; resume = null;
+    plan = back.plan;
+    setUp(back.item, false);
+    idlePrompted = true;
+    armIdle();
+  }
+  function showMeAgain() {
+    if (locked || demoMode || !item) return;
+    const n = plan && plan.stage ? plan.stage : ladder.stage;
+    if (!copying) resume = { plan, item };
+    runDemo(n, { card: 'again', stage: n });
+  }
+  // Puts a puzzle on the screen, clean
+  function setUp(it, isDemo) {
+    item = it;
+    misses = 0;
+    hadImpulsive = false;
+    idlePrompted = false;
+    copying = false;
+    locked = !!isDemo;
     buildTens = 0;
     buildOnes = 0;
-    renderItem(demoItem, true);
-    setFeedback(st.intro, 'tip');
-    say('Watch me do the first one. ' + st.intro);
-
-    if (demoItem.kind === 'build-tens') {
-      demoTimers.push(setTimeout(() => {
-        buildTens = demoItem.targetTens;
-        renderBuildVisual(demoItem);
-        setFeedback(`${demoItem.targetTens} tens make ${demoItem.targetTens * 10}…`, 'tip');
-      }, 1100));
-      demoTimers.push(setTimeout(() => {
-        buildOnes = demoItem.targetOnes;
-        renderBuildVisual(demoItem);
-        setFeedback(`…plus ${demoItem.targetOnes} ones makes ${demoItem.target}!`, 'good');
-      }, 2100));
-    } else {
-      demoTimers.push(setTimeout(() => {
-        const rightBtn = controlsArea.querySelector(`[data-val="${demoItem.answer}"]`) || visualStage.querySelector(`[data-val="${demoItem.answer}"]`);
-        if (rightBtn) rightBtn.classList.add('is-right');
-        if (demoItem.kind === 'bar-whole' || demoItem.kind === 'bar-missing') {
-          visualStage.innerHTML = PV.barModelSVG(demoItem.whole, demoItem.partA, demoItem.partB, demoItem.missing, true);
-        }
-        setFeedback(`The answer is ${demoItem.answer}.`, 'good');
-      }, 1600));
-    }
-
-    demoTimers.push(setTimeout(() => {
-      demoBanner.className = 'demo-banner turn';
-      demoText.textContent = "That's how you do it. Now it's your turn!";
-      yourTurnBtn.hidden = false;
-      yourTurnBtn.onclick = () => {
-        demoMode = false;
-        demoBanner.hidden = true;
-        ladder.shown(pendingPlan);
-        nextStep();
-      };
-      say("That's how you do it. Now it's your turn!");
-    }, 2800));
+    if (!isDemo) guard.startItem();
+    renderItem(it, isDemo);
+    setFeedback('', '');
+    againBtn.hidden = !!isDemo;
   }
 
   function nextStep() {
@@ -596,7 +665,7 @@
         () => { ladder.newSitting(); nextStep(); },
         `<a class="btn-secondary" href="../my-stars.html">⭐ My Stars</a>`
       );
-      say('All done! Well done!');
+      say('Well done!');
       return;
     }
 
@@ -607,7 +676,7 @@
         'Keep going',
         () => nextStep()
       );
-      say('Great work today!');
+      say('Well done!');
       return;
     }
 
@@ -619,7 +688,7 @@
         `${st.name} — ${st.intro} Stage ${plan.stage} of ${ladder.top}. Watch me do the first one.`,
         null
       );
-      say(plan.card === 'challenge' ? 'Here is a challenge!' : 'New kind of puzzle!');
+      if (plan.card !== 'again') say('Here’s a new puzzle.');
       // The demo plays by itself once the card has been read (RULES.md §5: nothing to press to start it)
       demoTimers.push(setTimeout(() => runDemo(plan.stage, plan), 3800));
       return;
@@ -627,20 +696,11 @@
 
     // Regular puzzle item
     demoMode = false;
-    demoBanner.hidden = true;
+    resume = null;
     cardView.hidden = true;
     playView.hidden = false;
-    item = PV.makeItem(plan.stage - 1, plan.step);
-    misses = 0;
-    hadImpulsive = false;
-    idlePrompted = false;
-    locked = false;
-    buildTens = 0;
-    buildOnes = 0;
-    guard.startItem();
-    renderItem(item, false);
-    setFeedback('', '');
-    if (Kit.setting('readAloud', false)) say(item.prompt);
+    setUp(PV.makeItem(plan.stage - 1, plan.step), false);
+    if (Kit.setting('readAloud', false)) say(item.say || item.prompt);
     armIdle();
   }
 
@@ -758,7 +818,7 @@
     } else {
       misses++;
       guard.recordMiss('build');
-      if (misses === 1) Stars.miss(item.skill, item.id, itemMeta({ errorType: 'build-value' }));
+      if (misses === 1 && !copying) Stars.miss(item.skill, item.id, itemMeta({ errorType: 'build-value' }));
       Kit.softThud && Kit.softThud();
       const hint = cur < item.target ? `You made ${cur} — add a little more. ${item.tip}` : `You made ${cur} — take a little off. ${item.tip}`;
       setFeedback(hint, 'tip');
@@ -781,6 +841,13 @@
     }
     const clean = misses === 0;
     const gRes = guard.finishItem(clean);
+    if (copying) {
+      Kit.chime && Kit.chime(false);
+      setFeedback('Well done!', 'good');
+      say('Well done!');
+      autoNextTimer = setTimeout(afterCopy, 1700);
+      return;
+    }
     if (gRes && gRes.impulsive) hadImpulsive = true;
     const support = clean ? (idlePrompted ? 'prompted' : 'none') : undefined;
     const meta = itemMeta({ el, ms: gRes && gRes.ms || undefined, support });
@@ -796,7 +863,7 @@
     btn.disabled = true;
     btn.classList.add('is-wrong');
     guard.recordMiss(btn.dataset.val);
-    if (misses === 1) Stars.miss(item.skill, item.id, itemMeta({ errorType: item.kind || 'choice' }));
+    if (misses === 1 && !copying) Stars.miss(item.skill, item.id, itemMeta({ errorType: item.kind || 'choice' }));
     Kit.softThud && Kit.softThud();
     if (misses === 1) {
       setFeedback(item.tip, 'tip');
@@ -815,9 +882,9 @@
   function finishItem(clean, meta) {
     locked = true;
     clearTimers();
-    ladder.result(plan, clean, meta || itemMeta());
+    if (!copying) ladder.result(plan, clean, meta || itemMeta());
     renderHud();
-    autoNextTimer = setTimeout(() => nextStep(), 1350);
+    autoNextTimer = setTimeout(copying ? afterCopy : nextStep, 1350);
   }
 
   /* ---------- Grown-ups Panel ---------- */
@@ -882,13 +949,13 @@
     Kit.setSetting('sounds', !on);
     updateSoundBtn();
   });
-  $('#sayBtn').addEventListener('click', () => { if (item) say(item.prompt); });
+  $('#sayBtn').addEventListener('click', () => { if (item) say(item.say || item.prompt); });
   $('#startBtn').addEventListener('click', () => nextStep());
 
   // Test hook for automated verification
   window.placeValueGame = {
-    ladder,
-    getState: () => ({ stage: ladder.stage, step: ladder.step, sitting: ladder.sitting(), item, buildTens, buildOnes }),
+    ladder, show, runDemo, showMeAgain,
+    getState: () => ({ stage: ladder.stage, step: ladder.step, sitting: ladder.sitting(), item, buildTens, buildOnes, copying, demoMode }),
     start: () => nextStep()
   };
 

@@ -183,6 +183,7 @@
         targetOnes: bo,
         answer: bn,
         prompt: 'Build ' + bn + ' with tens and ones.',
+        say: 'Build ' + bn + '.',
         tip: bn + ' has ' + bt + ' ' + (bt === 1 ? 'ten' : 'tens') + ' and ' + bo + ' ' + (bo === 1 ? 'one' : 'ones') + '.',
         id: 'pv-bt-' + bn
       };
@@ -336,7 +337,7 @@
         var row = Math.floor(i / hCols);
         var bx = x + col * 58;
         var by = 22 + row * 58;
-        parts.push('<g transform="translate(' + bx + ',' + by + ')">');
+        parts.push('<g class="pv-hun" transform="translate(' + bx + ',' + by + ')">');
         parts.push('<rect width="50" height="50" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>');
         for (var g = 1; g < 5; g++) {
           var p = g * 10;
@@ -353,7 +354,7 @@
     if (t > 0) {
       for (var ti = 0; ti < t; ti++) {
         var tx = x + ti * 22;
-        parts.push('<g transform="translate(' + tx + ',22)">');
+        parts.push('<g class="pv-ten" transform="translate(' + tx + ',22)">');
         parts.push('<rect width="16" height="120" rx="4" fill="#d1fae5" stroke="#0f766e" stroke-width="2"/>');
         for (var s = 1; s < 10; s++) {
           var sy = s * 12;
@@ -371,7 +372,7 @@
         var oRow = Math.floor(oi / 2);
         var ox = x + oCol * 24;
         var oy = 122 - oRow * 24;
-        parts.push('<rect x="' + ox + '" y="' + oy + '" width="18" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>');
+        parts.push('<rect class="pv-one" x="' + ox + '" y="' + oy + '" width="18" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>');
       }
       x += 58;
     }
@@ -400,15 +401,15 @@
     return '<svg viewBox="0 0 ' + W + ' 164" class="bar-svg" role="img" aria-label="Bar model with whole ' +
       topText + ' and parts ' + aText + ' and ' + bText + '">' +
       // Whole bar on top
-      '<rect x="' + pad + '" y="16" width="' + inner + '" height="54" rx="12" fill="' + topFill + '" stroke="' + topStroke + '" stroke-width="3"/>' +
+      '<rect class="bar-whole" x="' + pad + '" y="16" width="' + inner + '" height="54" rx="12" fill="' + topFill + '" stroke="' + topStroke + '" stroke-width="3"/>' +
       '<text x="' + (W / 2) + '" y="51" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a">' + topText + '</text>' +
       // Connector tick
       '<line x1="' + pad + '" y1="78" x2="' + (pad + inner) + '" y2="78" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>' +
       // Part A (left)
-      '<rect x="' + pad + '" y="88" width="' + (wA - 3) + '" height="56" rx="12" fill="#ede9fe" stroke="#6366f1" stroke-width="3"/>' +
+      '<rect class="bar-a" x="' + pad + '" y="88" width="' + (wA - 3) + '" height="56" rx="12" fill="#ede9fe" stroke="#6366f1" stroke-width="3"/>' +
       '<text x="' + (pad + (wA - 3) / 2) + '" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="#1e1b4b">' + aText + '</text>' +
       // Part B (right)
-      '<rect x="' + (pad + wA + 3) + '" y="88" width="' + (wB - 3) + '" height="56" rx="12" fill="' + bFill + '" stroke="' + bStroke + '" stroke-width="3"/>' +
+      '<rect class="bar-b" x="' + (pad + wA + 3) + '" y="88" width="' + (wB - 3) + '" height="56" rx="12" fill="' + bFill + '" stroke="' + bStroke + '" stroke-width="3"/>' +
       '<text x="' + (pad + wA + 3 + (wB - 3) / 2) + '" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">' + bText + '</text>' +
     '</svg>';
   }

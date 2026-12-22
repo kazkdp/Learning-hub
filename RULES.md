@@ -33,6 +33,7 @@ A child who has played one game already knows how every other game starts, shows
 5. **The same help** (§6).
 6. **The same grown-ups button 👪** in a corner away from the play area. It opens only with a press-and-hold of about a second (`data-grownups`), so a child can't change his stage with one tap (22 Nov 2026: that is how Addition's stage 5 was reached). Contents in §10.
 7. **The same voice and sound.** One warm en-GB voice (pre-recorded clips, with the browser's en-GB voice as fallback), played through `Kit.speak()` so the Sensory Profile's voice speed applies. Soft sounds; the bar's 🔔 Sound button switches sounds (and voice, where the game has one) on or off through the shared `sounds` / `readAloud` settings; "reduce motion" is respected.
+   - 🔒 **Ollie has his own voice in every app** (Kas, 22 Dec 2026): one male Google Chirp 3 HD voice (`en-GB-Chirp3-HD-Iapetus`) says everything in an app; the Library books keep their own reader. 🔒 A line without a recording never stops an app going live: the browser's voice says it, and it is noted in `VOICE-TO-RECORD.md`. The guide is `VOICE.md`.
 8. 🔒 **The same characters** (Kas, 28 Nov 2026: one Ollie). Ollie the owl is the guide in every game: he does the demos, introduces new kinds and celebrates at the end. There is one Ollie, drawn once in `kit/ollie.js`; never draw a new one. Leo, Maya, Milo the cat and Rex the dog are the cast for scenes, drawn once in `kit/art/`. 🔒 The cast is for reading and helping around (stories, sentences, scenes); they are never the subject of what is taught (Kas, 21 Dec 2026). An app about a real thing, such as the human body, draws its own proper, accurate pictures (science-book style) in its own folder.
 9. **The same saving.** Only through `Stars.*` and the ladder (§11).
 10. 🔒 **No links off the site.** No links to YouTube, Storyline Online or anywhere else. The one exception is Read Along on the home page, which opens Google's Read Along (Kas, 15 Dec 2026); don't switch it off, and don't add others. Credits are plain text. Videos play inside the page in the hub's locked player.
@@ -48,6 +49,14 @@ A child who has played one game already knows how every other game starts, shows
 - Chromebook first (1366×650), and it must also work on tablets and phones, upright and sideways. Laptop and tablet fit without scrolling; a phone held upright fits one screen where possible; buttons are never out of reach.
 - Plain words, British spelling.
 - Scores, percentages, school years and skill numbers are for grown-ups only, never on the child's screen.
+
+### The paper look 🔒 (Kas, 22 Dec 2026: the default for every app)
+
+Every app looks like a beautiful handmade paper book: **pictures are paper cut-outs in layers, words and buttons are card**, on a warm page with plenty of space. Premium and minimal. Never white boxes on a web page. The idea is shared; the colours (pastel or deep), the kind of paper, the main object and the pictures are each app's own, so no two apps look the same.
+
+**Read `PAPER-LOOK.md` before you design or redesign anything.** It has the cut-outs, the layout and sizes, light, colour, movement, the kit's pieces, the steps for redesigning an old app, and the "Is it premium yet?" list. `kit/paper-kit.html` shows it all. My Body is the best example.
+
+Not paper: the top bar, the grown-ups pages, and real things that must look real (coins, notes, photographs). New apps start with it. Older apps move over when they are next worked on (`ROADMAP.md`).
 
 ### The shared UI kit 🔒
 
@@ -108,6 +117,13 @@ Every game with stages uses the one ladder, so every game starts, moves on, find
 - 🔒 Every new kind of puzzle gets a big, centred "✨ New kind of puzzle!" card, never tucked at the side.
 - 🔒 Then a demo that plays by itself and is obviously a demo: the blue Watch-me banner, a pretend finger (or Ollie) doing a small, easy example, and the voice saying each step. Nothing to press to start it; taps are ignored while it plays.
 - Then the green "your turn" banner and the big **Your turn →** button.
+- **The new Watch me** (Kas agreed 22 Dec 2026; Addition first, the other apps keep the banner above until they are moved): **whoever has the paper hand has the turn.** Built once in `kit/turn.js`, switched on with `Coach.create({ turn: { curtain, top } })` in the app's own colours.
+  - The curtains close, then open on a dimmed stage. Ollie does one small example with the hand; beads show how much is left.
+  - Ollie talks only about himself ("I count them"). While he has the hand, never an instruction or a question to the child.
+  - A tap while it's his turn gets a kind answer ("Watch me, then it's your turn."), and he carries on.
+  - Then the curtains close and the hand goes to a green pad, **Your turn**. Nothing starts until the child presses it.
+  - The child's first go is the same example: no star, and it doesn't move the level.
+  - Ollie stays in the corner: tapping him shows it again, then the same puzzle comes back.
 - A harder version of a kind already learned (a stage marked `same`) gets only the "⬆️ Next stage!" card.
 - The demo plays again after 3 misses in a row, and grown-ups can replay it from the 👪 panel.
 
@@ -244,7 +260,7 @@ Reuse these where a new game practises the same thing.
 | Place Value & Bar Models | Tens & ones · Building numbers · Comparing to 100 · Hundreds, tens & ones · Bar model: whole · Bar model: missing part |
 | Calculator Studio | Finding the keys · Counting · Clearing the screen · Adding on a calculator · Taking away on a calculator · Choosing + or − · Two-digit numbers · Bigger sums · Fixing a slip · Counting in steps · Multiplying on a calculator · Dividing on a calculator · Choosing + − × ÷ · Making numbers another way · Estimating first · Spotting a wrong answer · Checking with the opposite sum · Decimals on a calculator · Reading money on the screen · Shopping sums · Left-over parts · Choosing head or calculator · Numbers below zero · Order of operations · Brackets · Squares and square roots · Rounding money · Percentages |
 | Time Studio | Parts of the day · Order of the day · Days of the week · How long things take · Timers and waiting · Digital time · Earlier and later · Time words · am, pm and 24-hour · Time problems · Timetables · Clock hands |
-| UK Coins & Shopping | Matching coins · Recognising UK coins · Sorting coins · What coins are worth · Comparing coins · Counting coins · Paying exact amounts · Making the same amount · Making £1 · Counting to £2 · Shopping to £2 · Having enough money · Recognising UK notes · Paying with the next pound · Giving change · Reading £ and p · Adding prices · Keeping to a budget · Paying by card · Better value · Money off |
+| UK Coins & Shopping | Matching coins · Recognising UK coins · Sorting coins · What coins are worth · Comparing coins · Counting coins · Paying exact amounts · Making the same amount · Making £1 · Counting to £2 · Shopping to £2 · Having enough money · Recognising UK notes · Using a bank card · Paying in pounds · Paying with the next pound · Choosing a note · Giving change · Reading £ and p · Paying for a basket · Adding prices · Keeping to a budget · Paying by card · Better value · Money off |
 | Tallies and Bar Charts | Making tallies · Reading bar charts · Drawing bar charts · Adding from charts · Comparing bars |
 | Patterns | Copying patterns · What comes next · Carrying on patterns · Bits of three · Size patterns · Tile patterns · Longer patterns · Counting patterns · Growing patterns · Turns and flips · Mirror pictures · Finding what is missing · Spotting the wrong one · Finding the bit that repeats · Far along a pattern · Number machines |
 | Describing Studio | Colours · Size and pattern · How things look · Choosing describing words · Opposites · Adjectives in sentences · Spotting adjectives · Stronger adjectives · Comparing things · Expanded noun phrases · Independent describing |

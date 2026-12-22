@@ -1,0 +1,15 @@
+# Lines waiting to be recorded in Ollie's voice
+
+Changed or added something Ollie says? Write it here if the checker can't see it, and carry on: the app can go live, and the browser's voice says the line until it is recorded. How to record: `VOICE.md`.
+
+## Added by hand
+
+One line each: `- page: "The words exactly as the app says them."` Delete a line once it is recorded.
+
+(none)
+
+## Found by the checker
+
+Written by `tools/check-voice.mjs`: don't edit below this line.
+
+Nothing to record.

@@ -3,7 +3,10 @@
    Pure module (window.CoinsData in the browser, require() in Node). No drawing here:
    pictures are in uk-coins/art.js, the screens in uk-coins/game.js.
 
-   One app that grows with the child, Reception to Year 6. Each stage has:
+   One app that grows with the child, Reception to Year 6. Two paths (Kas, 22 Dec 2026): most children know the coins but
+   can't do the sums in their head, so nothing on the MAIN path needs a sum; the total is always shown, and counting to ten
+   is enough. The stages marked side: true are COIN SUMS: they come in small helpings and never hold the main path up.
+   uk-coins/route.js mixes the two. Main stages come first in the list, then the side path. Each stage has:
      intro  one line for its card (spoken too)
      show   3 or 4 short beats that play by themselves before the demo (art.js draws them)
      steps  3 steps; each changes ONE thing
@@ -80,7 +83,7 @@
 
   /* ---------- The ladder. Ids never change (kit/curriculum.js has the same ones). ---------- */
   var STAGES = [
-    /* ---- Reception: know the coins ---- */
+    /* ---- Main path 1. Know the money ---- */
     { id: 'match-coin', name: 'Put the coin in its place', skill: 'Matching coins', kind: 'match',
       intro: 'Every coin has its own shape, size and colour.',
       show: [{ t: 'row', c: [1, 50, 100], say: 'Coins look different from each other.' }, { t: 'holes', c: [1, 50, 100], say: 'Each coin fits in its own place.' }],
@@ -99,14 +102,13 @@
       steps: [{ note: 'copper or silver', by: 'metal', pots: ['copper', 'silver'], pool: [1, 2, 5, 10, 20, 50], n: 4 },
               { note: 'copper, silver or gold', by: 'metal', pots: ['copper', 'silver', 'gold'], pool: [1, 2, 5, 10, 20, 50, 100, 200], n: 5 },
               { note: 'round, or with corners', by: 'shape', pots: ['round', 'corners'], pool: [1, 2, 5, 10, 20, 50, 100, 200], n: 5 }] },
-    /* ---- Year 1: what coins are worth ---- */
-    { id: 'coin-worth', name: 'What is it worth?', skill: 'What coins are worth', kind: 'scale',
+    { id: 'coin-worth', name: 'What is it worth?', skill: 'What coins are worth', kind: 'scale', sidetrackable: true,
       intro: 'One coin can be worth lots of pennies.',
       show: [{ t: 'break', c: 2, say: 'This 2p is worth 2 pennies.' }, { t: 'break', c: 5, say: 'This 5p is worth 5 pennies.' }],
       steps: [{ note: '2p and 5p, in pennies', left: [2, 5], tray: [1] },
-              { note: '10p, in pennies and 2ps', left: [5, 10], tray: [1, 2] },
+              { note: '5p and 10p, in pennies and 2ps', left: [5, 10], tray: [1, 2] },
               { note: '10p and 20p, in any small coins', left: [10, 20], tray: [2, 5, 10] }] },
-    { id: 'which-more', name: 'Which is worth more?', skill: 'Comparing coins', kind: 'more', gateNeed: 9,
+    { id: 'which-more', name: 'Which is worth more?', skill: 'Comparing coins', kind: 'more', gateNeed: 9, sidetrackable: true,
       intro: 'A small coin can be worth more than a big one.',
       show: [{ t: 'break', c: 2, say: 'This 2p is a big coin. It is worth 2 pennies.' }, { t: 'break', c: 5, say: 'This 5p is a small coin. It is worth 5 pennies.' }, { t: 'row', c: [2, 5], win: 5, say: 'So 5p is worth more.' }],
       steps: [{ note: 'far apart', pairs: [[1, 10], [2, 50], [1, 100], [5, 50], [2, 200], [1, 20]] },
@@ -118,85 +120,101 @@
       steps: [{ note: 'coins with words, not numbers', face: 'w', pool: [1, 2, 5, 10, 20, 50], n: 3 },
               { note: 'the head side, very different coins', face: 'h', sets: [[1, 50, 100], [2, 5, 200], [2, 20, 100], [1, 10, 50]] },
               { note: 'the head side, coins that look alike', face: 'h', sets: [[1, 2, 10], [5, 10, 20], [20, 50, 10], [100, 200, 50]] }] },
-    { id: 'count-same', name: 'Count in 2s, 5s and 10s', skill: 'Counting coins', kind: 'count', branch: 'coin-count',
+    { id: 'meet-notes', name: 'Meet the notes', skill: 'Recognising UK notes', kind: 'find', sidetrackable: true, noJump: true,
+      intro: 'Paper money is called notes. Notes are worth more than coins.',
+      show: [{ t: 'names', c: [500, 1000, 2000], say: '' }],
+      steps: [{ note: '£5, £10 and £20', pool: [500, 1000, 2000], n: 3 }, { note: 'the £50 as well', pool: [500, 1000, 2000, 5000], n: 4 }, { note: 'notes and coins mixed up', pool: [100, 200, 500, 1000, 2000, 5000], n: 4 }] },
+    { id: 'meet-card', name: 'Meet the bank card', skill: 'Using a bank card', kind: 'place', sidetrackable: true, noJump: true,
+      intro: 'A bank card pays too. You touch it on the card reader.',
+      show: [{ t: 'cardpic', say: 'This is a bank card. It can pay, just like coins.' }, { t: 'tapin', say: 'I touch the card on the reader. It says Approved. That means it has paid.' }],
+      steps: [{ note: 'card or coin: where does it go?', places: ['reader', 'moneybox'] }, { note: 'card, coin or note', places: ['reader', 'moneybox', 'till'] }, { note: 'has the card paid?', kind: 'paid' }] },
+    /* ---- Main path 2. Is it enough? Counting to ten is all he needs ---- */
+    { id: 'whole-pounds', name: 'Pay in pounds', skill: 'Paying in pounds', kind: 'next',
+      intro: 'Count out one pound coin for each pound.',
+      show: [{ t: 'tag', price: 300, item: 'juice', say: 'This costs £3.' }, { t: 'pounds', c: [100, 100, 100], say: 'So I count three pound coins.', count: true }],
+      steps: [{ note: 'up to £3, places shown', whole: true, slots: true, lo: 1, hi: 3, tray: [100] }, { note: 'up to £5', whole: true, lo: 2, hi: 5, tray: [100] }, { note: 'up to £10', whole: true, lo: 4, hi: 10, tray: [100] }] },
+    { id: 'enough', name: 'Have I got enough?', skill: 'Having enough money', kind: 'enough', gateNeed: 9, sidetrackable: true, noJump: true,
+      intro: 'You can buy it if you have enough money.',
+      show: [{ t: 'reach', c: [100, 100, 100], price: 200, say: 'My money goes past the price. I have enough.' }, { t: 'reach', c: [100, 100], price: 300, say: 'My money stops before the price. Not enough.' }],
+      steps: [{ note: 'whole pounds', have: [1, 5], pence: false }, { note: 'prices like £2.40', have: [1, 6], pence: true }, { note: 'with notes, up to £25', notes: true, pence: true }] },
+    { id: 'next-pound', name: 'Give the next pound', skill: 'Paying with the next pound', kind: 'next', noJump: true, encompasses: ['whole-pounds', 'enough'],
+      intro: 'Count the pounds, then give one more. You get change.',
+      show: [{ t: 'tag', price: 240, item: 'bread', part: 'pence', say: 'This costs £2 and a bit more.' }, { t: 'reach', c: [100, 100], price: 240, say: '£2 is not enough.' }, { t: 'reach', c: [100, 100, 100], price: 240, say: 'So I give one more pound. £3 is enough, and the shop gives me change.' }],
+      steps: [{ note: 'up to £4, places shown', slots: true, lo: 1, hi: 3, tray: [100] }, { note: 'up to £6', lo: 2, hi: 5, tray: [100] }, { note: 'up to £10', lo: 3, hi: 9, tray: [100] }] },
+    { id: 'note-enough', name: 'Which note is enough?', skill: 'Choosing a note', kind: 'find', sidetrackable: true, noJump: true,
+      intro: 'Give a note that is more than the price. You get change.',
+      show: [{ t: 'reach', c: [500], price: 640, say: 'This costs more than £5. A £5 note is not enough.' }, { t: 'reach', c: [1000], price: 640, say: 'A £10 note is enough.' }],
+      steps: [{ note: '£5 or £10, whole pounds', pool: [500, 1000], n: 2, cover: true, by: 100 }, { note: '£5, £10 or £20', pool: [500, 1000, 2000], n: 3, cover: true, by: 50 }, { note: 'the £50 as well', pool: [500, 1000, 2000, 5000], n: 4, cover: true, by: 5 }] },
+    /* ---- Main path 3. Pay in a shop ---- */
+    { id: 'price-tags', name: 'Read the price tag', skill: 'Reading £ and p', kind: 'pay', noJump: true, sidetrackable: true,
+      intro: 'Before the dot is pounds. After the dot is pence.',
+      show: [{ t: 'tag', price: 250, item: 'notebook', part: 'pounds', say: 'Before the dot: 2 pounds.' }, { t: 'tag', price: 250, item: 'notebook', part: 'pence', say: 'After the dot: 50 pence.' }, { t: 'tag', price: 205, item: 'notebook', part: 'pence', say: 'Zero five is only 5 pence.' }],
+      steps: [{ note: 'like £2.50: one coin for each part', list: [110, 120, 150, 210, 220, 250], tray: [10, 20, 50, 100, 200], total: true, parts: true }, { note: 'like £2.05: look out for the zero', list: [101, 102, 105, 201, 202, 205, 220, 150], tray: [1, 2, 5, 10, 20, 50, 100, 200], total: true, parts: true }, { note: 'up to £7.50, with a £5 note', list: [320, 350, 305, 520, 550, 505, 610, 650, 720, 750], tray: [5, 10, 20, 50, 100, 200, 500], total: true, parts: true }] },
+    { id: 'basket', name: 'Pay for your basket', skill: 'Paying for a basket', kind: 'till', noJump: true, encompasses: ['next-pound'],
+      intro: 'The till adds the prices for you. Look at the total, then pay.',
+      show: [{ t: 'receipt', prices: [120, 250], items: ['apple', 'milk'], upto: 1, say: 'I scan my things. Each price goes on the list.' }, { t: 'receipt', prices: [120, 250], items: ['apple', 'milk'], say: 'The till adds them up. I look at the total.' }],
+      steps: [{ note: '2 things, pay with pounds', n: 2, lo: 70, hi: 330, by: 10, max: 650 }, { note: '2 things, choose a note', n: 2, lo: 150, hi: 900, by: 10, max: 1950, notes: [500, 1000, 2000] }, { note: '3 things, choose a note', n: 3, lo: 100, hi: 1100, by: 5, max: 4900, notes: [1000, 2000, 5000] }] },
+    { id: 'budget', name: 'Shop with a budget', skill: 'Keeping to a budget', kind: 'budget', noJump: true,
+      intro: 'A budget is the most you can spend.',
+      show: [{ t: 'budget', max: 500, prices: [200, 150], say: 'I have £5. £2 and £1.50 is £3.50. That is fine.' }],
+      steps: [{ note: 'choose 2, till shown', max: [500], need: 2, by: 50, till: true }, { note: 'choose 3, till shown', max: [1000], need: 3, by: 50, till: true }, { note: 'choose 3, prices like £2.85', max: [1000, 1500], need: 3, by: 5, till: true }] },
+    { id: 'card', name: 'Pay by card', skill: 'Paying by card', kind: 'card', noJump: true, sidetrackable: true, encompasses: ['meet-card'],
+      intro: 'A card spends the real money in your bank. Every tap takes some away.',
+      show: [{ t: 'blocks', from: 500, spent: 0, say: 'There is £5 in the bank.' }, { t: 'blocks', from: 500, spent: 200, say: 'I tap and pay £2. That money has gone from the bank.' }],
+      steps: [{ note: 'up to £5 in the bank', from: [300, 400, 500] }, { note: 'up to £10 in the bank', from: [700, 800, 900, 1000] }, { note: 'is there enough in the bank?', kind: 'cardok' }] },
+    { id: 'best-buy', name: 'Which is the better buy?', skill: 'Better value', kind: 'deal', gateNeed: 9, noJump: true, sidetrackable: true,
+      intro: 'The shelf label tells you the price for just one. The lower one is better value.',
+      show: [{ t: 'deal', n: 2, price: 200, item: 'apple', say: 'Two apples for £2. The label says £1 each.' }],
+      steps: [{ note: 'packs of 2', packs: [2], unit: [40, 200], by: 10 }, { note: 'packs of 2, 5 and 10', packs: [2, 5, 10], unit: [20, 150], by: 10 }, { note: 'two packs to compare', packs: [2, 4, 5, 10], unit: [20, 150], by: 5, both: true }] },
+    /* ---- Side path: coin sums, to a pound and past it ---- */
+    { id: 'count-same', name: 'Count in 2s, 5s and 10s', skill: 'Counting coins', side: true, kind: 'count', branch: 'coin-count',
       intro: 'Each coin is a jump. Jump and count.',
       show: [{ t: 'track', c: [2, 2, 2], say: 'Each 2p is a jump of 2.', count: true }, { t: 'track', c: [10, 10, 10], say: 'Each 10p is a jump of 10.', count: true }],
       steps: [{ note: 'jumps shown', same: [2, 5, 10], lo: 2, hi: 4, help: 2 }, { note: 'coins only', same: [2, 5, 10], lo: 3, hi: 5, help: 0 }, { note: '20ps too', same: [2, 5, 10, 20], lo: 3, hi: 6, help: 0 }] },
-    { id: 'count-small', name: 'Count coins to 20p', skill: 'Counting coins', kind: 'count', encompasses: ['count-same'],
+    { id: 'count-small', name: 'Count coins to 20p', skill: 'Counting coins', side: true, kind: 'count', encompasses: ['count-same'],
       intro: 'Start with the biggest coin and count on.',
-      show: [{ t: 'track', c: [10, 5, 2], say: 'Start with the biggest coin, then count on.', count: true }],
+      show: [{ t: 'track', c: [10, 5, 2], say: 'I start with the biggest coin. Then I count on.', count: true }],
       steps: [{ note: 'up to 10p, jumps shown', pool: [1, 2, 5], lo: 4, hi: 10, max: 3, help: 2 },
               { note: 'up to 20p, coins in order', pool: [1, 2, 5, 10], lo: 8, hi: 20, max: 4, help: 0 },
               { note: 'up to 20p, coins mixed up', pool: [1, 2, 5, 10], lo: 8, hi: 20, max: 5, help: 0, mixed: true }] },
-    { id: 'pay-exact', name: 'Pay the price', skill: 'Paying exact amounts', kind: 'pay', encompasses: ['coin-worth'],
+    { id: 'pay-exact', name: 'Pay the price', skill: 'Paying exact amounts', side: true, kind: 'pay', encompasses: ['coin-worth'],
       intro: 'The price tag tells you how much money to give.',
       show: [{ t: 'tag', price: 7, item: 'sticker', say: 'The price tag says 7p.' }, { t: 'track', c: [5, 2], say: 'A 5p and a 2p make 7p.', count: true }],
       steps: [{ note: 'up to 10p, total shown', tray: [1, 2, 5], lo: 3, hi: 10, total: true },
               { note: 'up to 20p, total shown', tray: [1, 2, 5, 10], lo: 6, hi: 20, total: true },
               { note: 'up to 20p, he keeps count', tray: [1, 2, 5, 10], lo: 6, hi: 20 }] },
-    /* ---- Year 2: up to a pound and past it ---- */
-    { id: 'same-amount', name: 'Make it another way', skill: 'Making the same amount', kind: 'same', noJump: true,
+    { id: 'same-amount', name: 'Make it another way', skill: 'Making the same amount', side: true, kind: 'same', noJump: true,
       intro: 'Different coins can make the same money.',
       show: [{ t: 'track', c: [10], say: 'Here is 10p.' }, { t: 'tracks', a: [10], b: [5, 5], say: 'Two 5ps are the same as one 10p.' }],
       steps: [{ note: '5p and 10p', targets: [5, 10], tray: [1, 2, 5, 10], total: true }, { note: '20p', targets: [10, 20], tray: [2, 5, 10, 20], total: true }, { note: '50p', targets: [20, 50], tray: [5, 10, 20, 50] }] },
-    { id: 'make-pound', name: 'Make £1', skill: 'Making £1', kind: 'pound', noJump: true,
+    { id: 'make-pound', name: 'Make £1', skill: 'Making £1', side: true, kind: 'pound', noJump: true,
       intro: '100 pennies make one pound.',
       show: [{ t: 'track', c: [100], say: 'One pound is the same as 100p.' }, { t: 'tracks', a: [100], b: [50, 50], say: 'Two 50ps make one pound.' }, { t: 'tracks', a: [100], b: [20, 20, 20, 20, 20], say: 'Five 20ps make one pound.' }],
       steps: [{ note: 'finish it with 10ps and 20ps', start: [[50, 20], [50, 20, 20], [50, 10], [50, 10, 20]], tray: [10, 20], total: true },
               { note: '10p, 20p and 50p', start: [[20], [50], [20, 20], [10, 20], [10]], tray: [10, 20, 50], total: true },
               { note: 'with 5ps, he keeps count', start: [[50, 5], [20, 5], [20, 20, 5], [50, 20, 5]], tray: [5, 10, 20, 50] }] },
-    { id: 'count-pound', name: 'Count up to £2', skill: 'Counting to £2', kind: 'count', encompasses: ['count-small', 'make-pound'], noJump: true,
+    { id: 'count-pound', name: 'Count up to £2', skill: 'Counting to £2', side: true, kind: 'count', encompasses: ['count-small', 'make-pound'], noJump: true,
       intro: 'Remember: 100p is the same as £1.',
-      show: [{ t: 'track', c: [50, 20, 10], say: 'Biggest first, then count on.', count: true }, { t: 'track', c: [100, 20, 5], say: 'Pounds first, then the pence.', count: true }],
+      show: [{ t: 'track', c: [50, 20, 10], say: 'I start with the biggest coin. Then I count on.', count: true }, { t: 'track', c: [100, 20, 5], say: 'Pounds first, then the pence.', count: true }],
       steps: [{ note: 'silver coins up to £1', pool: [10, 20, 50], lo: 30, hi: 100, max: 4, help: 2 }, { note: 'up to £1.50', pool: [5, 10, 20, 50, 100], lo: 60, hi: 150, max: 4, help: 0 }, { note: 'up to £2, mixed up', pool: [5, 10, 20, 50, 100], lo: 105, hi: 195, max: 5, help: 0, mixed: true }] },
-    { id: 'pay-pound', name: 'Shop up to £2', skill: 'Shopping to £2', kind: 'pay', encompasses: ['pay-exact'], noJump: true,
+    { id: 'pay-pound', name: 'Shop up to £2', skill: 'Shopping to £2', side: true, kind: 'pay', encompasses: ['pay-exact'], noJump: true,
       intro: 'Use £1 and pence coins to pay for the item.',
       show: [{ t: 'tag', price: 130, item: 'juice', say: 'This costs one pound and 30p.' }, { t: 'track', c: [100, 20, 10], say: 'One pound, then 30p more.', count: true }],
       steps: [{ note: 'up to 95p', tray: [5, 10, 20, 50], lo: 30, hi: 95, by: 5, total: true }, { note: 'up to £1.50', tray: [5, 10, 20, 50, 100], lo: 105, hi: 150, by: 5, total: true }, { note: 'up to £2, he keeps count', tray: [5, 10, 20, 50, 100], lo: 105, hi: 195, by: 5 }] },
-    { id: 'enough', name: 'Have I got enough?', skill: 'Having enough money', kind: 'enough', gateNeed: 9, sidetrackable: true,
-      intro: 'You can buy it if you have enough money.',
-      show: [{ t: 'reach', c: [10, 10], price: 15, say: 'My coins go past the price. I have enough.' }, { t: 'reach', c: [10, 5], price: 25, say: 'My coins stop before the price. Not enough.' }],
-      steps: [{ note: 'up to 50p, far apart', pool: [5, 10, 20], price: [10, 50], by: 5, gap: [15, 25] }, { note: 'up to £2, closer', pool: [10, 20, 50, 100], price: [50, 195], by: 5, gap: [10, 25] }, { note: 'very close, or exactly enough', pool: [5, 10, 20, 50, 100], price: [40, 195], by: 5, gap: [0, 5] }] },
-    { id: 'meet-notes', name: 'Meet the notes', skill: 'Recognising UK notes', kind: 'find', sidetrackable: true, noJump: true,
-      intro: 'Paper money is called notes. Notes are worth more than coins.',
-      show: [{ t: 'names', c: [500, 1000, 2000], say: '' }],
-      steps: [{ note: '£5, £10 and £20', pool: [500, 1000, 2000], n: 3 }, { note: 'the £50 as well', pool: [500, 1000, 2000, 5000], n: 4 }, { note: 'which note is enough?', pool: [500, 1000, 2000], n: 3, cover: true }] },
-    /* ---- Year 3: change ---- */
-    { id: 'next-pound', name: 'Give the next pound', skill: 'Paying with the next pound', kind: 'next', noJump: true,
-      intro: 'No exact coins? Give enough pounds, and you get change.',
-      show: [{ t: 'reach', c: [100, 100], price: 240, say: '£2 is not enough for £2.40.' }, { t: 'reach', c: [100, 100, 100], price: 240, say: '£3 is enough. The shop gives you change.' }],
-      steps: [{ note: 'up to £3', lo: 1, hi: 2, tray: [100] }, { note: 'up to £5', lo: 2, hi: 4, tray: [100, 200] }, { note: 'up to £10, with a £5 note', lo: 4, hi: 9, tray: [100, 200, 500] }] },
-    { id: 'change', name: 'Give the right change', skill: 'Giving change', kind: 'change', fluent: true, noJump: true,
+    /* ---- Side path: change, totals and sales ---- */
+    { id: 'change', name: 'Give the right change', skill: 'Giving change', side: true, kind: 'change', fluent: true, noJump: true,
       intro: 'Count up from the price to the money you gave.',
       show: [{ t: 'gap', price: 15, paid: 20, say: 'It costs 15p. I gave 20p.' }, { t: 'gap', price: 15, paid: 20, c: [5], say: 'From 15 up to 20 is 5p. That is my change.' }],
       steps: [{ note: 'from 20p, bar shown', paid: [10, 20], tray: [1, 2, 5], by: 1, bar: true, total: true }, { note: 'from 50p or £1, bar shown', paid: [50, 100], tray: [5, 10, 20], by: 5, bar: true, total: true }, { note: 'from £1 or £2, no bar', paid: [100, 200], tray: [5, 10, 20, 50], by: 5 }] },
-    /* ---- Year 4: £ and p together ---- */
-    { id: 'price-tags', name: 'Read the price tag', skill: 'Reading £ and p', kind: 'pay', noJump: true, encompasses: ['pay-pound'],
-      intro: 'Before the dot is pounds. After the dot is pence.',
-      show: [{ t: 'tag', price: 250, item: 'notebook', part: 'pounds', say: 'Before the dot: 2 pounds.' }, { t: 'tag', price: 250, item: 'notebook', part: 'pence', say: 'After the dot: 50 pence.' }, { t: 'tag', price: 205, item: 'notebook', part: 'pence', say: 'Look here: zero five is only 5 pence.' }],
-      steps: [{ note: 'like £2.50', list: [220, 250, 310, 350, 420, 270, 330], tray: [10, 20, 50, 100, 200], total: true }, { note: 'like £2.05', list: [205, 305, 402, 201, 105, 310, 250], tray: [1, 2, 5, 10, 50, 100, 200], total: true }, { note: 'any price up to £10, he keeps count', list: [625, 705, 550, 810, 995, 460, 304, 865], tray: [2, 5, 10, 20, 50, 100, 200, 500] }] },
-    { id: 'basket', name: 'Two things in the basket', skill: 'Adding prices', kind: 'basket', noJump: true,
+    { id: 'add-prices', name: 'Add the prices', skill: 'Adding prices', side: true, kind: 'basket', noJump: true,
       intro: 'Add the prices to find the total.',
-      show: [{ t: 'basket', prices: [120, 50], say: 'Add the pounds, then add the pence.' }],
+      show: [{ t: 'basket', prices: [120, 50], say: 'I add the pounds. Then I add the pence.' }],
       steps: [{ note: 'pence stay under £1', n: 2, lo: 100, hi: 350, by: 10, cross: false }, { note: 'pence make another pound', n: 2, lo: 120, hi: 480, by: 10, cross: true }, { note: '3 things', n: 3, lo: 50, hi: 350, by: 10 }] },
-    { id: 'change-note', name: 'Change from a note', skill: 'Giving change', kind: 'change', fluent: true, noJump: true, encompasses: ['change'],
+    { id: 'change-note', name: 'Change from a note', skill: 'Giving change', side: true, kind: 'change', fluent: true, noJump: true, encompasses: ['change'],
       intro: 'Count up to the next pound first, then count the pounds.',
-      show: [{ t: 'gap', price: 380, paid: 500, c: [20], say: 'First count up to the next pound: 20p.' }, { t: 'gap', price: 380, paid: 500, c: [20, 100], say: 'Then the pounds: one pound more. £1.20 change.' }],
+      show: [{ t: 'gap', price: 380, paid: 500, c: [20], say: 'First I count up to the next pound: 20p.' }, { t: 'gap', price: 380, paid: 500, c: [20, 100], say: 'Then the pounds: one pound more. £1.20 change.' }],
       steps: [{ note: 'from £5, bar shown', paid: [500], tray: [10, 20, 50, 100, 200], by: 10, bar: true, total: true }, { note: 'from £10, bar shown', paid: [1000], tray: [10, 20, 50, 100, 200, 500], by: 10, bar: true, total: true }, { note: 'from £5, £10 or £20, no bar', paid: [500, 1000, 2000], tray: [5, 10, 20, 50, 100, 200, 500, 1000], by: 5 }] },
-    /* ---- Year 5 and 6: money in real life ---- */
-    { id: 'budget', name: 'Shop with a budget', skill: 'Keeping to a budget', kind: 'budget', noJump: true,
-      intro: 'A budget is the most you can spend.',
-      show: [{ t: 'budget', max: 500, prices: [200, 150], say: 'I have £5. £2 and £1.50 is £3.50. That is fine.' }],
-      steps: [{ note: 'choose 2, till shown', max: [500], need: 2, by: 50, till: true }, { note: 'choose 3, till shown', max: [1000], need: 3, by: 50, till: true }, { note: 'choose 3, he keeps count', max: [1000, 1500], need: 3, by: 50 }] },
-    { id: 'card', name: 'Pay by card', skill: 'Paying by card', kind: 'card', noJump: true, sidetrackable: true,
-      intro: 'A card spends the real money in your bank. Every tap takes some away.',
-      show: [{ t: 'card', from: 2000, price: 500, say: 'There is £20 in the bank. I tap and pay £5.' }, { t: 'card', from: 2000, price: 500, done: true, say: 'Now there is £15 left.' }],
-      steps: [{ note: 'whole pounds', from: [1000, 2000], by: 100 }, { note: 'pounds and 50p', from: [1000, 2000], by: 50 }, { note: 'any 10p, up to £50', from: [2000, 3000, 5000], by: 10 }] },
-    { id: 'best-buy', name: 'Which is the better buy?', skill: 'Better value', kind: 'deal', gateNeed: 9, noJump: true, sidetrackable: true,
-      intro: 'Find the price of just one. The lower price is better value.',
-      show: [{ t: 'deal', n: 2, price: 200, item: 'apple', say: 'Two apples for £2. That is £1 for each one.' }],
-      steps: [{ note: 'packs of 2', packs: [2], unit: [40, 200], by: 10 }, { note: 'packs of 2, 5 and 10', packs: [2, 5, 10], unit: [20, 150], by: 10 }, { note: 'two packs to compare', packs: [2, 4, 5, 10], unit: [20, 150], by: 5, both: true }] },
-    { id: 'percent-off', name: 'Money off in a sale', skill: 'Money off', kind: 'off', fluent: true, noJump: true,
+    { id: 'percent-off', name: 'Money off in a sale', skill: 'Money off', side: true, kind: 'off', fluent: true, noJump: true,
       intro: 'In a sale, you pay less. 50% off means half price.',
       show: [{ t: 'off', price: 1000, pct: 50, say: '50% off £10. Half of £10 is £5.' }, { t: 'off', price: 1000, pct: 10, say: '10% off £10. One tenth of £10 is £1. So it costs £9.' }],
       steps: [{ note: '50% off', pct: [50], by: 200 }, { note: '10% and 50% off', pct: [10, 50], by: 200 }, { note: '10%, 20%, 25% and 50% off', pct: [10, 20, 25, 50], by: 400 }] }
@@ -232,11 +250,11 @@
       else { c = pick(sp.pool, r); set = shuffle([c].concat(shuffle(sp.pool.filter(function (v) { return v !== c; }), r).slice(0, sp.n - 1)), r); }
       var k = coinByValue(c);
       if (sp.cover) {
-        var below = c === 500 ? 100 : c / 2, p = price(below + 50, c - 50, 50, r);
+        var g = sp.by || 50, lower = sp.pool.filter(function (v) { return v < c; }), p = price(lower.length ? Math.max.apply(null, lower) + g : 200, c - g, g, r);
         set = sp.pool.slice();
         return { coins: set, answer: c, face: face, item: itemFor(p, r), price: p, prompt: 'It costs ' + fm(p) + '. Which note is just enough?', tip: 'Find the smallest note that is more than ' + fm(p) + '.' };
       }
-      return { coins: set, answer: c, face: face, prompt: 'Find the ' + k.label + (c >= 500 ? ' note.' : ' coin.'), tip: c >= 500 ? 'Look for the ' + k.colour + ' note.' : k.desc };
+      return { coins: set, answer: c, face: face, queen: face === 'h' && rnd(r) < 0.5, prompt: 'Find the ' + k.label + (c >= 500 ? ' note.' : ' coin.'), tip: c >= 500 ? 'Look for the ' + k.colour + ' note.' : k.desc };
     },
     sort: function (sp, r) {
       var cs = [], key = function (v) { return coinByValue(v)[sp.by]; };
@@ -267,8 +285,8 @@
     },
     pay: function (sp, r) {
       var p = sp.list ? pick(sp.list, r) : price(sp.lo, sp.hi, sp.by || 1, r), it = itemFor(p, r);
-      return { target: p, answer: p, item: it, price: p, trayCoins: sp.tray, start: [], showTotal: !!sp.total, world: pick(['shop', 'machine'], r),
-        prompt: 'Pay ' + fm(p) + ' for ' + it.name + '.', tip: 'Start with the biggest coin that fits in ' + fm(p) + '.' };
+      return { target: p, answer: p, item: it, price: p, trayCoins: sp.tray, start: [], showTotal: !!sp.total, world: sp.parts ? 'shop' : pick(['shop', 'machine'], r),
+        prompt: 'Pay ' + fm(p) + ' for ' + it.name + '.', tip: sp.parts ? 'First the pounds, before the dot. Then the pence, after the dot.' : 'Start with the biggest coin that fits in ' + fm(p) + '.' };
     },
     same: function (sp, r) {
       var t = pick(sp.targets, r), first = rnd(r) < 0.6 ? [t] : fewest(t, sp.tray.filter(function (v) { return v < t; }));
@@ -279,17 +297,41 @@
       var st = pick(sp.start, r);
       return { target: 100, answer: 100, start: st, trayCoins: sp.tray, showTotal: !!sp.total, prompt: 'Add coins to make £1.', tip: 'You have ' + fm(sum(st)) + '. Count on to 100p.' };
     },
+    // what he has is always shown as a number too, so this is about "is it enough?", never about adding
     enough: function (sp, r) {
-      var yes = rnd(r) < 0.5, p = price(sp.price[0], sp.price[1], sp.by, r), g = price(Math.max(yes ? 0 : sp.by, sp.gap[0]), sp.gap[1], sp.by, r);
-      var have = yes ? p + g : p - g;
-      if (have < sp.by) { have = p + g; yes = true; }
-      return { coins: fewest(have, sp.pool.indexOf(5) < 0 ? sp.pool.concat(5) : sp.pool), have: have, price: p, item: itemFor(p, r), answer: yes ? 1 : 0,
-        prompt: 'It costs ' + fm(p) + '. Have you got enough?', tip: 'Count your coins. Is it ' + fm(p) + ' or more?' };
+      var yes = rnd(r) < 0.5, cs, have, p, bit = sp.pence ? pick([20, 40, 50, 60, 80, 99], r) : 0;
+      if (sp.notes) { cs = pick([[500], [1000], [2000], [500, 200], [1000, 200], [1000, 500], [2000, 500]], r); have = sum(cs); }
+      else { var n = int(yes ? Math.max(2, sp.have[0]) : sp.have[0], sp.have[1], r); cs = []; while (cs.length < n) cs.push(100); have = n * 100; }
+      if (yes) p = bit ? have - 100 * int(1, Math.min(2, have / 100), r) + bit : have - 100 * int(0, Math.min(2, have / 100 - 1), r);
+      else p = have + (bit ? bit + 100 * int(0, 1, r) : 100 * int(1, 2, r));
+      return { coins: cs, have: have, price: p, item: itemFor(p, r), answer: yes ? 1 : 0,
+        prompt: 'It costs ' + fm(p) + '. Have you got enough?', tip: 'You have ' + fm(have) + '. Is that ' + fm(p) + ' or more?' };
     },
+    // whole: a price like £3, one coin for each pound. Otherwise the next pound: count the pounds, then one more.
     next: function (sp, r) {
-      var w = int(sp.lo, sp.hi, r), p = w * 100 + pick([20, 35, 40, 50, 60, 75, 80, 99], r);
-      return { target: (w + 1) * 100, answer: (w + 1) * 100, price: p, item: itemFor(p, r), trayCoins: sp.tray, start: [], showTotal: true, world: 'shop',
-        prompt: 'It costs ' + fm(p) + '. Give just enough pounds.', tip: fm(w * 100) + ' is not enough. One more pound is.' };
+      var w = int(sp.lo, sp.hi, r), p = w * 100 + (sp.whole ? 0 : pick([20, 35, 40, 50, 60, 75, 80, 99], r)), t = (sp.whole ? w : w + 1) * 100;
+      return { target: t, answer: t, price: p, whole: !!sp.whole, slots: !!sp.slots, item: itemFor(p, r), trayCoins: sp.tray, start: [], showTotal: true, world: 'shop',
+        prompt: 'It costs ' + fm(p) + (sp.whole ? '. Count out the pounds.' : '. Give the next pound.'), tip: sp.whole ? 'Count one coin for each pound. Stop at ' + fm(p) + '.' : 'Count ' + fm(w * 100) + '. Then give one more pound.' };
+    },
+    // a bank card, a coin or a note: where does it go?
+    place: function (sp, r) {
+      var a = pick(sp.places, r), held = { reader: 'card', moneybox: 'coin', till: 'note' }[a], v = held === 'coin' ? pick([10, 20, 50, 100, 200], r) : (held === 'note' ? pick([500, 1000, 2000], r) : 0);
+      return { answer: a, held: held, coin: v, places: shuffle(sp.places, r), prompt: 'Where does the ' + held + ' go?',
+        tip: held === 'card' ? 'You touch a card on the card reader.' : (held === 'coin' ? 'A coin drops into the slot of the money box.' : 'You give a note to the shop. It goes in the till.') };
+    },
+    paid: function (sp, r) {
+      var k = pick(['Approved', 'Approved', 'Declined', 'Tap card'], r), p = 100 * int(2, 12, r);
+      return { screen: k, price: p, answer: k === 'Approved' ? 1 : 0, prompt: 'Look at the card reader. Has it paid?', tip: k === 'Approved' ? 'Approved with a tick means yes, it has paid.' : (k === 'Declined' ? 'Declined with a cross means no. It has not paid.' : 'It is still waiting for the card.') };
+    },
+    // things from the basket: he scans each one, the till adds them up, he pays the total
+    till: function (sp, r) {
+      var ps, s, t = 0;
+      do { ps = []; for (var i = 0; i < sp.n; i++) ps.push(price(sp.lo, sp.hi, sp.by, r)); s = sum(ps); } while (++t < 300 && (s > sp.max || s < 150 || s % 100 === 0));
+      var used = [], its = ps.map(function (p) { var x = itemFor(p, r, used); used.push(x.id); return x; });
+      var o = { prices: ps, items: its, price: s, prompt: 'Scan your things.' };
+      if (sp.notes) { o.notes = sp.notes; o.answer = sp.notes.filter(function (v) { return v > s; })[0]; o.pay = 'It is ' + fm(s) + ' altogether. Which note is just enough?'; o.tip = 'Find the smallest note that is more than ' + fm(s) + '.'; }
+      else { o.target = o.answer = Math.ceil(s / 100) * 100; o.trayCoins = [100]; o.start = []; o.showTotal = true; o.pay = 'It is ' + fm(s) + ' altogether. Give the next pound.'; o.tip = 'Count ' + fm(o.target - 100) + '. Then give one more pound.'; }
+      return o;
     },
     change: function (sp, r) {
       var paid = pick(sp.paid, r), p = sp.by === 1 ? int(paid === 10 ? 3 : 11, paid - 2, r) : price(paid * 0.3, paid - sp.by * 2, sp.by, r);
@@ -313,10 +355,15 @@
       return { max: max, need: sp.need, till: !!sp.till, answer: max, shelf: ps.map(function (p) { var x = itemFor(p, r, used); used.push(x.id); return { item: x, price: p }; }),
         prompt: 'You have ' + fm(max) + '. Choose ' + sp.need + ' things you can buy.', tip: 'Add up the prices. Stay at ' + fm(max) + ' or less.' };
     },
+    // the bank is shown as pound coins: a tap takes some away, and he counts what is left
     card: function (sp, r) {
-      var from = pick(sp.from, r), p = price(from * 0.15, from * 0.85, sp.by, r), left = from - p;
-      return { from: from, price: p, item: itemFor(p, r), answer: left, choices: choices(left, [left + 100, left - 100, p, left + (sp.by < 100 ? sp.by : 200)], 4, r),
-        prompt: 'You had ' + fm(from) + '. You paid ' + fm(p) + ' by card. How much is left?', tip: 'Take ' + fm(p) + ' away from ' + fm(from) + '.' };
+      var from = pick(sp.from, r), p = 100 * int(1, Math.min(6, from / 100 - 1), r), left = from - p;
+      return { from: from, price: p, item: itemFor(p, r), answer: left, choices: shuffle([left].concat(shuffle([left + 100, left - 100, left + 200, left - 200, left + 300, from].filter(function (v, i, a) { return v > 0 && a.indexOf(v) === i; }), r).slice(0, 3)), r),
+        prompt: 'It costs ' + fm(p) + '. Tap the card to pay.', then: 'How much is left in the bank?', tip: 'Count the pounds that are still in the bank.' };
+    },
+    cardok: function (sp, r) {
+      var yes = rnd(r) < 0.5, from = pick([500, 800, 1000, 1200, 1500, 2000], r), p = yes ? price(200, from - 50, 50, r) : price(from + 50, from + 800, 50, r);
+      return { from: from, price: p, item: itemFor(p, r), answer: yes ? 1 : 0, prompt: 'It costs ' + fm(p) + '. Is there enough in the bank?', tip: 'There is ' + fm(from) + ' in the bank. Is that ' + fm(p) + ' or more?' };
     },
     deal: function (sp, r) {
       var it = pick(ITEMS.filter(function (i) { return /apple|banana|cookie|pencil|balloon|juice/.test(i.id); }), r), n = pick(sp.packs, r), u = price(sp.unit[0], sp.unit[1], sp.by, r);
@@ -325,7 +372,7 @@
       if (u2 === u) u2 = u + sp.by;
       var deals = [{ n: n, price: n * u, unit: u }, { n: n2, price: n2 * u2, unit: u2 }];
       if (rnd(r) < 0.5) deals.reverse();
-      return { item: it, deals: deals, answer: deals[0].unit < deals[1].unit ? 0 : 1, prompt: 'Which is the better buy?', tip: 'Find the price of one. Share the price by how many there are.' };
+      return { item: it, deals: deals, answer: deals[0].unit < deals[1].unit ? 0 : 1, prompt: 'Which is the better buy?', tip: 'Look at the price for one. Lower is better.' };
     },
     off: function (sp, r) {
       var pc = pick(sp.pct, r), p = price(400, 4000, sp.by, r), cut = p * pc / 100, now = p - cut;
@@ -337,9 +384,9 @@
 
   function makeItem(si, step, r) {
     var st = STAGES[Math.max(0, Math.min(STAGES.length - 1, si | 0))], sp = st.steps[Math.max(0, Math.min(st.steps.length - 1, step | 0))];
-    var it = MAKE[st.kind](sp, r);
-    it.stageId = st.id; it.kind = st.kind; it.skill = st.skill;
-    it.key = JSON.stringify([it.answer, it.coins, it.coin, it.price, it.left, it.start, it.prices, it.other, it.shelf, it.deals]);
+    var kind = sp.kind || st.kind, it = MAKE[kind](sp, r);
+    it.stageId = st.id; it.kind = kind; it.skill = st.skill;
+    it.key = JSON.stringify([it.answer, it.coins, it.coin, it.price, it.left, it.start, it.prices, it.other, it.shelf, it.deals, it.screen, it.from]);
     return it;
   }
 

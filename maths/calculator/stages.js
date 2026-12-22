@@ -115,6 +115,8 @@
     '×': [(a, b) => a + ' bags. ' + b + ' apples in each bag. How many apples?', (a, b) => a + ' boxes. ' + b + ' pencils in each box. How many pencils?', (a, b) => a + ' tables. ' + b + ' chairs at each table. How many chairs?'],
     '÷': [(a, b) => a + ' sweets shared fairly between ' + b + ' children. How many each?', (a, b) => a + ' cards dealt fairly to ' + b + ' players. How many each?', (a, b) => a + ' eggs put equally into ' + b + ' nests. How many in each nest?']
   };
+  /* the story numbers come from a short list, so every story can be recorded (see words.js) */
+  const STORY_SUMS = { '+': [[3, 2], [6, 3], [5, 7], [8, 6], [9, 4]], '−': [[7, 3], [9, 5], [12, 4], [14, 5], [15, 2]], '×': [[2, 6], [3, 4], [4, 5], [5, 3], [3, 6]], '÷': [[6, 2], [8, 4], [12, 3], [15, 5], [20, 4]] };
   const GOODS = [['apple', 0.45], ['banana', 0.35], ['juice', 1.2], ['bread', 1.35], ['book', 4.5], ['ball', 3.25], ['pencil', 0.6], ['milk', 1.45], ['hat', 6.5], ['cake', 2.75], ['kite', 5.99], ['cup', 2.4]];
 
   /* ---------- the puzzles ---------- */
@@ -196,6 +198,7 @@
       const op = pick(s === 0 ? ['+', '−', '×'] : ['+', '−', '×', '÷']); let a, b;
       if (op === '+') { a = R(3, 9); b = R(2, 8); if (a === b) b++; } else if (op === '−') { a = R(6, 15); b = R(2, 5); } else if (op === '×') { a = R(2, 5); b = R(3, 6); } else { b = R(2, 5); a = b * R(2, 5); }
       if (s < 2) return one(T(a, op, b), { t: 'sum', value: calc(a, op, b), needOp: op, model: K(a, op, b), caps: D(a).concat([null], D(b), ['=']), ask: 'What are the dots doing? Press the sum.', say: 'What are the dots doing? Press the sum.', tip: 'More come: +. Some go: −. The same rows: ×. Shared out: ÷.' }, { play: [a, op, b] });
+      [a, b] = pick(STORY_SUMS[op]);
       const words = pick(STORIES[op])(a, b);
       return one(T(a, op, b), { t: 'sum', value: calc(a, op, b), needOp: op, model: K(a, op, b), words: words, ask: 'Press the sum for this story.', say: words, tip: 'Is it joining, taking away, the same again and again, or sharing?' });
     },

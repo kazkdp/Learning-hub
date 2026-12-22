@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB" data-root="..">
+<html lang="en-GB" data-root=".." data-voice="ollie">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit/kit.css?v=10">
 <link rel="stylesheet" href="../kit/topbar.css?v=1">
+<link rel="stylesheet" href="../kit/turn.css?v=4">
 <style>
   /* ============================================================
      Tallies and Bar Charts. Looks like his maths book: squared paper,
@@ -369,7 +370,7 @@
   .summary p.note-line { margin: 0 0 18px; font-size: 18px; color: var(--ink-soft); }
   .summary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
-  /* ---------- The hub frame: Start / New kind / Next stage / Expert cards, Watch-me banner, pretend finger ---------- */
+  /* ---------- The hub frame: Start / New kind / Next stage / Expert cards, Watch me ---------- */
   .actionbar .stepper { flex: none; padding: 0 6px; }
   .tcard-wrap {
     position: fixed; left: 0; right: 0; bottom: 0; top: var(--bar-h, 64px); z-index: 60;
@@ -390,27 +391,13 @@
   .tcard p { margin: 0; font-size: 19px; }
   .tcard .small { color: var(--ink-soft); font-size: 16px; }
   .tcard .btn-primary { min-width: 220px; min-height: 60px; font-size: 22px; }
-  .demo-banner {
-    position: fixed; left: 50%; transform: translateX(-50%); top: calc(var(--bar-h, 64px) + 10px); z-index: 70;
-    background: #1E40AF; color: #fff; border-radius: 16px; padding: 10px 18px; text-align: center;
-    box-shadow: 0 10px 28px rgba(30, 64, 175, .28); max-width: min(92vw, 520px);
-    display: flex; align-items: center; gap: 14px;
-  }
-  .demo-banner[hidden] { display: none; }
-  .demo-banner b { display: block; font-size: 19px; }
-  .demo-banner small { display: block; font-size: 15px; opacity: .9; }
-  .demo-banner.turn { background: #166534; box-shadow: 0 10px 28px rgba(22, 101, 52, .28); }
-  .demo-banner .btn-primary { background: #fff; color: #166534; min-height: 52px; white-space: nowrap; }
-  .demo-shield { position: fixed; inset: 0; z-index: 65; }
-  .demo-shield[hidden] { display: none; }
-  .finger {
-    position: fixed; z-index: 80; left: -100px; top: -100px; font-size: 44px; line-height: 1; pointer-events: none;
-    transform: translate(-30%, -10%); transition: left .7s ease, top .7s ease, opacity .3s;
-    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .25));
-  }
-  .finger[hidden] { display: none; }
-  .finger.press { transform: translate(-30%, -10%) scale(.85); }
-  @media (prefers-reduced-motion: reduce) { .finger { transition: none; } }
+  /* "Watch me" (kit/turn.css): Ollie waits in the corner of the first panel; the message rests while he shows */
+  .stage { position: relative; }
+  .stage:has(.turn-again:not([hidden])) #left .panel-head { padding-left: 84px; min-height: 80px; box-sizing: border-box; }
+  .turn-again { z-index: 4; }
+  body.turn-on .actionbar { position: static; }
+  body.turn-on .actionbar .msg, body.turn-on #hint-btn { visibility: hidden; }
+  @media (max-width: 600px) { .stage:has(.turn-again:not([hidden])) #left .panel-head { padding-left: 64px; min-height: 62px; } }
   @media (max-height: 560px) { .actionbar .stepper { display: none; } }   /* a phone held sideways: room for the game */
   @media (max-height: 460px) {
     .tcard { padding: 10px 16px; gap: 8px; }
@@ -533,7 +520,7 @@
     </button>
   </header>
 
-  <div class="app">
+  <div class="app turn-room">
     <main class="stage step-1" id="stage">
       <section class="panel" id="left"></section>
       <section class="panel" id="right"></section>
@@ -575,12 +562,6 @@
       <button type="button" class="btn-primary" id="tcardBtn">Start</button>
     </div>
   </div>
-  <div class="demo-shield" id="demoShield" hidden></div>
-  <div class="demo-banner" id="demoBanner" role="status" hidden>
-    <span id="demoText"><b>👀 Watch me – this is a demo</b><small>You don't need to press anything yet</small></span>
-    <button type="button" class="btn-primary" id="turnBtn" hidden>Your turn →</button>
-  </div>
-  <div class="finger" id="finger" aria-hidden="true" hidden>👆</div>
   <dialog class="grown" id="grownups" aria-labelledby="grown-title">
     <div class="grown-head">
       <h2 id="grown-title">👪 For grown-ups</h2>
@@ -593,8 +574,9 @@
 <script src="../kit/stars.js"></script>
 <script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
 <script src="../kit/hub-core.js?v=7"></script>
-<script src="../kit/kit.js?v=23"></script>
-<script src="../kit/curriculum.js?v=33"></script>
+<script src="../kit/kit.js?v=25"></script>
+<script src="../kit/turn.js?v=3"></script>
+<script src="../kit/curriculum.js?v=34"></script>
 <script src="../kit/guard.js?v=1"></script>
 <script src="../kit/ladder.js?v=7"></script>
 <script src="../kit/ollie.js?v=2"></script>
@@ -784,10 +766,22 @@
   }
 
   // Read aloud with the hub's voice (pictures in the text are skipped)
+  // A longer text is said in short, always in the same words, so it can be recorded
+  // (tools/voice-lines/tally-charts.json). The names and numbers are there to see.
+  const SHORT = [
+    [/^The .*(,| and ).* rows don't match the bar chart yet\.$/, "Some rows don't match the bar chart yet."],
+    [/^Count the .* and .* again . one tally mark for each picture\.$/, 'Count them again. One tally mark for each picture.'],
+    [/^The .*(,| and ).* bars don't match your tally chart yet\.$/, "Some bars don't match your tally chart yet."],
+    [/^.* has \d+ in your tally chart\. Colour .*$/, 'Look at the tally chart. Colour the same number of squares.'],
+    [/^Start at the biggest number, .*$/, 'Start at the biggest number. Then count on.'],
+    [/^Count the yellow squares .*$/, 'Count the yellow squares.'],
+    [/^(Everything right first time!|Well done for fixing the rest!|All fixed . well done!).*$/, '$1'],
+    [/^How many (\S+) and (\S+) altogether\?$/, (m, a, b) => `How many ${[a, b].sort().join(' and ')} altogether?`],
+  ];
   function speak(text) {
     if (!text) return;
-    Kit.speak(text
-      .replace(/[\p{Extended_Pictographic}️‍]/gu, '')
+    const plain = text.replace(/[\p{Extended_Pictographic}️‍]/gu, '').replace(/\s+/g, ' ').trim();
+    Kit.speak(SHORT.reduce((t, [a, b]) => t.replace(a, b), plain)
       .replace(/\+1/g, 'plus one')
       .replace(/[–—]/g, ',')
       .replace(/\s+/g, ' ').trim());
@@ -891,12 +885,23 @@
     mistakes: 0, hintTurn: 0, overlay: null,
     session: null,
   };
+  // The copy of Ollie's example gives no star and isn't recorded
+  const award = {
+    win: (...a) => (S.copy ? false : Stars.win(...a)),
+    miss: (...a) => { if (!S.copy) Stars.miss(...a); },
+    last: () => (!S.copy && Stars.lastAward ? Stars.lastAward().stars : 0),
+  };
   const step = () => S.round.steps[S.stepIdx];
   const STEP_LABEL = { tally: 'Count and tally', twist: 'Chart to tally', chart: 'Bar chart', questions: 'Questions' };
 
   const stage = $('#stage'), left = $('#left'), right = $('#right');
   const msgBox = $('#msg'), msgText = $('#msg-text');
   const mainBtn = $('#main-btn'), hintBtn = $('#hint-btn');
+  // "Watch me": Ollie holds the paper hand while it is his turn, then gives it to the child (kit/turn.js)
+  const show = Turn.show({ curtain: '#5A55A8', top: '#F8EBCF' });
+  const againBtn = show.againButton(stage, () => showMeAgain());
+  let resume = null;   // the round to go back to after "Show me again"
+  if (Kit.loadVoicePack) Kit.loadVoicePack(Kit.url('maths/tally-charts/audio'));
   const soundBtn = $('#sound-btn');
   const stackedMQ = window.matchMedia('(max-width: 900px), (max-height: 560px)');
   let glowTimer = 0, fivesTimer = 0, overlayTimer = 0;
@@ -920,6 +925,7 @@
   }
 
   function startRound(round, keepMistakes = false) {
+    S.copy = null;
     S.round = round;
     const cats = round.cats;
     S.stepIdx = 0;
@@ -949,16 +955,19 @@
     $('#stageLine').textContent = S.demo ? 'Watch me' : `${ladder.label()} · Round ${roundNo} of ${totalRounds}`;
     // A step done right first time shows a star, like the dots in Story Time
     $('#stepper').innerHTML = R.steps.map((st, i) => {
-      const done = !!S.done[st], now = i === S.stepIdx, star = done && !S.stepMiss[st];
+      const done = !!S.done[st], now = i === S.stepIdx, star = done && !S.stepMiss[st] && !S.copy;
       const cls = done ? (star ? 'done star' : 'done') : now ? 'now' : '';
       return `<li class="${cls}"${now ? ' aria-current="step"' : ''}><span class="dot">${done ? (star ? '⭐' : '✓') : i + 1}</span><span class="lbl">${STEP_LABEL[st]}</span></li>`;
     }).join('');
   }
 
+  const copyDone = () => S.copy && S.done[S.copy];   // the part Ollie showed has been copied
   function updateMainBtn() {
     const steps = S.round.steps, st = step();
     let label;
-    if (!S.done[st]) {
+    if (copyDone()) {
+      label = 'Next';
+    } else if (!S.done[st]) {
       label = { tally: '✓ Check my tally chart', twist: '✓ Check my tally chart', chart: '✓ Check my bar chart', questions: '✓ Check my answers' }[st];
     } else if (S.stepIdx < steps.length - 1) {
       label = steps[S.stepIdx + 1] === 'chart' ? 'Next: bar chart' : 'Next: questions';
@@ -970,6 +979,7 @@
   }
 
   function renderStep() {
+    againBtn.hidden = !!S.demo;
     clearTimeout(fivesTimer); clearTimeout(glowTimer); clearTimeout(overlayTimer);
     document.body.classList.remove('show-fives');
     S.overlay = null;
@@ -1150,7 +1160,7 @@
       S.done[st] = true;
       const g = guard ? guard.finishItem(!S.stepMiss[st]) : { ms: 0, impulsive: false };
       S.partImp[st] = !!g.impulsive;
-      if (!g.impulsive) S.session.nonImpulsive++;
+      if (!g.impulsive && !S.copy) S.session.nonImpulsive++;
       const R = S.round;
       const band = bandForStep(st, R);
       const skill = st === 'twist' ? 'Reading bar charts' : 'Making tallies';
@@ -1166,16 +1176,17 @@
       };
       let starWon = false;
       if (!S.stepMiss[st]) {
-        starWon = Stars.win(skill, meta);
-        S.session.earned += (Stars.lastAward ? Stars.lastAward().stars : 0);
+        starWon = award.win(skill, meta);
+        S.session.earned += award.last();
       } else {
-        Stars.miss(skill, Object.assign({}, meta, { errorType: S.lastTallyError || 'count' }));
+        award.miss(skill, Object.assign({}, meta, { errorType: S.lastTallyError || 'count' }));
       }
       if (!starWon) playSound('step');
-      const star = S.stepMiss[st] ? '' : ' ⭐';
+      const star = S.stepMiss[st] || S.copy ? '' : ' ⭐';
       setMsg('ok', st === 'twist'
         ? `Your tally chart matches the bar chart!${star} Now answer the questions.`
         : `Your tally chart is right!${star} Now make a bar chart from it.`);
+      if (copyDone()) praiseCopy();
       right.querySelectorAll('[data-act="add"], [data-act="sub"], input.num').forEach(el => { el.disabled = true; });
     } else {
       S.mistakes++;
@@ -1305,7 +1316,7 @@
       S.done.chart = true;
       const g = guard ? guard.finishItem(!S.stepMiss.chart) : { ms: 0, impulsive: false };
       S.partImp.chart = !!g.impulsive;
-      if (!g.impulsive) S.session.nonImpulsive++;
+      if (!g.impulsive && !S.copy) S.session.nonImpulsive++;
       const R = S.round;
       const band = bandForStep('chart', R);
       const support = S.stepHint.chart ? 'prompted' : 'none';
@@ -1317,13 +1328,13 @@
       };
       let starWon = false;
       if (!S.stepMiss.chart) {
-        starWon = Stars.win('Drawing bar charts', meta);
-        S.session.earned += (Stars.lastAward ? Stars.lastAward().stars : 0);
+        starWon = award.win('Drawing bar charts', meta);
+        S.session.earned += award.last();
       } else {
-        Stars.miss('Drawing bar charts', Object.assign({}, meta, { errorType: 'bar-height' }));
+        award.miss('Drawing bar charts', Object.assign({}, meta, { errorType: 'bar-height' }));
       }
       if (!starWon) playSound('step');
-      setMsg('ok', `Brilliant bar chart!${S.stepMiss.chart ? '' : ' ⭐'} Now answer the questions about it.`);
+      setMsg('ok', `Brilliant bar chart!${S.stepMiss.chart || S.copy ? '' : ' ⭐'} Now answer the questions about it.`);
     } else {
       S.mistakes++;
       S.stepMiss.chart = (S.stepMiss.chart || 0) + 1;
@@ -1666,6 +1677,7 @@
   function recordRound() {
     const R = S.round;
     const stars = R.steps.filter(st => !S.stepMiss[st]).length, max = R.steps.length;
+    if (S.copy) { if (guard) guard.finishItem(true); return { stars, max, note: '', qStarWon: false }; }
     P.rounds++;
     P.stars += stars;
     if (stars === max) P.perfect++;
@@ -1690,7 +1702,7 @@
     saveProgress();
 
     const g = guard ? guard.finishItem(!S.qMiss[0] && !S.qMiss[1]) : { ms: 0, impulsive: false };
-    if (!g.impulsive) S.session.nonImpulsive += 2;
+    if (!g.impulsive && !S.copy) S.session.nonImpulsive += 2;
     const support = S.stepHint.questions ? 'prompted' : 'none';
     let qStarWon = false;
     const q1Meta = {
@@ -1699,10 +1711,10 @@
       ms: g.ms || undefined, impulsive: g.impulsive || undefined,
     };
     if (!S.qMiss[0]) {
-      qStarWon = Stars.win('Adding from charts', q1Meta) || qStarWon;
-      S.session.earned += (Stars.lastAward ? Stars.lastAward().stars : 0);
+      qStarWon = award.win('Adding from charts', q1Meta) || qStarWon;
+      S.session.earned += award.last();
     } else {
-      Stars.miss('Adding from charts', Object.assign({}, q1Meta, { errorType: R.q1.type }));
+      award.miss('Adding from charts', Object.assign({}, q1Meta, { errorType: R.q1.type }));
     }
     const q2Meta = {
       band: bandForQ2(R), effort: 75, stageId: R.stage.id, branch: R.q2.type,
@@ -1710,10 +1722,10 @@
       ms: g.ms || undefined, impulsive: g.impulsive || undefined,
     };
     if (!S.qMiss[1]) {
-      qStarWon = Stars.win('Comparing bars', q2Meta) || qStarWon;
-      S.session.earned += (Stars.lastAward ? Stars.lastAward().stars : 0);
+      qStarWon = award.win('Comparing bars', q2Meta) || qStarWon;
+      S.session.earned += award.last();
     } else {
-      Stars.miss('Comparing bars', Object.assign({}, q2Meta, { errorType: R.q2.type }));
+      award.miss('Comparing bars', Object.assign({}, q2Meta, { errorType: R.q2.type }));
     }
 
     // This sitting summary state
@@ -1743,9 +1755,10 @@
     S.done.questions = true;
     const { stars, max, note, qStarWon } = recordRound();
     right.querySelectorAll('input, .choice').forEach(el => { el.disabled = true; });
+    if (S.copy) speak('Well done!');
     if (!qStarWon) playSound('correct');
     const said = stars === max ? 'Everything right first time! 🎉' : stars ? 'Well done for fixing the rest!' : 'All fixed – well done!';
-    setMsg('ok', note ? `${said} ${note}` : said);
+    setMsg('ok', S.copy ? 'Well done!' : note ? `${said} ${note}` : said);
     renderTop();
     updateMainBtn();
   }
@@ -1927,7 +1940,7 @@
   dlg.addEventListener('close', () => {
     if (!levelChanged) return;
     levelChanged = false;
-    if (S.showHow) { S.showHow = false; runDemo(ladder.stage, () => nextItem()); return; }
+    if (S.showHow) { S.showHow = false; runDemo(ladder.stage, null, true); return; }
     if (S.restartRound) { S.restartRound = false; if (!S.done.questions) startRound(S.round, true); return; }
     if ($('#summary').hidden) nextItem(); else renderSummary();
   });
@@ -1983,6 +1996,7 @@
       else checkAnswers();
       return;
     }
+    if (copyDone()) { afterCopy(); return; }
     if (S.stepIdx < S.round.steps.length - 1) { S.stepIdx++; renderStep(); return; }
     if (S.session.rounds >= sittingRounds()) showSessionSummary();
     else nextItem();
@@ -2055,8 +2069,7 @@
      The hub frame (RULES.md §2 and §5): the Start card, a New-kind card with a demo
      that plays by itself, the Next-stage card and the Expert card
      ============================================================ */
-  const cardWrap = $('#tcardWrap'), demoBanner = $('#demoBanner'), demoShield = $('#demoShield');
-  const finger = $('#finger'), turnBtn = $('#turnBtn');
+  const cardWrap = $('#tcardWrap');
   if (window.Ollie && Ollie.svg) $('#tcardOwl').innerHTML = Ollie.svg({ size: 84 });
   let cardTimer = 0;
 
@@ -2080,11 +2093,14 @@
 
   // What comes next: a card, or a round made from the ladder's plan
   function nextItem() {
+    show.stop();
+    S.demo = false;
+    resume = null;
     const plan = ladder.next();
     if (plan.card === 'end') { ladder.newSitting(); nextItem(); return; }   // the game ends its own sittings
     if (plan.card === 'expert') {
       showCard({ title: 'Tallies expert! 🏆', line: 'You can do every kind of tally chart and bar chart.', button: 'Keep going', onGo: nextItem });
-      speak('Tallies expert!');
+      speak('Well done!');
       return;
     }
     if (plan.card) {
@@ -2099,179 +2115,178 @@
       showCard({
         badge: again ? '👀 Let’s watch it again' : '✨ New kind of puzzle!', title: stg.name, line: stg.line,
         small: `Stage ${plan.stage} of ${TOP}. Watch me do the first one.`, auto: 4200,
-        onGo: () => runDemo(plan.stage, go),
+        onGo: () => runDemo(plan.stage, () => ladder.shown(plan), again),
       });
-      speak((again ? 'Let’s watch it again. ' : 'New kind of puzzle! ') + stg.name + '.');
+      if (!again) speak('Here’s a new puzzle.');
       return;
     }
     startRound(makeRound(plan));
   }
 
-  /* ---------- Demos: a pretend finger does a small, easy example; taps are ignored meanwhile ---------- */
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  let demoRun = 0;
-  function stopIfOld(run) { if (run !== demoRun) throw new Error('demo stopped'); }
-  async function point(run, el) {
-    stopIfOld(run);
-    if (!el) return;
-    let r = el.getBoundingClientRect();
-    if (r.top < 70 || r.bottom > innerHeight - 140) {   // on a small screen, bring it into view first
-      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      await wait(450);
-      r = el.getBoundingClientRect();
-    }
-    finger.style.left = Math.round(r.left + r.width / 2) + 'px';
-    finger.style.top = Math.round(r.top + r.height / 2) + 'px';
-    await wait(750);
-    stopIfOld(run);
-    finger.classList.add('press');
-    await wait(160);
-    finger.classList.remove('press');
+  /* ---------- "Watch me": Ollie does a small, easy example with the paper hand (kit/turn.js) ----------
+     He talks only about himself. Each demo: the round, the step it starts at (from), the part the child then
+     copies (until: that step is done), how many beads (parts), and what he does. */
+  const at = sel => () => $(sel);
+  const bump = () => { S.done[step()] = true; S.stepIdx++; renderStep(); };
+  async function write(s, sel, value, onSet) {
+    await s.tap(at(sel), { quick: true, then: () => { $(sel).value = String(value); onSet(String(value)); playSound('tick'); }, say: `${value}.` });
   }
-  async function tell(run, text, ms) { stopIfOld(run); setMsg('info', text); speak(text); await wait(ms); }
-  const demoStep = () => { S.done[step()] = true; S.stepIdx++; renderStep(); };
-  const toQuestions = () => { S.round.steps.forEach(st => { if (st !== 'questions') S.done[st] = true; }); S.stepIdx = S.round.steps.length - 1; renderStep(); };
-  async function typeIn(run, el, value, onSet) { await point(run, el); el.value = String(value); onSet(String(value)); playSound('tick'); await wait(350); }
-  async function addMarks(run, i, n) {
-    for (let m = 0; m < n; m++) { await point(run, right.querySelector(`[data-act="add"][data-i="${i}"]`)); addMark(i, +1); }
+  async function marks(s, i, n) {
+    for (let m = 0; m < n; m++) await s.tap(at(`#right [data-act="add"][data-i="${i}"]`), { quick: true, then: () => addMark(i, +1) });
   }
-  async function writeTotals(run) {
-    const cats = S.round.cats;
-    for (let i = 0; i < cats.length; i++) {
-      await typeIn(run, right.querySelector(`input.num[data-i="${i}"]`), cats[i].n, v => { S.totals[i] = v; });
-    }
+  async function totals(s) {
+    await s.tell('I count the marks.');
+    for (const [i, c] of S.round.cats.entries()) await write(s, `#right input.num[data-i="${i}"]`, c.n, v => { S.totals[i] = v; });
   }
-  async function answerQ1(run) {
-    await typeIn(run, $('#q1-input'), q1Answer(), v => { S.q1 = v; });
+  async function press(s, quietly) {
+    await s.go(mainBtn);
+    if (!quietly) await s.tell('I press Check.');
+    await s.tap(mainBtn, { quick: true, then: () => playSound('correct') });
+    s.bead();
   }
-  async function answerQ2(run) {
-    const R = S.round, vals = R.cats.map(c => c.n);
-    if (R.q2.type === 'more' || R.q2.type === 'fewer') {
-      await typeIn(run, $('#q2-input'), vals[R.q2.big] - vals[R.q2.small], v => { S.q2 = v; });
-      return;
-    }
-    const i = vals.indexOf(R.q2.type === 'most' ? Math.max(...vals) : Math.min(...vals));
-    await point(run, right.querySelector(`.choice[data-i="${i}"]`));
-    S.q2 = i;
-    right.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
-    playSound('tick');
-    await wait(400);
+  // He looks at one bar: it lights up
+  async function bar(s, i) {
+    S.overlay = { pulse: i }; redrawCharts();
+    await s.go(at('#chart-ro .pulse'), { low: 0.8 });
   }
-  async function showChecked(run) {
-    await point(run, mainBtn);
-    playSound('correct');
-    await wait(500);
+  const dim = () => { S.overlay = null; redrawCharts(); };
+  async function altogether(s) {
+    await s.go(at('#q1'));
+    await s.tell('I add them all together.');
+    await write(s, '#q1-input', q1Answer(), v => { S.q1 = v; });
   }
-
+  async function pickBar(s, words) {
+    const vals = S.round.cats.map(c => c.n), i = vals.indexOf(S.round.q2.type === 'most' ? Math.max(...vals) : Math.min(...vals));
+    await bar(s, i);
+    await s.tell(words);
+    dim();
+    await s.tap(at(`#right .choice[data-i="${i}"]`), { then: () => { S.q2 = i; right.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i))); playSound('tick'); } });
+  }
+  // How many more, or fewer: the yellow squares between the tops of the two bars
+  async function gap(s, words) {
+    const q = S.round.q2, vals = S.round.cats.map(c => c.n), diff = vals[q.big] - vals[q.small];
+    await altogether(s);
+    s.bead();
+    await s.tell(words);
+    S.overlay = { diff: q }; redrawCharts();
+    await s.go(at('#chart-ro .diffband'), { low: 0.6 });
+    await s.tell('I count the yellow squares.');
+    for (let n = 1; n <= diff; n++) await s.tell(`${n}.`);
+    dim();
+    await write(s, '#q2-input', diff, v => { S.q2 = v; });
+    s.bead();
+    await press(s);
+  }
   const DEMOS = {
-    async chart(run) {
-      startRound(makeRound({ stage: 1, step: 0 }, { counts: [2, 1], q2: { type: 'most' }, q1: { type: 'all' } }));
-      await tell(run, 'First I tap a picture, then I give it a tally mark.', 2600);
+    chart: { round: { counts: [2, 1], q2: { type: 'most' }, q1: { type: 'all' } }, until: 'questions', parts: 3, async act(s) {
+      await s.tell('I tap a picture. Then I make a mark for it.');
       for (let k = 0; k < S.tokens.length; k++) {
-        const tok = left.querySelector(`.tok[data-k="${k}"]`);
-        await point(run, tok);
-        toggleToken(k, tok);
-        await addMarks(run, S.tokens[k].i, 1);
+        const tok = `#left .tok[data-k="${k}"]`;
+        await s.tap(at(tok), { then: () => toggleToken(k, $(tok)) });
+        await marks(s, S.tokens[k].i, 1);
       }
-      await tell(run, 'Then I count the marks and write how many.', 2400);
-      await writeTotals(run);
-      await showChecked(run);
-      demoStep();
-      await tell(run, 'Now the bar chart: one square for each one.', 2600);
-      for (let i = 0; i < S.round.cats.length; i++) {
-        for (let k = 1; k <= S.round.cats[i].n; k++) {
-          await point(run, right.querySelector(`[data-act="bar-up"][data-i="${i}"]`));
-          setBar(i, k);
-        }
-      }
-      await showChecked(run);
-      demoStep();
-      await tell(run, 'Last, I answer the questions from the bar chart.', 2600);
-      await answerQ1(run);
-      await answerQ2(run);
-      await showChecked(run);
-    },
-    async fewest(run) {
-      startRound(makeRound({ stage: 2, step: 0 }, { counts: [4, 2, 5], q2: { type: 'fewest' }, q1: { type: 'all' } }));
-      toQuestions();
-      await tell(run, 'Which has the fewest? I look for the shortest bar.', 3200);
-      await answerQ1(run);
-      await answerQ2(run);
-      await showChecked(run);
-    },
-    async fives(run) {
-      startRound(makeRound({ stage: 3, step: 0 }, { counts: [6, 3], q2: { type: 'most' }, q1: { type: 'all' } }));
-      await tell(run, 'Four marks go down. The fifth one goes across, like a gate.', 3200);
-      await addMarks(run, 0, 6);
-      await tell(run, 'A gate is 5. Five and one more makes 6.', 2800);
-      await typeIn(run, right.querySelector('input.num[data-i="0"]'), 6, v => { S.totals[0] = v; });
-    },
-    async twist(run) {
-      startRound(makeRound({ stage: 4, step: 0 }, { counts: [3, 5, 2], kind: 'twist', q2: { type: 'most' }, q1: { type: 'all' } }));
-      await tell(run, 'This time the bar chart is done. I read each bar and make the tally marks.', 3600);
-      for (let i = 0; i < S.round.cats.length; i++) await addMarks(run, i, S.round.cats[i].n);
-      await writeTotals(run);
-      await showChecked(run);
-    },
-    async pair(run) {
-      startRound(makeRound({ stage: 6, step: 0 }, { counts: [4, 3, 6], q1: { type: 'pair', a: 0, b: 2 }, q2: { type: 'most' } }));
-      toQuestions();
-      const c = S.round.cats;
-      await tell(run, `How many ${c[0].many} and ${c[2].many} altogether? I find both bars: ${c[0].n} and ${c[2].n}. Together they make ${c[0].n + c[2].n}.`, 4200);
-      await answerQ1(run);
-      await answerQ2(run);
-      await showChecked(run);
-    },
-    async more(run) {
-      startRound(makeRound({ stage: 7, step: 0 }, { counts: [7, 3, 5], q1: { type: 'all' }, q2: { type: 'more', big: 0, small: 1 } }));
-      toQuestions();
-      const c = S.round.cats;
-      await tell(run, `How many more ${c[0].many} than ${c[1].many}? I count up from ${c[1].n} to ${c[0].n}. That's ${c[0].n - c[1].n} more.`, 4400);
-      await answerQ1(run);
-      await answerQ2(run);
-      await showChecked(run);
-    },
-    async fewer(run) {
-      startRound(makeRound({ stage: 8, step: 0 }, { counts: [6, 2, 4], q1: { type: 'all' }, q2: { type: 'fewer', big: 0, small: 1 } }));
-      toQuestions();
-      const c = S.round.cats;
-      await tell(run, `How many fewer ${c[1].many} than ${c[0].many}? The difference between ${c[1].n} and ${c[0].n} is ${c[0].n - c[1].n}.`, 4400);
-      await answerQ1(run);
-      await answerQ2(run);
-      await showChecked(run);
-    },
+      await totals(s);
+      await press(s);
+      bump();
+      await s.tell('Now I colour one square for each mark.');
+      for (const [i, c] of S.round.cats.entries()) for (let k = 1; k <= c.n; k++) await s.tap(at(`#right [data-act="bar-up"][data-i="${i}"]`), { quick: true, then: () => setBar(i, k) });
+      await press(s, true);
+      bump();
+      await altogether(s);
+      await pickBar(s, 'This bar is the tallest. It has the most.');
+      await press(s, true);
+    } },
+    fewest: { round: { counts: [4, 2, 5], q2: { type: 'fewest' }, q1: { type: 'all' } }, from: 'questions', until: 'questions', parts: 3, async act(s) {
+      await altogether(s);
+      s.bead();
+      await pickBar(s, 'This bar is the shortest. It has the fewest.');
+      s.bead();
+      await press(s);
+    } },
+    fives: { round: { counts: [6, 1], q2: { type: 'most' }, q1: { type: 'all' } }, until: 'tally', parts: 3, async act(s) {
+      await s.tell('I make a mark for each one.');
+      await marks(s, 0, 4);
+      await s.tell('Four marks. The next one goes across, like a gate.');
+      await marks(s, 0, 1);
+      await s.tell('That makes five.');
+      await marks(s, 0, 1);
+      await marks(s, 1, 1);
+      s.bead();
+      await totals(s);
+      s.bead();
+      await press(s);
+    } },
+    twist: { round: { counts: [2, 3, 1], kind: 'twist', q2: { type: 'most' }, q1: { type: 'all' } }, until: 'twist', parts: 3, async act(s) {
+      await s.tell('I look at each bar. Then I make the marks.');
+      for (const [i, c] of S.round.cats.entries()) { await bar(s, i); await s.tell(`${c.n}.`); dim(); await marks(s, i, c.n); }
+      s.bead();
+      await totals(s);
+      s.bead();
+      await press(s);
+    } },
+    pair: { round: { counts: [4, 3, 6], q1: { type: 'pair', a: 0, b: 2 }, q2: { type: 'most' } }, from: 'questions', until: 'questions', parts: 3, async act(s) {
+      await s.tell('I find the two bars.');
+      for (const i of [0, 2]) { await bar(s, i); await s.tell(`${S.round.cats[i].n}.`); }
+      dim();
+      await s.tell('I add them together.');
+      await write(s, '#q1-input', q1Answer(), v => { S.q1 = v; });
+      s.bead();
+      await pickBar(s, 'This bar is the tallest. It has the most.');
+      s.bead();
+      await press(s);
+    } },
+    more: { round: { counts: [5, 2, 3], q1: { type: 'all' }, q2: { type: 'more', big: 0, small: 1 } }, from: 'questions', until: 'questions', parts: 3, act: s => gap(s, 'I look for how many more.') },
+    fewer: { round: { counts: [6, 2, 4], q1: { type: 'all' }, q2: { type: 'fewer', big: 0, small: 1 } }, from: 'questions', until: 'questions', parts: 3, act: s => gap(s, 'I look for how many fewer.') },
   };
   DEMOS.four = DEMOS.fives;
 
-  async function runDemo(stageNo, after) {
-    const run = ++demoRun;
-    const stg = STAGE_LIST[stageNo - 1];
-    S.demo = true;
-    demoShield.hidden = false;
-    demoBanner.hidden = false;
-    demoBanner.className = 'demo-banner';
-    $('#demoText').innerHTML = '<b>👀 Watch me – this is a demo</b><small>You don’t need to press anything yet</small>';
-    turnBtn.hidden = true;
-    finger.hidden = false;
-    try { await DEMOS[stg.id](run); } catch (e) { if (run !== demoRun) return; }
-    if (run !== demoRun) return;
-    finger.hidden = true;
-    demoBanner.className = 'demo-banner turn';
-    $('#demoText').innerHTML = '<b>That’s how you do it. Now it’s your turn!</b>';
-    speak('That’s how you do it. Now it’s your turn!');
-    turnBtn.hidden = false;
-    turnBtn.focus();
-    turnBtn.onclick = () => {
-      demoBanner.hidden = true;
-      demoShield.hidden = true;
-      S.demo = false;
-      after();
-    };
+  function praiseCopy() { setMsg('ok', 'Well done!'); speak('Well done!'); }
+  // Puts an example up, ready at the step it starts from
+  function setExample(d, round, copy) {
+    startRound(round);
+    S.copy = copy ? d.until : null;
+    S.stepIdx = d.from ? round.steps.indexOf(d.from) : 0;
+    round.steps.slice(0, S.stepIdx).forEach(st => { S.done[st] = true; });
+    if (d.from === 'questions') S.bars = round.cats.map(c => c.n);
+    renderStep();
+    window.scrollTo(0, 0);
+  }
+  // shown(): tells the ladder this kind has been shown
+  function runDemo(stageNo, shown, again) {
+    const d = DEMOS[STAGE_LIST[stageNo - 1].id], round = makeRound({ stage: stageNo, step: 0 }, d.round);
+    hideCard();
+    return show.run({
+      again, parts: d.parts,
+      set() { S.demo = true; setExample(d, round, false); },
+      act: s => d.act(s),
+      yours() {   // the very same one, to copy
+        S.demo = false;
+        if (shown) shown();
+        setExample(d, round, true);
+      },
+    });
+  }
+  // Ollie in the corner: he shows it once more, the child copies it, then it's back to the round he was in
+  function showMeAgain() {
+    if (S.demo || !S.round) return;
+    if (!S.copy && !S.done.questions) {
+      const keep = resume = Object.assign({}, S, { tokens: S.tokens.map(t => ({ ...t })), overlay: null });
+      ['done', 'stepMiss', 'stepHint', 'partImp'].forEach(k => { keep[k] = Object.assign({}, S[k]); });
+      ['tallies', 'totals', 'bars', 'rowState', 'barState', 'qState', 'qMiss'].forEach(k => { keep[k] = S[k].slice(); });
+      keep.stepHint[step()] = true;
+    }
+    runDemo(S.round.stageNo, null, true);
+  }
+  function afterCopy() {
+    if (!resume) { nextItem(); return; }
+    Object.assign(S, resume, { demo: false, copy: null });
+    resume = null;
+    renderStep();
   }
 
   // A small hook so the game can be tested automatically; it changes nothing on its own
   window.talliesGame = window.countingAdventure = {
-    ladder, progress: () => JSON.parse(JSON.stringify(P)), round: () => S.round, stepIndex: () => S.stepIdx,
+    show, S, speak, q1Text, q2Text, ITEMS, ladder, progress: () => JSON.parse(JSON.stringify(P)), round: () => S.round, stepIndex: () => S.stepIdx,
     STAGE_LIST, makeRound, nextItem, runDemo,
   };
 

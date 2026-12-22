@@ -1,6 +1,6 @@
 /* UK Coins & Shopping – the game (window.coinsGame for tests).
-   The ladder (kit/ladder.js) decides what comes next; the coach (kit/coach.js) does the cards, the Watch-me banner,
-   the pretend finger and the 👪 panel. Here: how each kind of puzzle looks, how it is answered, and the help.
+   The route (route.js: two ladders, the main path and coin sums) decides what comes next; the coach (kit/coach.js) does the cards, the timing and the 👪 panel;
+   "Watch me" is on the paper stage (kit/turn.js) and what is said out loud is in words.js. Here: how each kind of puzzle looks, how it is answered, and the help.
 
    Every kind has three things:
      DRAW[kind](it)      fills the paper mat (#scene) and the hand tray (#tray)
@@ -13,9 +13,9 @@
   const fm = CD.formatMoney, sum = CD.sum;
   const scene = $('scene'), tray = $('tray');
   const STAGES = [null].concat(CD.STAGES.map((s) => Object.assign({ line: s.intro }, s)));
-  const TOP = CD.STAGES.length;
+  const TOP = CD.STAGES.length, MAIN = CD.STAGES.filter((s) => !s.side).length;
   let ladder;
-  const S = { started: false, plan: null, it: null, put: [], picked: [], done: 0, misses: 0, solved: true, paused: true, demo: false, busy: false, support: 'none', bought: [], last: '', timer: 0, idle: 0, token: 0 };
+  const S = { started: false, plan: null, it: null, put: [], picked: [], done: 0, misses: 0, solved: true, paused: true, demo: false, busy: false, support: 'none', copy: null, back: null, bought: [], last: '', timer: 0, idle: 0, token: 0, ask: '' };
 
   const coach = window.Coach.create({
     ladder: () => ladder, stages: STAGES, top: TOP,
@@ -23,20 +23,23 @@
     shell: '.app-shell', voice: { rate: 0.92, pitch: 1.05 },
     onPause: () => { S.paused = true; stopIdle(); },
     onStart: () => { S.started = true; coach.hideAllCards(); next(); },
-    onTurn: () => { turnOff(); next(); },
+    onTurn: () => yourTurn(),
+    turn: { curtain: '#3B6FA8', top: '#F8EBCF' },   // the paper stage, in this shop's blue
     onKeepGoing: () => { coach.hideAllCards(); S.bought = []; next(); },
     canNext: () => S.solved && !S.paused && !coach.demo.running,
     onNext: () => { clearTimeout(S.timer); next(); },
-    onRestart: () => { if (S.started) { coach.stopDemo(); coach.hideAllCards(); turnOff(); next(); } },
-    onShowHow: (n) => { S.started = true; watch({ card: 'again', stage: n, step: 0, replay: true }); },
-    onStopDemo: () => { document.body.classList.remove('is-watching'); }
+    onRestart: () => { if (S.started) { coach.stopDemo(); coach.hideAllCards(); S.back = null; next(); } },
+    onShowHow: (n) => { S.started = true; S.back = null; watch(n, null); },
+    onStopDemo: () => { S.token++; S.demo = false; S.example = null; }
   });
-  ladder = window.Ladder.create({ stages: CD.STAGES, words: { item: 'coin puzzle', items: 'coin puzzles', expert: 'UK Coins & Shopping expert' } });
+  ladder = window.CoinRoute.create({ stages: CD.STAGES, words: { item: 'coin puzzle', items: 'coin puzzles', expert: 'UK Coins & Shopping expert' } });
 
   /* ---------- small helpers ---------- */
+  if (window.Kit && Kit.loadVoicePack) Kit.loadVoicePack(Kit.url('maths/uk-coins/audio'));
+  const say = (t) => { const w = window.CoinWords.spoken(t); if (w) coach.say(w); };   // short, and recorded (words.js)
   const calm = () => document.documentElement.getAttribute('data-calm') === '1' || document.body.getAttribute('data-calm') === 'true' ||
     (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const tip = (t, quiet) => { $('tip').textContent = t || ''; if (t && !quiet) coach.say(t); };
+  const tip = (t, quiet) => { $('tip').textContent = t || ''; if (t && !quiet) say(t); };
   let ac = null;
   function clink(f) {                                     // a soft coin sound
     if (!coach.soundsOn()) return;
@@ -87,7 +90,14 @@
   const thingTag = (item, price, o) => `<div class="buy">${A.thing(item.id)}${A.tag(price, o)}</div>`;
   const checkBtn = (words) => `<button type="button" class="lh-btn lh-btn--primary check" id="checkBtn" data-act="check">${words}</button>`;
   const purse = (it, words) => `<div class="purse"><div class="purse-coins">${it.trayCoins.slice().sort((a, b) => b - a).map((v) => coinBtn(v, 'add', { drag: 1 })).join('')}</div>${checkBtn(words)}</div>`;
-  const wants = { pay: 'Pay', next: 'Pay', scale: 'Let go', same: 'Check', pound: 'Check', change: 'Give change' };
+  const receipt = (names, prices, all) => `<div class="receipt"><b>Your shopping</b>${prices.map((p, i) => `<span>${names[i]}<i>${fm(p)}</i></span>`).join('')}<strong>Total<i>${prices.length ? fm(sum(prices)) : '£0'}</i></strong>${all ? '' : '<small>Scan the next one</small>'}</div>`;
+  // the bank as pound coins, up to £10: the ones that were spent leave their shape behind
+  const bank = (from, spent, words) => `<div class="bank">${words ? `<small>${words}</small>` : ''}<span class="blocks">${Array(from / 100).fill(0).map((_, i) => `<span class="${i >= (from - spent) / 100 ? 'spent' : ''}">${A.coin(100)}</span>`).join('')}</span></div>`;
+  const reader = (screen, cls, card) => `<div class="reader ${cls || ''}"><div class="rscreen">${screen}</div>${card || ''}</div>`;
+  const APPROVED = '<span class="ryes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13 L10 19 L20 6"/></svg>Approved</span>';
+  const DECLINED = '<span class="rno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19"/></svg>Declined</span>';
+  const yesNo = (yes, no) => `<div class="choices"><button type="button" class="ans wide" data-act="choose" data-v="1">${yes}</button><button type="button" class="ans wide" data-act="choose" data-v="0">${no}</button></div>`;
+  const wants = { pay: 'Pay', next: 'Pay', till: 'Pay', scale: 'Let go', same: 'Check', pound: 'Check', change: 'Give change' };
 
   /* ---------- what each kind looks like ---------- */
   const DRAW = {
@@ -96,7 +106,7 @@
       tray.innerHTML = `<div class="onecoin">${coinBtn(it.coin, 'held', { drag: 1 })}</div>`;
     },
     find(it) {
-      scene.innerHTML = (it.item ? thingTag(it.item, it.price) : '') + `<div class="spread">${it.coins.map((v) => coinBtn(v, 'pick', { face: it.face, label: it.face === 'n' ? fm(v) : 'a coin' })).join('')}</div>`;
+      scene.innerHTML = (it.item ? thingTag(it.item, it.price) : '') + `<div class="spread">${it.coins.map((v) => coinBtn(v, 'pick', { face: it.queen && v >= 100 ? 'q' : it.face, label: it.face === 'n' ? fm(v) : 'a coin' })).join('')}</div>`;
       tray.innerHTML = '';
     },
     sort(it) {
@@ -105,7 +115,7 @@
       tray.innerHTML = S.done < it.coins.length ? `<div class="onecoin">${coinBtn(it.coins[S.done], 'held', { drag: 1 })}<span class="queue">${it.coins.slice(S.done + 1).map(() => '<i></i>').join('')}</span></div>` : '';
     },
     scale(it) {
-      scene.innerHTML = `<div class="scales" id="scales">${A.scales(0)}<div class="pan left"><span class="panin">${A.coin(it.left)}</span></div><div class="pan right" data-drop><span class="panin" id="mat"></span></div></div>`;
+      scene.innerHTML = `<div class="scales" id="scales">${A.scales(0)}<div class="pan left"><span class="panin">${A.coin(it.left)}</span></div><div class="pan right" data-drop><span class="panin" id="mat"></span></div><b class="weigh left">${fm(it.left)}</b><b class="weigh right" id="panTotal"></b></div>`;
       tray.innerHTML = purse(it, wants.scale);
     },
     more(it) {
@@ -139,8 +149,33 @@
       tray.innerHTML = purse(it, wants.change);
     },
     enough(it) {
-      scene.innerHTML = `<div class="counter">${thingTag(it.item, it.price)}<div class="matwrap"><div class="spread row small">${it.coins.map((v) => `<span class="still">${A.coin(v)}</span>`).join('')}</div><div class="aid" id="aid"></div></div></div>`;
-      tray.innerHTML = '<div class="choices"><button type="button" class="ans wide" data-act="choose" data-v="1">Yes, enough</button><button type="button" class="ans wide" data-act="choose" data-v="0">No, not enough</button></div>';
+      scene.innerHTML = `<div class="counter">${thingTag(it.item, it.price)}<div class="matwrap"><div class="mat have">${it.coins.map((v) => `<span class="still">${A.coin(v)}</span>`).join('')}<span class="total">You have ${fm(it.have)}</span></div><div class="aid" id="aid"></div></div></div>`;
+      tray.innerHTML = yesNo('Yes, enough', 'No, not enough');
+    },
+    // the till: first he scans each thing and the list grows, then he pays the total
+    till(it) {
+      const n = S.picked.length, all = n === it.items.length;
+      const list = receipt(S.picked.map((i) => it.items[i].name.replace(/^(an?|some) /, '')), S.picked.map((i) => it.prices[i]), all);
+      if (!all) {
+        scene.innerHTML = `<div class="counter tillrow"><div class="belt">${it.items.map((x, i) => `<button type="button" class="scanme ${S.picked.includes(i) ? 'is-done' : ''}" data-act="scan" data-v="${i}" ${S.picked.includes(i) ? 'disabled' : ''} aria-label="Scan ${x.name}, ${fm(it.prices[i])}">${A.thing(x.id)}${A.tag(it.prices[i])}</button>`).join('')}</div>${list}</div>`;
+        tray.innerHTML = ''; return;
+      }
+      if (it.notes) {
+        scene.innerHTML = `<div class="counter tillrow">${list}<div class="spread">${it.notes.map((v) => coinBtn(v, 'pick')).join('')}</div></div>`;
+        tray.innerHTML = '';
+      } else {
+        scene.innerHTML = `<div class="counter tillrow">${list}<div class="matwrap"><div class="mat" id="mat" data-drop></div><div class="aid" id="aid"></div></div><div class="bagbox">${A.bag}</div></div>`;
+        tray.innerHTML = purse(it, wants.till); redraw();
+      }
+    },
+    place(it) {
+      const names = { reader: 'Card reader', moneybox: 'Money box', till: 'Till' };
+      scene.innerHTML = `<div class="places">${it.places.map((p) => `<button type="button" class="spot ${p}" data-act="spot" data-v="${p}" data-drop aria-label="${names[p]}">${p === 'reader' ? reader('Tap card') : A.pic(p, 'spotpic')}<em>${names[p]}</em></button>`).join('')}</div>`;
+      tray.innerHTML = `<div class="onecoin"><button type="button" class="cbtn heldthing" data-act="held" data-drag aria-label="${it.held}">${it.held === 'card' ? A.card : A.coin(it.coin)}</button></div>`;
+    },
+    paid(it) {
+      scene.innerHTML = `<div class="counter">${reader(it.screen === 'Approved' ? APPROVED : it.screen === 'Declined' ? DECLINED : `<span>${fm(it.price)}<small>Tap card</small></span>`, 'big')}</div>`;
+      tray.innerHTML = yesNo('Yes, it has paid', 'No, not yet');
     },
     basket(it) {
       scene.innerHTML = `<div class="counter wide">${it.items.map((x, i) => thingTag(x, it.prices[i])).join('<span class="plus">+</span>')}</div><div class="aid" id="aid"></div>`;
@@ -152,12 +187,18 @@
         <div class="wallet"><span class="wmax">My budget <b>${fm(it.max)}</b></span><span class="wcount">${S.picked.length} of ${it.need} chosen</span>${it.till || S.solved || S.showTill ? `<span class="wtill">So far <b>${fm(total)}</b></span>` : ''}</div>${it.till || S.showTill ? `<div class="aid">${bar(S.picked.map((i) => it.shelf[i].price), { target: it.max, plain: true, marks: false, end: fm(it.max) })}</div>` : ''}</div>`;
       tray.innerHTML = checkBtn('Buy');
     },
+    // S.done: 0 = the card is still in his hand, 1 = he has tapped it
     card(it) {
-      scene.innerHTML = `<div class="counter">${thingTag(it.item, it.price)}<div class="reader"><div class="rscreen">${fm(it.price)}</div><div class="rpad"></div><div class="cardfly">${A.card}</div></div><div class="bank"><small>In the bank</small><b id="bankNow">${fm(it.from)}</b><small id="bankSay">before you paid</small></div></div><div class="aid" id="aid"></div>`;
-      tray.innerHTML = tagChoices(it);
+      const t = S.done;
+      scene.innerHTML = `<div class="counter">${thingTag(it.item, it.price)}<button type="button" class="tapto" data-act="tap" data-v="1" data-drop ${t ? 'disabled' : ''} aria-label="Card reader">${reader(t ? APPROVED : `<span>${fm(it.price)}<small>Tap card</small></span>`)}</button>${bank(it.from, t ? it.price : 0, 'In the bank')}</div><div class="aid" id="aid"></div>`;
+      tray.innerHTML = t ? tagChoices(it) : `<div class="onecoin"><button type="button" class="cbtn heldthing" data-act="tap" data-v="1" data-drag aria-label="Bank card">${A.card}</button></div>`;
+    },
+    cardok(it) {
+      scene.innerHTML = `<div class="counter">${thingTag(it.item, it.price)}${reader(`<span>${fm(it.price)}<small>Tap card</small></span>`, '', `<div class="cardfly">${A.card}</div>`)}<div class="bank"><small>In the bank</small><b id="bankNow">${fm(it.from)}</b></div></div><div class="aid" id="aid"></div>`;
+      tray.innerHTML = yesNo('Yes, enough', 'No, not enough');
     },
     deal(it) {
-      scene.innerHTML = `<div class="deals">${it.deals.map((d, i) => `<button type="button" class="deal" data-act="deal" data-v="${i}"><span class="lots n${d.n}">${Array(d.n).fill(A.thing(it.item.id)).join('')}</span><span class="dline"><b>${d.n}</b> for ${A.tag(d.price)}</span><span class="each" data-each="${i}"></span></button>`).join('')}</div>`;
+      scene.innerHTML = `<div class="deals">${it.deals.map((d, i) => `<button type="button" class="deal" data-act="deal" data-v="${i}"><span class="lots n${d.n}">${Array(d.n).fill(A.thing(it.item.id)).join('')}</span><span class="shelflabel"><span class="dline">${d.n === 1 ? 'One' : d.n} for <b>${fm(d.price)}</b></span><span class="each">${fm(d.unit)} each</span></span></button>`).join('')}</div>`;
       tray.innerHTML = '';
     },
     off(it) {
@@ -173,13 +214,15 @@
     if (!mat) return;
     const all = it.start || [], put = S.put, total = sum(all) + sum(put);
     mat.innerHTML = all.map((v) => `<span class="still">${A.coin(v)}</span>`).join('') + put.map((v, i) => coinBtn(v, 'remove', { i, label: 'Take back ' + fm(v) })).join('') +
-      (!all.length && !put.length && it.kind !== 'scale' ? '<span class="mathint">' + (it.kind === 'change' ? 'Put the change here' : 'Put your coins here') + '</span>' : '');
+      (!all.length && !put.length && it.kind !== 'scale' && !it.slots ? '<span class="mathint">' + (it.kind === 'change' ? 'Put the change here' : 'Put your coins here') + '</span>' : '');
     mat.classList.toggle('many', all.length + put.length > 5);
-    if (it.showTotal && mat.classList.contains('mat') && !mat.classList.contains('thin')) mat.insertAdjacentHTML('beforeend', `<span class="total">${fm(total)}</span>`);
+    if (it.showTotal && mat.classList.contains('mat') && !mat.classList.contains('thin')) mat.insertAdjacentHTML('beforeend', `<span class="total">${total || it.trayCoins[0] < 100 ? fm(total) : '£0'}</span>`);
     if (it.kind === 'same' || it.kind === 'pound') $('mybar').innerHTML = bar(all.concat(put), { target: it.target, marks: !!it.showTotal || S.solved, cls: total > it.target ? 'over' : '' });
     if (it.kind === 'change' && (it.bar || S.barOn)) $('mybar').innerHTML = bar(put, { target: it.target, from: it.price, start: it.price, end: fm(it.paid), cls: total > it.target ? 'over' : '', marks: true });
-    if (it.kind === 'scale') tilt(0);
+    if (it.kind === 'scale') { tilt(0); $('panTotal').textContent = fm(total); }
+    if (it.slots) mat.insertAdjacentHTML('beforeend', Array(Math.max(0, it.target / 100 - put.length)).fill(0).map((_, i, a) => !it.whole && i === a.length - 1 ? '<span class="slot more">one<br>more</span>' : `<span class="slot">${put.length + i + 1}</span>`).join(''));
     if (S.barOn && $('aid') && it.kind !== 'change') $('aid').innerHTML = bar(put, { target: it.target, start: 0, end: fm(it.target), cls: total > it.target ? 'over' : '' });
+    fit();
   }
   function tilt(d) {
     const s = $('scales'); if (!s) return;
@@ -191,21 +234,28 @@
   function fit() {
     scene.style.setProperty('--fit', 1);
     const cs = getComputedStyle(scene), kids = [...scene.children].filter((k) => k.offsetHeight);
-    const need = kids.reduce((h, k) => h + k.offsetHeight, 0) + parseFloat(cs.rowGap || 0) * Math.max(0, kids.length - 1), room = scene.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const need = kids.reduce((h, k) => h + Math.max(k.offsetHeight, k.scrollHeight), 0) + parseFloat(cs.rowGap || 0) * Math.max(0, kids.length - 1), room = scene.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     if (need > room + 1) scene.style.setProperty('--fit', Math.max(0.6, (room / need) * 0.98).toFixed(3));
   }
 
   /* ---------- the taps that solve it ---------- */
   function solve(it) {
     const by = (act, v) => `[data-act="${act}"][data-v="${v}"]`;
-    if (it.kind === 'match') return [{ sel: by('hole', it.answer), say: 'I put it here. Same shape, same colour, same size.' }];
-    if (it.kind === 'find') return [{ sel: by('pick', it.answer), say: 'I tap this one. ' + fm(it.answer) + '.' }];
-    if (it.kind === 'more') return [{ sel: by('pick', it.answer), say: 'I tap ' + fm(it.answer) + '. It is worth more.' }];
-    if (it.kind === 'sort') return it.keys.slice(S.done).map((k) => ({ sel: by('pot', k), say: k === 'corners' ? 'This one has corners.' : 'This one is ' + (k === 'gold' ? 'gold round the edge.' : k + '.') }));
-    if (it.kind === 'deal') return [{ sel: by('deal', it.answer), say: 'I tap this one. Each one costs less.' }];
+    if (it.kind === 'place') return [{ sel: by('spot', it.answer), say: 'It goes here.' }];
+    if (it.kind === 'card' && !S.done) return [{ sel: '.heldthing', say: 'I tap the card.' }, { sel: by('choose', it.answer), say: '' }];
+    if (it.kind === 'till') {
+      const scans = it.items.map((x, i) => i).filter((i) => !S.picked.includes(i)).map((i) => ({ sel: by('scan', i), say: '' }));
+      if (it.notes) return scans.concat([{ sel: by('pick', it.answer), say: 'This note is enough.' }]);
+      if (scans.length) return scans.concat(CD.fewest(it.target, it.trayCoins).map((v) => ({ sel: by('add', v), say: '' })), [{ sel: '#checkBtn', say: 'I press Pay.' }]);
+    }
+    if (it.kind === 'match') return [{ sel: by('hole', it.answer), say: 'Same shape, same colour, same size.' }];
+    if (it.kind === 'find') return [{ sel: by('pick', it.answer), say: 'I press this one.' }];
+    if (it.kind === 'more') return [{ sel: by('pick', it.answer), say: 'This one is worth more.' }];
+    if (it.kind === 'sort') return it.keys.slice(S.done).map((k) => ({ sel: by('pot', k), say: window.CoinWords.POT[k] }));
+    if (it.kind === 'deal') return [{ sel: by('deal', it.answer), say: 'This one costs less for each one.' }];
     if (it.kind === 'budget') {
       const best = it.shelf.map((x, i) => [x.price, i]).sort((a, b) => a[0] - b[0]).slice(0, it.need).map((x) => x[1]);
-      return S.picked.filter((i) => !best.includes(i)).concat(best.filter((i) => !S.picked.includes(i))).map((i) => ({ sel: by('shelf', i), say: 'I choose ' + it.shelf[i].item.name + ', ' + fm(it.shelf[i].price) }))
+      return S.picked.filter((i) => !best.includes(i)).concat(best.filter((i) => !S.picked.includes(i))).map((i) => ({ sel: by('shelf', i), say: 'I choose this one.' }))
         .concat([{ sel: '#checkBtn', say: 'I press Buy. I have not gone over.' }]);
     }
     if (it.target != null) {
@@ -216,11 +266,11 @@
       const left = need.slice(), out = [];
       S.put.forEach((v, i) => { const k = left.indexOf(v); if (k >= 0) left.splice(k, 1); else out.push(i); });
       let run = sum(it.start) + (it.kind === 'change' ? it.price : 0);
-      return out.reverse().map((i) => ({ sel: `[data-act="remove"][data-i="${i}"]`, say: 'I take this one back.' }))
-        .concat(left.map((v) => { run += v; return { sel: by('add', v), say: S.misses ? fm(v) : (it.kind === 'change' ? 'and ' + fm(v) + ' makes ' + fm(run) : (run === v ? 'I put in ' + fm(v) : 'and ' + fm(v) + ' makes ' + fm(run))) }; }))
-        .concat([{ sel: '#checkBtn', say: it.kind === 'scale' ? 'I let go. The scales are level!' : 'I press ' + wants[it.kind] + '.' }]);
+      return out.reverse().map((i) => ({ sel: `[data-act="remove"][data-i="${i}"]`, say: '' }))
+        .concat(left.map((v) => { run += v; return { sel: by('add', v), say: v === 100 && it.trayCoins.length === 1 ? fm(run) : S.misses ? fm(v) : (it.kind === 'change' ? 'and ' + fm(v) + ' makes ' + fm(run) : (run === v ? 'I put in ' + fm(v) : 'and ' + fm(v) + ' makes ' + fm(run))) }; }))
+        .concat([{ sel: '#checkBtn', say: window.CoinWords.step(it, 'check') }]);
     }
-    return [{ sel: by('choose', it.answer), say: it.kind === 'enough' ? (it.answer ? 'I tap yes. I have enough.' : 'I tap no. I do not have enough.') : 'I tap ' + fm(it.answer) + '.' }];
+    return [{ sel: by('choose', it.answer), say: window.CoinWords.step(it, 'choose') }];
   }
   // change is counted up: small coins first to reach the next pound, then the big ones
   const countUp = (it, need) => { const f = (100 - it.price % 100) % 100; return it.paid >= 500 && f && it.target >= f ? CD.fewest(f, it.trayCoins).concat(CD.fewest(it.target - f, it.trayCoins)) : need.slice().sort((a, b) => a - b); };
@@ -231,11 +281,12 @@
     S.it = it; S.put = []; S.picked = []; S.done = 0; S.misses = 0; S.support = 'none'; S.barOn = false; S.showTill = false; S.busy = false;
     S.solved = false; S.token++;
     document.body.dataset.kind = it.kind;
-    $('promptText').textContent = it.prompt;
+    ask(it.prompt);
     $('tip').textContent = '';
     DRAW[it.kind](it); redraw(); fit();
     scene.classList.remove('is-in'); void scene.offsetWidth; scene.classList.add('is-in');
   }
+  function ask(words) { S.ask = words; $('promptText').textContent = words; }
   function fresh(stage, step) {
     let it, n = 0;
     do { it = CD.makeItem(stage - 1, step); } while (it.key === S.last && ++n < 30);
@@ -243,17 +294,24 @@
     return it;
   }
   function next() {
-    clearTimeout(S.timer); stopIdle(); coach.hideBanner();
+    clearTimeout(S.timer); stopIdle(); S.copy = null; S.demo = false;
+    if (S.back) {                                          // he asked to see it again: back to the puzzle he was on
+      const b = S.back; S.back = null; S.plan = b.plan; begin(b.item); S.support = 'prompted';
+      return;
+    }
     const plan = ladder.next();
     S.plan = plan; coach.updatePanel();
     if (plan.card === 'end') { S.paused = true; coach.endSitting(); endExtras(); return; }
     if (plan.card === 'expert') { S.paused = true; coach.endCard('expert'); endExtras(); return; }
     if (plan.card && STAGES[plan.stage].same) { S.paused = true; coach.stageCard(plan).then((ok) => { if (ok) next(); }); return; }
-    if (plan.card) { watch(plan); return; }
+    if (plan.card) { watch(plan.stage, plan); return; }
+    begin(fresh(plan.stage, plan.step));
+  }
+  function begin(it) {
     S.paused = false; S.demo = false;
-    show(fresh(plan.stage, plan.step));
+    show(it); showOllie(true);
     if (coach.guard) coach.guard.startItem();
-    coach.say(S.it.prompt);
+    say(it.prompt);
     armIdle();
   }
 
@@ -263,12 +321,31 @@
     const it = S.it, a = el.dataset.act, v = el.dataset.v;
     if (!it || S.solved || S.busy || el.disabled) return;
     if (!S.demo) armIdle();
-    if (a === 'held') { document.querySelectorAll('.hole,.pot').forEach((h) => coach.pulse(h)); return; }
+    if (a === 'held') { document.querySelectorAll('.hole,.pot,.spot').forEach((h) => coach.pulse(h)); return; }
     if (a === 'add') {
       if (S.put.length >= 12) { tip('That is a lot of coins. Tap one to take it back.'); return; }
-      S.put.push(Number(v)); clink(1500 + 900 * Math.random()); redraw();       // quick taps all count: the coin is down at once, and glides in
+      S.put.push(Number(v)); clink(1500 + 900 * Math.random()); redraw(); countOn();       // quick taps all count: the coin is down at once, and glides in
       const put = [...$('mat').querySelectorAll('[data-act="remove"]')].pop();
       if (put && !calm()) { put.style.opacity = 0; glide(el.querySelector('.coin,.note'), put.querySelector('.coin,.note'), 300).then(() => { put.style.opacity = ''; }); }
+      return;
+    }
+    if (a === 'scan') {
+      const i = Number(v), t = S.token;
+      S.busy = true; clink(1900);
+      glide(el.querySelector('.thing'), scene.querySelector('.receipt'), 420).then(() => {
+        if (t !== S.token) return;
+        S.busy = false; S.picked.push(i); scene.classList.remove('is-in'); DRAW.till(it); fit();
+        if (S.picked.length === it.items.length) { ask(it.pay); if (!S.demo) { say(it.pay); armIdle(); } }
+      });
+      return;
+    }
+    if (a === 'tap') {
+      const t = S.token; S.busy = true;
+      glide(tray.querySelector('.cardpic'), scene.querySelector('.reader'), 480).then(() => {
+        if (t !== S.token) return;
+        S.busy = false; S.done = 1; clink(900); scene.classList.remove('is-in'); DRAW.card(it); fit(); ask(it.then);
+        if (!S.demo) { say(it.then); armIdle(); }
+      });
       return;
     }
     if (a === 'remove') { S.put.splice(Number(el.dataset.i), 1); clink(1200); redraw(); return; }
@@ -282,6 +359,12 @@
     if (a === 'check') { if (allow('check')) check(); return; }
     if (!allow(v)) return;
     if (a === 'hole') { if (Number(v) === it.answer) { S.busy = true; glide(tray.querySelector('.coin'), el, 480).then(() => { el.classList.add('is-full'); tray.innerHTML = ''; clink(); win(el); }); } else miss(el, it.tip); return; }
+    if (a === 'spot') {
+      if (v !== it.answer) { miss(el, it.tip, 'place'); return; }
+      S.busy = true;
+      glide(tray.querySelector('.cardpic,.coin,.note'), el.querySelector('.reader,.spotpic'), 520).then(() => { tray.innerHTML = ''; clink(v === 'reader' ? 900 : 1700); if (v === 'reader') el.querySelector('.rscreen').innerHTML = APPROVED; win(el); });
+      return;
+    }
     if (a === 'pot') {
       if (v !== it.keys[S.done]) { miss(el, it.tip, 'pot'); return; }
       const t = S.token; S.busy = true;
@@ -295,6 +378,8 @@
     if (a === 'pick') { if (Number(v) === it.answer) win(el); else miss(el, it.tip); return; }
     if (a === 'choose' || a === 'deal') { if (Number(v) === it.answer) win(el); else miss(el, it.tip); }
   }
+  // paying with pound coins: Ollie counts them with him
+  function countOn() { if (!S.demo && S.it.trayCoins.length === 1) say(fm(sum(S.put))); }
   function check() {
     const it = S.it, btn = $('checkBtn');
     if (it.kind === 'budget') {
@@ -310,7 +395,7 @@
       if (it.kind === 'same' && same(S.put, it.other)) { miss(btn, 'Those are the same coins. Try different ones.', 'copy'); return; }
       win(btn); return;
     }
-    if (it.kind === 'next') { miss(btn, d < 0 ? fm(total) + ' is not enough for ' + fm(it.price) + '.' : fm(total) + ' is too much. Fewer pounds will do.', d < 0 ? 'under' : 'over'); return; }
+    if (it.kind === 'next' || it.kind === 'till') { if (it.whole) { miss(btn, 'That is ' + fm(total) + '. The price is ' + fm(it.price) + '.', d < 0 ? 'under' : 'over'); return; } miss(btn, d < 0 ? fm(total) + ' is not enough for ' + fm(it.price) + '.' : fm(total) + ' is too much. Fewer pounds will do.', d < 0 ? 'under' : 'over'); return; }
     if (it.kind === 'scale') { miss(btn, d > 0 ? 'Too heavy. Tap a coin to take it off.' : 'Too light. Add some more.', d > 0 ? 'over' : 'under'); return; }
     miss(btn, d > 0 ? 'That is ' + fm(total) + '. It is too much. Take ' + fm(d) + ' off.' : 'That is ' + fm(total) + '. You need ' + fm(-d) + ' more.', d > 0 ? 'over' : 'under');
   }
@@ -325,13 +410,14 @@
     tray.querySelectorAll('[data-act]').forEach((b) => { if (b !== el) b.classList.add('is-rest'); });
     react(it);
     if (S.demo) return;
+    if (S.copy) { tip('Well done!'); S.timer = setTimeout(next, 2200); return; }   // the same puzzle Ollie did: no star
     const clean = S.misses === 0, g = coach.guard ? coach.guard.finishItem(clean) : { ms: null, impulsive: false };
     if (clean) Stars.win(it.skill, null, meta({ impulsive: !!g.impulsive, ms: g.ms, hints: g.hints, el: el || scene }));
     const out = ladder.result(S.plan, clean, { support: S.support, impulsive: !!g.impulsive });
     tip(out && out.note ? out.note : CD.pick(['Well done!', 'That’s it.', 'Nice work!', 'Lovely!']), true);
-    coach.say(CD.pick(['Well done!', 'Nice work!', 'Lovely!']));
+    say('Well done!');
     coach.updatePanel();
-    S.timer = setTimeout(next, it.kind === 'more' || it.kind === 'deal' || it.kind === 'card' ? 2900 : 2200);
+    S.timer = setTimeout(next, /more|deal|card|till|next/.test(it.kind) ? 2900 : 2200);
   }
   /* The answer is the reward: the picture finishes itself. */
   function react(it) {
@@ -339,32 +425,40 @@
     if (it.kind === 'pay' || it.kind === 'next') {
       if (it.world === 'machine') { const h = scene.querySelector('.mhatch'); glide(buy, h, 800).then(() => { h.innerHTML = A.thing(it.item.id); }); if (!calm()) buy.style.opacity = 0; }
       else { glide(buy, scene.querySelector('.bagbox'), 800); if (!calm()) buy.style.opacity = 0; }
-      if (it.kind === 'next') $('aid').innerHTML = `<p class="note-line">Change: ${fm(it.target - it.price)}</p>`;
+      if (it.kind === 'next' && !it.whole) changeLine(it.target - it.price);
       if (!S.demo) S.bought.push({ id: it.item.id, price: it.price });
+    }
+    if (it.kind === 'till') {
+      if (it.notes) scene.insertAdjacentHTML('beforeend', '<div class="aid" id="aid"></div>');
+      changeLine(it.answer - it.price); fit();
+      if (!S.demo) it.items.forEach((x, i) => S.bought.push({ id: x.id, price: it.prices[i] }));
     }
     if (it.kind === 'budget') { DRAW.budget(it); scene.querySelectorAll('.is-in').forEach((x) => x.classList.add('is-right')); if (!S.demo) S.picked.forEach((i) => S.bought.push({ id: it.shelf[i].item.id, price: it.shelf[i].price })); tray.innerHTML = ''; }
     if (it.kind === 'more') worths(it);
     if (it.kind === 'same' || it.kind === 'pound' || it.kind === 'change') redraw();
     if (it.kind === 'count' && it.help === 2) scene.querySelector('.mbar').outerHTML = bar(it.order, { start: 0 });
-    if (it.kind === 'deal') it.deals.forEach((d, i) => { scene.querySelector(`[data-each="${i}"]`).textContent = fm(d.unit) + ' each'; });
-    if (it.kind === 'card') { const c = scene.querySelector('.cardfly'); c.classList.add('tap'); setTimeout(() => { if ($('bankNow')) { $('bankNow').textContent = fm(it.answer); $('bankSay').textContent = 'left now'; clink(900); } }, calm() ? 0 : 700); }
+    if (it.kind === 'cardok') {
+      const c = scene.querySelector('.cardfly'), t = S.token; c.classList.add('tap');
+      setTimeout(() => { if (t !== S.token) return; scene.querySelector('.rscreen').innerHTML = it.answer ? APPROVED : DECLINED; if (it.answer) $('bankNow').textContent = fm(it.from - it.price); clink(900); }, calm() ? 0 : 700);
+    }
     if (it.kind === 'off') scene.querySelector('.buy').insertAdjacentHTML('beforeend', A.tag(it.answer, { cls: 'now' }));
     if (it.kind === 'scale') tilt(0);
   }
+  const changeLine = (p) => { $('aid').innerHTML = `<p class="note-line">Your change: ${fm(p)}</p>`; };
   const worths = (it) => { const m = Math.max.apply(null, it.coins); it.coins.forEach((v) => { const w = scene.querySelector(`[data-worth="${v}"]`); w.innerHTML = `<span class="wbar ${colourOf(v)}" style="width:${Math.max(3, v / m * 100)}%"></span><b>${v === 1 ? '1 penny' : v + ' pennies'}</b>`; }); };
 
   function miss(el, words, type) {
     const it = S.it;
     S.misses++;
     if (coach.guard && !S.demo) coach.guard.recordMiss((el && el.dataset.v) || 'check');
-    if (S.misses === 1) Stars.miss(it.skill, null, meta({ errorType: type || it.kind }));
+    if (S.misses === 1 && !S.copy) Stars.miss(it.skill, null, meta({ errorType: type || it.kind }));
     if (el) {
       el.classList.remove('wobble'); void el.offsetWidth; el.classList.add('wobble');
-      if (/hole|pick|choose|deal/.test(el.dataset.act)) { el.classList.add('is-gone'); el.disabled = true; }
+      if (/hole|spot|pick|choose|deal/.test(el.dataset.act)) { el.classList.add('is-gone'); el.disabled = true; }
     }
     tip(words);
     if (S.misses === 2) { S.support = 'assisted'; AID(it); }
-    const left = document.querySelectorAll('.hole:not(:disabled),[data-act="pick"]:not(:disabled),[data-act="choose"]:not(:disabled),[data-act="deal"]:not(:disabled)').length;
+    const left = document.querySelectorAll('.hole:not(:disabled),.spot:not(:disabled),[data-act="pick"]:not(:disabled),[data-act="choose"]:not(:disabled),[data-act="deal"]:not(:disabled)').length;
     if (S.misses === 3 || left === 1) { S.support = 'assisted'; glowNext(); }
     if (S.misses >= 4) doIt();
     armIdle();
@@ -375,14 +469,26 @@
     if (it.kind === 'count') { if (it.help !== 2) aid.innerHTML = bar(it.order, { hideLast: true, start: 0 }); countAloud(it); }
     else if (it.kind === 'more') worths(it);
     else if (it.kind === 'enough') aid.innerHTML = reach(it.coins, it.price);
+    else if (it.kind === 'cardok') aid.innerHTML = reach([it.from], it.price);
+    else if (it.kind === 'till') { if (!it.notes) aid.innerHTML = reach(S.put, it.price); }
     else if (it.kind === 'budget') { S.showTill = true; DRAW.budget(it); }
     else if (it.kind === 'basket') { const p = it.prices, a = sum(p.map((x) => x - x % 100)), b = sum(p.map((x) => x % 100)); aid.innerHTML = `<p class="note-line">Pounds: ${fm(a)} &nbsp; Pence: ${b}p${b >= 100 ? ' (that is ' + fm(b) + ')' : ''}</p>`; }
-    else if (it.kind === 'card') aid.innerHTML = bar([it.price], { plain: true, target: it.from, start: 0, end: fm(it.from) });
+    else if (it.kind === 'card') countBank();
     else if (it.kind === 'off') { const n = it.pct === 25 ? 4 : (it.pct === 50 ? 2 : 10), cut = it.pct === 20 ? 2 : 1; aid.innerHTML = `<div class="parts">${Array(n).fill(0).map((_, i) => `<span class="${i < cut ? 'cut' : ''}">${fm(it.price / n)}</span>`).join('')}</div>`; }
-    else if (it.kind === 'deal') it.deals.forEach((d, i) => { scene.querySelector(`[data-each="${i}"]`).textContent = d.n === 1 ? '' : fm(d.price) + ' shared by ' + d.n; });
+    else if (it.kind === 'deal') scene.querySelectorAll('.each').forEach((e) => e.classList.add('is-look'));
     else if (it.kind === 'next') aid.innerHTML = reach(S.put, it.price);
     else if (it.target != null && it.kind !== 'scale') { S.barOn = true; redraw(); }
     fit();
+  }
+  // the pounds that are left in the bank, counted one by one
+  async function countBank() {
+    const t = S.token, left = [...scene.querySelectorAll('.blocks > span:not(.spent)')];
+    for (let i = 0; i < left.length; i++) {
+      if (t !== S.token || (S.solved && !S.demo)) return;
+      left[i].classList.add('is-count'); left[i].dataset.run = i + 1;
+      if (S.demo || i < left.length - 1) say(fm((i + 1) * 100));
+      await new Promise((r) => setTimeout(r, 800 / coach.demo.speed));
+    }
   }
   function reach(coins, price) {
     const m = Math.max(sum(coins), price) * 1.12;
@@ -395,7 +501,7 @@
       const i = it.coins.findIndex((c, k) => c === v && !used.includes(k)); used.push(i);
       run += v; const c = row && row.querySelector(`[data-n="${i}"]`);
       if (c) { c.classList.add('is-count'); c.dataset.run = used.length === it.order.length && !S.demo ? '?' : fm(run); }
-      if (used.length < it.order.length || S.demo) coach.say(fm(run));
+      if (used.length < it.order.length || S.demo) say(fm(run));
       await new Promise((r) => setTimeout(r, 1050 / coach.demo.speed));
     }
   }
@@ -410,8 +516,7 @@
     const ok = await play(solve(it), () => t === S.token, 700);
     if (!ok) { S.demo = false; return; }
     S.demo = false; S.solved = true;
-    ladder.result(S.plan, false, { support: 'assisted' });
-    if (coach.guard) coach.guard.finishItem(false);
+    if (!S.copy) { ladder.result(S.plan, false, { support: 'assisted' }); if (coach.guard) coach.guard.finishItem(false); }
     coach.updatePanel();
     S.timer = setTimeout(next, 2600);
   }
@@ -421,7 +526,7 @@
       for (let n = 0; n < 40 && S.busy; n++) await new Promise((r) => setTimeout(r, 50));
       if (!live()) return false;
       const e = document.querySelector(s.sel);
-      if (e) { e.classList.add('is-glow'); await new Promise((r) => setTimeout(r, 350 / coach.demo.speed)); if (!live()) return false; act(e); if (s.say) coach.say(s.say); }
+      if (e) { e.classList.add('is-glow'); await new Promise((r) => setTimeout(r, 350 / coach.demo.speed)); if (!live()) return false; act(e); if (s.say) say(s.say); }
     }
     for (let n = 0; n < 40 && !S.solved; n++) await new Promise((r) => setTimeout(r, 50));
     return live();
@@ -436,76 +541,81 @@
       if (S.solved || S.demo || S.paused || coach.demo.running) return;
       if (S.support === 'none') S.support = 'prompted';
       if (coach.guard) coach.guard.noteHint();
-      tip(S.it.prompt);
-      const row = tray.children.length ? tray.firstElementChild : scene.querySelector('.spread,.deals');
+      tip(S.ask);
+      const row = tray.children.length ? tray.firstElementChild : scene.querySelector('.spread,.deals,.belt,.counter');
       if (row) coach.pulse(row);
       armIdle();
     }, 13000);
   }
 
-  /* ---------- show, then watch me, then your turn ---------- */
-  function turnOff() { $('turnBtn').classList.remove('visible'); coach.hideBanner(); S.demo = false; document.body.classList.remove('is-watching'); }
-  async function spoken(ms, tok) {
-    await coach.wait(ms, tok);
-    for (let n = 0; n < 30 && window.Kit && Kit.isSpeaking && Kit.isSpeaking(); n++) await coach.wait(200, tok);
-    await coach.wait(350, tok);
-  }
-  async function watch(plan) {
-    clearTimeout(S.timer); stopIdle(); coach.stopDemo(); coach.hideAllCards(); turnOff();
-    const tok = coach.demo.token, st = STAGES[plan.stage];
-    coach.demo.running = true; S.paused = false; S.plan = plan; S.token++;
-    coach.kindCard(plan.stage, plan.card === 'again' ? 'again' : (plan.card === 'challenge' ? 'challenge' : 'new'));
-    coach.showCard('newKindCard');
-    coach.say($('newKindTitle').textContent + '. ' + st.line);
-    await spoken(3400, tok);
-    coach.hideCard('newKindCard');
-    document.body.classList.add('is-watching');
-    S.demo = true; S.paused = false;
-    coach.showBanner('watch', '\u{1F440} Watch me – this is a demo', 'You don’t need to press anything yet');
-    for (const b of st.show || []) await beat(b, tok);
-    show(CD.makeItem(plan.stage - 1, 0));
-    $('promptText').textContent = demoLine(S.it);
-    await coach.wait(500, tok);
-    coach.say(demoLine(S.it));
-    await spoken(1700, tok);
-    const sh = coach.shellRect();
-    coach.showFinger(sh.width / 2, sh.height * 0.85);
-    if (S.it.kind === 'count') { await countAloudDemo(tok); }
-    for (const s of solve(S.it)) {
-      for (let n = 0; n < 40 && S.busy; n++) await coach.wait(50, tok);
-      const e = document.querySelector(s.sel);
-      if (!e) continue;
+  /* ---------- Watch me: a short show, Ollie does one on the paper stage, then the child copies it ---------- */
+  // say it, and go on when it has been said (never faster than ms)
+  const tell = (words, ms, tok) => { const w = window.CoinWords.spoken(words); return Promise.all([w ? coach.tell(w, tok) : null, coach.wait(ms, tok)]); };
+  // p = the ladder's card, or null when somebody asked to see it again
+  async function watch(stage, p) {
+    clearTimeout(S.timer); stopIdle(); coach.stopDemo(); coach.hideAllCards(); showOllie(false);
+    const tok = coach.demo.token, st = STAGES[stage], isNew = !!p && p.card !== 'again';
+    coach.demo.running = true; S.paused = true; S.copy = null;
+    if (p) {
+      S.plan = p;
+      coach.kindCard(stage, !isNew ? 'again' : (p.card === 'challenge' ? 'challenge' : 'new'));
+      if (isNew) $('newKindSmall').textContent = (stage > MAIN ? 'Coin sums. ' : 'Stage ' + stage + ' of ' + MAIN + '. ') + 'Watch me do the first one.';
+      coach.showCard('newKindCard');
+      if (isNew) await coach.tell('Here’s a new puzzle.', tok);
+      await coach.wait(isNew ? 900 : 2200, tok);
+    }
+    await coach.stageIn(tok);
+    const it = CD.makeItem(stage - 1, 0), beats = st.show || [], steps = solve(it).length;
+    S.demo = true; S.solved = true;
+    if (beats.length) draw(beats[0]); else show(it);
+    await coach.stageOpen(beats.length + (it.kind === 'count' ? 1 : 0) + steps, tok, !isNew);
+    for (const b of beats) { await beat(b, tok); coach.bead(); }
+    show(it);
+    await tell(window.CoinWords.doing(it), 900, tok);
+    if (it.kind === 'count') { countAloud(it); await coach.wait(1050 * it.order.length + 200, tok); coach.bead(); }
+    if (it.kind === 'enough') { $('aid').innerHTML = reach(it.coins, it.price); fit(); }
+
+    let run = sum(it.start || []) + (it.kind === 'change' ? it.price : 0);
+    for (let k = 0; k < steps; k++) {
+      await coach.until(() => !S.busy, tok, 3000);
+      const next1 = solve(it)[0], e = next1 && document.querySelector(next1.sel);   // solve() starts from what is already done
+      if (!e) break;
+      const a = e.dataset.act, v = e.dataset.v;
       await coach.point(e, tok, null);
       act(e);
-      if (s.say) coach.say(s.say);
-      await spoken(700, tok);
+      if (a === 'add') run += Number(v);
+      if (a === 'tap' || a === 'scan') await coach.until(() => !S.busy, tok, 3000);
+      if (a === 'tap') { countBank(); await coach.wait(850 * it.answer / 100, tok); }
+      await tell(window.CoinWords.step(it, a, a === 'add' ? Number(v) : v, run), 700, tok);
+      coach.bead();
     }
-    await coach.wait(1200, tok);
-    coach.hideFinger();
-    coach.demo.running = false; S.solved = true;
-    if (!plan.replay) ladder.shown(plan);
-    if (window.Kit && Kit.chime) Kit.chime(false);
-    document.body.classList.remove('is-watching');
-    coach.showBanner('turn', 'That’s how you do it. Now it’s your turn!');
-    coach.say('That’s how you do it. Now it’s your turn!');
-    $('turnBtn').classList.add('visible');
+    await coach.wait(1300, tok);
+    if (p) ladder.shown(p);
+    S.example = { item: it, stage };
+    await coach.handOver(tok);                             // calls yourTurn() when he takes the hand
   }
-  /* In the demo the voice says what it is doing itself; it never tells him to do something. */
-  function demoLine(it) {
-    const k = CD.coinByValue(it.answer);
-    return { match: 'I am putting this coin in its place.', find: 'I am looking for the ' + k.label + '.', sort: 'I am sorting these coins.', scale: 'I am making the scales level.',
-      more: 'I am looking for the coin that is worth more.', count: 'I am counting this money.', pay: it.item && 'I am buying ' + it.item.name + ' for ' + fm(it.price || 0) + '.',
-      same: 'I am making ' + fm(it.target || 0) + ' with different coins.', pound: 'I am adding coins to make £1.', next: 'It costs ' + fm(it.price || 0) + '. I am giving just enough pounds.',
-      change: 'It costs ' + fm(it.price || 0) + '. They gave ' + fm(it.paid || 0) + '. I am giving the change.', enough: 'It costs ' + fm(it.price || 0) + '. I am checking if I have enough.',
-      basket: 'I am adding the prices.', budget: 'I have ' + fm(it.max || 0) + '. I am choosing ' + it.need + ' things.', card: 'I had ' + fm(it.from || 0) + '. I paid ' + fm(it.price || 0) + '. I am finding what is left.',
-      deal: 'I am finding the better buy.', off: 'It was ' + fm(it.price || 0) + '. Now it is ' + it.pct + '% off.' }[it.kind];
+  // He has taken the hand: his first go is the very puzzle Ollie just did.
+  function yourTurn() {
+    const x = S.example; S.example = null; S.demo = false;
+    if (!x) { next(); return; }
+    begin(x.item); S.copy = x;
   }
-  async function countAloudDemo(tok) { const p = countAloud(S.it); await coach.wait(1050 * S.it.order.length + 200, tok); await p; }
+  // Ollie waits in the corner: tap him to see it again, then carry on with the same puzzle.
+  let ollieBtn = null;
+  function showOllie(on) {
+    if (!ollieBtn && coach.turn) ollieBtn = coach.turn.againButton(document.querySelector('.prompt'), showMeAgain);
+    if (ollieBtn) ollieBtn.hidden = !on;
+  }
+  function showMeAgain() {
+    if (S.paused || S.solved || S.busy || S.demo || coach.demo.running) return;
+    if (!S.copy) S.back = { item: S.it, plan: S.plan };
+    watch(S.copy ? S.copy.stage : S.plan.stage, null);
+  }
 
   /* One short beat of the show: a picture and one sentence. */
-  async function beat(b, tok) {
+  function draw(b) {
     S.solved = true; S.token++; document.body.dataset.kind = 'show';
-    $('promptText').textContent = b.say || ''; $('tip').textContent = ''; tray.innerHTML = '';
+    $('promptText').textContent = b.say || '\u00a0'; $('tip').textContent = ''; tray.innerHTML = '';
     const big = (v, face) => `<span class="still lab" data-v="${v}">${A.coin(v, face)}<em>${fm(v)}</em></span>`;
     const H = {
       row: () => `<div class="spread">${b.c.map((v) => big(v).replace('still lab', 'still lab' + (b.win === v ? ' is-win' : ''))).join('')}</div>`,
@@ -521,28 +631,33 @@
       gap: () => `<div class="counter"><div class="buy">${A.thing('marble')}${A.tag(b.price)}</div><div class="gave"><small>They gave</small>${A.coin(b.paid)}</div></div>${bar(b.c || [], { target: b.paid - b.price, from: b.price, start: b.price, end: fm(b.paid) })}`,
       basket: () => `<div class="counter wide">${thingTag({ id: 'milk' }, b.prices[0])}<span class="plus">+</span>${thingTag({ id: 'apple' }, b.prices[1])}<span class="plus">=</span>${A.tag(sum(b.prices))}</div>`,
       budget: () => `<div class="counter wide">${thingTag({ id: 'ball' }, b.prices[0])}${thingTag({ id: 'juice' }, b.prices[1])}</div>${bar(b.prices, { plain: true, target: b.max, end: fm(b.max), marks: true })}`,
-      card: () => `<div class="counter"><div class="reader"><div class="rscreen">${fm(b.price)}</div><div class="rpad"></div><div class="cardfly ${b.done ? '' : 'tap'}">${A.card}</div></div><div class="bank"><small>In the bank</small><b>${fm(b.done ? b.from - b.price : b.from)}</b></div></div>`,
-      deal: () => `<div class="deals"><span class="deal"><span class="lots n${b.n}">${Array(b.n).fill(A.thing(b.item)).join('')}</span><span class="dline"><b>${b.n}</b> for ${A.tag(b.price)}</span><span class="each">${fm(b.price / b.n)} each</span></span></div>`,
+      cardpic: () => `<div class="counter"><span class="bigcard">${A.card}</span></div>`,
+      tapin: () => `<div class="counter">${reader(APPROVED, 'big', `<div class="cardfly tap">${A.card}</div>`)}</div>`,
+      pounds: () => `<div class="spread row">${b.c.map((v, i) => `<span class="still" data-n="${i}">${A.coin(v)}</span>`).join('')}</div>`,
+      receipt: () => { const n = b.upto || b.prices.length; return `<div class="counter tillrow"><div class="belt">${b.items.map((x, i) => `<span class="scanme ${i < n ? 'is-done' : ''}">${A.thing(x)}${A.tag(b.prices[i])}</span>`).join('')}</div>${receipt(b.items, b.prices.slice(0, n), n === b.prices.length)}</div>`; },
+      blocks: () => `<div class="counter">${reader(b.spent ? APPROVED : 'Ready', '', `<div class="cardfly ${b.spent ? 'tap' : ''}">${A.card}</div>`)}${bank(b.from, b.spent, 'In the bank')}</div>`,
+      deal: () => `<div class="deals"><span class="deal"><span class="lots n${b.n}">${Array(b.n).fill(A.thing(b.item)).join('')}</span><span class="shelflabel"><span class="dline">${b.n} for <b>${fm(b.price)}</b></span><span class="each">${fm(b.price / b.n)} each</span></span></span></div>`,
       off: () => `<div class="counter"><div class="buy big">${A.thing('ball')}${A.tag(b.price, { was: true })}<span class="sale">${b.pct}%<small>off</small></span>${A.tag(b.price * (100 - b.pct) / 100, { cls: 'now' })}</div></div>`
     };
     scene.innerHTML = H[b.t](); fit();
     scene.classList.remove('is-in'); void scene.offsetWidth; scene.classList.add('is-in');
+  }
+  async function beat(b, tok) {
+    draw(b);
     if (b.t === 'names') {
       for (const v of b.c) {
         const e = scene.querySelector(`[data-v="${v}"]`); e.classList.add('is-win');
-        $('promptText').textContent = CD.coinByValue(v).label; coach.say(CD.coinByValue(v).spoken);
-        await spoken(1200, tok); e.classList.remove('is-win');
+        $('promptText').textContent = CD.coinByValue(v).label; await tell(CD.coinByValue(v).spoken + '.', 1200, tok); e.classList.remove('is-win');
       }
       return;
     }
-    coach.say(b.say);
-    await spoken(Math.max(2400, 60 * b.say.length + (b.t === 'break' ? 300 * b.c : 0)), tok);
+    await tell(b.say, b.t === 'break' ? 1400 + 300 * b.c : 1800, tok);
     if (b.count) {
       let run = 0;
       for (let i = 0; i < b.c.length; i++) {
         run += b.c[i];
         const e = scene.querySelector(`[data-n="${i}"]`); e.classList.add('is-count'); e.dataset.run = fm(run);
-        coach.say(fm(run)); await spoken(800, tok);
+        await tell(fm(run), 750, tok);
       }
       await coach.wait(500, tok);
     }
@@ -571,7 +686,7 @@
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.ghost) {
       if (Math.hypot(dx, dy) < 9) return;
-      const src = drag.el.querySelector('.coin,.note'), r = src.getBoundingClientRect(), g = src.cloneNode(true);
+      const src = drag.el.querySelector('.coin,.note,.cardpic'), r = src.getBoundingClientRect(), g = src.cloneNode(true);
       Object.assign(g.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', zIndex: 400, pointerEvents: 'none' });
       g.classList.add('dragging'); document.body.appendChild(g); drag.ghost = g; drag.el.classList.add('is-lifted');
     }
@@ -590,17 +705,25 @@
     if (e.type === 'pointercancel') return;
     const over = document.elementFromPoint(e.clientX, e.clientY), t = over && over.closest('[data-drop]');
     if (!t || S.solved || S.busy) return;
-    if (d.el.dataset.act === 'add') { S.put.push(Number(d.el.dataset.v)); clink(1700); redraw(); armIdle(); }
+    if (d.el.dataset.act === 'add') { S.put.push(Number(d.el.dataset.v)); clink(1700); redraw(); countOn(); armIdle(); }
     else if (t.dataset.act) act(t);
   }
   window.addEventListener('pointerup', drop); window.addEventListener('pointercancel', drop);
 
   /* ---------- begin ---------- */
-  $('sayBtn').addEventListener('click', () => { if (!coach.demo.running && S.it) coach.say($('promptText').textContent); });
+  $('sayBtn').addEventListener('click', () => { if (!coach.demo.running && S.it) say(S.ask); });
   $('startPic').innerHTML = [2, 50, 100].map((v) => A.coin(v)).join('');
-  function reached() { return Math.max(ladder.stage, 1); }
-  if (window.CoinPlay) window.CoinPlay.setup({ coach, reached, clink, glide, calm, reach, S, onClose: () => { if (S.started) { coach.hideAllCards(); next(); } else coach.showCard('startCard'); } });
-  coach.bind(); coach.updatePanel(); coach.showCard('startCard');
+  if (window.CoinPlay) window.CoinPlay.setup({ coach, say, at: ladder.at, clink, glide, calm, reach, S, onClose: () => { if (S.started) { coach.hideAllCards(); next(); } else coach.showCard('startCard'); } });
+  coach.bind();
+  // the 👪 panel: the side path under its own heading, and its switch
+  const row = $('gpStages'), sideBtns = [...row.children].slice(MAIN), sideRow = document.createElement('div');
+  sideRow.className = 'gp-row'; sideBtns.forEach((b, i) => { b.textContent = (i + 1) + '. ' + CD.STAGES[MAIN + i].name; sideRow.appendChild(b); });
+  row.after(sideRow); sideRow.insertAdjacentHTML('beforebegin', '<p class="gp-label">Coin sums, the side path (3 puzzles in the middle of a sitting; they never hold him back)</p><div class="gp-row"><button type="button" class="gp-btn" id="gpSums"></button></div>');
+  sideBtns.forEach((b) => b.addEventListener('click', drawSums));
+  function drawSums() { $('gpSums').textContent = 'Coin sums: ' + (ladder.sumsOff ? 'off' : 'on'); $('gpSums').classList.toggle('active', !ladder.sumsOff); }
+  $('gpSums').addEventListener('click', () => { ladder.setSums(ladder.sumsOff); drawSums(); coach.updatePanel(); });
+  drawSums();
+  coach.updatePanel(); coach.showCard('startCard');
 
-  window.coinsGame = { ladder, coach, S, solve, act, show, next, watch, speed: (n) => { coach.demo.speed = n; }, item: () => S.it };
+  window.coinsGame = { ladder, coach, S, solve, act, show, next, watch: (n) => watch(n, null), speed: (n) => { coach.demo.speed = n; }, item: () => S.it };
 })();

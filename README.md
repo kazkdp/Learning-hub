@@ -16,6 +16,7 @@ This file is a map. Rules live in the files it points to.
 | `ROADMAP.md` | Where the hub is going, what's decided, known gaps. |
 | `story-time/AI-INSTRUCTIONS.md` | The Story Time question file format. |
 | `books/LIBRARY-RULES.md` | The Library book format. |
+| `books/HOW-TO-MAKE-A-BOOK.md` | How ChatGPT/Codex makes a Library book, step by step. |
 
 ## The shared parts (`kit/`)
 
@@ -30,12 +31,14 @@ Each file's header explains its functions.
 | `guard.js` | The tap guard: settling time, rapid-tap pause, same-position habit. |
 | `hub-core.js` | Sensory Profile, Today's Plan, Sync Codes, kitchen-table tips (no screen code; also runs in tests). |
 | `kit.js` | Voice (`Kit.speak`), settings, section pages, the press-and-hold 👪 lock, testing mode. |
+| `turn.js`, `turn.css`, `art/turn/` | The new Watch me: paper stage, Ollie and the hand that shows whose turn it is (used through `coach.js`; Addition only so far). Art is drawn by `tools/make-turn-art/`. |
 | `coach.js` | Cards, demo finger, banners and 👪 panel for ladder games (Addition, Taking Away, More or Less). |
 | `ollie.js`, `art/` | Ollie the owl and the cast (Leo, Maya, Milo, Rex), drawn once. Section pictures. |
 | `topbar.css` | The one top bar every game uses (Home, section, name and stage line, Sound, Grown-ups, ⭐). |
 | `ui.css`, `ui-kit.html` | The shared UI kit (`.lh-*` classes) and its showcase. |
+| `paper.css`, `paper.js`, `paper-kit.html`, `art/paper-linen.webp` | The paper look every app starts from (`PAPER-LOOK.md`), and a page showing whole screens, every piece and all the colours. |
 | `kit.css`, `nightsky.css` | The older game look, and the night-sky look of Addition, Taking Away and More or Less. |
-| `audio/` | The pre-recorded hub voice. |
+| `audio/` | The older pre-recorded hub voice; `audio/ollie/` is Ollie's own voice, which replaces it app by app (RULES.md §2.7). |
 
 ## Pages
 
@@ -54,7 +57,8 @@ Each file's header explains its functions.
 | `node tools/check-docs.mjs` | Rule files only name files that exist. |
 | `node --test tools/test-core.mjs` | Unit tests for the shared parts. |
 | `node tools/bump-versions.mjs [kit/<file>]` | Raise a shared file's `?v=` number (kept in `tools/kit-versions.json`) and set it on every page. |
-| `tools/bake-*.mjs` | Record voices and pictures in advance (need a Gemini key in the environment; never commit keys). |
+| `python3 tools/bake-book.py check <slug>` | A Library book: `check` lists what is missing and which words are new; `bake` records the Google voice and builds it; `publish` puts it live. |
+| `tools/bake-*.mjs` | Record voices and pictures in advance (need a Google key in the environment; never commit keys). `bake-lines.mjs` records Ollie's lines from `tools/voice-lines/` (only the new ones), and `tools/check-voice.mjs` notes any that are missing in `VOICE-TO-RECORD.md`. Guide: `VOICE.md`. |
 
 `server.js`, `package.json`, `bun.lock` and `metadata.json` only run a preview in other tools (Google AI Studio). Nothing on the live site uses them.
 

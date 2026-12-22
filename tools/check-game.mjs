@@ -67,6 +67,9 @@ function check(path) {
       warnings.push('something is fixed to the top of the screen and will sit under the hub bar: ' + rule.split('{')[0].trim());
     }
   }
+  if (!/<link[^>]+href=["'][^"']*\bpaper\.css/i.test(html) || !/\bdata-paper=|human-body\/paper\.css/i.test(html)) {
+    warnings.push('not in the paper look yet: load kit/paper.css and set data-paper on <body> (PAPER-LOOK.md)');
+  }
   const hasOwnTopbar = /class=["'][^"']*\btopbar\b/i.test(html) || /\bdata-stars-slot\b/i.test(html);
   if (!hasOwnTopbar && /(^|[^-])height\s*:\s*100d?vh/.test(css) && !/calc\(\s*100d?vh\s*-\s*56px\s*\)/.test(css)) {
     warnings.push('uses 100vh: if the game fills the screen it should be calc(100vh - 56px) to leave room for the hub bar');

@@ -894,8 +894,8 @@
 
   <script src="kit/store.js?v=5"></script>
   <script src="kit/hub-core.js?v=7"></script>
-  <script src="kit/kit.js?v=23"></script>
-  <script src="kit/curriculum.js?v=33"></script>
+  <script src="kit/kit.js?v=25"></script>
+  <script src="kit/curriculum.js?v=34"></script>
   <script>
     (function () {
       'use strict';
@@ -1250,7 +1250,7 @@
               var bar = s.recPct != null
                 ? '<span class="bar-track" aria-hidden="true"><span class="bar-fill ' + fillCls + '" style="width:' + s.recPct + '%"></span></span>'
                 : '';
-              var curNote = s.current ? ' · Current' : (s.skipped ? ' · Checking via reviews' : '');
+              var curNote = s.current ? ' · Current' : s.side ? ' · Side path' : (s.skipped ? ' · Checking via reviews' : '');
               var objTitle = s.ukObjective ? (s.ukObjective.framework + ': ' + s.ukObjective.title) : '';
               var indepNote = s.independence && s.independence.rank > 0 ? ('<div class="item-meta senco-meta">AET: ' + esc(s.independence.short) + '</div>') : '';
               return '<tr class="' + cls + '">' +
@@ -1514,9 +1514,9 @@
       function whereText(rep) {
         if (!rep.started) return '<span class="tone-muted">Not started</span>';
         if (rep.placing) return '<span class="tone-muted">Finding his level…</span>';
-        if (rep.expert) return 'All ' + rep.stages.length + ' stages done';
+        if (rep.expert) return 'All ' + rep.mainTotal + ' stages done';
         if (rep.resting && rep.currentStage) return 'Up to date: ' + rep.currentStage.n + ' of ' + rep.stages.length + ' stages';
-        if (rep.currentStage) return 'Stage ' + rep.currentStage.n + ' of ' + rep.stages.length + ': ' + esc(rep.currentStage.name);
+        if (rep.currentStage) return 'Stage ' + rep.currentStage.n + ' of ' + rep.mainTotal + ': ' + esc(rep.currentStage.name);
         if (rep.deckSummary) return rep.deckSummary.mastered + ' of ' + rep.deckSummary.total + ' cards known';
         if (rep.kind === 'comprehension' && rep.workingBand) return esc(rep.workingBand.name) + ' · ' + rep.totalTried + ' ' + (rep.totalTried === 1 ? 'question' : 'questions');
         if (rep.kind === 'reading' && rep.readingSummary) return rep.readingSummary.uniqueBooks + ' ' + (rep.readingSummary.uniqueBooks === 1 ? 'book' : 'books') + ' read';

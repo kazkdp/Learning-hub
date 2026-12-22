@@ -1,0 +1,84 @@
+/* Learning Hub – whose turn is it? The paper stage's look (kit/turn.css, goes with kit/turn.js).
+   While Ollie shows how, the game sits on a small paper stage: curtains at the sides, a board above, beads below.
+   Colours come from the game: --turn-curtain and --turn-top (Coach.create({ turn: { curtain, top } })). */
+.turn { position: fixed; left: 0; right: 0; bottom: 0; top: var(--bar-h, 64px); z-index: 200; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+  --turn-curtain: #3E6BC4; --turn-top: #F8EBCF; --turn-card: #FFFDF6; --turn-ink: #2B2745; --turn-gold: #F6B73C; --turn-green: #2F8F62;
+  font-family: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.turn.is-leaving { pointer-events: none; }
+.turn * { box-sizing: border-box; }
+.turn img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; pointer-events: none; }
+/* the light on the stage: everything outside it falls into shade */
+.turn-light { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .8s ease;
+  background: radial-gradient(ellipse 58% 62% at 50% 48%, transparent 62%, rgba(10, 7, 26, .5) 100%); }
+.turn.is-show .turn-light { opacity: 1; }
+/* a curtain: grey card tinted with the game's colour */
+.turn-curtain { position: absolute; top: 0; bottom: -8px; width: 50.6%; transform: scaleX(var(--fold, 0)); filter: drop-shadow(0 0 14px rgba(10, 6, 30, .45)); transition: transform 1.05s cubic-bezier(.45, .05, .25, 1); will-change: transform; }
+.turn-curtain.is-l { left: 0; transform-origin: 0 50%; }
+.turn-curtain.is-r { right: 0; transform-origin: 100% 50%; }
+.turn-curtain i { position: absolute; inset: 0; background: url(art/turn/curtain.webp) 0 100% / 100% 100% no-repeat var(--turn-curtain); background-blend-mode: multiply;
+  -webkit-mask: url(art/turn/curtain.webp) 0 100% / 100% 100% no-repeat; mask: url(art/turn/curtain.webp) 0 100% / 100% 100% no-repeat; }
+.turn-curtain.is-r i { transform: scaleX(-1); }
+.turn-top { position: absolute; left: 0; right: 0; top: 0; height: var(--turn-top-h, 40px); transform: translateY(-120%); transition: transform .7s cubic-bezier(.3, 0, .2, 1); filter: drop-shadow(0 4px 6px rgba(10, 6, 30, .4)); }
+.turn-top i { position: absolute; inset: 0; background: url(art/turn/valance.webp) 50% 0 / auto 100% repeat-x var(--turn-top); background-blend-mode: multiply;
+  -webkit-mask: url(art/turn/valance.webp) 50% 0 / auto 100% repeat-x; mask: url(art/turn/valance.webp) 50% 0 / auto 100% repeat-x; }
+.turn.is-in .turn-top { transform: none; }
+/* Ollie, in layers so his head and wing can move */
+.turn-owl { position: absolute; left: var(--owl-x, 10px); bottom: 22px; width: var(--owl, 130px); height: var(--owl, 130px); transform: translateX(-160%); transition: transform .8s cubic-bezier(.3, .1, .2, 1); }
+.turn.is-in .turn-owl { transform: none; }
+.turn-owl > img { position: absolute; left: 0; top: 0; }
+.turn-owl .o-head, .turn-owl .o-lids { transform-origin: 50% 52%; transition: transform .45s ease; transform: rotate(var(--nod, 0deg)); }
+.turn-owl .o-lids { visibility: hidden; }
+.turn-owl.is-blink .o-lids { visibility: visible; }
+.turn-owl .o-wing { transform-origin: 75.8% 41.7%; transition: transform .35s ease; transform: rotate(var(--wing, 0deg)); }
+/* the hand and the stick Ollie holds it by */
+.turn-rod { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; transition: opacity .3s ease; }
+.turn-rod path { fill: none; stroke-linecap: round; }
+.turn-rod .shade { stroke: rgba(20, 10, 30, .3); stroke-width: 9; transform: translate(3px, 4px); }
+.turn-rod .wood { stroke: #B98348; stroke-width: 8; }
+.turn-rod .shine { stroke: #E3B67E; stroke-width: 3; transform: translate(-1px, -1.4px); }
+.turn-hand { position: absolute; left: 0; top: 0; width: var(--hand-w, 96px); height: calc(var(--hand-w, 96px) * 1.5); transform-origin: 40.5% 3%; pointer-events: none; will-change: transform; }
+.turn-hand img { transition: transform .16s ease; transform-origin: 40.5% 3%; }
+.turn-hand.is-press img { transform: scale(.88); }
+.turn-hand.is-offer img { animation: turnOffer 2s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes turnOffer { 50% { transform: translateY(-5%) rotate(-3deg); } }
+/* a ring where the finger presses */
+.turn-ring { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 5px solid var(--turn-gold); opacity: 0; pointer-events: none; }
+.turn-ring.is-on { animation: turnRing .5s ease-out; }
+@keyframes turnRing { 0% { opacity: .95; scale: .4; } 100% { opacity: 0; scale: 1.25; } }
+/* the beads: how much is left, then the hand */
+.turn-beads { position: absolute; left: 50%; bottom: 10px; transform: translate(-50%, 160%); display: flex; align-items: center; gap: 13px; height: 56px; padding: 0 16px 0 22px; border-radius: 16px; background: var(--turn-card);
+  box-shadow: 0 1px 0 #DCCFB6, 0 5px 8px rgba(10, 6, 30, .3), 0 14px 22px -8px rgba(10, 6, 30, .5); transition: transform .6s cubic-bezier(.3, 0, .2, 1); }
+.turn.is-show .turn-beads { transform: translate(-50%, 0); }
+.turn-beads b { width: 24px; height: 24px; border-radius: 50%; background: #EFE6D3; box-shadow: inset 0 2.5px 3px rgba(74, 52, 28, .42), 0 1px 0 #fff; transition: background .35s ease, box-shadow .35s ease; }
+.turn-beads b.is-on { background: radial-gradient(circle at 36% 30%, #FFDC8F, var(--turn-gold) 60%, #DE9A22); box-shadow: 0 2px 3px rgba(74, 52, 28, .45); }
+.turn-beads span { width: 30px; height: 45px; margin-left: 2px; }
+/* the pad the hand lands on: the one thing to press */
+.turn-pad { position: absolute; left: 50%; top: 50%; width: var(--pad, 270px); height: var(--pad, 270px); margin: calc(var(--pad, 270px) / -2) 0 0 calc(var(--pad, 270px) / -2); padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: radial-gradient(circle at 38% 30%, #43A878, var(--turn-green) 62%, #27794F); outline: calc(var(--pad, 270px) * .045) solid var(--turn-card);
+  box-shadow: 0 calc(var(--pad, 270px) * .05) 0 calc(var(--pad, 270px) * .045) #D9CBAE, 0 24px 34px 6px rgba(10, 6, 30, .45), inset 0 3px 6px rgba(0, 40, 20, .35);
+  transform: scale(0); visibility: hidden; transition: transform .55s cubic-bezier(.3, 1.25, .5, 1), visibility 0s .55s; }
+.turn.is-offer .turn-pad { transform: none; visibility: visible; transition: transform .55s cubic-bezier(.3, 1.25, .5, 1); }
+.turn-pad:focus-visible { outline-color: #fff; box-shadow: 0 0 0 calc(var(--pad, 270px) * .045 + 6px) #3B82C4; }
+.turn-pad em { position: absolute; left: 50%; bottom: -7%; transform: translateX(-50%); white-space: nowrap; font-family: inherit; font-size: clamp(22px, 4.2vmin, 30px); font-weight: 800; line-height: 1; font-style: normal; color: var(--turn-ink); background: var(--turn-card); padding: .5em .9em .55em; border-radius: .5em; box-shadow: 0 1px 0 #DCCFB6, 0 5px 9px rgba(10, 6, 30, .35); }
+/* Ollie waits in the game's corner: tap him to see it again */
+.turn-again { position: absolute; left: 10px; top: 8px; width: 68px; height: 68px; padding: 4px; border: 0; border-radius: 50%; background: var(--turn-card, #FFFDF6); box-shadow: 0 1px 0 #DCCFB6, 0 5px 10px rgba(10, 6, 30, .35); cursor: pointer; z-index: 40; overflow: hidden; transition: transform .16s ease; }
+.turn-again:active { transform: scale(.94); }
+.turn-again:focus-visible { outline: 4px solid #60A5FA; outline-offset: 2px; }
+.turn-again[hidden] { display: none; }
+.turn-again img { position: absolute; left: 4px; top: 5px; width: 60px; height: 60px; pointer-events: none; }
+@media (max-width: 600px) { .turn-again { width: 52px; height: 52px; left: 6px; top: 6px; } .turn-again img { width: 46px; height: 46px; left: 3px; top: 4px; } }
+/* the game makes room for the stage */
+body.turn-on .app-shell, body.turn-on .turn-room { padding: calc(var(--turn-top-h, 40px) + 2px) var(--turn-side, 110px) 74px !important; }
+/* on a page that scrolls, the top bar stays put above the stage */
+body.turn-on .topbar:not(.is-fixed) { position: sticky; top: 0; z-index: 201; }
+body.turn-on .turn-again { display: none; }
+@media (prefers-reduced-motion: reduce) { .turn *, .turn-again { transition-duration: .01s !important; animation: none !important; } }
+body[data-calm="true"] .turn-hand.is-offer img { animation-duration: 3.4s; }
+@media (max-width: 620px) { .turn-light { background: radial-gradient(ellipse 75% 62% at 50% 48%, transparent 66%, rgba(10, 7, 26, .4) 100%); } }
+/* a phone on its side: no room under the game, so the beads hang on the right-hand curtain */
+@media (max-height: 480px) and (min-width: 600px) {
+  .turn-beads { left: auto; right: 7px; bottom: 16px; flex-direction: column; width: 50px; height: auto; gap: 9px; padding: 13px 0 9px; transform: translate(160%, 0); }
+  .turn.is-show .turn-beads { transform: none; }
+  .turn-beads span { margin: 1px 0 0; }
+  body.turn-on .app-shell, body.turn-on .turn-room { padding-bottom: 8px !important; }
+}

@@ -1,0 +1,74 @@
+# How to make a Library book (for ChatGPT / Codex or Antigravity)
+
+You can make a whole book from here: the story, the pictures and the Google voice. `books/LIBRARY-RULES.md` says what a finished book must be; this page is how to get there. Work only in `books/`.
+
+## Before the first book (Kas, once)
+
+- **Google key.** In Google Cloud, turn on the Cloud Text-to-Speech API and make an API key limited to that API. The tool reads it from the environment as `GOOGLE_TTS_KEY`. Never put the key in a file, a commit or a chat: this repo is public.
+  - Antigravity (on Kas's computer): Kas saves it as a user environment variable, then restarts Antigravity.
+  - Codex (cloud): in the environment's settings, an HTTP secret for `texttospeech.googleapis.com`.
+- **Set-up:** `ffmpeg`, and `pip install pocketsphinx`. On Windows use Python 3.13 or 3.11, which have a ready-made pocketsphinx, and type `python` where these steps say `python3`.
+
+## The steps
+
+1. **Take the next book:** `python3 tools/bake-book.py start --by ChatGPT` (or your own name). It takes the first book on `books/WAITING-LIST.md` and marks it as yours on the live site, so nobody else makes it. If Kas names a book, add it: `start "three little pigs" --by ChatGPT`. For an idea with no proper title yet, choose one with `--title "The Late Snail"`. If you can't finish a book, `drop <slug>` puts it back. Then **get the latest `main`**, before every book: `git switch main`, then `git pull`. If git says your own changes are in the way, `git stash -u` puts them aside safely.
+2. **Write the story**, unless `start` said there is one, in `books/<slug>/story.json` (format below). Kas agrees the story before any picture is painted.
+3. **See which words are new:** `python3 tools/bake-book.py check <slug>`. It lists the words already recorded and the new ones. Where a recorded word says the same thing just as well, use it: the child meets it again, and nothing needs recording. Never bend a sentence out of shape to save a word.
+4. **Paint the pictures** into `books/<slug>/raw/`, exactly as `books/ART-REQUEST.md` says. Don't stop between pictures: finish the book.
+5. **Record and build:** `python3 tools/bake-book.py bake <slug>`. It makes the pictures web-sized, records each page, records only the new words, times every word for the highlighting, records the questions at the end, and writes `book.json`, the word bank and the catalogue. Use only this tool: don't write your own script, and don't record or time anything another way. To record a page again: `--again 3`, only if it came out wrong.
+6. **Check** it against the five questions in `LIBRARY-RULES.md` §2, then run `node tools/check-library.mjs`. Then open `library/reader.html?book=<slug>` through a local web server, turn every page, play every page, tap every new word, and answer the questions at the end. If it has easier words, do the same with those.
+7. **Put it live:** `python3 tools/bake-book.py publish <slug>`. It takes the latest live site, adds this one book, its new words and its place on the shelf, ticks it off the waiting list, checks the whole Library, and pushes to `main`. It changes nothing else and refuses a book that fails the check. Never push to `main` any other way, and never force it. If it stops, give Kas its message.
+8. **Tell Kas** the link it prints, and anything you were unsure about. He reads it on the site and comes back if something needs fixing: put it right, `bake`, and `publish` again.
+
+**A book made in an old copy of the repo** doesn't need moving by hand. From that folder:
+
+```
+git fetch origin
+git worktree add ../learning-hub-latest origin/main
+python3 ../learning-hub-latest/tools/bake-book.py publish <slug> --from .
+```
+
+Make one book at a time.
+
+**When Kas has an idea for a book:** `python3 tools/bake-book.py add "A snail who is late for school"`. `list` shows what is being made and what comes next.
+
+## `story.json`
+
+```json
+{
+  "id": "when-plans-change",
+  "title": "When Plans Change",
+  "band": "y2",
+  "topic": "Feelings and new places",
+  "cloth": "teal",
+  "coverPage": 2,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": ["It was a cold night.", "He read{read-past} the note.\n\"Oh,\" said Dad."],
+  "easyPages": ["It was cold.", "He read{read-past} the note."],
+  "talk": {
+    "order": [2, 6, 10],
+    "questions": [{ "ask": "What was different that Saturday?", "right": "No swimming", "wrong": ["No bus", "No hot chocolate"] }]
+  },
+  "newWords": {
+    "night": { "phonics": ["n", "igh", "t"] },
+    "read-past": { "phonics": ["r", "ea", "d"], "say": "red" }
+  },
+  "look": "How every picture should look.",
+  "pictures": { "p01": "What page 1 shows." }
+}
+```
+
+- `topic` is the shelf and `cloth` is the colour of the cover: `LIBRARY-RULES.md` §3 lists both.
+- `coverPage`: the page whose picture is the cover too. Its top third stays plain, because the title is printed there. Choose one that doesn't give the ending away.
+- `pages`: one string for each page. Write numbers as words. `\n` starts a new line, such as when someone else speaks. Up to Year 2 the reader puts every sentence on its own line by itself.
+- `easyPages` (Year 2 and up): the same story in fewer, easier words, one for each page, because both share the pictures.
+- `talk`: the two questions at the end of every book. The child chooses whether to do them.
+  - `order` is question 1: three pages whose pictures look clearly different and tell the story in order.
+  - `questions` holds question 2. It always has three answers to tap, one `right` and two `wrong`. Use page numbers and the answers are those pages' pictures (`"right": 5, "wrong": [3, 7]`), which is best up to Year 1, or use a few words.
+  - Only one answer can be right, and the book itself must say or show it. Keep the three about the same length. The tool mixes them up and records them.
+  - One question here is right for now. Years 5 and 6 may have two or three.
+- **A play:** add `"voices": { "Owl": "en-GB-Chirp3-HD-Algenib", "Frog": "en-GB-Chirp3-HD-Puck" }` and write each line as `Owl: Is it long?`, with `\n` between lines. The name is shown, not read out.
+- `source` (retold tales): the old, out-of-copyright version it was retold from.
+- `newWords`: only the words `check` calls new. `phonics` is the word cut into sounds (short words) or syllables (long ones), and the parts must join up to spell the word. Write a split sound as one part: gave is `g`, `a-e`, `v`.
+- **Words said two ways** (read, lead, wind, tear, live, close, bow and a few more): the word bank holds one recording for each spelling, so mark which one you mean with `{…}`. The braces never show in the book. `say` is what the voice should be given so that it comes out right.
+- `voice`: the page narrator, any `en-GB-Chirp3-HD-…` voice. Single words are always recorded by Sulafat, so a shared word sounds the same in every book.

@@ -380,8 +380,9 @@
               count++;
             }
           });
-          // Warm-fetch the pack bytes gently in background so first click plays with ~0ms lag
-          m.packs.forEach(function (file) {
+          // Warm-fetch the pack bytes gently in background so first click plays with ~0ms lag.
+          // An app with many packs (Calculator has 40, 14 MB) fetches only the first; the rest come when a line needs them.
+          (m.packs.length > 5 ? m.packs.slice(0, 1) : m.packs).forEach(function (file) {
             if (file) prefetchRawPack(base + '/' + file + '?v=3').catch(function () {});
           });
         } else if (m && m.clips) {
@@ -440,7 +441,9 @@
   function hasVoiceClip(text) { return !!lookupVoiceEntry(text); }
 
   if (typeof document !== 'undefined' && typeof fetch === 'function') {
-    loadVoicePack(kitBaseUrl ? (kitBaseUrl + '/audio') : url('kit/audio'));
+    // Apps whose every line is recorded in Ollie's own voice say so with <html data-voice="ollie">; the others keep the older voice.
+    var packDir = document.documentElement.getAttribute('data-voice') === 'ollie' ? '/audio/ollie' : '/audio';
+    loadVoicePack((kitBaseUrl || url('kit')) + packDir);
   }
 
   var lastUtterance = null;   // kept so Chrome doesn't drop it before it finishes

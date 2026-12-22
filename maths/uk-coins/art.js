@@ -1,8 +1,8 @@
 /* UK Coins & Shopping – the pictures (window.CoinArt).
-   Coins: our own drawings, made like real struck metal by make-coins/render.py (uk-coins/coins/*.webp):
+   Coins: ChatGPT's paintings, cut out by art-brief/cut.py (uk-coins/coins/*.webp):
      <value>n number side · <value>w words side (1p–50p) · <value>h head side.
-     The Royal Mint does not normally let its coin designs or photos be used in something that is sold, so none are used here.
-   Notes, things to buy and shop furniture: paper cut-outs in SVG, drawn here. */
+     · <value>q the Queen's side (£1, £2). Selling the hub needs the Royal Mint's permission for coin designs.
+   Notes (<value>n), card, card reader, money box and till: the same paintings. Things to buy, scales and bag: paper cut-outs in SVG, drawn here. */
 (function () {
   'use strict';
   const CD = window.CoinsData;
@@ -12,21 +12,13 @@
   function coin(v, face, cls) {
     if (v >= 500) return note(v, cls);
     const c = CD.coinByValue(v);
-    return `<img class="coin ${cls || ''}" src="${BASE}${v}${face || 'n'}.webp" alt="${face && face !== 'n' ? 'a coin' : c.label + ' coin'}" draggable="false" style="--d:${c.mm}">`;
+    return `<img class="coin ${cls || ''}" src="${BASE}${v}${face || 'n'}.webp?v=2" alt="${face && face !== 'n' ? 'a coin' : c.label + ' coin'}" draggable="false" style="--d:${c.mm}">`;
   }
 
-  const NOTE = { 500: ['#8fc7c9', '#4b8f95', '#dff0ef'], 1000: ['#eeb27c', '#b8682c', '#fbead9'], 2000: ['#b9a3d3', '#71569a', '#ece4f5'], 5000: ['#e29a95', '#a8443f', '#f9e2e0'] };
+  /* The note pictures are tilted 22 degrees on purpose: art-brief/cut.py says why. Don't straighten them. */
   function note(v, cls) {
-    const c = CD.coinByValue(v), [a, b, l] = NOTE[v], n = c.label.slice(1);
-    return `<svg class="note ${cls || ''}" viewBox="0 0 260 134" role="img" aria-label="${c.label} note" style="--d:${c.mm}">
-      <rect x="1" y="1" width="258" height="132" rx="7" fill="#fdfbf6"/><rect x="5" y="5" width="250" height="124" rx="5" fill="${l}"/>
-      <path d="M5 98 C60 70 110 124 170 92 S238 74 255 84 V124 a5 5 0 0 1-5 5 H10 a5 5 0 0 1-5-5Z" fill="${a}" opacity=".75"/>
-      <path d="M5 42 C50 20 92 58 150 34 S230 20 255 32 V10 a5 5 0 0 0-5-5 H10 a5 5 0 0 0-5 5Z" fill="${a}" opacity=".55"/>
-      <g fill="none" stroke="${b}" stroke-width=".8" opacity=".45">${[0, 1, 2, 3, 4, 5].map((i) => `<ellipse cx="196" cy="68" rx="${16 + i * 7}" ry="${38 - i * 4}"/>`).join('')}</g>
-      <rect x="74" y="16" width="26" height="102" rx="13" fill="#fff" opacity=".72"/><path d="M87 26 l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1Z" fill="${b}" opacity=".5"/>
-      <g transform="translate(196 70)"><circle r="33" fill="${a}"/><path d="M-22 26 C-20 6 -8 6 -6 0 C-18 -10 -14 -28 2 -28 C16 -28 18 -14 14 -4 C14 4 8 6 8 8 C20 10 24 18 24 24 A33 33 0 0 1 -22 26Z" fill="${b}" opacity=".8"/><path d="M-14 -20 l-3 -13 8 5 6 -9 7 8 8 -6 -1 13Z" fill="${b}"/></g>
-      <text x="14" y="44" font-family="Quicksand,sans-serif" font-weight="700" font-size="32" fill="${b}">£${n}</text>
-      <text x="${n.length > 1 ? 104 : 112}" y="96" font-family="Quicksand,sans-serif" font-weight="700" font-size="58" fill="${b}">${n}</text></svg>`;
+    const c = CD.coinByValue(v);
+    return `<img class="note ${cls || ''}" src="${BASE}${v}n.webp?v=2" alt="${c.label} note" draggable="false" style="--d:${c.mm}">`;
   }
 
   /* ---------- things to buy: flat paper shapes on a white cut edge ---------- */
@@ -77,7 +69,14 @@
 
   const bag = `<svg class="bagpic" viewBox="0 0 120 130" aria-hidden="true"><path d="M38 34 C38 6 82 6 82 34" fill="none" stroke="#a07f55" stroke-width="6"/><path d="M14 32 H106 L112 122 a5 5 0 0 1 -5 5 H13 a5 5 0 0 1 -5 -5Z" fill="#cfa672"/><path d="M14 32 H106 L107 46 H13Z" fill="#bb9160"/><path d="M92 46 L98 127 H107 a5 5 0 0 0 5 -5 L107 46Z" fill="#bb9160" opacity=".6"/></svg>`;
 
-  const card = `<svg class="cardpic" viewBox="0 0 172 108" aria-hidden="true"><rect x="1" y="1" width="170" height="106" rx="11" fill="#fdfbf6"/><rect x="5" y="5" width="162" height="98" rx="8" fill="#3f7f76"/><path d="M5 70 C50 40 110 96 167 52 V95 a8 8 0 0 1 -8 8 H13 a8 8 0 0 1 -8 -8Z" fill="#356c64"/><rect x="20" y="34" width="26" height="20" rx="4" fill="#e9cf8d"/><path d="M20 44 H46 M33 34 V54" stroke="#b59a55" stroke-width="1.6"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M56 37 q6 7 0 14 M63 33 q10 11 0 22"/></g><rect x="20" y="72" width="74" height="8" rx="4" fill="#fff" opacity=".7"/></svg>`;
+  const pic = (id, cls) => `<img class="${cls || ''}" src="${BASE}${id}.webp?v=2" alt="" draggable="false">`;
+  const card = pic('bankcard', 'cardpic');
 
-  window.CoinArt = { coin, note, thing, tag, scales, bag, card, BASE };
+  /* Fetch the coins before they are needed: number sides first, the rest once the page is quiet. */
+  const fetchAll = (l) => l.forEach((n) => { const i = new Image(); i.decoding = 'async'; i.src = `${BASE}${n}.webp?v=2`; });
+  const pence = [1, 2, 5, 10, 20, 50], all = pence.concat(100, 200);
+  fetchAll(all.map((v) => v + 'n'));
+  window.addEventListener('load', () => setTimeout(() => fetchAll(all.map((v) => v + 'h').concat(pence.map((v) => v + 'w'), '100q', '200q', '500n', '1000n', '2000n', '5000n', 'reader', 'bankcard', 'moneybox', 'till')), 1500));
+
+  window.CoinArt = { coin, note, thing, tag, scales, bag, card, pic, BASE };
 })();

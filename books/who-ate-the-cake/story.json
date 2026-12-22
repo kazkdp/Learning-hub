@@ -1,0 +1,516 @@
+{
+  "id": "who-ate-the-cake",
+  "title": "Who Ate the Cake?",
+  "band": "y1",
+  "topic": "Mysteries",
+  "cloth": "gold",
+  "coverPage": 3,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "Gran made a cake. It had pink icing and six red cherries. She put it on the kitchen table.",
+    "Ben went to get the plates. When he came back, a big bit of cake was gone!",
+    "\"Who ate the cake?\" said Ben. He got his notebook. He was going to look for clues.",
+    "Was it Gran? Gran was in the garden. Her hands were muddy. There was no mud on the cake.",
+    "Was it Dot the dog? Dot was asleep in her bed. There were no crumbs on Dot.",
+    "Was it Tom? Tom does not like cherries. Four cherries were gone. It was not Tom.",
+    "Then Ben found a clue. There were crumbs on the floor. They went to the back door.",
+    "Ben found another clue. There was flour on the step. In the flour were small footprints. Each foot had three long toes.",
+    "Ben found one more clue. It was soft and white. It was a feather!",
+    "Three toes. A white feather. Ben looked at his notebook. Now he knew.",
+    "Ben looked in the hen house. There sat Hetty the hen. She had pink icing on her beak.",
+    "Gran laughed. She cut the rest of the cake. Hetty did not get any more. She had already had hers."
+  ],
+  "talk": {
+    "order": [
+      1,
+      8,
+      11
+    ],
+    "questions": [
+      {
+        "ask": "Who ate the cake?",
+        "right": 11,
+        "wrong": [
+          5,
+          6
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "gran": {
+      "phonics": [
+        "gr",
+        "a",
+        "n"
+      ]
+    },
+    "made": {
+      "phonics": [
+        "m",
+        "a-e",
+        "d"
+      ]
+    },
+    "cake": {
+      "phonics": [
+        "c",
+        "a-e",
+        "k"
+      ]
+    },
+    "pink": {
+      "phonics": [
+        "p",
+        "i",
+        "n",
+        "k"
+      ]
+    },
+    "icing": {
+      "phonics": [
+        "i",
+        "cing"
+      ]
+    },
+    "six": {
+      "phonics": [
+        "s",
+        "i",
+        "x"
+      ]
+    },
+    "cherries": {
+      "phonics": [
+        "cher",
+        "ries"
+      ]
+    },
+    "she": {
+      "phonics": [
+        "sh",
+        "e"
+      ]
+    },
+    "kitchen": {
+      "phonics": [
+        "kit",
+        "chen"
+      ]
+    },
+    "table": {
+      "phonics": [
+        "ta",
+        "ble"
+      ]
+    },
+    "ben": {
+      "phonics": [
+        "B",
+        "e",
+        "n"
+      ]
+    },
+    "get": {
+      "phonics": [
+        "g",
+        "e",
+        "t"
+      ]
+    },
+    "plates": {
+      "phonics": [
+        "pl",
+        "a-e",
+        "t",
+        "s"
+      ]
+    },
+    "when": {
+      "phonics": [
+        "wh",
+        "e",
+        "n"
+      ]
+    },
+    "came": {
+      "phonics": [
+        "c",
+        "a-e",
+        "m"
+      ]
+    },
+    "gone": {
+      "phonics": [
+        "g",
+        "o",
+        "ne"
+      ]
+    },
+    "who": {
+      "phonics": [
+        "wh",
+        "o"
+      ]
+    },
+    "ate": {
+      "phonics": [
+        "a-e",
+        "t"
+      ]
+    },
+    "said": {
+      "phonics": [
+        "s",
+        "ai",
+        "d"
+      ]
+    },
+    "got": {
+      "phonics": [
+        "g",
+        "o",
+        "t"
+      ]
+    },
+    "notebook": {
+      "phonics": [
+        "note",
+        "book"
+      ]
+    },
+    "going": {
+      "phonics": [
+        "go",
+        "ing"
+      ]
+    },
+    "for": {
+      "phonics": [
+        "f",
+        "or"
+      ]
+    },
+    "clues": {
+      "phonics": [
+        "cl",
+        "ue",
+        "s"
+      ]
+    },
+    "garden": {
+      "phonics": [
+        "gar",
+        "den"
+      ]
+    },
+    "her": {
+      "phonics": [
+        "h",
+        "er"
+      ]
+    },
+    "hands": {
+      "phonics": [
+        "h",
+        "a",
+        "n",
+        "d",
+        "s"
+      ]
+    },
+    "muddy": {
+      "phonics": [
+        "mud",
+        "dy"
+      ]
+    },
+    "mud": {
+      "phonics": [
+        "m",
+        "u",
+        "d"
+      ]
+    },
+    "dot": {
+      "phonics": [
+        "D",
+        "o",
+        "t"
+      ]
+    },
+    "dog": {
+      "phonics": [
+        "d",
+        "o",
+        "g"
+      ]
+    },
+    "asleep": {
+      "phonics": [
+        "a",
+        "sleep"
+      ]
+    },
+    "bed": {
+      "phonics": [
+        "b",
+        "e",
+        "d"
+      ]
+    },
+    "crumbs": {
+      "phonics": [
+        "cr",
+        "u",
+        "mb",
+        "s"
+      ]
+    },
+    "tom": {
+      "phonics": [
+        "T",
+        "o",
+        "m"
+      ]
+    },
+    "does": {
+      "phonics": [
+        "d",
+        "oe",
+        "s"
+      ]
+    },
+    "like": {
+      "phonics": [
+        "l",
+        "i-e",
+        "k"
+      ]
+    },
+    "four": {
+      "phonics": [
+        "f",
+        "our"
+      ]
+    },
+    "then": {
+      "phonics": [
+        "th",
+        "e",
+        "n"
+      ]
+    },
+    "found": {
+      "phonics": [
+        "f",
+        "ou",
+        "n",
+        "d"
+      ]
+    },
+    "clue": {
+      "phonics": [
+        "cl",
+        "ue"
+      ]
+    },
+    "floor": {
+      "phonics": [
+        "fl",
+        "oor"
+      ]
+    },
+    "they": {
+      "phonics": [
+        "th",
+        "ey"
+      ]
+    },
+    "door": {
+      "phonics": [
+        "d",
+        "oor"
+      ]
+    },
+    "another": {
+      "phonics": [
+        "an",
+        "oth",
+        "er"
+      ]
+    },
+    "flour": {
+      "phonics": [
+        "fl",
+        "our"
+      ]
+    },
+    "step": {
+      "phonics": [
+        "st",
+        "e",
+        "p"
+      ]
+    },
+    "footprints": {
+      "phonics": [
+        "foot",
+        "prints"
+      ]
+    },
+    "each": {
+      "phonics": [
+        "ea",
+        "ch"
+      ]
+    },
+    "foot": {
+      "phonics": [
+        "f",
+        "oo",
+        "t"
+      ]
+    },
+    "three": {
+      "phonics": [
+        "thr",
+        "ee"
+      ]
+    },
+    "long": {
+      "phonics": [
+        "l",
+        "o",
+        "ng"
+      ]
+    },
+    "toes": {
+      "phonics": [
+        "t",
+        "oe",
+        "s"
+      ]
+    },
+    "more": {
+      "phonics": [
+        "m",
+        "ore"
+      ]
+    },
+    "white": {
+      "phonics": [
+        "wh",
+        "i-e",
+        "t"
+      ]
+    },
+    "feather": {
+      "phonics": [
+        "feath",
+        "er"
+      ]
+    },
+    "now": {
+      "phonics": [
+        "n",
+        "ow"
+      ]
+    },
+    "knew": {
+      "phonics": [
+        "kn",
+        "ew"
+      ]
+    },
+    "hen": {
+      "phonics": [
+        "h",
+        "e",
+        "n"
+      ]
+    },
+    "house": {
+      "phonics": [
+        "h",
+        "ou",
+        "se"
+      ]
+    },
+    "hetty": {
+      "phonics": [
+        "Het",
+        "ty"
+      ]
+    },
+    "beak": {
+      "phonics": [
+        "b",
+        "ea",
+        "k"
+      ]
+    },
+    "laughed": {
+      "phonics": [
+        "laugh",
+        "ed"
+      ]
+    },
+    "cut": {
+      "phonics": [
+        "c",
+        "u",
+        "t"
+      ]
+    },
+    "rest": {
+      "phonics": [
+        "r",
+        "e",
+        "st"
+      ]
+    },
+    "did": {
+      "phonics": [
+        "d",
+        "i",
+        "d"
+      ]
+    },
+    "any": {
+      "phonics": [
+        "an",
+        "y"
+      ]
+    },
+    "already": {
+      "phonics": [
+        "al",
+        "read",
+        "y"
+      ]
+    },
+    "hers": {
+      "phonics": [
+        "h",
+        "er",
+        "s"
+      ]
+    }
+  },
+  "look": "Ben is about seven, with brown skin, short curly black hair and a yellow T-shirt. Tom is his big brother, in a green jumper. Gran has grey hair and a blue apron. Dot is a small brown dog. Hetty is a white hen. The clues must be exact, because the child solves the mystery from the pictures. Soft watercolour and pencil on cream, few objects, plenty of empty space, no letters or numbers anywhere.",
+  "pictures": {
+    "p01": "The whole cake: pink icing, exactly six red cherries. Gran's hands on the plate.",
+    "p02": "The same cake with a big bit gone. Exactly two cherries are left. Ben holds the plates.",
+    "p03": "Ben with a notebook and pencil, looking hard at the cake. This is the cover too: leave the top third plain for the title.",
+    "p04": "Through the window, Gran kneels in the garden with muddy hands.",
+    "p05": "Dot asleep in a clean dog bed, with no crumbs.",
+    "p06": "Tom pushing a bowl of cherries away.",
+    "p07": "A trail of pink crumbs across the floor to the open back door.",
+    "p08": "The back step with spilt flour. Clear hen footprints, three long toes at the front of each foot.",
+    "p09": "Ben holding up one white feather.",
+    "p10": "Ben looking at his notebook. It shows small drawings only: crumbs, a three-toed foot, a feather.",
+    "p11": "Hetty the white hen in the hen house with pink icing on her beak.",
+    "p12": "Gran, Ben and Tom eating cake at the table. Hetty looks in at the door."
+  }
+}

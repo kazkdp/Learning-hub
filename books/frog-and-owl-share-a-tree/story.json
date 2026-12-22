@@ -1,0 +1,68 @@
+{
+  "id": "frog-and-owl-share-a-tree",
+  "title": "Frog and Owl Share a Tree",
+  "band": "y3",
+  "topic": "Poems and plays",
+  "cloth": "lavender",
+  "coverPage": 2,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "voices": {
+    "Owl": "en-GB-Chirp3-HD-Algenib",
+    "Frog": "en-GB-Chirp3-HD-Puck"
+  },
+  "pages": [
+    "Owl: What a beautiful night. The moon is out. Everything is quiet.\nFrog: CROAK!\nOwl: Everything was quiet.",
+    "Frog: Hello! I am Frog. I have moved into the puddle under your tree.\nOwl: Oh. How long will you be staying?\nFrog: For ever!\nOwl: Oh.",
+    "Frog: Would you like to hear my song?\nOwl: Is it long?\nFrog: It has forty verses.\nOwl: Is it loud?\nFrog: Only the croaking parts.\nOwl: Which parts are croaking?\nFrog: All of them.",
+    "Owl: Frog, I need quiet at night. I listen for tiny sounds. That is how I find my supper.\nFrog: Oh dear. I need to sing at night. That is how I find my friends.",
+    "Owl: I could move to another tree.\nFrog: But this is your tree. I could stop singing.\nOwl: But that is your song.\nFrog: This is a hard one.\nOwl: It is.",
+    "Frog: What if I sing very, very quietly?\nOwl: Try it.\nFrog: Croak.\nOwl: I can still hear it.\nFrog: That was me breathing.",
+    "Owl: When do your friends come out?\nFrog: When it gets dark. When does your supper come out?\nOwl: Later. When the moon is over the hill.\nFrog: Say that again!\nOwl: When the moon is over the hill.",
+    "Frog: So I could sing first.\nOwl: And I could sleep a little longer.\nFrog: Then the moon gets to the hill.\nOwl: And you stop.\nFrog: And you listen.\nOwl: Frog, that is clever.\nFrog: We are both clever. You said the moon part.",
+    "Owl: It is dark, Frog. You may begin.\nFrog: CROAK! CROAK! Oh! Owl, you are still here.\nOwl: I woke up early. I wanted to hear verse one.\nFrog: Did you like it?\nOwl: It was very loud.\nFrog: Thank you!",
+    "Frog: Look, Owl. The moon is over the hill.\nOwl: So it is.\nFrog: Good night, Owl.\nOwl: Good night, Frog.\nFrog: Owl?\nOwl: Yes, Frog?\nFrog: It is nice and quiet, isn't it?\nOwl: It was, Frog. It was."
+  ],
+  "easyPages": [
+    "Owl: What a quiet night.\nFrog: CROAK!\nOwl: It was quiet.",
+    "Frog: Hello! I live{live-in} in this puddle now.\nOwl: Oh. For how long?\nFrog: For ever!",
+    "Frog: I can sing you my song!\nOwl: Is it loud?\nFrog: Yes!",
+    "Owl: I need quiet. I listen for my supper.\nFrog: I need to sing. I sing to my friends.",
+    "Owl: It is your song.\nFrog: It is your tree.\nOwl: This is hard.",
+    "Frog: I can be quiet. Croak.\nOwl: I can still hear you.",
+    "Owl: My supper comes when the moon is over the hill.\nFrog: My friends come first!",
+    "Frog: So I can sing first.\nOwl: Then you stop.\nFrog: And you listen.\nOwl: Good plan!",
+    "Frog: CROAK! Are you up, Owl?\nOwl: Yes. I wanted to hear your song.",
+    "Frog: The moon is over the hill. Good night, Owl.\nOwl: Good night, Frog."
+  ],
+  "talk": {
+    "order": [
+      1,
+      6,
+      9
+    ],
+    "questions": [
+      {
+        "ask": "When does Frog stop singing?",
+        "right": "When the moon is over the hill",
+        "wrong": [
+          "When the sun comes up",
+          "When it is very cold and wet"
+        ]
+      }
+    ]
+  },
+  "newWords": {},
+  "look": "A play for two readers. One old oak at night, the same tree on every page. Owl is a tawny owl with half-closed eyes; he is NOT Ollie, the hub's owl. Frog is small, bright green and always pleased. The moon moves a little further across the sky on every page, until it reaches the hill. Soft watercolour and pencil on cream, few objects, plenty of empty space, no letters or numbers anywhere.",
+  "pictures": {
+    "p01": "Owl on the branch in moonlight. Only Frog's two eyes show in the puddle.",
+    "p02": "Frog out of the puddle, waving. Owl looks down. This is the cover too: leave the top third plain for the title.",
+    "p03": "Frog with his mouth wide open, singing. Owl has his wings over his ears.",
+    "p04": "Owl listening with his head on one side. A tiny mouse is far away in the grass.",
+    "p05": "Owl and Frog, both thinking.",
+    "p06": "Frog with one finger on his lips.",
+    "p07": "The moon halfway to the hill. Both of them look at it.",
+    "p08": "Frog jumping with joy. Owl nearly smiling.",
+    "p09": "Frog singing. Owl sits up on his branch, awake, watching him.",
+    "p10": "The moon exactly over the hill. Owl on his branch, Frog in his puddle, both peaceful."
+  }
+}
