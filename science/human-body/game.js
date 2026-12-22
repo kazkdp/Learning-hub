@@ -21,7 +21,7 @@
    wrong choice greys out; "tap everything" never works; a few words after a right answer, no explanations. */
 (function () {
   'use strict';
-  const A = window.BodyArt, AT = window.BodyAtlas;
+  const A = window.BodyArt, AT = window.BodyAtlas, P = window.BodyPaper;
   const $ = (id) => document.getElementById(id);
   const rand = (n) => Math.floor(Math.random() * n);
   const pick = (a) => a[rand(a.length)];
@@ -453,8 +453,13 @@
      the picture changes, the new one grows out of that ring. */
   let shownView = '';
   function showWhere(it, fresh) {
+    const grow = placeWhere(it);
+    if (it.kind === 'name') nameTag(it, '?', 'gap');   // after the corner picture (never on top of it), before anything moves
+    if (fresh && grow && motionOK()) grow();
+  }
+  function placeWhere(it) {
     const view = pictureOf(it), P = view && A.where(view);
-    if (!P) return;
+    if (!P) return null;
     const small = P.r < 40 && P.at[1] < 130;             // an eye, an ear, a mouth: the corner shows the head, so the ring can be seen
     const b = small ? [160, 0, 180, 210] : A.box('front'), d = document.createElement('div');
     d.className = 'where'; d.setAttribute('aria-hidden', 'true');
@@ -468,11 +473,13 @@
       if (free && free[0]) d.className += ' ' + free[0];
     }
     const pic = fig().querySelector('svg:not(.where svg), .big-pic');
-    if (!fresh || !pic || !motionOK() || !pic.animate) return;
-    d.classList.add('is-new');
-    const a = d.getBoundingClientRect(), q = pic.getBoundingClientRect();
-    const x = a.left + a.width * (P.at[0] - b[0]) / b[2] - (q.left + q.width / 2), y = a.top + a.height * (P.at[1] - b[1]) / b[3] - (q.top + q.height / 2);
-    pic.animate([{ transform: 'translate(' + x + 'px,' + y + 'px) scale(.06)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 750, easing: 'cubic-bezier(.3,.1,.2,1)' });
+    if (!pic || !pic.animate) return null;
+    return () => {
+      d.classList.add('is-new');
+      const a = d.getBoundingClientRect(), q = pic.getBoundingClientRect();
+      const x = a.left + a.width * (P.at[0] - b[0]) / b[2] - (q.left + q.width / 2), y = a.top + a.height * (P.at[1] - b[1]) / b[3] - (q.top + q.height / 2);
+      pic.animate([{ transform: 'translate(' + x + 'px,' + y + 'px) scale(.06)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 750, easing: 'cubic-bezier(.3,.1,.2,1)' });
+    };
   }
   const pictureOf = (it) => (it.kind === 'choose' ? (it.q.crop && it.q.crop.view) || it.q.view : fig().querySelector('svg.body-svg') ? it.view : '');
   function drawFigure(it, plain) {
@@ -502,6 +509,7 @@
     svg.setAttribute('viewBox', vb.join(' '));
     svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     svg.addEventListener('pointerdown', onFigureTap);
+    P.light(svg);
   }
   // A layer of the picture (a spare one when the puzzle has no body picture, like the senses).
   const layer = (name) => { const svg = svgEl(); return (svg && svg.querySelector('.' + name)) || document.createElementNS(NS, 'g'); };
@@ -587,37 +595,26 @@
     const fontPx = Math.max(16, Math.min(22, fig().clientWidth / 34));
     return fontPx / (26 * a);
   }
+  // Where the tags go and how they look is paper.js; every tag in a question is as wide as its longest word.
   function labelGeometry(it) {
-    const u = labelUnit(), vb = viewBox(it.view, it.kind);
-    const bx = A.box(it.view), mid = bx[0] + bx[2] / 2;
-    const colL = vb[0] + vb[2] * 0.03, colR = vb[0] + vb[2] * 0.97;
-    const sides = { L: [], R: [] };
-    it.labels.forEach((l) => { l.side = l.at[0] < mid ? 'L' : 'R'; sides[l.side].push(l); });
-    // stack the tags down each side so they never overlap
-    ['L', 'R'].forEach((k) => {
-      const list = sides[k].sort((a, b) => a.at[1] - b.at[1]);
-      let y = -1e9;
-      list.forEach((l) => { l.ty = Math.max(l.at[1], y + 52 * u); y = l.ty; });
-      const over = (list.length ? list[list.length - 1].ty : 0) - (vb[1] + vb[3] - 30 * u);
-      if (over > 0) list.forEach((l) => { l.ty -= over; });
-      list.forEach((l) => { l.tx = k === 'L' ? colL : colR; });
-    });
+    const u = labelUnit(), words = it.labels.map((l) => AT.BY[l.id].name);
+    if (it.wrongWord) words.push(AT.BY[it.wrongWord].name);
+    if (it.kind === 'missing') it.options.forEach((id) => words.push(AT.BY[id].name));
+    it.tagW = P.place(it.labels, words, viewBox(it.view, it.kind), A.box(it.view), u);
     it.u = u;
     return u;
   }
-  function tagSvg(l, word, u, cls) {
-    const fs = 26 * u, w = Math.max(70 * u, word.length * fs * 0.6 + 26 * u), h = 42 * u;
-    const x = l.side === 'L' ? l.tx : l.tx - w;
-    const lx = l.side === 'L' ? x + w : x;
-    return '<g class="tag ' + (cls || '') + '" data-part="' + l.id + '">' +
-      '<line x1="' + l.at[0] + '" y1="' + l.at[1] + '" x2="' + lx + '" y2="' + l.ty + '" class="tag-line" vector-effect="non-scaling-stroke"/>' +
-      '<rect x="' + x + '" y="' + (l.ty - h / 2) + '" width="' + w + '" height="' + h + '" rx="' + (10 * u) + '" class="tag-box" vector-effect="non-scaling-stroke"/>' +
-      '<text x="' + (x + w / 2) + '" y="' + (l.ty + fs * 0.36) + '" font-size="' + fs + '" text-anchor="middle">' + esc(word) + '</text></g>';
+  const tagSvg = (l, word, u, cls) => P.tag(l, word, u, current && current.tagW, cls);
+  const dotSvg = P.pin;
+  // One name beside the part he was asked about: empty while he picks ("name"), filled in once he is right.
+  function nameTag(it, word, cls) {
+    const u = labelUnit() * 1.06, at = A.anchor(it.view, it.target);
+    const s = at && P.single(svgEl(), fig(), it.target, at, A.box(it.view), u, AT.BY[it.target].name);
+    if (!s) return null;
+    layer('marks').innerHTML = P.tag(s.l, word, u, s.w, cls) + P.pin(s.l, u, 'still');
+    return layer('marks').querySelector('.tag');
   }
-  function dotSvg(l, u, cls) {
-    return '<g class="dot ' + (cls || '') + '" data-part="' + l.id + '"><circle cx="' + l.at[0] + '" cy="' + l.at[1] + '" r="' + (34 * u) + '" class="dot-hit"/>' +
-      '<circle cx="' + l.at[0] + '" cy="' + l.at[1] + '" r="' + (9 * u) + '" class="dot-mark" vector-effect="non-scaling-stroke"/></g>';
-  }
+
   function labelItem(it) {
     const u = labelGeometry(it);
     it.placed = {};
@@ -625,7 +622,7 @@
     it.labels.forEach((l) => {
       if (it.kind === 'place') { s += dotSvg(l, u); return; }   // the part's place: its ghost and a dot on it
       if (it.spec.guide) s += '<g class="guide">' + tagSvg(l, AT.BY[l.id].name, u) + '</g>';
-      else s += '<line x1="' + l.at[0] + '" y1="' + l.at[1] + '" x2="' + (l.side === 'L' ? l.tx + 70 * u : l.tx - 70 * u) + '" y2="' + l.ty + '" class="tag-line faint" vector-effect="non-scaling-stroke"/>';
+      else s += P.slot(l, u, it.tagW);
       s += dotSvg(l, u);
     });
     layer('marks').innerHTML = s;
@@ -680,6 +677,7 @@
   // A name can be dragged straight onto its dot (as well as tapped, then its dot tapped).
   function dragLabel(b, id) {
     let d = null;
+    const c0 = { small: 0 };
     b.addEventListener('pointerdown', (e) => { if (S.paused || S.solved || S.demo || b.disabled) return; d = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false }; b.setPointerCapture(e.pointerId); });   // held from the start: a quick flick leaves the card at once
     b.addEventListener('pointermove', (e) => {
       if (!d || e.pointerId !== d.id) return;
@@ -687,15 +685,19 @@
       if (!d.on) {
         if (Math.hypot(dx, dy) < 10) return;
         d.on = true; b.classList.add('is-dragging');
+        // a name in the hand is the size it will be on the picture, held where he took it
+        const q = b.getBoundingClientRect(), it = current, m = it.kind === 'label' && svgEl().getScreenCTM();
+        c0.small = m ? Math.min(1, 1.15 * it.tagW * m.a / q.width) : 0;
+        b.style.transformOrigin = (d.x - q.left) + 'px ' + (d.y - q.top) + 'px';
         if (S.picked !== id) { S.picked = null; pickLabel(id, b); }
       }
-      b.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      b.style.transform = 'translate(' + dx + 'px,' + dy + 'px)' + (c0.small ? ' scale(' + c0.small + ')' : '');
     });
     const drop = (e) => {
       if (!d || e.pointerId !== d.id) return;
       const was = d.on; d = null;
       if (!was) return;
-      b.classList.remove('is-dragging'); b.style.transform = '';
+      b.classList.remove('is-dragging'); b.style.transform = b.style.transformOrigin = '';
       const noClick = (ev) => ev.stopImmediatePropagation();   // the drop is not also a tap on the name
       b.addEventListener('click', noClick, true);
       setTimeout(() => b.removeEventListener('click', noClick, true), 50);
@@ -703,6 +705,8 @@
       const p = svgPoint(e), it = current;
       let best = null, far = 90 * (it.u || 1);
       it.labels.forEach((l) => { const r = Math.hypot(l.at[0] - p.x, l.at[1] - p.y); if (!it.placed[l.id] && r < far) { far = r; best = l.id; } });
+      // dropped on the name's empty place beside the body: as good as on its pin
+      if (it.kind === 'label') it.labels.forEach((l) => { const c = P.slotAt(l, it.tagW); if (!it.placed[l.id] && Math.abs(c[0] - p.x) < it.tagW * 0.6 && Math.abs(c[1] - p.y) < 30 * it.u) best = l.id; });
       if (best) placeLabel(best); else { S.picked = null; b.classList.remove('is-picked'); }
     };
     b.addEventListener('pointerup', drop);
@@ -739,7 +743,7 @@
       if (!canTap('s' + side)) return;
       if (side === it.side) right({ x: p.x, y: p.y }); else wrongSide(side);
     } else if (it.kind === 'label' || it.kind === 'place') {
-      const dot = e.target.closest && (e.target.closest('.dot') || e.target.closest('.organ.ghost'));
+      const dot = e.target.closest && (e.target.closest('.dot') || e.target.closest('.slot, .guide .tag') || e.target.closest('.organ.ghost'));
       if (!dot || !S.picked) return;
       // two dots close together: the tap goes to the nearest one still empty, not to whichever was drawn last
       let id = dot.dataset.part || dot.dataset.organ, best = Infinity;
@@ -764,7 +768,7 @@
     }
     if (it.kind === 'name' || it.kind === 'missing' || it.kind === 'job') { const g = glowFor(it.target); if (g) g.setAttribute('class', 'glow found'); }
     if (it.kind === 'next') moveFood(it.target);
-    if (it.kind === 'missing') fillGap();
+    putName(it);
     if (gameOf(it) && gameOf(it).done) gameOf(it).done(it);
     if (it.after) it.after();   // "press and watch": what happens next is the answer
     if (S.demo) return;
@@ -866,7 +870,7 @@
       if (it.kind === 'place') unGhost(id);
       else { const g = document.createElementNS(NS, 'g'); g.innerHTML = tagSvg(l, AT.BY[id].name, u, 'placed'); layer('marks').appendChild(g.firstChild); }
       const d = layer('marks').querySelector('.dot[data-part="' + id + '"]'); if (d) d.classList.add('done');
-      const gd = layer('marks').querySelector('.guide [data-part="' + id + '"]'); if (gd) gd.parentNode.remove();
+      clearSlot(id);
       if (btn) { btn.classList.add('is-used'); btn.disabled = true; }   // its place stays: the other names don't move
       S.picked = null; S.labelMisses = 0;
       layer('marks').querySelectorAll('.dot').forEach((x) => x.classList.remove('ready', 'hint'));
@@ -883,6 +887,7 @@
     helpAfterMiss(id);
   }
 
+  function clearSlot(id) { layer('marks').querySelectorAll('.guide [data-part="' + id + '"], .slot[data-part="' + id + '"]').forEach((g) => (g.closest('.guide') || g).remove()); }
   function unGhost(id) { if (svgEl()) svgEl().querySelectorAll('.organ[data-organ="' + id + '"], .organ[data-part="' + id + '"]').forEach((o) => o.setAttribute('class', 'organ placed-organ')); }
   // The food moves on to the next part (or leaves the body): the answer is the reward.
   function moveFood(to) {
@@ -1018,12 +1023,17 @@
     if (!motionOK()) return;
     const g = glowFor(id); if (g) { g.classList.add('nudge'); }
   }
-  function fillGap() {
-    const g = layer('marks').querySelector('.tag.gap');
-    if (g) { const t = g.querySelector('text'); t.textContent = AT.BY[current.gap].name; g.setAttribute('class', 'tag placed'); }
-    current.target = current.gap;
+  // The answer is the reward: the name goes to its place on the body. A picked word glides there from its card; a
+  // tapped part gets its name beside it.
+  function putName(it) {
+    if (it.kind === 'missing') it.target = it.gap;
+    else if (it.kind === 'tap' && AT.BY[it.target] && !it.ask) { nameTag(it, AT.BY[it.target].name, 'placed'); return; }
+    else if (it.kind !== 'name') return;
+    const g = layer('marks').querySelector('.tag.gap'); if (!g) return;
+    const fill = () => { g.querySelector('text').textContent = AT.BY[it.target].name; g.setAttribute('class', 'tag set'); };
+    if (motionOK()) P.glide(cardFor(it.target), g.querySelector('.tag-box')).then(fill); else fill();
   }
-  const motionOK = () => document.documentElement.dataset.calm !== '1' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const motionOK = () => document.documentElement.dataset.calm !== '1' && document.body.dataset.calm !== 'true' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   let actx = null;
   function sound(kind) {
@@ -1157,7 +1167,7 @@
       const b = cardFor(id);
       await coach.point(b, tok, b.querySelector('.card-word').textContent);
       b.classList.add('is-right');
-      if (it.kind === 'missing') fillGap();
+      putName(it);
       if (it.kind === 'next') moveFood(it.target);
       else { const g = it.target && glowFor(it.target); if (g) g.setAttribute('class', 'glow found'); }
     }
@@ -1185,7 +1195,7 @@
     if (it.kind === 'place') unGhost(id);
     else { const g = document.createElementNS(NS, 'g'); g.innerHTML = tagSvg(l, AT.BY[id].name, u, 'placed'); layer('marks').appendChild(g.firstChild); }
     const d = layer('marks').querySelector('.dot[data-part="' + id + '"]'); if (d) d.classList.add('done');
-    const gd = layer('marks').querySelector('.guide [data-part="' + id + '"]'); if (gd) gd.parentNode.remove();
+    clearSlot(id);
     const b = cardFor(id); if (b) { b.classList.add('is-used'); b.disabled = true; }
     S.picked = null;
   }
@@ -1209,7 +1219,8 @@
     if (go) {
       const c = CHAPTERS[go.ch], begun = R.ORDER.some((ch) => CHAPTERS[ch] && R.savedOf(settings(), ch));
       carry.href = '?ch=' + encodeURIComponent(go.ch);
-      carry.innerHTML = '<span class="carry-small">' + (begun ? 'Carry on' : 'Start') + '</span><span class="carry-title">' + esc(c.emoji + ' ' + c.title) + '</span>';
+      carry.innerHTML = '<span class="carry-small">' + (begun ? 'Carry on' : 'Start') + '</span><span class="carry-title">' + esc(c.title) + '</span><span class="carry-go" aria-hidden="true"></span>';
+      $('homePic').innerHTML = cover(go.ch);
     }
     carry.hidden = !go;
 
@@ -1223,7 +1234,7 @@
       const a = document.createElement('a');
       a.className = 'chapter-card';
       a.href = '?ch=' + encodeURIComponent(ch);
-      a.innerHTML = '<span class="cc-emoji" aria-hidden="true">' + c.emoji + '</span><span class="cc-words"><span class="cc-title">' + esc(c.title) +
+      a.innerHTML = '<span class="cc-pic" aria-hidden="true">' + cover(ch) + '</span><span class="cc-words"><span class="cc-title">' + esc(c.title) +
         '</span><span class="cc-state">' + (done >= n ? '\u2B50 Done so far' : (d ? 'Stage ' + (done + 1) + ' of ' + n : 'New')) + '</span></span>';
       list.appendChild(a);
     });
@@ -1231,10 +1242,20 @@
     if (btn.hidden) list.hidden = true;
     btn.onclick = () => {
       list.hidden = !list.hidden;
+      document.body.classList.toggle('is-picking', !list.hidden);
+      btn.textContent = list.hidden ? 'Pick a topic' : 'Back';
       btn.setAttribute('aria-expanded', String(!list.hidden));
       if (!list.hidden) list.scrollIntoView({ block: 'nearest' });
     };
     homePanel();
+  }
+  // Each topic's own picture: [view, and the part of it to show].
+  function cover(ch) {
+    const top = [90, 0, 320, 380];
+    const C = { growing: ['lifeThree'], teeth: ['mouth'], food: ['inside'], bones: ['skeleton', top], muscles: ['muscles', top],
+      breathing: ['chest'], senses: ['eye'], cells: ['cell'], body: ['back', top] }[ch] || ['front', top];
+    if (ch === 'heart' && window.Theatre) return Theatre.picture('heart');
+    return A.svg(C[0], { tone: 0 }).replace(/viewBox="[^"]*"/, 'viewBox="' + (C[1] || A.box(C[0])).join(' ') + '"');
   }
   // The front page's own grown-ups corner (press and hold, kit.js).
   function homePanel() {

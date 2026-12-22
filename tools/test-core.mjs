@@ -56,7 +56,7 @@ test('Curriculum maps all 6 subject pathways and all core live games', () => {
     assert.ok(g.emoji && String(g.emoji).trim().length > 0, `Curriculum.GAMES["${act}"] must define an emoji`);
   }
   assert.equal(Curriculum.game('writing/describing-studio.html').stages.length, 12);
-  assert.equal(Curriculum.game('maths/time-studio.html').stages.length, 15);
+  assert.equal(Curriculum.game('maths/time-studio.html').stages.length, 24);
   assert.equal(Curriculum.game('maths/addition.html').stages.length, 12);
 });
 
@@ -90,7 +90,7 @@ test('Curriculum.summarizeHub & summarizeGame compute spiky profiles, focus area
         finishedAt: today + 'T11:00:00Z',
         total: 1,
         score: 1,
-        items: [{ type: 'Half past', firstTry: true, stageId: 'half-past', ms: 2100 }]
+        items: [{ type: 'Digital time', firstTry: true, stageId: 'dhour', ms: 2100 }]
       }
     ],
     settings: {
@@ -918,27 +918,24 @@ test('PlaceValueData generates valid puzzles and SVGs across all 6 stages and st
   assert.ok(PV.barModelSVG(50, 20, 30, 'partB', false).startsWith('<svg'));
 });
 
-test('CoinsData provides all 8 authentic UK coins, SVGs, and valid puzzles across all 6 stages', () => {
+test('CoinsData: 8 UK coins, 24 stages, and every puzzle can be solved', () => {
   const CD = require('../maths/coins-data.js');
-  assert.equal(CD.COINS.length, 8);
-  assert.equal(CD.STAGES.length, 6);
+  assert.deepEqual(CD.COINS.map((c) => c.value), [1, 2, 5, 10, 20, 50, 100, 200]);
+  assert.equal(CD.STAGES.length, 24);
   assert.equal(CD.formatMoney(5), '5p');
   assert.equal(CD.formatMoney(100), '£1');
   assert.equal(CD.formatMoney(105), '£1.05');
-
-  CD.COINS.forEach((c) => {
-    const svg = CD.coinSVG(c.value);
-    assert.ok(svg.startsWith('<svg') && svg.includes(c.label));
-  });
-
   for (let si = 0; si < CD.STAGES.length; si++) {
-    for (let st = 0; st < CD.STAGES[si].steps.length; st++) {
-      const it = CD.makeItem(si, st, () => 0.37);
-      assert.ok(it.prompt && it.skill && it.answer > 0);
-      if (it.choices) {
-        assert.ok(it.choices.includes(it.answer), `Choices include answer for ${it.stageId}`);
-        assert.equal(new Set(it.choices).size, it.choices.length);
-      }
+    const s = CD.STAGES[si];
+    assert.ok(s.intro && s.show.length && s.steps.length === 3, `${s.id} teaches before it asks`);
+    for (let st = 0; st < s.steps.length; st++) for (let n = 0; n < 60; n++) {
+      const it = CD.makeItem(si, st), at = `${s.id} step ${st + 1}: ${it.prompt}`;
+      assert.ok(it.prompt && it.skill && it.tip, at);
+      if (it.choices) assert.ok(it.choices.includes(it.answer) && new Set(it.choices).size === 4, at);
+      if (it.kind === 'enough') assert.equal(it.have >= it.price, it.answer === 1, at);
+      if (it.target != null) assert.equal(CD.sum(CD.fewest(it.target - CD.sum(it.start), it.trayCoins)), it.target - CD.sum(it.start), at);
+      if (it.kind === 'same') assert.ok(CD.fewest(it.target, it.trayCoins.filter((v) => v < it.target)).length, at);
+      if (it.kind === 'budget') assert.ok(CD.sum(it.shelf.map((x) => x.price).sort((a, b) => a - b).slice(0, it.need)) <= it.max, at);
     }
   }
 });

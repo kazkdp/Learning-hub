@@ -53,7 +53,8 @@ Pull from GitHub into AI Studio before every editing session. If the sync shows 
 |---|---|
 | Addition · Taking Away · More or Less | `maths/addition.html` · `maths/subtraction.html` · `maths/more-or-less.html` |
 | Place Value & Bar Models | `maths/place-value.html`, `maths/place-value-data.js` |
-| UK Coins & Shopping | `maths/uk-coins.html`, `maths/coins-data.js` |
+| Calculator Studio | `maths/calculator.html`, `maths/calculator/` |
+| UK Coins & Shopping | `maths/uk-coins.html`, `maths/coins-data.js`, `maths/uk-coins/` |
 | Time Studio | `maths/time-studio.html`, `maths/time/` |
 | Patterns | `maths/patterns.html`, `maths/patterns/` |
 | Tallies and Bar Charts | `maths/tally-charts.html` |
