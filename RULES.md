@@ -242,7 +242,7 @@ Reuse these where a new game practises the same thing.
 | Taking Away | Counting · Taking away · Crossing out · One less · Counting back · Counting back: bigger numbers · Taking away from 10 · Taking away: missing number · Taking away: hidden · Taking away without balls |
 | More or Less | Which has more · More: close numbers · Which has less · Less: close numbers · More or less: mixed · The same · Comparing numbers |
 | Place Value & Bar Models | Tens & ones · Building numbers · Comparing to 100 · Hundreds, tens & ones · Bar model: whole · Bar model: missing part |
-| Time Studio | O'clock times · Half past · Quarter past & to · 5-minute intervals · Digital & 12-hour · Elapsed time |
+| Time Studio | Parts of the day · Order of the day · Days of the week · How long things take · Timers and waiting · Digital time · Earlier and later · Time words · am, pm and 24-hour · Time problems · Timetables · Clock hands |
 | UK Coins & Shopping | Recognising coins · Counting pence · Paying exact amounts · Counting pounds & pence · Paying with pounds · Simple change |
 | Tallies and Bar Charts | Making tallies · Reading bar charts · Drawing bar charts · Adding from charts · Comparing bars |
 | Patterns | Copying patterns · What comes next · Carrying on patterns · Bits of three · Size patterns · Tile patterns · Longer patterns · Counting patterns · Growing patterns · Turns and flips · Mirror pictures · Finding what is missing · Spotting the wrong one · Finding the bit that repeats · Far along a pattern · Number machines |
