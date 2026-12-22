@@ -205,6 +205,8 @@
       h.className = 'gap-hole is-full does-' + ((!n && it.q.does) || 'glow');
       h.innerHTML = pic(id) + '<span class="gap-word">' + esc(AT.word(id)) + '</span>';
       it.filled++;
+      const road = G.fig().querySelector('.gap-two');
+      if (road && it.filled === it.answers.length) road.classList.add('is-joined');   // the path is drawn, and what travels sets off
     }
     const gapVoice = (q) => q.s.join(' \u2026 ');
     const gap = {
@@ -218,8 +220,11 @@
       draw(it) {
         G.fig().className = 'is-mats';
         const word = (w) => (w ? '<span>' + esc(w) + '</span> ' : ''), H = (n) => '<span class="gap-hole" data-hole="' + n + '"><span class="gap-q">?</span></span> ';
-        G.fig().innerHTML = it.answers.length > 1   // two gaps: a line each, so a gap never comes away from its words
-          ? '<div class="gap-two">' + it.answers.map((a, n) => '<p class="gap-line">' + word(it.q.s[n]) + H(n) + word(n ? it.q.s[2] : '') + '</p>').join('') + '</div>'
+        // two gaps are a journey: each place has its own words over it, and a path runs from the first to the second
+        const goes = it.answers.join() === 'mouth,stomach' ? pic('apple') : '';
+        G.fig().innerHTML = it.answers.length > 1
+          ? '<div class="gap-two"><svg class="gap-road" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20C30 -8 62 48 100 20" pathLength="100" vector-effect="non-scaling-stroke"/></svg>' +
+            it.answers.map((a, n) => '<p class="gap-line">' + word(it.q.s[n]) + H(n) + word(n ? it.q.s[2] : '') + '</p>').join('') + '<span class="gap-goes" aria-hidden="true">' + goes + '</span></div>'
           : '<p class="gap-line">' + word(it.q.s[0]) + H(0) + word(it.q.s[1]) + '</p>';
       },
       show(it) {
