@@ -2939,6 +2939,30 @@ test('My Body route: "Start around" skips easier years, and moving it back loses
   assert.equal(BodyRoute.doneCount(bodyChapters.bones.STAGES, BodyRoute.savedOf(settings, 'bones')), 2);
 });
 
+test('My Body "Remember": three finished stages from other chapters, once a day, due ones first', () => {
+  const mem = (due, box = 2) => ({ box, due, t: 4, f: 4, recent: [1], days: ['2026-12-10'], slips: 0 });
+  const settings = {
+    [bodyKey('outside')]: { data: { sid: 'sides', level: 3, expert: true, mem: { big: mem('2026-12-20'), face: mem('2026-12-18'), sides: mem('2027-01-20', 4) } } },
+    [bodyKey('bones')]: { data: { sid: 'names', level: 2, mem: { feel: mem('2026-12-21') } } }
+  };
+  const ask = (now, day = bodyDay) => BodyRoute.rememberRound(bodyChapters, settings, now, { day }).map((x) => x.ch + '/' + x.id);
+  assert.deepEqual(ask('breathing'), ['outside/face', 'bones/feel', 'outside/big'], 'longest waiting first, chapters mixed');
+  assert.deepEqual(ask('outside'), [], 'too little finished elsewhere: no round');
+  assert.deepEqual(ask('breathing', '2026-12-01'), [], 'nothing due yet: no round');
+  settings[BodyRoute.SETTING] = { remembered: bodyDay };
+  assert.deepEqual(ask('breathing'), [], 'only once a day');
+  assert.equal(ask('breathing', '2026-12-22').length, 3);
+});
+
+test('My Body "Remember": the other chapter keeps the answer the way its ladder does', () => {
+  const d = { sid: 'names', level: 2, mem: { feel: { box: 2, due: '2026-12-21', t: 4, f: 4, recent: [1], days: ['2026-12-10'], slips: 0 } } };
+  const right = BodyRoute.reviewed(d, 'feel', true, bodyDay).mem.feel, miss = BodyRoute.reviewed(d, 'feel', false, bodyDay).mem.feel;
+  assert.deepEqual([right.box, right.due, right.t, right.f, right.masteredAt], [3, '2026-12-28', 5, 5, bodyDay]);
+  assert.deepEqual([miss.box, miss.due, miss.slips, miss.f], [1, bodyDay, 1, 4]);
+  assert.equal(BodyRoute.reviewed(d, 'feel', true, '2026-12-15').mem.feel.due, '2026-12-21', 'asked early: its day does not move');
+  assert.equal(d.mem.feel.t, 4, 'the record it was given is not changed');
+});
+
 test('My Body route: a chapter that waits is "up to date", not finished; Years 7 to 9 are parked', () => {
   const settings = {};
   walkRoute(settings);

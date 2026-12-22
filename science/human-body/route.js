@@ -84,6 +84,12 @@
     return i < L.length && yearOf(L[i]) <= Math.min(routeYear, TOP_YEAR);
   }
 
+  // Every stage of the chapter that is on the route is done (a chapter with only parked stages never is).
+  function isDone(stages, d) {
+    const n = stages.filter((s) => yearOf(s) <= TOP_YEAR).length;
+    return n > 0 && doneCount(stages, d) >= n;
+  }
+
   // The year this chapter may go up to now: he can stay in it until another chapter has easier work waiting.
   function openYear(chapters, settings, ch, shown) {
     const mine = (settings && settings[SETTING]) || {}, floor = floorOf(mine.startAt);
@@ -142,7 +148,57 @@
       sid: s.id, level: n + 1, step: 0, label: 'Up to date: ' + n + ' of ' + all.length + ' stages' });
   }
 
-  const api = { YEARS, ORDER, STARTS, SETTING, PARKED, yearOf, floorOf, savedOf, doneCount, stageAt, next, reached, openYear, openCount, toLadder, fromLadder };
+  /* ---------- "Remember": once a day, a few questions from the other chapters he has finished stages in ----------
+     A chapter's own reviews only come while he plays that chapter; this brings the finished ones back too. */
+  const GAPS = [1, 3, 7, 21, 60];                         // days until a stage comes back (kit/ladder.js srsDays)
+  // The stages to ask: due ones first, longest waiting first, and a different chapter each time while there is one.
+  function toRemember(chapters, settings, now, day, shown, usable) {
+    const today = isoDay(day), all = [];
+    ORDER.forEach((ch) => {
+      if (ch === now || !chapters[ch] || (shown && !shown(ch))) return;
+      const L = chapters[ch].STAGES, d = savedOf(settings, ch), mem = (d && d.mem) || {};
+      L.slice(0, doneCount(L, d)).forEach((s, stage) => {
+        const m = mem[s.id] || {};
+        if (yearOf(s) > TOP_YEAR || (m.placedAt && !m.t) || (usable && !usable(s))) return;   // (never played: nothing to remember)
+        all.push({ ch, stage, id: s.id, due: m.due || '', isDue: !m.due || m.due <= today, box: Number(m.box) || 0 });
+      });
+    });
+    return all.sort((a, b) => (b.isDue - a.isDue) || a.due.localeCompare(b.due) || a.box - b.box || a.stage - b.stage);
+  }
+  function rememberRound(chapters, settings, now, o) {
+    o = o || {};
+    const mine = (settings && settings[SETTING]) || {}, size = o.size || 3;
+    if (mine.remembered === isoDay(o.day)) return [];
+    const list = toRemember(chapters, settings, now, o.day, o.shown, o.usable), out = [];
+    if (list.length < size || !list.some((x) => x.isDue)) return [];
+    while (out.length < size) {
+      const used = out.map((x) => x.ch), rest = list.filter((x) => out.indexOf(x) < 0);
+      const least = Math.min.apply(null, rest.map((x) => used.filter((c) => c === x.ch).length));
+      out.push(rest.find((x) => used.filter((c) => c === x.ch).length === least));
+    }
+    return out;
+  }
+  // The other chapter's record after one of these questions, kept the way the ladder keeps a review.
+  function reviewed(d, id, right, day) {
+    const today = isoDay(day), out = JSON.parse(JSON.stringify(d));
+    out.mem = out.mem || {};
+    const m = out.mem[id] = Object.assign({ box: 0, due: '', recent: [], days: [], t: 0, f: 0, slips: 0 }, out.mem[id]);
+    const early = m.due && m.due > today;
+    m.t++; if (right) m.f++;
+    if (!m.firstAt) m.firstAt = today;
+    m.recent = (m.recent || []).concat(right ? 1 : 0).slice(-10);
+    if ((m.days = m.days || []).indexOf(today) < 0) m.days = m.days.concat(today).slice(-30);
+    if (!right) { m.box = 1; m.due = today; m.slips = (m.slips || 0) + 1; }
+    else if (!early) {                                    // (asked before its day: right, but no longer a wait)
+      m.box = Math.min(GAPS.length, Math.max(1, m.box || 1) + 1);
+      m.due = addDays(today, GAPS[m.box - 1]);
+      m.slips = Math.max(0, (m.slips || 0) - 1);
+      if (m.box >= 3 && m.days.length >= 2 && !m.masteredAt) m.masteredAt = today;
+    }
+    return out;
+  }
+
+  const api = { isDone, rememberRound, reviewed, keyOf, isoDay, YEARS, ORDER, STARTS, SETTING, PARKED, yearOf, floorOf, savedOf, doneCount, stageAt, next, reached, openYear, openCount, toLadder, fromLadder };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.BodyRoute = api;
 })(typeof window !== 'undefined' ? window : globalThis);
