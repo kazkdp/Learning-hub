@@ -289,8 +289,6 @@
     'is crawling': 'move', 'is digging': 'dig' });
   Object.assign(C.PLACE_GROUP, { 'in the bedroom': 'home', 'in the living room': 'home', 'in his bedroom': 'home', 'in her bed': 'home' });
   ['is holding', 'is pointing at', 'is standing', 'is getting wet', 'is flying', 'in the sun', 'The sun', 'is wagging', 'is playing', 'is hiding'].forEach((t) => { if (!C.NO_DISTRACT.includes(t)) C.NO_DISTRACT.push(t); });
-  Object.assign(C.ICONS, { 'a banana': '🍌', 'a spoon': '🥄', 'a cup': '🥛', 'a paintbrush': '🖌️', 'a toothbrush': '🪥', 'a bird': '🐦', 'a bee': '🐝', 'a spider': '🕷️',
-    'in the living room': '🛋️', 'in the bedroom': '🛏️', 'her teeth': '🦷', 'his hands': '👐', 'in her bed': '🛏️', 'in his bedroom': '🛏️', 'on the table': '🟫', 'under the table': '🟫' });
 
   const stand = (S, who, where) => put(S, who, still(who), WHERE[where].x, WHERE[where].y);
   window.SB_MAKER = { stand, WHO, WHERE, PLACES, ACT, DO, DOKEY, ORDER, FIT, ALL, KIDS, compose, canAct, orderScene, STORIES, handmade: C.SCENES.length, made };

@@ -445,7 +445,7 @@
       j: 'o The snowman|y is melting|k because|r the sun is warm', jx: 'r it is snowing',
       w: ['Why does snow melt?', 'When it gets warm, snow and ice turn back into water.'] },
 
-    { id: 'leaves', bg: 'forest', place: 'forest', setup: (S) => { S.svg.querySelectorAll('[data-place="tree"]').forEach((t) => t.setAttribute('data-role', 'who')); S.emit('leaf', { x: 400, y: -10, w: 700, rate: 3, p: { vy: 40, vr: 70, life: 10, sway: 28, fade: 0.2 } }); },
+    { id: 'leaves', bg: 'forest', place: 'forest', setup: (S) => { S.qa('[data-place="tree"]').forEach((t) => t.setAttribute('data-role', 'who')); S.emit('leaf', { x: 400, y: -10, w: 700, rate: 3, p: { vy: 40, vr: 70, life: 10, sway: 28, fade: 0.2 } }); },
       a: 'o The leaves|y are falling', c: 'o The leaves|y are falling|b in the forest',
       j: 'o The leaves|y are falling|k because|r it is autumn', jx: 'r it is summer',
       w: ['Why do leaves fall in autumn?', 'Trees drop their leaves to save water through the cold winter.'] },
@@ -517,21 +517,6 @@
       n: 'o Leo|y is jumping|k and|o Rex|y is barking' }
   ];
 
-  /* Little pictures for word cards (at the easy help levels). Who cards for the cast show their face. */
-  const ICONS = {
-    'the bee': '🐝', 'the caterpillar': '🐛', 'the frog': '🐸', 'the duck': '🦆', 'the fish': '🐟', 'the bird': '🐦', 'the snail': '🐌', 'the owl': '🦉',
-    'the squirrel': '🐿️', 'the spider': '🕷️', 'the ant': '🐜', 'the sun': '☀️', 'the rain': '🌧️', 'the snowman': '⛄', 'the leaves': '🍂', 'the earth': '🌍',
-    'the rocket': '🚀', 'the plant': '🌱', 'his tail': '🐕', 'his head': '🦉', 'a bone': '🦴',
-    'an apple': '🍎', 'water': '💧', 'a ball': '⚽', 'a book': '📖', 'a hole': '🕳️', 'the flowers': '🌷', 'a flower': '🌸', 'a rainbow': '🌈', 'a kite': '🪁',
-    'bubbles': '🫧', 'the moon': '🌙', 'his teeth': '🦷', 'her hands': '👐', 'a butterfly': '🦋', 'a ball of wool': '🧶', 'his paw': '🐾', 'a sandcastle': '🏰',
-    'a snowman': '⛄', 'an umbrella': '☂️', 'the ducks': '🦆', 'a ladybird': '🐞', 'a seed': '🌱', 'a cake': '🎂', 'the drum': '🥁', 'milo': '🐱', 'the slime': '🟢',
-    'a rocket': '🚀', 'a sun hat': '👒', 'a leaf': '🍃', 'a nest': '🪺', 'a nut': '🌰', 'nuts': '🌰', 'a web': '🕸️', 'the sun ': '☀️', 'a hat': '🧢',
-    'in the garden': '🌳', 'in the park': '🌳', 'on the rug': '🟫', 'in his bed': '🛏️', 'in her bedroom': '🛏️', 'in the classroom': '🏫', 'in the sea': '🌊',
-    'in the kitchen': '🍳', 'in the bathroom': '🛁', 'in the sink': '🚰', 'on the beach': '🏖️', 'in the snow': '❄️', 'in the rain': '🌧️', 'at the pond': '🦆',
-    'in a box': '📦', 'into the pond': '💦', 'on the pond': '🌊', 'in the pond': '🌊', 'in the tree': '🌳', 'in the forest': '🍂', 'in the sky': '☁️',
-    'on the grass': '🌱', 'in the sun': '☀️', 'in space': '✨', 'to the moon': '🌙', 'in a pot': '🪴', 'in his basket': '🧺',
-    'on the box': '📦', 'in the box': '📦', 'on the chair': '🪑', 'under the chair': '🪑', 'on the bed': '🛏️', 'under the bed': '🛏️', 'under his bed': '🛏️', 'under the tree': '🌳'
-  };
   /* Card texts that are too general to be a wrong card ("is playing with" could be true of almost anyone). */
   const NO_DISTRACT = ['is playing with', 'is looking at', 'is making', 'is holding', 'is wearing', 'is going round', 'is washing', 'is brushing'];
   /* Places that look alike (a wrong card is never taken from the same group). */
@@ -544,5 +529,5 @@
   /* Doing words that look alike in a picture. */
   const DOING_GROUP = { 'are walking': 'move', 'are running': 'move', 'are jumping': 'move', 'are dancing': 'move', 'are eating': 'mouth', 'are drinking': 'mouth', 'are singing': 'mouth', 'is barking': 'mouth', 'is sniffing': 'mouth', 'is catching': 'ball', 'is throwing': 'ball', 'is carrying': 'ball', 'is kicking': 'ball', 'is shaking': 'move', 'is walking': 'move', 'is wagging': 'move', 'is turning': 'turn', 'is jumping': 'move', 'is running': 'move', 'is dancing': 'move', 'is chasing': 'move', 'is singing': 'mouth', 'is laughing': 'mouth', 'is yawning': 'mouth', 'is sneezing': 'mouth', 'is eating': 'mouth', 'is drinking': 'mouth', 'is buzzing': 'mouth', 'is hooting': 'mouth', 'is washing': 'clean', 'is licking': 'clean', 'is brushing': 'clean', 'is swimming': 'water', 'is sliding': 'move', 'is flying': 'sky', 'is spinning': 'turn', 'is going round': 'turn' };
 
-  window.SB_CONTENT = { stringTo, SCENES, ICONS, NO_DISTRACT, PLACE_GROUP, DOING_GROUP };
+  window.SB_CONTENT = { stringTo, SCENES, NO_DISTRACT, PLACE_GROUP, DOING_GROUP };
 })();

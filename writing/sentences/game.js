@@ -17,7 +17,7 @@
   'use strict';
 
   const ART = window.SBArt, C = window.SB_CONTENT, M = window.SB_MAKER;
-  const { SCENES, ICONS, NO_DISTRACT, PLACE_GROUP, DOING_GROUP } = C;
+  const { SCENES, NO_DISTRACT, PLACE_GROUP, DOING_GROUP } = C;
 
   /* =====================================================================
      1. RULES – this game's own numbers. How it moves on (steps, stages, 80%, challenges, reviews,
@@ -647,15 +647,7 @@
   let SC = null, P = null, T = null, gen = 0, idleTimer = 0;
   const kidRole = (role) => (role === 'what' && P && P.sameWho ? 'who' : role);   // Rex is chasing Milo: both names look the same
   const alive = (g) => g === gen;
-  const faceCache = {};
-  function iconFor(c) {
-    if (c.role === 'who' || c.role === 'what') {
-      const n = c.text.toLowerCase();
-      if (['leo', 'maya', 'milo', 'rex', 'ollie'].includes(n)) return faceCache[n] || (faceCache[n] = ART.faceIcon(n));
-    }
-    const e = ICONS[c.text.toLowerCase()];
-    return e ? esc(e) : '';
-  }
+  const iconFor = (c) => window.SB_ICONS.get(c.text);
   function tip(text, good) {
     const t = $('tip');
     t.textContent = text || '';
@@ -663,23 +655,37 @@
   }
   function cardHtml(c, opts) {
     opts = opts || {};
-    if (c.kind === 'end') return `<button type="button" class="card mark${c.text === '?' ? ' q' : ''}" data-id="${c.id}" aria-label="${sayMark(c.text)}"><span class="mk">${c.text === '?' ? '?' : ''}</span></button>`;
+    if (c.kind === 'end') return `<button type="button" class="pp-card card r-plain mark${c.text === '?' ? ' q' : ''}" data-id="${c.id}" aria-label="${sayMark(c.text)}"><span class="mk">${c.text === '?' ? '?' : ''}</span></button>`;
     const role = kidRole(c.role), colour = opts.colour ? 'r-' + (role === 'plain' ? 'plain' : role) : 'r-plain';
     const ic = opts.icon ? iconFor(c) : '';
     const mode = P && (P.mode === 'word' || P.mode === 'gap') ? ' word' : P && P.mode === 'story' ? ' line' : '';
-    return `<button type="button" class="card ${colour}${mode}${c.given ? ' given' : ''}" data-id="${c.id}">${ic ? `<span class="ic" aria-hidden="true">${ic}</span>` : ''}<span class="tx">${esc(c.text)}</span></button>`;
+    return `<button type="button" class="pp-card card ${colour}${mode}${c.given ? ' given' : ''}" data-id="${c.id}">${ic ? `<span class="ic" aria-hidden="true">${ic}</span>` : ''}<span class="tx">${esc(c.text)}</span></button>`;
   }
   /* A whole answer to choose (Is it finished? / the answer to a question) */
   function optHtml(o) {
     const segs = o.parts.map((p) => `<span class="seg ${P.cardColour ? 'r-' + p.role : 'r-plain'}">${esc(p.text)}</span>`).join(' ');
-    return `<button type="button" class="card opt r-plain" data-id="${o.id}">${segs}</button>`;
+    return `<button type="button" class="pp-card card opt r-plain" data-id="${o.id}">${segs}</button>`;
   }
+  /* The strong card beside the picture: what to do now. It only gives the helping questions (Who is it? What is he doing?)
+     at the steps that have them. */
+  function askText() {
+    if (P.kind === 'free') return F.done ? 'You made it happen!' : freeAsk(F.at);
+    if (T.phase === 'done') return T.praise || 'Listen to the sentence.';
+    if (P.kind === 'fix') return 'Tap the mistake.';
+    if (P.kind === 'which') return 'Which picture matches the sentence?';
+    if (P.kind === 'pick') return P.ask1 || P.tapSay;
+    if (P.gap && P.showAnswer) return `The answer is: ${P.answer} Which question word goes first?`;
+    if (P.gap || P.mode === 'story' || P.ask) return slotQuestion(T.at) || 'Build the sentence.';
+    return P.isQ ? 'Build the question.' : P.stretch ? 'Make the sentence longer.' : 'Build the sentence.';
+  }
+  function renderAsk() { $('ask').textContent = askText(); }
   function renderSlots() {
     const box = $('slots');
+    renderAsk();
     if (P.kind === 'fix') return renderFix();
     if (P.kind === 'free') return renderFree();
     box.className = 'slots' + (P.mode === 'story' ? ' story' : '') + (P.mode === 'word' || P.mode === 'gap' ? ' words' : '');
-    if (P.kind === 'pick' && P.ask1 && T.phase === 'build') { box.innerHTML = `<div class="ask-line">${esc(P.ask1)}</div>`; return; }
+    if (P.kind === 'pick' && P.ask1 && T.phase === 'build') { box.innerHTML = '<div class="slot whole next"></div>'; return; }
     const n = P.parts.length, full = (P.kind === 'pick' || P.kind === 'which');   // the sentence is there to be read
     let html = '';
     P.parts.forEach((p, i) => {
@@ -687,43 +693,39 @@
       const role = kidRole(p.role);
       const cls = ['slot', P.mode === 'word' || P.isQ ? 'word' : '', P.slotColour && role !== 'plain' ? 'coloured r-' + role : '', filled ? 'filled' : '', !filled && i === T.at ? 'next' : ''].filter(Boolean).join(' ');
       const lab = P.picNames ? `<span class="lab">${P.picNames[i]}</span>` : P.labels && LABEL[role] ? `<span class="lab">${esc(LABEL[role])}</span>` : '';
-      html += `<div class="${cls}" data-slot="${i}">${filled ? cardHtml(filled, { colour: filled.role !== 'plain' }) : lab + '<span class="dot"></span>'}</div>`;
+      html += `<div class="${cls}" data-slot="${i}">${filled ? cardHtml(filled, { colour: filled.role !== 'plain' }) : lab}</div>`;
     });
     if (!P.noEnd) {
       const endFilled = T.filled[n] || (full ? endGiven(P.end) : null);
-      html += `<div class="slot end${endFilled ? ' filled done' : ''}${!endFilled && T.at === n ? ' next' : ''}" data-slot="${n}">${endFilled ? cardHtml(endFilled) : '<span class="dot"></span>'}<span class="lab">${P.help === 0 && !endFilled ? 'full stop' : ''}</span></div>`;
+      html += `<div class="slot end${endFilled ? ' filled done' : ''}${!endFilled && T.at === n ? ' next' : ''}" data-slot="${n}">${endFilled ? cardHtml(endFilled) : P.help === 0 ? '<span class="lab">full stop</span>' : ''}</div>`;
     }
     box.innerHTML = html;
   }
   function renderBank() {
     const bank = $('bank');
-    bank.className = 'bank' + (P.kind === 'pick' && P.ask1 ? ' opts' : '') + (P.mode === 'story' ? ' lines' : '');
+    bank.className = 'bank' + (P.kind === 'pick' ? ' opts' : '') + (P.mode === 'story' ? ' lines' : '');
     if (P.kind === 'fix') { bank.innerHTML = P.check ? `<div class="checklist">${checklist().map((c) => `<span>${esc(c)}</span>`).join('')}</div>` : ''; return; }
     if (P.kind === 'free') return renderFreeBank();
     if (P.kind === 'pick') { bank.innerHTML = P.opts.map(optHtml).join(''); return; }
     if (P.kind === 'which') { bank.innerHTML = ''; return; }
-    bank.innerHTML = P.cards.map((c) => { const h = cardHtml(c, { colour: P.cardColour, icon: P.icons }); return T.used.has(c.id) ? h.replace('class="card', 'class="card used') : h; }).join('');
+    bank.innerHTML = P.cards.map((c) => { const h = cardHtml(c, { colour: P.cardColour, icon: P.icons }); return T.used.has(c.id) ? h.replace('class="pp-card card', 'class="pp-card card used') : h; }).join('');
   }
   function checklist() {
-    const out = ['✔ Capital letter at the start', '✔ Full stop at the end'];
-    if (P.checks.includes('name')) out.push('✔ Names start with a capital letter');
+    const out = ['Capital letter at the start', 'Full stop at the end'];
+    if (P.checks.includes('name')) out.push('Names start with a capital letter');
     return out;
   }
-  function showSide(mode) {
-    const side = $('side');
-    if (mode === 'next') side.innerHTML = `<button type="button" class="round-btn" id="hearBtn" aria-label="Hear my sentence">🔊</button>`;
-    else side.innerHTML = `<button type="button" class="round-btn" id="readCards" title="Read the cards to me" aria-label="Read the cards to me">🔊</button>`;
-  }
+  function showSide(mode) { $('side').hidden = mode === 'next'; }   // the word cards can be read out while there are cards
 
   /* ---------- the picture ---------- */
   function drawScene(S, sc) {
     S.clear();
     S.bg(sc.bg, sc.bgo || {});
     try { sc.setup(S); } catch (e) { console.warn(e); }
-    if (sc.place) S.svg.querySelectorAll(`[data-place="${sc.place}"]`).forEach((e) => e.setAttribute('data-role', ((e.getAttribute('data-role') || '') + ' where').trim()));
-    else S.svg.querySelectorAll(`[data-place="${sc.bg === 'night' ? 'garden' : sc.bg}"]`).forEach((e) => e.setAttribute('data-role', 'where'));
+    if (sc.place) S.qa(`[data-place="${sc.place}"]`).forEach((e) => e.setAttribute('data-role', ((e.getAttribute('data-role') || '') + ' where').trim()));
+    else S.qa(`[data-place="${sc.bg === 'night' ? 'garden' : sc.bg}"]`).forEach((e) => e.setAttribute('data-role', 'where'));
     if (tagsOn()) tagAll(S);
-    if (!S.svg.querySelector('[data-role~="where"]')) { const g = S.svg.querySelector('[data-place]'); if (g) g.setAttribute('data-role', 'where'); }
+    if (!S.qa('[data-role~="where"]').length) { const g = S.qa('[data-place]')[0]; if (g) g.setAttribute('data-role', 'where'); }
   }
   /* Name tags. The names are made up, so a child can't know them yet: in the first stages (and in Make it happen)
      everyone wears a little paper tag. Later the tags are help: they come back when a name goes wrong. */
@@ -731,10 +733,10 @@
   const tagsOn = () => st.tags === 'always' || (st.tags === 'first' && !!P && (P.stage <= TAG_STAGES || P.kind === 'free' || !!P.tagged));
   function tagActor(S, a) {
     if (a.tag || !NAMES.includes(a.name.charAt(0).toUpperCase() + a.name.slice(1))) return;
-    const name = M.WHO[a.name].t, w = 24 + name.length * 13.5;
+    const name = M.WHO[a.name].t, w = 30 + name.length * 13.5;
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     g.setAttribute('class', 'name-tag');
-    g.innerHTML = `<path d="M0 -20 L0 -10" stroke="#b9895a" stroke-width="2.5"/><rect x="${-w / 2 + 1}" y="-9" width="${w}" height="27" rx="7" fill="rgba(60,45,30,.2)"/><rect x="${-w / 2}" y="-12" width="${w}" height="27" rx="7" fill="#fffdf6" stroke="#e8833a" stroke-width="2.5"/><circle cx="0" cy="-12" r="3.4" fill="#e0b45c" stroke="#b9895a" stroke-width="1"/><text y="9" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="21" fill="#2f3b4a">${name}</text>`;
+    g.innerHTML = `<path d="M0 -24 L0 -9" stroke="#7D6B55" stroke-width="2.2"/><rect x="${-w / 2 + 2}" y="-9" width="${w}" height="30" rx="6" fill="rgba(66,50,34,.28)"/><rect x="${-w / 2}" y="-13" width="${w}" height="30" rx="6" fill="#F6E8CB" stroke="#D3BE94" stroke-width="1.2"/><circle cy="-13" r="4" fill="#C99A3C" stroke="#8F6A22" stroke-width="1.2"/><circle cx="-1.2" cy="-14.2" r="1.2" fill="#F6E2AE"/><text y="9.5" text-anchor="middle" font-family="Lexend, Quicksand, sans-serif" font-weight="600" font-size="21" fill="#1B2028">${name}</text>`;
     S.L.top.appendChild(g);
     a.tag = g;
     const put = () => { const lie = a.rot ? 1 : 0; g.setAttribute('transform', `translate(${(a.x + (lie ? Math.sin(a.rot * Math.PI / 180) * 128 * a.s : 0)).toFixed(1)},${Math.min(382, a.y + (lie ? 62 : 26)).toFixed(1)})`); g.setAttribute('opacity', a.opacity); };
@@ -753,7 +755,7 @@
   const HOPS = { jump: 72, skip: 34, chase: 30, cheer: 34, hoot: 24, sneeze: 14, yawn: 10 };
   function frame(S, sc, minH) {
     const svg = S.svg, box = svg.getBoundingClientRect();
-    svg.setAttribute('viewBox', '0 0 800 400');
+    S.view('0 0 800 400');
     if (!box.width || !box.height || !S.actors.length) return;
     S.step(0.05);
     const aspect = box.width / box.height, travels = sc.wide || (!sc.pair && !sc.many && S.actors.some((a) => a.path));
@@ -775,25 +777,25 @@
     const cx = (x1 + x2) / 2, x = cx - w / 2, y = (h > y2 - y1 + 140 ? (y1 + y2) / 2 - h * 0.56 : h >= 400 ? 200 - h / 2 : Math.max(0, Math.min(400 - h, y2 - h)));
     // The drawn picture is 800 × 400 with copies beside it. Its edges are put exactly on screen pixels, or a thin line shows there.
     const d = window.devicePixelRatio || 1, px = Math.round((box.width / w) * 800 * d) / (800 * d), snap = (v, off) => Math.round((v * px + off) * d) / (px * d) - off / px;
-    svg.setAttribute('viewBox', `${-snap(-x, box.left % 1)} ${400 - snap(400 - y, box.top % 1)} ${box.width / px} ${box.height / px}`);
+    S.view(`${-snap(-x, box.left % 1)} ${400 - snap(400 - y, box.top % 1)} ${box.width / px} ${box.height / px}`);
   }
   /* Two or three small pictures instead of one (Which picture? and First, next, last) */
   const RIGS = [];
   function showPics(pics, names) {
     const box = $('pics');
-    $('sceneWrap').classList.toggle('many', !!pics);
+    $('picture').classList.toggle('many', !!pics); $('game').classList.toggle('wide', !!pics);
     if (!pics) { box.hidden = true; RIGS.forEach((r) => { if (r.live) { r.S.stop(); r.S.clear(); r.live = false; } }); SC.start(); return; }
     SC.clear(); SC.stop();
     box.hidden = false;
     box.className = 'pics n' + pics.length + (names ? ' story' : '');
     for (let i = 0; i < 3; i++) {
       if (!RIGS[i]) {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'pic';
-        b.innerHTML = '<svg></svg><span class="pic-name"></span>'; box.appendChild(b);
-        RIGS[i] = { b, S: ART.makeScene(b.querySelector('svg')), live: false };
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'pic pp-scene';
+        b.innerHTML = '<svg></svg><span class="pic-name pp-name"></span>'; box.appendChild(b);
+        RIGS[i] = { b, S: ART.makeScene(b.querySelector('svg'), { paper: true }), live: false };
       }
       const r = RIGS[i], p = pics[i];
-      r.b.hidden = !p; r.b.className = 'pic'; r.b.disabled = !!names;
+      r.b.hidden = !p; r.b.className = 'pic pp-scene'; r.b.disabled = !!names;
       if (!p) { if (r.live) { r.S.stop(); r.S.clear(); r.live = false; } continue; }
       r.b.dataset.id = p.id || ''; r.b.setAttribute('aria-label', 'Picture ' + (i + 1));
       r.b.querySelector('.pic-name').textContent = names ? names[i] : '';
@@ -819,27 +821,28 @@
     T = { at: 0, filled: (p.given || []).slice(), used: new Set(), mistakes: 0, slotMiss: {}, phase: 'build', demo: p.demo, lock: 0, idle: 0, idlePrompted: false };
     T.at = nextOpen();
     remember(p.scene);
-    if (p.pics) showPics(p.pics, p.picNames); else buildScene(p.scene);
+    $('game').classList.toggle('wide', !!p.pics);
     showSide('build');
-    renderSlots(); renderBank();
+    renderSlots(); renderBank();   // the cards first: the picture gets the room that is left
     tip('');
+    if (p.pics) showPics(p.pics, p.picNames); else buildScene(p.scene);
+    againBtn.hidden = !!p.demo || !(p.copy || shownOnce.has(p.stage));
     $('game').classList.toggle('fixing', p.kind === 'fix');
     if (p.challenge) {
-      tip('⬆️ Challenge! A tricky one – give it a go.');
+      tip('A tricky one. Give it a go.');
       talk(p.kind === 'fix' ? 'A challenge! Find the mistake and tap it.' : 'A challenge! Give it a go.');
     } else if (p.kind === 'fix') {
-      tip('Find the mistake and tap it.');
       if (!p.demo) talk('Find the mistake and tap it.');
     } else if (!p.demo && p.kind === 'which') {
-      tip('👆 Tap the picture that matches.'); talk('Which picture is it? ' + sentenceText(p.parts, '.'));
+      talk('Which picture is it? ' + sentenceText(p.parts, '.'));
     } else if (!p.demo && p.kind === 'pick') {
-      if (p.isQ) { tip('👆 ' + p.tapSay); talk(p.parts.map((x) => x.text).join(' ') + '?', { pitch: 1.2 }); } else { tip('👆 ' + p.tapSay); talk(p.ask1); }
+      if (p.isQ) { talk(p.parts.map((x) => x.text).join(' ') + '?', { pitch: 1.2 }); } else talk(p.ask1);
     } else if (!p.demo && p.stretch) {
-      tip('✨ Make it longer.'); talk('Make it longer. ' + slotQuestion(T.at));
+      talk('Make it longer. ' + slotQuestion(T.at));
     } else if (!p.demo && p.gap) {
-      if (p.showAnswer) { tip('The answer is: ' + p.answer); talk('The answer is: ' + p.answer + ' Which question word goes first?'); } else { tip('One little word is missing.'); talk('Which little word is missing?'); }
+      if (p.showAnswer) { talk('The answer is: ' + p.answer + ' Which question word goes first?'); } else talk('Which little word is missing?');
     } else if (!p.demo && p.mode === 'story') {
-      tip('Look at the pictures. What happens first?'); talk('What happens first?');
+      talk('What happens first?');
     } else if (p.ask && !p.demo) {
       talk(slotQuestion(0));
     }
@@ -939,12 +942,12 @@
     if (!fromEl || !toEl || FAST) return Promise.resolve();
     const a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
     const clone = fromEl.cloneNode(true);
-    clone.classList.add('flyer'); clone.classList.remove('hint', 'lit');
+    clone.classList.add('flyer'); clone.classList.remove('hint', 'lit', 'wiggle');
     clone.style.left = a.left + 'px'; clone.style.top = a.top + 'px'; clone.style.width = a.width + 'px'; clone.style.height = a.height + 'px';
     document.body.appendChild(clone);
     fromEl.classList.add('used');
     const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
-    const anim = clone.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${dx}px, ${dy - 18}px) scale(1.06)`, offset: 0.7 }, { transform: `translate(${dx}px, ${dy}px) scale(1)` }], { duration: ART.REDUCED ? 120 : 380, easing: 'cubic-bezier(.3,.7,.4,1)' });
+    const anim = clone.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${dx}px, ${dy - 14}px) scale(1.05)`, offset: 0.78 }, { transform: `translate(${dx}px, ${dy}px) scale(1)` }], { duration: ART.REDUCED ? 120 : 620, easing: 'cubic-bezier(.35,.05,.25,1)' });
     return anim.finished.catch(() => {}).then(() => clone.remove());
   }
 
@@ -1072,41 +1075,45 @@
   }
 
   /* ---------- the sentence is finished ---------- */
-  const PRAISE = ['Brilliant sentence! 🎉', 'Well built! 👏', 'That’s a great sentence! 🎉', 'You did it! 🎉', 'Super sentence! 👏'];   // no star emojis: only stars.js gives stars
+  const PRAISE = ['Brilliant sentence!', 'Well built!', 'That’s a great sentence!', 'You did it!', 'Super sentence!'];
   async function complete(fromDemo) {
     const g = gen;
     T.phase = 'done';
     stopIdle();
-    const clean = T.mistakes === 0;
-    if (!T.demo) {
+    const clean = T.mistakes === 0 && !P.missed;
+    if (P.copy) {                       // the same one Ollie did: no star, and the ladder isn't told
+      if (guard) guard.finishItem(clean);
+      ART.sound('yay');
+    } else if (!T.demo) {
       const gRes = guard ? guard.finishItem(clean) : { ms: null, impulsive: false };
       const meta = diagMeta({
         ms: gRes.ms,
         impulsive: !!gRes.impulsive,
-        support: clean ? (T.idlePrompted ? 'prompted' : 'none') : undefined
+        support: clean ? (T.idlePrompted || P.prompted ? 'prompted' : 'none') : undefined
       });
       if (clean) { try { Stars.win(P.skill, meta); } catch (e) {} } else ART.sound('yay');
       recordResult(clean, meta);
       if (jumpNote) { ART.sound('magic'); }
     } else ART.sound('sparkle');
     const text = sentenceText(P.parts, P.end);
-    if (P.kind === 'which' || P.kind === 'pick') renderSlots();
-    tip(T.demo ? '' : jumpNote || pick(PRAISE), true);
+    T.praise = T.demo ? '' : pick(PRAISE);
+    if (P.kind === 'which' || P.kind === 'pick') renderSlots(); else renderAsk();
+    tip(T.demo ? '' : jumpNote, true);
+    if (T.demo) $('bank').innerHTML = '';
     jumpNote = '';
     showSide('next');
     if (!T.demo) showNext();
-    if (P.kind === 'pick' && P.isQ) tip('💬 ' + P.answer, true); else await readSentence(g);
+    if (P.kind === 'pick' && P.isQ) tip(P.answer, true); else await readSentence(g);
     if (!alive(g)) return;
     if (jumpSay) { const say = jumpSay; jumpSay = ''; await talk(say); if (!alive(g)) return; }
     if (P.isQ && P.answer && P.kind === 'build') {   // a question gets its answer
-      tip('💬 ' + P.answer, true); SC.glow({ Who: 'who', Where: 'where' }[P.parts[0].text] || 'doing', 1600, 'hint');
+      tip(P.answer, true); SC.glow({ Who: 'who', Where: 'where' }[P.parts[0].text] || 'doing', 1600, 'hint');
       await talk(P.answer); if (!alive(g)) return;
     }
     if (!T.demo && P.mode === 'chunk' && ++sayCount % RULES.sayEvery === 0) {   // a quiet moment to say it; nothing listens or marks it
-      tip('🗣️ Now you say it!', true); await talk('Now you say it.'); if (!alive(g)) return;
+      tip('Now you say it!', true); await talk('Now you say it.'); if (!alive(g)) return;
       ART.sound('soft'); await wait(RULES.sayMs); if (!alive(g)) return;
     }
-    const nb = $('nextBtn'); if (nb) nb.classList.add('ready');
     if (!T.demo) autoNext(g);
     return text;
   }
@@ -1131,9 +1138,10 @@
     timers.forEach(clearTimeout);
     slots.forEach((s) => { const c = s.querySelector('.card') || s; c.classList.remove('lit'); });
   }
+  const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
   function showNext() {
     const bank = $('bank');
-    bank.innerHTML = `<button type="button" class="btn-primary next-btn" id="nextBtn">Next ➜</button>`;
+    bank.innerHTML = `<button type="button" class="pp-key is-lead go" id="nextBtn">Next ${ARROW}</button>`;
   }
   /* Hub rule: once it's solved, play moves on by itself after about 2 seconds (Next still works sooner).
      It waits while a card or the grown-ups panel is open, or while something is being read aloud. */
@@ -1173,9 +1181,9 @@
   /* ---------- Sentence detective ---------- */
   function renderFix() {
     const box = $('slots');
-    box.className = 'slots fix-row';
+    box.className = 'slots fix-row'; renderAsk();
     box.innerHTML = P.toks.map((t, i) => {
-      const cls = ['tok', t.gap ? 'gap' : '', t.end ? 'markt' : '', t.done ? 'fixed' : '', t.okd ? 'ok' : ''].filter(Boolean).join(' ');
+      const cls = ['pp-card r-plain tok', t.gap ? 'gap' : '', t.end ? 'markt' : '', t.done ? 'fixed' : '', t.okd ? 'ok' : ''].filter(Boolean).join(' ');
       const label = t.gap ? 'the end of the sentence' : t.text === '.' ? 'full stop' : t.text === '?' ? 'question mark' : t.text;
       return `<button type="button" class="${cls}" data-tok="${i}" aria-label="${esc(label)}">${t.gap ? '·' : t.end && t.text === '.' ? '<span class="mk"></span>' : esc(t.text)}</button>`;
     }).join('');
@@ -1197,7 +1205,7 @@
       renderFix();
       ART.sound('fix');
       const rule = { stop: 'A sentence ends with a full stop.', cap: 'A sentence starts with a capital letter.', name: 'Names always start with a capital letter.', mark: P.end === '?' ? 'It asks something, so it needs a question mark.' : 'It tells us something, so it ends with a full stop.', swap: 'Now the words are in the right order.', be: 'One: is. More than one: are.' }[P.type];
-      tip('✔ ' + rule, true);
+      tip(rule, true);
       await talk(rule);
       if (!alive(g)) return;
       return complete(fromDemo);
@@ -1237,6 +1245,7 @@
   }
   function onNext() {
     stopTalk();
+    if (P && P.copy && resume) { const p = resume; resume = null; startPuzzle(p); return; }   // back to the one he was doing
     nextPuzzle();
   }
 
@@ -1249,7 +1258,7 @@
   const meetPut = (who, x, y, s, act) => { const k = M.WHO[who].kind, o = { x, y, s, act }; const a = k === 'kid' ? meetScene.kid(who, o) : k === 'cat' ? meetScene.cat(o) : k === 'dog' ? meetScene.dog(o) : meetScene.owl(o); return a; };
   function startMeet() {
     stopTalk(); stopIdle(); gen++;
-    if (!meetScene) meetScene = ART.makeScene($('meetScene'), { aspect: 'xMidYMid meet' });
+    if (!meetScene) meetScene = ART.makeScene($('meetScene'), { aspect: 'xMidYMid meet', paper: true });
     meetScene.start();
     meet = { phase: 'see', i: 0, left: [], say: '', lock: false };
     show('meetCard');
@@ -1258,7 +1267,7 @@
   /* The ground is always at the bottom; the park goes on to the sides on a wide screen. Gives the width it shows. */
   function meetView(minW, minH) {
     const b = $('meetScene').getBoundingClientRect(), as = b.width && b.height ? b.width / b.height : 2, h = Math.max(minH, minW / as), w = h * as;
-    meetScene.svg.setAttribute('viewBox', `${400 - w / 2} ${400 - h} ${w} ${h}`);
+    meetScene.view(`${400 - w / 2} ${400 - h} ${w} ${h}`);
     return w;
   }
   function meetDots(n) { $('meetDots').innerHTML = M.ALL.map((w, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join(''); }
@@ -1308,7 +1317,7 @@
     if (['leo', 'maya', 'ollie'].includes(who)) a.act('idle');
     if (meet.left.length) return meetAsk();
     meet.phase = 'done'; meetDots(5); $('meetTaps').hidden = true; $('meetNext').hidden = false; $('meetNext').textContent = 'Let’s build sentences';
-    meetSay('You know everyone! 🎉', '');
+    meetSay('You know everyone!', '');
   }
 
   /* =====================================================================
@@ -1345,6 +1354,7 @@
   function startFree(mid) {
     stopTalk(); stopIdle(); stopDemo(); hideCards();
     gen++;
+    againBtn.hidden = true;
     st.freeN++;
     F = { who: '', act: '', what: '', where: '', done: false, mid: !!mid };
     P = { kind: 'free', mode: 'chunk', parts: [], alts: [], cards: [], end: '.', stage: ladder.stage, sid: 'free', skill: '', scene: null };
@@ -1357,32 +1367,32 @@
     showSide('build');
     drawFree();
     updateTop();
-    tip(half ? '🎬 Finish it your way!' : '🎬 Make it happen! You choose.');
+    tip(half ? 'Finish it your way.' : 'You choose. The picture does it.');
     talk((half ? 'Finish it your way! ' + freeText() + '. ' : 'Make it happen! You choose. ') + freeAsk(F.at));
   }
   function drawFree() { P.scene = freeScene(); buildScene(P.scene); renderSlots(); renderBank(); }
   function renderFree() {
     const box = $('slots');
-    box.className = 'slots';
+    box.className = 'slots'; renderAsk();
     box.innerHTML = freeSlots().map((k, i) => {
       const has = freeHas(k), end = k === 'end', role = FROLE[k];
       const cls = ['slot', end ? 'end' : 'coloured r-' + role, has ? 'filled' + (end ? ' done' : '') : '', F.at === k && !F.done ? 'next' : ''].filter(Boolean).join(' ');
-      if (!has) return `<div class="${cls}">${end ? '' : `<span class="lab">${LABEL[role]}</span>`}<span class="dot"></span></div>`;
-      if (end) return `<div class="${cls}"><span class="card mark"><span class="mk"></span></span></div>`;
-      return `<div class="${cls}" data-fslot="${i}"><button type="button" class="card r-${role}" aria-label="${esc(freeValue(k))}. Tap to change it."><span class="tx">${esc(freeValue(k))}</span></button></div>`;
+      if (!has) return `<div class="${cls}">${end ? '' : `<span class="lab">${LABEL[role]}</span>`}</div>`;
+      if (end) return `<div class="${cls}"><span class="pp-card card r-plain mark"><span class="mk"></span></span></div>`;
+      return `<div class="${cls}" data-fslot="${i}"><button type="button" class="pp-card card r-${role}" aria-label="${esc(freeValue(k))}. Tap to change it."><span class="tx">${esc(freeValue(k))}</span></button></div>`;
     }).join('');
   }
   function renderFreeBank() {
     const bank = $('bank');
     if (F.done) {
-      bank.innerHTML = `<button type="button" class="btn-tool free-go" data-free="again">🎬 Make another</button><button type="button" class="btn-primary next-btn" data-free="next">${F.mid ? 'Next ➜' : 'Puzzles ➜'}</button>`;
+      bank.innerHTML = `<button type="button" class="pp-key go" data-free="again">Make another</button><button type="button" class="pp-key is-lead go" data-free="next">${F.mid ? 'Next' : 'Puzzles'} ${ARROW}</button>`;
       return;
     }
     const role = FROLE[F.at];
     bank.innerHTML = freeCards().map((o) => {
       const c = { id: 'f-' + o.v, text: o.t, role, kind: o.v === '.' ? 'end' : 'part' };
       return cardHtml(c, { colour: true, icon: true }).replace('<button ', `<button data-free="${esc('pick:' + o.v)}" `);
-    }).join('') + (F.opts.length > PAGE ? '<button type="button" class="btn-tool free-more" data-free="more">🔀 More</button>' : '');
+    }).join('') + (F.opts.length > PAGE ? '<button type="button" class="pp-key go is-small" data-free="more">More cards</button>' : '');
   }
   async function onFree(what) {
     if (!P || P.kind !== 'free') return;
@@ -1409,12 +1419,12 @@
       if (st.built.length > RULES.builtKeep) st.built.shift();
       saveState();
       ART.sound('yay');
-      tip('You made it happen! Tap a card to change it.', true);
+      tip('Tap a card in the sentence to change it.');
       await talk(t, { rate: 0.88 });
       return;
     }
     const ok = await talk(text);
-    if (ok && g === gen && next && F.at === next) { tip(freeAsk(next)); talk(freeAsk(next)); }
+    if (ok && g === gen && next && F.at === next) talk(freeAsk(next));
   }
   /* Tap a card in the sentence to choose another one. */
   function reopenFree(i) {
@@ -1425,7 +1435,7 @@
     F.done = false;
     openFree(k);
     renderSlots(); renderBank();
-    tip(freeAsk(k)); talk(freeAsk(k));
+    tip(''); talk(freeAsk(k));
   }
 
 
@@ -1443,16 +1453,16 @@
     stopTalk(); stopIdle();
     newCardMode = mode; newCardStage = stage; newCardKind = kind || ''; cardPlan = p || null;
     const S = kind ? Object.assign({}, STAGES[stage], KINDS[kind], { key: [] }) : STAGES[stage];
-    $('newBadge').textContent = mode === 'again' ? '👀 Let’s watch how to do it' : '✨ New kind of puzzle!';
+    $('newBadge').textContent = mode === 'again' ? 'Let’s look again' : 'Something new';
     $('newTitle').textContent = S.name;
     $('newLine').textContent = S.line;
-    $('newKey').innerHTML = S.key.map((r) => `<span class="r-${r}">${esc(LABEL[r])}</span>`).join('') + (S.key.length && S.mode === 'chunk' ? '<span class="r-plain">. full stop</span>' : '');
-    $('newSmall').textContent = kind ? 'Watch me do the first one.' : `Stage ${stage} of ${TOP}. Watch me do the first one.`;
+    $('newKey').innerHTML = S.key.map((r) => `<span class="pp-name r-${r}">${esc(LABEL[r])}</span>`).join('') + (S.key.length && S.mode === 'chunk' ? '<span class="pp-name r-plain">full stop</span>' : '');
+    $('newSmall').textContent = kind ? '' : `Stage ${stage} of ${TOP}`;
     show('newCard');
     owlSeq('new', [['land', 0], ['wave', 1150], ['teach', 2700]]);
     const g = ++gen;
     clearTimeout(newCardTimer);
-    talk((mode === 'again' ? 'Let’s watch how to do it. ' : 'New kind of puzzle! ') + S.line + ' Watch me do the first one.', { who: owlHost('new') })
+    talk(S.name + '. ' + S.line, { who: owlHost('new') })
       .then(() => { if (g === gen && $('newCard').classList.contains('show')) newCardTimer = setTimeout(startDemoFromCard, FAST ? 5 : 900); });
   }
   function startDemoFromCard() {
@@ -1460,12 +1470,6 @@
     clearTimeout(newCardTimer);
     hide('newCard');
     runDemo(newCardStage, true, newCardKind);
-  }
-  function banner(kind, text, small) {
-    const b = $('demoBanner');
-    if (!kind) { b.className = 'demo-banner'; b.innerHTML = ''; return; }
-    b.className = 'demo-banner show ' + kind;
-    b.innerHTML = esc(text) + (small ? `<small>${esc(small)}</small>` : '');
   }
   const byId = (id) => SCENES.find((s) => s.id === id);
   const demo = (n, step, o) => makePuzzle(n, step, Object.assign({ demo: true }, o));
@@ -1486,104 +1490,88 @@
     story: (n) => demo(n, 0, { story: 's-seed-maya' })
   };
   const DEMOKIND = { which: (n) => demo(1, 2, { kind: 'which', scene: byId('m-rex-jump-garden') }) };
-  let demoGen = 0;
-  async function fingerTo(el, dg) {
-    if (!el || dg !== demoGen) return;
-    const f = $('finger'), r = el.getBoundingClientRect();
-    f.classList.add('show');
-    f.style.transform = `translate(${Math.round(r.left + r.width / 2)}px, ${Math.round(r.top + r.height / 2)}px)`;
-    await wait(750);
-    if (dg !== demoGen) return;
-    f.classList.add('press');
-    await wait(220);
-    f.classList.remove('press');
+  /* "Watch me" on the hub's paper stage (kit/turn.js): Ollie builds one, then the child copies that same one. */
+  const watch = Turn.show({ curtain: '#4C6284', top: '#F6E8CB' });
+  const againBtn = watch.againButton($('picture'), () => showMeAgain());
+  const shownOnce = new Set();   // stages Ollie has shown on this visit
+  let resume = null;
+  function stopDemo() { watch.stop(); resume = null; }
+  const cardEl = (id) => document.querySelector(`#bank [data-id="${id}"]`);
+  /* What Ollie says before each card. He only talks about himself. */
+  function sayCard(id, p, i) {
+    const part = p.parts[i];
+    if (!part) return 'I finished, so I put a full stop.';
+    if (p.gap) return 'A little word is missing. Maya is dancing.';
+    if (p.mode === 'word') return i === 0 ? 'I start with the capital letter.' : '';
+    if (p.mode === 'story') return ['I look for what happens first.', 'Then I look for what happens next.', 'This one is last.'][i];
+    if (id === 'order') return ['Rex is behind. He is doing the chasing.', '', ''][i];
+    if (id === 'many') return ['I count. One, two.', 'More than one, so I pick are.'][i] || '';
+    if (id === 'pos' && part.role === 'where') return 'He is on the box, so I pick on the box.';
+    if (part.role === 'join') return part.text === 'and' ? 'I join them with and.' : 'Because tells me why.';
+    if (part.role === 'who') return i ? '' : 'I see who it is.';
+    return { doing: 'I look at what is happening.', what: 'Now I pick what.', where: 'Now I pick where.', why: 'I look for the reason.' }[part.role] || '';
   }
-  async function coach(text, dg) {
-    if (dg !== demoGen) return;
-    tip('💭 ' + text);
-    await talk(text);
-    await wait(250);
-  }
-  function stopDemo() {
-    demoGen++;
-    $('finger').classList.remove('show', 'press');
-    $('game').classList.remove('demo-on');
-    banner(null);
-  }
-  async function runDemo(stage, isNew, kind) {
-    const dg = ++demoGen;
-    const id = SID(stage), p = kind ? DEMOKIND[kind](stage) : DEMO[id](stage);
-    $('game').classList.add('demo-on');
-    banner('watch', '👀 Watch me – this is a demo', 'You don’t need to press anything yet');
-    startPuzzle(p);
-    await wait(900);
-    if (dg !== demoGen) return;
+  async function act(s, p, id) {
     if (p.kind === 'fix') {
-      await coach('One thing is wrong in this sentence. Let’s check the start.', dg);
-      await fingerTo(document.querySelector('#slots [data-tok="0"]'), dg);
-      await coach('Leo has a capital letter. That’s fine. Now the end…', dg);
-      if (dg !== demoGen) return;
-      await coach('There’s no full stop! Tap the end to fix it.', dg);
-      await fingerTo(document.querySelector(`#slots [data-tok="${p.at[0]}"]`), dg);
-      if (dg !== demoGen) return;
-      await onTok(p.at[0], true);
+      await s.tell('One thing is wrong. I check the start first.');
+      await s.tell('Leo has a capital letter. That is fine.'); s.bead();
+      await s.tell('I check the end. The full stop is missing.');
+      await s.tap(() => document.querySelector(`#slots [data-tok="${p.at[0]}"]`));
+      await onTok(p.at[0], true); s.bead();
     } else if (p.kind === 'pick' || p.kind === 'which') {
       const list = p.opts || p.pics, right = list.find((x) => x.ok);
-      if (p.kind === 'which') { await coach('The sentence says: ' + sentenceText(p.parts, '.'), dg); await coach('So I look for Rex, and he is jumping.', dg); }
-      else if (p.isQ) { await coach(p.parts.map((x) => x.text).join(' ') + '?', dg); await coach('WHO asks for a name. The one jumping is Leo.', dg); }
-      else {
-        const no = list.find((x) => !x.ok);
-        await fingerTo(pickEl(no.id), dg); await coach(no.text + '. ' + no.why, dg);
-        await fingerTo(pickEl(right.id), dg); await coach(right.text + '. It says WHO, and what they are DOING. Finished!', dg);
-      }
-      await fingerTo(pickEl(right.id), dg);
-      if (dg !== demoGen) return;
-      $('finger').classList.remove('show');
-      await onPick(right.id, true);
+      if (p.kind === 'which') { await s.tell(sentenceText(p.parts, '.')); s.bead(); await s.tell('I look for Rex, and he is jumping.'); }
+      else if (p.isQ) { await s.tell(p.parts.map((x) => x.text).join(' ') + '?'); s.bead(); await s.tell('Who asks for a name. Leo is the one jumping.'); }
+      else { await s.tell('I read them. This one stops too soon.'); s.bead(); await s.tell('This one says who, and what he is doing.'); }
+      await s.tap(() => pickEl(right.id));
+      await onPick(right.id, true); s.bead();
     } else {
-      const n = p.parts.length;
-      if (id === 'word') await coach('A sentence starts with a capital letter. The has a capital T.', dg);
-      if (id === 'order') await coach('Look. Rex is behind. Rex is doing the chasing.', dg);
-      if (id === 'many') await coach('One, two. Two ducks. More than one, so we say are.', dg);
-      if (p.gap) await coach('Maya, gap, dancing. Maya IS dancing.', dg);
       while (T.phase === 'build') {
-        if (dg !== demoGen) return;
-        const i = T.at;
-        if (i < n && (P.mode === 'chunk' || P.mode === 'story')) await coach(slotQuestion(i), dg);
-        if (i < n && p.parts[i].role === 'join') await coach(p.parts[i].text === 'and' ? 'And joins them together.' : 'Because tells us why.', dg);
-        if (i < n && id === 'pos' && p.parts[i].role === 'where') await coach('He is ON the box, so we choose on the box.', dg);
-        if (i === n) await coach('The sentence is finished, so it needs a full stop.', dg);
-        const r = rightCard();
-        if (!r || dg !== demoGen) return;
-        await fingerTo(document.querySelector(`#bank [data-id="${r.id}"]`), dg);
-        if (dg !== demoGen) return;
-        if (i === boxes() - 1) $('finger').classList.remove('show');
+        const i = T.at, line = sayCard(id, p, i), r = rightCard();
+        if (!r) return;
+        if (line) await s.tell(line);
+        await s.tap(() => cardEl(r.id));
         await place(r, i, true);
-        await wait(300);
+        s.bead();
+        await s.wait(260);
       }
     }
-    if (dg !== demoGen) return;
-    $('finger').classList.remove('show');
-    await wait(400);
-    if (dg !== demoGen) return;
-    $('game').classList.remove('demo-on');
-    banner('turn', 'That’s how you do it. Now it’s your turn!');
-    tip('');
-    $('bank').innerHTML = `<button type="button" class="btn-primary next-btn ready" id="turnBtn">Your turn ➜</button>`;
-    talk('That’s how you do it. Now it’s your turn!');
-    if (kind) { st.kinds.push(kind); saveState(); }
-    if (isNew && cardPlan) { ladder.shown(cardPlan); cardPlan = null; }   // he has now been shown this kind
+    await s.wait(600);
   }
-  function yourTurn() { stopDemo(); nextPuzzle(); }
+  function runDemo(n, isNew, kind) {
+    stopTalk(); stopIdle();
+    const id = SID(n), make = () => (kind ? DEMOKIND[kind](n) : DEMO[id](n)), p = make();
+    return watch.run({
+      again: !isNew || newCardMode === 'again',
+      parts: p.kind === 'build' ? p.parts.length + (p.noEnd ? 0 : 1) - (p.given || []).filter(Boolean).length : 2,
+      set() { hideCards(); startPuzzle(p); window.scrollTo(0, 0); },
+      async act(s) {
+        await act(s, p, id);
+        shownOnce.add(n);
+        if (kind && !st.kinds.includes(kind)) { st.kinds.push(kind); saveState(); }
+        if (isNew && cardPlan) { ladder.shown(cardPlan); cardPlan = null; }   // he has now been shown this kind
+      },
+      yours() { startPuzzle(Object.assign(p.kind === 'fix' ? make() : p, { demo: false, copy: true })); }
+    });
+  }
+  // Ollie waits in the picture's corner: tap him to see it again
+  function showMeAgain() {
+    if (!P || !T || T.phase !== 'build' || P.kind === 'free' || watch.on || anyCardOpen()) return;
+    const back = P.copy ? resume : Object.assign(P, { prompted: true });
+    newCardMode = 'again';
+    runDemo(P.stage, false, P.kind === 'which' ? 'which' : '');
+    resume = back;
+  }
 
+  const SPEAK = $('sayBtn').innerHTML;   // the little speaker: tap a sentence to hear it
   function showEnd() {
     stopTalk(); stopIdle();
     const sitTarget = ladder && ladder.RULES && ladder.RULES.sitting ? ladder.RULES.sitting : 10;
     try { Stars.done({ kind: 'sitting', fullSitting: true, targetSitting: sitTarget }); } catch (e) {}
     const n = sittingBuilt.length;
-    $('endTitle').textContent = `That’s ${n} sentence${n === 1 ? '' : 's'}! 🎉`;
+    $('endTitle').textContent = `That’s ${n} sentence${n === 1 ? '' : 's'}!`;
     $('endLine').textContent = 'Have a rest, or keep going.';
-    $('builtList').innerHTML = sittingBuilt.map((b, i) => `<button type="button" data-b="${i}">${esc(b.t)}<span class="st">${b.ok ? '⭐' : '✔'}</span></button>`).join('');
+    $('builtList').innerHTML = sittingBuilt.map((b, i) => `<button type="button" data-b="${i}"><span>${esc(b.t)}</span>${SPEAK}</button>`).join('');
     show('endCard');
     owlAct('end', 'dance', 2600);
     talk(`That’s ${n} sentence${n === 1 ? '' : 's'}! Have a rest, or keep going.`, { who: owlHost('end') });
@@ -1604,16 +1592,16 @@
       T.idle++;
       T.idlePrompted = true;
       if (P.kind === 'fix') {
-        tip(T.idle > 1 ? 'Check the start and the end of the sentence.' : 'Find the mistake and tap it.');
-        talk($('tip').textContent);
+        const q = T.idle > 1 ? 'Check the start and the end of the sentence.' : 'Find the mistake and tap it.';
+        tip(T.idle > 1 ? q : ''); talk(q);
       } else if (P.kind === 'pick' || P.kind === 'which') {
         const q = T.idle > 1 && P.kind === 'which' ? sentenceText(P.parts, '.') : P.tapSay;
-        tip('👆 ' + q); talk(q);
+        tip(T.idle > 1 ? 'Look at each one. Take your time.' : ''); talk(q);
       } else {
         const s = document.querySelector(`#slots [data-slot="${T.at}"]`);
         if (s) { s.classList.remove('ask'); void s.offsetWidth; s.classList.add('ask'); }
         const q = slotQuestion(T.at);
-        tip(q); talk(q);
+        tip(P.ask || P.gap || P.mode === 'story' ? '' : q); talk(q);
         if (T.idle > 1 && T.at < P.parts.length && P.scene.setup) { const r = P.parts[T.at].role; if (r !== 'plain') SC.glow(r === 'join' ? 'doing' : r, 1800, 'hint'); }
       }
       armIdle();
@@ -1626,7 +1614,7 @@
   function updateTop() {
     if (!ladder) return;
     let line = ladder.label();
-    if (P && P.kind === 'free') line = '🎬 Make it happen';
+    if (P && P.kind === 'free') line = 'Make it happen';
     else if (P && P.warm) line += ' · warm-up'; else if (P && P.review) line += ' · remember this one?';
     $('stageLine').textContent = line;
   }
@@ -1653,7 +1641,7 @@
     $('gpSounds').textContent = 'Sounds: ' + (soundsOn() ? 'on' : 'off');
     $('gpTags').textContent = 'Name tags: ' + TAGS[st.tags];
     $('gpSkills').innerHTML = g.skills.map((k) => `<li><b>${esc(k.name)}:</b> ${fmt(k.f, k.t)}</li>`).join('');
-    $('gpBuilt').innerHTML = st.built.length ? st.built.slice(-14).reverse().map((b) => `<li>${esc(b.t)} ${b.ok ? '⭐' : '<span class="small">(after a try)</span>'}</li>`).join('') : '<li>None yet.</li>';
+    $('gpBuilt').innerHTML = st.built.length ? st.built.slice(-14).reverse().map((b) => `<li>${esc(b.t)} ${b.ok ? '' : '<span class="small">(after a try)</span>'}</li>`).join('') : '<li>None yet.</li>';
     $('gpReset').textContent = 'Start again from stage 1';
     resetArmed = false;
   }
@@ -1694,7 +1682,6 @@
       const fr = e.target.closest('[data-free]'); if (fr) return onFree(fr.dataset.free);
       const c = e.target.closest('.card'); if (c && c.dataset.id) return onCard(c.dataset.id);
       if (e.target.closest('#nextBtn')) return onNext();
-      if (e.target.closest('#turnBtn')) return yourTurn();
     });
     $('pics').addEventListener('click', (e) => { const b = e.target.closest('.pic'); if (b && b.dataset.id) onCard(b.dataset.id); });
     $('slots').addEventListener('click', (e) => {
@@ -1704,7 +1691,6 @@
     });
     $('side').addEventListener('click', (e) => {
       if (e.target.closest('#readCards')) return readCards();
-      if (e.target.closest('#hearBtn')) { stopTalk(); readSentence(gen); }
     });
     $('sayBtn').addEventListener('click', () => {
       if (!P) return;
@@ -1769,7 +1755,7 @@
       if (e.key === 'Enter' && T.phase === 'done' && $('nextBtn')) { e.preventDefault(); onNext(); }
     });
     let rt = 0;
-    window.addEventListener('resize', () => { measureBar(); clearTimeout(rt); rt = setTimeout(reframe, 150); });
+    window.addEventListener('resize', () => { measureBar(); clearTimeout(rt); rt = setTimeout(() => { reframe(); if ($('startCard').classList.contains('show')) fitStart(); }, 150); });
   }
 
   /* =====================================================================
@@ -1778,9 +1764,14 @@
   let startScene = null;
   // Emptied as well as stopped: a hidden picture would keep the sky's colours that the next picture needs
   function leaveStart() { if (startScene) { startScene.stop(); startScene.clear(); } }
+  /* everyone from Leo to Ollie, the ground along the bottom, more sky when the picture is tall */
+  function fitStart() {
+    const b = $('startScene').getBoundingClientRect(), as = b.width && b.height ? b.width / b.height : 1.4, w = Math.max(590, 330 * as), h = w / as;
+    startScene.view(`${462 - w / 2} ${400 - h} ${w} ${h}`);
+  }
   function init() {
     ART.setSoundCheck(soundsOn);
-    SC = ART.makeScene($('scene'));
+    SC = ART.makeScene($('scene'), { paper: true });
     makeLadder();
     updateTop();
     updateSoundBtn();
@@ -1788,7 +1779,7 @@
     measureBar();
     setTimeout(measureBar, 400);
     // The cast says hello on the Start card
-    startScene = ART.makeScene($('startScene'), { aspect: 'xMidYMax slice' });
+    startScene = ART.makeScene($('startScene'), { paper: true });
     startScene.bg('park');
     startScene.kid('leo', { x: 235, y: 372, s: 0.86, act: 'wave' });
     startScene.kid('maya', { x: 345, y: 372, s: 0.86, act: 'dance' });
@@ -1801,6 +1792,7 @@
     $('startMeet').hidden = !st.met;
     $('startFree').hidden = ladder.stage < 2;
     show('startCard');
+    fitStart();
   }
 
   /* For the automatic tests */
