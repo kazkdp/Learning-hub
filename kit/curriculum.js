@@ -2886,7 +2886,7 @@
   }
 
   var api = {
-    version: 31,
+    version: 32,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
