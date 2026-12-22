@@ -1,14 +1,14 @@
-/* How Trains Stay on the Track: small changes to Picture view, this book only. What each variable does is at the top of ../picture.css. */
-#book[data-view="picture"][data-book="how-trains-stay-on-the-track"] { --paper: #FFF1D9; --ink: #1B505B; }
+/* How Trains Stay on the Track: small changes to the pages of this book only. What each variable does is at the top of ../picture.css. */
+#book[data-book="how-trains-stay-on-the-track"] { --paper: #FFF1D9; --ink: #1B505B; }
 
 /* 1: the front of the cab stays clear of the words */
-#book[data-view="picture"][data-book="how-trains-stay-on-the-track"] .spread[data-format="wide"][data-page="1"][data-layout="right"] { --fade: linear-gradient(90deg, #0000 13%, #000 32%); }
+#book[data-book="how-trains-stay-on-the-track"] .spread[data-format="wide"][data-page="1"][data-layout="right"] { --fade: linear-gradient(90deg, #0000 13%, #000 32%); }
 /* 4: both wheels and the whole axle show */
-#book[data-view="picture"][data-book="how-trains-stay-on-the-track"] .spread[data-format="wide"][data-page="4"][data-layout="right"] { --w: 67%; --x: 33%; --fit: contain; --copy-w: 33%; --fade: linear-gradient(90deg, #0000, #000 16%), linear-gradient(0deg, #0000 3%, #000 8%, #000 92%, #0000 97%); }
+#book[data-book="how-trains-stay-on-the-track"] .spread[data-format="wide"][data-page="4"][data-layout="right"] { --w: 67%; --x: 33%; --fit: contain; --copy-w: 33%; --fade: linear-gradient(90deg, #0000, #000 16%), linear-gradient(0deg, #0000 3%, #000 8%, #000 92%, #0000 97%); }
 /* 7: the train runs across both pages, with the words in the sky above its roof */
-#book[data-view="picture"][data-book="how-trains-stay-on-the-track"] .spread[data-format="wide"][data-page="7"][data-layout="sky"] { --w: 100%; --x: 0%; --y: 0%; --focus: 50% 76%; --copy-w: 43%; --copy-y: 1.5%; --copy-h: 26%; --fade: linear-gradient(#0000, #0003 18%, #000 35%); }
+#book[data-book="how-trains-stay-on-the-track"] .spread[data-format="wide"][data-page="7"][data-layout="sky"] { --w: 100%; --x: 0%; --y: 0%; --focus: 50% 76%; --copy-w: 43%; --copy-y: 1.5%; --copy-h: 26%; --fade: linear-gradient(#0000, #0003 18%, #000 35%); }
 /* 6: a touch smaller, so the bend shows */
-#book[data-view="picture"][data-book="how-trains-stay-on-the-track"] .spread[data-format="wide"][data-page="6"][data-layout="sky"] { --w: 70%; --x: 15%; --h: 98%; }
+#book[data-book="how-trains-stay-on-the-track"] .spread[data-format="wide"][data-page="6"][data-layout="sky"] { --w: 70%; --x: 15%; --h: 98%; }
 /* 11, 12: the train ends sooner, so the words are on plain paper */
-#book[data-view="picture"][data-book="how-trains-stay-on-the-track"] .spread[data-format="wide"][data-page="11"][data-layout="left"] { --fade: linear-gradient(-90deg, #0000 15%, #000 36%); }
-#book[data-view="picture"][data-book="how-trains-stay-on-the-track"] .spread[data-format="wide"][data-page="12"][data-layout="right"] { --fade: linear-gradient(90deg, #0000 16%, #000 36%); }
+#book[data-book="how-trains-stay-on-the-track"] .spread[data-format="wide"][data-page="11"][data-layout="left"] { --fade: linear-gradient(-90deg, #0000 15%, #000 36%); }
+#book[data-book="how-trains-stay-on-the-track"] .spread[data-format="wide"][data-page="12"][data-layout="right"] { --fade: linear-gradient(90deg, #0000 16%, #000 36%); }

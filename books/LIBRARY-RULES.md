@@ -49,7 +49,7 @@ books/
 
 ## 2. Strict Visual & Prose Rules (SEND & Autism Design)
 
-1. **Never bake text into illustrations.** Every `art/p01.webp`…`pNN.webp` is a clean picture with no words in it. The reader prints the words itself, as real word buttons, so letter size, spacing, the Reading Ruler and word taps work on every screen. A child can see a book two ways and switch at any time without losing the page: **Picture view**, the words in the quiet part of the painting, and **Classic view**, picture and words apart. In both, the words never cover a face, an action or a clue, and always stand out clearly.
+1. **Never bake text into illustrations.** Every `art/p01.webp`…`pNN.webp` is a clean picture with no words in it. The reader prints the words itself, as real word buttons, so letter size, spacing, the Reading Ruler and word taps work on every screen. There is one look, with nothing to choose (Kas, 22 Dec 2026): the words stand in the quiet part of the painting, and the words never cover a face, an action or a clue, and always stand out clearly.
 2. **Upfront predictability (`RULES.md` §3).** Always display the exact page position (`Page 1 of N`) from the first page. Never add surprise scored quizzes, timers, countdowns, or UK year-group badges (`EYFS`, `Year 1`, etc.) on the child's Library shelf or reader screen.
 3. **Literal-first, concrete British English.** Use UK spelling (*colour*, *favourite*, *mum*, *lorry*, *biscuit*), concrete literal descriptions, and calm, predictable sentence structures matched explicitly to one UK curriculum band (`eyfs`, `y1` … `y6`).
 4. **Default = Read Myself (NO Echo Mode).** Every page opens calm and silent so the child reads at their own pace.
@@ -87,8 +87,8 @@ books/
 - `id`: lowercase URL-safe slug matching `books/<slug>/` (`^[a-z0-9-]+$`).
 - `band`: one of `"eyfs"`, `"y1"` … `"y6"` (used strictly in `kit/curriculum.js` and `parent-report.html`, never shown on child screens).
 - `pageCount`: positive integer matching `book.json`'s `pages.length`.
-- `topic`: the shelf. One of `Everyday stories`, `Tales everyone knows`, `The real world`, `Feelings and new places`, `Mysteries`, `Poems and plays`.
-- `cloth`: the colour of the cover. One of `clay`, `blue`, `sage`, `gold`, `teal`, `lavender`.
+- `topic`: the shelf, and the shape of the paper window on the title page (a doorway, a tunnel, a magnifying glass, a castle window, a cloud or a stage). The reader makes the title page by itself from `cover.webp`. One of `Everyday stories`, `Tales everyone knows`, `The real world`, `Feelings and new places`, `Mysteries`, `Poems and plays`.
+- `cloth`: the colour of the cover and the title page. One of `clay`, `blue`, `sage`, `gold`, `teal`, `lavender`.
 
 ### `books/_words/words-map.json`
 ```json
@@ -131,7 +131,7 @@ books/
 ```
 - `pages[i].page`: 1-based sequential integer (`1..pageCount`).
 - `pages[i].image`: path relative to `books/<slug>/` (e.g. `art/p01.webp`).
-- `pages[i].layout`: how Picture view sets the page: `left`, `right`, `inset`, `inset-right`, `corner-left`, `corner-right`, `centre`, `sky` or `classic`. On every page or on none; a book with none opens in Classic view.
+- `pages[i].layout`: how the reader sets the page: `left`, `right`, `inset`, `inset-right`, `corner-left`, `corner-right`, `centre`, `sky` or `classic`. On every page or on none; a book with none takes turns, picture left and picture right.
 - `pages[i].audio`: path relative to `books/<slug>/` (e.g. `audio/p01.mp3`).
 - `pages[i].words[]`:
   - `t`: display token including punctuation (e.g. `"rocket."`).

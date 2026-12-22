@@ -1,11 +1,10 @@
 /* The Library's book: opens books/<slug>/ (?book=<slug>) as a hardback with pages that turn.
-   The format of a book is in books/LIBRARY-RULES.md; the look is reader.css.
+   The format of a book is in books/LIBRARY-RULES.md; the look is reader.css (the book, the table, the buttons) and
+   picture.css (the pages).
 
    The book is a row of openings: -1 the closed cover, 0 the title page, 1..N the story, N+1 the end.
-   On a wide screen an opening is two pages; on an upright one it is one page. The story can be seen two ways:
-     Picture view  one painting across the opening, with the words in its quiet part. Each page says how
-                   ("layout" in book.json); the look is picture.css, and small changes for one book are in book-styles/.
-     Classic view  picture left (or above), words right (or below). Books without layouts have only this one.
+   On a wide screen an opening is two pages; on an upright one it is one page. Every story opening is one painting with
+   the words in its quiet part. Each page says how ("layout" in book.json); one book's own changes are in book-styles/.
    Nothing speaks or moves until the child asks. Sound is Web Audio only (LIBRARY-RULES §4). */
 (function () {
   'use strict';
@@ -21,7 +20,6 @@
   var talking = false;       // upright screens: the end page shows Talk about it
   var finished = false;      // this read-through has been counted
   var listened = {}, tapped = {}, tappedThisRead = {};
-  var look = { view: 'picture', letters: 'story', size: 'regular' };   // what he chose under Aa
   var asked = 0, answers = [];   // Talk about it: the question on show, and what has been tapped for each
 
   /* ---------- Small helpers ---------- */
@@ -33,9 +31,6 @@
   var NEXT = icon('<path d="M9 4l8 8-8 8"/>');
   var SPEAKER = icon('<path d="M3 9v6h4l6 5V4L7 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>', true);
   var STOP = icon('<rect x="5" y="5" width="14" height="14" rx="2.5"/>', true);
-
-  var CLASSIC = icon('<path d="M3 5h18v14H3zM12 5v14M15 9h3M15 13h3" stroke-width="2"/>');
-  var PICTURE = icon('<path d="M3 5h18v14H3zM3 17l5-5 4 4 4-5 5 6" stroke-width="2"/>');
 
   function keyOf(raw) { return String(raw || '').toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ''); }
   function url(path) { return base + String(path || '').replace(/^\/+/, ''); }
@@ -57,22 +52,18 @@
 
   var LAYOUTS = ['left', 'right', 'inset', 'inset-right', 'corner-left', 'corner-right', 'centre', 'sky', 'classic'];
   var STYLED = ['how-trains-stay-on-the-track', 'pips-cosy-basket', 'pips-little-red-mitten', 'who-ate-the-cake'];   // books with a file in book-styles/
-  function layoutOf(i) { var l = book.pages[i - 1].layout; return LAYOUTS.indexOf(l) < 0 ? 'classic' : l; }
-  function hasPictures() { return book.pages.some(function (p, n) { return layoutOf(n + 1) !== 'classic'; }); }
-  function inPictures() { return look.view === 'picture' && hasPictures(); }
-
-  function artOf(i) { return '<div class="art"' + (one ? '' : ' style="height:100%"') + '><img src="' + esc(url(book.pages[i - 1].image)) + '" alt=""></div>'; }
+  function layoutOf(i) { var l = book.pages[i - 1].layout; return LAYOUTS.indexOf(l) < 0 ? (i % 2 ? 'right' : 'left') : l; }
 
   /* Books for beginners put each sentence on its own line. Older ones run on, as in any book, and start a new
      line only where the story does ("br"). In a play each speaker's name ("by") stands at the front of the line. */
   var RULER = '<div class="ruler" aria-hidden="true"></div>', STOPS = /[.!?]["'’”]?$/;
-  function linesOf(i, pictures) {      // each line: { from, to (not included), by }
+  function linesOf(i) {      // each line: { from, to (not included), by }
     var words = textOf(i).words, lines = [];
     var short = ['eyfs', 'y1', 'y2'].indexOf(book.band) >= 0 || (easy && !words[0].by);
     words.forEach(function (w, n) {
       var stop = n > 0 && STOPS.test(words[n - 1].t);
-      /* Picture view prints the first sentence larger, so it always has a line of its own. */
-      if (n === 0 || w.by || w.br || (stop && (short || (pictures && lines.length === 1 && !words[0].by)))) lines.push({ from: n, by: w.by });
+      /* The first sentence is printed larger, so it always has a line of its own. */
+      if (n === 0 || w.by || w.br || (stop && (short || (lines.length === 1 && !words[0].by)))) lines.push({ from: n, by: w.by });
       lines[lines.length - 1].to = n + 1;
     });
     return lines;
@@ -85,16 +76,15 @@
         }).join('') + '</p>';
     }).join('');
   }
-  function wordsOf(i) { return printed(i, linesOf(i), false); }
 
-  /* ---------- Picture view: one opening as one painting ---------- */
+  /* ---------- One opening as one painting ---------- */
 
   var SPRIG = '<div class="sprig" aria-hidden="true"><svg viewBox="0 0 42 24"><path fill="none" d="M1 20Q14 9 40 12"/><path d="M10 15Q7 9 1 9Q2 15 10 15M19 12Q16 3 10 3Q11 11 19 12M28 12Q32 4 40 4Q36 11 28 12M23 12Q16 13 14 22Q20 20 23 12M29 12Q35 20 41 18Q37 12 29 12"/></svg></div>';
 
   /* Words on both sides of the picture: where the left side stops. The two sides come out about even, but an
      opening question stands alone. One sentence is shared at a comma; with none, it can't be shared (null). */
   function share(i) {
-    var words = textOf(i).words, lines = linesOf(i, true), n = lines.length;
+    var words = textOf(i).words, lines = linesOf(i), n = lines.length;
     var length = function (l) { return words.slice(l.from, l.to).reduce(function (sum, w) { return sum + w.t.length + 1; }, 0); };
     if (n === 1) {
       for (var c = 1; c < words.length; c++) {
@@ -112,8 +102,8 @@
   }
 
   function spread(i, layout, copy) {
-    var lines = linesOf(i, true), words = textOf(i).words;
-    var lead = look.letters === 'story' && layout !== 'classic' && !lines[0].by && lines[0].to <= 16;
+    var lines = linesOf(i), words = textOf(i).words;
+    var lead = layout !== 'classic' && !lines[0].by && lines[0].to <= 16;
     var sides = !one && (layout === 'centre' || layout === 'sky') ? share(i) : null;
     var beside = !one && /^(left|right|inset|inset-right)$/.test(layout);
     return '<div class="spread" data-page="' + i + '" data-layout="' + layout + '" data-format="' + (one ? 'upright' : 'wide') + '"' + (copy ? ' inert aria-hidden="true"' : '') + '>' +
@@ -129,12 +119,12 @@
      before the words get smaller than comfortable. One size serves the whole book; the layouts with little room
      (words above or either side of the picture) may be a touch smaller, never larger. */
   var plans = {};
-  function settings() { return [one, easy, Math.round(pageW), Math.round(pageH), look.view, look.letters, look.size, document.documentElement.getAttribute('data-spacious')].join('|'); }
+  function settings() { return [one, easy, Math.round(pageW), Math.round(pageH), document.documentElement.getAttribute('data-spacious')].join('|'); }
   function plan() {
     var key = settings();
     if (plans[key]) return plans[key];
-    var wide = pageW * 2, big = look.size === 'larger' ? 1.22 : 1;
-    var target = big * (one ? Math.min(34, pageW * .064, pageH * .042) : Math.min(36, Math.max(16, wide * .026))), floor = Math.max(14, target * .8);
+    var wide = pageW * 2;
+    var target = (one ? Math.min(34, pageW * .064, pageH * .042) : Math.min(36, Math.max(16, wide * .026))), floor = Math.max(14, target * .8);
     var probe = document.createElement('div');
     probe.className = 'probe';
     bookEl.appendChild(probe);
@@ -174,18 +164,41 @@
     return (plans[key] = pages);
   }
 
-  function footOf(i) {
-    return '<div class="foot"><span>Page ' + i + ' of ' + N + '</span></div>';
-  }
-
   function coverFace() { return ['cover', '<h1>' + esc(book.title) + '</h1><img src="' + esc(url('cover.webp')) + '" alt="">']; }
 
-  function titleFace() {
-    return ['sheet', '<h1>' + esc(book.title) + '</h1><img class="plate" src="' + esc(url('cover.webp')) + '" alt="">' +
+  /* The title page: the cover's picture seen through a window cut in layers of coloured paper, and the title beside it.
+     The shape of the window comes from the shelf the book stands on, so a new book gets its own with no extra work.
+     Each shape is drawn round 0,0 and is about 2 high. */
+  var WINDOWS = {
+    'Everyday stories': 'M-.95 .98V-.02A.95 .96 0 0 1 .95 -.02V.98Z',                                  // a doorway
+    'The real world': 'M-1.22 .86V-.02A1.22 .9 0 0 1 1.22 -.02V.86Z',                                  // a tunnel
+    'Mysteries': 'M-1 0A1 1 0 0 1 1 0A1 1 0 0 1 -1 0Z',                                                // a magnifying glass
+    'Tales everyone knows': 'M-.95 .98V-.1Q-.93 -.62 0 -1.06Q.93 -.62 .95 -.1V.98Z',                   // a castle window
+    'Feelings and new places': 'M-.8 .74A.52 .52 0 0 1 -.98 -.26A.6 .6 0 0 1 -.16 -.72A.64 .64 0 0 1 .88 -.3A.54 .54 0 0 1 .82 .74Z',   // a cloud
+    'Poems and plays': 'M-1.16 .86V-.7Q-.87 -.42 -.58 -.7Q-.29 -.42 0 -.7Q.29 -.42 .58 -.7Q.87 -.42 1.16 -.7V.86Z'                      // a stage
+  };
+  function windowArt(from, to) {      // upright: the free space between the words and the button, from and to as shares of the height
+    var W = one ? 100 : 186, H = one ? 100 * pageH / pageW : 100, topic = WINDOWS[book.topic] ? book.topic : 'Everyday stories';
+    var wide = /real world|plays/.test(topic) ? .87 : 1, r = (one ? Math.min(37, H * (to - from) / 2.5) : 39) * wide;
+    var cx = one ? 50 : 56, cy = one ? H * (from + to) / 2 : 50, round = topic === 'Mysteries';
+    if (round) { r *= .94; cx -= one ? 3 : 4; cy -= 4; }
+    var sheet = function (n, size) {
+      return '<g filter="url(#lift)"><path class="ply ply-' + n + '" fill-rule="evenodd" transform="translate(' + cx + ' ' + cy + ') scale(' + size + ')" d="M-30 -30H30V30H-30Z' + WINDOWS[topic] + '"/></g>';
+    };
+    var tall = r * (wide < 1 ? 2.2 : 2.1), across = tall * 4 / 3;
+    return '<svg class="window" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+      '<defs><filter id="lift" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><feDropShadow dx=".7" dy="1.3" stdDeviation="1.1" flood-color="#1E130A" flood-opacity=".42"/></filter></defs>' +
+      '<image href="' + esc(url('cover.webp')) + '" x="' + (cx - across * (wide < 1 ? .54 : .57)) + '" y="' + (cy - tall / 2) + '" width="' + across + '" height="' + tall + '" preserveAspectRatio="xMidYMid slice"/>' +
+      sheet(3, r) + sheet(2, r * 1.09) + sheet(1, r * 1.18) +
+      (round ? '<g filter="url(#lift)"><path class="handle" transform="translate(' + cx + ' ' + cy + ') rotate(-45) scale(' + r + ')" d="M-.13 1.16H.13L.17 1.95Q.17 2.08 0 2.08Q-.17 2.08 -.17 1.95Z"/></g>' : '') + '</svg>';
+  }
+  function titleSpread(copy) {
+    return '<div class="spread title" data-format="' + (one ? 'upright' : 'wide') + '"' + (copy ? ' inert aria-hidden="true"' : '') + '>' + windowArt(.3, .85) +
+      '<div class="name"><h1>' + esc(book.title) + '</h1><p>' + N + ' pages</p>' +
       (hasEasy() ? '<div class="pick" role="group" aria-label="Which words?">' +
         '<button type="button" data-easy="1" aria-pressed="' + easy + '">Fewer words</button>' +
         '<button type="button" data-easy="" aria-pressed="' + !easy + '">More words</button></div>' : '') +
-      '<button type="button" class="big" data-do="next">Start reading</button>'];
+      '<button type="button" class="big" data-do="next">Start reading</button></div></div>';
   }
 
   function endFace() {
@@ -246,15 +259,13 @@
   }
 
   var LINING = ['lining', ''];
-  function half(n, side) { return ['painted ' + side, spread(n, plan()[n - 1].layout, true)]; }      // while a page turns
-  function leftOf(n) { return n >= 1 && n <= N && inPictures() ? half(n, 'half-l') : n >= 1 && n <= N ? ['art', '<img src="' + esc(url(book.pages[n - 1].image)) + '" alt="">'] : n > N && talk ? talkFace() : LINING; }
+  function opening(n, copy) { return n === 0 ? titleSpread(copy) : spread(n, plan()[n - 1].layout, copy); }
+  function half(n, side) { return ['painted ' + side, opening(n, true)]; }      // while a page turns
+  function leftOf(n) { return n >= 0 && n <= N ? half(n, 'half-l') : n > N && talk ? talkFace() : LINING; }
   function rightOf(n) {
     if (n < 0) return coverFace();
-    if (n === 0) return titleFace();
     if (n > N) return endFace();
-    if (inPictures()) return one ? ['painted', spread(n, plan()[n - 1].layout, false)] : half(n, 'half-r');
-    if (one) return ['both', artOf(n) + '<div class="words">' + wordsOf(n) + '</div>' + footOf(n)];
-    return ['words', wordsOf(n) + footOf(n)];
+    return one ? ['painted', opening(n, false)] : half(n, 'half-r');
   }
   function face(f, side, extra) {
     return '<div class="pg pg-' + side + ' ' + f[0] + ' ' + (extra || '') + '" style="width:' + pageW + 'px">' + f[1] + (extra !== undefined ? '<i class="shade"></i>' : '') + '</div>';
@@ -267,44 +278,30 @@
     one = innerWidth < innerHeight * 1.12 || innerWidth < 700;
     reader.classList.toggle('upright', one);
     reader.classList.toggle('low', !one && innerHeight < 520);      // a phone on its side: buttons at the sides
-    reader.dataset.view = inPictures() ? 'picture' : 'classic';
     var d = desk.getBoundingClientRect(), wide = d.width - (reader.classList.contains('low') ? 168 : 48);
     if (one) {
       pageW = Math.min(d.width - 40, (d.height - 34) * .86);
       pageH = Math.min(d.height - 34, pageW * 2.05);
-    } else if (inPictures()) {
+    } else {
       pageH = Math.min(d.height - (d.height < 400 ? 24 : 34), wide / 1.86);
       pageW = pageH * .93;
-    } else {
-      /* Wide pages on a laptop; on an iPad held sideways they grow taller, so the words can stay big. */
-      pageW = Math.min((d.height - 40) * 1.17, wide / 2);
-      pageH = Math.min(d.height - 40, pageW * 1.22);
     }
   }
 
-  /* One text size for the whole book: the largest that fits its fullest page. */
-  var sizes = {};
-  function textSize() {
-    var key = settings();
-    if (sizes[key]) return sizes[key];
-    var box = document.createElement('div');
-    box.className = one ? 'one' : '';
-    box.style.cssText = 'position:absolute;visibility:hidden;width:' + pageW + 'px;height:' + pageH + 'px;--p:' + pageW / 100 + 'px';
-    desk.appendChild(box);
-    var size = (one ? Math.min(32, pageW * .066) : pageW * .054) * (look.size === 'larger' ? 1.22 : 1);
-    for (var i = 1; i <= N; i++) {
-      box.innerHTML = face(one ? ['both', '<div class="art"></div><div class="words">' + wordsOf(i) + '</div>'] : ['words', wordsOf(i)], 'r');
-      var words = box.querySelector('.words');
-      words.style.fontSize = size + 'px';
-      while (words.scrollHeight > words.clientHeight + 1 && size > 13) words.style.fontSize = (size -= .5) + 'px';
-    }
-    box.remove();
-    return (sizes[key] = size);
+  /* The title is as big as its longest word and its space allow. */
+  function fitName(box) {
+    var h = box.querySelector('h1'), size = one ? pageW * .108 : pageH * .15;
+    h.style.fontSize = size + 'px';
+    while (size > 18 && (h.scrollWidth > h.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1)) h.style.fontSize = (size -= 1) + 'px';
+    if (!one) return;
+    var page = box.parentNode, edge = page.getBoundingClientRect(), go = box.querySelector('.big'), art = document.createElement('div');
+    art.innerHTML = windowArt((go.previousElementSibling.getBoundingClientRect().bottom - edge.top) / edge.height, (go.getBoundingClientRect().top - edge.top) / edge.height);
+    page.replaceChild(art.firstChild, page.querySelector('.window'));
   }
 
   function dress(opening) {
-    all('#book .spread').forEach(function (s) { s.style.setProperty('--size', plan()[s.dataset.page - 1].size + 'px'); });
-    all('#book .words').forEach(function (w) { w.style.fontSize = textSize() + 'px'; });
+    all('#book .spread[data-page]').forEach(function (s) { s.style.setProperty('--size', plan()[s.dataset.page - 1].size + 'px'); });
+    all('#book .name').forEach(fitName);
     thickness(opening);
   }
   function thickness(opening) {
@@ -317,12 +314,10 @@
 
   function draw() {
     measure();
-    var shut = at === -1, story = at >= 1 && at <= N;
-    bookEl.className = 'cloth-' + (book.cloth || 'sage') + (one ? ' one' : '') + (shut ? ' shut' : '') + (pageH > pageW ? ' tall' : '');
+    var shut = at === -1, painted = at >= 0 && at <= N;
+    bookEl.className = 'cloth-' + (book.cloth || 'sage') + (one ? ' one' : '') + (shut ? ' shut' : '');
     bookEl.style.cssText = '--p:' + pageW / 100 + 'px;width:' + (one ? pageW : pageW * 2) + 'px;height:' + pageH + 'px;' + (shut && !one ? 'transform:translateX(' + -pageW / 2 + 'px)' : '');
-    bookEl.dataset.view = reader.dataset.view;
-    bookEl.dataset.letters = look.letters;
-    bookEl.innerHTML = (shut ? '' : SHELL) + (story && !one && inPictures() ? face(['painted open', spread(at, plan()[at - 1].layout, false)], 'l') : (one || shut ? '' : face(leftOf(at), 'l')) + face(rightOf(at), 'r'));
+    bookEl.innerHTML = (shut ? '' : SHELL) + (painted && !one ? face(['painted open', opening(at, false)], 'l') : (one || shut ? '' : face(leftOf(at), 'l')) + face(rightOf(at), 'r'));
     dress(at);
     buttons();
     ruler($('#book .word-btn'));
@@ -334,9 +329,6 @@
     $('#bar .next').classList.toggle('off', at > N);
     $('#bar .say').classList.toggle('off', !story);
     $('#bar .where').textContent = story ? 'Page ' + at + ' of ' + N : '';
-    $('#bar .aa').classList.toggle('off', at < 0 || at > N);
-    $('#bar .view').classList.toggle('off', !story || !hasPictures());
-    $('#bar .view').innerHTML = (inPictures() ? CLASSIC : PICTURE) + '<span>' + (inPictures() ? 'Classic view' : 'Picture view') + '</span>';
     label(false);
     [at + 1, at + 2].forEach(function (n) { if (n >= 1 && n <= N) new Image().src = url(book.pages[n - 1].image); });
   }
@@ -402,7 +394,7 @@
   }
   function ruler(word) {
     if (!word) return;
-    var bar = word.closest('.words, .copy').querySelector('.ruler');      // the ruler follows the word to its side of the page
+    var bar = word.closest('.copy').querySelector('.ruler');      // the ruler follows the word to its side of the page
     all('#book .ruler').forEach(function (b) { if (b !== bar) b.classList.remove('is-on'); });
     var top = word.getBoundingClientRect(), box = bar.parentNode.getBoundingClientRect();
     bar.style.top = top.top - box.top - 3 + 'px';
@@ -535,36 +527,6 @@
     try { Stars.done({ kind: 'story', storyId: book.id, tried: N, fullSitting: true }); } catch (e) {}
   }
 
-  /* ---------- Aa: how the book looks ---------- */
-
-  function choice(name, title, options) {      // options: [value, words]
-    var now = name === 'words' ? (easy ? 'fewer' : 'more') : look[name];
-    return '<div class="pick-row"><span id="pick-' + name + '">' + title + '</span><div class="pick" role="group" aria-labelledby="pick-' + name + '">' + options.map(function (o) {
-      return '<button type="button" data-pick="' + name + '" data-value="' + o[0] + '" aria-pressed="' + (now === o[0]) + '">' + o[1] + '</button>';
-    }).join('') + '</div></div>';
-  }
-  function fillLooks() {
-    $('#looks .picks').innerHTML =
-      (hasPictures() ? choice('view', 'Pages', [['picture', 'Picture view'], ['classic', 'Classic view']]) : '') +
-      (inPictures() ? choice('letters', 'Letters', [['story', '<span class="story">Storybook</span>'], ['andika', 'Andika']]) : '') +
-      choice('size', 'Size', [['regular', 'Regular'], ['larger', 'Larger']]) +
-      (hasEasy() ? choice('words', 'Story', [['fewer', 'Fewer words'], ['more', 'More words']]) : '');
-  }
-  function pick(name, value) {      // the same page stays open, and nothing is counted again
-    hush();
-    if (name === 'words') { easy = value === 'fewer'; write({ easyWords: easy }); }
-    else { look[name] = value; write({ bookLook: look }); }
-    draw();
-  }
-  $('#looks').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-pick]');
-    if (b) {
-      pick(b.dataset.pick, b.dataset.value);
-      fillLooks();
-      $('#looks [data-pick="' + b.dataset.pick + '"][data-value="' + b.dataset.value + '"]').focus();
-    } else if (e.target === this || e.target.closest('.done')) this.close();
-  });
-
   /* ---------- Taps, keys and swipes ---------- */
 
   reader.addEventListener('click', function (e) {
@@ -573,8 +535,6 @@
     if (hit('.next') || hit('[data-do="next"]') || hit('.shut')) return turn(1);
     if (hit('.prev')) return turn(-1);
     if (hit('.say')) return readPage();
-    if (hit('.view')) return pick('view', inPictures() ? 'classic' : 'picture');
-    if (hit('.aa')) { hush(); fillLooks(); return $('#looks').showModal(); }
     if ((el = hit('.word-btn'))) return tapWord(el);
     if ((el = hit('[data-easy]'))) { easy = !!el.dataset.easy; write({ easyWords: easy }); return draw(); }
     if (hit('[data-do="again"]')) return arrive(0);
@@ -598,7 +558,7 @@
   });
   reader.addEventListener('focusin', function (e) { if (e.target.classList.contains('word-btn')) ruler(e.target); });
   document.addEventListener('keydown', function (e) {
-    if (!book || e.altKey || e.ctrlKey || e.metaKey || $('#looks').open) return;
+    if (!book || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); turn(e.key === 'ArrowRight' ? 1 : -1); }
   });
   var touchX = null;
@@ -620,6 +580,15 @@
   all('.prev').forEach(function (b) { b.innerHTML = BACK; });
   all('.next').forEach(function (b) { b.innerHTML = NEXT; });
 
+  /* The table is another colour each time a book is opened, and stays that colour while it is read. */
+  var TABLES = ['green', 'ocean', 'plum', 'slate', 'clay', 'moss', 'teal'];
+  var LIKE = { clay: 'clay', blue: 'ocean', sage: 'green moss', gold: 'moss', teal: 'teal green', lavender: 'plum' };      // too close to the cover's own colour
+  function table(cloth) {
+    var choose = TABLES.filter(function (t) { return (LIKE[cloth] || '').split(' ').indexOf(t) < 0; });
+    if (choose.indexOf(reader.dataset.table) < 0) reader.dataset.table = choose[Math.floor(Math.random() * choose.length)];
+  }
+  table();
+
   var slug = String(new URLSearchParams(location.search).get('book') || '');
   if (!/^[a-z0-9-]+$/.test(slug)) return message('Pick a book from the shelf', 'Choose any book in the Library to start reading.');
   base = '../books/' + slug + '/';
@@ -631,7 +600,7 @@
     return new Promise(function (ok) {
       var link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = 'book-styles/' + slug + '.css?v=1';
+      link.href = 'book-styles/' + slug + '.css?v=2';
       link.onload = link.onerror = ok;
       setTimeout(ok, 1500);
       document.head.appendChild(link);
@@ -639,12 +608,12 @@
   }
   function letters() {
     if (!document.fonts) return null;
-    var wanted = ['400 20px Andika', '700 20px Andika', '475 20px Literata'].map(function (f) { return document.fonts.load(f); });
+    var wanted = ['400 20px Andika', '700 20px Andika', '475 20px Literata', '735 20px Literata'].map(function (f) { return document.fonts.load(f); });
     return Promise.race([Promise.all(wanted), new Promise(function (ok) { setTimeout(ok, 1500); })]).catch(function () {});
   }
   if (document.fonts && document.fonts.addEventListener) {
     document.fonts.addEventListener('loadingdone', function () {      // letters that came late have other widths: set the pages again
-      if (book && !turning && !reading) { plans = {}; sizes = {}; draw(); }
+      if (book && !turning && !reading) { plans = {}; draw(); }
     });
   }
 
@@ -661,8 +630,8 @@
     talk = got[2];
     N = book.pages.length;
     bookEl.dataset.book = book.id;
+    table(book.cloth || 'sage');
     easy = hasEasy() && !!saved().easyWords;
-    look = Object.assign(look, saved().bookLook);
     $('#barTitle').textContent = book.title;
     document.title = book.title + ' – Learning Hub';
     draw();

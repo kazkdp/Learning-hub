@@ -6,46 +6,13 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
   <title>Library – Learning Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../kit/ui.css?v=2">
-  <link rel="stylesheet" href="library.css?v=1">
-  <style>
-    .sec-head { margin: 4px 0 22px; }
-    .sec-title { font-size: clamp(1.55rem, 2.6vw, 2rem); line-height: 1.15; }
-    .sec-sub { margin: 5px 0 0; font-size: 0.96rem; }
-
-    /* A shelf of books, covers facing out */
-    .shelf { margin-bottom: 34px; }
-    .shelf h2 { margin: 0 0 12px; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.015em; }
-    .books { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 2.2vw, 30px); }
-    .place { flex: 0 1 auto; padding: 14px 0 0; position: relative; }
-    .place::after { content: ''; position: absolute; left: -100vw; right: -100vw; bottom: -13px; height: 13px; background: linear-gradient(#E3B781, #D3A36C); box-shadow: 0 12px 14px -8px rgba(90, 62, 30, 0.35); }
-    .books { overflow: clip; overflow-clip-margin: 0; padding: 0 16px 28px; margin: 0; border-radius: 8px; row-gap: 24px; }
-
-    .book { position: relative; display: block; width: 196px; height: 168px; border-radius: 3px 8px 8px 3px; overflow: hidden; background: #F1E8D6; text-decoration: none; z-index: 1;
-      box-shadow: 0 0 0 1px rgba(27, 32, 40, 0.05), 5px 4px 10px -2px rgba(60, 42, 20, 0.3); transition: transform 160ms ease; }
-    .book:hover { transform: translateY(-4px); }
-    .book:focus-visible { outline: 3px solid #346BA8; outline-offset: 3px; }
-    .book::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 11px; background: linear-gradient(90deg, #0002, #fff2 55%, #0003), var(--cloth); z-index: 1; }
-    .book img { position: absolute; bottom: 0; width: 100%; height: 82%; object-fit: cover; object-position: 60% 50%; -webkit-mask: linear-gradient(#0000, #000 24%); mask: linear-gradient(#0000, #000 24%); }
-    .book b { position: absolute; inset: 0 0 auto; padding: 10px 10px 0 20px; text-align: center; font: 700 1.06rem/1.15 Andika, 'Trebuchet MS', sans-serif; color: var(--cloth); z-index: 1; }
-    /* a ribbon in the books he has finished */
-    .book.is-read::after { content: ''; position: absolute; right: 14px; top: 0; width: 15px; height: 34px; background: var(--cloth); z-index: 2; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%); }
-    .book.is-read b { padding-right: 34px; }
-
-    .lib-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 32px 24px; max-width: 540px; margin: 12px auto; }
-    .lib-empty-ollie { width: 128px; height: 132px; display: block; }
-    .lib-empty-title { margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--lh-ink); }
-    .lib-empty-copy { margin: 0; font-size: 0.95rem; color: var(--lh-ink-soft); max-width: 40ch; line-height: 1.5; }
-
-    html[data-calm="1"] .book:hover { transform: none; }
-    @media (prefers-reduced-motion: reduce) { .book, .book:hover { transition: none; transform: none; } }
-    @media (max-width: 640px) {
-      .books { padding-inline: 10px; }
-      .book { width: min(150px, 39vw); height: 134px; }
-      .book b { font-size: 0.95rem; }
-    }
-  </style></head>
-<body data-mode="kid">
+  <link rel="stylesheet" href="../kit/paper.css?v=2">
+  <link rel="stylesheet" href="library.css?v=2">
+  <link rel="stylesheet" href="shelf.css?v=1">
+</head>
+<body data-mode="kid" data-paper="library" data-weave="linen">
   <header class="lh-topbar">
     <div class="lh-topbar__inner">
       <div class="lh-topbar__group">
@@ -63,13 +30,21 @@
   </header>
 
   <main class="lh-shell">
-    <div class="sec-head">
-      <h1 class="lh-title sec-title">Library</h1>
-      <p class="lh-muted sec-sub">Pick a book. Read it yourself, or have it read to you.</p>
+    <div class="wall">
+      <div class="sign">
+        <h1 class="pp-strip">Library</h1>
+        <p>Pick a book. Read it yourself, or have it read to you.</p>
+      </div>
+      <div class="pp-scene view" aria-hidden="true">
+        <svg class="pp-cut is-far" viewBox="0 0 400 130" preserveAspectRatio="xMidYMax slice"><circle cx="350" cy="50" r="15" fill="#F4D27E"/><path fill="#A9C8B2" d="M-20 88Q70 44 170 82T420 62V150H-20Z"/></svg>
+        <svg class="pp-cut" viewBox="0 0 400 130" preserveAspectRatio="xMidYMax slice"><path fill="#FBF7EC" d="M64 42a13 13 0 0 1 24-8a16 16 0 0 1 30 4a10 10 0 0 1 2 19H70a10 10 0 0 1-6-15Z"/><path fill="#7FA97F" d="M-20 112Q90 74 200 104T420 92V150H-20Z"/></svg>
+        <svg class="pp-cut" viewBox="0 0 400 130" preserveAspectRatio="xMidYMax slice"><path fill="#8A5C3C" d="M268 78h9v42h-9zM300 88h7v32h-7z"/><path fill="#5E8C66" d="M272 34a24 24 0 0 1 24 26a22 22 0 0 1-24 24a22 22 0 0 1-24-24a24 24 0 0 1 24-26ZM304 60a16 16 0 0 1 15 17a15 15 0 0 1-30 0a16 16 0 0 1 15-17Z"/></svg>
+        <i></i>
+      </div>
     </div>
 
     <div id="shelf" aria-live="polite">
-      <p class="lh-card lh-muted">Loading books…</p>
+      <p class="loading">Loading books…</p>
     </div>
   </main>
 
@@ -140,16 +115,60 @@
         var done = {};
         try { done = ((Kit.setting('progress:library/reader.html') || {}).data || {}).booksRead || {}; } catch (e) {}
         var bands = ['eyfs', 'y1', 'y2', 'y3', 'y4', 'y5', 'y6'];
-        shelf.innerHTML = SHELVES.map(function (name) {
-          var here = books.filter(function (b) { return b && b.id && b.title && (b.topic || SHELVES[0]) === name; })
-            .sort(function (a, b) { return bands.indexOf(a.band) - bands.indexOf(b.band); });   // easier books first; the year is never shown
-          if (!here.length) return '';
-          return '<section class="shelf"><h2>' + Kit.esc(name) + '</h2><div class="books">' + here.map(function (b) {
-            return '<div class="place"><a class="book cloth-' + Kit.esc(b.cloth || 'sage') + (done[b.id] ? ' is-read' : '') + '" href="reader.html?book=' + encodeURIComponent(b.id) + '">' +
-              '<b>' + Kit.esc(b.title) + '</b><img src="' + Kit.esc(coverPathFor(b)) + '" alt="" loading="lazy" decoding="async"></a></div>';
-          }).join('') + '</div></section>';
-        }).join('');
+        groups = SHELVES.map(function (name) {
+          return { name: name, books: books.filter(function (b) { return b && b.id && b.title && (b.topic || SHELVES[0]) === name; })
+            .sort(function (a, b) { return bands.indexOf(a.band) - bands.indexOf(b.band); }) };   // easier books first; the year is never shown
+        }).filter(function (g) { return g.books.length; });
+        read = done;
+        fill();
       }
+
+      /* ---------- The bookcase: groups of books side by side on wooden shelves, with things standing in the gaps ---------- */
+
+      var groups = [], read = {}, drawnFor = 0;
+
+      function cut(name, box, inside) { return '<svg class="pp-cut thing ' + name + '" viewBox="0 0 ' + box + '" aria-hidden="true">' + inside + '</svg>'; }
+      var THINGS = [
+        '<div class="thing reader-ollie" aria-hidden="true"><svg class="pp-cut" viewBox="-60 -118 120 120">' +
+          (window.Ollie && Ollie.still ? Ollie.still({ eyes: 'happy', mouth: 'smile', wings: 'down' }) : '') + '</svg>' +
+          '<svg class="pp-cut" viewBox="0 0 150 62"><rect x="14" y="2" width="118" height="19" rx="3" fill="#C9735F"/><rect x="24" y="7" width="108" height="9" fill="#FBF1DC"/><rect x="4" y="22" width="138" height="20" rx="3" fill="#5F87A8"/><rect x="4" y="27" width="126" height="10" fill="#FBF1DC"/><rect x="18" y="43" width="122" height="19" rx="3" fill="#D9A94E"/><rect x="28" y="48" width="112" height="9" fill="#FBF1DC"/></svg></div>',
+        cut('plant', '130 190', '<path fill="#6E9A70" d="M64 118Q20 104 14 52Q58 62 66 112Z"/><path fill="#8DB489" d="M66 116Q46 62 70 10Q96 62 72 116Z"/><path fill="#5C8763" d="M70 118Q78 76 120 60Q118 104 74 122Z"/><path fill="#B8644C" d="M32 122H102L93 190H41Z"/><path fill="#CC7A60" d="M26 112H108V130H26Z"/>'),
+        cut('globe', '140 170', '<path fill="none" stroke="#A9713F" stroke-width="7" d="M104 18A62 62 0 1 1 26 118"/><circle cx="68" cy="70" r="50" fill="#8FBBD0"/><path fill="#7FA97F" d="M34 44Q56 22 74 34Q80 50 62 58Q64 74 50 82Q30 70 34 44ZM84 62Q104 54 114 74Q108 100 90 106Q76 86 84 62Z"/><path fill="#A9713F" d="M62 128H76V152H62Z"/><path fill="#8A5C3C" d="M36 152H102V170H36Z"/>'),
+        cut('stack', '180 120', '<rect x="22" y="94" width="150" height="26" rx="3" fill="#75609E"/><rect x="34" y="101" width="138" height="12" fill="#FBF1DC"/><rect x="8" y="68" width="140" height="25" rx="3" fill="#4D8A7A"/><rect x="8" y="75" width="128" height="11" fill="#FBF1DC"/><rect x="28" y="44" width="124" height="23" rx="3" fill="#C9735F"/><rect x="40" y="50" width="112" height="11" fill="#FBF1DC"/><path fill="#D9584A" d="M90 16Q74 6 66 20Q62 38 80 44Q90 46 100 44Q118 38 114 20Q106 6 90 16Z"/><path fill="#7A5230" d="M88 2H92V18H88Z"/>')
+      ];
+
+      function fill() {
+        if (!groups.length) return;
+        var room = shelf.clientWidth, small = room < 620, frame = small ? 11 : 20, pad = small ? 12 : 26;
+        var inner = room - 2 * (frame + pad), gap = small ? 14 : 24, apart = small ? 14 : 46;
+        var w = Math.floor(small ? Math.min(190, (inner - gap) / 2) : Math.min(212, (inner - 3 * gap) / 4));
+        if (!small && w < 176) w = Math.floor((inner - 2 * gap) / 3);
+        w = Math.min(w, 230);
+        if (drawnFor === room) return;
+        drawnFor = room;
+        var most = Math.max(1, Math.floor((inner + gap) / (w + gap))), rows = [];
+        var widthOf = function (n) { return n * w + (n - 1) * gap; };
+        /* A long group takes shelves of its own; short ones share a shelf when they fit. */
+        groups.forEach(function (g) {
+          for (var i = 0; i < g.books.length; i += most) {
+            var part = { name: g.name, books: g.books.slice(i, i + most) }, need = widthOf(part.books.length), last = rows[rows.length - 1];
+            if (!small && last && last.used + apart + need <= inner && !(rows.length === 1 && groups.length < 4)) { last.parts.push(part); last.used += apart + need; }
+            else rows.push({ parts: [part], used: need });
+          }
+        });
+        var next = 0;
+        shelf.innerHTML = '<div class="case" style="--w:' + w + 'px;--gap:' + gap + 'px;--apart:' + apart + 'px;--frame:' + frame + 'px;--pad:' + pad + 'px">' + rows.map(function (row) {
+          var left = inner - row.used, things = '', n = Math.min(2, Math.floor(left / (small ? 130 : 185)));
+          for (var k = 0; k < n; k++) { things += THINGS[next]; next = next + 1 < THINGS.length ? next + 1 : 1; }      // one Ollie is enough
+          return '<div class="board">' + row.parts.map(function (part) {
+            return '<section class="group"><div class="books">' + part.books.map(function (b) {
+              return '<a class="book cloth-' + Kit.esc(b.cloth || 'sage') + (read[b.id] ? ' is-read' : '') + '" href="reader.html?book=' + encodeURIComponent(b.id) + '">' +
+                '<b>' + Kit.esc(b.title) + '</b><img src="' + Kit.esc(coverPathFor(b)) + '" alt="" loading="lazy" decoding="async"></a>';
+            }).join('') + '</div>' + '<h2 class="pp-name">' + Kit.esc(part.name) + '</h2>' + '</section>';
+          }).join('') + (things ? '<div class="things">' + things + '</div>' : '') + '</div>';
+        }).join('') + '</div>';
+      }
+      window.addEventListener('resize', fill);
 
       syncStars();
       window.addEventListener('pageshow', syncStars);

@@ -1,0 +1,66 @@
+/* The Library's front page (library/index.html): a paper reading room. A sign and a window on the wall, and a wooden
+   bookcase with the covers facing out. The page's script works out which books share a shelf and what stands in the gaps.
+   The paper itself is kit/paper.css (how to design with it: PAPER-LOOK.md). */
+[data-paper="library"] {
+  --paper-page: #CFDDD0; --paper-lead: #41695A; --paper-lead-edge: #2C4B3F; --paper-card: #F6E7C8; --paper-card-edge: #CDB68C; --paper-tray: #E6D3AE;
+  --wood: #B9834F; --wood-edge: #8A5C33;
+}
+body[data-paper="library"]::before { opacity: .7; }
+.lh-shell { padding-top: 18px; padding-bottom: 40px; }
+
+/* the wall */
+.wall { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); align-items: center; gap: 34px; margin-bottom: 18px; padding: 0 20px; }
+.sign h1 { display: inline-block; margin: 0; padding: 8px 40px 11px; font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.sign h1::before, .sign h1::after { content: ''; position: absolute; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #F5DFA6 0 10%, #D8AC50 40%, #B4842A); box-shadow: 1px 2px 2px #1E1E1873; }
+.sign h1::before { left: 14px; } .sign h1::after { right: 14px; }
+.sign p { margin: 14px 0 0; font-size: 1.12rem; font-weight: 500; line-height: 1.4; }
+.view { height: 122px; background: #CBE0EA; border: 9px solid var(--wood); border-radius: 12px; box-shadow: 0 3px 0 var(--wood-edge), 4px 10px 14px -3px rgba(var(--paper-shade), .4); }
+.view svg { inset: 0; width: 100%; height: 100%; }
+.view i { left: 50%; top: 0; bottom: 0; width: 8px; margin-left: -4px; z-index: 10; background: var(--wood); box-shadow: 2px 1px 3px rgba(var(--paper-shade), .4); }
+
+/* the bookcase */
+.case { border: var(--frame) solid var(--wood); border-bottom-width: calc(var(--frame) * .4); border-radius: 14px; background: url(../kit/art/paper-linen.webp) 0 0 / 256px, #EBD6AC;
+  box-shadow: 0 4px 0 var(--wood-edge), 6px 16px 22px -4px rgba(var(--paper-shade), .42), inset 5px 7px 14px rgba(var(--paper-shade), .36); }
+.board { display: flex; align-items: flex-end; gap: var(--apart); padding: 26px var(--pad) 0; position: relative; }
+.board::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 42px; background: url(../kit/art/paper-linen.webp) 0 0 / 256px, #C89360; box-shadow: inset 0 2px 0 #E4B98A, 0 4px 0 var(--wood-edge), 0 14px 14px -4px rgba(var(--paper-shade), .4); }
+.board + .board { margin-top: 4px; }
+.group { flex: none; position: relative; z-index: 1; padding-bottom: 42px; }
+.books { display: flex; gap: var(--gap); }
+.group h2 { position: absolute; left: 0; bottom: 3px; margin: 0; padding: 4px 16px 6px; font-size: 1.05rem; line-height: 1.25; }
+
+.book { position: relative; display: block; width: var(--w); height: calc(var(--w) * 1.06); border-radius: 3px 8px 8px 3px; overflow: hidden; background: #F6ECD8; text-decoration: none;
+  box-shadow: 3px 0 0 -1px #FFFBEF, 5px 1px 0 -1px var(--cloth), 7px 8px 12px -2px rgba(var(--paper-shade), .5); transition: transform .18s ease; }
+.book::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 6.5%; background: linear-gradient(90deg, #0002, #fff2 55%, #0003), var(--cloth); z-index: 1; }
+.book img { position: absolute; bottom: 0; width: 100%; height: 76%; object-fit: cover; object-position: 60% 50%; -webkit-mask: linear-gradient(#0000, #000 24%); mask: linear-gradient(#0000, #000 24%); }
+.book b { position: absolute; inset: 0 0 auto; padding: 6% 5% 0 11%; text-align: center; font: 700 calc(var(--w) * .096)/1.14 Andika, 'Trebuchet MS', sans-serif; color: var(--cloth); z-index: 1; text-wrap: balance; }
+.book:focus-visible { outline: 4px solid var(--paper-pick); outline-offset: 4px; }
+@media (hover: hover) { .book:hover { transform: translateY(-6px); } }
+/* a ribbon in the books he has finished */
+.book.is-read::after { content: ''; position: absolute; right: 7%; top: 0; width: 8%; height: 20%; background: var(--cloth); z-index: 2; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%); }
+.book.is-read b { padding-right: 17%; }
+
+/* things standing in the gaps: only to look at */
+.things { flex: 1; display: flex; align-items: flex-end; justify-content: space-evenly; padding-bottom: 42px; position: relative; z-index: 1; pointer-events: none; }
+.thing { display: block; flex: none; height: calc(var(--w) * .76); width: auto; }
+.thing.stack { height: calc(var(--w) * .5); }
+.reader-ollie { height: auto; text-align: center; }
+.reader-ollie svg { display: block; margin: 0 auto; }
+.reader-ollie svg:first-child { width: calc(var(--w) * .56); position: relative; z-index: 1; margin-bottom: -3px; }
+.reader-ollie svg:last-child { width: calc(var(--w) * .66); }
+
+.loading { margin: 30px 20px; font-size: 1.1rem; }
+.lib-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 32px 24px; max-width: 540px; margin: 12px auto; }
+.lib-empty-ollie { width: 128px; height: 132px; display: block; }
+.lib-empty-title { margin: 0; font-size: 1.2rem; font-weight: 700; }
+.lib-empty-copy { margin: 0; max-width: 40ch; line-height: 1.5; }
+
+html[data-calm="1"] .book, html[data-calm="1"] .book:hover { transition: none; transform: none; }
+@media (prefers-reduced-motion: reduce) { .book, .book:hover { transition: none; transform: none; } }
+@media (max-width: 700px) {
+  .wall { grid-template-columns: 1fr; gap: 0; padding: 0 4px; text-align: center; }
+  .view, .lh-brand { display: none; }
+  .sign p { font-size: 1rem; margin-top: 10px; }
+  .board { padding-top: 18px; }
+  .lh-topbar__inner { flex-wrap: nowrap; }
+  .lh-topbar .lh-btn { padding-inline: 12px; font-size: .88rem; white-space: nowrap; }
+}

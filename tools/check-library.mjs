@@ -64,7 +64,7 @@ for (const file of hasReader ? ['library/reader.html', 'library/reader.js'] : []
   }
 }
 
-// A book's own small style changes: Picture view of that one book, nothing else.
+// A book's own small style changes: the pages of that one book, nothing else.
 const reader = existsSync('library/reader.js') ? readFileSync('library/reader.js', 'utf8') : '';
 const listed = (/STYLED = \[([^\]]*)\]/.exec(reader)?.[1].match(/[a-z0-9-]+/g) || []).sort();
 const styles = existsSync('library/book-styles') ? readdirSync('library/book-styles').map((f) => f.replace(/\.css$/, '')).sort() : [];
@@ -73,7 +73,7 @@ for (const slug of styles) {
   const css = readFileSync(`library/book-styles/${slug}.css`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   for (const [, selectors] of css.matchAll(/([^{}]+)\{/g)) {
     for (const one of selectors.split(/,(?![^(]*\))/)) {
-      if (!one.trim().startsWith(`#book[data-view="picture"][data-book="${slug}"]`)) problems.push(`library/book-styles/${slug}.css: "${one.trim()}" would reach other books or Classic view`);
+      if (!one.trim().startsWith(`#book[data-book="${slug}"]`)) problems.push(`library/book-styles/${slug}.css: "${one.trim()}" would reach other books`);
     }
   }
 }
@@ -245,7 +245,7 @@ if (hasCatalog) {
           for (const said of [p, p?.easy]) if (said?.audio) kb += checkSize(join('books', id, said.audio), 'page');
         }
         if (kb > MAX_KB.book) problems.push(`books/${id} is ${(kb / 1000).toFixed(1)} MB; the most for a book is ${MAX_KB.book / 1000} MB`);
-        const withLayout = book.pages.filter((p) => p && p.layout !== undefined).length;      // none at all is an older book: Classic view only
+        const withLayout = book.pages.filter((p) => p && p.layout !== undefined).length;      // none at all is an older book: the reader takes turns, left and right
         if (withLayout && withLayout !== book.pages.length) problems.push(`${bookPath}: every page needs a layout, or none`);
         const withEasy = book.pages.filter((p) => p && p.easy).length;
         if (withEasy && withEasy !== book.pages.length) problems.push(`${bookPath}: every page needs easier words, or none`);

@@ -23,7 +23,7 @@ What "bake" does:
   - pictures: raw/*.png or .jpg -> cover.webp and art/pNN.webp (1152x864), and raw/hero.png -> hero.webp
   - one narration clip per page, and the time of every word in it (worked out offline by pocketsphinx)
   - one clip for each word that books/_words/ does not have yet; words already there are reused
-  - each page's layout from story.json, which says how Picture view sets it
+  - each page's layout from story.json, which says how the reader sets it
   - writes book.json, books/_words/words-map.json and the book's line in books/catalog.json
 
 Needs: ffmpeg, `pip install pocketsphinx`, and for "bake" a Google Cloud Text-to-Speech key in the
@@ -64,7 +64,7 @@ CELL_MIN_W = 500     # Kas, 22 Dec 2026: pictures from a grid may be this small
 BANDS = {'eyfs', 'y1', 'y2', 'y3', 'y4', 'y5', 'y6'}
 SHELVES = {'Everyday stories', 'Tales everyone knows', 'The real world', 'Feelings and new places', 'Mysteries',
            'Poems and plays'}
-# How a page is set in Picture view (library/picture.css). Kept the same as LAYOUTS in library/reader.js.
+# How a page is set (library/picture.css). Kept the same as LAYOUTS in library/reader.js.
 LAYOUTS = ('left', 'right', 'inset', 'inset-right', 'corner-left', 'corner-right', 'centre', 'sky', 'classic')
 SMALL_LAYOUTS = {'inset', 'inset-right', 'classic'}     # the only ones a small picture looks sharp in
 BIG_MIN_W = 900

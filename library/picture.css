@@ -1,42 +1,26 @@
-/* Picture view (library/reader.html): each opening of a book is one painting, with the words in its quiet part.
+/* The pages of a book (library/reader.html): each opening of a book is one painting, with the words in its quiet part.
    A page names its layout in book.json; everything about how that looks is here, for every book.
 
    One book can change small things in book-styles/<slug>.css by setting the variables below on one page, such as
-     #book[data-view="picture"][data-book="slug"] .spread[data-page="7"][data-layout="sky"] { --focus: 50% 76%; }
+     #book[data-book="slug"] .spread[data-page="7"][data-layout="sky"] { --focus: 50% 76%; }
      --x --y --w --h  where the picture sits     --fit --focus  how it fills that space      --fade  its soft edges
      --copy-w --copy-h --copy-y  the space for words     --paper --ink --text  the colours
-   Sizes are hundredths of the opening. Such a file never touches Classic view, the reading order or the buttons. */
+   Sizes are hundredths of the opening. Such a file never touches the reading order or the buttons. */
 
 @font-face { font-family: Literata; font-style: normal; font-weight: 200 900; src: url(fonts/Literata.woff2) format('woff2'); font-display: swap; }
 
-/* ---- the table the book lies on ---- */
-#reader[data-view="picture"] {
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.58' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23p)' opacity='.31' d='M0 0H170V170H0z'/%3E%3C/svg%3E");
-  position: relative; background: radial-gradient(ellipse at 40% 27%, #3D6862, #204841 78%, #173933);
-}
-#reader[data-view="picture"]::before { content: ''; position: absolute; inset: 0; background: var(--grain); opacity: .38; pointer-events: none; }
-#reader[data-view="picture"] #desk, #reader[data-view="picture"] #bar { position: relative; }
-#reader[data-view="picture"].low #bar { position: absolute; }
-#reader[data-view="picture"] #bar { color: #FFFAEC; }
-#reader[data-view="picture"] #bar .where { color: inherit; }
-#reader[data-view="picture"] #bar button { background: none; box-shadow: none; color: inherit; }
-#reader[data-view="picture"] #bar .prev, #reader[data-view="picture"] #bar .next { width: 56px; height: 56px; border: 2px solid #FFFFFF99; border-radius: 50%; }
-#reader[data-view="picture"] #bar .say { background: #FFFAEC; color: #164640; box-shadow: 0 3px 0 #132F2C70; }
-#reader[data-view="picture"] #bar .say[aria-pressed="true"] { background: #FFDA87; }
-#reader[data-view="picture"] #bar :focus-visible { outline-color: #FFDA87; }
-#reader[data-view="picture"].upright #bar { justify-items: center; }
-#reader[data-view="picture"].upright #bar .say { width: 100%; }
-#reader[data-view="picture"] .board { box-shadow: 0 20px 32px -10px #001C18AD, 0 2px 5px #001F1988, inset 0 1px 2px #FFFFFF6B; }
-
 /* ---- paper and ink ---- */
-#book[data-view="picture"] { --paper: #FBF1DE; --ink: #6B3F28; }
-#book[data-view="picture"].cloth-clay { --ink: #8A3329; }
-#book[data-view="picture"].cloth-blue { --ink: #22506F; }
-#book[data-view="picture"].cloth-sage { --ink: #345A41; }
-#book[data-view="picture"].cloth-gold { --ink: #74500F; }
-#book[data-view="picture"].cloth-teal { --ink: #1B565E; }
-#book[data-view="picture"].cloth-lavender { --ink: #594383; }
-#book[data-view="picture"][data-letters="story"] .sheet :is(h1, h2) { font-family: Literata, Georgia, serif; letter-spacing: -.02em; color: var(--ink); }
+#book {
+  --paper: #FBF1DE; --ink: #6B3F28;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.58' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23p)' opacity='.31' d='M0 0H170V170H0z'/%3E%3C/svg%3E");
+}
+#book.cloth-clay { --ink: #8A3329; }
+#book.cloth-blue { --ink: #22506F; }
+#book.cloth-sage { --ink: #345A41; }
+#book.cloth-gold { --ink: #74500F; }
+#book.cloth-teal { --ink: #1B565E; }
+#book.cloth-lavender { --ink: #594383; }
+#book.sheet :is(h1, h2) { font-family: Literata, Georgia, serif; letter-spacing: -.02em; color: var(--ink); }
 
 .painted.pg::after { content: none; }
 .painted.open { width: 100% !important; border-radius: 6px; }
@@ -64,7 +48,7 @@
 .copy .who { margin-right: .35em; color: var(--ink); font-weight: 700; }
 .copy .lead { font-weight: 735; font-size: 1.32em; line-height: 1.24; color: var(--ink); text-wrap: balance; }
 .copy .lead + p { margin-top: .6em; }
-[data-letters="story"] .copy { font-family: Literata, Georgia, serif; font-weight: 475; letter-spacing: -.012em; word-spacing: .014em; }
+.copy { font-family: Literata, Georgia, serif; font-weight: 475; letter-spacing: -.012em; word-spacing: .014em; }
 html[data-spacious="1"] .copy { letter-spacing: .055em; word-spacing: .2em; line-height: 1.8; }
 html[data-spacious="1"] .copy .lead { line-height: 1.5; letter-spacing: .03em; }
 
@@ -120,3 +104,19 @@ html[data-spacious="1"] .copy .lead { line-height: 1.5; letter-spacing: .03em; }
 [data-format="upright"] .copy { position: relative; top: auto; flex: 1; min-height: 0; width: auto; height: auto; margin: 0 7.5% calc(var(--p) * 9); }
 [data-format="upright"] .lead { font-size: 1.24em; }
 [data-format="upright"] .foot { z-index: 2; justify-content: center; }
+
+/* ---- the title page: a window cut through layers of coloured paper, and the title beside it ---- */
+.title { --deep: color-mix(in srgb, var(--cloth) 84%, #1C1712); background: var(--deep); color: #FFF6E2; }
+.title::before { z-index: 2; background: url(../kit/art/paper-linen.webp) 0 0 / 256px; opacity: .55; }
+.window { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ply-1 { fill: var(--deep); }
+.ply-2 { fill: color-mix(in srgb, var(--cloth) 62%, #FFF1D6); }
+.ply-3 { fill: color-mix(in srgb, var(--cloth) 24%, #FFF3DC); }
+.handle { fill: #C99A5B; }
+.name { position: absolute; z-index: 4; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: calc(var(--p) * 4); }
+[data-format="wide"] .name { left: 59%; right: 5%; top: 5%; bottom: 5%; }
+[data-format="upright"] .name { left: 8%; right: 8%; top: 4%; bottom: 3%; justify-content: flex-start; align-items: center; text-align: center; gap: calc(var(--p) * 3); }
+.name h1 { margin: 0; max-width: 100%; font: 760 40px/1.04 Literata, Georgia, serif; letter-spacing: -.025em; text-wrap: balance; }
+.name p { margin: 0; font: 500 max(17px, calc(var(--p) * 3.4))/1.2 var(--lh-font); }
+[data-format="upright"] .name .big { margin-top: auto; }
+#reader .name .big { background-color: #FFD98A; color: #33240A; box-shadow: inset 0 1.5px 0 #FFFCF099, 0 4px 0 #C99B45, 3px 9px 10px #1E130A4D; }

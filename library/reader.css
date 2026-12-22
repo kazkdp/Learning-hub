@@ -1,8 +1,7 @@
-/* The Library's book (library/reader.html): a hardback that opens, with pages that turn.
-   This file is the book, its buttons and Classic view: picture left and words right, or picture above words on an
-   upright screen. Picture view is picture.css.
+/* The Library's book (library/reader.html): the table, a hardback that opens with pages that turn, the title of the cover,
+   the end pages and the buttons. The painted pages and the title page are picture.css.
    reader.js sets --p, one hundredth of a page's width, so everything on the paper scales with the book. */
-/* Colours are the hub's (kit/ui.css): the Library's sage around the book, the blue main button, white for the rest. */
+/* Colours are the hub's (kit/ui.css): the blue main button, cream paper for the rest. The table is felt and linen like the hub's paper apps. */
 :root { --paper: #FFFDF8; --main: linear-gradient(180deg, #4A85C6 0%, #346BA8 100%); --lit: #FBE3A0; --turn: cubic-bezier(.45, .05, .3, 1); }
 body { overflow: hidden; }
 #book { font-family: Andika, 'Trebuchet MS', sans-serif; color: var(--lh-ink); }
@@ -11,8 +10,17 @@ body { overflow: hidden; }
   height: calc(100vh - var(--bar-h, 64px));
   height: calc(100dvh - var(--bar-h, 64px));
   display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden;
-  background: radial-gradient(ellipse at 50% 50%, #F0F6F1 0%, #DBEADC 78%);
+  position: relative; background: radial-gradient(ellipse at 38% 24%, #0000 20%, #0A14123D 100%), var(--table, #2F5A53);
 }
+/* the table: reader.js picks one of these each time a book is opened */
+[data-table="green"] { --table: #315E57; }
+[data-table="ocean"] { --table: #35607A; }
+[data-table="plum"]  { --table: #644A6C; }
+[data-table="slate"] { --table: #46505F; }
+[data-table="clay"]  { --table: #87483A; }
+[data-table="moss"]  { --table: #55663F; }
+[data-table="teal"]  { --table: #2B666E; }
+#reader::before { content: ''; position: absolute; inset: 0; background: url(../kit/art/paper-linen.webp) 0 0 / 256px; opacity: .6; pointer-events: none; }
 #reader button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 #reader :focus-visible { outline: 3px solid #234E7A; outline-offset: 2px; border-radius: 10px; }
 #reader [hidden] { display: none !important; }
@@ -21,7 +29,7 @@ body { overflow: hidden; }
 /* ---- the book ---- */
 #book { position: relative; transition: transform 1s var(--turn); }
 #book.shut { cursor: pointer; }
-.board { position: absolute; inset: -7px -13px -9px; border-radius: 9px; background: var(--cloth); box-shadow: 0 22px 40px -14px #2B40314D, 0 3px 8px #2B403126; }
+.board { position: absolute; inset: -7px -13px -9px; border-radius: 9px; background: var(--cloth); box-shadow: 0 20px 32px -10px #0F0A06A6, 0 2px 5px #0F0A0680, inset 0 1px 2px #FFFFFF6B; }
 /* the pages stacked under each side get thinner and thicker as he reads */
 .edge { position: absolute; top: 3px; bottom: -4px; background: repeating-linear-gradient(90deg, #EFE6D3 0 1px, #D3C7AE 1px 2px); transition: width .8s; }
 .edge-l { right: 100%; border-radius: 4px 0 0 4px; }
@@ -41,41 +49,29 @@ body { overflow: hidden; }
 .leaf .shade { position: absolute; inset: 0; background: #2B1D0C; opacity: 0; z-index: 2; }
 
 /* ---- what is on the pages ---- */
-.art img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%; display: block; }
-/* A page taller than the picture shows all of it, set on the paper with a margin. */
-.tall:not(.one) .pg.art { display: flex; align-items: center; padding: calc(var(--p) * 5); }
-.tall:not(.one) .pg.art img { height: auto; aspect-ratio: 4 / 3; border-radius: 4px; }
-.words { display: flex; flex-direction: column; justify-content: center; padding: calc(var(--p) * 5) calc(var(--p) * 7) calc(var(--p) * 5) calc(var(--p) * 11); }
-.words p { margin: 0 0 .28em; line-height: 1.55; text-wrap: pretty; }
-.words .who { margin-right: .35em; color: #346BA8; font-weight: 700; }
-html[data-spacious="1"] .words p { letter-spacing: .055em; word-spacing: .2em; line-height: 1.8; }
 .word-btn { padding: .12em .1em !important; margin: 0 -.02em !important; border-radius: .25em; letter-spacing: inherit; }
 .word-btn:hover { background: #F3EAD6 !important; }
 .word-btn.is-active { background: var(--lit) !important; }
 .word-btn.is-help { background: #DCE9F5 !important; }
 .ruler { display: none; position: absolute; left: calc(var(--p) * 7); right: calc(var(--p) * 4); border-block: 2px solid #B8862273; background: #E2BA682E; border-radius: 10px; pointer-events: none; }
 html[data-ruler="1"] .ruler.is-on { display: block; }
-.foot { position: absolute; left: calc(var(--p) * 11); right: calc(var(--p) * 8); bottom: calc(var(--p) * 3); display: flex; align-items: center; justify-content: space-between; font-size: 15px; color: var(--lh-ink-soft); }
+.foot { position: absolute; left: calc(var(--p) * 11); right: calc(var(--p) * 8); bottom: calc(var(--p) * 3); display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--lh-ink-soft); }
 
-.both { display: flex; flex-direction: column; }
-.both .art { flex: none; aspect-ratio: 4 / 3; max-height: 56%; }
-.both .words { flex: 1; min-height: 0; position: relative; padding: calc(var(--p) * 4) calc(var(--p) * 7) calc(var(--p) * 8); }
-.both .foot { justify-content: center; }
-#reader .both .foot .say { display: none; }
-
-.lining { background: color-mix(in srgb, var(--cloth) 24%, #FBF8F1); background-image: radial-gradient(#ffffff59 1.6px, #0000 2.6px); background-size: 26px 26px; }
+.lining { background: url(../kit/art/paper-linen.webp) 0 0 / 256px, color-mix(in srgb, var(--cloth) 84%, #1C1712); }
 .sheet { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--p) * 3); text-align: center; padding: calc(var(--p) * 5) calc(var(--p) * 8); font-size: 17px; line-height: 1.4; }
-.sheet h1 { margin: 0; font-size: calc(var(--p) * 7.8); line-height: 1.15; color: var(--cloth); }
-.sheet h2 { margin: 0; font-size: max(22px, calc(var(--p) * 5)); line-height: 1.2; color: var(--cloth); }
+.sheet :is(h1, h2) { font-family: Literata, Georgia, serif; letter-spacing: -.02em; }
+.sheet h1 { margin: 0; font-size: calc(var(--p) * 7.8); line-height: 1.15; color: var(--ink, var(--cloth)); }
+.sheet h2 { margin: 0; font-size: max(22px, calc(var(--p) * 5)); line-height: 1.2; color: var(--ink, var(--cloth)); }
 .sheet p { margin: 0; }
-.sheet .plate { width: 58%; aspect-ratio: 1.25; border-radius: 50%; object-fit: cover; object-position: 62% 50%; }
 .sheet .ollie { width: min(120px, 26%); }
 .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-#reader .big { min-height: 52px; padding: 0 26px; border-radius: 26px; background: var(--main); color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; display: inline-flex; align-items: center; }
-#reader .big.quiet { background: #fff; color: var(--lh-ink); border: 1px solid var(--lh-border-strong); }
-.pick { display: inline-flex; border-radius: 26px; background: #F1EDE5; padding: 4px; }
-#reader .pick button { min-height: 48px; padding: 0 18px; border-radius: 24px; }
-#reader .pick button[aria-pressed="true"] { background: #fff; font-weight: 700; box-shadow: 0 1px 4px #0003; }
+#reader .big { min-height: 54px; padding: 0 28px 3px; border-radius: 12px; background: url(../kit/art/paper-linen.webp) 0 0 / 256px, #35607A; color: #FFF8E8; font-weight: 700; font-size: 18px; text-decoration: none; display: inline-flex; align-items: center;
+  box-shadow: inset 0 1.5px 0 #FFFCF04D, 0 4px 0 #24475C, 2px 8px 9px #4A341C42; }
+#reader .big:active { transform: translateY(3px); }
+#reader .big.quiet { background-color: #F0DFBF; color: #1B2028; box-shadow: inset 0 1.5px 0 #FFFCF099, 0 4px 0 #CFB98F, 2px 8px 9px #4A341C42; }
+.pick { display: inline-flex; gap: 4px; border-radius: 14px; background: #E9DEC8; padding: 5px; box-shadow: inset 2px 3px 6px #4A341C59; }
+#reader .pick button { min-height: 48px; padding: 0 18px; border-radius: 10px; color: #1B2028; font-size: 17px; }
+#reader .pick button[aria-pressed="true"] { background: #FFFBF0; font-weight: 700; box-shadow: 0 2px 0 #CDB68C, 1px 4px 6px #4A341C4D; }
 
 /* Talk about it */
 .order { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
@@ -118,49 +114,33 @@ html[data-ruler="1"] .ruler.is-on { display: block; }
 .one .cover img { position: absolute; bottom: 0; height: 58%; -webkit-mask: linear-gradient(#0000, #000 22%); mask: linear-gradient(#0000, #000 22%); }
 .one .cover h1 { padding-top: calc(var(--p) * 20); font-size: calc(var(--p) * 9.4); }
 
-/* ---- buttons ---- */
-#reader .big, #reader .say, #bar { font-family: var(--lh-font); }
-#reader .say { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 18px 0 13px; border-radius: 24px; background: #E2EEF9; color: #234E7A; font-weight: 700; font-size: 16px; }
+/* ---- buttons: cream card on the table ---- */
+#reader .big, #bar { font-family: var(--lh-font); }
 #reader svg.ico { width: 26px; height: 26px; flex: none; }
-#bar { display: grid; grid-template-columns: 1fr auto minmax(184px, auto) auto 1fr; align-items: center; gap: 12px; padding: 0 24px 12px; }
-#bar .where { font-size: 16px; color: var(--lh-ink-soft); }
-#reader #bar button { min-height: 52px; border-radius: 26px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; }
-#reader #bar .prev, #reader #bar .next { width: 72px; background: #fff; box-shadow: 0 1px 3px #1b202824; }
-#reader #bar .next { background: var(--main); color: #fff; }
-.looks { display: flex; justify-content: flex-end; gap: 6px; }
-.upright .looks, .low .looks { display: contents; }
-#reader #bar .aa { min-width: 52px; font-size: 21px; font-weight: 700; }
-#reader #bar .view { min-width: 146px; }
+#desk, #bar { position: relative; }
+#bar { display: grid; grid-template-columns: 1fr auto minmax(184px, auto) auto 1fr; align-items: center; gap: 12px; padding: 0 24px 12px; color: #FFFAEC; }
+#bar .where { font-size: 16px; }
+#reader #bar button { min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 16px; font-weight: 700; color: #27322F;
+  border-radius: 12px; background: url(../kit/art/paper-linen.webp) 0 0 / 256px, #FFF3DA; box-shadow: inset 0 1.5px 0 #FFFCF099, 0 4px 0 #CDB68C, 2px 9px 9px #0F0A0652; }
+#reader #bar button:active { transform: translateY(3px); box-shadow: inset 0 1.5px 0 #FFFCF066, 0 1px 0 #CDB68C, 1px 3px 4px #0F0A0652; }
+#reader #bar .prev, #reader #bar .next { width: 72px; }
+#reader #bar .say { padding: 0 22px 0 17px; }
+#reader #bar .say[aria-pressed="true"] { background-color: #FFD67A; }
+#reader #bar :focus-visible { outline-color: #FFDA87; border-radius: 12px; }
 #reader #bar .off { visibility: hidden; }
-.upright #bar { grid-template-columns: 64px 1fr 64px 48px; gap: 10px; padding: 0 14px 14px; }
-.upright #bar .where, #reader.upright #bar .view { display: none; }
+.upright #bar { grid-template-columns: 68px 1fr 68px; gap: 12px; padding: 0 16px 16px; }
+.upright #bar .where { display: none; }
 #reader.upright #bar .prev, #reader.upright #bar .next { width: auto; }
-#reader.upright #bar .say { padding: 0 10px; font-size: 15px; white-space: nowrap; }
-#reader:not(.upright) .words .foot { display: none; }
+#reader.upright #bar .say { padding: 0 10px; white-space: nowrap; }
 /* a phone on its side: the buttons stand either side of the book */
 .low #bar { position: absolute; inset: 0; display: block; padding: 0; pointer-events: none; }
 .low #desk { grid-row: 1 / -1; }
-#reader.low { position: relative; }
 #reader.low #bar :is(.where, button) { position: absolute; width: 56px; min-width: 0; min-height: 52px; padding: 0; pointer-events: auto; }
 .low #bar button span { display: none; }
 #reader.low #bar .where { left: 10px; top: 12px; min-height: 0; font-size: 13px; line-height: 1.25; text-align: center; }
 #reader.low #bar .prev { left: 10px; top: calc(50% - 26px); }
-#reader.low #bar .view { left: 10px; bottom: 10px; }
-#reader.low #bar .aa { right: 10px; top: 10px; }
 #reader.low #bar .next { right: 10px; top: calc(50% - 26px); }
-#reader.low #bar .say { right: 10px; bottom: 10px; }
-
-#looks { border: 0; border-radius: 22px; padding: 26px; width: min(94vw, 460px); max-height: 92dvh; overflow: auto; background: #FFFDF8; color: var(--lh-ink); box-shadow: 0 24px 70px #0F282466; font: 17px/1.4 var(--lh-font); }
-#looks::backdrop { background: #17332F99; }
-#looks h2 { margin: 0 0 18px; font-size: 22px; }
-.pick-row { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 700; }
-#looks button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; }
-#looks .pick { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
-#looks .pick button { min-height: 48px; padding: 0 6px; border-radius: 24px; font-weight: 400; font-size: 16px; }
-#looks .pick button[aria-pressed="true"] { background: #fff; font-weight: 700; box-shadow: 0 1px 4px #0003; }
-#looks .story { font-family: Literata, Georgia, serif; }
-#looks .done { margin: 8px auto 0; min-height: 52px; padding: 0 34px; border-radius: 26px; background: var(--main); color: #fff; font-weight: 700; display: block; }
-#looks :focus-visible { outline: 3px solid #234E7A; outline-offset: 2px; }
+#reader.low #bar .say { right: 10px; bottom: 14px; }
 
 .phonics-pill { position: fixed; z-index: 20; background: #234E7A; color: #fff; border-radius: 14px; padding: 5px 16px; font: 700 22px/1.4 Andika, sans-serif; box-shadow: 0 6px 16px #1b202833; transform: translate(-50%, -100%); pointer-events: none; white-space: nowrap; }
 .phonics-pill.under { transform: translate(-50%, 0); }
