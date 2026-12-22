@@ -8,7 +8,6 @@ One list for everybody, so no book is made twice. The next book is the first one
 
 ## Being made now
 
-- Pip's Cosy Basket · Reception · Everyday stories · Antigravity, 22 Dec 2026
 - The Three Little Pigs · Year 1 · Tales everyone knows · ChatGPT, 22 Dec 2026
 
 ## Story ready
@@ -119,3 +118,4 @@ One list for everybody, so no book is made twice. The next book is the first one
 ## Finished
 
 - Pip's Little Red Mitten · Reception · Everyday stories
+- Pip's Cosy Basket · Reception · Everyday stories · Antigravity, 22 Dec 2026

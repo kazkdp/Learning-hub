@@ -10,6 +10,16 @@
       "cloth": "clay",
       "cover": "books/pips-little-red-mitten/cover.webp",
       "book": "books/pips-little-red-mitten/book.json"
+    },
+    {
+      "id": "pips-cosy-basket",
+      "title": "Pip's Cosy Basket",
+      "band": "eyfs",
+      "pageCount": 10,
+      "topic": "Everyday stories",
+      "cloth": "blue",
+      "cover": "books/pips-cosy-basket/cover.webp",
+      "book": "books/pips-cosy-basket/book.json"
     }
   ]
 }
