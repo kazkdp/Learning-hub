@@ -40,6 +40,16 @@
       "cloth": "blue",
       "cover": "books/how-trains-stay-on-the-track/cover.webp",
       "book": "books/how-trains-stay-on-the-track/book.json"
+    },
+    {
+      "id": "frog-and-owl-share-a-tree",
+      "title": "Frog and Owl Share a Tree",
+      "band": "y3",
+      "pageCount": 10,
+      "topic": "Poems and plays",
+      "cloth": "lavender",
+      "cover": "books/frog-and-owl-share-a-tree/cover.webp",
+      "book": "books/frog-and-owl-share-a-tree/book.json"
     }
   ]
 }
