@@ -1,0 +1,669 @@
+/* My Body – the hands-on puzzles and the games (games.js), Years 3 and 4 onwards (Kas's lesson plan, 21 Dec 2026).
+   game.js owns the ladder, the voice, the help steps and the stars; each kind here only says how its own puzzle is
+   made, drawn, answered, helped and shown ("Watch me"). A stage asks for one by name, like any other kind:
+
+     sort    drag each piece to its group                { bank, n }          the chapter's SORTS
+     gap     a spoken sentence with a hole; drag the piece that fits { bank, level: 'silly' | 'far' | 'near' }  GAPS
+     press   tap the one thing that makes it happen, and watch       { bank, n }          PRESS
+     follow  move a thing along its path, on the picture { path, n, thing, views }
+     mixed   some bones are in silly places: drag them home          { pool, n }
+     who     a hidden piece gives clues, one at a time   { bank, n }          CLUES
+     brain   send a message from the brain to the part that must move { n }
+     feed    pick the teeth, then move the food all the way through   { n }
+
+   The games never have a timer, a score or a way to lose (Kas). A piece in the wrong place glides back, and a wrong
+   sentence is never read out: he might take it as a fact.
+
+   Each kind: make(it, first), show(it) -> { text, voice }, tap(it, point), help(it, misses), answer(it), demo(it, tok).
+   BodyGames.create(api) gives them game.js's own tools. */
+(function () {
+  'use strict';
+  window.BodyGames = { create };
+
+  function create(G) {
+    const { A, AT, S, $, pick, shuffle, esc, coach } = G;
+    const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    const pic = (id) => (window.Theatre ? Theatre.picture(id) : '');
+    const bankOf = (kind, it) => ((G.CH[kind] || {})[it.spec.bank]) || [];
+    // One that is not the one he has just had.
+    function another(list, key) {
+      const rest = list.filter((x) => key(x) !== S.lastTarget), x = pick(rest.length ? rest : list);
+      S.lastTarget = key(x);
+      return x;
+    }
+    // A short move, a frame at a time; with "Extra calm" or reduced motion it goes straight to its end.
+    function animate(ms, fn) {
+      const it = G.current();
+      if (!G.motionOK()) { fn(1); return Promise.resolve(); }
+      return new Promise((res) => {
+        const t0 = performance.now();
+        const step = (t) => {
+          if (G.current() !== it) { res(); return; }
+          const k = Math.min(1, (t - t0) / ms);
+          fn(k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+          if (k < 1) requestAnimationFrame(step); else res();
+        };
+        requestAnimationFrame(step);
+      });
+    }
+    const wait = (ms) => new Promise((res) => setTimeout(res, ms));
+
+    /* ---------- pieces he drags (or taps, then taps where it goes) ----------
+       targets(): [{ id, el }]; drop(targetId, card). A drop on nothing glides back and is not a miss. */
+    function draggable(b, id, targets, drop) {
+      let d = null;
+      const live = () => !S.paused && !S.solved && !S.demo && !b.disabled;
+      b.addEventListener('pointerdown', (e) => { if (!live()) return; d = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false }; b.setPointerCapture(e.pointerId); });   // held from the start: a quick flick leaves the card at once
+      b.addEventListener('pointermove', (e) => {
+        if (!d || e.pointerId !== d.id) return;
+        const dx = e.clientX - d.x, dy = e.clientY - d.y;
+        if (!d.on) {
+          if (Math.hypot(dx, dy) < 10) return;
+          d.on = true; b.classList.add('is-dragging');
+          take(id, b, targets, true);
+        }
+        b.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+        const over = at(targets, e.clientX, e.clientY);
+        targets().forEach((t) => t.el.classList.toggle('is-over', t === over || (over && t.id === over.id)));
+      });
+      const end = (e) => {
+        if (!d || e.pointerId !== d.id) return;
+        const was = d.on; d = null;
+        if (!was) return;
+        b.classList.remove('is-dragging');
+        targets().forEach((t) => t.el.classList.remove('is-over'));
+        const noClick = (ev) => ev.stopImmediatePropagation();   // the drop is not also a tap on the piece
+        b.addEventListener('click', noClick, true);
+        setTimeout(() => b.removeEventListener('click', noClick, true), 50);
+        const t = e.type === 'pointerup' && live() ? at(targets, e.clientX, e.clientY) : null;
+        b.classList.add('is-gliding'); b.style.transform = '';
+        setTimeout(() => b.classList.remove('is-gliding'), 350);
+        letGo(targets);
+        if (t) drop(t.id, b);
+      };
+      b.addEventListener('pointerup', end);
+      b.addEventListener('pointercancel', end);
+    }
+    function at(targets, x, y) {
+      let best = null, far = 1e9;
+      targets().forEach((t) => {
+        const r = t.el.getBoundingClientRect(), dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom), k = Math.hypot(dx, dy);
+        if (k < 36 && k < far) { far = k; best = t; }
+      });
+      return best;
+    }
+    function take(id, b, targets, hold) {
+      const again = S.picked === id && !hold;
+      letGo(targets);
+      if (again) return;
+      S.picked = id; b.classList.add('is-picked');
+      targets().forEach((t) => t.el.classList.add('is-ready'));
+    }
+    function letGo(targets) {
+      S.picked = null;
+      $('cards').querySelectorAll('.is-picked').forEach((c) => c.classList.remove('is-picked'));
+      targets().forEach((t) => t.el.classList.remove('is-ready'));
+    }
+    // The piece cards: a picture and its name.
+    function pieceCards(ids, targets, drop) {
+      ids.forEach((id) => {
+        const b = G.addCard({ word: AT.word(id), pic: pic(id), id, label: true, noDrag: true, onTap: (btn) => take(id, btn, targets) });
+        draggable(b, id, targets, drop);
+      });
+      $('cards').classList.add('is-pieces');
+      targets().forEach((t) => t.el.addEventListener('click', () => {
+        const id = S.picked, b = id && G.cardFor(id);
+        if (!b || S.paused || S.solved || S.demo) return;
+        letGo(targets);
+        drop(t.id, b);
+      }));
+    }
+    // The demo's finger carries a card to a place.
+    async function carry(card, el, tok) {
+      await coach.point(card, tok, card.querySelector('.card-word').textContent);
+      await coach.wait(250, tok);
+      const a = card.getBoundingClientRect(), z = el.getBoundingClientRect();
+      card.classList.add('is-gliding');
+      card.style.transform = 'translate(' + (z.left + z.width / 2 - a.left - a.width / 2) + 'px,' + (z.top + z.height / 2 - a.top - a.height / 2) + 'px)';
+      await coach.point(el, tok, null);
+      card.classList.remove('is-gliding'); card.style.transform = '';
+    }
+
+    /* ======================================================================
+       SORT IT
+       ====================================================================== */
+    const matEl = (z) => G.fig().querySelector('.mat[data-zone="' + z + '"]');
+    const mats = () => [...G.fig().querySelectorAll('.mat')].map((el) => ({ id: el.dataset.zone, el }));
+    function putOnMat(it, id) {
+      const card = G.cardFor(id), z = it.home[id];
+      card.classList.add('is-used'); card.disabled = true;
+      matEl(z).querySelector('.mat-in').insertAdjacentHTML('beforeend', '<span class="mat-piece" title="' + esc(AT.word(id)) + '">' + pic(id) + '</span>');
+      it.placed++;
+      it.now = 0;
+      mats().forEach((m) => m.el.classList.remove('is-hint'));
+    }
+    const sort = {
+      make(it) {
+        const bank = (G.CH.SORTS || {})[it.spec.bank], groups = bank.groups, n = it.spec.n || 3;
+        it.bank = bank; it.home = {}; it.placed = 0; it.now = 0;
+        const zones = (it.spec.zones || groups.map((g) => g.id)), of = groups.filter((g) => zones.indexOf(g.id) >= 0);
+        it.groups = of;
+        // at least one for every group, as far as there is room, and never the same first piece twice running
+        const chosen = [], lists = of.map((g) => ({ g, left: shuffle(g.of) }));
+        for (let i = 0; chosen.length < n && lists.some((l) => l.left.length); i++) {
+          const l = shuffle(lists.filter((q) => q.left.length)).sort((a, b) => b.left.length - b.g.of.length - (a.left.length - a.g.of.length))[0];
+          const id = l.left.pop(); chosen.push(id); it.home[id] = l.g.id;
+        }
+        it.pieces = shuffle(chosen);
+        return it;
+      },
+      draw(it) {
+        G.fig().className = 'is-mats';
+        G.fig().innerHTML = '<div class="mats">' + it.groups.map((g) => '<div class="mat" data-zone="' + g.id + '">' +
+          (g.pic ? '<span class="mat-pic">' + G.optPic(g.pic) + '</span>' : '') + '<span class="mat-word">' + esc(g.word) + '</span><span class="mat-in"></span></div>').join('') + '</div>';
+      },
+      show(it) {
+        pieceCards(it.pieces, mats, (z, b) => {
+          const id = b.dataset.id;
+          if (!G.canTap('z' + z)) return;
+          if (z === it.home[id]) { G.sound('tick'); putOnMat(it, id); $('tip').textContent = ''; if (it.placed === it.pieces.length) G.right(); return; }
+          G.miss(id + ' on ' + z, 'z' + z);
+          G.wobble(b);
+          it.now++; it.stuck = id;
+          sort.help(it, it.now);
+        });
+        return { text: it.bank.ask, voice: it.bank.ask };
+      },
+      help(it, m) {
+        const g = it.groups.find((x) => x.id === it.home[it.stuck]);
+        if (m === 1) G.tip((it.bank.tips && it.bank.tips[it.stuck]) || g.tip);
+        else if (m === 2) { matEl(g.id).classList.add('is-hint'); G.tip('Look at the group that glows.'); }
+        else { S.support = 'assisted'; putOnMat(it, it.stuck); if (it.placed === it.pieces.length) G.right(); }
+      },
+      async demo(it, tok) {
+        for (const id of it.pieces) {
+          if (tok !== coach.demo.token) return;
+          await carry(G.cardFor(id), matEl(it.home[id]), tok);
+          putOnMat(it, id);
+          await coach.wait(400, tok);
+        }
+      },
+    };
+
+    /* ======================================================================
+       FILL THE GAP
+       ====================================================================== */
+    const hole = () => G.fig().querySelector('.gap-hole');
+    const holes = () => [{ id: 'gap', el: hole() }];
+    // The piece drops in and does its job (the answer is the reward).
+    function fill(it, id) {
+      const card = G.cardFor(id);
+      card.classList.add('is-used'); card.disabled = true;
+      hole().className = 'gap-hole is-full does-' + (it.q.does || 'glow');
+      hole().innerHTML = pic(id) + '<span class="gap-word">' + esc(AT.word(id)) + '</span>';
+    }
+    const gapVoice = (q) => q.s[0] + ' … ' + q.s[1];
+    const gap = {
+      make(it) {
+        const q = it.q = another(bankOf('GAPS', it), (x) => x.a + x.s[1]);
+        it.target = q.a;
+        it.options = shuffle([q.a].concat(shuffle(q[it.spec.level] || q.far).slice(0, 2)));
+        return it;
+      },
+      draw(it) {
+        G.fig().className = 'is-mats';
+        G.fig().innerHTML = '<p class="gap-line"><span>' + esc(it.q.s[0]) + '</span> <span class="gap-hole"><span class="gap-q">?</span></span> <span>' + esc(it.q.s[1]) + '</span></p>';
+      },
+      show(it) {
+        pieceCards(it.options, holes, (z, b) => {
+          const id = b.dataset.id;
+          if (!G.canTap('c' + id)) return;
+          if (id === it.target) { fill(it, id); G.right(); return; }
+          G.miss('chose ' + id, 'c' + id);
+          G.wobble(b); b.classList.add('is-greyed'); b.disabled = true;
+          gap.help(it, S.misses);
+        });
+        return { text: 'Which one fits in the gap?', voice: gapVoice(it.q) + ' Which one fits?' };
+      },
+      said: (it) => it.q.s[0] + ' ' + AT.word(it.target) + ' ' + it.q.s[1],
+      help(it, m) {
+        // the sentence again, with its gap: a wrong one is never read out
+        if (m === 1) { G.tip(it.q.tip, it.q.tip + ' ' + gapVoice(it.q)); return; }
+        S.support = 'assisted';
+        const b = G.cardFor(it.target); b.classList.add('is-hint');
+        G.tip('Look at the one that glows.');
+      },
+      async demo(it, tok) {
+        await carry(G.cardFor(it.target), hole(), tok);
+        fill(it, it.target);
+        coach.say(gap.said(it));
+        await coach.wait(1800, tok);
+      },
+    };
+
+    /* ======================================================================
+       PRESS AND WATCH: a "tap it" whose answer is what happens next
+       ====================================================================== */
+    // The bones that turn when a joint bends, on the viewer's right side: degrees or fold, and the bones; they turn at the joint's own label point.
+    const BEND = {
+      elbow: { turn: -105, of: ['forearm', 'handBones'] },
+      shoulder: { turn: -75, of: ['humerus', 'forearm', 'handBones'] },
+      hip: { turn: -32, of: ['femur', 'patella', 'tibia', 'fibula', 'shinBones', 'footBones'] },
+      knee: { fold: 0.5, of: ['tibia', 'fibula', 'shinBones', 'footBones'] },
+    };
+    async function bend(id) {
+      const B = BEND[id], svg = G.svgEl();
+      if (!B || !svg) return;
+      const parts = [], at = A.anchor('skeleton', id);
+      B.of.forEach((o) => svg.querySelectorAll('[data-organ="' + o + '"] [data-half="1"]').forEach((g) => parts.push(g)));
+      const set = (k) => parts.forEach((g) => g.setAttribute('transform', B.fold
+        ? 'translate(0 ' + at[1] * B.fold * k + ') scale(1 ' + (1 - B.fold * k) + ')'
+        : 'rotate(' + B.turn * k + ' ' + at.join(' ') + ')'));
+      await animate(700, set);
+    }
+    // The picture turns into another one of the same size (the arm bends).
+    function turnInto(view) {
+      const svg = G.svgEl(); if (!svg) return;
+      const tmp = document.createElement('div');
+      tmp.innerHTML = A.svg(view, { tone: 0 });
+      const n = tmp.firstElementChild;
+      const b = A.box(view);
+      svg.setAttribute('viewBox', b.join(' '));
+      svg.innerHTML = n.innerHTML;
+      svg.classList.add('is-turned');
+    }
+    const press = {
+      make(it) {
+        const q = another(bankOf('PRESS', it), (x) => x.ask);
+        it.kind = 'tap';                       // from here it is an ordinary "tap it": the same help, the same demo
+        it.view = q.view; it.target = q.a; it.ask = q.ask; it.hint = q.tip;
+        it.choices = shuffle([q.a].concat(shuffle(q.from.filter((x) => x !== q.a)).slice(0, (it.spec.n || q.from.length) - 1)));
+        it.after = () => { setTimeout(() => { if (G.current() !== it) return; if (q.to) turnInto(q.to); else bend(q.a); }, G.motionOK() ? 350 : 0); };
+        it.said = q.then;
+        return it;
+      },
+    };
+
+    /* ======================================================================
+       FOLLOW IT: move it along its path, on the picture
+       ====================================================================== */
+    const spot = (view, id) => (view === 'inside' && A.foodAt[id]) || A.anchor(view, id);
+    const MARK = {
+      food: (u) => '<circle r="' + 17 * u + '" fill="#D98A3D" stroke="#FFF8EA" stroke-width="' + 4 * u + '"/><circle cx="' + -5 * u + '" cy="' + -5 * u + '" r="' + 5 * u + '" fill="#F0B878"/>',
+      message: (u) => '<circle r="' + 22 * u + '" fill="#F3D67A" opacity=".5"/><circle r="' + 13 * u + '" fill="#EBB83A" stroke="#FFF8EA" stroke-width="' + 3 * u + '"/>',
+      sound: (u) => [22, 14, 6].map((r) => '<circle r="' + r * u + '" fill="' + (r === 6 ? '#4F7C92' : 'none') + '" stroke="#4F7C92" stroke-width="' + 4 * u + '"/>').join(''),
+    };
+    function putMarker(it, id) {
+      const u = A.box(it.view)[3] / 500 * (it.spec.small || 1), p = spot(it.view, id);
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'runner');
+      g.innerHTML = MARK[it.thing || 'food'](u);
+      G.layer('marks').appendChild(g);
+      it.marker = g; it.at = p;
+      g.setAttribute('transform', 'translate(' + p.join(' ') + ')');
+    }
+    function moveMarker(it, id) {
+      const a = it.at, z = spot(it.view, id); it.at = z;
+      return animate(650, (k) => it.marker.setAttribute('transform', 'translate(' + (a[0] + (z[0] - a[0]) * k) + ' ' + (a[1] + (z[1] - a[1]) * k) + ')'));
+    }
+    const THE = { food: 'my food', message: 'the message', sound: 'the sound' };
+    // The parts that glow to choose from: the next one, and others that it has not been to.
+    function offer(it) {
+      G.layer('glows').innerHTML = '';
+      if (it.done >= it.path.length) return;
+      it.target = it.path[it.done];
+      it.choices = it.path.concat(it.spec.others || []).filter((id) => it.path.indexOf(id) < 0 || it.path.indexOf(id) >= it.done);
+      if (it.spec.n) {
+        it.choices = shuffle([it.target].concat(shuffle(it.choices.filter((x) => x !== it.target)).slice(0, it.spec.n - 1)));
+        it.choices.forEach((id) => G.glow(id, 'choice'));
+      }
+    }
+    const follow = {
+      make(it) { it.path = it.spec.path; it.thing = it.spec.thing || 'food'; it.done = 1; it.now = 0; it.target = it.path[1]; it.choices = it.path; return it; },
+      show(it) {
+        putMarker(it, it.path[0]);
+        offer(it);
+        const t = it.spec.ask || 'Where does ' + THE[it.thing] + ' go next? Tap each part.';
+        return { text: t };
+      },
+      async step(it) {
+        const id = it.target;
+        G.layer('glows').innerHTML = '';
+        G.glow(id, 'found');
+        it.busy = true; it.done++; it.now = 0;
+        $('tip').textContent = cap(AT.word(id)) + '.';
+        if (!S.demo && it.done < it.path.length) coach.say(AT.word(id));
+        await moveMarker(it, id);
+        if (G.current() !== it) return false;
+        it.busy = false;
+        if (it.done >= it.path.length) return true;
+        offer(it);
+        return false;
+      },
+      tap(it, p) {
+        if (it.busy) return;
+        const id = A.partAt(it.view, p.x, p.y, G.bySize(it.view, it.choices));
+        if (!id || !G.canTap('p' + id)) return;
+        if (id === it.target) { G.sound('tick'); follow.step(it).then((end) => { if (end) G.right(); }); return; }
+        G.miss('next: ' + id, 'p' + id);
+        const g = G.glowFor(id) || G.glow(id, 'choice');
+        g.setAttribute('class', 'glow greyed' + (it.spec.n ? '' : ' fade'));
+        it.now++;
+        follow.help(it, it.now);
+      },
+      help(it, m) {
+        const from = AT.word(it.path[it.done - 1]);
+        if (m === 1) G.tip(it.spec.hint || 'It is at the ' + from + ' now. Which part comes after the ' + from + '?');
+        else if (m === 2) { const g = G.glowFor(it.target) || G.glow(it.target, 'choice'); g.setAttribute('class', 'glow hint'); G.tip('Look at the part that glows.'); }
+        else { S.support = 'assisted'; follow.step(it).then((end) => { if (end) G.right(); }); }
+      },
+      async demo(it, tok) {
+        while (it.done < it.path.length) {
+          if (tok !== coach.demo.token) return;
+          const g = G.glowFor(it.target) || G.glow(it.target, 'choice');
+          await coach.point(g, tok, AT.word(it.target));
+          await follow.step(it);
+          await coach.wait(500, tok);
+        }
+      },
+    };
+
+    /* ======================================================================
+       MIXED-UP BODY
+       ====================================================================== */
+    // One of each pair (the viewer's right) is enough to carry; both rib sides are one piece.
+    const ONE = { thighBone: 1, upperArmBone: 1, forearmBones: 1, handBones: 1, shinBones: 1, footBones: 1, kneecap: 1 };
+    const DRAWN = { upperArmBone: ['humerus'], forearmBones: ['forearm'], thighBone: ['femur'], kneecap: ['patella'], shinBones: ['tibia', 'fibula'], skull: ['skull', 'jaw'] };
+    function boneEls(id) {
+      const out = [];
+      (DRAWN[id] || [id]).forEach((o) => G.svgEl().querySelectorAll('[data-organ="' + o + '"]').forEach((g) => {
+        const h = ONE[id] ? [...g.querySelectorAll('[data-half="1"]')] : [];
+        (h.length ? h : [g]).forEach((x) => out.push(x));
+      }));
+      return out;
+    }
+    const mixed = {
+      make(it) {
+        it.view = 'skeleton';
+        let ids;
+        do ids = shuffle(it.spec.pool).slice(0, it.spec.n); while (ids.join() === S.lastMix && it.spec.pool.length > it.spec.n);
+        S.lastMix = ids.join();
+        it.pieces = ids.map((id) => { const q = A.piece(id, ONE[id]); return { id, q, home: [q.box[0] + q.box[2] / 2, q.box[1] + q.box[3] / 2] }; });
+        // each one sits where the next one lives
+        it.pieces.forEach((p, i) => { p.at = it.pieces[(i + 1) % ids.length].home.slice(); });
+        it.placed = 0;
+        return it;
+      },
+      show(it) {
+        const NS = 'http://www.w3.org/2000/svg', marks = G.layer('marks');
+        it.pieces.forEach((p) => {
+          boneEls(p.id).forEach((e) => { e.style.opacity = 0.14; });
+          const g = document.createElementNS(NS, 'g');
+          g.setAttribute('class', 'mix-piece'); g.dataset.part = p.id;
+          const w = p.q.w, h = p.q.h;
+          g.innerHTML = '<rect x="' + (-w / 2 - 8) + '" y="' + (-h / 2 - 8) + '" width="' + (w + 16) + '" height="' + (h + 16) + '" rx="14" class="mix-hit"/>' +
+            p.q.svg.replace('<svg ', '<svg x="' + -w / 2 + '" y="' + -h / 2 + '" width="' + w + '" height="' + h + '" ');
+          p.g = g; marks.appendChild(g);
+          mixed.set(p, p.at);
+          mixed.grab(it, p);
+        });
+        // the smallest on top, so none hides under another
+        it.pieces.slice().sort((a, b) => b.q.w * b.q.h - a.q.w * a.q.h).forEach((p) => marks.appendChild(p.g));
+        return { text: 'My bones are mixed up! Drag each one home.' };
+      },
+      set(p, xy) { p.xy = xy; p.g.setAttribute('transform', 'translate(' + xy[0] + ' ' + xy[1] + ')'); },
+      glide(p, to, ms) { const a = p.xy; return animate(ms || 420, (k) => mixed.set(p, [a[0] + (to[0] - a[0]) * k, a[1] + (to[1] - a[1]) * k])); },
+      grab(it, p) {
+        let d = null;
+        p.g.addEventListener('pointerdown', (e) => {
+          if (S.paused || S.solved || S.demo || p.done) return;
+          e.stopPropagation(); e.preventDefault();
+          const q = G.svgPoint(e);
+          d = { id: e.pointerId, dx: q.x - p.xy[0], dy: q.y - p.xy[1], moved: 0 };
+          if (p.g.nextSibling) p.g.parentNode.appendChild(p.g);   // to the top first: moving it in the page lets go of the pointer
+          p.g.setPointerCapture(e.pointerId); p.g.classList.add('is-held');
+        });
+        p.g.addEventListener('pointermove', (e) => {
+          if (!d || e.pointerId !== d.id) return;
+          const q = G.svgPoint(e), to = [q.x - d.dx, q.y - d.dy];
+          d.moved = Math.max(d.moved, Math.hypot(to[0] - p.at[0], to[1] - p.at[1]));
+          mixed.set(p, to);
+        });
+        const end = (e) => {
+          if (!d || e.pointerId !== d.id) return;
+          const moved = d.moved; d = null;
+          p.g.classList.remove('is-held');
+          if (e.type === 'pointercancel' || moved < 25) { mixed.glide(p, p.at); return; }
+          const far = (h) => Math.hypot(h[0] - p.xy[0], h[1] - p.xy[1]);
+          if (far(p.home) < 70) { if (!G.canTap('m' + p.id)) { mixed.glide(p, p.at); return; } mixed.home(it, p); return; }
+          mixed.glide(p, p.at);
+          // dropped on another bone's place: that is an answer; dropped on nothing: it only glides back
+          const other = it.pieces.find((o) => o !== p && far(o.home) < 70);
+          if (!other || far(p.at) < 70 || !G.canTap('m' + other.id)) return;
+          G.miss(p.id + ' at ' + other.id, 'm' + other.id);
+          p.miss = (p.miss || 0) + 1; it.stuck = p;
+          mixed.help(it, p.miss);
+        };
+        p.g.addEventListener('pointerup', end);
+        p.g.addEventListener('pointercancel', end);
+      },
+      async home(it, p) {
+        p.done = true;
+        const g = G.glowFor(p.id); if (g) g.remove();
+        await mixed.glide(p, p.home, 260);
+        if (G.current() !== it) return;
+        boneEls(p.id).forEach((e) => { e.style.opacity = ''; });
+        p.g.remove();
+        if (!S.demo) { G.sound('tick'); $('tip').textContent = cap(AT.word(p.id)) + '.'; coach.say(AT.word(p.id)); }
+        if (++it.placed === it.pieces.length && !S.demo) G.right();
+      },
+      help(it, m) {
+        const p = it.stuck || it.pieces.find((q) => !q.done);
+        if (m === 1) G.tip(AT.whereIn(p.id, 'skeleton'));
+        else if (m === 2) { const g = G.glow(p.id, 'hint', ONE[p.id] ? 'left' : ''); if (g) g.setAttribute('class', 'glow hint'); G.tip('Look at the place that glows.'); }
+        else { S.support = 'assisted'; mixed.home(it, p); }
+      },
+      async demo(it, tok) {
+        for (const p of it.pieces) {
+          if (tok !== coach.demo.token) return;
+          await coach.point(p.g, tok, AT.word(p.id));
+          mixed.glide(p, p.home, 640);
+          await coach.fingerTo(() => { const m = G.svgEl().getScreenCTM(), r = coach.shellRect(); return { x: p.home[0] * m.a + m.e - r.left, y: p.home[1] * m.d + m.f - r.top }; }, 650, tok);
+          await mixed.home(it, p);
+          await coach.wait(400, tok);
+        }
+      },
+    };
+
+    /* ======================================================================
+       WHO AM I?
+       ====================================================================== */
+    function clue(it) {
+      if (it.shown >= it.q.clues.length) return false;
+      it.shown++;
+      const c = it.q.clues[it.shown - 1];
+      G.fig().querySelector('.who-clues').insertAdjacentHTML('beforeend', '<li>' + esc(c) + '</li>');
+      const b = G.fig().querySelector('.who-more'); if (b) b.hidden = it.shown >= it.q.clues.length;
+      return c;
+    }
+    const who = {
+      make(it) {
+        const list = bankOf('CLUES', it), q = it.q = another(list, (x) => x.a);
+        it.target = q.a; it.shown = 0;
+        const rest = q.not ? q.not : list.map((x) => x.a).filter((a) => a !== q.a);
+        it.options = shuffle([q.a].concat(shuffle(rest).slice(0, (it.spec.n || 3) - 1)));
+        return it;
+      },
+      draw(it) {
+        G.fig().className = 'is-mats';
+        G.fig().innerHTML = '<div class="who"><div class="who-card"><span class="who-q">?</span></div><div class="who-side"><ul class="who-clues"></ul><button type="button" class="topic-btn who-more">Another clue</button></div></div>';
+      },
+      show(it) {
+        const first = clue(it);
+        G.fig().querySelector('.who-more').addEventListener('click', () => {
+          if (S.paused || S.solved || S.demo) return;
+          const c = clue(it); if (c) coach.say(c);
+        });
+        it.options.forEach((id) => G.addCard({ word: AT.word(id), pic: pic(id), id, onTap: () => G.answerCard(id === it.target, id) }));
+        return { text: 'Who am I?', voice: 'Who am I? ' + first };
+      },
+      done(it) {
+        const c = G.fig().querySelector('.who-card');
+        if (c) { c.classList.add('is-open'); c.innerHTML = pic(it.target); }
+      },
+      said: (it) => (AT.plural(it.target) || AT.BY[it.target].plural ? 'We are the ' : 'I am the ') + AT.word(it.target) + '.',
+      help(it, m) {
+        const c = m < 3 && clue(it);
+        if (c) { G.tip('Here is another clue.', c); return; }
+        S.support = 'assisted';
+        const b = G.cardFor(it.target); b.classList.add('is-hint'); G.tip('Look at the one that glows.');
+      },
+      async demo(it, tok) {
+        await coach.wait(700, tok);
+        let c; while ((c = clue(it))) { if (tok !== coach.demo.token) return; coach.say(c); await coach.wait(1900, tok); }
+        const b = G.cardFor(it.target);
+        await coach.point(b, tok, who.said(it));
+        b.classList.add('is-right'); who.done(it);
+      },
+    };
+
+    /* ======================================================================
+       BE THE BRAIN
+       ====================================================================== */
+    const ORDERS = [
+      { say: 'I want to wave.', part: 'hand', pose: 'wave', then: 'Hello!' },
+      { say: 'I want to bite an apple.', part: 'mouth', pose: 'mouth', then: 'Crunch!' },
+      { say: 'I want to shut my eyes.', part: 'eye', then: 'My eyelids close.' },
+      { say: 'I want to bend my arm.', part: 'arm', pose: 'nose', then: 'My arm bends.' },
+      { say: 'I want to squeeze my tummy.', part: 'tummy', then: 'My tummy muscles pull.' },
+    ];
+    const brain = {
+      make(it) {
+        it.view = 'signals'; it.thing = 'message';
+        it.q = another(ORDERS, (x) => x.part);
+        // the arm and its hand are never offered together
+        const limb = it.q.part === 'arm' || it.q.part === 'hand' ? it.q.part : pick(['arm', 'hand']);
+        const others = ORDERS.map((o) => o.part).filter((p) => p !== it.q.part && (p === limb || (p !== 'arm' && p !== 'hand')));
+        it.parts = [it.q.part].concat(shuffle(others).slice(0, (it.spec.n || 3) - 1));
+        it.phase = 0; it.now = 0; it.target = 'brain'; it.choices = ['brain'];
+        return it;
+      },
+      show(it) {
+        G.glow('brain', 'choice');
+        const t = '\u201C' + it.q.say + '\u201D Tap my brain.';
+        return { text: t, voice: it.q.say + ' Tap my brain.' };
+      },
+      wake(it) {
+        it.phase = 1; it.now = 0; it.target = it.q.part; it.choices = shuffle(it.parts);
+        G.layer('glows').innerHTML = '';
+        putMarker(it, 'brain');
+        it.choices.forEach((id) => G.glow(id, 'choice'));
+        const t = '\u201C' + it.q.say + '\u201D Where does the message go?';
+        G.setPrompt(t); if (!S.demo) coach.say('Where does the message go?');
+      },
+      async send(it) {
+        it.busy = true;
+        G.layer('glows').innerHTML = '';
+        for (const id of ['neck'].concat(it.q.part === 'hand' ? ['arm'] : []).concat(it.q.part)) if (it.q.part !== 'eye' && it.q.part !== 'mouth' || id === it.q.part) await moveMarker(it, id);
+        if (G.current() !== it) return;
+        const svg = G.svgEl();
+        if (it.q.pose && (window.BodyPoses || {}).front && BodyPoses.front[it.q.pose]) {
+          const tmp = document.createElement('div'); tmp.innerHTML = A.svg('signals', { tone: 0, pose: it.q.pose });
+          svg.innerHTML = tmp.firstElementChild.innerHTML;
+        } else G.glow(it.q.part, 'found');
+        it.busy = false;
+      },
+      tap(it, p) {
+        if (it.busy) return;
+        const id = A.partAt(it.view, p.x, p.y, G.bySize(it.view, it.choices));
+        if (!id || !G.canTap('p' + id)) return;
+        if (id === it.target) {
+          G.sound('tick');
+          if (!it.phase) brain.wake(it); else brain.send(it).then(() => { if (G.current() === it) G.right(); });
+          return;
+        }
+        G.miss('sent to ' + id, 'p' + id);
+        const g = G.glowFor(id); if (g) g.setAttribute('class', 'glow greyed');
+        brain.help(it, ++it.now);
+      },
+      said: (it) => it.q.then,
+      help(it, m) {
+        if (m === 1) G.tip('Which part has to move?', 'Which part has to move? ' + it.q.say);
+        else if (m === 2) { const g = G.glowFor(it.target); if (g) g.setAttribute('class', 'glow hint'); G.tip('Look at the part that glows.'); }
+        else { S.support = 'assisted'; brain.send(it).then(() => { if (G.current() === it) G.right(); }); }
+      },
+      async demo(it, tok) {
+        await coach.point(G.glowFor('brain'), tok, null);
+        brain.wake(it);
+        await coach.wait(900, tok);
+        if (tok !== coach.demo.token) return;
+        await coach.point(G.glowFor(it.target), tok, AT.word(it.target));
+        await brain.send(it);
+        coach.say(it.q.then);
+        await coach.wait(900, tok);
+      },
+    };
+
+    /* ======================================================================
+       FEED THE BODY
+       ====================================================================== */
+    const MEALS = [
+      { food: 'apple', ask: 'Bite the apple. Tap the teeth that cut.', teeth: 'incisor' },
+      { food: 'meat', ask: 'This meat is chewy. Tap the teeth that tear.', teeth: 'canine' },
+      { food: 'nuts', ask: 'These nuts are hard. Tap the teeth that grind.', teeth: 'molar' },
+    ];
+    const GUT = ['mouth', 'oesophagus', 'stomach', 'smallIntestine', 'largeIntestine'];
+    const feed = {
+      make(it) {
+        it.q = another(MEALS, (x) => x.food);
+        it.view = 'teeth'; it.phase = 0; it.now = 0; it.target = it.q.teeth; it.choices = ['incisor', 'canine', 'molar'];
+        it.thing = 'food';
+        return it;
+      },
+      show(it) {
+        it.choices.forEach((id) => G.glow(id, 'choice'));
+        return { text: it.q.ask, pic: pic(it.q.food) };
+      },
+      down(it) {      // chewed: now the inside of the body, and the food in the mouth
+        it.phase = 1; it.now = 0; it.view = 'inside'; it.path = GUT; it.done = 1;
+        G.redraw(it);
+        putMarker(it, 'mouth');
+        offer(it);
+        const t = 'Now move the food. Where does it go next?';
+        G.setPrompt(t); if (!S.demo) coach.say(t);
+      },
+      tap(it, p) {
+        if (it.phase) { follow.tap(it, p); return; }
+        const id = A.partAt(it.view, p.x, p.y, G.bySize(it.view, it.choices));
+        if (it.busy || !id || !G.canTap('p' + id)) return;
+        if (id === it.target) { feed.chew(it); return; }
+        G.miss('teeth: ' + id, 'p' + id);
+        const g = G.glowFor(id); if (g) g.setAttribute('class', 'glow greyed');
+        feed.help(it, ++it.now);
+      },
+      async chew(it) {
+        it.busy = true;
+        G.sound('tick');
+        const g = G.glowFor(it.target); if (g) g.setAttribute('class', 'glow found nudge');
+        await wait(900);
+        it.busy = false;
+        if (G.current() === it) feed.down(it);
+      },
+      help(it, m) {
+        if (it.phase) { follow.help(it, m); return; }
+        if (m === 1) G.tip(AT.whereIn(it.target, 'teeth'));
+        else if (m === 2) { const g = G.glowFor(it.target); if (g) g.setAttribute('class', 'glow hint'); G.tip('Look at the teeth that glow.'); }
+        else { S.support = 'assisted'; feed.chew(it); }
+      },
+      said: () => 'What I don\u2019t use leaves when I go to the toilet.',
+      async demo(it, tok) {
+        await coach.point(G.glowFor(it.target), tok, null);
+        await feed.chew(it);
+        if (tok !== coach.demo.token) return;
+        await follow.demo(it, tok);
+      },
+    };
+
+    return { sort, gap, press, follow, mixed, who, brain, feed };
+  }
+})();

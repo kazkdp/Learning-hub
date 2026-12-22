@@ -166,10 +166,17 @@ Every live page is registered in `kit/curriculum.js` (rules for that in `CURRICU
 | `ladder` | Stages in school order | `Ladder.create` (§4); stage ids registered 1-to-1 | Addition, Sentence Studio, Time Studio, Tallies and Bar Charts, Patterns |
 | `deck` | A topic to explore and remember | `Ladder.createDeck`: spaced repetition, no stages | Solar System, Habitats, World Explorer |
 | `comprehension` | Stories with questions | Child picks the story; never locked behind stages | Story Time, Reading Detective, School Work |
-| `standalone` | A game with its own levels, not yet on the ladder | Its own, with the same numbers where they fit | None now (Patterns moved to the ladder, 20 Dec 2026) |
+| `program` | One app for a big knowledge world: topic chapters, each its own ladder, on one school-year route | One "Carry on" route across the chapters (below) | My Body |
 | `reading` | Picture books to read | No questions or scores (`books/LIBRARY-RULES.md`) | Library |
 
 - **Stories:** every story carries a school band, and every question one of five skill tags: `literal`, `sequence`, `feelings`, `why`, `evidence`. A child is only reported secure at a band from stories he has actually read at that band (6 or more independent answers at 80%).
+- 🔒 **Programs** (Kas, 21 Dec 2026). A big knowledge world is ONE app that grows with the child from Reception to Year 9, never an app per key stage (a library of pages nobody is guided through is what we are avoiding). Its topics are chapters: each is its own ladder, with its own saved progress, Parent Report line and retiring. The child follows one route in school-year order across the chapters, like a spiral (a topic comes back deeper in a later year):
+  - "Carry on" takes, from the chapters he has reached, the next stage with the lowest school year; it skips stages he has finished and side skills he has been moved on from (`sidetrackable`), and stays in the same chapter while it has more work in that year.
+  - A grown-up can set "Start around" once (Reception, Year 3, Year 5); the route never goes below it. Placement peeks still skip what he knows.
+  - The front page is one big "Carry on" and one calm "Pick a topic", which opens only chapters he has reached. Chapters don't unlock each other with `prereqs`: the route does it.
+  - It is built in waves by school year (Reception–Year 2, Years 3–4, Years 5–6, Years 7–9); each wave is planned, agreed, painted, built and tried by a child before it goes live.
+  - Skill apps (maths, English) stay separate ladders: children's skills are spiky, and Now & Next schedules a single skill.
+  - My Body is the first program (`kind: 'program'`; its route is `science/human-body/route.js`).
 - **Unlocking:** a chapter with `prereqs` stays hidden from the child until he reaches them (Place Value & Bar Models: Addition stage 6).
 - **Retiring:** the hub never hides a game by itself. When a game is known ("knows it", §11: ladder, every stage done and the top stage right again on a later day, with nothing stuck; deck, every card mastered) or a later game takes over (More or Less once Addition reaches stage 8), the Parent Report suggests **Ready to retire**. Only a grown-up retires it; a retired or locked game is completely hidden from the child, its history kept and restorable.
 

@@ -64,9 +64,9 @@ Whenever a new chapter (EYFS, KS1, KS2 or KS3 up to Year 9) is designed:
    - For **KS3 chapters (Y7–Y9)**, go beyond simple multiple choice where appropriate: include calm scaffolded **constructed responses** (number/expression keypad, plotting on axes, balance-scale steps, matching method steps).
 3. **Wire the chapter into `kit/curriculum.js`:**
    - Add it to `PATHWAYS` (`live: true`) and `GAMES` with:
-     - `kind`: `ladder`, `deck`, `comprehension`, `standalone` or `reading` (`RULES.md` §9)
+     - `kind`: `ladder`, `deck`, `comprehension`, `program` or `reading` (`RULES.md` §9)
      - `stageSource` (for ladder games) or `deckSource` + `deckTotal` (for knowledge decks)
-     - `ukCode` and `aet` tags on every stage (or game level for decks/standalones)
+     - `ukCode` and `aet` tags on every stage (or card for decks)
      - `prereqs` (it stays hidden from the child until these are met), `supersededBy` (the Parent Report suggests retiring it once a later game reaches this stage; only a grown-up retires it), and `feedsInto` (which next chapters it prepares for).
    - Claude adds the entry when registering a game (template below).
 4. **Bump `?v=N` on `kit/curriculum.js`** (`node tools/bump-versions.mjs kit/curriculum.js`) and run `node tools/check-all.mjs`, which includes the curriculum check and the unit tests.
@@ -79,7 +79,7 @@ Whenever a new chapter (EYFS, KS1, KS2 or KS3 up to Year 9) is designed:
 'section/slug.html': {
   title: 'Name of the Game', emoji: '🧮', section: 'Maths',
   pathway: 'maths-number',   // maths-number, maths-measure-data, english-writing, english-reading, science, geography
-  kind: 'ladder',            // ladder, deck, comprehension, standalone or reading (RULES.md §9)
+  kind: 'ladder',            // ladder, deck, comprehension, program or reading (RULES.md §9)
   stageSource: 'section/slug.html',          // ladder: the file with STAGE_LIST
   range: ['eyfs', 'y2'],
   aet: ['aet-learn'],        // aet-comm, aet-social, aet-flex, aet-reg, aet-sensory, aet-indep, aet-pfa, aet-learn

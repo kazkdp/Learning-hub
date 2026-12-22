@@ -66,7 +66,7 @@
     return K.line([a, [b[0] - u[0] * 10, b[1] - u[1] * 10]], 4, col) + '<path d="M' + tip.join(',') + ' L' + l1.join(',') + ' L' + r1.join(',') + ' Z" fill="' + col + '"/>';
   }
   function drawSeeing(T, opts) {
-    let s = '<rect x="0" y="0" width="600" height="320" fill="#fbf8f4"/>';
+    let s = '<rect x="0" y="0" width="600" height="320" fill="#F6F0E4"/>';
     // the lamp, top left
     s += organ('lamp', '<path d="M60,40 L130,40 L150,92 L40,92 Z" fill="#e7c86a" stroke="#a8862c" stroke-width="2.4" stroke-linejoin="round"/>' +
       '<circle cx="95" cy="104" r="16" fill="#fff3b0" stroke="#d9b43c" stroke-width="2"/>' + K.line([[95, 12], [95, 40]], 3, '#8b8f96'));
@@ -93,7 +93,7 @@
      THE EYE CUT IN HALF, FROM THE SIDE (KS3). Light comes in from the left.
      ====================================================================== */
   function drawEyeSection() {
-    let s = '<rect x="0" y="0" width="440" height="300" fill="#fbf8f4"/>';
+    let s = '<rect x="0" y="0" width="440" height="300" fill="#F6F0E4"/>';
     // the eyeball wall (white), with the retina lining the back
     s += '<circle cx="230" cy="150" r="112" fill="#f6ecdf" stroke="#b9a58c" stroke-width="3"/>';
     s += '<circle cx="230" cy="150" r="98" fill="#fbf6ef"/>';
@@ -126,7 +126,7 @@
      THE EAR CUT OPEN, FROM THE FRONT. Sound comes in from the left.
      ====================================================================== */
   function drawEarSection(T) {
-    let s = '<rect x="0" y="0" width="520" height="320" fill="#fbf8f4"/>';
+    let s = '<rect x="0" y="0" width="520" height="320" fill="#F6F0E4"/>';
     // the head round the ear, faint
     s += '<rect x="150" y="20" width="370" height="290" rx="30" fill="' + T.skin + '" opacity="0.32"/>';
     // the outer ear (the part you can see)
@@ -155,7 +155,7 @@
       cochlea: [{ c: [408, 168], r: 42 }],
       hearingNerve: [poly([[438, 140], [458, 112], [490, 98], [496, 128], [472, 140], [452, 166]])],
     },
-    anchors: { outerEar: [70, 180], earCanal: [220, 168], eardrum: [288, 196], earBones: [330, 140], cochlea: [408, 200], hearingNerve: [474, 124] },
+    anchors: { outerEar: [72, 116], earCanal: [220, 168], eardrum: [285, 188], earBones: [330, 140], cochlea: [408, 200], hearingNerve: [474, 124] },
     draw: drawEarSection,
   });
 })();

@@ -21,16 +21,15 @@
   const ALL = ['windpipe', 'bronchi', 'lungs', 'diaphragm', 'ribs', 'heart'];
   const AIR = ['nose', 'windpipe', 'lungs'];
   const AIR_KS3 = ['nose', 'windpipe', 'bronchi', 'lungs', 'alveoli'];
-  const CHEST_PIC = { view: 'chest', box: [150, 180, 200, 180] };
   const IN = { air: true };
 
   const STAGES = [
-    { id: 'air', name: 'You breathe air', short: 'Air', band: 'y2', skill: 'Breathing',
-      line: 'You breathe air in through your nose and your mouth. The air goes down into your lungs. Your body needs air all the time.',
+    { id: 'air', name: 'You breathe air', short: 'Air', band: 'y2', skill: 'Breathing', same: true,
+      line: 'I breathe air in through my nose and my mouth. It goes down to my lungs. I need air all the time, even asleep.',
       steps: [
         { note: '2 parts glow', mix: [{ k: 'tap', pool: ['nose', 'mouth', 'lungs'], n: 2, far: true, views: CH }] },
         { note: '3 parts glow', mix: [{ k: 'tap', pool: ['nose', 'mouth', 'lungs'], n: 3, views: CH }, { k: 'choose', bank: 'air', n: 2 }] },
-        { note: 'What do you need?', mix: [{ k: 'choose', bank: 'air', n: 3 }, { k: 'tap', pool: ['nose', 'mouth', 'lungs', 'heart'], n: 3, views: CH }] },
+        { note: 'The whole picture', mix: [{ k: 'choose', bank: 'air', n: 3 }, { k: 'tap', pool: ['nose', 'mouth', 'lungs'], n: 0, views: CH }] },
       ] },
     { id: 'airway', name: 'Where the air goes', short: 'The airway', band: 'y6', skill: 'The air\u2019s journey',
       line: 'Air goes in through your nose, down a tube in your neck called the windpipe, and into your lungs.',
@@ -82,9 +81,9 @@
 
   const O = (word, pic) => ({ word, pic });
   const OPTS = {
-    air: O('air', '\uD83C\uDF2C\uFE0F'), water: O('water', '\uD83D\uDCA7'), food: O('food', '\uD83C\uDF4E'),
-    noseMouth: O('the nose and the mouth'), earsEyes: O('the ears and the eyes'), handsFeet: O('the hands and the feet'),
-    allDay: O('Yes. You breathe all day and all night.'), onlyAwake: O('No. You only breathe when you run.'),
+    // (the paper pictures are the scenes' own props: theatre.js)
+    air: { word: 'air', prop: 'air' }, water: { word: 'water', prop: 'water' }, food: { word: 'food', prop: 'apple' },
+    yes: O('Yes'), no: O('No'),
     breathIn: O('breathing in'), breathOut: O('breathing out'),
     pullsDown: O('It pulls down and gets flatter.'), domesUp: O('It goes up into a dome.'), staysStill: O('It stays still.'),
     bigger: O('It gets bigger.'), smaller: O('It gets smaller.'), sameSize: O('It stays the same size.'),
@@ -104,10 +103,8 @@
   };
   const BANKS = {
     air: [
-      { q: 'What do you breathe in?', view: 'chestIn', art: IN, a: 'air', opts: ['air', 'water', 'food'] },
-      { q: 'Where does the air go when you breathe in?', crop: CHEST_PIC, a: 'lungs', opts: ['lungs', 'stomach', 'heart'] },
-      { q: 'Which parts can the air come in through?', view: 'chestIn', art: IN, a: 'noseMouth', opts: ['noseMouth', 'earsEyes', 'handsFeet'] },
-      { q: 'Does your body need air all the time?', pic: '\uD83C\uDF2C\uFE0F', a: 'allDay', opts: ['allDay', 'onlyAwake'] },
+      { q: 'What do you breathe in?', view: 'chestIn', a: 'air', opts: ['air', 'water', 'food'] },
+      { q: 'Do you breathe when you are asleep?', prop: 'asleep', a: 'yes', opts: ['yes', 'no'], after: 'I breathe all day and all night.' },
     ],
     // the picture shows the arrow, and the child looks at what the diaphragm and lungs do
     inOut: [
@@ -151,8 +148,6 @@
 
   window.BodyChapters = window.BodyChapters || {};
   window.BodyChapters.breathing = {
-    // The KS3 stages build on the blood carrying oxygen and food (the heart chapter, up to stage 3).
-    ks3Needs: { heart: 4 },
     id: 'breathing', title: 'Breathing', short: 'Breathing', emoji: '\uD83C\uDF2C\uFE0F', STAGES, BANKS, OPTS,
     words: { item: 'question', items: 'questions', expert: 'Breathing expert', expertLine: 'You know the parts for breathing, how the chest moves, and how the gases swap in the lungs.' },
   };

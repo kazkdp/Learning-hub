@@ -9,7 +9,7 @@
   const organ = (id, inner) => '<g class="organ" data-organ="' + id + '">' + inner + '</g>';
   const poly = (p) => ({ p });
   const circ = (c, r) => ({ c, r });
-  const BG = '#fbf8f4';
+  const BG = '#F6F0E4';
 
   /* ---------- one cell ---------- */
   const OUTLINE = [[70, 150], [86, 92], [140, 52], [212, 40], [284, 56], [334, 100], [346, 160], [322, 218], [262, 254], [190, 260], [120, 238], [80, 200]];
