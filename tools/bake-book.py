@@ -352,10 +352,12 @@ def bake(slug, again):
     book_path = folder / 'book.json'
     old = load_json(book_path) if book_path.exists() else {}
     same_voice = old.get('voice') == story['voice'] and old.get('voices') == story.get('voices')
-    old_text = {}
+    old_text, old_words = {}, {}
     for n, p in enumerate(old.get('pages', []) if same_voice else [], 1):
         old_text[f'p{n:02d}'] = p['text']
         old_text[f'p{n:02d}-easy'] = (p.get('easy') or {}).get('text')
+        old_words[f'p{n:02d}'] = p['words']
+        old_words[f'p{n:02d}-easy'] = (p.get('easy') or {}).get('words')
 
     def is_done(page):
         return (page['n'] not in again and old_text.get(page['name']) == page['text']
@@ -373,7 +375,11 @@ def bake(slug, again):
         if page['name'] in to_record:
             to_mp3(speak_lines(page['lines'], story, key), mp3, trim=False)
             print(f'  {page["name"]}: recorded')
-        times = word_times(mp3, [w['t'] for w in page['words']])
+        kept = old_words.get(page['name']) or []
+        if page['name'] not in to_record and [w['t'] for w in kept] == [w['t'] for w in page['words']]:
+            times = [(w['s'], w['e']) for w in kept]      # the recording hasn't changed, so neither have its times
+        else:
+            times = word_times(mp3, [w['t'] for w in page['words']])
         said = {'audio': f'audio/{page["name"]}.mp3', 'text': page['text'],
                 'words': [{**w, 's': s, 'e': e} for w, (s, e) in zip(page['words'], times)]}
         if page['easy']:
