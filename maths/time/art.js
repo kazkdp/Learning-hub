@@ -77,7 +77,7 @@
     party: () => P(p('M20 88L42 40L64 62Z', C.gold)) + l('M30 68L42 78M36 54L54 68', C.red, 4) + P(l('M52 44Q60 30 52 18', C.teal, 4), l('M60 52Q76 50 80 36', C.red, 4)) +
       P(c(72, 20, 5, C.gold), c(38, 20, 4.5, C.blue), c(86, 58, 5, C.sage), c(66, 34, 3.5, C.plum))
   };
-  const icon = (id, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 100 100" aria-hidden="true">${(ICONS[id] || ICONS.ball)()}</svg>`;
+  const icon = (id, cls) => `<svg class="ic pp-cut ${cls || ''}" viewBox="0 0 100 100" aria-hidden="true">${(ICONS[id] || ICONS.ball)()}</svg>`;
 
   /* ---------- the day window ---------- */
   // Sky colours by hour: [hour, top, bottom, hill shade 0–1 (0 = day), sun/moon glow]
@@ -101,18 +101,17 @@
     o = o || {};
     const id = 'sk' + (++uid);
     const s = `<svg class="sky ${o.cls || ''}" id="${id}" viewBox="0 0 420 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset=".78"/></linearGradient></defs>
-      <rect width="420" height="240" fill="url(#${id}g)"/>
+      <rect data-k="top" x="-10" y="-10" width="440" height="260"/><path class="cut" data-k="mid" d="M-6 118Q96 58 216 66T426 104V246H-6Z"/><path class="cut" data-k="low" d="M-6 160Q110 108 226 116T426 150V246H-6Z"/>
       <g data-k="stars">${STARS.map((q) => c(q[0], q[1], q[2], '#FFF3CF')).join('')}</g>
-      <g data-k="sun" filter="url(#pp)">${rays(0, 0, 27, 36, 14, '#EFB94F', 5)}${c(0, 0, 23, '#F3C45C')}${c(0, 0, 17, '#F8D57E')}</g>
-      <g data-k="moon" filter="url(#pp)"><path d="M6 -22A22 22 0 1 0 20 12A18 18 0 0 1 6 -22Z" fill="#FBEBC0"/></g>
-      <g data-k="cloud" filter="url(#pp)"><path d="M288 66Q290 50 306 54Q314 40 328 50Q344 46 344 62Q356 64 352 74H284Q276 70 288 66Z" fill="#fff"/></g>
-      <path data-c="#BFD3C0" data-n=".8" filter="url(#pp)" d="M-6 176Q60 128 132 158T270 146T426 160V246H-6Z"/>
-      <path data-c="#93B496" data-n=".9" filter="url(#pp)" d="M-6 200Q80 158 178 186T426 176V246H-6Z"/>
-      <g filter="url(#pp)"><rect data-c="#FFF6E6" data-n=".7" x="272" y="150" width="58" height="44" rx="2"/><path data-c="#C9604A" data-n=".75" d="M262 154L301 122L340 154Z"/><rect data-c="#8A5E42" data-n=".8" x="295" y="170" width="13" height="25" rx="2"/>
+      <g data-k="sun" filter="url(#pp)">${Array.from({ length: 12 }, (_, i) => `<path d="M-5 -27L0 -39L5 -27Z" fill="#E9B248" stroke="#FBF6EA" stroke-width="1.4" stroke-linejoin="round" transform="rotate(${i * 30})"/>`).join('')}${c(0, 0, 23, '#F2C865', 'stroke="#FBF6EA" stroke-width="1.8"')}</g>
+      <g data-k="moon" filter="url(#pp)"><path d="M6 -22A22 22 0 1 0 20 12A18 18 0 0 1 6 -22Z" fill="#F6DFA4" stroke="#FBF6EA" stroke-width="1.6" stroke-linejoin="round"/></g>
+      <g data-k="cloud" filter="url(#pp)"><path d="M288 66Q290 50 306 54Q314 40 328 50Q344 46 344 62Q356 64 352 74H284Q276 70 288 66Z" fill="#F8F3E6"/></g>
+      <path class="cut" data-c="#BFD3C0" data-n=".8" filter="url(#pp)" d="M-6 176Q60 128 132 158T270 146T426 160V246H-6Z"/>
+      <path class="cut" data-c="#93B496" data-n=".9" filter="url(#pp)" d="M-6 200Q80 158 178 186T426 176V246H-6Z"/>
+      <g filter="url(#pp)"><rect class="cut" data-c="#F6E7CC" data-n=".7" x="272" y="150" width="58" height="44" rx="2"/><path class="cut" data-c="#C9604A" data-n=".75" d="M262 154L301 122L340 154Z"/><rect data-c="#8A5E42" data-n=".8" x="295" y="170" width="13" height="25" rx="2"/>
         <rect data-k="win" x="279" y="162" width="11" height="12" rx="1.5"/><rect data-k="win" x="313" y="162" width="11" height="12" rx="1.5"/></g>
-      <g filter="url(#pp)"><rect data-c="#7A5540" data-n=".85" x="83" y="158" width="7" height="40" rx="2"/><path data-c="#6F9A78" data-n=".9" d="M86 104Q112 112 108 138Q112 164 86 168Q60 164 64 138Q60 112 86 104Z"/></g>
-      <path data-c="#6E9674" data-n=".95" filter="url(#pp)" d="M-6 222Q110 186 226 210T426 206V246H-6Z"/>
+      <g filter="url(#pp)"><rect data-c="#7A5540" data-n=".85" x="83" y="158" width="7" height="40" rx="2"/><path class="cut" data-c="#6F9A78" data-n=".9" d="M86 104Q112 112 108 138Q112 164 86 168Q60 164 64 138Q60 112 86 104Z"/></g>
+      <path class="cut" data-c="#6E9674" data-n=".95" filter="url(#pp)" d="M-6 222Q110 186 226 210T426 206V246H-6Z"/>
     </svg>`;
     return s.replace('<svg ', `<svg data-t="${o.t == null ? 12 : o.t}" `);
   }
@@ -121,8 +120,8 @@
     if (!svg) return;
     t = ((t % 24) + 24) % 24;
     const k = skyAt(t), $ = (n) => svg.querySelector(`[data-k="${n}"]`);
-    const st = svg.querySelectorAll('stop');
-    st[0].setAttribute('stop-color', k.top); st[1].setAttribute('stop-color', k.bot);
+    $('top').setAttribute('fill', k.top); $('mid').setAttribute('fill', mix(k.top, k.bot, .5)); $('low').setAttribute('fill', k.bot);
+    svg.style.setProperty('--edge', mix('#FBF6EA', NIGHT, k.dark * .62));
     svg.querySelectorAll('[data-c]').forEach((el) => el.setAttribute('fill', mix(el.dataset.c, NIGHT, k.dark * Number(el.dataset.n) * .82)));
     svg.querySelectorAll('[data-k="win"]').forEach((el) => el.setAttribute('fill', k.dark > .22 ? '#FFD873' : '#8DB3C8'));
     const arc = (u) => `translate(${(34 + 352 * u).toFixed(1)} ${(178 - Math.sin(Math.PI * u) * 118).toFixed(1)})`;
@@ -146,6 +145,7 @@
     const q = pol(k, rad, 100, 100);
     return `M100 100V${100 - rad}A${rad} ${rad} 0 ${k > .5 ? 1 : 0} 1 ${q[0]} ${q[1]}Z`;
   }
+  const pin = (q) => `<g filter="url(#pp)">${c(100, 100, q, '#C99A3C', 'stroke="#83601D" stroke-width="1.2"')}</g>${c(100 - q * .3, 100 - q * .34, q * .3, '#F6E2AE')}`;
   function disc(o) {
     o = o || {};
     const of = o.of || 60;
@@ -155,9 +155,9 @@
       ticks += l(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`, C.ink, i % 15 ? 2 : 3) + (i % 15 === 0 || o.all ? `<text x="${n[0]}" y="${n[1]}" dy=".35em" text-anchor="middle" font-size="${i % 15 ? 12 : 16}" font-weight="700" fill="${C.ink}">${i}</text>` : '');
     }
     return `<svg class="disc ${o.cls || ''}" viewBox="0 0 200 200" data-of="${of}" data-left="${o.left}" aria-hidden="true">
-      <g filter="url(#pq)">${c(100, 100, 95, '#E8D6B8')}</g><g filter="url(#pp)">${c(100, 100, 88, C.cream)}</g>
+      <g filter="url(#pq)">${c(100, 100, 96, '#6B4F73')}</g><g filter="url(#pp)">${c(100, 100, 88, C.cream)}</g>
       ${o.numbers ? '' : ticks}<g filter="url(#pp)"><path data-k="w" d="${wedge(o.left / of, o.numbers ? 55 : 80)}" fill="${C.red}"/></g>${o.numbers ? ticks : ''}
-      <g filter="url(#pp)">${c(100, 100, 9, C.cream)}</g></svg>`;
+      ${pin(8)}</svg>`;
   }
   function setDisc(svg, left, of) {
     of = of || Number(svg.dataset.of);
@@ -185,9 +185,9 @@
     }
     const pad = o.ring ? 24 : 0;
     return `<svg class="clock ${o.cls || ''}" viewBox="${-pad} ${-pad} ${200 + pad * 2} ${200 + pad * 2}" aria-hidden="true">
-      <g data-k="face"><g filter="url(#pq)">${c(100, 100, 96, C.kraft)}</g><g filter="url(#pp)">${c(100, 100, 89, C.cream)}</g>${ticks}</g>${ring}
-      <g data-k="hands"><g data-k="mh" ${o.one ? 'visibility="hidden"' : ''} filter="url(#pp)"><path d="M96 112L97 32L100 22L103 32L104 112Z" fill="${C.blue}"/></g>
-      <g data-k="hh" filter="url(#pp)"><path d="M94 112L95 64L89 64L100 49L111 64L105 64L106 112Z" fill="${C.red}"/></g><g filter="url(#pp)">${c(100, 100, 7, C.cream)}</g></g><g data-k="nums">${marks}</g></svg>`;
+      <g data-k="face"><g filter="url(#pq)">${c(100, 100, 97, '#6B4F73')}</g><g filter="url(#pp)">${c(100, 100, 89, C.cream)}</g>${ticks}</g>${ring}
+      <g data-k="hands"><g data-k="mh" ${o.one ? 'visibility="hidden"' : ''} filter="url(#pp)"><path d="M96 112L97 32L100 22L103 32L104 112Z" fill="#2F5A8F" stroke="#FBF6EA" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke"/></g>
+      <g data-k="hh" filter="url(#pp)"><path d="M94 112L95 64L89 64L100 49L111 64L105 64L106 112Z" fill="#B54A32" stroke="#FBF6EA" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke"/></g>${pin(7)}</g><g data-k="nums">${marks}</g></svg>`;
   }
   function setHands(svg, mins) {
     svg.dataset.mins = mins;
@@ -204,5 +204,13 @@
     });
   }
 
-  window.TArt = { C, icon, ICONS, sky, setSky, paintSkies, disc, setDisc, clock, setHands, curl, wedge };
+  /* ---------- the garden behind the washing line and the hopping path: sheets of paper, one behind another ---------- */
+  const garden = () => `<div class="back" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice"><g fill="none" stroke="#FBF6EA" stroke-width="2.6">
+      <path fill="#DDE8E6" d="M-10 250Q190 130 410 176T810 210V510H-10Z"/>
+      <path fill="#F8F3E6" stroke="none" filter="url(#pq)" d="M592 84Q596 58 622 64Q636 40 662 56Q690 50 690 78Q712 82 704 98H586Q572 90 592 84Z"/>
+      <path fill="#BCD0B8" filter="url(#pq)" d="M-10 340Q150 262 350 314T810 292V510H-10Z"/>
+      <path fill="#9DBA97" filter="url(#pq)" d="M-10 402Q210 332 450 378T810 356V510H-10Z"/>
+      <path fill="#7FA37F" filter="url(#pq)" d="M-10 456Q240 414 470 440T810 424V510H-10Z"/></g></svg></div>`;
+
+  window.TArt = { C, garden, icon, ICONS, sky, setSky, paintSkies, disc, setDisc, clock, setHands, curl, wedge };
 })();

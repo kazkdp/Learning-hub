@@ -46,7 +46,7 @@
 
   /* ---------- the hub frame ---------- */
   const coach = Coach.create({
-    ladder: () => ladder, stages: STAGES, top: TOP, shell: '.app', turn: { curtain: '#9A4A3A', top: '#F3E2C2' },
+    ladder: () => ladder, stages: STAGES, top: TOP, shell: '.app', turn: { curtain: '#6B4F73', top: '#F2D58C' },
     words: { items: 'puzzles', expert: 'Time expert', expertLine: `You can do all ${TOP} kinds of time puzzle.` },
     onPause: () => { G.paused = true; },
     onStart: () => { G.started = true; coach.hideCard('startCard'); next(); },
@@ -132,7 +132,7 @@
     recent.push(q.key); if (recent.length > 8) recent.shift();
     coach.hideBanner();
     G.ctl = draw(q, { miss, win }); showOllie(true);
-    if (plan.challenge && !G.copy) coach.showBanner('note', '⬆️ Challenge!', 'A tricky one – give it a go.');
+    if (plan.challenge && !G.copy) coach.showBanner('note', 'Challenge!', 'A tricky one – give it a go.');
     if (coach.guard) coach.guard.startItem();
     touch(); say(q.ask);
   }
@@ -244,14 +244,15 @@
   // A small picture for the card, one for each chapter
   function art(p) {
     const A = window.TArt, ch = STAGES[p.stage].chapter;
-    return ch === 1 ? A.sky({ t: 9 }) : ch === 2 ? A.disc({ of: 60, left: 35 }) : ch === 3 ? C.dig(C.pick([450, 510, 630])) : ch === 4 ? A.icon('bus') + C.dig(510) : C.face(195);
+    return ch === 1 ? `<span class="win">${A.sky({ t: 9 })}</span>` : ch === 2 ? A.disc({ of: 60, left: 35 }) : ch === 3 ? C.dig(C.pick([450, 510, 630])) : ch === 4 ? A.icon('bus') + C.dig(510) : C.face(195);
   }
 
   /* ---------- ready ---------- */
   function init() {
     if (window.Kit && Kit.loadVoicePack) Kit.loadVoicePack(Kit.url('maths/time/audio'));
     makeLadder(); coach.bind(); coach.updatePanel(); topLine();
-    $('startArt').innerHTML = window.TArt.sky({ t: 9 }) + `<div class="s-dig">${C.dig(540)}</div>`; P.paint($('startArt'));
+    $('startArt').innerHTML = `<span class="win">${window.TArt.sky({ t: 9 })}</span>` + `<div class="s-dig">${C.dig(540)}</div>`; P.paint($('startArt'));
+    $('endArt').innerHTML = `<span class="win">${window.TArt.sky({ t: 19 })}</span>`; P.paint($('endArt'));
     $('nextBtn').addEventListener('click', () => { if (G.solved) next(); });
     $('sayBtn').addEventListener('click', () => { if (G.q && !G.paused && !coach.demo.running) { touch(); say(G.q.ask); } });
     const h = $('gpHands');
