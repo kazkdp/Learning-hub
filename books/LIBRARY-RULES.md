@@ -17,6 +17,7 @@ books/
 └── <slug>/
     ├── book.json             # Book metadata, page text, and word-level timestamps
     ├── cover.webp            # Book cover artwork (text-free or clean title cover for shelf)
+    ├── hero.webp             # The character sheet, in the first book of a series (for painting, never shown)
     ├── art/
     │   ├── p01.webp          # Clean, text-free page illustrations
     │   └── ...
@@ -31,6 +32,17 @@ books/
 2. Add any new single-word clips to `books/_words/audio/` and register them in `books/_words/words-map.json`.
 3. Append one entry to `books/catalog.json`.
 4. **Never edit `library/index.html`, `library/reader.html`, `index.html`, or `list.txt` to add a book.**
+
+### Small files (`node tools/check-library.mjs` refuses anything bigger)
+
+| File | Made as | At most |
+|---|---|---|
+| Picture | WebP, 1152×864 | 200 KB (the tool aims for under 150) |
+| Page recording | MP3, one channel, 64 kbps | 400 KB |
+| Word recording | the same | 40 KB |
+| Whole book | | 4 MB (most are about 1.5) |
+
+`tools/bake-book.py` does all of this. The big PNGs stay in `raw/`, on the maker's computer, and never go into git.
 
 ---
 

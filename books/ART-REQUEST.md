@@ -10,13 +10,13 @@ Paint with your built-in image generation (in Antigravity, Nano Banana). Don't d
 
 1. **One try each.** Never paint anything a second time on your own, even if it failed or looks wrong. Finish what you were asked for, tell Kas exactly what is wrong and in which picture, and wait for his yes.
 2. **No separate cover.** `coverPage` in `story.json` says which page is the cover too.
-3. **One character sheet for a whole series.** Keep `hero.png` in the first book's `raw/` folder and use it again in every book with the same characters.
-4. **Four pages in one picture.** Ask for one landscape 4:3 picture, at the largest size you can (at least 1800 wide), holding four separate scenes in a 2×2 layout: equal sizes, meeting exactly at the middle lines, with no borders, gaps or labels, and nothing crossing from one scene into the next. Save it as `raw/grid-1.png` and cut it with `python3 tools/bake-book.py split <slug> grid-1.png p01 p02 p03 p04`. If the tool says it is too small or the wrong shape, stop and tell Kas.
+3. **One character sheet for a whole series.** Save it as `raw/hero.png` in the first book. `bake` keeps a small copy, `hero.webp`, in git, so use that in every later book with the same characters.
+4. **Four pages in one picture** (Antigravity). If your pictures come out smaller than 1800 wide, as ChatGPT's may, paint one page at a time instead. Ask for one landscape 4:3 picture, at the largest size you can (at least 1800 wide), holding four separate scenes in a 2×2 layout: equal sizes, meeting exactly at the middle lines, with no borders, gaps or labels, and nothing crossing from one scene into the next. Save it as `raw/grid-1.png` and cut it with `python3 tools/bake-book.py split <slug> grid-1.png p01 p02 p03 p04`. If the tool says it is too small or the wrong shape, stop and tell Kas.
 
 ## How to paint a book
 
 1. **Read all of `story.json`:** the pages, `look` (the style and who everyone is) and `pictures` (what each picture shows).
-2. **New characters: paint `hero.png` first.** Everyone in the book side by side on plain cream, whole bodies, in the clothes they wear all the way through. Show Kas and wait for a yes. Skip this if the series already has one.
+2. **New characters: paint `hero.png` first.** Everyone in the book side by side on plain cream, whole bodies, in the clothes they wear all the way through. Show Kas and wait for a yes. Skip this if the series already has a `hero.webp`.
 3. **Paint the first grid.** Give `hero.png` and the closest finished pictures as references. In the request, describe each scene in full, and say what must stay the same in all four.
 4. **Cut it, look at each picture next to its words, and show Kas.** Wait for a yes before the next grid.
 5. **Paint the other grids**, giving `hero.png` and the grid before as references every time.
@@ -39,7 +39,7 @@ Paint with your built-in image generation (in Antigravity, Nano Banana). Don't d
 
 ## Now: Pip's Cosy Basket (3 grids)
 
-The references are `hero.png` in `books/pips-little-red-mitten/raw/`, if it is on your computer, and the finished pictures in `books/pips-little-red-mitten/art/`.
+The references are `hero.webp` in `books/pips-little-red-mitten/`, or `raw/hero.png` there if only your computer has it, and the finished pictures in `books/pips-little-red-mitten/art/`.
 
 | Picture | Top left | Top right | Bottom left | Bottom right |
 |---|---|---|---|---|

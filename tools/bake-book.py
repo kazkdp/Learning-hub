@@ -12,7 +12,7 @@ You write books/<slug>/story.json and put the pictures in books/<slug>/raw/ (cov
 The steps and the story.json format are in books/HOW-TO-MAKE-A-BOOK.md.
 
 What "bake" does:
-  - pictures: raw/*.png or .jpg -> cover.webp and art/pNN.webp (1152x864)
+  - pictures: raw/*.png or .jpg -> cover.webp and art/pNN.webp (1152x864), and raw/hero.png -> hero.webp
   - one narration clip per page, and the time of every word in it (worked out offline by pocketsphinx)
   - one clip for each word that books/_words/ does not have yet; words already there are reused
   - writes book.json, books/_words/words-map.json and the book's line in books/catalog.json
@@ -391,6 +391,14 @@ def split(slug, picture, names):
         print(f'  {name}.png')
 
 
+def keep_hero(folder):
+    """The character sheet, small enough to keep in git, so any maker on any computer can paint the same characters."""
+    src, out = picture_source(folder, 'hero'), folder / 'hero.webp'
+    if src and not (out.exists() and out.stat().st_mtime >= src.stat().st_mtime):
+        run_ffmpeg(['-i', str(src), '-vf', "scale='min(1600,iw)':-2:flags=lanczos", '-frames:v', '1', '-c:v', 'libwebp', '-quality', '88', str(out)])
+        print(f'  character sheet: {out.stat().st_size // 1024} KB')
+
+
 def bake(slug, again):
     folder, story, pages = load_story(slug)
     bank = load_json(WORDS_MAP)
@@ -418,6 +426,7 @@ def bake(slug, again):
 
     count = len(story['pages'])
     make_pictures(folder, count, story.get('coverPage'))
+    keep_hero(folder)
     out_pages = []
     for page in pages:
         mp3 = folder / 'audio' / f'{page["name"]}.mp3'
@@ -475,7 +484,7 @@ def copy_book(slug, source, site):
 
     for old in ('art', 'audio'):
         shutil.rmtree(live / old, ignore_errors=True)
-    for pattern in ('story.json', 'cover.webp', 'art/*.webp', 'audio/*.mp3'):
+    for pattern in ('story.json', 'cover.webp', 'hero.webp', 'art/*.webp', 'audio/*.mp3'):
         for f in made.glob(pattern):
             to = live / f.relative_to(made)
             to.parent.mkdir(parents=True, exist_ok=True)
