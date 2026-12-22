@@ -6,7 +6,8 @@
      seq()               a right step inside a longer puzzle (so quick, correct tapping is not taken for guessing)
      miss(slot), win()   call miss on a wrong go, win once it is solved
      later(fn, ms)       a timer that stops when the puzzle goes · tick(), soft() sounds · busy(on) no idle hint while something runs
-   help(2) makes the right thing glow; solve() does it for him; demo(d) is the pretend finger playing it (d = { go, press, say, wait }). */
+   help(2) makes the right thing glow; solve() does it for him; demo(d) is the pretend finger playing it (d = { go, press, say, wait, bead }, say(words, true) = exactly as they are;
+   bead() after each part, and beads = how many parts it has (1 if it doesn't say)). */
 (function () {
   'use strict';
 
@@ -68,7 +69,7 @@
           // The first look at a clock with hands: the number line 1–12 hops up into a circle
           const svg = box.querySelector('.clock');
           box.classList.add('curling'); A.curl(svg, 0);
-          ctx.intro = (d) => d.say('Here are the hours, 1 to 12. Watch them make a clock.').then(() => new Promise((res) => glide(Object.assign({}, ctx, { still: false }), 5200, (k) => A.curl(svg, k), () => { box.classList.remove('curling'); res(); })));
+          ctx.intro = (d) => d.say('Here are the hours, 1 to 12. They make a clock.').then(() => new Promise((res) => glide(Object.assign({}, ctx, { still: false }), 5200, (k) => A.curl(svg, k), () => { box.classList.remove('curling'); res(); })));
         }
       }
       const c = choices(q, ctx);
@@ -145,9 +146,9 @@
       function choose(i, b) { if (over || !ctx.tap(i)) return; if (i === at) { ctx.seq(); cards.forEach((c) => glow(c.b, false)); put(i, b); } else { wobble(b); ctx.miss(i); } }
       const cur = () => cards.find((c) => c.i === at);
       return {
-        help() { glow(cur().b); },
+        beads: n, help() { glow(cur().b); },
         solve() { const go = () => { if (at < n) { put(at, cur().b); ctx.later(go, 650); } }; go(); },
-        async demo(d) { await d.say(q.tip); while (at < n) { const c = cur(); await d.go(c.b); await d.press(); put(c.i, c.b); if (q.cards[c.i].say) await d.say(q.cards[c.i].say + '.'); await d.wait(350); } }
+        async demo(d) { await d.say(q.tip); while (at < n) { const c = cur(); await d.go(c.b); await d.press(); put(c.i, c.b); if (q.cards[c.i].say) await d.say(q.cards[c.i].say + '.', true); await d.wait(350); d.bead(); } }
       };
     },
 
@@ -314,8 +315,8 @@
       }
       const pair = () => { const a = cards.find((x) => !x.b.disabled && x.side === 0); return a ? [a, cards.find((x) => x.id === a.id && x.side === 1)] : null; };
       return {
-        help() { const p = pair(); if (p) p.forEach((x) => glow(x.b)); }, solve() { const go = () => { const p = pair(); if (p) { join(p[0], p[1]); ctx.later(go, 450); } }; go(); },
-        async demo(d) { await d.say('Tap a card, then the one that goes with it.'); let p; while ((p = pair())) { await d.go(p[0].b); await d.press(); p[0].b.classList.add('sel'); await d.go(p[1].b); await d.press(); join(p[0], p[1]); if (p[0].say) await d.say(p[0].say + '.'); } }
+        beads: q.pairs.length, help() { const p = pair(); if (p) p.forEach((x) => glow(x.b)); }, solve() { const go = () => { const p = pair(); if (p) { join(p[0], p[1]); ctx.later(go, 450); } }; go(); },
+        async demo(d) { await d.say('I tap a card. Then I tap the one that goes with it.'); let p; while ((p = pair())) { await d.go(p[0].b); await d.press(); p[0].b.classList.add('sel'); await d.go(p[1].b); await d.press(); join(p[0], p[1]); if (p[0].say) await d.say(p[0].say + '.', true); d.bead(); } }
       };
     },
 
@@ -354,9 +355,10 @@
       const nextHop = () => { const rest = Math.abs(q.b - t); return q.hops.slice().sort((a, b) => b - a).find((h) => h <= rest); };
       const btnFor = () => (t !== q.b && (q.b - t) * dir > 0 && nextHop() ? bs[q.hops.indexOf(nextHop())] : t === q.b ? done : undo);
       return {
+        beads: (() => { let k = 0, rest = total; while (rest > 0) { const h = q.hops.slice().sort((a, b) => b - a).find((v) => v <= rest); if (!h) break; rest -= h; k++; } return k; })(),
         resize: place, help(n) { if (ask) { ask.help(n); return; } bs.concat(undo || [], done || []).forEach((b) => glow(b, false)); glow(btnFor()); },
         solve() { if ((q.b - t) * dir < 0) { t = q.a; arcs.innerHTML = ''; } const go = () => { if (ask) { ask.solve(); return; } if (over) { ctx.later(go, 200); return; } if (t === q.b) { finish(); return; } hop(nextHop()); ctx.later(go, 650); }; go(); },
-        async demo(d) { await d.say(q.tip); while (t !== q.b) { const h = nextHop(), b = bs[q.hops.indexOf(h)]; await d.go(b); await d.press(); hop(h); await d.wait(650); } if (done) { await d.go(done); await d.press(); finish(); } else if (ask) { await d.say('Now count the hops. ' + q.yes); await ask.demo(d); } await d.wait(600); }
+        async demo(d) { await d.say(q.tip); while (t !== q.b) { const h = nextHop(), b = bs[q.hops.indexOf(h)]; await d.go(b); await d.press(); hop(h); await d.wait(650); d.bead(); } if (done) { await d.go(done); await d.press(); finish(); } else { await d.until(() => ask); await d.say('I count the hops.'); await ask.demo(d); } await d.wait(600); }
       };
     },
 

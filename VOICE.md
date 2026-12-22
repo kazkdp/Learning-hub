@@ -49,7 +49,7 @@ The rules are in `RULES.md` §5. Whoever has the paper hand has the turn: the cu
 | Tallies and Bar Charts | yes | yes |
 | Calculator Studio | yes | yes |
 | UK Coins & Shopping | yes | yes |
-| Time Studio | no | no |
+| Time Studio | yes | yes |
 | Describing Studio | no | no |
 | Reading Detective | no demo | no |
 | Sentence Studio | no | no |
