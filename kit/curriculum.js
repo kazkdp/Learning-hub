@@ -1085,7 +1085,7 @@
       aet: ['aet-indep', 'aet-pfa'],
       feedsInto: [],
       nextChapter: 'Timetables & Measures (Year 4–6)',
-      summary: 'British money for real life: knowing coins, notes and the bank card, having enough, paying with the next pound, a basket, a budget and better buys. Coin sums (counting, exact money, change, money off) are a side path that never holds him back.',
+      summary: 'British money for real life: knowing coins, notes and the bank card, having enough, paying with the next pound, a basket, a budget, better buys, and money you can’t see: the bank, cards, PINs, phones and buying online. Coin sums (counting, exact money, change, money off) are a side path that never holds him back.',
       stages: [
         // the main path: nothing on it needs a sum (Kas, 22 Dec 2026)
         { id: 'match-coin', name: 'Put the coin in its place', skill: 'Matching coins', band: 'eyfs', ukCode: 'EYFS-M-Coin', aet: ['aet-indep'], branch: 'coin-id', homeTip: 'Trace round real coins on paper, then let him put each coin back on its own outline.' },
@@ -1103,8 +1103,16 @@
         { id: 'price-tags', name: 'Read the price tag', skill: 'Reading £ and p', band: 'y3', ukCode: 'DfE-Y3-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-pay', homeTip: 'Read shelf labels together: “£2.05: two pounds and five pence”. Look out for the zero.' },
         { id: 'basket', name: 'Pay for your basket', skill: 'Paying for a basket', band: 'y3', ukCode: 'DfE-Y3-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', encompasses: ['next-pound'], homeTip: 'Use a self-checkout for two things. He scans, reads the total and pays.' },
         { id: 'budget', name: 'Shop with a budget', skill: 'Keeping to a budget', band: 'y4', ukCode: 'DfE-Y4-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'Give him £5 to choose snacks for a film night. Add up on your phone as he chooses.' },
-        { id: 'card', name: 'Pay by card', skill: 'Paying by card', band: 'y5', ukCode: 'DfE-Y5-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-card', encompasses: ['meet-card'], homeTip: 'When you tap your card, show him the balance in your app before and after.' },
         { id: 'best-buy', name: 'Which is the better buy?', skill: 'Better value', band: 'y6', ukCode: 'DfE-Y6-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'Look at the small print on a shelf label: it tells you the price for one, or for 100g. Which is lower?' },
+        // money you can't see: the bank as a see-through jar (Kas, 22 Dec 2026)
+        { id: 'bank-in', name: 'Into the bank', skill: 'Money in the bank', band: 'y3', ukCode: 'DfE-Y3-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-card', homeTip: 'Put some coins in a clear jar and write the total on it. Then cover the jar: is the money still there?' },
+        { id: 'card-jar', name: 'What a card does', skill: 'What a bank card does', band: 'y3', ukCode: 'DfE-Y3-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-card', encompasses: ['meet-card'], homeTip: 'When you pay, say whose money it is: “This is my card, so it spends my money.”' },
+        { id: 'card', name: 'Pay by card', skill: 'Paying by card', band: 'y5', ukCode: 'DfE-Y5-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-card', encompasses: ['card-jar'], homeTip: 'When you tap your card, show him the balance in your app before and after.' },
+        { id: 'card-no', name: 'When the card says no', skill: 'When a card is declined', band: 'y5', ukCode: 'DfE-Y5-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-card', homeTip: 'Talk about a time your card did not work, and what you did. Keep it calm: it happens to everyone.' },
+        { id: 'card-pin', name: 'My secret number', skill: 'Using a PIN', band: 'y5', ukCode: 'DfE-Y5-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-card', homeTip: 'Practise with a pretend PIN at home. Never use his real one, or yours, in the app.' },
+        { id: 'pay-phone', name: 'Pay with a phone or a watch', skill: 'Paying with a phone', band: 'y5', ukCode: 'DfE-Y5-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-card', encompasses: ['card-jar'], homeTip: 'Pay with your phone together, then show him the payment in your bank app.' },
+        { id: 'pay-online', name: 'Buying on a screen', skill: 'Buying online', band: 'y6', ukCode: 'DfE-Y6-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-card', homeTip: 'Look at a game together and find the buttons that cost real money. Agree a rule: always ask first.' },
+        { id: 'bank-check', name: 'Check my money', skill: 'Checking a bank list', band: 'y6', ukCode: 'DfE-Y6-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-card', homeTip: 'Keep three receipts, then find each one in your bank app together.' },
         // coin sums, the side path (side: true): small helpings that never hold the main path up; his place on it is saved under "sums"
         { id: 'count-same', name: 'Count in 2s, 5s and 10s', skill: 'Counting coins', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep'], side: true, branch: 'coin-count', homeTip: 'Drop 2ps, 5ps or 10ps into a jar one at a time and count aloud in 2s, 5s or 10s.' },
         { id: 'count-small', name: 'Count coins to 20p', skill: 'Counting coins', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep'], side: true, branch: 'coin-count', encompasses: ['count-same'], homeTip: 'Always line coins up biggest value first (10p, then 5p, then 2p, then 1p) before counting on.' },
@@ -1119,7 +1127,9 @@
         { id: 'percent-off', name: 'Money off in a sale', skill: 'Money off', band: 'y6', ukCode: 'DfE-Y6-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: true, branch: 'coin-real', homeTip: 'Find a sale sign and work out the new price together. Start with 50% off.' },
         { id: 'trip-one', name: 'Go shopping', skill: 'Going shopping', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: 'trip', branch: 'coin-trip', homeTip: 'Give him a picture list with one thing on it and a few pound coins. Let him find it, pay, and carry it home.' },
         { id: 'trip-pence', name: 'Shop with pounds and pence', skill: 'Going shopping', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: 'trip', branch: 'coin-trip', homeTip: 'Ask him to buy one thing with a price like £2.40. He gives the next pound and takes his change and receipt.' },
-        { id: 'trip-three', name: 'Shop for more things', skill: 'Going shopping', band: 'y4', ukCode: 'DfE-Y4-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: 'trip', branch: 'coin-trip', homeTip: 'Write a list of three things. He adds the prices on a phone calculator before you get to the till, then checks the receipt.' }
+        { id: 'trip-three', name: 'Shop for more things', skill: 'Going shopping', band: 'y4', ukCode: 'DfE-Y4-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: 'trip', branch: 'coin-trip', homeTip: 'Write a list of three things. He adds the prices on a phone calculator before you get to the till, then checks the receipt.' },
+        { id: 'trip-budget', name: 'Stay in your money', skill: 'Going shopping', band: 'y5', ukCode: 'DfE-Y5-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: 'trip', branch: 'coin-trip', homeTip: 'Give him a £10 note and a list that costs a little more. Let him choose what to put back.' },
+        { id: 'trip-surprise', name: 'When something goes wrong', skill: 'Going shopping', band: 'y6', ukCode: 'DfE-Y6-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: 'trip', branch: 'coin-trip', homeTip: 'Before a shopping trip, plan one “what if”: what will you get if it is sold out?' }
       ]
     },
 
@@ -2981,7 +2991,7 @@
   }
 
   var api = {
-    version: 36,
+    version: 37,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
