@@ -638,7 +638,7 @@
       await coach.point(e, tok, null);
       doStep(s, e);
       if (a === 'add') run += Number(v);
-      if (/^(tap|scan|bank|tapcard|tapit|jar|putback|swap)$/.test(a)) await coach.until(() => !S.busy, tok, 3000);
+      if (/^(tap|scan|bank|tapcard|tapit|jar|putback|swap|week|paybill)$/.test(a)) await coach.until(() => !S.busy, tok, 3000);
       if (a === 'tap') { countBank(); await coach.wait(850 * it.answer / 100, tok); }
       await tell(s.run ? s.say : window.CoinWords.step(it, a, a === 'add' ? Number(v) : v, run), s.run ? 160 : 700, tok);
       coach.bead();
@@ -719,7 +719,7 @@
   function endExtras(words) {
     const open = ladder.trip.open() > 0;                    // once trips are open, going shopping is the big button
     $('goShopBtn').hidden = !open; $('goShopBtn').textContent = words ? 'Go shopping again' : 'Go shopping'; $('keepGoingBtn').classList.toggle('lh-btn--primary', !open);
-    $('endBag').innerHTML = S.bought.length ? `<p class="small">${words || 'In your bag today'}</p><div class="bagrow">${S.bought.slice(-8).map((b) => A.thing(b.id)).join('')}</div>` : '';
+    $('endBag').innerHTML = (S.bought.length ? `<p class="small">${words || 'In your bag today'}</p><div class="bagrow">${S.bought.slice(-8).map((b) => A.thing(b.id)).join('')}</div>` : '') + window.CoinHome.slip();
   }
 
   /* ---------- tap, or drag ---------- */
@@ -777,6 +777,8 @@
   row.after(sideRow); sideRow.insertAdjacentHTML('beforebegin', '<p class="gp-label">Coin sums, the side path (3 puzzles in the middle of a sitting; they never hold him back)</p><div class="gp-row"><button type="button" class="gp-btn" id="gpSums"></button></div>');
   const tripRow = document.createElement('div'); tripRow.className = 'gp-row'; tripBtns.forEach((b, i) => { b.textContent = (i + 1) + '. ' + CT.STAGES[i].name; tripRow.appendChild(b); });
   sideRow.after(tripRow); tripRow.insertAdjacentHTML('beforebegin', '<p class="gp-label">Shopping trips (a whole trip each time; they open as he goes along, or when you pick one)</p>');
+  window.CoinHome.setup({ ladder, clink, after: tripRow });
+  $('grownupsBtn').addEventListener('click', window.CoinHome.draw);
   sideBtns.forEach((b) => b.addEventListener('click', drawSums));
   $('goShopBtn').addEventListener('click', () => { coach.hideAllCards(); startTrip(); });
   $('startShopBtn').hidden = !ladder.trip.open();

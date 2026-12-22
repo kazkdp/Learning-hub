@@ -13,12 +13,12 @@
     // the picture list: each thing with a box to tick
     const list = (it, got) => `<div class="mylist"><b>My list</b><ul>${it.list.map((g) => `<li class="${got.includes(g.id) ? 'is-got' : ''}" data-list="${g.id}"><i class="tickbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13 L10 19 L21 5"/></svg></i>${A.thing(g.id)}<span>${name(g.id)}</span></li>`).join('')}</ul></div>`;
     const basketOf = (ids) => T.basket(ids.map((id) => A.thing(id)).join(''));
-    const receipt = (it) => `<span class="receipt"><b>${CT.SHOPS.find((s) => s.id === it.shop).name}</b>${it.list.map((g) => `<span>${name(g.id)}<i>${fm(g.price)}</i></span>`).join('')}<strong>Total<i>${fm(it.price)}</i></strong></span>`;
+    const receipt = (it) => `<span class="receipt"><b>${CT.shopOf(it.shop).name}</b>${it.list.map((g) => `<span>${name(g.id)}<i>${fm(g.price)}</i></span>`).join('')}<strong>Total<i>${fm(it.price)}</i></strong></span>`;
     const things = (it) => it.list.map((g) => A.thing(g.id, 'forsale')).join('');
 
     const DRAW = {
       street(it) {
-        scene.innerHTML = `<div class="street">${it.shops.map((s) => `<button type="button" class="shop" data-act="go" data-v="${s.id}">${T.shopfront(s.id, s.name)}</button>`).join('')}</div>`;
+        scene.innerHTML = `<div class="street n${it.shops.length}">${it.shops.map((s) => `<button type="button" class="shop" data-act="go" data-v="${s.id}">${T.shopfront(s.id, s.name)}</button>`).join('')}</div>`;
         tray.innerHTML = '';
       },
       shelves(it) {
@@ -29,7 +29,7 @@
         scene.innerHTML = `<div class="addup">${it.list.map((g) => `<div class="buy" data-price="${g.id}">${A.thing(g.id)}${A.tag(g.price)}</div>`).join('<span class="plus">+</span>')}</div><div class="aid" id="aid"></div>`;
         tray.innerHTML = '<div class="kp" id="keypad"></div>';
         S.guide = false;
-        S.pad = window.Keypad.create($('keypad'), { skin: (window.Kit && Kit.setting && Kit.setting('calculator:skin')) || 'school', mode: 'basic', keyboard: true,
+        S.pad = window.Keypad.create($('keypad'), { skin: 'green', mode: 'basic', keyboard: true,
           accept: (k) => (S.demo || S.solved || S.paused || G.coach.demo.running || S.it !== it ? null : S.guide ? k === nextKey(it) || null : true),
           sound: () => clink(1200),
           onChange: () => { if (S.it !== it) return; if (!S.demo) armIdle(); mark(it); if (S.guide) glow(it); },
@@ -212,6 +212,10 @@
       if (it.kind === 'enough') {
         if (it.answer) { $('aid').innerHTML = `<p class="note-line">Yes. ${fm(it.have)} is enough.</p>`; G.fit(); return true; }
         if (!it.more.length) { $('aid').innerHTML = `<p class="note-line">${fm(it.have)} is not enough.</p>`; G.fit(); return true; }
+        if (it.by === 'card') {
+          scene.querySelector('.mjar').outerHTML = window.DigitalArt.jar({ from: it.have + it.more[0], see: 2 });
+          $('aid').innerHTML = `<p class="note-line">${fm(it.have)} is not enough. A grown-up puts ${fm(it.more[0])} more in your bank.</p>`; G.fit(); return true;
+        }
         const all = it.coins.concat(it.more);
         $('inpurse').insertAdjacentHTML('beforeend', it.more.map((v) => `<span class="still is-more">${A.coin(v)}</span>`).join(''));
         $('have').textContent = 'You have ' + fm(sum(all));

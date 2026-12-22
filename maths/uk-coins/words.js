@@ -20,6 +20,7 @@
     [R('You have ~\\. Is that ~ or more\\?'), 'Look at your money. Is it more than the price?'],
     [R('It costs ~\\. Tap the card to pay\\.'), 'Tap the card to pay.'],
     [R('Sold out: [^.]*\\. (.*)'), 'It is sold out. $1'], [R('It costs ~\\. Pay with your note\\.'), 'Pay with your note.'],
+    [R('Now is there enough for the .*'), 'Now is there enough for this?'],
     [R('How much did you spend at the .*'), 'How much did you spend there?'],
     [R('It costs ~\\. Is there enough in the bank\\?'), 'Is there enough in the bank?'],
     [R('There is ~ in the bank\\. Is that ~ or more\\?'), 'Look at the money in the bank. Is it more than the price?'],
@@ -56,6 +57,7 @@
   }
 
   var DOING = {
+    inout: 'Does money come in, or does it go out?', save: 'I save one pound each week.', yet: 'I look at the price. Then I look at the bank.', bill: 'I pay the bill first.',
     match: 'I put this coin in its place.', sort: 'I sort the coins.', scale: 'I make the scales level.', more: 'I look for the coin that is worth more.',
     count: 'I count the money.', pay: 'I look at the price. Then I pay.', same: 'I make the same money with different coins.', pound: 'I add coins to make £1.',
     next: 'I count the pounds. Then I give one more.', till: 'I scan my things. Then I pay.', paid: 'I look at the screen.', cardok: 'I look at the price. Then I look at the money in the bank.', change: 'I count up from the price.', enough: 'I look at the price. Then I count my coins.', basket: 'I add the pounds. Then I add the pence.',
@@ -87,6 +89,9 @@
     if (it.kind === 'bytap') return 'I pay another way. That is OK.';
     if (a === 'jar') return 'It spends the money in this bank.';
     if (a === 'key') return v === 'OK' ? 'I press OK.' : '';
+    if (a === 'week') return 'One more week. One more pound.';
+    if (a === 'buyit') return 'Now I have enough. I can buy it.';
+    if (a === 'paybill') return 'I pay the bill.';
     if (it.kind === 'bankin') return 'My money is in the bank.';
     if (it.kind === 'payway') return 'I can tap this one.';
     if (it.why) return it.why;

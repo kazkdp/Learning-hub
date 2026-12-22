@@ -69,6 +69,16 @@
 .stagepic .is-look, .slips.is-look { box-shadow: 0 0 0 4px var(--amber); }
 .pinpad .is-glow { box-shadow: 0 0 0 4px var(--amber); }
 
+/* money in my life */
+.bigthing .thing { width: calc(var(--u) * 34); height: auto; } .jars .bigthing .thing { width: calc(var(--u) * 30); } .jars .buy .thing { width: calc(var(--u) * 26); height: auto; }
+.letter { box-sizing: border-box; width: calc(var(--u) * 34); min-width: 158px; padding: calc(var(--u) * 2.4) calc(var(--u) * 2.6); display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * .8); border-radius: 4px; background: #FFFBEF; box-shadow: var(--paper-lift-high); transform: rotate(-1.5deg); }
+.letter b { font-size: max(1.05rem, calc(var(--u) * 3.4)); } .letter .thing { width: calc(var(--u) * 15); height: auto; } .letter span { display: flex; justify-content: space-between; align-items: baseline; width: 100%; border-top: 2px dashed #DCCFB8; padding-top: 4px; font-weight: 600; font-size: max(1rem, calc(var(--u) * 2.8)); } .letter i { font-style: normal; font-weight: 700; font-size: 1.5em; } .letter small { font-size: max(.95rem, calc(var(--u) * 2.4)); }
+.sdots { display: flex; justify-content: center; gap: 10px; margin-top: 10px; } .sdots i { width: 22px; height: 22px; border-radius: 50%; background: var(--paper-tray); box-shadow: var(--paper-dug); } .sdots i.on { background: #DCB95C; box-shadow: var(--paper-lift); }
+.week { padding: 6px 16px 8px; border-radius: 8px; background: var(--paper-card); box-shadow: var(--paper-lift); font-weight: 700; font-size: 1.2rem; white-space: nowrap; } .buy.is-mine { filter: drop-shadow(0 0 0 var(--paper-yes)); transform: translateY(-6px) scale(1.06); transition: transform .5s; }
+
+@media (max-width: 700px) { .saving .mjar.one { width: calc(var(--u) * 34); } body[data-kind="save"] #tray .purse.own { --mm: 2.4px; } }
+body[data-kind="save"] #tray .purse.own { flex-direction: row; justify-content: center; gap: 28px; padding: 10px 22px; }
+
 /* the shopping trip, levels 4 and 5 */
 .moneyscene.backs { gap: 3cqw; padding-left: 2cqw; padding-right: 2cqw; } .backs .thing { width: min(22cqw, 40cqh); } .backb { border: 0; font: inherit; color: inherit; padding: 12px 16px; border-radius: 14px; background: var(--paper-card); box-shadow: var(--paper-lift); cursor: pointer; } .backb.is-taken { opacity: .25; } .backb.is-gone { opacity: .5; }
 .tally { display: flex; flex-direction: column; gap: 12px; padding: 16px 22px 18px; border-radius: 12px; background: #FFFBEF; box-shadow: var(--paper-lift); font-weight: 600; font-size: 1.25rem; } .tally span { display: flex; justify-content: space-between; align-items: baseline; gap: 22px; } .tally b { font-size: 1.9rem; } .tally .is-over { color: #A63A2A; } .tally .is-ok { color: #2E6B45; }
