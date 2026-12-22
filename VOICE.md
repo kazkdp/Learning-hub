@@ -42,7 +42,7 @@ The rules are in `RULES.md` §5. Whoever has the paper hand has the turn: the cu
 | App | New "Watch me" | Ollie's voice |
 |---|---|---|
 | Addition | yes | yes |
-| Taking Away | no | no |
+| Taking Away | yes | yes |
 | More or Less | no | no |
 | Place Value & Bar Models | no | no |
 | Patterns | no | no |
