@@ -1,0 +1,7 @@
+/* Who Ate the Cake?: small changes to Picture view, this book only. What each variable does is at the top of ../picture.css. */
+#book[data-view="picture"][data-book="who-ate-the-cake"] { --paper: #FBF2DC; --ink: #8C352D; }
+
+/* 5: Dot's whole basket shows */
+#book[data-view="picture"][data-book="who-ate-the-cake"] .spread[data-format="wide"][data-page="5"][data-layout="sky"] { --y: 7%; }
+/* 12: everyone at the table, with the hen in the doorway */
+#book[data-view="picture"][data-book="who-ate-the-cake"] .spread[data-format="wide"][data-page="12"][data-layout="centre"] { --w: 54%; --x: 23%; --fit: contain; --copy-w: 20%; --copy-x: 3%; --fade: linear-gradient(90deg, #0000, #000 7%, #000 93%, #0000), linear-gradient(0deg, #0000 13%, #000 23%, #000 77%, #0000 87%); }

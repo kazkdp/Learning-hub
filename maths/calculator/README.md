@@ -2,7 +2,7 @@
 
 Teaches a child to use a calculator and to check what it says (version 2, Kas's plan, 22 Dec 2026). It teaches the tool, not the maths: every sum is acted out, so nobody needs to know their times tables first.
 
-`calculator.html` is the front page: pick one of four calculators and open a chapter. (Kas took the free calculator off it, 22 Dec 2026.) `calculator.html?ch=keys` is a chapter. Each chapter has its own ladder, its own line in the Parent Report and its own saved record (`maths/calculator/keys.html`), and they open in any order.
+`calculator.html` is the front page: the chapters. 🔒 Kas, 22 Dec 2026: no free calculator, and no choosing a calculator: it is always the green one. (The two in "The 2 + 3 × 4 test" and in the % demo are pictures of two different machines.) `calculator.html?ch=keys` is a chapter. Each chapter has its own ladder, its own line in the Parent Report and its own saved record (`maths/calculator/keys.html`), and they open in any order.
 
 | Chapter | Stages |
 |---|---|
@@ -13,7 +13,7 @@ Teaches a child to use a calculator and to check what it says (version 2, Kas's 
 
 | File | What it does |
 |---|---|
-| `kit/keypad.js`, `kit/keypad.css`, `kit/calc.js` | The calculator: keys, screen, the line showing the sum, four looks, and what each key does. Shared with other apps, so a change here reaches them. |
+| `kit/keypad.js`, `kit/keypad.css`, `kit/calc.js` | The calculator: keys, screen, the line showing the sum, and what each key does. Shared with other apps, so a change here reaches them. |
 | `puzzles.js`, `ch-*.js` | The puzzles, one file per chapter. |
 | `dots.js`, `scenes.js` | The pictures: counters, and paper cut-outs (door, bus, till, cars, number line). |
 | `words.js` | What Ollie says. The screen shows the whole instruction; out loud it is short. |

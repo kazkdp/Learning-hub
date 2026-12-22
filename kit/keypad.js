@@ -4,7 +4,7 @@
    kit/guard.js must never be used in here.
 
      const pad = Keypad.create(element, {
-       skin: 'school',              // Keypad.SKINS: school, phone, green, classic (classic has the square numbers of an old screen)
+       skin: 'green',               // Keypad.SKINS: green, phone, classic. 🔒 Kas: a child's calculator is the green one (classic has the square numbers of an old screen)
        mode: 'basic',               // 'basic' works left to right, 'phone' does × ÷ first and has brackets (see calc.js)
        keyboard: true,              // the computer's number keys work too
        sound: (key) => {},          // a click, if the page wants one
@@ -23,7 +23,7 @@
 (function () {
   'use strict';
   const SKINS = {
-    school: { name: 'School blue', id: 'school' }, phone: { name: 'Phone', id: 'phone' },
+    phone: { name: 'Phone', id: 'phone' },
     green: { name: 'Soft green', id: 'green' }, classic: { name: 'Old-style', id: 'classic' }
   };
   const ROWS = [['C', '⌫', '÷'], ['7', '8', '9', '×'], ['4', '5', '6', '−'], ['1', '2', '3', '+'], ['0', '.', '=']];
@@ -55,7 +55,7 @@
 
   function create(el, o) {
     o = o || {};
-    let calc = CalcLogic.create({ mode: o.mode }), skin = SKINS[o.skin] ? o.skin : 'school';
+    let calc = CalcLogic.create({ mode: o.mode }), skin = SKINS[o.skin] ? o.skin : 'green';
     let only = null, more = null, sign = false, off = [], locked = false, touched = 0;
     el.classList.add('kp');
     el.innerHTML = '<div class="kp-top" aria-hidden="true"><span class="kp-solar"><i></i><i></i><i></i><i></i></span></div>' +
@@ -124,7 +124,7 @@
       lock: (on) => { locked = !!on; el.classList.toggle('is-resting', locked); },
       glow: (k) => { keys.querySelectorAll('.is-glow').forEach((e) => e.classList.remove('is-glow')); const e = k && keyEl(k); if (e) e.classList.add('is-glow'); },
       mode: (m) => { if (m === undefined) return calc.mode; calc = CalcLogic.create({ mode: m }); draw(); },
-      skin: (name) => { if (name === undefined) return skin; skin = SKINS[name] ? name : 'school'; el.dataset.skin = skin; draw(); }
+      skin: (name) => { if (name === undefined) return skin; skin = SKINS[name] ? name : 'green'; el.dataset.skin = skin; draw(); }
     };
     drawKeys(); pad.skin(skin);
     return pad;

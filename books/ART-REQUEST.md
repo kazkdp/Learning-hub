@@ -13,14 +13,14 @@ Paint with your built-in image generation (in Antigravity, Nano Banana). Don't d
 2. **No separate cover.** `coverPage` in `story.json` says which page is the cover too.
 3. **One character sheet for a whole series.** Save it as `raw/hero.png` in the first book. `bake` keeps a small copy, `hero.webp`, in git, so use that in every later book with the same characters.
 4. **Four pages in one picture** (Antigravity), to save credits. Ask for one landscape picture, as large as your tool makes, holding four separate 4:3 scenes in a 2×2 layout: equal sizes, meeting exactly at the middle lines, with no borders, gaps or labels, and nothing crossing from one scene into the next. Save it as `raw/grid-1.png` and cut it with `python3 tools/bake-book.py split <slug> grid-1.png p01 p02 p03 p04`. If the tool says a scene is too small, paint those pages one at a time. ChatGPT paints one page at a time anyway.
+   **Use grids for the small layouts only** (`inset`, `inset-right`, `classic`): a quarter of a grid is too small to fill an opening without blurring. Paint each page with a larger layout on its own.
 
 ## How to paint a book
 
-1. **Read all of `story.json`:** the pages, `look` (the style and who everyone is) and `pictures` (what each picture shows).
+1. **Read all of `story.json`:** the pages, `look` (the style and who everyone is) `pictures` (what each picture shows) and `layouts` (where the words will go: see "Choosing a layout" in `HOW-TO-MAKE-A-BOOK.md`).
 2. **New characters: paint `hero.png` first.** Everyone in the book side by side on plain cream, whole bodies, in the clothes they wear all the way through. Skip this if the series already has a `hero.webp`.
-3. **Paint the first grid.** Give `hero.png` and the closest finished pictures as references. In the request, describe each scene in full, and say what must stay the same in all four.
-4. **Cut it and look at each picture next to its words.** Then carry on: there is no need to stop and ask Kas between pictures.
-5. **Paint the other grids**, giving `hero.png` and the grid before as references every time.
+3. **Paint the pages.** Give `hero.png` and the closest finished pictures as references every time. In the request, describe the scene in full, what must stay the same, and which part stays plain for the words.
+4. **Look at each picture next to its words.** Then carry on: there is no need to stop and ask Kas between pictures.
 
 ## Mistakes to avoid (they happened in the first book)
 
@@ -34,7 +34,9 @@ Paint with your built-in image generation (in Antigravity, Nano Banana). Don't d
 - Soft watercolour and pencil on warm cream paper. Calm, muted colours, soft light, and a real storybook quality: hand-painted, never glossy, never 3D, never cartoon clip art.
 - Few things in it and plenty of empty space. One clear thing to look at.
 - Faces and hands show the feeling quietly. Nothing frightening.
-- Keep everything that matters away from the left and right edges: a laptop trims a little off both sides.
+- The reader softens the edges into the paper, so keep everything that matters away from all four edges. Make the background fade to plain warm cream (about #FBF1DE) towards them.
+- **Leave the words their space**, as plain cream or very pale: for `right` the left edge, for `left` the right edge, for `corner-right` the top left, for `corner-left` the top right, for `centre` both sides, for `sky` the top third.
+- In `centre` and `sky` the fold of the book runs down the middle: keep a face or a small clue a little to one side of it.
 - The page that is also the cover keeps its top third plain, because the title is printed there.
 - **No letters, words or numbers anywhere**, not even on signs, books or clothes.
 

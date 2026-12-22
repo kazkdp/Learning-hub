@@ -18,6 +18,18 @@
     "Pip slid into the basket. Snug! His paws were warm. His tummy was warm.",
     "It was cold outside. It was cosy inside. Good night, Pip."
   ],
+  "layouts": [
+    "inset-right",
+    "inset",
+    "inset-right",
+    "corner-left",
+    "inset",
+    "inset-right",
+    "inset",
+    "corner-left",
+    "right",
+    "left"
+  ],
   "talk": {
     "order": [
       2,

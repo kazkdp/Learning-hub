@@ -23,7 +23,7 @@
       line: 'Your whole body is made of cells. Cells are very tiny: too small to see with your eyes alone. You need a microscope to see them.',
       steps: [
         { note: 'What is a cell?', mix: [{ k: 'choose', bank: 'tiny', n: 2 }] },
-        { note: 'A cell up close', mix: [{ k: 'choose', bank: 'tiny', n: 3 }, { k: 'tap', pool: ['nucleus', 'cellMembrane'], n: 2, views: CV }] },
+        { note: 'What you need to see a cell', mix: [{ k: 'choose', bank: 'tiny', n: 3 }] },
       ] },
     { id: 'parts', name: 'The parts of a cell', short: 'Parts', band: 'y7', skill: 'The parts of a cell',
       line: 'A human cell has a thin edge called the cell membrane. Inside is a jelly called the cytoplasm. The nucleus controls the cell. The mitochondria release energy.',

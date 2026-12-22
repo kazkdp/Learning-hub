@@ -548,7 +548,7 @@
     const where = (e) => { const r = track.getBoundingClientRect(); return ((e.clientX - r.left) / r.width * 100 - L0) / LW * (n - 1); };
     track.addEventListener('pointerdown', (e) => { if (!L.open || held !== null) return; held = e.pointerId; from = k; track.setPointerCapture(held); track.classList.add('is-held'); set(where(e)); });
     track.addEventListener('pointermove', (e) => { if (e.pointerId === held) set(where(e)); });
-    const up = (e) => { if (e.pointerId !== held) return; held = null; track.classList.remove('is-held'); set(k); if (o.stop) o.stop(ids[k], ids[from]); };
+    const up = (e) => { if (e.pointerId !== held) return; held = null; track.classList.remove('is-held'); if (e.type === 'pointercancel') { set(from); return; } set(k); if (o.stop) o.stop(ids[k], ids[from]); };
     track.addEventListener('pointerup', up); track.addEventListener('pointercancel', up);
     set(k);
     return L;
@@ -570,12 +570,14 @@
     turnAt = { from: mid(life.knob), to: mid(goal) };
     speak(b.ask);
     const ok = await new Promise((res) => {
-      const chk = setInterval(() => { if (!live(my)) { clearInterval(chk); res(false); } }, 300);
-      const idle = setInterval(() => { goal.classList.add('hint'); speak(b.ask); }, 9000);
+      const idle = BodyPacing.watch(root, [{ ms: 12000, run: () => goal.classList.add('hint') }]);
+      const finish = ok => { clearInterval(chk); idle.stop(); res(ok); };
+      const chk = setInterval(() => { if (!live(my)) finish(false); }, 300);
       life.open = true;
-      life.let = (id) => { if (id !== b.slideTo) { goal.classList.add('hint'); return; } clearInterval(chk); clearInterval(idle); life.open = false; goal.classList.remove('hint'); good(); res(live(my)); };
-      const stopIdle = () => clearInterval(idle); goal.closest('.life-track').addEventListener('pointerdown', stopIdle, { once: true });
-      const gone = setInterval(() => { if (!live(my)) { clearInterval(idle); clearInterval(gone); } else if (!life.open) clearInterval(gone); }, 300);
+      life.let = id => {
+        if (id !== b.slideTo) { goal.classList.add('hint'); return; }
+        life.open = false; goal.classList.remove('hint'); good(); finish(live(my));
+      };
     });
     t.remove();
     return ok && (b.then ? say(b.then) : wait(600));
@@ -782,18 +784,27 @@
 
   /* ---------- his turn: one thing to do, and only that can be pressed ----------
      Every kind has the same shape: the amber card and the chime; the right tap (or drag) is followed by a chime and a
-     green glow; a miss is never "wrong". After a miss, or 8 seconds with nothing tapped, the answer glows and the
-     words are said again. With { watch: true } the pretend finger does it instead, under the blue "Watch me" card. */
+     green glow. Offer the words once after a pause, then a visual clue. */
   const spot = (e) => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / K, (e.clientY - r.top) / K]; };
-  function waitFor(test, help) {
+  function waitFor(test, help, options) {
     const my = run;
-    return new Promise((res) => {
-      let idle = 0;
-      const arm = () => { clearTimeout(idle); idle = setTimeout(() => { if (live(my)) { help(); arm(); } }, 8000); };
-      const done = (v) => { root.onpointerdown = null; clearInterval(chk); clearTimeout(idle); res(v); };
+    return new Promise(res => {
+      const steps = [];
+      if (options) steps.push({ ms: 5000, run: () => { if (live(my)) speak(options); } });
+      steps.push({ ms: 10000, run: () => { if (live(my)) help(); } });
+      const idle = BodyPacing.watch(root, steps);
+      const done = v => {
+        if (root.onpointerdown === tap) root.onpointerdown = null;
+        clearInterval(chk); idle.stop(); res(v);
+      };
       const chk = setInterval(() => { if (!live(my)) done(false); }, 300);
-      root.onpointerdown = (e) => { const v = test(e); if (v) done(v); else { help(); arm(); } };
-      arm();
+      function tap(e) {
+        if (!live(my)) return;
+        const v = test(e);
+        if (v) { BodyPacing.hush(); done(v); }
+        else { idle.stop(); help(); }
+      }
+      root.onpointerdown = tap;
     });
   }
   // The pretend finger: comes in from below, goes to a place, presses once.
@@ -829,8 +840,8 @@
     }
     const t = turnCard(b.ask);
     turnAt = { to: a.at };
-    speak(a.voice || b.ask);
-    const ok = await waitFor(a.test, () => { a.help(); speak(a.voice || b.ask); });
+    speak(b.ask);
+    const ok = await waitFor(a.test, a.help, a.options);
     t.remove();
     if (!ok) return false;
     a.done();
@@ -855,7 +866,7 @@
     if (b.at != null) await m.to({ x: b.at * W }, 900, ease, 40);
     return b.then ? say(b.then) : true;
   }
-  // Pick a word: two or three paper words, all read out; the wrong one greys out.
+  // Pick a word: two or three paper words, read after a pause; the wrong one greys out.
   async function pickWord(b) {
     const x = LAY === TALL ? W - 130 : W * 0.8, last = (b.words.length - 1) * 120;
     // clear of the name tags on that side, as near the middle of the page as it can be
@@ -870,7 +881,7 @@
     });
     const right = tags.find((d) => d.dataset.word === b.answer);
     const ok = await doOne(b, {
-      at: [x, y0 + b.words.indexOf(b.answer) * 120], voice: (b.ask || '') + ' ' + b.words.join(', or ') + '?',
+      at: [x, y0 + b.words.indexOf(b.answer) * 120], options: b.words.join(', or ') + '?',
       test: (e) => { const d = e.target.closest && e.target.closest('.th-word'); if (d && d !== right) d.classList.add('greyed'); return d === right; },
       help: () => right.classList.add('hint'), done: () => { right.classList.add('right'); good(); },
     });
@@ -890,11 +901,24 @@
     const ring = o.zone || ringAt(target[0], target[1], 46);
     m.el.classList.add('grab');
     return new Promise((res) => {
-      let drag = null, done = false;
-      const finish = (ok) => { if (done) return; done = true; clearInterval(check); m.el.classList.remove('grab'); m.el.onpointerdown = m.el.onpointermove = m.el.onpointerup = m.el.onpointercancel = null; if (o.zone) ring.classList.remove('glow'); else ring.remove(); res(ok); };
+      let drag = null, done = false, selected = false, placing = false;
+      async function place() {
+        if (done || placing || !live(my)) return;
+        placing = true;
+        if (window.Kit && Kit.chime) Kit.chime();
+        await o.placed();
+        finish(live(my));
+      }
+      const tapToPlace = e => {
+        if (!selected || drag || placing || !live(my)) return;
+        const [x, y] = spot(e);
+        if (Math.hypot(x - target[0], y - target[1]) < (o.near || 110)) place();
+      };
+      root.addEventListener('pointerdown', tapToPlace);
+      const finish = (ok) => { if (done) return; done = true; root.removeEventListener('pointerdown', tapToPlace); clearInterval(check); m.el.classList.remove('grab'); m.el.onpointerdown = m.el.onpointermove = m.el.onpointerup = m.el.onpointercancel = null; if (o.zone) ring.classList.remove('glow'); else ring.remove(); res(ok); };
       const check = setInterval(() => { if (!live(my)) finish(false); }, 300);
       m.el.onpointerdown = (e) => {
-        if (drag || done) return;
+        if (drag || done || placing) return;
         e.preventDefault();
         const p = spot(e);
         drag = { dx: m.x - p[0], dy: m.y - p[1], id: e.pointerId };
@@ -905,13 +929,12 @@
       m.el.onpointerup = m.el.onpointercancel = async (e) => {
         if (!drag || e.pointerId !== drag.id) return;
         drag = null;
-        if (Math.hypot(m.x - target[0], m.y - target[1]) < (o.near || 110)) {
-          if (window.Kit && Kit.chime) Kit.chime();
-          await o.placed();
-          finish(live(my));
+        selected = e.type !== 'pointercancel';
+        if (selected && Math.hypot(m.x - target[0], m.y - target[1]) < (o.near || 110)) {
+          await place();
         } else {
-          await m.to(Object.assign({ lift: 0 }, home), 520, ease, 40);
-          ring.classList.add('glow');
+          await m.to(Object.assign({ lift: 0 }, home), 300, ease, 40);
+          if (!placing && !done && selected) ring.classList.add('glow');
         }
       };
     });
@@ -1040,7 +1063,8 @@
       const s = scenes[ch][st];
       (s.beats || []).forEach((b) => {
         ['say', 'move', 'then', 'out'].forEach((k) => { if (b[k]) out.push(b[k]); });
-        if (b.ask) out.push(b.ask + (b.words ? ' ' + b.words.join(', or ') + '?' : ''));
+        if (b.ask) out.push(b.ask);
+        if (b.words) out.push(b.words.join(', or ') + '?');
         Object.keys(b.says || {}).forEach((k) => out.push(b.says[k]));
       });
       out.push(s.end || s.turn || 'Your turn!');

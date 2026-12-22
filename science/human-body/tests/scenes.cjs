@@ -1,0 +1,107 @@
+// Integration of the real chapter, theatre and ladder with a simulated speech engine.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const url = process.env.BODY_URL || 'http://127.0.0.1:8765/science/human-body.html';
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1366, height: 650 }, reducedMotion: 'reduce' });
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.stack));
+    await page.clock.install({ time: new Date('2026-10-02T12:00:00Z') });
+    await page.clock.pauseAt(new Date('2026-10-02T12:00:03Z'));
+    const wait = ms => page.clock.runFor(ms);
+    await page.goto(url + '?ch=outside');
+    await page.evaluate(() => {
+      window.lines = [];
+      Kit.speak = (line, opts) => { lines.push(line); opts?.onend?.(); };
+      const g = myBodyGame;
+      g.coach.hideAllCards(); g.S.started = true;
+      g.ladder.moveTo(6);
+      for (let i = 1; i <= 6; i++) g.ladder.shown({ card:'new', stage:i });
+      Object.assign(g.ladder.state, { step: 2, topCount: 4, topHist: [1,1,1,1], sinceReview: 3 });
+      g.next();
+    });
+    await wait(1200);
+    const click = async selector => {
+      const r = await page.locator(selector).first().boundingBox();
+      assert(r, selector); await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
+    };
+    for (const id of await page.evaluate(() => myBodyGame.current.labels.map(l => l.id))) {
+      await click('#cards [data-id="'+id+'"]'); await click('.dot[data-part="'+id+'"] .dot-mark'); await wait(1500);
+    }
+    await wait(35000);
+    const hand = await page.evaluate(() => ({ lines, turn: Theatre.turnAt, stage: myBodyGame.ladder.stage }));
+    assert.equal(hand.stage, 7); assert(hand.turn?.to);
+    assert(hand.lines.includes('This is my wrist.'));
+    assert.equal(hand.lines.filter(t => t === 'Tap my thumb.').length, 1);
+    await page.mouse.click(...hand.turn.to);
+    await wait(5500);
+    const first = await page.evaluate(() => [myBodyGame.current.target, myBodyGame.S.plan.stage, myBodyGame.S.plan.step, Theatre.playing]);
+    assert.deepEqual(first, ['thumb',7,0,false]);
+    console.log('Stage 6 completion → hand teaching → thumb first');
+    await page.evaluate(() => {
+      window.lines = [];
+      Theatre.play(BodyScenes.outside.name);
+    });
+    for (let i = 0; i < 50 && !(await page.evaluate(() => lines.includes('What is it called?'))); i++) await wait(500);
+    assert.equal(await page.evaluate(() => lines.at(-1)), 'What is it called?');
+    await page.mouse.move(500, 200);
+    await wait(4600);
+    assert.equal(await page.evaluate(() => lines.at(-1)), 'What is it called?');
+    await wait(600);
+    assert.equal(await page.evaluate(() => lines.at(-1)), 'arm, or leg?');
+    await wait(30000);
+    assert.equal(await page.evaluate(() => lines.filter(t => t === 'arm, or leg?').length), 1);
+    await click('.th-word[data-word="leg"]');
+    await wait(8000); assert.equal(await page.evaluate(() => Theatre.playing), false);
+    console.log('Scene choices wait for inactivity and speak just once');
+    await page.evaluate(() => {
+      window.lines = [];
+      const g = myBodyGame;
+      g.ladder.restart(); g.ladder.moveTo(6); g.next();
+    });
+    await wait(24000);
+    const move = await page.evaluate(() => Theatre.turnAt);
+    await page.mouse.click(...move.from); await wait(600); await page.mouse.click(...move.to);
+    await wait(7000); assert.equal(await page.evaluate(() => Theatre.playing), false);
+    assert.equal(await page.evaluate(() => myBodyGame.current.kind), 'label');
+    assert.equal(await page.evaluate(() => lines.some(t => t.startsWith('Drag each name'))), false);
+    await click('#hearQuestion');
+    assert.equal(await page.evaluate(() => lines.filter(t => t.startsWith('Drag each name')).length), 1);
+    console.log('Two taps complete the teaching drag, full instructions only on request');
+    await page.evaluate(() => { myBodyGame.S.paused = true; });
+    const scenes = await page.evaluate(() =>
+      Object.entries(BodyScenes).flatMap(([ch, scenes]) => Object.keys(scenes).map(k => [ch, k])));
+    // Exercise each complete animation and its interactive turns in isolation.
+    for (const pair of scenes) {
+      await page.evaluate(([ch, key]) => {
+        window.complete = null;
+        Theatre.play(BodyScenes[ch][key], { clothed: ch === 'outside' }).then(result => { window.complete = result; });
+      }, pair);
+      let completed = false;
+      for (let tries = 0; tries < 25; tries++) {
+        // WebP pose decoding runs in real time even with an accelerated lesson clock.
+        if (await page.evaluate(([ch, key]) => BodyScenes[ch][key].beats.some(b => b.pose), pair)) await page.waitForTimeout(80);
+        await wait(12000);
+        const state = await page.evaluate(() => ({
+          done: window.complete, turn: document.querySelector('.th-turn:not(.th-watch)') && Theatre.turnAt
+        }));
+        if (state.done) { completed = true; break; }
+        if (!state.turn) continue;
+        if (state.turn.from) {
+          await page.mouse.move(...state.turn.from); await page.mouse.down();
+          await wait(300);
+          await page.mouse.move(...state.turn.to, { steps: 6 }); await page.mouse.up();
+        } else await page.mouse.click(...state.turn.to);
+      }
+      if (!completed) {
+        errors.push(pair);
+        await page.screenshot({ path: '/tmp/body-scene-' + pair.join('-') + '.png' });
+        console.log('Incomplete', pair);
+      }
+    }
+    console.log('Checked', scenes.length, 'teaching scenes');
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exitCode = 1; });

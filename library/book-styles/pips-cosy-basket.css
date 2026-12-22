@@ -1,0 +1,10 @@
+/* Pip's Cosy Basket: small changes to Picture view, this book only. What each variable does is at the top of ../picture.css. */
+#book[data-view="picture"][data-book="pips-cosy-basket"] { --paper: #F9ECD8; --ink: #6E4128; }
+
+/* 4, 8: Pip and the basket a little smaller beside the words */
+#book[data-view="picture"][data-book="pips-cosy-basket"] .spread[data-format="wide"][data-page="4"][data-layout="corner-left"],
+#book[data-view="picture"][data-book="pips-cosy-basket"] .spread[data-format="wide"][data-page="8"][data-layout="corner-left"] { --w: 75%; --copy-w: 34%; --fade: linear-gradient(-90deg, #0000, #000 25%); }
+/* 10: bedtime, so the paper is night blue */
+#book[data-view="picture"][data-book="pips-cosy-basket"] .spread[data-page="10"] { --paper: #243948; --ink: #FFDB95; --text: #FFF4DE; }
+#book[data-view="picture"][data-book="pips-cosy-basket"] .spread[data-format="wide"][data-page="10"][data-layout="left"] { --copy-w: 34%; --fade: linear-gradient(90deg, #000 50%, #0000 94%); }
+#book[data-view="picture"][data-book="pips-cosy-basket"] .spread[data-page="10"] .foot { color: var(--text); }
