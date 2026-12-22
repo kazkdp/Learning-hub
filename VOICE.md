@@ -43,7 +43,7 @@ The rules are in `RULES.md` §5. Whoever has the paper hand has the turn: the cu
 |---|---|---|
 | Addition | yes | yes |
 | Taking Away | yes | yes |
-| More or Less | no | no |
+| More or Less | yes | yes |
 | Place Value & Bar Models | no | no |
 | Patterns | no | no |
 | Tallies and Bar Charts | no | no |
