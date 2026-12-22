@@ -29,12 +29,8 @@ Several AI agents work here at the same time, usually on different games. These 
 | Where each game sits in the UK curriculum and how to register it | `CURRICULUM-BLUEPRINT.md` |
 | Where the hub is going, what's decided, known gaps | `ROADMAP.md` |
 | What each file and page is | `README.md` |
-<<<<<<< HEAD
-| Story Time question files · Library books | `story-time/AI-INSTRUCTIONS.md` · `books/LIBRARY-RULES.md` and `books/HOW-TO-MAKE-A-BOOK.md` |
-=======
 | What an app says out loud, recording Ollie's voice, the new "Watch me" | `VOICE.md` · lines waiting: `VOICE-TO-RECORD.md` |
-| Story Time question files · Library books | `story-time/AI-INSTRUCTIONS.md` · `books/LIBRARY-RULES.md` |
->>>>>>> origin/main
+| Story Time question files · Library books | `story-time/AI-INSTRUCTIONS.md` · `books/LIBRARY-RULES.md` and `books/HOW-TO-MAKE-A-BOOK.md` |
 
 Each rule lives in one of those files only. Don't copy rules here or into a game. `node tools/check-docs.mjs` (part of `check-all`) fails if a rule file names a file that doesn't exist.
 
