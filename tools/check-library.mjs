@@ -36,7 +36,7 @@ function checkPicture(path) {
   if (!existsSync(path)) return 0;
   const size = webpSize(path);
   if (!size) problems.push(`${path} is not a WebP picture`);
-  else if (size[0] < 1000 || size[0] > 1600) problems.push(`${path} is ${size[0]} pixels wide; book pictures are 1152 wide (1000 to 1600 is allowed)`);
+  else if (size[0] < 500 || size[0] > 1600) problems.push(`${path} is ${size[0]} pixels wide; book pictures are 500 to 1600 pixels wide (1152 full page, ~530 from a 2x2 grid)`);
   return checkSize(path, 'picture');
 }
 

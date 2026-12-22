@@ -7,6 +7,7 @@
    straight into speakOut(), say(), speak() and tell(). A line with numbers or names filled in (`I need ${n}.`) counts as
    recorded when at least one recorded line fits it, and words passed on in a variable can't be seen: note those by hand. */
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 
 const norm = (t) => String(t).replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -27,22 +28,30 @@ for (const f of fs.readdirSync(LISTS).filter((n) => n.endsWith('.json'))) {
 
 const pages = fs.readdirSync('.', { withFileTypes: true }).filter((d) => d.isDirectory() && !/^(\.|node_modules)/.test(d.name))
   .flatMap((d) => fs.readdirSync(d.name).filter((n) => n.endsWith('.html')).map((n) => `${d.name}/${n}`));
+// An app's own folder: beside the "out" folder of its list of lines, else named after the page
+function ownFolder(page, dir) {
+  const name = path.posix.basename(page, '.html'), list = `${LISTS}/${name}.json`;
+  return fs.existsSync(list) ? path.posix.dirname(path.posix.normalize(JSON.parse(read(list)).out)) : path.posix.join(dir, name);
+}
 let count = 0;
 for (const page of pages) {
   const html = read(page);
   if (!/<html[^>]*\sdata-voice="ollie"/.test(html)) continue;
   count++;
-  const dir = path.posix.dirname(page), own = path.posix.join(dir, path.posix.basename(page, '.html'));
+  const dir = path.posix.dirname(page), own = ownFolder(page, dir);
   const has = new Set([...(recorded['kit/audio/ollie'] || []), ...(recorded[own + '/audio'] || [])].map(bare));
   const scripts = [html, ...(fs.existsSync(own) ? fs.readdirSync(own).filter((n) => n.endsWith('.js')).map((n) => read(`${own}/${n}`)) : [])];
   const missing = new Set();
+  // An app with a words.js says some lines in a shorter form: those are not this checker's to judge
+  const words = fs.existsSync(`${own}/words.js`) ? createRequire(import.meta.url)(path.resolve(own, 'words.js')) : null;
+  const short = (t) => { if (!words || !words.spoken) return false; const x = t.replace(/\$\{[^}]*\}/g, '9p'); return [x, x + '.'].some((y) => { const z = words.spoken(y); return z !== y && (!z || has.has(bare(z))); }); };
   for (const code of scripts) {
     for (const [, , text, plus] of code.matchAll(/\b(?:speakOut|say|speak|tell)\(\s*(['"`])((?:\\.|(?!\1)[^\\])*)\1\s*(\+?)/g)) {
-      const words = (plus ? text + '${x}' : text).replace(/\\(.)/g, '$1');
-      if (!/[a-z]/i.test(words)) continue;
-      if (!words.includes('${')) { if (!has.has(bare(words))) missing.add(words); continue; }
-      const parts = bare(words).split(/\$\{[^}]*\}/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-      if (![...has].some((h) => new RegExp('^' + parts.join('.+') + '$').test(h))) missing.add(words);
+      const line = (plus ? text + '${x}' : text).replace(/\\(.)/g, '$1');
+      if (!/[a-z]/i.test(line) || short(line)) continue;
+      if (!line.includes('${')) { if (!has.has(bare(line))) missing.add(line); continue; }
+      const parts = bare(line).split(/\$\{[^}]*\}/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      if (![...has].some((h) => new RegExp('^' + parts.join('.+') + '$').test(h))) missing.add(line);
     }
   }
   const list = `${LISTS}/${path.posix.basename(page, '.html')}.json`;

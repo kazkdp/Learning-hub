@@ -11,9 +11,9 @@
     { id: 'clear', name: 'Clear the tray', line: 'Make the same amount again and again', from: 8, pic: () => A.pic('moneybox', 'tillpic') },
     { id: 'shop', name: 'Be the shopkeeper', line: 'Check the money', from: 9, pic: () => A.pic('till', 'tillpic') }
   ];
-  function say(t) { $('playSay').textContent = t; X.coach.say(t); }
+  function say(t) { $('playSay').textContent = t; X.say(t); }
   function open() {
-    live++; X.S.paused = true; X.S.token++; clearTimeout(X.S.timer); X.coach.hideAllCards();
+    live++; X.S.paused = true; X.S.token++; X.S.back = null; clearTimeout(X.S.timer); X.coach.hideAllCards();
     $('playroom').hidden = false; $('playTitle').textContent = 'Money games'; $('playSay').textContent = '';
     $('playMain').innerHTML = `<div class="pmenu">${GAMES.filter((g) => X.reached() >= g.from).map((g) => `<button type="button" class="pcard" data-game="${g.id}"><span class="ppic">${g.pic()}</span><b>${g.name}</b><small>${g.line}</small></button>`).join('')}</div>`;
   }
@@ -36,7 +36,7 @@
   function turn(i, el) {
     if (P.busy || el.classList.contains('up')) return;
     el.classList.add('up'); X.clink(1500); P.up.push(i);
-    X.coach.say(CD.coinByValue(P.cards[i].v).spoken);
+    X.say(CD.coinByValue(P.cards[i].v).spoken + '.');
     if (P.up.length < 2) return;
     const [a, b] = P.up, els = P.up.map((k) => document.querySelector(`[data-pair="${k}"]`)); P.up = [];
     if (P.cards[a].v === P.cards[b].v) { els.forEach((e) => e.classList.add('ok')); if (--P.left === 0) finish('pairs', 'You found them all!'); return; }
@@ -77,7 +77,7 @@
       const left = C.coins.filter((x) => !x.gone).map((x) => x.v);
       if (!left.length) { $('jarSay').textContent = 'All done!'; finish('clear', 'The tray is empty. You did it!'); return; }
       $('jarSay').textContent = 'Make ' + fm(C.target);
-      X.coach.say('That’s ' + fm(C.target) + '!');
+      X.say('That’s ' + fm(C.target) + '!');
       if (!can(left, C.target)) later(1200, () => {        // no way on from here: the last ones come back
         C.last.forEach((x) => { C.coins[x].gone = false; cel(x).classList.remove('gone'); }); C.made--;
         $('jarDots').innerHTML = dots(C.made); say('The coins left can’t make ' + fm(C.target) + '. Try another way.');

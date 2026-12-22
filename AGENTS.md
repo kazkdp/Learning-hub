@@ -14,7 +14,7 @@ Several AI agents work here at the same time, usually on different games. These 
 
 **How a game usually comes together (Kas, 20 Dec 2026):** Claude builds the first version from Kas's idea and registers it; Google AI Studio then fills it out and improves it, inside that game's files.
 
-**Library books (Kas, 22 Dec 2026):** ChatGPT/Codex or Antigravity makes the Library's picture books, whichever Kas asks, following `books/HOW-TO-MAKE-A-BOOK.md` and `books/LIBRARY-RULES.md`. It only writes `books/<slug>/`, the shared word bank in `books/_words/` and `books/catalog.json`, and never touches the Library pages (`library/`), `list.txt`, `kit/`, `tools/` or anything else. **A finished book goes straight live** with `python3 tools/bake-book.py publish <slug>`, without waiting for Claude or for Kas to say publish: Kas reads it on the site and says if something needs fixing. That command is the only way it may change `main`.
+**Library books (Kas, 22 Dec 2026):** ChatGPT/Codex or Antigravity makes the Library's picture books, whichever Kas asks, following `books/HOW-TO-MAKE-A-BOOK.md` and `books/LIBRARY-RULES.md`. It only writes `books/<slug>/`, the shared word bank in `books/_words/` and `books/catalog.json`, and never touches the Library pages (`library/`), `list.txt`, `kit/`, `tools/` or anything else. **A finished book goes straight live** with `python3 tools/bake-book.py publish <slug>`, without waiting for Claude or for Kas to say publish: Kas reads it on the site and says if something needs fixing. The books still to make are in `books/WAITING-LIST.md`: take one with `start` before making it. That tool is the only way it may change `main`.
 
 **My Body pictures (Kas, 21 Dec 2026):** ChatGPT (Codex) paints them. Its one job sheet is `science/human-body/art-brief/REQUEST.md`, which always holds the current request. It gives Kas a zip or, only if he asks, uploads to `science/human-body/art-brief/inbox/` on the branch `chatgpt-art`, and changes nothing else in the repo. Claude cuts the pictures (`prepare.py`), fits them into the app and checks them; Kas publishes.
 
@@ -61,7 +61,7 @@ Pull from GitHub into AI Studio before every editing session. If the sync shows 
 | Tallies and Bar Charts | `maths/tally-charts.html`, `maths/tally-charts/` |
 | Sentence Studio | `writing/sentence-studio.html`, `writing/sentences/` |
 | Describing Studio | `writing/describing-studio.html`, `writing/adjectives/` |
-| Reading Detective | `reading/reading-detective.html`, `reading/stories.js` |
+| Reading Detective | `reading/reading-detective.html`, `reading/stories.js`, `reading/reading-detective/` |
 | Solar System · Living Things & Habitats (Kas's unfinished tests: leave alone) | `science/planets.html`, `science/planets-data.js` · `science/habitats.html`, `science/habitats-data.js` |
 | World Explorer (Kas's unfinished test: leave alone) | `geography/world-explorer.html`, `geography/world-data.js` |
 | My Body (one app, a ladder per chapter) | `science/human-body.html`, `science/human-body/` |
