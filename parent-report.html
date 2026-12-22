@@ -895,7 +895,7 @@
   <script src="kit/store.js?v=5"></script>
   <script src="kit/hub-core.js?v=7"></script>
   <script src="kit/kit.js?v=25"></script>
-  <script src="kit/curriculum.js?v=33"></script>
+  <script src="kit/curriculum.js?v=34"></script>
   <script>
     (function () {
       'use strict';
@@ -1678,7 +1678,7 @@
             var seen = vis.status === 'active'
               ? (vis.readyToRetire ? '<span class="pill pill--amber">Showing · ready to retire</span>' : '<span class="pill pill--green">Showing</span>')
               : '<span class="pill pill--grey">Hidden</span>';
-            var autoLabel = vis.autoStatus === 'locked' ? 'Hidden until he is ready' : 'Showing';
+            var autoLabel = vis.optional ? 'Hidden until you show it' : vis.autoStatus === 'locked' ? 'Hidden until he is ready' : 'Showing';
             return '<tr><td><div class="item-title">' + esc(rep.title) + '</div>' + (vis.reason && vis.reason !== 'Ready to play' ? '<div class="item-meta">' + esc(vis.reason) + '</div>' : '') + '</td>' +
               '<td>' + seen + '</td>' +
               '<td><select class="vis-select" data-vis-act="' + esc(rep.activity) + '" aria-label="Show or hide ' + esc(rep.title) + '">' +
