@@ -1,14 +1,13 @@
 /* Learning Hub – the calculator (goes with kit/keypad.js). Built from card (RULES.md §3): a thick body, a window cut into it,
    and keys that go down when they are pressed. The page sets --k (one key's size) and may set --g (the gap). */
-.kp { --k: 72px; --g: 11px; --shade: 74, 52, 28; --glow: #F2B63A; --r: 11px; --body-r: 22px;
-  --op: #E2A15A; --op-edge: #AD7230; --op-ink: #43290B; --eq: #3F7F60; --eq-edge: #295A42; --eq-ink: #FFF8E8; --wipe: #D78F80; --wipe-edge: #A5604F; --wipe-ink: #45170F;
-  --key: #F4E8D0; --key-edge: #CBB78F; --key-ink: #22303A; --fn: #B5C3C9; --fn-edge: #7F929B; --lcd: #D9E3CF; --lcd-ink: #1F2B26; --body: #35607A; --edge: #234457;
+.kp { --k: 72px; --g: 11px; --shade: 74, 52, 28; --glow: #F2B63A; --r: 17px; --body-r: 30px;
+  --op: #EFC27B; --op-edge: #BF9047; --op-ink: #43290B; --eq: #4C7D5E; --eq-edge: #335A41; --eq-ink: #FFF8E8; --wipe: #EBB0A6; --wipe-edge: #BD7C70; --wipe-ink: #45170F;
+  --key: #FBF4E4; --key-edge: #D3C6A6; --key-ink: #22303A; --fn: #B5C3C9; --fn-edge: #7F929B; --lcd: #E8EFDC; --lcd-ink: #1F2B26; --body: #A9C2A0; --edge: #75916C;
   position: relative; box-sizing: border-box; width: calc(var(--k) * 4.72 + var(--g) * 3 + 40px); padding: 14px 20px 22px; border-radius: var(--body-r); font-family: inherit;
   background: url("art/paper-linen.webp") 0 0 / 256px var(--body);
   box-shadow: inset 0 2px 0 rgba(255, 252, 240, .3), 0 3px 0 var(--edge), 0 7px 0 var(--edge), 6px 14px 10px rgba(var(--shade), .24), 16px 30px 34px -8px rgba(var(--shade), .42);
   transition: opacity .3s ease, filter .3s ease; user-select: none; -webkit-user-select: none; }
 .kp[data-skin="phone"] { --body: #FBF6EC; --edge: #CDBFA5; --key: #E6E9E4; --key-edge: #B7BDB6; --lcd: #FBF6EC; --lcd-ink: #26313A; --r: 50%; --body-r: 38px; --op: #F0B98C; --op-edge: #C38552; --wipe: #E9B4AA; --wipe-edge: #BB7F73; --eq: #46788F; --eq-edge: #2D566A; }
-.kp[data-skin="green"] { --body: #A9C2A0; --edge: #75916C; --key: #FBF4E4; --key-edge: #D3C6A6; --lcd: #E8EFDC; --r: 17px; --body-r: 30px; --op: #EFC27B; --op-edge: #BF9047; --wipe: #EBB0A6; --wipe-edge: #BD7C70; --eq: #4C7D5E; --eq-edge: #335A41; }
 .kp[data-skin="classic"] { --body: #7B8187; --edge: #4B5157; --key: #EAE6DB; --key-edge: #ABA798; --lcd: #C6D0B2; --lcd-ink: #1C2416; --r: 6px; --body-r: 12px; --op: #C9C2B0; --op-edge: #8F8976; --op-ink: #22282E; --eq: #C96F50; --eq-edge: #92472D; --wipe: #C96F50; --wipe-edge: #92472D; --wipe-ink: #2E0E04; --eq-ink: #2E0E04; }
 
 .kp-top { height: 20px; display: flex; justify-content: flex-end; margin: 0 4px 9px; }
