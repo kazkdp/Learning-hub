@@ -164,6 +164,13 @@
     }
     return p ? figPoint(f, p) : null;
   }
+  // does a front, back or face picture have this part on both sides?
+  function pairOf(f, id) {
+    if (!/^(front|back|face|skeletonFig|muscles)/.test(f.view)) return false;
+    const mid = f.b[0] + f.b[2] / 2, far = f.b[2] * 0.03;
+    const xs = (A.hits(f.view)[id] || []).map((sh) => (sh.c ? sh.c[0] : sh.p.reduce((t, q) => t + q[0], 0) / sh.p.length) - mid);
+    return xs.some((x) => x < -far) && xs.some((x) => x > far);
+  }
   // a point of a figure's own picture, in stage units
   const figPoint = (f, p) => [f.x - f.w * f.s / 2 + (p[0] - f.b[0]) * f.k * f.s, f.y - f.h * f.s / 2 + (p[1] - f.b[1]) * f.k * f.s];
   const current = () => close || body;
@@ -191,7 +198,7 @@
       sayEl.style.left = LAY.say.x + 'px'; sayEl.style.top = LAY.say.y + 'px'; sayEl.style.maxWidth = (W / 2 - 100) + 'px';
       sayEl.classList.remove('tail-left');
     } else {
-      const x = head ? head[0] + 70 : W / 2, y = 26;
+      const x = head ? head[0] + 70 : f ? f.x + 70 : W / 2, y = 26;
       sayEl.style.left = Math.min(x, W - 620) + 'px'; sayEl.style.top = y + 'px';
       sayEl.classList.toggle('tail-left', x < W - 620);
     }
@@ -233,20 +240,21 @@
     return t;
   }
   // Put a tag beside the figure, on the side of the part, clear of the tags already there.
-  function tagPlace(f, p, text, side) {
+  function tagPlace(f, p, text, side, dx) {
     const left = f.x - f.w * f.s / 2, right = f.x + f.w * f.s / 2;
-    side = side || (p[0] < f.x ? 'left' : 'right');
+    // the speech card is on the right of the head, so the head's own tag goes on the left
+    side = side || (p[0] < f.x || (LAY === WIDE && f === body && p[1] < 170 && p[0] < f.x + 40) ? 'left' : 'right');
     const tw = 40 + text.length * 19;
     if (f.w >= f.h * 1.39 && f.w * f.s > W * 0.5) {        // a wide picture: above it or below it, whichever is nearer
       const low = p[1] > f.y, top = f.y - f.h * f.s / 2;
       const y = low ? Math.min(H - 60, f.y + f.h * f.s / 2 + 62) : Math.max(150, top - 46);
-      let x = Math.max(tw / 2 + 12, Math.min(W - tw / 2 - 12, p[0] + (p[0] < f.x ? -40 : 40)));
-      for (let n = 0; n < 8; n++) {
-        const clash = labels.find((l) => Math.abs(l.y - y) < 64 && Math.abs(l.x - x) < (l.tw + tw) / 2 + 14);
-        if (!clash) break;
-        x = clash.x + (p[0] >= clash.x ? 1 : -1) * ((clash.tw + tw) / 2 + 16);
-      }
-      return { x: Math.max(tw / 2 + 12, Math.min(W - tw / 2 - 12, x)), y, tw, side: low ? 'below' : 'above' };
+      // the free place nearest to the part: over it, or just beside a tag that is already in the row
+      const row = labels.filter((l) => Math.abs(l.y - y) < 64), gap = (l) => (l.tw + tw) / 2 + 16;
+      const want = Math.max(tw / 2 + 12, Math.min(W - tw / 2 - 12, p[0] + (dx != null ? dx : p[0] < f.x ? -40 : 40)));
+      const x = [want].concat(...row.map((l) => [l.x - gap(l), l.x + gap(l)]))
+        .filter((v) => v >= tw / 2 + 12 && v <= W - tw / 2 - 12 && row.every((l) => Math.abs(l.x - v) >= gap(l) - 1))
+        .sort((a, b) => Math.abs(a - want) - Math.abs(b - want))[0];
+      return { x: x == null ? want : x, y, tw, side: low ? 'below' : 'above' };
     }
     let x = side === 'left' ? left - 34 - tw / 2 : right + 34 + tw / 2;
     x = Math.max(tw / 2 + 12, Math.min(W - tw / 2 - 12, x));
@@ -261,10 +269,12 @@
   async function label(id, beat) {
     const f = beat.on === 'body' ? body : current();
     if (!f) return true;
-    const p = partPoint(f, id, beat.side);
+    let p = partPoint(f, id, beat.side);
     if (!p) return true;
+    // a part he has two of (hips, thighs, eyebrows): the pointer goes to the one on the tag's side, not across the body
+    if (beat.place && !beat.side && (p[0] < f.x) !== (beat.place === 'left') && pairOf(f, id)) p = [2 * f.x - p[0], p[1]];
     const text = beat.tag || (AT.BY[id] ? AT.BY[id].name : id);
-    const at = tagPlace(f, p, text, beat.place);
+    const at = tagPlace(f, p, text, beat.place, beat.dx);
     const t = tagEl(text, at.x, at.y);
     const L = { id, el: t, x: at.x, y: at.y, tw: at.tw, side: at.side };
     labels.push(L);
@@ -777,7 +787,11 @@
   }
   // Pick a word: two or three paper words, all read out; the wrong one greys out.
   async function pickWord(b) {
-    const x = LAY === TALL ? W - 130 : W * 0.8, y0 = H * 0.4;
+    const x = LAY === TALL ? W - 130 : W * 0.8, last = (b.words.length - 1) * 120;
+    // clear of the name tags on that side, as near the middle of the page as it can be
+    const free = (y) => labels.every((l) => Math.abs(l.x - x) > l.tw / 2 + 200 || l.y < y - 90 || l.y > y + last + 90);
+    const y0 = [0, 1, 2, 3, 4, 5, 6, 7, 8].flatMap((n) => [H * 0.4 - n * 50, H * 0.4 + n * 50])
+      .find((y) => y > 200 && y + last < H - 260 && free(y)) || H * 0.4;
     const tags = b.words.map((w, i) => {
       const d = el('div', 'th-word'); d.textContent = w; d.dataset.word = w;
       d.style.left = x + 'px'; d.style.top = (y0 + i * 120) + 'px';

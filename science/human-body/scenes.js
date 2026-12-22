@@ -157,7 +157,7 @@
     feet: { beats: [
       { enter: 'front' },
       { close: 'foot', from: 'foot', say: 'Let’s look closely at my foot.' },
-      { label: 'toe', say: 'These are my toes.' },
+      { label: 'toe', dx: -120, say: 'These are my toes.' },
       { move: 'Wiggle your toes!' },
       { label: 'toenail', say: 'These are my toenails.' },
       { label: 'ankle', say: 'This is my ankle.' },
