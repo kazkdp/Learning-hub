@@ -22,18 +22,6 @@
     "Owl: It is dark, Frog. You may begin.\nFrog: CROAK! CROAK! Oh! Owl, you are still here.\nOwl: I woke up early. I wanted to hear verse one.\nFrog: Did you like it?\nOwl: It was very loud.\nFrog: Thank you!",
     "Frog: Look, Owl. The moon is over the hill.\nOwl: So it is.\nFrog: Good night, Owl.\nOwl: Good night, Frog.\nFrog: Owl?\nOwl: Yes, Frog?\nFrog: It is nice and quiet, isn't it?\nOwl: It was, Frog. It was."
   ],
-  "easyPages": [
-    "Owl: What a quiet night.\nFrog: CROAK!\nOwl: It was quiet.",
-    "Frog: Hello! I live{live-in} in this puddle now.\nOwl: Oh. For how long?\nFrog: For ever!",
-    "Frog: I can sing you my song!\nOwl: Is it loud?\nFrog: Yes!",
-    "Owl: I need quiet. I listen for my supper.\nFrog: I need to sing. I sing to my friends.",
-    "Owl: It is your song.\nFrog: It is your tree.\nOwl: This is hard.",
-    "Frog: I can be quiet. Croak.\nOwl: I can still hear you.",
-    "Owl: My supper comes when the moon is over the hill.\nFrog: My friends come first!",
-    "Frog: So I can sing first.\nOwl: Then you stop.\nFrog: And you listen.\nOwl: Good plan!",
-    "Frog: CROAK! Are you up, Owl?\nOwl: Yes. I wanted to hear your song.",
-    "Frog: The moon is over the hill. Good night, Owl.\nOwl: Good night, Frog."
-  ],
   "talk": {
     "order": [
       1,
