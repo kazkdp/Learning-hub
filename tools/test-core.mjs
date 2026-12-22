@@ -918,10 +918,10 @@ test('PlaceValueData generates valid puzzles and SVGs across all 6 stages and st
   assert.ok(PV.barModelSVG(50, 20, 30, 'partB', false).startsWith('<svg'));
 });
 
-test('CoinsData: 8 UK coins, 24 stages, and every puzzle can be solved', () => {
+test('CoinsData: 8 UK coins, 17 main stages and 11 of coin sums, and every puzzle can be solved', () => {
   const CD = require('../maths/coins-data.js');
   assert.deepEqual(CD.COINS.map((c) => c.value), [1, 2, 5, 10, 20, 50, 100, 200]);
-  assert.equal(CD.STAGES.length, 24);
+  assert.deepEqual(CD.STAGES.map((s) => !!s.side), Array(17).fill(false).concat(Array(11).fill(true)), 'the main path first, then the side path');
   assert.equal(CD.formatMoney(5), '5p');
   assert.equal(CD.formatMoney(100), '£1');
   assert.equal(CD.formatMoney(105), '£1.05');
@@ -934,10 +934,41 @@ test('CoinsData: 8 UK coins, 24 stages, and every puzzle can be solved', () => {
       if (it.choices) assert.ok(it.choices.includes(it.answer) && new Set(it.choices).size === 4, at);
       if (it.kind === 'enough') assert.equal(it.have >= it.price, it.answer === 1, at);
       if (it.target != null) assert.equal(CD.sum(CD.fewest(it.target - CD.sum(it.start), it.trayCoins)), it.target - CD.sum(it.start), at);
+      if (it.kind === 'till') assert.ok(it.answer > it.price && (it.notes || it.answer - it.price < 100), at);
       if (it.kind === 'same') assert.ok(CD.fewest(it.target, it.trayCoins.filter((v) => v < it.target)).length, at);
       if (it.kind === 'budget') assert.ok(CD.sum(it.shelf.map((x) => x.price).sort((a, b) => a - b).slice(0, it.need)) <= it.max, at);
     }
   }
+});
+
+test('CoinRoute: coin sums never hold the main path up, and one saved record keeps both', () => {
+  const CD = require('../maths/coins-data.js'), CR = require('../maths/uk-coins/route.js'), Ladder = require('../kit/ladder.js');
+  let rec = null, day = 0, seed = 11;
+  const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const make = (r) => CR.create({ Ladder, stages: CD.STAGES, random, activity: 'maths/uk-coins.html', today: () => new Date(Date.UTC(2027, 0, 1 + day)).toISOString().slice(0, 10),
+    storage: { load: () => r || (rec && JSON.parse(JSON.stringify(rec))), save: (d) => { rec = JSON.parse(JSON.stringify(d)); } } });
+  let sums = 0;
+  for (day = 0; day < 60; day++) {                          // right nearly always on the main path, never on a sum
+    const g = make();
+    for (let k = 0; k < 200; k++) {
+      const p = g.next();
+      if (p.card === 'end') { g.newSitting(); break; }
+      if (p.card) { if (p.stage) g.shown(p); continue; }
+      if (g.isSums(p)) sums++;
+      g.result(p, !g.isSums(p) && random() < 0.93, { support: 'none' });
+    }
+  }
+  assert.ok(sums >= 9, 'coin sums were offered');
+  assert.equal(rec.expert, true, 'the main path was finished');
+  assert.equal(rec.sums.sid, 'count-same');
+  const rep = Curriculum.summarizeGame('maths/uk-coins.html', { results: [], settings: { 'progress:maths/uk-coins.html': { data: rec } } });
+  assert.equal(rep.mainTotal, 17);
+  assert.equal(rep.stages.find((s) => s.id === 'best-buy').passed, true);
+  assert.equal(rep.stages.find((s) => s.id === 'count-same').passed, false, 'finishing the main path does not pass the sums');
+  make({ v: 4, level: 9, sid: 'pay-exact', step: 1, seen: [], solved: 40, mem: { 'count-small': { box: 2, t: 9, f: 8 } }, skills: {}, focus: {} }).save();
+  assert.equal(rec.sid, 'meet-notes', 'an older record goes to the first main stage he has not done');
+  assert.equal(rec.sums.sid, 'pay-exact');
+  assert.ok(rec.mem['count-small']);
 });
 
 test('HabitatsData provides 12 UK/world nature cards, valid SVGs, and balanced deck questions', () => {

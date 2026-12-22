@@ -1016,32 +1016,38 @@
       aet: ['aet-indep', 'aet-pfa'],
       feedsInto: [],
       nextChapter: 'Timetables & Measures (Year 4–6)',
-      summary: 'British money for real life: knowing every coin and note, what they are worth, counting, paying, having enough, change, £ and p, budgets, cards and sales (DfE Reception to Year 6).',
+      summary: 'British money for real life: knowing coins, notes and the bank card, having enough, paying with the next pound, a basket, a budget and better buys. Coin sums (counting, exact money, change, money off) are a side path that never holds him back.',
       stages: [
+        // the main path: nothing on it needs a sum (Kas, 22 Dec 2026)
         { id: 'match-coin', name: 'Put the coin in its place', skill: 'Matching coins', band: 'eyfs', ukCode: 'EYFS-M-Coin', aet: ['aet-indep'], branch: 'coin-id', homeTip: 'Trace round real coins on paper, then let him put each coin back on its own outline.' },
         { id: 'spot-coin', name: 'Find the coin', skill: 'Recognising UK coins', band: 'eyfs', ukCode: 'EYFS-M-Coin', aet: ['aet-indep'], branch: 'coin-id', homeTip: 'Put three real coins on the table and ask: “Can you find the 10p?” Swap one coin each time.' },
         { id: 'sort-coin', name: 'Sort the coins', skill: 'Sorting coins', band: 'eyfs', ukCode: 'EYFS-M-Coin', aet: ['aet-indep'], branch: 'coin-id', homeTip: 'Tip out a purse and sort it into bowls: copper, silver and gold-edged. Then sort again by round or with corners.' },
         { id: 'coin-worth', name: 'What is it worth?', skill: 'What coins are worth', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep'], branch: 'coin-value', homeTip: 'Swap one 5p for five real pennies, back and forth, so he sees they are the same money.' },
         { id: 'which-more', name: 'Which is worth more?', skill: 'Comparing coins', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep'], branch: 'coin-value', homeTip: 'Hold out a 2p and a 5p: “Which one buys more?” The smaller coin wins. Try 10p and 20p next.' },
         { id: 'coin-heads', name: 'Coins with no number', skill: 'Recognising UK coins', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep'], branch: 'coin-id', homeTip: 'Play heads-up: put coins head side up and guess each one by colour, shape and size before turning it over.' },
-        { id: 'count-same', name: 'Count in 2s, 5s and 10s', skill: 'Counting coins', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep'], branch: 'coin-count', homeTip: 'Drop 2ps, 5ps or 10ps into a jar one at a time and count aloud in 2s, 5s or 10s.' },
-        { id: 'count-small', name: 'Count coins to 20p', skill: 'Counting coins', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep'], branch: 'coin-count', encompasses: ['count-same'], homeTip: 'Always line coins up biggest value first (10p, then 5p, then 2p, then 1p) before counting on.' },
-        { id: 'pay-exact', name: 'Pay the price', skill: 'Paying exact amounts', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-pay', encompasses: ['coin-worth'], homeTip: 'Play a 2-minute kitchen shop where snacks cost up to 20p and he puts the exact coins on a plate.' },
-        { id: 'same-amount', name: 'Make it another way', skill: 'Making the same amount', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep'], branch: 'coin-value', homeTip: 'Make 20p on a plate, then ask: “Can you make 20p another way?” See how many ways you can find.' },
-        { id: 'make-pound', name: 'Make £1', skill: 'Making £1', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep'], branch: 'coin-value', homeTip: 'Put a £1 coin down and build the same money next to it with 50ps, 20ps and 10ps.' },
-        { id: 'count-pound', name: 'Count up to £2', skill: 'Counting to £2', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep'], branch: 'coin-count', encompasses: ['count-small', 'make-pound'], homeTip: 'Empty the change pot together: pounds first, then silver, and count on aloud.' },
-        { id: 'pay-pound', name: 'Shop up to £2', skill: 'Shopping to £2', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-pay', encompasses: ['pay-exact'], homeTip: 'Let him pay for one real thing under £2 with coins, with you beside him and no hurry.' },
-        { id: 'enough', name: 'Have I got enough?', skill: 'Having enough money', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'In a shop, give him a few coins and point at a price: “Have you got enough for that?”' },
         { id: 'meet-notes', name: 'Meet the notes', skill: 'Recognising UK notes', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep'], branch: 'coin-id', homeTip: 'Show him a real £5 and £10 note. Look at the colour, the size and the number.' },
-        { id: 'next-pound', name: 'Give the next pound', skill: 'Paying with the next pound', band: 'y3', ukCode: 'DfE-Y3-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'At the till, read the price and ask how many pounds are enough: £3.40 needs £4.' },
-        { id: 'change', name: 'Give the right change', skill: 'Giving change', band: 'y3', ukCode: 'DfE-Y3-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-change', homeTip: 'Count UP from the price to the coin paid (35p to 50p: 5p makes 40p, 10p makes 50p, so 15p).' },
-        { id: 'price-tags', name: 'Read the price tag', skill: 'Reading £ and p', band: 'y4', ukCode: 'DfE-Y4-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-pay', encompasses: ['pay-pound'], homeTip: 'Read shelf labels together: “£2.05: two pounds and five pence”. Look out for the zero.' },
-        { id: 'basket', name: 'Two things in the basket', skill: 'Adding prices', band: 'y4', ukCode: 'DfE-Y4-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'Pick two things in the shop and add the prices before you get to the till. Check the receipt.' },
-        { id: 'change-note', name: 'Change from a note', skill: 'Giving change', band: 'y4', ukCode: 'DfE-Y4-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-change', encompasses: ['change'], homeTip: 'Let him pay with a £5 note and work out the change by counting up while you wait.' },
-        { id: 'budget', name: 'Shop with a budget', skill: 'Keeping to a budget', band: 'y5', ukCode: 'DfE-Y5-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'Give him £5 to choose snacks for a film night. He keeps the running total.' },
-        { id: 'card', name: 'Pay by card', skill: 'Paying by card', band: 'y5', ukCode: 'DfE-Y5-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'When you tap your card, show him the balance in your app before and after.' },
-        { id: 'best-buy', name: 'Which is the better buy?', skill: 'Better value', band: 'y6', ukCode: 'DfE-Y6-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'Compare a single drink with a multipack: what does each one cost?' },
-        { id: 'percent-off', name: 'Money off in a sale', skill: 'Money off', band: 'y6', ukCode: 'DfE-Y6-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'Find a sale sign and work out the new price together. Start with 50% off.' }
+        { id: 'meet-card', name: 'Meet the bank card', skill: 'Using a bank card', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-card', homeTip: 'Let him tap your card at the till, then look for “Approved” on the screen together.' },
+        { id: 'whole-pounds', name: 'Pay in pounds', skill: 'Paying in pounds', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'Put a £3 label on a snack at home and let him count out three real pound coins.' },
+        { id: 'enough', name: 'Have I got enough?', skill: 'Having enough money', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'Give him three pound coins in a shop and point at a price: “Have you got enough for that?”' },
+        { id: 'next-pound', name: 'Give the next pound', skill: 'Paying with the next pound', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', encompasses: ['whole-pounds', 'enough'], homeTip: 'At the till, read the price and count the pounds, then one more: £3.40 needs £4. Let him wait for the change.' },
+        { id: 'note-enough', name: 'Which note is enough?', skill: 'Choosing a note', band: 'y3', ukCode: 'DfE-Y3-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'Show him a price under £10 and two real notes, a £5 and a £10. Which one is enough?' },
+        { id: 'price-tags', name: 'Read the price tag', skill: 'Reading £ and p', band: 'y3', ukCode: 'DfE-Y3-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-pay', homeTip: 'Read shelf labels together: “£2.05: two pounds and five pence”. Look out for the zero.' },
+        { id: 'basket', name: 'Pay for your basket', skill: 'Paying for a basket', band: 'y3', ukCode: 'DfE-Y3-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', encompasses: ['next-pound'], homeTip: 'Use a self-checkout for two things. He scans, reads the total and pays.' },
+        { id: 'budget', name: 'Shop with a budget', skill: 'Keeping to a budget', band: 'y4', ukCode: 'DfE-Y4-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'Give him £5 to choose snacks for a film night. Add up on your phone as he chooses.' },
+        { id: 'card', name: 'Pay by card', skill: 'Paying by card', band: 'y5', ukCode: 'DfE-Y5-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-card', encompasses: ['meet-card'], homeTip: 'When you tap your card, show him the balance in your app before and after.' },
+        { id: 'best-buy', name: 'Which is the better buy?', skill: 'Better value', band: 'y6', ukCode: 'DfE-Y6-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'Look at the small print on a shelf label: it tells you the price for one, or for 100g. Which is lower?' },
+        // coin sums, the side path (side: true): small helpings that never hold the main path up; his place on it is saved under "sums"
+        { id: 'count-same', name: 'Count in 2s, 5s and 10s', skill: 'Counting coins', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep'], side: true, branch: 'coin-count', homeTip: 'Drop 2ps, 5ps or 10ps into a jar one at a time and count aloud in 2s, 5s or 10s.' },
+        { id: 'count-small', name: 'Count coins to 20p', skill: 'Counting coins', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep'], side: true, branch: 'coin-count', encompasses: ['count-same'], homeTip: 'Always line coins up biggest value first (10p, then 5p, then 2p, then 1p) before counting on.' },
+        { id: 'pay-exact', name: 'Pay the price', skill: 'Paying exact amounts', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: true, branch: 'coin-pay', encompasses: ['coin-worth'], homeTip: 'Play a 2-minute kitchen shop where snacks cost up to 20p and he puts the exact coins on a plate.' },
+        { id: 'same-amount', name: 'Make it another way', skill: 'Making the same amount', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep'], side: true, branch: 'coin-value', homeTip: 'Make 20p on a plate, then ask: “Can you make 20p another way?” See how many ways you can find.' },
+        { id: 'make-pound', name: 'Make £1', skill: 'Making £1', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep'], side: true, branch: 'coin-value', homeTip: 'Put a £1 coin down and build the same money next to it with 50ps, 20ps and 10ps.' },
+        { id: 'count-pound', name: 'Count up to £2', skill: 'Counting to £2', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep'], side: true, branch: 'coin-count', encompasses: ['count-small', 'make-pound'], homeTip: 'Empty the change pot together: pounds first, then silver, and count on aloud.' },
+        { id: 'pay-pound', name: 'Shop up to £2', skill: 'Shopping to £2', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: true, branch: 'coin-pay', encompasses: ['pay-exact'], homeTip: 'Let him pay for one real thing under £2 with coins, with you beside him and no hurry.' },
+        { id: 'change', name: 'Give the right change', skill: 'Giving change', band: 'y3', ukCode: 'DfE-Y3-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: true, branch: 'coin-change', homeTip: 'Count UP from the price to the coin paid (35p to 50p: 5p makes 40p, 10p makes 50p, so 15p).' },
+        { id: 'add-prices', name: 'Add the prices', skill: 'Adding prices', band: 'y4', ukCode: 'DfE-Y4-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: true, branch: 'coin-real', homeTip: 'Pick two things in the shop and add the prices before you get to the till. Check the receipt.' },
+        { id: 'change-note', name: 'Change from a note', skill: 'Giving change', band: 'y4', ukCode: 'DfE-Y4-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: true, branch: 'coin-change', encompasses: ['change'], homeTip: 'Let him pay with a £5 note and work out the change by counting up while you wait.' },
+        { id: 'percent-off', name: 'Money off in a sale', skill: 'Money off', band: 'y6', ukCode: 'DfE-Y6-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: true, branch: 'coin-real', homeTip: 'Find a sale sign and work out the new price together. Start with 50% off.' }
       ]
     },
 
@@ -1103,6 +1109,12 @@
     'secure':        { code: 'secure',        label: 'Secure',             tone: 'good',   rank: 5 },
     'mastered':      { code: 'mastered',      label: 'Mastered',           tone: 'great',  rank: 6 }
   };
+
+  // A stage on a side path: passed once that path's own ladder has gone past it. Its place is saved under the page's "sums".
+  function sidePassed(manifest, prog, stageId) {
+    var at = prog && prog.sums, ids = manifest.stages.filter(function (s) { return s.side; }).map(function (s) { return s.id; });
+    return !!at && (!!at.expert || ids.indexOf(stageId) < ids.indexOf(String(at.sid || '')));
+  }
 
   function masteryState(s) {
     s = s || {};
@@ -1311,7 +1323,9 @@
         var first = Number(ps.f) || Number(m.f) || (skFallback && singleSkill ? skFallback.f : 0);
         var recent = Array.isArray(m.recent) && m.recent.length ? m.recent.slice(-10)
           : (skFallback && singleSkill ? skFallback.recent.slice(-10) : []);
-        var passed = !!(prog && (prog.expert || n < currentStageNum) && skippedIds.indexOf(stDef.id) < 0);
+        // side: true = a stage of a side path (UK Coins' coin sums): done when that path's own place is past it
+        var passed = stDef.side ? sidePassed(manifest, prog, stDef.id)
+          : !!(prog && (prog.expert || n < currentStageNum) && skippedIds.indexOf(stDef.id) < 0);
         var isCurrent = !!(prog && (stDef.id === currentStageId || (!hasMatchingSid && n === currentStageNum)));
         var isFocus = !!(progFocus[stDef.id] && progFocus[stDef.id].active);
         var isSkipped = skippedIds.indexOf(stDef.id) >= 0;
@@ -1371,6 +1385,7 @@
           clearedAt: clearedAt,
           passed: passed,
           current: isCurrent,
+          side: !!stDef.side,
           skipped: isSkipped,
           focus: isFocus,
           focusMeta: isFocus ? focusEntry : null,
@@ -1695,6 +1710,7 @@
     var daysThisWeek = activeDays.filter(function (d) { return d >= weekCut; }).length;
     var impulsiveTotal = Math.max(totalImpulsive, prog ? (Number(prog.impulsiveCount) || 0) : 0);
 
+    var mainTotal = stages.filter(function (x) { return !x.side; }).length;     // a side path isn't counted in "Stage 5 of 17"
     var curStageObj = stages.filter(function (x) { return x.current; })[0] || null;
     var masteredCount = stages.filter(function (x) { return x.state.rank >= 5; }).length;
     var isPlacing = !!(prog && prog.placing);
@@ -1737,7 +1753,7 @@
     } else if (!totalTried && !prog) {
       headline = 'Not started yet. Starts gently at ' + (manifest ? bandInfo(manifest.range[0]).name : 'Foundations') + '.';
     } else if (prog && prog.expert && manifest) {
-      headline = 'Completed all ' + stages.length + ' stages (' + bandInfo(manifest.range[1]).name + ' level) — keeping sharp with spaced reviews' +
+      headline = 'Completed all ' + mainTotal + ' stages (' + bandInfo(manifest.range[1]).name + ' level) — keeping sharp with spaced reviews' +
         (focusAreas.length ? ' and strengthening ' + focusAreas.length + ' focus ' + (focusAreas.length === 1 ? 'area' : 'areas') + '.' : '.');
     } else if (isResting && curStageObj) {
       var laterStage = stages[curStageObj.n] || null;
@@ -1747,7 +1763,7 @@
     } else if (isPlacing && curStageObj) {
       headline = 'Finding starting level (trying Stage ' + curStageObj.n + ': ' + curStageObj.name + ').';
     } else if (curStageObj) {
-      headline = 'Working at ' + curStageObj.bandInfo.name + ' (Stage ' + curStageObj.n + ' of ' + stages.length + ': ' + curStageObj.name + '). ' +
+      headline = 'Working at ' + curStageObj.bandInfo.name + ' (Stage ' + curStageObj.n + ' of ' + mainTotal + ': ' + curStageObj.name + '). ' +
         (masteredCount ? masteredCount + ' ' + (masteredCount === 1 ? 'stage' : 'stages') + ' secure so far.' : 'Building early confidence.') +
         (focusAreas.length ? ' Gently reinforcing: ' + focusAreas.map(function (f) { return f.name; }).slice(0, 2).join(', ') + '.' : '');
     } else if (deckSummary) {
@@ -1813,6 +1829,7 @@
       expert: !!(prog && prog.expert),
       resting: isResting,
       currentStage: curStageObj,
+      mainTotal: mainTotal,
       currentStep: prog ? (Number(prog.step) || 0) : 0,
       workingBand: workingBand ? bandInfo(workingBand) : null,
       highestSecureBand: highestSecureBand ? bandInfo(highestSecureBand) : null,
@@ -2372,7 +2389,7 @@
       gamesSnap[act] = {
         at: today,
         manual: true,
-        stage: rep.currentStage ? rep.currentStage.n : (rep.expert && rep.stages.length ? rep.stages.length : 1),
+        stage: rep.currentStage ? rep.currentStage.n : (rep.expert && rep.stages.length ? rep.mainTotal : 1),
         sid: rep.currentStage ? rep.currentStage.id : '',
         stageName: rep.currentStage ? rep.currentStage.name : '',
         expert: !!rep.expert,
@@ -2524,7 +2541,7 @@
       if (rep.started) {
         var base = resolveGameBaseline(act, rep, store);
         var isPlacing = !!(base.placing || rep.placing);
-        var nowStageNum = rep.expert && rep.stages.length ? rep.stages.length
+        var nowStageNum = rep.expert && rep.stages.length ? rep.mainTotal
           : (rep.currentStage ? rep.currentStage.n : 1);
         var nowBand = rep.workingBand || (rep.manifest ? bandInfo(rep.manifest.range[0]) : bandInfo('pre-ks'));
         var stagesGained = (!isPlacing && rep.stages.length) ? Math.max(0, (rep.masteredCount || 0) - (base.masteredCount || 0)) : 0;
@@ -2542,7 +2559,7 @@
             : (rep.deckSummary ? (base.knownCards + ' of ' + rep.deckSummary.total + ' cards')
               : (base.accuracyPct != null ? (base.accuracyPct + '% first-try') : 'First session')));
         var nowDesc = rep.stages.length
-          ? (rep.expert ? ('All ' + rep.stages.length + ' stages complete') : ('Stage ' + nowStageNum + ': ' + (rep.currentStage ? rep.currentStage.name : '')))
+          ? (rep.expert ? ('All ' + rep.mainTotal + ' stages complete') : ('Stage ' + nowStageNum + ': ' + (rep.currentStage ? rep.currentStage.name : '')))
           : (rep.deckSummary ? (rep.deckSummary.known + ' of ' + rep.deckSummary.total + ' cards known')
             : (rep.readingSummary ? (rep.readingSummary.uniqueBooks + ' ' + (rep.readingSummary.uniqueBooks === 1 ? 'book' : 'books') + ' read')
               : ((rep.recentPct != null ? rep.recentPct : rep.allTimePct) != null ? ((rep.recentPct != null ? rep.recentPct : rep.allTimePct) + '% first-try') : 'Practising')));
@@ -2759,7 +2776,7 @@
               ukCode: cs.ukCode,
               ukTitle: cs.ukObjective ? cs.ukObjective.title : '',
               reason: cs.focus ? 'Active focus area — gentle daily reps help most'
-                : ('Current step (Stage ' + cs.n + ' of ' + rep.stages.length + ')'),
+                : ('Current step (Stage ' + cs.n + ' of ' + rep.mainTotal + ')'),
               homeTip: cs.homeTip || ''
             });
           }
@@ -2886,7 +2903,7 @@
   }
 
   var api = {
-    version: 32,
+    version: 33,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
