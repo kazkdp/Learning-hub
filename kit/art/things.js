@@ -372,17 +372,17 @@
       svg: sky('skyB', '#cfe8fb', '#eef7fd') + `<!--solo--><circle cx="680" cy="64" r="32" fill="#ffe082"/><!--/solo-->` +
         `<g data-place="sea"><rect y="170" width="800" height="110" fill="#79bfe3"/><rect y="170" width="800" height="16" fill="#a9d8f0"/><g data-p="waves" stroke="#d9f0fb" stroke-width="3" fill="none" opacity=".9" class="waves">${[0, 1, 2].map((r) => `<path d="M-40 ${205 + r * 24} q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>`).join('')}</g></g>` +
         `<g data-place="beach"><path d="M0 268 Q200 252 400 262 T800 256 V400 H0Z" fill="#f3e2b6"/><path d="M0 268 Q200 252 400 262 T800 256" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/><circle cx="120" cy="340" r="5" fill="#f0c9d4"/><circle cx="660" cy="360" r="4" fill="#fff"/></g>`,
-      tick: (S, t) => { const w = S.svg.querySelector('.waves'); if (w) w.setAttribute('transform', `translate(${(Math.sin(t * 0.5) * 20).toFixed(1)},0)`); }
+      tick: (S, t) => { const w = S.qa('.waves')[0]; if (w) w.setAttribute('transform', `translate(${(Math.sin(t * 0.5) * 20).toFixed(1)},0)`); }
     }),
     sea: () => ({ edge: ['#cfe8fb', '#5aa7d2'],
       svg: sky('skyS', '#cfe8fb', '#eef7fd') + `<!--solo--><circle cx="680" cy="64" r="32" fill="#ffe082"/><!--/solo--><g data-place="sea"><rect y="170" width="800" height="230" fill="#6db6dc"/><rect y="170" width="800" height="16" fill="#a9d8f0"/></g>`,
       front: `<g data-place="sea"><path d="M0 296 Q50 286 100 296 T200 296 T300 296 T400 296 T500 296 T600 296 T700 296 T800 296 V400 H0Z" fill="#5aa7d2" opacity=".97" class="seafront"/></g>`,
-      tick: (S, t) => { const w = S.svg.querySelector('.seafront'); if (w) w.setAttribute('transform', `translate(${(Math.sin(t * 0.8) * 16).toFixed(1)},${(Math.sin(t * 1.3) * 2).toFixed(1)})`); }
+      tick: (S, t) => { const w = S.qa('.seafront')[0]; if (w) w.setAttribute('transform', `translate(${(Math.sin(t * 0.8) * 16).toFixed(1)},${(Math.sin(t * 1.3) * 2).toFixed(1)})`); }
     }),
     night: () => ({ edge: ['#1d2654', '#34502f'],
       svg: sky('skyN', '#1d2654', '#3a4682') + `<g data-place="sky">${Array.from({ length: 28 }, (_, i) => `<circle class="tw" cx="${(i * 131) % 790 + 5}" cy="${(i * 53) % 190 + 10}" r="${(i % 3) + 1.2}" fill="#fff"/>`).join('')}</g>` +
         `<g data-place="garden"><path d="M0 280 Q200 250 420 266 T800 262 V400 H0Z" fill="#3f5a3a"/><path d="M0 310 Q240 296 440 306 T800 302 V400 H0Z" fill="#34502f"/></g>`,
-      tick: (S, t) => { S.svg.querySelectorAll('.tw').forEach((s, i) => { if (i % 4 === Math.floor(t * 2) % 4) s.setAttribute('opacity', (0.5 + 0.5 * Math.sin(t * 3 + i)).toFixed(2)); }); }
+      tick: (S, t) => { S.qa('.tw').forEach((s, i) => { if (i % 4 === Math.floor(t * 2) % 4) s.setAttribute('opacity', (0.5 + 0.5 * Math.sin(t * 3 + i)).toFixed(2)); }); }
     }),
     classroom: () => ({ edge: ['#fbf1d9', '#d6c09d'],
       mirror: false,
@@ -418,7 +418,7 @@
     space: () => ({ edge: ['#141c44', '#141c44'],
       svg: `<rect width="800" height="400" fill="#141c44"/><rect width="800" height="400" fill="url(#spg)"/><defs><radialGradient id="spg" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="#2a3a7a"/><stop offset="1" stop-color="#141c44"/></radialGradient></defs>` +
         `<g data-place="space">${Array.from({ length: 40 }, (_, i) => `<circle class="tw" cx="${(i * 137) % 790 + 5}" cy="${(i * 71) % 390 + 5}" r="${(i % 3) * 0.7 + 1}" fill="#fff"/>`).join('')}</g>`,
-      tick: (S, t) => { S.svg.querySelectorAll('.tw').forEach((s, i) => { if (i % 5 === Math.floor(t * 2) % 5) s.setAttribute('opacity', (0.5 + 0.5 * Math.sin(t * 3 + i)).toFixed(2)); }); }
+      tick: (S, t) => { S.qa('.tw').forEach((s, i) => { if (i % 5 === Math.floor(t * 2) % 5) s.setAttribute('opacity', (0.5 + 0.5 * Math.sin(t * 3 + i)).toFixed(2)); }); }
     }),
     sky: () => ({ edge: ['#bfe2fb', '#a6d790'],
       svg: sky('skyK', '#bfe2fb', '#eaf6fd') + `<g data-place="sky"><rect width="800" height="300" fill="transparent"/></g><path d="M0 330 Q200 316 400 326 T800 320 V400 H0Z" fill="#a6d790"/>`,

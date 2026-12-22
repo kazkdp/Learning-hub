@@ -610,22 +610,49 @@
     return e;
   }
 
+  const unlight = (e) => { if (e._cut) e.setAttribute('filter', e._cut); else e.removeAttribute('filter'); };
+  /* A background as sheets of paper: a flat sky, then each big shape with its own edge and shadow. Things that move (waves, stars) stay plain. */
+  function paperBg(g, out, id) {
+    const main = g.lastElementChild.tagName === 'g' && g.lastElementChild.hasAttribute('clip-path') ? g.lastElementChild : g;
+    const kids = [...main.children].filter((e) => !/^(defs|clipPath|image)$/.test(e.tagName));
+    kids.forEach((e) => { if (e.tagName === 'rect' && /url\(/.test(e.getAttribute('fill') || '')) e.setAttribute('fill', out.edge ? out.edge[0] : '#dfe9ee'); });
+    const cut = (e, n) => { if (!e.querySelector('.waves,.tw,.seafront') && !e.classList.contains('waves') && !e.classList.contains('tw')) e.setAttribute('filter', `url(#${id}-${n})`); };
+    kids.forEach((e) => {
+      let b; try { b = e.getBBox(); } catch (x) { return; }
+      if (!b.width || (b.width > 760 && (b.y <= 2 || b.y >= 385))) { if (e.tagName !== 'g') return; }   // the sky or the wall itself, and the ground that goes on below
+      if (e.tagName === 'g' && [...e.children].some((c) => { const k = c.getBBox(); return k.width > 760; })) {
+        [...e.children].forEach((c) => { const k = c.getBBox(); if (k.width * k.height > 2500 && !(k.width > 760 && (k.y <= 2 || k.y >= 385))) cut(c, k.width > 760 ? 'far' : 'flat'); });
+      } else if (b.width * b.height > 300) cut(e, b.width > 760 ? 'far' : 'flat');
+    });
+    // the ground goes on below without a paper edge across it
+    g.appendChild(el('rect', { x: -800, y: 396, width: 2400, height: 604, fill: out.edge ? out.edge[1] : '#f6f1e7' }));
+  }
   function makeScene(svg, opts) {
     opts = opts || {};
     const id = 'sb' + (++sceneCount);
     svg.setAttribute('viewBox', opts.viewBox || '0 0 800 400');
     svg.setAttribute('preserveAspectRatio', opts.aspect || 'xMidYMid meet');
-    const filters = Object.keys(GLOW).map((r) => `<filter id="${id}-g-${r}" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="${GLOW[r]}" flood-opacity="1"/><feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="${GLOW[r]}" flood-opacity=".9"/></filter>`).join('');
-    svg.innerHTML = `<defs>${filters}</defs><g class="L-bg"></g><g class="L-back"></g><g class="L-act"></g><g class="L-front"></g><g class="L-fx"></g><g class="L-top"></g>`;
-    const L = { bg: svg.querySelector('.L-bg'), back: svg.querySelector('.L-back'), act: svg.querySelector('.L-act'), front: svg.querySelector('.L-front'), fx: svg.querySelector('.L-fx'), top: svg.querySelector('.L-top') };
+    // opts.paper: the picture is made of cut paper (PAPER-LOOK.md). Everyone and everything gets a pale die-cut edge and a shadow, the sky is
+    // one flat colour, and the background is a picture of its own underneath, so its many edges are worked out only once.
+    const under = opts.paper ? el('svg', { class: 'paper-under', 'aria-hidden': 'true', viewBox: svg.getAttribute('viewBox'), preserveAspectRatio: svg.getAttribute('preserveAspectRatio') }) : null;
+    if (under) svg.parentNode.insertBefore(under, svg);
+    const cutFilter = (n, r, dx, dy, blur, dark) => `<filter id="${id}-${n}" x="-15%" y="-15%" width="135%" height="135%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="linear" slope="2.2" intercept="-.8"/></feComponentTransfer><feMorphology in="a" operator="dilate" radius="${r}" result="big"/><feFlood flood-color="#FBF6EA"/><feComposite in2="big" operator="in" result="rim"/><feOffset in="big" dx="${dx}" dy="${dy}"${blur ? ' result="o"' : ' result="sh"'}/>${blur ? `<feGaussianBlur in="o" stdDeviation="${blur}" result="sh"/>` : ''}<feFlood flood-color="#4A341C" flood-opacity="${dark}"/><feComposite in2="sh" operator="in" result="shade"/><feMerge><feMergeNode in="shade"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+    // (made of paper: a coloured edge round the cut-out, not a glow)
+    const ring = (r) => `<filter id="${id}-g-${r}" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="linear" slope="2.2" intercept="-.8"/></feComponentTransfer><feMorphology in="a" operator="dilate" radius="1.9" result="in"/><feFlood flood-color="#FBF6EA"/><feComposite in2="in" operator="in" result="rim"/><feMorphology in="a" operator="dilate" radius="5" result="out"/><feFlood flood-color="${GLOW[r]}"/><feComposite in2="out" operator="in" result="edge"/><feMerge><feMergeNode in="edge"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+    const filters = under ? Object.keys(GLOW).map(ring).join('') : Object.keys(GLOW).map((r) => `<filter id="${id}-g-${r}" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="${GLOW[r]}" flood-opacity="1"/><feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="${GLOW[r]}" flood-opacity=".9"/></filter>`).join('');
+    if (under) under.innerHTML = `<defs>${cutFilter('far', 1.5, 1.5, -1, 2, 0.26)}${cutFilter('flat', 1.4, 2, 3, 2, 0.28)}</defs><g class="L-bg"></g>`;
+    svg.innerHTML = `<defs>${filters}${under ? cutFilter('cut', 1.9, 3, 4.5, 0, 0.22) : ''}</defs><g class="L-bg"></g><g class="L-back"></g><g class="L-act"></g><g class="L-front"></g><g class="L-fx"></g><g class="L-top"></g>`;
+    const L = { bg: (under || svg).querySelector('.L-bg'), back: svg.querySelector('.L-back'), act: svg.querySelector('.L-act'), front: svg.querySelector('.L-front'), fx: svg.querySelector('.L-fx'), top: svg.querySelector('.L-top') };
     const S = {
-      id, svg, L, actors: [], parts: [], emitters: [], places: {}, t: 0, alive: true, opts,
+      id, svg, under, L, cut: under ? `url(#${id}-cut)` : '', actors: [], parts: [], emitters: [], places: {}, t: 0, alive: true, opts,
       clear() {
         S.actors.forEach((a) => a.remove && a.remove());
         S.actors = []; S.parts = []; S.emitters = []; S.places = {}; S.ticks = [];
         Object.values(L).forEach((g) => { g.innerHTML = ''; });
         S.t = 0;
       },
+      qa(sel) { return under ? [...under.querySelectorAll(sel), ...svg.querySelectorAll(sel)] : [...svg.querySelectorAll(sel)]; },   // anywhere in the picture
+      view(v) { svg.setAttribute('viewBox', v); if (under) under.setAttribute('viewBox', v); },
       ticks: [],
       onTick(fn) { S.ticks.push(fn); },
       /* Swimming: hide a character below the water line (ly, in its own units) and ring it with gentle ripples. */
@@ -673,7 +700,8 @@
         L.bg.innerHTML = `<rect x="-800" y="-600" width="2400" height="606" fill="${edge[0]}"/><rect x="-800" y="394" width="2400" height="606" fill="${edge[1]}"/>` + ext +
           (cut ? `<clipPath id="${cut}"><rect x="0" y="-600" width="800" height="1600"/></clipPath><g clip-path="url(#${cut})">${main}</g>` : main);
         if (out.front) L.front.insertAdjacentHTML('beforeend', out.front);
-        svg.querySelectorAll('[data-place]').forEach((p) => { S.places[p.getAttribute('data-place')] = p; });
+        if (under) paperBg(L.bg, out, id);
+        S.qa('[data-place]').forEach((p) => { S.places[p.getAttribute('data-place')] = p; });
         if (out.tick) S.onTick(out.tick.bind(null, S));
         if (out.fx) out.fx(S);
       },
@@ -714,17 +742,19 @@
       emit(kind, o) { S.emitters.push(Object.assign({ kind, rate: 6, acc: 0 }, o)); },
       // Role glows: the part of the picture that a card is about lights up in its colour.
       glow(role, ms, colour) {
-        const els = svg.querySelectorAll(`[data-role~="${role}"]`);
+        const els = S.qa(`[data-role~="${role}"]`);
         const f = `url(#${id}-g-${colour || role})`;
         els.forEach((e) => {
+          const was = e.getAttribute('filter') || '';
+          if (!/-g-/.test(was)) e._cut = was;
           e.setAttribute('filter', f);
           clearTimeout(e._gt);
-          e._gt = setTimeout(() => e.removeAttribute('filter'), ms || 1500);
+          e._gt = setTimeout(() => unlight(e), ms || 1500);
         });
         S.actors.forEach((a) => { if (a.roles && a.roles.includes(role)) a.pop = 1; });
         return els.length;
       },
-      unglow() { svg.querySelectorAll('[filter]').forEach((e) => { if (/-g-/.test(e.getAttribute('filter'))) e.removeAttribute('filter'); }); },
+      unglow() { S.qa('[filter]').forEach((e) => { if (/-g-/.test(e.getAttribute('filter'))) unlight(e); }); },
       stop() { S.alive = false; scenes.delete(S); },
       step(dt) { stepScene(S, dt); },
       start() { S.alive = true; scenes.add(S); },
@@ -744,7 +774,9 @@
   function setRoles(g, roles) { if (roles && roles.length) g.setAttribute('data-role', roles.join(' ')); }
   function baseActor(S, o, layer) {
     const g = el('g', { class: 'actor' });
-    (o.layer ? S.L[o.layer] : layer || S.L.act).appendChild(g);
+    let home = o.layer ? S.L[o.layer] : layer || S.L.act;
+    if (S.cut) { home = home.appendChild(el('g', { filter: S.cut })); }   // (its own group, so a glow can still be put on the actor)
+    home.appendChild(g);
     const a = {
       scene: S, g, x: o.x == null ? 400 : o.x, y: o.y == null ? 330 : o.y, s: o.s || 1, flip: o.flip ? -1 : 1, rot: o.rot || 0,
       roles: o.roles || [], pop: 0, action: o.act || 'idle', actT0: S.t, prev: null, blendT: 1, talking: false,
