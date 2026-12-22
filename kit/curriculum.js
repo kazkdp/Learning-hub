@@ -163,6 +163,24 @@
     'NCETM-4AS-1':  { code: 'NCETM-4AS-1',  framework: 'NCETM RtP',   band: 'y4',     title: 'Solve missing-part and inverse calculation problems using bar models' },
     'DfE-Y4-M-Time':{ code: 'DfE-Y4-M-Time',framework: 'DfE NC',      band: 'y4',     title: 'Convert between 12-hour and 24-hour clocks and solve elapsed-time problems' },
 
+    // Calculator Studio – DfE National Curriculum KS1–KS3
+    'DfE-Y2-M-Inv': { code: 'DfE-Y2-M-Inv', framework: 'DfE NC', band: 'y2', preKsStd: 6, title: 'Recognise and use the inverse relationship between addition and subtraction to check calculations and solve missing number problems' },
+    'DfE-Y2-M-Steps': { code: 'DfE-Y2-M-Steps', framework: 'DfE NC', band: 'y2', preKsStd: 6, title: 'Count in steps of 2, 3 and 5 from 0, and in tens from any number, forward and backward' },
+    'DfE-Y2-M-Mult': { code: 'DfE-Y2-M-Mult', framework: 'DfE NC', band: 'y2', preKsStd: 6, title: 'Calculate mathematical statements for multiplication and division within the multiplication tables, using the ×, ÷ and = signs' },
+    'DfE-Y3-M-Est': { code: 'DfE-Y3-M-Est', framework: 'DfE NC', band: 'y3', title: 'Estimate the answer to a calculation and use inverse operations to check answers' },
+    'DfE-Y4-M-Est': { code: 'DfE-Y4-M-Est', framework: 'DfE NC', band: 'y4', title: 'Estimate and use inverse operations to check answers to a calculation' },
+    'DfE-Y4-M-Dec': { code: 'DfE-Y4-M-Dec', framework: 'DfE NC', band: 'y4', title: 'Recognise and write decimal equivalents of any number of tenths or hundredths' },
+    'DfE-Y4-M-DecMoney': { code: 'DfE-Y4-M-DecMoney', framework: 'DfE NC', band: 'y4', title: 'Solve simple measure and money problems involving fractions and decimals to two decimal places' },
+    'DfE-Y5-M-Rem': { code: 'DfE-Y5-M-Rem', framework: 'DfE NC', band: 'y5', title: 'Divide numbers and interpret remainders appropriately for the context' },
+    'DfE-Y6-M-Mental': { code: 'DfE-Y6-M-Mental', framework: 'DfE NC', band: 'y6', title: 'Perform mental calculations, including with mixed operations and large numbers' },
+    'DfE-Y6-M-Neg': { code: 'DfE-Y6-M-Neg', framework: 'DfE NC', band: 'y6', title: 'Use negative numbers in context, and calculate intervals across zero' },
+    'DfE-Y6-M-Order': { code: 'DfE-Y6-M-Order', framework: 'DfE NC', band: 'y6', title: 'Use knowledge of the order of operations to carry out calculations involving the four operations' },
+    'KS3-M-Calc': { code: 'KS3-M-Calc', framework: 'DfE NC', band: 'y7', title: 'KS3 Number: use a calculator and other technologies to calculate results accurately and then interpret them appropriately' },
+    'KS3-M-Order': { code: 'KS3-M-Order', framework: 'DfE NC', band: 'y7', title: 'KS3 Number: use conventional notation for the priority of operations, including brackets, powers, roots and reciprocals' },
+    'KS3-M-Powers': { code: 'KS3-M-Powers', framework: 'DfE NC', band: 'y7', title: 'KS3 Number: use integer powers and associated real roots (square, cube and higher)' },
+    'KS3-M-Round': { code: 'KS3-M-Round', framework: 'DfE NC', band: 'y7', title: 'KS3 Number: round numbers and measures to an appropriate degree of accuracy' },
+    'KS3-M-Percent': { code: 'KS3-M-Percent', framework: 'DfE NC', band: 'y8', title: 'KS3 Number: define percentage as number of parts per hundred, and interpret percentages and percentage changes' },
+
     // English Writing & Grammar – DfE Pre-KS & National Curriculum Appendix 2
     'PKS-W1':       { code: 'PKS-W1',       framework: 'DfE Pre-KS',  band: 'pre-ks', preKsStd: 2, title: 'Build core Subject + Verb (Who + Doing) phrases and name concrete attributes' },
     'EYFS-W1':      { code: 'EYFS-W1',      framework: 'DfE EYFS',    band: 'eyfs',   preKsStd: 3, title: 'Expand spoken and visual sentences with What, Where and everyday describing words' },
@@ -224,6 +242,7 @@
         { activity: 'maths/addition.html',     title: 'Addition',     range: ['pre-ks', 'y1'], live: true },
         { activity: 'maths/subtraction.html',  title: 'Taking Away',  range: ['pre-ks', 'y1'], live: true },
         { activity: 'maths/place-value.html',  title: 'Place Value & Bar Models', range: ['y2', 'y4'], live: true },
+        { activity: 'maths/calculator.html',   title: 'Calculator Studio', range: ['pre-ks', 'y8'], live: true },
         { activity: null, title: 'Multiplication & Division Arrays', range: ['y2', 'y4'], live: false },
         { activity: null, title: 'Fractions, Decimals & Negatives', range: ['y4', 'y6'], live: false },
         { activity: null, title: 'Number Sense & Pre-Algebra', range: ['y6', 'y7'], live: false },
@@ -478,6 +497,50 @@
         { id: 'compare',   name: 'Comparing things',           skill: 'Comparing things',          band: 'y2',     ukCode: 'DfE-Y2-W-Adj', aet: ['aet-flex'], branch: 'comparatives', homeTip: 'Line up 3 household objects: big, bigger (-er for 2), biggest (-est for 3).' },
         { id: 'expand',    name: 'Expanded noun phrases',      skill: 'Expanded noun phrases',     band: 'y4',     ukCode: 'DfE-Y4-W-ENP', aet: ['aet-learn'],branch: 'where',        homeTip: 'Add a “where / with” tail after a noun: “the fluffy cat ON the sofa” or “the tall boy WITH a blue hat”.' },
         { id: 'create',    name: 'Describe the scene',         skill: 'Independent describing',    band: 'y4',     ukCode: 'DfE-Y4-W-ENP', aet: ['aet-comm', 'aet-pfa'], branch: 'composition', homeTip: 'Look at a favourite photo or comic panel and let him invent one full descriptive sentence.' }
+      ]
+    },
+
+    'maths/calculator.html': {
+      title: 'Calculator Studio',
+      emoji: '🧮',
+      section: 'Maths',
+      pathway: 'maths-number',
+      kind: 'ladder',
+      stageSource: 'maths/calculator/stages.js',
+      range: ['pre-ks', 'y8'],
+      ukCode: 'KS3-M-Calc',
+      aet: ['aet-indep', 'aet-pfa', 'aet-learn'],
+      nextChapter: 'Equations, Ratio & Problem Solving (Year 7–9)',
+      summary: 'Learning to use a calculator in 28 stages, with every sum acted out in dots: the keys, + − × ÷, fixing a slip, choosing the key, does the answer make sense, money and left-overs, then below zero, brackets, squares, rounding and percent (Pre-KS–Y8).',
+      stages: [
+        { id: 'find', name: 'Find the key', skill: 'Finding the keys', band: 'pre-ks', ukCode: 'PKS-M1', aet: ['aet-learn'], branch: 'keys', homeTip: 'Say a number and let him find it on a calculator, a phone or the TV remote.' },
+        { id: 'count', name: 'How many dots?', skill: 'Counting', band: 'pre-ks', ukCode: 'PKS-M1', aet: ['aet-learn'], branch: 'keys', homeTip: 'Put out up to 5 snacks. He counts them and presses that number.' },
+        { id: 'clear', name: 'Clear the screen', skill: 'Clearing the screen', band: 'eyfs', ukCode: 'EYFS-N1', aet: ['aet-indep'], branch: 'keys', homeTip: 'Take turns: you press any number, he presses C to clear it.' },
+        { id: 'add', name: 'Add with +', skill: 'Adding on a calculator', band: 'eyfs', ukCode: 'EYFS-N1', aet: ['aet-learn'], branch: 'sums', homeTip: 'Put 2 spoons and 3 spoons together, then check it on a calculator: 2 + 3 =.' },
+        { id: 'take', name: 'Take away with −', skill: 'Taking away on a calculator', band: 'eyfs', ukCode: 'EYFS-N1', aet: ['aet-learn'], branch: 'sums', homeTip: 'Start with 5 grapes and eat 2. Press 5 − 2 = and see if the calculator agrees.' },
+        { id: 'story', name: 'What happened?', skill: 'Choosing + or −', band: 'y1', ukCode: 'NCETM-1AS-2', aet: ['aet-flex'], branch: 'choosing', homeTip: 'While tidying, ask: “Did more come, or did some go? Which key is that?”' },
+        { id: 'digits', name: 'Two-digit numbers', skill: 'Two-digit numbers', band: 'y2', ukCode: 'NCETM-2NPV-1', aet: ['aet-learn'], branch: 'sums', homeTip: 'Read out house or bus numbers and let him press them: tens first, then ones.' },
+        { id: 'big', name: 'Bigger sums', skill: 'Bigger sums', band: 'y2', ukCode: 'NCETM-2NPV-1', aet: ['aet-learn'], branch: 'sums', homeTip: 'Add the pages of two books on a calculator, one key at a time.' },
+        { id: 'rub', name: 'Rub out a slip', skill: 'Fixing a slip', band: 'y2', ukCode: 'DfE-Y2-M-Inv', aet: ['aet-reg'], branch: 'fixing', homeTip: 'Make a slip on purpose and say calmly: “Oops, I can rub that out.”' },
+        { id: 'steps', name: 'Count in steps', skill: 'Counting in steps', band: 'y2', ukCode: 'DfE-Y2-M-Steps', aet: ['aet-learn'], branch: 'sums', homeTip: 'Press 5 + 5 = = = together and say each number out loud. (On a phone calculator, try it first: some work differently.)' },
+        { id: 'times', name: 'Rows with ×', skill: 'Multiplying on a calculator', band: 'y2', ukCode: 'DfE-Y2-M-Mult', aet: ['aet-learn'], branch: 'sums', homeTip: 'Look for rows: eggs in a box, windows, muffin trays. Press rows × how many in each.' },
+        { id: 'share', name: 'Share with ÷', skill: 'Dividing on a calculator', band: 'y2', ukCode: 'DfE-Y2-M-Mult', aet: ['aet-learn'], branch: 'sums', homeTip: 'Share 12 pennies between 3 cups, then check it with 12 ÷ 3.' },
+        { id: 'which', name: 'Which key?', skill: 'Choosing + − × ÷', band: 'y3', ukCode: 'DfE-Y3-M-Est', aet: ['aet-flex'], branch: 'choosing', homeTip: 'Tell a one-line story (“4 bags with 3 apples in each”) and ask only: “Which key?”' },
+        { id: 'broken', name: 'Broken key', skill: 'Making numbers another way', band: 'y3', ukCode: 'NCETM-3AS-1', aet: ['aet-flex'], branch: 'fixing', homeTip: 'Say “the 7 key is broken” and find another way to make 7 on the screen.' },
+        { id: 'about', name: 'About how many?', skill: 'Estimating first', band: 'y3', ukCode: 'DfE-Y3-M-Est', aet: ['aet-learn'], branch: 'checking', homeTip: 'Before pressing, ask: “About how many? More than 50 or less than 50?”' },
+        { id: 'slip', name: 'Can that be right?', skill: 'Spotting a wrong answer', band: 'y4', ukCode: 'DfE-Y4-M-Est', aet: ['aet-reg'], branch: 'checking', homeTip: 'Read out a silly total for the shopping (“£300 for milk?”) and let him tell you it can’t be right.' },
+        { id: 'back', name: 'Check it backwards', skill: 'Checking with the opposite sum', band: 'y4', ukCode: 'DfE-Y4-M-Est', aet: ['aet-learn'], branch: 'checking', homeTip: 'After any sum, press the opposite one to see if you get back to the start.' },
+        { id: 'point', name: 'The dot key', skill: 'Decimals on a calculator', band: 'y4', ukCode: 'DfE-Y4-M-Dec', aet: ['aet-learn'], branch: 'money', homeTip: 'Find a dot on something at home: a 1.5 litre bottle, or 2.5 kg on the scales.' },
+        { id: 'money', name: 'Money on the screen', skill: 'Reading money on the screen', band: 'y4', ukCode: 'DfE-Y4-M-DecMoney', aet: ['aet-indep'], branch: 'money', homeTip: 'Type a price from a receipt and ask how much it is: “4.5 on the screen, so…?”' },
+        { id: 'shop', name: 'At the shop', skill: 'Shopping sums', band: 'y5', ukCode: 'DfE-Y5-M-Coin', aet: ['aet-indep'], branch: 'money', homeTip: 'In a shop, let him add two or three prices on a phone before you pay.' },
+        { id: 'left', name: 'What’s left over?', skill: 'Left-over parts', band: 'y5', ukCode: 'DfE-Y5-M-Rem', aet: ['aet-pfa'], branch: 'checking', homeTip: 'Ask real ones: “9 of us and 4 in a car. How many cars?” The .25 people need a car too.' },
+        { id: 'head', name: 'Head or calculator?', skill: 'Choosing head or calculator', band: 'y6', ukCode: 'DfE-Y6-M-Mental', aet: ['aet-pfa'], branch: 'choosing', homeTip: 'Race: you use the calculator, he uses his head, for 10 + 10 and 100 + 5.' },
+        { id: 'zero', name: 'Below zero', skill: 'Numbers below zero', band: 'y6', ukCode: 'DfE-Y6-M-Neg', aet: ['aet-learn'], branch: 'further', homeTip: 'Look at the freezer or a winter weather forecast: what does the little − mean?' },
+        { id: 'order', name: 'Which part first?', skill: 'Order of operations', band: 'y6', ukCode: 'DfE-Y6-M-Order', aet: ['aet-flex'], branch: 'further', homeTip: 'Buy one £2 thing and three £4 things. Which part do you work out first?' },
+        { id: 'brackets', name: 'Brackets', skill: 'Brackets', band: 'y7', ukCode: 'KS3-M-Order', aet: ['aet-learn'], branch: 'further', homeTip: 'Turn a phone calculator sideways and find the ( and ) keys together.' },
+        { id: 'squares', name: 'Squares and roots', skill: 'Squares and square roots', band: 'y7', ukCode: 'KS3-M-Powers', aet: ['aet-learn'], branch: 'further', homeTip: 'Build a square from Lego or tiles: 4 rows of 4. Then press 4 and x².' },
+        { id: 'round', name: 'Too many digits', skill: 'Rounding money', band: 'y7', ukCode: 'KS3-M-Round', aet: ['aet-pfa'], branch: 'money', homeTip: 'Share a £10 takeaway between 3 on a calculator and decide what each person pays.' },
+        { id: 'percent', name: 'The % key', skill: 'Percentages', band: 'y8', ukCode: 'KS3-M-Percent', aet: ['aet-pfa'], branch: 'further', homeTip: 'Spot a “20% off” sign in a shop and work out the money off together.' }
       ]
     },
 
@@ -2821,7 +2884,7 @@
   }
 
   var api = {
-    version: 30,
+    version: 31,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

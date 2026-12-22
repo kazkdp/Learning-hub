@@ -33,6 +33,7 @@ Maths | Number | Addition | maths/addition.html | ➕
 Maths | Number | Taking Away | maths/subtraction.html | ➖
 Maths | Number | More or Less | maths/more-or-less.html | ⚖️
 Maths | Number | Place Value & Bar Models | maths/place-value.html | 🧱
+Maths | Number | Calculator Studio | maths/calculator.html | 🧮
 Maths | Time | Time Studio | maths/time-studio.html | 🕐
 Maths | Money | UK Coins & Shopping | maths/uk-coins.html | 🪙
 
