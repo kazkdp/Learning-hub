@@ -10,10 +10,10 @@ One list for everybody, so no book is made twice. The next book is the first one
 
 - The Three Little Pigs · Year 1 · Tales everyone knows · ChatGPT, 22 Dec 2026
 - When Plans Change · Year 2 · Feelings and new places · Antigravity, 22 Dec 2026
+- Frog and Owl Share a Tree · Year 3 · Poems and plays · ChatGPT, 22 Dec 2026
 
 ## Story ready
 
-- Frog and Owl Share a Tree · Year 3 · Poems and plays
 - The Lighthouse Code · Year 4 · Mysteries
 
 ## Kas's ideas
