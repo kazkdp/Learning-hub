@@ -4,11 +4,13 @@
 //   1. Required Library files exist (books/LIBRARY-RULES.md, books/catalog.json, books/_words/words-map.json, library/index.html, library/reader.html).
 //   2. library/reader.html uses Web Audio API only (zero <audio> tags, zero new Audio(), zero createElement('audio')).
 //   3. books/catalog.json and books/_words/words-map.json conform to the locked schema.
-//   4. Every book in books/catalog.json has valid cover.webp, book.json, page art/audio files, UK band (eyfs..y4), and valid word timestamps.
+//   4. Every book in books/catalog.json has valid cover.webp, book.json, page art/audio files, UK band (eyfs..y6), shelf, cover colour, and valid word timestamps.
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ALLOWED_BANDS = new Set(['eyfs', 'y1', 'y2', 'y3', 'y4']);
+const ALLOWED_BANDS = new Set(['eyfs', 'y1', 'y2', 'y3', 'y4', 'y5', 'y6']);
+const SHELVES = new Set(['Everyday stories', 'Tales everyone knows', 'The real world', 'Feelings and new places', 'Mysteries', 'Poems and plays']);
+const CLOTHS = new Set(['clay', 'blue', 'sage', 'gold', 'teal', 'lavender']);
 const SLUG_RE = /^[a-z0-9-]+$/;
 const problems = [];
 
@@ -26,14 +28,12 @@ const hasWordsMap = checkExists('books/_words/words-map.json', 'books/_words/wor
 checkExists('library/index.html', 'library/index.html');
 const hasReader = checkExists('library/reader.html', 'library/reader.html');
 
-// 1. Strict Web Audio API contract on library/reader.html (zero HTML5 <audio>)
-if (hasReader) {
-  const readerHtml = readFileSync('library/reader.html', 'utf8');
-  if (/<audio\b/i.test(readerHtml)) {
-    problems.push('library/reader.html contains an HTML5 <audio> element (must use Web Audio API AudioContext only)');
-  }
-  if (/\bnew\s+Audio\s*\(/i.test(readerHtml) || /createElement\s*\(\s*['"]audio['"]\s*\)/i.test(readerHtml)) {
-    problems.push('library/reader.html instantiates HTMLAudioElement (must use Web Audio API AudioContext only)');
+// 1. Strict Web Audio API contract on the reader (zero HTML5 <audio>)
+for (const file of hasReader ? ['library/reader.html', 'library/reader.js'] : []) {
+  if (!checkExists(file)) continue;
+  const code = readFileSync(file, 'utf8');
+  if (/<audio\b/i.test(code) || /\bnew\s+Audio\s*\(/i.test(code) || /createElement\s*\(\s*['"]audio['"]\s*\)/i.test(code)) {
+    problems.push(`${file} uses an HTML5 <audio> element (must use Web Audio API AudioContext only)`);
   }
 }
 
@@ -69,6 +69,36 @@ if (hasWordsMap) {
   }
 }
 
+// The recording and the timed words of a page, or of its easier version.
+function checkWords(p, prefix, id) {
+  if (typeof p.audio !== 'string' || !p.audio.trim()) {
+    problems.push(`${prefix}: missing audio path`);
+  } else if (!existsSync(join('books', id, p.audio))) {
+    problems.push(`${prefix}: missing audio file "${join('books', id, p.audio)}"`);
+  }
+  if (typeof p.text !== 'string' || !p.text.trim()) problems.push(`${prefix}: missing text`);
+  if (!Array.isArray(p.words) || !p.words.length) {
+    problems.push(`${prefix}: words must be a non-empty array`);
+    return;
+  }
+  let prevStart = -1;
+  p.words.forEach((w, wi) => {
+    const at = `${prefix} word #${wi + 1}`;
+    if (!w || typeof w.t !== 'string' || !w.t.length) {
+      problems.push(`${at}: missing display token "t"`);
+      return;
+    }
+    if (typeof w.k !== 'string') problems.push(`${at}: missing lookup key "k"`);
+    else if (wordsMap && !wordsMap[w.k]) problems.push(`${at}: "${w.k}" is not in words-map.json, so tapping it has no recording`);
+    if (typeof w.s !== 'number' || typeof w.e !== 'number' || w.s < 0 || w.e < w.s) {
+      problems.push(`${at}: invalid timestamps s=${w.s}, e=${w.e}`);
+    } else if (w.s < prevStart) {
+      problems.push(`${at}: start timestamp ${w.s} goes backwards after ${prevStart}`);
+    }
+    prevStart = typeof w.s === 'number' ? w.s : prevStart;
+  });
+}
+
 // 3. Validate books/catalog.json and every listed book
 let bookCount = 0;
 if (hasCatalog) {
@@ -99,8 +129,10 @@ if (hasCatalog) {
           problems.push(`catalog.json "${id}" is missing title`);
         }
         if (!ALLOWED_BANDS.has(entry.band)) {
-          problems.push(`catalog.json "${id}" has invalid band "${entry.band}" (allowed: eyfs, y1, y2, y3, y4)`);
+          problems.push(`catalog.json "${id}" has invalid band "${entry.band}" (allowed: ${[...ALLOWED_BANDS].join(', ')})`);
         }
+        if (!SHELVES.has(entry.topic)) problems.push(`catalog.json "${id}" topic "${entry.topic}" is not a shelf (${[...SHELVES].join(', ')})`);
+        if (!CLOTHS.has(entry.cloth)) problems.push(`catalog.json "${id}" cloth "${entry.cloth}" is not a cover colour (${[...CLOTHS].join(', ')})`);
         if (!Number.isInteger(entry.pageCount) || entry.pageCount < 1) {
           problems.push(`catalog.json "${id}" must have integer pageCount >= 1`);
         }
@@ -139,6 +171,17 @@ if (hasCatalog) {
           problems.push(`${bookPath}: pageCount (${book.pageCount}) must match pages.length (${book.pages.length}) and catalog.json (${entry.pageCount})`);
         }
 
+        if (book.topic !== entry.topic || book.cloth !== entry.cloth) problems.push(`${bookPath}: topic and cloth must match catalog.json`);
+        if (book.talk) {
+          const { order, ask } = book.talk;
+          if (!Array.isArray(order) || order.length !== 3 || !order.every((n, i) => Number.isInteger(n) && n > (i ? order[i - 1] : 0) && n <= book.pages.length)) {
+            problems.push(`${bookPath}: talk.order must be three page numbers, first to last`);
+          }
+          if (!Array.isArray(ask) || ask.length !== 2 || !ask.every((q) => typeof q === 'string' && q)) problems.push(`${bookPath}: talk.ask must be two questions`);
+        }
+        const withEasy = book.pages.filter((p) => p && p.easy).length;
+        if (withEasy && withEasy !== book.pages.length) problems.push(`${bookPath}: every page needs easier words, or none`);
+
         book.pages.forEach((p, idx) => {
           const prefix = `${bookPath} page ${idx + 1}`;
           if (!p || typeof p !== 'object') {
@@ -153,34 +196,8 @@ if (hasCatalog) {
           } else if (!existsSync(join('books', id, p.image))) {
             problems.push(`${prefix}: missing image file "${join('books', id, p.image)}"`);
           }
-          if (typeof p.audio !== 'string' || !p.audio.trim()) {
-            problems.push(`${prefix}: missing audio path`);
-          } else if (!existsSync(join('books', id, p.audio))) {
-            problems.push(`${prefix}: missing audio file "${join('books', id, p.audio)}"`);
-          }
-          if (typeof p.text !== 'string' || !p.text.trim()) {
-            problems.push(`${prefix}: missing text`);
-          }
-          if (!Array.isArray(p.words) || !p.words.length) {
-            problems.push(`${prefix}: words must be a non-empty array`);
-          } else {
-            let prevStart = -1;
-            p.words.forEach((w, wi) => {
-              if (!w || typeof w.t !== 'string' || !w.t.length) {
-                problems.push(`${prefix} word #${wi + 1}: missing display token "t"`);
-                return;
-              }
-              if (typeof w.k !== 'string') {
-                problems.push(`${prefix} word #${wi + 1}: missing lookup key "k"`);
-              }
-              if (typeof w.s !== 'number' || typeof w.e !== 'number' || w.s < 0 || w.e < w.s) {
-                problems.push(`${prefix} word #${wi + 1}: invalid timestamps s=${w.s}, e=${w.e}`);
-              } else if (w.s < prevStart) {
-                problems.push(`${prefix} word #${wi + 1}: start timestamp ${w.s} goes backwards after ${prevStart}`);
-              }
-              prevStart = typeof w.s === 'number' ? w.s : prevStart;
-            });
-          }
+          checkWords(p, prefix, id);
+          if (p.easy) checkWords(p.easy, `${prefix} (easier words)`, id);
         });
       }
     }

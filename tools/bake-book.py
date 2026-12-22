@@ -19,6 +19,7 @@ environment as GOOGLE_TTS_KEY. Never put the key in a file, a commit or a chat.
 """
 import argparse
 import base64
+import io
 import json
 import os
 import re
@@ -27,6 +28,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,7 +44,11 @@ TTS_URL = os.environ.get('GOOGLE_TTS_URL', 'https://texttospeech.googleapis.com/
 RATE = 24000
 ART_SIZE = (1152, 864)
 ART_MAX_BYTES = 150_000
-BANDS = {'eyfs', 'y1', 'y2', 'y3', 'y4'}
+BANDS = {'eyfs', 'y1', 'y2', 'y3', 'y4', 'y5', 'y6'}
+SHELVES = {'Everyday stories', 'Tales everyone knows', 'The real world', 'Feelings and new places', 'Mysteries',
+           'Poems and plays'}
+CLOTHS = {'clay', 'blue', 'sage', 'gold', 'teal', 'lavender'}
+LINE_GAP = 0.35     # seconds of quiet between two speakers in a play
 
 # Spelled the same, said two ways: the story has to say which one it means.
 TWO_WAYS = {'read', 'lead', 'wind', 'tear', 'tears', 'live', 'lives', 'bow', 'row', 'close', 'wound', 'minute', 'sow'}
@@ -99,6 +105,41 @@ def split_text(marked):
     return ' '.join(w[0] for w in words), words
 
 
+def read_page(marked, voices):
+    """One page of story.json. A new line in the text starts a new line in the book; in a play, each line is 'Name: words'."""
+    words, lines, shown_lines = [], [], []
+    for line in marked.split('\n'):
+        by = None
+        if voices:
+            m = re.match(r'^([^:]+): (.+)$', line)
+            if not m or m[1] not in voices:
+                raise BookError(f'each line of a play starts with a name from "voices" and a colon, not "{line[:30]}"')
+            by, line = m[1], m[2]
+        text, found = split_text(line)
+        for n, (shown, key) in enumerate(found):
+            word = {'t': shown, 'k': key}
+            if n == 0 and by:
+                word['by'] = by          # the reader prints the name; the voice doesn't say it
+            elif n == 0 and words:
+                word['br'] = True
+            words.append(word)
+        lines.append((by, text))
+        shown_lines.append(f'{by}: {text}' if by else text)
+    return {'text': '\n'.join(shown_lines), 'words': words, 'lines': lines}
+
+
+def talk_problems(talk, count):
+    if talk is None:
+        return []
+    order, ask = talk.get('order'), talk.get('ask')
+    out = []
+    if not (isinstance(order, list) and len(order) == 3 and order == sorted(set(order)) and 1 <= order[0] and order[-1] <= count):
+        out.append('"talk.order" must be three page numbers, first to last')
+    if not (isinstance(ask, list) and len(ask) == 2 and all(isinstance(q, str) and q for q in ask)):
+        out.append('"talk.ask" must be two questions')
+    return out
+
+
 def load_story(slug):
     if not re.match(r'^[a-z0-9-]+$', slug):
         raise BookError('the book folder name may only use a-z, 0-9 and -')
@@ -115,16 +156,31 @@ def load_story(slug):
         problems.append('"voice" must be a British Chirp 3 HD voice, such as ' + WORD_VOICE)
     if not story.get('pages'):
         problems.append('story.json needs "pages"')
+    if story.get('topic') not in SHELVES:
+        problems.append(f'"topic" is the shelf: one of {", ".join(sorted(SHELVES))}')
+    if story.get('cloth') not in CLOTHS:
+        problems.append(f'"cloth" is the colour of the cover: one of {", ".join(sorted(CLOTHS))}')
+    voices = story.get('voices') or {}
+    problems += [f'"voices": {name} needs a British Chirp 3 HD voice' for name, v in voices.items() if not VOICE_RE.match(v)]
+    full, easier = story.get('pages') or [], story.get('easyPages') or []
+    if easier and len(easier) != len(full):
+        problems.append(f'"easyPages" has {len(easier)} pages and "pages" has {len(full)}: they share the pictures, so they must match')
+    problems += talk_problems(story.get('talk'), len(full))
     pages = []
-    for i, marked in enumerate(story.get('pages') or [], 1):
-        text, words = split_text(marked)
-        for shown, key in words:
-            if re.search(r'\d', shown):
-                problems.append(f'page {i}: write the number "{shown}" as a word')
-            if key in TWO_WAYS:
-                problems.append(f'page {i}: "{key}" can be said two ways; mark it, such as {key}{{{key}-past}} '
-                                f'(see HOW-TO-MAKE-A-BOOK.md)')
-        pages.append({'text': text, 'words': words})
+    for kind, texts in (('page', full), ('easy page', easier)):
+        for i, marked in enumerate(texts, 1):
+            try:
+                page = read_page(marked, voices)
+            except BookError as err:
+                problems.append(f'{kind} {i}: {err}')
+                continue
+            for w in page['words']:
+                if re.search(r'\d', w['t']):
+                    problems.append(f'{kind} {i}: write the number "{w["t"]}" as a word')
+                if w['k'] in TWO_WAYS:
+                    problems.append(f'{kind} {i}: "{w["k"]}" can be said two ways; mark it, such as {w["k"]}{{{w["k"]}-past}} '
+                                    f'(see HOW-TO-MAKE-A-BOOK.md)')
+            pages.append({**page, 'n': i, 'easy': kind != 'page', 'name': f'p{i:02d}' + ('-easy' if kind != 'page' else '')})
     if problems:
         raise BookError('\n  '.join(['the story needs fixing:'] + problems))
     return folder, story, pages
@@ -153,7 +209,7 @@ def spells(parts, key):
 
 
 def survey(folder, story, pages, bank):
-    keys = list(dict.fromkeys(k for p in pages for _, k in p['words']))
+    keys = list(dict.fromkeys(w['k'] for p in pages for w in p['words']))
     new = [k for k in keys if k not in bank]
     given = story.get('newWords') or {}
     problems = []
@@ -163,7 +219,7 @@ def survey(folder, story, pages, bank):
             problems.append(f'new word "{k}" needs its sounds in "newWords", such as "{k}": {{"phonics": ["…"]}}')
         elif 'say' not in given[k] and not spells(parts, k):
             problems.append(f'the parts of "{k}" ({" · ".join(parts)}) do not spell the word')
-    for name, out in pictures(folder, len(pages)):
+    for name, out in pictures(folder, len(story['pages'])):
         if not out.exists() and not picture_source(folder, name):
             problems.append(f'no picture for {name} (put it in books/{folder.name}/raw/{name}.png)')
     return keys, new, given, problems
@@ -198,6 +254,21 @@ def speak(text, voice, key):
             if attempt == 5:
                 raise BookError(f'could not reach Google: {err.reason}')
         time.sleep(3 * attempt)
+
+
+def speak_lines(lines, story, key):
+    """A page as one WAV: the narrator reads it all, or in a play each speaker reads their own lines."""
+    if lines[0][0] is None:
+        return speak(' '.join(text for _, text in lines), story['voice'], key)
+    joined = io.BytesIO()
+    with wave.open(joined, 'wb') as out:
+        out.setparams((1, 2, RATE, 0, 'NONE', ''))
+        for n, (by, text) in enumerate(lines):
+            if n:
+                out.writeframes(b'\0\0' * int(RATE * LINE_GAP))
+            with wave.open(io.BytesIO(speak(text, story['voices'][by], key))) as part:
+                out.writeframes(part.readframes(part.getnframes()))
+    return joined.getvalue()
 
 
 def to_mp3(wav, out, trim):
@@ -280,38 +351,45 @@ def bake(slug, again):
     key = os.environ.get('GOOGLE_TTS_KEY', '').strip()
     book_path = folder / 'book.json'
     old = load_json(book_path) if book_path.exists() else {}
-    old_pages = old.get('pages', []) if old.get('voice') == story['voice'] else []
+    same_voice = old.get('voice') == story['voice'] and old.get('voices') == story.get('voices')
+    old_text = {}
+    for n, p in enumerate(old.get('pages', []) if same_voice else [], 1):
+        old_text[f'p{n:02d}'] = p['text']
+        old_text[f'p{n:02d}-easy'] = (p.get('easy') or {}).get('text')
 
-    def is_done(i, page):
-        return (i not in again and i <= len(old_pages) and old_pages[i - 1]['text'] == page['text']
-                and (folder / 'audio' / f'p{i:02d}.mp3').exists())
+    def is_done(page):
+        return (page['n'] not in again and old_text.get(page['name']) == page['text']
+                and (folder / 'audio' / f'{page["name"]}.mp3').exists())
 
-    to_record = [i for i, p in enumerate(pages, 1) if not is_done(i, p)]
+    to_record = {p['name'] for p in pages if not is_done(p)}
     if (to_record or new) and not key:
         raise BookError('no GOOGLE_TTS_KEY in the environment, so nothing can be recorded')
 
-    make_pictures(folder, len(pages))
+    count = len(story['pages'])
+    make_pictures(folder, count)
     out_pages = []
-    for i, page in enumerate(pages, 1):
-        mp3 = folder / 'audio' / f'p{i:02d}.mp3'
-        if i in to_record:
-            to_mp3(speak(page['text'], story['voice'], key), mp3, trim=False)
-            print(f'  page {i}: recorded')
-        times = word_times(mp3, [w for w, _ in page['words']])
-        out_pages.append({
-            'page': i, 'image': f'art/p{i:02d}.webp', 'audio': f'audio/p{i:02d}.mp3', 'text': page['text'],
-            'words': [{'t': t, 'k': k, 's': s, 'e': e} for (t, k), (s, e) in zip(page['words'], times)],
-        })
+    for page in pages:
+        mp3 = folder / 'audio' / f'{page["name"]}.mp3'
+        if page['name'] in to_record:
+            to_mp3(speak_lines(page['lines'], story, key), mp3, trim=False)
+            print(f'  {page["name"]}: recorded')
+        times = word_times(mp3, [w['t'] for w in page['words']])
+        said = {'audio': f'audio/{page["name"]}.mp3', 'text': page['text'],
+                'words': [{**w, 's': s, 'e': e} for w, (s, e) in zip(page['words'], times)]}
+        if page['easy']:
+            out_pages[page['n'] - 1]['easy'] = said
+        else:
+            out_pages.append({'page': page['n'], 'image': f'art/p{page["n"]:02d}.webp', **said})
     for k in new:
         clip = WORDS_DIR / 'audio' / clip_name(k)
         to_mp3(speak(given[k].get('say', k), WORD_VOICE, key), clip, trim=True)
         bank[k] = {'phonics': given[k]['phonics'], 'audio': str(clip.relative_to(ROOT).as_posix()), 'accept': []}
         print(f'  new word: {k}')
 
-    about = {'id': slug, 'title': story['title'], 'band': story['band'], 'pageCount': len(pages)}
-    if story.get('topic'):
-        about['topic'] = story['topic']
-    save_json(book_path, {**about, 'voice': story['voice'], 'pages': out_pages})
+    about = {'id': slug, 'title': story['title'], 'band': story['band'], 'pageCount': count,
+             'topic': story['topic'], 'cloth': story['cloth']}
+    extra = {k: story[k] for k in ('voices', 'talk') if story.get(k)}
+    save_json(book_path, {**about, 'voice': story['voice'], **extra, 'pages': out_pages})
     save_bank(bank)
     catalog = load_json(CATALOG)
     entry = {**about, 'cover': f'books/{slug}/cover.webp', 'book': f'books/{slug}/book.json'}
@@ -322,7 +400,7 @@ def bake(slug, again):
         catalog['books'].append(entry)
     save_json(CATALOG, catalog)
     size = sum(p.stat().st_size for p in folder.rglob('*') if p.is_file() and 'raw' not in p.parts)
-    print(f'Done: {len(pages)} pages, {len(new)} new words, {len(keys) - len(new)} reused, {size / 1e6:.1f} MB.')
+    print(f'Done: {count} pages, {len(new)} new words, {len(keys) - len(new)} reused, {size / 1e6:.1f} MB.')
     print('Now run: node tools/check-library.mjs')
 
 
@@ -330,7 +408,7 @@ def check(slug):
     folder, story, pages = load_story(slug)
     keys, new, given, problems = survey(folder, story, pages, load_json(WORDS_MAP))
     chars = sum(len(p['text']) for p in pages) + sum(len(k) for k in new)
-    print(f'{story["title"]}: {len(pages)} pages, {sum(len(p["words"]) for p in pages)} words')
+    print(f'{story["title"]}: {len(story["pages"])} pages, {sum(len(p["words"]) for p in pages if not p["easy"])} words')
     print(f'Already recorded: {len(keys) - len(new)} of {len(keys)} different words')
     print(f'New words to record: {", ".join(new) or "none"}')
     print(f'Google voice needed: at most {chars} characters')
