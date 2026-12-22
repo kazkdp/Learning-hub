@@ -35,22 +35,22 @@
       line: 'My eyes send messages to my brain. My brain tells me what I see.',
       steps: [
         { note: 'Follow the message', mix: [{ k: 'follow', path: ['apple', 'eye', 'brain'], thing: 'message', n: 2, views: ['eyeBrain'], ask: 'I look at the apple. Where does the message go next?', hint: 'I look with my eye. Then the message goes to my brain.' }] },
-        { note: 'Which part tells me what I see?', mix: [{ k: 'jobTap', pool: ['brain'], n: 0, views: ['eyeBrain'] }, { k: 'follow', path: ['apple', 'eye', 'brain'], thing: 'message', n: 0, views: ['eyeBrain'], ask: 'I look at the apple. Where does the message go next?', hint: 'I look with my eye. Then the message goes to my brain.' }] },
+        { note: 'Which part tells me what I see?', mix: [{ k: 'jobTap', pool: ['brain'], others: ['apple', 'eye'], n: 0, views: ['eyeBrain'], ask: 'Which part tells me what I see? Tap it.' }, { k: 'follow', path: ['apple', 'eye', 'brain'], thing: 'message', n: 0, views: ['eyeBrain'], ask: 'I look at the apple. Where does the message go next?', hint: 'I look with my eye. Then the message goes to my brain.' }, { k: 'label', pool: ['apple', 'eye', 'brain'], n: 3, views: ['eyeBrain'] }] },
       ] },
-    { id: 'gameBrain', name: 'Game: Be the brain', short: 'Be the brain', band: 'y3', skill: 'The brain and the muscles', noJump: true, sidetrackable: true, gateNeed: 6,
+    { id: 'gameBrain', name: 'Game: Be the brain', short: 'Be the brain', band: 'y3', skill: 'The brain and the muscles', noJump: true, sidetrackable: true, gateNeed: 6, after: ['muscles/brain'],
       line: 'You are my brain! Send the message to the part that must move.',
       steps: [
         { note: '2 parts to choose from', mix: [{ k: 'brain', n: 2 }] },
         { note: '4 parts to choose from', mix: [{ k: 'brain', n: 4 }] },
       ] },
     { id: 'hear', name: 'How I hear', short: 'Hearing', band: 'y4', skill: 'How we hear',
-      line: 'A sound is a shake called a vibration. It goes in at my outer ear, down my ear canal, to my eardrum.',
+      line: 'A sound is a shake called a vibration. It goes in at my outer ear. It goes down my ear canal to my eardrum.',
       steps: [
         { note: '2 parts glow', mix: [{ k: 'tap', pool: EAR3, n: 2, views: ['earSound'] }] },
         { note: 'Move the sound', mix: [{ k: 'follow', path: ['drum'].concat(EAR3), thing: 'sound', n: 2, views: ['earSound'] }, { k: 'tap', pool: EAR3, n: 3, views: ['earSound'] }] },
         { note: '3 labels', mix: [{ k: 'label', pool: EAR3, n: 3, views: ['earSection'] }, { k: 'follow', path: ['drum'].concat(EAR3), thing: 'sound', n: 0, views: ['earSound'] }] },
       ] },
-    { id: 'gameWho', name: 'Game: Who am I?', short: 'Who am I?', band: 'y4', skill: 'Bones, muscles, teeth and food', noJump: true, sidetrackable: true, gateNeed: 6,
+    { id: 'gameWho', name: 'Game: Who am I?', short: 'Who am I?', band: 'y4', skill: 'Bones, muscles, teeth and food', noJump: true, sidetrackable: true, gateNeed: 6, after: ['food/label', 'teeth/jobs'],
       line: 'I am hiding! Listen to my clues, then pick who I am.',
       steps: [
         { note: '3 to choose from', mix: [{ k: 'who', bank: 'y34', n: 3 }] },
@@ -69,7 +69,7 @@
         { note: 'Change the light, and watch', mix: [{ k: 'cause', bank: 'pupil', n: 2 }] },
         { note: 'Bright or dim?', mix: [{ k: 'cause', bank: 'pupil', n: 3 }, { k: 'choose', bank: 'pupil', n: 2 }] },
       ] },
-    { id: 'gameWhoAll', name: 'Game: Who am I? (all of me)', short: 'Who am I? 2', band: 'y6', skill: 'All the parts of the body', noJump: true, sidetrackable: true, gateNeed: 6,
+    { id: 'gameWhoAll', name: 'Game: Who am I? (all of me)', short: 'Who am I? 2', band: 'y6', skill: 'All the parts of the body', noJump: true, sidetrackable: true, gateNeed: 6, after: ['heart/myheart', 'breathing/airway'],
       line: 'I am hiding! I can be any part of the body. Listen to my clues, then pick who I am.',
       steps: [
         { note: '3 to choose from', mix: [{ k: 'who', bank: 'all', n: 3 }] },
@@ -145,8 +145,8 @@
   // Who am I? (games.js): three clues each, the easiest last; everything from Years 3 and 4.
   const CAUSE = {
     pupil: [
-      { ask: 'What makes my pupil get bigger?', now: { view: 'eyeBright', with: 'lamp-on' }, a: 'lamp-off', of: ['lamp-on', 'bell'], then: { view: 'eyeDim', with: 'lamp-off' }, tip: 'It gets bigger to let more light in.', said: 'In dim light, my pupil gets bigger.' },
-      { ask: 'What makes my pupil get smaller?', now: { view: 'eyeDim', with: 'lamp-off' }, a: 'lamp-on', of: ['lamp-off', 'bell'], then: { view: 'eyeBright', with: 'lamp-on' }, tip: 'It gets smaller when there is a lot of light.', said: 'In bright light, my pupil gets smaller.' },
+      { ask: 'What makes my pupil get bigger?', now: { view: 'eyeBright', with: 'lamp-on' }, a: 'lamp-off', of: ['lamp-on', 'spoon'], then: { view: 'eyeDim', with: 'lamp-off' }, tip: 'It gets bigger to let more light in.', said: 'In dim light, my pupil gets bigger.' },
+      { ask: 'What makes my pupil get smaller?', now: { view: 'eyeDim', with: 'lamp-off' }, a: 'lamp-on', of: ['lamp-off', 'spoon'], then: { view: 'eyeBright', with: 'lamp-on' }, tip: 'It gets smaller when there is a lot of light.', said: 'In bright light, my pupil gets smaller.' },
     ],
   };
   const CLUES = {

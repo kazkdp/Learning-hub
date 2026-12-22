@@ -22,10 +22,10 @@
       line: 'Food goes in at my mouth and down to my stomach. What I don\u2019t use leaves when I go to the toilet.',
       steps: [
         { note: 'Mouth or stomach (2 glow)', mix: [{ k: 'tap', pool: ['mouth', 'stomach'], n: 2, views: IN }] },
-        { note: 'No glows', mix: [{ k: 'tap', pool: ['mouth', 'stomach'], n: 0, views: IN }] },
+        { note: 'No glows; in, down and out', mix: [{ k: 'tap', pool: ['mouth', 'stomach'], n: 0, views: IN }, { k: 'choose', bank: 'inout', n: 2 }, { k: 'name', pool: ['mouth', 'stomach'], n: 2, views: IN }] },
       ] },
     { id: 'journey', name: 'The food\u2019s journey', short: 'The journey', band: 'y4', skill: 'The food\u2019s journey', noJump: true,
-      line: 'My food goes from my mouth down my oesophagus, to my stomach, my small intestine, then my large intestine.',
+      line: 'My food goes down my oesophagus to my stomach. Then it goes through my small intestine. Last is my large intestine.',
       steps: [
         { note: 'Move the food: 2 parts glow', mix: [{ k: 'follow', path: TUBE, n: 2, views: IN }] },
         { note: '3 parts glow', mix: [{ k: 'follow', path: TUBE, n: 3, views: IN }, { k: 'tap', pool: TUBE, n: 3, views: IN }] },
@@ -46,13 +46,13 @@
         { note: '5 parts', mix: [{ k: 'place', pool: ['stomach', 'liver', 'smallIntestine', 'largeIntestine', 'oesophagus'], n: 5, views: IN }] },
       ] },
     { id: 'jobs', name: 'What each part does', short: 'Jobs', band: 'y4', skill: 'What each part does', same: true,
-      line: 'Each part has a job: chewing, squeezing, churning, taking in the goodness, and taking water back.',
+      line: 'My mouth chews. My oesophagus squeezes. My stomach churns. My small intestine takes in the goodness. My large intestine takes water back.',
       steps: [
         { note: 'Which part does this job? 2 glow', mix: [{ k: 'jobTap', pool: TUBE, n: 2, views: IN }] },
         { note: '4 glow', mix: [{ k: 'jobTap', pool: TUBE, n: 4, views: IN }] },
         { note: 'No glows', mix: [{ k: 'jobTap', pool: TUBE, n: 0, views: IN }] },
       ] },
-    { id: 'gameGap', name: 'Game: Fill the gap', short: 'Fill the gap', band: 'y4', skill: 'What each part does', noJump: true, sidetrackable: true, gateNeed: 6,
+    { id: 'gameGap', name: 'Game: Fill the gap', short: 'Fill the gap', band: 'y4', skill: 'What each part does', noJump: true, sidetrackable: true, gateNeed: 6, after: ['bones/jobs'],
       line: 'A piece of the sentence is missing. Find the part that fits.',
       steps: [
         { note: 'Silly things that can\u2019t fit', mix: [{ k: 'gap', bank: 'parts', level: 'silly' }] },
@@ -60,7 +60,7 @@
         { note: 'Parts that are close together', mix: [{ k: 'gap', bank: 'parts', level: 'near' }] },
       ] },
     { id: 'order', name: 'The whole journey in order', short: 'In order', band: 'y4', skill: 'The food\u2019s journey',
-      line: 'Put my food\u2019s journey in order, from the first part to the last.',
+      line: 'Put my food\u2019s journey in order. The first part goes first.',
       steps: [
         { note: '3 parts', mix: [{ k: 'order', path: TUBE, n: 3, views: IN }] },
         { note: '5 parts', mix: [{ k: 'order', path: TUBE, n: 5, views: IN }] },
@@ -71,7 +71,7 @@
         { note: 'The wrong label', mix: [{ k: 'wrong', pool: ORGANS, n: 4, views: IN }] },
         { note: 'A missing label too', mix: [{ k: 'missing', pool: ORGANS, n: 5, views: IN }, { k: 'wrong', pool: ORGANS, n: 5, views: IN }] },
       ] },
-    { id: 'gameFeed', name: 'Game: Feed the body', short: 'Feed the body', band: 'y4', skill: 'The food\u2019s journey', noJump: true, sidetrackable: true, gateNeed: 6,
+    { id: 'gameFeed', name: 'Game: Feed the body', short: 'Feed the body', band: 'y4', skill: 'The food\u2019s journey', noJump: true, sidetrackable: true, gateNeed: 6, after: ['teeth/jobs'],
       line: 'Pick the teeth for my food. Then move it all the way through.',
       steps: [
         { note: '2 parts glow', mix: [{ k: 'feed', n: 2 }] },
@@ -112,6 +112,7 @@
   // Answers that are not parts of the body.
   const O = (word, pic) => ({ word, pic });
   const OPTS = {
+    leaves: O('It leaves when I go to the toilet.'), staysIn: O('It stays inside me.'),
     toilet: O('It leaves the body when you go to the toilet.'), 
     carb: O('carbohydrate', '🍞'), protein: O('protein', '🥚'), fat: O('fat', '🧈'),
     sugars: O('sugars (glucose)'), aminoAcids: O('amino acids'), fattyAcids: O('fatty acids and glycerol'),
@@ -132,6 +133,11 @@
     less: O('Much less digested food would get into the blood.'), more: O('More food would get into the blood.'), same: O('Nothing would change.'),
   };
   const BANKS = {
+    inout: [
+      { q: 'Where does my food go in?', crop: IN_PIC, a: 'mouth', opts: ['mouth', 'stomach'], tip: 'I chew it there first.', after: 'My food goes in at my mouth.' },
+      { q: 'I swallow my food. Where does it go?', crop: IN_PIC, a: 'stomach', opts: ['stomach', 'mouth'], tip: 'It goes down, inside my tummy.', after: 'My food goes down to my stomach.' },
+      { q: 'What happens to the food I don\u2019t use?', crop: IN_PIC, a: 'leaves', opts: ['leaves', 'staysIn'], tip: 'Think: why do I go to the toilet?', after: 'It leaves when I go to the toilet.' },
+    ],
     bigSmall: [
       { q: 'Food is made mostly of three kinds of big molecule. Which list is right?', crop: IN_PIC, a: 'threeKinds', opts: ['threeKinds', 'bodyParts', 'waterAir'] },
       { q: 'What does digestion break big food molecules into?', pic: '✂️', a: 'smallMol', opts: ['smallMol', 'bigger', 'waterOnly'] },

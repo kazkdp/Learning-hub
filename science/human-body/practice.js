@@ -3,13 +3,6 @@
 (function (root) {
   'use strict';
 
-  // Every new fact defaults to an introduction. Only these revisions of familiar
-  // material can be tried early, and only after its source lessons have been seen.
-  const previews = {
-    outside: { name: ['big', 'face'], label: ['big', 'more'], scenes: ['senses'] },
-    bones: { label: ['feel', 'armbones', 'legbones'] },
-    food: { place: ['label'], order: ['journey'] }
-  };
   const purpose = {
     outside: { naming: 'name', consolidation: 'label every', application: 'sides scenes', assessment: 'missing wrong' },
     growing: { application: 'order changes' },
@@ -26,10 +19,13 @@
   function stage(ch, st) {
     const roles = purpose[ch] || {};
     const role = Object.keys(roles).find(k => roles[k].split(' ').includes(st.id)) || 'introduction';
-    const eligible = ['naming', 'consolidation', 'application'].includes(role);
-    const requires = eligible && (previews[ch] || {})[st.id];
-    return { ...st, role, requires, noJump: !!st.noJump || !requires };
+    // The ladder's two ways past a stage are on for all of them: a stage he is stuck on steps aside and is practised
+    // among the later ones (sidetrackable), and a harder one can be tried early (see mayTry).
+    return { ...st, role, sidetrackable: true, taught: !st.noJump, noJump: true };
   }
+  // The ladder offers a try at the next stage after two right in a row. Two right answers with only two parts glowing
+  // can be luck, so here it waits until he is past this stage's easiest step. The next stage's scene always plays first.
+  const mayTry = (st, ladder) => st.taught && ladder.state.step > 0;
 
   // Distances are CSS pixels. A close tie has no unambiguous destination.
   // Only an intentional hit inside a different target can be an error.
@@ -80,9 +76,6 @@
       return list.slice().sort((a, b) => priority(a) - priority(b));
     }
     function turn(key) { return (data.turns[key] || 0) + 1; }
-    function ready(st, ladder) {
-      return !!st.requires && st.requires.every(id => ladder.state.seen.includes(ladder.num(id)));
-    }
     // Never call moveTo for a warm-up. It explicitly starts a stage from scratch.
     function warmups(ladder, daily) {
       const s = ladder.state;
@@ -101,9 +94,9 @@
       }
       return ladder.next();
     }
-    return { load, result, finish, rank, turn, ready, warmups, next,
+    return { load, result, finish, rank, turn, warmups, next,
       save: () => ({ practice: data, returnTo: resume }),
       returning: id => { resume = id; } };
   }
-  root.BodyPractice = { create, stage, destination };
+  root.BodyPractice = { create, stage, mayTry, destination };
 })(typeof window === 'undefined' ? module.exports : window);

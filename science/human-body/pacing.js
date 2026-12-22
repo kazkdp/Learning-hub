@@ -3,7 +3,18 @@
 (function (root) {
   'use strict';
   const speaking = () => !!root.Kit?.isSpeaking?.();
-  function hush() { root.Kit?.stopSpeaking?.(); }
+  let saying = 0;
+  function hush() { saying++; root.Kit?.stopSpeaking?.(); }
+  // Says one line, or a list of lines one after another (a question, then its clue; the names on the cards). Each is a
+  // line of its own, so each can be one recording. Anything said later, or hush(), ends the list.
+  async function say(lines) {
+    if (root.Kit?.setting?.('readAloud') === false || !root.Kit?.speakThen) return;
+    const mine = ++saying;
+    for (const line of [].concat(lines).filter(Boolean)) {
+      if (mine !== saying) return;
+      await root.Kit.speakThen(line, 1500 + line.length * 110, { rate: 0.95, pitch: 1.05 });
+    }
+  }
 
   function watch(element, steps, blocked) {
     let timer, x, y, pos = 0, stopped = false;
@@ -52,14 +63,14 @@
     }
     function speak(line, force) {
       if (!line || !coach.voiceOn()) return;
-      if (!force && lastLine === line && Date.now() - lastTime < 6500) return;
+      if (!force && String(lastLine) === String(line) && Date.now() - lastTime < 6500) return;
       lastLine = line; lastTime = Date.now();
-      coach.say(line);
+      say(line);
     }
-    function begin(it, say, learn) {
+    function begin(it, ask, learn) {
       stop();
-      prompt = say.voice || say.text;
-      choices = say.options;
+      prompt = ask.voice || ask.text;
+      choices = ask.options;
       const fixed = ['label', 'place', 'sort', 'order', 'mixed', 'wrong', 'missing', 'name', 'job', 'follow'].includes(it.kind);
       const key = it.kind + '|' + prompt;
       const same = fixed && key === lastTask && !learn;
@@ -68,14 +79,16 @@
       const justShown = it.kind === demonstrated && !learn;
       demonstrated = null;
       if (!justShown) {
-        if (!same) speak((learn ? learn + ' ' : '') + prompt, true);
+        if (!same) speak([].concat(learn || [], prompt), true);
         else if (repeats === 1 && !S.plan?.review) speak('Let’s do another one.');
         else if (repeats % 5 === 4) speak('Your turn.');
       }
       const steps = [];
       if (choices) steps.push({ ms: 5000, run: () => { if (choices && !S.misses) speak(choices); } });
-      steps.push({ ms: 10000, run: pulse });
-      steps.push({ ms: 12000, run: () => { if (!S.misses) clue(it); } });
+      // A harder one is there to see what he knows, so he gets twice as long to think before any help.
+      const slow = S.plan?.peek ? 2 : 1;
+      steps.push({ ms: 10000 * slow, run: pulse });
+      steps.push({ ms: 12000 * slow, run: () => { if (!S.misses) clue(it); } });
       clock = watch(document.querySelector('.app-shell'), steps, () =>
         !live() || it.busy || document.getElementById('grownupsBtn').getAttribute('aria-expanded') === 'true');
     }
@@ -102,5 +115,5 @@
       demonstrated(kind) { demonstrated = kind; },
       reset() { stop(); lastTask = ''; demonstrated = null; } };
   }
-  root.BodyPacing = { create, watch, hush };
+  root.BodyPacing = { create, watch, hush, say };
 })(window);

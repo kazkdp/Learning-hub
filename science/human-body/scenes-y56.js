@@ -76,7 +76,7 @@
       { enter: 'bloodFig' },
       { say: 'My blood carries things to every part of me.' },
       { glow: 'smallIntestine', say: 'This is my small intestine.' },
-      { prop: 'food-bit', out: 'smallIntestine', at: [0.7, 0.55], h: 130, say: 'Here my blood picks up food.' },
+      { prop: 'food-bit', out: 'smallIntestine', at: [0.7, 0.55], h: 130, say: 'Here my blood picks up tiny bits of food.' },
       { prop: 'water-drop', out: 'smallIntestine', at: [0.81, 0.55], h: 140, say: 'And water.' },
       { glow: 'lungs', say: 'These are my lungs.' },
       { prop: 'oxygen', out: 'lungs', at: [0.75, 0.32], h: 130, say: 'Here my blood picks up oxygen, from the air.' },

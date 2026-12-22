@@ -31,14 +31,14 @@
 
   const STAGES = [
     { id: 'big', name: 'Big parts', short: 'Big parts', band: 'eyfs', skill: 'Body parts',
-      line: 'Find the big parts of the body: head, arms, hands, legs, feet and tummy.',
+      line: 'My big parts: head, arms, hands, legs, feet and tummy.',
       steps: [
         { note: '2 parts glow, far apart', mix: [{ k: 'tap', pool: BIG, n: 2, far: true, views: ['front'] }] },
         { note: '3 parts glow', mix: [{ k: 'tap', pool: BIG, n: 3, views: ['front'] }] },
         { note: 'The whole body', mix: [{ k: 'tap', pool: BIG, n: 0, views: ['front'] }] },
       ] },
     { id: 'face', name: 'My face', short: 'My face', band: 'eyfs', skill: 'Parts of the face', same: true,
-      line: 'Now the face: eyes, nose, mouth and ears.',
+      line: 'My face has eyes, a nose, a mouth and ears.',
       steps: [
         { note: '2 parts glow', mix: [{ k: 'tap', pool: FACE, n: 2, views: ['face'] }] },
         { note: '3 parts glow', mix: [{ k: 'tap', pool: FACE, n: 3, views: ['face'] }] },
@@ -52,14 +52,14 @@
         { note: '3 names, parts close together', mix: [{ k: 'name', pool: BIG, n: 3, near: true, views: ['front'] }, { k: 'name', pool: FACE, n: 3, views: ['face'] }] },
       ] },
     { id: 'more', name: 'More parts', short: 'More parts', band: 'y1', skill: 'Body parts', same: true,
-      line: 'More parts now: neck, shoulders, elbows, knees and chest.',
+      line: 'More of me: neck, shoulders, elbows, knees and chest.',
       steps: [
         { note: 'Tap it, 2 parts glow', mix: [{ k: 'tap', pool: MORE, n: 2, far: true, views: ['front'] }] },
         { note: 'Tap it from 3; name it from 2', mix: [{ k: 'tap', pool: MORE.concat(BIG), n: 3, views: ['front'] }, { k: 'name', pool: MORE, n: 2, views: ['front'] }] },
         { note: 'The whole body; name it from 3', mix: [{ k: 'tap', pool: MORE.concat(BIG), n: 0, views: ['front'] }, { k: 'name', pool: MORE, n: 3, views: ['front'] }] },
       ] },
     { id: 'senses', name: 'My senses', short: 'Senses', band: 'y1', skill: 'Senses', same: true,
-      line: 'I see with my eyes, hear with my ears, smell with my nose, taste with my tongue and feel with my skin.',
+      line: 'I see with my eyes. I hear with my ears. I smell with my nose. I taste with my tongue. I feel with my skin.',
       steps: [
         { note: 'Tap it on the face, 2 parts glow', mix: [{ k: 'sense', n: 2 }] },
         { note: '3 parts glow', mix: [{ k: 'sense', n: 3 }] },
@@ -74,35 +74,35 @@
       ] },
     // (the id 'handsfeet' is from when the hand and the foot were one stage: ids never change)
     { id: 'handsfeet', name: 'My hands', short: 'My hands', band: 'y1', skill: 'Parts of the hand', same: true,
-      line: 'A close look at my hand: fingers, a thumb, nails, knuckles, a wrist and a palm.',
+      line: 'My hand has fingers, a thumb, nails and knuckles. It has a wrist and a palm.',
       steps: [
         { note: 'Tap it, 2 parts glow', mix: [{ k: 'tap', pool: HAND, n: 2, far: true, views: ['hand'] }, { k: 'tap', pool: PALM, n: 2, far: true, views: ['palm'] }] },
         { note: 'Tap it from 3; name it from 2', mix: [{ k: 'tap', pool: HAND, n: 3, views: ['hand'] }, { k: 'tap', pool: PALM, n: 3, views: ['palm'] }, { k: 'name', pool: HAND, n: 2, views: ['hand'] }] },
         { note: 'Label 3; name it from 3', mix: [{ k: 'label', pool: HAND, n: 3, views: ['hand'] }, { k: 'name', pool: PALM, n: 3, views: ['palm'] }, { k: 'tap', pool: HAND, n: 0, views: ['hand'] }] },
       ] },
     { id: 'feet', name: 'My feet', short: 'My feet', band: 'y1', skill: 'Parts of the foot', same: true,
-      line: 'A close look at my foot: toes, toenails, a heel, an ankle and a sole.',
+      line: 'My foot has toes, toenails, a heel, an ankle and a sole.',
       steps: [
         { note: 'Tap it, 2 parts glow', mix: [{ k: 'tap', pool: FOOT, n: 2, far: true, views: ['foot'] }] },
         { note: 'Tap it from 3; name it from 2', mix: [{ k: 'tap', pool: FOOT, n: 3, views: ['foot'] }, { k: 'name', pool: FOOT, n: 2, views: ['foot'] }] },
         { note: 'Label 3; name it from 3', mix: [{ k: 'label', pool: FOOT, n: 3, views: ['foot'] }, { k: 'name', pool: FOOT, n: 3, views: ['foot'] }] },
       ] },
     { id: 'facesmall', name: 'The whole face', short: 'The whole face', band: 'y2', skill: 'Parts of the face', same: true,
-      line: 'Smaller parts of the face: chin, cheeks, forehead, eyebrows, eyelashes and lips.',
+      line: 'Smaller parts of my face: chin, cheeks, forehead, eyebrows, eyelashes and lips.',
       steps: [
         { note: 'Tap it, 2 parts glow', mix: [{ k: 'tap', pool: FACE2, n: 2, far: true, views: ['face'] }] },
         { note: 'Tap it from 3; name it from 3', mix: [{ k: 'tap', pool: FACE2.concat(FACE), n: 3, views: ['face'] }, { k: 'name', pool: FACE2, n: 3, views: ['face'] }] },
         { note: 'Label 4', mix: [{ k: 'label', pool: FACE2.concat(FACE), n: 4, views: ['face'] }, { k: 'name', pool: FACE2.concat(FACE), n: 3, views: ['face'] }] },
       ] },
     { id: 'back', name: 'Front and back', short: 'Front and back', band: 'y2', skill: 'Body parts', same: true,
-      line: 'The body from behind: back, bottom, calves and heels.',
+      line: 'Me from behind: my back, bottom, calves and heels.',
       steps: [
         { note: 'Tap it, 2 parts glow', mix: [{ k: 'tap', pool: BACKV, n: 2, far: true, views: ['back'] }] },
         { note: 'Tap it from 3; name it from 3', mix: [{ k: 'tap', pool: BACKV, n: 3, views: ['back'] }, { k: 'name', pool: BACKV, n: 3, views: ['back'] }] },
         { note: 'Label 4', mix: [{ k: 'label', pool: BACKV, n: 4, views: ['back'] }, { k: 'tap', pool: BACKV, n: 0, views: ['back'] }] },
       ] },
     { id: 'every', name: 'Every part', short: 'Every part', band: 'y2', skill: 'Labelling the body', same: true,
-      line: 'Hips, thighs, shins, ankles and wrists, then a whole labelled body.',
+      line: 'My hips, thighs, shins, ankles and wrists.',
       steps: [
         { note: 'Tap it from 3', mix: [{ k: 'tap', pool: EVERY.concat(MORE), n: 3, views: ['front'] }] },
         { note: 'Name it from 3', mix: [{ k: 'name', pool: EVERY.concat(MORE), n: 3, views: ['front'] }, { k: 'tap', pool: EVERY.concat(MORE, BIG), n: 0, views: ['front'] }] },

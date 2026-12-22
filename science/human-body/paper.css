@@ -20,7 +20,7 @@ body::after {
   background: url("paper-linen.webp") 0 0 / 256px; opacity: .34;
 }
 /* the cards are a coarser card than the page: their own weave shows more, the painted skin stays clean */
-.prompt, .answer-card.lh-btn:not(.has-pic):not(.is-used), .carry-on, .chapter-card, .card, .big-btn.lh-btn, #turnBtn, .th-say, .mat, .mat-word, .gap-hole, .gap-word,
+.prompt, .answer-card.lh-btn:not(.has-pic):not(.is-used), .carry-on, .card, .big-btn.lh-btn, #turnBtn, .th-say, .mat, .mat-word, .gap-hole, .gap-word,
 .cards:has(> .has-pic), .life-track, .life-name, .who-card, .cause-heart em, .look-pic.lh-btn { background-image: url("paper-linen.webp") !important; background-size: 256px !important; }
 
 /* ---------- where things sit ---------- */
@@ -142,16 +142,9 @@ body::after {
 .big-btn.lh-btn, #turnBtn { border-radius: 10px; background: var(--sage); border: 0; color: var(--cream); font-weight: 600; --card-edge: var(--sage-edge); box-shadow: var(--lift-1); }
 body.is-home .app-shell { min-height: calc(100dvh - var(--bar-h, 64px)); }
 body.is-home .home { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; column-gap: 5vw; row-gap: 26px; max-width: 1080px; padding: 0; }
-body.is-picking .home { padding: 14px 0 28px; }
 .home-pic { height: calc(100dvh - var(--bar-h, 64px) - 34px); align-self: end; }
 body.is-home .app-shell { padding-bottom: 0; }
 .home-pic svg, .home-pic img { width: 100%; height: 100%; display: block; object-fit: contain; object-position: bottom; }
-/* "Pick a topic": the big picture makes way for the topics */
-body.is-picking .home { grid-template-columns: 1fr; align-items: start; align-content: start; }
-body.is-picking .home-pic { display: none; }
-body.is-picking .home-words { display: grid; grid-template-columns: 1fr auto; align-items: center; }
-body.is-picking .carry-on { grid-column: 1 / -1; grid-row: 2; display: none; }
-body.is-picking .home-title { font-size: 2.2rem; }
 .home-words { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .home-title { font-size: clamp(2.4rem, 5vw, 3.6rem); letter-spacing: -.02em; line-height: 1; text-align: left; margin: 0; }
 .carry-on { position: relative; align-self: stretch; align-items: flex-start; color: var(--cream); --card-edge: var(--sage-edge); background: var(--sage); border-radius: 12px; padding: 22px 96px 24px 28px; box-shadow: var(--lift-2); transition: transform .16s ease; }
@@ -160,11 +153,7 @@ body.is-picking .home-title { font-size: 2.2rem; }
 .carry-title { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; }
 .carry-go { position: absolute; right: 22px; top: 50%; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; background: #C99A3C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / 28px no-repeat; }
 .topic-btn { align-self: flex-start; background: none; border: 0; box-shadow: none; padding: 0 6px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: #CBB994; }
-.chapter-list { grid-column: 1 / -1; gap: 16px; }
-.chapter-card { background: var(--card); border: 0; border-radius: 10px; box-shadow: var(--lift-1); padding: 10px 16px 10px 10px; }
-.cc-pic { flex: none; width: 76px; height: 76px; border-radius: 8px; overflow: hidden; background: var(--page); }
-.cc-pic svg, .cc-pic img { object-fit: contain; width: 100%; height: 100%; display: block; }
-@media (hover: hover) { .carry-on:hover, .chapter-card:hover { transform: translateY(-2px); } }
+@media (hover: hover) { .carry-on:hover { transform: translateY(-2px); } }
 
 /* the scenes and the hands-on games: the same card, the same pencil */
 .th-tag, .th-word, .th-say, .mat, .th-zone { background: var(--card); }

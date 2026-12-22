@@ -14,7 +14,7 @@
   const PARTS = [
     // the big parts (Reception)
     P('head', 'head', 'the', ['front', 'back'], 'Look at the very top of the body.', 'eyfs'),
-    P('arm', 'arm', 'an', ['front', 'back'], 'Look at the sides of the body, between the shoulder and the hand.', 'eyfs'),
+    P('arm', 'arm', 'an', ['front', 'back'], 'Look at the side of the body, below the shoulder.', 'eyfs'),
     P('hand', 'hand', 'a', ['front', 'back'], 'Look at the end of an arm.', 'eyfs'),
     P('leg', 'leg', 'a', ['front', 'back'], 'Look at the bottom half of the body.', 'eyfs'),
     P('foot', 'foot', 'a', ['front', 'back'], 'Look at the very bottom of the body.', 'eyfs'),
@@ -53,33 +53,33 @@
     // more of the body (Year 2)
     P('bottom', 'bottom', 'the', ['back'], 'This is the body from behind. Look just above the legs.', 'y2'),
     P('calf', 'calf', 'a', ['back'], 'This is the body from behind. Look at the back of a leg, below the knee.', 'y2'),
-    P('hip', 'hip', 'a', ['front', 'skeleton'], 'Look at the sides of the body, at the top of the legs.', 'y2'),
+    P('hip', 'hip', 'a', ['front', 'skeleton'], 'Look at the top of the legs, at the sides.', 'y2'),
     P('thigh', 'thigh', 'a', ['front'], 'Look at the top part of a leg.', 'y2'),
     P('shin', 'shin', 'a', ['front'], 'Look at the front of a leg, below the knee.', 'y2'),
     // inside the mouth (Year 1) and the kinds of teeth (Year 4). Teeth jobs are said as "these teeth …".
-    P('tongue', 'tongue', 'the', ['mouth'], 'Look inside the mouth, behind the teeth.', 'y1', { job: 'moves the food round and helps you swallow' }),
+    P('tongue', 'tongue', 'the', ['mouth'], 'Look inside the mouth, behind the teeth.', 'y1', { job: 'moves my food round and helps me swallow' }),
     P('gums', 'gums', 'the', ['mouth'], 'Look where the teeth grow out of.', 'y1'),
     P('incisor', 'incisor', 'an', ['teeth', 'toothkinds'], 'Look at the very front of the mouth.', 'y4', { plural: 'incisors', job: 'cut and bite food', teeth: true }),
     P('canine', 'canine', 'a', ['teeth', 'toothkinds'], 'Look at the pointed teeth, next to the front teeth.', 'y4', { plural: 'canines', job: 'tear food', teeth: true }),
     P('premolar', 'premolar', 'a', ['teeth', 'toothkinds'], 'Look between the pointed teeth and the big back teeth.', 'y4', { plural: 'premolars', job: 'crush and grind food', teeth: true }),
     P('molar', 'molar', 'a', ['teeth', 'toothkinds'], 'Look at the big teeth at the very back.', 'y4', { plural: 'molars', job: 'crush and grind food', teeth: true }),
     // the food's journey (Year 4); one name for each part, always the same (oesophagus is the food pipe)
-    P('mouth', 'mouth', 'the', ['face', 'inside', 'chest', 'chestIn', 'openChest'], 'Look at the bottom half of the face.', 'eyfs', { job: 'chews the food and makes it wet with spit' }),
-    P('oesophagus', 'oesophagus', 'the', ['inside'], 'Look at the thin tube that goes down from the mouth. It is the food pipe.', 'y4', { job: 'squeezes the food down to the stomach' }),
-    P('stomach', 'stomach', 'the', ['inside'], 'Look at the bag on the right of the picture, under the ribs.', 'y4', { job: 'churns the food and mixes it with juices' }),
-    P('liver', 'liver', 'the', ['inside'], 'Look at the big dark part on the left of the picture, under the ribs.', 'y4', { job: 'makes bile, which helps to break down fat' }),
-    P('smallIntestine', 'small intestine', 'the', ['inside', 'bloodFig'], 'Look at the long, coiled tube in the middle of the tummy.', 'y4', { job: 'takes the goodness from the food into the blood' }),
-    P('largeIntestine', 'large intestine', 'the', ['inside'], 'Look at the wide tube that goes round the edge, like a frame.', 'y4', { job: 'takes water back out of what is left' }),
+    P('mouth', 'mouth', 'the', ['face', 'inside', 'chest', 'chestIn', 'openChest'], 'Look at the bottom half of the face.', 'eyfs', { job: 'chews my food and makes it wet' }),
+    P('oesophagus', 'oesophagus', 'the', ['inside'], 'Look at the thin tube that goes down from the mouth. It is the food pipe.', 'y4', { job: 'squeezes my food down to my stomach' }),
+    P('stomach', 'stomach', 'the', ['inside'], 'Look at the bag on the right, under the ribs.', 'y4', { job: 'churns my food round and round' }),
+    P('liver', 'liver', 'the', ['inside'], 'Look at the big dark part on the left, under the ribs.', 'y4', { job: 'makes bile, which helps to break down fat' }),
+    P('smallIntestine', 'small intestine', 'the', ['inside', 'bloodFig'], 'Look at the long, coiled tube in the middle of the tummy.', 'y4', { job: 'takes the goodness into my blood' }),
+    P('largeIntestine', 'large intestine', 'the', ['inside'], 'Look at the wide tube round the edge, like a frame.', 'y4', { job: 'takes the water back' }),
     P('rectum', 'rectum', 'the', ['inside'], 'Look near the end of the tube, at the bottom.', 'y7', { job: 'holds the waste until you go to the toilet' }),
     P('anus', 'anus', 'the', ['inside'], 'Look at the very end of the tube.', 'y7', { job: 'lets the waste out of the body when you go to the toilet' }),
     // the lining of the small intestine (KS3)
     P('villus', 'villus', 'a', ['villi'], 'Look at one of the finger shapes.', 'y8', { plural: 'villi' }),
     P('bloodVessel', 'blood vessel', 'the', ['villi'], 'Look at the red tube along the bottom.', 'y8'),
     // the skeleton (Year 3): plain names first. noun 'bone' makes the questions "Which bone…?"
-    P('skull', 'skull', 'the', ['skeleton'], 'Look at the very top of the skeleton.', 'y3', { noun: 'bone', job: 'protects the brain', jobCard: 'protecting the brain' }),
+    P('skull', 'skull', 'the', ['skeleton'], 'Look at the very top of the skeleton.', 'y3', { noun: 'bone', job: 'protects my brain', jobCard: 'protecting my brain' }),
     P('jaw', 'jaw', 'the', ['skeleton'], 'Look at the bottom of the skull, where the bottom teeth are.', 'y3', { noun: 'bone', job: 'holds the bottom teeth and moves when you chew', jobCard: 'holding the bottom teeth' }),
-    P('backbone', 'backbone', 'the', ['skeleton'], 'Look down the middle, below the ribs.', 'y3', { noun: 'bone', job: 'holds the body up', jobCard: 'holding the body up' }),
-    P('ribs', 'ribs', 'the', ['skeleton', 'chest', 'chestIn'], 'Look at the curved bones round the chest.', 'y3', { noun: 'bone', many: true, job: 'protect the heart and lungs', jobCard: 'protecting the heart and lungs' }),
+    P('backbone', 'backbone', 'the', ['skeleton'], 'Look down the middle, below the ribs.', 'y3', { noun: 'bone', job: 'holds me up', jobCard: 'holding me up' }),
+    P('ribs', 'ribs', 'the', ['skeleton', 'chest', 'chestIn'], 'Look at the curved bones round the chest.', 'y3', { noun: 'bone', many: true, job: 'protect my heart and lungs', jobCard: 'protecting my heart and lungs' }),
     P('collarbone', 'collarbone', 'a', ['skeleton'], 'Look at the top of the chest, going out to the shoulder.', 'y3', { noun: 'bone' }),
     P('pelvis', 'pelvis', 'the', ['skeleton'], 'Look at the wide bones at the hips.', 'y3', { noun: 'bone', job: 'holds up the top of the body and joins the legs to it', jobCard: 'joining the legs to the body' }),
     P('upperArmBone', 'upper arm bone', 'an', ['skeleton', 'arm', 'armBent'], 'Look between the shoulder and the elbow.', 'y3', { noun: 'bone' }),
@@ -103,8 +103,8 @@
     // the muscles (Year 3; the pairs and the science names at KS3)
     P('shoulderMuscle', 'shoulder muscle', 'a', ['muscles'], 'Look at the top of an arm.', 'y3', { noun: 'muscle' }),
     P('chestMuscle', 'chest muscle', 'a', ['muscles'], 'Look at the top of the body, below the neck.', 'y3', { noun: 'muscle' }),
-    P('biceps', 'biceps', 'the', ['muscles', 'arm', 'armBent'], 'Look at the front of the upper arm, on top of the bone.', 'y3', { noun: 'muscle', job: 'bends the arm', jobCard: 'bending the arm' }),
-    P('triceps', 'triceps', 'the', ['musclesBack', 'arm', 'armBent'], 'Look at the back of the upper arm, under the bone.', 'y3', { noun: 'muscle', job: 'straightens the arm', jobCard: 'straightening the arm' }),
+    P('biceps', 'biceps', 'the', ['muscles', 'arm', 'armBent'], 'Look at the upper arm, on top of the bone.', 'y3', { noun: 'muscle', job: 'bends my arm', jobCard: 'bending my arm' }),
+    P('triceps', 'triceps', 'the', ['musclesBack', 'arm', 'armBent'], 'Look at the back of the upper arm, under the bone.', 'y3', { noun: 'muscle', job: 'pulls my arm straight', jobCard: 'pulling my arm straight' }),
     P('tummyMuscles', 'tummy muscles', 'the', ['muscles'], 'Look at the middle of the body, at the front.', 'y3', { noun: 'muscle', many: true }),
     P('thighMuscle', 'thigh muscle', 'a', ['muscles'], 'Look at the top half of a leg, at the front.', 'y3', { noun: 'muscle' }),
     P('shinMuscle', 'shin muscle', 'a', ['muscles'], 'Look at the front of a leg, below the knee.', 'y3', { noun: 'muscle' }),
@@ -112,19 +112,19 @@
     P('bottomMuscle', 'bottom muscle', 'a', ['musclesBack'], 'This is the body from behind. Look just above the legs.', 'y3', { noun: 'muscle' }),
     P('calfMuscle', 'calf muscle', 'a', ['musclesBack'], 'This is the body from behind. Look at the back of a leg, below the knee.', 'y3', { noun: 'muscle' }),
     P('forearmMuscles', 'forearm muscles', 'the', ['muscles'], 'Look between the elbow and the wrist.', 'y3', { noun: 'muscle', many: true }),
-    P('tendon', 'tendon', 'a', ['arm', 'armBent'], 'Look at the white strip at the end of the biceps, by the elbow.', 'y3', { job: 'joins a muscle to a bone', jobCard: 'joining a muscle to a bone' }),
+    P('tendon', 'tendon', 'a', ['arm', 'armBent'], 'Look at the white strip by the elbow.', 'y3', { job: 'joins my muscle to my bone', jobCard: 'joining my muscle to my bone' }),
     P('quadriceps', 'quadriceps', 'the', ['muscles'], 'Look at the front of a thigh.', 'y7', { noun: 'muscle', job: 'straightens the leg at the knee', jobCard: 'straightening the leg' }),
     P('hamstrings', 'hamstrings', 'the', ['musclesBack'], 'This is the body from behind. Look at the back of a thigh.', 'y7', { noun: 'muscle', many: true, job: 'bend the leg at the knee', jobCard: 'bending the leg' }),
     // the heart and blood (Year 6: "the main parts of the human circulatory system, and the functions of the heart,
     // blood vessels and blood"). The heart and the lungs are named early: children meet them long before Year 6.
     // Every job here has an -ing card, so one part and many parts read the same way on the cards.
     P('heart', 'heart', 'the', ['chest', 'chestIn', 'circulation', 'loops', 'openChest', 'bloodLoop', 'bloodFig'], 'Look between the two lungs.', 'y2',
-      { noun: 'organ', job: 'pumps blood round the body', jobCard: 'pumping blood round the body', whereBy: { loops: 'Look at the box in the middle, between the lungs and the body.', bloodLoop: 'It pumps. Look on the left.' } }),
-    P('lungs', 'lungs', 'the', ['chest', 'chestIn', 'circulation', 'loops', 'openChest', 'bloodFig'], 'Look at the two big pink parts in the chest, one on each side.', 'y2',
+      { noun: 'organ', job: 'pumps blood round my body', jobCard: 'pumping blood round my body', whereBy: { loops: 'Look at the box in the middle, between the lungs and the body.', bloodLoop: 'It pumps. Look on the left.' } }),
+    P('lungs', 'lungs', 'the', ['chest', 'chestIn', 'circulation', 'loops', 'openChest', 'bloodFig'], 'Look at the two big pink parts in the chest.', 'y2',
       { noun: 'organ', many: true, job: 'take oxygen from the air into the blood', jobCard: 'taking oxygen from the air into the blood', whereBy: { loops: 'Look at the box at the top.' } }),
-    P('arteries', 'arteries', 'the', ['loops', 'bloodLoop', 'bloodFig'], 'Look at the red tube that goes from the heart down to the body.', 'y6',
+    P('arteries', 'arteries', 'the', ['loops', 'bloodLoop', 'bloodFig'], 'Look at the red tube going down to the body.', 'y6',
       { noun: 'blood vessel', many: true, job: 'carry blood away from the heart', jobCard: 'carrying blood away from the heart', whereBy: { bloodLoop: 'Look at the red tube. Its arrows point away from the heart.', bloodFig: 'Look at the red tubes.' } }),
-    P('veins', 'veins', 'the', ['loops', 'bloodLoop', 'bloodFig'], 'Look at the blue tube that comes up from the body to the heart.', 'y6',
+    P('veins', 'veins', 'the', ['loops', 'bloodLoop', 'bloodFig'], 'Look at the blue tube coming up to the heart.', 'y6',
       { noun: 'blood vessel', many: true, job: 'carry blood back to the heart', jobCard: 'carrying blood back to the heart', whereBy: { bloodLoop: 'Look at the blue tube. Its arrows point back to the heart.', bloodFig: 'Look at the blue tubes.' } }),
     P('bodyBox', 'body', 'the', ['loops', 'bloodLoop'], 'Look at the box at the bottom.', 'y6', { job: 'uses the oxygen and food that the blood brings', jobCard: 'using the oxygen and food', whereBy: { bloodLoop: 'Look on the right.' } }),
     P('rightSide', 'right side of the heart', 'the', ['loops'], 'Look at the blue half of the heart. The heart faces you, so its right side is on your left.', 'y8',
@@ -147,7 +147,7 @@
     P('platelet', 'platelet', 'a', ['blood'], 'Look at the tiny purple bits.', 'y7', { job: 'helps a cut to stop bleeding', jobCard: 'helping a cut to stop bleeding' }),
     P('plasma', 'plasma', 'the', ['blood'], 'Look at the yellow liquid all round the cells.', 'y7', { job: 'carries the cells, food and water round the body', jobCard: 'carrying the cells, food and water' }),
     // breathing (Year 6 names the lungs and windpipe; KS3 "the structure and functions of the gas exchange system")
-    P('windpipe', 'windpipe', 'the', ['chest', 'chestIn', 'openChest'], 'Look at the tube with rings on it, going down the middle of the neck.', 'y6', { job: 'carries air down to the lungs', jobCard: 'carrying air down to the lungs' }),
+    P('windpipe', 'windpipe', 'the', ['chest', 'chestIn', 'openChest'], 'Look at the tube with rings, down the middle of the neck.', 'y6', { job: 'carries air down to the lungs', jobCard: 'carrying air down to the lungs' }),
     P('bronchi', 'bronchi', 'the', ['chest', 'chestIn'], 'Look where the windpipe splits into two tubes, one for each lung.', 'y7', { many: true, job: 'carry air into each lung', jobCard: 'carrying air into each lung' }),
     P('diaphragm', 'diaphragm', 'the', ['chest', 'chestIn'], 'Look at the curved sheet of muscle under the lungs.', 'y7', { noun: 'muscle', job: 'pulls down to help you breathe in', jobCard: 'pulling down to help you breathe in' }),
     P('bronchiole', 'bronchiole', 'a', ['alveoli'], 'Look at the thin air tube coming in from the top left.', 'y7', { job: 'carries air to the air sacs', jobCard: 'carrying air to the air sacs' }),
@@ -175,11 +175,11 @@
     P('retina', 'retina', 'the', ['eyeSection'], 'Look at the pink layer round the back of the eye.', 'y8', { job: 'senses the light and sends messages to the brain', jobCard: 'sensing the light' }),
     P('opticNerve', 'optic nerve', 'the', ['eyeSection'], 'Look at the yellow tube coming out of the back of the eye.', 'y8', { job: 'carries messages from the eye to the brain', jobCard: 'carrying messages to the brain' }),
     // the brain (Year 3, Kas's lesson plan: two short stages, no chapter of its own)
-    P('brain', 'brain', 'the', ['signals', 'eyeBrain'], 'Look inside the head, at the top.', 'y3', { job: 'sends messages round the body', jobCard: 'sending messages' }),
+    P('brain', 'brain', 'the', ['signals', 'eyeBrain'], 'Look inside the head, at the top.', 'y3', { job: 'sends messages round my body', jobCard: 'sending messages' }),
     P('apple', 'apple', 'the', ['eyeBrain'], 'Look on the left of the picture.', 'y3'),
     P('drum', 'drum', 'the', ['earSound'], 'Look at the very left of the picture.', 'y4'),
     P('outerEar', 'outer ear', 'the', ['earSection'], 'Look at the curved part on the left. It is the part of the ear you can see.', 'y4', { job: 'collects sound and sends it into the ear', jobCard: 'collecting sound' }),
-    P('earCanal', 'ear canal', 'the', ['earSection'], 'Look at the tube that goes into the head from the outer ear.', 'y4', { job: 'carries the sound to the eardrum', jobCard: 'carrying the sound to the eardrum' }),
+    P('earCanal', 'ear canal', 'the', ['earSection'], 'Look at the tube that goes in from the outer ear.', 'y4', { job: 'carries the sound to the eardrum', jobCard: 'carrying the sound to the eardrum' }),
     P('eardrum', 'eardrum', 'the', ['earSection'], 'Look at the thin skin at the end of the ear canal.', 'y4', { job: 'vibrates when the sound reaches it', jobCard: 'vibrating when the sound reaches it' }),
     P('earBones', 'ear bones', 'the', ['earSection'], 'Look at the three tiny bones just after the eardrum.', 'y8', { noun: 'bone', many: true, job: 'pass the vibrations on to the cochlea', jobCard: 'passing the vibrations on to the cochlea' }),
     P('cochlea', 'cochlea', 'the', ['earSection'], 'Look at the snail shape.', 'y8', { job: 'turns the vibrations into messages for the brain', jobCard: 'turning the vibrations into messages' }),
@@ -202,21 +202,24 @@
     // humans develop to old age"). Life stages only: puberty is left out (Kas, 21 Dec 2026).
     P('baby', 'baby', 'the', ['lifeStages', 'lifeMixed', 'lifeThree'], 'Look at the smallest person, sitting on the floor.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
     P('toddler', 'toddler', 'the', ['lifeStages', 'lifeMixed'], 'Look at the very small person who can stand up.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
-    P('child', 'child', 'the', ['lifeStages', 'lifeMixed', 'lifeThree'], 'Look at the person who is bigger than the toddler, but much smaller than the adults.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('child', 'child', 'the', ['lifeStages', 'lifeMixed', 'lifeThree'], 'Look for bigger than the toddler, but smaller than the adults.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
     P('teenager', 'teenager', 'the', ['lifeStages', 'lifeMixed'], 'Look at the thin person, nearly as tall as an adult.', 'y5', { nameAsk: 'Which stage of life is this person at?' }),
     P('adult', 'adult', 'the', ['lifeStages', 'lifeMixed', 'lifeThree'], 'Look at the tallest person.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
     P('olderAdult', 'older adult', 'the', ['lifeStages', 'lifeMixed'], 'Look at the person with a walking stick.', 'y5', { nameAsk: 'Which stage of life is this person at?' }),
   ];
   const BY = {}; PARTS.forEach(p => { BY[p.id] = p; });
 
-  // "the nose", "a hand", "an elbow" (an instruction is always "Tap …")
-  const phrase = id => { const p = BY[id]; return (p.art === 'a' || p.art === 'an') ? p.art + ' ' + p.name : 'the ' + p.name; };
+  // The figure asks about its own body, in the questions as in the scenes: "Tap my nose.", "Tap my elbow." There are
+  // many teeth ("Tap a molar."); people and things are not parts of it ("the baby", "the lamp"). Years 7 and 8 keep the plain words.
+  const NOT_MINE = ['baby', 'toddler', 'child', 'teenager', 'adult', 'olderAdult', 'lamp', 'ball', 'apple', 'drum'];
+  const isMine = id => !!BY[id] && !BY[id].teeth && !/^y[78]$/.test(BY[id].band) && NOT_MINE.indexOf(id) < 0;
+  const phrase = id => { const p = BY[id]; return id === 'eyeWhite' ? 'the white of my eye' : isMine(id) ? 'my ' + p.name : (p.art === 'a' || p.art === 'an') ? p.art + ' ' + p.name : 'the ' + p.name; };
   // Is the word a plural one ("the teeth are", "the lips")?
   const plural = id => !!BY[id].many || ['teeth', 'lips', 'eyelashes', 'gums'].indexOf(BY[id].name) >= 0;
   // The word for a card: "incisors" for kinds of teeth, the part's name for everything else.
   // Things in the pictures and on the cards that are not parts of the body (flow-art.js).
-  const THINGS = { 'blood-drop': 'blood', 'water-drop': 'water', oxygen: 'oxygen', 'food-bit': 'food', running: 'running', resting: 'resting', asleep: 'sleeping',
-    'bones-longer': 'longer bones', 'teeth-adult': 'adult teeth', 'hand-old': 'wrinkled skin', 'muscle-weak': 'weaker muscles', 'lamp-on': 'bright light', 'lamp-off': 'dim light', bell: 'a loud bell' };
+  const THINGS = { 'blood-drop': 'blood', 'water-drop': 'water', oxygen: 'oxygen', 'food-bit': 'tiny bits of food', running: 'running', resting: 'resting', asleep: 'sleeping',
+    'bones-longer': 'longer bones', 'teeth-adult': 'adult teeth', 'hand-old': 'wrinkled skin', 'muscle-weak': 'weaker muscles', 'lamp-on': 'bright light', 'lamp-off': 'dim light' };
   const word = id => (BY[id] && (BY[id].plural || BY[id].name)) || THINGS[id] || id;
   // "Which part churns the food…?" / "Which teeth tear food?"
   const jobQuestion = id => { const p = BY[id]; return 'Which ' + (p.teeth ? 'teeth' : (p.noun || 'part') + (p.many ? 's' : '')) + ' ' + p.job + '?'; };
@@ -229,11 +232,11 @@
   // Four of them are tapped on the face. We feel with the skin, all over the body, so that one is asked as "which
   // part felt it?", with three small pictures to choose from.
   const SENSES = [
-    { id: 'see', part: 'eye', ask: 'Tap the part you see with.' },
-    { id: 'hear', part: 'ear', ask: 'Tap the part you hear with.' },
-    { id: 'smell', part: 'nose', ask: 'Tap the part you smell with.' },
-    { id: 'taste', part: 'mouth', ask: 'Tap the part you taste with.' },
-    { id: 'touch', part: 'hand', ask: 'You pick up a feather. Which part feels it?', prop: 'feather' },
+    { id: 'see', part: 'eye', ask: 'Tap the part I see with.' },
+    { id: 'hear', part: 'ear', ask: 'Tap the part I hear with.' },
+    { id: 'smell', part: 'nose', ask: 'Tap the part I smell with.' },
+    { id: 'taste', part: 'mouth', ask: 'Tap the part I taste with.' },
+    { id: 'touch', part: 'hand', ask: 'I pick up a feather. Which part feels it?', prop: 'feather' },
   ];
   // Things that happen, for "Which sense?" (Year 2): each needs one sense only. For touch the hand is what touches.
   const SCENES = [
@@ -241,7 +244,7 @@
     { text: 'The bread smells nice.', sense: 'smell' }, { text: 'The soap smells of flowers.', sense: 'smell' },
     { text: 'The rainbow has lots of colours.', sense: 'see' }, { text: 'The red car is far away.', sense: 'see' },
     { text: 'The apple is sweet.', sense: 'taste' }, { text: 'The chips are salty.', sense: 'taste' },
-    { text: 'You hold some ice. It is cold.', sense: 'touch' }, { text: 'You stroke a cat. Its fur is soft.', sense: 'touch' },
+    { text: 'I hold some ice. It is cold.', sense: 'touch' }, { text: 'I stroke a cat. Its fur is soft.', sense: 'touch' },
   ];
   // Close-up crops of the face and hand for the senses cards (viewBox in body-art.js coordinates).
   const CROPS = {
@@ -259,5 +262,5 @@
 
   // the hint for a part in one picture ('whereBy' when the part sits somewhere else in that picture)
   const whereIn = (id, view) => { const p = BY[id]; return (p.whereBy && p.whereBy[view]) || p.where; };
-  window.BodyAtlas = { PARTS, BY, phrase, plural, word, jobQuestion, jobAsk, jobWord, whereIn, SENSES, SCENES, CROPS, part: id => BY[id] };
+  window.BodyAtlas = { PARTS, BY, phrase, plural, word, jobQuestion, jobAsk, jobWord, whereIn, SENSES, SCENES, CROPS, isMine, part: id => BY[id] };
 })();
