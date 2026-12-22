@@ -51,6 +51,6 @@ The voice for this book is already recorded and timed (22 Dec 2026), so `bake` o
 
 `mitten-p01` repairs the first book: the same as `books/pips-little-red-mitten/art/p01.webp` in every way, but with the mitten as small as it is in `p02.webp`, just big enough for Pip's paw. If Kas says yes to it, save it as `books/pips-little-red-mitten/raw/p01.png` and bake that book again: only the picture changes.
 
-## Next, in this order
+## Every other book
 
-`the-three-little-pigs`, `who-ate-the-cake`, `how-trains-stay-on-the-track`, `when-plans-change`, `frog-and-owl-share-a-tree`, `the-lighthouse-code`. One book at a time: Kas says when to start each one.
+The same way, from its own `story.json`. `books/WAITING-LIST.md` says which book is next.
