@@ -86,7 +86,8 @@ Whenever a new chapter (EYFS, KS1, KS2 or KS3 up to Year 9) is designed:
   summary: 'One sentence for grown-ups.',
   stages: [                  // ladder only: the same ids, in the same order, as STAGE_LIST
     { id: 'small', name: 'Small numbers', skill: 'Adding up', band: 'eyfs', ukCode: 'EYFS-N1', aet: ['aet-learn'], branch: 'adding',
-      homeTip: 'One off-screen thing a parent can do at home.' }
+      homeTip: 'One off-screen thing a parent can do at home.',
+      can: 'pay for one thing by giving the next pound' }   // optional: finishes “He can …” in the Parent Report once the stage is passed
   ]
 }
 ```

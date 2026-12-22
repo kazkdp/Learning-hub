@@ -195,6 +195,27 @@
       intro: 'The bank keeps a list of everything you buy.',
       show: [{ t: 'banklist', say: 'This is my bank on a phone. The big number is what I have now. The list is what I bought.' }],
       steps: [{ note: 'read the list', about: 'list', n: 2 }, { note: 'a longer list', about: 'list', n: 3 }, { note: 'find the one that is wrong', kind: 'oddline', n: 3 }] },
+    /* ---- Main path 5. Money in my life ---- */
+    { id: 'life-earn', name: 'Where money comes from', skill: 'Where money comes from', kind: 'inout', noJump: true, sidetrackable: true, gateNeed: 9,
+      intro: 'Money comes in, and money goes out.',
+      show: [{ t: 'inout', id: 'carwash', from: 200, to: 500, say: 'I wash the car and get £3. Money comes in.' }, { t: 'inout', id: 'ball', from: 500, to: 100, say: 'I buy a ball. Money goes out.' }],
+      steps: [{ note: 'his own money', who: 'me', see: 0 }, { note: 'a home’s money', who: 'home', see: 2 }, { note: 'where does money come from?', kind: 'ask', about: 'source' }] },
+    { id: 'life-save', name: 'Save for something', skill: 'Saving up', kind: 'save', noJump: true, sidetrackable: true,
+      intro: 'Some things cost a lot. Save a little each week, and wait.',
+      show: [{ t: 'savepic', id: 'kite', price: 400, from: 200, say: 'I want the kite. I do not have enough yet, so I save.' }],
+      steps: [{ note: 'save £1 a week, up to £5', price: [300, 400, 500], from: [0, 1] }, { note: 'save £1 a week, up to £8', price: [600, 700, 800], from: [2, 4] }, { note: 'can he buy it yet? only the number', kind: 'yet' }] },
+    { id: 'life-needs', name: 'Needs and wants', skill: 'Needs and wants', kind: 'ask', noJump: true, sidetrackable: true, gateNeed: 9,
+      intro: 'Some things we need. Some things are just nice to have.',
+      show: [{ t: 'thing', id: 'coat', say: 'We need a coat when it is cold. That is a need.' }, { t: 'thing', id: 'kite', say: 'A kite is fun. It is nice to have. That is a want.' }],
+      steps: [{ note: 'one thing: need or want?', about: 'needs' }, { note: 'which one do we need?', kind: 'payway', need: 2 }, { note: 'three things, one need', kind: 'payway', need: 3 }] },
+    { id: 'life-bills', name: 'Bills for the home', skill: 'Bills', kind: 'ask', noJump: true, sidetrackable: true,
+      intro: 'A home costs money every month. That is what a bill is.',
+      show: [{ t: 'letter', name: 'Electricity', id: 'bulb', price: 7000, say: 'This is a bill. It pays for the lights and the plugs at home.' }],
+      steps: [{ note: 'what is this bill for?', about: 'billfor' }, { note: 'what to pay first', about: 'billfirst' }, { note: 'pay it, then see if there is enough for something else', kind: 'bill' }] },
+    { id: 'life-tricks', name: 'Is it a trick?', skill: 'Spotting money tricks', kind: 'ask', noJump: true, sidetrackable: true, gateNeed: 9,
+      intro: 'Some messages are tricks to take your money. Stop, and show a grown-up.',
+      show: [{ t: 'phone', says: 'You won £1000! Send your card number now!', say: 'This message wants my card number. It is a trick.' }, { t: 'phone', says: 'You won £1000! Send your card number now!', say: 'I do not answer it. I show a grown-up.' }],
+      steps: [{ note: 'is this message a trick?', about: 'trick' }, { note: 'what to do about it', about: 'trickdo' }, { note: 'harder ones, mixed', about: 'trick2' }] },
     /* ---- Side path: coin sums, to a pound and past it ---- */
     { id: 'count-same', name: 'Count in 2s, 5s and 10s', skill: 'Counting coins', side: true, kind: 'count', branch: 'coin-count',
       intro: 'Each coin is a jump. Jump and count.',
@@ -277,6 +298,17 @@
     var left; do { left = price(500, 4000, 10, r); } while (used.indexOf(left) >= 0);
     return { left: left, lines: lines };
   }
+  /* What everybody needs, and what is only nice to have (pictures in uk-coins/life-art.js and art.js) */
+  var NEEDS = ['coat', 'medicine', 'bed', 'dinner', 'water', 'house'], WANTS = ['kite', 'doughnut', 'gamepad', 'train', 'ball', 'teddy'];
+  function need(id, yes) {
+    return { q: 'Is this a need or a want?', yes: yes, words: ['A need', 'A want'], pic: { t: 'thing', id: id }, tip: 'Could you be safe and well without it?', why: yes ? 'Yes. We need this to be safe and well.' : 'Yes. It is nice to have, but we can wait for it.' };
+  }
+  function trick(says, yes, why) { return { q: 'Is this message a trick?', yes: yes, words: ['Yes, a trick', 'No, it is fine'], pic: { t: 'phone', says: says }, tip: 'Does it ask for money, or for something secret?', why: why }; }
+  var IN = { me: [['pocket', 'You get £2 pocket money.', 200], ['gift', 'You get £5 for your birthday.', 500], ['carwash', 'You wash the car and get £3.', 300], ['teddy', 'You sell an old toy for £1.', 100]],
+    home: [['worker', 'A grown-up goes to work and gets paid £90.', 9000], ['stall', 'They sell cakes at a fair and get £15.', 1500], ['parcel', 'They take something back to the shop. They get £20 back.', 2000]] };
+  var OUT = { me: [['ball', 'You buy a ball for £3.', 300], ['doughnut', 'You buy a doughnut for £1.', 100], ['bus', 'You pay £2 for the bus.', 200], ['book', 'You buy a book for £4.', 400]],
+    home: [['bulb', 'They pay £70 for the lights at home.', 7000], ['dinner', 'They buy food for £45.', 4500], ['watertap', 'They pay £50 for the water at home.', 5000]] };
+
   /* Thinking questions: pic = what digital.js draws; yes: true or false, or right / wrong answers. No sums in any of them. */
   var ASK = {
     declined: [
@@ -298,6 +330,31 @@
     button: [['Buy £2.99', 1], ['New hat £1.50', 1], ['100 gems £4.99', 1], ['Get it now £0.99', 1], ['Play', 0], ['Next level', 0], ['Try again', 0], ['Free', 0]].map(function (b) {
       return { q: 'Does this button spend real money?', yes: !!b[1], pic: { t: 'screen', btn: b[0] }, tip: 'Look for a price. A price has a £ in it.', why: b[1] ? 'Yes. It has a price, so it spends real money.' : 'No. There is no price on it.' };
     }),
+    source: [
+      { q: 'A cash machine gives you £10. Where did it come from?', right: 'From your bank', wrong: ['It is free money', 'From the shop'], pic: { t: 'cash', says: '£10' }, tip: 'You put your card in first. What does your card open?', why: 'It was your money, in your bank.' },
+      { q: 'You tap your card to pay. Where does the money come from?', right: 'From your bank', wrong: ['From the card reader', 'It is free'], pic: { t: 'reader', says: 'Approved' }, tip: 'What does your card open?', why: 'The card spends the money in your bank.' },
+      { q: 'How do many grown-ups get money?', right: 'They work for it', wrong: ['The card makes it', 'The shop gives it away'], pic: { t: 'thing', id: 'worker' }, tip: 'Look at the picture. What is this person doing?', why: 'Many grown-ups go to work, and they get paid.' },
+      { q: 'What happens if you spend all your money?', right: 'There is none left', wrong: ['The card makes more', 'You can still buy things'], pic: { t: 'jar', from: 500, spent: 500 }, tip: 'Look at the bank. What is in it?', why: 'When it is gone, you wait until more comes in.' }],
+    needs: NEEDS.map(function (id) { return need(id, true); }).concat(WANTS.map(function (id) { return need(id, false); })),
+    billfor: [['Electricity', 'bulb', 'The lights', 7000], ['Water', 'watertap', 'The taps and the bath', 5000], ['Internet', 'router', 'Games and films online', 3000], ['Rent', 'house', 'A home to live in', 70000], ['Phone', 'mobile', 'Calls and messages', 1500]].map(function (b, i, all) {
+      return { q: 'What does this bill pay for?', right: b[2], wrong: all.filter(function (x) { return x !== b && !(b[0] === 'Phone' && x[0] === 'Internet') && !(b[0] === 'Internet' && x[0] === 'Phone'); }).map(function (x) { return x[2]; }), pic: { t: 'letter', name: b[0], id: b[1], price: b[3] }, tip: 'Look at the picture on the bill.', why: 'Yes. This bill comes every month.' };
+    }),
+    billfirst: [['Electricity', 'bulb', 'ball', 7000], ['Water', 'watertap', 'kite', 5000], ['Rent', 'house', 'train', 70000], ['Internet', 'router', 'teddy', 3000]].map(function (b) {
+      return { q: 'A bill has come. What does the grown-up pay first?', right: 'The bill', wrong: ['The ' + b[2]], pic: { t: 'letter', name: b[0], id: b[1], price: b[3], and: b[2] }, tip: 'Which one does the home need?', why: 'Bills first. Then you see what is left.' };
+    }),
+    trick: [
+      trick('You won £1000! Send your card number now!', true, 'It asks for a card number. That is a trick.'), trick('Send us your PIN to stay safe.', true, 'It asks for your PIN. That is a trick.'),
+      trick('Free phone! Just type in your card number.', true, 'It asks for a card number. That is a trick.'), trick('Send me £50 today. Don’t tell anyone.', true, 'It says do not tell. That is a trick.'),
+      trick('Swimming is at 4 o’clock today.', false, 'It does not ask for money or secrets.'), trick('Your library book is ready.', false, 'It does not ask for money or secrets.'),
+      trick('Dinner is at 6. See you soon!', false, 'It does not ask for money or secrets.'), trick('Happy birthday! Have a lovely day.', false, 'It does not ask for money or secrets.')],
+    trickdo: ['You won £1000! Send your card number now!', 'Send us your PIN to stay safe.', 'Free phone! Just type in your card number.', 'Send me £50 today. Don’t tell anyone.'].map(function (m) {
+      return { q: 'This is a trick. What do you do?', right: 'Show a grown-up', wrong: ['Send what it asks for', 'Keep it a secret', 'Press the link'], pic: { t: 'phone', says: m }, tip: 'Who can help you?', why: 'Yes. Do not answer it. Show a grown-up.' };
+    }),
+    trick2: [
+      trick('Your parcel is stuck. Pay £2 now with your card.', true, 'It wants you to pay in a hurry. That is a trick.'), trick('Buy me a gift card and send me the code.', true, 'It asks for a gift card. That is a trick.'),
+      trick('Free gems! Tell me your password.', true, 'It asks for your password. That is a trick.'), trick('Hurry! Pay in 5 minutes or lose your game.', true, 'It wants you to pay in a hurry. That is a trick.'),
+      trick('Your parcel is coming on Tuesday.', false, 'It does not ask for money or secrets.'), trick('The shop closes at 5 o’clock today.', false, 'It does not ask for money or secrets.'),
+      trick('Thank you for buying a book. You paid £4.', false, 'It only tells you what you bought.'), trick('Your game has a new level. Have fun!', false, 'It does not ask for money or secrets.')],
     first: ['Buy £2.99', '100 gems £4.99', 'New hat £1.50', 'Buy £9.99'].map(function (b) {
       return { q: 'You want this. What do you do first?', right: 'Ask a grown-up', wrong: ['Press the button', 'Type in a card number', 'Press it lots of times'], pic: { t: 'screen', btn: b }, tip: 'It spends real money. Who can help you decide?', why: 'Yes. Ask first, every time.' };
     }),
@@ -305,6 +362,8 @@
       .concat(['£2.99', '£4.99'].map(function (p) { return { q: 'How many times will you pay?', right: 'One time', wrong: ['Every month', 'It is free'], pic: { t: 'screen', btn: 'Buy ' + p }, tip: 'Read all the words on the button.', why: 'One price, one time.' }; }))
       .concat([{ q: 'How many times will you pay?', right: 'Every month, after 7 days', wrong: ['One time', 'It is always free'], pic: { t: 'screen', btn: 'Free for 7 days, then £4.99 every month' }, tip: 'Read all the words on the button.', why: 'It is only free at the start. Then you pay every month.' }])
   };
+
+  var WISH = ['kite', 'train', 'ball', 'teddy', 'book', 'paints', 'car'];
 
   var MAKE = {
     match: function (sp, r) {
@@ -444,7 +503,33 @@
       var d = [], i; while (d.length < 4) { i = int(1, 9, r); if (d.indexOf(i) < 0) d.push(i); }
       return { look: 'digital', pin: d.join(''), cover: !!sp.cover, price: 100 * int(3, 9, r), answer: d.join(''), prompt: 'Type your PIN. Then press OK.', tip: 'Look at your number. Type it one number at a time.' };
     },
+    // does this bring money in, or does it take money out? The bank shows it
+    inout: function (sp, r) {
+      var yes = rnd(r) < 0.5, e = pick((yes ? IN : OUT)[sp.who], r), big = sp.who === 'home', from = 100 * (big ? int(yes ? 10 : e[2] / 100, 150, r) : int(yes ? 1 : e[2] / 100, yes ? 10 - e[2] / 100 : 10, r));
+      return { look: 'digital', event: e[0], from: from, to: from + (yes ? e[2] : -e[2]), see: sp.see, bank: sp.who === 'me' ? 'My bank' : 'Bank for the home', answer: yes ? 1 : 0, options: [[1, 'Money comes in'], [0, 'Money goes out']],
+        prompt: e[1], tip: 'Is there more money after this, or less?', why: yes ? 'Money comes in. The number goes up.' : 'Money goes out. The number goes down.' };
+    },
+    // £1 every week until there is enough. No sum: the empty places show how many are still to come
+    save: function (sp, r) {
+      var p = pick(sp.price, r), from = 100 * int(sp.from[0], sp.from[1], r);
+      return { look: 'digital', price: p, from: from, answer: p, item: pick(WISH, r), prompt: 'Save £1 each week. Buy it when you have enough.', tip: 'Put in one pound for each week. Is the number the same as the price?', why: 'You waited, and now it is yours.' };
+    },
+    yet: function (sp, r) {
+      var p = 100 * int(4, 12, r), yes = rnd(r) < 0.5, from = yes ? p + 100 * int(0, 3, r) : p - 100 * int(1, 3, r);
+      return { look: 'digital', price: p, from: from, item: pick(WISH, r), answer: yes ? 1 : 0, options: [[1, 'Yes, buy it'], [0, 'Not yet, keep saving']], prompt: 'You are saving for this. Can you buy it yet?', tip: 'Look at the price. Then look at the number on the bank.', why: yes ? 'You have enough. You can buy it.' : 'Not yet. Keep saving.' };
+    },
+    // the bill is paid first, and then the number on the bank says if there is enough for something else
+    bill: function (sp, r) {
+      var b = pick([['Electricity', 'bulb', 7000], ['Water', 'watertap', 5000], ['Internet', 'router', 3000], ['Phone', 'mobile', 1500]], r), yes = rnd(r) < 0.5, want = pick([['train', 'train'], ['kite', 'kite'], ['paints', 'paints'], ['book', 'book']], r);
+      var p = 500 * int(2, 5, r), left = yes ? p + 500 * int(0, 6, r) : p - 500 * int(1, p / 500 - 1, r);
+      return { look: 'digital', bill: b, from: b[2] + left, price: b[2], after: left, want: want[0], wants: p, answer: yes ? 1 : 0, options: [[1, 'Yes, enough'], [0, 'No, not enough']],
+        prompt: 'Pay the bill first.', then: 'Now is there enough for the ' + want[1] + '?', tip: 'Look at the price. Then look at the number on the bank.', why: yes ? 'The bill is paid, and there is enough left.' : 'The bill is paid. This can wait until next month.' };
+    },
     payway: function (sp, r) {
+      if (sp.need) {
+        var must = pick(NEEDS, r), some = shuffle([must].concat(shuffle(WANTS, r).slice(0, sp.need - 1)), r);
+        return { look: 'digital', ways: some, need: true, answer: some.indexOf(must), prompt: 'You can only pay for one. Which one do you need?', tip: 'Which one keeps you safe and well?', why: 'Needs first. The rest can wait.' };
+      }
       var a = pick(['card', 'phone', 'watch'], r), all = shuffle([a].concat(shuffle(['teddy', 'book', 'apple', 'ball', 'pencil', 'socks'], r).slice(0, 2)), r);
       return { look: 'digital', ways: all, way: a, answer: all.indexOf(a), prompt: 'Which one can pay in a shop?', tip: 'You can tap a card, a phone or a watch.' };
     },
@@ -491,15 +576,32 @@
     }
   };
 
-  function makeItem(si, step, r) {
+  function make(si, step, r) {
     var st = STAGES[Math.max(0, Math.min(STAGES.length - 1, si | 0))], sp = st.steps[Math.max(0, Math.min(st.steps.length - 1, step | 0))];
     var kind = sp.kind || st.kind, it = MAKE[kind](sp, r);
     it.stageId = st.id; it.kind = kind; it.skill = st.skill;
-    it.key = JSON.stringify([it.answer, it.coins, it.coin, it.price, it.left, it.start, it.prices, it.other, it.shelf, it.deals, it.screen, it.from, it.put, it.pin, it.ways, it.pic, it.list, it.who, it.options]);
+    it.key = JSON.stringify([it.answer, it.coins, it.coin, it.price, it.left, it.start, it.prices, it.other, it.shelf, it.deals, it.screen, it.from, it.put, it.pin, it.ways, it.pic, it.list, it.who, it.options, it.event, it.want]);
+    return it;
+  }
+  /* Grown-up choice: coins and notes that should not appear. A puzzle is made again until it does without them; the few that are about them stay. */
+  var hidden = [];
+  function hiddenNow() { return hidden.slice(); }
+  function hide(list) { hidden = (list || []).slice(); }
+  function shows(it) {
+    if (it.trayCoins && it.target != null) {
+      var fewer = it.trayCoins.filter(function (v) { return hidden.indexOf(v) < 0; }), want = it.target - sum(it.start || []);
+      if (fewer.length && sum(fewest(want, fewer)) === want) it.trayCoins = fewer;
+    }
+    var all = [].concat(it.trayCoins || [], it.coins || [], it.holes || [], it.start || [], it.other || [], it.order || [], it.left || [], it.coin || [], it.paid || []);
+    return all.some(function (v) { return hidden.indexOf(v) >= 0; });
+  }
+  function makeItem(si, step, r) {
+    var it = make(si, step, r), n = 0;
+    while (hidden.length && shows(it) && ++n < 60) it = make(si, step, r);
     return it;
   }
 
-  var api = { COINS: COINS, NOTES: NOTES, ITEMS: ITEMS, STAGES: STAGES, coinByValue: coinByValue, formatMoney: formatMoney, fewest: fewest, makeItem: makeItem, sum: sum, shuffle: shuffle, pick: pick, int: int };
+  var api = { COINS: COINS, NOTES: NOTES, ITEMS: ITEMS, STAGES: STAGES, coinByValue: coinByValue, formatMoney: formatMoney, fewest: fewest, makeItem: makeItem, hide: hide, hidden: hiddenNow, sum: sum, shuffle: shuffle, pick: pick, int: int };
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (root) root.CoinsData = api;
 })(typeof window !== 'undefined' ? window : globalThis);

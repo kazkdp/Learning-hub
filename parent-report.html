@@ -674,6 +674,7 @@
                 <button type="button" class="lh-btn lh-btn--secondary pr-btn-sm" id="detailSencoToggle" aria-pressed="false" hidden>Show school codes</button>
               </div>
               <p class="card-sub" id="detailStagesNote"></p>
+              <div id="detailCan" class="card-sub" hidden></div>
               <div class="lh-table-wrap"><table class="lh-table" id="detailStagesTable"></table></div>
             </section>
 
@@ -895,7 +896,7 @@
   <script src="kit/store.js?v=5"></script>
   <script src="kit/hub-core.js?v=7"></script>
   <script src="kit/kit.js?v=26"></script>
-  <script src="kit/curriculum.js?v=37"></script>
+  <script src="kit/curriculum.js?v=38"></script>
   <script>
     (function () {
       'use strict';
@@ -1218,7 +1219,8 @@
 
         // Stages table (Ladder) OR Words Tapped for Help (Library) OR Skills table (Comprehension / Standalone)
         var tbl = document.getElementById('detailStagesTable');
-        var sencoToggle = document.getElementById('detailSencoToggle');
+        var sencoToggle = document.getElementById('detailSencoToggle'), canBox = document.getElementById('detailCan');
+        if (canBox) canBox.hidden = true;
         if (rep.kind === 'reading') {
           if (sencoToggle) sencoToggle.hidden = true;
           var rsWords = (rep.readingSummary && rep.readingSummary.trickyWords) || [];
@@ -1242,6 +1244,9 @@
           if (sencoToggle) sencoToggle.hidden = false;
           document.getElementById('detailStagesHeading').textContent = 'Stages: ' + rep.masteredCount + ' of ' + rep.stages.length + ' secure';
           document.getElementById('detailStagesNote').textContent = 'Where he is on each stage, and when it comes back for review.';
+          // what he can do, in plain words: the newest few (the stage's "can" in curriculum.js)
+          var cans = rep.stages.filter(function (s) { return s.can; }).sort(function (a, b) { return String(b.passedAt).localeCompare(String(a.passedAt)) || b.n - a.n; }).slice(0, 5);
+          if (canBox && cans.length) { canBox.hidden = false; canBox.innerHTML = '<strong>He can now</strong><ul style="margin:4px 0 12px;padding-left:1.2em">' + cans.map(function (s) { return '<li>' + esc(s.can) + '</li>'; }).join('') + '</ul>'; }
           tbl.innerHTML =
             '<thead><tr><th>#</th><th>Stage</th><th>UK Band</th><th class="senco-col">UK Code</th><th>Mastery</th><th class="right">Recent</th><th class="right">All-time</th><th class="right">Days</th><th>Next review</th></tr></thead>' +
             '<tbody>' + rep.stages.map(function (s) {
@@ -1255,7 +1260,7 @@
               var indepNote = s.independence && s.independence.rank > 0 ? ('<div class="item-meta senco-meta">AET: ' + esc(s.independence.short) + '</div>') : '';
               return '<tr class="' + cls + '">' +
                 '<td class="num">' + s.n + '</td>' +
-                '<td><strong>' + esc(s.name) + '</strong><span class="item-meta">' + esc(curNote) + '</span></td>' +
+                '<td><strong>' + esc(s.name) + '</strong><span class="item-meta">' + esc(curNote) + '</span>' + (s.can ? '<div class="item-meta">He can ' + esc(s.can) + '.</div>' : '') + '</td>' +
                 '<td class="num">' + esc(s.bandInfo.short) + '</td>' +
                 '<td class="senco-col"><span class="lh-chip lh-chip--neutral num" title="' + esc(objTitle) + '">' + esc(s.ukCode || '—') + '</span></td>' +
                 '<td><span class="' + chipClass(s.state.tone) + '">' + esc(s.state.label) + '</span>' + indepNote + '</td>' +
