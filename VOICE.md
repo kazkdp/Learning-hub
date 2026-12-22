@@ -48,7 +48,7 @@ The rules are in `RULES.md` §5. Whoever has the paper hand has the turn: the cu
 | Patterns | yes | yes |
 | Tallies and Bar Charts | yes | yes |
 | Calculator Studio | yes | yes |
-| UK Coins & Shopping | no | no |
+| UK Coins & Shopping | yes | yes |
 | Time Studio | no | no |
 | Describing Studio | no | no |
 | Reading Detective | no demo | no |

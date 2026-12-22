@@ -1,6 +1,6 @@
 /* UK Coins & Shopping – the game (window.coinsGame for tests).
-   The ladder (kit/ladder.js) decides what comes next; the coach (kit/coach.js) does the cards, the Watch-me banner,
-   the pretend finger and the 👪 panel. Here: how each kind of puzzle looks, how it is answered, and the help.
+   The ladder (kit/ladder.js) decides what comes next; the coach (kit/coach.js) does the cards, the timing and the 👪 panel;
+   "Watch me" is on the paper stage (kit/turn.js) and what is said out loud is in words.js. Here: how each kind of puzzle looks, how it is answered, and the help.
 
    Every kind has three things:
      DRAW[kind](it)      fills the paper mat (#scene) and the hand tray (#tray)
@@ -15,7 +15,7 @@
   const STAGES = [null].concat(CD.STAGES.map((s) => Object.assign({ line: s.intro }, s)));
   const TOP = CD.STAGES.length;
   let ladder;
-  const S = { started: false, plan: null, it: null, put: [], picked: [], done: 0, misses: 0, solved: true, paused: true, demo: false, busy: false, support: 'none', bought: [], last: '', timer: 0, idle: 0, token: 0 };
+  const S = { started: false, plan: null, it: null, put: [], picked: [], done: 0, misses: 0, solved: true, paused: true, demo: false, busy: false, support: 'none', copy: null, back: null, bought: [], last: '', timer: 0, idle: 0, token: 0 };
 
   const coach = window.Coach.create({
     ladder: () => ladder, stages: STAGES, top: TOP,
@@ -23,20 +23,23 @@
     shell: '.app-shell', voice: { rate: 0.92, pitch: 1.05 },
     onPause: () => { S.paused = true; stopIdle(); },
     onStart: () => { S.started = true; coach.hideAllCards(); next(); },
-    onTurn: () => { turnOff(); next(); },
+    onTurn: () => yourTurn(),
+    turn: { curtain: '#3B6FA8', top: '#F8EBCF' },   // the paper stage, in this shop's blue
     onKeepGoing: () => { coach.hideAllCards(); S.bought = []; next(); },
     canNext: () => S.solved && !S.paused && !coach.demo.running,
     onNext: () => { clearTimeout(S.timer); next(); },
-    onRestart: () => { if (S.started) { coach.stopDemo(); coach.hideAllCards(); turnOff(); next(); } },
-    onShowHow: (n) => { S.started = true; watch({ card: 'again', stage: n, step: 0, replay: true }); },
-    onStopDemo: () => { document.body.classList.remove('is-watching'); }
+    onRestart: () => { if (S.started) { coach.stopDemo(); coach.hideAllCards(); S.back = null; next(); } },
+    onShowHow: (n) => { S.started = true; S.back = null; watch(n, null); },
+    onStopDemo: () => { S.token++; S.demo = false; S.example = null; }
   });
   ladder = window.Ladder.create({ stages: CD.STAGES, words: { item: 'coin puzzle', items: 'coin puzzles', expert: 'UK Coins & Shopping expert' } });
 
   /* ---------- small helpers ---------- */
+  if (window.Kit && Kit.loadVoicePack) Kit.loadVoicePack(Kit.url('maths/uk-coins/audio'));
+  const say = (t) => { const w = window.CoinWords.spoken(t); if (w) coach.say(w); };   // short, and recorded (words.js)
   const calm = () => document.documentElement.getAttribute('data-calm') === '1' || document.body.getAttribute('data-calm') === 'true' ||
     (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const tip = (t, quiet) => { $('tip').textContent = t || ''; if (t && !quiet) coach.say(t); };
+  const tip = (t, quiet) => { $('tip').textContent = t || ''; if (t && !quiet) say(t); };
   let ac = null;
   function clink(f) {                                     // a soft coin sound
     if (!coach.soundsOn()) return;
@@ -198,14 +201,14 @@
   /* ---------- the taps that solve it ---------- */
   function solve(it) {
     const by = (act, v) => `[data-act="${act}"][data-v="${v}"]`;
-    if (it.kind === 'match') return [{ sel: by('hole', it.answer), say: 'I put it here. Same shape, same colour, same size.' }];
-    if (it.kind === 'find') return [{ sel: by('pick', it.answer), say: 'I tap this one. ' + fm(it.answer) + '.' }];
-    if (it.kind === 'more') return [{ sel: by('pick', it.answer), say: 'I tap ' + fm(it.answer) + '. It is worth more.' }];
-    if (it.kind === 'sort') return it.keys.slice(S.done).map((k) => ({ sel: by('pot', k), say: k === 'corners' ? 'This one has corners.' : 'This one is ' + (k === 'gold' ? 'gold round the edge.' : k + '.') }));
-    if (it.kind === 'deal') return [{ sel: by('deal', it.answer), say: 'I tap this one. Each one costs less.' }];
+    if (it.kind === 'match') return [{ sel: by('hole', it.answer), say: 'Same shape, same colour, same size.' }];
+    if (it.kind === 'find') return [{ sel: by('pick', it.answer), say: 'I press this one.' }];
+    if (it.kind === 'more') return [{ sel: by('pick', it.answer), say: 'This one is worth more.' }];
+    if (it.kind === 'sort') return it.keys.slice(S.done).map((k) => ({ sel: by('pot', k), say: window.CoinWords.POT[k] }));
+    if (it.kind === 'deal') return [{ sel: by('deal', it.answer), say: 'One of these costs less.' }];
     if (it.kind === 'budget') {
       const best = it.shelf.map((x, i) => [x.price, i]).sort((a, b) => a[0] - b[0]).slice(0, it.need).map((x) => x[1]);
-      return S.picked.filter((i) => !best.includes(i)).concat(best.filter((i) => !S.picked.includes(i))).map((i) => ({ sel: by('shelf', i), say: 'I choose ' + it.shelf[i].item.name + ', ' + fm(it.shelf[i].price) }))
+      return S.picked.filter((i) => !best.includes(i)).concat(best.filter((i) => !S.picked.includes(i))).map((i) => ({ sel: by('shelf', i), say: 'I choose this one.' }))
         .concat([{ sel: '#checkBtn', say: 'I press Buy. I have not gone over.' }]);
     }
     if (it.target != null) {
@@ -216,11 +219,11 @@
       const left = need.slice(), out = [];
       S.put.forEach((v, i) => { const k = left.indexOf(v); if (k >= 0) left.splice(k, 1); else out.push(i); });
       let run = sum(it.start) + (it.kind === 'change' ? it.price : 0);
-      return out.reverse().map((i) => ({ sel: `[data-act="remove"][data-i="${i}"]`, say: 'I take this one back.' }))
+      return out.reverse().map((i) => ({ sel: `[data-act="remove"][data-i="${i}"]`, say: '' }))
         .concat(left.map((v) => { run += v; return { sel: by('add', v), say: S.misses ? fm(v) : (it.kind === 'change' ? 'and ' + fm(v) + ' makes ' + fm(run) : (run === v ? 'I put in ' + fm(v) : 'and ' + fm(v) + ' makes ' + fm(run))) }; }))
-        .concat([{ sel: '#checkBtn', say: it.kind === 'scale' ? 'I let go. The scales are level!' : 'I press ' + wants[it.kind] + '.' }]);
+        .concat([{ sel: '#checkBtn', say: window.CoinWords.step(it, 'check') }]);
     }
-    return [{ sel: by('choose', it.answer), say: it.kind === 'enough' ? (it.answer ? 'I tap yes. I have enough.' : 'I tap no. I do not have enough.') : 'I tap ' + fm(it.answer) + '.' }];
+    return [{ sel: by('choose', it.answer), say: window.CoinWords.step(it, 'choose') }];
   }
   // change is counted up: small coins first to reach the next pound, then the big ones
   const countUp = (it, need) => { const f = (100 - it.price % 100) % 100; return it.paid >= 500 && f && it.target >= f ? CD.fewest(f, it.trayCoins).concat(CD.fewest(it.target - f, it.trayCoins)) : need.slice().sort((a, b) => a - b); };
@@ -243,17 +246,24 @@
     return it;
   }
   function next() {
-    clearTimeout(S.timer); stopIdle(); coach.hideBanner();
+    clearTimeout(S.timer); stopIdle(); S.copy = null; S.demo = false;
+    if (S.back) {                                          // he asked to see it again: back to the puzzle he was on
+      const b = S.back; S.back = null; S.plan = b.plan; begin(b.item); S.support = 'prompted';
+      return;
+    }
     const plan = ladder.next();
     S.plan = plan; coach.updatePanel();
     if (plan.card === 'end') { S.paused = true; coach.endSitting(); endExtras(); return; }
     if (plan.card === 'expert') { S.paused = true; coach.endCard('expert'); endExtras(); return; }
     if (plan.card && STAGES[plan.stage].same) { S.paused = true; coach.stageCard(plan).then((ok) => { if (ok) next(); }); return; }
-    if (plan.card) { watch(plan); return; }
+    if (plan.card) { watch(plan.stage, plan); return; }
+    begin(fresh(plan.stage, plan.step));
+  }
+  function begin(it) {
     S.paused = false; S.demo = false;
-    show(fresh(plan.stage, plan.step));
+    show(it); showOllie(true);
     if (coach.guard) coach.guard.startItem();
-    coach.say(S.it.prompt);
+    say(it.prompt);
     armIdle();
   }
 
@@ -325,11 +335,12 @@
     tray.querySelectorAll('[data-act]').forEach((b) => { if (b !== el) b.classList.add('is-rest'); });
     react(it);
     if (S.demo) return;
+    if (S.copy) { tip('Well done!'); S.timer = setTimeout(next, 2200); return; }   // the same puzzle Ollie did: no star
     const clean = S.misses === 0, g = coach.guard ? coach.guard.finishItem(clean) : { ms: null, impulsive: false };
     if (clean) Stars.win(it.skill, null, meta({ impulsive: !!g.impulsive, ms: g.ms, hints: g.hints, el: el || scene }));
     const out = ladder.result(S.plan, clean, { support: S.support, impulsive: !!g.impulsive });
     tip(out && out.note ? out.note : CD.pick(['Well done!', 'That’s it.', 'Nice work!', 'Lovely!']), true);
-    coach.say(CD.pick(['Well done!', 'Nice work!', 'Lovely!']));
+    say('Well done!');
     coach.updatePanel();
     S.timer = setTimeout(next, it.kind === 'more' || it.kind === 'deal' || it.kind === 'card' ? 2900 : 2200);
   }
@@ -357,7 +368,7 @@
     const it = S.it;
     S.misses++;
     if (coach.guard && !S.demo) coach.guard.recordMiss((el && el.dataset.v) || 'check');
-    if (S.misses === 1) Stars.miss(it.skill, null, meta({ errorType: type || it.kind }));
+    if (S.misses === 1 && !S.copy) Stars.miss(it.skill, null, meta({ errorType: type || it.kind }));
     if (el) {
       el.classList.remove('wobble'); void el.offsetWidth; el.classList.add('wobble');
       if (/hole|pick|choose|deal/.test(el.dataset.act)) { el.classList.add('is-gone'); el.disabled = true; }
@@ -395,7 +406,7 @@
       const i = it.coins.findIndex((c, k) => c === v && !used.includes(k)); used.push(i);
       run += v; const c = row && row.querySelector(`[data-n="${i}"]`);
       if (c) { c.classList.add('is-count'); c.dataset.run = used.length === it.order.length && !S.demo ? '?' : fm(run); }
-      if (used.length < it.order.length || S.demo) coach.say(fm(run));
+      if (used.length < it.order.length || S.demo) say(fm(run));
       await new Promise((r) => setTimeout(r, 1050 / coach.demo.speed));
     }
   }
@@ -410,8 +421,7 @@
     const ok = await play(solve(it), () => t === S.token, 700);
     if (!ok) { S.demo = false; return; }
     S.demo = false; S.solved = true;
-    ladder.result(S.plan, false, { support: 'assisted' });
-    if (coach.guard) coach.guard.finishItem(false);
+    if (!S.copy) { ladder.result(S.plan, false, { support: 'assisted' }); if (coach.guard) coach.guard.finishItem(false); }
     coach.updatePanel();
     S.timer = setTimeout(next, 2600);
   }
@@ -421,7 +431,7 @@
       for (let n = 0; n < 40 && S.busy; n++) await new Promise((r) => setTimeout(r, 50));
       if (!live()) return false;
       const e = document.querySelector(s.sel);
-      if (e) { e.classList.add('is-glow'); await new Promise((r) => setTimeout(r, 350 / coach.demo.speed)); if (!live()) return false; act(e); if (s.say) coach.say(s.say); }
+      if (e) { e.classList.add('is-glow'); await new Promise((r) => setTimeout(r, 350 / coach.demo.speed)); if (!live()) return false; act(e); if (s.say) say(s.say); }
     }
     for (let n = 0; n < 40 && !S.solved; n++) await new Promise((r) => setTimeout(r, 50));
     return live();
@@ -443,69 +453,70 @@
     }, 13000);
   }
 
-  /* ---------- show, then watch me, then your turn ---------- */
-  function turnOff() { $('turnBtn').classList.remove('visible'); coach.hideBanner(); S.demo = false; document.body.classList.remove('is-watching'); }
-  async function spoken(ms, tok) {
-    await coach.wait(ms, tok);
-    for (let n = 0; n < 30 && window.Kit && Kit.isSpeaking && Kit.isSpeaking(); n++) await coach.wait(200, tok);
-    await coach.wait(350, tok);
-  }
-  async function watch(plan) {
-    clearTimeout(S.timer); stopIdle(); coach.stopDemo(); coach.hideAllCards(); turnOff();
-    const tok = coach.demo.token, st = STAGES[plan.stage];
-    coach.demo.running = true; S.paused = false; S.plan = plan; S.token++;
-    coach.kindCard(plan.stage, plan.card === 'again' ? 'again' : (plan.card === 'challenge' ? 'challenge' : 'new'));
-    coach.showCard('newKindCard');
-    coach.say($('newKindTitle').textContent + '. ' + st.line);
-    await spoken(3400, tok);
-    coach.hideCard('newKindCard');
-    document.body.classList.add('is-watching');
-    S.demo = true; S.paused = false;
-    coach.showBanner('watch', '\u{1F440} Watch me – this is a demo', 'You don’t need to press anything yet');
-    for (const b of st.show || []) await beat(b, tok);
-    show(CD.makeItem(plan.stage - 1, 0));
-    $('promptText').textContent = demoLine(S.it);
-    await coach.wait(500, tok);
-    coach.say(demoLine(S.it));
-    await spoken(1700, tok);
-    const sh = coach.shellRect();
-    coach.showFinger(sh.width / 2, sh.height * 0.85);
-    if (S.it.kind === 'count') { await countAloudDemo(tok); }
-    for (const s of solve(S.it)) {
-      for (let n = 0; n < 40 && S.busy; n++) await coach.wait(50, tok);
-      const e = document.querySelector(s.sel);
-      if (!e) continue;
+  /* ---------- Watch me: a short show, Ollie does one on the paper stage, then the child copies it ---------- */
+  // say it, and go on when it has been said (never faster than ms)
+  const tell = (words, ms, tok) => { const w = window.CoinWords.spoken(words); return Promise.all([w ? coach.tell(w, tok) : null, coach.wait(ms, tok)]); };
+  // p = the ladder's card, or null when somebody asked to see it again
+  async function watch(stage, p) {
+    clearTimeout(S.timer); stopIdle(); coach.stopDemo(); coach.hideAllCards(); showOllie(false);
+    const tok = coach.demo.token, st = STAGES[stage], isNew = !!p && p.card !== 'again';
+    coach.demo.running = true; S.paused = true; S.copy = null;
+    if (p) {
+      S.plan = p;
+      coach.kindCard(stage, !isNew ? 'again' : (p.card === 'challenge' ? 'challenge' : 'new'));
+      coach.showCard('newKindCard');
+      if (isNew) await coach.tell('Here’s a new puzzle.', tok);
+      await coach.wait(isNew ? 900 : 2200, tok);
+    }
+    await coach.stageIn(tok);
+    const it = CD.makeItem(stage - 1, 0), beats = st.show || [], steps = solve(it).length;
+    S.demo = true; S.solved = true;
+    if (beats.length) draw(beats[0]); else show(it);
+    await coach.stageOpen(beats.length + (it.kind === 'count' ? 1 : 0) + steps, tok, !isNew);
+    for (const b of beats) { await beat(b, tok); coach.bead(); }
+    show(it);
+    await tell(window.CoinWords.doing(it), 900, tok);
+    if (it.kind === 'count') { countAloud(it); await coach.wait(1050 * it.order.length + 200, tok); coach.bead(); }
+    if (it.kind === 'enough') { $('aid').innerHTML = reach(it.coins, it.price); fit(); }
+    let run = sum(it.start || []) + (it.kind === 'change' ? it.price : 0);
+    for (let k = 0; k < steps; k++) {
+      await coach.until(() => !S.busy, tok, 3000);
+      const next1 = solve(it)[0], e = next1 && document.querySelector(next1.sel);   // solve() starts from what is already done
+      if (!e) break;
+      const a = e.dataset.act, v = e.dataset.v;
       await coach.point(e, tok, null);
       act(e);
-      if (s.say) coach.say(s.say);
-      await spoken(700, tok);
+      if (a === 'add') run += Number(v);
+      await tell(window.CoinWords.step(it, a, a === 'add' ? Number(v) : v, run), 700, tok);
+      coach.bead();
     }
-    await coach.wait(1200, tok);
-    coach.hideFinger();
-    coach.demo.running = false; S.solved = true;
-    if (!plan.replay) ladder.shown(plan);
-    if (window.Kit && Kit.chime) Kit.chime(false);
-    document.body.classList.remove('is-watching');
-    coach.showBanner('turn', 'That’s how you do it. Now it’s your turn!');
-    coach.say('That’s how you do it. Now it’s your turn!');
-    $('turnBtn').classList.add('visible');
+    await coach.wait(1300, tok);
+    if (p) ladder.shown(p);
+    S.example = { item: it, stage };
+    await coach.handOver(tok);                             // calls yourTurn() when he takes the hand
   }
-  /* In the demo the voice says what it is doing itself; it never tells him to do something. */
-  function demoLine(it) {
-    const k = CD.coinByValue(it.answer);
-    return { match: 'I am putting this coin in its place.', find: 'I am looking for the ' + k.label + '.', sort: 'I am sorting these coins.', scale: 'I am making the scales level.',
-      more: 'I am looking for the coin that is worth more.', count: 'I am counting this money.', pay: it.item && 'I am buying ' + it.item.name + ' for ' + fm(it.price || 0) + '.',
-      same: 'I am making ' + fm(it.target || 0) + ' with different coins.', pound: 'I am adding coins to make £1.', next: 'It costs ' + fm(it.price || 0) + '. I am giving just enough pounds.',
-      change: 'It costs ' + fm(it.price || 0) + '. They gave ' + fm(it.paid || 0) + '. I am giving the change.', enough: 'It costs ' + fm(it.price || 0) + '. I am checking if I have enough.',
-      basket: 'I am adding the prices.', budget: 'I have ' + fm(it.max || 0) + '. I am choosing ' + it.need + ' things.', card: 'I had ' + fm(it.from || 0) + '. I paid ' + fm(it.price || 0) + '. I am finding what is left.',
-      deal: 'I am finding the better buy.', off: 'It was ' + fm(it.price || 0) + '. Now it is ' + it.pct + '% off.' }[it.kind];
+  // He has taken the hand: his first go is the very puzzle Ollie just did.
+  function yourTurn() {
+    const x = S.example; S.example = null; S.demo = false;
+    if (!x) { next(); return; }
+    begin(x.item); S.copy = x;
   }
-  async function countAloudDemo(tok) { const p = countAloud(S.it); await coach.wait(1050 * S.it.order.length + 200, tok); await p; }
+  // Ollie waits in the corner: tap him to see it again, then carry on with the same puzzle.
+  let ollieBtn = null;
+  function showOllie(on) {
+    if (!ollieBtn && coach.turn) ollieBtn = coach.turn.againButton(document.querySelector('.prompt'), showMeAgain);
+    if (ollieBtn) ollieBtn.hidden = !on;
+  }
+  function showMeAgain() {
+    if (S.paused || S.solved || S.busy || S.demo || coach.demo.running) return;
+    if (!S.copy) S.back = { item: S.it, plan: S.plan };
+    watch(S.copy ? S.copy.stage : S.plan.stage, null);
+  }
 
   /* One short beat of the show: a picture and one sentence. */
-  async function beat(b, tok) {
+  function draw(b) {
     S.solved = true; S.token++; document.body.dataset.kind = 'show';
-    $('promptText').textContent = b.say || ''; $('tip').textContent = ''; tray.innerHTML = '';
+    $('promptText').textContent = b.say || '\u00a0'; $('tip').textContent = ''; tray.innerHTML = '';
     const big = (v, face) => `<span class="still lab" data-v="${v}">${A.coin(v, face)}<em>${fm(v)}</em></span>`;
     const H = {
       row: () => `<div class="spread">${b.c.map((v) => big(v).replace('still lab', 'still lab' + (b.win === v ? ' is-win' : ''))).join('')}</div>`,
@@ -527,22 +538,23 @@
     };
     scene.innerHTML = H[b.t](); fit();
     scene.classList.remove('is-in'); void scene.offsetWidth; scene.classList.add('is-in');
+  }
+  async function beat(b, tok) {
+    draw(b);
     if (b.t === 'names') {
       for (const v of b.c) {
         const e = scene.querySelector(`[data-v="${v}"]`); e.classList.add('is-win');
-        $('promptText').textContent = CD.coinByValue(v).label; coach.say(CD.coinByValue(v).spoken);
-        await spoken(1200, tok); e.classList.remove('is-win');
+        $('promptText').textContent = CD.coinByValue(v).label; await tell(CD.coinByValue(v).spoken + '.', 1200, tok); e.classList.remove('is-win');
       }
       return;
     }
-    coach.say(b.say);
-    await spoken(Math.max(2400, 60 * b.say.length + (b.t === 'break' ? 300 * b.c : 0)), tok);
+    await tell(b.say, b.t === 'break' ? 1400 + 300 * b.c : 1800, tok);
     if (b.count) {
       let run = 0;
       for (let i = 0; i < b.c.length; i++) {
         run += b.c[i];
         const e = scene.querySelector(`[data-n="${i}"]`); e.classList.add('is-count'); e.dataset.run = fm(run);
-        coach.say(fm(run)); await spoken(800, tok);
+        await tell(fm(run), 750, tok);
       }
       await coach.wait(500, tok);
     }
@@ -596,11 +608,11 @@
   window.addEventListener('pointerup', drop); window.addEventListener('pointercancel', drop);
 
   /* ---------- begin ---------- */
-  $('sayBtn').addEventListener('click', () => { if (!coach.demo.running && S.it) coach.say($('promptText').textContent); });
+  $('sayBtn').addEventListener('click', () => { if (!coach.demo.running && S.it) say(S.it.prompt); });
   $('startPic').innerHTML = [2, 50, 100].map((v) => A.coin(v)).join('');
   function reached() { return Math.max(ladder.stage, 1); }
-  if (window.CoinPlay) window.CoinPlay.setup({ coach, reached, clink, glide, calm, reach, S, onClose: () => { if (S.started) { coach.hideAllCards(); next(); } else coach.showCard('startCard'); } });
+  if (window.CoinPlay) window.CoinPlay.setup({ coach, say, reached, clink, glide, calm, reach, S, onClose: () => { if (S.started) { coach.hideAllCards(); next(); } else coach.showCard('startCard'); } });
   coach.bind(); coach.updatePanel(); coach.showCard('startCard');
 
-  window.coinsGame = { ladder, coach, S, solve, act, show, next, watch, speed: (n) => { coach.demo.speed = n; }, item: () => S.it };
+  window.coinsGame = { ladder, coach, S, solve, act, show, next, watch: (n) => watch(n, null), speed: (n) => { coach.demo.speed = n; }, item: () => S.it };
 })();

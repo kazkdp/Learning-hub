@@ -11,7 +11,7 @@ body { min-height: 100dvh; display: flex; flex-direction: column; background: va
 button { font-family: inherit; color: inherit; }
 .app-shell { position: relative; width: 100%; max-width: 1240px; height: calc(100dvh - var(--bar-h, 64px)); min-height: 0; margin: 0 auto; box-sizing: border-box; padding: 8px 16px 12px;
   display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 8px; }
-.prompt { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; text-align: center; }
+.prompt { position: relative; padding: 0 74px; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; text-align: center; }
 #promptText { margin: 0; font-size: clamp(1.25rem, 3.6dvh, 1.95rem); font-weight: 700; line-height: 1.2; }
 .say { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--sheet); font-size: 1.2rem; cursor: pointer; box-shadow: 0 2px 0 #e3d8c4; }
 .paper { min-height: 0; position: relative; border-radius: 22px; background: var(--sheet); border: 1px solid #eadfcb; box-shadow: 0 2px 0 #e6dbc6, 0 16px 34px -22px rgba(70, 48, 22, .5);
@@ -21,8 +21,6 @@ button { font-family: inherit; color: inherit; }
 .paper.is-in > * { animation: settle .4s ease both; }
 @keyframes settle { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 #tray { display: flex; align-items: center; justify-content: center; min-height: 0; }
-.is-watching #tray, .is-watching #scene { pointer-events: none; }
-.is-watching .paper { border-color: #9cc0ea; box-shadow: 0 0 0 4px rgba(30, 78, 140, .16); }
 
 /* ---------- coins and notes ---------- */
 .coin { width: calc(var(--d) * var(--mm)); height: calc(var(--d) * var(--mm)); display: block; filter: drop-shadow(0 calc(var(--mm) * .7) calc(var(--mm) * .8) rgba(60, 40, 20, .34)); -webkit-user-drag: none; user-select: none; }
@@ -152,7 +150,6 @@ button { font-family: inherit; color: inherit; }
 
 /* ---------- tip line ---------- */
 .tip-row { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 46px; flex-wrap: wrap; } #tip { margin: 0; font-size: clamp(1.05rem, 2.8dvh, 1.3rem); font-weight: 700; color: #4d4a42; text-align: center; } #tip:empty { display: none; } #turnBtn { display: none; } #turnBtn.visible { display: inline-flex; margin: 0; }
-.is-watching #tip { display: none; }
 .startpic { display: flex; justify-content: center; align-items: flex-end; gap: 14px; --mm: min(.6dvh, 4px); margin-bottom: 6px; }
 .quiet { min-height: 48px; padding: 0 22px; margin-top: 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--sheet); font-weight: 700; font-size: 1.05rem; cursor: pointer; box-shadow: 0 2px 0 #e3d8c4; }
 .bagrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; } .bagrow .thing { width: 58px; }
@@ -212,7 +209,7 @@ html[data-calm="1"] *, body[data-calm="true"] * { animation: none !important; tr
   }
   .big-btn.lh-btn { margin-top: 14px; min-height: 60px; padding: 0 44px; font-size: 1.4rem; font-family: inherit; }
 
-  /* ---------- the demo: banner and pretend finger ---------- */
+  /* ---------- a note over the game (the coach's banner) ---------- */
   .demo-banner {
     display: none; flex-direction: column; align-items: center;
     max-width: 100%; padding: 8px 20px; border-radius: 18px; box-sizing: border-box;
@@ -221,18 +218,7 @@ html[data-calm="1"] *, body[data-calm="true"] * { animation: none !important; tr
   }
   .demo-banner.show { display: flex; }
   .demo-banner small { font-size: 0.8em; font-weight: 600; }
-  .demo-banner.watch { background: #1E4E8C; color: #fff; border: 2px solid #9CC0EA; }
-  .demo-banner.turn { background: #1F6B43; color: #fff; border: 2px solid #9AD8B3; }
   .demo-banner.note { background: #fff; color: var(--ink); border: 2px solid var(--amber); }
-  .finger { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 160; pointer-events: none; display: none; }
-  .finger.show { display: block; }
-  .finger-dot {
-    position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(30, 78, 140, 0.85) 0 24%, rgba(30, 78, 140, 0.25) 28% 56%, rgba(30, 78, 140, 0) 60%);
-    box-shadow: 0 0 0 2px rgba(30, 78, 140, 0.55);
-    transition: transform 0.14s ease;
-  }
-  .finger.press .finger-dot { transform: scale(0.72); }
 
   /* ---------- the 👪 panel (light, the hub's grown-up colours) ---------- */
   .topbar { z-index: 200; }  /* so the open panel sits over the Start and end cards */
@@ -260,3 +246,10 @@ html[data-calm="1"] *, body[data-calm="true"] * { animation: none !important; tr
   .gp-note { margin: 0; font-size: 0.84rem; color: var(--soft); }
   .gp-skills { margin: 0; padding-left: 1.2em; }
 
+
+/* Ollie in the corner (tap him to see it again), and more room for the shop on his stage */
+.prompt .turn-again { left: 0; top: 0; width: 56px; height: 56px; } .prompt .turn-again img { width: 48px; height: 48px; }
+body.turn-on .say { visibility: hidden; } body.turn-on .prompt { padding: 0; min-height: 40px; } body.turn-on .tip-row { min-height: 0; }
+@media (max-width: 700px) { .prompt { padding: 0 58px; } .prompt .say { position: absolute; right: 0; } }
+@media (max-height: 480px) { .prompt .turn-again { width: 46px; height: 46px; } .prompt .turn-again img { width: 40px; height: 40px; } }
+body.turn-on .paper { padding-left: 34px; padding-right: 34px; }
