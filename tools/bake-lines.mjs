@@ -51,6 +51,7 @@ for (const text of list.lines) {
       if (!lengthOk(text, pcm)) { console.log('  wrong length, again:', text); continue; }
       fs.writeFileSync(file(text), pcm); ok = true; console.log('recorded', (pcm.length / 2 / RATE).toFixed(2) + 's', text);
     } catch (e) {
+      if (/spending cap/i.test(e.message)) { console.error('The Google project has reached its monthly spending cap: raise it in Google AI Studio, then run this again.'); process.exit(1); }
       if (/^(400|401|403) /.test(e.message)) { console.error(e.message); process.exit(1); }
       const again = e.message.match(/retry in (\d+(?:\.\d+)?)s/i);
       console.log('  waiting:', e.message.slice(0, 120)); await wait(again ? again[1] * 1000 + 1000 : 4000 * (i + 1));
