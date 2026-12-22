@@ -1,0 +1,50 @@
+{
+  "id": "who-ate-the-cake",
+  "title": "Who Ate the Cake?",
+  "band": "y1",
+  "topic": "Mysteries",
+  "cloth": "gold",
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "Gran made a cake. It had pink icing and six red cherries. She put it on the kitchen table.",
+    "Ben went to get the plates. When he came back, a big bit of cake was gone!",
+    "\"Who ate the cake?\" said Ben. He got his notebook. He was going to look for clues.",
+    "Was it Gran? Gran was in the garden. Her hands were muddy. There was no mud on the cake.",
+    "Was it Dot the dog? Dot was asleep in her bed. There were no crumbs on Dot.",
+    "Was it Tom? Tom does not like cherries. Four cherries were gone. It was not Tom.",
+    "Then Ben found a clue. There were crumbs on the floor. They went to the back door.",
+    "Ben found another clue. There was flour on the step. In the flour were small footprints. Each foot had three long toes.",
+    "Ben found one more clue. It was soft and white. It was a feather!",
+    "Three toes. A white feather. Ben looked at his notebook. Now he knew.",
+    "Ben looked in the hen house. There sat Hetty the hen. She had pink icing on her beak.",
+    "Gran laughed. She cut the rest of the cake. Hetty did not get any more. She had already had hers."
+  ],
+  "talk": {
+    "order": [
+      1,
+      8,
+      11
+    ],
+    "ask": [
+      "What were the three clues?",
+      "How did Ben know it was not Tom?"
+    ]
+  },
+  "newWords": {},
+  "look": "Ben is about seven, with brown skin, short curly black hair and a yellow T-shirt. Tom is his big brother, in a green jumper. Gran has grey hair and a blue apron. Dot is a small brown dog. Hetty is a white hen. The clues must be exact, because the child solves the mystery from the pictures. Soft watercolour and pencil on cream, few objects, plenty of empty space, no letters or numbers anywhere.",
+  "pictures": {
+    "cover": "The cake on the table with one big bit gone. Leave the top third plain for the title.",
+    "p01": "The whole cake: pink icing, exactly six red cherries. Gran's hands on the plate.",
+    "p02": "The same cake with a big bit gone. Exactly two cherries are left. Ben holds the plates.",
+    "p03": "Ben with a notebook and pencil, looking hard at the cake.",
+    "p04": "Through the window, Gran kneels in the garden with muddy hands.",
+    "p05": "Dot asleep in a clean dog bed, with no crumbs.",
+    "p06": "Tom pushing a bowl of cherries away.",
+    "p07": "A trail of pink crumbs across the floor to the open back door.",
+    "p08": "The back step with spilt flour. Clear hen footprints, three long toes at the front of each foot.",
+    "p09": "Ben holding up one white feather.",
+    "p10": "Ben looking at his notebook. It shows small drawings only: crumbs, a three-toed foot, a feather.",
+    "p11": "Hetty the white hen in the hen house with pink icing on her beak.",
+    "p12": "Gran, Ben and Tom eating cake at the table. Hetty looks in at the door."
+  }
+}

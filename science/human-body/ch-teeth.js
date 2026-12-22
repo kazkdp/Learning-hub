@@ -53,9 +53,9 @@
   // Sort it (games.js): the groups, what goes in each, and what to say after a miss.
   const SORTS = {
     food: { ask: 'Drag each food to the teeth that do that job.', groups: [
-      { id: 'cut', word: 'incisors cut', pic: { crop: 'incisor' }, of: ['apple', 'carrot'], tip: 'I bite a piece off with my front teeth.' },
-      { id: 'tear', word: 'canines tear', pic: { crop: 'canine' }, of: ['meat', 'chicken'], tip: 'This is chewy. I tear it with pointed teeth.' },
-      { id: 'grind', word: 'molars grind', pic: { crop: 'molar' }, of: ['nuts', 'cereal'], tip: 'This is hard. I grind it with my big back teeth.' },
+      { id: 'cut', word: 'incisors cut', pic: { prop: 'incisor' }, of: ['apple', 'carrot'], tip: 'I bite a piece off with my front teeth.' },
+      { id: 'tear', word: 'canines tear', pic: { prop: 'canine' }, of: ['meat', 'chicken'], tip: 'This is chewy. I tear it with pointed teeth.' },
+      { id: 'grind', word: 'molars grind', pic: { prop: 'molar' }, of: ['nuts', 'cereal'], tip: 'This is hard. I grind it with my big back teeth.' },
     ] },
     jaws: { ask: 'Drag each animal to its teeth.', groups: [
       { id: 'meat', word: 'sharp teeth', pic: { crop: 'meat' }, of: ['lion', 'wolf'], tip: 'It eats meat. It needs teeth that tear.' },

@@ -16,6 +16,7 @@ This file is a map. Rules live in the files it points to.
 | `ROADMAP.md` | Where the hub is going, what's decided, known gaps. |
 | `story-time/AI-INSTRUCTIONS.md` | The Story Time question file format. |
 | `books/LIBRARY-RULES.md` | The Library book format. |
+| `books/HOW-TO-MAKE-A-BOOK.md` | How ChatGPT/Codex makes a Library book, step by step. |
 
 ## The shared parts (`kit/`)
 
@@ -36,7 +37,7 @@ Each file's header explains its functions.
 | `topbar.css` | The one top bar every game uses (Home, section, name and stage line, Sound, Grown-ups, ⭐). |
 | `ui.css`, `ui-kit.html` | The shared UI kit (`.lh-*` classes) and its showcase. |
 | `kit.css`, `nightsky.css` | The older game look, and the night-sky look of Addition, Taking Away and More or Less. |
-| `audio/` | The pre-recorded hub voice. |
+| `audio/` | The older pre-recorded hub voice; `audio/ollie/` is Ollie's own voice, which replaces it app by app (RULES.md §2.7). |
 
 ## Pages
 
@@ -55,7 +56,8 @@ Each file's header explains its functions.
 | `node tools/check-docs.mjs` | Rule files only name files that exist. |
 | `node --test tools/test-core.mjs` | Unit tests for the shared parts. |
 | `node tools/bump-versions.mjs [kit/<file>]` | Raise a shared file's `?v=` number (kept in `tools/kit-versions.json`) and set it on every page. |
-| `tools/bake-*.mjs` | Record voices and pictures in advance (need a Gemini key in the environment; never commit keys). |
+| `python3 tools/bake-book.py check <slug>` | A Library book: `check` lists what is missing and which words are new; `bake` records the Google voice and builds it. |
+| `tools/bake-*.mjs` | Record voices and pictures in advance (need a Google key in the environment; never commit keys). `bake-lines.mjs` records Ollie's lines from `tools/voice-lines/` (only the new ones), and `tools/check-voice.mjs` notes any that are missing in `VOICE-TO-RECORD.md`. Guide: `VOICE.md`. |
 
 `server.js`, `package.json`, `bun.lock` and `metadata.json` only run a preview in other tools (Google AI Studio). Nothing on the live site uses them.
 

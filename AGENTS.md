@@ -14,7 +14,7 @@ Several AI agents work here at the same time, usually on different games. These 
 
 **How a game usually comes together (Kas, 20 Dec 2026):** Claude builds the first version from Kas's idea and registers it; Google AI Studio then fills it out and improves it, inside that game's files.
 
-**Library books (Kas, 20 Dec 2026):** Antigravity makes the Library's picture books and only uploads them: `books/<slug>/`, the shared word bank in `books/_words/` and its entry in `books/catalog.json`, following `books/LIBRARY-RULES.md`. It never touches the Library pages (`library/`), `list.txt`, `kit/` or anything else, and leaves its changes for Kas to review and publish.
+**Library books (Kas, 22 Dec 2026):** ChatGPT/Codex or Antigravity makes the Library's picture books, whichever Kas asks, following `books/HOW-TO-MAKE-A-BOOK.md` and `books/LIBRARY-RULES.md`. It only writes `books/<slug>/`, the shared word bank in `books/_words/` and `books/catalog.json`, on its own branch. It never touches the Library pages (`library/`), `list.txt`, `kit/`, `tools/` or anything else, and leaves its changes for Claude to check and Kas to publish.
 
 **My Body pictures (Kas, 21 Dec 2026):** ChatGPT (Codex) paints them. Its one job sheet is `science/human-body/art-brief/REQUEST.md`, which always holds the current request. It gives Kas a zip or, only if he asks, uploads to `science/human-body/art-brief/inbox/` on the branch `chatgpt-art`, and changes nothing else in the repo. Claude cuts the pictures (`prepare.py`), fits them into the app and checks them; Kas publishes.
 
@@ -29,7 +29,8 @@ Several AI agents work here at the same time, usually on different games. These 
 | Where each game sits in the UK curriculum and how to register it | `CURRICULUM-BLUEPRINT.md` |
 | Where the hub is going, what's decided, known gaps | `ROADMAP.md` |
 | What each file and page is | `README.md` |
-| Story Time question files · Library books | `story-time/AI-INSTRUCTIONS.md` · `books/LIBRARY-RULES.md` |
+| What an app says out loud, recording Ollie's voice, the new "Watch me" | `VOICE.md` · lines waiting: `VOICE-TO-RECORD.md` |
+| Story Time question files · Library books | `story-time/AI-INSTRUCTIONS.md` · `books/LIBRARY-RULES.md` and `books/HOW-TO-MAKE-A-BOOK.md` |
 
 Each rule lives in one of those files only. Don't copy rules here or into a game. `node tools/check-docs.mjs` (part of `check-all`) fails if a rule file names a file that doesn't exist.
 
@@ -51,8 +52,8 @@ Pull from GitHub into AI Studio before every editing session. If the sync shows 
 
 | Game | Its files |
 |---|---|
-| Addition · Taking Away · More or Less | `maths/addition.html` · `maths/subtraction.html` · `maths/more-or-less.html` |
-| Place Value & Bar Models | `maths/place-value.html`, `maths/place-value-data.js` |
+| Addition · Taking Away · More or Less | `maths/addition.html`, `maths/addition/` · `maths/subtraction.html`, `maths/subtraction/` · `maths/more-or-less.html`, `maths/more-or-less/` |
+| Place Value & Bar Models | `maths/place-value.html`, `maths/place-value-data.js`, `maths/place-value/` |
 | Calculator Studio | `maths/calculator.html`, `maths/calculator/` |
 | UK Coins & Shopping | `maths/uk-coins.html`, `maths/coins-data.js`, `maths/uk-coins/` |
 | Time Studio | `maths/time-studio.html`, `maths/time/` |
@@ -66,7 +67,7 @@ Pull from GitHub into AI Studio before every editing session. If the sync shows 
 | My Body (one app, a ladder per chapter) | `science/human-body.html`, `science/human-body/` |
 | Story Time | `story-time/` |
 | School Work (the Crayons books) | `school/` |
-| Library books (Antigravity only) | `books/` |
+| Library books (ChatGPT/Codex) | `books/` |
 | Library reader | `library/` |
 
 Add a row when you add a game.
