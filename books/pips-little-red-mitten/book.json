@@ -6,17 +6,6 @@
   "topic": "Everyday stories",
   "cloth": "clay",
   "voice": "en-GB-Chirp3-HD-Sulafat",
-  "talk": {
-    "order": [
-      1,
-      3,
-      8
-    ],
-    "ask": [
-      "Where was the other mitten?",
-      "Why will Pip look in his pocket first next time?"
-    ]
-  },
   "pages": [
     {
       "page": 1,

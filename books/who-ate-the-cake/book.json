@@ -6,17 +6,6 @@
   "cloth": "gold",
   "pageCount": 12,
   "voice": "en-GB-Chirp3-HD-Sulafat",
-  "talk": {
-    "order": [
-      1,
-      8,
-      11
-    ],
-    "ask": [
-      "What were the three clues?",
-      "How did Ben know it was not Tom?"
-    ]
-  },
   "pages": [
     {
       "page": 1,

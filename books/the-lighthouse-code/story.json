@@ -48,9 +48,15 @@
       9,
       14
     ],
-    "ask": [
-      "What did the last message say?",
-      "Why did Marsha think Idris would be the one to notice?"
+    "questions": [
+      {
+        "ask": "What did the last message say?",
+        "right": "Thanks",
+        "wrong": [
+          "Hello",
+          "Sorry"
+        ]
+      }
     ]
   },
   "newWords": {},

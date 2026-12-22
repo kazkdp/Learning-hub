@@ -6,10 +6,10 @@ These are pictures for a children's science app about the human body, all in one
 
 ## What you may touch
 
-- Read this repository, branch `claude/project-thread-lwbwv7`. **Do not commit a change to any file that is already in it.** Never push to `main` and never open or merge a pull request.
+- Read this repository, branch `main`. **Do not commit a change to any file that is already in it.** Never push to `main` and never open or merge a pull request.
 - Give the pictures back in ONE of these two ways:
   - **A zip (the usual way):** `my-body-delivery-<part number>.zip`, for Kas to download.
-  - **Upload, only if Kas asks for it:** make a new branch called `chatgpt-art` from `claude/project-thread-lwbwv7`, add your new files in `science/human-body/art-brief/inbox/` and nowhere else, and push that branch only. Claude takes pictures from that folder and nothing else.
+  - **Upload, only if Kas asks for it:** make a new branch called `chatgpt-art` from `main`, add your new files in `science/human-body/art-brief/inbox/` and nowhere else, and push that branch only. Claude takes pictures from that folder and nothing else.
 - Paint with your built-in image generation. Don't draw the pictures with code, and don't use an API key. If you can't make images here, stop and say so. Don't make a stand-in.
 
 ## The style (every picture)

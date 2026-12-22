@@ -36,137 +36,870 @@
   ],
   "talk": {
     "order": [
-      5,
-      6,
-      9
+      1,
+      8,
+      12
     ],
-    "ask": [
-      "What is the rim on a train wheel called?",
-      "Why does a train not need a steering wheel?"
+    "questions": [
+      {
+        "ask": "What steers the train round a bend?",
+        "right": "The wheels",
+        "wrong": [
+          "The driver",
+          "The sand"
+        ]
+      }
     ]
   },
   "newWords": {
-    "train": { "phonics": ["t", "r", "ai", "n"] },
-    "has": { "phonics": ["h", "a", "s"] },
-    "steering": { "phonics": ["steer", "ing"] },
-    "wheel": { "phonics": ["wh", "ee", "l"] },
-    "driver": { "phonics": ["dri", "ver"] },
-    "can": { "phonics": ["c", "a", "n"] },
-    "make": { "phonics": ["m", "a-e", "k"] },
-    "go": { "phonics": ["g", "o"] },
-    "faster": { "phonics": ["fast", "er"] },
-    "or": { "phonics": ["or"] },
-    "slower": { "phonics": ["slow", "er"] },
-    "but": { "phonics": ["b", "u", "t"] },
-    "cannot": { "phonics": ["can", "not"] },
-    "turn": { "phonics": ["t", "ur", "n"] },
-    "so": { "phonics": ["s", "o"] },
-    "how": { "phonics": ["h", "ow"] },
-    "stay": { "phonics": ["s", "t", "ay"] },
-    "track": { "phonics": ["t", "r", "a", "ck"] },
-    "two": { "phonics": ["tw", "o"] },
-    "steel": { "phonics": ["s", "t", "ee", "l"] },
-    "rails": { "phonics": ["r", "ai", "l", "s"] },
-    "are": { "phonics": ["are"] },
-    "always": { "phonics": ["al", "ways"] },
-    "same": { "phonics": ["s", "a-e", "m"] },
-    "distance": { "phonics": ["dis", "tance"] },
-    "apart": { "phonics": ["a", "part"] },
-    "strong": { "phonics": ["s", "t", "r", "o", "ng"] },
-    "bars": { "phonics": ["b", "ar", "s"] },
-    "called": { "phonics": ["c", "a", "ll", "ed"] },
-    "sleepers": { "phonics": ["sleep", "ers"] },
-    "hold": { "phonics": ["h", "o", "l", "d"] },
-    "them": { "phonics": ["th", "e", "m"] },
-    "place": { "phonics": ["p", "l", "a-e", "c"] },
-    "is": { "phonics": ["i", "s"] },
-    "too": { "phonics": ["t", "oo"] },
-    "quite": { "phonics": ["qu", "i-e", "t"] },
-    "flat": { "phonics": ["f", "l", "a", "t"] },
-    "side": { "phonics": ["s", "i-e", "d"] },
-    "bigger": { "phonics": ["big", "ger"] },
-    "than": { "phonics": ["th", "a", "n"] },
-    "slice": { "phonics": ["s", "l", "i-e", "c"] },
-    "cone": { "phonics": ["c", "o-e", "n"] },
-    "wheels": { "phonics": ["wh", "ee", "l", "s"] },
-    "joined": { "phonics": ["j", "oi", "n", "ed"] },
-    "by": { "phonics": ["b", "y"] },
-    "thick": { "phonics": ["th", "i", "ck"] },
-    "bar": { "phonics": ["b", "ar"] },
-    "an": { "phonics": ["a", "n"] },
-    "axle": { "phonics": ["ax", "le"] },
-    "together": { "phonics": ["to", "geth", "er"] },
-    "sides": { "phonics": ["s", "i-e", "d", "s"] },
-    "straight": { "phonics": ["s", "t", "r", "aigh", "t"] },
-    "sit": { "phonics": ["s", "i", "t"] },
-    "middle": { "phonics": ["mid", "dle"] },
-    "rolls": { "phonics": ["r", "o", "ll", "s"] },
-    "along": { "phonics": ["a", "long"] },
-    "smoothly": { "phonics": ["smooth", "ly"] },
-    "bend": { "phonics": ["b", "e", "n", "d"] },
-    "slides": { "phonics": ["s", "l", "i-e", "d", "s"] },
-    "towards": { "phonics": ["to", "wards"] },
-    "its": { "phonics": ["i", "t", "s"] },
-    "part": { "phonics": ["p", "ar", "t"] },
-    "smaller": { "phonics": ["small", "er"] },
-    "goes": { "phonics": ["g", "oe", "s"] },
-    "further": { "phonics": ["fur", "ther"] },
-    "that": { "phonics": ["th", "a", "t"] },
-    "steers": { "phonics": ["s", "t", "eer", "s"] },
-    "all": { "phonics": ["a", "ll"] },
-    "itself": { "phonics": ["it", "self"] },
-    "you": { "phonics": ["y", "ou"] },
-    "try": { "phonics": ["t", "r", "y"] },
-    "this": { "phonics": ["th", "i", "s"] },
-    "tape": { "phonics": ["t", "a-e", "p"] },
-    "paper": { "phonics": ["pa", "per"] },
-    "cups": { "phonics": ["c", "u", "p", "s"] },
-    "their": { "phonics": ["th", "eir"] },
-    "wide": { "phonics": ["w", "i-e", "d"] },
-    "ends": { "phonics": ["e", "n", "d", "s"] },
-    "roll": { "phonics": ["r", "o", "ll"] },
-    "sticks": { "phonics": ["s", "t", "i", "ck", "s"] },
-    "steer": { "phonics": ["s", "t", "eer"] },
-    "themselves": { "phonics": ["them", "selves"] },
-    "also": { "phonics": ["al", "so"] },
-    "rim": { "phonics": ["r", "i", "m"] },
-    "flange": { "phonics": ["f", "l", "a", "n", "ge"] },
-    "if": { "phonics": ["i", "f"] },
-    "moves": { "phonics": ["m", "o-e", "v", "s"] },
-    "far": { "phonics": ["f", "ar"] },
-    "stops": { "phonics": ["s", "t", "o", "p", "s"] },
-    "slipping": { "phonics": ["slip", "ping"] },
-    "off": { "phonics": ["o", "ff"] },
-    "rail": { "phonics": ["r", "ai", "l"] },
-    "what": { "phonics": ["wh", "a", "t"] },
-    "change": { "phonics": ["ch", "a", "n", "ge"] },
-    "these": { "phonics": ["th", "e-e", "s"] },
-    "moving": { "phonics": ["mov", "ing"] },
-    "points": { "phonics": ["p", "oi", "n", "t", "s"] },
-    "guide": { "phonics": ["gu", "i-e", "d"] },
-    "new": { "phonics": ["n", "ew"] },
-    "way": { "phonics": ["w", "ay"] },
-    "wet": { "phonics": ["w", "e", "t"] },
-    "leaves": { "phonics": ["l", "ea", "ve", "s"] },
-    "slippery": { "phonics": ["slip", "per", "y"] },
-    "some": { "phonics": ["s", "o-e", "m"] },
-    "trains": { "phonics": ["t", "r", "ai", "n", "s"] },
-    "drop": { "phonics": ["d", "r", "o", "p"] },
-    "sand": { "phonics": ["s", "a", "n", "d"] },
-    "front": { "phonics": ["f", "r", "o", "n", "t"] },
-    "helps": { "phonics": ["h", "e", "l", "p", "s"] },
-    "grip": { "phonics": ["g", "r", "i", "p"] },
-    "need": { "phonics": ["n", "ee", "d"] },
-    "shape": { "phonics": ["sh", "a-e", "p"] },
-    "think": { "phonics": ["th", "i", "nk"] },
-    "your": { "phonics": ["y", "our"] },
-    "feet": { "phonics": ["f", "ee", "t"] },
-    "joins": { "phonics": ["j", "oi", "n", "s"] },
-    "turns": { "phonics": ["t", "ur", "n", "s"] },
-    "move": { "phonics": ["m", "o-e", "v"] },
-    "send": { "phonics": ["s", "e", "n", "d"] },
-    "help": { "phonics": ["h", "e", "l", "p"] },
-    "do": { "phonics": ["d", "o"] }
+    "train": {
+      "phonics": [
+        "t",
+        "r",
+        "ai",
+        "n"
+      ]
+    },
+    "has": {
+      "phonics": [
+        "h",
+        "a",
+        "s"
+      ]
+    },
+    "steering": {
+      "phonics": [
+        "steer",
+        "ing"
+      ]
+    },
+    "wheel": {
+      "phonics": [
+        "wh",
+        "ee",
+        "l"
+      ]
+    },
+    "driver": {
+      "phonics": [
+        "dri",
+        "ver"
+      ]
+    },
+    "can": {
+      "phonics": [
+        "c",
+        "a",
+        "n"
+      ]
+    },
+    "make": {
+      "phonics": [
+        "m",
+        "a-e",
+        "k"
+      ]
+    },
+    "go": {
+      "phonics": [
+        "g",
+        "o"
+      ]
+    },
+    "faster": {
+      "phonics": [
+        "fast",
+        "er"
+      ]
+    },
+    "or": {
+      "phonics": [
+        "or"
+      ]
+    },
+    "slower": {
+      "phonics": [
+        "slow",
+        "er"
+      ]
+    },
+    "but": {
+      "phonics": [
+        "b",
+        "u",
+        "t"
+      ]
+    },
+    "cannot": {
+      "phonics": [
+        "can",
+        "not"
+      ]
+    },
+    "turn": {
+      "phonics": [
+        "t",
+        "ur",
+        "n"
+      ]
+    },
+    "so": {
+      "phonics": [
+        "s",
+        "o"
+      ]
+    },
+    "how": {
+      "phonics": [
+        "h",
+        "ow"
+      ]
+    },
+    "stay": {
+      "phonics": [
+        "s",
+        "t",
+        "ay"
+      ]
+    },
+    "track": {
+      "phonics": [
+        "t",
+        "r",
+        "a",
+        "ck"
+      ]
+    },
+    "two": {
+      "phonics": [
+        "tw",
+        "o"
+      ]
+    },
+    "steel": {
+      "phonics": [
+        "s",
+        "t",
+        "ee",
+        "l"
+      ]
+    },
+    "rails": {
+      "phonics": [
+        "r",
+        "ai",
+        "l",
+        "s"
+      ]
+    },
+    "are": {
+      "phonics": [
+        "are"
+      ]
+    },
+    "always": {
+      "phonics": [
+        "al",
+        "ways"
+      ]
+    },
+    "same": {
+      "phonics": [
+        "s",
+        "a-e",
+        "m"
+      ]
+    },
+    "distance": {
+      "phonics": [
+        "dis",
+        "tance"
+      ]
+    },
+    "apart": {
+      "phonics": [
+        "a",
+        "part"
+      ]
+    },
+    "strong": {
+      "phonics": [
+        "s",
+        "t",
+        "r",
+        "o",
+        "ng"
+      ]
+    },
+    "bars": {
+      "phonics": [
+        "b",
+        "ar",
+        "s"
+      ]
+    },
+    "called": {
+      "phonics": [
+        "c",
+        "a",
+        "ll",
+        "ed"
+      ]
+    },
+    "sleepers": {
+      "phonics": [
+        "sleep",
+        "ers"
+      ]
+    },
+    "hold": {
+      "phonics": [
+        "h",
+        "o",
+        "l",
+        "d"
+      ]
+    },
+    "them": {
+      "phonics": [
+        "th",
+        "e",
+        "m"
+      ]
+    },
+    "place": {
+      "phonics": [
+        "p",
+        "l",
+        "a-e",
+        "c"
+      ]
+    },
+    "is": {
+      "phonics": [
+        "i",
+        "s"
+      ]
+    },
+    "too": {
+      "phonics": [
+        "t",
+        "oo"
+      ]
+    },
+    "quite": {
+      "phonics": [
+        "qu",
+        "i-e",
+        "t"
+      ]
+    },
+    "flat": {
+      "phonics": [
+        "f",
+        "l",
+        "a",
+        "t"
+      ]
+    },
+    "side": {
+      "phonics": [
+        "s",
+        "i-e",
+        "d"
+      ]
+    },
+    "bigger": {
+      "phonics": [
+        "big",
+        "ger"
+      ]
+    },
+    "than": {
+      "phonics": [
+        "th",
+        "a",
+        "n"
+      ]
+    },
+    "slice": {
+      "phonics": [
+        "s",
+        "l",
+        "i-e",
+        "c"
+      ]
+    },
+    "cone": {
+      "phonics": [
+        "c",
+        "o-e",
+        "n"
+      ]
+    },
+    "wheels": {
+      "phonics": [
+        "wh",
+        "ee",
+        "l",
+        "s"
+      ]
+    },
+    "joined": {
+      "phonics": [
+        "j",
+        "oi",
+        "n",
+        "ed"
+      ]
+    },
+    "by": {
+      "phonics": [
+        "b",
+        "y"
+      ]
+    },
+    "thick": {
+      "phonics": [
+        "th",
+        "i",
+        "ck"
+      ]
+    },
+    "bar": {
+      "phonics": [
+        "b",
+        "ar"
+      ]
+    },
+    "an": {
+      "phonics": [
+        "a",
+        "n"
+      ]
+    },
+    "axle": {
+      "phonics": [
+        "ax",
+        "le"
+      ]
+    },
+    "together": {
+      "phonics": [
+        "to",
+        "geth",
+        "er"
+      ]
+    },
+    "sides": {
+      "phonics": [
+        "s",
+        "i-e",
+        "d",
+        "s"
+      ]
+    },
+    "straight": {
+      "phonics": [
+        "s",
+        "t",
+        "r",
+        "aigh",
+        "t"
+      ]
+    },
+    "sit": {
+      "phonics": [
+        "s",
+        "i",
+        "t"
+      ]
+    },
+    "middle": {
+      "phonics": [
+        "mid",
+        "dle"
+      ]
+    },
+    "rolls": {
+      "phonics": [
+        "r",
+        "o",
+        "ll",
+        "s"
+      ]
+    },
+    "along": {
+      "phonics": [
+        "a",
+        "long"
+      ]
+    },
+    "smoothly": {
+      "phonics": [
+        "smooth",
+        "ly"
+      ]
+    },
+    "bend": {
+      "phonics": [
+        "b",
+        "e",
+        "n",
+        "d"
+      ]
+    },
+    "slides": {
+      "phonics": [
+        "s",
+        "l",
+        "i-e",
+        "d",
+        "s"
+      ]
+    },
+    "towards": {
+      "phonics": [
+        "to",
+        "wards"
+      ]
+    },
+    "its": {
+      "phonics": [
+        "i",
+        "t",
+        "s"
+      ]
+    },
+    "part": {
+      "phonics": [
+        "p",
+        "ar",
+        "t"
+      ]
+    },
+    "smaller": {
+      "phonics": [
+        "small",
+        "er"
+      ]
+    },
+    "goes": {
+      "phonics": [
+        "g",
+        "oe",
+        "s"
+      ]
+    },
+    "further": {
+      "phonics": [
+        "fur",
+        "ther"
+      ]
+    },
+    "that": {
+      "phonics": [
+        "th",
+        "a",
+        "t"
+      ]
+    },
+    "steers": {
+      "phonics": [
+        "s",
+        "t",
+        "eer",
+        "s"
+      ]
+    },
+    "all": {
+      "phonics": [
+        "a",
+        "ll"
+      ]
+    },
+    "itself": {
+      "phonics": [
+        "it",
+        "self"
+      ]
+    },
+    "you": {
+      "phonics": [
+        "y",
+        "ou"
+      ]
+    },
+    "try": {
+      "phonics": [
+        "t",
+        "r",
+        "y"
+      ]
+    },
+    "this": {
+      "phonics": [
+        "th",
+        "i",
+        "s"
+      ]
+    },
+    "tape": {
+      "phonics": [
+        "t",
+        "a-e",
+        "p"
+      ]
+    },
+    "paper": {
+      "phonics": [
+        "pa",
+        "per"
+      ]
+    },
+    "cups": {
+      "phonics": [
+        "c",
+        "u",
+        "p",
+        "s"
+      ]
+    },
+    "their": {
+      "phonics": [
+        "th",
+        "eir"
+      ]
+    },
+    "wide": {
+      "phonics": [
+        "w",
+        "i-e",
+        "d"
+      ]
+    },
+    "ends": {
+      "phonics": [
+        "e",
+        "n",
+        "d",
+        "s"
+      ]
+    },
+    "roll": {
+      "phonics": [
+        "r",
+        "o",
+        "ll"
+      ]
+    },
+    "sticks": {
+      "phonics": [
+        "s",
+        "t",
+        "i",
+        "ck",
+        "s"
+      ]
+    },
+    "steer": {
+      "phonics": [
+        "s",
+        "t",
+        "eer"
+      ]
+    },
+    "themselves": {
+      "phonics": [
+        "them",
+        "selves"
+      ]
+    },
+    "also": {
+      "phonics": [
+        "al",
+        "so"
+      ]
+    },
+    "rim": {
+      "phonics": [
+        "r",
+        "i",
+        "m"
+      ]
+    },
+    "flange": {
+      "phonics": [
+        "f",
+        "l",
+        "a",
+        "n",
+        "ge"
+      ]
+    },
+    "if": {
+      "phonics": [
+        "i",
+        "f"
+      ]
+    },
+    "moves": {
+      "phonics": [
+        "m",
+        "o-e",
+        "v",
+        "s"
+      ]
+    },
+    "far": {
+      "phonics": [
+        "f",
+        "ar"
+      ]
+    },
+    "stops": {
+      "phonics": [
+        "s",
+        "t",
+        "o",
+        "p",
+        "s"
+      ]
+    },
+    "slipping": {
+      "phonics": [
+        "slip",
+        "ping"
+      ]
+    },
+    "off": {
+      "phonics": [
+        "o",
+        "ff"
+      ]
+    },
+    "rail": {
+      "phonics": [
+        "r",
+        "ai",
+        "l"
+      ]
+    },
+    "what": {
+      "phonics": [
+        "wh",
+        "a",
+        "t"
+      ]
+    },
+    "change": {
+      "phonics": [
+        "ch",
+        "a",
+        "n",
+        "ge"
+      ]
+    },
+    "these": {
+      "phonics": [
+        "th",
+        "e-e",
+        "s"
+      ]
+    },
+    "moving": {
+      "phonics": [
+        "mov",
+        "ing"
+      ]
+    },
+    "points": {
+      "phonics": [
+        "p",
+        "oi",
+        "n",
+        "t",
+        "s"
+      ]
+    },
+    "guide": {
+      "phonics": [
+        "gu",
+        "i-e",
+        "d"
+      ]
+    },
+    "new": {
+      "phonics": [
+        "n",
+        "ew"
+      ]
+    },
+    "way": {
+      "phonics": [
+        "w",
+        "ay"
+      ]
+    },
+    "wet": {
+      "phonics": [
+        "w",
+        "e",
+        "t"
+      ]
+    },
+    "leaves": {
+      "phonics": [
+        "l",
+        "ea",
+        "ve",
+        "s"
+      ]
+    },
+    "slippery": {
+      "phonics": [
+        "slip",
+        "per",
+        "y"
+      ]
+    },
+    "some": {
+      "phonics": [
+        "s",
+        "o-e",
+        "m"
+      ]
+    },
+    "trains": {
+      "phonics": [
+        "t",
+        "r",
+        "ai",
+        "n",
+        "s"
+      ]
+    },
+    "drop": {
+      "phonics": [
+        "d",
+        "r",
+        "o",
+        "p"
+      ]
+    },
+    "sand": {
+      "phonics": [
+        "s",
+        "a",
+        "n",
+        "d"
+      ]
+    },
+    "front": {
+      "phonics": [
+        "f",
+        "r",
+        "o",
+        "n",
+        "t"
+      ]
+    },
+    "helps": {
+      "phonics": [
+        "h",
+        "e",
+        "l",
+        "p",
+        "s"
+      ]
+    },
+    "grip": {
+      "phonics": [
+        "g",
+        "r",
+        "i",
+        "p"
+      ]
+    },
+    "need": {
+      "phonics": [
+        "n",
+        "ee",
+        "d"
+      ]
+    },
+    "shape": {
+      "phonics": [
+        "sh",
+        "a-e",
+        "p"
+      ]
+    },
+    "think": {
+      "phonics": [
+        "th",
+        "i",
+        "nk"
+      ]
+    },
+    "your": {
+      "phonics": [
+        "y",
+        "our"
+      ]
+    },
+    "feet": {
+      "phonics": [
+        "f",
+        "ee",
+        "t"
+      ]
+    },
+    "joins": {
+      "phonics": [
+        "j",
+        "oi",
+        "n",
+        "s"
+      ]
+    },
+    "turns": {
+      "phonics": [
+        "t",
+        "ur",
+        "n",
+        "s"
+      ]
+    },
+    "move": {
+      "phonics": [
+        "m",
+        "o-e",
+        "v"
+      ]
+    },
+    "send": {
+      "phonics": [
+        "s",
+        "e",
+        "n",
+        "d"
+      ]
+    },
+    "help": {
+      "phonics": [
+        "h",
+        "e",
+        "l",
+        "p"
+      ]
+    },
+    "do": {
+      "phonics": [
+        "d",
+        "o"
+      ]
+    }
   },
   "look": "A clear, accurate science book. Clean side and front views, muted steel greys with one blue train that is the same on every page. Draw the wheels correctly: the flange and the bigger side are on the INSIDE of the rails. Soft watercolour and pencil on cream, few objects, plenty of empty space, no letters or numbers anywhere.",
   "pictures": {

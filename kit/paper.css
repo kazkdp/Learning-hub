@@ -1,7 +1,7 @@
-/* Learning Hub – the paper look (kit/paper.css). The rules for using it are in RULES.md §3 "The paper look"; every piece
-   is shown in kit/paper-kit.html.
+/* Learning Hub – the paper look (kit/paper.css). How to design with it: PAPER-LOOK.md. Every piece is shown in
+   kit/paper-kit.html; kit/paper.js draws labels on thread and moves pieces the way paper moves.
    Turn it on:  <body data-mode="kid" data-paper="ocean" data-weave="squared">, loaded after kit/ui.css and before the app's own styles.
-   data-paper = the app's colours (sage, ocean, brick, plum, honey, slate), or set the --paper-* colours yourself.
+   data-paper = the app's colours. Deep: sage, ocean, brick, plum, honey, slate. Pastel: blossom, mint, sky, lilac, lemon, peach. Or set the --paper-* colours yourself.
    data-weave = the kind of paper (linen, squared, smooth).
    For something of the app's own (a clock, a till, a calculator) use the --paper-* colours, lifts and --paper-dug in the app's
    file, and write the weave there as url("../../kit/art/paper-linen.webp") at 256px (a picture address can't be passed on in a variable).
@@ -35,6 +35,13 @@ body[data-paper] { background: var(--paper-page); color: var(--paper-ink); font-
 [data-paper="plum"]  { --paper-page: #F4EFEC; --paper-lead: #6B4F73; --paper-lead-edge: #4F3856; --paper-card: #EBDCC6; --paper-card-edge: #CBB698; --paper-tray: #E5DBD8; --paper-shade: 62, 44, 56; }
 [data-paper="honey"] { --paper-page: #FAF3E1; --paper-lead: #7A5A1E; --paper-lead-edge: #5A4112; --paper-card: #F2D58C; --paper-card-edge: #D0AE59; --paper-tray: #EFE2C2; }
 [data-paper="slate"] { --paper-page: #EFEDE8; --paper-lead: #46505F; --paper-lead-edge: #303845; --paper-card: #E6DAC3; --paper-card-edge: #C6B695; --paper-tray: #DEDBD4; --paper-shade: 48, 46, 48; }
+/* pastel: a soft strong card with dark words on it */
+[data-paper="blossom"] { --paper-page: #FBF4EF; --paper-lead: #F0BDB5; --paper-lead-edge: #CE9088; --paper-lead-ink: #47231F; --paper-card: #F8E6CB; --paper-card-edge: #D9BF97; --paper-tray: #F3E2DA; }
+[data-paper="mint"]    { --paper-page: #F5F5EA; --paper-lead: #AFD3BC; --paper-lead-edge: #7FA98F; --paper-lead-ink: #1E3D2F; --paper-card: #F6E7C8; --paper-card-edge: #D5BE92; --paper-tray: #E3E8D8; }
+[data-paper="sky"]     { --paper-page: #F5F4EC; --paper-lead: #AFCFE2; --paper-lead-edge: #7FA5BC; --paper-lead-ink: #1B384D; --paper-card: #F7E6CB; --paper-card-edge: #D6BE95; --paper-tray: #E0E6E4; }
+[data-paper="lilac"]   { --paper-page: #F8F3F1; --paper-lead: #D0C0E3; --paper-lead-edge: #A390BC; --paper-lead-ink: #372650; --paper-card: #F6E5CF; --paper-card-edge: #D5BC9A; --paper-tray: #E9E0E8; }
+[data-paper="lemon"]   { --paper-page: #FBF6E6; --paper-lead: #F2D883; --paper-lead-edge: #CDAE50; --paper-lead-ink: #453507; --paper-card: #F9EBD3; --paper-card-edge: #D9C3A0; --paper-tray: #F0E6C8; }
+[data-paper="peach"]   { --paper-page: #FBF3E9; --paper-lead: #F4C29B; --paper-lead-edge: #D0966A; --paper-lead-ink: #4A2A11; --paper-card: #F9E9CC; --paper-card-edge: #D8C096; --paper-tray: #F3E1CE; }
 
 /* the page: the paper shows only faintly behind everything */
 body[data-paper]::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--paper-weave) 0 0 / var(--paper-weave-size); opacity: .4; }
@@ -70,6 +77,31 @@ button.pp-card, button.pp-key { cursor: pointer; touch-action: manipulation; tra
 .pp-piece { filter: var(--paper-drop); transition: filter .16s ease, transform .16s ease, opacity .3s ease; }
 .pp-piece.is-die { border-radius: 50%; border: 4px solid #FAF3E4; background: var(--paper-page); box-sizing: border-box; }   /* a close-up, cut out round */
 .pp-piece.is-gone, .pp-piece.is-waiting { filter: brightness(0) sepia(1); opacity: .12; }   /* used, or not here yet: only its shape */
+
+/* ---------- cut-outs: pictures cut from coloured paper ----------
+   One cut-out = one <svg> or <img> with .pp-cut: flat colours in, a cut-out with a pale die-cut edge and a real shadow out.
+   (Put it on the whole svg, not on a <g> inside: Safari on an iPad ignores it there. Painted art already has its edge: use .pp-piece.) */
+.pp-cut { --rim: #FBF6EA; overflow: visible; filter: drop-shadow(1.4px 0 0 var(--rim)) drop-shadow(-1.4px 0 0 var(--rim)) drop-shadow(0 1.4px 0 var(--rim)) drop-shadow(0 -1.4px 0 var(--rim)) drop-shadow(1px 2px 1px rgba(var(--paper-shade), .3)) drop-shadow(3px 6px 5px rgba(var(--paper-shade), .24)); }
+.pp-cut.is-far { filter: drop-shadow(0 -1.2px 0 var(--rim)) drop-shadow(1px -1px 2px rgba(var(--paper-shade), .16)); }   /* a back layer: hills, sky, a wall */
+.pp-cut.is-near { filter: drop-shadow(1.4px 0 0 var(--rim)) drop-shadow(-1.4px 0 0 var(--rim)) drop-shadow(0 -1.4px 0 var(--rim)) drop-shadow(5px 10px 7px rgba(var(--paper-shade), .34)); }   /* lifted, or right at the front */
+/* a scene: sheets of paper, one behind another, in a window cut into the page */
+.pp-scene { position: relative; isolation: isolate; overflow: hidden; border-radius: 18px; background: var(--paper-tray); }
+.pp-scene > * { position: absolute; }
+.pp-scene::before { content: ""; position: absolute; inset: 0; z-index: 8; pointer-events: none; background: var(--paper-weave) 0 0 / var(--paper-weave-size); opacity: .45; }   /* one weave over all of it */
+.pp-scene::after { content: ""; position: absolute; inset: 0; z-index: 9; pointer-events: none; border-radius: inherit; box-shadow: var(--paper-dug); }
+
+/* ---------- names on thread (svg, drawn by Paper.label in kit/paper.js) ---------- */
+.pp-thread { fill: none; stroke: #7D6B55; stroke-width: 2.2; stroke-linecap: round; }
+.pp-tag path { fill: var(--paper-card); stroke: var(--paper-card-edge); stroke-width: 1.2; }
+.pp-tag-shade { fill: rgba(var(--paper-shade), .22); }
+.pp-tag circle { fill: var(--paper-page); stroke: var(--paper-card-edge); stroke-width: 1.4; }
+.pp-tag text { font-family: var(--paper-font); font-weight: 600; fill: var(--paper-ink); text-anchor: middle; }
+.pp-tack { fill: #C99A3C; stroke: #8F6A22; stroke-width: 1.3; } .pp-tack-shine { fill: #F6E2AE; }
+.pp-label.is-empty .pp-tag path { fill: rgba(255, 253, 248, .5); stroke: var(--paper-pencil); stroke-width: 2; stroke-dasharray: 7 6; }
+.pp-label.is-empty .pp-thread { stroke: var(--paper-pencil); stroke-dasharray: 2 6; opacity: .8; }
+.pp-label.is-empty :is(text, circle:not(.pp-tack):not(.pp-tack-shine), .pp-tag-shade) { display: none; }
+.pp-label.is-right .pp-tag path { stroke: var(--paper-yes); stroke-width: 2.6; }
+.pp-label.is-hint .pp-tag path { stroke: var(--paper-look); stroke-width: 4; }
 
 /* ---------- what is happening: the same marks in every app ---------- */
 .is-picked:is(.pp-card, .pp-key, .pp-name) { transform: translateY(-3px); box-shadow: var(--paper-lift-high), 0 0 0 3px var(--paper-pick); }

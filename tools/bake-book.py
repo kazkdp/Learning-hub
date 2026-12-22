@@ -5,6 +5,7 @@
   python3 tools/bake-book.py bake  <slug>    records the voice and writes the book (needs the key)
   python3 tools/bake-book.py bake  <slug> --again 3,5   record pages 3 and 5 again
   python3 tools/bake-book.py split <slug> grid-1.png p01 p02 p03 p04   cuts a 2x2 picture from raw/ into four ("-" = leave out)
+  python3 tools/bake-book.py talk  <slug>    makes only the questions at the end (bake does this too)
   python3 tools/bake-book.py publish <slug>  puts a finished book on the live site, and touches nothing else
   python3 tools/bake-book.py publish <slug> --from ../old-copy   the same, for a book made in another copy of the repo
 
@@ -32,6 +33,7 @@ import base64
 import io
 import json
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -57,7 +59,7 @@ TTS_URL = os.environ.get('GOOGLE_TTS_URL', 'https://texttospeech.googleapis.com/
 RATE = 24000
 ART_SIZE = (1152, 864)
 ART_MAX_BYTES = 150_000
-CELL_MIN_W = 900     # a smaller picture out of a grid would look soft on the page
+CELL_MIN_W = 500     # Kas, 22 Dec 2026: pictures from a grid may be this small
 BANDS = {'eyfs', 'y1', 'y2', 'y3', 'y4', 'y5', 'y6'}
 SHELVES = {'Everyday stories', 'Tales everyone knows', 'The real world', 'Feelings and new places', 'Mysteries',
            'Poems and plays'}
@@ -143,14 +145,18 @@ def read_page(marked, voices):
 
 
 def talk_problems(talk, count):
-    if talk is None:
-        return []
-    order, ask = talk.get('order'), talk.get('ask')
+    """Talk about it: three pictures to put in order, then one to three questions with three answers to tap."""
+    order, questions = (talk or {}).get('order'), (talk or {}).get('questions')
     out = []
     if not (isinstance(order, list) and len(order) == 3 and order == sorted(set(order)) and 1 <= order[0] and order[-1] <= count):
         out.append('"talk.order" must be three page numbers, first to last')
-    if not (isinstance(ask, list) and len(ask) == 2 and all(isinstance(q, str) and q for q in ask)):
-        out.append('"talk.ask" must be two questions')
+    if not (isinstance(questions, list) and 1 <= len(questions) <= 3):
+        return out + ['"talk.questions" must have one to three questions (see HOW-TO-MAKE-A-BOOK.md)']
+    for q in questions:
+        answers = [q.get('right'), *(q.get('wrong') or [])]
+        pages = all(isinstance(a, int) and 1 <= a <= count for a in answers)
+        if not q.get('ask') or len(answers) != 3 or len(set(answers)) != 3 or not (pages or all(isinstance(a, str) and a for a in answers)):
+            out.append(f'the question "{q.get("ask")}" needs one "right" and two "wrong" answers, all words or all page numbers')
     return out
 
 
@@ -182,7 +188,8 @@ def load_story(slug):
     cover_page = story.get('coverPage')
     if cover_page is not None and cover_page not in range(1, len(full) + 1):
         problems.append('"coverPage" must be the number of one of the pages')
-    problems += talk_problems(story.get('talk'), len(full))
+    if 'questions' in (story.get('talk') or {}) or not (folder / 'talk.json').exists():
+        problems += talk_problems(story.get('talk'), len(full))
     pages = []
     for kind, texts in (('page', full), ('easy page', easier)):
         for i, marked in enumerate(texts, 1):
@@ -383,11 +390,9 @@ def split(slug, picture, names):
     size = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height',
                            '-of', 'csv=p=0', str(src)], capture_output=True, text=True).stdout.strip()
     w, h = map(int, size.split(',')[:2])
-    if abs(w / h - 4 / 3) > .04:
-        raise BookError(f'the grid is {w}x{h}, not landscape 4:3, so its pictures would lose their edges')
     if w / 2 < CELL_MIN_W:
-        raise BookError(f'the grid is only {w}x{h}, so each picture is {w // 2} wide and would look soft. It must be at '
-                        f'least {CELL_MIN_W * 2} wide: paint this book one page at a time instead')
+        raise BookError(f'the grid is only {w}x{h}, so each picture would be {w // 2} wide. '
+                        f'The least is {CELL_MIN_W}: paint these pages one at a time instead')
     for n, name in enumerate(names):
         if name == '-':
             continue
@@ -397,6 +402,28 @@ def split(slug, picture, names):
         # a hair is trimmed off every side, so nothing of the next picture shows
         run_ffmpeg(['-i', str(src), '-vf', f'crop=iw*0.49:ih*0.49:iw*{n % 2 * .5 + .005}:ih*{n // 2 * .5 + .005}', '-frames:v', '1', str(out)])
         print(f'  {name}.png')
+
+
+def make_talk(folder, story):
+    """talk.json: the questions at the end, their answers mixed up, and a recording of each question."""
+    plan = story.get('talk') or {}
+    if 'questions' not in plan:
+        return
+    path, questions = folder / 'talk.json', []
+    old = {q['say']: q for q in load_json(path)['questions']} if path.exists() else {}
+    for n, q in enumerate(plan['questions'], 1):
+        mix = random.Random(f'{story["id"]}: {q["ask"]}')
+        choices = mix.sample([q['right'], *q['wrong']], 3)
+        say = q['ask'] if isinstance(q['right'], int) else ' '.join([q['ask'], *(f'{c.rstrip(".!?")}.' for c in choices)])
+        mp3 = folder / f'talk-{n}.mp3'
+        if not (mp3.exists() and (old.get(say) or {}).get('audio') == mp3.name):
+            key = os.environ.get('GOOGLE_TTS_KEY', '').strip()
+            if not key:
+                raise BookError('no GOOGLE_TTS_KEY in the environment, so the questions cannot be recorded')
+            to_mp3(speak(say, story['voice'], key), mp3, trim=False)
+            print(f'  question {n}: recorded')
+        questions.append({'ask': q['ask'], 'choices': choices, 'right': choices.index(q['right']), 'audio': mp3.name, 'say': say})
+    save_json(path, {'order': plan['order'], 'questions': questions})
 
 
 def keep_hero(folder):
@@ -435,6 +462,7 @@ def bake(slug, again):
     count = len(story['pages'])
     make_pictures(folder, count, story.get('coverPage'))
     keep_hero(folder)
+    make_talk(folder, story)
     out_pages = []
     for page in pages:
         mp3 = folder / 'audio' / f'{page["name"]}.mp3'
@@ -460,7 +488,7 @@ def bake(slug, again):
 
     about = {'id': slug, 'title': story['title'], 'band': story['band'], 'pageCount': count,
              'topic': story['topic'], 'cloth': story['cloth']}
-    extra = {k: story[k] for k in ('voices', 'talk') if story.get(k)}
+    extra = {k: story[k] for k in ('voices',) if story.get(k)}
     save_json(book_path, {**about, 'voice': story['voice'], **extra, 'pages': out_pages})
     save_bank(bank)
     put_on_shelf(CATALOG, about)
@@ -483,8 +511,8 @@ def copy_book(slug, source, site):
     made, live = source / 'books' / slug, site / 'books' / slug
     book = load_json(made / 'book.json')
     plan = load_json(live / 'story.json') if (live / 'story.json').exists() else {}
-    for k in ('topic', 'cloth', 'talk'):       # a copy made before these existed won't have them
-        if k not in book and k in plan and (k != 'talk' or len(plan['pages']) == len(book['pages'])):
+    for k in ('topic', 'cloth'):       # a copy made before these existed won't have them
+        if k not in book and k in plan:
             book[k] = plan[k]
     if book.get('topic') not in SHELVES or book.get('cloth') not in CLOTHS:
         raise BookError(f'books/{slug}/book.json needs "topic", one of {", ".join(sorted(SHELVES))}, '
@@ -492,7 +520,7 @@ def copy_book(slug, source, site):
 
     for old in ('art', 'audio'):
         shutil.rmtree(live / old, ignore_errors=True)
-    for pattern in ('story.json', 'cover.webp', 'hero.webp', 'art/*.webp', 'audio/*.mp3'):
+    for pattern in ('story.json', 'cover.webp', 'hero.webp', 'talk.json', 'talk-*.mp3', 'art/*.webp', 'audio/*.mp3'):
         for f in made.glob(pattern):
             to = live / f.relative_to(made)
             to.parent.mkdir(parents=True, exist_ok=True)
@@ -729,7 +757,7 @@ def check(slug):
 
 def main():
     ap = argparse.ArgumentParser(description='Make a Library book.')
-    ap.add_argument('job', choices=['check', 'bake', 'split', 'publish', 'list', 'add', 'start', 'drop'])
+    ap.add_argument('job', choices=['check', 'bake', 'split', 'talk', 'publish', 'list', 'add', 'start', 'drop'])
     ap.add_argument('slug', nargs='?', default='')
     ap.add_argument('grid', nargs='*', help='split: the picture in raw/, then four names')
     ap.add_argument('--again', default='', help='pages to record again, such as 3,5')
@@ -744,6 +772,9 @@ def main():
             check(a.slug)
         elif a.job == 'split':
             split(a.slug, a.grid[0] if a.grid else '', a.grid[1:])
+        elif a.job == 'talk':
+            folder, story, _ = load_story(a.slug)
+            make_talk(folder, story)
         elif a.job == 'publish':
             publish(a.slug, Path(a.source).resolve())
         elif a.job == 'list':

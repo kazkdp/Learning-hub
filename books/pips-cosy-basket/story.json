@@ -24,9 +24,15 @@
       4,
       9
     ],
-    "ask": [
-      "What did Pip put in his basket?",
-      "Why did he put the leaf back?"
+    "questions": [
+      {
+        "ask": "What did Pip put back?",
+        "right": 5,
+        "wrong": [
+          3,
+          7
+        ]
+      }
     ]
   },
   "newWords": {

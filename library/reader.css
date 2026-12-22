@@ -81,10 +81,34 @@ html[data-ruler="1"] .ruler.is-on { display: block; }
 #reader .order button { position: relative; padding: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; border: 3px solid #fff; box-shadow: 0 1px 5px #0003; }
 .order img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .order b { position: absolute; left: 5px; top: 5px; width: 32px; height: 32px; border-radius: 50%; background: var(--main); color: #fff; display: grid; place-items: center; }
-.ask { text-align: left; background: #F1EDE5; border-radius: 14px; padding: 12px 18px; width: 100%; }
-.ask p + p { margin-top: 6px; }
+/* Talk about it: numbers on top, then one question with its own place to answer. */
+.talk { gap: calc(var(--p) * 2.2); }
+.asks { display: flex; gap: 10px; }
+#reader .asks button { width: 44px; height: 44px; border-radius: 50%; background: #F1EDE5; font-weight: 700; }
+#reader .asks button[aria-pressed="true"] { background: var(--main); color: #fff; }
+.question { display: flex; align-items: center; gap: 12px; text-align: left; font-size: 20px; line-height: 1.35; }
+#reader .hear { flex: none; width: 48px; height: 48px; border-radius: 50%; background: #E2EEF9; color: #234E7A; display: grid; place-items: center; }
+.choices { display: grid; gap: 10px; width: 100%; }
+#reader .choices button { position: relative; min-height: 54px; padding: 6px 48px; border-radius: 14px; background: #fff; border: 2px solid var(--lh-border-strong); font-size: 19px; }
+#reader .talk .right { border-color: #4D735A; background: #F0F6F1; }
+.talk .right b { background: #4D735A; }
+.choices b { position: absolute; left: 8px; top: 50%; margin-top: -16px; width: 32px; height: 32px; border-radius: 50%; color: #fff; display: grid; place-items: center; }
+#reader .talk .out { opacity: .4; cursor: default; }
+.talk .hint { min-height: 1.4em; font-weight: 700; }
+.talk .row { min-height: 52px; }
+.talk .row:empty { min-height: 0; }
+@media (max-height: 480px) and (orientation: landscape) {      /* a phone on its side */
+  .talk { padding-block: 6px; gap: 5px; }
+  .talk h2 { display: none; }
+  .talk .question { font-size: 16px; line-height: 1.2; }
+  #reader .choices button { min-height: 40px; font-size: 15px; padding-block: 2px; }
+  .choices { gap: 5px; }
+  .talk .order { width: 84%; }
+  .talk .hint { font-size: 14px; min-height: 0; }
+  #reader .talk .big { min-height: 40px; }
+  .talk .row { min-height: 0; }
+}
 
-/* ---- the cover ---- */
 .cover { border-radius: 4px 9px 9px 4px !important; background: #F1E8D6; }
 .cover img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block; }
 .cover h1 { position: absolute; inset: 0 0 auto; margin: 0; padding: calc(var(--p) * 6) calc(var(--p) * 8) 0 calc(var(--p) * 12); font-size: calc(var(--p) * 7.8); line-height: 1.1; text-align: center; color: var(--cloth); z-index: 1; }

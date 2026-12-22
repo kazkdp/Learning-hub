@@ -26,81 +26,477 @@
       8,
       11
     ],
-    "ask": [
-      "What were the three clues?",
-      "How did Ben know it was not Tom?"
+    "questions": [
+      {
+        "ask": "Who ate the cake?",
+        "right": 11,
+        "wrong": [
+          5,
+          6
+        ]
+      }
     ]
   },
   "newWords": {
-    "gran": { "phonics": ["gr", "a", "n"] },
-    "made": { "phonics": ["m", "a-e", "d"] },
-    "cake": { "phonics": ["c", "a-e", "k"] },
-    "pink": { "phonics": ["p", "i", "n", "k"] },
-    "icing": { "phonics": ["i", "cing"] },
-    "six": { "phonics": ["s", "i", "x"] },
-    "cherries": { "phonics": ["cher", "ries"] },
-    "she": { "phonics": ["sh", "e"] },
-    "kitchen": { "phonics": ["kit", "chen"] },
-    "table": { "phonics": ["ta", "ble"] },
-    "ben": { "phonics": ["B", "e", "n"] },
-    "get": { "phonics": ["g", "e", "t"] },
-    "plates": { "phonics": ["pl", "a-e", "t", "s"] },
-    "when": { "phonics": ["wh", "e", "n"] },
-    "came": { "phonics": ["c", "a-e", "m"] },
-    "gone": { "phonics": ["g", "o", "ne"] },
-    "who": { "phonics": ["wh", "o"] },
-    "ate": { "phonics": ["a-e", "t"] },
-    "said": { "phonics": ["s", "ai", "d"] },
-    "got": { "phonics": ["g", "o", "t"] },
-    "notebook": { "phonics": ["note", "book"] },
-    "going": { "phonics": ["go", "ing"] },
-    "for": { "phonics": ["f", "or"] },
-    "clues": { "phonics": ["cl", "ue", "s"] },
-    "garden": { "phonics": ["gar", "den"] },
-    "her": { "phonics": ["h", "er"] },
-    "hands": { "phonics": ["h", "a", "n", "d", "s"] },
-    "muddy": { "phonics": ["mud", "dy"] },
-    "mud": { "phonics": ["m", "u", "d"] },
-    "dot": { "phonics": ["D", "o", "t"] },
-    "dog": { "phonics": ["d", "o", "g"] },
-    "asleep": { "phonics": ["a", "sleep"] },
-    "bed": { "phonics": ["b", "e", "d"] },
-    "crumbs": { "phonics": ["cr", "u", "mb", "s"] },
-    "tom": { "phonics": ["T", "o", "m"] },
-    "does": { "phonics": ["d", "oe", "s"] },
-    "like": { "phonics": ["l", "i-e", "k"] },
-    "four": { "phonics": ["f", "our"] },
-    "then": { "phonics": ["th", "e", "n"] },
-    "found": { "phonics": ["f", "ou", "n", "d"] },
-    "clue": { "phonics": ["cl", "ue"] },
-    "floor": { "phonics": ["fl", "oor"] },
-    "they": { "phonics": ["th", "ey"] },
-    "door": { "phonics": ["d", "oor"] },
-    "another": { "phonics": ["an", "oth", "er"] },
-    "flour": { "phonics": ["fl", "our"] },
-    "step": { "phonics": ["st", "e", "p"] },
-    "footprints": { "phonics": ["foot", "prints"] },
-    "each": { "phonics": ["ea", "ch"] },
-    "foot": { "phonics": ["f", "oo", "t"] },
-    "three": { "phonics": ["thr", "ee"] },
-    "long": { "phonics": ["l", "o", "ng"] },
-    "toes": { "phonics": ["t", "oe", "s"] },
-    "more": { "phonics": ["m", "ore"] },
-    "white": { "phonics": ["wh", "i-e", "t"] },
-    "feather": { "phonics": ["feath", "er"] },
-    "now": { "phonics": ["n", "ow"] },
-    "knew": { "phonics": ["kn", "ew"] },
-    "hen": { "phonics": ["h", "e", "n"] },
-    "house": { "phonics": ["h", "ou", "se"] },
-    "hetty": { "phonics": ["Het", "ty"] },
-    "beak": { "phonics": ["b", "ea", "k"] },
-    "laughed": { "phonics": ["laugh", "ed"] },
-    "cut": { "phonics": ["c", "u", "t"] },
-    "rest": { "phonics": ["r", "e", "st"] },
-    "did": { "phonics": ["d", "i", "d"] },
-    "any": { "phonics": ["an", "y"] },
-    "already": { "phonics": ["al", "read", "y"] },
-    "hers": { "phonics": ["h", "er", "s"] }
+    "gran": {
+      "phonics": [
+        "gr",
+        "a",
+        "n"
+      ]
+    },
+    "made": {
+      "phonics": [
+        "m",
+        "a-e",
+        "d"
+      ]
+    },
+    "cake": {
+      "phonics": [
+        "c",
+        "a-e",
+        "k"
+      ]
+    },
+    "pink": {
+      "phonics": [
+        "p",
+        "i",
+        "n",
+        "k"
+      ]
+    },
+    "icing": {
+      "phonics": [
+        "i",
+        "cing"
+      ]
+    },
+    "six": {
+      "phonics": [
+        "s",
+        "i",
+        "x"
+      ]
+    },
+    "cherries": {
+      "phonics": [
+        "cher",
+        "ries"
+      ]
+    },
+    "she": {
+      "phonics": [
+        "sh",
+        "e"
+      ]
+    },
+    "kitchen": {
+      "phonics": [
+        "kit",
+        "chen"
+      ]
+    },
+    "table": {
+      "phonics": [
+        "ta",
+        "ble"
+      ]
+    },
+    "ben": {
+      "phonics": [
+        "B",
+        "e",
+        "n"
+      ]
+    },
+    "get": {
+      "phonics": [
+        "g",
+        "e",
+        "t"
+      ]
+    },
+    "plates": {
+      "phonics": [
+        "pl",
+        "a-e",
+        "t",
+        "s"
+      ]
+    },
+    "when": {
+      "phonics": [
+        "wh",
+        "e",
+        "n"
+      ]
+    },
+    "came": {
+      "phonics": [
+        "c",
+        "a-e",
+        "m"
+      ]
+    },
+    "gone": {
+      "phonics": [
+        "g",
+        "o",
+        "ne"
+      ]
+    },
+    "who": {
+      "phonics": [
+        "wh",
+        "o"
+      ]
+    },
+    "ate": {
+      "phonics": [
+        "a-e",
+        "t"
+      ]
+    },
+    "said": {
+      "phonics": [
+        "s",
+        "ai",
+        "d"
+      ]
+    },
+    "got": {
+      "phonics": [
+        "g",
+        "o",
+        "t"
+      ]
+    },
+    "notebook": {
+      "phonics": [
+        "note",
+        "book"
+      ]
+    },
+    "going": {
+      "phonics": [
+        "go",
+        "ing"
+      ]
+    },
+    "for": {
+      "phonics": [
+        "f",
+        "or"
+      ]
+    },
+    "clues": {
+      "phonics": [
+        "cl",
+        "ue",
+        "s"
+      ]
+    },
+    "garden": {
+      "phonics": [
+        "gar",
+        "den"
+      ]
+    },
+    "her": {
+      "phonics": [
+        "h",
+        "er"
+      ]
+    },
+    "hands": {
+      "phonics": [
+        "h",
+        "a",
+        "n",
+        "d",
+        "s"
+      ]
+    },
+    "muddy": {
+      "phonics": [
+        "mud",
+        "dy"
+      ]
+    },
+    "mud": {
+      "phonics": [
+        "m",
+        "u",
+        "d"
+      ]
+    },
+    "dot": {
+      "phonics": [
+        "D",
+        "o",
+        "t"
+      ]
+    },
+    "dog": {
+      "phonics": [
+        "d",
+        "o",
+        "g"
+      ]
+    },
+    "asleep": {
+      "phonics": [
+        "a",
+        "sleep"
+      ]
+    },
+    "bed": {
+      "phonics": [
+        "b",
+        "e",
+        "d"
+      ]
+    },
+    "crumbs": {
+      "phonics": [
+        "cr",
+        "u",
+        "mb",
+        "s"
+      ]
+    },
+    "tom": {
+      "phonics": [
+        "T",
+        "o",
+        "m"
+      ]
+    },
+    "does": {
+      "phonics": [
+        "d",
+        "oe",
+        "s"
+      ]
+    },
+    "like": {
+      "phonics": [
+        "l",
+        "i-e",
+        "k"
+      ]
+    },
+    "four": {
+      "phonics": [
+        "f",
+        "our"
+      ]
+    },
+    "then": {
+      "phonics": [
+        "th",
+        "e",
+        "n"
+      ]
+    },
+    "found": {
+      "phonics": [
+        "f",
+        "ou",
+        "n",
+        "d"
+      ]
+    },
+    "clue": {
+      "phonics": [
+        "cl",
+        "ue"
+      ]
+    },
+    "floor": {
+      "phonics": [
+        "fl",
+        "oor"
+      ]
+    },
+    "they": {
+      "phonics": [
+        "th",
+        "ey"
+      ]
+    },
+    "door": {
+      "phonics": [
+        "d",
+        "oor"
+      ]
+    },
+    "another": {
+      "phonics": [
+        "an",
+        "oth",
+        "er"
+      ]
+    },
+    "flour": {
+      "phonics": [
+        "fl",
+        "our"
+      ]
+    },
+    "step": {
+      "phonics": [
+        "st",
+        "e",
+        "p"
+      ]
+    },
+    "footprints": {
+      "phonics": [
+        "foot",
+        "prints"
+      ]
+    },
+    "each": {
+      "phonics": [
+        "ea",
+        "ch"
+      ]
+    },
+    "foot": {
+      "phonics": [
+        "f",
+        "oo",
+        "t"
+      ]
+    },
+    "three": {
+      "phonics": [
+        "thr",
+        "ee"
+      ]
+    },
+    "long": {
+      "phonics": [
+        "l",
+        "o",
+        "ng"
+      ]
+    },
+    "toes": {
+      "phonics": [
+        "t",
+        "oe",
+        "s"
+      ]
+    },
+    "more": {
+      "phonics": [
+        "m",
+        "ore"
+      ]
+    },
+    "white": {
+      "phonics": [
+        "wh",
+        "i-e",
+        "t"
+      ]
+    },
+    "feather": {
+      "phonics": [
+        "feath",
+        "er"
+      ]
+    },
+    "now": {
+      "phonics": [
+        "n",
+        "ow"
+      ]
+    },
+    "knew": {
+      "phonics": [
+        "kn",
+        "ew"
+      ]
+    },
+    "hen": {
+      "phonics": [
+        "h",
+        "e",
+        "n"
+      ]
+    },
+    "house": {
+      "phonics": [
+        "h",
+        "ou",
+        "se"
+      ]
+    },
+    "hetty": {
+      "phonics": [
+        "Het",
+        "ty"
+      ]
+    },
+    "beak": {
+      "phonics": [
+        "b",
+        "ea",
+        "k"
+      ]
+    },
+    "laughed": {
+      "phonics": [
+        "laugh",
+        "ed"
+      ]
+    },
+    "cut": {
+      "phonics": [
+        "c",
+        "u",
+        "t"
+      ]
+    },
+    "rest": {
+      "phonics": [
+        "r",
+        "e",
+        "st"
+      ]
+    },
+    "did": {
+      "phonics": [
+        "d",
+        "i",
+        "d"
+      ]
+    },
+    "any": {
+      "phonics": [
+        "an",
+        "y"
+      ]
+    },
+    "already": {
+      "phonics": [
+        "al",
+        "read",
+        "y"
+      ]
+    },
+    "hers": {
+      "phonics": [
+        "h",
+        "er",
+        "s"
+      ]
+    }
   },
   "look": "Ben is about seven, with brown skin, short curly black hair and a yellow T-shirt. Tom is his big brother, in a green jumper. Gran has grey hair and a blue apron. Dot is a small brown dog. Hetty is a white hen. The clues must be exact, because the child solves the mystery from the pictures. Soft watercolour and pencil on cream, few objects, plenty of empty space, no letters or numbers anywhere.",
   "pictures": {

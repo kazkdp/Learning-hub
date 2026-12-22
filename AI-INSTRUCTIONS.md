@@ -45,7 +45,7 @@ Plain static HTML, CSS and JavaScript: no build step, no server, nothing to inst
 </html>
 ```
 
-- **The look is paper** (`RULES.md` §3 "The paper look"). Pick the game's own colours with `data-paper` and its kind of paper with `data-weave`, then build from the `.pp-*` pieces shown in `kit/paper-kit.html`. Decide what the game's main object is and make that out of card. No white boxes.
+- **The look is paper cut-outs and card.** Read `PAPER-LOOK.md` first. Pick the game's own colours with `data-paper` and its kind of paper with `data-weave`, decide what its paper world is, and build from the `.pp-*` pieces shown in `kit/paper-kit.html`. No white boxes.
 - Load shared scripts with plain `<script src>` tags in this order (never a dynamic loader). Leave out the ones the game doesn't use (table below).
 - `kit/stars.js` never has a `?v=` number. For the others any number is fine: the hub's `node tools/bump-versions.mjs` sets them all to the current ones.
 - The line after `stars.js` is the safety line: it keeps the game working if stars.js can't load. Keep it exactly, with every function the game calls.
@@ -61,6 +61,7 @@ Plain static HTML, CSS and JavaScript: no build step, no server, nothing to inst
 | `kit/guard.js` | The tap guard (`Guard.create()`) | Any game with choices to tap |
 | `kit/ladder.js` | `Ladder.create()` for stages, `Ladder.createDeck()` for a topic deck | Any game with stages or cards |
 | `kit/turn.js`, `kit/turn.css` | The new Watch me stage, through `Coach.create({ turn: { curtain, top } })` (RULES.md §5) | Addition only for now; ask Claude before using it |
+| `kit/paper.js` | Names on thread (`Paper.label`) and pieces that move like paper (`Paper.glide`), with `kit/paper.css` | When the game has named pictures or pieces that move |
 | `kit/coach.js` | Cards, demo finger, banners and 👪 panel already built (needs set element ids, see its header) | Optional, for ladder games |
 | `kit/ollie.js`, `kit/art/cast.js`, `kit/art/things.js`, `kit/art/friends.js` | Ollie the owl, Leo, Maya, Milo, Rex and things, already drawn | When the game shows them (never draw your own) |
 

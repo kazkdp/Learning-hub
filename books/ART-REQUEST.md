@@ -8,17 +8,18 @@ Paint with your built-in image generation (in Antigravity, Nano Banana). Don't d
 
 ## Every picture costs Kas credits (his rules, 22 Dec 2026)
 
-1. **One try each.** Never paint anything a second time on your own, even if it failed or looks wrong. Finish what you were asked for, tell Kas exactly what is wrong and in which picture, and wait for his yes.
+1. **Keep going until the book is finished.** If the image tool is busy, times out or gives an error, wait a minute and ask again. If one picture keeps failing, carry on with the others and come back to it. If the credits run out, do everything that needs no pictures, then tell Kas which ones are left.
+   If a finished picture is plainly wrong (it doesn't match the words, or a character has changed), paint it once more. If it is still wrong, use the better one, carry on, and tell Kas at the end.
 2. **No separate cover.** `coverPage` in `story.json` says which page is the cover too.
 3. **One character sheet for a whole series.** Save it as `raw/hero.png` in the first book. `bake` keeps a small copy, `hero.webp`, in git, so use that in every later book with the same characters.
-4. **Four pages in one picture** (Antigravity). If your pictures come out smaller than 1800 wide, as ChatGPT's may, paint one page at a time instead. Ask for one landscape 4:3 picture, at the largest size you can (at least 1800 wide), holding four separate scenes in a 2×2 layout: equal sizes, meeting exactly at the middle lines, with no borders, gaps or labels, and nothing crossing from one scene into the next. Save it as `raw/grid-1.png` and cut it with `python3 tools/bake-book.py split <slug> grid-1.png p01 p02 p03 p04`. If the tool says it is too small or the wrong shape, stop and tell Kas.
+4. **Four pages in one picture** (Antigravity), to save credits. Ask for one landscape picture, as large as your tool makes, holding four separate 4:3 scenes in a 2×2 layout: equal sizes, meeting exactly at the middle lines, with no borders, gaps or labels, and nothing crossing from one scene into the next. Save it as `raw/grid-1.png` and cut it with `python3 tools/bake-book.py split <slug> grid-1.png p01 p02 p03 p04`. If the tool says a scene is too small, paint those pages one at a time. ChatGPT paints one page at a time anyway.
 
 ## How to paint a book
 
 1. **Read all of `story.json`:** the pages, `look` (the style and who everyone is) and `pictures` (what each picture shows).
-2. **New characters: paint `hero.png` first.** Everyone in the book side by side on plain cream, whole bodies, in the clothes they wear all the way through. Show Kas and wait for a yes. Skip this if the series already has a `hero.webp`.
+2. **New characters: paint `hero.png` first.** Everyone in the book side by side on plain cream, whole bodies, in the clothes they wear all the way through. Skip this if the series already has a `hero.webp`.
 3. **Paint the first grid.** Give `hero.png` and the closest finished pictures as references. In the request, describe each scene in full, and say what must stay the same in all four.
-4. **Cut it, look at each picture next to its words, and show Kas.** Wait for a yes before the next grid.
+4. **Cut it and look at each picture next to its words.** Then carry on: there is no need to stop and ask Kas between pictures.
 5. **Paint the other grids**, giving `hero.png` and the grid before as references every time.
 
 ## Mistakes to avoid (they happened in the first book)
@@ -29,7 +30,7 @@ Paint with your built-in image generation (in Antigravity, Nano Banana). Don't d
 
 ## Every picture
 
-- Landscape 4:3, PNG. A page painted on its own is at least 1152×864.
+- Landscape 4:3, PNG. Paint as large as your tool makes: `bake` sets the size for the site.
 - Soft watercolour and pencil on warm cream paper. Calm, muted colours, soft light, and a real storybook quality: hand-painted, never glossy, never 3D, never cartoon clip art.
 - Few things in it and plenty of empty space. One clear thing to look at.
 - Faces and hands show the feeling quietly. Nothing frightening.
@@ -37,20 +38,8 @@ Paint with your built-in image generation (in Antigravity, Nano Banana). Don't d
 - The page that is also the cover keeps its top third plain, because the title is printed there.
 - **No letters, words or numbers anywhere**, not even on signs, books or clothes.
 
-## Now: Pip's Cosy Basket (3 grids)
+## Which book now
 
-The references are `hero.webp` in `books/pips-little-red-mitten/`, or `raw/hero.png` there if only your computer has it, and the finished pictures in `books/pips-little-red-mitten/art/`.
+The one you took from `books/WAITING-LIST.md`, from its own `story.json`.
 
-| Picture | Top left | Top right | Bottom left | Bottom right |
-|---|---|---|---|---|
-| `grid-1.png` | p01 | p02 | p03 | p04 |
-| `grid-2.png` | p05 | p06 | p07 | p08 |
-| `grid-3.png` | p09 | p10 | `mitten-p01` | plain cream paper, cut with `-` |
-
-The voice for this book is already recorded and timed (22 Dec 2026), so `bake` only adds the pictures: no Google key and no pocketsphinx needed.
-
-`mitten-p01` repairs the first book: the same as `books/pips-little-red-mitten/art/p01.webp` in every way, but with the mitten as small as it is in `p02.webp`, just big enough for Pip's paw. If Kas says yes to it, save it as `books/pips-little-red-mitten/raw/p01.png` and bake that book again: only the picture changes.
-
-## Every other book
-
-The same way, from its own `story.json`. `books/WAITING-LIST.md` says which book is next.
+**One repair, when there are credits to spare:** page 1 of Pip's Little Red Mitten. Paint it the same as `books/pips-little-red-mitten/art/p01.webp` in every way, but with the mitten as small as it is in `p02.webp`, just big enough for Pip's paw. Save it as `books/pips-little-red-mitten/raw/p01.png`, then bake and publish that book again: only the picture changes.

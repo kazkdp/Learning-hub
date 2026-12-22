@@ -6,7 +6,7 @@ Several AI agents work here at the same time, usually on different games. These 
 
 ## The main rules (every AI)
 
-1. **The core is Claude's and Kas's.** Don't change these without Kas saying so in the chat: `kit/`, `tools/`, `index.html`, the section `index.html` pages, `my-stars.html`, `parent-report.html`, `list.txt`, and the rule files (`AGENTS.md`, `RULES.md`, `AI-INSTRUCTIONS.md`, `CURRICULUM-BLUEPRINT.md`, `ROADMAP.md`, `README.md`).
+1. **The core is Claude's and Kas's.** Don't change these without Kas saying so in the chat: `kit/`, `tools/`, `index.html`, the section `index.html` pages, `my-stars.html`, `parent-report.html`, `list.txt`, and the rule files (`AGENTS.md`, `RULES.md`, `PAPER-LOOK.md`, `AI-INSTRUCTIONS.md`, `CURRICULUM-BLUEPRINT.md`, `ROADMAP.md`, `README.md`).
 2. **Work only in your game's own files** (table below). Read anything in the core (codes, cast, voice), but never change it to suit one game.
 3. **Need something in the core?** Say what and why in your reply; Claude adds it.
 4. **New game?** Build it in its own folder following `AI-INSTRUCTIONS.md`. Claude registers it (contents, curriculum map, versions) and publishes it.
@@ -20,11 +20,14 @@ Several AI agents work here at the same time, usually on different games. These 
 
 **Starting an AI Studio chat:** begin with "Follow AGENTS.md. Work only in `<the game's files>`." and pull from GitHub into AI Studio first.
 
+**Redesigning an old app:** when Kas says "redesign this app", follow `PAPER-LOOK.md` section 9. Only the look and layout change, never the stages, levelling, saving or stars.
+
 ## Read before you change anything
 
 | For | Read |
 |---|---|
 | How every page looks, teaches, helps, rewards and saves (🔒 = Kas's own rule: ask him before changing it) | `RULES.md` |
+| How every app is designed: paper cut-outs, card, layout, colour, movement. **How to redesign an old app** | `PAPER-LOOK.md` |
 | How to build a game: the page, the shared scripts, the calls, what to hand back | `AI-INSTRUCTIONS.md` |
 | Where each game sits in the UK curriculum and how to register it | `CURRICULUM-BLUEPRINT.md` |
 | Where the hub is going, what's decided, known gaps | `ROADMAP.md` |

@@ -40,9 +40,15 @@
       6,
       10
     ],
-    "ask": [
-      "What stayed the same that Saturday?",
-      "What helped Nia feel better?"
+    "questions": [
+      {
+        "ask": "What was different that Saturday?",
+        "right": "No swimming",
+        "wrong": [
+          "No bus",
+          "No hot chocolate"
+        ]
+      }
     ]
   },
   "newWords": {},
