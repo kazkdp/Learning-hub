@@ -236,7 +236,7 @@ Reuse these where a new game practises the same thing.
 | More or Less | Which has more · More: close numbers · Which has less · Less: close numbers · More or less: mixed · The same · Comparing numbers |
 | Place Value & Bar Models | Tens & ones · Building numbers · Comparing to 100 · Hundreds, tens & ones · Bar model: whole · Bar model: missing part |
 | Time Studio | O'clock times · Half past · Quarter past & to · 5-minute intervals · Digital & 12-hour · Elapsed time |
-| UK Coins & Shopping | Recognising coins · Counting pence · Paying exact amounts · Counting pounds & pence · Paying with pounds · Simple change |
+| UK Coins & Shopping | Matching coins · Recognising UK coins · Sorting coins · What coins are worth · Comparing coins · Counting coins · Paying exact amounts · Making the same amount · Making £1 · Counting to £2 · Shopping to £2 · Having enough money · Recognising UK notes · Paying with the next pound · Giving change · Reading £ and p · Adding prices · Keeping to a budget · Paying by card · Better value · Money off |
 | Tallies and Bar Charts | Making tallies · Reading bar charts · Drawing bar charts · Adding from charts · Comparing bars |
 | Patterns | Copying patterns · What comes next · Carrying on patterns · Bits of three · Size patterns · Tile patterns · Longer patterns · Counting patterns · Growing patterns · Turns and flips · Mirror pictures · Finding what is missing · Spotting the wrong one · Finding the bit that repeats · Far along a pattern · Number machines |
 | Describing Studio | Colours · Size and pattern · How things look · Choosing describing words · Opposites · Adjectives in sentences · Spotting adjectives · Stronger adjectives · Comparing things · Expanded noun phrases · Independent describing |
