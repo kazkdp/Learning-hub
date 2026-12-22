@@ -113,7 +113,7 @@
       a: 'o Maya|y is dancing', c: 'o Maya|y is dancing|b on the rug',
       w: ['Why does music make us want to dance?', 'Music makes our brains feel happy, and the beat makes us want to move!'] },
 
-    { id: 'maya-singdance', bg: 'livingroom', place: 'rug', setup: (S) => { const m = K(S, 'maya', 560, 'dance', { y: 350 }); S.emit('note', { x: () => m.x + 40, y: () => 150, rate: 0.9, p: { vy: -30, life: 2.4, sway: 12 } }); },
+    { id: 'maya-singdance', bg: 'livingroom', place: 'rug', setup: (S) => { const m = K(S, 'maya', 560, 'singDance', { y: 350 }); return m; },
       a: 'o Maya|y is singing', j: 'o Maya|y is singing|k and|y dancing',
       w: ['How do we make sounds when we sing?', 'Air from your lungs makes parts in your throat shake. The shaking makes sound.'] },
 
@@ -181,20 +181,20 @@
       j: 'o Leo|y is drinking|g water|k because|r he is thirsty', jx: 'r he is sleepy',
       w: ['How much of your body is water?', 'More than half of your body is water!'] },
 
-    { id: 'leo-kick', bg: 'park', setup: (S) => { S.thing('goal', { x: 640, y: 300 }); const k = K(S, 'leo', 250, 'kick'); S.thing('ball', { x: 300, y: Y, act: 'kicked', roles: ['what'] }); k.onKick = () => window.SBArt.sound('pop'); },
+    { id: 'leo-kick', bg: 'park', wide: [170, 740, 130, 368], setup: (S) => { S.thing('goal', { x: 640, y: 300 }); const k = K(S, 'leo', 250, 'kick'); S.thing('ball', { x: 300, y: Y, act: 'kicked', roles: ['what'] }); k.onKick = () => window.SBArt.sound('pop'); },
       b: 'o Leo|y is kicking|g a ball', c: 'o Leo|y is kicking|g a ball|b in the park',
       w: ['Why does a ball bounce?', 'The ball squashes when it hits the ground, then springs back into shape.'] },
 
-    { id: 'maya-read', bg: 'bedroom', place: 'bedroom', setup: (S) => { S.thing('stool', { x: 330, y: 352, s: 1.7 }); K(S, 'maya', 330, 'read', { y: 352 }); S.thing('book', { x: 330, y: 290, s: 0.9, act: 'read', roles: ['what'] }); },
+    { id: 'maya-read', bg: 'bedroom', place: 'bedroom', setup: (S) => { S.thing('armchair', { x: 330, y: 352, s: 1.1 }); K(S, 'maya', 330, 'read', { y: 352 }); S.thing('book', { x: 330, y: 290, s: 0.9, act: 'read', roles: ['what'] }); },
       a: 'o Maya|y is reading', b: 'o Maya|y is reading|g a book', c: 'o Maya|y is reading|g a book|b in her bedroom',
       j: 'o Maya|y is reading|g a book|k because|r she loves stories', jx: 'r she is asleep',
       w: ['Why do sentences end with a full stop?', 'A full stop tells the reader that one idea has finished.'] },
 
-    { id: 'leo-dig', bg: 'garden', setup: (S) => { S.thing('hole', { x: 470, y: 344, roles: ['what'] }); K(S, 'leo', 380, 'dig', { hold: { R: { prop: 'spade', rot: -20 } } }); },
+    { id: 'leo-dig', bg: 'garden', setup: (S) => { S.thing('hole', { x: 456, y: 344, roles: ['what'] }); K(S, 'leo', 380, 'dig', { hold: { R: { prop: 'spade' } } }); },
       a: 'o Leo|y is digging', b: 'o Leo|y is digging|g a hole', c: 'o Leo|y is digging|g a hole|b in the garden',
       w: ['What lives in the soil?', 'Worms! They mix up the soil, and that helps plants grow.'] },
 
-    { id: 'maya-water', bg: 'garden', setup: (S) => { const m = K(S, 'maya', 330, 'water', { hold: { R: { prop: 'can', rot: 64 } } }); ['#f28482', '#8e6cc9', '#f5c542'].forEach((c, i) => S.thing('flower', { x: 470 + i * 34, y: 344, s: 1.15 - i * 0.1, colour: c, roles: ['what'] })); S.emit('drop', { x: () => pt(S, m.handEl.R).x + 66, y: () => pt(S, m.handEl.R).y + 2, rate: 7, jx: 10, p: { vx: 30, vy: 20, ay: 300, life: 0.8 } }); },
+    { id: 'maya-water', bg: 'garden', setup: (S) => { const m = K(S, 'maya', 330, 'water', { hold: { R: { prop: 'can', rot: 112 } } }); ['#f28482', '#8e6cc9', '#f5c542'].forEach((c, i) => S.thing('flower', { x: 470 + i * 34, y: 344, s: 1.15 - i * 0.1, colour: c, roles: ['what'] })); S.emit('drop', { x: () => pt(S, m.handEl.R).x + 56, y: () => pt(S, m.handEl.R).y + 26, rate: 7, jx: 10, p: { vx: 30, vy: 20, ay: 300, life: 0.8 } }); },
       b: 'o Maya|y is watering|g the flowers', c: 'o Maya|y is watering|g the flowers|b in the garden',
       j: 'o Maya|y is watering|g the flowers|k because|r they need water to grow', jx: 'r they are too hot',
       w: ['How do plants drink?', 'Plants take in water through their roots.'] },
@@ -203,12 +203,12 @@
       a: 'o Leo|y is painting', b: 'o Leo|y is painting|g a rainbow', c: 'o Leo|y is painting|g a rainbow|b in the classroom',
       w: ['How many colours are in a rainbow?', 'Seven: red, orange, yellow, green, blue, indigo and violet.'] },
 
-    { id: 'maya-kite', bg: 'park', setup: (S) => { const m = K(S, 'maya', 300, 'kite'); const k = S.thing('kite', { x: 560, y: 90, s: 0.9, roles: ['what'] }); stringTo(S, m, k); },
+    { id: 'maya-kite', bg: 'park', wide: [215, 640, 30, 368], setup: (S) => { const m = K(S, 'maya', 300, 'kite'); const k = S.thing('kite', { x: 560, y: 90, s: 0.9, roles: ['what'] }); stringTo(S, m, k); },
       b: 'o Maya|y is flying|g a kite', c: 'o Maya|y is flying|g a kite|b in the park',
       j: 'o Maya|y is flying|g a kite|k because|r it is windy', jx: 'r it is raining',
       w: ['What makes a kite fly?', 'The wind pushes on the kite and lifts it up into the sky.'] },
 
-    { id: 'leo-bubbles', bg: 'garden', setup: (S) => { K(S, 'leo', 360, 'blowBubbles', { hold: { R: { prop: 'wand', rot: 15, roles: ['what'] } } }); },
+    { id: 'leo-bubbles', bg: 'garden', setup: (S) => { K(S, 'leo', 360, 'blowBubbles', { hold: { R: { prop: 'wand', s: 1.2, roles: ['what'] } } }); },
       b: 'o Leo|y is blowing|g bubbles', c: 'o Leo|y is blowing|g bubbles|b in the garden',
       w: ['Why are bubbles round?', 'A round shape is the easiest way for a thin bubble skin to hold the air.'] },
 
@@ -445,7 +445,7 @@
       j: 'o The snowman|y is melting|k because|r the sun is warm', jx: 'r it is snowing',
       w: ['Why does snow melt?', 'When it gets warm, snow and ice turn back into water.'] },
 
-    { id: 'leaves', bg: 'forest', place: 'forest', setup: (S) => { S.svg.querySelectorAll('[data-place="tree"]').forEach((t) => t.setAttribute('data-role', 'who')); S.emit('leaf', { x: 400, y: -10, w: 700, rate: 3, p: { vy: 40, vr: 70, life: 10, sway: 28, fade: 0.2 } }); },
+    { id: 'leaves', bg: 'forest', place: 'forest', setup: (S) => { S.qa('[data-place="tree"]').forEach((t) => t.setAttribute('data-role', 'who')); S.emit('leaf', { x: 400, y: -10, w: 700, rate: 3, p: { vy: 40, vr: 70, life: 10, sway: 28, fade: 0.2 } }); },
       a: 'o The leaves|y are falling', c: 'o The leaves|y are falling|b in the forest',
       j: 'o The leaves|y are falling|k because|r it is autumn', jx: 'r it is summer',
       w: ['Why do leaves fall in autumn?', 'Trees drop their leaves to save water through the cold winter.'] },
@@ -491,7 +491,7 @@
       p: 'o Maya|y is jumping|b on the bed', px: ['under the bed'] },
     { id: 'pos-milo-on-bed', bg: 'bedroom', place: 'bed', setup: (S) => { S.cat({ x: 640, y: 240, s: 0.9, act: 'sleep', noShadow: true, roles: ['who', 'doing'] }); },
       p: 'o Milo|y is sleeping|b on the bed', px: ['under the bed'] },
-    { id: 'pos-leo-under-tree', bg: 'park', place: 'tree', setup: (S) => { S.thing('tree', { x: 470, y: 330, s: 1.15 }); K(S, 'leo', 470, 'read', { y: 340, s: 0.95 }); S.thing('book', { x: 470, y: 282, s: 0.8, act: 'read' }); },
+    { id: 'pos-leo-under-tree', bg: 'park', place: 'tree', setup: (S) => { S.thing('tree', { x: 470, y: 330, s: 1.15 }); S.thing('log', { x: 470, y: 340 }); K(S, 'leo', 470, 'read', { y: 340, s: 0.95 }); S.thing('book', { x: 470, y: 282, s: 0.8, act: 'read' }); },
       p: 'o Leo|y is reading|b under the tree', px: ['in the tree'] },
     { id: 'pos-rex-under-tree', bg: 'park', place: 'tree', setup: (S) => { S.thing('tree', { x: 470, y: 330, s: 1.15 }); S.dog({ x: 500, y: 346, s: 0.95, act: 'sleep', roles: ['who', 'doing'] }); },
       p: 'o Rex|y is sleeping|b under the tree', px: ['in the tree'] },
@@ -499,7 +499,7 @@
     /* ---------- Joining with "and" (stage 7). n = an "and" sentence for a scene with two of the cast. ---------- */
     { id: 'and-leo-rex-run', bg: 'park', setup: (S) => { K(S, 'leo', 300, 'run'); S.dog({ x: 520, y: 344, s: 1, act: 'run', roles: ['who', 'doing'] }); },
       n: 'o Leo|k and|o Rex|y are running' },
-    { id: 'and-kids-read', bg: 'livingroom', place: 'rug', setup: (S) => { K(S, 'maya', 330, 'read', { y: 350 }); S.thing('book', { x: 330, y: 288, s: 0.9, act: 'read', roles: ['what'] }); K(S, 'leo', 560, 'read', { y: 350 }); S.thing('book', { x: 560, y: 288, s: 0.9, act: 'read', roles: ['what'] }); },
+    { id: 'and-kids-read', bg: 'livingroom', place: 'rug', setup: (S) => { [330, 560].forEach((x) => S.thing('armchair', { x, y: 350, s: 1.1 })); K(S, 'maya', 330, 'read', { y: 350 }); S.thing('book', { x: 330, y: 288, s: 0.9, act: 'read', roles: ['what'] }); K(S, 'leo', 560, 'read', { y: 350 }); S.thing('book', { x: 560, y: 288, s: 0.9, act: 'read', roles: ['what'] }); },
       n: 'o Maya|k and|o Leo|y are reading' },
     { id: 'and-kids-eat', bg: 'kitchen', setup: (S) => { K(S, 'leo', 300, 'eat', { hold: { R: { prop: 'apple', roles: ['what'] } } }); K(S, 'maya', 520, 'eat', { flip: true, hold: { R: { prop: 'apple', roles: ['what'] } } }); },
       n: 'o Leo|k and|o Maya|y are eating' },
@@ -509,7 +509,7 @@
       n: 'o Leo|k and|o Maya|y are jumping' },
     { id: 'and-kids-clap', bg: 'classroom', setup: (S) => { K(S, 'maya', 320, 'clap', { y: 350 }); K(S, 'leo', 500, 'clap', { y: 350 }); },
       n: 'o Maya|k and|o Leo|y are clapping' },
-    { id: 'and-paint-read', bg: 'classroom', setup: (S) => { S.thing('easel', { x: 310, y: 350, s: 1, roles: ['what'] }); K(S, 'leo', 180, 'paint', { y: 350, hold: { R: { prop: 'brush' } } }); K(S, 'maya', 570, 'read', { y: 350 }); S.thing('book', { x: 570, y: 288, s: 0.9, act: 'read' }); },
+    { id: 'and-paint-read', bg: 'classroom', setup: (S) => { S.thing('easel', { x: 310, y: 350, s: 1, roles: ['what'] }); K(S, 'leo', 180, 'paint', { y: 350, hold: { R: { prop: 'brush' } } }); S.thing('armchair', { x: 570, y: 350, s: 1.1 }); K(S, 'maya', 570, 'read', { y: 350 }); S.thing('book', { x: 570, y: 288, s: 0.9, act: 'read' }); },
       n: 'o Leo|y is painting|k and|o Maya|y is reading' },
     { id: 'and-bone-beg', bg: 'kitchen', setup: (S) => { S.dog({ x: 430, y: 354, s: 0.9, act: 'beg', flip: true, roles: ['who', 'doing'] }); K(S, 'leo', 270, 'hold', { y: 352, hold: { R: { prop: 'bone', rot: 0, roles: ['what'] } } }); },
       n: 'o Leo|y is holding|g a bone|k and|o Rex|y is begging' },
@@ -517,21 +517,6 @@
       n: 'o Leo|y is jumping|k and|o Rex|y is barking' }
   ];
 
-  /* Little pictures for word cards (at the easy help levels). Who cards for the cast show their face. */
-  const ICONS = {
-    'the bee': '🐝', 'the caterpillar': '🐛', 'the frog': '🐸', 'the duck': '🦆', 'the fish': '🐟', 'the bird': '🐦', 'the snail': '🐌', 'the owl': '🦉',
-    'the squirrel': '🐿️', 'the spider': '🕷️', 'the ant': '🐜', 'the sun': '☀️', 'the rain': '🌧️', 'the snowman': '⛄', 'the leaves': '🍂', 'the earth': '🌍',
-    'the rocket': '🚀', 'the plant': '🌱', 'his tail': '🐕', 'his head': '🦉', 'a bone': '🦴',
-    'an apple': '🍎', 'water': '💧', 'a ball': '⚽', 'a book': '📖', 'a hole': '🕳️', 'the flowers': '🌷', 'a flower': '🌸', 'a rainbow': '🌈', 'a kite': '🪁',
-    'bubbles': '🫧', 'the moon': '🌙', 'his teeth': '🦷', 'her hands': '👐', 'a butterfly': '🦋', 'a ball of wool': '🧶', 'his paw': '🐾', 'a sandcastle': '🏰',
-    'a snowman': '⛄', 'an umbrella': '☂️', 'the ducks': '🦆', 'a ladybird': '🐞', 'a seed': '🌱', 'a cake': '🎂', 'the drum': '🥁', 'milo': '🐱', 'the slime': '🟢',
-    'a rocket': '🚀', 'a sun hat': '👒', 'a leaf': '🍃', 'a nest': '🪺', 'a nut': '🌰', 'nuts': '🌰', 'a web': '🕸️', 'the sun ': '☀️', 'a hat': '🧢',
-    'in the garden': '🌳', 'in the park': '🌳', 'on the rug': '🟫', 'in his bed': '🛏️', 'in her bedroom': '🛏️', 'in the classroom': '🏫', 'in the sea': '🌊',
-    'in the kitchen': '🍳', 'in the bathroom': '🛁', 'in the sink': '🚰', 'on the beach': '🏖️', 'in the snow': '❄️', 'in the rain': '🌧️', 'at the pond': '🦆',
-    'in a box': '📦', 'into the pond': '💦', 'on the pond': '🌊', 'in the pond': '🌊', 'in the tree': '🌳', 'in the forest': '🍂', 'in the sky': '☁️',
-    'on the grass': '🌱', 'in the sun': '☀️', 'in space': '✨', 'to the moon': '🌙', 'in a pot': '🪴', 'in his basket': '🧺',
-    'on the box': '📦', 'in the box': '📦', 'on the chair': '🪑', 'under the chair': '🪑', 'on the bed': '🛏️', 'under the bed': '🛏️', 'under his bed': '🛏️', 'under the tree': '🌳'
-  };
   /* Card texts that are too general to be a wrong card ("is playing with" could be true of almost anyone). */
   const NO_DISTRACT = ['is playing with', 'is looking at', 'is making', 'is holding', 'is wearing', 'is going round', 'is washing', 'is brushing'];
   /* Places that look alike (a wrong card is never taken from the same group). */
@@ -544,5 +529,5 @@
   /* Doing words that look alike in a picture. */
   const DOING_GROUP = { 'are walking': 'move', 'are running': 'move', 'are jumping': 'move', 'are dancing': 'move', 'are eating': 'mouth', 'are drinking': 'mouth', 'are singing': 'mouth', 'is barking': 'mouth', 'is sniffing': 'mouth', 'is catching': 'ball', 'is throwing': 'ball', 'is carrying': 'ball', 'is kicking': 'ball', 'is shaking': 'move', 'is walking': 'move', 'is wagging': 'move', 'is turning': 'turn', 'is jumping': 'move', 'is running': 'move', 'is dancing': 'move', 'is chasing': 'move', 'is singing': 'mouth', 'is laughing': 'mouth', 'is yawning': 'mouth', 'is sneezing': 'mouth', 'is eating': 'mouth', 'is drinking': 'mouth', 'is buzzing': 'mouth', 'is hooting': 'mouth', 'is washing': 'clean', 'is licking': 'clean', 'is brushing': 'clean', 'is swimming': 'water', 'is sliding': 'move', 'is flying': 'sky', 'is spinning': 'turn', 'is going round': 'turn' };
 
-  window.SB_CONTENT = { SCENES, ICONS, NO_DISTRACT, PLACE_GROUP, DOING_GROUP };
+  window.SB_CONTENT = { stringTo, SCENES, NO_DISTRACT, PLACE_GROUP, DOING_GROUP };
 })();

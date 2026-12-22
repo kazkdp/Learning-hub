@@ -13,7 +13,7 @@
 
   const A = window.TArt, C = window.TContent;
   const el = (cls, html, tag) => { const e = document.createElement(tag || 'div'); e.className = cls; if (html != null) e.innerHTML = html; return e; };
-  const btn = (cls, html, label) => { const b = el(cls, html, 'button'); b.type = 'button'; if (label) b.setAttribute('aria-label', label); return b; };
+  const btn = (cls, html, label) => { const b = el(cls + (/^opt/.test(cls) ? ' pp-card' : /^tool/.test(cls) ? ' pp-key' + (/ go/.test(cls) ? ' is-lead' : '') : ''), html, 'button'); b.type = 'button'; if (label) b.setAttribute('aria-label', label); return b; };
   const glow = (e, on) => { if (e) e.classList.toggle('glow', on !== false); };
   const plain = (html) => html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ?: ?/g, ':').trim();
   const paint = (root) => { A.paintSkies(root); root.querySelectorAll('[data-hands]').forEach((f) => A.setHands(f.firstElementChild, Number(f.dataset.hands))); };
@@ -60,8 +60,12 @@
     };
   }
 
+  const LINE = '<i class="post l"></i><i class="post r"></i><svg class="string" viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 40 100 4" fill="none" stroke="#6E4F38" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>';
+
   const PLAYS = {
     pick(q, ctx) {
+      // Only words or times to choose from: they hang on the washing line, so there is still a picture
+      if (!q.look && !/<svg/.test(q.opts.map((o) => o.html).join(''))) { ctx.answers.classList.add('line'); ctx.answers.innerHTML = A.garden() + LINE; }
       if (q.look) {
         const box = el('look ' + (q.lookWide ? 'lw ' : '') + (q.stack ? 'stack ' : ''), q.look);
         ctx.scene.appendChild(box); paint(box);
@@ -238,7 +242,7 @@
 
     /* The paper flip clock: arrows over and under each number */
     flip(q, ctx) {
-      const cols = q.parts, box = el('flipbox', (q.bar ? '<div class="barhold"></div>' : '') + `<div class="flip">${['h', 'm'].map((k) => `<div class="col ${k}">${cols.includes(k) ? '<button type="button" class="arr up" aria-label="' + (k === 'h' ? 'Hour' : 'Minutes') + ' up">▲</button>' : ''}<div class="flap"><b></b></div>${cols.includes(k) ? '<button type="button" class="arr dn" aria-label="' + (k === 'h' ? 'Hour' : 'Minutes') + ' down">▼</button>' : ''}</div>`).join('<i>:</i>')}</div>`);
+      const cols = q.parts, box = el('flipbox', (q.bar ? '<div class="barhold"></div>' : '') + `<div class="flip">${['h', 'm'].map((k) => `<div class="col ${k}">${cols.includes(k) ? '<button type="button" class="arr up pp-key" aria-label="' + (k === 'h' ? 'Hour' : 'Minutes') + ' up">▲</button>' : ''}<div class="flap"><b></b></div>${cols.includes(k) ? '<button type="button" class="arr dn pp-key" aria-label="' + (k === 'h' ? 'Hour' : 'Minutes') + ' down">▼</button>' : ''}</div>`).join('<i>:</i>')}</div>`);
       ctx.scene.appendChild(box); ctx.scene.classList.add('tall');
       const done = btn('tool go', '✓ Done'); ctx.answers.appendChild(done);
       const by = q.by || 5, H24 = q.h24, span = H24 ? 24 : 12, th = Math.floor(C.day(q.t) / 60) % span, tm = q.t % 60;
@@ -322,16 +326,16 @@
 
     /* Hop along the time line. free: he decides when he has gone far enough */
     hops(q, ctx) {
-      const dir = q.back ? -1 : 1, total = Math.abs(q.b - q.a), W = Math.max(330, Math.min(980, ctx.scene.clientWidth - 20)), Y = 160, pad = 50;
+      const dir = q.back ? -1 : 1, total = Math.abs(q.b - q.a), land = ctx.scene.appendChild(el('garden path', A.garden())), W = Math.max(330, Math.min(980, ctx.scene.clientWidth - 40)), Y = 160, pad = 56;
       const unit = total <= 60 && Math.min(...q.hops) < 30 ? 10 : 30, extra = q.free ? (unit === 10 ? 20 : 60) : 0;
       let lo = Math.min(q.a, q.b), hi = Math.max(q.a, q.b); if (q.back) lo -= extra; else hi += extra;
       const u0 = Math.floor(lo / unit) * unit, u1 = Math.ceil(hi / unit) * unit; lo = Math.min(lo, u0); hi = Math.max(hi, u1);
       const x = (t) => pad + (t - lo) / (hi - lo) * (W - pad * 2), n = (hi - lo) / unit, room = (W - pad * 2) / n;
-      let s = `<rect x="10" y="${Y}" width="${W - 20}" height="44" rx="10" fill="#FFFBF2" filter="url(#pp)"/>`;
-      for (let t = lo; t <= hi; t += unit) { const big = t % 60 === 0, lab = room > 58 || big && room * (60 / unit) > 40; s += `<path d="M${x(t)} ${Y}v${big ? 15 : 9}" stroke="#2B3550" stroke-width="${big ? 3 : 2}" stroke-linecap="round"/>` + (lab ? `<text x="${x(t)}" y="${Y + 34}" text-anchor="middle" font-size="${big ? 20 : 16}" font-weight="700" fill="${big ? '#2B3550' : '#6B7285'}">${C.T(t)}</text>` : ''); }
-      const flag = (t, l, c) => `<g transform="translate(${x(t)} ${Y})"><path d="M0 0V-34" stroke="#8A5E42" stroke-width="3" stroke-linecap="round"/><g filter="url(#pp)"><path d="M1 -34h${l.length * 9 + 20}l-7 11l7 11h-${l.length * 9 + 20}z" fill="${c}"/></g><text x="8" y="-18" font-size="14" font-weight="700" fill="#fff">${l}</text></g>`;
-      const box = el('hopbox', `<svg class="hopsvg" viewBox="0 0 ${W} 262" width="${W}" height="262">${s}${q.free ? '' : flag(q.b, C.T(q.b), '#4E7E5C')}<g data-k="arcs"></g></svg><div class="mover">${A.icon('frog')}</div><div class="goal">${A.icon(q.pic)}</div><p class="gone-by"></p>`);
-      ctx.scene.appendChild(box); ctx.scene.classList.add('tall');
+      let s = `<rect x="10" y="${Y}" width="${W - 20}" height="46" rx="8" fill="#EBDCC6" stroke="#FBF6EA" stroke-width="2" filter="url(#pq)"/>`;
+      for (let t = lo; t <= hi; t += unit) { const big = t % 60 === 0, lab = room > 58 || big && room * (60 / unit) > 54; s += `<path d="M${x(t)} ${Y}v${big ? 15 : 9}" stroke="#2B3550" stroke-width="${big ? 3 : 2}" stroke-linecap="round"/>` + (lab ? `<text x="${x(t)}" y="${Y + 34}" text-anchor="middle" font-size="${big ? 21 : 17}" font-weight="600" fill="${big ? '#1B2028' : '#5A5160'}">${C.T(t)}</text>` : ''); }
+      const flag = (t, l, c) => `<g transform="translate(${x(t)} ${Y})"><path d="M0 0V-34" stroke="#8A5E42" stroke-width="3" stroke-linecap="round"/><g filter="url(#pp)"><path d="M1 -34h${l.length * 11 + 22}l-7 11l7 11h-${l.length * 11 + 22}z" fill="${c}"/></g><text x="8" y="-17" font-size="17" font-weight="600" fill="#fff">${l}</text></g>`;
+      const box = el('hopbox', `<svg class="hopsvg" viewBox="0 0 ${W} 262" width="${W}" height="262">${s}${q.free ? '' : flag(q.b, C.T(q.b), '#6B4F73')}<g data-k="arcs"></g></svg><div class="mover">${A.icon('frog')}</div><div class="goal">${A.icon(q.pic)}</div><p class="gone-by"></p>`);
+      land.appendChild(box); ctx.scene.classList.add('tall');
       const arcs = box.querySelector('[data-k="arcs"]'), mover = box.querySelector('.mover'), goal = box.querySelector('.goal'), by = box.querySelector('.gone-by'), svg = box.querySelector('svg');
       let t = q.a, over = false, ask = null; const row = el('row');
       const bs = q.hops.map((h) => { const b = btn('tool hop', (q.back ? '← ' : '') + C.dur(h) + (q.back ? '' : ' →')); b.addEventListener('click', () => { if (over || !ctx.awake()) return; if (!hop(h)) { if (ctx.tap('hop' + h)) { wobble(b); ctx.miss('hop' + h); } } else { ctx.touch(); } }); row.appendChild(b); return b; });
@@ -342,7 +346,7 @@
       function hop(h) {
         const to = t + dir * h; if (q.free ? to < lo || to > hi : (q.b - to) * dir < 0) return false;
         const a = x(t), b = x(to), m = (a + b) / 2, hgt = Math.min(62, 26 + Math.abs(b - a) * .28);
-        arcs.insertAdjacentHTML('beforeend', `<path d="M${a} ${Y}Q${m} ${Y - hgt * 2} ${b} ${Y}" fill="none" stroke="#D4634A" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/><text x="${m}" y="${Y - hgt - 9}" text-anchor="middle" font-size="16" font-weight="700" fill="#8E3A26">${b - a > 0 && b - a < 84 || a - b > 0 && a - b < 84 ? h : C.dur(h)}</text>`);
+        arcs.insertAdjacentHTML('beforeend', `<path d="M${a} ${Y}Q${m} ${Y - hgt * 2} ${b} ${Y}" fill="none" stroke="#A24A36" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/><text x="${m}" y="${Y - hgt - 9}" text-anchor="middle" font-size="18" font-weight="600" fill="#7A2C1B" stroke="#F4F1E4" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${b - a > 0 && b - a < 84 || a - b > 0 && a - b < 84 ? h : C.dur(h)}</text>`);
         t = to; place(); ctx.tick(); if (!q.free && t === q.b) reached(); return true;
       }
       function finish() { over = true; box.classList.add('ok'); ctx.later(() => ctx.win(), 500); }
@@ -393,9 +397,9 @@
 
   /* ---------- the washing line ---------- */
   function washing(cards, ends, week) {
-    const n = cards.length, w = el('wash' + (week ? ' week' : ''));
+    const n = cards.length, w = el('garden wash' + (week ? ' week' : ''));
     w.style.setProperty('--n', n);
-    w.innerHTML = '<svg class="string" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 22 100 2" fill="none" stroke="#B08A5E" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>' +
+    w.innerHTML = A.garden() + '<i class="post l"></i><i class="post r"></i><svg class="string" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 22 100 2" fill="none" stroke="#6E4F38" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>' +
       cards.map((c, i) => { const u = (i + .5) / n, sag = 4 * u * (1 - u); return `<div class="slot ${c ? 'full' : ''}" style="--sag:${sag.toFixed(3)}"><i class="peg"></i>${c ? `<div class="hung">${c}</div>` : ''}${ends && (i === 0 || i === n - 1) ? `<span class="end">${ends[i ? 1 : 0]}</span>` : ''}</div>`; }).join('');
     return w;
   }

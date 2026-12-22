@@ -14,9 +14,11 @@
 
   /* =================================================================== HELD */
   const held = {
-    apple: '<g transform="translate(0,10)"><circle r="10" fill="#e5484d"/><circle cx="-3" cy="-3" r="3" fill="#ff8f8f" opacity=".7"/><path d="M0 -10 q1 -5 4 -6" stroke="#6b4226" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M2 -12 q6 -5 9 0 q-5 3 -9 0Z" fill="#5fae5a"/></g>',
-    banana: '<g transform="translate(0,8) rotate(20)"><path d="M-14 -4 Q0 14 16 -6 Q2 6 -14 -4Z" fill="#f5d04c" stroke="#d9b02c" stroke-width="1.5"/></g>',
-    cup: '<g transform="translate(0,2)"><path d="M-9 -16 L9 -16 L7 12 L-7 12Z" fill="rgba(210,236,252,.7)" stroke="#8fbfdc" stroke-width="2"/><path d="M-8 -6 L8 -6 L7 11 L-7 11Z" fill="#7fc0ea" opacity=".75"/></g>',
+    apple: '<g transform="translate(0,28) rotate(180)"><g transform="scale(1.4)"><g transform="translate(0,10)"><circle r="10" fill="#e5484d"/><circle cx="-3" cy="-3" r="3" fill="#ff8f8f" opacity=".7"/><path d="M0 -10 q1 -5 4 -6" stroke="#6b4226" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M2 -12 q6 -5 9 0 q-5 3 -9 0Z" fill="#5fae5a"/></g></g></g>',
+    banana: '<g transform="translate(0,16) rotate(180)"><path d="M-6 0 Q-12 -20 -2 -34 Q3 -38 7 -32 Q4 -16 8 0Z" fill="#fff3cf" stroke="#e3cf94" stroke-width="1.6"/><path d="M-7 -2 Q-6 16 2 24 Q8 26 10 20 Q6 10 9 -2 Q1 3 -7 -2Z" fill="#f5d04c" stroke="#cfa526" stroke-width="1.6"/><path d="M-7 -3 Q-19 -4 -20 9 Q-11 7 -4 6Z M9 -3 Q20 -4 21 9 Q13 7 6 6Z" fill="#f8dc6a" stroke="#cfa526" stroke-width="1.6" stroke-linejoin="round"/></g>',
+    cup: '<g><path d="M-14 -24 L14 -24 L11 16 L-11 16Z" fill="#f4fbff" opacity=".8"/><path d="M-13 -12 Q-6 -16 0 -12 T13 -12 L11 15 L-11 15Z" fill="#4aa8e8"/><path d="M-14 -24 L14 -24 L11 16 L-11 16Z" fill="none" stroke="#5f93b4" stroke-width="2.6" stroke-linejoin="round"/><path d="M-8 -6 L-7 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".7"/></g>',
+    mic: '<g><rect x="-3.5" y="-6" width="7" height="24" rx="3.5" fill="#3b4252"/><circle cx="0" cy="24" r="8.5" fill="#aab4c2" stroke="#6b7689" stroke-width="2"/><path d="M-6 21 L6 27 M-6 27 L6 21" stroke="#6b7689" stroke-width="1.4"/></g>',
+    tissue: '<g><path d="M-14 -5 Q-7 -13 0 -8 Q8 -14 14 -4 Q10 3 15 11 Q5 9 0 15 Q-6 9 -15 12 Q-10 3 -14 -5Z" fill="#fff" stroke="#b9c7d3" stroke-width="2" stroke-linejoin="round"/></g>',
     spade: '<g><rect x="-2.5" y="-8" width="5" height="62" rx="2" fill="#a0703f"/><rect x="-7" y="-12" width="14" height="6" rx="3" fill="#6b4a2a"/><path d="M-11 52 L11 52 L9 74 Q0 82 -9 74Z" fill="#8d99ae" stroke="#6b7385" stroke-width="1.5"/></g>',
     can: '<g transform="rotate(-90)"><path d="M-4 6 Q-4 -6 8 -6 Q20 -6 20 6" fill="none" stroke="#3f8f6b" stroke-width="4"/><rect x="-10" y="6" width="34" height="26" rx="6" fill="#4caf7d"/><path d="M22 14 L46 2" stroke="#4caf7d" stroke-width="6" stroke-linecap="round"/><ellipse cx="47" cy="1" rx="5" ry="7" transform="rotate(-25 47 1)" fill="#3f8f6b"/></g>',
     brush: '<g><rect x="-2.5" y="-6" width="5" height="40" rx="2.5" fill="#c08a52"/><rect x="-3.5" y="32" width="7" height="6" fill="#9aa5b1"/><path d="M-4 38 Q0 52 4 38Z" fill="#e5484d"/></g>',
@@ -26,8 +28,8 @@
     umbrella: '<g><path d="M0 0 L0 -96" stroke="#4a4a5a" stroke-width="3.5"/><path d="M0 4 q0 8 -7 8" fill="none" stroke="#4a4a5a" stroke-width="3.5" stroke-linecap="round"/><path d="M-62 -92 Q0 -150 62 -92 Q46 -100 31 -92 Q15 -102 0 -92 Q-15 -102 -31 -92 Q-46 -100 -62 -92Z" fill="#e5484d"/><path d="M0 -146 L0 -92 M-31 -92 Q-22 -126 0 -146 M31 -92 Q22 -126 0 -146" fill="none" stroke="#c23b40" stroke-width="2"/></g>',
     stick: '<g><rect x="-2" y="-6" width="4" height="40" rx="2" fill="#c08a52"/><circle cx="0" cy="36" r="5" fill="#f2e8d5"/></g>',
     spoon: '<g><rect x="-2" y="-4" width="4" height="34" rx="2" fill="#c08a52"/><ellipse cx="0" cy="34" rx="5" ry="7" fill="#c08a52"/></g>',
-    seed: '<g transform="translate(0,6)"><ellipse rx="3.4" ry="2.4" fill="#8a6a3b"/></g>',
-    bone: '<g transform="translate(0,10) rotate(80)"><rect x="-14" y="-3.5" width="28" height="7" rx="3.5" fill="#f6efe2"/><circle cx="-14" cy="-3.5" r="4.5" fill="#f6efe2"/><circle cx="-14" cy="3.5" r="4.5" fill="#f6efe2"/><circle cx="14" cy="-3.5" r="4.5" fill="#f6efe2"/><circle cx="14" cy="3.5" r="4.5" fill="#f6efe2"/></g>',
+    seed: '<g transform="translate(0,14)"><path d="M0 -10 Q10 0 0 10 Q-10 0 0 -10Z" fill="#c98b3c" stroke="#7a5524" stroke-width="2"/></g>',
+    bone: '<g><g transform="translate(0,10) rotate(80)"><rect stroke="#b39b75" stroke-width="3" x="-14" y="-3.5" width="28" height="7" rx="3.5" fill="#fffaf0"/><circle stroke="#b39b75" stroke-width="3" cx="-14" cy="-3.5" r="4.5" fill="#fffaf0"/><circle stroke="#b39b75" stroke-width="3" cx="-14" cy="3.5" r="4.5" fill="#fffaf0"/><circle stroke="#b39b75" stroke-width="3" cx="14" cy="-3.5" r="4.5" fill="#fffaf0"/><circle stroke="#b39b75" stroke-width="3" cx="14" cy="3.5" r="4.5" fill="#fffaf0"/></g><g transform="translate(0,10) rotate(80)"><rect x="-14" y="-3.5" width="28" height="7" rx="3.5" fill="#fffaf0"/><circle cx="-14" cy="-3.5" r="4.5" fill="#fffaf0"/><circle cx="-14" cy="3.5" r="4.5" fill="#fffaf0"/><circle cx="14" cy="-3.5" r="4.5" fill="#fffaf0"/><circle cx="14" cy="3.5" r="4.5" fill="#fffaf0"/></g></g>',
     peas: '<g transform="translate(0,6)"><circle cx="-3" r="3" fill="#7cae5a"/><circle cx="3" cy="1" r="3" fill="#6aa04a"/></g>',
     catbrush: '<g><rect x="-2.5" y="-4" width="5" height="22" rx="2.5" fill="#c08a52"/><rect x="-9" y="18" width="18" height="12" rx="4" fill="#e0795f"/><path d="M-7 30 v5 M-3 30 v5 M1 30 v5 M5 30 v5" stroke="#6b4a2a" stroke-width="1.5"/></g>',
     string: '<g></g>',
@@ -300,6 +302,9 @@
     },
     thermometer: { svg: `<g><rect x="-8" y="-90" width="16" height="84" rx="8" fill="#fff" stroke="#c9d3dc" stroke-width="2"/><circle cx="0" cy="-6" r="13" fill="#e5484d"/><rect x="-4" y="-70" width="8" height="64" rx="4" fill="#e5484d"/></g>` },
     table: { layer: 'back', svg: `<g data-place="table"><rect x="-110" y="-74" width="220" height="14" rx="5" fill="#b07c50"/><rect x="-96" y="-60" width="12" height="60" fill="#8d5f3b"/><rect x="84" y="-60" width="12" height="60" fill="#8d5f3b"/></g>` },
+    chairSide: { layer: 'back', svg: `<g><rect x="-33" y="-84" width="9" height="84" rx="3" fill="#8d5f3b"/><rect x="12" y="-24" width="8" height="24" rx="2" fill="#8d5f3b"/><rect x="-33" y="-28" width="54" height="10" rx="4" fill="#b07c50"/><rect x="-36" y="-88" width="14" height="30" rx="6" fill="#b07c50"/></g>` },
+    log: { layer: 'back', svg: `<g><rect x="-62" y="-36" width="124" height="36" rx="18" fill="#8d5f3b"/><path d="M-30 -26 h48 M-14 -12 h58" stroke="#6f4a2c" stroke-width="3" stroke-linecap="round"/><ellipse cx="-46" cy="-18" rx="14" ry="17" fill="#d9b382"/><ellipse cx="-46" cy="-18" rx="7" ry="9" fill="none" stroke="#b48a58" stroke-width="2.5"/></g>` },
+    armchair: { layer: 'back', svg: `<g><rect x="-44" y="-8" width="10" height="8" fill="#6b4a2a"/><rect x="34" y="-8" width="10" height="8" fill="#6b4a2a"/><path d="M-46 -20 L-46 -104 Q-46 -128 -22 -128 L22 -128 Q46 -128 46 -104 L46 -20Z" fill="#5b8e86"/><rect x="-40" y="-42" width="80" height="36" rx="8" fill="#6fa59c"/><rect x="-60" y="-66" width="22" height="60" rx="10" fill="#4c7a73"/><rect x="38" y="-66" width="22" height="60" rx="10" fill="#4c7a73"/></g>` },
     stool: { layer: 'back', svg: `<g><rect x="-26" y="-40" width="52" height="10" rx="4" fill="#b07c50"/><rect x="-20" y="-30" width="8" height="30" fill="#8d5f3b"/><rect x="12" y="-30" width="8" height="30" fill="#8d5f3b"/></g>` },
     acorn: { svg: `<g><ellipse cx="0" cy="-8" rx="7" ry="9" fill="#a0703f"/><path d="M-8 -12 Q0 -22 8 -12Z" fill="#6b4a2a"/><path d="M0 -20 v-4" stroke="#6b4a2a" stroke-width="2"/></g>` },
     basket: { layer: 'back', svg: `<g data-place="basket"><path d="M-86 -12 Q-92 -62 0 -64 Q92 -62 86 -12Z" fill="#b07c50"/><path d="M-74 -16 Q-78 -50 0 -52 Q78 -50 74 -16Z" fill="#c99764"/><ellipse cx="0" cy="-16" rx="72" ry="16" fill="#8fb3de"/><path d="M-60 -50 Q0 -58 60 -50" fill="none" stroke="#9c6644" stroke-width="2" opacity=".6"/></g>` },
@@ -367,17 +372,17 @@
       svg: sky('skyB', '#cfe8fb', '#eef7fd') + `<!--solo--><circle cx="680" cy="64" r="32" fill="#ffe082"/><!--/solo-->` +
         `<g data-place="sea"><rect y="170" width="800" height="110" fill="#79bfe3"/><rect y="170" width="800" height="16" fill="#a9d8f0"/><g data-p="waves" stroke="#d9f0fb" stroke-width="3" fill="none" opacity=".9" class="waves">${[0, 1, 2].map((r) => `<path d="M-40 ${205 + r * 24} q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>`).join('')}</g></g>` +
         `<g data-place="beach"><path d="M0 268 Q200 252 400 262 T800 256 V400 H0Z" fill="#f3e2b6"/><path d="M0 268 Q200 252 400 262 T800 256" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/><circle cx="120" cy="340" r="5" fill="#f0c9d4"/><circle cx="660" cy="360" r="4" fill="#fff"/></g>`,
-      tick: (S, t) => { const w = S.svg.querySelector('.waves'); if (w) w.setAttribute('transform', `translate(${(Math.sin(t * 0.5) * 20).toFixed(1)},0)`); }
+      tick: (S, t) => { const w = S.qa('.waves')[0]; if (w) w.setAttribute('transform', `translate(${(Math.sin(t * 0.5) * 20).toFixed(1)},0)`); }
     }),
     sea: () => ({ edge: ['#cfe8fb', '#5aa7d2'],
       svg: sky('skyS', '#cfe8fb', '#eef7fd') + `<!--solo--><circle cx="680" cy="64" r="32" fill="#ffe082"/><!--/solo--><g data-place="sea"><rect y="170" width="800" height="230" fill="#6db6dc"/><rect y="170" width="800" height="16" fill="#a9d8f0"/></g>`,
       front: `<g data-place="sea"><path d="M0 296 Q50 286 100 296 T200 296 T300 296 T400 296 T500 296 T600 296 T700 296 T800 296 V400 H0Z" fill="#5aa7d2" opacity=".97" class="seafront"/></g>`,
-      tick: (S, t) => { const w = S.svg.querySelector('.seafront'); if (w) w.setAttribute('transform', `translate(${(Math.sin(t * 0.8) * 16).toFixed(1)},${(Math.sin(t * 1.3) * 2).toFixed(1)})`); }
+      tick: (S, t) => { const w = S.qa('.seafront')[0]; if (w) w.setAttribute('transform', `translate(${(Math.sin(t * 0.8) * 16).toFixed(1)},${(Math.sin(t * 1.3) * 2).toFixed(1)})`); }
     }),
     night: () => ({ edge: ['#1d2654', '#34502f'],
       svg: sky('skyN', '#1d2654', '#3a4682') + `<g data-place="sky">${Array.from({ length: 28 }, (_, i) => `<circle class="tw" cx="${(i * 131) % 790 + 5}" cy="${(i * 53) % 190 + 10}" r="${(i % 3) + 1.2}" fill="#fff"/>`).join('')}</g>` +
         `<g data-place="garden"><path d="M0 280 Q200 250 420 266 T800 262 V400 H0Z" fill="#3f5a3a"/><path d="M0 310 Q240 296 440 306 T800 302 V400 H0Z" fill="#34502f"/></g>`,
-      tick: (S, t) => { S.svg.querySelectorAll('.tw').forEach((s, i) => { if (i % 4 === Math.floor(t * 2) % 4) s.setAttribute('opacity', (0.5 + 0.5 * Math.sin(t * 3 + i)).toFixed(2)); }); }
+      tick: (S, t) => { S.qa('.tw').forEach((s, i) => { if (i % 4 === Math.floor(t * 2) % 4) s.setAttribute('opacity', (0.5 + 0.5 * Math.sin(t * 3 + i)).toFixed(2)); }); }
     }),
     classroom: () => ({ edge: ['#fbf1d9', '#d6c09d'],
       mirror: false,
@@ -413,7 +418,7 @@
     space: () => ({ edge: ['#141c44', '#141c44'],
       svg: `<rect width="800" height="400" fill="#141c44"/><rect width="800" height="400" fill="url(#spg)"/><defs><radialGradient id="spg" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="#2a3a7a"/><stop offset="1" stop-color="#141c44"/></radialGradient></defs>` +
         `<g data-place="space">${Array.from({ length: 40 }, (_, i) => `<circle class="tw" cx="${(i * 137) % 790 + 5}" cy="${(i * 71) % 390 + 5}" r="${(i % 3) * 0.7 + 1}" fill="#fff"/>`).join('')}</g>`,
-      tick: (S, t) => { S.svg.querySelectorAll('.tw').forEach((s, i) => { if (i % 5 === Math.floor(t * 2) % 5) s.setAttribute('opacity', (0.5 + 0.5 * Math.sin(t * 3 + i)).toFixed(2)); }); }
+      tick: (S, t) => { S.qa('.tw').forEach((s, i) => { if (i % 5 === Math.floor(t * 2) % 5) s.setAttribute('opacity', (0.5 + 0.5 * Math.sin(t * 3 + i)).toFixed(2)); }); }
     }),
     sky: () => ({ edge: ['#bfe2fb', '#a6d790'],
       svg: sky('skyK', '#bfe2fb', '#eaf6fd') + `<g data-place="sky"><rect width="800" height="300" fill="transparent"/></g><path d="M0 330 Q200 316 400 326 T800 320 V400 H0Z" fill="#a6d790"/>`,
