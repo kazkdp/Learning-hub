@@ -69,9 +69,6 @@ html[data-ruler="1"] .ruler.is-on { display: block; }
   box-shadow: inset 0 1.5px 0 #FFFCF04D, 0 4px 0 #24475C, 2px 8px 9px #4A341C42; }
 #reader .big:active { transform: translateY(3px); }
 #reader .big.quiet { background-color: #F0DFBF; color: #1B2028; box-shadow: inset 0 1.5px 0 #FFFCF099, 0 4px 0 #CFB98F, 2px 8px 9px #4A341C42; }
-.pick { display: inline-flex; gap: 4px; border-radius: 14px; background: #E9DEC8; padding: 5px; box-shadow: inset 2px 3px 6px #4A341C59; }
-#reader .pick button { min-height: 48px; padding: 0 18px; border-radius: 10px; color: #1B2028; font-size: 17px; }
-#reader .pick button[aria-pressed="true"] { background: #FFFBF0; font-weight: 700; box-shadow: 0 2px 0 #CDB68C, 1px 4px 6px #4A341C4D; }
 
 /* Talk about it */
 .order { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }

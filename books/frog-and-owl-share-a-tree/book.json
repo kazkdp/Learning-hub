@@ -1,0 +1,1861 @@
+{
+  "id": "frog-and-owl-share-a-tree",
+  "title": "Frog and Owl Share a Tree",
+  "band": "y3",
+  "pageCount": 10,
+  "topic": "Poems and plays",
+  "cloth": "lavender",
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "voices": {
+    "Owl": "en-GB-Chirp3-HD-Algenib",
+    "Frog": "en-GB-Chirp3-HD-Puck"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "image": "art/p01.webp",
+      "layout": "right",
+      "audio": "audio/p01.mp3",
+      "text": "Owl: What a beautiful night. The moon is out. Everything is quiet.\nFrog: CROAK!\nOwl: Everything was quiet.",
+      "words": [
+        {
+          "t": "What",
+          "k": "what",
+          "by": "Owl",
+          "s": 440,
+          "e": 670
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 670,
+          "e": 720
+        },
+        {
+          "t": "beautiful",
+          "k": "beautiful",
+          "s": 720,
+          "e": 1210
+        },
+        {
+          "t": "night.",
+          "k": "night",
+          "s": 1210,
+          "e": 1580
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 1940,
+          "e": 2100
+        },
+        {
+          "t": "moon",
+          "k": "moon",
+          "s": 2100,
+          "e": 2420
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 2420,
+          "e": 2580
+        },
+        {
+          "t": "out.",
+          "k": "out",
+          "s": 2580,
+          "e": 2910
+        },
+        {
+          "t": "Everything",
+          "k": "everything",
+          "s": 3120,
+          "e": 3700
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 3700,
+          "e": 3840
+        },
+        {
+          "t": "quiet.",
+          "k": "quiet",
+          "s": 3840,
+          "e": 4410
+        },
+        {
+          "t": "CROAK!",
+          "k": "croak",
+          "by": "Frog",
+          "s": 4990,
+          "e": 5590
+        },
+        {
+          "t": "Everything",
+          "k": "everything",
+          "by": "Owl",
+          "s": 6180,
+          "e": 6570
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 6570,
+          "e": 6720
+        },
+        {
+          "t": "quiet.",
+          "k": "quiet",
+          "s": 6720,
+          "e": 7420
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "image": "art/p02.webp",
+      "layout": "left",
+      "audio": "audio/p02.mp3",
+      "text": "Frog: Hello! I am Frog. I have moved into the puddle under your tree.\nOwl: Oh. How long will you be staying?\nFrog: For ever!\nOwl: Oh.",
+      "words": [
+        {
+          "t": "Hello!",
+          "k": "hello",
+          "by": "Frog",
+          "s": 250,
+          "e": 1070
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 1400,
+          "e": 1540
+        },
+        {
+          "t": "am",
+          "k": "am",
+          "s": 1540,
+          "e": 1680
+        },
+        {
+          "t": "Frog.",
+          "k": "frog",
+          "s": 1680,
+          "e": 2130
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 2440,
+          "e": 2540
+        },
+        {
+          "t": "have",
+          "k": "have",
+          "s": 2540,
+          "e": 2670
+        },
+        {
+          "t": "moved",
+          "k": "moved",
+          "s": 2670,
+          "e": 2940
+        },
+        {
+          "t": "into",
+          "k": "into",
+          "s": 2940,
+          "e": 3120
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3120,
+          "e": 3200
+        },
+        {
+          "t": "puddle",
+          "k": "puddle",
+          "s": 3200,
+          "e": 3550
+        },
+        {
+          "t": "under",
+          "k": "under",
+          "s": 3550,
+          "e": 3770
+        },
+        {
+          "t": "your",
+          "k": "your",
+          "s": 3770,
+          "e": 3960
+        },
+        {
+          "t": "tree.",
+          "k": "tree",
+          "s": 3960,
+          "e": 4400
+        },
+        {
+          "t": "Oh.",
+          "k": "oh",
+          "by": "Owl",
+          "s": 5180,
+          "e": 5690
+        },
+        {
+          "t": "How",
+          "k": "how",
+          "s": 6460,
+          "e": 6590
+        },
+        {
+          "t": "long",
+          "k": "long",
+          "s": 6590,
+          "e": 6850
+        },
+        {
+          "t": "will",
+          "k": "will",
+          "s": 6850,
+          "e": 6960
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 6960,
+          "e": 7060
+        },
+        {
+          "t": "be",
+          "k": "be",
+          "s": 7060,
+          "e": 7160
+        },
+        {
+          "t": "staying?",
+          "k": "staying",
+          "s": 7160,
+          "e": 7790
+        },
+        {
+          "t": "For",
+          "k": "for",
+          "by": "Frog",
+          "s": 8380,
+          "e": 8620
+        },
+        {
+          "t": "ever!",
+          "k": "ever",
+          "s": 8620,
+          "e": 8900
+        },
+        {
+          "t": "Oh.",
+          "k": "oh",
+          "by": "Owl",
+          "s": 9940,
+          "e": 10370
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "image": "art/p03.webp",
+      "layout": "inset-right",
+      "audio": "audio/p03.mp3",
+      "text": "Frog: Would you like to hear my song?\nOwl: Is it long?\nFrog: It has forty verses.\nOwl: Is it loud?\nFrog: Only the croaking parts.\nOwl: Which parts are croaking?\nFrog: All of them.",
+      "words": [
+        {
+          "t": "Would",
+          "k": "would",
+          "by": "Frog",
+          "s": 200,
+          "e": 340
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 340,
+          "e": 450
+        },
+        {
+          "t": "like",
+          "k": "like",
+          "s": 450,
+          "e": 660
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 660,
+          "e": 770
+        },
+        {
+          "t": "hear",
+          "k": "hear",
+          "s": 770,
+          "e": 930
+        },
+        {
+          "t": "my",
+          "k": "my",
+          "s": 930,
+          "e": 1090
+        },
+        {
+          "t": "song?",
+          "k": "song",
+          "s": 1090,
+          "e": 1550
+        },
+        {
+          "t": "Is",
+          "k": "is",
+          "by": "Owl",
+          "s": 2360,
+          "e": 2520
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 2520,
+          "e": 2600
+        },
+        {
+          "t": "long?",
+          "k": "long",
+          "s": 2600,
+          "e": 3070
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "by": "Frog",
+          "s": 3520,
+          "e": 3610
+        },
+        {
+          "t": "has",
+          "k": "has",
+          "s": 3610,
+          "e": 3830
+        },
+        {
+          "t": "forty",
+          "k": "forty",
+          "s": 3830,
+          "e": 4230
+        },
+        {
+          "t": "verses.",
+          "k": "verses",
+          "s": 4230,
+          "e": 4860
+        },
+        {
+          "t": "Is",
+          "k": "is",
+          "by": "Owl",
+          "s": 5600,
+          "e": 5770
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 5770,
+          "e": 5870
+        },
+        {
+          "t": "loud?",
+          "k": "loud",
+          "s": 5870,
+          "e": 6400
+        },
+        {
+          "t": "Only",
+          "k": "only",
+          "by": "Frog",
+          "s": 7090,
+          "e": 7320
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7320,
+          "e": 7390
+        },
+        {
+          "t": "croaking",
+          "k": "croaking",
+          "s": 7390,
+          "e": 7820
+        },
+        {
+          "t": "parts.",
+          "k": "parts",
+          "s": 7820,
+          "e": 8330
+        },
+        {
+          "t": "Which",
+          "k": "which",
+          "by": "Owl",
+          "s": 9090,
+          "e": 9310
+        },
+        {
+          "t": "parts",
+          "k": "parts",
+          "s": 9310,
+          "e": 9740
+        },
+        {
+          "t": "are",
+          "k": "are",
+          "s": 9740,
+          "e": 9780
+        },
+        {
+          "t": "croaking?",
+          "k": "croaking",
+          "s": 9780,
+          "e": 10420
+        },
+        {
+          "t": "All",
+          "k": "all",
+          "by": "Frog",
+          "s": 11400,
+          "e": 11610
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 11610,
+          "e": 11710
+        },
+        {
+          "t": "them.",
+          "k": "them",
+          "s": 11710,
+          "e": 12100
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "image": "art/p04.webp",
+      "layout": "right",
+      "audio": "audio/p04.mp3",
+      "text": "Owl: Frog, I need quiet at night. I listen for tiny sounds. That is how I find my supper.\nFrog: Oh dear. I need to sing at night. That is how I find my friends.",
+      "words": [
+        {
+          "t": "Frog,",
+          "k": "frog",
+          "by": "Owl",
+          "s": 0,
+          "e": 540
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 850,
+          "e": 970
+        },
+        {
+          "t": "need",
+          "k": "need",
+          "s": 970,
+          "e": 1220
+        },
+        {
+          "t": "quiet",
+          "k": "quiet",
+          "s": 1220,
+          "e": 1660
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 1660,
+          "e": 1780
+        },
+        {
+          "t": "night.",
+          "k": "night",
+          "s": 1780,
+          "e": 2190
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 2440,
+          "e": 2530
+        },
+        {
+          "t": "listen",
+          "k": "listen",
+          "s": 2530,
+          "e": 2850
+        },
+        {
+          "t": "for",
+          "k": "for",
+          "s": 2850,
+          "e": 2960
+        },
+        {
+          "t": "tiny",
+          "k": "tiny",
+          "s": 2960,
+          "e": 3320
+        },
+        {
+          "t": "sounds.",
+          "k": "sounds",
+          "s": 3320,
+          "e": 3870
+        },
+        {
+          "t": "That",
+          "k": "that",
+          "s": 4100,
+          "e": 4410
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 4410,
+          "e": 4540
+        },
+        {
+          "t": "how",
+          "k": "how",
+          "s": 4540,
+          "e": 4740
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 4740,
+          "e": 4810
+        },
+        {
+          "t": "find",
+          "k": "find",
+          "s": 4810,
+          "e": 5130
+        },
+        {
+          "t": "my",
+          "k": "my",
+          "s": 5130,
+          "e": 5280
+        },
+        {
+          "t": "supper.",
+          "k": "supper",
+          "s": 5280,
+          "e": 5710
+        },
+        {
+          "t": "Oh",
+          "k": "oh",
+          "by": "Frog",
+          "s": 6630,
+          "e": 6790
+        },
+        {
+          "t": "dear.",
+          "k": "dear",
+          "s": 6790,
+          "e": 7120
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 7560,
+          "e": 7680
+        },
+        {
+          "t": "need",
+          "k": "need",
+          "s": 7680,
+          "e": 7920
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 7920,
+          "e": 8020
+        },
+        {
+          "t": "sing",
+          "k": "sing",
+          "s": 8020,
+          "e": 8270
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 8270,
+          "e": 8330
+        },
+        {
+          "t": "night.",
+          "k": "night",
+          "s": 8330,
+          "e": 8720
+        },
+        {
+          "t": "That",
+          "k": "that",
+          "s": 8950,
+          "e": 9140
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 9140,
+          "e": 9250
+        },
+        {
+          "t": "how",
+          "k": "how",
+          "s": 9250,
+          "e": 9440
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 9440,
+          "e": 9510
+        },
+        {
+          "t": "find",
+          "k": "find",
+          "s": 9510,
+          "e": 9810
+        },
+        {
+          "t": "my",
+          "k": "my",
+          "s": 9810,
+          "e": 9950
+        },
+        {
+          "t": "friends.",
+          "k": "friends",
+          "s": 9950,
+          "e": 10470
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "image": "art/p05.webp",
+      "layout": "left",
+      "audio": "audio/p05.mp3",
+      "text": "Owl: I could move to another tree.\nFrog: But this is your tree. I could stop singing.\nOwl: But that is your song.\nFrog: This is a hard one.\nOwl: It is.",
+      "words": [
+        {
+          "t": "I",
+          "k": "i",
+          "by": "Owl",
+          "s": 370,
+          "e": 480
+        },
+        {
+          "t": "could",
+          "k": "could",
+          "s": 480,
+          "e": 680
+        },
+        {
+          "t": "move",
+          "k": "move",
+          "s": 680,
+          "e": 1050
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 1050,
+          "e": 1240
+        },
+        {
+          "t": "another",
+          "k": "another",
+          "s": 1240,
+          "e": 1540
+        },
+        {
+          "t": "tree.",
+          "k": "tree",
+          "s": 1540,
+          "e": 2020
+        },
+        {
+          "t": "But",
+          "k": "but",
+          "by": "Frog",
+          "s": 2540,
+          "e": 2670
+        },
+        {
+          "t": "this",
+          "k": "this",
+          "s": 2670,
+          "e": 2850
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 2850,
+          "e": 2960
+        },
+        {
+          "t": "your",
+          "k": "your",
+          "s": 2960,
+          "e": 3100
+        },
+        {
+          "t": "tree.",
+          "k": "tree",
+          "s": 3100,
+          "e": 3460
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 3460,
+          "e": 3620
+        },
+        {
+          "t": "could",
+          "k": "could",
+          "s": 3620,
+          "e": 3790
+        },
+        {
+          "t": "stop",
+          "k": "stop",
+          "s": 3790,
+          "e": 4070
+        },
+        {
+          "t": "singing.",
+          "k": "singing",
+          "s": 4070,
+          "e": 4530
+        },
+        {
+          "t": "But",
+          "k": "but",
+          "by": "Owl",
+          "s": 5580,
+          "e": 5750
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 5750,
+          "e": 5940
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 5940,
+          "e": 6090
+        },
+        {
+          "t": "your",
+          "k": "your",
+          "s": 6090,
+          "e": 6280
+        },
+        {
+          "t": "song.",
+          "k": "song",
+          "s": 6280,
+          "e": 6850
+        },
+        {
+          "t": "This",
+          "k": "this",
+          "by": "Frog",
+          "s": 7290,
+          "e": 7440
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 7440,
+          "e": 7540
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 7540,
+          "e": 7580
+        },
+        {
+          "t": "hard",
+          "k": "hard",
+          "s": 7580,
+          "e": 7860
+        },
+        {
+          "t": "one.",
+          "k": "one",
+          "s": 7860,
+          "e": 8110
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "by": "Owl",
+          "s": 9220,
+          "e": 9440
+        },
+        {
+          "t": "is.",
+          "k": "is",
+          "s": 9440,
+          "e": 9850
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "image": "art/p06.webp",
+      "layout": "inset",
+      "audio": "audio/p06.mp3",
+      "text": "Frog: What if I sing very, very quietly?\nOwl: Try it.\nFrog: Croak.\nOwl: I can still hear it.\nFrog: That was me breathing.",
+      "words": [
+        {
+          "t": "What",
+          "k": "what",
+          "by": "Frog",
+          "s": 0,
+          "e": 230
+        },
+        {
+          "t": "if",
+          "k": "if",
+          "s": 230,
+          "e": 360
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 360,
+          "e": 480
+        },
+        {
+          "t": "sing",
+          "k": "sing",
+          "s": 480,
+          "e": 880
+        },
+        {
+          "t": "very,",
+          "k": "very",
+          "s": 880,
+          "e": 1220
+        },
+        {
+          "t": "very",
+          "k": "very",
+          "s": 1220,
+          "e": 1510
+        },
+        {
+          "t": "quietly?",
+          "k": "quietly",
+          "s": 1510,
+          "e": 2210
+        },
+        {
+          "t": "Try",
+          "k": "try",
+          "by": "Owl",
+          "s": 3330,
+          "e": 3560
+        },
+        {
+          "t": "it.",
+          "k": "it",
+          "s": 3560,
+          "e": 3870
+        },
+        {
+          "t": "Croak.",
+          "k": "croak",
+          "by": "Frog",
+          "s": 4390,
+          "e": 4940
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "by": "Owl",
+          "s": 5740,
+          "e": 5890
+        },
+        {
+          "t": "can",
+          "k": "can",
+          "s": 5890,
+          "e": 6070
+        },
+        {
+          "t": "still",
+          "k": "still",
+          "s": 6070,
+          "e": 6360
+        },
+        {
+          "t": "hear",
+          "k": "hear",
+          "s": 6360,
+          "e": 6630
+        },
+        {
+          "t": "it.",
+          "k": "it",
+          "s": 6630,
+          "e": 6840
+        },
+        {
+          "t": "That",
+          "k": "that",
+          "by": "Frog",
+          "s": 7300,
+          "e": 7430
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 7430,
+          "e": 7580
+        },
+        {
+          "t": "me",
+          "k": "me",
+          "s": 7580,
+          "e": 7720
+        },
+        {
+          "t": "breathing.",
+          "k": "breathing",
+          "s": 7720,
+          "e": 8280
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "image": "art/p07.webp",
+      "layout": "right",
+      "audio": "audio/p07.mp3",
+      "text": "Owl: When do your friends come out?\nFrog: When it gets dark. When does your supper come out?\nOwl: Later. When the moon is over the hill.\nFrog: Say that again!\nOwl: When the moon is over the hill.",
+      "words": [
+        {
+          "t": "When",
+          "k": "when",
+          "by": "Owl",
+          "s": 110,
+          "e": 360
+        },
+        {
+          "t": "do",
+          "k": "do",
+          "s": 360,
+          "e": 450
+        },
+        {
+          "t": "your",
+          "k": "your",
+          "s": 450,
+          "e": 580
+        },
+        {
+          "t": "friends",
+          "k": "friends",
+          "s": 580,
+          "e": 930
+        },
+        {
+          "t": "come",
+          "k": "come",
+          "s": 930,
+          "e": 1130
+        },
+        {
+          "t": "out?",
+          "k": "out",
+          "s": 1130,
+          "e": 1460
+        },
+        {
+          "t": "When",
+          "k": "when",
+          "by": "Frog",
+          "s": 1830,
+          "e": 1970
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 1970,
+          "e": 2040
+        },
+        {
+          "t": "gets",
+          "k": "gets",
+          "s": 2040,
+          "e": 2350
+        },
+        {
+          "t": "dark.",
+          "k": "dark",
+          "s": 2350,
+          "e": 2780
+        },
+        {
+          "t": "When",
+          "k": "when",
+          "s": 3920,
+          "e": 4220
+        },
+        {
+          "t": "does",
+          "k": "does",
+          "s": 4220,
+          "e": 4400
+        },
+        {
+          "t": "your",
+          "k": "your",
+          "s": 4400,
+          "e": 4540
+        },
+        {
+          "t": "supper",
+          "k": "supper",
+          "s": 4540,
+          "e": 4830
+        },
+        {
+          "t": "come",
+          "k": "come",
+          "s": 4830,
+          "e": 5040
+        },
+        {
+          "t": "out?",
+          "k": "out",
+          "s": 5040,
+          "e": 5290
+        },
+        {
+          "t": "Later.",
+          "k": "later",
+          "by": "Owl",
+          "s": 6360,
+          "e": 6920
+        },
+        {
+          "t": "When",
+          "k": "when",
+          "s": 7620,
+          "e": 7770
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7770,
+          "e": 7830
+        },
+        {
+          "t": "moon",
+          "k": "moon",
+          "s": 7830,
+          "e": 8130
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 8130,
+          "e": 8260
+        },
+        {
+          "t": "over",
+          "k": "over",
+          "s": 8260,
+          "e": 8460
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8460,
+          "e": 8570
+        },
+        {
+          "t": "hill.",
+          "k": "hill",
+          "s": 8570,
+          "e": 8890
+        },
+        {
+          "t": "Say",
+          "k": "say",
+          "by": "Frog",
+          "s": 9290,
+          "e": 9470
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 9470,
+          "e": 9670
+        },
+        {
+          "t": "again!",
+          "k": "again",
+          "s": 9670,
+          "e": 10030
+        },
+        {
+          "t": "When",
+          "k": "when",
+          "by": "Owl",
+          "s": 10410,
+          "e": 10770
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 10770,
+          "e": 10840
+        },
+        {
+          "t": "moon",
+          "k": "moon",
+          "s": 10840,
+          "e": 11210
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 11210,
+          "e": 11450
+        },
+        {
+          "t": "over",
+          "k": "over",
+          "s": 11450,
+          "e": 11660
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 11660,
+          "e": 11790
+        },
+        {
+          "t": "hill.",
+          "k": "hill",
+          "s": 11790,
+          "e": 12160
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "image": "art/p08.webp",
+      "layout": "left",
+      "audio": "audio/p08.mp3",
+      "text": "Frog: So I could sing first.\nOwl: And I could sleep a little longer.\nFrog: Then the moon gets to the hill.\nOwl: And you stop.\nFrog: And you listen.\nOwl: Frog, that is clever.\nFrog: We are both clever. You said the moon part.",
+      "words": [
+        {
+          "t": "So",
+          "k": "so",
+          "by": "Frog",
+          "s": 210,
+          "e": 460
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 460,
+          "e": 540
+        },
+        {
+          "t": "could",
+          "k": "could",
+          "s": 540,
+          "e": 700
+        },
+        {
+          "t": "sing",
+          "k": "sing",
+          "s": 700,
+          "e": 940
+        },
+        {
+          "t": "first.",
+          "k": "first",
+          "s": 940,
+          "e": 1490
+        },
+        {
+          "t": "And",
+          "k": "and",
+          "by": "Owl",
+          "s": 2440,
+          "e": 2600
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 2600,
+          "e": 2690
+        },
+        {
+          "t": "could",
+          "k": "could",
+          "s": 2690,
+          "e": 2850
+        },
+        {
+          "t": "sleep",
+          "k": "sleep",
+          "s": 2850,
+          "e": 3220
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3220,
+          "e": 3280
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 3280,
+          "e": 3510
+        },
+        {
+          "t": "longer.",
+          "k": "longer",
+          "s": 3510,
+          "e": 3970
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "by": "Frog",
+          "s": 4510,
+          "e": 4670
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4670,
+          "e": 4750
+        },
+        {
+          "t": "moon",
+          "k": "moon",
+          "s": 4750,
+          "e": 5090
+        },
+        {
+          "t": "gets",
+          "k": "gets",
+          "s": 5090,
+          "e": 5340
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 5340,
+          "e": 5450
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5450,
+          "e": 5540
+        },
+        {
+          "t": "hill.",
+          "k": "hill",
+          "s": 5540,
+          "e": 5880
+        },
+        {
+          "t": "And",
+          "k": "and",
+          "by": "Owl",
+          "s": 7120,
+          "e": 7290
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 7290,
+          "e": 7410
+        },
+        {
+          "t": "stop.",
+          "k": "stop",
+          "s": 7410,
+          "e": 7940
+        },
+        {
+          "t": "And",
+          "k": "and",
+          "by": "Frog",
+          "s": 8960,
+          "e": 9130
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 9130,
+          "e": 9240
+        },
+        {
+          "t": "listen.",
+          "k": "listen",
+          "s": 9240,
+          "e": 9670
+        },
+        {
+          "t": "Frog,",
+          "k": "frog",
+          "by": "Owl",
+          "s": 10240,
+          "e": 10730
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 10960,
+          "e": 11150
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 11150,
+          "e": 11310
+        },
+        {
+          "t": "clever.",
+          "k": "clever",
+          "s": 11310,
+          "e": 11740
+        },
+        {
+          "t": "We",
+          "k": "we",
+          "by": "Frog",
+          "s": 12200,
+          "e": 12380
+        },
+        {
+          "t": "are",
+          "k": "are",
+          "s": 12380,
+          "e": 12500
+        },
+        {
+          "t": "both",
+          "k": "both",
+          "s": 12500,
+          "e": 12830
+        },
+        {
+          "t": "clever.",
+          "k": "clever",
+          "s": 12830,
+          "e": 13340
+        },
+        {
+          "t": "You",
+          "k": "you",
+          "s": 13630,
+          "e": 13760
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 13760,
+          "e": 14000
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 14000,
+          "e": 14070
+        },
+        {
+          "t": "moon",
+          "k": "moon",
+          "s": 14070,
+          "e": 14370
+        },
+        {
+          "t": "part.",
+          "k": "part",
+          "s": 14370,
+          "e": 14730
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "image": "art/p09.webp",
+      "layout": "inset-right",
+      "audio": "audio/p09.mp3",
+      "text": "Owl: It is dark, Frog. You may begin.\nFrog: CROAK! CROAK! Oh! Owl, you are still here.\nOwl: I woke up early. I wanted to hear verse one.\nFrog: Did you like it?\nOwl: It was very loud.\nFrog: Thank you!",
+      "words": [
+        {
+          "t": "It",
+          "k": "it",
+          "by": "Owl",
+          "s": 840,
+          "e": 980
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 980,
+          "e": 1140
+        },
+        {
+          "t": "dark,",
+          "k": "dark",
+          "s": 1140,
+          "e": 1480
+        },
+        {
+          "t": "Frog.",
+          "k": "frog",
+          "s": 1480,
+          "e": 1910
+        },
+        {
+          "t": "You",
+          "k": "you",
+          "s": 2520,
+          "e": 2620
+        },
+        {
+          "t": "may",
+          "k": "may",
+          "s": 2620,
+          "e": 2780
+        },
+        {
+          "t": "begin.",
+          "k": "begin",
+          "s": 2780,
+          "e": 3260
+        },
+        {
+          "t": "CROAK!",
+          "k": "croak",
+          "by": "Frog",
+          "s": 3630,
+          "e": 4110
+        },
+        {
+          "t": "CROAK!",
+          "k": "croak",
+          "s": 4110,
+          "e": 4520
+        },
+        {
+          "t": "Oh!",
+          "k": "oh",
+          "s": 4740,
+          "e": 5010
+        },
+        {
+          "t": "Owl,",
+          "k": "owl",
+          "s": 5270,
+          "e": 5700
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 5940,
+          "e": 6090
+        },
+        {
+          "t": "are",
+          "k": "are",
+          "s": 6090,
+          "e": 6210
+        },
+        {
+          "t": "still",
+          "k": "still",
+          "s": 6210,
+          "e": 6520
+        },
+        {
+          "t": "here.",
+          "k": "here",
+          "s": 6520,
+          "e": 6750
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "by": "Owl",
+          "s": 7890,
+          "e": 7960
+        },
+        {
+          "t": "woke",
+          "k": "woke",
+          "s": 7960,
+          "e": 8230
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 8230,
+          "e": 8430
+        },
+        {
+          "t": "early.",
+          "k": "early",
+          "s": 8430,
+          "e": 8800
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 8800,
+          "e": 8870
+        },
+        {
+          "t": "wanted",
+          "k": "wanted",
+          "s": 9150,
+          "e": 9480
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 9480,
+          "e": 9570
+        },
+        {
+          "t": "hear",
+          "k": "hear",
+          "s": 9570,
+          "e": 9800
+        },
+        {
+          "t": "verse",
+          "k": "verse",
+          "s": 9800,
+          "e": 10020
+        },
+        {
+          "t": "one.",
+          "k": "one",
+          "s": 10020,
+          "e": 10420
+        },
+        {
+          "t": "Did",
+          "k": "did",
+          "by": "Frog",
+          "s": 10870,
+          "e": 10990
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 10990,
+          "e": 11110
+        },
+        {
+          "t": "like",
+          "k": "like",
+          "s": 11110,
+          "e": 11350
+        },
+        {
+          "t": "it?",
+          "k": "it",
+          "s": 11350,
+          "e": 11620
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "by": "Owl",
+          "s": 12320,
+          "e": 12420
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 12420,
+          "e": 12570
+        },
+        {
+          "t": "very",
+          "k": "very",
+          "s": 12570,
+          "e": 12790
+        },
+        {
+          "t": "loud.",
+          "k": "loud",
+          "s": 12790,
+          "e": 13290
+        },
+        {
+          "t": "Thank",
+          "k": "thank",
+          "by": "Frog",
+          "s": 13680,
+          "e": 14000
+        },
+        {
+          "t": "you!",
+          "k": "you",
+          "s": 14000,
+          "e": 14230
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "image": "art/p10.webp",
+      "layout": "right",
+      "audio": "audio/p10.mp3",
+      "text": "Frog: Look, Owl. The moon is over the hill.\nOwl: So it is.\nFrog: Good night, Owl.\nOwl: Good night, Frog.\nFrog: Owl?\nOwl: Yes, Frog?\nFrog: It is nice and quiet, isn't it?\nOwl: It was, Frog. It was.",
+      "words": [
+        {
+          "t": "Look,",
+          "k": "look",
+          "by": "Frog",
+          "s": 0,
+          "e": 260
+        },
+        {
+          "t": "Owl.",
+          "k": "owl",
+          "s": 260,
+          "e": 630
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 820,
+          "e": 910
+        },
+        {
+          "t": "moon",
+          "k": "moon",
+          "s": 910,
+          "e": 1290
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 1290,
+          "e": 1440
+        },
+        {
+          "t": "over",
+          "k": "over",
+          "s": 1440,
+          "e": 1620
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1620,
+          "e": 1710
+        },
+        {
+          "t": "hill.",
+          "k": "hill",
+          "s": 1710,
+          "e": 2070
+        },
+        {
+          "t": "So",
+          "k": "so",
+          "by": "Owl",
+          "s": 3030,
+          "e": 3330
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 3330,
+          "e": 3440
+        },
+        {
+          "t": "is.",
+          "k": "is",
+          "s": 3440,
+          "e": 3870
+        },
+        {
+          "t": "Good",
+          "k": "good",
+          "by": "Frog",
+          "s": 4750,
+          "e": 4930
+        },
+        {
+          "t": "night,",
+          "k": "night",
+          "s": 4930,
+          "e": 5140
+        },
+        {
+          "t": "Owl.",
+          "k": "owl",
+          "s": 5140,
+          "e": 5490
+        },
+        {
+          "t": "Good",
+          "k": "good",
+          "by": "Owl",
+          "s": 6770,
+          "e": 6930
+        },
+        {
+          "t": "night,",
+          "k": "night",
+          "s": 6930,
+          "e": 7200
+        },
+        {
+          "t": "Frog.",
+          "k": "frog",
+          "s": 7200,
+          "e": 7600
+        },
+        {
+          "t": "Owl?",
+          "k": "owl",
+          "by": "Frog",
+          "s": 8670,
+          "e": 9120
+        },
+        {
+          "t": "Yes,",
+          "k": "yes",
+          "by": "Owl",
+          "s": 9930,
+          "e": 10290
+        },
+        {
+          "t": "Frog?",
+          "k": "frog",
+          "s": 10290,
+          "e": 10730
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "by": "Frog",
+          "s": 11470,
+          "e": 11680
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 11680,
+          "e": 11840
+        },
+        {
+          "t": "nice",
+          "k": "nice",
+          "s": 11840,
+          "e": 12100
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 12100,
+          "e": 12190
+        },
+        {
+          "t": "quiet,",
+          "k": "quiet",
+          "s": 12190,
+          "e": 12550
+        },
+        {
+          "t": "isn't",
+          "k": "isn't",
+          "s": 12550,
+          "e": 12800
+        },
+        {
+          "t": "it?",
+          "k": "it",
+          "s": 12800,
+          "e": 13000
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "by": "Owl",
+          "s": 13690,
+          "e": 13800
+        },
+        {
+          "t": "was,",
+          "k": "was",
+          "s": 13800,
+          "e": 14190
+        },
+        {
+          "t": "Frog.",
+          "k": "frog",
+          "s": 14190,
+          "e": 14600
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 15070,
+          "e": 15160
+        },
+        {
+          "t": "was.",
+          "k": "was",
+          "s": 15160,
+          "e": 15650
+        }
+      ]
+    }
+  ]
+}

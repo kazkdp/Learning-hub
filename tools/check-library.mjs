@@ -112,7 +112,7 @@ if (hasWordsMap) {
   }
 }
 
-// The recording and the timed words of a page, or of its easier version.
+// The recording and the timed words of a page.
 function checkWords(p, prefix, id) {
   if (typeof p.audio !== 'string' || !p.audio.trim()) {
     problems.push(`${prefix}: missing audio path`);
@@ -242,13 +242,11 @@ if (hasCatalog) {
         let kb = checkPicture(coverPath);
         for (const p of book.pages) {
           if (p?.image) kb += checkPicture(join('books', id, p.image));
-          for (const said of [p, p?.easy]) if (said?.audio) kb += checkSize(join('books', id, said.audio), 'page');
+          if (p?.audio) kb += checkSize(join('books', id, p.audio), 'page');
         }
         if (kb > MAX_KB.book) problems.push(`books/${id} is ${(kb / 1000).toFixed(1)} MB; the most for a book is ${MAX_KB.book / 1000} MB`);
         const withLayout = book.pages.filter((p) => p && p.layout !== undefined).length;      // none at all is an older book: the reader takes turns, left and right
         if (withLayout && withLayout !== book.pages.length) problems.push(`${bookPath}: every page needs a layout, or none`);
-        const withEasy = book.pages.filter((p) => p && p.easy).length;
-        if (withEasy && withEasy !== book.pages.length) problems.push(`${bookPath}: every page needs easier words, or none`);
 
         book.pages.forEach((p, idx) => {
           const prefix = `${bookPath} page ${idx + 1}`;
@@ -266,7 +264,6 @@ if (hasCatalog) {
           }
           if (p.layout !== undefined && !LAYOUTS.has(p.layout)) problems.push(`${prefix}: "${p.layout}" is not a layout (${[...LAYOUTS].join(', ')})`);
           checkWords(p, prefix, id);
-          if (p.easy) checkWords(p.easy, `${prefix} (easier words)`, id);
         });
       }
     }

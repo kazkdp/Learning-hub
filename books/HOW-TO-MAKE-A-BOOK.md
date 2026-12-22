@@ -45,7 +45,6 @@ Make one book at a time.
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": ["It was a cold night.", "He read{read-past} the note.\n\"Oh,\" said Dad."],
   "layouts": ["right", "sky"],
-  "easyPages": ["It was cold.", "He read{read-past} the note."],
   "talk": {
     "order": [2, 6, 10],
     "questions": [{ "ask": "What was different that Saturday?", "right": "No swimming", "wrong": ["No bus", "No hot chocolate"] }]
@@ -62,8 +61,7 @@ Make one book at a time.
 - `topic` is the shelf and `cloth` is the colour of the cover: `LIBRARY-RULES.md` §3 lists both.
 - `coverPage`: the page whose picture is the cover too. Its top third stays plain, because the title is printed there. Choose one that doesn't give the ending away.
 - `pages`: one string for each page. Write numbers as words. `\n` starts a new line, such as when someone else speaks. Up to Year 2 the reader puts every sentence on its own line by itself.
-- `layouts`: one layout name for each page, in order. The easier words use the same ones.
-- `easyPages` (Year 2 and up): the same story in fewer, easier words, one for each page, because both share the pictures.
+- `layouts`: one layout name for each page, in order.
 - `talk`: the two questions at the end of every book. The child chooses whether to do them.
   - `order` is question 1: three pages whose pictures look clearly different and tell the story in order.
   - `questions` holds question 2. It always has three answers to tap, one `right` and two `wrong`. Use page numbers and the answers are those pages' pictures (`"right": 5, "wrong": [3, 7]`), which is best up to Year 1, or use a few words.

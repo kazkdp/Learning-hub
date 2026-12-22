@@ -22,18 +22,6 @@
     "Owl: It is dark, Frog. You may begin.\nFrog: CROAK! CROAK! Oh! Owl, you are still here.\nOwl: I woke up early. I wanted to hear verse one.\nFrog: Did you like it?\nOwl: It was very loud.\nFrog: Thank you!",
     "Frog: Look, Owl. The moon is over the hill.\nOwl: So it is.\nFrog: Good night, Owl.\nOwl: Good night, Frog.\nFrog: Owl?\nOwl: Yes, Frog?\nFrog: It is nice and quiet, isn't it?\nOwl: It was, Frog. It was."
   ],
-  "easyPages": [
-    "Owl: What a quiet night.\nFrog: CROAK!\nOwl: It was quiet.",
-    "Frog: Hello! I live{live-in} in this puddle now.\nOwl: Oh. For how long?\nFrog: For ever!",
-    "Frog: I can sing you my song!\nOwl: Is it loud?\nFrog: Yes!",
-    "Owl: I need quiet. I listen for my supper.\nFrog: I need to sing. I sing to my friends.",
-    "Owl: It is your song.\nFrog: It is your tree.\nOwl: This is hard.",
-    "Frog: I can be quiet. Croak.\nOwl: I can still hear you.",
-    "Owl: My supper comes when the moon is over the hill.\nFrog: My friends come first!",
-    "Frog: So I can sing first.\nOwl: Then you stop.\nFrog: And you listen.\nOwl: Good plan!",
-    "Frog: CROAK! Are you up, Owl?\nOwl: Yes. I wanted to hear your song.",
-    "Frog: The moon is over the hill. Good night, Owl.\nOwl: Good night, Frog."
-  ],
   "talk": {
     "order": [
       1,
@@ -51,7 +39,478 @@
       }
     ]
   },
-  "newWords": {},
+  "newWords": {
+    "beautiful": {
+      "phonics": [
+        "beau",
+        "ti",
+        "ful"
+      ]
+    },
+    "moon": {
+      "phonics": [
+        "m",
+        "oo",
+        "n"
+      ]
+    },
+    "everything": {
+      "phonics": [
+        "eve",
+        "ry",
+        "thing"
+      ]
+    },
+    "quiet": {
+      "phonics": [
+        "qui",
+        "et"
+      ]
+    },
+    "croak": {
+      "phonics": [
+        "c",
+        "r",
+        "oa",
+        "k"
+      ]
+    },
+    "hello": {
+      "phonics": [
+        "hel",
+        "lo"
+      ]
+    },
+    "i": {
+      "phonics": [
+        "I"
+      ]
+    },
+    "am": {
+      "phonics": [
+        "a",
+        "m"
+      ]
+    },
+    "frog": {
+      "phonics": [
+        "f",
+        "r",
+        "o",
+        "g"
+      ]
+    },
+    "have": {
+      "phonics": [
+        "h",
+        "a",
+        "ve"
+      ]
+    },
+    "moved": {
+      "phonics": [
+        "m",
+        "ove",
+        "d"
+      ]
+    },
+    "puddle": {
+      "phonics": [
+        "pud",
+        "dle"
+      ]
+    },
+    "tree": {
+      "phonics": [
+        "t",
+        "r",
+        "ee"
+      ]
+    },
+    "will": {
+      "phonics": [
+        "w",
+        "i",
+        "ll"
+      ]
+    },
+    "be": {
+      "phonics": [
+        "b",
+        "e"
+      ]
+    },
+    "staying": {
+      "phonics": [
+        "stay",
+        "ing"
+      ]
+    },
+    "ever": {
+      "phonics": [
+        "ev",
+        "er"
+      ]
+    },
+    "hear": {
+      "phonics": [
+        "h",
+        "ear"
+      ]
+    },
+    "my": {
+      "phonics": [
+        "m",
+        "y"
+      ]
+    },
+    "song": {
+      "phonics": [
+        "s",
+        "o",
+        "ng"
+      ]
+    },
+    "forty": {
+      "phonics": [
+        "for",
+        "ty"
+      ]
+    },
+    "verses": {
+      "phonics": [
+        "ver",
+        "ses"
+      ]
+    },
+    "loud": {
+      "phonics": [
+        "l",
+        "ou",
+        "d"
+      ]
+    },
+    "only": {
+      "phonics": [
+        "on",
+        "ly"
+      ]
+    },
+    "croaking": {
+      "phonics": [
+        "croak",
+        "ing"
+      ]
+    },
+    "parts": {
+      "phonics": [
+        "p",
+        "ar",
+        "t",
+        "s"
+      ]
+    },
+    "which": {
+      "phonics": [
+        "wh",
+        "i",
+        "ch"
+      ]
+    },
+    "listen": {
+      "phonics": [
+        "lis",
+        "ten"
+      ]
+    },
+    "sounds": {
+      "phonics": [
+        "s",
+        "ou",
+        "n",
+        "d",
+        "s"
+      ]
+    },
+    "find": {
+      "phonics": [
+        "f",
+        "i",
+        "n",
+        "d"
+      ]
+    },
+    "supper": {
+      "phonics": [
+        "sup",
+        "per"
+      ]
+    },
+    "dear": {
+      "phonics": [
+        "d",
+        "ear"
+      ]
+    },
+    "sing": {
+      "phonics": [
+        "s",
+        "i",
+        "ng"
+      ]
+    },
+    "friends": {
+      "phonics": [
+        "f",
+        "r",
+        "ie",
+        "n",
+        "d",
+        "s"
+      ]
+    },
+    "could": {
+      "phonics": [
+        "c",
+        "ould"
+      ]
+    },
+    "stop": {
+      "phonics": [
+        "s",
+        "t",
+        "o",
+        "p"
+      ]
+    },
+    "singing": {
+      "phonics": [
+        "sing",
+        "ing"
+      ]
+    },
+    "hard": {
+      "phonics": [
+        "h",
+        "ar",
+        "d"
+      ]
+    },
+    "quietly": {
+      "phonics": [
+        "qui",
+        "et",
+        "ly"
+      ]
+    },
+    "still": {
+      "phonics": [
+        "s",
+        "t",
+        "i",
+        "ll"
+      ]
+    },
+    "me": {
+      "phonics": [
+        "m",
+        "e"
+      ]
+    },
+    "breathing": {
+      "phonics": [
+        "breath",
+        "ing"
+      ]
+    },
+    "come": {
+      "phonics": [
+        "c",
+        "o",
+        "me"
+      ]
+    },
+    "gets": {
+      "phonics": [
+        "g",
+        "e",
+        "t",
+        "s"
+      ]
+    },
+    "dark": {
+      "phonics": [
+        "d",
+        "ar",
+        "k"
+      ]
+    },
+    "later": {
+      "phonics": [
+        "la",
+        "ter"
+      ]
+    },
+    "over": {
+      "phonics": [
+        "o",
+        "ver"
+      ]
+    },
+    "hill": {
+      "phonics": [
+        "h",
+        "i",
+        "ll"
+      ]
+    },
+    "say": {
+      "phonics": [
+        "s",
+        "ay"
+      ]
+    },
+    "again": {
+      "phonics": [
+        "a",
+        "gain"
+      ]
+    },
+    "sleep": {
+      "phonics": [
+        "s",
+        "l",
+        "ee",
+        "p"
+      ]
+    },
+    "longer": {
+      "phonics": [
+        "long",
+        "er"
+      ]
+    },
+    "clever": {
+      "phonics": [
+        "clev",
+        "er"
+      ]
+    },
+    "we": {
+      "phonics": [
+        "w",
+        "e"
+      ]
+    },
+    "may": {
+      "phonics": [
+        "m",
+        "ay"
+      ]
+    },
+    "begin": {
+      "phonics": [
+        "be",
+        "gin"
+      ]
+    },
+    "owl": {
+      "phonics": [
+        "ow",
+        "l"
+      ]
+    },
+    "here": {
+      "phonics": [
+        "h",
+        "ere"
+      ]
+    },
+    "woke": {
+      "phonics": [
+        "w",
+        "o-e",
+        "k"
+      ]
+    },
+    "up": {
+      "phonics": [
+        "u",
+        "p"
+      ]
+    },
+    "early": {
+      "phonics": [
+        "ear",
+        "ly"
+      ]
+    },
+    "wanted": {
+      "phonics": [
+        "want",
+        "ed"
+      ]
+    },
+    "verse": {
+      "phonics": [
+        "v",
+        "er",
+        "se"
+      ]
+    },
+    "thank": {
+      "phonics": [
+        "th",
+        "a",
+        "n",
+        "k"
+      ]
+    },
+    "yes": {
+      "phonics": [
+        "y",
+        "e",
+        "s"
+      ]
+    },
+    "nice": {
+      "phonics": [
+        "n",
+        "i-e",
+        "ce"
+      ]
+    },
+    "isn't": {
+      "phonics": [
+        "is",
+        "n't"
+      ]
+    },
+    "live-in": {
+      "phonics": [
+        "l",
+        "i",
+        "ve"
+      ],
+      "say": "live"
+    },
+    "comes": {
+      "phonics": [
+        "c",
+        "o",
+        "me",
+        "s"
+      ]
+    },
+    "plan": {
+      "phonics": [
+        "p",
+        "l",
+        "a",
+        "n"
+      ]
+    }
+  },
   "look": "A play for two readers. One old oak at night, the same tree on every page. Owl is a tawny owl with half-closed eyes; he is NOT Ollie, the hub's owl. Frog is small, bright green and always pleased. The moon moves a little further across the sky on every page, until it reaches the hill. Soft watercolour and pencil on cream, few objects, plenty of empty space, no letters or numbers anywhere.",
   "pictures": {
     "p01": "Owl on the branch in moonlight. Only Frog's two eyes show in the puddle.",
@@ -64,5 +523,17 @@
     "p08": "Frog jumping with joy. Owl nearly smiling.",
     "p09": "Frog singing. Owl sits up on his branch, awake, watching him.",
     "p10": "The moon exactly over the hill. Owl on his branch, Frog in his puddle, both peaceful."
-  }
+  },
+  "layouts": [
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "right"
+  ]
 }

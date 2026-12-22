@@ -16,10 +16,9 @@
 
   var book = null, talk = null, base = '', wordsMap = {}, N = 0;
   var at = -1, one = false, turning = false, pageW = 0, pageH = 0, settledAt = 0;
-  var easy = false;          // reading the easier words
   var talking = false;       // upright screens: the end page shows Talk about it
   var finished = false;      // this read-through has been counted
-  var listened = {}, tapped = {}, tappedThisRead = {};
+  var listened = {}, tapped = {};
   var asked = 0, answers = [];   // Talk about it: the question on show, and what has been tapped for each
 
   /* ---------- Small helpers ---------- */
@@ -44,9 +43,7 @@
   function ollie(opts) {
     return window.Ollie && Ollie.still ? '<svg class="ollie" viewBox="-60 -118 120 124" aria-hidden="true">' + Ollie.still(opts) + '</svg>' : '';
   }
-  function hasEasy() { return book.pages.every(function (p) { return p.easy && p.easy.words; }); }
-  /* What page i says: the fuller words, or the easier ones if the book has them and he chose them. */
-  function textOf(i) { var p = book.pages[i - 1]; return easy && p.easy ? p.easy : p; }
+  function textOf(i) { return book.pages[i - 1]; }
 
   /* ---------- What is on each page ---------- */
 
@@ -59,7 +56,7 @@
   var RULER = '<div class="ruler" aria-hidden="true"></div>', STOPS = /[.!?]["'’”]?$/;
   function linesOf(i) {      // each line: { from, to (not included), by }
     var words = textOf(i).words, lines = [];
-    var short = ['eyfs', 'y1', 'y2'].indexOf(book.band) >= 0 || (easy && !words[0].by);
+    var short = ['eyfs', 'y1', 'y2'].indexOf(book.band) >= 0;
     words.forEach(function (w, n) {
       var stop = n > 0 && STOPS.test(words[n - 1].t);
       /* The first sentence is printed larger, so it always has a line of its own. */
@@ -119,7 +116,7 @@
      before the words get smaller than comfortable. One size serves the whole book; the layouts with little room
      (words above or either side of the picture) may be a touch smaller, never larger. */
   var plans = {};
-  function settings() { return [one, easy, Math.round(pageW), Math.round(pageH), document.documentElement.getAttribute('data-spacious')].join('|'); }
+  function settings() { return [one, Math.round(pageW), Math.round(pageH), document.documentElement.getAttribute('data-spacious')].join('|'); }
   function plan() {
     var key = settings();
     if (plans[key]) return plans[key];
@@ -195,9 +192,6 @@
   function titleSpread(copy) {
     return '<div class="spread title" data-format="' + (one ? 'upright' : 'wide') + '"' + (copy ? ' inert aria-hidden="true"' : '') + '>' + windowArt(.3, .85) +
       '<div class="name"><h1>' + esc(book.title) + '</h1><p>' + N + ' pages</p>' +
-      (hasEasy() ? '<div class="pick" role="group" aria-label="Which words?">' +
-        '<button type="button" data-easy="1" aria-pressed="' + easy + '">Fewer words</button>' +
-        '<button type="button" data-easy="" aria-pressed="' + !easy + '">More words</button></div>' : '') +
       '<button type="button" class="big" data-do="next">Start reading</button></div></div>';
   }
 
@@ -361,7 +355,7 @@
     at = to;
     settledAt = Date.now();
     if (at > N) finish();
-    if (at === 0) { finished = false; listened = {}; tappedThisRead = {}; asked = 0; answers = []; talking = false; }
+    if (at === 0) { finished = false; listened = {}; asked = 0; answers = []; talking = false; }
     draw();
   }
 
@@ -465,7 +459,7 @@
     hush();
     lastTap = idx;
     light(idx);
-    if (key) { tapped[key] = (tapped[key] || 0) + 1; tappedThisRead[key] = 1; }
+    if (key) tapped[key] = (tapped[key] || 0) + 1;
     if (second) {
       btn.classList.add('is-help');
       var pill = document.createElement('div'), r = btn.getBoundingClientRect();
@@ -518,12 +512,6 @@
     if (finished) return;
     finished = true;
     save(true);
-    /* More than about 1 word in 10 needed help: next time this kind of book opens at the easier words. */
-    if (hasEasy() && !easy) {
-      var different = {};
-      book.pages.forEach(function (p) { p.words.forEach(function (w) { different[w.k] = 1; }); });
-      if (Object.keys(tappedThisRead).length > Object.keys(different).length / 10) write({ easyWords: true });
-    }
     try { Stars.done({ kind: 'story', storyId: book.id, tried: N, fullSitting: true }); } catch (e) {}
   }
 
@@ -536,7 +524,6 @@
     if (hit('.prev')) return turn(-1);
     if (hit('.say')) return readPage();
     if ((el = hit('.word-btn'))) return tapWord(el);
-    if ((el = hit('[data-easy]'))) { easy = !!el.dataset.easy; write({ easyWords: easy }); return draw(); }
     if (hit('[data-do="again"]')) return arrive(0);
     if (hit('[data-do="talk"]')) { talking = true; return draw(); }
     if (hit('[data-do="untalk"]')) { talking = false; return draw(); }
@@ -631,7 +618,6 @@
     N = book.pages.length;
     bookEl.dataset.book = book.id;
     table(book.cloth || 'sage');
-    easy = hasEasy() && !!saved().easyWords;
     $('#barTitle').textContent = book.title;
     document.title = book.title + ' – Learning Hub';
     draw();

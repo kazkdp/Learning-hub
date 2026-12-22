@@ -193,9 +193,8 @@ def load_story(slug):
         problems.append(f'"cloth" is the colour of the cover: one of {", ".join(sorted(CLOTHS))}')
     voices = story.get('voices') or {}
     problems += [f'"voices": {name} needs a British Chirp 3 HD voice' for name, v in voices.items() if not VOICE_RE.match(v)]
-    full, easier = story.get('pages') or [], story.get('easyPages') or []
-    if easier and len(easier) != len(full):
-        problems.append(f'"easyPages" has {len(easier)} pages and "pages" has {len(full)}: they share the pictures, so they must match')
+    full = story.get('pages') or []
+    story.pop('easyPages', None)       # a second, easier set of words: no longer used (Kas, 22 Dec 2026)
     cover_page = story.get('coverPage')
     if cover_page is not None and cover_page not in range(1, len(full) + 1):
         problems.append('"coverPage" must be the number of one of the pages')
@@ -204,20 +203,19 @@ def load_story(slug):
     if 'layouts' in story:
         problems += layout_problems(story['layouts'], len(full))
     pages = []
-    for kind, texts in (('page', full), ('easy page', easier)):
-        for i, marked in enumerate(texts, 1):
-            try:
-                page = read_page(marked, voices)
-            except BookError as err:
-                problems.append(f'{kind} {i}: {err}')
-                continue
-            for w in page['words']:
-                if re.search(r'\d', w['t']):
-                    problems.append(f'{kind} {i}: write the number "{w["t"]}" as a word')
-                if w['k'] in TWO_WAYS:
-                    problems.append(f'{kind} {i}: "{w["k"]}" can be said two ways; mark it, such as {w["k"]}{{{w["k"]}-past}} '
-                                    f'(see HOW-TO-MAKE-A-BOOK.md)')
-            pages.append({**page, 'n': i, 'easy': kind != 'page', 'name': f'p{i:02d}' + ('-easy' if kind != 'page' else '')})
+    for i, marked in enumerate(full, 1):
+        try:
+            page = read_page(marked, voices)
+        except BookError as err:
+            problems.append(f'page {i}: {err}')
+            continue
+        for w in page['words']:
+            if re.search(r'\d', w['t']):
+                problems.append(f'page {i}: write the number "{w["t"]}" as a word')
+            if w['k'] in TWO_WAYS:
+                problems.append(f'page {i}: "{w["k"]}" can be said two ways; mark it, such as {w["k"]}{{{w["k"]}-past}} '
+                                f'(see HOW-TO-MAKE-A-BOOK.md)')
+        pages.append({**page, 'n': i, 'name': f'p{i:02d}'})
     if problems:
         raise BookError('\n  '.join(['the story needs fixing:'] + problems))
     return folder, story, pages
@@ -477,9 +475,7 @@ def bake(slug, again):
     old_text, old_words = {}, {}
     for n, p in enumerate(old.get('pages', []) if same_voice else [], 1):
         old_text[f'p{n:02d}'] = p['text']
-        old_text[f'p{n:02d}-easy'] = (p.get('easy') or {}).get('text')
         old_words[f'p{n:02d}'] = p['words']
-        old_words[f'p{n:02d}-easy'] = (p.get('easy') or {}).get('words')
 
     def is_done(page):
         return (page['n'] not in again and old_text.get(page['name']) == page['text']
@@ -506,10 +502,7 @@ def bake(slug, again):
             times = word_times(mp3, [w['t'] for w in page['words']])
         said = {'audio': f'audio/{page["name"]}.mp3', 'text': page['text'],
                 'words': [{**w, 's': s, 'e': e} for w, (s, e) in zip(page['words'], times)]}
-        if page['easy']:
-            out_pages[page['n'] - 1]['easy'] = said
-        else:
-            out_pages.append({'page': page['n'], 'image': f'art/p{page["n"]:02d}.webp', 'layout': story['layouts'][page['n'] - 1], **said})
+        out_pages.append({'page': page['n'], 'image': f'art/p{page["n"]:02d}.webp', 'layout': story['layouts'][page['n'] - 1], **said})
     for k in new:
         clip = WORDS_DIR / 'audio' / clip_name(k)
         to_mp3(speak(given[k].get('say', k), WORD_VOICE, key), clip, trim=True)
@@ -555,12 +548,16 @@ def copy_book(slug, source, site):
         raise BookError('\n  '.join(['add the layouts to story.json, then publish again (nothing needs recording again):'] + problems))
     for page, layout in zip(book['pages'], layouts):
         page['layout'] = layout
+        page.pop('easy', None)         # no longer used: one book has one set of words
+    story.pop('easyPages', None)
 
     for old in ('art', 'audio'):
         shutil.rmtree(live / old, ignore_errors=True)
     for pattern in ('story.json', 'cover.webp', 'hero.webp', 'talk.json', 'talk-*.mp3', 'art/*.webp', 'audio/*.mp3'):
         for f in made.glob(pattern):
             to = live / f.relative_to(made)
+            if f.name.endswith('-easy.mp3'):
+                continue
             to.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f, to)
     if story:
@@ -570,7 +567,7 @@ def copy_book(slug, source, site):
     bank_path = site / 'books/_words/words-map.json'
     bank, theirs = load_json(bank_path), load_json(source / 'books/_words/words-map.json')
     for page in book['pages']:
-        for w in page['words'] + (page.get('easy') or {}).get('words', []):
+        for w in page['words']:
             k = w['k']
             if k in bank:
                 continue
@@ -786,7 +783,7 @@ def check(slug):
     folder, story, pages = load_story(slug)
     keys, new, given, problems = survey(folder, story, pages, load_json(WORDS_MAP))
     chars = sum(len(p['text']) for p in pages) + sum(len(k) for k in new)
-    print(f'{story["title"]}: {len(story["pages"])} pages, {sum(len(p["words"]) for p in pages if not p["easy"])} words')
+    print(f'{story["title"]}: {len(story["pages"])} pages, {sum(len(p["words"]) for p in pages)} words')
     print(f'Already recorded: {len(keys) - len(new)} of {len(keys)} different words')
     print(f'New words to record: {", ".join(new) or "none"}')
     print(f'Google voice needed: at most {chars} characters')
