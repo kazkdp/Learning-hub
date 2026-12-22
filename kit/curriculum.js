@@ -512,7 +512,7 @@
       ukCode: 'KS3-M-Calc',
       aet: ['aet-indep', 'aet-pfa', 'aet-learn'],
       homeTip: 'Let him press the prices on a phone calculator while you shop.',
-      summary: 'Learning to use a calculator and to check what it says: a free calculator to try things on, three chapters, and one extra chapter for later. Each chapter has its own ladder and its own line in this report.'
+      summary: 'Learning to use a calculator and to check what it says: three chapters, and one extra chapter for later. Each chapter has its own ladder and its own line in this report.'
     },
     'maths/calculator/keys.html': {
       title: 'Calculator: keys & screen',
