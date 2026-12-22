@@ -67,7 +67,7 @@ Plain static HTML, CSS and JavaScript: no build step, no server, nothing to inst
 - No star counter, score, points, coins, streaks or reward screen of your own, and no sound for winning a star. A calm "Well done!" is fine.
 - Nothing else fixed or sticky at the top of the screen. A full-height layout is `calc(100vh - var(--bar-h))` (the bar's height, kept up to date by stars.js).
 - No `localStorage`, `sessionStorage` or cookies: save with `Stars.save()` / `Stars.load()`, small settings with `Kit.setting(name, value)`.
-- No voice code of your own: `Kit.speak(text, { onend })` uses the hub voice (pre-recorded clips where they exist) and the Sensory Profile's speed. In an app marked `data-voice="ollie"` every spoken line needs a recording: if you add or change one, leave the page working and list the new words in your reply, so Claude can record them (`tools/check-voice.mjs` stops it going live until then).
+- No voice code of your own: `Kit.speak(text, { onend })` uses the hub voice (pre-recorded clips where they exist) and the Sensory Profile's speed. If you add or change a spoken line, note it in `VOICE-TO-RECORD.md` (the guide is `VOICE.md`): the browser's voice says it until it is recorded, so it never holds an app back.
 - No links to other websites, no videos or pictures loaded from other sites, no `alert()`/`confirm()`/`prompt()`.
 - The 👪 button must have `data-grownups`; kit.js makes it open only with a press-and-hold.
 - Sitting length is `Kit.sittingLength()` (5, 8 or 10), not a number of your own.

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /* Learning Hub – bakes a list of lines in the hub's Google voice into one MP3 pack.
    node tools/bake-lines.mjs tools/voice-lines/<game>.json          records only the lines that aren't recorded yet
+   node tools/bake-lines.mjs --all                             does that for every list
    Lines already in the app's own folder are kept as they are; new ones go in a new file; a file nothing uses any more is
-   deleted. To record a line again because it sounds wrong: --again "The line." (tools/check-voice.mjs then checks it all.)
+   deleted. To record a line again because it sounds wrong: --again "The line." (VOICE.md is the whole guide.)
    Each line is recorded ON ITS OWN, so one line can never be cut into the next (that is what went wrong in kit/audio in
    December 2026), and any line whose length can't be right for its words is recorded again.
    The voice: "voice": "en-GB-Chirp3-HD-<Name>" in the list uses Google Cloud's Chirp 3 HD, the books' service (a million
@@ -16,6 +17,10 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 
+if (process.argv[2] === '--all') {
+  for (const f of fs.readdirSync('tools/voice-lines').filter((n) => n.endsWith('.json'))) execFileSync(process.execPath, [process.argv[1], 'tools/voice-lines/' + f], { stdio: 'inherit' });
+  process.exit(0);
+}
 const list = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const option = (name) => { const i = process.argv.indexOf('--' + name); return i > 0 ? process.argv[i + 1] : null; };
 list.voice = option('voice') || list.voice; list.out = option('out') || list.out;

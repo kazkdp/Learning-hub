@@ -6,7 +6,7 @@
 //   - kit/store.js, kit/kit.js and kit/stars.js keep the saved record the same way
 //   - kit/curriculum.js and the games agree (tools/check-curriculum.mjs), the Library is valid (tools/check-library.mjs)
 //   - the rule files only name files that exist (tools/check-docs.mjs)
-//   - every line Ollie says is recorded (tools/check-voice.mjs)
+//   - notes Ollie's lines that have no recording yet (tools/check-voice.mjs); this never fails
 //   - the unit tests pass (tools/test-core.mjs)
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -170,9 +170,9 @@ if (!lib.ok) {
 const docs = run('tools/check-docs.mjs', []);
 if (!docs.ok) problems.push('Rule files check failed:\n' + docs.out.trim());
 
-// 9. Every line Ollie says has a recording
+// 9. Ollie's lines with no recording yet: noted in VOICE-TO-RECORD.md, never a reason not to publish
 const voice = run('tools/check-voice.mjs', []);
-if (!voice.ok) problems.push('Voice check failed:\n' + voice.out.trim());
+if (!voice.ok || /^To record/.test(voice.out)) notes.push(voice.out.trim().split('\n')[0]);
 
 // 10. Unit tests for the shared parts
 const tests = run('--test', ['tools/test-core.mjs']);
