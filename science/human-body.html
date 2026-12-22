@@ -435,6 +435,7 @@
   body[data-calm="true"] .cause-heart .paper-pic { animation: none; }
   @media (prefers-reduced-motion: reduce) { .cause-heart .paper-pic { animation: none; } }
 </style>
+<link rel="stylesheet" href="human-body/paper.css?v=1">
 </head>
 <body data-mode="kid">
 <header class="topbar" id="topbar">
@@ -488,22 +489,23 @@
   <div id="figure" aria-label="The body"></div>
   <div id="cards" class="cards play-only"></div>
   <section class="home home-only" aria-label="My Body chapters">
-    <h1 class="home-title">My Body</h1>
+    <div class="home-pic" id="homePic" aria-hidden="true"></div>
+    <div class="home-words"><h1 class="home-title">My Body</h1>
     <a class="carry-on" id="carryOn" href="?ch=outside"></a>
-    <button type="button" class="topic-btn" id="topicBtn" aria-expanded="false" aria-controls="chapterList" hidden>Pick a topic</button>
+    <button type="button" class="topic-btn" id="topicBtn" aria-expanded="false" aria-controls="chapterList" hidden>Pick a topic</button></div>
     <div class="chapter-list" id="chapterList" hidden></div>
   </section>
   <div class="tip-row play-only">
     <p id="tip" aria-live="polite"></p>
     <div id="demoBanner" class="demo-banner" role="status" aria-live="polite"></div>
     <button type="button" id="turnBtn" class="lh-btn lh-btn--primary big-btn">Your turn &rarr;</button>
-    <button type="button" id="sceneBtn" class="scene-btn" hidden>&#127916; Watch again</button>
+    <button type="button" id="sceneBtn" class="scene-btn" hidden>Watch again</button>
   </div>
   <div id="theatre" aria-label="The body shows you"></div>
 
   <div id="startCard" class="overlay play-only" role="dialog" aria-label="Start">
     <div class="card">
-      <p class="eyebrow">🧍 My Body</p>
+      <p class="eyebrow">My Body</p>
       <h2 id="startTitle">My Body</h2>
       <p>Watch and listen first. Then it’s your turn.</p>
       <button type="button" class="lh-btn lh-btn--primary big-btn" id="startBtn">Start</button>
@@ -565,6 +567,7 @@
 <script src="human-body/scenes-y56.js?v=1"></script>
 <script src="human-body/theatre.js?v=9"></script>
 <script src="human-body/games.js?v=1"></script>
-<script src="human-body/game.js?v=16"></script>
+<script src="human-body/paper.js?v=1"></script>
+<script src="human-body/game.js?v=17"></script>
 </body>
 </html>
