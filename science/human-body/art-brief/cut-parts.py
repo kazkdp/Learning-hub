@@ -155,6 +155,14 @@ def cut(view, spec):
         piece = Image.new('RGBA', alpha.size, (70, 45, 22, 0)); piece.putalpha(shade)
         top = img.crop(bb).convert('RGBA'); top.putalpha(alpha)
         piece.alpha_composite(top)
+        again = next(q for q in spec['parts'] if q['id'] == pid).get('repeat')
+        if again:                                            # the backbone runs on behind the breastbone: its hidden bones are drawn again
+            row = lambda y: round((y - box[1]) * k) - bb[1]
+            y0, y1, (a0, a1) = *map(row, again['fill']), map(row, again['take'])
+            bone, step = piece.crop((0, a0, piece.width, a1)), (y1 - y0) / again['times']
+            piece.paste((0, 0, 0, 0), (0, y0, piece.width, y1))
+            for n in range(again['times']):
+                piece.alpha_composite(bone, (0, round(y0 + n * step)))
         name = f'{view}-{pid}' + ('-l' if half == -1 else '')
         f = OUT / f'{name}.webp'
         piece.save(f, 'WEBP', quality=84, method=6)
@@ -163,6 +171,8 @@ def cut(view, spec):
                              'x': round(box[0] + bb[0] / k, 2), 'y': round(box[1] + bb[1] / k, 2), 'w': round((bb[2] - bb[0]) / k, 2), 'h': round((bb[3] - bb[1]) / k, 2)})
         tint = Image.new('RGB', alpha.size, [(214, 93, 80), (80, 140, 200), (90, 170, 110), (220, 170, 60), (150, 110, 190)][i % 5])
         review.paste(Image.blend(img.crop(bb), tint, .45), bb[:2], alpha)
+    behind = {p['id'] for p in spec['parts'] if p.get('behind')}
+    out['parts'].sort(key=lambda p: p['id'] not in behind)   # (drawn first, under the others)
     for part in spec['parts']:
         out['hits'][part['id']] = [{'p': part['p']}] + ([{'p': mirror(part['p'])}] if part.get('pair') else [])
         xs, ys = [x for x, _ in part['p']], [y for _, y in part['p']]

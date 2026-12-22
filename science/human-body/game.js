@@ -719,6 +719,8 @@
     if (coach.guard) { const g = coach.guard.checkTap(slot); if (!g.allow) return false; }
     return true;
   }
+  // A knee is part of the leg: asked for a leg, a tap on the knee is right.
+  const WITHIN = { knee: 'leg', thigh: 'leg', shin: 'leg', calf: 'leg', elbow: 'arm' };
   function onFigureTap(e) {
     if (!current || S.solved || S.paused) return;
     if (S.demo) return;
@@ -729,7 +731,7 @@
       const id = A.partAt(it.view, p.x, p.y, order);
       if (!id) return;   // a tap on nothing we asked about: nothing happens
       if (!canTap('p' + id)) return;
-      if (id === it.target) right({ x: p.x, y: p.y }); else wrongPart(id);
+      if (id === it.target || WITHIN[id] === it.target) right({ x: p.x, y: p.y }); else wrongPart(id);
     } else if (it.kind === 'side') {
       const id = A.partAt(it.view, p.x, p.y, [it.target]);
       if (!id) return;

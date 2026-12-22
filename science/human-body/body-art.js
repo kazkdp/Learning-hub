@@ -478,7 +478,7 @@
   const from = (views, at, r) => views.split(' ').forEach((v) => { WHERE[v] = { at, r }; });
   from('face eyeBrain', [250, 80], 78); from('eye eyeBright eyeDim eyeSection', [270, 78], 24); from('earSection earSound', [297, 88], 26);
   from('mouth teeth toothkinds', [251, 118], 26); from('hand palm', [408, 502], 52); from('foot', [312, 866], 46);
-  from('arm armBent armCup', [368, 320], 128); from('inside', [250, 320], 150); from('villi', [250, 390], 48);
+  from('arm armBent armCup', [366, 310], 92); from('inside', [250, 320], 150); from('villi', [250, 390], 48);
   from('chest chestIn loops', [250, 250], 92); from('heart', [256, 256], 46); from('alveoli', [292, 250], 32); from('blood', [372, 390], 26);
 
   window.BodyArt = {

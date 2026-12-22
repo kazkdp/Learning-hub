@@ -70,15 +70,15 @@
     const poses = (window.BodyPoses || {}).front || {};
     const P = (opts.pose && poses[opts.pose]) || (window.BodyPlates || {}).front;
     let s = P && P.src ? '<image href="' + P.src + '" x="' + (40 - 420 * (P.wide || 0)) + '" y="8" width="' + 420 * (1 + 2 * (P.wide || 0)) + '" height="900" preserveAspectRatio="none"/>' : K.bodySkin(T, false) + K.face(T);
-    if (!opts.pose || opts.pose === 'rest') s += '<g class="nerve" opacity=".55">' + K.line(NERVE, 3.5, '#C99A2E') + '</g>';
+    if (!opts.pose || opts.pose === 'rest') s += '<g class="nerve" opacity=".55">' + K.line(flip(NERVE), 3.5, '#C99A2E') + '</g>';
     return s + organ('brain', brainFront());
   }
   const ARM = [[330, 196], [372, 206], [380, 330], [404, 440], [420, 462], [378, 470], [344, 340], [326, 260]];
   A.addView('signals', {
-    box: [66, 2, 368, 560], draw: drawSignals,
+    box: [26, 2, 448, 560], draw: drawSignals,
     hits: { brain: [circ([250, 40], 46)], arm: [poly(ARM), poly(flip(ARM))], hand: [circ([408, 506], 44), circ([92, 506], 44)],
       eye: [circ([229, 86], 15), circ([271, 86], 15)], mouth: [circ([250, 122], 20)], tummy: [poly([[196, 300], [304, 300], [308, 400], [192, 400]])], neck: [circ([250, 158], 20)] },
-    anchors: { brain: [250, 40], arm: [357, 300], hand: [408, 506], eye: [271, 86], mouth: [250, 122], tummy: [250, 350], neck: [250, 150] },
+    anchors: { head: [290, 40], brain: [250, 40], arm: [143, 300], hand: [92, 506], eye: [271, 86], mouth: [250, 122], tummy: [250, 350], neck: [250, 150] },
   });
 
   /* ---------- 'eyeBrain': the apple, the eye, the brain ---------- */

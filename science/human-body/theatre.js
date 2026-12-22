@@ -138,7 +138,7 @@
     return f;
   }
   // a wide picture (the arm, the ear from the inside) gets a wider card, lower down, with its labels above and below it
-  const cardFor = (b) => (b[2] / b[3] > 1.4 && LAY.wide) || LAY.card;
+  const cardFor = (b) => (b[2] / b[3] >= 1.4 && LAY.wide) || LAY.card;
   // a close-up as a paper card (it lifts off the body, glides across and grows)
   function makeClose(view, bare) {
     const b = A.box(view), at = cardFor(b), maxW = at.maxW, maxH = at.maxH;
@@ -237,7 +237,7 @@
     const left = f.x - f.w * f.s / 2, right = f.x + f.w * f.s / 2;
     side = side || (p[0] < f.x ? 'left' : 'right');
     const tw = 40 + text.length * 19;
-    if (f.w > f.h * 1.4 && f.w * f.s > W * 0.5) {        // a wide picture: above it or below it, whichever is nearer
+    if (f.w >= f.h * 1.39 && f.w * f.s > W * 0.5) {        // a wide picture: above it or below it, whichever is nearer
       const low = p[1] > f.y, top = f.y - f.h * f.s / 2;
       const y = low ? Math.min(H - 60, f.y + f.h * f.s / 2 + 62) : Math.max(150, top - 46);
       let x = Math.max(tw / 2 + 12, Math.min(W - tw / 2 - 12, p[0] + (p[0] < f.x ? -40 : 40)));
@@ -367,7 +367,8 @@
     const p = onCard ? [LAY.card.x, LAY.card.top + 200 + (beat.dy || 0)] :
       (beat.to && partPoint(f, beat.to, beat.side)) || (beat.at ? [beat.at[0] * W, beat.at[1] * H] : [f.x, f.y]);
     const off = onCard ? [0, 0] : beat.off || [beat.from === 'left' ? -1 : 1, 0];
-    const tx = p[0] + off[0] * (m.w * 0.55 + 20), ty = p[1] + off[1] * (m.h * 0.55 + 20);
+    const half = m.w * b0 / 2 + 14;   // (a wide thing stays on a narrow page)
+    const tx = Math.max(Math.min(half, W / 2), Math.min(Math.max(W - half, W / 2), p[0] + off[0] * (m.w * 0.55 + 20))), ty = p[1] + off[1] * (m.h * 0.55 + 20);
     // out: a part of the body, or a thing on the page, that it comes out of (an organ always comes out of the body)
     const q = beat.out && propOf(beat.out), o = beat.out && (q ? [q.x, q.y] : f && partPoint(f, beat.out));
     m.set(o ? { x: o[0], y: o[1], s: b0 * 0.25, o: 0, lift: 0 } : { x: beat.from === 'left' ? 120 : W - 150, y: H - 120, s: 0.9, o: 0, lift: 0 });
@@ -671,6 +672,7 @@
       if (b.tap) {
         glow(f, id);
         if (!turn) { turn = turnCard(b.ask || 'Tap where it goes next.'); speak(b.ask || 'Tap where it goes next.'); }
+        turnAt = { to: pt(id) };
         if (!await waitFor((e) => partHit(f, id, e), () => glow(f, id))) { if (turn) turn.remove(); return false; }
       }
       const q = pt(id);
@@ -684,6 +686,7 @@
     return true;
   }
 
+  let turnAt = null;   // where his turn is on the page, for the test scripts (Theatre.turnAt)
   /* ---------- your turn: a chime and a glowing card; nothing can be pressed before it ---------- */
   const HAND = '<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 24V9.5a3 3 0 0 1 6 0V22m0-2.5a3 3 0 0 1 6 0V23m0-1.5a3 3 0 0 1 6 0V25m0-1a3 3 0 0 1 6 0v8c0 7-5 12-12 12h-2c-5 0-8-3-11-7l-5-7a3 3 0 0 1 4.5-4l3.5 3.5" fill="#FBF7EF" stroke="#2b2622" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   // the card sits below the page's middle; when the whole body stands there, at the side, so it never covers its feet
@@ -732,7 +735,6 @@
     tween(300, (k) => { t.style.opacity = k; }, easeOut);
     return t;
   }
-  let turnAt = null;   // where his turn is on the page, for the test scripts (Theatre.turnAt)
   const good = (g) => { if (g) g.classList.add('good'); if (window.Kit && Kit.chime) Kit.chime(); };
   // One action, his or the finger's. a: { at: [x, y] where it is, test(e), help(), done() }
   async function doOne(b, a, after) {
@@ -868,6 +870,7 @@
       for (const id of ids) if (!await label(id, b)) return false;
       return sayP ? sayP : wait(400);
     }
+    if (b.journey) return journey(b);   // (before tap: a journey he moves himself has tap: true)
     if (b.tap) return tapPart(b);
     if (b.touch) return tapThing(b);
     if (b.become) { const ok = await become(b.become, b.which); return ok && b.say ? say(b.say) : ok; }
@@ -884,7 +887,6 @@
     if (b.person) return person(b);
     if (b.air) return airWay(b);
     if (b.putBack) return placeBack(b);
-    if (b.journey) return journey(b);
     if (b.aside) { if (!body) return true; const ok = await body.to(Object.assign({ y: body.y }, LAY.aside), 800); if (b.say) return say(b.say); return ok; }
     if (b.fix) {   // a label's word changes: a missing word arrives, a wrong one is put right
       const L = labels.find((l) => l.id === b.fix && l.el);

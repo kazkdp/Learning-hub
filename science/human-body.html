@@ -306,7 +306,7 @@
   .th-fig { z-index: 2; }
   .th-plate { display: block; width: 100%; height: 100%; -webkit-user-drag: none; }
   .th-card { z-index: 3; }
-  .th-card.grab { pointer-events: auto; cursor: grab; touch-action: none; }
+  .th-card.grab, .th-prop.grab { pointer-events: auto; cursor: grab; touch-action: none; }
   .th-card.bare .th-card-face { background: none; border: 0; box-shadow: none; overflow: visible; border-radius: 0;
     filter: drop-shadow(4px 10px 10px rgba(60, 40, 22, .28)); }
   .th-where { position: absolute; inset: 0; }
@@ -388,7 +388,8 @@
     padding: 12px 30px 12px 18px; background: #FBF7EF; border: 3px solid var(--amber); border-radius: 40px; font-weight: 700; font-size: 34px; color: var(--ink);
     animation: thGlow 1.6s ease-in-out infinite; }
   @keyframes thGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(217, 146, 26, .35); } 50% { box-shadow: 0 0 0 14px rgba(217, 146, 26, 0); } }
-  .th-turn.at-side { left: auto; right: 40px; transform: none; }
+  .th-turn.at-side { left: auto; right: 24px; transform: none; max-width: 460px; white-space: normal; line-height: 1.15; }
+  .th-turn > svg { flex: none; }
   .th-turn.th-watch { background: #1E4E8C; border-color: #9CC0EA; color: #fff; padding: 12px 34px; animation: none; }
   body[data-calm="true"] .th-turn { animation: none; }
   @media (prefers-reduced-motion: reduce) { .th-turn { animation: none; } }
@@ -504,15 +505,15 @@
 <script src="../kit/ladder.js?v=7"></script>
 <script src="../kit/coach.js?v=7"></script>
 <script src="human-body/art/manifest.js?v=8"></script>
-<script src="human-body/art/parts.js?v=1"></script>
-<script src="human-body/body-art.js?v=8"></script>
+<script src="human-body/art/parts.js?v=2"></script>
+<script src="human-body/body-art.js?v=9"></script>
 <script src="human-body/inside-art.js?v=3"></script>
 <script src="human-body/frame-art.js?v=2"></script>
 <script src="human-body/heart-art.js?v=2"></script>
 <script src="human-body/senses-art.js?v=3"></script>
 <script src="human-body/cells-art.js?v=2"></script>
 <script src="human-body/life-art.js?v=3"></script>
-<script src="human-body/play-art.js?v=1"></script>
+<script src="human-body/play-art.js?v=2"></script>
 <script src="human-body/atlas.js?v=9"></script>
 <script src="human-body/ch-outside.js?v=4"></script>
 <script src="human-body/ch-growing.js?v=2"></script>
@@ -528,8 +529,8 @@
 <script src="human-body/route.js?v=1"></script>
 <script src="human-body/scenes.js?v=7"></script>
 <script src="human-body/scenes-y34.js?v=1"></script>
-<script src="human-body/theatre.js?v=7"></script>
+<script src="human-body/theatre.js?v=8"></script>
 <script src="human-body/games.js?v=1"></script>
-<script src="human-body/game.js?v=15"></script>
+<script src="human-body/game.js?v=16"></script>
 </body>
 </html>
