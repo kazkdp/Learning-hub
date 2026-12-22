@@ -57,6 +57,7 @@ Plain static HTML, CSS and JavaScript: no build step, no server, nothing to inst
 | `kit/curriculum.js` | School bands for each stage (stars use them) | Always |
 | `kit/guard.js` | The tap guard (`Guard.create()`) | Any game with choices to tap |
 | `kit/ladder.js` | `Ladder.create()` for stages, `Ladder.createDeck()` for a topic deck | Any game with stages or cards |
+| `kit/turn.js`, `kit/turn.css` | The new Watch me stage, through `Coach.create({ turn: { curtain, top } })` (RULES.md §5) | Addition only for now; ask Claude before using it |
 | `kit/coach.js` | Cards, demo finger, banners and 👪 panel already built (needs set element ids, see its header) | Optional, for ladder games |
 | `kit/ollie.js`, `kit/art/cast.js`, `kit/art/things.js`, `kit/art/friends.js` | Ollie the owl, Leo, Maya, Milo, Rex and things, already drawn | When the game shows them (never draw your own) |
 

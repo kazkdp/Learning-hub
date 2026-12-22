@@ -1,0 +1,26 @@
+{
+  "out": "maths/addition/audio",
+  "about": "Everything Ollie says in Addition's demo (runDemo in maths/addition.html). Bake with: GEMINI_API_KEY=... node tools/bake-lines.mjs tools/voice-lines/addition.json",
+  "style": "Warm, gentle, calm British English (UK) primary-school teacher voice, unhurried and clear, quietly friendly, speaking about what they are doing themselves",
+  "lines": [
+    "Tap each ball to count it, then tap how many there are.",
+    "Put all the balls in the pot, then count them all.",
+    "Take only the number of balls you need.",
+    "Add one more ball. One more is the next number.",
+    "Start at the big number and count on.",
+    "When the small number comes first, turn it round and start at the big number.",
+    "Some balls are in already. Add balls until it makes the number, then say how many you added.",
+    "Start at the big number. How many more balls make the number?",
+    "Some balls are hiding under the cloud. How many are hiding?",
+    "No balls this time. Work it out from the numbers.",
+    "Next stage! The same way, with more balls.",
+    "Next stage! The same way, with bigger numbers: start at the big number and count on.",
+    "I count the balls.", "I put all the balls in the pot.", "Now I count them all.", "Stop.", "And one more.",
+    "I need two blue balls.", "I need one orange ball.", "I put two balls in.",
+    "The big ball is four. I start at four.", "The big number is six.", "I start at six.", "I start at four.", "I start at three.",
+    "I need five.", "I need six.", "Three are in already.", "Stop. I put in two.",
+    "There are six balls in all.", "I can see four.", "Two are hiding.", "I count on two.",
+    "2 were hiding. 4 and 2 make 6.",
+    "I press two.", "I press three.", "I press five.", "I press six.", "I press eight."
+  ]
+}

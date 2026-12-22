@@ -13,11 +13,13 @@
   <script src="../kit/curriculum.js?v=32"></script>
   <script src="../kit/guard.js?v=1"></script>
   <script src="../kit/ladder.js?v=7"></script>
-  <script src="../kit/coach.js?v=7"></script>
+  <script src="../kit/turn.js?v=1"></script>
+  <script src="../kit/coach.js?v=8"></script>
   <!-- Made by another AI as "Visual Math Sandbox"; joined to the hub's stars.js on 15 Nov 2026.
        22 Nov 2026: rebuilt on the hub's ladder (kit/ladder.js) – 12 stages, one new idea at a time. -->
   <link rel="stylesheet" href="../kit/nightsky.css?v=2">
   <link rel="stylesheet" href="../kit/topbar.css?v=1">
+  <link rel="stylesheet" href="../kit/turn.css?v=1">
 </head>
 <body>
   <header class="topbar is-fixed" id="topbar">
@@ -142,7 +144,7 @@
         <button type="button" class="key-btn key-back" data-action="back" aria-label="Backspace">&#9003;</button>
       </div>
       <button id="nextBtn" type="button">Next &rarr;</button>
-      <button id="turnBtn" type="button" class="big-btn">Your turn &rarr;</button>
+      <button id="turnBtn" type="button" hidden></button><!-- kit/coach.js looks for it; the paper hand took its place (22 Dec 2026) -->
     </div>
 
     <!-- 4. GROWN-UPS BUTTON AND PANEL -->
@@ -176,7 +178,6 @@
       </div>
     </div>
 
-    <div id="finger" class="finger" aria-hidden="true"><div class="finger-dot"></div></div>
   </div>
 
   <script>
@@ -255,7 +256,9 @@
       paused: true,              // true while a card or the demo is showing
 
       // Current sum (see applyProblem)
-      kind: 'play',              // play | demo
+      kind: 'play',              // play | demo | copy (his first go: the sum Ollie just did; no star, nothing recorded)
+      copy: null,                // the sum to copy after a demo
+      resume: null,              // the sum he was on when he asked Ollie to show him again
       problem: null,
       mode: 'exact',
       activeStage: 1,
@@ -297,6 +300,7 @@
     // The hub frame (cards, banner, pretend finger, demo timing, 👪 panel, voice, Enter/Space): kit/coach.js.
     const coach = Coach.create({
       ladder: () => ladder, stages: STAGES, top: TOP, shell: '.app-shell',
+      turn: { curtain: '#3F6FD0', top: '#F8EBCF' },   // the paper stage, in this game's blue
       words: { items: 'sums', expert: 'Addition expert', expertLine: `You can do all ${TOP} kinds of adding sums.` },
       onPause: () => { state.paused = true; },
       onStart: () => startGame(), onTurn: () => yourTurn(), onKeepGoing: () => keepGoing(),
@@ -929,6 +933,14 @@ function updateGrownupsUI() { coach.updatePanel(); }
     function startNewRound() {
       clearTimers();
       hideBanner();
+      if (state.resume) {   // he asked to see it again: back to the sum he was on (the ladder is told he had help)
+        const r = state.resume;
+        state.resume = null;
+        plan = r.plan;
+        beginProblem(r.problem);
+        state.idlePrompted = true;
+        return;
+      }
       const p = ladder.next();
       if (p.card === 'end') { endSitting(); return; }
       if (p.card === 'expert') { showEndCard('expert'); return; }
@@ -942,6 +954,7 @@ function updateGrownupsUI() { coach.updatePanel(); }
       state.kind = 'play';
       hideBanner();
       setupRound(problem);
+      showAgainButton(true);
       if (plan && plan.challenge) {
         showBanner('note', '⬆️ Challenge!', 'A tricky one – give it a go.');
         speakOut('A challenge! Give it a go.');
@@ -1116,7 +1129,7 @@ function updateGrownupsUI() { coach.updatePanel(); }
 
     // The first mistake in a sum: no star for this one (the hub's grown-ups page sees which kind was hard).
     function noteMistake(reason) {
-      if (state.kind === 'demo' || state.hadErrorThisRound) return;
+      if (state.kind !== 'play' || state.hadErrorThisRound) return;
       state.hadErrorThisRound = true;
       if (coach.guard) coach.guard.recordMiss(reason || 'answer');
       const promptStr = state.mode === 'count' ? `Count ${state.targetAnswer}`
@@ -1524,6 +1537,15 @@ function updateGrownupsUI() { coach.updatePanel(); }
         return;
       }
 
+      // His copy of the sum Ollie did: well done, then his own sums. No star, and the ladder isn't told.
+      if (state.kind === 'copy') {
+        playSuccessFanfare();
+        if (hidden) revealHidden(); else speakOut('Well done!');
+        document.getElementById('nextBtn').classList.add('visible');
+        state.autoNextTimer = setTimeout(() => { if (state.solved) startNewRound(); }, RULES.autoNextMs + (hidden ? 3200 : 0));
+        return;
+      }
+
       // One star call per sum: right first time -> Stars.win (a miss was already sent by noteMistake)
       const cleanFirstTry = !state.hadErrorThisRound;
       const gRes = coach.guard ? coach.guard.finishItem(cleanFirstTry) : { ms: null, impulsive: false };
@@ -1785,12 +1807,29 @@ function closeGrownups() { coach.closePanel(); }
       startNewRound();
     }
 
+    // He has taken the hand: his first go is the very sum Ollie just did.
     function yourTurn() {
       ensureAudio();
-      document.getElementById('turnBtn').classList.remove('visible');
       hideBanner();
       state.paused = false;
-      startNewRound();
+      const p = state.copy;
+      state.copy = null;
+      if (!p) { startNewRound(); return; }
+      state.kind = 'copy';
+      setupRound(p);
+      showAgainButton(true);
+    }
+
+    // Ollie waits in the corner of a sum: tap him to see it again, then carry on with the same sum.
+    let againBtn = null;
+    function showAgainButton(on) {
+      if (!againBtn) againBtn = coach.turn.againButton(document.querySelector('.app-shell'), showMeAgain);
+      againBtn.hidden = !on;
+    }
+    function showMeAgain() {
+      if (state.paused || demo.running || state.solved) return;
+      if (state.kind === 'play') state.resume = { problem: state.problem, plan };
+      runDemo(state.activeStage, false, null);
     }
 
     function keepGoing() {
@@ -1824,9 +1863,10 @@ async function showStageCard(p) {
       updateGrownupsUI();
       if (!state.started) return;
       stopDemo();
+      state.copy = null;
+      state.resume = null;
       hideAllCards();
       hideBanner();
-      document.getElementById('turnBtn').classList.remove('visible');
       state.paused = false;
       startNewRound();
     }
@@ -1862,11 +1902,13 @@ function hideFinger() { coach.hideFinger(); }
       return coach.fingerTo(target, ms, tok, heldBall ? (x, y) => {
         const origin = arenaToShell(0, 0);
         heldBall.x = x - origin.x;
-        heldBall.y = y - origin.y;
+        heldBall.y = y - origin.y - heldBall.radius * 0.35;
       } : null);
     }
 
 function press(tok) { return coach.press(tok); }
+
+function tell(text, tok) { return coach.tell(text, tok); }
 
 function pulseEl(el) { coach.pulse(el); }
 
@@ -1879,8 +1921,8 @@ function demoPoint(el, tok, say) { return coach.point(el, tok, say); }
       const dist = b => Math.hypot(b.x - state.potCenterX, b.y - state.potCenterY);
       pile.sort((p, q) => dist(p) - dist(q));
       const ball = pile[0];
-      await fingerTo(() => arenaToShell(ball.x, ball.y), 650, tok);
-      document.getElementById('finger').classList.add('press');
+      await fingerTo(() => arenaToShell(ball.x, ball.y + ball.radius * 0.35), 600, tok);
+      coach.holdFinger(true);
       ball.dragging = true;
       ball.pointerId = 'demo';
       ball.scalePulse = 1.15;
@@ -1891,24 +1933,24 @@ function demoPoint(el, tok, say) { return coach.point(el, tok, say); }
         state.potCenterX + Math.cos(ang) * state.potRadius * 0.3,
         state.potCenterY + Math.sin(ang) * state.potRadius * 0.3
       );
-      await fingerTo(() => dest, 750, tok, ball);
+      await fingerTo(() => dest, 700, tok, ball);
       ball.dragging = false;
       ball.pointerId = null;
       ball.scalePulse = 1;
       ball.el.style.zIndex = '30';
-      document.getElementById('finger').classList.remove('press');
+      coach.holdFinger(false);
       tryAddBallToPot(ball);
     }
 
     async function demoTapBall(ball, tok) {
-      await fingerTo(() => arenaToShell(ball.x, ball.y), 450, tok);
+      await fingerTo(() => arenaToShell(ball.x, ball.y + ball.radius * 0.55), 420, tok);
       await press(tok);
       countCombinedBallInPot(ball);
     }
 
     async function demoKey(ch, tok) {
       const key = document.querySelector(`#touchKeypad .key-btn[data-digit="${ch}"]`);
-      await fingerTo(() => elCenterInShell(key), 600, tok);
+      await fingerTo(() => { const c = elCenterInShell(key); return { x: c.x, y: c.y + 12 }; }, 650, tok);
       key.classList.add('key-show');
       await press(tok);
       handleDigitEntry(ch, true);
@@ -1918,11 +1960,15 @@ function demoPoint(el, tok, say) { return coach.point(el, tok, say); }
 
     // The demo's sums: short and clear. A stage done "the same way" as another shows that stage's demo.
     const DEMO_SUMS = {
-      count: { a: 3 }, put5: { a: 2, b: 1 }, take: { a: 3, b: 2 }, one: { a: 3, b: 1 }, counton: { a: 4, b: 2 },
+      count: { a: 3 }, put5: { a: 2, b: 1 }, take: { a: 2, b: 1 }, one: { a: 2, b: 1 }, counton: { a: 4, b: 2 },
       turn: { big: 6, small: 2 }, bonds: { a: 3, b: 2 }, missing: { a: 4, b: 2 }, hidden: { a: 4, b: 2 }, numbers: { a: 3, b: 2, missing: false }
     };
+    const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+    const CAP = (w) => w.charAt(0).toUpperCase() + w.slice(1);
     const demoStage = (n) => (STAGES[n].same ? ladder.num(STAGES[n].same) : n);
 
+    // Ollie does one on the paper stage (kit/turn.js). He only ever talks about himself, so nothing he says sounds
+    // like something the child has to do. Everything he says in here is in tools/voice-lines/addition.json: change both.
     async function runDemo(stage, isNew, p) {
       stopDemo();
       const tok = demo.token;
@@ -1932,106 +1978,118 @@ function demoPoint(el, tok, say) { return coach.point(el, tok, say); }
       closeGrownups();
       hideBanner();
       clearTimers();
-      document.getElementById('turnBtn').classList.remove('visible');
+      showAgainButton(false);
 
       // 1. The big card: "New kind of puzzle!" (or "Let's watch it again")
-      fillNewKindCard(stage, isNew ? (p && p.card === 'challenge' ? 'challenge' : 'new') : 'again');
-      showCard('newKindCard');
-      speakOut(isNew ? `New kind of puzzle! ${STAGES[stage].line} Watch me first.` : 'Let’s watch how to do it again.');
-      await demoWait(isNew ? 4600 : 3000, tok);
-      hideCard('newKindCard');
+      if (p) {
+        fillNewKindCard(stage, isNew ? (p.card === 'challenge' ? 'challenge' : 'new') : 'again');
+        showCard('newKindCard');
+        if (isNew) { await tell('New kind of puzzle!', tok); await tell(STAGES[stage].line, tok); }
+        await demoWait(isNew ? 900 : 2200, tok);
+      }
 
-      // 2. The demo's own sum, with a banner that says it is a demo
+      // 2. The curtains close, the sum is laid out behind them, and they open on Ollie's stage
+      await coach.stageIn(tok);
       const ds = demoStage(stage), id = STAGES[ds].id;
       state.kind = 'demo';
-      setupRound(makeSum(ds, 0, DEMO_SUMS[id]));
-      showBanner('watch', '\u{1F440} Watch me – this is a demo', 'You don’t need to press anything yet.');
-      const home = arenaToShell(state.potCenterX, state.potCenterY + state.potRadius * 0.35);
-      showFinger(home.x, home.y);
-      await demoWait(1300, tok);
-
+      const sum = makeSum(ds, 0, DEMO_SUMS[id]);
+      setupRound(sum);
       const el = (x) => document.getElementById(x);
       const a = state.numA, b = state.numB, mode = state.mode;
+      const PARTS = { count: 2, exact: 4, pile: 4 };
+      await coach.stageOpen(PARTS[mode] || 3, tok, !isNew);
+
       const anchor = state.balls.find((x) => x.isAnchor);
       const byRow = (x, y) => (x.targetY - y.targetY) || (x.targetX - y.targetX);
+      const done = () => coach.bead();
+      // drags n balls in, counting from `from`
+      const putIn = async (group, n, from) => {
+        for (let i = 1; i <= n; i++) {
+          await demoDragBall(group, tok);
+          if (from != null) speakOut(from + i);
+          await demoWait(420, tok);
+        }
+      };
+      const countAll = async () => {
+        await tell('Now I count them all.', tok);
+        for (const ball of state.balls.filter((x) => x.inPot && !x.hidden).sort(byRow)) { await demoTapBall(ball, tok); await demoWait(520, tok); }
+        done();
+      };
+      const green = async () => { await demoUntil(() => state.combined, tok, 4000); await demoWait(700, tok); };
+      const startBig = async (line) => {
+        await fingerTo(() => arenaToShell(anchor.x, anchor.y + anchor.radius * 0.5), 650, tok);
+        await press(tok);
+        anchor.scalePulse = 1.18;
+        setTimeout(() => { anchor.scalePulse = 1; }, 220);
+        await tell(line, tok);
+        done();
+      };
 
       if (mode === 'count') {
-        speakOut('How many balls? Let’s count them.');
-        await demoWait(1600, tok);
-      } else if (mode === 'exact' || mode === 'pile') {
-        if (mode === 'pile') { await demoPoint(el('numA'), tok, `${a} blue`); await demoWait(1100, tok); }
-        for (let i = 1; i <= a; i++) { await demoDragBall('A', tok); speakOut(i); await demoWait(500, tok); }
-        if (mode === 'pile') {
-          speakOut('Stop!'); await demoWait(900, tok);
-          await demoPoint(el('slotBNumber'), tok, `${b} orange`); await demoWait(1100, tok);
-        }
-        if (id === 'one') { speakOut('And one more.'); await demoWait(1200, tok); }
-        for (let i = 1; i <= b; i++) { await demoDragBall('B', tok); if (id !== 'one') speakOut(i); await demoWait(500, tok); }
-        if (mode === 'pile') { speakOut('Stop!'); await demoWait(700, tok); }
-      } else if (mode === 'anchor' || mode === 'turn' || mode === 'missing') {
-        if (mode === 'turn') {
-          await demoPoint(el('slotBNumber'), tok, `The big number is ${a}. Start at ${a}.`);
-          await demoWait(2400, tok);
-        }
-        await fingerTo(() => arenaToShell(anchor.x, anchor.y), 650, tok);
-        await press(tok);
-        tapAnchor(anchor);
-        await demoWait(1100, tok);
-        if (mode === 'missing') { await demoPoint(el('slotCTarget'), tok, `We need ${a + b}`); await demoWait(1500, tok); }
-        for (let i = 1; i <= b; i++) { await demoDragBall('B', tok); speakOut(a + i); await demoWait(550, tok); }
-        speakOut(mode === 'missing' ? `Stop! That makes ${a + b}.` : 'Stop!');
-        await demoWait(mode === 'missing' ? 1700 : 800, tok);
+        await tell('I count the balls.', tok);
+        for (const ball of state.balls.filter((x) => x.inPot).sort(byRow)) { await demoTapBall(ball, tok); await demoWait(620, tok); }
+        done();
+      } else if (id === 'put5') {
+        await tell('I put all the balls in the pot.', tok);
+        await putIn('A', a); done();
+        await putIn('B', b); done();
+        await green(); await countAll();
+      } else if (id === 'take') {
+        await demoPoint(el('numA'), tok); await tell(`I need ${NUM[a]} blue balls.`, tok);
+        await putIn('A', a, 0); await tell('Stop.', tok); done();
+        await demoPoint(el('slotBNumber'), tok); await tell(`I need ${NUM[b]} orange ball.`, tok);
+        await putIn('B', b, 0); await tell('Stop.', tok); done();
+        await green(); await countAll();
+      } else if (id === 'one') {
+        await tell(`I put ${NUM[a]} balls in.`, tok);
+        await putIn('A', a, 0); done();
+        await tell('And one more.', tok);
+        await putIn('B', b); done();
+        await green(); await countAll();
+      } else if (mode === 'anchor') {
+        await startBig(`The big ball is ${NUM[a]}. I start at ${NUM[a]}.`);
+        await putIn('B', b, a); done();
+        await green();
+      } else if (mode === 'turn') {
+        await demoPoint(el('slotBNumber'), tok); await tell(`The big number is ${NUM[a]}.`, tok);
+        await startBig(`I start at ${NUM[a]}.`);
+        await putIn('B', b, a); done();
+        await green();
       } else if (mode === 'bond') {
-        await demoPoint(el('slotCTarget'), tok, `We need ${a + b}.`); await demoWait(1500, tok);
-        await demoPoint(el('numA'), tok, `${a} are in already.`); await demoWait(1700, tok);
-        for (let i = 1; i <= b; i++) { await demoDragBall('B', tok); speakOut(a + i); await demoWait(600, tok); }
-        speakOut(`Stop! That makes ${a + b}.`); await demoWait(1700, tok);
+        await demoPoint(el('slotCTarget'), tok); await tell(`I need ${NUM[a + b]}.`, tok);
+        await demoPoint(el('numA'), tok); await tell(`${CAP(NUM[a])} are in already.`, tok); done();
+        await putIn('B', b, a); await tell(`Stop. I put in ${NUM[b]}.`, tok); done();
+        await green();
+      } else if (mode === 'missing') {
+        await demoPoint(el('slotCTarget'), tok); await tell(`I need ${NUM[a + b]}.`, tok);
+        await startBig(`I start at ${NUM[a]}.`);
+        await putIn('B', b, a); await tell(`Stop. I put in ${NUM[b]}.`, tok); done();
+        await green();
       } else if (mode === 'hidden') {
-        await demoPoint(el('slotCTarget'), tok, `${a + b} balls in all.`); await demoWait(1600, tok);
-        for (const ball of state.balls.filter((x) => !x.hidden).sort(byRow)) { await demoTapBall(ball, tok); await demoWait(600, tok); }
-        speakOut(`We can see ${a}. How many are hiding? ${a}… ${Array.from({ length: b }, (_, i) => a + i + 1).join(', ')}. ${b} are hiding.`);
-        await demoWait(6200, tok);
+        await demoPoint(el('slotCTarget'), tok); await tell(`There are ${NUM[a + b]} balls in all.`, tok);
+        for (const ball of state.balls.filter((x) => !x.hidden).sort(byRow)) { await demoTapBall(ball, tok); await demoWait(480, tok); }
+        await tell(`I can see ${NUM[a]}.`, tok); done();
+        const cloud = el('cloud');
+        await fingerTo(() => { const c = elCenterInShell(cloud); return { x: c.x, y: c.y + 14 }; }, 650, tok);
+        for (let i = 1; i <= b; i++) { await press(tok); speakOut(a + i); await demoWait(620, tok); }
+        await tell(`${CAP(NUM[b])} are hiding.`, tok); done();
       } else {   // numbers only
-        await demoPoint(el('numA'), tok, `${a}.`); await demoWait(900, tok);
-        await demoPoint(el('slotBNumber'), tok, `Count on ${b}.`); await demoWait(1300, tok);
-        speakOut(`${a}… ${Array.from({ length: b }, (_, i) => a + i + 1).join(', ')}.`);
-        await demoWait(3400, tok);
+        await demoPoint(el('numA'), tok); await tell(`I start at ${NUM[a]}.`, tok); done();
+        await demoPoint(el('slotBNumber'), tok); await tell(`I count on ${NUM[b]}.`, tok);
+        for (let i = 1; i <= b; i++) { await press(tok); speakOut(a + i); await demoWait(620, tok); }
+        done();
       }
 
-      // The pot turns green once the right balls are in
-      if (!['count', 'hidden', 'numbers'].includes(mode)) {
-        await demoUntil(() => state.combined, tok, 4000);
-        await demoWait(900, tok);
-      }
-
-      // 3. Count the balls in the pot
-      const inPot = state.balls.filter((x) => x.inPot && !x.hidden);
-      let order = [];
-      if (mode === 'count' || mode === 'exact' || mode === 'pile') order = inPot.slice().sort(byRow);
-      else if (mode === 'anchor' || mode === 'turn') order = [anchor].concat(inPot.filter((x) => !x.isAnchor).sort(byRow));
-      else if (mode === 'missing' || mode === 'bond') {
-        order = inPot.filter((x) => x.group === 'B').sort(byRow);
-        speakOut('How many did we add?');
-        await demoWait(1600, tok);
-      }
-      for (const ball of order) {
-        await demoTapBall(ball, tok);
-        await demoWait(650, tok);
-      }
-      await demoWait(500, tok);
-
-      // 4. Tap the answer
+      // 3. He presses the answer
+      await tell(`I press ${NUM[state.targetAnswer]}.`, tok);
       for (const ch of String(state.targetAnswer)) await demoKey(ch, tok);
-      await demoWait(mode === 'hidden' ? 3200 : 2000, tok);
+      done();
+      await demoWait(mode === 'hidden' ? 5200 : 1300, tok);
 
-      // 5. Your turn (he has now been shown this kind)
-      hideFinger();
+      // 4. The curtains close and the hand goes to the child (he has now been shown this kind)
       if (demo.plan) { ladder.shown(demo.plan); demo.plan = null; }
-      demo.running = false;
-      state.kind = 'play';
-      showBanner('turn', 'That’s how you do it. Now it’s your turn!');
-      speakOut('Now it’s your turn!');
-      document.getElementById('turnBtn').classList.add('visible');
+      state.copy = sum;
+      await coach.handOver(tok);   // calls yourTurn() when he takes the hand
     }
 
     /********************************************************************

@@ -30,6 +30,7 @@ Each file's header explains its functions.
 | `guard.js` | The tap guard: settling time, rapid-tap pause, same-position habit. |
 | `hub-core.js` | Sensory Profile, Today's Plan, Sync Codes, kitchen-table tips (no screen code; also runs in tests). |
 | `kit.js` | Voice (`Kit.speak`), settings, section pages, the press-and-hold 👪 lock, testing mode. |
+| `turn.js`, `turn.css`, `art/turn/` | The new Watch me: paper stage, Ollie and the hand that shows whose turn it is (used through `coach.js`; Addition only so far). Art is drawn by `tools/make-turn-art/`. |
 | `coach.js` | Cards, demo finger, banners and 👪 panel for ladder games (Addition, Taking Away, More or Less). |
 | `ollie.js`, `art/` | Ollie the owl and the cast (Leo, Maya, Milo, Rex), drawn once. Section pictures. |
 | `topbar.css` | The one top bar every game uses (Home, section, name and stage line, Sound, Grown-ups, ⭐). |
