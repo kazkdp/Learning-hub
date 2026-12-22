@@ -112,7 +112,7 @@
     return { by: 'card', have: have, yes: !over };
   }
   // the coins that come back: the ones a grown-up left out stay out, unless a real price needs the pennies
-  function changeOf(n) { var out = CD.hidden(); return CD.fewest(n, [1, 2, 5, 10, 20, 50, 100, 200].filter(function (v) { return out.indexOf(v) < 0 || (v < 5 && n % 5 > 0); })); }
+  function changeOf(n, notes) { var out = CD.hidden(); return CD.fewest(n, [1, 2, 5, 10, 20, 50, 100, 200].concat(notes || []).filter(function (v) { return out.indexOf(v) < 0 || (v < 5 && n % 5 > 0); })); }
   function rnd(r) { return (r || Math.random)(); }
 
   /* One trip after the shop is chosen. demo = the easiest one, always with enough money. */
@@ -191,7 +191,7 @@
       note = notes.filter(function (v) { return v >= price; })[0]; change = note - price;
       out.push(made(base, list, { part: 'pay', kind: 'find', coins: notes, face: 'n', answer: note, prompt: notes.length > 1 ? 'It costs ' + fm(price) + '. Which note is just enough?' : 'It costs ' + fm(price) + '. Pay with your note.', tip: notes.length > 1 ? 'Find the smallest note that is more than ' + fm(price) + '.' : 'Tap your note.' }));
     }
-    out.push(made(base, list, { part: 'take', kind: 'take', free: true, change: CD.fewest(change, [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]), back: change, answer: 0, prompt: change ? 'Take your change, your receipt and your bag.' : 'Take your receipt and your bag.', tip: 'Tap each one to take it.' }));
+    out.push(made(base, list, { part: 'take', kind: 'take', free: true, change: changeOf(change, [500, 1000]), back: change, answer: 0, prompt: change ? 'Take your change, your receipt and your bag.' : 'Take your receipt and your bag.', tip: 'Tap each one to take it.' }));
     out.push(made(base, list, { part: 'home', kind: 'home', free: true, answer: 0, prompt: 'You are home. Put your shopping away.', tip: 'Tap your shopping to put it away.' }));
     return out;
   }
