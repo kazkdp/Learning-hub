@@ -14,9 +14,9 @@ You can make a whole book from here: the story, the pictures and the Google voic
 1. **Take the next book:** `python3 tools/bake-book.py start --by ChatGPT` (or your own name). It takes the first book on `books/WAITING-LIST.md` and marks it as yours on the live site, so nobody else makes it. If Kas names a book, add it: `start "three little pigs" --by ChatGPT`. For an idea with no proper title yet, choose one with `--title "The Late Snail"`. If you can't finish a book, `drop <slug>` puts it back. Then **get the latest `main`**, before every book: `git switch main`, then `git pull`. If git says your own changes are in the way, `git stash -u` puts them aside safely.
 2. **Write the story**, unless `start` said there is one, in `books/<slug>/story.json` (format below). Kas agrees the story before any picture is painted.
 3. **See which words are new:** `python3 tools/bake-book.py check <slug>`. It lists the words already recorded and the new ones. Where a recorded word says the same thing just as well, use it: the child meets it again, and nothing needs recording. Never bend a sentence out of shape to save a word.
-4. **Paint the pictures** into `books/<slug>/raw/`, exactly as `books/ART-REQUEST.md` says. Don't stop between pictures: finish the book.
+4. **Choose a layout for every page, then paint.** Put one layout name for each page in `layouts` in `story.json` (see "Choosing a layout" below), so you know where each picture needs its quiet space. Paint into `books/<slug>/raw/`, exactly as `books/ART-REQUEST.md` says. Don't stop between pictures: finish the book. If a finished picture suits another layout better, just change its name in the list.
 5. **Record and build:** `python3 tools/bake-book.py bake <slug>`. It makes the pictures web-sized, records each page, records only the new words, times every word for the highlighting, records the questions at the end, and writes `book.json`, the word bank and the catalogue. Use only this tool: don't write your own script, and don't record or time anything another way. To record a page again: `--again 3`, only if it came out wrong.
-6. **Check** it against the five questions in `LIBRARY-RULES.md` §2, then run `node tools/check-library.mjs`. Then open `library/reader.html?book=<slug>` through a local web server, turn every page, play every page, tap every new word, and answer the questions at the end. If it has easier words, do the same with those.
+6. **Check** it against the five questions in `LIBRARY-RULES.md` §2, then run `node tools/check-library.mjs`. Then open `library/reader.html?book=<slug>` through a local web server, turn every page and see that the words sit on a quiet part of the picture, with every face and clue clear (if not, change that page's layout and `bake` again: nothing is recorded again), play every page, tap every new word, and answer the questions at the end. If it has easier words, do the same with those.
 7. **Put it live:** `python3 tools/bake-book.py publish <slug>`. It takes the latest live site, adds this one book, its new words and its place on the shelf, ticks it off the waiting list, checks the whole Library, and pushes to `main`. It changes nothing else and refuses a book that fails the check. Never push to `main` any other way, and never force it. If it stops, give Kas its message.
 8. **Tell Kas** the link it prints, and anything you were unsure about. He reads it on the site and comes back if something needs fixing: put it right, `bake`, and `publish` again.
 
@@ -44,6 +44,7 @@ Make one book at a time.
   "coverPage": 2,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": ["It was a cold night.", "He read{read-past} the note.\n\"Oh,\" said Dad."],
+  "layouts": ["right", "sky"],
   "easyPages": ["It was cold.", "He read{read-past} the note."],
   "talk": {
     "order": [2, 6, 10],
@@ -61,6 +62,7 @@ Make one book at a time.
 - `topic` is the shelf and `cloth` is the colour of the cover: `LIBRARY-RULES.md` §3 lists both.
 - `coverPage`: the page whose picture is the cover too. Its top third stays plain, because the title is printed there. Choose one that doesn't give the ending away.
 - `pages`: one string for each page. Write numbers as words. `\n` starts a new line, such as when someone else speaks. Up to Year 2 the reader puts every sentence on its own line by itself.
+- `layouts`: one layout name for each page, in order. The easier words use the same ones.
 - `easyPages` (Year 2 and up): the same story in fewer, easier words, one for each page, because both share the pictures.
 - `talk`: the two questions at the end of every book. The child chooses whether to do them.
   - `order` is question 1: three pages whose pictures look clearly different and tell the story in order.
@@ -72,3 +74,22 @@ Make one book at a time.
 - `newWords`: only the words `check` calls new. `phonics` is the word cut into sounds (short words) or syllables (long ones), and the parts must join up to spell the word. Write a split sound as one part: gave is `g`, `a-e`, `v`.
 - **Words said two ways** (read, lead, wind, tear, live, close, bow and a few more): the word bank holds one recording for each spelling, so mark which one you mean with `{…}`. The braces never show in the book. `say` is what the voice should be given so that it comes out right.
 - `voice`: the page narrator, any `en-GB-Chirp3-HD-…` voice. Single words are always recorded by Sulafat, so a shared word sounds the same in every book.
+
+## Choosing a layout
+
+The Library shows each opening as one painting with the words in its quiet part. You only choose a name for each page. The reader does all the rest: the paper, soft edges, letters, sizes, phones and tablets. Never write CSS or change a sentence to make a page fit.
+
+| Layout | How the page looks | Good for |
+|---|---|---|
+| `right` · `left` | A large picture on that side, melting into the page of words | Most pages |
+| `inset-right` · `inset` | A smaller picture on the right · on the left, with paper all round it | Quiet pages, and any small picture |
+| `corner-right` · `corner-left` | A big picture with the subject on that side, and the words in the clear corner above, on the other side | Someone tall next to something low |
+| `centre` | The picture in the middle, a few words on each side | One thing or person facing us, short sentences |
+| `sky` | A wide scene with the words above it | Landscapes with a calm, pale top third; two or three short sentences |
+| `classic` | The picture on its own page and the words on the other | A busy picture with no quiet part |
+
+- **Mix them.** Three to five different ones in a book, and not the same one three times running.
+- **Long pages:** use `left`, `right` or an inset. `centre` and `sky` have the least room.
+- **Small pictures** (under 900 wide, as from a 2×2 grid) are sharp only as `inset`, `inset-right` or `classic`. The tool tells you if one is too small for its layout.
+- If the words still don't fit, the reader quietly uses a simpler layout.
+- If a page needs a special touch, tell Kas which one. Claude can add it for that page alone.

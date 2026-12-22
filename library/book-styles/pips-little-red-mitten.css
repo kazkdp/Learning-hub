@@ -1,0 +1,7 @@
+/* Pip's Little Red Mitten: small changes to Picture view, this book only. What each variable does is at the top of ../picture.css. */
+#book[data-view="picture"][data-book="pips-little-red-mitten"] { --paper: #FCF2DF; --ink: #90342D; }
+
+/* 3, 4: a taller space for the words */
+#book[data-view="picture"][data-book="pips-little-red-mitten"] .spread[data-format="wide"]:is([data-page="3"], [data-page="4"])[data-layout="corner-right"] { --focus: 50% 60%; --copy-h: 43%; }
+/* 2, 6, 9, 10: Pip fills the middle */
+#book[data-view="picture"][data-book="pips-little-red-mitten"] .spread[data-format="wide"]:is([data-page="2"], [data-page="6"], [data-page="9"], [data-page="10"])[data-layout="centre"] { --w: 74%; --x: 13%; --copy-w: 25%; --fade: linear-gradient(90deg, #0000, #000 25%, #000 75%, #0000); }

@@ -10,6 +10,7 @@
     {
       "page": 1,
       "image": "art/p01.webp",
+      "layout": "inset-right",
       "audio": "audio/p01.mp3",
       "text": "It was a cold night. Pip had a big brown basket. He sat in it.",
       "words": [
@@ -108,6 +109,7 @@
     {
       "page": 2,
       "image": "art/p02.webp",
+      "layout": "inset",
       "audio": "audio/p02.mp3",
       "text": "Oh, no! The basket was cold. It was not soft.",
       "words": [
@@ -176,6 +178,7 @@
     {
       "page": 3,
       "image": "art/p03.webp",
+      "layout": "inset-right",
       "audio": "audio/p03.mp3",
       "text": "Pip looked behind the yellow chair. He pulled out a big fluffy bit of wool.",
       "words": [
@@ -274,6 +277,7 @@
     {
       "page": 4,
       "image": "art/p04.webp",
+      "layout": "corner-left",
       "audio": "audio/p04.mp3",
       "text": "He put the wool in the basket. Pat, pat. It was a little bit soft.",
       "words": [
@@ -372,6 +376,7 @@
     {
       "page": 5,
       "image": "art/p05.webp",
+      "layout": "inset",
       "audio": "audio/p05.mp3",
       "text": "Pip looked under the chair. He pulled out a dry leaf. He put it in the basket.",
       "words": [
@@ -482,6 +487,7 @@
     {
       "page": 6,
       "image": "art/p06.webp",
+      "layout": "inset-right",
       "audio": "audio/p06.mp3",
       "text": "Pip sat on the leaf. Crunch! It was not soft. He put the leaf back.",
       "words": [
@@ -580,6 +586,7 @@
     {
       "page": 7,
       "image": "art/p07.webp",
+      "layout": "inset",
       "audio": "audio/p07.mp3",
       "text": "Pip looked down at the soft blue rug. He pulled it to the basket. Huff, puff!",
       "words": [
@@ -684,6 +691,7 @@
     {
       "page": 8,
       "image": "art/p08.webp",
+      "layout": "corner-left",
       "audio": "audio/p08.mp3",
       "text": "He put the rug on top of the wool. Pat, pat. It was very soft.",
       "words": [
@@ -782,6 +790,7 @@
     {
       "page": 9,
       "image": "art/p09.webp",
+      "layout": "right",
       "audio": "audio/p09.mp3",
       "text": "Pip slid into the basket. Snug! His paws were warm. His tummy was warm.",
       "words": [
@@ -874,6 +883,7 @@
     {
       "page": 10,
       "image": "art/p10.webp",
+      "layout": "left",
       "audio": "audio/p10.mp3",
       "text": "It was cold outside. It was cosy inside. Good night, Pip.",
       "words": [

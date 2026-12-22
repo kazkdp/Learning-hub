@@ -17,6 +17,18 @@
     "Pip slid it onto his right paw. Snug! He wiggled his left paw. He wiggled his right paw. Both paws were cosy and warm.",
     "Pip patted his pocket twice. Pat, pat. Next time, he would look right there first."
   ],
+  "layouts": [
+    "right",
+    "centre",
+    "corner-right",
+    "corner-right",
+    "right",
+    "centre",
+    "left",
+    "right",
+    "centre",
+    "centre"
+  ],
   "talk": {
     "order": [
       1,

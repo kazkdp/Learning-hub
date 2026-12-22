@@ -5,12 +5,13 @@
 //   2. library/reader.html uses Web Audio API only (zero <audio> tags, zero new Audio(), zero createElement('audio')).
 //   3. books/catalog.json and books/_words/words-map.json conform to the locked schema.
 //   4. Every book in books/catalog.json has valid cover.webp, book.json, page art/audio files, UK band (eyfs..y6), shelf, cover colour, and valid word timestamps.
-import { readFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ALLOWED_BANDS = new Set(['eyfs', 'y1', 'y2', 'y3', 'y4', 'y5', 'y6']);
 const SHELVES = new Set(['Everyday stories', 'Tales everyone knows', 'The real world', 'Feelings and new places', 'Mysteries', 'Poems and plays']);
 const CLOTHS = new Set(['clay', 'blue', 'sage', 'gold', 'teal', 'lavender']);
+const LAYOUTS = new Set(['left', 'right', 'inset', 'inset-right', 'corner-left', 'corner-right', 'centre', 'sky', 'classic']);
 const SLUG_RE = /^[a-z0-9-]+$/;
 const problems = [];
 
@@ -60,6 +61,20 @@ for (const file of hasReader ? ['library/reader.html', 'library/reader.js'] : []
   const code = readFileSync(file, 'utf8');
   if (/<audio\b/i.test(code) || /\bnew\s+Audio\s*\(/i.test(code) || /createElement\s*\(\s*['"]audio['"]\s*\)/i.test(code)) {
     problems.push(`${file} uses an HTML5 <audio> element (must use Web Audio API AudioContext only)`);
+  }
+}
+
+// A book's own small style changes: Picture view of that one book, nothing else.
+const reader = existsSync('library/reader.js') ? readFileSync('library/reader.js', 'utf8') : '';
+const listed = (/STYLED = \[([^\]]*)\]/.exec(reader)?.[1].match(/[a-z0-9-]+/g) || []).sort();
+const styles = existsSync('library/book-styles') ? readdirSync('library/book-styles').map((f) => f.replace(/\.css$/, '')).sort() : [];
+if (listed.join() !== styles.join()) problems.push(`library/book-styles/ has ${styles.join(', ')} but STYLED in library/reader.js lists ${listed.join(', ')}`);
+for (const slug of styles) {
+  const css = readFileSync(`library/book-styles/${slug}.css`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const [, selectors] of css.matchAll(/([^{}]+)\{/g)) {
+    for (const one of selectors.split(/,(?![^(]*\))/)) {
+      if (!one.trim().startsWith(`#book[data-view="picture"][data-book="${slug}"]`)) problems.push(`library/book-styles/${slug}.css: "${one.trim()}" would reach other books or Classic view`);
+    }
   }
 }
 
@@ -230,6 +245,8 @@ if (hasCatalog) {
           for (const said of [p, p?.easy]) if (said?.audio) kb += checkSize(join('books', id, said.audio), 'page');
         }
         if (kb > MAX_KB.book) problems.push(`books/${id} is ${(kb / 1000).toFixed(1)} MB; the most for a book is ${MAX_KB.book / 1000} MB`);
+        const withLayout = book.pages.filter((p) => p && p.layout !== undefined).length;      // none at all is an older book: Classic view only
+        if (withLayout && withLayout !== book.pages.length) problems.push(`${bookPath}: every page needs a layout, or none`);
         const withEasy = book.pages.filter((p) => p && p.easy).length;
         if (withEasy && withEasy !== book.pages.length) problems.push(`${bookPath}: every page needs easier words, or none`);
 
@@ -247,6 +264,7 @@ if (hasCatalog) {
           } else if (!existsSync(join('books', id, p.image))) {
             problems.push(`${prefix}: missing image file "${join('books', id, p.image)}"`);
           }
+          if (p.layout !== undefined && !LAYOUTS.has(p.layout)) problems.push(`${prefix}: "${p.layout}" is not a layout (${[...LAYOUTS].join(', ')})`);
           checkWords(p, prefix, id);
           if (p.easy) checkWords(p.easy, `${prefix} (easier words)`, id);
         });

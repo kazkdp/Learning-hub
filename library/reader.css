@@ -1,5 +1,6 @@
 /* The Library's book (library/reader.html): a hardback that opens, with pages that turn.
-   Wide screens show two pages: picture left, words right. Upright screens show one page: picture above words.
+   This file is the book, its buttons and Classic view: picture left and words right, or picture above words on an
+   upright screen. Picture view is picture.css.
    reader.js sets --p, one hundredth of a page's width, so everything on the paper scales with the book. */
 /* Colours are the hub's (kit/ui.css): the Library's sage around the book, the blue main button, white for the rest. */
 :root { --paper: #FFFDF8; --main: linear-gradient(180deg, #4A85C6 0%, #346BA8 100%); --lit: #FBE3A0; --turn: cubic-bezier(.45, .05, .3, 1); }
@@ -44,7 +45,7 @@ body { overflow: hidden; }
 /* A page taller than the picture shows all of it, set on the paper with a margin. */
 .tall:not(.one) .pg.art { display: flex; align-items: center; padding: calc(var(--p) * 5); }
 .tall:not(.one) .pg.art img { height: auto; aspect-ratio: 4 / 3; border-radius: 4px; }
-.words { display: flex; flex-direction: column; justify-content: center; padding: calc(var(--p) * 5) calc(var(--p) * 7) max(calc(var(--p) * 12), 66px) calc(var(--p) * 11); }
+.words { display: flex; flex-direction: column; justify-content: center; padding: calc(var(--p) * 5) calc(var(--p) * 7) calc(var(--p) * 5) calc(var(--p) * 11); }
 .words p { margin: 0 0 .28em; line-height: 1.55; text-wrap: pretty; }
 .words .who { margin-right: .35em; color: #346BA8; font-weight: 700; }
 html[data-spacious="1"] .words p { letter-spacing: .055em; word-spacing: .2em; line-height: 1.8; }
@@ -121,18 +122,48 @@ html[data-ruler="1"] .ruler.is-on { display: block; }
 #reader .big, #reader .say, #bar { font-family: var(--lh-font); }
 #reader .say { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 18px 0 13px; border-radius: 24px; background: #E2EEF9; color: #234E7A; font-weight: 700; font-size: 16px; }
 #reader svg.ico { width: 26px; height: 26px; flex: none; }
-#reader .nav { position: absolute; top: 50%; width: 52px; height: 72px; margin-top: -36px; border-radius: 16px; background: #fff; display: grid; place-items: center; box-shadow: 0 1px 2px #1b202814, 0 8px 18px -10px #1b202840; z-index: 9; }
-.nav.prev { left: 12px; }
-#reader .nav.next { right: 12px; background: var(--main); color: #fff; }
-#bar { display: none; }
-.upright #bar { display: grid; grid-template-columns: 72px 1fr 72px; gap: 12px; padding: 0 14px 14px; }
-#reader.upright .nav { display: none; }
-#reader #bar button { min-height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; }
-#reader #bar .prev { background: #fff; }
+#bar { display: grid; grid-template-columns: 1fr auto minmax(184px, auto) auto 1fr; align-items: center; gap: 12px; padding: 0 24px 12px; }
+#bar .where { font-size: 16px; color: var(--lh-ink-soft); }
+#reader #bar button { min-height: 52px; border-radius: 26px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; }
+#reader #bar .prev, #reader #bar .next { width: 72px; background: #fff; box-shadow: 0 1px 3px #1b202824; }
 #reader #bar .next { background: var(--main); color: #fff; }
+.looks { display: flex; justify-content: flex-end; gap: 6px; }
+.upright .looks, .low .looks { display: contents; }
+#reader #bar .aa { min-width: 52px; font-size: 21px; font-weight: 700; }
+#reader #bar .view { min-width: 146px; }
 #reader #bar .off { visibility: hidden; }
+.upright #bar { grid-template-columns: 64px 1fr 64px 48px; gap: 10px; padding: 0 14px 14px; }
+.upright #bar .where, #reader.upright #bar .view { display: none; }
+#reader.upright #bar .prev, #reader.upright #bar .next { width: auto; }
+#reader.upright #bar .say { padding: 0 10px; font-size: 15px; white-space: nowrap; }
+#reader:not(.upright) .words .foot { display: none; }
+/* a phone on its side: the buttons stand either side of the book */
+.low #bar { position: absolute; inset: 0; display: block; padding: 0; pointer-events: none; }
+.low #desk { grid-row: 1 / -1; }
+#reader.low { position: relative; }
+#reader.low #bar :is(.where, button) { position: absolute; width: 56px; min-width: 0; min-height: 52px; padding: 0; pointer-events: auto; }
+.low #bar button span { display: none; }
+#reader.low #bar .where { left: 10px; top: 12px; min-height: 0; font-size: 13px; line-height: 1.25; text-align: center; }
+#reader.low #bar .prev { left: 10px; top: calc(50% - 26px); }
+#reader.low #bar .view { left: 10px; bottom: 10px; }
+#reader.low #bar .aa { right: 10px; top: 10px; }
+#reader.low #bar .next { right: 10px; top: calc(50% - 26px); }
+#reader.low #bar .say { right: 10px; bottom: 10px; }
+
+#looks { border: 0; border-radius: 22px; padding: 26px; width: min(94vw, 460px); max-height: 92dvh; overflow: auto; background: #FFFDF8; color: var(--lh-ink); box-shadow: 0 24px 70px #0F282466; font: 17px/1.4 var(--lh-font); }
+#looks::backdrop { background: #17332F99; }
+#looks h2 { margin: 0 0 18px; font-size: 22px; }
+.pick-row { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 700; }
+#looks button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; }
+#looks .pick { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+#looks .pick button { min-height: 48px; padding: 0 6px; border-radius: 24px; font-weight: 400; font-size: 16px; }
+#looks .pick button[aria-pressed="true"] { background: #fff; font-weight: 700; box-shadow: 0 1px 4px #0003; }
+#looks .story { font-family: Literata, Georgia, serif; }
+#looks .done { margin: 8px auto 0; min-height: 52px; padding: 0 34px; border-radius: 26px; background: var(--main); color: #fff; font-weight: 700; display: block; }
+#looks :focus-visible { outline: 3px solid #234E7A; outline-offset: 2px; }
 
 .phonics-pill { position: fixed; z-index: 20; background: #234E7A; color: #fff; border-radius: 14px; padding: 5px 16px; font: 700 22px/1.4 Andika, sans-serif; box-shadow: 0 6px 16px #1b202833; transform: translate(-50%, -100%); pointer-events: none; white-space: nowrap; }
+.phonics-pill.under { transform: translate(-50%, 0); }
 .message { margin: auto; max-width: 520px; background: var(--paper); border-radius: 18px; padding: 28px; --cloth: #4D735A; --p: 5px; }
 
 html[data-calm="1"] #book, html[data-calm="1"] .edge { transition: none; }

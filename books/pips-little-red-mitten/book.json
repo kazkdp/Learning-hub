@@ -10,6 +10,7 @@
     {
       "page": 1,
       "image": "art/p01.webp",
+      "layout": "right",
       "audio": "audio/p01.mp3",
       "text": "Pip was a very small mouse. Pip had one little red mitten. It was soft. It was warm.",
       "words": [
@@ -126,6 +127,7 @@
     {
       "page": 2,
       "image": "art/p02.webp",
+      "layout": "centre",
       "audio": "audio/p02.mp3",
       "text": "Pip put the mitten on his left paw. Snug! Pip looked at his right paw. Oh, no! It was cold!",
       "words": [
@@ -254,6 +256,7 @@
     {
       "page": 3,
       "image": "art/p03.webp",
+      "layout": "corner-right",
       "audio": "audio/p03.mp3",
       "text": "Pip went tip-tap, tip-tap to the big brown basket. He looked inside. Just a dry leaf. No mitten.",
       "words": [
@@ -370,6 +373,7 @@
     {
       "page": 4,
       "image": "art/p04.webp",
+      "layout": "corner-right",
       "audio": "audio/p04.mp3",
       "text": "Pip went tip-tap, tip-tap under the soft blue rug. He peeked underneath. Just a round button. No mitten.",
       "words": [
@@ -486,6 +490,7 @@
     {
       "page": 5,
       "image": "art/p05.webp",
+      "layout": "right",
       "audio": "audio/p05.mp3",
       "text": "Pip went tip-tap, tip-tap behind the yellow chair. He stretched his neck. Just a fluffy bit of wool. No mitten.",
       "words": [
@@ -614,6 +619,7 @@
     {
       "page": 6,
       "image": "art/p06.webp",
+      "layout": "centre",
       "audio": "audio/p06.mp3",
       "text": "Pip sat down and gave a tiny sigh. Huff.",
       "words": [
@@ -676,6 +682,7 @@
     {
       "page": 7,
       "image": "art/p07.webp",
+      "layout": "left",
       "audio": "audio/p07.mp3",
       "text": "He rubbed his cold right paw against his jumper. Bump! Something soft poked his tummy from inside his pocket.",
       "words": [
@@ -798,6 +805,7 @@
     {
       "page": 8,
       "image": "art/p08.webp",
+      "layout": "right",
       "audio": "audio/p08.mp3",
       "text": "Pip reached in and pulled it out. It was his other little red mitten!",
       "words": [
@@ -890,6 +898,7 @@
     {
       "page": 9,
       "image": "art/p09.webp",
+      "layout": "centre",
       "audio": "audio/p09.mp3",
       "text": "Pip slid it onto his right paw. Snug! He wiggled his left paw. He wiggled his right paw. Both paws were cosy and warm.",
       "words": [
@@ -1042,6 +1051,7 @@
     {
       "page": 10,
       "image": "art/p10.webp",
+      "layout": "centre",
       "audio": "audio/p10.mp3",
       "text": "Pip patted his pocket twice. Pat, pat. Next time, he would look right there first.",
       "words": [

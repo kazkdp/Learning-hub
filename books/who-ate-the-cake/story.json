@@ -20,6 +20,20 @@
     "Ben looked in the hen house. There sat Hetty the hen. She had pink icing on her beak.",
     "Gran laughed. She cut the rest of the cake. Hetty did not get any more. She had already had hers."
   ],
+  "layouts": [
+    "inset-right",
+    "corner-right",
+    "corner-right",
+    "inset",
+    "sky",
+    "corner-left",
+    "inset-right",
+    "inset",
+    "inset-right",
+    "inset",
+    "inset-right",
+    "centre"
+  ],
   "talk": {
     "order": [
       1,

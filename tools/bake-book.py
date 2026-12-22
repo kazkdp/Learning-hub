@@ -23,6 +23,7 @@ What "bake" does:
   - pictures: raw/*.png or .jpg -> cover.webp and art/pNN.webp (1152x864), and raw/hero.png -> hero.webp
   - one narration clip per page, and the time of every word in it (worked out offline by pocketsphinx)
   - one clip for each word that books/_words/ does not have yet; words already there are reused
+  - each page's layout from story.json, which says how Picture view sets it
   - writes book.json, books/_words/words-map.json and the book's line in books/catalog.json
 
 Needs: ffmpeg, `pip install pocketsphinx`, and for "bake" a Google Cloud Text-to-Speech key in the
@@ -63,6 +64,10 @@ CELL_MIN_W = 500     # Kas, 22 Dec 2026: pictures from a grid may be this small
 BANDS = {'eyfs', 'y1', 'y2', 'y3', 'y4', 'y5', 'y6'}
 SHELVES = {'Everyday stories', 'Tales everyone knows', 'The real world', 'Feelings and new places', 'Mysteries',
            'Poems and plays'}
+# How a page is set in Picture view (library/picture.css). Kept the same as LAYOUTS in library/reader.js.
+LAYOUTS = ('left', 'right', 'inset', 'inset-right', 'corner-left', 'corner-right', 'centre', 'sky', 'classic')
+SMALL_LAYOUTS = {'inset', 'inset-right', 'classic'}     # the only ones a small picture looks sharp in
+BIG_MIN_W = 900
 CLOTHS = {'clay', 'blue', 'sage', 'gold', 'teal', 'lavender'}
 LINE_GAP = 0.35     # seconds of quiet between two speakers in a play
 
@@ -160,6 +165,12 @@ def talk_problems(talk, count):
     return out
 
 
+def layout_problems(layouts, count):
+    if not isinstance(layouts, list) or len(layouts) != count:
+        return [f'"layouts" needs one name for each of the {count} pages (see "Choosing a layout" in HOW-TO-MAKE-A-BOOK.md)']
+    return [f'page {n}: "{name}" is not a layout: use one of {", ".join(LAYOUTS)}' for n, name in enumerate(layouts, 1) if name not in LAYOUTS]
+
+
 def load_story(slug):
     if not re.match(r'^[a-z0-9-]+$', slug):
         raise BookError('the book folder name may only use a-z, 0-9 and -')
@@ -190,6 +201,8 @@ def load_story(slug):
         problems.append('"coverPage" must be the number of one of the pages')
     if 'questions' in (story.get('talk') or {}) or not (folder / 'talk.json').exists():
         problems += talk_problems(story.get('talk'), len(full))
+    if 'layouts' in story:
+        problems += layout_problems(story['layouts'], len(full))
     pages = []
     for kind, texts in (('page', full), ('easy page', easier)):
         for i, marked in enumerate(texts, 1):
@@ -220,6 +233,12 @@ def picture_source(folder, name, cover_page=None):
     return None
 
 
+def width_of(picture):
+    done = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width', '-of', 'csv=p=0', str(picture)],
+                          capture_output=True, text=True)
+    return int(re.match(r'\d+', done.stdout)[0]) if re.match(r'\d', done.stdout) else 0
+
+
 def pictures(folder, count):
     yield 'cover', folder / 'cover.webp'
     for i in range(1, count + 1):
@@ -248,6 +267,17 @@ def survey(folder, story, pages, bank):
     for name, out in pictures(folder, len(story['pages'])):
         if not out.exists() and not picture_source(folder, name, story.get('coverPage')):
             problems.append(f'no picture for {name} (put it in books/{folder.name}/raw/{name}.png)')
+    layouts = story.get('layouts')
+    if not layouts:
+        problems += layout_problems(layouts, len(story['pages']))
+    for n, layout in enumerate(layouts or [], 1):
+        name = f'p{n:02d}'
+        src, out = picture_source(folder, name), folder / 'art' / f'{name}.webp'
+        if layout in SMALL_LAYOUTS or not src or (out.exists() and out.stat().st_mtime >= src.stat().st_mtime):
+            continue
+        if width_of(src) < BIG_MIN_W:
+            problems.append(f'{name} is only {width_of(src)} wide, which looks blurred as "{layout}": change its layout to "inset" or '
+                            f'"inset-right", or paint that page on its own')
     return keys, new, given, problems
 
 
@@ -479,7 +509,7 @@ def bake(slug, again):
         if page['easy']:
             out_pages[page['n'] - 1]['easy'] = said
         else:
-            out_pages.append({'page': page['n'], 'image': f'art/p{page["n"]:02d}.webp', **said})
+            out_pages.append({'page': page['n'], 'image': f'art/p{page["n"]:02d}.webp', 'layout': story['layouts'][page['n'] - 1], **said})
     for k in new:
         clip = WORDS_DIR / 'audio' / clip_name(k)
         to_mp3(speak(given[k].get('say', k), WORD_VOICE, key), clip, trim=True)
@@ -518,6 +548,14 @@ def copy_book(slug, source, site):
         raise BookError(f'books/{slug}/book.json needs "topic", one of {", ".join(sorted(SHELVES))}, '
                         f'and "cloth", one of {", ".join(sorted(CLOTHS))}')
 
+    story = load_json(made / 'story.json') if (made / 'story.json').exists() else {}
+    layouts = story.get('layouts') or plan.get('layouts') or [p.get('layout') for p in book['pages']]
+    problems = layout_problems(layouts, len(book['pages']))
+    if problems:
+        raise BookError('\n  '.join(['add the layouts to story.json, then publish again (nothing needs recording again):'] + problems))
+    for page, layout in zip(book['pages'], layouts):
+        page['layout'] = layout
+
     for old in ('art', 'audio'):
         shutil.rmtree(live / old, ignore_errors=True)
     for pattern in ('story.json', 'cover.webp', 'hero.webp', 'talk.json', 'talk-*.mp3', 'art/*.webp', 'audio/*.mp3'):
@@ -525,6 +563,8 @@ def copy_book(slug, source, site):
             to = live / f.relative_to(made)
             to.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f, to)
+    if story:
+        save_json(live / 'story.json', {**story, 'layouts': layouts})      # a story from before layouts existed keeps the site's
     save_json(live / 'book.json', book)
 
     bank_path = site / 'books/_words/words-map.json'
