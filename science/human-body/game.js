@@ -1,12 +1,15 @@
 /* My Body – the app (game.js).
    One app, a ladder per chapter (Kas, 21 Dec 2026): science/human-body.html?ch=outside is chapter 1, saved and
    reported as "science/human-body/outside.html" (kit/stars.js and kit/kit.js read <html data-chapter-param="ch">).
-   With no chapter in the address it is the front page: "Carry on" and the chapters (Kas, 21 Dec 2026: the free-tap
-   Explorer went, because the lessons already ask the child to tap the parts).
+   With no chapter in the address it is the front page: one big "Carry on" and a quiet "Pick a topic".
+
+   One route (RULES.md §9, Kas, 21 Dec 2026): route.js picks the next chapter in school-year order and says how many
+   of this chapter's stages are open. When he finishes the open ones, the end card takes him on to the next chapter.
 
    Teach first (Kas, 21 Dec 2026): each stage starts with its scene (scenes.js, played by theatre.js): the figure
    shows and names the parts by itself, nothing can be pressed, then the "your turn" chime, then the questions.
-   A new kind of puzzle still gets its "Watch me" demo after the scene. "Watch again" replays the scene.
+   A new kind of puzzle gets its "Watch me" demo inside the scene (a beat with watch: true) or, where the scene has
+   none, straight after it. The first question is about the last thing he saw. "Watch again" replays the scene.
 
    The ladder (kit/ladder.js) decides what comes next; the coach (kit/coach.js) does the cards, the demo finger,
    the banner and the 👪 panel; the tap guard (kit/guard.js) ignores fast tapping. This file makes each puzzle
@@ -67,6 +70,7 @@
     outerEar: 'outer', earCanal: 'canal', eardrum: 'drum', earBones: 'middle', cochlea: 'inner', hearingNerve: 'nerve',
     cellMembrane: 'edge', cytoplasm: 'jelly', nucleus: 'nucleus', mitochondria: 'mito', nerveCell: 'nerveC', muscleCell: 'muscleC', ciliatedCell: 'ciliaC',
     cellL: 'L1', tissue: 'L2', organL: 'L3', system: 'L4', organism: 'L5',
+    brain: 'brain', apple: 'thing', drum: 'thing',
     baby: 'age1', toddler: 'age2', child: 'age3', teenager: 'age4', adult: 'age5', olderAdult: 'age6' };
 
   // A part's area in its view (small parts are checked first when a tap could be two parts).
@@ -90,34 +94,25 @@
   /* ======================================================================
      THE FRONT PAGE (no chapter in the address)
      ====================================================================== */
+  const R = window.BodyRoute, CHAPTERS = window.BodyChapters || {};
+  function settings() { try { return (window.Kit && Kit.rawStore && Kit.rawStore().settings) || {}; } catch (e) { return {}; } }
+  function program() { return settings()[R.SETTING] || {}; }   // { startAt, last } (route.js)
+  function saveProgram(patch) { try { Kit.setting(R.SETTING, Object.assign({}, program(), patch)); } catch (e) { /* not saved: carry on */ } }
+  // A chapter a grown-up has hidden or retired (Parent Report) is left out of the route and the list.
+  function isShown(ch) {
+    try { return Curriculum.chapterVisibility('science/human-body/' + ch + '.html', Kit.rawStore()).status === 'active'; } catch (e) { return true; }
+  }
   if (!CH) { home(); return; }
 
   /* ======================================================================
      A CHAPTER ON THE LADDER
      ====================================================================== */
-  /* Fair to the learner's key stage. A chapter climbs from primary into KS3 by itself, as every hub app does,
-     but two things hold the step: the first KS3 stage of a chapter is a fluent stage (the primary part must be
-     right again and again, over 3 play days, before it opens), and a chapter whose KS3 work stands on another
-     chapter waits for it (ks3Needs: food and breathing need the blood carrying oxygen and food, the heart
-     chapter up to stage 3). Systems that stand on their own (bones, muscles, senses) wait for nothing else.
-     Until a need is met the chapter ends at its last primary stage; the KS3 stages join by themselves later,
-     and progress already saved further on is never taken away. */
-  const KS3 = ['y7', 'y8', 'y9'];
-  function progressOf(ch) {
-    try {
-      const st = window.Kit && Kit.rawStore ? Kit.rawStore() : null;
-      const raw = st && st.settings && st.settings['progress:science/human-body/' + ch + '.html'];
-      const d = raw && (raw.data && typeof raw.data === 'object' ? raw.data : raw);
-      return d ? { level: Number(d.level) || 0, expert: !!d.expert } : { level: 0, expert: false };
-    } catch (e) { return { level: 0, expert: false }; }
-  }
-  function chapterStages() {
-    const all = CH.STAGES, needs = CH.ks3Needs || {};
-    const firstKs3 = all.findIndex((x) => KS3.indexOf(x.band) >= 0);
-    if (firstKs3 <= 0) return all;
-    if (progressOf(chId).level > firstKs3) return all;
-    const met = Object.keys(needs).every((ch) => { const p = progressOf(ch); return p.expert || p.level >= needs[ch]; });
-    return met ? all : all.slice(0, firstKs3);
+  // The route says how many of this chapter's stages are open (route.js); the ladder is given only those, and the
+  // record it loads and saves goes through the route, so a chapter can wait for a later school year.
+  const ALL = CH.STAGES, START_YEAR = R.floorOf(program().startAt);
+  function openStages() {
+    const d = R.savedOf(settings(), chId);
+    return ALL.slice(0, R.openCount(ALL, d, R.openYear(CHAPTERS, settings(), chId, isShown), START_YEAR));
   }
   /* ---------- one fact at a time (autism first: no paragraph before a puzzle) ----------
      A stage's line is its teaching. The stage card shows only its first sentence or two, plus any sentence no
@@ -183,11 +178,14 @@
     return '';
   }
 
-  const STAGES = chapterStages(), TOP = STAGES.length;
+  const STAGES = openStages(), TOP = STAGES.length;
   const STG = [null].concat(STAGES.map((st) => Object.assign({}, st, { full: st.line })));
   const sceneOf = (n) => (STG[n] && SCENES[STG[n].id]) || null;   // the stage's scene (scenes.js), if it has one
   STAGES.forEach((st, i) => { STG[i + 1].line = cardOf(STG[i + 1], i + 1); });
-  const ladder = Ladder.create({ stages: STAGES, words: CH.words, keep: {
+  const ladder = Ladder.create({ stages: STAGES, words: CH.words, storage: {
+    load: () => R.toLadder(ALL, TOP, window.Stars ? Stars.load() : null, START_YEAR),
+    save: (d) => { if (window.Stars) Stars.save(R.fromLadder(ALL, TOP, d, START_YEAR)); },
+  }, keep: {
     save: () => ({ met: Object.keys(MET) }),
     load: (d) => { (d && Array.isArray(d.met) ? d.met : []).forEach((k) => { MET[k] = 1; }); },
   } });
@@ -199,9 +197,9 @@
     ladder: () => ladder, stages: STG, top: TOP, shell: '.app-shell',
     words: { items: CH.words.items, expert: CH.words.expert, expertLine: CH.words.expertLine },
     onPause: () => { S.paused = true; clearTimers(); },
-    onStart: () => { S.started = true; coach.hideAllCards(); next(); },
+    onStart: () => { S.started = true; saveProgram({ last: chId }); coach.hideAllCards(); next(); },
     onTurn: () => { $('turnBtn').classList.remove('visible'); coach.hideBanner(); S.demo = false; next(); },
-    onKeepGoing: () => { coach.hideAllCards(); next(); },
+    onKeepGoing: () => { const to = moveOn(); if (to) { location.href = '?ch=' + encodeURIComponent(to.ch); return; } coach.hideAllCards(); next(); },
     canNext: () => S.solved && !S.paused && !coach.demo.running,
     onNext: () => next(),
     onRestart: () => { if (!S.started) return; if (window.Theatre) Theatre.stop(); coach.stopDemo(); coach.hideAllCards(); coach.hideBanner(); $('turnBtn').classList.remove('visible'); next(); },
@@ -218,10 +216,10 @@
   function next() {
     clearTimers();
     coach.hideBanner();
-    const plan = ladder.next();
+    const plan = rememberFirst() || ladder.next();
     coach.updatePanel();
     if (plan.card === 'end') { S.paused = true; coach.endSitting(); return; }
-    if (plan.card === 'expert') { S.paused = true; coach.endCard('expert'); return; }
+    if (plan.card === 'expert') { S.paused = true; partDone(); return; }
     if (plan.card) {
       const st = STG[plan.stage];
       if ((plan.card === 'new' || plan.card === 'again') && sceneOf(plan.stage) && window.Theatre) { playScene(plan); return; }
@@ -233,19 +231,61 @@
     show(makeItem(plan), false);
   }
 
+  /* "Remember": a visit that opens on a new stage starts with two questions from the stages before it, and only then
+     the new scene, so the scene is followed by its own questions. (The ladder's warm-ups would come after the scene.) */
+  let remember = 2;
+  function rememberFirst() {
+    const st = ladder.state;
+    if (!remember) return null;
+    if (st.placing || !st.solved || st.stage < 2 || st.expert || st.seen.indexOf(ladder.id(st.stage)) >= 0) { remember = 0; return null; }
+    const n = Math.max(1, st.stage - remember);
+    if (--remember === 0) ladder.moveTo(st.stage);        // the ladder's own warm-ups are done
+    return { stage: n, step: ladder.topStep(n), warm: true };
+  }
+  // He has finished every open stage of this chapter: where the route goes next (null: stay here).
+  function moveOn() {
+    if (!ladder.state.expert) return null;
+    const to = R.next(CHAPTERS, settings(), isShown);
+    return to && !to.finished && to.ch !== chId ? to : null;
+  }
+  function partDone() {
+    const to = moveOn();
+    if (TOP === ALL.length && !to) { coach.endCard('expert'); return; }
+    const line = to ? 'Next: ' + CHAPTERS[to.ch].title + '.' : 'You can keep going to stay sharp.';
+    coach.hideBanner();
+    $('endTitle').textContent = 'You finished this part! \u{1F3C6}';
+    $('endLine').textContent = line;
+    coach.say('You finished this part! ' + line);
+    coach.showCard('endCard');
+  }
+
+  /* ---------- the hands-on puzzles and the games (games.js): this file's own tools, handed over ---------- */
+  const GAMES = window.BodyGames ? BodyGames.create({ A, AT, CH, S, $, pick, shuffle, esc, coach, bySize, tip, sound, wobble, canTap, glow, glowFor, svgPoint, addCard, setPrompt, right, answerCard,
+    optPic: (o) => optPic(o, S.tone), fig: () => fig(), svgEl: () => svgEl(), layer: (n) => layer(n), cardFor: (id) => cardFor(id), motionOK: () => motionOK(), current: () => current, redraw: (it) => drawFigure(it, true), miss: missed }) : {};
+  const gameOf = (it) => GAMES[it.kind];
+
   /* ---------- making a puzzle from the stage's step ---------- */
+  // Just after a scene: what its last beat was about (scenes.js: first, firstSide), until one question has asked it.
+  const firstOf = (stageN) => (S.after && S.after.stage === stageN ? S.after.scene : null);
   function specFor(stageN, stepN) {
     const st = STG[stageN], step = st.steps[Math.min(stepN, st.steps.length - 1)];
+    if (firstOf(stageN)) {   // straight after the scene: the last thing he saw
+      const f = firstOf(stageN), m = step.mix.find((x) => x.k === 'sense' || x.k === 'scene' || (x.pool && x.pool.indexOf(f.first) >= 0));
+      if (m) return Object.assign({}, m);
+    }
     const key = stageN + ':' + stepN;
     S.turn[key] = ((S.turn[key] || 0) + 1) % step.mix.length;
     return Object.assign({}, step.mix[S.turn[key]]);
   }
   function makeItem(plan, forDemo) {
     const spec = specFor(plan.stage, forDemo ? 0 : plan.step);
+    const first = firstOf(plan.stage);
+    if (first && !forDemo) S.after = null;
     // One skin tone everywhere (Kas, 21 Dec 2026): the same body in every picture.
     const it = { spec, stage: plan.stage, kind: spec.k, tone: S.tone };
     const view = it.view = pick(spec.views || ['front']);
-    if (spec.k === 'sense' || spec.k === 'senseWord' || spec.k === 'scene') return makeSense(it);
+    if (GAMES[spec.k]) return GAMES[spec.k].make(it);
+    if (spec.k === 'sense' || spec.k === 'scene') return makeSense(it, first && first.first);
     if (spec.k === 'choose') return makeChoose(it);
     if (spec.k === 'next') return makeNext(it);
     if (spec.k === 'order') { it.seq = spec.path.slice(0, spec.n || spec.path.length); it.done = 0; it.stepMisses = 0; return it; }
@@ -253,12 +293,13 @@
     if (spec.k === 'side') {
       it.target = pick(pool.filter((p) => p !== S.lastTarget).length ? pool.filter((p) => p !== S.lastTarget) : pool);
       it.side = pick(['left', 'right']);
+      if (first) { it.target = first.first; it.side = first.firstSide; }
       S.lastTarget = it.target;
       return it;
     }
     if (spec.k === 'label' || spec.k === 'missing' || spec.k === 'wrong' || spec.k === 'place') return makeLabels(it, pool);
     const others = pool.filter((p) => p !== S.lastTarget);
-    it.target = pick(others.length ? others : pool);
+    it.target = first && pool.indexOf(first.first) >= 0 ? first.first : pick(others.length ? others : pool);
     S.lastTarget = it.target;
     if (spec.n > 0) {
       let rest = pool.filter((p) => p !== it.target);
@@ -303,16 +344,29 @@
     if (id === 'out') return { word: 'out of the body, when you go to the toilet' };
     return { word: AT.word(id), crop: AT.CROPS[id] ? id : null };
   }
-  const optPic = (o, tone) => o.crop ? cropSvg(o.crop, tone) : (o.pic ? '<span class="emoji-pic small" aria-hidden="true">' + o.pic + '</span>' : '');
+  const optPic = (o, tone) => o.crop ? cropSvg(o.crop, tone) : o.prop ? Theatre.picture(o.prop) : (o.pic ? '<span class="emoji-pic small" aria-hidden="true">' + o.pic + '</span>' : '');
 
-  function makeSense(it) {
-    const spec = it.spec;
-    let sense;
-    if (spec.k === 'scene') { const sc = pick(AT.SCENES.filter((x) => x.text !== S.lastTarget)); it.scene = sc; S.lastTarget = sc.text; sense = AT.SENSES.find((s) => s.id === sc.sense); }
-    else { sense = pick(AT.SENSES.filter((s) => s.id !== S.lastTarget)); S.lastTarget = sense.id; }
+  // The senses: tap the part on the face ("Tap the part you smell with."), or, for "which sense?", the part that
+  // tells you what happened. Touch is felt with the skin, all over: that one is picked from three small pictures.
+  const FACE_SENSES = AT.SENSES.filter((s) => s.id !== 'touch').map((s) => s.part);
+  function makeSense(it, first) {
+    const spec = it.spec, scene = spec.k === 'scene';
+    const list = scene ? AT.SCENES : AT.SENSES;
+    const idOf = (x) => scene ? x.sense : x.id, keyOfIt = (x) => scene ? x.text : x.id;
+    const x = pick(list.filter((q) => first ? idOf(q) === first : keyOfIt(q) !== S.lastTarget));
+    S.lastTarget = keyOfIt(x);
+    const sense = scene ? AT.SENSES.find((s) => s.id === x.sense) : x;
     it.sense = sense;
-    const rest = shuffle(AT.SENSES.filter((s) => s.id !== sense.id)).slice(0, spec.n - 1);
-    it.options = shuffle([sense].concat(rest));
+    if (sense.id === 'touch') {
+      it.kind = 'choose';
+      it.q = { q: scene ? x.text + ' Which part feels it?' : sense.ask, prop: scene ? '' : sense.prop, view: scene ? 'front' : '', a: 'hand', opts: ['hand', 'ear', 'eye'], tip: 'Think: which part is touching it?' };
+      it.options = shuffle(it.q.opts);
+      return it;
+    }
+    it.kind = 'tap'; it.view = 'face'; it.target = sense.part;
+    it.ask = scene ? x.text + ' Tap the part that tells you.' : sense.ask;
+    if (scene) it.hint = 'Think: do you see it, hear it, smell it or taste it?';
+    it.choices = spec.n > 0 ? shuffle([sense.part].concat(shuffle(FACE_SENSES.filter((p) => p !== sense.part)).slice(0, spec.n - 1))) : FACE_SENSES.slice();
     return it;
   }
   // Pick parts for labels whose label dots are far enough apart to tap.
@@ -372,8 +426,12 @@
     $('cards').innerHTML = ''; $('cards').className = 'cards';
     $('tip').textContent = '';
     drawFigure(it);
-    const say = { tap: tapItem, name: nameItem, sense: senseItem, senseWord: senseWordItem, scene: sceneItem, label: labelItem, missing: missingItem, wrong: wrongItem, side: sideItem,
+    const say = gameOf(it) ? gameOf(it).show(it) : { tap: tapItem, name: nameItem, label: labelItem, missing: missingItem, wrong: wrongItem, side: sideItem,
       job: jobItem, jobTap: jobTapItem, next: nextItem, order: orderItem, place: labelItem, choose: chooseItem }[it.kind](it);
+    document.querySelector('.app-shell').classList.toggle('no-cards', !$('cards').children.length);
+    const view = pictureOf(it);
+    showWhere(it, view !== shownView);
+    shownView = view;
     setPrompt(say.text, say.pic);
     const learn = demo ? '' : learnFirst(it);
     $('learnLine').hidden = !learn;
@@ -391,8 +449,39 @@
     $('promptPic').innerHTML = pic || '';
     $('promptPic').hidden = !pic;
   }
-  function drawFigure(it) {
+  /* A close-up in a question says where it comes from: a small whole body in the corner with a ring round the place. When
+     the picture changes, the new one grows out of that ring. */
+  let shownView = '';
+  function showWhere(it, fresh) {
+    const view = pictureOf(it), P = view && A.where(view);
+    if (!P) return;
+    const small = P.r < 40 && P.at[1] < 130;             // an eye, an ear, a mouth: the corner shows the head, so the ring can be seen
+    const b = small ? [160, 0, 180, 210] : A.box('front'), d = document.createElement('div');
+    d.className = 'where'; d.setAttribute('aria-hidden', 'true');
+    if (small) d.classList.add('is-head');
+    d.innerHTML = A.svg('front', { tone: 0 }).replace(/viewBox="[^"]*"/, 'viewBox="' + b.join(' ') + '"').replace('</svg>', '<circle class="where-ring" cx="' + P.at[0] + '" cy="' + P.at[1] + '" r="' + (small ? P.r : Math.max(P.r, 62)) + '"/></svg>');
+    fig().appendChild(d);
+    if (it.labels && it.kind !== 'place') {              // in a corner where no name goes
+      const m = svgEl().getScreenCTM(), f = fig().getBoundingClientRect(), w = d.offsetWidth + 14, h = d.offsetHeight + 34;
+      const tags = it.labels.map((l) => [l.side, l.ty * m.d + m.f - f.top]);
+      const free = [['', 'L', 0], ['is-right', 'R', 0], ['is-low', 'L', 1], ['is-right is-low', 'R', 1]].find(([, side, low]) => w && !tags.some((t) => t[0] === side && (low ? t[1] > f.height - h : t[1] < h)));
+      if (free && free[0]) d.className += ' ' + free[0];
+    }
+    const pic = fig().querySelector('svg:not(.where svg), .big-pic');
+    if (!fresh || !pic || !motionOK() || !pic.animate) return;
+    d.classList.add('is-new');
+    const a = d.getBoundingClientRect(), q = pic.getBoundingClientRect();
+    const x = a.left + a.width * (P.at[0] - b[0]) / b[2] - (q.left + q.width / 2), y = a.top + a.height * (P.at[1] - b[1]) / b[3] - (q.top + q.height / 2);
+    pic.animate([{ transform: 'translate(' + x + 'px,' + y + 'px) scale(.06)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 750, easing: 'cubic-bezier(.3,.1,.2,1)' });
+  }
+  const pictureOf = (it) => (it.kind === 'choose' ? (it.q.crop && it.q.crop.view) || it.q.view : fig().querySelector('svg.body-svg') ? it.view : '');
+  function drawFigure(it, plain) {
+    paintFigure(it, plain);
+    if (plain) showWhere(it, false);
+  }
+  function paintFigure(it, plain) {
     fig().className = '';
+    if (!plain && gameOf(it) && gameOf(it).draw) { gameOf(it).draw(it); return; }
     if (it.kind === 'choose') {
       const q = it.q;
       fig().className = 'is-quiet';
@@ -400,19 +489,13 @@
         : q.view ? A.svg(q.view, Object.assign({ tone: it.tone }, q.art || {})).replace('class="body-svg"', 'class="crop-svg wide"')
           // a part the question is about can glow in the picture ("Look at the biceps…")
           .replace('<g class="glows"></g>', '<g class="glows">' + (q.glow || []).map((id) => '<g class="glow target">' + A.shapeSvg(q.view, id, 'vector-effect="non-scaling-stroke"') + '</g>').join('') + '</g>')
-          : '<span class="big-emoji">' + (q.pic || '') + '</span>') + '</div>';
-      return;
-    }
-    if (it.kind === 'sense' || it.kind === 'scene' || it.kind === 'senseWord') {
-      // The senses: one big picture of the thing (or of the part), nothing else (the cards are the choices).
-      fig().className = 'is-quiet';
-      fig().innerHTML = '<div class="big-pic" aria-hidden="true">' + (it.kind === 'senseWord' ? cropSvg(it.sense.part, it.tone)
-        : '<span class="big-emoji">' + (it.kind === 'scene' ? it.scene.pic : it.sense.pic) + '</span>') + '</div>';
+          : q.prop ? Theatre.picture(q.prop) : '<span class="big-emoji">' + (q.pic || '') + '</span>') + '</div>';
       return;
     }
     const vb = viewBox(it.view, it.kind);
     const opts = { tone: it.tone };
     if (it.kind === 'place') opts.hide = it.labels.map((l) => l.id);
+    if (it.spec.build) opts.hide = it.seq;   // each one appears in its place when it is tapped
     if (it.kind === 'next' && A.foodAt) opts.food = A.foodAt[it.cur];
     fig().innerHTML = A.svg(it.view, opts);
     const svg = svgEl();
@@ -440,18 +523,11 @@
   /* ---------- the kinds ---------- */
   function tapItem(it) {
     if (it.spec.n > 0) it.choices.forEach((id) => glow(id, 'choice'));
-    const t = 'Tap ' + AT.phrase(it.target) + '.';
+    const t = it.ask || 'Tap ' + AT.phrase(it.target) + '.';
     return { text: t };
   }
   function sideItem(it) {
     glow(it.target, 'choice');
-    if (it.spec.remind) {
-      const vb = viewBox(it.view, it.kind), u = labelUnit();
-      // a reminder beside the body: which side is the body's own left (it faces you, so its left is on your right)
-      const y = 760, fs = 26 * u, back = it.view === 'back';
-      const note = (x, words) => '<text x="' + x + '" y="' + y + '" font-size="' + fs + '" text-anchor="' + (x > 250 ? 'start' : 'end') + '">' + words + '</text>';
-      layer('marks').innerHTML = '<g class="side-note">' + note(back ? 165 : 335, 'its left') + note(back ? 335 : 165, 'its right') + '</g>';
-    }
     const t = 'Tap the ' + it.side + ' ' + AT.BY[it.target].name + '.';
     return { text: t };
   }
@@ -486,7 +562,7 @@
     return { text: t, voice: t + ' ' + it.options.map((id) => optionInfo(id).word).join(', or ') + '?' };
   }
   function orderItem(it) {
-    shuffle(it.seq).forEach((id) => addCard({ word: optionInfo(id).word, id, order: true, onTap: (b) => orderTap(id, b) }));
+    shuffle(it.seq).forEach((id) => addCard({ word: optionInfo(id).word, pic: it.spec.build ? optPic(optionInfo(id), it.tone) : '', id, order: true, onTap: (b) => orderTap(id, b) }));
     if (it.seq.indexOf('out') >= 0) $('cards').classList.add('is-long');
     if (it.spec.ask) return { text: it.spec.ask, voice: it.spec.ask };   // an order that is not a journey (smallest to biggest)
     const th = it.spec.thing || 'food';   // whose journey: the food's, the blood's, the air's
@@ -498,29 +574,9 @@
     if (it.options.some((id) => optionInfo(id).word.length > 22)) $('cards').classList.add('is-long');
     return { text: q.q, voice: q.say || (q.q + ' ' + it.options.map((id) => optionInfo(id).word).join('. Or, ') + '?') };
   }
-  function senseItem(it) {
-    const s = it.sense;
-    it.options.forEach((o) => addCard({ word: o.partWord, pic: cropSvg(o.part, it.tone), id: o.id, onTap: () => answerCard(o.id === s.id, o.id) }));
-    drawHelpers(it);
-    return { text: 'Which part helps you ' + s.verb + ' ' + s.thing + '?' };
-  }
-  function senseWordItem(it) {
-    const s = it.sense;
-    it.options.forEach((o) => addCard({ word: o.verb, pic: '<span class="emoji-pic small" aria-hidden="true">' + o.pic + '</span>', id: o.id, onTap: () => answerCard(o.id === s.id, o.id) }));
-    drawHelpers(it);
-    const isAre = s.partWord === 'nose' || s.partWord === 'mouth' ? 'does the ' + s.partWord + ' help' : 'do the ' + s.partWord + ' help';
-    return { text: 'What ' + isAre + ' you do?' };
-  }
-  function sceneItem(it) {
-    const s = it.sense, sc = it.scene;
-    it.options.forEach((o) => addCard({ word: o.partWord, pic: cropSvg(o.part, it.tone), id: o.id, onTap: () => answerCard(o.id === s.id, o.id) }));
-    drawHelpers(it);
-    return { text: sc.text + ' Which part tells you?' };
-  }
-  function drawHelpers() { /* the big picture is drawn in drawFigure */ }
   function cropSvg(part, tone) {
     const c = typeof part === 'string' ? AT.CROPS[part] : part;
-    return A.svg(c.view, { tone }).replace(/viewBox="[^"]*"/, 'viewBox="' + c.box.join(' ') + '"').replace('class="body-svg"', 'class="crop-svg"');
+    return A.svg(c.view, { tone }).replace(/viewBox="[^"]*"/, 'viewBox="' + c.box.join(' ') + '"').replace('class="body-svg"', 'class="crop-svg' + (c.box[3] > c.box[2] * 1.6 ? ' tall' : '') + '"');
   }
 
   /* ---------- labels: dots on the body, words to put on them ---------- */
@@ -533,7 +589,7 @@
   }
   function labelGeometry(it) {
     const u = labelUnit(), vb = viewBox(it.view, it.kind);
-    const mid = it.view === 'foot' ? 280 : (it.view === 'hand' || it.view === 'palm' ? 210 : 250);
+    const bx = A.box(it.view), mid = bx[0] + bx[2] / 2;
     const colL = vb[0] + vb[2] * 0.03, colR = vb[0] + vb[2] * 0.97;
     const sides = { L: [], R: [] };
     it.labels.forEach((l) => { l.side = l.at[0] < mid ? 'L' : 'R'; sides[l.side].push(l); });
@@ -573,10 +629,11 @@
       s += dotSvg(l, u);
     });
     layer('marks').innerHTML = s;
-    shuffle(it.labels).forEach((l) => addCard({ word: AT.BY[l.id].name, id: l.id, label: true, onTap: (btn) => pickLabel(l.id, btn) }));
+    const piece = (id) => (it.kind === 'place' && window.Theatre && A.piece && A.piece(id) ? Theatre.picture(id) : '');
+    shuffle(it.labels).forEach((l) => addCard({ word: AT.BY[l.id].name, pic: piece(l.id), id: l.id, label: true, onTap: (btn) => pickLabel(l.id, btn) }));
     $('cards').classList.add('is-labels');
-    if (it.kind === 'place') return { text: 'Put each part in its place.', voice: 'Put each part in its place. Tap a name, then tap its place on the body.' };
-    return { text: 'Put the names on the picture.', voice: 'Put the names on the picture. Tap a name, then tap its dot.' };
+    if (it.kind === 'place') return { text: 'Put each part in its place.', voice: 'Put each part in its place. Drag it to where it goes.' };
+    return { text: 'Put the names on the picture.', voice: 'Put the names on the picture. Drag each name to its dot.' };
   }
   function missingItem(it) {
     const u = labelGeometry(it);
@@ -616,8 +673,40 @@
       if ((c.label || c.order) ? (S.paused || S.solved || S.demo) : !canTap('c' + c.id)) return;
       c.onTap(b);
     });
+    if (c.label && !c.noDrag) dragLabel(b, c.id);
     $('cards').appendChild(b);
     return b;
+  }
+  // A name can be dragged straight onto its dot (as well as tapped, then its dot tapped).
+  function dragLabel(b, id) {
+    let d = null;
+    b.addEventListener('pointerdown', (e) => { if (S.paused || S.solved || S.demo || b.disabled) return; d = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false }; b.setPointerCapture(e.pointerId); });   // held from the start: a quick flick leaves the card at once
+    b.addEventListener('pointermove', (e) => {
+      if (!d || e.pointerId !== d.id) return;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (!d.on) {
+        if (Math.hypot(dx, dy) < 10) return;
+        d.on = true; b.classList.add('is-dragging');
+        if (S.picked !== id) { S.picked = null; pickLabel(id, b); }
+      }
+      b.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    });
+    const drop = (e) => {
+      if (!d || e.pointerId !== d.id) return;
+      const was = d.on; d = null;
+      if (!was) return;
+      b.classList.remove('is-dragging'); b.style.transform = '';
+      const noClick = (ev) => ev.stopImmediatePropagation();   // the drop is not also a tap on the name
+      b.addEventListener('click', noClick, true);
+      setTimeout(() => b.removeEventListener('click', noClick, true), 50);
+      if (e.type === 'pointercancel' || S.solved || S.paused) return;
+      const p = svgPoint(e), it = current;
+      let best = null, far = 90 * (it.u || 1);
+      it.labels.forEach((l) => { const r = Math.hypot(l.at[0] - p.x, l.at[1] - p.y); if (!it.placed[l.id] && r < far) { far = r; best = l.id; } });
+      if (best) placeLabel(best); else { S.picked = null; b.classList.remove('is-picked'); }
+    };
+    b.addEventListener('pointerup', drop);
+    b.addEventListener('pointercancel', drop);
   }
   const cardFor = (id) => $('cards').querySelector('[data-id="' + id + '"]');
 
@@ -630,16 +719,19 @@
     if (coach.guard) { const g = coach.guard.checkTap(slot); if (!g.allow) return false; }
     return true;
   }
+  // A knee is part of the leg: asked for a leg, a tap on the knee is right.
+  const WITHIN = { knee: 'leg', thigh: 'leg', shin: 'leg', calf: 'leg', elbow: 'arm' };
   function onFigureTap(e) {
     if (!current || S.solved || S.paused) return;
     if (S.demo) return;
     const p = svgPoint(e), it = current;
+    if (gameOf(it)) { if (gameOf(it).tap) gameOf(it).tap(it, p); return; }
     if (it.kind === 'tap' || it.kind === 'jobTap') {
       const order = bySize(it.view, it.choices);
       const id = A.partAt(it.view, p.x, p.y, order);
       if (!id) return;   // a tap on nothing we asked about: nothing happens
       if (!canTap('p' + id)) return;
-      if (id === it.target) right({ x: p.x, y: p.y }); else wrongPart(id);
+      if (id === it.target || WITHIN[id] === it.target) right({ x: p.x, y: p.y }); else wrongPart(id);
     } else if (it.kind === 'side') {
       const id = A.partAt(it.view, p.x, p.y, [it.target]);
       if (!id) return;
@@ -673,6 +765,8 @@
     if (it.kind === 'name' || it.kind === 'missing' || it.kind === 'job') { const g = glowFor(it.target); if (g) g.setAttribute('class', 'glow found'); }
     if (it.kind === 'next') moveFood(it.target);
     if (it.kind === 'missing') fillGap();
+    if (gameOf(it) && gameOf(it).done) gameOf(it).done(it);
+    if (it.after) it.after();   // "press and watch": what happens next is the answer
     if (S.demo) return;
     const res = coach.guard ? coach.guard.finishItem(!S.missed) : { ms: null, impulsive: false };
     const st = STG[it.stage];
@@ -683,18 +777,27 @@
     sound('right');
     const words = S.missed ? 'That\u2019s it.' : pick(['Well done!', 'That\u2019s it.', 'Yes!']);
     $('tip').textContent = (out && out.note) ? out.note : words;
-    const said = it.kind === 'name' || it.kind === 'missing' ? AT.BY[it.target || it.gap].name + '. '
+    const own = it.said || (gameOf(it) && gameOf(it).said && gameOf(it).said(it));
+    const said = own ? own + ' ' : it.kind === 'name' || it.kind === 'missing' ? AT.BY[it.target || it.gap].name + '. '
       : it.kind === 'next' ? cap(optionInfo(it.target).word) + '. ' : it.kind === 'choose' && it.q.after ? it.q.after + ' ' : '';
     if (it.kind === 'choose' && it.q.after) $('tip').textContent = it.q.after;
-    coach.say(S.missed ? words : said + words);
+    if (own) $('tip').textContent = own;
+    coach.say(S.missed ? (own || words) : said + words);
     coach.updatePanel();
-    S.nextTimer = setTimeout(() => { if (!S.paused) next(); }, 2200);
+    S.nextTimer = setTimeout(() => { if (!S.paused) next(); }, own ? 3000 : 2200);
   }
   function firstMiss(what) {
     if (S.missed) return;
     S.missed = true;
     const it = current, st = STG[it.stage];
     if (!S.demo) Stars.miss(st.skill, null, coach.metaFor(it.stage, { support: S.support, step: S.plan.step, prompt: $('promptText').textContent, errorType: what }));
+  }
+  // A miss in one of the games: recorded the same way as every other.
+  function missed(what, slot) {
+    if (coach.guard) coach.guard.recordMiss(slot);
+    firstMiss(what);
+    S.misses++;
+    sound('soft');
   }
   // A wrong part: it greys out, a soft sound, then help that steps up.
   function wrongPart(id) {
@@ -799,7 +902,7 @@
       btn.insertAdjacentHTML('afterbegin', '<span class="order-no">' + it.done + '</span>');
       $('cards').querySelectorAll('.answer-card').forEach((b) => b.classList.remove('is-hint'));
       sound('tick');
-      if (A.hits(it.view)[id]) glow(id, 'found');
+      if (it.spec.build) unGhost(id); else if (A.hits(it.view)[id]) glow(id, 'found');
       $('tip').textContent = '';
       if (it.done === it.seq.length) right();
       return;
@@ -821,8 +924,7 @@
   function answerId(it) {
     if (it.kind === 'name' || it.kind === 'job' || it.kind === 'next') return it.target;
     if (it.kind === 'missing') return it.gap;
-    if (it.kind === 'choose') return it.q.a;
-    return it.sense ? it.sense.id : null;
+    return it.kind === 'choose' ? it.q.a : null;
   }
 
   /* After a miss on a fact question, teach it again: the sentence of the stage's own line that fits the
@@ -835,6 +937,7 @@
   /* ---------- help that steps up (never the answer first) ---------- */
   function helpAfterMiss(labelId) {
     const it = current, m = S.misses;
+    if (gameOf(it)) { gameOf(it).help(it, m); return; }
     const where = it.target && AT.BY[it.target] ? AT.whereIn(it.target, it.view) : '';
     if (it.kind === 'label' || it.kind === 'place') {
       if ((S.labelMisses || 0) === 1) { tip(AT.whereIn(labelId, it.view)); return; }
@@ -844,13 +947,7 @@
       return;
     }
     if (it.kind === 'side') {
-      if (m === 1) tip(it.view === 'back' ? 'We see the body from behind. Its left is on your left.' : 'The body faces you. Its left is on your right.');
-      else showAnswer();
-      return;
-    }
-    if (it.kind === 'sense' || it.kind === 'scene' || it.kind === 'senseWord') {
-      if (m === 1) tip(it.kind === 'senseWord' ? 'Think: what does this part do?' : 'Think: do you see it, hear it, smell it, taste it or feel it?');
-      else if (m === 2) { const b = cardFor(it.sense.id); if (b) b.classList.add('is-hint'); tip('Look at the card that glows.'); }
+      if (m === 1) tip('You see my back. My left is on your left.');
       else showAnswer();
       return;
     }
@@ -878,13 +975,13 @@
       return;
     }
     // tap and name
-    if (m === 1) tip((it.kind === 'job' && teachHint(it, AT.BY[it.target].name + ' ' + (AT.BY[it.target].job || ''))) || where);
+    if (m === 1) tip(it.hint || (it.kind === 'job' && teachHint(it, AT.BY[it.target].name + ' ' + (AT.BY[it.target].job || ''))) || where);
     else if (m === 2) {
       if (it.kind === 'name' || it.kind === 'job') { const b = cardFor(it.target); if (b) b.classList.add('is-hint'); tip('Look at the card that glows.'); }
       else { const g = glowFor(it.target) || glow(it.target, 'choice'); g.setAttribute('class', 'glow hint'); tip('Look at the part that glows.'); }
     } else showAnswer();
   }
-  function tip(text) { $('tip').textContent = text; coach.say(text); }
+  function tip(text, voice) { $('tip').textContent = text; coach.say(voice || text); }
   // After 3 misses it is done for him, and play carries on (recorded as help).
   function showAnswer() {
     S.support = 'assisted';
@@ -908,7 +1005,8 @@
       if (coach.guard) coach.guard.noteHint();
       coach.say(text);
       const it = current;
-      if (it.kind === 'tap' || it.kind === 'side' || it.kind === 'jobTap') layer('glows').querySelectorAll('.glow.choice').forEach((g) => { g.classList.remove('pulse'); void g.getBBox(); g.classList.add('pulse'); });
+      const glows = layer('glows').querySelectorAll('.glow.choice');
+      if (it.kind === 'tap' || it.kind === 'side' || it.kind === 'jobTap' || (gameOf(it) && glows.length)) glows.forEach((g) => { g.classList.remove('pulse'); void g.getBBox(); g.classList.add('pulse'); });
       else $('cards').querySelectorAll('.answer-card:not(.is-greyed)').forEach((b) => coach.pulse(b));
     }, 9000);
   }
@@ -980,7 +1078,10 @@
     $('sceneBtn').hidden = true;
     const ok = await Theatre.play(sceneOf(plan.stage), { clothed: chId === 'outside' });
     if (!ok || tok !== coach.demo.token) return;
-    if (STG[plan.stage].same) { ladder.shown(plan); S.paused = false; next(); return; }
+    const scene = sceneOf(plan.stage);
+    S.after = scene.first ? { stage: plan.stage, scene } : null;
+    // no demo after it: a kind he knows, or the scene has already shown it ("Watch me")
+    if (STG[plan.stage].same || scene.beats.some((b) => b.watch)) { ladder.shown(plan); S.paused = false; next(); return; }
     runDemo(plan, true);
   }
   // "Watch again": the scene once more, then the same kind of question
@@ -1021,7 +1122,8 @@
     if (tok !== coach.demo.token) return;
     const sh = coach.shellRect();
     coach.showFinger(sh.width / 2, sh.height * 0.8);
-    if (it.kind === 'tap' || it.kind === 'side' || it.kind === 'jobTap') {
+    if (gameOf(it)) await gameOf(it).demo(it, tok);
+    else if (it.kind === 'tap' || it.kind === 'side' || it.kind === 'jobTap') {
       const g = it.kind === 'side' ? glow(it.target, 'choice', it.side) : (glowFor(it.target) || glow(it.target, 'choice'));
       await coach.point(g || fig(), tok, null);
       right();
@@ -1074,7 +1176,7 @@
     const it = current; it.done++;
     btn.classList.add('is-right'); btn.disabled = true;
     btn.insertAdjacentHTML('afterbegin', '<span class="order-no">' + it.done + '</span>');
-    if (A.hits(it.view)[id]) glow(id, 'found');
+    if (it.spec.build) unGhost(id); else if (A.hits(it.view)[id]) glow(id, 'found');
   }
   // The same as placing a label, without stars (the demo).
   function placeLabelDemo(id) {
@@ -1097,55 +1199,58 @@
   window.myBodyGame = { ladder, coach, S, get current() { return current; }, makeItem, next, show, STAGES, STG, MET };
 
   /* ======================================================================
-     THE FRONT PAGE: one job (Kas, 21 Dec 2026). A big "Carry on" for the chapter he is in, then the chapters
-     with how far each has got. A chapter opens when the one it builds on is far enough along (its prereqs in
-     kit/curriculum.js), the way the hub hides a locked page; a grown-up can open or hide any chapter in the
-     Parent Report.
+     THE FRONT PAGE: one job (Kas, 21 Dec 2026). A big "Carry on" that follows the route, and a quiet "Pick a topic"
+     that opens the chapters he has reached (nothing ahead of him shows). Grown-ups: "Start around".
      ====================================================================== */
   function home() {
     document.body.classList.add('is-home');
-    let store = null;
-    try { store = window.Kit && Kit.rawStore ? Kit.rawStore() : null; } catch (e) { store = null; }
-    const all = window.BodyChapters || {};
-    const open = Object.keys(all).filter((k) => {
-      try {
-        if (store && window.Curriculum && Curriculum.chapterVisibility) {
-          const vis = Curriculum.chapterVisibility('science/human-body/' + k + '.html', store);
-          return !vis || vis.status === 'active';
-        }
-      } catch (e) { /* show it */ }
-      return true;
-    });
-    const info = (k) => {
-      const p = progressOf(k), n = all[k].STAGES.length;
-      return { k, c: all[k], n, level: Math.min(p.level, n), done: p.expert, started: p.level > 0 || p.expert };   // level = the stage he is on (1 to n)
-    };
-    const rows = open.map(info);
-    // carry on: the chapter he is part-way through, else the first one not finished
-    const go = rows.find((r) => r.started && !r.done) || rows.find((r) => !r.done) || rows[0];
+    const go = R.next(CHAPTERS, settings(), isShown);
     const carry = $('carryOn');
     if (go) {
-      carry.href = '?ch=' + encodeURIComponent(go.k);
-      carry.innerHTML = '<span class="carry-small">' + (go.started ? 'Carry on' : 'Start') + '</span><span class="carry-title">' +
-        esc(go.c.emoji + ' ' + go.c.title) + '</span>';
-    } else carry.hidden = true;
-    const list = $('chapterList');
-    rows.forEach((r) => {
+      const c = CHAPTERS[go.ch], begun = R.ORDER.some((ch) => CHAPTERS[ch] && R.savedOf(settings(), ch));
+      carry.href = '?ch=' + encodeURIComponent(go.ch);
+      carry.innerHTML = '<span class="carry-small">' + (begun ? 'Carry on' : 'Start') + '</span><span class="carry-title">' + esc(c.emoji + ' ' + c.title) + '</span>';
+    }
+    carry.hidden = !go;
+
+    // the chapters he has reached
+    const list = $('chapterList'), btn = $('topicBtn');
+    const reached = R.ORDER.filter((ch) => CHAPTERS[ch] && isShown(ch) && go && R.reached(CHAPTERS, settings(), ch, go.year));
+    list.innerHTML = '';
+    reached.forEach((ch) => {
+      const c = CHAPTERS[ch], d = R.savedOf(settings(), ch), floor = R.floorOf(program().startAt);
+      const n = R.openCount(c.STAGES, d, R.openYear(CHAPTERS, settings(), ch, isShown), floor), done = Math.min(n, R.stageAt(c.STAGES, d, floor));
       const a = document.createElement('a');
-      a.className = 'chapter-card' + (r === go ? ' is-next' : '') + (r.done ? ' is-done' : '');
-      a.href = '?ch=' + encodeURIComponent(r.k);
-      const pct = r.done ? 100 : (r.started ? Math.max(4, Math.round(100 * (r.level - 1) / r.n)) : 0);
-      const state = r.done ? '\u2B50 Finished' : (r.started ? 'Stage ' + r.level + ' of ' + r.n : r.n + ' stages');
-      a.innerHTML = '<span class="cc-emoji" aria-hidden="true">' + r.c.emoji + '</span><span class="cc-words"><span class="cc-title">' + esc(r.c.title) +
-        '</span><span class="cc-state">' + state + '</span><span class="cc-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span></span>';
+      a.className = 'chapter-card';
+      a.href = '?ch=' + encodeURIComponent(ch);
+      a.innerHTML = '<span class="cc-emoji" aria-hidden="true">' + c.emoji + '</span><span class="cc-words"><span class="cc-title">' + esc(c.title) +
+        '</span><span class="cc-state">' + (done >= n ? '\u2B50 Done so far' : (d ? 'Stage ' + (done + 1) + ' of ' + n : 'New')) + '</span></span>';
       list.appendChild(a);
     });
-    const hidden = Object.keys(all).length - open.length;
-    if (hidden) {
-      const p = document.createElement('p');
-      p.className = 'chapter-more';
-      p.textContent = 'More chapters open as you learn.';
-      list.parentNode.appendChild(p);
-    }
+    btn.hidden = reached.length < 2;                       // one chapter so far: "Carry on" already goes there
+    if (btn.hidden) list.hidden = true;
+    btn.onclick = () => {
+      list.hidden = !list.hidden;
+      btn.setAttribute('aria-expanded', String(!list.hidden));
+      if (!list.hidden) list.scrollIntoView({ block: 'nearest' });
+    };
+    homePanel();
+  }
+  // The front page's own grown-ups corner (press and hold, kit.js).
+  function homePanel() {
+    const dock = $('homeDock'), open = $('homeGrownups'), row = $('startAround'), now = program().startAt || 'eyfs';
+    row.innerHTML = '';
+    R.STARTS.forEach((st) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'gp-btn' + (st.id === now ? ' active' : '');
+      b.setAttribute('aria-pressed', String(st.id === now));
+      b.textContent = st.name;
+      b.onclick = () => { saveProgram({ startAt: st.id, last: '' }); home(); };
+      row.appendChild(b);
+    });
+    const show = (on) => { dock.classList.toggle('open', on); open.setAttribute('aria-expanded', String(on)); };
+    open.onclick = (e) => { e.stopPropagation(); show(!dock.classList.contains('open')); };
+    document.onclick = (e) => { if (document.contains(e.target) && !dock.contains(e.target)) show(false); };
   }
 })();

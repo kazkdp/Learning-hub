@@ -16,7 +16,7 @@ Several AI agents work here at the same time, usually on different games. These 
 
 **Library books (Kas, 22 Dec 2026):** ChatGPT/Codex makes the Library's picture books (Antigravity made the first one and has stopped), following `books/HOW-TO-MAKE-A-BOOK.md` and `books/LIBRARY-RULES.md`. It only writes `books/<slug>/`, the shared word bank in `books/_words/` and `books/catalog.json`, on its own branch. It never touches the Library pages (`library/`), `list.txt`, `kit/`, `tools/` or anything else, and leaves its changes for Claude to check and Kas to publish.
 
-**My Body pictures (Kas, 21 Dec 2026):** Antigravity paints My Body's pictures with Nano Banana and prepares them with `science/human-body/art-brief/prepare.py`, following `science/human-body/art-brief/BRIEF.md`. It only writes `science/human-body/art/` and `science/human-body/art-brief/review/`, on its own branch, and leaves them for Claude to check in the app and Kas to publish.
+**My Body pictures (Kas, 21 Dec 2026):** ChatGPT (Codex) paints them. Its one job sheet is `science/human-body/art-brief/REQUEST.md`, which always holds the current request. It gives Kas a zip or, only if he asks, uploads to `science/human-body/art-brief/inbox/` on the branch `chatgpt-art`, and changes nothing else in the repo. Claude cuts the pictures (`prepare.py`), fits them into the app and checks them; Kas publishes.
 
 **Starting an AI Studio chat:** begin with "Follow AGENTS.md. Work only in `<the game's files>`." and pull from GitHub into AI Studio first.
 

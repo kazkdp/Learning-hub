@@ -1,5 +1,7 @@
 # My Body: art brief for Antigravity
 
+> **Paused (Kas, 21 Dec 2026).** ChatGPT paints the pictures now, from `REQUEST.md`. This brief, `BATCH-2.md` and `BATCH-3.md` are kept as the record of how the earlier pictures were made.
+
 You paint and prepare the pictures for **My Body**, the Learning Hub's human body app (`science/human-body.html`). You are a delivery system: you make pictures and put them in one folder. You never change the app.
 
 Read first: `../../../AGENTS.md` (how this repo works), then `STYLE.md` (the look), then `pieces.json` (what to make).
@@ -20,7 +22,7 @@ If something in the brief is wrong or missing, stop and say so. Don't work round
 2. `pip install pillow numpy` (once).
 3. **Test plate first.** In a new batch, make only the piece named `testFirst` in `pieces.json` (batch 1: `body-front`, and its green copy). Deliver it (steps 4 to 8) and **stop**. Claude checks it in the app and Kas approves the look before you make the rest.
 4. For each piece: give the image tool (batch 2: see below) the prompt from `STYLE.md`, the piece's guide from `guides/`, the "shows" text from `pieces.json`, and (once it exists) the approved `../art/body-front.webp` as the style reference. Ask for the **same aspect ratio as the guide** (the `canvas` in `pieces.json`: 9:16 body, 3:4 face and hands, 3:2 foot and sheets).
-5. Save the result as `art-brief/incoming/<file>.png` (the `file` name from `pieces.json`). For a **plate** (the body on its paper page), also make the green copy described in `STYLE.md` and save it as `art-brief/incoming/<file>-green.png`. Organs and flaps (pieces) are painted on green or transparent, so they need no copy.
+5. Save the result as `art-brief/incoming/<file>.png` (the `file` name from `pieces.json`). For a **plate** (the body on its paper page; not for a `pose`), also make the green copy described in `STYLE.md` and save it as `art-brief/incoming/<file>-green.png`. Organs and flaps (pieces) are painted on green or transparent, so they need no copy.
 6. Run `python3 science/human-body/art-brief/prepare.py <file>`.
    - **OK** means it's in. **WARN** means look at `review/<file>.jpg` before you go on.
    - **FAIL** means the picture can't be used, and it says why (often: the body isn't the guide's adult shape, or the green copy changed the figure). Paint it again with that fixed. After 3 failed tries on one piece, stop and report.
@@ -37,10 +39,10 @@ The app now acts out short scenes: the figure speaks, moves an arm, and paper cu
 | **Kas, in Gemini or ChatGPT** | Paints the raw pictures with the prompts in `STYLE.md` and puts them in `art-brief/incoming/`, named as `file` in `pieces.json` (`.png`). |
 | **Antigravity** | Runs `prepare.py`, checks every line of each `check` list, says which pictures must be painted again and why, then commits and pushes (steps 6 to 9 above). It never paints, crops or edits a picture itself. |
 
-**Kas, 21 Dec 2026 (later): Antigravity may also paint batch 2 itself with Nano Banana. The whole job, with every prompt and reference, is in `BATCH-2.md`.** `body-front-clothed` is done and approved: it is now the app's body.
+**Kas, 21 Dec 2026 (later): Antigravity may also paint batch 2 itself with Nano Banana. The whole job, with every prompt and reference, is in `BATCH-2.md`.** Batch 3 (wave 1 extras: the mouth, the chest with the lungs, people at every age) is in `BATCH-3.md`, done the same way. `body-front-clothed` is done and approved: it is now the app's body.
 
 Which tool for which picture:
-- **Plates and poses** (`kind: plate`): Gemini (Nano Banana), because only it offers 9:16 and 3:4. Each needs its green copy.
+- **Plates and poses** (`kind: plate`): Gemini (Nano Banana), because only it offers 9:16 and 3:4. A plate needs its green copy; a pose doesn't.
 - **Sheets** (`kind: sheet`): Gemini or ChatGPT, whichever is cheaper. 3:2, no green copy needed: the sheet itself is painted on flat #00FF00.
 
 The order:

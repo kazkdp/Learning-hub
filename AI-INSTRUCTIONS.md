@@ -138,6 +138,8 @@ const g = guard.finishItem(rightFirstTime);      // when solved: { impulsive, ms
 
 Pass `g.impulsive` and `g.ms` into `Stars.win`/`Stars.miss` and `ladder.result`. If `g.positionBias` is true, add a clearer visual cue to the next item.
 
+**A big knowledge world (the body, the Earth) is a program, not a game per topic** (`RULES.md` §9): one page, its topics as chapters (each a ladder with its own `STAGE_LIST` and saved progress), one school-year route across them. Don't start a new program without Kas; ask Claude, who keeps the route and registers it. My Body (`science/human-body.html`) is the example to copy.
+
 ## 6. What to hand back
 
 1. The page and its own folder. Change nothing outside them.

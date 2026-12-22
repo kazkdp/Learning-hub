@@ -45,7 +45,7 @@
     const hide = opts.hide || [];
     let s = K.bodySkin(T, false) + K.face(T);
     // the skin made pale, like a see-through page in a science book
-    s += '<rect x="0" y="0" width="500" height="920" fill="#fbf8f4" opacity="0.62"/>';
+    s += '<rect x="0" y="0" width="500" height="920" fill="#F6F0E4" opacity="0.62"/>';
     // a faint outline of the ribs, so the organs have somewhere to sit
     let ribs = '';
     for (let i = 0; i < 5; i++) {
@@ -157,7 +157,7 @@
      THE TEETH from above (bottom jaw), as on a dentist's chart
      ====================================================================== */
   // Walk along a U-shaped curve and put the teeth on it, each as wide as its kind.
-  const KINDS = [['incisor', 26], ['incisor', 27], ['canine', 30], ['premolar', 31], ['premolar', 32], ['molar', 44], ['molar', 44], ['molar', 40]];
+  const KINDS = [['incisor', 26], ['incisor', 27], ['canine', 30], ['premolar', 31], ['premolar', 32], ['molar', 44], ['molar', 44]];
   const curve = (t) => [200 + 122 * Math.sin(t), 66 + 240 * (1 - Math.cos(t))];
   const TEETH = [];
   (function place() {
@@ -188,7 +188,7 @@
     return '<g transform="translate(' + t.c[0].toFixed(1) + ',' + t.c[1].toFixed(1) + ') rotate(' + t.ang.toFixed(1) + ')" fill="#fbf8f1" stroke="#c9bfae" stroke-width="1.8">' + shape + marks + '</g>';
   }
   function drawTeeth() {
-    let s = '<rect x="0" y="0" width="400" height="380" rx="30" fill="#fbf3ef"/>';
+    let s = '<rect x="0" y="0" width="400" height="380" rx="30" fill="#F6F0E4"/>';
     const arch = []; for (let t = -1.62; t <= 1.62; t += 0.06) arch.push(curve(t));
     s += '<path d="' + smooth(arch, false) + '" fill="none" stroke="#c9787f" stroke-width="78" stroke-linecap="round"/>';
     s += '<path d="' + smooth(arch, false) + '" fill="none" stroke="#eda6ab" stroke-width="73" stroke-linecap="round"/>';

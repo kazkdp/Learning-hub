@@ -1,0 +1,411 @@
+/* My Body – the scenes for Years 3 and 4 (scenes-y34.js): bones, muscles, the eye, teeth, food, the ear.
+   The same rules and beats as scenes.js (its first lines list them), and the same one place for every line said.
+   Each scene teaches what its stage asks, in the same order, and ends on what the first question is about
+   (Kas's lesson plan, stages 20 to 47). Where something makes something else happen, he does the one thing that
+   does it: he taps the elbow and the arm bends. */
+(function () {
+  'use strict';
+  const S = window.BodyScenes = window.BodyScenes || {};
+
+  /* ======================================================================
+     MY BONES (Year 3)
+     ====================================================================== */
+  S.bones = {
+    feel: { beats: [
+      { enter: 'front' },
+      { move: 'Press gently on your head.' },
+      { say: 'That hard part is a bone.' },
+      { become: 'skeleton', which: 'body', say: 'I have hard bones inside me.' },
+      { label: 'skull', say: 'This is my skull, in my head.' },
+      { label: 'ribs', say: 'These are my ribs, round my chest.' },
+      { label: 'backbone', place: 'left', say: 'This is my backbone, down my back.' },
+      { clear: true },
+      { tap: 'backbone', ask: 'Tap my backbone.', then: 'Yes! My backbone.' },
+    ], end: 'Now you find more.', first: 'backbone' },
+
+    armbones: { beats: [
+      { enter: 'skeleton' },
+      { say: 'Now the bones in my arm.' },
+      { label: 'collarbone', place: 'left', side: 'right', say: 'This is my collarbone.' },
+      { move: 'Feel your collarbone, below your neck.' },
+      { label: 'upperArmBone', say: 'This is my upper arm bone.' },
+      { label: 'forearmBones', say: 'These are my forearm bones. There are two.' },
+      { label: 'handBones', say: 'These are my hand bones.' },
+      { clear: true },
+      { tap: 'handBones', ask: 'Tap my hand bones.', then: 'Yes! My hand bones.' },
+    ], end: 'Now you find more.', first: 'handBones' },
+
+    legbones: { beats: [
+      { enter: 'skeleton' },
+      { say: 'Now the bones in my leg.' },
+      { label: 'pelvis', say: 'This is my pelvis, at my hips.' },
+      { label: 'thighBone', place: 'left', side: 'right', say: 'This is my thigh bone. It is my longest bone.' },
+      { label: 'kneecap', say: 'This is my kneecap.' },
+      { move: 'Tap your kneecap!' },
+      { label: 'shinBones', place: 'left', side: 'right', say: 'These are my shin bones.' },
+      { label: 'footBones', say: 'These are my foot bones.' },
+      { clear: true },
+      { tap: 'footBones', ask: 'Tap my foot bones.', then: 'Yes! My foot bones.' },
+    ], end: 'Now you find more.', first: 'footBones' },
+
+    label: { beats: [
+      { enter: 'skeleton' },
+      { say: 'You know all of these bones.' },
+      { label: 'ribs', say: 'Ribs.' },
+      { label: 'pelvis', place: 'left', say: 'Pelvis.' },
+      { label: 'thighBone', say: 'Thigh bone.' },
+      { label: 'handBones', place: 'left', side: 'right', say: 'Hand bones.' },
+      { clear: true },
+      { dragTag: 'skull', ask: 'Drag the name to my skull.', then: 'Yes! Skull.' },
+      { clear: true },
+    ], end: 'Now you put the names on.' },
+
+    build: { beats: [
+      { enter: 'skeleton' },
+      { say: 'Every bone has its own place.' },
+      { lift: 'ribs', to: [0.8, 0.45], say: 'My ribs come out.' },
+      { home: 'ribs' },
+      { say: 'And back in, round my chest.' },
+      { lift: 'pelvis', to: [0.8, 0.45], say: 'Now my pelvis comes out.' },
+      { home: 'pelvis', watch: true, say: 'Watch me. I drag it back.' },
+      { lift: 'ribs', to: [0.8, 0.45] },
+      { home: 'ribs', ask: 'Put my ribs back.', then: 'Yes! Just right.' },
+    ], end: 'Now you build me.' },
+
+    jobs: { beats: [
+      { enter: 'skeleton' },
+      { say: 'My bones do three jobs.' },
+      { label: 'backbone', place: 'left', say: 'They hold me up. My backbone does that.' },
+      { clear: true },
+      { aside: true, say: 'And they keep soft parts safe.' },
+      { prop: 'brain', out: 'skull', at: [0.62, 0.5], h: 170, say: 'This is my brain. It is soft.' },
+      { prop: 'skull', out: 'skull', at: [0.85, 0.5], h: 280 },
+      { touch: 'skull', over: 'brain', ask: 'Tap my skull.', then: 'My skull closes round my brain, like a helmet.' },
+      { clear: 'all' },
+      { prop: 'lungs', out: 'ribs', at: [0.62, 0.5], h: 260 },
+      { prop: 'heart', out: 'sternum', at: [0.62, 0.53], h: 130, say: 'Here are my lungs and my heart.' },
+      { prop: 'ribs', out: 'ribs', at: [0.86, 0.5], h: 400 },
+      { send: 'ribs', to: 'heart', h: 400, front: true, say: 'My ribs go round them.' },
+      { clear: 'all' },
+      { say: 'And bones help me move. More about that soon!' },
+      { tap: 'skull', ask: 'Tap the bone that protects my brain.', then: 'Yes! My skull.' },
+    ], end: 'Now you find more.', first: 'skull' },
+
+    joints: { beats: [
+      { enter: 'skeleton' },
+      { say: 'A joint is where two bones meet.' },
+      { close: 'arm', from: 'elbow', say: 'This is my arm. It is straight.' },
+      { tap: 'elbow', becomes: 'armBent', ask: 'Tap my elbow.', then: 'It bends! My elbow is a joint.' },
+      { move: 'Bend your elbow!' },
+      { back: 'elbow' },
+      { label: 'shoulder', say: 'My shoulder is a joint.' },
+      { label: 'hip', place: 'left', say: 'My hip is a joint.' },
+      { label: 'knee', say: 'My knee is a joint too.' },
+      { move: 'Bend your knees!' },
+      { clear: true },
+      { tap: 'knee', ask: 'Tap my knee joint.', then: 'Yes! My knee.' },
+    ], end: 'Now you find more.', first: 'knee' },
+
+    animals: { beats: [
+      { say: 'Do animals have bones? Let\u2019s look.' },
+      { zones: [['inside', 'bones inside'], ['outside', 'hard outside'], ['none', 'no bones']] },
+      { prop: 'fish', at: [0.5, 0.34], h: 190, say: 'This is a fish.' },
+      { swap: 'fish', with: 'fish-bones', say: 'It has bones inside, like me.' },
+      { sort: 'fish', zone: 'inside', watch: true, say: 'Watch me. I put it with bones inside.' },
+      { prop: 'worm', at: [0.5, 0.34], h: 150, say: 'This is a worm.' },
+      { act: 'wiggle', on: 'worm', say: 'It is soft all over. It has no bones.' },
+      { sort: 'worm', zone: 'none' },
+      { prop: 'crab', at: [0.5, 0.34], h: 210, say: 'This is a crab.' },
+      { act: 'knock', on: 'crab', say: 'Knock, knock! It is hard on the outside.' },
+      { sort: 'crab', zone: 'outside', ask: 'Put the crab with its group.', then: 'Yes! It is hard on the outside.' },
+    ], end: 'Now you sort more animals.' },
+  };
+
+  /* ======================================================================
+     MY MUSCLES (Year 3, and one stage in Year 4)
+     ====================================================================== */
+  S.muscles = {
+    move: { beats: [
+      { enter: 'front' },
+      { move: 'Bend your arm. Feel the top.' },
+      { close: 'arm', from: 'arm', say: 'This is inside my arm.' },
+      { label: 'upperArmBone', place: 'left', say: 'Here is my bone.' },
+      { label: 'biceps', say: 'This is a muscle. It is called the biceps.' },
+      { clear: true },
+      { tap: 'biceps', becomes: 'armBent', ask: 'Tap my biceps.', then: 'It pulls my bone, and my arm bends!' },
+      { glow: 'biceps', say: 'Look. Now my biceps is short and fat.' },
+      { clear: true },
+      { tap: 'biceps', ask: 'Tap my biceps again.', then: 'Yes! The biceps.' },
+    ], end: 'Muscles move my bones. Now you try.', first: 'biceps' },
+
+    pull: { beats: [
+      { enter: 'front' },
+      { close: 'arm', from: 'arm', say: 'Muscles only pull. They never push.' },
+      { label: 'tendon', say: 'A tendon joins my muscle to my bone.' },
+      { clear: true },
+      { glow: 'biceps', say: 'My biceps pulls my arm up.' },
+      { become: 'armBent' },
+      { say: 'Now it must come down. The biceps can\u2019t push it.' },
+      { label: 'triceps', say: 'So the triceps pulls it straight.' },
+      { become: 'arm' },
+      { say: 'Two muscles. One bends, one straightens.' },
+      { tap: 'triceps', ask: 'Tap the muscle that makes it straight.', then: 'Yes! The triceps.' },
+    ], end: 'Now you move the arm.', first: 'triceps' },
+
+    label: { beats: [
+      { enter: 'front' },
+      { become: 'muscles', which: 'body', say: 'These are the muscles at my front.' },
+      { label: 'shoulderMuscle', say: 'My shoulder muscle.' },
+      { label: 'chestMuscle', place: 'left', side: 'right', say: 'My chest muscle.' },
+      { label: 'tummyMuscles', place: 'left', say: 'My tummy muscles.' },
+      { move: 'Squeeze your tummy!' },
+      { label: 'thighMuscle', say: 'My thigh muscle.' },
+      { clear: true },
+      { tap: 'thighMuscle', ask: 'Tap my thigh muscle.', then: 'Yes! My thigh muscle.' },
+    ], end: 'Now you find more.', first: 'thighMuscle' },
+
+    back: { beats: [
+      { enter: 'muscles' },
+      { say: 'Now I turn round.' },
+      { turn: 'musclesBack', which: 'body', say: 'These are the muscles at my back.' },
+      { label: 'backMuscles', place: 'left', side: 'left', say: 'My back muscles.' },
+      { label: 'bottomMuscle', say: 'My bottom muscle.' },
+      { label: 'calfMuscle', say: 'My calf muscle.' },
+      { move: 'Stand on your toes. Feel your calf!' },
+      { clear: true },
+      { tap: 'calfMuscle', ask: 'Tap my calf muscle.', then: 'Yes! My calf muscle.' },
+    ], end: 'Now you find more.', first: 'calfMuscle' },
+
+    brain: { beats: [
+      { enter: 'front' },
+      { say: 'How do my muscles know when to pull?' },
+      { become: 'signals', which: 'body' },
+      { label: 'brain', say: 'My brain tells them. It is in my head.' },
+      { say: 'It sends a message.' },
+      { clear: true },
+      { tap: 'brain', ask: 'Tap my brain.', then: 'Off goes the message!' },
+      { journey: ['brain', 'neck', 'arm', 'hand'], prop: 'spark', says: { arm: 'Down my arm.', hand: 'To my hand.' } },
+      { clear: 'all' },
+      { pose: 'wave', say: 'And my muscles pull. Hello!' },
+      { move: 'Wave your hand!' },
+      { pose: 'rest' },
+      { tap: 'brain', ask: 'Tap the part that sends the message.', then: 'Yes! My brain.' },
+    ], end: 'Now you send a message.' },
+
+    byself: { beats: [
+      { prop: 'asleep', at: [0.5, 0.78], h: 190, say: 'Shh. I am asleep.' },
+      { prop: 'heart', out: 'asleep', at: [0.32, 0.4], h: 260, say: 'My heart is a muscle. It still beats.' },
+      { act: 'beat', on: 'heart' },
+      { prop: 'stomach', out: 'asleep', at: [0.68, 0.4], h: 260, say: 'My stomach has muscles. They still churn my food.' },
+      { act: 'wiggle', on: 'stomach' },
+      { say: 'They work by themselves. I don\u2019t have to think.' },
+      { touch: 'heart', act: 'beat', ask: 'Tap my heart. Is it still working?', then: 'Yes! It works by itself.' },
+      { clear: 'all' },
+      { zones: [['me', 'I move it'], ['self', 'works by itself']] },
+      { prop: 'biceps', at: [0.5, 0.34], h: 130, say: 'I choose when my biceps pulls.' },
+      { sort: 'biceps', zone: 'me', watch: true, say: 'Watch me. I put it with I move it.' },
+      { prop: 'heart', at: [0.5, 0.34], h: 190 },
+      { sort: 'heart', zone: 'self', ask: 'Put my heart with its group.', then: 'Yes! It works by itself.' },
+    ], end: 'Now you sort more.' },
+  };
+
+  /* ======================================================================
+     SEEING AND HEARING (the eye in Year 3, the ear in Year 4)
+     ====================================================================== */
+  S.senses = {
+    myeye: { beats: [
+      { enter: 'front' },
+      { close: 'eye', from: 'eye', say: 'Let\u2019s look closely at my eye.' },
+      { label: 'iris', place: 'left', say: 'The coloured ring is called the iris.' },
+      { label: 'eyeWhite', say: 'This is the white of my eye.' },
+      { label: 'eyelid', say: 'This is my eyelid.' },
+      { move: 'Close your eyelids. Now open them!' },
+      { label: 'pupil', place: 'left', say: 'The black circle is my pupil. It lets light in.' },
+      { clear: true },
+      { tap: 'pupil', ask: 'Tap my pupil.', then: 'Yes! My pupil.' },
+    ], end: 'Now you find more.', first: 'pupil' },
+
+    eyebrain: { beats: [
+      { enter: 'front' },
+      { close: 'eyeBrain', from: 'head', say: 'This is my head, from the side.' },
+      { label: 'apple', say: 'Here is an apple.' },
+      { label: 'eye', say: 'My eye looks at it.' },
+      { clear: true },
+      { journey: ['apple', 'eye', 'brain'], prop: 'spark', says: { eye: 'My eye makes a message.', brain: 'The message goes to my brain.' } },
+      { clear: 'all' },
+      { prop: 'apple', to: 'brain', off: [0, 0], h: 120, say: 'My brain tells me: it\u2019s an apple!' },
+      { clear: 'all' },
+      { tap: 'brain', ask: 'Tap where the message goes.', then: 'Yes! To my brain.' },
+    ], end: 'Now you send the message.' },
+
+    hear: { beats: [
+      { enter: 'front' },
+      { close: 'earSound', from: 'ear', say: 'This is my ear, from the inside.' },
+      { label: 'drum', say: 'And here is a drum.' },
+      { clear: true },
+      { tap: 'drum', ask: 'Tap the drum.', then: 'Boom! The drum shakes. That shake is a vibration.' },
+      { shake: 'drum', say: 'The vibration goes through the air.' },
+      { label: 'outerEar', say: 'In at my outer ear.' },
+      { label: 'earCanal', say: 'Down my ear canal.' },
+      { label: 'eardrum', say: 'To my eardrum.' },
+      { shake: 'eardrum', say: 'And my eardrum shakes too!' },
+      { clear: true },
+      { tap: 'eardrum', ask: 'Tap my eardrum.', then: 'Yes! My eardrum.' },
+    ], end: 'Now you move the sound.' },
+  };
+
+  /* ======================================================================
+     MY TEETH (Year 4; the mouth, Year 1, is in scenes.js)
+     ====================================================================== */
+  Object.assign(S.teeth = S.teeth || {}, {
+    kinds: { beats: [
+      { enter: 'front' },
+      { close: 'teeth', from: 'mouth', say: 'These are my bottom teeth, from above.' },
+      { label: 'incisor', place: 'left', say: 'At the front: incisors.' },
+      { move: 'Feel your front teeth.' },
+      { label: 'canine', say: 'Next to them: pointed canines.' },
+      { label: 'premolar', place: 'left', say: 'Then premolars.' },
+      { label: 'molar', say: 'At the back: big molars.' },
+      { clear: true },
+      { tap: 'molar', ask: 'Tap a molar.', then: 'Yes! A molar.' },
+    ], end: 'Now you find more.', first: 'molar' },
+
+    jobs: { beats: [
+      { enter: 'front' },
+      { close: 'toothkinds', from: 'mouth', say: 'Each kind of tooth has a job.' },
+      { prop: 'meat', to: 'canine', off: [0, 1.5], h: 150 },
+      { act: 'tear' },
+      { label: 'canine', place: 'left', say: 'Canines tear. They are pointed.' },
+      { clear: 'all' },
+      { prop: 'nuts', to: 'molar', off: [0, 1.7], h: 130 },
+      { act: 'grind' },
+      { label: 'molar', say: 'Molars and premolars grind. They are wide.' },
+      { clear: 'all' },
+      { prop: 'apple', to: 'incisor', off: [0, 1.2], h: 180 },
+      { act: 'bite' },
+      { label: 'incisor', place: 'left', say: 'Incisors cut. They have a flat edge.' },
+      { clear: 'all' },
+      { tap: 'incisor', ask: 'Tap the tooth that cuts.', then: 'Yes! The incisor cuts.' },
+    ], end: 'Now you find more.', first: 'incisor' },
+
+    food: { beats: [
+      { enter: 'front' },
+      { close: 'teeth', from: 'mouth', say: 'Let\u2019s eat an apple.' },
+      { prop: 'apple', to: 'incisor', off: [1, -0.1], h: 150 },
+      { tap: 'incisor', ask: 'Tap the teeth that bite it.' },
+      { act: 'bite', say: 'Crunch! My incisors cut a piece.' },
+      { clear: 'all' },
+      { prop: 'nuts', to: 'molar', off: [1, 0.2], h: 90, say: 'Nuts are hard. They need grinding.' },
+      { tap: 'molar', ask: 'Tap the teeth that grind them.' },
+      { act: 'grind', say: 'My molars grind them up.' },
+      { clear: 'all' },
+      { prop: 'meat', to: 'canine', off: [1, 0], h: 110, say: 'Meat is chewy.' },
+      { glow: 'canine', say: 'My canines tear it.' },
+      { act: 'tear' },
+      { clear: 'all' },
+    ], end: 'Now you give the food to the teeth.' },
+
+    animals: { beats: [
+      { prop: 'lion', at: [0.27, 0.27], h: 260, say: 'A lion eats meat.' },
+      { prop: 'sheep', at: [0.73, 0.27], h: 250, say: 'A sheep eats grass.' },
+      { enter: 'jaws', out: ['lion', 'sheep'] },
+      { glow: 'meat', say: 'The lion\u2019s teeth are sharp and pointed. They tear.' },
+      { glow: 'plant', say: 'The sheep\u2019s back teeth are flat. They grind.' },
+      { clear: true },
+      { tap: 'plant', ask: 'Tap the teeth that eat grass.', then: 'Yes! Flat teeth grind grass.' },
+    ], end: 'Now you match more animals.' },
+  });
+
+  /* ======================================================================
+     THE FOOD'S JOURNEY (Year 4)
+     ====================================================================== */
+  const GUT = ['mouth', 'oesophagus', 'stomach', 'smallIntestine', 'largeIntestine'];
+  Object.assign(S.food = S.food || {}, {
+    inout: { beats: [
+      { enter: 'front' },
+      { pose: 'mouth' },
+      { prop: 'apple', to: 'mouth', off: [1, 0.3], h: 130 },
+      { act: 'bite', say: 'Yum! In it goes, at my mouth.' },
+      { clear: 'all' },
+      { pose: 'rest' },
+      { close: 'inside', from: 'tummy', say: 'Look inside me.' },
+      { label: 'mouth', say: 'Food goes in at my mouth.' },
+      { journey: ['mouth', 'oesophagus', 'stomach'], says: { stomach: 'It goes down to my stomach.' } },
+      { label: 'stomach', place: 'left' },
+      { say: 'What I don\u2019t use leaves when I go to the toilet.' },
+      { clear: 'all' },
+      { tap: 'stomach', ask: 'Tap my stomach.', then: 'Yes! My stomach.' },
+    ], end: 'Now you find more.', first: 'stomach' },
+
+    journey: { beats: [
+      { enter: 'front' },
+      { close: 'inside', from: 'tummy', say: 'Let\u2019s follow my food.' },
+      { journey: GUT, says: {
+        mouth: 'I chew it in my mouth.',
+        oesophagus: 'It goes down a tube, my oesophagus.',
+        stomach: 'Into my stomach.',
+        smallIntestine: 'Then into my small intestine.',
+        largeIntestine: 'Then into my large intestine.',
+      }, out: 'The rest leaves when I go to the toilet.' },
+      { clear: 'all' },
+      { say: 'Now another piece.' },
+      { journey: ['mouth', 'oesophagus'], tap: true, ask: 'Tap where it goes next.', says: { oesophagus: 'Yes! Down my oesophagus.' } },
+      { clear: 'all' },
+    ], end: 'Now you move my food.' },
+
+    label: { beats: [
+      { enter: 'front' },
+      { close: 'inside', from: 'tummy', say: 'Here are the parts we know.' },
+      { label: ['mouth', 'oesophagus', 'stomach', 'smallIntestine', 'largeIntestine'], glow: false },
+      { label: 'liver', place: 'left', say: 'This one is new. It is my liver.' },
+      { glow: 'liver', say: 'It is big, and it sits next to my stomach.' },
+      { clear: true },
+      { dragTag: 'liver', ask: 'Drag the name to my liver.', then: 'Yes! Liver.' },
+      { clear: true },
+    ], end: 'Now you put the names on.' },
+
+    place: { beats: [
+      { enter: 'front' },
+      { close: 'inside', from: 'tummy', say: 'Every part has its own place.' },
+      { glow: 'liver', say: 'My liver is high up, under my ribs.' },
+      { glow: 'smallIntestine', say: 'My small intestine is in the middle.' },
+      { glow: 'largeIntestine', say: 'My large intestine goes round it.' },
+      { clear: true },
+      { lift: 'stomach', to: [0.9, 0.5], say: 'My stomach comes out!' },
+      { home: 'stomach', ask: 'Put my stomach back.', then: 'Yes! Next to my liver.' },
+    ], end: 'Now you put more back.' },
+
+    jobs: { beats: [
+      { enter: 'front' },
+      { close: 'inside', from: 'tummy', say: 'Each part has a job.' },
+      { glow: 'mouth', say: 'My mouth chews the food.' },
+      { squeeze: 'oesophagus', say: 'My oesophagus squeezes it down.' },
+      { glow: 'smallIntestine', say: 'My small intestine takes the goodness into my blood.' },
+      { glow: 'largeIntestine', say: 'My large intestine takes the water back.' },
+      { glow: 'stomach' },
+      { squeeze: 'stomach', say: 'And my stomach churns the food, round and round.' },
+      { clear: true },
+      { tap: 'stomach', ask: 'Tap the part that churns.', then: 'Yes! My stomach.' },
+    ], end: 'Now you find more.', first: 'stomach' },
+
+    order: { beats: [
+      { enter: 'front' },
+      { close: 'inside', from: 'tummy', say: 'Now you move my food all the way.' },
+      { journey: GUT, tap: true, ask: 'Tap where my food goes next.', says: {
+        mouth: 'It starts in my mouth.',
+        oesophagus: 'Oesophagus!', stomach: 'Stomach!', smallIntestine: 'Small intestine!', largeIntestine: 'Large intestine!',
+      }, out: 'And out when I go to the toilet.' },
+      { clear: 'all' },
+    ], end: 'Well done! Now put them in order.' },
+
+    check: { beats: [
+      { enter: 'front' },
+      { close: 'inside', from: 'tummy', say: 'Look at my labels. One is wrong.' },
+      { label: ['mouth', 'oesophagus', 'smallIntestine'], glow: false },
+      { label: 'stomach', tag: 'liver', place: 'left', glow: false },
+      { tapTag: 'stomach', ask: 'Tap the wrong one.' },
+      { fix: 'stomach', tag: 'stomach', say: 'Yes! That is my stomach.' },
+      { clear: true },
+    ], end: 'Now you find more.' },
+  });
+})();
