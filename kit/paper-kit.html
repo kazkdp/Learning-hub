@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Learning Hub: the paper look</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/ui.css?v=2">
+<link rel="stylesheet" href="../kit/paper.css?v=1">
+<style>
+/* the small pictures on this page only; everything called pp- is the kit */
+body { margin: 0; }
+main { max-width: 1240px; margin: 0 auto; padding: 34px 24px 60px; display: grid; gap: 26px; }
+h1 { margin: 0; font-size: 2.4rem; letter-spacing: -.02em; }
+.intro { margin: 0; max-width: 62ch; font-size: 1.1rem; color: var(--paper-soft); }
+.sample { position: relative; isolation: isolate; border-radius: 14px; padding: 50px 40px 40px; background: var(--paper-page); color: var(--paper-ink); display: grid; grid-template-columns: 1.4fr 1fr; gap: 44px; align-items: center; box-shadow: 0 0 0 1px rgba(74, 52, 28, .14); }
+.sample[data-weave="squared"] { background: linear-gradient(rgba(var(--paper-shade), .07) 1px, transparent 1px) 0 0 / 26px 26px, linear-gradient(90deg, rgba(var(--paper-shade), .07) 1px, transparent 1px) 0 0 / 26px 26px, var(--paper-page); }
+.sample[data-weave="smooth"] { --paper-weave: none; }
+.sample > * { min-width: 0; }
+.cap { position: absolute; left: 40px; top: 14px; margin: 0; font-size: .9rem; color: var(--paper-soft); }
+.scene { display: grid; place-items: center; min-height: 260px; }
+.row { display: flex; align-items: center; gap: 12px; } .path { width: 110px; } .q { font-size: 2.6rem; font-weight: 500; color: var(--paper-pencil); }
+.pp-hole img { height: 120px; }
+.side { display: grid; gap: 18px; }
+.pieces { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-weight: 500; } .pieces span { display: grid; justify-items: center; gap: 8px; } .pieces img { height: 84px; }
+.cards { display: flex; flex-wrap: wrap; gap: 14px; } .cards .pp-card { min-width: 92px; text-align: center; }
+.calc { width: 250px; padding: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 11px; border-radius: 18px; } .calc .pp-key { padding: 0 0 3px; min-width: 0; }
+.lcd { grid-column: 1 / -1; padding: 10px 14px; border-radius: 9px; background: #D5DEC9; color: #22302b; font-size: 1.8rem; font-weight: 600; text-align: right; box-shadow: var(--paper-dug); }
+.clock { position: relative; width: 230px; height: 230px; padding: 0; border-radius: 50%; display: grid; place-items: center; } .clock > * { grid-area: 1 / 1; } .clock i { width: 6px; height: 16px; border-radius: 3px; background: var(--paper-ink); }
+.clock em { width: 12px; border-radius: 6px; background: var(--paper-lead); transform-origin: 50% 100%; filter: var(--paper-drop); } .hr { height: 58px; margin-bottom: 58px; transform: rotate(-60deg); } .mn { height: 84px; margin-bottom: 84px; } .clock .pp-pin { position: relative; z-index: 1; width: 26px; height: 26px; }
+.line { width: 100%; box-sizing: border-box; padding: 34px 24px; display: flex; gap: 12px; align-items: center; } .line .pp-empty { width: 92px; height: 40px; }
+@media (max-width: 800px) { .sample { grid-template-columns: 1fr; padding: 50px 18px 24px; gap: 24px; } .cap { left: 18px; } .pp-hole { width: 108px; } .pp-hole img { height: 72px; } .path { width: 44px; } .line { flex-wrap: wrap; } .pieces img { height: 62px; } }
+</style>
+</head>
+<body data-mode="kid" data-paper="sage" data-weave="linen">
+<main>
+<h1>The paper look</h1>
+<p class="intro">One idea, many apps. Everything is cut from card and lit from the top left. Each app picks its own colours, its own kind of paper and its own main object. The rules are in RULES.md §3.</p>
+<section class="sample" data-paper="sage" data-weave="linen">
+  <p class="cap">data-paper="sage" data-weave="linen"</p>
+  <div class="scene"><div class="row"><span class="pp-hole"><b class="q">?</b></span><svg class="path" viewBox="0 0 100 40"><path class="pp-path" d="M4 20C34 -8 62 48 96 20"/></svg><span class="pp-hole is-right"><img class="pp-piece" src="../science/human-body/art/lungs.webp" alt="lungs"></span></div></div>
+  <div class="side"><p class="pp-ask points-left">Which one pumps blood?</p><div class="pp-tray pieces"><span><img class="pp-piece" src="../science/human-body/art/heart.webp" alt="">heart</span><span><img class="pp-piece" src="../science/human-body/art/stomach.webp" alt="">stomach</span><span><img class="pp-piece is-gone" src="../science/human-body/art/lungs.webp" alt=""></span></div></div>
+</section><section class="sample" data-paper="ocean" data-weave="squared">
+  <p class="cap">data-paper="ocean" data-weave="squared"</p>
+  <div class="scene"><div class="pp-strip calc"><div class="lcd">6 + 3</div><button type="button" class="pp-key">7</button><button type="button" class="pp-key">8</button><button type="button" class="pp-key">9</button><button type="button" class="pp-key">4</button><button type="button" class="pp-key">5</button><button type="button" class="pp-key">6</button><button type="button" class="pp-key">1</button><button type="button" class="pp-key">2</button><button type="button" class="pp-key">3</button></div></div>
+  <div class="side"><p class="pp-ask points-left">What is 6 + 3?</p><div class="cards"><button type="button" class="pp-card">8</button><button type="button" class="pp-card is-right">9</button><button type="button" class="pp-card is-off">63</button></div></div>
+</section><section class="sample" data-paper="plum" data-weave="smooth">
+  <p class="cap">data-paper="plum" data-weave="smooth"</p>
+  <div class="scene"><div class="clock pp-sheet"><i style="transform:rotate(0deg) translateY(-92px)"></i><i style="transform:rotate(30deg) translateY(-92px)"></i><i style="transform:rotate(60deg) translateY(-92px)"></i><i style="transform:rotate(90deg) translateY(-92px)"></i><i style="transform:rotate(120deg) translateY(-92px)"></i><i style="transform:rotate(150deg) translateY(-92px)"></i><i style="transform:rotate(180deg) translateY(-92px)"></i><i style="transform:rotate(210deg) translateY(-92px)"></i><i style="transform:rotate(240deg) translateY(-92px)"></i><i style="transform:rotate(270deg) translateY(-92px)"></i><i style="transform:rotate(300deg) translateY(-92px)"></i><i style="transform:rotate(330deg) translateY(-92px)"></i><em class="hr"></em><em class="mn"></em><span class="pp-pin"></span></div></div>
+  <div class="side"><p class="pp-ask points-left">Is it morning or night?</p><div class="cards"><button type="button" class="pp-card is-hint">morning</button><button type="button" class="pp-card is-picked">night</button></div></div>
+</section><section class="sample" data-paper="brick" data-weave="linen">
+  <p class="cap">data-paper="brick" data-weave="linen"</p>
+  <div class="scene"><div class="pp-strip line"><span class="pp-name">The</span><span class="pp-name">dog</span><span class="pp-empty"></span><span class="pp-empty"></span></div></div>
+  <div class="side"><p class="pp-ask points-left">Put the words in order.</p><div class="cards"><button type="button" class="pp-card">is</button><button type="button" class="pp-card">asleep</button></div></div>
+</section>
+</main>
+</body>
+</html>

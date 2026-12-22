@@ -50,6 +50,32 @@ A child who has played one game already knows how every other game starts, shows
 - Plain words, British spelling.
 - Scores, percentages, school years and skill numbers are for grown-ups only, never on the child's screen.
 
+### The paper look 🔒 (Kas, 22 Dec 2026: the default for every app)
+
+Every app looks cut from real paper: premium, minimal, never a white box on a web page. The idea is the same everywhere; the colours, the kind of paper and the main object are the app's own, so the apps belong together without looking alike. The kit is `kit/paper.css`; `kit/paper-kit.html` shows every piece. My Body and Calculator Studio are the examples.
+
+**The same in every app**
+
+1. **Everything is a thing made of paper.** Ask "what would this be if I cut it out of card?" and build that: a calculator with card keys and a window cut into it, a clock with a brass pin, a till with a drawer. Not a box with a border.
+2. **Height says what it does.** Card lying on the page can be picked up or pressed, and a key really goes down. A place cut into the page is waiting for something. Flat on the page is only to look at.
+3. **One light, from the top left.** Every shadow falls down and to the right, soft and warm brown, never grey or black. Card has a thick cut edge.
+4. **Pictures lie loose.** A painted piece has its own cut edge and shadow, with no box round it. A piece that is used leaves its shape behind.
+5. **Two cards and a page.** One strong colour for the question, one light card for what the child handles, and a warm page that is never pure white.
+6. **Colours that mean something never change:** green = right, amber = look here, blue = picked up, pencil dashes = still empty. Never use them just to decorate, and never let colour be the only sign.
+7. **Paper moves like paper:** it lifts, slides, settles, folds. No glow, bounce, glass, shine or neon.
+8. **The texture is felt, not noticed.** Stronger on card, very faint on the page, never over a face or over words so that they are harder to read.
+9. **Lettering:** Lexend, short lines, plenty of space, and strong contrast (4.5:1 or more).
+
+**Each app's own choice**
+
+- its colours: `data-paper="sage | ocean | brick | plum | honey | slate"`, or its own `--paper-*` colours;
+- its paper: `data-weave="linen | squared | smooth"` (squared like a maths book suits number apps);
+- its main object, its layout and its pictures. Don't copy another app's screen.
+
+**Not paper:** the top bar, the grown-ups pages, and real things that must look real (coins, notes, photographs). Those lie on the paper with the same light.
+
+New apps start with it. Older apps move over when they are next worked on (`ROADMAP.md`).
+
 ### The shared UI kit 🔒
 
 - Every hub page, book player, game chrome and grown-ups page loads `kit/ui.css` and sets `<body data-mode="kid">` or `<body data-mode="parent">`.

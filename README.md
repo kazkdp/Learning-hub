@@ -36,6 +36,7 @@ Each file's header explains its functions.
 | `ollie.js`, `art/` | Ollie the owl and the cast (Leo, Maya, Milo, Rex), drawn once. Section pictures. |
 | `topbar.css` | The one top bar every game uses (Home, section, name and stage line, Sound, Grown-ups, ⭐). |
 | `ui.css`, `ui-kit.html` | The shared UI kit (`.lh-*` classes) and its showcase. |
+| `paper.css`, `paper-kit.html`, `art/paper-linen.webp` | The paper look every app starts from (RULES.md §3), and a page showing every piece in different colours. |
 | `kit.css`, `nightsky.css` | The older game look, and the night-sky look of Addition, Taking Away and More or Less. |
 | `audio/` | The older pre-recorded hub voice; `audio/ollie/` is Ollie's own voice, which replaces it app by app (RULES.md §2.7). |
 
