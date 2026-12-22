@@ -1,0 +1,3010 @@
+{
+  "id": "how-trains-stay-on-the-track",
+  "title": "How Trains Stay on the Track",
+  "band": "y2",
+  "pageCount": 12,
+  "topic": "The real world",
+  "cloth": "blue",
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "talk": {
+    "order": [
+      5,
+      6,
+      9
+    ],
+    "ask": [
+      "What is the rim on a train wheel called?",
+      "Why does a train not need a steering wheel?"
+    ]
+  },
+  "pages": [
+    {
+      "page": 1,
+      "image": "art/p01.webp",
+      "audio": "audio/p01.mp3",
+      "text": "A train has no steering wheel. The driver can make it go faster or slower, but cannot turn it left or right. So how does it stay on the track?",
+      "words": [
+        {
+          "t": "A",
+          "k": "a",
+          "s": 120,
+          "e": 190
+        },
+        {
+          "t": "train",
+          "k": "train",
+          "s": 190,
+          "e": 590
+        },
+        {
+          "t": "has",
+          "k": "has",
+          "s": 590,
+          "e": 840
+        },
+        {
+          "t": "no",
+          "k": "no",
+          "s": 840,
+          "e": 980
+        },
+        {
+          "t": "steering",
+          "k": "steering",
+          "s": 980,
+          "e": 1470
+        },
+        {
+          "t": "wheel.",
+          "k": "wheel",
+          "s": 1470,
+          "e": 1740
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 2070,
+          "e": 2150
+        },
+        {
+          "t": "driver",
+          "k": "driver",
+          "s": 2150,
+          "e": 2470
+        },
+        {
+          "t": "can",
+          "k": "can",
+          "s": 2470,
+          "e": 2620
+        },
+        {
+          "t": "make",
+          "k": "make",
+          "s": 2620,
+          "e": 2820
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 2820,
+          "e": 2900
+        },
+        {
+          "t": "go",
+          "k": "go",
+          "s": 2900,
+          "e": 3040
+        },
+        {
+          "t": "faster",
+          "k": "faster",
+          "s": 3040,
+          "e": 3470
+        },
+        {
+          "t": "or",
+          "k": "or",
+          "s": 3470,
+          "e": 3650
+        },
+        {
+          "t": "slower,",
+          "k": "slower",
+          "s": 3650,
+          "e": 4110
+        },
+        {
+          "t": "but",
+          "k": "but",
+          "s": 4340,
+          "e": 4500
+        },
+        {
+          "t": "cannot",
+          "k": "cannot",
+          "s": 4500,
+          "e": 4840
+        },
+        {
+          "t": "turn",
+          "k": "turn",
+          "s": 4840,
+          "e": 5060
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 5060,
+          "e": 5150
+        },
+        {
+          "t": "left",
+          "k": "left",
+          "s": 5150,
+          "e": 5450
+        },
+        {
+          "t": "or",
+          "k": "or",
+          "s": 5450,
+          "e": 5540
+        },
+        {
+          "t": "right.",
+          "k": "right",
+          "s": 5540,
+          "e": 5930
+        },
+        {
+          "t": "So",
+          "k": "so",
+          "s": 6280,
+          "e": 6430
+        },
+        {
+          "t": "how",
+          "k": "how",
+          "s": 6430,
+          "e": 6590
+        },
+        {
+          "t": "does",
+          "k": "does",
+          "s": 6590,
+          "e": 6750
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 6750,
+          "e": 6840
+        },
+        {
+          "t": "stay",
+          "k": "stay",
+          "s": 6840,
+          "e": 7060
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 7060,
+          "e": 7160
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7160,
+          "e": 7240
+        },
+        {
+          "t": "track?",
+          "k": "track",
+          "s": 7240,
+          "e": 7840
+        }
+      ],
+      "easy": {
+        "audio": "audio/p01-easy.mp3",
+        "text": "A train has no steering wheel. So how does it stay on the track?",
+        "words": [
+          {
+            "t": "A",
+            "k": "a",
+            "s": 250,
+            "e": 320
+          },
+          {
+            "t": "train",
+            "k": "train",
+            "s": 320,
+            "e": 670
+          },
+          {
+            "t": "has",
+            "k": "has",
+            "s": 670,
+            "e": 890
+          },
+          {
+            "t": "no",
+            "k": "no",
+            "s": 890,
+            "e": 1070
+          },
+          {
+            "t": "steering",
+            "k": "steering",
+            "s": 1070,
+            "e": 1520
+          },
+          {
+            "t": "wheel.",
+            "k": "wheel",
+            "s": 1520,
+            "e": 1830
+          },
+          {
+            "t": "So",
+            "k": "so",
+            "s": 2290,
+            "e": 2430
+          },
+          {
+            "t": "how",
+            "k": "how",
+            "s": 2430,
+            "e": 2620
+          },
+          {
+            "t": "does",
+            "k": "does",
+            "s": 2620,
+            "e": 2790
+          },
+          {
+            "t": "it",
+            "k": "it",
+            "s": 2790,
+            "e": 2910
+          },
+          {
+            "t": "stay",
+            "k": "stay",
+            "s": 2910,
+            "e": 3150
+          },
+          {
+            "t": "on",
+            "k": "on",
+            "s": 3150,
+            "e": 3250
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 3250,
+            "e": 3330
+          },
+          {
+            "t": "track?",
+            "k": "track",
+            "s": 3330,
+            "e": 3880
+          }
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "image": "art/p02.webp",
+      "audio": "audio/p02.mp3",
+      "text": "First, look at the track. It has two long steel rails. They are always the same distance apart. Strong bars called sleepers hold them in place.",
+      "words": [
+        {
+          "t": "First,",
+          "k": "first",
+          "s": 530,
+          "e": 1130
+        },
+        {
+          "t": "look",
+          "k": "look",
+          "s": 1130,
+          "e": 1300
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 1300,
+          "e": 1390
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1390,
+          "e": 1460
+        },
+        {
+          "t": "track.",
+          "k": "track",
+          "s": 1460,
+          "e": 1910
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 2120,
+          "e": 2250
+        },
+        {
+          "t": "has",
+          "k": "has",
+          "s": 2250,
+          "e": 2460
+        },
+        {
+          "t": "two",
+          "k": "two",
+          "s": 2460,
+          "e": 2840
+        },
+        {
+          "t": "long",
+          "k": "long",
+          "s": 2840,
+          "e": 3110
+        },
+        {
+          "t": "steel",
+          "k": "steel",
+          "s": 3110,
+          "e": 3530
+        },
+        {
+          "t": "rails.",
+          "k": "rails",
+          "s": 3530,
+          "e": 4080
+        },
+        {
+          "t": "They",
+          "k": "they",
+          "s": 4370,
+          "e": 4530
+        },
+        {
+          "t": "are",
+          "k": "are",
+          "s": 4530,
+          "e": 4630
+        },
+        {
+          "t": "always",
+          "k": "always",
+          "s": 4630,
+          "e": 5040
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5040,
+          "e": 5110
+        },
+        {
+          "t": "same",
+          "k": "same",
+          "s": 5110,
+          "e": 5390
+        },
+        {
+          "t": "distance",
+          "k": "distance",
+          "s": 5390,
+          "e": 5800
+        },
+        {
+          "t": "apart.",
+          "k": "apart",
+          "s": 5800,
+          "e": 6290
+        },
+        {
+          "t": "Strong",
+          "k": "strong",
+          "s": 6730,
+          "e": 7120
+        },
+        {
+          "t": "bars",
+          "k": "bars",
+          "s": 7120,
+          "e": 7480
+        },
+        {
+          "t": "called",
+          "k": "called",
+          "s": 7480,
+          "e": 7710
+        },
+        {
+          "t": "sleepers",
+          "k": "sleepers",
+          "s": 7710,
+          "e": 8230
+        },
+        {
+          "t": "hold",
+          "k": "hold",
+          "s": 8230,
+          "e": 8500
+        },
+        {
+          "t": "them",
+          "k": "them",
+          "s": 8500,
+          "e": 8630
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 8630,
+          "e": 8770
+        },
+        {
+          "t": "place.",
+          "k": "place",
+          "s": 8770,
+          "e": 9270
+        }
+      ],
+      "easy": {
+        "audio": "audio/p02-easy.mp3",
+        "text": "The track has two steel rails. They are always the same distance apart.",
+        "words": [
+          {
+            "t": "The",
+            "k": "the",
+            "s": 0,
+            "e": 190
+          },
+          {
+            "t": "track",
+            "k": "track",
+            "s": 190,
+            "e": 510
+          },
+          {
+            "t": "has",
+            "k": "has",
+            "s": 510,
+            "e": 700
+          },
+          {
+            "t": "two",
+            "k": "two",
+            "s": 700,
+            "e": 930
+          },
+          {
+            "t": "steel",
+            "k": "steel",
+            "s": 930,
+            "e": 1280
+          },
+          {
+            "t": "rails.",
+            "k": "rails",
+            "s": 1280,
+            "e": 1750
+          },
+          {
+            "t": "They",
+            "k": "they",
+            "s": 2080,
+            "e": 2230
+          },
+          {
+            "t": "are",
+            "k": "are",
+            "s": 2230,
+            "e": 2300
+          },
+          {
+            "t": "always",
+            "k": "always",
+            "s": 2300,
+            "e": 2730
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 2730,
+            "e": 2820
+          },
+          {
+            "t": "same",
+            "k": "same",
+            "s": 2820,
+            "e": 3140
+          },
+          {
+            "t": "distance",
+            "k": "distance",
+            "s": 3140,
+            "e": 3590
+          },
+          {
+            "t": "apart.",
+            "k": "apart",
+            "s": 3590,
+            "e": 4200
+          }
+        ]
+      }
+    },
+    {
+      "page": 3,
+      "image": "art/p03.webp",
+      "audio": "audio/p03.mp3",
+      "text": "Now look at a wheel. It is steel too, and it is not quite flat. One side is a little bigger than the other, like a slice from a cone.",
+      "words": [
+        {
+          "t": "Now",
+          "k": "now",
+          "s": 150,
+          "e": 320
+        },
+        {
+          "t": "look",
+          "k": "look",
+          "s": 320,
+          "e": 530
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 530,
+          "e": 620
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 620,
+          "e": 670
+        },
+        {
+          "t": "wheel.",
+          "k": "wheel",
+          "s": 670,
+          "e": 1110
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 1450,
+          "e": 1600
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 1600,
+          "e": 1690
+        },
+        {
+          "t": "steel",
+          "k": "steel",
+          "s": 1690,
+          "e": 2060
+        },
+        {
+          "t": "too,",
+          "k": "too",
+          "s": 2060,
+          "e": 2450
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 2650,
+          "e": 2830
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 2830,
+          "e": 2940
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 2940,
+          "e": 3060
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 3060,
+          "e": 3310
+        },
+        {
+          "t": "quite",
+          "k": "quite",
+          "s": 3310,
+          "e": 3550
+        },
+        {
+          "t": "flat.",
+          "k": "flat",
+          "s": 3550,
+          "e": 4020
+        },
+        {
+          "t": "One",
+          "k": "one",
+          "s": 4640,
+          "e": 4860
+        },
+        {
+          "t": "side",
+          "k": "side",
+          "s": 4860,
+          "e": 5300
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 5300,
+          "e": 5440
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 5440,
+          "e": 5490
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 5490,
+          "e": 5740
+        },
+        {
+          "t": "bigger",
+          "k": "bigger",
+          "s": 5740,
+          "e": 5970
+        },
+        {
+          "t": "than",
+          "k": "than",
+          "s": 5970,
+          "e": 6100
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6100,
+          "e": 6250
+        },
+        {
+          "t": "other,",
+          "k": "other",
+          "s": 6250,
+          "e": 6500
+        },
+        {
+          "t": "like",
+          "k": "like",
+          "s": 6700,
+          "e": 6880
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 6880,
+          "e": 6910
+        },
+        {
+          "t": "slice",
+          "k": "slice",
+          "s": 6910,
+          "e": 7340
+        },
+        {
+          "t": "from",
+          "k": "from",
+          "s": 7340,
+          "e": 7480
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 7480,
+          "e": 7520
+        },
+        {
+          "t": "cone.",
+          "k": "cone",
+          "s": 7520,
+          "e": 8040
+        }
+      ],
+      "easy": {
+        "audio": "audio/p03-easy.mp3",
+        "text": "A train wheel is not flat. One side is a bit bigger.",
+        "words": [
+          {
+            "t": "A",
+            "k": "a",
+            "s": 660,
+            "e": 730
+          },
+          {
+            "t": "train",
+            "k": "train",
+            "s": 730,
+            "e": 1070
+          },
+          {
+            "t": "wheel",
+            "k": "wheel",
+            "s": 1070,
+            "e": 1290
+          },
+          {
+            "t": "is",
+            "k": "is",
+            "s": 1290,
+            "e": 1420
+          },
+          {
+            "t": "not",
+            "k": "not",
+            "s": 1420,
+            "e": 1630
+          },
+          {
+            "t": "flat.",
+            "k": "flat",
+            "s": 1630,
+            "e": 2120
+          },
+          {
+            "t": "One",
+            "k": "one",
+            "s": 2700,
+            "e": 2920
+          },
+          {
+            "t": "side",
+            "k": "side",
+            "s": 2920,
+            "e": 3220
+          },
+          {
+            "t": "is",
+            "k": "is",
+            "s": 3220,
+            "e": 3350
+          },
+          {
+            "t": "a",
+            "k": "a",
+            "s": 3350,
+            "e": 3390
+          },
+          {
+            "t": "bit",
+            "k": "bit",
+            "s": 3390,
+            "e": 3580
+          },
+          {
+            "t": "bigger.",
+            "k": "bigger",
+            "s": 3580,
+            "e": 3980
+          }
+        ]
+      }
+    },
+    {
+      "page": 4,
+      "image": "art/p04.webp",
+      "audio": "audio/p04.mp3",
+      "text": "Two wheels are joined by a thick bar called an axle. They always turn together. The big sides of the wheels are on the inside.",
+      "words": [
+        {
+          "t": "Two",
+          "k": "two",
+          "s": 240,
+          "e": 510
+        },
+        {
+          "t": "wheels",
+          "k": "wheels",
+          "s": 510,
+          "e": 890
+        },
+        {
+          "t": "are",
+          "k": "are",
+          "s": 890,
+          "e": 940
+        },
+        {
+          "t": "joined",
+          "k": "joined",
+          "s": 940,
+          "e": 1410
+        },
+        {
+          "t": "by",
+          "k": "by",
+          "s": 1410,
+          "e": 1580
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1580,
+          "e": 1630
+        },
+        {
+          "t": "thick",
+          "k": "thick",
+          "s": 1630,
+          "e": 1960
+        },
+        {
+          "t": "bar",
+          "k": "bar",
+          "s": 1960,
+          "e": 2270
+        },
+        {
+          "t": "called",
+          "k": "called",
+          "s": 2270,
+          "e": 2510
+        },
+        {
+          "t": "an",
+          "k": "an",
+          "s": 2510,
+          "e": 2620
+        },
+        {
+          "t": "axle.",
+          "k": "axle",
+          "s": 2620,
+          "e": 3200
+        },
+        {
+          "t": "They",
+          "k": "they",
+          "s": 3590,
+          "e": 3770
+        },
+        {
+          "t": "always",
+          "k": "always",
+          "s": 3770,
+          "e": 4230
+        },
+        {
+          "t": "turn",
+          "k": "turn",
+          "s": 4230,
+          "e": 4480
+        },
+        {
+          "t": "together.",
+          "k": "together",
+          "s": 4480,
+          "e": 4950
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 5460,
+          "e": 5560
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 5560,
+          "e": 5780
+        },
+        {
+          "t": "sides",
+          "k": "sides",
+          "s": 5780,
+          "e": 6140
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 6140,
+          "e": 6200
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6200,
+          "e": 6290
+        },
+        {
+          "t": "wheels",
+          "k": "wheels",
+          "s": 6290,
+          "e": 6670
+        },
+        {
+          "t": "are",
+          "k": "are",
+          "s": 6670,
+          "e": 6730
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 6730,
+          "e": 6840
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6840,
+          "e": 6990
+        },
+        {
+          "t": "inside.",
+          "k": "inside",
+          "s": 6990,
+          "e": 7590
+        }
+      ],
+      "easy": {
+        "audio": "audio/p04-easy.mp3",
+        "text": "A thick bar joins two wheels. They turn together.",
+        "words": [
+          {
+            "t": "A",
+            "k": "a",
+            "s": 320,
+            "e": 370
+          },
+          {
+            "t": "thick",
+            "k": "thick",
+            "s": 370,
+            "e": 680
+          },
+          {
+            "t": "bar",
+            "k": "bar",
+            "s": 680,
+            "e": 1030
+          },
+          {
+            "t": "joins",
+            "k": "joins",
+            "s": 1030,
+            "e": 1480
+          },
+          {
+            "t": "two",
+            "k": "two",
+            "s": 1480,
+            "e": 1700
+          },
+          {
+            "t": "wheels.",
+            "k": "wheels",
+            "s": 1700,
+            "e": 2270
+          },
+          {
+            "t": "They",
+            "k": "they",
+            "s": 2670,
+            "e": 2800
+          },
+          {
+            "t": "turn",
+            "k": "turn",
+            "s": 2800,
+            "e": 3090
+          },
+          {
+            "t": "together.",
+            "k": "together",
+            "s": 3090,
+            "e": 3560
+          }
+        ]
+      }
+    },
+    {
+      "page": 5,
+      "image": "art/p05.webp",
+      "audio": "audio/p05.mp3",
+      "text": "On a straight track, the two wheels sit in the middle. The train rolls along smoothly.",
+      "words": [
+        {
+          "t": "On",
+          "k": "on",
+          "s": 480,
+          "e": 610
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 610,
+          "e": 650
+        },
+        {
+          "t": "straight",
+          "k": "straight",
+          "s": 650,
+          "e": 1000
+        },
+        {
+          "t": "track,",
+          "k": "track",
+          "s": 1000,
+          "e": 1450
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1450,
+          "e": 1660
+        },
+        {
+          "t": "two",
+          "k": "two",
+          "s": 1660,
+          "e": 1890
+        },
+        {
+          "t": "wheels",
+          "k": "wheels",
+          "s": 1890,
+          "e": 2190
+        },
+        {
+          "t": "sit",
+          "k": "sit",
+          "s": 2190,
+          "e": 2390
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 2390,
+          "e": 2490
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2490,
+          "e": 2550
+        },
+        {
+          "t": "middle.",
+          "k": "middle",
+          "s": 2550,
+          "e": 2930
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 3560,
+          "e": 3630
+        },
+        {
+          "t": "train",
+          "k": "train",
+          "s": 3630,
+          "e": 4010
+        },
+        {
+          "t": "rolls",
+          "k": "rolls",
+          "s": 4010,
+          "e": 4240
+        },
+        {
+          "t": "along",
+          "k": "along",
+          "s": 4240,
+          "e": 4510
+        },
+        {
+          "t": "smoothly.",
+          "k": "smoothly",
+          "s": 4510,
+          "e": 5280
+        }
+      ],
+      "easy": {
+        "audio": "audio/p05-easy.mp3",
+        "text": "On a straight track, the wheels sit in the middle.",
+        "words": [
+          {
+            "t": "On",
+            "k": "on",
+            "s": 380,
+            "e": 510
+          },
+          {
+            "t": "a",
+            "k": "a",
+            "s": 510,
+            "e": 540
+          },
+          {
+            "t": "straight",
+            "k": "straight",
+            "s": 540,
+            "e": 920
+          },
+          {
+            "t": "track,",
+            "k": "track",
+            "s": 920,
+            "e": 1360
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 1360,
+            "e": 1450
+          },
+          {
+            "t": "wheels",
+            "k": "wheels",
+            "s": 1450,
+            "e": 1830
+          },
+          {
+            "t": "sit",
+            "k": "sit",
+            "s": 1830,
+            "e": 2050
+          },
+          {
+            "t": "in",
+            "k": "in",
+            "s": 2050,
+            "e": 2120
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 2120,
+            "e": 2190
+          },
+          {
+            "t": "middle.",
+            "k": "middle",
+            "s": 2190,
+            "e": 2600
+          }
+        ]
+      }
+    },
+    {
+      "page": 6,
+      "image": "art/p06.webp",
+      "audio": "audio/p06.mp3",
+      "text": "On a bend, the train slides a tiny bit towards the outside. Now the outside wheel rolls on its bigger part. The inside wheel rolls on its smaller part.",
+      "words": [
+        {
+          "t": "On",
+          "k": "on",
+          "s": 460,
+          "e": 620
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 620,
+          "e": 710
+        },
+        {
+          "t": "bend,",
+          "k": "bend",
+          "s": 710,
+          "e": 1210
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1450,
+          "e": 1560
+        },
+        {
+          "t": "train",
+          "k": "train",
+          "s": 1560,
+          "e": 2040
+        },
+        {
+          "t": "slides",
+          "k": "slides",
+          "s": 2040,
+          "e": 2520
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 2520,
+          "e": 2580
+        },
+        {
+          "t": "tiny",
+          "k": "tiny",
+          "s": 2580,
+          "e": 2980
+        },
+        {
+          "t": "bit",
+          "k": "bit",
+          "s": 2980,
+          "e": 3150
+        },
+        {
+          "t": "towards",
+          "k": "towards",
+          "s": 3150,
+          "e": 3540
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3540,
+          "e": 3660
+        },
+        {
+          "t": "outside.",
+          "k": "outside",
+          "s": 3660,
+          "e": 4360
+        },
+        {
+          "t": "Now",
+          "k": "now",
+          "s": 5030,
+          "e": 5230
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5230,
+          "e": 5360
+        },
+        {
+          "t": "outside",
+          "k": "outside",
+          "s": 5360,
+          "e": 5810
+        },
+        {
+          "t": "wheel",
+          "k": "wheel",
+          "s": 5810,
+          "e": 6100
+        },
+        {
+          "t": "rolls",
+          "k": "rolls",
+          "s": 6100,
+          "e": 6490
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 6490,
+          "e": 6570
+        },
+        {
+          "t": "its",
+          "k": "its",
+          "s": 6570,
+          "e": 6720
+        },
+        {
+          "t": "bigger",
+          "k": "bigger",
+          "s": 6720,
+          "e": 6950
+        },
+        {
+          "t": "part.",
+          "k": "part",
+          "s": 6950,
+          "e": 7460
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 7800,
+          "e": 7950
+        },
+        {
+          "t": "inside",
+          "k": "inside",
+          "s": 7950,
+          "e": 8380
+        },
+        {
+          "t": "wheel",
+          "k": "wheel",
+          "s": 8380,
+          "e": 8660
+        },
+        {
+          "t": "rolls",
+          "k": "rolls",
+          "s": 8660,
+          "e": 8980
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 8980,
+          "e": 9060
+        },
+        {
+          "t": "its",
+          "k": "its",
+          "s": 9060,
+          "e": 9280
+        },
+        {
+          "t": "smaller",
+          "k": "smaller",
+          "s": 9280,
+          "e": 9590
+        },
+        {
+          "t": "part.",
+          "k": "part",
+          "s": 9590,
+          "e": 10060
+        }
+      ],
+      "easy": {
+        "audio": "audio/p06-easy.mp3",
+        "text": "On a bend, the train moves out a tiny bit. One wheel rolls on its bigger part.",
+        "words": [
+          {
+            "t": "On",
+            "k": "on",
+            "s": 540,
+            "e": 710
+          },
+          {
+            "t": "a",
+            "k": "a",
+            "s": 710,
+            "e": 750
+          },
+          {
+            "t": "bend,",
+            "k": "bend",
+            "s": 750,
+            "e": 1240
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 1240,
+            "e": 1410
+          },
+          {
+            "t": "train",
+            "k": "train",
+            "s": 1410,
+            "e": 1730
+          },
+          {
+            "t": "moves",
+            "k": "moves",
+            "s": 1730,
+            "e": 2000
+          },
+          {
+            "t": "out",
+            "k": "out",
+            "s": 2000,
+            "e": 2230
+          },
+          {
+            "t": "a",
+            "k": "a",
+            "s": 2230,
+            "e": 2280
+          },
+          {
+            "t": "tiny",
+            "k": "tiny",
+            "s": 2280,
+            "e": 2650
+          },
+          {
+            "t": "bit.",
+            "k": "bit",
+            "s": 2650,
+            "e": 3000
+          },
+          {
+            "t": "One",
+            "k": "one",
+            "s": 3400,
+            "e": 3650
+          },
+          {
+            "t": "wheel",
+            "k": "wheel",
+            "s": 3650,
+            "e": 3930
+          },
+          {
+            "t": "rolls",
+            "k": "rolls",
+            "s": 3930,
+            "e": 4350
+          },
+          {
+            "t": "on",
+            "k": "on",
+            "s": 4350,
+            "e": 4450
+          },
+          {
+            "t": "its",
+            "k": "its",
+            "s": 4450,
+            "e": 4590
+          },
+          {
+            "t": "bigger",
+            "k": "bigger",
+            "s": 4590,
+            "e": 4820
+          },
+          {
+            "t": "part.",
+            "k": "part",
+            "s": 4820,
+            "e": 5310
+          }
+        ]
+      }
+    },
+    {
+      "page": 7,
+      "image": "art/p07.webp",
+      "audio": "audio/p07.mp3",
+      "text": "A bigger wheel goes further in one turn. So the outside wheel goes further than the inside wheel. That steers the train round the bend, all by itself!",
+      "words": [
+        {
+          "t": "A",
+          "k": "a",
+          "s": 180,
+          "e": 250
+        },
+        {
+          "t": "bigger",
+          "k": "bigger",
+          "s": 250,
+          "e": 510
+        },
+        {
+          "t": "wheel",
+          "k": "wheel",
+          "s": 510,
+          "e": 810
+        },
+        {
+          "t": "goes",
+          "k": "goes",
+          "s": 810,
+          "e": 1090
+        },
+        {
+          "t": "further",
+          "k": "further",
+          "s": 1090,
+          "e": 1460
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 1460,
+          "e": 1580
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 1580,
+          "e": 1810
+        },
+        {
+          "t": "turn.",
+          "k": "turn",
+          "s": 1810,
+          "e": 2260
+        },
+        {
+          "t": "So",
+          "k": "so",
+          "s": 2720,
+          "e": 2890
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2890,
+          "e": 3020
+        },
+        {
+          "t": "outside",
+          "k": "outside",
+          "s": 3020,
+          "e": 3430
+        },
+        {
+          "t": "wheel",
+          "k": "wheel",
+          "s": 3430,
+          "e": 3710
+        },
+        {
+          "t": "goes",
+          "k": "goes",
+          "s": 3710,
+          "e": 3980
+        },
+        {
+          "t": "further",
+          "k": "further",
+          "s": 3980,
+          "e": 4360
+        },
+        {
+          "t": "than",
+          "k": "than",
+          "s": 4360,
+          "e": 4520
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4520,
+          "e": 4690
+        },
+        {
+          "t": "inside",
+          "k": "inside",
+          "s": 4690,
+          "e": 5160
+        },
+        {
+          "t": "wheel.",
+          "k": "wheel",
+          "s": 5160,
+          "e": 5490
+        },
+        {
+          "t": "That",
+          "k": "that",
+          "s": 6010,
+          "e": 6210
+        },
+        {
+          "t": "steers",
+          "k": "steers",
+          "s": 6210,
+          "e": 6560
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6560,
+          "e": 6660
+        },
+        {
+          "t": "train",
+          "k": "train",
+          "s": 6660,
+          "e": 7000
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 7000,
+          "e": 7200
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7200,
+          "e": 7280
+        },
+        {
+          "t": "bend,",
+          "k": "bend",
+          "s": 7280,
+          "e": 7670
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 7950,
+          "e": 8110
+        },
+        {
+          "t": "by",
+          "k": "by",
+          "s": 8110,
+          "e": 8280
+        },
+        {
+          "t": "itself!",
+          "k": "itself",
+          "s": 8280,
+          "e": 9000
+        }
+      ],
+      "easy": {
+        "audio": "audio/p07-easy.mp3",
+        "text": "The bigger part goes further. That turns the train!",
+        "words": [
+          {
+            "t": "The",
+            "k": "the",
+            "s": 200,
+            "e": 340
+          },
+          {
+            "t": "bigger",
+            "k": "bigger",
+            "s": 340,
+            "e": 570
+          },
+          {
+            "t": "part",
+            "k": "part",
+            "s": 570,
+            "e": 870
+          },
+          {
+            "t": "goes",
+            "k": "goes",
+            "s": 870,
+            "e": 1170
+          },
+          {
+            "t": "further.",
+            "k": "further",
+            "s": 1170,
+            "e": 1590
+          },
+          {
+            "t": "That",
+            "k": "that",
+            "s": 1970,
+            "e": 2140
+          },
+          {
+            "t": "turns",
+            "k": "turns",
+            "s": 2140,
+            "e": 2470
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 2470,
+            "e": 2550
+          },
+          {
+            "t": "train!",
+            "k": "train",
+            "s": 2550,
+            "e": 3030
+          }
+        ]
+      }
+    },
+    {
+      "page": 8,
+      "image": "art/p08.webp",
+      "audio": "audio/p08.mp3",
+      "text": "You can try this. Tape two paper cups together at their wide ends. Roll them down two long sticks. They steer themselves back to the middle.",
+      "words": [
+        {
+          "t": "You",
+          "k": "you",
+          "s": 0,
+          "e": 120
+        },
+        {
+          "t": "can",
+          "k": "can",
+          "s": 120,
+          "e": 280
+        },
+        {
+          "t": "try",
+          "k": "try",
+          "s": 280,
+          "e": 520
+        },
+        {
+          "t": "this.",
+          "k": "this",
+          "s": 520,
+          "e": 920
+        },
+        {
+          "t": "Tape",
+          "k": "tape",
+          "s": 1410,
+          "e": 1730
+        },
+        {
+          "t": "two",
+          "k": "two",
+          "s": 1730,
+          "e": 2000
+        },
+        {
+          "t": "paper",
+          "k": "paper",
+          "s": 2000,
+          "e": 2290
+        },
+        {
+          "t": "cups",
+          "k": "cups",
+          "s": 2290,
+          "e": 2600
+        },
+        {
+          "t": "together",
+          "k": "together",
+          "s": 2600,
+          "e": 3000
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 3000,
+          "e": 3090
+        },
+        {
+          "t": "their",
+          "k": "their",
+          "s": 3090,
+          "e": 3240
+        },
+        {
+          "t": "wide",
+          "k": "wide",
+          "s": 3240,
+          "e": 3550
+        },
+        {
+          "t": "ends.",
+          "k": "ends",
+          "s": 3550,
+          "e": 3970
+        },
+        {
+          "t": "Roll",
+          "k": "roll",
+          "s": 4270,
+          "e": 4530
+        },
+        {
+          "t": "them",
+          "k": "them",
+          "s": 4530,
+          "e": 4670
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 4670,
+          "e": 4980
+        },
+        {
+          "t": "two",
+          "k": "two",
+          "s": 4980,
+          "e": 5190
+        },
+        {
+          "t": "long",
+          "k": "long",
+          "s": 5190,
+          "e": 5390
+        },
+        {
+          "t": "sticks.",
+          "k": "sticks",
+          "s": 5390,
+          "e": 5880
+        },
+        {
+          "t": "They",
+          "k": "they",
+          "s": 6040,
+          "e": 6190
+        },
+        {
+          "t": "steer",
+          "k": "steer",
+          "s": 6190,
+          "e": 6530
+        },
+        {
+          "t": "themselves",
+          "k": "themselves",
+          "s": 6530,
+          "e": 7020
+        },
+        {
+          "t": "back",
+          "k": "back",
+          "s": 7020,
+          "e": 7180
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 7180,
+          "e": 7320
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7320,
+          "e": 7400
+        },
+        {
+          "t": "middle.",
+          "k": "middle",
+          "s": 7400,
+          "e": 7720
+        }
+      ],
+      "easy": {
+        "audio": "audio/p08-easy.mp3",
+        "text": "You can try this. Tape two cups together. Roll them down two sticks.",
+        "words": [
+          {
+            "t": "You",
+            "k": "you",
+            "s": 210,
+            "e": 320
+          },
+          {
+            "t": "can",
+            "k": "can",
+            "s": 320,
+            "e": 470
+          },
+          {
+            "t": "try",
+            "k": "try",
+            "s": 470,
+            "e": 730
+          },
+          {
+            "t": "this.",
+            "k": "this",
+            "s": 730,
+            "e": 1150
+          },
+          {
+            "t": "Tape",
+            "k": "tape",
+            "s": 1460,
+            "e": 1680
+          },
+          {
+            "t": "two",
+            "k": "two",
+            "s": 1680,
+            "e": 1880
+          },
+          {
+            "t": "cups",
+            "k": "cups",
+            "s": 1880,
+            "e": 2180
+          },
+          {
+            "t": "together.",
+            "k": "together",
+            "s": 2180,
+            "e": 2690
+          },
+          {
+            "t": "Roll",
+            "k": "roll",
+            "s": 2950,
+            "e": 3140
+          },
+          {
+            "t": "them",
+            "k": "them",
+            "s": 3140,
+            "e": 3290
+          },
+          {
+            "t": "down",
+            "k": "down",
+            "s": 3290,
+            "e": 3550
+          },
+          {
+            "t": "two",
+            "k": "two",
+            "s": 3550,
+            "e": 3750
+          },
+          {
+            "t": "sticks.",
+            "k": "sticks",
+            "s": 3750,
+            "e": 4330
+          }
+        ]
+      }
+    },
+    {
+      "page": 9,
+      "image": "art/p09.webp",
+      "audio": "audio/p09.mp3",
+      "text": "Each wheel also has a rim on the inside, called a flange. If the train moves too far, the flange stops the wheel from slipping off the rail.",
+      "words": [
+        {
+          "t": "Each",
+          "k": "each",
+          "s": 240,
+          "e": 510
+        },
+        {
+          "t": "wheel",
+          "k": "wheel",
+          "s": 510,
+          "e": 780
+        },
+        {
+          "t": "also",
+          "k": "also",
+          "s": 780,
+          "e": 1140
+        },
+        {
+          "t": "has",
+          "k": "has",
+          "s": 1140,
+          "e": 1320
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1320,
+          "e": 1360
+        },
+        {
+          "t": "rim",
+          "k": "rim",
+          "s": 1360,
+          "e": 1670
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 1670,
+          "e": 1760
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1760,
+          "e": 1900
+        },
+        {
+          "t": "inside,",
+          "k": "inside",
+          "s": 1900,
+          "e": 2470
+        },
+        {
+          "t": "called",
+          "k": "called",
+          "s": 2710,
+          "e": 2920
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 2920,
+          "e": 2950
+        },
+        {
+          "t": "flange.",
+          "k": "flange",
+          "s": 2950,
+          "e": 3550
+        },
+        {
+          "t": "If",
+          "k": "if",
+          "s": 4130,
+          "e": 4260
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4260,
+          "e": 4340
+        },
+        {
+          "t": "train",
+          "k": "train",
+          "s": 4340,
+          "e": 4620
+        },
+        {
+          "t": "moves",
+          "k": "moves",
+          "s": 4620,
+          "e": 4890
+        },
+        {
+          "t": "too",
+          "k": "too",
+          "s": 4890,
+          "e": 5070
+        },
+        {
+          "t": "far,",
+          "k": "far",
+          "s": 5070,
+          "e": 5490
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5650,
+          "e": 5760
+        },
+        {
+          "t": "flange",
+          "k": "flange",
+          "s": 5760,
+          "e": 6160
+        },
+        {
+          "t": "stops",
+          "k": "stops",
+          "s": 6160,
+          "e": 6530
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6530,
+          "e": 6620
+        },
+        {
+          "t": "wheel",
+          "k": "wheel",
+          "s": 6620,
+          "e": 6880
+        },
+        {
+          "t": "from",
+          "k": "from",
+          "s": 6880,
+          "e": 7050
+        },
+        {
+          "t": "slipping",
+          "k": "slipping",
+          "s": 7050,
+          "e": 7410
+        },
+        {
+          "t": "off",
+          "k": "off",
+          "s": 7410,
+          "e": 7570
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7570,
+          "e": 7670
+        },
+        {
+          "t": "rail.",
+          "k": "rail",
+          "s": 7670,
+          "e": 8130
+        }
+      ],
+      "easy": {
+        "audio": "audio/p09-easy.mp3",
+        "text": "Each wheel has a rim. The rim stops the wheel from slipping off.",
+        "words": [
+          {
+            "t": "Each",
+            "k": "each",
+            "s": 350,
+            "e": 630
+          },
+          {
+            "t": "wheel",
+            "k": "wheel",
+            "s": 630,
+            "e": 940
+          },
+          {
+            "t": "has",
+            "k": "has",
+            "s": 940,
+            "e": 1160
+          },
+          {
+            "t": "a",
+            "k": "a",
+            "s": 1160,
+            "e": 1210
+          },
+          {
+            "t": "rim.",
+            "k": "rim",
+            "s": 1210,
+            "e": 1580
+          },
+          {
+            "t": "The",
+            "k": "the",
+            "s": 1960,
+            "e": 2100
+          },
+          {
+            "t": "rim",
+            "k": "rim",
+            "s": 2100,
+            "e": 2380
+          },
+          {
+            "t": "stops",
+            "k": "stops",
+            "s": 2380,
+            "e": 2800
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 2800,
+            "e": 2900
+          },
+          {
+            "t": "wheel",
+            "k": "wheel",
+            "s": 2900,
+            "e": 3190
+          },
+          {
+            "t": "from",
+            "k": "from",
+            "s": 3190,
+            "e": 3380
+          },
+          {
+            "t": "slipping",
+            "k": "slipping",
+            "s": 3380,
+            "e": 3810
+          },
+          {
+            "t": "off.",
+            "k": "off",
+            "s": 3810,
+            "e": 4220
+          }
+        ]
+      }
+    },
+    {
+      "page": 10,
+      "image": "art/p10.webp",
+      "audio": "audio/p10.mp3",
+      "text": "What if a train has to change to another track? Then part of the rail moves. These moving rails are called points. They guide the wheels the new way.",
+      "words": [
+        {
+          "t": "What",
+          "k": "what",
+          "s": 580,
+          "e": 710
+        },
+        {
+          "t": "if",
+          "k": "if",
+          "s": 710,
+          "e": 840
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 840,
+          "e": 900
+        },
+        {
+          "t": "train",
+          "k": "train",
+          "s": 900,
+          "e": 1270
+        },
+        {
+          "t": "has",
+          "k": "has",
+          "s": 1270,
+          "e": 1500
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 1500,
+          "e": 1620
+        },
+        {
+          "t": "change",
+          "k": "change",
+          "s": 1620,
+          "e": 1990
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 1990,
+          "e": 2100
+        },
+        {
+          "t": "another",
+          "k": "another",
+          "s": 2100,
+          "e": 2440
+        },
+        {
+          "t": "track?",
+          "k": "track",
+          "s": 2440,
+          "e": 2940
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 3600,
+          "e": 3790
+        },
+        {
+          "t": "part",
+          "k": "part",
+          "s": 3790,
+          "e": 4090
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 4090,
+          "e": 4170
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4170,
+          "e": 4270
+        },
+        {
+          "t": "rail",
+          "k": "rail",
+          "s": 4270,
+          "e": 4570
+        },
+        {
+          "t": "moves.",
+          "k": "moves",
+          "s": 4570,
+          "e": 5130
+        },
+        {
+          "t": "These",
+          "k": "these",
+          "s": 5800,
+          "e": 6040
+        },
+        {
+          "t": "moving",
+          "k": "moving",
+          "s": 6040,
+          "e": 6370
+        },
+        {
+          "t": "rails",
+          "k": "rails",
+          "s": 6370,
+          "e": 6700
+        },
+        {
+          "t": "are",
+          "k": "are",
+          "s": 6700,
+          "e": 6730
+        },
+        {
+          "t": "called",
+          "k": "called",
+          "s": 6730,
+          "e": 7040
+        },
+        {
+          "t": "points.",
+          "k": "points",
+          "s": 7040,
+          "e": 7630
+        },
+        {
+          "t": "They",
+          "k": "they",
+          "s": 8110,
+          "e": 8240
+        },
+        {
+          "t": "guide",
+          "k": "guide",
+          "s": 8240,
+          "e": 8580
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8580,
+          "e": 8700
+        },
+        {
+          "t": "wheels",
+          "k": "wheels",
+          "s": 8700,
+          "e": 9100
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9100,
+          "e": 9180
+        },
+        {
+          "t": "new",
+          "k": "new",
+          "s": 9180,
+          "e": 9460
+        },
+        {
+          "t": "way.",
+          "k": "way",
+          "s": 9460,
+          "e": 9890
+        }
+      ],
+      "easy": {
+        "audio": "audio/p10-easy.mp3",
+        "text": "Some rails can move. They send the train a new way.",
+        "words": [
+          {
+            "t": "Some",
+            "k": "some",
+            "s": 650,
+            "e": 900
+          },
+          {
+            "t": "rails",
+            "k": "rails",
+            "s": 900,
+            "e": 1230
+          },
+          {
+            "t": "can",
+            "k": "can",
+            "s": 1230,
+            "e": 1380
+          },
+          {
+            "t": "move.",
+            "k": "move",
+            "s": 1380,
+            "e": 1810
+          },
+          {
+            "t": "They",
+            "k": "they",
+            "s": 2300,
+            "e": 2420
+          },
+          {
+            "t": "send",
+            "k": "send",
+            "s": 2420,
+            "e": 2670
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 2670,
+            "e": 2740
+          },
+          {
+            "t": "train",
+            "k": "train",
+            "s": 2740,
+            "e": 3170
+          },
+          {
+            "t": "a",
+            "k": "a",
+            "s": 3170,
+            "e": 3250
+          },
+          {
+            "t": "new",
+            "k": "new",
+            "s": 3250,
+            "e": 3550
+          },
+          {
+            "t": "way.",
+            "k": "way",
+            "s": 3550,
+            "e": 3950
+          }
+        ]
+      }
+    },
+    {
+      "page": 11,
+      "image": "art/p11.webp",
+      "audio": "audio/p11.mp3",
+      "text": "Wet leaves can make the rails slippery. Some trains drop a little sand in front of their wheels. The sand helps the wheels to grip.",
+      "words": [
+        {
+          "t": "Wet",
+          "k": "wet",
+          "s": 80,
+          "e": 290
+        },
+        {
+          "t": "leaves",
+          "k": "leaves",
+          "s": 290,
+          "e": 660
+        },
+        {
+          "t": "can",
+          "k": "can",
+          "s": 660,
+          "e": 780
+        },
+        {
+          "t": "make",
+          "k": "make",
+          "s": 780,
+          "e": 960
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 960,
+          "e": 1050
+        },
+        {
+          "t": "rails",
+          "k": "rails",
+          "s": 1050,
+          "e": 1430
+        },
+        {
+          "t": "slippery.",
+          "k": "slippery",
+          "s": 1430,
+          "e": 2070
+        },
+        {
+          "t": "Some",
+          "k": "some",
+          "s": 2810,
+          "e": 3110
+        },
+        {
+          "t": "trains",
+          "k": "trains",
+          "s": 3110,
+          "e": 3510
+        },
+        {
+          "t": "drop",
+          "k": "drop",
+          "s": 3510,
+          "e": 3700
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3700,
+          "e": 3750
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 3750,
+          "e": 4010
+        },
+        {
+          "t": "sand",
+          "k": "sand",
+          "s": 4010,
+          "e": 4370
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 4370,
+          "e": 4480
+        },
+        {
+          "t": "front",
+          "k": "front",
+          "s": 4480,
+          "e": 4760
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 4760,
+          "e": 4830
+        },
+        {
+          "t": "their",
+          "k": "their",
+          "s": 4830,
+          "e": 4980
+        },
+        {
+          "t": "wheels.",
+          "k": "wheels",
+          "s": 4980,
+          "e": 5550
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 5720,
+          "e": 5830
+        },
+        {
+          "t": "sand",
+          "k": "sand",
+          "s": 5830,
+          "e": 6260
+        },
+        {
+          "t": "helps",
+          "k": "helps",
+          "s": 6260,
+          "e": 6540
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6540,
+          "e": 6630
+        },
+        {
+          "t": "wheels",
+          "k": "wheels",
+          "s": 6630,
+          "e": 6980
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 6980,
+          "e": 7090
+        },
+        {
+          "t": "grip.",
+          "k": "grip",
+          "s": 7090,
+          "e": 7560
+        }
+      ],
+      "easy": {
+        "audio": "audio/p11-easy.mp3",
+        "text": "Wet leaves are slippery. Some trains drop sand to help the wheels grip.",
+        "words": [
+          {
+            "t": "Wet",
+            "k": "wet",
+            "s": 180,
+            "e": 410
+          },
+          {
+            "t": "leaves",
+            "k": "leaves",
+            "s": 410,
+            "e": 850
+          },
+          {
+            "t": "are",
+            "k": "are",
+            "s": 850,
+            "e": 880
+          },
+          {
+            "t": "slippery.",
+            "k": "slippery",
+            "s": 880,
+            "e": 1550
+          },
+          {
+            "t": "Some",
+            "k": "some",
+            "s": 1830,
+            "e": 2150
+          },
+          {
+            "t": "trains",
+            "k": "trains",
+            "s": 2150,
+            "e": 2610
+          },
+          {
+            "t": "drop",
+            "k": "drop",
+            "s": 2610,
+            "e": 2820
+          },
+          {
+            "t": "sand",
+            "k": "sand",
+            "s": 2820,
+            "e": 3280
+          },
+          {
+            "t": "to",
+            "k": "to",
+            "s": 3280,
+            "e": 3380
+          },
+          {
+            "t": "help",
+            "k": "help",
+            "s": 3380,
+            "e": 3680
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 3680,
+            "e": 3760
+          },
+          {
+            "t": "wheels",
+            "k": "wheels",
+            "s": 3760,
+            "e": 4100
+          },
+          {
+            "t": "grip.",
+            "k": "grip",
+            "s": 4100,
+            "e": 4640
+          }
+        ]
+      }
+    },
+    {
+      "page": 12,
+      "image": "art/p12.webp",
+      "audio": "audio/p12.mp3",
+      "text": "So a train does not need a steering wheel. The shape of its wheels does the steering. Next time you are on a train, think of the wheels under your feet.",
+      "words": [
+        {
+          "t": "So",
+          "k": "so",
+          "s": 270,
+          "e": 530
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 530,
+          "e": 610
+        },
+        {
+          "t": "train",
+          "k": "train",
+          "s": 610,
+          "e": 1090
+        },
+        {
+          "t": "does",
+          "k": "does",
+          "s": 1090,
+          "e": 1270
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 1270,
+          "e": 1500
+        },
+        {
+          "t": "need",
+          "k": "need",
+          "s": 1500,
+          "e": 1800
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1800,
+          "e": 1840
+        },
+        {
+          "t": "steering",
+          "k": "steering",
+          "s": 1840,
+          "e": 2340
+        },
+        {
+          "t": "wheel.",
+          "k": "wheel",
+          "s": 2340,
+          "e": 2690
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 3320,
+          "e": 3400
+        },
+        {
+          "t": "shape",
+          "k": "shape",
+          "s": 3400,
+          "e": 3750
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 3750,
+          "e": 3870
+        },
+        {
+          "t": "its",
+          "k": "its",
+          "s": 3870,
+          "e": 4030
+        },
+        {
+          "t": "wheels",
+          "k": "wheels",
+          "s": 4030,
+          "e": 4450
+        },
+        {
+          "t": "does",
+          "k": "does",
+          "s": 4450,
+          "e": 4690
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4690,
+          "e": 4780
+        },
+        {
+          "t": "steering.",
+          "k": "steering",
+          "s": 4780,
+          "e": 5420
+        },
+        {
+          "t": "Next",
+          "k": "next",
+          "s": 6160,
+          "e": 6430
+        },
+        {
+          "t": "time",
+          "k": "time",
+          "s": 6430,
+          "e": 6680
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 6680,
+          "e": 6840
+        },
+        {
+          "t": "are",
+          "k": "are",
+          "s": 6840,
+          "e": 6950
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 6950,
+          "e": 7060
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 7060,
+          "e": 7120
+        },
+        {
+          "t": "train,",
+          "k": "train",
+          "s": 7120,
+          "e": 7620
+        },
+        {
+          "t": "think",
+          "k": "think",
+          "s": 7800,
+          "e": 8020
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 8020,
+          "e": 8120
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8120,
+          "e": 8230
+        },
+        {
+          "t": "wheels",
+          "k": "wheels",
+          "s": 8230,
+          "e": 8610
+        },
+        {
+          "t": "under",
+          "k": "under",
+          "s": 8610,
+          "e": 8810
+        },
+        {
+          "t": "your",
+          "k": "your",
+          "s": 8810,
+          "e": 8940
+        },
+        {
+          "t": "feet.",
+          "k": "feet",
+          "s": 8940,
+          "e": 9640
+        }
+      ],
+      "easy": {
+        "audio": "audio/p12-easy.mp3",
+        "text": "A train does not need a steering wheel. Its wheels do the steering.",
+        "words": [
+          {
+            "t": "A",
+            "k": "a",
+            "s": 320,
+            "e": 380
+          },
+          {
+            "t": "train",
+            "k": "train",
+            "s": 380,
+            "e": 790
+          },
+          {
+            "t": "does",
+            "k": "does",
+            "s": 790,
+            "e": 980
+          },
+          {
+            "t": "not",
+            "k": "not",
+            "s": 980,
+            "e": 1340
+          },
+          {
+            "t": "need",
+            "k": "need",
+            "s": 1340,
+            "e": 1560
+          },
+          {
+            "t": "a",
+            "k": "a",
+            "s": 1560,
+            "e": 1600
+          },
+          {
+            "t": "steering",
+            "k": "steering",
+            "s": 1600,
+            "e": 2030
+          },
+          {
+            "t": "wheel.",
+            "k": "wheel",
+            "s": 2030,
+            "e": 2360
+          },
+          {
+            "t": "Its",
+            "k": "its",
+            "s": 2840,
+            "e": 3020
+          },
+          {
+            "t": "wheels",
+            "k": "wheels",
+            "s": 3020,
+            "e": 3400
+          },
+          {
+            "t": "do",
+            "k": "do",
+            "s": 3400,
+            "e": 3530
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 3530,
+            "e": 3610
+          },
+          {
+            "t": "steering.",
+            "k": "steering",
+            "s": 3610,
+            "e": 4120
+          }
+        ]
+      }
+    }
+  ]
+}
