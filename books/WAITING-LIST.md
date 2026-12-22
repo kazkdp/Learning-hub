@@ -10,10 +10,9 @@ One list for everybody, so no book is made twice. The next book is the first one
 
 - The Three Little Pigs · Year 1 · Tales everyone knows · ChatGPT, 22 Dec 2026
 - When Plans Change · Year 2 · Feelings and new places · Antigravity, 22 Dec 2026
+- The Lighthouse Code · Year 4 · Mysteries · ChatGPT, 22 Dec 2026
 
 ## Story ready
-
-- The Lighthouse Code · Year 4 · Mysteries
 
 ## Kas's ideas
 
