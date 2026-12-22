@@ -17,14 +17,15 @@
   <link rel="stylesheet" href="../kit/kit.css?v=10">
   <link rel="stylesheet" href="../kit/topbar.css?v=1">
   <link rel="stylesheet" href="../kit/turn.css?v=4">
-  <link rel="stylesheet" href="../kit/paper.css?v=1">
+  <link rel="stylesheet" href="../kit/paper.css?v=2">
   <style>
     /* The paper look (PAPER-LOOK.md): a paper day. Plum card for dusk, a flip clock made of card, a garden with a washing line,
        and paper windows on the sky. Every screen: the picture on the left, the question and the answers on the right. */
     :root { --hour: #A63D27; --min: #2F5A8F; --flap: #FBF3E0; --rim: #FBF6EA; }
     * { box-sizing: border-box; }
     html { height: 100%; }
-    body { margin: 0; min-height: 100%; font-weight: 500; --paper-soft: #5A5160; --paper-weave: url(../kit/art/paper-linen.webp); --f: var(--paper-font); }
+    body { margin: 0; min-height: 100%; font-weight: 500; --paper-soft: #5A5160; --f: var(--paper-font); }
+    body[data-paper][data-weave] { --paper-weave: url(../kit/art/paper-linen.webp); }   /* works from this page and from kit/paper.css */
     button { font-family: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
     .defs { position: absolute; width: 0; height: 0; }
 
@@ -238,7 +239,7 @@
     }
     @media (max-height: 480px) and (orientation: landscape) { .answers:has(.pegcard:nth-child(4)) .opt .ic { width: 34px; height: 34px; } .answers:has(.pegcard:nth-child(4)) .pegcard { gap: 3px; min-height: 48px; padding: 0; } .answers:has(.pegcard:nth-child(4)) .pegcard > .lb { font-size: 13px; padding: 2px 6px 3px !important; } .answers:has(.pegcard:nth-child(5)) { gap: 4px 6px; padding: 6px; } .look.stack { gap: 14px; } .look.stack .strip24 span { padding: 2px 2px 4px; width: 7.8cqw; gap: 0; } .look.stack .strip24 { gap: 4px; flex-wrap: nowrap; } .look.stack .strip24 b { font-size: 17px; } .look.stack .strip24 i { font-size: 11px; } }
     /* while Ollie shows one on the paper stage there is less room */
-    @media (orientation: landscape) and (min-width: 701px) { .turn-on .scene:empty ~ .answers[data-n="2"] .opt .win { width: min(20.5vw, 50vh); } .turn-on .scene:empty ~ .answers[data-n="2"] .opt :is(.ic, .disc, .clock), .turn-on .scene.slim ~ .answers[data-n="2"] .opt .ic { width: min(18vw, 40vh); height: min(18vw, 40vh); } .turn-on .scene:empty ~ .answers[data-n="3"] .opt :is(.ic, .disc, .clock), .turn-on .scene.slim ~ .answers[data-n="3"] .opt .ic { width: min(13vw, 32vh); height: min(13vw, 32vh); } }
+    @media (orientation: landscape) and (min-width: 701px) { .scene:empty ~ .answers[data-n="3"]:not(.line) .opt { flex: 1 1 0; min-width: 0; } .turn-on .scene:empty ~ .answers[data-n="2"] .opt .win { width: min(20.5vw, 50vh); } .turn-on .scene:empty ~ .answers[data-n="2"] .opt :is(.ic, .disc, .clock), .turn-on .scene.slim ~ .answers[data-n="2"] .opt .ic { width: min(18vw, 40vh); height: min(18vw, 40vh); } .turn-on .scene:empty ~ .answers[data-n="3"] .opt :is(.ic, .disc, .clock), .turn-on .scene.slim ~ .answers[data-n="3"] .opt .ic { width: min(13vw, 32vh); height: min(13vw, 32vh); } }
     .turn-on .app { column-gap: 26px; } .turn-on .tag { margin-left: 0; } .turn-on #ask { font-size: clamp(17px, 1.7vw, 24px); } .turn-on .tip { margin-top: 12px; } .turn-on .answers { padding-top: 16px; gap: 12px; } .turn-on .answers:has(.pegcard) { padding: 10px; margin-top: 14px; }
     html[data-calm="1"] .app *, html[data-calm="1"] .app *::before { animation: none !important; transition-duration: .01s !important; }
     @media (prefers-reduced-motion: reduce) { .app * { animation: none !important; transition-duration: .01s !important; } }
