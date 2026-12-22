@@ -82,6 +82,10 @@ button { font-family: inherit; color: inherit; }
 .pan.left { left: 1%; transform: translateY(calc(var(--drop) * -.42dvh)); } .pan.right { right: 1%; transform: translateY(calc(var(--drop) * .42dvh)); }
 .panin { display: flex; flex-wrap: wrap-reverse; justify-content: center; align-content: flex-start; min-height: 56px; width: 100%; padding: 4px 4px 9px; border-radius: 12px 12px 26px 26px; border-bottom: 9px solid #5c7f78; background: linear-gradient(transparent 40%, rgba(92, 127, 120, .16)); }
 .pan .cbtn { min-width: 44px; min-height: 44px; padding: 1px; }
+/* a big pile gets smaller coins, so every coin stays in sight and can be taken off again */
+.panin:has(> :nth-child(3)) { --mm: min(.24dvh, .27vw, 2px); align-content: flex-start; gap: 0; } .panin:has(> :nth-child(3)) .cbtn { min-width: 0; min-height: 0; width: 20%; height: 40px; padding: 0; }
+@media (max-width: 700px) { .panin:has(> :nth-child(3)) .cbtn { width: 33%; } }
+@media (max-height: 480px) { .panin:has(> :nth-child(3)) .cbtn { height: 22px; } }
 
 /* ---------- the money bar: each coin as long as it is worth ---------- */
 .mbar { position: relative; display: flex; width: min(100%, 860px); height: clamp(30px, 6.4dvh, 46px); margin: 4px 0 30px; border-radius: 9px; }

@@ -69,7 +69,7 @@
 
   /* ---------- the end card: one job, on a paper slip ---------- */
   function slip() {
-    const j = JOBS.find((x) => L.passed(x.after) && !L.home.jobs[x.id]);
+    const j = JOBS.filter((x) => L.passed(x.after) && !L.home.jobs[x.id]).pop();   // the newest one: it fits what he can do now
     return j ? `<div class="realjob"><b>Try it for real</b><span>${j.text}</span></div>` : '';
   }
 

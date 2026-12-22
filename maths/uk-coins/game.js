@@ -361,7 +361,7 @@
     if (look(it).act && look(it).act(el, it, a, v)) return;
     if (a === 'held') { document.querySelectorAll('.hole,.pot,.spot').forEach((h) => coach.pulse(h)); return; }
     if (a === 'add') {
-      if (S.put.length >= 12) { tip('That is a lot of coins. Tap one to take it back.'); return; }
+      if (full(it)) return;
       if (it.own && S.put.length >= it.own.length) return;
       S.put.push(Number(v)); clink(1500 + 900 * Math.random()); redraw(); countOn();       // quick taps all count: the coin is down at once, and glides in
       const put = [...$('mat').querySelectorAll('[data-act="remove"]')].pop();
@@ -719,6 +719,12 @@
     $('endBag').innerHTML = (S.bought.length ? `<p class="small">${words || 'In your bag today'}</p><div class="bagrow">${S.bought.slice(-8).map((b) => A.thing(b.id)).join('')}</div>` : '') + window.CoinHome.slip();
   }
 
+  // as many coins as there is room for, tapped or dragged
+  function full(it) {
+    if (S.put.length < (it.kind === 'scale' ? 10 : 12)) return false;
+    tip('That is a lot of coins. Tap one to take it back.'); return true;
+  }
+
   /* ---------- tap, or drag ---------- */
   let drag = null, skipClick = 0;
   const shell = document.querySelector('.app-shell');
@@ -756,7 +762,7 @@
     if (e.type === 'pointercancel') return;
     const over = document.elementFromPoint(e.clientX, e.clientY), t = over && over.closest('[data-drop]');
     if (!t || S.solved || S.busy) return;
-    if (d.el.dataset.act === 'add' && S.it.own && S.put.length >= S.it.own.length) return;
+    if (d.el.dataset.act === 'add' && (full(S.it) || (S.it.own && S.put.length >= S.it.own.length))) return;
     if (d.el.dataset.act === 'add') { S.put.push(Number(d.el.dataset.v)); clink(1700); redraw(); countOn(); armIdle(); }
     else if (look(S.it).act) { S.dropped = true; act(d.el); S.dropped = false; }      // already carried there: no second glide
     else if (t.dataset.act) act(t);
