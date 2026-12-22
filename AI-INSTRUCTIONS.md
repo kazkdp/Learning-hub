@@ -16,11 +16,13 @@ Plain static HTML, CSS and JavaScript: no build step, no server, nothing to inst
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Name of the Game</title>
-  <link rel="stylesheet" href="../kit/kit.css?v=1">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../kit/ui.css?v=1">
   <link rel="stylesheet" href="../kit/topbar.css?v=1">
+  <link rel="stylesheet" href="../kit/paper.css?v=1">
   <style>/* only this game's playfield and layout */</style>
 </head>
-<body>
+<body data-mode="kid" data-paper="ocean" data-weave="linen">
   <header class="topbar" id="topbar">
     <a class="btn-home" href="../index.html"><span aria-hidden="true">🏠</span><span class="bar-label">Home</span></a>
     <a class="btn-tool" href="./"><span aria-hidden="true">🔢</span><span class="bar-label">Maths</span></a>
@@ -43,6 +45,7 @@ Plain static HTML, CSS and JavaScript: no build step, no server, nothing to inst
 </html>
 ```
 
+- **The look is paper** (`RULES.md` §3 "The paper look"). Pick the game's own colours with `data-paper` and its kind of paper with `data-weave`, then build from the `.pp-*` pieces shown in `kit/paper-kit.html`. Decide what the game's main object is and make that out of card. No white boxes.
 - Load shared scripts with plain `<script src>` tags in this order (never a dynamic loader). Leave out the ones the game doesn't use (table below).
 - `kit/stars.js` never has a `?v=` number. For the others any number is fine: the hub's `node tools/bump-versions.mjs` sets them all to the current ones.
 - The line after `stars.js` is the safety line: it keeps the game working if stars.js can't load. Keep it exactly, with every function the game calls.
