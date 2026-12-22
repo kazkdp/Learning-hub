@@ -1,4 +1,4 @@
-/* Calculator Studio – how the calculator thinks (maths/calculator/calc.js). No screen code here, so it can be tested in Node.
+/* Learning Hub – how the calculator thinks (kit/calc.js, for kit/keypad.js). No screen code here, so it can be tested in Node.
    It keeps the list of keys pressed (`typed`) and works everything out from that list, so ⌫ always takes back exactly one key.
      CalcLogic.create({ mode: 'basic' })   an ordinary four-function calculator: works a sum out in the order the keys are
                                            pressed (2 + 3 × 4 = gives 20); = again repeats the last step

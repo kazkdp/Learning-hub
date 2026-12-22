@@ -47,7 +47,7 @@
     { id: 'name', name: 'What is it called?', short: 'Names', band: 'eyfs', skill: 'Naming body parts',
       line: 'A part glows. Pick its name.',
       steps: [
-        { note: '2 names, read aloud', mix: [{ k: 'name', pool: BIG, n: 2, views: ['front'] }, { k: 'name', pool: FACE, n: 2, views: ['face'] }] },
+        { note: '2 names, read after a pause', mix: [{ k: 'name', pool: BIG, n: 2, views: ['front'] }, { k: 'name', pool: FACE, n: 2, views: ['face'] }] },
         { note: '3 names', mix: [{ k: 'name', pool: BIG, n: 3, views: ['front'] }, { k: 'name', pool: FACE, n: 3, views: ['face'] }] },
         { note: '3 names, parts close together', mix: [{ k: 'name', pool: BIG, n: 3, near: true, views: ['front'] }, { k: 'name', pool: FACE, n: 3, views: ['face'] }] },
       ] },
@@ -70,7 +70,7 @@
       steps: [
         { note: '2 labels, with faint guides', mix: [{ k: 'label', pool: LABEL1, n: 2, guide: true, views: ['front'] }] },
         { note: '4 labels', mix: [{ k: 'label', pool: LABEL1, n: 4, views: ['front'] }] },
-        { note: 'The whole body, in two rounds of 5 and 6', mix: [{ k: 'label', pool: ROUND_B, n: 6, views: ['front'] }, { k: 'label', pool: ROUND_A, n: 5, views: ['front'] }] },
+        { note: 'Two rounds of 5 and 6, then shorter checks', mix: [{ k: 'label', pool: ROUND_B, n: 6, views: ['front'] }, { k: 'label', pool: ROUND_A, n: 5, views: ['front'] }] },
       ] },
     // (the id 'handsfeet' is from when the hand and the foot were one stage: ids never change)
     { id: 'handsfeet', name: 'My hands', short: 'My hands', band: 'y1', skill: 'Parts of the hand', same: true,

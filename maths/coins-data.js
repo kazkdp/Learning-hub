@@ -158,14 +158,43 @@
       intro: 'A budget is the most you can spend.',
       show: [{ t: 'budget', max: 500, prices: [200, 150], say: 'I have £5. £2 and £1.50 is £3.50. That is fine.' }],
       steps: [{ note: 'choose 2, till shown', max: [500], need: 2, by: 50, till: true }, { note: 'choose 3, till shown', max: [1000], need: 3, by: 50, till: true }, { note: 'choose 3, prices like £2.85', max: [1000, 1500], need: 3, by: 5, till: true }] },
-    { id: 'card', name: 'Pay by card', skill: 'Paying by card', kind: 'card', noJump: true, sidetrackable: true, encompasses: ['meet-card'],
-      intro: 'A card spends the real money in your bank. Every tap takes some away.',
-      show: [{ t: 'blocks', from: 500, spent: 0, say: 'There is £5 in the bank.' }, { t: 'blocks', from: 500, spent: 200, say: 'I tap and pay £2. That money has gone from the bank.' }],
-      steps: [{ note: 'up to £5 in the bank', from: [300, 400, 500] }, { note: 'up to £10 in the bank', from: [700, 800, 900, 1000] }, { note: 'is there enough in the bank?', kind: 'cardok' }] },
     { id: 'best-buy', name: 'Which is the better buy?', skill: 'Better value', kind: 'deal', gateNeed: 9, noJump: true, sidetrackable: true,
       intro: 'The shelf label tells you the price for just one. The lower one is better value.',
       show: [{ t: 'deal', n: 2, price: 200, item: 'apple', say: 'Two apples for £2. The label says £1 each.' }],
       steps: [{ note: 'packs of 2', packs: [2], unit: [40, 200], by: 10 }, { note: 'packs of 2, 5 and 10', packs: [2, 5, 10], unit: [20, 150], by: 10 }, { note: 'two packs to compare', packs: [2, 4, 5, 10], unit: [20, 150], by: 5, both: true }] },
+    /* ---- Main path 4. Money you can't see. One idea all the way: the bank is a see-through jar, and its coins fade until only the number is left (see: 0 coins, 1 faint, 2 only the number) ---- */
+    { id: 'bank-in', name: 'Into the bank', skill: 'Money in the bank', kind: 'bankin', noJump: true, sidetrackable: true,
+      intro: 'Put money in the bank and it turns into a number. It is still yours.',
+      show: [{ t: 'jar', from: 300, see: 0, say: 'This is my bank. The number says how much is in it.' }, { t: 'jar', from: 300, see: 2, say: 'Now I can’t see the coins. The number is still there, so my money is still there.' }],
+      steps: [{ note: 'the coins can be seen', see: 0, start: [0, 3], put: [2, 4] }, { note: 'the coins are faint', see: 1, start: [1, 4], put: [2, 4] }, { note: 'only the number', see: 2, start: [2, 5], put: [2, 4] }] },
+    { id: 'card-jar', name: 'What a card does', skill: 'What a bank card does', kind: 'whichjar', noJump: true, sidetrackable: true, encompasses: ['meet-card'],
+      intro: 'A bank card has no money inside it. It opens the bank it belongs to.',
+      show: [{ t: 'jarpay', from: 500, spend: 200, say: 'I tap my card. The money goes from my bank to the shop.' }],
+      steps: [{ note: 'tap, then say whose money paid', tapfirst: true, see: 0, who: ['me'], jars: ['me', 'shop'] }, { note: 'whose card is it?', see: 1, who: ['me', 'adult'], jars: ['me', 'adult'] }, { note: 'three cards, only numbers', see: 2, who: ['me', 'adult', 'sam'], jars: ['me', 'adult', 'sam'] }] },
+    { id: 'card', name: 'Pay by card', skill: 'Paying by card', kind: 'card', noJump: true, sidetrackable: true, encompasses: ['card-jar'],
+      intro: 'A card spends the real money in your bank. Every tap takes some away.',
+      show: [{ t: 'blocks', from: 500, spent: 0, say: 'There is £5 in the bank.' }, { t: 'blocks', from: 500, spent: 200, say: 'I tap and pay £2. That money has gone from the bank.' }],
+      steps: [{ note: 'up to £5 in the bank', from: [300, 400, 500] }, { note: 'up to £10 in the bank', from: [700, 800, 900, 1000] }, { note: 'up to £10, the coins are faint', from: [600, 700, 800, 900, 1000], see: 1 }] },
+    { id: 'card-no', name: 'When the card says no', skill: 'When a card is declined', kind: 'cardok', noJump: true, sidetrackable: true, gateNeed: 9,
+      intro: 'If there is not enough in the bank, the card says no. That is OK.',
+      show: [{ t: 'nocard', from: 200, price: 500, say: 'There is not enough in my bank. The card reader says Declined. That means no.' }, { t: 'nocard', from: 200, price: 500, say: 'That is OK. I can put something back, or pay with coins, or ask for help.' }],
+      steps: [{ note: 'is there enough? the coins can be seen', small: true, see: 0 }, { note: 'is there enough? only the number', see: 2 }, { note: 'what can he do when it says no?', kind: 'ask', about: 'declined' }] },
+    { id: 'card-pin', name: 'My secret number', skill: 'Using a PIN', kind: 'pin', noJump: true, sidetrackable: true,
+      intro: 'A PIN is a secret number for your card. Only you know it.',
+      show: [{ t: 'slip', say: 'A PIN has four numbers. This is a pretend one, for practice.' }],
+      steps: [{ note: 'type it, with the number shown' }, { note: 'the number is covered once he starts', cover: true }, { note: 'who can know it?', kind: 'ask', about: 'secret' }] },
+    { id: 'pay-phone', name: 'Pay with a phone or a watch', skill: 'Paying with a phone', kind: 'payway', noJump: true, sidetrackable: true, encompasses: ['card-jar'],
+      intro: 'A phone or a watch can have a bank card inside it.',
+      show: [{ t: 'phonejar', from: 500, spend: 200, say: 'My card is inside my phone. I tap the phone, and it spends the money in my bank.' }],
+      steps: [{ note: 'which thing can pay?' }, { note: 'whose money does it spend?', kind: 'whichjar', see: 2, by: ['phone', 'watch'], who: ['me', 'adult'], jars: ['me', 'adult'] }, { note: 'can he pay here? read the sign', kind: 'ask', about: 'sign' }] },
+    { id: 'pay-online', name: 'Buying on a screen', skill: 'Buying online', kind: 'ask', noJump: true, sidetrackable: true,
+      intro: 'A button with a price spends real money. Ask a grown-up first.',
+      show: [{ t: 'screen', btn: 'Buy £2.99', say: 'This button has a price. If I press it, it spends real money.' }, { t: 'screen', btn: 'Buy £2.99', say: 'So I ask a grown-up first.' }],
+      steps: [{ note: 'does this button spend real money?', about: 'button' }, { note: 'what to do first', about: 'first' }, { note: 'one time, or every month?', about: 'often' }] },
+    { id: 'bank-check', name: 'Check my money', skill: 'Checking a bank list', kind: 'ask', noJump: true, sidetrackable: true,
+      intro: 'The bank keeps a list of everything you buy.',
+      show: [{ t: 'banklist', say: 'This is my bank on a phone. The big number is what I have now. The list is what I bought.' }],
+      steps: [{ note: 'read the list', about: 'list', n: 2 }, { note: 'a longer list', about: 'list', n: 3 }, { note: 'find the one that is wrong', kind: 'oddline', n: 3 }] },
     /* ---- Side path: coin sums, to a pound and past it ---- */
     { id: 'count-same', name: 'Count in 2s, 5s and 10s', skill: 'Counting coins', side: true, kind: 'count', branch: 'coin-count',
       intro: 'Each coin is a jump. Jump and count.',
@@ -238,6 +267,44 @@
     return shuffle(out, r);
   }
   function price(lo, hi, by, r) { return Math.ceil(lo / by) * by + by * int(0, Math.floor(hi / by) - Math.ceil(lo / by), r); }
+
+  /* Whose card, and the name on the bank. */
+  var WHO = { me: ['your', 'My bank'], adult: ['a grown-up’s', 'Grown-up’s bank'], sam: ['Sam’s', 'Sam’s bank'], shop: ['the shop’s', 'Shop’s bank'] };
+  function bankList(n, r) {
+    var used = [], lines = shuffle([['Corner shop', 'milk', 130, 480], ['Bakery', 'bun', 120, 390], ['Toy shop', 'ball', 250, 900], ['Bookshop', 'book', 350, 950], ['Swimming', 'swim', 300, 650], ['Bus', 'bus', 150, 300]], r).slice(0, n).map(function (s) {
+      var p; do { p = price(s[2], s[3], 10, r); } while (used.indexOf(p) >= 0); used.push(p); return { shop: s[0], pic: s[1], price: p };
+    });
+    var left; do { left = price(500, 4000, 10, r); } while (used.indexOf(left) >= 0);
+    return { left: left, lines: lines };
+  }
+  /* Thinking questions: pic = what digital.js draws; yes: true or false, or right / wrong answers. No sums in any of them. */
+  var ASK = {
+    declined: [
+      { q: 'The card says no. What can you do?', right: ['Put something back', 'Pay with coins', 'Ask for help'], wrong: ['Keep on tapping', 'Take it without paying'], pic: { t: 'reader', says: 'Declined' }, tip: 'Stay calm. What would help?', why: 'That is OK. It happens to everyone.' }],
+    secret: [
+      { q: 'The card reader asks for your PIN. Do you type it?', yes: true, pic: { t: 'reader', says: 'Enter PIN' }, tip: 'You type your PIN on the machine, and nowhere else.', why: 'Yes. This is where your PIN goes.' },
+      { q: 'The cash machine asks for your PIN. Do you type it?', yes: true, pic: { t: 'cash', says: 'Enter PIN' }, tip: 'You type your PIN on the machine, and nowhere else.', why: 'Yes. This is where your PIN goes.' },
+      { q: 'You type your PIN. Do you cover the keys with your hand?', yes: true, pic: { t: 'cover' }, tip: 'If you cover the keys, nobody can see your PIN.', why: 'Yes. Then nobody can see it.' },
+      { q: 'A friend asks for your PIN. Do you tell them?', yes: false, pic: { t: 'person', says: 'What’s your PIN?' }, tip: 'Your PIN is a secret, even from friends.', why: 'No. Your PIN is a secret.' },
+      { q: 'Someone phones you and asks for your PIN. Do you tell them?', yes: false, pic: { t: 'phone', says: 'What’s your PIN?', call: true }, tip: 'A real bank never asks for your PIN.', why: 'No. A real bank never asks for your PIN.' },
+      { q: 'A message asks for your PIN. Do you send it?', yes: false, pic: { t: 'phone', says: 'Send us your PIN now!' }, tip: 'A real bank never asks for your PIN.', why: 'No. Show the message to a grown-up.' }],
+    sign: [
+      { q: 'You have a phone that can pay. Can you pay here?', yes: true, pic: { t: 'sign', says: 'Card, phone or watch', has: 'phone' }, tip: 'Read the sign. Does it say phone?', why: 'Yes. The sign says phone.' },
+      { q: 'You have a phone that can pay. Can you pay here?', yes: false, pic: { t: 'sign', says: 'Cash only', has: 'phone' }, tip: 'Cash means coins and notes.', why: 'No. Cash only means coins and notes.' },
+      { q: 'You have a bank card. Can you pay here?', yes: false, pic: { t: 'sign', says: 'Cash only', has: 'card' }, tip: 'Cash means coins and notes.', why: 'No. Cash only means coins and notes.' },
+      { q: 'You have a bank card. Can you pay here?', yes: true, pic: { t: 'sign', says: 'Cards only', has: 'card' }, tip: 'Read the sign. Does it say cards?', why: 'Yes. The sign says cards.' },
+      { q: 'You have some coins. Can you pay here?', yes: false, pic: { t: 'sign', says: 'Cards only', has: 'coins' }, tip: 'Cards only means no coins and no notes.', why: 'No. Cards only means no coins and no notes.' },
+      { q: 'You have some coins. Can you pay here?', yes: true, pic: { t: 'sign', says: 'Cash only', has: 'coins' }, tip: 'Cash means coins and notes.', why: 'Yes. Coins are cash.' }],
+    button: [['Buy £2.99', 1], ['New hat £1.50', 1], ['100 gems £4.99', 1], ['Get it now £0.99', 1], ['Play', 0], ['Next level', 0], ['Try again', 0], ['Free', 0]].map(function (b) {
+      return { q: 'Does this button spend real money?', yes: !!b[1], pic: { t: 'screen', btn: b[0] }, tip: 'Look for a price. A price has a £ in it.', why: b[1] ? 'Yes. It has a price, so it spends real money.' : 'No. There is no price on it.' };
+    }),
+    first: ['Buy £2.99', '100 gems £4.99', 'New hat £1.50', 'Buy £9.99'].map(function (b) {
+      return { q: 'You want this. What do you do first?', right: 'Ask a grown-up', wrong: ['Press the button', 'Type in a card number', 'Press it lots of times'], pic: { t: 'screen', btn: b }, tip: 'It spends real money. Who can help you decide?', why: 'Yes. Ask first, every time.' };
+    }),
+    often: ['£3.99', '£5.99', '£8.99'].map(function (p) { return { q: 'How many times will you pay?', right: 'Every month', wrong: ['One time', 'It is free'], pic: { t: 'screen', btn: p + ' every month' }, tip: 'Read all the words on the button.', why: 'Every month means you pay again and again, until you stop it.' }; })
+      .concat(['£2.99', '£4.99'].map(function (p) { return { q: 'How many times will you pay?', right: 'One time', wrong: ['Every month', 'It is free'], pic: { t: 'screen', btn: 'Buy ' + p }, tip: 'Read all the words on the button.', why: 'One price, one time.' }; }))
+      .concat([{ q: 'How many times will you pay?', right: 'Every month, after 7 days', wrong: ['One time', 'It is always free'], pic: { t: 'screen', btn: 'Free for 7 days, then £4.99 every month' }, tip: 'Read all the words on the button.', why: 'It is only free at the start. Then you pay every month.' }])
+  };
 
   var MAKE = {
     match: function (sp, r) {
@@ -355,15 +422,57 @@
       return { max: max, need: sp.need, till: !!sp.till, answer: max, shelf: ps.map(function (p) { var x = itemFor(p, r, used); used.push(x.id); return { item: x, price: p }; }),
         prompt: 'You have ' + fm(max) + '. Choose ' + sp.need + ' things you can buy.', tip: 'Add up the prices. Stay at ' + fm(max) + ' or less.' };
     },
+    /* ---- money you can't see (drawn by uk-coins/digital.js) ---- */
+    bankin: function (sp, r) {
+      var start = int(sp.start[0], sp.start[1], r), put = [], n = int(sp.put[0], sp.put[1], r), i, t, where = rnd(r) < 0.5;
+      if (sp.see === 2 && rnd(r) < 0.5) put = [pick([500, 1000], r)]; else for (i = 0; i < n; i++) put.push(100);
+      t = start * 100 + sum(put);
+      var o = { look: 'digital', from: start * 100, put: put, total: t, see: sp.see, prompt: put[0] > 100 ? 'Put the note in your bank.' : 'Put your coins in the bank.', ask: where ? 'where' : 'much' };
+      if (where) { o.then = 'Where is your money now?'; o.answer = 1; o.options = shuffle([[1, 'In the bank'], [2, 'In my purse'], [3, 'It has gone']], r); o.tip = 'Look at the bank. The number is your money.'; }
+      else { o.then = 'How much is in your bank now?'; o.answer = t; o.options = shuffle([t].concat(shuffle([t + 100, t - 100, t + 200, sum(put) + 300, t + 500].filter(function (v, k, a) { return v > 0 && v !== t && a.indexOf(v) === k; }), r).slice(0, 2)), r).map(function (v) { return [v, fm(v)]; }); o.tip = 'Read the number on the bank.'; }
+      return o;
+    },
+    // whose bank does this card (or phone, or watch) open?
+    whichjar: function (sp, r) {
+      var who = pick(sp.who, r), by = sp.by ? pick(sp.by, r) : 'card', p = 100 * int(1, 3, r), much = shuffle([4, 5, 6, 7, 8, 9], r);
+      var mine = by === 'card' ? 'This is ' + WHO[who][0] + ' card.' : 'This is ' + WHO[who][0] + ' ' + by + '.';
+      return { look: 'digital', by: by, who: who, price: p, item: itemFor(p, r), see: sp.see, tapfirst: !!sp.tapfirst, answer: who,
+        jars: (sp.jars.length > 2 || !sp.tapfirst ? shuffle(sp.jars, r) : sp.jars).map(function (id, i) { return { id: id, name: WHO[id][1], amount: much[i] * 100 }; }),
+        prompt: sp.tapfirst ? 'Tap the card to pay.' : mine + ' Whose money will it spend?', then: 'Whose money paid?', tip: sp.tapfirst ? 'Look for the bank that has less money now.' : 'A card spends the money of the person it belongs to.' };
+    },
+    pin: function (sp, r) {
+      var d = [], i; while (d.length < 4) { i = int(1, 9, r); if (d.indexOf(i) < 0) d.push(i); }
+      return { look: 'digital', pin: d.join(''), cover: !!sp.cover, price: 100 * int(3, 9, r), answer: d.join(''), prompt: 'Type your PIN. Then press OK.', tip: 'Look at your number. Type it one number at a time.' };
+    },
+    payway: function (sp, r) {
+      var a = pick(['card', 'phone', 'watch'], r), all = shuffle([a].concat(shuffle(['teddy', 'book', 'apple', 'ball', 'pencil', 'socks'], r).slice(0, 2)), r);
+      return { look: 'digital', ways: all, way: a, answer: all.indexOf(a), prompt: 'Which one can pay in a shop?', tip: 'You can tap a card, a phone or a watch.' };
+    },
+    // a picture, a question and two or three answers. The questions are in ASK.
+    ask: function (sp, r) {
+      if (sp.about === 'list') {
+        var l = bankList(sp.n, r), q = pick(l.lines.concat([null]), r), all = l.lines.map(function (x) { return x.price; }).concat(l.left);
+        var right = q ? q.price : l.left;
+        return { look: 'digital', list: l, pic: { t: 'banklist' }, answer: right, options: shuffle([right].concat(shuffle(all.filter(function (v) { return v !== right; }), r).slice(0, 2)), r).map(function (v) { return [v, fm(v)]; }),
+          prompt: q ? 'How much did you spend at the ' + q.shop.toLowerCase() + '?' : 'How much money do you have now?', tip: q ? 'Find the name in the list. Then read across.' : 'The big number at the top is what you have now.' };
+      }
+      var a = pick(ASK[sp.about], r), opts = a.yes != null ? [[1, a.words ? a.words[0] : 'Yes'], [0, a.words ? a.words[1] : 'No']] : shuffle([[1, pick([].concat(a.right), r)]].concat(shuffle(a.wrong, r).slice(0, 2).map(function (w, i) { return [i + 2, w]; })), r);
+      return { look: 'digital', pic: a.pic, answer: a.yes != null ? (a.yes ? 1 : 0) : 1, options: opts, prompt: a.q, tip: a.tip, why: a.why };
+    },
+    // three things on the bank's list, a receipt for all but one
+    oddline: function (sp, r) {
+      var l = bankList(sp.n, r), k = int(0, sp.n - 1, r);
+      return { look: 'digital', list: l, answer: k, receipts: shuffle(l.lines.filter(function (x, i) { return i !== k; }), r), prompt: 'Which one did you not buy?', tip: 'Look for the one that has no receipt.', why: 'Something wrong on the list? Tell a grown-up, and tell the bank.' };
+    },
     // the bank is shown as pound coins: a tap takes some away, and he counts what is left
     card: function (sp, r) {
       var from = pick(sp.from, r), p = 100 * int(1, Math.min(6, from / 100 - 1), r), left = from - p;
-      return { from: from, price: p, item: itemFor(p, r), answer: left, choices: shuffle([left].concat(shuffle([left + 100, left - 100, left + 200, left - 200, left + 300, from].filter(function (v, i, a) { return v > 0 && a.indexOf(v) === i; }), r).slice(0, 3)), r),
+      return { from: from, see: sp.see || 0, price: p, item: itemFor(p, r), answer: left, choices: shuffle([left].concat(shuffle([left + 100, left - 100, left + 200, left - 200, left + 300, from].filter(function (v, i, a) { return v > 0 && a.indexOf(v) === i; }), r).slice(0, 3)), r),
         prompt: 'It costs ' + fm(p) + '. Tap the card to pay.', then: 'How much is left in the bank?', tip: 'Count the pounds that are still in the bank.' };
     },
     cardok: function (sp, r) {
-      var yes = rnd(r) < 0.5, from = pick([500, 800, 1000, 1200, 1500, 2000], r), p = yes ? price(200, from - 50, 50, r) : price(from + 50, from + 800, 50, r);
-      return { from: from, price: p, item: itemFor(p, r), answer: yes ? 1 : 0, prompt: 'It costs ' + fm(p) + '. Is there enough in the bank?', tip: 'There is ' + fm(from) + ' in the bank. Is that ' + fm(p) + ' or more?' };
+      var yes = rnd(r) < 0.5, from = pick(sp.small ? [300, 400, 500, 600, 700] : [500, 800, 1000, 1200, 1500, 2000], r), by = sp.small ? 100 : 50, p = yes ? price(200, from - by, by, r) : price(from + by, from + (sp.small ? 400 : 800), by, r);
+      return { from: from, see: sp.see, price: p, item: itemFor(p, r), answer: yes ? 1 : 0, prompt: 'It costs ' + fm(p) + '. Is there enough in the bank?', tip: 'There is ' + fm(from) + ' in the bank. Is that ' + fm(p) + ' or more?' };
     },
     deal: function (sp, r) {
       var it = pick(ITEMS.filter(function (i) { return /apple|banana|cookie|pencil|balloon|juice/.test(i.id); }), r), n = pick(sp.packs, r), u = price(sp.unit[0], sp.unit[1], sp.by, r);
@@ -386,7 +495,7 @@
     var st = STAGES[Math.max(0, Math.min(STAGES.length - 1, si | 0))], sp = st.steps[Math.max(0, Math.min(st.steps.length - 1, step | 0))];
     var kind = sp.kind || st.kind, it = MAKE[kind](sp, r);
     it.stageId = st.id; it.kind = kind; it.skill = st.skill;
-    it.key = JSON.stringify([it.answer, it.coins, it.coin, it.price, it.left, it.start, it.prices, it.other, it.shelf, it.deals, it.screen, it.from]);
+    it.key = JSON.stringify([it.answer, it.coins, it.coin, it.price, it.left, it.start, it.prices, it.other, it.shelf, it.deals, it.screen, it.from, it.put, it.pin, it.ways, it.pic, it.list, it.who, it.options]);
     return it;
   }
 

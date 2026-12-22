@@ -6,16 +6,18 @@
      DRAW[kind](it)      fills the paper mat (#scene) and the hand tray (#tray)
      solve(it)           the taps that solve it: the demo's finger and "done for you" both use them
      AID[kind](it)       the picture that helps after a second miss
-   Everything he can tap carries data-act; act() is the one place a tap is answered. */
+   Everything he can tap carries data-act; act() is the one place a tap is answered.
+   Another file can add its own puzzles: window.CoinLooks.<look> = (G) => ({ DRAW, solve, act, react, aid }), all optional, for items
+   with that `look` (trip.js is one). An item with free: true can't go wrong and earns no star. */
 (function () {
   'use strict';
-  const CD = window.CoinsData, A = window.CoinArt, $ = (id) => document.getElementById(id);
+  const CD = window.CoinsData, CT = window.CoinTrip, A = window.CoinArt, $ = (id) => document.getElementById(id);
   const fm = CD.formatMoney, sum = CD.sum;
   const scene = $('scene'), tray = $('tray');
-  const STAGES = [null].concat(CD.STAGES.map((s) => Object.assign({ line: s.intro }, s)));
-  const TOP = CD.STAGES.length, MAIN = CD.STAGES.filter((s) => !s.side).length;
+  const ALL = CD.STAGES.concat(CT.STAGES), STAGES = [null].concat(ALL.map((s) => Object.assign({ line: s.intro }, s)));
+  const TOP = ALL.length, MAIN = CD.STAGES.filter((s) => !s.side).length, TRIPS = CD.STAGES.length;   // stages after TRIPS are shopping trips
   let ladder;
-  const S = { started: false, plan: null, it: null, put: [], picked: [], done: 0, misses: 0, solved: true, paused: true, demo: false, busy: false, support: 'none', copy: null, back: null, bought: [], last: '', timer: 0, idle: 0, token: 0, ask: '' };
+  const S = { started: false, plan: null, it: null, put: [], picked: [], done: 0, misses: 0, solved: true, paused: true, demo: false, busy: false, support: 'none', copy: null, back: null, bought: [], last: '', trip: null, timer: 0, idle: 0, token: 0, ask: '' };
 
   const coach = window.Coach.create({
     ladder: () => ladder, stages: STAGES, top: TOP,
@@ -25,14 +27,14 @@
     onStart: () => { S.started = true; coach.hideAllCards(); next(); },
     onTurn: () => yourTurn(),
     turn: { curtain: '#3B6FA8', top: '#F8EBCF' },   // the paper stage, in this shop's blue
-    onKeepGoing: () => { coach.hideAllCards(); S.bought = []; next(); },
+    onKeepGoing: () => { coach.hideAllCards(); S.bought = []; S.trip = null; ladder.trip.leave(); next(); },
     canNext: () => S.solved && !S.paused && !coach.demo.running,
     onNext: () => { clearTimeout(S.timer); next(); },
-    onRestart: () => { if (S.started) { coach.stopDemo(); coach.hideAllCards(); S.back = null; next(); } },
-    onShowHow: (n) => { S.started = true; S.back = null; watch(n, null); },
+    onRestart: () => { if (S.started) { coach.stopDemo(); coach.hideAllCards(); S.back = null; S.trip = null; next(); } },
+    onShowHow: (n) => { S.started = true; S.back = null; S.trip = null; watch(n, null); },
     onStopDemo: () => { S.token++; S.demo = false; S.example = null; }
   });
-  ladder = window.CoinRoute.create({ stages: CD.STAGES, words: { item: 'coin puzzle', items: 'coin puzzles', expert: 'UK Coins & Shopping expert' } });
+  ladder = window.CoinRoute.create({ stages: CD.STAGES, trips: CT.STAGES, words: { item: 'coin puzzle', items: 'coin puzzles', expert: 'UK Coins & Shopping expert' } });
 
   /* ---------- small helpers ---------- */
   if (window.Kit && Kit.loadVoicePack) Kit.loadVoicePack(Kit.url('maths/uk-coins/audio'));
@@ -56,7 +58,7 @@
   }
   /* A copy of `from` glides to `to` (paper lifted and put down). */
   function glide(from, to, ms) {
-    if (!from || !to || calm() || !from.animate) return Promise.resolve();
+    if (!from || !to || S.dropped || calm() || !from.animate) return Promise.resolve();
     const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
     if (!a.width || !b.width) return Promise.resolve();
     const g = from.cloneNode(true);
@@ -91,8 +93,7 @@
   const checkBtn = (words) => `<button type="button" class="lh-btn lh-btn--primary check" id="checkBtn" data-act="check">${words}</button>`;
   const purse = (it, words) => `<div class="purse"><div class="purse-coins">${it.trayCoins.slice().sort((a, b) => b - a).map((v) => coinBtn(v, 'add', { drag: 1 })).join('')}</div>${checkBtn(words)}</div>`;
   const receipt = (names, prices, all) => `<div class="receipt"><b>Your shopping</b>${prices.map((p, i) => `<span>${names[i]}<i>${fm(p)}</i></span>`).join('')}<strong>Total<i>${prices.length ? fm(sum(prices)) : '£0'}</i></strong>${all ? '' : '<small>Scan the next one</small>'}</div>`;
-  // the bank as pound coins, up to £10: the ones that were spent leave their shape behind
-  const bank = (from, spent, words) => `<div class="bank">${words ? `<small>${words}</small>` : ''}<span class="blocks">${Array(from / 100).fill(0).map((_, i) => `<span class="${i >= (from - spent) / 100 ? 'spent' : ''}">${A.coin(100)}</span>`).join('')}</span></div>`;
+  const jar = window.DigitalArt.jar;                       // the see-through bank (digital.js)
   const reader = (screen, cls, card) => `<div class="reader ${cls || ''}"><div class="rscreen">${screen}</div>${card || ''}</div>`;
   const APPROVED = '<span class="ryes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13 L10 19 L20 6"/></svg>Approved</span>';
   const DECLINED = '<span class="rno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19"/></svg>Declined</span>';
@@ -190,11 +191,11 @@
     // S.done: 0 = the card is still in his hand, 1 = he has tapped it
     card(it) {
       const t = S.done;
-      scene.innerHTML = `<div class="counter">${thingTag(it.item, it.price)}<button type="button" class="tapto" data-act="tap" data-v="1" data-drop ${t ? 'disabled' : ''} aria-label="Card reader">${reader(t ? APPROVED : `<span>${fm(it.price)}<small>Tap card</small></span>`)}</button>${bank(it.from, t ? it.price : 0, 'In the bank')}</div><div class="aid" id="aid"></div>`;
+      scene.innerHTML = `<div class="counter">${thingTag(it.item, it.price)}<button type="button" class="tapto" data-act="tap" data-v="1" data-drop ${t ? 'disabled' : ''} aria-label="Card reader">${reader(t ? APPROVED : `<span>${fm(it.price)}<small>Tap card</small></span>`)}</button>${jar({ from: it.from, spent: t ? it.price : 0, see: it.see, ask: t && !S.solved })}</div><div class="aid" id="aid"></div>`;
       tray.innerHTML = t ? tagChoices(it) : `<div class="onecoin"><button type="button" class="cbtn heldthing" data-act="tap" data-v="1" data-drag aria-label="Bank card">${A.card}</button></div>`;
     },
     cardok(it) {
-      scene.innerHTML = `<div class="counter">${thingTag(it.item, it.price)}${reader(`<span>${fm(it.price)}<small>Tap card</small></span>`, '', `<div class="cardfly">${A.card}</div>`)}<div class="bank"><small>In the bank</small><b id="bankNow">${fm(it.from)}</b></div></div><div class="aid" id="aid"></div>`;
+      scene.innerHTML = `<div class="counter">${thingTag(it.item, it.price)}${reader(`<span>${fm(it.price)}<small>Tap card</small></span>`, '', `<div class="cardfly">${A.card}</div>`)}${jar({ from: it.from, see: it.see })}</div><div class="aid" id="aid"></div>`;
       tray.innerHTML = yesNo('Yes, enough', 'No, not enough');
     },
     deal(it) {
@@ -207,6 +208,8 @@
     }
   };
   DRAW.next = DRAW.pay;
+  const LOOKS = {}, look = (it) => LOOKS[it.look] || {};
+  const drawIt = (it) => ((look(it).DRAW || {})[it.kind] || DRAW[it.kind])(it);
 
   /* The coins he has put down (mat, pan or bar) */
   function redraw() {
@@ -221,6 +224,7 @@
     if (it.kind === 'change' && (it.bar || S.barOn)) $('mybar').innerHTML = bar(put, { target: it.target, from: it.price, start: it.price, end: fm(it.paid), cls: total > it.target ? 'over' : '', marks: true });
     if (it.kind === 'scale') { tilt(0); $('panTotal').textContent = fm(total); }
     if (it.slots) mat.insertAdjacentHTML('beforeend', Array(Math.max(0, it.target / 100 - put.length)).fill(0).map((_, i, a) => !it.whole && i === a.length - 1 ? '<span class="slot more">one<br>more</span>' : `<span class="slot">${put.length + i + 1}</span>`).join(''));
+    if (look(it).redraw) look(it).redraw(it);
     if (S.barOn && $('aid') && it.kind !== 'change') $('aid').innerHTML = bar(put, { target: it.target, start: 0, end: fm(it.target), cls: total > it.target ? 'over' : '' });
     fit();
   }
@@ -240,7 +244,8 @@
 
   /* ---------- the taps that solve it ---------- */
   function solve(it) {
-    const by = (act, v) => `[data-act="${act}"][data-v="${v}"]`;
+    const by = (act, v) => `[data-act="${act}"][data-v="${v}"]`, own = look(it).solve && look(it).solve(it);
+    if (own) return own;
     if (it.kind === 'place') return [{ sel: by('spot', it.answer), say: 'It goes here.' }];
     if (it.kind === 'card' && !S.done) return [{ sel: '.heldthing', say: 'I tap the card.' }, { sel: by('choose', it.answer), say: '' }];
     if (it.kind === 'till') {
@@ -278,12 +283,12 @@
 
   /* ---------- one item ---------- */
   function show(it) {
-    S.it = it; S.put = []; S.picked = []; S.done = 0; S.misses = 0; S.support = 'none'; S.barOn = false; S.showTill = false; S.busy = false;
+    S.it = it; S.put = []; S.picked = []; S.done = 0; S.misses = 0; S.support = 'none'; S.barOn = false; S.showTill = false; S.busy = false; S.peek = false; S.back1 = '';
     S.solved = false; S.token++;
-    document.body.dataset.kind = it.kind;
+    document.body.dataset.kind = it.kind; document.body.dataset.look = it.look || '';
     ask(it.prompt);
     $('tip').textContent = '';
-    DRAW[it.kind](it); redraw(); fit();
+    drawIt(it); redraw(); fit();
     scene.classList.remove('is-in'); void scene.offsetWidth; scene.classList.add('is-in');
   }
   function ask(words) { S.ask = words; $('promptText').textContent = words; }
@@ -295,10 +300,14 @@
   }
   function next() {
     clearTimeout(S.timer); stopIdle(); S.copy = null; S.demo = false;
+    if (S.trip && S.trip.copy && nextPart()) return;       // still copying what Ollie showed
     if (S.back) {                                          // he asked to see it again: back to the puzzle he was on
-      const b = S.back; S.back = null; S.plan = b.plan; begin(b.item); S.support = 'prompted';
+      const b = S.back; S.back = null; S.plan = b.plan; S.trip = b.trip; begin(b.item); S.support = 'prompted';
       return;
     }
+    if (S.trip && !S.trip.copy && nextPart()) return;
+    if (S.trip && !S.trip.copy) { endTrip(); return; }
+    if (S.trip || ladder.trip.wanted()) { startTrip(); return; }
     const plan = ladder.next();
     S.plan = plan; coach.updatePanel();
     if (plan.card === 'end') { S.paused = true; coach.endSitting(); endExtras(); return; }
@@ -306,6 +315,36 @@
     if (plan.card && STAGES[plan.stage].same) { S.paused = true; coach.stageCard(plan).then((ok) => { if (ok) next(); }); return; }
     if (plan.card) { watch(plan.stage, plan); return; }
     begin(fresh(plan.stage, plan.step));
+  }
+  /* ---------- a shopping trip: its parts one after the other, then one result for all of it ---------- */
+  function startTrip() {
+    S.trip = null; S.back = null; S.started = true; S.bought = []; S.paused = true;
+    const p = ladder.trip.next(); S.plan = p; coach.updatePanel();
+    if (p.card && STAGES[p.stage].same) { coach.stageCard(p).then((ok) => { if (ok) startTrip(); }); return; }
+    if (p.card) { watch(p.stage, p); return; }
+    const level = p.stage - TRIPS;
+    S.trip = { level, plan: p, k: -1, parts: [CT.street(level, p.step)], clean: true };
+    nextPart();
+  }
+  function nextPart() {
+    const t = S.trip;
+    if (++t.k >= t.parts.length) return false;
+    S.plan = t.plan; begin(t.parts[t.k]);
+    if (t.copy) S.copy = t.copy;
+    return true;
+  }
+  function endTrip() {
+    const t = S.trip; S.trip = null; S.paused = true;
+    ladder.trip.result(t.plan, t.clean, { support: t.clean ? 'none' : 'assisted' });
+    Stars.done({ kind: 'sitting', fullSitting: true, targetSitting: t.parts.filter((p) => !p.free).length });
+    coach.updatePanel(); coach.endCard('sitting');
+    $('endTitle').textContent = 'You did the shopping!'; $('endLine').textContent = 'You found it, paid for it and brought it home.';
+    say('You did the shopping!'); endExtras('Your shopping');
+  }
+  // what one finished puzzle does to the levels: a trip waits until it is over
+  function settle(clean, how) {
+    if (S.trip) { S.trip.clean = S.trip.clean && clean; return null; }
+    return ladder.result(S.plan, clean, how);
   }
   function begin(it) {
     S.paused = false; S.demo = false;
@@ -321,9 +360,11 @@
     const it = S.it, a = el.dataset.act, v = el.dataset.v;
     if (!it || S.solved || S.busy || el.disabled) return;
     if (!S.demo) armIdle();
+    if (look(it).act && look(it).act(el, it, a, v)) return;
     if (a === 'held') { document.querySelectorAll('.hole,.pot,.spot').forEach((h) => coach.pulse(h)); return; }
     if (a === 'add') {
       if (S.put.length >= 12) { tip('That is a lot of coins. Tap one to take it back.'); return; }
+      if (it.own && S.put.length >= it.own.length) return;
       S.put.push(Number(v)); clink(1500 + 900 * Math.random()); redraw(); countOn();       // quick taps all count: the coin is down at once, and glides in
       const put = [...$('mat').querySelectorAll('[data-act="remove"]')].pop();
       if (put && !calm()) { put.style.opacity = 0; glide(el.querySelector('.coin,.note'), put.querySelector('.coin,.note'), 300).then(() => { put.style.opacity = ''; }); }
@@ -410,17 +451,19 @@
     tray.querySelectorAll('[data-act]').forEach((b) => { if (b !== el) b.classList.add('is-rest'); });
     react(it);
     if (S.demo) return;
+    if (it.free) { S.timer = setTimeout(next, it.rest || 1500); return; }          // nothing to get wrong: no star, just on
     if (S.copy) { tip('Well done!'); S.timer = setTimeout(next, 2200); return; }   // the same puzzle Ollie did: no star
     const clean = S.misses === 0, g = coach.guard ? coach.guard.finishItem(clean) : { ms: null, impulsive: false };
     if (clean) Stars.win(it.skill, null, meta({ impulsive: !!g.impulsive, ms: g.ms, hints: g.hints, el: el || scene }));
-    const out = ladder.result(S.plan, clean, { support: S.support, impulsive: !!g.impulsive });
+    const out = settle(clean, { support: S.support, impulsive: !!g.impulsive });
     tip(out && out.note ? out.note : CD.pick(['Well done!', 'That’s it.', 'Nice work!', 'Lovely!']), true);
-    say('Well done!');
+    say(it.why || 'Well done!');
     coach.updatePanel();
-    S.timer = setTimeout(next, /more|deal|card|till|next/.test(it.kind) ? 2900 : 2200);
+    S.timer = setTimeout(next, it.why ? 3800 : /more|deal|card|till|next/.test(it.kind) ? 2900 : 2200);
   }
   /* The answer is the reward: the picture finishes itself. */
   function react(it) {
+    if (look(it).react && look(it).react(it)) return;
     const buy = scene.querySelector('.forsale');
     if (it.kind === 'pay' || it.kind === 'next') {
       if (it.world === 'machine') { const h = scene.querySelector('.mhatch'); glide(buy, h, 800).then(() => { h.innerHTML = A.thing(it.item.id); }); if (!calm()) buy.style.opacity = 0; }
@@ -439,8 +482,9 @@
     if (it.kind === 'count' && it.help === 2) scene.querySelector('.mbar').outerHTML = bar(it.order, { start: 0 });
     if (it.kind === 'cardok') {
       const c = scene.querySelector('.cardfly'), t = S.token; c.classList.add('tap');
-      setTimeout(() => { if (t !== S.token) return; scene.querySelector('.rscreen').innerHTML = it.answer ? APPROVED : DECLINED; if (it.answer) $('bankNow').textContent = fm(it.from - it.price); clink(900); }, calm() ? 0 : 700);
+      setTimeout(() => { if (t !== S.token) return; scene.querySelector('.rscreen').innerHTML = it.answer ? APPROVED : DECLINED; if (it.answer) scene.querySelector('.mjar').outerHTML = jar({ from: it.from, spent: it.price, see: it.see }); clink(900); }, calm() ? 0 : 700);
     }
+    if (it.kind === 'card') scene.querySelector('.jnum').textContent = fm(it.answer);
     if (it.kind === 'off') scene.querySelector('.buy').insertAdjacentHTML('beforeend', A.tag(it.answer, { cls: 'now' }));
     if (it.kind === 'scale') tilt(0);
   }
@@ -454,11 +498,11 @@
     if (S.misses === 1 && !S.copy) Stars.miss(it.skill, null, meta({ errorType: type || it.kind }));
     if (el) {
       el.classList.remove('wobble'); void el.offsetWidth; el.classList.add('wobble');
-      if (/hole|spot|pick|choose|deal/.test(el.dataset.act)) { el.classList.add('is-gone'); el.disabled = true; }
+      if (/hole|spot|pick|choose|deal|jar|putback/.test(el.dataset.act)) { el.classList.add('is-gone'); el.disabled = true; }
     }
     tip(words);
     if (S.misses === 2) { S.support = 'assisted'; AID(it); }
-    const left = document.querySelectorAll('.hole:not(:disabled),.spot:not(:disabled),[data-act="pick"]:not(:disabled),[data-act="choose"]:not(:disabled),[data-act="deal"]:not(:disabled)').length;
+    const left = document.querySelectorAll('.hole:not(:disabled),.spot:not(:disabled),[data-act="pick"]:not(:disabled),[data-act="choose"]:not(:disabled),[data-act="deal"]:not(:disabled),[data-act="jar"]:not(:disabled)').length;
     if (S.misses === 3 || left === 1) { S.support = 'assisted'; glowNext(); }
     if (S.misses >= 4) doIt();
     armIdle();
@@ -466,6 +510,7 @@
   /* Second miss: the money bar (or a worked line) shows how it goes. */
   function AID(it) {
     const aid = $('aid');
+    if (look(it).aid && look(it).aid(it)) { fit(); return; }
     if (it.kind === 'count') { if (it.help !== 2) aid.innerHTML = bar(it.order, { hideLast: true, start: 0 }); countAloud(it); }
     else if (it.kind === 'more') worths(it);
     else if (it.kind === 'enough') aid.innerHTML = reach(it.coins, it.price);
@@ -506,7 +551,8 @@
     }
   }
   window.addEventListener('resize', () => { if (S.it) fit(); });
-  function glowNext() { const s = solve(S.it)[0], e = s && document.querySelector(s.sel); if (e) e.classList.add('is-glow'); }
+  const stepEl = (s) => (s ? (s.get ? s.get() : document.querySelector(s.sel)) : null), doStep = (s, e) => (s.run ? s.run() : act(e));   // a step is a thing to tap (sel), or its own get() and run()
+  function glowNext() { const e = stepEl(solve(S.it)[0]); if (e) e.classList.add('is-glow'); }
   /* Fourth miss: shown for him, then on. */
   async function doIt() {
     const it = S.it, t = S.token; S.support = 'assisted'; stopIdle();
@@ -516,7 +562,7 @@
     const ok = await play(solve(it), () => t === S.token, 700);
     if (!ok) { S.demo = false; return; }
     S.demo = false; S.solved = true;
-    if (!S.copy) { ladder.result(S.plan, false, { support: 'assisted' }); if (coach.guard) coach.guard.finishItem(false); }
+    if (!S.copy) { settle(false, { support: 'assisted' }); if (coach.guard) coach.guard.finishItem(false); }
     coach.updatePanel();
     S.timer = setTimeout(next, 2600);
   }
@@ -525,8 +571,8 @@
       await new Promise((r) => setTimeout(r, gap / coach.demo.speed));
       for (let n = 0; n < 40 && S.busy; n++) await new Promise((r) => setTimeout(r, 50));
       if (!live()) return false;
-      const e = document.querySelector(s.sel);
-      if (e) { e.classList.add('is-glow'); await new Promise((r) => setTimeout(r, 350 / coach.demo.speed)); if (!live()) return false; act(e); if (s.say) say(s.say); }
+      const e = stepEl(s);
+      if (e) { e.classList.add('is-glow'); await new Promise((r) => setTimeout(r, 350 / coach.demo.speed)); if (!live()) return false; doStep(s, e); if (s.run) e.classList.remove('is-glow'); if (s.say) say(s.say); }
     }
     for (let n = 0; n < 40 && !S.solved; n++) await new Promise((r) => setTimeout(r, 50));
     return live();
@@ -559,45 +605,50 @@
     if (p) {
       S.plan = p;
       coach.kindCard(stage, !isNew ? 'again' : (p.card === 'challenge' ? 'challenge' : 'new'));
-      if (isNew) $('newKindSmall').textContent = (stage > MAIN ? 'Coin sums. ' : 'Stage ' + stage + ' of ' + MAIN + '. ') + 'Watch me do the first one.';
+      if (isNew) $('newKindSmall').textContent = (stage > TRIPS ? 'Shopping trip. ' : stage > MAIN ? 'Coin sums. ' : 'Stage ' + stage + ' of ' + MAIN + '. ') + 'Watch me do the first one.';
       coach.showCard('newKindCard');
       if (isNew) await coach.tell('Here’s a new puzzle.', tok);
       await coach.wait(isNew ? 900 : 2200, tok);
     }
     await coach.stageIn(tok);
-    const it = CD.makeItem(stage - 1, 0), beats = st.show || [], steps = solve(it).length;
-    S.demo = true; S.solved = true;
-    if (beats.length) draw(beats[0]); else show(it);
-    await coach.stageOpen(beats.length + (it.kind === 'count' ? 1 : 0) + steps, tok, !isNew);
+    const beats = st.show && stage <= TRIPS ? st.show : [], its = stage > TRIPS ? CT.demo(stage - TRIPS) : [CD.makeItem(stage - 1, 0)];
+    S.demo = true; S.solved = true; S.put = []; S.picked = []; S.done = 0;
+    const steps = its.map((x) => solve(x).length);
+    if (beats.length) draw(beats[0]); else show(its[0]);
+    await coach.stageOpen(beats.length + (its[0].kind === 'count' ? 1 : 0) + CD.sum(steps), tok, !isNew);
     for (const b of beats) { await beat(b, tok); coach.bead(); }
-    show(it);
+    for (let n = 0; n < its.length; n++) { if (n) await coach.wait(1500, tok); await showOne(its[n], steps[n], tok); }
+    await coach.wait(1300, tok);
+    if (p) ladder.shown(p);
+    S.example = { item: its[0], items: its, stage };
+    await coach.handOver(tok);                             // calls yourTurn() when he takes the hand
+  }
+  // Ollie does one puzzle
+  async function showOne(it, steps, tok) {
+    S.demo = true; show(it);
     await tell(window.CoinWords.doing(it), 900, tok);
     if (it.kind === 'count') { countAloud(it); await coach.wait(1050 * it.order.length + 200, tok); coach.bead(); }
     if (it.kind === 'enough') { $('aid').innerHTML = reach(it.coins, it.price); fit(); }
-
     let run = sum(it.start || []) + (it.kind === 'change' ? it.price : 0);
     for (let k = 0; k < steps; k++) {
       await coach.until(() => !S.busy, tok, 3000);
-      const next1 = solve(it)[0], e = next1 && document.querySelector(next1.sel);   // solve() starts from what is already done
+      const s = solve(it)[0], e = stepEl(s);                // solve() starts from what is already done
       if (!e) break;
       const a = e.dataset.act, v = e.dataset.v;
       await coach.point(e, tok, null);
-      act(e);
+      doStep(s, e);
       if (a === 'add') run += Number(v);
-      if (a === 'tap' || a === 'scan') await coach.until(() => !S.busy, tok, 3000);
+      if (/^(tap|scan|bank|tapcard|tapit|jar|putback|swap)$/.test(a)) await coach.until(() => !S.busy, tok, 3000);
       if (a === 'tap') { countBank(); await coach.wait(850 * it.answer / 100, tok); }
-      await tell(window.CoinWords.step(it, a, a === 'add' ? Number(v) : v, run), 700, tok);
+      await tell(s.run ? s.say : window.CoinWords.step(it, a, a === 'add' ? Number(v) : v, run), s.run ? 160 : 700, tok);
       coach.bead();
     }
-    await coach.wait(1300, tok);
-    if (p) ladder.shown(p);
-    S.example = { item: it, stage };
-    await coach.handOver(tok);                             // calls yourTurn() when he takes the hand
   }
   // He has taken the hand: his first go is the very puzzle Ollie just did.
   function yourTurn() {
     const x = S.example; S.example = null; S.demo = false;
     if (!x) { next(); return; }
+    if (x.stage > TRIPS) { S.trip = { copy: x, plan: S.plan, k: -1, parts: x.items, clean: true }; nextPart(); return; }
     begin(x.item); S.copy = x;
   }
   // Ollie waits in the corner: tap him to see it again, then carry on with the same puzzle.
@@ -608,13 +659,14 @@
   }
   function showMeAgain() {
     if (S.paused || S.solved || S.busy || S.demo || coach.demo.running) return;
-    if (!S.copy) S.back = { item: S.it, plan: S.plan };
-    watch(S.copy ? S.copy.stage : S.plan.stage, null);
+    const n = S.copy ? S.copy.stage : S.plan.stage;
+    if (!S.copy) S.back = { item: S.it, plan: S.plan, trip: S.trip };
+    S.trip = null; watch(n, null);
   }
 
   /* One short beat of the show: a picture and one sentence. */
   function draw(b) {
-    S.solved = true; S.token++; document.body.dataset.kind = 'show';
+    S.solved = true; S.token++; document.body.dataset.kind = 'show'; document.body.dataset.look = '';
     $('promptText').textContent = b.say || '\u00a0'; $('tip').textContent = ''; tray.innerHTML = '';
     const big = (v, face) => `<span class="still lab" data-v="${v}">${A.coin(v, face)}<em>${fm(v)}</em></span>`;
     const H = {
@@ -635,11 +687,11 @@
       tapin: () => `<div class="counter">${reader(APPROVED, 'big', `<div class="cardfly tap">${A.card}</div>`)}</div>`,
       pounds: () => `<div class="spread row">${b.c.map((v, i) => `<span class="still" data-n="${i}">${A.coin(v)}</span>`).join('')}</div>`,
       receipt: () => { const n = b.upto || b.prices.length; return `<div class="counter tillrow"><div class="belt">${b.items.map((x, i) => `<span class="scanme ${i < n ? 'is-done' : ''}">${A.thing(x)}${A.tag(b.prices[i])}</span>`).join('')}</div>${receipt(b.items, b.prices.slice(0, n), n === b.prices.length)}</div>`; },
-      blocks: () => `<div class="counter">${reader(b.spent ? APPROVED : 'Ready', '', `<div class="cardfly ${b.spent ? 'tap' : ''}">${A.card}</div>`)}${bank(b.from, b.spent, 'In the bank')}</div>`,
+      blocks: () => `<div class="counter">${reader(b.spent ? APPROVED : 'Ready', '', `<div class="cardfly ${b.spent ? 'tap' : ''}">${A.card}</div>`)}${jar({ from: b.from, spent: b.spent, see: 0 })}</div>`,
       deal: () => `<div class="deals"><span class="deal"><span class="lots n${b.n}">${Array(b.n).fill(A.thing(b.item)).join('')}</span><span class="shelflabel"><span class="dline">${b.n} for <b>${fm(b.price)}</b></span><span class="each">${fm(b.price / b.n)} each</span></span></span></div>`,
       off: () => `<div class="counter"><div class="buy big">${A.thing('ball')}${A.tag(b.price, { was: true })}<span class="sale">${b.pct}%<small>off</small></span>${A.tag(b.price * (100 - b.pct) / 100, { cls: 'now' })}</div></div>`
     };
-    scene.innerHTML = H[b.t](); fit();
+    scene.innerHTML = H[b.t] ? H[b.t]() : LOOKS.digital.beats[b.t](b); fit();
     scene.classList.remove('is-in'); void scene.offsetWidth; scene.classList.add('is-in');
   }
   async function beat(b, tok) {
@@ -664,8 +716,10 @@
   }
 
   /* ---------- the end of a sitting: what he bought ---------- */
-  function endExtras() {
-    $('endBag').innerHTML = S.bought.length ? `<p class="small">In your bag today</p><div class="bagrow">${S.bought.slice(-8).map((b) => A.thing(b.id)).join('')}</div>` : '';
+  function endExtras(words) {
+    const open = ladder.trip.open() > 0;                    // once trips are open, going shopping is the big button
+    $('goShopBtn').hidden = !open; $('goShopBtn').textContent = words ? 'Go shopping again' : 'Go shopping'; $('keepGoingBtn').classList.toggle('lh-btn--primary', !open);
+    $('endBag').innerHTML = S.bought.length ? `<p class="small">${words || 'In your bag today'}</p><div class="bagrow">${S.bought.slice(-8).map((b) => A.thing(b.id)).join('')}</div>` : '';
   }
 
   /* ---------- tap, or drag ---------- */
@@ -686,7 +740,7 @@
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.ghost) {
       if (Math.hypot(dx, dy) < 9) return;
-      const src = drag.el.querySelector('.coin,.note,.cardpic'), r = src.getBoundingClientRect(), g = src.cloneNode(true);
+      const src = drag.el.querySelector('.coin,.note,.cardpic,.thing') || drag.el.firstElementChild, r = src.getBoundingClientRect(), g = src.cloneNode(true);
       Object.assign(g.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', zIndex: 400, pointerEvents: 'none' });
       g.classList.add('dragging'); document.body.appendChild(g); drag.ghost = g; drag.el.classList.add('is-lifted');
     }
@@ -705,7 +759,9 @@
     if (e.type === 'pointercancel') return;
     const over = document.elementFromPoint(e.clientX, e.clientY), t = over && over.closest('[data-drop]');
     if (!t || S.solved || S.busy) return;
+    if (d.el.dataset.act === 'add' && S.it.own && S.put.length >= S.it.own.length) return;
     if (d.el.dataset.act === 'add') { S.put.push(Number(d.el.dataset.v)); clink(1700); redraw(); countOn(); armIdle(); }
+    else if (look(S.it).act) { S.dropped = true; act(d.el); S.dropped = false; }      // already carried there: no second glide
     else if (t.dataset.act) act(t);
   }
   window.addEventListener('pointerup', drop); window.addEventListener('pointercancel', drop);
@@ -716,14 +772,22 @@
   if (window.CoinPlay) window.CoinPlay.setup({ coach, say, at: ladder.at, clink, glide, calm, reach, S, onClose: () => { if (S.started) { coach.hideAllCards(); next(); } else coach.showCard('startCard'); } });
   coach.bind();
   // the 👪 panel: the side path under its own heading, and its switch
-  const row = $('gpStages'), sideBtns = [...row.children].slice(MAIN), sideRow = document.createElement('div');
+  const row = $('gpStages'), sideBtns = [...row.children].slice(MAIN, TRIPS), tripBtns = [...row.children].slice(TRIPS), sideRow = document.createElement('div');
   sideRow.className = 'gp-row'; sideBtns.forEach((b, i) => { b.textContent = (i + 1) + '. ' + CD.STAGES[MAIN + i].name; sideRow.appendChild(b); });
   row.after(sideRow); sideRow.insertAdjacentHTML('beforebegin', '<p class="gp-label">Coin sums, the side path (3 puzzles in the middle of a sitting; they never hold him back)</p><div class="gp-row"><button type="button" class="gp-btn" id="gpSums"></button></div>');
+  const tripRow = document.createElement('div'); tripRow.className = 'gp-row'; tripBtns.forEach((b, i) => { b.textContent = (i + 1) + '. ' + CT.STAGES[i].name; tripRow.appendChild(b); });
+  sideRow.after(tripRow); tripRow.insertAdjacentHTML('beforebegin', '<p class="gp-label">Shopping trips (a whole trip each time; they open as he goes along, or when you pick one)</p>');
   sideBtns.forEach((b) => b.addEventListener('click', drawSums));
+  $('goShopBtn').addEventListener('click', () => { coach.hideAllCards(); startTrip(); });
+  $('startShopBtn').hidden = !ladder.trip.open();
+  $('startShopBtn').addEventListener('click', () => { coach.hideAllCards(); startTrip(); });
   function drawSums() { $('gpSums').textContent = 'Coin sums: ' + (ladder.sumsOff ? 'off' : 'on'); $('gpSums').classList.toggle('active', !ladder.sumsOff); }
   $('gpSums').addEventListener('click', () => { ladder.setSums(ladder.sumsOff); drawSums(); coach.updatePanel(); });
   drawSums();
+  /* what the other files with puzzles may use */
+  const G = { S, CD, A, scene, tray, $, fm, sum, say, tip, ask, clink, glide, calm, fit, redraw, win, miss, armIdle, coinBtn, checkBtn, reader, reach, yesNo, APPROVED, DECLINED, DRAW, coach, solve };
+  Object.keys(window.CoinLooks || {}).forEach((k) => { LOOKS[k] = window.CoinLooks[k](G); });
   coach.updatePanel(); coach.showCard('startCard');
 
-  window.coinsGame = { ladder, coach, S, solve, act, show, next, watch: (n) => watch(n, null), speed: (n) => { coach.demo.speed = n; }, item: () => S.it };
+  window.coinsGame = { ladder, coach, startTrip, S, solve, act, show, next, watch: (n) => watch(n, null), speed: (n) => { coach.demo.speed = n; }, item: () => S.it };
 })();

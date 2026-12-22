@@ -76,7 +76,7 @@
   const fetchAll = (l) => l.forEach((n) => { const i = new Image(); i.decoding = 'async'; i.src = `${BASE}${n}.webp?v=2`; });
   const pence = [1, 2, 5, 10, 20, 50], all = pence.concat(100, 200);
   fetchAll(all.map((v) => v + 'n'));
-  window.addEventListener('load', () => setTimeout(() => fetchAll(all.map((v) => v + 'h').concat(pence.map((v) => v + 'w'), '100q', '200q', '500n', '1000n', '2000n', '5000n', 'reader', 'bankcard', 'moneybox', 'till')), 1500));
+  window.addEventListener('load', () => setTimeout(() => fetchAll(all.map((v) => v + 'h').concat(pence.map((v) => v + 'w'), '100q', '200q', '500n', '1000n', '2000n', '5000n', 'reader', 'bankcard', 'moneybox', 'till', 'purse', 'tray')), 1500));
 
-  window.CoinArt = { coin, note, thing, tag, scales, bag, card, pic, BASE };
+  window.CoinArt = { coin, note, thing, tag, scales, bag, card, pic, BASE, P, L, add: (more) => Object.assign(T, more) };   // add: more things to buy (trip-art.js)
 })();

@@ -61,6 +61,7 @@ Plain static HTML, CSS and JavaScript: no build step, no server, nothing to inst
 | `kit/guard.js` | The tap guard (`Guard.create()`) | Any game with choices to tap |
 | `kit/ladder.js` | `Ladder.create()` for stages, `Ladder.createDeck()` for a topic deck | Any game with stages or cards |
 | `kit/turn.js`, `kit/turn.css` | The new Watch me stage, through `Coach.create({ turn: { curtain, top } })` (RULES.md §5) | Addition only for now; ask Claude before using it |
+| `kit/keypad.js` | A working calculator (`Keypad.create()`), with `kit/calc.js` before it and `kit/keypad.css` | When the child needs a calculator in the app |
 | `kit/paper.js` | Names on thread (`Paper.label`) and pieces that move like paper (`Paper.glide`), with `kit/paper.css` | When the game has named pictures or pieces that move |
 | `kit/coach.js` | Cards, demo finger, banners and 👪 panel already built (needs set element ids, see its header) | Optional, for ladder games |
 | `kit/ollie.js`, `kit/art/cast.js`, `kit/art/things.js`, `kit/art/friends.js` | Ollie the owl, Leo, Maya, Milo, Rex and things, already drawn | When the game shows them (never draw your own) |

@@ -130,7 +130,7 @@ h2, p { margin: 0; }
 .checklist { display: grid; gap: 10px; font-size: 1.15rem; font-weight: 500; color: var(--paper-soft); }
 
 /* ---------- pages over the game: first page, Who is who?, new kind, end ---------- */
-.overlay { position: fixed; left: 0; right: 0; bottom: 0; top: var(--bar-h, 70px); z-index: 60; display: none; padding: 22px 24px; overflow: auto; background: var(--paper-weave) 0 0 / var(--paper-weave-size), var(--paper-page); background-blend-mode: soft-light; }
+.overlay { position: fixed; left: 0; right: 0; bottom: 0; top: var(--bar-h, 70px); z-index: 60; display: none; padding: 22px 24px; overflow: auto; background: url("../../kit/art/paper-linen.webp") 0 0 / 256px, var(--paper-page); background-blend-mode: soft-light; }
 .overlay.show { display: flex; }
 .cover { margin: auto; width: min(1240px, 100%); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px 42px; align-items: center; }
 .cover .pp-scene { height: min(560px, calc(100vh - var(--bar-h, 70px) - 60px)); }

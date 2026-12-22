@@ -1,7 +1,7 @@
-/* Calculator Studio – the calculator itself (maths/calculator/keypad.js, with keypad.css and calc.js).
+/* Learning Hub – the calculator (kit/keypad.js, with kit/keypad.css and, loaded before it, kit/calc.js). Made for Calculator Studio.
    A calculator to put in any page. It knows nothing about lessons, the ladder, stars or the tap guard (Kas, 22 Dec 2026):
    every key works the moment it is touched, so 55, 100 or 14 + 9 = can be typed as fast as he likes. That is also why
-   kit/guard.js must never be used in here. It can move to kit/ as it is (these three files together).
+   kit/guard.js must never be used in here.
 
      const pad = Keypad.create(element, {
        skin: 'school',              // Keypad.SKINS: school, phone, green, classic (classic has the square numbers of an old screen)

@@ -918,10 +918,10 @@ test('PlaceValueData generates valid puzzles and SVGs across all 6 stages and st
   assert.ok(PV.barModelSVG(50, 20, 30, 'partB', false).startsWith('<svg'));
 });
 
-test('CoinsData: 8 UK coins, 17 main stages and 11 of coin sums, and every puzzle can be solved', () => {
+test('CoinsData: 8 UK coins, 24 main stages and 11 of coin sums, and every puzzle can be solved', () => {
   const CD = require('../maths/coins-data.js');
   assert.deepEqual(CD.COINS.map((c) => c.value), [1, 2, 5, 10, 20, 50, 100, 200]);
-  assert.deepEqual(CD.STAGES.map((s) => !!s.side), Array(17).fill(false).concat(Array(11).fill(true)), 'the main path first, then the side path');
+  assert.deepEqual(CD.STAGES.map((s) => !!s.side), Array(24).fill(false).concat(Array(11).fill(true)), 'the main path first, then the side path');
   assert.equal(CD.formatMoney(5), '5p');
   assert.equal(CD.formatMoney(100), '£1');
   assert.equal(CD.formatMoney(105), '£1.05');
@@ -931,6 +931,10 @@ test('CoinsData: 8 UK coins, 17 main stages and 11 of coin sums, and every puzzl
     for (let st = 0; st < s.steps.length; st++) for (let n = 0; n < 60; n++) {
       const it = CD.makeItem(si, st), at = `${s.id} step ${st + 1}: ${it.prompt}`;
       assert.ok(it.prompt && it.skill && it.tip, at);
+      if (it.options) assert.ok(it.options.some((o) => o[0] === it.answer) && new Set(it.options.map((o) => o[1])).size === it.options.length, at);
+      if (it.jars) assert.ok(it.jars.some((j) => j.id === it.answer) && it.jars.every((j) => j.amount >= it.price), at);
+      if (it.kind === 'cardok') assert.equal(it.from >= it.price, it.answer === 1, at);
+      if (it.receipts) assert.ok(!it.receipts.includes(it.list.lines[it.answer]) && it.receipts.length === it.list.lines.length - 1, at);
       if (it.choices) assert.ok(it.choices.includes(it.answer) && new Set(it.choices).size === 4, at);
       if (it.kind === 'enough') assert.equal(it.have >= it.price, it.answer === 1, at);
       if (it.target != null) assert.equal(CD.sum(CD.fewest(it.target - CD.sum(it.start), it.trayCoins)), it.target - CD.sum(it.start), at);
@@ -962,13 +966,72 @@ test('CoinRoute: coin sums never hold the main path up, and one saved record kee
   assert.equal(rec.expert, true, 'the main path was finished');
   assert.equal(rec.sums.sid, 'count-same');
   const rep = Curriculum.summarizeGame('maths/uk-coins.html', { results: [], settings: { 'progress:maths/uk-coins.html': { data: rec } } });
-  assert.equal(rep.mainTotal, 17);
-  assert.equal(rep.stages.find((s) => s.id === 'best-buy').passed, true);
+  assert.equal(rep.mainTotal, 24);
+  assert.equal(rep.stages.find((s) => s.id === 'bank-check').passed, true);
   assert.equal(rep.stages.find((s) => s.id === 'count-same').passed, false, 'finishing the main path does not pass the sums');
+  const T = require('../maths/uk-coins/trip-data.js');      // shopping trips: a path of their own that opens as he goes along
+  const mk = (r) => CR.create({ Ladder, stages: CD.STAGES, trips: T.STAGES, random, activity: 'maths/uk-coins.html', storage: { load: () => r, save: (d) => { rec = JSON.parse(JSON.stringify(d)); } } });
+  let g = mk({ v: 4, route: 2, level: 1, sid: 'match-coin', step: 0, seen: [], solved: 3, mem: {}, skills: {}, focus: {} });
+  assert.equal(g.trip.open(), 0, 'not before he can pay');
+  g = mk({ v: 4, route: 2, level: 8, sid: 'next-pound', step: 0, seen: ['next-pound'], solved: 60, mem: {}, skills: {}, focus: {} });
+  assert.equal(g.trip.open(), 1);
+  for (let k = 0; k < 8; k++) { const p = g.trip.next(); if (p.card) { g.shown(p); continue; } assert.equal(p.stage, g.tripFrom + 1); g.trip.result(p, true, { support: 'none' }); }
+  g.trip.leave();
+  assert.equal(rec.trip.sid, 'trip-pence', 'clean trips move the trips on'); assert.equal(rec.sid, 'next-pound', 'and nothing else');
+  assert.ok(rec.mem['trip-one'].t >= 3); assert.ok(g.trip.next().held, 'the next level waits for the main path');
+  const rt = Curriculum.summarizeGame('maths/uk-coins.html', { results: [], settings: { 'progress:maths/uk-coins.html': { data: rec } } });
+  assert.equal(rt.stages.find((s) => s.id === 'trip-one').passed, true); assert.equal(rt.stages.find((s) => s.id === 'trip-pence').passed, false); assert.equal(rt.mainTotal, 24);
+  mk(rec).moveTo(g.tripFrom + 3); assert.equal(mk(rec).trip.open(), 3, 'a grown-up can open any level');
   make({ v: 4, level: 9, sid: 'pay-exact', step: 1, seen: [], solved: 40, mem: { 'count-small': { box: 2, t: 9, f: 8 } }, skills: {}, focus: {} }).save();
   assert.equal(rec.sid, 'meet-notes', 'an older record goes to the first main stage he has not done');
   assert.equal(rec.sums.sid, 'pay-exact');
   assert.ok(rec.mem['count-small']);
+  const from2 = (o) => { make(Object.assign({ v: 4, route: 2, step: 1, seen: [], solved: 40, mem: { card: { box: 2, t: 9, f: 8 } }, skills: {}, focus: {} }, o)).save(); return rec; };
+  assert.equal(from2({ sid: 'card' }).sid, 'best-buy', 'before “Money you can’t see”, the better buy came after the card');
+  assert.equal(from2({ sid: 'best-buy' }).sid, 'bank-in'); assert.equal(from2({ sid: 'best-buy', expert: true }).expert, false); assert.ok(rec.mem.card);
+  assert.equal(from2({ sid: 'basket' }).sid, 'basket');
+});
+
+test('CoinTrip: every trip can be done, with prices, money and change that are right', () => {
+  const CD = require('../maths/coins-data.js'), T = require('../maths/uk-coins/trip-data.js');
+  let no = 0, all = 0;
+  T.STAGES.slice(0, 3).forEach((s, i) => s.steps.forEach((sp, step) => T.SHOPS.forEach((shop) => {
+    for (let n = 0; n < 150; n++) {
+      const parts = T.build(i + 1, step, shop.id), by = (p) => parts.find((x) => x.part === p), at = `${s.id} ${shop.id} ${by('enough').prompt}`;
+      assert.deepEqual(['shop'].concat(parts.map((p) => p.part)), T.plan(i + 1), 'always the same order');
+      const { list, price } = parts[0], find = by('find'), en = by('enough'), pay = by('pay'), take = by('take');
+      assert.equal(list.length, sp.n, at); assert.equal(CD.sum(list.map((g) => g.price)), price, at);
+      assert.ok(find.goods.length > list.length && find.goods.every((g) => T.GOODS[g.id].shops.includes(shop.id) && g.price > 0), at);
+      assert.equal(en.have >= price, en.answer === 1, at); all++; if (!en.answer) no++;
+      const paid = pay.answer;
+      if (pay.kind === 'next') assert.ok(pay.own.length * 100 >= paid && paid - price < 100 && (sp.whole ? paid === price : paid > price), at);
+      else assert.ok(pay.coins.includes(paid) && paid > price && pay.coins.every((v) => v <= price || v >= paid), at);
+      assert.equal(CD.sum(take.change), paid - price, at);
+      if (sp.calc) assert.equal(Math.round(eval(T.keys(list).slice(0, -1).join('')) * 100), price, at);
+    }
+  })));
+  assert.ok(no / all > 0.12 && no / all < 0.35, 'sometimes there is not enough: ' + no / all);
+  // levels 4 and 5: what he puts back or swaps changes the rest of the trip, and he can always pay
+  const total = (l) => CD.sum(l.map((g) => g.price)), seen = {};
+  const ends = (tail, list, money) => {
+    const pay = tail.filter((p) => p.part === 'pay'), take = tail.find((p) => p.part === 'take'), note = pay.find((p) => p.kind === 'find');
+    assert.equal(take.price, total(list)); assert.ok(pay.length && total(list) <= money.have, 'he can pay');
+    assert.equal(CD.sum(take.change), note ? note.answer - total(list) : 0); if (note) assert.ok(note.coins.includes(note.answer) && note.answer >= total(list));
+  };
+  [4, 5].forEach((level) => T.STAGES[level - 1].steps.forEach((sp, step) => T.SHOPS.forEach((shop) => {
+    for (let n = 0; n < 150; n++) {
+      let parts = T.build(level, step, shop.id); parts.forEach((p) => { seen[p.tag || p.kind] = 1; });
+      const sold = parts.find((p) => p.tag === 'sold'), back = parts.find((p) => p.tag === 'back'), { money, list } = parts[0];
+      if (sold) {
+        const other = sold.goods.find((g) => !list.includes(g)), now = T.swapped(sold, other.id);
+        assert.ok(now.length === list.length && now.includes(other) && !now.some((g) => g.id === sold.sold)); ends(T.afterList(sold, now), now, money);
+      } else if (back) {
+        const ok = list.filter((g) => T.backWorks(back, g.id)); assert.ok(total(list) > money.have && ok.length, 'one thing put back is enough');
+        ok.forEach((g) => ends(T.finish(back, T.without(back, g.id)), T.without(back, g.id), money));
+      } else ends(parts, list, money);
+    }
+  })));
+  ['sold', 'fail', 'back', 'bytap', 'find'].forEach((k) => assert.ok(seen[k], k));
 });
 
 test('HabitatsData provides 12 UK/world nature cards, valid SVGs, and balanced deck questions', () => {
