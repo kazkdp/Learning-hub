@@ -200,6 +200,19 @@
     .cast-row svg { width: 84px; height: 84px; }
     .start-scene { width: 100%; height: 190px; border-radius: 16px; overflow: hidden; background: #f6f1e7; }
     .start-scene svg { width: 100%; height: 100%; display: block; }
+    /* Meet them */
+    .meet { width: min(760px, 100%); }
+    .meet h2 { min-height: 1.3em; font-size: 1.9rem; }
+    .meet-line { min-height: 1.5em; margin: 0; font-weight: 700; }
+    .meet-scene { position: relative; width: 100%; height: min(330px, 44vh); border-radius: 16px; overflow: hidden; background: #f6f1e7; }
+    .meet-scene svg { width: 100%; height: 100%; display: block; }
+    .meet-taps { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+    .meet-taps[hidden] { display: none; }
+    .meet-taps button { background: none; border: 0; border-radius: 16px; cursor: pointer; }
+    .meet-taps button.hint { box-shadow: inset 0 0 0 5px #f2b134; background: rgba(255, 224, 130, .28); }
+    .meet-dots { display: flex; gap: 8px; }
+    .meet-dots i { width: 12px; height: 12px; border-radius: 50%; background: #e6e0d3; } .meet-dots i.on { background: #e8833a; }
+    .meet-foot { display: flex; align-items: center; gap: 14px; min-height: 62px; }
     .owl-host { width: 108px; height: 94px; margin: -6px 0 -10px; display: block; }
     .owl-host.sm { width: 92px; height: 80px; }
     .colour-key { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
@@ -228,6 +241,7 @@
       .demo-banner { max-width: calc(100% - 24px); right: 50%; transform: translateX(50%); top: auto; bottom: 10px; }
     }
     @media (max-width: 560px) {
+      .meet-scene { height: 230px; }
       .slot { min-width: 72px; min-height: 58px; }
       .slot .lab { font-size: 0.72rem; left: 7px; white-space: nowrap; }
       .slot .lab + .dot { margin-top: 18px; }
@@ -302,9 +316,20 @@
     <div class="card-box">
       <h2>Sentence Studio</h2>
       <div class="start-scene"><svg id="startScene" aria-hidden="true"></svg></div>
-      <p>Meet Leo, Maya, Milo the cat, Rex the dog and Ollie the owl!<br>Watch what they do, then build a sentence about it.</p>
+      <p>Watch what the friends do.<br>Then build a sentence about it.</p>
       <button type="button" class="btn-primary big-go" id="startBtn">Start</button>
+      <button type="button" class="btn-tool free-go" id="startMeet" hidden>👋 Who is who?</button>
       <button type="button" class="btn-tool free-go" id="startFree" hidden>🎬 Make it happen</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="meetCard" role="dialog" aria-label="Meet the friends">
+    <div class="card-box meet">
+      <h2 id="meetTitle" aria-live="polite"></h2>
+      <div class="meet-scene"><svg id="meetScene" aria-hidden="true"></svg><div class="meet-taps" id="meetTaps" hidden></div></div>
+      <p class="meet-line" id="meetLine" aria-live="polite"></p>
+      <div class="meet-dots" id="meetDots" aria-hidden="true"></div>
+      <div class="meet-foot"><button type="button" class="round-btn" id="meetHear" aria-label="Hear it again">🔊</button><button type="button" class="btn-primary big-go" id="meetNext">Next</button></div>
     </div>
   </div>
 
@@ -361,6 +386,7 @@
       <div class="gp-row">
         <button type="button" class="btn-tool" id="gpVoice">Voice: on</button>
         <button type="button" class="btn-tool" id="gpSounds">Sounds: on</button>
+        <button type="button" class="btn-tool" id="gpTags">Name tags: first stages</button>
       </div>
       <h3>What he finds easy and harder</h3>
       <ul id="gpSkills"></ul>
@@ -372,6 +398,7 @@
         <li><b>Lots of practice, slowly.</b> There are more than 1,700 pictures. The same action is done by different characters in different places, so a child learns that words can be swapped instead of learning sentences by heart. Each stage takes about 25 sentences even when every one is right.</li>
         <li>Each stage adds one new thing. Inside a stage, help fades step by step: coloured cards and boxes with pictures → coloured boxes only → plain cards with one, then two, cards that don’t match the picture.</li>
         <li><b>Different ways to practise the same thing:</b> build it, make a short sentence longer, find the picture that matches, choose the finished sentence, fill in a missing little word, fix a mistake, put a story in order.</li>
+        <li><b>Who is who?</b> The names are made up, so he meets the five friends first and then finds each one. In stages 1 to 4 everyone wears a <b>name tag</b>. After that the tags come back only when a name goes wrong. You can change this in Settings.</li>
         <li><b>Make it happen</b> is free play. The child chooses the cards and the picture does what the sentence says. Nothing is wrong and it gives no stars. It comes once in the middle of a sitting, and from the first and last cards.</li>
         <li><b>Now you say it!</b> comes after every third sentence: a few quiet seconds to say it out loud. The page doesn’t listen or mark it. You can help by saying it together.</li>
         <li>When two names are joined with <b>and</b>, either name can go first. In <b>Who is chasing?</b> the order matters: the one who does it goes first.</li>
@@ -400,11 +427,11 @@
   <script src="../kit/guard.js?v=1"></script>
   <script src="../kit/ladder.js?v=7"></script>
   <script src="../kit/ollie.js?v=2"></script>
-  <script src="../kit/art/cast.js?v=1"></script>
-  <script src="../kit/art/things.js?v=1"></script>
-  <script src="../kit/art/friends.js?v=1"></script>
-  <script src="sentences/content.js?v=7"></script>
-  <script src="sentences/maker.js?v=1"></script>
-  <script src="sentences/game.js?v=12"></script>
+  <script src="../kit/art/cast.js?v=2"></script>
+  <script src="../kit/art/things.js?v=2"></script>
+  <script src="../kit/art/friends.js?v=2"></script>
+  <script src="sentences/content.js?v=8"></script>
+  <script src="sentences/maker.js?v=2"></script>
+  <script src="sentences/game.js?v=13"></script>
 </body>
 </html>

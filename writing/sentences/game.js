@@ -278,7 +278,8 @@
      4. SAVED PROGRESS – the ladder keeps where he is (by stage id, through Stars.save);
         the game adds its own: the pictures seen lately and the sentences he built.
      ===================================================================== */
-  const st = { recent: [], keys: [], built: [], kinds: [], freeN: 0 };
+  const TAGS = { first: 'first stages', always: 'always', off: 'off' };   // when the name tags are shown
+  const st = { recent: [], keys: [], built: [], kinds: [], freeN: 0, met: false, tags: 'first' };
   var ladder = null;   // var: the stage list above asks for it while it is being made
   let sittingBuilt = [], started = false, freeDone = false, sayCount = 0;
   /* The first course (9 stages, before 22 Dec 2026) is not carried over: Kas asked for much more practice, so everyone
@@ -292,8 +293,8 @@
       stages: STAGE_LIST, storage: store, rules: RULES.ladder,
       words: { item: 'sentence', items: 'sentences', expert: 'Sentence Expert' },
       keep: {
-        save: () => ({ course: RULES.course, recent: st.recent, built: st.built.slice(-RULES.builtKeep), kinds: st.kinds, freeN: st.freeN }),
-        load: (s) => { if (Array.isArray(s.recent)) st.recent = s.recent.slice(-RULES.recentKeep); if (Array.isArray(s.built)) st.built = s.built.slice(-60); if (Array.isArray(s.kinds)) st.kinds = s.kinds.map(String); st.freeN = Number(s.freeN) || 0; }
+        save: () => ({ course: RULES.course, recent: st.recent, built: st.built.slice(-RULES.builtKeep), kinds: st.kinds, freeN: st.freeN, met: st.met, tags: st.tags }),
+        load: (s) => { if (Array.isArray(s.recent)) st.recent = s.recent.slice(-RULES.recentKeep); if (Array.isArray(s.built)) st.built = s.built.slice(-60); if (Array.isArray(s.kinds)) st.kinds = s.kinds.map(String); st.freeN = Number(s.freeN) || 0; st.met = !!s.met; if (TAGS[s.tags]) st.tags = s.tags; }
       },
       onChange: () => updateTop()
     });
@@ -721,10 +722,35 @@
     try { sc.setup(S); } catch (e) { console.warn(e); }
     if (sc.place) S.svg.querySelectorAll(`[data-place="${sc.place}"]`).forEach((e) => e.setAttribute('data-role', ((e.getAttribute('data-role') || '') + ' where').trim()));
     else S.svg.querySelectorAll(`[data-place="${sc.bg === 'night' ? 'garden' : sc.bg}"]`).forEach((e) => e.setAttribute('data-role', 'where'));
+    if (tagsOn()) tagAll(S);
     if (!S.svg.querySelector('[data-role~="where"]')) { const g = S.svg.querySelector('[data-place]'); if (g) g.setAttribute('data-role', 'where'); }
+  }
+  /* Name tags. The names are made up, so a child can't know them yet: in the first stages (and in Make it happen)
+     everyone wears a little paper tag. Later the tags are help: they come back when a name goes wrong. */
+  const TAG_STAGES = 4;
+  const tagsOn = () => st.tags === 'always' || (st.tags === 'first' && !!P && (P.stage <= TAG_STAGES || P.kind === 'free' || !!P.tagged));
+  function tagActor(S, a) {
+    if (a.tag || !NAMES.includes(a.name.charAt(0).toUpperCase() + a.name.slice(1))) return;
+    const name = M.WHO[a.name].t, w = 24 + name.length * 13.5;
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'name-tag');
+    g.innerHTML = `<path d="M0 -20 L0 -10" stroke="#b9895a" stroke-width="2.5"/><rect x="${-w / 2 + 1}" y="-9" width="${w}" height="27" rx="7" fill="rgba(60,45,30,.2)"/><rect x="${-w / 2}" y="-12" width="${w}" height="27" rx="7" fill="#fffdf6" stroke="#e8833a" stroke-width="2.5"/><circle cx="0" cy="-12" r="3.4" fill="#e0b45c" stroke="#b9895a" stroke-width="1"/><text y="9" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="21" fill="#2f3b4a">${name}</text>`;
+    S.L.top.appendChild(g);
+    a.tag = g;
+    const put = () => { const lie = a.rot ? 1 : 0; g.setAttribute('transform', `translate(${(a.x + (lie ? Math.sin(a.rot * Math.PI / 180) * 128 * a.s : 0)).toFixed(1)},${Math.min(382, a.y + (lie ? 62 : 26)).toFixed(1)})`); g.setAttribute('opacity', a.opacity); };
+    S.onTick(put); put();
+  }
+  const tagAll = (S) => S.actors.filter((a) => a.kind !== 'thing').forEach((a) => tagActor(S, a));
+  /* A name went wrong: the tags come (back) for this picture. */
+  function helpNames() {
+    if (!P || P.tagged || st.tags === 'off') return;
+    P.tagged = true;
+    if (P.pics) RIGS.forEach((r) => { if (r.live) tagAll(r.S); }); else tagAll(SC);
+    reframe();
   }
   /* The camera comes closer, so faces and hands are big enough to read. Everyone stays in the picture, with the ground
      under them. Pictures where someone travels a long way (wide, or their own path) keep the whole view. */
+  const HOPS = { jump: 72, skip: 34, chase: 30, cheer: 34, hoot: 24, sneeze: 14, yawn: 10 };
   function frame(S, sc, minH) {
     const svg = S.svg, box = svg.getBoundingClientRect();
     svg.setAttribute('viewBox', '0 0 800 400');
@@ -732,13 +758,16 @@
     S.step(0.05);
     const aspect = box.width / box.height, travels = sc.wide || (!sc.pair && !sc.many && S.actors.some((a) => a.path));
     let x1 = 0, x2 = 800, y1 = 0, y2 = 400;
-    if (!travels || aspect < 1.2) {
+    if (Array.isArray(sc.wide)) { [x1, x2, y1, y2] = sc.wide; if (S.actors.some((a) => a.tag)) y2 = 400; }   // the part of the picture that everything happens in
+    else if (!travels || aspect < 1.2) {
       const m = svg.getScreenCTM(); if (!m) return;
-      const k = 1 / m.a, all = S.actors.map((a) => a.g.getBoundingClientRect()).filter((r) => r.width);
+      const k = 1 / m.a, all = S.actors.map((a) => a.g).concat(S.actors.filter((a) => a.tag).map((a) => a.tag)).map((e) => e.getBoundingClientRect()).filter((r) => r.width);
       if (!all.length) return;
+      // jumps go up out of the first moment's picture: leave room for them
+      const top = (a) => { const b = a.g.getBoundingClientRect(); return b.top - m.a * a.s * (HOPS[a.action] || 0); };
       const pad = sc.pair || sc.many || travels ? 56 : 34;
       x1 = Math.max(0, (Math.min(...all.map((r) => r.left)) - m.e) * k - pad); x2 = Math.min(800, (Math.max(...all.map((r) => r.right)) - m.e) * k + pad);
-      y1 = Math.max(0, (Math.min(...all.map((r) => r.top)) - m.f) * k - 26); y2 = Math.min(400, (Math.max(...all.map((r) => r.bottom)) - m.f) * k + 26);
+      y1 = Math.max(0, (Math.min(...all.map((r) => r.top), ...S.actors.filter((a) => HOPS[a.action] && a.g.getBoundingClientRect().width).map(top)) - m.f) * k - 26); y2 = Math.min(400, (Math.max(...all.map((r) => r.bottom)) - m.f) * k + (S.actors.some((a) => a.tag) ? 8 : 26));
     }
     let h = Math.max(minH || 285, y2 - y1), w = h * aspect;
     if (w < x2 - x1) { w = x2 - x1; h = w / aspect; }
@@ -986,6 +1015,7 @@
     if (el) { el.classList.remove('wiggle'); void el.offsetWidth; el.classList.add('wiggle'); }
     const say = P.kind === 'which' ? { who: P.sid === 'many' ? 'Count them. How many?' : P.sameWho ? `Who is ${P.parts[1].text.replace(/^is /, '')}? That name is first.` : 'Read it again. WHO is it?', doing: 'Read it again. What are they DOING?', what: 'Read it again. WHAT is it?', where: 'Read it again. WHERE is it?' }[c.diff] || 'Read it again.' : c.why;
     tip(say); talk(say);
+    if (P.kind === 'which' && c.diff === 'who') helpNames();
     const right = (P.opts || P.pics).find((x) => x.ok);
     if (T.mistakes >= RULES.glowAfter) { const e = pickEl(right.id); if (e) e.classList.add('hint'); }
     if (T.mistakes >= RULES.autoAfter) setTimeout(() => { if (alive(g) && T.phase === 'build') onPick(right.id, true); }, FAST ? 0 : 900);
@@ -1024,6 +1054,7 @@
     else if (c.kind === 'extra') { say = 'Look at the picture again.'; SC.glow(['who', 'doing', 'what', 'where'].includes(c.role) ? c.role : c.role === 'why' ? 'where' : 'who', 1600, 'hint'); }
     else if (P.mode === 'word' && i === 0 && !/^[A-Z]/.test(c.text)) say = 'A sentence starts with a capital letter.';
     else say = P.mode === 'word' ? 'Not yet. ' + slotQuestion(i) : 'That card comes later. ' + slotQuestion(i);
+    if (i < n && c.kind !== 'end' && (P.parts[i].role === 'who' || NAMES.includes(P.parts[i].text))) helpNames();
     tip(say);
     talk(say);
     if (i < n && T.slotMiss[i] >= 2) { const r = P.parts[i].role; if (r !== 'plain') setTimeout(() => { if (alive(g)) SC.glow(r === 'join' ? 'doing' : r, 1800, 'hint'); }, 300); }
@@ -1207,6 +1238,77 @@
   function onNext() {
     stopTalk();
     nextPuzzle();
+  }
+
+  /* =====================================================================
+     8a. MEET THEM – who is who, before the first sentence. One friend at a time with the name, then "Tap Milo".
+         No stars, nothing for the ladder. A wrong tap shows that friend's own name, so it teaches too.
+     ===================================================================== */
+  let meetScene = null, meet = null;
+  const MEET = { leo: ['wave', 'Leo is a boy.'], maya: ['wave', 'Maya is a girl.'], milo: ['sit', 'Milo is a cat.'], rex: ['wag', 'Rex is a dog.'], ollie: ['wave', 'Ollie is an owl.'] };
+  const meetPut = (who, x, y, s, act) => { const k = M.WHO[who].kind, o = { x, y, s, act }; const a = k === 'kid' ? meetScene.kid(who, o) : k === 'cat' ? meetScene.cat(o) : k === 'dog' ? meetScene.dog(o) : meetScene.owl(o); return a; };
+  function startMeet() {
+    stopTalk(); stopIdle(); gen++;
+    if (!meetScene) meetScene = ART.makeScene($('meetScene'), { aspect: 'xMidYMid meet' });
+    meetScene.start();
+    meet = { phase: 'see', i: 0, left: [], say: '', lock: false };
+    show('meetCard');
+    meetSee();
+  }
+  /* The ground is always at the bottom; the park goes on to the sides on a wide screen. Gives the width it shows. */
+  function meetView(minW, minH) {
+    const b = $('meetScene').getBoundingClientRect(), as = b.width && b.height ? b.width / b.height : 2, h = Math.max(minH, minW / as), w = h * as;
+    meetScene.svg.setAttribute('viewBox', `${400 - w / 2} ${400 - h} ${w} ${h}`);
+    return w;
+  }
+  function meetDots(n) { $('meetDots').innerHTML = M.ALL.map((w, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join(''); }
+  function meetSay(title, line) { $('meetTitle').textContent = title; $('meetLine').textContent = line; meet.say = title + ' ' + line; talk(meet.say); }
+  function meetSee() {
+    const who = M.ALL[meet.i], S = meetScene;
+    S.clear(); S.bg('park');
+    meetView(330, 285);
+    const a = meetPut(who, 400, 348, { kid: 1.15, cat: 1.5, dog: 1.3, owl: 1.7 }[M.WHO[who].kind], MEET[who][0]);
+    tagActor(S, a); $('meetTaps').hidden = true; $('meetNext').hidden = false; $('meetNext').textContent = 'Next';
+    meetDots(meet.i + 1);
+    meetSay(`This is ${M.WHO[who].t}.`, MEET[who][1]);
+  }
+  function meetNext() {
+    stopTalk();
+    if (meet.phase === 'done') { st.met = true; saveState(); hide('meetCard'); meetScene.stop(); meetScene.clear(); return nextPuzzle(); }
+    if (++meet.i < M.ALL.length) return meetSee();
+    // Now find them: everybody in a row, without tags
+    meet.phase = 'find'; meet.left = shuffle(M.ALL); meet.order = shuffle(M.ALL); meet.a = {};
+    const S = meetScene; S.clear(); S.bg('park');
+    const gap = meetView(640, 270) / 5;
+    meet.order.forEach((w, i) => { meet.a[w] = meetPut(w, 400 + (i - 2) * gap, 346, { kid: 0.95, cat: 0.92, dog: 0.74, owl: 1.05 }[M.WHO[w].kind], { cat: 'sit', dog: 'sit', kid: 'idle', owl: 'idle' }[M.WHO[w].kind]); });
+    $('meetTaps').innerHTML = meet.order.map((w, i) => `<button type="button" data-who="${w}" aria-label="Friend ${i + 1}"></button>`).join('');
+    $('meetTaps').hidden = false; $('meetNext').hidden = true;
+    meetAsk();
+  }
+  function meetAsk() { meetDots(M.ALL.length - meet.left.length); meet.miss = 0; meet.lock = false; meetSay(`Tap ${M.WHO[meet.left[0]].t}.`, ''); }
+  function meetGlow(who) { const b = document.querySelector(`#meetTaps [data-who="${who}"]`); if (b) b.classList.add('hint'); }
+  async function meetTap(who) {
+    if (!meet || meet.phase !== 'find' || meet.lock) return;
+    const want = meet.left[0], a = meet.a[who], name = M.WHO[who].t;
+    tagActor(meetScene, a);
+    if (who !== want) {
+      ART.sound('soft'); meet.miss++;
+      $('meetLine').textContent = `That is ${name}. Find ${M.WHO[want].t}.`; stopTalk(); talk($('meetLine').textContent);
+      if (meet.miss >= 2 || meet.order.filter((w) => !meet.a[w].tag).length === 0) meetGlow(want);
+      return;
+    }
+    meet.lock = true;
+    document.querySelectorAll('#meetTaps .hint').forEach((b) => b.classList.remove('hint'));
+    ART.sound('yay');
+    a.act({ kid: 'cheer', cat: 'purr', dog: 'sit', owl: 'happy' }[M.WHO[who].kind]);
+    $('meetTitle').textContent = `Yes! ${name}.`; $('meetLine').textContent = '';
+    meet.left.shift();
+    stopTalk(); await talk(`Yes! ${name}.`); await wait(500);
+    if (!meet || meet.phase !== 'find' || !$('meetCard').classList.contains('show')) return;
+    if (['leo', 'maya', 'ollie'].includes(who)) a.act('idle');
+    if (meet.left.length) return meetAsk();
+    meet.phase = 'done'; meetDots(5); $('meetTaps').hidden = true; $('meetNext').hidden = false; $('meetNext').textContent = 'Let’s build sentences';
+    meetSay('You know everyone! 🎉', '');
   }
 
   /* =====================================================================
@@ -1549,6 +1651,7 @@
     $('gpStages').innerHTML = g.stages.map((x) => `<button type="button" class="btn-tool" data-stage="${x.n}"${x.current ? ' aria-current="true"' : ''}>${x.n}. ${esc(x.name)}</button>`).join('');
     $('gpVoice').textContent = 'Voice: ' + (voiceOn() ? 'on' : 'off');
     $('gpSounds').textContent = 'Sounds: ' + (soundsOn() ? 'on' : 'off');
+    $('gpTags').textContent = 'Name tags: ' + TAGS[st.tags];
     $('gpSkills').innerHTML = g.skills.map((k) => `<li><b>${esc(k.name)}:</b> ${fmt(k.f, k.t)}</li>`).join('');
     $('gpBuilt').innerHTML = st.built.length ? st.built.slice(-14).reverse().map((b) => `<li>${esc(b.t)} ${b.ok ? '⭐' : '<span class="small">(after a try)</span>'}</li>`).join('') : '<li>None yet.</li>';
     $('gpReset').textContent = 'Start again from stage 1';
@@ -1559,7 +1662,7 @@
     $('soundIco').textContent = on ? '🔔' : '🔕';
     $('soundText').textContent = on ? 'Sound on' : 'Sound off';
   }
-  function hideCards() { ['newCard', 'endCard', 'expertCard', 'startCard'].forEach(hide); clearTimeout(newCardTimer); }
+  function hideCards() { ['newCard', 'endCard', 'expertCard', 'startCard', 'meetCard'].forEach(hide); clearTimeout(newCardTimer); if (meetScene) { meetScene.stop(); meetScene.clear(); } }
   function measureBar() {
     const h = $('topbar').getBoundingClientRect().bottom;
     document.documentElement.style.setProperty('--bar-h', Math.max(0, Math.round(h)) + 'px');
@@ -1615,11 +1718,15 @@
     $('startBtn').addEventListener('click', () => {
       hide('startCard');
       ART.sound('magic');
-      if (startScene) startScene.stop();
+      leaveStart();
       started = true;
-      nextPuzzle();
+      if (!st.met && ladder.stage <= TAG_STAGES) startMeet(); else nextPuzzle();
     });
-    $('startFree').addEventListener('click', () => { hide('startCard'); ART.sound('magic'); if (startScene) startScene.stop(); started = true; startFree(false); });
+    $('startFree').addEventListener('click', () => { hide('startCard'); ART.sound('magic'); leaveStart(); started = true; startFree(false); });
+    $('startMeet').addEventListener('click', () => { hide('startCard'); ART.sound('magic'); leaveStart(); started = true; startMeet(); });
+    $('meetNext').addEventListener('click', meetNext);
+    $('meetTaps').addEventListener('click', (e) => { const b = e.target.closest('[data-who]'); if (b) meetTap(b.dataset.who); });
+    $('meetHear').addEventListener('click', () => { stopTalk(); talk(meet.say); });
     $('endFree').addEventListener('click', () => { hide('endCard'); stopTalk(); sittingBuilt = []; startFree(false); });
     $('watchBtn').addEventListener('click', startDemoFromCard);
     $('keepBtn').addEventListener('click', () => { hide('endCard'); stopTalk(); sittingBuilt = []; nextPuzzle(); });
@@ -1648,6 +1755,7 @@
     $('gpShow').addEventListener('click', () => { hide('gpCard'); stopDemo(); hideCards(); started = true; showNewKind(ladder.stage, 'again'); });
     $('gpVoice').addEventListener('click', () => { setting('readAloud', !voiceOn()); if (!voiceOn()) stopTalk(); renderGrownups(); updateSoundBtn(); });
     $('gpSounds').addEventListener('click', () => { setting('sounds', !soundsOn()); renderGrownups(); updateSoundBtn(); });
+    $('gpTags').addEventListener('click', () => { const k = Object.keys(TAGS); st.tags = k[(k.indexOf(st.tags) + 1) % k.length]; saveState(); renderGrownups(); if (P && P.scene && P.scene.setup && !P.pics) buildScene(P.scene); });
     $('gpReset').addEventListener('click', () => {
       if (!resetArmed) { resetArmed = true; $('gpReset').textContent = 'Tap again to start from stage 1'; return; }
       st.recent = []; st.keys = []; st.kinds = []; freeDone = false;
@@ -1668,6 +1776,8 @@
      13. START
      ===================================================================== */
   let startScene = null;
+  // Emptied as well as stopped: a hidden picture would keep the sky's colours that the next picture needs
+  function leaveStart() { if (startScene) { startScene.stop(); startScene.clear(); } }
   function init() {
     ART.setSoundCheck(soundsOn);
     SC = ART.makeScene($('scene'));
@@ -1681,12 +1791,14 @@
     startScene = ART.makeScene($('startScene'), { aspect: 'xMidYMax slice' });
     startScene.bg('park');
     startScene.kid('leo', { x: 235, y: 372, s: 0.86, act: 'wave' });
-    startScene.kid('maya', { x: 345, y: 372, s: 0.86, act: 'jump' });
+    startScene.kid('maya', { x: 345, y: 372, s: 0.86, act: 'dance' });
     startScene.cat({ x: 448, y: 374, s: 0.78, act: 'sit' });
     startScene.dog({ x: 572, y: 376, s: 0.76, act: 'wag', flip: true });
     const ow = startScene.owl({ x: 646, y: 250, s: 0.5, act: 'fly', noShadow: true });
     ow.path = (t, a) => { const w = ART.REDUCED ? 0.5 : t * Math.PI * 2 / 8; a.x = 646 + 38 * Math.sin(w); a.y = 250 + 14 * Math.sin(2 * w); a.rot = 9 * Math.cos(w); };
+    startScene.actors.forEach((a) => tagActor(startScene, a));
     SC.bg('plain');
+    $('startMeet').hidden = !st.met;
     $('startFree').hidden = ladder.stage < 2;
     show('startCard');
   }
@@ -1698,6 +1810,7 @@
     RULES, STAGES, SCENES, SID, SNUM, saveState, loadState: () => makeLadder(), makePuzzle, startPuzzle, nextPuzzle, play,
     moveToStage: (n) => ladder.moveTo(n), runDemo, showEnd, showNewKind, startFree, onFree, reopenFree, get F() { return F; }, freeCards, freeText, onCard, onPick, onTok, FORM, POOL, scenesFor, questionsFor, lookAlikes, rightCard, slotQuestion,
     set fast(v) { FAST = !!v; }, get fast() { return FAST; },
+    startMeet, meetTap, meetNext, get meet() { return meet; }, tagsOn,
     stopDemo, hideCards, parse, words, qWords
   };
 

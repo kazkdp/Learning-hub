@@ -56,7 +56,7 @@
     yawn: { t: 'yawning', act: { kid: 'yawn' } },
     sneeze: { t: 'sneezing', act: { kid: 'sneeze' } },
     skip: { t: 'skipping', act: { kid: 'skip' } },
-    sit: { t: 'sitting', act: same(['kid', 'cat', 'dog'], 'sit'), stool: true },
+    sit: { t: 'sitting', act: { kid: 'sitSide', cat: 'sit', dog: 'sit' }, chair: true },
     sleep: { t: 'sleeping', act: same(['cat', 'dog', 'owl'], 'sleep') },
     bark: { t: 'barking', act: { dog: 'bark' } },
     hoot: { t: 'hooting', act: { owl: 'hoot' } },
@@ -65,13 +65,13 @@
   const canAct = (who, a) => !!(ACT[a] && ACT[a].act[WHO[who].kind]);
   function doAct(S, who, a, x, y, o) {
     const A = ACT[a], kind = WHO[who].kind;
-    if (A.stool && kind === 'kid') S.thing('stool', { x, y, s: 1.7 });
+    if (A.chair && kind === 'kid') S.thing('chairSide', { x, y, s: 1.1 });
     return put(S, who, A.act[kind], x, y - (A.up || 0), Object.assign(A.up ? { noShadow: true } : {}, o || {}));
   }
 
   /* ---------- Doing something TO something ---------- */
-  const hold = (prop, rot) => (S, who, x, y) => put(S, who, 'hold', x, y, { hold: { R: { prop, rot: rot || 0, s: 1.6, dx: 4, roles: ['what'] } } });
-  const pointAt = (thing, o) => (S, who, x, y) => { put(S, who, 'point', x - 90, y); S.thing(thing, Object.assign({ x: x + 90, y: y - 210, s: 1, roles: ['what'] }, o || {})); };
+  const hold = (prop, rot, size) => (S, who, x, y) => put(S, who, 'hold', x, y, { hold: { R: { prop, rot: rot || 0, s: size || 1.9, roles: ['what'] } } });
+  const pointAt = (thing, o) => (S, who, x, y) => { const k = put(S, who, 'point', x - 75, y); k.aim = { x: x + 75, y: y - 175 }; S.thing(thing, Object.assign({ x: x + 85, y: y - 175, s: 1, roles: ['what'] }, o || {})); };
   const DO = [
     { key: 'eat', y: 'is eating', who: KIDS, alone: true, what: {
       'an apple': (S, w, x, y) => put(S, w, 'eat', x, y, { hold: { R: { prop: 'apple', roles: ['what'] } } }),
@@ -84,21 +84,21 @@
     { key: 'read', y: 'is reading', who: ['leo', 'maya', 'ollie'], alone: true, what: {
       'a book': (S, w, x, y) => {
         if (w === 'ollie') return put(S, w, 'read', x, y, { hold: { prop: 'bookOpen', roles: ['what'] } });
-        S.thing('stool', { x, y, s: 1.7 }); const k = put(S, w, 'read', x, y); S.thing('book', { x, y: y - 62, s: 0.9, act: 'read', roles: ['what'] }); return k;
+        S.thing('armchair', { x, y, s: 1.1 }); const k = put(S, w, 'read', x, y); S.thing('book', { x, y: y - 62, s: 0.9, act: 'read', roles: ['what'] }); return k;
       } } },
-    { key: 'kick', y: 'is kicking', who: KIDS, where: OUTSIDE, wide: true, what: {
+    { key: 'kick', y: 'is kicking', who: KIDS, where: OUTSIDE, wide: [190, 680, 140, 368], what: {
       'a ball': (S, w, x, y) => { const k = put(S, w, 'kick', x - 140, y); S.thing('ball', { x: x - 90, y, act: 'kicked', roles: ['what'] }); k.onKick = () => ART.sound('pop'); return k; } } },
     { key: 'dig', y: 'is digging', who: ['leo', 'maya', 'rex'], where: ['garden', 'park', 'beach', 'forest', 'snow'], alone: true, what: {
       'a hole': (S, w, x, y) => {
         if (w === 'rex') { S.thing('hole', { x: x + 66, y: y + 6, s: 0.75, roles: ['what'] }); return put(S, w, 'dig', x, y + 2); }
-        S.thing('hole', { x: x + 90, y: y + 6, roles: ['what'] }); return put(S, w, 'dig', x, y, { hold: { R: { prop: 'spade', rot: -20 } } });
+        S.thing('hole', { x: x + 74, y: y + 6, roles: ['what'] }); return put(S, w, 'dig', x, y, { hold: { R: { prop: 'spade' } } });
       } } },
-    { key: 'blow', y: 'is blowing', who: KIDS, what: { bubbles: (S, w, x, y) => put(S, w, 'blowBubbles', x, y, { hold: { R: { prop: 'wand', rot: 15, roles: ['what'] } } }) } },
-    { key: 'kite', y: 'is flying', who: KIDS, where: OUTSIDE, wide: true, what: {
+    { key: 'blow', y: 'is blowing', who: KIDS, what: { bubbles: (S, w, x, y) => put(S, w, 'blowBubbles', x, y, { hold: { R: { prop: 'wand', s: 1.2, roles: ['what'] } } }) } },
+    { key: 'kite', y: 'is flying', who: KIDS, where: OUTSIDE, wide: [220, 650, 30, 368], what: {
       'a kite': (S, w, x, y) => { const k = put(S, w, 'kite', x - 100, y), t = S.thing('kite', { x: x + 160, y: 90, s: 0.9, roles: ['what'] }); C.stringTo(S, k, t); return k; } } },
     { key: 'hold', y: 'is holding', who: KIDS, what: {
-      'an apple': hold('apple'), 'a banana': hold('banana'), 'a spoon': hold('spoon', 180), 'a bone': hold('bone'), 'a cup': hold('cup', 180),
-      'a paintbrush': hold('brush', 180), 'a toothbrush': hold('toothbrush', 180), 'an umbrella': (S, w, x, y) => put(S, w, 'umbrella', x, y, { hold: { R: { prop: 'umbrella', rot: 132, roles: ['what'] } } }) } },
+      'an apple': hold('apple', 0, 1.25), 'a banana': hold('banana', 0, 1.35), 'a spoon': hold('spoon'), 'a bone': hold('bone', 0, 1.7), 'a cup': hold('cup', 180, 1.2),
+      'a paintbrush': hold('brush'), 'a toothbrush': hold('toothbrush', -90), 'an umbrella': (S, w, x, y) => put(S, w, 'umbrella', x, y, { hold: { R: { prop: 'umbrella', rot: 132, roles: ['what'] } } }) } },
     { key: 'point', y: 'is pointing at', who: ['leo', 'maya', 'ollie'], what: {
       'a bird': pointAt('bird', { act: 'hop', s: 1.5 }), 'a butterfly': pointAt('butterfly', { s: 1.3 }), 'a bee': pointAt('bee', { s: 1.4 }),
       'a spider': pointAt('spider', { s: 1.7 }) } },
@@ -119,7 +119,7 @@
     const doing = D ? D.y : 'is ' + ACT[act].t, base = `o ${W.t}|y ${doing}${what ? '|g ' + what : ''}`;
     const s = { id: ['m', who, act, what ? slug(what) : '', where || ''].filter(Boolean).join('-'), key: act + (what || ''), bg: where || 'garden', make: { who, act, what: what || '', where: where || 'garden' },
       setup: (S) => { if (D) D.what[what](S, who, P.x, P.y); else doAct(S, who, act, P.x, P.y); } };
-    if (D && D.wide) s.wide = true;
+    if (D && D.wide) s.wide = D.wide;
     if (what) s.b = base; else s.a = base;
     if (D && D.alone) s.a = `o ${W.t}|y ${doing}`;
     if (act === 'fly') s.also = ['in the sky', 'in the tree'];
@@ -162,7 +162,7 @@
     'reading to': { who: ['leo', 'maya', 'ollie'], whom: ALL, set: (S, a, b, P) => { DOKEY.read.what['a book'](S, a, 300, P.y); S.actors.forEach((x) => { if (x.roles.includes('what')) { x.roles = []; x.g.removeAttribute('data-role'); } }); put(S, b, still(b), 520, P.y, Object.assign({ roles: ['what'] }, facing(b))); } },
     'jumping over': { who: ['leo', 'maya', 'milo', 'rex'], whom: ['milo', 'rex', 'ollie'], set: (S, a, b, P) => {
       put(S, b, 'sleep', 420, P.y + 12, { s: b === 'milo' ? 0.85 : 0.8, roles: ['what'] });
-      const A = put(S, a, runAct(a), 420, P.y - 120, { s: SIZE[WHO[a].kind] * 0.85, noShadow: true, layer: 'front' });
+      const A = put(S, a, WHO[a].kind === 'kid' ? 'leap' : runAct(a), 420, P.y - 120, { s: SIZE[WHO[a].kind] * 0.85, noShadow: true, layer: 'front' });
       A.path = (t) => { const p = RM ? 0.5 : (t % 2.8) / 2.8, go = Math.min(1, p / 0.62); A.x = 230 + 380 * go; A.y = P.y - 150 * Math.sin(Math.PI * go); A.opacity = p > 0.9 ? 1 - (p - 0.9) * 10 : p < 0.06 ? p / 0.06 : 1; };
     } }
   };
@@ -196,7 +196,7 @@
           else if (obj === 'table') S.thing('table', { x: 400, y: 356, s: 1.4 });
           else if (obj === 'chair') S.thing('chair', { x: 400, y: 356, s: prep === 'under' ? 2 : 1.6 });
           else S.thing('tree', { x: 470, y: 332, s: 1.15 });
-          if (f === 'under tree' && WHO[who].kind === 'kid') S.thing('stool', { x: v[0], y: v[1], s: 1.4 });
+          if (f === 'under tree' && WHO[who].kind === 'kid') S.thing('log', { x: v[0], y: v[1] });
           put(S, who, v[3], v[0], v[1], { s: v[2], noShadow: prep !== 'under' });
           if (obj === 'box' && prep === 'in') S.thing('boxFront', { x: 404, y: 354, s: WHO[who].kind === 'cat' ? 1.45 : 1.7 });
         } }));
