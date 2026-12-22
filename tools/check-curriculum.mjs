@@ -128,11 +128,13 @@ for (const [act, g] of Object.entries(Curriculum.GAMES)) {
       problems.push(`${act}: ladder game missing stageSource in kit/curriculum.js`);
       continue;
     }
-    if (!existsSync(g.stageSource)) {
-      problems.push(`${act}: stageSource "${g.stageSource}" does not exist`);
+    const sources = [].concat(g.stageSource);               // one file, or a list when a game keeps its stages in several
+    const missing = sources.find((f) => !existsSync(f));
+    if (missing) {
+      problems.push(`${act}: stageSource "${missing}" does not exist`);
       continue;
     }
-    const sourceIds = extractStageIds(g.stageSource);
+    const sourceIds = sources.flatMap((f) => extractStageIds(f) || []);
     const manifestIds = (g.stages || []).map((s) => s.id);
     if (!sourceIds || !sourceIds.length) {
       problems.push(`${act}: could not parse stage IDs from ${g.stageSource}`);

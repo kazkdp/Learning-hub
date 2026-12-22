@@ -1075,7 +1075,7 @@
       section: 'Maths',
       pathway: 'maths-measure-data',
       kind: 'ladder',
-      stageSource: 'maths/coins-data.js',
+      stageSource: ['maths/coins-data.js', 'maths/uk-coins/trip-data.js'],
       range: ['eyfs', 'y6'],
       aet: ['aet-indep', 'aet-pfa'],
       feedsInto: [],
@@ -1111,7 +1111,10 @@
         { id: 'change', name: 'Give the right change', skill: 'Giving change', band: 'y3', ukCode: 'DfE-Y3-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: true, branch: 'coin-change', homeTip: 'Count UP from the price to the coin paid (35p to 50p: 5p makes 40p, 10p makes 50p, so 15p).' },
         { id: 'add-prices', name: 'Add the prices', skill: 'Adding prices', band: 'y4', ukCode: 'DfE-Y4-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: true, branch: 'coin-real', homeTip: 'Pick two things in the shop and add the prices before you get to the till. Check the receipt.' },
         { id: 'change-note', name: 'Change from a note', skill: 'Giving change', band: 'y4', ukCode: 'DfE-Y4-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: true, branch: 'coin-change', encompasses: ['change'], homeTip: 'Let him pay with a £5 note and work out the change by counting up while you wait.' },
-        { id: 'percent-off', name: 'Money off in a sale', skill: 'Money off', band: 'y6', ukCode: 'DfE-Y6-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: true, branch: 'coin-real', homeTip: 'Find a sale sign and work out the new price together. Start with 50% off.' }
+        { id: 'percent-off', name: 'Money off in a sale', skill: 'Money off', band: 'y6', ukCode: 'DfE-Y6-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: true, branch: 'coin-real', homeTip: 'Find a sale sign and work out the new price together. Start with 50% off.' },
+        { id: 'trip-one', name: 'Go shopping', skill: 'Going shopping', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: 'trip', branch: 'coin-trip', homeTip: 'Give him a picture list with one thing on it and a few pound coins. Let him find it, pay, and carry it home.' },
+        { id: 'trip-pence', name: 'Shop with pounds and pence', skill: 'Going shopping', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: 'trip', branch: 'coin-trip', homeTip: 'Ask him to buy one thing with a price like £2.40. He gives the next pound and takes his change and receipt.' },
+        { id: 'trip-three', name: 'Shop for more things', skill: 'Going shopping', band: 'y4', ukCode: 'DfE-Y4-M-Coin', aet: ['aet-indep', 'aet-pfa'], side: 'trip', branch: 'coin-trip', homeTip: 'Write a list of three things. He adds the prices on a phone calculator before you get to the till, then checks the receipt.' }
       ]
     },
 
@@ -1176,7 +1179,8 @@
 
   // A stage on a side path: passed once that path's own ladder has gone past it. Its place is saved under the page's "sums".
   function sidePassed(manifest, prog, stageId) {
-    var at = prog && prog.sums, ids = manifest.stages.filter(function (s) { return s.side; }).map(function (s) { return s.id; });
+    var path = (manifest.stages.filter(function (s) { return s.id === stageId; })[0] || {}).side;             // true = coin sums, 'trip' = shopping trips
+    var at = prog && prog[path === 'trip' ? 'trip' : 'sums'], ids = manifest.stages.filter(function (s) { return s.side === path; }).map(function (s) { return s.id; });
     return !!at && (!!at.expert || ids.indexOf(stageId) < ids.indexOf(String(at.sid || '')));
   }
 
@@ -1387,7 +1391,7 @@
         var first = Number(ps.f) || Number(m.f) || (skFallback && singleSkill ? skFallback.f : 0);
         var recent = Array.isArray(m.recent) && m.recent.length ? m.recent.slice(-10)
           : (skFallback && singleSkill ? skFallback.recent.slice(-10) : []);
-        // side: true = a stage of a side path (UK Coins' coin sums): done when that path's own place is past it
+        // side = a stage of a side path (UK Coins' coin sums, and its shopping trips): done when that path's own place is past it
         var passed = stDef.side ? sidePassed(manifest, prog, stDef.id)
           : !!(prog && (prog.expert || n < currentStageNum) && skippedIds.indexOf(stDef.id) < 0);
         var isCurrent = !!(prog && (stDef.id === currentStageId || (!hasMatchingSid && n === currentStageNum)));
@@ -2972,7 +2976,7 @@
   }
 
   var api = {
-    version: 34,
+    version: 35,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
