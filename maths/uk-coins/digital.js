@@ -78,7 +78,7 @@
       },
       // S.done = the weeks he has saved
       save(it) {
-        const have = it.from + S.done * 100, n = it.price / 100, week = S.done + 1;
+        const have = it.from + S.done * 100, n = it.price / 100, week = have / 100 + 1;
         scene.innerHTML = `<div class="jars n2 saving"><div class="buy">${A.thing(it.item, 'forsale')}${A.tag(it.price)}</div>${jar({ from: have, see: 0, name: 'My bank', cls: 'one', id: 'me' })}</div><div class="sdots">${Array(n).fill(0).map((_, i) => `<i class="${i < have / 100 ? 'on' : ''}"></i>`).join('')}</div>`;
         scene.querySelector('.mjar').setAttribute('data-drop', '');
         tray.innerHTML = S.solved ? '' : `<div class="purse own"><span class="week">Week ${week}</span><div class="purse-coins">${G.coinBtn(100, 'week', { drag: 1, label: 'Save £1' })}</div>${G.checkBtn('Buy it').replace('data-act="check"', 'data-act="buyit"')}</div>`;
