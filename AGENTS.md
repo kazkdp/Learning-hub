@@ -53,7 +53,7 @@ Pull from GitHub into AI Studio before every editing session. If the sync shows 
 | Game | Its files |
 |---|---|
 | Addition · Taking Away · More or Less | `maths/addition.html`, `maths/addition/` · `maths/subtraction.html`, `maths/subtraction/` · `maths/more-or-less.html`, `maths/more-or-less/` |
-| Place Value & Bar Models | `maths/place-value.html`, `maths/place-value-data.js` |
+| Place Value & Bar Models | `maths/place-value.html`, `maths/place-value-data.js`, `maths/place-value/` |
 | Calculator Studio | `maths/calculator.html`, `maths/calculator/` |
 | UK Coins & Shopping | `maths/uk-coins.html`, `maths/coins-data.js`, `maths/uk-coins/` |
 | Time Studio | `maths/time-studio.html`, `maths/time/` |

@@ -32,7 +32,7 @@ The key is a Google Cloud key that Kas saved in the project's cloud environment 
 
 ## The new "Watch me"
 
-The rules are in `RULES.md` §5. Whoever has the paper hand has the turn: the curtains close, Ollie does one example on a dimmed stage, and the hand then goes to the child. It is built once, in `kit/turn.js`; apps with `kit/coach.js` switch it on with `turn: { curtain, top }` in the app's own colours. `maths/addition.html` is the example to copy (`runDemo`, `yourTurn`, `showMeAgain`).
+The rules are in `RULES.md` §5. Whoever has the paper hand has the turn: the curtains close, Ollie does one example on a dimmed stage, and the hand then goes to the child. It is built once, in `kit/turn.js`; apps with `kit/coach.js` switch it on with `turn: { curtain, top }` in the app's own colours (example: `maths/addition.html`); apps with their own code use `Turn.show()` (example: `maths/place-value.html`, `DEMOS`, `runDemo`, `yourTurn`, `showMeAgain`).
 
 - Ollie talks about himself ("I count the balls."), in short lines. Never "Tap…" or a question to the child while he has the hand.
 - The card says "Here's a new puzzle." and no more; its text is there to read.
@@ -44,7 +44,7 @@ The rules are in `RULES.md` §5. Whoever has the paper hand has the turn: the cu
 | Addition | yes | yes |
 | Taking Away | yes | yes |
 | More or Less | yes | yes |
-| Place Value & Bar Models | no | no |
+| Place Value & Bar Models | yes | yes |
 | Patterns | no | no |
 | Tallies and Bar Charts | no | no |
 | Calculator Studio | no | no |
