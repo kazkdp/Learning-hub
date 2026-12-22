@@ -440,7 +440,9 @@
   function hasVoiceClip(text) { return !!lookupVoiceEntry(text); }
 
   if (typeof document !== 'undefined' && typeof fetch === 'function') {
-    loadVoicePack(kitBaseUrl ? (kitBaseUrl + '/audio') : url('kit/audio'));
+    // Apps whose every line is recorded in Ollie's own voice say so with <html data-voice="ollie">; the others keep the older voice.
+    var packDir = document.documentElement.getAttribute('data-voice') === 'ollie' ? '/audio/ollie' : '/audio';
+    loadVoicePack((kitBaseUrl || url('kit')) + packDir);
   }
 
   var lastUtterance = null;   // kept so Chrome doesn't drop it before it finishes

@@ -28,7 +28,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 async function chirp(text) {
   const res = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
     method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({ input: { text }, voice: { languageCode: 'en-GB', name: list.voice },
+    body: JSON.stringify({ input: { text: /[.!?]$/.test(text) ? text : text[0].toUpperCase() + text.slice(1) + '.' }, voice: { languageCode: 'en-GB', name: list.voice },
       audioConfig: { audioEncoding: 'LINEAR16', sampleRateHertz: RATE, speakingRate: list.rate || 0.92 } }) });
   const body = await res.text();
   if (!res.ok) throw new Error(res.status + ' ' + body.slice(0, 200));
@@ -56,16 +56,16 @@ async function record(text, model) {
   if (out.status) throw new Error(String(out.stderr));
   return out.stdout;
 }
-const lengthOk = (text, pcm) => { const s = pcm.length / 2 / RATE, n = norm(text).length; return s > 0.25 + n / 26 && s < 1.6 + n / 7; };
+const lengthOk = (text, pcm) => { const s = pcm.length / 2 / RATE, n = norm(text).length; return s > 0.18 + n / 32 && s < 1.6 + n / 7; };
 
 const failed = [];
-for (const text of list.lines) {
-  if (fs.existsSync(file(text))) continue;
+async function bake(text) {
+  if (fs.existsSync(file(text))) return;
   let ok = false;
   for (let i = 0; i < 6 && !ok; i++) {
     try {
       const pcm = await record(text, MODELS[i % 2]);
-      if (!lengthOk(text, pcm)) { console.log('  wrong length, again:', text); continue; }
+      if (!lengthOk(text, pcm)) { console.log('  wrong length (' + (pcm.length / 2 / RATE).toFixed(2) + 's), again:', text); continue; }
       fs.writeFileSync(file(text), pcm); ok = true; console.log('recorded', (pcm.length / 2 / RATE).toFixed(2) + 's', text);
     } catch (e) {
       if (/spending cap/i.test(e.message)) { console.error('The Google project has reached its monthly spending cap: raise it in Google AI Studio, then run this again.'); process.exit(1); }
@@ -75,13 +75,25 @@ for (const text of list.lines) {
     }
   }
   if (!ok) failed.push(text);
-  await wait(400);
+  if (!CHIRP) await wait(400);
 }
+const todo = [...list.lines];
+await Promise.all(Array.from({ length: CHIRP ? 5 : 1 }, async () => { while (todo.length) await bake(todo.shift()); }));   // Chirp takes five at a time
 if (failed.length) { console.error('Not recorded:', failed); process.exit(1); }
 
-const gap = Buffer.alloc(Math.round(RATE * 0.25) * 2), chunks = [gap], sprites = {};
-let at = gap.length;
-for (const text of list.lines) { const pcm = fs.readFileSync(file(text)); sprites[norm(text)] = [0, +(at / 2 / RATE).toFixed(3), +(pcm.length / 2 / RATE).toFixed(3)]; chunks.push(pcm, gap); at += pcm.length + gap.length; }
-execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', String(RATE), '-ac', '1', '-i', 'pipe:0', '-b:a', '64k', path.join(list.out, 'pack-0.mp3')], { input: Buffer.concat(chunks) });
-fs.writeFileSync(path.join(list.out, 'manifest.json'), JSON.stringify({ v: 2, packs: ['pack-0.mp3'], sprites }, null, 1) + '\n');
-console.log(list.lines.length + ' lines, ' + Math.round(at / 2 / RATE) + ' seconds, in ' + list.out);
+// About a minute of speech to a file: a page unpacks a whole file the first time it needs a line from it.
+const gap = Buffer.alloc(Math.round(RATE * 0.25) * 2), packs = [], sprites = {};
+for (const text of list.lines) {
+  const pcm = fs.readFileSync(file(text));
+  if (!packs.length || packs.at(-1).at / 2 / RATE > 60) packs.push({ at: gap.length, chunks: [gap] });
+  const p = packs.at(-1);
+  sprites[norm(text)] = [packs.length - 1, +(p.at / 2 / RATE).toFixed(3), +(pcm.length / 2 / RATE).toFixed(3)];
+  p.chunks.push(pcm, gap); p.at += pcm.length + gap.length;
+}
+for (const f of fs.readdirSync(list.out)) if (/^pack-\d+\.mp3$/.test(f)) fs.unlinkSync(path.join(list.out, f));
+const names = packs.map((p, i) => {
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', String(RATE), '-ac', '1', '-i', 'pipe:0', '-b:a', '64k', path.join(list.out, `pack-${i}.mp3`)], { input: Buffer.concat(p.chunks) });
+  return `pack-${i}.mp3`;
+});
+fs.writeFileSync(path.join(list.out, 'manifest.json'), JSON.stringify({ v: 2, voice: list.voice || 'gemini-Kore', packs: names, sprites }) + '\n');
+console.log(list.lines.length + ' lines, ' + Math.round(packs.reduce((n, p) => n + p.at, 0) / 2 / RATE) + ' seconds, ' + names.length + ' files, in ' + list.out);
