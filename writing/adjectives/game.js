@@ -2075,12 +2075,12 @@
     try { Stars.done({ kind: 'sitting', fullSitting: true, targetSitting: sitTarget }); } catch (e) {}
     const n = sittingBuilt.length;
     $('endTitle').textContent = `That’s ${n} puzzle${n === 1 ? '' : 's'}! 🎉`;
-    $('endLine').textContent = 'Have a rest, or keep going.';
+    $('endLine').textContent = 'Shall we keep going?';
     $('realLifeTip').textContent = '👀 Try it around you: ' + pick(C.REAL_LIFE_PROMPTS);
     $('builtList').innerHTML = sittingBuilt.map((b, i) => `<button type="button" data-b="${i}">${esc(b.t)}<span class="st">${b.ok ? '⭐' : '✔'}</span></button>`).join('');
     show('endCard');
     owlAct('end', 'dance', 2600);
-    talk(`That’s ${n} puzzle${n === 1 ? '' : 's'}! Have a rest, or keep going.`, { who: owlHost('end') });
+    talk(`That’s ${n} puzzle${n === 1 ? '' : 's'}! Shall we keep going?`, { who: owlHost('end') });
     ladder.newSitting();
   }
 

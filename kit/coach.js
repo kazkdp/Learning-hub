@@ -20,7 +20,7 @@
      shell: '.app-shell',                  // the pretend finger moves inside this element
      voice: { rate: 0.95, pitch: 1.05 },   // optional
      onPause: () => { state.paused = true; },   // a card is showing
-     onStart, onTurn, onKeepGoing,         // the Start, Your turn and Keep going buttons (each starts the next item)
+     onStart, onTurn, onKeepGoing,         // the Start, Your turn and (on the end card) Next buttons (each starts the next item)
      canNext, onNext,                      // Enter/Space moves on only when canNext() is true
      onRestart,                            // a grown-up changed the stage or step: show a fresh item
      onShowHow,                            // "Show how to play" in the 👪 panel
@@ -132,19 +132,21 @@
     }
 
     // End of a sitting, or the Expert card (once)
-    function endCard(mode) {
+    function endCard(mode, title) {   // title: what he just finished, when it isn't a number of items
+      var said;
       hideBanner();
       if (mode === 'expert') {
         $('endTitle').textContent = (words.expert || 'Expert') + '! \u{1F3C6}';
-        $('endLine').textContent = (words.expertLine || 'You can do every kind.') + ' Keep going to stay sharp.';
-        say((words.expert || 'Expert') + '! ' + (words.expertLine || ''));
+        $('endLine').textContent = (words.expertLine || 'You can do every kind.') + ' Shall we keep going?';
+        said = (words.expert || 'Expert') + '! ' + (words.expertLine || '');
       } else {
         var n = L() && L().RULES ? L().RULES.sitting : 10;
-        $('endTitle').textContent = 'That’s ' + n + ' ' + (words.items || 'questions') + '! \u{1F389}';
-        $('endLine').textContent = 'Have a rest, or keep going.';
-        say('That’s ' + (n === 10 ? 'ten' : n) + ' ' + (words.items || 'questions') + '! Well done.');
+        $('endTitle').textContent = title || 'That’s ' + n + ' ' + (words.items || 'questions') + '! \u{1F389}';
+        $('endLine').textContent = 'Shall we keep going?';
+        said = title || 'That’s ' + (n === 10 ? 'ten' : n) + ' ' + (words.items || 'questions') + '! Well done.';
       }
       showCard('endCard');
+      speak(said).then(function () { if (cardShowing('endCard')) say('Shall we keep going?'); });
     }
     function endSitting() {
       var n = L() && L().RULES ? L().RULES.sitting : 10;

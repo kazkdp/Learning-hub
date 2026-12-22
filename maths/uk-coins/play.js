@@ -1,5 +1,5 @@
-/* UK Coins & Shopping – the money games (window.CoinPlay): three short games to play for fun with what he already knows.
-   Coin pairs (from the start) · Clear the tray (with Count coins to 20p) · Be the shopkeeper (with Give the next pound: is it enough pounds? With Pay the price: is it exact?).
+/* UK Coins & Shopping – the money games (window.CoinPlay): four short games to play for fun with what he already knows.
+   Coin pairs (from the start) · Clear the tray (with Count coins to 20p) · Be the shopkeeper (with Give the next pound: is it enough pounds? With Pay the price: is it exact?) · Check the receipt (with Pay for your basket).
    No stars, no score, no clock: they never touch the ladder. Each ends by itself with "Play again" and "Back". */
 (function () {
   'use strict';
@@ -9,7 +9,8 @@
   const GAMES = [
     { id: 'pairs', name: 'Coin pairs', line: 'Find two that match', from: 'match-coin', pic: () => A.coin(20) + A.coin(20) },
     { id: 'clear', name: 'Clear the tray', line: 'Make the same amount again and again', from: 'count-small', pic: () => A.pic('moneybox', 'tillpic') },
-    { id: 'shop', name: 'Be the shopkeeper', line: 'Check the money', from: 'next-pound', or: 'pay-exact', pic: () => A.pic('till', 'tillpic') }
+    { id: 'shop', name: 'Be the shopkeeper', line: 'Check the money', from: 'next-pound', or: 'pay-exact', pic: () => A.pic('till', 'tillpic') },
+    { id: 'slip', name: 'Check the receipt', line: 'Is one line wrong?', from: 'basket', pic: () => '<span class="receipt tiny"><b>Shop</b><span>milk<i>£2</i></span><span>bread<i>£1</i></span></span>' }
   ];
   function say(t) { $('playSay').textContent = t; X.say(t); }
   function open() {
@@ -18,7 +19,7 @@
     $('playMain').innerHTML = `<div class="pmenu">${GAMES.filter((g) => X.at(g.from) || (g.or && X.at(g.or))).map((g) => `<button type="button" class="pcard" data-game="${g.id}"><span class="ppic">${g.pic()}</span><b>${g.name}</b><small>${g.line}</small></button>`).join('')}</div>`;
   }
   function close() { live++; $('playroom').hidden = true; X.onClose(); }
-  function start(id) { live++; $('playTitle').textContent = GAMES.find((g) => g.id === id).name; ({ pairs, clear, shop })[id](); }
+  function start(id) { live++; $('playTitle').textContent = GAMES.find((g) => g.id === id).name; ({ pairs, clear, shop, slip })[id](); }
   function finish(id, words) {
     say(words);
     later(1500, () => { $('playMain').insertAdjacentHTML('beforeend', `<div class="pend"><button type="button" class="lh-btn lh-btn--primary big-btn" data-game="${id}">Play again</button><button type="button" class="lh-btn big-btn" data-back>Back</button></div>`); });
@@ -120,6 +121,33 @@
     later(2600, customer);
   }
 
+  /* ---------- 4. check the receipt: a thing he did not buy, a wrong price, or all right ---------- */
+  let R = null;
+  function slip() { R = { n: 0, kinds: ['extra', 'price', CD.pick(['ok', 'ok', 'extra', 'price'])] }; nextSlip(); }
+  function nextSlip() {
+    if (R.n >= 3) { finish('slip', 'You checked them all!'); return; }
+    const G = window.CoinTrip.GOODS, ids = CD.shuffle(Object.keys(G)).slice(0, 4), kind = R.kinds[R.n++], got = ids.slice(0, 3).map((id) => ({ id, price: 100 * CD.pick(G[id].pounds) }));
+    const lines = got.map((g) => Object.assign({}, g)); R.over = false; R.kind = kind; R.wrong = -1; R.misses = 0;
+    if (kind === 'extra') { R.wrong = CD.int(1, 3); lines.splice(R.wrong, 0, { id: ids[3], price: 100 * CD.pick(G[ids[3]].pounds) }); }
+    if (kind === 'price') { R.wrong = CD.int(0, 2); lines[R.wrong].price += 100 * CD.int(2, 4); }
+    $('playMain').innerHTML = `<div class="kshop"><div class="kdots">${[1, 2, 3].map((i) => `<i class="${i < R.n ? 'on' : (i === R.n ? 'now' : '')}"></i>`).join('')}</div><div class="slipgame"><div class="belt">${got.map((g) => `<span class="scanme">${A.thing(g.id)}${A.tag(g.price)}</span>`).join('')}</div>
+      <div class="receipt check"><b>Receipt</b>${lines.map((g, i) => `<button type="button" data-line="${i}">${G[g.id].name}<i>${fm(g.price)}</i></button>`).join('')}<strong>Total<i>${fm(sum(lines.map((g) => g.price)))}</i></strong></div></div>
+      <div class="choices"><button type="button" class="ans wide" data-line="-1">It is all right</button></div></div>`;
+    say('You bought these things. Tap the line that is wrong, or tap “It is all right”.');
+  }
+  function line(i, el) {
+    if (R.over) return;
+    if (i !== R.wrong) {
+      R.misses++;
+      if (i < 0) say('Look again. One line is wrong.'); else { el.classList.add('is-ok'); el.disabled = true; say('That line is right. Look at the others.'); }
+      if (R.misses > 1) document.querySelector(`#playMain [data-line="${R.wrong}"]`).classList.add('is-glow');
+      return;
+    }
+    R.over = true; el.classList.remove('is-glow'); el.classList.add('is-right'); X.clink(1300);
+    say({ extra: 'Yes. You did not buy that. Tell the shop.', price: 'Yes. The price is wrong. Tell the shop.', ok: 'Yes. It is all right.' }[R.kind]);
+    later(3200, nextSlip);
+  }
+
   function setup(x) {
     X = x;
     document.querySelectorAll('[data-play]').forEach((b) => b.addEventListener('click', open));
@@ -127,7 +155,7 @@
       const b = e.target.closest('button'); if (!b) return;
       const d = b.dataset;
       if (d.game) start(d.game); else if ('back' in d) { if ($('playMain').querySelector('.pmenu')) close(); else open(); }
-      else if (d.pair) turn(Number(d.pair), b); else if (d.clear) pickCoin(Number(d.clear), b); else if (d.till) till(d.till, b);
+      else if (d.pair) turn(Number(d.pair), b); else if (d.clear) pickCoin(Number(d.clear), b); else if (d.till) till(d.till, b); else if (d.line) line(Number(d.line), b);
     });
   }
   window.CoinPlay = { setup, open, start };

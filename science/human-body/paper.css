@@ -327,3 +327,4 @@ body[data-calm="true"] .gap-goes { animation: none; }
 }
 .th-say, .th-tag, .th-word, .th-turn, .life-name { font-family: var(--read); }
 .look-row { padding: 0 8px; box-sizing: border-box; }   /* room for the ring round a chosen picture */
+.end-choice a.big-btn.lh-btn { background: var(--card); color: var(--ink); --card-edge: var(--edge); }   /* Home is the quiet one, Next the green one */

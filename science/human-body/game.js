@@ -370,7 +370,7 @@
   function partDone() {
     const to = moveOn();
     if (TOP === ALL.length && !to) { coach.endCard('expert'); return; }
-    const line = to ? 'Next: ' + CHAPTERS[to.ch].title + '.' : 'You can keep going to stay sharp.';
+    const line = (to ? 'Next: ' + CHAPTERS[to.ch].title + '. ' : '') + 'Shall we keep going?';
     coach.hideBanner();
     $('endTitle').textContent = 'You finished this part! \u{1F3C6}';
     $('endLine').textContent = line;

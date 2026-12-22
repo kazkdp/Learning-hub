@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit/kit.css?v=10">
-<link rel="stylesheet" href="../kit/topbar.css?v=1">
+<link rel="stylesheet" href="../kit/topbar.css?v=2">
 <link rel="stylesheet" href="../kit/turn.css?v=4">
 <style>
   /* ============================================================
@@ -530,11 +530,11 @@
       <div class="summary-card">
         <div class="trophy" aria-hidden="true">🎉</div>
         <h2 id="summary-title">That's 5 rounds! 🎉</h2>
-        <p class="note-line" id="summary-text">Have a rest, or keep going.</p>
+        <p class="note-line" id="summary-text">Shall we keep going?</p>
         <p class="summary-stars"><b id="summary-stars">⭐ 0</b><span id="summary-stars-word">stars today</span></p>
         <div class="summary-actions">
-          <button type="button" class="btn-primary" id="again-btn">Keep going</button>
-          <a class="btn-secondary" href="../my-stars.html">⭐ My Stars</a>
+          <a class="btn-secondary" href="../index.html">🏠 Home</a>
+          <button type="button" class="btn-primary" id="again-btn">Next</button>
         </div>
       </div>
     </section>
@@ -559,7 +559,10 @@
       <h2 id="tcardTitle"></h2>
       <p id="tcardLine"></p>
       <p class="small" id="tcardSmall"></p>
-      <button type="button" class="btn-primary" id="tcardBtn">Start</button>
+      <div id="tcardBtns">
+        <a class="btn-secondary" id="tcardHome" href="../index.html">🏠 Home</a>
+        <button type="button" class="btn-primary" id="tcardBtn">Start</button>
+      </div>
     </div>
   </div>
   <dialog class="grown" id="grownups" aria-labelledby="grown-title">
@@ -574,9 +577,9 @@
 <script src="../kit/stars.js"></script>
 <script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
 <script src="../kit/hub-core.js?v=7"></script>
-<script src="../kit/kit.js?v=25"></script>
+<script src="../kit/kit.js?v=26"></script>
 <script src="../kit/turn.js?v=3"></script>
-<script src="../kit/curriculum.js?v=37"></script>
+<script src="../kit/curriculum.js?v=38"></script>
 <script src="../kit/guard.js?v=1"></script>
 <script src="../kit/ladder.js?v=7"></script>
 <script src="../kit/ollie.js?v=2"></script>
@@ -1773,12 +1776,13 @@
     $('#summary').hidden = false;
     renderSummary();
     $('#again-btn').focus();
+    speak('Shall we keep going?');
   }
 
   function renderSummary() {
     const ses = S.session;
     $('#summary-title').textContent = `That's ${plural(ses.rounds, 'round', 'rounds')}! 🎉`;
-    $('#summary-text').textContent = 'Have a rest, or keep going.';
+    $('#summary-text').textContent = 'Shall we keep going?';
     $('#summary-stars').textContent = `⭐ ${ses.earned}`;
     $('#summary-stars-word').textContent = ses.earned === 1 ? 'star today' : 'stars today';
   }
@@ -2085,6 +2089,8 @@
     btn.hidden = !o.button;
     btn.textContent = o.button || '';
     btn.onclick = () => { hideCard(); o.onGo(); };
+    $('#tcardHome').style.display = o.home ? '' : 'none';
+    $('#tcardBtns').className = o.home ? 'end-choice' : '';
     cardWrap.hidden = false;
     if (o.auto) cardTimer = setTimeout(() => { hideCard(); o.onGo(); }, o.auto);
     else btn.focus();
@@ -2099,7 +2105,7 @@
     const plan = ladder.next();
     if (plan.card === 'end') { ladder.newSitting(); nextItem(); return; }   // the game ends its own sittings
     if (plan.card === 'expert') {
-      showCard({ title: 'Tallies expert! 🏆', line: 'You can do every kind of tally chart and bar chart.', button: 'Keep going', onGo: nextItem });
+      showCard({ title: 'Tallies expert! 🏆', line: 'You can do every kind of tally chart and bar chart. Shall we keep going?', button: 'Next', home: true, onGo: nextItem });
       speak('Well done!');
       return;
     }

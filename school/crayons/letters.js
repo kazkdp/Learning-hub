@@ -308,6 +308,7 @@
 
   /* ---------- Big cards ---------- */
   var bigActs = [];
+  var HOME = ['🏠 Home', 'secondary', function () { location.href = '../index.html'; }];   // the end cards: Home, or Next
   function showBig(o) {
     bigActs = (o.buttons || []).map(function (b) { return b[2]; });
     $('clBig').innerHTML =
@@ -320,7 +321,7 @@
         return '<button class="' + (b[1] === 'primary' ? 'btn-primary' : 'btn-secondary') + '" data-big="' + i + '">' + esc(b[0]) + '</button>';
       }).join('') + '</div>' : '');
     $('clBigWrap').classList.add('on');
-    var first = $('clBig').querySelector('[data-big]');
+    var first = $('clBig').querySelector('.btn-primary[data-big]') || $('clBig').querySelector('[data-big]');
     if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) {} }, 50);
   }
   function hideBig() { $('clBigWrap').classList.remove('on'); }
@@ -649,8 +650,8 @@
     showBig({
       art: art(s, true),
       title: "That's " + doneName(s) + ' done! 🎉',
-      text: 'Have a rest, or keep going.',
-      buttons: [['Keep going ➜', 'primary', function () {
+      text: 'Shall we keep going?',
+      buttons: [HOME, ['Next', 'primary', function () {
         hideBig();
         if (allNow && !P.expert) {
           P.expert = true;
@@ -658,14 +659,14 @@
           showBig({
             art: LETTERS.slice(0, 7).map(function (x) { return crayonSvg(x); }).join(''), row: true,
             title: 'Crayon letters expert! 🏆',
-            text: "You've read every letter in " + BOOK.title + ' and answered all the questions.',
-            buttons: [['Keep going ➜', 'primary', function () { hideBig(); goHome(); }]]
+            text: "You've read every letter in " + BOOK.title + ' and answered all the questions. Shall we keep going?',
+            buttons: [HOME, ['Next', 'primary', function () { hideBig(); goHome(); }]]
           });
           return;
         }
         var n = nextOpenIndex(cur);
         if (n >= 0) openSection(n); else goHome();
-      }], ['🖍️ All letters', 'secondary', function () { hideBig(); goHome(); }]]
+      }]]
     });
   }
 

@@ -245,10 +245,8 @@
   function drawButtons() {
     const main = $('#main-btn'), hint = $('#hint-btn');
     let label = '';
-    const sit = sitLen();
     if (screenNow === 'map') label = session && !session.done && session.count ? 'Carry on' : (P.rounds ? 'Keep going' : 'Let’s go');
     else if (screenNow === 'card') label = cardLabel;
-    else if (screenNow === 'summary') label = `Play ${sit} more`;
     else if (V && V.demo) label = '';
     else if (V && V.solved) label = 'Next';
     main.hidden = !label;
@@ -650,13 +648,14 @@
         `<p class="card-kicker">${type === 'next' ? '⬆️ Next stage! ' : ''}Stage ${ev.stage} of ${TOP}</p><h2>${esc(stg.name)}</h2><p class="card-text">${esc(stg.line)}</p></div>`;
       setMsg(stg.line, 'info');
     } else {
-      cardLabel = 'Keep going';
+      cardLabel = '';   // Home and Next are on the card
       sound('level');
       h = `<div class="card-in"><svg class="card-icon" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" fill="#F4C452"/><g transform="scale(1.3)">${A.worldIcon(8, '#F4C452')}</g></svg>` +
-        `<p class="card-kicker">You finished all ${TOP} stages</p><h2>Pattern Expert</h2><p class="card-text">You can spot patterns in lines, circles, tiles, numbers, mirrors and machines.</p></div>`;
+        `<p class="card-kicker">You finished all ${TOP} stages</p><h2>Pattern Expert</h2><p class="card-text">You can spot patterns in lines, circles, tiles, numbers, mirrors and machines. Shall we keep going?</p><div class="sum-btns"><a class="tool" href="../index.html">🏠 Home</a><button type="button" class="tool check" id="card-next">Next${A.icon('next', 24, '#FFFFFF', 3)}</button></div></div>`;
       setMsg('You are a Pattern Expert!', 'good');
     }
     $('#card').innerHTML = h;
+    if ($('#card-next')) $('#card-next').addEventListener('click', onMain);
     drawTop(); drawButtons();
     if (autoRead()) say(msgText);
     else if (type === 'stage') speak('Here’s a new puzzle.');
@@ -732,13 +731,13 @@
     Stars.done({ quiet: true, kind: 'sitting', tried: session.nonImpulsive, targetSitting: sitLen(), fullSitting: true });
     const n = session.count;
     $('#summary').innerHTML = `<div class="sum-in"><div class="sum-star">${A.starIcon(110)}</div>` +
-      `<h2>That’s ${n} ${n === 1 ? 'puzzle' : 'puzzles'}! 🎉</h2><p class="sum-sub">Have a rest, or keep going.</p>` +
+      `<h2>That’s ${n} ${n === 1 ? 'puzzle' : 'puzzles'}! 🎉</h2><p class="sum-sub">Shall we keep going?</p>` +
       `<p class="sum-where">${esc(ladder.label())}</p>` +
-      `<div class="sum-btns"><button type="button" class="tool" id="to-map">${A.icon('map', 22)}Journey map</button><a class="tool" href="../my-stars.html">${A.starIcon(22)}My Stars</a></div></div>`;
-    $('#to-map').addEventListener('click', () => showMap());
-    setMsg('Well done! Have a rest, or keep going.', 'good');
+      `<div class="sum-btns"><a class="tool" href="../index.html">🏠 Home</a><button type="button" class="tool check" id="sum-next">Next${A.icon('next', 24, '#FFFFFF', 3)}</button></div></div>`;
+    $('#sum-next').addEventListener('click', onMain);
+    setMsg('Well done!', 'good');
     drawTop(); drawButtons();
-    if (autoRead()) say(msgText);
+    if (autoRead()) say('Shall we keep going?');
   }
 
   /* ---------- grown-ups panel ---------- */

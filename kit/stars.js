@@ -897,7 +897,7 @@
       }
     } else if (!m.quiet) {
       if (isLockedPlan && planResult.changed && !planResult.stepCompleted && planStepCurrent) {
-        message('✓ ' + planStepCurrent.doneUnits + ' of ' + planStepCurrent.targetUnits + ' done for ' + planStepCurrent.title + ' — tap Keep going for the next one!', 4800);
+        message('✓ ' + planStepCurrent.doneUnits + ' of ' + planStepCurrent.targetUnits + ' done for ' + planStepCurrent.title + ' — tap Next for the next one!', 4800);
       } else if (planResult && planResult.stepCompleted && planResult.allDone) {
         message('🌟 Today\'s Now & Next plan is all done! ' + totalNow + ' stars altogether!', 4800);
       } else if (planResult && planResult.stepCompleted) {

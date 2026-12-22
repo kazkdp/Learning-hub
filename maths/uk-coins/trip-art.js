@@ -23,6 +23,7 @@
   const LOOK = {
     corner: { wall: '#7FA08C', dark: '#64856F', a: '#C9584A', door: '#4F6F5C', show: ['milk', 'bread', 'banana'] },
     bakery: { wall: '#E3B778', dark: '#C79657', a: '#8A5A3C', door: '#8A5A3C', show: ['cake', 'bun', 'doughnut'] },
+    mine: { wall: '#B98FA6', dark: '#96708A', a: '#6B8F7B', door: '#6B4F73', show: ['apple', 'milk', 'book'] },
     toys: { wall: '#7C9CC0', dark: '#5E7FA4', a: '#E0A93A', door: '#3F608A', show: ['train', 'ball', 'blocks'] }
   };
   /* A striped awning with a scalloped edge */

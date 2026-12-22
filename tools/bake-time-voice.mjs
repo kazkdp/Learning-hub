@@ -321,7 +321,7 @@ function buildClipMap() {
     'Move the long minute hand to 9 for quarter to.',
     'Great clock! Now check the picture — is it am or pm?',
     'That’s how you do it. Now it’s your turn!',
-    'That’s 10 questions! Have a rest, or keep going.',
+    'That’s 10 questions! Shall we keep going?',
     'A M, morning',
     'P M, afternoon or evening',
     // Watch-me demo lines

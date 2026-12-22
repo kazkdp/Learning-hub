@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../kit/kit.css?v=10">
-  <link rel="stylesheet" href="../kit/topbar.css?v=1">
+  <link rel="stylesheet" href="../kit/topbar.css?v=2">
   <link rel="stylesheet" href="../kit/turn.css?v=4">
   <link rel="stylesheet" href="../kit/paper.css?v=2">
   <style>
@@ -318,7 +318,10 @@
         <div class="cardart" id="endArt" aria-hidden="true"></div>
         <h2 id="endTitle">Well done!</h2>
         <p id="endLine"></p>
-        <button type="button" class="btn pp-key is-lead" id="keepGoingBtn">Keep going</button>
+        <div class="end-choice">
+          <a class="btn pp-key" href="../index.html">🏠 Home</a>
+          <button type="button" class="btn pp-key is-lead" id="keepGoingBtn">Next</button>
+        </div>
       </div>
     </div>
     <div id="finger" class="finger" aria-hidden="true"><div class="finger-dot"></div></div>
@@ -328,12 +331,12 @@
   <script src="../kit/stars.js"></script>
   <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
   <script src="../kit/hub-core.js?v=7"></script>
-  <script src="../kit/kit.js?v=25"></script>
-  <script src="../kit/curriculum.js?v=37"></script>
+  <script src="../kit/kit.js?v=26"></script>
+  <script src="../kit/curriculum.js?v=38"></script>
   <script src="../kit/guard.js?v=1"></script>
   <script src="../kit/ladder.js?v=7"></script>
   <script src="../kit/turn.js?v=3"></script>
-  <script src="../kit/coach.js?v=8"></script>
+  <script src="../kit/coach.js?v=9"></script>
   <script src="time/art.js?v=3"></script>
   <script src="time/content.js?v=4"></script>
   <script src="time/words.js?v=1"></script>

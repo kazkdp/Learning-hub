@@ -89,3 +89,7 @@ body:has(> .topbar.is-fixed) { padding-top: var(--bar-h, 64px) !important; }
   .topbar .btn-home, .topbar .btn-tool { padding: 6px 10px; min-height: 44px; }
   .topbar .topbar-title { font-size: 1.05rem; }
 }
+
+/* The two choices on every end-of-sitting card (RULES.md §2): Home, or Next */
+.end-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(100%, 420px); margin: 12px auto 0; }
+.end-choice.end-choice.end-choice > * { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-width: 0; min-height: 60px; margin: 0; padding-inline: 10px; white-space: nowrap; text-decoration: none; }

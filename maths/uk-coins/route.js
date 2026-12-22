@@ -30,8 +30,9 @@
     function upgrade(r) {
       if (r && r.route === 2) {                            // from before "Money you can't see": best-buy came last, after the card
         const to = r.expert || r.sid === 'best-buy' ? 'bank-in' : r.sid === 'card' ? 'best-buy' : '';
-        return to ? Object.assign({}, r, { sid: to, step: 0, expert: false, route: 3 }) : r;
+        return to ? Object.assign({}, r, { sid: to, step: 0, expert: false, route: 4 }) : r;
       }
+      if (r && r.route === 3) return r.expert ? Object.assign({}, r, { sid: 'life-earn', step: 0, expert: false, route: 4 }) : r;   // from before "Money in my life"
       if (!r || r.route || !(Number(r.v) >= 2)) return r;   // from the single 24-stage ladder
       const at = OLD.indexOf(r.sid), done = r.expert ? OLD : OLD.slice(0, at >= 0 ? at : Math.max(0, (Number(r.level) || 1) - 1));
       const first = (list) => (list.find((s) => !done.includes(s.id)) || list[list.length - 1]).id;
@@ -41,9 +42,11 @@
     }
     let mainRec = null, sideRec = null, tripRec = null;
     const kept = { off: false, sittings: 0, tripTo: 0 };
+    // what a grown-up chose (home.js): own = his shopping list [{ id, price }], pay = 'both' | 'cash' | 'card' on trips, hide = coins and notes left out, calc = calculator always there, jobs = { id: day }
+    let home = { own: [], pay: 'both', hide: [], calc: false, jobs: {} };
     function write() {
       if (!mainRec) { A.save(); return; }                   // a trip or a sum came first: A.save() comes back here with the main path
-      const d = Object.assign({}, mainRec, { route: 3, sumsOff: kept.off, sittings: kept.sittings, tripTo: kept.tripTo });
+      const d = Object.assign({}, mainRec, { route: 4, sumsOff: kept.off, sittings: kept.sittings, tripTo: kept.tripTo, home });
       [['sums', sideRec, sideIds], ['trip', tripRec, tripIds]].forEach(([name, rec, ids]) => {
         if (!rec) return;
         SHARED.forEach((k) => { d[k] = Object.assign({}, d[k], own(rec[k], ids)); });
@@ -54,8 +57,14 @@
     const saved = upgrade(store.load());
     const part = (name, ids) => { if (!saved || !saved[name]) return null; const rec = Object.assign({}, saved[name]); SHARED.forEach((k) => { rec[k] = own(saved[k], ids); }); return rec; };
     sideRec = part('sums', sideIds); tripRec = part('trip', tripIds);
-    if (saved) { kept.off = !!saved.sumsOff; kept.sittings = Number(saved.sittings) || 0; kept.tripTo = Number(saved.tripTo) || 0; }
+    if (saved) { kept.off = !!saved.sumsOff; kept.sittings = Number(saved.sittings) || 0; kept.tripTo = Number(saved.tripTo) || 0; home = tidy(saved.home); }
 
+    // only what we know, so an odd record can't break a trip
+    function tidy(h) {
+      h = h && typeof h === 'object' ? h : {};
+      return { own: (Array.isArray(h.own) ? h.own : []).filter((g) => g && typeof g.id === 'string' && g.price >= 5 && g.price <= 1000).map((g) => ({ id: g.id, price: Math.round(g.price) })).slice(0, 12),
+        pay: ['cash', 'card'].includes(h.pay) ? h.pay : 'both', hide: (Array.isArray(h.hide) ? h.hide : []).map(Number).filter((v) => [1, 2, 200, 5000].includes(v)), calc: !!h.calc, jobs: Object.assign({}, h.jobs) };
+    }
     const opts = { words: o.words, today: o.today, random: o.random, curriculum: o.curriculum, activity: o.activity };
     const A = Ladder.create(Object.assign({}, opts, { stages: main, rules: o.rules, storage: { load: () => saved, save: (d) => { mainRec = d; write(); } } }));
     const B = Ladder.create(Object.assign({}, opts, { stages: side, rules: { sitting: 999, warmups: 0 }, storage: { load: () => sideRec, save: (d) => { sideRec = d; write(); } } }));
@@ -149,6 +158,9 @@
       newSitting() { count = helped = 0; only = ''; now = 'main'; kept.sittings++; A.newSitting(); B.newSitting(); A.save(); },
       get sumsOff() { return kept.off; },
       setSums(on) { kept.off = !on; if (!on && now === 'sums') { now = 'main'; only = ''; } A.save(); },
+      // behind him: a later stage has been reached (a trip: a later level)
+      passed(id) { const n = A.num(id); if (n) return A.stage > n || A.state.expert; const k = tripIds.indexOf(id) + 1; return !!C && k > 0 && (C.stage > k || C.state.expert); },
+      get home() { return home; }, setHome(more) { home = tidy(Object.assign({}, home, more)); A.save(); },
       save() { A.save(); }
     };
   }
