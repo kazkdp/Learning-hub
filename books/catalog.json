@@ -6,10 +6,10 @@
       "title": "Pip's Little Red Mitten",
       "band": "eyfs",
       "pageCount": 10,
-      "cover": "books/pips-little-red-mitten/cover.webp",
-      "book": "books/pips-little-red-mitten/book.json",
       "topic": "Everyday stories",
-      "cloth": "clay"
+      "cloth": "clay",
+      "cover": "books/pips-little-red-mitten/cover.webp",
+      "book": "books/pips-little-red-mitten/book.json"
     }
   ]
 }
