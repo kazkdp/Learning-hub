@@ -8,8 +8,8 @@
   const later = (ms, f) => { const t = live; setTimeout(() => { if (t === live) f(); }, ms); };
   const GAMES = [
     { id: 'pairs', name: 'Coin pairs', line: 'Find two that match', from: 1, pic: () => A.coin(20) + A.coin(20) },
-    { id: 'clear', name: 'Clear the tray', line: 'Make the same amount again and again', from: 8, pic: () => A.coin(5) + A.coin(2) + A.coin(2) + A.coin(1) },
-    { id: 'shop', name: 'Be the shopkeeper', line: 'Check the money', from: 9, pic: () => A.thing('apple') + A.tag(15) }
+    { id: 'clear', name: 'Clear the tray', line: 'Make the same amount again and again', from: 8, pic: () => A.pic('moneybox', 'tillpic') },
+    { id: 'shop', name: 'Be the shopkeeper', line: 'Check the money', from: 9, pic: () => A.pic('till', 'tillpic') }
   ];
   function say(t) { $('playSay').textContent = t; X.coach.say(t); }
   function open() {
@@ -54,11 +54,12 @@
     }
   }
   function can(coins, target) { let s = new Set([0]); coins.forEach((c) => { const n = new Set(s); s.forEach((x) => { if (x + c <= target) n.add(x + c); }); s = n; }); return s.has(target); }
+  const dots = (n) => [0, 1, 2, 3].map((i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('');   // one dot for each amount made
   function clear() {
     const r = X.reached(), target = r >= 13 ? 100 : (r >= 10 ? 20 : 10), pool = target === 100 ? [10, 20, 50] : (target === 20 ? [2, 5, 10] : [1, 2, 5]);
     let coins = []; for (let i = 0; i < 4; i++) coins = coins.concat(split(target, pool));
     C = { target, coins: CD.shuffle(coins).map((v, i) => ({ v, i, gone: false })), sel: [], last: [], made: 0 };
-    $('playMain').innerHTML = `<div class="clear"><div class="cgrid">${C.coins.map((c) => `<button type="button" class="cbtn" data-clear="${c.i}" aria-label="${fm(c.v)}">${A.coin(c.v)}</button>`).join('')}</div><div class="cside"><div class="jar"><span id="jarIn"></span></div><b id="jarSay">Make ${fm(target)}</b></div></div>`;
+    $('playMain').innerHTML = `<div class="clear"><div class="cgrid">${C.coins.map((c) => `<button type="button" class="cbtn" data-clear="${c.i}" aria-label="${fm(c.v)}">${A.coin(c.v)}</button>`).join('')}</div><div class="cside"><div class="jar">${A.pic('moneybox')}<span id="jarIn"></span></div><div class="kdots" id="jarDots">${dots(0)}</div><b id="jarSay">Make ${fm(target)}</b></div></div>`;
     say('Tap coins to make ' + fm(target) + '. Keep going until the tray is empty.');
   }
   const cel = (i) => document.querySelector(`[data-clear="${i}"]`);
@@ -72,14 +73,14 @@
     if (t < C.target) return;
     C.busy = true; const g = C.sel; C.sel = []; C.last = g;
     Promise.all(g.map((x) => X.glide(cel(x).querySelector('.coin'), $('jarIn'), 520).then(() => { C.coins[x].gone = true; cel(x).classList.remove('is-picked'); cel(x).classList.add('gone'); }))).then(() => {
-      C.busy = false; C.made++; X.clink(1100); $('jarIn').innerHTML = `<i style="height:${C.made * 25}%"></i>`;
+      C.busy = false; C.made++; X.clink(1100); $('jarDots').innerHTML = dots(C.made);
       const left = C.coins.filter((x) => !x.gone).map((x) => x.v);
       if (!left.length) { $('jarSay').textContent = 'All done!'; finish('clear', 'The tray is empty. You did it!'); return; }
       $('jarSay').textContent = 'Make ' + fm(C.target);
       X.coach.say('That’s ' + fm(C.target) + '!');
       if (!can(left, C.target)) later(1200, () => {        // no way on from here: the last ones come back
         C.last.forEach((x) => { C.coins[x].gone = false; cel(x).classList.remove('gone'); }); C.made--;
-        $('jarIn').innerHTML = `<i style="height:${C.made * 25}%"></i>`; say('The coins left can’t make ' + fm(C.target) + '. Try another way.');
+        $('jarDots').innerHTML = dots(C.made); say('The coins left can’t make ' + fm(C.target) + '. Try another way.');
       });
     });
   }

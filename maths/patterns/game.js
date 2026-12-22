@@ -1,12 +1,12 @@
 /* Patterns – the game itself (game.js): the journey map, each puzzle,
-   the owl's "Watch me", hints, stars and the grown-ups panel.
+   Ollie's "Watch me" (kit/turn.js), hints, stars and the grown-ups panel.
 
    Moving on is the hub's shared ladder (kit/ladder.js, RULES.md §4) with the 16 stages
    in stages.js (agreed with Kas, 20 Dec 2026). The ladder decides the stage and step,
    warm-ups, reviews and peeks; this file picks the puzzle and plays it.
    - Each step lists a few puzzles from different worlds; they come in turn.
-   - The owl shows each new kind of puzzle the first time it comes ("Watch me"), and again
-     after 3 misses in a row.
+   - Ollie shows each new kind of puzzle the first time it comes ("Watch me"), and again
+     after 3 misses in a row. Then the child copies the very same puzzle (no star).
    - One mistake: another one like it. Two in a row: the ladder goes one step easier.
    - Fast tapping does nothing (kit/guard.js): taps right after a mistake are ignored, and a
      star only comes when it is right first time.
@@ -58,9 +58,31 @@
   }
   function speak(text) {
     const t = String(text).replace(/[▶✓]/g, '').replace(/−\s?/g, 'minus ').replace(/×/g, ' times ').replace(/÷/g, ' divided by ')
-      .replace(/\+/g, ' plus ').replace(/…/g, ', ').replace(/→/g, ' to ').replace(/(\d)n\b/g, '$1 n').replace(/½/g, ' and a half').replace(/¼/g, ' and a quarter').replace(/¾/g, ' and three quarters');
+      .replace(/\+/g, ' plus ').replace(/…/g, ', ').replace(/→/g, ' to ').replace(/(\d)n\b/g, '$1 n').replace(/(\d)½/g, '$1 and a half').replace(/½/g, ' a half').replace(/¼/g, ' and a quarter').replace(/¾/g, ' and three quarters');
     Kit.speak(t);
   }
+  // What Ollie says for a longer text on the screen: short, and always the same words, so it can be recorded
+  // (tools/voice-lines/patterns.json). The numbers and pieces are there to see.
+  const SHORT = [
+    [/^A long necklace has .* How many (.*)\?$/, 'How many $1 are on the long necklace?'],
+    [/^Start at .*\. The rule is .*\. What/, 'Use the rule. What'],
+    [/^(Say it out loud from the start|Say it with letters|Say the top train with letters|Say this train with letters|Say the letters|Say it|Undo it|Do the rule once|Count the bits|Look at the first one|Look at the first coloured numbers|Keep going): .*$/, '$1.'],
+    [/^\d.* = \?$/, 'Now work it out.'],
+    [/^Carriage \d+ .*$/, 'That carriage doesn’t fit.'],
+    [/^Fill all \d+ carriages, then press Check\.$/, 'Fill all the carriages, then press Check.'],
+    [/^\d+ beads is .*$/, 'Count in bits.'],
+    [/^Bits end at .*$/, 'Look where each bit ends.'],
+    [/^So carriage .*$/, 'Now count along the bit.'],
+    [/^From step .*$/, 'Count the jumps.'],
+    [/^Count on \d+ from \d+\.$/, 'Count on.'],
+    [/^Count the blocks\. Step .*$/, 'Count the blocks.'],
+    [/^Each step adds \d+\. Step .*$/, 'Look at how much each step adds.'],
+    [/^(Here’s the answer\.|Here is one way to do it\.|Let’s finish this one together\.|I’ve put that one in for you\.) .*$/, '$1'],
+    [/^(A warm-up|Remember this one\?)\.? (.*)$/, '$2'],
+    [/^Stage \d+: .* Tap it to go in\.$/, 'Tap your stage to go in.'],
+  ];
+  const spoken = text => SHORT.reduce((t, [a, b]) => t.replace(a, b), String(text));
+  const say = text => speak(spoken(text));
 
   /* ---------- calm input guard ---------- */
   const guard = window.Guard ? Guard.create({
@@ -128,7 +150,6 @@
     const m = $('#msg');
     m.dataset.kind = kind || 'info';
     $('#msg-text').textContent = text;
-    $('#avatar').hidden = !(V && V.demo && screenNow === 'play');
   }
 
   /* ---------- top bar: the stage line and the sound button ---------- */
@@ -148,26 +169,29 @@
   let PZ = null, PLAN = null, V = null;
   function freshV(o) {
     return {
-      id: (V ? V.id : 0) + 1, demo: !!o.demo, locked: !!o.demo, solved: false, revealed: false, lit: false,
+      id: (V ? V.id : 0) + 1, demo: !!o.demo, copy: !!o.copy, locked: !!o.demo, solved: false, revealed: false, lit: false,
       filled: {}, fillAt: 0, justId: null, ghostSlots: new Set(), slotMiss: 0, vis: new Set(), marks: {},
       built: [], justBuilt: false, sel: new Set(), order: [], tries: 0, misses: 0, hints: 0, checks: 0,
       cool: Date.now() + 400, star: false, moved: false,
     };
   }
+  const newPuzzle = plan => PW.makePuzzle(kindOf(plan.e), Object.assign({}, plan.item.p));
+  // o.demo: Ollie is doing it · o.copy: the child does the one Ollie just did (no star, the ladder isn't told)
+  // o.same: this very puzzle, not a new one · o.hints: help already used
   function showPuzzle(plan, o = {}) {
-    const kind = kindOf(plan.e);
     PLAN = plan;
-    PZ = PW.makePuzzle(kind, Object.assign({}, plan.item.p));
+    PZ = o.same || newPuzzle(plan);
     V = freshV(o);
+    V.hints = o.hints || 0;
     if (guard && !o.demo) guard.startItem();
     screen('play');
+    againBtn.hidden = !!o.demo;
     drawAll();
-    setMsg(openingText(), o.demo ? 'demo' : 'info');
-    if (autoRead()) speak(PZ.prompt);
-    if (o.demo) runDemo();
+    setMsg(o.demo ? '' : openingText(), 'info');
+    if (autoRead() && !o.demo) say(PZ.prompt);
   }
   function openingText() {
-    if (V.demo) return P.met[PZ.kind] ? 'Watch me again!' : 'Watch me first!';
+    if (V.copy) return PZ.prompt;
     const f = PLAN.flavour;
     if (f === 'warm') return 'A warm-up. ' + PZ.prompt;
     if (f === 'review') return 'Remember this one? ' + PZ.prompt;
@@ -179,15 +203,6 @@
   function drawPlay() {
     const W = WORLDS[PZ.w];
     $('#play').style.setProperty('--tint', W.tint);
-    const banner = $('#banner');
-    banner.hidden = !V.demo;
-    if (V.demo) {
-      const again = P.met[PZ.kind];
-      banner.innerHTML = again ? `<span class="b-eye">${A.icon('eye', 26, '#FFFFFF', 2.4)}</span><span class="b-big">Let’s look at this one again</span>`
-        : `<span class="b-eye">${A.starIcon(26, '#FFFFFF', '#3A2A00')}</span><span class="b-big">A new kind of puzzle</span>`;
-      banner.classList.toggle('done', V.solved);
-      if (V.solved) banner.innerHTML = `<span class="b-eye">${A.icon('check', 26, '#FFFFFF', 3)}</span><span class="b-big">That’s how you do it. Now it’s your turn.</span>`;
-    }
     $('#q').textContent = PZ.prompt;
     const fl = $('#flavour');
     fl.hidden = !(PLAN && FLAVOUR[PLAN.flavour]) || V.demo;
@@ -234,7 +249,7 @@
     if (screenNow === 'map') label = session && !session.done && session.count ? 'Carry on' : (P.rounds ? 'Keep going' : 'Let’s go');
     else if (screenNow === 'card') label = cardLabel;
     else if (screenNow === 'summary') label = `Play ${sit} more`;
-    else if (V && V.demo) label = V.solved ? 'Your turn' : '';
+    else if (V && V.demo) label = '';
     else if (V && V.solved) label = 'Next';
     main.hidden = !label;
     main.innerHTML = `${esc(label)}${A.icon('next', 24, '#FFFFFF', 3)}`;
@@ -374,12 +389,12 @@
     drawPlay();
     // Kas, 15 Dec 2026: a few words only once it is solved. The reason (PZ.explain) shows only when the answer is given after 3 misses.
     let text = star ? pick(['Yes!', 'That’s right!', 'Well done!', 'Brilliant!', 'You got it!']) : 'That’s it.';
-    if (V.demo) text = 'Now it’s your turn.';
-    setMsg(text, V.demo ? 'demo' : 'good');
+    if (V.copy) text = 'Well done!';
+    setMsg(text, 'good');
     drawButtons(); drawTop();
     if (V.moved) sound('level');
     lightUp();
-    if (autoRead() || V.demo) speak(text);
+    if (autoRead() || V.copy) say(V.copy ? 'Well done!' : text);
   }
   function giveAnswer(lead) {
     V.revealed = true; V.solved = true; V.lit = !PZ.noLight;
@@ -419,6 +434,7 @@
 
   /* ---------- recording: stars, saving, and telling the ladder ---------- */
   function record(star) {
+    if (V.copy) { if (guard) guard.finishItem(star); return false; }
     const plan = PLAN, kind = PZ.kind, stg = stageOf(plan.stage);
     const gInfo = guard ? guard.finishItem(star) : { impulsive: false, ms: 0 };
     const clean = star && !gInfo.impulsive;
@@ -451,32 +467,47 @@
     return starWon;
   }
 
-  /* ---------- the owl shows how (a new kind of puzzle, or after 3 misses) ---------- */
-  let owlPos = { x: 0, y: 0 };
-  const owlTf = p => `translate(${Math.round(p.x - 48)}px, ${Math.round(p.y - 104)}px)`;
-  const carryTf = p => `translate(${Math.round(p.x - 30)}px, ${Math.round(p.y - 26)}px)`;
-  function owlSay(text) { const b = $('#owl-say'); b.textContent = text; b.hidden = !text; }
-  function owlSide(p) { $('#owl').classList.toggle('say-left', p.x > $('#play').getBoundingClientRect().width * 0.6); }
-  function placeOwl(p) {
-    owlPos = p; owlSide(p);
-    $('#owl').style.transform = owlTf(p);
-    $('#carry').style.transform = carryTf(p);
-  }
-  function moveOwl(to, fast) {
-    const from = owlPos, owl = $('#owl'), carry = $('#carry');
-    owlPos = to; owlSide(to);
-    if (!motionOK()) { placeOwl(to); return wait(260); }
-    const ms = fast ? 380 : Math.min(950, 360 + Math.hypot(to.x - from.x, to.y - from.y) * 0.85);
-    const opts = { duration: ms, easing: 'ease-in-out', fill: 'forwards' };
-    const a = owl.animate([{ transform: owlTf(from) }, { transform: owlTf(to) }], opts);
-    if (!carry.hidden) carry.animate([{ transform: carryTf(from) }, { transform: carryTf(to) }], opts);
-    return a.finished.then(() => { placeOwl(to); }).catch(() => placeOwl(to));
-  }
-  function spot(sel) {
-    const el = $(sel);
-    if (!el) return null;
-    const box = $('#play').getBoundingClientRect(), r = el.getBoundingClientRect();
-    return { x: r.left - box.left + r.width / 2, y: r.top - box.top + Math.min(r.height * 0.45, 40) };
+  /* ---------- "Watch me": Ollie shows how (a new kind of puzzle, or after 3 misses). kit/turn.js ---------- */
+  const show = Turn.show({ curtain: '#C9655A', top: '#F8EBCF' });
+  let againBtn = null, resume = null;   // resume: the puzzle to go back to after "Show me again"
+  const hideOwl = () => { show.stop(); $('#carry').hidden = true; };
+  // For each kind: how he looks at it, then what he finds. Always about himself, never telling the child.
+  const ALONG = 'I look along the pattern.', ROUND = 'I go round the necklace.', TILES = 'I look at the tiles.', JUMPS = 'I look at the jumps.', GROWS = 'I look at how it grows.', TURNS = 'I look at how it turns.', GOES_UP = 'I look at how it goes up.';
+  const THINKS = {
+    copy: ['I look at the top train.', 'I make mine the same.'], next: [ALONG, 'This one comes next.'], ringNext: [ROUND, 'This bead comes next.'],
+    carry: [ALONG, 'I keep it going.'], ringFinish: [ROUND, 'I keep it going.'],
+    order: ['I look at all the towers.', () => (/tallest to/.test(PZ.prompt) ? 'I start with the tallest.' : 'I start with the shortest.')],
+    size: ['I look at the sizes.', 'This size comes next.'], tileRow: ['I look down the garden.', 'This row comes next.'], tileFinish: [TILES, 'I keep it going.'],
+    numNext: [JUMPS, 'This number comes next.'], gridNext: ['I look at the coloured numbers.', 'I count on. This one comes next.'], gridShape: ['I look at the coloured numbers.', 'This one matches.'],
+    grow: [GROWS, 'This step comes next.'], growBuild: [GROWS, 'I build the next step.'], growAdd: ['I look for the new blocks.', 'This many are added.'],
+    turnNext: [TURNS, 'This one comes next.'], flipNext: ['I look at how it flips.', 'This one comes next.'],
+    mirrorWhich: ['I look at the picture.', 'This is the mirror picture.'], mirrorFinish: ['I look at the coloured side.', 'I make the other side match.'], mirrorLine: ['I look at the picture.', 'The two halves match here.'],
+    missing: [ALONG, 'This one is missing.'], ringMissing: [ROUND, 'This bead is missing.'], tileMissing: [TILES, 'This tile is missing.'], gaps: [ALONG, 'I fill the gaps.'], tileGaps: [TILES, 'I fill the gaps.'],
+    growMissing: [GROWS, 'This step is missing.'], numMissing: [JUMPS, 'This number is missing.'], turnMissing: [TURNS, 'This one is missing.'],
+    fix: [ALONG, 'This one is wrong.'], ringFix: [ROUND, 'This bead is wrong.'], tileFix: [TILES, 'This tile is wrong.'], numFix: [JUMPS, 'This number is wrong.'],
+    unit: [ALONG, 'It starts again here.'], bit: [ALONG, 'This bit repeats.'], is: [ALONG, () => (PZ.scene.unit ? 'It repeats. It is a pattern.' : 'It does not repeat.')],
+    ringJoin: [ROUND, () => (PZ.scene.joinBad ? 'It does not join up.' : 'It joins up.')], same: ['I look along the train.', 'This one has the same pattern.'], tileMotif: [TILES, 'This block repeats.'],
+    letters: ['I look along the train.', 'These letters match.'], make: [ALONG, 'I make the same pattern.'], own: ['I choose a bit.', 'I do it again and again.'],
+    far: [ALONG, 'I count on. This is the one.'], growCount: [GROWS, 'I count on. This many blocks.'], ringCount: [ROUND, 'I count the beads. This many.'],
+    growTable: [GOES_UP, 'This number is missing.'], growFar: [GOES_UP, 'I count on. This many blocks.'],
+    machineOut: ['I look at the rule.', 'This number comes out.'], ruleUse: ['I look at the rule.', 'I use it each time. This is the number.'],
+    machineRule: ['I look at what goes in, and what comes out.', 'This is the rule.'], machineIn: ['I work backwards.', 'This number went in.'], ruleFind: [JUMPS, 'This is the rule.'],
+  };
+  const thinks = i => { const t = (THINKS[PZ.kind] || [ALONG, 'This is the one.'])[i]; return typeof t === 'function' ? t() : t; };
+  // The bits he touches while he looks: a few, in order
+  function lookAt() {
+    const type = PZ.scene.type, known = el => !/\b(q|gap|empty|later|open)\b/.test(el.className);
+    const cells = $$('#scene [data-id]').filter(known), w = PZ.scene.w || 1;
+    if (PZ.mech === 'build') return PZ.own ? [] : cells.filter(el => !el.dataset.id.startsWith('r' + PZ.scene.rows.findIndex(x => x.build))).slice(0, 6);
+    if (type === 'grid') {
+      const on = $$('#scene .cell.on');
+      if (on.length) return on.slice(0, 4);
+      return (PZ.kind === 'tileRow' ? cells.filter((el, i) => i % w === 0) : cells).slice(0, 4);
+    }
+    if (type === 'mirror') return $$('#scene .mcell.given, #scene .pic').slice(0, 3);
+    if (type === 'machine') return $$('#scene .mrule:not(.q), #scene .mnum:not(.q)').slice(0, 4);
+    if (type === 'figs') { const figs = $$('#scene .fig').filter(known); return (figs.length ? figs : cells).slice(0, 5); }
+    return cells.slice(0, 6);
   }
   function demoSteps() {
     const s = [];
@@ -507,56 +538,50 @@
     }
     return s;
   }
-  async function runDemo() {
-    const id = V.id, owl = $('#owl'), carry = $('#carry');
-    const box = $('#play').getBoundingClientRect();
-    carry.hidden = true; carry.innerHTML = '';
-    placeOwl({ x: -60, y: box.height * 0.55 });
-    owlSay('');
-    owl.hidden = false;
-    await wait(motionOK() ? 600 : 300);
-    if (V.id !== id) return;
-    // The owl stops at the side and says it, so the child knows to watch (and is not
-    // looking at a sign somewhere else); then the bubble goes so it covers nothing.
-    const home = { x: 90, y: box.height * 0.5 };
-    await moveOwl(home);
-    owlSay(P.met[PZ.kind] ? 'Watch me again!' : 'Watch me first!');
-    await wait(motionOK() ? 1800 : 1200);
-    owlSay('');
-    if (V.id !== id) return;
-    for (const st of demoSteps()) {
-      if (V.id !== id) return;
-      if (st.from) {
-        const f = spot(st.from);
-        if (f) { await moveOwl({ x: f.x, y: f.y - 6 }); if (V.id !== id) return; }
-        if (st.carry) { carry.innerHTML = st.carry; carry.hidden = false; placeOwl(owlPos); sound('tick'); }
-        await wait(motionOK() ? 200 : 120);
-      }
-      if (st.to) {
-        const t = spot(st.to);
-        if (t) await moveOwl({ x: t.x, y: t.y - 6 }, st.quick);
-        if (V.id !== id) return;
-        if (st.tap && motionOK()) { await moveOwl({ x: owlPos.x, y: owlPos.y + 10 }, true); await moveOwl({ x: owlPos.x, y: owlPos.y - 10 }, true); }
-      }
-      carry.hidden = true; carry.innerHTML = '';
-      st.apply(); sound('tick'); redraw();
-      await wait(motionOK() ? (st.quick ? 160 : 380) : 300);
-    }
-    if (V.id !== id) return;
-    const b = $('#play').getBoundingClientRect();
-    await moveOwl({ x: 90, y: b.height * 0.5 });
-    if (V.id !== id) return;
-    owlSay('Now it’s your turn!');
-    await wait(motionOK() ? 1500 : 900);
-    owlSay('');
-    if (V.id !== id) return;
-    await moveOwl({ x: -80, y: b.height * 0.45 });
-    owl.hidden = true;
-    if (V.id !== id) return;
-    V.locked = false; V.solved = true;
-    solve(false);
+  function runDemo(plan) {
+    const pz = newPuzzle(plan), many = pz.mech === 'build' || pz.mech === 'select';
+    const carry = $('#carry');
+    const hold = (x, y) => { const b = $('#play').getBoundingClientRect(); carry.style.transform = `translate(${Math.round(x - b.left - 42)}px, ${Math.round(y - b.top - 48)}px)`; };
+    return show.run({
+      again: !!P.met[plan.e],
+      parts: many ? 3 : 2,
+      set() { showPuzzle(plan, { demo: true, same: pz }); },
+      async act(s) {
+        await s.tell(thinks(0));
+        for (const el of lookAt()) {
+          await s.tap(el, { quick: true, low: 0.6, then: () => { if (motionOK()) { el.classList.remove('glow'); void el.offsetWidth; el.classList.add('glow'); } if (el.dataset.note !== undefined) sound('note', +el.dataset.note); } });
+        }
+        s.bead();
+        const steps = demoSteps();
+        if (steps[0]) await s.go(() => $(steps[0].from || steps[0].to));
+        await s.tell(thinks(1));
+        for (const [n, st] of steps.entries()) {
+          const press = /"check"/.test(st.to || '');
+          if (press) s.bead();
+          const quick = st.quick || n > 0;
+          const done = () => { carry.hidden = true; carry.innerHTML = ''; st.apply(); sound('tick'); redraw(); };
+          if (st.from) await s.tap(() => $(st.from), { quick, then: () => { if (st.to) { carry.innerHTML = st.carry || ''; const e = $(st.from).getBoundingClientRect(); hold(e.left + e.width / 2, e.top + e.height * 0.7); carry.hidden = false; sound('tick'); } else done(); } });
+          if (press) { await s.go(() => $(st.to)); await s.tell('I press Check.'); }
+          if (st.to) {
+            if (st.from) { s.hold(true); await s.go(() => $(st.to), { ms: quick ? 480 : 650, move: hold }); s.hold(false); done(); await s.wait(160); }
+            else await s.tap(() => $(st.to), { quick, then: done });
+          }
+        }
+        V.solved = true; V.lit = !PZ.noLight; drawPlay();
+        s.bead();
+        lightUp();
+        await s.wait(900);
+      },
+      yours() { P.met[plan.e] = 1; save(); showPuzzle(plan, { copy: true, same: pz }); },
+    });
   }
-  function hideOwl() { $('#owl').hidden = true; $('#carry').hidden = true; }
+  // Ollie in the corner: he shows it once more, the child copies it, then it's back to the same puzzle (as if with a hint)
+  function showMeAgain() {
+    if (screenNow !== 'play' || !V || V.demo || !PLAN) return;
+    if (!V.copy && !V.solved) resume = { plan: PLAN, pz: PZ };
+    P.met[PLAN.e] = 1;
+    runDemo(PLAN);
+  }
 
   /* ---------- hints ---------- */
   function showHint() {
@@ -567,7 +592,7 @@
     if (h.show) V.vis.add(h.show);
     redraw(); drawButtons();
     setMsg(h.text, 'hint');
-    if (autoRead()) speak(h.text);
+    if (autoRead()) say(h.text);
   }
 
   /* ---------- the flow ---------- */
@@ -578,6 +603,10 @@
   }
   function nextPuzzle() {
     hideOwl();
+    if (resume) {
+      const back = resume; resume = null;
+      if (V && V.copy) { showPuzzle(back.plan, { same: back.pz, hints: 1 }); return; }
+    }
     const plan = ladder.next();
     if (plan.card === 'end') { showSummary(); return; }
     if (plan.card === 'expert') { showCard('expert', {}, () => nextPuzzle()); return; }
@@ -592,7 +621,7 @@
     const kind = it.item.k;
     const again = demoNext && it.flavour !== 'warm' && it.flavour !== 'review';
     if (again) demoNext = false;
-    if (SET.watch && (!P.met[kind] || again)) { showPuzzle(p, { demo: true }); return; }
+    if (SET.watch && (!P.met[kind] || again)) { if (again) P.met[kind] = 1; runDemo(p); return; }
     P.met[kind] = 1;
     showPuzzle(p);
   }
@@ -601,12 +630,6 @@
     if (screenNow === 'map' || screenNow === 'summary') { startSitting(); return; }
     if (screenNow === 'card') { const f = cardThen; cardThen = null; if (f) f(); return; }
     if (!V || !V.solved) return;
-    if (V.demo) {
-      P.met[PZ.kind] = 1;
-      save();
-      showPuzzle(PLAN);
-      return;
-    }
     nextPuzzle();
   }
 
@@ -635,7 +658,8 @@
     }
     $('#card').innerHTML = h;
     drawTop(); drawButtons();
-    if (autoRead()) speak(msgText);
+    if (autoRead()) say(msgText);
+    else if (type === 'stage') speak('Here’s a new puzzle.');
   }
 
   /* ---------- the journey map ---------- */
@@ -714,7 +738,7 @@
     $('#to-map').addEventListener('click', () => showMap());
     setMsg('Well done! Have a rest, or keep going.', 'good');
     drawTop(); drawButtons();
-    if (autoRead()) speak(msgText);
+    if (autoRead()) say(msgText);
   }
 
   /* ---------- grown-ups panel ---------- */
@@ -735,7 +759,7 @@
       `<p>${esc(lp.rule)}</p><p>${esc(lp.chal)}</p>` +
       `<p class="g-label">Move to a stage:</p><div class="g-stages">${lp.stages.map(st => `<button type="button" class="tool${st.current ? ' is-current' : ''}" data-g="stage" data-n="${st.n}"${st.current ? ' aria-current="true"' : ''}>${st.n}. ${esc(st.name)}</button>`).join('')}</div>` +
       `<div class="g-row"><button type="button" class="tool" data-g="easier">− Easier step</button><button type="button" class="tool" data-g="harder">Harder step +</button><button type="button" class="tool" data-g="show">👀 Show how to play</button></div></section>` +
-      `<section><h3>Settings</h3>${tog('watch', 'The owl shows each new kind of puzzle first (“Watch me”)', SET.watch)}${tog('read', 'Read questions out loud (all games)', autoRead())}` +
+      `<section><h3>Settings</h3>${tog('watch', 'Ollie shows each new kind of puzzle first (“Watch me”)', SET.watch)}${tog('read', 'Read questions out loud (all games)', autoRead())}` +
       `${tog('sounds', 'Sounds and chimes', Kit.soundsOn())}${tog('calm', 'Calm mode: less movement, no chimes', SET.calm)}</section>` +
       `<section><h3>Pieces he likes</h3><p>Repeating patterns use only the pieces switched on. Keep at least two on.</p><div class="g-themes">${themes}</div></section>` +
       `<section><h3>Right first time</h3>${rows ? `<table class="g-table"><tbody>${rows}</tbody></table>` : '<p>Nothing yet.</p>'}` +
@@ -744,7 +768,7 @@
       `<li>${TOP} stages in the school order of the ideas: copying and carrying on a pattern, bits of three, size, tiles, longer bits, counting patterns, growing patterns, turns, mirrors, then what is missing, spotting the wrong one, which bit repeats, far along the pattern and number machines.</li>` +
       '<li>Every stage mixes the worlds, so the same idea comes on a train, a necklace, tiles or numbers. Each stage starts easy and gets harder in small steps.</li>' +
       '<li>Moving on is the hub’s shared ladder. The last five stages are harder kinds: each opens only once he is fluent, on different days.</li>' +
-      '<li>The owl shows each new kind of puzzle once. One mistake: another one like it. Two in a row: one step easier. Three in a row: the owl shows it again.</li>' +
+      '<li>Ollie shows each new kind of puzzle once, then your child copies the same one (no star). One mistake: another one like it. Two in a row: one step easier. Three in a row: Ollie shows it again.</li>' +
       `<li>Each sitting follows the Sensory Profile sitting length (now ${sitLen()} puzzles), with warm-ups and reviews (“Remember this one?”). Stars follow the hub’s effort points and save to My Stars and the Parent Report.</li>` +
       '<li>The hardest puzzles (rules for any step, shape grids, “this changes to that”) are kept for a later game for older learners.</li></ul>' +
       `<p><a class="tool" href="../parent-report.html?game=maths%2Fpatterns.html">📊 Open full parent report →</a></p></section>` +
@@ -788,7 +812,7 @@
     const changed = levelChanged; levelChanged = false;
     if (showHow) {
       showHow = false;
-      if (screenNow === 'play' && PLAN && !V.demo) { showPuzzle(PLAN, { demo: true }); return; }
+      if (screenNow === 'play' && PLAN && !V.demo) { showMeAgain(); return; }
       demoNext = true;
     }
     if (!changed) { if (screenNow === 'map') showMap(); else drawTop(); return; }
@@ -804,13 +828,13 @@
     document.body.classList.toggle('calm', SET.calm);
     $('#say-btn').innerHTML = A.icon('speak', 22);
     $('#hint-btn').innerHTML = `${A.icon('bulb', 22)}Hint`;
-    $('#avatar').innerHTML = `<svg viewBox="-46 -60 92 92" aria-hidden="true">${A.owl(false)}</svg>`;
-    $('#owl').innerHTML = `<svg viewBox="-60 -68 120 128" aria-hidden="true">${A.owl(true)}</svg><div class="owl-say" id="owl-say" hidden></div>`;
+    if (Kit.loadVoicePack) Kit.loadVoicePack(Kit.url('maths/patterns/audio'));
+    againBtn = show.againButton($('#play'), showMeAgain);
     $('#grown-close').innerHTML = A.icon('close', 22);
     $('#play').addEventListener('click', onPlayClick);
     $('#main-btn').addEventListener('click', onMain);
     $('#hint-btn').addEventListener('click', showHint);
-    $('#say-btn').addEventListener('click', () => { audio(); speak(screenNow === 'play' && V && !V.solved ? PZ.prompt + '. ' + (msgText !== PZ.prompt ? msgText : '') : msgText); });
+    $('#say-btn').addEventListener('click', () => { audio(); say(screenNow === 'play' && V && !V.solved && $('#msg').dataset.kind === 'info' ? PZ.prompt : msgText); });
     $('#sound-btn').addEventListener('click', () => { Kit.setting('sounds', !Kit.soundsOn()); drawTop(); if (Kit.soundsOn()) sound('tick'); });
     const dlg = $('#grownups');
     $('#grown-btn').addEventListener('click', () => { levelChanged = false; resetArmed = false; renderGrownups(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
@@ -825,8 +849,9 @@
   window.patternsGame = {
     get progress() { return P; }, get view() { return V; }, get puzzle() { return PZ; }, get plan() { return PLAN; }, get session() { return session; }, get screen() { return screenNow; },
     ladder, STAGES, WORLDS, KINDS,
-    show(ref, opts = {}) { if (!session) newSession(); const it = window.PStages.entry(ref); showPuzzle({ stage: ladder.stage, step: ladder.step, item: it, e: it.k, flavour: opts.flavour || 'level' }, opts); },
-    start: startSitting, map: showMap,
+    puzzleFor(ref, opts = {}) { if (!session) newSession(); const it = window.PStages.entry(ref); showPuzzle({ stage: ladder.stage, step: ladder.step, item: it, e: it.k, flavour: opts.flavour || 'level' }, opts); },
+    start: startSitting, map: showMap, show, runDemo, showMeAgain, say, THINKS,
+    demo(ref) { if (!session) newSession(); const it = window.PStages.entry(ref); return runDemo({ stage: ladder.stage, step: ladder.step, item: it, e: it.k, flavour: 'level' }); },
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
