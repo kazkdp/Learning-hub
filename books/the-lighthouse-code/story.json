@@ -1,0 +1,76 @@
+{
+  "id": "the-lighthouse-code",
+  "title": "The Lighthouse Code",
+  "band": "y4",
+  "topic": "Mysteries",
+  "cloth": "blue",
+  "voice": "en-GB-Chirp3-HD-Algenib",
+  "pages": [
+    "Idris was staying with his grandad for a week. Grandad's cottage stood at the end of a long stony path, and at the end of the path stood a lighthouse. Every night, its light swept over the sea.",
+    "Idris liked patterns, so on the first night he timed it. Flash, flash, flash. Then dark for twenty seconds. Then flash, flash, flash again. He wrote it in his notebook.\n\"It never changes,\" said Grandad. \"That is the whole point of it. Sailors know where they are by the pattern.\"",
+    "In the morning there was a van by the lighthouse. A woman was unloading tools.\n\"I'm Marsha,\" she said. \"Nobody lives{lives-in} in a lighthouse now. The light works by itself. But once a year, somebody has to climb a hundred and forty steps and check it. That's me.\"",
+    "Marsha saw the notebook. \"What's all this?\"\nIdris did not always like talking to new people, but he did like talking about codes. \"It's a number code,\" he said. \"One is A. Two is B. Three is C. It goes all the way to twenty-six.\"",
+    "\"So what am I?\" asked Marsha. Idris wrote it down. Thirteen, one, eighteen, nineteen, eight, one.\nMarsha checked it on her fingers. \"That's me!\" she said. \"Do you watch the light every night?\"\n\"Every night,\" said Idris. \"I count it.\"\n\"Then I'd better do a good job,\" said Marsha, and she went inside.",
+    "That night the wind{wind-air} blew hard. Rain rattled on the window. Idris sat up in bed and counted. Flash, flash, flash. Dark for twenty seconds. Flash, flash, flash. Everything was just as it should be.",
+    "Then he saw something else. Below the great light, in a small window, there was another light. It was tiny and yellow, like a torch. It blinked on and off, on and off. It blinked eight times. Then it stopped.",
+    "\"Grandad,\" said Idris, \"there's an extra light.\"\nGrandad peered out through the rain. The small window was dark. \"Just a reflection,\" he said kindly. \"The light never changes. Go to sleep.\"\nBut Idris knew what he had seen. He wrote down the number eight.",
+    "He waited. The tiny light came back. This time it blinked five times. Then there was a long gap. Then it blinked twelve times. Then another gap. Then sixteen. Idris wrote it all down with a shaking pencil: eight, five, twelve, sixteen.",
+    "Eight, five, twelve, sixteen. It was not a pattern he knew. He looked for the numbers in the sea and the numbers in the clock. Then he turned back a page, and there was his own code, with Marsha's name underneath it.",
+    "Eight is H. Five is E. Twelve is L. Sixteen is P. Idris ran to his grandad's room. \"It isn't a reflection!\" he said. \"It's a word!\"\nGrandad put on his glasses. He read{read-past} the page once. Then he looked out at the van, still parked in the rain.",
+    "\"She never went home,\" said Grandad. He was already pulling on his boots. He rang the coastguard, and they set off along the path with the big lamp. The wind{wind-air} pushed at them all the way. Idris held Grandad's sleeve and counted his steps.",
+    "The lighthouse door had blown shut, and the old lock had jammed. \"Marsha!\" shouted Grandad.\nA voice came from high up inside. \"I'm all right! I'm just stuck! My phone is out of battery!\" Grandad pushed the door with his shoulder. It did not move.",
+    "Then the coastguard's truck came bumping down the path. Two people in yellow coats got out with an iron bar. One, two, three, push! The door flew open. There stood Marsha at the bottom of the stairs, with a torch in her hand and a very big smile.",
+    "\"I shouted, but the wind{wind-air} was too loud,\" she said, back in Grandad's warm kitchen. \"Then I thought, who would notice one tiny light in all this rain? Only somebody who counts it every night.\" She looked at Idris. \"I knew you'd be watching.\"",
+    "The next evening, the storm was gone. Flash, flash, flash. Dark for twenty seconds. Then, from the small window, came a tiny yellow light. Idris counted carefully and wrote the numbers down. Twenty, eight, one, fourteen, eleven, nineteen. He smiled, and turned to his code."
+  ],
+  "easyPages": [
+    "Idris was staying with his grandad. Near the cottage was a lighthouse.",
+    "Idris liked patterns. He counted the light. Three flashes, then dark. Three flashes, then dark. It was always the same.",
+    "In the morning, a woman came in a van. Her name was Marsha. She had come to check the light.",
+    "Idris showed Marsha his number code. One is A. Two is B. Three is C.",
+    "\"Do you watch the light every night?\" said Marsha.\n\"Yes,\" said Idris. \"I count it.\"",
+    "That night, there was a storm. Idris sat up in bed and counted. Three flashes, then dark.",
+    "Then he saw a tiny yellow light. It was in a small window. It blinked eight times.",
+    "\"Look, Grandad!\" said Idris. But now the small window was dark. \"Go to sleep,\" said Grandad.",
+    "The tiny light came back. It blinked five times. Then twelve times. Then sixteen times. Idris wrote the numbers down.",
+    "Eight, five, twelve, sixteen. What did it mean? Then Idris looked at his code.",
+    "Eight is H. Five is E. Twelve is L. Sixteen is P. It was a word!",
+    "\"Marsha is still in there!\" said Grandad. He rang for help. They ran out into the storm.",
+    "The lighthouse door was stuck. \"I'm all right!\" shouted Marsha. \"But I can't get out!\"",
+    "Two people came to help. One, two, three, push! The door opened. Marsha was safe.",
+    "\"My phone did not work,\" said Marsha. \"So I used my torch. I knew you would be counting.\"",
+    "The next night, the tiny light came back. Twenty, eight, one, fourteen, eleven, nineteen. Idris looked at his code and smiled."
+  ],
+  "talk": {
+    "order": [
+      4,
+      9,
+      14
+    ],
+    "ask": [
+      "What did the last message say?",
+      "Why did Marsha think Idris would be the one to notice?"
+    ]
+  },
+  "newWords": {},
+  "look": "Idris is ten, with light brown skin, dark messy hair and glasses, in a navy jumper. Grandad has a white beard and a tweed cap. Marsha is about fifty, strong, with short grey hair and orange work clothes. It looks like a real adventure for a ten-year-old, never babyish: deep blues, warm yellow windows, big skies. The notebook shows marks and scribbles only, because the words are printed on the page beside it. The small window is always below the great light. Watercolour and pencil, few objects, no readable letters or numbers.",
+  "pictures": {
+    "cover": "The lighthouse at night with its great beam, and one tiny yellow light in the small window below it. Leave the top third plain for the title.",
+    "p01": "The cottage, the stony path and the lighthouse at dusk.",
+    "p02": "Idris at the bedroom window with a notebook and a watch. The beam is over the sea.",
+    "p03": "Marsha unloading tools from an orange van beside the lighthouse in the morning.",
+    "p04": "Idris showing Marsha his open notebook.",
+    "p05": "Marsha counting on her fingers, laughing. Idris is pleased.",
+    "p06": "Rain on the window. Idris sits up in bed, and the great light shines outside.",
+    "p07": "The lighthouse in the storm: the great beam above, and a tiny yellow light in the small window.",
+    "p08": "Grandad and Idris at the window. Outside, the small window is dark.",
+    "p09": "Idris writing fast by lamplight, with the tiny light in the distance.",
+    "p10": "Idris looking hard at an earlier page of his notebook.",
+    "p11": "Idris holding the notebook up to Grandad, who is in his pyjamas and glasses. The van shows through the window.",
+    "p12": "The two of them on the path in the storm with a big lamp.",
+    "p13": "Grandad pushing at the heavy lighthouse door.",
+    "p14": "The open door, two coastguards in yellow coats, and Marsha at the bottom of the stairs with a torch.",
+    "p15": "The warm kitchen: Marsha in a blanket with a mug, Idris and Grandad.",
+    "p16": "A calm evening. The great light, and the tiny yellow light below. Idris is at his window, smiling."
+  }
+}

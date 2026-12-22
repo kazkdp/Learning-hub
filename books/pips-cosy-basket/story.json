@@ -2,7 +2,8 @@
   "id": "pips-cosy-basket",
   "title": "Pip's Cosy Basket",
   "band": "eyfs",
-  "topic": "Everyday",
+  "topic": "Everyday stories",
+  "cloth": "blue",
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "It was a cold night. Pip had a big brown basket. He sat in it.",
@@ -16,16 +17,81 @@
     "Pip slid into the basket. Snug! His paws were warm. His tummy was warm.",
     "It was cold outside. It was cosy inside. Good night, Pip."
   ],
+  "talk": {
+    "order": [
+      2,
+      4,
+      9
+    ],
+    "ask": [
+      "What did Pip put in his basket?",
+      "Why did he put the leaf back?"
+    ]
+  },
   "newWords": {
-    "night": { "phonics": ["n", "igh", "t"] },
-    "not": { "phonics": ["n", "o", "t"] },
-    "crunch": { "phonics": ["c", "r", "u", "n", "ch"] },
-    "back": { "phonics": ["b", "a", "ck"] },
-    "puff": { "phonics": ["p", "u", "ff"] },
-    "top": { "phonics": ["t", "o", "p"] },
-    "into": { "phonics": ["in", "to"] },
-    "outside": { "phonics": ["out", "side"] },
-    "good": { "phonics": ["g", "oo", "d"] }
+    "night": {
+      "phonics": [
+        "n",
+        "igh",
+        "t"
+      ]
+    },
+    "not": {
+      "phonics": [
+        "n",
+        "o",
+        "t"
+      ]
+    },
+    "crunch": {
+      "phonics": [
+        "c",
+        "r",
+        "u",
+        "n",
+        "ch"
+      ]
+    },
+    "back": {
+      "phonics": [
+        "b",
+        "a",
+        "ck"
+      ]
+    },
+    "puff": {
+      "phonics": [
+        "p",
+        "u",
+        "ff"
+      ]
+    },
+    "top": {
+      "phonics": [
+        "t",
+        "o",
+        "p"
+      ]
+    },
+    "into": {
+      "phonics": [
+        "in",
+        "to"
+      ]
+    },
+    "outside": {
+      "phonics": [
+        "out",
+        "side"
+      ]
+    },
+    "good": {
+      "phonics": [
+        "g",
+        "oo",
+        "d"
+      ]
+    }
   },
   "look": "Copy the look of books/pips-little-red-mitten/art/: soft watercolour and pencil, cream walls, pale floorboards, few objects, lots of empty space. Pip is the same small grey mouse in the same cream knitted jumper with a front pocket. No mittens in this book. The basket, blue rug and yellow armchair are the same ones.",
   "pictures": {
