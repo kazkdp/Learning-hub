@@ -1344,6 +1344,262 @@
      ]
     }
    ]
+  },
+  "7": {
+   "title": "Years 5 and 6: blood, pulse, growing up and growing old",
+   "pieces": [
+    {
+     "file": "blood-path",
+     "view": "bloodFig",
+     "kind": "plate",
+     "guide": "guides/body-front-v2.png",
+     "canvas": [
+      1728,
+      3072
+     ],
+     "frame": {
+      "x": 386,
+      "y": 530,
+      "w": 953,
+      "h": 2042,
+      "scale": 2.2693,
+      "box": [
+       40,
+       8,
+       420,
+       900
+      ]
+     },
+     "shows": "The main figure with its heart, faint lungs, red arteries and blue veins showing on a plain sand-coloured paper body.",
+     "check": [
+      "the head, arms, hands, legs and feet are exactly where the reference figure has them",
+      "one plain sand-coloured paper body with no private parts",
+      "red and blue tubes run side by side and do not touch or cross, all the way to both hands, both feet and the head",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "heart-inside",
+     "view": "heart",
+     "kind": "plate",
+     "guide": "guides/heart-inside.png",
+     "canvas": [
+      1024,
+      1024
+     ],
+     "frame": {
+      "x": 44,
+      "y": 44,
+      "w": 936,
+      "h": 936,
+      "scale": 2.6,
+      "box": [
+       0,
+       0,
+       360,
+       360
+      ]
+     },
+     "shows": "The heart cut open: four rooms, two blue and two red, with small cream valves and four tubes.",
+     "check": [
+      "four separate rooms, blue on the left of the picture and red on the right",
+      "clean and calm, no blood",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "pose-chest",
+     "view": "front",
+     "kind": "plate",
+     "guide": "guides/body-front-v2.png",
+     "canvas": [
+      1728,
+      3072
+     ],
+     "frame": {
+      "x": 386,
+      "y": 530,
+      "w": 953,
+      "h": 2042,
+      "scale": 2.2693,
+      "box": [
+       40,
+       8,
+       420,
+       900
+      ]
+     },
+     "shows": "The right hand laid flat on the middle of the chest.",
+     "check": [
+      "the same figure as body-front-clothed: the same face, clothes, size and place on the page",
+      "ONLY the right arm (on the viewer’s left) has moved",
+      "4 fingers and 1 thumb on each hand",
+      "no text"
+     ],
+     "pose": "chest",
+     "lineUp": "core",
+     "editOf": "body-front-clothed"
+    },
+    {
+     "file": "pose-pulse",
+     "view": "front",
+     "kind": "plate",
+     "guide": "guides/body-front-v2.png",
+     "canvas": [
+      1728,
+      3072
+     ],
+     "frame": {
+      "x": 386,
+      "y": 530,
+      "w": 953,
+      "h": 2042,
+      "scale": 2.2693,
+      "box": [
+       40,
+       8,
+       420,
+       900
+      ]
+     },
+     "shows": "Two fingers of the right hand rest on the inside of the left wrist, in front of the tummy, feeling the pulse.",
+     "check": [
+      "the same figure as body-front-clothed: the same face, clothes, size and place on the page",
+      "only the two arms have moved; the head, body, shorts and legs are exactly as in body-front-clothed",
+      "the wrist and the two fingers on it are easy to see",
+      "4 fingers and 1 thumb on each hand",
+      "no text"
+     ],
+     "pose": "pulse",
+     "lineUp": "core",
+     "editOf": "body-front-clothed"
+    },
+    {
+     "file": "sheet-move",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "running",
+       "resting"
+      ]
+     ],
+     "shows": "The child from sheet-life running, and sitting down to rest.",
+     "sizes": {
+      "running": {
+       "w": 300
+      },
+      "resting": {
+       "w": 260
+      }
+     },
+     "check": [
+      "each cut-out alone in its own cell, well apart",
+      "flat #00FF00 green everywhere else, no shadows on the green",
+      "the same child as in sheet-life, the same in both",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "sheet-grow",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "bone-child",
+       "bone-adult",
+       "teeth-child",
+       "teeth-adult"
+      ],
+      [
+       "hand-young",
+       "hand-old",
+       "muscle-strong",
+       "muscle-weak"
+      ]
+     ],
+     "shows": "What changes growing up and growing old.",
+     "sizes": {
+      "bone-child": {
+       "w": 110
+      },
+      "bone-adult": {
+       "w": 170
+      },
+      "teeth-child": {
+       "w": 220
+      },
+      "teeth-adult": {
+       "w": 220
+      },
+      "hand-young": {
+       "w": 180
+      },
+      "hand-old": {
+       "w": 180
+      },
+      "muscle-strong": {
+       "w": 220
+      },
+      "muscle-weak": {
+       "w": 220
+      }
+     },
+     "check": [
+      "each cut-out alone in its own cell, well apart",
+      "flat #00FF00 green everywhere else, no shadows on the green",
+      "the pairs are easy to tell apart",
+      "the two hands are the same skin colour, shape and size",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "sheet-blood",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "blood-drop",
+       "oxygen",
+       "water-drop",
+       "food-bit"
+      ]
+     ],
+     "shows": "What the blood carries, and a drop of blood.",
+     "sizes": {
+      "blood-drop": {
+       "w": 110
+      },
+      "oxygen": {
+       "w": 90
+      },
+      "water-drop": {
+       "w": 100
+      },
+      "food-bit": {
+       "w": 110
+      }
+     },
+     "check": [
+      "each cut-out alone in its own cell, well apart",
+      "flat #00FF00 green everywhere else, no shadows on the green",
+      "four simple shapes, each its own colour",
+      "no text, letters or labels"
+     ]
+    }
+   ]
   }
  },
  "pageColour": "#F6F0E4"

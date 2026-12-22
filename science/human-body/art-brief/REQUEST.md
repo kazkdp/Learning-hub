@@ -8,7 +8,7 @@ These are pictures for a children's science app about the human body, all in one
 
 - Read this repository, branch `claude/project-thread-lwbwv7`. **Do not commit a change to any file that is already in it.** Never push to `main` and never open or merge a pull request.
 - Give the pictures back in ONE of these two ways:
-  - **A zip (the usual way):** `my-body-delivery-3.zip`, for Kas to download.
+  - **A zip (the usual way):** `my-body-delivery-3.zip` (or `-4` for part 4), for Kas to download.
   - **Upload, only if Kas asks for it:** make a new branch called `chatgpt-art` from `claude/project-thread-lwbwv7`, add your new files in `science/human-body/art-brief/inbox/` and nowhere else, and push that branch only. Claude takes pictures from that folder and nothing else.
 - Paint with your built-in image generation. Don't draw the pictures with code, and don't use an API key. If you can't make images here, stop and say so. Don't make a stand-in.
 
@@ -28,7 +28,7 @@ Physical paper-relief papercraft: heavy linen-textured card in layers, matte wat
 
 (Parts 1 and 2 are done and in the app. Thank you, they are lovely.)
 
-Paint picture 1 first, show it to Kas, then do the rest and hand it over.
+Do the part Kas asks for (part 3 first, if it isn't done). Paint its picture 1 first, show it to Kas, then do the rest and hand it over.
 
 ### 1. `sheet-animals` (3:2 wide, no cream version)
 Reference: `refs/figure-front-original.jpg` (style only).
@@ -60,6 +60,45 @@ References: your finished `eye` first, `guides/eye.png` second.
 
 > Edit this picture. Change ONLY the eyelashes: they now grow out from the edge of the upper lid, short, soft and slightly curved, pointing up and away from the eye, close together, in warm dark brown paper. They must not cross the lid like stitches. The skin, eyebrow, lid, white of the eye, brown iris, round black pupil and small highlight stay exactly the same, in exactly the same place. ABSOLUTELY NO text.
 
+## Part 4
+
+For Years 5 and 6: the blood, the pulse, growing up and growing old.
+
+### 1. `blood-path` (9:16 tall) + green copy
+References: `refs/figure-front-9x16.jpg` first, `guides/parts-blood.png` second.
+
+> Show where the blood goes in the person in the first picture, in exactly the same physical paper-relief papercraft style, on the same cream paper page. Keep the same framing and the same calm face: the head, shoulders, arms, hands, legs and feet must be in exactly the same place and size as in the first picture. The body becomes one plain, smooth sand-coloured paper shape with no clothes and no body details, like a paper lay figure. On it lie, as separate paper layers, a muted brick-red heart in the middle of the chest, two pale blush-pink lungs beside it, and long narrow paper tubes: muted red tubes and muted blue tubes, side by side with a clear gap between them, running from the heart down both arms to the hands, down both legs to the feet, and up the neck to the head. Follow the second picture for where each tube goes. The tubes are smooth and even, never touch each other and stay inside the body. ABSOLUTELY NO text, letters or labels.
+
+### 2. `heart-inside` (1:1 square) + green copy
+References: `refs/figure-front-original.jpg` (style only), `guides/heart-inside.png` (exact shapes).
+
+> Paint a model of a human heart, cut open to show the inside, in the same physical paper-relief papercraft style as the first picture, on the same cream paper page. Follow the second picture exactly for the shape, size and place of everything, and paint the green in it as cream page. The thick heart wall is muted brick-red card. Inside it are four separate rooms like shallow paper trays: the two on the left are muted blue, the two on the right are soft coral red. Between each upper and lower room lie two small cream paper flaps. The tubes are layered paper: one blue, one violet, one large red arch and one small red tube on the right. Clean, calm and tidy, like a museum model. No blood. ABSOLUTELY NO text, letters or labels.
+
+### 3. `pose-chest` (9:16 tall, no green copy)
+Reference: `refs/figure-front-9x16.jpg`.
+
+> Edit this picture. Change ONLY the arm on the left side of the picture: that elbow is bent and the open hand lies flat on the middle of the chest, as if feeling the heart beat. The face, body, shorts, the other arm, the legs, the size, the place on the page and the paper style stay exactly the same. The hand has 4 fingers and 1 thumb. ABSOLUTELY NO text.
+
+### 4. `pose-pulse` (9:16 tall, no green copy)
+Reference: `refs/figure-front-9x16.jpg`.
+
+> Edit this picture. Change ONLY the two arms: both elbows are bent in front of the tummy. The arm on the right side of the picture is held out with its palm up, and two fingers of the other hand rest gently on the inside of that wrist, feeling the pulse. The wrist and the two fingers on it are easy to see. The face, body, shorts, legs, the size, the place on the page and the paper style stay exactly the same. Each hand has 4 fingers and 1 thumb. ABSOLUTELY NO text.
+
+### 5. `sheet-move` (3:2 wide, no cream version)
+Reference: `../art/child.webp` (the same child).
+
+> A specimen sheet of two separate paper cut-outs of the SAME child as in the reference picture, in the same physical paper-relief papercraft style: the same bald head, calm face, skin, sage-green T-shirt and shorts, and bare feet. The sheet is one row of 2, one cut-out in the middle of each half, well apart and not touching. Left: the child running, seen from the side and moving to the right, one knee up, elbows bent, happy and calm. Right: the child sitting down on the floor to rest, seen from the front, legs crossed, hands on the knees. The green of the clothes is a dull sage, clearly different from the background. The background is flat plain #00FF00 green everywhere, with no shadows, texture or paper on it. ABSOLUTELY NO text.
+
+### 6. `sheet-grow` (3:2 wide, no cream version)
+Reference: `refs/figure-front-original.jpg` (style and skin only).
+
+> A specimen sheet of separate paper cut-outs in the same physical paper-relief papercraft style as the reference picture. Lay them out in a grid of 4 across and 2 down, one cut-out in the middle of each cell, well apart and not touching. Top row, left to right: one short cream thigh bone standing upright; the same thigh bone but almost twice as long and a little thicker; a child's smiling mouth from the front, with small white baby teeth and one gap; an adult's smiling mouth from the front, with a full row of bigger white teeth. Bottom row, left to right: an open hand from the back with smooth skin; the SAME hand, exactly the same shape, size and skin colour, with soft paper wrinkles and fold lines; a full, thick muted brick-red muscle with cream ends; the same muscle but thinner and flatter. Calm and kind, nothing scary. No green things. The background is flat plain #00FF00 green everywhere, with no shadows, texture or paper on it. ABSOLUTELY NO text.
+
+### 7. `sheet-blood` (3:2 wide, no cream version)
+Reference: `refs/figure-front-original.jpg` (style only).
+
+> A specimen sheet of four separate paper cut-outs in the same physical paper-relief papercraft style as the reference picture, in one row of 4, one in the middle of each quarter, well apart and not touching. Left to right: one smooth muted red paper drop with a point at the top; one round pale sky-blue paper bead; one clear light blue paper water drop with a point at the top and a small white highlight; one small golden-brown crumb of bread. Simple and calm. No green things. The background is flat plain #00FF00 green everywhere, with no shadows, texture or paper on it. ABSOLUTELY NO text.
+
 ## Check each picture before you save it
 
 - It looks like real cut paper, the same as the reference, and has no text.
@@ -85,4 +124,4 @@ If you can't run the script, say so in `notes.txt` and hand over the pictures an
 
 - Keep the full painted size. Don't shrink, crop, stretch or sharpen anything.
 - Anything with a green background: **lossless WebP** (or PNG). Everything else: **WebP at quality 92**.
-- Use exactly the names above, all files side by side with no folders, plus `notes.txt` saying what worked and what didn't. Name the zip `my-body-delivery-3.zip`.
+- Use exactly the names above, all files side by side with no folders, plus `notes.txt` saying what worked and what didn't. Name the zip after its part: `my-body-delivery-3.zip`, `my-body-delivery-4.zip`.
