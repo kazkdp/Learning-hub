@@ -1,24 +1,21 @@
 /* Calculator Studio – the dots (maths/calculator/dots.js).
-   One canvas. Every number is real dots: ones, long tens (10 dots) and hundreds (10 × 10), or £1 / 10p / 1p coins.
+   One canvas. Every number is real dots: ones, long tens (10 dots) and hundreds (10 × 10),.
    The first number is always blue and the second always orange.
 
    const dots = Dots.create(canvas, { calm: () => bool, onCount: (n) => {} });
-     dots.look({ money, rowsOf, wells, groups, mix, percent })   how this puzzle is drawn
+     dots.look({ wells })           how this puzzle is drawn
      dots.follow(calc.view())        after every key: show the numbers typed so far (returns a promise)
      dots.equals(ev)                 after = : act the sum out (returns a promise)
      dots.show(n | [rows, inRow] | { a, op, b })   a picture to count or think about
-     dots.play(a, op, b)             act out a whole sum with no numbers
-     dots.clear() · dots.pulse() · dots.picture(fn)
+     dots.clear() · dots.pulse()
    Pieces glide from where they are to where they belong; a new call simply carries on from there. */
 (function () {
   'use strict';
 
   const INK = '#33415c', BLUE = 'blue', ORANGE = 'orange', GREEN = '#2f8f6b';
   const PAINT = {
-    blue: ['#8fc0ea', '#4a8fd0', '#2c6aa8'], orange: ['#ffcf94', '#f09a48', '#cf7424'],
-    gold: ['#ffe9a6', '#e9b93c', '#b98516'], silver: ['#f6f8fa', '#bfc8d2', '#8f9ba8'], copper: ['#f3b992', '#c97a49', '#99532b']
+    blue: ['#8fc0ea', '#4a8fd0', '#2c6aa8'], orange: ['#ffcf94', '#f09a48', '#cf7424']
   };
-  const COIN = { gold: '£1', silver: '10p', copper: '1p' };
   const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
   const isInt = (n) => Math.abs(n - Math.round(n)) < 1e-9;
 
@@ -44,11 +41,6 @@
       g.shadowColor = 'transparent';
       g.fillStyle = p[1]; g.beginPath(); g.arc(m, m - thick, r - thick, 0, 7); g.fill();
       if (px > 16) { g.strokeStyle = p[0]; g.lineWidth = px * 0.035; g.beginPath(); g.arc(m, m - thick, r - thick - px * 0.018, Math.PI * 0.95, Math.PI * 1.75); g.stroke(); }
-      if (COIN[color]) {
-        g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = px * 0.045; g.beginPath(); g.arc(m, m, r * 0.8, 0, 7); g.stroke();
-        g.fillStyle = 'rgba(52,38,16,.82)'; g.font = '700 ' + px * 0.33 + 'px Quicksand, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.fillText(COIN[color], m, m + px * 0.02);
-      }
       const s = { c: c, k: (px + pad * 2) / px };
       if (sprites.size > 160) sprites.clear();
       sprites.set(key, s);
@@ -62,7 +54,7 @@
       ctx.globalAlpha = Math.min(1, p.alpha);
       const u = p.u, d = u * 0.88 * p.scale;
       if (p.type === 'text') {
-        ctx.fillStyle = p.color === BLUE ? '#2563a8' : p.color === ORANGE ? '#b85c14' : p.color || INK; ctx.font = '700 ' + p.size * u + 'px Quicksand, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = p.color === BLUE ? '#2563a8' : p.color === ORANGE ? '#b85c14' : p.color || INK; ctx.font = '700 ' + p.size * u + 'px Lexend, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         if (p.pill) { const w = ctx.measureText(p.text).width + p.size * u * 0.9, h = p.size * u * 1.45; ctx.fillStyle = GREEN; rounded(p.x - w / 2, p.y - h / 2, w, h, h); ctx.fill(); ctx.fillStyle = '#fff'; }
         ctx.fillText(p.text, p.x, p.y + p.size * u * 0.05);
       } else if (p.type === 'box') {
@@ -187,7 +179,6 @@
     // a whole number as hundreds, tens and ones (and a part of a dot). All pieces sit on the same base line.
     function block(n, pre, color, extra) {
       const out = [], neg = n < 0; n = Math.abs(n);
-      if (look.money) return coins(n, pre);
       const whole = Math.floor(n + 1e-9), part = n - whole > 1e-6 ? n - whole : 0;
       const h = Math.floor(whole / 100), t = Math.floor(whole / 10) % 10, ones = whole % 10;
       const base = h || t ? 9 : (ones + (part ? 1 : 0) > 5 ? 1 : 0);
@@ -202,18 +193,6 @@
       const cells = ones + (part ? 1 : 0);
       const w = h || t ? x + (cells ? Math.ceil(cells / 5) * 1.05 : -0.5) : Math.max(1, Math.min(5, cells));
       return { items: out, w: w, h: base + 1, n: n };
-    }
-    function coins(n, pre) {
-      const p = Math.round(n * 100), l = Math.floor(p / 100), t = Math.floor(p / 10) % 10, c = p % 10, out = [];
-      let x = 0, deep = 1;
-      const pile = (count, id, color, size) => {
-        if (!count) return;
-        const wide = count > 10 ? Math.ceil(count / 4) : Math.min(5, count);
-        for (let i = 0; i < count; i++) out.push({ id: pre + id + i, x: x + (i % wide) * 1.08, y: Math.floor(i / wide) * 1.08, color: color, z: i, scale: size });
-        deep = Math.max(deep, Math.ceil(count / wide) * 1.08); x += wide * 1.08 + 0.55;
-      };
-      pile(l, 'L', 'gold', 1); pile(t, 't', 'silver', 1); pile(c, 'c', 'copper', 0.9);
-      return { items: out, w: Math.max(1, x - 0.55), h: deep, n: n };
     }
     const frameSpot = (i) => [Math.floor(i / 10) * 5.7 + (i % 5), Math.floor((i % 10) / 5)];
     const frameSize = (n) => ({ w: n <= 5 ? Math.max(n, 1) : Math.floor((n - 1) / 10) * 5.7 + (n % 10 === 0 || n % 10 > 4 || n < 10 ? 5 : n % 10), h: n > 5 ? 2 : 1 });
@@ -232,8 +211,7 @@
       return { w: A.w + gap + B.w, h: h, items: shift(A.items, 0, (h - A.h) / 2).concat(
         [{ id: 'glyph', type: 'text', text: glyph, x: A.w + gap / 2 - 0.5, y: (h - 1) / 2, size: h > 5 ? 1.5 : 0.85, color: 'rgba(51,65,92,.55)' }], shift(B.items, A.w + gap, (h - B.h) / 2)) };
     }
-    let hideLabel = false;   // while a sum is acted out for a puzzle, the answer is not written underneath
-    function under(L, text, dy) { if (hideLabel) return L; return { w: L.w, h: L.h + 1.7, items: L.items.concat([{ id: 'label', type: 'text', pill: true, text: text, x: (L.w - 1) / 2, y: L.h + 0.45 + (dy || 0), size: L.h > 5 ? 0.95 : 0.62 }]) }; }
+    function under(L, text, dy) { return { w: L.w, h: L.h + 1.7, items: L.items.concat([{ id: 'label', type: 'text', pill: true, text: text, x: (L.w - 1) / 2, y: L.h + 0.45 + (dy || 0), size: L.h > 5 ? 0.95 : 0.62 }]) }; }
 
     function rowsLayout(r, c, color, onlyMarks) {
       const items = [];
@@ -261,23 +239,10 @@
       return { items: items, w: w, h: pileH + lines * (ch + 0.4) - 0.4 };
     }
 
-    // "16 children, 5 in each car": full groups of 5, and the last one with empty places
-    function groupLayout(a, b, sorted) {
-      const items = [];
-      if (!sorted) { const w = Math.min(a, 10); for (let i = 0; i < a; i++) items.push({ id: 'd' + i, x: i % w, y: Math.floor(i / w), color: BLUE, z: i }); return { items: items, w: w, h: Math.ceil(a / w) }; }
-      const n = Math.ceil(a / b), c = b > 4 ? 3 : 2, rows = Math.ceil(b / c), cw = c + 0.5, per = n > 5 ? Math.ceil(n / 2) : n;
-      for (let g = 0; g < n; g++) {
-        const x = (g % per) * (cw + 0.6), y = Math.floor(g / per) * (rows + 1.1);
-        items.push({ id: 'cup' + g, type: 'box', x: x - 0.75, y: y - 0.75, w: cw, h: rows + 0.5, color: '#e39a55', fill: 'rgba(240,154,72,.09)' });
-        for (let k = 0; k < b; k++) { const i = g * b + k; items.push(Object.assign({ x: x + (k % c), y: y + Math.floor(k / c), z: i }, i < a ? { id: 'd' + i, color: BLUE } : { id: 'gap' + i, color: ORANGE, hollow: 1 })); }
-      }
-      return { items: items, w: per * (cw + 0.6) - 1.1, h: Math.ceil(n / per) * (rows + 1.1) - 1.1 };
-    }
-
     const okRows = (a, b) => isInt(a) && isInt(b) && a > 0 && b > 0 && a <= 12 && b <= 12;
     const okCups = (a, b) => isInt(a) && isInt(b) && a > 0 && a <= 60 && b > 0 && b <= 12;
     const small = (n) => isInt(n) && n >= 0 && n <= 20;
-    const drawable = (n) => isFinite(n) && Math.abs(n) < 1000 && (n >= 0 || n >= -9) && (!look.money || (n >= 0 && n <= 40));
+    const drawable = (n) => isFinite(n) && Math.abs(n) < 1000 && (n >= 0 || n >= -9);
 
     /* ---------- the numbers typed so far ---------- */
     function layoutFor(v) {
@@ -294,11 +259,10 @@
           return { items: items, w: f.w, h: f.h };
         }
       }
-      if (look.groups && isInt(a) && a > 0 && a <= 40) return groupLayout(a, b, false);
       if (!op) return block(a, 'a', BLUE);
-      if (op === '×' && !look.money && isInt(a) && a > 0 && a <= 12 && (b === null || okRows(a, b))) return rowsLayout(a, b || 0, ORANGE, b === null);
-      if (op === '÷' && !look.money && b !== null && okCups(a, b)) return cupLayout(a, b, false);
-      if (op === '−' && !look.money && small(a) && b !== null && small(b)) {
+      if (op === '×' && isInt(a) && a > 0 && a <= 12 && (b === null || okRows(a, b))) return rowsLayout(a, b || 0, ORANGE, b === null);
+      if (op === '÷' && b !== null && okCups(a, b)) return cupLayout(a, b, false);
+      if (op === '−' && small(a) && b !== null && small(b)) {
         const items = [];
         for (let i = 0; i < Math.max(a, b); i++) { const s = frameSpot(i), out = i >= a - b; items.push({ id: i < a ? 'ao' + i : 'owe' + i, x: s[0], y: s[1], z: i, color: i >= a ? 'rgba(190,74,64,.85)' : out ? ORANGE : BLUE, hollow: i >= a ? 1 : 0 }); }
         const f = frameSize(Math.max(a, b));
@@ -306,7 +270,7 @@
       }
       const A = block(a, 'a', BLUE);
       if (b === null) return beside(A, { items: [], w: 1.4, h: 1 }, op);
-      return beside(A, block(b, 'b', ORANGE, op === '−' && !look.money ? { hollow: 1 } : null), op);
+      return beside(A, block(b, 'b', ORANGE, op === '−' ? { hollow: 1 } : null), op);
     }
     // 4 then 7: the four ones each stretch into a ten before the seven ones come in
     function shiftDigits(pre) {
@@ -322,9 +286,9 @@
       const prev = last;
       last = { v: v };
       run++;
-      if (v.sci) return Promise.resolve();
+      if (v.mode === 'phone') return Promise.resolve();   // brackets are shown by a paper picture (scenes.js)
       custom = null;
-      if (prev && prev.v && !look.money && !look.wells) {
+      if (prev && prev.v && !look.wells) {
         const p = prev.v;
         if (v.op && p.op === v.op && v.b !== null && p.b !== null && v.b >= 10 && isInt(v.b) && isInt(p.b) && Math.floor(v.b / 10) === p.b) shiftDigits('b');
         else if (!v.op && !p.op && !p.empty && v.a >= 10 && isInt(v.a) && isInt(p.a) && Math.floor(v.a / 10) === p.a) shiftDigits('a');
@@ -336,27 +300,17 @@
     async function equals(ev) {
       const me = ++run, on = () => me === run, a = ev.a, b = ev.b, op = ev.op, r = ev.result;
       last = { v: { a: r, op: '', b: null, empty: false }, done: true };
-      const text = (n) => (look.money ? CalcStages.tag(n) : CalcLogic.format(n));
+      const text = (n) => CalcLogic.format(n);
       custom = null;
       if (ev.type === 'fn') return squares(ev, on);
-      if (look.percent) return percent(on);
-      if (look.mix) return mix(on);
       if (ev.plain || !isFinite(r)) return;
-      if (look.rowsOf && isInt(r / look.rowsOf) && r / look.rowsOf <= 12) {
-        const k = look.rowsOf, n = r / k, L = rowsLayout(n, k, BLUE);
-        L.items = L.items.filter((q) => q.id.indexOf('mark') < 0);
-        L.items.forEach((q) => { if (q.id.indexOf('g' + (n - 1) + '_') === 0) q.color = ORANGE; });
-        await sync(place(under(L, text(r))), { stagger: 30 });
-        return;
-      }
-      if (look.groups && op === '÷' && okCups(a, b)) return sync(place(groupLayout(a, b, true)), { dur: 900, from: 'here' });
       if (look.wells) {
         if (op === '−' && small(a) && b <= a) { for (let i = 0; i < b; i++) { const p = pieces.get('ao' + (a - 1 - i)); if (p) { p.dead = true; go(p, { y: p.y - p.u * 1.4, alpha: 0 }, 520, i * 70); } } await settle(); }
         else await wait(250);
         return;
       }
       if (![a, b, r].every((n) => drawable(n))) { if (on()) await sync([]); if (on() && drawable(r)) await sync(place(block(r, 'a', BLUE))); return; }
-      if (op === '+' && !look.money && isInt(a) && isInt(b)) {
+      if (op === '+' && isInt(a) && isInt(b)) {
         if (a < 10 && b < 10) {
           const n = a + b, f = frameSize(n);
           const items = frames(a, 0, 'ao', BLUE).concat(frames(b, a, 'bo', ORANGE));
@@ -366,7 +320,7 @@
         }
         return addTens(a, b, r, on, text);
       }
-      if (op === '−' && !look.money && isInt(a) && isInt(b)) {
+      if (op === '−' && isInt(a) && isInt(b)) {
         if (small(a) && small(b)) {
           for (let i = 0; i < Math.min(a, b); i++) {
             const p = pieces.get('ao' + (a - 1 - i)); if (!p) continue;
@@ -386,7 +340,7 @@
         }
         if (r >= 0) return takeTens(a, b, r, on, text);
       }
-      if (op === '×' && !look.money && okRows(a, b)) {
+      if (op === '×' && okRows(a, b)) {
         const L = rowsLayout(a, b, ORANGE);
         await sync(place(under(L, text(r))), { dur: 420, stagger: 20 });
         const lab = pieces.get('label');
@@ -399,7 +353,7 @@
         }
         return;
       }
-      if (op === '÷' && !look.money && okCups(a, b)) {
+      if (op === '÷' && okCups(a, b)) {
         const L = cupLayout(a, b, true), P = place(under(L, text(r))), me2 = P.filter((q) => q.id !== 'label');
         const boxes = me2.filter((q) => q.type === 'box');
         const rest = me2.filter((q) => q.type !== 'box' && q.type !== 'pie');
@@ -492,28 +446,6 @@
       const S = { items: shift(L.items, 1.1, 1.05), w: n + 1.1, h: n + 1.05 };
       await sync(place(ev.fn === 'x²' ? under(S, CalcLogic.format(ev.result)) : S), { stagger: 18, dur: 640 });
     }
-    // 30% of 40: all of it is 10 columns, each one is 10%
-    async function percent(on) {
-      const a = look.percent[0], p = look.percent[1], col = a / 10, items = [];
-      const tall = col <= 5 ? col : Math.ceil(col / 2), two = col > 5 ? 2 : 1;
-      for (let c = 0; c < 10; c++) for (let i = 0; i < col; i++) items.push({ id: 'k' + c + '_' + i, x: c * (two + 0.45) + (two === 2 ? i % 2 : 0), y: two === 2 ? Math.floor(i / 2) : i, color: BLUE, z: i });
-      const L = { items: items, w: 10 * (two + 0.45) - 0.45, h: tall };
-      await sync(place(under(L, '100% is ' + a)), { stagger: 12 }); if (!on()) return;
-      await wait(500); if (!on()) return;
-      for (let c = 0; c < p / 10 && on(); c++) {
-        for (let i = 0; i < col; i++) { const q = pieces.get('k' + c + '_' + i); if (q) { q.color = ORANGE; q.scale = 1.2; go(q, { scale: 1 }, 420); } }
-        const lab = pieces.get('label'); if (lab) lab.text = (c + 1) * 10 + '% is ' + (c + 1) * col;
-        if (o.onCount) o.onCount(c);
-        await wait(330);
-      }
-    }
-    // (2 + 3) × 4: one row is 2 blue and 3 orange; there are 4 of those rows
-    async function mix(on) {
-      const a = look.mix[0], b = look.mix[1], c = look.mix[2], row = (i) => { const out = []; for (let j = 0; j < a + b; j++) out.push({ id: 'm' + i + '_' + j, x: j, y: i, color: j < a ? BLUE : ORANGE, z: j }); return out; };
-      let items = [];
-      for (let i = 0; i < c && on(); i++) { items = items.concat(row(i)); await sync(place(under({ items: items, w: a + b, h: c }, String((a + b) * (i + 1)))), { stagger: i ? 12 : 70, dur: i ? 360 : 520 }); if (o.onCount) o.onCount(i); await wait(i ? 160 : 420); }
-    }
-
     /* ---------- pictures ---------- */
     function show(what, spread) {
       run++; custom = null; last = { shown: what, spread: spread };
@@ -527,24 +459,9 @@
       } else L = block(what, 'a', BLUE);
       return sync(place(L), { stagger: 60 });
     }
-    async function play(a, op, b) {
-      const key = (busy = {}), mine = () => busy === key, view = (x, y) => ({ a: a, op: x, b: y, empty: false });
-      run++; custom = null;
-      pieces.clear(); paint();
-      const step = async (v) => { if (!mine()) return; run++; await sync(place(layoutFor(v)), { dur: 620, stagger: 90 }); };
-      await step(view('', null)); await wait(650);
-      if (op === '+') await step(view('+', null));
-      await step(view(op, b)); await wait(op === '−' ? 500 : 700);
-      if (!mine()) return;
-      const keep = look; look = Object.assign({}, look, { wells: 0, rowsOf: 0 });
-      hideLabel = true;
-      try { await equals({ type: 'eq', a: a, op: op, b: b, result: CalcLogic.sum(a, op, b) }); } finally { hideLabel = false; if (mine()) look = keep; }
-    }
-
     function clear() { run++; busy = null; custom = null; last = null; return sync([], {}); }
     function reset(l) { run++; busy = null; look = l || {}; custom = null; last = null; pieces.forEach((p) => { p.dead = true; go(p, { alpha: 0 }, 180); }); const old = [...pieces.values()]; pieces.clear(); old.forEach((p) => pieces.set('~' + (++uid) + 'r', p)); kick(); }
     function pulse(only) { let i = 0; pieces.forEach((p) => { if (p.type === 'dot' && !p.dead && !p.hollow && !p.m && (!only || p.color === only)) { p.scale = 1.18; go(p, { scale: 1 }, 520, 70 * i++); } }); return settle(); }
-    function picture(fn) { run++; busy = null; pieces.clear(); custom = fn; paint(); }
     function resize() {
       const r = canvas.getBoundingClientRect(); if (!r.width || !r.height) return;
       const nw = Math.round(r.width), nh = Math.round(r.height), nd = Math.min(2.5, window.devicePixelRatio || 1);
@@ -555,7 +472,7 @@
     }
     if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas); else window.addEventListener('resize', resize);
     resize();
-    return { look: (l) => { look = l || {}; }, reset: reset, follow: follow, equals: equals, show: show, play: play, clear: clear, pulse: pulse, picture: picture, resize: resize, settle: settle, paint: paint, PAINT: PAINT,
+    return { look: (l) => { look = l || {}; }, reset: reset, follow: follow, equals: equals, show: show, clear: clear, pulse: pulse, resize: resize, settle: settle, paint: paint, PAINT: PAINT,
       set speed(v) { speed = v; }, get pieces() { return pieces; } };
   }
   window.Dots = { create: create };

@@ -1,28 +1,31 @@
 # Calculator Studio
 
-Teaches a child to use a calculator. Every sum he presses is acted out with dots, so the answer is never just a number that appears.
+Teaches a child to use a calculator and to check what it says (version 2, Kas's plan, 22 Dec 2026). It teaches the tool, not the maths: every sum is acted out, so nobody needs to know their times tables first.
 
-| File | What it holds |
+`calculator.html` is the front page: pick one of four calculators and open a chapter. (Kas took the free calculator off it, 22 Dec 2026.) `calculator.html?ch=keys` is a chapter. Each chapter has its own ladder, its own line in the Parent Report and its own saved record (`maths/calculator/keys.html`), and they open in any order.
+
+| Chapter | Stages |
 |---|---|
-| `calc.js` | The calculator itself (`CalcLogic`): what each key does. No page code. |
-| `stages.js` | The lesson plan: 28 stages, the puzzle maker (`make`) and Ollie's demo puzzle (`demo`) for each. |
-| `dots.js` | The moving dots, coins, tens and groups, drawn on one canvas. |
-| `art.js` | The four calculator colours, the shop pictures, the thermometer and the penny line. |
-| `words.js` | What Ollie says out loud, for each instruction, tip and example. |
-| `game.js` | Joins them up: showing, pressing, help, the demo, the free calculator. |
-| `look.css` | How it looks. |
+| `keys` Keys & Screen | find, count, clear, rub, digits |
+| `sums` Basic Sums & Sense | add, take, times, share, fix, about, slip, back, head, broken |
+| `money` Money & Real Life | point, money, shop, round, left |
+| `power` Power Keys (`optional` in `kit/curriculum.js`: hidden until a grown-up shows it) | zero, order, brackets, squares, percent |
 
-## The order of the lessons
+| File | What it does |
+|---|---|
+| `calc.js` | What each key does (`CalcLogic`). No page code. |
+| `keypad.js`, `keypad.css` | The calculator: keys, screen, the line showing the sum, four looks. It stands alone, so it can move to `kit/` later. |
+| `puzzles.js`, `ch-*.js` | The puzzles, one file per chapter. |
+| `dots.js`, `scenes.js` | The pictures: counters, and paper cut-outs (door, bus, till, cars, number line). |
+| `words.js` | What Ollie says. The screen shows the whole instruction; out loud it is short. |
+| `studio.js`, `home.js`, `game.js` | What both pages share, the front page, and a chapter. |
+| `look.css` | The page's look. |
 
-1. **Meeting the keys:** find the key, count and press, C, +, −.
-2. **What the keys mean:** act out a story, two-digit numbers, big sums, rub out a slip, pressing = again and again, ×, ÷.
-3. **Thinking with it:** which key, a broken key, about how many, can that be right, checking backwards.
-4. **Everyday use:** the dot, money, shopping, left-overs, in your head or on the calculator.
-5. **Further on:** below zero, the order of a sum, brackets, squares and roots, rounding to the penny, percent.
+## Rules
 
-## Good to know
-
-- The calculator works out sums in the order they are pressed, as a simple one does. Only the bracket stages work out × and ÷ first.
-- Watch me is on the hub's paper stage (`showDemo` in `game.js`, `kit/turn.js`); the child's first go is a copy of the same puzzle, with no star.
-- What Ollie says is in `words.js`: the screen shows the whole instruction, out loud it is short. Recorded lines: `tools/voice-lines/calculator.json`, how to: `VOICE.md`.
-- `window.calculatorGame.play('percent', 0)` opens any stage and step for testing.
+- 🔒 Kas: no tap guard on the calculator's keys, ever. `kit/guard.js` is only for the answer cards.
+- 🔒 Kas: `keypad.js` knows nothing about lessons, the ladder or stars.
+- Wrong keys stay out in the first three stages. After that they go in, and `⌫` puts them right; a slip he fixes himself costs nothing.
+- The calculator works from left to right, as a simple one does. Only `mode: 'phone'` does × and ÷ first.
+- Blue is the first number and orange is the second, everywhere.
+- To test: `calculatorGame.play('shop', 0)` on a chapter page opens any stage and step (steps count from 0).

@@ -31,17 +31,21 @@
     },
     glide: (t) => ({ wL: 78 + Math.sin(t * 2) * 6, wR: 78 - Math.sin(t * 2) * 6, by: Math.sin(t * 1.4) * 6, br: Math.sin(t * 0.9) * 6, tuck: 1, look: 0.4 }),
     hoot: (t, a) => {
-      const p = cyc(t, 2.6), h1 = bump(p, 0.2, 0.42), h2 = bump(p, 0.48, 0.75);
-      if (a && a.scene && p > 0.2 && p < 0.24 && !a._h) { a._h = 1; a.scene.word(a.x + 46 * a.s, a.y - 120 * a.s, 'Hoot!', 0.9); }
-      if (p < 0.1) a._h = 0;
-      return { beak: Math.max(h1, h2), tilt: -10 * (h1 + h2), hy: 3 * (h1 + h2), sy: 1 - 0.04 * (h1 + h2), wL: 8 * (h1 + h2), wR: 8 * (h1 + h2) };
+      const p = cyc(t, 2.6), h1 = bump(p, 0.08, 0.38), h2 = bump(p, 0.44, 0.84);
+      if (a && a.scene && p > 0.1 && p < 0.16 && !a._h) { a._h = 1; a.scene.word(a.x + 78 * a.s, a.y - 112 * a.s, 'Hoo hoo!', 1.1, { life: 2.1, vy: -8 }); }
+      if (p < 0.06) a._h = 0;
+      return { beak: 1.5 * Math.max(h1, h2), tilt: -10 * (h1 + h2), hy: 3 * (h1 + h2), sy: 1 - 0.04 * (h1 + h2), wL: 8 * (h1 + h2), wR: 8 * (h1 + h2) };
     },
     read: (t) => { const p = cyc(t, 3.6); const line = cyc(t, 1.2); return { wL: -30, wR: -30, grip: 1, tilt: 7 - 6 * bump(p, 0.86, 1), lookY: 0.9, look: p > 0.86 ? 0.8 : -0.7 + 1.4 * line, sy: 1 + Math.sin(t * 2) * 0.008, eyes: p > 0.88 && p < 0.97 ? 'happy' : 'open' }; },
     sleep: (t, a) => { if (a && a.scene && Math.random() < 0.012) a.scene.zzz(a.x + 30 * a.s, a.y - 110 * a.s); return { eyes: 'closed', tilt: 10 + Math.sin(t * 0.9) * 3, hy: 4, sy: 1 + Math.sin(t * 1.5) * 0.02, wL: -2, wR: -2 }; },
     point: (t, a) => ({ wR: 98 + Math.sin(t * 2.4) * 4, wL: 6, tilt: -6, look: 0.9, lookY: -0.2, beak: a && a.talking ? 0 : 0 }),
     teach: (t) => { const p = cyc(t, 3); const k = bump(p, 0, 0.5); return { wR: 70 + 30 * k, wL: 8, tilt: -6 + 10 * bump(p, 0.5, 1), look: 0.8 - 1.4 * bump(p, 0.5, 1), beak: 0.6 * Math.max(0, Math.sin(t * 11)) * k }; },
     dance: (t) => { const s = Math.sin(t * 4.2); return { br: s * 9, bx: s * 5, by: -Math.abs(Math.cos(t * 4.2)) * 8, wL: 40 + 50 * Math.max(0, s), wR: 40 + 50 * Math.max(0, -s), tilt: -s * 10, eyes: 'happy' }; },
-    clap: (t) => { const k = Math.pow(S01(t * 11), 0.6); return { wL: -20, wR: -20, grip: 1, gx: k, gy: 6, eyes: 'happy', mouth: 1, beak: 0.3, by: Math.sin(t * 5.5) * 1.5 - 1, tilt: Math.sin(t * 2.75) * 6 }; },
+    clap: (t, a) => {   // both wings open wide, then meet in front with little lines at each clap
+      const T = 0.62, p = cyc(t, T), g = p < 0.16 ? 0 : p < 0.55 ? ease((p - 0.16) / 0.39) : 1 - Math.pow((p - 0.55) / 0.45, 2.2), n = Math.floor(t / T);
+      if (a && a.scene && p < 0.12 && a._c !== n) { a._c = n; a.scene.clapLines(a.x, a.y - 48 * a.s, a.s * 0.85); }
+      return { wL: -20, wR: -20, grip: 1, gx: 1.05 - 1.75 * g, gy: 10, eyes: 'happy', mouth: 1, beak: 0.5, by: p < 0.16 ? 1.5 : 0, tilt: Math.sin(t * Math.PI / T) * 5 };
+    },
     think: (t) => ({ wR: -30, wL: 4, grip: 0, tilt: -10 + Math.sin(t * 0.9) * 3, look: 0.6, lookY: -0.9, sy: 1 + Math.sin(t * 2) * 0.01, hy: Math.sin(t * 0.9) * 1 }),
     look: (t) => { const turn = Math.sin(t * 0.8); return { turn, tilt: turn * 6, look: turn * 0.8, sy: 1 + Math.sin(t * 2) * 0.01 }; },
     turnHead: (t) => { const p = cyc(t, 5), k = ease(clamp(bump(p, 0.05, 0.75) * 1.5, 0, 1)); return { turn: k, tilt: k * 25, look: k * 0.9 }; },
@@ -177,7 +181,7 @@
     } },
     run: { form: 'stand', f: (t, a) => {
       const w = t * 11, s = Math.sin(w), c = Math.cos(w);
-      if (a && a.scene && Math.random() < 0.06) a.scene.puff(a.x - 40 * a.s * a.flip, a.y, 1);
+      if (a && a.scene && Math.random() < 0.1) { a.scene.puff(a.x - 40 * a.s * a.flip, a.y, 1); a.scene.dash(a.x - 92 * a.s * a.flip, a.y - 20 - Math.random() * 74 * a.s, a.flip); }
       return { lf: -38 * s, lf2: -30 * s + 10, lb: 38 * s, lb2: 30 * s - 10, br: -5 * c, by: -9 * Math.abs(s), head: 4 * c, jaw: 0.5, wag: 10, tail: -20 };
     } },
     fetch: { form: 'stand', f: (t, a) => { const r = DOG_ACTS.run.f(t, a); r.jaw = 0.3; r.tongue = 0; return r; } },
@@ -202,7 +206,7 @@
       return { br: 7 * s * k, bx: 3 * s * k, head: 10 * Math.sin(t * 34 + 0.8) * k, eyes: k > 0.2 ? 'closed' : 'open', jaw: 0.1, wag: 30 * k + 6, wagSpeed: 16, earShake: s * k };
     } },
     sniff: { form: 'stand', f: (t, a) => {
-      if (a && a.scene && Math.random() < 0.01) a.scene.word(a.x + 90 * a.s * a.flip, a.y - 50 * a.s, 'sniff sniff', 0.6);
+      if (a && a.scene && Math.random() < 0.01) a.scene.word(a.x + 90 * a.s * a.flip, a.y - 122 * a.s, 'sniff sniff', 0.7);
       return { head: 24 + Math.sin(t * 1.7) * 6, hy: 12, hx: 8, br: 6, jaw: 0, tongue: 0, hxW: Math.sin(t * 20) * 1, wag: 14 };
     } },
     sit: { form: 'sit', f: (t) => ({ jaw: 0.25 + 0.12 * Math.sin(t * 9), head: Math.sin(t * 0.6) * 5, wag: 12, wagSpeed: 4 }) },
