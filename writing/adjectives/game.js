@@ -90,6 +90,7 @@
   }
   const voiceOn = () => setting('readAloud') !== false;
   const soundsOn = () => setting('sounds') !== false;
+  const W = window.DescribingWords;   // what is said out loud (words.js)
   let talkGen = 0;
   const keepU = [];
   let talker = null;
@@ -114,7 +115,7 @@
   }
   function talk(text, opts) {
     opts = opts || {};
-    const clean = speakable(text);
+    const clean = speakable(W.spoken(text));
     const readMs = Math.max(680, clean.length * 55);
     if (!clean) return Promise.resolve(true);
     const who = opts.who || null;
@@ -1289,7 +1290,7 @@
     const g = ++gen;
     P = p;
     const needsPreview = p.mode === 'contrast' && p.pairKey && p.items.length === 2 &&
-      !p.demo && !p.review && !p.challenge && !FAST && !st.seenPairs.includes(p.pairKey);
+      !p.demo && !p.copy && !p.review && !p.challenge && !FAST && !st.seenPairs.includes(p.pairKey);
 
     T = {
       at: 0,
@@ -1307,8 +1308,9 @@
       demo: !!p.demo,
       lock: 0,
       idle: 0,
-      idlePrompted: false
+      idlePrompted: !!p.prompted
     };
+    againBtn.hidden = !!p.demo;
     remember(p.recentKey || p.id);
     renderStage(false);
     renderStrip();
@@ -1329,7 +1331,7 @@
       const parts = promptPartsFor(p, isFirstInStage);
       if (p.challenge) {
         tip('⬆️ Challenge!');
-        talkSeq(['A challenge!'].concat(parts.length ? parts : [p.promptIntro || p.promptSpeak]));
+        talkSeq(['A challenge! Give it a go.'].concat(parts.length ? parts : [p.promptIntro || p.promptSpeak]));
       } else if (parts.length) {
         talkSeq(parts);
       }
@@ -1395,7 +1397,7 @@
   function recordMiss(slot, errorType, branch) {
     T.mistakes++;
     const bias = guard && !T.demo ? guard.recordMiss(slot || 'choice') : null;
-    if (T.mistakes === 1 && !T.demo && !P.missed) {
+    if (T.mistakes === 1 && !T.demo && !P.copy && !P.missed) {
       P.missed = true;
       try {
         Stars.miss(P.skill, diagMeta({
@@ -1423,8 +1425,7 @@
     const g = gen;
     if (item.ok) {
       playSound('place', 1);
-      complete(fromDemo);
-      return;
+      return complete(fromDemo);
     }
     recordMiss('pic:' + id, P.mode === 'grid2' ? 'two-trait-grid' : 'contrast-pick');
     T.out.add(id);
@@ -1801,9 +1802,13 @@
   async function complete(fromDemo) {
     const g = gen;
     T.phase = 'done';
+    againBtn.hidden = true;
     stopIdle();
     const clean = T.mistakes === 0;
-    if (!T.demo) {
+    if (P.copy) {                       // the same one Ollie did: no star, and the ladder isn't told
+      if (guard) guard.finishItem(clean);
+      playSound('yay');
+    } else if (!T.demo) {
       const gRes = guard ? guard.finishItem(clean) : { ms: null, impulsive: false };
       const meta = diagMeta({
         ms: gRes.ms,
@@ -1953,6 +1958,7 @@
 
   function onNext() {
     stopTalk();
+    if (resume) { const p = resume; resume = null; startPuzzle(p); return; }   // back to the puzzle he asked for help with
     nextPuzzle();
   }
 
@@ -1986,30 +1992,15 @@
     owlSeq('new', [['land', 0], ['wave', 1150], ['teach', 2700]]);
     const g = ++gen;
     clearTimeout(newCardTimer);
-    const introPrefix = mode === 'again'
-      ? 'Watch how to do it. '
-      : mode === 'challenge'
-        ? 'Here is a challenge! '
-        : '';
-    talk(introPrefix + S.line + ' Watch me.', { who: owlHost('new') }).then(() => {
-      if (g === gen && $('newCard').classList.contains('show')) {
-        newCardTimer = setTimeout(startDemoFromCard, FAST ? 5 : 900);
-      }
+    talk(mode === 'again' ? '' : 'Here’s a new puzzle.', { who: owlHost('new') }).then(() => {
+      if (g === gen && $('newCard').classList.contains('show')) newCardTimer = setTimeout(startDemoFromCard, FAST ? 5 : mode === 'again' ? 2200 : 900);
     });
   }
 
   function startDemoFromCard() {
     if (!$('newCard').classList.contains('show')) return;
     clearTimeout(newCardTimer);
-    hide('newCard');
     runDemo(newCardStage, true);
-  }
-
-  function banner(kind, text, small) {
-    const b = $('demoBanner');
-    if (!kind) { b.className = 'demo-banner'; b.innerHTML = ''; return; }
-    b.className = 'demo-banner show ' + kind;
-    b.innerHTML = esc(text) + (small ? `<small>${esc(small)}</small>` : '');
   }
 
   const DEMO = {
@@ -2027,155 +2018,54 @@
     create: (n) => makePuzzle(n, 0, { entry: C.CREATE_ITEMS[0], extra: 0, demo: true })
   };
 
-  let demoGen = 0;
-  async function fingerTo(el, dg) {
-    if (!el || dg !== demoGen) return;
-    const f = $('finger');
-    const r = el.getBoundingClientRect();
-    f.classList.add('show');
-    f.style.transform = `translate(${Math.round(r.left + r.width / 2)}px, ${Math.round(r.top + r.height / 2)}px)`;
-    await wait(700);
-    if (dg !== demoGen) return;
-    f.classList.add('press');
-    await wait(200);
-    f.classList.remove('press');
-  }
-
-  async function coach(text, dg) {
-    if (dg !== demoGen) return;
-    tip('💭 ' + text);
-    await talk(text);
-    await wait(220);
-  }
+  /* "Watch me" on the hub's paper stage (kit/turn.js): Ollie does one, then the child copies that same one. */
+  const demo = Turn.show({ curtain: '#2B7F88', top: '#F6E7C8' });
+  const againBtn = demo.againButton(document.querySelector('.stage-wrap'), () => showMeAgain());
+  againBtn.hidden = true;
+  let resume = null;
 
   function stopDemo() {
-    demoGen++;
-    $('finger').classList.remove('show', 'press');
-    $('game').classList.remove('demo-on');
-    banner(null);
+    demo.stop();
+    resume = null;
   }
 
-  async function runDemo(stage, isNew) {
-    const dg = ++demoGen;
-    const id = SID(stage);
-    const p = DEMO[id](stage);
-    $('game').classList.add('demo-on');
-    banner('watch', '👀 Watch me', 'Just watch for a moment');
-    startPuzzle(p);
-    await wait(750);
-    if (dg !== demoGen) return;
-
-    if (p.mode === 'contrast' || p.mode === 'grid2') {
-      const explain = p.mode === 'grid2'
-        ? 'Check size and colour: the big red ball!'
-        : id === 'colours'
-          ? 'Red! Tap the red ball.'
-          : id === 'size'
-            ? 'Big! Tap the big dog.'
-            : 'Full! Tap the full bucket.';
-      await coach(explain, dg);
-      const right = p.items.find((x) => x.ok);
-      await fingerTo(document.querySelector(`#stage [data-pic="${right.id}"]`), dg);
-      if (dg !== demoGen) return;
-      $('finger').classList.remove('show');
-      onPicture(right.id, true);
-      await wait(1300);
-    } else if (p.mode === 'choose') {
-      await coach('The umbrella has spots — spotty!', dg);
-      const r = rightCard();
-      await fingerTo(document.querySelector(`#bank [data-id="${r.id}"]`), dg);
-      if (dg !== demoGen) return;
-      $('finger').classList.remove('show');
-      await onCard(r.id, true);
-    } else if (p.mode === 'flip') {
-      await coach('Full... the opposite adjective is empty!', dg);
-      const r = rightCard();
-      await fingerTo(document.querySelector(`#bank [data-id="${r.id}"]`), dg);
-      if (dg !== demoGen) return;
-      $('finger').classList.remove('show');
-      await onCard(r.id, true);
-    } else if (p.mode === 'slot') {
-      await coach('The umbrella is spotty.', dg);
-      const r = rightCard();
-      await fingerTo(document.querySelector(`#bank [data-id="${r.id}"]`), dg);
-      if (dg !== demoGen) return;
-      $('finger').classList.remove('show');
-      await onCard(r.id, true);
-    } else if (p.mode === 'two') {
-      await coach('Size first: big!', dg);
-      const r1 = rightCard();
-      await fingerTo(document.querySelector(`#bank [data-id="${r1.id}"]`), dg);
-      if (dg !== demoGen) return;
-      await onCard(r1.id, true);
-      await wait(420);
-      await coach('Now colour: red!', dg);
-      const r2 = rightCard();
-      await fingerTo(document.querySelector(`#bank [data-id="${r2.id}"]`), dg);
-      if (dg !== demoGen) return;
-      $('finger').classList.remove('show');
-      await onCard(r2.id, true);
-    } else if (p.mode === 'detective') {
-      await coach('The red ball bounced. Red describes the ball!', dg);
-      await fingerTo(document.querySelector(`#strip [data-tok="${p.adjIndices[0]}"]`), dg);
-      if (dg !== demoGen) return;
-      $('finger').classList.remove('show');
-      await onTok(p.adjIndices[0], true);
-    } else if (p.mode === 'vivid') {
-      await coach('Not just big — enormous! Watch it grow!', dg);
-      const r = rightCard();
-      await fingerTo(document.querySelector(`#bank [data-id="${r.id}"]`), dg);
-      if (dg !== demoGen) return;
-      $('finger').classList.remove('show');
-      await onCard(r.id, true);
-    } else if (p.mode === 'compare') {
-      await coach('Comparing two balls: the red ball is bigger!', dg);
-      const r = rightCard();
-      await fingerTo(document.querySelector(`#bank [data-id="${r.id}"]`), dg);
-      if (dg !== demoGen) return;
-      $('finger').classList.remove('show');
-      await onCard(r.id, true);
-    } else if (p.mode === 'expand') {
-      const cues = ['Adjective first: muddy!', 'Naming word: dog!', 'Where is it? Under the tree!'];
-      for (let k = 0; k < p.targets.length; k++) {
-        await coach(cues[k] || p.targets[k], dg);
-        const r = rightCard();
-        await fingerTo(document.querySelector(`#bank [data-id="${r.id}"]`), dg);
-        if (dg !== demoGen) return;
-        await onCard(r.id, true);
-        if (k < p.targets.length - 1) await wait(320);
-      }
-      $('finger').classList.remove('show');
-    } else if (p.mode === 'create') {
-      await coach('Build your own sentence with the tiles — or tap Type anytime!', dg);
-      for (let k = 0; k < p.targets.length; k++) {
-        const r = rightCard();
-        await fingerTo(document.querySelector(`#bank [data-id="${r.id}"]`), dg);
-        if (dg !== demoGen) return;
-        await onCard(r.id, true);
-        if (k < p.targets.length - 1) await wait(260);
-      }
-      $('finger').classList.remove('show');
-    }
-
-    if (dg !== demoGen) return;
-    $('finger').classList.remove('show');
-    await wait(380);
-    if (dg !== demoGen) return;
-    $('game').classList.remove('demo-on');
-    banner('turn', 'Your turn!');
-    tip('');
-    $('bank').innerHTML = `<button type="button" class="btn-primary next-btn ready" id="turnBtn">Your turn ➜</button>`;
-    setBankEmpty(false);
-    talk('Now it’s your turn!');
-    if (isNew && cardPlan) {
-      ladder.shown(cardPlan);
-      cardPlan = null;
-    }
+  function runDemo(stage, fromCard, again) {
+    stopTalk();
+    stopIdle();
+    const p = DEMO[SID(stage)](stage), lines = W.DEMO[p.sid], n = p.targets ? p.targets.length : 1;
+    const tapCard = (s) => { const r = rightCard(); return s.go(() => document.querySelector(`#bank [data-id="${r.id}"]`)).then(() => s.tap(() => document.querySelector(`#bank [data-id="${r.id}"]`), { quick: true })).then(() => onCard(r.id, true)); };
+    return demo.run({
+      again: !!again || (fromCard && !cardPlan),
+      parts: n + 1,
+      set() { hideCards(); startPuzzle(p); window.scrollTo(0, 0); },
+      async act(s) {
+        for (let k = 0; k < n; k++) {
+          if (lines[k]) await s.tell(lines[k]);
+          if (!k) s.bead();
+          if (p.mode === 'contrast' || p.mode === 'grid2') {
+            const id = p.items.find((x) => x.ok).id;
+            await s.tap(() => document.querySelector(`#stage [data-pic="${id}"]`));
+            await onPicture(id, true);
+          } else if (p.mode === 'detective') {
+            await s.tap(() => document.querySelector(`#strip [data-tok="${p.adjIndices[0]}"]`));
+            await onTok(p.adjIndices[0], true);
+          } else await tapCard(s);
+          await s.wait(260);
+          s.bead();
+        }
+        await s.wait(700);
+        if (fromCard && cardPlan) { ladder.shown(cardPlan); cardPlan = null; }
+      },
+      yours() { startPuzzle(Object.assign({}, p, { demo: false, copy: true })); }
+    });
   }
 
-  function yourTurn() {
-    stopDemo();
-    nextPuzzle();
+  // Ollie waits in the corner: tap him to see it again
+  function showMeAgain() {
+    if (!P || !T || T.phase !== 'build' || demo.on || anyCardOpen()) return;
+    const back = P.copy ? resume : Object.assign(P, { prompted: true }), stage = P.stage;
+    runDemo(stage, false, true);
+    resume = back;
   }
 
   function showEnd() {
@@ -2314,7 +2204,6 @@
       const c = e.target.closest('.card');
       if (c && c.dataset.id) return onCard(c.dataset.id);
       if (e.target.closest('#nextBtn')) return onNext();
-      if (e.target.closest('#turnBtn')) return yourTurn();
       if (e.target.closest('#typePeekBtn')) {
         if (T) {
           const inp = $('typeInput');
@@ -2401,7 +2290,7 @@
     });
     const here = () => {
       renderGrownups();
-      if (started && P && !T.demo) play({ stage: ladder.stage, step: ladder.step });
+      if (started && P && !demo.on) { stopDemo(); hideCards(); play({ stage: ladder.stage, step: ladder.step }); }
     };
     $('gpEasier').addEventListener('click', () => { ladder.easier(); here(); });
     $('gpUndoJump').addEventListener('click', () => { ladder.undoJump(); here(); });
@@ -2468,7 +2357,7 @@
      ===================================================================== */
   function init() {
     if (window.Kit && typeof Kit.loadVoicePack === 'function') {
-      Kit.loadVoicePack('adjectives/audio');
+      Kit.loadVoicePack(Kit.url('writing/adjectives/audio'));
     }
     if (ART && ART.setSoundCheck) ART.setSoundCheck(soundsOn);
     makeLadder();
@@ -2494,7 +2383,7 @@
     loadState: () => makeLadder(),
     makePuzzle, startPuzzle, nextPuzzle, play,
     moveToStage: (n) => ladder.moveTo(n),
-    runDemo, showEnd, onPicture, onCard, onTok, rightCard,
+    runDemo, showEnd, demoStage: demo, onPicture, onCard, onTok, rightCard,
     drawModifierArc, evaluateTypedSentence, setCreateMode,
     set fast(v) { FAST = !!v; },
     get fast() { return FAST; },
