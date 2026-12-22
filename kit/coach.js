@@ -24,7 +24,12 @@
      canNext, onNext,                      // Enter/Space moves on only when canNext() is true
      onRestart,                            // a grown-up changed the stage or step: show a fresh item
      onShowHow,                            // "Show how to play" in the 👪 panel
-     onStopDemo                            // the game's own clean-up when a demo stops (balls held by the finger…)
+     onStopDemo,                           // the game's own clean-up when a demo stops (balls held by the finger…)
+     turn: { curtain: '#3E6BC4', top: '#F8EBCF' }   // optional: the paper stage and the hand (kit/turn.js) in place of the
+                                           // blue banner and the white dot. The demo then goes:
+                                           //   await coach.stageIn(tok);  set the puzzle up;  await coach.stageOpen(4, tok);
+                                           //   …coach.tell / point / fingerTo / press, and coach.bead() after each part…
+                                           //   coach.handOver(tok);       (it calls onTurn when the child takes the hand)
    });
    coach.bind() once the page is ready. */
 (function () {
@@ -36,6 +41,10 @@
     var stage = function (n) { return o.stages[n] || {}; };
     var demo = { token: 0, timers: [], speed: 1, running: false, plan: null, fx: 0, fy: 0 };
     var words = o.words || {};
+    var turn = o.turn && window.Turn ? Turn.create({
+      curtain: o.turn.curtain, top: o.turn.top, soundsOn: soundsOn, speed: function () { return demo.speed; },
+      say: function (t) { return speak(t); }, quiet: function () { return quiet(2600); }
+    }) : null;
 
     /* ---------- voice and sounds (the hub's shared settings) ---------- */
     function setting(k) { return window.Kit ? Kit.setting(k) : undefined; }
@@ -62,6 +71,29 @@
         u.pitch = (o.voice && o.voice.pitch) || 1.05;
         window.speechSynthesis.speak(u);
       } catch (e) { /* no voice: carry on */ }
+    }
+
+    // Says it and waits until it has been said (or as long as it would take, with the voice off or stuck).
+    function speak(text) {
+      var guess = (700 + String(text).length * 62) / demo.speed;
+      if (!voiceOn() || !window.Kit || typeof Kit.speak !== 'function' || demo.speed > 1) {
+        say(text);
+        return new Promise(function (r) { setTimeout(r, guess); });
+      }
+      return new Promise(function (r) {
+        var t = setTimeout(r, guess * 1.7 + 1500), t0 = Date.now();
+        Kit.speak(String(text), { rate: (o.voice && o.voice.rate) || 0.95, pitch: (o.voice && o.voice.pitch) || 1.05,
+          onend: function () { clearTimeout(t); setTimeout(r, Date.now() - t0 < 120 ? guess : 120); } });
+      });
+    }
+    // Waits for whatever is being said to finish, so nothing is cut off.
+    function quiet(maxMs) {
+      var t0 = Date.now();
+      return new Promise(function (r) {
+        (function look() {
+          if (!(window.Kit && Kit.isSpeaking && Kit.isSpeaking()) || Date.now() - t0 > maxMs) r(); else setTimeout(look, 60);
+        })();
+      });
     }
 
     /* ---------- cards and the banner ---------- */
@@ -124,9 +156,17 @@
     /* ---------- the demo's timing and the pretend finger ---------- */
     function wait(ms, tok) {
       return new Promise(function (resolve) {
-        var t = setTimeout(function () { if (tok === demo.token) resolve(); }, ms / demo.speed);
+        var t = setTimeout(function () {
+          if (tok !== demo.token) return;
+          if (turn) turn.ready().then(function () { if (tok === demo.token) resolve(); });   // Ollie may be answering an early tap
+          else resolve();
+        }, ms / demo.speed);
         demo.timers.push(t);
       });
+    }
+    // The demo says something and goes on when it has been said.
+    function tell(text, tok) {
+      return wait(0, tok).then(function () { return quiet(2000); }).then(function () { return tok === demo.token ? speak(text) : null; }).then(function () { return wait(180, tok); });
     }
     function until(cond, tok, maxMs) {
       var t0 = Date.now();
@@ -142,6 +182,7 @@
       demo.timers = [];
       demo.running = false;
       hideFinger();
+      if (turn) turn.stop();
       hideCard('newKindCard');
       document.querySelectorAll('.key-btn.key-show').forEach(function (k) { k.classList.remove('key-show'); });
       if (o.onStopDemo) o.onStopDemo();
@@ -153,10 +194,12 @@
     }
     function placeFinger(x, y) {
       demo.fx = x; demo.fy = y;
+      if (turn) { var s = shellRect(); turn.place(x + s.left, y + s.top); return; }
       $('finger').style.transform = 'translate(' + x + 'px, ' + y + 'px)';
     }
-    function showFinger(x, y) { placeFinger(x, y); $('finger').classList.add('show'); }
-    function hideFinger() { $('finger').classList.remove('show', 'press'); }
+    function showFinger(x, y) { placeFinger(x, y); if (!turn) $('finger').classList.add('show'); }
+    function hideFinger() { if (turn) turn.hold(false); else $('finger').classList.remove('show', 'press'); }
+    function holdFinger(on) { if (turn) turn.hold(on); else $('finger').classList.toggle('press', !!on); }   // while it carries something
     // Moves the pretend finger smoothly to target() (a point in the shell); onMove(x, y) follows it (a held ball).
     function fingerTo(target, ms, tok, onMove) {
       return new Promise(function (resolve) {
@@ -175,6 +218,7 @@
       });
     }
     function press(tok) {
+      if (turn) return turn.press().then(function () { return wait(0, tok); });
       var f = $('finger');
       f.classList.add('press');
       return wait(170, tok).then(function () { f.classList.remove('press'); });
@@ -182,9 +226,28 @@
     function pulse(el) { el.classList.remove('hint-pulse'); void el.offsetWidth; el.classList.add('hint-pulse'); }
     // The finger goes to an element, presses it, it pulses, and the voice says something.
     function point(el, tok, words2) {
-      return fingerTo(function () { return centre(el); }, 650, tok).then(function () { return press(tok); }).then(function () {
+      return fingerTo(function () { var c = centre(el); if (turn) c.y += el.getBoundingClientRect().height * 0.26; return c; }, 650, tok).then(function () { return press(tok); }).then(function () {
         pulse(el);
         if (words2 != null) say(words2);
+      });
+    }
+
+    /* ---------- the paper stage (kit/turn.js) ---------- */
+    function stageIn(tok) { return turn.close().then(function () { hideCard('newKindCard'); return wait(0, tok); }); }
+    function stageOpen(parts, tok, again) {
+      turn.beads(parts);
+      return turn.open().then(function () {
+        var s = shellRect(), p = turn.point; demo.fx = p.x - s.left; demo.fy = p.y - s.top;
+        return tell(again ? 'Let’s watch how to do it.' : 'Watch me do the first one.', tok);
+      });
+    }
+    function bead() { if (turn) turn.bead(); }
+    function handOver(tok) {
+      return wait(0, tok).then(function () { return turn.handOver(); }).then(function () {
+        if (tok !== demo.token) return;
+        demo.running = false;
+        if (o.onTurn) o.onTurn();
+        turn.leave();
       });
     }
 
@@ -415,7 +478,7 @@
       showBanner: showBanner, hideBanner: hideBanner, kindCard: kindCard, endCard: endCard, endSitting: endSitting,
       stageCard: stageCard, wait: wait, until: until, stopDemo: stopDemo, shellRect: shellRect, centre: centre,
       placeFinger: placeFinger, showFinger: showFinger, hideFinger: hideFinger, fingerTo: fingerTo, press: press,
-      pulse: pulse, point: point, closePanel: closePanel, updatePanel: updatePanel, action: action, bind: bind
+      pulse: pulse, point: point, tell: tell, holdFinger: holdFinger, turn: turn, stageIn: stageIn, stageOpen: stageOpen, bead: bead, handOver: handOver, closePanel: closePanel, updatePanel: updatePanel, action: action, bind: bind
     };
   }
 

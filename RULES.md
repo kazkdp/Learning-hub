@@ -108,6 +108,13 @@ Every game with stages uses the one ladder, so every game starts, moves on, find
 - 🔒 Every new kind of puzzle gets a big, centred "✨ New kind of puzzle!" card, never tucked at the side.
 - 🔒 Then a demo that plays by itself and is obviously a demo: the blue Watch-me banner, a pretend finger (or Ollie) doing a small, easy example, and the voice saying each step. Nothing to press to start it; taps are ignored while it plays.
 - Then the green "your turn" banner and the big **Your turn →** button.
+- **The new Watch me** (Kas agreed 22 Dec 2026; Addition first, the other apps keep the banner above until they are moved): **whoever has the paper hand has the turn.** Built once in `kit/turn.js`, switched on with `Coach.create({ turn: { curtain, top } })` in the app's own colours.
+  - The curtains close, then open on a dimmed stage. Ollie does one small example with the hand; beads show how much is left.
+  - Ollie talks only about himself ("I count them"). While he has the hand, never an instruction or a question to the child.
+  - A tap while it's his turn gets a kind answer ("Watch me, then it's your turn."), and he carries on.
+  - Then the curtains close and the hand goes to a green pad, **Your turn**. Nothing starts until the child presses it.
+  - The child's first go is the same example: no star, and it doesn't move the level.
+  - Ollie stays in the corner: tapping him shows it again, then the same puzzle comes back.
 - A harder version of a kind already learned (a stage marked `same`) gets only the "⬆️ Next stage!" card.
 - The demo plays again after 3 misses in a row, and grown-ups can replay it from the 👪 panel.
 
