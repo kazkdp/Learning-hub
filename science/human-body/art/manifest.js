@@ -63,6 +63,11 @@ window.BodyPlates = {
     "page": "#F6F0E4",
     "src": "human-body/art/hand-back.webp?v=857a86b2"
   },
+  "heart": {
+    "file": "heart-inside",
+    "page": "#F6F0E4",
+    "src": "human-body/art/heart-inside.webp?v=333908f3"
+  },
   "inside": {
     "file": "inside",
     "page": "#F6F0E4",
@@ -107,6 +112,11 @@ window.BodyPlates = {
 window.BodyPieces = {};
 window.BodyPoses = {
   "front": {
+    "chest": {
+      "file": "pose-chest",
+      "page": "#F6F0E4",
+      "src": "human-body/art/pose-chest.webp?v=49ad2969"
+    },
     "ear": {
       "file": "pose-ear",
       "page": "#F6F0E4",
@@ -127,6 +137,11 @@ window.BodyPoses = {
       "file": "pose-nose",
       "page": "#F6F0E4",
       "src": "human-body/art/pose-nose.webp?v=6d27b0bf"
+    },
+    "pulse": {
+      "file": "pose-pulse",
+      "page": "#F6F0E4",
+      "src": "human-body/art/pose-pulse.webp?v=81a25d15"
     },
     "wave": {
       "file": "pose-wave",
@@ -261,6 +276,48 @@ window.BodyCutouts = {
       "w": 210
     },
     "src": "human-body/art/bird.webp?v=b77cd367"
+  },
+  "blood-drop": {
+    "file": "blood-drop",
+    "px": [
+      235,
+      372
+    ],
+    "shadow": "human-body/art/blood-drop-shadow.webp?v=3d2e69f4",
+    "shadowPad": 19,
+    "sheet": "sheet-blood",
+    "size": {
+      "w": 110
+    },
+    "src": "human-body/art/blood-drop.webp?v=7d56dd20"
+  },
+  "bone-adult": {
+    "file": "bone-adult",
+    "px": [
+      114,
+      423
+    ],
+    "shadow": "human-body/art/bone-adult-shadow.webp?v=e7184cab",
+    "shadowPad": 21,
+    "sheet": "sheet-grow",
+    "size": {
+      "w": 170
+    },
+    "src": "human-body/art/bone-adult.webp?v=e0da902a"
+  },
+  "bone-child": {
+    "file": "bone-child",
+    "px": [
+      84,
+      246
+    ],
+    "shadow": "human-body/art/bone-child-shadow.webp?v=8d5fc447",
+    "shadowPad": 12,
+    "sheet": "sheet-grow",
+    "size": {
+      "w": 110
+    },
+    "src": "human-body/art/bone-child.webp?v=792b3fce"
   },
   "brain": {
     "file": "brain",
@@ -486,6 +543,48 @@ window.BodyCutouts = {
     },
     "src": "human-body/art/flower.webp?v=8b729ec7"
   },
+  "food-bit": {
+    "file": "food-bit",
+    "px": [
+      241,
+      190
+    ],
+    "shadow": "human-body/art/food-bit-shadow.webp?v=cff607dd",
+    "shadowPad": 12,
+    "sheet": "sheet-blood",
+    "size": {
+      "w": 110
+    },
+    "src": "human-body/art/food-bit.webp?v=a6e319d7"
+  },
+  "hand-old": {
+    "file": "hand-old",
+    "px": [
+      256,
+      399
+    ],
+    "shadow": "human-body/art/hand-old-shadow.webp?v=c380b14c",
+    "shadowPad": 20,
+    "sheet": "sheet-grow",
+    "size": {
+      "w": 180
+    },
+    "src": "human-body/art/hand-old.webp?v=125ced8d"
+  },
+  "hand-young": {
+    "file": "hand-young",
+    "px": [
+      255,
+      399
+    ],
+    "shadow": "human-body/art/hand-young-shadow.webp?v=2e752232",
+    "shadowPad": 20,
+    "sheet": "sheet-grow",
+    "size": {
+      "w": 180
+    },
+    "src": "human-body/art/hand-young.webp?v=64c987ce"
+  },
   "heart": {
     "file": "heart",
     "px": [
@@ -654,6 +753,34 @@ window.BodyCutouts = {
     },
     "src": "human-body/art/molar.webp?v=e336398a"
   },
+  "muscle-strong": {
+    "file": "muscle-strong",
+    "px": [
+      198,
+      428
+    ],
+    "shadow": "human-body/art/muscle-strong-shadow.webp?v=1e5a4bcf",
+    "shadowPad": 21,
+    "sheet": "sheet-grow",
+    "size": {
+      "w": 220
+    },
+    "src": "human-body/art/muscle-strong.webp?v=d85b8fd5"
+  },
+  "muscle-weak": {
+    "file": "muscle-weak",
+    "px": [
+      108,
+      414
+    ],
+    "shadow": "human-body/art/muscle-weak-shadow.webp?v=3281891d",
+    "shadowPad": 21,
+    "sheet": "sheet-grow",
+    "size": {
+      "w": 220
+    },
+    "src": "human-body/art/muscle-weak.webp?v=935d1209"
+  },
   "nuts": {
     "file": "nuts",
     "px": [
@@ -682,6 +809,20 @@ window.BodyCutouts = {
     },
     "src": "human-body/art/olderAdult.webp?v=7531b9d6"
   },
+  "oxygen": {
+    "file": "oxygen",
+    "px": [
+      260,
+      268
+    ],
+    "shadow": "human-body/art/oxygen-shadow.webp?v=a86ad332",
+    "shadowPad": 13,
+    "sheet": "sheet-blood",
+    "size": {
+      "w": 90
+    },
+    "src": "human-body/art/oxygen.webp?v=a3a725f3"
+  },
   "premolar": {
     "file": "premolar",
     "px": [
@@ -695,6 +836,34 @@ window.BodyCutouts = {
       "w": 150
     },
     "src": "human-body/art/premolar.webp?v=cede760e"
+  },
+  "resting": {
+    "file": "resting",
+    "px": [
+      541,
+      792
+    ],
+    "shadow": "human-body/art/resting-shadow.webp?v=9865bec7",
+    "shadowPad": 40,
+    "sheet": "sheet-move",
+    "size": {
+      "w": 260
+    },
+    "src": "human-body/art/resting.webp?v=d92224e8"
+  },
+  "running": {
+    "file": "running",
+    "px": [
+      515,
+      900
+    ],
+    "shadow": "human-body/art/running-shadow.webp?v=ddfb686f",
+    "shadowPad": 45,
+    "sheet": "sheet-move",
+    "size": {
+      "w": 300
+    },
+    "src": "human-body/art/running.webp?v=350e649a"
   },
   "sheep": {
     "file": "sheep",
@@ -808,6 +977,34 @@ window.BodyCutouts = {
     },
     "src": "human-body/art/teenager.webp?v=aa42d99f"
   },
+  "teeth-adult": {
+    "file": "teeth-adult",
+    "px": [
+      310,
+      171
+    ],
+    "shadow": "human-body/art/teeth-adult-shadow.webp?v=9c2e242f",
+    "shadowPad": 16,
+    "sheet": "sheet-grow",
+    "size": {
+      "w": 220
+    },
+    "src": "human-body/art/teeth-adult.webp?v=bb4d154a"
+  },
+  "teeth-child": {
+    "file": "teeth-child",
+    "px": [
+      277,
+      145
+    ],
+    "shadow": "human-body/art/teeth-child-shadow.webp?v=bb5b0455",
+    "shadowPad": 14,
+    "sheet": "sheet-grow",
+    "size": {
+      "w": 220
+    },
+    "src": "human-body/art/teeth-child.webp?v=1dea5e62"
+  },
   "toddler": {
     "file": "toddler",
     "px": [
@@ -835,6 +1032,20 @@ window.BodyCutouts = {
       "w": 200
     },
     "src": "human-body/art/umbrella.webp?v=f2e48a90"
+  },
+  "water-drop": {
+    "file": "water-drop",
+    "px": [
+      251,
+      381
+    ],
+    "shadow": "human-body/art/water-drop-shadow.webp?v=a95d0a4b",
+    "shadowPad": 19,
+    "sheet": "sheet-blood",
+    "size": {
+      "w": 100
+    },
+    "src": "human-body/art/water-drop.webp?v=533cbde2"
   },
   "wolf": {
     "file": "wolf",

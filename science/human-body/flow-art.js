@@ -67,6 +67,8 @@
   });
 
   /* ---------- where the blood goes: the whole figure ---------- */
+  // Drawn over Kas's own figure on purpose. ChatGPT's painted `blood-path` wore a long-sleeved shirt and had no small intestine
+  // (the questions need it), so it isn't used (22 Dec 2026).
   const ART = [
     [[256, 128], [255, 192], [256, 254], [257, 440], [278, 472], [288, 535], [290, 590], [284, 691], [283, 753], [290, 816]],
     [[262, 250], [285, 218], [308, 208], [328, 212], [338, 230], [344, 254], [353, 316], [368, 379], [389, 441], [401, 490]],
