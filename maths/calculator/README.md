@@ -8,6 +8,7 @@ Teaches a child to use a calculator. Every sum he presses is acted out with dots
 | `stages.js` | The lesson plan: 28 stages, the puzzle maker (`make`) and Ollie's demo puzzle (`demo`) for each. |
 | `dots.js` | The moving dots, coins, tens and groups, drawn on one canvas. |
 | `art.js` | The four calculator colours, the shop pictures, the thermometer and the penny line. |
+| `words.js` | What Ollie says out loud, for each instruction, tip and example. |
 | `game.js` | Joins them up: showing, pressing, help, the demo, the free calculator. |
 | `look.css` | How it looks. |
 
@@ -22,6 +23,6 @@ Teaches a child to use a calculator. Every sum he presses is acted out with dots
 ## Good to know
 
 - The calculator works out sums in the order they are pressed, as a simple one does. Only the bracket stages work out × and ÷ first.
-- The demo is one function, `playDemo` in `game.js`, so a new hub-wide demo can replace it.
-- The voice is the browser's British voice for every line. When the lines are recorded, take `preferAudio: false` out of `say` in `game.js`.
+- Watch me is on the hub's paper stage (`showDemo` in `game.js`, `kit/turn.js`); the child's first go is a copy of the same puzzle, with no star.
+- What Ollie says is in `words.js`: the screen shows the whole instruction, out loud it is short. Recorded lines: `tools/voice-lines/calculator.json`, how to: `VOICE.md`.
 - `window.calculatorGame.play('percent', 0)` opens any stage and step for testing.
