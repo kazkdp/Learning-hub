@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /* Learning Hub – bakes a list of lines in the hub's Google voice into one MP3 pack.
    node tools/bake-lines.mjs tools/voice-lines/<game>.json          records only the lines that aren't recorded yet
+   Lines already in the app's own folder are kept as they are; new ones go in a new file; a file nothing uses any more is
+   deleted. To record a line again because it sounds wrong: --again "The line." (tools/check-voice.mjs then checks it all.)
    Each line is recorded ON ITS OWN, so one line can never be cut into the next (that is what went wrong in kit/audio in
    December 2026), and any line whose length can't be right for its words is recorded again.
    The voice: "voice": "en-GB-Chirp3-HD-<Name>" in the list uses Google Cloud's Chirp 3 HD, the books' service (a million
@@ -58,6 +60,15 @@ async function record(text, model) {
 }
 const lengthOk = (text, pcm) => { const s = pcm.length / 2 / RATE, n = norm(text).length; return s > 0.18 + n / 32 && s < 1.6 + n / 7; };
 
+// What the app has already, in this voice. A line that is there isn't recorded again.
+const VOICE = list.voice || 'gemini-Kore', MANIFEST = path.join(list.out, 'manifest.json');
+const old = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : null;
+const again = option('again') ? norm(option('again')) : null;
+if (again && !list.lines.some((t) => norm(t) === again)) { console.error('Not in the list: ' + again); process.exit(1); }
+const kept = (text) => (old && old.voice === VOICE && norm(text) !== again && old.sprites[norm(text)]) || null;
+const fresh = list.lines.filter((t) => !kept(t));
+if (again) fs.rmSync(file(again), { force: true });
+
 const failed = [];
 async function bake(text) {
   if (fs.existsSync(file(text))) return;
@@ -77,23 +88,31 @@ async function bake(text) {
   if (!ok) failed.push(text);
   if (!CHIRP) await wait(400);
 }
-const todo = [...list.lines];
+const todo = [...fresh];
 await Promise.all(Array.from({ length: CHIRP ? 5 : 1 }, async () => { while (todo.length) await bake(todo.shift()); }));   // Chirp takes five at a time
 if (failed.length) { console.error('Not recorded:', failed); process.exit(1); }
 
 // About a minute of speech to a file: a page unpacks a whole file the first time it needs a line from it.
-const gap = Buffer.alloc(Math.round(RATE * 0.25) * 2), packs = [], sprites = {};
-for (const text of list.lines) {
+// A file is named after what is in it, so a browser can never play an old file with new timings.
+const gap = Buffer.alloc(Math.round(RATE * 0.25) * 2), packs = [], place = {};
+for (const text of fresh) {
   const pcm = fs.readFileSync(file(text));
   if (!packs.length || packs.at(-1).at / 2 / RATE > 60) packs.push({ at: gap.length, chunks: [gap] });
   const p = packs.at(-1);
-  sprites[norm(text)] = [packs.length - 1, +(p.at / 2 / RATE).toFixed(3), +(pcm.length / 2 / RATE).toFixed(3)];
+  place[norm(text)] = [p, +(p.at / 2 / RATE).toFixed(3), +(pcm.length / 2 / RATE).toFixed(3)];
   p.chunks.push(pcm, gap); p.at += pcm.length + gap.length;
 }
-for (const f of fs.readdirSync(list.out)) if (/^pack-\d+\.mp3$/.test(f)) fs.unlinkSync(path.join(list.out, f));
-const names = packs.map((p, i) => {
-  execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', String(RATE), '-ac', '1', '-i', 'pipe:0', '-b:a', '64k', path.join(list.out, `pack-${i}.mp3`)], { input: Buffer.concat(p.chunks) });
-  return `pack-${i}.mp3`;
-});
-fs.writeFileSync(path.join(list.out, 'manifest.json'), JSON.stringify({ v: 2, voice: list.voice || 'gemini-Kore', packs: names, sprites }) + '\n');
-console.log(list.lines.length + ' lines, ' + Math.round(packs.reduce((n, p) => n + p.at, 0) / 2 / RATE) + ' seconds, ' + names.length + ' files, in ' + list.out);
+for (const p of packs) {
+  const sound = Buffer.concat(p.chunks);
+  p.name = 'pack-' + crypto.createHash('sha1').update(sound).digest('hex').slice(0, 8) + '.mp3';
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', String(RATE), '-ac', '1', '-i', 'pipe:0', '-b:a', '64k', path.join(list.out, p.name)], { input: sound });
+}
+const names = [], sprites = {};
+for (const text of list.lines) {
+  const k = kept(text), [name, start, length] = k ? [old.packs[k[0]], k[1], k[2]] : [place[norm(text)][0].name, ...place[norm(text)].slice(1)];
+  if (!names.includes(name)) names.push(name);
+  sprites[norm(text)] = [names.indexOf(name), start, length];
+}
+for (const f of fs.readdirSync(list.out)) if (/^pack-\w+\.mp3$/.test(f) && !names.includes(f)) fs.unlinkSync(path.join(list.out, f));
+fs.writeFileSync(MANIFEST, JSON.stringify({ v: 2, voice: VOICE, packs: names, sprites }) + '\n');
+console.log(`${fresh.length} recorded, ${list.lines.length - fresh.length} kept, ${names.length} files, in ${list.out}`);

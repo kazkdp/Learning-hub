@@ -55,7 +55,7 @@ Each file's header explains its functions.
 | `node tools/check-docs.mjs` | Rule files only name files that exist. |
 | `node --test tools/test-core.mjs` | Unit tests for the shared parts. |
 | `node tools/bump-versions.mjs [kit/<file>]` | Raise a shared file's `?v=` number (kept in `tools/kit-versions.json`) and set it on every page. |
-| `tools/bake-*.mjs` | Record voices and pictures in advance (need a Google key in the environment; never commit keys). `bake-lines.mjs` records Ollie's lines from `tools/voice-lines/`. |
+| `tools/bake-*.mjs` | Record voices and pictures in advance (need a Google key in the environment; never commit keys). `bake-lines.mjs` records Ollie's lines from `tools/voice-lines/` (only the new ones), and `tools/check-voice.mjs` finds any that are missing. |
 
 `server.js`, `package.json`, `bun.lock` and `metadata.json` only run a preview in other tools (Google AI Studio). Nothing on the live site uses them.
 
