@@ -12,7 +12,7 @@ You can make a whole book from here: the story, the pictures and the Google voic
 1. **Get the latest `main`** and start a branch, such as `library-pips-cosy-basket`.
 2. **Write the story** in `books/<slug>/story.json` (format below). Kas agrees the story before any picture is painted. Some stories are already written: look for a `story.json` with no `book.json` beside it.
 3. **See which words are new:** `python3 tools/bake-book.py check <slug>`. It lists the words already recorded and the new ones. Where a recorded word says the same thing just as well, use it: the child meets it again, and nothing needs recording. Never bend a sentence out of shape to save a word.
-4. **Paint the pictures** into `books/<slug>/raw/`: `cover.png`, `p01.png`, `p02.png` and so on. Landscape 4:3, at least 1152×864.
+4. **Paint the pictures.** `books/ART-REQUEST.md` says what to paint now and how. If you are only painting, stop after that file: Kas passes your zip to Claude, who does the rest. If you are making the whole book, put the pictures in `books/<slug>/raw/`: `cover.png`, `p01.png`, `p02.png` and so on. Landscape 4:3, at least 1152×864.
    - Paint the character on their own first and keep that picture as the reference for every page. For a character who already has a book, use that book's pictures as the reference.
    - No letters, words or numbers in any picture, the cover included.
    - The cover needs a plain top third, because the title is printed there.
