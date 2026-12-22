@@ -8,7 +8,8 @@
       "pageCount": 10,
       "cover": "books/pips-little-red-mitten/cover.webp",
       "book": "books/pips-little-red-mitten/book.json",
-      "topic": "Everyday"
+      "topic": "Everyday stories",
+      "cloth": "clay"
     }
   ]
 }
