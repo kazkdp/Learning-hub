@@ -1,0 +1,44 @@
+{
+  "id": "pips-cosy-basket",
+  "title": "Pip's Cosy Basket",
+  "band": "eyfs",
+  "topic": "Everyday",
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "It was a cold night. Pip had a big brown basket. He sat in it.",
+    "Oh, no! The basket was cold. It was not soft.",
+    "Pip looked behind the yellow chair. He pulled out a big fluffy bit of wool.",
+    "He put the wool in the basket. Pat, pat. It was a little bit soft.",
+    "Pip looked under the chair. He pulled out a dry leaf. He put it in the basket.",
+    "Pip sat on the leaf. Crunch! It was not soft. He put the leaf back.",
+    "Pip looked down at the soft blue rug. He pulled it to the basket. Huff, puff!",
+    "He put the rug on top of the wool. Pat, pat. It was very soft.",
+    "Pip slid into the basket. Snug! His paws were warm. His tummy was warm.",
+    "It was cold outside. It was cosy inside. Good night, Pip."
+  ],
+  "newWords": {
+    "night": { "phonics": ["n", "igh", "t"] },
+    "not": { "phonics": ["n", "o", "t"] },
+    "crunch": { "phonics": ["c", "r", "u", "n", "ch"] },
+    "back": { "phonics": ["b", "a", "ck"] },
+    "puff": { "phonics": ["p", "u", "ff"] },
+    "top": { "phonics": ["t", "o", "p"] },
+    "into": { "phonics": ["in", "to"] },
+    "outside": { "phonics": ["out", "side"] },
+    "good": { "phonics": ["g", "oo", "d"] }
+  },
+  "look": "Copy the look of books/pips-little-red-mitten/art/: soft watercolour and pencil, cream walls, pale floorboards, few objects, lots of empty space. Pip is the same small grey mouse in the same cream knitted jumper with a front pocket. No mittens in this book. The basket, blue rug and yellow armchair are the same ones.",
+  "pictures": {
+    "cover": "Pip tucked up in the brown basket with the blue rug, smiling. No title or letters in the picture.",
+    "p01": "Evening. Pip sits in the big empty brown basket. A dark blue window shows it is night.",
+    "p02": "Pip sits in the empty basket with paws round his tummy, a little cold.",
+    "p03": "Pip behind the yellow armchair, pulling out a big fluffy bit of cream wool.",
+    "p04": "Pip pats the wool, which now lies in the basket.",
+    "p05": "Pip by the yellow armchair, holding one dry brown leaf he has pulled from under it. The basket with the wool is beside him.",
+    "p06": "Pip stands beside the basket, putting the leaf on the floor. The wool is in the basket.",
+    "p07": "Pip pulls the soft blue rug across the floor towards the basket.",
+    "p08": "Pip pats the blue rug, which lies on top of the wool in the basket.",
+    "p09": "Pip snuggled in the basket on the blue rug, eyes open, smiling.",
+    "p10": "Pip asleep in the basket on the blue rug. The dark blue window is behind him."
+  }
+}

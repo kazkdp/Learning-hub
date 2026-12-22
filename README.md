@@ -16,6 +16,7 @@ This file is a map. Rules live in the files it points to.
 | `ROADMAP.md` | Where the hub is going, what's decided, known gaps. |
 | `story-time/AI-INSTRUCTIONS.md` | The Story Time question file format. |
 | `books/LIBRARY-RULES.md` | The Library book format. |
+| `books/HOW-TO-MAKE-A-BOOK.md` | How ChatGPT/Codex makes a Library book, step by step. |
 
 ## The shared parts (`kit/`)
 
@@ -54,6 +55,7 @@ Each file's header explains its functions.
 | `node tools/check-docs.mjs` | Rule files only name files that exist. |
 | `node --test tools/test-core.mjs` | Unit tests for the shared parts. |
 | `node tools/bump-versions.mjs [kit/<file>]` | Raise a shared file's `?v=` number (kept in `tools/kit-versions.json`) and set it on every page. |
+| `python3 tools/bake-book.py check <slug>` | A Library book: `check` lists what is missing and which words are new; `bake` records the Google voice and builds it. |
 | `tools/bake-*.mjs` | Record voices and pictures in advance (need a Gemini key in the environment; never commit keys). |
 
 `server.js`, `package.json`, `bun.lock` and `metadata.json` only run a preview in other tools (Google AI Studio). Nothing on the live site uses them.
