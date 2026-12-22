@@ -3,21 +3,21 @@
 (function () {
   'use strict';
   const SKINS = {
-    ink: { name: 'Dark blue', body: '#2c3853', edge: '#161d2f', key: '#f5f3ee', lcd: '#dfe8dc' },
+    ink: { name: 'Dark blue', body: '#35607A', edge: '#234457', key: '#F4E8D0', lcd: '#D5DEC9' },
     chalk: { name: 'White', body: '#fdfcfa', edge: '#c9c4ba', key: '#dfe4ea', lcd: '#dbe6de' },
-    sage: { name: 'Green', body: '#9dbba9', edge: '#638471', key: '#fbfaf6', lcd: '#dfe8dc' },
+    sage: { name: 'Green', body: '#8FA688', edge: '#61775C', key: '#fbfaf6', lcd: '#dfe8dc' },
     classic: { name: 'Old-style grey', body: '#6d7580', edge: '#3b4149', key: '#e9e7e0', lcd: '#c3cdb0' }
   };
   const tones = ['key', 'key', 'key', 'op', 'key', 'key', 'key', 'op', 'key', 'key', 'key', 'eq'];
   function body(k, x, y, s) {
-    const c = SKINS[k], col = { key: c.key, op: '#f3b36b', eq: '#43a37e' };
+    const c = SKINS[k], col = { key: c.key, op: '#E2A15A', eq: '#3F7F60' };
     return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><rect x="0" y="3" width="44" height="56" rx="8" fill="' + c.edge + '"/><rect x="0" y="0" width="44" height="56" rx="8" fill="' + c.body + '"' + (k === 'chalk' ? ' stroke="#ded9cf"' : '') + '/><rect x="5" y="6" width="34" height="12" rx="3" fill="' + c.lcd + '"/>' +
       tones.map((t, i) => '<rect x="' + (5 + (i % 4) * 8.9) + '" y="' + (23 + Math.floor(i / 4) * 9.6) + '" width="7.300" height="7.600" rx="2.200" fill="' + col[t] + '"/>').join('') + '</g>';
   }
   const mini = (k) => '<svg viewBox="-1 -1 46 62" aria-hidden="true">' + body(k, 0, 0, 1) + '</svg>';
   function hero(k) {
-    const ball = (x, y, c) => '<circle cx="' + x + '" cy="' + (y + 2.500) + '" r="12" fill="rgba(38,50,74,.14)"/><circle cx="' + x + '" cy="' + y + '" r="12" fill="url(#h' + c + ')"/>';
-    let out = '<svg viewBox="0 0 330 142"><defs><radialGradient id="hb" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#8fc0ea"/><stop offset=".5" stop-color="#4a8fd0"/><stop offset="1" stop-color="#2c6aa8"/></radialGradient><radialGradient id="ho" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#ffcf94"/><stop offset=".5" stop-color="#f09a48"/><stop offset="1" stop-color="#cf7424"/></radialGradient></defs>';
+    const ball = (x, y, c) => '<circle cx="' + x + '" cy="' + (y + 2.500) + '" r="12" fill="' + (c === 'b' ? '#2c6aa8' : '#cf7424') + '"/><circle cx="' + x + '" cy="' + y + '" r="12" fill="' + (c === 'b' ? '#4a8fd0' : '#f09a48') + '"/>';
+    let out = '<svg viewBox="0 0 330 142">';
     out += body(k, 112, 4, 2.2);
     [[24, 48], [54, 48], [24, 78], [54, 78]].forEach((p) => { out += ball(p[0], p[1], 'b'); });
     [[262, 48], [292, 48], [277, 78]].forEach((p) => { out += ball(p[0], p[1], 'o'); });
