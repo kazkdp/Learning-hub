@@ -420,8 +420,8 @@
           e.stopPropagation(); e.preventDefault();
           const q = G.svgPoint(e);
           d = { id: e.pointerId, dx: q.x - p.xy[0], dy: q.y - p.xy[1], moved: 0 };
+          if (p.g.nextSibling) p.g.parentNode.appendChild(p.g);   // to the top first: moving it in the page lets go of the pointer
           p.g.setPointerCapture(e.pointerId); p.g.classList.add('is-held');
-          G.layer('marks').appendChild(p.g);
         });
         p.g.addEventListener('pointermove', (e) => {
           if (!d || e.pointerId !== d.id) return;
