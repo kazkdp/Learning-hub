@@ -26,12 +26,14 @@
       K.seg(a, b, w, BONE) + '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="' + r + '" fill="' + BONE + '"/>' +
       '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + r + '" fill="' + BONE + '"/></g>';
   }
-  const both = (fn) => fn(1) + fn(-1);                     // draw for the viewer's right (1) and left (-1)
+  // draw for the viewer's right (1) and left (-1), each in its own group: one arm can bend, one bone can lift out
+  const side = (s, inner) => '<g data-half="' + s + '">' + inner + '</g>';
+  const both = (fn) => side(1, fn(1)) + side(-1, fn(-1));
   const mx = (s, x) => s > 0 ? x : 500 - x;                // mirror an x for side s
   const mp = (s, pts) => s > 0 ? pts : mirror(pts);
   // The faded body every inside picture sits in.
   function fadedBody(T, back) {
-    return K.bodySkin(T, back) + (back ? '' : K.face(T)) + '<rect x="0" y="0" width="500" height="920" fill="#fbf8f4" opacity="0.66"/>';
+    return K.bodySkin(T, back) + (back ? '' : K.face(T)) + '<rect x="0" y="0" width="500" height="920" fill="#F6F0E4" opacity="0.66"/>';
   }
 
   /* ======================================================================
@@ -197,7 +199,7 @@
     const set = back ? BACK : FRONT;
     Object.keys(set).forEach((id) => {
       const pts = set[id];
-      s += organ(id, id === 'trapezius' ? muscle(pts) : muscle(pts) + muscle(mirror(pts)));
+      s += organ(id, id === 'trapezius' ? muscle(pts) : side(1, muscle(pts)) + side(-1, muscle(mirror(pts))));
     });
     if (!back) {
       let t = muscle(TUMMY);

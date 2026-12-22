@@ -24,8 +24,8 @@
   // Two stages: wide (laptops, iPads on their side) and tall (an iPad held upright). The scene's moves read
   // their places from LAY, so the same scene fills either screen.
   let W = 1600, H = 1000, LAY = null;
-  const WIDE = { W: 1600, H: 1000, ground: 850, bodyH: 900, bodyY: 50, aside: { x: 330, s: 1 }, card: { x: 1040, top: 150, maxW: 540, maxH: 740 }, say: null };
-  const TALL = { W: 1000, H: 1500, ground: 1150, bodyH: 1200, bodyY: 140, aside: { x: 500, y: 290, s: 0.4 }, card: { x: 500, top: 560, maxW: 560, maxH: 760 }, say: { x: 20, y: 20 } };
+  const WIDE = { W: 1600, H: 1000, ground: 850, bodyH: 900, bodyY: 50, aside: { x: 330, s: 1 }, card: { x: 1040, top: 150, maxW: 540, maxH: 740 }, wide: { x: 1080, top: 236, maxW: 940, maxH: 560 }, say: null };
+  const TALL = { W: 1000, H: 1500, ground: 1150, bodyH: 1200, bodyY: 140, aside: { x: 500, y: 290, s: 0.4 }, card: { x: 500, top: 560, maxW: 560, maxH: 760 }, wide: { x: 500, top: 660, maxW: 900, maxH: 640 }, say: { x: 20, y: 20 } };
   let root = null, stage = null, ink = null, K = 1, run = 0, opts = {};
   let body = null, close = null, props = [], labels = [], sayEl = null;
 
@@ -71,7 +71,7 @@
       '<feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4" result="n"/>' +
       '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></defs>';
     stage.appendChild(ink);
-    body = close = sayEl = null; props = []; labels = [];
+    body = close = sayEl = null; props = []; labels = []; zones = [];
     fit();
   }
   function fit() {
@@ -111,38 +111,43 @@
   /* ---------- the figure (the whole body, or a close-up card) ---------- */
   const PLATE = (v) => (window.BodyPlates || {})[v];
   function plateOf(view) {
+    if ((window.BodyParts || {})[view]) return null;     // cut into its parts: drawn part by part, so they can lift off
     if (opts.clothed && (view === 'front' || view === 'back') && PLATE(view + 'Clothed')) return PLATE(view + 'Clothed');
     return PLATE(view);
   }
   const posesOf = (view) => { const all = window.BodyPoses || {}; return (opts.clothed && all[view + 'Clothed']) || all[view] || {}; };
   function figureInner(view, pose, bare) {
+    if (view === 'signals') return A.svg(view, { pose }).replace('class="body-svg"', 'class="body-svg th-plate"');
     const P = (pose && posesOf(view)[pose]) || plateOf(view);
     // (wide: extra paper at each side, for a pose whose hand reaches past the frame)
     const wide = P && P.wide ? ' style="position:relative;left:' + (-100 * P.wide) + '%;width:' + (100 + 200 * P.wide) + '%;max-width:none"' : '';
     if (P && P.src) return '<img class="th-plate" alt="" src="' + P.src + '"' + wide + ' draggable="false">';
     let svg = A.svg(view, { tone: 0 }).replace('class="body-svg"', 'class="body-svg th-plate"');
     // an organ on its own (bare): the drawing's own page is left out, so only the organ lifts off
-    if (bare) svg = svg.replace(/<rect x="0" y="0" width="\d+" height="\d+"( rx="\d+")? fill="#fbf8f4"\/>/, '');
+    if (bare) svg = svg.replace(/<rect x="0" y="0" width="\d+" height="\d+"( rx="\d+")? fill="#F6F0E4"\/>/, '');
     return svg;
   }
   // the whole body, standing in the middle of the page
   function makeBody(view) {
-    const b = A.box(view), h = LAY.bodyH, k = h / b[3], w = b[2] * k;
+    // (a wide picture, like the ear from the side, is as wide as the page allows, a little below the speech card)
+    const b = A.box(view), k = Math.min(LAY.bodyH / b[3], W * 0.86 / b[2]), w = b[2] * k, h = b[3] * k, low = h < LAY.bodyH * 0.9;
     const d = el('div', 'th-fig'); d.innerHTML = figureInner(view);
     const f = mover(d, w, h);
-    Object.assign(f, { view, b, k, kind: 'body', home: W / 2, homeY: LAY.bodyY + h / 2 });
+    Object.assign(f, { view, b, k, kind: 'body', home: W / 2, homeY: LAY.bodyY + LAY.bodyH / 2 + (low ? 30 : 0) });
     f.set({ x: W / 2, y: f.homeY });
     return f;
   }
+  // a wide picture (the arm, the ear from the inside) gets a wider card, lower down, with its labels above and below it
+  const cardFor = (b) => (b[2] / b[3] > 1.4 && LAY.wide) || LAY.card;
   // a close-up as a paper card (it lifts off the body, glides across and grows)
   function makeClose(view, bare) {
-    const b = A.box(view), maxW = LAY.card.maxW, maxH = LAY.card.maxH;
+    const b = A.box(view), at = cardFor(b), maxW = at.maxW, maxH = at.maxH;
     const k = Math.min(maxW / b[2], maxH / b[3]), w = b[2] * k, h = b[3] * k;
     const d = el('div', 'th-card' + (bare ? ' bare' : ''));
     const sh = bare ? null : el('div', 'th-card-shadow', d);
     const face = el('div', 'th-card-face', d); face.innerHTML = figureInner(view, null, bare);
     const c = mover(d, w, h, sh);
-    Object.assign(c, { view, b, k, kind: 'close', face, bare });
+    Object.assign(c, { view, b, k, kind: 'close', face, bare, at });
     return c;
   }
   // a point of a part, in stage units, on a figure: its anchor, else the middle of its tap area
@@ -157,10 +162,10 @@
       const sh = shapes[0];
       if (sh) p = sh.c ? sh.c : [sh.p.reduce((t, q) => t + q[0], 0) / sh.p.length, sh.p.reduce((t, q) => t + q[1], 0) / sh.p.length];
     }
-    if (!p) return null;
-    const left = f.x - f.w * f.s / 2, top = f.y - f.h * f.s / 2;
-    return [left + (p[0] - f.b[0]) * f.k * f.s, top + (p[1] - f.b[1]) * f.k * f.s];
+    return p ? figPoint(f, p) : null;
   }
+  // a point of a figure's own picture, in stage units
+  const figPoint = (f, p) => [f.x - f.w * f.s / 2 + (p[0] - f.b[0]) * f.k * f.s, f.y - f.h * f.s / 2 + (p[1] - f.b[1]) * f.k * f.s];
   const current = () => close || body;
 
   /* ---------- the voice: the figure speaks, in a paper speech card by its head ---------- */
@@ -232,6 +237,17 @@
     const left = f.x - f.w * f.s / 2, right = f.x + f.w * f.s / 2;
     side = side || (p[0] < f.x ? 'left' : 'right');
     const tw = 40 + text.length * 19;
+    if (f.w > f.h * 1.4 && f.w * f.s > W * 0.5) {        // a wide picture: above it or below it, whichever is nearer
+      const low = p[1] > f.y, top = f.y - f.h * f.s / 2;
+      const y = low ? Math.min(H - 60, f.y + f.h * f.s / 2 + 62) : Math.max(150, top - 46);
+      let x = Math.max(tw / 2 + 12, Math.min(W - tw / 2 - 12, p[0] + (p[0] < f.x ? -40 : 40)));
+      for (let n = 0; n < 8; n++) {
+        const clash = labels.find((l) => Math.abs(l.y - y) < 64 && Math.abs(l.x - x) < (l.tw + tw) / 2 + 14);
+        if (!clash) break;
+        x = clash.x + (p[0] >= clash.x ? 1 : -1) * ((clash.tw + tw) / 2 + 16);
+      }
+      return { x: Math.max(tw / 2 + 12, Math.min(W - tw / 2 - 12, x)), y, tw, side: low ? 'below' : 'above' };
+    }
     let x = side === 'left' ? left - 34 - tw / 2 : right + 34 + tw / 2;
     x = Math.max(tw / 2 + 12, Math.min(W - tw / 2 - 12, x));
     let y = Math.max(140, Math.min(H - 50, p[1]));
@@ -254,8 +270,9 @@
     labels.push(L);
     if (beat.glow !== false) glow(f, id, beat.side);
     await tween(300, (k) => { t.style.opacity = k; t.style.transform = 'translate(-50%,-50%) rotate(' + t.dataset.r + 'deg) scale(' + lerp(0.86, 1, k) + ')'; }, easeOut);
-    const sx = at.side === 'left' ? at.x + at.tw / 2 + 6 : at.x - at.tw / 2 - 6;
-    const ptr = pointer(sx, at.y, p[0], p[1]); L.g = ptr.g;
+    const up = { above: 34, below: -34 }[at.side] || 0;
+    const sx = up ? at.x : at.side === 'left' ? at.x + at.tw / 2 + 6 : at.x - at.tw / 2 - 6;
+    const ptr = pointer(sx, at.y + up, p[0], p[1]); L.g = ptr.g;
     return ptr.draw();
   }
   // a soft paper glow round a part (its own tap area, drawn in stage units)
@@ -294,12 +311,16 @@
     scissors: [160, 110, '<circle cx="34" cy="30" r="20" fill="none" stroke="#5E7C93" stroke-width="10"/><circle cx="34" cy="82" r="20" fill="none" stroke="#5E7C93" stroke-width="10"/><path d="M50 40l100 40M50 72l100-40" stroke="#A9B4BC" stroke-width="10" stroke-linecap="round"/>'],
     'lamp-on': [300, 280, '<g transform="translate(20 20)"><path d="M44 124l-40 120M100 128l-10 130M160 128l14 130M216 124l44 120" stroke="#F3DE9A" stroke-width="22" stroke-linecap="round" opacity=".75"/><rect x="60" y="214" width="140" height="18" rx="9" fill="#7E8B92"/><path d="M130 214V120" stroke="#7E8B92" stroke-width="12" stroke-linecap="round"/><path d="M70 40h120l26 84H44z" fill="#9FB3BE"/><ellipse cx="130" cy="124" rx="78" ry="12" fill="#FFF1B8"/></g>'],
   };
+  A.moreProps = PH;
   function propImage(name) {
     const C = (window.BodyCutouts || {})[name];
     if (C && C.src) return { src: C.src, shadow: C.shadow, w: (C.size && C.size.w) || 180, nat: C.px, pad: C.shadowPad };
     const person = A.person && A.person(name);   // people of every age, until sheet-life is painted
-    const ph = person ? [person.w, person.h, person.svg] : PH[name];
-    if (!ph) return null;
+    const ph = person ? [person.w, person.h, person.svg] : PH[name] || (A.props || {})[name];
+    if (!ph) {   // one part of the body, cut out of its drawing (play-art.js)
+      const part = A.piece && A.piece(name, name === 'kneecap' ? 1 : 0);   // one kneecap, not two small dots
+      return part ? { svg: part.svg, w: Math.min(260, 260 * part.w / part.h), nat: [part.w, part.h], placeholder: true, crop: part.crop } : null;
+    }
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + ph[0] + ' ' + ph[1] + '">' + ph[2] + '</svg>';
     return { svg, w: ph[0], nat: [ph[0], ph[1]], placeholder: true };
   }
@@ -339,28 +360,49 @@
   async function prop(beat) {
     const f = current();
     const m = makeProp(beat.prop, beat);
-    if (!m || !f) return true;
+    if (!m || (!f && !beat.at)) return true;
     props.push(m);
+    const b0 = beat.h ? beat.h / m.h : 1;   // h: how tall, in page units
     const onCard = beat.at === 'card';   // on the open page beside the figure (after { aside: true })
     const p = onCard ? [LAY.card.x, LAY.card.top + 200 + (beat.dy || 0)] :
       (beat.to && partPoint(f, beat.to, beat.side)) || (beat.at ? [beat.at[0] * W, beat.at[1] * H] : [f.x, f.y]);
     const off = onCard ? [0, 0] : beat.off || [beat.from === 'left' ? -1 : 1, 0];
     const tx = p[0] + off[0] * (m.w * 0.55 + 20), ty = p[1] + off[1] * (m.h * 0.55 + 20);
-    m.set({ x: beat.from === 'left' ? 120 : W - 150, y: H - 120, s: 0.9, o: 0, lift: 0 });
+    // out: a part of the body, or a thing on the page, that it comes out of (an organ always comes out of the body)
+    const q = beat.out && propOf(beat.out), o = beat.out && (q ? [q.x, q.y] : f && partPoint(f, beat.out));
+    m.set(o ? { x: o[0], y: o[1], s: b0 * 0.25, o: 0, lift: 0 } : { x: beat.from === 'left' ? 120 : W - 150, y: H - 120, s: 0.9, o: 0, lift: 0 });
     await m.to({ o: 1 }, 250);
-    await m.to({ lift: 1, s: 1 }, 260);
+    if (o) { if (!await m.to({ x: tx, y: ty, s: b0, lift: 1 }, 1000, ease, 60)) return false; await m.to({ lift: 0.25 }, 220); return true; }
+    await m.to({ lift: 1, s: b0 }, 260);
     if (!await m.to({ x: tx, y: ty }, 900, ease, 90)) return false;
     await m.to({ lift: 0.25 }, 220);
     return true;
   }
+  // A part of the picture shakes, squeezes or beats, where it is (a painted picture has no loose parts: its glow does it).
+  async function partAct(id, kind) {
+    const f = current(); if (!f) return true;
+    const list = [...f.el.querySelectorAll('[data-organ="' + id + '"]')], g = list.length ? list : [glow(f, id)];
+    g.forEach((e) => { e.style.transformBox = 'fill-box'; e.style.transformOrigin = 'center'; });
+    const ok = await tween(kind === 'shake' ? 1500 : 2200, (t, raw) => {
+      const w = Math.sin(raw * Math.PI * (kind === 'shake' ? 16 : 6));
+      const tr = kind === 'shake' ? 'translateX(' + 5 * w * (1 - raw * 0.5) + 'px)' : 'scale(' + (1 + 0.05 * w) + ',' + (1 - 0.05 * w) + ')';
+      g.forEach((e) => { if (list.length) e.style.transform = tr; else e.style.opacity = 0.6 + 0.4 * w; });
+    }, (t) => t);
+    g.forEach((e) => { e.style.transform = ''; });
+    return ok;
+  }
   async function act(kind, on) {
-    if (kind === 'beat') {   // the close-up beats: three soft squeezes
-      const c = close; if (!c) return true;
-      for (let i = 0; i < 3; i++) { if (!await c.to({ s: 1.07 }, 170, easeOut)) return false; await c.to({ s: 1 }, 330); await wait(160); }
+    if (kind === 'beat') {   // the close-up (or the loose heart) beats: three soft squeezes
+      const c = on || close, s0 = c && c.s; if (!c) return true;
+      for (let i = 0; i < 3; i++) { if (!await c.to({ s: 1.07 * s0 }, 170, easeOut)) return false; await c.to({ s: s0 }, 330); await wait(160); }
       return true;
     }
     const m = on || props[props.length - 1];
     if (!m) return true;
+    if (kind === 'grind') { for (let i = 0; i < 3; i++) { if (!await m.to({ x: m.x - 14, s: m.s * 0.92 }, 190)) return false; await m.to({ x: m.x + 14 }, 190); } return true; }
+    if (kind === 'tear') { for (let i = 0; i < 2; i++) { if (!await m.to({ y: m.y + 20, r: 10 }, 220)) return false; await m.to({ y: m.y - 20, r: -8 }, 160); } return m.to({ r: 0 }, 160); }
+    if (kind === 'knock') { for (let i = 0; i < 2; i++) { if (!await m.to({ s: m.s * 0.94 }, 110)) return false; await m.to({ s: m.s / 0.94 }, 140); await wait(120); } return true; }
+    if (kind === 'wiggle') { for (let i = 0; i < 3; i++) { if (!await m.to({ r: 7, sx: 0.93 }, 200)) return false; await m.to({ r: -7, sx: 1.05 }, 200); } return m.to({ r: 0, sx: 1 }, 160); }
     if (kind === 'ring') { for (let i = 0; i < 3; i++) { await m.to({ r: 14 }, 140); await m.to({ r: -14 }, 220); } return m.to({ r: 0 }, 140); }
     if (kind === 'bite') { await m.to({ x: m.x - 18 }, 160); m.swap(m.name + '-bitten', 'right'); return m.to({ x: m.x + 18 }, 220); }
     if (kind === 'sniff') { for (let i = 0; i < 2; i++) { await m.to({ y: m.y - 10 }, 260); await m.to({ y: m.y + 10 }, 260); } return true; }
@@ -369,6 +411,87 @@
     if (kind === 'split') { const c = props.find((q) => q.name === 'chain') || m; await c.to({ s: 1.06 }, 200); c.swap('beads'); return c.to({ s: 1 }, 300, easeOut); }
     if (kind === 'cut') { await m.to({ x: m.x - 60 }, 300); return m.to({ x: m.x + 60 }, 300); }
     return true;
+  }
+  const propOf = (name) => props.find((q) => q.name === name || q.id === name);
+  const placeOf = (to) => {   // [x, y] as parts of the page, the name of a prop, or a part of the picture
+    if (Array.isArray(to)) return [to[0] * W, to[1] * H];
+    const m = propOf(to);
+    return m ? [m.x, m.y] : partPoint(current(), to);
+  };
+  // A thing already on the page glides somewhere (h: how tall it ends up, in page units).
+  async function send(b) {
+    const m = propOf(b.send), p = placeOf(b.to);
+    if (!m || !p) return true;
+    if (b.front) m.el.style.zIndex = 9;
+    const s = b.h ? b.h / m.h : m.s;
+    if (!await m.to({ lift: 0.8 }, 200)) return false;
+    return await m.to({ x: p[0], y: p[1], s }, 800, ease, 40) && m.to({ lift: 0 }, 220);
+  }
+  /* ---------- lift a part out of the picture, and put it back ----------
+     The part is cut out of its drawing (BodyArt.piece), or it is the painted cut-out; its place stays as a dashed
+     pencil shape. { lift: id, to: [x, y], h } then { home: id } (it glides back) or { home: id, ask } (he drags it). */
+  async function lift(b) {
+    const f = current(), id = b.lift, q = A.piece && A.piece(id);
+    const m = f && makeProp(id);
+    if (!m || !q) return true;
+    props.push(m); m.id = id;
+    const left = f.x - f.w * f.s / 2, top = f.y - f.h * f.s / 2, k = f.k * f.s;
+    m.from = { x: left + (q.box[0] + q.box[2] / 2 - f.b[0]) * k, y: top + (q.box[1] + q.box[3] / 2 - f.b[1]) * k, s: q.box[2] * k / m.w };
+    m.gap = f.el.querySelectorAll((['skull', 'ribs', 'backbone', 'pelvis', 'stomach', 'liver', 'smallIntestine', 'largeIntestine', 'lungs', 'heart'].indexOf(id) >= 0 ? '[data-organ="' + id + '"]' + (id === 'skull' ? ', [data-organ="jaw"]' : '') : '[data-none]'));
+    m.set(Object.assign({ o: 1, lift: 0 }, m.from));
+    m.gap.forEach((g) => { g.style.opacity = 0.16; });
+    if (!await m.to({ lift: 1 }, 320)) return false;
+    const p = placeOf(b.to || [0.8, 0.45]);
+    return await m.to({ x: p[0], y: p[1], s: b.h ? b.h / m.h : m.from.s }, 900, ease, 50) && m.to({ lift: 0.3 }, 200);
+  }
+  async function home(b) {
+    const m = propOf(b.home);
+    if (!m || !m.from) return true;
+    const put = async () => {
+      await m.to(Object.assign({ lift: 0 }, m.from), 420, easeOut);
+      m.gap.forEach((g) => { g.style.opacity = ''; });
+      m.el.remove(); props = props.filter((q) => q !== m);
+    };
+    if (!b.ask && !b.watch) { const ok = await m.to(Object.assign({ lift: 0.6 }, m.from), 900, ease, 50); await put(); return ok; }
+    return dragBeat(b, m, [m.from.x, m.from.y], { held: m.from.s, near: 130, placed: put });
+  }
+  // One drag, his ({ ask }) or the finger's ({ watch: true, say }).
+  async function dragBeat(b, m, target, o) {
+    if (b.watch) {
+      const w = watchCard();
+      if (b.say && !await say(b.say)) return false;
+      if (!await finger(target, m)) return false;
+      if (window.Kit && Kit.chime) Kit.chime();
+      await o.placed(); w.remove();
+      return wait(500);
+    }
+    const t = turnCard(b.ask);
+    speak(b.ask);
+    const ok = await dragTo(m, target, o);
+    t.remove();
+    return ok && (b.then ? say(b.then) : wait(600));
+  }
+  // Paper mats to sort things onto: { zones: [[id, words], ...] }, then { sort: thing, zone: id, ask } (or watch, or neither).
+  let zones = [];
+  async function layZones(b) {
+    const n = b.zones.length, w = Math.min(460, (W - 80) / n - 30), tall = LAY === TALL;
+    zones = b.zones.map(([id, word], i) => {
+      const d = el('div', 'th-zone');
+      d.innerHTML = '<span>' + esc(word) + '</span>';
+      const x = W / 2 + (i - (n - 1) / 2) * (w + 34), h = tall ? 420 : 300, y = tall ? 1130 : 735;
+      Object.assign(d.style, { width: w + 'px', height: h + 'px', left: x - w / 2 + 'px', top: y - h / 2 + 'px' });
+      tween(400, (k) => { d.style.opacity = k; });
+      return { id, x, y, w, h, held: 0, el: d };
+    });
+    if (b.say) return say(b.say);
+    return wait(500);
+  }
+  async function sortBeat(b) {
+    const m = propOf(b.sort), z = zones.find((q) => q.id === b.zone);
+    if (!m || !z) return true;
+    const s = Math.min(1, 150 / m.h, 200 / m.w), put = () => m.to({ x: z.x + (z.held++ - 0.5) * 60 * (b.wide ? 1 : 0), y: z.y + 30, s, lift: 0 }, 420, easeOut);
+    if (!b.ask && !b.watch) { const ok = await put(); return ok && (b.say ? say(b.say) : wait(300)); }
+    return dragBeat(b, m, [z.x, z.y + 30], { near: Math.max(z.w, z.h) / 2, ring: false, zone: z.el, placed: put });
   }
   /* ---------- people on the page (growing up): each stands on the ground line, as tall as it really looks ---------- */
   const TALLNESS = { baby: 0.24, toddler: 0.27, child: 0.41, teenager: 0.54, adult: 0.62, olderAdult: 0.59, asleep: 0.22 };
@@ -410,28 +533,40 @@
   async function closeUp(view, fromId, bare) {
     if (close) await closeBack();
     await clearLabels();
-    const c = makeClose(view, bare);
-    const from = (body && partPoint(body, fromId || 'head')) || [W / 2, H / 2];
-    const small = Math.max(0.12, 120 / c.w);
+    const c = makeClose(view, bare), P = body && A.where(view);
+    // first a pencil ring shows where on the body it is; the ring stays there while the close-up is on the page
+    if (P) { ringOn(body, P); if (!await wait(650)) return false; }
+    const from = (P && figPoint(body, P.at)) || (body && partPoint(body, fromId || 'head')) || [W / 2, H / 2];
+    const small = P ? Math.max(0.08, 2 * P.r * body.k / c.w) : Math.max(0.12, 120 / c.w);
     c.set({ x: from[0], y: from[1], s: small, o: 0, lift: 0 });
     await c.to({ o: 1, lift: 1 }, 260);
     close = c;
     const aside = Object.assign({ y: body ? body.y : 0 }, LAY.aside);
     const bodyGo = body ? body.to(aside, 900) : Promise.resolve(true);
-    const cardGo = c.to({ x: LAY.card.x, y: LAY.card.top + c.h / 2, s: 1 }, 900, ease, 60);
+    const cardGo = c.to({ x: c.at.x, y: c.at.top + c.h / 2, s: 1 }, 1000, ease, 60);
     const ok = (await Promise.all([bodyGo, cardGo])).every(Boolean);
     await c.to({ lift: 0 }, 260, easeOut);
     return ok;
   }
+  // The pencil ring round a place on the body. It is part of the figure, so it moves with it.
+  function ringOn(f, P) {
+    unring(f);
+    const d = document.createElement('div');
+    d.className = 'th-where';
+    d.innerHTML = '<svg viewBox="' + f.b.join(' ') + '"><circle cx="' + P.at[0] + '" cy="' + P.at[1] + '" r="' + P.r + '" vector-effect="non-scaling-stroke"/></svg>';
+    f.el.appendChild(d);
+  }
+  const unring = (f) => { const o = f && f.el.querySelector('.th-where'); if (o) o.remove(); };
   // The close-up shrinks back into the body, which steps back to the middle.
   async function closeBack(to) {
     const c = close; if (!c) return true;
     await clearLabels();
     close = null;
     await c.to({ lift: 1 }, 200);
-    const back = (body && partPoint(body, to || 'head')) || [W / 2, H / 2];
-    const ok = await c.to({ x: back[0], y: back[1], s: Math.max(0.12, 120 / c.w), o: 0 }, 700, ease, 50);
-    c.el.remove();
+    const P = body && A.where(c.view);
+    const back = (P && figPoint(body, P.at)) || (body && partPoint(body, to || 'head')) || [W / 2, H / 2];
+    const ok = await c.to({ x: back[0], y: back[1], s: Math.max(0.08, (P ? 2 * P.r * body.k * body.s : 120) / c.w), o: 0.2 }, 700, ease, 50);
+    c.el.remove(); unring(body);
     if (body) await body.to({ x: body.home, y: body.homeY, s: 1 }, 600);
     return ok;
   }
@@ -445,10 +580,25 @@
     if (f.kind === 'close') f.face.innerHTML = figureInner(view); else f.el.innerHTML = figureInner(view);
     return f.to({ sx: 1 }, 300, easeOut);
   }
+  // The figure (or the close-up) becomes another picture of itself: the skeleton shows through, the arm bends. Both
+  // are drawn to the same measure, so the new one starts exactly on top of the old one and then takes its own size.
+  async function become(view, which) {
+    const f = which === 'body' ? body : current();
+    if (!f) return true;
+    await clearLabels();
+    const n = f.kind === 'close' ? makeClose(view, f.bare) : makeBody(view);
+    const k0 = f.k * f.s, mid = [n.b[0] + n.b[2] / 2, n.b[1] + n.b[3] / 2];
+    n.set({ x: f.x - f.w * f.s / 2 + (mid[0] - f.b[0]) * k0, y: f.y - f.h * f.s / 2 + (mid[1] - f.b[1]) * k0, s: k0 / n.k, o: 0, lift: 0 });
+    if (f.kind === 'close') close = n; else body = n;
+    if (!await n.to({ o: 1 }, 520)) return false;
+    f.to({ o: 0 }, 240).then(() => f.el.remove());
+    const home = f.kind === 'close' ? { x: f.x, y: n.at.top + Math.max(n.h, f.h) / 2, s: 1 } : close || Math.abs(f.x - f.home) > 200 ? { x: f.x, y: f.y, s: f.s * f.h / n.h } : { x: n.home, y: n.homeY, s: 1 };
+    return n.to(home, Math.abs(home.s - n.s) < 0.02 ? 200 : 700);
+  }
   // A pose: the figure swaps to another painted pose (stop-motion). Left out until it is painted.
   // The new picture is loaded first and laid over the old one, so the figure never blinks out.
   async function pose(name) {
-    const f = body, P = f && (name === 'rest' ? plateOf(f.view) : posesOf(f.view)[name]);
+    const f = body, P = f && (f.view === 'signals' ? posesOf('front')[name] || plateOf('front') : name === 'rest' ? plateOf(f.view) : posesOf(f.view)[name]);
     if (!P || !P.src) return true;
     const my = run, img = new Image();
     img.src = P.src;
@@ -461,8 +611,13 @@
   function fetchPoses(scene) {
     scene.beats.forEach((b) => { const P = b.pose && posesOf('front')[b.pose]; if (P) new Image().src = P.src; });
   }
-  async function enter(view) {
+  async function enter(view, out) {
     body = makeBody(view || 'front');
+    if (out && propOf(out[0])) {                         // it comes out of the things on the page (an animal's jaw, out of the animal)
+      const P = out.map(propOf).filter(Boolean), mid = (k) => P.reduce((t, m) => t + m[k], 0) / P.length, y = body.y;
+      body.set({ x: mid('x'), y: mid('y'), s: 0.35, o: 0 });
+      return body.to({ x: body.home, y, s: 1, o: 1 }, 1000, easeOut);
+    }
     body.set({ o: 0, y: body.y + 30 });
     return body.to({ o: 1, y: body.y - 30 }, 700, easeOut);
   }
@@ -484,7 +639,7 @@
     const ok = await dragTo(c, target, { held: Math.max(0.35, 150 / c.w), placed: async () => {
       await c.to({ x: target[0], y: target[1], s: Math.max(0.1, 70 / c.w), lift: 0 }, 420, easeOut);
       await c.to({ o: 0 }, 300);
-      c.el.remove(); close = null;
+      c.el.remove(); close = null; unring(f);
       await f.to({ x: f.home, y: f.homeY, s: 1 }, 600);
     } });
     t.remove();
@@ -577,39 +732,44 @@
     tween(300, (k) => { t.style.opacity = k; }, easeOut);
     return t;
   }
+  let turnAt = null;   // where his turn is on the page, for the test scripts (Theatre.turnAt)
   const good = (g) => { if (g) g.classList.add('good'); if (window.Kit && Kit.chime) Kit.chime(); };
   // One action, his or the finger's. a: { at: [x, y] where it is, test(e), help(), done() }
-  async function doOne(b, a) {
+  async function doOne(b, a, after) {
     if (b.watch) {
       const w = watchCard();
       if (b.say && !await say(b.say)) return false;
       if (!await finger(a.at)) return false;
       a.done();
-      const ok = await wait(1100);
+      let ok = await wait(after ? 500 : 1100);
+      if (ok && after) ok = await after();
       w.remove();
       return ok;
     }
     const t = turnCard(b.ask);
+    turnAt = { to: a.at };
     speak(a.voice || b.ask);
     const ok = await waitFor(a.test, () => { a.help(); speak(a.voice || b.ask); });
     t.remove();
     if (!ok) return false;
     a.done();
+    if (after && (!await wait(400) || !await after())) return false;
     return b.then ? say(b.then) : wait(900);
   }
   // Tap a part of the picture (side: the body's own left or right).
   function tapPart(b) {
     const f = current(), id = b.tap;
-    return doOne(b, { at: partPoint(f, id, b.side), test: (e) => partHit(f, id, e, b.side), help: () => glow(f, id, b.side), done: () => good(glow(f, id, b.side)) });
+    return doOne(b, { at: partPoint(f, id, b.side), test: (e) => partHit(f, id, e, b.side), help: () => glow(f, id, b.side), done: () => good(glow(f, id, b.side)) }, b.becomes && (() => become(b.becomes)));
   }
   // Tap a prop or a person on the page; then it can glide somewhere ({ to: [x, y] }) or do something ({ act }).
   async function tapThing(b) {
-    const m = props.find((q) => q.name === b.touch);
+    const m = propOf(b.touch);
     if (!m) return true;
     const near = (e) => { const p = spot(e); return Math.abs(p[0] - m.x) < m.w * m.s / 2 + 24 && Math.abs(p[1] - m.y) < m.h * m.s / 2 + 24; };
     const ok = await doOne(Object.assign({}, b, { then: null }), { at: [m.x, m.y], test: near, help: () => m.to({ lift: 1 }, 250).then(() => m.to({ lift: 0 }, 350)), done: () => good() });
     if (!ok) return false;
     if (b.act && !await act(b.act, m)) return false;
+    if (b.over && !await send({ send: b.touch, to: b.over, h: b.h, front: true })) return false;
     if (b.at != null) await m.to({ x: b.at * W }, 900, ease, 40);
     return b.then ? say(b.then) : true;
   }
@@ -640,11 +800,12 @@
   // Drag a thing to its place, marked with a pencil ring. A miss glides it back, and then the ring glows.
   function dragTo(m, target, o) {
     const my = run, home = { x: m.x, y: m.y, s: m.s };
-    const ring = ringAt(target[0], target[1], 46);
+    turnAt = { from: [m.x, m.y], to: target };
+    const ring = o.zone || ringAt(target[0], target[1], 46);
     m.el.classList.add('grab');
     return new Promise((res) => {
       let drag = null, done = false;
-      const finish = (ok) => { if (done) return; done = true; clearInterval(check); m.el.classList.remove('grab'); m.el.onpointerdown = m.el.onpointermove = m.el.onpointerup = m.el.onpointercancel = null; ring.remove(); res(ok); };
+      const finish = (ok) => { if (done) return; done = true; clearInterval(check); m.el.classList.remove('grab'); m.el.onpointerdown = m.el.onpointermove = m.el.onpointerup = m.el.onpointercancel = null; if (o.zone) ring.classList.remove('glow'); else ring.remove(); res(ok); };
       const check = setInterval(() => { if (!live(my)) finish(false); }, 300);
       m.el.onpointerdown = (e) => {
         if (drag || done) return;
@@ -658,7 +819,7 @@
       m.el.onpointerup = m.el.onpointercancel = async (e) => {
         if (!drag || e.pointerId !== drag.id) return;
         drag = null;
-        if (Math.hypot(m.x - target[0], m.y - target[1]) < 110) {
+        if (Math.hypot(m.x - target[0], m.y - target[1]) < (o.near || 110)) {
           if (window.Kit && Kit.chime) Kit.chime();
           await o.placed();
           finish(live(my));
@@ -694,13 +855,13 @@
 
   /* ---------- one scene: its beats in order ---------- */
   async function beat(b) {
-    if (b.enter) return enter(b.enter);
+    if (b.enter) { const ok = await enter(b.enter, b.out); return ok && b.say ? say(b.say) : ok; }
     if (b.close) { const ok = await closeUp(b.close, b.from, b.bare); if (b.say) return say(b.say); return ok; }
     if (b.back) return closeBack(b.back === true ? null : b.back);
     if (b.turn) { const ok = await turnTo(b.turn, b.which); if (b.say) return say(b.say); return ok; }
     if (b.pose) { if (!await pose(b.pose)) return false; return b.say ? say(b.say) : wait(350); }
     if (b.prop) { const ok = await prop(b); if (!ok) return false; if (b.say) return say(b.say); return true; }
-    if (b.act) { const ok = await act(b.act); if (b.say) return say(b.say); return ok; }
+    if (b.act) { const said = b.act !== 'shine' && b.say && b.on ? say(b.say) : null; const ok = await act(b.act, b.on && propOf(b.on)); if (said) return said; if (b.say) return say(b.say); return ok; }
     if (b.label) {
       const ids = [].concat(b.label);
       const sayP = b.say ? say(b.say) : null;
@@ -709,6 +870,14 @@
     }
     if (b.tap) return tapPart(b);
     if (b.touch) return tapThing(b);
+    if (b.become) { const ok = await become(b.become, b.which); return ok && b.say ? say(b.say) : ok; }
+    if (b.shake || b.squeeze) { const said = b.say ? say(b.say) : null; const ok = await partAct(b.shake || b.squeeze, b.shake ? 'shake' : 'squeeze'); return ok && said ? said : ok; }
+    if (b.lift) { const ok = await lift(b); return ok && b.say ? say(b.say) : ok; }
+    if (b.home) return home(b);
+    if (b.send) { const ok = await send(b); return ok && b.say ? say(b.say) : ok; }
+    if (b.zones) return layZones(b);
+    if (b.sort) return sortBeat(b);
+    if (b.swap) { const m = propOf(b.swap); if (m) { m.id = m.id || b.swap; m.swap(b.with); } return b.say ? say(b.say) : wait(400); }
     if (b.words) return pickWord(b);
     if (b.tapTag) return tapTag(b);
     if (b.dragTag) return dragTag(b);
@@ -791,5 +960,6 @@
     return out.filter((x, i) => out.indexOf(x) === i);
   }
 
-  window.Theatre = { play, stop, lines, picture, get playing() { return !!(root && root.classList.contains('show')); } };
+  const onScreen = (p) => { const r = stage.getBoundingClientRect(); return p && [r.left + p[0] * K, r.top + p[1] * K]; };
+  window.Theatre = { play, stop, lines, picture, get turnAt() { return turnAt && { from: onScreen(turnAt.from), to: onScreen(turnAt.to) }; }, get playing() { return !!(root && root.classList.contains('show')); } };
 })();

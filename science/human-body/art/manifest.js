@@ -3,6 +3,16 @@
    poses are other plates of the same view (the same figure, arms elsewhere); cutouts are the paper theatre's
    loose pieces (props, swap pieces, organs to lift out), each with its own soft shadow. */
 window.BodyPlates = {
+  "arm": {
+    "file": "arm",
+    "page": "#F6F0E4",
+    "src": "human-body/art/arm.webp?v=d8f557b7"
+  },
+  "armBent": {
+    "file": "arm-bent",
+    "page": "#F6F0E4",
+    "src": "human-body/art/arm-bent.webp?v=bb627743"
+  },
   "back": {
     "file": "body-back-clothed",
     "page": "#F6F0E4",
@@ -12,6 +22,16 @@ window.BodyPlates = {
     "file": "chest",
     "page": "#F6F0E4",
     "src": "human-body/art/chest.webp?v=3e103508"
+  },
+  "earSection": {
+    "file": "ear",
+    "page": "#F6F0E4",
+    "src": "human-body/art/ear.webp?v=ad933187"
+  },
+  "eye": {
+    "file": "eye",
+    "page": "#F6F0E4",
+    "src": "human-body/art/eye.webp?v=032af714"
   },
   "face": {
     "file": "face",
@@ -38,15 +58,40 @@ window.BodyPlates = {
     "page": "#F6F0E4",
     "src": "human-body/art/hand-back.webp?v=857a86b2"
   },
+  "inside": {
+    "file": "inside",
+    "page": "#F6F0E4",
+    "src": "human-body/art/inside.webp?v=e06306f6"
+  },
   "mouth": {
     "file": "mouth",
     "page": "#F6F0E4",
     "src": "human-body/art/mouth.webp?v=843bb206"
   },
+  "musclesBackFig": {
+    "file": "muscles-back",
+    "page": "#F6F0E4",
+    "src": "human-body/art/muscles-back.webp?v=631a0bb6"
+  },
+  "musclesFig": {
+    "file": "muscles-front",
+    "page": "#F6F0E4",
+    "src": "human-body/art/muscles-front.webp?v=354bad8e"
+  },
   "palm": {
     "file": "hand-palm",
     "page": "#F6F0E4",
     "src": "human-body/art/hand-palm.webp?v=4c96b4c4"
+  },
+  "skeletonFig": {
+    "file": "skeleton",
+    "page": "#F6F0E4",
+    "src": "human-body/art/skeleton.webp?v=e6fa9422"
+  },
+  "teeth": {
+    "file": "teeth",
+    "page": "#F6F0E4",
+    "src": "human-body/art/teeth.webp?v=7cbc9a5c"
   }
 };
 window.BodyPieces = {};
@@ -60,7 +105,8 @@ window.BodyPoses = {
     "feel": {
       "file": "pose-feel",
       "page": "#F6F0E4",
-      "src": "human-body/art/pose-feel.webp?v=037f5da7"
+      "src": "human-body/art/pose-feel.webp?v=c4e97254",
+      "wide": 0.2099
     },
     "mouth": {
       "file": "pose-mouth",
@@ -150,6 +196,20 @@ window.BodyCutouts = {
     },
     "src": "human-body/art/baby.webp?v=5aa634a7"
   },
+  "ball": {
+    "file": "ball",
+    "px": [
+      243,
+      249
+    ],
+    "shadow": "human-body/art/ball-shadow.webp?v=a61828ae",
+    "shadowPad": 12,
+    "sheet": "sheet-gap",
+    "size": {
+      "w": 180
+    },
+    "src": "human-body/art/ball.webp?v=88475aa7"
+  },
   "bell": {
     "file": "bell",
     "px": [
@@ -163,6 +223,34 @@ window.BodyCutouts = {
       "w": 150
     },
     "src": "human-body/art/bell.webp?v=d18c4448"
+  },
+  "brain": {
+    "file": "brain",
+    "px": [
+      310,
+      278
+    ],
+    "shadow": "human-body/art/brain-shadow.webp?v=ac894929",
+    "shadowPad": 16,
+    "sheet": "sheet-organs",
+    "size": {
+      "w": 240
+    },
+    "src": "human-body/art/brain.webp?v=03137588"
+  },
+  "canine": {
+    "file": "canine",
+    "px": [
+      302,
+      468
+    ],
+    "shadow": "human-body/art/canine-shadow.webp?v=6a1d7dc4",
+    "shadowPad": 23,
+    "sheet": "sheet-teeth",
+    "size": {
+      "w": 150
+    },
+    "src": "human-body/art/canine.webp?v=6a55de86"
   },
   "child": {
     "file": "child",
@@ -206,6 +294,48 @@ window.BodyCutouts = {
     },
     "src": "human-body/art/flower.webp?v=8b729ec7"
   },
+  "heart": {
+    "file": "heart",
+    "px": [
+      234,
+      339
+    ],
+    "shadow": "human-body/art/heart-shadow.webp?v=d72aec5b",
+    "shadowPad": 17,
+    "sheet": "sheet-organs",
+    "size": {
+      "w": 200
+    },
+    "src": "human-body/art/heart.webp?v=a03c1a01"
+  },
+  "incisor": {
+    "file": "incisor",
+    "px": [
+      298,
+      451
+    ],
+    "shadow": "human-body/art/incisor-shadow.webp?v=b2135ec7",
+    "shadowPad": 23,
+    "sheet": "sheet-teeth",
+    "size": {
+      "w": 150
+    },
+    "src": "human-body/art/incisor.webp?v=40b6d327"
+  },
+  "key": {
+    "file": "key",
+    "px": [
+      156,
+      354
+    ],
+    "shadow": "human-body/art/key-shadow.webp?v=6a07d34a",
+    "shadowPad": 18,
+    "sheet": "sheet-gap",
+    "size": {
+      "w": 150
+    },
+    "src": "human-body/art/key.webp?v=455639f0"
+  },
   "lamp-off": {
     "file": "lamp-off",
     "px": [
@@ -234,6 +364,62 @@ window.BodyCutouts = {
     },
     "src": "human-body/art/lamp-on.webp?v=037cd853"
   },
+  "largeIntestine": {
+    "file": "largeIntestine",
+    "px": [
+      320,
+      326
+    ],
+    "shadow": "human-body/art/largeIntestine-shadow.webp?v=6aeb5679",
+    "shadowPad": 16,
+    "sheet": "sheet-organs",
+    "size": {
+      "w": 240
+    },
+    "src": "human-body/art/largeIntestine.webp?v=76e197a7"
+  },
+  "liver": {
+    "file": "liver",
+    "px": [
+      302,
+      205
+    ],
+    "shadow": "human-body/art/liver-shadow.webp?v=f6e669c7",
+    "shadowPad": 15,
+    "sheet": "sheet-organs",
+    "size": {
+      "w": 240
+    },
+    "src": "human-body/art/liver.webp?v=2c046e18"
+  },
+  "lungs": {
+    "file": "lungs",
+    "px": [
+      317,
+      350
+    ],
+    "shadow": "human-body/art/lungs-shadow.webp?v=f37a97e2",
+    "shadowPad": 18,
+    "sheet": "sheet-organs",
+    "size": {
+      "w": 260
+    },
+    "src": "human-body/art/lungs.webp?v=536f68e0"
+  },
+  "molar": {
+    "file": "molar",
+    "px": [
+      323,
+      422
+    ],
+    "shadow": "human-body/art/molar-shadow.webp?v=257747c5",
+    "shadowPad": 21,
+    "sheet": "sheet-teeth",
+    "size": {
+      "w": 170
+    },
+    "src": "human-body/art/molar.webp?v=e336398a"
+  },
   "olderAdult": {
     "file": "olderAdult",
     "px": [
@@ -247,6 +433,104 @@ window.BodyCutouts = {
       "w": 140
     },
     "src": "human-body/art/olderAdult.webp?v=7531b9d6"
+  },
+  "premolar": {
+    "file": "premolar",
+    "px": [
+      304,
+      423
+    ],
+    "shadow": "human-body/art/premolar-shadow.webp?v=e33b4989",
+    "shadowPad": 21,
+    "sheet": "sheet-teeth",
+    "size": {
+      "w": 150
+    },
+    "src": "human-body/art/premolar.webp?v=cede760e"
+  },
+  "shoe": {
+    "file": "shoe",
+    "px": [
+      305,
+      155
+    ],
+    "shadow": "human-body/art/shoe-shadow.webp?v=8621b987",
+    "shadowPad": 15,
+    "sheet": "sheet-gap",
+    "size": {
+      "w": 210
+    },
+    "src": "human-body/art/shoe.webp?v=ad6961e9"
+  },
+  "smallIntestine": {
+    "file": "smallIntestine",
+    "px": [
+      260,
+      285
+    ],
+    "shadow": "human-body/art/smallIntestine-shadow.webp?v=762e278f",
+    "shadowPad": 14,
+    "sheet": "sheet-organs",
+    "size": {
+      "w": 220
+    },
+    "src": "human-body/art/smallIntestine.webp?v=d4941d7b"
+  },
+  "sock": {
+    "file": "sock",
+    "px": [
+      238,
+      354
+    ],
+    "shadow": "human-body/art/sock-shadow.webp?v=71ce4755",
+    "shadowPad": 18,
+    "sheet": "sheet-gap",
+    "size": {
+      "w": 170
+    },
+    "src": "human-body/art/sock.webp?v=b5c09131"
+  },
+  "spoon": {
+    "file": "spoon",
+    "px": [
+      94,
+      358
+    ],
+    "shadow": "human-body/art/spoon-shadow.webp?v=6182a7b2",
+    "shadowPad": 18,
+    "sheet": "sheet-gap",
+    "size": {
+      "w": 90
+    },
+    "src": "human-body/art/spoon.webp?v=e44a54d8"
+  },
+  "stomach": {
+    "file": "stomach",
+    "px": [
+      277,
+      358
+    ],
+    "shadow": "human-body/art/stomach-shadow.webp?v=82b7a233",
+    "shadowPad": 18,
+    "sheet": "sheet-organs",
+    "size": {
+      "w": 220
+    },
+    "src": "human-body/art/stomach.webp?v=c6e991c3"
+  },
+  "teapot": {
+    "file": "teapot",
+    "px": [
+      336,
+      257
+    ],
+    "shadow": "human-body/art/teapot-shadow.webp?v=4a04176f",
+    "shadowPad": 17,
+    "sheet": "sheet-gap",
+    "size": {
+      "w": 230
+    },
+    "src": "human-body/art/teapot.webp?v=3a71b945"
   },
   "teenager": {
     "file": "teenager",
@@ -275,5 +559,19 @@ window.BodyCutouts = {
       "w": 90
     },
     "src": "human-body/art/toddler.webp?v=d16fbac2"
+  },
+  "umbrella": {
+    "file": "umbrella",
+    "px": [
+      126,
+      427
+    ],
+    "shadow": "human-body/art/umbrella-shadow.webp?v=4ff62756",
+    "shadowPad": 21,
+    "sheet": "sheet-gap",
+    "size": {
+      "w": 200
+    },
+    "src": "human-body/art/umbrella.webp?v=f2e48a90"
   }
 };

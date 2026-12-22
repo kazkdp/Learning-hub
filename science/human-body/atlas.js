@@ -174,6 +174,10 @@
     P('lens', 'lens', 'the', ['eyeSection'], 'Look at the clear oval just behind the gap.', 'y8', { job: 'bends the light to make a sharp picture on the retina', jobCard: 'focusing the light onto the retina' }),
     P('retina', 'retina', 'the', ['eyeSection'], 'Look at the pink layer round the back of the eye.', 'y8', { job: 'senses the light and sends messages to the brain', jobCard: 'sensing the light' }),
     P('opticNerve', 'optic nerve', 'the', ['eyeSection'], 'Look at the yellow tube coming out of the back of the eye.', 'y8', { job: 'carries messages from the eye to the brain', jobCard: 'carrying messages to the brain' }),
+    // the brain (Year 3, Kas's lesson plan: two short stages, no chapter of its own)
+    P('brain', 'brain', 'the', ['signals', 'eyeBrain'], 'Look inside the head, at the top.', 'y3', { job: 'sends messages round the body', jobCard: 'sending messages' }),
+    P('apple', 'apple', 'the', ['eyeBrain'], 'Look on the left of the picture.', 'y3'),
+    P('drum', 'drum', 'the', ['earSound'], 'Look at the very left of the picture.', 'y4'),
     P('outerEar', 'outer ear', 'the', ['earSection'], 'Look at the curved part on the left. It is the part of the ear you can see.', 'y4', { job: 'collects sound and sends it into the ear', jobCard: 'collecting sound' }),
     P('earCanal', 'ear canal', 'the', ['earSection'], 'Look at the tube that goes into the head from the outer ear.', 'y4', { job: 'carries the sound to the eardrum', jobCard: 'carrying the sound to the eardrum' }),
     P('eardrum', 'eardrum', 'the', ['earSection'], 'Look at the thin skin at the end of the ear canal.', 'y4', { job: 'vibrates when the sound reaches it', jobCard: 'vibrating when the sound reaches it' }),

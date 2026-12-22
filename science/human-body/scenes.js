@@ -11,7 +11,10 @@
      { label: id | [ids], say, side, place, tag, on }   a pencil line and a paper tag to a part (side: the
                                           body's own left/right; place: put the tag left/right of the picture)
      { move: 'Wave your hands!' }         the figure asks the child to move: a moment to copy it
-     { close: view, from: id, say }       a close-up lifts off the body at that part and glides across
+     { close: view, from: id, say }       a close-up lifts off the body and glides across; a pencil ring stays where it came from
+                                             (BodyArt.where), so he always knows what it is (Kas)
+     { prop: name, out: id }                 an organ on its own comes out of that part (or out of a thing on the page)
+     { enter: view, out: [things] }          the picture comes out of those things
      { back: id | true }                  the close-up goes back into the body
      { turn: view, which: 'body', say }   turn over (front to back, hand to palm)
      { prop, to: id, off: [x, y], flip, say }   a paper prop (flip: mirrored) glides to beside a part; { act: ring | bite | sniff | land | shine }
@@ -22,6 +25,15 @@
    His turn (with ask: the words on the amber card; then: what the figure says after):
      { tap: id, side }, { touch: prop, act, at }, { words: [..], answer }, { tapTag: id }, { dragTag: id },
      { putBack: id, say }, { journey: [ids], tap: true }
+   Moves added for Years 3 and 4 (scenes-y34.js):
+     { become: view, which: 'body' }      the figure (or close-up) turns into another picture of itself: its skeleton
+                                          shows, its arm bends. { tap: id, becomes: view }: he does it by tapping
+     { lift: id, to, h }, { home: id }    a part lifts out of the picture, and goes back (with ask: he drags it back)
+     { send: name, to, h, front }         a thing on the page glides to a place ([x, y], a part, or another thing)
+     { touch: name, over: name, h }       he taps a thing and it glides over another
+     { shake: id } { squeeze: id }        a part of the picture shakes, or squeezes
+     { act, on: name }                    beat, grind, tear, knock, wiggle: what a loose thing does; { swap: name, with }
+     { zones: [[id, words]] }, { sort: name, zone: id }   paper mats, and a thing put on one (with ask: he drags it)
    With watch: true and say, the pretend finger does it instead ("Watch me"): for a kind of puzzle he hasn't met.
    What a scene teaches is what the stage's questions ask, in the same order (Kas's lesson plan). */
 (function () {
@@ -252,7 +264,7 @@
   S.teeth = {
     mouth: { beats: [
       { enter: 'front' },
-      { close: 'mouth', from: 'head', say: 'Let’s look inside my mouth.' },
+      { close: 'mouth', from: 'mouth', say: 'Let’s look inside my mouth.' },
       { label: 'lips', say: 'These are my lips.' },
       { label: 'teeth', place: 'left', say: 'These are my teeth.' },
       { move: 'Show me your teeth!' },
@@ -405,78 +417,8 @@
     ], turn: 'Your turn!' },
   };
 
-  /* ---------- Food's journey: a piece of food travels through the inside; in "order" he moves it along ---------- */
-  const GUT = ['mouth', 'oesophagus', 'stomach', 'smallIntestine', 'largeIntestine'];
+  /* ---------- Food's journey: Years 7 and 8 (Year 4 is in scenes-y34.js) ---------- */
   S.food = {
-    inout: { beats: [
-      { enter: 'front' },
-      { move: 'Rub your tummy!', hold: 1800 },
-      { close: 'inside', from: 'tummy', say: 'Inside me, food goes on a journey.' },
-      { label: 'mouth', say: 'Food goes in at my mouth.' },
-      { journey: ['mouth', 'oesophagus', 'stomach'], says: { stomach: 'It goes down to my stomach.' } },
-      { label: 'stomach', place: 'left' },
-      { say: 'What I don\u2019t use leaves when I go to the toilet.' },
-    ], turn: 'Your turn!' },
-
-    journey: { beats: [
-      { enter: 'front' },
-      { close: 'inside', from: 'tummy', say: 'Let\u2019s follow my food.' },
-      { journey: GUT, says: {
-        mouth: 'I chew it in my mouth.',
-        oesophagus: 'It goes down my food pipe, the oesophagus.',
-        stomach: 'Into my stomach.',
-        smallIntestine: 'Then into my small intestine.',
-        largeIntestine: 'Then into my large intestine.',
-      }, out: 'The rest leaves when I go to the toilet.' },
-    ], turn: 'Your turn. Where does it go?' },
-
-    label: { beats: [
-      { enter: 'front' },
-      { close: 'inside', from: 'tummy', say: 'Here are the parts we know.' },
-      { label: ['mouth', 'oesophagus', 'stomach', 'smallIntestine', 'largeIntestine'], glow: false },
-      { label: 'liver', place: 'left', say: 'This one is new. It is my liver.' },
-      { glow: 'liver', say: 'It is big, next to my stomach.' },
-    ], turn: 'Your turn. Put the names on.' },
-
-    place: { beats: [
-      { enter: 'front' },
-      { close: 'inside', from: 'tummy', say: 'Every part has its own place.' },
-      { glow: 'stomach', say: 'My stomach is high up, under my ribs.' },
-      { glow: 'liver', say: 'My liver is beside it.' },
-      { glow: 'smallIntestine', say: 'My small intestine is in the middle, all folded.' },
-      { glow: 'largeIntestine', say: 'My large intestine goes round it.' },
-    ], turn: 'Your turn. Put them back.' },
-
-    jobs: { beats: [
-      { enter: 'front' },
-      { close: 'inside', from: 'tummy', say: 'Each part has a job.' },
-      { journey: GUT, says: {
-        mouth: 'My mouth chews the food.',
-        oesophagus: 'My oesophagus squeezes it down.',
-        stomach: 'My stomach churns it.',
-        smallIntestine: 'My small intestine takes the goodness into my blood.',
-        largeIntestine: 'My large intestine takes the water back.',
-      } },
-    ], turn: 'Your turn. Which part does that job?' },
-
-    order: { beats: [
-      { enter: 'front' },
-      { close: 'inside', from: 'tummy', say: 'Now you move my food along.' },
-      { journey: GUT, tap: true, ask: 'Tap where my food goes next.', says: {
-        mouth: 'It starts in my mouth.',
-        oesophagus: 'Oesophagus!', stomach: 'Stomach!', smallIntestine: 'Small intestine!', largeIntestine: 'Large intestine!',
-      }, out: 'And out when I go to the toilet.' },
-    ], turn: 'Well done! Now put them in order.' },
-
-    check: { beats: [
-      { enter: 'front' },
-      { close: 'inside', from: 'tummy', say: 'Look at my labels.' },
-      { label: ['mouth', 'oesophagus', 'smallIntestine'], glow: false },
-      { label: 'stomach', tag: 'liver', place: 'left', say: 'Hmm. Is that right?' },
-      { glow: 'stomach', say: 'No! That is my stomach.' },
-      { fix: 'stomach', tag: 'stomach', say: 'Now it is right.' },
-    ], turn: 'Your turn. Find the wrong one.' },
-
     broken: { beats: [
       { enter: 'front' },
       { aside: true, say: 'My food is made of big molecules.' },

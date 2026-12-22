@@ -70,6 +70,7 @@
     outerEar: 'outer', earCanal: 'canal', eardrum: 'drum', earBones: 'middle', cochlea: 'inner', hearingNerve: 'nerve',
     cellMembrane: 'edge', cytoplasm: 'jelly', nucleus: 'nucleus', mitochondria: 'mito', nerveCell: 'nerveC', muscleCell: 'muscleC', ciliatedCell: 'ciliaC',
     cellL: 'L1', tissue: 'L2', organL: 'L3', system: 'L4', organism: 'L5',
+    brain: 'brain', apple: 'thing', drum: 'thing',
     baby: 'age1', toddler: 'age2', child: 'age3', teenager: 'age4', adult: 'age5', olderAdult: 'age6' };
 
   // A part's area in its view (small parts are checked first when a tap could be two parts).
@@ -258,6 +259,11 @@
     coach.showCard('endCard');
   }
 
+  /* ---------- the hands-on puzzles and the games (games.js): this file's own tools, handed over ---------- */
+  const GAMES = window.BodyGames ? BodyGames.create({ A, AT, CH, S, $, pick, shuffle, esc, coach, bySize, tip, sound, wobble, canTap, glow, glowFor, svgPoint, addCard, setPrompt, right, answerCard,
+    optPic: (o) => optPic(o, S.tone), fig: () => fig(), svgEl: () => svgEl(), layer: (n) => layer(n), cardFor: (id) => cardFor(id), motionOK: () => motionOK(), current: () => current, redraw: (it) => drawFigure(it, true), miss: missed }) : {};
+  const gameOf = (it) => GAMES[it.kind];
+
   /* ---------- making a puzzle from the stage's step ---------- */
   // Just after a scene: what its last beat was about (scenes.js: first, firstSide), until one question has asked it.
   const firstOf = (stageN) => (S.after && S.after.stage === stageN ? S.after.scene : null);
@@ -278,6 +284,7 @@
     // One skin tone everywhere (Kas, 21 Dec 2026): the same body in every picture.
     const it = { spec, stage: plan.stage, kind: spec.k, tone: S.tone };
     const view = it.view = pick(spec.views || ['front']);
+    if (GAMES[spec.k]) return GAMES[spec.k].make(it);
     if (spec.k === 'sense' || spec.k === 'scene') return makeSense(it, first && first.first);
     if (spec.k === 'choose') return makeChoose(it);
     if (spec.k === 'next') return makeNext(it);
@@ -419,9 +426,12 @@
     $('cards').innerHTML = ''; $('cards').className = 'cards';
     $('tip').textContent = '';
     drawFigure(it);
-    const say = { tap: tapItem, name: nameItem, label: labelItem, missing: missingItem, wrong: wrongItem, side: sideItem,
+    const say = gameOf(it) ? gameOf(it).show(it) : { tap: tapItem, name: nameItem, label: labelItem, missing: missingItem, wrong: wrongItem, side: sideItem,
       job: jobItem, jobTap: jobTapItem, next: nextItem, order: orderItem, place: labelItem, choose: chooseItem }[it.kind](it);
     document.querySelector('.app-shell').classList.toggle('no-cards', !$('cards').children.length);
+    const view = pictureOf(it);
+    showWhere(it, view !== shownView);
+    shownView = view;
     setPrompt(say.text, say.pic);
     const learn = demo ? '' : learnFirst(it);
     $('learnLine').hidden = !learn;
@@ -439,8 +449,39 @@
     $('promptPic').innerHTML = pic || '';
     $('promptPic').hidden = !pic;
   }
-  function drawFigure(it) {
+  /* A close-up in a question says where it comes from: a small whole body in the corner with a ring round the place. When
+     the picture changes, the new one grows out of that ring. */
+  let shownView = '';
+  function showWhere(it, fresh) {
+    const view = pictureOf(it), P = view && A.where(view);
+    if (!P) return;
+    const small = P.r < 40 && P.at[1] < 130;             // an eye, an ear, a mouth: the corner shows the head, so the ring can be seen
+    const b = small ? [160, 0, 180, 210] : A.box('front'), d = document.createElement('div');
+    d.className = 'where'; d.setAttribute('aria-hidden', 'true');
+    if (small) d.classList.add('is-head');
+    d.innerHTML = A.svg('front', { tone: 0 }).replace(/viewBox="[^"]*"/, 'viewBox="' + b.join(' ') + '"').replace('</svg>', '<circle class="where-ring" cx="' + P.at[0] + '" cy="' + P.at[1] + '" r="' + (small ? P.r : Math.max(P.r, 62)) + '"/></svg>');
+    fig().appendChild(d);
+    if (it.labels && it.kind !== 'place') {              // in a corner where no name goes
+      const m = svgEl().getScreenCTM(), f = fig().getBoundingClientRect(), w = d.offsetWidth + 14, h = d.offsetHeight + 34;
+      const tags = it.labels.map((l) => [l.side, l.ty * m.d + m.f - f.top]);
+      const free = [['', 'L', 0], ['is-right', 'R', 0], ['is-low', 'L', 1], ['is-right is-low', 'R', 1]].find(([, side, low]) => w && !tags.some((t) => t[0] === side && (low ? t[1] > f.height - h : t[1] < h)));
+      if (free && free[0]) d.className += ' ' + free[0];
+    }
+    const pic = fig().querySelector('svg:not(.where svg), .big-pic');
+    if (!fresh || !pic || !motionOK() || !pic.animate) return;
+    d.classList.add('is-new');
+    const a = d.getBoundingClientRect(), q = pic.getBoundingClientRect();
+    const x = a.left + a.width * (P.at[0] - b[0]) / b[2] - (q.left + q.width / 2), y = a.top + a.height * (P.at[1] - b[1]) / b[3] - (q.top + q.height / 2);
+    pic.animate([{ transform: 'translate(' + x + 'px,' + y + 'px) scale(.06)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 750, easing: 'cubic-bezier(.3,.1,.2,1)' });
+  }
+  const pictureOf = (it) => (it.kind === 'choose' ? (it.q.crop && it.q.crop.view) || it.q.view : fig().querySelector('svg.body-svg') ? it.view : '');
+  function drawFigure(it, plain) {
+    paintFigure(it, plain);
+    if (plain) showWhere(it, false);
+  }
+  function paintFigure(it, plain) {
     fig().className = '';
+    if (!plain && gameOf(it) && gameOf(it).draw) { gameOf(it).draw(it); return; }
     if (it.kind === 'choose') {
       const q = it.q;
       fig().className = 'is-quiet';
@@ -548,7 +589,7 @@
   }
   function labelGeometry(it) {
     const u = labelUnit(), vb = viewBox(it.view, it.kind);
-    const mid = it.view === 'foot' ? 280 : (it.view === 'hand' || it.view === 'palm' ? 210 : 250);
+    const bx = A.box(it.view), mid = bx[0] + bx[2] / 2;
     const colL = vb[0] + vb[2] * 0.03, colR = vb[0] + vb[2] * 0.97;
     const sides = { L: [], R: [] };
     it.labels.forEach((l) => { l.side = l.at[0] < mid ? 'L' : 'R'; sides[l.side].push(l); });
@@ -588,9 +629,10 @@
       s += dotSvg(l, u);
     });
     layer('marks').innerHTML = s;
-    shuffle(it.labels).forEach((l) => addCard({ word: AT.BY[l.id].name, id: l.id, label: true, onTap: (btn) => pickLabel(l.id, btn) }));
+    const piece = (id) => (it.kind === 'place' && window.Theatre && A.piece && A.piece(id) ? Theatre.picture(id) : '');
+    shuffle(it.labels).forEach((l) => addCard({ word: AT.BY[l.id].name, pic: piece(l.id), id: l.id, label: true, onTap: (btn) => pickLabel(l.id, btn) }));
     $('cards').classList.add('is-labels');
-    if (it.kind === 'place') return { text: 'Put each part in its place.', voice: 'Put each part in its place. Tap a name, then tap its place on the body.' };
+    if (it.kind === 'place') return { text: 'Put each part in its place.', voice: 'Put each part in its place. Drag it to where it goes.' };
     return { text: 'Put the names on the picture.', voice: 'Put the names on the picture. Drag each name to its dot.' };
   }
   function missingItem(it) {
@@ -631,20 +673,20 @@
       if ((c.label || c.order) ? (S.paused || S.solved || S.demo) : !canTap('c' + c.id)) return;
       c.onTap(b);
     });
-    if (c.label) dragLabel(b, c.id);
+    if (c.label && !c.noDrag) dragLabel(b, c.id);
     $('cards').appendChild(b);
     return b;
   }
   // A name can be dragged straight onto its dot (as well as tapped, then its dot tapped).
   function dragLabel(b, id) {
     let d = null;
-    b.addEventListener('pointerdown', (e) => { if (!S.paused && !S.solved && !S.demo && !b.disabled) d = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false }; });
+    b.addEventListener('pointerdown', (e) => { if (S.paused || S.solved || S.demo || b.disabled) return; d = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false }; b.setPointerCapture(e.pointerId); });   // held from the start: a quick flick leaves the card at once
     b.addEventListener('pointermove', (e) => {
       if (!d || e.pointerId !== d.id) return;
       const dx = e.clientX - d.x, dy = e.clientY - d.y;
       if (!d.on) {
         if (Math.hypot(dx, dy) < 10) return;
-        d.on = true; b.setPointerCapture(e.pointerId); b.classList.add('is-dragging');
+        d.on = true; b.classList.add('is-dragging');
         if (S.picked !== id) { S.picked = null; pickLabel(id, b); }
       }
       b.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
@@ -681,6 +723,7 @@
     if (!current || S.solved || S.paused) return;
     if (S.demo) return;
     const p = svgPoint(e), it = current;
+    if (gameOf(it)) { if (gameOf(it).tap) gameOf(it).tap(it, p); return; }
     if (it.kind === 'tap' || it.kind === 'jobTap') {
       const order = bySize(it.view, it.choices);
       const id = A.partAt(it.view, p.x, p.y, order);
@@ -720,6 +763,8 @@
     if (it.kind === 'name' || it.kind === 'missing' || it.kind === 'job') { const g = glowFor(it.target); if (g) g.setAttribute('class', 'glow found'); }
     if (it.kind === 'next') moveFood(it.target);
     if (it.kind === 'missing') fillGap();
+    if (gameOf(it) && gameOf(it).done) gameOf(it).done(it);
+    if (it.after) it.after();   // "press and watch": what happens next is the answer
     if (S.demo) return;
     const res = coach.guard ? coach.guard.finishItem(!S.missed) : { ms: null, impulsive: false };
     const st = STG[it.stage];
@@ -730,18 +775,27 @@
     sound('right');
     const words = S.missed ? 'That\u2019s it.' : pick(['Well done!', 'That\u2019s it.', 'Yes!']);
     $('tip').textContent = (out && out.note) ? out.note : words;
-    const said = it.kind === 'name' || it.kind === 'missing' ? AT.BY[it.target || it.gap].name + '. '
+    const own = it.said || (gameOf(it) && gameOf(it).said && gameOf(it).said(it));
+    const said = own ? own + ' ' : it.kind === 'name' || it.kind === 'missing' ? AT.BY[it.target || it.gap].name + '. '
       : it.kind === 'next' ? cap(optionInfo(it.target).word) + '. ' : it.kind === 'choose' && it.q.after ? it.q.after + ' ' : '';
     if (it.kind === 'choose' && it.q.after) $('tip').textContent = it.q.after;
-    coach.say(S.missed ? words : said + words);
+    if (own) $('tip').textContent = own;
+    coach.say(S.missed ? (own || words) : said + words);
     coach.updatePanel();
-    S.nextTimer = setTimeout(() => { if (!S.paused) next(); }, 2200);
+    S.nextTimer = setTimeout(() => { if (!S.paused) next(); }, own ? 3000 : 2200);
   }
   function firstMiss(what) {
     if (S.missed) return;
     S.missed = true;
     const it = current, st = STG[it.stage];
     if (!S.demo) Stars.miss(st.skill, null, coach.metaFor(it.stage, { support: S.support, step: S.plan.step, prompt: $('promptText').textContent, errorType: what }));
+  }
+  // A miss in one of the games: recorded the same way as every other.
+  function missed(what, slot) {
+    if (coach.guard) coach.guard.recordMiss(slot);
+    firstMiss(what);
+    S.misses++;
+    sound('soft');
   }
   // A wrong part: it greys out, a soft sound, then help that steps up.
   function wrongPart(id) {
@@ -881,6 +935,7 @@
   /* ---------- help that steps up (never the answer first) ---------- */
   function helpAfterMiss(labelId) {
     const it = current, m = S.misses;
+    if (gameOf(it)) { gameOf(it).help(it, m); return; }
     const where = it.target && AT.BY[it.target] ? AT.whereIn(it.target, it.view) : '';
     if (it.kind === 'label' || it.kind === 'place') {
       if ((S.labelMisses || 0) === 1) { tip(AT.whereIn(labelId, it.view)); return; }
@@ -924,7 +979,7 @@
       else { const g = glowFor(it.target) || glow(it.target, 'choice'); g.setAttribute('class', 'glow hint'); tip('Look at the part that glows.'); }
     } else showAnswer();
   }
-  function tip(text) { $('tip').textContent = text; coach.say(text); }
+  function tip(text, voice) { $('tip').textContent = text; coach.say(voice || text); }
   // After 3 misses it is done for him, and play carries on (recorded as help).
   function showAnswer() {
     S.support = 'assisted';
@@ -948,7 +1003,8 @@
       if (coach.guard) coach.guard.noteHint();
       coach.say(text);
       const it = current;
-      if (it.kind === 'tap' || it.kind === 'side' || it.kind === 'jobTap') layer('glows').querySelectorAll('.glow.choice').forEach((g) => { g.classList.remove('pulse'); void g.getBBox(); g.classList.add('pulse'); });
+      const glows = layer('glows').querySelectorAll('.glow.choice');
+      if (it.kind === 'tap' || it.kind === 'side' || it.kind === 'jobTap' || (gameOf(it) && glows.length)) glows.forEach((g) => { g.classList.remove('pulse'); void g.getBBox(); g.classList.add('pulse'); });
       else $('cards').querySelectorAll('.answer-card:not(.is-greyed)').forEach((b) => coach.pulse(b));
     }, 9000);
   }
@@ -1064,7 +1120,8 @@
     if (tok !== coach.demo.token) return;
     const sh = coach.shellRect();
     coach.showFinger(sh.width / 2, sh.height * 0.8);
-    if (it.kind === 'tap' || it.kind === 'side' || it.kind === 'jobTap') {
+    if (gameOf(it)) await gameOf(it).demo(it, tok);
+    else if (it.kind === 'tap' || it.kind === 'side' || it.kind === 'jobTap') {
       const g = it.kind === 'side' ? glow(it.target, 'choice', it.side) : (glowFor(it.target) || glow(it.target, 'choice'));
       await coach.point(g || fig(), tok, null);
       right();

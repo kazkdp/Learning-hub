@@ -1,4 +1,4 @@
-/* My Body – chapter: the food's journey (ch-food.js). 12 stages, Year 4 to Year 8.
+/* My Body – chapter: the food's journey (ch-food.js). 14 stages, Year 4 to Year 8.
    Year 4 (National Curriculum): "describe the simple functions of the basic parts of the digestive system in
    humans". KS3: "the tissues and organs of the human digestive system, including adaptations to function and
    how the digestive system digests food (enzymes simply as biological catalysts)" and "the importance of
@@ -11,7 +11,6 @@
 (function () {
   'use strict';
 
-  const PATH = ['mouth', 'oesophagus', 'stomach', 'smallIntestine', 'largeIntestine', 'out'];
   const ORGANS = ['mouth', 'oesophagus', 'stomach', 'liver', 'smallIntestine', 'largeIntestine'];
   const TUBE = ['mouth', 'oesophagus', 'stomach', 'smallIntestine', 'largeIntestine'];
   const KS3 = ORGANS.concat(['rectum', 'anus']);
@@ -20,51 +19,63 @@
 
   const STAGES = [
     { id: 'inout', name: 'In and out', short: 'In and out', band: 'y4', skill: 'The food\u2019s journey',
-      line: 'Food goes in at the mouth and down to the stomach. What the body does not use leaves it when you go to the toilet.',
+      line: 'Food goes in at my mouth and down to my stomach. What I don\u2019t use leaves when I go to the toilet.',
       steps: [
         { note: 'Mouth or stomach (2 glow)', mix: [{ k: 'tap', pool: ['mouth', 'stomach'], n: 2, views: IN }] },
-        { note: 'In and out', mix: [{ k: 'tap', pool: ['mouth', 'stomach'], n: 2, views: IN }, { k: 'choose', bank: 'inout', n: 2 }] },
+        { note: 'No glows', mix: [{ k: 'tap', pool: ['mouth', 'stomach'], n: 0, views: IN }] },
       ] },
     { id: 'journey', name: 'The food\u2019s journey', short: 'The journey', band: 'y4', skill: 'The food\u2019s journey', noJump: true,
-      line: 'The food goes from the mouth down the oesophagus (the food pipe), into the stomach, the small intestine and the large intestine.',
+      line: 'My food goes from my mouth down my oesophagus, to my stomach, my small intestine, then my large intestine.',
       steps: [
-        { note: 'Where next? 2 choices', mix: [{ k: 'next', path: PATH, n: 2, views: IN }] },
-        { note: 'Where next? 3 choices', mix: [{ k: 'next', path: PATH, n: 3, views: IN }] },
-        { note: 'Tap it on the body', mix: [{ k: 'next', path: PATH, n: 3, views: IN }, { k: 'tap', pool: TUBE, n: 3, views: IN }] },
+        { note: 'Move the food: 2 parts glow', mix: [{ k: 'follow', path: TUBE, n: 2, views: IN }] },
+        { note: '3 parts glow', mix: [{ k: 'follow', path: TUBE, n: 3, views: IN }, { k: 'tap', pool: TUBE, n: 3, views: IN }] },
+        { note: 'No glows', mix: [{ k: 'follow', path: TUBE, n: 0, views: IN }, { k: 'tap', pool: TUBE, n: 0, views: IN }] },
       ] },
     { id: 'label', name: 'Label the inside', short: 'Labels', band: 'y4', skill: 'Labelling the digestive system',
-      line: 'Put the names on the picture of the inside of the body. One part is new: the liver. It is the big part next to the stomach.',
+      line: 'My liver is the big part next to my stomach. Put the names on.',
       steps: [
-        { note: '2 labels, with faint guides', mix: [{ k: 'label', pool: TUBE, n: 2, guide: true, views: IN }] },
-        { note: '4 labels', mix: [{ k: 'label', pool: ORGANS, n: 4, views: IN }, { k: 'name', pool: ORGANS, n: 3, views: IN }] },
+        { note: '3 labels, with faint guides', mix: [{ k: 'label', pool: ['liver', 'stomach', 'mouth'], n: 3, guide: true, views: IN }] },
+        { note: '4 labels', mix: [{ k: 'label', pool: ORGANS, n: 4, views: IN }] },
         { note: '6 labels', mix: [{ k: 'label', pool: ORGANS, n: 6, views: IN }] },
       ] },
-    { id: 'place', name: 'Put the parts in place', short: 'In place', band: 'y4', skill: 'Where the organs are',
-      line: 'Some parts are missing from the picture. Put each one back in its place.',
+    { id: 'place', name: 'Put the parts in place', short: 'In place', band: 'y4', skill: 'Where the organs are', same: true,
+      line: 'Every part has its own place. Put each one back.',
       steps: [
         { note: '2 parts', mix: [{ k: 'place', pool: ['stomach', 'liver', 'smallIntestine', 'largeIntestine'], n: 2, views: IN }] },
         { note: '3 parts', mix: [{ k: 'place', pool: ['stomach', 'liver', 'smallIntestine', 'largeIntestine', 'oesophagus'], n: 3, views: IN }] },
         { note: '5 parts', mix: [{ k: 'place', pool: ['stomach', 'liver', 'smallIntestine', 'largeIntestine', 'oesophagus'], n: 5, views: IN }] },
       ] },
-    { id: 'jobs', name: 'What each part does', short: 'Jobs', band: 'y4', skill: 'What each part does',
-      line: 'Each part has a job. The mouth chews the food. The oesophagus squeezes it down. The stomach churns it. The small intestine takes the goodness into the blood. The large intestine takes water back out.',
+    { id: 'jobs', name: 'What each part does', short: 'Jobs', band: 'y4', skill: 'What each part does', same: true,
+      line: 'Each part has a job: chewing, squeezing, churning, taking in the goodness, and taking water back.',
       steps: [
-        { note: 'Pick its job from 2', mix: [{ k: 'job', pool: TUBE, n: 2, views: IN }] },
-        { note: 'Pick its job from 3', mix: [{ k: 'job', pool: TUBE, n: 3, views: IN }] },
-        { note: 'Which part does this job? Tap it', mix: [{ k: 'jobTap', pool: TUBE, n: 3, views: IN }, { k: 'job', pool: TUBE, n: 3, views: IN }] },
+        { note: 'Which part does this job? 2 glow', mix: [{ k: 'jobTap', pool: TUBE, n: 2, views: IN }] },
+        { note: '4 glow', mix: [{ k: 'jobTap', pool: TUBE, n: 4, views: IN }] },
+        { note: 'No glows', mix: [{ k: 'jobTap', pool: TUBE, n: 0, views: IN }] },
       ] },
-    { id: 'order', name: 'Put it in order', short: 'In order', band: 'y4', skill: 'The food\u2019s journey', fluent: true,
-      line: 'Put the food\u2019s journey in order, from the first part to the last.',
+    { id: 'gameGap', name: 'Game: Fill the gap', short: 'Fill the gap', band: 'y4', skill: 'What each part does', noJump: true, sidetrackable: true, gateNeed: 6,
+      line: 'A piece of the sentence is missing. Find the part that fits.',
       steps: [
-        { note: '4 steps', mix: [{ k: 'order', path: PATH, n: 4, views: IN }] },
-        { note: '5 steps', mix: [{ k: 'order', path: PATH, n: 5, views: IN }] },
-        { note: '6 steps, to the end', mix: [{ k: 'order', path: PATH, n: 6, views: IN }] },
+        { note: 'Silly things that can\u2019t fit', mix: [{ k: 'gap', bank: 'parts', level: 'silly' }] },
+        { note: 'Parts from far apart', mix: [{ k: 'gap', bank: 'parts', level: 'far' }] },
+        { note: 'Parts that are close together', mix: [{ k: 'gap', bank: 'parts', level: 'near' }] },
+      ] },
+    { id: 'order', name: 'The whole journey in order', short: 'In order', band: 'y4', skill: 'The food\u2019s journey',
+      line: 'Put my food\u2019s journey in order, from the first part to the last.',
+      steps: [
+        { note: '3 parts', mix: [{ k: 'order', path: TUBE, n: 3, views: IN }] },
+        { note: '5 parts', mix: [{ k: 'order', path: TUBE, n: 5, views: IN }] },
       ] },
     { id: 'check', name: 'What\u2019s missing? Which is wrong?', short: 'Missing or wrong', band: 'y4', skill: 'Spotting the wrong one', fluent: true,
       line: 'One label is missing, or one is wrong. Can you find it?',
       steps: [
-        { note: '4 labels', mix: [{ k: 'missing', pool: ORGANS, n: 4, views: IN }, { k: 'wrong', pool: ORGANS, n: 4, views: IN }] },
-        { note: '6 labels', mix: [{ k: 'missing', pool: ORGANS, n: 6, views: IN }, { k: 'wrong', pool: ORGANS, n: 5, views: IN }] },
+        { note: 'The wrong label', mix: [{ k: 'wrong', pool: ORGANS, n: 4, views: IN }] },
+        { note: 'A missing label too', mix: [{ k: 'missing', pool: ORGANS, n: 5, views: IN }, { k: 'wrong', pool: ORGANS, n: 5, views: IN }] },
+      ] },
+    { id: 'gameFeed', name: 'Game: Feed the body', short: 'Feed the body', band: 'y4', skill: 'The food\u2019s journey', noJump: true, sidetrackable: true, gateNeed: 6,
+      line: 'Pick the teeth for my food. Then move it all the way through.',
+      steps: [
+        { note: '2 parts glow', mix: [{ k: 'feed', n: 2 }] },
+        { note: '3 parts glow', mix: [{ k: 'feed', n: 3 }] },
       ] },
     // ---------- KS3 ----------
     { id: 'broken', name: 'Big molecules, small molecules', short: 'Small molecules', band: 'y7', skill: 'Digesting food', noJump: true, fluent: true,
@@ -101,7 +112,7 @@
   // Answers that are not parts of the body.
   const O = (word, pic) => ({ word, pic });
   const OPTS = {
-    toilet: O('It leaves the body when you go to the toilet.'), stays: O('It stays in the stomach for ever.'), ears: O('It goes out of the ears.'),
+    toilet: O('It leaves the body when you go to the toilet.'), 
     carb: O('carbohydrate', '🍞'), protein: O('protein', '🥚'), fat: O('fat', '🧈'),
     sugars: O('sugars (glucose)'), aminoAcids: O('amino acids'), fattyAcids: O('fatty acids and glycerol'),
     threeKinds: O('carbohydrates, proteins and fats'), bodyParts: O('bones, muscles and skin'), waterAir: O('water, air and salt'),
@@ -121,11 +132,6 @@
     less: O('Much less digested food would get into the blood.'), more: O('More food would get into the blood.'), same: O('Nothing would change.'),
   };
   const BANKS = {
-    inout: [
-      { q: 'Where does food go into the body?', pic: '🍎', a: 'mouth', opts: ['mouth', 'stomach'], tip: 'Think about where you put food when you eat.' },
-      { q: 'What happens to the food the body does not use?', pic: '🚽', a: 'toilet', opts: ['toilet', 'stays', 'ears'], tip: 'Think about what happens every day.' },
-      { q: 'You swallow some bread. Where does it go down to?', pic: '🍞', a: 'stomach', opts: ['stomach', 'mouth'], tip: 'Food goes down, inside the body.' },
-    ],
     bigSmall: [
       { q: 'Food is made mostly of three kinds of big molecule. Which list is right?', crop: IN_PIC, a: 'threeKinds', opts: ['threeKinds', 'bodyParts', 'waterAir'] },
       { q: 'What does digestion break big food molecules into?', pic: '✂️', a: 'smallMol', opts: ['smallMol', 'bigger', 'waterOnly'] },
@@ -170,9 +176,23 @@
     ],
   };
 
+  // Fill the gap (games.js). s: the sentence, before and after its gap; a: what fits; does: what it does when it drops
+  // in. silly: things that can't fit; far: parts from somewhere else; near: parts close by, with other jobs.
+  const GAPS = {
+    parts: [
+      { s: ['My', 'churns my food.'], a: 'stomach', does: 'squeeze', silly: ['shoe', 'teapot'], far: ['foot', 'skull'], near: ['liver', 'smallIntestine', 'oesophagus'], tip: 'It churns food round and round, in my tummy.' },
+      { s: ['My', 'chews my food.'], a: 'mouth', silly: ['umbrella', 'sock'], far: ['hand', 'ear'], near: ['stomach', 'oesophagus'], tip: 'Chewing is the first thing that happens.' },
+      { s: ['My', 'squeezes food down.'], a: 'oesophagus', does: 'squeeze', silly: ['spoon', 'key'], far: ['foot', 'ear'], near: ['mouth', 'largeIntestine', 'liver'], tip: 'It is the tube from my mouth to my stomach.' },
+      { s: ['My', 'takes in the goodness.'], a: 'smallIntestine', silly: ['teapot', 'shoe'], far: ['skull', 'hand'], near: ['largeIntestine', 'stomach'], tip: 'It comes just after my stomach.' },
+      { s: ['My', 'takes water back.'], a: 'largeIntestine', silly: ['umbrella', 'ball'], far: ['ribs', 'foot'], near: ['smallIntestine', 'liver'], tip: 'It is the last part of the journey.' },
+      { s: ['My', 'protects my brain.'], a: 'skull', silly: ['sock', 'teapot'], far: ['foot', 'stomach'], near: ['ribs', 'pelvis'], tip: 'It is a bone, round my head.' },
+      { s: ['My', 'protect my heart and lungs.'], a: 'ribs', silly: ['shoe', 'key'], far: ['footBones', 'ear'], near: ['skull', 'backbone', 'pelvis'], tip: 'They are bones, round my chest.' },
+    ],
+  };
+
   window.BodyChapters = window.BodyChapters || {};
   window.BodyChapters.food = {
-    id: 'food', title: 'The food\u2019s journey', short: 'Food', emoji: '🍎', STAGES, BANKS, OPTS,
+    id: 'food', title: 'The food\u2019s journey', short: 'Food', emoji: '🍎', STAGES, BANKS, OPTS, GAPS,
     words: { item: 'question', items: 'questions', expert: 'Digestion expert', expertLine: 'You know the whole journey of the food, and why each part works.' },
   };
 })();

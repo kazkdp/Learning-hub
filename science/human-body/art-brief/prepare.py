@@ -432,6 +432,9 @@ def prepare_page_plate(name, spec, page_src, green_src):
     x0, x1 = f['x'] - wide, f['x'] + f['w'] + wide
     img = Image.fromarray(placed[..., :3]).crop((x0, f['y'], x1, f['y'] + f['h']))
     img = calm_page(img, pmask[f['y']:f['y'] + f['h'], x0:x1], page)
+    if green_src:                                      # the figure's exact outline, for cut-parts.py
+        (HERE / 'outlines').mkdir(exist_ok=True)
+        Image.fromarray((pmask[f['y']:f['y'] + f['h'], x0:x1] * 255).astype(np.uint8)).convert('1').save(HERE / 'outlines' / f'{name}.png')
     out = ART / f'{name}.webp'
     ART.mkdir(exist_ok=True)
     kb = save_webp(img, out, PLATE_KB_WARN, PLATE_KB_FAIL, notes)

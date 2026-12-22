@@ -377,13 +377,17 @@
     else if (EXTRA[view]) inner = EXTRA[view](T, opts);
     // A painted plate (human-body/art/manifest.js, made by art-brief/prepare.py) takes the place of the drawing.
     // It fills the picture's own frame, so taps, glows and labels stay where they are.
-    const plate = plateSvg(view, b);
+    // (a view that is cut into its parts draws itself: partsSvg)
+    const plate = (window.BodyParts || {})[view] ? '' : plateSvg(view, b);
     if (plate) inner = plate;
     inner += piecesSvg(view);
     return '<svg class="body-svg" viewBox="' + b.join(' ') + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A drawing of a body">' +
       '<g class="skin">' + inner + '</g>' + (opts.flaps ? '<g class="flaps">' + flapsSvg(view, T) + '</g>' : '') +
       '<g class="glows"></g><g class="marks"></g>' + (opts.extra || '') + '</svg>';
   }
+
+  // The drawing of a view, whether it has been painted or not (single parts are cut out of it: play-art.js).
+  const drawing = (view) => '<svg viewBox="' + BOX[view].join(' ') + '">' + (EXTRA[view] ? EXTRA[view](TONES[0], {}) : '') + '</svg>';
 
   // Is a point inside one of the part's shapes?
   function inShape(sh, x, y) {
@@ -423,6 +427,21 @@
     return (P.page ? '' : PAPER_SHADOW) + '<image href="' + P.src + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] +
       '" preserveAspectRatio="none"' + (P.page ? '' : ' filter="url(#paperShadow)"') + '/>';
   }
+  /* A finished plate cut into its parts (human-body/art/parts.js, made by art-brief/cut-parts.py): the body with nothing
+     on it, then every bone, muscle or organ in its own <g class="organ">, so each can hide, lift off or bend.
+     opts.hide: the ids that are missing; their places show faintly and carry the asked part's id. */
+  function partsSvg(view, opts) {
+    const P = window.BodyParts[view], b = P.box, asked = {}, img = (o) => '<image href="' + o.src + '" x="' + o.x + '" y="' + o.y +
+      '" width="' + o.w + '" height="' + o.h + '" preserveAspectRatio="none"/>';
+    ((opts && opts.hide) || []).forEach((id) => { [].concat(P.same[id] || id).forEach((d) => { asked[d] = id; }); });
+    let s = img({ src: P.base, x: b[0], y: b[1], w: b[2], h: b[3] }), at = '';
+    P.parts.forEach((q, i) => {
+      if (q.id !== at) { s += (at ? '</g>' : '') + '<g class="organ' + (asked[q.id] ? ' ghost" data-part="' + asked[q.id] : '') + '" data-organ="' + q.id + '">'; at = q.id; }
+      s += '<g' + (q.half ? ' data-half="' + q.half + '"' : '') + '>' + img(q) + '</g>';
+      if (i === P.parts.length - 1) s += '</g>';
+    });
+    return s;
+  }
   function piecesSvg(view) {
     const L = ((window.BodyPieces || {})[view] || []).slice().sort((p, q) => (p.z || 0) - (q.z || 0));
     return L.map((p) => '<g data-art-part="' + p.part + '"><image href="' + p.src + '" x="' + p.x + '" y="' + p.y +
@@ -453,9 +472,18 @@
     window.BodyArt.views = Object.keys(BOX);
   }
 
+  /* Where on the whole body each close-up comes from (Kas, 22 Dec 2026: a close-up always comes out of the main body, so
+     the child always knows what it is): a point on the figure, and how big a ring to draw round it. */
+  const WHERE = {};
+  const from = (views, at, r) => views.split(' ').forEach((v) => { WHERE[v] = { at, r }; });
+  from('face eyeBrain', [250, 80], 78); from('eye eyeBright eyeDim eyeSection', [270, 78], 24); from('earSection earSound', [297, 88], 26);
+  from('mouth teeth toothkinds', [251, 118], 26); from('hand palm', [408, 502], 52); from('foot', [312, 866], 46);
+  from('arm armBent armCup', [368, 320], 128); from('inside', [250, 320], 150); from('villi', [250, 390], 48);
+  from('chest chestIn loops', [250, 250], 92); from('heart', [256, 256], 46); from('alveoli', [292, 250], 32); from('blood', [372, 390], 26);
+
   window.BodyArt = {
-    TONES, svg, partAt, shapeSvg, sideOf, inShape, addView,
-    hits: v => HITS[v] || {}, anchor: (v, id) => (ANCHORS[v] || {})[id], box: v => BOX[v],
+    TONES, svg, drawing, partsSvg, partAt, shapeSvg, sideOf, inShape, addView,
+    where: v => WHERE[v], hits: v => HITS[v] || {}, anchor: (v, id) => (ANCHORS[v] || {})[id], box: v => BOX[v],
     flaps: v => FLAPS[v] || [],
     views: Object.keys(BOX),
     // the drawing helpers, for the files that add views

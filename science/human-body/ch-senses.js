@@ -1,4 +1,4 @@
-/* My Body – chapter: seeing and hearing (ch-senses.js). 8 stages, Year 3 to KS3.
+/* My Body – chapter: seeing and hearing (ch-senses.js). 11 stages, Year 3 to KS3.
    (The five senses and their body parts are in "the outside of my body", Year 1.)
    Year 3 (Light): "recognise that they need light in order to see things". Year 6 (Light): "objects are seen
    because they give out or reflect light into the eye"; "light appears to travel in straight lines".
@@ -15,7 +15,8 @@
 
   const EYE = ['eye'];
   const PUP = ['eyeBright', 'eyeDim'];
-  const OUT = ['pupil', 'iris', 'eyelid', 'eyebrow', 'eyeWhite'];
+  const OUT = ['pupil', 'iris', 'eyelid', 'eyeWhite'];
+  const EAR3 = ['outerEar', 'earCanal', 'eardrum'];
   const SEE = ['seeing'];
   const ES = ['eyeSection'];
   const EAR = ['earSection'];
@@ -24,18 +25,37 @@
   const NO_LIGHT = { light: false };
 
   const STAGES = [
-    { id: 'myeye', name: 'Your eye', short: 'The eye', band: 'y3', skill: 'The eye',
-      line: 'Look at an eye up close. The black circle in the middle is the pupil. The coloured ring round it is the iris. The white part is the white of the eye. The skin that closes over the eye is the eyelid. The line of hair above the eye is the eyebrow.',
+    { id: 'myeye', name: 'My eye', short: 'The eye', band: 'y3', skill: 'The eye',
+      line: 'The black circle is my pupil. The coloured ring is my iris. Round it is the white of my eye. My eyelid closes over it.',
       steps: [
-        { note: '2 parts glow, far apart', mix: [{ k: 'tap', pool: ['pupil', 'iris', 'eyebrow'], n: 2, far: true, views: EYE }] },
-        { note: '3 parts glow', mix: [{ k: 'tap', pool: OUT, n: 3, views: EYE }, { k: 'label', pool: ['pupil', 'iris', 'eyebrow'], n: 3, guide: true, views: EYE }] },
-        { note: '5 labels; name it', mix: [{ k: 'label', pool: OUT, n: 5, views: EYE }, { k: 'name', pool: OUT, n: 3, views: EYE }] },
+        { note: '2 parts glow', mix: [{ k: 'tap', pool: OUT, n: 2, views: EYE }] },
+        { note: '4 parts glow', mix: [{ k: 'tap', pool: OUT, n: 4, views: EYE }] },
+        { note: '4 labels', mix: [{ k: 'label', pool: OUT, n: 4, views: EYE }, { k: 'tap', pool: OUT, n: 0, views: EYE }] },
       ] },
-    { id: 'hear', name: 'How you hear', short: 'Hearing', band: 'y4', skill: 'How we hear',
-      line: 'A sound is made when something vibrates (shakes very fast). The vibrations travel through the air into your ear. The outer ear is the part of the ear you can see. The ear canal takes them to the eardrum.',
+    { id: 'eyebrain', name: 'My eye and my brain', short: 'Eye and brain', band: 'y3', skill: 'The eye and the brain',
+      line: 'My eyes send messages to my brain. My brain tells me what I see.',
       steps: [
-        { note: 'Sounds and the ear', mix: [{ k: 'choose', bank: 'hear', n: 2 }, { k: 'tap', pool: ['outerEar', 'earCanal', 'eardrum'], n: 2, views: EAR }] },
-        { note: '3 labels; the sound\u2019s journey', mix: [{ k: 'label', pool: ['outerEar', 'earCanal', 'eardrum'], n: 3, guide: true, views: EAR }, { k: 'order', path: ['outerEar', 'earCanal', 'eardrum'], n: 3, thing: 'sound', views: EAR }, { k: 'choose', bank: 'hear', n: 2 }] },
+        { note: 'Follow the message', mix: [{ k: 'follow', path: ['apple', 'eye', 'brain'], thing: 'message', n: 2, views: ['eyeBrain'], ask: 'I look at the apple. Where does the message go next?', hint: 'I look with my eye. Then the message goes to my brain.' }] },
+        { note: 'Which part tells me what I see?', mix: [{ k: 'jobTap', pool: ['brain'], n: 0, views: ['eyeBrain'] }, { k: 'follow', path: ['apple', 'eye', 'brain'], thing: 'message', n: 0, views: ['eyeBrain'], ask: 'I look at the apple. Where does the message go next?', hint: 'I look with my eye. Then the message goes to my brain.' }] },
+      ] },
+    { id: 'gameBrain', name: 'Game: Be the brain', short: 'Be the brain', band: 'y3', skill: 'The brain and the muscles', noJump: true, sidetrackable: true, gateNeed: 6,
+      line: 'You are my brain! Send the message to the part that must move.',
+      steps: [
+        { note: '2 parts to choose from', mix: [{ k: 'brain', n: 2 }] },
+        { note: '4 parts to choose from', mix: [{ k: 'brain', n: 4 }] },
+      ] },
+    { id: 'hear', name: 'How I hear', short: 'Hearing', band: 'y4', skill: 'How we hear',
+      line: 'A sound is a shake called a vibration. It goes in at my outer ear, down my ear canal, to my eardrum.',
+      steps: [
+        { note: '2 parts glow', mix: [{ k: 'tap', pool: EAR3, n: 2, views: ['earSound'] }] },
+        { note: 'Move the sound', mix: [{ k: 'follow', path: ['drum'].concat(EAR3), thing: 'sound', n: 2, views: ['earSound'] }, { k: 'tap', pool: EAR3, n: 3, views: ['earSound'] }] },
+        { note: '3 labels', mix: [{ k: 'label', pool: EAR3, n: 3, views: ['earSection'] }, { k: 'follow', path: ['drum'].concat(EAR3), thing: 'sound', n: 0, views: ['earSound'] }] },
+      ] },
+    { id: 'gameWho', name: 'Game: Who am I?', short: 'Who am I?', band: 'y4', skill: 'Bones, muscles, teeth and food', noJump: true, sidetrackable: true, gateNeed: 6,
+      line: 'I am hiding! Listen to my clues, then pick who I am.',
+      steps: [
+        { note: '3 to choose from', mix: [{ k: 'who', bank: 'y34', n: 3 }] },
+        { note: '4 to choose from', mix: [{ k: 'who', bank: 'y34', n: 4 }] },
       ] },
     { id: 'see', name: 'How you see', short: 'Seeing', band: 'y6', skill: 'How we see',
       line: 'You need light to see. Light comes from a lamp or the Sun. It travels in straight lines. It bounces off things and goes into your eye, and then you see them.',
@@ -86,9 +106,6 @@
     bounces: O('It bounces off the ball, into your eye.'), stops: O('It goes inside the ball and stays there.'),
     bright: O('in bright light'), dim: O('in dim light'),
     moreLight: O('to let more light in'), keepWarm: O('to keep the eye warm'), seeColours: O('to make the colours brighter'),
-    vibrates: O('Something vibrates (shakes very fast).'), cold: O('Something gets very cold and hard.'), colour: O('Something changes to a new colour.'),
-    throughAir: O('The vibrations travel through the air.'), jumps: O('The drum jumps into your ear.'), light: O('The light carries it.'),
-    quieter: O('It sounds quieter.'), louder: O('It sounds louder.'), sameSound: O('It sounds the same.'),
     sharp: O('It bends the light to make a sharp picture.'), wet: O('It keeps the front of the eye wet.'), decides: O('It chooses what colour things are.'),
     hertz: O('hertz'), newtons: O('newtons'), metres: O('metres'),
     bat: O('a bat', '\uD83E\uDD87'), goldfish: O('a goldfish', '\uD83D\uDC20'),
@@ -108,11 +125,6 @@
       { q: 'Why does the pupil get bigger in dim light?', view: 'eyeDim', a: 'moreLight', opts: ['moreLight', 'keepWarm', 'seeColours'] },
       { q: 'Which part makes the pupil bigger or smaller?', view: 'eye', a: 'iris', opts: ['iris', 'eyelid', 'eyebrow'] },
     ],
-    hear: [
-      { q: 'How is a sound made?', pic: '\uD83E\uDD41', a: 'vibrates', opts: ['vibrates', 'cold', 'colour'] },
-      { q: 'How does the sound of a drum get to your ear?', pic: '\uD83E\uDD41', a: 'throughAir', opts: ['throughAir', 'jumps', 'light'] },
-      { q: 'You walk further away from the drum. What happens to the sound?', pic: '\uD83E\uDD41', a: 'quieter', opts: ['quieter', 'louder', 'sameSound'] },
-    ],
     eyeIn: [
       { q: 'Where is the sharp picture made, at the back of the eye?', view: 'eyeSection', a: 'retina', opts: ['retina', 'lens', 'cornea'] },
       { q: 'What does the lens do?', view: 'eyeSection', glow: ['lens'], a: 'sharp', opts: ['sharp', 'wet', 'decides'] },
@@ -126,9 +138,25 @@
     ],
   };
 
+  // Who am I? (games.js): three clues each, the easiest last; everything from Years 3 and 4.
+  const CLUES = {
+    y34: [
+      { a: 'skull', clues: ['I am a bone.', 'I protect something soft.', 'I am in the head.'] },
+      { a: 'ribs', clues: ['We are bones.', 'We protect the heart.', 'We go round the chest.'] },
+      { a: 'kneecap', clues: ['I am a bone.', 'I am small and round.', 'I am in the leg.'] },
+      { a: 'biceps', clues: ['I am a muscle.', 'I pull a bone.', 'I bend the arm.'] },
+      { a: 'stomach', clues: ['I am inside the tummy.', 'I work by myself.', 'I churn the food.'] },
+      { a: 'liver', clues: ['I am inside the body.', 'I am big.', 'I sit next to the stomach.'] },
+      { a: 'incisor', clues: ['We are in the mouth.', 'We are at the front.', 'We cut the food.'] },
+      { a: 'molar', clues: ['We are in the mouth.', 'We are at the back.', 'We grind the food.'] },
+      { a: 'eye', clues: ['I am on the face.', 'I send messages to the brain.', 'I have a pupil.'] },
+      { a: 'brain', clues: ['I am in the head.', 'I am soft.', 'I send messages to the muscles.'] },
+    ],
+  };
+
   window.BodyChapters = window.BodyChapters || {};
   window.BodyChapters.senses = {
-    id: 'senses', title: 'Seeing and hearing', short: 'Senses', emoji: '\uD83D\uDC41\uFE0F', STAGES, BANKS, OPTS,
+    id: 'senses', title: 'Seeing and hearing', short: 'Senses', emoji: '\uD83D\uDC41\uFE0F', STAGES, BANKS, OPTS, CLUES,
     words: { item: 'question', items: 'questions', expert: 'Eye and ear expert', expertLine: 'You know the parts of the eye and the ear, and how light and sound get to them.' },
   };
 })();
