@@ -544,5 +544,5 @@
   /* Doing words that look alike in a picture. */
   const DOING_GROUP = { 'are walking': 'move', 'are running': 'move', 'are jumping': 'move', 'are dancing': 'move', 'are eating': 'mouth', 'are drinking': 'mouth', 'are singing': 'mouth', 'is barking': 'mouth', 'is sniffing': 'mouth', 'is catching': 'ball', 'is throwing': 'ball', 'is carrying': 'ball', 'is kicking': 'ball', 'is shaking': 'move', 'is walking': 'move', 'is wagging': 'move', 'is turning': 'turn', 'is jumping': 'move', 'is running': 'move', 'is dancing': 'move', 'is chasing': 'move', 'is singing': 'mouth', 'is laughing': 'mouth', 'is yawning': 'mouth', 'is sneezing': 'mouth', 'is eating': 'mouth', 'is drinking': 'mouth', 'is buzzing': 'mouth', 'is hooting': 'mouth', 'is washing': 'clean', 'is licking': 'clean', 'is brushing': 'clean', 'is swimming': 'water', 'is sliding': 'move', 'is flying': 'sky', 'is spinning': 'turn', 'is going round': 'turn' };
 
-  window.SB_CONTENT = { SCENES, ICONS, NO_DISTRACT, PLACE_GROUP, DOING_GROUP };
+  window.SB_CONTENT = { stringTo, SCENES, ICONS, NO_DISTRACT, PLACE_GROUP, DOING_GROUP };
 })();
