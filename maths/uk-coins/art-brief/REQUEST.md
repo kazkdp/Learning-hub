@@ -1,5 +1,7 @@
 # UK Coins & Shopping pictures: what to paint now
 
+**Done (22 December 2026):** all six pages are painted, cut out with `cut.py` and in the app (the purse and the coin tray are kept for later). Kas chose their own designs for the coins and notes, so the descriptions below are history. Nothing to paint now.
+
 For ChatGPT (Codex). This file is always the current request, and it holds everything you need.
 The pictures are for a children's app that teaches UK money. Claude cuts the pages up, sets each coin's real size and fits them into the app.
 

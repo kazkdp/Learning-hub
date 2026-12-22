@@ -236,7 +236,7 @@
         set = sp.pool.slice();
         return { coins: set, answer: c, face: face, item: itemFor(p, r), price: p, prompt: 'It costs ' + fm(p) + '. Which note is just enough?', tip: 'Find the smallest note that is more than ' + fm(p) + '.' };
       }
-      return { coins: set, answer: c, face: face, prompt: 'Find the ' + k.label + (c >= 500 ? ' note.' : ' coin.'), tip: c >= 500 ? 'Look for the ' + k.colour + ' note.' : k.desc };
+      return { coins: set, answer: c, face: face, queen: face === 'h' && rnd(r) < 0.5, prompt: 'Find the ' + k.label + (c >= 500 ? ' note.' : ' coin.'), tip: c >= 500 ? 'Look for the ' + k.colour + ' note.' : k.desc };
     },
     sort: function (sp, r) {
       var cs = [], key = function (v) { return coinByValue(v)[sp.by]; };
