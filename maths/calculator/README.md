@@ -2,7 +2,7 @@
 
 Teaches a child to use a calculator and to check what it says (version 2, Kas's plan, 22 Dec 2026). It teaches the tool, not the maths: every sum is acted out, so nobody needs to know their times tables first.
 
-`calculator.html` is the front page: pick one of four calculators, try any sum (no stars), or open a chapter. `calculator.html?ch=keys` is a chapter. Each chapter has its own ladder, its own line in the Parent Report and its own saved record (`maths/calculator/keys.html`), and they open in any order.
+`calculator.html` is the front page: pick one of four calculators and open a chapter. (Kas took the free calculator off it, 22 Dec 2026.) `calculator.html?ch=keys` is a chapter. Each chapter has its own ladder, its own line in the Parent Report and its own saved record (`maths/calculator/keys.html`), and they open in any order.
 
 | Chapter | Stages |
 |---|---|

@@ -1,6 +1,6 @@
 /* Calculator Studio – the room everything happens in (maths/calculator/studio.js): the one calculator, the dots, the paper
-   picture, the sounds and the voice, and which of the four calculators he has picked. home.js (the front page and the free
-   calculator) and game.js (the lessons) both use it. */
+   picture, the sounds and the voice, and which of the four calculators he has picked. home.js (the front page) and game.js
+   (the lessons) both use it. */
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);

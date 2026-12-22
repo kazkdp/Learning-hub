@@ -3,7 +3,7 @@
    The first number is always blue and the second always orange.
 
    const dots = Dots.create(canvas, { calm: () => bool, onCount: (n) => {} });
-     dots.look({ rowsOf, wells })   how this puzzle is drawn
+     dots.look({ wells })           how this puzzle is drawn
      dots.follow(calc.view())        after every key: show the numbers typed so far (returns a promise)
      dots.equals(ev)                 after = : act the sum out (returns a promise)
      dots.show(n | [rows, inRow] | { a, op, b })   a picture to count or think about
@@ -304,13 +304,6 @@
       custom = null;
       if (ev.type === 'fn') return squares(ev, on);
       if (ev.plain || !isFinite(r)) return;
-      if (look.rowsOf && isInt(r / look.rowsOf) && r / look.rowsOf <= 12) {
-        const k = look.rowsOf, n = r / k, L = rowsLayout(n, k, BLUE);
-        L.items = L.items.filter((q) => q.id.indexOf('mark') < 0);
-        L.items.forEach((q) => { if (q.id.indexOf('g' + (n - 1) + '_') === 0) q.color = ORANGE; });
-        await sync(place(under(L, text(r))), { stagger: 30 });
-        return;
-      }
       if (look.wells) {
         if (op === '−' && small(a) && b <= a) { for (let i = 0; i < b; i++) { const p = pieces.get('ao' + (a - 1 - i)); if (p) { p.dead = true; go(p, { y: p.y - p.u * 1.4, alpha: 0 }, 520, i * 70); } } await settle(); }
         else await wait(250);
