@@ -42,6 +42,8 @@
     grid-template-areas: "prompt" "figure" "cards" "tip";
     height: calc(100dvh - var(--bar-h, 64px));
   }
+  #hearQuestion[hidden] { display: none; }
+  #hearQuestion { flex: none; min-width: 48px; min-height: 48px; padding: 0; }
   .prompt { grid-area: prompt; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; text-align: center; }
   #promptText { margin: 0; font-size: clamp(1.3rem, 2.8vw, 1.85rem); font-weight: 700; line-height: 1.25; }
   /* the one new fact, taught right above the question the first time it is needed */
@@ -520,7 +522,7 @@
 
 <div class="app-shell">
   <span class="sr-only" id="chapterTitle"></span>
-  <div class="prompt play-only" aria-live="polite"><span id="promptPic" hidden></span><div class="prompt-words"><p id="remember" class="remember" hidden><b>Remember</b><span id="rememberWhat"></span><span id="rememberDots" class="remember-dots" aria-hidden="true"></span></p><p id="learnLine" class="learn-line" hidden></p><h2 id="promptText"></h2></div></div>
+  <div class="prompt play-only" aria-live="polite"><span id="promptPic" hidden></span><button type="button" class="lh-btn lh-btn--icon is-square" id="hearQuestion" title="Hear the question again" aria-label="Hear the question again" hidden><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M11 4 5 9H2v6h3l6 5zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg></button><div class="prompt-words"><p id="remember" class="remember" hidden><b>Remember</b><span id="rememberWhat"></span><span id="rememberDots" class="remember-dots" aria-hidden="true"></span></p><p id="learnLine" class="learn-line" hidden></p><h2 id="promptText"></h2></div></div>
   <div id="figure" aria-label="The body"></div>
   <div id="cards" class="cards play-only"></div>
   <section class="home home-only" aria-label="My Body chapters">
@@ -587,25 +589,27 @@
 <script src="human-body/play-art.js?v=4"></script>
 <script src="human-body/flow-art.js?v=3"></script>
 <script src="human-body/atlas.js?v=10"></script>
-<script src="human-body/ch-outside.js?v=4"></script>
+<script src="human-body/ch-outside.js?v=5"></script>
 <script src="human-body/ch-growing.js?v=3"></script>
 <script src="human-body/ch-teeth.js?v=5"></script>
 <script src="human-body/ch-food.js?v=5"></script>
 <script src="human-body/ch-bones.js?v=5"></script>
 <script src="human-body/ch-muscles.js?v=5"></script>
 <script src="human-body/ch-heart.js?v=5"></script>
-<script src="human-body/ch-breathing.js?v=6"></script>
+<script src="human-body/ch-breathing.js?v=7"></script>
 <script src="human-body/ch-senses.js?v=4"></script>
-<script src="human-body/ch-cells.js?v=3"></script>
+<script src="human-body/ch-cells.js?v=4"></script>
 <script src="human-body/ch-body.js?v=2"></script>
 <script src="human-body/route.js?v=2"></script>
 <script src="human-body/scenes.js?v=8"></script>
 <script src="human-body/scenes-y34.js?v=1"></script>
 <script src="human-body/scenes-y56.js?v=3"></script>
-<script src="human-body/theatre.js?v=12"></script>
-<script src="human-body/games.js?v=3"></script>
+<script src="human-body/pacing.js?v=1"></script>
+<script src="human-body/practice.js?v=1"></script>
+<script src="human-body/theatre.js?v=13"></script>
+<script src="human-body/games.js?v=4"></script>
 <script src="human-body/paper.js?v=1"></script>
 <script src="human-body/remembers.js?v=1"></script>
-<script src="human-body/game.js?v=18"></script>
+<script src="human-body/game.js?v=19"></script>
 </body>
 </html>
