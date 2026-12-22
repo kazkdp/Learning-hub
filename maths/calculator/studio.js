@@ -29,7 +29,7 @@
   function say(text) {
     const words = CalcWords.spoken(text);
     if (!words || !voiceOn() || !window.Kit || !Kit.speak) return Promise.resolve();
-    return new Promise((res) => { setTimeout(res, 1400 + words.length * 95); Kit.speak(words, { rate: 0.95, pitch: 1.05, onend: res }); });
+    return Kit.speakThen(words, 1400 + words.length * 95, { rate: 0.95, pitch: 1.05 });
   }
 
   /* one calculator everywhere, the green one (🔒 Kas, 22 Dec 2026: no choosing) */

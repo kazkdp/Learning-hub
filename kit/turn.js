@@ -257,10 +257,8 @@
       var guess = (700 + String(text).length * 62) / speed();
       if (!voiceOn()) return sleep(guess);
       if (speed() > 1) { Kit.speak(text); return sleep(guess); }
-      return new Promise(function (r) {
-        var t = setTimeout(r, guess * 1.7 + 1500), t0 = Date.now();
-        Kit.speak(String(text), { rate: 0.95, pitch: 1.05, onend: function () { clearTimeout(t); setTimeout(r, Date.now() - t0 < 120 ? guess : 120); } });
-      });
+      var t0 = Date.now();
+      return Kit.speakThen(String(text), guess * 1.7 + 1500, { rate: 0.95, pitch: 1.05 }).then(function () { return sleep(Date.now() - t0 < 120 ? guess : 120); });
     }
     function quiet(max) {
       var t0 = Date.now();

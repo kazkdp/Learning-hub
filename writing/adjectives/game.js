@@ -148,7 +148,7 @@
           if (!ok) {
             setTimeout(finish, Math.min(readMs, 2000));
           } else {
-            guard = setTimeout(() => { if (!started) finish(); }, 3500);
+            guard = setTimeout(() => { if (!started) finish(); }, 12000);   // a slow connection: wait for the recording
           }
           return;
         }

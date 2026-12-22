@@ -80,10 +80,9 @@
         say(text);
         return new Promise(function (r) { setTimeout(r, guess); });
       }
-      return new Promise(function (r) {
-        var t = setTimeout(r, guess * 1.7 + 1500), t0 = Date.now();
-        Kit.speak(String(text), { rate: (o.voice && o.voice.rate) || 0.95, pitch: (o.voice && o.voice.pitch) || 1.05,
-          onend: function () { clearTimeout(t); setTimeout(r, Date.now() - t0 < 120 ? guess : 120); } });
+      var t0 = Date.now();
+      return Kit.speakThen(String(text), guess * 1.7 + 1500, { rate: (o.voice && o.voice.rate) || 0.95, pitch: (o.voice && o.voice.pitch) || 1.05 }).then(function () {
+        return new Promise(function (r) { setTimeout(r, Date.now() - t0 < 120 ? guess : 120); });
       });
     }
     // Waits for whatever is being said to finish, so nothing is cut off.

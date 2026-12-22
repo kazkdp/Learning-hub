@@ -57,3 +57,9 @@ The rules are in `RULES.md` §5. Whoever has the paper hand has the turn: the cu
 | My Body | not yet (Kas is opening a new thread for My Body) | no |
 
 Story Time reads its questions in the device's own voice: each new story brings new words. Solar System, Living Things and World Explorer are unfinished and still use the old recordings (`science/audio`, `geography/audio`).
+
+## When the voice is late or the sound is asleep (22 Dec 2026)
+
+`kit/kit.js` looks after this, so an app doesn't have to: it waits for the recordings to arrive, wakes the sound on every tap and when the child comes back to the page, starts a stuck sound again, and says the line in the device's voice if a recording hasn't come after 9 seconds.
+
+An app that waits for a line to end (a demo) uses `Kit.speakThen(words, ms)`: `ms` is counted from when the line can be heard. Don't start a timer when the line is asked for, or the animation runs on in silence on a slow connection.

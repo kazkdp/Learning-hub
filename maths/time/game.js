@@ -79,10 +79,7 @@
   function say(text) {
     const t = W.spoken(text), read = Math.max(900, t.length * 62);
     if (!coach.voiceOn() || !window.Kit) return new Promise((r) => setTimeout(r, Math.min(read, 3200)));
-    return new Promise((resolve) => {
-      const cap = setTimeout(resolve, read * 2 + 2500);
-      Kit.speak(t, { rate: .95, pitch: 1.05, onend: () => { clearTimeout(cap); resolve(); } });
-    });
+    return Kit.speakThen(t, read * 2 + 2500, { rate: .95, pitch: 1.05 });
   }
   const quiet = () => { if (window.Kit && Kit.stopSpeaking) Kit.stopSpeaking(); };
 

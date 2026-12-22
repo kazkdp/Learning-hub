@@ -329,22 +329,72 @@
   var spriteRawCache = {};     // packUrl -> Promise<ArrayBuffer>
   var spriteBufCache = {};     // packUrl -> Promise<AudioBuffer>
 
+  // One download, given up on after 20 s and tried once more, so one lost request never leaves a page silent.
+  function fetchAudio(address, kind, again) {
+    var stopper = typeof AbortController === 'function' ? new AbortController() : null;
+    var t = stopper ? setTimeout(function () { stopper.abort(); }, 20000) : 0;
+    return fetch(address, stopper ? { signal: stopper.signal } : undefined).then(function (r) {
+      if (!r.ok) throw new Error('voice-http-' + r.status);
+      return r[kind]();
+    }).then(function (v) { clearTimeout(t); return v; }, function (e) {
+      clearTimeout(t);
+      if (again) throw e;
+      return new Promise(function (r) { setTimeout(r, 400); }).then(function () { return fetchAudio(address, kind, true); });
+    });
+  }
+
   function prefetchRawPack(packUrl) {
     if (spriteRawCache[packUrl]) return spriteRawCache[packUrl];
     if (typeof fetch !== 'function') return Promise.reject(new Error('no-fetch'));
-    spriteRawCache[packUrl] = fetch(packUrl).then(function (r) {
-      if (!r.ok) throw new Error('pack-http-' + r.status);
-      return r.arrayBuffer();
-    });
+    spriteRawCache[packUrl] = fetchAudio(packUrl, 'arrayBuffer');
     spriteRawCache[packUrl].catch(function () { delete spriteRawCache[packUrl]; });
     return spriteRawCache[packUrl];
+  }
+
+  // Packs fetched ahead of time come one after another, so they never slow down the one a line is waiting for.
+  var warmQueue = [], warming = false;
+  function warm(packUrl, first) {
+    if (first) warmQueue.unshift(packUrl); else warmQueue.push(packUrl);
+    if (!warming) { warming = true; setTimeout(warmNext, 0); }
+  }
+  function warmNext() {
+    var next = warmQueue.shift();
+    if (!next) { warming = false; return; }
+    prefetchRawPack(next).then(warmNext, warmNext);
   }
 
   function getVoiceCtx() {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
-    audioCtx = audioCtx || new AC();
+    if (!audioCtx || audioCtx.state === 'closed') audioCtx = new AC();
     return audioCtx;
+  }
+  // The sound can be asleep (before the first tap), interrupted (a phone call, another app) or stuck after the
+  // device slept, and resume() may then never answer. Gives a running context, a new one if it must, or null.
+  function dropCtx(ctx) {
+    if (audioCtx === ctx) audioCtx = null;
+    try { var c = ctx.close(); if (c && c.catch) c.catch(function () {}); } catch (e) {}
+  }
+  function wake(ctx) {
+    if (!ctx || ctx.state === 'running') return Promise.resolve(ctx);
+    var asked;
+    try { asked = Promise.resolve(ctx.resume()).catch(function () {}); } catch (e) { asked = Promise.resolve(); }
+    return Promise.race([asked, new Promise(function (r) { setTimeout(r, 700); })]).then(function () { return ctx.state === 'running' ? ctx : null; });
+  }
+  function runningCtx() {
+    var ctx = getVoiceCtx();
+    return wake(ctx).then(function (ok) {
+      if (ok || !ctx) return ok;
+      if (audioCtx === ctx) dropCtx(ctx);
+      return wake(getVoiceCtx());
+    });
+  }
+  // Every tap, and coming back to the page, wakes the sound if it has gone to sleep.
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    var wakeOnTap = function () { try { var c = getVoiceCtx(); if (c && c.state !== 'running') wake(c); } catch (e) {} };
+    ['pointerup', 'touchend', 'keydown'].forEach(function (n) { document.addEventListener(n, wakeOnTap, true); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && audioCtx) wake(audioCtx); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted && audioCtx) wake(audioCtx); });
   }
 
   function loadSpriteBuffer(packUrl) {
@@ -363,8 +413,7 @@
     if (!base) return Promise.resolve(0);
     if (voicePacksLoaded[base]) return voicePacksLoaded[base];
     if (typeof fetch !== 'function') return Promise.resolve(0);
-    var p = fetch(base + '/manifest.json?v=3')
-      .then(function (r) { if (!r.ok) throw new Error('manifest'); return r.json(); })
+    var p = fetchAudio(base + '/manifest.json?v=3', 'json')
       .then(function (m) {
         var count = 0;
         if (m && m.v === 2 && Array.isArray(m.packs) && m.sprites) {
@@ -382,8 +431,8 @@
           });
           // Warm-fetch the pack bytes gently in background so first click plays with ~0ms lag.
           // An app with many packs (Calculator has 40, 14 MB) fetches only the first; the rest come when a line needs them.
-          (m.packs.length > 5 ? m.packs.slice(0, 1) : m.packs).forEach(function (file) {
-            if (file) prefetchRawPack(base + '/' + file + '?v=3').catch(function () {});
+          (m.packs.length > 5 ? m.packs.slice(0, 1) : m.packs).forEach(function (file, i) {
+            if (file) warm(base + '/' + file + '?v=3', i === 0);
           });
         } else if (m && m.clips) {
           Object.keys(m.clips).forEach(function (k) {
@@ -534,61 +583,90 @@
     var token = speakToken;
     var entry = opts.preferAudio === false ? null : lookupVoiceEntry(text);
 
-    if (entry && entry.type === 'sprite') {
-      var ctx = getVoiceCtx();
-      if (ctx) {
-        audioPlaying = true;
-        var settled = false;
-        var finish = function () {
-          if (settled) return;
-          settled = true;
-          if (currentFinish === finish) currentFinish = null;
-          audioPlaying = false;
-          if (onend) onend();
+    // Asked before the list of recordings has arrived: wait for it rather than start in the device's voice.
+    if (!entry && opts.preferAudio !== false && !opts.listed && pendingVoicePacks.length) {
+      audioPlaying = true;
+      var dropped = false;
+      var drop = function () { dropped = true; audioPlaying = false; if (onend) onend(); };
+      currentFinish = drop;
+      readyVoicePacks(6000).then(function () {
+        if (dropped || token !== speakToken) return;
+        currentFinish = null; audioPlaying = false;
+        var o2 = {}; Object.keys(opts).forEach(function (k) { o2[k] = opts[k]; }); o2.listed = true;
+        playVoice(text, o2);
+      });
+      return true;
+    }
+
+    if (entry && entry.type === 'sprite' && getVoiceCtx()) {
+      audioPlaying = true;
+      var settled = false, begun = false, checks = [];
+      var finish = function () {
+        if (settled) return;
+        settled = true;
+        checks.forEach(clearTimeout);
+        if (currentFinish === finish) currentFinish = null;
+        audioPlaying = false;
+        if (onend) onend();
+      };
+      currentFinish = finish;
+      var live = function () { return token === speakToken && !settled; };
+      var robot = function () {
+        if (!live()) return;
+        settled = true;
+        checks.forEach(clearTimeout);
+        audioPlaying = false;
+        if (currentFinish === finish) currentFinish = null;
+        speakViaSynth(text, opts, token);
+      };
+      var play = function (ctx, buf, retried) {
+        var start = Math.max(0, Math.min(entry.start, Math.max(0, buf.duration - 0.05)));
+        var dur = Math.max(0.05, Math.min(entry.dur, buf.duration - start));
+        var src = ctx.createBufferSource();
+        var rate = sensory().voiceRate || 1.0;
+        src.playbackRate.value = rate;
+        var gain = ctx.createGain();
+        var now = ctx.currentTime;
+        var playDur = dur / rate;
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(1.0, now + 0.008);
+        if (playDur > 0.03) {
+          gain.gain.setValueAtTime(1.0, now + playDur - 0.012);
+          gain.gain.linearRampToValueAtTime(0.001, now + playDur);
+        }
+        src.buffer = buf;
+        src.connect(gain);
+        gain.connect(ctx.destination);
+        currentSource = src;
+        src.onended = function () {
+          if (currentSource === src) currentSource = null;
+          if (live()) finish();
         };
-        currentFinish = finish;
-        var resumeP = ctx.state === 'suspended' ? ctx.resume().catch(function () {}) : Promise.resolve();
-        Promise.all([resumeP, loadSpriteBuffer(entry.url)]).then(function (res) {
-          if (token !== speakToken || settled) return;
-          var buf = res[1];
-          if (!buf || ctx.state === 'suspended') {
-            audioPlaying = false;
-            if (currentFinish === finish) currentFinish = null;
-            speakViaSynth(text, opts, token);
-            return;
-          }
-          var start = Math.max(0, Math.min(entry.start, Math.max(0, buf.duration - 0.05)));
-          var dur = Math.max(0.05, Math.min(entry.dur, buf.duration - start));
-          var src = ctx.createBufferSource();
-          var rate = sensory().voiceRate || 1.0;
-          src.playbackRate.value = rate;
-          var gain = ctx.createGain();
-          var now = ctx.currentTime;
-          var playDur = dur / rate;
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(1.0, now + 0.008);
-          if (playDur > 0.03) {
-            gain.gain.setValueAtTime(1.0, now + playDur - 0.012);
-            gain.gain.linearRampToValueAtTime(0.001, now + playDur);
-          }
-          src.buffer = buf;
-          src.connect(gain);
-          gain.connect(ctx.destination);
-          currentSource = src;
-          src.onended = function () {
-            if (currentSource === src) currentSource = null;
-            finish();
-          };
-          src.start(now, start, dur);
-          if (onstart) onstart();
-        }).catch(function () {
-          if (token !== speakToken || settled) return;
-          audioPlaying = false;
-          if (currentFinish === finish) currentFinish = null;
-          speakViaSynth(text, opts, token);
+        src.start(now, start, dur);
+        begun = true;
+        if (onstart && !retried) onstart();
+        // The clock of a stuck context stands still: nothing is heard. Say the line again on a new one.
+        checks.push(setTimeout(function () {
+          if (!live() || ctx.currentTime > now) return;
+          src.onended = null;
+          try { src.stop(); } catch (e) {}
+          if (currentSource === src) currentSource = null;
+          dropCtx(ctx);
+          if (retried) { robot(); return; }
+          wake(getVoiceCtx()).then(function (c2) { if (live()) { if (c2) play(c2, buf, true); else robot(); } }, robot);
+        }, 900));
+        checks.push(setTimeout(function () { if (live()) finish(); }, playDur * 1000 + 3500));
+      };
+      // A recording that hasn't come after 9 s: the device's voice says this line.
+      checks.push(setTimeout(function () { if (!begun) robot(); }, 9000));
+      loadSpriteBuffer(entry.url).then(function (buf) {
+        if (!live()) return;
+        return runningCtx().then(function (ctx) {
+          if (!live()) return;
+          if (ctx) play(ctx, buf); else robot();
         });
-        return true;
-      }
+      }).catch(robot);
+      return true;
     }
 
     if (entry && entry.type === 'clip' && typeof Audio === 'function') {
@@ -637,6 +715,18 @@
   }
 
   function speak(text, opts) { return playVoice(text, opts); }
+
+  /* Kit.speakThen(text, ms, opts): says it and resolves when it has been said. A line still on its way over a slow
+     connection is waited for (up to 12 s), so a demo never runs on in silence; once it can be heard, it gets at most ms. */
+  function speakThen(text, ms, opts) {
+    return new Promise(function (done) {
+      var t = setTimeout(done, 12000), o2 = {};
+      Object.keys(opts || {}).forEach(function (k) { o2[k] = opts[k]; });
+      o2.onstart = function () { clearTimeout(t); t = setTimeout(done, ms); };
+      o2.onend = function () { clearTimeout(t); done(); };
+      playVoice(text, o2);
+    });
+  }
 
   /* ---------- Soft sounds ---------- */
   var audioCtx = null;
@@ -1379,6 +1469,7 @@
     readyVoicePacks: readyVoicePacks,
     lookupVoiceClip: lookupVoiceClip,
     hasVoiceClip: hasVoiceClip,
+    speakThen: speakThen,
     PHRASES: PHRASES,
     pickPhrase: pickPhrase,
     sayPhrase: sayPhrase,
