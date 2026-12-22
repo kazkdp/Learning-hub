@@ -16,5 +16,6 @@
   "kit/topbar.css": 1,
   "kit/turn.js": 2,
   "kit/turn.css": 4,
-  "kit/paper.css": 1
+  "kit/paper.css": 2,
+  "kit/paper.js": 1
 }
