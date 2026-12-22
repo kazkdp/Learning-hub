@@ -338,7 +338,7 @@
   function picture(name) {
     const P = propImage(name);
     if (!P) return '';
-    return P.src ? '<img class="paper-pic" alt="" src="' + P.src + '" draggable="false">' : P.svg.replace('<svg ', '<svg class="paper-pic" aria-hidden="true" ');
+    return P.src ? '<img class="paper-pic" alt="" src="' + P.src + '" draggable="false">' : P.svg.replace('<svg ', '<svg class="paper-pic' + (P.crop || /^hand-/.test(name) ? ' is-die' : '') + '" aria-hidden="true" ');
   }
   function makeProp(name, o) {
     const P = propImage(name);
@@ -526,15 +526,15 @@
      lifeLine(host, { ids, start, names, stop }) is used here and by the "slide" puzzle (games.js). stop(id, from) is called
      when he lets go. It returns { go(id, ms), at(), knob, stopEl(id), open, off }. */
   function lifeLine(host, o) {
-    const ids = o.ids, n = ids.length, pct = (k) => 4 + 92 * k / (n - 1);
-    host.innerHTML = '<div class="life' + (o.names ? ' with-names' : '') + '"><div class="life-people">' + ids.map((id) => '<span data-who="' + id + '" style="height:' + Math.round((TALLNESS[id] || 0.5) / 0.62 * 100) + '%">' + picture(id) + '</span>').join('') +
-      '</div><div class="life-name"></div><div class="life-track">' + ids.map((id, k) => '<i data-stop="' + id + '" style="left:' + pct(k) + '%"></i>').join('') + '<b class="life-knob"></b></div></div>';
+    const ids = o.ids, n = ids.length, L0 = 9, LW = 81, pct = (k) => L0 + LW * k / (n - 1);   // room for a whole person at each end
+    host.innerHTML = '<div class="life' + (o.names ? ' with-names' : '') + '"><div class="life-people">' + ids.map((id) => '<span data-who="' + id + '" style="left:' + pct(ids.indexOf(id)) + '%;height:' + Math.round((TALLNESS[id] || 0.5) / 0.62 * 100) + '%">' + picture(id) + '</span>').join('') +
+      '</div><div class="life-track">' + ids.map((id, k) => '<i data-stop="' + id + '" style="left:' + pct(k) + '%"></i>').join('') + '<b class="life-knob"></b></div><div class="life-name"></div></div>';
     const track = host.querySelector('.life-track'), knob = host.querySelector('.life-knob'), name = host.querySelector('.life-name');
     let k = ids.indexOf(o.start), x = k, from = k, held = null;
     const L = { open: false, knob, at: () => ids[k], stopEl: (id) => track.querySelector('[data-stop="' + id + '"]') };
     const set = (v) => {
       x = Math.max(0, Math.min(n - 1, v)); k = Math.round(x);
-      knob.style.left = pct(x) + '%';
+      knob.style.left = pct(x) + '%'; name.style.left = pct(k) + '%';
       host.querySelectorAll('[data-who]').forEach((e, i) => e.classList.toggle('is-on', i === k));
       name.textContent = cap(AT.word(ids[k]));
     };
@@ -545,7 +545,7 @@
       const step = (t) => { if (!host.isConnected) { res(false); return; } const q = Math.min(1, (t - t0) / ms); set(a + (z - a) * ease(Math.max(0, q))); if (q < 1) requestAnimationFrame(step); else res(true); };
       requestAnimationFrame(step);
     });
-    const where = (e) => { const r = track.getBoundingClientRect(); return ((e.clientX - r.left) / r.width * 100 - 4) / 92 * (n - 1); };
+    const where = (e) => { const r = track.getBoundingClientRect(); return ((e.clientX - r.left) / r.width * 100 - L0) / LW * (n - 1); };
     track.addEventListener('pointerdown', (e) => { if (!L.open || held !== null) return; held = e.pointerId; from = k; track.setPointerCapture(held); track.classList.add('is-held'); set(where(e)); });
     track.addEventListener('pointermove', (e) => { if (e.pointerId === held) set(where(e)); });
     const up = (e) => { if (e.pointerId !== held) return; held = null; track.classList.remove('is-held'); set(k); if (o.stop) o.stop(ids[k], ids[from]); };

@@ -1,18 +1,27 @@
 /* My Body – the paper look (goes with paper.js; loaded after the page's own styles, so it wins).
-   One page of a paper anatomy book: the picture and the question lie on the same sheet, the question always in the
-   same place beside the picture; anything he can pick up is a piece of card with a soft shadow; pencil for "empty",
-   amber for "look here", green for "yes". Nothing else has a colour, a box or a border. */
+   Kas, 22 Dec 2026: real paper, not white boxes. Everything is cut from the same linen paper as the painted figure, and
+   the colour of the card says what it is: sage (the shorts) is the question, sand is a word he can pick up, a painted
+   piece is loose, with no box round it, in a shallow tray cut into the page. Pencil is "empty", amber is "look here",
+   green is "yes". The light comes from the top left, as it does in the paintings, so every shadow falls down and right. */
 :root {
-  --card: #FFFDF8; --card-edge: #E4D9C4; --pencil: #6B5F52; --thread: #8A7B69;
-  --lift-1: 0 1px 0 #DCCFB6, 0 2px 3px rgba(74, 52, 28, .12), 0 7px 14px -6px rgba(74, 52, 28, .26);
-  --lift-2: 0 1px 0 #DCCFB6, 0 6px 8px rgba(74, 52, 28, .12), 0 22px 30px -10px rgba(74, 52, 28, .4);
+  --card: #EBD9B8; --card-edge: #CDB68C; --sage: #617359; --sage-edge: #49583F; --cream: #FFF8E8; --tray: #E9DEC8;
+  --pencil: #6B5F52; --thread: #7D6B55; --read: 'Lexend', 'Quicksand', system-ui, sans-serif;
+  /* the cut edge catches the light on top and shows the card's thickness below */
+  --lift-1: inset 0 1.5px 0 rgba(255, 252, 240, .6), 0 2px 0 var(--card-edge), 2px 5px 5px rgba(74, 52, 28, .2), 5px 12px 18px -4px rgba(74, 52, 28, .26);
+  --lift-2: inset 0 1.5px 0 rgba(255, 252, 240, .6), 0 2px 0 var(--card-edge), 5px 12px 10px rgba(74, 52, 28, .16), 14px 28px 32px -6px rgba(74, 52, 28, .36);
+  --dug: inset 3px 5px 9px rgba(74, 52, 28, .3), inset -1px -1.5px 0 rgba(255, 252, 240, .85), 0 1px 0 rgba(255, 252, 240, .7);
+  --drop: drop-shadow(0 0 .6px rgba(74, 52, 28, .5)) drop-shadow(2px 4px 3px rgba(74, 52, 28, .3));
 }
-body[data-mode] { background: var(--page); }
-/* the grain of the sheet: one small still tile over everything, too faint to notice on its own */
+body[data-mode] { background: var(--page); font-family: var(--read); }
+.tag text, .explore-tag text { font-family: var(--read); font-weight: 600; }
+/* the weave of the paper: one small still tile over every sheet and card (its threads are see-through, light and dark) */
 body::after {
-  content: ""; position: fixed; left: 0; right: 0; bottom: 0; top: var(--bar-h, 64px); z-index: 175; pointer-events: none; opacity: .09;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .55' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .16 .9 0 0 0 -.28'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+  content: ""; position: fixed; left: 0; right: 0; bottom: 0; top: var(--bar-h, 64px); z-index: 175; pointer-events: none;
+  background: url("paper-linen.webp") 0 0 / 256px; opacity: .34;
 }
+/* the cards are a coarser card than the page: their own weave shows more, the painted skin stays clean */
+.prompt, .answer-card.lh-btn:not(.has-pic):not(.is-used), .carry-on, .chapter-card, .card, .big-btn.lh-btn, #turnBtn, .th-say, .mat, .mat-word, .gap-hole, .gap-word,
+.cards:has(> .has-pic), .life-track, .life-name, .who-card, .cause-heart em, .look-pic.lh-btn { background-image: url("paper-linen.webp") !important; background-size: 256px !important; }
 
 /* ---------- where things sit ---------- */
 #figure { background: none; border: 0; border-radius: 0; }
@@ -20,12 +29,13 @@ body::after {
 .app-shell { max-width: 1320px; padding: 12px 22px 16px; }
 .prompt {
   position: relative; justify-self: center; gap: 14px; min-height: 64px; padding: 12px 26px 14px; box-sizing: border-box; max-width: 100%;
-  background: var(--card); border-radius: 18px; box-shadow: var(--lift-1);
+  --card-edge: var(--sage-edge); background: var(--sage); color: var(--cream); border-radius: 10px; box-shadow: var(--lift-1);
 }
-#promptText { font-size: clamp(1.4rem, 2.5vw, 2rem); letter-spacing: -.01em; }
-.learn-line { background: none; border: 0; border-bottom: 2px dashed #DCCDAE; border-radius: 0; padding: 0 0 8px; color: var(--soft); text-align: inherit; }
+#promptText { font-size: clamp(1.35rem, 2.3vw, 1.9rem); font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.prompt .remember, .prompt .remember b { color: var(--cream); border-color: rgba(255, 248, 232, .4); }
+.learn-line { background: none; border: 0; border-bottom: 2px dashed rgba(255, 248, 232, .4); border-radius: 0; padding: 0 0 8px; color: #EFE9D6; font-weight: 400; text-align: inherit; }
 #promptPic .crop-svg { border: 0; }
-#tip { color: var(--ink); }
+#tip { color: var(--ink); font-weight: 500; }
 .scene-btn { background: none; border: 0; box-shadow: none; color: var(--soft); display: inline-flex; align-items: center; gap: 9px; font-family: inherit; }
 .scene-btn[hidden] { display: none; }
 .scene-btn::before { content: ""; width: 34px; height: 34px; border-radius: 50%; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2357606E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 8.5A7 7 0 1 1 5 13'/%3E%3Cpath d='M6 4v5h5'/%3E%3C/svg%3E") center / 20px no-repeat; box-shadow: var(--lift-1); }
@@ -42,7 +52,7 @@ body::after {
   /* the body asks: the question's card points at the picture, as it does in the scenes */
   .prompt { justify-self: stretch; justify-content: flex-start; text-align: left; }
   .prompt-words { align-items: flex-start; }
-  .prompt::before { content: ""; position: absolute; left: -13px; top: 24px; border: 13px solid transparent; border-right-color: var(--card); border-left: 0; filter: drop-shadow(-2px 2px 1px rgba(74, 52, 28, .10)); }
+  .prompt::before { content: ""; position: absolute; left: -13px; top: 24px; border: 13px solid transparent; border-right-color: var(--sage); border-left: 0; }
   .cards { align-content: start; justify-content: stretch; overflow: visible; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
   .cards:empty { display: none; }
   .answer-card:not(.has-pic).lh-btn { justify-self: start; width: min(100%, 330px); align-items: flex-start; text-align: left; }
@@ -62,19 +72,19 @@ body::after {
 
 /* ---------- card he can pick up ---------- */
 .answer-card.lh-btn {
-  position: relative; background: var(--card); border: 0; border-radius: 12px; box-shadow: var(--lift-1); min-height: 62px;
+  position: relative; background: var(--card); border: 0; border-radius: 8px; box-shadow: var(--lift-1); min-height: 60px; font-weight: 600;
   font-family: inherit; transition: transform .16s ease, box-shadow .16s ease;
 }
 .answer-card:not(.has-pic)::before {   /* the hole its thread will go through */
   content: ""; position: absolute; left: 16px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%;
-  background: var(--page); box-shadow: inset 0 1.5px 2px rgba(74, 52, 28, .45), 0 0 0 2.5px #EFE6D4;
+  background: var(--page); box-shadow: inset 0 1.5px 2px rgba(74, 52, 28, .45), 0 0 0 2.5px #F3E6CB;
 }
 .answer-card:not(.has-pic).lh-btn { padding-left: 44px; padding-right: 20px; }
 .answer-card.is-picked { background: var(--card); transform: translateY(-3px); box-shadow: var(--lift-2), 0 0 0 3px var(--blue); }
 .answer-card.is-dragging { box-shadow: var(--lift-2); transition: none; }
-.answer-card.is-right { background: #F1F8EF; box-shadow: var(--lift-1), 0 0 0 3px var(--green); }
+.answer-card.is-right { background: #DDE3C4; box-shadow: var(--lift-1), 0 0 0 3px var(--green); }
 .answer-card.is-hint { box-shadow: var(--lift-1), 0 0 0 4px var(--amber); }
-.answer-card.is-greyed, .answer-card[disabled]:not(.is-right) { opacity: .4; box-shadow: none; background: #EFE8DA; }
+.answer-card.is-greyed, .answer-card[disabled]:not(.is-right) { opacity: .4; box-shadow: none; background: var(--tray); }
 .answer-card.is-used { visibility: visible; opacity: 1; background: none; box-shadow: none; }   /* only its pencil outline is left */
 .answer-card.is-used > * , .answer-card.is-used::before { visibility: hidden; }
 .answer-card.is-used::after { content: ""; position: absolute; inset: 3px; border: 2px dashed #D3C5AB; border-radius: 10px; }
@@ -91,7 +101,7 @@ body::after {
 .slot-box { fill: rgba(255, 253, 248, .45); stroke: #B09F85; stroke-width: 2; stroke-dasharray: 7 6; stroke-linecap: round; }
 .slot, .guide .tag { pointer-events: auto; cursor: pointer; }
 .guide { opacity: .42; }
-.marks:has(.dot.ready) .slot-box { stroke: var(--blue); fill: #fff; }
+.marks:has(.dot.ready) .slot-box { stroke: var(--blue); fill: #FBF4E4; }
 .tag.placed .tag-box, .tag.fixed .tag-box, .tag.set .tag-box { fill: var(--card); stroke: var(--green); stroke-width: 2.4; }
 .tag.gap .tag-box { fill: #FFF6E2; stroke: var(--amber); stroke-width: 2.4; stroke-dasharray: 7 5; }
 .tag.gap text { fill: #9A6A12; }
@@ -126,9 +136,10 @@ body::after {
 
 /* ---------- cards over the page, front page ---------- */
 .overlay { background: rgba(246, 240, 228, .93); }
-.card { border: 0; border-radius: 20px; background: var(--card); box-shadow: var(--lift-2); }
+.card { border: 0; border-radius: 12px; background: var(--card); box-shadow: var(--lift-2); }
 .card .eyebrow { color: var(--soft); }
-.new-badge { border: 0; background: none; padding: 0; color: #8A5A08; }
+.new-badge { border: 0; background: none; padding: 0; color: #7A4E06; }
+.big-btn.lh-btn, #turnBtn { border-radius: 10px; background: var(--sage); border: 0; color: var(--cream); font-weight: 600; --card-edge: var(--sage-edge); box-shadow: var(--lift-1); }
 body.is-home .app-shell { min-height: calc(100dvh - var(--bar-h, 64px)); }
 body.is-home .home { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; column-gap: 5vw; row-gap: 26px; max-width: 1080px; padding: 0; }
 body.is-picking .home { padding: 14px 0 28px; }
@@ -143,14 +154,14 @@ body.is-picking .carry-on { grid-column: 1 / -1; grid-row: 2; display: none; }
 body.is-picking .home-title { font-size: 2.2rem; }
 .home-words { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .home-title { font-size: clamp(2.4rem, 5vw, 3.6rem); letter-spacing: -.02em; line-height: 1; text-align: left; margin: 0; }
-.carry-on { position: relative; align-self: stretch; align-items: flex-start; color: var(--ink); background: var(--card); border-radius: 18px; padding: 22px 96px 24px 28px; box-shadow: var(--lift-2); transition: transform .16s ease; }
+.carry-on { position: relative; align-self: stretch; align-items: flex-start; color: var(--cream); --card-edge: var(--sage-edge); background: var(--sage); border-radius: 12px; padding: 22px 96px 24px 28px; box-shadow: var(--lift-2); transition: transform .16s ease; }
 .carry-on[hidden] { display: none; }
-.carry-small { color: var(--soft); opacity: 1; }
+.carry-small { color: #E3E2CB; opacity: 1; font-weight: 400; }
 .carry-title { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; }
-.carry-go { position: absolute; right: 22px; top: 50%; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / 28px no-repeat; }
+.carry-go { position: absolute; right: 22px; top: 50%; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; background: #C99A3C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / 28px no-repeat; }
 .topic-btn { align-self: flex-start; background: none; border: 0; box-shadow: none; padding: 0 6px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: #CBB994; }
 .chapter-list { grid-column: 1 / -1; gap: 16px; }
-.chapter-card { background: var(--card); border: 0; border-radius: 14px; box-shadow: var(--lift-1); padding: 10px 16px 10px 10px; }
+.chapter-card { background: var(--card); border: 0; border-radius: 10px; box-shadow: var(--lift-1); padding: 10px 16px 10px 10px; }
 .cc-pic { flex: none; width: 76px; height: 76px; border-radius: 8px; overflow: hidden; background: var(--page); }
 .cc-pic svg, .cc-pic img { object-fit: contain; width: 100%; height: 100%; display: block; }
 @media (hover: hover) { .carry-on:hover, .chapter-card:hover { transform: translateY(-2px); } }
@@ -161,8 +172,8 @@ body.is-picking .home-title { font-size: 2.2rem; }
 .th-word { border: 0; border-radius: 14px; box-shadow: var(--lift-1); }
 .th-word.right { box-shadow: var(--lift-1), 0 0 0 4px var(--green); }
 .th-word.hint { box-shadow: var(--lift-1), 0 0 0 5px var(--amber); }
-.th-say { border: 0; border-radius: 18px; box-shadow: var(--lift-1); }
-.th-say.tail-left::before { border-right-color: var(--card); }
+.th-say { border: 0; border-radius: 10px; background: var(--sage); color: var(--cream); font-weight: 500; --card-edge: var(--sage-edge); box-shadow: var(--lift-1); }
+.th-say.tail-left::before { border-right-color: var(--sage); }
 .th-line { stroke: var(--pencil); }
 .th-turn { background: var(--card); }
 
@@ -211,32 +222,90 @@ body[data-calm="true"] .tag *, body[data-calm="true"] .light, body[data-calm="tr
 /* in a scene his turn is asked where every question is asked: at the top, to the right of the body */
 .th-turn.at-side { top: 120px; bottom: auto; right: 60px; max-width: 480px; border-radius: 22px; }
 
-/* ---------- the hands-on kinds: trays, gaps, cause and effect, the line of life ---------- */
+/* ---------- loose pieces: painted cut-outs in a shallow tray, with no box round them ---------- */
+.cards:has(> .has-pic) { background: var(--tray); border-radius: 18px; box-shadow: var(--dug); padding: 14px; box-sizing: border-box; gap: 6px; }
+.answer-card.has-pic.lh-btn { background: none; box-shadow: none; border-radius: 12px; padding: 8px 6px 10px; font-weight: 500; justify-content: flex-end; }
+.answer-card.has-pic .paper-pic, .answer-card.has-pic .crop-svg { filter: var(--drop); transition: filter .16s ease, transform .16s ease; }
+.answer-card.has-pic.lh-btn.is-picked, .answer-card.has-pic.lh-btn.is-dragging { background: none; box-shadow: none; }
+.answer-card.has-pic:is(.is-picked, .is-dragging) :is(.paper-pic, .crop-svg) { transform: scale(1.14) rotate(-2deg); filter: drop-shadow(0 0 .6px rgba(74, 52, 28, .5)) drop-shadow(7px 14px 9px rgba(74, 52, 28, .32)); }
+.answer-card.has-pic.is-picked:not(.is-dragging) .card-word { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--blue); }
+.answer-card.has-pic.is-dragging .card-word { opacity: 0; }
+.answer-card.has-pic.lh-btn.is-right { background: rgba(46, 139, 87, .13); box-shadow: 0 0 0 3px var(--green); }
+.answer-card.has-pic.lh-btn.is-hint { background: rgba(217, 146, 26, .14); box-shadow: 0 0 0 4px var(--amber); }
+.answer-card.has-pic.is-greyed { background: none; }
+/* a piece that has been used leaves its own shape behind, like a puzzle board */
+.answer-card.has-pic.is-used::after { content: none; }
+.answer-card.has-pic.is-used > .card-pic { visibility: visible; opacity: .13; }
+.answer-card.has-pic.is-used > .card-pic > * { filter: brightness(0); }
+@media (hover: hover) { .answer-card.has-pic.lh-btn:not([disabled]):not(.is-picked):hover { background: none; box-shadow: none; } .answer-card.has-pic:not([disabled]):hover :is(.paper-pic, .crop-svg) { transform: scale(1.06); } }
+/* a small close-up (a mouth, an ear) is die-cut into an oval with a thin paper edge */
+.paper-pic.is-die, .answer-card .crop-svg:not(.tall) { border-radius: 50%; border: 4px solid #FAF3E4; box-sizing: border-box; background: var(--page); }
+.paper-pic.is-die { aspect-ratio: 1; }
+/* the pieces are the thing to look at, so they are as big as the tray allows */
+@media (min-aspect-ratio: 5/4) and (min-height: 461px) {
+  .cards:has(> .has-pic) .card-pic .paper-pic, .cards:has(> .has-pic:nth-child(3)) .card-pic .paper-pic { height: clamp(76px, 14.5vh, 130px); max-width: 100%; }
+  .cards:has(> .has-pic:nth-child(4)) .card-pic .paper-pic { height: clamp(62px, 11.5vh, 110px); }
+}
+
+/* ---------- trays to sort into, the gaps, cause and effect ---------- */
 .mats { align-items: center; gap: 22px; }
-.mat { height: min(100%, 420px); padding: 0 10px 12px; gap: 6px; border: 0; border-radius: 20px; background: #EDE4D2;
-  box-shadow: inset 0 3px 7px rgba(74, 52, 28, .2), inset 0 0 0 1px rgba(74, 52, 28, .06), 0 1px 0 #FFFDF8; }   /* a shallow tray cut into the page */
-.mat-word { margin-top: 16px; padding: 7px 18px 8px; border-radius: 10px; background: var(--card); box-shadow: var(--lift-1); line-height: 1.15; }
-.mat.is-ready { box-shadow: inset 0 3px 7px rgba(74, 52, 28, .2), 0 0 0 2.5px var(--blue); }
-.mat.is-over { background: #F8F2E6; box-shadow: inset 0 3px 7px rgba(74, 52, 28, .14), 0 0 0 4px var(--blue); }
-.mat.is-hint { box-shadow: inset 0 3px 7px rgba(74, 52, 28, .2), 0 0 0 5px var(--amber); }
-.mat-piece .paper-pic { filter: drop-shadow(0 3px 3px rgba(74, 52, 28, .25)); }
+.mat { height: min(100%, 420px); padding: 0 10px 12px; gap: 6px; border: 0; border-radius: 18px; background: var(--tray); box-shadow: var(--dug); }
+.mat-word { margin-top: 16px; padding: 8px 18px 9px; border-radius: 8px; background: var(--card); box-shadow: var(--lift-1); line-height: 1.15; font-weight: 600; }
+.mat.is-ready, .gap-hole.is-ready { box-shadow: var(--dug), 0 0 0 3px var(--blue); }
+.mat.is-over, .gap-hole.is-over { background: #F6EEDD; box-shadow: var(--dug), 0 0 0 5px var(--blue); }
+.mat.is-hint, .gap-hole.is-hint { box-shadow: var(--dug), 0 0 0 5px var(--amber); }
+.mat-piece .paper-pic { filter: var(--drop); height: min(128px, 17vh); max-width: 150px; }
 
-.gap-hole { background: rgba(255, 253, 248, .45); border: 2.5px dashed #B09F85; border-radius: 16px; }
-.gap-hole.is-ready { border-color: var(--blue); background: var(--card); }
-.gap-hole.is-over { border-style: solid; border-color: var(--blue); background: var(--card); }
-.gap-hole.is-hint { border-style: solid; border-color: var(--amber); }
-.gap-hole.is-full { background: var(--card); border: 3px solid var(--green); box-shadow: var(--lift-1); }
-.gap-q { color: #A08D70; }
+/* a gap is a round place cut out of the page, waiting for its piece */
+.gap-line { font-weight: 600; font-size: clamp(1.5rem, 3.1vw, 2.5rem); letter-spacing: -.01em; }
+.gap-hole, .gap-two .gap-hole { position: relative; width: clamp(140px, 17vw, 220px); height: clamp(140px, 17vw, 220px); border: 0; border-radius: 50%; background: var(--tray); box-shadow: var(--dug); }
+.gap-q { color: #B7A27C; font-size: 2.6rem; font-weight: 500; }
+.gap-hole.is-full { border: 0; background: var(--tray); box-shadow: var(--dug), 0 0 0 3px var(--green); }
+.gap-hole .paper-pic, .gap-two .gap-hole .paper-pic { height: 74%; max-width: 88%; filter: var(--drop); }
+.gap-hole .paper-pic.is-die, .gap-two .gap-hole .paper-pic.is-die { height: 92%; width: 92%; max-width: none; }
+.gap-word { position: absolute; left: 50%; top: calc(100% - 14px); transform: translateX(-50%); padding: 6px 18px 8px; border-radius: 8px; background: var(--card); box-shadow: var(--lift-1); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+/* two gaps: a journey, left to right, with a path from the first place to the second */
+.gap-two { position: relative; width: 100%; display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 0; padding-bottom: 34px; --hole: clamp(140px, 17vw, 220px); }
+.gap-two .gap-line { flex-direction: column; flex-wrap: nowrap; justify-content: flex-end; gap: 22px; font-size: clamp(1.25rem, 2.2vw, 1.8rem); white-space: normal; }
+.gap-road { position: absolute; left: calc(25% + var(--hole) / 2 + 8px); right: calc(25% + var(--hole) / 2 + 8px); width: auto; bottom: calc(34px + var(--hole) / 2 - 26px); height: 52px; width: calc(50% - var(--hole) - 16px); overflow: visible; }
+.gap-road path { fill: none; stroke: #B9A27A; stroke-width: 5; stroke-dasharray: 1 11; stroke-linecap: round; }
+.gap-two.is-joined .gap-road path { stroke: var(--pencil); }
+.gap-goes { position: absolute; left: 25%; bottom: calc(34px + var(--hole) / 2 - 27px); width: 54px; height: 54px; margin-left: -27px; opacity: 0; pointer-events: none; }
+.gap-goes .paper-pic { width: 100%; height: 100%; object-fit: contain; filter: var(--drop); }
+.is-joined .gap-goes { animation: goAlong 2s ease-in-out .25s both; }
+@keyframes goAlong { 0% { left: 25%; opacity: 0; transform: scale(.5); } 18% { opacity: 1; transform: none; } 45% { transform: translateY(-9px) rotate(110deg); } 80% { opacity: 1; transform: translateY(3px) rotate(250deg); } 100% { left: 75%; opacity: 0; transform: scale(.35) rotate(300deg); } }
 
-.cause > .crop-svg.wide { width: 54%; height: auto; max-height: 82%; border: 8px solid var(--card); border-radius: 12px; box-shadow: var(--lift-1); box-sizing: border-box; }
-.cause-heart em { padding: 7px 16px 8px; border-radius: 10px; background: var(--card); box-shadow: var(--lift-1); font-size: 1.1rem; white-space: nowrap; }
+.cause > .crop-svg.wide { width: 54%; height: auto; max-height: 82%; border: 8px solid #FAF3E4; border-radius: 10px; box-shadow: 0 2px 0 #DCCDAE, 5px 12px 18px -4px rgba(74, 52, 28, .35); box-sizing: border-box; }
+.cause .paper-pic { filter: var(--drop); }
+.cause-heart em { padding: 7px 16px 8px; border-radius: 8px; background: var(--card); box-shadow: var(--lift-1); font-size: 1.1rem; font-weight: 600; white-space: nowrap; }
 
-.life-track::before { height: 6px; top: 39px; background: #CDBB98; }
-.life-track i { background: var(--page); border: 3px solid #B9A27A; }
-.life-knob { background: radial-gradient(circle at 36% 32%, #F3DA9C 0 9%, #D5A748 32%, #B98A2E 100%); border: 2px solid #8F6A22; box-shadow: 0 0 0 5px var(--card), 0 8px 14px rgba(74, 52, 28, .4); }   /* a big brass pin */
+/* ---------- the line of life: six people on one strip of paper ground ---------- */
+.life { position: relative; }
+.life-people span { left: 0; right: auto; width: 0; opacity: 1; transition: none; }
+.life-people .paper-pic { flex: none; max-width: none; filter: brightness(0) sepia(1); opacity: .1; transition: opacity .3s ease; }   /* not here yet: only a shadow of the person */
+.life-people span.is-on { z-index: 2; opacity: 1; }
+.life-people .is-on .paper-pic { filter: var(--drop); opacity: 1; }
+.life-track { width: 100%; height: 118px; border-radius: 8px; background: var(--sage); --card-edge: var(--sage-edge); box-shadow: var(--lift-1); }
+.life-track::before { left: 6%; right: 7%; top: 31px; height: 14px; border-radius: 7px; background: #4C5B44; box-shadow: inset 2px 3px 4px rgba(30, 36, 24, .55), 0 1px 0 rgba(255, 252, 240, .25); }
+.life-track i { top: 38px; width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #B9C2A8; border: 0; }
+.life-track i.hint { width: 26px; height: 26px; margin: -13px 0 0 -13px; background: var(--amber); box-shadow: 0 0 0 9px rgba(243, 200, 90, .45); }
+.life-knob { top: 38px; width: 54px; height: 54px; margin: -27px 0 0 -27px; background: radial-gradient(circle at 36% 30%, #F5DFA6 0 8%, #D8AC50 34%, #B4842A 100%); border: 1.5px solid #83601D; box-shadow: 2px 5px 6px rgba(30, 36, 24, .5); }   /* a brass paper pin in a slot */
+.life-name { position: absolute; bottom: 11px; height: auto; margin: 0; transform: translateX(-50%); padding: 3px 14px 5px; border-radius: 7px; background: var(--card); box-shadow: var(--lift-1); font-size: 1.1rem; font-weight: 600; white-space: nowrap; pointer-events: none; }
+.th-life .life-name { font-size: 28px; bottom: 9px; }
+.th-life .life-track { width: 100%; height: 130px; }
 
-.who-card { border-radius: 16px; background: #E9DEC8; box-shadow: var(--lift-2); }
-.who-card.is-open { background: var(--card); }
+.who-card { border-radius: 12px; background: var(--sage); --card-edge: var(--sage-edge); box-shadow: var(--lift-2); }
+.who-q { color: var(--cream); }
+.who-card.is-open { background: var(--tray); box-shadow: var(--dug); }
+.who-card.is-open .paper-pic { filter: var(--drop); }
+
+/* ---------- three big pictures to pick from, the front page's layers ---------- */
+.answer-card.look-pic.lh-btn { background: var(--tray); box-shadow: var(--dug); padding: 14px 8px 10px; }
+.answer-card.look-pic.lh-btn.is-right { box-shadow: var(--dug), 0 0 0 4px var(--green); }
+.answer-card.look-pic.lh-btn.is-hint { box-shadow: var(--dug), 0 0 0 5px var(--amber); }
+
+body[data-calm="true"] .gap-goes { animation: none; }
+@media (prefers-reduced-motion: reduce) { .gap-goes { animation: none !important; } }
 
 @media (min-aspect-ratio: 5/4) {
   .cards:has(> .has-pic:nth-child(4):last-child) { grid-template-columns: 1fr 1fr; }   /* four pictures: two and two */
@@ -249,3 +318,12 @@ body[data-calm="true"] .tag *, body[data-calm="true"] .light, body[data-calm="tr
   .cards:has(> .has-pic:nth-child(4)) .card-pic .crop-svg.tall { height: 84px; width: 40px; }
   .cards:has(> .has-pic:nth-child(4)) .answer-card { padding: 8px 6px; }
 }
+.answer-card.has-pic.lh-btn.is-used { background: none; box-shadow: none; }   /* an empty place never glows */
+@media (max-aspect-ratio: 5/4) and (min-width: 700px) {   /* an iPad held upright has room for bigger places and pieces */
+  .gap-hole, .gap-two .gap-hole { width: 250px; height: 250px; }
+  .gap-two { --hole: 250px; }
+  .gap-two .gap-line { font-size: 1.8rem; }
+  .cards:has(> .has-pic) .card-pic .paper-pic { height: 96px; max-width: 150px; }
+}
+.th-say, .th-tag, .th-word, .th-turn, .life-name { font-family: var(--read); }
+.look-row { padding: 0 8px; box-sizing: border-box; }   /* room for the ring round a chosen picture */

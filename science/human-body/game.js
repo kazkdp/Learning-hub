@@ -31,7 +31,7 @@
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
   const chId = (new URLSearchParams(location.search).get('ch') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
-  const CH = (window.BodyChapters || {})[chId];
+  let CH = (window.BodyChapters || {})[chId];             // (the "Remember" round borrows other chapters' questions)
   const SCENES = (window.BodyScenes || {})[chId] || {};
 
   /* ---------- the picture box for each view: wide enough for labels on both sides ---------- */
@@ -102,6 +102,7 @@
   function isShown(ch) {
     try { return Curriculum.chapterVisibility('science/human-body/' + ch + '.html', Kit.rawStore()).status === 'active'; } catch (e) { return true; }
   }
+  const shows = {};   // front page: how many times each layer's scenes have been watched on this visit
   if (!CH) { home(); return; }
 
   /* ======================================================================
@@ -179,8 +180,8 @@
   }
 
   const STAGES = openStages(), TOP = STAGES.length;
-  const STG = [null].concat(STAGES.map((st) => Object.assign({}, st, { full: st.line })));
-  const sceneOf = (n) => (STG[n] && SCENES[STG[n].id]) || null;   // the stage's scene (scenes.js), if it has one
+  let STG = [null].concat(STAGES.map((st) => Object.assign({}, st, { full: st.line })));
+  const sceneOf = (n) => (!round && STG[n] && SCENES[STG[n].id]) || null;   // the stage's scene (scenes.js), if it has one
   STAGES.forEach((st, i) => { STG[i + 1].line = cardOf(STG[i + 1], i + 1); });
   const ladder = Ladder.create({ stages: STAGES, words: CH.words, storage: {
     load: () => R.toLadder(ALL, TOP, window.Stars ? Stars.load() : null, START_YEAR),
@@ -197,13 +198,13 @@
     ladder: () => ladder, stages: STG, top: TOP, shell: '.app-shell',
     words: { items: CH.words.items, expert: CH.words.expert, expertLine: CH.words.expertLine },
     onPause: () => { S.paused = true; clearTimers(); },
-    onStart: () => { S.started = true; saveProgram({ last: chId }); coach.hideAllCards(); next(); },
+    onStart: () => { S.started = true; saveProgram({ last: chId }); coach.hideAllCards(); startRound(); next(); },
     onTurn: () => { $('turnBtn').classList.remove('visible'); coach.hideBanner(); S.demo = false; next(); },
     onKeepGoing: () => { const to = moveOn(); if (to) { location.href = '?ch=' + encodeURIComponent(to.ch); return; } coach.hideAllCards(); next(); },
     canNext: () => S.solved && !S.paused && !coach.demo.running,
     onNext: () => next(),
     onRestart: () => { if (!S.started) return; if (window.Theatre) Theatre.stop(); coach.stopDemo(); coach.hideAllCards(); coach.hideBanner(); $('turnBtn').classList.remove('visible'); next(); },
-    onShowHow: (n) => { S.started = true; if (window.Theatre) Theatre.stop(); runDemo({ card: 'again', stage: n }); },
+    onShowHow: (n) => { S.started = true; endRound(); if (window.Theatre) Theatre.stop(); runDemo({ card: 'again', stage: n }); },
     onStopDemo: () => { S.demo = false; },
   });
   document.title = 'My Body: ' + CH.title;
@@ -216,6 +217,7 @@
   function next() {
     clearTimers();
     coach.hideBanner();
+    if (round) { askRound(); return; }
     const plan = rememberFirst() || ladder.next();
     coach.updatePanel();
     if (plan.card === 'end') { S.paused = true; coach.endSitting(); return; }
@@ -241,6 +243,115 @@
     const n = Math.max(1, st.stage - remember);
     if (--remember === 0) ladder.moveTo(st.stage);        // the ladder's own warm-ups are done
     return { stage: n, step: ladder.topStep(n), warm: true };
+  }
+  /* ---------- the daily "Remember" round ----------
+     The first chapter opened each day starts with three short questions from the OTHER chapters he has finished stages
+     in (route.js chooses which), then "Touch your own knee", then today's chapter. While it runs, CH and STG are the
+     other chapter's, so the same question makers are used; the answer is kept in that chapter's own record. */
+  const QUICK = ['tap', 'name', 'job', 'jobTap', 'choose', 'sense', 'scene', 'side'];
+  const quickMix = (st) => st.steps.map((sp) => sp.mix.filter((m) => QUICK.indexOf(m.k) >= 0)).filter((m) => m.length).pop() || null;
+  const OWN = { CH, STG };
+  let round = null;   // { list, i, body } while it runs
+  function startRound() {
+    const list = R.rememberRound(CHAPTERS, settings(), chId, { shown: isShown, usable: quickMix });
+    if (!list.length) return;
+    round = { list, i: 0 };
+    document.body.classList.add('is-remember');
+    if (remember) remember = 1;   // one question from this chapter's last stage is then enough
+  }
+  function endRound() {
+    if (!round) return;
+    round = null; CH = OWN.CH; STG = OWN.STG;
+    document.body.classList.remove('is-remember');
+    $('remember').hidden = true;
+  }
+  function askRound() {
+    const x = round.list[round.i];
+    S.paused = false;
+    $('remember').hidden = false;
+    $('rememberDots').innerHTML = round.list.map((_, i) => '<i class="' + (i < round.i ? 'is-done' : i === round.i ? 'is-now' : '') + '"></i>').join('');
+    if (!x) { touchYourOwn(); return; }
+    $('rememberWhat').textContent = CHAPTERS[x.ch].title;
+    CH = CHAPTERS[x.ch];
+    STG = [null].concat(CH.STAGES.map((st) => Object.assign({ full: st.line }, st)));
+    S.plan = { stage: x.stage + 1, step: 0, review: true };
+    show(round.item && round.item.of === x ? round.item.it : (round.item = { of: x, it: lookItem(x) || quickItem(x) }).it, false);
+  }
+  function quickItem(x) {
+    const st = CH.STAGES[x.stage], mix = pick(quickMix(st)), was = STG[x.stage + 1];
+    STG[x.stage + 1] = Object.assign({}, was, { steps: [{ mix: [mix] }] });
+    const it = makeItem({ stage: x.stage + 1, step: 0 });
+    STG[x.stage + 1] = was;
+    return it;
+  }
+  /* The same idea in a different picture: the part on its own, cut out of the body. "What is this?" or "Which one is
+     the heart?" Only parts that can be told apart on their own (never one arm bone and another). */
+  const LOOKS = [['skull', 'ribs', 'backbone', 'pelvis', 'kneecap', 'footBones'], ['stomach', 'smallIntestine', 'largeIntestine', 'liver', 'heart', 'lungs', 'brain'],
+    ['canine', 'molar', 'incisor'], ['eye', 'nose', 'mouth', 'ear', 'hand', 'foot'], ['baby', 'child', 'olderAdult']];
+  // (the atlas says where a part is on the body, which is no help when it is shown on its own)
+  const CLUE = { eye: 'Think: you see with it.', ear: 'Think: you hear with it.', nose: 'Think: you smell with it.', mouth: 'Think: you eat and talk with it.', hand: 'Think: it is at the end of an arm.',
+    foot: 'Think: it is at the end of a leg.', baby: 'Think: the smallest person.', child: 'Think: bigger than a baby, smaller than an adult.', olderAdult: 'Think: a person who has lived a long time.' };
+  function lookItem(x) {
+    if (!window.Theatre) return null;
+    const st = CH.STAGES[x.stage], met = {};
+    CH.STAGES.slice(0, x.stage + 1).forEach((s) => s.steps.forEach((sp) => sp.mix.forEach((m) => (m.pool || m.path || []).forEach((id) => { met[id] = 1; }))));
+    const pool = {}; quickMix(st).forEach((m) => (m.pool || []).forEach((id) => { pool[id] = 1; }));
+    const sets = LOOKS.map((L) => ({ here: L.filter((id) => pool[id] && Theatre.picture(id)), all: L.filter((id) => met[id] && Theatre.picture(id)) })).filter((q) => q.here.length && q.all.length >= 3);
+    if (!sets.length || Math.random() < 0.35) return null;   // the picture he learned it in still comes too
+    const set = pick(sets), a = pick(set.here), p = AT.BY[a], many = !p.teeth && AT.plural(a), opts = [a].concat(shuffle(set.all.filter((id) => id !== a)).slice(0, 2));
+    const nameOf = (id) => AT.BY[id].teeth ? AT.BY[id].name : AT.word(id);
+    const who = LOOKS[4].indexOf(a) >= 0;
+    const the = p.teeth ? (/^[aeiou]/.test(p.name) ? 'an ' : 'a ') + p.name : (p.art === 'a' || p.art === 'an' ? p.art + ' ' : 'the ') + nameOf(a);
+    const naming = Math.random() < 0.5;
+    const it = { spec: { k: 'choose' }, stage: x.stage + 1, kind: 'choose', tone: S.tone, look: naming ? 'name' : 'find', options: shuffle(opts) };
+    it.q = { a, opts, names: {}, prop: naming ? a : '', tip: CLUE[a] || (p.job ? 'Think: ' + (p.teeth || many ? 'they ' : 'it ') + p.job + '.' : p.where), after: (many ? 'These are ' : 'This is ') + the + '.',
+      q: naming ? (p.teeth ? 'What kind of tooth is this?' : who ? 'Who is this?' : many ? 'What are these?' : 'What is this?') : 'Which picture shows ' + the + '?' };
+    opts.forEach((id) => { it.q.names[id] = nameOf(id); });
+    return it;
+  }
+  // The names go on cards beside the picture; "Which one is the heart?" is three big pictures and no words (a name would
+  // give it away: it comes with the answer).
+  function lookCards(it) {
+    const q = it.q, find = it.look === 'find', row = document.createElement('div');
+    row.className = 'look-row';
+    it.options.forEach((id, i) => {
+      const b = addCard({ word: q.names[id], pic: find ? Theatre.picture(id) : '', id, onTap: () => answerCard(id === q.a, id) });
+      if (find) { b.classList.add('look-pic'); b.setAttribute('aria-label', 'Picture ' + (i + 1)); row.appendChild(b); }
+    });
+    if (find) { fig().innerHTML = ''; fig().appendChild(row); return { text: q.q, voice: q.q }; }
+    return { text: q.q, voice: q.q + ' ' + it.options.map((id) => q.names[id]).join(', or ') + '?' };
+  }
+  // After the questions: a small movement with his own body. No answer to get wrong, no star.
+  const TOUCH = ['knee', 'nose', 'elbow', 'ear', 'shoulder', 'chin', 'tummy', 'foot'];
+  function touchYourOwn() {
+    const id = TOUCH[Math.floor(Date.now() / 864e5) % TOUCH.length], it = { spec: {}, stage: 1, kind: 'touch', view: A.hits('front')[id] ? 'front' : 'face', target: id, tone: S.tone };
+    current = it; S.item = it; S.solved = false; S.missed = false;
+    $('rememberWhat').textContent = 'Your body';
+    $('cards').innerHTML = ''; $('cards').className = 'cards'; $('tip').textContent = ''; $('learnLine').hidden = true;
+    document.querySelector('.app-shell').classList.remove('no-cards');
+    drawFigure(it); showWhere(it, false); shownView = '';
+    glow(id, 'target');
+    const line = 'Now you. Touch your own ' + AT.BY[id].name + '.';
+    setPrompt(line, '');
+    addCard({ word: 'I did it', id: 'did', onTap: () => {
+      S.solved = true; S.paused = true;
+      endRound();
+      const to = 'Now: ' + CH.title + '.';
+      $('tip').textContent = to; coach.say('Good. ' + to);
+      S.nextTimer = setTimeout(() => { S.paused = false; next(); }, 2200);
+    } });
+    coach.say(line);
+    armIdle(line);
+  }
+  // An answer in the round: the star as always, and the other chapter's own record (its ladder is not running).
+  function roundAnswer(res) {
+    const x = round.list[round.i], st = CH.STAGES[x.stage], key = R.keyOf(x.ch), rec = settings()[key];
+    if (!S.missed) Stars.win(CH.title + ': ' + st.skill, null, { band: st.band, mode: 'review', support: S.support, impulsive: !!res.impulsive, ms: res.ms, hints: res.hints, prompt: $('promptText').textContent });
+    try {
+      if (rec && rec.data && !res.impulsive) Kit.setting(key, Object.assign({}, rec, { savedAt: new Date().toISOString(), data: R.reviewed(rec.data, x.id, !S.missed) }));
+    } catch (e) { /* not saved: carry on */ }
+    saveProgram({ remembered: R.isoDay() });
+    round.i++;
   }
   // He has finished every open stage of this chapter: where the route goes next (null: stay here).
   function moveOn() {
@@ -433,7 +544,7 @@
     showWhere(it, view !== shownView);
     shownView = view;
     setPrompt(say.text, say.pic);
-    const learn = demo ? '' : learnFirst(it);
+    const learn = demo || round ? '' : learnFirst(it);
     $('learnLine').hidden = !learn;
     $('learnLine').textContent = learn ? '\u{1F4D6} ' + learn : '';
     if (learn) S.support = 'prompted';
@@ -578,6 +689,7 @@
   }
   function chooseItem(it) {
     const q = it.q;
+    if (it.look) return lookCards(it);
     it.options.forEach((id) => { const o = optionInfo(id); addCard({ word: o.word, pic: optPic(o, it.tone), id, onTap: () => answerCard(id === q.a, id) }); });
     if (it.options.some((id) => optionInfo(id).word.length > 22)) $('cards').classList.add('is-long');
     return { text: q.q, voice: q.say || (q.q + ' ' + it.options.map((id) => optionInfo(id).word).join('. Or, ') + '?') };
@@ -712,7 +824,7 @@
     b.addEventListener('pointerup', drop);
     b.addEventListener('pointercancel', drop);
   }
-  const cardFor = (id) => $('cards').querySelector('[data-id="' + id + '"]');
+  const cardFor = (id) => $('cards').querySelector('[data-id="' + id + '"]') || fig().querySelector('.look-pic[data-id="' + id + '"]');
 
   /* ======================================================================
      ANSWERS
@@ -752,6 +864,12 @@
     }
   }
 
+  function scored(it, res) {
+    const meta = coach.metaFor(it.stage, { support: S.support, impulsive: !!res.impulsive, ms: res.ms, hints: res.hints, step: S.plan.step,
+      prompt: $('promptText').textContent, mode: S.plan.review ? 'review' : (S.plan.warm ? 'warm' : '') });
+    if (!S.missed) Stars.win(STG[it.stage].skill, null, meta);
+    return ladder.result(S.plan, !S.missed, { support: S.support, impulsive: !!res.impulsive });
+  }
   // Right first time (or right after help): the star, a few words, then on.
   function right(at) {
     S.solved = true;
@@ -773,11 +891,7 @@
     if (it.after) it.after();   // "press and watch": what happens next is the answer
     if (S.demo) return;
     const res = coach.guard ? coach.guard.finishItem(!S.missed) : { ms: null, impulsive: false };
-    const st = STG[it.stage];
-    const meta = coach.metaFor(it.stage, { support: S.support, impulsive: !!res.impulsive, ms: res.ms, hints: res.hints, step: S.plan.step,
-      prompt: $('promptText').textContent, mode: S.plan.review ? 'review' : (S.plan.warm ? 'warm' : '') });
-    if (!S.missed) Stars.win(st.skill, null, meta);
-    const out = ladder.result(S.plan, !S.missed, { support: S.support, impulsive: !!res.impulsive });
+    const out = round ? roundAnswer(res) : scored(it, res);
     sound('right');
     const words = S.missed ? 'That\u2019s it.' : pick(['Well done!', 'That\u2019s it.', 'Yes!']);
     $('tip').textContent = (out && out.note) ? out.note : words;
@@ -794,7 +908,8 @@
     if (S.missed) return;
     S.missed = true;
     const it = current, st = STG[it.stage];
-    if (!S.demo) Stars.miss(st.skill, null, coach.metaFor(it.stage, { support: S.support, step: S.plan.step, prompt: $('promptText').textContent, errorType: what }));
+    if (round) Stars.miss(CH.title + ': ' + st.skill, null, { band: st.band, mode: 'review', support: S.support, prompt: $('promptText').textContent, errorType: what });
+    else if (!S.demo) Stars.miss(st.skill, null, coach.metaFor(it.stage, { support: S.support, step: S.plan.step, prompt: $('promptText').textContent, errorType: what }));
   }
   // A miss in one of the games: recorded the same way as every other.
   function missed(what, slot) {
@@ -1012,7 +1127,7 @@
       const it = current;
       const glows = layer('glows').querySelectorAll('.glow.choice');
       if (it.kind === 'tap' || it.kind === 'side' || it.kind === 'jobTap' || (gameOf(it) && glows.length)) glows.forEach((g) => { g.classList.remove('pulse'); void g.getBBox(); g.classList.add('pulse'); });
-      else $('cards').querySelectorAll('.answer-card:not(.is-greyed)').forEach((b) => coach.pulse(b));
+      else document.querySelectorAll('#cards .answer-card:not(.is-greyed), .look-pic:not(.is-greyed)').forEach((b) => coach.pulse(b));
     }, 9000);
   }
 
@@ -1206,7 +1321,7 @@
   coach.updatePanel();
   $('startCard').classList.add('show');
   // test hook
-  window.myBodyGame = { ladder, coach, S, get current() { return current; }, makeItem, next, show, STAGES, STG, MET };
+  window.myBodyGame = { ladder, coach, S, get current() { return current; }, makeItem, next, show, STAGES, STG, MET, get round() { return round; }, lookItem };
 
   /* ======================================================================
      THE FRONT PAGE: one job (Kas, 21 Dec 2026). A big "Carry on" that follows the route, and a quiet "Pick a topic"
@@ -1220,9 +1335,9 @@
       const c = CHAPTERS[go.ch], begun = R.ORDER.some((ch) => CHAPTERS[ch] && R.savedOf(settings(), ch));
       carry.href = '?ch=' + encodeURIComponent(go.ch);
       carry.innerHTML = '<span class="carry-small">' + (begun ? 'Carry on' : 'Start') + '</span><span class="carry-title">' + esc(c.title) + '</span><span class="carry-go" aria-hidden="true"></span>';
-      $('homePic').innerHTML = cover(go.ch);
     }
     carry.hidden = !go;
+    bodySoFar();
 
     // the chapters he has reached
     const list = $('chapterList'), btn = $('topicBtn');
@@ -1248,6 +1363,29 @@
       if (!list.hidden) list.scrollIntoView({ block: 'nearest' });
     };
     homePanel();
+  }
+  /* "The body remembers": each finished chapter is a paper layer on the figure (remembers.js). A new one lands the first
+     time he comes back here. A tap on a layer watches that chapter's scenes again, one after another. */
+  function bodySoFar() {
+    const done = R.ORDER.filter((ch) => CHAPTERS[ch] && isShown(ch) && R.isDone(CHAPTERS[ch].STAGES, R.savedOf(settings(), ch)));
+    const seen = program().layers || [], fresh = done.find((ch) => seen.indexOf(ch) < 0), pic = $('homePic'), line = $('homeNew');
+    pic.innerHTML = window.BodyRemembers ? BodyRemembers.svg(done, fresh) : A.svg('front', { tone: 0 });
+    line.hidden = !fresh;
+    if (fresh) { line.textContent = 'You finished \u201C' + CHAPTERS[fresh].title + '\u201D. Now it is on the body.'; saveProgram({ layers: seen.concat(fresh) }); }
+    pic.querySelectorAll('.mem').forEach((g) => {
+      const ch = g.dataset.ch, d = R.savedOf(settings(), ch), n = R.doneCount(CHAPTERS[ch].STAGES, d);
+      const all = CHAPTERS[ch].STAGES.slice(0, n).map((s) => ((window.BodyScenes || {})[ch] || {})[s.id]).filter(Boolean);
+      const play = () => { if (all.length && window.Theatre) watchAgain(all[(shows[ch] = (shows[ch] == null ? 0 : shows[ch] + 1)) % all.length], ch); };
+      g.onclick = play;
+      g.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } };
+    });
+  }
+  function watchAgain(scene, ch) {
+    const back = $('homeBack'), end = () => { back.hidden = true; document.body.classList.remove('is-watching'); };
+    document.body.classList.add('is-watching');
+    back.hidden = false;
+    back.onclick = () => { Theatre.stop(); end(); };
+    Theatre.play(scene, { clothed: ch === 'outside' }).then(end, end);
   }
   // Each topic's own picture: [view, and the part of it to show].
   function cover(ch) {
