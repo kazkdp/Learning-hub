@@ -10,6 +10,36 @@
       "cloth": "clay",
       "cover": "books/pips-little-red-mitten/cover.webp",
       "book": "books/pips-little-red-mitten/book.json"
+    },
+    {
+      "id": "pips-cosy-basket",
+      "title": "Pip's Cosy Basket",
+      "band": "eyfs",
+      "pageCount": 10,
+      "topic": "Everyday stories",
+      "cloth": "blue",
+      "cover": "books/pips-cosy-basket/cover.webp",
+      "book": "books/pips-cosy-basket/book.json"
+    },
+    {
+      "id": "who-ate-the-cake",
+      "title": "Who Ate the Cake?",
+      "band": "y1",
+      "pageCount": 12,
+      "topic": "Mysteries",
+      "cloth": "gold",
+      "cover": "books/who-ate-the-cake/cover.webp",
+      "book": "books/who-ate-the-cake/book.json"
+    },
+    {
+      "id": "how-trains-stay-on-the-track",
+      "title": "How Trains Stay on the Track",
+      "band": "y2",
+      "pageCount": 12,
+      "topic": "The real world",
+      "cloth": "blue",
+      "cover": "books/how-trains-stay-on-the-track/cover.webp",
+      "book": "books/how-trains-stay-on-the-track/book.json"
     }
   ]
 }

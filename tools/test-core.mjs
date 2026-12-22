@@ -957,15 +957,14 @@ test('HabitatsData provides 12 UK/world nature cards, valid SVGs, and balanced d
 });
 
 /* =========================================================================
-   10. PER-GAME WARM VOICE PACK INTEGRITY (science, geography, maths)
+   10. PER-GAME WARM VOICE PACK INTEGRITY (science, geography; the maths apps have Ollie's voice: tools/check-voice.mjs)
    ========================================================================= */
 test('Per-game warm British voice packs exist and have valid manifests and MP3 sprites', async () => {
   const fs = await import('node:fs');
   const path = await import('node:path');
   const packsToCheck = [
     { dir: 'science/audio', minClips: 30 },
-    { dir: 'geography/audio', minClips: 18 },
-    { dir: 'maths/audio', minClips: 25 }
+    { dir: 'geography/audio', minClips: 18 }
   ];
   for (const p of packsToCheck) {
     const fullDir = path.join(process.cwd(), p.dir);

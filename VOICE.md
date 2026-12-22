@@ -22,13 +22,14 @@ For every AI working on an app that talks. Agreed with Kas on 22 Dec 2026.
 2. `GOOGLE_TTS_KEY=network NODE_USE_ENV_PROXY=1 node tools/bake-lines.mjs --all`. Only lines without a recording are made. `--again "The line."` with one list redoes a line that sounds wrong.
 3. Run `node tools/check-voice.mjs` again, clear what you recorded from "Added by hand", listen or play the app through, and publish.
 
-The key is a Google Cloud key that Kas saved in the project's cloud environment (website texttospeech.googleapis.com, header x-goog-api-key). It is added to the request by the network, so there is nothing to type, and it must never be written in a file or a chat. A million characters a month are free; the whole hub is about 20,000.
+The key is a Google Cloud key that Kas saved in the project's cloud environment (website texttospeech.googleapis.com, header x-goog-api-key). It is added to the request by the network, so there is nothing to type, and it must never be written in a file or a chat. A million characters a month are free; the whole hub is about 200,000. "429 … quota" only means too fast: run the same command again, it keeps what it has.
 
 ## Moving an app to Ollie's voice
 
 1. Make the app's list `tools/voice-lines/<page name>.json` (copy `tools/voice-lines/addition.json`): everything the app says that `tools/voice-lines/ollie.json` doesn't have. Its recordings go in the app's own folder, `<section>/<page name>/audio/`.
 2. Mark the page `<html data-voice="ollie">` and load its folder with `Kit.loadVoicePack()`, as `maths/addition.html` does. Such a page no longer uses the old recordings.
-3. Record, play it through, and bring the table below up to date.
+3. Screen text with numbers in it (prices, times, sums) has too many versions to record. A small `words.js` in the app's folder turns each one into a short line for Ollie to say; the full text stays on the screen (examples: `maths/uk-coins/words.js`, `maths/time/words.js`).
+4. Record, play it through, and bring the table below up to date.
 
 ## The new "Watch me"
 
@@ -49,8 +50,10 @@ The rules are in `RULES.md` §5. Whoever has the paper hand has the turn: the cu
 | Tallies and Bar Charts | yes | yes |
 | Calculator Studio | yes | yes |
 | UK Coins & Shopping | yes | yes |
-| Time Studio | no | no |
-| Describing Studio | no | no |
-| Reading Detective | no demo | no |
+| Time Studio | yes | yes |
+| Describing Studio | yes | yes |
+| Reading Detective | no demo | yes |
 | Sentence Studio | no | no |
-| My Body | no | no |
+| My Body | no (its own thread is doing it) | no |
+
+Story Time reads its questions in the device's own voice: each new story brings new words. Solar System, Living Things and World Explorer are unfinished and still use the old recordings (`science/audio`, `geography/audio`).

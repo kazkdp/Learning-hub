@@ -1,0 +1,1372 @@
+{
+  "id": "who-ate-the-cake",
+  "title": "Who Ate the Cake?",
+  "band": "y1",
+  "topic": "Mysteries",
+  "cloth": "gold",
+  "pageCount": 12,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "talk": {
+    "order": [
+      1,
+      8,
+      11
+    ],
+    "ask": [
+      "What were the three clues?",
+      "How did Ben know it was not Tom?"
+    ]
+  },
+  "pages": [
+    {
+      "page": 1,
+      "image": "art/p01.webp",
+      "audio": "audio/p01.mp3",
+      "text": "Gran made a cake. It had pink icing and six red cherries. She put it on the kitchen table.",
+      "words": [
+        {
+          "t": "Gran",
+          "k": "gran",
+          "s": 380,
+          "e": 820
+        },
+        {
+          "t": "made",
+          "k": "made",
+          "s": 820,
+          "e": 1140
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1200,
+          "e": 1340
+        },
+        {
+          "t": "cake.",
+          "k": "cake",
+          "s": 1340,
+          "e": 1440
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 2060,
+          "e": 2060
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 2180,
+          "e": 2280
+        },
+        {
+          "t": "pink",
+          "k": "pink",
+          "s": 2280,
+          "e": 2580
+        },
+        {
+          "t": "icing",
+          "k": "icing",
+          "s": 2580,
+          "e": 2920
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 2920,
+          "e": 3360
+        },
+        {
+          "t": "six",
+          "k": "six",
+          "s": 3360,
+          "e": 3640
+        },
+        {
+          "t": "red",
+          "k": "red",
+          "s": 3640,
+          "e": 3900
+        },
+        {
+          "t": "cherries.",
+          "k": "cherries",
+          "s": 3900,
+          "e": 4200
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 5500,
+          "e": 5680
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 5680,
+          "e": 5840
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 5840,
+          "e": 5980
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 5980,
+          "e": 6120
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6120,
+          "e": 6280
+        },
+        {
+          "t": "kitchen",
+          "k": "kitchen",
+          "s": 6280,
+          "e": 6520
+        },
+        {
+          "t": "table.",
+          "k": "table",
+          "s": 6520,
+          "e": 6760
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "image": "art/p02.webp",
+      "audio": "audio/p02.mp3",
+      "text": "Ben went to get the plates. When he came back, a big bit of cake was gone!",
+      "words": [
+        {
+          "t": "Ben",
+          "k": "ben",
+          "s": 340,
+          "e": 600
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 600,
+          "e": 880
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 880,
+          "e": 980
+        },
+        {
+          "t": "get",
+          "k": "get",
+          "s": 980,
+          "e": 1100
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1180,
+          "e": 1280
+        },
+        {
+          "t": "plates.",
+          "k": "plates",
+          "s": 1280,
+          "e": 1420
+        },
+        {
+          "t": "When",
+          "k": "when",
+          "s": 2160,
+          "e": 2280
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 2280,
+          "e": 2460
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 2460,
+          "e": 2680
+        },
+        {
+          "t": "back,",
+          "k": "back",
+          "s": 2680,
+          "e": 3480
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3500,
+          "e": 3500
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 3500,
+          "e": 3540
+        },
+        {
+          "t": "bit",
+          "k": "bit",
+          "s": 3540,
+          "e": 3700
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 3700,
+          "e": 3880
+        },
+        {
+          "t": "cake",
+          "k": "cake",
+          "s": 3880,
+          "e": 4080
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 4080,
+          "e": 4280
+        },
+        {
+          "t": "gone!",
+          "k": "gone",
+          "s": 4280,
+          "e": 4620
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "image": "art/p03.webp",
+      "audio": "audio/p03.mp3",
+      "text": "\"Who ate the cake?\" said Ben. He got his notebook. He was going to look for clues.",
+      "words": [
+        {
+          "t": "\"Who",
+          "k": "who",
+          "s": 300,
+          "e": 500
+        },
+        {
+          "t": "ate",
+          "k": "ate",
+          "s": 500,
+          "e": 660
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 740,
+          "e": 860
+        },
+        {
+          "t": "cake?\"",
+          "k": "cake",
+          "s": 860,
+          "e": 960
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 1800,
+          "e": 1800
+        },
+        {
+          "t": "Ben.",
+          "k": "ben",
+          "s": 1800,
+          "e": 2720
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 2820,
+          "e": 2820
+        },
+        {
+          "t": "got",
+          "k": "got",
+          "s": 2820,
+          "e": 3000
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 3000,
+          "e": 3180
+        },
+        {
+          "t": "notebook.",
+          "k": "notebook",
+          "s": 3180,
+          "e": 3280
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 4220,
+          "e": 4320
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 4320,
+          "e": 4460
+        },
+        {
+          "t": "going",
+          "k": "going",
+          "s": 4460,
+          "e": 4660
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 4660,
+          "e": 4840
+        },
+        {
+          "t": "look",
+          "k": "look",
+          "s": 4840,
+          "e": 4980
+        },
+        {
+          "t": "for",
+          "k": "for",
+          "s": 5100,
+          "e": 5200
+        },
+        {
+          "t": "clues.",
+          "k": "clues",
+          "s": 5200,
+          "e": 5360
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "image": "art/p04.webp",
+      "audio": "audio/p04.mp3",
+      "text": "Was it Gran? Gran was in the garden. Her hands were muddy. There was no mud on the cake.",
+      "words": [
+        {
+          "t": "Was",
+          "k": "was",
+          "s": 240,
+          "e": 460
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 460,
+          "e": 680
+        },
+        {
+          "t": "Gran?",
+          "k": "gran",
+          "s": 680,
+          "e": 880
+        },
+        {
+          "t": "Gran",
+          "k": "gran",
+          "s": 2040,
+          "e": 2040
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2040,
+          "e": 2240
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 2240,
+          "e": 2380
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2380,
+          "e": 2560
+        },
+        {
+          "t": "garden.",
+          "k": "garden",
+          "s": 2560,
+          "e": 3010
+        },
+        {
+          "t": "Her",
+          "k": "her",
+          "s": 3400,
+          "e": 3400
+        },
+        {
+          "t": "hands",
+          "k": "hands",
+          "s": 3400,
+          "e": 3700
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 3700,
+          "e": 3920
+        },
+        {
+          "t": "muddy.",
+          "k": "muddy",
+          "s": 3920,
+          "e": 4640
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "s": 4640,
+          "e": 4740
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 4740,
+          "e": 4900
+        },
+        {
+          "t": "no",
+          "k": "no",
+          "s": 4900,
+          "e": 5160
+        },
+        {
+          "t": "mud",
+          "k": "mud",
+          "s": 5160,
+          "e": 5360
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 5360,
+          "e": 5560
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5560,
+          "e": 5740
+        },
+        {
+          "t": "cake.",
+          "k": "cake",
+          "s": 5740,
+          "e": 5880
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "image": "art/p05.webp",
+      "audio": "audio/p05.mp3",
+      "text": "Was it Dot the dog? Dot was asleep in her bed. There were no crumbs on Dot.",
+      "words": [
+        {
+          "t": "Was",
+          "k": "was",
+          "s": 640,
+          "e": 860
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 860,
+          "e": 1040
+        },
+        {
+          "t": "Dot",
+          "k": "dot",
+          "s": 1040,
+          "e": 1220
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1300,
+          "e": 1400
+        },
+        {
+          "t": "dog?",
+          "k": "dog",
+          "s": 1400,
+          "e": 1600
+        },
+        {
+          "t": "Dot",
+          "k": "dot",
+          "s": 3180,
+          "e": 3180
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 3200,
+          "e": 3440
+        },
+        {
+          "t": "asleep",
+          "k": "asleep",
+          "s": 3440,
+          "e": 3880
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 3880,
+          "e": 4080
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 4080,
+          "e": 4260
+        },
+        {
+          "t": "bed.",
+          "k": "bed",
+          "s": 4260,
+          "e": 4860
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "s": 5540,
+          "e": 5600
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 5600,
+          "e": 5720
+        },
+        {
+          "t": "no",
+          "k": "no",
+          "s": 5720,
+          "e": 6000
+        },
+        {
+          "t": "crumbs",
+          "k": "crumbs",
+          "s": 6000,
+          "e": 6280
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 6280,
+          "e": 6560
+        },
+        {
+          "t": "Dot.",
+          "k": "dot",
+          "s": 6560,
+          "e": 6740
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "image": "art/p06.webp",
+      "audio": "audio/p06.mp3",
+      "text": "Was it Tom? Tom does not like cherries. Four cherries were gone. It was not Tom.",
+      "words": [
+        {
+          "t": "Was",
+          "k": "was",
+          "s": 400,
+          "e": 640
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 640,
+          "e": 880
+        },
+        {
+          "t": "Tom?",
+          "k": "tom",
+          "s": 880,
+          "e": 1000
+        },
+        {
+          "t": "Tom",
+          "k": "tom",
+          "s": 1760,
+          "e": 1920
+        },
+        {
+          "t": "does",
+          "k": "does",
+          "s": 1920,
+          "e": 2140
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 2140,
+          "e": 2340
+        },
+        {
+          "t": "like",
+          "k": "like",
+          "s": 2340,
+          "e": 2640
+        },
+        {
+          "t": "cherries.",
+          "k": "cherries",
+          "s": 2640,
+          "e": 3190
+        },
+        {
+          "t": "Four",
+          "k": "four",
+          "s": 3580,
+          "e": 3760
+        },
+        {
+          "t": "cherries",
+          "k": "cherries",
+          "s": 3760,
+          "e": 4100
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 4100,
+          "e": 4260
+        },
+        {
+          "t": "gone.",
+          "k": "gone",
+          "s": 4260,
+          "e": 4520
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 5000,
+          "e": 5120
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 5120,
+          "e": 5300
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 5300,
+          "e": 5580
+        },
+        {
+          "t": "Tom.",
+          "k": "tom",
+          "s": 5580,
+          "e": 5760
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "image": "art/p07.webp",
+      "audio": "audio/p07.mp3",
+      "text": "Then Ben found a clue. There were crumbs on the floor. They went to the back door.",
+      "words": [
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 340,
+          "e": 700
+        },
+        {
+          "t": "Ben",
+          "k": "ben",
+          "s": 700,
+          "e": 940
+        },
+        {
+          "t": "found",
+          "k": "found",
+          "s": 940,
+          "e": 1260
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1360,
+          "e": 1460
+        },
+        {
+          "t": "clue.",
+          "k": "clue",
+          "s": 1460,
+          "e": 2200
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "s": 2240,
+          "e": 2280
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 2280,
+          "e": 2480
+        },
+        {
+          "t": "crumbs",
+          "k": "crumbs",
+          "s": 2480,
+          "e": 2700
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 2700,
+          "e": 2900
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2900,
+          "e": 3060
+        },
+        {
+          "t": "floor.",
+          "k": "floor",
+          "s": 3060,
+          "e": 3560
+        },
+        {
+          "t": "They",
+          "k": "they",
+          "s": 3620,
+          "e": 3780
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 3780,
+          "e": 3960
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 3960,
+          "e": 4120
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4120,
+          "e": 4220
+        },
+        {
+          "t": "back",
+          "k": "back",
+          "s": 4220,
+          "e": 4400
+        },
+        {
+          "t": "door.",
+          "k": "door",
+          "s": 4400,
+          "e": 4640
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "image": "art/p08.webp",
+      "audio": "audio/p08.mp3",
+      "text": "Ben found another clue. There was flour on the step. In the flour were small footprints. Each foot had three long toes.",
+      "words": [
+        {
+          "t": "Ben",
+          "k": "ben",
+          "s": 600,
+          "e": 920
+        },
+        {
+          "t": "found",
+          "k": "found",
+          "s": 940,
+          "e": 1260
+        },
+        {
+          "t": "another",
+          "k": "another",
+          "s": 1260,
+          "e": 1680
+        },
+        {
+          "t": "clue.",
+          "k": "clue",
+          "s": 1680,
+          "e": 2730
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "s": 2960,
+          "e": 2960
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2960,
+          "e": 3220
+        },
+        {
+          "t": "flour",
+          "k": "flour",
+          "s": 3220,
+          "e": 3500
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 3500,
+          "e": 3780
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3780,
+          "e": 4020
+        },
+        {
+          "t": "step.",
+          "k": "step",
+          "s": 4020,
+          "e": 4720
+        },
+        {
+          "t": "In",
+          "k": "in",
+          "s": 4940,
+          "e": 4940
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4940,
+          "e": 5120
+        },
+        {
+          "t": "flour",
+          "k": "flour",
+          "s": 5120,
+          "e": 5440
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 5440,
+          "e": 6080
+        },
+        {
+          "t": "small",
+          "k": "small",
+          "s": 6080,
+          "e": 6400
+        },
+        {
+          "t": "footprints.",
+          "k": "footprints",
+          "s": 6400,
+          "e": 7200
+        },
+        {
+          "t": "Each",
+          "k": "each",
+          "s": 7840,
+          "e": 7860
+        },
+        {
+          "t": "foot",
+          "k": "foot",
+          "s": 7860,
+          "e": 8260
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 8420,
+          "e": 8680
+        },
+        {
+          "t": "three",
+          "k": "three",
+          "s": 8700,
+          "e": 9060
+        },
+        {
+          "t": "long",
+          "k": "long",
+          "s": 9060,
+          "e": 9380
+        },
+        {
+          "t": "toes.",
+          "k": "toes",
+          "s": 9380,
+          "e": 9680
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "image": "art/p09.webp",
+      "audio": "audio/p09.mp3",
+      "text": "Ben found one more clue. It was soft and white. It was a feather!",
+      "words": [
+        {
+          "t": "Ben",
+          "k": "ben",
+          "s": 220,
+          "e": 560
+        },
+        {
+          "t": "found",
+          "k": "found",
+          "s": 560,
+          "e": 1020
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 1020,
+          "e": 1300
+        },
+        {
+          "t": "more",
+          "k": "more",
+          "s": 1300,
+          "e": 1620
+        },
+        {
+          "t": "clue.",
+          "k": "clue",
+          "s": 1620,
+          "e": 2470
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 2520,
+          "e": 2580
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2580,
+          "e": 2800
+        },
+        {
+          "t": "soft",
+          "k": "soft",
+          "s": 2800,
+          "e": 3080
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 3080,
+          "e": 3340
+        },
+        {
+          "t": "white.",
+          "k": "white",
+          "s": 3340,
+          "e": 3990
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 4100,
+          "e": 4100
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 4100,
+          "e": 4360
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 4360,
+          "e": 4460
+        },
+        {
+          "t": "feather!",
+          "k": "feather",
+          "s": 4460,
+          "e": 4800
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "image": "art/p10.webp",
+      "audio": "audio/p10.mp3",
+      "text": "Three toes. A white feather. Ben looked at his notebook. Now he knew.",
+      "words": [
+        {
+          "t": "Three",
+          "k": "three",
+          "s": 960,
+          "e": 1060
+        },
+        {
+          "t": "toes.",
+          "k": "toes",
+          "s": 1060,
+          "e": 1320
+        },
+        {
+          "t": "A",
+          "k": "a",
+          "s": 3060,
+          "e": 3060
+        },
+        {
+          "t": "white",
+          "k": "white",
+          "s": 3060,
+          "e": 3320
+        },
+        {
+          "t": "feather.",
+          "k": "feather",
+          "s": 3320,
+          "e": 3970
+        },
+        {
+          "t": "Ben",
+          "k": "ben",
+          "s": 4620,
+          "e": 4800
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 4800,
+          "e": 5000
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 5000,
+          "e": 5140
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 5140,
+          "e": 5300
+        },
+        {
+          "t": "notebook.",
+          "k": "notebook",
+          "s": 5300,
+          "e": 5400
+        },
+        {
+          "t": "Now",
+          "k": "now",
+          "s": 6440,
+          "e": 6640
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 6640,
+          "e": 6780
+        },
+        {
+          "t": "knew.",
+          "k": "knew",
+          "s": 6780,
+          "e": 6980
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "image": "art/p11.webp",
+      "audio": "audio/p11.mp3",
+      "text": "Ben looked in the hen house. There sat Hetty the hen. She had pink icing on her beak.",
+      "words": [
+        {
+          "t": "Ben",
+          "k": "ben",
+          "s": 160,
+          "e": 460
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 460,
+          "e": 700
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 700,
+          "e": 900
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 900,
+          "e": 1100
+        },
+        {
+          "t": "hen",
+          "k": "hen",
+          "s": 1100,
+          "e": 1220
+        },
+        {
+          "t": "house.",
+          "k": "house",
+          "s": 1220,
+          "e": 1320
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "s": 2560,
+          "e": 2720
+        },
+        {
+          "t": "sat",
+          "k": "sat",
+          "s": 2720,
+          "e": 2980
+        },
+        {
+          "t": "Hetty",
+          "k": "hetty",
+          "s": 2980,
+          "e": 3340
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3340,
+          "e": 3500
+        },
+        {
+          "t": "hen.",
+          "k": "hen",
+          "s": 3500,
+          "e": 3700
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 4440,
+          "e": 4640
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 4640,
+          "e": 4840
+        },
+        {
+          "t": "pink",
+          "k": "pink",
+          "s": 4840,
+          "e": 5160
+        },
+        {
+          "t": "icing",
+          "k": "icing",
+          "s": 5160,
+          "e": 5480
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 5480,
+          "e": 5740
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 5740,
+          "e": 5900
+        },
+        {
+          "t": "beak.",
+          "k": "beak",
+          "s": 5900,
+          "e": 6020
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "image": "art/p12.webp",
+      "audio": "audio/p12.mp3",
+      "text": "Gran laughed. She cut the rest of the cake. Hetty did not get any more. She had already had hers.",
+      "words": [
+        {
+          "t": "Gran",
+          "k": "gran",
+          "s": 260,
+          "e": 600
+        },
+        {
+          "t": "laughed.",
+          "k": "laughed",
+          "s": 600,
+          "e": 900
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 1620,
+          "e": 1620
+        },
+        {
+          "t": "cut",
+          "k": "cut",
+          "s": 1620,
+          "e": 1800
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1800,
+          "e": 1980
+        },
+        {
+          "t": "rest",
+          "k": "rest",
+          "s": 1980,
+          "e": 2180
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 2180,
+          "e": 2380
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2380,
+          "e": 2520
+        },
+        {
+          "t": "cake.",
+          "k": "cake",
+          "s": 2520,
+          "e": 2620
+        },
+        {
+          "t": "Hetty",
+          "k": "hetty",
+          "s": 3760,
+          "e": 3920
+        },
+        {
+          "t": "did",
+          "k": "did",
+          "s": 3960,
+          "e": 4060
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 4060,
+          "e": 4280
+        },
+        {
+          "t": "get",
+          "k": "get",
+          "s": 4280,
+          "e": 4520
+        },
+        {
+          "t": "any",
+          "k": "any",
+          "s": 4520,
+          "e": 4780
+        },
+        {
+          "t": "more.",
+          "k": "more",
+          "s": 4780,
+          "e": 5380
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 5400,
+          "e": 5540
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 5540,
+          "e": 5800
+        },
+        {
+          "t": "already",
+          "k": "already",
+          "s": 5800,
+          "e": 6120
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 6120,
+          "e": 6400
+        },
+        {
+          "t": "hers.",
+          "k": "hers",
+          "s": 6400,
+          "e": 6680
+        }
+      ]
+    }
+  ]
+}

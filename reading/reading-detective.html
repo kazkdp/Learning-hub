@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB" data-root="..">
+<html lang="en-GB" data-root=".." data-voice="ollie">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -702,6 +702,17 @@
   const clean = t => String(t || '').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}️‍]/gu, '').replace(/\s+/g, ' ').trim();
   const speak = (text, onend) => Kit.speak(clean(text), onend ? { onend } : undefined);
 
+  // Reads these one after another (each one is its own recording). False if this device can't read out loud.
+  function speakAll(texts, onend) {
+    const token = ui.token;
+    const step = i => {
+      if (token !== ui.token) return false;
+      if (i >= texts.length) { if (onend) onend(); return true; }
+      return speak(texts[i], () => { if (token === ui.token) setTimeout(() => step(i + 1), 220); });
+    };
+    return step(0);
+  }
+
   function stopReading() {
     ui.token++;
     const was = ui.reading || ui.readingIdx !== -1;
@@ -743,7 +754,7 @@
   function readQuestion(qi) {
     const story = currentStory(), st = progOf(story).qs[qi], q = story.questions[qi];
     stopReading();
-    speak(`Question ${qi + 1}. ${q.q} ${st.opts.map((o, k) => `${LETTERS[k]}: ${o}.`).join(' ')}`);
+    speakAll([q.q, ...st.opts]);
   }
 
   // The grown-ups' "read each question out loud" setting, shared with the rest of the hub
@@ -1087,7 +1098,7 @@
     ui.finished = { id: story.id, gained: storyStars, total: Stars.total() };
     ui.popId = story.id;
     Kit.chime(true);
-    if (autoRead()) speak(`You finished the story and won ${plural(storyStars, 'star', 'stars')}! You have ${plural(ui.finished.total, 'star', 'stars')} now.`);
+    if (autoRead()) speak('You finished the story! Well done.');
   }
 
   function showClue(qi) {
@@ -1173,7 +1184,7 @@
     $('#sum-back').textContent = finished ? 'Finish the other stories' : 'Back to the stories';
     openDialog($('#done-dlg'));
     if (all) Kit.chime(true);
-    if (autoRead()) speak(`${$('#sum-title').textContent} ${text}`);
+    if (autoRead()) speak(all ? 'You finished all the stories! Well done.' : 'Well done. You can finish the other stories, or stop here.');
   }
 
   /* ============================================================
@@ -1419,6 +1430,7 @@
     kindOf,
   };
 
+  Kit.loadVoicePack(Kit.url('reading/reading-detective/audio'));   // Ollie's recordings (tools/voice-lines/reading-detective.json)
   showSoundButton();
   if (guard) guard.startItem();
   saveProgress();
