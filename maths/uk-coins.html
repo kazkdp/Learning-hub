@@ -14,7 +14,9 @@
 <link rel="stylesheet" href="../kit/paper.css?v=2">
 <link rel="stylesheet" href="../kit/topbar.css?v=1">
 <link rel="stylesheet" href="../kit/turn.css?v=4">
-<link rel="stylesheet" href="uk-coins/coins.css?v=4">
+<link rel="stylesheet" href="../kit/keypad.css?v=1">
+<link rel="stylesheet" href="uk-coins/coins.css?v=5">
+<link rel="stylesheet" href="uk-coins/trip.css?v=1">
 </head>
 <body data-mode="kid" data-paper="ocean" data-weave="linen">
 <header class="topbar" id="topbar">
@@ -52,6 +54,7 @@
 </header>
 
 <main class="app-shell">
+  <ol class="tripplan" id="tripPlan" aria-label="The shopping trip"></ol>
   <div class="prompt"><h2 class="pp-ask" id="promptText" aria-live="polite"></h2><button type="button" class="say" id="sayBtn" aria-label="Say it again">🔊</button></div>
   <div id="scene" class="paper"></div>
   <div id="tray"></div>
@@ -66,6 +69,7 @@
     <h2>UK Coins &amp; Shopping</h2>
     <p>Know the coins. Pay in the shop.</p>
     <button type="button" class="lh-btn lh-btn--primary big-btn" id="startBtn">Start</button>
+    <button type="button" class="lh-btn big-btn" id="startShopBtn" hidden>Go shopping</button>
     <p><button type="button" class="quiet" data-play>Money games</button></p>
   </div></div>
   <div id="newKindCard" class="overlay" role="dialog" aria-live="assertive"><div class="card">
@@ -78,6 +82,7 @@
     <h2 id="endTitle">Well done!</h2>
     <p id="endLine">Have a rest, or keep going.</p>
     <div id="endBag"></div>
+    <button type="button" class="lh-btn lh-btn--primary big-btn" id="goShopBtn" hidden>Go shopping</button>
     <button type="button" class="lh-btn lh-btn--primary big-btn" id="keepGoingBtn">Keep going</button>
     <p><button type="button" class="quiet" data-play>Money games</button></p>
   </div></div>
@@ -94,16 +99,21 @@
 <script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
 <script src="../kit/hub-core.js?v=7"></script>
 <script src="../kit/kit.js?v=25"></script>
-<script src="../kit/curriculum.js?v=34"></script>
+<script src="../kit/curriculum.js?v=35"></script>
 <script src="../kit/guard.js?v=1"></script>
 <script src="../kit/ladder.js?v=7"></script>
 <script src="../kit/turn.js?v=3"></script>
 <script src="../kit/coach.js?v=8"></script>
+<script src="../kit/calc.js?v=1"></script>
+<script src="../kit/keypad.js?v=1"></script>
 <script src="coins-data.js?v=5"></script>
-<script src="uk-coins/art.js?v=2"></script>
-<script src="uk-coins/words.js?v=2"></script>
+<script src="uk-coins/trip-data.js?v=1"></script>
+<script src="uk-coins/art.js?v=3"></script>
+<script src="uk-coins/trip-art.js?v=1"></script>
+<script src="uk-coins/words.js?v=3"></script>
 <script src="uk-coins/play.js?v=4"></script>
-<script src="uk-coins/route.js?v=1"></script>
-<script src="uk-coins/game.js?v=4"></script>
+<script src="uk-coins/route.js?v=2"></script>
+<script src="uk-coins/trip.js?v=1"></script>
+<script src="uk-coins/game.js?v=5"></script>
 </body>
 </html>

@@ -27,7 +27,7 @@ for page,names in [('coins-numbers',['1n','2n','5n','10n','20n','50n']),('coins-
     for im,n in zip(c,names): save(im if n not in ('5h','10h','20h','50h') else grey(im),n,(P,P))
 c=cut('extras'); assert len(c)==6
 for im,n in zip(c,['purse','moneybox','till','reader','bankcard','tray']):
-    if n not in ('purse','tray'): save(im,n,im.size)                 # not used in the app yet
+    k=420/max(im.size); save(im,n,im.size if n not in ('purse','tray') else (round(im.width*k),round(im.height*k)))
 # The notes, on pink. They are tilted 22 degrees because the Bank of England only lets a whole note be shown without
 # the word SPECIMEN across it when it slants more than 20 degrees (bankofengland.co.uk/banknotes/using-images-of-banknotes).
 # Kas doesn't want the word: a child could think real notes have it. So keep the tilt.

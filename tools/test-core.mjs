@@ -965,10 +965,44 @@ test('CoinRoute: coin sums never hold the main path up, and one saved record kee
   assert.equal(rep.mainTotal, 17);
   assert.equal(rep.stages.find((s) => s.id === 'best-buy').passed, true);
   assert.equal(rep.stages.find((s) => s.id === 'count-same').passed, false, 'finishing the main path does not pass the sums');
+  const T = require('../maths/uk-coins/trip-data.js');      // shopping trips: a path of their own that opens as he goes along
+  const mk = (r) => CR.create({ Ladder, stages: CD.STAGES, trips: T.STAGES, random, activity: 'maths/uk-coins.html', storage: { load: () => r, save: (d) => { rec = JSON.parse(JSON.stringify(d)); } } });
+  let g = mk({ v: 4, route: 2, level: 1, sid: 'match-coin', step: 0, seen: [], solved: 3, mem: {}, skills: {}, focus: {} });
+  assert.equal(g.trip.open(), 0, 'not before he can pay');
+  g = mk({ v: 4, route: 2, level: 8, sid: 'next-pound', step: 0, seen: ['next-pound'], solved: 60, mem: {}, skills: {}, focus: {} });
+  assert.equal(g.trip.open(), 1);
+  for (let k = 0; k < 8; k++) { const p = g.trip.next(); if (p.card) { g.shown(p); continue; } assert.equal(p.stage, g.tripFrom + 1); g.trip.result(p, true, { support: 'none' }); }
+  g.trip.leave();
+  assert.equal(rec.trip.sid, 'trip-pence', 'clean trips move the trips on'); assert.equal(rec.sid, 'next-pound', 'and nothing else');
+  assert.ok(rec.mem['trip-one'].t >= 3); assert.ok(g.trip.next().held, 'the next level waits for the main path');
+  const rt = Curriculum.summarizeGame('maths/uk-coins.html', { results: [], settings: { 'progress:maths/uk-coins.html': { data: rec } } });
+  assert.equal(rt.stages.find((s) => s.id === 'trip-one').passed, true); assert.equal(rt.stages.find((s) => s.id === 'trip-pence').passed, false); assert.equal(rt.mainTotal, 17);
+  mk(rec).moveTo(g.tripFrom + 3); assert.equal(mk(rec).trip.open(), 3, 'a grown-up can open any level');
   make({ v: 4, level: 9, sid: 'pay-exact', step: 1, seen: [], solved: 40, mem: { 'count-small': { box: 2, t: 9, f: 8 } }, skills: {}, focus: {} }).save();
   assert.equal(rec.sid, 'meet-notes', 'an older record goes to the first main stage he has not done');
   assert.equal(rec.sums.sid, 'pay-exact');
   assert.ok(rec.mem['count-small']);
+});
+
+test('CoinTrip: every trip can be done, with prices, money and change that are right', () => {
+  const CD = require('../maths/coins-data.js'), T = require('../maths/uk-coins/trip-data.js');
+  let no = 0, all = 0;
+  T.STAGES.forEach((s, i) => s.steps.forEach((sp, step) => T.SHOPS.forEach((shop) => {
+    for (let n = 0; n < 150; n++) {
+      const parts = T.build(i + 1, step, shop.id), by = (p) => parts.find((x) => x.part === p), at = `${s.id} ${shop.id} ${by('enough').prompt}`;
+      assert.deepEqual(['shop'].concat(parts.map((p) => p.part)), T.plan(i + 1), 'always the same order');
+      const { list, price } = parts[0], find = by('find'), en = by('enough'), pay = by('pay'), take = by('take');
+      assert.equal(list.length, sp.n, at); assert.equal(CD.sum(list.map((g) => g.price)), price, at);
+      assert.ok(find.goods.length > list.length && find.goods.every((g) => T.GOODS[g.id].shops.includes(shop.id) && g.price > 0), at);
+      assert.equal(en.have >= price, en.answer === 1, at); all++; if (!en.answer) no++;
+      const paid = pay.answer;
+      if (pay.kind === 'next') assert.ok(pay.own.length * 100 >= paid && paid - price < 100 && (sp.whole ? paid === price : paid > price), at);
+      else assert.ok(pay.coins.includes(paid) && paid > price && pay.coins.every((v) => v <= price || v >= paid), at);
+      assert.equal(CD.sum(take.change), paid - price, at);
+      if (sp.calc) assert.equal(Math.round(eval(T.keys(list).slice(0, -1).join('')) * 100), price, at);
+    }
+  })));
+  assert.ok(no / all > 0.12 && no / all < 0.35, 'sometimes there is not enough: ' + no / all);
 });
 
 test('HabitatsData provides 12 UK/world nature cards, valid SVGs, and balanced deck questions', () => {

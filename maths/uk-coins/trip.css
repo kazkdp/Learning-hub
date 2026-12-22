@@ -1,0 +1,124 @@
+/* UK Coins & Shopping – the shopping trip (goes with trip.js). Wide screens: the picture on the left, the question and his things on the right.
+   The picture (#scene) is measured in cqw / cqh: hundredths of the paper itself, so a scene fits any screen. */
+.tripplan, .big-btn.lh-btn[hidden] { display: none; }
+body[data-look="trip"] .tripplan { display: flex; }
+.tripplan { list-style: none; margin: 0; padding: 0; justify-content: center; align-items: flex-end; gap: clamp(4px, 1.4vw, 20px); }
+.tripplan li { position: relative; display: flex; align-items: center; gap: 8px; padding: 4px 14px 5px 8px; border-radius: 9px; background: url("../../kit/art/paper-linen.webp") 0 0 / 256px #E9DFC9; box-shadow: 0 1px 0 #d3c5a6, 0 3px 5px -2px rgba(74, 52, 28, .3); font-size: 1rem; font-weight: 600; color: #5d5140; transition: background-color .4s, transform .4s; }
+.tripplan .pic { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; } .tripplan svg, .tripplan img { width: 100%; height: 100%; object-fit: contain; filter: none; }
+.tripplan li.is-now { background-color: #FFF9EA; color: var(--ink); transform: scale(1.09); box-shadow: 0 0 0 3px var(--amber), 0 5px 9px -2px rgba(74, 52, 28, .4); z-index: 1; }
+.tripplan li.is-done { color: #245f43; background-color: #DDE3C4; }
+.tripplan li.is-done::after { content: ''; position: absolute; right: -5px; top: -6px; width: 20px; height: 20px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 13 L10 17 L18 8' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100%; }
+
+body[data-look="trip"] .app-shell { grid-template-columns: minmax(0, 1.62fr) minmax(330px, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 10px 18px;
+  grid-template-areas: "plan plan" "scene ask" "scene side" "scene tip"; }
+body[data-look="trip"] .tripplan { grid-area: plan; } body[data-look="trip"] .prompt { grid-area: ask; padding: 0 0 0 64px; } body[data-look="trip"] #scene { grid-area: scene; container-type: size; padding: 0; }
+body[data-look="trip"] #tray { grid-area: side; flex-direction: column; gap: 12px; min-width: 0; } body[data-look="trip"] .tip-row { grid-area: tip; }
+body[data-look="trip"] #promptText { font-size: clamp(1.15rem, 3dvh, 1.5rem); padding: 8px 18px 10px; }
+body[data-look="trip"] .prompt .say { flex: none; }
+body[data-look="trip"] .choices { flex-direction: column; align-items: stretch; } body[data-look="trip"] .ans.wide { min-width: 240px; min-height: 72px; }
+body[data-look="trip"] .paper > .aid { position: absolute; left: 0; right: 0; bottom: 3cqh; padding: 0 4cqw; box-sizing: border-box; z-index: 5; }
+
+/* ---------- the street ---------- */
+.street { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; gap: 2cqw; padding: 0 2cqw 9cqh; box-sizing: border-box; border-radius: 14px; overflow: hidden;
+  background: linear-gradient(transparent 82%, #B9A98A 82%, #B9A98A 84%, #CDBE9F 84%), radial-gradient(ellipse 40% 32% at 14% 84%, #A9BE97 99%, transparent), radial-gradient(ellipse 52% 40% at 78% 84%, #BACBA6 99%, transparent), #CFE0E6; }
+.street::before { content: ''; position: absolute; right: 9cqw; top: 6cqh; width: 15cqh; height: 15cqh; border-radius: 50%; background: #F3CF75; box-shadow: 0 3px 6px rgba(74, 52, 28, .25); }
+.street::after { content: ''; position: absolute; inset: 0; background: url("../../kit/art/paper-linen.webp") 0 0 / 256px; mix-blend-mode: multiply; opacity: .5; pointer-events: none; }
+.shop { flex: 0 1 auto; border: 0; background: none; padding: 0; cursor: pointer; z-index: 1; transition: transform .2s ease; border-radius: 8px; }
+@media (hover: hover) { .shop:hover { transform: translateY(-5px); } }
+.front { --w: min(30cqw, 56cqh); position: relative; display: block; width: var(--w); height: calc(var(--w) * 1.42); border-radius: 6px 6px 0 0; background: url("../../kit/art/paper-linen.webp") 0 0 / 256px var(--wall); box-shadow: inset 0 2px 0 rgba(255, 252, 240, .4), 0 0 0 3px #FBF4E4, 3px 5px 10px rgba(74, 52, 28, .4); }
+.fsign { position: absolute; left: 5%; right: 5%; top: 17%; height: 13%; display: grid; place-items: center; background: #FBF4E4; color: #2b2b2b; border-radius: 5px; font-weight: 700; font-size: calc(var(--w) * .092); box-shadow: 0 2px 3px rgba(74, 52, 28, .35); }
+.awning { position: absolute; left: -3%; width: 106%; top: 33%; filter: drop-shadow(0 4px 3px rgba(60, 40, 20, .35)); z-index: 2; }
+.fwin { position: absolute; left: 7%; width: 55%; top: 48%; height: 36%; background: linear-gradient(120deg, #F7FAF6 40%, #E6EFEC 40% 55%, #F7FAF6 55%); border-radius: 3px; box-shadow: 0 0 0 calc(var(--w) * .018) var(--dark), inset 0 5px 7px rgba(50, 60, 60, .3); display: flex; align-items: flex-end; justify-content: center; gap: 1%; padding-bottom: 2%; box-sizing: border-box; }
+.fwin .thing { width: 35%; margin: 0 -1%; filter: drop-shadow(0 2px 2px rgba(60, 40, 20, .3)); }
+.fdoor { position: absolute; right: 8%; width: 23%; top: 51%; bottom: 0; border-radius: 4px 4px 0 0; background: var(--door); box-shadow: inset 0 0 0 calc(var(--w) * .02) rgba(255, 252, 240, .22); } .fdoor i { position: absolute; left: 18%; right: 18%; top: 12%; height: 44%; background: #E6EFEC; border-radius: 3px; box-shadow: inset 0 2px 3px rgba(50, 60, 60, .35); } .fdoor::after { content: ''; position: absolute; left: 14%; top: 66%; width: 12%; aspect-ratio: 1; border-radius: 50%; background: #F3CF75; }
+.shop.is-right .front { box-shadow: 0 0 0 4px #FBF4E4, 0 0 0 9px var(--green), 3px 5px 10px rgba(74, 52, 28, .4); }
+
+.front::before { content: ''; position: absolute; left: 12%; right: 12%; top: 4%; height: 9.5%; background: linear-gradient(90deg, #E6EFEC 0 26%, transparent 26% 37%, #E6EFEC 37% 63%, transparent 63% 74%, #E6EFEC 74%); filter: drop-shadow(0 0 0 var(--dark)) drop-shadow(0 2px 1px rgba(60, 40, 20, .3)); }
+
+/* ---------- the shelves ---------- */
+.shelves { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 3cqh 0; padding: 3cqh 3cqw 3.5cqh; box-sizing: border-box; border-radius: 14px; background: url("../../kit/art/paper-linen.webp") 0 0 / 256px #C99C67; box-shadow: inset 0 0 0 1.4cqw #B68650, inset 0 0 3cqw 1.4cqw rgba(74, 45, 18, .35); }
+.shelves.n4 { grid-template-columns: repeat(2, 1fr); }
+.onshelf { position: relative; min-width: 0; min-height: 0; border: 0; padding: 0 0 9cqh; background: linear-gradient(rgba(74, 45, 18, .3), rgba(74, 45, 18, .08) 40%, transparent); cursor: pointer; display: flex; align-items: flex-end; justify-content: center; touch-action: none; }
+.stand { display: block; } .onshelf .thing { width: min(25cqw, 34cqh); transition: transform .16s ease, opacity .2s; margin-bottom: -1cqh; } @media (hover: hover) { .onshelf:hover .thing { transform: translateY(-4px); } }
+.edge { position: absolute; left: 0; right: 0; bottom: 0; height: 8.4cqh; background: linear-gradient(#E3BC88, #D2A56C); box-shadow: 0 4px 5px rgba(74, 45, 18, .4), inset 0 1.5px 0 rgba(255, 246, 225, .7); display: grid; place-items: center; }
+.edge b { padding: 0 12px 1px; background: #FFFDF6; border-radius: 4px; font-size: clamp(1rem, 5cqh, 1.5rem); line-height: 1.35; box-shadow: 0 1px 2px rgba(74, 45, 18, .4); }
+.onshelf.is-taken .thing { opacity: 0; } .onshelf.is-glow { box-shadow: inset 0 0 0 6px var(--amber) !important; border-radius: 12px; }
+.mylist { position: relative; width: min(100%, 340px); box-sizing: border-box; padding: 12px 16px 12px; background: #FFFDF6; background-image: repeating-linear-gradient(transparent 0 31px, #E4EAEA 31px 32px); border-radius: 5px; box-shadow: 0 1px 0 #e2d8c0, 2px 6px 9px -2px rgba(74, 52, 28, .35); transform: rotate(-.8deg); }
+.mylist::before { content: ''; position: absolute; left: 50%; top: -8px; width: 74px; height: 18px; margin-left: -37px; background: rgba(240, 214, 150, .85); transform: rotate(1.5deg); box-shadow: 0 1px 2px rgba(74, 52, 28, .2); }
+.mylist > b { display: block; text-align: center; font-size: 1.1rem; } .mylist ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.mylist li { display: flex; align-items: center; gap: 12px; font-size: 1.3rem; font-weight: 600; border-radius: 9px; padding: 2px 6px; } .mylist .thing { width: clamp(46px, 8.5dvh, 74px); filter: none; } .mylist li:only-child .thing { width: clamp(64px, 14dvh, 112px); }
+.tickbox { flex: none; width: 30px; height: 30px; border-radius: 6px; border: 2.5px solid #6b6358; box-sizing: border-box; background: #fff; } .tickbox svg { width: 100%; height: 100%; overflow: visible; } .tickbox path { fill: none; stroke: var(--green); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 32; stroke-dashoffset: 32; }
+.is-got .tickbox path { stroke-dashoffset: 0; } .is-new .tickbox path { animation: tickin .5s ease both; } @keyframes tickin { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } } .mylist li.is-look { box-shadow: 0 0 0 4px var(--amber); }
+.basket { position: relative; display: block; width: clamp(150px, 36dvh, 280px); aspect-ratio: 240 / 170; } .basket > svg { position: absolute; inset: 0; width: 100%; height: 100%; } .bk-front { filter: drop-shadow(0 6px 6px rgba(60, 40, 20, .35)); }
+.bk-in { position: absolute; left: 14%; right: 14%; bottom: 36%; height: 56%; display: flex; align-items: flex-end; justify-content: center; } .bk-in .thing { width: 46%; margin: 0 -5%; } .bk-in .thing:only-child { width: 56%; }
+
+/* ---------- the calculator ---------- */
+.addup { display: flex; align-items: center; justify-content: center; gap: 2cqw; padding-bottom: 6cqh; } .addup .thing { width: min(25cqw, 44cqh); } .addup .buy { padding: 8px 6px 10px; border-radius: 16px; transition: opacity .3s; } .addup .is-in-sum::after { content: ''; position: absolute; right: 2px; top: 2px; width: 34px; height: 34px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 13 L10 17 L18 8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100%; box-shadow: 0 2px 4px rgba(60, 40, 20, .35); }
+body[data-look="trip"] .kp { --k: clamp(46px, 7.1dvh, 66px); --g: 8px; } body[data-look="trip"] .kp-top { display: none; } body[data-look="trip"] .kp-screen { height: 84px; margin-bottom: 10px; } body[data-look="trip"] .kp-tape { height: 24px; line-height: 24px; font-size: 1.1rem; } body[data-look="trip"] .kp-digits { height: 42px; line-height: 42px; font-size: 2.4rem; }
+
+body.turn-on[data-look="trip"] .kp { --k: clamp(38px, 5.7dvh, 58px); }
+
+/* ---------- have I got enough? ---------- */
+body[data-look="trip"] #scene:is(:has(.moneyscene), :has(.addup)) { background: linear-gradient(transparent 60%, rgba(74, 45, 18, .2) 60%, transparent 62%), linear-gradient(rgba(220, 231, 228, .86) 60%, rgba(227, 192, 141, .82) 60%), url("../../kit/art/paper-linen.webp") 0 0 / 256px #fff; }
+body[data-look="trip"] #scene:has(.taking) { background: url("../../kit/art/paper-linen.webp") 0 0 / 256px #E3C08D; }
+.moneyscene { display: flex; align-items: center; justify-content: center; gap: 5cqw; width: 100%; padding: 0 3cqw 10cqh; box-sizing: border-box; } .moneyscene .thing { width: min(30cqw, 44cqh); } .moneyscene .basket { width: min(34cqw, 60cqh); } .moneyscene .basket .thing { width: 46%; }
+.purseside { position: relative; display: flex; flex-direction: column; align-items: center; } .purseside .pursepic { width: min(30cqw, 44cqh); filter: drop-shadow(0 8px 8px rgba(60, 40, 20, .35)); }
+.inpurse { --mm: min(.6cqw, 1cqh); display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 8px; margin-top: -11cqh; max-width: 46cqw; z-index: 1; } .inpurse:has(.note) { max-width: 50cqw; flex-wrap: nowrap; } .inpurse .note { --k: .4; } .inpurse .still:has(.note) + .still { margin-left: -5cqw; } .is-more { animation: popin .6s ease both; }
+.purseside .total { position: static; margin-top: 10px; font-size: 1.35rem; }
+
+/* ---------- the shop counter ---------- */
+body[data-look="trip"] #scene:has(.shopside) { justify-content: flex-start; background: url("../../kit/art/paper-linen.webp") 0 0 / 256px #DDE6DC; gap: 0; }
+.shopside { position: relative; width: 100%; height: 58cqh; } .wallshelf { position: absolute; left: 0; right: 0; top: 0; height: 9cqh; background: repeating-linear-gradient(90deg, #C9584A 0 6cqw, #FBF4E4 6cqw 12cqw); border-radius: 14px 14px 0 0; box-shadow: 0 3px 5px rgba(74, 52, 28, .3); }
+.desk { position: absolute; left: 0; right: 0; bottom: 0; height: 9cqh; background: linear-gradient(#DDB27A, #C99762); box-shadow: inset 0 2px 0 rgba(255, 246, 225, .6), 0 4px 6px rgba(74, 45, 18, .35); }
+.tillbox { position: absolute; right: 6cqw; bottom: 3cqh; width: min(32cqw, 37cqh); z-index: 1; filter: drop-shadow(0 6px 6px rgba(60, 40, 20, .35)); } .triptill { display: block; width: 100%; } .tillbox b { position: absolute; left: 18%; right: 18%; top: 4%; height: 16%; display: grid; place-items: center; color: #F3DFA4; font-size: min(4cqw, 4.7cqh); line-height: 1; white-space: nowrap; }
+.onit { position: absolute; left: 4cqw; right: 44cqw; bottom: 3cqh; display: flex; align-items: flex-end; justify-content: center; z-index: 1; } .onit .thing { width: min(30cqw, 38cqh); flex: 0 1 auto; min-width: 0; margin: 0 -1cqw; }
+body[data-look="trip"] #scene:has(.shopside) .matwrap { flex: 1; width: 100%; max-width: none; padding: 2.5cqh 4cqw; box-sizing: border-box; background: url("../../kit/art/paper-linen.webp") 0 0 / 256px #D9AE78; justify-content: center; }
+body[data-look="trip"] #scene:has(.shopside):not(:has(.matwrap)) .shopside { height: 100%; } body[data-look="trip"] #scene:has(.shopside):not(:has(.matwrap)) .desk { height: 30cqh; } body[data-look="trip"] #scene:has(.shopside):not(:has(.matwrap)) :is(.tillbox, .onit) { bottom: 22cqh; } body[data-look="trip"] #scene:not(:has(.matwrap)) .tillbox { width: min(42cqw, 62cqh); } body[data-look="trip"] #scene:not(:has(.matwrap)) .tillbox b { font-size: min(5.3cqw, 7.9cqh); }
+body[data-look="trip"] .matwrap .mat { --mm: min(.56cqw, .82cqh); min-height: 26cqh; padding: 6px 14px; max-width: 78cqw; } body[data-look="trip"] .mat .total { bottom: -8px; right: 14px; } .mat.is-gone2 { visibility: hidden; } 
+body[data-look="trip"] .matwrap .reach { width: 74cqw; margin: 5cqh 0 0; } body[data-look="trip"] .matwrap .rbar { height: 6cqh; }
+#scene:has(.matwrap .reach) .shopside { height: 44cqh; } #scene:has(.matwrap .reach) .wallshelf { height: 6cqh; } #scene:has(.matwrap .reach) .tillbox { width: 28cqh; } #scene:has(.matwrap .reach) .tillbox b { font-size: 3.7cqh; } #scene:has(.matwrap .reach) .onit .thing { width: 27cqh; } #scene:has(.matwrap .note-line) .matwrap { justify-content: center; }
+.purse.own { flex-direction: column; width: 100%; box-sizing: border-box; padding: 14px 16px 16px; gap: 14px; --mm: min(.56dvh, .36vw, 4.4px); } .mine { transition: opacity .2s; } .mine.is-out { visibility: hidden; } .purse.notes .note { --k: .44; } .purse.notes .purse-coins { gap: 10px; }
+
+/* ---------- change, receipt, bag ---------- */
+.taking { display: flex; align-items: center; justify-content: center; gap: 4cqw; width: 100%; } .takeme { border: 0; background: none; padding: 6px; border-radius: 16px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: transform .16s, opacity .3s; touch-action: none; } @media (hover: hover) { .takeme:hover { transform: translateY(-4px); } } .takeme.is-taken { opacity: 0; } .takeme em { font-style: normal; font-weight: 700; font-size: 1.25rem; }
+.cointray { --mm: min(.42cqw, .7cqh); display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: 5px; width: 26cqw; min-height: 30cqh; box-sizing: border-box; padding: 12px; border-radius: 18px; background: url("../../kit/art/paper-linen.webp") 0 0 / 256px #D9AE78; box-shadow: inset 0 5px 9px rgba(74, 45, 18, .5), 0 0 0 7px #C99762, 0 6px 9px 4px rgba(74, 45, 18, .3); }
+.takeme .receipt { width: min(25cqw, 230px); font-size: 1rem; text-align: left; } .takeme .receipt strong { font-size: 1.2rem; }
+.fullbag { position: relative; display: block; } .fullbag .bagpic { width: min(25cqw, 42cqh); } .peek { position: absolute; left: 12%; right: 12%; bottom: 62%; display: flex; justify-content: center; align-items: flex-end; } .peek .thing { width: 58%; flex: 0 1 auto; min-width: 0; margin: 0 -6%; } .fullbag .bagpic { position: relative; z-index: 1; }
+.mine2 { display: flex; align-items: center; justify-content: center; gap: 20px; width: 100%; } .mine2 .pursepic { width: clamp(110px, 24dvh, 190px); filter: drop-shadow(0 6px 7px rgba(60, 40, 20, .35)); } .hand { display: flex; align-items: flex-end; gap: 8px; min-width: 120px; min-height: 120px; } .hand .bagpic { width: clamp(84px, 18dvh, 130px); } .minislip { width: 46px; height: 74px; background: #FFFDF6 repeating-linear-gradient(transparent 0 9px, #cfc4ae 9px 11px) 7px 10px / 32px 44px no-repeat; box-shadow: 1px 3px 5px rgba(74, 52, 28, .4); transform: rotate(-6deg); }
+
+/* ---------- home ---------- */
+.kitchen { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; gap: 4cqw; padding: 0 3cqw 7cqh; box-sizing: border-box; border-radius: 14px; background: linear-gradient(transparent 80%, #C4A47C 80%, #C4A47C 82%, #DAC09A 82%), url("../../kit/art/paper-linen.webp") 0 0 / 256px, #EFDDB8; background-blend-mode: normal, multiply; }
+.homeplace { position: relative; border: 0; background: none; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; border-radius: 12px; } .homeplace .place { width: min(26cqw, 48cqh); display: block; filter: drop-shadow(3px 6px 6px rgba(60, 40, 20, .35)); } .homeplace em { font-style: normal; font-weight: 700; font-size: clamp(1rem, 4.4cqh, 1.35rem); padding: 1px 14px 3px; margin-top: 1.5cqh; background: #FFFDF6; border-radius: 7px; box-shadow: var(--lift); }
+.inplace { position: absolute; left: 14%; right: 14%; top: 30%; height: 33%; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; } .inplace .thing { width: 46%; margin: 0 -2%; } .inplace .thing:only-child { width: 62%; } .toybox .inplace { top: 14%; height: 34%; } .cupboard .inplace { top: 34%; height: 33%; } .fridge .inplace { top: 25%; height: 32%; }
+.unpack { display: flex; justify-content: center; gap: 6px; min-height: 90px; min-width: 0; max-width: 100%; } .unbag { flex: 0 1 auto; min-width: 0; border: 0; background: none; padding: 4px; border-radius: 14px; cursor: pointer; touch-action: none; } .unbag .thing { width: clamp(80px, 17dvh, 130px); max-width: 100%; } .unbag:only-child .thing { width: clamp(100px, 22dvh, 170px); }
+
+/* ---------- a tablet held upright, and a phone: the picture on top, his things below ---------- */
+@media (max-width: 900px) and (orientation: portrait) {
+  body[data-look="trip"] .app-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1.25fr) minmax(0, auto) auto; grid-template-areas: "plan" "ask" "scene" "side" "tip"; gap: 8px; }
+  body[data-look="trip"] #tray { flex-direction: row; } body[data-look="trip"] .choices { flex-direction: row; } body[data-look="trip"] .prompt { padding: 0 58px; }
+  body[data-look="trip"] #tray:has(.kp) { flex-direction: column; } .tripplan { gap: 8px; } .tripplan li { padding: 4px 8px 5px 5px; gap: 5px; font-size: .92rem; } .tripplan .pic { width: 28px; height: 28px; }
+  .front { height: calc(var(--w) * 1.75); --w: min(31cqw, 50cqh); } .homeplace .place { width: min(29cqw, 48cqh); } #tray .mylist { flex: 1 1 200px; min-width: 0; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .tripplan { gap: 5px; } .tripplan li { padding: 4px 6px; } .tripplan b { display: none; } .tripplan .pic { width: 28px; height: 28px; }
+  body[data-look="trip"] .ans.wide { min-width: 0; min-height: 60px; } .mylist { padding: 8px 10px; } .mylist li { font-size: 1.05rem; gap: 6px; } .mylist li:only-child .thing { width: 62px; } .mylist .thing { width: 40px; } .basket { width: 130px; } .taking { gap: 2cqw; } .takeme { padding: 2px; } .takeme .receipt { width: 33cqw; min-width: 0; padding: 10px 7px 18px; font-size: .8rem; } .takeme .receipt span, .takeme .receipt strong { gap: 4px; } .takeme .receipt strong { font-size: .95rem; }
+  .cointray { --mm: min(.62cqw, .7cqh); } body[data-look="trip"] .ptag { font-size: 1.15rem; } .mine2 .pursepic { width: 100px; } body[data-look="trip"] .purse.own { --mm: 2.1px; flex-direction: row; } body[data-look="trip"] #promptText { font-size: 1.08rem; padding: 7px 14px 9px; }
+  .addup { padding-bottom: 16cqh; } .addup .thing { width: min(23cqw, 38cqh); } body[data-look="trip"] .kp { --k: 48px; } body[data-look="trip"] .kp-screen { height: 70px; } body[data-look="trip"] .kp-digits { height: 34px; line-height: 34px; font-size: 2rem; } body[data-look="trip"] .note-line { font-size: 1.02rem; padding: 4px 12px 6px; } .unbag .thing, .unbag:only-child .thing { width: 78px; }
+  .takeme em { font-size: 1rem; } .hand { min-width: 90px; min-height: 90px; }
+}
+/* ---------- a phone on its side ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+  .tripplan li { padding: 1px 8px 2px 5px; font-size: .86rem; } .tripplan .pic { width: 22px; height: 22px; }
+  body[data-look="trip"] .app-shell { grid-template-columns: minmax(0, 1.3fr) minmax(290px, 1fr); grid-template-areas: "plan plan" "ask side" "scene side" "tip side"; gap: 6px 12px; padding: 5px 10px 6px; }
+  body[data-look="trip"] .prompt { min-height: 44px; padding-left: 50px; } body[data-look="trip"] #promptText { font-size: 1rem; padding: 4px 12px 6px; } .say { width: 42px; height: 42px; }
+  body[data-look="trip"] #tray { flex-direction: row; flex-wrap: wrap; gap: 8px; } body[data-look="trip"] .ans.wide { min-width: 0; width: 100%; min-height: 52px; } body[data-look="trip"] .choices { width: 100%; }
+  .mylist { width: auto; flex: 1; padding: 8px 10px; } .mylist li { font-size: 1rem; gap: 6px; } .mylist .thing, .mylist li:only-child .thing { width: 36px; } .basket { width: 116px; } .tickbox { width: 24px; height: 24px; } .unbag:only-child .thing, .unbag .thing { width: 72px; }
+  .purse.own { flex-direction: row; padding: 8px 12px; } .purse.own .check.lh-btn { min-height: 48px; padding: 0 16px; } .mine2 .pursepic { width: 90px; } .hand { min-width: 70px; min-height: 80px; } .hand .bagpic { width: 64px; } body[data-look="trip"] .tip-row { min-height: 0; } body[data-look="trip"] #tip { font-size: .95rem; }
+  .takeme .receipt { padding: 6px 8px 14px; font-size: .8rem; gap: 1px; } .takeme .receipt strong { font-size: .95rem; margin: 0; padding-top: 2px; } .cointray { min-height: 24cqh; }
+  body[data-look="trip"] .kp { --k: 46px; --g: 3px; padding: 5px 10px 7px; } body[data-look="trip"] .kp-screen { height: 38px; margin-bottom: 4px; padding: 3px 12px; } body[data-look="trip"] .kp-tape { display: none; } body[data-look="trip"] .kp-digits { height: 30px; line-height: 30px; font-size: 1.7rem; } body[data-look="trip"] .kp-key { height: 40px; }
+}
+
+/* the second button on the Start and end cards is card too */
+.card .big-btn.lh-btn:not(.lh-btn--primary) { --paper-edge: #cdb78c; background: url("../../kit/art/paper-linen.webp") 0 0 / 256px #F6E9CC; color: var(--ink); border: 0; box-shadow: var(--paper-lift); }
+.card .big-btn.lh-btn + .big-btn.lh-btn { margin-left: 10px; }
+.card .big-btn.lh-btn { border-radius: 10px; } .bagrow .thing:only-child { width: clamp(90px, 18dvh, 130px); }

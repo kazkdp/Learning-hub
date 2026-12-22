@@ -57,6 +57,7 @@
     match: 'I put this coin in its place.', sort: 'I sort the coins.', scale: 'I make the scales level.', more: 'I look for the coin that is worth more.',
     count: 'I count the money.', pay: 'I look at the price. Then I pay.', same: 'I make the same money with different coins.', pound: 'I add coins to make £1.',
     next: 'I count the pounds. Then I give one more.', till: 'I scan my things. Then I pay.', paid: 'I look at the screen.', cardok: 'I look at the price. Then I look at the money in the bank.', change: 'I count up from the price.', enough: 'I look at the price. Then I count my coins.', basket: 'I add the pounds. Then I add the pence.',
+    shelves: 'I look at my list.', calc: 'I add the prices with the calculator.',
     budget: 'I choose things, and I stay in my budget.', card: 'I tap my card to pay.', deal: 'I look at the price for just one.', off: 'I take some money off the price.'
   };
   function doing(it) {
@@ -73,6 +74,7 @@
     if (a === 'check') return CHECK[it.kind];
     if (a === 'pot') return POT[v];
     if (a === 'add') return (it.kind === 'next' || it.kind === 'till') && !it.whole && run === it.target ? 'And one more.' : fm(run) + '.';
+    if (a === 'get') return 'I put it in my basket.';
     if (a === 'scan') return 'I scan this one.';
     if (a === 'tap') return '';
     if (a === 'spot') return { card: 'The card goes on the card reader.', coin: 'The coin goes in the money box.', note: 'The note goes in the till.' }[it.held];
