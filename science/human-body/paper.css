@@ -13,7 +13,7 @@
   --drop: drop-shadow(0 0 .6px rgba(74, 52, 28, .5)) drop-shadow(2px 4px 3px rgba(74, 52, 28, .3));
 }
 body[data-mode] { background: var(--page); font-family: var(--read); }
-.tag text, .explore-tag text { font-family: var(--read); font-weight: 600; }
+.tag text { font-family: var(--read); font-weight: 600; }
 /* the weave of the paper: one small still tile over every sheet and card (its threads are see-through, light and dark) */
 body::after {
   content: ""; position: fixed; left: 0; right: 0; bottom: 0; top: var(--bar-h, 64px); z-index: 175; pointer-events: none;

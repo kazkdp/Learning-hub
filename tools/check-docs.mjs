@@ -1,6 +1,6 @@
 // Checks that the rule files only name files and folders that exist, so they can't drift from the code.
 // Usage: node tools/check-docs.mjs [other.md …]   (with no files: the hub's rule files)
-// Looks at every path written in `backticks` in the rule files (RULES.md, AI-INSTRUCTIONS.md, AGENTS.md,
+// Looks at every path written in `backticks` in the rule files (RULES.md, PAPER-LOOK.md, AI-INSTRUCTIONS.md, AGENTS.md,
 // README.md, ROADMAP.md, CURRICULUM-BLUEPRINT.md, story-time/AI-INSTRUCTIONS.md, books/LIBRARY-RULES.md, books/HOW-TO-MAKE-A-BOOK.md).
 // A path is anything like kit/ladder.js, maths/addition.html, tools/ or RULES.md. Placeholders (<slug>, N,
 // section/slug.html, *), web addresses and Kas's project notes (claude/…) are skipped.
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = process.argv.length > 2 ? process.argv.slice(2) : [
-  'RULES.md', 'AI-INSTRUCTIONS.md', 'AGENTS.md', 'README.md', 'ROADMAP.md', 'CURRICULUM-BLUEPRINT.md', 'VOICE.md', 'VOICE-TO-RECORD.md',
+  'RULES.md', 'PAPER-LOOK.md', 'AI-INSTRUCTIONS.md', 'AGENTS.md', 'README.md', 'ROADMAP.md', 'CURRICULUM-BLUEPRINT.md', 'VOICE.md', 'VOICE-TO-RECORD.md',
   'story-time/AI-INSTRUCTIONS.md', 'books/LIBRARY-RULES.md', 'books/HOW-TO-MAKE-A-BOOK.md',
 ];
 // Example names used to show a format, not real files.

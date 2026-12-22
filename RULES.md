@@ -52,29 +52,11 @@ A child who has played one game already knows how every other game starts, shows
 
 ### The paper look 🔒 (Kas, 22 Dec 2026: the default for every app)
 
-Every app looks cut from real paper: premium, minimal, never a white box on a web page. The idea is the same everywhere; the colours, the kind of paper and the main object are the app's own, so the apps belong together without looking alike. The kit is `kit/paper.css`; `kit/paper-kit.html` shows every piece. My Body and Calculator Studio are the examples.
+Every app looks like a beautiful handmade paper book: **pictures are paper cut-outs in layers, words and buttons are card**, on a warm page with plenty of space. Premium and minimal. Never white boxes on a web page. The idea is shared; the colours (pastel or deep), the kind of paper, the main object and the pictures are each app's own, so no two apps look the same.
 
-**The same in every app**
+**Read `PAPER-LOOK.md` before you design or redesign anything.** It has the cut-outs, the layout and sizes, light, colour, movement, the kit's pieces, the steps for redesigning an old app, and the "Is it premium yet?" list. `kit/paper-kit.html` shows it all. My Body is the best example.
 
-1. **Everything is a thing made of paper.** Ask "what would this be if I cut it out of card?" and build that: a calculator with card keys and a window cut into it, a clock with a brass pin, a till with a drawer. Not a box with a border.
-2. **Height says what it does.** Card lying on the page can be picked up or pressed, and a key really goes down. A place cut into the page is waiting for something. Flat on the page is only to look at.
-3. **One light, from the top left.** Every shadow falls down and to the right, soft and warm brown, never grey or black. Card has a thick cut edge.
-4. **Pictures lie loose.** A painted piece has its own cut edge and shadow, with no box round it. A piece that is used leaves its shape behind.
-5. **Two cards and a page.** One strong colour for the question, one light card for what the child handles, and a warm page that is never pure white.
-6. **Colours that mean something never change:** green = right, amber = look here, blue = picked up, pencil dashes = still empty. Never use them just to decorate, and never let colour be the only sign.
-7. **Paper moves like paper:** it lifts, slides, settles, folds. No glow, bounce, glass, shine or neon.
-8. **The texture is felt, not noticed.** Stronger on card, very faint on the page, never over a face or over words so that they are harder to read.
-9. **Lettering:** Lexend, short lines, plenty of space, and strong contrast (4.5:1 or more).
-
-**Each app's own choice**
-
-- its colours: `data-paper="sage | ocean | brick | plum | honey | slate"`, or its own `--paper-*` colours;
-- its paper: `data-weave="linen | squared | smooth"` (squared like a maths book suits number apps);
-- its main object, its layout and its pictures. Don't copy another app's screen.
-
-**Not paper:** the top bar, the grown-ups pages, and real things that must look real (coins, notes, photographs). Those lie on the paper with the same light.
-
-New apps start with it. Older apps move over when they are next worked on (`ROADMAP.md`).
+Not paper: the top bar, the grown-ups pages, and real things that must look real (coins, notes, photographs). New apps start with it. Older apps move over when they are next worked on (`ROADMAP.md`).
 
 ### The shared UI kit 🔒
 
