@@ -159,6 +159,7 @@
     'NCETM-3AS-1':  { code: 'NCETM-3AS-1',  framework: 'NCETM RtP',   band: 'y3',     title: 'Use part-whole bar models and number complements to calculate totals accurately' },
     'DfE-Y3-M-Time':{ code: 'DfE-Y3-M-Time',framework: 'DfE NC',      band: 'y3',     title: 'Tell and write time from analogue and 12-hour digital clocks using am and pm' },
     'DfE-Y3-M-Coin':{ code: 'DfE-Y3-M-Coin',framework: 'DfE NC',      band: 'y3',     title: 'Add and subtract amounts of UK money to give change in practical contexts' },
+    'DfE-Y4-M-Coin':{ code: 'DfE-Y4-M-Coin',framework: 'DfE NC',      band: 'y4',     title: 'Estimate, compare and calculate with money in pounds and pence' },
     'NCETM-4AS-1':  { code: 'NCETM-4AS-1',  framework: 'NCETM RtP',   band: 'y4',     title: 'Solve missing-part and inverse calculation problems using bar models' },
     'DfE-Y4-M-Time':{ code: 'DfE-Y4-M-Time',framework: 'DfE NC',      band: 'y4',     title: 'Convert between 12-hour and 24-hour clocks and solve elapsed-time problems' },
 
@@ -202,6 +203,8 @@
     'KS3-S-Cells':  { code: 'KS3-S-Cells',  framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: cells as the fundamental unit of living organisms; the functions of the cell membrane, cytoplasm, nucleus and mitochondria; specialised cells; cells to tissues to organs to systems to organisms' },
     'KS3-S-Resp':   { code: 'KS3-S-Resp',   framework: 'DfE NC',      band: 'y8',     title: 'KS3 Biology: aerobic and anaerobic respiration in humans, and the word summary of aerobic respiration' },
     'DfE-Y2-S-Grow': { code: 'DfE-Y2-S-Grow', framework: 'DfE NC',   band: 'y2',     title: 'Animals including humans: notice that animals, including humans, have offspring which grow into adults' },
+    'DfE-Y5-M-Coin':{ code: 'DfE-Y5-M-Coin',framework: 'DfE NC',   band: 'y5',     title: 'Use all four operations to solve problems involving money' },
+    'DfE-Y6-M-Coin':{ code: 'DfE-Y6-M-Coin',framework: 'DfE NC',   band: 'y6',     title: 'Solve problems involving the calculation of percentages, and compare prices' },
     'DfE-Y5-S-Age':  { code: 'DfE-Y5-S-Age',  framework: 'DfE NC',   band: 'y5',     title: 'Animals including humans: describe the changes as humans develop to old age' },
     'KS3-S-Blood':  { code: 'KS3-S-Blood',  framework: 'DfE NC',      band: 'y8',     title: 'KS3 Biology (cells and organisation, gas exchange): what blood is made of, and how the heart pumps it to the lungs and the body; the chambers and the double circulation go a little beyond the statutory list, as most KS3 schemes do' },
     'DfE-G-World':  { code: 'DfE-G-World',  framework: 'DfE NC',      band: 'y2',     title: 'Locational Knowledge: name and locate the 7 continents, key world countries and flags' }
@@ -234,10 +237,10 @@
       goal: 'Pre-KS clocks & coins through everyday life skills to KS3 statistics',
       chapters: [
         { activity: 'maths/time-studio.html',  title: 'Time Studio',            range: ['eyfs', 'y5'], live: true },
-        { activity: 'maths/uk-coins.html',     title: 'UK Coins & Shopping',    range: ['eyfs', 'y3'],   live: true },
+        { activity: 'maths/uk-coins.html',     title: 'UK Coins & Shopping',    range: ['eyfs', 'y6'],   live: true },
         { activity: 'maths/patterns.html',     title: 'Patterns',               range: ['eyfs', 'y3'],   live: true },
         { activity: 'maths/tally-charts.html', title: 'Tallies and Bar Charts', range: ['y1', 'y3'],     live: true },
-        { activity: null, title: 'Timetables, Measures & Budgeting', range: ['y4', 'y6'], live: false },
+        { activity: null, title: 'Timetables & Measures', range: ['y4', 'y6'], live: false },
         { activity: null, title: 'Sequences, Graphs & Probability', range: ['y7', 'y9'], live: false }
       ]
     },
@@ -395,7 +398,7 @@
       range: ['eyfs', 'y5'],
       aet: ['aet-indep', 'aet-pfa', 'aet-flex'],
       feedsInto: [],
-      nextChapter: 'Timetables, Measures & Budgeting (Year 4–6)',
+      nextChapter: 'Timetables & Measures (Year 4–6)',
       summary: 'The idea of time first: parts of the day, order, days, how long things take and timers; then digital clocks, planning, 24-hour time and timetables. Clock hands come last and can be switched off (EYFS to DfE Y5 + AET Independence).',
       stages: [
         { id: 'parts', name: 'Parts of the day', skill: 'Parts of the day', band: 'eyfs', ukCode: 'EYFS-M-Time', aet: ['aet-flex'], branch: 'parts', homeTip: 'Say which part of the day it is as you go: “It’s dark. It’s night, so it’s time for bed.”' },
@@ -944,18 +947,36 @@
       pathway: 'maths-measure-data',
       kind: 'ladder',
       stageSource: 'maths/coins-data.js',
-      range: ['eyfs', 'y3'],
+      range: ['eyfs', 'y6'],
       aet: ['aet-indep', 'aet-pfa'],
       feedsInto: [],
-      nextChapter: 'Timetables, Measures & Budgeting (Year 4–6)',
-      summary: 'Practical British money maths from recognising 1p–£2 coins through counting mixed totals, building exact prices in a calm shop tray, and giving simple change (DfE Y1–Y3).',
+      nextChapter: 'Timetables & Measures (Year 4–6)',
+      summary: 'British money for real life: knowing every coin and note, what they are worth, counting, paying, having enough, change, £ and p, budgets, cards and sales (DfE Reception to Year 6).',
       stages: [
-        { id: 'spot-coin',   name: 'Meet UK coins',        skill: 'Recognising UK coins',  band: 'eyfs', ukCode: 'EYFS-M-Coin',  aet: ['aet-indep'], branch: 'coin-id',     homeTip: 'Sort real 1p, 2p, 5p, 10p, 20p, 50p, £1 and £2 coins by colour, size and edges on the table.' },
-        { id: 'count-small', name: 'Count coins to 20p',   skill: 'Counting coins',        band: 'y1',   ukCode: 'DfE-Y1-M-Coin',aet: ['aet-indep'], branch: 'coin-count',  homeTip: 'Always line coins up biggest value first (10p, then 5p, then 2p, then 1p) before counting on.' },
-        { id: 'pay-exact',   name: 'Pay the exact price',  skill: 'Paying exact amounts',  band: 'y1',   ukCode: 'DfE-Y1-M-Coin',aet: ['aet-indep', 'aet-pfa'], branch: 'coin-pay', homeTip: 'Play a 2-minute kitchen shop where snacks cost 12p, 15p or 25p and he puts exact coins on a plate.' },
-        { id: 'count-pound', name: 'Count up to £2',       skill: 'Counting to £2',        band: 'y2',   ukCode: 'DfE-Y2-M-Coin',aet: ['aet-indep'], branch: 'coin-count',  homeTip: 'Show that two 50p coins or five 20p coins make £1 (100p).' },
-        { id: 'pay-pound',   name: 'Shop up to £2',        skill: 'Shopping to £2',        band: 'y2',   ukCode: 'DfE-Y2-M-Coin',aet: ['aet-indep', 'aet-pfa'], branch: 'coin-pay', homeTip: 'Use a £1 coin plus silver coins to build prices like £1.25 or £1.40.' },
-        { id: 'change',      name: 'Give the right change',skill: 'Giving change',         band: 'y3',   ukCode: 'DfE-Y3-M-Coin',aet: ['aet-indep', 'aet-pfa'], branch: 'coin-change', homeTip: 'Count UP from the price to the coin paid (e.g. 35p to 50p: +5p to 40p, +10p to 50p = 15p).' }
+        { id: 'match-coin', name: 'Put the coin in its place', skill: 'Matching coins', band: 'eyfs', ukCode: 'EYFS-M-Coin', aet: ['aet-indep'], branch: 'coin-id', homeTip: 'Trace round real coins on paper, then let him put each coin back on its own outline.' },
+        { id: 'spot-coin', name: 'Find the coin', skill: 'Recognising UK coins', band: 'eyfs', ukCode: 'EYFS-M-Coin', aet: ['aet-indep'], branch: 'coin-id', homeTip: 'Put three real coins on the table and ask: “Can you find the 10p?” Swap one coin each time.' },
+        { id: 'sort-coin', name: 'Sort the coins', skill: 'Sorting coins', band: 'eyfs', ukCode: 'EYFS-M-Coin', aet: ['aet-indep'], branch: 'coin-id', homeTip: 'Tip out a purse and sort it into bowls: copper, silver and gold-edged. Then sort again by round or with corners.' },
+        { id: 'coin-worth', name: 'What is it worth?', skill: 'What coins are worth', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep'], branch: 'coin-value', homeTip: 'Swap one 5p for five real pennies, back and forth, so he sees they are the same money.' },
+        { id: 'which-more', name: 'Which is worth more?', skill: 'Comparing coins', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep'], branch: 'coin-value', homeTip: 'Hold out a 2p and a 5p: “Which one buys more?” The smaller coin wins. Try 10p and 20p next.' },
+        { id: 'coin-heads', name: 'Coins with no number', skill: 'Recognising UK coins', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep'], branch: 'coin-id', homeTip: 'Play heads-up: put coins head side up and guess each one by colour, shape and size before turning it over.' },
+        { id: 'count-same', name: 'Count in 2s, 5s and 10s', skill: 'Counting coins', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep'], branch: 'coin-count', homeTip: 'Drop 2ps, 5ps or 10ps into a jar one at a time and count aloud in 2s, 5s or 10s.' },
+        { id: 'count-small', name: 'Count coins to 20p', skill: 'Counting coins', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep'], branch: 'coin-count', encompasses: ['count-same'], homeTip: 'Always line coins up biggest value first (10p, then 5p, then 2p, then 1p) before counting on.' },
+        { id: 'pay-exact', name: 'Pay the price', skill: 'Paying exact amounts', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-pay', encompasses: ['coin-worth'], homeTip: 'Play a 2-minute kitchen shop where snacks cost up to 20p and he puts the exact coins on a plate.' },
+        { id: 'same-amount', name: 'Make it another way', skill: 'Making the same amount', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep'], branch: 'coin-value', homeTip: 'Make 20p on a plate, then ask: “Can you make 20p another way?” See how many ways you can find.' },
+        { id: 'make-pound', name: 'Make £1', skill: 'Making £1', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep'], branch: 'coin-value', homeTip: 'Put a £1 coin down and build the same money next to it with 50ps, 20ps and 10ps.' },
+        { id: 'count-pound', name: 'Count up to £2', skill: 'Counting to £2', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep'], branch: 'coin-count', encompasses: ['count-small', 'make-pound'], homeTip: 'Empty the change pot together: pounds first, then silver, and count on aloud.' },
+        { id: 'pay-pound', name: 'Shop up to £2', skill: 'Shopping to £2', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-pay', encompasses: ['pay-exact'], homeTip: 'Let him pay for one real thing under £2 with coins, with you beside him and no hurry.' },
+        { id: 'enough', name: 'Have I got enough?', skill: 'Having enough money', band: 'y2', ukCode: 'DfE-Y2-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'In a shop, give him a few coins and point at a price: “Have you got enough for that?”' },
+        { id: 'meet-notes', name: 'Meet the notes', skill: 'Recognising UK notes', band: 'y1', ukCode: 'DfE-Y1-M-Coin', aet: ['aet-indep'], branch: 'coin-id', homeTip: 'Show him a real £5 and £10 note. Look at the colour, the size and the number.' },
+        { id: 'next-pound', name: 'Give the next pound', skill: 'Paying with the next pound', band: 'y3', ukCode: 'DfE-Y3-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'At the till, read the price and ask how many pounds are enough: £3.40 needs £4.' },
+        { id: 'change', name: 'Give the right change', skill: 'Giving change', band: 'y3', ukCode: 'DfE-Y3-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-change', homeTip: 'Count UP from the price to the coin paid (35p to 50p: 5p makes 40p, 10p makes 50p, so 15p).' },
+        { id: 'price-tags', name: 'Read the price tag', skill: 'Reading £ and p', band: 'y4', ukCode: 'DfE-Y4-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-pay', encompasses: ['pay-pound'], homeTip: 'Read shelf labels together: “£2.05: two pounds and five pence”. Look out for the zero.' },
+        { id: 'basket', name: 'Two things in the basket', skill: 'Adding prices', band: 'y4', ukCode: 'DfE-Y4-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'Pick two things in the shop and add the prices before you get to the till. Check the receipt.' },
+        { id: 'change-note', name: 'Change from a note', skill: 'Giving change', band: 'y4', ukCode: 'DfE-Y4-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-change', encompasses: ['change'], homeTip: 'Let him pay with a £5 note and work out the change by counting up while you wait.' },
+        { id: 'budget', name: 'Shop with a budget', skill: 'Keeping to a budget', band: 'y5', ukCode: 'DfE-Y5-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'Give him £5 to choose snacks for a film night. He keeps the running total.' },
+        { id: 'card', name: 'Pay by card', skill: 'Paying by card', band: 'y5', ukCode: 'DfE-Y5-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'When you tap your card, show him the balance in your app before and after.' },
+        { id: 'best-buy', name: 'Which is the better buy?', skill: 'Better value', band: 'y6', ukCode: 'DfE-Y6-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'Compare a single drink with a multipack: what does each one cost?' },
+        { id: 'percent-off', name: 'Money off in a sale', skill: 'Money off', band: 'y6', ukCode: 'DfE-Y6-M-Coin', aet: ['aet-indep', 'aet-pfa'], branch: 'coin-real', homeTip: 'Find a sale sign and work out the new price together. Start with 50% off.' }
       ]
     },
 
@@ -2800,7 +2821,7 @@
   }
 
   var api = {
-    version: 29,
+    version: 30,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
