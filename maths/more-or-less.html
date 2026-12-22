@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-voice="ollie">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -9,14 +9,16 @@
   <script src="../kit/stars.js"></script>
   <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
   <script src="../kit/hub-core.js?v=7"></script>
-  <script src="../kit/kit.js?v=23"></script>
+  <script src="../kit/kit.js?v=24"></script>
   <script src="../kit/curriculum.js?v=32"></script>
   <script src="../kit/guard.js?v=1"></script>
   <script src="../kit/ladder.js?v=7"></script>
+  <script src="../kit/turn.js?v=1"></script>
   <script src="../kit/coach.js?v=8"></script>
   <!-- Made by another AI as "Visual Quantity Sandbox - More or Less"; joined to the hub's stars.js and re-levelled on 15 Nov 2026. -->
   <link rel="stylesheet" href="../kit/nightsky.css?v=2">
   <link rel="stylesheet" href="../kit/topbar.css?v=1">
+  <link rel="stylesheet" href="../kit/turn.css?v=1">
   <style>
     /* More or Less's own look (the trays, the question in the middle, the buttons). The rest is kit/nightsky.css. */
     /* 28 Nov 2026: "The same" (stage 6), the numbers on the groups (stage 7) and the balls fading away */
@@ -774,7 +776,7 @@
         <button type="button" class="sym-btn same-btn" data-sym="=">The same</button>
       </div>
       <button id="nextBtn" type="button">Next &rarr;</button>
-      <button id="turnBtn" type="button" class="big-btn">Your turn &rarr;</button>
+      <button id="turnBtn" type="button" hidden></button><!-- kit/coach.js looks for it; the paper hand took its place (22 Dec 2026) -->
     </div>
 
     <!-- 4. GROWN-UPS BUTTON AND PANEL -->
@@ -808,7 +810,6 @@
       </div>
     </div>
 
-    <div id="finger" class="finger" aria-hidden="true"><div class="finger-dot"></div></div>
   </div>
 
   <script>
@@ -838,7 +839,7 @@
       { id: 'less', name: 'Which has less?', skill: 'Which has less', ask: 'LESS', noJump: true,
         line: 'Now tap the group that has less.', steps: BIG(10) },
       { id: 'lessClose', name: 'Less: close numbers', skill: 'Less: close numbers', ask: 'LESS', same: 'less',
-        line: 'Less, and the two groups are nearly the same. Look carefully!', steps: CLOSE },
+        line: 'The two groups are nearly the same. Look carefully!', steps: CLOSE },
       { id: 'mixed', name: 'More or less?', skill: 'More or less: mixed', ask: 'MIXED', noJump: true,
         line: 'Listen to the question: it can be more or less.',
         steps: [{ max: 10, gap: [3, 5], rows: true, note: 'more or less, a big difference, neat rows' },
@@ -883,7 +884,10 @@
       prevAskMode: 'MORE',
 
       // Current question
-      kind: 'play',              // play | demo
+      kind: 'play',              // play | demo | copy (his first go: the question Ollie just did; no star, nothing recorded)
+      problem: null,             // the question on screen
+      copy: null,                // the question to copy after a demo
+      resume: null,              // the question he was on when he asked Ollie to show him again
       activeStage: 1,
       step: 0,
       askMode: 'MORE',           // 'MORE' | 'LESS' | 'SAME' (which has more, or are they the same?)
@@ -923,6 +927,7 @@
     // The hub frame (cards, banner, pretend finger, demo timing, 👪 panel, voice, Enter/Space): kit/coach.js.
     const coach = Coach.create({
       ladder: () => ladder, stages: STAGES, top: TOP, shell: '.app-shell',
+      turn: { curtain: '#7A62C9', top: '#F8EBCF' },   // the paper stage, in violet: the groups are blue and orange
       words: { items: 'questions', expert: 'More or less expert', expertLine: `You can do all ${TOP} kinds of more or less.` },
       onPause: () => { state.paused = true; },
       onStart: () => startGame(), onTurn: () => yourTurn(), onKeepGoing: () => keepGoing(),
@@ -1066,6 +1071,8 @@
       });
     }
 
+    // Ollie's recordings for this app (tools/voice-lines/more-or-less.json); the lines every app shares load by themselves.
+    if (window.Kit && Kit.loadVoicePack) Kit.loadVoicePack('more-or-less/audio');
     // The hub's one voice, through the coach.
     function speakOut(text, force) { coach.say(text, force); }
 
@@ -1115,6 +1122,7 @@
 
     function applyProblem(p) {
       state.kind = p.kind;
+      state.problem = p;
       state.activeStage = p.stage;
       state.step = p.step;
       state.askMode = p.askMode;
@@ -1438,7 +1446,6 @@ function getSphereColorClass(side, index) {
       state.roundRightColor = SPHERE_PALETTE[(state.roundColorSeed + 2) % SPHERE_PALETTE.length];
 
       document.getElementById('nextBtn').classList.remove('visible');
-      document.getElementById('turnBtn').classList.remove('visible');
       document.getElementById('leftTray').classList.remove('tried-wrong');
       document.getElementById('rightTray').classList.remove('tried-wrong');
 
@@ -1488,6 +1495,14 @@ function sayQuestion() {
     function startNewRound() {
       clearTimers();
       hideBanner();
+      if (state.resume) {   // he asked to see it again: back to the question he was on (the ladder is told he had help)
+        const r = state.resume;
+        state.resume = null;
+        plan = r.plan;
+        beginProblem(r.problem);
+        state.idlePrompted = true;
+        return;
+      }
       const p = ladder.next();
       if (p.card === 'end') { endSitting(); return; }
       if (p.card === 'expert') { showEndCard('expert'); return; }
@@ -1500,6 +1515,7 @@ function beginProblem(problem) {
       state.paused = false;
       hideBanner();
       setupRound(problem);
+      showAgainButton(true);
       if (plan && plan.challenge) {
         showBanner('note', '⬆️ Challenge!', 'A tricky one – give it a go.');
         speakOut('A challenge! Give it a go.');
@@ -1600,6 +1616,14 @@ function beginProblem(problem) {
         return;
       }
 
+      // His copy of the question Ollie did, then his own questions. No star, and the ladder isn't told.
+      if (state.kind === 'copy') {
+        playSuccessFanfare();
+        document.getElementById('nextBtn').classList.add('visible');
+        state.autoNextTimer = setTimeout(() => { if (state.solved) startNewRound(); }, RULES.autoNextMs);
+        return;
+      }
+
       // One star call per question: right first time -> Stars.win (a miss was already sent by noteMistake)
       const cleanFirstTry = !state.hadErrorThisRound;
       const gRes = coach.guard ? coach.guard.finishItem(cleanFirstTry) : { ms: null, impulsive: false };
@@ -1637,7 +1661,7 @@ function beginProblem(problem) {
     // The first mistake in a question: no star for this one (the hub's grown-ups page sees which kind was hard).
 function noteMistake(slot) {
       state.misses++;
-      if (state.kind === 'demo' || state.hadErrorThisRound) return;
+      if (state.kind !== 'play' || state.hadErrorThisRound) return;
       state.hadErrorThisRound = true;
       const bias = coach.guard ? coach.guard.recordMiss(slot || 'choice') : null;
       Stars.miss(STAGES[state.activeStage].skill, coach.metaFor(state.activeStage, {
@@ -1713,9 +1737,8 @@ function handleTrayChoice(side, fromDemo) {
 
       if (side === winner) {
         const chosenCount = side === 'left' ? l : r;
-        const otherCount = side === 'left' ? r : l;
         const word = state.askMode === 'LESS' ? 'less' : 'more';
-        if (!fromDemo) speakOut(`${chosenCount} is ${word} than ${otherCount}`);
+        if (!fromDemo) speakOut(`${CAP(NUM[chosenCount])} is ${word}.`);
         completeRoundSuccess(side);
       } else {
         triggerGentleRetry(trayEl, side);
@@ -1733,7 +1756,7 @@ function handleTrayChoice(side, fromDemo) {
       }
       const btnEl = document.querySelector('#samePad .sym-btn');
       if (state.countLeft === state.countRight) {
-        if (!fromDemo) speakOut(`${state.countLeft} and ${state.countRight} are the same`);
+        if (!fromDemo) speakOut('They are the same.');
         completeRoundSuccess('both');
       } else {
         triggerGentleRetry(btnEl, 'same');
@@ -2040,12 +2063,28 @@ function closeGrownups() { coach.closePanel(); }
       startNewRound();
     }
 
-function yourTurn() {
+    // He has taken the hand: his first go is the very question Ollie just did.
+    function yourTurn() {
       ensureAudio();
-      document.getElementById('turnBtn').classList.remove('visible');
       hideBanner();
       state.paused = false;
-      startNewRound();
+      const p = state.copy;
+      state.copy = null;
+      if (!p) { startNewRound(); return; }
+      setupRound({ ...p, kind: 'copy' });
+      showAgainButton(true);
+    }
+
+    // Ollie waits in the corner of a question: tap him to see it again, then carry on with the same question.
+    let againBtn = null;
+    function showAgainButton(on) {
+      if (!againBtn) againBtn = coach.turn.againButton(document.querySelector('.app-shell'), showMeAgain);
+      againBtn.hidden = !on;
+    }
+    function showMeAgain() {
+      if (state.paused || demo.running || state.solved) return;
+      if (state.kind === 'play') state.resume = { problem: state.problem, plan };
+      runDemo(state.activeStage, false, null);
     }
 
     function keepGoing() {
@@ -2080,9 +2119,10 @@ function fillNewKindCard(stage, mode) { coach.kindCard(stage, mode); }
       updateGrownupsUI();
       if (!state.started) return;
       stopDemo();
+      state.copy = null;
+      state.resume = null;
       hideAllCards();
       hideBanner();
-      document.getElementById('turnBtn').classList.remove('visible');
       state.paused = false;
       startNewRound();
     }
@@ -2117,8 +2157,14 @@ function fillNewKindCard(stage, mode) { coach.kindCard(stage, mode); }
       more: { ask: 'MORE', l: 2, r: 6 }, less: { ask: 'LESS', l: 3, r: 7 }, mixed: { ask: 'LESS', l: 8, r: 5 },
       same: { ask: 'SAME', l: 4, r: 4 }, numbers: { ask: 'MORE', l: 7, r: 4 }
     };
+    const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen',
+      'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+    const CAP = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+    const tell = (text, tok) => coach.tell(text, tok);
     const demoStage = (n) => (STAGES[n].same ? ladder.num(STAGES[n].same) : n);
 
+    // Ollie does one on the paper stage (kit/turn.js). He only ever talks about himself, so nothing he says sounds
+    // like something the child has to do. Changed a line? See VOICE.md.
     async function runDemo(stage, isNew, p) {
       stopDemo();
       const tok = demo.token;
@@ -2128,72 +2174,60 @@ function fillNewKindCard(stage, mode) { coach.kindCard(stage, mode); }
       closeGrownups();
       hideBanner();
       clearTimers();
-      document.getElementById('turnBtn').classList.remove('visible');
+      showAgainButton(false);
 
       // 1. The big card: "New kind of puzzle!" (or "Let's watch it again")
-      fillNewKindCard(stage, isNew ? (p && p.card === 'challenge' ? 'challenge' : 'new') : 'again');
-      showCard('newKindCard');
-      speakOut(isNew ? `New kind of puzzle! ${STAGES[stage].line} Watch me first.` : 'Let’s watch how to do it again.');
-      await demoWait(isNew ? 4600 : 3000, tok);
-      hideCard('newKindCard');
-
-      // 2. The demo's own question, in neat rows, with a banner that says it is a demo
-      const ds = demoStage(stage), id = STAGES[ds].id, d = DEMO_PAIRS[id];
-      setupRound(makeProblem(ds, 0, d));
-      showBanner('watch', '\u{1F440} Watch me – this is a demo', 'You don’t need to press anything yet.');
-      const home = arenaToShell(state.reactorCenter.x, state.reactorCenter.y + state.reactorCenter.r + 30);
-      showFinger(home.x, home.y);
-      await demoWait(1500, tok);
-
-      const pill = document.getElementById('promptPill');
-      const q = d.ask === 'SAME' ? 'Which one has more? Or are they the same?' : `Which one has ${d.ask.toLowerCase()}?`;
-      await demoPoint(pill, tok, q);
-      await demoWait(d.ask === 'SAME' ? 2600 : 1700, tok);
-
-      // Look at both groups (or read their numbers), then answer
-      const look = id === 'numbers'
-        ? [[document.getElementById('leftNumeral'), d.l], [document.getElementById('rightNumeral'), d.r]]
-        : null;
-      if (look) {
-        await demoPoint(look[0][0], tok, String(d.l)); await demoWait(1100, tok);
-        await demoPoint(look[1][0], tok, String(d.r)); await demoWait(1100, tok);
-      } else {
-        await fingerTo(() => trayCenterInShell('left'), 700, tok);
-        pulseEl(trayEl('left')); speakOut(String(d.l));
-        await demoWait(1100, tok);
-        await fingerTo(() => trayCenterInShell('right'), 700, tok);
-        pulseEl(trayEl('right')); speakOut(String(d.r));
-        await demoWait(1100, tok);
+      if (p) {
+        fillNewKindCard(stage, isNew ? (p.card === 'challenge' ? 'challenge' : 'new') : 'again');
+        showCard('newKindCard');
+        if (isNew) await tell('Here’s a new puzzle.', tok);
+        await demoWait(isNew ? 900 : 2200, tok);
       }
+
+      // 2. The curtains close, the question is laid out behind them in neat rows, and they open on Ollie's stage
+      await coach.stageIn(tok);
+      const ds = demoStage(stage), id = STAGES[ds].id, d = DEMO_PAIRS[id];
+      const problem = makeProblem(ds, 0, d);
+      setupRound(problem);
+      await coach.stageOpen(3, tok, !isNew);
+      const done = () => coach.bead();
+
+      await demoPoint(document.getElementById('promptPill'), tok);
+      await tell(d.ask === 'SAME' ? 'I look at both groups.' : `I look for ${d.ask.toLowerCase()}.`, tok);
+
+      // He looks at both groups (or reads their numbers)...
+      for (const [side, n] of [['left', d.l], ['right', d.r]]) {
+        if (id === 'numbers') await demoPoint(document.getElementById(side + 'Numeral'), tok);
+        else { await fingerTo(() => trayCenterInShell(side), 700, tok); pulseEl(trayEl(side)); }
+        await tell(`${CAP(NUM[n])} here.`, tok);
+      }
+      done();
+
+      // ...and taps his answer
       if (d.ask === 'SAME') {
-        speakOut(`${d.l} and ${d.r}. Neither has more: they are the same!`);
-        await demoWait(2800, tok);
+        await tell('They are the same.', tok); done();
         const btn = document.querySelector('#samePad .sym-btn');
-        await fingerTo(() => elCenterInShell(btn), 700, tok);
+        await fingerTo(() => { const c = elCenterInShell(btn); return { x: c.x, y: c.y + 12 }; }, 700, tok);
         btn.classList.add('key-show');
         await press(tok);
         handleSameChoice(true);
         await demoWait(250, tok);
         btn.classList.remove('key-show');
-        await demoWait(3200, tok);
       } else {
         const more = d.ask === 'MORE';
         const answer = (more ? d.l > d.r : d.l < d.r) ? 'left' : 'right';
-        const big = Math.max(d.l, d.r), small = Math.min(d.l, d.r);
-        speakOut(more ? `This one has more. ${big} is more than ${small}.` : `This one has less. ${small} is less than ${big}.`);
+        await tell(`${CAP(NUM[answer === 'left' ? d.l : d.r])} is ${more ? 'more' : 'less'}.`, tok); done();
         await fingerTo(() => trayCenterInShell(answer), 700, tok);
         await press(tok);
         handleTrayChoice(answer, true);
-        await demoWait(3600, tok);
       }
+      done();
+      await demoWait(2600, tok);
 
-      // 3. Your turn (he has now been shown this kind)
-      hideFinger();
+      // 3. The curtains close and the hand goes to the child (he has now been shown this kind)
       if (demo.plan) { ladder.shown(demo.plan); demo.plan = null; }
-      demo.running = false;
-      showBanner('turn', 'That’s how you do it. Now it’s your turn!');
-      speakOut('Now it’s your turn!');
-      document.getElementById('turnBtn').classList.add('visible');
+      state.copy = problem;
+      await coach.handOver(tok);   // calls yourTurn() when he takes the hand
     }
 
     /********************************************************************

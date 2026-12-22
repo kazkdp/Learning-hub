@@ -1,12 +1,12 @@
 # Library pictures: what to paint now
 
-For ChatGPT (Codex), or any AI that paints for the Library. **This file is always the current request.** The words and the picture list for each book are in its `books/<slug>/story.json`.
+For ChatGPT, Antigravity, or any AI that paints for the Library. **This file is always the current request.** The words and the picture list for each book are in its `books/<slug>/story.json`.
 
 ## What you may touch
 
-- Read this repository, branch `claude/project-thread-v3gvan` (or `main`, once this file is there). **Change nothing in it.** Never push, and never open a pull request.
+- Read this repository, branch `main`. **Change nothing in it.** Don't change a word of any story, and don't make sound, `book.json` or web pages: Claude does all of that. Never push, and never open a pull request.
 - Give the pictures back as one zip for each book, `<slug>.zip`, for Kas to download. Inside: `characters.png`, `cover.png`, `p01.png`, `p02.png` and so on.
-- Paint with your built-in image generation. Don't draw the pictures with code, and don't use an API key. If you can't make images here, stop and say so. Don't make a stand-in.
+- Paint with your built-in image generation (in Antigravity, Nano Banana). Don't draw the pictures with code, and don't use an API key. If you can't make images here, stop and say so. Don't make a stand-in.
 
 ## How to paint a book
 
@@ -14,6 +14,12 @@ For ChatGPT (Codex), or any AI that paints for the Library. **This file is alway
 2. **Paint `characters.png` first:** everyone in the book, standing side by side on plain cream, whole bodies, in the clothes they wear all the way through. **Show it to Kas and wait for a yes.** For Pip, use the pictures in `books/pips-little-red-mitten/art/` instead and skip this step.
 3. **Then paint one page at a time**, giving `characters.png` as the reference every time, and the last page you painted as well when it is the same place.
 4. **Look at each picture next to its words before going on.** Paint it again if anything is wrong: the number of things, a colour, clothes, someone's size, an extra finger or paw, or anything the words don't say.
+
+## Mistakes to avoid (they happened in the first book)
+
+- The words said "coat" and the picture showed a jumper. Paint only what the words and the picture list say.
+- The mitten was bigger on page 1 than on page 2. Everything keeps the same size, beside Pip, on every page.
+- The words said "fingers" and the mittens hid them. If the words name it, the child must be able to see it.
 
 ## Every picture
 

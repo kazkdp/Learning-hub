@@ -56,6 +56,8 @@
   const BRAIN = '#D9A29A', BRAIN_LINE = '#A8675F';
   const squiggles = (list) => list.map((d) => '<path d="' + d + '" fill="none" stroke="' + BRAIN_LINE + '" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>').join('');
   const brainFront = () => {
+    const C = (window.BodyCutouts || {}).brainFront;
+    if (C && C.src) { const w = 72, h = w * C.px[1] / C.px[0]; return '<image href="' + C.src + '" x="' + (250 - w / 2) + '" y="' + (42 - h / 2) + '" width="' + w + '" height="' + h + '"/>'; }
     const half = '<path d="M250 17c-10-7-26-4-31 5-10 1-16 11-13 20-5 9 0 20 10 22 7 7 24 8 34 1z" fill="' + BRAIN + '" stroke="' + BRAIN_LINE + '" stroke-width="2.4" stroke-linejoin="round"/>' +
       squiggles(['M240 24c-7-2-10 3-8 8', 'M221 29c6-1 10 3 9 8', 'M212 46c5-4 11-2 12 4', 'M241 41c-6 1-8 6-5 11', 'M224 58c4-4 9-4 12 0']);
     return half + '<g transform="translate(500 0) scale(-1 1)">' + half + '</g>';
@@ -87,8 +89,13 @@
   const SIDE_EYE = (T) => organ('eye', '<path d="M350 142 Q366 124 390 138 Q378 160 354 154 Z" fill="#FFFDF8" ' + ink3(T) + '/><path d="M355 137c7 0 11 5 11 11 0 5-3 8-8 8-6-5-7-13-3-19z" fill="#6E4A2E"/><path d="M355 142c3 0 5 3 5 6 0 2-1 4-4 4-2-3-2-7-1-10z" fill="#241c18"/><path d="M344 122 Q364 106 392 120" fill="none" stroke="#8b6b52" stroke-width="5" stroke-linecap="round"/>');
   const SIDE_HEAD = (T) => '<path d="M586 372 C 580 330 584 306 594 280 C 626 190 606 86 536 44 C 478 12 392 20 358 74 C 344 98 344 118 344 140 C 342 158 326 178 316 196 C 313 203 322 207 334 208 C 338 214 332 220 330 226 C 334 230 334 234 330 240 C 332 248 340 250 340 262 C 340 284 352 294 374 294 C 398 294 420 290 436 290 C 446 316 444 346 440 372 Z" fill="' + T.skin + '" ' + ink3(T) + '/>' +
     '<path d="M494 150c20-10 40 4 38 26-2 24-20 26-24 44-4 12-20 10-20-4" fill="' + T.shade + '" ' + ink3(T) + '/>';               // the ear
-  A.headSide = (T) => SIDE_HEAD(T) + SIDE_EYE(T);
+  // The painted head (art/head-side.webp). The view draws itself, because the apple is laid beside the head here.
+  const SIDE = (window.BodyPlates || {}).eyeBrain;
+  if (SIDE) delete window.BodyPlates.eyeBrain;
+  const sideHead = (x) => '<svg x="' + x + '" y="0" width="' + (640 - x) + '" height="372" viewBox="' + x + ' 0 ' + (640 - x) + ' 372"><image href="' + SIDE.src + '" x="0" y="0" width="640" height="372" preserveAspectRatio="none"/></svg>';
+  A.headSide = (T) => SIDE ? sideHead(300) : SIDE_HEAD(T) + SIDE_EYE(T);
   function drawEyeBrain(T) {
+    if (SIDE) return sideHead(0) + organ('apple', A.propSvg('apple', 58, 106, 118));
     let s = SIDE_HEAD(T);
     s += '<g class="nerve">' + K.line([[384, 148], [416, 150], [440, 128], [452, 106]], 7, '#C99A2E') + K.line([[384, 148], [416, 150], [440, 128], [452, 106]], 3.5, '#EBCB74') + '</g>';
     s += organ('brain', '<g transform="translate(388 28) scale(1.06)">' + brainSide + '</g>') + SIDE_EYE(T);

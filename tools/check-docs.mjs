@@ -11,8 +11,13 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = process.argv.length > 2 ? process.argv.slice(2) : [
+<<<<<<< HEAD
   'RULES.md', 'AI-INSTRUCTIONS.md', 'AGENTS.md', 'README.md', 'ROADMAP.md', 'CURRICULUM-BLUEPRINT.md',
   'story-time/AI-INSTRUCTIONS.md', 'books/LIBRARY-RULES.md', 'books/HOW-TO-MAKE-A-BOOK.md',
+=======
+  'RULES.md', 'AI-INSTRUCTIONS.md', 'AGENTS.md', 'README.md', 'ROADMAP.md', 'CURRICULUM-BLUEPRINT.md', 'VOICE.md', 'VOICE-TO-RECORD.md',
+  'story-time/AI-INSTRUCTIONS.md', 'books/LIBRARY-RULES.md',
+>>>>>>> origin/main
 ];
 // Example names used to show a format, not real files.
 const EXAMPLES = new Set(['section/slug.html', 'section/page.html', 'maths/telling-the-time.html', 'maths/flags.html',
