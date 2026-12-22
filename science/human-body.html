@@ -436,6 +436,39 @@
   .th-life .life-track { width: 100%; max-width: none; }
   body[data-calm="true"] .cause-heart .paper-pic { animation: none; }
   @media (prefers-reduced-motion: reduce) { .cause-heart .paper-pic { animation: none; } }
+  /* the daily "Remember" round: a small line above the question, one dot for each question */
+  .remember { margin: 0; display: flex; align-items: center; gap: 10px; align-self: stretch; padding: 0 0 8px; border-bottom: 2px dashed #DCCDAE; font-size: 1rem; color: #5D5346; }
+  .remember[hidden] { display: none; }
+  .remember b { color: #8A5A08; }
+  .remember-dots { margin-left: auto; display: flex; gap: 7px; }
+  .remember-dots i { width: 13px; height: 13px; border-radius: 50%; box-sizing: border-box; border: 2px solid #B49B69; }
+  .remember-dots i.is-now { background: #F1D9A6; }
+  .remember-dots i.is-done { background: #B07A1E; border-color: #B07A1E; }
+  /* the front page figure gains a layer for each finished chapter */
+  .home-new { margin: 0; font-size: 1.15rem; font-weight: 600; color: #5D5346; }
+  .home-new[hidden] { display: none; }
+  .mem { cursor: pointer; outline: none; }
+  .mem image { filter: drop-shadow(1px 2px 1.5px rgba(80, 55, 30, .35)); }
+  .mem:focus-visible image { filter: drop-shadow(0 0 5px #1E4E8C); }
+  .mem.is-new { animation: memLand 1.1s cubic-bezier(.25, .7, .3, 1) .5s both; transform-origin: 50% 50%; transform-box: fill-box; }
+  @keyframes memLand { from { opacity: 0; transform: translateY(-46px) scale(1.18); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+  body[data-calm="true"] .mem.is-new { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .mem.is-new { animation: none; } }
+  .home-back { position: fixed; right: 22px; bottom: 20px; z-index: 900; }
+  .home-back::before { display: none !important; }
+  @media (max-aspect-ratio: 1/1) {   /* an iPad held upright: the body on top, Carry on under it */
+    body.is-home:not(.is-picking) .home { grid-template-columns: 1fr; justify-items: center; row-gap: 14px; align-content: start; padding-bottom: 24px; }
+    body.is-home:not(.is-picking) .home-pic { height: calc(100dvh - var(--bar-h, 64px) - 330px); min-height: 300px; width: 100%; }
+    body.is-home:not(.is-picking) .home-words { width: min(100%, 520px); gap: 14px; }
+  }
+  body.is-watching .home, body.is-watching .home-only { visibility: hidden; }
+  .remember { width: 100%; }
+  .look-row { pointer-events: auto; width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); align-items: center; }
+  .answer-card.look-pic.lh-btn { width: 100%; height: min(100%, 340px); max-width: none; min-width: 0; padding: 14px 8px 10px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .look-pic .card-pic { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .look-pic .card-pic .paper-pic { width: 100%; height: 100%; max-width: 100%; object-fit: contain; }
+  .look-pic .card-word { visibility: hidden; }
+  .look-pic.is-right .card-word { visibility: visible; }
 </style>
 <link rel="stylesheet" href="human-body/paper.css?v=2">
 </head>
@@ -487,12 +520,13 @@
 
 <div class="app-shell">
   <span class="sr-only" id="chapterTitle"></span>
-  <div class="prompt play-only" aria-live="polite"><span id="promptPic" hidden></span><div class="prompt-words"><p id="learnLine" class="learn-line" hidden></p><h2 id="promptText"></h2></div></div>
+  <div class="prompt play-only" aria-live="polite"><span id="promptPic" hidden></span><div class="prompt-words"><p id="remember" class="remember" hidden><b>Remember</b><span id="rememberWhat"></span><span id="rememberDots" class="remember-dots" aria-hidden="true"></span></p><p id="learnLine" class="learn-line" hidden></p><h2 id="promptText"></h2></div></div>
   <div id="figure" aria-label="The body"></div>
   <div id="cards" class="cards play-only"></div>
   <section class="home home-only" aria-label="My Body chapters">
-    <div class="home-pic" id="homePic" aria-hidden="true"></div>
+    <div class="home-pic" id="homePic"></div>
     <div class="home-words"><h1 class="home-title">My Body</h1>
+    <p class="home-new" id="homeNew" hidden></p>
     <a class="carry-on" id="carryOn" href="?ch=outside"></a>
     <button type="button" class="topic-btn" id="topicBtn" aria-expanded="false" aria-controls="chapterList" hidden>Pick a topic</button></div>
     <div class="chapter-list" id="chapterList" hidden></div>
@@ -504,6 +538,7 @@
     <button type="button" id="sceneBtn" class="scene-btn" hidden>Watch again</button>
   </div>
   <div id="theatre" aria-label="The body shows you"></div>
+  <button type="button" id="homeBack" class="scene-btn home-back" hidden>Back</button>
 
   <div id="startCard" class="overlay play-only" role="dialog" aria-label="Start">
     <div class="card">
@@ -563,13 +598,14 @@
 <script src="human-body/ch-senses.js?v=4"></script>
 <script src="human-body/ch-cells.js?v=3"></script>
 <script src="human-body/ch-body.js?v=2"></script>
-<script src="human-body/route.js?v=1"></script>
+<script src="human-body/route.js?v=2"></script>
 <script src="human-body/scenes.js?v=8"></script>
 <script src="human-body/scenes-y34.js?v=1"></script>
 <script src="human-body/scenes-y56.js?v=2"></script>
 <script src="human-body/theatre.js?v=10"></script>
 <script src="human-body/games.js?v=2"></script>
 <script src="human-body/paper.js?v=1"></script>
-<script src="human-body/game.js?v=17"></script>
+<script src="human-body/remembers.js?v=1"></script>
+<script src="human-body/game.js?v=18"></script>
 </body>
 </html>
