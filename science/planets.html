@@ -634,10 +634,10 @@
     <section class="stage-card welcome-card hidden" id="endScreen">
       <div class="ollie-box" id="ollieEnd" aria-hidden="true"></div>
       <h2>That’s 10 space cards! 🎉</h2>
-      <p class="welcome-sub">Great exploring. Have a rest, look around the Solar System, or play another 10 cards.</p>
+      <p class="welcome-sub">Great exploring. Shall we keep going?</p>
       <div class="cta-row">
-        <button type="button" class="btn-primary" id="btnKeepGoing">Keep going</button>
-        <button type="button" class="btn-secondary" id="btnEndExplore">🔭 Explore space</button>
+        <a class="btn-secondary" href="../index.html">🏠 Home</a>
+        <button type="button" class="btn-primary" id="btnKeepGoing">Next</button>
       </div>
     </section>
   </main>
@@ -682,7 +682,7 @@
   <script src="../kit/stars.js"></script>
   <script>window.Stars = window.Stars || { win:function(){ return false; }, miss:function(){}, done:function(){}, save:function(){}, load:function(){ return null; }, total:function(){ return 0; } };</script>
   <script src="../kit/hub-core.js?v=7"></script>
-  <script src="../kit/kit.js?v=25"></script>
+  <script src="../kit/kit.js?v=26"></script>
   <script src="../kit/curriculum.js?v=37"></script>
   <script src="../kit/guard.js?v=1"></script>
   <script src="../kit/ladder.js?v=7"></script>
@@ -1082,7 +1082,6 @@
         deck.newSitting();
         nextCard();
       });
-      el('btnEndExplore').addEventListener('click', function () { startExplore(0); });
 
       el('btnSound').addEventListener('click', function () {
         soundOn = !soundOn;

@@ -1570,11 +1570,11 @@
     try { Stars.done({ kind: 'sitting', fullSitting: true, targetSitting: sitTarget }); } catch (e) {}
     const n = sittingBuilt.length;
     $('endTitle').textContent = `That’s ${n} sentence${n === 1 ? '' : 's'}!`;
-    $('endLine').textContent = 'Have a rest, or keep going.';
+    $('endLine').textContent = 'Shall we keep going?';
     $('builtList').innerHTML = sittingBuilt.map((b, i) => `<button type="button" data-b="${i}"><span>${esc(b.t)}</span>${SPEAK}</button>`).join('');
     show('endCard');
     owlAct('end', 'dance', 2600);
-    talk(`That’s ${n} sentence${n === 1 ? '' : 's'}! Have a rest, or keep going.`, { who: owlHost('end') });
+    talk(`That’s ${n} sentence${n === 1 ? '' : 's'}! Shall we keep going?`, { who: owlHost('end') });
     ladder.newSitting();
     freeDone = false;
   }
@@ -1713,7 +1713,6 @@
     $('meetNext').addEventListener('click', meetNext);
     $('meetTaps').addEventListener('click', (e) => { const b = e.target.closest('[data-who]'); if (b) meetTap(b.dataset.who); });
     $('meetHear').addEventListener('click', () => { stopTalk(); talk(meet.say); });
-    $('endFree').addEventListener('click', () => { hide('endCard'); stopTalk(); sittingBuilt = []; startFree(false); });
     $('watchBtn').addEventListener('click', startDemoFromCard);
     $('keepBtn').addEventListener('click', () => { hide('endCard'); stopTalk(); sittingBuilt = []; nextPuzzle(); });
     $('builtList').addEventListener('click', (e) => { const b = e.target.closest('[data-b]'); if (b) { stopTalk(); talk(sittingBuilt[Number(b.dataset.b)] ? sittingBuilt[Number(b.dataset.b)].t : b.textContent); } });

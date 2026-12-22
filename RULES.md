@@ -20,15 +20,15 @@ Built for autistic and SEND learners: Kas's son first (10, Chromebook), then his
 A child who has played one game already knows how every other game starts, shows, helps, rewards and ends.
 
 1. **Top bar.** One bar, the same in every game (`kit/topbar.css`, 20 Dec 2026): 🏠 Home, the section, the game's name with a short stage line under it ("Stage 4 of 12: One more"), 🔔 Sound, 👪 Grown-ups, then ⭐ and the gold charge bar (added by `kit/stars.js`). Nothing else goes in the bar (no story numbers, menus or extra buttons), and nothing else is fixed to the top of the screen.
-2. **The same flow.** Start card → for a new kind of puzzle, the New-kind card and a Watch-me demo → one item at a time → at the end of a sitting, `Stars.done()` and the end card → Keep going.
+2. **The same flow.** Start card → for a new kind of puzzle, the New-kind card and a Watch-me demo → one item at a time → at the end of a sitting, `Stars.done()` and the end card → Home or Next.
 3. **The same words.** Copy these exactly:
    - Start card: one big **Start** button (it also lets sound and voice play).
    - New kind: **✨ New kind of puzzle!**, the stage name, one line saying what's new, then "Stage N of *[number of stages]*. Watch me do the first one."
    - Demo banner: **👀 Watch me – this is a demo** / "You don't need to press anything yet".
    - After the demo: "That's how you do it. Now it's your turn!" and a big **Your turn →** button.
    - Harder version of a kind already learned: **⬆️ Next stage!** and one line saying what's new.
-   - End of sitting: "That's *[N] [sums / questions / sentences]*! 🎉 Have a rest, or keep going." with **Keep going**.
-   - Top of the game: one "*[Name]* expert! 🏆" card, then it carries on.
+   - End of sitting: "That's *[N] [sums / questions / sentences]*! 🎉 Shall we keep going?" with two buttons, **🏠 Home** and **Next**, and no others 🔒 (Kas, 22 Dec 2026).
+   - Top of the game: one "*[Name]* expert! 🏆" card with the same question and the same two buttons.
 4. **The same feedback.** Right first time: the hub's star or charge flies and chimes (no fanfare of the game's own when the hub plays one). Wrong: a soft sound, a small wobble, and the wrong choice greys out. No buzzer, no "Wrong!", no red crosses.
 5. **The same help** (§6).
 6. **The same grown-ups button 👪** in a corner away from the play area. It opens only with a press-and-hold of about a second (`data-grownups`), so a child can't change his stage with one tap (22 Nov 2026: that is how Addition's stage 5 was reached). Contents in §10.

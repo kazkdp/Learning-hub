@@ -9,7 +9,7 @@
     [/^".+" is a doing word\. Find what describes the .+\.$/, 'That is a doing word. Find the describing word.'],
     [/^".+" is a helper word\. Find what describes the .+\.$/, 'That is a helper word. Find the describing word.'],
     [/^Yes, ".+"! One more to find\.$/, 'Yes! One more to find.'],
-    [/^That’s \d+ puzzles?! Have a rest, or keep going\.$/, 'Have a rest, or keep going.'],
+    [/^That’s \d+ puzzles?! Shall we keep going\?$/, 'Shall we keep going?'],
     [/^Fill the highlighted box: Where.*$/, 'Now where is it?'],
     // typing his own sentence
     [/^(?:Almost!|Great word!) Check the spelling.*$/, 'Almost! Check the spelling.'],

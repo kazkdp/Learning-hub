@@ -335,7 +335,7 @@
 <script src="../kit/stars.js"></script>
 <script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
 <script src="../kit/hub-core.js?v=7"></script>
-<script src="../kit/kit.js?v=25"></script>
+<script src="../kit/kit.js?v=26"></script>
 <script src="../kit/curriculum.js?v=37"></script>
 <script src="../kit/ladder.js?v=7"></script>
 <script src="../kit/guard.js?v=1"></script>
@@ -444,14 +444,12 @@
       setMode('end');
       const sum = deck.summary();
       $('#cardTitle').textContent = `That's ${SITTING_LEN} nature cards! 🎉`;
-      $('#cardBody').textContent = `You know ${sum.known} of ${CARDS.length} cards so far. Have a rest, or keep going.`;
+      $('#cardBody').textContent = `You know ${sum.known} of ${CARDS.length} cards so far. Shall we keep going?`;
       $('#cardActions').innerHTML = `
-        <button type="button" class="btn-primary" id="keepGoingBtn">Keep going</button>
-        <button type="button" class="btn-secondary" id="backExploreBtn">📖 Explore cards</button>
-        <a class="btn-secondary" href="../my-stars.html">⭐ My Stars</a>
+        <a class="btn-secondary" href="../index.html">🏠 Home</a>
+        <button type="button" class="btn-primary" id="keepGoingBtn">Next</button>
       `;
       $('#keepGoingBtn').addEventListener('click', () => { deck.newSitting(); nextQuizCard(); });
-      $('#backExploreBtn').addEventListener('click', () => renderExplore());
       say("That's ten nature cards! Well done.");
       return;
     }

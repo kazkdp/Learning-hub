@@ -27,7 +27,7 @@
     onStart: () => { S.started = true; coach.hideAllCards(); next(); },
     onTurn: () => yourTurn(),
     turn: { curtain: '#3B6FA8', top: '#F8EBCF' },   // the paper stage, in this shop's blue
-    onKeepGoing: () => { coach.hideAllCards(); S.bought = []; S.trip = null; ladder.trip.leave(); next(); },
+    onKeepGoing: () => { coach.hideAllCards(); if (S.shopNext) { S.shopNext = false; startTrip(); return; } S.bought = []; S.trip = null; ladder.trip.leave(); next(); },
     canNext: () => S.solved && !S.paused && !coach.demo.running,
     onNext: () => { clearTimeout(S.timer); next(); },
     onRestart: () => { if (S.started) { coach.stopDemo(); coach.hideAllCards(); S.back = null; S.trip = null; next(); } },
@@ -337,9 +337,7 @@
     const t = S.trip; S.trip = null; S.paused = true;
     ladder.trip.result(t.plan, t.clean, { support: t.clean ? 'none' : 'assisted' });
     Stars.done({ kind: 'sitting', fullSitting: true, targetSitting: t.parts.filter((p) => !p.free).length });
-    coach.updatePanel(); coach.endCard('sitting');
-    $('endTitle').textContent = 'You did the shopping!'; $('endLine').textContent = 'You found it, paid for it and brought it home.';
-    say('You did the shopping!'); endExtras('Your shopping');
+    coach.updatePanel(); coach.endCard('sitting', 'You did the shopping!'); endExtras('Your shopping');
   }
   // what one finished puzzle does to the levels: a trip waits until it is over
   function settle(clean, how) {
@@ -717,8 +715,7 @@
 
   /* ---------- the end of a sitting: what he bought ---------- */
   function endExtras(words) {
-    const open = ladder.trip.open() > 0;                    // once trips are open, going shopping is the big button
-    $('goShopBtn').hidden = !open; $('goShopBtn').textContent = words ? 'Go shopping again' : 'Go shopping'; $('keepGoingBtn').classList.toggle('lh-btn--primary', !open);
+    S.shopNext = !words && ladder.trip.open() > 0;          // once trips are open, Next goes shopping after a sitting, then back to the puzzles
     $('endBag').innerHTML = S.bought.length ? `<p class="small">${words || 'In your bag today'}</p><div class="bagrow">${S.bought.slice(-8).map((b) => A.thing(b.id)).join('')}</div>` : '';
   }
 
@@ -778,7 +775,6 @@
   const tripRow = document.createElement('div'); tripRow.className = 'gp-row'; tripBtns.forEach((b, i) => { b.textContent = (i + 1) + '. ' + CT.STAGES[i].name; tripRow.appendChild(b); });
   sideRow.after(tripRow); tripRow.insertAdjacentHTML('beforebegin', '<p class="gp-label">Shopping trips (a whole trip each time; they open as he goes along, or when you pick one)</p>');
   sideBtns.forEach((b) => b.addEventListener('click', drawSums));
-  $('goShopBtn').addEventListener('click', () => { coach.hideAllCards(); startTrip(); });
   $('startShopBtn').hidden = !ladder.trip.open();
   $('startShopBtn').addEventListener('click', () => { coach.hideAllCards(); startTrip(); });
   function drawSums() { $('gpSums').textContent = 'Coin sums: ' + (ladder.sumsOff ? 'off' : 'on'); $('gpSums').classList.toggle('active', !ladder.sumsOff); }
