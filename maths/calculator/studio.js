@@ -1,5 +1,5 @@
 /* Calculator Studio – the room everything happens in (maths/calculator/studio.js): the one calculator, the dots, the paper
-   picture, the sounds and the voice, and which of the four calculators he has picked. home.js (the front page) and game.js
+   picture, the sounds and the voice. home.js (the front page) and game.js
    (the lessons) both use it. */
 (function () {
   'use strict';
@@ -32,36 +32,23 @@
     return new Promise((res) => { setTimeout(res, 1400 + words.length * 95); Kit.speak(words, { rate: 0.95, pitch: 1.05, onend: res }); });
   }
 
-  /* the calculator he picked is the same in every chapter */
-  const SKIN = 'calculator:skin';
-  const skinNow = () => (Keypad.SKINS[setting(SKIN)] ? setting(SKIN) : 'school');
+  /* one calculator everywhere, the green one (🔒 Kas, 22 Dec 2026: no choosing) */
+  const SKIN = 'green';
   const hooks = { accept: () => true, change: () => {}, equals: () => {}, blocked: () => {}, keysLive: () => true };
   const pad = Keypad.create($('calc'), {
-    skin: skinNow(), keyboard: true, sound: click, keysLive: () => !document.querySelector('.overlay.show, .grownups-dock.open') && hooks.keysLive(),
+    skin: SKIN, keyboard: true, sound: click, keysLive: () => !document.querySelector('.overlay.show, .grownups-dock.open') && hooks.keysLive(),
     accept: (k) => hooks.accept(k), onChange: (v, ev) => hooks.change(v, ev), onEquals: (ev, v) => hooks.equals(ev, v),
     onBlocked: (k, why) => { if (why !== 'locked') blip(200, 0.14, 0.05); hooks.blocked(k, why); }
   });
   const dots = Dots.create($('dots'), { calm: calm, onCount: (i) => blip(420 + i * 45, 0.10) });
   const scene = Scenes.create($('scene'), { calm: calm, pads: (el, o) => Keypad.create(el, o) });
 
-  /* Four real calculators to choose from: on the front page, on a chapter's start card and behind "Change calculator". */
-  const pickers = [];
-  function picker(box, onPick) {
-    box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Pick your calculator'); box.classList.add('choices');
-    box.innerHTML = Object.keys(Keypad.SKINS).map((k) => '<button type="button" class="choice" data-skin="' + k + '"><span class="choice-pic" aria-hidden="true"><span class="choice-pad"></span></span><span class="pp-name">' + Keypad.SKINS[k].name + '</span></button>').join('');
-    box.querySelectorAll('.choice').forEach((b) => {
-      const p = Keypad.create(b.querySelector('.choice-pad'), { skin: b.dataset.skin });
-      p.load(['1', '2', '+', '5', '=']);
-      b.querySelectorAll('.kp button').forEach((x) => { const s = document.createElement('span'); s.className = x.className; s.innerHTML = x.innerHTML; x.replaceWith(s); });   // a picture of keys, not keys
-      b.addEventListener('click', () => { setting(SKIN, b.dataset.skin); blip(520, 0.1); mark(); pad.skin(b.dataset.skin); if (onPick) onPick(b.dataset.skin); });
-    });
-    pickers.push(box); mark();
+  /* a picture of the calculator, for the front page and the start card: nothing on it can be pressed */
+  function picture(box) {
+    box.innerHTML = '<span class="calc-pic"><span></span></span>';
+    Keypad.create(box.firstChild.firstChild, { skin: SKIN }).load(['1', '2', '+', '5', '=']);
+    box.querySelectorAll('.kp button').forEach((x) => { const s = document.createElement('span'); s.className = x.className; s.innerHTML = x.innerHTML; x.replaceWith(s); });
   }
-  function mark() { const now = skinNow(); pickers.forEach((box) => box.querySelectorAll('.choice').forEach((b) => { const on = b.dataset.skin === now; b.classList.toggle('is-picked', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); })); }
-  picker($('changeBox'), () => setTimeout(closeChange, calm() ? 150 : 450));
-  function closeChange() { $('changeCard').classList.remove('show'); $('changeBtn').focus({ preventScroll: true }); }
-  $('changeBtn').addEventListener('click', () => { if (document.body.classList.contains('turn-on')) return; $('changeCard').classList.add('show'); say('Pick your calculator.'); });
-  $('changeDone').addEventListener('click', closeChange);
 
-  window.Studio = { $: $, chapter: CHAPTER, setting: setting, soundsOn: soundsOn, voiceOn: voiceOn, calm: calm, blip: blip, say: say, pad: pad, dots: dots, scene: scene, hooks: hooks, picker: picker, skinNow: skinNow };
+  window.Studio = { $: $, chapter: CHAPTER, setting: setting, soundsOn: soundsOn, voiceOn: voiceOn, calm: calm, blip: blip, say: say, pad: pad, dots: dots, scene: scene, hooks: hooks, picture: picture };
 })();

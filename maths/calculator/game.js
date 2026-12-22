@@ -59,7 +59,7 @@
     Object.assign(state, { item: it, phases: demo ? it.phases : it.phases.filter((p) => p.t !== 'show'), at: -1, itemMisses: 0, support: 'none', hints: 0, impulsive: false, t0: Date.now(), solved: false, busy: true, paused: false, demo: !!demo });
     $('nextBtn').hidden = true;
     $('left').classList.toggle('has-picks', state.phases.some((p) => p.t === 'choose'));
-    pad.lock(false); pad.skin(it.skin || S.skinNow()); pad.mode(it.mode || 'basic'); pad.keys(null); pad.extra(it.extra || null); pad.sign(!!it.sign); pad.broken(it.off || []); if (it.pad) pad.keys(it.pad);
+    pad.lock(false); pad.mode(it.mode || 'basic'); pad.keys(null); pad.extra(it.extra || null); pad.sign(!!it.sign); pad.broken(it.off || []); if (it.pad) pad.keys(it.pad);
     dots.reset(Object.assign({}, it.look));
     scene.set(it.scene || null); $('dots').style.visibility = it.scene ? 'hidden' : '';
     begin(); nextPhase();
@@ -368,7 +368,7 @@
   document.title = CH.title + ' – Calculator Studio';
   $('barTitle').textContent = '🧮 ' + CH.title;
   $('startTitle').textContent = CH.title;
-  S.picker($('startChoices'));
+  S.picture($('startPic'));
   $('kindOwl').innerHTML = $('endOwl').innerHTML = Ollie.svg({ size: 104 });
   $('hearBtn').addEventListener('click', () => { if (state.phase && live()) say(state.phase.say || state.phase.ask); });
   $('nextBtn').addEventListener('click', nextItem);
