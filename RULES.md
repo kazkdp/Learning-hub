@@ -264,7 +264,7 @@ Reuse these where a new game practises the same thing.
 | Tallies and Bar Charts | Making tallies · Reading bar charts · Drawing bar charts · Adding from charts · Comparing bars |
 | Patterns | Copying patterns · What comes next · Carrying on patterns · Bits of three · Size patterns · Tile patterns · Longer patterns · Counting patterns · Growing patterns · Turns and flips · Mirror pictures · Finding what is missing · Spotting the wrong one · Finding the bit that repeats · Far along a pattern · Number machines |
 | Describing Studio | Colours · Size and pattern · How things look · Choosing describing words · Opposites · Adjectives in sentences · Spotting adjectives · Stronger adjectives · Comparing things · Expanded noun phrases · Independent describing |
-| Sentence Studio | Who and doing · Adding what · Adding where · In, on, under · Word by word · Asking questions · Joining words · Fixing sentences · Saying why |
+| Sentence Studio | Who and doing · Whole sentences · Adding what · Who does it · Adding where · In, on, under · Joining words · Little words · More than one · Word by word · Asking questions · Saying why · Fixing sentences · Telling a story |
 | School Work (the Crayons books) | Finding facts · Problems and fixes · Feelings · Pictures and feelings · Who said it · Putting it together |
 | Reading (story skill tags) | Finding facts · Story order · Feelings · Why & how · Proof sentence |
 | Solar System | Planets in order · Rocky & gas planets · Space facts |
