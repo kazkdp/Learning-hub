@@ -46,7 +46,7 @@ The rules are in `RULES.md` §5. Whoever has the paper hand has the turn: the cu
 | More or Less | yes | yes |
 | Place Value & Bar Models | yes | yes |
 | Patterns | yes | yes |
-| Tallies and Bar Charts | no | no |
+| Tallies and Bar Charts | yes | yes |
 | Calculator Studio | no | no |
 | UK Coins & Shopping | no | no |
 | Time Studio | no | no |

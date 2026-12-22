@@ -58,7 +58,7 @@ Pull from GitHub into AI Studio before every editing session. If the sync shows 
 | UK Coins & Shopping | `maths/uk-coins.html`, `maths/coins-data.js`, `maths/uk-coins/` |
 | Time Studio | `maths/time-studio.html`, `maths/time/` |
 | Patterns | `maths/patterns.html`, `maths/patterns/` |
-| Tallies and Bar Charts | `maths/tally-charts.html` |
+| Tallies and Bar Charts | `maths/tally-charts.html`, `maths/tally-charts/` |
 | Sentence Studio | `writing/sentence-studio.html`, `writing/sentences/` |
 | Describing Studio | `writing/describing-studio.html`, `writing/adjectives/` |
 | Reading Detective | `reading/reading-detective.html`, `reading/stories.js` |
