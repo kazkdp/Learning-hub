@@ -10,6 +10,7 @@ One list for everybody, so no book is made twice. The next book is the first one
 
 - The Three Little Pigs · Year 1 · Tales everyone knows · ChatGPT, 22 Dec 2026
 - When Plans Change · Year 2 · Feelings and new places · Antigravity, 22 Dec 2026
+- Wheels · Reception · The real world · ChatGPT, 22 Dec 2026
 
 ## Story ready
 
@@ -17,7 +18,6 @@ One list for everybody, so no book is made twice. The next book is the first one
 
 ## From the plan
 
-- Wheels · Reception · The real world
 - The Lost Lunchbox · Year 1 · Everyday stories
 - Little Red Riding Hood · Year 2 · Tales everyone knows
 - Someone New at Our Table · Year 3 · Feelings and new places
