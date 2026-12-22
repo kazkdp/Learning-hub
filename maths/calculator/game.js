@@ -78,8 +78,8 @@
   /* ---------- 2. showing a puzzle ---------- */
   const colourSum = (t, hot) => {
     if (hot) return t.replace(hot, '<span class="hot">' + hot + '</span>');
-    const m = t.match(/^([\d.]+) ([+−×÷]) ([\d.]+)(.*)$/);
-    return m ? '<span class="a">' + m[1] + '</span> ' + m[2] + ' <span class="b">' + m[3] + '</span>' + m[4] : t;
+    const m = t.match(/^([\d.]+) ([+−×÷]) ([\d.]+)( =.*)?$/);   // only a plain two-number sum
+    return m ? '<span class="a">' + m[1] + '</span> ' + m[2] + ' <span class="b">' + m[3] + '</span>' + (m[4] || '') : t;
   };
   function goodsHtml(list) { return '<div class="goods">' + list.map((g) => '<div class="item">' + CalcArt.goods(g[0]) + '<span>' + CalcStages.tag(g[1]) + '</span></div>').join('') + '</div>'; }
   function capsHtml(caps, keys, screen, big) {
