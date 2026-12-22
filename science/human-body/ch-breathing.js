@@ -39,7 +39,7 @@
         { note: 'Move the air; 3 names', mix: [{ k: 'follow', path: AIR, thing: 'air', n: 0, views: OC, others: ['heart'], small: 0.7 }, { k: 'label', pool: AIR, n: 3, views: OC }] },
       ] },
     // ---------- KS3 ----------
-    { id: 'label', name: 'The parts for breathing', short: 'Labels', band: 'y7', skill: 'The gas exchange system', noJump: true, fluent: true,
+    { id: 'label', name: 'The parts for breathing', short: 'Labels', band: 'y8', skill: 'The gas exchange system', noJump: true, fluent: true,
       line: 'The windpipe splits into two tubes called bronchi, one for each lung. Under the lungs is a curved sheet of muscle called the diaphragm.',
       steps: [
         { note: 'Bronchi and diaphragm: 2 glow', mix: [{ k: 'tap', pool: ['bronchi', 'diaphragm', 'windpipe'], n: 2, views: CH }] },
@@ -47,13 +47,13 @@
         { note: '5 labels; their jobs', mix: [{ k: 'label', pool: ALL, n: 5, views: CH }, { k: 'job', pool: PARTS, n: 3, views: CH }] },
         { note: 'The air\u2019s journey: 4 steps', mix: [{ k: 'order', path: ['nose', 'windpipe', 'bronchi', 'lungs'], n: 4, thing: 'air', views: CH }, { k: 'jobTap', pool: PARTS, n: 3, views: CH }] },
       ] },
-    { id: 'how', name: 'Breathing in and out', short: 'In and out', band: 'y7', skill: 'How breathing works',
+    { id: 'how', name: 'Breathing in and out', short: 'In and out', band: 'y8', skill: 'How breathing works',
       line: 'To breathe in, the diaphragm pulls down and the ribs move up and out. The chest gets bigger, and air comes in. To breathe out, they go back. The chest gets smaller, and air is pushed out.',
       steps: [
         { note: 'In or out?', mix: [{ k: 'choose', bank: 'inOut', n: 2 }] },
         { note: 'The diaphragm and the ribs', mix: [{ k: 'choose', bank: 'inOut', n: 2 }, { k: 'choose', bank: 'how', n: 3 }, { k: 'tap', pool: ['diaphragm', 'ribs', 'lungs'], n: 3, views: BOTH }] },
       ] },
-    { id: 'gas', name: 'Swapping gases', short: 'Gases', band: 'y7', skill: 'Gas exchange', noJump: true,
+    { id: 'gas', name: 'Swapping gases', short: 'Gases', band: 'y8', skill: 'Gas exchange', noJump: true,
       line: 'At the end of the smallest air tubes are tiny air sacs called alveoli. Oxygen goes from the air into the blood. Carbon dioxide goes from the blood into the air, and you breathe it out. The walls of the air sacs are very thin, only one cell thick, so the gases pass through easily.',
       steps: [
         { note: 'Find them: 2 glow', mix: [{ k: 'tap', pool: ['bronchiole', 'alveoli', 'capillaries'], n: 2, views: AV }] },

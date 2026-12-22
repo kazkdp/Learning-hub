@@ -670,6 +670,11 @@
     const brain = {
       make(it) {
         it.view = 'signals'; it.thing = 'message';
+        if (it.spec.bank) {   // the muscles: after the brain, the picture changes to the arm or the leg
+          it.q = another(bankOf('ORDERS', it), (x) => x.say); it.parts = it.q.from;
+          it.phase = 0; it.now = 0; it.target = 'brain'; it.choices = ['brain'];
+          return it;
+        }
         it.q = another(ORDERS, (x) => x.part);
         // the arm and its hand are never offered together
         const limb = it.q.part === 'arm' || it.q.part === 'hand' ? it.q.part : pick(['arm', 'hand']);
@@ -686,14 +691,22 @@
       wake(it) {
         it.phase = 1; it.now = 0; it.target = it.q.part; it.choices = shuffle(it.parts);
         G.layer('glows').innerHTML = '';
-        putMarker(it, 'brain');
+        if (it.q.view) { it.view = it.q.view; G.redraw(it); } else putMarker(it, 'brain');
         it.choices.forEach((id) => G.glow(id, 'choice'));
-        const t = '\u201C' + it.q.say + '\u201D Where does the message go?';
-        G.setPrompt(t); if (!S.demo) coach.say('Where does the message go?');
+        const where = it.q.view ? 'Which muscle must contract?' : 'Where does the message go?';
+        const t = '\u201C' + it.q.say + '\u201D ' + where;
+        G.setPrompt(t); if (!S.demo) coach.say(where);
       },
       async send(it) {
         it.busy = true;
         G.layer('glows').innerHTML = '';
+        if (it.q.view) {
+          G.glow(it.q.part, 'found');
+          await wait(G.motionOK() ? 500 : 0);
+          if (G.current() !== it) return;
+          turnInto(it.q.to); it.busy = false;
+          return;
+        }
         for (const id of ['neck'].concat(it.q.part === 'hand' ? ['arm'] : []).concat(it.q.part)) if (it.q.part !== 'eye' && it.q.part !== 'mouth' || id === it.q.part) await moveMarker(it, id);
         if (G.current() !== it) return;
         const svg = G.svgEl();
@@ -718,7 +731,7 @@
       },
       said: (it) => it.q.then,
       help(it, m) {
-        if (m === 1) G.tip('Which part has to move?', 'Which part has to move? ' + it.q.say);
+        if (m === 1) { const w = !it.phase ? 'Look inside my head.' : it.q.view ? (it.q.part === 'biceps' || it.q.part === 'hamstrings' ? 'Does it need to bend, or to go straight? This time it bends.' : 'Does it need to bend, or to go straight? This time it goes straight.') : 'Which part has to move?'; G.tip(w, w + ' ' + it.q.say); }
         else if (m === 2) { const g = G.glowFor(it.target); if (g) g.setAttribute('class', 'glow hint'); G.tip('Look at the part that glows.'); }
         else { S.support = 'assisted'; brain.send(it).then(() => { if (G.current() === it) G.right(); }); }
       },

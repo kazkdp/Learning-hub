@@ -2899,7 +2899,7 @@ const BodyRoute = require('../science/human-body/route.js');
 const step = { steps: [{}, {}] };
 const bodyChapters = {
   outside: { STAGES: [{ id: 'big', band: 'eyfs', ...step }, { id: 'face', band: 'y1', ...step }, { id: 'sides', band: 'y2', ...step }] },
-  breathing: { STAGES: [{ id: 'air', band: 'y2', ...step }, { id: 'where', band: 'y6', ...step }, { id: 'gases', band: 'y7', ...step }] },
+  breathing: { STAGES: [{ id: 'air', band: 'y2', ...step }, { id: 'where', band: 'y6', ...step }, { id: 'gases', band: 'y8', ...step }] },
   bones: { STAGES: [{ id: 'feel', band: 'y3', ...step }, { id: 'names', band: 'y3', ...step }] }
 };
 const bodyDay = '2026-12-21';
@@ -2929,6 +2929,18 @@ function walkRoute(settings) {
 
 test('My Body route: lowest school year first, and a chapter waits for the others before its harder year', () => {
   assert.deepEqual(walkRoute({}), ['outside 1-3', 'breathing 1-1', 'bones 1-2', 'breathing 2-2']);
+});
+
+test('My Body route: Year 7 starts with cells, then the whole body, bones and muscles', () => {
+  const y7 = { muscles: 0, bones: 0, body: 0, cells: 0 }, all = {};
+  Object.keys(y7).forEach((ch) => { all[ch] = { STAGES: [{ id: ch, band: 'y7', ...step }] }; });
+  const settings = {}, path = [];
+  for (let go = BodyRoute.next(all, settings); go && !go.finished; go = BodyRoute.next(all, settings)) {
+    path.push(go.ch);
+    settings[bodyKey(go.ch)] = { data: { sid: go.ch, level: 1, expert: true } };
+    settings[BodyRoute.SETTING] = { last: go.ch };
+  }
+  assert.deepEqual(path, ['cells', 'body', 'bones', 'muscles']);
 });
 
 test('My Body route: "Start around" skips easier years, and moving it back loses nothing', () => {

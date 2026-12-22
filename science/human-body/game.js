@@ -582,7 +582,7 @@
       const tags = it.labels.map((l) => [l.side, l.ty * m.d + m.f - f.top]);
       const free = [['', 'L', 0], ['is-right', 'R', 0], ['is-low', 'L', 1], ['is-right is-low', 'R', 1]].find(([, side, low]) => w && !tags.some((t) => t[0] === side && (low ? t[1] > f.height - h : t[1] < h)));
       if (free && free[0]) d.className += ' ' + free[0];
-    }
+    } else if (P.low) d.classList.add('is-low');
     const pic = fig().querySelector('svg:not(.where svg), .big-pic');
     if (!pic || !pic.animate) return null;
     return () => {
@@ -1367,7 +1367,7 @@
   /* "The body remembers": each finished chapter is a paper layer on the figure (remembers.js). A new one lands the first
      time he comes back here. A tap on a layer watches that chapter's scenes again, one after another. */
   function bodySoFar() {
-    const done = R.ORDER.filter((ch) => CHAPTERS[ch] && isShown(ch) && R.isDone(CHAPTERS[ch].STAGES, R.savedOf(settings(), ch)));
+    const done = R.ORDER.filter((ch) => CHAPTERS[ch] && isShown(ch) && R.isDone(CHAPTERS[ch].STAGES, R.savedOf(settings(), ch), 'y6'));
     const seen = program().layers || [], fresh = done.find((ch) => seen.indexOf(ch) < 0), pic = $('homePic'), line = $('homeNew');
     pic.innerHTML = window.BodyRemembers ? BodyRemembers.svg(done, fresh) : A.svg('front', { tone: 0 });
     line.hidden = !fresh;

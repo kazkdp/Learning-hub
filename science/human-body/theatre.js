@@ -166,7 +166,7 @@
   }
   // does a front, back or face picture have this part on both sides?
   function pairOf(f, id) {
-    if (!/^(front|back|face|skeletonFig|muscles)/.test(f.view)) return false;
+    if (!/^(front|back|face|skeletonFig|skeletonLegs|skeletonChest|muscles)/.test(f.view)) return false;
     const mid = f.b[0] + f.b[2] / 2, far = f.b[2] * 0.03;
     const xs = (A.hits(f.view)[id] || []).map((sh) => (sh.c ? sh.c[0] : sh.p.reduce((t, q) => t + q[0], 0) / sh.p.length) - mid);
     return xs.some((x) => x < -far) && xs.some((x) => x > far);
@@ -606,6 +606,7 @@
     if (close) await closeBack();
     await clearLabels();
     const c = makeClose(view, bare), P = body && A.where(view);
+    c.set({ o: 0 });   // not seen until it lifts off the body
     // first a pencil ring shows where on the body it is; the ring stays there while the close-up is on the page
     if (P) { ringOn(body, P); if (!await wait(650)) return false; }
     const from = (P && figPoint(body, P.at)) || (body && partPoint(body, fromId || 'head')) || [W / 2, H / 2];

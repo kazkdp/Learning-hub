@@ -76,7 +76,7 @@
         { note: '4 to choose from', mix: [{ k: 'who', bank: 'all', n: 4 }] },
       ] },
     // ---------- KS3 ----------
-    { id: 'eyeInside', name: 'Inside the eye', short: 'Inside the eye', band: 'y8', skill: 'The parts of the eye', noJump: true, fluent: true,
+    { id: 'eyeInside', name: 'Inside the eye', short: 'Inside the eye', band: 'y9', skill: 'The parts of the eye', noJump: true, fluent: true,
       line: 'Light goes in through the cornea and the pupil. The lens bends it to make a sharp picture on the retina, at the back. The optic nerve takes the messages to the brain.',
       steps: [
         { note: 'Find them: 2 glow', mix: [{ k: 'tap', pool: ['lens', 'retina', 'cornea'], n: 2, views: ES }] },
@@ -84,7 +84,7 @@
         { note: '5 labels; their jobs', mix: [{ k: 'label', pool: EYE_IN, n: 5, views: ES }, { k: 'job', pool: ['cornea', 'lens', 'retina', 'opticNerve'], n: 3, views: ES }] },
         { note: 'The light\u2019s journey through the eye', mix: [{ k: 'order', path: ['cornea', 'pupil', 'lens', 'retina'], n: 4, thing: 'light', views: ES }, { k: 'choose', bank: 'eyeIn', n: 2 }] },
       ] },
-    { id: 'earInside', name: 'Inside the ear', short: 'Inside the ear', band: 'y8', skill: 'The parts of the ear', noJump: true,
+    { id: 'earInside', name: 'Inside the ear', short: 'Inside the ear', band: 'y9', skill: 'The parts of the ear', noJump: true,
       line: 'The eardrum vibrates. Three tiny ear bones pass the vibrations to the cochlea. The cochlea turns them into messages, and the hearing nerve takes them to the brain.',
       steps: [
         { note: 'Find them: 2 glow', mix: [{ k: 'tap', pool: ['earBones', 'cochlea', 'eardrum'], n: 2, views: EAR }] },
@@ -92,12 +92,12 @@
         { note: '5 labels; their jobs', mix: [{ k: 'label', pool: EAR_IN, n: 5, views: EAR }, { k: 'job', pool: ['earCanal', 'eardrum', 'earBones', 'cochlea'], n: 3, views: EAR }] },
         { note: 'The sound\u2019s journey: 5 steps', mix: [{ k: 'order', path: ['outerEar', 'earCanal', 'eardrum', 'earBones', 'cochlea'], n: 5, thing: 'sound', views: EAR }, { k: 'jobTap', pool: ['eardrum', 'earBones', 'cochlea'], n: 3, views: EAR }] },
       ] },
-    { id: 'range', name: 'High and low sounds', short: 'Hearing range', band: 'y8', skill: 'Auditory range', same: true,
+    { id: 'range', name: 'High and low sounds', short: 'Hearing range', band: 'y9', skill: 'Auditory range', same: true,
       line: 'How high or low a sound is, is called its pitch. It is measured in hertz. People can hear from about 20 to 20,000 hertz. Some animals, like bats and dogs, can hear much higher sounds than people.',
       steps: [
         { note: 'Hertz and hearing ranges', mix: [{ k: 'choose', bank: 'range', n: 3 }] },
       ] },
-    { id: 'check', name: 'Seeing and hearing: check', short: 'Check', band: 'y8', skill: 'Seeing and hearing: everything', fluent: true,
+    { id: 'check', name: 'Seeing and hearing: check', short: 'Check', band: 'y9', skill: 'Seeing and hearing: everything', fluent: true,
       line: 'Use everything you know about the eye and the ear.',
       steps: [
         { note: 'Missing or wrong label', mix: [{ k: 'missing', pool: EYE_IN, n: 5, views: ES }, { k: 'wrong', pool: EAR_IN, n: 5, views: EAR }, { k: 'choose', bank: 'eyeIn', n: 2 }] },

@@ -70,21 +70,21 @@
         { note: '2 real ones that do not fit', mix: [{ k: 'gap', bank: 'two', level: 'far', extra: 2 }] },
       ] },
     // ---------- KS3 ----------
-    { id: 'blood', name: 'What blood is made of', short: 'Blood', band: 'y7', skill: 'Blood cells', noJump: true, fluent: true,
+    { id: 'blood', name: 'What blood is made of', short: 'Blood', band: 'y8', skill: 'Blood cells', noJump: true, fluent: true,
       line: 'Under a microscope, blood has red blood cells, white blood cells and tiny platelets, floating in a yellow liquid called plasma. Red blood cells carry oxygen. White blood cells fight germs. Platelets help a cut to stop bleeding. Plasma carries the cells, food and water.',
       steps: [
         { note: 'Find them: 2 glow', mix: [{ k: 'tap', pool: BLOOD_PARTS, n: 2, views: BV }] },
         { note: '4 labels, with faint guides', mix: [{ k: 'label', pool: BLOOD_PARTS, n: 4, guide: true, views: BV }, { k: 'tap', pool: BLOOD_PARTS, n: 3, views: BV }] },
         { note: 'Their jobs', mix: [{ k: 'job', pool: BLOOD_PARTS, n: 3, views: BV }, { k: 'jobTap', pool: BLOOD_PARTS, n: 3, views: BV }, { k: 'choose', bank: 'cells', n: 2 }] },
       ] },
-    { id: 'inside', name: 'Inside the heart', short: 'Inside', band: 'y8', skill: 'The heart\u2019s chambers', noJump: true,
+    { id: 'inside', name: 'Inside the heart', short: 'Inside', band: 'y9', skill: 'The heart\u2019s chambers', noJump: true,
       line: 'The heart has four chambers. The two at the top are the atria. The right atrium collects blood from the body, and the left atrium collects blood from the lungs. The two at the bottom are the ventricles. The right ventricle pumps blood to the lungs, and the left ventricle pumps it to the whole body. The heart in the picture faces you, so its right side is on your left.',
       steps: [
         { note: 'Find the chambers: 2 glow', mix: [{ k: 'tap', pool: CHAMBERS, n: 2, views: HV }] },
         { note: '4 chambers, with faint guides', mix: [{ k: 'label', pool: CHAMBERS, n: 4, guide: true, views: HV }] },
         { note: 'Their jobs', mix: [{ k: 'job', pool: CHAMBERS, n: 3, views: HV }, { k: 'tap', pool: CHAMBERS, n: 4, views: HV }] },
       ] },
-    { id: 'tubes', name: 'The heart\u2019s tubes and valves', short: 'Tubes and valves', band: 'y8', skill: 'The heart\u2019s blood vessels and valves', noJump: true,
+    { id: 'tubes', name: 'The heart\u2019s tubes and valves', short: 'Tubes and valves', band: 'y9', skill: 'The heart\u2019s blood vessels and valves', noJump: true,
       line: 'Four big blood vessels join the heart. The vena cava brings blood from the body. The pulmonary artery takes it to the lungs. The pulmonary vein brings it back from the lungs. The aorta takes it out to the body. Valves stop the blood flowing backwards.',
       steps: [
         { note: 'The tubes, with faint guides', mix: [{ k: 'label', pool: TUBES, n: 4, guide: true, views: HV }] },
@@ -93,7 +93,7 @@
         // the lungs" side by side would be two right-sounding answers)
         { note: 'Their jobs', mix: [{ k: 'job', pool: CHAMBERS.concat(['valves']), n: 3, views: HV }, { k: 'choose', bank: 'inside', n: 3 }] },
       ] },
-    { id: 'loops', name: 'Two loops', short: 'Two loops', band: 'y8', skill: 'The double circulation', fluent: true,
+    { id: 'loops', name: 'Two loops', short: 'Two loops', band: 'y9', skill: 'The double circulation', fluent: true,
       line: 'Blood goes round two loops. The right side of the heart pumps it to the lungs, to pick up oxygen. The left side pumps it round the body.',
       steps: [
         { note: 'The two loops, in order', mix: [{ k: 'order', path: TWO_LOOPS, n: 4, thing: 'blood', views: LOOPS }, { k: 'label', pool: ['lungs', 'heart', 'arteries', 'veins', 'bodyBox'], n: 4, views: LOOPS }] },

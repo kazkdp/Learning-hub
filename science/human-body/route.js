@@ -13,7 +13,7 @@
    save says he is at the NEXT stage and `resting` (not "expert": there is more to come), which the Parent Report
    shows as "up to date". When the route reaches that stage, the ladder starts there.
 
-   Years 7 to 9 are parked until their wave is built (PARKED). A child who is already past that point keeps
+   Years 8 and 9 are parked until their wave is built (PARKED). A child who is already past that point keeps
    everything that he has reached.
 
    No page and no storage in here: it works on the saved records it is given, so Node can test it. */
@@ -21,11 +21,14 @@
   'use strict';
 
   const YEARS = ['eyfs', 'y1', 'y2', 'y3', 'y4', 'y5', 'y6', 'y7', 'y8', 'y9'];
-  const PARKED = 'y7';                       // this year and later are not on the route yet
+  const PARKED = 'y8';                       // this year and later are not on the route yet
   const TOP_YEAR = YEARS.indexOf(PARKED) - 1;
   // Within a school year, the chapters come in this order (the lesson plan's "whole route" table).
   const ORDER = ['outside', 'growing', 'bones', 'teeth', 'food', 'muscles', 'heart', 'breathing', 'senses', 'cells', 'body'];
-  const STARTS = [{ id: 'eyfs', name: 'Reception' }, { id: 'y3', name: 'Year 3' }, { id: 'y5', name: 'Year 5' }];
+  // Year 7 begins with cells, because everything after it builds on them (Kas, 22 Dec 2026).
+  const ORDER_IN = { y7: ['cells', 'body', 'bones', 'muscles'] };
+  const placeIn = (ch, year) => { const L = ORDER_IN[YEARS[year]], i = L ? L.indexOf(ch) : -1; return i < 0 ? ORDER.length + ORDER.indexOf(ch) : i; };
+  const STARTS = [{ id: 'eyfs', name: 'Reception' }, { id: 'y3', name: 'Year 3' }, { id: 'y5', name: 'Year 5' }, { id: 'y7', name: 'Year 7' }];
   const SETTING = 'program:science/human-body.html';   // { startAt, last }: the grown-up's year, the last chapter played
 
   const yearOf = (st) => Math.max(0, YEARS.indexOf(st && st.band));
@@ -66,7 +69,7 @@
       if (i >= L.length) return;
       const y = yearOf(L[i]);
       if (y > TOP_YEAR) return;
-      if (!best || y < best.year || (y === best.year && ch === mine.last)) best = { ch, stage: i, year: y, fresh: !d, finished: false };
+      if (!best || y < best.year || (y === best.year && best.ch !== mine.last && (ch === mine.last || placeIn(ch, y) < placeIn(best.ch, y)))) best = { ch, stage: i, year: y, fresh: !d, finished: false };
     });
     if (best) return best;
     // everything on the route is done: go round the chapters he has played, for review
@@ -85,8 +88,9 @@
   }
 
   // Every stage of the chapter that is on the route is done (a chapter with only parked stages never is).
-  function isDone(stages, d) {
-    const n = stages.filter((s) => yearOf(s) <= TOP_YEAR).length;
+  // upTo: only the stages up to that year (the front page keeps a chapter's layer when a later year opens).
+  function isDone(stages, d, upTo) {
+    const n = stages.filter((s) => yearOf(s) <= (upTo ? YEARS.indexOf(upTo) : TOP_YEAR)).length;
     return n > 0 && doneCount(stages, d) >= n;
   }
 

@@ -8,14 +8,16 @@
 (function () {
   'use strict';
 
+  const SYSA = ['digestiveS', 'breathingS', 'circulatoryS'], SYSB = ['skeletalS', 'muscularS', 'nervousS'];
   const STAGES = [
     { id: 'systems', name: 'Organ systems', short: 'Systems', band: 'y7', skill: 'Organ systems',
-      line: 'Organs work together in organ systems. The digestive system breaks down food. The circulatory system moves the blood. The breathing system swaps gases. The skeletal system and the muscular system hold you up and move you. The nervous system carries messages.',
+      line: 'Organs work together in organ systems. My skeletal, muscular and nervous systems move me. My circulatory system moves blood. My breathing system takes in air. My digestive system breaks down food.',
       steps: [
-        { note: 'Which system? 2 choices', mix: [{ k: 'choose', bank: 'system2', n: 2 }] },
-        { note: 'Which system? 3 choices', mix: [{ k: 'choose', bank: 'system3', n: 3 }] },
+        { note: '3 systems: food, air, blood', mix: [{ k: 'tap', pool: SYSA, n: 3, views: ['systemsA'] }] },
+        { note: 'All 6, three at a time; organs into systems', mix: [{ k: 'tap', pool: SYSB, n: 3, views: ['systemsB'] }, { k: 'sort', bank: 'systems', zones: ['digestive', 'breathing', 'circulatory'], n: 3 }] },
+        { note: 'Organs into systems', mix: [{ k: 'sort', bank: 'systems', zones: ['skeletal', 'muscular', 'nervous'], n: 3 }, { k: 'sort', bank: 'systems', zones: ['digestive', 'breathing', 'circulatory'], n: 3 }, { k: 'tap', pool: SYSA, n: 3, views: ['systemsA'] }] },
       ] },
-    { id: 'together', name: 'Systems working together', short: 'Together', band: 'y8', skill: 'How the systems work together', noJump: true,
+    { id: 'together', name: 'Systems working together', short: 'Together', band: 'y9', skill: 'How the systems work together', noJump: true,
       line: 'The systems need each other. The digestive system gives the blood food. The breathing system gives the blood oxygen. The circulatory system takes both to every cell, and the cells respire. The muscles pull on the bones to move you, and the bones hold you up.',
       steps: [
         { note: 'Working together', mix: [{ k: 'choose', bank: 'together', n: 3 }] },
@@ -45,12 +47,6 @@
   };
   const sys = (q, view, glow, a, opts) => ({ q, view, glow: [glow], a, opts });
   const BANKS = {
-    system2: [
-      sys('Which system is the stomach part of?', 'inside', 'stomach', 'digestive', ['digestive', 'breathing']),
-      sys('Which system are the lungs part of?', 'chest', 'lungs', 'breathing', ['breathing', 'digestive']),
-      sys('Which system is the heart part of?', 'chest', 'heart', 'circulatory', ['circulatory', 'skeletal']),
-      sys('Which system are the ribs part of?', 'skeleton', 'ribs', 'skeletal', ['skeletal', 'digestive']),
-    ],
     system3: [
       sys('Which system is the small intestine part of?', 'inside', 'smallIntestine', 'digestive', ['digestive', 'circulatory', 'breathing']),
       sys('Which system is the diaphragm part of?', 'chest', 'diaphragm', 'breathing', ['breathing', 'digestive', 'skeletal']),
@@ -68,9 +64,20 @@
     ],
   };
 
+  const SORTS = {
+    systems: { ask: 'Which system is it in?', groups: [
+      { id: 'digestive', word: 'digestive', of: ['stomach', 'smallIntestine', 'liver'], tip: 'This one helps to break down food.' },
+      { id: 'breathing', word: 'breathing', of: ['lungs', 'windpipe'], tip: 'Air goes into this one.' },
+      { id: 'circulatory', word: 'circulatory', of: ['heart', 'blood-drop'], tip: 'This one is about blood.' },
+      { id: 'skeletal', word: 'skeletal', of: ['skull', 'ribs', 'pelvis'], tip: 'This is a bone.' },
+      { id: 'muscular', word: 'muscular', of: ['biceps', 'thighMuscle'], tip: 'This is a muscle.' },
+      { id: 'nervous', word: 'nervous', of: ['brain', 'nerveCell'], tip: 'This one sends messages.' },
+    ] },
+  };
+
   window.BodyChapters = window.BodyChapters || {};
   window.BodyChapters.body = {
-    id: 'body', title: 'The whole body', short: 'Whole body', emoji: '\uD83E\uDDE9', STAGES, BANKS, OPTS,
+    id: 'body', title: 'The whole body', short: 'Whole body', emoji: '\uD83E\uDDE9', STAGES, BANKS, OPTS, SORTS,
     words: { item: 'question', items: 'questions', expert: 'Whole-body expert', expertLine: 'You know the organ systems, and how they work together to keep every cell going.' },
   };
 })();

@@ -15,6 +15,9 @@
   'use strict';
   const A = window.BodyArt, K = A.kit, smooth = K.smooth;
   const poly = (p) => ({ p }), circ = (c, r) => ({ c, r });
+  // A picture used inside another one leaves its own glow and label layers behind: a view has just one of each.
+  const LAYERS = '<g class="glows"></g><g class="marks"></g>';
+  const addView = (name, v) => A.addView(name, Object.assign({}, v, { draw: (T, o) => v.draw(T, o).split(LAYERS).join('') }));
   const organ = (id, inner) => '<g class="organ" data-organ="' + id + '">' + inner + '</g>';
   const has = (name) => !!((window.BodyCutouts || {})[name] || {}).src;
   const path = (pts, fill, line, w, more) => '<path d="' + smooth(pts, true) + '" fill="' + fill + '" stroke="' + line + '" stroke-width="' + (w || 2.4) + '" stroke-linejoin="round" ' + (more || '') + '/>';
@@ -54,7 +57,7 @@
   [['leg', false], ['legBent', true]].forEach(([name, bent]) => {
     const g = leg(bent), S = g.S;
     const shin = [S(26, -14), S(136, -14), S(136, 16), S(26, 20)], thigh = [[60, 104], [226, 108], [226, 130], [60, 124]];
-    A.addView(name, {
+    addView(name, {
       box: [0, 40, 440, 300], draw: (T) => drawLeg(T, bent),
       hits: { quadriceps: [poly(g.top)], hamstrings: [poly(g.back)], thighBone: [poly(thigh)], femur: [poly(thigh)], kneecap: [circ(g.cap, 14)], shinBones: [poly(shin)], knee: [circ(KNEE, 26)] },
       anchors: { quadriceps: mid(g.top), hamstrings: mid(g.back), thighBone: [130, 113], femur: [130, 113], kneecap: g.cap, shinBones: S(90, 0).map(Math.round), knee: KNEE, footBones: S(150, -10).map(Math.round) },
@@ -81,11 +84,16 @@
     s += organ('ligament', strap([[104, 40], [150, 48], [196, 84]]) + strap([[492, 104], [506, 148], [482, 206]]));
     return s;
   }
-  A.addView('jointKinds', {
+  // a band along some points, w to each side (the tap area of a strap or a thin layer)
+  const strip = (pts, w) => {
+    const side = (s) => pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [p[0] - (b[1] - a[1]) / l * w * s, p[1] + (b[0] - a[0]) / l * w * s]; });
+    return poly(side(1).concat(side(-1).reverse()));
+  };
+  addView('jointKinds', {
     box: [0, 0, 560, 300], draw: drawJoints,
     hits: { ballSocket: [poly([[36, 20], [240, 20], [280, 290], [36, 290]])], hingeJoint: [poly([[340, 8], [530, 8], [530, 292], [340, 292]])],
-      cartilage: [circ([138, 102], 24), circ([140, 138], 22), circ([402, 158], 22), circ([430, 170], 22), circ([458, 158], 22)],
-      ligament: [circ([124, 44], 20), circ([164, 58], 22), circ([190, 78], 18), circ([500, 128], 22), circ([500, 168], 22)] },
+      cartilage: [strip([[158, 76], [136, 92], [127, 118], [134, 144], [156, 160]], 13), strip([[382, 142], [402, 160], [430, 168], [458, 160], [478, 142]], 13)],
+      ligament: [strip([[104, 40], [150, 48], [196, 84]], 13), strip([[492, 104], [505, 146], [483, 206]], 13)] },
     anchors: { ballSocket: BALL, hingeJoint: [430, 122], cartilage: [402, 160], ligament: [500, 140] },
   });
 
@@ -99,7 +107,7 @@
       [[158, 148], [178, 158], [200, 146], [222, 157], [246, 148], [268, 158], [290, 147], [310, 156]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="4.6" fill="#D98A7D"/>').join(''));
     return s;
   }
-  A.addView('boneOpen', {
+  addView('boneOpen', {
     box: [0, 0, 480, 320], draw: drawBoneOpen,
     hits: { marrow: [poly([[132, 134], [334, 134], [334, 172], [132, 172]])], hardBone: [circ([80, 148], 50), circ([410, 148], 48)] },
     anchors: { marrow: [233, 153], hardBone: [82, 146] },
@@ -147,6 +155,9 @@
   P['water-near'] = [170, GH, glass() + dots(NEAR)];
   P['water-far'] = [170, GH, glass() + dots(FAR)];
 
+  // the special cells by their own names, for the cards
+  [['redBloodCell', 'cell-red'], ['nerveCell', 'cell-nerve'], ['muscleCell', 'cell-muscle'], ['ciliatedCell', 'cell-cilia']].forEach(([id, name]) => { P[id] = P[name]; if (C[name]) C[id] = C[name]; });
+
   /* ======================================================================
      PICTURES MADE FROM THE LOOSE THINGS
      ====================================================================== */
@@ -157,16 +168,16 @@
   const SP = { redBloodCell: ['cell-red', 82, 120, 118], nerveCell: ['cell-nerve', 270, 120, 206], muscleCell: ['cell-muscle', 490, 120, 190], ciliatedCell: ['cell-cilia', 652, 120, 106] };
   const spHits = {}, spAt = {};
   Object.keys(SP).forEach((id) => { const [n, x, y, w] = SP[id], h = Math.max(70, size(n, w)); spHits[id] = [poly([[x - w / 2, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x - w / 2, y + h / 2]])]; spAt[id] = [x, y]; });
-  A.addView('special', { box: [0, 0, 730, 240], hits: spHits, anchors: spAt, draw: () => Object.keys(SP).map((id) => organ(id, inside(...SP[id]))).join('') });
+  addView('special', { box: [0, 0, 730, 240], hits: spHits, anchors: spAt, draw: () => Object.keys(SP).map((id) => organ(id, inside(...SP[id]))).join('') });
 
   // from a heart muscle cell to a person: five sand cards in a row
   const X5 = { cellL: 10, tissue: 150, organL: 290, system: 430, organism: 570 };
   const mini = (view, x, y, w, h) => '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" viewBox="' + A.box(view).join(' ') + '">' + A.svg(view).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg>';
-  A.addView('levels', {
+  addView('levels', {
     box: [0, 24, 700, 192],
-    hits: Object.keys(X5).reduce((h, id) => { h[id] = [poly([[X5[id], 34], [X5[id] + 120, 34], [X5[id] + 120, 206], [X5[id], 206]])]; return h; }, {}),
+    hits: Object.keys(X5).reduce((h, id) => { h[id] = [poly([[X5[id] + 10, 44], [X5[id] + 110, 44], [X5[id] + 110, 196], [X5[id] + 10, 196]])]; return h; }, {}),
     anchors: Object.keys(X5).reduce((h, id) => { h[id] = [X5[id] + 60, 120]; return h; }, {}),
-    draw: () => Object.keys(X5).map((id) => organ(id, '<rect x="' + X5[id] + '" y="34" width="120" height="172" rx="12" fill="#EFE3CB" stroke="#D8C7A4" stroke-width="2"/>' + ({
+    draw: () => Object.keys(X5).map((id) => organ(id, '<rect x="' + X5[id] + '" y="34" width="120" height="172" rx="12" fill="#F6F0E4" stroke="#D8C7A4" stroke-width="2"/>' + ({
       cellL: () => inside('cell-muscle', 70, 120, 100), tissue: () => inside('muscle-tissue', 210, 120, 104),
       organL: () => (has('heart') ? inside('heart', 350, 120, 96) : '<g transform="translate(290 60) scale(.33)">' + A.drawing('heart') + '</g>'),
       system: () => mini('bloodFig', 436, 40, 108, 160), organism: () => mini('front', 576, 40, 108, 160),
@@ -180,17 +191,62 @@
   const OUT = [[36, 60], [76, 40], [112, 74], [52, 104], [98, 122], [34, 150], [78, 166], [122, 172], [44, 206], [92, 222], [130, 250], [60, 260]];
   const IN = [[44, 70], [92, 110], [50, 190], [104, 236], [252, 104], [300, 84], [276, 214], [330, 232], [420, 90], [452, 150], [408, 218], [240, 160]];
   const gas = { outsideCell: [poly([[14, 20], [146, 20], [176, 110], [170, 200], [146, 284], [14, 284]])], insideCell: [circ([348, 152], 106)] };
-  [['cellGas', OUT], ['cellGasIn', IN]].forEach(([v, list]) => A.addView(v, { box: [0, 0, 560, 300], hits: gas, anchors: { outsideCell: [76, 150], insideCell: [400, 230] }, draw: () => cellAt(140) + organ('oxygen', o2(list)) }));
+  [['cellGas', OUT], ['cellGasIn', IN]].forEach(([v, list]) => addView(v, { box: [-70, 0, 630, 300], hits: gas, anchors: { outsideCell: [76, 150], insideCell: [400, 230] }, draw: () => cellAt(140) + organ('oxygen', o2(list)) }));
+
+  // (and the other way round: the cell on the left, the oxygen on the right)
+  const flip = (list) => list.map(([x, y]) => [560 - x, y]);
+  const gasR = { outsideCell: [poly(flip(gas.outsideCell[0].p))], insideCell: [circ([212, 152], 106)] };
+  [['cellGasR', OUT], ['cellGasRIn', IN]].forEach(([v, list]) => addView(v, { box: [-50, 0, 610, 300], hits: gasR, anchors: { outsideCell: [484, 150], insideCell: [160, 230] }, draw: () => cellAt(0) + organ('oxygen', o2(flip(list))) }));
+  // a drop of colour in water, before and after it has spread
+  const water = { dropSpot: [circ([87, 72], 32)], restWater: [poly([[28, 112], [142, 112], [134, 184], [36, 184]])] };
+  [['waterNear', 'water-near'], ['waterFar', 'water-far']].forEach(([v, name]) => addView(v, { box: [-20, -6, 210, 212], hits: water, anchors: { dropSpot: [87, 72], restWater: [87, 150] }, draw: () => A.propSvg(name, 0, 0, 170) }));
+
+  // the food tube and the lungs, each on the whole body
+  const onBody = (view, box, ids) => () => A.svg('front').replace(/^<svg[^>]*>|<\/svg>$/g, '') + ids.map((q) => (has(q[0]) ? A.propSvg(q[0], q[1] - q[3] / 2, q[2] - q[3] * C[q[0]].px[1] / C[q[0]].px[0] / 2, q[3]) : '')).join('');
+  const TUBE = (d, w) => '<path d="' + d + '" fill="none" stroke="#B06A5E" stroke-width="' + (w + 4) + '" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#E3A899" stroke-width="' + w + '" stroke-linecap="round"/>';
+  const digest = onBody('front', null, [['liver', 226, 338, 74], ['stomach', 272, 346, 56], ['largeIntestine', 250, 424, 98], ['smallIntestine', 250, 424, 62]]);
+  const breathe = onBody('front', null, [['lungs', 250, 262, 112]]);
+  addView('digestFig', { box: A.box('front'), hits: {}, anchors: { head: [250, 60] }, draw: () => digest().replace('</g><g class="glows">', TUBE('M251 126C252 200 256 270 268 322', 9) + '</g><g class="glows">') });
+  addView('breatheFig', { box: A.box('front'), hits: {}, anchors: { head: [250, 60] }, draw: () => breathe().replace('</g><g class="glows">', TUBE('M251 104V226', 11) + '</g><g class="glows">') });
+
+  // the brain, and the nerves that go from it to every part (one side is drawn, and the other is its mirror)
+  const NERVES = ['M250 90V430', 'M250 190C290 188 330 196 344 230C356 300 372 380 398 480', 'M250 260C276 268 296 282 306 302', 'M250 320C274 328 290 342 300 360', 'M250 430C276 450 292 480 296 540C300 640 300 740 306 850'];
+  const nerves = NERVES.map((d) => '<path d="' + d + '"/>').join('');
+  addView('nerveFig', { box: A.box('front'), hits: {}, anchors: { head: [250, 60] }, draw: () => onBody('front', null, [['brain', 250, 41, 60]])().replace('</g><g class="glows">',
+    [['#A97F2E', 9], ['#EBCB74', 5.5]].map(([c, w]) => '<g fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round">' + nerves + '<g transform="translate(500 0) scale(-1 1)">' + nerves + '</g></g>').join('') + '</g><g class="glows">') });
+
+  // three organ systems at a time, each on the same whole body
+  const X3 = [10, 200, 390];
+  const systems = (view, ids, draw) => addView(view, {
+    box: [-90, 0, 664, 360],
+    hits: ids.reduce((h, id, i) => { h[id] = [poly([[X3[i] + 16, 26], [X3[i] + 154, 26], [X3[i] + 154, 334], [X3[i] + 16, 334]])]; return h; }, {}),
+    anchors: ids.reduce((h, id, i) => { h[id] = [X3[i] + 85, 180]; return h; }, {}),
+    draw: () => ids.map((id, i) => organ(id, '<rect x="' + X3[i] + '" y="10" width="170" height="340" rx="14" fill="#F6F0E4" stroke="#D8C7A4" stroke-width="2"/>' + mini(draw[i], X3[i] + 8, 18, 154, 324))).join(''),
+  });
+  systems('systemsA', ['digestiveS', 'breathingS', 'circulatoryS'], ['digestFig', 'breatheFig', 'bloodFig']);
+  systems('systemsB', ['skeletalS', 'muscularS', 'nervousS'], ['skeleton', 'muscles', 'nerveFig']);
+
+  // the straight arm again, with its two forearm bones pointed at in two places, so their names never sit together
+  const ARMP = (window.BodyPlates || {}).arm, E0 = A.anchor('arm', 'elbow'), rad = A.anchor('arm', 'radius'), uln = A.anchor('arm', 'ulna');
+  addView('armNames', { box: A.box('arm'), hits: A.hits('arm'), anchors: { humerus: A.anchor('arm', 'humerus'), radius: [Math.round(E0[0] + 48), Math.round(rad[1] + (E0[1] - rad[1]) * 0.05 - 1)], ulna: [Math.round(uln[0] + 14), uln[1]] },
+    draw: () => (ARMP ? '<image href="' + ARMP.src + '" x="0" y="60" width="420" height="260" preserveAspectRatio="none"/>' : A.drawing('arm').replace(/^<svg[^>]*>|<\/svg>$/g, '')) });
+
+  // the skeleton, closer: the legs, and the chest
+  const SKH = A.hits('skeleton'), SKA = (id) => A.anchor('skeleton', id);
+  const skeleton = () => A.svg('skeleton').replace(/^<svg[^>]*>|<\/svg>$/g, '');
+  const closer = (view, box, ids, at) => addView(view, { box, draw: skeleton, hits: ids.reduce((h, id) => { h[id] = SKH[id]; return h; }, {}), anchors: ids.reduce((h, id) => { h[id] = (at || {})[id] || SKA(id); return h; }, {}) });
+  closer('skeletonLegs', [140, 462, 220, 396], ['femur', 'tibia', 'fibula', 'kneecap']);
+  closer('skeletonChest', [110, 140, 280, 300], ['clavicle', 'sternum', 'scapula', 'vertebrae', 'ribs', 'humerus'], { vertebrae: [250, 370] });
 
   // the arm and a seesaw, each a lever
   const BENT = (window.BodyPlates || {}).armBent, oldCup = { hits: A.hits('armCup') };
-  A.addView('armCup', {
+  addView('armCup', {
     box: [0, -40, 420, 340],
     hits: Object.assign({}, oldCup.hits, { pivot: [circ([212, 196], 26)], effort: oldCup.hits.biceps, load: [circ([268, 14], 44)] }),
     anchors: { pivot: [212, 196], effort: A.anchor('armBent', 'biceps'), load: [268, 14], biceps: A.anchor('armBent', 'biceps'), elbow: [212, 196] },
     draw: () => (BENT ? '<image href="' + BENT.src + '" x="0" y="0" width="420" height="300" preserveAspectRatio="none"/>' : A.drawing('armBent').replace(/^<svg[^>]*>|<\/svg>$/g, '')) + organ('load', inside('mug', 276, 14, 82)),
   });
-  A.addView('seesaw', {
+  addView('seesaw', {
     box: [0, 0, 460, 240],
     draw: () => organ('pivot', inside('seesaw', 230, 160, 380)) + organ('load', inside('mug', 82, 82, 96)) +
       organ('effort', '<path d="M378 26v70m-24-26l24 28 24-28" fill="none" stroke="#4F7A5B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>'),
@@ -207,17 +263,56 @@
     s += organ('pointer', '<path d="M' + (x + 78) + ' ' + y(n) + 'l22 -12v24z" fill="#B5523F"/><path d="M' + (x + 26) + ' ' + y(n) + 'h52" stroke="#B5523F" stroke-width="5"/>');
     return s + '<text x="' + (x + 42) + '" y="332" text-anchor="middle" font-family="Lexend, sans-serif" font-size="20" fill="#5B4E3C">newtons (N)</text>' + mini(who === 'arm' ? 'armBent' : 'leg', 6, 100, 150, 104);
   };
-  [20, 40, 60, 80].forEach((n) => ['arm', 'leg'].forEach((who) => A.addView('meter-' + who + n, { box: [0, 0, 360, 344], draw: () => meter(n, who), hits: {}, anchors: {} })));
+  [20, 40, 60, 80].forEach((n) => ['arm', 'leg'].forEach((who) => addView('meter-' + who + n, { box: [0, 0, 360, 344], draw: () => meter(n, who), hits: {}, anchors: {} })));
+
+  // the arm's meter and the leg's meter, side by side: which muscle pulled harder?
+  const pull = { forceMeter: [poly([[150, 0], [340, 0], [340, 320], [150, 320]])] };
+  ['arm', 'leg'].forEach((who) => [20, 40, 60, 80].forEach((n) => { const v = 'meter-' + who + n; A.hits(v).forceMeter = pull.forceMeter; }));
+  [[40, 80], [60, 20], [20, 60], [80, 40]].forEach(([a, l]) => addView('meters-' + a + '-' + l, {
+    box: [0, 0, 730, 344], draw: () => '<g>' + meter(a, 'arm') + '</g><g transform="translate(370 0)">' + meter(l, 'leg') + '</g>',
+    hits: { biceps: [poly([[0, 0], [355, 0], [355, 344], [0, 344]])], quadriceps: [poly([[375, 0], [730, 0], [730, 344], [375, 344]])] },
+    anchors: { biceps: [80, 150], quadriceps: [450, 150] },
+  }));
 
   // what the microscope shows
-  [['cellBlur', 7], ['cellSharp', 0]].forEach(([v, blur]) => A.addView(v, {
-    box: [0, 0, 460, 320],
+  [['cellBlur', 7], ['cellSharp', 0]].forEach(([v, blur]) => addView(v, {
+    box: [-70, 0, 530, 320],
     draw: () => '<defs><clipPath id="eyepiece"><circle cx="300" cy="160" r="142"/></clipPath><filter id="soft"><feGaussianBlur stdDeviation="' + blur + '"/></filter></defs>' +
       '<circle cx="300" cy="160" r="150" fill="#4F6672"/><g clip-path="url(#eyepiece)"><rect x="150" y="10" width="300" height="300" fill="#F3E3CF"/><g' + (blur ? ' filter="url(#soft)"' : '') + '>' + inside('skin-cells', 300, 160, 470) + '</g></g>' + organ('microscope', inside('microscope', 78, 190, 150)),
-    hits: { wheel: [circ([114, 200], 34)], cells: [circ([300, 160], 140)], microscope: [poly([[8, 96], [84, 96], [84, 286], [8, 286]])] },
+    hits: { wheel: [circ([114, 200], 34)], cells: [circ([300, 160], 140)], microscope: [poly([[14, 100], [60, 92], [126, 164], [134, 236], [140, 284], [6, 284], [12, 236], [66, 220]])] },
     anchors: { wheel: [114, 207], cells: [300, 160], microscope: [60, 150] },
   }));
 
+  /* ======================================================================
+     ONE PART OF A CELL, AND ONE JOINT, as a small picture for the cards
+     ====================================================================== */
+  const cellInner = () => (CP ? '<image href="' + CP.src + '" x="0" y="0" width="420" height="300" preserveAspectRatio="none"/>' : A.drawing('cell').replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/<rect[^>]*fill="#F6F0E4"\/>/, ''));
+  const shape = (sh) => (sh.c ? '<circle cx="' + sh.c[0] + '" cy="' + sh.c[1] + '" r="' + sh.r + '"/>' : '<polygon points="' + sh.p.map((q) => q.join(',')).join(' ') + '"/>');
+  const cellBit = (id) => '<defs><clipPath id="bit-' + id + '">' + A.hits('cell')[id].map(shape).join('') + '</clipPath></defs>';
+  // the whole cell, pale, with this part in full colour
+  ['cellMembrane', 'cytoplasm', 'nucleus', 'mitochondria'].forEach((id) => { P[id] = [420, 300, cellBit(id) + '<g opacity=".28">' + cellInner() + '</g><g clip-path="url(#bit-' + id + ')">' + cellInner() + '</g>' +
+    (id === 'cytoplasm' ? A.hits('cell').nucleus.concat(A.hits('cell').mitochondria).map((sh) => shape(sh).replace('/>', ' fill="#F7F0DD" opacity=".72"/>')).join('') : '')]; });
+  // the nucleus and the mitochondria can also come out of the cell and go back (BodyArt.piece)
+  const pieceOf = A.piece, bits = { nucleus: [158, 98, 108, 108], mitochondria: null };
+  const one = A.hits('cell').mitochondria[0]; bits.mitochondria = [one.c[0] - 30, one.c[1] - 30, 60, 60];
+  const onlyFirst = { nucleus: A.hits('cell').nucleus, mitochondria: [one] };
+  A.piece = (id, half) => {
+    const b = bits[id]; if (!b) return pieceOf(id, half);
+    return { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + b.join(' ') + '"><defs><clipPath id="cut-' + id + '">' + onlyFirst[id].map(shape).join('') + '</clipPath></defs><g clip-path="url(#cut-' + id + ')">' + cellInner() + '</g></svg>', w: b[2], h: b[3], box: b, view: 'cell' };
+  };
+  // the joints, each cut out of the skeleton
+  const jointPic = (view, x, y, r) => [2 * r, 2 * r, '<defs><clipPath id="jp' + x + '-' + y + '"><circle cx="' + r + '" cy="' + r + '" r="' + r + '"/></clipPath></defs><g clip-path="url(#jp' + x + '-' + y + ')"><rect width="' + 2 * r + '" height="' + 2 * r + '" fill="#EFE3CB"/>' +
+    '<g transform="translate(' + (r - x) + ' ' + (r - y) + ')">' + A.svg(view).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(LAYERS, '') + '</g></g>'];
+  ['shoulder', 'elbow', 'hip', 'knee'].forEach((id) => { const q = SKA(id); P['joint-' + id] = jointPic('skeleton', q[0], q[1], 52); });
+  P.marrow = [214, 78, '<g transform="translate(-126 -114)">' + drawBoneOpen() + '</g>'];
+  if ((window.BodyPlates || {}).boneOpen) P.marrow[2] = '<image href="' + BodyPlates.boneOpen.src + '" x="-126" y="-114" width="480" height="320" preserveAspectRatio="none"/>';
+
+  A.addWhere('armNames', [366, 310], 92); A.addWhere('systemsA systemsB', [250, 300], 150); A.addWhere('levels', [256, 256], 60);
+  A.addWhere('skeletonLegs', [250, 660], 190); A.addWhere('skeletonChest', [250, 260], 120);
+  A.addWhere('cellGasR cellGasRIn', [92, 500], 26);
+  A.addWhere('meter-arm20 meter-arm40 meter-arm60 meter-arm80', [366, 310], 92); A.addWhere('meter-leg20 meter-leg40 meter-leg60 meter-leg80', [312, 620], 110);
   A.addWhere('leg legBent', [312, 620], 110); A.addWhere('jointKinds', [340, 212], 46); A.addWhere('boneOpen', [290, 560], 60);
   A.addWhere('cell cellGas cellGasIn cellBlur cellSharp', [92, 500], 26); A.addWhere('armCup', [366, 310], 92);
+  // these pictures fill the top left corner, so the small whole body sits in the bottom one
+  ['leg', 'legBent', 'boneOpen', 'jointKinds', 'levels', 'meter-leg20', 'meter-leg40', 'meter-leg60', 'meter-leg80'].forEach((v) => { A.where(v).low = true; });
 })();

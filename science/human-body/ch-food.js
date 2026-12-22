@@ -78,13 +78,13 @@
         { note: '3 parts glow', mix: [{ k: 'feed', n: 3 }] },
       ] },
     // ---------- KS3 ----------
-    { id: 'broken', name: 'Big molecules, small molecules', short: 'Small molecules', band: 'y7', skill: 'Digesting food', noJump: true, fluent: true,
+    { id: 'broken', name: 'Big molecules, small molecules', short: 'Small molecules', band: 'y8', skill: 'Digesting food', noJump: true, fluent: true,
       line: 'Food is made of big molecules: carbohydrates, proteins and fats. Digestion breaks them into small molecules. Carbohydrates, like starch, are broken into sugars, such as glucose. Proteins are broken into amino acids. Fats are broken into fatty acids and glycerol.',
       steps: [
         { note: 'Big and small molecules', mix: [{ k: 'choose', bank: 'bigSmall', n: 3 }] },
         { note: 'What each one is broken into', mix: [{ k: 'choose', bank: 'bigSmall', n: 2 }, { k: 'choose', bank: 'brokenInto', n: 4 }] },
       ] },
-    { id: 'enzymes', name: 'Enzymes', short: 'Enzymes', band: 'y7', skill: 'Enzymes', noJump: true,
+    { id: 'enzymes', name: 'Enzymes', short: 'Enzymes', band: 'y8', skill: 'Enzymes', noJump: true,
       line: 'Enzymes are like tiny scissors. They cut big food molecules into small ones, so they can pass into the blood. Amylase cuts starch. Protease cuts proteins. Lipase cuts fats. Spit has amylase in it, so digestion starts in the mouth. The stomach makes acid, and the liver makes bile.',
       steps: [
         { note: 'Which enzyme?', mix: [{ k: 'choose', bank: 'enzymes', n: 3 }] },

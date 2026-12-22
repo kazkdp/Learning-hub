@@ -90,16 +90,16 @@
     P('shinBones', 'shin bones', 'the', ['skeleton'], 'Look between the knee and the ankle.', 'y3', { noun: 'bone', many: true }),
     P('footBones', 'foot bones', 'the', ['skeleton'], 'Look at the very bottom of the skeleton.', 'y3', { noun: 'bone', many: true }),
     // the science names of the bones (KS3)
-    P('humerus', 'humerus', 'a', ['skeleton', 'arm', 'armBent'], 'Look between the shoulder and the elbow.', 'y7', { noun: 'bone' }),
-    P('radius', 'radius', 'the', ['arm', 'armBent'], 'Look at the forearm bone on the thumb side, where the biceps joins it.', 'y7', { noun: 'bone' }),
-    P('ulna', 'ulna', 'the', ['arm', 'armBent'], 'Look at the forearm bone that makes the point of the elbow.', 'y7', { noun: 'bone' }),
-    P('femur', 'femur', 'a', ['skeleton'], 'Look between the hip and the knee.', 'y7', { noun: 'bone' }),
-    P('tibia', 'tibia', 'a', ['skeleton'], 'Look at the thick bone between the knee and the ankle, on the inside.', 'y7', { noun: 'bone' }),
-    P('fibula', 'fibula', 'a', ['skeleton'], 'Look at the thin bone between the knee and the ankle, on the outside.', 'y7', { noun: 'bone' }),
-    P('sternum', 'sternum', 'the', ['skeleton'], 'Look down the middle of the chest, where the ribs join.', 'y7', { noun: 'bone' }),
-    P('clavicle', 'clavicle', 'a', ['skeleton'], 'Look at the top of the chest, going out to the shoulder.', 'y7', { noun: 'bone' }),
-    P('scapula', 'scapula', 'a', ['skeleton', 'arm', 'armBent'], 'Look at the flat bone behind the top of the ribs, by the shoulder.', 'y7', { noun: 'bone' }),
-    P('vertebrae', 'vertebrae', 'the', ['skeleton'], 'Look at the small bones down the middle.', 'y7', { noun: 'bone', many: true }),
+    P('humerus', 'humerus', 'a', ['armNames', 'skeleton', 'arm', 'armBent', 'skeletonChest'], 'Look between the shoulder and the elbow.', 'y7', { noun: 'bone' }),
+    P('radius', 'radius', 'the', ['armNames', 'arm', 'armBent'], 'Look at the forearm bone on the thumb side, where the biceps joins it.', 'y7', { noun: 'bone' }),
+    P('ulna', 'ulna', 'the', ['armNames', 'arm', 'armBent'], 'Look at the forearm bone that makes the point of the elbow.', 'y7', { noun: 'bone' }),
+    P('femur', 'femur', 'a', ['skeleton', 'skeletonLegs'], 'Look between the hip and the knee.', 'y7', { noun: 'bone' }),
+    P('tibia', 'tibia', 'a', ['skeleton', 'skeletonLegs'], 'Look at the thick bone between the knee and the ankle, on the inside.', 'y7', { noun: 'bone' }),
+    P('fibula', 'fibula', 'a', ['skeleton', 'skeletonLegs'], 'Look at the thin bone between the knee and the ankle, on the outside.', 'y7', { noun: 'bone' }),
+    P('sternum', 'sternum', 'the', ['skeleton', 'skeletonChest'], 'Look down the middle of the chest, where the ribs join.', 'y7', { noun: 'bone' }),
+    P('clavicle', 'clavicle', 'a', ['skeleton', 'skeletonChest'], 'Look at the top of the chest, going out to the shoulder.', 'y7', { noun: 'bone' }),
+    P('scapula', 'scapula', 'a', ['skeleton', 'skeletonChest', 'arm', 'armBent'], 'Look at the flat bone behind the top of the ribs, by the shoulder.', 'y7', { noun: 'bone' }),
+    P('vertebrae', 'vertebrae', 'the', ['skeleton', 'skeletonChest'], 'Look at the small bones down the middle.', 'y7', { noun: 'bone', many: true }),
     // the muscles (Year 3; the pairs and the science names at KS3)
     P('shoulderMuscle', 'shoulder muscle', 'a', ['muscles'], 'Look at the top of an arm.', 'y3', { noun: 'muscle' }),
     P('chestMuscle', 'chest muscle', 'a', ['muscles'], 'Look at the top of the body, below the neck.', 'y3', { noun: 'muscle' }),
@@ -113,8 +113,8 @@
     P('calfMuscle', 'calf muscle', 'a', ['musclesBack'], 'This is the body from behind. Look at the back of a leg, below the knee.', 'y3', { noun: 'muscle' }),
     P('forearmMuscles', 'forearm muscles', 'the', ['muscles'], 'Look between the elbow and the wrist.', 'y3', { noun: 'muscle', many: true }),
     P('tendon', 'tendon', 'a', ['arm', 'armBent'], 'Look at the white strip at the end of the biceps, by the elbow.', 'y3', { job: 'joins a muscle to a bone', jobCard: 'joining a muscle to a bone' }),
-    P('quadriceps', 'quadriceps', 'the', ['muscles'], 'Look at the front of a thigh.', 'y7', { noun: 'muscle', job: 'straightens the leg at the knee', jobCard: 'straightening the leg' }),
-    P('hamstrings', 'hamstrings', 'the', ['musclesBack'], 'This is the body from behind. Look at the back of a thigh.', 'y7', { noun: 'muscle', many: true, job: 'bend the leg at the knee', jobCard: 'bending the leg' }),
+    P('quadriceps', 'quadriceps', 'the', ['muscles', 'leg', 'legBent'], 'Look at the front of a thigh.', 'y7', { noun: 'muscle', whereBy: { leg: 'Look on top of the thigh bone.', legBent: 'Look on top of the thigh bone.' }, job: 'straightens the leg at the knee', jobCard: 'straightening the leg' }),
+    P('hamstrings', 'hamstrings', 'the', ['musclesBack', 'leg', 'legBent'], 'This is the body from behind. Look at the back of a thigh.', 'y7', { noun: 'muscle', whereBy: { leg: 'Look under the thigh bone.', legBent: 'Look under the thigh bone.' }, many: true, job: 'bend the leg at the knee', jobCard: 'bending the leg' }),
     // the heart and blood (Year 6: "the main parts of the human circulatory system, and the functions of the heart,
     // blood vessels and blood"). The heart and the lungs are named early: children meet them long before Year 6.
     // Every job here has an -ing card, so one part and many parts read the same way on the cards.
@@ -186,18 +186,45 @@
     P('hearingNerve', 'hearing nerve', 'the', ['earSection'], 'Look at the yellow tube going from the snail shape to the top on the right.', 'y8', { job: 'carries messages from the ear to the brain', jobCard: 'carrying messages to the brain' }),
     // cells (KS3: "cells as the fundamental unit of living organisms", "the functions of the cell membrane, cytoplasm,
     // nucleus and mitochondria", "the hierarchical organisation of multicellular organisms"). Human cells only.
-    P('cellMembrane', 'cell membrane', 'the', ['cell'], 'Look at the thin edge all round the cell.', 'y7', { job: 'controls what goes in and out of the cell', jobCard: 'controlling what goes in and out' }),
-    P('cytoplasm', 'cytoplasm', 'the', ['cell'], 'Look at the jelly that fills the cell, round the other parts.', 'y7', { job: 'is a jelly where most of the cell’s chemical reactions happen', jobCard: 'holding the cell’s chemical reactions' }),
-    P('nucleus', 'nucleus', 'the', ['cell'], 'Look at the big purple circle in the middle.', 'y7', { job: 'controls the cell and holds its instructions (DNA)', jobCard: 'controlling the cell' }),
-    P('mitochondria', 'mitochondria', 'the', ['cell'], 'Look at the small orange shapes with wiggly lines inside.', 'y7', { many: true, job: 'release energy from food (respiration)', jobCard: 'releasing energy from food' }),
+    P('cellMembrane', 'cell membrane', 'the', ['cell'], 'Look at the thin edge all round the cell.', 'y7', { job: 'lets things in and out of the cell', jobCard: 'letting things in and out' }),
+    P('cytoplasm', 'cytoplasm', 'the', ['cell'], 'Look at the jelly that fills the cell, round the other parts.', 'y7', { job: 'is where chemical reactions happen', jobCard: 'where chemical reactions happen' }),
+    P('nucleus', 'nucleus', 'the', ['cell'], 'Look at the big purple circle in the middle.', 'y7', { job: 'controls the cell', jobCard: 'controlling the cell' }),
+    P('mitochondria', 'mitochondria', 'the', ['cell'], 'Look at the small orange shapes with wiggly lines inside.', 'y7', { many: true, job: 'release energy', jobCard: 'releasing energy' }),
     P('nerveCell', 'nerve cell', 'a', ['special'], 'Look at the cell with branches and one long thin part.', 'y7', { noun: 'cell', job: 'carries messages round the body', jobCard: 'carrying messages round the body' }),
     P('muscleCell', 'muscle cell', 'a', ['special'], 'Look at the long cell with stripes.', 'y7', { noun: 'cell', job: 'gets shorter to move the body', jobCard: 'getting shorter to move the body' }),
     P('ciliatedCell', 'ciliated cell', 'a', ['special'], 'Look at the cell on the right, with tiny hairs on top. The hairs are called cilia.', 'y7', { noun: 'cell', job: 'sweeps dirt and germs up out of the windpipe', jobCard: 'sweeping dirt out of the windpipe' }),
     P('cellL', 'cell', 'a', ['levels'], 'Look at the first box.', 'y7'),
     P('tissue', 'tissue', 'a', ['levels'], 'Look at the box with lots of the same cells together.', 'y7'),
-    P('organL', 'organ', 'an', ['levels'], 'Look at the box with the stomach in it.', 'y7'),
-    P('system', 'organ system', 'an', ['levels'], 'Look at the box with the whole food tube in it.', 'y7'),
+    P('organL', 'organ', 'an', ['levels'], 'Look at the box with the heart in it.', 'y7'),
+    P('system', 'organ system', 'an', ['levels'], 'Look at the box with the heart and all its blood tubes.', 'y7'),
     P('organism', 'organism', 'an', ['levels'], 'Look at the box with a whole person in it.', 'y7'),
+    // the microscope, and how things spread (Year 7)
+    P('microscope', 'microscope', 'the', ['cellBlur', 'cellSharp'], 'Look at the tall tool on the left.', 'y7'),
+    P('wheel', 'wheel', 'the', ['cellBlur', 'cellSharp'], 'Look for the round yellow part on the microscope.', 'y7'),
+    P('cells', 'cells', 'the', ['cellBlur', 'cellSharp'], 'Look in the big circle.', 'y7', { many: true }),
+    P('outsideCell', 'space outside the cell', 'the', ['cellGas', 'cellGasIn', 'cellGasR', 'cellGasRIn'], 'Look next to the cell.', 'y7'),
+    P('insideCell', 'inside of the cell', 'the', ['cellGas', 'cellGasIn', 'cellGasR', 'cellGasRIn'], 'Look at the big round cell.', 'y7'),
+    P('dropSpot', 'drop of colour', 'the', ['waterNear', 'waterFar'], 'Look near the top of the water.', 'y7'),
+    P('restWater', 'clear water', 'the', ['waterNear', 'waterFar'], 'Look at the bottom of the glass.', 'y7'),
+    // organ systems, each on its own whole body (Year 7)
+    P('digestiveS', 'digestive system', 'the', ['systemsA'], 'Look for the stomach and the intestines.', 'y7', { job: 'breaks down food' }),
+    P('breathingS', 'breathing system', 'the', ['systemsA'], 'Look for the lungs.', 'y7', { job: 'takes in air' }),
+    P('circulatoryS', 'circulatory system', 'the', ['systemsA'], 'Look for the heart and the blood tubes.', 'y7', { job: 'moves blood round the body' }),
+    P('skeletalS', 'skeletal system', 'the', ['systemsB'], 'Look for the bones.', 'y7', { job: 'holds the body up' }),
+    P('muscularS', 'muscular system', 'the', ['systemsB'], 'Look for the muscles.', 'y7', { job: 'pulls on the bones' }),
+    P('nervousS', 'nervous system', 'the', ['systemsB'], 'Look for the brain and the nerves.', 'y7', { job: 'carries messages' }),
+    // a bone cut open, and kinds of joint (Year 7)
+    P('marrow', 'marrow', 'the', ['boneOpen'], 'Look in the middle of the bone. It is soft and red.', 'y7', { job: 'makes blood cells', jobCard: 'making blood cells' }),
+    P('hardBone', 'hard bone', 'the', ['boneOpen'], 'Look at the outside of the bone.', 'y7', { job: 'makes the bone strong', jobCard: 'making the bone strong' }),
+    P('ballSocket', 'ball and socket joint', 'the', ['jointKinds'], 'Look for the bone with a round end, in a cup.', 'y7'),
+    P('hingeJoint', 'hinge joint', 'the', ['jointKinds'], 'Look for the joint that bends one way, like a door.', 'y7'),
+    P('cartilage', 'cartilage', 'the', ['jointKinds'], 'Look for the smooth blue layer where the bones meet.', 'y7', { job: 'stops the bones rubbing', jobCard: 'stopping the bones rubbing' }),
+    P('ligament', 'ligament', 'a', ['jointKinds'], 'Look for the strong strap from one bone to the other.', 'y7', { job: 'holds the bones together', jobCard: 'holding the bones together' }),
+    // levers and force (Year 7)
+    P('pivot', 'pivot', 'the', ['armCup', 'seesaw'], 'Look for the place that turns.', 'y7'),
+    P('effort', 'effort', 'the', ['armCup', 'seesaw'], 'Look for the thing that pulls or pushes.', 'y7'),
+    P('load', 'load', 'the', ['armCup', 'seesaw'], 'Look for the thing that is lifted.', 'y7'),
+    P('forceMeter', 'force meter', 'the', ['meter-arm20', 'meter-arm60', 'meter-leg80'], 'Look at the tall tool with numbers.', 'y7'),
     // growing up (Year 2: "animals, including humans, have offspring which grow into adults"; Year 5: "the changes as
     // humans develop to old age"). Life stages only: puberty is left out (Kas, 21 Dec 2026).
     P('baby', 'baby', 'the', ['lifeStages', 'lifeMixed', 'lifeThree'], 'Look at the smallest person, sitting on the floor.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
@@ -216,7 +243,9 @@
   // The word for a card: "incisors" for kinds of teeth, the part's name for everything else.
   // Things in the pictures and on the cards that are not parts of the body (flow-art.js).
   const THINGS = { 'blood-drop': 'blood', 'water-drop': 'water', oxygen: 'oxygen', 'food-bit': 'food', running: 'running', resting: 'resting', asleep: 'sleeping',
-    'bones-longer': 'longer bones', 'teeth-adult': 'adult teeth', 'hand-old': 'wrinkled skin', 'muscle-weak': 'weaker muscles', 'lamp-on': 'bright light', 'lamp-off': 'dim light', bell: 'a loud bell' };
+    'bones-longer': 'longer bones', 'teeth-adult': 'adult teeth', 'hand-old': 'wrinkled skin', 'muscle-weak': 'weaker muscles', 'lamp-on': 'bright light', 'lamp-off': 'dim light', bell: 'a loud bell',
+    'bone-adult': 'bone', 'hand-young': 'hand', 'skin-cells': 'skin cells', 'cell-red': 'blood cell', 'cell-muscle': 'muscle cell', dropper: 'a drop of colour', mug: 'a cup', 'ball-red': 'a ball',
+    'joint-shoulder': 'shoulder', 'joint-elbow': 'elbow', 'joint-hip': 'hip', 'joint-knee': 'knee' };
   const word = id => (BY[id] && (BY[id].plural || BY[id].name)) || THINGS[id] || id;
   // "Which part churns the food…?" / "Which teeth tear food?"
   const jobQuestion = id => { const p = BY[id]; return 'Which ' + (p.teeth ? 'teeth' : (p.noun || 'part') + (p.many ? 's' : '')) + ' ' + p.job + '?'; };
