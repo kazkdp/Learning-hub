@@ -1,5 +1,5 @@
 /* UK Coins & Shopping – the money games (window.CoinPlay): three short games to play for fun with what he already knows.
-   Coin pairs (from the start) · Clear the tray (after Count coins to 20p) · Be the shopkeeper (after Pay the price).
+   Coin pairs (from the start) · Clear the tray (with Count coins to 20p) · Be the shopkeeper (with Give the next pound: is it enough pounds? With Pay the price: is it exact?).
    No stars, no score, no clock: they never touch the ladder. Each ends by itself with "Play again" and "Back". */
 (function () {
   'use strict';
@@ -7,15 +7,15 @@
   let X = null, live = 0;
   const later = (ms, f) => { const t = live; setTimeout(() => { if (t === live) f(); }, ms); };
   const GAMES = [
-    { id: 'pairs', name: 'Coin pairs', line: 'Find two that match', from: 1, pic: () => A.coin(20) + A.coin(20) },
-    { id: 'clear', name: 'Clear the tray', line: 'Make the same amount again and again', from: 8, pic: () => A.pic('moneybox', 'tillpic') },
-    { id: 'shop', name: 'Be the shopkeeper', line: 'Check the money', from: 9, pic: () => A.pic('till', 'tillpic') }
+    { id: 'pairs', name: 'Coin pairs', line: 'Find two that match', from: 'match-coin', pic: () => A.coin(20) + A.coin(20) },
+    { id: 'clear', name: 'Clear the tray', line: 'Make the same amount again and again', from: 'count-small', pic: () => A.pic('moneybox', 'tillpic') },
+    { id: 'shop', name: 'Be the shopkeeper', line: 'Check the money', from: 'next-pound', or: 'pay-exact', pic: () => A.pic('till', 'tillpic') }
   ];
   function say(t) { $('playSay').textContent = t; X.say(t); }
   function open() {
     live++; X.S.paused = true; X.S.token++; X.S.back = null; clearTimeout(X.S.timer); X.coach.hideAllCards();
     $('playroom').hidden = false; $('playTitle').textContent = 'Money games'; $('playSay').textContent = '';
-    $('playMain').innerHTML = `<div class="pmenu">${GAMES.filter((g) => X.reached() >= g.from).map((g) => `<button type="button" class="pcard" data-game="${g.id}"><span class="ppic">${g.pic()}</span><b>${g.name}</b><small>${g.line}</small></button>`).join('')}</div>`;
+    $('playMain').innerHTML = `<div class="pmenu">${GAMES.filter((g) => X.at(g.from) || (g.or && X.at(g.or))).map((g) => `<button type="button" class="pcard" data-game="${g.id}"><span class="ppic">${g.pic()}</span><b>${g.name}</b><small>${g.line}</small></button>`).join('')}</div>`;
   }
   function close() { live++; $('playroom').hidden = true; X.onClose(); }
   function start(id) { live++; $('playTitle').textContent = GAMES.find((g) => g.id === id).name; ({ pairs, clear, shop })[id](); }
@@ -27,7 +27,7 @@
   /* ---------- 1. pairs: turn two over ---------- */
   let P = null;
   function pairs() {
-    const far = X.reached() >= 6, pool = far ? [1, 2, 5, 10, 20, 50] : [1, 2, 5, 10, 20, 50, 100, 200];
+    const far = X.at('coin-heads'), pool = far ? [1, 2, 5, 10, 20, 50] : [1, 2, 5, 10, 20, 50, 100, 200];
     const four = CD.shuffle(pool).slice(0, 4);
     P = { cards: CD.shuffle(four.concat(four).map((v, i) => ({ v, face: far && i > 3 ? 'w' : 'n' }))), up: [], busy: false, left: 4 };
     $('playMain').innerHTML = `<div class="pairs">${P.cards.map((c, i) => `<button type="button" class="pair" data-pair="${i}" aria-label="Card ${i + 1}"><span class="pback"></span><span class="pfront">${A.coin(c.v, c.face)}</span></button>`).join('')}</div>`;
@@ -56,7 +56,7 @@
   function can(coins, target) { let s = new Set([0]); coins.forEach((c) => { const n = new Set(s); s.forEach((x) => { if (x + c <= target) n.add(x + c); }); s = n; }); return s.has(target); }
   const dots = (n) => [0, 1, 2, 3].map((i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('');   // one dot for each amount made
   function clear() {
-    const r = X.reached(), target = r >= 13 ? 100 : (r >= 10 ? 20 : 10), pool = target === 100 ? [10, 20, 50] : (target === 20 ? [2, 5, 10] : [1, 2, 5]);
+    const target = X.at('pay-pound') ? 100 : (X.at('same-amount') ? 20 : 10), pool = target === 100 ? [10, 20, 50] : (target === 20 ? [2, 5, 10] : [1, 2, 5]);
     let coins = []; for (let i = 0; i < 4; i++) coins = coins.concat(split(target, pool));
     C = { target, coins: CD.shuffle(coins).map((v, i) => ({ v, i, gone: false })), sel: [], last: [], made: 0 };
     $('playMain').innerHTML = `<div class="clear"><div class="cgrid">${C.coins.map((c) => `<button type="button" class="cbtn" data-clear="${c.i}" aria-label="${fm(c.v)}">${A.coin(c.v)}</button>`).join('')}</div><div class="cside"><div class="jar">${A.pic('moneybox')}<span id="jarIn"></span></div><div class="kdots" id="jarDots">${dots(0)}</div><b id="jarSay">Make ${fm(target)}</b></div></div>`;
@@ -88,17 +88,27 @@
   /* ---------- 3. be the shopkeeper: is it the right money? ---------- */
   let K = null;
   const hand = '<svg class="handpic" viewBox="0 0 200 90" aria-hidden="true"><path d="M0 22 H74 V76 H0Z" fill="#5c7f78"/><path d="M66 18 H84 V80 H66Z" fill="#7a9d95"/><path d="M84 28 C108 18 130 20 150 26 L190 34 C198 36 198 47 190 47 L150 46 C172 50 176 52 174 58 C172 64 160 62 146 60 C160 66 160 74 150 74 C126 76 104 76 84 70Z" fill="#d9a77c"/><path d="M150 46 C140 46 132 44 126 40 M146 60 C138 58 132 56 126 54" fill="none" stroke="#b98459" stroke-width="2.5" stroke-linecap="round"/></svg>';
-  function shop() { K = { n: 0 }; customer(); }
+  function shop() { K = { n: 0, pounds: !X.at('pay-exact') || (X.at('next-pound') && Math.random() < 0.5) }; customer(); }   // pounds: is it enough? no sums
   function customer() {
     if (K.n >= 5) { finish('shop', 'The shop is closed. Good work!'); return; }
     K.n++;
-    const big = X.reached() >= 13, by = big ? 5 : 1, price = by * CD.int(big ? 6 : 4, big ? 38 : 20), pool = big ? [5, 10, 20, 50, 100] : [1, 2, 5, 10], kind = CD.pick(['right', 'right', 'less', 'more']);
+    if (K.pounds) { poundCustomer(); return; }
+    const big = X.at('pay-pound'), by = big ? 5 : 1, price = by * CD.int(big ? 6 : 4, big ? 38 : 20), pool = big ? [5, 10, 20, 50, 100] : [1, 2, 5, 10], kind = CD.pick(['right', 'right', 'less', 'more']);
     const small = big ? [5, 10] : [1, 2], d = kind === 'right' ? 0 : (kind === 'less' ? -CD.pick(small) : CD.pick(small));
     K.pay = CD.fewest(price + d, pool); K.price = price; K.kind = d < 0 ? 'less' : (d > 0 ? 'more' : 'right'); K.over = false;
+    counter(price, [['less', 'Not enough'], ['right', 'Just right'], ['more', 'Too much']]);
+    say('It costs ' + fm(price) + '. Is this the right money?');
+  }
+  function poundCustomer() {
+    const w = CD.int(1, 5), price = w * 100 + CD.pick([20, 40, 50, 60, 80, 99]), enough = Math.random() < 0.6, n = enough ? w + 1 : Math.max(1, w - CD.int(0, 1));
+    K.pay = Array(n).fill(100); K.price = price; K.kind = enough ? 'more' : 'less'; K.over = false;
+    counter(price, [['less', 'Not enough'], ['more', 'Enough']]);
+    say('It costs ' + fm(price) + '. Have they given enough?');
+  }
+  function counter(price, answers) {
     const list = CD.ITEMS.filter((i) => price >= i.lo && price <= i.hi), item = CD.pick(list.length ? list : CD.ITEMS.slice(0, 4));
     $('playMain').innerHTML = `<div class="kshop"><div class="kdots">${[1, 2, 3, 4, 5].map((i) => `<i class="${i < K.n ? 'on' : (i === K.n ? 'now' : '')}"></i>`).join('')}</div><div class="counter"><div class="buy">${A.thing(item.id, 'forsale')}${A.tag(price)}</div><div class="matwrap"><div class="mat">${K.pay.map((v) => `<span class="still">${A.coin(v)}</span>`).join('')}</div><div class="khand">${hand}</div></div></div><div class="aid" id="kaid"></div>
-      <div class="choices"><button type="button" class="ans wide" data-till="less">Not enough</button><button type="button" class="ans wide" data-till="right">Just right</button><button type="button" class="ans wide" data-till="more">Too much</button></div></div>`;
-    say('It costs ' + fm(price) + '. Is this the right money?');
+      <div class="choices">${answers.map((a) => `<button type="button" class="ans wide" data-till="${a[0]}">${a[1]}</button>`).join('')}</div></div>`;
   }
   function till(k, el) {
     if (K.over) return;
