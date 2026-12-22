@@ -1,6 +1,6 @@
 # How to make a Library book (for ChatGPT / Codex or Antigravity)
 
-You can make a whole book from here: the story, the pictures and the Google voice. `books/LIBRARY-RULES.md` says what a finished book must be; this page is how to get there. Work only in `books/`, on your own branch named after the book.
+You can make a whole book from here: the story, the pictures and the Google voice. `books/LIBRARY-RULES.md` says what a finished book must be; this page is how to get there. Work only in `books/`.
 
 ## Before the first book (Kas, once)
 
@@ -11,15 +11,24 @@ You can make a whole book from here: the story, the pictures and the Google voic
 
 ## The steps
 
-1. **Get the latest `main`** and start a branch, such as `library-pips-cosy-basket`.
+1. **Get the latest `main` before every book:** `git switch main`, then `git pull`. The steps, the tool and the word bank change between books. If git says your own changes are in the way, `git stash -u` puts them aside safely.
 2. **Write the story** in `books/<slug>/story.json` (format below). Kas agrees the story before any picture is painted. Some stories are already written: look for a `story.json` whose book is not in `books/catalog.json`.
 3. **See which words are new:** `python3 tools/bake-book.py check <slug>`. It lists the words already recorded and the new ones. Where a recorded word says the same thing just as well, use it: the child meets it again, and nothing needs recording. Never bend a sentence out of shape to save a word.
 4. **Paint the pictures** into `books/<slug>/raw/`, exactly as `books/ART-REQUEST.md` says: one try each, four pages to a picture, no separate cover, and Kas sees the first four before you go on.
 5. **Record and build:** `python3 tools/bake-book.py bake <slug>`. It makes the pictures web-sized, records each page, records only the new words, times every word for the highlighting, and writes `book.json`, the word bank and the catalogue. Use only this tool: don't write your own script, and don't record or time anything another way. To record a page again: `--again 3`, only if it came out wrong.
 6. **Check** it against the five questions in `LIBRARY-RULES.md` §2, then run `node tools/check-library.mjs`. Then open `library/reader.html?book=<slug>` through a local web server, turn every page, play every page, and tap every new word. If it has easier words, do the same with those.
-7. **Commit** `books/<slug>/`, `books/_words/` and `books/catalog.json`, and push the branch. Tell Kas it is not live yet. Claude checks it, and Kas says publish.
+7. **Put it live:** `python3 tools/bake-book.py publish <slug>`. It takes the latest live site, adds this one book, its new words and its place on the shelf, checks the whole Library, and pushes to `main`. It changes nothing else and refuses a book that fails the check. Never push to `main` any other way, and never force it. If it stops, give Kas its message.
+8. **Tell Kas** the link it prints, and anything you were unsure about. He reads it on the site and comes back if something needs fixing: put it right, `bake`, and `publish` again.
 
-Make one book at a time, so the shared word bank never has two versions.
+**A book made in an old copy of the repo** doesn't need moving by hand. From that folder:
+
+```
+git fetch origin
+git worktree add ../learning-hub-latest origin/main
+python3 ../learning-hub-latest/tools/bake-book.py publish <slug> --from .
+```
+
+Make one book at a time.
 
 ## `story.json`
 

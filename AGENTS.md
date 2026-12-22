@@ -14,7 +14,7 @@ Several AI agents work here at the same time, usually on different games. These 
 
 **How a game usually comes together (Kas, 20 Dec 2026):** Claude builds the first version from Kas's idea and registers it; Google AI Studio then fills it out and improves it, inside that game's files.
 
-**Library books (Kas, 22 Dec 2026):** ChatGPT/Codex or Antigravity makes the Library's picture books, whichever Kas asks, following `books/HOW-TO-MAKE-A-BOOK.md` and `books/LIBRARY-RULES.md`. It only writes `books/<slug>/`, the shared word bank in `books/_words/` and `books/catalog.json`, on its own branch. It never touches the Library pages (`library/`), `list.txt`, `kit/`, `tools/` or anything else, and leaves its changes for Claude to check and Kas to publish.
+**Library books (Kas, 22 Dec 2026):** ChatGPT/Codex or Antigravity makes the Library's picture books, whichever Kas asks, following `books/HOW-TO-MAKE-A-BOOK.md` and `books/LIBRARY-RULES.md`. It only writes `books/<slug>/`, the shared word bank in `books/_words/` and `books/catalog.json`, and never touches the Library pages (`library/`), `list.txt`, `kit/`, `tools/` or anything else. **A finished book goes straight live** with `python3 tools/bake-book.py publish <slug>`, without waiting for Claude or for Kas to say publish: Kas reads it on the site and says if something needs fixing. That command is the only way it may change `main`.
 
 **My Body pictures (Kas, 21 Dec 2026):** ChatGPT (Codex) paints them. Its one job sheet is `science/human-body/art-brief/REQUEST.md`, which always holds the current request. It gives Kas a zip or, only if he asks, uploads to `science/human-body/art-brief/inbox/` on the branch `chatgpt-art`, and changes nothing else in the repo. Claude cuts the pictures (`prepare.py`), fits them into the app and checks them; Kas publishes.
 
@@ -97,7 +97,7 @@ When you change a shared file:
 
 - `node tools/check-game.mjs <your page>` and `node tools/check-all.mjs` pass (`check-all` runs every check, the unit tests included).
 - You have looked at screenshots and played it in a browser, clicking only what can be seen (a scripted click can press a button a child can't see), on a Chromebook size (1366×650) and a phone size (390×844), with no errors in the console.
-- Kas has said "publish" or "go live". Then push to `main`, wait up to 10 minutes, and check the live page.
+- Kas has said "publish" or "go live" (Library books are the one exception, above). Then push to `main`, wait up to 10 minutes, and check the live page.
 
 ## Good to know
 
