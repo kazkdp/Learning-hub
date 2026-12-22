@@ -8,11 +8,18 @@
   python3 tools/bake-book.py publish <slug>  puts a finished book on the live site, and touches nothing else
   python3 tools/bake-book.py publish <slug> --from ../old-copy   the same, for a book made in another copy of the repo
 
+  The waiting list, books/WAITING-LIST.md. These always use the live list, and change nothing else:
+  python3 tools/bake-book.py list                      what is being made, and what is next
+  python3 tools/bake-book.py add "A snail who is late"     puts an idea on the list
+  python3 tools/bake-book.py start --by ChatGPT        takes the next book, so nobody else makes it
+  python3 tools/bake-book.py start "snail" --title "The Late Snail" --by ChatGPT     takes the one you name
+  python3 tools/bake-book.py drop <slug>               puts a book back, when you can't finish it
+
 You write books/<slug>/story.json and put the pictures in books/<slug>/raw/ (cover.png, p01.png …).
 The steps and the story.json format are in books/HOW-TO-MAKE-A-BOOK.md.
 
 What "bake" does:
-  - pictures: raw/*.png or .jpg -> cover.webp and art/pNN.webp (1152x864)
+  - pictures: raw/*.png or .jpg -> cover.webp and art/pNN.webp (1152x864), and raw/hero.png -> hero.webp
   - one narration clip per page, and the time of every word in it (worked out offline by pocketsphinx)
   - one clip for each word that books/_words/ does not have yet; words already there are reused
   - writes book.json, books/_words/words-map.json and the book's line in books/catalog.json
@@ -41,6 +48,7 @@ BOOKS = ROOT / 'books'
 WORDS_DIR = BOOKS / '_words'
 WORDS_MAP = WORDS_DIR / 'words-map.json'
 CATALOG = BOOKS / 'catalog.json'
+WAITING = 'books/WAITING-LIST.md'
 
 # One voice for every single-word clip, whatever voice a book is read in, so shared words always match.
 WORD_VOICE = 'en-GB-Chirp3-HD-Sulafat'
@@ -391,6 +399,14 @@ def split(slug, picture, names):
         print(f'  {name}.png')
 
 
+def keep_hero(folder):
+    """The character sheet, small enough to keep in git, so any maker on any computer can paint the same characters."""
+    src, out = picture_source(folder, 'hero'), folder / 'hero.webp'
+    if src and not (out.exists() and out.stat().st_mtime >= src.stat().st_mtime):
+        run_ffmpeg(['-i', str(src), '-vf', "scale='min(1600,iw)':-2:flags=lanczos", '-frames:v', '1', '-c:v', 'libwebp', '-quality', '88', str(out)])
+        print(f'  character sheet: {out.stat().st_size // 1024} KB')
+
+
 def bake(slug, again):
     folder, story, pages = load_story(slug)
     bank = load_json(WORDS_MAP)
@@ -418,6 +434,7 @@ def bake(slug, again):
 
     count = len(story['pages'])
     make_pictures(folder, count, story.get('coverPage'))
+    keep_hero(folder)
     out_pages = []
     for page in pages:
         mp3 = folder / 'audio' / f'{page["name"]}.mp3'
@@ -457,7 +474,7 @@ def bake(slug, again):
 def git(where, *args):
     done = subprocess.run(['git', '-C', str(where), *args], capture_output=True, text=True, encoding='utf-8')
     if done.returncode:
-        raise BookError(f'git {args[0]} failed: {(done.stderr or done.stdout).strip()[-400:]}')
+        raise BookError(f'git {args[0]} failed: {(done.stderr or done.stdout).strip()[-2000:]}')
     return done.stdout.strip()
 
 
@@ -475,7 +492,7 @@ def copy_book(slug, source, site):
 
     for old in ('art', 'audio'):
         shutil.rmtree(live / old, ignore_errors=True)
-    for pattern in ('story.json', 'cover.webp', 'art/*.webp', 'audio/*.mp3'):
+    for pattern in ('story.json', 'cover.webp', 'hero.webp', 'art/*.webp', 'audio/*.mp3'):
         for f in made.glob(pattern):
             to = live / f.relative_to(made)
             to.parent.mkdir(parents=True, exist_ok=True)
@@ -499,38 +516,202 @@ def copy_book(slug, source, site):
     return book
 
 
-def publish(slug, source):
-    if not re.match(r'^[a-z0-9-]+$', slug):
-        raise BookError('the book folder name may only use a-z, 0-9 and -')
-    if not (source / 'books' / slug / 'book.json').exists():
-        raise BookError(f'there is no finished book in {source / "books" / slug}')
+def change_live(change):
+    """Makes one change to the live site: change(site) edits a fresh copy of it and returns what to call the change."""
     for attempt in range(1, 4):
         git(ROOT, 'fetch', 'origin', 'main')
         holder = Path(tempfile.mkdtemp(prefix='library-'))
         site = holder / 'site'
         git(ROOT, 'worktree', 'add', '--detach', str(site), 'origin/main')
         try:
-            book = copy_book(slug, source, site)
+            message = change(site)
             tested = subprocess.run(['node', 'tools/check-library.mjs'], cwd=site, capture_output=True, text=True, encoding='utf-8')
             if tested.returncode:
-                raise BookError('not published, because the check found problems:\n' + tested.stdout.strip())
+                raise BookError('not put live, because the check found problems:\n' + tested.stdout.strip())
             git(site, 'add', '--', 'books')
             if not git(site, 'status', '--porcelain'):
-                print('Nothing to do: the live site already has this book exactly as it is here.')
-                return
-            git(site, 'commit', '-m', f'Library: {book["title"]}')
+                return False
+            git(site, 'commit', '-m', message)
             try:
                 git(site, 'push', 'origin', 'HEAD:refs/heads/main')
             except BookError as err:
                 if attempt == 3 or not re.search(r'fetch first|non-fast-forward|cannot lock ref', str(err)):
                     raise
-                continue      # somebody else published in the last few seconds: start again from their version
-            print(f'Published: {book["title"]}. It is on the shelf within about 10 minutes:')
-            print(f'https://kazkdp.github.io/Learning-hub/library/reader.html?book={slug}')
-            return
+                continue      # somebody else changed the site in the last few seconds: start again from their version
+            return True
         finally:
             subprocess.run(['git', '-C', str(ROOT), 'worktree', 'remove', '--force', str(site)], capture_output=True)
             shutil.rmtree(holder, ignore_errors=True)
+
+
+def publish(slug, source):
+    if not re.match(r'^[a-z0-9-]+$', slug):
+        raise BookError('the book folder name may only use a-z, 0-9 and -')
+    if not (source / 'books' / slug / 'book.json').exists():
+        raise BookError(f'there is no finished book in {source / "books" / slug}')
+
+    def change(site):
+        book = copy_book(slug, source, site)
+        WaitingList(site).save()       # reading it ticks off whatever is on the shelf
+        return f'Library: {book["title"]}'
+
+    if change_live(change):
+        print(f'Published: {slug}. It is on the shelf within about 10 minutes, and ticked off the waiting list:')
+        print(f'https://kazkdp.github.io/Learning-hub/library/reader.html?book={slug}')
+    else:
+        print('Nothing to do: the live site already has this book exactly as it is here.')
+
+
+# ---------- The waiting list ----------
+
+def slug_of(title):
+    """'Pip's Cosy Basket' -> 'pips-cosy-basket', the name of the book's folder."""
+    return re.sub(r'[^a-z0-9]+', '-', re.sub(r"['’]", '', title.lower())).strip('-')
+
+
+class WaitingList:
+    """books/WAITING-LIST.md: headings with one book to a line, 'Title · Year · Shelf'. Kas may edit it by hand."""
+    MAKING, READY, IDEAS, PLAN, DONE = 'Being made now', 'Story ready', "Kas's ideas", 'From the plan', 'Finished'
+
+    def __init__(self, site):
+        self.path = site / WAITING
+        self.top, *parts = re.split(r'^## +', self.path.read_text(encoding='utf-8'), flags=re.M)
+        self.lists = {name: [] for name in (self.MAKING, self.READY, self.IDEAS, self.PLAN, self.DONE)}
+        for part in parts:
+            name, _, body = part.partition('\n')
+            name = name.strip().replace('’', "'")
+            if name not in self.lists:
+                raise BookError(f'{WAITING} has a heading this tool does not know: "{name}"')
+            self.lists[name] += [m[1].strip() for m in re.finditer(r'^[-*] +(.+)$', body, re.M)]
+        self.site = site
+        self.on_shelf = {b['id']: b['title'] for b in load_json(site / 'books/catalog.json')['books']}
+        self.tick_off()
+
+    def tick_off(self):
+        """Whatever is on the shelf is finished, however it got there."""
+        done = {slug_of(self.title(x)) for x in self.lists[self.DONE]}
+        for name in (self.MAKING, self.READY, self.IDEAS, self.PLAN):
+            for line in [x for x in self.lists[name] if slug_of(self.title(x)) in self.on_shelf]:
+                self.lists[name].remove(line)
+                if slug_of(self.title(line)) not in done:
+                    self.lists[self.DONE].append(line)
+                    done.add(slug_of(self.title(line)))
+        self.lists[self.DONE] += [title for slug, title in self.on_shelf.items() if slug not in done]
+
+    @staticmethod
+    def title(line):
+        return line.split(' · ')[0].strip()
+
+    def find(self, wanted, names):
+        """The one line meant by a folder name, a title or a few words of it."""
+        lines = [(name, x) for name in names for x in self.lists[name]]
+        same = [f for f in lines if slug_of(self.title(f[1])) == slug_of(wanted)]
+        found = same or [f for f in lines if slug_of(wanted) and slug_of(wanted) in slug_of(f[1])]
+        if len(found) > 1:
+            raise BookError(f'"{wanted}" could be: ' + '; '.join(self.title(x) for _, x in found[:6]) + ('; and more' if len(found) > 6 else ''))
+        return found[0] if found else (None, None)
+
+    def has_story(self, line):
+        return (self.site / 'books' / slug_of(self.title(line)) / 'story.json').exists()
+
+    def save(self):
+        text = self.top.rstrip() + '\n'
+        for name, lines in self.lists.items():
+            text += f'\n## {name}\n' + ('\n' + ''.join(f'- {x}\n' for x in lines) if lines else '')
+        self.path.write_text(text, encoding='utf-8', newline='\n')
+
+
+def live_list():
+    """The list as it is on the live site now, whatever this copy of the repo says."""
+    git(ROOT, 'fetch', 'origin', 'main')
+    holder = Path(tempfile.mkdtemp(prefix='library-'))
+    try:
+        for name in (WAITING, 'books/catalog.json'):
+            (holder / name).parent.mkdir(parents=True, exist_ok=True)
+            (holder / name).write_text(git(ROOT, 'show', f'origin/main:{name}'), encoding='utf-8')
+        return WaitingList(holder)
+    finally:
+        shutil.rmtree(holder, ignore_errors=True)
+
+
+def show_list():
+    waiting = live_list()
+    for name, lines in waiting.lists.items():
+        some = lines[:5] if name == waiting.PLAN else lines
+        print(f'{name} ({len(lines)})')
+        print(''.join(f'  {x}\n' for x in some) + (f'  … and {len(lines) - len(some)} more\n' if len(some) < len(lines) else ''))
+
+
+def add_idea(idea):
+    idea = ' '.join(idea.split())
+    if not slug_of(idea):
+        raise BookError('say what the book is about, such as: add "A snail who is late for school"')
+
+    def change(site):
+        waiting = WaitingList(site)
+        name, line = waiting.find(idea, waiting.lists)
+        if line and slug_of(waiting.title(line)) == slug_of(idea.split(' · ')[0]):
+            if name != waiting.PLAN:
+                raise BookError(f'that is on the list already, under "{name}": {line}')
+            waiting.lists[name].remove(line)      # planned for one day: Kas asking for it moves it up
+            waiting.lists[waiting.IDEAS].append(line)
+            waiting.save()
+            return f'Library waiting list: {waiting.title(line)} moves up'
+        waiting.lists[waiting.IDEAS].append(idea)
+        waiting.save()
+        return 'Library waiting list: a new idea'
+
+    change_live(change)
+    print(f'Added to the waiting list: {idea}')
+
+
+def start(wanted, maker, title):
+    if not maker:
+        raise BookError('say who is making it, such as: start --by ChatGPT')
+    taken = {}
+
+    def change(site):
+        waiting = WaitingList(site)
+        queue = (waiting.READY, waiting.IDEAS, waiting.PLAN)
+        if wanted:
+            name, line = waiting.find(wanted, queue)
+            if not line:
+                where, line = waiting.find(wanted, (waiting.MAKING, waiting.DONE))
+                raise BookError(f'"{wanted}" is not waiting' + (f'. It is under "{where}": {line}' if line else ', so add it first'))
+        else:
+            name, line = next(((n, waiting.lists[n][0]) for n in queue if waiting.lists[n]), (None, None))
+            if not line:
+                raise BookError('the waiting list is empty')
+        waiting.lists[name].remove(line)
+        if title:
+            other, clash = waiting.find(title, waiting.lists)
+            if clash and slug_of(waiting.title(clash)) == slug_of(title):
+                raise BookError(f'there is a book called "{title}" already, under "{other}"')
+            line = ' · '.join([title, *line.split(' · ')[1:]])
+        taken.update(line=line, slug=slug_of(waiting.title(line)), ready=waiting.has_story(line))
+        waiting.lists[waiting.MAKING].append(f'{line} · {maker}, {time.strftime("%d %b %Y").lstrip("0")}')
+        waiting.save()
+        return f'Library waiting list: {maker} is making {waiting.title(line)}'
+
+    change_live(change)
+    print(f'Yours: {taken["line"]}\nFolder: books/{taken["slug"]}/')
+    print('The story is written and agreed: get the latest main, then paint.' if taken['ready'] else
+          'There is no story yet: write it, and show Kas before you paint anything.')
+
+
+def drop(wanted):
+    def change(site):
+        waiting = WaitingList(site)
+        _, line = waiting.find(wanted, (waiting.MAKING,))
+        if not line:
+            raise BookError(f'"{wanted}" is not being made now')
+        waiting.lists[waiting.MAKING].remove(line)
+        waiting.lists[waiting.READY if waiting.has_story(line) else waiting.IDEAS].insert(0, line.rpartition(' · ')[0] or line)
+        waiting.save()
+        return f'Library waiting list: {waiting.title(line)} is free again'
+
+    change_live(change)
+    print('Put back at the top of the list.')
 
 
 def check(slug):
@@ -548,12 +729,16 @@ def check(slug):
 
 def main():
     ap = argparse.ArgumentParser(description='Make a Library book.')
-    ap.add_argument('job', choices=['check', 'bake', 'split', 'publish'])
-    ap.add_argument('slug')
+    ap.add_argument('job', choices=['check', 'bake', 'split', 'publish', 'list', 'add', 'start', 'drop'])
+    ap.add_argument('slug', nargs='?', default='')
     ap.add_argument('grid', nargs='*', help='split: the picture in raw/, then four names')
     ap.add_argument('--again', default='', help='pages to record again, such as 3,5')
     ap.add_argument('--from', dest='source', default=ROOT, help='publish: the copy of the repo the book was made in')
+    ap.add_argument('--by', default='', help='start: who is making the book')
+    ap.add_argument('--title', default='', help="start: the book's proper title, when the list only has an idea")
     a = ap.parse_args()
+    if not a.slug and a.job not in ('list', 'start'):
+        ap.error(f'{a.job} needs the book')
     try:
         if a.job == 'check':
             check(a.slug)
@@ -561,6 +746,14 @@ def main():
             split(a.slug, a.grid[0] if a.grid else '', a.grid[1:])
         elif a.job == 'publish':
             publish(a.slug, Path(a.source).resolve())
+        elif a.job == 'list':
+            show_list()
+        elif a.job == 'add':
+            add_idea(a.slug)
+        elif a.job == 'start':
+            start(a.slug, a.by, a.title)
+        elif a.job == 'drop':
+            drop(a.slug)
         else:
             bake(a.slug, {int(x) for x in a.again.split(',') if x.strip()})
     except BookError as err:
