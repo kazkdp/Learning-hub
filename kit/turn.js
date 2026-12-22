@@ -177,7 +177,7 @@
     function open() { if (!root) return Promise.resolve(); phase = 'show'; root.classList.add('is-show'); fold(); swish(); return pause(1100); }
     function padSpot() { var h = $.hand.offsetWidth * 1.5, p = $.pad.offsetWidth, k = p * 0.68 / h; return { x: root.clientWidth / 2 - $.hand.offsetWidth * k * (0.5 - TIP.x), y: root.clientHeight / 2 - p * 0.41, k: k }; }
     function handOver() {
-      var mine = run;
+      var mine = run, eager = false;
       return home().then(function () { return pause(250); }).then(function () {
         if (mine !== run) return new Promise(function () {});
         phase = 'closed'; root.classList.remove('is-show'); fold(); swish();
@@ -186,10 +186,13 @@
         if (mine !== run) return new Promise(function () {});
         held = false; $.rod.style.opacity = 0; $.owl.style.setProperty('--wing', '0deg'); $.owl.style.setProperty('--nod', '0deg');
         phase = 'offer'; root.classList.add('is-offer');
+        /* a tap on the pad while the hand is still on its way counts: it is taken as the hand lands */
+        $.pad.onclick = function () { if (phase === 'offer' && mine === run) eager = true; };
         var p = padSpot();
         return glide(p.x, p.y, 0, p.k, 1100, 40);
       }).then(function () {
         if (mine !== run) return new Promise(function () {});
+        if (eager) { phase = 'taken'; $.pad.onclick = null; $.hand.classList.add('is-press'); chime(); return; }
         chime(); $.hand.classList.add('is-offer'); $.pad.tabIndex = 0; $.pad.focus({ preventScroll: true, focusVisible: false });
         if (o.say) o.say('Now it’s your turn!');
         return new Promise(function (taken) {
