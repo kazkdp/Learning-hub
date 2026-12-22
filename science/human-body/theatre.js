@@ -382,12 +382,12 @@
   // A part of the picture shakes, squeezes or beats, where it is (a painted picture has no loose parts: its glow does it).
   async function partAct(id, kind) {
     const f = current(); if (!f) return true;
-    const list = [...f.el.querySelectorAll('[data-organ="' + id + '"]')], g = list.length ? list : [glow(f, id)];
+    const list = [...f.el.querySelectorAll('[data-organ="' + id + '"]')], g = list.length ? list : [...glow(f, id).children];   // (not the glow itself: its transform puts it in its place)
     g.forEach((e) => { e.style.transformBox = 'fill-box'; e.style.transformOrigin = 'center'; });
     const ok = await tween(kind === 'shake' ? 1500 : 2200, (t, raw) => {
       const w = Math.sin(raw * Math.PI * (kind === 'shake' ? 16 : 6));
       const tr = kind === 'shake' ? 'translateX(' + 5 * w * (1 - raw * 0.5) + 'px)' : 'scale(' + (1 + 0.05 * w) + ',' + (1 - 0.05 * w) + ')';
-      g.forEach((e) => { if (list.length) e.style.transform = tr; else e.style.opacity = 0.6 + 0.4 * w; });
+      g.forEach((e) => { e.style.transform = tr; });
     }, (t) => t);
     g.forEach((e) => { e.style.transform = ''; });
     return ok;
