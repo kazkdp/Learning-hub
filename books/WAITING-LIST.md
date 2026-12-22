@@ -9,10 +9,10 @@ One list for everybody, so no book is made twice. The next book is the first one
 ## Being made now
 
 - The Three Little Pigs · Year 1 · Tales everyone knows · ChatGPT, 22 Dec 2026
+- Who Ate the Cake? · Year 1 · Mysteries · Antigravity, 22 Dec 2026
 
 ## Story ready
 
-- Who Ate the Cake? · Year 1 · Mysteries
 - How Trains Stay on the Track · Year 2 · The real world
 - When Plans Change · Year 2 · Feelings and new places
 - Frog and Owl Share a Tree · Year 3 · Poems and plays
