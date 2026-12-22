@@ -1,0 +1,64 @@
+{
+  "id": "how-trains-stay-on-the-track",
+  "title": "How Trains Stay on the Track",
+  "band": "y2",
+  "topic": "The real world",
+  "cloth": "blue",
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "A train has no steering wheel. The driver can make it go faster or slower, but cannot turn it left or right. So how does it stay on the track?",
+    "First, look at the track. It has two long steel rails. They are always the same distance apart. Strong bars called sleepers hold them in place.",
+    "Now look at a wheel. It is steel too, and it is not quite flat. One side is a little bigger than the other, like a slice from a cone.",
+    "Two wheels are joined by a thick bar called an axle. They always turn together. The big sides of the wheels are on the inside.",
+    "On a straight track, the two wheels sit in the middle. The train rolls along smoothly.",
+    "On a bend, the train slides a tiny bit towards the outside. Now the outside wheel rolls on its bigger part. The inside wheel rolls on its smaller part.",
+    "A bigger wheel goes further in one turn. So the outside wheel goes further than the inside wheel. That steers the train round the bend, all by itself!",
+    "You can try this. Tape two paper cups together at their wide ends. Roll them down two long sticks. They steer themselves back to the middle.",
+    "Each wheel also has a rim on the inside, called a flange. If the train moves too far, the flange stops the wheel from slipping off the rail.",
+    "What if a train has to change to another track? Then part of the rail moves. These moving rails are called points. They guide the wheels the new way.",
+    "Wet leaves can make the rails slippery. Some trains drop a little sand in front of their wheels. The sand helps the wheels to grip.",
+    "So a train does not need a steering wheel. The shape of its wheels does the steering. Next time you are on a train, think of the wheels under your feet."
+  ],
+  "easyPages": [
+    "A train has no steering wheel. So how does it stay on the track?",
+    "The track has two steel rails. They are always the same distance apart.",
+    "A train wheel is not flat. One side is a bit bigger.",
+    "A thick bar joins two wheels. They turn together.",
+    "On a straight track, the wheels sit in the middle.",
+    "On a bend, the train moves out a tiny bit. One wheel rolls on its bigger part.",
+    "The bigger part goes further. That turns the train!",
+    "You can try this. Tape two cups together. Roll them down two sticks.",
+    "Each wheel has a rim. The rim stops the wheel from slipping off.",
+    "Some rails can move. They send the train a new way.",
+    "Wet leaves are slippery. Some trains drop sand to help the wheels grip.",
+    "A train does not need a steering wheel. Its wheels do the steering."
+  ],
+  "talk": {
+    "order": [
+      5,
+      6,
+      9
+    ],
+    "ask": [
+      "What is the rim on a train wheel called?",
+      "Why does a train not need a steering wheel?"
+    ]
+  },
+  "newWords": {},
+  "look": "A clear, accurate science book. Clean side and front views, muted steel greys with one blue train that is the same on every page. Draw the wheels correctly: the flange and the bigger side are on the INSIDE of the rails. Soft watercolour and pencil on cream, few objects, plenty of empty space, no letters or numbers anywhere.",
+  "pictures": {
+    "cover": "The blue train coming round a gentle bend. Leave the top third plain for the title.",
+    "p01": "The driver's cab from inside: levers and a big window, no steering wheel.",
+    "p02": "A straight track from above: two rails, sleepers and stones.",
+    "p03": "One train wheel, close up, seen from the front, with its slightly sloping edge easy to see.",
+    "p04": "Two wheels joined by an axle, standing on two rails, seen from the front.",
+    "p05": "The wheels from the front, sitting exactly in the middle of the rails.",
+    "p06": "The wheels from the front on a bend, moved slightly to the outside. The slope is drawn a little larger than life.",
+    "p07": "The blue train going round the bend, seen from above.",
+    "p08": "Two paper cups taped together at their wide ends, rolling down two long sticks propped on a book.",
+    "p09": "A close-up of the flange against the inside of a rail.",
+    "p10": "Points from above, where one track becomes two.",
+    "p11": "The front wheels on wet leaves, with a small pipe dropping sand onto the rail.",
+    "p12": "A child looking out of the train window, with the wheels visible below."
+  }
+}

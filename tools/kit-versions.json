@@ -1,7 +1,7 @@
 {
   "kit/store.js": 5,
   "kit/hub-core.js": 7,
-  "kit/kit.js": 23,
+  "kit/kit.js": 24,
   "kit/curriculum.js": 32,
   "kit/guard.js": 1,
   "kit/ladder.js": 7,
@@ -14,6 +14,6 @@
   "kit/ui.css": 2,
   "kit/nightsky.css": 2,
   "kit/topbar.css": 1,
-  "kit/turn.js": 1,
-  "kit/turn.css": 1
+  "kit/turn.js": 2,
+  "kit/turn.css": 3
 }

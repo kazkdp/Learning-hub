@@ -8,6 +8,7 @@
      3. The curtains close: the show is over. The hand glides to the middle and waits on a green pad.
         It is the only thing on the screen; pressing it opens the curtains on the child's own puzzle.
    A game on the coach turns it on with Coach.create({ turn: { curtain: '#3E6BC4', top: '#F8EBCF' } }); see kit/coach.js.
+   A game with its own code (no coach) uses Turn.show(), at the end of this file: maths/place-value.html is the example.
    Load after kit/kit.js and before kit/coach.js, with kit/turn.css.
 
    const t = Turn.create({ curtain, top, say, soundsOn });
@@ -227,5 +228,110 @@
       get point() { var b = root ? box() : { left: 0, top: 0 }; return { x: hx + b.left, y: hy + b.top }; }, get phase() { return phase; }
     };
   }
-  window.Turn = { create: create };
+
+  /* ---------- a whole demo for a game that isn't on the coach ----------
+     const show = Turn.show({ curtain, top });
+     show.run({
+       again,                    he has seen it before ("Let's watch how to do it.")
+       parts: 3,                 beads: one for each part
+       set() {},                 puts Ollie's example up, behind the closed curtains
+       async act(s) {            what he does: await s.tell('I count the tens.'); await s.tap(el, { say: 'Ten.' }); s.bead();
+       },
+       yours() {}                puts the child's own puzzle up, once he has taken the hand
+     });
+     s.go(el, { ms, move })      the hand glides to an element (move(x, y) follows it, for something it carries)
+     s.tap(el, { say, quick })   …and presses it          s.wait(ms) · s.hold(on) · s.bead()
+     show.stop()                 ends it at once (a stopped demo simply never goes on)       show.on   is it his turn?
+     The game's main box gets the class "turn-room", so it makes room for the stage. */
+  function show(o) {
+    o = o || {};
+    var token = 0, on = false, api = { speed: 1 };
+    var speed = function () { return Math.max(1, Number(api.speed) || 1); };
+    var K = function () { return window.Kit || {}; };
+    var soundsOn = function () { return !K().setting || Kit.setting('sounds') !== false; };
+    var voiceOn = function () { return !!K().speak && (!K().setting || Kit.setting('readAloud') !== false); };
+    function speak(text) {
+      var guess = (700 + String(text).length * 62) / speed();
+      if (!voiceOn()) return sleep(guess);
+      if (speed() > 1) { Kit.speak(text); return sleep(guess); }
+      return new Promise(function (r) {
+        var t = setTimeout(r, guess * 1.7 + 1500), t0 = Date.now();
+        Kit.speak(String(text), { rate: 0.95, pitch: 1.05, onend: function () { clearTimeout(t); setTimeout(r, Date.now() - t0 < 120 ? guess : 120); } });
+      });
+    }
+    function quiet(max) {
+      var t0 = Date.now();
+      return new Promise(function (r) { (function look() { if (!(K().isSpeaking && Kit.isSpeaking()) || Date.now() - t0 > max) r(); else setTimeout(look, 60); })(); });
+    }
+    var turn = create({ curtain: o.curtain, top: o.top, soundsOn: soundsOn, speed: speed, say: speak, quiet: function () { return quiet(2600); } });
+    var never = function () { return new Promise(function () {}); };
+
+    function hands(tok) {
+      var live = function (v) { return tok === token ? v : never(); };
+      var s = {
+        wait: function (ms) { return sleep(ms / speed()).then(function () { return live(); }).then(function () { return turn.ready(); }).then(live); },
+        tell: function (text) { return s.wait(0).then(function () { return quiet(2000); }).then(live).then(function () { return speak(text); }).then(function () { return s.wait(180); }); },
+        hold: function (v) { turn.hold(v); },
+        bead: function () { if (tok === token) turn.bead(); },
+        // el: an element, or a function that finds it (when the game draws itself again)
+        go: function (el, g) {
+          g = g || {};
+          var find = typeof el === 'function' ? el : function () { return el; };
+          return s.wait(0).then(function () {
+            var e = find(); if (!e) return;
+            var r = e.getBoundingClientRect(), low = window.innerHeight - 92;
+            if (r.top >= 104 && r.bottom <= low) return;
+            e.scrollIntoView({ block: 'center', behavior: still() || speed() > 1 ? 'auto' : 'smooth' });
+            return s.wait(480);
+          }).then(function () {
+            var p0 = turn.point, t0 = performance.now(), ms = still() ? 1 : (g.ms || 650) / speed();
+            return new Promise(function (done) {
+              (function step(now) {
+                if (tok !== token) return;
+                var e = find(); if (!e) { done(); return; }
+                var r = e.getBoundingClientRect(), k = Math.max(0, Math.min(1, (now - t0) / ms)), z = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+                var x = p0.x + (r.left + r.width / 2 - p0.x) * z, y = p0.y + (r.top + r.height * (g.low == null ? 0.7 : g.low) - p0.y) * z;
+                turn.place(x, y);
+                if (g.move) g.move(x, y);
+                if (k < 1) requestAnimationFrame(step); else done();
+              })(t0);
+            });
+          }).then(live);
+        },
+        tap: function (el, g) {
+          g = g || {};
+          return s.go(el, { ms: g.ms || (g.quick ? 380 : 650), low: g.low }).then(function () { return turn.press(); }).then(live).then(function () {
+            if (g.then) g.then();
+            return g.say ? s.tell(g.say) : s.wait(g.quick ? 80 : 160);
+          });
+        }
+      };
+      return s;
+    }
+    api.run = function (d) {
+      api.stop();
+      var tok = token, s = hands(tok);
+      on = true;
+      return turn.close().then(function () { return s.wait(0); }).then(function () {
+        if (d.set) d.set();
+        turn.beads(d.parts || 1);
+        return turn.open();
+      }).then(function () { return s.tell(d.again ? 'Let’s watch how to do it.' : 'Watch me do the first one.'); })
+        .then(function () { return d.act(s); })
+        .then(function () { return s.wait(400); })
+        .then(function () { return turn.handOver(); })
+        .then(function () {
+          if (tok !== token) return never();
+          on = false;
+          if (d.yours) d.yours();
+          turn.leave();
+        });
+    };
+    api.stop = function () { token++; on = false; turn.stop(); };
+    api.againButton = turn.againButton;
+    Object.defineProperty(api, 'on', { get: function () { return on; } });
+    return api;
+  }
+
+  window.Turn = { create: create, show: show };
 })();

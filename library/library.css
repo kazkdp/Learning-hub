@@ -1,0 +1,12 @@
+/* The Library: what the shelf (index.html) and the book (reader.html) share: the typeface and the cloth covers.
+   Andika is made for people learning to read (SIL Open Font License, library/fonts/OFL.txt). */
+@font-face { font-family: Andika; src: url(fonts/andika-latin-400-normal.woff2); font-weight: 400; font-display: swap; }
+@font-face { font-family: Andika; src: url(fonts/andika-latin-700-normal.woff2); font-weight: 700; font-display: swap; }
+
+/* A book's "cloth" colour (book.json, catalog.json): its spine, its boards and its title. The hub's own colours, deep enough to read. */
+.cloth-clay     { --cloth: #AD5743; }
+.cloth-blue     { --cloth: #346BA8; }
+.cloth-sage     { --cloth: #4D735A; }
+.cloth-gold     { --cloth: #8C6418; }
+.cloth-teal     { --cloth: #2F7078; }
+.cloth-lavender { --cloth: #75609E; }

@@ -7,124 +7,44 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
   <title>Library – Learning Hub</title>
   <link rel="stylesheet" href="../kit/ui.css?v=2">
+  <link rel="stylesheet" href="library.css?v=1">
   <style>
-    .sec-head { margin: 4px 0 18px; }
+    .sec-head { margin: 4px 0 22px; }
     .sec-title { font-size: clamp(1.55rem, 2.6vw, 2rem); line-height: 1.15; }
     .sec-sub { margin: 5px 0 0; font-size: 0.96rem; }
 
-    .lib-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .lib-grid > * { min-width: 0; }
+    /* A shelf of books, covers facing out */
+    .shelf { margin-bottom: 34px; }
+    .shelf h2 { margin: 0 0 12px; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.015em; }
+    .books { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 2.2vw, 30px); }
+    .place { flex: 0 1 auto; padding: 14px 0 0; position: relative; }
+    .place::after { content: ''; position: absolute; left: -100vw; right: -100vw; bottom: -13px; height: 13px; background: linear-gradient(#E3B781, #D3A36C); box-shadow: 0 12px 14px -8px rgba(90, 62, 30, 0.35); }
+    .books { overflow: clip; overflow-clip-margin: 0; padding: 0 16px 28px; margin: 0; border-radius: 8px; row-gap: 24px; }
 
-    .book-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
-      padding: 18px 16px;
-      min-height: 264px;
-      text-decoration: none;
-    }
+    .book { position: relative; display: block; width: 196px; height: 168px; border-radius: 3px 8px 8px 3px; overflow: hidden; background: #F1E8D6; text-decoration: none; z-index: 1;
+      box-shadow: 0 0 0 1px rgba(27, 32, 40, 0.05), 5px 4px 10px -2px rgba(60, 42, 20, 0.3); transition: transform 160ms ease; }
+    .book:hover { transform: translateY(-4px); }
+    .book:focus-visible { outline: 3px solid #346BA8; outline-offset: 3px; }
+    .book::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 11px; background: linear-gradient(90deg, #0002, #fff2 55%, #0003), var(--cloth); z-index: 1; }
+    .book img { position: absolute; bottom: 0; width: 100%; height: 82%; object-fit: cover; object-position: 60% 50%; -webkit-mask: linear-gradient(#0000, #000 24%); mask: linear-gradient(#0000, #000 24%); }
+    .book b { position: absolute; inset: 0 0 auto; padding: 10px 10px 0 20px; text-align: center; font: 700 1.06rem/1.15 Andika, 'Trebuchet MS', sans-serif; color: var(--cloth); z-index: 1; }
+    /* a ribbon in the books he has finished */
+    .book.is-read::after { content: ''; position: absolute; right: 14px; top: 0; width: 15px; height: 34px; background: var(--cloth); z-index: 2; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%); }
+    .book.is-read b { padding-right: 34px; }
 
-    .book-cover-wrap {
-      width: 100%;
-      max-width: 176px;
-      aspect-ratio: 4 / 3;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #F4EFE4;
-      border: 1px solid rgba(27, 32, 40, 0.08);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 14px rgba(27, 32, 40, 0.1);
-    }
+    .lib-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 32px 24px; max-width: 540px; margin: 12px auto; }
+    .lib-empty-ollie { width: 128px; height: 132px; display: block; }
+    .lib-empty-title { margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--lh-ink); }
+    .lib-empty-copy { margin: 0; font-size: 0.95rem; color: var(--lh-ink-soft); max-width: 40ch; line-height: 1.5; }
 
-    .book-cover {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .book-cover-fallback {
-      width: 100%;
-      height: 100%;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(180deg, #EEF6F0 0%, #E3F0E6 100%);
-      color: #4D735A;
-      font-size: 2.4rem;
-    }
-
-    .book-body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      width: 100%;
-      margin-top: auto;
-    }
-
-    .book-title {
-      font-size: 1.04rem;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      line-height: 1.25;
-      color: var(--lh-ink);
-    }
-
-    .book-pages {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--lh-ink-muted);
-    }
-
-    .lib-empty {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 14px;
-      padding: 32px 24px;
-      max-width: 540px;
-      margin: 12px auto;
-    }
-
-    .lib-empty-ollie {
-      width: 128px;
-      height: 132px;
-      display: block;
-    }
-
-    .lib-empty-title {
-      margin: 0;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--lh-ink);
-    }
-
-    .lib-empty-copy {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--lh-ink-soft);
-      max-width: 40ch;
-      line-height: 1.5;
-    }
-
-    @media (max-width: 1040px) {
-      .lib-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
+    html[data-calm="1"] .book:hover { transform: none; }
+    @media (prefers-reduced-motion: reduce) { .book, .book:hover { transition: none; transform: none; } }
     @media (max-width: 640px) {
-      .lib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .book-card { min-height: 218px; padding: 14px 12px; }
-      .book-title { font-size: 0.96rem; }
+      .books { padding-inline: 10px; }
+      .book { width: min(150px, 39vw); height: 134px; }
+      .book b { font-size: 0.95rem; }
     }
-  </style>
-</head>
+  </style></head>
 <body data-mode="kid">
   <header class="lh-topbar">
     <div class="lh-topbar__inner">
@@ -145,7 +65,7 @@
   <main class="lh-shell">
     <div class="sec-head">
       <h1 class="lh-title sec-title">Library</h1>
-      <p class="lh-muted sec-sub">Pick a picture book to read at your own pace.</p>
+      <p class="lh-muted sec-sub">Pick a book. Read it yourself, or have it read to you.</p>
     </div>
 
     <div id="shelf" aria-live="polite">
@@ -156,11 +76,13 @@
   <script src="../kit/store.js?v=5"></script>
   <script src="../kit/hub-core.js?v=7"></script>
   <script src="../kit/curriculum.js?v=32"></script>
-  <script src="../kit/kit.js?v=23"></script>
+  <script src="../kit/kit.js?v=24"></script>
   <script src="../kit/ollie.js?v=2"></script>
   <script>
     (function () {
       var shelf = document.getElementById('shelf');
+      /* A book's "topic" in books/catalog.json says which shelf it stands on (books/LIBRARY-RULES.md). */
+      var SHELVES = ['Everyday stories', 'Tales everyone knows', 'The real world', 'Feelings and new places', 'Mysteries', 'Poems and plays'];
 
       // Honour Guided Session Runner Focus Lock cleanly (mirrors Kit.renderSection)
       try {
@@ -215,32 +137,18 @@
           return;
         }
 
-        var cards = books.map(function (b) {
-          if (!b || !b.id || !b.title) return '';
-          var pages = Number(b.pageCount) || 0;
-          var pageLabel = pages === 1 ? '1 page' : (pages > 1 ? pages + ' pages' : '');
-          var href = 'reader.html?book=' + encodeURIComponent(String(b.id));
-          var cover = coverPathFor(b);
-          return '<a class="lh-card lh-card--link lh-tint--sage book-card" href="' + Kit.esc(href) + '">' +
-            '<div class="book-cover-wrap">' +
-              '<img class="book-cover" src="' + Kit.esc(cover) + '" alt="" loading="lazy" decoding="async" ' +
-                'onerror="this.parentNode.innerHTML=\'<div class=book-cover-fallback aria-hidden=true>📖</div>\'">' +
-            '</div>' +
-            '<div class="book-body">' +
-              '<span class="book-title">' + Kit.esc(b.title) + '</span>' +
-              (pageLabel ? '<span class="book-pages">' + Kit.esc(pageLabel) + '</span>' : '') +
-            '</div>' +
-          '</a>';
+        var done = {};
+        try { done = ((Kit.setting('progress:library/reader.html') || {}).data || {}).booksRead || {}; } catch (e) {}
+        var bands = ['eyfs', 'y1', 'y2', 'y3', 'y4', 'y5', 'y6'];
+        shelf.innerHTML = SHELVES.map(function (name) {
+          var here = books.filter(function (b) { return b && b.id && b.title && (b.topic || SHELVES[0]) === name; })
+            .sort(function (a, b) { return bands.indexOf(a.band) - bands.indexOf(b.band); });   // easier books first; the year is never shown
+          if (!here.length) return '';
+          return '<section class="shelf"><h2>' + Kit.esc(name) + '</h2><div class="books">' + here.map(function (b) {
+            return '<div class="place"><a class="book cloth-' + Kit.esc(b.cloth || 'sage') + (done[b.id] ? ' is-read' : '') + '" href="reader.html?book=' + encodeURIComponent(b.id) + '">' +
+              '<b>' + Kit.esc(b.title) + '</b><img src="' + Kit.esc(coverPathFor(b)) + '" alt="" loading="lazy" decoding="async"></a></div>';
+          }).join('') + '</div></section>';
         }).join('');
-
-        if (!cards) {
-          renderEmpty(
-            'Our Library shelf is ready — first books coming soon!',
-            'Calm picture books you can read yourself or listen to will appear right here.'
-          );
-          return;
-        }
-        shelf.innerHTML = '<div class="lib-grid">' + cards + '</div>';
       }
 
       syncStars();

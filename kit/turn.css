@@ -68,7 +68,9 @@
 .turn-again img { position: absolute; left: 4px; top: 5px; width: 60px; height: 60px; pointer-events: none; }
 @media (max-width: 600px) { .turn-again { width: 52px; height: 52px; left: 6px; top: 6px; } .turn-again img { width: 46px; height: 46px; left: 3px; top: 4px; } }
 /* the game makes room for the stage */
-body.turn-on .app-shell { padding: calc(var(--turn-top-h, 40px) + 2px) var(--turn-side, 110px) 74px !important; }
+body.turn-on .app-shell, body.turn-on .turn-room { padding: calc(var(--turn-top-h, 40px) + 2px) var(--turn-side, 110px) 74px !important; }
+/* on a page that scrolls, the top bar stays put above the stage */
+body.turn-on .topbar { position: sticky; top: 0; z-index: 201; }
 body.turn-on .turn-again { display: none; }
 @media (prefers-reduced-motion: reduce) { .turn *, .turn-again { transition-duration: .01s !important; animation: none !important; } }
 body[data-calm="true"] .turn-hand.is-offer img { animation-duration: 3.4s; }
@@ -78,5 +80,5 @@ body[data-calm="true"] .turn-hand.is-offer img { animation-duration: 3.4s; }
   .turn-beads { left: auto; right: 7px; bottom: 16px; flex-direction: column; width: 50px; height: auto; gap: 9px; padding: 13px 0 9px; transform: translate(160%, 0); }
   .turn.is-show .turn-beads { transform: none; }
   .turn-beads span { margin: 1px 0 0; }
-  body.turn-on .app-shell { padding-bottom: 8px !important; }
+  body.turn-on .app-shell, body.turn-on .turn-room { padding-bottom: 8px !important; }
 }

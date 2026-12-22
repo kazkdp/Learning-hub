@@ -96,7 +96,7 @@
       tray.innerHTML = `<div class="onecoin">${coinBtn(it.coin, 'held', { drag: 1 })}</div>`;
     },
     find(it) {
-      scene.innerHTML = (it.item ? thingTag(it.item, it.price) : '') + `<div class="spread">${it.coins.map((v) => coinBtn(v, 'pick', { face: it.face, label: it.face === 'n' ? fm(v) : 'a coin' })).join('')}</div>`;
+      scene.innerHTML = (it.item ? thingTag(it.item, it.price) : '') + `<div class="spread">${it.coins.map((v) => coinBtn(v, 'pick', { face: it.queen && v >= 100 ? 'q' : it.face, label: it.face === 'n' ? fm(v) : 'a coin' })).join('')}</div>`;
       tray.innerHTML = '';
     },
     sort(it) {
@@ -153,7 +153,7 @@
       tray.innerHTML = checkBtn('Buy');
     },
     card(it) {
-      scene.innerHTML = `<div class="counter">${thingTag(it.item, it.price)}<div class="reader"><div class="rscreen">${fm(it.price)}</div><div class="rpad"></div><div class="cardfly">${A.card}</div></div><div class="bank"><small>In the bank</small><b id="bankNow">${fm(it.from)}</b><small id="bankSay">before you paid</small></div></div><div class="aid" id="aid"></div>`;
+      scene.innerHTML = `<div class="counter">${thingTag(it.item, it.price)}<div class="reader"><div class="rscreen">${fm(it.price)}</div><div class="cardfly">${A.card}</div></div><div class="bank"><small>In the bank</small><b id="bankNow">${fm(it.from)}</b><small id="bankSay">before you paid</small></div></div><div class="aid" id="aid"></div>`;
       tray.innerHTML = tagChoices(it);
     },
     deal(it) {
@@ -521,7 +521,7 @@
       gap: () => `<div class="counter"><div class="buy">${A.thing('marble')}${A.tag(b.price)}</div><div class="gave"><small>They gave</small>${A.coin(b.paid)}</div></div>${bar(b.c || [], { target: b.paid - b.price, from: b.price, start: b.price, end: fm(b.paid) })}`,
       basket: () => `<div class="counter wide">${thingTag({ id: 'milk' }, b.prices[0])}<span class="plus">+</span>${thingTag({ id: 'apple' }, b.prices[1])}<span class="plus">=</span>${A.tag(sum(b.prices))}</div>`,
       budget: () => `<div class="counter wide">${thingTag({ id: 'ball' }, b.prices[0])}${thingTag({ id: 'juice' }, b.prices[1])}</div>${bar(b.prices, { plain: true, target: b.max, end: fm(b.max), marks: true })}`,
-      card: () => `<div class="counter"><div class="reader"><div class="rscreen">${fm(b.price)}</div><div class="rpad"></div><div class="cardfly ${b.done ? '' : 'tap'}">${A.card}</div></div><div class="bank"><small>In the bank</small><b>${fm(b.done ? b.from - b.price : b.from)}</b></div></div>`,
+      card: () => `<div class="counter"><div class="reader"><div class="rscreen">${fm(b.price)}</div><div class="cardfly ${b.done ? '' : 'tap'}">${A.card}</div></div><div class="bank"><small>In the bank</small><b>${fm(b.done ? b.from - b.price : b.from)}</b></div></div>`,
       deal: () => `<div class="deals"><span class="deal"><span class="lots n${b.n}">${Array(b.n).fill(A.thing(b.item)).join('')}</span><span class="dline"><b>${b.n}</b> for ${A.tag(b.price)}</span><span class="each">${fm(b.price / b.n)} each</span></span></div>`,
       off: () => `<div class="counter"><div class="buy big">${A.thing('ball')}${A.tag(b.price, { was: true })}<span class="sale">${b.pct}%<small>off</small></span>${A.tag(b.price * (100 - b.pct) / 100, { cls: 'now' })}</div></div>`
     };

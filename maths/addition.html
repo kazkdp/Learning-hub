@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-voice="ollie">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -9,17 +9,17 @@
   <script src="../kit/stars.js"></script>
   <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
   <script src="../kit/hub-core.js?v=7"></script>
-  <script src="../kit/kit.js?v=23"></script>
+  <script src="../kit/kit.js?v=24"></script>
   <script src="../kit/curriculum.js?v=32"></script>
   <script src="../kit/guard.js?v=1"></script>
   <script src="../kit/ladder.js?v=7"></script>
-  <script src="../kit/turn.js?v=1"></script>
+  <script src="../kit/turn.js?v=2"></script>
   <script src="../kit/coach.js?v=8"></script>
   <!-- Made by another AI as "Visual Math Sandbox"; joined to the hub's stars.js on 15 Nov 2026.
        22 Nov 2026: rebuilt on the hub's ladder (kit/ladder.js) – 12 stages, one new idea at a time. -->
   <link rel="stylesheet" href="../kit/nightsky.css?v=2">
   <link rel="stylesheet" href="../kit/topbar.css?v=1">
-  <link rel="stylesheet" href="../kit/turn.css?v=1">
+  <link rel="stylesheet" href="../kit/turn.css?v=3">
 </head>
 <body>
   <header class="topbar is-fixed" id="topbar">
@@ -214,7 +214,7 @@
         steps: [{ a: [3, 6], b: [1, 2], note: 'big ball up to 6, adding 1 or 2' }, { a: [4, 8], b: [1, 3], note: 'big ball up to 8, adding up to 3' },
                 { a: [5, 10], b: [2, 4], note: 'big ball up to 10, adding up to 4' }] },
       { id: 'counton20', name: 'Count on to 20', skill: 'Counting on: bigger numbers', mode: 'anchor', same: 'counton',
-        line: 'The same way, with bigger numbers: start at the big number and count on.',
+        line: 'The same way, with bigger numbers.',
         steps: [{ a: [7, 10], b: [2, 3], note: 'answers up to 13' }, { a: [8, 13], b: [2, 4], note: 'answers up to 17' },
                 { a: [10, 15], b: [2, 5], note: 'answers up to 20' }] },
       { id: 'turn', name: 'Turned round', skill: 'Turned round', mode: 'turn',
@@ -467,6 +467,8 @@
       });
     }
 
+    // Ollie's recordings for this app (tools/voice-lines/addition.json); the lines every app shares load by themselves.
+    if (window.Kit && Kit.loadVoicePack) Kit.loadVoicePack('addition/audio');
     // The hub's one voice, through the coach.
     function speakOut(text, force) { coach.say(text, force); }
 
@@ -1502,7 +1504,7 @@ function updateGrownupsUI() { coach.updatePanel(); }
           b.el.classList.add('emerald');
         }
       });
-      setTimeout(() => speakOut(`${state.numB} were hiding. ${state.numA} and ${state.numB} make ${state.numA + state.numB}.`), 300);
+      setTimeout(() => speakOut(`${CAP(NUM[state.numB])} ${state.numB === 1 ? 'was' : 'were'} hiding. ${CAP(NUM[state.numA])} and ${NUM[state.numB]} make ${NUM[state.numA + state.numB]}.`), 300);
     }
 
     function handleCorrectSolve() {
@@ -1968,7 +1970,7 @@ function demoPoint(el, tok, say) { return coach.point(el, tok, say); }
     const demoStage = (n) => (STAGES[n].same ? ladder.num(STAGES[n].same) : n);
 
     // Ollie does one on the paper stage (kit/turn.js). He only ever talks about himself, so nothing he says sounds
-    // like something the child has to do. Everything he says in here is in tools/voice-lines/addition.json: change both.
+    // like something the child has to do. Everything he says is recorded: tools/voice-lines/addition.json and ollie.json. Change a line there too, then bake.
     async function runDemo(stage, isNew, p) {
       stopDemo();
       const tok = demo.token;
@@ -1984,7 +1986,7 @@ function demoPoint(el, tok, say) { return coach.point(el, tok, say); }
       if (p) {
         fillNewKindCard(stage, isNew ? (p.card === 'challenge' ? 'challenge' : 'new') : 'again');
         showCard('newKindCard');
-        if (isNew) { await tell('New kind of puzzle!', tok); await tell(STAGES[stage].line, tok); }
+        if (isNew) await tell('Here’s a new puzzle.', tok);   // short: the card's line is there to read, and he is about to watch
         await demoWait(isNew ? 900 : 2200, tok);
       }
 
