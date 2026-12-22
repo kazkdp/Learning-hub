@@ -303,10 +303,10 @@
         { activity: 'science/human-body/food.html', title: 'My Body: the food’s journey', range: ['y4', 'y8'], live: true },
         { activity: 'science/human-body/bones.html', title: 'My Body: my bones', range: ['y3', 'y7'], live: true },
         { activity: 'science/human-body/muscles.html', title: 'My Body: my muscles', range: ['y3', 'y7'], live: true },
-        { activity: 'science/human-body/heart.html', title: 'My Body: my heart and blood', range: ['y6', 'y8'], live: true },
+        { activity: 'science/human-body/heart.html', title: 'My Body: my heart and blood', range: ['y6', 'y9'], live: true },
         { activity: 'science/human-body/breathing.html', title: 'My Body: breathing', range: ['y2', 'y8'], live: true },
-        { activity: 'science/human-body/senses.html', title: 'My Body: seeing and hearing', range: ['y3', 'y8'], live: true },
-        { activity: 'science/human-body/cells.html', title: 'My Body: cells', range: ['y7', 'y8'], live: true },
+        { activity: 'science/human-body/senses.html', title: 'My Body: seeing and hearing', range: ['y3', 'y9'], live: true },
+        { activity: 'science/human-body/cells.html', title: 'My Body: cells', range: ['y7', 'y9'], live: true },
         { activity: 'science/human-body/growing.html', title: 'My Body: growing up', range: ['y2', 'y5'], live: true },
         { activity: 'science/human-body/body.html', title: 'My Body: the whole body', range: ['y7', 'y9'], live: true },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
@@ -780,8 +780,8 @@
         { id: 'order',    name: 'The whole journey in order',           skill: 'The food’s journey',             band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Write the parts on cards and lay them out in order from the mouth.' },
         { id: 'check',    name: 'What’s missing? Which is wrong?',     skill: 'Spotting the wrong one',         band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-flex'],  homeTip: 'Swap two of the cards on purpose and let him find the mistake.' },
         { id: 'gameFeed', name: 'Game: Feed the body', skill: 'The food’s journey', band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'At a snack, ask which teeth he is using, then where the food goes next.' },
-        { id: 'broken',   name: 'Big molecules, small molecules',      skill: 'Digesting food',                 band: 'y7', ukCode: 'KS3-S-Digest',    aet: ['aet-learn'], homeTip: 'Use a chain of beads: the whole chain is starch, one bead is a sugar. Digestion breaks the chain.' },
-        { id: 'enzymes',  name: 'Enzymes',                             skill: 'Enzymes',                        band: 'y7', ukCode: 'KS3-S-Digest',    aet: ['aet-learn'], homeTip: 'Cut a bead chain with scissors: the scissors are the enzyme, and they are not used up.' },
+        { id: 'broken',   name: 'Big molecules, small molecules',      skill: 'Digesting food',                 band: 'y8', ukCode: 'KS3-S-Digest',    aet: ['aet-learn'], homeTip: 'Use a chain of beads: the whole chain is starch, one bead is a sugar. Digestion breaks the chain.' },
+        { id: 'enzymes',  name: 'Enzymes',                             skill: 'Enzymes',                        band: 'y8', ukCode: 'KS3-S-Digest',    aet: ['aet-learn'], homeTip: 'Cut a bead chain with scissors: the scissors are the enzyme, and they are not used up.' },
         { id: 'blood',    name: 'Into the blood',                      skill: 'Into the blood',                 band: 'y8', ukCode: 'KS3-S-Absorb',    aet: ['aet-learn'], homeTip: 'Compare a flat towel and a towel with loops: the loops are like villi, with much more surface.' },
         { id: 'bacteria', name: 'The large intestine and gut bacteria', skill: 'Gut bacteria',                  band: 'y8', ukCode: 'KS3-S-Absorb',    aet: ['aet-learn'], homeTip: 'Explain plainly that tiny helpful living things (bacteria) live in everyone’s large intestine.' },
         { id: 'explain',  name: 'Explain digestion',                   skill: 'Explaining digestion',           band: 'y8', ukCode: 'KS3-S-Digest',    aet: ['aet-comm'],  homeTip: 'Ask one “why” question at a time: “Why is the small intestine so long?” and wait.' }
@@ -810,7 +810,9 @@
         { id: 'joints',  name: 'Joints',                     skill: 'Joints',                     band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-sensory'], homeTip: 'Bend one joint at a time together, slowly, and name it: elbow, knee, shoulder, hip.' },
         { id: 'animals', name: 'Bones inside, outside or none', skill: 'Animal skeletons',           band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-flex'],    homeTip: 'With animal pictures, sort them: bones inside, a hard shell outside, or no bones.' },
         { id: 'gameMixed', name: 'Game: Mixed-up body', skill: 'Where the bones are', band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-flex'], homeTip: 'Draw a skeleton with one bone in a silly place, and let him tell you where it should go.' },
-        { id: 'science', name: 'The science names',          skill: 'Science names of the bones', band: 'y7', ukCode: 'KS3-S-Skel',    aet: ['aet-learn'],   homeTip: 'Pair each plain name with its science name on cards: thigh bone and femur.' },
+        { id: 'science', name: 'Science names: the arm', skill: 'Science names of the arm bones', band: 'y7', ukCode: 'KS3-S-Skel', aet: ['aet-learn'], homeTip: 'Touch the bone in his upper arm and say both names: upper arm bone, humerus.' },
+        { id: 'scienceLeg', name: 'Science names: the leg', skill: 'Science names of the leg bones', band: 'y7', ukCode: 'KS3-S-Skel', aet: ['aet-learn'], homeTip: 'Touch his thigh and his shin, and say the names together: femur, tibia, fibula.' },
+        { id: 'scienceChest', name: 'Science names: chest and back', skill: 'Science names of the chest and back bones', band: 'y7', ukCode: 'KS3-S-Skel', aet: ['aet-learn'], homeTip: 'Pair each plain name with its science name on cards: collarbone and clavicle.' },
         { id: 'blood',   name: 'Bones make blood',           skill: 'The four jobs of the skeleton', band: 'y7', ukCode: 'KS3-S-Skel', aet: ['aet-comm'],    homeTip: 'Ask him to say the four jobs of the skeleton in his own words, one at a time.' },
         { id: 'jointKinds', name: 'Kinds of joint',          skill: 'Kinds of joint',             band: 'y7', ukCode: 'KS3-S-Skel',    aet: ['aet-sensory'], homeTip: 'Move your shoulder round in a circle together, then bend your elbow: one goes round, one only bends like a door.' }
       ]
@@ -836,7 +838,10 @@
         { id: 'brain', name: 'My brain tells my muscles', skill: 'The brain and the muscles', band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'], homeTip: 'Say “Brain, tell my hand to wave!” and wave together.' },
         { id: 'byself', name: 'Muscles that work by themselves', skill: 'Muscles inside the body',  band: 'y4', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Feel the heartbeat in the wrist or chest together: a muscle working without being told.' },
         { id: 'pairs',  name: 'Muscle pairs',                    skill: 'Antagonistic muscles',     band: 'y7', ukCode: 'KS3-S-Muscle',  aet: ['aet-learn'],   homeTip: 'Bend and straighten the arm slowly with a hand on the biceps, then on the triceps.' },
-        { id: 'levers', name: 'Joints and levers',               skill: 'Muscles and levers',       band: 'y7', ukCode: 'KS3-S-Muscle',  aet: ['aet-comm'],    homeTip: 'Lift a cup together and name the pivot (elbow), the effort (biceps) and the load (cup).' }
+        { id: 'thigh', name: 'The pair in my thigh', skill: 'Muscle pairs in the leg', band: 'y7', ukCode: 'KS3-S-Muscle', aet: ['aet-sensory'], homeTip: 'Sit and straighten one knee slowly, with a hand on top of the thigh: feel the quadriceps go hard.' },
+        { id: 'levers', name: 'My arm is a lever',               skill: 'Muscles and levers',       band: 'y7', ukCode: 'KS3-S-Muscle',  aet: ['aet-comm'],    homeTip: 'Lift a cup together and name the pivot (elbow), the effort (biceps) and the load (cup).' },
+        { id: 'force', name: 'How hard do muscles pull?', skill: 'Measuring force', band: 'y7', ukCode: 'KS3-S-Muscle', aet: ['aet-learn'], homeTip: 'Pull on a luggage scale or kitchen hook scale together, and read the number.' },
+        { id: 'gamePull', name: 'Game: Be the brain (muscle pairs)', skill: 'Which muscle must contract', band: 'y7', ukCode: 'KS3-S-Muscle', aet: ['aet-flex'], homeTip: 'Say something to do, like lift a cup, and ask which muscle has to contract.' }
       ]
     },
 
@@ -849,7 +854,7 @@
       stageSource: 'science/human-body/ch-heart.js',
       href: 'science/human-body.html?ch=heart',
       appOf: 'science/human-body.html',
-      range: ['y6', 'y8'],
+      range: ['y6', 'y9'],
       ukCode: 'DfE-Y6-S-Circ',
       aet: ['aet-learn'],
       summary: 'Where the heart is and what it does, the arteries and veins (red and blue in pictures; real blood is always red), what the blood carries, the blood going round, the pulse, a fill-the-gaps game, then KS3: what blood is made of, the four chambers and valves, and the two loops.',
@@ -860,10 +865,10 @@
         { id: 'journey', name: 'Round and round',       skill: 'The blood’s journey',                band: 'y6', ukCode: 'DfE-Y6-S-Circ', aet: ['aet-learn'],   homeTip: 'Draw a loop together: heart, arteries, body, veins, back to the heart.' },
         { id: 'pulse',   name: 'My pulse',              skill: 'The pulse',                          band: 'y6', ukCode: 'DfE-Y6-S-Circ', aet: ['aet-sensory'], homeTip: 'Find the pulse on the inside of his wrist with two fingers, before and after jumping 20 times.' },
         { id: 'gameFill', name: 'Game: Fill the two gaps', skill: 'How the parts of the body work together', band: 'y6', ukCode: 'DfE-Y6-S-Circ', aet: ['aet-flex'], homeTip: 'Say a sentence with a gap and let him finish it: “My heart pumps blood to my…”' },
-        { id: 'blood',   name: 'What blood is made of', skill: 'Blood cells',                        band: 'y7', ukCode: 'KS3-S-Blood',   aet: ['aet-learn'],   homeTip: 'Name one part at a time and its job: red cells carry oxygen, white cells fight germs, platelets stop a cut bleeding.' },
-        { id: 'inside',  name: 'Inside the heart',      skill: 'The heart’s chambers',               band: 'y8', ukCode: 'KS3-S-Blood',   aet: ['aet-learn'],   homeTip: 'Remind him that a picture of the heart faces you, so its right side is on your left.' },
-        { id: 'tubes',   name: 'The heart’s tubes and valves', skill: 'The heart’s blood vessels and valves', band: 'y8', ukCode: 'KS3-S-Blood', aet: ['aet-learn'], homeTip: 'Trace the path with a finger: body, vena cava, heart, pulmonary artery, lungs, pulmonary vein, heart, aorta, body.' },
-        { id: 'loops',   name: 'Two loops',             skill: 'The double circulation',             band: 'y8', ukCode: 'KS3-S-Blood',   aet: ['aet-comm'],    homeTip: 'Ask him to tell you the two loops: right side to the lungs, left side to the body.' }
+        { id: 'blood',   name: 'What blood is made of', skill: 'Blood cells',                        band: 'y8', ukCode: 'KS3-S-Blood',   aet: ['aet-learn'],   homeTip: 'Name one part at a time and its job: red cells carry oxygen, white cells fight germs, platelets stop a cut bleeding.' },
+        { id: 'inside',  name: 'Inside the heart',      skill: 'The heart’s chambers',               band: 'y9', ukCode: 'KS3-S-Blood',   aet: ['aet-learn'],   homeTip: 'Remind him that a picture of the heart faces you, so its right side is on your left.' },
+        { id: 'tubes',   name: 'The heart’s tubes and valves', skill: 'The heart’s blood vessels and valves', band: 'y9', ukCode: 'KS3-S-Blood', aet: ['aet-learn'], homeTip: 'Trace the path with a finger: body, vena cava, heart, pulmonary artery, lungs, pulmonary vein, heart, aorta, body.' },
+        { id: 'loops',   name: 'Two loops',             skill: 'The double circulation',             band: 'y9', ukCode: 'KS3-S-Blood',   aet: ['aet-comm'],    homeTip: 'Ask him to tell you the two loops: right side to the lungs, left side to the body.' }
       ]
     },
 
@@ -883,9 +888,9 @@
       stages: [
         { id: 'air',      name: 'You breathe air',         skill: 'Breathing',               band: 'y2', ukCode: 'DfE-Y2-S-Needs', aet: ['aet-sensory'], homeTip: 'Breathe in slowly together with a hand on the chest: feel it get bigger.' },
         { id: 'airway',   name: 'Where the air goes',      skill: 'The air’s journey',       band: 'y6', ukCode: 'DfE-Y6-S-Circ',  aet: ['aet-learn'],   homeTip: 'Trace the path on his body with one finger: nose, down the neck (windpipe), into the chest (lungs).' },
-        { id: 'label',    name: 'The parts for breathing', skill: 'The gas exchange system', band: 'y7', ukCode: 'KS3-S-Gas',      aet: ['aet-learn'],   homeTip: 'Name one part at a time: windpipe, bronchi, lungs, diaphragm.' },
-        { id: 'how',      name: 'Breathing in and out',    skill: 'How breathing works',     band: 'y7', ukCode: 'KS3-S-Gas',      aet: ['aet-sensory'], homeTip: 'Hands on the lowest ribs together: breathe in and feel them move up and out.' },
-        { id: 'gas',      name: 'Swapping gases',          skill: 'Gas exchange',            band: 'y7', ukCode: 'KS3-S-Gas',      aet: ['aet-learn'],   homeTip: 'Ask: “Which gas goes into the blood?” “Oxygen.” “Which comes out?” “Carbon dioxide.”' },
+        { id: 'label',    name: 'The parts for breathing', skill: 'The gas exchange system', band: 'y8', ukCode: 'KS3-S-Gas',      aet: ['aet-learn'],   homeTip: 'Name one part at a time: windpipe, bronchi, lungs, diaphragm.' },
+        { id: 'how',      name: 'Breathing in and out',    skill: 'How breathing works',     band: 'y8', ukCode: 'KS3-S-Gas',      aet: ['aet-sensory'], homeTip: 'Hands on the lowest ribs together: breathe in and feel them move up and out.' },
+        { id: 'gas',      name: 'Swapping gases',          skill: 'Gas exchange',            band: 'y8', ukCode: 'KS3-S-Gas',      aet: ['aet-learn'],   homeTip: 'Ask: “Which gas goes into the blood?” “Oxygen.” “Which comes out?” “Carbon dioxide.”' },
         { id: 'exercise', name: 'Exercise and asthma',     skill: 'Exercise and asthma',     band: 'y8', ukCode: 'KS3-S-Gas',      aet: ['aet-learn'],   homeTip: 'Count breaths in one minute sitting, then after jumping: more breaths, because the muscles need more oxygen.' },
         { id: 'model',    name: 'The bell-jar model',      skill: 'A model of breathing',    band: 'y8', ukCode: 'KS3-S-Gas',      aet: ['aet-comm'],    homeTip: 'Ask what each part of the model is like: jar = chest, balloons = lungs, sheet = diaphragm.' },
         { id: 'check',    name: 'Breathing: check',        skill: 'Breathing: everything',   band: 'y8', ukCode: 'KS3-S-Gas',      aet: ['aet-comm'],    homeTip: 'Let him explain breathing in to you, in his own words, from the diaphragm to the air coming in.' }
@@ -901,7 +906,7 @@
       stageSource: 'science/human-body/ch-senses.js',
       href: 'science/human-body.html?ch=senses',
       appOf: 'science/human-body.html',
-      range: ['y3', 'y8'],
+      range: ['y3', 'y9'],
       ukCode: 'DfE-Y3-S-Light',
       aet: ['aet-learn'],
       summary: 'The parts of the eye you can see, the message from the eye to the brain, how sound gets into the ear, two games, how light bounces off things into the eye, the pupil in bright and dim light, a game about every part, then KS3: inside the eye (cornea, lens, retina, optic nerve), inside the ear (eardrum, ear bones, cochlea) and hearing ranges.',
@@ -914,10 +919,10 @@
         { id: 'see',       name: 'How I see',                 skill: 'How we see',                     band: 'y6', ukCode: 'DfE-Y6-S-Light', aet: ['aet-learn'],   homeTip: 'Shine a torch on a toy in a dark room: the light bounces off the toy into your eyes.' },
         { id: 'pupil',     name: 'Bright and dim',            skill: 'The pupil',                      band: 'y6', ukCode: 'DfE-Y6-S-Light', aet: ['aet-sensory'], homeTip: 'In a mirror, look at the pupils in a dim room, then turn the light on: they get smaller.' },
         { id: 'gameWhoAll', name: 'Game: Who am I? (all of me)', skill: 'All the parts of the body', band: 'y6', ukCode: 'DfE-Y6-S-Circ', aet: ['aet-comm'], homeTip: 'Give one clue at a time about any part of the body, and let him have a turn at giving the clues.' },
-        { id: 'eyeInside', name: 'Inside the eye',            skill: 'The parts of the eye',           band: 'y8', ukCode: 'KS3-S-EyeEar',   aet: ['aet-learn'],   homeTip: 'Ask him to tell you the light’s path: cornea, pupil, lens, retina.' },
-        { id: 'earInside', name: 'Inside the ear',            skill: 'The parts of the ear',           band: 'y8', ukCode: 'KS3-S-EyeEar',   aet: ['aet-learn'],   homeTip: 'Ask him to tell you the sound’s path: outer ear, ear canal, eardrum, ear bones, cochlea.' },
-        { id: 'range',     name: 'High and low sounds',       skill: 'Auditory range',                 band: 'y8', ukCode: 'KS3-S-EyeEar',   aet: ['aet-learn'],   homeTip: 'Hum a low note and a high note together, and say which has the higher pitch.' },
-        { id: 'check',     name: 'Seeing and hearing: check', skill: 'Seeing and hearing: everything', band: 'y8', ukCode: 'KS3-S-EyeEar',   aet: ['aet-comm'],    homeTip: 'Let him explain how you see a ball, in his own words, from the lamp to the brain.' }
+        { id: 'eyeInside', name: 'Inside the eye',            skill: 'The parts of the eye',           band: 'y9', ukCode: 'KS3-S-EyeEar',   aet: ['aet-learn'],   homeTip: 'Ask him to tell you the light’s path: cornea, pupil, lens, retina.' },
+        { id: 'earInside', name: 'Inside the ear',            skill: 'The parts of the ear',           band: 'y9', ukCode: 'KS3-S-EyeEar',   aet: ['aet-learn'],   homeTip: 'Ask him to tell you the sound’s path: outer ear, ear canal, eardrum, ear bones, cochlea.' },
+        { id: 'range',     name: 'High and low sounds',       skill: 'Auditory range',                 band: 'y9', ukCode: 'KS3-S-EyeEar',   aet: ['aet-learn'],   homeTip: 'Hum a low note and a high note together, and say which has the higher pitch.' },
+        { id: 'check',     name: 'Seeing and hearing: check', skill: 'Seeing and hearing: everything', band: 'y9', ukCode: 'KS3-S-EyeEar',   aet: ['aet-comm'],    homeTip: 'Let him explain how you see a ball, in his own words, from the lamp to the brain.' }
       ]
     },
 
@@ -930,18 +935,19 @@
       stageSource: 'science/human-body/ch-cells.js',
       href: 'science/human-body.html?ch=cells',
       appOf: 'science/human-body.html',
-      range: ['y7', 'y8'],
+      range: ['y7', 'y9'],
       ukCode: 'KS3-S-Cells',
       aet: ['aet-learn'],
-      summary: 'The body is made of tiny cells; the parts of a human cell and their jobs; special cells (red blood, nerve, muscle, ciliated); cells to tissues to organs to systems to a person; aerobic and anaerobic respiration.',
+      summary: 'The body is made of tiny cells; the parts of a human cell and their jobs; special cells (red blood, nerve, muscle, ciliated); how oxygen spreads into cells (diffusion); cells to tissues to organs to systems to a person; a guessing game; then aerobic and anaerobic respiration.',
       stages: [
         { id: 'tiny',    name: 'Made of cells',            skill: 'Cells',                              band: 'y7', ukCode: 'KS3-S-Cells', aet: ['aet-learn'], homeTip: 'If you have a magnifying glass, look at the skin on the back of a hand: the cells are still too small to see.' },
         { id: 'parts',   name: 'The parts of a cell',      skill: 'The parts of a cell',                band: 'y7', ukCode: 'KS3-S-Cells', aet: ['aet-learn'], homeTip: 'Draw a cell together and label it: cell membrane, cytoplasm, nucleus, mitochondria.' },
         { id: 'jobs',    name: 'What the parts do',        skill: 'What the parts of a cell do',        band: 'y7', ukCode: 'KS3-S-Cells', aet: ['aet-learn'], homeTip: 'Ask one at a time: “What does the nucleus do?” “It controls the cell.”' },
+        { id: 'spread', name: 'How oxygen gets into cells', skill: 'Diffusion', band: 'y7', ukCode: 'KS3-S-Cells', aet: ['aet-learn'], homeTip: 'Put one drop of food colouring in a glass of still water and watch it spread together.' },
         { id: 'special', name: 'Special cells',            skill: 'Specialised cells',                  band: 'y7', ukCode: 'KS3-S-Cells', aet: ['aet-learn'], homeTip: 'Ask why a nerve cell is long: it reaches far to carry messages.' },
         { id: 'levels',  name: 'From cells to a person',   skill: 'Cells, tissues, organs and systems', band: 'y7', ukCode: 'KS3-S-Cells', aet: ['aet-comm'],  homeTip: 'Say the ladder together, smallest first: cell, tissue, organ, organ system, organism.' },
-        { id: 'respire', name: 'Respiration',              skill: 'Respiration',                        band: 'y8', ukCode: 'KS3-S-Resp',  aet: ['aet-learn'], homeTip: 'Say the word summary together: glucose plus oxygen gives carbon dioxide plus water, and energy.' },
-        { id: 'check',   name: 'Cells: check',             skill: 'Cells: everything',                  band: 'y8', ukCode: 'KS3-S-Resp',  aet: ['aet-comm'],  homeTip: 'Let him explain what a cell is, in his own words, from the membrane to the mitochondria.' }
+        { id: 'check', name: 'Game: Who am I? (cells)', skill: 'Cells and their parts', band: 'y7', ukCode: 'KS3-S-Cells', aet: ['aet-comm'], homeTip: 'Give him clues about one part of a cell, one at a time, and let him guess.' },
+        { id: 'respire', name: 'Respiration',              skill: 'Respiration',                        band: 'y9', ukCode: 'KS3-S-Resp',  aet: ['aet-learn'], homeTip: 'Say the word summary together: glucose plus oxygen gives carbon dioxide plus water, and energy.' }
       ]
     },
 
@@ -960,7 +966,7 @@
       summary: 'Which organ system each part belongs to, how the systems work together to bring food and oxygen to every cell, and a check across the whole body.',
       stages: [
         { id: 'systems',  name: 'Organ systems',            skill: 'Organ systems',                 band: 'y7', ukCode: 'KS3-S-Cells', aet: ['aet-learn'], homeTip: 'Name one organ at a time and ask which system it is part of: the stomach, the lungs, the heart.' },
-        { id: 'together', name: 'Systems working together', skill: 'How the systems work together', band: 'y8', ukCode: 'KS3-S-Resp',  aet: ['aet-comm'],  homeTip: 'Ask how a sandwich ends up giving his leg muscles energy: digestion, blood, respiration.' },
+        { id: 'together', name: 'Systems working together', skill: 'How the systems work together', band: 'y9', ukCode: 'KS3-S-Resp',  aet: ['aet-comm'],  homeTip: 'Ask how a sandwich ends up giving his leg muscles energy: digestion, blood, respiration.' },
         { id: 'check',    name: 'The whole body: check',    skill: 'The whole body',                band: 'y9', ukCode: 'KS3-S-Resp',  aet: ['aet-comm'],  homeTip: 'Let him explain one system to you in his own words.' }
       ]
     },
@@ -2886,7 +2892,7 @@
   }
 
   var api = {
-    version: 32,
+    version: 33,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
