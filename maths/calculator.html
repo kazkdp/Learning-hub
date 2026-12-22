@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A7%AE%3C/text%3E%3C/svg%3E">
   <title>Calculator Studio</title>
   <!-- Calculator Studio: learning to use a calculator and to check what it says (version 2, 22 Dec 2026).
-       With no chapter in the address: pick a calculator and open a chapter (home.js).
+       With no chapter in the address: the chapters (home.js).
        calculator.html?ch=keys · sums · money · power: a chapter with its own ladder (game.js), saved as maths/calculator/<ch>.html.
        The calculator itself is kit/keypad.js: it stands alone and never uses the tap guard. All the files: calculator/README.md. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,8 +17,8 @@
   <link rel="stylesheet" href="../kit/topbar.css?v=2">
   <link rel="stylesheet" href="../kit/turn.css?v=4">
   <link rel="stylesheet" href="../kit/paper.css?v=2">
-  <link rel="stylesheet" href="../kit/keypad.css?v=1">
-  <link rel="stylesheet" href="calculator/look.css?v=5">
+  <link rel="stylesheet" href="../kit/keypad.css?v=2">
+  <link rel="stylesheet" href="calculator/look.css?v=6">
 </head>
 <body data-mode="kid" data-paper="sky" data-weave="squared">
   <header class="topbar is-fixed" id="topbar">
@@ -31,7 +31,7 @@
       <div id="grownupsPanel" class="grownups-panel" role="dialog" aria-label="For grown-ups">
         <p class="gp-title">👪 For grown-ups</p>
         <div class="gp-home">
-          <p>Four calculators to choose from, and chapters he can open in any order. Each chapter has 5 to 10 kinds of puzzle and carries on where he stopped. Each chapter has its own line in the Parent Report, where you can also hide one.</p>
+          <p>The chapters can be opened in any order. Each chapter has 5 to 10 kinds of puzzle and carries on where he stopped. Each chapter has its own line in the Parent Report, where you can also hide one.</p>
           <p class="gp-label">Extra keys for later (Years 6 to 8): below zero, brackets, squares and percentages</p>
           <div class="gp-row"><button type="button" class="gp-btn" id="gpPower"></button><a class="gp-btn" href="../parent-report.html">📊 Open the Parent Report →</a></div>
         </div>
@@ -78,7 +78,6 @@
       <div class="picks" id="picks"></div>
     </section>
     <section class="desk">
-      <button type="button" class="change" id="changeBtn">Change calculator</button>
       <div id="calc" aria-label="Calculator"></div>
     </section>
 
@@ -86,22 +85,17 @@
     <div id="finger" hidden></div>
 
     <div id="home">
-      <section class="home-pick">
-        <h2 class="sign">Pick your calculator</h2>
-        <div class="cabinet"><div id="homeChoices"></div><i class="plank" aria-hidden="true"></i></div>
-      </section>
+      <div class="hero" aria-hidden="true"><div id="heroPic"></div><div id="deskThings"></div></div>
       <section class="home-learn">
         <h2 class="sign">Learn to use it</h2>
         <div class="board"><div id="chapters"></div></div>
       </section>
-      <div class="desk-things" id="deskThings" aria-hidden="true"></div>
     </div>
 
     <div id="startCard" class="overlay" role="dialog" aria-label="Start">
-      <div class="pp-sheet sheet is-wide">
+      <div class="pp-sheet sheet">
         <h2 id="startTitle"></h2>
-        <p>Pick your calculator. Then press Start.</p>
-        <div id="startChoices"></div>
+        <div class="start-pic" id="startPic" aria-hidden="true"></div>
         <button type="button" class="pp-key is-lead go" id="startBtn">Start</button>
       </div>
     </div>
@@ -125,13 +119,6 @@
         </div>
       </div>
     </div>
-    <div id="changeCard" class="overlay" role="dialog" aria-label="Pick your calculator">
-      <div class="pp-sheet sheet is-wide">
-        <h2>Pick your calculator</h2>
-        <div id="changeBox"></div>
-        <button type="button" class="pp-key link" id="changeDone">Keep this one</button>
-      </div>
-    </div>
   </main>
 
   <script src="../kit/store.js?v=5"></script>
@@ -146,17 +133,17 @@
   <script src="../kit/coach.js?v=9"></script>
   <script src="../kit/ollie.js?v=2"></script>
   <script src="../kit/calc.js?v=1"></script>
-  <script src="../kit/keypad.js?v=1"></script>
+  <script src="../kit/keypad.js?v=2"></script>
   <script src="calculator/puzzles.js?v=1"></script>
   <script src="calculator/ch-keys.js?v=1"></script>
   <script src="calculator/ch-sums.js?v=1"></script>
   <script src="calculator/ch-money.js?v=1"></script>
-  <script src="calculator/ch-power.js?v=1"></script>
+  <script src="calculator/ch-power.js?v=2"></script>
   <script src="calculator/scenes.js?v=1"></script>
   <script src="calculator/dots.js?v=4"></script>
-  <script src="calculator/words.js?v=2"></script>
-  <script src="calculator/studio.js?v=2"></script>
-  <script src="calculator/home.js?v=2"></script>
-  <script src="calculator/game.js?v=3"></script>
+  <script src="calculator/words.js?v=3"></script>
+  <script src="calculator/studio.js?v=3"></script>
+  <script src="calculator/home.js?v=3"></script>
+  <script src="calculator/game.js?v=4"></script>
 </body>
 </html>
