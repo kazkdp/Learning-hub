@@ -606,6 +606,7 @@
     if (close) await closeBack();
     await clearLabels();
     const c = makeClose(view, bare), P = body && A.where(view);
+    c.set({ o: 0 });   // not seen until it lifts off the body
     // first a pencil ring shows where on the body it is; the ring stays there while the close-up is on the page
     if (P) { ringOn(body, P); if (!await wait(650)) return false; }
     const from = (P && figPoint(body, P.at)) || (body && partPoint(body, fromId || 'head')) || [W / 2, H / 2];
