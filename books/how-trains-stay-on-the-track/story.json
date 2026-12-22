@@ -4,6 +4,7 @@
   "band": "y2",
   "topic": "The real world",
   "cloth": "blue",
+  "coverPage": 7,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "A train has no steering wheel. The driver can make it go faster or slower, but cannot turn it left or right. So how does it stay on the track?",
@@ -47,14 +48,13 @@
   "newWords": {},
   "look": "A clear, accurate science book. Clean side and front views, muted steel greys with one blue train that is the same on every page. Draw the wheels correctly: the flange and the bigger side are on the INSIDE of the rails. Soft watercolour and pencil on cream, few objects, plenty of empty space, no letters or numbers anywhere.",
   "pictures": {
-    "cover": "The blue train coming round a gentle bend. Leave the top third plain for the title.",
     "p01": "The driver's cab from inside: levers and a big window, no steering wheel.",
     "p02": "A straight track from above: two rails, sleepers and stones.",
     "p03": "One train wheel, close up, seen from the front, with its slightly sloping edge easy to see.",
     "p04": "Two wheels joined by an axle, standing on two rails, seen from the front.",
     "p05": "The wheels from the front, sitting exactly in the middle of the rails.",
     "p06": "The wheels from the front on a bend, moved slightly to the outside. The slope is drawn a little larger than life.",
-    "p07": "The blue train going round the bend, seen from above.",
+    "p07": "The blue train going round the bend, seen from above. This is the cover too: leave the top third plain for the title.",
     "p08": "Two paper cups taped together at their wide ends, rolling down two long sticks propped on a book.",
     "p09": "A close-up of the flange against the inside of a rail.",
     "p10": "Points from above, where one track becomes two.",

@@ -1,0 +1,960 @@
+{
+  "id": "pips-cosy-basket",
+  "title": "Pip's Cosy Basket",
+  "band": "eyfs",
+  "pageCount": 10,
+  "topic": "Everyday stories",
+  "cloth": "blue",
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "talk": {
+    "order": [
+      2,
+      4,
+      9
+    ],
+    "ask": [
+      "What did Pip put in his basket?",
+      "Why did he put the leaf back?"
+    ]
+  },
+  "pages": [
+    {
+      "page": 1,
+      "image": "art/p01.webp",
+      "audio": "audio/p01.mp3",
+      "text": "It was a cold night. Pip had a big brown basket. He sat in it.",
+      "words": [
+        {
+          "t": "It",
+          "k": "it",
+          "s": 540,
+          "e": 710
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 710,
+          "e": 850
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 850,
+          "e": 890
+        },
+        {
+          "t": "cold",
+          "k": "cold",
+          "s": 890,
+          "e": 1230
+        },
+        {
+          "t": "night.",
+          "k": "night",
+          "s": 1230,
+          "e": 1610
+        },
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 2010,
+          "e": 2250
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 2250,
+          "e": 2380
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 2380,
+          "e": 2440
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 2440,
+          "e": 2660
+        },
+        {
+          "t": "brown",
+          "k": "brown",
+          "s": 2660,
+          "e": 3040
+        },
+        {
+          "t": "basket.",
+          "k": "basket",
+          "s": 3040,
+          "e": 3560
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 3560,
+          "e": 3680
+        },
+        {
+          "t": "sat",
+          "k": "sat",
+          "s": 3680,
+          "e": 3970
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 3970,
+          "e": 4070
+        },
+        {
+          "t": "it.",
+          "k": "it",
+          "s": 4070,
+          "e": 4480
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "image": "art/p02.webp",
+      "audio": "audio/p02.mp3",
+      "text": "Oh, no! The basket was cold. It was not soft.",
+      "words": [
+        {
+          "t": "Oh,",
+          "k": "oh",
+          "s": 0,
+          "e": 260
+        },
+        {
+          "t": "no!",
+          "k": "no",
+          "s": 260,
+          "e": 880
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 1040,
+          "e": 1150
+        },
+        {
+          "t": "basket",
+          "k": "basket",
+          "s": 1150,
+          "e": 1620
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 1620,
+          "e": 1770
+        },
+        {
+          "t": "cold.",
+          "k": "cold",
+          "s": 1770,
+          "e": 2370
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 2370,
+          "e": 2450
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2450,
+          "e": 2630
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 2630,
+          "e": 2880
+        },
+        {
+          "t": "soft.",
+          "k": "soft",
+          "s": 2880,
+          "e": 3390
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "image": "art/p03.webp",
+      "audio": "audio/p03.mp3",
+      "text": "Pip looked behind the yellow chair. He pulled out a big fluffy bit of wool.",
+      "words": [
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 230,
+          "e": 510
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 510,
+          "e": 800
+        },
+        {
+          "t": "behind",
+          "k": "behind",
+          "s": 800,
+          "e": 1220
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1220,
+          "e": 1320
+        },
+        {
+          "t": "yellow",
+          "k": "yellow",
+          "s": 1320,
+          "e": 1570
+        },
+        {
+          "t": "chair.",
+          "k": "chair",
+          "s": 1570,
+          "e": 2040
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 2490,
+          "e": 2610
+        },
+        {
+          "t": "pulled",
+          "k": "pulled",
+          "s": 2610,
+          "e": 2880
+        },
+        {
+          "t": "out",
+          "k": "out",
+          "s": 2880,
+          "e": 3090
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3090,
+          "e": 3130
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 3130,
+          "e": 3430
+        },
+        {
+          "t": "fluffy",
+          "k": "fluffy",
+          "s": 3430,
+          "e": 3860
+        },
+        {
+          "t": "bit",
+          "k": "bit",
+          "s": 3860,
+          "e": 4030
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 4030,
+          "e": 4140
+        },
+        {
+          "t": "wool.",
+          "k": "wool",
+          "s": 4140,
+          "e": 4600
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "image": "art/p04.webp",
+      "audio": "audio/p04.mp3",
+      "text": "He put the wool in the basket. Pat, pat. It was a little bit soft.",
+      "words": [
+        {
+          "t": "He",
+          "k": "he",
+          "s": 490,
+          "e": 660
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 660,
+          "e": 890
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 890,
+          "e": 980
+        },
+        {
+          "t": "wool",
+          "k": "wool",
+          "s": 980,
+          "e": 1170
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 1170,
+          "e": 1300
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1300,
+          "e": 1370
+        },
+        {
+          "t": "basket.",
+          "k": "basket",
+          "s": 1370,
+          "e": 1970
+        },
+        {
+          "t": "Pat,",
+          "k": "pat",
+          "s": 2300,
+          "e": 2900
+        },
+        {
+          "t": "pat.",
+          "k": "pat",
+          "s": 2900,
+          "e": 3390
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 3720,
+          "e": 3890
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 3890,
+          "e": 4040
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 4040,
+          "e": 4090
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 4090,
+          "e": 4350
+        },
+        {
+          "t": "bit",
+          "k": "bit",
+          "s": 4350,
+          "e": 4510
+        },
+        {
+          "t": "soft.",
+          "k": "soft",
+          "s": 4510,
+          "e": 5130
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "image": "art/p05.webp",
+      "audio": "audio/p05.mp3",
+      "text": "Pip looked under the chair. He pulled out a dry leaf. He put it in the basket.",
+      "words": [
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 0,
+          "e": 400
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 400,
+          "e": 620
+        },
+        {
+          "t": "under",
+          "k": "under",
+          "s": 620,
+          "e": 830
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 830,
+          "e": 930
+        },
+        {
+          "t": "chair.",
+          "k": "chair",
+          "s": 930,
+          "e": 1320
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 1740,
+          "e": 1870
+        },
+        {
+          "t": "pulled",
+          "k": "pulled",
+          "s": 1870,
+          "e": 2150
+        },
+        {
+          "t": "out",
+          "k": "out",
+          "s": 2150,
+          "e": 2350
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 2350,
+          "e": 2410
+        },
+        {
+          "t": "dry",
+          "k": "dry",
+          "s": 2410,
+          "e": 2660
+        },
+        {
+          "t": "leaf.",
+          "k": "leaf",
+          "s": 2660,
+          "e": 3080
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 3650,
+          "e": 3750
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 3750,
+          "e": 3950
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 3950,
+          "e": 4070
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 4070,
+          "e": 4160
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4160,
+          "e": 4240
+        },
+        {
+          "t": "basket.",
+          "k": "basket",
+          "s": 4240,
+          "e": 5040
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "image": "art/p06.webp",
+      "audio": "audio/p06.mp3",
+      "text": "Pip sat on the leaf. Crunch! It was not soft. He put the leaf back.",
+      "words": [
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 0,
+          "e": 390
+        },
+        {
+          "t": "sat",
+          "k": "sat",
+          "s": 390,
+          "e": 710
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 710,
+          "e": 810
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 810,
+          "e": 900
+        },
+        {
+          "t": "leaf.",
+          "k": "leaf",
+          "s": 900,
+          "e": 1360
+        },
+        {
+          "t": "Crunch!",
+          "k": "crunch",
+          "s": 2030,
+          "e": 2540
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 2880,
+          "e": 2940
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2940,
+          "e": 3080
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 3080,
+          "e": 3300
+        },
+        {
+          "t": "soft.",
+          "k": "soft",
+          "s": 3300,
+          "e": 3870
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 4170,
+          "e": 4290
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 4290,
+          "e": 4490
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4490,
+          "e": 4570
+        },
+        {
+          "t": "leaf",
+          "k": "leaf",
+          "s": 4570,
+          "e": 4820
+        },
+        {
+          "t": "back.",
+          "k": "back",
+          "s": 4820,
+          "e": 5440
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "image": "art/p07.webp",
+      "audio": "audio/p07.mp3",
+      "text": "Pip looked down at the soft blue rug. He pulled it to the basket. Huff, puff!",
+      "words": [
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 0,
+          "e": 410
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 410,
+          "e": 620
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 620,
+          "e": 920
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 920,
+          "e": 990
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 990,
+          "e": 1060
+        },
+        {
+          "t": "soft",
+          "k": "soft",
+          "s": 1060,
+          "e": 1420
+        },
+        {
+          "t": "blue",
+          "k": "blue",
+          "s": 1420,
+          "e": 1670
+        },
+        {
+          "t": "rug.",
+          "k": "rug",
+          "s": 1670,
+          "e": 2000
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 2440,
+          "e": 2550
+        },
+        {
+          "t": "pulled",
+          "k": "pulled",
+          "s": 2550,
+          "e": 2830
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 2830,
+          "e": 2940
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 2940,
+          "e": 3030
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3030,
+          "e": 3100
+        },
+        {
+          "t": "basket.",
+          "k": "basket",
+          "s": 3100,
+          "e": 3650
+        },
+        {
+          "t": "Huff,",
+          "k": "huff",
+          "s": 3860,
+          "e": 4240
+        },
+        {
+          "t": "puff!",
+          "k": "puff",
+          "s": 4440,
+          "e": 4960
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "image": "art/p08.webp",
+      "audio": "audio/p08.mp3",
+      "text": "He put the rug on top of the wool. Pat, pat. It was very soft.",
+      "words": [
+        {
+          "t": "He",
+          "k": "he",
+          "s": 430,
+          "e": 550
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 550,
+          "e": 750
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 750,
+          "e": 850
+        },
+        {
+          "t": "rug",
+          "k": "rug",
+          "s": 850,
+          "e": 1090
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 1090,
+          "e": 1210
+        },
+        {
+          "t": "top",
+          "k": "top",
+          "s": 1210,
+          "e": 1400
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 1400,
+          "e": 1510
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1510,
+          "e": 1600
+        },
+        {
+          "t": "wool.",
+          "k": "wool",
+          "s": 1600,
+          "e": 2090
+        },
+        {
+          "t": "Pat,",
+          "k": "pat",
+          "s": 2660,
+          "e": 3170
+        },
+        {
+          "t": "pat.",
+          "k": "pat",
+          "s": 3540,
+          "e": 4050
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 4360,
+          "e": 4520
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 4520,
+          "e": 4700
+        },
+        {
+          "t": "very",
+          "k": "very",
+          "s": 4700,
+          "e": 4930
+        },
+        {
+          "t": "soft.",
+          "k": "soft",
+          "s": 4930,
+          "e": 5520
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "image": "art/p09.webp",
+      "audio": "audio/p09.mp3",
+      "text": "Pip slid into the basket. Snug! His paws were warm. His tummy was warm.",
+      "words": [
+        {
+          "t": "Pip",
+          "k": "pip",
+          "s": 790,
+          "e": 1010
+        },
+        {
+          "t": "slid",
+          "k": "slid",
+          "s": 1010,
+          "e": 1310
+        },
+        {
+          "t": "into",
+          "k": "into",
+          "s": 1310,
+          "e": 1520
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1520,
+          "e": 1610
+        },
+        {
+          "t": "basket.",
+          "k": "basket",
+          "s": 1610,
+          "e": 2190
+        },
+        {
+          "t": "Snug!",
+          "k": "snug",
+          "s": 2490,
+          "e": 3020
+        },
+        {
+          "t": "His",
+          "k": "his",
+          "s": 3340,
+          "e": 3460
+        },
+        {
+          "t": "paws",
+          "k": "paws",
+          "s": 3460,
+          "e": 3850
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 3850,
+          "e": 3950
+        },
+        {
+          "t": "warm.",
+          "k": "warm",
+          "s": 3950,
+          "e": 4400
+        },
+        {
+          "t": "His",
+          "k": "his",
+          "s": 4650,
+          "e": 4810
+        },
+        {
+          "t": "tummy",
+          "k": "tummy",
+          "s": 4810,
+          "e": 5080
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 5080,
+          "e": 5270
+        },
+        {
+          "t": "warm.",
+          "k": "warm",
+          "s": 5270,
+          "e": 5700
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "image": "art/p10.webp",
+      "audio": "audio/p10.mp3",
+      "text": "It was cold outside. It was cosy inside. Good night, Pip.",
+      "words": [
+        {
+          "t": "It",
+          "k": "it",
+          "s": 220,
+          "e": 320
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 320,
+          "e": 460
+        },
+        {
+          "t": "cold",
+          "k": "cold",
+          "s": 460,
+          "e": 760
+        },
+        {
+          "t": "outside.",
+          "k": "outside",
+          "s": 760,
+          "e": 1330
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 1640,
+          "e": 1710
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 1710,
+          "e": 1850
+        },
+        {
+          "t": "cosy",
+          "k": "cosy",
+          "s": 1850,
+          "e": 2260
+        },
+        {
+          "t": "inside.",
+          "k": "inside",
+          "s": 2260,
+          "e": 2790
+        },
+        {
+          "t": "Good",
+          "k": "good",
+          "s": 3190,
+          "e": 3310
+        },
+        {
+          "t": "night,",
+          "k": "night",
+          "s": 3310,
+          "e": 3520
+        },
+        {
+          "t": "Pip.",
+          "k": "pip",
+          "s": 3520,
+          "e": 3800
+        }
+      ]
+    }
+  ]
+}

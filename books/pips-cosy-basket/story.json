@@ -4,6 +4,7 @@
   "band": "eyfs",
   "topic": "Everyday stories",
   "cloth": "blue",
+  "coverPage": 9,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "It was a cold night. Pip had a big brown basket. He sat in it.",
@@ -95,7 +96,6 @@
   },
   "look": "Copy the look of books/pips-little-red-mitten/art/: soft watercolour and pencil, cream walls, pale floorboards, few objects, lots of empty space. Pip is the same small grey mouse in the same cream knitted jumper with a front pocket. No mittens in this book. The basket, blue rug and yellow armchair are the same ones.",
   "pictures": {
-    "cover": "Pip tucked up in the brown basket with the blue rug, smiling. No title or letters in the picture.",
     "p01": "Evening. Pip sits in the big empty brown basket. A dark blue window shows it is night.",
     "p02": "Pip sits in the empty basket with paws round his tummy, a little cold.",
     "p03": "Pip behind the yellow armchair, pulling out a big fluffy bit of cream wool.",
@@ -104,7 +104,7 @@
     "p06": "Pip stands beside the basket, putting the leaf on the floor. The wool is in the basket.",
     "p07": "Pip pulls the soft blue rug across the floor towards the basket.",
     "p08": "Pip pats the blue rug, which lies on top of the wool in the basket.",
-    "p09": "Pip snuggled in the basket on the blue rug, eyes open, smiling.",
+    "p09": "Pip snuggled in the basket on the blue rug, eyes open, smiling. This is the cover too: leave the top third plain for the title.",
     "p10": "Pip asleep in the basket on the blue rug. The dark blue window is behind him."
   }
 }

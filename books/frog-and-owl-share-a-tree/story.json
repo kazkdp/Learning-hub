@@ -4,6 +4,7 @@
   "band": "y3",
   "topic": "Poems and plays",
   "cloth": "lavender",
+  "coverPage": 2,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "voices": {
     "Owl": "en-GB-Chirp3-HD-Algenib",
@@ -47,9 +48,8 @@
   "newWords": {},
   "look": "A play for two readers. One old oak at night, the same tree on every page. Owl is a tawny owl with half-closed eyes; he is NOT Ollie, the hub's owl. Frog is small, bright green and always pleased. The moon moves a little further across the sky on every page, until it reaches the hill. Soft watercolour and pencil on cream, few objects, plenty of empty space, no letters or numbers anywhere.",
   "pictures": {
-    "cover": "Owl on a branch and Frog in the puddle below, looking at each other. Leave the top third plain for the title.",
     "p01": "Owl on the branch in moonlight. Only Frog's two eyes show in the puddle.",
-    "p02": "Frog out of the puddle, waving. Owl looks down.",
+    "p02": "Frog out of the puddle, waving. Owl looks down. This is the cover too: leave the top third plain for the title.",
     "p03": "Frog with his mouth wide open, singing. Owl has his wings over his ears.",
     "p04": "Owl listening with his head on one side. A tiny mouse is far away in the grass.",
     "p05": "Owl and Frog, both thinking.",
