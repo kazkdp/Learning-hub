@@ -57,7 +57,7 @@ books/
    - **Read it to me** is always an explicit, separate button that plays the full-page narration with live word highlighting.
 5. **The ladder guides, it never locks.** Every book sits on one band, and any child may open any book.
 6. **From Year 2 up, two sets of words, one set of pictures:** fuller words and easier words, so an older child who finds reading hard gets a story for their age. The child picks "Fewer words" or "More words" on the title page.
-7. **Talk about it** at the end is optional and never scored: three pictures to put in order and two questions to share. No mini-games inside a book.
+7. **Talk about it** at the end is in every book, and doing it is the child's choice; it is never scored. Two questions for now (Kas, 22 Dec 2026), and books for older children may have more: first three pictures to put in order, then a question with three answers to tap. Never ask a question that has no place to answer it. No mini-games inside a book.
 8. **Old tales** are retold in our own words from an out-of-copyright version, with our own characters. Nothing from a film, and no modern retelling.
 9. **Five questions before a book is finished.** Would a child ask for it again? Did Kas agree the story? Does every picture match its words? Is every character the same on every page? Does it sound right, all the way through?
 
@@ -137,8 +137,13 @@ books/
   - `e`: end timestamp in milliseconds (`>= s`).
 - **Optional:**
   - `pages[i].easy`: `{ "audio", "text", "words" }`, the easier words. On every page or on none.
-  - `talk`: `{ "order": [2, 6, 10], "ask": ["…", "…"] }`, three page numbers from first to last and two questions.
   - `words[].br: true` starts a new line. `words[].by: "Owl"` starts a speaker's line in a play, and the book then has `voices`.
+
+### `talk.json` and `talk-1.mp3` (beside `book.json`, both made by the tool)
+```json
+{ "order": [2, 4, 9], "questions": [{ "ask": "What did Pip put back?", "choices": [3, 5, 7], "right": 1, "audio": "talk-1.mp3", "say": "What did Pip put back?" }] }
+```
+- `order`: three page numbers, first to last. `choices`: three page numbers (their pictures) or three short texts. `right`: which choice is right, counting from 0.
 
 ---
 

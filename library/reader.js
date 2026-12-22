@@ -12,13 +12,13 @@
   var esc = Kit.esc;
   var reader = $('#reader'), desk = $('#desk'), bookEl = $('#book');
 
-  var book = null, base = '', wordsMap = {}, N = 0;
+  var book = null, talk = null, base = '', wordsMap = {}, N = 0;
   var at = -1, one = false, turning = false, pageW = 0, pageH = 0, settledAt = 0;
   var easy = false;          // reading the easier words
   var talking = false;       // upright screens: the end page shows Talk about it
   var finished = false;      // this read-through has been counted
   var listened = {}, tapped = {}, tappedThisRead = {};
-  var order = null;          // Talk about it: the pictures, shuffled, and those tapped so far
+  var asked = 0, answers = [];   // Talk about it: the question on show, and what has been tapped for each
 
   /* ---------- Small helpers ---------- */
 
@@ -80,29 +80,62 @@
   function endFace() {
     if (talking) return talkFace();
     return ['sheet', ollie({ eyes: 'happy', mouth: 'open', wings: 'up' }) + '<h1>The End</h1><p>You read all ' + N + ' pages.</p>' +
-      '<div class="row">' + (one && book.talk ? '<button type="button" class="big quiet" data-do="talk">Talk about it</button>' : '') +
+      '<div class="row">' + (one && talk ? '<button type="button" class="big quiet" data-do="talk">Talk about it</button>' : '') +
       '<button type="button" class="big quiet" data-do="again">Read it again</button>' +
       '<a class="big" href="index.html">Back to the shelf</a></div>'];
   }
 
-  /* Optional and never scored: put three pictures in order, then two questions to share with a grown-up. */
+  /* Talk about it: optional and never scored. Question 1 puts three pictures in order; the others have three
+     answers to tap. One question shows at a time, and every one has its own place to answer. */
+  function mixed(list) {      // never in the right order, and not the same way in every book
+    var n = 0, ways = [[1, 2, 0], [2, 0, 1], [1, 0, 2], [0, 2, 1], [2, 1, 0]];
+    for (var i = 0; i < book.id.length; i++) n = (n * 31 + book.id.charCodeAt(i)) % 9973;
+    return ways[n % ways.length].map(function (k) { return list[k]; });
+  }
+  function picture(n) { return '<img src="' + esc(url(book.pages[n - 1].image)) + '" alt="Picture from page ' + n + '">'; }
+  function isDone(k) {
+    var a = answers[k];
+    return !!a && (k === 0 ? a.picked.length === talk.order.length : a.picked.indexOf(talk.questions[k - 1].right) >= 0);
+  }
+
   function talkFace() {
-    if (!order) {
-      var inOrder = book.talk.order.slice().sort(function (a, b) { return a - b; });
-      order = { right: inOrder, shown: [inOrder[1], inOrder[2], inOrder[0]], picked: [] };
+    var total = talk.questions.length + 1, now = answers[asked] = answers[asked] || { picked: [], miss: false };
+    var done = isDone(asked), ask, hint, body, tabs = '';
+    for (var k = 0; k < total; k++) {
+      tabs += '<button type="button" data-ask="' + k + '" aria-label="Question ' + (k + 1) + (isDone(k) ? ', done' : '') + '" aria-pressed="' + (k === asked) + '">' + (isDone(k) ? '✓' : k + 1) + '</button>';
     }
-    var done = order.picked.length === order.right.length;
-    return ['sheet', '<h2>Talk about it</h2><p class="hint">' + (done ? 'Yes, that is the story!' : order.again ? 'Have another look. What happened first?' : 'What happened first? Tap the pictures in order.') + '</p>' +
-      '<div class="order">' + order.shown.map(function (n) {
-        var place = order.picked.indexOf(n);
-        return '<button type="button" data-order="' + n + '" aria-label="Picture from page ' + n + '"><img src="' + esc(url(book.pages[n - 1].image)) + '" alt="">' + (place < 0 ? '' : '<b>' + (place + 1) + '</b>') + '</button>';
-      }).join('') + '</div>' +
-      '<div class="ask">' + book.talk.ask.map(function (q) { return '<p>' + esc(q) + '</p>'; }).join('') + '</div>' +
-      (one ? '<button type="button" class="big quiet" data-do="untalk">Back</button>' : '')];
+    if (asked === 0) {
+      ask = 'Which picture came first in the book? Tap them in order.';
+      hint = done ? 'Yes, that is the story!' : now.miss ? 'Have another look. Which one comes next?' : '';
+      body = '<div class="order">' + mixed(talk.order).map(function (n) {
+        var place = now.picked.indexOf(n);
+        return '<button type="button" data-order="' + n + '">' + picture(n) + (place < 0 ? '' : '<b>' + (place + 1) + '</b>') + '</button>';
+      }).join('') + '</div>';
+    } else {
+      var q = talk.questions[asked - 1], pictures = typeof q.choices[0] === 'number';
+      ask = q.ask;
+      hint = done ? 'Yes, that is right!' : now.miss ? 'Not that one. Try another.' : '';
+      body = '<div class="' + (pictures ? 'order' : 'choices') + '">' + q.choices.map(function (c, n) {
+        var right = done && n === q.right, out = !right && (done || now.picked.indexOf(n) >= 0);
+        return '<button type="button" data-choice="' + n + '"' + (right ? ' class="right"' : out ? ' class="out" disabled' : '') + '>' +
+          (pictures ? picture(c) : esc(c)) + (right ? '<b>✓</b>' : '') + '</button>';
+      }).join('') + '</div>';
+    }
+    return ['sheet talk', '<h2>Talk about it</h2><div class="asks" role="group" aria-label="Questions">' + tabs + '</div>' +
+      '<div class="question"><button type="button" class="hear" aria-label="Read the question to me">' + SPEAKER + '</button><p>' + esc(ask) + '</p></div>' + body +
+      '<p class="hint" role="status">' + hint + '</p>' +
+      '<div class="row">' + (one ? '<button type="button" class="big quiet" data-do="untalk">Back</button>' : '') +
+      (done && asked < total - 1 ? '<button type="button" class="big" data-ask="' + (asked + 1) + '">Next question</button>' : '') + '</div>'];
+  }
+
+  function hearQuestion() {
+    hush();
+    var q = talk.questions[asked - 1];
+    play(q ? url(q.audio) : 'audio/order.mp3', $('.question p').textContent, null, function () {});
   }
 
   var LINING = ['lining', ''];
-  function leftOf(n) { return n >= 1 && n <= N ? ['art', '<img src="' + esc(url(book.pages[n - 1].image)) + '" alt="">'] : n > N && book.talk ? talkFace() : LINING; }
+  function leftOf(n) { return n >= 1 && n <= N ? ['art', '<img src="' + esc(url(book.pages[n - 1].image)) + '" alt="">'] : n > N && talk ? talkFace() : LINING; }
   function rightOf(n) {
     if (n < 0) return coverFace();
     if (n === 0) return titleFace();
@@ -213,7 +246,7 @@
     at = to;
     settledAt = Date.now();
     if (at > N) finish();
-    if (at === 0) { finished = false; listened = {}; tappedThisRead = {}; order = null; talking = false; }
+    if (at === 0) { finished = false; listened = {}; tappedThisRead = {}; asked = 0; answers = []; talking = false; }
     draw();
   }
 
@@ -389,11 +422,19 @@
     if (hit('[data-do="again"]')) return arrive(0);
     if (hit('[data-do="talk"]')) { talking = true; return draw(); }
     if (hit('[data-do="untalk"]')) { talking = false; return draw(); }
+    if (hit('.hear')) return hearQuestion();
+    if ((el = hit('[data-ask]'))) { hush(); asked = +el.dataset.ask; return draw(); }
     if ((el = hit('[data-order]'))) {
-      var n = +el.dataset.order;
-      if (order.picked.indexOf(n) >= 0) return;
-      order.again = n !== order.right[order.picked.length];
-      if (!order.again) order.picked.push(n);
+      var n = +el.dataset.order, a = answers[0];
+      if (a.picked.indexOf(n) >= 0) return;
+      a.miss = n !== talk.order[a.picked.length];
+      if (!a.miss) a.picked.push(n);
+      return draw();
+    }
+    if ((el = hit('[data-choice]')) && !isDone(asked)) {
+      var choice = +el.dataset.choice;
+      answers[asked].picked.push(choice);
+      answers[asked].miss = choice !== talk.questions[asked - 1].right;
       draw();
     }
   });
@@ -429,11 +470,13 @@
   Promise.all([
     json(base + 'book.json'),
     json('../books/_words/words-map.json').catch(function () { return {}; }),
+    json(base + 'talk.json').catch(function () { return null; }),
     document.fonts ? Promise.race([Promise.all([document.fonts.load('400 20px Andika'), document.fonts.load('700 20px Andika')]), new Promise(function (ok) { setTimeout(ok, 1500); })]).catch(function () {}) : null
   ]).then(function (got) {
     if (!got[0].pages || !got[0].pages.length) throw new Error('empty book');
     book = got[0];
     wordsMap = got[1];
+    talk = got[2];
     N = book.pages.length;
     easy = hasEasy() && !!saved().easyWords;
     $('#barTitle').textContent = book.title;

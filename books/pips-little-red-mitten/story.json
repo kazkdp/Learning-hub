@@ -23,9 +23,15 @@
       3,
       8
     ],
-    "ask": [
-      "Where was the other mitten?",
-      "Why will Pip look in his pocket first next time?"
+    "questions": [
+      {
+        "ask": "Where was the other mitten?",
+        "right": 7,
+        "wrong": [
+          3,
+          5
+        ]
+      }
     ]
   },
   "newWords": {

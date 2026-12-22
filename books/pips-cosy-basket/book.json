@@ -945,16 +945,5 @@
         }
       ]
     }
-  ],
-  "talk": {
-    "order": [
-      2,
-      4,
-      9
-    ],
-    "ask": [
-      "What did Pip put in his basket?",
-      "Why did he put the leaf back?"
-    ]
-  }
+  ]
 }

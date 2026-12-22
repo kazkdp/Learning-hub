@@ -14,9 +14,9 @@ You can make a whole book from here: the story, the pictures and the Google voic
 1. **Take the next book:** `python3 tools/bake-book.py start --by ChatGPT` (or your own name). It takes the first book on `books/WAITING-LIST.md` and marks it as yours on the live site, so nobody else makes it. If Kas names a book, add it: `start "three little pigs" --by ChatGPT`. For an idea with no proper title yet, choose one with `--title "The Late Snail"`. If you can't finish a book, `drop <slug>` puts it back. Then **get the latest `main`**, before every book: `git switch main`, then `git pull`. If git says your own changes are in the way, `git stash -u` puts them aside safely.
 2. **Write the story**, unless `start` said there is one, in `books/<slug>/story.json` (format below). Kas agrees the story before any picture is painted.
 3. **See which words are new:** `python3 tools/bake-book.py check <slug>`. It lists the words already recorded and the new ones. Where a recorded word says the same thing just as well, use it: the child meets it again, and nothing needs recording. Never bend a sentence out of shape to save a word.
-4. **Paint the pictures** into `books/<slug>/raw/`, exactly as `books/ART-REQUEST.md` says: one try each, four pages to a picture, no separate cover, and Kas sees the first four before you go on.
-5. **Record and build:** `python3 tools/bake-book.py bake <slug>`. It makes the pictures web-sized, records each page, records only the new words, times every word for the highlighting, and writes `book.json`, the word bank and the catalogue. Use only this tool: don't write your own script, and don't record or time anything another way. To record a page again: `--again 3`, only if it came out wrong.
-6. **Check** it against the five questions in `LIBRARY-RULES.md` §2, then run `node tools/check-library.mjs`. Then open `library/reader.html?book=<slug>` through a local web server, turn every page, play every page, and tap every new word. If it has easier words, do the same with those.
+4. **Paint the pictures** into `books/<slug>/raw/`, exactly as `books/ART-REQUEST.md` says. Don't stop between pictures: finish the book.
+5. **Record and build:** `python3 tools/bake-book.py bake <slug>`. It makes the pictures web-sized, records each page, records only the new words, times every word for the highlighting, records the questions at the end, and writes `book.json`, the word bank and the catalogue. Use only this tool: don't write your own script, and don't record or time anything another way. To record a page again: `--again 3`, only if it came out wrong.
+6. **Check** it against the five questions in `LIBRARY-RULES.md` §2, then run `node tools/check-library.mjs`. Then open `library/reader.html?book=<slug>` through a local web server, turn every page, play every page, tap every new word, and answer the questions at the end. If it has easier words, do the same with those.
 7. **Put it live:** `python3 tools/bake-book.py publish <slug>`. It takes the latest live site, adds this one book, its new words and its place on the shelf, ticks it off the waiting list, checks the whole Library, and pushes to `main`. It changes nothing else and refuses a book that fails the check. Never push to `main` any other way, and never force it. If it stops, give Kas its message.
 8. **Tell Kas** the link it prints, and anything you were unsure about. He reads it on the site and comes back if something needs fixing: put it right, `bake`, and `publish` again.
 
@@ -45,7 +45,10 @@ Make one book at a time.
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": ["It was a cold night.", "He read{read-past} the note.\n\"Oh,\" said Dad."],
   "easyPages": ["It was cold.", "He read{read-past} the note."],
-  "talk": { "order": [2, 6, 10], "ask": ["What stayed the same?", "What helped Nia feel better?"] },
+  "talk": {
+    "order": [2, 6, 10],
+    "questions": [{ "ask": "What was different that Saturday?", "right": "No swimming", "wrong": ["No bus", "No hot chocolate"] }]
+  },
   "newWords": {
     "night": { "phonics": ["n", "igh", "t"] },
     "read-past": { "phonics": ["r", "ea", "d"], "say": "red" }
@@ -59,7 +62,11 @@ Make one book at a time.
 - `coverPage`: the page whose picture is the cover too. Its top third stays plain, because the title is printed there. Choose one that doesn't give the ending away.
 - `pages`: one string for each page. Write numbers as words. `\n` starts a new line, such as when someone else speaks. Up to Year 2 the reader puts every sentence on its own line by itself.
 - `easyPages` (Year 2 and up): the same story in fewer, easier words, one for each page, because both share the pictures.
-- `talk`: three pages whose pictures tell the story in order, and two questions.
+- `talk`: the two questions at the end of every book. The child chooses whether to do them.
+  - `order` is question 1: three pages whose pictures look clearly different and tell the story in order.
+  - `questions` holds question 2. It always has three answers to tap, one `right` and two `wrong`. Use page numbers and the answers are those pages' pictures (`"right": 5, "wrong": [3, 7]`), which is best up to Year 1, or use a few words.
+  - Only one answer can be right, and the book itself must say or show it. Keep the three about the same length. The tool mixes them up and records them.
+  - One question here is right for now. Years 5 and 6 may have two or three.
 - **A play:** add `"voices": { "Owl": "en-GB-Chirp3-HD-Algenib", "Frog": "en-GB-Chirp3-HD-Puck" }` and write each line as `Owl: Is it long?`, with `\n` between lines. The name is shown, not read out.
 - `source` (retold tales): the old, out-of-copyright version it was retold from.
 - `newWords`: only the words `check` calls new. `phonics` is the word cut into sounds (short words) or syllables (long ones), and the parts must join up to spell the word. Write a split sound as one part: gave is `g`, `a-e`, `v`.

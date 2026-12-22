@@ -40,9 +40,15 @@
       6,
       9
     ],
-    "ask": [
-      "When does Frog sing, and when does Owl listen?",
-      "What would you do if a friend was too loud for you?"
+    "questions": [
+      {
+        "ask": "When does Frog stop singing?",
+        "right": "When the moon is over the hill",
+        "wrong": [
+          "When the sun comes up",
+          "When it is very cold and wet"
+        ]
+      }
     ]
   },
   "newWords": {},

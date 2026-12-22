@@ -6,17 +6,6 @@
   "topic": "The real world",
   "cloth": "blue",
   "voice": "en-GB-Chirp3-HD-Sulafat",
-  "talk": {
-    "order": [
-      5,
-      6,
-      9
-    ],
-    "ask": [
-      "What is the rim on a train wheel called?",
-      "Why does a train not need a steering wheel?"
-    ]
-  },
   "pages": [
     {
       "page": 1,

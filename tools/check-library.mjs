@@ -127,6 +127,29 @@ function checkWords(p, prefix, id) {
   });
 }
 
+// Talk about it, at the end of every book: each question must have a place to answer (Kas, 22 Dec 2026).
+function checkTalk(id, pages) {
+  const path = `books/${id}/talk.json`;
+  if (!existsSync(path)) { problems.push(`${path} is missing: every book ends with its questions (tools/bake-book.py talk ${id})`); return; }
+  let talk;
+  try { talk = JSON.parse(readFileSync(path, 'utf8')); } catch (err) { problems.push(`${path} is not valid JSON: ${err.message}`); return; }
+  const isPage = (n) => Number.isInteger(n) && n >= 1 && n <= pages;
+  const { order, questions } = talk;
+  if (!Array.isArray(order) || order.length !== 3 || !order.every((n, i) => isPage(n) && n > (i ? order[i - 1] : 0))) {
+    problems.push(`${path}: order must be three page numbers, first to last`);
+  }
+  if (!Array.isArray(questions) || questions.length < 1 || questions.length > 3) { problems.push(`${path}: needs one to three questions`); return; }
+  for (const q of questions) {
+    const c = q.choices;
+    if (!q.ask || !Array.isArray(c) || new Set(c).size !== 3 || !(c.every(isPage) || c.every((x) => typeof x === 'string' && x))) {
+      problems.push(`${path}: "${q.ask}" needs three different answers, all words or all page numbers`);
+    }
+    if (![0, 1, 2].includes(q.right)) problems.push(`${path}: "${q.ask}" does not say which answer is right`);
+    if (!q.audio || !existsSync(`books/${id}/${q.audio}`)) problems.push(`${path}: "${q.ask}" has no recording`);
+    else checkSize(`books/${id}/${q.audio}`, 'page');
+  }
+}
+
 // 3. Validate books/catalog.json and every listed book
 let bookCount = 0;
 if (hasCatalog) {
@@ -200,13 +223,7 @@ if (hasCatalog) {
         }
 
         if (book.topic !== entry.topic || book.cloth !== entry.cloth) problems.push(`${bookPath}: topic and cloth must match catalog.json`);
-        if (book.talk) {
-          const { order, ask } = book.talk;
-          if (!Array.isArray(order) || order.length !== 3 || !order.every((n, i) => Number.isInteger(n) && n > (i ? order[i - 1] : 0) && n <= book.pages.length)) {
-            problems.push(`${bookPath}: talk.order must be three page numbers, first to last`);
-          }
-          if (!Array.isArray(ask) || ask.length !== 2 || !ask.every((q) => typeof q === 'string' && q)) problems.push(`${bookPath}: talk.ask must be two questions`);
-        }
+        checkTalk(id, book.pages.length);
         let kb = checkPicture(coverPath);
         for (const p of book.pages) {
           if (p?.image) kb += checkPicture(join('books', id, p.image));

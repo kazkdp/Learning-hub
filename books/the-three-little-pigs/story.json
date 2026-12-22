@@ -27,9 +27,15 @@
       6,
       10
     ],
-    "ask": [
-      "Which house was the strongest?",
-      "Why did the third pig take so long?"
+    "questions": [
+      {
+        "ask": "Which house did the wolf not blow down?",
+        "right": 4,
+        "wrong": [
+          2,
+          3
+        ]
+      }
     ]
   },
   "newWords": {},
