@@ -43,6 +43,7 @@ Found 20 Dec 2026. Each is a small job; tick it off here when done.
 **Games that don't yet follow `RULES.md`:**
 - Describing Studio's demo banner uses its own words (§2).
 - Games still use `kit/kit.css`, not the shared UI kit (§3).
+- Only My Body and Calculator Studio have the paper look (§3). The others move over when they are next worked on; My Body still has its own copy of the styles (`science/human-body/paper.css`).
 - `kit/stars.js` gives warm-ups and reviews 0.85 of the points when a game passes `mode` (Addition, Taking Away, Time Studio, Describing Studio and others still do), but §7 says they earn the same.
 
 **Bugs:**

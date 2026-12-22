@@ -4,6 +4,7 @@
   "band": "y1",
   "topic": "Mysteries",
   "cloth": "gold",
+  "coverPage": 3,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "Gran made a cake. It had pink icing and six red cherries. She put it on the kitchen table.",
@@ -33,10 +34,9 @@
   "newWords": {},
   "look": "Ben is about seven, with brown skin, short curly black hair and a yellow T-shirt. Tom is his big brother, in a green jumper. Gran has grey hair and a blue apron. Dot is a small brown dog. Hetty is a white hen. The clues must be exact, because the child solves the mystery from the pictures. Soft watercolour and pencil on cream, few objects, plenty of empty space, no letters or numbers anywhere.",
   "pictures": {
-    "cover": "The cake on the table with one big bit gone. Leave the top third plain for the title.",
     "p01": "The whole cake: pink icing, exactly six red cherries. Gran's hands on the plate.",
     "p02": "The same cake with a big bit gone. Exactly two cherries are left. Ben holds the plates.",
-    "p03": "Ben with a notebook and pencil, looking hard at the cake.",
+    "p03": "Ben with a notebook and pencil, looking hard at the cake. This is the cover too: leave the top third plain for the title.",
     "p04": "Through the window, Gran kneels in the garden with muddy hands.",
     "p05": "Dot asleep in a clean dog bed, with no crumbs.",
     "p06": "Tom pushing a bowl of cherries away.",

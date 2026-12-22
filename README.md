@@ -36,6 +36,7 @@ Each file's header explains its functions.
 | `ollie.js`, `art/` | Ollie the owl and the cast (Leo, Maya, Milo, Rex), drawn once. Section pictures. |
 | `topbar.css` | The one top bar every game uses (Home, section, name and stage line, Sound, Grown-ups, ⭐). |
 | `ui.css`, `ui-kit.html` | The shared UI kit (`.lh-*` classes) and its showcase. |
+| `paper.css`, `paper-kit.html`, `art/paper-linen.webp` | The paper look every app starts from (RULES.md §3), and a page showing every piece in different colours. |
 | `kit.css`, `nightsky.css` | The older game look, and the night-sky look of Addition, Taking Away and More or Less. |
 | `audio/` | The older pre-recorded hub voice; `audio/ollie/` is Ollie's own voice, which replaces it app by app (RULES.md §2.7). |
 
@@ -56,7 +57,7 @@ Each file's header explains its functions.
 | `node tools/check-docs.mjs` | Rule files only name files that exist. |
 | `node --test tools/test-core.mjs` | Unit tests for the shared parts. |
 | `node tools/bump-versions.mjs [kit/<file>]` | Raise a shared file's `?v=` number (kept in `tools/kit-versions.json`) and set it on every page. |
-| `python3 tools/bake-book.py check <slug>` | A Library book: `check` lists what is missing and which words are new; `bake` records the Google voice and builds it. |
+| `python3 tools/bake-book.py check <slug>` | A Library book: `check` lists what is missing and which words are new; `bake` records the Google voice and builds it; `publish` puts it live. |
 | `tools/bake-*.mjs` | Record voices and pictures in advance (need a Google key in the environment; never commit keys). `bake-lines.mjs` records Ollie's lines from `tools/voice-lines/` (only the new ones), and `tools/check-voice.mjs` notes any that are missing in `VOICE-TO-RECORD.md`. Guide: `VOICE.md`. |
 
 `server.js`, `package.json`, `bun.lock` and `metadata.json` only run a preview in other tools (Google AI Studio). Nothing on the live site uses them.

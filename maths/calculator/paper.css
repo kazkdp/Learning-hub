@@ -1,0 +1,53 @@
+/* Calculator Studio in paper (Kas, 22 Dec 2026). Loaded after look.css: colours and materials only, sizes stay in look.css.
+   The paper itself is kit/paper.css (data-paper="ocean", squared like a maths book). The calculator is built from card:
+   a thick body, a window cut into it, and keys that go down when he presses them. */
+body[data-paper] {
+  --page: var(--paper-page); --tray: var(--paper-tray); --ink: #22303A; --soft: #50606B; --line: #D8CFBA;
+  --key: #F4E8D0; --key-edge: #CBB78F; --key-ink: #22303A;
+  --op: #E2A15A; --op-edge: #AD7230; --eq: #3F7F60; --eq-edge: #295A42; --wipe: #D78F80; --wipe-edge: #A5604F;
+  --lcd: #D5DEC9; --lcd-ink: #22302b; --lh-accent: var(--paper-lead); --lh-accent-hover: var(--paper-lead-edge);
+}
+body[data-paper].skin-ink { --body: #35607A; --body-2: #35607A; --edge: #234457; }
+body[data-paper].skin-chalk { --body: #FBF6EA; --body-2: #FBF6EA; --edge: #CDBFA2; --key: #E4E3D8; --key-edge: #B9B6A3; }
+body[data-paper].skin-sage { --body: #8FA688; --body-2: #8FA688; --edge: #61775C; }
+body[data-paper].skin-classic { --body: #737A80; --body-2: #737A80; --edge: #4B5157; }
+
+/* the calculator: a stack of card */
+.calc { background: url("../../kit/art/paper-linen.webp") 0 0 / 256px var(--body); border-radius: 20px;
+  box-shadow: inset 0 2px 0 rgba(255, 252, 240, .3), 0 3px 0 var(--edge), 0 7px 0 var(--edge), 6px 14px 10px rgba(var(--paper-shade), .24), 16px 30px 34px -8px rgba(var(--paper-shade), .42); }
+.solar { background: rgba(20, 26, 30, .3); box-shadow: inset 1px 2px 3px rgba(20, 26, 30, .5); }
+.screen { border-radius: 10px; background: url("../../kit/art/paper-linen.webp") 0 0 / 256px var(--lcd); box-shadow: inset 4px 6px 9px rgba(20, 30, 26, .38), inset -1px -1.5px 0 rgba(255, 252, 240, .5), 0 1px 0 rgba(255, 252, 240, .35); }
+.key { border-radius: 11px; background: url("../../kit/art/paper-linen.webp") 0 0 / 256px var(--c, var(--key));
+  box-shadow: inset 0 1.5px 0 rgba(255, 252, 240, .55), 0 5px 0 var(--ce, var(--key-edge)), 3px 9px 7px rgba(12, 18, 26, .32); }
+.key.fn { --c: #B5C3C9; --ce: #7F929B; }
+.key.down, .key:active { box-shadow: inset 0 1.5px 0 rgba(255, 252, 240, .4), 0 1px 0 var(--ce, var(--key-edge)), 1px 2px 3px rgba(12, 18, 26, .35); }
+
+/* the dots roll about in a tray cut into the page */
+.tray { border-radius: 18px; background: url("../../kit/art/paper-linen.webp") 0 0 / 256px var(--tray); box-shadow: var(--paper-dug); }
+
+/* what to press, and the answers: card */
+.ask { font-weight: 600; letter-spacing: -.01em; }
+.cap, .words, .item, .pick, .hear { background: url("../../kit/art/paper-linen.webp") 0 0 / 256px var(--paper-card); box-shadow: var(--paper-lift); }
+.cap { border-radius: 9px; box-shadow: inset 0 1.5px 0 rgba(255, 252, 240, .6), 0 4px 0 var(--paper-card-edge), 2px 7px 6px rgba(var(--paper-shade), .2); }
+.cap.op { background-color: #F0C48E; box-shadow: inset 0 1.5px 0 rgba(255, 252, 240, .6), 0 4px 0 #CB955A, 2px 7px 6px rgba(var(--paper-shade), .2); }
+.cap.eq { background-color: #B5D3BF; box-shadow: inset 0 1.5px 0 rgba(255, 252, 240, .6), 0 4px 0 #7FA68E, 2px 7px 6px rgba(var(--paper-shade), .2); }
+.cap.wipe { background-color: #EBC1B6; box-shadow: inset 0 1.5px 0 rgba(255, 252, 240, .6), 0 4px 0 #C38F82, 2px 7px 6px rgba(var(--paper-shade), .2); }
+.cap.now { box-shadow: 0 0 0 4px var(--glow), 3px 10px 14px rgba(var(--paper-shade), .28); }
+.cap.done { box-shadow: 0 1px 0 var(--paper-card-edge); }
+.cap.gap { background: var(--paper-tray); box-shadow: var(--paper-dug); }
+.cap.gap.now { box-shadow: var(--paper-dug), 0 0 0 4px var(--glow); }
+.cap.gap.done { background: var(--paper-card); box-shadow: 0 1px 0 var(--paper-card-edge); }
+.words, .item { border-radius: 10px; }
+.pick { border-radius: 10px; font-weight: 600; box-shadow: inset 0 1.5px 0 rgba(255, 252, 240, .6), 0 5px 0 var(--paper-card-edge), 3px 10px 10px rgba(var(--paper-shade), .22); }
+.pick.no { background: var(--paper-tray); box-shadow: none; }
+.pick.yes { background-color: #DDE3C4; box-shadow: var(--paper-lift), 0 0 0 4px var(--paper-yes); }
+.pick.lit { box-shadow: var(--paper-lift), 0 0 0 5px var(--glow); }
+.sumtext .hot { background: #F5DE9C; }
+
+/* cards over the page */
+.overlay { background: var(--page); }
+.sheet { border-radius: 14px; background: url("../../kit/art/paper-linen.webp") 0 0 / 256px var(--paper-card); box-shadow: var(--paper-lift-high); }
+.sheet p { color: #4A4F4C; }
+.new-badge { background: none; padding: 0; color: #6A4604; }
+/* the first number stays blue and the second orange, dark enough to read on card */
+.cap.first, .sumtext .a { color: #1F568F; } .cap.second, .sumtext .b, .sumtext .next { color: #8F480B; } .cap.gap::after { color: #56636F; }

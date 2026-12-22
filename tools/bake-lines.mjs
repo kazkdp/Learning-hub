@@ -110,7 +110,7 @@ for (const text of fresh) {
 for (const p of packs) {
   const sound = Buffer.concat(p.chunks);
   p.name = 'pack-' + crypto.createHash('sha1').update(sound).digest('hex').slice(0, 8) + '.mp3';
-  execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', String(RATE), '-ac', '1', '-i', 'pipe:0', '-b:a', '64k', path.join(list.out, p.name)], { input: sound });
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', String(RATE), '-ac', '1', '-i', 'pipe:0', '-b:a', '48k', path.join(list.out, p.name)], { input: sound });
 }
 const names = [], sprites = {};
 for (const text of list.lines) {

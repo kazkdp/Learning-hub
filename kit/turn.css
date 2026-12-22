@@ -70,7 +70,7 @@
 /* the game makes room for the stage */
 body.turn-on .app-shell, body.turn-on .turn-room { padding: calc(var(--turn-top-h, 40px) + 2px) var(--turn-side, 110px) 74px !important; }
 /* on a page that scrolls, the top bar stays put above the stage */
-body.turn-on .topbar { position: sticky; top: 0; z-index: 201; }
+body.turn-on .topbar:not(.is-fixed) { position: sticky; top: 0; z-index: 201; }
 body.turn-on .turn-again { display: none; }
 @media (prefers-reduced-motion: reduce) { .turn *, .turn-again { transition-duration: .01s !important; animation: none !important; } }
 body[data-calm="true"] .turn-hand.is-offer img { animation-duration: 3.4s; }

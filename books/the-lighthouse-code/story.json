@@ -4,6 +4,7 @@
   "band": "y4",
   "topic": "Mysteries",
   "cloth": "blue",
+  "coverPage": 7,
   "voice": "en-GB-Chirp3-HD-Algenib",
   "pages": [
     "Idris was staying with his grandad for a week. Grandad's cottage stood at the end of a long stony path, and at the end of the path stood a lighthouse. Every night, its light swept over the sea.",
@@ -55,14 +56,13 @@
   "newWords": {},
   "look": "Idris is ten, with light brown skin, dark messy hair and glasses, in a navy jumper. Grandad has a white beard and a tweed cap. Marsha is about fifty, strong, with short grey hair and orange work clothes. It looks like a real adventure for a ten-year-old, never babyish: deep blues, warm yellow windows, big skies. The notebook shows marks and scribbles only, because the words are printed on the page beside it. The small window is always below the great light. Watercolour and pencil, few objects, no readable letters or numbers.",
   "pictures": {
-    "cover": "The lighthouse at night with its great beam, and one tiny yellow light in the small window below it. Leave the top third plain for the title.",
     "p01": "The cottage, the stony path and the lighthouse at dusk.",
     "p02": "Idris at the bedroom window with a notebook and a watch. The beam is over the sea.",
     "p03": "Marsha unloading tools from an orange van beside the lighthouse in the morning.",
     "p04": "Idris showing Marsha his open notebook.",
     "p05": "Marsha counting on her fingers, laughing. Idris is pleased.",
     "p06": "Rain on the window. Idris sits up in bed, and the great light shines outside.",
-    "p07": "The lighthouse in the storm: the great beam above, and a tiny yellow light in the small window.",
+    "p07": "The lighthouse in the storm: the great beam above, and a tiny yellow light in the small window. This is the cover too: leave the top third plain for the title.",
     "p08": "Grandad and Idris at the window. Outside, the small window is dark.",
     "p09": "Idris writing fast by lamplight, with the tiny light in the distance.",
     "p10": "Idris looking hard at an earlier page of his notebook.",

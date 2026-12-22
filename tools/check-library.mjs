@@ -5,7 +5,7 @@
 //   2. library/reader.html uses Web Audio API only (zero <audio> tags, zero new Audio(), zero createElement('audio')).
 //   3. books/catalog.json and books/_words/words-map.json conform to the locked schema.
 //   4. Every book in books/catalog.json has valid cover.webp, book.json, page art/audio files, UK band (eyfs..y6), shelf, cover colour, and valid word timestamps.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ALLOWED_BANDS = new Set(['eyfs', 'y1', 'y2', 'y3', 'y4', 'y5', 'y6']);
@@ -13,6 +13,32 @@ const SHELVES = new Set(['Everyday stories', 'Tales everyone knows', 'The real w
 const CLOTHS = new Set(['clay', 'blue', 'sage', 'gold', 'teal', 'lavender']);
 const SLUG_RE = /^[a-z0-9-]+$/;
 const problems = [];
+
+// Small files, so a book opens quickly and the site has room for all of them (LIBRARY-RULES §1). bake-book.py makes them this way.
+const MAX_KB = { picture: 200, page: 400, word: 40, book: 4000 };
+function checkSize(path, kind) {
+  if (!existsSync(path)) return 0;
+  const kb = statSync(path).size / 1024;
+  if (kb > MAX_KB[kind]) problems.push(`${path} is ${Math.round(kb)} KB; the most for a ${kind} is ${MAX_KB[kind]} KB (tools/bake-book.py makes it smaller)`);
+  return kb;
+}
+
+/** Width and height of a real WebP file, or null when it is some other kind of file with that name. */
+function webpSize(path) {
+  const b = readFileSync(path);
+  if (b.toString('latin1', 0, 4) !== 'RIFF' || b.toString('latin1', 8, 12) !== 'WEBP') return null;
+  const kind = b.toString('latin1', 12, 16);
+  if (kind === 'VP8X') return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+  if (kind === 'VP8L') { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
+  return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+}
+function checkPicture(path) {
+  if (!existsSync(path)) return 0;
+  const size = webpSize(path);
+  if (!size) problems.push(`${path} is not a WebP picture`);
+  else if (size[0] < 1000 || size[0] > 1600) problems.push(`${path} is ${size[0]} pixels wide; book pictures are 1152 wide (1000 to 1600 is allowed)`);
+  return checkSize(path, 'picture');
+}
 
 function checkExists(path, label) {
   if (!existsSync(path)) {
@@ -58,6 +84,8 @@ if (hasWordsMap) {
           problems.push(`words-map.json["${k}"].audio must be a non-empty path`);
         } else if (!existsSync(entry.audio)) {
           problems.push(`words-map.json["${k}"].audio points to missing file "${entry.audio}"`);
+        } else {
+          checkSize(entry.audio, 'word');
         }
         if (entry.accept !== undefined && (!Array.isArray(entry.accept) || !entry.accept.every((a) => typeof a === 'string'))) {
           problems.push(`words-map.json["${k}"].accept must be an array of strings`);
@@ -179,6 +207,12 @@ if (hasCatalog) {
           }
           if (!Array.isArray(ask) || ask.length !== 2 || !ask.every((q) => typeof q === 'string' && q)) problems.push(`${bookPath}: talk.ask must be two questions`);
         }
+        let kb = checkPicture(coverPath);
+        for (const p of book.pages) {
+          if (p?.image) kb += checkPicture(join('books', id, p.image));
+          for (const said of [p, p?.easy]) if (said?.audio) kb += checkSize(join('books', id, said.audio), 'page');
+        }
+        if (kb > MAX_KB.book) problems.push(`books/${id} is ${(kb / 1000).toFixed(1)} MB; the most for a book is ${MAX_KB.book / 1000} MB`);
         const withEasy = book.pages.filter((p) => p && p.easy).length;
         if (withEasy && withEasy !== book.pages.length) problems.push(`${bookPath}: every page needs easier words, or none`);
 

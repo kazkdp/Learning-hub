@@ -37,11 +37,13 @@
       const c = document.createElement('canvas'), pad = Math.ceil(px * 0.22);
       c.width = c.height = px + pad * 2;
       const g = c.getContext('2d'), r = px / 2, m = pad + r, p = PAINT[color];
-      if (px > 10) { g.shadowColor = 'rgba(38,50,74,.26)'; g.shadowBlur = px * 0.13; g.shadowOffsetY = px * 0.07; }
-      const f = g.createRadialGradient(m - r * 0.34, m - r * 0.42, r * 0.08, m, m, r * 1.02);
-      f.addColorStop(0, p[0]); f.addColorStop(0.5, p[1]); f.addColorStop(1, p[2]);
-      g.fillStyle = f; g.beginPath(); g.arc(m, m, r, 0, 7); g.fill();
+      // a counter punched out of thick card: its cut edge below, the light catching the top left (kit/paper.css)
+      const thick = px > 10 ? px * 0.038 : 0;
+      if (px > 10) { g.shadowColor = 'rgba(74,52,28,.34)'; g.shadowBlur = px * 0.12; g.shadowOffsetX = px * 0.04; g.shadowOffsetY = px * 0.07; }
+      g.fillStyle = p[2]; g.beginPath(); g.arc(m, m + thick, r - thick, 0, 7); g.fill();
       g.shadowColor = 'transparent';
+      g.fillStyle = p[1]; g.beginPath(); g.arc(m, m - thick, r - thick, 0, 7); g.fill();
+      if (px > 16) { g.strokeStyle = p[0]; g.lineWidth = px * 0.035; g.beginPath(); g.arc(m, m - thick, r - thick - px * 0.018, Math.PI * 0.95, Math.PI * 1.75); g.stroke(); }
       if (COIN[color]) {
         g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = px * 0.045; g.beginPath(); g.arc(m, m, r * 0.8, 0, 7); g.stroke();
         g.fillStyle = 'rgba(52,38,16,.82)'; g.font = '700 ' + px * 0.33 + 'px Quicksand, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';

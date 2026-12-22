@@ -1,9 +1,10 @@
 /* Calculator Studio – play (maths/calculator/game.js).
    The ladder (kit/ladder.js) picks the stage and step, stages.js makes the puzzle, calc.js does the sum, dots.js shows it,
    and kit/coach.js runs the cards, the 👪 panel and the pretend finger. This file joins them up:
-     1. the calculator on screen   2. showing a puzzle   3. pressing and answering   4. help   5. Ollie's demo
+     1. the calculator on screen   2. showing a puzzle   3. pressing and answering   4. help   5. Watch me
      6. the free calculator        7. starting up
-   Ollie's demo is one function (playDemo), so a new hub-wide demo can replace it later. */
+   Ollie's example is on the paper stage (kit/turn.js); then the child's first go is a copy of the same puzzle.
+   What is said out loud is in words.js (recorded lines: VOICE.md). */
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -11,7 +12,7 @@
   const FIXES = LIST.findIndex((s) => s.id === 'rub') + 1;   // from here on he knows ⌫
   const IDLE_MS = 13000, NEXT_MS = 2400;
 
-  const state = { phase: null, item: null, plan: null, at: 0, pos: 0, misses: 0, itemMisses: 0, support: 'none', busy: true, paused: true, solved: false, free: false, skin: 'ink', first: true, turn: 0 };
+  const state = { phase: null, item: null, plan: null, at: 0, pos: 0, misses: 0, itemMisses: 0, support: 'none', busy: true, paused: true, solved: false, free: false, skin: 'ink', copy: false, back: null };
   let calc = CalcLogic.create(), ladder = null, idleT = 0, nextT = 0, hintT = 0, item = 0;
 
   const calmNow = () => document.documentElement.getAttribute('data-calm') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,16 +31,17 @@
       o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + len + 0.02);
     } catch (e) { /* no sound: carry on */ }
   }
-  /* The voice. The hub's recorded clips don't have these lines yet, so every line uses the browser's British voice:
-     one voice all the way through. When the lines are recorded, drop preferAudio. */
+  /* The voice: Ollie's recorded lines (audio/), said in short (words.js). */
+  if (window.Kit && Kit.loadVoicePack) Kit.loadVoicePack(Kit.url('maths/calculator/audio'));
   let talking = 0;
   function say(text) {
-    if (!text || !coach.voiceOn() || !window.Kit || !Kit.speak) return Promise.resolve();
-    const me = ++talking, words = String(text).replace(/ − /g, ' take away ').replace(/−/g, 'minus ').replace(/ \+ /g, ' plus ').replace(/ × /g, ' times ').replace(/ ÷ /g, ' divided by ').replace(/⌫/g, 'the rub out key').replace(/ = /g, ' equals ');
+    const words = CalcWords.spoken(text);
+    if (!words || !coach.voiceOn() || !window.Kit || !Kit.speak) return Promise.resolve();
+    const me = ++talking;
     return new Promise((res) => {
       const end = () => { if (me === talking) talking++; res(); };
       setTimeout(end, 1400 + words.length * 95);
-      Kit.speak(words, { rate: 0.95, pitch: 1.05, preferAudio: false, onend: end });
+      Kit.speak(words, { rate: 0.95, pitch: 1.05, onend: end });
     });
   }
 
@@ -132,7 +134,7 @@
     clearTimeout(nextT); clearTimeout(idleT); clearTimeout(hintT);
     item++;
     Object.assign(state, { item: it, at: -1, itemMisses: 0, support: 'none', solved: false, busy: true, paused: false, held: false });
-    $('nextBtn').hidden = true; $('turnBtn').classList.remove('visible'); $('againBtn').hidden = true;
+    $('nextBtn').hidden = true; $('againBtn').hidden = true; showOllie(!demo && state.copy);
     const extra = it.sci || it.extra ? ['(', ')', 'x²', '√'] : null;
     if (it.look.percent) extra.splice(3, 1, '%');
     drawKeys(extra);
@@ -181,7 +183,7 @@
   function press(k, demo) {
     const ph = state.phase;
     if (state.free) return pressFree(k);
-    if (!demo && (coach.demo.running || state.paused || state.busy || state.solved)) { if (coach.demo.running) nudge(); return; }
+    if (!demo && (coach.demo.running || state.paused || state.busy || state.solved)) return;
     if (!ph || ph.t === 'choose') { if (ph && !state.solved && !demo) $('picks').querySelectorAll('.pick:not(.no)').forEach(coach.pulse); return; }
     if (!demo) {
       idle();
@@ -229,7 +231,7 @@
 
   function choose(i, demo) {
     const ph = state.phase, b = $('picks').querySelector('.pick[data-i="' + i + '"]');
-    if (!demo && (coach.demo.running || state.paused || state.busy || state.solved || b.classList.contains('no'))) { if (coach.demo.running) nudge(); return; }
+    if (!demo && (coach.demo.running || state.paused || state.busy || state.solved || b.classList.contains('no'))) return;
     if (!demo && !coach.guard.checkTap('p' + i).allow) return;
     if (i !== ph.right) {
       b.classList.add('no'); b.setAttribute('aria-disabled', 'true'); blip(210, 0.16, 0.05);
@@ -250,6 +252,7 @@
     clearTimeout(idleT); glow(); markCap();
     $('againBtn').hidden = true;
     const gaps = state.phase; if (gaps.t === 'sum' && gaps.caps) $('model').innerHTML = capsHtml(gaps.model);
+    if (state.copy) return copied();
     const it = state.item, plan = state.plan, st = STAGES[plan.stage], g = coach.guard.finishItem(!state.itemMisses);
     const clean = !state.itemMisses && !g.impulsive;
     const meta = coach.metaFor(plan.stage, { step: plan.step, support: state.support, hints: g.hints, impulsive: g.impulsive, ms: g.ms, prompt: it.key + (it.phases[0].text ? '' : ': ' + it.phases[0].ask) });
@@ -264,6 +267,14 @@
     $('picks').querySelectorAll('.pick').forEach((b) => { if (!b.classList.contains('yes')) b.remove(); });
     $('nextBtn').hidden = false;
     nextT = setTimeout(nextItem, NEXT_MS + (out.note ? 2200 : 0) + (last.after ? 900 : 0));
+  }
+
+  // His copy of Ollie's puzzle: well done, then his own. No star, and the ladder isn't told.
+  function copied() {
+    $('ask').className = 'ask good'; $('ask').textContent = 'Well done!'; say('Well done!');
+    $('picks').querySelectorAll('.pick').forEach((b) => { if (!b.classList.contains('yes')) b.remove(); });
+    $('nextBtn').hidden = false;
+    nextT = setTimeout(nextItem, NEXT_MS);
   }
 
   /* ---------- 4. help: a tip, then a glow, then together ---------- */
@@ -318,80 +329,112 @@
       idle();
     }, IDLE_MS);
   }
-  // a tap while Ollie is playing gets a small answer, so it never feels broken
-  let nudged = 0;
-  function nudge() { if (Date.now() - nudged < 1500) return; nudged = Date.now(); const w = $('ollie'); if (w.animate && !calmNow()) w.animate([{ transform: 'none' }, { transform: 'translateY(-12px) rotate(-4deg)' }, { transform: 'none' }], 500); blip(520, 0.1, 0.03); }
 
   /* ---------- what comes next ---------- */
   function nextItem() {
-    clearTimeout(nextT); coach.hideBanner(); document.body.classList.remove('after');
+    clearTimeout(nextT);
+    state.copy = false;
+    if (state.back) {   // he asked to see it again: back to the puzzle he was on
+      const b = state.back; state.back = null; state.plan = b.plan;
+      present(b.item); prompted(); showOllie(true);
+      return;
+    }
     const p = ladder.next();
     if (p.card === 'end') return coach.endSitting();
     if (p.card === 'expert') return coach.endCard('expert');
-    if (p.card) return showDemo(p);
+    if (p.card) return showDemo(p.stage, p);
     state.plan = p;
     present(CalcStages.make(LIST[p.stage - 1].id, p.step));
+    showOllie(true);
   }
 
-  /* ---------- 5. Ollie's demo ---------- */
-  function showDemo(p) {
+  /* ---------- 5. Watch me: Ollie does one on the paper stage, then the child copies it ---------- */
+  // p = the ladder's card, or null when somebody asked to see it again
+  async function showDemo(stage, p) {
     clearTimeout(nextT); clearTimeout(idleT);
     coach.stopDemo(); coach.hideAllCards();
-    $('turnBtn').classList.remove('visible');
-    const tok = coach.demo.token, st = STAGES[p.stage];
-    coach.demo.running = true;
-    coach.kindCard(p.stage, p.card === 'again' ? 'again' : p.card === 'challenge' ? 'challenge' : 'new');
-    state.paused = true; coach.showCard('newKindCard');
-    const hush = say(st.name.replace('−', 'minus').replace('+', 'plus').replace('×', 'times').replace('÷', 'divide') + '. ' + st.line);
-    return Promise.all([hush, coach.wait(2600, tok)]).then(() => {
-      if (tok !== coach.demo.token) return;
-      coach.hideCard('newKindCard');
-      return playDemo(p, tok);
-    });
-  }
-  async function playDemo(p, tok) {
-    const live = () => tok === coach.demo.token, d = coach.wait;
-    document.body.classList.remove('after'); document.body.classList.add('demo');
-    coach.showBanner('watch', '👀 Watch me – this is a demo', 'You don’t need to press anything yet');
-    const it = CalcStages.demo(STAGES[p.stage].id);
-    present(it, true);
-    coach.showFinger(coach.shellRect().width * 0.42, coach.shellRect().height * 0.62);
-    if (it.look.play) await dots.settle().then(() => d(3600, tok));
-    for (let n = 0; n < it.phases.length && live(); n++) {
+    const tok = coach.demo.token, isNew = !!p && p.card !== 'again', live = () => tok === coach.demo.token;
+    coach.demo.running = true; state.paused = true; showOllie(false);
+    if (p) {
+      coach.kindCard(stage, !isNew ? 'again' : p.card === 'challenge' ? 'challenge' : 'new');
+      coach.showCard('newKindCard');
+      if (isNew) await coach.tell('Here’s a new puzzle.', tok);
+      await coach.wait(isNew ? 900 : 2200, tok);
+    }
+    await coach.stageIn(tok);
+    const id = STAGES[stage].id, it = CalcStages.demo(id);
+    state.copy = false;
+    present(it, true); state.paused = true;
+    await coach.stageOpen(it.phases.reduce((n, ph) => n + chunks(ph).length, 0), tok, !isNew);
+    if (it.look.play) await dots.settle().then(() => coach.wait(600, tok));
+    for (let n = 0; n < it.phases.length; n++) {
       if (n) nextPhase(true);
       const ph = state.phase;
-      await Promise.all([say(ph.say || ph.ask), d(1100, tok)]); if (!live()) return;
+      const line = CalcWords.demo(id, ph, n); if (line) await say(line);
+      await coach.wait(250, tok);
+      if (ph.countTip) { await dots.pulse(); await coach.wait(300, tok); }
       if (ph.t === 'choose') {
-        const b = $('picks').querySelector('.pick[data-i="' + ph.right + '"]');
-        await coach.fingerTo(() => coach.centre(b), 800, tok); if (!live()) return;
-        await coach.press(tok); choose(ph.right, true); await d(1300, tok); continue;
-      }
-      const keys = ph.t === 'keys' ? ph.keys : ph.model;
-      for (const k of keys) {
-        const e = keyEl(k); e.classList.add('key-show');
-        await coach.fingerTo(() => coach.centre(e), 560, tok); if (!live()) return;
-        await coach.press(tok); if (!live()) return;
-        press(k, true);
-        if (k === '=' || k === 'x²' || k === '√') { await d(200, tok); await dots.settle(); await d(ph.countUp ? 500 : 1000, tok); await dots.settle(); if (!ph.countUp && live()) await Promise.race([say(calc.display()), d(1800, tok)]); } else { await d(260, tok); await dots.settle(); }
+        await coach.point($('picks').querySelector('.pick[data-i="' + ph.right + '"]'), tok);
         if (!live()) return;
+        choose(ph.right, true); coach.bead(); await coach.wait(1500, tok);
+        continue;
       }
-      await d(1500, tok);
+      for (const part of chunks(ph)) {
+        for (const k of part) { await pressKey(k, ph, tok); if (!live()) return; }
+        coach.bead();
+      }
+      await coach.wait(1100, tok);
     }
-    if (!live()) return;
-    coach.hideFinger(); coach.demo.running = false; state.paused = true; state.solved = true;
-    ladder.shown(p);
-    document.body.classList.remove('demo'); document.body.classList.add('after');
-    drawPicks(null);
-    coach.showBanner('turn', 'That’s how you do it. Now it’s your turn!');
-    say('That’s how you do it. Now it’s your turn!');
-    blip(523, 0.25, 0.05); setTimeout(() => blip(784, 0.35, 0.05), 160);
-    $('turnBtn').classList.add('visible');
+    if (p) ladder.shown(p);
+    state.solved = true; state.again = it; state.copyStage = stage;
+    await coach.handOver(tok);   // calls yourTurn() when he takes the hand
   }
-  function endDemo() { document.body.classList.remove('demo', 'after'); item++; $('turnBtn').classList.remove('visible'); }
+  // The keys in parts, one bead each: a whole number, a whole bracket, or one key.
+  function chunks(ph) {
+    if (ph.t === 'choose') return [[ph.right]];
+    const out = []; let open = false;
+    for (const k of ph.t === 'keys' ? ph.keys : ph.model) {
+      const digit = /^[0-9.]$/.test(k), last = out[out.length - 1];
+      if (last && (open || (digit && /^[0-9.]$/.test(last[last.length - 1])))) last.push(k); else out.push([k]);
+      if (k === '(') open = true; else if (k === ')') open = false;
+    }
+    return out;
+  }
+  async function pressKey(k, ph, tok) {
+    const d = coach.wait, works = k === '=' || k === 'x²' || k === '√';
+    await coach.fingerTo(() => { const e = keyEl(k), c = coach.centre(e); c.y += e.offsetHeight * 0.26; return c; }, 520, tok);
+    await coach.press(tok);
+    if (tok !== coach.demo.token) return;
+    press(k, true);
+    await say(CalcWords.key(k)); await d(60, tok); await dots.settle();
+    if (!works) return;
+    await d(250, tok); await dots.settle();
+    if (tok === coach.demo.token) await say(calc.display());
+    await d(150, tok);
+  }
+  // He has taken the hand: his first go is the very puzzle Ollie just did.
+  function yourTurn() {
+    const it = state.again; state.again = null;
+    if (!it) return nextItem();
+    state.copy = true;
+    present(it);
+  }
+  // Ollie waits in the corner: tap him to see it again, then carry on with the same puzzle.
+  let ollieBtn = null;
+  function showOllie(on) {
+    if (!ollieBtn && coach.turn) ollieBtn = coach.turn.againButton($('task'), showMeAgain);
+    if (ollieBtn) ollieBtn.hidden = !on;
+  }
+  function showMeAgain() {
+    if (state.paused || state.busy || state.solved || coach.demo.running || state.free) return;
+    if (!state.copy) state.back = { item: state.item, plan: state.plan };
+    showDemo(state.copy ? state.copyStage : state.plan.stage, null);
+  }
 
   /* ---------- 6. the free calculator: any sum, no questions, no stars ---------- */
   function startFree() {
-    coach.stopDemo(); coach.hideAllCards(); endDemo();
+    coach.stopDemo(); coach.hideAllCards(); item++; showOllie(false);
+    state.copy = false; state.back = null;
     clearTimeout(nextT); clearTimeout(idleT);
     Object.assign(state, { free: true, paused: false, phase: null, solved: false, held: false });
     drawKeys(null); calc = CalcLogic.create(); drawScreen(); drawPicks(null); dots.reset({});
@@ -422,11 +465,12 @@
     ladder: () => ladder, stages: STAGES, top: LIST.length, shell: '#shell',
     words: { items: 'calculator puzzles', expert: 'Calculator expert', expertLine: 'You can do every kind of calculator puzzle.' },
     onPause: () => { state.paused = true; clearTimeout(idleT); clearTimeout(nextT); },
-    onStart: go, onKeepGoing: go, onTurn: () => { endDemo(); nextItem(); },
+    onStart: go, onKeepGoing: go, onTurn: yourTurn,
+    turn: { curtain: '#35607A', top: '#F8EBCF' },   // the paper stage, in this app's blue
     canNext: () => !$('nextBtn').hidden && !state.free, onNext: () => nextItem(),
-    onRestart: () => { coach.stopDemo(); endDemo(); go(); },
-    onShowHow: (n) => { state.free = false; $('nextBtn').textContent = 'Next →'; showDemo({ card: 'again', stage: n }); },
-    onStopDemo: () => { document.body.classList.remove('demo'); item++; }
+    onRestart: () => { coach.stopDemo(); item++; state.back = null; go(); },
+    onShowHow: (n) => { state.free = false; $('nextBtn').textContent = 'Next →'; state.back = null; showDemo(n, null); },
+    onStopDemo: () => { item++; state.again = null; }
   });
   ladder = Ladder.create({
     stages: LIST, words: { item: 'puzzle', items: 'puzzles', expert: 'Calculator expert' },
@@ -434,7 +478,7 @@
   });
 
   drawKeys(null);
-  $('ollie').innerHTML = Ollie.svg({ size: 110 }); $('kindOwl').innerHTML = $('endOwl').innerHTML = Ollie.svg({ size: 104 });
+  $('kindOwl').innerHTML = $('endOwl').innerHTML = Ollie.svg({ size: 104 });
   $('skins').innerHTML = Object.keys(CalcArt.SKINS).map((k) => '<button type="button" class="skin" data-skin="' + k + '" aria-label="' + CalcArt.SKINS[k].name + ' calculator">' + CalcArt.mini(k) + '</button>').join('');
   $('skins').addEventListener('click', (e) => { const b = e.target.closest('.skin'); if (b) { setSkin(b.dataset.skin); blip(500, 0.1); } });
   setSkin(state.skin);
@@ -454,5 +498,5 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && state.phase && !state.solved && !state.paused) idle(); });
   coach.bind(); coach.updatePanel(); coach.showCard('startCard');
   document.fonts && document.fonts.ready.then(() => dots.paint());
-  window.calculatorGame = { ladder: ladder, coach: coach, dots: dots, state: state, press: press, choose: choose, present: present, get calc() { return calc; }, demoOf: (n) => showDemo({ card: 'new', stage: n }), play: (id, step) => { coach.stopDemo(); coach.hideBanner(); coach.hideAllCards(); endDemo(); state.plan = { stage: LIST.findIndex((s) => s.id === id) + 1, step: step }; present(CalcStages.make(id, step)); } };
+  window.calculatorGame = { demo: (n) => showDemo(n, null), ladder: ladder, coach: coach, dots: dots, state: state, press: press, choose: choose, present: present, get calc() { return calc; }, demoOf: (n) => showDemo({ card: 'new', stage: n }), play: (id, step) => { coach.stopDemo(); coach.hideBanner(); coach.hideAllCards(); endDemo(); state.plan = { stage: LIST.findIndex((s) => s.id === id) + 1, step: step }; present(CalcStages.make(id, step)); } };
 })();
