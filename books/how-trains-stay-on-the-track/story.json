@@ -34,20 +34,6 @@
     "left",
     "right"
   ],
-  "easyPages": [
-    "A train has no steering wheel. So how does it stay on the track?",
-    "The track has two steel rails. They are always the same distance apart.",
-    "A train wheel is not flat. One side is a bit bigger.",
-    "A thick bar joins two wheels. They turn together.",
-    "On a straight track, the wheels sit in the middle.",
-    "On a bend, the train moves out a tiny bit. One wheel rolls on its bigger part.",
-    "The bigger part goes further. That turns the train!",
-    "You can try this. Tape two cups together. Roll them down two sticks.",
-    "Each wheel has a rim. The rim stops the wheel from slipping off.",
-    "Some rails can move. They send the train a new way.",
-    "Wet leaves are slippery. Some trains drop sand to help the wheels grip.",
-    "A train does not need a steering wheel. Its wheels do the steering."
-  ],
   "talk": {
     "order": [
       1,
