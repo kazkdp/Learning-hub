@@ -153,7 +153,7 @@
     { id: 'basket', name: 'Pay for your basket', skill: 'Paying for a basket', kind: 'till', noJump: true, encompasses: ['next-pound'],
       intro: 'The till adds the prices for you. Look at the total, then pay.',
       show: [{ t: 'receipt', prices: [120, 250], items: ['apple', 'milk'], upto: 1, say: 'I scan my things. Each price goes on the list.' }, { t: 'receipt', prices: [120, 250], items: ['apple', 'milk'], say: 'The till adds them up. I look at the total.' }],
-      steps: [{ note: '2 things, pay with pounds', n: 2, lo: 70, hi: 330, by: 10, max: 650 }, { note: '2 things, choose a note', n: 2, lo: 150, hi: 900, by: 10, max: 1950, notes: [500, 1000, 2000] }, { note: '3 things, choose a note', n: 3, lo: 100, hi: 1100, by: 5, max: 4900, notes: [500, 1000, 2000, 5000] }] },
+      steps: [{ note: '2 things, pay with pounds', n: 2, lo: 70, hi: 330, by: 10, max: 650 }, { note: '2 things, choose a note', n: 2, lo: 150, hi: 900, by: 10, max: 1950, notes: [500, 1000, 2000] }, { note: '3 things, choose a note', n: 3, lo: 100, hi: 1100, by: 5, max: 4900, notes: [1000, 2000, 5000] }] },
     { id: 'budget', name: 'Shop with a budget', skill: 'Keeping to a budget', kind: 'budget', noJump: true,
       intro: 'A budget is the most you can spend.',
       show: [{ t: 'budget', max: 500, prices: [200, 150], say: 'I have £5. £2 and £1.50 is £3.50. That is fine.' }],
@@ -358,7 +358,7 @@
     // the bank is shown as pound coins: a tap takes some away, and he counts what is left
     card: function (sp, r) {
       var from = pick(sp.from, r), p = 100 * int(1, Math.min(6, from / 100 - 1), r), left = from - p;
-      return { from: from, price: p, item: itemFor(p, r), answer: left, choices: choices(left, [left + 100, left - 100, p, from].filter(function (v) { return v > 0; }), 4, r),
+      return { from: from, price: p, item: itemFor(p, r), answer: left, choices: shuffle([left].concat(shuffle([left + 100, left - 100, left + 200, left - 200, left + 300, from].filter(function (v, i, a) { return v > 0 && a.indexOf(v) === i; }), r).slice(0, 3)), r),
         prompt: 'It costs ' + fm(p) + '. Tap the card to pay.', then: 'How much is left in the bank?', tip: 'Count the pounds that are still in the bank.' };
     },
     cardok: function (sp, r) {

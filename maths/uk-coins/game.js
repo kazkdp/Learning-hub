@@ -222,6 +222,7 @@
     if (it.kind === 'scale') { tilt(0); $('panTotal').textContent = fm(total); }
     if (it.slots) mat.insertAdjacentHTML('beforeend', Array(Math.max(0, it.target / 100 - put.length)).fill(0).map((_, i, a) => !it.whole && i === a.length - 1 ? '<span class="slot more">one<br>more</span>' : `<span class="slot">${put.length + i + 1}</span>`).join(''));
     if (S.barOn && $('aid') && it.kind !== 'change') $('aid').innerHTML = bar(put, { target: it.target, start: 0, end: fm(it.target), cls: total > it.target ? 'over' : '' });
+    fit();
   }
   function tilt(d) {
     const s = $('scales'); if (!s) return;
@@ -233,7 +234,7 @@
   function fit() {
     scene.style.setProperty('--fit', 1);
     const cs = getComputedStyle(scene), kids = [...scene.children].filter((k) => k.offsetHeight);
-    const need = kids.reduce((h, k) => h + k.offsetHeight, 0) + parseFloat(cs.rowGap || 0) * Math.max(0, kids.length - 1), room = scene.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const need = kids.reduce((h, k) => h + Math.max(k.offsetHeight, k.scrollHeight), 0) + parseFloat(cs.rowGap || 0) * Math.max(0, kids.length - 1), room = scene.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     if (need > room + 1) scene.style.setProperty('--fit', Math.max(0.6, (room / need) * 0.98).toFixed(3));
   }
 
