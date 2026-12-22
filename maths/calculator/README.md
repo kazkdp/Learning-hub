@@ -13,8 +13,7 @@ Teaches a child to use a calculator and to check what it says (version 2, Kas's 
 
 | File | What it does |
 |---|---|
-| `calc.js` | What each key does (`CalcLogic`). No page code. |
-| `keypad.js`, `keypad.css` | The calculator: keys, screen, the line showing the sum, four looks. It stands alone, so it can move to `kit/` later. |
+| `kit/keypad.js`, `kit/keypad.css`, `kit/calc.js` | The calculator: keys, screen, the line showing the sum, four looks, and what each key does. Shared with other apps, so a change here reaches them. |
 | `puzzles.js`, `ch-*.js` | The puzzles, one file per chapter. |
 | `dots.js`, `scenes.js` | The pictures: counters, and paper cut-outs (door, bus, till, cars, number line). |
 | `words.js` | What Ollie says. The screen shows the whole instruction; out loud it is short. |
@@ -24,7 +23,7 @@ Teaches a child to use a calculator and to check what it says (version 2, Kas's 
 ## Rules
 
 - 🔒 Kas: no tap guard on the calculator's keys, ever. `kit/guard.js` is only for the answer cards.
-- 🔒 Kas: `keypad.js` knows nothing about lessons, the ladder or stars.
+- 🔒 Kas: `kit/keypad.js` knows nothing about lessons, the ladder or stars.
 - Wrong keys stay out in the first three stages. After that they go in, and `⌫` puts them right; a slip he fixes himself costs nothing.
 - The calculator works from left to right, as a simple one does. Only `mode: 'phone'` does × and ÷ first.
 - Blue is the first number and orange is the second, everywhere.

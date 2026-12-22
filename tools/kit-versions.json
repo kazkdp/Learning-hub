@@ -17,5 +17,8 @@
   "kit/turn.js": 3,
   "kit/turn.css": 4,
   "kit/paper.css": 2,
-  "kit/paper.js": 1
+  "kit/paper.js": 1,
+  "kit/calc.js": 1,
+  "kit/keypad.js": 1,
+  "kit/keypad.css": 1
 }

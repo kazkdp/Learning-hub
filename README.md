@@ -36,6 +36,7 @@ Each file's header explains its functions.
 | `ollie.js`, `art/` | Ollie the owl and the cast (Leo, Maya, Milo, Rex), drawn once. Section pictures. |
 | `topbar.css` | The one top bar every game uses (Home, section, name and stage line, Sound, Grown-ups, ⭐). |
 | `ui.css`, `ui-kit.html` | The shared UI kit (`.lh-*` classes) and its showcase. |
+| `keypad.js`, `keypad.css`, `calc.js` | A calculator to put in any app: keys, screen, four looks. Never uses the tap guard (🔒 Kas). |
 | `paper.css`, `paper.js`, `paper-kit.html`, `art/paper-linen.webp` | The paper look every app starts from (`PAPER-LOOK.md`), and a page showing whole screens, every piece and all the colours. |
 | `kit.css`, `nightsky.css` | The older game look, and the night-sky look of Addition, Taking Away and More or Less. |
 | `audio/` | The older pre-recorded hub voice; `audio/ollie/` is Ollie's own voice, which replaces it app by app (RULES.md §2.7). |
