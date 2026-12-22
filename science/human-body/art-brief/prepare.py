@@ -255,7 +255,8 @@ def even_page(rgb, figure, page):
     field = np.empty_like(small)
     wsum = blur(keep.astype(np.float32))
     for c in range(3):
-        field[..., c] = blur(np.where(keep, small[..., c], 0).astype(np.float32)) / np.maximum(wsum, 1e-3)
+        usual = np.median(small[..., c][keep]) if keep.any() else page[c]     # far from any open page: the page's usual colour
+        field[..., c] = (blur(np.where(keep, small[..., c], 0).astype(np.float32)) + .01 * usual) / (wsum + .01)
     field = np.array(Image.fromarray(np.clip(field, 1, 255).astype(np.uint8)).resize((w, h), Image.BILINEAR), dtype=np.float32)
     out = rgb.astype(np.float32) * (np.array(page, np.float32) / np.maximum(field, 1))
     # (well away from the figure: worked out at 1/8 size, or it takes half a minute)
@@ -372,6 +373,16 @@ def calm_page(img, figure, page, near=24, far=90):
     return Image.fromarray((a * w + np.array(page, np.float32) * (1 - w)).clip(0, 255).astype(np.uint8))
 
 
+def whole(figure, rgb, page):
+    """The figure without holes: a part inside it that the key took for the page (a pink tongue) belongs to it. A real
+    gap, where the page shows through, stays a gap."""
+    m = Image.new('L', (figure.shape[1] + 2, figure.shape[0] + 2), 0)
+    m.paste(Image.fromarray((figure * 255).astype(np.uint8)), (1, 1))
+    ImageDraw.floodfill(m, (0, 0), 128)
+    hole = np.array(m)[1:-1, 1:-1] == 0
+    return figure | (hole & (np.abs(rgb.astype(np.int16) - np.array(page)).max(-1) > 40))
+
+
 def prepare_page_plate(name, spec, page_src, green_src):
     """A plate painted on the cream paper page, with its real paper shadows. The green copy is only for measuring; a
     pose doesn't need one, because it is lined up with the finished standing plate it was copied from (editOf)."""
@@ -386,7 +397,7 @@ def prepare_page_plate(name, spec, page_src, green_src):
     if green_src:
         green, _ = load_rgba(green_src)
         green = to_canvas(green, W, H, 'RGBA')
-        figure = green[..., 3] > 128
+        figure = whole(green[..., 3] > 128, rgb, page)
         # the green copy must be the same picture
         a, b = rgb[figure].astype(np.int16), green[..., :3][figure].astype(np.int16)
         diff = np.abs(a - b).mean()
@@ -636,7 +647,7 @@ def check():
     for f in ART.glob('*'):
         if f.suffix == '.webp' and f.stem not in listed and f.stem not in cut_files:
             problems.append(f'{f.name}: in art/ but not in the manifest')
-        if f.suffix not in ('.webp', '.js', '.json'):
+        if f.name != 'parts' and f.suffix not in ('.webp', '.js', '.json'):   # parts/: made by cut-parts.py
             problems.append(f'{f.name}: only .webp pictures and the manifest belong in art/')
     total = sum(f.stat().st_size for f in ART.glob('*.webp')) / 1024
     print(f'{len(listed)} pictures and {len(man["cutouts"])} cut-outs, {total:.0f} KB in all')

@@ -1129,6 +1129,221 @@
      ]
     }
    ]
+  },
+  "6": {
+   "title": "Year 3 and 4: animals, food and the head from the side",
+   "pieces": [
+    {
+     "file": "sheet-animals",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "fish",
+       "fish-bones",
+       "dog",
+       "dog-bones"
+      ],
+      [
+       "crab",
+       "beetle",
+       "worm",
+       "jellyfish"
+      ]
+     ],
+     "shows": "Animals with bones inside, a hard outside, or no bones.",
+     "sizes": {
+      "fish": {
+       "w": 230
+      },
+      "fish-bones": {
+       "w": 230
+      },
+      "dog": {
+       "w": 230
+      },
+      "dog-bones": {
+       "w": 230
+      },
+      "crab": {
+       "w": 240
+      },
+      "beetle": {
+       "w": 180
+      },
+      "worm": {
+       "w": 230
+      },
+      "jellyfish": {
+       "w": 170
+      }
+     },
+     "check": [
+      "each cut-out alone in its own cell, well apart",
+      "flat #00FF00 green everywhere else, no shadows on the green",
+      "the fish and the dog with bones are exactly the same shape and size as the plain ones",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "sheet-faces",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "lion",
+       "wolf",
+       "sheep",
+       "cow"
+      ],
+      [
+       "bird",
+       "drum",
+       "brainFront",
+       ""
+      ]
+     ],
+     "shows": "Animal faces from the front, a whole bird, a drum, and a brain from the front.",
+     "sizes": {
+      "lion": {
+       "w": 200
+      },
+      "wolf": {
+       "w": 200
+      },
+      "sheep": {
+       "w": 200
+      },
+      "cow": {
+       "w": 210
+      },
+      "bird": {
+       "w": 210
+      },
+      "drum": {
+       "w": 230
+      },
+      "brainFront": {
+       "w": 170
+      }
+     },
+     "check": [
+      "each cut-out alone in its own cell, well apart",
+      "flat #00FF00 green everywhere else, no shadows on the green",
+      "friendly closed mouths",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "sheet-food",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "carrot",
+       "meat",
+       "chicken"
+      ],
+      [
+       "nuts",
+       "cereal",
+       ""
+      ]
+     ],
+     "shows": "Food to bite, tear and grind.",
+     "sizes": {
+      "carrot": {
+       "w": 220
+      },
+      "meat": {
+       "w": 220
+      },
+      "chicken": {
+       "w": 220
+      },
+      "nuts": {
+       "w": 220
+      },
+      "cereal": {
+       "w": 220
+      }
+     },
+     "check": [
+      "each cut-out alone in its own cell, well apart",
+      "flat #00FF00 green everywhere else, no shadows on the green",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "head-side",
+     "view": "eyeBrain",
+     "kind": "plate",
+     "guide": "guides/head-side.png",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "frame": {
+      "x": 32,
+      "y": 84,
+      "w": 1472,
+      "h": 856,
+      "scale": 2.3,
+      "box": [
+       0,
+       0,
+       640,
+       372
+      ]
+     },
+     "shows": "The head from the side, facing left, with the brain and the nerve from the eye showing.",
+     "check": [
+      "empty page on the left: the app puts an apple there",
+      "the brain, the nerve and the eye are easy to see",
+      "no text, letters or labels"
+     ]
+    },
+    {
+     "file": "jaws",
+     "view": "jaws",
+     "kind": "plate",
+     "guide": "guides/jaws.png",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "frame": {
+      "x": 33,
+      "y": 250,
+      "w": 1470,
+      "h": 525,
+      "scale": 3.5,
+      "box": [
+       0,
+       20,
+       420,
+       150
+      ]
+     },
+     "shows": "A meat-eater's and a plant-eater's bottom jaw from the side.",
+     "check": [
+      "left: pointed teeth; right: flat teeth",
+      "no text, letters or labels"
+     ]
+    }
+   ]
   }
  },
  "pageColour": "#F6F0E4"
