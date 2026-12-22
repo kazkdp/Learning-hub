@@ -64,7 +64,7 @@ Pull from GitHub into AI Studio before every editing session. If the sync shows 
 | Tallies and Bar Charts | `maths/tally-charts.html`, `maths/tally-charts/` |
 | Sentence Studio | `writing/sentence-studio.html`, `writing/sentences/` |
 | Describing Studio | `writing/describing-studio.html`, `writing/adjectives/` |
-| Reading Detective | `reading/reading-detective.html`, `reading/stories.js` |
+| Reading Detective | `reading/reading-detective.html`, `reading/stories.js`, `reading/reading-detective/` |
 | Solar System · Living Things & Habitats (Kas's unfinished tests: leave alone) | `science/planets.html`, `science/planets-data.js` · `science/habitats.html`, `science/habitats-data.js` |
 | World Explorer (Kas's unfinished test: leave alone) | `geography/world-explorer.html`, `geography/world-data.js` |
 | My Body (one app, a ladder per chapter) | `science/human-body.html`, `science/human-body/` |
