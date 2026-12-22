@@ -122,8 +122,8 @@
       { view: 'bloodFig', a: 'smallIntestine', from: ['smallIntestine', 'lungs', 'head'], ask: 'Where does my blood pick up food? Tap it.', tip: 'Think where my food goes, after my stomach.', then: 'My blood picks up food in my small intestine.' },
     ],
     feel: [
-      { view: 'front', a: 'wrist', from: ['wrist', 'knee', 'foot', 'elbow'], ask: 'Where can I feel my pulse? Tap it.', tip: 'Look where my hand joins my arm.', then: 'I can feel my pulse in my wrist.' },
-      { view: 'front', a: 'neck', from: ['neck', 'knee', 'foot', 'elbow'], ask: 'Where else can I feel my pulse? Tap it.', tip: 'Look just under my head.', then: 'I can feel my pulse in my neck.' },
+      { view: 'front', a: 'wrist', from: ['wrist', 'shoulder', 'tummy', 'shin'], ask: 'Where can I feel my pulse? Tap it.', tip: 'Look where my hand joins my arm.', then: 'I can feel my pulse in my wrist.' },
+      { view: 'front', a: 'neck', from: ['neck', 'shoulder', 'tummy', 'shin'], ask: 'Where else can I feel my pulse? Tap it.', tip: 'Look just under my head.', then: 'I can feel my pulse in my neck.' },
     ],
   };
   const SORTS = {
@@ -141,11 +141,11 @@
   // (every wrong piece makes a sentence that is not true; "My heart pumps blood to my\u2026" is true of every part, so only things that are not parts are offered with it)
   const GAPS = {
     two: [
-      { s: ['My', 'pumps blood to my', '.'], a: ['heart', 'brain'], does: 'beat', silly: ['shoe', 'teapot'], far: ['ball', 'spoon'], tip: 'One of them beats in my chest.' },
-      { s: ['I see with my', '. It tells my', '.'], a: ['eye', 'brain'], silly: ['umbrella', 'sock'], far: ['foot', 'stomach', 'kneecap'], tip: 'First, the part on my face.' },
-      { s: ['Air goes down my', 'to my', '.'], a: ['windpipe', 'lungs'], silly: ['teapot', 'key'], far: ['stomach', 'foot', 'brain'], tip: 'First the tube, then where the air ends up.' },
-      { s: ['Food goes from my', 'to my', '.'], a: ['mouth', 'stomach'], silly: ['shoe', 'umbrella'], far: ['lungs', 'ear', 'brain'], tip: 'First, where I chew it.' },
-      { s: ['My', 'pulls, to bend my', '.'], a: ['biceps', 'arm'], silly: ['spoon', 'sock'], far: ['skull', 'stomach', 'ear'], tip: 'First, the muscle.' },
+      { s: ['My', 'pumps blood to my', ''], a: ['heart', 'brain'], does: 'beat', silly: ['shoe', 'teapot'], far: ['ball', 'spoon'], tip: 'One of them beats in my chest.' },
+      { s: ['I see with my', 'and it tells my', ''], a: ['eye', 'brain'], silly: ['umbrella', 'sock'], far: ['foot', 'stomach', 'kneecap'], tip: 'First, the part on my face.' },
+      { s: ['Air goes down my', 'to my', ''], a: ['windpipe', 'lungs'], silly: ['teapot', 'key'], far: ['stomach', 'foot', 'brain'], tip: 'First the tube, then where the air ends up.' },
+      { s: ['Food goes from my', 'to my', ''], a: ['mouth', 'stomach'], silly: ['shoe', 'umbrella'], far: ['lungs', 'ear', 'brain'], tip: 'First, where I chew it.' },
+      { s: ['My', 'pulls, to bend my', ''], a: ['biceps', 'arm'], silly: ['spoon', 'sock'], far: ['skull', 'stomach', 'ear'], tip: 'First, the muscle.' },
     ],
   };
   const BANKS = {

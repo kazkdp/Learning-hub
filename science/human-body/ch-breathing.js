@@ -35,8 +35,8 @@
     { id: 'airway', name: 'Where the air goes', short: 'The airway', band: 'y6', skill: 'The air\u2019s journey',
       line: 'Air goes in through my nose, down a tube in my neck called the windpipe, and into my lungs.',
       steps: [
-        { note: 'Move the air: 2 glow', mix: [{ k: 'follow', path: AIR, thing: 'air', n: 2, views: OC, others: ['heart'] }] },
-        { note: 'Move the air; 3 names', mix: [{ k: 'follow', path: AIR, thing: 'air', n: 0, views: OC, others: ['heart'] }, { k: 'label', pool: AIR, n: 3, views: OC }] },
+        { note: 'Move the air: 2 glow', mix: [{ k: 'follow', path: AIR, thing: 'air', n: 2, views: OC, others: ['heart'], small: 0.7 }] },
+        { note: 'Move the air; 3 names', mix: [{ k: 'follow', path: AIR, thing: 'air', n: 0, views: OC, others: ['heart'], small: 0.7 }, { k: 'label', pool: AIR, n: 3, views: OC }] },
       ] },
     // ---------- KS3 ----------
     { id: 'label', name: 'The parts for breathing', short: 'Labels', band: 'y7', skill: 'The gas exchange system', noJump: true, fluent: true,

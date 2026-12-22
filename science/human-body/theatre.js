@@ -373,6 +373,7 @@
     if (!m || (!f && !beat.at)) return true;
     props.push(m);
     const b0 = beat.h ? beat.h / m.h : 1;   // h: how tall, in page units
+    if (beat.tallAt && LAY === TALL) beat = { ...beat, at: beat.tallAt };   // its own place on an iPad held upright
     const onCard = beat.at === 'card';   // on the open page beside the figure (after { aside: true })
     const p = onCard ? [LAY.card.x, LAY.card.top + 200 + (beat.dy || 0)] :
       (beat.to && partPoint(f, beat.to, beat.side)) || (beat.at ? [beat.at[0] * W, beat.at[1] * H] : [f.x, f.y]);
@@ -555,7 +556,7 @@
   let life = null;
   // { life: [ids], start } puts it on the page; { slideTo: id } slides it; { slideTo: id, ask } is his to slide.
   async function layLife(b) {
-    const d = el('div', 'th-life'), at = LAY === TALL ? [40, 640, 920, 760] : [60, 170, 960, 640];
+    const d = el('div', 'th-life'), at = LAY === TALL ? [40, 640, 920, 760] : [60, 130, 960, 720];
     Object.assign(d.style, { left: at[0] + 'px', top: at[1] + 'px', width: at[2] + 'px', height: at[3] + 'px', opacity: 0 });
     life = lifeLine(d, { ids: b.life, start: b.start, names: true, stop: (id) => life.let && life.let(id) });
     if (!await tween(500, (t) => { d.style.opacity = t; })) return false;
@@ -944,6 +945,7 @@
     if (b.back) return closeBack(b.back === true ? null : b.back);
     if (b.turn) { const ok = await turnTo(b.turn, b.which); if (b.say) return say(b.say); return ok; }
     if (b.pose) { if (!await pose(b.pose)) return false; return b.say ? say(b.say) : wait(350); }
+    if (b.journey) return journey(b);   // (before prop and tap: a journey has its own thing, and tap: true when he moves it)
     if (b.prop) { const ok = await prop(b); if (!ok) return false; if (b.say) return say(b.say); return true; }
     if (b.act) { const said = b.act !== 'shine' && b.say && b.on ? say(b.say) : null; const ok = await act(b.act, b.on && propOf(b.on), b.fast); if (said) return said; if (b.say) return say(b.say); return ok; }
     if (b.label) {
@@ -952,7 +954,6 @@
       for (const id of ids) if (!await label(id, b)) return false;
       return sayP ? sayP : wait(400);
     }
-    if (b.journey) return journey(b);   // (before tap: a journey he moves himself has tap: true)
     if (b.tap) return tapPart(b);
     if (b.touch) return tapThing(b);
     if (b.become) { const ok = await become(b.become, b.which); return ok && b.say ? say(b.say) : ok; }

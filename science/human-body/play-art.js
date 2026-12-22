@@ -179,7 +179,7 @@
   const NAMED = { skull: ['skull', 'jaw'], collarbone: ['clavicle'], upperArmBone: ['humerus'], forearmBones: ['forearm'], thighBone: ['femur'], kneecap: ['patella'], shinBones: ['tibia', 'fibula'] };
   // Parts that are painted: a small picture from a painted view.
   const CROP = { foot: ['foot', [84, 6, 396, 274]], hand: ['hand', [70, 40, 280, 420]], ear: ['face', [281, 64, 38, 50]], eye: ['face', [246, 64, 46, 40]], mouth: ['face', [226, 108, 48, 32]], nose: ['face', [230, 82, 40, 36]],
-    teeth: ['mouth', [96, 104, 208, 112]], tongue: ['mouth', [128, 150, 144, 118]], pupil: ['eye', [140, 86, 120, 120]], windpipe: ['openChest', [214, 128, 72, 100]], incisor: ['toothkinds', [18, 14, 64, 116]], canine: ['toothkinds', [118, 14, 64, 116]], premolar: ['toothkinds', [218, 14, 64, 116]], molar: ['toothkinds', [312, 14, 76, 116]], eardrum: ['earSection', [250, 90, 100, 120]] };
+    teeth: ['mouth', [96, 104, 208, 112]], tongue: ['mouth', [128, 150, 144, 118]], pupil: ['eye', [140, 86, 120, 120]], windpipe: ['openChest', [214, 128, 72, 100]], arm: ['front', [318, 196, 118, 350]], incisor: ['toothkinds', [18, 14, 64, 116]], canine: ['toothkinds', [118, 14, 64, 116]], premolar: ['toothkinds', [218, 14, 64, 116]], molar: ['toothkinds', [312, 14, 76, 116]], eardrum: ['earSection', [250, 90, 100, 120]] };
   const VIEW_OF = {};
   Object.keys(DRAWN).forEach((v) => DRAWN[v].forEach((id) => { VIEW_OF[id] = v; }));
   const made = {};

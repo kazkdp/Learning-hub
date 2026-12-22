@@ -61,9 +61,9 @@
       '<path d="M208 196C190 202 184 234 183 268C190 234 196 210 212 204C236 197 264 197 288 204C304 210 310 234 317 268C316 234 310 202 292 196C266 190 234 190 208 196Z" fill="rgba(80,50,30,.22)"/>' +
       organ('lungs', cut('lungs', LUNGS[0], LUNGS[1], LUNGS[2]), o) +
       organ('windpipe', K.line([[250, 138], [250, 181]], 15, EDGE) + K.line([[250, 138], [250, 183]], 12.6, '#EC6F66') + [147, 156, 165, 174].map((y) => K.line([[246, y], [254, y]], 1.5, '#C9574E')).join('')) + organ('heart', cut('heart', HEART[0], HEART[1], HEART[2]), o),
-    hits: { nose: [circ([250, 103], 13)], mouth: [circ([250, 126], 11)], windpipe: [poly([[239, 134], [261, 134], [261, 220], [239, 220]])],
+    hits: { nose: [circ([250, 103], 13)], mouth: [circ([250, 119], 11)], windpipe: [poly([[239, 134], [261, 134], [261, 220], [239, 220]])],
       lungs: [poly(LUNG_R), poly(flip(LUNG_R))], heart: [poly(HEART_P)], chest: [poly([[184, 192], [316, 192], [320, 324], [180, 324]])] },
-    anchors: { nose: [250, 103], mouth: [250, 126], windpipe: [250, 172], lungs: [207, 268], heart: [264, 286], chest: [250, 258] },
+    anchors: { nose: [250, 103], mouth: [250, 119], windpipe: [250, 172], lungs: [207, 268], heart: [264, 286], chest: [250, 258] },
   });
 
   /* ---------- where the blood goes: the whole figure ---------- */
@@ -97,7 +97,7 @@
     draw: () => figure(455, 24, 163, 350) + organ('veins', tube(BACK, 22, BLUE, BLUE_EDGE) + arrow([436, 336], 158, 13) + arrow([300, 354], 180, 13) + arrow([160, 341], 204, 13)) +
       organ('arteries', tube(GO, 22, RED, RED_EDGE) + arrow([164, 62], -28, 13) + arrow([300, 46], 0, 13) + arrow([434, 66], 27, 13)) +
       organ('heart', cut('heart', 56, 118, 112)),
-    hits: { heart: [poly([[62, 172], [88, 128], [136, 124], [166, 170], [160, 228], [120, 280], [76, 246]])], arteries: [bandOf(GO, 24)], veins: [bandOf(BACK, 24)],
+    hits: { heart: [poly([[62, 172], [88, 128], [136, 124], [166, 170], [160, 228], [120, 280], [76, 246]])], arteries: [bandOf(GO.slice(1), 24)], veins: [bandOf(BACK.slice(0, 6), 24)],
       bodyBox: [poly([[500, 24], [572, 24], [600, 190], [580, 374], [492, 374], [472, 190]])] },
     anchors: { heart: [112, 200], arteries: [290, 46], veins: [290, 354], bodyBox: [536, 190] },
   });
@@ -105,15 +105,15 @@
   A.way = (view, a, b) => ((WAY[view] || {})[a + '>' + b]) || [];
 
   /* ---------- how I see ---------- */
-  const EYE_AT = [540, 147], BALL = [330, 326], BULB = [150, 124];
+  const EYE_AT = [515, 147], BALL = [330, 326], BULB = [150, 124];
   function beam(a, b) {
     const w = Math.atan2(b[1] - a[1], b[0] - a[0]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
     return K.line([a, b], 17, 'rgba(240,205,95,.34)') + K.line([a, b], 6, '#E3B53C') + arrow(m, w * 180 / Math.PI, 13, '#C08F1E') + arrow([b[0] - 9 * Math.cos(w), b[1] - 9 * Math.sin(w)], w * 180 / Math.PI, 13, '#C08F1E');
   }
   const room = (T, on) => {
     const shelf = '<rect x="14" y="231" width="172" height="13" rx="5" fill="#C9A67C"/><rect x="14" y="241" width="172" height="5" rx="2" fill="rgba(70,45,25,.25)"/>';
-    const things = K.line([[16, 372], [704, 372]], 3, '#D8CCB4') + shelf + '<g transform="translate(249 30) scale(.8)">' + A.headSide(T) + '</g>' + organ('ball', cut('ball', BALL[0] - 44, BALL[1] - 45, 88));
-    if (on) return organ('lamp', cut('lamp-on', 34, 42, 168)) + things + '<g class="light">' + beam([168, 146], [297, 294]) + beam([366, 300], [527, 162]) + '</g>';
+    const things = K.line([[16, 372], [704, 372]], 3, '#D8CCB4') + shelf + '<g transform="translate(224 30) scale(.8)">' + A.headSide(T) + '</g>' + organ('ball', cut('ball', BALL[0] - 44, BALL[1] - 45, 88));
+    if (on) return organ('lamp', cut('lamp-on', 34, 42, 168)) + things + '<g class="beams">' + beam([168, 146], [297, 294]) + beam([366, 298], [502, 162]) + '</g>';
     return things + '<rect x="0" y="0" width="720" height="400" rx="26" fill="#39434F" opacity=".9"/>' + '<g opacity=".62">' + organ('lamp', cut('lamp-off', 34, 42, 144)) + '</g>';
   };
   [['seeing', true], ['seeingDark', false]].forEach(([v, on]) => A.addView(v, {
@@ -137,6 +137,8 @@
   };
   const muscle = (fat) => [230, 110, F('M4 55c20-10 34-8 52-' + (10 + fat * 0.2) + 'C84 ' + (55 - fat) + ' 146 ' + (55 - fat) + ' 174 45c18-2 32 0 52 10-20 10-34 12-52 10-28 ' + fat + '-90 ' + fat + '-118 0-18 2-32 0-52-10z', '#F1E4CB') +
     F('M44 55C72 ' + (55 - fat * 1.15) + ' 158 ' + (55 - fat * 1.15) + ' 186 55 158 ' + (55 + fat * 1.15) + ' 72 ' + (55 + fat * 1.15) + ' 44 55z', '#B9574B') + [-0.45, 0, 0.45].map((k) => L('M66 ' + (55 + fat * k * 0.6) + 'Q115 ' + (55 + fat * k * 1.5) + ' 164 ' + (55 + fat * k * 0.6), '#D07F72', 4)).join('')];
+  // Two sizes side by side, for a card: on its own, a long bone and a short one look the same size.
+  const pair = (a, b) => [260, 330, a() + '<path d="M104 165h48M136 146l20 19-20 19" fill="none" stroke="#5F8CA3" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>' + b()];
   Object.assign(A.props, {
     'blood-drop': drop('#B9483E', '#E08A7F'), 'drop-blue': drop('#5F88B5', '#A9C4DE'), 'drop-green': drop('#7E9A5C', '#B8CB9C'), 'water-drop': drop('#A9D0E2', '#F2FAFD'),
     light: [120, 120, '<circle cx="60" cy="60" r="56" fill="#F6DF8E" opacity=".55"/><circle cx="60" cy="60" r="34" fill="#E3B53C"/>' + L('M44 50c3-6 8-10 14-11', '#FBEFC4', 7)],
@@ -159,6 +161,9 @@
     'muscle-strong': muscle(44), 'muscle-weak': muscle(20),
   });
 
-  A.addWhere('openChest bloodLoop', [250, 250], 92);
-  A.addWhere('seeing seeingDark', [270, 78], 24);
+  const small = () => cut('bone-child', 26, 110, 58), tall = () => cut('bone-adult', 168, 8, 86);
+  A.props['bones-longer'] = pair(small, tall);
+  A.props['bones-shorter'] = pair(() => cut('bone-adult', 8, 8, 86), () => cut('bone-child', 178, 110, 58));
+
+  A.addWhere('openChest', [250, 250], 92);   // (the others show the whole figure, or a room)
 })();

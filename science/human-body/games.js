@@ -217,8 +217,10 @@
       },
       draw(it) {
         G.fig().className = 'is-mats';
-        G.fig().innerHTML = '<p class="gap-line' + (it.answers.length > 1 ? ' two' : '') + '">' + it.q.s.map((w, n) => (w ? '<span>' + esc(w) + '</span> ' : '') +
-          (n < it.answers.length ? '<span class="gap-hole" data-hole="' + n + '"><span class="gap-q">?</span></span> ' : '')).join('') + '</p>';
+        const word = (w) => (w ? '<span>' + esc(w) + '</span> ' : ''), H = (n) => '<span class="gap-hole" data-hole="' + n + '"><span class="gap-q">?</span></span> ';
+        G.fig().innerHTML = it.answers.length > 1   // two gaps: a line each, so a gap never comes away from its words
+          ? '<div class="gap-two">' + it.answers.map((a, n) => '<p class="gap-line">' + word(it.q.s[n]) + H(n) + word(n ? it.q.s[2] : '') + '</p>').join('') + '</div>'
+          : '<p class="gap-line">' + word(it.q.s[0]) + H(0) + word(it.q.s[1]) + '</p>';
       },
       show(it) {
         pieceCards(it.options, () => holes().filter((h) => !h.el.classList.contains('is-full')), (z, b) => {
@@ -240,7 +242,7 @@
         const two = it.answers.length > 1;
         return { text: two ? 'Fill the two gaps.' : 'Which one fits in the gap?', voice: gapVoice(it.q) + (two ? ' Fill the two gaps.' : ' Which one fits?') };
       },
-      said: (it) => it.q.s.map((w, n) => (w + ' ' + (n < it.answers.length ? AT.word(it.answers[n]) : '')).trim()).filter(Boolean).join(' ').replace(' .', '.'),
+      said: (it) => it.q.s.map((w, n) => (w + ' ' + (n < it.answers.length ? AT.word(it.answers[n]) : '')).trim()).filter(Boolean).join(' ').replace(/([^.])$/, '$1.'),
       help(it, m) {
         // the sentence again, with its gap: a wrong one is never read out
         if (m === 1) { G.tip(it.q.tip, it.q.tip + ' ' + gapVoice(it.q)); return; }

@@ -52,7 +52,7 @@
   const O = (word, pic) => ({ word, pic });
   const OPTS = {
     yes: O('Yes'), no: O('No'),
-    longerBones: { word: 'They get longer.', prop: 'bone-adult' }, shorterBones: { word: 'They get shorter.', prop: 'bone-child' },
+    longerBones: { word: 'They get longer.', prop: 'bones-longer' }, shorterBones: { word: 'They get shorter.', prop: 'bones-shorter' },
     adultTeeth: { word: 'adult teeth', prop: 'teeth-adult' }, noTeeth: { word: 'no more teeth', prop: 'teeth-child' },
     oldSkin: { word: 'It gets wrinkles.', prop: 'hand-old' }, youngSkin: { word: 'It gets smoother.', prop: 'hand-young' },
     weaker: { word: 'They often get weaker.', prop: 'muscle-weak' }, stronger: { word: 'They get stronger.', prop: 'muscle-strong' },
@@ -72,7 +72,7 @@
   };
   const SORTS = {
     age: { ask: 'Growing up, or growing old? Drag each one.', groups: [
-      { id: 'up', word: 'growing up', of: ['bone-adult', 'teeth-adult'], tip: 'This happens to a child who is growing.' },
+      { id: 'up', word: 'growing up', of: ['bones-longer', 'teeth-adult'], tip: 'This happens to a child who is growing.' },
       { id: 'old', word: 'growing old', of: ['hand-old', 'muscle-weak'], tip: 'This often happens to an older adult.' },
     ] },
   };

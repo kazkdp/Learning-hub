@@ -275,7 +275,7 @@
   const HITS = {
     // Kas's chosen figure (21 Dec 2026): top bare, sage shorts, palms forward (art/body-front-clothed.webp)
     front: {
-      head: [{ c: [250, 64], r: 47 }], neck: [{ c: [250, 136], r: 22 }],
+      head: [{ c: [250, 78], r: 60 }], neck: [{ c: [250, 160], r: 22 }],
       shoulder: [{ c: [350, 214], r: 30 }, { c: [150, 214], r: 30 }],
       elbow: [{ c: [359, 333], r: 28 }, { c: [141, 333], r: 28 }],
       hand: [{ c: [408, 500], r: 46 }, { c: [92, 500], r: 46 }],
@@ -347,7 +347,7 @@
     },
   };
   const ANCHORS = {
-    front: { head: [250, 46], neck: [250, 140], shoulder: [350, 212], elbow: [359, 333], hand: [408, 506], wrist: [392, 452], arm: [356, 280],
+    front: { head: [250, 46], neck: [250, 160], shoulder: [350, 212], elbow: [359, 333], hand: [408, 506], wrist: [392, 452], arm: [356, 280],
       chest: [282, 256], tummy: [250, 362], hip: [322, 414], knee: [296, 641], ankle: [300, 818], foot: [312, 868], thigh: [296, 520], shin: [298, 740], leg: [300, 560] },
     back: { head: [250, 46], neck: [250, 142], shoulder: [348, 205], elbow: [376, 350], hand: [418, 516], wrist: [398, 462], arm: [364, 290], back: [250, 300],
       bottom: [290, 480], knee: [296, 668], calf: [298, 740], heel: [302, 880], foot: [304, 870], leg: [300, 620] },
