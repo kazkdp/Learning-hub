@@ -1401,33 +1401,34 @@ test('Ladder v4 Learner 3 (Spiky profile on sidetrackable stage): moves on after
     id: s.id, name: s.name, branch: s.branch, sidetrackable: !!s.sidetrackable, steps: [{}, {}]
   }));
   const lad = Ladder.create({ stages, storage: memStorage(), today: () => day });
-  lad.moveTo(2); // Stage 2 ('what') is sidetrackable: true
-  lad.state.seen = [1, 2];
+  const W = stages.findIndex((s) => s.id === 'what') + 1; // 'what' is sidetrackable: true
+  lad.moveTo(W);
+  lad.state.seen = stages.slice(0, W).map((_, i) => i + 1);
 
   let stickyItems = 0;
-  for (let safety = 0; safety < 40 && lad.stage === 2; safety++) {
+  for (let safety = 0; safety < 40 && lad.stage === W; safety++) {
     const p = lad.next();
     if (p.card === 'end') { lad.newSitting(); continue; }
     if (p.card) { lad.shown(p); continue; }
-    if (p.stage === 2 && !p.warm && !p.review) {
+    if (p.stage === W && !p.warm && !p.review) {
       stickyItems++;
       lad.result(p, stickyItems % 3 === 0);
     } else {
       lad.result(p, true);
     }
   }
-  assert.equal(lad.stage, 3, 'Sidetrackable Stage 2 moves on to Stage 3 after sticky items');
+  assert.equal(lad.stage, W + 1, 'Sidetrackable stage moves on to the next one after sticky items');
   assert.ok(stickyItems >= 7 && stickyItems <= 9, `Should sidetrack around 7 items (got ${stickyItems})`);
-  assert.ok(lad.state.focus.what && lad.state.focus.what.active, 'Stage 2 flagged as active Focus Area');
+  assert.ok(lad.state.focus.what && lad.state.focus.what.active, 'The stage is flagged as active Focus Area');
 
-  // Show Stage 3 intro, then after 3 items on Stage 3, Focus Area loops back
+  // Show the next stage's intro, then after 3 items on it, Focus Area loops back
   const intro = lad.next();
   if (intro.card) lad.shown(intro);
   lad.state.sinceReview = 3;
   const rev = lad.next();
   assert.equal(rev.review, true);
   assert.equal(rev.focus, true);
-  assert.equal(rev.stage, 2);
+  assert.equal(rev.stage, W);
 });
 
 test('Ladder v4 Learner 4 (Stuck on a Stair): NEVER advances, drops to step 0 scaffolding, raises stuckAlert surfaced in Parent Report, and clears on recovery', () => {
