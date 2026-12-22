@@ -30,6 +30,7 @@
   "in": { "phonics": ["i", "n"], "audio": "books/_words/audio/in.mp3", "accept": [] },
   "inside": { "phonics": ["in", "side"], "audio": "books/_words/audio/inside.mp3", "accept": [] },
   "it": { "phonics": ["i", "t"], "audio": "books/_words/audio/it.mp3", "accept": [] },
+  "jumper": { "phonics": ["jump", "er"], "audio": "books/_words/audio/jumper.mp3", "accept": [] },
   "just": { "phonics": ["j", "u", "st"], "audio": "books/_words/audio/just.mp3", "accept": [] },
   "leaf": { "phonics": ["l", "ea", "f"], "audio": "books/_words/audio/leaf.mp3", "accept": [] },
   "left": { "phonics": ["l", "e", "f", "t"], "audio": "books/_words/audio/left.mp3", "accept": [] },

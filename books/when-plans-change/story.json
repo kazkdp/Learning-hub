@@ -1,0 +1,64 @@
+{
+  "id": "when-plans-change",
+  "title": "When Plans Change",
+  "band": "y2",
+  "topic": "Feelings and new places",
+  "cloth": "teal",
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "Every Saturday, Nia went swimming with Dad. First the blue bag. Then the number twelve bus. Then the pool. Then hot chocolate. Nia liked it best when Saturday went in the right order.",
+    "This Saturday, there was a sign on the pool door. \"The pool is closed today,\" Dad read{read-past}. \"A pipe has burst.\"",
+    "Nia looked at the door. It was the right door. It was the right day. But the door did not open. Her tummy felt tight. Her hands wanted to flap, so she let them.",
+    "\"I want to swim,\" said Nia. \"I know,\" said Dad. \"I wanted to swim too.\" He did not tell her to cheer up. They sat down on the wall.",
+    "After a while, Dad took out a pen and an old ticket. \"One thing has changed,\" he said. \"Shall we see what is still the same?\"",
+    "They made a list. The blue bag was the same. The number twelve bus was the same. The hot chocolate was the same. Only the swimming had changed.",
+    "Nia looked at the list. Her tummy still felt a bit tight, but not as tight as before. \"Where does the water go,\" she asked, \"when a pipe bursts?\"",
+    "\"Good question,\" said a voice. It was a woman in big boots. Her name was Jo, and she had come to mend the pipe. \"Would you like to see?\"",
+    "Jo lifted a metal cover. Under it were pipes, fat ones and thin ones. \"This one brings the water in,\" said Jo. \"And this is the one that burst.\" There was a crack as long as Nia's hand.",
+    "Jo cut out the broken part. She put in a new piece and turned it tight. Then she let Nia turn the big red wheel. Far away, something went glug, glug, glug.",
+    "They had hot chocolate, just as they always did. Nia drew the pipes on the back of the list. She drew the crack, the new piece and the red wheel.",
+    "The next Saturday, the pool was open. Nia floated on her back and listened. Glug, glug, glug. Nobody else knew what it was. Nia did."
+  ],
+  "easyPages": [
+    "Every Saturday, Nia went swimming with Dad. First the bus. Then the pool. Then hot chocolate.",
+    "This Saturday, the pool was closed. A pipe had burst.",
+    "Nia's tummy felt tight. She flapped her hands.",
+    "\"I want to swim,\" said Nia. \"Me too,\" said Dad. They sat on the wall.",
+    "Dad got out a pen. \"One thing has changed,\" he said. \"What is the same?\"",
+    "The bag was the same. The bus was the same. The hot chocolate was the same.",
+    "Nia felt a bit better. \"Where does the water go?\" she asked.",
+    "\"Good question,\" said Jo. Jo had come to mend the pipe.",
+    "Jo showed Nia the pipes. One pipe had a long crack.",
+    "Jo put in a new pipe. Nia turned the big red wheel. Glug, glug, glug!",
+    "Then they had hot chocolate. Nia drew the pipes.",
+    "Next Saturday, the pool was open. Nia heard a sound in the water. Glug, glug, glug. Nia knew what it was."
+  ],
+  "talk": {
+    "order": [
+      2,
+      6,
+      10
+    ],
+    "ask": [
+      "What stayed the same that Saturday?",
+      "What helped Nia feel better?"
+    ]
+  },
+  "newWords": {},
+  "look": "Nia is about eight, with brown skin and two short plaits, in a red coat with a blue swimming bag. Dad has a short beard and a green coat. Jo wears orange work clothes and big boots. Nia's feelings show quietly, in her hands and shoulders. The list and the sign show little drawings, never words. Soft watercolour and pencil on cream, few objects, plenty of empty space, no letters or numbers anywhere.",
+  "pictures": {
+    "cover": "Nia with her blue bag outside the pool door. Leave the top third plain for the title.",
+    "p01": "Nia and Dad on the bus. The blue bag is on her knee.",
+    "p02": "Nia and Dad at a closed glass door with a plain sign on it.",
+    "p03": "Nia close up, looking at the door, hands flapping by her sides. She is not crying.",
+    "p04": "Nia and Dad sitting side by side on a low wall, with a little space between them.",
+    "p05": "Dad holding a pen and an old ticket. Nia looks at it.",
+    "p06": "The ticket, close up, with four small drawings: a bag, a bus, a mug, and a swimmer with a line through it.",
+    "p07": "Nia pointing at a drain while water runs down it.",
+    "p08": "Jo in big boots with a toolbox, smiling, standing a polite distance away.",
+    "p09": "Pipes under a lifted cover. One has a clear crack. Nia holds her hand up next to it.",
+    "p10": "Nia turning a big red wheel with both hands. Jo watches.",
+    "p11": "Nia drawing at a café table, with two mugs of hot chocolate.",
+    "p12": "Nia floating on her back in the pool, ears under the water, smiling a little."
+  }
+}

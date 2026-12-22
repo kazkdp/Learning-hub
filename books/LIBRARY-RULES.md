@@ -36,13 +36,18 @@ books/
 
 ## 2. Strict Visual & Prose Rules (SEND & Autism Design)
 
-1. **Never bake text into illustrations.** Every `art/p01.webp`…`pNN.webp` file must be a clean, uncluttered, text-free illustration. Story prose always renders in the dedicated calm reading panel underneath so font size, line spacing, Reading Ruler, and word-tap phonics work reliably on every screen.
+1. **Never bake text into illustrations.** Every `art/p01.webp`…`pNN.webp` file must be a clean, uncluttered, text-free illustration. Story prose always renders on the book's own paper beside (or, on an upright screen, under) the picture, so font size, line spacing, Reading Ruler, and word-tap phonics work reliably on every screen.
 2. **Upfront predictability (`RULES.md` §3).** Always display the exact page position (`Page 1 of N`) from the first page. Never add surprise scored quizzes, timers, countdowns, or UK year-group badges (`EYFS`, `Year 1`, etc.) on the child's Library shelf or reader screen.
-3. **Literal-first, concrete British English.** Use UK spelling (*colour*, *favourite*, *mum*, *lorry*, *biscuit*), concrete literal descriptions, and calm, predictable sentence structures matched explicitly to one UK curriculum band (`eyfs`, `y1`, `y2`, `y3`, or `y4`).
+3. **Literal-first, concrete British English.** Use UK spelling (*colour*, *favourite*, *mum*, *lorry*, *biscuit*), concrete literal descriptions, and calm, predictable sentence structures matched explicitly to one UK curriculum band (`eyfs`, `y1` … `y6`).
 4. **Default = Read Myself (NO Echo Mode).** Every page opens calm and silent so the child reads at their own pace.
    - Tapping any word once plays its single-word British clip and silently logs it as a word tapped for help (grown-ups only).
    - Tapping the same word a second time reveals a calm phonics breakdown (`as · tro · naut`) directly beside/above the word and gently replays the clip.
    - **Read it to me** is always an explicit, separate button that plays the full-page narration with live word highlighting.
+5. **The ladder guides, it never locks.** Every book sits on one band, and any child may open any book.
+6. **From Year 2 up, two sets of words, one set of pictures:** fuller words and easier words, so an older child who finds reading hard gets a story for their age. The child picks "Fewer words" or "More words" on the title page.
+7. **Talk about it** at the end is optional and never scored: three pictures to put in order and two questions to share. No mini-games inside a book.
+8. **Old tales** are retold in our own words from an out-of-copyright version, with our own characters. Nothing from a film, and no modern retelling.
+9. **Five questions before a book is finished.** Would a child ask for it again? Did Kas agree the story? Does every picture match its words? Is every character the same on every page? Does it sound right, all the way through?
 
 ---
 
@@ -58,6 +63,8 @@ books/
       "title": "Book Title",
       "band": "y1",
       "pageCount": 8,
+      "topic": "Everyday stories",
+      "cloth": "clay",
       "cover": "books/book-slug/cover.webp",
       "book": "books/book-slug/book.json"
     }
@@ -65,8 +72,10 @@ books/
 }
 ```
 - `id`: lowercase URL-safe slug matching `books/<slug>/` (`^[a-z0-9-]+$`).
-- `band`: one of `"eyfs"`, `"y1"`, `"y2"`, `"y3"`, `"y4"` (used strictly in `kit/curriculum.js` and `parent-report.html`, never shown on child screens).
+- `band`: one of `"eyfs"`, `"y1"` … `"y6"` (used strictly in `kit/curriculum.js` and `parent-report.html`, never shown on child screens).
 - `pageCount`: positive integer matching `book.json`'s `pages.length`.
+- `topic`: the shelf. One of `Everyday stories`, `Tales everyone knows`, `The real world`, `Feelings and new places`, `Mysteries`, `Poems and plays`.
+- `cloth`: the colour of the cover. One of `clay`, `blue`, `sage`, `gold`, `teal`, `lavender`.
 
 ### `books/_words/words-map.json`
 ```json
@@ -90,6 +99,8 @@ books/
   "title": "Book Title",
   "band": "y1",
   "pageCount": 8,
+  "topic": "Everyday stories",
+  "cloth": "clay",
   "voice": "en-GB-Chirp3-HD-Enceladus",
   "pages": [
     {
@@ -112,15 +123,16 @@ books/
   - `k`: lowercase lookup key into `books/_words/words-map.json` (e.g. `"rocket"`).
   - `s`: start timestamp in milliseconds (`>= 0`).
   - `e`: end timestamp in milliseconds (`>= s`).
-- **Reserved optional future fields** (omit on pure-reading books):
-  - Book-level `"questions": []` — reserved for optional post-story comprehension prompts.
-  - Page-level `"check": null` — reserved for optional gentle pause-and-talk prompts.
+- **Optional:**
+  - `pages[i].easy`: `{ "audio", "text", "words" }`, the easier words. On every page or on none.
+  - `talk`: `{ "order": [2, 6, 10], "ask": ["…", "…"] }`, three page numbers from first to last and two questions.
+  - `words[].br: true` starts a new line. `words[].by: "Owl"` starts a speaker's line in a play, and the book then has `voices`.
 
 ---
 
 ## 4. Web Audio API & Future Read-Along Contract
 
-1. **Zero HTML5 `<audio>` elements in `library/reader.html`.** All narration MP3s and single-word clips must be fetched as `ArrayBuffer`, decoded via `AudioContext.decodeAudioData()`, cached in memory, and played through `AudioBufferSourceNode`. This avoids iPad Safari / WebKit audio-session interruptions when a live microphone (`getUserMedia`) is active in future Read-Along mode.
+1. **Zero HTML5 `<audio>` elements in `library/reader.html` and `library/reader.js`.** All narration MP3s and single-word clips must be fetched as `ArrayBuffer`, decoded via `AudioContext.decodeAudioData()`, cached in memory, and played through `AudioBufferSourceNode`. This avoids iPad Safari / WebKit audio-session interruptions when a live microphone (`getUserMedia`) is active in future Read-Along mode.
 2. **Sensory Profile voice rate.** Narration `AudioBufferSourceNode.playbackRate.value` must match `Kit.sensory().voiceRate` (`0.85` calm slow or `1.0` natural), and word-highlight timing must scale by `playbackRate` (`elapsedMs = (ctx.currentTime - startTime) * 1000 * playbackRate`).
 3. **Word-span state hooks.** Every word renders as a button with `data-word-idx="<i>"` and `data-word-key="<k>"`, supporting three clean visual states:
    - `.is-active` — currently spoken word (narration or future live-mic pointer)
