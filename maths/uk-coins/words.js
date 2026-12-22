@@ -19,6 +19,8 @@
     [R('It costs ~\\. Have you got enough\\?'), 'Have you got enough?'],
     [R('You have ~\\. Is that ~ or more\\?'), 'Look at your money. Is it more than the price?'],
     [R('It costs ~\\. Tap the card to pay\\.'), 'Tap the card to pay.'],
+    [R('Sold out: [^.]*\\. (.*)'), 'It is sold out. $1'], [R('It costs ~\\. Pay with your note\\.'), 'Pay with your note.'],
+    [R('How much did you spend at the .*'), 'How much did you spend there?'],
     [R('It costs ~\\. Is there enough in the bank\\?'), 'Is there enough in the bank?'],
     [R('There is ~ in the bank\\. Is that ~ or more\\?'), 'Look at the money in the bank. Is it more than the price?'],
     [R('That is ~\\. The price is ~\\.'), 'Look at the price again.'],
@@ -57,6 +59,8 @@
     match: 'I put this coin in its place.', sort: 'I sort the coins.', scale: 'I make the scales level.', more: 'I look for the coin that is worth more.',
     count: 'I count the money.', pay: 'I look at the price. Then I pay.', same: 'I make the same money with different coins.', pound: 'I add coins to make £1.',
     next: 'I count the pounds. Then I give one more.', till: 'I scan my things. Then I pay.', paid: 'I look at the screen.', cardok: 'I look at the price. Then I look at the money in the bank.', change: 'I count up from the price.', enough: 'I look at the price. Then I count my coins.', basket: 'I add the pounds. Then I add the pence.',
+    bankin: 'I put my money in the bank.', whichjar: 'I look whose card it is.', pin: 'I type my PIN. It is a secret.', payway: 'I look for something that can pay.', ask: 'I look at the picture. Then I choose.', oddline: 'I check my receipts.',
+    putback: 'I look at the prices. One thing has to go back.', instead: 'It is sold out. That is OK. I choose something else.', bytap: 'I tap the card to pay.',
     shelves: 'I look at my list.', calc: 'I add the prices with the calculator.',
     budget: 'I choose things, and I stay in my budget.', card: 'I tap my card to pay.', deal: 'I look at the price for just one.', off: 'I take some money off the price.'
   };
@@ -75,6 +79,17 @@
     if (a === 'pot') return POT[v];
     if (a === 'add') return (it.kind === 'next' || it.kind === 'till') && !it.whole && run === it.target ? 'And one more.' : fm(run) + '.';
     if (a === 'get') return 'I put it in my basket.';
+    if (a === 'bank') return 'In it goes.';
+    if (a === 'tapcard') return 'I tap the card.';
+    if (a === 'tapit') return it.fail ? 'The card did not work.' : 'I tap the card.';
+    if (a === 'putback') return 'I put this one back. Now I have enough.';
+    if (a === 'swap') return 'I choose this one.';
+    if (it.kind === 'bytap') return 'I pay another way. That is OK.';
+    if (a === 'jar') return 'It spends the money in this bank.';
+    if (a === 'key') return v === 'OK' ? 'I press OK.' : '';
+    if (it.kind === 'bankin') return 'My money is in the bank.';
+    if (it.kind === 'payway') return 'I can tap this one.';
+    if (it.why) return it.why;
     if (a === 'scan') return 'I scan this one.';
     if (a === 'tap') return '';
     if (a === 'spot') return { card: 'The card goes on the card reader.', coin: 'The coin goes in the money box.', note: 'The note goes in the till.' }[it.held];

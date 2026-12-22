@@ -122,3 +122,4 @@ body[data-look="trip"] .matwrap .reach { width: 74cqw; margin: 5cqh 0 0; } body[
 .card .big-btn.lh-btn:not(.lh-btn--primary) { --paper-edge: #cdb78c; background: url("../../kit/art/paper-linen.webp") 0 0 / 256px #F6E9CC; color: var(--ink); border: 0; box-shadow: var(--paper-lift); }
 .card .big-btn.lh-btn + .big-btn.lh-btn { margin-left: 10px; }
 .card .big-btn.lh-btn { border-radius: 10px; } .bagrow .thing:only-child { width: clamp(90px, 18dvh, 130px); }
+@media (min-width: 901px), (orientation: landscape) { .purse.own.notes:has(.cbtn:nth-child(3)) { --mm: min(.4dvh, .27vw, 3.2px); gap: 8px; } .purse.own.notes:has(.cbtn:nth-child(3)) .purse-coins { gap: 4px; } }

@@ -27,8 +27,12 @@
     const own = (map, ids) => { const out = {}; ids.forEach((k) => { if (map && map[k]) out[k] = map[k]; }); return out; };
 
     /* ---------- the one saved record ---------- */
-    function upgrade(r) {                                  // a record from the single 24-stage ladder
-      if (!r || r.route || !(Number(r.v) >= 2)) return r;
+    function upgrade(r) {
+      if (r && r.route === 2) {                            // from before "Money you can't see": best-buy came last, after the card
+        const to = r.expert || r.sid === 'best-buy' ? 'bank-in' : r.sid === 'card' ? 'best-buy' : '';
+        return to ? Object.assign({}, r, { sid: to, step: 0, expert: false, route: 3 }) : r;
+      }
+      if (!r || r.route || !(Number(r.v) >= 2)) return r;   // from the single 24-stage ladder
       const at = OLD.indexOf(r.sid), done = r.expert ? OLD : OLD.slice(0, at >= 0 ? at : Math.max(0, (Number(r.level) || 1) - 1));
       const first = (list) => (list.find((s) => !done.includes(s.id)) || list[list.length - 1]).id;
       const out = { v: r.v, sid: first(main), step: 0, seen: r.seen, solved: r.solved, last10: r.last10, baseline: r.baseline, placing: r.placing, mem: r.mem, skills: r.skills, focus: r.focus, branches: r.branches };
@@ -39,7 +43,7 @@
     const kept = { off: false, sittings: 0, tripTo: 0 };
     function write() {
       if (!mainRec) { A.save(); return; }                   // a trip or a sum came first: A.save() comes back here with the main path
-      const d = Object.assign({}, mainRec, { route: 2, sumsOff: kept.off, sittings: kept.sittings, tripTo: kept.tripTo });
+      const d = Object.assign({}, mainRec, { route: 3, sumsOff: kept.off, sittings: kept.sittings, tripTo: kept.tripTo });
       [['sums', sideRec, sideIds], ['trip', tripRec, tripIds]].forEach(([name, rec, ids]) => {
         if (!rec) return;
         SHARED.forEach((k) => { d[k] = Object.assign({}, d[k], own(rec[k], ids)); });

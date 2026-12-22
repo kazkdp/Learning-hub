@@ -9,7 +9,7 @@
     const by = (act, v) => `[data-act="${act}"][data-v="${v}"]`, isOne = (it) => it.list.length === 1;
     const name = (id) => CT.GOODS[id].name;
     // the plan at the top: where he is in the trip
-    const strip = (it) => { const p = CT.plan(it.level); $('tripPlan').innerHTML = T.strip(p, p.indexOf(it.part)); };
+    const strip = (it) => { const p = CT.plan(it.level, it.calc ? 1 : 0); $('tripPlan').innerHTML = T.strip(p, p.indexOf(it.part)); };
     // the picture list: each thing with a box to tick
     const list = (it, got) => `<div class="mylist"><b>My list</b><ul>${it.list.map((g) => `<li class="${got.includes(g.id) ? 'is-got' : ''}" data-list="${g.id}"><i class="tickbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13 L10 19 L21 5"/></svg></i>${A.thing(g.id)}<span>${name(g.id)}</span></li>`).join('')}</ul></div>`;
     const basketOf = (ids) => T.basket(ids.map((id) => A.thing(id)).join(''));
@@ -38,8 +38,27 @@
       },
       enough(it) {
         scene.innerHTML = `<div class="moneyscene"><div class="buy">${isOne(it) ? A.thing(it.list[0].id) : basketOf(it.list.map((g) => g.id))}${A.tag(it.price)}</div>
-          <div class="purseside">${A.pic('purse', 'pursepic')}<div class="inpurse" id="inpurse">${it.coins.map((v) => `<span class="still">${A.coin(v)}</span>`).join('')}</div><span class="total" id="have">You have ${fm(it.have)}</span></div></div><div class="aid" id="aid"></div>`;
+          ${it.by === 'card' ? window.DigitalArt.jar({ from: it.have, see: 2 }) : ''}<div class="purseside" ${it.by === 'card' ? 'hidden' : ''}>${A.pic('purse', 'pursepic')}<div class="inpurse" id="inpurse">${it.coins.map((v) => `<span class="still">${A.coin(v)}</span>`).join('')}</div><span class="total" id="have">You have ${fm(it.have)}</span></div></div><div class="aid" id="aid"></div>`;
         tray.innerHTML = G.yesNo('Yes, enough', 'No, not enough');
+      },
+      // too much: which thing goes back on the shelf?
+      putback(it) {
+        const now = it.list.filter((g) => g.id !== S.back1), t = sum(now.map((g) => g.price));
+        scene.innerHTML = `<div class="moneyscene backs">${it.list.map((g) => `<button type="button" class="buy backb ${g.id === S.back1 ? 'is-taken' : ''}" data-act="putback" data-v="${g.id}" aria-label="Put back the ${name(g.id)}, ${fm(g.price)}">${A.thing(g.id)}${A.tag(g.price)}</button>`).join('')}</div><div class="aid" id="aid"></div>`;
+        tray.innerHTML = `<div class="tally"><span>Total <b class="${t > it.have ? 'is-over' : 'is-ok'}">${fm(t)}</b></span><span>${it.by === 'card' ? 'In the bank' : 'You have'} <b>${fm(it.have)}</b></span></div>`;
+      },
+      // sold out: anything else in the shop will do
+      instead(it) {
+        const out = (g) => g.id === it.sold, mine = (g) => it.list.some((x) => x.id === g.id);
+        scene.innerHTML = `<div class="shelves n${it.goods.length}">${it.goods.map((g) => `<button type="button" class="onshelf ${out(g) ? 'is-sold' : ''}" data-act="swap" data-v="${g.id}" aria-label="${name(g.id)}${out(g) ? ', sold out' : ''}" ${mine(g) ? 'disabled' : ''}><span class="stand">${A.thing(g.id)}</span><span class="edge"><b>${out(g) ? 'Sold out' : fm(g.price)}</b></span></button>`).join('')}</div>`;
+        tray.innerHTML = list(it, []); tray.querySelector(`[data-list="${it.sold}"]`).classList.add('is-look');
+      },
+      // S.done: 0 = the card is in his hand, 1 = he has tapped it
+      bytap(it) {
+        const t = S.done, says = !t ? `<span>${fm(it.price)}<small>Tap card</small></span>` : it.fail ? '<span class="rno">Not working</span>' : G.APPROVED;
+        scene.innerHTML = T.counter(fm(it.price), things(it)).replace('<div class="tillbox">', `<div class="tapside" data-drop>${G.reader(says)}</div>$&`) + '<div class="aid" id="aid"></div>';
+        tray.innerHTML = t && it.fail ? `<div class="choices">${it.options.map((o) => `<button type="button" class="ans wide" data-act="choose" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`
+          : `<div class="onecoin">${t ? '' : `<button type="button" class="cbtn heldthing" data-act="tapit" data-drag aria-label="Bank card">${A.card}</button>`}</div>`;
       },
       next(it) {
         scene.innerHTML = `${T.counter(fm(it.price), things(it))}<div class="matwrap"><div class="mat" id="mat" data-drop></div><div class="aid" id="aid"></div></div>`;
@@ -94,6 +113,9 @@
     function solve(it) {
       if (it.kind === 'street') return [{ sel: by('go', 'corner'), say: '' }];
       if (it.kind === 'shelves') return it.list.filter((g) => !S.picked.includes(g.id)).map((g) => ({ sel: by('get', g.id), say: 'I put it in my basket.' }));
+      if (it.kind === 'putback') return it.list.filter((g) => CT.backWorks(it, g.id)).slice(0, 1).map((g) => ({ sel: by('putback', g.id), say: '' }));
+      if (it.kind === 'instead') return it.goods.filter((g) => !it.list.some((x) => x.id === g.id)).slice(0, 1).map((g) => ({ sel: by('swap', g.id), say: '' }));
+      if (it.kind === 'bytap') return (S.it === it && S.done ? [] : [{ sel: '[data-act="tapit"]', say: '' }]).concat(it.fail ? [{ sel: by('choose', 1), say: '' }] : []);
       if (it.kind === 'take') return ['change', 'receipt', 'bag'].filter((v) => scene.querySelector(by('take', v) + ':not(:disabled)')).map((v) => ({ sel: by('take', v), say: '' }));
       if (it.kind === 'home') return it.list.filter((g) => !S.picked.includes(g.id)).map((g) => ({ sel: by('unpack', g.id), say: '' }));
       if (it.kind === 'calc') {
@@ -121,6 +143,34 @@
           if (t !== S.token) return;
           S.busy = false; S.picked.push(v); clink(1500); again(it);
           if (S.picked.length === it.list.length) win(null);
+        });
+        return true;
+      }
+      if (a === 'putback') {
+        if (!CT.backWorks(it, v)) { if (S.demo || !G.coach.guard || G.coach.guard.checkTap(v).allow) miss(el, 'It is still too much. Try another thing.', 'still-over'); return true; }
+        const t = S.token; S.busy = true; S.back1 = v; el.classList.add('is-taken'); clink(1200);
+        if (S.trip && !S.trip.copy) S.trip.parts = S.trip.parts.slice(0, S.trip.k + 1).concat(CT.finish(it, CT.without(it, v)));
+        setTimeout(() => { if (t !== S.token) return; S.busy = false; again(it); win(null); }, G.calm() ? 0 : 500);
+        return true;
+      }
+      if (a === 'swap') {
+        const t = S.token; S.busy = true;
+        glide(el.querySelector('.thing'), tray.querySelector(`[data-list="${it.sold}"]`), 620).then(() => {
+          if (t !== S.token) return;
+          S.busy = false; clink(1500);
+          const now = CT.swapped(it, v); tray.innerHTML = list(Object.assign({}, it, { list: now }), []);
+          if (S.trip && !S.trip.copy) S.trip.parts = S.trip.parts.slice(0, S.trip.k + 1).concat(CT.afterList(it, now));
+          win(null);
+        });
+        return true;
+      }
+      if (a === 'tapit') {
+        const t = S.token; S.busy = true;
+        glide(el.querySelector('.cardpic'), scene.querySelector('.reader'), 520).then(() => {
+          if (t !== S.token) return;
+          S.busy = false; S.done = 1; clink(it.fail ? 500 : 900); again(it);
+          if (!it.fail) { win(null); return; }
+          G.ask(it.then); if (!S.demo) { G.say(it.then); armIdle(); }
         });
         return true;
       }
@@ -161,6 +211,7 @@
       }
       if (it.kind === 'enough') {
         if (it.answer) { $('aid').innerHTML = `<p class="note-line">Yes. ${fm(it.have)} is enough.</p>`; G.fit(); return true; }
+        if (!it.more.length) { $('aid').innerHTML = `<p class="note-line">${fm(it.have)} is not enough.</p>`; G.fit(); return true; }
         const all = it.coins.concat(it.more);
         $('inpurse').insertAdjacentHTML('beforeend', it.more.map((v) => `<span class="still is-more">${A.coin(v)}</span>`).join(''));
         $('have').textContent = 'You have ' + fm(sum(all));
@@ -174,12 +225,16 @@
         if (it.kind === 'next') { const m = $('mat'); m.innerHTML = ''; m.classList.add('is-gone2'); }
         return true;
       }
+      if (it.kind === 'putback') { $('aid').innerHTML = `<p class="note-line">${it.why}</p>`; G.fit(); return true; }
+      if (it.kind === 'bytap') { $('aid').innerHTML = `<p class="note-line">${it.fail ? 'That is OK. This happens.' : `You have paid. ${fm(it.have - it.price)} is left in the bank.`}</p>`; G.fit(); return true; }
       if (it.kind === 'home') { if (!S.demo && !S.copy) S.bought = it.list.map((g) => ({ id: g.id, price: g.price })); return true; }
       return it.free || it.kind === 'shelves';
     }
     function aid(it) {
       if (it.kind === 'shelves') { const want = it.list.find((g) => !S.picked.includes(g.id)), row = tray.querySelector(`[data-list="${want.id}"]`); if (row) row.classList.add('is-look'); return true; }
       if (it.kind === 'calc') { S.guide = true; tip('Press the key that glows.'); S.pad.press('C'); glow(it); return true; }
+      if (it.kind === 'putback') { scene.querySelectorAll('.ptag').forEach((e) => e.classList.add('is-look')); return true; }
+      if (it.kind === 'bytap') return true;
       if (it.kind === 'find') { const p = it.coins.filter((v) => v < it.price); $('aid').innerHTML = p.length ? G.reach([Math.max.apply(null, p)], it.price) : ''; return true; }
       return false;
     }

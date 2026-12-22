@@ -4,7 +4,9 @@
      find    find the things on the picture list
      add     add the prices with a calculator     (level 3 up)
      enough  is there enough money in the purse?  (about 3 in 10 times there is not, and he asks for more)
-     next / find   pay at the till: the pounds, the next pound, or a note
+     back    too much: put one thing back         (level 4; the till does the sum again)
+     sold    a thing is sold out: choose another  (level 5, free: any choice is right)
+     next / find / bytap   pay at the till: the pounds, the next pound, a note, or a card (level 5: the card machine may not work)
      take    take the change, the receipt and the bag   (free)
      home    put the shopping away                (free)
    Every part is an item for game.js, with look: 'trip' (trip.js draws it). */
@@ -52,7 +54,13 @@
       steps: [{ note: 'one thing, prices like £2.40', n: 1, shelf: 6, max: 400 }, { note: 'one thing, up to £6', n: 1, shelf: 6, max: 600 }] },
     { id: 'trip-three', name: 'Shop for more things', skill: 'Going shopping', side: 'trip', opens: 'budget', noJump: true,
       intro: 'Add the prices with a calculator. Then you know if you have enough.', show: ['add'],
-      steps: [{ note: '2 things, a calculator and a note', n: 2, shelf: 6, max: 450, calc: true }, { note: '3 things, a calculator and a note', n: 3, shelf: 6, max: 600, calc: true }] }
+      steps: [{ note: '2 things, a calculator and a note', n: 2, shelf: 6, max: 450, calc: true }, { note: '3 things, a calculator and a note', n: 3, shelf: 6, max: 600, calc: true }] },
+    { id: 'trip-budget', name: 'Stay in your money', skill: 'Going shopping', side: 'trip', opens: 'card-pin', noJump: true,
+      intro: 'If it costs too much, put one thing back. Then you can pay.', show: ['enough', 'back'],
+      steps: [{ note: '2 things, the till adds up, a note or a card', n: 2, shelf: 6, max: 600, budget: true }, { note: '3 things, a calculator, a note or a card', n: 3, shelf: 6, max: 600, calc: true, budget: true }] },
+    { id: 'trip-surprise', name: 'When something goes wrong', skill: 'Going shopping', side: 'trip', opens: 'pay-online', noJump: true,
+      intro: 'Sometimes shopping does not go to plan. That is OK. There is always another way.', show: ['sold', 'fail'],
+      steps: [{ note: 'one surprise: a thing is sold out, or the card machine is not working', n: 2, shelf: 6, max: 500, surprises: 1 }, { note: 'both surprises in one trip', n: 2, shelf: 6, max: 500, surprises: 2 }] }
   ];
 
   var the = function (id) { return 'the ' + GOODS[id].name; };
@@ -83,6 +91,20 @@
     return { have: Array(have).fill(100), more: more, yes: yes };
   }
 
+  /* Level 4: what he has to spend, one note or the money in the bank. Two trips in three cost too much, and one thing put back is always enough. */
+  function money(list, price, r, over) {
+    var dear = Math.max.apply(null, list.map(function (g) { return g.price; })), low = price - dear, by = rnd(r) < 0.5 ? 'card' : 'cash', have;
+    if (over == null) over = rnd(r) < 0.67;
+    if (by === 'cash') {
+      have = [500, 1000, 2000].filter(function (v) { return over ? v < price && v >= low : v >= price; })[0];
+      if (have) return { by: by, have: have, yes: !over };
+    }
+    if (over) { have = 100 * int(Math.ceil(low / 100), Math.ceil(price / 100) - 1, r); if (have < low || have >= price) return null; }
+    else have = 100 * (Math.ceil(price / 100) + int(0, 4, r));
+    return { by: 'card', have: have, yes: !over };
+  }
+  function rnd(r) { return (r || Math.random)(); }
+
   /* One trip after the shop is chosen. demo = the easiest one, always with enough money. */
   function build(level, step, shop, r, demo) {
     var st = STAGES[level - 1], sp = st.steps[Math.max(0, Math.min(st.steps.length - 1, step | 0))];
@@ -91,6 +113,7 @@
     var list = shuffle(goods, r).slice(0, sp.n), price = sum(list.map(function (g) { return g.price; }));
     if (sp.calc && price % 100 === 0) { list[0].price += 5; price += 5; }
     if (sp.calc && price > 1900) return build(level, step, shop, r, demo);
+    if (sp.budget || sp.surprises) return later(st, sp, shop, goods, list, r, demo) || build(level, step, shop, r, demo);
     var own = purse(price, sp, r, demo), all = own.have.concat(own.more), have = sum(own.have), names = list.map(function (g) { return g.id; });
     var base = { look: 'trip', skill: st.skill, stageId: st.id, level: level, shop: shop, list: list, price: price, item: { id: names[0], name: the(names[0]) } };
     var part = function (o) { return Object.assign({}, base, o, { key: [st.id, o.part, price, names.join()].join('|') }); };
@@ -113,24 +136,72 @@
     parts.push(part({ part: 'home', kind: 'home', free: true, answer: 0, prompt: 'You are home. Put your shopping away.', tip: 'Tap your shopping to put it away.' }));
     return parts;
   }
+  /* Levels 4 and 5. What he puts back or swaps changes the list, so everything after that is made again (finish). */
+  function later(st, sp, shop, goods, list, r, demo) {
+    var level = STAGES.indexOf(st) + 1, price = sum(list.map(function (g) { return g.price; })), parts = [], m = null, soldOut = null, fail = false;
+    if (sp.budget) { m = money(list, price, r, demo ? true : null); if (!m || (demo && m.by !== 'cash')) return null; }
+    else { fail = demo || sp.surprises > 1 || rnd(r) < 0.5; soldOut = demo || sp.surprises > 1 || !fail; m = { by: 'card', have: 100 * int(20, 40, r), yes: true }; }
+    var base = { look: 'trip', skill: st.skill, stageId: st.id, level: level, shop: shop, goods: goods, money: m, fail: fail, calc: !!sp.calc };
+    if (soldOut) parts.push(made(base, list, { part: 'find', tag: 'sold', kind: 'instead', free: true, rest: 2400, sold: list[0].id, answer: 0,
+      prompt: 'Sold out: ' + GOODS[list[0].id].name + '. That is OK. Choose something else.', tip: 'Tap another thing. It goes on your list.' }));
+    return parts.concat(afterList(base, list));
+  }
+  function made(base, list, o) {
+    var price = sum(list.map(function (g) { return g.price; }));
+    return Object.assign({}, base, { list: list, price: price, item: { id: list[0].id, name: the(list[0].id) } }, o, { key: [base.stageId, o.tag || o.part, price, list.map(function (g) { return g.id; }).join()].join('|') });
+  }
+  // from finding the things to the till
+  function afterList(base, list) {
+    var p = made(base, list, {}), n = list.length, m = base.money, out = [made(base, list, { part: 'find', kind: 'shelves', answer: list.map(function (g) { return g.id; }).join(),
+      prompt: 'Find the ' + n + ' things on your list.', tip: 'Look at the picture on your list. Find the same one.' })];
+    if (base.calc) out.push(made(base, list, { part: 'add', kind: 'calc', answer: p.price, prompt: 'Add the prices with the calculator.', tip: 'Type a price. Press plus. Type the next price. Then press equals.' }));
+    if (base.stageId === 'trip-budget') {
+      out.push(made(base, list, { part: 'enough', kind: 'enough', by: m.by, coins: m.by === 'cash' ? [m.have] : [], more: [], have: m.have, answer: m.yes ? 1 : 0, prompt: 'It costs ' + fm(p.price) + (m.by === 'card' ? '. Is there enough in the bank?' : '. Have you got enough?'),
+        tip: (m.by === 'card' ? 'There is ' + fm(m.have) + ' in the bank. Is that ' : 'You have ' + fm(m.have) + '. Is that ') + fm(p.price) + ' or more?' }));
+      if (!m.yes) out.push(made(base, list, { part: 'enough', tag: 'back', kind: 'putback', have: m.have, by: m.by, answer: 0, prompt: 'It is too much. Put one thing back.', tip: 'Tap a thing to put it back. The till adds up again.', why: 'Now you have enough.' }));
+    }
+    return out.concat(finish(base, list));
+  }
+  // paying, and home. list = what is in the basket now
+  function finish(b, list) {
+    var base = { look: 'trip', skill: b.skill, stageId: b.stageId, level: b.level, shop: b.shop, goods: b.goods, money: b.money, fail: b.fail, calc: b.calc };
+    var m = base.money, price = made(base, list, {}).price, out = [], change = 0, note = m.have;
+    if (m.by === 'card') out.push(made(base, list, base.fail ? { part: 'pay', tag: 'fail', kind: 'bytap', fail: true, have: m.have, answer: 1, options: [[1, 'Pay with cash'], [2, 'Keep on tapping'], [3, 'Take it without paying']],
+      prompt: 'It costs ' + fm(price) + '. Tap the card to pay.', then: 'The card did not work. What can you do?', tip: 'Stay calm. Is there another way to pay?', why: 'That is OK. This happens. You can pay another way.' }
+      : { part: 'pay', kind: 'bytap', free: true, rest: 2800, have: m.have, answer: 0, prompt: 'It costs ' + fm(price) + '. Tap the card to pay.', tip: 'Tap the card.' }));
+    if (m.by === 'cash' || base.fail) {
+      var notes = m.by === 'cash' ? [m.have] : [500, 1000, 2000];
+      note = notes.filter(function (v) { return v >= price; })[0]; change = note - price;
+      out.push(made(base, list, { part: 'pay', kind: 'find', coins: notes, face: 'n', answer: note, prompt: notes.length > 1 ? 'It costs ' + fm(price) + '. Which note is just enough?' : 'It costs ' + fm(price) + '. Pay with your note.', tip: notes.length > 1 ? 'Find the smallest note that is more than ' + fm(price) + '.' : 'Tap your note.' }));
+    }
+    out.push(made(base, list, { part: 'take', kind: 'take', free: true, change: CD.fewest(change, [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]), back: change, answer: 0, prompt: change ? 'Take your change, your receipt and your bag.' : 'Take your receipt and your bag.', tip: 'Tap each one to take it.' }));
+    out.push(made(base, list, { part: 'home', kind: 'home', free: true, answer: 0, prompt: 'You are home. Put your shopping away.', tip: 'Tap your shopping to put it away.' }));
+    return out;
+  }
+  // he put one back: is it enough now?
+  function without(it, id) { return it.list.filter(function (g) { return g.id !== id; }); }
+  function backWorks(it, id) { return sum(without(it, id).map(function (g) { return g.price; })) <= it.have; }
+  // he chose something else
+  function swapped(it, id) { return it.list.map(function (g) { return g.id === it.sold ? it.goods.filter(function (x) { return x.id === id; })[0] : g; }); }
+
   /* The first part: which shop? */
-  function street(level) {
+  function street(level, step) {
     var st = STAGES[level - 1];
-    return { look: 'trip', part: 'shop', kind: 'street', free: true, skill: st.skill, stageId: st.id, level: level, shops: SHOPS, answer: 0, prompt: 'Where shall we go?', tip: 'Tap a shop.', key: 'street' };
+    return { look: 'trip', part: 'shop', kind: 'street', free: true, calc: !!st.steps[step || 0].calc, skill: st.skill, stageId: st.id, level: level, shops: SHOPS, answer: 0, prompt: 'Where shall we go?', tip: 'Tap a shop.', key: 'street' };
   }
   /* The parts on the little plan at the top */
-  function plan(level) { return ['shop', 'find'].concat(STAGES[level - 1].steps[0].calc ? ['add'] : [], ['enough', 'pay', 'take', 'home']); }
+  function plan(level, step) { var sp = STAGES[level - 1].steps[step || 0]; return ['shop', 'find'].concat(sp.calc ? ['add'] : [], sp.surprises ? [] : ['enough'], ['pay', 'take', 'home']); }
   /* What Ollie does in "Watch me" */
   function demo(level, r) {
     var show = STAGES[level - 1].show;
-    return build(level, 0, 'corner', r, true).filter(function (p) { return show.indexOf(p.part) >= 0; });
+    return build(level, 0, 'corner', r, true).filter(function (p) { return show.indexOf(p.tag || p.part) >= 0; });
   }
   /* Typing the prices: £2.40 and £1.50 are 2 . 4 0 + 1 . 5 0 = */
   function keys(list) {
     return list.map(function (g) { return (g.price % 100 ? (g.price / 100).toFixed(2) : String(g.price / 100)).split(''); }).reduce(function (a, b) { return a.concat(a.length ? ['+'] : [], b); }, []).concat(['=']);
   }
 
-  var api = { GOODS: GOODS, SHOPS: SHOPS, STAGES: STAGES, build: build, street: street, plan: plan, demo: demo, keys: keys, the: the };
+  var api = { GOODS: GOODS, SHOPS: SHOPS, STAGES: STAGES, build: build, street: street, plan: plan, demo: demo, afterList: afterList, finish: finish, without: without, backWorks: backWorks, swapped: swapped, keys: keys, the: the };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.CoinTrip = api;
 })(typeof window !== 'undefined' ? window : globalThis);

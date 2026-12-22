@@ -93,8 +93,7 @@
   const checkBtn = (words) => `<button type="button" class="lh-btn lh-btn--primary check" id="checkBtn" data-act="check">${words}</button>`;
   const purse = (it, words) => `<div class="purse"><div class="purse-coins">${it.trayCoins.slice().sort((a, b) => b - a).map((v) => coinBtn(v, 'add', { drag: 1 })).join('')}</div>${checkBtn(words)}</div>`;
   const receipt = (names, prices, all) => `<div class="receipt"><b>Your shopping</b>${prices.map((p, i) => `<span>${names[i]}<i>${fm(p)}</i></span>`).join('')}<strong>Total<i>${prices.length ? fm(sum(prices)) : '£0'}</i></strong>${all ? '' : '<small>Scan the next one</small>'}</div>`;
-  // the bank as pound coins, up to £10: the ones that were spent leave their shape behind
-  const bank = (from, spent, words) => `<div class="bank">${words ? `<small>${words}</small>` : ''}<span class="blocks">${Array(from / 100).fill(0).map((_, i) => `<span class="${i >= (from - spent) / 100 ? 'spent' : ''}">${A.coin(100)}</span>`).join('')}</span></div>`;
+  const jar = window.DigitalArt.jar;                       // the see-through bank (digital.js)
   const reader = (screen, cls, card) => `<div class="reader ${cls || ''}"><div class="rscreen">${screen}</div>${card || ''}</div>`;
   const APPROVED = '<span class="ryes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13 L10 19 L20 6"/></svg>Approved</span>';
   const DECLINED = '<span class="rno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19"/></svg>Declined</span>';
@@ -192,11 +191,11 @@
     // S.done: 0 = the card is still in his hand, 1 = he has tapped it
     card(it) {
       const t = S.done;
-      scene.innerHTML = `<div class="counter">${thingTag(it.item, it.price)}<button type="button" class="tapto" data-act="tap" data-v="1" data-drop ${t ? 'disabled' : ''} aria-label="Card reader">${reader(t ? APPROVED : `<span>${fm(it.price)}<small>Tap card</small></span>`)}</button>${bank(it.from, t ? it.price : 0, 'In the bank')}</div><div class="aid" id="aid"></div>`;
+      scene.innerHTML = `<div class="counter">${thingTag(it.item, it.price)}<button type="button" class="tapto" data-act="tap" data-v="1" data-drop ${t ? 'disabled' : ''} aria-label="Card reader">${reader(t ? APPROVED : `<span>${fm(it.price)}<small>Tap card</small></span>`)}</button>${jar({ from: it.from, spent: t ? it.price : 0, see: it.see, ask: t && !S.solved })}</div><div class="aid" id="aid"></div>`;
       tray.innerHTML = t ? tagChoices(it) : `<div class="onecoin"><button type="button" class="cbtn heldthing" data-act="tap" data-v="1" data-drag aria-label="Bank card">${A.card}</button></div>`;
     },
     cardok(it) {
-      scene.innerHTML = `<div class="counter">${thingTag(it.item, it.price)}${reader(`<span>${fm(it.price)}<small>Tap card</small></span>`, '', `<div class="cardfly">${A.card}</div>`)}<div class="bank"><small>In the bank</small><b id="bankNow">${fm(it.from)}</b></div></div><div class="aid" id="aid"></div>`;
+      scene.innerHTML = `<div class="counter">${thingTag(it.item, it.price)}${reader(`<span>${fm(it.price)}<small>Tap card</small></span>`, '', `<div class="cardfly">${A.card}</div>`)}${jar({ from: it.from, see: it.see })}</div><div class="aid" id="aid"></div>`;
       tray.innerHTML = yesNo('Yes, enough', 'No, not enough');
     },
     deal(it) {
@@ -284,7 +283,7 @@
 
   /* ---------- one item ---------- */
   function show(it) {
-    S.it = it; S.put = []; S.picked = []; S.done = 0; S.misses = 0; S.support = 'none'; S.barOn = false; S.showTill = false; S.busy = false;
+    S.it = it; S.put = []; S.picked = []; S.done = 0; S.misses = 0; S.support = 'none'; S.barOn = false; S.showTill = false; S.busy = false; S.peek = false; S.back1 = '';
     S.solved = false; S.token++;
     document.body.dataset.kind = it.kind; document.body.dataset.look = it.look || '';
     ask(it.prompt);
@@ -324,7 +323,7 @@
     if (p.card && STAGES[p.stage].same) { coach.stageCard(p).then((ok) => { if (ok) startTrip(); }); return; }
     if (p.card) { watch(p.stage, p); return; }
     const level = p.stage - TRIPS;
-    S.trip = { level, plan: p, k: -1, parts: [CT.street(level)], clean: true };
+    S.trip = { level, plan: p, k: -1, parts: [CT.street(level, p.step)], clean: true };
     nextPart();
   }
   function nextPart() {
@@ -458,9 +457,9 @@
     if (clean) Stars.win(it.skill, null, meta({ impulsive: !!g.impulsive, ms: g.ms, hints: g.hints, el: el || scene }));
     const out = settle(clean, { support: S.support, impulsive: !!g.impulsive });
     tip(out && out.note ? out.note : CD.pick(['Well done!', 'That’s it.', 'Nice work!', 'Lovely!']), true);
-    say('Well done!');
+    say(it.why || 'Well done!');
     coach.updatePanel();
-    S.timer = setTimeout(next, /more|deal|card|till|next/.test(it.kind) ? 2900 : 2200);
+    S.timer = setTimeout(next, it.why ? 3800 : /more|deal|card|till|next/.test(it.kind) ? 2900 : 2200);
   }
   /* The answer is the reward: the picture finishes itself. */
   function react(it) {
@@ -483,8 +482,9 @@
     if (it.kind === 'count' && it.help === 2) scene.querySelector('.mbar').outerHTML = bar(it.order, { start: 0 });
     if (it.kind === 'cardok') {
       const c = scene.querySelector('.cardfly'), t = S.token; c.classList.add('tap');
-      setTimeout(() => { if (t !== S.token) return; scene.querySelector('.rscreen').innerHTML = it.answer ? APPROVED : DECLINED; if (it.answer) $('bankNow').textContent = fm(it.from - it.price); clink(900); }, calm() ? 0 : 700);
+      setTimeout(() => { if (t !== S.token) return; scene.querySelector('.rscreen').innerHTML = it.answer ? APPROVED : DECLINED; if (it.answer) scene.querySelector('.mjar').outerHTML = jar({ from: it.from, spent: it.price, see: it.see }); clink(900); }, calm() ? 0 : 700);
     }
+    if (it.kind === 'card') scene.querySelector('.jnum').textContent = fm(it.answer);
     if (it.kind === 'off') scene.querySelector('.buy').insertAdjacentHTML('beforeend', A.tag(it.answer, { cls: 'now' }));
     if (it.kind === 'scale') tilt(0);
   }
@@ -498,11 +498,11 @@
     if (S.misses === 1 && !S.copy) Stars.miss(it.skill, null, meta({ errorType: type || it.kind }));
     if (el) {
       el.classList.remove('wobble'); void el.offsetWidth; el.classList.add('wobble');
-      if (/hole|spot|pick|choose|deal/.test(el.dataset.act)) { el.classList.add('is-gone'); el.disabled = true; }
+      if (/hole|spot|pick|choose|deal|jar|putback/.test(el.dataset.act)) { el.classList.add('is-gone'); el.disabled = true; }
     }
     tip(words);
     if (S.misses === 2) { S.support = 'assisted'; AID(it); }
-    const left = document.querySelectorAll('.hole:not(:disabled),.spot:not(:disabled),[data-act="pick"]:not(:disabled),[data-act="choose"]:not(:disabled),[data-act="deal"]:not(:disabled)').length;
+    const left = document.querySelectorAll('.hole:not(:disabled),.spot:not(:disabled),[data-act="pick"]:not(:disabled),[data-act="choose"]:not(:disabled),[data-act="deal"]:not(:disabled),[data-act="jar"]:not(:disabled)').length;
     if (S.misses === 3 || left === 1) { S.support = 'assisted'; glowNext(); }
     if (S.misses >= 4) doIt();
     armIdle();
@@ -638,7 +638,7 @@
       await coach.point(e, tok, null);
       doStep(s, e);
       if (a === 'add') run += Number(v);
-      if (a === 'tap' || a === 'scan') await coach.until(() => !S.busy, tok, 3000);
+      if (/^(tap|scan|bank|tapcard|tapit|jar|putback|swap)$/.test(a)) await coach.until(() => !S.busy, tok, 3000);
       if (a === 'tap') { countBank(); await coach.wait(850 * it.answer / 100, tok); }
       await tell(s.run ? s.say : window.CoinWords.step(it, a, a === 'add' ? Number(v) : v, run), s.run ? 160 : 700, tok);
       coach.bead();
@@ -687,11 +687,11 @@
       tapin: () => `<div class="counter">${reader(APPROVED, 'big', `<div class="cardfly tap">${A.card}</div>`)}</div>`,
       pounds: () => `<div class="spread row">${b.c.map((v, i) => `<span class="still" data-n="${i}">${A.coin(v)}</span>`).join('')}</div>`,
       receipt: () => { const n = b.upto || b.prices.length; return `<div class="counter tillrow"><div class="belt">${b.items.map((x, i) => `<span class="scanme ${i < n ? 'is-done' : ''}">${A.thing(x)}${A.tag(b.prices[i])}</span>`).join('')}</div>${receipt(b.items, b.prices.slice(0, n), n === b.prices.length)}</div>`; },
-      blocks: () => `<div class="counter">${reader(b.spent ? APPROVED : 'Ready', '', `<div class="cardfly ${b.spent ? 'tap' : ''}">${A.card}</div>`)}${bank(b.from, b.spent, 'In the bank')}</div>`,
+      blocks: () => `<div class="counter">${reader(b.spent ? APPROVED : 'Ready', '', `<div class="cardfly ${b.spent ? 'tap' : ''}">${A.card}</div>`)}${jar({ from: b.from, spent: b.spent, see: 0 })}</div>`,
       deal: () => `<div class="deals"><span class="deal"><span class="lots n${b.n}">${Array(b.n).fill(A.thing(b.item)).join('')}</span><span class="shelflabel"><span class="dline">${b.n} for <b>${fm(b.price)}</b></span><span class="each">${fm(b.price / b.n)} each</span></span></span></div>`,
       off: () => `<div class="counter"><div class="buy big">${A.thing('ball')}${A.tag(b.price, { was: true })}<span class="sale">${b.pct}%<small>off</small></span>${A.tag(b.price * (100 - b.pct) / 100, { cls: 'now' })}</div></div>`
     };
-    scene.innerHTML = H[b.t](); fit();
+    scene.innerHTML = H[b.t] ? H[b.t]() : LOOKS.digital.beats[b.t](b); fit();
     scene.classList.remove('is-in'); void scene.offsetWidth; scene.classList.add('is-in');
   }
   async function beat(b, tok) {
