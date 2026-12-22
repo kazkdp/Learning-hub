@@ -50,6 +50,16 @@
       "cloth": "lavender",
       "cover": "books/frog-and-owl-share-a-tree/cover.webp",
       "book": "books/frog-and-owl-share-a-tree/book.json"
+    },
+    {
+      "id": "the-lighthouse-code",
+      "title": "The Lighthouse Code",
+      "band": "y4",
+      "pageCount": 16,
+      "topic": "Mysteries",
+      "cloth": "blue",
+      "cover": "books/the-lighthouse-code/cover.webp",
+      "book": "books/the-lighthouse-code/book.json"
     }
   ]
 }

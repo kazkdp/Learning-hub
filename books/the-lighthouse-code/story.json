@@ -41,7 +41,1126 @@
       }
     ]
   },
-  "newWords": {},
+  "newWords": {
+    "idris": {
+      "phonics": [
+        "Id",
+        "ris"
+      ]
+    },
+    "with": {
+      "phonics": [
+        "w",
+        "i",
+        "th"
+      ]
+    },
+    "grandad": {
+      "phonics": [
+        "gran",
+        "dad"
+      ]
+    },
+    "week": {
+      "phonics": [
+        "w",
+        "ee",
+        "k"
+      ]
+    },
+    "grandad's": {
+      "phonics": [
+        "gran",
+        "dad's"
+      ]
+    },
+    "cottage": {
+      "phonics": [
+        "cot",
+        "tage"
+      ]
+    },
+    "stood": {
+      "phonics": [
+        "s",
+        "t",
+        "oo",
+        "d"
+      ]
+    },
+    "end": {
+      "phonics": [
+        "e",
+        "n",
+        "d"
+      ]
+    },
+    "stony": {
+      "phonics": [
+        "sto",
+        "ny"
+      ]
+    },
+    "path": {
+      "phonics": [
+        "p",
+        "a",
+        "th"
+      ]
+    },
+    "lighthouse": {
+      "phonics": [
+        "light",
+        "house"
+      ]
+    },
+    "every": {
+      "phonics": [
+        "eve",
+        "ry"
+      ]
+    },
+    "light": {
+      "phonics": [
+        "l",
+        "igh",
+        "t"
+      ]
+    },
+    "swept": {
+      "phonics": [
+        "s",
+        "w",
+        "e",
+        "p",
+        "t"
+      ]
+    },
+    "sea": {
+      "phonics": [
+        "s",
+        "ea"
+      ]
+    },
+    "liked": {
+      "phonics": [
+        "l",
+        "i",
+        "ke",
+        "d"
+      ]
+    },
+    "patterns": {
+      "phonics": [
+        "pat",
+        "terns"
+      ]
+    },
+    "timed": {
+      "phonics": [
+        "t",
+        "i",
+        "me",
+        "d"
+      ]
+    },
+    "flash": {
+      "phonics": [
+        "f",
+        "l",
+        "a",
+        "sh"
+      ]
+    },
+    "twenty": {
+      "phonics": [
+        "twen",
+        "ty"
+      ]
+    },
+    "seconds": {
+      "phonics": [
+        "sec",
+        "onds"
+      ]
+    },
+    "wrote": {
+      "phonics": [
+        "wr",
+        "o-e",
+        "t"
+      ]
+    },
+    "never": {
+      "phonics": [
+        "nev",
+        "er"
+      ]
+    },
+    "changes": {
+      "phonics": [
+        "chan",
+        "ges"
+      ]
+    },
+    "whole": {
+      "phonics": [
+        "wh",
+        "o-e",
+        "l"
+      ]
+    },
+    "point": {
+      "phonics": [
+        "p",
+        "oi",
+        "n",
+        "t"
+      ]
+    },
+    "sailors": {
+      "phonics": [
+        "sail",
+        "ors"
+      ]
+    },
+    "know": {
+      "phonics": [
+        "kn",
+        "ow"
+      ]
+    },
+    "where": {
+      "phonics": [
+        "wh",
+        "ere"
+      ]
+    },
+    "pattern": {
+      "phonics": [
+        "pat",
+        "tern"
+      ]
+    },
+    "morning": {
+      "phonics": [
+        "morn",
+        "ing"
+      ]
+    },
+    "van": {
+      "phonics": [
+        "v",
+        "a",
+        "n"
+      ]
+    },
+    "woman": {
+      "phonics": [
+        "wom",
+        "an"
+      ]
+    },
+    "unloading": {
+      "phonics": [
+        "un",
+        "load",
+        "ing"
+      ]
+    },
+    "tools": {
+      "phonics": [
+        "t",
+        "oo",
+        "l",
+        "s"
+      ]
+    },
+    "i'm": {
+      "phonics": [
+        "I",
+        "'m"
+      ]
+    },
+    "marsha": {
+      "phonics": [
+        "Mar",
+        "sha"
+      ]
+    },
+    "nobody": {
+      "phonics": [
+        "no",
+        "bo",
+        "dy"
+      ]
+    },
+    "lives-in": {
+      "phonics": [
+        "l",
+        "i",
+        "ve",
+        "s"
+      ],
+      "say": "lives"
+    },
+    "works": {
+      "phonics": [
+        "w",
+        "or",
+        "k",
+        "s"
+      ]
+    },
+    "once": {
+      "phonics": [
+        "o",
+        "n",
+        "ce"
+      ]
+    },
+    "year": {
+      "phonics": [
+        "y",
+        "ear"
+      ]
+    },
+    "somebody": {
+      "phonics": [
+        "some",
+        "bo",
+        "dy"
+      ]
+    },
+    "climb": {
+      "phonics": [
+        "c",
+        "l",
+        "i",
+        "mb"
+      ]
+    },
+    "hundred": {
+      "phonics": [
+        "hun",
+        "dred"
+      ]
+    },
+    "steps": {
+      "phonics": [
+        "s",
+        "t",
+        "e",
+        "p",
+        "s"
+      ]
+    },
+    "check": {
+      "phonics": [
+        "ch",
+        "e",
+        "ck"
+      ]
+    },
+    "that's": {
+      "phonics": [
+        "th",
+        "a",
+        "t",
+        "'s"
+      ]
+    },
+    "saw": {
+      "phonics": [
+        "s",
+        "aw"
+      ]
+    },
+    "what's": {
+      "phonics": [
+        "wh",
+        "a",
+        "t",
+        "'s"
+      ]
+    },
+    "talking": {
+      "phonics": [
+        "talk",
+        "ing"
+      ]
+    },
+    "people": {
+      "phonics": [
+        "peo",
+        "ple"
+      ]
+    },
+    "about": {
+      "phonics": [
+        "a",
+        "bout"
+      ]
+    },
+    "codes": {
+      "phonics": [
+        "c",
+        "o",
+        "de",
+        "s"
+      ]
+    },
+    "it's": {
+      "phonics": [
+        "i",
+        "t",
+        "'s"
+      ]
+    },
+    "number": {
+      "phonics": [
+        "num",
+        "ber"
+      ]
+    },
+    "code": {
+      "phonics": [
+        "c",
+        "o-e",
+        "d"
+      ]
+    },
+    "b": {
+      "phonics": [
+        "B"
+      ],
+      "say": "B"
+    },
+    "c": {
+      "phonics": [
+        "C"
+      ],
+      "say": "C"
+    },
+    "twenty-six": {
+      "phonics": [
+        "twen",
+        "ty",
+        "six"
+      ],
+      "say": "twenty-six"
+    },
+    "asked": {
+      "phonics": [
+        "a",
+        "s",
+        "k",
+        "ed"
+      ]
+    },
+    "thirteen": {
+      "phonics": [
+        "thir",
+        "teen"
+      ]
+    },
+    "eighteen": {
+      "phonics": [
+        "eigh",
+        "teen"
+      ]
+    },
+    "nineteen": {
+      "phonics": [
+        "nine",
+        "teen"
+      ]
+    },
+    "eight": {
+      "phonics": [
+        "eigh",
+        "t"
+      ]
+    },
+    "checked": {
+      "phonics": [
+        "ch",
+        "e",
+        "ck",
+        "ed"
+      ]
+    },
+    "watch": {
+      "phonics": [
+        "w",
+        "a",
+        "tch"
+      ]
+    },
+    "count": {
+      "phonics": [
+        "c",
+        "ou",
+        "n",
+        "t"
+      ]
+    },
+    "i'd": {
+      "phonics": [
+        "I",
+        "'d"
+      ]
+    },
+    "better": {
+      "phonics": [
+        "bet",
+        "ter"
+      ]
+    },
+    "job": {
+      "phonics": [
+        "j",
+        "o",
+        "b"
+      ]
+    },
+    "wind-air": {
+      "phonics": [
+        "w",
+        "i",
+        "n",
+        "d"
+      ],
+      "say": "wind"
+    },
+    "blew": {
+      "phonics": [
+        "b",
+        "l",
+        "ew"
+      ]
+    },
+    "rain": {
+      "phonics": [
+        "r",
+        "ai",
+        "n"
+      ]
+    },
+    "rattled": {
+      "phonics": [
+        "rat",
+        "tled"
+      ]
+    },
+    "window": {
+      "phonics": [
+        "win",
+        "dow"
+      ]
+    },
+    "counted": {
+      "phonics": [
+        "count",
+        "ed"
+      ]
+    },
+    "as": {
+      "phonics": [
+        "a",
+        "s"
+      ]
+    },
+    "should": {
+      "phonics": [
+        "sh",
+        "ould"
+      ]
+    },
+    "else": {
+      "phonics": [
+        "e",
+        "l",
+        "se"
+      ]
+    },
+    "below": {
+      "phonics": [
+        "be",
+        "low"
+      ]
+    },
+    "great": {
+      "phonics": [
+        "g",
+        "r",
+        "ea",
+        "t"
+      ]
+    },
+    "torch": {
+      "phonics": [
+        "t",
+        "or",
+        "ch"
+      ]
+    },
+    "blinked": {
+      "phonics": [
+        "b",
+        "l",
+        "i",
+        "n",
+        "k",
+        "ed"
+      ]
+    },
+    "times": {
+      "phonics": [
+        "t",
+        "i",
+        "me",
+        "s"
+      ]
+    },
+    "stopped": {
+      "phonics": [
+        "s",
+        "t",
+        "o",
+        "pp",
+        "ed"
+      ]
+    },
+    "there's": {
+      "phonics": [
+        "th",
+        "ere",
+        "'s"
+      ]
+    },
+    "extra": {
+      "phonics": [
+        "ex",
+        "tra"
+      ]
+    },
+    "peered": {
+      "phonics": [
+        "p",
+        "eer",
+        "ed"
+      ]
+    },
+    "through": {
+      "phonics": [
+        "th",
+        "r",
+        "ough"
+      ]
+    },
+    "reflection": {
+      "phonics": [
+        "re",
+        "flec",
+        "tion"
+      ]
+    },
+    "kindly": {
+      "phonics": [
+        "kind",
+        "ly"
+      ]
+    },
+    "seen": {
+      "phonics": [
+        "s",
+        "ee",
+        "n"
+      ]
+    },
+    "waited": {
+      "phonics": [
+        "wait",
+        "ed"
+      ]
+    },
+    "five": {
+      "phonics": [
+        "f",
+        "i-e",
+        "v"
+      ]
+    },
+    "gap": {
+      "phonics": [
+        "g",
+        "a",
+        "p"
+      ]
+    },
+    "twelve": {
+      "phonics": [
+        "t",
+        "w",
+        "e",
+        "l",
+        "ve"
+      ]
+    },
+    "sixteen": {
+      "phonics": [
+        "six",
+        "teen"
+      ]
+    },
+    "shaking": {
+      "phonics": [
+        "shak",
+        "ing"
+      ]
+    },
+    "pencil": {
+      "phonics": [
+        "pen",
+        "cil"
+      ]
+    },
+    "numbers": {
+      "phonics": [
+        "num",
+        "bers"
+      ]
+    },
+    "clock": {
+      "phonics": [
+        "c",
+        "l",
+        "o",
+        "ck"
+      ]
+    },
+    "turned": {
+      "phonics": [
+        "t",
+        "ur",
+        "n",
+        "ed"
+      ]
+    },
+    "page": {
+      "phonics": [
+        "p",
+        "a",
+        "ge"
+      ]
+    },
+    "own": {
+      "phonics": [
+        "ow",
+        "n"
+      ]
+    },
+    "marsha's": {
+      "phonics": [
+        "Mar",
+        "sha's"
+      ]
+    },
+    "name": {
+      "phonics": [
+        "n",
+        "a-e",
+        "m"
+      ]
+    },
+    "h": {
+      "phonics": [
+        "H"
+      ],
+      "say": "H"
+    },
+    "e": {
+      "phonics": [
+        "E"
+      ],
+      "say": "E"
+    },
+    "l": {
+      "phonics": [
+        "L"
+      ],
+      "say": "L"
+    },
+    "p": {
+      "phonics": [
+        "P"
+      ],
+      "say": "P"
+    },
+    "ran": {
+      "phonics": [
+        "r",
+        "a",
+        "n"
+      ]
+    },
+    "room": {
+      "phonics": [
+        "r",
+        "oo",
+        "m"
+      ]
+    },
+    "word": {
+      "phonics": [
+        "w",
+        "or",
+        "d"
+      ]
+    },
+    "glasses": {
+      "phonics": [
+        "glass",
+        "es"
+      ]
+    },
+    "read-past": {
+      "phonics": [
+        "r",
+        "ea",
+        "d"
+      ],
+      "say": "red"
+    },
+    "parked": {
+      "phonics": [
+        "p",
+        "ar",
+        "k",
+        "ed"
+      ]
+    },
+    "home": {
+      "phonics": [
+        "h",
+        "o-e",
+        "m"
+      ]
+    },
+    "pulling": {
+      "phonics": [
+        "pull",
+        "ing"
+      ]
+    },
+    "boots": {
+      "phonics": [
+        "b",
+        "oo",
+        "t",
+        "s"
+      ]
+    },
+    "rang": {
+      "phonics": [
+        "r",
+        "a",
+        "ng"
+      ]
+    },
+    "coastguard": {
+      "phonics": [
+        "coast",
+        "guard"
+      ]
+    },
+    "set": {
+      "phonics": [
+        "s",
+        "e",
+        "t"
+      ]
+    },
+    "lamp": {
+      "phonics": [
+        "l",
+        "a",
+        "m",
+        "p"
+      ]
+    },
+    "pushed": {
+      "phonics": [
+        "p",
+        "u",
+        "sh",
+        "ed"
+      ]
+    },
+    "held": {
+      "phonics": [
+        "h",
+        "e",
+        "l",
+        "d"
+      ]
+    },
+    "sleeve": {
+      "phonics": [
+        "s",
+        "l",
+        "ee",
+        "ve"
+      ]
+    },
+    "blown": {
+      "phonics": [
+        "b",
+        "l",
+        "ow",
+        "n"
+      ]
+    },
+    "shut": {
+      "phonics": [
+        "sh",
+        "u",
+        "t"
+      ]
+    },
+    "old": {
+      "phonics": [
+        "o",
+        "l",
+        "d"
+      ]
+    },
+    "lock": {
+      "phonics": [
+        "l",
+        "o",
+        "ck"
+      ]
+    },
+    "jammed": {
+      "phonics": [
+        "j",
+        "a",
+        "mm",
+        "ed"
+      ]
+    },
+    "shouted": {
+      "phonics": [
+        "shout",
+        "ed"
+      ]
+    },
+    "voice": {
+      "phonics": [
+        "v",
+        "oi",
+        "ce"
+      ]
+    },
+    "high": {
+      "phonics": [
+        "h",
+        "igh"
+      ]
+    },
+    "stuck": {
+      "phonics": [
+        "s",
+        "t",
+        "u",
+        "ck"
+      ]
+    },
+    "phone": {
+      "phonics": [
+        "ph",
+        "o-e",
+        "n"
+      ]
+    },
+    "battery": {
+      "phonics": [
+        "bat",
+        "ter",
+        "y"
+      ]
+    },
+    "shoulder": {
+      "phonics": [
+        "shoul",
+        "der"
+      ]
+    },
+    "coastguard's": {
+      "phonics": [
+        "coast",
+        "guard's"
+      ]
+    },
+    "truck": {
+      "phonics": [
+        "t",
+        "r",
+        "u",
+        "ck"
+      ]
+    },
+    "bumping": {
+      "phonics": [
+        "bump",
+        "ing"
+      ]
+    },
+    "coats": {
+      "phonics": [
+        "c",
+        "oa",
+        "t",
+        "s"
+      ]
+    },
+    "iron": {
+      "phonics": [
+        "i",
+        "ron"
+      ]
+    },
+    "push": {
+      "phonics": [
+        "p",
+        "u",
+        "sh"
+      ]
+    },
+    "flew": {
+      "phonics": [
+        "f",
+        "l",
+        "ew"
+      ]
+    },
+    "open": {
+      "phonics": [
+        "o",
+        "pen"
+      ]
+    },
+    "bottom": {
+      "phonics": [
+        "bot",
+        "tom"
+      ]
+    },
+    "stairs": {
+      "phonics": [
+        "s",
+        "t",
+        "air",
+        "s"
+      ]
+    },
+    "hand": {
+      "phonics": [
+        "h",
+        "a",
+        "n",
+        "d"
+      ]
+    },
+    "smile": {
+      "phonics": [
+        "s",
+        "m",
+        "i-e",
+        "l"
+      ]
+    },
+    "thought": {
+      "phonics": [
+        "th",
+        "ough",
+        "t"
+      ]
+    },
+    "notice": {
+      "phonics": [
+        "no",
+        "tice"
+      ]
+    },
+    "counts": {
+      "phonics": [
+        "c",
+        "ou",
+        "n",
+        "t",
+        "s"
+      ]
+    },
+    "you'd": {
+      "phonics": [
+        "y",
+        "ou",
+        "'d"
+      ]
+    },
+    "watching": {
+      "phonics": [
+        "watch",
+        "ing"
+      ]
+    },
+    "evening": {
+      "phonics": [
+        "eve",
+        "ning"
+      ]
+    },
+    "storm": {
+      "phonics": [
+        "s",
+        "t",
+        "or",
+        "m"
+      ]
+    },
+    "carefully": {
+      "phonics": [
+        "care",
+        "ful",
+        "ly"
+      ]
+    },
+    "fourteen": {
+      "phonics": [
+        "four",
+        "teen"
+      ]
+    },
+    "eleven": {
+      "phonics": [
+        "e",
+        "lev",
+        "en"
+      ]
+    },
+    "smiled": {
+      "phonics": [
+        "s",
+        "m",
+        "i",
+        "le",
+        "d"
+      ]
+    }
+  },
   "look": "Idris is ten, with light brown skin, dark messy hair and glasses, in a navy jumper. Grandad has a white beard and a tweed cap. Marsha is about fifty, strong, with short grey hair and orange work clothes. It looks like a real adventure for a ten-year-old, never babyish: deep blues, warm yellow windows, big skies. The notebook shows marks and scribbles only, because the words are printed on the page beside it. The small window is always below the great light. Watercolour and pencil, few objects, no readable letters or numbers.",
   "pictures": {
     "p01": "The cottage, the stony path and the lighthouse at dusk.",
@@ -60,5 +1179,23 @@
     "p14": "The open door, two coastguards in yellow coats, and Marsha at the bottom of the stairs with a torch.",
     "p15": "The warm kitchen: Marsha in a blanket with a mug, Idris and Grandad.",
     "p16": "A calm evening. The great light, and the tiny yellow light below. Idris is at his window, smiling."
-  }
+  },
+  "layouts": [
+    "right",
+    "inset",
+    "left",
+    "right",
+    "inset-right",
+    "left",
+    "right",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "right",
+    "inset",
+    "left"
+  ]
 }
