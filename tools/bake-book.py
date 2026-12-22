@@ -4,6 +4,9 @@
   python3 tools/bake-book.py check <slug>    what is missing, which words are new (no key, changes nothing)
   python3 tools/bake-book.py bake  <slug>    records the voice and writes the book (needs the key)
   python3 tools/bake-book.py bake  <slug> --again 3,5   record pages 3 and 5 again
+  python3 tools/bake-book.py split <slug> grid-1.png p01 p02 p03 p04   cuts a 2x2 picture from raw/ into four ("-" = leave out)
+  python3 tools/bake-book.py publish <slug>  puts a finished book on the live site, and touches nothing else
+  python3 tools/bake-book.py publish <slug> --from ../old-copy   the same, for a book made in another copy of the repo
 
 You write books/<slug>/story.json and put the pictures in books/<slug>/raw/ (cover.png, p01.png …).
 The steps and the story.json format are in books/HOW-TO-MAKE-A-BOOK.md.
@@ -23,8 +26,10 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -44,6 +49,7 @@ TTS_URL = os.environ.get('GOOGLE_TTS_URL', 'https://texttospeech.googleapis.com/
 RATE = 24000
 ART_SIZE = (1152, 864)
 ART_MAX_BYTES = 150_000
+CELL_MIN_W = 900     # a smaller picture out of a grid would look soft on the page
 BANDS = {'eyfs', 'y1', 'y2', 'y3', 'y4', 'y5', 'y6'}
 SHELVES = {'Everyday stories', 'Tales everyone knows', 'The real world', 'Feelings and new places', 'Mysteries',
            'Poems and plays'}
@@ -64,21 +70,21 @@ def load_json(path):
     try:
         return json.loads(path.read_text(encoding='utf-8'))
     except FileNotFoundError:
-        raise BookError(f'{path.relative_to(ROOT)} is missing')
+        raise BookError(f'{path} is missing')
     except json.JSONDecodeError as err:
-        raise BookError(f'{path.relative_to(ROOT)} is not valid JSON: {err}')
+        raise BookError(f'{path} is not valid JSON: {err}')
 
 
 def save_json(path, data):
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 
-def save_bank(bank):
+def save_bank(bank, path=WORDS_MAP):
     """One word to a line, so two books made at the same time merge cleanly."""
     def entry(v):
         return '{ ' + ', '.join(f'"{name}": {json.dumps(x, ensure_ascii=False)}' for name, x in v.items()) + ' }'
     lines = [f'  {json.dumps(k, ensure_ascii=False)}: {entry(v)}' for k, v in sorted(bank.items())]
-    WORDS_MAP.write_text('{\n' + ',\n'.join(lines) + '\n}\n', encoding='utf-8')
+    path.write_text('{\n' + ',\n'.join(lines) + '\n}\n', encoding='utf-8', newline='\n')
 
 
 def word_key(token):
@@ -165,6 +171,9 @@ def load_story(slug):
     full, easier = story.get('pages') or [], story.get('easyPages') or []
     if easier and len(easier) != len(full):
         problems.append(f'"easyPages" has {len(easier)} pages and "pages" has {len(full)}: they share the pictures, so they must match')
+    cover_page = story.get('coverPage')
+    if cover_page is not None and cover_page not in range(1, len(full) + 1):
+        problems.append('"coverPage" must be the number of one of the pages')
     problems += talk_problems(story.get('talk'), len(full))
     pages = []
     for kind, texts in (('page', full), ('easy page', easier)):
@@ -186,7 +195,9 @@ def load_story(slug):
     return folder, story, pages
 
 
-def picture_source(folder, name):
+def picture_source(folder, name, cover_page=None):
+    if name == 'cover' and cover_page:
+        name = f'p{cover_page:02d}'
     for ext in ('png', 'jpg', 'jpeg', 'webp'):
         p = folder / 'raw' / f'{name}.{ext}'
         if p.exists():
@@ -220,7 +231,7 @@ def survey(folder, story, pages, bank):
         elif 'say' not in given[k] and not spells(parts, k):
             problems.append(f'the parts of "{k}" ({" · ".join(parts)}) do not spell the word')
     for name, out in pictures(folder, len(story['pages'])):
-        if not out.exists() and not picture_source(folder, name):
+        if not out.exists() and not picture_source(folder, name, story.get('coverPage')):
             problems.append(f'no picture for {name} (put it in books/{folder.name}/raw/{name}.png)')
     return keys, new, given, problems
 
@@ -327,10 +338,10 @@ def word_times(mp3, shown_words):
 
 # ---------- Making the book ----------
 
-def make_pictures(folder, count):
+def make_pictures(folder, count, cover_page):
     w, h = ART_SIZE
     for name, out in pictures(folder, count):
-        src = picture_source(folder, name)
+        src = picture_source(folder, name, cover_page)
         if not src or (out.exists() and out.stat().st_mtime >= src.stat().st_mtime):
             continue
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -340,6 +351,44 @@ def make_pictures(folder, count):
             if out.stat().st_size <= ART_MAX_BYTES:
                 break
         print(f'  picture {name}: {out.stat().st_size // 1024} KB')
+
+
+def put_on_shelf(path, about):
+    slug, catalog = about['id'], load_json(path)
+    entry = {**about, 'cover': f'books/{slug}/cover.webp', 'book': f'books/{slug}/book.json'}
+    ids = [b['id'] for b in catalog['books']]
+    if slug in ids:
+        catalog['books'][ids.index(slug)] = entry
+    else:
+        catalog['books'].append(entry)
+    save_json(path, catalog)
+
+
+def split(slug, picture, names):
+    """Four pictures painted as one 2x2 picture: top left, top right, bottom left, bottom right."""
+    raw = BOOKS / slug / 'raw'
+    src = raw / picture
+    if not src.exists():
+        raise BookError(f'{src.relative_to(ROOT)} is missing')
+    if len(names) != 4 or not all(re.match(r'^(-|[a-z0-9-]+)$', n) for n in names):
+        raise BookError('give four names, such as p01 p02 p03 p04, with - for one to leave out')
+    size = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height',
+                           '-of', 'csv=p=0', str(src)], capture_output=True, text=True).stdout.strip()
+    w, h = map(int, size.split(',')[:2])
+    if abs(w / h - 4 / 3) > .04:
+        raise BookError(f'the grid is {w}x{h}, not landscape 4:3, so its pictures would lose their edges')
+    if w / 2 < CELL_MIN_W:
+        raise BookError(f'the grid is only {w}x{h}, so each picture is {w // 2} wide and would look soft. It must be at '
+                        f'least {CELL_MIN_W * 2} wide: paint this book one page at a time instead')
+    for n, name in enumerate(names):
+        if name == '-':
+            continue
+        out = raw / f'{name}.png'
+        if out.exists():
+            raise BookError(f'{out.relative_to(ROOT)} is there already: move it away first if you mean to replace it')
+        # a hair is trimmed off every side, so nothing of the next picture shows
+        run_ffmpeg(['-i', str(src), '-vf', f'crop=iw*0.49:ih*0.49:iw*{n % 2 * .5 + .005}:ih*{n // 2 * .5 + .005}', '-frames:v', '1', str(out)])
+        print(f'  {name}.png')
 
 
 def bake(slug, again):
@@ -368,7 +417,7 @@ def bake(slug, again):
         raise BookError('no GOOGLE_TTS_KEY in the environment, so nothing can be recorded')
 
     count = len(story['pages'])
-    make_pictures(folder, count)
+    make_pictures(folder, count, story.get('coverPage'))
     out_pages = []
     for page in pages:
         mp3 = folder / 'audio' / f'{page["name"]}.mp3'
@@ -397,17 +446,91 @@ def bake(slug, again):
     extra = {k: story[k] for k in ('voices', 'talk') if story.get(k)}
     save_json(book_path, {**about, 'voice': story['voice'], **extra, 'pages': out_pages})
     save_bank(bank)
-    catalog = load_json(CATALOG)
-    entry = {**about, 'cover': f'books/{slug}/cover.webp', 'book': f'books/{slug}/book.json'}
-    ids = [b['id'] for b in catalog['books']]
-    if slug in ids:
-        catalog['books'][ids.index(slug)] = entry
-    else:
-        catalog['books'].append(entry)
-    save_json(CATALOG, catalog)
+    put_on_shelf(CATALOG, about)
     size = sum(p.stat().st_size for p in folder.rglob('*') if p.is_file() and 'raw' not in p.parts)
     print(f'Done: {count} pages, {len(new)} new words, {len(keys) - len(new)} reused, {size / 1e6:.1f} MB.')
     print('Now run: node tools/check-library.mjs')
+
+
+# ---------- Putting it live ----------
+
+def git(where, *args):
+    done = subprocess.run(['git', '-C', str(where), *args], capture_output=True, text=True, encoding='utf-8')
+    if done.returncode:
+        raise BookError(f'git {args[0]} failed: {(done.stderr or done.stdout).strip()[-400:]}')
+    return done.stdout.strip()
+
+
+def copy_book(slug, source, site):
+    """Puts one book from the copy it was made in into a fresh copy of the live site. The site's own words always win."""
+    made, live = source / 'books' / slug, site / 'books' / slug
+    book = load_json(made / 'book.json')
+    plan = load_json(live / 'story.json') if (live / 'story.json').exists() else {}
+    for k in ('topic', 'cloth', 'talk'):       # a copy made before these existed won't have them
+        if k not in book and k in plan and (k != 'talk' or len(plan['pages']) == len(book['pages'])):
+            book[k] = plan[k]
+    if book.get('topic') not in SHELVES or book.get('cloth') not in CLOTHS:
+        raise BookError(f'books/{slug}/book.json needs "topic", one of {", ".join(sorted(SHELVES))}, '
+                        f'and "cloth", one of {", ".join(sorted(CLOTHS))}')
+
+    for old in ('art', 'audio'):
+        shutil.rmtree(live / old, ignore_errors=True)
+    for pattern in ('story.json', 'cover.webp', 'art/*.webp', 'audio/*.mp3'):
+        for f in made.glob(pattern):
+            to = live / f.relative_to(made)
+            to.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(f, to)
+    save_json(live / 'book.json', book)
+
+    bank_path = site / 'books/_words/words-map.json'
+    bank, theirs = load_json(bank_path), load_json(source / 'books/_words/words-map.json')
+    for page in book['pages']:
+        for w in page['words'] + (page.get('easy') or {}).get('words', []):
+            k = w['k']
+            if k in bank:
+                continue
+            clip = source / theirs[k]['audio'] if k in theirs else None
+            if not clip or not clip.exists():
+                raise BookError(f'the word "{k}" has no recording in books/_words')
+            bank[k] = {**theirs[k], 'audio': f'books/_words/audio/{clip_name(k)}'}
+            shutil.copyfile(clip, site / bank[k]['audio'])
+    save_bank(bank, bank_path)
+    put_on_shelf(site / 'books/catalog.json', {k: book[k] for k in ('id', 'title', 'band', 'pageCount', 'topic', 'cloth')})
+    return book
+
+
+def publish(slug, source):
+    if not re.match(r'^[a-z0-9-]+$', slug):
+        raise BookError('the book folder name may only use a-z, 0-9 and -')
+    if not (source / 'books' / slug / 'book.json').exists():
+        raise BookError(f'there is no finished book in {source / "books" / slug}')
+    for attempt in range(1, 4):
+        git(ROOT, 'fetch', 'origin', 'main')
+        holder = Path(tempfile.mkdtemp(prefix='library-'))
+        site = holder / 'site'
+        git(ROOT, 'worktree', 'add', '--detach', str(site), 'origin/main')
+        try:
+            book = copy_book(slug, source, site)
+            tested = subprocess.run(['node', 'tools/check-library.mjs'], cwd=site, capture_output=True, text=True, encoding='utf-8')
+            if tested.returncode:
+                raise BookError('not published, because the check found problems:\n' + tested.stdout.strip())
+            git(site, 'add', '--', 'books')
+            if not git(site, 'status', '--porcelain'):
+                print('Nothing to do: the live site already has this book exactly as it is here.')
+                return
+            git(site, 'commit', '-m', f'Library: {book["title"]}')
+            try:
+                git(site, 'push', 'origin', 'HEAD:refs/heads/main')
+            except BookError as err:
+                if attempt == 3 or not re.search(r'fetch first|non-fast-forward|cannot lock ref', str(err)):
+                    raise
+                continue      # somebody else published in the last few seconds: start again from their version
+            print(f'Published: {book["title"]}. It is on the shelf within about 10 minutes:')
+            print(f'https://kazkdp.github.io/Learning-hub/library/reader.html?book={slug}')
+            return
+        finally:
+            subprocess.run(['git', '-C', str(ROOT), 'worktree', 'remove', '--force', str(site)], capture_output=True)
+            shutil.rmtree(holder, ignore_errors=True)
 
 
 def check(slug):
@@ -425,13 +548,19 @@ def check(slug):
 
 def main():
     ap = argparse.ArgumentParser(description='Make a Library book.')
-    ap.add_argument('job', choices=['check', 'bake'])
+    ap.add_argument('job', choices=['check', 'bake', 'split', 'publish'])
     ap.add_argument('slug')
+    ap.add_argument('grid', nargs='*', help='split: the picture in raw/, then four names')
     ap.add_argument('--again', default='', help='pages to record again, such as 3,5')
+    ap.add_argument('--from', dest='source', default=ROOT, help='publish: the copy of the repo the book was made in')
     a = ap.parse_args()
     try:
         if a.job == 'check':
             check(a.slug)
+        elif a.job == 'split':
+            split(a.slug, a.grid[0] if a.grid else '', a.grid[1:])
+        elif a.job == 'publish':
+            publish(a.slug, Path(a.source).resolve())
         else:
             bake(a.slug, {int(x) for x in a.again.split(',') if x.strip()})
     except BookError as err:

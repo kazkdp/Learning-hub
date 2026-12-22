@@ -4,6 +4,7 @@
   "band": "y1",
   "topic": "Tales everyone knows",
   "cloth": "sage",
+  "coverPage": 1,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "source": "Traditional English tale. Retold in our own words from the version in James Halliwell-Phillipps, The Nursery Rhymes of England (1886 edition), which is out of copyright.",
   "pages": [
@@ -34,8 +35,7 @@
   "newWords": {},
   "look": "Three pigs who are easy to tell apart on every page: the first is the smallest, with a blue scarf; the second has a yellow scarf; the third is the tallest, with a green scarf. The wolf is grey, thin and a bit scruffy, hungry but never frightening. Our own characters: nothing like any film. Soft watercolour and pencil on cream, few objects, plenty of empty space, no letters or numbers anywhere.",
   "pictures": {
-    "cover": "The three pigs in front of the brick house. Leave the top third plain for the title.",
-    "p01": "The three pigs on a country lane, each with a small bag.",
+    "p01": "The three pigs on a country lane, each with a small bag. This is the cover too: leave the top third plain for the title.",
     "p02": "The first pig beside a finished straw house.",
     "p03": "The second pig tying the last stick on a stick house.",
     "p04": "The third pig laying bricks. The wall is up to her waist. The sun is going down.",

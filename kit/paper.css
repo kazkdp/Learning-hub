@@ -1,0 +1,91 @@
+/* Learning Hub – the paper look (kit/paper.css). The rules for using it are in RULES.md §3 "The paper look"; every piece
+   is shown in kit/paper-kit.html.
+   Turn it on:  <body data-mode="kid" data-paper="ocean" data-weave="squared">, loaded after kit/ui.css and before the app's own styles.
+   data-paper = the app's colours (sage, ocean, brick, plum, honey, slate), or set the --paper-* colours yourself.
+   data-weave = the kind of paper (linen, squared, smooth).
+   For something of the app's own (a clock, a till, a calculator) use the --paper-* colours, lifts and --paper-dug in the app's
+   file, and write the weave there as url("../../kit/art/paper-linen.webp") at 256px (a picture address can't be passed on in a variable).
+   What never changes is how paper behaves: the light comes from the top left, card has a thick cut edge, things that can be
+   picked up lie on top, things that are empty are cut into the page. */
+[data-paper] {
+  /* the app's own colours: change these */
+  --paper-page: #F6F0E4; --paper-lead: #617359; --paper-lead-edge: #49583F; --paper-lead-ink: #FFF8E8; --paper-card: #EBD9B8; --paper-card-edge: #CDB68C;
+  --paper-tray: #E9DEC8; --paper-ink: #1B2028; --paper-soft: #57606E;
+  /* the same everywhere: what a colour means */
+  --paper-yes: #2E8B57; --paper-look: #D9921A; --paper-pick: #3B76B8; --paper-pencil: #8D7C64;
+  --paper-font: 'Lexend', 'Quicksand', system-ui, sans-serif;
+  /* the light: --lift for card lying on the page, --lift-high for card picked up, --dug for a place cut into it */
+  --paper-shade: 74, 52, 28;
+  --paper-dug: inset 3px 5px 9px rgba(var(--paper-shade), .3), inset -1px -1.5px 0 rgba(255, 252, 240, .85), 0 1px 0 rgba(255, 252, 240, .7);
+  --paper-drop: drop-shadow(0 0 .6px rgba(var(--paper-shade), .5)) drop-shadow(2px 4px 3px rgba(var(--paper-shade), .3));
+  --paper-weave: url("art/paper-linen.webp"); --paper-weave-size: 256px;
+  --lh-font: var(--paper-font);
+}
+/* (worked out on each piece, so every card has the edge of its own colour) */
+[data-paper], .pp-ask, .pp-strip, .pp-key, .pp-card, .pp-name, .pp-sheet, [data-paper] .lh-card, [data-paper] .lh-btn {
+  --paper-lift: inset 0 1.5px 0 rgba(255, 252, 240, .5), 0 2px 0 var(--paper-edge), 2px 5px 5px rgba(var(--paper-shade), .2), 5px 12px 18px -4px rgba(var(--paper-shade), .26);
+  --paper-lift-high: inset 0 1.5px 0 rgba(255, 252, 240, .5), 0 2px 0 var(--paper-edge), 5px 12px 10px rgba(var(--paper-shade), .16), 14px 28px 32px -6px rgba(var(--paper-shade), .36);
+}
+[data-paper], .pp-card, .pp-key, .pp-name, .pp-sheet, [data-paper] .lh-card { --paper-edge: var(--paper-card-edge); }
+.pp-ask, .pp-strip, .pp-key.is-lead, [data-paper] .lh-btn--primary { --paper-edge: var(--paper-lead-edge); }
+body[data-paper] { background: var(--paper-page); color: var(--paper-ink); font-family: var(--paper-font); }
+/* colours: one strong card for the question, one light card for what the child handles, a page that is never white */
+[data-paper="ocean"] { --paper-page: #F3EFE4; --paper-lead: #35607A; --paper-lead-edge: #24475C; --paper-card: #F0DFBF; --paper-card-edge: #CFB98F; --paper-tray: #E5DECD; }
+[data-paper="brick"] { --paper-page: #F7EFE6; --paper-lead: #9A4F3C; --paper-lead-edge: #74382A; --paper-card: #F0DDB9; --paper-card-edge: #D2B988; --paper-tray: #EBDDCB; }
+[data-paper="plum"]  { --paper-page: #F4EFEC; --paper-lead: #6B4F73; --paper-lead-edge: #4F3856; --paper-card: #EBDCC6; --paper-card-edge: #CBB698; --paper-tray: #E5DBD8; --paper-shade: 62, 44, 56; }
+[data-paper="honey"] { --paper-page: #FAF3E1; --paper-lead: #7A5A1E; --paper-lead-edge: #5A4112; --paper-card: #F2D58C; --paper-card-edge: #D0AE59; --paper-tray: #EFE2C2; }
+[data-paper="slate"] { --paper-page: #EFEDE8; --paper-lead: #46505F; --paper-lead-edge: #303845; --paper-card: #E6DAC3; --paper-card-edge: #C6B695; --paper-tray: #DEDBD4; --paper-shade: 48, 46, 48; }
+
+/* the page: the paper shows only faintly behind everything */
+body[data-paper]::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--paper-weave) 0 0 / var(--paper-weave-size); opacity: .4; }
+body[data-weave="squared"]::before { background: linear-gradient(rgba(var(--paper-shade), .16) 1px, transparent 1px) 0 0 / 26px 26px, linear-gradient(90deg, rgba(var(--paper-shade), .16) 1px, transparent 1px) 0 0 / 26px 26px; }
+body[data-weave="smooth"] { --paper-weave: none; }
+
+/* ---------- card ---------- */
+.pp-ask, .pp-card, .pp-name, .pp-key, .pp-tray, .pp-hole, .pp-strip, .pp-sheet { background-image: var(--paper-weave); background-size: var(--paper-weave-size); box-sizing: border-box; }
+.pp-ask, .pp-strip, .pp-key.is-lead { background-color: var(--paper-lead); color: var(--paper-lead-ink); box-shadow: var(--paper-lift); }
+.pp-ask { position: relative; margin: 0; padding: 12px 26px 14px; border-radius: 10px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }   /* the question */
+.pp-ask.points-left::before { content: ""; position: absolute; left: -13px; top: 24px; border: 13px solid transparent; border-right-color: var(--paper-lead); border-left: 0; }   /* the picture is asking */
+.pp-card, .pp-key, .pp-name, .pp-sheet { background-color: var(--paper-card); color: var(--paper-ink); box-shadow: var(--paper-lift); border: 0; font-family: inherit; }
+.pp-key.is-lead { background-color: var(--paper-lead); color: var(--paper-lead-ink); }
+.pp-card { min-height: 60px; padding: 10px 20px; border-radius: 8px; font-size: 1.25rem; font-weight: 600; text-align: left; }   /* a word or answer to pick up */
+.pp-name { display: inline-block; padding: 6px 18px 8px; border-radius: 8px; font-size: 1.2rem; font-weight: 600; line-height: 1.15; white-space: nowrap; }   /* a small name label */
+.pp-sheet { border-radius: 12px; padding: 26px 34px; box-shadow: var(--paper-lift-high); }   /* the start card, the new-kind card */
+button.pp-card, button.pp-key { cursor: pointer; touch-action: manipulation; transition: transform .16s ease, box-shadow .16s ease; }
+/* a key or a button: thick card that goes down when it is pressed */
+.pp-key { min-width: 52px; min-height: 52px; padding: 0 22px 3px; border-radius: 10px; font-size: 1.25rem; font-weight: 600; box-shadow: inset 0 1.5px 0 rgba(255, 252, 240, .6), 0 5px 0 var(--paper-edge), 3px 9px 8px rgba(var(--paper-shade), .26); }
+.pp-key:active, .pp-key.is-down { transform: translateY(4px); box-shadow: inset 0 1.5px 0 rgba(255, 252, 240, .4), 0 1px 0 var(--paper-edge), 1px 2px 3px rgba(var(--paper-shade), .3); }
+
+/* ---------- places cut into the page ---------- */
+.pp-tray, .pp-hole { background-color: var(--paper-tray); box-shadow: var(--paper-dug); }
+.pp-tray { border-radius: 18px; padding: 14px; }   /* where loose pieces lie, or are sorted into */
+.pp-hole { width: 180px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; }   /* one gap, waiting for its piece */
+.pp-empty { border: 2px dashed var(--paper-pencil); border-radius: 8px; background: rgba(255, 253, 248, .4); }   /* pencil: a name still to come */
+.pp-strip { position: relative; border-radius: 8px; }   /* ground for things to stand on */
+.pp-slot { height: 14px; border-radius: 7px; background: rgba(30, 32, 24, .28); box-shadow: inset 2px 3px 4px rgba(20, 22, 16, .5), 0 1px 0 rgba(255, 252, 240, .25); }
+.pp-pin { width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid #83601D; background: radial-gradient(circle at 36% 30%, #F5DFA6 0 8%, #D8AC50 34%, #B4842A 100%); box-shadow: 2px 5px 6px rgba(30, 30, 24, .45); }   /* brass: it slides, or it points at something */
+.pp-path { fill: none; stroke: var(--paper-pencil); stroke-width: 5; stroke-dasharray: 1 11; stroke-linecap: round; }   /* svg: this leads to that */
+
+/* ---------- pieces: a painted picture is loose, never in a white box ---------- */
+.pp-piece { filter: var(--paper-drop); transition: filter .16s ease, transform .16s ease, opacity .3s ease; }
+.pp-piece.is-die { border-radius: 50%; border: 4px solid #FAF3E4; background: var(--paper-page); box-sizing: border-box; }   /* a close-up, cut out round */
+.pp-piece.is-gone, .pp-piece.is-waiting { filter: brightness(0) sepia(1); opacity: .12; }   /* used, or not here yet: only its shape */
+
+/* ---------- what is happening: the same marks in every app ---------- */
+.is-picked:is(.pp-card, .pp-key, .pp-name) { transform: translateY(-3px); box-shadow: var(--paper-lift-high), 0 0 0 3px var(--paper-pick); }
+.is-picked.pp-piece { transform: scale(1.14) rotate(-2deg); }
+.is-right:is(.pp-card, .pp-name, .pp-key) { background-color: #DDE3C4; box-shadow: var(--paper-lift), 0 0 0 3px var(--paper-yes); }
+.is-hint:is(.pp-card, .pp-name, .pp-key) { box-shadow: var(--paper-lift), 0 0 0 4px var(--paper-look); }
+.is-right:is(.pp-hole, .pp-tray) { box-shadow: var(--paper-dug), 0 0 0 3px var(--paper-yes); }
+.is-hint:is(.pp-hole, .pp-tray) { box-shadow: var(--paper-dug), 0 0 0 5px var(--paper-look); }
+.is-off:is(.pp-card, .pp-key, .pp-name) { opacity: .4; box-shadow: none; background-color: var(--paper-tray); }
+:is(.pp-card, .pp-key):focus-visible { outline: 3px solid var(--paper-pick); outline-offset: 3px; }
+@media (hover: hover) { button.pp-card:not([disabled], .is-picked):hover { transform: translateY(-2px); box-shadow: var(--paper-lift-high); } }
+
+/* the hub's own cards and buttons (kit/ui.css) turn to paper too */
+body[data-paper] .lh-card { background: var(--paper-weave) 0 0 / var(--paper-weave-size) var(--paper-card); border: 0; border-radius: 12px; box-shadow: var(--paper-lift); }
+body[data-paper] .lh-btn--primary { background: var(--paper-weave) 0 0 / var(--paper-weave-size) var(--paper-lead); color: var(--paper-lead-ink); border-radius: 10px; box-shadow: var(--paper-lift); }
+body[data-paper] .lh-btn--secondary { --paper-edge: var(--paper-card-edge); background: var(--paper-weave) 0 0 / var(--paper-weave-size) var(--paper-card); border: 0; border-radius: 10px; box-shadow: var(--paper-lift); }
+
+body[data-calm="true"] :is(.pp-card, .pp-key, .pp-piece), html[data-calm="1"] :is(.pp-card, .pp-key, .pp-piece) { transition: none; }
+@media (prefers-reduced-motion: reduce) { .pp-card, .pp-key, .pp-piece { transition: none !important; } }
