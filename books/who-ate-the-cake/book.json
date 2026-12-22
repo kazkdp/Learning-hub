@@ -10,6 +10,7 @@
     {
       "page": 1,
       "image": "art/p01.webp",
+      "layout": "inset-right",
       "audio": "audio/p01.mp3",
       "text": "Gran made a cake. It had pink icing and six red cherries. She put it on the kitchen table.",
       "words": [
@@ -132,6 +133,7 @@
     {
       "page": 2,
       "image": "art/p02.webp",
+      "layout": "corner-right",
       "audio": "audio/p02.mp3",
       "text": "Ben went to get the plates. When he came back, a big bit of cake was gone!",
       "words": [
@@ -242,6 +244,7 @@
     {
       "page": 3,
       "image": "art/p03.webp",
+      "layout": "corner-right",
       "audio": "audio/p03.mp3",
       "text": "\"Who ate the cake?\" said Ben. He got his notebook. He was going to look for clues.",
       "words": [
@@ -352,6 +355,7 @@
     {
       "page": 4,
       "image": "art/p04.webp",
+      "layout": "inset",
       "audio": "audio/p04.mp3",
       "text": "Was it Gran? Gran was in the garden. Her hands were muddy. There was no mud on the cake.",
       "words": [
@@ -474,6 +478,7 @@
     {
       "page": 5,
       "image": "art/p05.webp",
+      "layout": "sky",
       "audio": "audio/p05.mp3",
       "text": "Was it Dot the dog? Dot was asleep in her bed. There were no crumbs on Dot.",
       "words": [
@@ -584,6 +589,7 @@
     {
       "page": 6,
       "image": "art/p06.webp",
+      "layout": "corner-left",
       "audio": "audio/p06.mp3",
       "text": "Was it Tom? Tom does not like cherries. Four cherries were gone. It was not Tom.",
       "words": [
@@ -688,6 +694,7 @@
     {
       "page": 7,
       "image": "art/p07.webp",
+      "layout": "inset-right",
       "audio": "audio/p07.mp3",
       "text": "Then Ben found a clue. There were crumbs on the floor. They went to the back door.",
       "words": [
@@ -798,6 +805,7 @@
     {
       "page": 8,
       "image": "art/p08.webp",
+      "layout": "inset",
       "audio": "audio/p08.mp3",
       "text": "Ben found another clue. There was flour on the step. In the flour were small footprints. Each foot had three long toes.",
       "words": [
@@ -938,6 +946,7 @@
     {
       "page": 9,
       "image": "art/p09.webp",
+      "layout": "inset-right",
       "audio": "audio/p09.mp3",
       "text": "Ben found one more clue. It was soft and white. It was a feather!",
       "words": [
@@ -1030,6 +1039,7 @@
     {
       "page": 10,
       "image": "art/p10.webp",
+      "layout": "inset",
       "audio": "audio/p10.mp3",
       "text": "Three toes. A white feather. Ben looked at his notebook. Now he knew.",
       "words": [
@@ -1116,6 +1126,7 @@
     {
       "page": 11,
       "image": "art/p11.webp",
+      "layout": "inset-right",
       "audio": "audio/p11.mp3",
       "text": "Ben looked in the hen house. There sat Hetty the hen. She had pink icing on her beak.",
       "words": [
@@ -1232,6 +1243,7 @@
     {
       "page": 12,
       "image": "art/p12.webp",
+      "layout": "centre",
       "audio": "audio/p12.mp3",
       "text": "Gran laughed. She cut the rest of the cake. Hetty did not get any more. She had already had hers.",
       "words": [

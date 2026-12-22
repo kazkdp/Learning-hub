@@ -20,6 +20,20 @@
     "Wet leaves can make the rails slippery. Some trains drop a little sand in front of their wheels. The sand helps the wheels to grip.",
     "So a train does not need a steering wheel. The shape of its wheels does the steering. Next time you are on a train, think of the wheels under your feet."
   ],
+  "layouts": [
+    "right",
+    "centre",
+    "left",
+    "right",
+    "sky",
+    "sky",
+    "sky",
+    "right",
+    "centre",
+    "centre",
+    "left",
+    "right"
+  ],
   "easyPages": [
     "A train has no steering wheel. So how does it stay on the track?",
     "The track has two steel rails. They are always the same distance apart.",

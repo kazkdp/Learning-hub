@@ -10,6 +10,7 @@
     {
       "page": 1,
       "image": "art/p01.webp",
+      "layout": "right",
       "audio": "audio/p01.mp3",
       "text": "A train has no steering wheel. The driver can make it go faster or slower, but cannot turn it left or right. So how does it stay on the track?",
       "words": [
@@ -288,6 +289,7 @@
     {
       "page": 2,
       "image": "art/p02.webp",
+      "layout": "centre",
       "audio": "audio/p02.mp3",
       "text": "First, look at the track. It has two long steel rails. They are always the same distance apart. Strong bars called sleepers hold them in place.",
       "words": [
@@ -536,6 +538,7 @@
     {
       "page": 3,
       "image": "art/p03.webp",
+      "layout": "left",
       "audio": "audio/p03.mp3",
       "text": "Now look at a wheel. It is steel too, and it is not quite flat. One side is a little bigger than the other, like a slice from a cone.",
       "words": [
@@ -802,6 +805,7 @@
     {
       "page": 4,
       "image": "art/p04.webp",
+      "layout": "right",
       "audio": "audio/p04.mp3",
       "text": "Two wheels are joined by a thick bar called an axle. They always turn together. The big sides of the wheels are on the inside.",
       "words": [
@@ -1020,6 +1024,7 @@
     {
       "page": 5,
       "image": "art/p05.webp",
+      "layout": "sky",
       "audio": "audio/p05.mp3",
       "text": "On a straight track, the two wheels sit in the middle. The train rolls along smoothly.",
       "words": [
@@ -1190,6 +1195,7 @@
     {
       "page": 6,
       "image": "art/p06.webp",
+      "layout": "sky",
       "audio": "audio/p06.mp3",
       "text": "On a bend, the train slides a tiny bit towards the outside. Now the outside wheel rolls on its bigger part. The inside wheel rolls on its smaller part.",
       "words": [
@@ -1480,6 +1486,7 @@
     {
       "page": 7,
       "image": "art/p07.webp",
+      "layout": "sky",
       "audio": "audio/p07.mp3",
       "text": "A bigger wheel goes further in one turn. So the outside wheel goes further than the inside wheel. That steers the train round the bend, all by itself!",
       "words": [
@@ -1716,6 +1723,7 @@
     {
       "page": 8,
       "image": "art/p08.webp",
+      "layout": "right",
       "audio": "audio/p08.mp3",
       "text": "You can try this. Tape two paper cups together at their wide ends. Roll them down two long sticks. They steer themselves back to the middle.",
       "words": [
@@ -1964,6 +1972,7 @@
     {
       "page": 9,
       "image": "art/p09.webp",
+      "layout": "centre",
       "audio": "audio/p09.mp3",
       "text": "Each wheel also has a rim on the inside, called a flange. If the train moves too far, the flange stops the wheel from slipping off the rail.",
       "words": [
@@ -2224,6 +2233,7 @@
     {
       "page": 10,
       "image": "art/p10.webp",
+      "layout": "centre",
       "audio": "audio/p10.mp3",
       "text": "What if a train has to change to another track? Then part of the rail moves. These moving rails are called points. They guide the wheels the new way.",
       "words": [
@@ -2478,6 +2488,7 @@
     {
       "page": 11,
       "image": "art/p11.webp",
+      "layout": "left",
       "audio": "audio/p11.mp3",
       "text": "Wet leaves can make the rails slippery. Some trains drop a little sand in front of their wheels. The sand helps the wheels to grip.",
       "words": [
@@ -2720,6 +2731,7 @@
     {
       "page": 12,
       "image": "art/p12.webp",
+      "layout": "right",
       "audio": "audio/p12.mp3",
       "text": "So a train does not need a steering wheel. The shape of its wheels does the steering. Next time you are on a train, think of the wheels under your feet.",
       "words": [

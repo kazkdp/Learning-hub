@@ -31,7 +31,8 @@ books/
 1. Create `books/<slug>/` with `book.json`, `cover.webp`, `art/p01.webp`…`pNN.webp`, and `audio/p01.mp3`…`pNN.mp3`.
 2. Add any new single-word clips to `books/_words/audio/` and register them in `books/_words/words-map.json`.
 3. Append one entry to `books/catalog.json`.
-4. **Never edit `library/index.html`, `library/reader.html`, `index.html`, or `list.txt` to add a book.**
+4. Every page has a layout, chosen in `story.json` and written into `book.json` by the tool. The names are in `HOW-TO-MAKE-A-BOOK.md`.
+5. **Never edit anything in `library/`, `index.html`, or `list.txt` to add a book.**
 
 ### Small files (`node tools/check-library.mjs` refuses anything bigger)
 
@@ -48,7 +49,7 @@ books/
 
 ## 2. Strict Visual & Prose Rules (SEND & Autism Design)
 
-1. **Never bake text into illustrations.** Every `art/p01.webp`…`pNN.webp` file must be a clean, uncluttered, text-free illustration. Story prose always renders on the book's own paper beside (or, on an upright screen, under) the picture, so font size, line spacing, Reading Ruler, and word-tap phonics work reliably on every screen.
+1. **Never bake text into illustrations.** Every `art/p01.webp`…`pNN.webp` is a clean picture with no words in it. The reader prints the words itself, as real word buttons, so letter size, spacing, the Reading Ruler and word taps work on every screen. A child can see a book two ways and switch at any time without losing the page: **Picture view**, the words in the quiet part of the painting, and **Classic view**, picture and words apart. In both, the words never cover a face, an action or a clue, and always stand out clearly.
 2. **Upfront predictability (`RULES.md` §3).** Always display the exact page position (`Page 1 of N`) from the first page. Never add surprise scored quizzes, timers, countdowns, or UK year-group badges (`EYFS`, `Year 1`, etc.) on the child's Library shelf or reader screen.
 3. **Literal-first, concrete British English.** Use UK spelling (*colour*, *favourite*, *mum*, *lorry*, *biscuit*), concrete literal descriptions, and calm, predictable sentence structures matched explicitly to one UK curriculum band (`eyfs`, `y1` … `y6`).
 4. **Default = Read Myself (NO Echo Mode).** Every page opens calm and silent so the child reads at their own pace.
@@ -118,6 +119,7 @@ books/
     {
       "page": 1,
       "image": "art/p01.webp",
+      "layout": "right",
       "audio": "audio/p01.mp3",
       "text": "Full sentence text.",
       "words": [
@@ -129,6 +131,7 @@ books/
 ```
 - `pages[i].page`: 1-based sequential integer (`1..pageCount`).
 - `pages[i].image`: path relative to `books/<slug>/` (e.g. `art/p01.webp`).
+- `pages[i].layout`: how Picture view sets the page: `left`, `right`, `inset`, `inset-right`, `corner-left`, `corner-right`, `centre`, `sky` or `classic`. On every page or on none; a book with none opens in Classic view.
 - `pages[i].audio`: path relative to `books/<slug>/` (e.g. `audio/p01.mp3`).
 - `pages[i].words[]`:
   - `t`: display token including punctuation (e.g. `"rocket."`).

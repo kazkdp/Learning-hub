@@ -1,0 +1,122 @@
+/* Picture view (library/reader.html): each opening of a book is one painting, with the words in its quiet part.
+   A page names its layout in book.json; everything about how that looks is here, for every book.
+
+   One book can change small things in book-styles/<slug>.css by setting the variables below on one page, such as
+     #book[data-view="picture"][data-book="slug"] .spread[data-page="7"][data-layout="sky"] { --focus: 50% 76%; }
+     --x --y --w --h  where the picture sits     --fit --focus  how it fills that space      --fade  its soft edges
+     --copy-w --copy-h --copy-y  the space for words     --paper --ink --text  the colours
+   Sizes are hundredths of the opening. Such a file never touches Classic view, the reading order or the buttons. */
+
+@font-face { font-family: Literata; font-style: normal; font-weight: 200 900; src: url(fonts/Literata.woff2) format('woff2'); font-display: swap; }
+
+/* ---- the table the book lies on ---- */
+#reader[data-view="picture"] {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.58' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23p)' opacity='.31' d='M0 0H170V170H0z'/%3E%3C/svg%3E");
+  position: relative; background: radial-gradient(ellipse at 40% 27%, #3D6862, #204841 78%, #173933);
+}
+#reader[data-view="picture"]::before { content: ''; position: absolute; inset: 0; background: var(--grain); opacity: .38; pointer-events: none; }
+#reader[data-view="picture"] #desk, #reader[data-view="picture"] #bar { position: relative; }
+#reader[data-view="picture"].low #bar { position: absolute; }
+#reader[data-view="picture"] #bar { color: #FFFAEC; }
+#reader[data-view="picture"] #bar .where { color: inherit; }
+#reader[data-view="picture"] #bar button { background: none; box-shadow: none; color: inherit; }
+#reader[data-view="picture"] #bar .prev, #reader[data-view="picture"] #bar .next { width: 56px; height: 56px; border: 2px solid #FFFFFF99; border-radius: 50%; }
+#reader[data-view="picture"] #bar .say { background: #FFFAEC; color: #164640; box-shadow: 0 3px 0 #132F2C70; }
+#reader[data-view="picture"] #bar .say[aria-pressed="true"] { background: #FFDA87; }
+#reader[data-view="picture"] #bar :focus-visible { outline-color: #FFDA87; }
+#reader[data-view="picture"].upright #bar { justify-items: center; }
+#reader[data-view="picture"].upright #bar .say { width: 100%; }
+#reader[data-view="picture"] .board { box-shadow: 0 20px 32px -10px #001C18AD, 0 2px 5px #001F1988, inset 0 1px 2px #FFFFFF6B; }
+
+/* ---- paper and ink ---- */
+#book[data-view="picture"] { --paper: #FBF1DE; --ink: #6B3F28; }
+#book[data-view="picture"].cloth-clay { --ink: #8A3329; }
+#book[data-view="picture"].cloth-blue { --ink: #22506F; }
+#book[data-view="picture"].cloth-sage { --ink: #345A41; }
+#book[data-view="picture"].cloth-gold { --ink: #74500F; }
+#book[data-view="picture"].cloth-teal { --ink: #1B565E; }
+#book[data-view="picture"].cloth-lavender { --ink: #594383; }
+#book[data-view="picture"][data-letters="story"] .sheet :is(h1, h2) { font-family: Literata, Georgia, serif; letter-spacing: -.02em; color: var(--ink); }
+
+.painted.pg::after { content: none; }
+.painted.open { width: 100% !important; border-radius: 6px; }
+.spread {
+  position: absolute; top: 0; left: 0; height: 100%; width: calc(var(--p) * 200); overflow: hidden; isolation: isolate;
+  background: var(--paper); color: var(--text, color-mix(in srgb, var(--ink) 52%, #201A19)); font-size: var(--size);
+}
+.half-r > .spread { left: -100%; }
+.probe { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+/* the paper's grain, then the fold in the middle and the shade at the edges */
+.spread::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--grain); mix-blend-mode: multiply; opacity: .46; }
+.spread::after {
+  content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; box-shadow: inset 0 0 0 1px #6D532D1A;
+  background: linear-gradient(90deg, #926D3821, #0000 1%, #0000 43%, #6C452308 47%, #52331420 49%, #281E1142 49.92%, #FFFBEB38 50.13%, #63462023 50.65%, #71482007 54%, #0000 57%, #0000 99%, #5E3F2219), linear-gradient(#61491F10, #0000 2%, #0000 98.5%, #6D4F2C11);
+}
+
+.scene {
+  position: absolute; left: var(--x, 0); top: var(--y, 0); width: var(--w, 100%); height: var(--h, 100%); max-width: none;
+  object-fit: var(--fit, cover); object-position: var(--focus, 50% 50%); pointer-events: none; user-select: none;
+  -webkit-mask-image: var(--fade, none); -webkit-mask-composite: source-in; mask-image: var(--fade, none); mask-composite: intersect;
+}
+.copy { position: absolute; z-index: 2; top: var(--copy-y); width: var(--copy-w); height: var(--copy-h); display: flex; flex-direction: column; justify-content: center; line-height: 1.46; text-wrap: pretty; }
+.copy p { margin: 0; }
+.copy p + p { margin-top: .36em; }
+.copy .who { margin-right: .35em; color: var(--ink); font-weight: 700; }
+.copy .lead { font-weight: 735; font-size: 1.32em; line-height: 1.24; color: var(--ink); text-wrap: balance; }
+.copy .lead + p { margin-top: .6em; }
+[data-letters="story"] .copy { font-family: Literata, Georgia, serif; font-weight: 475; letter-spacing: -.012em; word-spacing: .014em; }
+html[data-spacious="1"] .copy { letter-spacing: .055em; word-spacing: .2em; line-height: 1.8; }
+html[data-spacious="1"] .copy .lead { line-height: 1.5; letter-spacing: .03em; }
+
+#book .copy .word-btn { padding: 0 !important; margin: 0 !important; border-radius: .16em; font: inherit; letter-spacing: inherit; line-height: inherit; white-space: nowrap; }
+#book .copy .word-btn:hover { background: #F1C56052 !important; }
+#book .copy .word-btn.is-active { background: #FFDB74 !important; box-shadow: 0 0 0 .07em #FFDB74; color: #192E2C; }
+#book .copy .word-btn.is-help { background: #D0E5DA !important; box-shadow: 0 0 0 .07em #D0E5DA; color: #192E2C; }
+.copy .ruler { left: -2%; right: -2%; z-index: -1; }
+
+.sprig { display: flex; align-items: center; gap: .4em; margin-bottom: .6em; color: var(--ink); }
+.sprig svg { width: 1.5em; height: 1em; fill: currentColor; stroke: currentColor; stroke-width: 1.2; }
+.sprig::after { content: ''; width: 2.8em; height: 1px; background: currentColor; opacity: .48; }
+.folio { position: absolute; z-index: 2; bottom: 4.8%; display: flex; align-items: center; gap: .65em; font: italic calc(var(--p) * 3) Literata, Georgia, serif; color: var(--ink); }
+.folio::before, .folio::after { content: ''; width: 1.9em; height: 1px; background: currentColor; opacity: .43; }
+
+
+.low .folio { display: none; }
+
+/* ---- the layouts, on a wide screen ---- */
+.spread[data-format="wide"] { --copy-y: 5%; --copy-h: 85%; }
+
+/* left, right: a large picture on that side, melting into the page of words */
+[data-format="wide"][data-layout="left"] { --w: 71.7%; --copy-w: 35%; --fade: linear-gradient(-90deg, #0000, #0001 5%, #0005 15%, #000D 24%, #000 31%); }
+[data-format="wide"][data-layout="right"] { --w: 71.7%; --x: 28.3%; --copy-w: 35%; --fade: linear-gradient(90deg, #0000, #0001 5%, #0005 15%, #000D 24%, #000 31%); }
+/* inset: a smaller picture with paper all round it */
+[data-format="wide"]:is([data-layout="inset"], [data-layout="inset-right"]) { --w: 56%; --h: 76%; --y: 12%; --x: 1.4%; --fit: contain; --copy-w: 38.8%; --fade: linear-gradient(90deg, #0000, #000 13%, #000 87%, #0000), linear-gradient(#0000, #000 12%, #000 88%, #0000); }
+[data-format="wide"][data-layout="inset-right"] { --x: 42.6%; }
+[data-format="wide"]:is([data-layout="left"], [data-layout="inset"]) :is(.copy, .folio) { right: 4%; }
+[data-format="wide"]:is([data-layout="right"], [data-layout="inset-right"]) :is(.copy, .folio) { left: 5%; }
+/* corner: a big picture, with the words in the clear corner above */
+[data-format="wide"][data-layout="corner-left"] { --w: 81%; --focus: 50% 30%; --copy-w: 40%; --copy-y: 4%; --copy-h: 38%; --fade: linear-gradient(-90deg, #0000, #000 23%); }
+[data-format="wide"][data-layout="corner-right"] { --w: 81%; --x: 19%; --focus: 50% 30%; --copy-w: 40%; --copy-y: 4%; --copy-h: 38%; --fade: linear-gradient(90deg, #0000, #000 23%); }
+[data-format="wide"][data-layout="corner-left"] .copy { right: 4%; }
+[data-format="wide"][data-layout="corner-right"] .copy { left: 5%; }
+/* centre: the picture in the middle, a few words on each side */
+[data-format="wide"][data-layout="centre"] { --w: 64%; --x: 18%; --copy-w: 22.5%; --copy-h: 86%; --copy-x: 3.7%; --fade: linear-gradient(90deg, #0000, #000 18%, #000 82%, #0000); }
+/* sky: a wide scene with the words above it */
+[data-format="wide"][data-layout="sky"] { --w: 71.7%; --x: 14.15%; --y: 10%; --copy-w: 42%; --copy-y: 2%; --copy-h: 21%; --copy-x: 4%; --fade: linear-gradient(90deg, #0000, #000 15%, #000 85%, #0000), linear-gradient(0deg, #000 70%, #0000 95%); }
+[data-format="wide"]:is([data-layout="centre"], [data-layout="sky"]) .copy { text-align: center; text-wrap: balance; }
+[data-format="wide"]:is([data-layout="centre"], [data-layout="sky"]) .a { left: var(--copy-x); }
+[data-format="wide"]:is([data-layout="centre"], [data-layout="sky"]) .b { right: var(--copy-x); }
+[data-format="wide"]:is([data-layout="corner-left"], [data-layout="corner-right"], [data-layout="centre"], [data-layout="sky"]) .lead { font-size: 1.22em; line-height: 1.18; }
+[data-format="wide"]:is([data-layout="corner-left"], [data-layout="corner-right"], [data-layout="sky"]) .copy { line-height: 1.34; }
+[data-format="wide"]:is([data-layout="corner-left"], [data-layout="corner-right"], [data-layout="sky"]) p + p { margin-top: .22em; }
+/* classic: the picture on its own page, the words on theirs */
+[data-format="wide"][data-layout="classic"] { --w: 50%; --focus: 54% 50%; --copy-w: 40%; }
+[data-format="wide"][data-layout="classic"] .copy { left: 55%; }
+
+/* ---- an upright screen: one page, the words under the picture ---- */
+.spread[data-format="upright"] { width: calc(var(--p) * 100); display: flex; flex-direction: column; }
+[data-format="upright"] .scene { position: static; flex: none; width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: 58%; object-fit: cover; object-position: 50% 50%; -webkit-mask-image: linear-gradient(#000 86%, #0000); mask-image: linear-gradient(#000 86%, #0000); }
+.spread[data-format="upright"]::after { background: linear-gradient(90deg, #64492C38, #0000 5%, #0000 98%, #634F3218); }
+[data-format="upright"] .copy { position: relative; top: auto; flex: 1; min-height: 0; width: auto; height: auto; margin: 0 7.5% calc(var(--p) * 9); }
+[data-format="upright"] .lead { font-size: 1.24em; }
+[data-format="upright"] .foot { z-index: 2; justify-content: center; }
