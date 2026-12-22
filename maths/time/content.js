@@ -312,9 +312,10 @@
         const W = pick([['party', 'The party starts'], ['film', 'The film starts'], ['swim', 'Swimming starts'], ['train', 'The train comes'], ['bus', 'The bus comes']]);
         let a, m;
         if (step === 0) { a = H(1 + rand(8)); m = 60 * (1 + rand(4)); } else if (step === 1) { a = H(1 + rand(7), pick([0, 30])); m = pick([30, 90, 150]); } else if (step === 2) { a = H(1 + rand(9), pick([10, 20, 30, 40, 50])); m = 60 - a % 60; } else { a = H(1 + rand(7), pick([0, 15, 30])); m = pick([30, 45, 60, 90]); }
-        const b = a + m, ask = `It is ${T(a)}. ${W[1]} at ${T(b)}. How long until then?`, yes = `${dur(m)} to wait.`;
+        const b = a + m, ask = `It is ${T(a)}. ${W[1]} at ${T(b)}. How long until then?`, yes = `${dur(m)} to wait.`, gap = step === 0 ? [m + 60, m - 60, m + 120] : step === 2 ? [m + 10, m - 10, m + 20] : [m + 30, m - 30, m + 60];
+        const then = { opts: opts(m, gap.filter((x) => x > 0).slice(0, 2), (v) => txt(dur(v))) };
         if (step === 3 && turn % 3 !== 0) return pickIt({ key: a + '-' + m, ask, look: `<span class="fromto">${dig(a)}<i>→</i>${dig(b)}${A.icon(W[0])}</span>`, opts: opts(m, some([m + 30, m - 15, m + 15, m + 60, m * 2].filter((x, i, l) => x > 0 && x !== m && l.indexOf(x) === i), 2), (v) => txt(dur(v))), tip: 'Count on to the next hour first.', yes });
-        return { kind: 'hops', key: a + '-' + m, a, b, pic: W[0], ask, hops: step === 0 ? [60] : step === 1 ? [60, 30] : step === 2 ? [10, 30] : [60, 15], tip: step === 0 ? 'Each hop is one hour.' : 'Big hops first, then small hops.', yes };
+        return { kind: 'hops', key: a + '-' + m, a, b, pic: W[0], ask, then, hops: step === 0 ? [60] : step === 1 ? [60, 30] : step === 2 ? [10, 30] : [60, 15], tip: step === 0 ? 'Each hop is one hour.' : 'Big hops first, then small hops.', yes };
       }
     },
     {

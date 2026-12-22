@@ -156,7 +156,7 @@
     .prow:has(.clock) ~ .prow .pcard { min-height: min(28cqh, 110px); } .pcard.sel { box-shadow: 0 0 0 5px #E9C46A, var(--lift2); translate: 0 -4px; } .pcard.joined { opacity: 1; cursor: default; color: var(--ink); } .pcard.j0 { background: #E3EFE3; box-shadow: 0 0 0 4px #82A587; } .pcard.j1 { background: #FBEBC8; box-shadow: 0 0 0 4px #E0A93C; } .pcard.j2 { background: #ECE3F2; box-shadow: 0 0 0 4px #9A7DA8; }
 
     /* ---------- the hopping line, the hands ---------- */
-    .hopbox { position: relative; width: fit-content; max-width: 100%; } .hopsvg { display: block; max-width: 100%; height: auto; overflow: visible; font-family: var(--f); } .mover { position: absolute; width: 62px; height: 62px; margin: -56px 0 0 -31px; z-index: 2; transition: left .55s cubic-bezier(.4,.1,.4,1), top .3s; } .mover .ic, .goal .ic { width: 100%; height: 100%; display: block; } .goal { position: absolute; width: 58px; height: 58px; margin: 48px 0 0 -29px; }
+    .hopbox { position: relative; width: fit-content; max-width: 100%; } .hopsvg { display: block; max-width: 100%; height: auto; overflow: visible; font-family: var(--f); } .mover { position: absolute; width: 88px; height: 88px; margin: -80px 0 0 -44px; z-index: 2; transition: left .55s cubic-bezier(.4,.1,.4,1), top .3s; } .mover .ic, .goal .ic { width: 100%; height: 100%; display: block; } .goal { position: absolute; width: 72px; height: 72px; margin: 50px 0 0 -36px; }
     .gone-by { position: absolute; left: 0; right: 0; top: -4px; margin: 0; text-align: center; font-size: clamp(20px, 3.6vh, 28px); min-height: 34px; } .gone-by b { background: #FBE3DA; color: #8E3A26; padding: 4px 18px; border-radius: 12px; box-shadow: var(--lift); } .hopbox.ok .gone-by b { background: #DDEEDF; color: var(--go-d); }
     .handbox { height: 100%; display: flex; align-items: center; justify-content: center; gap: 5cqw; } .handbox .clock { height: min(100cqh, 400px); width: auto; max-width: 62cqw; touch-action: none; cursor: grab; overflow: visible; } .handbox .dig { font-size: min(26cqh, 10cqw, 90px); }
     .duo { display: flex; align-items: center; gap: 8px; } .duo span { min-width: 72px; text-align: center; font-size: 18px; } .dh .tool { background: #FBE3DA; color: var(--hour); } .dh span { color: var(--hour); } .dm .tool { background: #DFEAF5; } .dm .tool, .dm span { color: var(--min); }
@@ -173,7 +173,9 @@
     .gp-title { font-weight: 700; font-size: 19px; margin: 0 0 6px; } .gp-status { margin: 0 0 6px; font-weight: 600; } .gp-note { margin: 6px 0; font-size: 15px; color: #56606e; line-height: 1.4; } .gp-label { margin: 14px 0 6px; font-weight: 700; } .gp-row { display: flex; flex-wrap: wrap; gap: 8px; } .gp-btn { min-height: 44px; padding: 8px 14px; border: 2px solid #dbe4ea; border-radius: 12px; background: #f6f8fa; font: 600 15px/1.2 var(--f); cursor: pointer; color: #26324b; } .gp-btn.active { background: #dcefe3; border-color: #8fc4a3; } .gp-btn.armed { background: #fbe7b4; border-color: #e0a93c; } .gp-skills { margin: 0; padding-left: 1.2em; } .gp-skills li { margin: 3px 0; }
 
     /* ---------- smaller screens ---------- */
+    @media (max-width: 860px) and (orientation: portrait) { .veh { display: none; } .stopbox { flex-direction: column; } }
     @media (max-width: 700px) {
+      .pairs .pcard .clock { width: 25cqw; height: auto; } .pairs .pcard .dig { font-size: 5cqw; } .pairs .pcard { padding: 6px 2px; } .hourbar { width: 74cqw; }
       .opt { min-width: 92px; padding: 8px 10px; flex: 0 1 auto; } .answers { gap: 10px; padding-left: 10px; padding-right: 10px; } .opt .win, [data-n="3"] .opt .win, .scene:not(:empty):not(.slim) ~ .answers .opt .win { width: min(40vw, 190px); } .opt .dig { font-size: clamp(26px, 7.4vw, 34px); }
       .scene:empty ~ .answers .opt .ic, .slim ~ .answers .opt .ic { width: 30vw; height: 30vw; } .pegcard .ic { width: 58px; height: 58px; } .pegcard { min-width: 84px; } .opt .disc, .opt .clock { width: 36vw; height: 36vw; }
       .stopbox { flex-direction: column; } .stopbox .win.big, .look .win.big { max-width: 80cqw; height: auto; width: 74cqw; } .look:has(.win.big) { flex-direction: column; } .veh { display: none; } .stopbox .big .dig { font-size: 20cqw; } .handbox { flex-direction: column; } .handbox .clock { max-width: 84cqw; height: auto; width: min(84cqw, 70cqh); }
@@ -269,15 +271,15 @@
   <script src="../kit/store.js?v=5"></script>
   <script src="../kit/stars.js"></script>
   <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
-  <script src="../kit/hub-core.js?v=6"></script>
+  <script src="../kit/hub-core.js?v=7"></script>
   <script src="../kit/kit.js?v=23"></script>
-  <script src="../kit/curriculum.js?v=26"></script>
+  <script src="../kit/curriculum.js?v=29"></script>
   <script src="../kit/guard.js?v=1"></script>
   <script src="../kit/ladder.js?v=7"></script>
   <script src="../kit/coach.js?v=7"></script>
-  <script src="time/art.js?v=1"></script>
-  <script src="time/content.js?v=3"></script>
-  <script src="time/plays.js?v=1"></script>
+  <script src="time/art.js?v=2"></script>
+  <script src="time/content.js?v=4"></script>
+  <script src="time/plays.js?v=2"></script>
   <script src="time/game.js?v=6"></script>
 </body>
 </html>

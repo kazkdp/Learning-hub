@@ -332,26 +332,31 @@
       const box = el('hopbox', `<svg class="hopsvg" viewBox="0 0 ${W} 262" width="${W}" height="262">${s}${q.free ? '' : flag(q.b, C.T(q.b), '#4E7E5C')}<g data-k="arcs"></g></svg><div class="mover">${A.icon('frog')}</div><div class="goal">${A.icon(q.pic)}</div><p class="gone-by"></p>`);
       ctx.scene.appendChild(box); ctx.scene.classList.add('tall');
       const arcs = box.querySelector('[data-k="arcs"]'), mover = box.querySelector('.mover'), goal = box.querySelector('.goal'), by = box.querySelector('.gone-by'), svg = box.querySelector('svg');
-      let t = q.a, over = false; const row = el('row');
+      let t = q.a, over = false, ask = null; const row = el('row');
       const bs = q.hops.map((h) => { const b = btn('tool hop', (q.back ? '← ' : '') + C.dur(h) + (q.back ? '' : ' →')); b.addEventListener('click', () => { if (over || !ctx.awake()) return; if (!hop(h)) { if (ctx.tap('hop' + h)) { wobble(b); ctx.miss('hop' + h); } } else { ctx.touch(); } }); row.appendChild(b); return b; });
       const undo = q.free ? btn('tool rnd', '↺', 'Start again') : null, done = q.free ? btn('tool go', '✓ Done') : null;
       if (q.free) { row.append(undo, done); undo.addEventListener('click', () => { if (over || !ctx.awake()) return; t = q.a; arcs.innerHTML = ''; place(); }); done.addEventListener('click', () => { if (over || !ctx.tap('done')) return; if (t === q.b) finish(); else { wobble(box); ctx.miss('done'); } }); }
       ctx.answers.appendChild(row);
-      function place() { const k = svg.getBoundingClientRect().width / W || 1; mover.style.left = (x(t) * k) + 'px'; mover.style.top = (Y * k) + 'px'; goal.style.left = (q.free && !q.back ? x(q.a) : x(q.back ? q.a : q.b)) * k + 'px'; goal.style.top = (Y * k) + 'px'; const g = Math.abs(t - q.a); by.innerHTML = g ? `<b>${C.dur(g)}</b>` : ''; }
+      function place() { const k = svg.getBoundingClientRect().width / W || 1; mover.style.left = (x(t) * k) + 'px'; mover.style.top = (Y * k) + 'px'; goal.style.left = (q.free && !q.back ? x(q.a) : x(q.back ? q.a : q.b)) * k + 'px'; goal.style.top = (Y * k) + 'px'; const g = Math.abs(t - q.a); by.innerHTML = g && (q.free || over && !ask) ? `<b>${C.dur(g)}</b>` : ''; }
       function hop(h) {
         const to = t + dir * h; if (q.free ? to < lo || to > hi : (q.b - to) * dir < 0) return false;
         const a = x(t), b = x(to), m = (a + b) / 2, hgt = Math.min(62, 26 + Math.abs(b - a) * .28);
-        arcs.insertAdjacentHTML('beforeend', `<path d="M${a} ${Y}Q${m} ${Y - hgt * 2} ${b} ${Y}" fill="none" stroke="#D4634A" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/>`);
-        t = to; place(); ctx.tick(); if (!q.free && t === q.b) finish(); return true;
+        arcs.insertAdjacentHTML('beforeend', `<path d="M${a} ${Y}Q${m} ${Y - hgt * 2} ${b} ${Y}" fill="none" stroke="#D4634A" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/><text x="${m}" y="${Y - hgt - 9}" text-anchor="middle" font-size="16" font-weight="700" fill="#8E3A26">${b - a > 0 && b - a < 84 || a - b > 0 && a - b < 84 ? h : C.dur(h)}</text>`);
+        t = to; place(); ctx.tick(); if (!q.free && t === q.b) reached(); return true;
       }
       function finish() { over = true; box.classList.add('ok'); ctx.later(() => ctx.win(), 500); }
+      // At the flag: now he counts his hops and says how long it was
+      function reached() {
+        over = true; row.remove(); box.classList.add('there');
+        ctx.later(() => { ask = choices(q.then, ctx, () => { ask = null; place(); box.classList.add('ok'); ctx.win(); }); }, 450);
+      }
       place();
       const nextHop = () => { const rest = Math.abs(q.b - t); return q.hops.slice().sort((a, b) => b - a).find((h) => h <= rest); };
       const btnFor = () => (t !== q.b && (q.b - t) * dir > 0 && nextHop() ? bs[q.hops.indexOf(nextHop())] : t === q.b ? done : undo);
       return {
-        resize: place, help() { bs.concat(undo || [], done || []).forEach((b) => glow(b, false)); glow(btnFor()); },
-        solve() { if ((q.b - t) * dir < 0) { t = q.a; arcs.innerHTML = ''; } const go = () => { if (over) return; if (t === q.b) { finish(); return; } hop(nextHop()); ctx.later(go, 650); }; go(); },
-        async demo(d) { await d.say(q.tip); while (t !== q.b) { const h = nextHop(), b = bs[q.hops.indexOf(h)]; await d.go(b); await d.press(); hop(h); await d.wait(650); } if (done) { await d.go(done); await d.press(); finish(); } await d.wait(600); }
+        resize: place, help(n) { if (ask) { ask.help(n); return; } bs.concat(undo || [], done || []).forEach((b) => glow(b, false)); glow(btnFor()); },
+        solve() { if ((q.b - t) * dir < 0) { t = q.a; arcs.innerHTML = ''; } const go = () => { if (ask) { ask.solve(); return; } if (over) { ctx.later(go, 200); return; } if (t === q.b) { finish(); return; } hop(nextHop()); ctx.later(go, 650); }; go(); },
+        async demo(d) { await d.say(q.tip); while (t !== q.b) { const h = nextHop(), b = bs[q.hops.indexOf(h)]; await d.go(b); await d.press(); hop(h); await d.wait(650); } if (done) { await d.go(done); await d.press(); finish(); } else if (ask) { await d.say('Now count the hops. ' + q.yes); await ask.demo(d); } await d.wait(600); }
       };
     },
 
