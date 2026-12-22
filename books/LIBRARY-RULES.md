@@ -42,7 +42,7 @@ books/
 | Word recording | the same | 40 KB |
 | Whole book | | 4 MB (most are about 1.5) |
 
-`tools/bake-book.py` does all of this. The big PNGs stay in `raw/`, on the maker's computer, and never go into git.
+`tools/bake-book.py` does all of this. The big PNGs stay in the book's raw folder, on the maker's computer, and never go into git.
 
 ---
 
