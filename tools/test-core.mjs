@@ -2895,5 +2895,65 @@ test('HubCore Guided Session Runner handles library/reader.html href, minutes, l
   assert.equal(HubCore.checkPlanAccess(ticked.plan, 'maths/addition.html', today).locked, false);
 });
 
+/* =========================================================================
+   MY BODY'S ROUTE: one program, one path in school-year order (RULES.md §9)
+   ========================================================================= */
+const BodyRoute = require('../science/human-body/route.js');
+const step = { steps: [{}, {}] };
+const bodyChapters = {
+  outside: { STAGES: [{ id: 'big', band: 'eyfs', ...step }, { id: 'face', band: 'y1', ...step }, { id: 'sides', band: 'y2', ...step }] },
+  breathing: { STAGES: [{ id: 'air', band: 'y2', ...step }, { id: 'where', band: 'y6', ...step }, { id: 'gases', band: 'y7', ...step }] },
+  bones: { STAGES: [{ id: 'feel', band: 'y3', ...step }, { id: 'names', band: 'y3', ...step }] }
+};
+const bodyDay = '2026-12-21';
+const bodyKey = (ch) => 'progress:science/human-body/' + ch + '.html';
+// Finish everything that is open in the chapter the route chose; returns "chapter first-last".
+function playOpenPart(settings, go) {
+  const all = bodyChapters[go.ch].STAGES, d = BodyRoute.savedOf(settings, go.ch);
+  const floor = BodyRoute.floorOf((settings[BodyRoute.SETTING] || {}).startAt);
+  const n = BodyRoute.openCount(all, d, BodyRoute.openYear(bodyChapters, settings, go.ch), floor);
+  const given = BodyRoute.toLadder(all, n, d, floor, bodyDay);
+  const from = given ? all.findIndex((s) => s.id === given.sid) : 0;
+  assert.equal(from, go.stage, 'the ladder starts where the route says');
+  const end = { ...(given || { v: 4, seen: [], mem: {} }), sid: all[n - 1].id, level: n, expert: true, expertAt: bodyDay };
+  settings[bodyKey(go.ch)] = { data: BodyRoute.fromLadder(all, n, end, floor, bodyDay) };
+  settings[BodyRoute.SETTING] = { ...settings[BodyRoute.SETTING], last: go.ch };
+  return go.ch + ' ' + (from + 1) + '-' + n;
+}
+function walkRoute(settings) {
+  const path = [];
+  for (let i = 0; i < 20; i++) {
+    const go = BodyRoute.next(bodyChapters, settings);
+    if (!go || go.finished) return path;
+    path.push(playOpenPart(settings, go));
+  }
+  throw new Error('the route never ends');
+}
 
+test('My Body route: lowest school year first, and a chapter waits for the others before its harder year', () => {
+  assert.deepEqual(walkRoute({}), ['outside 1-3', 'breathing 1-1', 'bones 1-2', 'breathing 2-2']);
+});
 
+test('My Body route: "Start around" skips easier years, and moving it back loses nothing', () => {
+  const settings = { [BodyRoute.SETTING]: { startAt: 'y3' } };
+  assert.deepEqual(walkRoute(settings), ['bones 1-2', 'breathing 2-2']);
+  settings[BodyRoute.SETTING].startAt = 'eyfs';
+  assert.equal(BodyRoute.next(bodyChapters, settings).ch, 'outside');
+  assert.equal(BodyRoute.doneCount(bodyChapters.bones.STAGES, BodyRoute.savedOf(settings, 'bones')), 2);
+});
+
+test('My Body route: a chapter that waits is "up to date", not finished; Years 7 to 9 are parked', () => {
+  const settings = {};
+  walkRoute(settings);
+  const d = BodyRoute.savedOf(settings, 'breathing');
+  assert.equal(d.resting, true);
+  assert.equal(d.expert, false);
+  assert.equal(d.sid, 'gases');
+  assert.equal(BodyRoute.next(bodyChapters, settings).finished, true);
+});
+
+test('My Body route: a hidden chapter is left out, and Pick a topic opens only what he has reached', () => {
+  assert.equal(BodyRoute.next(bodyChapters, {}, (ch) => ch !== 'outside').ch, 'breathing');
+  assert.equal(BodyRoute.reached(bodyChapters, {}, 'bones', 0), false);
+  assert.equal(BodyRoute.reached(bodyChapters, {}, 'bones', BodyRoute.YEARS.indexOf('y3')), true);
+});

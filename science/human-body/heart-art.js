@@ -38,7 +38,7 @@
     return '<path d="M' + tip.join(',') + ' L' + l.join(',') + ' L' + r.join(',') + ' Z" fill="' + col + '"/>';
   }
   function fadedBody(T) {
-    return K.bodySkin(T, false) + K.face(T) + '<rect x="0" y="0" width="500" height="920" fill="#fbf8f4" opacity="0.64"/>';
+    return K.bodySkin(T, false) + K.face(T) + '<rect x="0" y="0" width="500" height="920" fill="#F6F0E4" opacity="0.64"/>';
   }
 
   /* ======================================================================
@@ -133,7 +133,7 @@
     ao: [[250, 262], [312, 262], [312, 410], [292, 410]], vc: [[108, 410], [88, 410], [88, 170], [174, 170], [174, 190]],
   };
   function drawLoops() {
-    let s = '<rect x="0" y="0" width="400" height="470" fill="#fbf8f4"/>';
+    let s = '<rect x="0" y="0" width="400" height="470" fill="#F6F0E4"/>';
     // lungs at the top, the body at the bottom
     let lu = '<rect x="108" y="24" width="184" height="88" rx="30" fill="' + LUNG + '" stroke="' + LUNG_LINE + '" stroke-width="2.4"/>';
     for (let x = 130; x < 290; x += 26) lu += '<circle cx="' + x + '" cy="68" r="10" fill="#f7cfcd" stroke="#c98a8d" stroke-width="1.2"/>';
@@ -178,7 +178,7 @@
   const VC = [[100, 16], [104, 70], [110, 126]], AO = [[222, 196], [210, 120], [208, 66], [234, 30], [272, 34], [292, 72], [294, 104]];
   const PA = [[158, 204], [154, 132], [146, 86], [108, 66]], PV = [[340, 132], [296, 140], [266, 150]];
   function drawHeart() {
-    let s = '<rect x="0" y="0" width="360" height="360" fill="#fbf8f4"/>';
+    let s = '<rect x="0" y="0" width="360" height="360" fill="#F6F0E4"/>';
     s += organ('venaCava', tube(VC, 26, BLUE, BLUE_LINE));
     s += organ('aorta', tube(AO, 26, RED, RED_LINE));
     s += pathOf(H4.outer, HEART, HEART_LINE, 3);
@@ -231,7 +231,7 @@
   const BRONCHIOLE = [[14, 34], [70, 66], [128, 104], [176, 142]];
   const CAP_IN = [[150, 250], [178, 222], [198, 236], [222, 238], [246, 228]], CAP_OUT = [[246, 228], [270, 226], [300, 208], [322, 172], [324, 128], [300, 96], [262, 80], [244, 60]];
   function drawAlveoli() {
-    let s = '<rect x="0" y="0" width="400" height="300" fill="#fbf8f4"/>';
+    let s = '<rect x="0" y="0" width="400" height="300" fill="#F6F0E4"/>';
     s += organ('bronchiole', tube(BRONCHIOLE, 20, '#ecc3bc', '#b07b74'));
     s += organ('airSacs', SACS.map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="31" fill="#f5cfcd" stroke="#bf7f82" stroke-width="2"/><circle cx="' + (x - 8) + '" cy="' + (y - 8) + '" r="9" fill="#fbe5e3"/>').join(''));
     s += organ('capillaries', tube(CAP_IN, 6, BLUE, BLUE_LINE) + tube(CAP_OUT, 6, RED, RED_LINE) + tube([[226, 238], [214, 196], [232, 170], [262, 172], [282, 196]], 4, '#9c64a6', '#6c3f78'));
@@ -249,7 +249,7 @@
      ====================================================================== */
   const JAR = [[60, 84], [60, 330], [240, 330], [240, 84], [204, 52], [96, 52]];
   function drawJar(pulled) {
-    let s = '<rect x="0" y="0" width="300" height="400" fill="#fbf8f4"/>';
+    let s = '<rect x="0" y="0" width="300" height="400" fill="#F6F0E4"/>';
     s += organ('jar', '<path d="M58,330 L60,96 Q62,70 84,62 L110,52 L190,52 L216,62 Q238,70 240,96 L242,330 Z" fill="rgba(198,224,240,0.45)" stroke="none"/>' +
       '<path d="M58,330 L60,96 Q62,70 84,62 L110,52 L190,52 L216,62 Q238,70 240,96 L242,330" fill="none" stroke="#7fa6c4" stroke-width="3" stroke-linejoin="round"/>');
     s += '<rect x="128" y="34" width="44" height="24" rx="5" fill="#a07a58" stroke="#6f5238" stroke-width="2"/>';

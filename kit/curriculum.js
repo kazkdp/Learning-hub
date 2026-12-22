@@ -590,17 +590,18 @@
 
     // My Body: one app, one ladder per chapter (Kas, 21 Dec 2026). The page is science/human-body.html; each
     // chapter is its own activity, science/human-body/<chapter>.html, opened as science/human-body.html?ch=<chapter>.
+    // The chapters have no prereqs: the app's route (science/human-body/route.js) opens them, a school year at a time.
     'science/human-body.html': {
       title: 'My Body',
       emoji: '🧍',
       section: 'Science',
       pathway: 'science',
-      kind: 'standalone',
+      kind: 'program',
       range: ['eyfs', 'y9'],
       ukCode: 'DfE-Y1-S-Body',
       aet: ['aet-learn'],
       homeTip: 'Name body parts in the bath or while dressing: “Arm in the sleeve. Where is your elbow?”',
-      summary: 'The Body Explorer: tap any part of the body to hear its name, then choose a chapter. Each chapter has its own ladder.'
+      summary: 'One program from Reception to Year 9. “Carry on” follows one route in school-year order across the chapters; “Pick a topic” opens the chapters he has reached. Each chapter has its own ladder and its own line in this report.'
     },
     'science/human-body/outside.html': {
       title: 'My Body: the outside of my body',
@@ -614,7 +615,6 @@
       range: ['eyfs', 'y2'],
       ukCode: 'DfE-Y1-S-Body',
       aet: ['aet-learn', 'aet-comm'],
-      nextChapter: 'My Body: my teeth (Year 1–4)',
       summary: 'Pointing to, naming and labelling the parts of the body (big parts, face, hands, feet, back), the five senses, left and right, then what is missing and which label is wrong. Reception to Year 2.',
       stages: [
         { id: 'big',       name: 'Big parts',             skill: 'Body parts',              band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'Play “touch your head, touch your feet” slowly, one part at a time.' },
@@ -623,7 +623,8 @@
         { id: 'more',      name: 'More parts',            skill: 'Body parts',              band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Bend and name: elbows, knees and neck while getting dressed.' },
         { id: 'senses',    name: 'My senses',             skill: 'Senses',                  band: 'y1',   ukCode: 'DfE-Y1-S-Sense', aet: ['aet-sensory'], homeTip: 'At snack time ask one question at a time: “Which part tells you it is crunchy? It is sweet?”' },
         { id: 'label',     name: 'Label the body',        skill: 'Labelling the body',      band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Draw round him on a big sheet of paper and stick on sticky-note labels together.' },
-        { id: 'handsfeet', name: 'Hands and feet',        skill: 'Hands and feet',          band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Name thumb, fingers, nails, heel and toes while washing hands or putting on socks.' },
+        { id: 'handsfeet', name: 'My hands',              skill: 'Parts of the hand',       band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Name thumb, fingers, nails and palm while washing hands together.' },
+        { id: 'feet',      name: 'My feet',               skill: 'Parts of the foot',       band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Name toes, heel and ankle while putting on socks.' },
         { id: 'facesmall', name: 'The whole face',        skill: 'Parts of the face',       band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Name chin, cheeks, forehead and eyebrows while washing his face.' },
         { id: 'back',      name: 'Front and back',        skill: 'Body parts',              band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Look at a back view of a doll or a photo: where is the back, the bottom, the heel?' },
         { id: 'every',     name: 'Every part',            skill: 'Labelling the body',      band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Label a drawing of a body together, then cover one label and ask which it was.' },
@@ -641,7 +642,6 @@
       kind: 'ladder',
       stageSource: 'science/human-body/ch-growing.js',
       href: 'science/human-body.html?ch=growing',
-      prereqs: [{ activity: 'science/human-body/outside.html', minStage: 4, label: 'stage 3 of the outside of my body' }],
       appOf: 'science/human-body.html',
       range: ['y2', 'y5'],
       ukCode: 'DfE-Y2-S-Grow',
@@ -663,12 +663,10 @@
       kind: 'ladder',
       stageSource: 'science/human-body/ch-teeth.js',
       href: 'science/human-body.html?ch=teeth',
-      prereqs: [{ activity: 'science/human-body/outside.html', minStage: 5, label: 'stage 4 of the outside of my body' }],
       appOf: 'science/human-body.html',
       range: ['y1', 'y4'],
       ukCode: 'DfE-Y4-S-Teeth',
       aet: ['aet-learn', 'aet-comm'],
-      nextChapter: 'My Body: the food’s journey (Year 4–8)',
       summary: 'The parts of the mouth, then the four kinds of teeth (incisors, canines, premolars, molars), what each kind does, which teeth suit which food, and the teeth of meat-eaters and plant-eaters. Year 1 to Year 4.',
       stages: [
         { id: 'mouth',   name: 'Inside my mouth',              skill: 'Parts of the mouth',        band: 'y1', ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],  homeTip: 'In a mirror, point to your lips, teeth, tongue and gums and name each one.' },
@@ -686,12 +684,10 @@
       kind: 'ladder',
       stageSource: 'science/human-body/ch-food.js',
       href: 'science/human-body.html?ch=food',
-      prereqs: [{ activity: 'science/human-body/teeth.html', minStage: 4, label: 'stage 3 of my teeth' }],
       appOf: 'science/human-body.html',
       range: ['y4', 'y8'],
       ukCode: 'DfE-Y4-S-Digest',
       aet: ['aet-learn'],
-      nextChapter: 'My Body: my bones (Year 3 to KS3)',
       summary: 'Where food goes in and how it leaves the body, the journey from the mouth to the large intestine, labelling the organs and their jobs, then KS3: big and small molecules, enzymes, villi and the blood, gut bacteria, and explaining digestion. Year 4 to Year 8.',
       stages: [
         { id: 'inout',    name: 'In and out',                          skill: 'The food’s journey',             band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'After a meal, ask: “Where did the food go in? Where is it now?” and point to the tummy.' },
@@ -699,8 +695,10 @@
         { id: 'label',    name: 'Label the inside',                    skill: 'Labelling the digestive system', band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Draw a simple body outline together and add the stomach and food pipe.' },
         { id: 'place',    name: 'Put the parts in place',              skill: 'Where the organs are',           band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Ask him to point to where his stomach is on his own body (under the ribs, a little to the left).' },
         { id: 'jobs',     name: 'What each part does',                 skill: 'What each part does',            band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Name one part and ask for its one job: “The stomach…?” “Churns the food.”' },
-        { id: 'order',    name: 'Put it in order',                     skill: 'The food’s journey',             band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Write the parts on cards and lay them out in order from the mouth.' },
+        { id: 'gameGap', name: 'Game: Fill the gap', skill: 'What each part does', band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-comm'], homeTip: 'Say “My … churns my food” and offer a silly answer: he puts you right.' },
+        { id: 'order',    name: 'The whole journey in order',           skill: 'The food’s journey',             band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Write the parts on cards and lay them out in order from the mouth.' },
         { id: 'check',    name: 'What’s missing? Which is wrong?',     skill: 'Spotting the wrong one',         band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-flex'],  homeTip: 'Swap two of the cards on purpose and let him find the mistake.' },
+        { id: 'gameFeed', name: 'Game: Feed the body', skill: 'The food’s journey', band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'At a snack, ask which teeth he is using, then where the food goes next.' },
         { id: 'broken',   name: 'Big molecules, small molecules',      skill: 'Digesting food',                 band: 'y7', ukCode: 'KS3-S-Digest',    aet: ['aet-learn'], homeTip: 'Use a chain of beads: the whole chain is starch, one bead is a sugar. Digestion breaks the chain.' },
         { id: 'enzymes',  name: 'Enzymes',                             skill: 'Enzymes',                        band: 'y7', ukCode: 'KS3-S-Digest',    aet: ['aet-learn'], homeTip: 'Cut a bead chain with scissors: the scissors are the enzyme, and they are not used up.' },
         { id: 'blood',    name: 'Into the blood',                      skill: 'Into the blood',                 band: 'y8', ukCode: 'KS3-S-Absorb',    aet: ['aet-learn'], homeTip: 'Compare a flat towel and a towel with loops: the loops are like villi, with much more surface.' },
@@ -716,20 +714,21 @@
       kind: 'ladder',
       stageSource: 'science/human-body/ch-bones.js',
       href: 'science/human-body.html?ch=bones',
-      prereqs: [{ activity: 'science/human-body/outside.html', minStage: 7, label: 'stage 6 of the outside of my body' }],
       appOf: 'science/human-body.html',
       range: ['y3', 'y7'],
       ukCode: 'DfE-Y3-S-Skel',
       aet: ['aet-learn'],
-      nextChapter: 'My Body: my muscles (Year 3 to KS3)',
-      summary: 'Finding, naming and labelling the bones of the skeleton (plain names), what bones do, building the skeleton, joints, animals with and without a skeleton, then KS3: the science names, the four jobs of the skeleton and kinds of joint.',
+      summary: 'Finding, labelling and building the skeleton (plain names), what bones do, joints that bend, animals with and without bones, a mixed-up body game, then KS3: the science names, the four jobs of the skeleton and kinds of joint.',
       stages: [
-        { id: 'feel',    name: 'Feel your bones',            skill: 'Bones',                      band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-sensory'], homeTip: 'Press gently together on your head, your ribs and your knee: feel the hard bones under the skin.' },
+        { id: 'feel',    name: 'Feel my bones',              skill: 'Bones',                      band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-sensory'], homeTip: 'Press gently together on your head, your ribs and your knee: feel the hard bones under the skin.' },
+        { id: 'armbones', name: 'The bones in my arm', skill: 'Bones of the arm', band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-sensory'], homeTip: 'Feel along his arm together from the collarbone to the hand, and name each bone.' },
+        { id: 'legbones', name: 'The bones in my leg', skill: 'Bones of the leg', band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-sensory'], homeTip: 'Find his kneecap with two fingers, then name the bones above and below it.' },
         { id: 'label',   name: 'Label the skeleton',         skill: 'Labelling the skeleton',     band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Point to one bone on your own body and ask its name: skull, ribs, backbone.' },
-        { id: 'jobs',    name: 'What bones do',              skill: 'What bones do',              band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Ask one job at a time: “What does the skull protect?” “The brain.”' },
         { id: 'build',   name: 'Build the skeleton',         skill: 'Where the bones are',        band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Draw a body outline and let him draw the skull, ribs and backbone in their places.' },
+        { id: 'jobs',    name: 'What bones do',              skill: 'What bones do',              band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Ask one job at a time: “What does the skull protect?” “The brain.”' },
         { id: 'joints',  name: 'Joints',                     skill: 'Joints',                     band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-sensory'], homeTip: 'Bend one joint at a time together, slowly, and name it: elbow, knee, shoulder, hip.' },
-        { id: 'animals', name: 'With or without a skeleton', skill: 'Animal skeletons',           band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-flex'],    homeTip: 'With animal pictures, sort them: bones inside, a hard shell outside, or no bones.' },
+        { id: 'animals', name: 'Bones inside, outside or none', skill: 'Animal skeletons',           band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-flex'],    homeTip: 'With animal pictures, sort them: bones inside, a hard shell outside, or no bones.' },
+        { id: 'gameMixed', name: 'Game: Mixed-up body', skill: 'Where the bones are', band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-flex'], homeTip: 'Draw a skeleton with one bone in a silly place, and let him tell you where it should go.' },
         { id: 'science', name: 'The science names',          skill: 'Science names of the bones', band: 'y7', ukCode: 'KS3-S-Skel',    aet: ['aet-learn'],   homeTip: 'Pair each plain name with its science name on cards: thigh bone and femur.' },
         { id: 'blood',   name: 'Bones make blood',           skill: 'The four jobs of the skeleton', band: 'y7', ukCode: 'KS3-S-Skel', aet: ['aet-comm'],    homeTip: 'Ask him to say the four jobs of the skeleton in his own words, one at a time.' },
         { id: 'jointKinds', name: 'Kinds of joint',          skill: 'Kinds of joint',             band: 'y7', ukCode: 'KS3-S-Skel',    aet: ['aet-sensory'], homeTip: 'Move your shoulder round in a circle together, then bend your elbow: one goes round, one only bends like a door.' }
@@ -743,16 +742,17 @@
       kind: 'ladder',
       stageSource: 'science/human-body/ch-muscles.js',
       href: 'science/human-body.html?ch=muscles',
-      prereqs: [{ activity: 'science/human-body/bones.html', minStage: 4, label: 'stage 3 of my bones' }],
       appOf: 'science/human-body.html',
       range: ['y3', 'y7'],
       ukCode: 'DfE-Y3-S-Skel',
       aet: ['aet-learn'],
-      summary: 'How muscles move bones (the biceps short and fat in a bent arm), labelling the muscles front and back, tendons and pulling, muscles that work by themselves, then KS3: antagonistic pairs, the arm as a lever and measuring force.',
+      summary: 'How muscles move bones (tap the biceps and the arm bends), pulling and tendons, the muscles at the front and the back, the brain’s messages to the muscles, muscles that work by themselves, then KS3: antagonistic pairs, the arm as a lever and measuring force.',
       stages: [
         { id: 'move',   name: 'Muscles move bones',              skill: 'Muscles',                  band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-sensory'], homeTip: 'Hold his upper arm gently while he bends it slowly: feel the biceps get shorter and fatter.' },
-        { id: 'label',  name: 'Label the muscles',               skill: 'Labelling the muscles',    band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Point to one muscle at a time on your own body and name it: biceps, thigh muscle, calf muscle.' },
         { id: 'pull',   name: 'Muscles pull',                    skill: 'How muscles work',         band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Feel the tendon at the back of the ankle together: it joins the calf muscle to the heel bone.' },
+        { id: 'label',  name: 'Muscles at my front',             skill: 'Labelling the muscles',    band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Point to one muscle at a time on your own body and name it: shoulder, chest, tummy, thigh.' },
+        { id: 'back', name: 'Muscles at my back', skill: 'Labelling the muscles', band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-sensory'], homeTip: 'Stand on tiptoes together and feel the calf muscle get hard.' },
+        { id: 'brain', name: 'My brain tells my muscles', skill: 'The brain and the muscles', band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'], homeTip: 'Say “Brain, tell my hand to wave!” and wave together.' },
         { id: 'byself', name: 'Muscles that work by themselves', skill: 'Muscles inside the body',  band: 'y4', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn'],   homeTip: 'Feel the heartbeat in the wrist or chest together: a muscle working without being told.' },
         { id: 'pairs',  name: 'Muscle pairs',                    skill: 'Antagonistic muscles',     band: 'y7', ukCode: 'KS3-S-Muscle',  aet: ['aet-learn'],   homeTip: 'Bend and straighten the arm slowly with a hand on the biceps, then on the triceps.' },
         { id: 'levers', name: 'Joints and levers',               skill: 'Muscles and levers',       band: 'y7', ukCode: 'KS3-S-Muscle',  aet: ['aet-comm'],    homeTip: 'Lift a cup together and name the pivot (elbow), the effort (biceps) and the load (cup).' }
@@ -767,7 +767,6 @@
       kind: 'ladder',
       stageSource: 'science/human-body/ch-heart.js',
       href: 'science/human-body.html?ch=heart',
-      prereqs: [{ activity: 'science/human-body/food.html', minStage: 6, label: 'stage 5 of the food’s journey' }],
       appOf: 'science/human-body.html',
       range: ['y6', 'y8'],
       ukCode: 'DfE-Y6-S-Circ',
@@ -794,7 +793,6 @@
       kind: 'ladder',
       stageSource: 'science/human-body/ch-breathing.js',
       href: 'science/human-body.html?ch=breathing',
-      prereqs: [{ activity: 'science/human-body/outside.html', minStage: 7, label: 'stage 6 of the outside of my body' }],
       appOf: 'science/human-body.html',
       range: ['y2', 'y8'],
       ukCode: 'DfE-Y2-S-Needs',
@@ -820,15 +818,17 @@
       kind: 'ladder',
       stageSource: 'science/human-body/ch-senses.js',
       href: 'science/human-body.html?ch=senses',
-      prereqs: [{ activity: 'science/human-body/outside.html', minStage: 6, label: 'stage 5 of the outside of my body' }],
       appOf: 'science/human-body.html',
       range: ['y3', 'y8'],
       ukCode: 'DfE-Y3-S-Light',
       aet: ['aet-learn'],
-      summary: 'The parts of the eye you can see, how sound gets into the ear, how light bounces off things into the eye, the pupil in bright and dim light, then KS3: inside the eye (cornea, lens, retina, optic nerve), inside the ear (eardrum, ear bones, cochlea) and hearing ranges.',
+      summary: 'The parts of the eye you can see, the message from the eye to the brain, how sound gets into the ear, two games, how light bounces off things into the eye, the pupil in bright and dim light, then KS3: inside the eye (cornea, lens, retina, optic nerve), inside the ear (eardrum, ear bones, cochlea) and hearing ranges.',
       stages: [
-        { id: 'myeye',     name: 'Your eye',                  skill: 'The eye',                        band: 'y3', ukCode: 'DfE-Y3-S-Light', aet: ['aet-sensory'], homeTip: 'Look at each other’s eyes in a mirror and name the pupil and the iris.' },
-        { id: 'hear',      name: 'How you hear',              skill: 'How we hear',                    band: 'y4', ukCode: 'DfE-Y4-S-Sound', aet: ['aet-sensory'], homeTip: 'Twang a ruler on a table edge together: see it vibrate and hear the sound.' },
+        { id: 'myeye',     name: 'My eye',                    skill: 'The eye',                        band: 'y3', ukCode: 'DfE-Y3-S-Light', aet: ['aet-sensory'], homeTip: 'Look at each other’s eyes in a mirror and name the pupil and the iris.' },
+        { id: 'eyebrain', name: 'My eye and my brain', skill: 'The eye and the brain', band: 'y3', ukCode: 'DfE-Y3-S-Light', aet: ['aet-learn'], homeTip: 'Hold up an object and ask: “What does your brain tell you it is?”' },
+        { id: 'gameBrain', name: 'Game: Be the brain', skill: 'The brain and the muscles', band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-flex'], homeTip: 'Take turns to be the brain: one says “Wave!” and the other one moves.' },
+        { id: 'hear',      name: 'How I hear',                skill: 'How we hear',                    band: 'y4', ukCode: 'DfE-Y4-S-Sound', aet: ['aet-sensory'], homeTip: 'Twang a ruler on a table edge together: see it vibrate and hear the sound.' },
+        { id: 'gameWho', name: 'Game: Who am I?', skill: 'Bones, muscles, teeth and food', band: 'y4', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-comm'], homeTip: 'Play it at home: give one clue at a time about a part of the body.' },
         { id: 'see',       name: 'How you see',               skill: 'How we see',                     band: 'y6', ukCode: 'DfE-Y6-S-Light', aet: ['aet-learn'],   homeTip: 'Shine a torch on a toy in a dark room: the light bounces off the toy into your eyes.' },
         { id: 'pupil',     name: 'Bright and dim',            skill: 'The pupil',                      band: 'y6', ukCode: 'DfE-Y6-S-Light', aet: ['aet-sensory'], homeTip: 'In a mirror, look at the pupils in a dim room, then turn the light on: they get smaller.' },
         { id: 'eyeInside', name: 'Inside the eye',            skill: 'The parts of the eye',           band: 'y8', ukCode: 'KS3-S-EyeEar',   aet: ['aet-learn'],   homeTip: 'Ask him to tell you the light’s path: cornea, pupil, lens, retina.' },
@@ -846,7 +846,6 @@
       kind: 'ladder',
       stageSource: 'science/human-body/ch-cells.js',
       href: 'science/human-body.html?ch=cells',
-      prereqs: [{ activity: 'science/human-body/food.html', minStage: 8, label: 'stage 7 of the food’s journey' }, { activity: 'science/human-body/heart.html', minStage: 5, label: 'stage 4 of my heart and blood' }],
       appOf: 'science/human-body.html',
       range: ['y7', 'y8'],
       ukCode: 'KS3-S-Cells',
@@ -871,7 +870,6 @@
       kind: 'ladder',
       stageSource: 'science/human-body/ch-body.js',
       href: 'science/human-body.html?ch=body',
-      prereqs: [{ activity: 'science/human-body/cells.html', minStage: 6, label: 'stage 5 of cells' }],
       appOf: 'science/human-body.html',
       range: ['y7', 'y9'],
       ukCode: 'KS3-S-Cells',
@@ -1187,6 +1185,10 @@
     var stages = [];
     var currentStageNum = prog ? (Number(prog.level) || 1) : 0;
     var currentStageId = prog ? String(prog.sid || '') : '';
+    // A chapter of a program can be up to date but not finished: every stage its route has opened is done, and the
+    // next one waits for a later school year (prog.resting). It is shown at the last stage he passed.
+    var isResting = !!(prog && prog.resting && !prog.expert && manifest && manifest.stages && currentStageNum > 1);
+    if (isResting) currentStageId = manifest.stages[Math.min(currentStageNum - 2, manifest.stages.length - 1)].id;
     var focusAreas = [];
     var highestSecureBand = null;
     var workingBand = null;
@@ -1636,6 +1638,11 @@
     } else if (prog && prog.expert && manifest) {
       headline = 'Completed all ' + stages.length + ' stages (' + bandInfo(manifest.range[1]).name + ' level) — keeping sharp with spaced reviews' +
         (focusAreas.length ? ' and strengthening ' + focusAreas.length + ' focus ' + (focusAreas.length === 1 ? 'area' : 'areas') + '.' : '.');
+    } else if (isResting && curStageObj) {
+      var laterStage = stages[curStageObj.n] || null;
+      headline = 'Up to date: ' + curStageObj.n + ' of ' + stages.length + ' stages done (' + curStageObj.bandInfo.name + ').' +
+        (laterStage ? ' The next one, ' + laterStage.name + ', opens when his route reaches ' + laterStage.bandInfo.name + '.' : '') +
+        (focusAreas.length ? ' Gently reinforcing: ' + focusAreas.map(function (f) { return f.name; }).slice(0, 2).join(', ') + '.' : '');
     } else if (isPlacing && curStageObj) {
       headline = 'Finding starting level (trying Stage ' + curStageObj.n + ': ' + curStageObj.name + ').';
     } else if (curStageObj) {
@@ -1703,6 +1710,7 @@
         : !!(totalTried > 0 || prog),
       placing: isPlacing,
       expert: !!(prog && prog.expert),
+      resting: isResting,
       currentStage: curStageObj,
       currentStep: prog ? (Number(prog.step) || 0) : 0,
       workingBand: workingBand ? bandInfo(workingBand) : null,
@@ -2214,6 +2222,7 @@
       }
     }
 
+    if (!started && manifest && manifest.appOf) autoReason = 'Opens by itself on the ' + (GAMES[manifest.appOf] ? GAMES[manifest.appOf].title : 'app') + ' route';
     if (autoStatus === 'active' && readyToRetire) {
       autoReason = 'Ready to retire · ' + retireReason;
     }
@@ -2634,7 +2643,7 @@
         }
 
         // Next to Teach: current working stage OR next unmastered stage
-        if (rep.currentStage && !rep.expert) {
+        if (rep.currentStage && !rep.expert && !rep.resting) {
           var cs = rep.currentStage;
           var key = act + '|' + cs.id;
           if (!nextSeen[key]) {
@@ -2776,7 +2785,7 @@
   }
 
   var api = {
-    version: 26,
+    version: 28,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

@@ -893,9 +893,9 @@
   </div>
 
   <script src="kit/store.js?v=5"></script>
-  <script src="kit/hub-core.js?v=6"></script>
+  <script src="kit/hub-core.js?v=7"></script>
   <script src="kit/kit.js?v=23"></script>
-  <script src="kit/curriculum.js?v=26"></script>
+  <script src="kit/curriculum.js?v=28"></script>
   <script>
     (function () {
       'use strict';
@@ -1076,6 +1076,7 @@
           : rep.kind === 'deck' ? 'Knowledge deck'
           : rep.kind === 'comprehension' ? 'Comprehension'
           : rep.kind === 'reading' ? 'Picture book reading'
+          : rep.kind === 'program' ? 'Program'
           : 'Standalone activity';
         document.getElementById('detailMeta').textContent = rep.section + (rangeStr ? ' · ' + rangeStr : '');
 
@@ -1514,6 +1515,7 @@
         if (!rep.started) return '<span class="tone-muted">Not started</span>';
         if (rep.placing) return '<span class="tone-muted">Finding his level…</span>';
         if (rep.expert) return 'All ' + rep.stages.length + ' stages done';
+        if (rep.resting && rep.currentStage) return 'Up to date: ' + rep.currentStage.n + ' of ' + rep.stages.length + ' stages';
         if (rep.currentStage) return 'Stage ' + rep.currentStage.n + ' of ' + rep.stages.length + ': ' + esc(rep.currentStage.name);
         if (rep.deckSummary) return rep.deckSummary.mastered + ' of ' + rep.deckSummary.total + ' cards known';
         if (rep.kind === 'comprehension' && rep.workingBand) return esc(rep.workingBand.name) + ' · ' + rep.totalTried + ' ' + (rep.totalTried === 1 ? 'question' : 'questions');
@@ -1841,7 +1843,7 @@
         steps.forEach(function (s, i) { inPlan[s.activity] = i + 1; });
         var full = steps.length >= 6;
         var items = [];
-        bySection(hub).forEach(function (g) { g.items.forEach(function (rep) { if (activeChapter(rep.activity, store)) items.push(rep); }); });
+        bySection(hub).forEach(function (g) { g.items.forEach(function (rep) { if (activeChapter(rep.activity, store) && (rep.started || !(rep.manifest && rep.manifest.appOf))) items.push(rep); }); });
         var groups = !items.length ? '' : '<div class="pick-grid">' +
             items.map(function (rep) {
               var n = inPlan[rep.activity];

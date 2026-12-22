@@ -48,7 +48,7 @@ Then the green copy, as above.
 
 > Make an exact copy of this picture, changing ONLY the figure's right arm (on the viewer's left): [the piece's "shows" text]. The head, face, body, clothes, the other arm, the legs and feet, the page and the shadows stay exactly the same, in exactly the same place and size. The moved arm is the same paper card, with the same edge and a soft shadow; it keeps 4 fingers and 1 thumb. ABSOLUTELY NO text.
 
-Then the green copy. Each pose is its own picture: the app swaps one for another, like stop-motion, so they must match.
+No green copy: `prepare.py` lines a pose up with the finished standing plate. Each pose is its own picture: the app swaps one for another, like stop-motion, so they must match.
 
 **Sheets** (`sheet-face`, `sheet-senses`): 3:2, and ask:
 
@@ -56,7 +56,7 @@ Then the green copy. Each pose is its own picture: the app swaps one for another
 
 For `sheet-face`, attach the new `face` plate as the reference and add: "Paint the mouths and the eye at exactly the size, skin and lip colour of the attached face." For `sheet-senses`, attach `../art/body-front.webp`.
 
-## Inside the body (batch 3 and later)
+## Inside the body (batch 4 and later)
 
 Organs and flaps sit **on the body**, not on the page, so each one is its own cut-out piece: painted alone on flat #00FF00 green (or a transparent background), where it sits, so the app can move it later (a beating heart, lungs breathing). Same paper style, same edges. Colours stay the same everywhere, and neighbours differ clearly in colour **and** lightness:
 

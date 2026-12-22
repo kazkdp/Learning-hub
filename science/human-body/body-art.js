@@ -293,27 +293,30 @@
       leg: [{ p: [[252, 405], [330, 400], [326, 600], [324, 700], [312, 836], [280, 836], [270, 700], [262, 600]] },
         { p: [[248, 405], [170, 400], [174, 600], [176, 700], [188, 836], [220, 836], [230, 700], [238, 600]] }],
     },
+    // the same figure from behind (art/body-back-clothed.webp, 21 Dec 2026)
     back: {
-      head: [{ c: [250, 70], r: 58 }], neck: [{ c: [250, 150], r: 26 }],
-      shoulder: [{ c: [338, 192], r: 30 }, { c: [162, 192], r: 30 }],
-      elbow: [{ c: [368, 350], r: 30 }, { c: [132, 350], r: 30 }],
-      hand: [{ c: [388, 516], r: 50 }, { c: [112, 516], r: 50 }],
-      arm: [{ p: [[333, 200], [352, 196], [370, 280], [390, 446], [370, 450], [340, 290]] }, { p: [[167, 200], [148, 196], [130, 280], [110, 446], [130, 450], [160, 290]] }],
-      back: [{ p: [[192, 200], [308, 200], [320, 300], [316, 400], [184, 400], [180, 300]] }],
-      bottom: [{ p: [[186, 430], [314, 430], [324, 506], [176, 506]] }],
-      knee: [{ c: [288, 660], r: 32 }, { c: [212, 660], r: 32 }],
-      calf: [{ p: [[262, 690], [314, 690], [304, 790], [262, 790]] }, { p: [[238, 690], [186, 690], [196, 790], [238, 790]] }],
-      heel: [{ c: [280, 872], r: 26 }, { c: [220, 872], r: 26 }],
-      foot: [{ c: [282, 866], r: 36 }, { c: [218, 866], r: 36 }],
-      leg: [{ p: [[252, 470], [338, 470], [312, 664], [296, 832], [262, 832], [256, 640]] }, { p: [[248, 470], [162, 470], [188, 664], [204, 832], [238, 832], [244, 640]] }],
+      head: [{ c: [250, 64], r: 47 }],
+      neck: [{ c: [250, 142], r: 22 }],
+      shoulder: [{ c: [348, 205], r: 30 }, { c: [152, 205], r: 30 }],
+      elbow: [{ c: [376, 350], r: 28 }, { c: [124, 350], r: 28 }],
+      hand: [{ c: [418, 512], r: 46 }, { c: [82, 512], r: 46 }],
+      wrist: [{ c: [398, 462], r: 19 }, { c: [102, 462], r: 19 }],
+      arm: [{ p: [[330, 205], [368, 210], [384, 300], [398, 360], [410, 420], [414, 450], [384, 455], [372, 420], [356, 360], [344, 300]] }, { p: [[170, 205], [132, 210], [116, 300], [102, 360], [90, 420], [86, 450], [116, 455], [128, 420], [144, 360], [156, 300]] }],
+      back: [{ p: [[186, 205], [314, 205], [330, 300], [322, 396], [178, 396], [170, 300]] }],
+      bottom: [{ p: [[160, 420], [340, 420], [344, 540], [156, 540]] }],
+      knee: [{ c: [296, 668], r: 28 }, { c: [206, 668], r: 28 }],
+      calf: [{ p: [[274, 692], [322, 692], [314, 790], [278, 790]] }, { p: [[226, 692], [178, 692], [186, 790], [222, 790]] }],
+      heel: [{ c: [302, 876], r: 22 }, { c: [198, 876], r: 22 }],
+      foot: [{ c: [304, 868], r: 30 }, { c: [196, 868], r: 30 }],
+      leg: [{ p: [[252, 560], [336, 560], [326, 700], [314, 846], [284, 846], [266, 700]] }, { p: [[248, 560], [164, 560], [174, 700], [186, 846], [216, 846], [234, 700]] }],
     },
     face: {
-      eyebrow: [{ c: [232, 69], r: 9 }, { c: [268, 69], r: 9 }],
-      eyelash: [{ c: [232, 79], r: 5 }, { c: [268, 79], r: 5 }],
+      eyebrow: [{ c: [232, 73], r: 8 }, { c: [268, 73], r: 8 }],
+      eyelash: [{ c: [232, 81], r: 5 }, { c: [268, 81], r: 5 }],
       eye: [{ c: [232, 86], r: 11 }, { c: [268, 86], r: 11 }],
       nose: [{ c: [250, 103], r: 11 }],
       teeth: [{ c: [250, 124], r: 5 }],
-      lips: [{ c: [241, 127], r: 5 }, { c: [259, 127], r: 5 }],
+      lips: [{ c: [241, 125], r: 5 }, { c: [259, 125], r: 5 }],
       mouth: [{ c: [250, 124], r: 13 }],
       ear: [{ c: [199, 90], r: 12 }, { c: [301, 90], r: 12 }],
       chin: [{ c: [250, 140], r: 9 }],
@@ -346,9 +349,9 @@
   const ANCHORS = {
     front: { head: [250, 46], neck: [250, 140], shoulder: [350, 212], elbow: [359, 333], hand: [408, 506], wrist: [392, 452], arm: [356, 280],
       chest: [282, 256], tummy: [250, 362], hip: [322, 414], knee: [296, 641], ankle: [300, 818], foot: [312, 868], thigh: [296, 520], shin: [298, 740], leg: [300, 560] },
-    back: { head: [250, 60], neck: [250, 152], shoulder: [336, 188], elbow: [370, 350], hand: [388, 528], arm: [362, 260], back: [250, 300],
-      bottom: [278, 472], knee: [288, 662], calf: [290, 740], heel: [280, 878], foot: [286, 868], leg: [292, 590] },
-    face: { eyebrow: [268, 69], eyelash: [268, 78], eye: [268, 86], nose: [250, 104], teeth: [250, 124], lips: [259, 127], mouth: [250, 124],
+    back: { head: [250, 46], neck: [250, 142], shoulder: [348, 205], elbow: [376, 350], hand: [418, 516], wrist: [398, 462], arm: [364, 290], back: [250, 300],
+      bottom: [290, 480], knee: [296, 668], calf: [298, 740], heel: [302, 880], foot: [304, 870], leg: [300, 620] },
+    face: { eyebrow: [268, 73], eyelash: [268, 81], eye: [268, 86], nose: [250, 104], teeth: [250, 124], lips: [259, 125], mouth: [250, 124],
       ear: [301, 92], chin: [250, 141], cheek: [276, 110], forehead: [250, 46], neck: [250, 160] },
     hand: { nail: [222, 86], knuckle: [221, 222], thumb: [304, 282], finger: [176, 150], wrist: [210, 436] },
     palm: { palm: [210, 330], thumb: [116, 282], finger: [176, 150], wrist: [210, 436] },
@@ -360,7 +363,7 @@
     return x > 250 ? 'left' : 'right';
   }
 
-  const BOX = { front: [40, 8, 420, 900], back: [70, 8, 360, 900], face: [186, 22, 128, 150], hand: [40, 30, 340, 440], palm: [40, 30, 340, 440], foot: [60, -20, 440, 300] };
+  const BOX = { front: [40, 8, 420, 900], back: [40, 8, 420, 900], face: [186, 22, 128, 150], hand: [40, 30, 340, 440], palm: [40, 30, 340, 440], foot: [60, -20, 440, 300] };
 
   function svg(view, opts) {
     opts = opts || {};
@@ -374,13 +377,17 @@
     else if (EXTRA[view]) inner = EXTRA[view](T, opts);
     // A painted plate (human-body/art/manifest.js, made by art-brief/prepare.py) takes the place of the drawing.
     // It fills the picture's own frame, so taps, glows and labels stay where they are.
-    const plate = plateSvg(view, b);
+    // (a view that is cut into its parts draws itself: partsSvg)
+    const plate = (window.BodyParts || {})[view] ? '' : plateSvg(view, b);
     if (plate) inner = plate;
     inner += piecesSvg(view);
     return '<svg class="body-svg" viewBox="' + b.join(' ') + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A drawing of a body">' +
       '<g class="skin">' + inner + '</g>' + (opts.flaps ? '<g class="flaps">' + flapsSvg(view, T) + '</g>' : '') +
       '<g class="glows"></g><g class="marks"></g>' + (opts.extra || '') + '</svg>';
   }
+
+  // The drawing of a view, whether it has been painted or not (single parts are cut out of it: play-art.js).
+  const drawing = (view) => '<svg viewBox="' + BOX[view].join(' ') + '">' + (EXTRA[view] ? EXTRA[view](TONES[0], {}) : '') + '</svg>';
 
   // Is a point inside one of the part's shapes?
   function inShape(sh, x, y) {
@@ -420,6 +427,21 @@
     return (P.page ? '' : PAPER_SHADOW) + '<image href="' + P.src + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] +
       '" preserveAspectRatio="none"' + (P.page ? '' : ' filter="url(#paperShadow)"') + '/>';
   }
+  /* A finished plate cut into its parts (human-body/art/parts.js, made by art-brief/cut-parts.py): the body with nothing
+     on it, then every bone, muscle or organ in its own <g class="organ">, so each can hide, lift off or bend.
+     opts.hide: the ids that are missing; their places show faintly and carry the asked part's id. */
+  function partsSvg(view, opts) {
+    const P = window.BodyParts[view], b = P.box, asked = {}, img = (o) => '<image href="' + o.src + '" x="' + o.x + '" y="' + o.y +
+      '" width="' + o.w + '" height="' + o.h + '" preserveAspectRatio="none"/>';
+    ((opts && opts.hide) || []).forEach((id) => { [].concat(P.same[id] || id).forEach((d) => { asked[d] = id; }); });
+    let s = img({ src: P.base, x: b[0], y: b[1], w: b[2], h: b[3] }), at = '';
+    P.parts.forEach((q, i) => {
+      if (q.id !== at) { s += (at ? '</g>' : '') + '<g class="organ' + (asked[q.id] ? ' ghost" data-part="' + asked[q.id] : '') + '" data-organ="' + q.id + '">'; at = q.id; }
+      s += '<g' + (q.half ? ' data-half="' + q.half + '"' : '') + '>' + img(q) + '</g>';
+      if (i === P.parts.length - 1) s += '</g>';
+    });
+    return s;
+  }
   function piecesSvg(view) {
     const L = ((window.BodyPieces || {})[view] || []).slice().sort((p, q) => (p.z || 0) - (q.z || 0));
     return L.map((p) => '<g data-art-part="' + p.part + '"><image href="' + p.src + '" x="' + p.x + '" y="' + p.y +
@@ -450,9 +472,18 @@
     window.BodyArt.views = Object.keys(BOX);
   }
 
+  /* Where on the whole body each close-up comes from (Kas, 22 Dec 2026: a close-up always comes out of the main body, so
+     the child always knows what it is): a point on the figure, and how big a ring to draw round it. */
+  const WHERE = {};
+  const from = (views, at, r) => views.split(' ').forEach((v) => { WHERE[v] = { at, r }; });
+  from('face eyeBrain', [250, 80], 78); from('eye eyeBright eyeDim eyeSection', [270, 78], 24); from('earSection earSound', [297, 88], 26);
+  from('mouth teeth toothkinds', [251, 118], 26); from('hand palm', [408, 502], 52); from('foot', [312, 866], 46);
+  from('arm armBent armCup', [366, 310], 92); from('inside', [250, 320], 150); from('villi', [250, 390], 48);
+  from('chest chestIn loops', [250, 250], 92); from('heart', [256, 256], 46); from('alveoli', [292, 250], 32); from('blood', [372, 390], 26);
+
   window.BodyArt = {
-    TONES, svg, partAt, shapeSvg, sideOf, inShape, addView,
-    hits: v => HITS[v] || {}, anchor: (v, id) => (ANCHORS[v] || {})[id], box: v => BOX[v],
+    TONES, svg, drawing, partsSvg, partAt, shapeSvg, sideOf, inShape, addView,
+    where: v => WHERE[v], hits: v => HITS[v] || {}, anchor: (v, id) => (ANCHORS[v] || {})[id], box: v => BOX[v],
     flaps: v => FLAPS[v] || [],
     views: Object.keys(BOX),
     // the drawing helpers, for the files that add views

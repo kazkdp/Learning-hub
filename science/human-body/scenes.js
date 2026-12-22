@@ -1,21 +1,41 @@
 /* My Body – the scenes (scenes.js). Every line the figure says is here, in one list per chapter, so one voice
    can be recorded for all of them later (Kas, 21 Dec 2026: the browser voice for now). theatre.js plays them.
 
-   A scene is { beats: [...], turn: 'what the figure says when it is the child's turn' }, keyed by stage id.
+   A scene is { beats: [...], keyed by stage id, and
+     end:   what the figure says after his turn in the scene ("Yes! Now you find them.")
+     turn:  for a scene with no turn of his own: said with the chime at the end
+     first: what the first question afterwards is about: the last thing he saw (a part, or a sense) }
    Beats (one thing at a time):
      { enter: view }                      the figure arrives (front, back)
      { say }                              the figure speaks (12 words or fewer)
      { label: id | [ids], say, side, place, tag, on }   a pencil line and a paper tag to a part (side: the
                                           body's own left/right; place: put the tag left/right of the picture)
      { move: 'Wave your hands!' }         the figure asks the child to move: a moment to copy it
-     { close: view, from: id, say }       a close-up lifts off the body at that part and glides across
+     { close: view, from: id, say }       a close-up lifts off the body and glides across; a pencil ring stays where it came from
+                                             (BodyArt.where), so he always knows what it is (Kas)
+     { prop: name, out: id }                 an organ on its own comes out of that part (or out of a thing on the page)
+     { enter: view, out: [things] }          the picture comes out of those things
      { back: id | true }                  the close-up goes back into the body
      { turn: view, which: 'body', say }   turn over (front to back, hand to palm)
-     { prop, to: id, off: [x, y], say }   a paper prop glides to beside a part; { act: ring | bite | sniff | land | shine }
+     { prop, to: id, off: [x, y], flip, say }   a paper prop (flip: mirrored) glides to beside a part; { act: ring | bite | sniff | land | shine }
      { fix: id, tag, say }                a label's word changes
-     { putBack: id, say }                 his turn inside the scene: drag the close-up back to that part
+     { person: name, at: 0 to 1, say }    a person walks on to that place on the page, or moves to it
+     { air: [ids], say }                  a pencil arrow for the air, through those parts
      { glow: id }, { clear: true | 'all' }, { pause: ms }, { pose: name }
-   What a scene teaches is what the stage's questions ask (the same names and the same senses as atlas.js). */
+   His turn (with ask: the words on the amber card; then: what the figure says after):
+     { tap: id, side }, { touch: prop, act, at }, { words: [..], answer }, { tapTag: id }, { dragTag: id },
+     { putBack: id, say }, { journey: [ids], tap: true }
+   Moves added for Years 3 and 4 (scenes-y34.js):
+     { become: view, which: 'body' }      the figure (or close-up) turns into another picture of itself: its skeleton
+                                          shows, its arm bends. { tap: id, becomes: view }: he does it by tapping
+     { lift: id, to, h }, { home: id }    a part lifts out of the picture, and goes back (with ask: he drags it back)
+     { send: name, to, h, front }         a thing on the page glides to a place ([x, y], a part, or another thing)
+     { touch: name, over: name, h }       he taps a thing and it glides over another
+     { shake: id } { squeeze: id }        a part of the picture shakes, or squeezes
+     { act, on: name }                    beat, grind, tear, knock, wiggle: what a loose thing does; { swap: name, with }
+     { zones: [[id, words]] }, { sort: name, zone: id }   paper mats, and a thing put on one (with ask: he drags it)
+   With watch: true and say, the pretend finger does it instead ("Watch me"): for a kind of puzzle he hasn't met.
+   What a scene teaches is what the stage's questions ask, in the same order (Kas's lesson plan). */
 (function () {
   'use strict';
   const S = window.BodyScenes = window.BodyScenes || {};
@@ -27,102 +47,125 @@
       { label: 'head', say: 'This is my head.' },
       { label: 'arm', side: 'right', place: 'left', say: 'These are my arms.' },
       { label: 'hand', say: 'These are my hands.' },
+      { clear: true },
+      { pose: 'wave' },
       { move: 'Wave your hands!' },
+      { pose: 'rest' },
       { label: 'tummy', place: 'left', say: 'This is my tummy.' },
       { label: 'leg', side: 'right', place: 'left', say: 'These are my legs.' },
       { label: 'foot', say: 'These are my feet.' },
       { move: 'Stamp your feet!' },
       { clear: true },
-    ], turn: 'Now you find them. Your turn!' },
+      { tap: 'head', watch: true, say: 'Watch me. I tap my head.' },
+      { clear: true },
+      { tap: 'foot', ask: 'Tap my feet.', then: 'Yes! My feet.' },
+    ], end: 'Now you find more.', first: 'foot' },
 
     face: { beats: [
       { enter: 'front' },
-      { close: 'face', from: 'head', say: 'Let\u2019s look closely at my face.' },
+      { close: 'face', from: 'head', say: 'Let’s look closely at my face.' },
       { label: 'eye', say: 'These are my eyes.' },
+      { move: 'Blink your eyes!' },
       { label: 'nose', place: 'left', say: 'This is my nose.' },
       { label: 'mouth', say: 'This is my mouth.' },
       { label: 'ear', say: 'These are my ears.' },
-      { move: 'Blink your eyes!' },
-    ], turn: 'Now you find them. Your turn!' },
+      { clear: true },
+      { tap: 'ear', ask: 'Tap my ears.', then: 'Yes! My ears.' },
+    ], end: 'Now you find more.', first: 'ear' },
 
     name: { beats: [
       { enter: 'front' },
       { say: 'When a part glows, I say its name.' },
-      { glow: 'leg', side: 'left' },
-      { label: 'leg', side: 'left', glow: false, say: 'Leg!' },
+      { glow: 'head', say: 'Head!' },
+      { words: ['head', 'foot'], answer: 'head', watch: true, say: 'Watch me. I pick its name.' },
       { clear: true },
-      { glow: 'head' },
-      { label: 'head', glow: false, say: 'Head!' },
+      { glow: 'leg', side: 'left', say: 'Leg!' },
+      { words: ['arm', 'leg'], answer: 'leg', ask: 'What is it called?', then: 'Yes! Leg.' },
       { clear: true },
-    ], turn: 'Your turn. Say its name, then pick it.' },
+    ], end: 'Now you name more.', first: 'leg' },
 
     more: { beats: [
       { enter: 'front' },
       { label: 'neck', place: 'left', say: 'This is my neck.' },
       { label: 'shoulder', say: 'These are my shoulders.' },
+      { label: 'chest', place: 'left', say: 'This is my chest.' },
       { label: 'elbow', say: 'These are my elbows.' },
       { move: 'Bend your elbows!' },
-      { label: 'chest', place: 'left', say: 'This is my chest.' },
       { label: 'knee', say: 'These are my knees.' },
       { move: 'Bend your knees!' },
-      { close: 'face', from: 'head' },
-      { label: 'teeth', say: 'These are my teeth.' },
-    ], turn: 'Now you find them. Your turn!' },
+      { clear: true },
+      { tap: 'knee', ask: 'Tap my knees.', then: 'Yes! My knees.' },
+    ], end: 'Now you find more.', first: 'knee' },
 
     senses: { beats: [
       { enter: 'front' },
-      { close: 'face', from: 'head', say: 'My body tells me about the world.' },
-      { prop: 'lamp-off', to: 'eye', off: [1, -0.6] },
+      { prop: 'feather', to: 'hand', off: [1, 0] },
+      { act: 'land', say: 'Soft! I feel with my skin.' },
+      { clear: 'all' },
+      { close: 'face', from: 'head' },
+      { prop: 'lamp-off', to: 'eye', off: [1, -0.6], flip: true },
       { act: 'shine' },
       { label: 'eye', place: 'left', say: 'I see with my eyes.' },
       { clear: 'all' },
-      { prop: 'bell', to: 'ear', off: [1, 0] },
-      { act: 'ring', say: 'Ding! I hear with my ears.' },
-      { label: 'ear', place: 'left' },
-      { clear: 'all' },
+      { pose: 'nose' },
       { prop: 'flower', to: 'nose', off: [1, 0.5] },
       { act: 'sniff', say: 'I smell with my nose.' },
       { label: 'nose', place: 'left' },
       { clear: 'all' },
+      { pose: 'mouth' },
       { prop: 'apple', to: 'mouth', off: [1, 0.3] },
       { act: 'bite', say: 'Yum! I taste with my tongue, in my mouth.' },
       { label: 'mouth', place: 'left' },
       { clear: 'all' },
-      { back: 'head' },
-      { prop: 'feather', to: 'hand', off: [1, 0] },
-      { act: 'land', say: 'Soft! I feel with my hands.' },
-      { label: 'hand', place: 'left', side: 'left' },
+      { pose: 'ear' },
+      { prop: 'bell', to: 'ear', off: [1, 0] },
+      { touch: 'bell', act: 'ring', ask: 'Tap the bell.', then: 'Ding! I hear with my ears.' },
+      { label: 'ear', place: 'left' },
       { clear: 'all' },
-    ], turn: 'Your turn. Which part helps?' },
+      { pose: 'rest' },
+      { tap: 'ear', ask: 'Tap the part I hear with.', then: 'Yes! I hear with my ears.' },
+    ], end: 'Now you find more.', first: 'hear' },
 
     label: { beats: [
       { enter: 'front' },
-      { say: 'Scientists put names on pictures, like this.' },
-      { label: ['head', 'shoulder', 'elbow', 'hand', 'knee', 'foot'] },
+      { say: 'A science book puts names on pictures.' },
+      { label: ['shoulder', 'elbow', 'hand', 'knee', 'foot'] },
       { say: 'Each name points to its part.' },
       { clear: true },
-    ], turn: 'Now you put the names on. Your turn!' },
+      { dragTag: 'knee', watch: true, say: 'Watch me. I drag the name to my knee.' },
+      { clear: true },
+      { dragTag: 'head', ask: 'Drag the name to my head.', then: 'Yes! Head.' },
+      { clear: true },
+    ], end: 'Now you put the names on.' },
 
     handsfeet: { beats: [
       { enter: 'front' },
-      { close: 'hand', from: 'hand', say: 'Let\u2019s look closely at my hand.' },
+      { close: 'hand', from: 'hand', say: 'Let’s look closely at my hand.' },
       { label: 'finger', say: 'These are my fingers.' },
-      { label: 'thumb', say: 'This is my thumb.' },
+      { move: 'Wiggle your fingers!' },
       { label: 'nail', place: 'left', say: 'These are my nails.' },
       { label: 'knuckle', place: 'left', say: 'These are my knuckles.' },
       { label: 'wrist', say: 'This is my wrist.' },
-      { move: 'Wiggle your fingers!' },
       { turn: 'palm', say: 'Now the other side.' },
       { label: 'palm', say: 'This is my palm.' },
-      { back: 'hand' },
-      { close: 'foot', from: 'foot', say: 'Now my foot.' },
-      { label: 'toe', say: 'These are my toes.' },
+      { turn: 'hand', say: 'And back again.' },
+      { label: 'thumb', say: 'This is my thumb.' },
+      { clear: true },
+      { tap: 'thumb', ask: 'Tap my thumb.', then: 'Yes! My thumb.' },
+    ], end: 'Now you find more.', first: 'thumb' },
+
+    feet: { beats: [
+      { enter: 'front' },
+      { close: 'foot', from: 'foot', say: 'Let’s look closely at my foot.' },
+      { label: 'toe', dx: -120, say: 'These are my toes.' },
+      { move: 'Wiggle your toes!' },
       { label: 'toenail', say: 'These are my toenails.' },
-      { label: 'heel', say: 'This is my heel.' },
       { label: 'ankle', say: 'This is my ankle.' },
       { label: 'sole', say: 'The sole is underneath.' },
-      { move: 'Wiggle your toes!' },
-    ], turn: 'Now you find them. Your turn!' },
+      { label: 'heel', say: 'This is my heel, at the back.' },
+      { clear: true },
+      { tap: 'heel', ask: 'Tap my heel.', then: 'Yes! My heel.' },
+    ], end: 'Now you find more.', first: 'heel' },
 
     facesmall: { beats: [
       { enter: 'front' },
@@ -134,66 +177,147 @@
       { label: 'lips', place: 'left', say: 'These are my lips.' },
       { label: 'chin', say: 'This is my chin.' },
       { move: 'Touch your chin!' },
-    ], turn: 'Now you find them. Your turn!' },
+      { clear: true },
+      { tap: 'chin', ask: 'Tap my chin.', then: 'Yes! My chin.' },
+    ], end: 'Now you find more.', first: 'chin' },
 
     back: { beats: [
       { enter: 'front' },
       { say: 'Now I turn around.' },
       { turn: 'back', which: 'body' },
-      { label: 'back', place: 'left', say: 'This is my back.' },
       { label: 'bottom', say: 'This is my bottom.' },
       { label: 'calf', say: 'These are my calves.' },
       { label: 'heel', place: 'left', side: 'left', say: 'These are my heels.' },
-    ], turn: 'Now you find them. Your turn!' },
+      { label: 'back', place: 'left', say: 'This is my back.' },
+      { clear: true },
+      { tap: 'back', ask: 'Tap my back.', then: 'Yes! My back.' },
+    ], end: 'Now you find more.', first: 'back' },
 
     every: { beats: [
       { enter: 'front' },
-      { label: 'hip', say: 'These are my hips.' },
-      { move: 'Put your hands on your hips!' },
       { label: 'thigh', place: 'left', say: 'These are my thighs.' },
       { label: 'shin', say: 'These are my shins.' },
       { label: 'ankle', place: 'left', say: 'These are my ankles.' },
       { label: 'wrist', say: 'These are my wrists.' },
-    ], turn: 'Now you find them. Your turn!' },
+      { label: 'hip', place: 'left', say: 'These are my hips.' },
+      { move: 'Put your hands on your hips!' },
+      { clear: true },
+      { tap: 'hip', ask: 'Tap my hips.', then: 'Yes! My hips.' },
+    ], end: 'Now you find more.', first: 'hip' },
 
     sides: { beats: [
       { enter: 'front' },
-      { label: 'hand', side: 'left', tag: 'left hand', say: 'This is my left hand.' },
-      { say: 'I face you, so it is on your right.' },
-      { label: 'hand', side: 'right', tag: 'right hand', say: 'This is my right hand.' },
-      { move: 'Hold up your own left hand!' },
-      { clear: true },
-      { say: 'Now I turn around.' },
+      { say: 'I turn around, so we face the same way.' },
       { turn: 'back', which: 'body' },
-      { label: 'hand', side: 'left', tag: 'left hand', say: 'Now my left hand is on your left.' },
-    ], turn: 'Your turn. Left or right?' },
+      { label: 'hand', side: 'left', tag: 'left hand', say: 'This is my left hand.' },
+      { move: 'Hold up your left hand!', hold: 2200 },
+      { label: 'hand', side: 'right', tag: 'right hand', say: 'This is my right hand.' },
+      { move: 'Hold up your right hand!', hold: 2200 },
+      { tap: 'foot', side: 'left', watch: true, say: 'Watch me. I tap my left foot.' },
+      { clear: true },
+      { tap: 'foot', side: 'right', ask: 'Tap my right foot.', then: 'Yes! My right foot.' },
+    ], end: 'Now you find more.', first: 'foot', firstSide: 'right' },
 
     scenes: { beats: [
       { enter: 'front' },
-      { close: 'face', from: 'head', say: 'Something happens. Which sense tells me?' },
-      { prop: 'bell', to: 'ear', off: [1, 0] },
-      { act: 'ring', say: 'The bell rings. I hear it.' },
-      { clear: 'all' },
+      { close: 'face', from: 'head', say: 'Something happens. Which part tells me?' },
       { prop: 'apple', to: 'mouth', off: [1, 0.3] },
-      { act: 'bite', say: 'The apple is sweet. I taste it.' },
+      { act: 'bite', say: 'The apple is sweet.' },
+      { glow: 'mouth', say: 'My mouth tells me. I taste it.' },
       { clear: 'all' },
-    ], turn: 'Your turn. Which sense tells you?' },
+      { prop: 'bell', to: 'ear', off: [1, 0] },
+      { touch: 'bell', act: 'ring', ask: 'Tap the bell.', then: 'The bell rings.' },
+      { tap: 'ear', ask: 'Tap the part that heard the bell.', then: 'Yes! My ears heard it.' },
+      { clear: 'all' },
+    ], end: 'Now you find more.', first: 'hear' },
 
     missing: { beats: [
       { enter: 'front' },
-      { label: ['head', 'elbow', 'knee'], say: 'Here are some names.' },
+      { label: ['shoulder', 'elbow', 'knee'], say: 'Here are some names.' },
       { label: 'hand', tag: '?', say: 'Oh! One name is missing.' },
-      { fix: 'hand', tag: 'hand', say: 'It is hand!' },
+      { words: ['hand', 'neck'], answer: 'hand', watch: true, say: 'Watch me. Which word goes there?' },
+      { fix: 'hand', tag: 'hand', say: 'Hand!' },
       { clear: true },
-    ], turn: 'Your turn. Which word is missing?' },
+      { label: ['shoulder', 'hand', 'knee'], glow: false },
+      { label: 'foot', tag: '?', place: 'left', say: 'One name is missing.' },
+      { words: ['chest', 'foot'], answer: 'foot', ask: 'Which word is missing?' },
+      { fix: 'foot', tag: 'foot', say: 'Yes! Foot.' },
+      { clear: true },
+    ], end: 'Now you find more.' },
 
     wrong: { beats: [
       { enter: 'front' },
-      { label: ['head', 'knee'], say: 'Here are some names.' },
+      { label: ['shoulder', 'knee'], say: 'Here are some names.' },
       { label: 'hand', tag: 'foot', say: 'Oops! Is this my foot?' },
-      { fix: 'hand', tag: 'hand', say: 'No! It is my hand.' },
+      { tapTag: 'hand', watch: true, say: 'Watch me. I tap the wrong one.' },
+      { fix: 'hand', tag: 'hand', say: 'It is my hand.' },
       { clear: true },
-    ], turn: 'Your turn. Find the wrong one.' },
+      { label: ['shoulder', 'hand'], glow: false },
+      { label: 'foot', place: 'left', glow: false },
+      { label: 'elbow', tag: 'head', glow: false },
+      { tapTag: 'elbow', ask: 'One name is wrong. Tap it.' },
+      { fix: 'elbow', tag: 'elbow', say: 'Yes! It is my elbow.' },
+      { clear: true },
+    ], end: 'Now you find more.' },
+  };
+
+  S.teeth = {
+    mouth: { beats: [
+      { enter: 'front' },
+      { close: 'mouth', from: 'mouth', say: 'Let’s look inside my mouth.' },
+      { label: 'lips', say: 'These are my lips.' },
+      { label: 'teeth', place: 'left', say: 'These are my teeth.' },
+      { move: 'Show me your teeth!' },
+      { label: 'gums', place: 'left', say: 'My teeth grow out of my gums.' },
+      { label: 'tongue', say: 'This is my tongue.' },
+      { move: 'Stick out your tongue!' },
+      { clear: true },
+      { tap: 'tongue', ask: 'Tap my tongue.', then: 'Yes! My tongue.' },
+    ], end: 'Now you find more.', first: 'tongue' },
+  };
+
+  S.growing = {
+    grow: { beats: [
+      { person: 'baby', at: 0.2, say: 'I was a baby once.' },
+      { person: 'child', at: 0.5, say: 'Then I grew into a child.' },
+      { person: 'adult', at: 0.8, say: 'Now I am an adult.' },
+      { say: 'Every adult was once a baby.' },
+      { touch: 'baby', ask: 'Tap the baby.', then: 'Yes! The baby.' },
+    ], end: 'Now you find more.', first: 'baby' },
+
+    order: { beats: [
+      { person: 'child', at: 0.2 },
+      { person: 'adult', at: 0.5 },
+      { person: 'baby', at: 0.8, say: 'Oh! We are all mixed up.' },
+      { touch: 'baby', watch: true, at: 0.09, say: 'Watch me. I tap the youngest first.', then: 'The baby is first.' },
+      { person: 'child', at: 0.3, say: 'Then the child.' },
+      { person: 'adult', at: 0.6, say: 'Then the adult.' },
+      { say: 'Mixed up again!' },
+      { person: 'baby', at: 0.88 },
+      { person: 'adult', at: 0.3 },
+      { person: 'child', at: 0.62 },
+      { touch: 'baby', at: 0.1, ask: 'Who comes first? Tap the youngest.', then: 'Yes! The baby is first.' },
+      { person: 'child', at: 0.42, say: 'Then the child.' },
+      { person: 'adult', at: 0.8, say: 'Then the adult.' },
+    ], end: 'Now you put them in order.' },
+  };
+
+  S.breathing = {
+    air: { beats: [
+      { enter: 'front' },
+      { move: 'Take a big breath in!', hold: 2600 },
+      { close: 'chest', from: 'chest', say: 'I breathe in air. Where does it go?' },
+      { label: 'nose', say: 'In through my nose.' },
+      { label: 'mouth', place: 'left', say: 'Or in through my mouth.' },
+      { clear: true },
+      { air: ['nose', 'windpipe', 'lungs'], say: 'Down it goes, into my lungs.' },
+      { label: 'lungs', place: 'left', say: 'These are my lungs.' },
+      { back: 'chest' },
+      { prop: 'asleep', at: [0.8, 0.62], say: 'Even asleep, I still breathe.' },
+      { clear: 'all' },
+      { close: 'chest', from: 'chest' },
+      { tap: 'lungs', ask: 'Tap my lungs.', then: 'Yes! My lungs.' },
+    ], end: 'Now you find more.', first: 'lungs' },
   };
 })();
 
@@ -290,6 +414,56 @@
       { glow: 'lungs', say: 'It picks up oxygen there.' },
       { glow: 'leftSide', say: 'My left side pumps it round my body.' },
       { glow: 'bodyBox' },
+    ], turn: 'Your turn!' },
+  };
+
+  /* ---------- Food's journey: Years 7 and 8 (Year 4 is in scenes-y34.js) ---------- */
+  S.food = {
+    broken: { beats: [
+      { enter: 'front' },
+      { aside: true, say: 'My food is made of big molecules.' },
+      { prop: 'chain', at: 'card', say: 'They are like long chains.' },
+      { act: 'split', say: 'Digestion breaks them into small ones.' },
+      { say: 'Starch breaks into sugars, like glucose.' },
+      { say: 'Proteins break into amino acids.' },
+      { say: 'Fats break into fatty acids and glycerol.' },
+    ], turn: 'Your turn!' },
+
+    enzymes: { beats: [
+      { enter: 'front' },
+      { aside: true, say: 'Enzymes are like tiny scissors.' },
+      { prop: 'chain', at: 'card' },
+      { prop: 'scissors', at: 'card', dy: -150 },
+      { act: 'cut', say: 'They cut big molecules into small ones.' },
+      { act: 'split' },
+      { say: 'Amylase cuts starch. It is in my spit.' },
+      { say: 'Protease cuts proteins. Lipase cuts fats.' },
+      { say: 'My stomach makes acid. My liver makes bile.' },
+    ], turn: 'Your turn!' },
+
+    blood: { beats: [
+      { enter: 'front' },
+      { close: 'villi', from: 'tummy', say: 'This is inside my small intestine, very close up.' },
+      { label: 'villus', say: 'These tiny finger shapes are villi.' },
+      { label: 'bloodVessel', place: 'left', say: 'Goodness passes through them into my blood.' },
+    ], turn: 'Your turn!' },
+
+    bacteria: { beats: [
+      { enter: 'front' },
+      { close: 'inside', from: 'tummy' },
+      { glow: 'largeIntestine', say: 'Helpful bacteria live in my large intestine.' },
+      { say: 'They break down fibre and make some vitamins.' },
+      { say: 'My large intestine takes water back.' },
+    ], turn: 'Your turn!' },
+
+    explain: { beats: [
+      { enter: 'front' },
+      { close: 'inside', from: 'tummy', say: 'Every part is just right for its job.' },
+      { glow: 'mouth', say: 'Chewing makes small pieces, so enzymes work faster.' },
+      { glow: 'stomach', say: 'My stomach acid kills germs.' },
+      { glow: 'smallIntestine', say: 'My small intestine is long and folded.' },
+      { label: 'rectum', place: 'left', say: 'The end of the tube is my rectum.' },
+      { label: 'anus', say: 'The way out is my anus.' },
     ], turn: 'Your turn!' },
   };
 })();
