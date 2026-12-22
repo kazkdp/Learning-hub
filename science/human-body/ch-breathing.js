@@ -8,12 +8,13 @@
    hub's health pages.
    The chest picture shows the air as an arrow only when a question needs it (q.art = { air: true }).
    Stage ids never change (kit/curriculum.js "science/human-body/breathing.html").
-   Pictures: 'chest' (breathing out) and 'chestIn' (breathing in), 'alveoli' (the air sacs), 'belljar' and
+   Pictures: 'openChest', 'chest' (breathing out) and 'chestIn' (breathing in), 'alveoli' (the air sacs), 'belljar' and
    'belljarIn' (the bell-jar model). */
 (function () {
   'use strict';
 
   const CH = ['chest'];
+  const OC = ['openChest'];
   const BOTH = ['chest', 'chestIn'];
   const AV = ['alveoli'];
   const JAR = ['belljar'];
@@ -32,10 +33,10 @@
         { note: 'The whole picture', mix: [{ k: 'choose', bank: 'air', n: 3 }, { k: 'tap', pool: ['nose', 'mouth', 'lungs'], n: 0, views: CH }] },
       ] },
     { id: 'airway', name: 'Where the air goes', short: 'The airway', band: 'y6', skill: 'The air\u2019s journey',
-      line: 'Air goes in through your nose, down a tube in your neck called the windpipe, and into your lungs.',
+      line: 'Air goes in through my nose, down a tube in my neck called the windpipe, and into my lungs.',
       steps: [
-        { note: '3 labels, with faint guides', mix: [{ k: 'label', pool: ['windpipe', 'lungs', 'heart'], n: 3, guide: true, views: CH }] },
-        { note: 'The air\u2019s journey: 3 steps', mix: [{ k: 'order', path: AIR, n: 3, thing: 'air', views: CH }, { k: 'tap', pool: ['windpipe', 'lungs', 'heart', 'ribs'], n: 3, views: CH }] },
+        { note: 'Move the air: 2 glow', mix: [{ k: 'follow', path: AIR, thing: 'air', n: 2, views: OC, others: ['heart'] }] },
+        { note: 'Move the air; 3 names', mix: [{ k: 'follow', path: AIR, thing: 'air', n: 0, views: OC, others: ['heart'] }, { k: 'label', pool: AIR, n: 3, views: OC }] },
       ] },
     // ---------- KS3 ----------
     { id: 'label', name: 'The parts for breathing', short: 'Labels', band: 'y7', skill: 'The gas exchange system', noJump: true, fluent: true,

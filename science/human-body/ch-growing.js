@@ -5,17 +5,16 @@
    taught elsewhere in the hub). The changes taught are only what the body does: bones grow, teeth change, and in
    old age the skin wrinkles and the bones and muscles get weaker.
    Stage ids never change (kit/curriculum.js "science/human-body/growing.html").
-   Pictures: 'lifeStages' (in order, youngest on the left) and 'lifeMixed' (mixed up, for putting in order). */
+   Pictures: 'lifeStages' and 'lifeThree' (in order, youngest on the left). */
 (function () {
   'use strict';
 
   const LS = ['lifeStages'];
-  const MIX = ['lifeMixed'];
   const THREE = ['baby', 'child', 'adult'];
   const L3 = ['lifeThree'];
   const ALL = ['baby', 'toddler', 'child', 'teenager', 'adult', 'olderAdult'];
-  const ORDER = { ask: 'Put them in order, from the youngest to the oldest. Tap the words.', askFirst: 'Start with the youngest.', askHint: 'It is a little older.' };
-  const ord = (path, n) => Object.assign({ k: 'order', path, n, views: MIX }, ORDER);
+  // The pictures are the cards; each person stands in its place on the line when it is tapped.
+  const line6 = (n) => ({ k: 'order', path: ALL, n, views: LS, build: true, ask: 'Put them in order. Tap the youngest first.', askFirst: 'Look for the youngest one.', askHint: 'It is a little older.' });
 
   const line3 = { k: 'order', path: THREE, n: 3, views: L3, build: true, ask: 'Who comes first? Tap the youngest first.', askFirst: 'Look for the smallest one.', askHint: 'It is a little older.' };
 
@@ -34,28 +33,29 @@
         { note: '3 people, and what comes next', mix: [line3, { k: 'choose', bank: 'grow', n: 2 }] },
       ] },
     { id: 'stages', name: 'The stages of life', short: 'Life stages', band: 'y5', skill: 'The stages of a human life',
-      line: 'People go through stages as they grow up and grow old: baby, toddler, child, teenager, adult and older adult.',
+      line: 'I go through stages: baby, toddler, child, teenager, adult, then older adult.',
       steps: [
-        // (no labels here: six people side by side are too small for six name tags on a phone)
+        // (no labels here: six people side by side are too small for six name tags)
         { note: 'Find them: 3 glow', mix: [{ k: 'tap', pool: ALL, n: 3, views: LS }] },
-        { note: 'Name the stage; find it', mix: [{ k: 'name', pool: ALL, n: 3, views: LS }, { k: 'tap', pool: ALL, n: 0, views: LS }] },
-        { note: 'All 6, in order', mix: [ord(ALL, 6), { k: 'choose', bank: 'next', n: 3 }] },
+        { note: 'Find them: all 6', mix: [{ k: 'tap', pool: ALL, n: 0, views: LS }, line6(4)] },
+        { note: 'All 6, in order', mix: [line6(6), { k: 'slide', pool: ALL }] },
       ] },
-    { id: 'changes', name: 'How the body changes', short: 'Changes', band: 'y5', skill: 'How the body changes with age', same: true,
-      line: 'As a child grows, the bones grow longer and the baby teeth are replaced by adult teeth. In old age, the skin gets wrinkles, and the bones and muscles often get weaker.',
+    { id: 'changes', name: 'How my body changes', short: 'Changes', band: 'y5', skill: 'How the body changes with age',
+      line: 'Growing up: my bones get longer and I get adult teeth. Growing old: my skin wrinkles, and muscles and bones often get weaker.',
       steps: [
-        { note: 'Growing', mix: [{ k: 'choose', bank: 'changes', n: 3 }] },
-        { note: 'Growing and growing old', mix: [{ k: 'choose', bank: 'changes', n: 3 }, { k: 'choose', bank: 'next', n: 2 }] },
+        { note: 'Slide along my life', mix: [{ k: 'slide', pool: ALL }] },
+        { note: 'Growing up or growing old? 3 pieces', mix: [{ k: 'sort', bank: 'age', n: 3 }, { k: 'slide', pool: ALL }] },
+        { note: 'Sort 4; what changes', mix: [{ k: 'sort', bank: 'age', n: 4 }, { k: 'choose', bank: 'changes', n: 2 }] },
       ] },
   ];
 
   const O = (word, pic) => ({ word, pic });
   const OPTS = {
     yes: O('Yes'), no: O('No'),
-    longer: O('They grow longer.'), shorter: O('They get shorter.'), sameBones: O('They stay the same.'),
-    adultTeeth: O('Adult teeth grow in their place.'), noTeeth: O('No more teeth grow.'), backAgain: O('The same baby teeth grow back.'),
-    wrinkles: O('It gets wrinkles.'), green: O('It turns green.'), smoother: O('It gets thicker and smoother.'),
-    weaker: O('weaker'), stronger: O('stronger'), longerOld: O('longer'),
+    longerBones: { word: 'They get longer.', prop: 'bone-adult' }, shorterBones: { word: 'They get shorter.', prop: 'bone-child' },
+    adultTeeth: { word: 'adult teeth', prop: 'teeth-adult' }, noTeeth: { word: 'no more teeth', prop: 'teeth-child' },
+    oldSkin: { word: 'It gets wrinkles.', prop: 'hand-old' }, youngSkin: { word: 'It gets smoother.', prop: 'hand-young' },
+    weaker: { word: 'They often get weaker.', prop: 'muscle-weak' }, stronger: { word: 'They get stronger.', prop: 'muscle-strong' },
   };
   const BANKS = {
     grow: [
@@ -63,22 +63,23 @@
       { q: 'What does a child grow into?', prop: 'child', a: 'adult', opts: ['adult', 'baby'], after: 'A child grows into an adult.' },
       { q: 'Was every adult once a baby?', prop: 'adult', a: 'yes', opts: ['yes', 'no'], after: 'Every adult was once a baby.' },
     ],
-    next: [
-      { q: 'Which stage comes after being a child?', view: 'lifeStages', a: 'teenager', opts: ['teenager', 'toddler', 'baby'] },
-      { q: 'Which stage comes after being a baby?', view: 'lifeStages', a: 'toddler', opts: ['toddler', 'adult', 'olderAdult'] },
-      { q: 'Which stage comes after being an adult?', view: 'lifeStages', a: 'olderAdult', opts: ['olderAdult', 'teenager', 'child'] },
-    ],
     changes: [
-      { q: 'As a child grows, what happens to the bones?', view: 'lifeStages', a: 'longer', opts: ['longer', 'shorter', 'sameBones'] },
-      { q: 'A child\u2019s baby teeth fall out. What happens next?', pic: '\uD83E\uDDB7', a: 'adultTeeth', opts: ['adultTeeth', 'noTeeth', 'backAgain'] },
-      { q: 'In old age, what often happens to the skin?', view: 'lifeStages', glow: ['olderAdult'], a: 'wrinkles', opts: ['wrinkles', 'green', 'smoother'] },
-      { q: 'In old age, the bones and muscles often get…', view: 'lifeStages', glow: ['olderAdult'], a: 'weaker', opts: ['weaker', 'stronger', 'longerOld'] },
+      { q: 'I am a child. What happens to my bones as I grow up?', prop: 'child', a: 'longerBones', opts: ['longerBones', 'shorterBones'], tip: 'Think: do I get taller, or smaller?', after: 'My bones get longer.' },
+      { q: 'My baby teeth fall out. What grows in their place?', prop: 'child', a: 'adultTeeth', opts: ['adultTeeth', 'noTeeth'], tip: 'Think of a grown-up\u2019s mouth.', after: 'Adult teeth grow in their place.' },
+      { q: 'I am old now. What happens to my skin?', prop: 'olderAdult', a: 'oldSkin', opts: ['oldSkin', 'youngSkin'], tip: 'Think of an older person\u2019s hands.', after: 'My skin gets wrinkles.' },
+      { q: 'I am old now. What happens to my muscles?', prop: 'olderAdult', a: 'weaker', opts: ['weaker', 'stronger'], tip: 'Is it easier or harder to lift things now?', after: 'My muscles often get weaker.' },
     ],
+  };
+  const SORTS = {
+    age: { ask: 'Growing up, or growing old? Drag each one.', groups: [
+      { id: 'up', word: 'growing up', of: ['bone-adult', 'teeth-adult'], tip: 'This happens to a child who is growing.' },
+      { id: 'old', word: 'growing old', of: ['hand-old', 'muscle-weak'], tip: 'This often happens to an older adult.' },
+    ] },
   };
 
   window.BodyChapters = window.BodyChapters || {};
   window.BodyChapters.growing = {
-    id: 'growing', title: 'Growing up', short: 'Growing', emoji: '\uD83C\uDF31', STAGES, BANKS, OPTS,
+    id: 'growing', title: 'Growing up', short: 'Growing', emoji: '\uD83C\uDF31', STAGES, BANKS, OPTS, SORTS,
     words: { item: 'question', items: 'questions', expert: 'Growing-up expert', expertLine: 'You know the stages of a life, from a baby to an older adult, and how the body changes.' },
   };
 })();

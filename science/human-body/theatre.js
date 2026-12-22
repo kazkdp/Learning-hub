@@ -394,7 +394,8 @@
     const f = current(); if (!f) return true;
     const list = [...f.el.querySelectorAll('[data-organ="' + id + '"]')], g = list.length ? list : [...glow(f, id).children];   // (not the glow itself: its transform puts it in its place)
     g.forEach((e) => { e.style.transformBox = 'fill-box'; e.style.transformOrigin = 'center'; });
-    const ok = await tween(kind === 'shake' ? 1500 : 2200, (t, raw) => {
+    const ok = await tween(kind === 'shake' ? 1500 : kind === 'breathe' ? 5200 : 2200, (t, raw) => {
+      if (kind === 'breathe') { const k = 1 + 0.045 * (1 - Math.cos(raw * Math.PI * 4)); g.forEach((e) => { e.style.transform = 'scale(' + k + ')'; }); return; }
       const w = Math.sin(raw * Math.PI * (kind === 'shake' ? 16 : 6));
       const tr = kind === 'shake' ? 'translateX(' + 5 * w * (1 - raw * 0.5) + 'px)' : 'scale(' + (1 + 0.05 * w) + ',' + (1 - 0.05 * w) + ')';
       g.forEach((e) => { e.style.transform = tr; });
@@ -402,10 +403,11 @@
     g.forEach((e) => { e.style.transform = ''; });
     return ok;
   }
-  async function act(kind, on) {
+  async function act(kind, on, fast) {
     if (kind === 'beat') {   // the close-up (or the loose heart) beats: three soft squeezes
       const c = on || close, s0 = c && c.s; if (!c) return true;
-      for (let i = 0; i < 3; i++) { if (!await c.to({ s: 1.07 * s0 }, 170, easeOut)) return false; await c.to({ s: s0 }, 330); await wait(160); }
+      const q = fast ? [6, 120, 190, 40] : [3, 170, 330, 160];
+      for (let i = 0; i < q[0]; i++) { if (!await c.to({ s: 1.07 * s0 }, q[1], easeOut)) return false; await c.to({ s: s0 }, q[2]); await wait(q[3]); }
       return true;
     }
     const m = on || props[props.length - 1];
@@ -442,7 +444,7 @@
      The part is cut out of its drawing (BodyArt.piece), or it is the painted cut-out; its place stays as a dashed
      pencil shape. { lift: id, to: [x, y], h } then { home: id } (it glides back) or { home: id, ask } (he drags it). */
   async function lift(b) {
-    const f = current(), id = b.lift, q = A.piece && A.piece(id);
+    const f = current(), id = b.lift, own = f && A.spotIn && A.spotIn(f.view, id), q = own ? { box: own } : A.piece && A.piece(id);
     const m = f && makeProp(id);
     if (!m || !q) return true;
     props.push(m); m.id = id;
@@ -513,11 +515,69 @@
       m = makeProp(b.person);
       if (!m) return true;
       props.push(m);
-      const s = (TALLNESS[b.person] || 0.5) * 1000 / m.h;
+      const s = (TALLNESS[b.person] || 0.5) * (b.row && LAY === TALL ? 620 : 1000) / m.h;   // row: six in a line, smaller on the tall page
       m.set({ x: W - 60, y: LAY.ground - m.h * s / 2, s, o: 0 });
       if (!await m.to({ o: 1, x }, 800, ease)) return false;
     } else if (!await m.to({ x }, 900, ease, 40)) return false;
     return b.say ? say(b.say) : wait(200);
+  }
+  /* ---------- the line of life: six stops, from a baby to an older adult; the person above it changes as the handle slides ----------
+     lifeLine(host, { ids, start, names, stop }) is used here and by the "slide" puzzle (games.js). stop(id, from) is called
+     when he lets go. It returns { go(id, ms), at(), knob, stopEl(id), open, off }. */
+  function lifeLine(host, o) {
+    const ids = o.ids, n = ids.length, pct = (k) => 4 + 92 * k / (n - 1);
+    host.innerHTML = '<div class="life' + (o.names ? ' with-names' : '') + '"><div class="life-people">' + ids.map((id) => '<span data-who="' + id + '" style="height:' + Math.round((TALLNESS[id] || 0.5) / 0.62 * 100) + '%">' + picture(id) + '</span>').join('') +
+      '</div><div class="life-name"></div><div class="life-track">' + ids.map((id, k) => '<i data-stop="' + id + '" style="left:' + pct(k) + '%"></i>').join('') + '<b class="life-knob"></b></div></div>';
+    const track = host.querySelector('.life-track'), knob = host.querySelector('.life-knob'), name = host.querySelector('.life-name');
+    let k = ids.indexOf(o.start), x = k, from = k, held = null;
+    const L = { open: false, knob, at: () => ids[k], stopEl: (id) => track.querySelector('[data-stop="' + id + '"]') };
+    const set = (v) => {
+      x = Math.max(0, Math.min(n - 1, v)); k = Math.round(x);
+      knob.style.left = pct(x) + '%';
+      host.querySelectorAll('[data-who]').forEach((e, i) => e.classList.toggle('is-on', i === k));
+      name.textContent = cap(AT.word(ids[k]));
+    };
+    L.names = (on) => host.firstChild.classList.toggle('with-names', on);
+    L.go = (id, ms) => new Promise((res) => {
+      const a = x, z = ids.indexOf(id), t0 = performance.now();
+      if (calm()) ms = Math.min(ms, 90);
+      const step = (t) => { if (!host.isConnected) { res(false); return; } const q = Math.min(1, (t - t0) / ms); set(a + (z - a) * ease(Math.max(0, q))); if (q < 1) requestAnimationFrame(step); else res(true); };
+      requestAnimationFrame(step);
+    });
+    const where = (e) => { const r = track.getBoundingClientRect(); return ((e.clientX - r.left) / r.width * 100 - 4) / 92 * (n - 1); };
+    track.addEventListener('pointerdown', (e) => { if (!L.open || held !== null) return; held = e.pointerId; from = k; track.setPointerCapture(held); track.classList.add('is-held'); set(where(e)); });
+    track.addEventListener('pointermove', (e) => { if (e.pointerId === held) set(where(e)); });
+    const up = (e) => { if (e.pointerId !== held) return; held = null; track.classList.remove('is-held'); set(k); if (o.stop) o.stop(ids[k], ids[from]); };
+    track.addEventListener('pointerup', up); track.addEventListener('pointercancel', up);
+    set(k);
+    return L;
+  }
+  let life = null;
+  // { life: [ids], start } puts it on the page; { slideTo: id } slides it; { slideTo: id, ask } is his to slide.
+  async function layLife(b) {
+    const d = el('div', 'th-life'), at = LAY === TALL ? [40, 640, 920, 760] : [60, 170, 960, 640];
+    Object.assign(d.style, { left: at[0] + 'px', top: at[1] + 'px', width: at[2] + 'px', height: at[3] + 'px', opacity: 0 });
+    life = lifeLine(d, { ids: b.life, start: b.start, names: true, stop: (id) => life.let && life.let(id) });
+    if (!await tween(500, (t) => { d.style.opacity = t; })) return false;
+    return b.say ? say(b.say) : wait(300);
+  }
+  async function slideTo(b) {
+    if (!life) return true;
+    if (!b.ask) { const said = b.say ? say(b.say) : null; const ok = await life.go(b.slideTo, b.ms || 1300); return ok && said ? said : ok; }
+    const mid = (e) => { const r = e.getBoundingClientRect(); return spot({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }); };
+    const goal = life.stopEl(b.slideTo), t = turnCard(b.ask), my = run;
+    turnAt = { from: mid(life.knob), to: mid(goal) };
+    speak(b.ask);
+    const ok = await new Promise((res) => {
+      const chk = setInterval(() => { if (!live(my)) { clearInterval(chk); res(false); } }, 300);
+      const idle = setInterval(() => { goal.classList.add('hint'); speak(b.ask); }, 9000);
+      life.open = true;
+      life.let = (id) => { if (id !== b.slideTo) { goal.classList.add('hint'); return; } clearInterval(chk); clearInterval(idle); life.open = false; goal.classList.remove('hint'); good(); res(live(my)); };
+      const stopIdle = () => clearInterval(idle); goal.closest('.life-track').addEventListener('pointerdown', stopIdle, { once: true });
+      const gone = setInterval(() => { if (!live(my)) { clearInterval(idle); clearInterval(gone); } else if (!life.open) clearInterval(gone); }, 300);
+    });
+    t.remove();
+    return ok && (b.then ? say(b.then) : wait(600));
   }
   /* ---------- air: a pencil arrow through the parts, from the nose down to the lungs ---------- */
   async function airWay(b) {
@@ -665,6 +725,11 @@
     const vx = f.b[0] + (sx - left) / k, vy = f.b[1] + (sy - top) / k;
     return (A.hits(f.view)[id] || []).some((sh) => A.inShape(sh, vx, vy)) && (!side || A.sideOf(f.view, vx) === side);
   }
+  // A thing goes along a tube, point to point, at one steady speed.
+  async function along(m, pts) {
+    for (const p of pts) if (!await m.to({ x: p[0], y: p[1] }, Math.max(60, Math.hypot(p[0] - m.x, p[1] - m.y) * 1.9), (t) => t)) return false;
+    return true;
+  }
   async function journey(b) {
     const f = current();
     const m = makeProp(b.prop || 'food');
@@ -686,7 +751,9 @@
         if (!await waitFor((e) => partHit(f, id, e), () => glow(f, id))) { if (turn) turn.remove(); return false; }
       }
       const q = pt(id);
-      if (!await m.to({ x: q[0], y: q[1], lift: 0.4 }, 800, ease, 20)) return false;
+      const way = A.way ? A.way(f.view, ids[i - 1], id) : [];
+      if (way.length) { if (!await along(m, way.map((w) => figPoint(f, w)).concat([q]))) return false; }
+      else if (!await m.to({ x: q[0], y: q[1], lift: 0.4 }, 800, ease, 20)) return false;
       await m.to({ lift: 0 }, 160);
       if (!b.tap) glow(f, id);
       if (says[id]) { if (!await say(says[id])) return false; } else await wait(400);
@@ -780,6 +847,7 @@
     const near = (e) => { const p = spot(e); return Math.abs(p[0] - m.x) < m.w * m.s / 2 + 24 && Math.abs(p[1] - m.y) < m.h * m.s / 2 + 24; };
     const ok = await doOne(Object.assign({}, b, { then: null }), { at: [m.x, m.y], test: near, help: () => m.to({ lift: 1 }, 250).then(() => m.to({ lift: 0 }, 350)), done: () => good() });
     if (!ok) return false;
+    if (b.with) { m.swap(b.with); if (!await wait(350)) return false; }
     if (b.act && !await act(b.act, m)) return false;
     if (b.over && !await send({ send: b.touch, to: b.over, h: b.h, front: true })) return false;
     if (b.at != null) await m.to({ x: b.at * W }, 900, ease, 40);
@@ -877,7 +945,7 @@
     if (b.turn) { const ok = await turnTo(b.turn, b.which); if (b.say) return say(b.say); return ok; }
     if (b.pose) { if (!await pose(b.pose)) return false; return b.say ? say(b.say) : wait(350); }
     if (b.prop) { const ok = await prop(b); if (!ok) return false; if (b.say) return say(b.say); return true; }
-    if (b.act) { const said = b.act !== 'shine' && b.say && b.on ? say(b.say) : null; const ok = await act(b.act, b.on && propOf(b.on)); if (said) return said; if (b.say) return say(b.say); return ok; }
+    if (b.act) { const said = b.act !== 'shine' && b.say && b.on ? say(b.say) : null; const ok = await act(b.act, b.on && propOf(b.on), b.fast); if (said) return said; if (b.say) return say(b.say); return ok; }
     if (b.label) {
       const ids = [].concat(b.label);
       const sayP = b.say ? say(b.say) : null;
@@ -888,7 +956,7 @@
     if (b.tap) return tapPart(b);
     if (b.touch) return tapThing(b);
     if (b.become) { const ok = await become(b.become, b.which); return ok && b.say ? say(b.say) : ok; }
-    if (b.shake || b.squeeze) { const said = b.say ? say(b.say) : null; const ok = await partAct(b.shake || b.squeeze, b.shake ? 'shake' : 'squeeze'); return ok && said ? said : ok; }
+    if (b.shake || b.squeeze || b.breathe) { const said = b.say ? say(b.say) : null; const ok = await partAct(b.shake || b.squeeze || b.breathe, b.shake ? 'shake' : b.squeeze ? 'squeeze' : 'breathe'); return ok && said ? said : ok; }
     if (b.lift) { const ok = await lift(b); return ok && b.say ? say(b.say) : ok; }
     if (b.home) return home(b);
     if (b.send) { const ok = await send(b); return ok && b.say ? say(b.say) : ok; }
@@ -899,6 +967,8 @@
     if (b.tapTag) return tapTag(b);
     if (b.dragTag) return dragTag(b);
     if (b.person) return person(b);
+    if (b.life) return layLife(b);
+    if (b.slideTo) return slideTo(b);
     if (b.air) return airWay(b);
     if (b.putBack) return placeBack(b);
     if (b.aside) { if (!body) return true; const ok = await body.to(Object.assign({ y: body.y }, LAY.aside), 800); if (b.say) return say(b.say); return ok; }
@@ -977,5 +1047,5 @@
   }
 
   const onScreen = (p) => { const r = stage.getBoundingClientRect(); return p && [r.left + p[0] * K, r.top + p[1] * K]; };
-  window.Theatre = { play, stop, lines, picture, get turnAt() { return turnAt && { from: onScreen(turnAt.from), to: onScreen(turnAt.to) }; }, get playing() { return !!(root && root.classList.contains('show')); } };
+  window.Theatre = { play, stop, lines, picture, lifeLine, get turnAt() { return turnAt && { from: onScreen(turnAt.from), to: onScreen(turnAt.to) }; }, get playing() { return !!(root && root.classList.contains('show')); } };
 })();

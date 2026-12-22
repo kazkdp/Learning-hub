@@ -402,6 +402,38 @@
   @media (prefers-reduced-motion: reduce) {
     .glow, .answer-card, .overlay.show, .tag, .gap-hole *, .is-turned { animation: none !important; }
   }
+  /* Years 5 and 6: two gaps, what makes it happen, the line of life */
+  .gap-line.two .gap-hole { width: clamp(130px, 17vw, 190px); height: clamp(120px, 23vh, 180px); }
+  .gap-line.two .gap-hole .paper-pic { height: clamp(70px, 14vh, 115px); }
+  .gap-hole.is-hint { border-color: var(--amber); border-style: solid; }
+  .cause { margin: auto; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: clamp(20px, 5vw, 70px); }
+  .cause > .paper-pic { height: min(76%, 330px); width: auto; max-width: 42%; }
+  .cause > .crop-svg.wide { width: 56%; height: 82%; border-radius: 22px; }
+  .cause-heart, .cause-by { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .cause-heart .paper-pic { height: clamp(110px, 24vh, 190px); width: auto; animation: gapBeat 1.3s ease infinite; }
+  .cause-heart.beats-fast .paper-pic { animation-duration: .5s; }
+  .cause-heart em { font-style: normal; font-weight: 700; font-size: 1.2rem; }
+  .cause-by .paper-pic { height: clamp(100px, 24vh, 190px); width: auto; }
+  .life-fig { width: 100%; height: 100%; }
+  .life { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; touch-action: none; user-select: none; }
+  .life-people { position: relative; flex: 1; min-height: 0; width: 100%; }
+  .life-people span { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; opacity: 0; transition: opacity .25s; }
+  .life-people span.is-on { opacity: 1; }
+  .life-people .paper-pic { height: 100%; width: auto; max-width: 90%; object-fit: contain; }
+  .life-name { height: 1.5em; margin-top: 4px; font-weight: 700; font-size: clamp(1.2rem, 2.4vw, 1.6rem); visibility: hidden; }
+  .life.with-names .life-name { visibility: visible; }
+  .life-track { position: relative; width: min(94%, 860px); height: 84px; flex: none; cursor: pointer; }
+  .life-track::before { content: ""; position: absolute; left: 4%; right: 4%; top: 38px; height: 8px; border-radius: 4px; background: #D8C8A6; }
+  .life-track i { position: absolute; top: 42px; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: #FBF7EF; border: 4px solid #C3AF88; box-sizing: border-box; }
+  .life-track i.hint { border-color: var(--amber); box-shadow: 0 0 0 12px rgba(217, 146, 26, .3); }
+  .life-knob { position: absolute; top: 42px; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: var(--blue); border: 5px solid #FBF7EF; box-sizing: border-box;
+    box-shadow: 0 4px 10px rgba(60, 40, 20, .35); }
+  .life-track.is-held .life-knob { transform: scale(1.08); }
+  .th-life { position: absolute; }
+  .th-life .life-name { font-size: 40px; }
+  .th-life .life-track { width: 100%; max-width: none; }
+  body[data-calm="true"] .cause-heart .paper-pic { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .cause-heart .paper-pic { animation: none; } }
 </style>
 </head>
 <body data-mode="kid">
@@ -514,6 +546,7 @@
 <script src="human-body/cells-art.js?v=2"></script>
 <script src="human-body/life-art.js?v=3"></script>
 <script src="human-body/play-art.js?v=2"></script>
+<script src="human-body/flow-art.js?v=1"></script>
 <script src="human-body/atlas.js?v=9"></script>
 <script src="human-body/ch-outside.js?v=4"></script>
 <script src="human-body/ch-growing.js?v=2"></script>
@@ -529,6 +562,7 @@
 <script src="human-body/route.js?v=1"></script>
 <script src="human-body/scenes.js?v=8"></script>
 <script src="human-body/scenes-y34.js?v=1"></script>
+<script src="human-body/scenes-y56.js?v=1"></script>
 <script src="human-body/theatre.js?v=9"></script>
 <script src="human-body/games.js?v=1"></script>
 <script src="human-body/game.js?v=16"></script>

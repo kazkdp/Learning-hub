@@ -1,4 +1,4 @@
-/* My Body – chapter: seeing and hearing (ch-senses.js). 11 stages, Year 3 to KS3.
+/* My Body – chapter: seeing and hearing (ch-senses.js). 14 stages, Year 3 to KS3.
    (The five senses and their body parts are in "the outside of my body", Year 1.)
    Year 3 (Light): "recognise that they need light in order to see things". Year 6 (Light): "objects are seen
    because they give out or reflect light into the eye"; "light appears to travel in straight lines".
@@ -8,13 +8,12 @@
    inner ear", "auditory range of humans and animals".
    Body only (Kas, 21 Dec 2026): nothing on looking after eyes or ears; that is taught elsewhere in the hub.
    Stage ids never change (kit/curriculum.js "science/human-body/senses.html").
-   Pictures: 'eye' / 'eyeBright' / 'eyeDim' (one eye, big), 'seeing' (lamp, ball, face), 'eyeSection',
+   Pictures: 'eye' / 'eyeBright' / 'eyeDim' (one eye, big), 'seeing' and 'seeingDark' (lamp, ball, face), 'eyeSection',
    'earSection'. */
 (function () {
   'use strict';
 
   const EYE = ['eye'];
-  const PUP = ['eyeBright', 'eyeDim'];
   const OUT = ['pupil', 'iris', 'eyelid', 'eyeWhite'];
   const EAR3 = ['outerEar', 'earCanal', 'eardrum'];
   const SEE = ['seeing'];
@@ -22,7 +21,7 @@
   const EAR = ['earSection'];
   const EYE_IN = ['cornea', 'iris', 'pupil', 'lens', 'retina', 'opticNerve'];
   const EAR_IN = ['outerEar', 'earCanal', 'eardrum', 'earBones', 'cochlea', 'hearingNerve'];
-  const NO_LIGHT = { light: false };
+  const light = (n) => ({ k: 'follow', path: ['lamp', 'ball', 'eye'], thing: 'light', n, views: SEE, ask: 'Where does the light go next? Tap each part.', hint: 'Follow the straight line.' });
 
   const STAGES = [
     { id: 'myeye', name: 'My eye', short: 'The eye', band: 'y3', skill: 'The eye',
@@ -57,17 +56,24 @@
         { note: '3 to choose from', mix: [{ k: 'who', bank: 'y34', n: 3 }] },
         { note: '4 to choose from', mix: [{ k: 'who', bank: 'y34', n: 4 }] },
       ] },
-    { id: 'see', name: 'How you see', short: 'Seeing', band: 'y6', skill: 'How we see',
-      line: 'You need light to see. Light comes from a lamp or the Sun. It travels in straight lines. It bounces off things and goes into your eye, and then you see them.',
+    { id: 'see', name: 'How I see', short: 'Seeing', band: 'y6', skill: 'How we see',
+      line: 'I need light to see. Light travels in straight lines. It bounces off things and goes into my eye.',
       steps: [
-        { note: 'You need light', mix: [{ k: 'choose', bank: 'see', n: 2 }] },
-        { note: 'The light\u2019s journey', mix: [{ k: 'order', path: ['lamp', 'ball', 'eye'], n: 3, thing: 'light', views: SEE }, { k: 'choose', bank: 'see', n: 3 }] },
+        { note: 'Move the light: 2 glow', mix: [light(2)] },
+        { note: 'Move the light; what light does', mix: [light(0), { k: 'choose', bank: 'see', n: 2 }] },
+        { note: '3 names; what light does', mix: [{ k: 'label', pool: ['lamp', 'ball', 'eye'], n: 3, views: SEE }, { k: 'choose', bank: 'see', n: 2 }] },
       ] },
     { id: 'pupil', name: 'Bright and dim', short: 'Pupils', band: 'y6', skill: 'The pupil',
-      line: 'The pupil is a hole that lets light into the eye. In bright light, the pupil gets small. In dim light, it gets big, to let more light in. The iris makes it bigger or smaller.',
+      line: 'My pupil lets light into my eye. In bright light it gets small. In dim light it gets big, to let more light in.',
       steps: [
-        { note: 'Big pupil, small pupil', mix: [{ k: 'choose', bank: 'pupil', n: 2 }, { k: 'tap', pool: ['pupil', 'iris'], n: 2, views: PUP }] },
-        { note: 'Why?', mix: [{ k: 'choose', bank: 'pupil', n: 3 }, { k: 'job', pool: ['pupil', 'iris', 'eyelid'], n: 3, views: EYE }] },
+        { note: 'Change the light, and watch', mix: [{ k: 'cause', bank: 'pupil', n: 2 }] },
+        { note: 'Bright or dim?', mix: [{ k: 'cause', bank: 'pupil', n: 3 }, { k: 'choose', bank: 'pupil', n: 2 }] },
+      ] },
+    { id: 'gameWhoAll', name: 'Game: Who am I? (all of me)', short: 'Who am I? 2', band: 'y6', skill: 'All the parts of the body', noJump: true, sidetrackable: true, gateNeed: 6,
+      line: 'I am hiding! I can be any part of the body. Listen to my clues, then pick who I am.',
+      steps: [
+        { note: '3 to choose from', mix: [{ k: 'who', bank: 'all', n: 3 }] },
+        { note: '4 to choose from', mix: [{ k: 'who', bank: 'all', n: 4 }] },
       ] },
     // ---------- KS3 ----------
     { id: 'eyeInside', name: 'Inside the eye', short: 'Inside the eye', band: 'y8', skill: 'The parts of the eye', noJump: true, fluent: true,
@@ -101,11 +107,11 @@
 
   const O = (word, pic) => ({ word, pic });
   const OPTS = {
-    noLight: O('No. You need light to see.'), seeDark: O('Yes. Eyes can see in the dark.'),
-    straight: O('in straight lines'), curly: O('in curly lines'), corners: O('round corners'),
-    bounces: O('It bounces off the ball, into your eye.'), stops: O('It goes inside the ball and stays there.'),
-    bright: O('in bright light'), dim: O('in dim light'),
-    moreLight: O('to let more light in'), keepWarm: O('to keep the eye warm'), seeColours: O('to make the colours brighter'),
+    noLight: O('No. I need light to see.'), seeDark: O('Yes. I can see it in the dark.'),
+    straight: { word: 'in straight lines', prop: 'line-straight' }, curly: { word: 'in curly lines', prop: 'line-curly' },
+    bounces: O('It bounces off, into my eye.'), stops: O('It stays inside the ball.'),
+    bright: { word: 'bright light', prop: 'lamp-on' }, dim: { word: 'dim light', prop: 'lamp-off' },
+    moreLight: O('to let more light in'), keepWarm: O('to keep my eye warm'),
     sharp: O('It bends the light to make a sharp picture.'), wet: O('It keeps the front of the eye wet.'), decides: O('It chooses what colour things are.'),
     hertz: O('hertz'), newtons: O('newtons'), metres: O('metres'),
     bat: O('a bat', '\uD83E\uDD87'), goldfish: O('a goldfish', '\uD83D\uDC20'),
@@ -114,16 +120,14 @@
   };
   const BANKS = {
     see: [
-      { q: 'The room is dark. There is no light at all. Can you see the ball?', view: 'seeing', art: NO_LIGHT, a: 'noLight', opts: ['noLight', 'seeDark'] },
-      { q: 'Where does the light start?', view: 'seeing', a: 'lamp', opts: ['lamp', 'ball', 'eye'] },
-      { q: 'The light from the lamp hits the ball. What happens next?', view: 'seeing', a: 'bounces', opts: ['bounces', 'stops'] },
-      { q: 'How does light travel?', view: 'seeing', a: 'straight', opts: ['straight', 'curly', 'corners'] },
+      { q: 'The room is dark. There is no light at all. Can I see the ball?', view: 'seeingDark', a: 'noLight', opts: ['noLight', 'seeDark'], tip: 'What do I need, to see?', after: 'I need light to see.' },
+      { q: 'How does light travel?', view: 'seeing', a: 'straight', opts: ['straight', 'curly'], tip: 'Look at the light in the picture.', after: 'Light travels in straight lines.' },
+      { q: 'The light hits the ball. What happens next?', view: 'seeing', glow: ['ball'], a: 'bounces', opts: ['bounces', 'stops'], tip: 'Follow the arrows in the picture.', after: 'It bounces off the ball, into my eye.' },
     ],
     pupil: [
-      { q: 'Look at the pupil. It is very small. Is this eye in bright light or in dim light?', view: 'eyeBright', a: 'bright', opts: ['bright', 'dim'] },
-      { q: 'Look at the pupil. It is very big. Is this eye in bright light or in dim light?', view: 'eyeDim', a: 'dim', opts: ['dim', 'bright'] },
-      { q: 'Why does the pupil get bigger in dim light?', view: 'eyeDim', a: 'moreLight', opts: ['moreLight', 'keepWarm', 'seeColours'] },
-      { q: 'Which part makes the pupil bigger or smaller?', view: 'eye', a: 'iris', opts: ['iris', 'eyelid', 'eyebrow'] },
+      { q: 'My pupil is very small. Am I in bright light or dim light?', view: 'eyeBright', a: 'bright', opts: ['bright', 'dim'], tip: 'A small pupil lets in only a little light.', after: 'In bright light, my pupil is small.' },
+      { q: 'My pupil is very big. Am I in bright light or dim light?', view: 'eyeDim', a: 'dim', opts: ['dim', 'bright'], tip: 'A big pupil lets more light in.', after: 'In dim light, my pupil is big.' },
+      { q: 'Why does my pupil get big in dim light?', view: 'eyeDim', a: 'moreLight', opts: ['moreLight', 'keepWarm'], tip: 'What do I need, to see?', after: 'It lets more light in.' },
     ],
     eyeIn: [
       { q: 'Where is the sharp picture made, at the back of the eye?', view: 'eyeSection', a: 'retina', opts: ['retina', 'lens', 'cornea'] },
@@ -139,7 +143,26 @@
   };
 
   // Who am I? (games.js): three clues each, the easiest last; everything from Years 3 and 4.
+  const CAUSE = {
+    pupil: [
+      { ask: 'What makes my pupil get bigger?', now: { view: 'eyeBright', with: 'lamp-on' }, a: 'lamp-off', of: ['lamp-on', 'bell'], then: { view: 'eyeDim', with: 'lamp-off' }, tip: 'It gets bigger to let more light in.', said: 'In dim light, my pupil gets bigger.' },
+      { ask: 'What makes my pupil get smaller?', now: { view: 'eyeDim', with: 'lamp-off' }, a: 'lamp-on', of: ['lamp-off', 'bell'], then: { view: 'eyeBright', with: 'lamp-on' }, tip: 'It gets smaller when there is a lot of light.', said: 'In bright light, my pupil gets smaller.' },
+    ],
+  };
   const CLUES = {
+    // (from every chapter up to Year 6)
+    all: [
+      { a: 'heart', clues: ['I am a muscle.', 'I am between the lungs.', 'I pump the blood.'] },
+      { a: 'lungs', clues: ['We are in the chest.', 'There are two of us.', 'We fill with air.'] },
+      { a: 'windpipe', clues: ['I am a tube.', 'I am in the neck.', 'Air goes down me.'] },
+      { a: 'smallIntestine', clues: ['I am a long tube.', 'I am in the tummy.', 'I take in the goodness from food.'] },
+      { a: 'stomach', clues: ['I am inside the tummy.', 'I am like a bag.', 'I churn the food.'] },
+      { a: 'brain', clues: ['I am soft.', 'I am inside the skull.', 'I send messages to the muscles.'] },
+      { a: 'skull', clues: ['I am a bone.', 'I am in the head.', 'I protect the brain.'] },
+      { a: 'biceps', clues: ['I am a muscle.', 'I am in the arm.', 'I bend the elbow.'] },
+      { a: 'pupil', clues: ['I am in the eye.', 'I am a black circle.', 'I get big in dim light.'] },
+      { a: 'molar', clues: ['We are in the mouth.', 'We are at the back.', 'We grind the food.'] },
+    ],
     y34: [
       { a: 'skull', clues: ['I am a bone.', 'I protect something soft.', 'I am in the head.'] },
       { a: 'ribs', clues: ['We are bones.', 'We protect the heart.', 'We go round the chest.'] },
@@ -156,7 +179,7 @@
 
   window.BodyChapters = window.BodyChapters || {};
   window.BodyChapters.senses = {
-    id: 'senses', title: 'Seeing and hearing', short: 'Senses', emoji: '\uD83D\uDC41\uFE0F', STAGES, BANKS, OPTS, CLUES,
+    id: 'senses', title: 'Seeing and hearing', short: 'Senses', emoji: '\uD83D\uDC41\uFE0F', STAGES, BANKS, OPTS, CLUES, CAUSE,
     words: { item: 'question', items: 'questions', expert: 'Eye and ear expert', expertLine: 'You know the parts of the eye and the ear, and how light and sound get to them.' },
   };
 })();

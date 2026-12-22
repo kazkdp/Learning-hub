@@ -483,7 +483,7 @@
 
   window.BodyArt = {
     TONES, svg, drawing, partsSvg, partAt, shapeSvg, sideOf, inShape, addView,
-    where: v => WHERE[v], hits: v => HITS[v] || {}, anchor: (v, id) => (ANCHORS[v] || {})[id], box: v => BOX[v],
+    where: v => WHERE[v], addWhere: from, hits: v => HITS[v] || {}, anchor: (v, id) => (ANCHORS[v] || {})[id], box: v => BOX[v],
     flaps: v => FLAPS[v] || [],
     views: Object.keys(BOX),
     // the drawing helpers, for the files that add views
