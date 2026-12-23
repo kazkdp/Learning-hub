@@ -13,7 +13,11 @@ const Field = (() => {
   function question(stage,step,fixed,example,history,counts,shuffle) {
     const info = STAGE_LIST[stage-1], last = history.at(-1);
     const first = 's'+stage+'-'+(example ? info.example : info.opening);
-    const list = tasks[stage].filter(t => example || fixed ? t.id === first : t.from && t.from <= step+1);
+    let list = tasks[stage].filter(t => example || fixed ? t.id === first : t.from && t.from <= step+1);
+    if(stage===35&&!example&&history.length>=2&&
+        history.slice(-2).every(h=>h.id?.startsWith('s35-')&&h.kind==='make')){
+      list=step&&!fixed?list.filter(t=>t.kind!=='make'):tasks[35].filter(t=>t.id==='s35-word');
+    }
     const select=lessons[stage].choose;
     const pool=select?[select(list.map(t=>({...t,step,example,fixed})),history,counts,shuffle)]:shuffle(list);
     const candidates = pool.map(t => {
@@ -36,6 +40,7 @@ const Field = (() => {
       q.choices = shuffle(q.choices);
       if (q.choices.indexOf(q.answer) === last?.slot) q.choices.push(q.choices.shift());
     }
+    lessons[stage].deal?.(q);
     return q;
   }
   function offers(el,ladder,open,rotate=false) {
@@ -74,6 +79,10 @@ const Field = (() => {
   let outgoing;
   const onBoard=q=>q.stage>=20&&q.stage<=30&&!(q.stage===22&&q.kind==='make')||q.stage===32&&q.kind==='pick';
   function view(q,demo=false) {
+    if(q.stage>=33){
+      if(outgoing){outgoing.classList.add('stay');outgoing.style.zIndex=5;}
+      return Worlds.yearView(q);
+    }
     const map=q.stage===18&&!q.slide&&!q.example&&q.answer!=='from the side'||q.stage===20&&!q.sign;
     const globe=q.stage===23||q.stage===24&&['word','back'].includes(q.kind);
     if (outgoing && !demo) {
@@ -107,6 +116,8 @@ const Field = (() => {
     old.querySelectorAll('path[data-key]').forEach(n=>{n.style.fill='transparent';});
     old.querySelectorAll('button[id],[data-key]').forEach(n=>{n.removeAttribute('id');delete n.dataset.key;});
     desk.before(old);
+    if(old.dataset.place==='table')old.style.transformOrigin='66% 94%';
+    delete desk.dataset.place;
     queueMicrotask(()=>{
       if (!old.classList.contains('stay')) old.animate({opacity:[1,0]},460).finished.then(()=>old.remove());
     });
@@ -121,7 +132,12 @@ const Field = (() => {
     if (q.id==='s25-dig') q.movement='dig';
     if (q.id==='s29-cover') q.movement='mud';
     if (q.stage===32 && q.example) q.movement='short';
-    if (desk.children.length && !q.slide && !(q.stage===24&&q.kind==='word')) {
+    if(q.stage>=33){
+      await Worlds.loadArt(document.querySelectorAll('#desk img,#answers img'));
+      if(epoch!==Motion.epoch)return;
+      if(outgoing)outgoing.style.zIndex=5;
+      await Worlds.join(q,outgoing);
+    }else if (desk.children.length && !q.slide && !(q.stage===24&&q.kind==='word')) {
       await desk.animate({opacity:[0,1]},480).finished;
     }
     if (epoch!==Motion.epoch) return;
@@ -142,6 +158,11 @@ const Field = (() => {
     await Worlds.travel(q,view(q,true),beat);
     await s.wait(0);
     setup?.(q);
+    if(q.stage>=33){
+      await Worlds.loadArt(desk.querySelectorAll('img'));
+      await Worlds.join(q,outgoing);
+      outgoing=null;
+    }
     for (const [index,line] of lines[q.stage].entries()) {
       await beat(line, Math.max(3200,950+line.length*61), () => act(q,index+1,s,lift));
     }
@@ -173,7 +194,7 @@ const Field = (() => {
       if (!c.active()) return;
       item.busy = false;
       if (read) {
-        missed.clear();
+        if(q.pair)item.missed=new Set();else missed.clear();
         $('feedback').textContent = '';
         ask(q);
         c.guard.startItem();
@@ -187,7 +208,7 @@ const Field = (() => {
       return;
     }
     const right = q.right.includes(key);
-    if (!item.scored) {
+    if (!item.scored && (q.stage<33 || !q.sequence || !right || q.sequence.length===1)) {
       c.score(item,right);
       item.scored = true;
     }
@@ -205,7 +226,7 @@ const Field = (() => {
         src.style.visibility = '';
       }
       if (!c.active()) return;
-      mark(key,'is-off');
+      if(!q.pair)mark(key,'is-off');
       if (missed.size === 1) await c.feedback(q.tip,1600);
       if (!c.active()) return;
       if (missed.size === 2) {

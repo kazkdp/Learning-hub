@@ -8,13 +8,13 @@ const Year = (() => {
   const points = [[50,17],[77,47],[50,77],[23,47]];
   function ring(q, full = false) {
     const gaps = full ? [] : q.sequence;
-    Boards.lay('season-ring',`<svg class="trace" viewBox="0 0 1536 1024">
+    Boards.lay(q.garden?'season-ring gardens':'season-ring',`<svg class="trace" viewBox="0 0 1536 1024">
       <ellipse class="path" cx="768" cy="481" rx="415" ry="307"/>
       <path class="arrow" d="M1060 236l21 44-51 4 M1097 671l-54 40-2-57
         M485 733l-26-49 57-2 M441 292l49-37-2 54"/></svg>
         ${names.map((name,i) => `<div data-season="${name}" class="window pp-hole ${gaps[0] === name ? 'next' : ''}"
           style="left:${points[i][0]}%;top:${points[i][1]}%">
-          ${gaps.includes(name) ? '' : S.big(name)}
+          ${gaps.includes(name) ? '' : q.garden?Garden.card(name):S.big(name)}
           ${q.step < 2 ? '<span class="pp-card">'+name+'</span>' : ''}</div>`).join('')}`);
   }
   async function light(i,duration=1350) {
@@ -52,7 +52,7 @@ const Year = (() => {
     await Boards.carry(btn.firstChild,target,copy,hand,lift);
     target.classList.remove('next');
     target.classList.add('is-right');
-    target.insertAdjacentHTML('afterbegin',S.big(key));
+    target.insertAdjacentHTML('afterbegin',q.garden?Garden.card(key):S.big(key));
     btn.style.visibility = 'hidden';
     btn.disabled = true;
     if (q.sequence.length > 1 && key === q.sequence[0]) windowFor(q.sequence[1]).classList.add('next');
@@ -113,13 +113,54 @@ const Year = (() => {
     else S.hat(key);
     el.style.visibility='';
   }
-  async function putEvening(key,copy,lift,hand) {
-    await Boards.carry(Boards.button(key).firstChild,part('tree'),copy,hand,lift);
-    if (!hand) await evening(key);
+  function noon(q) {
+    const summer=q.season==='summer';
+    pin(q.season);
+    $('desk').firstChild.classList.add('noon-tag');
+    showClock();
+    const x=summer?1430:1120, y=summer?348:630, h=summer?110:286;
+    $('desk').insertAdjacentHTML('beforeend',Earth.svg('<path class="path" d="M'+(1536-x)+' '+y+' Q768 '+(2*h-y)+' '+x+' '+y+'"/>')+
+      '<div class="token sun noon-sun">'+Earth.disc+'</div>');
+    setTime(q,0);
+  }
+  function cards(q) {
+    const tray=$('answers');
+    tray.className='evenings';
+    tray.innerHTML=q.choices.map(key=>'<button class="pp-card" data-key="'+key+'">'+
+      Boards.miniature({place:'world',stage:5,step:2},key==='dark'?'night':'day')+key+'</button>').join('');
+  }
+  function setTime(q,t) {
+    const summer=q.season==='summer', hours=t*7;
+    const sun=$('desk').querySelector('.noon-sun');
+    const v=summer?t:Math.min(1,hours/4);
+    sun.style.left=(768+v*(summer?662:352))/15.36+'%';
+    sun.style.top=((summer?110:286)+(summer?238:344)*v*v)/10.24+'%';
+    sun.style.opacity=summer?1:Math.max(0,Math.min(1,4.1-hours)*1.1);
+    const dial=$('desk').querySelector('.clock path');
+    dial.setAttribute('d','M0 0V-52');
+    dial.setAttribute('transform','rotate('+hours*360+')');
+    let short=$('desk').querySelector('.clock .hour');
+    if(!short){
+      short=dial.cloneNode(); short.setAttribute('class','hour');
+      short.setAttribute('d','M0 0V-34'); dial.after(short);
+    }
+    short.setAttribute('transform','rotate('+hours*30+')');
+    S.dark(summer?0:Math.max(0,Math.min(1,(hours-3.5)/1.65)));
+    Motion.invalidate();
+  }
+  async function runDay(q) {
+    const epoch=Motion.epoch, start=performance.now();
+    for(;;){
+      if(Motion.epoch!==epoch||!$('desk').querySelector('.noon-sun'))return;
+      const t=Paper.calm()?1:Math.min(1,(performance.now()-start)/4000);
+      setTime(q,t);
+      if(t===1)break;
+      await S.wait(16);
+    }
+    await S.wait(700);
   }
   function draw(q) {
     if (q.stage===9) ring(q);
-    if (q.stage===11 && q.kind==='make') showClock();
     if (q.stage===12) pin(q.season);
   }
   function tab(reverse) {
@@ -157,5 +198,5 @@ const Year = (() => {
     }
     return {node:dot,point,paint,steps:4};
   }
-  return { tab, marker, draw, clock, evening, showClock, pin, ring, gap, insert, light, take, replace, putEvening, plan, windowFor };
+  return { tab, marker, draw, clock, evening, showClock, pin, ring, gap, insert, light, take, replace, noon, cards, runDay, plan, windowFor };
 })();

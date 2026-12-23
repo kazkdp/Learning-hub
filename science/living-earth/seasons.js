@@ -164,11 +164,9 @@ const Seasons = (() => {
     }
     if (stage===7) Skies.plan(q);
     if (stage===9) q.season=Lessons.year[(Lessons.year.indexOf(q.sequence[0])+3)%4];
-    if (stage===11 && kind==='make') {
-      q.dark=answer==='summer';
-      q.season=q.dark?'winter':'summer';
-    }
-    if (stage===12) Year.plan(q);
+    if(q.predict) { q.hat=q.season==='winter'?'woolly':'sunhat'; q.muted=false; }
+    if(q.garden) { q.weather='still'; q.muted=false; }
+    if (stage===12 && !q.garden) Year.plan(q);
     return q;
   }
   const visit=(options={},fast=true)=>Motion.travel({place:Motion.place,weather:'still',...options},fast);

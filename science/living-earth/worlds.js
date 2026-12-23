@@ -43,6 +43,42 @@ const Worlds = (() => {
       focus:[1060,757],ripples:{sea:[593,736]}
     }
   };
+  // Trace the two shorelines separately so the confluence stays water.
+  // All pin and path coordinates are on the final 1536 × 1024 art.
+  const rivers={
+    world:{
+      source:[415,630],mouth:[919,796],halfway:[676,710],high:[294,333],
+      line:[[415,630],[478,638],[511,667],[552,678],[631,689],[657,705],[687,739],[726,753],[810,766],[867,781],[923,805]],
+      at:{source:[327,135],mouth:[1250,370]}
+    },
+    'world-above':{
+      source:[410,362],mouth:[925,713],halfway:[643,534],high:[287,109],
+      line:[[410,362],[448,414],[457,464],[495,492],[570,503],[640,534],[686,602],[731,623],[815,642],[925,713]],
+      at:{source:[615,118],mouth:[1190,910]}
+    },
+    waters:{
+      source:[1233,429],mouth:[410,656],halfway:[865,627],high:[1181,162],
+      line:[[1233,429],[1207,449],[1218,480],[1250,521],[1253,552],[1224,579],[1165,592],[1010,588],[931,599],[837,634],[732,642],[601,632],[517,628],[410,656]],
+      small:[[607,433],[654,450],[668,485],[668,521],[684,561],[721,603],[734,630]],
+      tributary:[670,528],bank:[930,691],hill:'M299 422Q580 280 891 424L828 522H343Z',
+      at:{mouth:[245,165],tributary:[746,165],source:[1279,165],bank:[865,913]},
+      branch:'M605 433C675 451 613 551 696 594L741 594C661 547 719 444 605 433Z',
+      banks:'M382 619C492 553 604 597 696 594C613 551 675 451 605 433 M605 433C719 444 661 547 741 594C856 598 858 531 1035 550C1203 573 1250 554 1209 495Q1165 452 1226 428 M1242 428C1160 486 1413 483 1233 601C1153 662 1045 589 899 662C727 758 577 647 438 699',
+      water:maps.waters.paths.river,sea:maps.waters.paths.sea
+    },
+    'forest-river':{
+      source:[229,334],mouth:[1242,862],halfway:[410,714],high:[155,91],
+      line:[[229,334],[261,359],[242,400],[276,427],[414,457],[498,495],[504,529],[466,553],[354,573],[277,611],[273,647],[331,682],[451,716],[604,748],[703,790],[790,839],[916,863],[1117,844],[1242,862]],
+      small:[[964,460],[936,478],[921,500],[922,543],[903,573],[845,603],[811,625],[795,653],[799,703],[791,733],[776,768],[796,806]],
+      tributary:[864,592],bank:[551,807],hill:'M392 349Q539 244 804 362Q1014 281 1195 425L921 472L671 392Z',
+      at:{source:[256,142],tributary:[764,142],mouth:[1292,142],bank:[302,915]},
+      branch:'M758 756C831 673 724 643 865 584C959 545 865 497 968 459C883 505 981 548 881 593C754 646 842 679 801 745Q789 765 800 776Z',
+      banks:'M224 331C321 358 192 399 319 427C432 448 584 459 555 535C534 600 339 578 360 643C400 706 640 680 758 756C831 673 724 643 865 584C959 545 865 497 968 459 M968 459C883 505 981 548 881 593C754 646 842 679 801 745Q789 765 800 776C942 835 1088 741 1271 808 M1211 915C1080 881 828 1007 629 849C520 746 212 785 189 646C173 509 482 566 448 501C424 465 168 469 234 384Q270 355 224 331',
+      sea:'M1412 394H1536V1024H1161C1170 975 1244 871 1271 808C1366 629 1170 550 1412 394Z'
+    }
+  };
+  const forest=rivers['forest-river'];
+  forest.water=forest.banks.replaceAll(' M',' L')+'Z';
   const inland=['mountain','hill','forest','river','lake','sea'];
   const edge=['beach','cliff','island'];
   const taught={13:'uplands',14:'waters',15:'shore'};
@@ -190,7 +226,7 @@ const Worlds = (() => {
   // Keep the outgoing page in place, even through an image decode or a
   // camera move underneath it. A cancelled lesson cannot commit a visit.
   async function travel(q,view,beat,say) {
-    if (!maps[q.place]) return Motion.travel(view);
+    if (q.stage>=40||!maps[q.place]) return Motion.travel(view);
     const epoch=Motion.epoch, live=()=>Motion.epoch===epoch;
     const fresh=first(q.place);
     if (current && $('paper').hidden) await Motion.travel({place:'world',weather:'still',retain:true});
@@ -250,7 +286,28 @@ const Worlds = (() => {
   }
 
   function sheet() { return current?.firstChild; }
-  return {maps,words,first,choose,load,save,point,travel,home,remember,sheet,loadArt,cancelRetry};
+  // These close-ups share the home camera. A full-board illustration
+  // stays on the desk so the last frame can dissolve directly into it.
+  const yearPlaces={waters:'world','forest-river':'world','world-above':'world',table:'hill',path:'hill',lakes:'world',palms:'world'};
+  function yearView(q){
+    Water.preload(q.stage);
+    return {place:yearPlaces[q.place]||q.place,weather:'still',noBoat:true};
+  }
+  async function join(q,old){
+    const desk=Field.desk;
+    desk.dataset.place=q.place;
+    const door=q.place==='table',was=old?.dataset.place==='table';
+    const scale=door&&!was;
+    desk.style.transformOrigin=door?'66% 94%':'';
+    // Grow the room above a solid landscape, or shrink it onto the new one.
+    if(scale&&old){old.style.zIndex='';desk.before(old);}
+    await Promise.all([
+      (!old||scale)&&Seasons.animate(desk,scale?[{scale:.03},{scale:1}]:[{opacity:0},{opacity:1}],scale?950:490),
+      old&&!scale&&Seasons.animate(old,was&&!door?[{scale:1},{scale:.03}]:[{opacity:1},{opacity:0}],was&&!door?780:490)
+    ]);
+    old?.remove();
+  }
+  return {rivers,yearView,join,maps,words,first,choose,load,save,point,travel,home,remember,sheet,loadArt,cancelRetry};
 })();
 
 // Hand positions are in frame coordinates. The boat and land are in

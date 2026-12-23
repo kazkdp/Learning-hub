@@ -1,8 +1,39 @@
 # Living Earth handover for Claude
 
+## Year 4
+
+### Phase 7 · Water
+
+Stages 33–39 and The drop's adventure are on `living-earth-seasons-year4`. Claude still needs to sync the curriculum before publishing. Only the game and its entry page changed. The previous fixes and Seasons are included.
+
+- Local Chromium, simulated input, accelerated clocks. Exercised all 40 practice IDs at 1366×650 with misses for each kind and a full miss in each stage, all seven scenes and first goes, calm mode, muted with no speech API. Played two complete adventures, by drag and tap, covering every destination. No score calls in the games or first goes.
+- I inspected all seven stages at 1366×650 and 390×844 in the app for clues, shortcuts, causality and prior teaching. Checked all phase 7 pieces, the three room states and both extra landscapes in the app. Corrected a window style collision, moved the Sun clear of an arrow, and fixed the outgoing sheet during the door transition. Twelve consecutive questions each in 35 and 38 then showed no blank or exposed background. No horizontal overflow observed.
+- Saved stage 32 at four clean answers passed to 33 on the fifth. One further question each in 1, 11, 20 and 32 passed. check-game passed. check-all reported only the expected curriculum mismatch.
+- Kas resolved both script conflicts. In the final branch, after two makes at step 1, s35-word shows just the familiar cup, randomly freezing in the freezer or melting on the sill. It counts at step 1. The other pictures unlock at step 2. The two-make cap holds in every step. The river gap in 38 uses “The river runs downhill.” and “It runs back to the sea.” No new questions. Time bars use only supplied narration. The adventure shows unused destinations first and keeps all three available.
+- No live deployment, hardware, native narration, exhaustive image combinations, network failure simulation or wider replay of older stages. The drawings use the supplied visual convention for invisible vapour. “Freezes at 0” is the scripted simplification for water.
+
+### Phase 8 · Rivers
+
+The branch now contains all 41 stages. Claude should register the nine IDs from `stages.js` in order in `kit/curriculum.js` before publishing. The branch has not been merged into main. Older notes describe earlier snapshots.
+
+- Checked the height of each source, the single tributary and absence of crossings in Waters and Forest River before tracing. Inspected stages 40 and 41 in Chromium at both requested sizes using the four LEARNED checks. Viewed the forest, lips and bank building in the app. Strengthened faint empty tag outlines on the phone and checked the filled tags after flipping.
+- Exercised all nine new question IDs at 1366×650 including each kind of wrong answer and a complete set of misses per stage. Ran both scenes and examples. Tested the two-part drop movement and boat follow by tap. When the one-label question is on Home there is no small river, so the boat turn opens Waters. Verified the big and small rivers and both banks on both paintings in both orientations. Four tags take one score, with one miss recorded even after correction. Tested word-first, slot-first and drag.
+- Played What is it? through six distinct rounds each by tap and by drag, including a wrong answer, next clue and glow. Replayed both routes through The drop's adventure. No scores in either game. Twelve-question runs for 35, 38 and 41 showed no blank or exposed background. No sideways overflow observed. Rechecked saved stage 32 advancing to 33 and one question each in 1, 11, 20 and 32. Calm and muted/no voice played. Same local test limits as phase 7, including no devices or native speech. Random clue draws did not cover every possible sequence.
+- Rechecked Kas’s changes in the final code. Both cup directions recorded a step 1 result and a 15-question sequence respected the cap. The missing river gave the approved line. check-game passed. The only check-all problem was the pending curriculum sync. No additional questions, stages or science statements.
+
+## Seasons
+
+On `living-earth-seasons-year4`, after Worlds. Section 0 takes priority. The guided trees, snow and lengths of scenes 6 and 8 stay. Stage 11 now asks for a prediction, then shows the day passing. No tree makes the evening dark.
+
+Kas clarified the old-save rule. Each garden and its main clue count as one introduction, answer first, two introductions at most. Save them in the game's own progress. Fall back to trees or limit garden-only choices to familiar gardens until all are known. Other clues are introduced when needed. The spring and autumn tree prompts in step 1 of stage 8 stay on trees. Their later repeats alternate too, to meet the half-garden rule.
+
+- Ran both repository checks and exercised all 49 practice IDs in 6 and 8–12, including misses, and the demos in 10 and 11. I looked at all six stages in the running app at 1366×650 and 390×844 for visible clues, shortcuts, cause and prior teaching. I compared all three seasonal backgrounds against summer by overlay. Fixed an early tap window during opening, then retested all four garden repairs.
+- Loaded old stage 11 progress, exercised the introduction planner, listened to all 12 lines with a test synthesiser and checked persistence across reload. Wind swipes on the hill, whole world and sea stayed exactly 2033 and 1366 pixels wide at the two requested heights. Played one question each in 1, 7, 13 and 25.
+- Local Chromium, accelerated timers and simulated input. No physical device, deployed site, native speech or wider replay of old stages. The later notes below describe earlier builds.
+
 ## Worlds
 
-[`living-earth-worlds`](https://github.com/kazkdp/Learning-hub/commits/living-earth-worlds/) · App `65b0d38` · Based on `living-earth-final` at `787f5e3` with `living-earth-worlds-art` at `f47e559` merged in. The earlier fixes and seasons work are included. This branch has not been published to main.
+[`living-earth-worlds`](https://github.com/kazkdp/Learning-hub/commits/living-earth-worlds/) · App `65b0d38` · Based on `living-earth-final` at `787f5e3` with `living-earth-worlds-art` at `f47e559` merged in. The earlier fixes, guided tree and snow are included. The garden and evening predictions arrived later. This branch has not been published to main.
 
 Uplands, Waters and Shore open for stages 13, 14 and 15. The first visits have 8, 7 and 6 beads respectively, including “This is another place.” Replays after that visit have 7, 6 and 5. Stages 16 and 19 teach at home and use the new pictures in practice. Stages 17 and 18 and Mixed-up world stay at home. The stage and question IDs, facts, scoring and ladder are unchanged.
 

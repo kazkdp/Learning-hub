@@ -159,6 +159,7 @@ async function reception(s,q,beat,lift) {
     await S.shrink();
     await beat('Winter can be cold without snow.',5700);
     await beat('Sometimes it snows in winter.',5000,()=>visit({season:'winter',weather:'snowy',noLine:true}));
+    Garden.record('sunhat','woolly');
     await visit({season:'winter',noLine:true});
     Boards.pictures(q);
     await beat('I tap the winter tree.',4300,async()=>{

@@ -1,0 +1,21 @@
+.river-map path{fill:none;stroke:transparent}
+.river-map .banks{stroke-width:112;stroke-linejoin:round;fill:none}
+.river-map .banks[data-key]{pointer-events:stroke;fill:none}
+.river-map .small-water[data-key]{pointer-events:all;stroke-width:46}
+.river-map .water-mask{pointer-events:fill;fill:transparent}
+.river-map path[data-key].banks:is(.is-right,.is-hint){stroke-width:42;opacity:.7;fill:none}
+.river-map path[data-key].banks.is-off{stroke:#e2d4b3;stroke-width:54;fill:none}
+.river-glow path{stroke:#ffda51;stroke-width:19;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 0 12px #fff)}
+.river-glow .banks{stroke:#fcffad;stroke-width:27;filter:drop-shadow(0 10px 6px #3e321c)}
+.river-glow .branch{fill:#fff18988;stroke-width:8}
+.river-spot{min-width:0;min-height:0;width:max(12%,40px);border-radius:50%}
+.wa.hill-drop{touch-action:none}
+.water-work .labels .is-empty .pp-tag path{stroke:#63503d;stroke-width:6px;stroke-dasharray:14 9;fill:#fff2d6;fill-opacity:.83}
+.water-work .labels .is-empty .pp-tag.pairing path,.labels .pp-tag[data-key]:focus path{stroke:var(--paper-pick);stroke-width:9px}
+#answers.names button.pairing{outline:4px solid var(--paper-pick)}
+.land.cliff-cut{inset:auto;width:400%;height:400%;top:-236%;left:-207%}
+.land.bend-cut{inset:auto;width:245%;height:300%;top:-111%;left:-99%;object-fit:fill}
+.land.open-sea{inset:auto;width:520%;height:300%;top:-164%;left:-415%;object-fit:fill}
+.tree-shadow{border-radius:50%;background:#3e434c;transform:skewX(-35deg);opacity:.83}
+.river-twin{background:#fff8e6;overflow:hidden;border-radius:12px;box-shadow:var(--paper-lift)}
+.river-twin .land{position:absolute;max-width:none;inset:auto}

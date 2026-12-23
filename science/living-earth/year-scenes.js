@@ -55,6 +55,7 @@ const YearScenes = (() => {
     await beat('The leaves change colour. It is autumn.',7700,() => change('autumn'));
     await beat('I swipe the autumn tree.',4800,()=>Hands.demo(s,'autumn'));
     await beat('The leaves fall down.',5500);
+    Garden.record('fallen');
     tag();
     await S.shrink();
     Boards.pictures(q);
@@ -93,7 +94,8 @@ const YearScenes = (() => {
     await beat('It can rain in any season.',5500,()=>visit({season:'winter'}));
     await beat('Summer is often warm.',6100,()=>visit({weather:'sunny'}));
     await beat('Winter is cold. Sometimes it snows.',7400,()=>visit({season:'winter',weather:'snowy'}));
-    Boards.pictures({...q,choices:Lessons.year});
+    await Garden.introduce(q.meet,(line,ms)=>Promise.all([s.tell(line),s.wait(ms)]),()=>true);
+    Boards.pictures({...q,choices:Lessons.year.filter(k=>Garden.save().includes(k))});
     await beat('Snow is most likely in winter.',6100,() => pick(s,'winter'));
   }
   async function evening(s,q,beat,lift) {
@@ -114,9 +116,13 @@ const YearScenes = (() => {
     tag();
     await beat('I pull the Sun across.',5100,()=>Hands.demo(s,'arc',{answer:'winter'}));
     $('paper').querySelector('[data-part=arc]')?.remove();
-    Boards.tray(q.choices);
-    await beat('I want a light evening. I pick summer.',7200,() => Year.putEvening('summer',null,lift,s));
-    await beat('Now it is light.',5700,() => Year.evening('summer'));
+    tag();
+    await beat(q.line,5400,async()=>{
+      await visit({place:'hill',season:'winter',hat:'woolly'});
+      Year.noon(q);
+    });
+    await beat('I pick dark.',3700,async()=>{Year.cards(q); await pick(s,'dark');});
+    await beat('The Sun goes down early. It is dark.',5100,()=>Year.runDay(q));
   }
   async function fix(s,q,beat,lift) {
     Year.pin('summer');

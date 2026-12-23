@@ -1,0 +1,84 @@
+.adventure button.wa{border:0;background:transparent;touch-action:none}
+.adventure .ring.visited{opacity:.64}
+.adventure .ring{width:15%;height:22.5%;min-height:0;min-width:0}
+.water-work,.wb,.water-tile,.w-cards,.water-film{position:absolute;inset:0;overflow:hidden;isolation:isolate;display:block}
+.water-tile,.wb{background:#d3e9ed}
+.wa{position:absolute;display:block;translate:-50% -50%;pointer-events:none}
+.wa.cut>img,.therm{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.wa.cut>img.sun{inset:16%;width:68%;height:68%}
+.wa.cut{filter:drop-shadow(1px 3px 2px #4f33193d)}
+.wa.wt{z-index:3;font-size:clamp(15px,2.1vw,27px);white-space:nowrap;min-height:0;padding:5px 12px}
+.wb>.land,.water-tile>.land{object-fit:cover}
+.land.yard{inset:auto;top:-67%;left:-29%;width:200%;height:160%;object-fit:fill}
+.land.river-cut{inset:auto;left:-79%;top:-210%;width:260%;height:385%}
+.land.blue-sea{inset:auto;left:-155%;top:-43%;width:255%;height:165%;object-fit:fill}
+.w-cards{background:#fff9ebaa;display:flex;justify-content:center;align-items:center;gap:3%;padding:3%}
+.w-cards button.pp-card{position:relative;height:73%;width:47%;padding:0;overflow:hidden}
+.w-cards.n3 button{width:31%;height:58%}
+.w-cards.n4{flex-wrap:wrap;align-content:center}
+.w-cards.n4 button{height:46%;width:44%}
+.water-tile{border-radius:inherit;pointer-events:none}
+.water-tile:not(:has(.land)){background:transparent}
+.big-study{position:absolute;inset:6% 19%;background:var(--paper-card);box-shadow:var(--paper-lift);border-radius:15px}
+.shade{background:linear-gradient(160deg,#657a9540,#3941618f)}
+.vapour i,.dew i,.drop-dot{display:block;position:absolute;width:9%;aspect-ratio:1;border:clamp(1px,.25vw,3px) dashed #426985;border-radius:50%;background:#e1f9ffe6}
+.dew i{border:1px solid #397f9d;background:radial-gradient(ellipse at 29% 26%,white 13%,#e1fbff88 21%,#73b4d8aa 64%,#d0f3fc 85%);box-shadow:1px 2px 2px #3e454852}
+.vapour i{animation:wa-drift 4.5s linear infinite}
+.escaping i{animation-name:wa-escape}
+.forming i{animation:wa-form 2.8s ease-in-out infinite alternate}
+.growing{animation:wa-form 3s ease-in-out infinite alternate}
+@keyframes wa-drift{0%{opacity:0;translate:0 240%}20%,80%{opacity:1}100%{opacity:0;translate:45% -320%}}
+@keyframes wa-escape{0%{scale:.5}70%{opacity:1}100%{translate:60% -530%;opacity:0}}
+@keyframes wa-form{from{scale:.28;opacity:.2}to{scale:1;opacity:1}}
+.wa.fall{animation:fall-piece 1.9s linear infinite}
+.wa.f1,.wa.f4{animation-delay:-.68s}
+.wa.f2,.wa.f5{animation-delay:-1.2s}
+@keyframes fall-piece{from{transform:translateY(-50%)}to{transform:translateY(84%)}}
+.tipping{rotate:49deg}
+.pour{background:#ef8f12;border-radius:40%;box-shadow:inset 2px 1px #fff6}
+.pour.cup{background:#56b7ec}
+.pour.milk{background:white}
+.lid{background:#ae7443;border-radius:45%}
+.elapsed{background:#fffbe7;border-radius:25px;overflow:hidden;box-shadow:var(--paper-dug)}
+.elapsed i{display:block;background:#e1a130;width:100%;height:100%;transform-origin:left;animation:wa-fill 2.8s linear both}
+@keyframes wa-fill{from{scale:0 1}}
+.wa.loose{pointer-events:auto;display:block;position:absolute;padding:0}
+.wa.loose>span{position:absolute;inset:0}
+.wa.loose:hover{cursor:grab}
+#answers.wa-bins{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#answers.wa-bins button{padding:6px}
+#answers.wa-bins .pp-card{font-size:clamp(18px,1.75vw,25px)}
+#answers.wa-bins:has(>:nth-child(2):last-child){grid-template-columns:1fr 1fr}
+.wa-bins .slot{position:relative}
+#answers.water-options .w-cards{position:relative;background:none;min-height:0;padding:5px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:clamp(83px,19vh,160px);gap:10px}
+#answers.water-options .w-cards button{width:100%;height:100%;min-height:0}
+#answers.water-options .w-cards.n3 button:last-child{left:50%}
+.water-tile:has(.land){background:#baddf0}
+#page:has(.water-work) #answers.names{grid-template-columns:1fr;padding:12px}
+#page:has(.water-work) #answers.names button{width:100%;grid-column:auto}
+#page:has(.water-work) #answers.words{grid-template-columns:1fr;grid-auto-flow:row}
+#page:has(.water-work) #answers.words button{font-size:clamp(20px,2vw,27px);padding:8px;min-height:56px}
+@media(max-width:650px){
+ #answers.wa-bins .pp-card{font-size:17px;overflow-wrap:anywhere}
+ #answers.wa-bins:has(>:nth-child(2):last-child){grid-template-columns:1fr;grid-auto-flow:row}
+ #answers.wa-bins:has(>:nth-child(2):last-child) button{grid-template-columns:1.8fr 1fr}
+ .wa-bins .slot{height:72px}
+}
+@media(prefers-reduced-motion:reduce){.water-work *,.water-tile *{animation:none!important}}
+.measure-cup>span{position:absolute;inset:0;display:block}
+.red{transform-origin:30px 195px}
+.pencil-pool,.sky-hole{border:3px dashed var(--paper-pencil);border-radius:50%}
+.water-work .ring{z-index:0}
+.hero-drop{filter:drop-shadow(0 0 3px white) drop-shadow(0 0 4px #e1ffff)!important}
+.in-air img{display:none}
+.in-air:before{content:'';position:absolute;inset:14%;background:#e8fcff;border:3px dashed #427692;border-radius:50%;box-shadow:0 0 0 3px white}
+.wa.drop-dot{width:auto;box-shadow:0 0 0 2px white}
+.water-work .arrow{stroke-width:15}
+.wa.cycle-cell{min-height:0;display:block;padding:0;overflow:hidden}
+.wa.cycle-cell.next,.wt.blank{outline:3px dashed var(--paper-pick);outline-offset:1px}
+.wt.blank{width:28%;height:11%}
+.science-arrow path{stroke:#2a5163;fill:none;stroke-width:13;stroke-linecap:round;filter:drop-shadow(0 1px 3px white)}
+.science-arrow.chosen path{stroke:#bb4e14;stroke-width:22}
+.science-arrow path:first-child{stroke-dasharray:1600;animation:wa-draw 1.7s ease both}
+@keyframes wa-draw{from{stroke-dashoffset:1600}}
+@media(prefers-reduced-motion:reduce){.science-arrow path:first-child{animation:none}}

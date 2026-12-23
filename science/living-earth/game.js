@@ -26,6 +26,8 @@
   function clear() {
     round++;
     if (current?.q.stage>12 || current?.q.game) Field.leave();
+    current?.q.dispose?.();
+    Garden.close();
     Hands.stop(); Motion.reset();
     current = null;
     $('line').textContent = '';
@@ -163,7 +165,7 @@
       if (token !== round) return;
     }
     show.run({
-      again, parts:stage.parts+Number(Worlds.first(q.place)),
+      again, parts:stage.parts+Number(n<33&&Worlds.first(q.place)),
       set() {
         $('cover').hidden = true;
         $('hear').hidden = true;
@@ -185,8 +187,12 @@
     if (q.stage>12) await Worlds.travel(q,Field.view(q),null,say);
     else await Motion.travel(q.stage<=3?q:Seasons.plan(q));
     if (token !== round) return;
+    if (q.meet?.length) {
+      await Garden.introduce(q.meet,say,()=>token===round);
+      if(token!==round)return;
+    }
     if (q.stage<=3) side(q);
-    else if (q.stage<=12) Boards.draw(q);
+    else if (q.stage<=12) await Boards.draw(q);
     else await Field.draw(q);
     if (example) await wait(1100); // curtains
     if (token !== round) return;
@@ -202,6 +208,10 @@
       guard.startItem(); read(); armIdle();
     }});
     guard.startItem();
+    if(q.readAll){
+      const item=current;
+      Water.help(item,()=>item===current,guard);
+    }
     read();
     if (bias) pulse();
     armIdle();
@@ -225,7 +235,7 @@
     const seq = ++reading, { q } = current;
     await say(q.press ? 'Press the storm cloud.' : q.line);
     if (q.press || !['word','sort','label'].includes(q.kind) || promptOnly || seq !== reading) return;
-    if (q.step && q.kind === 'word' && !repeat) await wait(5000);
+    if (!q.readAll && q.step && q.kind === 'word' && !repeat) await wait(5000);
     for (const key of q.choices) {
       if (seq !== reading) return;
       const btn = answer(key);
@@ -235,10 +245,25 @@
       btn.classList.remove('reading');
     }
   }
+  let pressTimer;
+  $('answers').addEventListener('pointerdown',e=>{
+    const btn=e.target.closest('[data-key]');
+    if(!current?.q.readAll||!btn)return;
+    pressTimer=setTimeout(()=>{
+      if(!btn.isConnected)return;
+      reading++;Kit.stopSpeaking();say(btn.dataset.key);
+      const skip=ev=>ev.stopPropagation();
+      btn.addEventListener('click',skip,{once:true});
+      btn.addEventListener('pointerup',()=>setTimeout(()=>btn.removeEventListener('click',skip),350),{once:true});
+    },480);
+  });
+  for(const name of ['pointerup','pointercancel','pointermove'])
+    $('answers').addEventListener(name,e=>{if(name!=='pointermove'||Math.abs(e.movementX)+Math.abs(e.movementY)>3)clearTimeout(pressTimer);});
   $('hear').onclick = () => {
     if (current?.busy) return Hands.repeat();
     if (!current) return;
     armIdle();
+    current.q.replay?.();
     read(true);
   };
   function feedback(text, duration) {
@@ -246,7 +271,7 @@
     return say(text, duration);
   }
   function mark(q, key, state) {
-    if (q.kind === 'find') Motion.mark(key, state);
+    if (q.kind === 'find' && !q.garden) Motion.mark(key, state);
     else {
       const btn = Boards.button(key);
       btn.classList.remove('is-hint');
@@ -278,6 +303,7 @@
     const g = guard.finishItem(right);
     bias = g.positionBias;
     if (q.example) return;
+    Water.remember(item,right);
     Hands.scored();
     const stage = ladder.S(plan.stage);
     const meta = { stageId:stage.id, band:stage.band, step:q.step, prompt:q.line,
@@ -290,11 +316,13 @@
   }
   async function choose(key, copy) {
     const item = current;
-    if (!item || item.busy || item.missed?.has(key) || $('panel').open) { copy?.remove(); return; }
+    if (!item || item.busy || $('panel').open) { copy?.remove(); return; }
     const { q, missed } = item;
     if (q.game) return (q.play || Dress.play)(item,key,copy,{
       active:() => current === item, lift, wait, feedback, say, end:item.end || gameEnd
     });
+    if(q.pair)key=q.pair(item,key,copy);
+    if(!key||item.missed?.has(key)){copy?.remove();return;}
     const slot = q.kind === 'find' ? key : q.choices.indexOf(key);
     if (!guard.checkTap(slot).allow) { copy?.remove(); return; }
     item.busy = true;
@@ -408,6 +436,7 @@
       item.busy=false; q.digDone(item,{say,wait,active:()=>current===item});
     }});
     say(q.line);
+    q.begin?.(current,{say,active:()=>current?.q===q});
   }
   function gameEnd(line = 'The tree is dressed. Well done.') {
     clear();
