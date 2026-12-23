@@ -34,7 +34,8 @@
      { shake: id } { squeeze: id }        a part of the picture shakes, or squeezes
      { act, on: name }                    beat, grind, tear, knock, wiggle: what a loose thing does; { swap: name, with }
      { zones: [[id, words]] }, { sort: name, zone: id }   paper mats, and a thing put on one (with ask: he drags it)
-   With watch: true and say, the pretend finger does it instead ("Watch me"): for a kind of puzzle he hasn't met.
+   With watch: true as well, Ollie shows it first (say: his line, about himself), and then it is the child's turn with the
+   same one. Only when he has not met that way of answering; after that the beat is left out (theatre.js).
    What a scene teaches is what the stage's questions ask, in the same order (Kas's lesson plan). */
 (function () {
   'use strict';
@@ -56,7 +57,7 @@
       { label: 'foot', say: 'These are my feet.' },
       { move: 'Stamp your feet!' },
       { clear: true },
-      { tap: 'head', watch: true, say: 'Watch me. I tap my head.' },
+      { tap: 'head', watch: true, say: 'I tap the head.', ask: 'Tap my head.', then: 'Yes! My head.' },
       { clear: true },
       { tap: 'foot', ask: 'Tap my feet.', then: 'Yes! My feet.' },
     ], end: 'Now you find more.', first: 'foot' },
@@ -77,7 +78,7 @@
       { enter: 'front' },
       { say: 'When a part glows, I say its name.' },
       { glow: 'head', say: 'Head!' },
-      { words: ['head', 'foot'], answer: 'head', watch: true, say: 'Watch me. I pick its name.' },
+      { words: ['head', 'foot'], answer: 'head', watch: true, say: 'I pick its name.', ask: 'What is it called?', then: 'Yes! Head.' },
       { clear: true },
       { glow: 'leg', side: 'left', say: 'Leg!' },
       { words: ['arm', 'leg'], answer: 'leg', ask: 'What is it called?', then: 'Yes! Leg.' },
@@ -132,7 +133,7 @@
       { label: ['shoulder', 'elbow', 'hand', 'knee', 'foot'] },
       { say: 'Each name points to its part.' },
       { clear: true },
-      { dragTag: 'knee', watch: true, say: 'Watch me. I drag the name to my knee.' },
+      { dragTag: 'knee', watch: true, say: 'I drag the name to the knee.', ask: 'Drag the name to my knee.', then: 'Yes! Knee.' },
       { clear: true },
       { dragTag: 'head', ask: 'Drag the name to my head.', then: 'Yes! Head.' },
       { clear: true },
@@ -213,7 +214,7 @@
       { move: 'Hold up your left hand!', hold: 2200 },
       { label: 'hand', side: 'right', tag: 'right hand', say: 'This is my right hand.' },
       { move: 'Hold up your right hand!', hold: 2200 },
-      { tap: 'foot', side: 'left', watch: true, say: 'Watch me. I tap my left foot.' },
+      { tap: 'foot', side: 'left', ask: 'Tap my left foot.', then: 'Yes! My left foot.' },
       { clear: true },
       { tap: 'foot', side: 'right', ask: 'Tap my right foot.', then: 'Yes! My right foot.' },
     ], end: 'Now you find more.', first: 'foot', firstSide: 'right' },
@@ -235,7 +236,7 @@
       { enter: 'front' },
       { label: ['shoulder', 'elbow', 'knee'], say: 'Here are some names.' },
       { label: 'hand', tag: '?', say: 'Oh! One name is missing.' },
-      { words: ['hand', 'neck'], answer: 'hand', watch: true, say: 'Watch me. Which word goes there?' },
+      { words: ['hand', 'neck'], answer: 'hand', watch: true, say: 'I pick the missing name.', ask: 'Which word is missing?' },
       { fix: 'hand', tag: 'hand', say: 'Hand!' },
       { clear: true },
       { label: ['shoulder', 'hand', 'knee'], glow: false },
@@ -249,7 +250,7 @@
       { enter: 'front' },
       { label: ['shoulder', 'knee'], say: 'Here are some names.' },
       { label: 'hand', tag: 'foot', say: 'Oops! Is this my foot?' },
-      { tapTag: 'hand', watch: true, say: 'Watch me. I tap the wrong one.' },
+      { tapTag: 'hand', watch: true, say: 'This one is wrong. I tap it.', ask: 'One name is wrong. Tap it.' },
       { fix: 'hand', tag: 'hand', say: 'It is my hand.' },
       { clear: true },
       { label: ['shoulder', 'hand'], glow: false },
@@ -289,7 +290,7 @@
       { person: 'child', at: 0.2 },
       { person: 'adult', at: 0.5 },
       { person: 'baby', at: 0.8, say: 'Oh! We are all mixed up.' },
-      { touch: 'baby', watch: true, at: 0.09, say: 'Watch me. I tap the youngest first.', then: 'The baby is first.' },
+      { person: 'baby', at: 0.09, say: 'The baby is first.' },
       { person: 'child', at: 0.3, say: 'Then the child.' },
       { person: 'adult', at: 0.6, say: 'Then the adult.' },
       { say: 'Mixed up again!' },

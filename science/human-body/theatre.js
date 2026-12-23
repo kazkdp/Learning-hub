@@ -13,10 +13,15 @@
    BodyPoses), a simple paper placeholder drawn here stands in, or the beat is left out.
 
    Autism first: one thing moves at a time; every line is short and spoken; nothing flashes; calm settings
-   (or reduced motion) make every move nearly instant. Most scenes end with "his turn": the amber card and a chime,
-   then one thing to do (tap a part, pick a word, drag a name). Only that can be pressed, a miss is never "wrong",
-   and after a miss or a pause the answer glows. A new kind of action is shown first by the pretend finger, under
-   the blue "Watch me" card ({ watch: true }), so the scene is also the kind's demo (RULES.md §5). */
+   (or reduced motion) make every move nearly instant.
+
+   Telling and asking look different (Kas, 22 Dec 2026: he could not tell when it was his turn). When the figure talks,
+   it is a sand speech card with a tail, by its head. When it is his turn it is a sage card with the paper hand, always
+   at the top right, where the puzzles ask their questions too, and a chime. Then there is one thing to do (tap a part,
+   pick a word, drag a name): only that can be pressed, a miss is never "wrong", and after a miss or a pause the answer
+   glows. A way of answering he has never met ({ watch: true }) is Ollie's to show first, with the curtains and the hand
+   (opts.demo, game.js); then the child does the same one. Once he knows it (opts.knows) that beat is left out.
+   opts also takes keep: true (stay on the last picture until finish() or leave()) and did(way), called when he has done one. */
 (function () {
   'use strict';
   const A = window.BodyArt, AT = window.BodyAtlas;
@@ -78,8 +83,11 @@
     if (!root || !stage) return;
     const w = root.clientWidth, h = root.clientHeight;
     if (!w || !h) return;
-    K = Math.min(w / W, h / H);
-    stage.style.transform = 'translate(' + (w - W * K) / 2 + 'px,' + (h - H * K) / 2 + 'px) scale(' + K + ')';
+    // while Ollie has the hand the page is a small stage: curtains at the sides, a board above, beads below (kit/turn.css)
+    const on = document.body.classList.contains('turn-on'), px = (v) => (on && parseFloat(document.documentElement.style.getPropertyValue(v))) || 0;
+    const side = px('--turn-side'), top = px('--turn-top-h'), low = on ? 74 : 0;
+    K = Math.min((w - 2 * side) / W, (h - top - low) / H);
+    stage.style.transform = 'translate(' + (w - W * K) / 2 + 'px,' + (top + (h - top - low - H * K) / 2) + 'px) scale(' + K + ')';
   }
   addEventListener('resize', fit);
   function el(tag, cls, parent) { const e = document.createElement(tag); if (cls) e.className = cls; (parent || stage).appendChild(e); return e; }
@@ -466,24 +474,18 @@
       m.gap.forEach((g) => { g.style.opacity = ''; });
       m.el.remove(); props = props.filter((q) => q !== m);
     };
-    if (!b.ask && !b.watch) { const ok = await m.to(Object.assign({ lift: 0.6 }, m.from), 900, ease, 50); await put(); return ok; }
+    if (!b.ask) { const ok = await m.to(Object.assign({ lift: 0.6 }, m.from), 900, ease, 50); await put(); return ok; }
     return dragBeat(b, m, [m.from.x, m.from.y], { held: m.from.s, near: 130, placed: put });
   }
-  // One drag, his ({ ask }) or the finger's ({ watch: true, say }).
+  // One drag, his to do (with watch: true Ollie does it first).
   async function dragBeat(b, m, target, o) {
-    if (b.watch) {
-      const w = watchCard();
-      if (b.say && !await say(b.say)) return false;
-      if (!await finger(target, m)) return false;
-      if (window.Kit && Kit.chime) Kit.chime();
-      await o.placed(); w.remove();
-      return wait(500);
-    }
+    const was = { x: m.x, y: m.y, s: m.s, lift: 0 };
+    if (b.watch && !await olliesGo(b, { at: [m.x, m.y], to: target, move: (x, y) => m.set({ x, y, s: o.held || was.s, lift: 1 }), done: () => { m.to({ x: target[0], y: target[1], lift: 0 }, 260, easeOut); good(); }, undo: () => m.set(was) })) return false;
     const t = turnCard(b.ask);
     speak(b.ask);
     const ok = await dragTo(m, target, o);
     t.remove();
-    return ok && (b.then ? say(b.then) : wait(600));
+    return did(b, ok) && (b.then ? say(b.then) : wait(600));
   }
   // Paper mats to sort things onto: { zones: [[id, words], ...] }, then { sort: thing, zone: id, ask } (or watch, or neither).
   let zones = [];
@@ -504,7 +506,7 @@
     const m = propOf(b.sort), z = zones.find((q) => q.id === b.zone);
     if (!m || !z) return true;
     const s = Math.min(1, 150 / m.h, 200 / m.w), put = () => m.to({ x: z.x + (z.held++ - 0.5) * 60 * (b.wide ? 1 : 0), y: z.y + 30, s, lift: 0 }, 420, easeOut);
-    if (!b.ask && !b.watch) { const ok = await put(); return ok && (b.say ? say(b.say) : wait(300)); }
+    if (!b.ask) { const ok = await put(); return ok && (b.say ? say(b.say) : wait(300)); }
     return dragBeat(b, m, [z.x, z.y + 30], { near: Math.max(z.w, z.h) / 2, ring: false, zone: z.el, placed: put });
   }
   /* ---------- people on the page (growing up): each stands on the ground line, as tall as it really looks ---------- */
@@ -580,7 +582,7 @@
       };
     });
     t.remove();
-    return ok && (b.then ? say(b.then) : wait(600));
+    return did(b, ok) && (b.then ? say(b.then) : wait(600));
   }
   /* ---------- air: a pencil arrow through the parts, from the nose down to the lungs ---------- */
   async function airWay(b) {
@@ -718,7 +720,7 @@
       await f.to({ x: f.home, y: f.homeY, s: 1 }, 600);
     } });
     t.remove();
-    return ok;
+    return did(b, ok);
   }
 
   /* ---------- a journey: a piece of food travels part to part (on the close-up); with tap: true the child moves it
@@ -762,19 +764,18 @@
       if (!b.tap) glow(f, id);
       if (says[id]) { if (!await say(says[id])) return false; } else await wait(400);
     }
-    if (turn) turn.remove();
+    if (turn) { turn.remove(); did(b, true); }
     if (b.out) { await m.to({ y: m.y + 60, o: 0 }, 700); if (!await say(b.out)) return false; }
     return true;
   }
 
   let turnAt = null;   // where his turn is on the page, for the test scripts (Theatre.turnAt)
-  /* ---------- your turn: a chime and a glowing card; nothing can be pressed before it ---------- */
-  const HAND = '<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 24V9.5a3 3 0 0 1 6 0V22m0-2.5a3 3 0 0 1 6 0V23m0-1.5a3 3 0 0 1 6 0V25m0-1a3 3 0 0 1 6 0v8c0 7-5 12-12 12h-2c-5 0-8-3-11-7l-5-7a3 3 0 0 1 4.5-4l3.5 3.5" fill="#FBF7EF" stroke="#2b2622" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  // the card sits below the page's middle; when the whole body stands there, at the side, so it never covers its feet
-  const cardClass = () => 'th-turn' + (LAY === WIDE && body && !close && Math.abs(body.x - W / 2) < 200 ? ' at-side' : '');
+  /* ---------- your turn: a chime, and the sage card with the paper hand; nothing can be pressed before it ----------
+     Always in the same place, the top right, wherever the picture is. */
+  const HAND = '<i class="turn-mark" aria-hidden="true"><img src="../kit/art/turn/hand.webp" alt=""></i>';
   function turnCard(text) {
     hush();
-    const t = el('div', cardClass());
+    const t = el('div', 'th-turn' + (LAY === TALL ? ' is-tall' : ''));
     t.innerHTML = HAND + '<span>' + esc(text) + '</span>';
     if (window.Kit && Kit.chime) Kit.chime();
     tween(300, (k) => { t.style.opacity = k; }, easeOut);
@@ -783,14 +784,14 @@
   function yourTurn(text) { turnCard(text || 'Your turn!'); return speak(text || 'Your turn!'); }
 
   /* ---------- his turn: one thing to do, and only that can be pressed ----------
-     Every kind has the same shape: the amber card and the chime; the right tap (or drag) is followed by a chime and a
+     Every kind has the same shape: the hand's card and the chime; the right tap (or drag) is followed by a chime and a
      green glow. Offer the words once after a pause, then a visual clue. */
   const spot = (e) => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / K, (e.clientY - r.top) / K]; };
   function waitFor(test, help, options) {
     const my = run;
     return new Promise(res => {
       const steps = [];
-      if (options) steps.push({ ms: 5000, run: () => { if (live(my)) speak(options); } });
+      if (options) steps.push({ ms: 5000, run: () => { if (live(my)) BodyPacing.say(options); } });
       steps.push({ ms: 10000, run: () => { if (live(my)) help(); } });
       const idle = BodyPacing.watch(root, steps);
       const done = v => {
@@ -807,43 +808,27 @@
       root.onpointerdown = tap;
     });
   }
-  // The pretend finger: comes in from below, goes to a place, presses once.
-  async function finger(to, drag) {
-    const f = el('div', 'th-finger'), m = mover(f, 64, 64);
-    m.set({ x: drag ? drag.x : to[0], y: drag ? drag.y : Math.min(H - 60, to[1] + 260), o: 0 });
-    const ok = await m.to({ o: 1 }, 250) && (drag ? true : await m.to({ x: to[0], y: to[1] }, 900));
-    if (!ok) return false;
-    await m.to({ s: 0.72 }, 160);
-    if (drag) await Promise.all([drag.to({ x: to[0], y: to[1], lift: 0 }, 1200), m.to({ x: to[0], y: to[1] }, 1200)]);
-    await m.to({ s: 1 }, 200);
-    m.to({ o: 0 }, 400).then(() => f.remove());
-    return true;
-  }
-  function watchCard() {
-    const t = el('div', cardClass() + ' th-watch');
-    t.innerHTML = '<span>\u{1F440} Watch me</span>';
-    tween(300, (k) => { t.style.opacity = k; }, easeOut);
-    return t;
-  }
   const good = (g) => { if (g) g.classList.add('good'); if (window.Kit && Kit.chime) Kit.chime(); };
-  // One action, his or the finger's. a: { at: [x, y] where it is, test(e), help(), done() }
+  /* ---------- Ollie's go, inside the scene ----------
+     a: { at: [x, y], to: [x, y] (a drag), move(x, y), done(), undo() (put back, behind the curtain, for the child's go) } */
+  const wayOf = (b) => b.tap || b.touch ? 'tap' : b.words ? 'card' : b.dragTag ? 'label' : b.home || b.putBack ? 'place' : b.sort ? 'sort' : b.tapTag ? 'wrong' : b.journey ? 'follow' : b.slideTo ? 'slide' : '';
+  const did = (b, ok) => { if (ok && opts.did) opts.did(wayOf(b)); return ok; };
+  async function olliesGo(b, a) {
+    const my = run;
+    hush();
+    await opts.demo({ way: wayOf(b), line: b.say, at: () => onScreen(a.at), to: a.to && (() => onScreen(a.to)),
+      move: a.move && ((x, y) => { const p = spot({ clientX: x, clientY: y }); a.move(p[0], p[1]); }), done: a.done, yours: a.undo });
+    return live(my);
+  }
+  // One action of his. a: { at: [x, y] where it is, test(e), help(), done(), undo() }
   async function doOne(b, a, after) {
-    if (b.watch) {
-      const w = watchCard();
-      if (b.say && !await say(b.say)) return false;
-      if (!await finger(a.at)) return false;
-      a.done();
-      let ok = await wait(after ? 500 : 1100);
-      if (ok && after) ok = await after();
-      w.remove();
-      return ok;
-    }
+    if (b.watch && !await olliesGo(b, a)) return false;
     const t = turnCard(b.ask);
     turnAt = { to: a.at };
     speak(b.ask);
     const ok = await waitFor(a.test, a.help, a.options);
     t.remove();
-    if (!ok) return false;
+    if (!did(b, ok)) return false;
     a.done();
     if (after && (!await wait(400) || !await after())) return false;
     return b.then ? say(b.then) : wait(900);
@@ -851,7 +836,7 @@
   // Tap a part of the picture (side: the body's own left or right).
   function tapPart(b) {
     const f = current(), id = b.tap;
-    return doOne(b, { at: partPoint(f, id, b.side), test: (e) => partHit(f, id, e, b.side), help: () => glow(f, id, b.side), done: () => good(glow(f, id, b.side)) }, b.becomes && (() => become(b.becomes)));
+    return doOne(b, { undo: () => stage.querySelectorAll('.th-glow').forEach((g) => g.remove()), at: partPoint(f, id, b.side), test: (e) => partHit(f, id, e, b.side), help: () => glow(f, id, b.side), done: () => good(glow(f, id, b.side)) }, b.becomes && (() => become(b.becomes)));
   }
   // Tap a prop or a person on the page; then it can glide somewhere ({ to: [x, y] }) or do something ({ act }).
   async function tapThing(b) {
@@ -881,7 +866,7 @@
     });
     const right = tags.find((d) => d.dataset.word === b.answer);
     const ok = await doOne(b, {
-      at: [x, y0 + b.words.indexOf(b.answer) * 120], options: b.words.join(', or ') + '?',
+      at: [x, y0 + b.words.indexOf(b.answer) * 120], options: b.words.map((w) => cap(w) + '.'), undo: () => right.classList.remove('right'),
       test: (e) => { const d = e.target.closest && e.target.closest('.th-word'); if (d && d !== right) d.classList.add('greyed'); return d === right; },
       help: () => right.classList.add('hint'), done: () => { right.classList.add('right'); good(); },
     });
@@ -892,7 +877,7 @@
   function tapTag(b) {
     const L = labels.find((l) => l.id === b.tapTag && l.el);
     if (!L) return Promise.resolve(true);
-    return doOne(b, { at: [L.x, L.y], test: (e) => e.target === L.el, help: () => L.el.classList.add('hint'), done: () => { L.el.classList.remove('hint'); good(); } });
+    return doOne(b, { at: [L.x, L.y], undo: () => {}, test: (e) => e.target === L.el, help: () => L.el.classList.add('hint'), done: () => { L.el.classList.remove('hint'); good(); } });
   }
   // Drag a thing to its place, marked with a pencil ring. A miss glides it back, and then the ring glows.
   function dragTo(m, target, o) {
@@ -947,23 +932,16 @@
     m.set({ x: LAY === TALL ? W - 140 : W * 0.8, y: H * 0.5, o: 0 });
     await m.to({ o: 1 }, 300);
     const put = async () => { await m.to({ o: 0 }, 160); d.remove(); return label(id, { glow: false }); };
-    if (b.watch) {
-      const w = watchCard();
-      if (b.say && !await say(b.say)) return false;
-      if (!await finger(target, m)) return false;
-      if (window.Kit && Kit.chime) Kit.chime();
-      await put(); w.remove();
-      return wait(500);
-    }
-    const t = turnCard(b.ask);
-    speak(b.ask);
-    const ok = await dragTo(m, target, { placed: put });
-    t.remove();
-    return ok && (b.then ? say(b.then) : wait(600));
+    return dragBeat(b, m, target, { placed: put });
   }
 
   /* ---------- one scene: its beats in order ---------- */
   async function beat(b) {
+    // Ollie's example is only for a way of answering he has not met: after that the thing just happens, or is left out
+    if (b.watch && (!opts.demo || opts.knows(wayOf(b)))) {
+      if (!b.home && !b.sort) return true;
+      b = Object.assign({}, b, { watch: false, ask: '', say: b.tell || '' });
+    }
     if (b.enter) { const ok = await enter(b.enter, b.out); return ok && b.say ? say(b.say) : ok; }
     if (b.close) { const ok = await closeUp(b.close, b.from, b.bare); if (b.say) return say(b.say); return ok; }
     if (b.back) return closeBack(b.back === true ? null : b.back);
@@ -1035,13 +1013,21 @@
       if (ok === false || !live(my)) return false;
     }
     if (!live(my)) return false;
-    // he has had his turn in the scene: a few warm words; if not, the chime and "Your turn"
+    last = scene;
+    return opts.keep ? true : finish();
+  }
+  // The end: he has had his turn in the scene, so a few warm words; if not, the chime and "Your turn". Then the page clears.
+  let last = null;
+  async function finish() {
+    const my = run, scene = last || {};
     if (scene.end) await say(scene.end); else { hush(); await yourTurn(scene.turn); }
     if (!live(my)) return false;
     await wait(500);
     await hide();
     return live(my);
   }
+  // Taken away at once (behind the curtains, or under a card).
+  function leave() { if (root && root.classList.contains('show')) stop(); }
   async function hide() {
     if (!root) return;
     await tween(300, (k) => { root.style.opacity = 1 - k; });
@@ -1064,7 +1050,8 @@
       (s.beats || []).forEach((b) => {
         ['say', 'move', 'then', 'out'].forEach((k) => { if (b[k]) out.push(b[k]); });
         if (b.ask) out.push(b.ask);
-        if (b.words) out.push(b.words.join(', or ') + '?');
+        if (b.tell) out.push(b.tell);
+        if (b.words) b.words.forEach((w) => out.push(cap(w) + '.'));
         Object.keys(b.says || {}).forEach((k) => out.push(b.says[k]));
       });
       out.push(s.end || s.turn || 'Your turn!');
@@ -1073,5 +1060,5 @@
   }
 
   const onScreen = (p) => { const r = stage.getBoundingClientRect(); return p && [r.left + p[0] * K, r.top + p[1] * K]; };
-  window.Theatre = { play, stop, lines, picture, lifeLine, get turnAt() { return turnAt && { from: onScreen(turnAt.from), to: onScreen(turnAt.to) }; }, get playing() { return !!(root && root.classList.contains('show')); } };
+  window.Theatre = { play, stop, finish, leave, lines, picture, lifeLine, get turnAt() { return turnAt && { from: onScreen(turnAt.from), to: onScreen(turnAt.to) }; }, get playing() { return !!(root && root.classList.contains('show')); } };
 })();

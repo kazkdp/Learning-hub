@@ -372,22 +372,8 @@
   .th-zone { position: absolute; z-index: 1; box-sizing: border-box; background: #FBF7EF; border: 3px dashed #CDBE9F; border-radius: 26px; opacity: 0; text-align: center; padding-top: 14px;
     font-weight: 700; font-size: 34px; color: var(--ink); }
   .th-zone.glow { border-color: var(--amber); border-style: solid; box-shadow: 0 0 0 8px var(--amber-wash); }
-  .th-finger { position: absolute; left: 0; top: 0; z-index: 12; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(circle, rgba(30, 78, 140, .85) 0 24%, rgba(30, 78, 140, .25) 28% 56%, rgba(30, 78, 140, 0) 60%); box-shadow: 0 0 0 3px rgba(30, 78, 140, .55); }
   .th-air path { stroke: #5F8CA3; stroke-width: 7; }
   .th-tag.fixed { border-color: var(--green); }
-  .th-say { position: absolute; z-index: 7; max-width: 600px; padding: 14px 24px 16px; background: #fff; border-radius: 22px; border: 1px solid #E6DDCC; opacity: 0;
-    box-shadow: 0 2px 0 #E3D8C4, 0 10px 24px rgba(60, 40, 20, .12); font-weight: 700; font-size: 34px; line-height: 1.25; color: var(--ink); transition: opacity .25s; }
-  .th-say.tail-left::before { content: ""; position: absolute; left: -14px; top: 26px; border: 14px solid transparent; border-right-color: #fff; border-left: 0; }
-  .th-turn { position: absolute; z-index: 8; left: 50%; white-space: nowrap; bottom: 26px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; opacity: 0;
-    padding: 12px 30px 12px 18px; background: #FBF7EF; border: 3px solid var(--amber); border-radius: 40px; font-weight: 700; font-size: 34px; color: var(--ink);
-    animation: thGlow 1.6s ease-in-out infinite; }
-  @keyframes thGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(217, 146, 26, .35); } 50% { box-shadow: 0 0 0 14px rgba(217, 146, 26, 0); } }
-  .th-turn.at-side { left: auto; right: 24px; transform: none; max-width: 460px; white-space: normal; line-height: 1.15; }
-  .th-turn > svg { flex: none; }
-  .th-turn.th-watch { background: #1E4E8C; border-color: #9CC0EA; color: #fff; padding: 12px 34px; animation: none; }
-  body[data-calm="true"] .th-turn { animation: none; }
-  @media (prefers-reduced-motion: reduce) { .th-turn { animation: none; } }
   .scene-btn { font: inherit; font-weight: 700; font-size: 1rem; min-height: 48px; padding: 0 18px; border-radius: 14px; border: 1px solid #DCCFB8;
     background: #FBF7EF; color: var(--ink); box-shadow: 0 2px 0 #E0D4BE; cursor: pointer; }
   .scene-btn[hidden] { display: none; }
@@ -465,6 +451,7 @@
   .look-pic .card-word { visibility: hidden; }
   .look-pic.is-right .card-word { visibility: visible; }
 </style>
+<link rel="stylesheet" href="../kit/turn.css?v=4">
 <link rel="stylesheet" href="human-body/paper.css?v=5">
 </head>
 <body data-mode="kid">
@@ -518,7 +505,7 @@
 
 <div class="app-shell">
   <span class="sr-only" id="chapterTitle"></span>
-  <div class="prompt play-only" aria-live="polite"><span id="promptPic" hidden></span><button type="button" class="lh-btn lh-btn--icon is-square" id="hearQuestion" title="Hear the question again" aria-label="Hear the question again" hidden><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M11 4 5 9H2v6h3l6 5zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg></button><div class="prompt-words"><p id="remember" class="remember" hidden><b>Remember</b><span id="rememberWhat"></span><span id="rememberDots" class="remember-dots" aria-hidden="true"></span></p><p id="learnLine" class="learn-line" hidden></p><h2 id="promptText"></h2></div></div>
+  <div class="prompt play-only" aria-live="polite"><i class="turn-mark" aria-hidden="true"><img src="../kit/art/turn/hand.webp" alt=""></i><span id="promptPic" hidden></span><button type="button" class="lh-btn lh-btn--icon is-square" id="hearQuestion" title="Hear the question again" aria-label="Hear the question again" hidden><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M11 4 5 9H2v6h3l6 5zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg></button><div class="prompt-words"><p id="remember" class="remember" hidden><b>Remember</b><span id="rememberWhat"></span><span id="rememberDots" class="remember-dots" aria-hidden="true"></span></p><p id="learnLine" class="learn-line" hidden></p><h2 id="promptText"></h2></div></div>
   <div id="figure" aria-label="The body"></div>
   <div id="cards" class="cards play-only"></div>
   <section class="home home-only" aria-label="My Body chapters">
@@ -541,7 +528,7 @@
     <div class="card">
       <p class="eyebrow">My Body</p>
       <h2 id="startTitle">My Body</h2>
-      <p>Watch and listen first. Then it’s your turn.</p>
+      <p>Watch first. When you see the hand, it’s your turn.</p>
       <button type="button" class="lh-btn lh-btn--primary big-btn" id="startBtn">Start</button>
     </div>
   </div>
@@ -574,6 +561,7 @@
 <script src="../kit/curriculum.js?v=38"></script>
 <script src="../kit/guard.js?v=1"></script>
 <script src="../kit/ladder.js?v=7"></script>
+<script src="../kit/turn.js?v=4"></script>
 <script src="../kit/coach.js?v=10"></script>
 <script src="human-body/art/manifest.js?v=10"></script>
 <script src="human-body/art/parts.js?v=2"></script>
@@ -604,6 +592,7 @@
 <script src="human-body/scenes-y56.js?v=3"></script>
 <script src="human-body/pacing.js?v=1"></script>
 <script src="human-body/practice.js?v=1"></script>
+<script src="human-body/watch.js?v=1"></script>
 <script src="human-body/theatre.js?v=13"></script>
 <script src="human-body/games.js?v=4"></script>
 <script src="human-body/paper.js?v=1"></script>

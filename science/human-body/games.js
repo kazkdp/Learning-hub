@@ -16,7 +16,8 @@
    The games never have a timer, a score or a way to lose (Kas). A piece in the wrong place glides back, and a wrong
    sentence is never read out: he might take it as a fact.
 
-   Each kind: make(it, first), show(it) -> { text, voice }, tap(it, point), help(it, misses), answer(it), demo(it, tok).
+   Each kind: make(it, first), show(it) -> { text, voice }, tap(it, point), help(it, misses), demo(it, o, lines): what
+   Ollie does with the paper hand (o: say, go, tap, carry, bead, wait; from game.js), and the lines he says (watch.js).
    BodyGames.create(api) gives them game.js's own tools. */
 (function () {
   'use strict';
@@ -124,16 +125,6 @@
         drop(t.id, b);
       }));
     }
-    // The demo's finger carries a card to a place.
-    async function carry(card, el, tok) {
-      await coach.point(card, tok, card.querySelector('.card-word').textContent);
-      await coach.wait(250, tok);
-      const a = card.getBoundingClientRect(), z = el.getBoundingClientRect();
-      card.classList.add('is-gliding');
-      card.style.transform = 'translate(' + (z.left + z.width / 2 - a.left - a.width / 2) + 'px,' + (z.top + z.height / 2 - a.top - a.height / 2) + 'px)';
-      await coach.point(el, tok, null);
-      card.classList.remove('is-gliding'); card.style.transform = '';
-    }
 
     /* ======================================================================
        SORT IT
@@ -187,12 +178,11 @@
         else if (m === 2) { matEl(g.id).classList.add('is-hint'); G.tip('Look at the group that glows.'); }
         else { S.support = 'assisted'; putOnMat(it, it.stuck); if (it.placed === it.pieces.length) G.right(); }
       },
-      async demo(it, tok) {
+      async demo(it, o) {
         for (const id of it.pieces) {
-          if (tok !== coach.demo.token) return;
-          await carry(G.cardFor(id), matEl(it.home[id]), tok);
-          putOnMat(it, id);
-          await coach.wait(400, tok);
+          await o.carry(G.cardFor(id), matEl(it.home[id]));
+          putOnMat(it, id); o.bead();
+          await o.wait(400);
         }
       },
     };
@@ -251,12 +241,12 @@
           gap.help(it, it.attempts[z] = (it.attempts[z] || 0) + 1, +z);
         });
         const two = it.answers.length > 1;
-        return { text: two ? 'Fill the two gaps.' : 'Which one fits in the gap?', options: it.options.map(id => AT.word(id)).join(', or ') + '?', voice: gapVoice(it.q) + (two ? ' Fill the two gaps.' : ' Which one fits?') };
+        return { text: two ? 'Fill the two gaps.' : 'Which one fits in the gap?', options: G.said(it.options), voice: [gapVoice(it.q), two ? 'Fill the two gaps.' : 'Which one fits?'] };
       },
       said: (it) => it.q.s.map((w, n) => (w + ' ' + (n < it.answers.length ? AT.word(it.answers[n]) : '')).trim()).filter(Boolean).join(' ').replace(/([^.])$/, '$1.'),
       help(it, m, n) {
         // the sentence again, with its gap: a wrong one is never read out
-        if (m === 1) { G.tip(it.q.tip, it.q.tip + ' ' + gapVoice(it.q)); return; }
+        if (m === 1) { G.tip(it.q.tip, [it.q.tip, gapVoice(it.q)]); return; }
         S.support = 'assisted';
         if (m >= 3) {
           fill(it, it.answers[n], n);
@@ -268,14 +258,13 @@
         if (it.answers.length > 1) hole(n).classList.add('is-hint');
         G.tip('Look at the one that glows.');
       },
-      async demo(it, tok) {
+      async demo(it, o) {
         for (let n = 0; n < it.answers.length; n++) {
-          await carry(G.cardFor(it.answers[n]), hole(n), tok);
-          if (tok !== coach.demo.token) return;
-          fill(it, it.answers[n], n);
+          await o.carry(G.cardFor(it.answers[n]), hole(n));
+          fill(it, it.answers[n], n); o.bead();
+          await o.wait(300);
         }
-        coach.say(gap.said(it));
-        await coach.wait(1800, tok);
+        await o.say(gap.said(it));
       },
     };
 
@@ -302,7 +291,7 @@
       },
       show(it) {
         it.options.forEach((id) => G.addCard({ word: AT.word(id), pic: pic(id), id, onTap: () => G.answerCard(id === it.target, id) }));
-        return { text: it.q.ask, options: it.options.map((id) => AT.word(id)).join(', or ') + '?' };
+        return { text: it.q.ask, options: G.said(it.options) };
       },
       done(it) { cause.change(it); },
       said: (it) => it.q.said,
@@ -311,13 +300,12 @@
         S.support = 'assisted';
         G.cardFor(it.target).classList.add('is-hint'); G.tip('Look at the one that glows.');
       },
-      async demo(it, tok) {
-        await coach.wait(900, tok);
+      async demo(it, o, lines) {
+        o.bead();
         const b = G.cardFor(it.target);
-        await coach.point(b, tok, it.q.said);
-        if (tok !== coach.demo.token) return;
-        b.classList.add('is-right'); cause.change(it);
-        await coach.wait(2200, tok);
+        await o.go(b); await o.say(lines[1]); await o.press();
+        b.classList.add('is-right'); cause.change(it); o.bead();
+        await o.say(it.q.said);
       },
     };
 
@@ -361,13 +349,14 @@
         else if (m === 2) { it.line.stopEl(it.target).classList.add('hint'); it.line.names(true); G.tip('Slide to the place that glows.'); }
         else { S.support = 'assisted'; it.line.open = false; it.line.names(true); it.line.go(it.target, 900).then(() => { if (G.current() === it) G.right(); }); }
       },
-      async demo(it, tok) {
-        await coach.point(it.line.knob, tok, null);
-        if (tok !== coach.demo.token) return;
-        await Promise.all([it.line.go(it.target, 1500), coach.point(it.line.stopEl(it.target), tok, null)]);
-        it.line.names(true);
-        coach.say(slide.said(it));
-        await coach.wait(1200, tok);
+      async demo(it, o) {
+        await o.tap(it.line.knob); o.bead();
+        coach.holdFinger(true);
+        it.line.go(it.target, 1500);
+        await o.go(it.line.knob, 1650);       // the hand stays on the circle as it slides
+        coach.holdFinger(false);
+        it.line.names(true); o.bead();
+        await o.say(slide.said(it));
       },
     };
 
@@ -408,7 +397,7 @@
         it.kind = 'tap';                       // from here it is an ordinary "tap it": the same help, the same demo
         it.view = q.view; it.target = q.a; it.ask = q.ask; it.hint = q.tip;
         it.choices = shuffle([q.a].concat(shuffle(q.from.filter((x) => x !== q.a)).slice(0, (it.spec.n || q.from.length) - 1)));
-        it.after = () => { setTimeout(() => { if (G.current() !== it) return; if (q.to) turnInto(q.to); else bend(q.a); }, G.motionOK() ? 350 : 0); };
+        it.after = (me) => { setTimeout(() => { if (G.current() !== me) return; if (q.to) turnInto(q.to); else bend(q.a); }, G.motionOK() ? 350 : 0); };
         it.said = q.then;
         return it;
       },
@@ -464,8 +453,9 @@
       show(it) {
         putMarker(it, it.path[0]);
         offer(it);
-        const t = it.spec.ask || 'Where does ' + THE[it.thing] + ' go next? Tap each part.';
-        return { text: t };
+        if (it.spec.ask) return { text: it.spec.ask };
+        const t = 'Where does ' + THE[it.thing] + ' go next?';
+        return { text: t + ' Tap each part.', voice: [t, 'Tap each part.'] };
       },
       async step(it) {
         const id = it.target;
@@ -483,7 +473,7 @@
       },
       tap(it, p) {
         if (it.busy) return;
-        const id = A.partAt(it.view, p.x, p.y, G.bySize(it.view, it.choices));
+        const id = G.choiceAt(it, p);
         if (!id || !G.canTap('p' + id)) return;
         G.evidence(it, it.target, id === it.target);
         if (id === it.target) { G.sound('tick'); follow.step(it).then((end) => { if (end) G.right(); }); return; }
@@ -494,18 +484,16 @@
         follow.help(it, it.now);
       },
       help(it, m) {
-        const from = AT.word(it.path[it.done - 1]);
-        if (m === 1) G.tip(it.spec.hint || 'It is at the ' + from + ' now. Which part comes after the ' + from + '?');
+        const from = AT.phrase(it.path[it.done - 1]);
+        if (m === 1) G.tip(it.spec.hint || 'Which part comes after ' + from + '?');
         else if (m === 2) { const g = G.glowFor(it.target) || G.glow(it.target, 'choice'); g.setAttribute('class', 'glow hint'); G.tip('Look at the part that glows.'); }
         else { S.support = 'assisted'; follow.step(it).then((end) => { if (end) G.right(); }); }
       },
-      async demo(it, tok) {
+      async demo(it, o) {
         while (it.done < it.path.length) {
-          if (tok !== coach.demo.token) return;
-          const g = G.glowFor(it.target) || G.glow(it.target, 'choice');
-          await coach.point(g, tok, AT.word(it.target));
-          await follow.step(it);
-          await coach.wait(500, tok);
+          await o.tap(() => G.screenAt(it.target));
+          await follow.step(it); o.bead();
+          await o.wait(400);
         }
       },
     };
@@ -562,7 +550,7 @@
           e.stopImmediatePropagation();
           mixed.place(it, p, hit);
         }, true);
-        return { text: 'My bones are mixed up! Drag each one home or tap it, then tap its place.' };
+        return { text: 'My bones are mixed up! Put each one back.', voice: ['My bones are mixed up!', 'Put each one back.'] };
       },
       destination(it, p, xy) {
         const scale = G.svgEl().getScreenCTM().a;
@@ -629,14 +617,16 @@
         else if (m === 2) { const g = G.glow(p.id, 'hint', ONE[p.id] ? 'left' : ''); if (g) g.setAttribute('class', 'glow hint'); G.tip('Look at the place that glows.'); }
         else { S.support = 'assisted'; mixed.home(it, p); }
       },
-      async demo(it, tok) {
+      async demo(it, o, lines) {
+        await o.say(lines[1]);
+        const on = (xy) => () => { const m = G.svgEl().getScreenCTM(); return [xy[0] * m.a + m.e, xy[1] * m.d + m.f]; };
         for (const p of it.pieces) {
-          if (tok !== coach.demo.token) return;
-          await coach.point(p.g, tok, AT.word(p.id));
-          mixed.glide(p, p.home, 640);
-          await coach.fingerTo(() => { const m = G.svgEl().getScreenCTM(), r = coach.shellRect(); return { x: p.home[0] * m.a + m.e - r.left, y: p.home[1] * m.d + m.f - r.top }; }, 650, tok);
-          await mixed.home(it, p);
-          await coach.wait(400, tok);
+          await o.tap(on(p.at));
+          coach.holdFinger(true);
+          await o.go(on(p.home), 1000, (x, y) => { const m = G.svgEl().getScreenCTM(); mixed.set(p, [(x - m.e) / m.a, (y - m.f) / m.d]); });
+          coach.holdFinger(false);
+          await mixed.home(it, p); o.bead();
+          await o.wait(400);
         }
       },
     };
@@ -672,7 +662,7 @@
           if (c) { S.support = 'prompted'; coach.guard?.noteHint(); G.pacing.feedback(c); }
         });
         it.options.forEach((id) => G.addCard({ word: AT.word(id), pic: pic(id), id, onTap: () => G.answerCard(id === it.target, id) }));
-        return { text: 'Who am I?', voice: 'Who am I? ' + first, options: it.options.map(id => AT.word(id)).join(', or ') + '?' };
+        return { text: 'Who am I?', voice: ['Who am I?', first], options: G.said(it.options) };
       },
       done(it) {
         const c = G.fig().querySelector('.who-card');
@@ -685,12 +675,14 @@
         S.support = 'assisted';
         const b = G.cardFor(it.target); b.classList.add('is-hint'); G.tip('Look at the one that glows.');
       },
-      async demo(it, tok) {
-        await coach.wait(700, tok);
-        let c; while ((c = clue(it))) { if (tok !== coach.demo.token) return; coach.say(c); await coach.wait(1900, tok); }
+      async demo(it, o, lines) {
+        await o.say(it.q.clues[0]);
+        let c; while ((c = clue(it))) await o.say(c);
+        o.bead();
         const b = G.cardFor(it.target);
-        await coach.point(b, tok, who.said(it));
-        b.classList.add('is-right'); who.done(it);
+        await o.go(b); await o.say(lines[1]); await o.press();
+        b.classList.add('is-right'); who.done(it); o.bead();
+        await o.wait(700);
       },
     };
 
@@ -718,7 +710,7 @@
       show(it) {
         G.glow('brain', 'choice');
         const t = '\u201C' + it.q.say + '\u201D Tap my brain.';
-        return { text: t, voice: it.q.say + ' Tap my brain.' };
+        return { text: t, voice: [it.q.say, 'Tap my brain.'] };
       },
       wake(it) {
         it.phase = 1; it.now = 0; it.target = it.q.part; it.choices = shuffle(it.parts);
@@ -726,7 +718,7 @@
         putMarker(it, 'brain');
         it.choices.forEach((id) => G.glow(id, 'choice'));
         const t = '\u201C' + it.q.say + '\u201D Where does the message go?';
-        G.setPrompt(t); if (!S.demo) G.pacing.phase(t);
+        G.setPrompt(t); if (!S.demo) G.pacing.phase([it.q.say, 'Where does the message go?']);
       },
       async send(it) {
         it.busy = true;
@@ -742,7 +734,7 @@
       },
       tap(it, p) {
         if (it.busy) return;
-        const id = A.partAt(it.view, p.x, p.y, G.bySize(it.view, it.choices));
+        const id = G.choiceAt(it, p);
         if (!id || !G.canTap('p' + id)) return;
         if (id === it.target) {
           G.sound('tick');
@@ -755,19 +747,17 @@
       },
       said: (it) => it.q.then,
       help(it, m) {
-        if (m === 1) G.tip('Which part has to move?', 'Which part has to move? ' + it.q.say);
+        if (m === 1) G.tip('Which part has to move?', [it.q.say, 'Which part has to move?']);
         else if (m === 2) { const g = G.glowFor(it.target); if (g) g.setAttribute('class', 'glow hint'); G.tip('Look at the part that glows.'); }
         else { S.support = 'assisted'; brain.send(it).then(() => { if (G.current() === it) G.right(); }); }
       },
-      async demo(it, tok) {
-        await coach.point(G.glowFor('brain'), tok, null);
-        brain.wake(it);
-        await coach.wait(900, tok);
-        if (tok !== coach.demo.token) return;
-        await coach.point(G.glowFor(it.target), tok, AT.word(it.target));
-        await brain.send(it);
-        coach.say(it.q.then);
-        await coach.wait(900, tok);
+      async demo(it, o, lines) {
+        await o.tap(() => G.screenAt('brain'));
+        brain.wake(it); o.bead();
+        await o.say(lines[1]);
+        await o.tap(() => G.screenAt(it.target));
+        await brain.send(it); o.bead();
+        await o.say(it.q.then);
       },
     };
 
@@ -796,13 +786,14 @@
         G.redraw(it);
         putMarker(it, 'mouth');
         offer(it);
-        const t = 'Now move the food. Where does it go next?';
-        G.setPrompt(t); if (!S.demo) G.pacing.phase(t);
+        G.setPrompt('Now move my food. Where does it go next?');
+        if (!S.demo) G.pacing.phase(['Now move my food.', 'Where does it go next?']);
       },
       tap(it, p) {
         if (it.phase) { follow.tap(it, p); return; }
-        const id = A.partAt(it.view, p.x, p.y, G.bySize(it.view, it.choices));
-        if (it.busy || !id || !G.canTap('p' + id)) return;
+        if (it.busy) return;
+        const id = G.choiceAt(it, p);
+        if (!id || !G.canTap('p' + id)) return;
         G.evidence(it, it.target, id === it.target);
         if (id === it.target) { feed.chew(it); return; }
         G.miss('teeth: ' + id, 'p' + id);
@@ -824,11 +815,11 @@
         else { S.support = 'assisted'; feed.chew(it); }
       },
       said: () => 'What I don\u2019t use leaves when I go to the toilet.',
-      async demo(it, tok) {
-        await coach.point(G.glowFor(it.target), tok, null);
-        await feed.chew(it);
-        if (tok !== coach.demo.token) return;
-        await follow.demo(it, tok);
+      async demo(it, o, lines) {
+        await o.tap(() => G.screenAt(it.target));
+        await feed.chew(it); o.bead();
+        await o.say(lines[1]);
+        await follow.demo(it, o);
       },
     };
 
