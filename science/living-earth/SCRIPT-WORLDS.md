@@ -56,7 +56,9 @@ Only after Kas has approved the three pictures. Where this disagrees with `SCRIP
 
 - Each new world can also be **flipped** left to right, so left and right never give the answer. Turn the picture, the outlines and the pins. Never turn the words.
 - Trace one outline and one pin for each word on each **finished** picture, not from the layout. Keep each world's outlines, pins and tag places together in one new file, `worlds.js`, that `land.js` reads. Year 4 will use the same file.
-- The wrong choices always come from the same world's row. In `waters`, the narrow sand and the small hill aren't asked for and aren't choices.
+- **Picture choices:** the places he can tap, the tags, and the name cards in stage 16 always come from the same world's row.
+- **Word cards** ("Which water is salty?", "Where does the land meet the sea?") and the two cards that put a label right in stage 19 keep the choices written in `SCRIPT-3.md`. A wrong word doesn't have to be in the picture. But the right answer always is, and when the question compares things, all of them are: `s13-high` uses home and `uplands`, the three water questions use home and `waters`, `s15-water` uses `coast` and `shore`, and `s15-coast` uses `shore` and the **whole** home picture, not the close-up.
+- In `waters`, the narrow sand and the small hill aren't asked for and aren't choices.
 - Where one thing lies on another, the tap goes to the front thing that is a choice. In `uplands`, both green hills are right for "Tap a hill.", and when he is asked for the valley, a tap on its river is right too.
 - A tag never covers the thing it names, or any other thing that can be tapped.
 
