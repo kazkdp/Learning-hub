@@ -232,6 +232,10 @@
     'DfE-Y3-S-Fossils': { code: 'DfE-Y3-S-Fossils', framework: 'DfE NC', band: 'y3', title: 'describe in simple terms how fossils are formed when things that have lived are trapped within rock' },
     'DfE-Y3-S-Shadows': { code: 'DfE-Y3-S-Shadows', framework: 'DfE NC', band: 'y3', title: 'recognise that shadows are formed when the light from a light source is blocked by an opaque object' },
     'DfE-Y3-S-ShadowSize': { code: 'DfE-Y3-S-ShadowSize', framework: 'DfE NC', band: 'y3', title: 'find patterns in the way that the size of shadows change' },
+    'DfE-Y4-S-States': { code: 'DfE-Y4-S-States', framework: 'DfE NC', band: 'y4', title: 'States of matter: compare and group materials together, according to whether they are solids, liquids or gases' },
+    'DfE-Y4-S-Change': { code: 'DfE-Y4-S-Change', framework: 'DfE NC', band: 'y4', title: 'States of matter: observe that some materials change state when they are heated or cooled' },
+    'DfE-Y4-S-WaterCycle': { code: 'DfE-Y4-S-WaterCycle', framework: 'DfE NC', band: 'y4', title: 'States of matter: identify the part played by evaporation and condensation in the water cycle' },
+    'DfE-KS2-G-Physical': { code: 'DfE-KS2-G-Physical', framework: 'DfE NC', band: 'y4', title: 'physical geography, including: climate zones, biomes and vegetation belts, rivers, mountains, volcanoes and earthquakes, and the water cycle' },
     'DfE-G-World':  { code: 'DfE-G-World',  framework: 'DfE NC',      band: 'y2',     title: 'Locational Knowledge: name and locate the 7 continents, key world countries and flags' }
   };
 
@@ -319,7 +323,7 @@
         { activity: 'science/human-body/cells.html', title: 'My Body: cells', range: ['y7', 'y8'], live: true },
         { activity: 'science/human-body/growing.html', title: 'My Body: growing up', range: ['y2', 'y5'], live: true },
         { activity: 'science/human-body/body.html', title: 'My Body: the whole body', range: ['y7', 'y9'], live: true },
-        { activity: 'science/living-earth.html', title: 'Living Earth', range: ['eyfs', 'y3'], live: true },
+        { activity: 'science/living-earth.html', title: 'Living Earth', range: ['eyfs', 'y4'], live: true },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
         { activity: null, title: 'Working Scientifically & KS3 Science', range: ['y7', 'y9'], live: false }
       ]
@@ -1052,10 +1056,10 @@
       pathway: 'science',
       kind: 'ladder',
       stageSource: 'science/living-earth/stages.js',
-      range: ['eyfs', 'y3'],
+      range: ['eyfs', 'y4'],
       ukCode: 'EYFS-S-Seasons',
       aet: ['aet-learn', 'aet-comm'],
-      summary: 'Explore weather and seasons, read maps, compare rocks and follow fossils and shadows in a paper world from Reception to Year 3.',
+      summary: 'Explore weather and seasons, read maps, compare rocks, fossils and shadows, and follow water and rivers in a paper world from Reception to Year 4.',
       stages: [
         { id: 'sun-cloud-rain', name: 'Sun, cloud, rain',     skill: 'Finding the weather', band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-learn'], homeTip: 'Look out of the window together and point to a cloud. Say one short sentence: “That is a cloud.”' },
         { id: 'wind-snow',      name: 'Wind and snow',        skill: 'Making the weather',  band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-learn'], homeTip: 'On a windy day, find something the wind is moving, such as a tree or the washing.' },
@@ -1088,7 +1092,16 @@
         { id: 'fossil-made', name: 'How a fossil is made', skill: 'Fossils', band: 'y3', ukCode: 'DfE-Y3-S-Fossils', aet: ['aet-learn'], homeTip: 'Press a leaf into modelling clay and lift it to see its print.' },
         { id: 'fossil-story', name: 'The fossil’s story', skill: 'Fossils', band: 'y3', ukCode: 'DfE-Y3-S-Fossils', aet: ['aet-flex'], homeTip: 'Draw a shell, a buried shell and a fossil together and put the pictures in order.' },
         { id: 'shadows', name: 'Shadows', skill: 'Shadows', band: 'y3', ukCode: 'DfE-Y3-S-Shadows', aet: ['aet-learn'], homeTip: 'Hold a book in front of a torch aimed at a wall and find its shadow.' },
-        { id: 'shadow-day', name: 'Shadows through the day', skill: 'Shadows', band: 'y3', ukCode: 'DfE-Y3-S-ShadowSize', aet: ['aet-learn'], homeTip: 'Move a torch closer to a toy and watch its shadow change on the wall.' }
+        { id: 'shadow-day', name: 'Shadows through the day', skill: 'Shadows', band: 'y3', ukCode: 'DfE-Y3-S-ShadowSize', aet: ['aet-learn'], homeTip: 'Move a torch closer to a toy and watch its shadow change on the wall.' },
+        { id: 'three-waters', name: 'Ice, water and vapour', skill: 'Ice, water and vapour', band: 'y4', ukCode: 'DfE-Y4-S-Change', aet: ['aet-learn'], homeTip: 'Put an ice cube on a plate and look at it again after an hour.' },
+        { id: 'solid-liquid-gas', name: 'Solid, liquid, gas', skill: 'Solid, liquid, gas', band: 'y4', ukCode: 'DfE-Y4-S-States', aet: ['aet-learn'], homeTip: 'At the table, find one thing that pours and one thing that keeps its shape.' },
+        { id: 'melt-freeze', name: 'Melting and freezing', skill: 'Melting and freezing', band: 'y4', ukCode: 'DfE-Y4-S-Change', aet: ['aet-learn'], homeTip: 'Fill an ice tray together, freeze it, then watch one cube melt.' },
+        { id: 'drying-up', name: 'Drying up', skill: 'The water cycle', band: 'y4', ukCode: 'DfE-Y4-S-WaterCycle', aet: ['aet-learn'], homeTip: 'Draw round a puddle with chalk and see how it shrinks in the sun.' },
+        { id: 'drops-on-glass', name: 'Drops on a cold glass', skill: 'The water cycle', band: 'y4', ukCode: 'DfE-Y4-S-WaterCycle', aet: ['aet-learn'], homeTip: 'Take a cold drink out of the fridge and wait for drops on the outside.' },
+        { id: 'drop-journey', name: 'The drop’s journey', skill: 'The water cycle', band: 'y4', ukCode: 'DfE-Y4-S-WaterCycle', aet: ['aet-learn'], homeTip: 'When it rains, ask where the water goes next.' },
+        { id: 'water-names', name: 'The science names', skill: 'The water cycle', band: 'y4', ukCode: 'DfE-Y4-S-WaterCycle', aet: ['aet-comm'], homeTip: 'Say “evaporation” when washing dries and “condensation” when a cold window has drops on it.' },
+        { id: 'river-start', name: 'From start to sea', skill: 'Rivers', band: 'y4', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'On a map, trace a river from the hills to the sea with a finger.' },
+        { id: 'river-parts', name: 'Parts of a river', skill: 'Rivers', band: 'y4', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-comm'], homeTip: 'By a stream or river, point to the bank and the water.' }
       ]
     },
     'geography/world-explorer.html': {
@@ -3055,7 +3068,7 @@
   }
 
   var api = {
-    version: 43,
+    version: 44,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
