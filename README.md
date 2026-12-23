@@ -14,7 +14,7 @@ This file is a map. Rules live in the files it points to.
 | `AI-INSTRUCTIONS.md` | How to build a game: page skeleton, shared scripts, `Stars`, `Ladder`, `Guard`, what to hand back. |
 | `CURRICULUM-BLUEPRINT.md` | The UK curriculum and autism (AET) map, and how to register a game in it. |
 | `ROADMAP.md` | Where the hub is going, what's decided, known gaps. |
-| `story-time/AI-INSTRUCTIONS.md` | The Story Time question file format. |
+| `story-time/AI-INSTRUCTIONS.md` | Story Time production, ten questions, replay and release. |
 | `books/LIBRARY-RULES.md` | The Library book format. |
 | `books/HOW-TO-MAKE-A-BOOK.md` | How ChatGPT/Codex makes a Library book, step by step. |
 
@@ -52,6 +52,7 @@ Each file's header explains its functions.
 |---|---|
 | `node tools/check-all.mjs` | Everything before publishing: every page, game, story, link, curriculum entry, the Library, the rule files and the unit tests. |
 | `node tools/check-game.mjs <page>` | One game against `AI-INSTRUCTIONS.md`. |
+| `python3 tools/bake-story.py list` | Show the Story Time queue shared by both makers. |
 | `node tools/check-story.mjs <file>` | One Story Time file. |
 | `node tools/check-curriculum.mjs` | Games and `kit/curriculum.js` in step. |
 | `node tools/check-library.mjs` | The Library books. |

@@ -2397,46 +2397,39 @@ test('Curriculum.summarizeGame(reading-detective) reports honest per-band master
 /* =========================================================================
    15. PHASE 3 BATCH 2: STORY TIME & SCHOOL WORK CRAYONS COMPREHENSION
    ========================================================================= */
-test('All 24 Story Time JSON files carry honest UK bands (eyfs..y2) and every question maps to a standard skillTag', async () => {
+test('Story Time registers the complete illustrated catalogue and checks the real listening band', async () => {
   const fs = await import('node:fs');
-  const path = await import('node:path');
-  const dir = 'story-time/stories';
-  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
-  assert.equal(files.length, 24);
-
+  const read = path => JSON.parse(fs.readFileSync(path, 'utf8'));
   const game = Curriculum.GAMES['story-time/story.html'];
   assert.equal(game.kind, 'comprehension');
   assert.equal(game.storiesDir, 'story-time/stories');
-  assert.deepEqual(game.range, ['eyfs', 'y2']);
-
-  const validBands = new Set(['eyfs', 'y1', 'y2']);
-  const validTags = new Set(['literal', 'sequence', 'feelings', 'why', 'evidence']);
-  const mapTag = (q) => {
-    if (q.skillTag) return String(q.skillTag).toLowerCase();
-    const t = String(q.type || '').toLowerCase();
-    if (['who', 'what', 'where', 'when'].includes(t)) return 'literal';
-    if (['sequence', 'order'].includes(t)) return 'sequence';
-    if (['feelings', 'feeling'].includes(t)) return 'feelings';
-    if (['why', 'how'].includes(t)) return 'why';
-    if (['evidence', 'prove'].includes(t)) return 'evidence';
-    return '';
-  };
-
-  const seenBands = new Set();
-  const seenTags = new Set();
-  for (const f of files) {
-    const s = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
-    assert.ok(validBands.has(s.band), `${f} must carry a valid UK band in eyfs..y2 (got "${s.band}")`);
-    seenBands.add(s.band);
-    assert.ok(Array.isArray(s.questions) && s.questions.length >= 10, `${f} has questions`);
-    for (const [qi, q] of s.questions.entries()) {
-      const tag = mapTag(q);
-      assert.ok(validTags.has(tag), `${f} Q${qi + 1} maps to valid skillTag (got "${tag}")`);
-      seenTags.add(tag);
+  assert.deepEqual(game.range, ['eyfs', 'y4']);
+  const catalog = read('story-time/catalog.json');
+  assert.ok(catalog.some(b=>b.id==='who-ate-the-cake' && b.band==='y1'));
+  assert.ok(catalog.some(b=>b.id==='the-lighthouse-code' && b.band==='y4'));
+  for (const b of catalog) {
+    const story = read(game.storiesDir+'/'+b.id+'.json');
+    assert.equal(story.band,read('books/'+b.id+'/book.json').band);
+    assert.equal(story.questions.length,10);
+    for (const q of story.questions) {
+      assert.ok(['who','what','when','where','why','feelings','sequence','evidence'].includes(q.type));
+      assert.equal(q.clip.length,2);
     }
   }
-  assert.deepEqual([...seenBands].sort(), ['eyfs', 'y1', 'y2'], 'All three UK bands eyfs..y2 are represented across Story Time');
-  assert.ok(seenTags.has('literal') && seenTags.has('feelings') && seenTags.has('why'));
+});
+
+test('Story Time keeps replay-assisted answers separate across titles', () => {
+  const base = 'story-time/story.html';
+  const store = {v:1,settings:{},results:['who-ate-the-cake','the-lighthouse-code'].map((id,i)=>({
+    activity:base+'?s='+id,session:id,finishedAt:new Date().toISOString(),score:1,total:3,adds:true,
+    items:[{type:'Who',firstTry:true},{type:'Why',firstTry:false},{type:'What happened',firstTry:true,support:'prompted'}]
+      .map(x=>({...x,band:i?'y4':'y1'}))
+  }))};
+  Store.rebuildAnalytics(store,base);
+  const rep=Curriculum.summarizeGame(base,store);
+  assert.equal(rep.totalTried,4);
+  assert.equal(rep.totalFirst,2);
+  assert.deepEqual(rep.bandBreakdown.map(b=>[b.band,b.prompted]),[['y1',1],['y4',1]]);
 });
 
 test('Curriculum.summarizeGame computes honest per-band mastery for Story Time & School Work Crayons (never inferring Y2/Y3 from EYFS/Y1)', () => {

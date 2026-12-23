@@ -5,8 +5,6 @@
 # An activity:      Section name | Group | Title | Page | Picture
 #
 # Picture can be an emoji, or a link to an image.
-# For a book, use its cover from Open Library (needs the book's ISBN):
-#   https://covers.openlibrary.org/b/isbn/<ISBN>-L.jpg?default=false
 #
 # To add a page: put the file in the right folder, then add one line below.
 # Lines starting with # are notes and are ignored.
@@ -47,27 +45,5 @@ Science | Earth | Living Earth | science/living-earth.html | 🌍
 
 Geography | World | World Explorer | geography/world-explorer.html | 🌍
 
-Story Time | Storyline Online | Calvin Can't Fly | story-time/story.html?s=calvin-cant-fly | https://covers.openlibrary.org/b/isbn/9781454915751-L.jpg?default=false
-Story Time | Storyline Online | Room on the Broom | story-time/story.html?s=room-on-the-broom | https://covers.openlibrary.org/b/isbn/9780142501122-L.jpg?default=false
-Story Time | Storyline Online | Memoirs of a Hamster | story-time/story.html?s=memoirs-of-a-hamster | https://images-us.bookshop.org/ingram/9781585368310.jpg?height=500&v=v2
-Story Time | Storyline Online | Clark the Shark | story-time/story.html?s=clark-the-shark | https://covers.openlibrary.org/b/isbn/9780062192264-L.jpg?default=false
-Story Time | Storyline Online | I'm Not Scared, You're Scared! | story-time/story.html?s=im-not-scared-youre-scared | https://covers.openlibrary.org/b/isbn/9780593352373-L.jpg?default=false
-Story Time | Storyline Online | Professor Nincompoop | story-time/story.html?s=professor-nincompoop | https://images-us.bookshop.org/ingram/9798990368507.jpg?height=500&v=v2
-Story Time | Storyline Online | So Much Slime | story-time/story.html?s=so-much-slime | https://images-us.bookshop.org/ingram/9781947277335.jpg?height=500&v=v2
-Story Time | Storyline Online | Petey Perfectpants and the Silly Sock Puppet Problem | story-time/story.html?s=petey-perfectpants-and-the-silly-sock-puppet-problem | https://pastforward.org/cdn/shop/files/9798990368521.jpg?v=1789429959&width=480
-Story Time | Storyline Online | Ricky, the Rock that Couldn't Roll | story-time/story.html?s=ricky-the-rock-that-couldnt-roll | https://covers.openlibrary.org/b/id/10895951-L.jpg
-Story Time | Storyline Online | The Mess That We Made | story-time/story.html?s=the-mess-that-we-made | https://images-us.bookshop.org/ingram/9781947277144.jpg?height=500&v=v2
-Story Time | Storyline Online | When a Dragon Moves In | story-time/story.html?s=when-a-dragon-moves-in | https://covers.openlibrary.org/b/isbn/9780979974670-L.jpg?default=false
-Story Time | Storyline Online | Too Much Glue | story-time/story.html?s=too-much-glue | https://covers.openlibrary.org/b/isbn/9781936261277-L.jpg?default=false
-Story Time | Storyline Online | The Three Little Pigs and the Somewhat Bad Wolf | story-time/story.html?s=the-three-little-pigs-and-the-somewhat-bad-wolf | https://covers.openlibrary.org/b/isbn/9780439915014-L.jpg?default=false
-Story Time | Storyline Online | The Sound of Silence | story-time/story.html?s=the-sound-of-silence | https://covers.openlibrary.org/b/isbn/9780316203371-L.jpg?default=false
-Story Time | Storyline Online | A Bad Case of Stripes | story-time/story.html?s=a-bad-case-of-stripes | https://images-us.bookshop.org/ingram/9780590929974.jpg?height=500&v=v2
-Story Time | Storyline Online | Arnie the Doughnut | story-time/story.html?s=arnie-the-doughnut | https://images-us.bookshop.org/ingram/9781250079473.jpg?height=500&v=v2
-Story Time | Storyline Online | Brave Irene | story-time/story.html?s=brave-irene | https://images-us.bookshop.org/ingram/9780312564223.jpg?height=500&v=v2
-Story Time | Storyline Online | Stellaluna | story-time/story.html?s=stellaluna | https://images-us.bookshop.org/ingram/9780544874350.jpg?height=500&v=v2
-Story Time | Storyline Online | Harry the Dirty Dog | story-time/story.html?s=harry-the-dirty-dog | https://images-us.bookshop.org/ingram/9780064430098.jpg?height=500&v=v2
-Story Time | Storyline Online | The Rainbow Fish | story-time/story.html?s=the-rainbow-fish | https://images-us.bookshop.org/ingram/9781558580091.jpg?height=500&v=v2
-Story Time | Storyline Online | Chester's Way | story-time/story.html?s=chesters-way | https://images-us.bookshop.org/ingram/9780688154721.jpg?height=500&v=v2
-Story Time | Storyline Online | Enemy Pie | story-time/story.html?s=enemy-pie | https://images-us.bookshop.org/ingram/9780811827782.jpg?height=500&v=v2
-Story Time | Storyline Online | Somebody Loves You, Mr. Hatch | story-time/story.html?s=somebody-loves-you-mr-hatch | https://images-us.bookshop.org/ingram/9780689718724.jpg?height=500&v=v2
-Story Time | Storyline Online | Library Lion | story-time/story.html?s=library-lion | https://images-us.bookshop.org/ingram/9780763622626.jpg?height=500&v=v2
+Story Time | Paper theatre | Who Ate the Cake? | story-time/story.html?s=who-ate-the-cake | books/who-ate-the-cake/cover.webp
+Story Time | Paper theatre | The Lighthouse Code | story-time/story.html?s=the-lighthouse-code | books/the-lighthouse-code/cover.webp
