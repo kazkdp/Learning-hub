@@ -61,7 +61,7 @@
     $('stageLine').textContent = ladder.label();
     if (plan.card === 'end' || plan.card === 'expert') {
       const end = plan.card === 'end';
-      if (end) Stars.done({ kind:'sitting', fullSitting:true });
+      if (end) Stars.done({ kind:'sitting', fullSitting:true, quiet:true });
       const title = end ? 'That’s ' + ladder.sitting() + ' questions! 🎉' : 'Living Earth expert! 🏆';
       card(`<h2>${title}</h2><p>Shall we keep going?</p>
         <button class="pp-key" id="home">🏠 Home</button><button class="pp-key is-lead" id="next">Next</button>`);
