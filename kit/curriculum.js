@@ -224,6 +224,14 @@
     'DfE-Y6-M-Coin':{ code: 'DfE-Y6-M-Coin',framework: 'DfE NC',   band: 'y6',     title: 'Solve problems involving the calculation of percentages, and compare prices' },
     'DfE-Y5-S-Age':  { code: 'DfE-Y5-S-Age',  framework: 'DfE NC',   band: 'y5',     title: 'Animals including humans: describe the changes as humans develop to old age' },
     'KS3-S-Blood':  { code: 'KS3-S-Blood',  framework: 'DfE NC',      band: 'y8',     title: 'KS3 Biology (cells and organisation, gas exchange): what blood is made of, and how the heart pumps it to the lungs and the body; the chambers and the double circulation go a little beyond the statutory list, as most KS3 schemes do' },
+    'DfE-KS1-G-Features': { code: 'DfE-KS1-G-Features', framework: 'DfE NC', band: 'y2', title: 'use basic geographical vocabulary to refer to key physical features, including: beach, cliff, coast, forest, hill, mountain, sea, ocean, river, soil, valley, vegetation, season and weather' },
+    'DfE-KS1-G-Maps': { code: 'DfE-KS1-G-Maps', framework: 'DfE NC', band: 'y2', title: 'use aerial photographs and plan perspectives to recognise landmarks and basic human and physical features; devise a simple map; and use and construct basic symbols in a key' },
+    'DfE-KS1-G-Weather': { code: 'DfE-KS1-G-Weather', framework: 'DfE NC', band: 'y2', title: 'identify seasonal and daily weather patterns in the United Kingdom and the location of hot and cold areas of the world in relation to the Equator and the North and South Poles' },
+    'DfE-Y3-S-Soil': { code: 'DfE-Y3-S-Soil', framework: 'DfE NC', band: 'y3', title: 'recognise that soils are made from rocks and organic matter' },
+    'DfE-Y3-S-Rocks': { code: 'DfE-Y3-S-Rocks', framework: 'DfE NC', band: 'y3', title: 'compare and group together different kinds of rocks on the basis of their appearance and simple physical properties' },
+    'DfE-Y3-S-Fossils': { code: 'DfE-Y3-S-Fossils', framework: 'DfE NC', band: 'y3', title: 'describe in simple terms how fossils are formed when things that have lived are trapped within rock' },
+    'DfE-Y3-S-Shadows': { code: 'DfE-Y3-S-Shadows', framework: 'DfE NC', band: 'y3', title: 'recognise that shadows are formed when the light from a light source is blocked by an opaque object' },
+    'DfE-Y3-S-ShadowSize': { code: 'DfE-Y3-S-ShadowSize', framework: 'DfE NC', band: 'y3', title: 'find patterns in the way that the size of shadows change' },
     'DfE-G-World':  { code: 'DfE-G-World',  framework: 'DfE NC',      band: 'y2',     title: 'Locational Knowledge: name and locate the 7 continents, key world countries and flags' }
   };
 
@@ -311,7 +319,7 @@
         { activity: 'science/human-body/cells.html', title: 'My Body: cells', range: ['y7', 'y8'], live: true },
         { activity: 'science/human-body/growing.html', title: 'My Body: growing up', range: ['y2', 'y5'], live: true },
         { activity: 'science/human-body/body.html', title: 'My Body: the whole body', range: ['y7', 'y9'], live: true },
-        { activity: 'science/living-earth.html', title: 'Living Earth', range: ['eyfs', 'y1'], live: true },
+        { activity: 'science/living-earth.html', title: 'Living Earth', range: ['eyfs', 'y3'], live: true },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
         { activity: null, title: 'Working Scientifically & KS3 Science', range: ['y7', 'y9'], live: false }
       ]
@@ -1044,10 +1052,10 @@
       pathway: 'science',
       kind: 'ladder',
       stageSource: 'science/living-earth/stages.js',
-      range: ['eyfs', 'y1'],
+      range: ['eyfs', 'y3'],
       ukCode: 'EYFS-S-Seasons',
       aet: ['aet-learn', 'aet-comm'],
-      summary: 'A paper world where he finds the weather, makes the weather and says its name, then hot and cold, day and night, and the four seasons. Reception and Year 1.',
+      summary: 'Explore weather and seasons, read maps, compare rocks and follow fossils and shadows in a paper world from Reception to Year 3.',
       stages: [
         { id: 'sun-cloud-rain', name: 'Sun, cloud, rain',     skill: 'Finding the weather', band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-learn'], homeTip: 'Look out of the window together and point to a cloud. Say one short sentence: “That is a cloud.”' },
         { id: 'wind-snow',      name: 'Wind and snow',        skill: 'Making the weather',  band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-learn'], homeTip: 'On a windy day, find something the wind is moving, such as a tree or the washing.' },
@@ -1060,7 +1068,27 @@
         { id: 'round-year', name: 'Round the year', skill: 'The order of the seasons', band: 'y1', ukCode: 'DfE-Y1-S-Seasons', aet: ['aet-flex'], homeTip: 'Point to the seasons in order on a calendar and ask “What comes next?”' },
         { id: 'season-weather', name: 'Weather in each season', skill: 'The seasons', band: 'y1', ukCode: 'DfE-Y1-S-Seasons', aet: ['aet-learn'], homeTip: 'When it rains, say the season too: “It is winter and it is raining.”' },
         { id: 'long-short-days', name: 'Long days and short days', skill: 'Day and night', band: 'y1', ukCode: 'DfE-Y1-S-Seasons', aet: ['aet-learn'], homeTip: 'At the same time each evening, look outside and say whether it is light or dark.' },
-        { id: 'season-fix', name: 'What is wrong?', skill: 'The seasons', band: 'y1', ukCode: 'DfE-Y1-S-Seasons', aet: ['aet-learn'], homeTip: 'Put a sun hat by the door on a cold day and let him tell you what is wrong.' }
+        { id: 'season-fix', name: 'What is wrong?', skill: 'The seasons', band: 'y1', ukCode: 'DfE-Y1-S-Seasons', aet: ['aet-learn'], homeTip: 'Put a sun hat by the door on a cold day and let him tell you what is wrong.' },
+        { id: 'land-words', name: 'High land and low land', skill: 'Land words', band: 'y2', ukCode: 'DfE-KS1-G-Features', aet: ['aet-learn'], homeTip: 'Make two hills with a blanket and point to the valley between them.' },
+        { id: 'water-words', name: 'River, lake and sea', skill: 'Land words', band: 'y2', ukCode: 'DfE-KS1-G-Features', aet: ['aet-learn'], homeTip: 'Trace a river to the sea with a finger on a paper map.' },
+        { id: 'coast', name: 'Where the land meets the sea', skill: 'Land words', band: 'y2', ukCode: 'DfE-KS1-G-Features', aet: ['aet-learn'], homeTip: 'Draw an island and run a finger round its coast.' },
+        { id: 'label-land', name: 'Label the land', skill: 'Labelling the land', band: 'y2', ukCode: 'DfE-KS1-G-Features', aet: ['aet-comm'], homeTip: 'Draw a hill together and put its name underneath.' },
+        { id: 'land-back', name: 'Put the land back', skill: 'Where things belong', band: 'y2', ukCode: 'DfE-KS1-G-Features', aet: ['aet-learn'], homeTip: 'Arrange cushions as mountains and add a scarf for a river between them.' },
+        { id: 'from-above', name: 'From the side and from above', skill: 'Looking from above', band: 'y2', ukCode: 'DfE-KS1-G-Maps', aet: ['aet-flex'], homeTip: 'Look at a mug from the side and then from above. Draw its shape each time.' },
+        { id: 'land-fix', name: 'Fix the label', skill: 'Labelling the land', band: 'y2', ukCode: 'DfE-KS1-G-Features', aet: ['aet-flex'], homeTip: 'Draw a tree and a hill, swap their labels and ask him to fix them.' },
+        { id: 'weather-signs', name: 'Weather signs', skill: 'Weather maps', band: 'y2', ukCode: 'DfE-KS1-G-Maps', aet: ['aet-comm'], homeTip: 'Make a weather key together with a sun for sunny and drops for rain.' },
+        { id: 'weather-week', name: 'A week of weather', skill: 'Weather maps', band: 'y2', ukCode: 'DfE-KS1-G-Weather', aet: ['aet-learn'], homeTip: 'Draw the weather on a calendar each day and count the rainy days together.' },
+        { id: 'measure-weather', name: 'Measure the weather', skill: 'Measuring the weather', band: 'y2', ukCode: 'DfE-KS1-G-Weather', aet: ['aet-comm'], homeTip: 'Read an indoor thermometer together in the morning and afternoon.' },
+        { id: 'equator-poles', name: 'The Equator and the Poles', skill: 'Hot and cold places', band: 'y2', ukCode: 'DfE-KS1-G-Weather', aet: ['aet-learn'], homeTip: 'On a globe, trace the Equator and point to the two Poles.' },
+        { id: 'hot-cold-lands', name: 'Hot lands and cold lands', skill: 'Hot and cold places', band: 'y2', ukCode: 'DfE-KS1-G-Weather', aet: ['aet-learn'], homeTip: 'Find a snowy place in a picture book and say whether it looks hot or cold.' },
+        { id: 'dig-down', name: 'Dig down', skill: 'Under the ground', band: 'y3', ukCode: 'DfE-Y3-S-Soil', aet: ['aet-learn'], homeTip: 'Layer brown paper over grey paper and lift the soil to find the rock.' },
+        { id: 'soil', name: 'What is soil made of?', skill: 'Under the ground', band: 'y3', ukCode: 'DfE-Y3-S-Soil', aet: ['aet-learn'], homeTip: 'Look at the soil in a plant pot together and spot a bit of leaf or stone.' },
+        { id: 'four-rocks', name: 'Four rocks', skill: 'Rocks', band: 'y3', ukCode: 'DfE-Y3-S-Rocks', aet: ['aet-learn'], homeTip: 'Find two different stones in a wall and compare their colours.' },
+        { id: 'test-rocks', name: 'Testing rocks', skill: 'Rocks', band: 'y3', ukCode: 'DfE-Y3-S-Rocks', aet: ['aet-learn'], homeTip: 'Drip water onto two paving stones and watch which dries first.' },
+        { id: 'fossil-made', name: 'How a fossil is made', skill: 'Fossils', band: 'y3', ukCode: 'DfE-Y3-S-Fossils', aet: ['aet-learn'], homeTip: 'Press a leaf into modelling clay and lift it to see its print.' },
+        { id: 'fossil-story', name: 'The fossil’s story', skill: 'Fossils', band: 'y3', ukCode: 'DfE-Y3-S-Fossils', aet: ['aet-flex'], homeTip: 'Draw a shell, a buried shell and a fossil together and put the pictures in order.' },
+        { id: 'shadows', name: 'Shadows', skill: 'Shadows', band: 'y3', ukCode: 'DfE-Y3-S-Shadows', aet: ['aet-learn'], homeTip: 'Hold a book in front of a torch aimed at a wall and find its shadow.' },
+        { id: 'shadow-day', name: 'Shadows through the day', skill: 'Shadows', band: 'y3', ukCode: 'DfE-Y3-S-ShadowSize', aet: ['aet-learn'], homeTip: 'Move a torch closer to a toy and watch its shadow change on the wall.' }
       ]
     },
     'geography/world-explorer.html': {
@@ -3027,7 +3055,7 @@
   }
 
   var api = {
-    version: 42,
+    version: 43,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
