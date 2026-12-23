@@ -11,7 +11,7 @@
 .piece[data-part=time] .sun.token { position:absolute; width:17%; top:50%; left:100%; translate:-50% -50% }
 :is(#desk,.last-desk).pictures { padding:4%; gap:5% }
 .pictures .pp-card { position:relative; width:46%; height:80%; padding:0 }
-.pictures .pp-card > img { position:absolute; width:86%; height:86%; inset:7%; object-fit:contain }
+.pictures .pp-card > :is(img,.canopy) { position:absolute; width:86%; height:86%; inset:7%; object-fit:contain }
 .pictures.landscapes .pp-card { height:auto; aspect-ratio:1.4 }
 .mini { position:absolute; inset:5%; display:block; overflow:hidden; border-radius:6px; isolation:isolate }
 .mini-world { position:absolute; aspect-ratio:3/2 }
@@ -53,7 +53,7 @@
 .season-tag { position:absolute; top:6%; font-size:clamp(19px,2vw,28px); min-height:0 }
 .season-tag .pp-pin { width:17px; height:17px; position:absolute; top:-9px; left:calc(50% - 8px) }
 .window { position:absolute; width:17%; translate:-50% -50%; background-color:var(--paper-card) }
-.window img { position:absolute; width:73%; height:78%; top:8%; object-fit:contain }
+.window :is(img,.canopy) { position:absolute; width:73%; height:78%; top:8%; object-fit:contain }
 .window span { position:absolute; top:86%; min-height:0; font-size:clamp(14px,1.55vw,24px); padding:3px 10px }
 .window.next { box-shadow:var(--paper-dug),0 0 0 4px var(--paper-pick); background-color:var(--paper-tray) }
 .window.lit { background-color:#fff1ae; box-shadow:var(--paper-lift),0 0 0 5px #f2b94b }
@@ -63,7 +63,7 @@
   #answers:has([data-key=lightning]) .pp-card { font-size:17px }
 }
 
-.dress img { height:42px; vertical-align:middle; margin-right:14px }
+.dress :is(img,.canopy) { height:42px; vertical-align:middle; margin-right:14px }
 #bare { position:absolute; height:84%; aspect-ratio:780/940; top:11%; transform-origin:bottom center }
 #bare > img { height:100%; width:100% }
 .branch { position:absolute; width:28%; aspect-ratio:1; border:2px dashed #7d6b55; border-radius:50%;

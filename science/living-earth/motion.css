@@ -10,12 +10,22 @@
 .paper-sheet .piece[data-key] {pointer-events:auto}
 .paper-sheet [data-part=rain]>img,.paper-sheet [data-part=snow]>img {top:50%;height:auto}
 .paper-sheet :is([data-part=tree],[data-part=washing],[data-part=boat]) {transform-origin:50% 100%}
-.paper-sheet .piece[data-part=tree] {transform-origin:30% 100%}
+.paper-sheet [data-part=tree] > .canopy:nth-child(2) {transform-origin:50% 100%;transform:skewX(-20deg)}
 .over-frame {position:absolute;pointer-events:none;z-index:10;
   clip-path:inset(-6% -3% -3% -4% round 12px)}
 /* Keep a single shadow on the moving cut-out. */
 .over-frame .raised {will-change:transform;filter:drop-shadow(10px 20px 6px #3a2a1a5c)}
 .over-frame .raised > .pp-piece {filter:none}
+.wind-curls {position:absolute;inset:0;pointer-events:none}
+.wind-curls img {position:absolute;left:19%;top:14%;width:21%;animation:breeze 4.8s ease-in-out infinite}
+.wind-curls img + img {left:60%;top:32%;width:16%;animation-delay:-2.4s}
+@keyframes breeze {
+  0% {translate:-80% 10%;opacity:0}
+  24%,70% {opacity:.92}
+  100% {translate:100% -16%;opacity:0}
+}
+body[data-calm=true] .wind-curls img,html[data-calm="1"] .wind-curls img {animation:none}
+@media (prefers-reduced-motion:reduce) {.wind-curls img {animation:none}}
 .wind-leaf {position:absolute;top:0;left:0;width:3.4%;opacity:0}
 .wind-leaf img {display:block;width:100%}
 main:has(#frame.by-hand) #page,main[data-question=dress] #page {touch-action:none}
@@ -28,7 +38,7 @@ main:has(#frame.by-hand) #page,main[data-question=dress] #page {touch-action:non
 #paper .piece[data-part=rain] .hit,#paper .piece[data-part=snow] .hit {border-radius:14%}
 @media (orientation:portrait),(max-width:620px) {
   body:not(.turn-on) #page:has(#paper:not([hidden])),body:not(.turn-on) main[data-question^=s4-] #page {grid-template-rows:15dvh auto auto auto;align-items:center}
-  main[data-question=dress] #answers.pp-tray {grid-template-columns:repeat(4,minmax(0,1fr))}
+  main[data-question=dress] #answers.pp-tray:has(> :nth-child(4)) {grid-template-columns:repeat(4,minmax(0,1fr))}
   main[data-question=dress] #answers .token {width:min(100%,13vh)}
   .over-frame {clip-path:inset(-4% -3% -4% -3% round 10px)}
 }

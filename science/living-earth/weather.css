@@ -14,7 +14,8 @@ main { height:calc(100dvh - var(--bar-h,64px)); padding:clamp(12px,2.6vh,34px) 2
 #world { left:0; top:0; width:100%; aspect-ratio:3/2; pointer-events:none }
 .land, .trace { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
 .piece, .hit { position:absolute; translate:-50% -50%; padding:0; border:0; background:none }
-.piece > img, .token > img { position:absolute; width:100%; height:100%; inset:0; object-fit:contain; pointer-events:none }
+.canopy { overflow:visible; pointer-events:none }
+.piece > :is(img,.canopy), .token > :is(img,.canopy) { position:absolute; width:100%; height:100%; inset:0; object-fit:contain; pointer-events:none }
 .piece > img.sun, .token > img.sun { inset:16%; width:68%; height:68%; filter:drop-shadow(1px 2px 2px #75471955) }
 .piece[data-part=tree] img { width:171%; max-width:none; left:-1.5%; transform-origin:30% 100% }
 .piece[data-part=boat] img { width:127%; max-width:none; left:-13.5%; transform-origin:50% 94% }

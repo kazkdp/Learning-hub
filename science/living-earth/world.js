@@ -10,6 +10,17 @@ const Earth = (() => {
   const svg = body => '<svg viewBox="0 0 1536 1024" class="trace">' + body + '</svg>';
   const art = name => 'living-earth/art/' + name + '.webp';
   const img = name => `<img draggable="false" class="pp-piece ${name}" alt="" src="${art(name)}">`;
+  // Dress the tree, the scenery and the cards share the same six branches.
+  const branches = [[50,12],[26,25],[74,25],[14,46],[50,40],[86,46]];
+  const foliage = {summer:'green',autumn:'orange',spring:'blossom',winter:'heap'};
+  function tree(season='summer',defer=false) {
+    const tile=art(foliage[season]);
+    const source=defer ? `data-stage="8" data-src="${tile}"` : `href="${tile}"`;
+    return `<svg class="pp-piece canopy tree-${season}" aria-hidden="true" viewBox="0 0 780 940">
+      <image href="${art('tree-winter-big')}" width="780" height="940"/>
+      ${branches.map(([x,y])=>`<image ${source} x="${7.8*x-172.5}" y="${9.4*y-172.5}" width="345" height="345"/>`).join('')}
+    </svg>`;
+  }
   const disc = img('rays') + img('sun');
   const percent = (n, total) => n * 100 / total + '%';
   const position = ([x,y,w,h]) => ({
@@ -23,7 +34,7 @@ const Earth = (() => {
       el.className='piece';
       el.dataset.part=key;
       Object.assign(el.style,position(box));
-      el.innerHTML=key==='sun'?disc:img(key);
+      el.innerHTML=key==='sun'?disc:key==='tree'?tree():img(key);
       $('world').append(el);
     }
   }
@@ -113,5 +124,5 @@ const Earth = (() => {
       }
     }
   }
-  return { paperMark, paperTargets, svg, art, img, disc, outlines, views, position, cover, tray };
+  return { tree,branches,foliage,paperMark, paperTargets, svg, art, img, disc, outlines, views, position, cover, tray };
 })();
