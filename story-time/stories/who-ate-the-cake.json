@@ -1,0 +1,709 @@
+{
+ "book": "who-ate-the-cake",
+ "speed": 0.92,
+ "lead": 2.9,
+ "tail": 3.5,
+ "gap": 0.65,
+ "cover": {
+  "page": 1,
+  "frame": [
+   -195,
+   4,
+   687
+  ]
+ },
+ "scenes": [
+  {
+   "page": 1,
+   "camera": [
+    [
+     0.0,
+     0,
+     51,
+     540
+    ],
+    [
+     3.577612986921917,
+     66,
+     87,
+     448
+    ],
+    [
+     5.4206257377604805,
+     90,
+     90,
+     420
+    ],
+    [
+     8.23935112139593,
+     25,
+     72,
+     509
+    ]
+   ],
+   "start": 2.9,
+   "duration": 7.730083333333333,
+   "scale": 1.084125147552096
+  },
+  {
+   "page": 2,
+   "camera": [
+    [
+     0.0,
+     20,
+     24,
+     520
+    ],
+    [
+     1.733432249618154,
+     0,
+     59,
+     540
+    ],
+    [
+     4.116901592843115,
+     0,
+     51,
+     540
+    ],
+    [
+     5.633654811259,
+     0,
+     110,
+     441
+    ]
+   ],
+   "start": 11.280083333333334,
+   "duration": 5.172083333333333,
+   "scale": 1.0833951560113462
+  },
+  {
+   "page": 3,
+   "camera": [
+    [
+     0.0,
+     0,
+     38,
+     540
+    ],
+    [
+     2.3893212643963992,
+     17,
+     44,
+     523
+    ],
+    [
+     4.344220480720725,
+     45,
+     76,
+     495
+    ],
+    [
+     6.950752769153161,
+     33,
+     49,
+     507
+    ]
+   ],
+   "start": 17.102166666666665,
+   "duration": 6.369125,
+   "scale": 1.0860551201801814
+  },
+  {
+   "page": 4,
+   "camera": [
+    [
+     0.0,
+     5,
+     43,
+     530
+    ],
+    [
+     2.8203389830508474,
+     50,
+     58,
+     445
+    ],
+    [
+     5.261016949152542,
+     136,
+     97,
+     337
+    ],
+    [
+     7.159322033898305,
+     107,
+     78,
+     386
+    ]
+   ],
+   "start": 24.121291666666668,
+   "duration": 6.589333333333333,
+   "scale": 1.0847457627118644
+  },
+  {
+   "page": 5,
+   "camera": [
+    [
+     0.0,
+     0,
+     44,
+     540
+    ],
+    [
+     3.256799030358998,
+     27,
+     60,
+     472
+    ],
+    [
+     8.141997575897495,
+     61,
+     77,
+     390
+    ]
+   ],
+   "start": 31.360625,
+   "duration": 7.837125,
+   "scale": 1.0855996767863327
+  },
+  {
+   "page": 6,
+   "camera": [
+    [
+     0.0,
+     20,
+     18,
+     437
+    ],
+    [
+     2.823342836778332,
+     0,
+     32,
+     540
+    ],
+    [
+     4.777964800701794,
+     0,
+     86,
+     540
+    ],
+    [
+     6.732586764625254,
+     0,
+     36,
+     540
+    ]
+   ],
+   "start": 39.84775,
+   "duration": 6.601916666666667,
+   "scale": 1.0859010910685893
+  },
+  {
+   "page": 7,
+   "camera": [
+    [
+     0.0,
+     0,
+     89,
+     540
+    ],
+    [
+     2.710068883196976,
+     55,
+     179,
+     381
+    ],
+    [
+     3.5230895481560687,
+     84,
+     180,
+     380
+    ],
+    [
+     5.636943277049711,
+     141,
+     69,
+     399
+    ]
+   ],
+   "start": 47.099666666666664,
+   "duration": 5.449,
+   "scale": 1.0840275532787904
+  },
+  {
+   "page": 8,
+   "camera": [
+    [
+     0.0,
+     0,
+     87,
+     540
+    ],
+    [
+     3.798484816775841,
+     32,
+     101,
+     465
+    ],
+    [
+     6.511688257330013,
+     75,
+     162,
+     372
+    ],
+    [
+     8.899307285017684,
+     94,
+     190,
+     312
+    ],
+    [
+     11.286926312705356,
+     92,
+     196,
+     295
+    ]
+   ],
+   "start": 53.19866666666667,
+   "duration": 10.80375,
+   "scale": 1.0852813762216689
+  },
+  {
+   "page": 9,
+   "camera": [
+    [
+     0.0,
+     0,
+     10,
+     540
+    ],
+    [
+     2.70924585395212,
+     56,
+     12,
+     453
+    ],
+    [
+     5.7977861274575355,
+     137,
+     27,
+     360
+    ]
+   ],
+   "start": 64.65241666666667,
+   "duration": 5.401875,
+   "scale": 1.0836983415808479
+  },
+  {
+   "page": 10,
+   "camera": [
+    [
+     0.0,
+     204,
+     185,
+     329
+    ],
+    [
+     4.23054147895205,
+     216,
+     200,
+     320
+    ],
+    [
+     4.718680880369594,
+     214,
+     199,
+     321
+    ],
+    [
+     7.159377887457316,
+     0,
+     10,
+     540
+    ],
+    [
+     8.244132112829636,
+     0,
+     8,
+     532
+    ]
+   ],
+   "start": 70.70429166666666,
+   "duration": 7.875541666666667,
+   "scale": 1.0847542253723206
+  },
+  {
+   "page": 11,
+   "camera": [
+    [
+     0.0,
+     0,
+     0,
+     317
+    ],
+    [
+     1.628128755643616,
+     0,
+     14,
+     398
+    ],
+    [
+     3.147715594244324,
+     0,
+     39,
+     540
+    ],
+    [
+     4.341676681716309,
+     18,
+     35,
+     505
+    ],
+    [
+     7.272308441874817,
+     166,
+     57,
+     318
+    ]
+   ],
+   "start": 79.22983333333333,
+   "duration": 6.961833333333334,
+   "scale": 1.0854191704290772
+  },
+  {
+   "page": 12,
+   "camera": [
+    [
+     0.0,
+     0,
+     65,
+     480
+    ],
+    [
+     3.0362841427295377,
+     0,
+     60,
+     540
+    ],
+    [
+     5.530374688543087,
+     54,
+     69,
+     486
+    ],
+    [
+     7.807587795590241,
+     0,
+     48,
+     540
+    ],
+    [
+     11.711381693385361,
+     0,
+     41,
+     540
+    ]
+   ],
+   "start": 86.84166666666667,
+   "duration": 7.688666666666666,
+   "scale": 1.0843871938319778
+  }
+ ],
+ "poster": [
+  3,
+  "50% 52%",
+  1
+ ],
+ "version": 1,
+ "title": "Who Ate the Cake?",
+ "total": 98.03033333333333,
+ "band": "y1",
+ "id": "who-ate-the-cake",
+ "questions": [
+  {
+   "q": "Who made the cake?",
+   "a": [
+    "Ben",
+    "Gran",
+    "Tom"
+   ],
+   "right": 1,
+   "page": 1,
+   "clip": [
+    0,
+    3
+   ],
+   "view": [
+    0,
+    50,
+    540
+   ],
+   "hint": "Listen for the very first name in the story.",
+   "reply": "Gran made the cake and put it on the kitchen table.",
+   "window": [
+    0.18,
+    1.82
+   ],
+   "id": "q1",
+   "type": "who",
+   "part": "beginning"
+  },
+  {
+   "q": "How many cherries were on the cake at the start?",
+   "a": [
+    "Two",
+    "Four",
+    "Six"
+   ],
+   "right": 2,
+   "page": 1,
+   "clip": [
+    4,
+    11
+   ],
+   "view": [
+    108,
+    102,
+    365
+   ],
+   "hint": "Count the cherries one at a time. Start on the left.",
+   "reply": "There were six red cherries on the pink icing.",
+   "window": [
+    1.81,
+    5.41
+   ],
+   "id": "q2",
+   "type": "what",
+   "part": "beginning"
+  },
+  {
+   "q": "What did Ben go to get?",
+   "a": [
+    "Plates",
+    "Forks",
+    "Cups"
+   ],
+   "right": 0,
+   "page": 2,
+   "clip": [
+    0,
+    5
+   ],
+   "view": [
+    0,
+    123,
+    304
+   ],
+   "hint": "Think about what Ben needed to serve the cake.",
+   "reply": "Ben went to get the plates. A piece was gone when he came back.",
+   "window": [
+    0.18,
+    2.06
+   ],
+   "id": "q3",
+   "type": "what",
+   "part": "beginning"
+  },
+  {
+   "q": "Why did Ben rule out Gran?",
+   "a": [
+    "She was asleep.",
+    "She did not like cherries.",
+    "There was no mud on the cake."
+   ],
+   "right": 2,
+   "page": 4,
+   "clip": [
+    8,
+    18
+   ],
+   "view": [
+    103,
+    76,
+    367
+   ],
+   "hint": "Look at Gran’s hands. What would they have left behind?",
+   "reply": "Gran had muddy hands, but there was no mud on the cake.",
+   "window": [
+    3.28,
+    6.58
+   ],
+   "id": "q4",
+   "type": "why",
+   "part": "middle"
+  },
+  {
+   "q": "What was Dot doing?",
+   "a": [
+    "Sleeping in her bed",
+    "Playing in the garden",
+    "Eating the crumbs"
+   ],
+   "right": 0,
+   "page": 5,
+   "clip": [
+    5,
+    10
+   ],
+   "view": [
+    0,
+    54,
+    540
+   ],
+   "hint": "Think about where Dot was resting.",
+   "reply": "Dot was fast asleep. There were no crumbs on her.",
+   "window": [
+    2.89,
+    5.48
+   ],
+   "id": "q5",
+   "type": "what",
+   "part": "middle"
+  },
+  {
+   "q": "Why did Ben think it wasn’t Tom?",
+   "a": [
+    "Tom was in the garden.",
+    "Tom did not like cherries.",
+    "Tom was getting the plates."
+   ],
+   "right": 1,
+   "page": 6,
+   "clip": [
+    3,
+    15
+   ],
+   "view": [
+    0,
+    44,
+    540
+   ],
+   "hint": "Four cherries were missing. How did Tom feel about cherries?",
+   "reply": "Tom didn’t like cherries, and four had been eaten.",
+   "window": [
+    1.49,
+    6.56
+   ],
+   "id": "q6",
+   "type": "why",
+   "part": "middle"
+  },
+  {
+   "q": "Where did the crumbs lead?",
+   "a": [
+    "To the back door",
+    "To Dot’s bed",
+    "To a chair"
+   ],
+   "right": 0,
+   "page": 7,
+   "clip": [
+    5,
+    16
+   ],
+   "view": [
+    25,
+    210,
+    328
+   ],
+   "hint": "Follow the trail of pink crumbs across the floor.",
+   "reply": "The crumbs led Ben to the back door.",
+   "window": [
+    2,
+    5.42
+   ],
+   "id": "q7",
+   "type": "where",
+   "part": "middle"
+  },
+  {
+   "q": "How many long toes did each footprint have?",
+   "a": [
+    "Four",
+    "Two",
+    "Three"
+   ],
+   "right": 2,
+   "page": 8,
+   "clip": [
+    10,
+    21
+   ],
+   "view": [
+    0,
+    32,
+    540
+   ],
+   "hint": "Choose one footprint. Count the lines that spread out from its middle.",
+   "reply": "Each foot had three long toes.",
+   "window": [
+    4.87,
+    10.79
+   ],
+   "id": "q8",
+   "type": "what",
+   "part": "end"
+  },
+  {
+   "q": "What soft, white clue did Ben find?",
+   "a": [
+    "A flower",
+    "A feather",
+    "A piece of wool"
+   ],
+   "right": 1,
+   "page": 9,
+   "clip": [
+    5,
+    13
+   ],
+   "view": [
+    0,
+    46,
+    299
+   ],
+   "hint": "Think about what covers a bird’s wings.",
+   "reply": "Ben found a white feather. The clues pointed to a bird.",
+   "window": [
+    2.28,
+    5.39
+   ],
+   "id": "q9",
+   "type": "what",
+   "part": "end"
+  },
+  {
+   "q": "Who ate the cake?",
+   "a": [
+    "Hetty the hen",
+    "Dot the dog",
+    "Tom"
+   ],
+   "right": 0,
+   "page": 11,
+   "clip": [
+    6,
+    17
+   ],
+   "poster": 10,
+   "view": [
+    0,
+    32,
+    540
+   ],
+   "hint": "Replay the scene and look for a little bit of pink icing.",
+   "reply": "Hetty ate the missing piece! There was pink icing on her beak.",
+   "recorded": true,
+   "window": [
+    2.25,
+    6.94
+   ],
+   "id": "q10",
+   "type": "who",
+   "part": "end"
+  }
+ ],
+ "sourceHash": "18afffc3cdf563175eacc738f118ab541ece6a8b79bc1141ada147a14ed90106",
+ "recipeHash": "17bcfe238250b557598aabf991c70bf14488f541585cbc581fccea2a873d0d1e"
+}

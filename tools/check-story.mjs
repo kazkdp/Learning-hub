@@ -1,114 +1,84 @@
-// Checks Story Time files against the rules in story-time/AI-INSTRUCTIONS.md.
-// Usage: node tools/check-story.mjs story-time/stories/calvin-cant-fly.json [more files…]
-// Prints problems (must fix), warnings (worth a look) and the line for list.txt.
-import { readFileSync } from 'node:fs';
+// Check the live recipe, its Library evidence, and the actual data used by the player.
+import {readFileSync, statSync, readdirSync} from 'node:fs'
+import {basename} from 'node:path'
+import {createHash} from 'node:crypto'
+import {execFileSync} from 'node:child_process'
+import assert from 'node:assert/strict'
 
-const BANDS = ['eyfs', 'y1', 'y2'];
-const PARTS = ['beginning', 'middle', 'end'];
-const TYPES = ['who', 'where', 'when', 'what', 'why', 'feelings'];
-const SKILL_TAGS = new Set(['literal', 'sequence', 'feelings', 'why', 'evidence']);
-function mapSkillTag(q) {
-  if (q && q.skillTag) return String(q.skillTag).toLowerCase();
-  const t = String((q && q.type) || '').toLowerCase();
-  if (t === 'who' || t === 'what' || t === 'where' || t === 'when') return 'literal';
-  if (t === 'sequence' || t === 'order') return 'sequence';
-  if (t === 'feelings' || t === 'feeling') return 'feelings';
-  if (t === 'why' || t === 'how') return 'why';
-  if (t === 'evidence' || t === 'prove') return 'evidence';
-  return '';
+const root = 'story-time/stories'
+const text = path => readFileSync(path, 'utf8').replaceAll('\r\n','\n')
+const json = path => JSON.parse(text(path))
+function digest(paths) {
+  const h = createHash('sha256')
+  for (const p of paths) h.update(/\.(json|py)$/.test(p) ? text(p) : readFileSync(p))
+  return h.digest('hex')
 }
-const words = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
-
 function check(path) {
-  const problems = [];
-  const warnings = [];
-  let s;
-  try {
-    s = JSON.parse(readFileSync(path, 'utf8'));
-  } catch (e) {
-    return { path, problems: ['Not valid JSON: ' + e.message], warnings, line: '' };
+  const s = json(path), id = s.id
+  assert.match(id, /^[a-z0-9]+(-[a-z0-9]+)*$/)
+  assert.equal(basename(path), id+'.json')
+  const dir = root+'/'+id+'/', source = 'books/'+id+'/'
+  const book = json(source+'book.json')
+  assert(s.book===id && book.id===id && s.title===book.title && s.band===book.band, 'Check Library identity and band')
+  assert(['eyfs','y1','y2','y3','y4'].includes(s.band),'Outside Story Time range')
+  assert(Number.isInteger(s.version) && s.version>=1 && s.speed>=.8 && s.speed<=1.1)
+  assert(s.scenes.length===book.pages.length && s.scenes.length>0,'Include every page')
+  let end = 0
+  for (const [i,scene] of s.scenes.entries()) {
+    assert(scene.page===book.pages[i].page && scene.page===i+1)
+    assert(scene.start>=end-.001 && scene.duration>0 && scene.scale>0,'Invalid scene time')
+    end=scene.start+scene.duration
+    assert(scene.camera.length && scene.camera.every(c=>c.length===4 && c.every(Number.isFinite) && c[3]>0),'Invalid frame')
   }
-
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s.id || '')) problems.push('id must be lower-case words joined with hyphens');
-  if (!path.endsWith('/' + s.id + '.json') && !path.endsWith(s.id + '.json')) warnings.push(`file name should be ${s.id}.json`);
-  if (!s.title) problems.push('title is missing');
-  if (!BANDS.includes(s.band)) problems.push(`band must be one of ${BANDS.join(', ')} (got "${s.band || ''}")`);
-  if (!s.intro) problems.push('intro is missing');
-  if (!s.source || !s.source.url) problems.push('source.url is missing');
-  if (!/^[A-Za-z0-9_-]{11}$/.test(s.youtube || '')) warnings.push('youtube ID missing or not 11 characters: the video will not show');
-  if (s.isbn && !/^\d{13}$/.test(s.isbn)) warnings.push('isbn should be 13 digits');
-  if (!s.cover) warnings.push('no cover: the tile will show the emoji');
-  if (!Array.isArray(s.checkedAgainst) || !s.checkedAgainst.length) warnings.push('checkedAgainst is empty');
-
-  const qs = Array.isArray(s.questions) ? s.questions : [];
-  if (qs.length < 10 || qs.length > 15) problems.push(`has ${qs.length} questions (needs 10–15)`);
-
-  const ids = new Set();
-  let lastPart = 0;
-  const len = { longest: 0, shortest: 0, other: 0 };
-  qs.forEach((q, i) => {
-    const n = `Q${i + 1}`;
-    if (!q.id || ids.has(q.id)) problems.push(`${n}: id missing or repeated`);
-    ids.add(q.id);
-    if (!PARTS.includes(q.part)) problems.push(`${n}: part must be beginning, middle or end`);
-    else {
-      const p = PARTS.indexOf(q.part);
-      if (p < lastPart) warnings.push(`${n}: goes back to the ${q.part} of the story (questions should be in story order)`);
-      lastPart = Math.max(lastPart, p);
-    }
-    if (!TYPES.includes(q.type)) problems.push(`${n}: type must be one of ${TYPES.join(', ')}`);
-    const tag = mapSkillTag(q);
-    if (!SKILL_TAGS.has(tag)) problems.push(`${n}: maps to invalid skillTag "${tag}"`);
-    if (!q.q) problems.push(`${n}: question text missing`);
-    else if (words(q.q) > 15) warnings.push(`${n}: question is ${words(q.q)} words (limit 15)`);
-    if (!Array.isArray(q.options) || q.options.length !== 3) { problems.push(`${n}: needs exactly 3 answers`); return; }
-    const answer = typeof q.answer === 'number' ? q.answer : 0;
-    if (answer < 0 || answer > 2) problems.push(`${n}: answer must be 0, 1 or 2`);
-    q.options.forEach((o, k) => {
-      if (!o || !o.text) problems.push(`${n}: answer ${k + 1} has no text`);
-      else if (words(o.text) > 7) warnings.push(`${n}: answer "${o.text}" is ${words(o.text)} words (limit 7)`);
-    });
-    if (q.options.some((o) => o && /\p{Extended_Pictographic}/u.test(o.text || ''))) warnings.push(`${n}: emoji typed into the answer text (put it in "emoji" instead)`);
-    const answerWords = q.options.map((o) => words(o && o.text));
-    if (answerWords[answer] >= 3 && q.options.some((o, k) => k !== answer && answerWords[k] === 1 && !(o && o.emoji))) warnings.push(`${n}: a one-word wrong answer next to a longer right answer is easy to rule out`);
-    const withEmoji = q.options.filter((o) => o && o.emoji).length;
-    if (withEmoji && withEmoji !== 3) warnings.push(`${n}: only some answers have emojis`);
-    const texts = q.options.map((o) => String((o && o.text) || ''));
-    if (new Set(texts.map((t) => t.toLowerCase())).size !== 3) problems.push(`${n}: two answers are the same`);
-    const L = texts.map((t) => t.length);
-    const c = L[answer];
-    const others = L.filter((_, k) => k !== answer);
-    if (others.every((x) => x < c)) len.longest++;
-    else if (others.every((x) => x > c)) len.shortest++;
-    else len.other++;
-    if (!q.clue) problems.push(`${n}: clue missing`);
-    else if (words(q.clue) > 15) warnings.push(`${n}: clue is ${words(q.clue)} words (limit 15)`);
-    if (!q.yes) problems.push(`${n}: yes-sentence missing`);
-    else {
-      if (/^\s*yes\b/i.test(q.yes)) warnings.push(`${n}: yes-sentence starts with "Yes" (the page adds that)`);
-      if (words(q.yes) > 15) warnings.push(`${n}: yes-sentence is ${words(q.yes)} words (limit 15)`);
-    }
-  });
-
-  if (qs.length) {
-    const share = (x) => x / qs.length;
-    if (share(len.longest) > 0.45) warnings.push(`right answer is the longest in ${len.longest} of ${qs.length} questions: too easy to guess`);
-    if (share(len.shortest) > 0.45) warnings.push(`right answer is the shortest in ${len.shortest} of ${qs.length} questions: too easy to guess`);
+  assert(Math.abs(s.total-end-s.tail)<.01,'Incorrect duration')
+  assert.equal(s.sourceHash,digest([source+'book.json',...book.pages.flatMap(p=>[source+p.audio,source+p.image])]),'Library has changed. Check timings and rebake.')
+  assert.equal(s.recipeHash,digest(['direction.json','score.py','questions.json'].map(f=>dir+f)),'Recipe changed. Rebake.')
+  for (const name of ['voice','atmosphere','music']) assert(statSync(dir+name+'.mp3').size>1024,'Empty soundtrack')
+  for(const name of s.extras||[]){
+    assert.match(name,/^[a-z][a-z0-9-]*$/)
+    assert(statSync(dir+'artwork/'+name+'.webp').size>0)
   }
-
-  const picture = s.cover || s.emoji || '📺';
-  const line = `Story Time | Storyline Online | ${s.title} | story-time/story.html?s=${s.id} | ${picture}`;
-  return { path, problems, warnings, line, lengths: len };
+  execFileSync(process.execPath,['--check',dir+'effects.js'])
+  assert(text(dir+'effects.js').includes("artwork['"+id+"']"),'Incorrect effect registration')
+  assert.equal(s.questions.length,10)
+  assert.deepEqual(s.questions,json(dir+'questions.json'))
+  const seen = new Set(), parts=['beginning','middle','end']
+  let last=0
+  for(const q of s.questions){
+    assert(q.id && !seen.has(q.id), 'Missing or duplicate question ID')
+    seen.add(q.id)
+    assert(parts.indexOf(q.part)>=last,'Check story order')
+    last=parts.indexOf(q.part)
+    assert(['who','what','when','where','why','feelings','sequence','evidence'].includes(q.type))
+    assert(q.q && q.reply && q.hint && q.a.length===3 && [0,1,2].includes(q.right),q.id+' missing question, answers or feedback')
+    assert(q.a.every(a=>typeof a==='string' && a.trim()) && new Set(q.a.map(a=>a.trim().toLowerCase())).size===3,q.id+' ambiguous options')
+    const [lo,hi]=q.clip, sc=s.scenes[q.page-1]
+    assert(sc && Number.isInteger(lo) && Number.isInteger(hi) && lo>=0 && hi>=lo && hi<book.pages[q.page-1].words.length,q.id+' invalid replay')
+    if(q.window)assert(q.window.length===2 && q.window[0]>=0 && q.window[1]>q.window[0] && q.window[1]<=sc.duration,q.id+' invalid replay times')
+    if(q.poster)assert(book.pages[q.poster-1])
+    if(q.recorded){
+      assert.equal(json(source+'talk.json').questions[0].ask,q.q,'Recorded prompt mismatch')
+      assert(statSync(source+'talk-1.mp3').size>0)
+    }
+    for(const [line,max] of [[q.q,15],[q.reply,15],[q.hint,15],...q.a.map(a=>[a,7])]){
+      if(line.trim().split(/\s+/).length>max)console.log('warning: '+id+' '+q.id+' long line: '+line)
+    }
+  }
+  assert.deepEqual([...new Set(s.questions.map(q=>q.part))],parts)
+  const {title,band,poster,total,speed,version}=s
+  return {id,title,band,poster,total,speed,version,image:source+book.pages[poster[0]-1].image}
 }
-
-let failed = false;
-for (const path of process.argv.slice(2)) {
-  const r = check(path);
-  console.log(`\n== ${r.path}`);
-  if (r.lengths) console.log(`   right answer longest/shortest/other: ${r.lengths.longest}/${r.lengths.shortest}/${r.lengths.other}`);
-  r.problems.forEach((p) => console.log('   PROBLEM: ' + p));
-  r.warnings.forEach((w) => console.log('   warning: ' + w));
-  if (!r.problems.length) console.log('   OK. list.txt line:\n   ' + r.line);
-  if (r.problems.length) failed = true;
-}
-process.exit(failed ? 1 : 0);
+const files=process.argv.slice(2)
+if(!files.length)files.push(...readdirSync(root).filter(x=>x.endsWith('.json')).map(x=>root+'/'+x))
+try{
+  const catalog=json('story-time/catalog.json')
+  const list=text('list.txt').split('\n').filter(l=>l.startsWith('Story Time |'))
+  assert(catalog.length && new Set(catalog.map(b=>b.id)).size===catalog.length,'Empty or duplicated shelf')
+  assert.deepEqual(list,catalog.map(b=>'Story Time | Paper theatre | '+b.title+' | story-time/story.html?s='+b.id+' | books/'+b.id+'/cover.webp'))
+  assert.deepEqual(catalog.map(b=>b.id).sort(),readdirSync(root).filter(f=>f.endsWith('.json')).map(f=>f.slice(0,-5)).sort())
+  for(const path of files){
+    console.log('== '+path)
+    const row=check(path)
+    assert.deepEqual(catalog.find(b=>b.id===row.id),row,'Inconsistent shelf metadata for '+row.id)
+  }
+}catch(e){console.error('PROBLEM: '+e.message);process.exitCode=1}

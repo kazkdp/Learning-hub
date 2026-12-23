@@ -60,6 +60,16 @@
       "cloth": "blue",
       "cover": "books/the-lighthouse-code/cover.webp",
       "book": "books/the-lighthouse-code/book.json"
+    },
+    {
+      "id": "when-plans-change",
+      "title": "When Plans Change",
+      "band": "y2",
+      "pageCount": 12,
+      "topic": "Feelings and new places",
+      "cloth": "teal",
+      "cover": "books/when-plans-change/cover.webp",
+      "book": "books/when-plans-change/book.json"
     }
   ]
 }

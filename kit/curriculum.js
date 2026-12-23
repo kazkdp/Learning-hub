@@ -302,7 +302,7 @@
       goal: 'Literal retrieval & social questions to KS3 inference and comparison',
       chapters: [
         { activity: 'library/reader.html',           title: 'Library',           range: ['eyfs', 'y4'], live: true },
-        { activity: 'story-time/story.html',         title: 'Story Time',        range: ['eyfs', 'y2'], live: true },
+        { activity: 'story-time/story.html',         title: 'Story Time',        range: ['eyfs', 'y4'], live: true },
         { activity: 'reading/reading-detective.html', title: 'Reading Detective', range: ['y1', 'y4'],   live: true },
         { activity: null, title: 'Inference & Text Evidence', range: ['y4', 'y6'], live: false },
         { activity: null, title: 'KS3 Unseen Comprehension', range: ['y7', 'y9'], live: false }
@@ -709,12 +709,12 @@
       pathway: 'english-reading',
       kind: 'comprehension',
       storiesDir: 'story-time/stories',
-      range: ['eyfs', 'y2'],
+      range: ['eyfs', 'y4'],
       ukCode: 'DfE-Y1-R-Ret',
       aet: ['aet-comm', 'aet-social'],
       feedsInto: ['reading/reading-detective.html'],
       nextChapter: 'Reading Detective (Year 1–4)',
-      summary: 'Listen to read-aloud picture books and answer who, what, where, when, why and feelings comprehension questions.'
+      summary: 'Listen to illustrated stories, revisit clues and answer questions about people, events, places and reasons.'
     },
 
     'school/crayons-quit.html': {
@@ -3083,7 +3083,7 @@
   }
 
   var api = {
-    version: 46,
+    version: 45,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

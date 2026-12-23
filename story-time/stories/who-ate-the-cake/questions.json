@@ -1,0 +1,284 @@
+[
+ {
+  "q": "Who made the cake?",
+  "a": [
+   "Ben",
+   "Gran",
+   "Tom"
+  ],
+  "right": 1,
+  "page": 1,
+  "clip": [
+   0,
+   3
+  ],
+  "view": [
+   0,
+   50,
+   540
+  ],
+  "hint": "Listen for the very first name in the story.",
+  "reply": "Gran made the cake and put it on the kitchen table.",
+  "window": [
+   0.18,
+   1.82
+  ],
+  "id": "q1",
+  "type": "who",
+  "part": "beginning"
+ },
+ {
+  "q": "How many cherries were on the cake at the start?",
+  "a": [
+   "Two",
+   "Four",
+   "Six"
+  ],
+  "right": 2,
+  "page": 1,
+  "clip": [
+   4,
+   11
+  ],
+  "view": [
+   108,
+   102,
+   365
+  ],
+  "hint": "Count the cherries one at a time. Start on the left.",
+  "reply": "There were six red cherries on the pink icing.",
+  "window": [
+   1.81,
+   5.41
+  ],
+  "id": "q2",
+  "type": "what",
+  "part": "beginning"
+ },
+ {
+  "q": "What did Ben go to get?",
+  "a": [
+   "Plates",
+   "Forks",
+   "Cups"
+  ],
+  "right": 0,
+  "page": 2,
+  "clip": [
+   0,
+   5
+  ],
+  "view": [
+   0,
+   123,
+   304
+  ],
+  "hint": "Think about what Ben needed to serve the cake.",
+  "reply": "Ben went to get the plates. A piece was gone when he came back.",
+  "window": [
+   0.18,
+   2.06
+  ],
+  "id": "q3",
+  "type": "what",
+  "part": "beginning"
+ },
+ {
+  "q": "Why did Ben rule out Gran?",
+  "a": [
+   "She was asleep.",
+   "She did not like cherries.",
+   "There was no mud on the cake."
+  ],
+  "right": 2,
+  "page": 4,
+  "clip": [
+   8,
+   18
+  ],
+  "view": [
+   103,
+   76,
+   367
+  ],
+  "hint": "Look at Gran’s hands. What would they have left behind?",
+  "reply": "Gran had muddy hands, but there was no mud on the cake.",
+  "window": [
+   3.28,
+   6.58
+  ],
+  "id": "q4",
+  "type": "why",
+  "part": "middle"
+ },
+ {
+  "q": "What was Dot doing?",
+  "a": [
+   "Sleeping in her bed",
+   "Playing in the garden",
+   "Eating the crumbs"
+  ],
+  "right": 0,
+  "page": 5,
+  "clip": [
+   5,
+   10
+  ],
+  "view": [
+   0,
+   54,
+   540
+  ],
+  "hint": "Think about where Dot was resting.",
+  "reply": "Dot was fast asleep. There were no crumbs on her.",
+  "window": [
+   2.89,
+   5.48
+  ],
+  "id": "q5",
+  "type": "what",
+  "part": "middle"
+ },
+ {
+  "q": "Why did Ben think it wasn’t Tom?",
+  "a": [
+   "Tom was in the garden.",
+   "Tom did not like cherries.",
+   "Tom was getting the plates."
+  ],
+  "right": 1,
+  "page": 6,
+  "clip": [
+   3,
+   15
+  ],
+  "view": [
+   0,
+   44,
+   540
+  ],
+  "hint": "Four cherries were missing. How did Tom feel about cherries?",
+  "reply": "Tom didn’t like cherries, and four had been eaten.",
+  "window": [
+   1.49,
+   6.56
+  ],
+  "id": "q6",
+  "type": "why",
+  "part": "middle"
+ },
+ {
+  "q": "Where did the crumbs lead?",
+  "a": [
+   "To the back door",
+   "To Dot’s bed",
+   "To a chair"
+  ],
+  "right": 0,
+  "page": 7,
+  "clip": [
+   5,
+   16
+  ],
+  "view": [
+   25,
+   210,
+   328
+  ],
+  "hint": "Follow the trail of pink crumbs across the floor.",
+  "reply": "The crumbs led Ben to the back door.",
+  "window": [
+   2,
+   5.42
+  ],
+  "id": "q7",
+  "type": "where",
+  "part": "middle"
+ },
+ {
+  "q": "How many long toes did each footprint have?",
+  "a": [
+   "Four",
+   "Two",
+   "Three"
+  ],
+  "right": 2,
+  "page": 8,
+  "clip": [
+   10,
+   21
+  ],
+  "view": [
+   0,
+   32,
+   540
+  ],
+  "hint": "Choose one footprint. Count the lines that spread out from its middle.",
+  "reply": "Each foot had three long toes.",
+  "window": [
+   4.87,
+   10.79
+  ],
+  "id": "q8",
+  "type": "what",
+  "part": "end"
+ },
+ {
+  "q": "What soft, white clue did Ben find?",
+  "a": [
+   "A flower",
+   "A feather",
+   "A piece of wool"
+  ],
+  "right": 1,
+  "page": 9,
+  "clip": [
+   5,
+   13
+  ],
+  "view": [
+   0,
+   46,
+   299
+  ],
+  "hint": "Think about what covers a bird’s wings.",
+  "reply": "Ben found a white feather. The clues pointed to a bird.",
+  "window": [
+   2.28,
+   5.39
+  ],
+  "id": "q9",
+  "type": "what",
+  "part": "end"
+ },
+ {
+  "q": "Who ate the cake?",
+  "a": [
+   "Hetty the hen",
+   "Dot the dog",
+   "Tom"
+  ],
+  "right": 0,
+  "page": 11,
+  "clip": [
+   6,
+   17
+  ],
+  "poster": 10,
+  "view": [
+   0,
+   32,
+   540
+  ],
+  "hint": "Replay the scene and look for a little bit of pink icing.",
+  "reply": "Hetty ate the missing piece! There was pink icing on her beak.",
+  "recorded": true,
+  "window": [
+   2.25,
+   6.94
+  ],
+  "id": "q10",
+  "type": "who",
+  "part": "end"
+ }
+]

@@ -1,0 +1,211 @@
+[
+ {
+  "q": "Who did Idris stay with for a week?",
+  "a": [
+   "His uncle",
+   "His grandad",
+   "His dad"
+  ],
+  "right": 1,
+  "page": 1,
+  "clip": [
+   0,
+   8
+  ],
+  "still": 2,
+  "hint": "Think about whose cottage was near the lighthouse.",
+  "reply": "Idris stayed at his grandad’s cottage.",
+  "id": "q1",
+  "type": "who",
+  "part": "beginning"
+ },
+ {
+  "q": "How many flashes came before the light went dark?",
+  "a": [
+   "Two",
+   "Five",
+   "Three"
+  ],
+  "right": 2,
+  "page": 2,
+  "clip": [
+   11,
+   23
+  ],
+  "still": 6,
+  "hint": "Count the flashes before the pause.",
+  "reply": "Three flashes, then twenty seconds of darkness.",
+  "id": "q2",
+  "type": "what",
+  "part": "beginning"
+ },
+ {
+  "q": "Why did Marsha come to the lighthouse?",
+  "a": [
+   "To check the light",
+   "To paint the door",
+   "To clean the windows"
+  ],
+  "right": 0,
+  "page": 3,
+  "clip": [
+   25,
+   47
+  ],
+  "still": 3,
+  "hint": "She came once a year to make sure something worked.",
+  "reply": "Marsha climbed 140 steps to check the light.",
+  "id": "q3",
+  "type": "why",
+  "part": "beginning"
+ },
+ {
+  "q": "How did Idris write names in his code?",
+  "a": [
+   "With colours",
+   "With numbers",
+   "With shapes"
+  ],
+  "right": 1,
+  "page": 4,
+  "clip": [
+   23,
+   44
+  ],
+  "still": 4,
+  "hint": "Think of what he used for A, B and C.",
+  "reply": "Each letter had a number. A was 1, B was 2 and C was 3.",
+  "id": "q4",
+  "type": "what",
+  "part": "middle"
+ },
+ {
+  "q": "What did Idris spot below the main light?",
+  "a": [
+   "A tiny yellow light",
+   "A bright blue light",
+   "A small red light"
+  ],
+  "right": 0,
+  "page": 7,
+  "clip": [
+   5,
+   24
+  ],
+  "still": 3,
+  "hint": "It looked like a little torch.",
+  "reply": "A tiny yellow light blinked in a small window.",
+  "id": "q5",
+  "type": "what",
+  "part": "middle"
+ },
+ {
+  "q": "What word did the first message spell?",
+  "a": [
+   "HOME",
+   "STOP",
+   "HELP"
+  ],
+  "right": 2,
+  "page": 11,
+  "clip": [
+   0,
+   11
+  ],
+  "still": 9,
+  "hint": "The first letter was H. The last letter was P.",
+  "reply": "8, 5, 12 and 16 stood for H, E, L and P.",
+  "id": "q6",
+  "type": "what",
+  "part": "middle"
+ },
+ {
+  "q": "Who did Grandad ring for help?",
+  "a": [
+   "The police",
+   "The coastguard",
+   "The fire brigade"
+  ],
+  "right": 1,
+  "page": 12,
+  "clip": [
+   13,
+   27
+  ],
+  "still": 6,
+  "hint": "Think about the people who help near the sea.",
+  "reply": "Grandad rang the coastguard before they set off.",
+  "id": "q7",
+  "type": "who",
+  "part": "middle"
+ },
+ {
+  "q": "Why couldn’t Marsha get out?",
+  "a": [
+   "The lock had jammed",
+   "The steps had broken",
+   "The door was too high"
+  ],
+  "right": 0,
+  "page": 13,
+  "clip": [
+   0,
+   11
+  ],
+  "still": 3,
+  "hint": "The wind blew the door shut. What got stuck?",
+  "reply": "The old lock jammed when the door blew shut.",
+  "id": "q8",
+  "type": "why",
+  "part": "end"
+ },
+ {
+  "q": "What did the rescuers use to open the door?",
+  "a": [
+   "A spare key",
+   "A long rope",
+   "An iron bar"
+  ],
+  "right": 2,
+  "page": 14,
+  "clip": [
+   9,
+   27
+  ],
+  "still": 14,
+  "hint": "They brought a strong metal tool to push the door open.",
+  "reply": "The coastguard team pushed the door open with an iron bar.",
+  "id": "q9",
+  "type": "what",
+  "part": "end"
+ },
+ {
+  "q": "What did the last message say?",
+  "a": [
+   "Thanks",
+   "Hello",
+   "Sorry"
+  ],
+  "right": 0,
+  "page": 16,
+  "clip": [
+   24,
+   44
+  ],
+  "still": 11,
+  "hint": "Look at the code key. The first two letters are T and H.",
+  "reply": "The last message was THANKS. Marsha was thanking Idris.",
+  "code": [
+   20,
+   8,
+   1,
+   14,
+   11,
+   19
+  ],
+  "recorded": true,
+  "id": "q10",
+  "type": "what",
+  "part": "end"
+ }
+]

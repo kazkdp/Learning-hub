@@ -1,0 +1,3268 @@
+{
+  "id": "when-plans-change",
+  "title": "When Plans Change",
+  "band": "y2",
+  "topic": "Feelings and new places",
+  "cloth": "teal",
+  "pageCount": 12,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "talk": {
+    "order": [
+      2,
+      6,
+      10
+    ],
+    "ask": [
+      "What stayed the same that Saturday?",
+      "What helped Nia feel better?"
+    ]
+  },
+  "pages": [
+    {
+      "page": 1,
+      "image": "art/p01.webp",
+      "audio": "audio/p01.mp3",
+      "text": "Every Saturday, Nia went swimming with Dad. First the blue bag. Then the number twelve bus. Then the pool. Then hot chocolate. Nia liked it best when Saturday went in the right order.",
+      "words": [
+        {
+          "t": "Every",
+          "k": "every",
+          "s": 820,
+          "e": 1200
+        },
+        {
+          "t": "Saturday,",
+          "k": "saturday",
+          "s": 1200,
+          "e": 2220
+        },
+        {
+          "t": "Nia",
+          "k": "nia",
+          "s": 2240,
+          "e": 2380
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 2380,
+          "e": 2660
+        },
+        {
+          "t": "swimming",
+          "k": "swimming",
+          "s": 2660,
+          "e": 2940
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 2940,
+          "e": 3220
+        },
+        {
+          "t": "Dad.",
+          "k": "dad",
+          "s": 3220,
+          "e": 3360
+        },
+        {
+          "t": "First",
+          "k": "first",
+          "s": 5040,
+          "e": 5140
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5140,
+          "e": 5380
+        },
+        {
+          "t": "blue",
+          "k": "blue",
+          "s": 5380,
+          "e": 5600
+        },
+        {
+          "t": "bag.",
+          "k": "bag",
+          "s": 5600,
+          "e": 5780
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 7060,
+          "e": 7420
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7420,
+          "e": 7780
+        },
+        {
+          "t": "number",
+          "k": "number",
+          "s": 7780,
+          "e": 7840
+        },
+        {
+          "t": "twelve",
+          "k": "twelve",
+          "s": 7840,
+          "e": 8260
+        },
+        {
+          "t": "bus.",
+          "k": "bus",
+          "s": 8260,
+          "e": 8420
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 9720,
+          "e": 10000
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 10000,
+          "e": 10220
+        },
+        {
+          "t": "pool.",
+          "k": "pool",
+          "s": 10220,
+          "e": 10500
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 11600,
+          "e": 11960
+        },
+        {
+          "t": "hot",
+          "k": "hot",
+          "s": 11960,
+          "e": 12220
+        },
+        {
+          "t": "chocolate.",
+          "k": "chocolate",
+          "s": 12220,
+          "e": 13120
+        },
+        {
+          "t": "Nia",
+          "k": "nia",
+          "s": 13800,
+          "e": 14080
+        },
+        {
+          "t": "liked",
+          "k": "liked",
+          "s": 14080,
+          "e": 14320
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 14320,
+          "e": 14520
+        },
+        {
+          "t": "best",
+          "k": "best",
+          "s": 14520,
+          "e": 14900
+        },
+        {
+          "t": "when",
+          "k": "when",
+          "s": 14900,
+          "e": 15180
+        },
+        {
+          "t": "Saturday",
+          "k": "saturday",
+          "s": 15180,
+          "e": 15500
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 15500,
+          "e": 15900
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 15900,
+          "e": 16040
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 16040,
+          "e": 16200
+        },
+        {
+          "t": "right",
+          "k": "right",
+          "s": 16200,
+          "e": 16460
+        },
+        {
+          "t": "order.",
+          "k": "order",
+          "s": 16460,
+          "e": 16720
+        }
+      ],
+      "easy": {
+        "audio": "audio/p01-easy.mp3",
+        "text": "Every Saturday, Nia went swimming with Dad. First the bus. Then the pool. Then hot chocolate.",
+        "words": [
+          {
+            "t": "Every",
+            "k": "every",
+            "s": 820,
+            "e": 1220
+          },
+          {
+            "t": "Saturday,",
+            "k": "saturday",
+            "s": 1220,
+            "e": 2320
+          },
+          {
+            "t": "Nia",
+            "k": "nia",
+            "s": 2360,
+            "e": 2500
+          },
+          {
+            "t": "went",
+            "k": "went",
+            "s": 2500,
+            "e": 2800
+          },
+          {
+            "t": "swimming",
+            "k": "swimming",
+            "s": 2800,
+            "e": 3100
+          },
+          {
+            "t": "with",
+            "k": "with",
+            "s": 3100,
+            "e": 3380
+          },
+          {
+            "t": "Dad.",
+            "k": "dad",
+            "s": 3380,
+            "e": 3620
+          },
+          {
+            "t": "First",
+            "k": "first",
+            "s": 4600,
+            "e": 4760
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 4800,
+            "e": 4940
+          },
+          {
+            "t": "bus.",
+            "k": "bus",
+            "s": 4940,
+            "e": 5040
+          },
+          {
+            "t": "Then",
+            "k": "then",
+            "s": 6280,
+            "e": 6480
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 6480,
+            "e": 6660
+          },
+          {
+            "t": "pool.",
+            "k": "pool",
+            "s": 6660,
+            "e": 6880
+          },
+          {
+            "t": "Then",
+            "k": "then",
+            "s": 8080,
+            "e": 8340
+          },
+          {
+            "t": "hot",
+            "k": "hot",
+            "s": 8340,
+            "e": 8580
+          },
+          {
+            "t": "chocolate.",
+            "k": "chocolate",
+            "s": 8580,
+            "e": 8740
+          }
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "image": "art/p02.webp",
+      "audio": "audio/p02.mp3",
+      "text": "This Saturday, there was a sign on the pool door. \"The pool is closed today,\" Dad read. \"A pipe has burst.\"",
+      "words": [
+        {
+          "t": "This",
+          "k": "this",
+          "s": 260,
+          "e": 540
+        },
+        {
+          "t": "Saturday,",
+          "k": "saturday",
+          "s": 540,
+          "e": 1400
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 1480,
+          "e": 1480
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 1480,
+          "e": 1580
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1580,
+          "e": 1820
+        },
+        {
+          "t": "sign",
+          "k": "sign",
+          "s": 1820,
+          "e": 2000
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 2000,
+          "e": 2200
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2200,
+          "e": 2400
+        },
+        {
+          "t": "pool",
+          "k": "pool",
+          "s": 2400,
+          "e": 2600
+        },
+        {
+          "t": "door.",
+          "k": "door",
+          "s": 2600,
+          "e": 3100
+        },
+        {
+          "t": "\"The",
+          "k": "the",
+          "s": 3760,
+          "e": 3880
+        },
+        {
+          "t": "pool",
+          "k": "pool",
+          "s": 3880,
+          "e": 4040
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 4040,
+          "e": 4260
+        },
+        {
+          "t": "closed",
+          "k": "closed",
+          "s": 4260,
+          "e": 4580
+        },
+        {
+          "t": "today,\"",
+          "k": "today",
+          "s": 4580,
+          "e": 5520
+        },
+        {
+          "t": "Dad",
+          "k": "dad",
+          "s": 5540,
+          "e": 5600
+        },
+        {
+          "t": "read.",
+          "k": "read-past",
+          "s": 5600,
+          "e": 5780
+        },
+        {
+          "t": "\"A",
+          "k": "a",
+          "s": 6280,
+          "e": 6280
+        },
+        {
+          "t": "pipe",
+          "k": "pipe",
+          "s": 6280,
+          "e": 6520
+        },
+        {
+          "t": "has",
+          "k": "has",
+          "s": 6520,
+          "e": 6760
+        },
+        {
+          "t": "burst.\"",
+          "k": "burst",
+          "s": 6760,
+          "e": 7080
+        }
+      ],
+      "easy": {
+        "audio": "audio/p02-easy.mp3",
+        "text": "This Saturday, the pool was closed. A pipe had burst.",
+        "words": [
+          {
+            "t": "This",
+            "k": "this",
+            "s": 0,
+            "e": 340
+          },
+          {
+            "t": "Saturday,",
+            "k": "saturday",
+            "s": 340,
+            "e": 1100
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 1220,
+            "e": 1220
+          },
+          {
+            "t": "pool",
+            "k": "pool",
+            "s": 1220,
+            "e": 1420
+          },
+          {
+            "t": "was",
+            "k": "was",
+            "s": 1420,
+            "e": 1740
+          },
+          {
+            "t": "closed.",
+            "k": "closed",
+            "s": 1740,
+            "e": 2590
+          },
+          {
+            "t": "A",
+            "k": "a",
+            "s": 2820,
+            "e": 2820
+          },
+          {
+            "t": "pipe",
+            "k": "pipe",
+            "s": 2880,
+            "e": 2980
+          },
+          {
+            "t": "had",
+            "k": "had",
+            "s": 2980,
+            "e": 3220
+          },
+          {
+            "t": "burst.",
+            "k": "burst",
+            "s": 3220,
+            "e": 3380
+          }
+        ]
+      }
+    },
+    {
+      "page": 3,
+      "image": "art/p03.webp",
+      "audio": "audio/p03.mp3",
+      "text": "Nia looked at the door. It was the right door. It was the right day. But the door did not open. Her tummy felt tight. Her hands wanted to flap, so she let them.",
+      "words": [
+        {
+          "t": "Nia",
+          "k": "nia",
+          "s": 0,
+          "e": 460
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 460,
+          "e": 700
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 700,
+          "e": 900
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 900,
+          "e": 1040
+        },
+        {
+          "t": "door.",
+          "k": "door",
+          "s": 1040,
+          "e": 1640
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 1720,
+          "e": 1720
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 1720,
+          "e": 1900
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1900,
+          "e": 2080
+        },
+        {
+          "t": "right",
+          "k": "right",
+          "s": 2080,
+          "e": 2340
+        },
+        {
+          "t": "door.",
+          "k": "door",
+          "s": 2340,
+          "e": 2790
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 3020,
+          "e": 3060
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 3060,
+          "e": 3260
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3260,
+          "e": 3420
+        },
+        {
+          "t": "right",
+          "k": "right",
+          "s": 3420,
+          "e": 3700
+        },
+        {
+          "t": "day.",
+          "k": "day",
+          "s": 3700,
+          "e": 3800
+        },
+        {
+          "t": "But",
+          "k": "but",
+          "s": 4780,
+          "e": 4780
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4780,
+          "e": 4960
+        },
+        {
+          "t": "door",
+          "k": "door",
+          "s": 4960,
+          "e": 5160
+        },
+        {
+          "t": "did",
+          "k": "did",
+          "s": 5160,
+          "e": 5380
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 5380,
+          "e": 5620
+        },
+        {
+          "t": "open.",
+          "k": "open",
+          "s": 5620,
+          "e": 6170
+        },
+        {
+          "t": "Her",
+          "k": "her",
+          "s": 6520,
+          "e": 6520
+        },
+        {
+          "t": "tummy",
+          "k": "tummy",
+          "s": 6520,
+          "e": 6820
+        },
+        {
+          "t": "felt",
+          "k": "felt",
+          "s": 6880,
+          "e": 7100
+        },
+        {
+          "t": "tight.",
+          "k": "tight",
+          "s": 7100,
+          "e": 7380
+        },
+        {
+          "t": "Her",
+          "k": "her",
+          "s": 7820,
+          "e": 8020
+        },
+        {
+          "t": "hands",
+          "k": "hands",
+          "s": 8020,
+          "e": 8360
+        },
+        {
+          "t": "wanted",
+          "k": "wanted",
+          "s": 8360,
+          "e": 8640
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 8820,
+          "e": 8920
+        },
+        {
+          "t": "flap,",
+          "k": "flap",
+          "s": 8920,
+          "e": 9580
+        },
+        {
+          "t": "so",
+          "k": "so",
+          "s": 9660,
+          "e": 9700
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 9700,
+          "e": 9880
+        },
+        {
+          "t": "let",
+          "k": "let",
+          "s": 9880,
+          "e": 10020
+        },
+        {
+          "t": "them.",
+          "k": "them",
+          "s": 10020,
+          "e": 10240
+        }
+      ],
+      "easy": {
+        "audio": "audio/p03-easy.mp3",
+        "text": "Nia's tummy felt tight. She flapped her hands.",
+        "words": [
+          {
+            "t": "Nia's",
+            "k": "nia's",
+            "s": 50,
+            "e": 600
+          },
+          {
+            "t": "tummy",
+            "k": "tummy",
+            "s": 600,
+            "e": 900
+          },
+          {
+            "t": "felt",
+            "k": "felt",
+            "s": 900,
+            "e": 1120
+          },
+          {
+            "t": "tight.",
+            "k": "tight",
+            "s": 1120,
+            "e": 1360
+          },
+          {
+            "t": "She",
+            "k": "she",
+            "s": 2080,
+            "e": 2280
+          },
+          {
+            "t": "flapped",
+            "k": "flapped",
+            "s": 2460,
+            "e": 2560
+          },
+          {
+            "t": "her",
+            "k": "her",
+            "s": 2560,
+            "e": 2780
+          },
+          {
+            "t": "hands.",
+            "k": "hands",
+            "s": 2780,
+            "e": 2980
+          }
+        ]
+      }
+    },
+    {
+      "page": 4,
+      "image": "art/p04.webp",
+      "audio": "audio/p04.mp3",
+      "text": "\"I want to swim,\" said Nia. \"I know,\" said Dad. \"I wanted to swim too.\" He did not tell her to cheer up. They sat down on the wall.",
+      "words": [
+        {
+          "t": "\"I",
+          "k": "i",
+          "s": 860,
+          "e": 1060
+        },
+        {
+          "t": "want",
+          "k": "want",
+          "s": 1060,
+          "e": 1300
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 1300,
+          "e": 1560
+        },
+        {
+          "t": "swim,\"",
+          "k": "swim",
+          "s": 1560,
+          "e": 2220
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 2460,
+          "e": 2460
+        },
+        {
+          "t": "Nia.",
+          "k": "nia",
+          "s": 2460,
+          "e": 2720
+        },
+        {
+          "t": "\"I",
+          "k": "i",
+          "s": 3720,
+          "e": 3780
+        },
+        {
+          "t": "know,\"",
+          "k": "know",
+          "s": 3780,
+          "e": 4120
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 4740,
+          "e": 4740
+        },
+        {
+          "t": "Dad.",
+          "k": "dad",
+          "s": 4740,
+          "e": 5000
+        },
+        {
+          "t": "\"I",
+          "k": "i",
+          "s": 5480,
+          "e": 5760
+        },
+        {
+          "t": "wanted",
+          "k": "wanted",
+          "s": 5760,
+          "e": 6000
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 6000,
+          "e": 6280
+        },
+        {
+          "t": "swim",
+          "k": "swim",
+          "s": 6280,
+          "e": 6560
+        },
+        {
+          "t": "too.\"",
+          "k": "too",
+          "s": 6560,
+          "e": 6860
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 8200,
+          "e": 8380
+        },
+        {
+          "t": "did",
+          "k": "did",
+          "s": 8380,
+          "e": 8580
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 8580,
+          "e": 8820
+        },
+        {
+          "t": "tell",
+          "k": "tell",
+          "s": 8820,
+          "e": 9060
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 9060,
+          "e": 9220
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 9220,
+          "e": 9420
+        },
+        {
+          "t": "cheer",
+          "k": "cheer",
+          "s": 9420,
+          "e": 9580
+        },
+        {
+          "t": "up.",
+          "k": "up",
+          "s": 9580,
+          "e": 9740
+        },
+        {
+          "t": "They",
+          "k": "they",
+          "s": 10180,
+          "e": 10400
+        },
+        {
+          "t": "sat",
+          "k": "sat",
+          "s": 10480,
+          "e": 10580
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 10580,
+          "e": 10880
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 10880,
+          "e": 11020
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 11020,
+          "e": 11220
+        },
+        {
+          "t": "wall.",
+          "k": "wall",
+          "s": 11220,
+          "e": 11360
+        }
+      ],
+      "easy": {
+        "audio": "audio/p04-easy.mp3",
+        "text": "\"I want to swim,\" said Nia. \"Me too,\" said Dad. They sat on the wall.",
+        "words": [
+          {
+            "t": "\"I",
+            "k": "i",
+            "s": 140,
+            "e": 300
+          },
+          {
+            "t": "want",
+            "k": "want",
+            "s": 300,
+            "e": 540
+          },
+          {
+            "t": "to",
+            "k": "to",
+            "s": 700,
+            "e": 800
+          },
+          {
+            "t": "swim,\"",
+            "k": "swim",
+            "s": 800,
+            "e": 1120
+          },
+          {
+            "t": "said",
+            "k": "said",
+            "s": 1800,
+            "e": 1800
+          },
+          {
+            "t": "Nia.",
+            "k": "nia",
+            "s": 1800,
+            "e": 2780
+          },
+          {
+            "t": "\"Me",
+            "k": "me",
+            "s": 2960,
+            "e": 3020
+          },
+          {
+            "t": "too,\"",
+            "k": "too",
+            "s": 3020,
+            "e": 3560
+          },
+          {
+            "t": "said",
+            "k": "said",
+            "s": 3620,
+            "e": 3620
+          },
+          {
+            "t": "Dad.",
+            "k": "dad",
+            "s": 3620,
+            "e": 4300
+          },
+          {
+            "t": "They",
+            "k": "they",
+            "s": 4340,
+            "e": 4500
+          },
+          {
+            "t": "sat",
+            "k": "sat",
+            "s": 4500,
+            "e": 4700
+          },
+          {
+            "t": "on",
+            "k": "on",
+            "s": 4700,
+            "e": 4880
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 4880,
+            "e": 5080
+          },
+          {
+            "t": "wall.",
+            "k": "wall",
+            "s": 5080,
+            "e": 5260
+          }
+        ]
+      }
+    },
+    {
+      "page": 5,
+      "image": "art/p05.webp",
+      "audio": "audio/p05.mp3",
+      "text": "After a while, Dad took out a pen and an old ticket. \"One thing has changed,\" he said. \"Shall we see what is still the same?\"",
+      "words": [
+        {
+          "t": "After",
+          "k": "after",
+          "s": 820,
+          "e": 1180
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1180,
+          "e": 1440
+        },
+        {
+          "t": "while,",
+          "k": "while",
+          "s": 1440,
+          "e": 2000
+        },
+        {
+          "t": "Dad",
+          "k": "dad",
+          "s": 2100,
+          "e": 2180
+        },
+        {
+          "t": "took",
+          "k": "took",
+          "s": 2180,
+          "e": 2380
+        },
+        {
+          "t": "out",
+          "k": "out",
+          "s": 2380,
+          "e": 2620
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 2620,
+          "e": 2760
+        },
+        {
+          "t": "pen",
+          "k": "pen",
+          "s": 2760,
+          "e": 3020
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 3160,
+          "e": 3360
+        },
+        {
+          "t": "an",
+          "k": "an",
+          "s": 3360,
+          "e": 3500
+        },
+        {
+          "t": "old",
+          "k": "old",
+          "s": 3500,
+          "e": 3680
+        },
+        {
+          "t": "ticket.",
+          "k": "ticket",
+          "s": 3680,
+          "e": 3940
+        },
+        {
+          "t": "\"One",
+          "k": "one",
+          "s": 5240,
+          "e": 5400
+        },
+        {
+          "t": "thing",
+          "k": "thing",
+          "s": 5400,
+          "e": 5640
+        },
+        {
+          "t": "has",
+          "k": "has",
+          "s": 5720,
+          "e": 5820
+        },
+        {
+          "t": "changed,\"",
+          "k": "changed",
+          "s": 5820,
+          "e": 6180
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 6780,
+          "e": 6780
+        },
+        {
+          "t": "said.",
+          "k": "said",
+          "s": 6780,
+          "e": 7000
+        },
+        {
+          "t": "\"Shall",
+          "k": "shall",
+          "s": 7900,
+          "e": 8060
+        },
+        {
+          "t": "we",
+          "k": "we",
+          "s": 8060,
+          "e": 8280
+        },
+        {
+          "t": "see",
+          "k": "see",
+          "s": 8280,
+          "e": 8460
+        },
+        {
+          "t": "what",
+          "k": "what",
+          "s": 8460,
+          "e": 8600
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 8600,
+          "e": 8780
+        },
+        {
+          "t": "still",
+          "k": "still",
+          "s": 8780,
+          "e": 8980
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8980,
+          "e": 9200
+        },
+        {
+          "t": "same?\"",
+          "k": "same",
+          "s": 9200,
+          "e": 9500
+        }
+      ],
+      "easy": {
+        "audio": "audio/p05-easy.mp3",
+        "text": "Dad got out a pen. \"One thing has changed,\" he said. \"What is the same?\"",
+        "words": [
+          {
+            "t": "Dad",
+            "k": "dad",
+            "s": 480,
+            "e": 600
+          },
+          {
+            "t": "got",
+            "k": "got",
+            "s": 620,
+            "e": 880
+          },
+          {
+            "t": "out",
+            "k": "out",
+            "s": 880,
+            "e": 1120
+          },
+          {
+            "t": "a",
+            "k": "a",
+            "s": 1120,
+            "e": 1240
+          },
+          {
+            "t": "pen.",
+            "k": "pen",
+            "s": 1240,
+            "e": 1840
+          },
+          {
+            "t": "\"One",
+            "k": "one",
+            "s": 2460,
+            "e": 2620
+          },
+          {
+            "t": "thing",
+            "k": "thing",
+            "s": 2620,
+            "e": 2840
+          },
+          {
+            "t": "has",
+            "k": "has",
+            "s": 2840,
+            "e": 3040
+          },
+          {
+            "t": "changed,\"",
+            "k": "changed",
+            "s": 3040,
+            "e": 3400
+          },
+          {
+            "t": "he",
+            "k": "he",
+            "s": 4040,
+            "e": 4040
+          },
+          {
+            "t": "said.",
+            "k": "said",
+            "s": 4040,
+            "e": 4740
+          },
+          {
+            "t": "\"What",
+            "k": "what",
+            "s": 4900,
+            "e": 4920
+          },
+          {
+            "t": "is",
+            "k": "is",
+            "s": 4920,
+            "e": 5100
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 5100,
+            "e": 5300
+          },
+          {
+            "t": "same?\"",
+            "k": "same",
+            "s": 5300,
+            "e": 5580
+          }
+        ]
+      }
+    },
+    {
+      "page": 6,
+      "image": "art/p06.webp",
+      "audio": "audio/p06.mp3",
+      "text": "They made a list. The blue bag was the same. The number twelve bus was the same. The hot chocolate was the same. Only the swimming had changed.",
+      "words": [
+        {
+          "t": "They",
+          "k": "they",
+          "s": 500,
+          "e": 700
+        },
+        {
+          "t": "made",
+          "k": "made",
+          "s": 700,
+          "e": 960
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 960,
+          "e": 1100
+        },
+        {
+          "t": "list.",
+          "k": "list",
+          "s": 1100,
+          "e": 1200
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 2300,
+          "e": 2320
+        },
+        {
+          "t": "blue",
+          "k": "blue",
+          "s": 2320,
+          "e": 2540
+        },
+        {
+          "t": "bag",
+          "k": "bag",
+          "s": 2540,
+          "e": 2760
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2760,
+          "e": 2980
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2980,
+          "e": 3200
+        },
+        {
+          "t": "same.",
+          "k": "same",
+          "s": 3200,
+          "e": 3750
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 4180,
+          "e": 4180
+        },
+        {
+          "t": "number",
+          "k": "number",
+          "s": 4180,
+          "e": 4400
+        },
+        {
+          "t": "twelve",
+          "k": "twelve",
+          "s": 4400,
+          "e": 4820
+        },
+        {
+          "t": "bus",
+          "k": "bus",
+          "s": 4940,
+          "e": 5040
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 5180,
+          "e": 5280
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5280,
+          "e": 5500
+        },
+        {
+          "t": "same.",
+          "k": "same",
+          "s": 5500,
+          "e": 6050
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 6460,
+          "e": 6460
+        },
+        {
+          "t": "hot",
+          "k": "hot",
+          "s": 6460,
+          "e": 6640
+        },
+        {
+          "t": "chocolate",
+          "k": "chocolate",
+          "s": 6640,
+          "e": 6900
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 6900,
+          "e": 7180
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7180,
+          "e": 7380
+        },
+        {
+          "t": "same.",
+          "k": "same",
+          "s": 7380,
+          "e": 8030
+        },
+        {
+          "t": "Only",
+          "k": "only",
+          "s": 8540,
+          "e": 8620
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8620,
+          "e": 8840
+        },
+        {
+          "t": "swimming",
+          "k": "swimming",
+          "s": 8840,
+          "e": 9000
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 9000,
+          "e": 9300
+        },
+        {
+          "t": "changed.",
+          "k": "changed",
+          "s": 9300,
+          "e": 9660
+        }
+      ],
+      "easy": {
+        "audio": "audio/p06-easy.mp3",
+        "text": "The bag was the same. The bus was the same. The hot chocolate was the same.",
+        "words": [
+          {
+            "t": "The",
+            "k": "the",
+            "s": 440,
+            "e": 620
+          },
+          {
+            "t": "bag",
+            "k": "bag",
+            "s": 620,
+            "e": 840
+          },
+          {
+            "t": "was",
+            "k": "was",
+            "s": 840,
+            "e": 1120
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 1120,
+            "e": 1340
+          },
+          {
+            "t": "same.",
+            "k": "same",
+            "s": 1340,
+            "e": 1890
+          },
+          {
+            "t": "The",
+            "k": "the",
+            "s": 1980,
+            "e": 1980
+          },
+          {
+            "t": "bus",
+            "k": "bus",
+            "s": 2120,
+            "e": 2220
+          },
+          {
+            "t": "was",
+            "k": "was",
+            "s": 2220,
+            "e": 2540
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 2580,
+            "e": 2700
+          },
+          {
+            "t": "same.",
+            "k": "same",
+            "s": 2700,
+            "e": 3000
+          },
+          {
+            "t": "The",
+            "k": "the",
+            "s": 3300,
+            "e": 3300
+          },
+          {
+            "t": "hot",
+            "k": "hot",
+            "s": 3300,
+            "e": 3480
+          },
+          {
+            "t": "chocolate",
+            "k": "chocolate",
+            "s": 3480,
+            "e": 3760
+          },
+          {
+            "t": "was",
+            "k": "was",
+            "s": 3760,
+            "e": 4080
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 4080,
+            "e": 4280
+          },
+          {
+            "t": "same.",
+            "k": "same",
+            "s": 4280,
+            "e": 4580
+          }
+        ]
+      }
+    },
+    {
+      "page": 7,
+      "image": "art/p07.webp",
+      "audio": "audio/p07.mp3",
+      "text": "Nia looked at the list. Her tummy still felt a bit tight, but not as tight as before. \"Where does the water go,\" she asked, \"when a pipe bursts?\"",
+      "words": [
+        {
+          "t": "Nia",
+          "k": "nia",
+          "s": 220,
+          "e": 600
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 600,
+          "e": 860
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 940,
+          "e": 1040
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1040,
+          "e": 1200
+        },
+        {
+          "t": "list.",
+          "k": "list",
+          "s": 1200,
+          "e": 1300
+        },
+        {
+          "t": "Her",
+          "k": "her",
+          "s": 2240,
+          "e": 2240
+        },
+        {
+          "t": "tummy",
+          "k": "tummy",
+          "s": 2240,
+          "e": 2520
+        },
+        {
+          "t": "still",
+          "k": "still",
+          "s": 2520,
+          "e": 2860
+        },
+        {
+          "t": "felt",
+          "k": "felt",
+          "s": 2860,
+          "e": 3060
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3060,
+          "e": 3160
+        },
+        {
+          "t": "bit",
+          "k": "bit",
+          "s": 3160,
+          "e": 3400
+        },
+        {
+          "t": "tight,",
+          "k": "tight",
+          "s": 3400,
+          "e": 3540
+        },
+        {
+          "t": "but",
+          "k": "but",
+          "s": 4240,
+          "e": 4260
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 4260,
+          "e": 4440
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 4440,
+          "e": 4600
+        },
+        {
+          "t": "tight",
+          "k": "tight",
+          "s": 4600,
+          "e": 4800
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 4800,
+          "e": 5020
+        },
+        {
+          "t": "before.",
+          "k": "before",
+          "s": 5020,
+          "e": 5520
+        },
+        {
+          "t": "\"Where",
+          "k": "where",
+          "s": 6040,
+          "e": 6200
+        },
+        {
+          "t": "does",
+          "k": "does",
+          "s": 6200,
+          "e": 6340
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6340,
+          "e": 6540
+        },
+        {
+          "t": "water",
+          "k": "water",
+          "s": 6540,
+          "e": 6720
+        },
+        {
+          "t": "go,\"",
+          "k": "go",
+          "s": 6720,
+          "e": 7140
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 7320,
+          "e": 7320
+        },
+        {
+          "t": "asked,",
+          "k": "asked",
+          "s": 7320,
+          "e": 7440
+        },
+        {
+          "t": "\"when",
+          "k": "when",
+          "s": 8140,
+          "e": 8220
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 8220,
+          "e": 8400
+        },
+        {
+          "t": "pipe",
+          "k": "pipe",
+          "s": 8400,
+          "e": 8600
+        },
+        {
+          "t": "bursts?\"",
+          "k": "bursts",
+          "s": 8600,
+          "e": 8800
+        }
+      ],
+      "easy": {
+        "audio": "audio/p07-easy.mp3",
+        "text": "Nia felt a bit better. \"Where does the water go?\" she asked.",
+        "words": [
+          {
+            "t": "Nia",
+            "k": "nia",
+            "s": 220,
+            "e": 660
+          },
+          {
+            "t": "felt",
+            "k": "felt",
+            "s": 680,
+            "e": 940
+          },
+          {
+            "t": "a",
+            "k": "a",
+            "s": 940,
+            "e": 1060
+          },
+          {
+            "t": "bit",
+            "k": "bit",
+            "s": 1060,
+            "e": 1200
+          },
+          {
+            "t": "better.",
+            "k": "better",
+            "s": 1200,
+            "e": 1500
+          },
+          {
+            "t": "\"Where",
+            "k": "where",
+            "s": 2500,
+            "e": 2680
+          },
+          {
+            "t": "does",
+            "k": "does",
+            "s": 2680,
+            "e": 2840
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 2840,
+            "e": 3040
+          },
+          {
+            "t": "water",
+            "k": "water",
+            "s": 3040,
+            "e": 3200
+          },
+          {
+            "t": "go?\"",
+            "k": "go",
+            "s": 3200,
+            "e": 3460
+          },
+          {
+            "t": "she",
+            "k": "she",
+            "s": 3940,
+            "e": 4100
+          },
+          {
+            "t": "asked.",
+            "k": "asked",
+            "s": 4100,
+            "e": 4240
+          }
+        ]
+      }
+    },
+    {
+      "page": 8,
+      "image": "art/p08.webp",
+      "audio": "audio/p08.mp3",
+      "text": "\"Good question,\" said a voice. It was a woman in big boots. Her name was Jo, and she had come to mend the pipe. \"Would you like to see?\"",
+      "words": [
+        {
+          "t": "\"Good",
+          "k": "good",
+          "s": 640,
+          "e": 940
+        },
+        {
+          "t": "question,\"",
+          "k": "question",
+          "s": 940,
+          "e": 1420
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 1940,
+          "e": 1940
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1960,
+          "e": 2100
+        },
+        {
+          "t": "voice.",
+          "k": "voice",
+          "s": 2100,
+          "e": 2450
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 2780,
+          "e": 2840
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2840,
+          "e": 3040
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3040,
+          "e": 3160
+        },
+        {
+          "t": "woman",
+          "k": "woman",
+          "s": 3160,
+          "e": 3340
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 3340,
+          "e": 3600
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 3600,
+          "e": 3820
+        },
+        {
+          "t": "boots.",
+          "k": "boots",
+          "s": 3820,
+          "e": 4320
+        },
+        {
+          "t": "Her",
+          "k": "her",
+          "s": 4740,
+          "e": 4780
+        },
+        {
+          "t": "name",
+          "k": "name",
+          "s": 4780,
+          "e": 5020
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 5020,
+          "e": 5240
+        },
+        {
+          "t": "Jo,",
+          "k": "jo",
+          "s": 5240,
+          "e": 5460
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 6000,
+          "e": 6160
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 6160,
+          "e": 6360
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 6360,
+          "e": 6540
+        },
+        {
+          "t": "come",
+          "k": "come",
+          "s": 6540,
+          "e": 6700
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 6700,
+          "e": 6880
+        },
+        {
+          "t": "mend",
+          "k": "mend",
+          "s": 6880,
+          "e": 7020
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7020,
+          "e": 7260
+        },
+        {
+          "t": "pipe.",
+          "k": "pipe",
+          "s": 7260,
+          "e": 7360
+        },
+        {
+          "t": "\"Would",
+          "k": "would",
+          "s": 8560,
+          "e": 8560
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 8560,
+          "e": 8720
+        },
+        {
+          "t": "like",
+          "k": "like",
+          "s": 8820,
+          "e": 8920
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 8920,
+          "e": 9140
+        },
+        {
+          "t": "see?\"",
+          "k": "see",
+          "s": 9140,
+          "e": 9340
+        }
+      ],
+      "easy": {
+        "audio": "audio/p08-easy.mp3",
+        "text": "\"Good question,\" said Jo. Jo had come to mend the pipe.",
+        "words": [
+          {
+            "t": "\"Good",
+            "k": "good",
+            "s": 340,
+            "e": 340
+          },
+          {
+            "t": "question,\"",
+            "k": "question",
+            "s": 340,
+            "e": 1180
+          },
+          {
+            "t": "said",
+            "k": "said",
+            "s": 1380,
+            "e": 1400
+          },
+          {
+            "t": "Jo.",
+            "k": "jo",
+            "s": 1400,
+            "e": 1680
+          },
+          {
+            "t": "Jo",
+            "k": "jo",
+            "s": 2520,
+            "e": 2520
+          },
+          {
+            "t": "had",
+            "k": "had",
+            "s": 2520,
+            "e": 2740
+          },
+          {
+            "t": "come",
+            "k": "come",
+            "s": 2740,
+            "e": 2940
+          },
+          {
+            "t": "to",
+            "k": "to",
+            "s": 2940,
+            "e": 3100
+          },
+          {
+            "t": "mend",
+            "k": "mend",
+            "s": 3100,
+            "e": 3240
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 3240,
+            "e": 3440
+          },
+          {
+            "t": "pipe.",
+            "k": "pipe",
+            "s": 3440,
+            "e": 3580
+          }
+        ]
+      }
+    },
+    {
+      "page": 9,
+      "image": "art/p09.webp",
+      "audio": "audio/p09.mp3",
+      "text": "Jo lifted a metal cover. Under it were pipes, fat ones and thin ones. \"This one brings the water in,\" said Jo. \"And this is the one that burst.\" There was a crack as long as Nia's hand.",
+      "words": [
+        {
+          "t": "Jo",
+          "k": "jo",
+          "s": 260,
+          "e": 480
+        },
+        {
+          "t": "lifted",
+          "k": "lifted",
+          "s": 480,
+          "e": 800
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 800,
+          "e": 1300
+        },
+        {
+          "t": "metal",
+          "k": "metal",
+          "s": 1300,
+          "e": 1340
+        },
+        {
+          "t": "cover.",
+          "k": "cover",
+          "s": 1340,
+          "e": 2140
+        },
+        {
+          "t": "Under",
+          "k": "under",
+          "s": 2260,
+          "e": 2300
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 2300,
+          "e": 2500
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 2500,
+          "e": 2700
+        },
+        {
+          "t": "pipes,",
+          "k": "pipes",
+          "s": 2700,
+          "e": 3420
+        },
+        {
+          "t": "fat",
+          "k": "fat",
+          "s": 3560,
+          "e": 3560
+        },
+        {
+          "t": "ones",
+          "k": "ones",
+          "s": 3560,
+          "e": 3860
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 3880,
+          "e": 4140
+        },
+        {
+          "t": "thin",
+          "k": "thin",
+          "s": 4140,
+          "e": 4380
+        },
+        {
+          "t": "ones.",
+          "k": "ones",
+          "s": 4380,
+          "e": 4600
+        },
+        {
+          "t": "\"This",
+          "k": "this",
+          "s": 5700,
+          "e": 5740
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 5740,
+          "e": 5960
+        },
+        {
+          "t": "brings",
+          "k": "brings",
+          "s": 5960,
+          "e": 6200
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6200,
+          "e": 6440
+        },
+        {
+          "t": "water",
+          "k": "water",
+          "s": 6440,
+          "e": 6700
+        },
+        {
+          "t": "in,\"",
+          "k": "in",
+          "s": 6700,
+          "e": 6960
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 7420,
+          "e": 7500
+        },
+        {
+          "t": "Jo.",
+          "k": "jo",
+          "s": 7500,
+          "e": 8220
+        },
+        {
+          "t": "\"And",
+          "k": "and",
+          "s": 8220,
+          "e": 8380
+        },
+        {
+          "t": "this",
+          "k": "this",
+          "s": 8380,
+          "e": 8580
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 8580,
+          "e": 8780
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8780,
+          "e": 8880
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 8880,
+          "e": 9020
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 9020,
+          "e": 9220
+        },
+        {
+          "t": "burst.\"",
+          "k": "burst",
+          "s": 9220,
+          "e": 10140
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "s": 10140,
+          "e": 10320
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 10320,
+          "e": 10480
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 10480,
+          "e": 10660
+        },
+        {
+          "t": "crack",
+          "k": "crack",
+          "s": 10660,
+          "e": 10880
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 10900,
+          "e": 11160
+        },
+        {
+          "t": "long",
+          "k": "long",
+          "s": 11160,
+          "e": 11360
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 11360,
+          "e": 11560
+        },
+        {
+          "t": "Nia's",
+          "k": "nia's",
+          "s": 11560,
+          "e": 11940
+        },
+        {
+          "t": "hand.",
+          "k": "hand",
+          "s": 11940,
+          "e": 12220
+        }
+      ],
+      "easy": {
+        "audio": "audio/p09-easy.mp3",
+        "text": "Jo showed Nia the pipes. One pipe had a long crack.",
+        "words": [
+          {
+            "t": "Jo",
+            "k": "jo",
+            "s": 740,
+            "e": 960
+          },
+          {
+            "t": "showed",
+            "k": "showed",
+            "s": 960,
+            "e": 1360
+          },
+          {
+            "t": "Nia",
+            "k": "nia",
+            "s": 1360,
+            "e": 1640
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 1640,
+            "e": 1880
+          },
+          {
+            "t": "pipes.",
+            "k": "pipes",
+            "s": 1880,
+            "e": 2020
+          },
+          {
+            "t": "One",
+            "k": "one",
+            "s": 3380,
+            "e": 3440
+          },
+          {
+            "t": "pipe",
+            "k": "pipe",
+            "s": 3440,
+            "e": 3720
+          },
+          {
+            "t": "had",
+            "k": "had",
+            "s": 3800,
+            "e": 4060
+          },
+          {
+            "t": "a",
+            "k": "a",
+            "s": 4060,
+            "e": 4180
+          },
+          {
+            "t": "long",
+            "k": "long",
+            "s": 4180,
+            "e": 4440
+          },
+          {
+            "t": "crack.",
+            "k": "crack",
+            "s": 4440,
+            "e": 4600
+          }
+        ]
+      }
+    },
+    {
+      "page": 10,
+      "image": "art/p10.webp",
+      "audio": "audio/p10.mp3",
+      "text": "Jo cut out the broken part. She put in a new piece and turned it tight. Then she let Nia turn the big red wheel. Far away, something went glug, glug, glug.",
+      "words": [
+        {
+          "t": "Jo",
+          "k": "jo",
+          "s": 560,
+          "e": 720
+        },
+        {
+          "t": "cut",
+          "k": "cut",
+          "s": 720,
+          "e": 960
+        },
+        {
+          "t": "out",
+          "k": "out",
+          "s": 960,
+          "e": 1220
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1260,
+          "e": 1460
+        },
+        {
+          "t": "broken",
+          "k": "broken",
+          "s": 1460,
+          "e": 1600
+        },
+        {
+          "t": "part.",
+          "k": "part",
+          "s": 1600,
+          "e": 2200
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 2700,
+          "e": 2740
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 2740,
+          "e": 2880
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 2880,
+          "e": 3100
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3100,
+          "e": 3220
+        },
+        {
+          "t": "new",
+          "k": "new",
+          "s": 3220,
+          "e": 3400
+        },
+        {
+          "t": "piece",
+          "k": "piece",
+          "s": 3400,
+          "e": 3660
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 3660,
+          "e": 3860
+        },
+        {
+          "t": "turned",
+          "k": "turned",
+          "s": 3860,
+          "e": 4020
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 4020,
+          "e": 4240
+        },
+        {
+          "t": "tight.",
+          "k": "tight",
+          "s": 4240,
+          "e": 4420
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 5380,
+          "e": 5380
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 5380,
+          "e": 5560
+        },
+        {
+          "t": "let",
+          "k": "let",
+          "s": 5560,
+          "e": 5800
+        },
+        {
+          "t": "Nia",
+          "k": "nia",
+          "s": 5800,
+          "e": 6060
+        },
+        {
+          "t": "turn",
+          "k": "turn",
+          "s": 6080,
+          "e": 6320
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6320,
+          "e": 6500
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 6500,
+          "e": 6700
+        },
+        {
+          "t": "red",
+          "k": "red",
+          "s": 6700,
+          "e": 6960
+        },
+        {
+          "t": "wheel.",
+          "k": "wheel",
+          "s": 6960,
+          "e": 7140
+        },
+        {
+          "t": "Far",
+          "k": "far",
+          "s": 7900,
+          "e": 8220
+        },
+        {
+          "t": "away,",
+          "k": "away",
+          "s": 8220,
+          "e": 8700
+        },
+        {
+          "t": "something",
+          "k": "something",
+          "s": 8860,
+          "e": 8920
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 8920,
+          "e": 9220
+        },
+        {
+          "t": "glug,",
+          "k": "glug",
+          "s": 9220,
+          "e": 9800
+        },
+        {
+          "t": "glug,",
+          "k": "glug",
+          "s": 9800,
+          "e": 9860
+        },
+        {
+          "t": "glug.",
+          "k": "glug",
+          "s": 9940,
+          "e": 10040
+        }
+      ],
+      "easy": {
+        "audio": "audio/p10-easy.mp3",
+        "text": "Jo put in a new pipe. Nia turned the big red wheel. Glug, glug, glug!",
+        "words": [
+          {
+            "t": "Jo",
+            "k": "jo",
+            "s": 1000,
+            "e": 1060
+          },
+          {
+            "t": "put",
+            "k": "put",
+            "s": 1060,
+            "e": 1380
+          },
+          {
+            "t": "in",
+            "k": "in",
+            "s": 1380,
+            "e": 1580
+          },
+          {
+            "t": "a",
+            "k": "a",
+            "s": 1580,
+            "e": 1720
+          },
+          {
+            "t": "new",
+            "k": "new",
+            "s": 1720,
+            "e": 1920
+          },
+          {
+            "t": "pipe.",
+            "k": "pipe",
+            "s": 1920,
+            "e": 2420
+          },
+          {
+            "t": "Nia",
+            "k": "nia",
+            "s": 3000,
+            "e": 3160
+          },
+          {
+            "t": "turned",
+            "k": "turned",
+            "s": 3180,
+            "e": 3440
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 3440,
+            "e": 3660
+          },
+          {
+            "t": "big",
+            "k": "big",
+            "s": 3660,
+            "e": 3860
+          },
+          {
+            "t": "red",
+            "k": "red",
+            "s": 3860,
+            "e": 4120
+          },
+          {
+            "t": "wheel.",
+            "k": "wheel",
+            "s": 4120,
+            "e": 4770
+          },
+          {
+            "t": "Glug,",
+            "k": "glug",
+            "s": 5300,
+            "e": 5600
+          },
+          {
+            "t": "glug,",
+            "k": "glug",
+            "s": 5620,
+            "e": 5740
+          },
+          {
+            "t": "glug!",
+            "k": "glug",
+            "s": 5880,
+            "e": 5980
+          }
+        ]
+      }
+    },
+    {
+      "page": 11,
+      "image": "art/p11.webp",
+      "audio": "audio/p11.mp3",
+      "text": "They had hot chocolate, just as they always did. Nia drew the pipes on the back of the list. She drew the crack, the new piece and the red wheel.",
+      "words": [
+        {
+          "t": "They",
+          "k": "they",
+          "s": 580,
+          "e": 800
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 800,
+          "e": 1040
+        },
+        {
+          "t": "hot",
+          "k": "hot",
+          "s": 1040,
+          "e": 1220
+        },
+        {
+          "t": "chocolate,",
+          "k": "chocolate",
+          "s": 1220,
+          "e": 2060
+        },
+        {
+          "t": "just",
+          "k": "just",
+          "s": 2280,
+          "e": 2300
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 2300,
+          "e": 2440
+        },
+        {
+          "t": "they",
+          "k": "they",
+          "s": 2440,
+          "e": 2640
+        },
+        {
+          "t": "always",
+          "k": "always",
+          "s": 2640,
+          "e": 2980
+        },
+        {
+          "t": "did.",
+          "k": "did",
+          "s": 2980,
+          "e": 3530
+        },
+        {
+          "t": "Nia",
+          "k": "nia",
+          "s": 4120,
+          "e": 4240
+        },
+        {
+          "t": "drew",
+          "k": "drew",
+          "s": 4240,
+          "e": 4460
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4460,
+          "e": 4660
+        },
+        {
+          "t": "pipes",
+          "k": "pipes",
+          "s": 4660,
+          "e": 4840
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 4980,
+          "e": 5080
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5080,
+          "e": 5160
+        },
+        {
+          "t": "back",
+          "k": "back",
+          "s": 5160,
+          "e": 5320
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 5320,
+          "e": 5500
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5500,
+          "e": 5560
+        },
+        {
+          "t": "list.",
+          "k": "list",
+          "s": 5560,
+          "e": 5660
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 6500,
+          "e": 6640
+        },
+        {
+          "t": "drew",
+          "k": "drew",
+          "s": 6640,
+          "e": 6820
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6820,
+          "e": 7000
+        },
+        {
+          "t": "crack,",
+          "k": "crack",
+          "s": 7000,
+          "e": 7450
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7740,
+          "e": 7860
+        },
+        {
+          "t": "new",
+          "k": "new",
+          "s": 7860,
+          "e": 8120
+        },
+        {
+          "t": "piece",
+          "k": "piece",
+          "s": 8360,
+          "e": 8460
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 8460,
+          "e": 8700
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8700,
+          "e": 8880
+        },
+        {
+          "t": "red",
+          "k": "red",
+          "s": 8880,
+          "e": 9060
+        },
+        {
+          "t": "wheel.",
+          "k": "wheel",
+          "s": 9060,
+          "e": 9260
+        }
+      ],
+      "easy": {
+        "audio": "audio/p11-easy.mp3",
+        "text": "Then they had hot chocolate. Nia drew the pipes.",
+        "words": [
+          {
+            "t": "Then",
+            "k": "then",
+            "s": 300,
+            "e": 600
+          },
+          {
+            "t": "they",
+            "k": "they",
+            "s": 600,
+            "e": 880
+          },
+          {
+            "t": "had",
+            "k": "had",
+            "s": 880,
+            "e": 1100
+          },
+          {
+            "t": "hot",
+            "k": "hot",
+            "s": 1100,
+            "e": 1300
+          },
+          {
+            "t": "chocolate.",
+            "k": "chocolate",
+            "s": 1300,
+            "e": 2000
+          },
+          {
+            "t": "Nia",
+            "k": "nia",
+            "s": 2360,
+            "e": 2600
+          },
+          {
+            "t": "drew",
+            "k": "drew",
+            "s": 2600,
+            "e": 2800
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 2800,
+            "e": 3040
+          },
+          {
+            "t": "pipes.",
+            "k": "pipes",
+            "s": 3040,
+            "e": 3160
+          }
+        ]
+      }
+    },
+    {
+      "page": 12,
+      "image": "art/p12.webp",
+      "audio": "audio/p12.mp3",
+      "text": "The next Saturday, the pool was open. Nia floated on her back and listened. Glug, glug, glug. Nobody else knew what it was. Nia did.",
+      "words": [
+        {
+          "t": "The",
+          "k": "the",
+          "s": 420,
+          "e": 560
+        },
+        {
+          "t": "next",
+          "k": "next",
+          "s": 560,
+          "e": 900
+        },
+        {
+          "t": "Saturday,",
+          "k": "saturday",
+          "s": 900,
+          "e": 1660
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1720,
+          "e": 1720
+        },
+        {
+          "t": "pool",
+          "k": "pool",
+          "s": 1720,
+          "e": 1860
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 1860,
+          "e": 2100
+        },
+        {
+          "t": "open.",
+          "k": "open",
+          "s": 2100,
+          "e": 2700
+        },
+        {
+          "t": "Nia",
+          "k": "nia",
+          "s": 3300,
+          "e": 3400
+        },
+        {
+          "t": "floated",
+          "k": "floated",
+          "s": 3400,
+          "e": 3680
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 3680,
+          "e": 3940
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 3940,
+          "e": 4100
+        },
+        {
+          "t": "back",
+          "k": "back",
+          "s": 4100,
+          "e": 4300
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 4300,
+          "e": 4460
+        },
+        {
+          "t": "listened.",
+          "k": "listened",
+          "s": 4460,
+          "e": 4960
+        },
+        {
+          "t": "Glug,",
+          "k": "glug",
+          "s": 5840,
+          "e": 6680
+        },
+        {
+          "t": "glug,",
+          "k": "glug",
+          "s": 6680,
+          "e": 7440
+        },
+        {
+          "t": "glug.",
+          "k": "glug",
+          "s": 7500,
+          "e": 7500
+        },
+        {
+          "t": "Nobody",
+          "k": "nobody",
+          "s": 7660,
+          "e": 7740
+        },
+        {
+          "t": "else",
+          "k": "else",
+          "s": 7740,
+          "e": 8120
+        },
+        {
+          "t": "knew",
+          "k": "knew",
+          "s": 8120,
+          "e": 8340
+        },
+        {
+          "t": "what",
+          "k": "what",
+          "s": 8340,
+          "e": 8480
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 8480,
+          "e": 8660
+        },
+        {
+          "t": "was.",
+          "k": "was",
+          "s": 8660,
+          "e": 9210
+        },
+        {
+          "t": "Nia",
+          "k": "nia",
+          "s": 9880,
+          "e": 9980
+        },
+        {
+          "t": "did.",
+          "k": "did",
+          "s": 9980,
+          "e": 10220
+        }
+      ],
+      "easy": {
+        "audio": "audio/p12-easy.mp3",
+        "text": "Next Saturday, the pool was open. Nia heard a sound in the water. Glug, glug, glug. Nia knew what it was.",
+        "words": [
+          {
+            "t": "Next",
+            "k": "next",
+            "s": 380,
+            "e": 480
+          },
+          {
+            "t": "Saturday,",
+            "k": "saturday",
+            "s": 480,
+            "e": 1160
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 1300,
+            "e": 1300
+          },
+          {
+            "t": "pool",
+            "k": "pool",
+            "s": 1300,
+            "e": 1540
+          },
+          {
+            "t": "was",
+            "k": "was",
+            "s": 1540,
+            "e": 1800
+          },
+          {
+            "t": "open.",
+            "k": "open",
+            "s": 1800,
+            "e": 2450
+          },
+          {
+            "t": "Nia",
+            "k": "nia",
+            "s": 3260,
+            "e": 3440
+          },
+          {
+            "t": "heard",
+            "k": "heard",
+            "s": 3440,
+            "e": 3600
+          },
+          {
+            "t": "a",
+            "k": "a",
+            "s": 3600,
+            "e": 3860
+          },
+          {
+            "t": "sound",
+            "k": "sound",
+            "s": 3860,
+            "e": 4100
+          },
+          {
+            "t": "in",
+            "k": "in",
+            "s": 4100,
+            "e": 4320
+          },
+          {
+            "t": "the",
+            "k": "the",
+            "s": 4320,
+            "e": 4460
+          },
+          {
+            "t": "water.",
+            "k": "water",
+            "s": 4460,
+            "e": 5010
+          },
+          {
+            "t": "Glug,",
+            "k": "glug",
+            "s": 5730,
+            "e": 5980
+          },
+          {
+            "t": "glug,",
+            "k": "glug",
+            "s": 6060,
+            "e": 6160
+          },
+          {
+            "t": "glug.",
+            "k": "glug",
+            "s": 6640,
+            "e": 6700
+          },
+          {
+            "t": "Nia",
+            "k": "nia",
+            "s": 6900,
+            "e": 7000
+          },
+          {
+            "t": "knew",
+            "k": "knew",
+            "s": 7000,
+            "e": 7280
+          },
+          {
+            "t": "what",
+            "k": "what",
+            "s": 7280,
+            "e": 7440
+          },
+          {
+            "t": "it",
+            "k": "it",
+            "s": 7440,
+            "e": 7640
+          },
+          {
+            "t": "was.",
+            "k": "was",
+            "s": 7640,
+            "e": 7820
+          }
+        ]
+      }
+    }
+  ]
+}

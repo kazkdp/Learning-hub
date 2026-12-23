@@ -10,7 +10,7 @@ Last updated: 21 Dec 2026.
 2. **Next:** his class and other SEND children, by link.
 3. **Later:** parent accounts (progress saved online, friends using it), then 🔒 a paid product (Kas, 20 Dec 2026).
 
-Before other families use it: a privacy notice and the UK Children's Code. Before selling: leave GitHub Pages (its terms don't allow commercial sites), own domain, payments, fonts and anything else loaded from other sites hosted by the hub itself, and replace or license content Kas doesn't own (Storyline Online videos, the Crayons books' pictures and letters). Accounts need only `kit/store.js`, `kit/stars.js`, `kit/kit.js` and the grown-ups pages to change (`RULES.md` §11).
+Before other families use it: a privacy notice and the UK Children's Code. Before selling: leave GitHub Pages (its terms don't allow commercial sites), own domain, payments, fonts and anything else loaded from other sites hosted by the hub itself, and replace or license content Kas doesn't own (the Crayons books' pictures and letters). Accounts need only `kit/store.js`, `kit/stars.js`, `kit/kit.js` and the grown-ups pages to change (`RULES.md` §11).
 
 ## Decided (Kas)
 
