@@ -250,7 +250,28 @@ const Worlds = (() => {
   }
 
   function sheet() { return current?.firstChild; }
-  return {maps,words,first,choose,load,save,point,travel,home,remember,sheet,loadArt,cancelRetry};
+  // These close-ups share the home camera. A full-board illustration
+  // stays on the desk so the last frame can dissolve directly into it.
+  const yearPlaces={table:'hill',path:'hill',lakes:'world',palms:'world'};
+  function yearView(q){
+    Water.preload(q.stage);
+    return {place:yearPlaces[q.place]||q.place,weather:'still',noBoat:true};
+  }
+  async function join(q,old){
+    const desk=Field.desk;
+    desk.dataset.place=q.place;
+    const door=q.place==='table',was=old?.dataset.place==='table';
+    const scale=door&&!was;
+    desk.style.transformOrigin=door?'66% 94%':'';
+    // Grow the room above a solid landscape, or shrink it onto the new one.
+    if(scale&&old){old.style.zIndex='';desk.before(old);}
+    await Promise.all([
+      (!old||scale)&&Seasons.animate(desk,scale?[{scale:.03},{scale:1}]:[{opacity:0},{opacity:1}],scale?950:490),
+      old&&!scale&&Seasons.animate(old,was&&!door?[{scale:1},{scale:.03}]:[{opacity:1},{opacity:0}],was&&!door?780:490)
+    ]);
+    old?.remove();
+  }
+  return {yearView,join,maps,words,first,choose,load,save,point,travel,home,remember,sheet,loadArt,cancelRetry};
 })();
 
 // Hand positions are in frame coordinates. The boat and land are in

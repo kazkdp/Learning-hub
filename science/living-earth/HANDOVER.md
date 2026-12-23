@@ -1,5 +1,17 @@
 # Living Earth handover for Claude
 
+## Year 4
+
+### Phase 7 · Water
+
+Stages 33–39 and The drop's adventure are on `living-earth-seasons-year4`. Claude still needs to sync the curriculum before publishing. Only the game and its entry page changed. The previous fixes and Seasons are included.
+
+- Local Chromium, simulated input, accelerated clocks. Exercised all 40 practice IDs at 1366×650 with misses for each kind and a full miss in each stage, all seven scenes and first goes, calm mode, muted with no speech API. Played two complete adventures, by drag and tap, covering every destination. No score calls in the games or first goes.
+- I inspected all seven stages at 1366×650 and 390×844 in the app for clues, shortcuts, causality and prior teaching. Checked all phase 7 pieces, the three room states and both extra landscapes in the app. Corrected a window style collision, moved the Sun clear of an arrow, and fixed the outgoing sheet during the door transition. Twelve consecutive questions each in 35 and 38 then showed no blank or exposed background. No horizontal overflow observed.
+- Saved stage 32 at four clean answers passed to 33 on the fifth. One further question each in 1, 11, 20 and 32 passed. check-game passed. check-all reported only the expected curriculum mismatch.
+- Two script conflicts to flag. Both step 1 tasks in 35 are makes, so the two-make limit applies when other tasks unlock at step 2. There is no separate river feedback in 38’s four next-picture rows. The fifth gap uses the existing river tip and the scene's “It runs back to the sea.” No new questions. Time bars use only supplied narration. The adventure shows unused destinations first and keeps all three available.
+- No live deployment, hardware, native narration, exhaustive image combinations, network failure simulation or wider replay of older stages. The drawings use the supplied visual convention for invisible vapour. “Freezes at 0” is the scripted simplification for water.
+
 ## Seasons
 
 On `living-earth-seasons-year4`, after Worlds. Section 0 takes priority. The guided trees, snow and lengths of scenes 6 and 8 stay. Stage 11 now asks for a prediction, then shows the day passing. No tree makes the evening dark.

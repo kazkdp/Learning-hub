@@ -17,7 +17,7 @@ const Hands = (() => {
       ['s22-fill','s22-more','s22-tool-rain'].includes(q.id)?'gauge':q.stage===23?'spin':
       q.stage===25&&q.kind!=='order'?'grass':q.id==='s29-next1'?'mud':
       q.stage===31&&q.id!=='s31-blocks'?'swing':
-      q.stage===32&&q.kind!=='make'?'short':null;
+      q.stage===32&&q.kind!=='make'?'short':WaterHands.kind(q);
     // A mountain pull needs both pieces, and a river trip must reach the sea.
     if (kind==='hill' && !['world','uplands'].includes(q.place) ||
         kind==='river' && !['world','waters'].includes(q.place)) return false;
@@ -172,6 +172,7 @@ const Hands = (() => {
     mud:['Cover the shell with mud.','Mud covers the shell.'],
     swing:['Pull the Sun across.','A shadow is on the other side from the Sun.'],
     short:['Pull the Sun up high.','High Sun, short shadow.'],
+    ...WaterHands.lines,
     warm:['Move the cloud away.','The Sun warms the ice. It melts.'],
     down:['Pull the Sun down.','Now it is night.'],up:['Pull the Sun up.','Now it is day.'],
     tab:['Pull the tab.','It is the same tree.'],wipe:['Wipe the fog.','Fog hides things far away.'],
@@ -188,6 +189,7 @@ const Hands = (() => {
   async function prepare(t) {
     const {kind,q,demo}=t;
     $('pin').replaceChildren();
+    if (WaterHands.lines[kind]) return WaterHands.prepare(kind,q,demo);
     if (kind==='tip') return Bird.handle();
     if (Worlds.maps[q.place] && ['hill','mountain','river','coast'].includes(kind)) {
       Field.desk.replaceChildren();
