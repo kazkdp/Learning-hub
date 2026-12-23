@@ -1,8 +1,85 @@
 # Living Earth handover for Claude
 
-[`living-earth-final` · latest commit](https://github.com/kazkdp/Learning-hub/commits/living-earth-final/) · App `6ac1204` · Main `f0ea0c9` · Awaiting review
+## Worlds
 
-**Before publishing.** Refresh the versions in `science/living-earth.html` for `game.js`, `panel.js`, `questions.js` and `places-scenes.js`. This test pass was confined to the game folder. Shared ladder issue reproduced from stage 4 — reloading during the stage 5 challenge introduction skips straight to a scored question. The ladder saves the demo flag before completion. Shared code unchanged.
+[`living-earth-worlds`](https://github.com/kazkdp/Learning-hub/commits/living-earth-worlds/) · App `65b0d38` · Based on `living-earth-final` at `787f5e3` with `living-earth-worlds-art` at `f47e559` merged in. The earlier fixes and seasons work are included. This branch has not been published to main.
+
+Uplands, Waters and Shore open for stages 13, 14 and 15. The first visits have 8, 7 and 6 beads respectively, including “This is another place.” Replays after that visit have 7, 6 and 5. Stages 16 and 19 teach at home and use the new pictures in practice. Stages 17 and 18 and Mixed-up world stay at home. The stage and question IDs, facts, scoring and ladder are unchanged.
+
+`worlds.js` holds the outlines traced on the approved pictures, pins, tag positions, movement paths and world choices. The app requests the pictures on demand. It saves visited worlds and the next mirror orientation under `worlds` in Living Earth's existing save. The coast close-up counts as home for the three-question rule. Tags clear on a change of view. A first visit starts at home. On later visits the old page remains while the next one loads and fades in.
+
+### Kas's clarification and teaching notes
+
+- The world rows constrain tappable places, tags and stage 16 name cards. Retain the original written choices, including both correction cards in stage 19. A wrong written choice can be absent. The answer and all places in a comparison must be visible.
+- `s13-high` uses home and Uplands. `s14-salty`, `s14-downhill` and `s14-round` use home and Waters. `s15-water` uses the home coast close-up and Shore. `s15-coast` uses the whole home picture and Shore.
+- Aim for three questions in a world. The follow-up test found that this could give the same puzzle three times, contrary to the hub rule on repeats. Leave early if staying would force a repeat or a third identical answer. This affects the hill on Shore in 13, the sea on Shore and the river in Uplands in 14, and the river tag in Uplands in 19. Forced examples and openings keep their existing IDs.
+- Changed the three specified first-miss tips. The river trip and its line “A river runs into the sea.” need a visible mouth. Uplands shows a river but no mouth, so the optional trip runs only at home and in Waters. The two-part pull and height comparison need both a hill and a mountain, available together at home and in Uplands. The home coast gesture zooms in after the wide-view answer. I found no further home-only lines in these stages.
+- In stage 19 the wrong word is kept off the other tags when there are enough alternatives. The four-tag home coast question uses all four places. One correctly placed tag can therefore repeat the misplaced word.
+
+### Follow-up bug and logic checks
+
+- In Uplands, stage 13 uses the full valley as a tap target including the river. Stage 14 uses the river separately. Stage 16 draws its name cards from the nine names in that lesson. River and valley no longer compete on one turn. Stage 19 retains both scripted correction cards.
+- New world pictures, pop-up pieces and the boat retry a failed download once, then offer a retry button. A missing decorative cloud can be skipped. Simulated one failed picture request, two failures followed by a tap, and switching away while blocked. Recovery kept the same question with a single score. Switching stages removed the retry prompt.
+- Generated 7,200 practice turns across 32 stages to check question construction. In a separate 9,000-turn simulation across the five Worlds stages, no consecutive duplicate IDs, third identical answers, missing targets or conflicting river and valley choices were detected.
+- In local Chromium, all 31 Worlds practice IDs accepted correction after a miss with one score each. One stage 19 river-tag interaction timed out initially, passed six targeted repeats and passed the complete rerun. Rechecked 10 affected turns after refining Uplands choices. Twelve movement cases covered full and interrupted drags, taps and idle help. Fresh play and a seeded stage 21 review both retained progress after reload.
+- Rechecked 12 turns each in stages 14 and 16. Across 297 and 383 monitored frames respectively, neither run showed a blank frame or an intermediate flash of home. Both repository checks passed. Testing used accelerated timing and simulated touch. The all-stage check exercised question generation only. This was not a full playthrough on physical devices or a test of audible narration.
+
+### Original Section 7 checks
+
+- `node tools/check-game.mjs science/living-earth.html` and `node tools/check-all.mjs` passed.
+- I looked at stages 13, 14, 15, 16 and 19 in the running app at **1366×650 and 390×844**. I checked the picture without relying on the words, possible colour or shape shortcuts, what the hand actually moves and whether the scene teaches the answer. I also looked at the raised pieces, the boat and coast movement, the flipped views and every tag in each world. The pictures show the landforms and water boundaries. Saltiness still depends on the spoken lesson.
+- All 88 centre and near-edge touch probes passed after fixing a phone tap on the home river that went to the forest. These checked the resolved tap target before scoring. They covered home and its coast close-up, both orientations of every new world, both Uplands hills and the small joining river in Waters. The Uplands river lies inside the valley target when the valley is asked for. Rechecked the adjusted phone tags. No page-width overflow appeared in the checked views.
+- Watched the joins for 12 consecutive step 3 questions each in 14 and 16. The local harness held each stage for the run to get past the normal ten-question break. Frame checks in the final runs found no blank or home flash in 332 and 425 frames respectively.
+- A seeded stage 21 save with no world record got the introduction before a stage 13 valley review in calm mode. The answer scored once and the visited world was saved. Played just one scored question each in 1, 12, 17, 18 and 25. All five opened and accepted the answer.
+
+**Limits.** Local Chromium with accelerated timing, seeded saves, touch emulation and sound off. Visual inspection used in-memory screen-media renders of the live app. No physical device, other browser, audible voice, live deployment, full ladder run, exhaustive question combinations or other game retest. The earlier reports below describe separate passes.
+
+---
+
+[`living-earth-final`](https://github.com/kazkdp/Learning-hub/commits/living-earth-final/) · App `3861ddb` · Based on published `7a70c34` · Awaiting review
+
+## Earlier playtest changes
+
+This pass stays inside `science/living-earth/`. The 32 stage IDs and their order, practice IDs, scoring, ladder, saves, hub and wall are unchanged. These notes supersede the corresponding directions in the original scripts.
+
+**Teaching order** — Watch me → existing unscored example → guided tree in the four lessons below → normal practice. Three taps or drags fill six branches. Wrong choices give help and another try. The lesson records the example as shown once the tree is finished. New lessons keep their original first scored question.
+
+| Stage | What the child does | First practice ID |
+|---|---|---|
+| 6 · Summer and winter | Adds green leaves for summer | `s6-summer` |
+| 8 · Spring and autumn | Adds blossom for spring | `s8-spring` |
+| 9 · Round the year | Adds orange leaves for autumn | `s9-summer` |
+| 10 · Weather in each season | Adds snow for a snowy winter | `s10-snow` |
+
+The end card no longer offers Dress the tree. The three-tree version remains available through Grown-ups after stage 8. Existing players can replay a lesson there. There is no progress reset or new mid-tree save.
+
+- Stage 1 keeps accessible tap-to-send and drag. The prompt names both. The rain question now asks the child to tap their answer in the picture.
+- The windy scene uses stronger sway, repeated leaves and two curls matching the tray piece. Reduced motion keeps a static wind cue. Moving tags allow for the pin and larger phone text. Storm tags sit on the open side of the cloud.
+- Stage 6 now has 11 demo beats. The bare hill appears with “Winter can be cold without snow.” Snow then falls with “Sometimes it snows in winter.” Stage 6 uses snow in the winter landscape question. Stage 8 revisits the bare hill aloud before asking children to recognise it.
+- The foreground, close-ups, picture cards, season ring and trays use the dressing artwork. The distant forest, bare and snowy trees and projected shadow silhouettes keep their existing art.
+- Living Earth shows the daily repeat explanation once per page load. Every scored first answer still reaches Stars. The local filter in `game.js` recognises the specific English notice in the Stars shadow root, including its live announcement. Recheck this if the shared wording or markup changes. A kit option for this message would remove that dependency.
+
+## Checks on the playtest revision
+
+Headless Chromium with seeded saves, accelerated timers, local assets and no screenshots. JavaScript syntax, `check-game`, `check-all` and whitespace checks passed.
+
+- Exercised 76 practice IDs covering stages 1–3, 5–12 and 31–32, including wrong answers and score counts. Ran demos and first goes for 1–3 and 6–12.
+- All four guided trees accepted a wrong choice, taps and a drag, then returned to the expected first question with zero scores. The next correct answer recorded one win. Also checked the full three-tree replay, switching away mid-tree, reloading, the stage 8 end-card offer list and decoded foliage in stages 6 and 8.
+- Passed 36 gesture cases across nine movements. Verified the daily reminder appeared once across three already-credited answers. Stars recorded three wins with no extra payout. Checked wind motion, the static reduced-motion cues and 105 label placements across five viewports from 320 px wide.
+- Rapid rotations briefly reported overflow or missing targets. All 68 checks of those cases passed after settling at 1366×650, 820×1180, 1180×820 and 390×844.
+
+**Limits** — This was a targeted retest. The full earlier launch test is recorded below. No physical device, Safari or Firefox, audible narration, screen reader, pixel inspection, fresh uninterrupted 32-stage run, live deployment or new CPU benchmark. The earlier throttled performance finding remains open.
+
+## Before publishing
+
+The Worlds pass refreshed the query versions in `science/living-earth.html` for the 18 playtest assets below and the new land changes. Update the voice recording list from `questions.js`, `scenes.js`, `year-scenes.js`, `dress.js`, `land.js` and `worlds.js` when preparing narration. The cloud prompt in `hands.js` comes from `questions.js`.
+
+- CSS — `weather`, `lessons`, `motion`
+- JS — `boards`, `dress`, `field`, `game`, `hands`, `motion`, `questions`, `scenes`, `seasons`, `shadows`, `skies`, `stages`, `world`, `year-scenes`, `year`
+
+## Earlier launch report for app `6ac1204`
+
+The earlier pass found that reloading during a challenge introduction could skip its demo. Published commit `7a70c34` added a local safeguard for this. That exact challenge reload was outside the new retest.
 
 Fresh Chromium launch via Home → Science, first answer, reload and return passed. Wider tests used seeded saves, visible controls, score observers and accelerated timers.
 
@@ -19,7 +96,7 @@ Fresh Chromium launch via Home → Science, first answer, reload and return pass
 
 **Earlier fixes** covered stage 2 skill reporting, stages 16 and 20 trays, and early completion on cloud drops, wind swipes and the evening Sun.
 
-**Script notes.** Movement guidance takes priority for handle, peel and mud. Short swipes have no halfway pose. Fixed scenes constrain placement. Check the strip-based globe rotation and autumn feedback during spring petals.
+**Script notes.** Movement guidance takes priority for handle, peel and mud. Short swipes have no halfway pose. Fixed scenes constrain placement. The publishing pass on main subsequently changed the globe and spring feedback.
 
 **New hub keys for verified English curriculum statements**
 

@@ -7,7 +7,7 @@ const Motion = (() => {
   const layers={}, pieces={}, drops=[], leaves=[];
   const camera={x:768,y:512,z:1}, goals=new Map();
   let dirty=true,raf=0,last=0,clock=0,active=false,opened=false,epoch=0,unit=1;
-  let weather='still',place='world',drift,wind=false,precip='',ready;
+  let curls, weather='still',place='world',drift,wind=false,precip='',ready;
   const pause=ms=>new Promise(done=>setTimeout(done,ms));
   const part=k=>pieces[k].node;
   const calm=Paper.calm;
@@ -100,7 +100,8 @@ const Motion = (() => {
     layer('sky',.55);layer('light',.55,false);layer('far',.8);layer('mountain',.9);
     layer('middle',1);layer('front',1.14);layer('air',1.05,false);
     for (const [k,l,x,y,w,h] of [['tree','front',330,667,150,190],['washing','front',475,758,120,84],['boat','middle',1370,738,150,160]]) {
-      const o=piece(k,l,x,y,w,h,img(k)+img(k+'-wind')+(k==='tree'?img('tree-snow'):''),true);
+      const art=k==='tree' ? Earth.tree()+Earth.tree()+img('tree-snow') : img(k)+img(k+'-wind');
+      const o=piece(k,l,x,y,w,h,art,true);
       o.bend=o.snow=0;
     }
     piece('sun','light',1330,700,190,190,Earth.disc);
@@ -125,9 +126,12 @@ const Motion = (() => {
     }
     root.insertAdjacentHTML('beforeend',Earth.svg('<defs><mask id="book-mask"><rect width="1536" height="1024" fill="white"/><g id="windows"></g></mask></defs><rect width="1536" height="1024" fill="var(--paper-page)" mask="url(#book-mask)"/>'));
     layers.wash={node:root.lastChild,opacity:0};
+    // The same curls as the wind piece in the tray, visible in every camera view.
+    curls=make(root,'wind-curls',img('wind').repeat(2));
+    curls.hidden=true;
     root.insertAdjacentHTML('beforeend',Earth.svg(''));
     root.lastChild.id='paper-tags';
-    ready=Promise.all([...root.querySelectorAll('img[src]')].map(im=>im.decode().catch(()=>{})));
+    ready=Promise.all([...root.querySelectorAll('img[src],image[href]')].map(im=>im.decode?.().catch(()=>{})));
   }
   // A single moving piece can wake the whole world. Avoid asking the browser
   // to parse transforms again for the pieces and sheets that stayed put.
@@ -183,8 +187,10 @@ const Motion = (() => {
     if (changed) { Hands.paint(); Shadows.drawMotion(); }
     const still=calm();
     let moving=wind&&!still;
-    if (moving) for (const [i,k] of Weather.moving.world.entries())
-      pieces[k].tilt=pieces[k].bend*Math.sin(clock*(3+i)+i)*(i===1?3:1.4);
+    if (moving) {
+      for (const [i,k] of Weather.moving.world.entries())
+        pieces[k].tilt=pieces[k].bend*Math.sin(clock*(3+i)+i)*[5,8,5][i];
+    }
     if (changed) { draw(); dirty=false; }
     else if (moving) for (const k of Weather.moving.world) render(pieces[k]);
     for (const d of drops) {
@@ -195,8 +201,8 @@ const Motion = (() => {
       moving ||= !still;
     }
     for (const {leaf,j,start} of leaves) {
-      const t=clock-start;
-      if (t>2.2 || still) { if (leaf.style.opacity!=='0') leaf.style.opacity=0; continue; }
+      const t=(clock-start)%5.6;
+      if (!wind || t>2.2 || still) { if (leaf.style.opacity!=='0') leaf.style.opacity=0; continue; }
       if (t<0) { moving=true; continue; }
       const [x,y,k]=project(346+t*(630+j*47),630-j*12-120*t+Math.sin(t*7+j)*36,1.05);
       leaf.style.opacity=Math.min(1,t*6,(2.2-t)*3);
@@ -220,7 +226,7 @@ const Motion = (() => {
     previous.removeAttribute('id');
     previous.className='last-view';
     previous.inert=true;
-    previous.querySelectorAll('svg').forEach(e=>e.remove());
+    previous.querySelectorAll('svg:not(.canopy)').forEach(e=>e.remove());
     root.after(previous);
     previous.animate({opacity:[getComputedStyle(root).opacity,0]},480).finished.finally(()=>previous.remove());
   }
@@ -247,6 +253,7 @@ const Motion = (() => {
   }
   function gust(on,fly=false) {
     wind=on;
+    curls.hidden=!on;
     if (fly) fit();
     for (const k of Weather.moving.world) {
       if (on) goals.get(pieces[k])?.delete('tilt');
@@ -270,11 +277,11 @@ const Motion = (() => {
     }[stage];
     if (!needed) return;
     const pending=[];
-    for (const im of root.querySelectorAll('img[data-src]')) {
+    for (const im of root.querySelectorAll('[data-src]')) {
       if (!needed.includes(+im.dataset.stage)) continue;
-      im.src=im.dataset.src;
+      im.setAttribute(im.localName==='image'?'href':'src',im.dataset.src);
       delete im.dataset.src;
-      pending.push(im.decode().catch(()=>{}));
+      pending.push(im.decode?.().catch(()=>{}));
     }
     if (pending.length) ready=Promise.all([ready,...pending]);
   }
@@ -284,6 +291,8 @@ const Motion = (() => {
       root.hidden=false; fit();
       Object.assign(camera,{x:768,y:512,z:1});
       place='world'; weather='still'; wind=false; precip='';
+      curls.hidden=true;
+      for (const {leaf} of leaves) leaf.style.opacity=0;
       goals.clear(); Seasons.opening();
       for (const l of Object.values(layers)) if (l.sheet) {
         l.snow=0; l.angle=calm()||!l.whites.length?0:-96;
@@ -320,11 +329,13 @@ const Motion = (() => {
   }
   function hide() {
     epoch++; active=false; root.hidden=true; out.hidden=true;
+    Worlds.cancelRetry();
     cancelAnimationFrame(raf);raf=0;drift=null;
   }
 
   function reset() {
     epoch++;
+    Worlds.cancelRetry();
     if (!ready) return;
     Seasons.clearTags(); drift=null; lift(false);
     for (const k of ['front','mountain']) layers[k].fold.style.opacity='';
@@ -388,6 +399,10 @@ const Motion = (() => {
     const settling=()=>goals.has(camera) || (!fast && Object.values(pieces).some(o=>goals.has(o)));
     while (id===epoch && settling()) await pause(20);
     if (id!==epoch) return;
+    if (!q.retain && Worlds.sheet()) {
+      await Worlds.home(q.place);
+      if (id!==epoch) return;
+    } else if (!q.retain) Worlds.remember(q.place);
     if ((q.kind==='find'||q.press) && !q.movement) {
       Earth.paperTargets(q,layers,pieces,precip,project);
       if (q.step<2 && !q.press && !q.solo) {

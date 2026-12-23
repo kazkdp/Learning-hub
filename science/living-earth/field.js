@@ -14,7 +14,9 @@ const Field = (() => {
     const info = STAGE_LIST[stage-1], last = history.at(-1);
     const first = 's'+stage+'-'+(example ? info.example : info.opening);
     const list = tasks[stage].filter(t => example || fixed ? t.id === first : t.from && t.from <= step+1);
-    const candidates = shuffle(list).map(t => {
+    const select=lessons[stage].choose;
+    const pool=select?[select(list.map(t=>({...t,step,example,fixed})),history,counts,shuffle)]:shuffle(list);
+    const candidates = pool.map(t => {
       const q = {place:'world',...t,step,example,fixed};
       const count = counts[q.id] || 0;
       lessons[stage].vary(q,shuffle,count,counts,history);
@@ -38,6 +40,7 @@ const Field = (() => {
   }
   function offers(el,ladder,open,rotate=false) {
     const unlocked = games.filter(g => {
+      if (rotate && g.id==='dress') return false; // Already in the lessons.
       const m = ladder.state.mem[ladder.id(g.stage)];
       return m?.passedAt || m?.placedAt;
     });
@@ -136,7 +139,7 @@ const Field = (() => {
 
   async function scene(s,q,beat,lift) {
     const {lines,act,setup} = scenes[q.stage];
-    await Motion.travel(view(q,true));
+    await Worlds.travel(q,view(q,true),beat);
     await s.wait(0);
     setup?.(q);
     for (const [index,line] of lines[q.stage].entries()) {

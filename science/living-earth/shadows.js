@@ -184,7 +184,7 @@ const Shadows = (() => {
       <img class="land" alt="" src="${Earth.art('world')}">
       <span class="piece" data-part="shade" style="left:21.48%;top:65.14%;width:9.76%;height:18.55%">
         <img alt="" src="${Earth.art('tree')}" style="transform:${matrix(stops.indexOf(k))}"></span>
-      <span class="piece" data-part="tree" style="left:21.48%;top:65.14%;width:9.76%;height:18.55%">${img('tree')}</span></span></span>`;
+      <span class="piece" data-part="tree" style="left:21.48%;top:65.14%;width:9.76%;height:18.55%">${Earth.tree()}</span></span></span>`;
   }
   function draw(q) {
     arc=q.stage===32;

@@ -1,4 +1,6 @@
 .hit.feature { width:9%;height:9%;z-index:0 }
+/* Keep keyboard targets, but let the painted paths own overlapping touch areas. */
+#desk .hit.feature.outlined {pointer-events:none}
 .feature ~ .trace { z-index:1 }
 .trace [data-key].is-off { fill:var(--paper-page);opacity:.8 }
 .trace path[data-key]:is(.is-right,.is-hint), .labels .pp-tag.is-right path, .labels .pp-tag.is-hint path {
@@ -52,3 +54,21 @@
 #answers.single .token:has([class*="land-"]) {width:min(20vw,102px);height:auto;aspect-ratio:1;margin:auto}
 
 main:is([data-question^="s17-"],[data-question=mixed]) #page {touch-action:none}
+
+.world-retry {position:fixed;z-index:202;top:50%;left:50%;translate:-50% -50%;max-width:90vw;width:max-content;white-space:normal}
+/* A complete opaque page above home but below the questions and paper tags. */
+.atlas {inset:0;z-index:3;overflow:hidden;pointer-events:none;transform-origin:50% 100%}
+.atlas-sheet {position:absolute;inset:0;transform-origin:0 0}
+.atlas[data-flip=true] .atlas-sheet {scale:-1 1;left:100%;right:-100%}
+.atlas-cloud {position:absolute;top:9%;left:10%;width:16%;filter:drop-shadow(1px 3px 3px #24517344)}
+.atlas-sheet [data-water] {fill:none;stroke:#defaff;stroke-linecap:round;stroke-width:5;opacity:.65}
+.atlas:not(.quiet) .atlas-cloud {animation:world-cloud 27s ease-in-out infinite alternate}
+.atlas:not(.quiet) [data-water] {animation:world-water 3.2s ease-in-out infinite alternate}
+@keyframes world-cloud {to {translate:134% 0}}
+@keyframes world-water {from {opacity:.22;translate:-5px 0} to {opacity:.8;translate:5px 0}}
+.atlas-sheet .fold-out {position:absolute;transform-origin:center bottom;filter:drop-shadow(4px 5px 4px #39240f55)}
+.atlas-sheet .voyage {position:absolute;inset:0;transform-origin:0 0}
+.atlas-sheet .traveller {position:absolute;width:8%;translate:-50% -86%;filter:drop-shadow(1px 3px 2px #26354366)}
+@media (prefers-reduced-motion:reduce) {
+  .atlas .atlas-sheet :is(.atlas-cloud,[data-water]) {animation:none}
+}

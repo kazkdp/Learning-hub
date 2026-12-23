@@ -17,7 +17,7 @@ const STAGE_LIST = [
     line: 'Find out about day and night.', sidetrackable: true, parts: 9, example: 'sun', opening: 'stars',
     steps: [{ note: '2 to choose from, with the Sun, Moon and stars to help' }, { note: 'The words day and night' }, { note: 'An empty sky: only light or dark' }] },
   { id: 'summer-winter', name: 'Summer and winter', skill: 'The seasons', band: 'eyfs',
-    line: 'See the same tree in summer and winter.', sidetrackable: true, parts: 10, example: 'winter', opening: 'summer',
+    line: 'See the same tree in summer and winter.', sidetrackable: true, parts: 11, example: 'winter', opening: 'summer',
     steps: [{ note: 'Two trees' }, { note: 'The words, and what I wear' }, { note: 'Warmest and coldest too' }] },
   { id: 'fog-rainbow-storm', name: 'Fog, rainbow and storm', skill: 'More weather', band: 'y1',
     line: 'Meet three new kinds of weather.', sidetrackable: true, parts: 10, example: 'press', opening: 'storm',

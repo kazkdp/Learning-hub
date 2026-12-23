@@ -7,7 +7,7 @@ const Weather = (() => {
     find('s1-sun', 'sun', 'Tap the Sun.', 'It is round and yellow.', 'This is the Sun.', 'Yes! The Sun.'),
     find('s1-cloud', 'cloud', 'Tap the cloud.', 'It is up in the sky. It is grey.', 'This is the cloud.', 'Yes! The cloud.'),
     find('s1-rain', 'rain', 'Tap the rain.', 'It is lots of drops, falling down.', 'This is the rain.', 'Yes! Rain.'),
-    find('s1-from', 'cloud', 'What does the rain fall from?', 'Look at the top of the rain.', 'Rain falls from the cloud.', 'Yes! The cloud.')
+    find('s1-from', 'cloud', 'What does rain fall from? Tap your answer in the picture.', 'Look at the top of the rain.', 'Rain falls from the cloud.', 'Yes! The cloud.')
   ];
   const second = [
     find('s2-snow', 'snow', 'Tap the snow.', 'It is white.', 'This is the snow.', 'Yes! Snow.'),
@@ -27,14 +27,14 @@ const Weather = (() => {
     ['sunny', 'cloudy rainy windy snowy', 'The Sun is out.'],
     ['cloudy', 'sunny windy snowy', 'The sky is full of clouds.'],
     ['rainy', 'sunny windy snowy', 'Drops are falling.'],
-    ['windy', 'cloudy rainy snowy', 'The tree is moving.'],
+    ['windy', 'cloudy rainy snowy', 'Look for the curls in the sky.'],
     ['snowy', 'sunny rainy windy', 'The ground is white.']
   ].map(([answer, others, tip]) => ({
     id: 's3-' + answer, kind: 'word', line: 'What is the weather?', answer,
     others: others.split(' '), tip, shown: 'It is ' + answer + '.', yes: 'Yes! It is ' + answer + '.'
   }));
   const examples = [
-    { ...first[1], line: 'Catch the cloud.', movement:'carry', yes: 'Yes! It is raining.' },
+    { ...first[1], line: 'Tap the cloud or drag it to the tree.', movement:'carry', yes: 'Yes! It is raining.' },
     { ...make[2], choices: ['sun', 'snow'] },
     { ...words[2], choices: ['rainy', 'sunny'] }
   ];
@@ -52,9 +52,10 @@ const Weather = (() => {
   const moving = { world: ['tree', 'washing', 'boat'], hill: ['tree', 'washing'], sea: ['boat'] };
   let history = [], counts = {}, turn = 0;
   const keep = {
-    save: () => ({ weather: { history, counts, turn } }),
+    save: () => ({ weather: { history, counts, turn }, worlds:Worlds.save() }),
     load(data) {
       // A partial weather record must not prevent the ladder resuming a valid save.
+      Worlds.load(data.worlds);
       const saved = data.weather || {};
       history = Array.isArray(saved.history)
         ? saved.history.filter(h => h && typeof h === 'object').slice(-4) : [];
@@ -62,7 +63,7 @@ const Weather = (() => {
       counts = Object.fromEntries(Object.entries(saved.counts || {}).filter(([,n]) => valid(n)));
       turn = valid(saved.turn) ? saved.turn : 0;
     },
-    reset() { history = []; counts = {}; turn = 0; }
+    reset() { Worlds.load(); history = []; counts = {}; turn = 0; }
   };
   function locations(task, stage, step) {
     // Keep the tree in view for the windy word's tip, and the whole house
@@ -107,7 +108,7 @@ const Weather = (() => {
       const q = (stage > 12 ? Field : Lessons).question(stage, step, fixed, example, history, counts, shuffle);
       if (!example) {
         const { id, place, answer, kind } = q;
-        history = [...history.slice(-3), { id, place, answer, kind, slot:q.choices.indexOf(answer) }];
+        history = [...history.slice(-3), { id, place, answer, kind, flip:q.flip, slot:q.choices.indexOf(answer) }];
         counts[id] = (counts[id] || 0) + 1;
       }
       return q;
@@ -146,5 +147,5 @@ const Weather = (() => {
     }
     return q;
   }
-  return { get turn() { return turn; }, set turn(value) { turn = value; }, stages: STAGE_LIST, keep, question, moving, effect: key => make.find(t => t.answer === key).effect };
+  return { get turn() { return turn; }, set turn(value) { turn = value; }, stages: STAGE_LIST, carryLine:examples[0].line, keep, question, moving, effect: key => make.find(t => t.answer === key).effect };
 })();

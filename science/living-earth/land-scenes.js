@@ -56,7 +56,7 @@ const Bird = (() => {
 
 (() => {
   const { desk,answers,el,spot,words } = Field;
-  const { pins,paths,homes,pieces,tags,places } = Land;
+  const { pieces,tags,places } = Land;
   const lines = {
     13: [
       'I pull the hill up.',
@@ -115,24 +115,20 @@ const Bird = (() => {
     const p = desk.lastElementChild.firstChild, len = p.getTotalLength();
     return animate(p,[{strokeDasharray:'0 '+len},{strokeDasharray:len+' 0'}],1600);
   }
-  function ripple(end=false) {
-    const path = end ? 'M670 722Q688 749 787 759T958 816' : 'M431 635Q480 637 499 667T600 688Q650 690 670 722';
-    desk.insertAdjacentHTML('beforeend',Earth.svg(`<path d="${path}" fill="none" stroke="#cbf1fa" stroke-width="10" stroke-linecap="round" stroke-dasharray="18 52"/>`));
-    return animate(desk.lastChild.firstChild,[{strokeDashoffset:140},{strokeDashoffset:0}],2600);
+  function ripple(d) {
+    desk.insertAdjacentHTML('beforeend',Earth.svg(`<path d="${d}" stroke="#defaff" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="18 50"/>`));
+    return animate(desk.lastChild.firstChild,[{strokeDashoffset:135},{strokeDashoffset:0}],2400);
   }
-  function wave(near) {
-    const d = near?'M904 808q147 13 212 68':'M1155 698q50 -20 100 0t100 0';
-    desk.insertAdjacentHTML('beforeend',Earth.svg(`<path d="${d}" stroke="#f3faf6" fill="none" stroke-width="11"/>`));
-    if (near) desk.lastChild.setAttribute('viewBox','696 464 840 560');
-    return animate(desk.lastChild,[{translate:'3% -4%',opacity:0},{opacity:1},{translate:'-1% 1%',opacity:0}],1300);
+  function wave(d) {
+    desk.insertAdjacentHTML('beforeend',Earth.svg(`<path d="${d}" stroke="#f3faf6" fill="none" stroke-width="10"/>`));
+    return animate(desk.lastChild,[{translate:'1% -3%',opacity:0},{opacity:1},{translate:'-1% 1%',opacity:0}],1300);
   }
-  async function show(k) {
-    const path = k==='hill'?Land.front:paths[k];
-    tags([k]);
+  async function show(k,q) {
+    const path=Worlds.maps[q.place].paths[k];
+    tags([k],null,null,false,q);
     if (['valley','lake'].includes(k)) return glow(path);
-    const coast = ['cliff','island'].includes(k);
-    desk.insertAdjacentHTML('afterbegin',`<svg class="trace" viewBox="${coast?'696 464 840 560':'0 0 1536 1024'}">
-      <clipPath id="lift"><path d="${path}"/></clipPath><image clip-path="url(#lift)" width="1536" height="1024" href="${Earth.art('world')}"/></svg>`);
+    desk.insertAdjacentHTML('afterbegin',Earth.svg(`<clipPath id="lift"><path d="${path}"/></clipPath>
+      <image clip-path="url(#lift)" width="1536" height="1024" href="${Earth.art(q.place)}"/>`));
     await animate(desk.firstChild,[{translate:'0 0'},{translate:'0 -3%',filter:'drop-shadow(3px 9px 6px #39240f66)'},{translate:'0 0'}],2400);
   }
   function setup(q) {
@@ -141,34 +137,35 @@ const Bird = (() => {
   }
   async function act(q,i,s,lift) {
     const n = q.stage;
-    if (n===13) {
-      if (i===1||i===3) return Hands.demo(s,i===1?'hill':'mountain',q);
-      if (i===2||i===4) return tags([i===2?'hill':'mountain']);
-      i-=2;
-    }
-    if (n===14 && i>1) {
-      if (i===2) return Hands.demo(s,'river',q);
-      if (i===3) await Seasons.visit({place:'world'});
-      i--;
-    }
-    if (n<=15 && i===5) {
-      desk.replaceChildren();
-      return s.tap(Seasons.add('point','',[...pins[q.answer],10,10],Motion.layers.middle.sheet));
-    }
-    if (n===13) return show(['hill','mountain','valley','forest'][i-1]);
-    if (n===14) {
-      if (i<3) { tags(['river']); return ripple(i===2); }
-      if (i===3) { tags(['sea']); await wave(false); await s.wait(200); return wave(false); }
-      return show('lake');
-    }
-    if (n===15) {
+    if (n<=15) {
+      const map=Worlds.maps[q.place];
+      const name=k=>tags([k],null,null,false,q);
+      if (i===lines[n].length) {
+        desk.replaceChildren();
+        return s.tap(Seasons.add('point','',[...map.pins[q.answer],10,10],desk));
+      }
+      if (n===13) {
+        if (i===1||i===3) return Hands.demo(s,i===1?'hill':'mountain',q);
+        if (i===2||i===4) return name(i===2?'hill':'mountain');
+        return show(i===5?'valley':'forest',q);
+      }
+      if (n===14) {
+        if (i===1) { name('river'); return ripple(map.follow); }
+        if (i===2) return Hands.demo(s,'river',q);
+        if (i===3) { name('river'); return ripple('M680 640Q540 603 411 658L244 718'); }
+        if (i===4) {
+          name('sea');
+          const d='M52 752q76 -24 151 0t150 0';
+          await wave(d); await s.wait(200); return wave(d);
+        }
+        return show('lake',q);
+      }
       if (i===1) {
-        await Seasons.visit({place:'coast'});
-        await glow('M774 0L768 332Q839 485 642 494L455 581 318 629Q444 697 612 702T940 870');
+        await glow(map.follow);
         return Hands.demo(s,'coast',q);
       }
-      if (i===2) { tags(['beach']); return wave(true); }
-      return show(i===3?'cliff':'island');
+      if (i===2) { name('beach'); return wave('M602 897Q715 864 899 840'); }
+      return show(i===3?'cliff':'island',q);
     }
     if (n===16) {
       const list = ['mountain','lake','sea'];

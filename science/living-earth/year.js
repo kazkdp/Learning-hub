@@ -35,7 +35,7 @@ const Year = (() => {
     windowFor(names[i%4])?.classList.add('lit');
   }
   async function gap(q,lift) {
-    const win = windowFor('summer'), tree = win.querySelector('img');
+    const win = windowFor('summer'), tree = win.querySelector('.pp-piece');
     windowFor('spring').classList.remove('lit');
     Boards.tray(q.choices);
     const dest = Boards.button('summer').firstChild;
@@ -43,7 +43,7 @@ const Year = (() => {
     const copy = lift(tree);
     tree.remove();
     win.classList.add('next');
-    await Paper.glide(copy,dest,{scale:dest.offsetHeight/copy.offsetHeight});
+    await Paper.glide(copy,dest,{scale:dest.offsetHeight/copy.getBoundingClientRect().height});
     dest.style.visibility = '';
     copy.remove();
   }

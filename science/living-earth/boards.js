@@ -36,7 +36,7 @@ const Boards = (() => {
       : box(disc,sun);
     return `<span class="mini"><span class="mini-world" style="width:${153600/w}%;left:${-x*100/w}%;top:${-y*150/w}%">
       <img class="land" src="${Earth.art(winter ? 'world-winter' : 'world')}" alt="">
-      <span class="piece" data-part="tree" style="left:21.48%;top:65.14%;width:9.76%;height:18.55%">${img(winter ? 'tree-winter' : 'tree')}</span>
+      <span class="piece" data-part="tree" style="left:21.48%;top:65.14%;width:9.76%;height:18.55%">${winter ? img('tree-winter') : Earth.tree()}</span>
       ${box(img('washing'),[475,758,120,84])}${box(img('boat'),[1370,738,150,160])}
       ${dark ? '<span class="night"></span>' : ''}${sky}</span>${evening ? Year.clock : ''}</span>`;
   }

@@ -32,7 +32,7 @@ async function scene(s, q, { side, answer, make, pin, lift }) {
     M.move(M.pieces.cloud,700,169);
     await beat('The rain falls from the cloud.', 3800);
     await beat('I catch the cloud.',2600,()=>Hands.demoCatch(s));
-    await beat('I take it to the tree.',3300,()=>Hands.demoCarry(s));
+    await beat('I drag it to the tree.',3300,()=>Hands.demoCarry(s));
     await beat('Now it rains.',3000);
   } else if (q.stage === 2) {
     await beat('Everything is still.',3450);
@@ -75,7 +75,7 @@ function startingWorld(q) {
   if (q.stage===4) return {...base,weather:'snowy',noLine:true};
   if (q.stage===5) return {...base,weather:'sunny',sky:{sun:[1100,155]}};
   if (q.stage===6) return {...base,noLine:true};
-  if (q.stage===8) return {...base,season:'winter'};
+  if (q.stage===8) return {...base,season:'winter',noLine:true};
   if (q.stage===9) return {...base,season:'spring'};
   if (q.stage===10) return {...base,weather:'rainy',season:'spring'};
   if (q.stage===12) { Object.assign(base,{season:q.season}); Year.plan(base,true); }
@@ -155,7 +155,11 @@ async function reception(s,q,beat,lift) {
     const wool=S.add('clothing',Earth.img('woolly'),[1310,695,265,279],document.getElementById('paper'));
     await beat('Winter is the coldest season. I wear a woolly hat.',6600,
       ()=>S.animate(wool,[{transform:'translateX(150%)'},{transform:'none'}],1000));
-    tag();wool.remove();await S.shrink();await s.wait(1250);s.bead();
+    tag();wool.remove();
+    await S.shrink();
+    await beat('Winter can be cold without snow.',5700);
+    await beat('Sometimes it snows in winter.',5000,()=>visit({season:'winter',weather:'snowy',noLine:true}));
+    await visit({season:'winter',noLine:true});
     Boards.pictures(q);
     await beat('I tap the winter tree.',4300,async()=>{
       await s.tap(Boards.button('winter'));Boards.button('winter').classList.add('is-right');

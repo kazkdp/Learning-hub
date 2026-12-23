@@ -3,8 +3,7 @@
 const Seasons = (() => {
   const { art, img, disc, position } = Earth;
   const $ = id => document.getElementById(id);
-  const tree = name => name==='summer'?'tree':'tree-'+name;
-  const big = name => img('tree-'+name+'-big');
+  const big = name => name==='winter'?img('tree-winter-big'):Earth.tree(name);
   const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
   const colours={}, variants={}, stars=[];
   let noLine=false, names=[], tagKey, night, holder;
@@ -26,7 +25,7 @@ const Seasons = (() => {
         }
       }
       colours[name]={images,opacity:0};
-      part('tree').insertAdjacentHTML('beforeend',later(tree(name),name==='winter'?6:8));
+      part('tree').insertAdjacentHTML('beforeend',name==='winter'?later('tree-winter',6):Earth.tree(name,true));
       variants[name]={node:part('tree').lastChild,opacity:0};
     }
     piece('object','front',475,740,130,130,later('ice',4)+later('melting',4)+later('water',4));
@@ -154,7 +153,13 @@ const Seasons = (() => {
       } else if (step<2) q.weather='sunny';
     }
     if (stage===6 || stage===8) {
-      if (kind==='word') q.season=answer;
+      if (kind==='word') {
+        q.season=answer;
+        if (answer==='winter') {
+          q.noLine=true;
+          if (stage===6) q.weather='snowy';
+        }
+      }
       if (q.piece) q.noLine=true;
     }
     if (stage===7) Skies.plan(q);
@@ -197,17 +202,34 @@ const Seasons = (() => {
     const key=[unit,...labels.flatMap(l=>l.pin.map(Math.round))].join();
     if (key===tagKey) return;
     tagKey=key;
-    $('paper-tags').innerHTML=labels.map(l=>Paper.label({...l,size:Math.max(38,17/unit)})).join('');
+    const size=Math.max(38,17/unit);
+    $('paper-tags').innerHTML=labels.map(l=>{
+      // A moving object can end up underneath its tag. Allow for the
+      // whole card and brass pin, including when the type grows on phones.
+      const half=Paper.widthOf(l.word,size)/2, gap=half+size*.65;
+      const clamp=x=>Math.max(half+10,Math.min(1536-half-10,x));
+      const [px,py]=l.pin;
+      let [x,y]=l.at;
+      x=clamp(x);
+      y=Math.max(size,Math.min(1024-size,y));
+      if (Math.abs(x-px)<gap && Math.abs(y-py)<size*1.5) {
+        x=clamp(px+(px<768?gap:-gap));
+        if (Math.abs(x-px)<gap-1) y=py+(py<512?1:-1)*size*1.6;
+      }
+      return Paper.label({...l,at:[x,y],size});
+    }).join('');
   }
   function clearTags() { tagKey=null; names=[]; $('paper-tags')?.replaceChildren(); }
   async function unfold(next) {
     if (Paper.calm()) return;
     next.style.visibility = 'hidden';
     const pieces = [];
-    for (const [i,clipPath] of ['inset(50% 0 0 0)','inset(0 66% 50% 0)','inset(0 34% 50% 34%)','inset(0 0 50% 66%)'].entries()) {
-      const piece = next.cloneNode();
+    // Let the blossom extend beyond the tips of the bare branches.
+    const cuts=['50% -10% -10%', '-10% 66% 50% -10%', '-10% 34% 50%', '-10% -10% 50% 66%'];
+    for (const [i,cut] of cuts.entries()) {
+      const piece = next.cloneNode(true);
       piece.style.visibility = '';
-      piece.style.clipPath = clipPath;
+      piece.style.clipPath = 'inset('+cut+')';
       piece.style.transformOrigin = ['50% 75%','22% 35%','50% 16%','78% 35%'][i];
       next.before(piece);
       pieces.push(piece);
@@ -222,7 +244,7 @@ const Seasons = (() => {
     add('outline','<svg viewBox="0 0 150 190"><path d="M61 188L67 126 46 107 C27 115 -4 94 3 66Q3 53 15 48Q13 15 48 17Q75 -15 109 18Q140 17 135 53 C164 82 130 125 102 109L81 130 86 188Z"/></svg>',[330,667,150,190]);
     const veil=add('veil','',[768,512,1536,1024],$('paper'));
     animate(veil,[{opacity:0},{opacity:1}],1200);
-    const el=add('large',big(name),[768,474,780,940],$('paper'));
+    const el=add('large',big(name),[768,512,717,864],$('paper'));
     const a=t.getBoundingClientRect(),b=el.getBoundingClientRect();
     const from='translate('+(a.x+a.width/2-b.x-b.width/2)+'px,'+(a.y+a.height/2-b.y-b.height/2)+'px) scale('+a.height/b.height+')';
     el.dataset.from=from;
@@ -271,7 +293,7 @@ const Seasons = (() => {
       animate(el.firstChild,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],3000)]);
     el.remove();
   }
-  return {wait,opening,mount,draw,reset,season,tree,big,animate,plan,arrive,visit,add,show,tag,clearTags,
+  return {wait,opening,mount,draw,reset,season,big,animate,plan,arrive,visit,add,show,tag,clearTags,
     object,hat,melt,winter,dark,nightfall,stars,starPoints,grow,large,shrink,leaves,change,timeBar,
     get noLine(){return noLine;}};
 })();

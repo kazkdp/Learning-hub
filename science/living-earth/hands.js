@@ -18,6 +18,9 @@ const Hands = (() => {
       q.stage===25&&q.kind!=='order'?'grass':q.id==='s29-next1'?'mud':
       q.stage===31&&q.id!=='s31-blocks'?'swing':
       q.stage===32&&q.kind!=='make'?'short':null;
+    // A mountain pull needs both pieces, and a river trip must reach the sea.
+    if (kind==='hill' && !['world','uplands'].includes(q.place) ||
+        kind==='river' && !['world','waters'].includes(q.place)) return false;
     if (kind) { last=count; total++; }
     return kind;
   }
@@ -72,7 +75,6 @@ const Hands = (() => {
     t.carrying=true;
     M.lift(true);
     if (manual) noise(300,.4,.1);
-    instruction(t,'Take it to the tree.');
     frame.dataset.hand='carry';
   }
   async function water(wait,valid) {
@@ -131,7 +133,7 @@ const Hands = (() => {
     frame.dataset.hand=carry?'catch':'swipe';
     frame.tabIndex=0;
     if (carry) wander();
-    instruction(t,carry?'Catch the cloud.':'Swipe to make wind.');
+    instruction(t,carry?Weather.carryLine:'Swipe to make wind.');
     listenWeather(t,frame,M,caught,idle,complete);
   }
   async function demoCatch(s) {
@@ -187,6 +189,11 @@ const Hands = (() => {
     const {kind,q,demo}=t;
     $('pin').replaceChildren();
     if (kind==='tip') return Bird.handle();
+    if (Worlds.maps[q.place] && ['hill','mountain','river','coast'].includes(kind)) {
+      Field.desk.replaceChildren();
+      return kind==='hill'||kind==='mountain'?WorldHands.pop(kind,q,demo):WorldHands.follow(kind,q);
+    }
+    if (kind==='coast' && q.place==='world') await S.visit({place:'coast'});
     if (kind==='hill'||kind==='mountain') return Land.pop(kind);
     if (kind==='river'||kind==='coast') return Land.follow(kind);
     if (kind==='spin') return Places.spin();

@@ -163,7 +163,7 @@
       if (token !== round) return;
     }
     show.run({
-      again, parts:stage.parts,
+      again, parts:stage.parts+Number(Worlds.first(q.place)),
       set() {
         $('cover').hidden = true;
         $('hear').hidden = true;
@@ -182,7 +182,8 @@
     const token = round;
     const q = Weather.question(plan, fixed, example);
     Motion.loadStage(q.stage);
-    await Motion.travel(q.stage<=3?q:q.stage<=12?Seasons.plan(q):Field.view(q));
+    if (q.stage>12) await Worlds.travel(q,Field.view(q),null,say);
+    else await Motion.travel(q.stage<=3?q:Seasons.plan(q));
     if (token !== round) return;
     if (q.stage<=3) side(q);
     else if (q.stage<=12) Boards.draw(q);
@@ -253,6 +254,25 @@
       if (state === 'is-off') btn.disabled = true;
     }
   }
+  // Stars records every first answer. Explain its daily limit only once per
+  // page, leaving other notices (including slow-down prompts) untouched.
+  let explained=false;
+  function dailyNotice() {
+    const fx=document.querySelector('lh-stars-fx')?.shadowRoot;
+    const toast=fx?.querySelector('.toast');
+    const text=toast?.textContent;
+    if (!text?.startsWith('You already won a star for this one today')) return;
+    if (!explained) { explained=true; return; }
+    toast.remove();
+    const live=fx.querySelector('.sr');
+    if (!live) return;
+    const observer=new MutationObserver(()=>{
+      if (live.textContent===text) live.textContent='';
+      observer.disconnect();
+    });
+    observer.observe(live,{childList:true});
+    setTimeout(()=>observer.disconnect(),500);
+  }
   function score(item, right) {
     const { q, plan } = item;
     const g = guard.finishItem(right);
@@ -263,8 +283,9 @@
     const meta = { stageId:stage.id, band:stage.band, step:q.step, prompt:q.line,
       support:item.prompted ? 'prompted' : 'none', ms:g.ms, impulsive:g.impulsive, hints:g.hints };
     const skill = stage.skills?.[q.kind] || stage.skill;
-    if (right) Stars.win(skill, q.id, meta);
-    else Stars.miss(skill, q.id, meta);
+    if (right) {
+      if (!Stars.win(skill, q.id, meta)) dailyNotice();
+    } else Stars.miss(skill, q.id, meta);
     ladder.result(plan, right, meta);
   }
   async function choose(key, copy) {
@@ -272,7 +293,7 @@
     if (!item || item.busy || item.missed?.has(key) || $('panel').open) { copy?.remove(); return; }
     const { q, missed } = item;
     if (q.game) return (q.play || Dress.play)(item,key,copy,{
-      active:() => current === item, lift, wait, feedback, say, end:gameEnd
+      active:() => current === item, lift, wait, feedback, say, end:item.end || gameEnd
     });
     const slot = q.kind === 'find' ? key : q.choices.indexOf(key);
     if (!guard.checkTap(slot).allow) { copy?.remove(); return; }
@@ -340,6 +361,14 @@
     finish(item);
   }
   function finish(item) {
+    const tree=item.q.example && Dress.lesson(item.q.stage);
+    if (tree) {
+      // Keep the original plan until the child has finished the guided tree.
+      return openGame({id:'dress',stage:item.q.stage,name:ladder.label(),start:()=>tree},()=>advance(item));
+    }
+    advance(item);
+  }
+  function advance(item) {
     if (item.q.example) {
       ladder.shown(item.plan);
       if (item.plan.card === 'new' || item.q.stage > 3 && ['challenge','review'].includes(item.plan.card)) {
@@ -358,7 +387,7 @@
   }
   const resetDrag = controls(main, () => current, choose, lift);
 
-  async function openGame(game) {
+  async function openGame(game,end) {
     panel.close();
     show.stop();
     clear();
@@ -369,7 +398,7 @@
       if (token!==round) return;
     }
     const q = game.start();
-    current = { q, busy:false };
+    current = { q, busy:false, end };
     $('stageLine').textContent = game.name;
     main.dataset.question = game.id;
     if (game.id === 'dress') { await Dress.tree(q); if (current?.q!==q) return; }
