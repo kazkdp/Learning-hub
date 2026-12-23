@@ -14,16 +14,25 @@ function stop(){
  Kit.stopSpeaking()
  clearTimeout(window.clueTimer)
 }
+function canResumeQuiz(){
+ return entry?.seen && round && !round.finished
+}
 function controls(){
  const on=mode==='film'
+ $('quizBtn').hidden=on||!canResumeQuiz()
  button('toggle',on?'pause':'play',on?'Pause':'Play',toggle)
  button('playCenter','play','Play',toggle,true);$('playCenter').hidden=on||mode==='loading'
  button('volume',prefs.mute?'mute':'volume',prefs.mute?'Unmute':'Mute',mute)
  $('cc').setAttribute('aria-pressed',prefs.cc)
  tracks.forEach((a,i)=>{a.playbackRate=prefs.speed/book.speed;a.muted=prefs.mute||(i===1&&!prefs.sound)||(i===2&&!prefs.music)})
 }
+// Only let the child seek within the part already watched on their first viewing.
+function rememberPosition(){
+ if(mode==='film'&&!entry.seen)entry.watched=Math.max(entry.watched,voice.currentTime)
+}
 function bookmark(){
  if(view!=='watch'||!entry||mode==='loading')return
+ rememberPosition()
  entry.time=voice.ended?0:voice.currentTime;persist()
 }
 function pause(){bookmark();stop();controls()}
@@ -41,7 +50,7 @@ function tick(){
   if(!a.seeking&&!voice.seeking&&Math.abs(a.currentTime-voice.currentTime)>.1)a.currentTime=voice.currentTime
  }
  if(mode==='film'){
-  draw();if(performance.now()-lastStore>5000){bookmark();lastStore=performance.now()}
+  rememberPosition();draw();if(performance.now()-lastStore>5000){bookmark();lastStore=performance.now()}
  }else{
   if(voice.currentTime>=clueEnd){endClue();return}
   art.render(voice.currentTime,prefs.cc||prefs.mute,prefs.calm)
@@ -59,7 +68,8 @@ function play(t,clue=false){
 voice.onended=()=>{
  if(mode==='clue'){endClue();return}
  if(mode!=='film')return
- entry.seen=true;entry.time=0;persist();questions()
+ entry.seen=true;entry.time=0
+ questions()
 }
 function returnFilm(restart=false){
  stop();show('watch');$('screen').prepend(canvas)
@@ -70,15 +80,27 @@ function returnFilm(restart=false){
 canvas.onclick=()=>{if(view==='watch')toggle()}
 button('leave','shelf','Story shelf',shelf)
 button('startOver','again','Restart story',()=>play(0))
-button('options','options','Story settings',settings)
 button('cc','cc','Captions',()=>{prefs.cc=!prefs.cc;savePrefs();controls();draw()})
-button('quizBtn','quiz','Questions',()=>{if(art){bookmark();questions()}},true)
+button('quizBtn','quiz','Back to questions',()=>{if(canResumeQuiz()){bookmark();questions()}},true)
 button('full','full','Full screen',()=>document.fullscreenElement?document.exitFullscreen():$('main').requestFullscreen())
 $('full').hidden=!document.fullscreenEnabled
-$('seek').oninput=e=>{tracks.forEach(a=>a.currentTime=+e.target.value);draw();bookmark()}
+let messageTimer
+$('seek').oninput=e=>{
+ rememberPosition()
+ const target=+e.target.value
+ const allowed=entry.seen?target:Math.min(target,entry.watched)
+ if(target>allowed+.1){
+  $('message').textContent='Watch this part first.'
+  $('message').hidden=false
+  clearTimeout(messageTimer)
+  messageTimer=setTimeout(()=>{$('message').hidden=true},1800)
+ }
+ tracks.forEach(a=>a.currentTime=allowed)
+ draw();bookmark()
+}
 window.addEventListener('pagehide',bookmark)
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='film')pause();if(mode==='clue')endClue()}})
-document.addEventListener('keydown',e=>{if(view==='watch'&&e.code==='Space'&&!$('modal').open&&!e.target.closest('button,input')){e.preventDefault();toggle()}})
+document.addEventListener('keydown',e=>{if(view==='watch'&&e.code==='Space'&&!e.target.closest('button,input')){e.preventDefault();toggle()}})
 let q,item,n,clueEnd=0
 function shuffle(){
  const a=[0,1,2]
@@ -86,6 +108,8 @@ function shuffle(){
  return a
 }
 function questions(){
+ if(!entry.seen)return
+ $('message').hidden=true
  stop();show('quiz')
  round=currentSession(entry);n=round.index||0
  present()
@@ -212,11 +236,13 @@ async function loadStory(){
   location.replace('./')
   return
  }
+ document.body.dataset.paper=paperFor(rows.findIndex(row=>row.id===id))
  const base='stories/'+id+'/',source='../books/'+id+'/'
  const [episode,original]=await Promise.all([json('stories/'+id+'.json'),json(source+'book.json')])
  if(episode.id!==id||original.id!==id)throw Error('Story mismatch')
  book=episode
  entry=Stars.load()?.episodes?.[episodeKey(book)]||{seen:false,time:0}
+ entry.watched??=entry.time
  round=entry.round
  document.title=book.title+' – Story Time'
  $('gameTitle').textContent=book.title
@@ -259,7 +285,7 @@ async function loadStory(){
  $('seek').max=book.total
  $('loading').hidden=true
  show('watch');mode='idle';controls()
- if(round&&!round.finished)questions()
+ if(canResumeQuiz())questions()
  else{
   voice.currentTime=entry.time
   draw()
