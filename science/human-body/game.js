@@ -216,6 +216,7 @@
   $('startTitle').textContent = CH.title;
 
   const pacing = BodyPacing.create(coach, S, pulseChoices, idleClue);
+  const strip = BodyFeel.strip(S);
   function clearTimers() { pacing.stop(); clearTimeout(S.nextTimer); }
   // May the ladder offer a try at the next stage? (practice.js: not after two easy answers alone.)
   function previewRules() { STAGES.forEach((st) => { st.noJump = !BodyPractice.mayTry(st, ladder); }); }
@@ -232,6 +233,7 @@
   /* ---------- what comes next ---------- */
   function next() {
     clearTimers();
+    strip.clear();
     coach.hideBanner();
     if (round) { askRound(); return; }
     if (S.back) { comeBack(); return; }                 // the puzzle he was on when he asked Ollie to show one again
@@ -363,7 +365,9 @@
       endRound();
       const to = 'Now: ' + CH.title + '.';
       hisTurn(false); $('tip').textContent = to; BodyPacing.say(['Good.', to]);
-      S.nextTimer = setTimeout(() => { S.paused = false; next(); }, 2200);
+      strip.right('Good.');
+      S.go = () => { S.paused = false; next(); };
+      S.nextTimer = setTimeout(S.go, 5000);
     } });
     pacing.begin(it, { text: line, voice: ['Now you.', 'Touch your own ' + AT.BY[id].name + '.'] });
   }
@@ -600,6 +604,7 @@
     current = it; S.item = it; S.missed = false; S.misses = 0; S.solved = false; S.support = 'none'; S.picked = null;
     S.paused = false; S.demo = !!demo;
     $('sceneBtn').hidden = !!demo || !!copy || !sceneOf(it.stage);
+    document.body.classList.remove('is-answered');
     hisTurn(!demo);
     showOllie(!demo && !round && !['tap', 'card'].includes(W.wayOf(it.kind)));
     $('cards').innerHTML = ''; $('cards').className = 'cards';
@@ -699,7 +704,8 @@
     const g = document.createElementNS(NS, 'g');
     g.setAttribute('class', 'glow ' + (cls || ''));
     g.dataset.part = id;
-    g.innerHTML = A.shapeSvg(current.view, id, 'vector-effect="non-scaling-stroke"', side);
+    const ring = A.shapeSvg(current.view, id, 'vector-effect="non-scaling-stroke"', side);
+    g.innerHTML = '<g class="edge" transform="translate(0 ' + 4 / (svgEl().getScreenCTM()?.a || 1) + ')">' + ring + '</g>' + ring;   // a card ring with its cut edge below, like the keys
     layer('glows').appendChild(g);
     return g;
   }
@@ -862,7 +868,6 @@
   // A name can be dragged straight onto its dot (as well as tapped, then its dot tapped).
   function dragLabel(b, id) {
     let d = null;
-    const c0 = { small: 0 };
     b.addEventListener('pointerdown', (e) => { if (S.paused || S.solved || S.demo || current?.busy || b.disabled) return; d = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false }; b.setPointerCapture(e.pointerId); });   // held from the start: a quick flick leaves the card at once
     b.addEventListener('pointermove', (e) => {
       if (!d || e.pointerId !== d.id) return;
@@ -870,19 +875,19 @@
       if (!d.on) {
         if (Math.hypot(dx, dy) < 10) return;
         d.on = true; b.classList.add('is-dragging');
-        // a name in the hand is the size it will be on the picture, held where he took it
-        const q = b.getBoundingClientRect(), it = current, m = it.kind === 'label' && svgEl().getScreenCTM();
-        c0.small = m ? Math.min(1, 1.15 * it.tagW * m.a / q.width) : 0;
-        b.style.transformOrigin = (d.x - q.left) + 'px ' + (d.y - q.top) + 'px';
+        d.tag = current.kind === 'label' ? handTag(current, b) : null;
         if (S.picked !== id) { S.picked = null; pickLabel(id, b); }
       }
-      b.style.transform = 'translate(' + dx + 'px,' + dy + 'px)' + (c0.small ? ' scale(' + c0.small + ')' : '');
+      const over = overPlace(svgPoint(e));
+      if (d.tag) d.tag.to(over || [e.clientX, e.clientY], !!over);
+      else b.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
     });
     const drop = (e) => {
       if (!d || e.pointerId !== d.id) return;
-      const was = d.on; d = null;
+      const was = d.on; d.tag?.remove(); d = null;
       if (!was) return;
-      b.classList.remove('is-dragging'); b.style.transform = b.style.transformOrigin = '';
+      b.classList.remove('is-dragging', 'is-lifted'); b.style.transform = '';
+      overPlace(null);
       const noClick = (ev) => ev.stopImmediatePropagation();   // the drop is not also a tap on the name
       b.addEventListener('click', noClick, true);
       setTimeout(() => b.removeEventListener('click', noClick, true), 50);
@@ -899,6 +904,37 @@
     };
     b.addEventListener('pointerup', drop);
     b.addEventListener('pointercancel', drop);
+  }
+  // A name in the hand is a tag of the size of the empty places, so that it can be seen to fit. Its key stays behind, empty.
+  function handTag(it, b) {
+    const k = svgEl().getScreenCTM().a, el = document.createElement('div');
+    el.className = 'hand-tag'; el.textContent = b.textContent; el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = 'width:' + it.tagW * k + 'px;height:' + 48 * it.u * k + 'px;font-size:' + 27 * it.u * k + 'px';
+    document.body.appendChild(el); b.classList.add('is-lifted');
+    let was = false;
+    return {
+      to(at, held) {
+        el.classList.toggle('is-in', held); el.style.left = at[0] + 'px'; el.style.top = at[1] + 'px';
+        if (held && !was) BodyFeel.press();
+        was = held;
+      },
+      remove() { el.remove(); },
+    };
+  }
+  /* The empty place under the piece in his hand lights up, and draws a name into it: any place, right or not, so it gives
+     nothing away. The distances are those of BodyPractice.destination, so a name that is drawn in always counts when he
+     lets go. Gives back the middle of the place on the screen, when a name is in it. */
+  function overPlace(p) {
+    const it = current, m = svgEl().getScreenCTM(), names = it.kind === 'label';
+    const all = !p ? [] : it.labels.filter((l) => !it.placed[l.id]).map((l) => {
+      const pin = Math.hypot(l.at[0] - p.x, l.at[1] - p.y) * m.a;
+      if (!names) return { l, far: pin };
+      const [x, y] = P.slotAt(l, it.tagW), edge = m.a * Math.hypot(Math.max(0, Math.abs(x - p.x) - it.tagW / 2), Math.max(0, Math.abs(y - p.y) - 22 * it.u));
+      return { l, far: Math.min(pin, edge), at: edge <= 18 && [x * m.a + m.e, y * m.d + m.f] };
+    }).sort((a, b) => a.far - b.far);
+    const best = all[0] && all[0].far <= 18 && !(all[1] && all[1].far - all[0].far < 7) ? all[0] : null;
+    layer('marks').querySelectorAll('.slot, .dot').forEach((g) => g.classList.toggle('is-over', !!best && g.dataset.part === best.l.id));
+    return best && best.at;
   }
   function motorRetry(it, idle) {
     if (it.retryShown || (!idle && ++it.slips < 2)) return;
@@ -974,6 +1010,7 @@
       const id = choiceAt(it, p);
       if (!id) return;   // a tap on nothing we asked about: nothing happens
       if (!canTap('p' + id)) return;
+      BodyFeel.press();
       if (id === it.target) right({ x: p.x, y: p.y }); else wrongPart(id);
     } else if (it.kind === 'side') {
       const id = A.partAt(it.view, p.x, p.y, [it.target]);
@@ -1004,7 +1041,9 @@
   function right(at) {
     if (S.solved || (S.paused && !S.demo)) return;
     S.solved = true;
-    $('hearQuestion').hidden = true;
+    // the hand and the speaker leave their places empty, so that the question and the answers don't move
+    document.body.classList.toggle('is-answered', !S.demo);
+    if (S.demo) $('hearQuestion').hidden = true;
     $('sceneBtn').hidden = true;
     hisTurn(false); showOllie(false);
     pacing.stop();
@@ -1029,9 +1068,12 @@
     sound(S.copy ? 'tick' : 'right');
     const words = S.missed ? 'That\u2019s it.' : pick(['Well done!', 'That\u2019s it.', 'Yes!']);
     $('tip').textContent = (out && out.note) ? out.note : words;
+    // what it was, in his picture's words ("Yes!" and "My heel."), unless the question has its own sentence for it
+    if (['tap', 'name', 'job', 'jobTap', 'missing'].includes(it.kind) && AT.BY[it.target] && !(out && out.note)) $('tip').textContent = cap(AT.phrase(it.target)) + '.';
     const own = it.said || (gameOf(it) && gameOf(it).said && gameOf(it).said(it));
     if (it.kind === 'choose' && it.q.after) $('tip').textContent = it.q.after;
     if (own) $('tip').textContent = own;
+    strip.right(words);
     pacing.success(own || it.q?.after, words);
     coach.updatePanel();
     const advance = () => {
@@ -1040,7 +1082,9 @@
       else next();
     };
     const ended = Date.now();
-    S.nextTimer = setTimeout(advance, own ? 3000 : 2200);
+    // Next is there straight away; left alone, it moves on by itself
+    S.go = () => { if (!S.paused && current === it) { pacing.stop(); BodyPacing.hush(); next(); } };
+    S.nextTimer = setTimeout(advance, own ? 6000 : 5000);
   }
   function firstMiss(what) {
     if (S.missed) return;
@@ -1050,19 +1094,21 @@
     if (round) Stars.miss(CH.title + ': ' + st.skill, null, { band: st.band, mode: 'review', support: S.support, prompt: $('promptText').textContent, errorType: what });
     else if (!S.demo) Stars.miss(st.skill, null, coach.metaFor(it.stage, { support: S.support, step: S.plan.step, prompt: $('promptText').textContent, errorType: what }));
   }
+  // A miss: a soft sound, and the strip says to have another look (the clue that follows is written on it).
+  function slip() { sound('soft'); strip.miss(); }
   // A miss in one of the games: recorded the same way as every other.
   function missed(what, slot) {
     if (coach.guard) coach.guard.recordMiss(slot);
     firstMiss(what);
     S.misses++;
-    sound('soft');
+    slip();
   }
   // A wrong part: it greys out, a soft sound, then help that steps up.
   function wrongPart(id) {
     if (coach.guard) coach.guard.recordMiss('p' + id);
     firstMiss('chose ' + id);
     S.misses++;
-    sound('soft');
+    slip();
     const g = glowFor(id) || glow(id, 'choice');
     g.setAttribute('class', 'glow greyed');
     if (current.spec.n === 0) g.classList.add('fade');
@@ -1072,7 +1118,7 @@
     if (coach.guard) coach.guard.recordMiss('s' + side);
     firstMiss('chose ' + side);
     S.misses++;
-    sound('soft');
+    slip();
     const g = glow(current.target, 'greyed', side); if (g) g.setAttribute('class', 'glow greyed');
     helpAfterMiss();
   }
@@ -1082,7 +1128,7 @@
     if (coach.guard) coach.guard.recordMiss('c' + id);
     firstMiss('chose ' + id);
     S.misses++;
-    sound('soft');
+    slip();
     const b = cardFor(id); if (b) { b.classList.add('is-greyed'); b.disabled = true; wobble(b); }
     helpAfterMiss();
   }
@@ -1099,7 +1145,7 @@
     if (coach.guard) coach.guard.recordMiss('w' + g.dataset.part);
     firstMiss('chose label ' + g.dataset.part);
     S.misses++;
-    sound('soft');
+    slip();
     g.setAttribute('class', 'tag greyed');
     helpAfterMiss();
   }
@@ -1136,7 +1182,7 @@
     firstMiss(id + ' on ' + dotId);
     S.misses++;
     it.attempts[id] = (it.attempts[id] || 0) + 1;
-    sound('soft');
+    slip();
     if (btn) wobble(btn);
     const d = layer('marks').querySelector('.dot[data-part="' + dotId + '"]'); if (d) { d.classList.add('nope'); setTimeout(() => d.classList.remove('nope'), 900); }
     helpAfterMiss(id);
@@ -1171,7 +1217,7 @@
     if (coach.guard) coach.guard.recordMiss('o' + id);
     firstMiss('order: ' + id + ' at ' + (it.done + 1));
     S.misses++; it.stepMisses++;
-    sound('soft'); wobble(btn);
+    slip(); wobble(btn);
     const last = it.seq[it.done - 1], prev = it.done ? (AT.BY[last] && !(CH.OPTS && CH.OPTS[last]) ? AT.phrase(last) : optionInfo(last).word) : '';
     const th = it.spec.thing || 'food';
     if (it.stepMisses === 1) {
@@ -1206,13 +1252,14 @@
     const where = it.target && AT.BY[it.target] ? AT.whereIn(it.target, it.view) : '';
     if (it.kind === 'label' || it.kind === 'place') {
       const count = it.attempts[labelId];
-      if (count === 1) { $('tip').textContent = 'Try again.'; return; }
+      if (count === 1) return;
       if (count === 2) { tip(AT.whereIn(labelId, it.view)); return; }
       const dot = layer('marks').querySelector('.dot[data-part="' + labelId + '"]');
       dot?.classList.add('hint');
       if (count === 3) { tip('Look at the dot that glows.'); return; }
       S.support = 'assisted';
       it.busy = true;
+      strip.clear();
       const tok = coach.demo.token;
       helpHand(dot?.querySelector('.dot-mark') || dot).then(() => {
         if (it !== current || tok !== coach.demo.token || S.paused) return;
@@ -1279,6 +1326,7 @@
   }
   // After 3 misses it is done for him, and play carries on (recorded as help).
   function showAnswer() {
+    strip.clear();
     S.support = 'assisted';
     const it = current;
     const cardId = answerId(it);
@@ -1333,7 +1381,7 @@
     else if (it.kind === 'tap' && AT.BY[it.target] && !it.ask) { nameTag(it, AT.BY[it.target].name, 'placed'); return; }
     else if (it.kind !== 'name') return;
     const g = layer('marks').querySelector('.tag.gap'); if (!g) return;
-    const fill = () => { g.querySelector('text').textContent = AT.BY[it.target].name; g.setAttribute('class', 'tag set'); };
+    const fill = () => { g.querySelector('text').textContent = AT.BY[it.target].name; g.setAttribute('class', 'tag set'); sound('tick'); };
     if (motionOK()) P.glide(cardFor(it.target), g.querySelector('.tag-box')).then(fill); else fill();
   }
   const motionOK = () => document.documentElement.dataset.calm !== '1' && document.body.dataset.calm !== 'true' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -1351,7 +1399,7 @@
         o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + len + 0.05);
       };
       if (kind === 'soft') tone(233, 0, 0.25, 0.05, 'triangle');
-      else if (kind === 'tick') tone(660, 0, 0.1, 0.05);
+      else if (kind === 'tick') BodyFeel.snap();
       // 'right': the hub's star chimes (kit/stars.js), so nothing of our own
     } catch (e) { /* no sound: carry on */ }
   }

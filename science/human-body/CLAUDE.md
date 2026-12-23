@@ -16,6 +16,12 @@ How `science/human-body.html` and this directory work, and why. The hub's ladder
 - `watch.js`: Ollie shows each WAY of answering once (tap, pick a card, put names on…), the first time it comes up, inside the scene if there is one. The ways he has met are kept with the program (`ways`). His first go is Ollie's example again: no star, no record. A tap on Ollie in the corner shows one again, then the same puzzle comes back.
 - Help steps up: a clue, then a glow, then the paper hand does it with him.
 
+## Pressing and answering (Kas, 23 Dec 2026)
+
+- 🔒 Answers and buttons are thick sand or sage keys that go down with a small knock; never a different colour for each answer. A dragged piece clicks into a place cut into the page. A part to choose on the picture has a raised card ring.
+- 🔒 How it went is on the strip along the bottom: yellow, "Have another look." and a clue with **Try again**; green, a tick and **Next**. Its place is always kept free. He may press another answer without pressing Try again, and it moves on by itself after five seconds.
+- `feel.js` has the sounds and the strip; `#tip` sits on the strip, so anything written there shows on it. The looks are at the end of `paper.css`.
+
 ## Fair answers
 
 - `choiceAt` in `game.js`: a tap just beside the right part counts, a tap just over its edge asks him to tap again, and only a clear tap on another part is a miss. Empty, cancelled and too-close drops are neutral. `kit/guard.js` holds back rushed taps.

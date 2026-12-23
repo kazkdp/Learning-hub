@@ -90,7 +90,6 @@ body::after {
 .answer-card.is-used::after { content: ""; position: absolute; inset: 3px; border: 2px dashed #D3C5AB; border-radius: 10px; }
 .answer-card.is-flying { z-index: 180; pointer-events: none; min-height: 0; box-shadow: var(--lift-2); transition: none; }
 .answer-card .card-pic .crop-svg { background: none; }
-@media (hover: hover) { .answer-card.lh-btn:not([disabled]):not(.is-picked):hover { transform: translateY(-2px); box-shadow: var(--lift-2); background: var(--card); } }
 
 /* ---------- names on the body ---------- */
 .tag-box { fill: var(--card); stroke: var(--card-edge); stroke-width: 1.2; }
@@ -248,7 +247,6 @@ body[data-calm="true"] .th-turn .turn-mark img { animation: none; }
 .answer-card.has-pic.is-used::after { content: none; }
 .answer-card.has-pic.is-used > .card-pic { visibility: visible; opacity: .13; }
 .answer-card.has-pic.is-used > .card-pic > * { filter: brightness(0); }
-@media (hover: hover) { .answer-card.has-pic.lh-btn:not([disabled]):not(.is-picked):hover { background: none; box-shadow: none; } .answer-card.has-pic:not([disabled]):hover :is(.paper-pic, .crop-svg) { transform: scale(1.06); } }
 /* a small close-up (a mouth, an ear) is die-cut into an oval with a thin paper edge */
 .paper-pic.is-die, .answer-card .crop-svg:not(.tall) { border-radius: 50%; border: 4px solid #FAF3E4; box-sizing: border-box; background: var(--page); }
 .paper-pic.is-die { aspect-ratio: 1; }
@@ -343,3 +341,124 @@ body[data-calm="true"] .gap-goes { animation: none; }
 /* the ring where Ollie presses stays under his fingertip as it grows */
 .turn-ring.is-on { animation-name: ringHere; }
 @keyframes ringHere { 0% { opacity: .95; width: 26px; height: 26px; margin: -13px 0 0 -13px; } 100% { opacity: 0; width: 82px; height: 82px; margin: -41px 0 0 -41px; } }
+
+/* ---------- keys, places and the strip (Kas, 23 Dec 2026; the sounds and the strip's words are in feel.js) ----------
+   Everything he presses is a thick key: it stands up from the page, goes down under his finger, and stays down once used.
+   A place to put something is cut into the page, and a piece dropped there clicks in and sits flat. */
+:root {
+  --key: inset 0 2px 0 rgba(255, 253, 244, .7), 0 7px 0 var(--card-edge), 4px 17px 16px -3px rgba(74, 52, 28, .36);
+  --key-down: inset 0 2px 0 rgba(255, 253, 244, .35), 0 1px 0 var(--card-edge), 1px 3px 4px rgba(74, 52, 28, .3);
+  --key-used: inset 2px 4px 6px rgba(74, 52, 28, .24);
+}
+.answer-card:not(.has-pic).lh-btn, .big-btn.lh-btn, #turnBtn, .carry-on { box-shadow: var(--key); transition: transform .08s, box-shadow .08s; }
+.answer-card:not(.has-pic).lh-btn { border-radius: 12px; margin-bottom: 7px; padding-left: 24px; padding-right: 24px; }
+.answer-card:not(.has-pic)::before { content: none; }
+.answer-card:not(.has-pic).lh-btn:not([disabled]):not(.is-picked):not(.is-right):hover { transform: none; box-shadow: var(--key); background-color: #F3E4C6; }
+.carry-on:hover { transform: none; }
+.answer-card:not(.has-pic).lh-btn:not([disabled]):not(.is-dragging):active, .big-btn.lh-btn:active, #turnBtn:active, .carry-on:active {
+  transform: translateY(6px); box-shadow: var(--key-down); }
+.answer-card:not(.has-pic).is-right.lh-btn { transform: translateY(6px); background-color: #2E7D50; color: #fff; --card-edge: #1D5636; box-shadow: var(--key-down); opacity: 1; }
+.answer-card:not(.has-pic).is-right .order-no { color: #1D5636; background: #FFF8E8; }
+.answer-card:not(.has-pic).is-greyed.lh-btn { opacity: 1; color: #837866; background-color: #E6DCC8; box-shadow: var(--key-used); }
+.answer-card:not(.has-pic).is-hint.lh-btn { box-shadow: var(--key), 0 0 0 5px var(--amber); }
+.answer-card:not(.has-pic).is-picked.lh-btn { transform: translateY(-3px); box-shadow: var(--lift-2), 0 0 0 3px var(--blue); }
+.answer-card:not(.has-pic).is-dragging.lh-btn { box-shadow: var(--lift-2); }
+.answer-card:not(.has-pic).is-used.lh-btn { background: #E9DFCA !important; box-shadow: var(--key-used); }   /* its own empty place in the row */
+.answer-card:not(.has-pic).is-used::after { content: none; }
+
+/* a picture is on a key too */
+.cards:has(> .has-pic) { background: none; box-shadow: none; padding: 0; gap: 14px; }
+.answer-card.has-pic.lh-btn { background: var(--card) url("paper-linen.webp") 0 0 / 256px; border-radius: 14px; box-shadow: var(--key); margin-bottom: 7px; font-weight: 600; transition: transform .08s, box-shadow .08s; }
+.answer-card.has-pic.lh-btn:not([disabled]):not(.is-picked):not(.is-right):hover { background: #F3E4C6 url("paper-linen.webp") 0 0 / 256px; box-shadow: var(--key); transform: none; }
+.answer-card.has-pic:not([disabled]):hover :is(.paper-pic, .crop-svg) { transform: none; }
+.answer-card.has-pic.lh-btn:not([disabled]):not(.is-dragging):active { transform: translateY(6px); box-shadow: var(--key-down); }
+.answer-card.has-pic.lh-btn.is-picked { background: var(--card) url("paper-linen.webp") 0 0 / 256px; transform: translateY(-3px); box-shadow: var(--lift-2), 0 0 0 3px var(--blue); }
+.answer-card.has-pic.lh-btn.is-dragging { background: none; box-shadow: none; }                              /* only the piece is in his hand */
+.answer-card.has-pic.lh-btn.is-right { transform: translateY(6px); background: #2E7D50 url("paper-linen.webp") 0 0 / 256px; color: #fff; --card-edge: #1D5636; box-shadow: var(--key-down); opacity: 1; }
+.answer-card.has-pic.lh-btn.is-hint { background: var(--card) url("paper-linen.webp") 0 0 / 256px; box-shadow: var(--key), 0 0 0 5px var(--amber); }
+.answer-card.has-pic.is-greyed.lh-btn { opacity: 1; color: #837866; background: #E6DCC8; box-shadow: var(--key-used); }
+.answer-card.has-pic.is-greyed .card-pic { opacity: .4; }
+.answer-card.has-pic.is-used.lh-btn { background: #E9DFCA; box-shadow: var(--key-used); }
+.order-no { font-weight: 600; }
+
+.answer-card:not(.has-pic):has(.order-no) { flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; }
+.answer-card:not(.has-pic).lh-btn { justify-content: center; }
+body.is-answered .prompt .turn-mark { display: block; opacity: .3; }
+body.is-answered #hearQuestion { opacity: .3; pointer-events: none; }
+
+/* parts to choose on the picture: a raised card ring round each */
+.glow.choice > * { stroke: #FFFBF0; stroke-width: 5; stroke-dasharray: none; stroke-linejoin: round; }
+.glow.choice > .edge { stroke: #A98852; stroke-width: 6; }
+.glow:not(.choice) > .edge { display: none; }
+
+/* small buttons */
+.scene-btn { min-height: 48px; padding: 0 18px 0 12px; border-radius: 10px; color: var(--ink); background: var(--card) url("paper-linen.webp") 0 0 / 256px; box-shadow: inset 0 2px 0 rgba(255, 253, 244, .7), 0 5px 0 var(--card-edge), 3px 10px 10px -2px rgba(74, 52, 28, .3); transition: transform .08s, box-shadow .08s; }
+.scene-btn::before { width: 26px; height: 26px; background-color: transparent; box-shadow: none; }
+.scene-btn:active { transform: translateY(4px); box-shadow: var(--key-down); }
+
+/* places cut into the page */
+.slot-box { fill: #E6DAC0; stroke: #B09F85; }
+.marks:has(.dot.ready) .slot-box { fill: #E6DAC0; }
+.slot.is-over .slot-box { fill: #F9F0DC; stroke: var(--blue); stroke-width: 4; stroke-dasharray: none; }
+.dot.is-over .dot-halo { fill: rgba(59, 118, 184, .42); }
+/* a name in his hand: the tag itself, the size of its place; over a place it is drawn in */
+.hand-tag { position: fixed; z-index: 180; pointer-events: none; transform: translate(-50%, -70%) scale(1.12) rotate(-2deg); display: grid; place-items: center; box-sizing: border-box; border-radius: 6px;
+  font: 600 20px/1 var(--read); color: var(--ink); background: var(--card) url("paper-linen.webp") 0 0 / 256px; box-shadow: var(--lift-2); transition: transform .1s; }
+.hand-tag.is-in { transform: translate(-50%, -50%); box-shadow: 0 2px 0 var(--card-edge), 1px 5px 6px rgba(74, 52, 28, .32); }
+.answer-card.is-lifted.lh-btn { transform: none !important; background: #E9DFCA !important; box-shadow: var(--key-used) !important; }
+.answer-card.is-lifted > * { visibility: hidden; }
+.tag.placed .tag-card, .tag.set .tag-card { filter: drop-shadow(0 1px .8px rgba(74, 52, 28, .4)); }          /* it is in, so it lies flat */
+.tag.placed .tag-card { animation: clickIn .24s cubic-bezier(.4, 0, .6, 1) both; }
+.mat-piece, .gap-hole.is-full .paper-pic { animation: clickIn .24s cubic-bezier(.4, 0, .6, 1); }
+@keyframes clickIn { 0% { transform: translateY(-9px) scale(1.16); } 62% { transform: translateY(1px) scale(.95); } 100% { transform: none; } }
+
+/* the strip: how it went. Its place at the bottom is kept free, so it never covers the picture or an answer. */
+.app-shell { --strip: 92px; }
+.strip { position: fixed; left: 0; right: 0; bottom: 0; z-index: 140; min-height: calc(var(--strip) + 8px); box-sizing: border-box; display: flex; align-items: center; gap: 22px;
+  padding: 12px max(24px, calc((100vw - 1276px) / 2)) 14px; background: #F3D48C url("paper-linen.webp") 0 0 / 256px; color: var(--ink); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .5), 0 -8px 22px rgba(74, 52, 28, .24); }
+.strip[hidden], body.is-home .strip, body.is-watching .strip { display: none; }
+.strip.is-yes { background-color: #2E7D50; color: #fff; box-shadow: inset 0 3px 0 rgba(255, 255, 255, .25), 0 -8px 22px rgba(74, 52, 28, .24); }
+.strip.is-clue { background-color: var(--card); }
+.strip p { margin: 0; flex: 1; min-width: 0; line-height: 1.25; }
+.strip b { display: block; font-size: 1.55rem; font-weight: 600; }
+.strip b:empty { display: none; }
+.strip #tip { color: inherit; font-size: 1.25rem; font-weight: 500; text-align: left; }
+.strip b:empty + #tip { font-size: 1.45rem; font-weight: 600; }
+.strip-mark { flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #B97708; box-shadow: 0 0 0 4px var(--cream), 2px 6px 8px rgba(30, 40, 20, .35); }
+.strip-mark img { height: 42px; }
+.strip-mark svg { display: none; width: 36px; fill: none; stroke: #2E7D50; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.strip.is-yes .strip-mark { background: var(--cream); }
+.strip.is-yes .strip-mark img { display: none; }
+.strip.is-yes .strip-mark svg { display: block; }
+#stripBtn.big-btn { flex: none; min-height: 58px; padding: 0 32px; margin: 0 0 6px; font-size: 1.25rem; background-color: #4A3B1E; --card-edge: #2B210D; }
+.strip.is-yes #stripBtn.big-btn { background-color: #FFF8E8; color: #1D5636; --card-edge: #C3D6C7; }
+#stripBtn[hidden] { display: none; }
+.tip-row { min-height: 0; padding: 0; }
+@media (min-aspect-ratio: 5/4) {
+  .app-shell, .app-shell.no-cards { padding-bottom: 8px; grid-template-rows: minmax(0, 6%) min-content min-content minmax(0, 1fr) var(--strip); grid-template-areas: "figure ." "figure prompt" "figure cards" "figure ." "tip tip"; row-gap: 14px; }
+  .tip-row { flex-direction: row; align-items: center; justify-content: flex-end; gap: 16px; padding: 0; }
+}
+@media (max-aspect-ratio: 5/4) {
+  .app-shell { padding-bottom: 6px; grid-template-rows: auto minmax(150px, 1fr) auto var(--strip); }
+  .tip-row { min-height: 0; }
+}
+@media (max-width: 640px) {
+  .strip { gap: 14px; padding: 10px 14px 12px; }
+  .strip-mark { width: 44px; height: 44px; }
+  .strip-mark img { height: 32px; } .strip-mark svg { width: 28px; }
+  .strip b { font-size: 1.02rem; } .strip #tip, .strip b:empty + #tip { font-size: .96rem; }
+  #stripBtn.big-btn { padding: 0 18px; min-height: 52px; font-size: 1.08rem; min-width: 0; }
+  .answer-card:not(.has-pic).lh-btn { padding-left: 16px; padding-right: 16px; }
+}
+@media (max-height: 460px) and (min-aspect-ratio: 5/4) {
+  .app-shell, .app-shell.no-cards { --strip: 54px; grid-template-rows: auto auto minmax(0, 1fr) var(--strip); grid-template-areas: "figure prompt" "figure cards" "figure ." "tip tip"; row-gap: 8px; padding-bottom: 4px; }
+  .strip { min-height: 60px; padding: 4px 16px 6px; gap: 14px; }
+  .strip-mark { width: 38px; height: 38px; } .strip-mark img { height: 28px; } .strip-mark svg { width: 24px; }
+  .strip p { display: flex; align-items: baseline; gap: 10px; }
+  .strip b { font-size: 1.1rem; } .strip #tip, .strip b:empty + #tip { font-size: 1rem; }
+  #stripBtn.big-btn { min-height: 44px; padding: 0 20px; font-size: 1rem; }
+  .cards .answer-card.lh-btn, .cards.is-long .answer-card.lh-btn { padding: 4px 12px; margin-bottom: 5px; }
+  .cards .answer-card.has-pic.lh-btn { justify-content: center; }
+}
+body[data-calm="true"] :is(.mat-piece, .gap-hole.is-full .paper-pic, .tag.placed .tag-card) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .mat-piece, .gap-hole.is-full .paper-pic, .tag.placed .tag-card { animation: none !important; } }

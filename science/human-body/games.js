@@ -229,8 +229,9 @@
           G.evidence(it, it.answers[z], id === it.answers[z]);
           if (id === it.answers[z]) {
             fill(it, id, +z);
+            G.sound('tick');
             if (it.filled === it.answers.length) { G.right(); return; }
-            G.sound('tick'); $('tip').textContent = 'Now the other gap.'; it.now = 0;
+            $('tip').textContent = 'Now the other gap.'; it.now = 0;
             G.fig().querySelectorAll('.is-hint').forEach((e) => e.classList.remove('is-hint'));
             G.pacing.phase('Now the other gap.');
             return;

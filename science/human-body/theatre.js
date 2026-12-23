@@ -890,6 +890,7 @@
       async function place() {
         if (done || placing || !live(my)) return;
         placing = true;
+        window.BodyFeel?.snap();
         if (window.Kit && Kit.chime) Kit.chime();
         await o.placed();
         finish(live(my));

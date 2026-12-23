@@ -38,6 +38,11 @@ async function run(browser, width, height, touch) {
     return { stage: ladder.stage, step: ladder.step, top: ladder.state.topCount, solved: S.solved, support: S.support, misses: S.misses,
       placed: Object.keys(current.placed || {}), labels: current.labels?.map(x => x.id), kind: current.kind, said: window.lines, plan: S.plan };
   });
+  // Next, on the green strip (which slides in on the compositor's own time)
+  const goOn = async () => {
+    await page.locator('#strip').evaluate(el => Promise.allSettled(el.getAnimations().map(a => a.finished)));
+    await click('#stripBtn'); await wait(900);
+  };
   const start = async (stage, step) => {
     await page.goto(url + '?ch=outside');
     await known(page);
@@ -86,13 +91,13 @@ async function run(browser, width, height, touch) {
     for (const id of ids.slice(1)) { await wait(3000); await answer(id); }
     a = await state();
     assert.equal(a.misses, 0); assert(a.solved); assert.equal(a.support, 'none'); assert.equal(a.top, 1);
-    await wait(3200);
+    await goOn();
     a = await state();
     assert.equal(a.labels.length, 6); assert.equal(new Set([...ids, ...a.labels]).size, 11);
     assert.equal(a.said.filter(t => t === 'Put the names on the picture.').length, 1);
     for (const id of a.labels) { await wait(2000); await answer(id); }
     assert.equal((await state()).top, 2);
-    await wait(3200);
+    await goOn();
     a = await state(); assert.equal(a.labels.length, 2);
     for (const id of a.labels) { await wait(1600); await answer(id); }
     assert.equal((await state()).top, 3);
@@ -103,7 +108,7 @@ async function run(browser, width, height, touch) {
     a = await state();
     assert.equal(a.step, 2); assert.equal(a.top, 3); assert(a.plan.warm);
     for (const id of a.labels) { await wait(1500); await answer(id); }
-    await wait(3100);
+    await goOn();
     a = await state(); assert.equal(a.top, 3); assert.equal(a.kind, 'name');
     await click(card(await evaluate(() => myBodyGame.current.target)));
     assert.equal((await state()).top, 4);
@@ -139,7 +144,7 @@ async function run(browser, width, height, touch) {
     await click(card(await evaluate(() => myBodyGame.current.choices.find(x => x !== myBodyGame.current.target))));
     await wait(1100);
     await click(card(await evaluate(() => myBodyGame.current.target)));
-    await wait(3200);
+    await goOn();
     a = await state();
     assert(a.plan.returning); assert.equal(a.plan.stage, 2); assert.equal(a.step, 1);
     assert.equal(await evaluate(() => myBodyGame.ladder.state.sinceReview), 4);
@@ -167,7 +172,7 @@ async function run(browser, width, height, touch) {
     await click('#hearQuestion'); assert.equal((await state()).said.length, 2 + words.length);
     await click(card(await evaluate(() => myBodyGame.current.target)));
     assert.equal((await state()).solved, true);
-    await wait(3200);
+    await goOn();
     await evaluate(() => { window.lines = []; Kit.setting('readAloud', false); });
     await wait(12000);
     assert.equal((await state()).said.length, 0);
