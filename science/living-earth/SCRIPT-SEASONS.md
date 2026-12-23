@@ -31,7 +31,10 @@ The tree still teaches each season first. Then he meets the same season in a **g
 - A **garden card** is the garden with its things in it. Each thing is at least a quarter of the card's width.
 - Don't add raincoats, wellies, umbrellas or ice lollies. They aren't only for one season.
 
-**Meet it first.** Some children have already passed stages 6 and 8, so they won't see the new scenes. The first time a thing or a garden is about to be used in a question, and he has never seen it in a scene, show it first: it glides in, its line below is said once, and then the question comes. Keep a list of what he has met in the game's own save. Use at most two in a row.
+**Meet it first.** Some children have already passed stages 6 and 8, so they won't see the new scenes. The first time a thing or a garden is about to be used in a question, and he has never seen it in a scene, show it first: it glides in, its line below is said once, and then the question comes. Keep a list of what he has met in the game's own save. At most two introductions before one question, and never ask with a garden he hasn't met. So:
+
+- **A whole garden is one introduction:** it opens, "This is the garden in summer.", then one line about its main clue (daffodils, paddling pool, conkers or frost). Its other things get their own introduction only when a question is about them.
+- **More than two gardens still unmet?** Introduce two, the right answer first. If the question has a tree version, ask that this time. If it only has gardens, ask it with just the gardens he has met, never fewer than two. Introduce the rest before later questions. Once he has met all the gardens in a question, ask it in full.
 
 | Thing | Line |
 |---|---|
