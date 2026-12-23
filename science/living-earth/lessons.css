@@ -1,0 +1,41 @@
+#world { isolation:isolate }
+#world.muted { opacity:.24 }
+#desk { inset:0; pointer-events:none; display:flex; align-items:center; justify-content:space-evenly; z-index:4 }
+#desk button, #desk .loose { pointer-events:auto }
+#labels { z-index:5 }
+.sea-edge { position:absolute; inset:0; clip-path:inset(0 0 43.65234375% 0) }
+#layers .night { z-index:4 }
+#layers .piece:is([data-part=moon],[data-part^=star-]) { z-index:5 }
+#layers:has(.night) .hit:is(.is-hint,.is-right) { z-index:6; pointer-events:none }
+.night { position:absolute; inset:0; background:rgb(70,84,140); mix-blend-mode:multiply; pointer-events:none }
+.piece[data-part^=star-] img { filter:drop-shadow(1px 1px 1px #32374e88) }
+.hit[data-key=stars] { border-radius:50% }
+.hit[data-key=stars]:is(.is-right,.is-hint) { outline-offset:-10px; box-shadow:none }
+.piece[data-part=veil] { background:rgb(248 245 233 / .57) }
+.piece[data-part=outline] path { fill:none; stroke:var(--paper-pencil); stroke-width:4; stroke-dasharray:7 4 }
+.piece[data-part=time] { border-radius:12px; background:var(--paper-card); box-shadow:var(--paper-lift) }
+.piece[data-part=time] .sun.token { position:absolute; width:17%; top:50%; left:100%; translate:-50% -50% }
+#desk.pictures { padding:4%; gap:5% }
+.pictures .pp-card { position:relative; width:46%; height:80%; padding:0 }
+.pictures .pp-card > img { position:absolute; width:86%; height:86%; inset:7%; object-fit:contain }
+.pictures.landscapes .pp-card { height:auto; aspect-ratio:1.4 }
+.mini { position:absolute; inset:5%; display:block; overflow:hidden; border-radius:6px; isolation:isolate }
+.mini-world { position:absolute; aspect-ratio:3/2 }
+.mini .piece[data-part=boat] img { width:127%; left:-13.5% }
+#piece { width:50%; height:68% }
+#piece .token { width:100%; height:100%; max-height:none }
+#answers.bins { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-flow:row }
+.bins button { display:grid; place-items:center; gap:12px; border:0; cursor:pointer; font:inherit }
+.bins button.is-off { opacity:.4 }
+#answers.bins .pp-card { min-height:0; width:100%; font-size:clamp(20px,2vw,27px); padding:8px 4px }
+.slot { width:100%; height:clamp(68px,16vh,160px) }
+.slot .token { width:100%; height:100%; max-height:none }
+.path, .arrow { stroke:var(--paper-pencil); stroke-width:10; fill:none; stroke-linecap:round; stroke-linejoin:round }
+.path { stroke-dasharray:1 24 }
+.hole { width:25%; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; z-index:1 }
+.hole img { width:76%; height:76%; object-fit:contain }
+.hole.next { outline:4px solid var(--paper-pick); outline-offset:3px }
+@media (max-height:540px) and (orientation:landscape) {
+  .bins button { padding:6px }
+  .slot { height:60px }
+}

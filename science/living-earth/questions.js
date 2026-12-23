@@ -5,15 +5,15 @@ const Weather = (() => {
   const STAGE_LIST = [
     { id: 'sun-cloud-rain', name: 'Sun, cloud, rain', skill: 'Finding the weather',
       line: 'Find the Sun, the cloud and the rain.', band: 'eyfs',
-      steps: steps('2 things stay bright, far apart', '3 things stay bright', 'The whole picture') },
+      parts:9, steps:steps('2 things stay bright, far apart', '3 things stay bright', 'The whole picture') },
     { id: 'wind-snow', name: 'Wind and snow', skill: 'Making the weather',
       line: 'Now you make the weather.', noJump: true, band: 'eyfs',
-      steps: steps('2 to choose from', '3 to choose from', 'The whole picture, and 4 pieces') },
+      parts:11, skills: {find:"Finding the weather"}, steps:steps('2 to choose from', '3 to choose from', 'The whole picture, and 4 pieces') },
     { id: 'weather-words', name: 'What is the weather?', skill: 'Weather words',
       line: 'Say what the weather is like.', noJump: true, band: 'eyfs',
-      steps: steps('2 words, read out straight away', '3 words, read out after a pause',
+      parts:7, steps:steps('2 words, read out straight away', '3 words, read out after a pause',
         '3 words, in the hill and sea places') }
-  ];
+  ].concat(Lessons.stages);
 
   const find = (id, answer, line, tip, shown, yes) => ({ id, kind: 'find', answer, line, tip, shown, yes });
   const first = [
@@ -105,6 +105,15 @@ const Weather = (() => {
   }
 
   function question({ stage, step = 0 }, fixed = false, example = false) {
+    if (stage > 3) {
+      const q = Lessons.question(stage, step, fixed, example, history, counts, shuffle);
+      if (!example) {
+        const { id, place, answer, kind } = q;
+        history = [...history.slice(-3), { id, place, answer, kind, slot:q.choices.indexOf(answer) }];
+        counts[id] = (counts[id] || 0) + 1;
+      }
+      return q;
+    }
     const task = example ? examples[stage - 1] : fixed ? opening[stage - 1] : choose(stage, step);
     const q = { place: 'world', ...task, example, step, stage, alternate: !example && !fixed && Math.random() < .5 };
     const { answer, place, kind } = q;

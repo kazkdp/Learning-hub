@@ -13,7 +13,7 @@
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   const answer = key => $('answers').querySelector('[data-key="' + key + '"]');
   const voiceOn = () => Kit.setting('readAloud') !== false;
-  let current, reading = 0, idle, round = 0, drag, bias = false;
+  let current, reading = 0, idle, round = 0, bias = false;
 
   function say(text, minimum = 0) {
     if (!voiceOn()) return wait(minimum);
@@ -41,8 +41,9 @@
     $('pin').style.visibility = '';
     $('feedback').textContent = '';
     Earth.tag();
+    Seasons.reset();
     document.querySelectorAll('.flying').forEach(el => el.remove());
-    drag = null;
+    resetDrag();
   }
   function card(content) {
     $('cover').hidden = false;
@@ -154,19 +155,20 @@
     const again = plan.card === 'again';
     if (!again) {
       card(`<h2>✨ New kind of puzzle!</h2><strong>${stage.name}</strong><p>${stage.line}</p>
-        <p>Stage ${n} of 3. Watch me do the first one.</p>`);
+        <p>Stage ${n} of ${ladder.top}. Watch me do the first one.</p>`);
       await say(stage.line, 3400);
       if (token !== round) return;
     }
     show.run({
-      again, parts:[9,11,7][n-1],
+      again, parts:stage.parts,
       set() {
         $('cover').hidden = true;
         $('hear').hidden = true;
-        Earth.view('world', true);
+        Earth.view(q.place, true);
         Earth.paint('still', { instant:true });
+        if (n > 3) prepareScene(q);
       },
-      act: s => scene(s, q),
+      act: s => scene(s, q, {side,answer,make,pin,lift}),
       yours() {
         if (token !== round) return;
         clear();
@@ -175,106 +177,19 @@
     });
   }
 
-  async function scene(s, q) {
-    // Leave the line on its card long enough even on a device without speech.
-    async function beat(text, duration = 3050, motion) {
-      $('ask').hidden = false;
-      if (q.stage === 3 && $('answers').children.length === 2) {
-        $('feedback').textContent = text;
-      } else $('line').textContent = text;
-      await Promise.all([s.tell(text), s.wait(duration), motion?.()]);
-      s.bead();
-    }
-    const paint = Earth.paint, slide = Earth.slide, tag = Earth.tag;
-    if (q.stage === 1) {
-      await beat('This is a world made of paper.');
-      paint('sunny');
-      await beat('This is the Sun.', 3100, async () => { await slide('sun'); tag('sun'); });
-      tag();
-      await beat('It is sunny.');
-      paint('sun-cloud');
-      await beat('This is a cloud.', 3200, async () => { await slide('cloud'); tag('cloud'); });
-      paint('sun-rain');
-      tag('rain');
-      await beat('This is rain.');
-      tag();
-      const cloud = Earth.part('cloud');
-      if (!Paper.calm()) cloud.animate([{top:cloud.style.top},{top:'16.5%'}], {duration:1050,fill:'forwards'});
-      await beat('The rain falls from the cloud.', 3800);
-      paint('sun-cloud');
-      await s.wait(1300);
-      s.bead();
-      await beat('I tap the cloud.', 2400, () => s.tap(Earth.part('cloud')));
-      paint('sun-rain');
-      await beat('Now it rains.', 3000);
-      paint('sun-cloud');
-    } else if (q.stage === 2) {
-      await beat('Everything is still.', 3450);
-      await slide('wind');
-      Earth.fadeWind();
-      await s.wait(600);
-      paint('still', {wind:['tree']});
-      await beat('Now it is windy.', 3400);
-      tag('tree');
-      await beat('The wind moves the tree.', 3700);
-      paint('still', {wind:['tree','washing']});
-      tag('tree','washing');
-      await beat('It moves the washing.', 3650);
-      paint('windy');
-      tag('tree','washing','boat');
-      await beat('It moves the boat.', 3650);
-      paint(); tag();
-      await beat('Now everything is still.', 3750);
-      paint('overcast');
-      await slide('cloud-a');
-      paint('snowy');
-      tag('snow');
-      await beat('This is snow.', 4100);
-      await beat('Snow is white. Snow is cold.', 4300);
-      tag();
-      Earth.part('snow').remove();
-      await slide('cloud-a', true);
-      paint();
-      side(q);
-      await beat('I want to make it snow.', 3400);
-      await beat('I put the snow cloud in the sky.', 4000, async () => {
-        await s.go(answer('snow'), {low:.5});
-        await make('snow', null, s);
-      });
-      await beat('Now it snows.', 3000);
-    } else {
-      for (const word of ['sunny','cloudy','rainy','windy','snowy']) {
-        if (word === 'cloudy') await slide('sun', true);
-        if (word === 'rainy') await Promise.all([slide('cloud-a', true), slide('cloud-b', true)]);
-        if (word === 'windy') { Earth.part('rain').remove(); await slide('cloud', true); }
-        if (word === 'snowy') {
-          paint('overcast');
-          await slide('cloud-a');
-        }
-        paint(word);
-        $('answers').innerHTML = `<div class="pp-card">${word}</div>`;
-        await beat('It is ' + word + '.', 4050, () => {
-          if (word === 'sunny') return slide('sun');
-          if (word === 'cloudy') return Promise.all(['cloud-a','cloud','cloud-b'].map(key => slide(key)));
-        });
-      }
-      paint('rainy');
-      side(q);
-      await beat('Drops are falling.', 3850);
-      await beat('I pick rainy.', 3700, async () => { await s.tap(answer('rainy')); await pin('rainy'); });
-    }
-  }
-
   async function play(plan, example = false, fixed = false) {
     const token = round;
     const q = Weather.question(plan, fixed, example);
     Earth.paint('still', { instant:true });
     await Earth.view(q.place);
     if (token !== round) return;
-    const finding = q.kind === 'find';
-    Earth.paint(q.weather, { alternate:q.alternate, bright:finding && q.step < 2 ? q.choices : null });
-    if (finding) Earth.targets(q);
-    side(q);
+    if (q.stage > 3) Boards.draw(q);
+    else {
+      const finding = q.kind === 'find';
+      Earth.paint(q.weather, { alternate:q.alternate, bright:finding && q.step < 2 ? q.choices : null });
+      if (finding) Earth.targets(q);
+      side(q);
+    }
     if (example) await wait(1100); // curtains
     if (token !== round) return;
     current = { q, plan, missed:new Set(), prompted:false, busy:false };
@@ -304,8 +219,8 @@
   async function read(repeat = false, promptOnly = false) {
     const seq = ++reading, { q } = current;
     await say(q.line);
-    if (q.kind !== 'word' || promptOnly || seq !== reading) return;
-    if (q.step && !repeat) await wait(5000);
+    if (!['word','sort'].includes(q.kind) || promptOnly || seq !== reading) return;
+    if (q.step && q.kind === 'word' && !repeat) await wait(5000);
     for (const key of q.choices) {
       if (seq !== reading) return;
       const btn = answer(key);
@@ -326,7 +241,7 @@
   function mark(q, key, state) {
     if (q.kind === 'find') Earth.mark(key, state);
     else {
-      const btn = answer(key);
+      const btn = Boards.button(key);
       btn.classList.remove('is-hint');
       btn.classList.add(state);
       if (state === 'is-off') btn.disabled = true;
@@ -337,9 +252,10 @@
     const g = guard.finishItem(right);
     bias = g.positionBias;
     if (q.example) return;
-    const meta = { stageId:ladder.id(plan.stage), band:'eyfs', step:q.step, prompt:q.line,
+    const stage = ladder.S(plan.stage);
+    const meta = { stageId:stage.id, band:stage.band, step:q.step, prompt:q.line,
       support:item.prompted ? 'prompted' : 'none', ms:g.ms, impulsive:g.impulsive, hints:g.hints };
-    const skill = ladder.S({ find:1, make:2, word:3 }[q.kind]).skill;
+    const skill = stage.skills?.[q.kind] || stage.skill;
     if (right) Stars.win(skill, q.id, meta);
     else Stars.miss(skill, q.id, meta);
     ladder.result(plan, right, meta);
@@ -357,6 +273,9 @@
     $('feedback').textContent = '';
     const right = q.right.includes(key);
     if (!right) guard.recordMiss(slot);
+    if (q.stage > 3) return Boards.respond(item,key,copy,{
+      active:() => current === item, guard, score, mark, feedback, wait, lift, pin, returnPiece, finish
+    });
     if (!missed.size) score(item, right);
     if (!right) {
       missed.add(key);
@@ -403,9 +322,13 @@
     if (current !== item) return;
     await feedback(right ? q.yes : q.shown, q.kind === 'make' || q.example && q.stage === 1 ? 3000 : 2050);
     if (current !== item) return;
+    finish(item);
+  }
+  function finish(item) {
+    const {q} = item;
     if (q.example) {
       ladder.shown(item.plan);
-      if (item.plan.card === 'new') {
+      if (item.plan.card === 'new' || q.stage > 3 && ['challenge','review'].includes(item.plan.card)) {
         clear();
         // A return visit may have older warm-ups queued. The new example
         // and its fixed first practice question always stay together.
@@ -421,44 +344,7 @@
     next();
   }
 
-  main.addEventListener('click', e => {
-    const target = e.target.closest('[data-key]');
-    if (target && !drag) choose(target.dataset.key);
-  });
-  const tray = $('answers');
-  tray.onpointerdown = e => {
-    const btn = e.target.closest('.loose');
-    if (!btn || btn.disabled || !current || current.busy || drag || e.button !== 0) return;
-    btn.setPointerCapture(e.pointerId);
-    drag = { btn, x:e.clientX, y:e.clientY, id:e.pointerId };
-  };
-  tray.onpointermove = e => {
-    if (drag?.id !== e.pointerId) return;
-    const { btn, x, y } = drag;
-    if (!drag.copy && Math.hypot(e.clientX-x, e.clientY-y) < 9) return;
-    if (!drag.copy) {
-      drag.copy = lift(btn.firstChild);
-      btn.classList.add('is-picked');
-      btn.firstChild.style.opacity = .2;
-    }
-    drag.copy.style.left = e.clientX - drag.copy.offsetWidth/2 + 'px';
-    drag.copy.style.top = e.clientY - drag.copy.offsetHeight/2 + 'px';
-  };
-  tray.onpointerup = tray.onpointercancel = e => {
-    if (drag?.id !== e.pointerId) return;
-    const { btn, copy } = drag;
-    drag = null;
-    if (!copy) return;
-    btn.classList.remove('is-picked');
-    btn.firstChild.style.opacity = '';
-    btn.addEventListener('click', suppress, {once:true});
-    function suppress(event) { event.stopPropagation(); }
-    setTimeout(() => btn.removeEventListener('click', suppress), 350);
-    const r = $('frame').getBoundingClientRect();
-    if (e.type === 'pointerup' && e.clientX >= r.left && e.clientX <= r.right &&
-        e.clientY >= r.top && e.clientY <= r.top + r.height * .6) choose(btn.dataset.key, copy);
-    else copy.remove();
-  };
+  const resetDrag = controls(main, () => current, choose, lift);
 
   function soundControls() {
     const on = Kit.soundsOn() || voiceOn();

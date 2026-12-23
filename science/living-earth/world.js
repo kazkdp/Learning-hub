@@ -100,7 +100,7 @@ const Earth = (() => {
     }
   }
 
-  function paint(weather = 'still', { alternate, bright, wind, instant } = {}) {
+  function paint(weather = 'still', { alternate, bright, wind, instant, dark, hideLine } = {}) {
     locate(alternate);
     focus = bright;
     layers.replaceChildren();
@@ -115,9 +115,10 @@ const Earth = (() => {
         <defs><mask id="wash"><rect width="1536" height="1024" fill="white"/>
           ${visible.map(key => `<path fill-rule="evenodd" d="${outlines[key]}"/>`).join('')}
         </mask></defs>
-        <rect width="1536" height="1024" fill="var(--paper-page)" opacity=".68" mask="url(#wash)"/>`));
+        <rect width="1536" height="1024" fill="${dark ? '#131939' : 'var(--paper-page)'}" opacity="${dark ? .32 : .68}" mask="url(#wash)"/>`));
     }
     land(wind || (weather === 'windy' ? Weather.moving.world : []));
+    if (hideLine) part('washing')?.remove();
     if (weather.includes('sun')) add('sun', disc);
     if (fall || snow) shower(snow ? 'snow' : 'rain');
     if (fall || weather.includes('cloud')) add('cloud', img('cloud'));
@@ -144,9 +145,10 @@ const Earth = (() => {
   // have a minimum finger width on a phone. The scenery uses its real outline.
   function targets(q) {
     const stationary = place === 'world' ? ['house','mountain','cliff'] : place === 'hill' ? ['house','mountain'] : ['cliff'];
-    const keys = [...stationary, ...Weather.moving[place], 'sun', 'cloud', 'rain', 'cloud-a', 'snow']
+    const keys = [...stationary, ...Weather.moving[place], 'sun', 'cloud', 'rain', 'cloud-a', 'snow', ...Object.keys(q.extra || {})]
       .filter(k => (stationary.includes(k) || part(k)) && !(snow && k === 'mountain'));
     if (snow) keys.push('ground');
+    Object.assign(boxes, q.extra);
     const paths = [];
     for (const key of keys) {
       if ((outlines[key] && key !== 'snow') || key === 'ground') {
@@ -156,21 +158,31 @@ const Earth = (() => {
       }
       const button = document.createElement('button');
       button.className = 'hit';
-      button.dataset.key = key;
-      button.setAttribute('aria-label', key === 'sun' ? 'Sun' : key === 'cloud-a' ? 'white cloud' : key);
+      const name = key.startsWith('star-') ? 'stars' : key;
+      button.dataset.key = name;
+      button.setAttribute('aria-label', key === 'sun' ? 'Sun' : key === 'cloud-a' ? 'white cloud' : name);
       if (['cliff', 'mountain'].includes(key)) button.classList.add('scenery');
-      if (q.choices.includes(key)) button.classList.add('bright');
+      if (q.choices.includes(name)) button.classList.add('bright');
       Object.assign(button.style, position(boxes[key]));
       layers.append(button);
     }
     layers.insertAdjacentHTML('afterbegin', svg(paths.join('')));
     // On tiny screens the padded tap areas overlap. The visible object wins.
     for (const key of keys) {
-      if (part(key)) part(key).dataset.key = key;
+      if (part(key)) part(key).dataset.key = key.startsWith('star-') ? 'stars' : key;
     }
   }
 
   function mark(key, state) {
+    if (key === 'stars') {
+      layers.querySelectorAll('button[data-key="stars"]').forEach(btn => {
+        btn.classList.remove('is-hint');
+        btn.classList.add(state);
+        if (state === 'is-off') btn.disabled = true;
+      });
+      if (state === 'is-off') layers.querySelectorAll('.piece[data-key="stars"]').forEach(el => el.classList.add('missed'));
+      return;
+    }
     const btn = layers.querySelector('button[data-key="' + key + '"]');
     if (!btn) return;
     btn.classList.remove('is-hint');
@@ -185,6 +197,7 @@ const Earth = (() => {
   function drawTags() {
     const size = Math.max(38, 17 * 1536 / world.clientWidth);
     labels.innerHTML = tags.map(key => {
+      if (key.word) return Paper.label({ ...key, size });
       const [x, y] = boxes[key];
       const word = key === 'sun' ? 'Sun' : key;
       const at = { sun:[986,165], cloud:[335,145], rain:[290,375], snow:[290,374],
@@ -251,5 +264,5 @@ const Earth = (() => {
     if (Paper.calm()) ribbon.remove();
     else ribbon.animate([{opacity:1},{opacity:0}], 600).onfinish = () => ribbon.remove();
   }
-  return { view, paint, targets, mark, tag, part, slide, fadeWind, tray, destination, reward };
+  return { add, svg, art, img, disc, outlines, views, position, get boxes() { return boxes; }, view, paint, targets, mark, tag, part, slide, fadeWind, tray, destination, reward };
 })();
