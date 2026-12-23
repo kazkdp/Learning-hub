@@ -23,7 +23,7 @@ const Lessons = (() => {
     'Yes! Ice melts into water.','melting water',{ sequence:['melting','water'], shown:'Ice, then melting ice, then water.' });
 
   stage('day-night');
-  task('sun',1,'find','sun','Press the Sun. Make it night.','The Sun goes down.','Yes! Now it is night.','sun',{demoOnly:true});
+  task('sun',1,'find','sun','Pull the Sun down. Make it night.','The Sun goes down.','Yes! Now it is night.','sun',{demoOnly:true,movement:'down'});
   task('moon',1,'find','moon','Tap the Moon.','It is big and round.','Yes! The Moon.','moon stars house');
   task('stars',1,'find','stars','Tap the stars.','They are small. There are lots.','Yes! The stars.','stars moon house');
   for (const time of ['day','night']) {

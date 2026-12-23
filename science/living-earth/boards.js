@@ -1,7 +1,8 @@
 // Practice boards, loose pieces and the child's turn from Hot and cold onwards.
 const Boards = (() => {
   const $ = id => document.getElementById(id);
-  const { img, paint, part, add, disc } = Earth;
+  const { img, disc } = Earth;
+  const part=k=>Motion.part(k);
   const S = Seasons;
   const desk = $('desk'), answers = $('answers');
   const button = key => document.querySelector(`#answers [data-key="${key}"], #desk [data-key="${key}"]`);
@@ -17,7 +18,7 @@ const Boards = (() => {
       `<button class="loose" data-key="${key}" aria-label="${key}">${token(key)}</button>`).join('');
   }
   function lay(className, content) {
-    $('world').classList.add('muted');
+    $($('paper').hidden?'world':'paper').classList.add('muted');
     desk.className = className;
     desk.innerHTML = content;
   }
@@ -29,14 +30,14 @@ const Boards = (() => {
     const box = (content,[cx,cy,width,height]) =>
       `<span class="piece" style="left:${cx/15.36}%;top:${cy/10.24}%;width:${width/15.36}%;height:${height/10.24}%">${content}</span>`;
     const stars = S.starPoints(q.place);
-    const sun = Earth.boxes.sun;
+    const sun = q.place==='world'?[1330,150,190,190]:q.place==='hill'?[806,298,190,190]:[710,318,190,190];
     const sky = empty ? '' : dark ? box(img('moon'),sun) +
       stars.filter(([a,b]) => Math.hypot(a-sun[0],b-sun[1])>122).map(([a,b]) => box(img('star'),[a,b,44,44])).join('')
       : box(disc,sun);
     return `<span class="mini"><span class="mini-world" style="width:${153600/w}%;left:${-x*100/w}%;top:${-y*150/w}%">
       <img class="land" src="${Earth.art(winter ? 'world-winter' : 'world')}" alt="">
       <span class="piece" data-part="tree" style="left:21.48%;top:65.14%;width:9.76%;height:18.55%">${img(winter ? 'tree-winter' : 'tree')}</span>
-      ${box(img('washing'),Earth.boxes.washing)}${box(img('boat'),Earth.boxes.boat)}
+      ${box(img('washing'),[475,758,120,84])}${box(img('boat'),[1370,738,150,160])}
       ${dark ? '<span class="night"></span>' : ''}${sky}</span>${evening ? Year.clock : ''}</span>`;
   }
   function pictures(q) {
@@ -59,18 +60,12 @@ const Boards = (() => {
     $('ask').hidden = false;
     $('line').textContent = q.line;
     const { kind, choices } = q;
-    paint('still',{instant:true,hideLine:!!q.piece && q.stage === 6});
+    if (q.stage>12) Earth.paint('still',{instant:true});
     if (kind === 'pick') return pictures(q);
     if (kind === 'sort') return sort(q);
     if (q.stage > 6) Year.draw(q);
-    if (q.press) return;
-    if (q.stage === 4) {
-      if (kind === 'order') icePath();
-      else S.ice(q.example);
-    }
-    if (q.stage === 5) S.sky(q);
-    if (q.stage === 6) S.season(q.answer,true);
-    if (kind === 'find' && q.stage === 5) Earth.targets(q);
+    if (q.press) { $('line').textContent='Press the storm cloud.'; return; }
+    if (q.stage===4 && kind==='order') icePath();
     if (kind === 'word') {
       answers.innerHTML = choices.map(k => `<button class="pp-card" data-key="${k}">${k}</button>`).join('');
     }
@@ -83,9 +78,9 @@ const Boards = (() => {
     source.style.visibility = 'hidden';
     if (hand) {
       hand.hold(true);
+      const box=copy.getBoundingClientRect();
       await hand.go(dest,{low:.5,ms:1100,move(x,y) {
-        copy.style.left = x-copy.offsetWidth/2+'px';
-        copy.style.top = y-copy.offsetHeight/2+'px';
+        copy.style.transform='translate('+(x-box.left-box.width/2)+'px,'+(y-box.top-box.height/2)+'px)';
       }});
       hand.hold(false);
     } else await Paper.glide(copy,dest,{scale:dest.offsetWidth / copy.offsetWidth});
@@ -93,12 +88,10 @@ const Boards = (() => {
   }
   async function putIce(key, copy, ctx) {
     const source = button(key).firstChild;
-    await carry(source,Earth.destination(key),copy,null,ctx.lift);
+    await carry(source,Motion.destination(key,ctx.q),copy,null,ctx.lift);
     if (!ctx.active()) return;
-    if (key === 'snow') S.ice(true,false);
-    else {
-      paint('sunny',{hideLine:true});
-      S.object('ice');
+    await S.visit({weather:key==='snow'?'snowy':'sunny',ice:'ice',placed:true});
+    if (key==='sun' && ctx.active()) {
       await S.melt('melting');
       if (ctx.active()) await S.melt('water');
     }
@@ -150,7 +143,7 @@ const Boards = (() => {
       await ctx.feedback(key === 'sun' ? 'The Sun melts the ice.' : 'It is cold. The ice stays hard.',2000);
       if (!ctx.active()) return;
       await ctx.returnPiece(key);
-      if (ctx.active()) S.ice(q.example);
+      if (ctx.active()) await S.visit({weather:q.example?'snowy':'still',ice:'ice'});
     } else if (q.kind === 'sort') {
       await Promise.all([putInTray(q.answer,copy,ctx),ctx.feedback(q.tip,1600)]);
     }
@@ -226,11 +219,15 @@ const Boards = (() => {
   }
   async function respond(item,key,copy,ctx) {
     const { q, missed } = item;
+    ctx.q=q;
     if (q.press) {
       await Skies.strike(ctx.wait);
       if (!ctx.active()) return;
       q.press = false;
-      Earth.tag();
+      S.clearTags();
+      Motion.reset();
+      await S.visit({});
+      if (!ctx.active()) return;
       draw(q);
       resume(item,ctx);
       ctx.read();
@@ -242,6 +239,7 @@ const Boards = (() => {
       item.scored = true;
     }
     if (!right) {
+      item.hadMiss=true;
       missed.add(key);
       await wrong(q,key,copy,ctx);
       if (!ctx.active()) return;
@@ -253,7 +251,7 @@ const Boards = (() => {
         ctx.mark(q,q.answer,'is-hint');
       }
       const options = q.kind === 'find' && q.step === 2 ?
-        Array.from($('layers').querySelectorAll('button'),b => b.dataset.key) : q.choices;
+        q.targets : q.choices;
       if (missed.size < 4 && options.some(k => !missed.has(k) && !q.right.includes(k))) {
         resume(item,ctx);
         return;
@@ -284,14 +282,6 @@ const Boards = (() => {
         spoken = true;
       }
       if (ctx.active()) await Skies.strike(ctx.wait);
-    } else if (q.example && q.stage === 5) {
-      $('layers').querySelectorAll('.hit').forEach(el => el.remove());
-      await S.sunset();
-      if (!ctx.active()) return;
-      await S.night();
-      if (!ctx.active()) return;
-      S.moon('world');
-      S.stars('world');
     }
     if (!ctx.active()) return;
     if (item.shown && q.kind === 'sort' && q.tip === q.shown) await ctx.wait(1150);

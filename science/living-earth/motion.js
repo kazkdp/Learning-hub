@@ -7,7 +7,7 @@ const Motion = (() => {
   const layers={}, pieces={}, drops=[], leaves=[];
   const camera={x:768,y:512,z:1}, goals=new Map();
   let dirty=true,raf=0,last=0,clock=0,active=false,opened=false,epoch=0,unit=1;
-  let tagKey, weather='still',place='world',names=[],drift,wind=false,precip='',ready;
+  let weather='still',place='world',drift,wind=false,precip='',ready;
   const pause=ms=>new Promise(done=>setTimeout(done,ms));
   const part=k=>pieces[k].node;
   const calm=Paper.calm;
@@ -27,6 +27,7 @@ const Motion = (() => {
   };
   new ResizeObserver(fit).observe(frame);
   window.addEventListener('resize',fit);
+  function invalidate() { dirty=true; wake(); }
   function wake() {
     if (active && !raf && !document.hidden) { last=performance.now(); raf=requestAnimationFrame(tick); }
   }
@@ -114,6 +115,7 @@ const Motion = (() => {
         drops.push({node,band,phase:i*.367,speed:k==='rain'?1.1:.34});
       }
     }
+    Seasons.mount(layer,piece);
     for (let j=0;j<5;j++) {
       const leaf=make(out,'wind-leaf',img('leaf'));
       leaves.push({leaf,j,start:-100});
@@ -151,7 +153,7 @@ const Motion = (() => {
       band.h=Math.max(80,bottom-cloud.y-70);
     }
     for (const o of Object.values(pieces)) render(o);
-    drawTags();
+    Seasons.draw();
   }
   function tick(now) {
     // Keep the pending handle while drift updates spring targets.
@@ -162,6 +164,7 @@ const Motion = (() => {
     const steps=Math.ceil(dt*120);
     const changed=goals.size||dirty;
     for (let i=0;i<steps;i++) springs(dt/steps);
+    if (changed) Hands.paint();
     let moving=wind&&!calm();
     if (moving) for (const [i,k] of Weather.moving.world.entries())
       pieces[k].tilt=pieces[k].bend*Math.sin(clock*(3+i)+i)*(i===1?3:1.4);
@@ -185,23 +188,6 @@ const Motion = (() => {
     }
     raf=goals.size || moving || drift?requestAnimationFrame(tick):0;
   }
-  function tag(...keys) {
-    names=keys; drawTags();
-    Seasons.animate($('paper-tags').lastElementChild,[{opacity:0},{opacity:1}],550);
-  }
-  function drawTags() {
-    if (!names.length) return;
-    const key=[unit,camera.x,camera.y,camera.z,...names.flatMap(k=>[k,pieces[k].x,pieces[k].y])].join();
-    if (key===tagKey) return;
-    tagKey=key;
-    $('paper-tags').innerHTML=names.map(k=>{
-      const o=pieces[k],pin=project(o.x+(k==='tree'&&wind?51:0),o.y,o.home.depth).slice(0,2);
-      const at={sun:[986,165],cloud:[335,145],rain:[290,375],snow:[290,374],
-        tree:[225,390],washing:[535,920],boat:[1304,490]}[k];
-      return Paper.label({word:k==='sun'?'Sun':k,pin,at,size:Math.max(38,17/unit),id:k});
-    }).join('');
-  }
-  function clearTags() { tagKey=null; names=[]; $('paper-tags')?.replaceChildren(); }
   function forecast(q) {
     const shared=place===q.place && pieces.cloud.opacity>.99 && pieces.cloud.y<250;
     const alt=q.place==='world' && (shared?pieces.cloud.x>900:pieces.sun.opacity>.99 && place===q.place?pieces.sun.x<900:q.alternate);
@@ -230,19 +216,19 @@ const Motion = (() => {
     place=next;
   }
   function move(o,x,y,s=90) { aim(o,'x',x,s);aim(o,'y',y,s); }
-  function lift(on) {
-    const o=pieces.cloud;
+  function lift(on,o=pieces.cloud) {
     if (on) fit();
     const home=on&&!calm()?out:o.home.sheet;
     if (o.node.parentNode!==home) { home.append(o.node); dirty=true; }
     o.node.classList.toggle('raised',on&&!calm());
-    if (on&&!calm()) o.squash=.24;
+    if (on&&!calm()&&o.key==='cloud') o.squash=.24;
     aim(o,'squash',0,230,13);aim(o,'lift',on&&!calm()?1:0,60,12);
   }
   function gust(on,fly=false) {
     wind=on;
     if (fly) fit();
     for (const k of Weather.moving.world) {
+      if (on) goals.get(pieces[k])?.delete('tilt');
       aim(pieces[k],'bend',+on,84);
       if (!on) aim(pieces[k],'tilt',0,84);
     }
@@ -254,7 +240,7 @@ const Motion = (() => {
     for (const key of ['rain','snow']) aim(pieces[key],'opacity',+(type===key),220);
     for (const l of Object.values(layers)) if (l.whites?.length) aim(l,'snow',+(type==='snow'),160);
     aim(pieces.tree,'snow',+(type==='snow'),105);
-    aim(pieces.washing,'opacity',+(type!=='snow'),105);
+    aim(pieces.washing,'opacity',+(type!=='snow' && !Seasons.noLine),105);
   }
   function prepare() {
     if (!ready) build();
@@ -262,7 +248,7 @@ const Motion = (() => {
       root.hidden=false; fit();
       Object.assign(camera,{x:768,y:512,z:1});
       place='world'; weather='still'; wind=false; precip='';
-      goals.clear();
+      goals.clear(); Seasons.opening();
       for (const l of Object.values(layers)) if (l.sheet) {
         l.snow=0; l.angle=calm()||!l.whites.length?0:-96;
       }
@@ -314,13 +300,15 @@ const Motion = (() => {
   function reset() {
     epoch++;
     if (!ready) return;
-    clearTags(); drift=null; lift(false);
+    Seasons.clearTags(); drift=null; lift(false);
+    if (part('sun').parentNode!==layers.light.sheet) lift(false,pieces.sun);
     if (opened) {
       for (const l of Object.values(layers)) if (l.angle) aim(l,'angle',0);
       for (const k of Weather.moving.world) if (pieces[k].size!==1) aim(pieces[k],'size',1);
     }
     root.querySelectorAll('.hit,.paper-target').forEach(e=>e.remove());
     root.querySelectorAll('[data-key]').forEach(e=>{delete e.dataset.key;e.classList.remove('missed');});
+    layers.night.node.style.clipPath='';
     aim(layers.wash,'opacity',0,220);
   }
   async function travel(q,fast=false) {
@@ -330,7 +318,7 @@ const Motion = (() => {
     if (id!==epoch) return;
     const next=q.weather, wet=next.includes('rain')?'rain':next.includes('snow')?'snow':'';
     const want={sun:next.includes('sun'),cloud:!!(wet==='rain'||next.includes('cloud')),
-      'cloud-a':wet==='snow'||next==='cloudy','cloud-b':next==='cloudy'};
+      'cloud-a':wet==='snow'||next==='cloudy'||q.white,'cloud-b':next==='cloudy'};
     if (precip && precip!==wet) {
       fall('');
       await pause(460);
@@ -338,6 +326,7 @@ const Motion = (() => {
     }
     if (wind && next!=='windy') gust(false);
     const pos=forecast(q);
+    Seasons.arrive(q,pos);
     const travelling=q.place!==place;
     if (travelling || calm() && pieces.cloud.y>350 && want.cloud) soften();
     for (const [k,on] of Object.entries(want)) {
@@ -345,7 +334,7 @@ const Motion = (() => {
       if (on) {
         if (o.opacity<.001) {
           const [x,y]=pos[k];
-          o.x=q.placed||calm()?x:k==='sun'?W+230:-350;
+          o.x=q.placed||calm()?x:k==='sun'?(x<500?-230:W+230):-350;
           o.y=y;
         }
         // Match the cloud and camera springs during a change of place.
@@ -364,12 +353,15 @@ const Motion = (() => {
     if (id!==epoch) return;
     if (wet && wet!==precip) fall(wet);
     await pause(fast?270:410);
-    while (goals.has(camera) && id===epoch) await pause(20);
+    // Wait for the painted targets too, even on a slow first frame with
+    // no change of camera. A partially arrived star must never miss its hit area.
+    const settling=()=>goals.has(camera) || (!fast && Object.values(pieces).some(o=>goals.has(o)));
+    while (id===epoch && settling()) await pause(20);
     if (id!==epoch) return;
-    if (q.kind==='find' && !q.movement) {
+    if ((q.kind==='find'||q.press) && !q.movement) {
       Earth.paperTargets(q,layers,pieces,precip,project);
-      if (q.step<2) {
-        aim(layers.wash,'opacity',.68,125);
+      if (q.step<2 && !q.press && !q.solo) {
+        aim(layers.wash,'opacity',q.dark?.32:.68,125);
         await pause(500);
       }
     }
@@ -377,7 +369,7 @@ const Motion = (() => {
   function destination(k,q) {
     const name={sun:'sun',rain:'cloud',snow:'cloud-a',wind:'cloud'}[k];
     const o=pieces[name];
-    const [x,y]=forecast(q)[name];
+    const [x,y]=q.sky?.[name]||forecast(q)[name];
     const el=make(o.home.sheet,'piece paper-target');
     Object.assign(el.style,position([x,y,o.w,o.h]));
     return el;
@@ -392,9 +384,13 @@ const Motion = (() => {
       Seasons.animate(splash,[{scale:.2,opacity:1},{scale:1,opacity:0}],850,dx+100).then(()=>splash.remove());
     }
   }
-  return {prepare,soften,part,pieces,frame,move,tag,clearTags,cameraTo,travel,hide,mark:Earth.paperMark,reward,reset,destination,lift,local,fall,gust,fit,
+  return {invalidate,get epoch(){return epoch;},layers,aim,project,out,prepare,soften,part,pieces,frame,move,tag:Seasons.tag,clearTags:Seasons.clearTags,cameraTo,travel,hide,mark:Earth.paperMark,reward,reset,destination,lift,local,fall,gust,fit,
     wander(fn) {
-      if (drift && !fn) { goals.delete(pieces.cloud); pieces.cloud.vx=pieces.cloud.vy=0; }
+      if (drift && !fn) {
+        const fields=goals.get(pieces.cloud);
+        fields?.delete('x'); fields?.delete('y');
+        pieces.cloud.vx=pieces.cloud.vy=0;
+      }
       drift=fn; wake();
     }, newSitting(){opened=false; hide();}, get place(){return place;},get weather(){return weather;} };
 })();

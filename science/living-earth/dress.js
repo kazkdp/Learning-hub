@@ -9,9 +9,9 @@ const Dress = (() => {
     const other = ['summer','spring','winter'];
     const seasons = ['autumn'];
     while (seasons.length < 3) seasons.push(...other.splice(Math.floor(Math.random()*other.length),1));
-    return { game:true, seasons, choices };
+    return { game:true, dressing:true, seasons, choices };
   }
-  function tree(q) {
+  async function tree(q) {
     q.season = q.seasons.shift();
     q.answer = pieces[q.season];
     q.line = q.season === 'winter' ? 'Make it a snowy winter.' : 'Make it '+q.season+'.';
@@ -21,10 +21,10 @@ const Dress = (() => {
     $('line').textContent = q.line;
     $('feedback').textContent = '';
     $('ask').hidden = false;
-    Seasons.reset();
-    Earth.paint('still',{instant:true,hideLine:true});
-    Seasons.season('winter',true);
-    Earth.part('tree').hidden = true;
+    Motion.reset(); Seasons.reset(); q.epoch=Motion.epoch;
+    await Seasons.visit({place:'hill',noLine:true,season:'winter',muted:true});
+    if (q.epoch!==Motion.epoch) return;
+    Motion.part('tree').style.visibility='hidden';
     Boards.lay('dressing',`<div id="bare">${Seasons.big('winter')}${spots.map(([x,y]) =>
       `<div class="branch" style="left:${x}%;top:${y}%"></div>`).join('')}</div>`);
     Boards.tray(choices);
@@ -37,6 +37,7 @@ const Dress = (() => {
     Kit.stopSpeaking();
     $('feedback').textContent = '';
     copy ||= ctx.lift(source);
+    copy.style.pointerEvents='none';
     await Paper.glide(copy,ring,{scale:ring.offsetWidth/copy.offsetWidth});
     if (!ctx.active()) return;
     if (key !== q.answer) {
@@ -55,12 +56,11 @@ const Dress = (() => {
       item.busy = false;
       return;
     }
-    $('world').classList.remove('muted');
+    $('paper').classList.remove('muted');
     if (q.season === 'winter') {
-      Earth.paint('snowy');
-      Earth.part('tree').hidden = true;
+      await Seasons.visit({weather:'snowy',noLine:true,season:'winter'});
       await ctx.wait(1400);
-    } else await Seasons.season(q.season);
+    } else Seasons.season(q.season);
     if (!ctx.active()) return;
     const el = $('bare');
     if (q.season === 'autumn') Seasons.leaves(3,true);
@@ -68,7 +68,8 @@ const Dress = (() => {
       ctx.feedback('It is '+q.season+'!',2800)]);
     if (!ctx.active()) return;
     if (q.seasons.length) {
-      tree(q);
+      await tree(q);
+      if (!ctx.active()) return;
       item.busy = false;
       await ctx.say(q.line);
     } else ctx.end();

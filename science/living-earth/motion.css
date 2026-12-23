@@ -16,6 +16,7 @@
 .over-frame .raised {filter:drop-shadow(10px 20px 12px #3a2a1a5c)}
 .wind-leaf {position:absolute;top:0;left:0;width:3.4%;opacity:0}
 .wind-leaf img {display:block;width:100%}
+main:has(#frame.by-hand) #page,main[data-question=dress] #page {touch-action:none}
 #frame.by-hand {touch-action:none;cursor:grab}
 #frame.by-hand:active {cursor:grabbing}
 #frame:not(.crossing):has(#paper:not([hidden])) #world {visibility:hidden}
@@ -25,7 +26,38 @@
 #paper .piece[data-part=rain] .hit,#paper .piece[data-part=snow] .hit {border-radius:14%}
 @media (orientation:portrait),(max-width:620px) {
   body:not(.turn-on) #page:has(#paper:not([hidden]),#frame.crossing),body:not(.turn-on) main[data-question^=s4-] #page {grid-template-rows:15dvh auto auto auto;align-items:center}
+  main[data-question=dress] #answers.pp-tray {grid-template-columns:repeat(4,minmax(0,1fr))}
+  main[data-question=dress] #answers .token {width:min(100%,13vh)}
   .over-frame {clip-path:inset(-4% -3% -4% -3% round 10px)}
 }
 .last-view {inset:0;z-index:4;overflow:hidden;pointer-events:none}
 .paper-sheet .piece > .pp-piece {transition:none}
+
+#paper {transition:opacity .5s ease}
+#paper.muted {opacity:.24}
+#paper-tags {z-index:6}
+#paper .night {transition:none}
+#paper .temporary,.over-frame .temporary {pointer-events:none}
+#paper [data-part=object] img,#paper [data-part=hat] img {object-position:center bottom}
+#paper [data-part=glow] {
+  background:radial-gradient(ellipse,#ffdb6599,transparent 72%);mix-blend-mode:screen
+}
+#paper [data-part=fog] img:nth-of-type(3) {top:44%;scale:-1 1}
+#paper [data-part=fog] .hit {border-radius:0}
+#paper [data-part=rainbow] .hit {height:45%!important;top:28%!important;width:70%!important}
+#paper [data-part=time] {z-index:5}
+#paper [data-part=time] i,#desk [data-part=time] i {transform-origin:left}
+#paper .token.pull-tab {width:17%;height:175%;max-height:none;border-radius:16px;background:var(--paper-card);
+  box-shadow:var(--paper-lift);border:2px solid var(--paper-card-edge)}
+#paper .token.pull-tab img {height:100%;width:100%;inset:0}
+#desk [data-part=marker] {border-radius:50%;background:var(--paper-card);box-shadow:var(--paper-lift);display:grid;place-items:center}
+#desk [data-part=marker] i {border-radius:50%;width:68%;height:68%;background:var(--paper-pick)}
+#paper [data-part=arc] .path {stroke-width:6;stroke-dasharray:4 16}
+#paper [data-part=arc] svg {overflow:visible}
+#paper .petal {clip-path:ellipse(19% 31% at 50% 50%)}
+#paper :is([data-part=large],[data-part=clothing],[data-part=falling],[data-part=veil]) {z-index:4}
+#paper .piece[data-part=moon],#paper .piece[data-part^="star-"] {z-index:auto}
+#paper .piece[data-part=moon][data-key] {z-index:1}
+#paper [data-part=moon] .hit {border-radius:50%}
+#desk.season-ring .window img {pointer-events:none}
+#paper [data-part=flash] {z-index:1}

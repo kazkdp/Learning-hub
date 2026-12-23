@@ -1,14 +1,14 @@
 // The season ring, the two evenings and the picture with a mistake.
 const Year = (() => {
   const $ = id => document.getElementById(id);
-  const { part, add, img, paint } = Earth;
+  const part=k=>Motion.part(k);
   const S = Seasons;
   const names = Lessons.year;
   const windowFor = name => $('desk').querySelector('[data-season="'+name+'"]');
   const points = [[50,17],[77,47],[50,77],[23,47]];
   function ring(q, full = false) {
     const gaps = full ? [] : q.sequence;
-    Boards.lay('ring',`<svg class="trace" viewBox="0 0 1536 1024">
+    Boards.lay('season-ring',`<svg class="trace" viewBox="0 0 1536 1024">
       <ellipse class="path" cx="768" cy="481" rx="415" ry="307"/>
       <path class="arrow" d="M1060 236l21 44-51 4 M1097 671l-54 40-2-57
         M485 733l-26-49 57-2 M441 292l49-37-2 54"/></svg>
@@ -25,9 +25,10 @@ const Year = (() => {
       const dot = document.createElement('i');
       dot.className = 'glint';
       $('desk').append(dot);
+      dot.style.left='50%'; dot.style.top='47%';
       await S.animate(dot,Array.from({length:15},(_,j) => {
         const angle = a+(j/14-1)*Math.PI/2;
-        return { left:50+27*Math.cos(angle)+'%', top:47+30*Math.sin(angle)+'%' };
+        return {transform:'translate('+540*Math.cos(angle)+'%,'+400*Math.sin(angle)+'%)'};
       }),duration);
       dot.remove();
     }
@@ -65,57 +66,96 @@ const Year = (() => {
     }).join('')}
     <path d="M0 -54V0L-21 36" fill="none" stroke="var(--paper-ink)" stroke-width="8" stroke-linecap="round"/>
     <circle r="8" fill="#d2a050" stroke="#815928" stroke-width="2"/></svg>`;
-  function evening(name,instant=false) {
+  function showClock() {
     if (!$('desk').querySelector('.clock')) $('desk').insertAdjacentHTML('beforeend',clock);
-    return Promise.all([S.season(name,instant), S.night(name === 'winter',instant)]);
+  }
+  function evening(name) {
+    showClock();
+    S.season(name);
+    S.nightfall(name==='winter');
+    return S.wait(2000);
   }
   function pin(name) {
     $('desk').innerHTML = `<span class="season-tag pp-card">${name}<i class="pp-pin"></i></span>`;
   }
-  function fix(q, scene = false) {
-    const bright = !scene && q.step < 2 ? q.choices : null;
-    paint('still',{bright,hideLine:true,instant:true});
-    S.season(q.season,true,q.answer === 'tree' && !scene ? q.wrong : q.season);
-    pin(q.season);
-    q.extra = {};
-    if (['winter','summer'].includes(q.season)) {
-      const hat = q.answer === 'hat' ? q.wrong : q.season === 'summer' ? 'sunhat' : 'woolly';
-      q.extra.hat = [475,740,130,130];
-      const el = add('hat',img(hat),q.extra.hat);
-      el.firstChild.style.objectPosition = 'bottom';
-    }
-    if (!scene) Earth.targets({...q,only:['tree','hat','house','mountain']});
+  function plan(q,scene=false) {
+    q.noLine=true;
+    q.variant=q.answer==='tree'&&!scene?q.wrong:q.season;
+    if (['summer','winter'].includes(q.season))
+      q.hat=q.answer==='hat'?q.wrong:q.season==='summer'?'sunhat':'woolly';
   }
   async function take(key) {
-    const el = part(key);
-    await S.animate(el,[{},{scale:1.15,top:'57%'},{top:'24%',scale:1.3,opacity:0}],950);
-    el.style.visibility = 'hidden';
-    $("layers").querySelector(".trace")?.remove();
-    $('layers').querySelectorAll('[data-key]').forEach(e => {
-      if (e.matches('button')) e.remove();
-      else e.removeAttribute('data-key');
-    });
+    const el=part(key);
+    if (!Paper.calm()) {
+      Motion.fit();
+      const copy=el.cloneNode(true);
+      copy.querySelectorAll('button').forEach(n=>n.remove());
+      copy.className='piece temporary raised';
+      copy.removeAttribute('data-key');
+      const a=el.getBoundingClientRect(),f=Motion.frame.getBoundingClientRect();
+      Object.assign(copy.style,{left:a.left+a.width/2-f.left+'px',top:a.top+a.height/2-f.top+'px',
+        width:a.width+'px',height:a.height+'px',transform:'none'});
+      Motion.out.append(copy);
+      el.style.visibility='hidden';
+      await S.animate(copy,[{transform:'none',opacity:1},{transform:'translateY(-20%) scale(1.22)',opacity:1},
+        {transform:'translateY(-65%) scale(1.4)',opacity:0}],1200);
+      copy.remove();
+    } else {
+      await el.animate({opacity:[1,0]},450).finished;
+      el.style.visibility='hidden';
+    }
+    Motion.reset();
   }
   async function replace(q,key,copy,lift,hand) {
-    const el = part(q.missing || q.answer);
+    const name=q.missing||q.answer,el=part(name);
     await Boards.carry(Boards.button(key).firstChild,el,copy,hand,lift);
-    el.innerHTML = img(el.dataset.part === 'tree' ? S.tree(key) : key);
-    el.style.visibility = '';
-    el.classList.remove('faint');
-    $('layers').querySelectorAll('.faint,.missed').forEach(e => e.classList.remove('faint','missed'));
-    $('layers').querySelectorAll('.trace').forEach(e => e.remove());
+    if (name==='tree') S.season(q.season,key,300);
+    else S.hat(key);
+    el.style.visibility='';
   }
   async function putEvening(key,copy,lift,hand) {
     await Boards.carry(Boards.button(key).firstChild,part('tree'),copy,hand,lift);
     if (!hand) await evening(key);
   }
   function draw(q) {
-    if (q.stage === 7) Skies.draw(q);
-    if (q.stage === 8) S.season(q.answer,true);
-    if (q.stage === 9) ring(q);
-    if (q.stage === 10) S.season(q.season,true);
-    if (q.stage === 11 && q.kind === 'make') evening(q.answer === 'summer' ? 'winter' : 'summer',true);
-    if (q.stage === 12) fix(q);
+    if (q.stage===9) ring(q);
+    if (q.stage===11 && q.kind==='make') showClock();
+    if (q.stage===12) pin(q.season);
   }
-  return { draw, clock, evening, pin, ring, gap, insert, light, take, replace, putEvening, fix };
+  function tab(reverse) {
+    const el=S.large();
+    el.insertAdjacentHTML('beforeend',S.big(reverse?'summer':'winter'));
+    const [first,last]=el.children;
+    const bar=S.add('time','<i></i><span class="token sun">'+Earth.disc+'</span>',[768,938,750,72],$('paper'));
+    const pull=bar.lastChild;
+    pull.classList.add('pull-tab');
+    const point=t=>[393+750*t,938];
+    function paint(t) {
+      S.winter(reverse?1-t:t);
+      first.style.opacity=1-t;last.style.opacity=t;
+      bar.firstChild.style.transform='scaleX('+t+')';
+      pull.style.transform='translateX('+((t-1)*588)+'%)';
+    }
+    return {node:pull,point,paint};
+  }
+  function marker(say) {
+    const desk=$('desk');
+    const dot=S.add('marker','<i></i>',[0,0,98,98],desk);
+    const point=t=>[768+415*Math.sin(t*2*Math.PI),481-307*Math.cos(t*2*Math.PI)];
+    let last=-1;
+    function paint(t) {
+      const [x,y]=point(t);
+      dot.style.transform='translate('+x/98*100+'%,'+y/98*100+'%)';
+      const index=Math.floor(4*t+.05);
+      if (index<=last) return;
+      const name=names[index%4];
+      desk.querySelector('.lit')?.classList.remove('lit');
+      windowFor(name)?.classList.add('lit');
+      S.season(name,name,65);
+      if (last>=0 && say) say(name[0].toUpperCase()+name.slice(1)+'.');
+      last=index;
+    }
+    return {node:dot,point,paint,steps:4};
+  }
+  return { tab, marker, draw, clock, evening, showClock, pin, ring, gap, insert, light, take, replace, putEvening, plan, windowFor };
 })();

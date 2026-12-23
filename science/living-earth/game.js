@@ -57,7 +57,6 @@
     card(Earth.tray('sun') + '<h2>Living Earth</h2><button class="pp-key is-lead" id="start">Start</button>');
     $('start').onclick = next;
   }
-
   function next() {
     clear();
     const plan = warmups.shift() || ladder.next();
@@ -76,7 +75,6 @@
     if (plan.card) return demonstrate(plan);
     play(plan);
   }
-
   function side(q) {
     $('ask').hidden = false;
     $('line').textContent = q.line;
@@ -138,13 +136,13 @@
   }
   async function returnPiece(key) {
     const btn = answer(key);
-    const target = current.q.stage<=3 ? Motion.destination(key,current.q) : Earth.destination(key);
+    const target = current.q.stage<=12 ? Motion.destination(key,current.q) : Earth.destination(key);
     const copy = lift(btn.firstChild);
     const r = target.getBoundingClientRect();
     copy.style.visibility = 'visible';
     copy.style.left = r.left + (r.width - copy.offsetWidth)/2 + 'px';
     copy.style.top = r.top + (r.height - copy.offsetHeight)/2 + 'px';
-    if (current.q.stage<=3) await Motion.travel({place:Motion.place,weather:'still'},true);
+    if (current.q.stage<=12) await Motion.travel({place:Motion.place,weather:'still',ice:current.q.stage===4?'ice':null},true);
     else Earth.paint('still', { alternate:current.q.alternate, instant:true });
     await Paper.glide(copy, btn.firstChild);
     copy.remove();
@@ -168,12 +166,11 @@
       set() {
         $('cover').hidden = true;
         $('hear').hidden = true;
-        if (n<=3) return Motion.prepare();
+        if (n<=12) return Motion.prepare();
         Motion.hide();
         Earth.view(n === 15 ? 'world' : q.place, true);
         Earth.paint('still', { instant:true });
-        if (n > 12) Field.prepare(q);
-        else if (n > 3) prepareScene(q);
+        Field.prepare(q);
       },
       act: s => scene(s, q, {side,answer,make,pin,lift}),
       yours() {
@@ -187,16 +184,15 @@
   async function play(plan, example = false, fixed = false) {
     const token = round;
     const q = Weather.question(plan, fixed, example);
-    if (q.stage<=3) {
-      await Motion.travel(q);
+    if (q.stage<=12) {
+      await Motion.travel(q.stage<=3?q:Seasons.plan(q));
       if (token !== round) return;
-      side(q);
+      if (q.stage<=3) side(q); else Boards.draw(q);
     } else {
       Earth.paint('still', { instant:true });
       await Earth.view(q.place,!$('paper').hidden);
       if (token !== round) return;
-      if (q.stage > 12) Field.draw(q);
-      else Boards.draw(q);
+      Field.draw(q);
       await Motion.hide(true);
     }
     if (example) await wait(1100); // curtains
@@ -251,7 +247,7 @@
     return say(text, duration);
   }
   function mark(q, key, state) {
-    if (q.kind === 'find') (q.stage<=3?Motion:Earth).mark(key, state);
+    if (q.kind === 'find') (q.stage<=12?Motion:Earth).mark(key, state);
     else {
       const btn = Boards.button(key);
       btn.classList.remove('is-hint');
@@ -290,7 +286,7 @@
     const right = q.right.includes(key);
     if (!right && !q.press && !q.before) guard.recordMiss(slot);
     if (q.stage > 3) return (q.stage > 12 ? Field : Boards).respond(item,key,copy,{
-      active:() => current === item, guard, score, mark, feedback, wait, lift, pin, returnPiece, finish, read, armIdle
+      active:() => current === item, guard, score, mark, feedback, wait, lift, pin, returnPiece, finish:q.stage>12?finish:after, read, armIdle
     });
     if (!missed.size) score(item, right);
     if (!right) {
@@ -338,15 +334,17 @@
     if (current !== item) return;
     await feedback(right ? q.yes : q.shown, q.kind === 'make' || q.example && q.stage === 1 ? 3000 : 2050);
     if (current !== item) return;
+    after(item);
+  }
+  function after(item) {
     const movement=Hands.due(item);
     if (movement) return Hands.run(movement,item,{say,wait,feedback,finish});
     finish(item);
   }
   function finish(item) {
-    const {q} = item;
-    if (q.example) {
+    if (item.q.example) {
       ladder.shown(item.plan);
-      if (item.plan.card === 'new' || q.stage > 3 && ['challenge','review'].includes(item.plan.card)) {
+      if (item.plan.card === 'new' || item.q.stage > 3 && ['challenge','review'].includes(item.plan.card)) {
         clear();
         // A return visit may have older warm-ups queued. The new example
         // and its fixed first practice question always stay together.
@@ -363,18 +361,20 @@
   }
   const resetDrag = controls(main, () => current, choose, lift);
 
-  function openGame(game) {
+  async function openGame(game) {
     panel.close();
     show.stop();
     clear();
-    Motion.hide();
-    Earth.view(game.place || 'world',true);
-    Earth.paint('still',{instant:true});
+    if (game.id!=='dress') {
+      Motion.hide();
+      Earth.view(game.place || 'world',true);
+      Earth.paint('still',{instant:true});
+    }
     const q = game.start();
     current = { q, busy:false };
     $('stageLine').textContent = game.name;
     main.dataset.question = game.id;
-    if (game.id === 'dress') Dress.tree(q);
+    if (game.id === 'dress') { await Dress.tree(q); if (current?.q!==q) return; }
     else Field.ask(q);
     main.inert = false;
     say(q.line);

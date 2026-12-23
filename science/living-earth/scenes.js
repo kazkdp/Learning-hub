@@ -10,6 +10,10 @@ async function scene(s, q, { side, answer, make, pin, lift }) {
     s.bead();
   }
   if (q.stage > 12) return Field.scene(s,q,beat,lift);
+  if (q.stage>3) {
+    await Seasons.visit(startingWorld(q));
+    await s.wait(0);
+  }
   if (q.stage > 6) return YearScenes.run(s,q,beat,lift);
   if (q.stage > 3) return reception(s,q,beat,lift);
   const M=Motion, tag=M.tag;
@@ -66,112 +70,95 @@ async function scene(s, q, { side, answer, make, pin, lift }) {
 }
 
 
-function prepareScene(q) {
-  if (q.stage > 6) return YearScenes.setup(q);
-  if (q.stage === 4) {
-    Seasons.ice(true);
-    Earth.part('object').style.visibility = 'hidden';
-  }
-  if (q.stage === 5) Seasons.daylight();
-  if (q.stage === 6) Earth.paint('still',{hideLine:true});
+function startingWorld(q) {
+  const base={place:q.place};
+  if (q.stage===4) return {...base,weather:'snowy',noLine:true};
+  if (q.stage===5) return {...base,weather:'sunny',sky:{sun:[1100,155]}};
+  if (q.stage===6) return {...base,noLine:true};
+  if (q.stage===8) return {...base,season:'winter'};
+  if (q.stage===9) return {...base,season:'spring'};
+  if (q.stage===10) return {...base,weather:'rainy',season:'spring'};
+  if (q.stage===12) { Object.assign(base,{season:q.season}); Year.plan(base,true); }
+  return base;
 }
-
 async function reception(s,q,beat,lift) {
-  const { add, tag, slide, part, disc, paint } = Earth;
-  const S = Seasons;
-  if (q.stage === 4) {
-    await beat('This is ice.',5200,async () => {
-      part('object').style.visibility = '';
-      await slide('object');
-      tag({word:'ice',pin:[475,740],at:[745,644]});
+  const S=Seasons, {tag,visit,show}=S;
+  const daylight={sun:[1100,155]};
+  if (q.stage===4) {
+    await beat('This is ice.',5200,async()=>{
+      S.object('ice'); show('object',true);
+      await S.animate(Motion.part('object'),[{translate:'-600% -50%'},{translate:'-50% -50%'}],970);
+      tag({word:'ice',key:'object',at:[1180,683]});
     });
     tag();
     await beat('It is cold. The ice stays hard.',4900);
-    await beat('The Sun makes it warm.',5700,async () => {
-      S.ice(false,false);
-      add('sun',disc);
-      await slide('sun');
-    });
-    await beat('The ice is melting.',5500,() => S.melt('melting'));
-    await beat('Now it is water.',5500,async () => {
-      await S.melt('water');
-      tag({word:'water',pin:[475,784],at:[745,655]});
+    await beat('The Sun makes it warm.',5700,()=>visit({weather:'sunny',ice:'ice'}));
+    await beat('The ice is melting.',5500,()=>S.melt('melting'));
+    await beat('I move the cloud away.',5400,()=>Hands.demo(s,'warm'));
+    await beat('Now it is water.',5500,async()=>{
+      await S.melt('water');tag({word:'water',key:'object',at:[1200,683]});
     });
     tag();
-    S.ice(true,false);
+    await visit({weather:'snowy',ice:'ice'});
     Boards.tray(q.choices);
     await beat('I want to melt the ice.',5600);
-    await beat('I put the Sun in the sky.',5100,async () => {
-      await Boards.carry(Boards.button('sun').firstChild,Earth.destination('sun'),null,s,lift);
-      add('sun',disc);
+    await beat('I put the Sun in the sky.',5100,async()=>{
+      await Boards.carry(Boards.button('sun').firstChild,Motion.destination('sun',q),null,s,lift);
+      await visit({weather:'sunny',ice:'ice',placed:true});
     });
-    await beat('It is warm. The ice melts.',6200,async () => {
-      paint('sunny',{hideLine:true});
-      S.object('ice');
-      await s.wait(1200);
-      await S.melt('melting');
-      await s.wait(900);
-      await S.melt('water');
+    await beat('It is warm. The ice melts.',6200,async()=>{
+      await s.wait(1200);await S.melt('melting');await s.wait(900);await S.melt('water');
     });
-  } else if (q.stage === 5) {
+  } else if (q.stage===5) {
     await beat('It is day. The sky is light.',4600);
     await beat('Never look straight at the Sun.',4700);
-    await beat('The Sun goes down.',4900,() => S.sunset());
-    await beat('It is night. The sky is dark.',4500,() => S.night());
-    const moon = {word:'Moon',pin:[1100,155],at:[793,139]};
-    await beat('At night I often see the Moon.',4900,async () => {
-      await S.animate(S.moon('world'),[{top:'48%'},{top:'15.14%'}],1600);
-      tag(moon);
+    await beat('The Sun goes down.',4900,()=>Motion.move(Motion.pieces.sun,1100,685,6));
+    await beat('It is night. The sky is dark.',4500,()=>S.nightfall(true));
+    const moon={word:'Moon',key:'moon',at:[793,139]};
+    await beat('At night I often see the Moon.',4900,async()=>{
+      const o=Motion.pieces.moon;
+      o.x=1100;o.y=490;show('moon',true);
+      Motion.move(o,1100,155,16);await s.wait(1600);tag(moon);
     });
-    await beat('And I often see stars.',5350,async () => {
-      await S.stars('world',{},true);
-      tag(moon,{word:'stars',pin:[414,222],at:[370,104]});
+    await beat('And I often see stars.',5350,async()=>{
+      for (const [i,[x,y]] of S.starPoints('world').entries()) {
+        Object.assign(S.stars[i],{x,y});
+        show('star-'+i,true);await s.wait(310);
+      }
+      tag(moon,{word:'stars',key:'star-2',at:[370,104]});
     });
     tag();
-    await beat('The Sun comes up. It is day again.',6100,async () => {
-      part('moon').remove();
-      document.querySelectorAll('[data-part^="star-"]').forEach(el => el.remove());
-      await S.night(false);
-      add('sun',disc);
-      await S.sunset(true);
+    await beat('The Sun comes up. It is day again.',6100,async()=>{
+      S.stars.forEach(o=>show(o.key,false));show('moon',false);
+      S.nightfall(false);await s.wait(2000);Motion.move(Motion.pieces.sun,1100,155,6);
     });
-    await beat('I press the Sun. It goes down.',5300,async () => {
-      await s.tap(part('sun'));
-      await S.sunset();
-    });
-    await beat('Now it is night.',4500,async () => {
-      await S.night();
-      S.moon('world');
-      await S.stars('world',{},true);
+    await beat('I pull the Sun down.',5300,()=>Hands.demo(s,'down'));
+    await beat('Now it is night.',4500,async()=>{
+      show('moon',true);
+      for (const star of S.stars) {show(star.key,true);await s.wait(310);}
     });
   } else {
-    await beat('This is a tree.',4800,() => S.grow('summer'));
-    tag({word:'summer',pin:[330,440],at:[152,344]});
+    await beat('This is a tree.',4800,()=>S.grow('summer'));
+    tag({word:'summer',pin:[330,440],at:[200,335]});
     await beat('It is summer. The tree has green leaves.',5400);
-    add('sun',disc);
-    add('hat',Earth.img('sunhat'),[811,660,193,136]);
+    const hat=S.add('clothing',Earth.img('sunhat'),[1310,693,284,218],document.getElementById('paper'));
     await beat('Summer is the warmest season. I wear a sun hat.',6800,
-      () => Promise.all([slide('sun'),slide('hat')]));
-    tag();
-    await beat('The leaves are gone.',4800,async () => {
-      await Promise.all([slide('sun',true),slide('hat',true)]);
-      S.leaves(10);
-      await S.change('winter');
-    });
-    await beat('It takes a long time.',4700,() => S.timeBar());
-    tag({word:'winter',pin:[402,486],at:[150,357]});
+      ()=>visit({weather:'sunny',noLine:true}));
+    tag();hat.remove();
+    await visit({noLine:true});
+    await beat('I pull the tab.',5200,()=>Hands.demo(s,'tab'));
+    await beat('The leaves are gone.',4800);
+    await beat('It takes a long time.',4700);
+    document.querySelector('#paper [data-part=time]')?.remove();
+    tag({word:'winter',pin:[402,486],at:[196,357]});
     await beat('It is winter. The branches are bare.',5300);
-    add('hat',Earth.img('woolly'),[811,646,165,178]);
-    await beat('Winter is the coldest season. I wear a woolly hat.',6600,() => slide('hat'));
-    tag();
-    part('hat').remove();
-    await S.shrink();
-    await s.wait(1250);
-    s.bead();
+    const wool=S.add('clothing',Earth.img('woolly'),[1310,695,265,279],document.getElementById('paper'));
+    await beat('Winter is the coldest season. I wear a woolly hat.',6600,
+      ()=>S.animate(wool,[{transform:'translateX(150%)'},{transform:'none'}],1000));
+    tag();wool.remove();await S.shrink();await s.wait(1250);s.bead();
     Boards.pictures(q);
-    await beat('I tap the winter tree.',4300,async () => {
-      await s.tap(Boards.button('winter'));
-      Boards.button('winter').classList.add('is-right');
+    await beat('I tap the winter tree.',4300,async()=>{
+      await s.tap(Boards.button('winter'));Boards.button('winter').classList.add('is-right');
     });
   }
 }

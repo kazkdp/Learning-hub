@@ -1,170 +1,202 @@
-// The original world stays underneath. Only the grass and forest change.
+// The same pieces stay on their sheets through the year. Only the colour
+// sheets and the leaves on the tree change with the season.
 const Seasons = (() => {
-  const { part, add, art, img, svg, disc, outlines, tag, paint } = Earth;
+  const { art, img, disc, position } = Earth;
   const $ = id => document.getElementById(id);
-  const land = outlines.snow.split('M559')[0].split('Q906')[0] +
-    'Q814 848 936 887C775 867 690 905 490 869Q350 838 230 858L0 872Z ' +
-    outlines.snow.slice(outlines.snow.indexOf('M57'),outlines.snow.indexOf('M559')) +
-    outlines.house + outlines.mountain + outlines.snow.slice(outlines.snow.indexOf('M1271'),outlines.snow.indexOf('M950'));
-  $('winter').parentNode.insertAdjacentHTML('beforebegin',svg(`<defs>
-    <clipPath id="grass"><path clip-rule="evenodd" d="${land}"/></clipPath>
-    <clipPath id="brightHouse" clipPathUnits="objectBoundingBox"><path transform="scale(.00065104167 .0009765625)" clip-rule="evenodd" d="M0 0H1536V1024H0Z ${outlines.house}"/></clipPath>
-    </defs><g id="seasons" clip-path="url(#grass)"></g>`));
-  const tree = name => name === 'summer' ? 'tree' : 'tree-'+name;
+  const tree = name => name==='summer'?'tree':'tree-'+name;
   const big = name => img('tree-'+name+'-big');
-  function animate(el, frames, duration, delay = 0) {
+  const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
+  const colours={}, variants={}, stars=[];
+  let noLine=false, names=[], tagKey, night, holder;
+  function animate(el,frames,duration,delay=0) {
     if (!el || Paper.calm()) return Promise.resolve();
-    return el.animate(frames,{ duration, delay, easing:'ease-in-out', fill:'backwards' }).finished.catch(() => {});
+    return el.animate(frames,{duration,delay,easing:'ease-in-out',fill:'backwards'}).finished.catch(()=>{});
+  }
+  function mount(layer,piece) {
+    const {layers,part}=Motion;
+    for (const name of ['spring','autumn','winter']) {
+      const images=[];
+      for (const key of ['far','middle','front']) {
+        for (const white of layers[key].whites) {
+          const im=new Image();
+          im.alt=''; im.src=art('layers/'+key+'-'+name); im.style.opacity=0;
+          white.before(im); images.push(im);
+        }
+      }
+      colours[name]={images,opacity:0};
+      part('tree').insertAdjacentHTML('beforeend',img(tree(name)));
+      variants[name]={node:part('tree').lastChild,opacity:0};
+    }
+    piece('object','front',475,740,130,130,img('ice')+img('melting')+img('water'));
+    piece('hat','front',475,740,130,130,img('woolly')+img('sunhat'));
+    piece('glow','front',475,696,346,300,'');
+    piece('fog','air',-850,510,1536,360,img('fog-a')+img('fog-b')+img('fog-a'));
+    piece('rainbow','light',940,410.5,620,333);
+    piece('storm','air',-300,190,360,228);
+    night=layers.night={node:document.createElement('div'),opacity:0};
+    night.node.className='night';
+    $('paper').append(night.node);
+    layer('stars',.55,false);
+    piece('moon','stars',1100,155,190,190);
+    [39,28,44,32,38,26,41,34,40].forEach((w,i)=>{
+      stars.push(piece('star-'+i,'stars',0,0,w,w,img('star')));
+    });
+    holder=layers.front.sheet;
+  }
+  function opening() {
+    night.opacity=0;
+    for (const key in colours) colours[key].opacity=variants[key].opacity=0;
+  }
+  function season(name,variant=name,speed=26) {
+    for (const key in colours) {
+      Motion.aim(colours[key],'opacity',+(name===key),speed);
+      Motion.aim(variants[key],'opacity',+(variant===key),speed);
+    }
+  }
+  function winter(t) { colours.winter.opacity=variants.winter.opacity=t; }
+  function draw() {
+    let leaves=0;
+    for (const key in colours) {
+      const {images,opacity}=colours[key];
+      for (const im of images) im.style.opacity=opacity;
+      const v=variants[key],tree=Motion.pieces.tree;
+      v.node.style.opacity=v.opacity*(1-Math.max(tree.bend,tree.snow));
+      leaves+=v.opacity;
+    }
+    const oak=Motion.pieces.tree;
+    oak.node.firstChild.style.opacity=Math.max(0,1-leaves)*(1-Math.max(oak.bend,oak.snow));
+    if (names.length) drawTags();
   }
   function reset() {
-    $('seasons').replaceChildren();
     $('desk').replaceChildren();
-    $('desk').className = '';
+    $('desk').className='';
     $('world').classList.remove('muted');
-    $('layers').querySelectorAll('.night').forEach(el => el.remove());
-  }
-  function season(name, instant = false, variant = name) {
-    const sheets = $('seasons'), trunk = part('tree');
-    const old = sheets.lastElementChild;
-    if (name !== 'summer') {
-      sheets.insertAdjacentHTML('beforeend',`<image width="1536" height="1024" href="${art('world-'+name)}"/>`);
+    $('paper').classList.remove('muted');
+    $('paper').querySelectorAll('.temporary').forEach(n=>n.remove());
+    $('layers').querySelectorAll('.night').forEach(el=>el.remove());
+    if (!holder) return;
+    for (const key of ['tree','hat','fog','sun','object']) {
+      const node=Motion.part(key);
+      node.hidden=false;
+      node.style.visibility=node.style.mask=node.style.clipPath='';
     }
-    const next = sheets.lastElementChild;
-    if (trunk) {
-      const before = trunk.lastElementChild;
-      trunk.insertAdjacentHTML('beforeend',img(tree(variant)));
-      if (before) {
-        if (!instant) animate(before,[{opacity:1},{opacity:0}],1500).then(() => before.remove());
-        else before.remove();
-      }
-      if (!instant) animate(trunk.lastElementChild,[{opacity:0},{opacity:1}],1500);
-    }
-    if (instant || Paper.calm()) { old?.remove(); return Promise.resolve(); }
-    const fade = name === 'summer' ? [1,0] : [0,1];
-    return animate(next,fade.map(opacity => ({opacity})),1500).then(() => old?.remove());
-  }
-  function object(name, height = 130) {
-    const el = add('object',img(name),[475,805-height/2,130,height]);
-    el.firstChild.style.objectPosition = 'center bottom';
-    return el;
-  }
-  function ice(snow = false, instant = true) {
-    paint(snow ? 'snowy' : 'still',{instant,hideLine:true});
-    object('ice');
-  }
-  async function melt(name) {
-    const old = part('object');
-    const el = object(name);
-    await Promise.all([animate(old,[{opacity:1},{opacity:0}],900),animate(el,[{opacity:0},{opacity:1}],900)]);
-    old?.remove();
-  }
-  function night(dark = true, instant = false) {
-    const sheet = document.createElement('div');
-    sheet.className = 'night';
-    const shade = $('layers').querySelector('.night') || $('layers').appendChild(sheet);
-    shade.style.opacity = +dark;
-    return instant ? Promise.resolve() : animate(shade,[{opacity:+!dark},{opacity:+dark}],2000);
-  }
-
-  // Keep the setting Sun behind the sea, even part-way through its journey.
-  function daylight() {
-    paint('still',{instant:true});
-    Earth.boxes.sun = [1100,155,190,190];
-    const el = add('sun',disc);
-
-    return el;
-  }
-  async function sunset(up = false) {
-    const el = part('sun');
-    const cover = document.createElement('div');
-    cover.className = 'sea-edge';
-    el.before(cover);
-    cover.append(el);
-    const frames = [{top:'15.14%'},{top:'65.63%'}];
-    await animate(el,up ? frames.reverse() : frames,3000);
-    if (up) cover.replaceWith(el);
-    else cover.remove();
-  }
-  function moon(place, extra = {}) {
-    const box = extra.moon = Earth.boxes.sun;
-    return add('moon',img('moon'),box);
-  }
-  function stars(place, extra = {}, slow = false, dim = false) {
-    const points = starPoints(place);
-    return Promise.all(points.map(([x,y],i) => {
-      const w = [39,28,44,32,38,26,41,34,40][i], key = 'star-'+i;
-      const box = extra[key] = [x,y,w,w];
-      const el = add(key,img('star'),box);
-      el.classList.toggle('faint',dim);
-      if (slow) return animate(el,[{opacity:0},{opacity:1}],550,i*310);
-    }));
+    Motion.out.querySelectorAll('.temporary').forEach(n=>n.remove());
   }
   function starPoints(place) {
-    if (place === 'sea') return [[613,445],[820,458],[905,254],[1010,360],[1120,234],[1220,462],[1314,301],[1430,420],[1480,244]];
-    return place === 'hill' ?
+    if (place==='sea') return [[613,445],[820,458],[905,254],[1010,360],[1120,234],[1220,462],[1314,301],[1430,420],[1480,244]];
+    return place==='hill' ?
       [[72,232],[108,359],[178,274],[383,214],[468,331],[584,248],[647,397],[828,456],[931,223]] :
       [[86,158],[218,83],[414,222],[710,84],[763,313],[893,160],[1040,359],[936,73],[1435,380]];
   }
-  function sky(q) {
-    if (q.example) return daylight();
-    const dark = q.kind === 'find' || q.answer === 'night';
-    const bright = q.kind === 'find' && q.step < 2 ? q.choices : null;
-    paint(!dark && q.step < 2 ? 'sunny' : 'still',{bright,dark,instant:true,alternate:q.place === 'world' && dark});
-    if (!dark) return;
-    night(true,true);
-    if (bright?.includes('house')) $('layers').querySelector('.night').style.clipPath = 'url(#brightHouse)';
-    if (q.kind === 'find' || q.step < 2) {
-      q.extra = {};
-      moon(q.place,q.extra);
-      stars(q.place,q.extra,false,!!bright && !bright.includes('stars'));
+  function show(key,on,speed=70) { Motion.aim(Motion.pieces[key],'opacity',+!!on,speed); }
+  function dark(t) { night.opacity=t; }
+  function nightfall(on,speed=18) { Motion.aim(night,'opacity',+on,speed); }
+  function object(name) {
+    for (const im of Motion.part('object').children) im.style.opacity=+im.classList.contains(name);
+  }
+  async function melt(name) {
+    const node=Motion.part('object');
+    for (const im of node.children) {
+      const opacity=+im.classList.contains(name);
+      if (+im.style.opacity!==opacity) im.animate([{opacity:im.style.opacity},{opacity}],900);
     }
+    object(name);
+    await wait(900);
   }
-
-  function large(name) {
-    const el = add('large',big(name),[480,490,515,620]);
-    el.classList.remove('faint');
-    return el;
+  function hat(name) {
+    for (const im of Motion.part('hat').querySelectorAll('img')) im.style.opacity=+im.classList.contains(name);
   }
-  async function grow(name) {
-    const t = part('tree');
-    const outline = add('outline',`<svg viewBox="0 0 150 190"><path d="M61 188L67 126 46 107
-      C27 115 -4 94 3 66Q3 53 15 48Q13 15 48 17Q75 -15 109 18Q140 17 135 53
-      C164 82 130 125 102 109L81 130 86 188Z"/></svg>`,Earth.boxes.tree);
-    const veil = add('veil','',[768,512,1536,1024]);
-    veil.before(outline);
-    animate(veil,[{opacity:0},{opacity:1}],1200);
-    const bigTree = large(name);
-    bigTree.hidden = false;
-    bigTree.style.visibility = 'hidden';
-    $('layers').append(t);
-    await Paper.glide(t,bigTree,{scale:620/190,ms:1400});
-    t.style.transform = '';
-    t.hidden = true;
-    bigTree.style.visibility = '';
+  function arrive(q,pos) {
+    const {aim,move,pieces:p}=Motion;
+    Object.assign(pos,q.sky);
+    if (q.white) pos['cloud-a']=pos.sun;
+    noLine=!!(q.ice || q.noLine || q.hat);
+    season(q.season||'summer',q.variant);
+    show('washing',!noLine&&!q.weather.includes('snow'));
+    show('object',q.ice);
+    if (q.ice) object(q.ice);
+    show('glow',false);
+    show('hat',q.hat);
+    if (q.hat) hat(q.hat);
+    show('rainbow',q.rainbow);
+    show('fog',q.fog,55);
+    if (q.fog || p.fog.opacity) move(p.fog,q.fog?768:-850,510,55);
+    show('storm',q.storm);
+    if (q.storm) move(p.storm,...pos.cloud,100);
+    else if (p.storm.opacity) move(p.storm,1940,p.storm.y);
+    nightfall(!!q.dark,32);
+    show('moon',q.moon);
+    if (q.moon) move(p.moon,...(q.moonAt||pos.sun),100);
+    const points=starPoints(q.place);
+    stars.forEach((o,i)=>{
+      if (q.stars) move(o,...points[i],120);
+      aim(o,'opacity',+!!q.stars,55);
+    });
+    $('paper').classList.toggle('muted',!!q.muted);
   }
-  async function shrink() {
-    const el = part('large'), t = part('tree');
-    t.hidden = false;
-    t.style.visibility = 'hidden';
-    const veil = part('veil');
-    animate(veil,[{opacity:1},{opacity:0}],1200);
-    await Paper.glide(el,t,{scale:190/620,ms:1200});
-    t.style.visibility = '';
-    el.remove();
-    veil.remove();
-    part('outline').remove();
-  }
-  function leaves(n, orange = false) {
-    if (Paper.calm()) return;
-    for (let i=0;i<n;i++) {
-      const x = 302+(i*141)%358;
-      const leaf = add('falling',img('leaf'),[x,350+i%3*65,48,54]);
-      if (orange) leaf.style.filter = 'hue-rotate(-65deg) saturate(2)';
-      animate(leaf,[{}, {top:'68%',left:(x-45)/15.36+'%',rotate:'110deg'},
-        {top:'80%',left:(orange ? x+80 : 1020)/15.36+'%',rotate:'240deg',opacity:0}],2300,i*125).then(() => leaf.remove());
+  function plan(q) {
+    const {stage,answer,kind,example,step,place}=q;
+    q.weather='still';
+    q.muted=kind==='pick'||kind==='sort'||kind==='order';
+    if (stage===4 && kind==='make') {
+      q.ice='ice';
+      if (example) q.weather='snowy';
     }
+    if (stage===5 && kind!=='pick') {
+      q.dark=!example && (kind==='find'||answer==='night');
+      if (example) {q.sky={sun:[1100,155]}; q.weather='sunny';}
+      else if (q.dark) {
+        q.stars=q.moon=kind==='find'||step<2;
+        if (place==='world') q.sky={sun:[560,160]};
+      } else if (step<2) q.weather='sunny';
+    }
+    if (stage===6 || stage===8) {
+      if (kind==='word') q.season=answer;
+      if (q.piece) q.noLine=true;
+    }
+    if (stage===7) Skies.plan(q);
+    if (stage===9) q.season=Lessons.year[(Lessons.year.indexOf(q.sequence[0])+3)%4];
+    if (stage===11 && kind==='make') {
+      q.dark=answer==='summer';
+      q.season=q.dark?'winter':'summer';
+    }
+    if (stage===12) Year.plan(q);
+    return q;
   }
-  // Reveal different branches in turn, keeping the trunk still.
+  const visit=(options={},fast=true)=>Motion.travel({place:Motion.place,weather:'still',...options},fast);
+  function add(key,content,box,parent=holder) {
+    const node=document.createElement('div');
+    node.className='piece temporary'; node.dataset.part=key;
+    node.innerHTML=content;
+    Object.assign(node.style,position(box));
+    parent.append(node);
+    return node;
+  }
+  function tag(...keys) {
+    names=keys; tagKey=null;
+    if (!keys.length) return clearTags();
+    drawTags();
+    animate($('paper-tags').lastElementChild,[{opacity:0},{opacity:1}],550);
+  }
+  function drawTags() {
+    const {project,pieces}=Motion, unit=Motion.frame.clientWidth/1536;
+    const labels=names.map(k=>{
+      if (k.word) {
+        const pin=k.key?pieces[k.key]:null;
+        return {...k,pin:pin?project(pin.x,pin.y+(k.offset||0),pin.home.depth).slice(0,2):
+          project(...k.pin,k.depth||1.14).slice(0,2)};
+      }
+      const o=pieces[k],pin=project(o.x+(k==='tree'?51*o.bend:0),o.y,o.home.depth).slice(0,2);
+      const at={sun:[986,165],cloud:[335,145],rain:[290,375],snow:[290,374],
+        tree:[225,390],washing:[535,920],boat:[1304,490]}[k];
+      return {word:k==='sun'?'Sun':k,pin,at,id:k};
+    });
+    const key=[unit,...labels.flatMap(l=>l.pin.map(Math.round))].join();
+    if (key===tagKey) return;
+    tagKey=key;
+    $('paper-tags').innerHTML=labels.map(l=>Paper.label({...l,size:Math.max(38,17/unit)})).join('');
+  }
+  function clearTags() { tagKey=null; names=[]; $('paper-tags')?.replaceChildren(); }
   async function unfold(next) {
     if (Paper.calm()) return;
     next.style.visibility = 'hidden';
@@ -181,25 +213,63 @@ const Seasons = (() => {
     next.style.visibility = '';
     pieces.forEach(el => el.remove());
   }
+  const large=()=> $('paper').querySelector('[data-part="large"]');
+  async function grow(name) {
+    const t=Motion.part('tree');
+    add('outline','<svg viewBox="0 0 150 190"><path d="M61 188L67 126 46 107 C27 115 -4 94 3 66Q3 53 15 48Q13 15 48 17Q75 -15 109 18Q140 17 135 53 C164 82 130 125 102 109L81 130 86 188Z"/></svg>',[330,667,150,190]);
+    const veil=add('veil','',[768,512,1536,1024],$('paper'));
+    animate(veil,[{opacity:0},{opacity:1}],1200);
+    const el=add('large',big(name),[768,474,780,940],$('paper'));
+    const a=t.getBoundingClientRect(),b=el.getBoundingClientRect();
+    const from='translate('+(a.x+a.width/2-b.x-b.width/2)+'px,'+(a.y+a.height/2-b.y-b.height/2)+'px) scale('+a.height/b.height+')';
+    el.dataset.from=from;
+    t.style.visibility='hidden';
+    await animate(el,[{transform:from},{transform:'none'}],1400);
+  }
+  async function shrink() {
+    const el=large();
+    const veil=$('paper').querySelector('[data-part="veil"]');
+    animate(veil,[{opacity:1},{opacity:0}],1200);
+    await animate(el,[{transform:'none'},{transform:el.dataset.from}],1200);
+    Motion.part('tree').style.visibility='';
+    el.remove(); veil.remove();
+    holder.querySelector('[data-part="outline"]')?.remove();
+  }
   async function change(name) {
-    const el = part('large'), before = el.lastChild;
+    const el=large(), before=el.lastChild;
     el.insertAdjacentHTML('beforeend',big(name));
-    const next = el.lastChild;
-    const grow = name === 'spring' || name === 'autumn';
-    const motion = grow ? unfold(next) : animate(next,[{opacity:0},{opacity:1}],1500);
-    await Promise.all([season(name),animate(before,[{opacity:1},{opacity:0}],grow ? 2450 : 1500),motion]);
+    const next=el.lastChild;
+    season(name);
+    const grow=name==='spring'||name==='autumn';
+    await Promise.all([animate(before,[{opacity:1},{opacity:0}],grow?2450:1500),
+      grow?unfold(next):animate(next,[{opacity:0},{opacity:1}],1500)]);
     before.remove();
   }
-  async function timeBar() {
-    const strip = add('time',`<i></i><span class="token sun">${disc}</span>`,[480,746,610,52]);
-    if ($('desk').classList.contains('ring')) {
-      $('desk').append(strip);
-      Object.assign(strip.style,{left:'50%',top:'47%',width:'27%',height:'4%'});
+  function leaves(n,orange=false,petals=false,fly=false) {
+    if (Paper.calm()) return;
+    const parent=fly&&!petals?Motion.out:$('desk').classList.contains('dressing')?$('desk'):$('paper');
+    Motion.fit();
+    for (let i=0;i<n;i++) {
+      const x=510+(i*141)%530;
+      const leaf=add('falling',img(petals?'blossom':'leaf'),[x,250+i%3*65,64,68],parent);
+      if (petals) leaf.classList.add('petal');
+      if (orange) leaf.style.filter='hue-rotate(-65deg) saturate(2)';
+      const blow=fly&&!petals&&i%2===0;
+      animate(leaf,[{transform:'none'}, {transform:'translate(100%,310%) rotate(110deg)'},
+        {transform:'translate('+(blow?1800:220)+'%,850%) rotate(240deg)',opacity:blow?1:0}],2300,i*125).then(()=>leaf.remove());
     }
-    await Promise.all([animate(strip.lastChild,[{left:'0%'},{left:'100%'}],3000),
-      animate(strip.firstChild,[{width:'0%'},{width:'100%'}],3000)]);
-    strip.remove();
   }
-  return { reset, season, tree, big, object, ice, melt, animate, daylight, sunset, sky, night,
-    moon, stars, starPoints, grow, shrink, leaves, change, timeBar };
+  async function timeBar() {
+    const ring=$('desk').classList.contains('season-ring');
+    const parent=ring?$('desk'):$('paper');
+    const bar='<i></i><span class="token sun">'+disc+'</span>';
+    const el=$('paper').hidden?Earth.add('time',bar,[480,746,610,52]):
+      add('time',bar,ring?[768,481,400,42]:[768,925,720,56],parent);
+    await Promise.all([animate(el.lastChild,[{transform:'translateX(-588%)'},{transform:'none'}],3000),
+      animate(el.firstChild,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],3000)]);
+    el.remove();
+  }
+  return {wait,opening,mount,draw,reset,season,tree,big,animate,plan,arrive,visit,add,show,tag,clearTags,
+    object,hat,melt,winter,dark,nightfall,stars,starPoints,grow,large,shrink,leaves,change,timeBar,
+    get noLine(){return noLine;}};
 })();
