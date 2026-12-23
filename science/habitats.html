@@ -335,7 +335,7 @@
 <script src="../kit/stars.js"></script>
 <script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
 <script src="../kit/hub-core.js?v=7"></script>
-<script src="../kit/kit.js?v=27"></script>
+<script src="../kit/kit.js?v=28"></script>
 <script src="../kit/curriculum.js?v=41"></script>
 <script src="../kit/ladder.js?v=7"></script>
 <script src="../kit/guard.js?v=1"></script>
@@ -384,7 +384,7 @@
   }
 
   function updateSoundBtn() {
-    const on = Kit.setting('sounds', true) !== false;
+    const on = Kit.setting('sounds') !== false;
     $('#soundBtn').textContent = on ? '🔔 Sounds' : '🔕 Muted';
   }
   updateSoundBtn();
@@ -480,7 +480,7 @@
       btn.addEventListener('click', () => handleChoice(btn));
     });
     setFeedback('', '');
-    if (Kit.setting('readAloud', false)) say(currentQ.prompt);
+    if (Kit.setting('readAloud') === true) say(currentQ.prompt);
   }
 
   function handleChoice(btn) {
@@ -534,8 +534,8 @@
   function openGrownups() {
     resetArmed = false;
     const sum = deck.summary();
-    const soundOn = Kit.setting('sounds', true) !== false;
-    const readOn = Kit.setting('readAloud', false) === true;
+    const soundOn = Kit.setting('sounds') !== false;
+    const readOn = Kit.setting('readAloud') === true;
     $('#gpBody').innerHTML = `
       <p style="margin:0;color:var(--muted)"><b>Cards remembered:</b> ${sum.known} of ${CARDS.length}. Tricky cards return gently using Leitner spaced repetition.</p>
       <div class="gp-row">
@@ -544,8 +544,8 @@
         <button type="button" class="btn-secondary" id="gpReset">Reset card progress</button>
       </div>
     `;
-    $('#gpSound').addEventListener('click', () => { Kit.setSetting('sounds', !soundOn); updateSoundBtn(); openGrownups(); });
-    $('#gpRead').addEventListener('click', () => { Kit.setSetting('readAloud', !readOn); openGrownups(); });
+    $('#gpSound').addEventListener('click', () => { Kit.setting('sounds', !soundOn); updateSoundBtn(); openGrownups(); });
+    $('#gpRead').addEventListener('click', () => { Kit.setting('readAloud', !readOn); openGrownups(); });
     $('#gpReset').addEventListener('click', (e) => {
       if (!resetArmed) { resetArmed = true; e.target.textContent = 'Tap again to reset deck'; return; }
       Stars.save({ kind: 'deck', cards: {}, solved: 0, sitting: { done: 0 }, impulsiveCount: 0, level: 0, label: `0 of ${CARDS.length} known` });
@@ -560,8 +560,8 @@
   $('#gpClose').addEventListener('click', () => gpDlg.close());
   $('#grownBtn').addEventListener('click', openGrownups);
   $('#soundBtn').addEventListener('click', () => {
-    const on = Kit.setting('sounds', true) !== false;
-    Kit.setSetting('sounds', !on);
+    const on = Kit.setting('sounds') !== false;
+    Kit.setting('sounds', !on);
     updateSoundBtn();
   });
 

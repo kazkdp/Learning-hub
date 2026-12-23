@@ -395,7 +395,7 @@
 <script src="../kit/stars.js"></script>
 <script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
 <script src="../kit/hub-core.js?v=7"></script>
-<script src="../kit/kit.js?v=27"></script>
+<script src="../kit/kit.js?v=28"></script>
 <script src="../kit/curriculum.js?v=41"></script>
 <script src="../kit/turn.js?v=4"></script>
 <script src="../kit/ladder.js?v=7"></script>
@@ -476,7 +476,7 @@
   }
 
   function updateSoundBtn() {
-    const on = Kit.setting('sounds', true) !== false;
+    const on = Kit.setting('sounds') !== false;
     $('#soundBtn').innerHTML = on ? '<span class="ico">🔔</span><span class="tool-text">Sound on</span>' : '<span class="ico">🔕</span><span class="tool-text">Sound off</span>';
   }
   updateSoundBtn();
@@ -702,7 +702,7 @@
     cardView.hidden = true;
     playView.hidden = false;
     setUp(PV.makeItem(plan.stage - 1, plan.step), false);
-    if (Kit.setting('readAloud', false)) say(item.say || item.prompt);
+    if (Kit.setting('readAloud') === true) say(item.say || item.prompt);
     armIdle();
   }
 
@@ -894,8 +894,8 @@
   function openGrownups() {
     resetArmed = false;
     const p = ladder.panel();
-    const soundOn = Kit.setting('sounds', true) !== false;
-    const readOn = Kit.setting('readAloud', false) === true;
+    const soundOn = Kit.setting('sounds') !== false;
+    const readOn = Kit.setting('readAloud') === true;
     $('#gpBody').innerHTML = `
       <div class="gp-sec">
         <h3>Where your child is</h3>
@@ -932,8 +932,8 @@
     $('#gpEasier').addEventListener('click', () => { ladder.easier(); gpDlg.close(); nextStep(); });
     $('#gpHarder').addEventListener('click', () => { ladder.harder(); gpDlg.close(); nextStep(); });
     $('#gpDemo').addEventListener('click', () => { gpDlg.close(); runDemo(ladder.stage, { card: 'again', stage: ladder.stage }); });
-    $('#gpSound').addEventListener('click', () => { Kit.setSetting('sounds', !soundOn); updateSoundBtn(); openGrownups(); });
-    $('#gpRead').addEventListener('click', () => { Kit.setSetting('readAloud', !readOn); openGrownups(); });
+    $('#gpSound').addEventListener('click', () => { Kit.setting('sounds', !soundOn); updateSoundBtn(); openGrownups(); });
+    $('#gpRead').addEventListener('click', () => { Kit.setting('readAloud', !readOn); openGrownups(); });
     $('#gpReset').addEventListener('click', (e) => {
       if (!resetArmed) { resetArmed = true; e.target.textContent = 'Tap again to reset to Stage 1'; return; }
       ladder.restart();
@@ -947,8 +947,8 @@
   $('#gpClose').addEventListener('click', () => gpDlg.close());
   $('#grownBtn').addEventListener('click', openGrownups);
   $('#soundBtn').addEventListener('click', () => {
-    const on = Kit.setting('sounds', true) !== false;
-    Kit.setSetting('sounds', !on);
+    const on = Kit.setting('sounds') !== false;
+    Kit.setting('sounds', !on);
     updateSoundBtn();
   });
   $('#sayBtn').addEventListener('click', () => { if (item) say(item.say || item.prompt); });
