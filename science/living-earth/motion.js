@@ -3,7 +3,7 @@
 const Motion = (() => {
   const $ = id => document.getElementById(id);
   const frame=$('frame'), root=$('paper'), W=1536, H=1024;
-  const { img,art,views,position,outlines } = Earth;
+  const { img,art,views,position } = Earth;
   const layers={}, pieces={}, drops=[], leaves=[];
   const camera={x:768,y:512,z:1}, goals=new Map();
   let dirty=true,raf=0,last=0,clock=0,active=false,opened=false,epoch=0,unit=1;
@@ -244,8 +244,23 @@ const Motion = (() => {
     aim(pieces.tree,'snow',+(type==='snow'),105);
     aim(pieces.washing,'opacity',+(type!=='snow' && !Seasons.noLine),105);
   }
-  function prepare() {
+  function loadStage(stage) {
     if (!ready) build();
+    const needed = {
+      4:[4], 5:[5], 6:[6], 7:[7], 8:[6,8], 9:[6,8], 10:[6,8], 11:[6], 12:[6,8]
+    }[stage];
+    if (!needed) return;
+    const pending=[];
+    for (const im of root.querySelectorAll('img[data-src]')) {
+      if (!needed.includes(+im.dataset.stage)) continue;
+      im.src=im.dataset.src;
+      delete im.dataset.src;
+      pending.push(im.decode().catch(()=>{}));
+    }
+    if (pending.length) ready=Promise.all([ready,...pending]);
+  }
+  function prepare(stage) {
+    loadStage(stage);
     if (!opened) {
       root.hidden=false; fit();
       Object.assign(camera,{x:768,y:512,z:1});
@@ -380,7 +395,7 @@ const Motion = (() => {
       Seasons.animate(splash,[{scale:.2,opacity:1},{scale:1,opacity:0}],850,dx+100).then(()=>splash.remove());
     }
   }
-  return {camera,invalidate,get epoch(){return epoch;},layers,aim,project,out,prepare,soften,part,pieces,frame,move,tag:Seasons.tag,clearTags:Seasons.clearTags,cameraTo,travel,hide,mark:Earth.paperMark,reward,reset,destination,lift,local,fall,gust,fit,
+  return {camera,invalidate,get epoch(){return epoch;},layers,aim,project,out,loadStage,prepare,soften,part,pieces,frame,move,tag:Seasons.tag,clearTags:Seasons.clearTags,cameraTo,travel,hide,mark:Earth.paperMark,reward,reset,destination,lift,local,fall,gust,fit,
     wander(fn) {
       if (drift && !fn) {
         const fields=goals.get(pieces.cloud);

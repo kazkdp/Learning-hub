@@ -12,34 +12,14 @@ main { height:calc(100dvh - var(--bar-h,64px)); padding:clamp(12px,2.6vh,34px) 2
 #frame { grid-area:art; width:min(100%,150cqh); aspect-ratio:3/2; align-self:start; justify-self:end; touch-action:manipulation }
 #frame::before { opacity:.12 }
 #world { left:0; top:0; width:100%; aspect-ratio:3/2; pointer-events:none }
-.land, .trace, #labels, #layers { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.land, .trace { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
 .piece, .hit { position:absolute; translate:-50% -50%; padding:0; border:0; background:none }
 .piece > img, .token > img { position:absolute; width:100%; height:100%; inset:0; object-fit:contain; pointer-events:none }
 .piece > img.sun, .token > img.sun { inset:16%; width:68%; height:68%; filter:drop-shadow(1px 2px 2px #75471955) }
 .piece[data-part=tree] img { width:171%; max-width:none; left:-1.5%; transform-origin:30% 100% }
 .piece[data-part=boat] img { width:127%; max-width:none; left:-13.5%; transform-origin:50% 94% }
 .piece[data-part=washing] img { transform-origin:50% 100% }
-.piece > .sway { animation:sway 2.8s ease-in-out infinite alternate }
-.piece[data-part=washing] .sway { animation:billow 1.6s ease-in-out infinite alternate }
-.piece[data-part=leaf] { animation:blow 6.1s linear infinite }
 .piece[data-part=splash] { border-radius:50%; border:3px solid #6bbbe5 }
-.fall { overflow:hidden }
-.fall > img { inset:auto; height:auto; translate:-50% 0; filter:drop-shadow(1px 2px 1px #3a566477) }
-@keyframes sway { from { rotate:-4deg } to { rotate:4deg } }
-@keyframes billow { from { transform:skewX(0) } to { transform:skewX(-6deg) } }
-@keyframes blow {
-  from { left:-5%; rotate:-35deg }
-  40% { left:39%; rotate:30deg; translate:0 -160% }
-  70% { left:72%; rotate:70deg; translate:0 80% }
-  to { left:105%; rotate:125deg; translate:0 -100% }
-}
-@keyframes fall { from { top:-10% } to { top:100% } }
-@keyframes drift {
-  from { top:-14%; transform:translateX(0) }
-  40% { top:32%; transform:translateX(55%) }
-  76% { top:73%; transform:translateX(-40%) }
-  to { top:100%; transform:translateX(0) }
-}
 .faint { opacity:.32 }
 .piece.missed { opacity:.13; filter:grayscale(1) }
 .trace path[data-key] { fill:transparent; pointer-events:fill; cursor:pointer }

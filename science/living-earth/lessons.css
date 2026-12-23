@@ -1,12 +1,5 @@
-#world { isolation:isolate }
-#world.muted { opacity:.24 }
 #desk { inset:0; pointer-events:none; display:flex; align-items:center; justify-content:space-evenly; z-index:4 }
 #desk button, #desk .loose { pointer-events:auto }
-#labels { z-index:5 }
-.sea-edge { position:absolute; inset:0; clip-path:inset(0 0 43.65234375% 0) }
-#layers .night { z-index:4 }
-#layers .piece:is([data-part=moon],[data-part^=star-]) { z-index:5 }
-#layers:has(.night) .hit:is(.is-hint,.is-right) { z-index:6; pointer-events:none }
 .night { position:absolute; inset:0; background:rgb(70,84,140); mix-blend-mode:multiply; pointer-events:none }
 .piece[data-part^=star-] img { filter:drop-shadow(1px 1px 1px #32374e88) }
 .hit[data-key=stars] { border-radius:50% }

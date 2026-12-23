@@ -13,33 +13,35 @@ const Seasons = (() => {
     return el.animate(frames,{duration,delay,easing:'ease-in-out',fill:'backwards'}).finished.catch(()=>{});
   }
   function mount(layer,piece) {
+    // Keep the sheet order, but fetch each picture only when its lesson needs it.
+    const later=(name,stage)=>img(name).replace(' src=', ' data-stage="'+stage+'" data-src=');
     const {layers,part}=Motion;
     for (const name of ['spring','autumn','winter']) {
       const images=[];
       for (const key of ['far','middle','front']) {
         for (const white of layers[key].whites) {
           const im=new Image();
-          im.alt=''; im.src=art('layers/'+key+'-'+name); im.style.opacity=0;
+          im.alt=''; im.dataset.stage=name==='winter'?6:8; im.dataset.src=art('layers/'+key+'-'+name); im.style.opacity=0;
           white.before(im); images.push(im);
         }
       }
       colours[name]={images,opacity:0};
-      part('tree').insertAdjacentHTML('beforeend',img(tree(name)));
+      part('tree').insertAdjacentHTML('beforeend',later(tree(name),name==='winter'?6:8));
       variants[name]={node:part('tree').lastChild,opacity:0};
     }
-    piece('object','front',475,740,130,130,img('ice')+img('melting')+img('water'));
-    piece('hat','front',475,740,130,130,img('woolly')+img('sunhat'));
+    piece('object','front',475,740,130,130,later('ice',4)+later('melting',4)+later('water',4));
+    piece('hat','front',475,740,130,130,later('woolly',6)+later('sunhat',6));
     piece('glow','front',475,696,346,300,'');
-    piece('fog','air',-850,510,1536,360,img('fog-a')+img('fog-b')+img('fog-a'));
-    piece('rainbow','light',940,410.5,620,333);
-    piece('storm','air',-300,190,360,228);
+    piece('fog','air',-850,510,1536,360,later('fog-a',7)+later('fog-b',7)+later('fog-a',7));
+    piece('rainbow','light',940,410.5,620,333,later('rainbow',7));
+    piece('storm','air',-300,190,360,228,later('storm',7));
     night=layers.night={node:document.createElement('div'),opacity:0};
     night.node.className='night';
     $('paper').append(night.node);
     layer('stars',.55,false);
-    piece('moon','stars',1100,155,190,190);
+    piece('moon','stars',1100,155,190,190,later('moon',5));
     [39,28,44,32,38,26,41,34,40].forEach((w,i)=>{
-      stars.push(piece('star-'+i,'stars',0,0,w,w,img('star')));
+      stars.push(piece('star-'+i,'stars',0,0,w,w,later('star',5)));
     });
     holder=layers.front.sheet;
   }
@@ -70,10 +72,8 @@ const Seasons = (() => {
   function reset() {
     $('desk').replaceChildren();
     $('desk').className='';
-    $('world').classList.remove('muted');
     $('paper').classList.remove('muted');
     $('paper').querySelectorAll('.temporary').forEach(n=>n.remove());
-    $('layers').querySelectorAll('.night').forEach(el=>el.remove());
     if (!holder) return;
     for (const key of ['tree','hat','fog','sun','object']) {
       const node=Motion.part(key);
@@ -263,8 +263,7 @@ const Seasons = (() => {
     const ring=$('desk').classList.contains('season-ring');
     const parent=ring?$('desk'):$('paper');
     const bar='<i></i><span class="token sun">'+disc+'</span>';
-    const el=$('paper').hidden?Earth.add('time',bar,[480,746,610,52]):
-      add('time',bar,ring?[768,481,400,42]:[768,925,720,56],parent);
+    const el=add('time',bar,ring?[768,481,400,42]:[768,925,720,56],parent);
     await Promise.all([animate(el.lastChild,[{transform:'translateX(-588%)'},{transform:'none'}],3000),
       animate(el.firstChild,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],3000)]);
     el.remove();

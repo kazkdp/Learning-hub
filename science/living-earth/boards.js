@@ -18,7 +18,7 @@ const Boards = (() => {
       `<button class="loose" data-key="${key}" aria-label="${key}">${token(key)}</button>`).join('');
   }
   function lay(className, content) {
-    $($('paper').hidden?'world':'paper').classList.add('muted');
+    $('paper').classList.add('muted');
     desk.className = className;
     desk.innerHTML = content;
   }
@@ -60,7 +60,6 @@ const Boards = (() => {
     $('ask').hidden = false;
     $('line').textContent = q.line;
     const { kind, choices } = q;
-    if (q.stage>12) Earth.paint('still',{instant:true});
     if (kind === 'pick') return pictures(q);
     if (kind === 'sort') return sort(q);
     if (q.stage > 6) Year.draw(q);

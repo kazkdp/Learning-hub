@@ -19,13 +19,13 @@
 main:has(#frame.by-hand) #page,main[data-question=dress] #page {touch-action:none}
 #frame.by-hand {touch-action:none;cursor:grab}
 #frame.by-hand:active {cursor:grabbing}
-#frame:not(.crossing):has(#paper:not([hidden])) #world {visibility:hidden}
+#frame:has(#paper:not([hidden])) #world {visibility:hidden}
 #paper .piece.missed {opacity:.14!important}
 #paper .hit {border-radius:40%}
 #paper :is([data-part=tree],[data-part=washing]) .hit {border-radius:50%}
 #paper .piece[data-part=rain] .hit,#paper .piece[data-part=snow] .hit {border-radius:14%}
 @media (orientation:portrait),(max-width:620px) {
-  body:not(.turn-on) #page:has(#paper:not([hidden]),#frame.crossing),body:not(.turn-on) main[data-question^=s4-] #page {grid-template-rows:15dvh auto auto auto;align-items:center}
+  body:not(.turn-on) #page:has(#paper:not([hidden])),body:not(.turn-on) main[data-question^=s4-] #page {grid-template-rows:15dvh auto auto auto;align-items:center}
   main[data-question=dress] #answers.pp-tray {grid-template-columns:repeat(4,minmax(0,1fr))}
   main[data-question=dress] #answers .token {width:min(100%,13vh)}
   .over-frame {clip-path:inset(-4% -3% -4% -3% round 10px)}

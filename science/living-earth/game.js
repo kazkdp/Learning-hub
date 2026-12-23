@@ -41,7 +41,6 @@
     $('pin').replaceChildren();
     $('pin').style.visibility = '';
     $('feedback').textContent = '';
-    Earth.tag();
     Seasons.reset();
     Field.reset();
     Skies.stop();
@@ -54,7 +53,7 @@
     $('card').querySelector('button')?.focus({ preventScroll:true });
   }
   function start() {
-    Earth.paint('sunny');
+    Earth.cover();
     card(Earth.tray('sun') + '<h2>Living Earth</h2><button class="pp-key is-lead" id="start">Start</button>');
     $('start').onclick = next;
   }
@@ -166,7 +165,7 @@
       set() {
         $('cover').hidden = true;
         $('hear').hidden = true;
-        Motion.prepare();
+        Motion.prepare(n);
       },
       act: s => scene(s, q, {side,answer,make,pin,lift}),
       yours() {
@@ -180,6 +179,7 @@
   async function play(plan, example = false, fixed = false) {
     const token = round;
     const q = Weather.question(plan, fixed, example);
+    Motion.loadStage(q.stage);
     await Motion.travel(q.stage<=3?q:q.stage<=12?Seasons.plan(q):Field.view(q));
     if (token !== round) return;
     if (q.stage<=3) side(q);
@@ -243,7 +243,7 @@
     return say(text, duration);
   }
   function mark(q, key, state) {
-    if (q.kind === 'find') (q.stage<=12?Motion:Earth).mark(key, state);
+    if (q.kind === 'find') Motion.mark(key, state);
     else {
       const btn = Boards.button(key);
       btn.classList.remove('is-hint');
@@ -361,6 +361,7 @@
     panel.close();
     show.stop();
     clear();
+    Motion.loadStage(game.stage);
     if (game.id!=='dress') {
       const token=round;
       await Motion.travel({place:'world',weather:'still',puzzle:game.id==='mixed',noBoat:game.id==='mixed'});
