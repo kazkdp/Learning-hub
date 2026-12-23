@@ -11,7 +11,7 @@
 .paper-sheet [data-part=rain]>img,.paper-sheet [data-part=snow]>img {top:50%;height:auto}
 .paper-sheet :is([data-part=tree],[data-part=washing],[data-part=boat]) {transform-origin:50% 100%}
 .paper-sheet [data-part=tree] > .canopy:nth-child(2) {transform-origin:50% 100%;transform:skewX(-20deg)}
-.over-frame {position:absolute;pointer-events:none;z-index:10;
+.over-frame {overflow:clip;contain:paint;position:absolute;pointer-events:none;z-index:10;
   clip-path:inset(-6% -3% -3% -4% round 12px)}
 /* Keep a single shadow on the moving cut-out. */
 .over-frame .raised {will-change:transform;filter:drop-shadow(10px 20px 6px #3a2a1a5c)}

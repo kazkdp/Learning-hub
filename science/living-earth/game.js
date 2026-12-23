@@ -26,6 +26,7 @@
   function clear() {
     round++;
     if (current?.q.stage>12 || current?.q.game) Field.leave();
+    Garden.close();
     Hands.stop(); Motion.reset();
     current = null;
     $('line').textContent = '';
@@ -185,8 +186,12 @@
     if (q.stage>12) await Worlds.travel(q,Field.view(q),null,say);
     else await Motion.travel(q.stage<=3?q:Seasons.plan(q));
     if (token !== round) return;
+    if (q.meet?.length) {
+      await Garden.introduce(q.meet,say,()=>token===round);
+      if(token!==round)return;
+    }
     if (q.stage<=3) side(q);
-    else if (q.stage<=12) Boards.draw(q);
+    else if (q.stage<=12) await Boards.draw(q);
     else await Field.draw(q);
     if (example) await wait(1100); // curtains
     if (token !== round) return;
@@ -246,7 +251,7 @@
     return say(text, duration);
   }
   function mark(q, key, state) {
-    if (q.kind === 'find') Motion.mark(key, state);
+    if (q.kind === 'find' && !q.garden) Motion.mark(key, state);
     else {
       const btn = Boards.button(key);
       btn.classList.remove('is-hint');

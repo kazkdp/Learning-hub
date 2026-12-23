@@ -202,7 +202,7 @@ const Motion = (() => {
     }
     for (const {leaf,j,start} of leaves) {
       const t=(clock-start)%5.6;
-      if (!wind || t>2.2 || still) { if (leaf.style.opacity!=='0') leaf.style.opacity=0; continue; }
+      if (!wind || t>2.2 || still) { leaf.style.opacity=0; leaf.style.transform="none"; continue; }
       if (t<0) { moving=true; continue; }
       const [x,y,k]=project(346+t*(630+j*47),630-j*12-120*t+Math.sin(t*7+j)*36,1.05);
       leaf.style.opacity=Math.min(1,t*6,(2.2-t)*3);
@@ -292,7 +292,7 @@ const Motion = (() => {
       Object.assign(camera,{x:768,y:512,z:1});
       place='world'; weather='still'; wind=false; precip='';
       curls.hidden=true;
-      for (const {leaf} of leaves) leaf.style.opacity=0;
+      for (const {leaf} of leaves) { leaf.style.opacity=0; leaf.style.transform="none"; }
       goals.clear(); Seasons.opening();
       for (const l of Object.values(layers)) if (l.sheet) {
         l.snow=0; l.angle=calm()||!l.whites.length?0:-96;
@@ -403,7 +403,7 @@ const Motion = (() => {
       await Worlds.home(q.place);
       if (id!==epoch) return;
     } else if (!q.retain) Worlds.remember(q.place);
-    if ((q.kind==='find'||q.press) && !q.movement) {
+    if ((q.kind==='find'||q.press) && !q.movement && !q.garden) {
       Earth.paperTargets(q,layers,pieces,precip,project);
       if (q.step<2 && !q.press && !q.solo) {
         aim(layers.wash,'opacity',q.dark?.32:.68,125);

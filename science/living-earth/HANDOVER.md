@@ -1,8 +1,18 @@
 # Living Earth handover for Claude
 
+## Seasons
+
+On `living-earth-seasons-year4`, after Worlds. Section 0 takes priority. The guided trees, snow and lengths of scenes 6 and 8 stay. Stage 11 now asks for a prediction, then shows the day passing. No tree makes the evening dark.
+
+Kas clarified the old-save rule. Each garden and its main clue count as one introduction, answer first, two introductions at most. Save them in the game's own progress. Fall back to trees or limit garden-only choices to familiar gardens until all are known. Other clues are introduced when needed. The spring and autumn tree prompts in step 1 of stage 8 stay on trees. Their later repeats alternate too, to meet the half-garden rule.
+
+- Ran both repository checks and exercised all 49 practice IDs in 6 and 8–12, including misses, and the demos in 10 and 11. I looked at all six stages in the running app at 1366×650 and 390×844 for visible clues, shortcuts, cause and prior teaching. I compared all three seasonal backgrounds against summer by overlay. Fixed an early tap window during opening, then retested all four garden repairs.
+- Loaded old stage 11 progress, exercised the introduction planner, listened to all 12 lines with a test synthesiser and checked persistence across reload. Wind swipes on the hill, whole world and sea stayed exactly 2033 and 1366 pixels wide at the two requested heights. Played one question each in 1, 7, 13 and 25.
+- Local Chromium, accelerated timers and simulated input. No physical device, deployed site, native speech or wider replay of old stages. The later notes below describe earlier builds.
+
 ## Worlds
 
-[`living-earth-worlds`](https://github.com/kazkdp/Learning-hub/commits/living-earth-worlds/) · App `65b0d38` · Based on `living-earth-final` at `787f5e3` with `living-earth-worlds-art` at `f47e559` merged in. The earlier fixes and seasons work are included. This branch has not been published to main.
+[`living-earth-worlds`](https://github.com/kazkdp/Learning-hub/commits/living-earth-worlds/) · App `65b0d38` · Based on `living-earth-final` at `787f5e3` with `living-earth-worlds-art` at `f47e559` merged in. The earlier fixes, guided tree and snow are included. The garden and evening predictions arrived later. This branch has not been published to main.
 
 Uplands, Waters and Shore open for stages 13, 14 and 15. The first visits have 8, 7 and 6 beads respectively, including “This is another place.” Replays after that visit have 7, 6 and 5. Stages 16 and 19 teach at home and use the new pictures in practice. Stages 17 and 18 and Mixed-up world stay at home. The stage and question IDs, facts, scoring and ladder are unchanged.
 

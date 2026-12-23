@@ -9,8 +9,8 @@ const Hands = (() => {
     const kind=['s1-cloud','s1-rain','s1-from'].includes(q.id)?'carry':
       ['s2-wind','s2-make-wind'].includes(q.id)?'swipe':
       q.id==='s4-melt'?'warm':q.stage===5?(q.answer==='day'?'down':'up'):
-      q.stage===6 && q.kind!=='sort'?'tab':q.stage===7 && q.answer==='fog'?'wipe':
-      q.stage===8 && ['spring','autumn'].includes(q.answer)?q.answer:q.stage===9?'ring':q.stage===11?'arc':
+      q.stage===6 && !q.garden && q.kind!=='sort'?'tab':q.stage===7 && q.answer==='fog'?'wipe':
+      q.stage===8 && !q.garden && !q.piece && ['spring','autumn'].includes(q.answer)?q.answer:q.stage===9?'ring':q.stage===11&&!q.predict?'arc':
       ['s13-hill','s13-mountain','s13-high'].includes(q.id)?'hill':
       ['s14-river','s14-downhill'].includes(q.id)?'river':
       ['s15-coast','s15-beach','s15-cliff'].includes(q.id)?'coast':

@@ -12,10 +12,10 @@ const Boards = (() => {
     return skyKeys.includes(key) ? Earth.tray(key) :
       `<span class="token">${seasons.includes(key) ? S.big(key) : img(key)}</span>`;
   }
-  function tray(choices) {
+  function tray(choices,garden=false) {
     answers.className = 'pp-tray';
     answers.innerHTML = choices.map(key =>
-      `<button class="loose" data-key="${key}" aria-label="${key}">${token(key)}</button>`).join('');
+      `<button class="loose" data-key="${key}" aria-label="${key}">${garden?Garden.card(key):token(key)}</button>`).join('');
   }
   function lay(className, content) {
     $('paper').classList.add('muted');
@@ -41,9 +41,10 @@ const Boards = (() => {
       ${dark ? '<span class="night"></span>' : ''}${sky}</span>${evening ? Year.clock : ''}</span>`;
   }
   function pictures(q) {
-    const landscape = [5,11].includes(q.stage);
+    if(q.predict) { Year.noon(q); Year.cards(q); return; }
+    const landscape = !q.garden && [5,11].includes(q.stage);
     lay('pictures '+(landscape ? 'landscapes' : 'count-'+q.choices.length),q.choices.map(key =>
-      `<button class="pp-card" data-key="${key}" aria-label="${key}">${landscape ? miniature(q,key) : S.big(key)}</button>`).join(''));
+      `<button class="pp-card" data-key="${key}" aria-label="${key}">${q.garden?Garden.card(key,q.stage===11&&key==='winter'):landscape ? miniature(q,key) : S.big(key)}</button>`).join(''));
   }
   function sort(q) {
     lay('sort',`<div class="loose" id="piece">${token(q.piece)}</div>`);
@@ -56,19 +57,23 @@ const Boards = (() => {
       <path d="M300 512H1250" class="path"/><path d="M485 485l30 27-30 27M1000 485l30 27-30 27" class="arrow"/></svg>
       <div class="hole pp-hole">${img('ice')}</div><div class="hole pp-hole next"></div><div class="hole pp-hole"></div>`);
   }
-  function draw(q) {
+  async function draw(q) {
     $('ask').hidden = false;
     $('line').textContent = q.line;
     const { kind, choices } = q;
     if (kind === 'pick') return pictures(q);
     if (kind === 'sort') return sort(q);
     if (q.stage > 6) Year.draw(q);
+    if(q.garden||q.piece&&q.kind==='word') {
+      await Garden.draw(q);
+      if($('line').textContent!==q.line)return;
+    }
     if (q.press) { $('line').textContent='Press the storm cloud.'; return; }
     if (q.stage===4 && kind==='order') icePath();
     if (kind === 'word') {
       answers.innerHTML = choices.map(k => `<button class="pp-card" data-key="${k}">${k}</button>`).join('');
     }
-    if (kind === 'make' || kind === 'order') tray(choices);
+    if (kind === 'make' || kind === 'order') tray(choices,q.garden);
   }
 
   async function carry(source, dest, copy, hand, lift) {
@@ -129,18 +134,11 @@ const Boards = (() => {
       const source = button(key).firstChild;
       copy ||= ctx.lift(source);
       source.style.visibility = 'hidden';
-      await Paper.glide(copy,q.missing ? part(q.missing) : desk.querySelector('.next'));
+      await Paper.glide(copy,q.missing ? q.garden?Garden.vacancy():part(q.missing) : desk.querySelector('.next'));
       await back(copy,source);
       source.style.visibility = '';
     } else if (q.kind === 'make') {
       if (q.stage === 7) return Skies.make(q,key,copy,ctx);
-      if (q.stage === 11) {
-        await Year.putEvening(key,copy,ctx.lift);
-        if (!ctx.active()) return;
-        await ctx.feedback(key === 'summer' ? 'Summer evenings are light.' : 'Winter evenings are dark.',2000);
-        button(key).firstChild.style.visibility = '';
-        return;
-      }
       await putIce(key,copy,ctx);
       if (!ctx.active()) return;
       await ctx.feedback(key === 'sun' ? 'The Sun melts the ice.' : 'It is cold. The ice stays hard.',2000);
@@ -158,7 +156,7 @@ const Boards = (() => {
   }
   async function fix(item,key,ctx) {
     const {q} = item;
-    await Year.take(key);
+    if(q.garden) Garden.take(q); else await Year.take(key);
     if (!ctx.active()) return;
     await ctx.feedback(item.shown ? q.after.slice(5) : q.after,1850);
     if (!ctx.active()) return;
@@ -190,7 +188,7 @@ const Boards = (() => {
         q.choices = q.choices.filter(k => k !== key);
         q.right = [next];
         q.answer = next;
-        if (q.stage === 9) q.tip = Lessons.nextTip[next];
+        if (q.stage === 9) q.tip = (q.garden?Garden.next:Lessons.nextTip)[next];
         item.missed.clear();
         for (const k of q.choices) {
           button(k).disabled = false;
@@ -276,9 +274,10 @@ const Boards = (() => {
     else if (q.kind === 'make') {
       if (q.stage === 4) await putIce(key,copy,ctx);
       if (q.stage === 7 && await makeRainbow(item,key,copy,ctx)) return;
-      if (q.stage === 11) await Year.putEvening(key,copy,ctx.lift);
-      if (q.missing) await Year.replace(q,key,copy,ctx.lift);
-    } else if (q.stage === 12) return fix(item,key,ctx);
+      if (q.garden && q.missing) await Garden.replace(key,copy,ctx.lift);
+      else if (q.missing) await Year.replace(q,key,copy,ctx.lift);
+    } else if(q.predict) await Year.runDay(q);
+    else if (q.stage === 12) return fix(item,key,ctx);
     else if (key === 'storm' && right) {
       if (!q.example) {
         await ctx.feedback(q.yes,1600);
@@ -291,5 +290,5 @@ const Boards = (() => {
     else if (!spoken) await ctx.feedback(item.shown ? q.shown : q.yes,2100);
     if (ctx.active()) ctx.finish(item);
   }
-  return { button, draw, pictures, tray, carry, back, respond, lay };
+  return { button, miniature, draw, pictures, tray, carry, back, respond, lay };
 })();

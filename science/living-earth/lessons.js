@@ -38,10 +38,13 @@ const Lessons = (() => {
   stage('summer-winter');
   task('winter',1,'pick','winter','Tap the winter tree.','Its branches are bare.','Yes! The winter tree.',pair);
   task('summer',1,'pick','summer','Tap the summer tree.','It has green leaves.','Yes! The summer tree.',pair);
-  task('cold',3,'pick','winter','Which season is the coldest?','Winter is the coldest.','Yes! Winter.',pair);
-  task('warm',3,'pick','summer','Which season is the warmest?','Summer is the warmest.','Yes! Summer.',pair);
+  task('cold',3,'pick','winter','Which season is the coldest?','Look for the frost.','Yes! Winter.',pair);
+  task('warm',3,'pick','summer','Which season is the warmest?','Look for the sun hat.','Yes! Summer.',pair);
   for (const season of pair.split(' ')) {
     const hot = season === 'summer', piece = hot ? 'sunhat' : 'woolly';
+    task('garden-'+season,2,'pick',season,'Tap '+season+'.',hot?'Look for the paddling pool.':'Look for the frost.',hot?'Yes! Summer.':'Yes! Winter.',pair);
+    task(hot?'pool':'gloves',2,'sort',season,hot?'When do I play in this?':'When do I wear these?',
+      hot?'A paddling pool is for warm days.':'Gloves are for cold days.','Yes! In '+season+'.',pair,{piece:hot?'pool':'gloves'});
     task('word-'+season,2,'word',season,'Is it summer or winter?',hot ? 'The tree has green leaves.' : 'The branches are bare.',
       'Yes! It is '+season+'.',pair);
     task(piece,2,'sort',season,'When do I wear this?',hot ? 'A sun hat is for warm days.' : 'A woolly hat is for cold days.',
@@ -70,6 +73,9 @@ const Lessons = (() => {
     task('word-'+name,2,'word',name,'Which season is it?',tips[i],yes,four);
   });
 
+  task('daffodils',3,'word','spring','When do I see daffodils?','It is after winter.','Yes! In spring.',four,{piece:'daffodils'});
+  task('conkers',3,'word','autumn','When do I see conkers?','It is after summer.','Yes! In autumn.',four,{piece:'conkers'});
+
   stage('round-year');
   const nextTip = {summer:'Next come lots of green leaves.',autumn:'Next, the leaves change colour.',
     winter:'Next, the branches are bare.',spring:'Next, new leaves grow.'};
@@ -82,8 +88,8 @@ const Lessons = (() => {
 
   stage('season-weather');
   task('snow',1,'pick','winter','When is snow most likely?','Snow needs cold weather.','Yes! In winter.',four);
-  task('cold',1,'pick','winter','Which season is the coldest?','The branches are bare.','Yes! Winter.',four);
-  task('warm',1,'pick','summer','Which season is the warmest?','It has lots of green leaves.','Yes! Summer.',four);
+  task('cold',1,'pick','winter','Which season is the coldest?','Look for the frost.','Yes! Winter.',four);
+  task('warm',1,'pick','summer','Which season is the warmest?','Look for the paddling pool.','Yes! Summer.',four);
   task('rain',2,'word','yes','Can it rain in summer?','It can rain in any season.','Yes! It can rain in any season.','yes no');
   task('not-warm',2,'word','no','Is winter the warmest season?','Winter is the coldest.',
     "That's right. Winter is the coldest.",'yes no',{season:'winter'});
@@ -91,8 +97,8 @@ const Lessons = (() => {
     "That's right. Summer is the warmest.",'yes no',{season:'summer'});
 
   stage('long-short-days');
-  task('light',1,'make','summer','Make the evening light.','Summer days are long.','Yes! Summer evenings are light.',pair);
-  task('dark',1,'make','winter','Make the evening dark.','Winter days are short.','Yes! Winter evenings are dark.',pair);
+  task('light',1,'pick','light',"It is summer. Is 7 o'clock light or dark?",'Summer days are long.','Yes! It is still light.','light dark',{season:'summer',predict:true});
+  task('dark',1,'pick','dark',"It is winter. Is 7 o'clock light or dark?",'Winter days are short.','Yes! It is dark.','light dark',{season:'winter',predict:true});
   task('winter',1,'pick','winter',"It is 7 o'clock in the evening. Tap winter.",'In winter it gets dark early.','Yes! Winter.',pair);
   task('summer',1,'pick','summer',"It is 7 o'clock in the evening. Tap summer.",'In summer it is still light.','Yes! Summer.',pair);
   task('long',2,'word','summer','When are the days long?','It is still light in the evening.','Yes! In summer.',pair);
@@ -114,13 +120,21 @@ const Lessons = (() => {
   }
 
 
+  for(const [season,wrong,correct,other,tip,after] of [
+    ['summer','gloves','pool','sunhat','What is for cold days?','Yes! Those are for winter.'],
+    ['winter','pool','gloves','woolly','What is for warm days?','Yes! That is for summer.'],
+    ['autumn','daffodils','conkers','fallen','Daffodils grow in spring.','Yes! Those are for spring.'],
+    ['spring','conkers','daffodils','','Conkers fall in autumn.','Yes! Those are for autumn.']
+  ]) task(season+'-garden',other==='fallen'||!other?2:1,'find',wrong,'It is '+season+'. What is wrong?',tip,
+    'Yes! Now it is all '+season+'.',[wrong,'fence','step',other].filter(Boolean).join(' '),{season,wrong,replacements:[correct,wrong],after});
+
   function locations(t,stage,step) {
     if (stage === 7) {
       if (t.id === 's7-storm') return ['hill','world'];
       if (['s7-first','s7-far'].includes(t.id)) return ['sea','world','hill'];
       return ['world'];
     }
-    if (stage === 11 && !step) return ['hill'];
+    if (stage === 11 && (!step||t.predict)) return ['hill'];
     if (stage === 11 && step === 2 && t.kind === 'pick') return ['sea'];
     if (stage === 12 || t.kind === 'find' || t.kind === 'make' ||
         t.kind === 'word' && [6,8,10].includes(stage) || stage === 11 && t.kind === 'pick') return ['hill','world'];
@@ -143,6 +157,7 @@ const Lessons = (() => {
       const answer = t.id === 's9-two' ? year[two] : t.answer;
       for (const place of locations(t,stage,step)) {
         let rank = counts[t.id] || 0;
+        if(stage===12 && !fixed && !example && t.id.endsWith('-garden')!==!last?.garden) rank+=400;
         if (stage === 10 && t.answer === 'yes') rank /= 2;
         if (t.id === 's9-two') rank = last?.id === t.id ? rank : -500;
         // Some tasks only fit one view (for instance the rainbow).
@@ -194,6 +209,7 @@ const Lessons = (() => {
       q.choices = shuffle(q.choices);
       if (q.choices.indexOf(q.answer) === last?.slot) q.choices.push(q.choices.shift());
     }
+    if([6,8,9,10,11,12].includes(stage)) Garden.plan(q,counts,history);
     return q;
   }
   return { stages, question, year, nextTip };
