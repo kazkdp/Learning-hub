@@ -29,7 +29,7 @@ A child who has played one game already knows how every other game starts, shows
    - Harder version of a kind already learned: **⬆️ Next stage!** and one line saying what's new.
    - End of sitting: "That's *[N] [sums / questions / sentences]*! 🎉 Shall we keep going?" with two buttons, **🏠 Home** and **Next**, and no others 🔒 (Kas, 22 Dec 2026).
    - Top of the game: one "*[Name]* expert! 🏆" card with the same question and the same two buttons.
-4. **The same feedback.** Right first time: the hub's star or charge flies and chimes (no fanfare of the game's own when the hub plays one). Wrong: a soft sound, a small wobble, and the wrong choice greys out. No buzzer, no "Wrong!", no red crosses.
+4. **The same feedback.** Right first time: the hub's star or charge flies and chimes (no fanfare of the game's own when the hub plays one). Wrong: a soft sound, a small wobble, and the wrong choice greys out. New and redesigned apps say how it went on the strip along the bottom, yellow or green (🔒 Kas, 23 Dec 2026; `PAPER-LOOK.md` section 7). No buzzer, no "Wrong!", no red crosses.
 5. **The same help** (§6).
 6. **The same grown-ups button 👪** in a corner away from the play area. It opens only with a press-and-hold of about a second (`data-grownups`), so a child can't change his stage with one tap (22 Nov 2026: that is how Addition's stage 5 was reached). Contents in §10.
 7. **The same voice and sound.** One warm en-GB voice (pre-recorded clips, with the browser's en-GB voice as fallback), played through `Kit.speak()` so the Sensory Profile's voice speed applies. Soft sounds; the bar's 🔔 Sound button switches sounds (and voice, where the game has one) on or off through the shared `sounds` / `readAloud` settings; "reduce motion" is respected.
@@ -52,7 +52,7 @@ A child who has played one game already knows how every other game starts, shows
 
 ### The paper look 🔒 (Kas, 22 Dec 2026: the default for every app)
 
-Every app looks like a beautiful handmade paper book: **pictures are paper cut-outs in layers, words and buttons are card**, on a warm page with plenty of space. Premium and minimal. Never white boxes on a web page. The idea is shared; the colours (pastel or deep), the kind of paper, the main object and the pictures are each app's own, so no two apps look the same.
+Every app looks like a beautiful handmade paper book: **pictures are paper cut-outs in layers, words and buttons are card**, on a warm page with plenty of space. Premium and minimal. Never white boxes on a web page. The idea is shared; the colours (pastel or deep), the kind of paper, the main object and the pictures are each app's own, so no two apps look the same. Soft pastel, Montessori-style colours like the hub's front page are welcome (Kas, 23 Dec 2026).
 
 **Read `PAPER-LOOK.md` before you design or redesign anything.** It has the cut-outs, the layout and sizes, light, colour, movement, the kit's pieces, the steps for redesigning an old app, and the "Is it premium yet?" list. `kit/paper-kit.html` shows it all. My Body is the best example.
 
@@ -137,7 +137,7 @@ Every game with stages uses the one ladder, so every game starts, moves on, find
   3. After 2–3 misses: the right part of the picture, or the right card, glows.
   4. After 3–5 misses on the same thing: it's shown or done for the child, and play carries on.
 - Design out guessing: shuffle answer positions; make wrong answers about as long as the right one (the longest answer mustn't be a clue); make "tap everything" fail (in Addition stage 2, one ball too many and they all bounce back out).
-- **Next** appears only once it's solved, and play moves on by itself after about 2 seconds.
+- **Next** appears only once it's solved, and play moves on by itself: after about 5 seconds in apps with the strip along the bottom (`PAPER-LOOK.md` section 7), about 2 seconds in the others until they are redesigned.
 - **The tap guard** (`kit/guard.js`) on every choice game: taps in the first half-second of a new item and for 0.7 s after a miss are ignored; 3 taps on different choices within 1.4 s, or 3 answers in a row under 0.6 s, pause play calmly ("Slow down — let's look together") and mark the item `impulsive`: no stars, no effect on the level or the grown-ups' figures. 3 misses in a row on the same position (always the left button) signal the game to add a clearer visual cue.
 
 ## 7. Stars
