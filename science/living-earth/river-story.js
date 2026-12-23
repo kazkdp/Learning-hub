@@ -118,7 +118,7 @@ const Story=(()=>{
       await Banks.demo(s,piece,centres[1]);piece.remove();hole.remove();
     }
   }
-  return {draw,scene};
+  return {draw,scene,route};
 })();
 
 for(let stage=47;stage<=52;stage++){

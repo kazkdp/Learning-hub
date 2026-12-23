@@ -12,7 +12,7 @@ const Interior=(()=>{
   const light=([x,y],d=11)=>put('',x,y,d,d,'lit-part');
   const hit=(key,xy,d=13)=>YearFive.button(key,...xy,d,d,'y-spot deep-ring');
   const globe=()=>pic('globe',75,50,85)+pic('house-pin',73,12,11);
-  const world=i=>pic(model(i),75,50,100,97,'model');
+  const world=i=>pic(model(i),75,50,100,100,'model');
   const pointer=([x,y],[u,v],arrow=false)=>{
     const angle=Math.atan2(v-y,u-x)*180/Math.PI;
     const body='<path d="M'+x+' '+y+'L'+u+' '+v+'"/>'+
@@ -54,6 +54,7 @@ const Interior=(()=>{
     return put(world(m)+light(points[m%3][i]),50,48,135,90,'cut-study')+(window?material(i):'');
   }
   async function reveal(i,m){
+    for(const ring of desk.querySelectorAll('.deep-ring'))ring.remove();
     await YearFive.melt(study(i,m));
     if(i===2)await tween(one('.material'),[{rotate:'0deg'},{rotate:'65deg'}],1200);
     else await glow(one('.material'));

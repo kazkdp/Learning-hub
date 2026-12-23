@@ -60,12 +60,33 @@ const Blocks=(()=>{
   function path(q,demo){
     const slip=q.stage===59;
     set(block(demo?0:q.style,slip)+grips(slip));
-    const node=one('.rock-grip:last-child'),paint=painter(desk,slip,false);
+    const handles=desk.querySelectorAll('.rock-grip');
+    let left=false,paint=painter(desk,slip,false);
     if(!slip)add(bar());
-    return {node,point:t=>YearFive.point(slip?[127,56+t*22]:[127-t*28,68]),
-      paint(t){if(!Paper.calm())paint(slip?t*.96:t);},
+    return {node:handles[1],point:t=>YearFive.point(slip?[127,56+t*14]:[127-t*18,68]),
+      grip(x){
+        const r=desk.getBoundingClientRect();
+        left=x<r.left+r.width/2;
+        this.node=handles[left?0:1];
+        paint=painter(desk,slip,left);
+      },
+      trace(start,dx,dy){
+        const value=start.from+(left?-1:1)*(slip?dy/235:-dx/285);
+        this.pulling=!slip&&value<0;
+        if(this.pulling&&!Paper.calm())paint(Math.max(-1,value));
+        return value;
+      },
+      paint(t){
+        if(Paper.calm()||this.pulling)return;
+        paint(slip?t*.96:t);
+        handles.forEach((g,i)=>{
+          if(slip)g.style.transform='translateY('+(i?1:-1)*t*70+'%)';
+          else g.style.transform='translateX('+(i===Number(!left)?(left?1:-1)*t*89:0)+'%)';
+        });
+      },
       end:async()=>{
-        if(Paper.calm())await move(1,slip);
+        handles.forEach(g=>g.remove());
+        if(Paper.calm())await move(1,slip,0,left);
         else if(slip){paint(1);await shake();}
       }};
   }
@@ -75,10 +96,12 @@ const Blocks=(()=>{
     const root=set(block(q.style)+handle(q.left,false,'push')+handle(!q.left,false,'push'));
     let node=one('.grip-tap'),grip=one('.rock-grip'),paint=painter(root,false,q.left);
     node.previousElementSibling.classList.add('turn-grip');
-    let start,amount=0,delta=0;
+    let start,amount=0,delta=0,previous=0;
     for(const handle of root.querySelectorAll('.grip-tap')){
       handle.onpointerdown=e=>{
         if(e.button!==0||q.locked)return;
+        if(node!==handle){amount=0;grip.style.transform='';}
+        previous=amount;
         node=handle;grip=node.previousElementSibling;
         q.left=parseFloat(node.style.left)<50;
         paint=painter(root,false,q.left);
@@ -87,20 +110,20 @@ const Blocks=(()=>{
       handle.onpointermove=e=>{
         if(start==null)return;
         delta=(q.left?1:-1)*(e.clientX-start)/(desk.clientWidth*.26);
-        amount=Math.max(-1,Math.min(1,delta));
+        amount=Math.max(-1,Math.min(1,previous+delta));
         if(!Paper.calm()){
           paint(amount);
           grip.style.transform='translateX('+(q.left?1:-1)*amount*89+'%)';
         }
       };
-      // A short drag springs back. A tap or a push beyond halfway completes.
+      // A short drag can be continued. A tap or a push beyond halfway completes.
       handle.onpointerup=()=>{
         if(start==null)return;
         start=null;
-        node.dataset.key=delta<-.5?'pull':'push';
-        if(Math.abs(delta)>.06&&Math.abs(delta)<.5){
+        node.dataset.key=amount<=-.5?'pull':'push';
+        if(Math.abs(delta)>.06&&Math.abs(amount)<.5){
           node.addEventListener('click',e=>e.stopPropagation(),{once:true});
-          amount=0;paint(0);grip.style.transform='';
+          node.style.transform=grip.style.transform;
         }
         delta=0;
       };

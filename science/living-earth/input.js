@@ -120,6 +120,7 @@ function followPaper(t,frame,move,finish,begin,touch) {
   on(frame.closest('main'),'pointerdown',e=>{
     if (start||t.done||e.button!==0||e.target.closest('#ask')||e.target.closest('button') && !path.control) return;
     if (path.tap?.(e.target)) { e.preventDefault(); finish(); return; }
+    path.grip?.(e.clientX);
     const r=path.bounds?.()||path.node.getBoundingClientRect();
     if (e.clientX<r.left-60 || e.clientX>r.right+60 || e.clientY<r.top-60 || e.clientY>r.bottom+60) return;
     if (path.control) e.preventDefault();
@@ -166,7 +167,8 @@ function followPaper(t,frame,move,finish,begin,touch) {
   });
   on(frame,'pointerup',e=>{
     if (e.pointerId!==start?.id) return;
-    if (!start.moved || Paper.calm()) finish();
+    if (path.pulling) { path.pulling=false;move(0,180); }
+    else if (!start.moved || Paper.calm() || path.grip && path.progress>=.5) finish();
     start=null;
   });
   on(frame,'pointercancel',e=>{ if (start?.id===e.pointerId) start=null; });

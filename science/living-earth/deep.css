@@ -57,3 +57,5 @@
 .y-work .pod.loose>img{width:100%;height:100%}
 .rising .magma-rise,.flowing .lava-run{stroke-dasharray:100;stroke-dashoffset:100}
 .flowing .ash-cloud{opacity:0}
+.flowing.continuing .ash-cloud{opacity:1}
+.flowing.continuing .lava-run{stroke-dashoffset:62}

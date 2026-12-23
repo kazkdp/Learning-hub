@@ -67,11 +67,24 @@ def colour(rgb,alpha,name,quality=80):
     im.putalpha(Image.fromarray(alpha.astype('uint8')*255))
     im.save(art/(name+'.webp'),quality=quality)
 
-pins = dict(UK=(-2,53),Canada=(-104,55),Australia=(134,-25),Brazil=(-35,-8),Africa=(-16,15))
+pins = dict(UK=(-2,53),Canada=(-93,53),Australia=(134,-25),Brazil=(-40,-19),Africa=(-16,15))
 near = dict(Japan=(143,38),Iceland=(-18,65),Andes=(-74,-25),NZ=(175,-40),Indonesia=(106,-10))
 pins.update({k:tuple(edges[tree.query(v)[1]]) for k,v in near.items()})
-pins.update(Hawaii=hawaii,Amazon=(-62,-4),Sahara=(12,23),north=(-103,72),ice=(24,-79),peak=(37,-3),grass=(-99,39),wet=(23,0),cold=(-42,73),mild=(173,-42))
+pins.update(Hawaii=hawaii,Amazon=(-62,-4),Sahara=(12,23),north=(-153,70),ice=(24,-79),peak=(37,-3),grass=(-99,39),wet=(23,0),cold=(-45,67),mild=(173,-42))
 print('Sample',len(dots),len(marks),pins)
+# Smooth at source resolution. Nearest classified cell supplies missing coastline pixels.
+from zipfile import ZipFile
+from scipy.ndimage import distance_transform_edt, gaussian_filter
+zones = np.zeros((360,720),dtype='uint8')
+with ZipFile(src/'zones2') as z:
+    for row in z.read(z.namelist()[0]).decode().splitlines()[1:]:
+        b,a,k = row.split()
+        zones[int((90-float(b))*2),int((180+float(a))*2)] = dict(A=1,B=2,C=3,D=3,E=4)[k[0]]
+zones = zones[tuple(distance_transform_edt(zones==0,return_distances=False,return_indices=True))]
+zones = 1+np.argmax([gaussian_filter((zones==k).astype(float),2.5) for k in range(1,5)],axis=0)
+for k in ['UK','Amazon','Sahara','north','ice','grass','mild','cold','wet']:
+    a,b = pins[k]
+    print(k,zones[int(180-2*b),int(360+2*a)])
 locations = []
 for index,centre in enumerate([None,-52,127]):
     w,h = (1600,800) if not index else (880,880)
@@ -91,6 +104,9 @@ for index,centre in enumerate([None,-52,127]):
     rgb = np.where(m[:,:,None],[147,186,79],[43,162,202])+light[:,:,None]
     name = ['earth-flat','earth-west','earth-east'][index]
     colour(rgb,alpha,name)
+    if index<2:
+        keys = np.where(m&alpha,zones[ix[0]//5,ix[1]//5],0)
+        Image.fromarray((keys*50).astype('uint8')).save(art/(name+'-climate.webp'),lossless=True)
     if not index: colour(rgb,plate[ix]&alpha,'south-plate',56)
     factor = 2
     def coords(path):
@@ -109,7 +125,12 @@ for index,centre in enumerate([None,-52,127]):
                 if np.isnan(a): continue
                 if kind=='dots': pen.ellipse((a-15,b-15,a+15,b+15),'#ffe36a','#4f271c',4)
                 else: pen.polygon([(a,b-31),(a-27,b+21),(a+27,b+21)],'#d64e35','#fff5df',5)
-        im.resize((w,h),Image.Resampling.LANCZOS).save(art/(name+'-'+kind+'.webp'),quality=82)
+        im = im.resize((w,h),Image.Resampling.LANCZOS)
+        if kind=='lines':
+            alpha = im.getchannel('A').point(lambda v: round(v/17)*17)
+            im = Image.new('RGBA',(w,h),'#273447')
+            im.putalpha(alpha)
+        im.save(art/(name+'-'+kind+'.webp'),quality=82,lossless=kind=='lines')
     for kind in ('lines','dots','marks'): layer(kind,lines if kind=='lines' else [])
     table = {}
     for k,p in pins.items():

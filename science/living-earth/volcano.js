@@ -21,30 +21,32 @@ const Volcano=(()=>{
       '" fill="none" stroke-linecap="round" stroke="'+c+'" stroke-width="'+(j?2.4:5)+'"/>').join('');
     const ash=put('<i></i><i></i><i></i>',75,y-11,37,12,'ash-cloud');
     const paint=bg(name(type)+'-open')+svg((stage!=='quiet'&&!cool?liquid:'')+(out?lava:''))+
-      (stage==='flow'?ash:'')+(stage==='back'?Interior.pointer([b?135:108,b?51:57],[b?111:93,b?41:33],true):'');
+      (['flow','start','continue'].includes(stage)?ash:'')+(stage==='back'?Interior.pointer([b?135:108,b?51:57],[b?111:93,b?41:33],true):'');
     return '<span class="y-fill cone '+(type===2?'y-flip ':'')+(close?'cone-close':'')+'">'+paint+'</span>';
   }
   async function play(type,stage,close=false){
     const previous=one('.deep-time');previous?.remove();
     const cool=stage==='cool'||stage==='layer';
-    const root=await melt(cone(type,stage,close),cool?'':stage==='rise'?'rising':'flowing',cool?1250:280);
+    const cls=cool?'':stage==='rise'?'rising':stage==='continue'?'flowing continuing':'flowing';
+    const root=await melt(cone(type,stage,close)+(cool?bar('days and weeks'):''),cls,cool?1250:280);
     if(!root?.isConnected)return;
-    if(cool){add(bar('days and weeks'),root);return;}
-    if(stage==='flow')noise(136,1.7,.075);
+    if(cool)return;
+    if(stage==='flow'||stage==='start')noise(136,1.7,.075);
     const rise=stage==='rise',back=stage==='back';
+    const from=stage==='continue'?.38:0,to=stage==='start'?.38:1;
     const paths=root.querySelectorAll(rise?'.magma-rise':'.lava-run');
     if(!paths.length)return;
     for(const path of paths)path.style.strokeDasharray='100';
     const ash=root.querySelector('.ash-cloud');
     await run(root,1800,t=>{
-      paths.forEach(p=>p.style.strokeDashoffset=(back?-1:1)*100*(1-t));
-      if(ash){ash.style.opacity=t;ash.style.transform='translateY('+(1-t)*80+'%) scale('+(t*.65+.35)+')';}
+      paths.forEach(p=>p.style.strokeDashoffset=(back?-1:1)*100*(1-from-t*(to-from)));
+      if(ash&&stage!=='continue'){ash.style.opacity=t;ash.style.transform='translateY('+(1-t)*80+'%) scale('+(t*.65+.35)+')';}
     },3);
   }
   function open(q,demo){
     const type=demo?0:q.cone;
     set(cone(type));
-    const cap=add(put(bg(name(type)),75,50,150,100,'volcano-cap '+(type?'wide':'')));
+    const cap=add(put(type===2?'<span class="y-fill y-flip">'+bg(name(type))+'</span>':bg(name(type)),75,50,150,100,'volcano-cap '+(type?'wide':'')));
     const path=Banks.carry(cap,[75,50],[119,23],async()=>{
       await tween(cap,[{opacity:1},{opacity:0}],650);cap.remove();
     });

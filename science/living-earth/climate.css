@@ -1,0 +1,50 @@
+.months{display:flex;gap:.6%;padding:.6%;box-sizing:content-box;border-radius:4px;background:#fff3d4;box-shadow:0 2px 4px #251c1a57;align-items:center}
+.months svg{display:block;flex:1;min-width:0;background:#fffbeb;box-shadow:0 0 0 .5px #a68554}
+.climate-tile{background:#ffefd2;border-radius:50%;box-shadow:var(--paper-lift);outline:1px solid #c8ac7b}
+.tile-frame{display:block;position:relative;width:100%;height:100%}
+.tile-frame>.climate-tile{width:96%!important}
+.climate-tile .months{left:50%!important}
+#answers.climates{display:grid;grid-template-columns:1fr 1fr;place-items:center;gap:10px;padding:8px}
+#answers.climates button{width:min(100%,24vh);aspect-ratio:1;position:relative;padding:0}
+#answers.climates button:nth-child(3):last-child{grid-column:1/3;width:min(48%,24vh)}
+#answers.years button{position:relative;height:clamp(60px,12vh,96px)}
+#answers.years .months{height:auto!important;box-shadow:none}
+#answers.years .months svg{width:7%}
+.temp-token{width:100%!important}
+.thermo-flap{background:linear-gradient(115deg,#ffefd1,#c79e6a);border-radius:10%;box-shadow:var(--paper-lift)}
+.read-temp,.trip-therm{z-index:4}
+#answers.single:has(.example-card) .token{width:clamp(110px,23vh,190px);height:auto;aspect-ratio:1.5;margin:auto}
+/* The small visible ring marks a position. Keep the larger finger target. */
+#desk:has(.geo-map) :is(.ring,.deep-ring,.deep-static){
+  z-index:2;background:none;border:0;box-shadow:none;min-width:38px;min-height:38px
+}
+#desk:has(.geo-map) :is(.ring,.deep-ring,.deep-static)::before{
+  content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;
+  width:5cqw;aspect-ratio:1;box-sizing:border-box;border-radius:50%;
+  border:clamp(2px,.48cqw,4px) solid white;box-shadow:0 0 0 1.5px #253856
+}
+#desk:has(.geo-map) .deep-ring.is-hint::before{background:#ffb52888}
+#desk:has(.geo-map) .deep-ring.is-right::before{background:#23b58477}
+#desk:has(.geo-map) .ring.is-hint{outline:4px solid var(--paper-look)}
+@media (orientation:portrait),(max-width:620px){
+  #answers.climates button{width:min(100%,16vh)}
+  #answers.climates button:nth-child(3):last-child{width:min(48%,16vh)}
+}
+#answers.single:has(.temp-token) .token{width:68px;height:126px;margin:auto;max-height:16vh}
+.thermo-flap{width:61%!important;height:78%!important;top:43%!important;box-shadow:1px 2px 2px #543b2066}
+.temp-token .thermo-flap{left:46%!important}
+.climate-tile .months{width:84%!important;height:8%!important;top:68%!important}
+.climate-tile .months svg{box-shadow:none}
+#answers.climates .months{background:#fffbeb}
+#answers.climates .tile-frame{container-type:inline-size}
+#answers.climates .climate-tile .therm{object-fit:contain}
+.days-card{overflow:hidden;box-shadow:var(--paper-lift);border-radius:8%}
+.climate-line{background:#fff5de;display:grid;place-items:center;box-shadow:var(--paper-lift);font-size:clamp(12px,3cqw,26px);font-weight:600}
+.y-sheet .demo-tray{display:grid;align-items:end;justify-items:center;box-shadow:var(--paper-dug);background:#c2d8e5;padding:2%;font-weight:600;font-size:clamp(14px,3cqw,26px);border-radius:.6em}
+.whole-ending{max-width:none;width:min(91vw,106vh);border:none;border-radius:16px;background:#fbf2dd;color:#223d50;padding:2vh;text-align:center;box-shadow:var(--paper-lift)}
+.whole-ending::backdrop{background:#14253bf5}
+.whole-ending .film{position:relative;aspect-ratio:1.5;border-radius:12px}
+.whole-ending .last-line{font-size:clamp(18px,3vh,26px);padding:12px 16px;margin:2vh auto;min-height:2.6em}
+.whole-ending .dusk{background:linear-gradient(#6a436cb5,#ee70294d)}
+.whole-ending .dusk.dark{background:linear-gradient(#081c41ed,#12223c8c)}
+.whole-ending .y-stars i{width:.65%}

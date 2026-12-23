@@ -95,7 +95,7 @@
     if(i===7){
       await melt(Atlas.drift(0)+bar());
       const land=one('.moving-land');
-      await run(land,2450,t=>Orbit.move(land,[67-29*t,36+12*t]),3);
+      await run(land,2450,t=>Orbit.move(land,[74-36*t,36+12*t]),3);
     }
     if(i===8)await show(s,q);
   }
@@ -138,8 +138,7 @@
     if(i>=2&&i<=5){
       const node=add(put('',75,i===2?78:22,13,13,'press-hot'));
       await s.tap(node,{quick:true});node.remove();
-      if(i===4)await tween(one(".ash-cloud"),[{opacity:1},{opacity:0}],1900);
-      else await Volcano.play(0,['','','rise','flow','','cool'][i]);
+      await Volcano.play(0,['','','rise','start','continue','cool'][i]);
     }
     if(i===6)await melt(cone(0,'layer',true)+light([102,55]));
     if(i===7)await melt(map());

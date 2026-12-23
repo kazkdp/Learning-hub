@@ -1,5 +1,5 @@
 // Six distinct answers. The game's clock never advances during a panel visit.
-(()=>{
+const ClueGame=(()=>{
   const rows=[
     ["ice","It is a solid.","It is very cold.","The Sun melts it.","a stone, water"],
     ["a cloud","It is high up.","It is made of tiny drops.","Rain falls from it.","the Sun, the mountain"],
@@ -30,15 +30,15 @@
     }
     return result;
   }
-  function start(){
-    const deck=shuffle(rows).slice(0,6);
+  function start(list=rows,picture=draw){
+    const deck=shuffle(list).slice(0,6);
     let timer,clue,row;
     const q={game:true,begin,play,dispose:()=>clearTimeout(timer)};
     function deal(){
       row=deck.pop();clue=1;
       q.answer=row[0];q.line=row[clue];
       set('world');
-      cards(shuffle([row[0],...row[4].split(', ')]),draw,false,true);
+      cards(shuffle([row[0],...row[4].split(', ')]),picture,false,true);
     }
     function begin(item,c){
       clearTimeout(timer);
@@ -78,4 +78,5 @@
     deal();return q;
   }
   Field.games.push({stage:41,id:'clues',name:'What is it?',icon:'ice',start});
+  return {start,draw};
 })();

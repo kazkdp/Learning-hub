@@ -36,7 +36,7 @@ const YearFive=(()=>{
         start??=now;
         const t=Math.min(1,(now-start)/ms);
         if(!Paper.calm())paint(t);
-        else if(t*stills>=shown){
+        else if(shown<stills&&t*stills>=shown){
           const old=node.cloneNode(true);
           old.inert=true;node.after(old);
           paint(++shown/stills);

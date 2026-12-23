@@ -1,6 +1,6 @@
 const Atlas=(()=>{
-  const {put,pic,bg,set,one,add,run,tag,tween,cycle,teach}=YearFive;
-  const {hit,bar,light}=Interior;
+  const {put,pic,bg,set,one,add,tag,tween,teach}=YearFive;
+  const {hit,bar}=Interior;
   const near=['Japan','Iceland','Andes','NZ','Indonesia'],far=['UK','Australia','Brazil','Africa','Canada'];
   const name=['earth-flat','earth-west','earth-east'];
   function map(i=0,layers=[],pin=true){
@@ -14,9 +14,15 @@ const Atlas=(()=>{
   }
   function vary(q,count,counts,shuffle){
     const edge=q.id==='s55-edge',hidden=q.id==='s60-hidden';
-    const i=q.view=q.example?0:cycle(q,counts,'map'+q.stage,3);
+    // The eastern hemisphere has only one of the listed far points.
+    const views=edge||hidden||q.id==='s60-uk'||q.step&&q.kind==='find'?2:3;
+    const key='map'+q.stage;
+    q.view=0;
+    if(!q.example&&(edge||q.stage===60)){
+      q.view=(counts[key]||0)%views;
+      counts[key]=q.view+1;
+    }
     if(edge||q.stage===60){
-      if(edge||hidden||q.id==='s60-uk'||q.step&&q.kind==='find')q.view=i%2;
       const p=AtlasPoints[q.view];
       const options=near.filter(k=>p[k]&&(!hidden||k!=='Iceland'));
       const target=options[count%options.length];
@@ -25,7 +31,7 @@ const Atlas=(()=>{
         const inside=shuffle(choices.filter(k=>['Canada','Australia'].includes(k)));
         const coast=shuffle(choices.filter(k=>!inside.includes(k)));
         q.answer=target;
-        q.choices=[target,...(edge?[...inside.slice(0,1),...coast]:shuffle(choices)).slice(0,q.step===2?4:q.step+1)];
+        q.choices=[target,...(edge?[...inside.slice(0,1),...coast,...inside.slice(1)]:shuffle(choices)).slice(0,q.step===2?5:q.step+1)];
         if(q.step===2)q.choices=q.choices.filter((k,j,a)=>!a.slice(0,j).some(v=>Math.hypot(p[v][0]-p[k][0],p[v][1]-p[k][1])<17));
       }
       if(q.id==='s60-near'){
@@ -39,7 +45,7 @@ const Atlas=(()=>{
   // Matching Natural Earth coastlines in three positions.
   function drift(t){
     return put('',75,50,150,100,'deep-sea')+put(bg('africa'),107,47,68,78,'deep-continent')+
-      put(bg('south-america'),67-29*t,36+12*t,68,78,'deep-continent moving-land');
+      put(bg('south-america'),74-36*t,36+12*t,68,78,'deep-continent moving-land');
   }
   function speed(k){
     if(k==='thumb')return pic('thumb',73,51,112,94)+put('',92,26,12,12,'nail');

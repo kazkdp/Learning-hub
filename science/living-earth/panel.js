@@ -1,4 +1,4 @@
-function setupPanel({ ladder, show, warmups, voiceOn, openGame, next, demonstrate, pause, resume }) {
+function setupPanel({ watchAgain, ladder, show, warmups, voiceOn, openGame, next, demonstrate, pause, resume }) {
   const $ = id => document.getElementById(id);
   function soundControls() {
     const on = Kit.soundsOn() || voiceOn();
@@ -29,6 +29,7 @@ function setupPanel({ ladder, show, warmups, voiceOn, openGame, next, demonstrat
     $('restart').textContent = 'Start again from stage 1';
     $('treat').replaceChildren();
     Field.offers($('treat'), ladder, openGame);
+    if(ladder.stage===63&&ladder.state.expert)Ending.button($('treat'),watchAgain);
     panel.showModal();
     pause();
   };

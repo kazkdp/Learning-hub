@@ -40,7 +40,7 @@ const Field = (() => {
       q.choices = shuffle(q.choices);
       if (q.choices.indexOf(q.answer) === last?.slot) q.choices.push(q.choices.shift());
     }
-    lessons[stage].deal?.(q);
+    lessons[stage].deal?.(q,counts);
     return q;
   }
   function offers(el,ladder,open,rotate=false) {
@@ -246,7 +246,8 @@ const Field = (() => {
     if (!c.active()) return;
     if (q.accept) {
       if (await q.accept(key,copy,c,item)) return resume(true);
-    } else if (q.kind === 'word') await c.pin(key);
+    } else if (q.kind === 'word' && q.stage < 53) await c.pin(key);
+    // Year 6 keeps the selected card in the tray so maps and year strips stay clear.
     if (!c.active()) return;
     await c.feedback(item.shown ? q.shown : q.yes,2100);
     if (c.active()) c.finish(item);

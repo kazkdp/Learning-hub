@@ -1,5 +1,30 @@
 # Living Earth handover for Claude
 
+## Year 6
+
+Branch `living-earth-year-6` starts at `6c4c31e` on `claude/project-thread-8fns2v`. Phase 11 (`0525c33`) adds 53–60 and Earth explorer. Phase 12 adds 61–63, What is it? The whole world and the ending. Claude still needs to register 53–63 in `kit/curriculum.js`. Neither phase is live.
+
+### What passed
+
+- Read LEARNED before SCRIPT-6. Checked the running app against sections 1–21. Compared the stage definitions, steps, all 57 question IDs and all 88 scene lines with the tables. Opened 53–63 through Grown-ups with sound and reading off and an empty voice list. Watched the scene pictures, accepted the handover and checked the example and the first scored question for each stage.
+- Checked all 57 questions at 1366×650 and 390×844 in Chromium. Inspected the pictures on their backgrounds, labels, answers and misses. Tried a wrong choice for each kind and exhausted the wrong choices in each stage. The page stayed within the viewport. Checked all four labels in 53, 57 and 62 on the phone layout and clicked the crust, vent and crater. All nine practice actions finished. Tried both push handles, a halfway release and pulling apart.
+- Checked the five LEARNED prompts and went through the wrong choices individually. Rendered the wrong statements with local speech synthesis. A separate 7,590 selections across the three steps checked choice sets, tips, map positions, make limits and the restricted climate tile pair.
+- Inspected twelve consecutive joins apiece in 54, 58 and 63. Frame sampling found no gap between sheets. Calm mode used dissolves for the folds and lava and rings for the slip. Under 4× CPU slowdown the last run averaged about 27 fps for the fold, 52 for the lava and 49 for the earthquake map.
+- Both games finished once by tap and once by drag. Earth explorer asked on the return trip in the second game. The ending ran about 30 seconds, with one award after it and no additional award on replay or skip. A simulated saved game at 52 advanced to 53. Checked one question each in 23, 24, 42 and 52 and one round of the original What is it?
+- Both phases passed `node tools/check-game.mjs science/living-earth.html`. Ran `node tools/check-all.mjs` in a disposable copy to keep generated reports out of the repo. Only the expected curriculum ID mismatch was reported.
+
+### Changes and fixes
+
+- The atlas generator and sources are in `art-brief/atlas.py` and `art-brief/CREDITS.md`. The flat and globe maps use the same projection functions for the ink and the targets. Checked the UK pin, near and far rings and the four zone samples in the Amazon, Sahara, UK and Antarctica. Moved two far targets, separated the visible rings from the larger tap areas and gave the painted zone priority on a boundary. Used visible, separated locations from the supplied lists on each view. The continents now touch at the start of the drift.
+- Fixed the plate seam, grip travel, the pause before lava continues down the slope and an extra calm-mode frame. Corrected a hidden UK pin and lifted plate. Kept Year 6 word answers in their tray so they cannot cover a map, arrow or year strip. Cleared the old layer rings when the material window opens.
+- Fixed a plant answer that revealed the place but failed to advance, separated the grassland and rainforest tiles before step 3 and used the complete waterfall in the meander round. Reused the stage 41 game with its own deck for each version.
+
+### Limits and points to review
+
+- The section 4 summaries and the detailed scripts differ for Ollie's spoken actions, especially in 57–59 and 63. Used the eight verbatim scene rows for each stage, and section 4 for the practice instructions and responses.
+- In 57, tapping the pipe counts for magma as well as for vent. In 58 a real volcano could go quiet after magma rises. The supplied question asks about the specific eruption shown. In 62 the mountain could be volcanic, but that does not explain the snow. In 63 the pictured thick-stemmed desert cactus matters, as some other cacti grow in wet places. Several first clues in the whole-world game fit more than one card. The later clues distinguish them. Kept the supplied wording.
+- Browser tests used simulated input. Some used in-memory hooks to select questions, speed up waits, stub Ollie's hand or inspect scoring. I did not listen to voice recordings or verify audio quality, test physical phones or Chromebooks, other browsers, a child's play, every random combination, a continuous 52–63 promotion run or the live site.
+
 ## Year 5
 
 `living-earth-year-5` starts at `8fead1f` on `claude/project-thread-8fns2v`. Phase 9 adds stages 42–46 and Space controller. Phase 10 adds 47–52 and Build a river. Claude's final check, 23 Dec 2026: stages 42–52 are registered in `kit/curriculum.js`. `s46-light` now asks "What makes the Moon's light?" and `s50-wear` asks which side of the bend wears away or gets the sand, so the limits below on moonlight and straight reaches no longer apply. The order cards in 48 and the prediction cards in 49 show the part that changes larger, and answer cards in 43 and 44 hang clear of the arrow.

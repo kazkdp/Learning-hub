@@ -74,6 +74,13 @@
       $('home').onclick = () => location.href = '../index.html';
       $('next').onclick = () => { if (end) { ladder.newSitting(); Hands.newSitting(); } next(); };
       if (end) Field.offers($('card'), ladder, openGame, true);
+      else {
+        const game=Field.games.find(g=>g.id==='whole-world');
+        const button=document.createElement('button');
+        button.className='pp-key';button.textContent=game.name;
+        button.onclick=()=>openGame(game);$('card').append(button);
+        Ending.button($('card'),watchAgain);
+      }
       return;
     }
     if (plan.card) return demonstrate(plan);
@@ -310,10 +317,15 @@
     const meta = { stageId:stage.id, band:stage.band, step:q.step, prompt:q.line,
       support:item.prompted ? 'prompted' : 'none', ms:g.ms, impulsive:g.impulsive, hints:g.hints };
     const skill = stage.skills?.[q.kind] || stage.skill;
-    if (right) {
-      if (!Stars.win(skill, q.id, meta)) dailyNotice();
-    } else Stars.miss(skill, q.id, meta);
-    ladder.result(plan, right, meta);
+    const final=plan.stage===63&&!ladder.state.expert&&right;
+    const award=()=>{ if (!Stars.win(skill,q.id,meta)) dailyNotice(); };
+    if(!right)Stars.miss(skill,q.id,meta);
+    else if(!final)award();
+    ladder.result(plan,right,meta);
+    if(final){
+      if(ladder.state.expert)item.ending=award;
+      else award();
+    }
   }
   async function choose(key, copy) {
     const item = current;
@@ -385,6 +397,11 @@
     after(item);
   }
   function after(item) {
+    if(item.ending){
+      const award=item.ending;
+      item.ending=null;
+      return Ending.play(say).then(()=>{award();if(current===item)next();});
+    }
     const movement=Hands.due(item);
     if (movement) return Hands.run(movement,item,{say,wait,feedback,finish});
     finish(item);
@@ -450,7 +467,12 @@
       next();
     };
   }
+  function watchAgain(){
+    Kit.stopSpeaking();
+    return Ending.play(say);
+  }
   const panel = setupPanel({
+    watchAgain,
     ladder, show, warmups, voiceOn, openGame, next, demonstrate,
     pause() { clearTimeout(idle); Hands.pause(); },
     resume() { Hands.resume(); if (current && !current.busy) armIdle(); }

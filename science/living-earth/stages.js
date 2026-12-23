@@ -180,5 +180,14 @@ const STAGE_LIST = [
     steps: [{ note: "Stuck or slipped" }, { note: "In order, and why" }, { note: "Where it shakes most" }] },
   { id: 'where-they-are', name: 'Where earthquakes and volcanoes are', skill: 'Volcanoes and earthquakes', line: 'Find the pattern on the map.', noJump: true, band: 'y6',
     sidetrackable: true, parts: 8, example: 'more', opening: 'more',
-    steps: [{ note: "Near or far from an edge" }, { note: "Find the hidden edge" }, { note: "Volcanoes too" }] }
+    steps: [{ note: "Near or far from an edge" }, { note: "Find the hidden edge" }, { note: "Volcanoes too" }] },
+  { id: 'weather-climate', name: 'Weather and climate', skill: 'Climate', line: 'What is today like, and what is it usually like?', band: 'y6',
+    sidetrackable: true, parts: 8, example: 'sort', opening: 'sort',
+    steps: [{ note: "One day, or many years" }, { note: "Today isn't the climate" }, { note: "How long we watch" }] },
+  { id: 'climate-zones', name: 'Climate zones', skill: 'Climate', line: 'Carry a thermometer round the Earth.', band: 'y6',
+    sidetrackable: true, parts: 8, example: 'find', opening: 'find',
+    steps: [{ note: "Hot, cold and in between" }, { note: "The dry zone, and what each is like" }, { note: "The names, and the snowy mountain" }] },
+  { id: 'what-grows-where', name: 'What grows where', skill: 'Climate', line: 'Give the land a climate and see what grows.', noJump: true, band: 'y6',
+    sidetrackable: true, parts: 8, example: 'make', opening: 'make',
+    steps: [{ note: "Three places" }, { note: "Grassland too, and the plants" }, { note: "Why, and where on the Earth" }] }
 ];
