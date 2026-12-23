@@ -43,7 +43,7 @@ function controls(main, getItem, choose, lift) {
       else copy.remove();
       return;
     }
-    const limit = current?.q.kind === 'order' ? 1 : .6;
+    const limit = current?.q.kind === 'order' || current?.q.stage >= 11 || current?.q.game ? 1 : .6;
     if (e.type === 'pointerup' && e.clientX >= r.left && e.clientX <= r.right &&
         e.clientY >= r.top && e.clientY <= r.top + r.height * limit) choose(btn.dataset.key, copy);
     else copy.remove();

@@ -1,101 +1,105 @@
-  async function scene(s, q, { side, answer, make, pin, lift }) {
-    const $ = id => document.getElementById(id);
-    // Leave the line on its card long enough even on a device without speech.
-    async function beat(text, duration = 3050, motion) {
-      $('ask').hidden = false;
-      if (q.stage === 3 && $('answers').children.length === 2) {
-        $('feedback').textContent = text;
-      } else $('line').textContent = text;
-      await Promise.all([s.tell(text), s.wait(duration), motion?.()]);
-      s.bead();
-    }
-    if (q.stage > 3) return reception(s,q,beat,lift);
-    const paint = Earth.paint, slide = Earth.slide, tag = Earth.tag;
-    if (q.stage === 1) {
-      await beat('This is a world made of paper.');
-      paint('sunny');
-      await beat('This is the Sun.', 3100, async () => { await slide('sun'); tag('sun'); });
-      tag();
-      await beat('It is sunny.');
-      paint('sun-cloud');
-      await beat('This is a cloud.', 3200, async () => { await slide('cloud'); tag('cloud'); });
-      paint('sun-rain');
-      tag('rain');
-      await beat('This is rain.');
-      tag();
-      const cloud = Earth.part('cloud');
-      if (!Paper.calm()) cloud.animate([{top:cloud.style.top},{top:'16.5%'}], {duration:1050,fill:'forwards'});
-      await beat('The rain falls from the cloud.', 3800);
-      paint('sun-cloud');
-      await s.wait(1300);
-      s.bead();
-      await beat('I tap the cloud.', 2400, () => s.tap(Earth.part('cloud')));
-      paint('sun-rain');
-      await beat('Now it rains.', 3000);
-      paint('sun-cloud');
-    } else if (q.stage === 2) {
-      await beat('Everything is still.', 3450);
-      await slide('wind');
-      Earth.fadeWind();
-      await s.wait(600);
-      paint('still', {wind:['tree']});
-      await beat('Now it is windy.', 3400);
-      tag('tree');
-      await beat('The wind moves the tree.', 3700);
-      paint('still', {wind:['tree','washing']});
-      tag('tree','washing');
-      await beat('It moves the washing.', 3650);
-      paint('windy');
-      tag('tree','washing','boat');
-      await beat('It moves the boat.', 3650);
-      paint(); tag();
-      await beat('Now everything is still.', 3750);
-      paint('overcast');
-      await slide('cloud-a');
-      paint('snowy');
-      tag('snow');
-      await beat('This is snow.', 4100);
-      await beat('Snow is white. Snow is cold.', 4300);
-      tag();
-      Earth.part('snow').remove();
-      await slide('cloud-a', true);
-      paint();
-      side(q);
-      await beat('I want to make it snow.', 3400);
-      await beat('I put the snow cloud in the sky.', 4000, async () => {
-        await s.go(answer('snow'), {low:.5});
-        await make('snow', null, s);
-      });
-      await beat('Now it snows.', 3000);
-    } else {
-      for (const word of ['sunny','cloudy','rainy','windy','snowy']) {
-        if (word === 'cloudy') await slide('sun', true);
-        if (word === 'rainy') await Promise.all([slide('cloud-a', true), slide('cloud-b', true)]);
-        if (word === 'windy') { Earth.part('rain').remove(); await slide('cloud', true); }
-        if (word === 'snowy') {
-          paint('overcast');
-          await slide('cloud-a');
-        }
-        paint(word);
-        $('answers').innerHTML = `<div class="pp-card">${word}</div>`;
-        await beat('It is ' + word + '.', 4050, () => {
-          if (word === 'sunny') return slide('sun');
-          if (word === 'cloudy') return Promise.all(['cloud-a','cloud','cloud-b'].map(key => slide(key)));
-        });
-      }
-      paint('rainy');
-      side(q);
-      await beat('Drops are falling.', 3850);
-      await beat('I pick rainy.', 3700, async () => { await s.tap(answer('rainy')); await pin('rainy'); });
-    }
+async function scene(s, q, { side, answer, make, pin, lift }) {
+  const $ = id => document.getElementById(id);
+  // Leave the line on its card long enough even on a device without speech.
+  async function beat(text, duration = 3050, motion) {
+    $('ask').hidden = false;
+    if (q.stage === 3 && $('answers').children.length === 2) {
+      $('feedback').textContent = text;
+    } else $('line').textContent = text;
+    await Promise.all([s.tell(text), s.wait(duration), motion?.()]);
+    s.bead();
   }
+  if (q.stage > 6) return YearScenes.run(s,q,beat,lift);
+  if (q.stage > 3) return reception(s,q,beat,lift);
+  const paint = Earth.paint, slide = Earth.slide, tag = Earth.tag;
+  if (q.stage === 1) {
+    await beat('This is a world made of paper.');
+    paint('sunny');
+    await beat('This is the Sun.', 3100, async () => { await slide('sun'); tag('sun'); });
+    tag();
+    await beat('It is sunny.');
+    paint('sun-cloud');
+    await beat('This is a cloud.', 3200, async () => { await slide('cloud'); tag('cloud'); });
+    paint('sun-rain');
+    tag('rain');
+    await beat('This is rain.');
+    tag();
+    const cloud = Earth.part('cloud');
+    if (!Paper.calm()) cloud.animate([{top:cloud.style.top},{top:'16.5%'}], {duration:1050,fill:'forwards'});
+    await beat('The rain falls from the cloud.', 3800);
+    paint('sun-cloud');
+    await s.wait(1300);
+    s.bead();
+    await beat('I tap the cloud.', 2400, () => s.tap(Earth.part('cloud')));
+    paint('sun-rain');
+    await beat('Now it rains.', 3000);
+    paint('sun-cloud');
+  } else if (q.stage === 2) {
+    await beat('Everything is still.', 3450);
+    await slide('wind');
+    Earth.fadeWind();
+    await s.wait(600);
+    paint('still', {wind:['tree']});
+    await beat('Now it is windy.', 3400);
+    tag('tree');
+    await beat('The wind moves the tree.', 3700);
+    paint('still', {wind:['tree','washing']});
+    tag('tree','washing');
+    await beat('It moves the washing.', 3650);
+    paint('windy');
+    tag('tree','washing','boat');
+    await beat('It moves the boat.', 3650);
+    paint(); tag();
+    await beat('Now everything is still.', 3750);
+    paint('overcast');
+    await slide('cloud-a');
+    paint('snowy');
+    tag('snow');
+    await beat('This is snow.', 4100);
+    await beat('Snow is white. Snow is cold.', 4300);
+    tag();
+    Earth.part('snow').remove();
+    await slide('cloud-a', true);
+    paint();
+    side(q);
+    await beat('I want to make it snow.', 3400);
+    await beat('I put the snow cloud in the sky.', 4000, async () => {
+      await s.go(answer('snow'), {low:.5});
+      await make('snow', null, s);
+    });
+    await beat('Now it snows.', 3000);
+  } else {
+    for (const word of ['sunny','cloudy','rainy','windy','snowy']) {
+      if (word === 'cloudy') await slide('sun', true);
+      if (word === 'rainy') await Promise.all([slide('cloud-a', true), slide('cloud-b', true)]);
+      if (word === 'windy') { Earth.part('rain').remove(); await slide('cloud', true); }
+      if (word === 'snowy') {
+        paint('overcast');
+        await slide('cloud-a');
+      }
+      paint(word);
+      $('answers').innerHTML = `<div class="pp-card">${word}</div>`;
+      await beat('It is ' + word + '.', 4050, () => {
+        if (word === 'sunny') return slide('sun');
+        if (word === 'cloudy') return Promise.all(['cloud-a','cloud','cloud-b'].map(key => slide(key)));
+      });
+    }
+    paint('rainy');
+    side(q);
+    await beat('Drops are falling.', 3850);
+    await beat('I pick rainy.', 3700, async () => { await s.tap(answer('rainy')); await pin('rainy'); });
+  }
+}
+
 
 function prepareScene(q) {
+  if (q.stage > 6) return YearScenes.setup(q);
   if (q.stage === 4) {
     Seasons.ice(true);
     Earth.part('object').style.visibility = 'hidden';
   }
   if (q.stage === 5) Seasons.daylight();
+  if (q.stage === 6) Earth.paint('still',{hideLine:true});
 }
 
 async function reception(s,q,beat,lift) {

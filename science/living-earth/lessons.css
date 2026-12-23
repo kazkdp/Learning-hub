@@ -14,6 +14,7 @@
 .piece[data-part=veil] { background:rgb(248 245 233 / .57) }
 .piece[data-part=outline] path { fill:none; stroke:var(--paper-pencil); stroke-width:4; stroke-dasharray:7 4 }
 .piece[data-part=time] { border-radius:12px; background:var(--paper-card); box-shadow:var(--paper-lift) }
+.piece[data-part=time] > i { display:block; height:100%; background:#f4cf78; border-radius:inherit }
 .piece[data-part=time] .sun.token { position:absolute; width:17%; top:50%; left:100%; translate:-50% -50% }
 #desk.pictures { padding:4%; gap:5% }
 .pictures .pp-card { position:relative; width:46%; height:80%; padding:0 }
@@ -39,3 +40,40 @@
   .bins button { padding:6px }
   .slot { height:60px }
 }
+
+.piece[data-part=fog] > img { height:56%; object-fit:fill; filter:drop-shadow(0 2px 2px #4e5c6b44) }
+.piece[data-part=fog] > img:nth-child(2) { top:23%; scale:-1 1 }
+.piece[data-part=fog] > img:last-child { top:44%; scale:-1 1 }
+.piece[data-part=rainbow] svg { display:block; width:100%; height:100% }
+.piece[data-part=rainbow][data-key] { clip-path:polygon(0 70%,4% 48%,11% 26%,26% 7%,50% 0,76% 7%,94% 43%,100% 100%,68% 100%,65% 75%,56% 64%,45% 64%,33% 77%) }
+.piece[data-part=flash] { background:#fff9ce; opacity:0; clip-path:polygon(0 0,100% 0,100% 100%,78% 100%,60% 88%,49% 91%,38% 83%,34% 84%,28% 64%,24% 70%,18% 47%,10% 84%,0 89%) }
+.piece[data-part=bolt] { z-index:2 }
+.piece[data-part=storm] { z-index:3 }
+#desk.count-3 { gap:3% }
+.count-3 .pp-card { height:64%; width:31% }
+#desk.count-4 { display:grid; grid-template-columns:repeat(2,1fr); grid-template-rows:repeat(2,1fr); gap:5%; padding:4% 12% }
+.count-4 .pp-card { width:100%; height:100% }
+#answers:not(.pp-tray):has(>:nth-child(4)) { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-flow:row }
+.clock { position:absolute; top:4%; left:3%; width:19%; filter:drop-shadow(1px 3px 2px #55432655) }
+.clock text { font:600 22px var(--paper-font); fill:var(--paper-ink); text-anchor:middle }
+.mini .clock { width:26% }
+.season-tag { position:absolute; top:6%; font-size:clamp(19px,2vw,28px); min-height:0 }
+.season-tag .pp-pin { width:17px; height:17px; position:absolute; top:-9px; left:calc(50% - 8px) }
+.window { position:absolute; width:17%; translate:-50% -50%; background-color:var(--paper-card) }
+.window img { position:absolute; width:73%; height:78%; top:8%; object-fit:contain }
+.window span { position:absolute; top:86%; min-height:0; font-size:clamp(14px,1.55vw,24px); padding:3px 10px }
+.window.next { box-shadow:var(--paper-dug),0 0 0 4px var(--paper-pick); background-color:var(--paper-tray) }
+.window.lit { background-color:#fff1ae; box-shadow:var(--paper-lift),0 0 0 5px #f2b94b }
+.glint { position:absolute; width:5%; aspect-ratio:1; border-radius:50%; background-color:#ffcd54; translate:-50% -50%; box-shadow:var(--paper-lift) }
+@media (max-width:620px) {
+  .window span { padding:2px 6px }
+  #answers:has([data-key=lightning]) .pp-card { font-size:17px }
+}
+
+.dress img { height:42px; vertical-align:middle; margin-right:14px }
+#bare { position:absolute; height:84%; aspect-ratio:780/940; top:11%; transform-origin:bottom center }
+#bare > img { height:100%; width:100% }
+.branch { position:absolute; width:28%; aspect-ratio:1; border:2px dashed #7d6b55; border-radius:50%;
+  translate:-50% -50%; background:rgb(255 254 249 / .66) }
+.branch.dressed { background:none; border:0 }
+.branch img { position:absolute; inset:-29%; width:158%; height:158%; object-fit:contain }

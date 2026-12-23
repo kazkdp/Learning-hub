@@ -23,7 +23,9 @@ const Boards = (() => {
   }
   function miniature(q, key) {
     const [x,y,w] = Earth.views[q.place];
-    const dark = key === 'night', empty = q.step === 2;
+    const evening = q.stage === 11;
+    const dark = key === 'night' || key === 'winter', empty = evening || q.step === 2;
+    const winter = evening && dark && q.step < 2;
     const box = (content,[cx,cy,width,height]) =>
       `<span class="piece" style="left:${cx/15.36}%;top:${cy/10.24}%;width:${width/15.36}%;height:${height/10.24}%">${content}</span>`;
     const stars = S.starPoints(q.place);
@@ -32,14 +34,15 @@ const Boards = (() => {
       stars.filter(([a,b]) => Math.hypot(a-sun[0],b-sun[1])>122).map(([a,b]) => box(img('star'),[a,b,44,44])).join('')
       : box(disc,sun);
     return `<span class="mini"><span class="mini-world" style="width:${153600/w}%;left:${-x*100/w}%;top:${-y*150/w}%">
-      <img class="land" src="${Earth.art('world')}" alt="">
-      <span class="piece" data-part="tree" style="left:21.48%;top:65.14%;width:9.76%;height:18.55%">${img('tree')}</span>
+      <img class="land" src="${Earth.art(winter ? 'world-winter' : 'world')}" alt="">
+      <span class="piece" data-part="tree" style="left:21.48%;top:65.14%;width:9.76%;height:18.55%">${img(winter ? 'tree-winter' : 'tree')}</span>
       ${box(img('washing'),Earth.boxes.washing)}${box(img('boat'),Earth.boxes.boat)}
-      ${dark ? '<span class="night"></span>' : ''}${sky}</span></span>`;
+      ${dark ? '<span class="night"></span>' : ''}${sky}</span>${evening ? Year.clock : ''}</span>`;
   }
   function pictures(q) {
-    lay('pictures '+(q.stage === 5 ? 'landscapes' : ''),q.choices.map(key =>
-      `<button class="pp-card" data-key="${key}" aria-label="${key}">${q.stage === 5 ? miniature(q,key) : S.big(key)}</button>`).join(''));
+    const landscape = [5,11].includes(q.stage);
+    lay('pictures '+(landscape ? 'landscapes' : 'count-'+q.choices.length),q.choices.map(key =>
+      `<button class="pp-card" data-key="${key}" aria-label="${key}">${landscape ? miniature(q,key) : S.big(key)}</button>`).join(''));
   }
   function sort(q) {
     lay('sort',`<div class="loose" id="piece">${token(q.piece)}</div>`);
@@ -56,16 +59,18 @@ const Boards = (() => {
     $('ask').hidden = false;
     $('line').textContent = q.line;
     const { kind, choices } = q;
-    paint('still',{instant:true});
+    paint('still',{instant:true,hideLine:!!q.piece && q.stage === 6});
     if (kind === 'pick') return pictures(q);
     if (kind === 'sort') return sort(q);
+    if (q.stage > 6) Year.draw(q);
+    if (q.press) return;
     if (q.stage === 4) {
       if (kind === 'order') icePath();
       else S.ice(q.example);
     }
     if (q.stage === 5) S.sky(q);
     if (q.stage === 6) S.season(q.answer,true);
-    if (kind === 'find') Earth.targets(q);
+    if (kind === 'find' && q.stage === 5) Earth.targets(q);
     if (kind === 'word') {
       answers.innerHTML = choices.map(k => `<button class="pp-card" data-key="${k}">${k}</button>`).join('');
     }
@@ -114,16 +119,32 @@ const Boards = (() => {
     button(key).disabled = true;
     button(key).style.visibility = 'hidden';
   }
+  // Paper.glide finishes with a transform. Anchor the copy at the end
+  // of the outward journey before starting the return journey.
+  async function back(copy,source) {
+    const r = copy.getBoundingClientRect();
+    Object.assign(copy.style,{ left:r.left+'px', top:r.top+'px', width:r.width+'px',
+      height:r.height+'px', transform:'none' });
+    await Paper.glide(copy,source,{scale:source.offsetWidth/r.width});
+    copy.remove();
+  }
   async function wrong(q,key,copy,ctx) {
-    if (q.kind === 'order') {
+    if (q.kind === 'order' || q.missing) {
       const source = button(key).firstChild;
       copy ||= ctx.lift(source);
       source.style.visibility = 'hidden';
-      await Paper.glide(copy,desk.querySelector('.next'));
-      await Paper.glide(copy,source);
-      copy.remove();
+      await Paper.glide(copy,q.missing ? part(q.missing) : desk.querySelector('.next'));
+      await back(copy,source);
       source.style.visibility = '';
     } else if (q.kind === 'make') {
+      if (q.stage === 7) return Skies.make(q,key,copy,ctx);
+      if (q.stage === 11) {
+        await Year.putEvening(key,copy,ctx.lift);
+        if (!ctx.active()) return;
+        await ctx.feedback(key === 'summer' ? 'Summer evenings are light.' : 'Winter evenings are dark.',2000);
+        button(key).firstChild.style.visibility = '';
+        return;
+      }
       await putIce(key,copy,ctx);
       if (!ctx.active()) return;
       await ctx.feedback(key === 'sun' ? 'The Sun melts the ice.' : 'It is cold. The ice stays hard.',2000);
@@ -134,10 +155,89 @@ const Boards = (() => {
       await Promise.all([putInTray(q.answer,copy,ctx),ctx.feedback(q.tip,1600)]);
     }
   }
+  function resume(item,ctx) {
+    if (!ctx.active()) return;
+    item.busy = false;
+    ctx.armIdle();
+  }
+  async function fix(item,key,ctx) {
+    const {q} = item;
+    await Year.take(key);
+    if (!ctx.active()) return;
+    await ctx.feedback(item.shown ? q.after.slice(5) : q.after,1850);
+    if (!ctx.active()) return;
+    q.missing = key;
+    q.kind = 'make';
+    q.choices = q.replacements;
+    q.answer = q.wrong === q.choices[0] ? q.choices[1] :
+      key === 'tree' ? q.season : q.choices[0];
+    q.right = [q.answer];
+    q.line = 'Put it right.';
+    $('line').textContent = q.line;
+    $('feedback').textContent = '';
+    tray(q.choices);
+    item.missed.clear();
+    resume(item,ctx);
+    ctx.read();
+  }
+  async function order(item,key,copy,ctx) {
+    const {q} = item;
+    const put = async (k,c) => q.stage === 9 ? Year.insert(q,k,c,ctx.lift) : placeNext(q,k,c,ctx);
+    await put(key,copy);
+    if (!ctx.active()) return;
+    const next = q.sequence[q.sequence.indexOf(key)+1];
+    if (next) {
+      if (item.shown) {
+        ctx.mark(q,next,'is-right');
+        await put(next,null);
+      } else {
+        q.choices = q.choices.filter(k => k !== key);
+        q.right = [next];
+        q.answer = next;
+        if (q.stage === 9) q.tip = Lessons.nextTip[next];
+        item.missed.clear();
+        for (const k of q.choices) {
+          button(k).disabled = false;
+          button(k).classList.remove('is-off');
+        }
+        $('feedback').textContent = '';
+        resume(item,ctx);
+        return true;
+      }
+    }
+  }
+  async function makeRainbow(item,key,copy,ctx) {
+    const {q} = item;
+    await Skies.make(q,key,copy,ctx);
+    if (!ctx.active()) return;
+    if (q.up.length === 1) {
+      q.right = [key === 'sun' ? 'rain' : 'sun'];
+      q.answer = q.right[0];
+      q.choices = q.choices.filter(k => k !== key);
+      if (item.shown) {
+        ctx.mark(q,q.answer,'is-right');
+        await Skies.make(q,q.answer,null,ctx);
+      } else {
+        await ctx.feedback(key === 'sun' ? 'That is the Sun. What else?' : 'That is the rain. What else?',1800);
+        resume(item,ctx);
+        return true;
+      }
+    }
+  }
   async function respond(item,key,copy,ctx) {
     const { q, missed } = item;
+    if (q.press) {
+      await Skies.strike(ctx.wait);
+      if (!ctx.active()) return;
+      q.press = false;
+      Earth.tag();
+      draw(q);
+      resume(item,ctx);
+      ctx.read();
+      return;
+    }
     const right = q.right.includes(key);
-    if (!item.scored) {
+    if (!item.scored && !(right && q.up?.length === 0)) {
       ctx.score(item,right);
       item.scored = true;
     }
@@ -155,32 +255,35 @@ const Boards = (() => {
       const options = q.kind === 'find' && q.step === 2 ?
         Array.from($('layers').querySelectorAll('button'),b => b.dataset.key) : q.choices;
       if (missed.size < 4 && options.some(k => !missed.has(k) && !q.right.includes(k))) {
-        item.busy = false;
+        resume(item,ctx);
         return;
       }
       if (missed.size === 2) await ctx.wait(850);
+      item.shown = true;
       key = q.answer;
       copy = null;
     }
     if (!ctx.active()) return;
     ctx.mark(q,key,'is-right');
+    if (!right && ['order','make','find'].includes(q.kind)) await ctx.wait(700);
+    if (!ctx.active()) return;
+    let spoken = false;
     if (q.kind === 'order') {
-      await placeNext(q,key,copy,ctx);
-      if (!ctx.active()) return;
-      if (!right) {
-        ctx.mark(q,'water','is-right');
-        await placeNext(q,'water',null,ctx);
-      } else if (key === 'melting') {
-        q.choices = q.right = ['water'];
-        q.answer = 'water';
-        item.busy = false;
-        return;
-      }
+      if (await order(item,key,copy,ctx)) return;
     } else if (q.kind === 'sort' && right) await putInTray(key,copy,ctx);
     else if (q.kind === 'word') await ctx.pin(key);
     else if (q.kind === 'make') {
-      if (!right) await ctx.wait(700);
-      if (ctx.active()) await putIce(key,copy,ctx);
+      if (q.stage === 4) await putIce(key,copy,ctx);
+      if (q.stage === 7 && await makeRainbow(item,key,copy,ctx)) return;
+      if (q.stage === 11) await Year.putEvening(key,copy,ctx.lift);
+      if (q.missing) await Year.replace(q,key,copy,ctx.lift);
+    } else if (q.stage === 12) return fix(item,key,ctx);
+    else if (key === 'storm' && right) {
+      if (!q.example) {
+        await ctx.feedback(q.yes,1600);
+        spoken = true;
+      }
+      if (ctx.active()) await Skies.strike(ctx.wait);
     } else if (q.example && q.stage === 5) {
       $('layers').querySelectorAll('.hit').forEach(el => el.remove());
       await S.sunset();
@@ -191,8 +294,9 @@ const Boards = (() => {
       S.stars('world');
     }
     if (!ctx.active()) return;
-    await ctx.feedback(right ? q.yes : q.shown,2100);
+    if (item.shown && q.kind === 'sort' && q.tip === q.shown) await ctx.wait(1150);
+    else if (!spoken) await ctx.feedback(item.shown ? q.shown : q.yes,2100);
     if (ctx.active()) ctx.finish(item);
   }
-  return { button, draw, pictures, tray, carry, respond };
+  return { button, draw, pictures, tray, carry, back, respond, lay };
 })();

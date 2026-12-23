@@ -146,7 +146,7 @@ const Earth = (() => {
   function targets(q) {
     const stationary = place === 'world' ? ['house','mountain','cliff'] : place === 'hill' ? ['house','mountain'] : ['cliff'];
     const keys = [...stationary, ...Weather.moving[place], 'sun', 'cloud', 'rain', 'cloud-a', 'snow', ...Object.keys(q.extra || {})]
-      .filter(k => (stationary.includes(k) || part(k)) && !(snow && k === 'mountain'));
+      .filter(k => (!q.only || q.only.includes(k)) && (stationary.includes(k) || part(k)) && !(snow && k === 'mountain'));
     if (snow) keys.push('ground');
     Object.assign(boxes, q.extra);
     const paths = [];

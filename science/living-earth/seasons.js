@@ -164,16 +164,40 @@ const Seasons = (() => {
         {top:'80%',left:(orange ? x+80 : 1020)/15.36+'%',rotate:'240deg',opacity:0}],2300,i*125).then(() => leaf.remove());
     }
   }
+  // Reveal different branches in turn, keeping the trunk still.
+  async function unfold(next) {
+    if (Paper.calm()) return;
+    next.style.visibility = 'hidden';
+    const pieces = [];
+    for (const [i,clipPath] of ['inset(50% 0 0 0)','inset(0 66% 50% 0)','inset(0 34% 50% 34%)','inset(0 0 50% 66%)'].entries()) {
+      const piece = next.cloneNode();
+      piece.style.visibility = '';
+      piece.style.clipPath = clipPath;
+      piece.style.transformOrigin = ['50% 75%','22% 35%','50% 16%','78% 35%'][i];
+      next.before(piece);
+      pieces.push(piece);
+    }
+    await Promise.all(pieces.map((el,i) => animate(el,[{opacity:0,scale:i ? .72 : 1},{opacity:1,scale:1}],950,500*i)));
+    next.style.visibility = '';
+    pieces.forEach(el => el.remove());
+  }
   async function change(name) {
     const el = part('large'), before = el.lastChild;
     el.insertAdjacentHTML('beforeend',big(name));
-    await Promise.all([season(name),animate(before,[{opacity:1},{opacity:0}],1500),
-      animate(el.lastChild,[{opacity:0},{opacity:1}],1500)]);
+    const next = el.lastChild;
+    const grow = name === 'spring' || name === 'autumn';
+    const motion = grow ? unfold(next) : animate(next,[{opacity:0},{opacity:1}],1500);
+    await Promise.all([season(name),animate(before,[{opacity:1},{opacity:0}],grow ? 2450 : 1500),motion]);
     before.remove();
   }
   async function timeBar() {
-    const strip = add('time',`<span class="token sun">${disc}</span>`,[480,746,610,52]);
-    await animate(strip.firstChild,[{left:'0%'},{left:'100%'}],3000);
+    const strip = add('time',`<i></i><span class="token sun">${disc}</span>`,[480,746,610,52]);
+    if ($('desk').classList.contains('ring')) {
+      $('desk').append(strip);
+      Object.assign(strip.style,{left:'50%',top:'47%',width:'27%',height:'4%'});
+    }
+    await Promise.all([animate(strip.lastChild,[{left:'0%'},{left:'100%'}],3000),
+      animate(strip.firstChild,[{width:'0%'},{width:'100%'}],3000)]);
     strip.remove();
   }
   return { reset, season, tree, big, object, ice, melt, animate, daylight, sunset, sky, night,

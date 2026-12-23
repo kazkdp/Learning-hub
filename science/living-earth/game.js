@@ -42,6 +42,7 @@
     $('feedback').textContent = '';
     Earth.tag();
     Seasons.reset();
+    Skies.stop();
     document.querySelectorAll('.flying').forEach(el => el.remove());
     resetDrag();
   }
@@ -68,6 +69,10 @@
         <button class="pp-key" id="home">🏠 Home</button><button class="pp-key is-lead" id="next">Next</button>`);
       $('home').onclick = () => location.href = '../index.html';
       $('next').onclick = () => { if (end) ladder.newSitting(); next(); };
+      if (end && passedEight()) {
+        $('card').insertAdjacentHTML('beforeend',Dress.offer);
+        $('card').querySelector('.dress').onclick = openGame;
+      }
       return;
     }
     if (plan.card) return demonstrate(plan);
@@ -207,7 +212,7 @@
   function armIdle() {
     clearTimeout(idle);
     const item = current;
-    if (item.prompted || item.missed.size) return;
+    if (item.q.game || item.prompted || item.missed.size) return;
     idle = setTimeout(() => {
       if (item !== current || item.busy || $('panel').open) return;
       item.prompted = true;
@@ -218,8 +223,8 @@
   }
   async function read(repeat = false, promptOnly = false) {
     const seq = ++reading, { q } = current;
-    await say(q.line);
-    if (!['word','sort'].includes(q.kind) || promptOnly || seq !== reading) return;
+    await say(q.press ? 'Press the storm cloud.' : q.line);
+    if (q.press || !['word','sort'].includes(q.kind) || promptOnly || seq !== reading) return;
     if (q.step && q.kind === 'word' && !repeat) await wait(5000);
     for (const key of q.choices) {
       if (seq !== reading) return;
@@ -262,8 +267,11 @@
   }
   async function choose(key, copy) {
     const item = current;
-    if (!item || item.busy || item.missed.has(key) || $('panel').open) { copy?.remove(); return; }
+    if (!item || item.busy || item.missed?.has(key) || $('panel').open) { copy?.remove(); return; }
     const { q, missed } = item;
+    if (q.game) return Dress.play(item,key,copy,{
+      active:() => current === item, lift, wait, feedback, say, end:gameEnd
+    });
     const slot = q.kind === 'find' ? key : q.choices.indexOf(key);
     if (!guard.checkTap(slot).allow) { copy?.remove(); return; }
     item.busy = true;
@@ -272,9 +280,9 @@
     Kit.stopSpeaking();
     $('feedback').textContent = '';
     const right = q.right.includes(key);
-    if (!right) guard.recordMiss(slot);
+    if (!right && !q.press) guard.recordMiss(slot);
     if (q.stage > 3) return Boards.respond(item,key,copy,{
-      active:() => current === item, guard, score, mark, feedback, wait, lift, pin, returnPiece, finish
+      active:() => current === item, guard, score, mark, feedback, wait, lift, pin, returnPiece, finish, read, armIdle
     });
     if (!missed.size) score(item, right);
     if (!right) {
@@ -346,56 +354,39 @@
 
   const resetDrag = controls(main, () => current, choose, lift);
 
-  function soundControls() {
-    const on = Kit.soundsOn() || voiceOn();
-    $('soundBtn').setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
-    $('soundBtn').innerHTML = '<span class="ico">' + (on ? '🔔' : '🔕') +
-      '</span><span class="tool-text">Sound ' + (on ? 'on' : 'off') + '</span>';
-    $('sounds').textContent = 'Sounds ' + (Kit.soundsOn() ? 'on' : 'off');
-    $('voice').textContent = 'Voice ' + (voiceOn() ? 'on' : 'off');
-    if (!voiceOn()) Kit.stopSpeaking();
+  function passedEight() {
+    const memory = ladder.state.mem[ladder.id(8)];
+    return memory?.passedAt || memory?.placedAt;
   }
-  $('soundBtn').onclick = () => {
-    const on = !Kit.soundsOn() && !voiceOn();
-    Kit.setting('sounds',on);
-    Kit.setting('readAloud',on);
-    soundControls();
-  };
-  $('sounds').onclick = () => { Kit.setting('sounds',!Kit.soundsOn()); soundControls(); };
-  $('voice').onclick = () => { Kit.setting('readAloud',!voiceOn()); soundControls(); };
-  const panel = $('panel');
-  $('gpBtn').onclick = () => {
-    const p = ladder.panel();
-    $('report').innerHTML = '<p>' + Kit.esc(p.where) + '</p>' +
-      p.skills.map(k => Kit.esc(k.name) + ' — ' + k.f + ' of ' + k.t).join('<br>') +
-      '<p>' + Kit.esc(p.rule) + '</p>';
-    $('stage').innerHTML = p.stages.map(st =>
-      `<option value="${st.n}" ${st.current ? 'selected' : ''}>${st.n}. ${st.name}</option>`).join('');
-    $('restart').textContent = 'Start again from stage 1';
-    panel.showModal();
-    clearTimeout(idle);
-  };
-  panel.onclose = () => { if (current && !current.busy) armIdle(); };
-  function change(action) {
+  function openGame() {
     panel.close();
     show.stop();
-    warmups.length = 0;
-    action();
-    next();
+    clear();
+    Earth.view('hill',true);
+    const q = Dress.start();
+    current = { q, busy:false };
+    $('stageLine').textContent = 'Dress the tree';
+    main.dataset.question = 'dress';
+    Dress.tree(q);
+    main.inert = false;
+    say(q.line);
   }
-  $('move').onclick = () => change(() => ladder.moveTo(+$('stage').value));
-  $('easier').onclick = () => change(ladder.easier);
-  $('harder').onclick = () => change(ladder.harder);
-  $('replay').onclick = () => {
-    panel.close();
-    show.stop();
-    demonstrate({card:ladder.state.seen.includes(ladder.stage) ? 'again' : 'new', stage:ladder.stage});
-  };
-  $('restart').onclick = () => {
-    if ($('restart').textContent.startsWith('Tap')) change(() => { Weather.keep.reset(); ladder.restart(); });
-    else $('restart').textContent = 'Tap again to restart and keep stars';
-  };
-  soundControls();
+  function gameEnd() {
+    const line = 'The tree is dressed. Well done.';
+    clear();
+    card(`<h2>${line}</h2><button class="pp-key" id="home">Home</button><button class="pp-key is-lead" id="next">Next</button>`);
+    say(line);
+    $('home').onclick = () => location.href = '../index.html';
+    $('next').onclick = () => {
+      if (ladder.sitting() >= ladder.RULES.sitting) ladder.newSitting();
+      next();
+    };
+  }
+  const panel = setupPanel({
+    ladder, show, warmups, voiceOn, passedEight, openGame, next, demonstrate,
+    pause:() => clearTimeout(idle),
+    resume() { if (current && !current.busy) armIdle(); }
+  });
   $('stageLine').textContent = ladder.label();
   if (ladder.state.seen.length) next();
   else start();
