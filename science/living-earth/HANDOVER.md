@@ -2,7 +2,7 @@
 
 ## Worlds
 
-[`living-earth-worlds`](https://github.com/kazkdp/Learning-hub/commits/living-earth-worlds/) · App `78a69db` · Based on `living-earth-final` at `787f5e3` with `living-earth-worlds-art` at `f47e559` merged in. The earlier fixes and seasons work are included. This branch has not been published to main.
+[`living-earth-worlds`](https://github.com/kazkdp/Learning-hub/commits/living-earth-worlds/) · App `65b0d38` · Based on `living-earth-final` at `787f5e3` with `living-earth-worlds-art` at `f47e559` merged in. The earlier fixes and seasons work are included. This branch has not been published to main.
 
 Uplands, Waters and Shore open for stages 13, 14 and 15. The first visits have 8, 7 and 6 beads respectively, including “This is another place.” Replays after that visit have 7, 6 and 5. Stages 16 and 19 teach at home and use the new pictures in practice. Stages 17 and 18 and Mixed-up world stay at home. The stage and question IDs, facts, scoring and ladder are unchanged.
 
@@ -12,11 +12,19 @@ Uplands, Waters and Shore open for stages 13, 14 and 15. The first visits have 8
 
 - The world rows constrain tappable places, tags and stage 16 name cards. Retain the original written choices, including both correction cards in stage 19. A wrong written choice can be absent. The answer and all places in a comparison must be visible.
 - `s13-high` uses home and Uplands. `s14-salty`, `s14-downhill` and `s14-round` use home and Waters. `s15-water` uses the home coast close-up and Shore. `s15-coast` uses the whole home picture and Shore.
-- Kept the three-question minimum where the ladder allows it. A world with only one eligible question can repeat it three times. This happened with “Tap the sea.” on Shore in stage 14. It also applies to the river in Uplands in 14, the hill on Shore in 13 and the river tag on the mountain in Uplands in 19. No extra questions were added.
+- Aim for three questions in a world. The follow-up test found that this could give the same puzzle three times, contrary to the hub rule on repeats. Leave early if staying would force a repeat or a third identical answer. This affects the hill on Shore in 13, the sea on Shore and the river in Uplands in 14, and the river tag in Uplands in 19. Forced examples and openings keep their existing IDs.
 - Changed the three specified first-miss tips. The river trip and its line “A river runs into the sea.” need a visible mouth. Uplands shows a river but no mouth, so the optional trip runs only at home and in Waters. The two-part pull and height comparison need both a hill and a mountain, available together at home and in Uplands. The home coast gesture zooms in after the wide-view answer. I found no further home-only lines in these stages.
 - In stage 19 the wrong word is kept off the other tags when there are enough alternatives. The four-tag home coast question uses all four places. One correctly placed tag can therefore repeat the misplaced word.
 
-### Section 7 checks
+### Follow-up bug and logic checks
+
+- In Uplands, stage 13 uses the full valley as a tap target including the river. Stage 14 uses the river separately. Stage 16 draws its name cards from the nine names in that lesson. River and valley no longer compete on one turn. Stage 19 retains both scripted correction cards.
+- New world pictures, pop-up pieces and the boat retry a failed download once, then offer a retry button. A missing decorative cloud can be skipped. Simulated one failed picture request, two failures followed by a tap, and switching away while blocked. Recovery kept the same question with a single score. Switching stages removed the retry prompt.
+- Generated 7,200 practice turns across 32 stages to check question construction. In a separate 9,000-turn simulation across the five Worlds stages, no consecutive duplicate IDs, third identical answers, missing targets or conflicting river and valley choices were detected.
+- In local Chromium, all 31 Worlds practice IDs accepted correction after a miss with one score each. One stage 19 river-tag interaction timed out initially, passed six targeted repeats and passed the complete rerun. Rechecked 10 affected turns after refining Uplands choices. Twelve movement cases covered full and interrupted drags, taps and idle help. Fresh play and a seeded stage 21 review both retained progress after reload.
+- Rechecked 12 turns each in stages 14 and 16. Across 297 and 383 monitored frames respectively, neither run showed a blank frame or an intermediate flash of home. Both repository checks passed. Testing used accelerated timing and simulated touch. The all-stage check exercised question generation only. This was not a full playthrough on physical devices or a test of audible narration.
+
+### Original Section 7 checks
 
 - `node tools/check-game.mjs science/living-earth.html` and `node tools/check-all.mjs` passed.
 - I looked at stages 13, 14, 15, 16 and 19 in the running app at **1366×650 and 390×844**. I checked the picture without relying on the words, possible colour or shape shortcuts, what the hand actually moves and whether the scene teaches the answer. I also looked at the raised pieces, the boat and coast movement, the flipped views and every tag in each world. The pictures show the landforms and water boundaries. Saltiness still depends on the spoken lesson.
