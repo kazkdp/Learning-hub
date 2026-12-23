@@ -25,12 +25,21 @@ Read this before you write or build anything here. It comes from Kas and his son
 10. **A cut-out had a black square round it.** The globe passed every automatic test. Look at each new piece on its real background, in the app.
 11. **Pieces that had blown away made the page wider.** A piece that has left must not stay outside the page, even when it can't be seen.
 12. **One landscape had to teach every land word.** 🔒 Kas at stage 16: hill, river and beach were hard to tell apart. Home stays home, but a word is taught in the picture that shows it best, and then asked in several places. Change the picture when the lesson needs it, never just for a change.
+13. **A wrong answer was also right.** "Tap the water" had a puddle on the water vapour card too. "Which one keeps its shape?" offered a ball, and a ball keeps its shape. Say the question to yourself for every wrong picture, one by one.
+14. **Two rules in a script fought each other.** "Never two makes in a row" could not work in a step that held only makes. Every step needs enough different questions to keep every rule. If two makes could be answered by swapping, a word or picture question comes after them.
+15. **A comparison left something out of the picture.** The right answer and everything that is compared must be there to see. A wrong word may name something that isn't there, but he must not be able to win just by spotting what is missing.
+16. **He met a question about something he had never been shown,** because his save was older than the new lesson. Show at most two new things before a question, the right answer first, and save what he has met.
+17. **An answer had no line of its own.** Every gap, card and place needs a first-miss tip and a "Yes!" line that is about that one.
+18. **A name tag lay on top of the arrow it named,** and brown arrows vanished on brown land. Tags lie clear of arrows, and arrows stand out from every background. Check on the phone size too.
+19. **A piece behind another one stuck out,** and tapping drew a box round a river. Look at each scene after a tap, not only before it.
+20. **"Included" was said about work that wasn't there.** Go through the script section by section and look for each part in the running app before you call it finished.
 
-## Four checks for every question
+## Five checks for every question
 
 1. Hide the words. Does the picture show why the answer is right?
 2. Could he get it right by matching one colour or shape?
 3. Does what he moves really make it happen?
 4. Was it shown in the scene, and is it true every time?
+5. Go through every wrong answer. Could a clever child say why it is right as well?
 
 Automatic tests can't answer these. Look at each stage once with your own eyes at 1366×650, and say in the handover that you did.
