@@ -2,6 +2,8 @@
 
 ## Year 6
 
+**Claude's final check (23 Dec 2026):** registered 53 to 63 in `kit/curriculum.js`. Rock now fills the space under the folds, and the folded cards are centred. The year strip on the climate tiles is in two rows and about twice as big. Antarctica and Greenland are white on the maps (`art-brief/ice.py`, run after `atlas.py`). Looked at questions in all 11 stages, 10 of the 11 opening scenes (not 54), both games and the ending.
+
 Branch `living-earth-year-6` starts at `6c4c31e` on `claude/project-thread-8fns2v`. Phase 11 (`0525c33`) adds 53–60 and Earth explorer. Phase 12 adds 61–63, What is it? The whole world and the ending. Claude still needs to register 53–63 in `kit/curriculum.js`. Neither phase is live.
 
 ### What passed

@@ -5,8 +5,8 @@
 .tile-frame>.climate-tile{width:96%!important}
 .climate-tile .months{left:50%!important}
 #answers.climates{display:grid;grid-template-columns:1fr 1fr;place-items:center;gap:10px;padding:8px}
-#answers.climates button{width:min(100%,24vh);aspect-ratio:1;position:relative;padding:0}
-#answers.climates button:nth-child(3):last-child{grid-column:1/3;width:min(48%,24vh)}
+#answers.climates button{width:min(100%,28vh);aspect-ratio:1;position:relative;padding:0}
+#answers.climates button:nth-child(3):last-child{grid-column:1/3;width:min(48%,28vh)}
 #answers.years button{position:relative;height:clamp(60px,12vh,96px)}
 #answers.years .months{height:auto!important;box-shadow:none}
 #answers.years .months svg{width:7%}
@@ -33,8 +33,8 @@
 #answers.single:has(.temp-token) .token{width:68px;height:126px;margin:auto;max-height:16vh}
 .thermo-flap{width:61%!important;height:78%!important;top:43%!important;box-shadow:1px 2px 2px #543b2066}
 .temp-token .thermo-flap{left:46%!important}
-.climate-tile .months{width:84%!important;height:8%!important;top:68%!important}
-.climate-tile .months svg{box-shadow:none}
+.climate-tile .months{width:67%!important;height:auto!important;top:74%!important;flex-wrap:wrap;gap:1.4%;padding:1%}
+.climate-tile .months svg{box-shadow:none;flex:0 0 15.4%}
 #answers.climates .months{background:#fffbeb}
 #answers.climates .tile-frame{container-type:inline-size}
 #answers.climates .climate-tile .therm{object-fit:contain}

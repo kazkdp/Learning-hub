@@ -33,7 +33,8 @@ const Zones=(()=>{
     const zones=names.map((k,i)=>{
       const out=canvas(w,h),pixels=out.createImageData(w,h);
       for(let j=0;j<keys.length;j+=4)if(keys[j]===(i+1)*50){
-        const shade=(paper[j]-147)*.68;
+        // Ice is already white on the base map. Bring it back to the grain of the green land.
+        const shade=(paper[j]-(paper[j]>205?232:147))*.68;
         for(let c=0;c<3;c++)pixels.data[j+c]=colours[i][c]+shade;
         pixels.data[j+3]=255;
       }

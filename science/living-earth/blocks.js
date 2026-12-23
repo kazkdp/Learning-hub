@@ -17,6 +17,8 @@ const Blocks=(()=>{
     const dx=side===moving?moving*(t<0?-13*t:-15*t*Math.abs(x)):0;
     return [dx,-height(x)*35*Math.max(0,t)];
   }
+  // Deeper rock fills the space under the folds.
+  const rise=(j,slip,t,left)=>slip?'0%':Math.max(0,-pose(j,slip,t,left)[1])+3+'%';
   function transform(j,slip,t,left){
     const [dx,dy]=pose(j,slip,t,left);
     const narrow=j===count/2-1||j===count-1;
@@ -26,8 +28,8 @@ const Blocks=(()=>{
   function block(i=0,slip=false,t=0,left=false){
     const strips=repeat(count,j=>{
       const texture=(k,h)=>'<img class="'+h+'" src="'+Earth.art(k+i)+'" style="left:'+(-100*j/1.55)+'%" alt="">';
-      return '<span class="rock-strip" style="left:'+j*100/count+'%;transform:'+transform(j,slip,t,left)+'">'+
-        texture('strata','wall')+(slip?texture('crossing','across'):'')+'</span>';
+      return '<span class="rock-strip" style="left:'+j*100/count+'%;transform:'+transform(j,slip,t,left)+';--rise:'+rise(j,slip,t,left)+'">'+
+        texture('strata','wall')+(slip?texture('crossing','across'):'<i class="deeper"></i>')+'</span>';
     });
     return put(strips,75,50,132,100,'rock-block'+(slip?' fault':''));
   }
@@ -35,6 +37,7 @@ const Blocks=(()=>{
     const strips=[...root.querySelectorAll('.rock-strip')];
     return t=>strips.forEach((node,j)=>{
       node.style.transform=transform(j,slip,t,left);
+      node.style.setProperty('--rise',rise(j,slip,t,left));
     });
   }
   function handle(left,slip,key=''){
@@ -145,7 +148,9 @@ const Blocks=(()=>{
   function card(i,k){
     if(k==='solid')return pic('material0',75,50,196,196);
     if(k==='high')return bg('fold-range');
-    return put(block(i,false,k==='flat'?0:k==='small'?.4:1),75,k==='flat'?12:43,169,150,'rock-close');
+    // Centre each shape and fill the card with it.
+    const [t,x,y,size]={flat:[0,75,31,1.14],small:[.4,80,38,1.21]}[k]||[1,88,51,1.34];
+    return put(block(i,false,t),x,y,150*size,100*size,'rock-close');
   }
   const fossil=()=>pic('fossil',65,23,21,19,'mountain-shell');
   function draw(q){

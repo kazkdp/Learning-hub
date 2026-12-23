@@ -39,6 +39,8 @@ Read this before you write or build anything here. It comes from Kas and his son
 24. **The words and the picture disagreed.** "It is a freezing night" stood over a daytime picture. Read the card, then look at the picture: the same time, place and weather?
 25. **The answer card covered the arrow he needed.** Check where the card lies in every layout of a picture, not only the first.
 26. **Water hung in the sky like sticks.** Whatever the app draws must lie on the ground, the slope or the edge that is really in the painting. Look at it in each painting it is used on.
+27. **A shape rose and left a hole behind it.** The folded mountains stood over empty paper. When ground moves up, more ground fills the space below.
+28. **A map had the wrong colour for a real place.** Antarctica was green. Look at the ice, the deserts and the forests on every map, not only at the coastlines.
 
 ## Five checks for every question
 

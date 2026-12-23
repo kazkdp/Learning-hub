@@ -327,7 +327,7 @@
         { activity: 'science/human-body/cells.html', title: 'My Body: cells', range: ['y7', 'y8'], live: true },
         { activity: 'science/human-body/growing.html', title: 'My Body: growing up', range: ['y2', 'y5'], live: true },
         { activity: 'science/human-body/body.html', title: 'My Body: the whole body', range: ['y7', 'y9'], live: true },
-        { activity: 'science/living-earth.html', title: 'Living Earth', range: ['eyfs', 'y5'], live: true },
+        { activity: 'science/living-earth.html', title: 'Living Earth', range: ['eyfs', 'y6'], live: true },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
         { activity: null, title: 'Working Scientifically & KS3 Science', range: ['y7', 'y9'], live: false }
       ]
@@ -1060,10 +1060,10 @@
       pathway: 'science',
       kind: 'ladder',
       stageSource: 'science/living-earth/stages.js',
-      range: ['eyfs', 'y5'],
+      range: ['eyfs', 'y6'],
       ukCode: 'EYFS-S-Seasons',
       aet: ['aet-learn', 'aet-comm'],
-      summary: 'Explore weather and seasons, read maps, compare rocks, fossils and shadows, follow water and rivers, and turn the Earth to make day and night, in a paper world from Reception to Year 5.',
+      summary: 'Explore weather and seasons, read maps, compare rocks, fossils and shadows, follow water and rivers, turn the Earth to make day and night, and look inside the Earth at volcanoes, earthquakes and climate, in a paper world from Reception to Year 6.',
       stages: [
         { id: 'sun-cloud-rain', name: 'Sun, cloud, rain',     skill: 'Finding the weather', band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-learn'], homeTip: 'Look out of the window together and point to a cloud. Say one short sentence: “That is a cloud.”' },
         { id: 'wind-snow',      name: 'Wind and snow',        skill: 'Making the weather',  band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-learn'], homeTip: 'On a windy day, find something the wind is moving, such as a tree or the washing.' },
@@ -1116,7 +1116,18 @@
         { id: 'waterfall', name: 'How a waterfall is made', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Look at a photo of a waterfall and find the rock at the top.' },
         { id: 'meander', name: 'Bends in a river', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Find a river on a map and trace its bends with a finger.' },
         { id: 'flood', name: 'When a river floods', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'After heavy rain, look at a river from a safe place and see how high it is.' },
-        { id: 'river-story', name: 'The river’s whole story', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Tell the story of a river together, from the hills to the sea.' }
+        { id: 'river-story', name: 'The river’s whole story', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Tell the story of a river together, from the hills to the sea.' },
+        { id: 'inside-earth', name: 'Inside the Earth', skill: 'Inside the Earth', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-comm'], homeTip: 'Cut a peach or an avocado in half and talk about the thin skin, the thick middle and the stone.' },
+        { id: 'layers-made-of', name: 'What the layers are made of', skill: 'Inside the Earth', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Sort things in the kitchen into solid and liquid.' },
+        { id: 'plates', name: 'The Earth’s plates', skill: 'Inside the Earth', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'When you cut fingernails, say that the Earth’s plates move about that slowly.' },
+        { id: 'fold-mountains', name: 'Making mountains', skill: 'Inside the Earth', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Push the two ends of a towel together on a table and watch it fold up.' },
+        { id: 'volcano-inside', name: 'Inside a volcano', skill: 'Volcanoes and earthquakes', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-comm'], homeTip: 'Draw a volcano together and name the magma, the vent, the crater and the lava.' },
+        { id: 'eruption', name: 'A volcano erupts', skill: 'Volcanoes and earthquakes', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Tell the story of an eruption in three steps: it rises, it comes out, it cools.' },
+        { id: 'earthquakes', name: 'Earthquakes', skill: 'Volcanoes and earthquakes', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Press your palms together hard and slide them until they slip.' },
+        { id: 'where-they-are', name: 'Where earthquakes and volcanoes are', skill: 'Volcanoes and earthquakes', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Find the UK and Japan on a map or globe. Which one has more big earthquakes?' },
+        { id: 'weather-climate', name: 'Weather and climate', skill: 'Climate', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Say what the weather is like today, then what it is usually like here in winter.' },
+        { id: 'climate-zones', name: 'Climate zones', skill: 'Climate', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-comm'], homeTip: 'Find the Equator on a map or globe and name a hot place near it.' },
+        { id: 'what-grows-where', name: 'What grows where', skill: 'Climate', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Look at a cactus in a shop or a photo and talk about the water in its stem.' }
       ]
     },
     'geography/world-explorer.html': {
@@ -3083,7 +3094,7 @@
   }
 
   var api = {
-    version: 46,
+    version: 47,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

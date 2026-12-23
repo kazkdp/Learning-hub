@@ -18,7 +18,7 @@ const Growing=(()=>{
     return put(repeat(12,j=>'<svg viewBox="0 0 20 20">'+month(k,j)+'</svg>'),x,y,w,w/12,'months');
   }
   function tile(k,x=75,y=50,size=88){
-    return put(put(WaterArt.thermo(temps[places.indexOf(k)]),75,36,58,57)+strip(k,75,71,110),x,y,size,size,'climate-tile');
+    return put(put(WaterArt.thermo(temps[places.indexOf(k)]),75,34,58,54)+strip(k,75,71,110),x,y,size,size,'climate-tile');
   }
   function sky(effect){
     const cloud=pic('cloud',74,19,65,31,'day-cloud');
