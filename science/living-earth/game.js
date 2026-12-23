@@ -292,7 +292,7 @@
     if (!item || item.busy || item.missed?.has(key) || $('panel').open) { copy?.remove(); return; }
     const { q, missed } = item;
     if (q.game) return (q.play || Dress.play)(item,key,copy,{
-      active:() => current === item, lift, wait, feedback, say, end:gameEnd
+      active:() => current === item, lift, wait, feedback, say, end:item.end || gameEnd
     });
     const slot = q.kind === 'find' ? key : q.choices.indexOf(key);
     if (!guard.checkTap(slot).allow) { copy?.remove(); return; }
@@ -360,6 +360,14 @@
     finish(item);
   }
   function finish(item) {
+    const tree=item.q.example && Dress.lesson(item.q.stage);
+    if (tree) {
+      // Keep the original plan until the child has finished the guided tree.
+      return openGame({id:'dress',stage:item.q.stage,name:ladder.label(),start:()=>tree},()=>advance(item));
+    }
+    advance(item);
+  }
+  function advance(item) {
     if (item.q.example) {
       ladder.shown(item.plan);
       if (item.plan.card === 'new' || item.q.stage > 3 && ['challenge','review'].includes(item.plan.card)) {
@@ -378,7 +386,7 @@
   }
   const resetDrag = controls(main, () => current, choose, lift);
 
-  async function openGame(game) {
+  async function openGame(game,end) {
     panel.close();
     show.stop();
     clear();
@@ -389,7 +397,7 @@
       if (token!==round) return;
     }
     const q = game.start();
-    current = { q, busy:false };
+    current = { q, busy:false, end };
     $('stageLine').textContent = game.name;
     main.dataset.question = game.id;
     if (game.id === 'dress') { await Dress.tree(q); if (current?.q!==q) return; }

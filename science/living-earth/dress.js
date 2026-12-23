@@ -1,9 +1,15 @@
-// Optional play. Its turns have neither a guard timer nor a lesson result.
+// Guided turns belong to the lesson. Grown-ups can also replay three full trees.
 const Dress = (() => {
   const $ = id => document.getElementById(id);
   const choices = ['green','orange','blossom','heap'];
-  const pieces = {summer:'green',autumn:'orange',spring:'blossom',winter:'heap'};
-  const spots = [[50,12],[26,25],[74,25],[14,46],[50,40],[86,46]];
+  const {foliage:pieces,branches:spots}=Earth;
+  const names={green:'green leaves',orange:'orange leaves',blossom:'blossom',heap:'snow'};
+  function lesson(stage) {
+    const season={6:'summer',8:'spring',9:'autumn',10:'winter'}[stage];
+    if (!season) return;
+    const pair=stage===6||stage===10?['green','heap']:['orange','blossom'];
+    return {game:true,dressing:true,guided:true,seasons:[season],choices:pair};
+  }
   const offer = '<button class="pp-key dress">'+Seasons.big('summer')+'Dress the tree</button>';
   function start() {
     const other = ['summer','spring','winter'];
@@ -15,8 +21,8 @@ const Dress = (() => {
     q.season = q.seasons.shift();
     q.answer = pieces[q.season];
     q.line = q.season === 'winter' ? 'Make it a snowy winter.' : 'Make it '+q.season+'.';
-    q.tip = q.season === 'winter' ? 'We need snow.' : 'We need '+
-      (q.answer === 'blossom' ? 'blossom' : q.answer+' leaves')+' for '+q.season+'.';
+    if (q.guided) q.line='Tap the '+names[q.answer]+' to make '+(q.season==='winter'?'a snowy winter':q.season)+'.';
+    q.tip = q.season === 'winter' ? 'We need snow.' : 'We need '+names[q.answer]+' for '+q.season+'.';
     q.filled = q.misses = 0;
     $('line').textContent = q.line;
     $('feedback').textContent = '';
@@ -27,11 +33,13 @@ const Dress = (() => {
     Motion.part('tree').style.visibility='hidden';
     Boards.lay('dressing',`<div id="bare">${Seasons.big('winter')}${spots.map(([x,y]) =>
       `<div class="branch" style="left:${x}%;top:${y}%"></div>`).join('')}</div>`);
-    Boards.tray(choices);
+    Boards.tray(q.choices);
+    for (const key of q.choices) Boards.button(key).setAttribute('aria-label',names[key]);
   }
   async function play(item,key,copy,ctx) {
     const q = item.q;
-    const ring = $('bare').querySelectorAll('.branch')[q.filled];
+    const rings = $('bare').querySelectorAll('.branch');
+    const ring = rings[q.filled];
     const source = Boards.button(key).firstChild;
     item.busy = true;
     Kit.stopSpeaking();
@@ -50,9 +58,18 @@ const Dress = (() => {
     }
     copy.remove();
     Skies.paperSound();
-    ring.innerHTML = Earth.img(key);
-    ring.classList.add('dressed');
-    if (++q.filled < 6) {
+    // Three placements in a lesson. Keep all six individual turns for free play.
+    for (let i=0;i<(q.guided?2:1);i++) {
+      const branch=rings[q.filled++];
+      branch.innerHTML=Earth.img(key);
+      branch.classList.add('dressed');
+    }
+    if (q.filled < spots.length) {
+      if (q.guided) {
+        q.line='Tap the '+names[key]+' again.';
+        $('line').textContent=q.line;
+        ctx.say(q.line);
+      }
       item.busy = false;
       return;
     }
@@ -74,5 +91,5 @@ const Dress = (() => {
       await ctx.say(q.line);
     } else ctx.end();
   }
-  return { start, tree, offer, play };
+  return { lesson, start, tree, offer, play };
 })();

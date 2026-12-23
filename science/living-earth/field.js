@@ -38,6 +38,7 @@ const Field = (() => {
   }
   function offers(el,ladder,open,rotate=false) {
     const unlocked = games.filter(g => {
+      if (rotate && g.id==='dress') return false; // Already in the lessons.
       const m = ladder.state.mem[ladder.id(g.stage)];
       return m?.passedAt || m?.placedAt;
     });
