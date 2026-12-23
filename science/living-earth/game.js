@@ -101,6 +101,8 @@
     const btn = answer(key);
     btn.classList.add('is-right');
     const copy = lift(btn);
+    // Out of #answers it would lose its lettering.
+    Object.assign(copy.style, { font:getComputedStyle(btn).font, textAlign:'center' });
     btn.style.visibility = 'hidden';
     $('pin').innerHTML = `<span class="pp-card is-right">${key}<i class="pp-pin"></i></span>`;
     $('pin').style.visibility = 'hidden';

@@ -39,7 +39,7 @@ In `world`, Sun 1330 goes with cloud 700, and Sun 560 goes with cloud 1130, so t
 | Snow | falls from white cloud A | Paper flakes drift slowly, and the plain world fades into the snowy world |
 | Tree | stands on the front hill at 330, 762, about 190 high | Still, or bent by the wind |
 | Washing line | on the front hill between the tree and the house, its feet at 475, 800, about 120 wide | Still, or blown out sideways |
-| Sailing boat | on the sea at 1290, 740, about 150 wide | Still, or leaning with a full sail |
+| Sailing boat | on the sea at 1370, 818, clear of the island, about 150 wide | Still, or leaning with a full sail |
 | Leaves | 4 or 5 blow past from left to right | Only when it is windy |
 | Wind piece | a curl of paper ribbon | Only used to make wind. It is a piece to pick, not something that is really in the sky |
 

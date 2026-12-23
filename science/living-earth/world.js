@@ -43,7 +43,7 @@ const Earth = (() => {
       sun: [...coords[0], 190, 190], cloud: [...coords[1], 300, 168],
       'cloud-a': [...coords[1], 280, 163], wind: [...coords[1], 300, 166],
       tree: [330, 667, 150, 190], washing: [475, 758, 120, 84],
-      boat: [1290, 660, 150, 160], house: [605, 768, 118, 122],
+      boat: [1370, 738, 150, 160], house: [605, 768, 118, 122],
       mountain: [338, 454, 500, 362], cliff: [1008, 715, 265, 135]
     };
   }
@@ -188,7 +188,7 @@ const Earth = (() => {
       const [x, y] = boxes[key];
       const word = key === 'sun' ? 'Sun' : key;
       const at = { sun:[986,165], cloud:[335,145], rain:[290,375], snow:[290,374],
-        tree:[225,390], washing:[535,920], boat:[1304,425] }[key];
+        tree:[225,390], washing:[535,920], boat:[1304,490] }[key];
       return Paper.label({ word, pin: [x, y], at, size, id: key });
     }).join('');
   }
