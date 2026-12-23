@@ -3,7 +3,14 @@
   const { img }=Earth;
   function start() {
     Rocks.digger();
-    return {game:true,play,line:'Dig down to the rock.',depth:0};
+    return {game:true,play,line:'Dig down to the rock.',movement:'dig',async digDone(item,c) {
+      item.busy=true;
+      await c.wait(650);
+      if (!c.active()) return;
+      brush(item.q);
+      await c.say(item.q.line);
+      item.busy=false;
+    }};
   }
   function brush(q) {
     q.line='Brush off the mud.';
@@ -36,16 +43,7 @@
   async function play(item,key,copy,c) {
     const {q}=item;
     item.busy=true;
-    if (key==='spade') {
-      await Rocks.dig(++q.depth);
-      if (!c.active()) return;
-      if (q.depth===2) {
-        await c.wait(650);
-        if (!c.active()) return;
-        brush(q);
-        await c.say(q.line);
-      }
-    } else if (key.startsWith('mud')) {
+    if (key.startsWith('mud')) {
       el(key).remove();
       Skies.paperSound();
       if (!desk.querySelector('.patch')) {

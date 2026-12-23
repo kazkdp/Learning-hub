@@ -6,7 +6,9 @@
   const lines = {
     25: [
       'Grass grows on top.',
+      'I peel back the grass.',
       'Under the grass is soil.',
+      'I peel back the soil.',
       'Under the soil is rock.',
       'Grass, soil, rock.',
       'I dig down to the soil.'
@@ -68,7 +70,6 @@
   function setup(q) {
     if (q.stage===26) {R.digger(false);R.dig(1,0);}
     if (q.stage===27) {R.digger(false);R.dig(2,0);}
-    if (q.stage===29) Earth.view('coast',true);
     if (q.stage===30) F.path(F.scenes,[],F.picture);
     if (q.stage>=31) Shadows.setup(q);
   }
@@ -80,19 +81,29 @@
       await animate(desk,[{scale:.12,translate:'-28% 29%'},{scale:1,translate:'0 0'}],960);
     }
     desk.querySelector('svg')?.remove();
-    if (i===5) await s.tap(el('spade'));
-    if (i>1) await R.dig([0,0,1,2,0,1][i],i===4?2400:1100);
+    if (i===2||i===4) {
+      desk.querySelector('.dig-tool').hidden=true;
+      return Hands.demo(s,i===2?'grass':'soil');
+    }
+    if (i===6) {
+      await R.dig(0,2400);
+      desk.querySelector('.dig-tool').hidden=false;
+    }
+    if (i===7) { await s.tap(el('spade')); await Hands.demo(s,'dig'); }
+    i=(i+1)/2;
     if (i<=3) desk.insertAdjacentHTML('beforeend',Earth.svg(Paper.label({
       word:['grass','soil','rock'][i-1],pin:[647,i===1?54:515],at:[316,i===1?282:300],size:Math.max(52,25000/desk.clientWidth)})));
   }
+  function centre(node) {
+    return {transform:'translate('+(desk.clientWidth/2-node.offsetLeft)+'px,'+(desk.clientHeight/2-node.offsetTop)+'px)'};
+  }
   async function soil(i,s,lift,q) {
     if (i===1) {
-      Boards.lay('handful',img('soil'));
-      return animate(desk.firstChild,[{scale:.15,translate:'0 70%'},{scale:1,translate:'0 0'}],1650);
+      return R.handful();
     }
     if (i===2) {
       desk.innerHTML=R.bits.map((k,j)=>`<div style="left:${20+30*(j%3)}%;top:${j<3?28:73}%">${img(k)}</div>`).join('');
-      await Promise.all([...desk.children].map(p=>animate(p,[{left:'50%',top:'50%'},{left:p.style.left,top:p.style.top}],980)));
+      await Promise.all([...desk.children].map(p=>animate(p,[centre(p),{transform:'none'}],980)));
     }
     if (i>=2&&i<=4) {
       const focus=[[0,2],[1,3,4],[5]][i-2];
@@ -104,7 +115,7 @@
     if (i===5) {
       await Promise.all([...desk.children].map(p=>{
         p.style.opacity=1;
-        return animate(p,[{left:p.style.left,top:p.style.top},{left:'50%',top:'50%'}],1200);
+        return animate(p,[{transform:'none'},centre(p)],1200);
       }));
       desk.innerHTML=img('soil');
     }
@@ -139,12 +150,12 @@
     if (i===1) {
       F.bed();
       await animate(desk,[{translate:'0 100%'},{translate:'0 0'}],1250);
-      return animate(desk.querySelector('.buried'),[{top:'-12%'},{top:'70%'}],2150);
+      return animate(desk.querySelector('.buried'),[{translate:'-50% -260%'},{translate:'-50% -50%'}],2150);
     }
     if (i===2) return F.cover();
     if (i===3) {
       const bar=Seasons.timeBar();
-      const strip=Earth.part('time');
+      const strip=Field.$('paper').querySelector('[data-part=time]');
       desk.append(strip);
       Object.assign(strip.style,{left:'50%',top:'18%',width:'58%',height:'5%'});
       for (let j=0;j<3;j++) {
@@ -164,14 +175,14 @@
     if (i===5) {
       const layer=desk.querySelector('.buried');
       layer.classList.add('open');
-      await animate(layer,[{top:'70%',scale:.55},{top:'50%',scale:1}],900);
+      await animate(layer,[{translate:'-50% -26%',scale:.55},{translate:'-50% -50%',scale:1}],900);
       layer.innerHTML=img('split');
       await animate(layer.firstChild,[{scale:'1 .65'},{scale:1}],680);
     }
     if (i===6) {
       F.bed('seashell',true);
       await s.tap(el('mud'));
-      await F.cover();
+      await Hands.demo(s,'mud');
     }
   }
   async function sequence(i,s,lift) {

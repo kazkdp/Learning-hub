@@ -62,12 +62,14 @@ const Motion = (() => {
   }
   const zoom=p=>1+(camera.z-1)*p;
   const project=(x,y,p)=>{
-    const k=zoom(p);
-    return [768+(x-camera.x)*k,512+(y-camera.y)*k,k];
+    const k=Math.max(1,zoom(p));
+    const left=768-camera.x*k,top=512-camera.y*k;
+    const bound=(v,w)=>Math.min(0,Math.max(w*(1-k),v));
+    return [x*k+(p>=1?bound(left,W):left),y*k+(p>=1?bound(top,H):top),k];
   };
   function local(x,y) {
-    const r=frame.getBoundingClientRect(),k=zoom(1.05);
-    return [camera.x+((x-r.left)/unit-768)/k,camera.y+((y-r.top)/unit-512)/k];
+    const r=frame.getBoundingClientRect(),[left,top,k]=project(0,0,1.05);
+    return [((x-r.left)/unit-left)/k,((y-r.top)/unit-top)/k];
   }
   const assets=(name,suffix='')=>art('layers/'+name+suffix);
   function layer(name,depth,painted=true) {
@@ -148,7 +150,7 @@ const Motion = (() => {
     }
     for (const k of ['rain','snow']) {
       const band=pieces[k],cloud=pieces[k==='rain'?'cloud':'cloud-a'];
-      const bottom=cloud.x>1000?630:660;
+      const bottom=band.bottom||(cloud.x>1000?630:660);
       band.x=cloud.x; band.y=(bottom+cloud.y+70)/2;
       band.h=Math.max(80,bottom-cloud.y-70);
     }
@@ -164,7 +166,7 @@ const Motion = (() => {
     const steps=Math.ceil(dt*120);
     const changed=goals.size||dirty;
     for (let i=0;i<steps;i++) springs(dt/steps);
-    if (changed) Hands.paint();
+    if (changed) { Hands.paint(); Shadows.drawMotion(); }
     let moving=wind&&!calm();
     if (moving) for (const [i,k] of Weather.moving.world.entries())
       pieces[k].tilt=pieces[k].bend*Math.sin(clock*(3+i)+i)*(i===1?3:1.4);
@@ -264,9 +266,7 @@ const Motion = (() => {
     const id=epoch;
     await ready;
     if (id!==epoch) return;
-    const returning=opened&&!active;
     active=true; root.hidden=false; fit();
-    if (returning) blend([0,1]);
     if (opened) return;
     opened=true;
     const order=['far','mountain','middle','front'];
@@ -284,15 +284,7 @@ const Motion = (() => {
     }
     await pause(540);
   }
-  async function blend(opacity) {
-    frame.classList.add('crossing');
-    await root.animate({opacity},{duration:490,easing:'ease-in-out'}).finished.catch(()=>{});
-    frame.classList.remove('crossing');
-  }
-  async function hide(fade=false) {
-    const id=epoch;
-    if (active && fade) await blend([1,0]);
-    if (id!==epoch) return;
+  function hide() {
     epoch++; active=false; root.hidden=true; out.hidden=true;
     cancelAnimationFrame(raf);raf=0;drift=null;
   }
@@ -301,6 +293,7 @@ const Motion = (() => {
     epoch++;
     if (!ready) return;
     Seasons.clearTags(); drift=null; lift(false);
+    for (const k of ['front','mountain']) layers[k].fold.style.opacity='';
     if (part('sun').parentNode!==layers.light.sheet) lift(false,pieces.sun);
     if (opened) {
       for (const l of Object.values(layers)) if (l.angle) aim(l,'angle',0);
@@ -326,8 +319,9 @@ const Motion = (() => {
     }
     if (wind && next!=='windy') gust(false);
     const pos=forecast(q);
+    pieces.rain.bottom=q.rainBottom;
     Seasons.arrive(q,pos);
-    const travelling=q.place!==place;
+    const travelling=q.place!==place || camera.z!==W/views[q.place][2];
     if (travelling || calm() && pieces.cloud.y>350 && want.cloud) soften();
     for (const [k,on] of Object.entries(want)) {
       const o=pieces[k];
@@ -345,6 +339,8 @@ const Motion = (() => {
         aim(o,'opacity',0,k==='sun'?45:40);
       }
     }
+    Shadows.arrive(q);
+    Land.sail(q,travelling);
     if (travelling) cameraTo(q.place);
     weather=next;
     if (next==='windy'&&!wind) gust(true,true);
@@ -384,7 +380,7 @@ const Motion = (() => {
       Seasons.animate(splash,[{scale:.2,opacity:1},{scale:1,opacity:0}],850,dx+100).then(()=>splash.remove());
     }
   }
-  return {invalidate,get epoch(){return epoch;},layers,aim,project,out,prepare,soften,part,pieces,frame,move,tag:Seasons.tag,clearTags:Seasons.clearTags,cameraTo,travel,hide,mark:Earth.paperMark,reward,reset,destination,lift,local,fall,gust,fit,
+  return {camera,invalidate,get epoch(){return epoch;},layers,aim,project,out,prepare,soften,part,pieces,frame,move,tag:Seasons.tag,clearTags:Seasons.clearTags,cameraTo,travel,hide,mark:Earth.paperMark,reward,reset,destination,lift,local,fall,gust,fit,
     wander(fn) {
       if (drift && !fn) {
         const fields=goals.get(pieces.cloud);

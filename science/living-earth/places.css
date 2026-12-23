@@ -16,8 +16,10 @@
 .tools .measure {height:83%;width:40%;max-width:100%}
 .tools .level {transform-origin:center bottom;transform-box:fill-box}
 .tools.pictures .measure {width:85%}
-#world.muted:has(.clear-weather) {opacity:1}
-#world.muted:has(.clear-weather) .land, #world.muted:has(.clear-weather) .piece:not(.clear-weather) {opacity:.3}
+#desk.filling .measure {height:57%;align-self:flex-end}
+.planet:has(.longitude) {overflow:hidden;border-radius:50%}
+.longitude {position:absolute;top:0;width:calc(100% / 32 + .5px);height:100%;background-size:3200% 100%;transform-origin:left;
+  mask-image:linear-gradient(transparent 3%,black 16% 84%,transparent 97%)}
 .planet {position:relative;height:94%;aspect-ratio:1}
 .planet img {height:100%}
 .equator {position:absolute;inset:50% 0 auto;height:1.5%;translate:0 -50%;background:#ffefbc;box-shadow:0 2px 2px #55371985}

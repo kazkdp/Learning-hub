@@ -1,6 +1,7 @@
 function controls(main, getItem, choose, lift) {
   const $ = id => document.getElementById(id);
   let drag, waiting;
+  const movable=q=>q?.dressing||q?.stage===17||q?.mixed;
   function putBack() {
     if (!waiting) return;
     waiting.copy.remove();
@@ -15,14 +16,17 @@ function controls(main, getItem, choose, lift) {
   });
   main.addEventListener('click', e => {
     const target = e.target.closest('[data-key]');
-    if (target && !drag) choose(target.dataset.key);
+    if (target && !drag) {
+      if (waiting && !getItem()?.q.dressing) putBack();
+      choose(target.dataset.key);
+    }
   });
   const tray = main;
   tray.onpointerdown = e => {
     const current = getItem();
     if (!current || current.busy || drag || e.button!==0) return;
     let btn=e.target.closest('.loose'),copy;
-    if (current.q.dressing && !e.target.closest('#ask')) {
+    if (movable(current.q) && !e.target.closest('#ask,.ring')) {
       if (waiting) {
         const r=waiting.copy.getBoundingClientRect();
         const pad=btn?0:60;
@@ -33,7 +37,7 @@ function controls(main, getItem, choose, lift) {
       }
       if (!btn) {
         let near=61;
-        for (const token of $('answers').querySelectorAll('.loose')) {
+        for (const token of main.querySelectorAll('.loose:not([hidden])')) {
           const r=token.getBoundingClientRect();
           const d=Math.hypot(Math.max(0,r.left-e.clientX,e.clientX-r.right),Math.max(0,r.top-e.clientY,e.clientY-r.bottom));
           if (d<near) { near=d; btn=token; }
@@ -54,15 +58,10 @@ function controls(main, getItem, choose, lift) {
       btn.classList.add('is-picked');
       btn.firstChild.style.opacity = .2;
     }
-    if (getItem()?.q.dressing) {
-      drag.moved=true;
-      const scale=Paper.calm()?1:1.12;
-      drag.copy.style.transform='translate('+(e.clientX-parseFloat(drag.copy.style.left)-drag.copy.offsetWidth/2)+'px,'+
-        (e.clientY-parseFloat(drag.copy.style.top)-drag.copy.offsetHeight/2)+'px) scale('+scale+')';
-      return;
-    }
-    drag.copy.style.left = e.clientX - drag.copy.offsetWidth/2 + 'px';
-    drag.copy.style.top = e.clientY - drag.copy.offsetHeight/2 + 'px';
+    drag.moved=true;
+    const node=drag.copy,scale=movable(getItem()?.q)&&!Paper.calm()?1.12:1;
+    node.style.transform='translate('+(e.clientX-parseFloat(node.style.left)-node.offsetWidth/2)+'px,'+
+      (e.clientY-parseFloat(node.style.top)-node.offsetHeight/2)+'px) scale('+scale+')';
   };
   tray.onpointerup = tray.onpointercancel = e => {
     if (drag?.id !== e.pointerId) return;
@@ -70,10 +69,12 @@ function controls(main, getItem, choose, lift) {
     const { btn, copy, moved } = drag;
     drag = null;
     if (!copy) return;
-    if (current?.q.dressing) {
+    {
       const r=copy.getBoundingClientRect(), f=$('frame').getBoundingClientRect();
       Object.assign(copy.style,{transform:'none',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
-      if (e.type==='pointercancel'||moved&&(e.clientX<f.left||e.clientX>f.right||e.clientY<f.top||e.clientY>f.bottom)) {
+      const outside=e.clientX<f.left||e.clientX>f.right||e.clientY<f.top||e.clientY>f.bottom;
+      const away=current?.q.dressing?outside:!document.elementFromPoint(e.clientX,e.clientY)?.closest('.ring');
+      if (movable(current?.q) && (e.type==='pointercancel'||moved&&away)) {
         waiting={btn,copy};
         btn.addEventListener('click',event=>event.stopPropagation(),{once:true,signal:AbortSignal.timeout(350)});
         return;
@@ -117,9 +118,11 @@ function followPaper(t,frame,move,finish,begin,touch) {
     return [(e.clientX-r.left)*1536/r.width,(e.clientY-r.top)*1024/r.height];
   };
   on(frame.closest('main'),'pointerdown',e=>{
-    if (start||t.done||e.button!==0||e.target.closest('button')) return;
-    const r=path.node.getBoundingClientRect();
+    if (start||t.done||e.button!==0||e.target.closest('#ask')||e.target.closest('button') && !path.control) return;
+    if (path.tap?.(e.target)) { e.preventDefault(); finish(); return; }
+    const r=path.bounds?.()||path.node.getBoundingClientRect();
     if (e.clientX<r.left-60 || e.clientX>r.right+60 || e.clientY<r.top-60 || e.clientY>r.bottom+60) return;
+    if (path.control) e.preventDefault();
     frame.setPointerCapture(e.pointerId);
     const [x,y]=xy(e);
     const from=path.progress||0;
@@ -140,7 +143,8 @@ function followPaper(t,frame,move,finish,begin,touch) {
       return;
     }
     let value;
-    if (path.dx!==undefined) {
+    if (path.trace) value=path.trace(start,dx,dy);
+    else if (path.dx!==undefined) {
       const x=start.dx+dx,y=start.dy+dy;
       value=Math.hypot(x,y)/670;
       if (value>0) { path.dx=x/value; path.dy=y/value; }
@@ -168,5 +172,73 @@ function followPaper(t,frame,move,finish,begin,touch) {
   on(frame,'pointercancel',()=>{ start=null; });
   on(frame,'keydown',e=>{
     if (['Enter',' '].includes(e.key)) {e.preventDefault();finish();}
+  });
+}
+
+function paperNoise() {
+  let audio;
+  function noise(f,d,v) {
+    if (!Kit.soundsOn() || !window.AudioContext) return;
+    audio ||= new AudioContext();
+    if (audio.state==='suspended') audio.resume().catch(()=>{});
+    const b=audio.createBuffer(1,Math.floor(d*audio.sampleRate),audio.sampleRate);
+    const samples=b.getChannelData(0);
+    for (let i=0;i<samples.length;i++) samples[i]=Math.random()*2-1;
+    const source=audio.createBufferSource(), filter=audio.createBiquadFilter(), gain=audio.createGain();
+    const now=audio.currentTime;
+    source.buffer=b; filter.type='bandpass'; filter.frequency.value=f;
+    gain.gain.setValueAtTime(0,now);
+    gain.gain.linearRampToValueAtTime(v,now+d*.3);
+    gain.gain.linearRampToValueAtTime(0,now+d);
+    source.connect(filter).connect(gain).connect(audio.destination);
+    source.start();
+  }
+  return noise;
+}
+
+function listenWeather(t,frame,M,caught,idle,complete) {
+  function near(e) {
+    const r=M.part('cloud').getBoundingClientRect();
+    return e.clientX>=r.left-60 && e.clientX<=r.right+60 && e.clientY>=r.top-60 && e.clientY<=r.bottom+60;
+  }
+
+  const carry=t.kind==='carry';
+  const on=(name,fn)=>{
+    const target=carry && name==='pointerdown'?frame.closest('main'):frame;
+    target.addEventListener(name,fn,{signal:t.events.signal});
+  };
+  let start;
+  on('pointerdown',e=>{
+    if (!frame.contains(e.target) && (!near(e) || e.target.closest('button'))) return;
+    if (t.done || start || e.button!==0 || (carry&&!near(e)&&!t.carrying)) return;
+    frame.setPointerCapture(e.pointerId);
+    start={x:e.clientX,y:e.clientY,id:e.pointerId};
+    if (carry) caught(t,true);
+    t.repeat=false;idle(t);
+  });
+  on('pointermove',e=>{
+    if (start?.id!==e.pointerId || t.done) return;
+    const dx=e.clientX-start.x,dy=e.clientY-start.y;
+    if (Math.hypot(dx,dy)<9) return;
+    start.moved=true;
+    idle(t);
+    if (!carry) {
+      if (Math.abs(dx)>frame.clientWidth*.13) complete(t,true);
+      return;
+    }
+    const [x,y]=M.local(e.clientX,e.clientY);
+    const [left,top,w]=Earth.views[M.place];
+    M.move(M.pieces.cloud,Math.max(left+146,Math.min(left+w-146,x)),Math.max(top+96,Math.min(560,y)),120);
+  });
+  on('pointerup',e=>{
+    if (start?.id!==e.pointerId) return;
+    const {moved}=start;
+    start=null;
+    const [x,y]=M.local(e.clientX,e.clientY);
+    if (!moved || !carry || Math.abs(x-330)<176 && y>292) complete(t,true);
+  });
+  on('pointercancel',()=>{start=null;});
+  on('keydown',e=>{
+    if (['Enter',' '].includes(e.key)) { e.preventDefault(); complete(t,true); }
   });
 }

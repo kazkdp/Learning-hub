@@ -29,6 +29,7 @@
     ],
     23: [
       'This is the Earth. It is round, like a ball.',
+      'I spin the Earth.',
       'The Equator is a line on maps. You can\'t see it on the ground.',
       'Most places near the Equator are hot.',
       'The North Pole is at the top. It is very cold.',
@@ -46,7 +47,6 @@
   function setup(q) {
     if (q.stage===20) P.map();
     if (q.stage===21) P.week(q,true);
-    if (q.stage===22) $('world').classList.add('muted');
     if (q.stage===24) P.globe();
   }
   function shower(root,snow=false) {
@@ -56,27 +56,32 @@
       p.className='local-fall';
       p.style.left=(i*23%87+5)+'%';
       p.style.top=(i*13%75+4)+'%';
-      if (!Paper.calm()) p.animate([{top:'-10%',translate:'0 0'},{top:'92%',translate:snow?'180% 0':'0 0',opacity:0}],
+      if (!Paper.calm()) p.animate([{transform:'translateY(-150%)'},{transform:snow?'translate(180%,390%)':'translateY(390%)',opacity:0}],
         {duration:snow?2630:1400,delay:i*90,fill:'both'});
     }
   }
   async function tools(i,s,lift) {
     if (i===1 || i===4) {
+      if (i===4) await Seasons.visit();
       P.measure(i===4);
       await animate(desk.firstChild,[{translate:'-180% 0'},{translate:'0 0'}],850);
       desk.insertAdjacentHTML('beforeend',Earth.svg(Paper.label({word:i===1?'thermometer':'rain gauge',
         pin:[715,474],at:[336,250],size:Math.max(42,23040/desk.clientWidth)})));
     } else if (i===6) {
+      await Seasons.visit();
       P.measure();
       Boards.tray(['sun','snow']);
-      await Boards.carry(el('sun').firstChild,Earth.destination('sun'),null,s,lift);
+      await Boards.carry(el('sun').firstChild,Motion.destination('sun',{place:'hill'}),null,s,lift);
       await P.change('sun');
     } else {
       desk.querySelector('.labels,svg.trace')?.remove();
-      await P.change({2:'sun',3:'snow',5:'rain'}[i]);
+      if (i===5) return Hands.demo(s,'gauge');
+      await P.change(i===2?'sun':'snow');
     }
   }
   async function poles(i,s) {
+    if (i===2) return Hands.demo(s,'spin');
+    if (i>2) i--;
     if (i===1) {
       P.globe(false);
       desk.insertAdjacentHTML('beforeend','<img class="tile" alt="" src="'+Earth.art('world')+'">');
@@ -103,14 +108,11 @@
       Field.mark('desert','is-right');
       return;
     }
-    const start = {transform:'translate('+['3%,2%','1%,-18%','0%,45%'][i-1]+') scale(.05)'};
-    desk.insertAdjacentHTML('beforeend','<div class="tile">'+P.picture(P.lands[i-1])+'</div>');
-    const tile = desk.lastChild;
-    await animate(tile,[start,{transform:'none'}],920);
+    const land=P.lands[i-1];
+    const tile=await P.visit(land);
     if (i!==2) shower(tile,i===3);
     await s.wait(2270);
-    await animate(tile,[{transform:'none'},start],850);
-    tile.remove();
+    await P.visit(land,true);
   }
   async function act(q,i,s,lift) {
     if (q.stage===20) {
@@ -165,18 +167,22 @@
   async function forecast(q,c) {
     answers.replaceChildren();
     $('ask').hidden=true;
-    await animate(desk,[{opacity:1,transform:'none'},{opacity:0,transform:'perspective(950px) rotateX(-70deg)'}],1150);
+    Bird.set(1);
+    for (const k of ['far','mountain','middle','front']) Motion.aim(Motion.layers[k],'angle',0,40);
+    await desk.animate({opacity:[1,0]},1100).finished;
     if (!c.active()) return;
     desk.replaceChildren();
     for (const [,k] of q.list) {
       if (!c.active()) return;
-      Earth.paint(k==='sun'?'sunny':k==='wind'?'windy':'still');
-      if (k==='sun') Earth.part('sun').style.left='39%';
-      if (k==='snow'||k==='rain') {
-        Earth.add('local-cloud',Earth.img(k==='snow'?'cloud-a':'cloud'),[300,106,314,161]);
-        shower(Earth.add('local-band','',[300,266,260,193]),k==='snow');
+      if (k==='sun') await Seasons.visit({weather:'sunny',sky:{sun:[605,160]}});
+      else if (k==='wind') await Seasons.visit({weather:'windy'});
+      else {
+        const snow=k==='snow';
+        await Seasons.visit({weather:snow?'still':'cloud',white:snow,sky:{sun:[300,106],cloud:[300,106]}});
+        if (!c.active()) return;
+        shower(Seasons.add('local-band','',[300,266,260,193],Motion.layers.air.sheet),k==='snow');
       }
-      await c.wait(3000);
+      await c.wait(2400);
     }
     if (c.active()) c.end('That is the weather. Well done.');
   }

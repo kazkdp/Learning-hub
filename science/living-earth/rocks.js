@@ -65,14 +65,44 @@ const Rocks = (() => {
   }
   async function dig(depth,duration=1250) {
     const sheet=desk.querySelector('.ground');
-    const tool=desk.querySelector('.dig-tool');
-    if (tool) {
-      Skies.paperSound();
-      await animate(tool,[{rotate:'0deg'},{rotate:'-32deg',translate:'0 20%'},{rotate:'0deg'}],480);
-    }
-    const from=sheet.style.top || '0%',top=['0%','-45%','-125%'][depth];
-    sheet.style.top=top;
-    await animate(sheet,[{top:from},{top}],duration);
+    const from=sheet.style.transform||'none';
+    const transform='translateY('+[0,-20,-125/2.25][depth]+'%)';
+    sheet.style.transform=transform;
+    await animate(sheet,[{transform:from},{transform}],duration);
+  }
+  function peel(kind,q) {
+    if (!desk.classList.contains('digger')) digger(false);
+    const soil=kind==='soil',sheet=desk.querySelector('.ground');
+    const tool=desk.querySelector('.dig-tool:not([hidden])');
+    const from=soil?45:0, distance=soil?80:45;
+    Motion.fit();
+    const layer=Seasons.add('peel',img('ground'),[768,512,1536,1024],Paper.calm()?desk:Motion.out);
+    layer.classList.add(soil?'soil':'grass');
+    const start=tool?130:soil?535:70;
+    return {node:tool||layer,control:true,point:v=>[tool?1152:768,start+(soil&&!tool?-425:365)*v],
+      bounds:()=>layer.getBoundingClientRect(),
+      next:soil||kind==='dig'&&!q.game?null:'soil',
+      paint(v) {
+        if (!layer.isConnected) return;
+        const progress=Paper.calm()?Math.round(v):v;
+        sheet.style.transform='translateY('+(-(from+distance*progress)/2.25)+'%)';
+        if (!Paper.calm()) {
+          layer.style.transform='translateY('+((soil?-18:31)*v)+'%) scale('+(1+.32*v)+')';
+          if (tool) tool.style.transform='rotate('+(-32*Math.sin(v*Math.PI))+'deg)';
+        }
+        layer.style.opacity=Math.min(1,2-2*v);
+      },end(){layer.remove();}};
+  }
+  async function handful() {
+    Boards.lay('handful',img('soil'));
+    const soil=desk.firstChild;
+    if (Paper.calm()) return soil.animate({opacity:[0,1]},500).finished;
+    Motion.fit();
+    const lifted=Seasons.add('soil',img('soil'),[768,512,998,717],Motion.out);
+    lifted.classList.add('raised');
+    soil.style.opacity=0;
+    await animate(lifted,[{transform:'translateY(70%) scale(.15)'},{transform:'scale(1.56)'},{transform:'scale(1)'}],1920);
+    lifted.remove(); soil.style.opacity=1;
   }
   function crossSection(q) {
     Boards.lay('section',`<div class="cutaway">${img('ground')}${layers.map(k=>{
@@ -128,18 +158,20 @@ const Rocks = (() => {
     if (scratch) {
       if (k==='chalk') {
         rock.insertAdjacentHTML('beforeend','<i class="groove"></i>');
-        animate(rock.lastChild,[{width:'0%'},{width:'45%'}],1300);
+        rock.lastChild.style.transformOrigin='left';
+        animate(rock.lastChild,[{scale:'0 1'},{scale:'1 1'}],1300);
       }
-      await animate(tool,[{left:'15%'},{left:'60%'}],1300);
+      await animate(tool,[{translate:'-180% 0'},{translate:'0 0'}],1300);
     } else {
       const absorb=['chalk','sandstone'].includes(k);
-      await animate(tool,[{top:'-42%'},{top:'12%'}],slow?1450:780);
+      const drift=(dx,dy)=>({transform:'translate('+dx*rock.clientWidth+'px,'+dy*rock.clientHeight+'px)'});
+      await animate(tool,[drift(0,-.54),drift(0,0)],slow?1450:780);
       if (absorb) {
         tool.hidden=true;
         rock.insertAdjacentHTML('beforeend','<i class="stain"></i>');
         await animate(rock.lastChild,[{scale:.2},{scale:1}],slow?1650:930);
       } else {
-        await animate(tool,[{left:'44%',top:'12%'},{left:'81%',top:'22%'},{left:'102%',top:'96%'}],slow?2100:1250);
+        await animate(tool,[drift(0,0),drift(.37,.1),drift(.58,.84)],slow?2100:1250);
         if (Paper.calm()) { tool.style.left='100%'; tool.style.top='88%'; return; }
       }
     }
@@ -173,7 +205,6 @@ const Rocks = (() => {
   function draw(q) {
     if (q.id==='s25-dig') {
       digger();
-      q.accept=async()=>{ await dig(1); };
     } else if (q.kind==='order') Fossils.order(q,layers,slice,tips);
     else if (q.stage===25) crossSection(q);
     else if (q.kind==='sort') sort(q);
@@ -182,5 +213,5 @@ const Rocks = (() => {
     else Boards.lay('close-up',img(q.stage===26?'soil':q.answer));
   }
   for (let n=25;n<=28;n++) Field.lessons[n]={vary,draw};
-  return { digger,dig,sort,bench,test,pictures,magnify,experiment,bits,rockNames };
+  return { peel,handful,digger,dig,sort,bench,test,pictures,magnify,experiment,bits,rockNames };
 })();

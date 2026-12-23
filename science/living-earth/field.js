@@ -68,23 +68,67 @@ const Field = (() => {
     answers.className = 'pp-tray objects';
     answers.innerHTML = keys.map(k => `<button class="loose" data-key="${k}" aria-label="${k}"><span class="token">${picture(k)}</span></button>`).join('');
   }
-  function draw(q) {
-    ask(q);
-    lessons[q.stage].draw(q);
+  let outgoing;
+  function view(q,demo=false) {
+    const map=q.stage===18&&!q.slide&&!q.example&&q.answer!=='from the side'||q.stage===20&&!q.sign;
+    const globe=q.stage===23||q.stage===24&&['word','back'].includes(q.kind);
+    if (outgoing && !demo) {
+      const shared=outgoing.querySelector(map?'.map':globe?'.planet':'.bottom > .land');
+      if (shared && (map||globe||q.stage===29&&q.kind==='word') && shared.style.opacity!=='0') {
+        outgoing.replaceChildren(shared);
+        outgoing.classList.add('stay');
+      }
+    }
+    const place=demo && q.stage===15?'world':q.stage===29?'coast':q.place;
+    if (q.stage>=31) return Shadows.view(q,demo);
+    return {place,weather:'still',puzzle:q.stage===17,noBoat:!demo&&q.stage!==18&&q.kind==='find'&&q.choices.includes('sea')};
+  }
+  function leave() {
+    // Keep the outgoing paper over the moving world until its ink fades.
+    outgoing?.remove(); outgoing=null;
+    if ($('paper').hidden || !desk.children.length) return;
+    const old=outgoing=desk.cloneNode(false);
+    old.append(...desk.childNodes);
+    old.removeAttribute('id');
+    old.classList.add('last-desk');
+    old.inert=true;
+    old.querySelectorAll('path[data-key]').forEach(n=>{n.style.fill='transparent';});
+    old.querySelectorAll('button[id],[data-key]').forEach(n=>{n.removeAttribute('id');delete n.dataset.key;});
+    desk.before(old);
+    queueMicrotask(()=>{
+      if (!old.classList.contains('stay')) old.animate({opacity:[1,0]},460).finished.then(()=>old.remove());
+    });
+  }
+  async function draw(q) {
+    const epoch=Motion.epoch;
+    await lessons[q.stage].draw(q);
+    if (epoch!==Motion.epoch) return;
     desk.cleanup=q.cleanup;
+    if (q.stage===18 && q.example) q.movement='tip';
+    if (q.id==='s25-dig') q.movement='dig';
+    if (q.id==='s29-cover') q.movement='mud';
+    if (q.stage===32 && q.example) q.movement='short';
+    if (desk.children.length && !q.slide && !(q.stage===24&&q.kind==='word')) {
+      await desk.animate({opacity:[0,1]},480).finished;
+    }
+    if (epoch!==Motion.epoch) return;
+    outgoing?.remove(); outgoing=null;
+    ask(q);
     if (!q.before && ['word','label'].includes(q.kind)) words(q);
   }
   function reset() {
     desk.cleanup?.();
     desk.cleanup=null;
-    $('world').style.removeProperty('opacity');
-    $('world').style.removeProperty('transform');
+    $('paper').classList.remove('tools-view');
     $('frame').classList.remove('bird');
     $('page').querySelector('.track')?.remove();
   }
-  const prepare = q => scenes[q.stage].setup?.(q);
+
   async function scene(s,q,beat,lift) {
-    const {lines,act} = scenes[q.stage];
+    const {lines,act,setup} = scenes[q.stage];
+    await Motion.travel(view(q,true));
+    await s.wait(0);
+    setup?.(q);
     for (const [index,line] of lines[q.stage].entries()) {
       await beat(line, Math.max(3200,950+line.length*61), () => act(q,index+1,s,lift));
     }
@@ -135,6 +179,7 @@ const Field = (() => {
       item.scored = true;
     }
     if (!right) {
+      item.hadMiss=true;
       missed.add(key);
       if (q.reject) await q.reject(key,copy,c);
       else if (copy || q.kind === 'back' || q.kind === 'label' || q.kind === 'order') {
@@ -172,5 +217,5 @@ const Field = (() => {
     if (c.active()) c.finish(item);
   }
   return { $,desk,answers,el,spot,rings,mark,words,tray,add,capital,lessons,scenes,games,found,ask,draw,
-    prepare,scene,question,respond,offers,reset,newSitting() { found.length = 0; } };
+    leave,view,scene,question,respond,offers,reset,newSitting() { found.length = 0; } };
 })();

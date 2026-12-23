@@ -61,3 +61,6 @@ main:has(#frame.by-hand) #page,main[data-question=dress] #page {touch-action:non
 #paper [data-part=moon] .hit {border-radius:50%}
 #desk.season-ring .window img {pointer-events:none}
 #paper [data-part=flash] {z-index:1}
+
+.last-desk {position:absolute;inset:0;display:flex;align-items:center;justify-content:space-evenly;overflow:hidden;pointer-events:none;z-index:4}
+#paper.tools-view .paper-art,.tools-view [data-part=tree],.tools-view [data-part=washing] {opacity:.36}

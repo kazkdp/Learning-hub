@@ -1,7 +1,7 @@
 // The hand gets its own turn, outside the scored question and its tap guard.
 const Hands = (() => {
   const M=Motion, frame=M.frame, $=id=>document.getElementById(id);
-  let count=0, last=-Infinity, total=0, turn, audio;
+  let count=0, last=-Infinity, total=0, turn;
   function due(item) {
     const {q}=item;
     if (q.example) return false;
@@ -10,26 +10,18 @@ const Hands = (() => {
       ['s2-wind','s2-make-wind'].includes(q.id)?'swipe':
       q.id==='s4-melt'?'warm':q.stage===5?(q.answer==='day'?'down':'up'):
       q.stage===6 && q.kind!=='sort'?'tab':q.stage===7 && q.answer==='fog'?'wipe':
-      q.stage===8 && ['spring','autumn'].includes(q.answer)?q.answer:q.stage===9?'ring':q.stage===11?'arc':null;
+      q.stage===8 && ['spring','autumn'].includes(q.answer)?q.answer:q.stage===9?'ring':q.stage===11?'arc':
+      ['s13-hill','s13-mountain','s13-high'].includes(q.id)?'hill':
+      ['s14-river','s14-downhill'].includes(q.id)?'river':
+      ['s15-coast','s15-beach','s15-cliff'].includes(q.id)?'coast':
+      ['s22-fill','s22-more','s22-tool-rain'].includes(q.id)?'gauge':q.stage===23?'spin':
+      q.stage===25&&q.kind!=='order'?'grass':q.id==='s29-next1'?'mud':
+      q.stage===31&&q.id!=='s31-blocks'?'swing':
+      q.stage===32&&q.kind!=='make'?'short':null;
     if (kind) { last=count; total++; }
     return kind;
   }
-  function noise(f,d,v) {
-    if (!Kit.soundsOn() || !window.AudioContext) return;
-    audio ||= new AudioContext();
-    if (audio.state==='suspended') audio.resume().catch(()=>{});
-    const b=audio.createBuffer(1,Math.floor(d*audio.sampleRate),audio.sampleRate);
-    const samples=b.getChannelData(0);
-    for (let i=0;i<samples.length;i++) samples[i]=Math.random()*2-1;
-    const source=audio.createBufferSource(), filter=audio.createBiquadFilter(), gain=audio.createGain();
-    const now=audio.currentTime;
-    source.buffer=b; filter.type='bandpass'; filter.frequency.value=f;
-    gain.gain.setValueAtTime(0,now);
-    gain.gain.linearRampToValueAtTime(v,now+d*.3);
-    gain.gain.linearRampToValueAtTime(0,now+d);
-    source.connect(filter).connect(gain).connect(audio.destination);
-    source.start();
-  }
+  const noise=paperNoise();
   function stop() {
     if (!turn) return;
     driving=null; turn.events.abort();
@@ -116,51 +108,6 @@ const Hands = (() => {
     stop();
     t.finish(t.item);
   }
-  function near(e) {
-    const r=M.part('cloud').getBoundingClientRect();
-    return e.clientX>=r.left-60 && e.clientX<=r.right+60 && e.clientY>=r.top-60 && e.clientY<=r.bottom+60;
-  }
-  function listen(t) {
-    const carry=t.kind==='carry';
-    const on=(name,fn)=>{
-      const target=carry && name==='pointerdown'?frame.closest('main'):frame;
-      target.addEventListener(name,fn,{signal:t.events.signal});
-    };
-    let start;
-    on('pointerdown',e=>{
-      if (!frame.contains(e.target) && (!near(e) || e.target.closest('button'))) return;
-      if (t.done || start || e.button!==0 || (carry&&!near(e)&&!t.carrying)) return;
-      frame.setPointerCapture(e.pointerId);
-      start={x:e.clientX,y:e.clientY,id:e.pointerId};
-      if (carry) caught(t,true);
-      t.repeat=false;idle(t);
-    });
-    on('pointermove',e=>{
-      if (start?.id!==e.pointerId || t.done) return;
-      const dx=e.clientX-start.x,dy=e.clientY-start.y;
-      if (Math.hypot(dx,dy)<9) return;
-      start.moved=true;
-      idle(t);
-      if (!carry) {
-        if (Math.abs(dx)>frame.clientWidth*.13) complete(t,true);
-        return;
-      }
-      const [x,y]=M.local(e.clientX,e.clientY);
-      const [left,top,w]=Earth.views[M.place];
-      M.move(M.pieces.cloud,Math.max(left+146,Math.min(left+w-146,x)),Math.max(top+96,Math.min(560,y)),120);
-    });
-    on('pointerup',e=>{
-      if (start?.id!==e.pointerId) return;
-      const {moved}=start;
-      start=null;
-      const [x,y]=M.local(e.clientX,e.clientY);
-      if (!moved || !carry || Math.abs(x-330)<176 && y>292) complete(t,true);
-    });
-    on('pointercancel',()=>{start=null;});
-    on('keydown',e=>{
-      if (['Enter',' '].includes(e.key)) { e.preventDefault(); complete(t,true); }
-    });
-  }
   async function run(kind,item,context) {
     const t=turn={kind,item,...context,events:new AbortController()};
     item.busy=true;
@@ -185,7 +132,7 @@ const Hands = (() => {
     frame.tabIndex=0;
     if (carry) wander();
     instruction(t,carry?'Catch the cloud.':'Swipe to make wind.');
-    listen(t);
+    listenWeather(t,frame,M,caught,idle,complete);
   }
   async function demoCatch(s) {
     M.fall('');
@@ -213,6 +160,16 @@ const Hands = (() => {
   }
   const S=Seasons;
   const lines={
+    hill:['Pull the hill up.'],mountain:['Pull the mountain up.','A mountain is higher than a hill.'],
+    river:['Follow the river.','A river runs into the sea.'],
+    coast:['Follow the coast.','The coast is where land meets sea.'],
+    tip:['Slide the handle. Look from above.'],
+    gauge:['Take the rain cloud to the gauge.','More rain, more water in the gauge.'],
+    spin:['Spin the Earth.','The Earth is round.'],
+    grass:['Peel back the grass.'],soil:['Peel back the soil.','Soil is under grass, and rock is under soil.'],
+    mud:['Cover the shell with mud.','Mud covers the shell.'],
+    swing:['Pull the Sun across.','A shadow is on the other side from the Sun.'],
+    short:['Pull the Sun up high.','High Sun, short shadow.'],
     warm:['Move the cloud away.','The Sun warms the ice. It melts.'],
     down:['Pull the Sun down.','Now it is night.'],up:['Pull the Sun up.','Now it is day.'],
     tab:['Pull the tab.','It is the same tree.'],wipe:['Wipe the fog.','Fog hides things far away.'],
@@ -229,6 +186,14 @@ const Hands = (() => {
   async function prepare(t) {
     const {kind,q,demo}=t;
     $('pin').replaceChildren();
+    if (kind==='tip') return Bird.handle();
+    if (kind==='hill'||kind==='mountain') return Land.pop(kind);
+    if (kind==='river'||kind==='coast') return Land.follow(kind);
+    if (kind==='spin') return Places.spin();
+    if (kind==='gauge') return Places.gauge();
+    if (kind==='grass'||kind==='soil'||kind==='dig') return Rocks.peel(kind,q);
+    if (kind==='mud') return Fossils.mud(q);
+    if (kind==='swing'||kind==='short') return Shadows.pull(kind,q,demo);
     if (!demo) {
       if (kind!=='ring') $('desk').replaceChildren();
       $('paper').classList.remove('muted');
@@ -289,12 +254,14 @@ const Hands = (() => {
   function grab(t) {
     if (t.grabbed) return;
     t.grabbed=true;
-    if (t.kind==='warm') M.lift(true);
+    if (['warm','gauge'].includes(t.kind)) M.lift(true);
     if (!t.demo) noise(380,.34,.09);
   }
   async function result(t) {
     const {kind,q,demo,wait}=t;
     driving=null;
+    await t.path.end?.();
+    if (kind==='gauge') M.lift(false);
     if (kind==='warm') {
       M.lift(false);
       if (!demo) {
@@ -334,6 +301,12 @@ const Hands = (() => {
     p.paint(1);
     await result(t);
     if (turn!==t) return;
+    if (p.next) {
+      t.events.abort(); t.events=new AbortController();
+      t.kind=p.next; t.done=t.grabbed=false;
+      return runPath(t);
+    }
+    if (t.q.slide || t.q.game) { stop(); return t.finish(t.item); }
     const line=t.q.example?t.q.yes:lines[t.kind][t.kind==='arc'&&t.q.answer==='winter'?2:1];
     if (line) await t.feedback(line,3000);
     else await t.wait(950);
@@ -350,7 +323,8 @@ const Hands = (() => {
     frame.classList.add('by-hand');
     frame.dataset.hand=t.kind;
     frame.tabIndex=0;
-    instruction(t,t.q.example?t.q.line:lines[t.kind][0]);
+    if (!t.q.game || t.kind==='dig') instruction(t,t.q.game||t.q.example?t.q.line:lines[t.kind][0]);
+    else { t.repeat=false; idle(t); }
     followPaper(t,frame,(v,s)=>follow(path,v,s),()=>complete(t,true),()=>grab(t),()=>{t.repeat=false;idle(t);});
   }
   async function demo(s,kind,q={}) {
@@ -361,13 +335,13 @@ const Hands = (() => {
     const dot=S.add('guide','',[...p.point(0),12,12],$('paper'));
     await s.go(dot,{low:.5});
     grab(t); s.hold(true);
-    const steps=kind==='ring'?16:kind==='arc'?8:1;
+    const steps=p.segments||(kind==='ring'?16:kind==='arc'?8:1);
     for (let i=1;i<=steps;i++) {
       const a=p.point((i-1)/steps), b=p.point(i/steps);
       Object.assign(dot.style,Earth.position([...b,12,12]));
       await s.go(dot,{low:.5,ms:(kind==='ring'?5400:2600)/steps,move(x,y) {
         const r=frame.getBoundingClientRect();
-        const v=b[0]===a[0]?((y-r.top)*1024/r.height-a[1])/(b[1]-a[1]):
+        const v=Math.abs(b[0]-a[0])<Math.abs(b[1]-a[1])?((y-r.top)*1024/r.height-a[1])/(b[1]-a[1]):
           ((x-r.left)*1536/r.width-a[0])/(b[0]-a[0]);
         p.paint((i-1+Math.max(0,Math.min(1,v)))/steps); M.invalidate();
       }});

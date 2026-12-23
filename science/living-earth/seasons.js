@@ -77,7 +77,7 @@ const Seasons = (() => {
     if (!holder) return;
     for (const key of ['tree','hat','fog','sun','object']) {
       const node=Motion.part(key);
-      node.hidden=false;
+      node.hidden=false; node.classList.remove('faint');
       node.style.visibility=node.style.mask=node.style.clipPath='';
     }
     Motion.out.querySelectorAll('.temporary').forEach(n=>n.remove());

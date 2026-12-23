@@ -80,6 +80,26 @@ const Fossils = (() => {
     await Seasons.animate(shell.lastChild,[{translate:'0 -240%'},{translate:'0 0'}],1700);
     shell.innerHTML=img('covered');
   }
+  function mud(q) {
+    if (!desk.querySelector('.buried')) bed('seashell',true);
+    const shell=desk.querySelector('.buried'),node=desk.querySelector('.test-tool');
+    Field.$('paper').classList.remove('muted');
+    return {node,control:true,point:v=>[768,154+548*v],
+      paint(v) {
+        if (!Paper.calm()) node.style.transform='translateY('+v*245+'%) scale('+(1+.32*Math.sin(v*Math.PI))+')';
+      },
+      async end(){
+        node.remove();
+        shell.innerHTML=img('covered');
+        if (q.example || !q.stage) return;
+        for (let i=1;i<=2 && shell.isConnected;i++) {
+          shell.insertAdjacentHTML('beforeend',img('mound'));
+          const layer=shell.lastChild;
+          layer.style.transform='translateY('+(-i*7)+'%)';
+          await Seasons.animate(layer,[{transform:'translateY(-145%) scale(1.25)'},{transform:layer.style.transform}],790);
+        }
+      }};
+  }
   function split() {
     Boards.lay('opened',`<div class="slab">${img('split')}
       <button class="hit rock" data-key="rock" aria-label="rock"></button>
@@ -89,7 +109,6 @@ const Fossils = (() => {
     if (q.kind==='order') return order(q,scenes,picture,tips);
     if (q.kind==='make') {
       bed('seashell',true);
-      q.accept=cover;
     } else if (q.kind==='find') split();
     else if (q.shownPicture) {
       Boards.lay('story-card',picture(q.shownPicture));
@@ -100,5 +119,5 @@ const Fossils = (() => {
     } else bed('covered');
   }
   Field.lessons[29]=Field.lessons[30]={vary,draw};
-  return { picture,bed,cover,path,scenes,order };
+  return { picture,bed,mud,cover,path,scenes,order };
 })();

@@ -1,10 +1,12 @@
 const Bird = (() => {
   const { $,desk } = Field;
   function set(value) {
-    const top = desk.querySelector('.map');
-    top.style.opacity = value;
-    $('world').style.opacity = 1-value;
-    if (!Paper.calm()) $('world').style.transform = 'perspective(950px) rotateX('+70*value+'deg)';
+    const top=desk.querySelector('.map');
+    top.style.opacity=value;
+    if (!Paper.calm()) ['front','middle','mountain','far'].forEach((k,i)=>{
+      Motion.layers[k].angle=-70*Math.max(0,Math.min(1,(value-i*.09)/.73));
+    });
+    Motion.invalidate();
     const slider = document.querySelector('.track input');
     if (slider) slider.value = value*100;
   }
@@ -24,27 +26,20 @@ const Bird = (() => {
       if (q.kind==='find') Land.find(q);
       return;
     }
-    const line = q.line;
-    q.line = Land.slide;
-    Field.ask(q);
-    input.oninput = () => set(input.value/100);
-    input.onchange = () => {
-      if (input.value<50) return set(0);
-      set(1);
-      input.dataset.key='above';
-      input.click();
-      delete input.dataset.key;
-      if (!input.disabled) set(0);
+  }
+  async function above(q) {
+    Land.find(q);
+    const epoch=Motion.epoch;
+    await Seasons.wait(500);
+    if (Motion.epoch===epoch) Field.ask(q);
+  }
+  function handle() {
+    const node=document.querySelector('.track input');
+    const point=v=>{
+      const r=node.getBoundingClientRect(), f=$('frame').getBoundingClientRect();
+      return [(r.x+24+(r.width-48)*v-f.x)*1536/f.width,(r.y+28-f.y)*1024/f.height];
     };
-    input.nextElementSibling.onclick = () => { if (!input.disabled) { set(1); input.onchange(); } };
-    const finish = () => { input.disabled=true; set(1); };
-    if (q.slide) q.before = () => {
-      finish();
-      q.line = line;
-      delete q.before;
-      Land.find(q);
-    };
-    else q.accept = () => { finish(); };
+    return {node,control:true,point,paint:set,tap:el=>el===node.nextElementSibling,end(){node.disabled=true;}};
   }
   async function move(s,end) {
     const track = document.querySelector('.track');
@@ -56,7 +51,7 @@ const Bird = (() => {
     set(end);
     s.hold(false);
   }
-  return {set,track,draw,move};
+  return {set,track,draw,move,handle,above};
 })();
 
 (() => {
@@ -64,7 +59,9 @@ const Bird = (() => {
   const { pins,paths,homes,pieces,tags,places } = Land;
   const lines = {
     13: [
+      'I pull the hill up.',
       'This is a hill. It is high land.',
+      'I pull the mountain up.',
       'This is a mountain. It is much higher than a hill.',
       'This is a valley. It is low land between hills.',
       'This is a forest. It has lots of trees.',
@@ -72,6 +69,7 @@ const Bird = (() => {
     ],
     14: [
       'This is a river. The water runs downhill.',
+      'I follow the river.',
       'The river runs into the sea.',
       'The sea is very big. Its water is salty.',
       'This is a lake. It has land all round it.',
@@ -143,9 +141,19 @@ const Bird = (() => {
   }
   async function act(q,i,s,lift) {
     const n = q.stage;
+    if (n===13) {
+      if (i===1||i===3) return Hands.demo(s,i===1?'hill':'mountain',q);
+      if (i===2||i===4) return tags([i===2?'hill':'mountain']);
+      i-=2;
+    }
+    if (n===14 && i>1) {
+      if (i===2) return Hands.demo(s,'river',q);
+      if (i===3) await Seasons.visit({place:'world'});
+      i--;
+    }
     if (n<=15 && i===5) {
       desk.replaceChildren();
-      return s.tap(Earth.add('point','',[...pins[q.answer],10,10]));
+      return s.tap(Seasons.add('point','',[...pins[q.answer],10,10],Motion.layers.middle.sheet));
     }
     if (n===13) return show(['hill','mountain','valley','forest'][i-1]);
     if (n===14) {
@@ -155,8 +163,9 @@ const Bird = (() => {
     }
     if (n===15) {
       if (i===1) {
-        await Earth.view('coast');
-        return glow('M774 0L768 332Q839 485 642 494L455 581 318 629Q444 697 612 702T940 870');
+        await Seasons.visit({place:'coast'});
+        await glow('M774 0L768 332Q839 485 642 494L455 581 318 629Q444 697 612 702T940 870');
+        return Hands.demo(s,'coast',q);
       }
       if (i===2) { tags(['beach']); return wave(true); }
       return show(i===3?'cliff':'island');
@@ -177,14 +186,14 @@ const Bird = (() => {
         Field.tray(['mountain'],k=>Earth.img('land-'+k));
         const target = answers.querySelector('.token');
         target.style.visibility='hidden';
-        await Boards.carry(Earth.part('mountain').firstChild,target,null,null,lift);
+        await Boards.carry(Land.part('mountain').firstChild,target,null,null,lift);
         target.style.visibility='';
       }
       if (i===2) Land.back(q);
       if (i===3) {
-        await Boards.carry(answers.querySelector('.token'),Earth.part('mountain'),null,s,lift);
+        await Boards.carry(answers.querySelector('.token'),Land.part('mountain'),null,s,lift);
         desk.replaceChildren();
-        Earth.part('mountain').style.visibility='';
+        Land.part('mountain').style.visibility='';
       }
     }
     if (n===18) {
@@ -211,13 +220,12 @@ const Bird = (() => {
 
   function start() {
     Land.landscape(pieces);
-    Earth.part('boat').hidden=true;
     const silly = {lake:[47,16,22],house:[88,82,12],island:[11,33,19],forest:[64,91,21],mountain:[74,65,12]};
     desk.innerHTML = pieces.map(k=>spot(k,places[k],'hit ring')).join('')+pieces.map(k=>{
       const [x,y,w]=silly[k];
       return `<button class="loose silly" data-key="pick-${k}" aria-label="${k}" style="left:${x}%;top:${y}%;width:${w}%">${Earth.img('land-'+k)}</button>`;
     }).join('');
-    const q = {game:true,line:'Everything is mixed up. Put it all back.',misses:{},play};
+    const q = {game:true,mixed:true,line:'Everything is mixed up. Put it all back.',misses:{},play};
     q.drop = (btn,copy,e,choose) => {
       const ring = document.elementFromPoint(e.clientX,e.clientY)?.closest('.ring');
       if (!ring) return Boards.back(copy,btn.firstChild);
@@ -240,7 +248,7 @@ const Bird = (() => {
     const source = el('pick-'+k);
     copy ||= c.lift(source.firstChild);
     source.hidden=true;
-    await Paper.glide(copy,el(key),{scale:Earth.part(k).offsetWidth/copy.offsetWidth});
+    await Paper.glide(copy,key===k?Land.part(k):el(key),{scale:Land.part(k).offsetWidth/copy.offsetWidth});
     if (!c.active()) return;
     if (key!==k) {
       source.hidden=false;
@@ -252,15 +260,16 @@ const Bird = (() => {
       await c.feedback("The "+k+" doesn't go there.",1500);
     } else {
       copy.remove();
-      Earth.part(k).style.visibility='';
+      Land.part(k).style.visibility='';
       el(k).remove();
       source.remove();
       Field.$('feedback').textContent='';
       if (!desk.querySelector('.ring')) {
-        const boat = Earth.part('boat');
-        boat.hidden=false;
+        const boat=Motion.pieces.boat;
+        boat.x=1520;
+        Motion.aim(boat,'opacity',1);
+        Motion.move(boat,1370,738,10);
         await ripple();
-        await animate(boat,[{left:'99%'},{left:'89%'}],2400);
         if (c.active()) c.end('The world is back. Well done.');
         return;
       }

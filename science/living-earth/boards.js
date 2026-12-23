@@ -78,9 +78,13 @@ const Boards = (() => {
     source.style.visibility = 'hidden';
     if (hand) {
       hand.hold(true);
-      const box=copy.getBoundingClientRect();
+      const box=copy.getBoundingClientRect(),to=dest.getBoundingClientRect();
+      const grow=dest.dataset.part?.startsWith('land-')&&!Paper.calm();
+      const distance=Math.hypot(to.left+to.width/2-box.left-box.width/2,to.top+to.height/2-box.top-box.height/2);
       await hand.go(dest,{low:.5,ms:1100,move(x,y) {
-        copy.style.transform='translate('+(x-box.left-box.width/2)+'px,'+(y-box.top-box.height/2)+'px)';
+        const dx=x-box.left-box.width/2,dy=y-box.top-box.height/2;
+        const scale=grow?1+(to.width/box.width-1)*Math.min(1,Math.hypot(dx,dy)/distance):1;
+        copy.style.transform='translate('+dx+'px,'+dy+'px) scale('+scale+')';
       }});
       hand.hold(false);
     } else await Paper.glide(copy,dest,{scale:dest.offsetWidth / copy.offsetWidth});

@@ -161,12 +161,13 @@ const Places = (() => {
       ${gauge?'':'<circle cx="90" cy="339" r="30" fill="#c9483c"/>'}${marks}</svg>`;
   }
   function measure(gauge=false,level=gauge?0:.52) {
-    Earth.paint();
     Boards.lay('tools',tool(gauge,level));
+    Field.$('paper').classList.remove('muted');
+    Field.$('paper').classList.add('tools-view');
   }
   async function change(k) {
-    Earth.paint({sun:'sunny',rain:'rainy',snow:'snowy',wind:'windy'}[k]);
-    for (const p of ['sun','cloud','rain','snow','cloud-a']) Earth.part(p)?.classList.add('clear-weather');
+    const weather={sun:'sunny',rain:'rainy',snow:'snowy',wind:'windy'}[k];
+    const visit=Seasons.visit({weather,placed:true});
     const node = desk.querySelector('.level');
     const to = 'scaleY('+(k==='snow'?.2:.92)+')';
     if (k!=='wind' && !(k==='sun' && node.getAttribute('width')==='122')) {
@@ -174,13 +175,26 @@ const Places = (() => {
       node.style.transform=to;
       await Seasons.animate(node,[{transform:from},{transform:to}],1650);
     }
+    await visit;
+  }
+  async function gauge() {
+    measure(true);
+    desk.classList.add('filling');
+    const M=Motion,o=M.pieces.cloud;
+    await Seasons.visit({weather:'rainy',rainBottom:520,sky:{cloud:[202,295]}},false);
+    const level=desk.querySelector('.level');
+    return {node:o.node,point:v=>M.project(202+278*v,295,1.05).slice(0,2),
+      paint(v) {
+        o.x=202+278*v;
+        level.style.transform='scaleY('+(v*.92)+')';
+      }};
   }
   function instruments(q) {
     if (q.kind==='make') {
       measure(q.answer==='rain');
       Boards.tray(q.choices);
       q.accept = async (k,copy,c) => {
-        await Boards.carry(el(k).firstChild,Earth.destination(k),copy,null,c.lift);
+        await Boards.carry(el(k).firstChild,Motion.destination(k,q),copy,null,c.lift);
         if (c.active()) await change(k);
       };
       q.reject = async (k,copy,c) => {
@@ -200,6 +214,52 @@ const Places = (() => {
   const picture = k => img('land-'+k);
   function globe(line=true) {
     Boards.lay('earth-ball',`<div class="planet">${img('globe')}${line?'<i class="equator"></i>':''}</div>`);
+  }
+  async function spin() {
+    const node=desk.querySelector('.planet'), skin=node.firstChild;
+    desk.querySelectorAll('.hit,.zone,.shine,.trace').forEach(el=>el.remove());
+    // Turn a fan of longitude strips under the two stationary polar caps.
+    const bands=[], count=32;
+    if (!Paper.calm()) for (let i=0;i<count;i++) {
+      const band=document.createElement('div');
+      band.className='longitude';
+      band.style.left=i*100/count+'%';
+      band.style.backgroundPosition=i*100/(count-1)+'% 50%';
+      band.style.backgroundImage='url('+skin.src+')';
+      node.insertBefore(band,skin.nextSibling);
+      bands.push(band);
+    }
+    function paint(v) {
+      const offset=i=>(v-1)*.19*count*(1-(2*i/count-1)**2);
+      bands.forEach((band,i)=>{
+        const dx=offset(i);
+        band.style.transform='translateX('+dx*100+'%) scaleX('+(1+offset(i+1)-dx)+')';
+      });
+      if (Paper.calm()) skin.style.opacity=.4+.6*v;
+    }
+    paint(0);
+    await Promise.all(bands.map(b=>b.animate({transform:['none',b.style.transform]},800).finished));
+    return {node,point:v=>[462+612*v,512],paint,end(){bands.forEach(b=>b.remove());}};
+  }
+  async function visit(k,back=false) {
+    const node=desk.querySelector('.planet');
+    const origin={rainforest:'52% 51%',desert:'47% 34%',ice:'50% 97%'}[k];
+    node.style.transformOrigin=origin;
+    let tile=desk.querySelector('.tile');
+    if (!back) {
+      desk.insertAdjacentHTML('beforeend','<div class="tile">'+picture(k)+'</div>');
+      tile=desk.lastChild;
+      tile.style.transformOrigin=origin;
+      await tile.firstChild.decode().catch(()=>{});
+    }
+    const frames=(a,b)=>back?[b,a]:[a,b];
+    const zoom=Paper.calm()?'none':'scale(3.2)';
+    node.style.transform=back?'none':zoom;
+    tile.style.opacity=back?0:1;
+    await Promise.all([node.animate(frames({transform:'none'},{transform:zoom}),930).finished,
+      tile.animate(frames({opacity:0,transform:Paper.calm()?'none':'scale(.08)'},{opacity:1,transform:'none'}),930).finished]);
+    if (back) tile.remove();
+    return tile;
   }
   function shine(i) {
     desk.querySelector('.shine')?.remove();
@@ -254,10 +314,10 @@ const Places = (() => {
     } else if (q.stage===21) week(q);
     else if (q.stage===22) instruments(q);
     else if (q.stage===23 || q.kind==='back') earth(q);
-    else if (q.kind==='word') Boards.lay('country',picture(q.land));
+    else if (q.kind==='word') { globe(); return visit(q.land); }
     else Boards.lay('pictures landscapes count-'+q.choices.length,q.choices.map(k=>
       `<button class="pp-card" aria-label="${k}" data-key="${k}">${picture(k)}</button>`).join(''));
   }
   for (let i=20;i<=24;i++) Field.lessons[i]={vary,draw};
-  return { sign,signTray,place,rejectSign,hint,map,week,tool,measure,change,globe,tag,shine,regions,lands,picture,draw };
+  return { visit,spin,gauge,sign,signTray,place,rejectSign,hint,map,week,tool,measure,change,globe,tag,shine,regions,lands,picture,draw };
 })();

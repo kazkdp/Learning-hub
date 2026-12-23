@@ -99,9 +99,8 @@ const Land = (() => {
     lake:'M57 708C50 670 282 666 283 705C286 737 170 748 125 733C97 725 61 735 57 708Z',
     beach:'M872 808Q906 834 980 842Q1066 848 1114 890Q1148 920 1210 940C1068 928 1070 883 875 864Q825 841 872 808ZM950 783L1142 745 1136 729Q1226 754 1080 781Q1059 799 950 783Z',
     island:'M1271 595Q1300 561 1316 556Q1360 531 1383 549Q1430 559 1453 596Q1380 604 1271 595Z',
-    sea:'M905 578H1536V957Q1340 966 1210 940Q1148 920 1114 890Q1066 848 980 842Q906 834 872 808L950 783Q1059 799 1080 781Q1226 754 1136 729L1116 692 1117 645Q1110 614 990 616Z'
+    sea:'M905 578H1290L1271 595Q1380 604 1453 596L1432 578H1536V957Q1340 966 1210 940Q1148 920 1114 890Q1066 848 980 842Q906 834 872 808L950 783Q1059 799 1080 781Q1226 754 1136 729L1116 692 1117 645Q1110 614 990 616Z'
   };
-  paths.sea += paths.island;
   const above = {
     mountain:'M27 280L70 183 114 147 145 82 211 19 244 15Q329 110 440 30L500 84 532 140 567 167 582 220Q531 270 546 333Q543 368 424 355L303 392 68 341Z',
     house:'M510 676L579 602 646 677H628V742L528 737V677Z',
@@ -120,14 +119,18 @@ const Land = (() => {
     const top = q.stage===18, shapes = top ? above : paths;
     const keys = q.choices;
     const coords = top ? mapPins : pins;
-    if (!top && keys.includes('sea')) Earth.part('boat').hidden = true;
+    const order=k=>k==='island'?2:['hill','valley','sea'].includes(k)?0:1;
     const path = k => `<path fill-rule="evenodd" d="${shapes[k]}" data-key="${k}"/>`;
     const mask = q.step===2 ? '' : `<defs><mask id="pale"><rect width="1536" height="1024" fill="white"/>${
       keys.map(k=>path(k).replace('data-key','fill="black" data-mask')).join('')}</mask></defs>
       <rect width="1536" height="1024" fill="var(--paper-page)" opacity=".68" mask="url(#pale)"/>`;
-    const layer = top ? desk : $('layers');
-    layer.insertAdjacentHTML('beforeend',keys.map(k=>spot(k,[coords[k][0]/15.36,coords[k][1]/10.24],'hit feature')).join('')+
-      Earth.svg(mask+keys.slice().sort(k=>k==='hill'||k==='valley'?-1:0).map(path).join('')));
+    desk.insertAdjacentHTML('beforeend',keys.map(k=>{
+      const [x,y]=top?coords[k]:Motion.project(...coords[k],k==='mountain'?.9:k==='hill'?1.14:1);
+      return spot(k,[x/15.36,y/10.24],'hit feature');
+    }).join('')+
+      Earth.svg(mask+keys.slice().sort((a,b)=>order(a)-order(b)).map(path).join('')));
+    if (q.place==='coast') desk.lastChild.setAttribute('viewBox','696 464 840 560');
+    if (q.slide) desk.lastChild.animate({opacity:[0,1]},500);
   }
   const at = {mountain:[293,139],hill:[396,933],forest:[928,241],lake:[283,437],river:[754,434],sea:[1246,417],
     valley:[824,357],cliff:[850,533],beach:[874,957],island:[1375,704]};
@@ -171,13 +174,24 @@ const Land = (() => {
       return true;
     };
   }
+  const part=k=>$('paper').querySelector('[data-part="land-'+k+'"]');
   function landscape(missing) {
-    Earth.paint();
-    $('layers').insertAdjacentHTML('afterbegin','<img class="land" src="'+Earth.art('world-empty')+'" alt="">');
+    const layer=Motion.layers.middle.sheet;
+    if (!part('base')) {
+      const base=Seasons.add('land-base',Earth.img('world-empty'),[768,512,1536,1024],layer);
+      base.classList.replace('temporary','puzzle-part');
+      layer.insertBefore(base,Motion.part('boat'));
+      // The empty painting already contains the hill, but not the house.
+      for (const k of pieces) {
+        const node=Seasons.add('land-'+k,Earth.img('land-'+k),homes[k],layer);
+        node.classList.replace('temporary','puzzle-part');
+        node.firstChild.style.filter='drop-shadow(3px 4px 3px #39240f55)';
+      }
+    }
+    $('paper').classList.add('puzzle');
     for (const k of pieces) {
-      const p = Earth.add(k,Earth.img('land-'+k),homes[k]);
-      p.style.visibility = missing.includes(k)?'hidden':'';
-      p.firstChild.style.filter = 'drop-shadow(3px 4px 3px #39240f55)';
+      part(k).style.visibility=missing.includes(k)?'hidden':'';
+      part(k).firstChild.style.visibility='';
     }
   }
   const places = Object.fromEntries(pieces.map(k=>[k,[homes[k][0]/15.36,homes[k][1]/10.24]]));
@@ -186,12 +200,12 @@ const Land = (() => {
     landscape(q.missing);
     Field.rings(q,places,Earth.img('land-'+q.answer));
     q.accept = async (key,copy,c) => {
-      await Boards.carry(answers.querySelector('.token'),Earth.part(key),copy,null,c.lift);
+      await Boards.carry(answers.querySelector('.token'),part(key),copy,null,c.lift);
       if (!c.active()) return;
       desk.replaceChildren();
-      Earth.part(key).style.visibility = '';
+      part(key).style.visibility = '';
       for (const k of q.missing.slice(1)) {
-        const p = Earth.part(k);
+        const p = part(k);
         p.style.visibility='';
         await Seasons.animate(p,[{scale:.3,opacity:0},{scale:1,opacity:1}],500);
       }
@@ -205,5 +219,73 @@ const Land = (() => {
     if (q.kind==='fix') fix(q);
   }
   for (let i=13;i<=19;i++) Field.lessons[i]={vary,draw};
-  return { pins,mapPins,homes,places,pieces,paths,front,tags,landscape,find,slide,back };
+  function sail(q,travelling) {
+    const M=Motion, boat=M.pieces.boat;
+    if (!q.puzzle) $('paper').classList.remove('puzzle');
+    const coast=q.place==='coast', leaving=M.place==='coast';
+    if (travelling && (coast||leaving) || boat.size<.99) {
+      M.move(boat,...(coast?[1138,834]:[1370,738]),120);
+      M.aim(boat,'size',1,120);
+    }
+    M.aim(boat,'opacity',q.noBoat?0:1,q.noBoat&&travelling?32:100);
+  }
+  async function pop(kind) {
+    const hill=kind==='hill', layer=Motion.layers[hill?'front':'mountain'];
+    const x=hill?297:309, y=hill?772:301, rise=hill?174:483;
+    desk.replaceChildren();
+    const node=layer.fold;
+    const angle=Paper.calm()?0:hill?-79:-64;
+    Motion.aim(layer,'angle',angle,180);
+    if (Paper.calm()) node.style.opacity=.22;
+    await Seasons.wait(780);
+    return {node,point:v=>[x,y+rise*(1-v)],next:hill?'mountain':null,
+      paint(v) {
+        layer.angle=angle*(1-v);
+        if (Paper.calm()) node.style.opacity=.22+.78*v;
+      },end(){ node.style.opacity=''; }};
+  }
+  async function follow(kind) {
+    const coast=kind==='coast',M=Motion,o=M.pieces.boat;
+    desk.replaceChildren();
+    // Trace the centre of the water, keeping the keel on the painted line.
+    const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+    line.setAttribute('d',coast?
+      'M1135 635 L1140 699 Q1209 770 1080 802 L954 808 Q1064 825 1122 873 T1226 928':
+      'M405 635 Q480 637 499 667 T600 688 Q650 690 675 722 T787 759 Q866 764 968 810');
+    const len=line.getTotalLength();
+    function pose(v) {
+      const {x,y}=line.getPointAtLength(len*v);
+      const z=coast?1536/840:1+.52*v;
+      const cx=coast?1116:768+v*(x-768)*.86,cy=coast?744:512+v*161;
+      return {x,y:y-34,z,cx,cy};
+    }
+    const point=v=>{
+      const {x,y,z,cx,cy}=pose(v);
+      return [768+(x-cx)*z,512+(y-cy)*z];
+    };
+    const {x,y}=pose(0);
+    M.aim(o,'opacity',0,240);
+    const id=M.epoch;
+    await Seasons.wait(470);
+    if (id!==M.epoch) return;
+    Object.assign(o,{x,y,size:.52});
+    M.aim(o,'opacity',1,120);
+    await Seasons.wait(450);
+    return {node:o.node,point,segments:16,
+      trace(start,dx,dy) {
+        const [a,b]=point(start.from);
+        let best=Infinity,value=start.from;
+        for (let i=0;i<=80;i++) {
+          const [x,y]=point(i/80),d=Math.hypot(a+dx-x,b+dy-y);
+          if (d<best) {best=d;value=i/80;}
+        }
+        return value;
+      },
+      paint(v) {
+        const {x,y,cx,cy,z}=pose(v);
+        o.x=x; o.y=y;
+        if (!Paper.calm()) Object.assign(M.camera,{x:cx,y:cy,z});
+      }};
+  }
+  return { part,sail,pop,follow,pins,mapPins,homes,places,pieces,paths,front,tags,landscape,find,slide,back };
 })();

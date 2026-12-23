@@ -42,3 +42,13 @@
   #answers.names .pp-card {min-height:56px}
   #answers.objects .token {height:60px}
 }
+
+.puzzle .front-fold .paper-art {opacity:0}
+.track:has(input:enabled) {touch-action:none}
+#frame.by-hand ~ .track input {pointer-events:none}
+
+#paper:not(.puzzle) .puzzle-part {visibility:hidden}
+#paper .puzzle-part {transition:opacity .45s}
+#answers.single .token:has([class*="land-"]) {width:min(20vw,102px);height:auto;aspect-ratio:1;margin:auto}
+
+main:is([data-question^="s17-"],[data-question=mixed]) #page {touch-action:none}

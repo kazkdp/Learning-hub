@@ -79,7 +79,8 @@
 .piece[data-part=shade].faint {opacity:.13}
 .piece[data-part=shade] img {width:171%;max-width:none;left:-1.5%;transform-origin:29.4% 100%;filter:brightness(0)}
 .shadow-hit {width:17%;height:22%}
-.shadow-hit.shadow {width:22%;height:11%}
+.shadow-hit.shadow {width:18%;height:11%}
+.shadow-hit.house {width:13%;height:18%;z-index:2}
 .shadow-hit.tree {height:30%}
 .shadow-hit.lake {width:23%;height:12%}
 .sample-shadow img {height:100%;filter:brightness(0);opacity:.35;transform:rotate(90deg) scaleY(.47)}
@@ -100,3 +101,12 @@
   .sun-stop:first-of-type .pp-name {left:72%}
   .sun-stop:last-of-type .pp-name {left:28%}
 }
+
+.piece[data-part=peel] {overflow:hidden;transform-origin:center top;filter:drop-shadow(0 14px 12px #34230f66)}
+.piece[data-part=peel] img {height:225%;object-fit:fill}
+.piece[data-part=peel].grass img {clip-path:inset(0 0 94.5%)}
+.piece[data-part=peel].soil img {top:-45%;clip-path:inset(20% 0 44.45%)}
+
+#paper .piece.faint {opacity:.22!important}
+#frame:has(.sun-stop) {touch-action:none}
+#desk .sun-track {opacity:.55}

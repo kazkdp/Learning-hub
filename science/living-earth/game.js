@@ -25,6 +25,7 @@
   }
   function clear() {
     round++;
+    if (current?.q.stage>12 || current?.q.game) Field.leave();
     Hands.stop(); Motion.reset();
     current = null;
     $('line').textContent = '';
@@ -136,14 +137,13 @@
   }
   async function returnPiece(key) {
     const btn = answer(key);
-    const target = current.q.stage<=12 ? Motion.destination(key,current.q) : Earth.destination(key);
+    const target = Motion.destination(key,current.q);
     const copy = lift(btn.firstChild);
     const r = target.getBoundingClientRect();
     copy.style.visibility = 'visible';
     copy.style.left = r.left + (r.width - copy.offsetWidth)/2 + 'px';
     copy.style.top = r.top + (r.height - copy.offsetHeight)/2 + 'px';
-    if (current.q.stage<=12) await Motion.travel({place:Motion.place,weather:'still',ice:current.q.stage===4?'ice':null},true);
-    else Earth.paint('still', { alternate:current.q.alternate, instant:true });
+    await Motion.travel({place:Motion.place,weather:'still',ice:current.q.stage===4?'ice':null},true);
     await Paper.glide(copy, btn.firstChild);
     copy.remove();
     btn.style.visibility = '';
@@ -166,11 +166,7 @@
       set() {
         $('cover').hidden = true;
         $('hear').hidden = true;
-        if (n<=12) return Motion.prepare();
-        Motion.hide();
-        Earth.view(n === 15 ? 'world' : q.place, true);
-        Earth.paint('still', { instant:true });
-        Field.prepare(q);
+        Motion.prepare();
       },
       act: s => scene(s, q, {side,answer,make,pin,lift}),
       yours() {
@@ -184,17 +180,11 @@
   async function play(plan, example = false, fixed = false) {
     const token = round;
     const q = Weather.question(plan, fixed, example);
-    if (q.stage<=12) {
-      await Motion.travel(q.stage<=3?q:Seasons.plan(q));
-      if (token !== round) return;
-      if (q.stage<=3) side(q); else Boards.draw(q);
-    } else {
-      Earth.paint('still', { instant:true });
-      await Earth.view(q.place,!$('paper').hidden);
-      if (token !== round) return;
-      Field.draw(q);
-      await Motion.hide(true);
-    }
+    await Motion.travel(q.stage<=3?q:q.stage<=12?Seasons.plan(q):Field.view(q));
+    if (token !== round) return;
+    if (q.stage<=3) side(q);
+    else if (q.stage<=12) Boards.draw(q);
+    else await Field.draw(q);
     if (example) await wait(1100); // curtains
     if (token !== round) return;
     current = { q, plan, missed:new Set(), prompted:false, busy:false };
@@ -202,6 +192,12 @@
     main.dataset.place = q.place;
     main.inert = false;
     if (q.movement) return Hands.run(q.movement,current,{say,wait,feedback,finish});
+    if (q.slide) return Hands.run('tip',current,{say,wait,feedback,async finish(item) {
+      await Bird.above(q);
+      if (item!==current) return;
+      item.busy=false;
+      guard.startItem(); read(); armIdle();
+    }});
     guard.startItem();
     read();
     if (bias) pulse();
@@ -286,7 +282,7 @@
     const right = q.right.includes(key);
     if (!right && !q.press && !q.before) guard.recordMiss(slot);
     if (q.stage > 3) return (q.stage > 12 ? Field : Boards).respond(item,key,copy,{
-      active:() => current === item, guard, score, mark, feedback, wait, lift, pin, returnPiece, finish:q.stage>12?finish:after, read, armIdle
+      active:() => current === item, guard, score, mark, feedback, wait, lift, pin, returnPiece, finish:after, read, armIdle
     });
     if (!missed.size) score(item, right);
     if (!right) {
@@ -366,9 +362,9 @@
     show.stop();
     clear();
     if (game.id!=='dress') {
-      Motion.hide();
-      Earth.view(game.place || 'world',true);
-      Earth.paint('still',{instant:true});
+      const token=round;
+      await Motion.travel({place:'world',weather:'still',puzzle:game.id==='mixed',noBoat:game.id==='mixed'});
+      if (token!==round) return;
     }
     const q = game.start();
     current = { q, busy:false };
@@ -377,6 +373,9 @@
     if (game.id === 'dress') { await Dress.tree(q); if (current?.q!==q) return; }
     else Field.ask(q);
     main.inert = false;
+    if (q.movement) return Hands.run(q.movement,current,{say,wait,feedback,finish(item) {
+      item.busy=false; q.digDone(item,{say,wait,active:()=>current===item});
+    }});
     say(q.line);
   }
   function gameEnd(line = 'The tree is dressed. Well done.') {
