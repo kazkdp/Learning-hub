@@ -183,6 +183,7 @@ const Field = (() => {
     };
   }
   function mark(key,state) {
+    if (state === 'is-right') Feel.fits = true;
     for (const node of document.querySelectorAll(`main [data-key="${key}"]`)) {
       node.classList.remove('is-hint');
       node.classList.add(state);
