@@ -152,7 +152,7 @@ Notes: 1 "What each one does" · 2 "Sorting many things" · 3 "Ice, water and va
 | `s35-zero` | 3 | pick a picture: thermometers at 0, 20 and 30, each beside the same covered cup | Which cup will freeze? | 0 | 20, 30 | "Water freezes at 0 degrees." | "Yes! Water freezes at 0 degrees." |
 | `s35-next` | 3 | say its name | Water gets colder and colder. What does it do? | it freezes | it melts, it dries up | "Think of the freezer." | "Yes! It freezes into ice." |
 
-A cup put in the wrong place still does what really happens there: "It is ice already. It stays ice." or "It is water already. It stays water." Then the tip. Notes: 1 "Freezer or sunny window" · 2 "Melting or freezing, in other places" · 3 "0 degrees". First question: `s35-melt`. Never more than two makes in a row.
+A cup put in the wrong place still does what really happens there: "It is ice already. It stays ice." or "It is water already. It stays water." Then the tip. Notes: 1 "Freezer or sunny window" · 2 "Melting or freezing, in other places" · 3 "0 degrees". First question: `s35-melt`. Never more than two makes in a row, in any step. In step 1, `s35-word` comes after every two makes. There it shows only the cup from the scene, freezing in the freezer or melting on the sill, chosen at random, and it counts as a step 1 question. Its other places start in step 2.
 
 ## 8. Stage 36: Drying up
 
