@@ -1,4 +1,4 @@
-function setupPanel({ ladder, show, warmups, voiceOn, passedEight, openGame, next, demonstrate, pause, resume }) {
+function setupPanel({ ladder, show, warmups, voiceOn, openGame, next, demonstrate, pause, resume }) {
   const $ = id => document.getElementById(id);
   function soundControls() {
     const on = Kit.soundsOn() || voiceOn();
@@ -27,8 +27,8 @@ function setupPanel({ ladder, show, warmups, voiceOn, passedEight, openGame, nex
     $('stage').innerHTML = p.stages.map(st =>
       `<option value="${st.n}" ${st.current ? 'selected' : ''}>${st.n}. ${st.name}</option>`).join('');
     $('restart').textContent = 'Start again from stage 1';
-    $('treat').innerHTML = passedEight() ? Dress.offer : '';
-    if ($('treat').firstChild) $('treat').firstChild.onclick = openGame;
+    $('treat').replaceChildren();
+    Field.offers($('treat'), ladder, openGame);
     panel.showModal();
     pause();
   };
@@ -49,7 +49,7 @@ function setupPanel({ ladder, show, warmups, voiceOn, passedEight, openGame, nex
     demonstrate({card:ladder.state.seen.includes(ladder.stage) ? 'again' : 'new', stage:ladder.stage});
   };
   $('restart').onclick = () => {
-    if ($('restart').textContent.startsWith('Tap')) change(() => { Weather.keep.reset(); ladder.restart(); });
+    if ($('restart').textContent.startsWith('Tap')) change(() => { Weather.keep.reset(); Field.newSitting(); ladder.restart(); });
     else $('restart').textContent = 'Tap again to restart and keep stars';
   };
   soundControls();

@@ -42,6 +42,7 @@
     $('feedback').textContent = '';
     Earth.tag();
     Seasons.reset();
+    Field.reset();
     Skies.stop();
     document.querySelectorAll('.flying').forEach(el => el.remove());
     resetDrag();
@@ -68,11 +69,8 @@
       card(`<h2>${title}</h2><p>Shall we keep going?</p>
         <button class="pp-key" id="home">🏠 Home</button><button class="pp-key is-lead" id="next">Next</button>`);
       $('home').onclick = () => location.href = '../index.html';
-      $('next').onclick = () => { if (end) ladder.newSitting(); next(); };
-      if (end && passedEight()) {
-        $('card').insertAdjacentHTML('beforeend',Dress.offer);
-        $('card').querySelector('.dress').onclick = openGame;
-      }
+      $('next').onclick = () => { if (end) { ladder.newSitting(); Field.newSitting(); } next(); };
+      if (end) Field.offers($('card'), ladder, openGame, true);
       return;
     }
     if (plan.card) return demonstrate(plan);
@@ -169,9 +167,10 @@
       set() {
         $('cover').hidden = true;
         $('hear').hidden = true;
-        Earth.view(q.place, true);
+        Earth.view(n === 15 ? 'world' : q.place, true);
         Earth.paint('still', { instant:true });
-        if (n > 3) prepareScene(q);
+        if (n > 12) Field.prepare(q);
+        else if (n > 3) prepareScene(q);
       },
       act: s => scene(s, q, {side,answer,make,pin,lift}),
       yours() {
@@ -188,7 +187,8 @@
     Earth.paint('still', { instant:true });
     await Earth.view(q.place);
     if (token !== round) return;
-    if (q.stage > 3) Boards.draw(q);
+    if (q.stage > 12) Field.draw(q);
+    else if (q.stage > 3) Boards.draw(q);
     else {
       const finding = q.kind === 'find';
       Earth.paint(q.weather, { alternate:q.alternate, bright:finding && q.step < 2 ? q.choices : null });
@@ -224,11 +224,12 @@
   async function read(repeat = false, promptOnly = false) {
     const seq = ++reading, { q } = current;
     await say(q.press ? 'Press the storm cloud.' : q.line);
-    if (q.press || !['word','sort'].includes(q.kind) || promptOnly || seq !== reading) return;
+    if (q.press || !['word','sort','label'].includes(q.kind) || promptOnly || seq !== reading) return;
     if (q.step && q.kind === 'word' && !repeat) await wait(5000);
     for (const key of q.choices) {
       if (seq !== reading) return;
       const btn = answer(key);
+      if (!btn) return;
       if (!Paper.calm()) btn.classList.add('reading');
       await say(key, 840);
       btn.classList.remove('reading');
@@ -269,7 +270,7 @@
     const item = current;
     if (!item || item.busy || item.missed?.has(key) || $('panel').open) { copy?.remove(); return; }
     const { q, missed } = item;
-    if (q.game) return Dress.play(item,key,copy,{
+    if (q.game) return (q.play || Dress.play)(item,key,copy,{
       active:() => current === item, lift, wait, feedback, say, end:gameEnd
     });
     const slot = q.kind === 'find' ? key : q.choices.indexOf(key);
@@ -280,8 +281,8 @@
     Kit.stopSpeaking();
     $('feedback').textContent = '';
     const right = q.right.includes(key);
-    if (!right && !q.press) guard.recordMiss(slot);
-    if (q.stage > 3) return Boards.respond(item,key,copy,{
+    if (!right && !q.press && !q.before) guard.recordMiss(slot);
+    if (q.stage > 3) return (q.stage > 12 ? Field : Boards).respond(item,key,copy,{
       active:() => current === item, guard, score, mark, feedback, wait, lift, pin, returnPiece, finish, read, armIdle
     });
     if (!missed.size) score(item, right);
@@ -354,36 +355,33 @@
 
   const resetDrag = controls(main, () => current, choose, lift);
 
-  function passedEight() {
-    const memory = ladder.state.mem[ladder.id(8)];
-    return memory?.passedAt || memory?.placedAt;
-  }
-  function openGame() {
+  function openGame(game) {
     panel.close();
     show.stop();
     clear();
-    Earth.view('hill',true);
-    const q = Dress.start();
+    Earth.view(game.place || 'world',true);
+    Earth.paint('still',{instant:true});
+    const q = game.start();
     current = { q, busy:false };
-    $('stageLine').textContent = 'Dress the tree';
-    main.dataset.question = 'dress';
-    Dress.tree(q);
+    $('stageLine').textContent = game.name;
+    main.dataset.question = game.id;
+    if (game.id === 'dress') Dress.tree(q);
+    else Field.ask(q);
     main.inert = false;
     say(q.line);
   }
-  function gameEnd() {
-    const line = 'The tree is dressed. Well done.';
+  function gameEnd(line = 'The tree is dressed. Well done.') {
     clear();
     card(`<h2>${line}</h2><button class="pp-key" id="home">Home</button><button class="pp-key is-lead" id="next">Next</button>`);
     say(line);
     $('home').onclick = () => location.href = '../index.html';
     $('next').onclick = () => {
-      if (ladder.sitting() >= ladder.RULES.sitting) ladder.newSitting();
+      if (ladder.sitting() >= ladder.RULES.sitting) { ladder.newSitting(); Field.newSitting(); }
       next();
     };
   }
   const panel = setupPanel({
-    ladder, show, warmups, voiceOn, passedEight, openGame, next, demonstrate,
+    ladder, show, warmups, voiceOn, openGame, next, demonstrate,
     pause:() => clearTimeout(idle),
     resume() { if (current && !current.busy) armIdle(); }
   });

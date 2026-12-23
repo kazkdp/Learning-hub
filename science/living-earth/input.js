@@ -1,6 +1,11 @@
 function controls(main, getItem, choose, lift) {
   const $ = id => document.getElementById(id);
   let drag;
+  main.addEventListener("keydown", e => {
+    if (e.target.matches(".pp-tag[data-key]") && ["Enter"," "].includes(e.key)) {
+      e.preventDefault(); choose(e.target.dataset.key);
+    }
+  });
   main.addEventListener('click', e => {
     const target = e.target.closest('[data-key]');
     if (target && !drag) choose(target.dataset.key);
@@ -40,6 +45,11 @@ function controls(main, getItem, choose, lift) {
     if (current?.q.kind === 'sort') {
       const bin = document.elementFromPoint(e.clientX,e.clientY)?.closest('.bins button');
       if (bin && e.type === 'pointerup') choose(bin.dataset.key,copy);
+      else copy.remove();
+      return;
+    }
+    if (current?.q.drop) {
+      if (e.type === "pointerup") current.q.drop(btn,copy,e,choose);
       else copy.remove();
       return;
     }

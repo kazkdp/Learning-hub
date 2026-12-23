@@ -1,0 +1,176 @@
+// Shared turns for the land, weather maps and investigations.
+const Field = (() => {
+  const $ = id => document.getElementById(id);
+  const desk = $('desk'), answers = $('answers');
+  const games = [{ stage:8, id:'dress', name:'Dress the tree', place:'hill', ...Dress }];
+  const lessons = {}, tasks = {}, scenes = {};
+  const found = [];
+  const split = list => Array.isArray(list) ? list : list.split(' ');
+  const capital = word => word[0].toUpperCase()+word.slice(1);
+  function add(stage,id,from,kind,answer,line,tip,yes,others=[],extra={}) {
+    (tasks[stage] ||= []).push({stage,id:'s'+stage+'-'+id,from,kind,answer,line,tip,yes,others:split(others),...extra});
+  }
+  function question(stage,step,fixed,example,history,counts,shuffle) {
+    const info = STAGE_LIST[stage-1], last = history.at(-1);
+    const first = 's'+stage+'-'+(example ? info.example : info.opening);
+    const list = tasks[stage].filter(t => example || fixed ? t.id === first : t.from && t.from <= step+1);
+    const candidates = shuffle(list).map(t => {
+      const q = {place:'world',...t,step,example,fixed};
+      const count = counts[q.id] || 0;
+      lessons[stage].vary(q,shuffle,count,counts,history);
+      q.rank = count + (q.id === last?.id ? 500 : 0) +
+        (history.some(h => h.id === q.id && h.place === q.place) ? 200 : 0) +
+        (q.answer === last?.answer ? history.at(-2)?.answer === q.answer ? 10000 : 2 : 0);
+      return q;
+    });
+    const q = candidates.sort((a,b) => a.rank-b.rank)[0];
+    q.right ||= [q.answer];
+    q.shown = q.yes.replace(/^Yes! /,'');
+    if (!q.choices) {
+      let others = example ? q.others : shuffle(q.others);
+      q.choices = [q.answer,...others.slice(0,step === 2 ? undefined : step+1)];
+    }
+    if (!example && !q.ordered) {
+      q.choices = shuffle(q.choices);
+      if (q.choices.indexOf(q.answer) === last?.slot) q.choices.push(q.choices.shift());
+    }
+    return q;
+  }
+  function offers(el,ladder,open,rotate=false) {
+    const unlocked = games.filter(g => {
+      const m = ladder.state.mem[ladder.id(g.stage)];
+      return m?.passedAt || m?.placedAt;
+    });
+    if (!unlocked.length) return;
+    if (rotate) {
+      const i = Weather.turn % unlocked.length;
+      Weather.turn = i+1;
+      ladder.save();
+      unlocked.splice(0,i);
+      unlocked.length = 1;
+    }
+    for (const g of unlocked) {
+      el.insertAdjacentHTML('beforeend',g.offer || '<button class="pp-key dress">'+Earth.img(g.icon)+g.name+'</button>');
+      el.lastElementChild.onclick = () => open(g);
+    }
+  }
+  function ask(q) {
+    $('ask').hidden = false;
+    $('line').textContent = q.line;
+  }
+  function words(q) {
+    const loose = q.kind === 'label';
+    answers.className = loose ? 'pp-tray names' : 'words';
+    answers.innerHTML = q.choices.map(key =>
+      `<button class="pp-card${loose?' loose':''}" data-key="${key}"><span>${key}</span></button>`).join('');
+  }
+  function tray(keys,picture) {
+    answers.className = 'pp-tray objects';
+    answers.innerHTML = keys.map(k => `<button class="loose" data-key="${k}" aria-label="${k}"><span class="token">${picture(k)}</span></button>`).join('');
+  }
+  function draw(q) {
+    ask(q);
+    lessons[q.stage].draw(q);
+    desk.cleanup=q.cleanup;
+    if (!q.before && ['word','label'].includes(q.kind)) words(q);
+  }
+  function reset() {
+    desk.cleanup?.();
+    desk.cleanup=null;
+    $('world').style.removeProperty('opacity');
+    $('world').style.removeProperty('transform');
+    $('frame').classList.remove('bird');
+    $('page').querySelector('.track')?.remove();
+  }
+  const prepare = q => scenes[q.stage].setup?.(q);
+  async function scene(s,q,beat,lift) {
+    const {lines,act} = scenes[q.stage];
+    for (const [index,line] of lines[q.stage].entries()) {
+      await beat(line, Math.max(3200,950+line.length*61), () => act(q,index+1,s,lift));
+    }
+  }
+  function spot(key,[x,y],cls='hit',name=key) {
+    return `<button class="${cls}" data-key="${key}" aria-label="${name}" style="left:${x}%;top:${y}%"></button>`;
+  }
+  const el = k => document.querySelector(`main [data-key="${k}"]`);
+  function rings(q,positions,content) {
+    desk.insertAdjacentHTML('beforeend',q.choices.map(k=>spot(k,positions[k],'hit ring')).join(''));
+    answers.className = 'pp-tray objects single';
+    answers.innerHTML = '<div class="loose"><span class="token">'+content+'</span></div>';
+    q.drop = (btn,copy,e,choose) => {
+      const ring = document.elementFromPoint(e.clientX,e.clientY)?.closest('.ring');
+      if (ring) choose(ring.dataset.key,copy);
+      else Boards.back(copy,btn.firstChild);
+    };
+  }
+  function mark(key,state) {
+    for (const node of document.querySelectorAll(`main [data-key="${key}"]`)) {
+      node.classList.remove('is-hint');
+      node.classList.add(state);
+      if (state === 'is-off') node.disabled = true;
+    }
+  }
+  async function respond(item,key,copy,c) {
+    const {q,missed} = item;
+    function resume(read=false) {
+      if (!c.active()) return;
+      item.busy = false;
+      if (read) {
+        missed.clear();
+        $('feedback').textContent = '';
+        ask(q);
+        c.guard.startItem();
+        c.read();
+      }
+      c.armIdle();
+    }
+    if (q.before) {
+      await q.before(key,c);
+      resume(true);
+      return;
+    }
+    const right = q.right.includes(key);
+    if (!item.scored) {
+      c.score(item,right);
+      item.scored = true;
+    }
+    if (!right) {
+      missed.add(key);
+      if (q.reject) await q.reject(key,copy,c);
+      else if (copy || q.kind === 'back' || q.kind === 'label' || q.kind === 'order') {
+        const src = q.kind === 'back' ? answers.querySelector('.token') : el(key).firstChild;
+        copy ||= c.lift(src);
+        src.style.visibility = 'hidden';
+        if (q.kind === 'back') await Paper.glide(copy,el(key));
+        if (q.kind === 'order') await Paper.glide(copy,desk.querySelector('.next'));
+        await Boards.back(copy,src);
+        src.style.visibility = '';
+      }
+      if (!c.active()) return;
+      mark(key,'is-off');
+      if (missed.size === 1) await c.feedback(q.tip,1600);
+      if (!c.active()) return;
+      if (missed.size === 2) {
+        c.guard.noteHint();
+        mark(q.answer,'is-hint');
+      }
+      if (missed.size < 4 && q.choices.some(k=>!missed.has(k) && !q.right.includes(k))) return resume();
+      if (missed.size === 2) await c.wait(850);
+      key = q.answer;
+      item.shown = true;
+      copy = null;
+    }
+    if (!c.active()) return;
+    mark(key,'is-right');
+    if (!right) await c.wait(650);
+    if (!c.active()) return;
+    if (q.accept) {
+      if (await q.accept(key,copy,c,item)) return resume(true);
+    } else if (q.kind === 'word') await c.pin(key);
+    if (!c.active()) return;
+    await c.feedback(item.shown ? q.shown : q.yes,2100);
+    if (c.active()) c.finish(item);
+  }
+  return { $,desk,answers,el,spot,rings,mark,words,tray,add,capital,lessons,scenes,games,found,ask,draw,
+    prepare,scene,question,respond,offers,reset,newSitting() { found.length = 0; } };
+})();

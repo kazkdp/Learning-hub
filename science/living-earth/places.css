@@ -1,0 +1,44 @@
+.sign { position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:#fff4dc;box-shadow:var(--paper-lift);width:100%;pointer-events:none }
+.sign .token,.turn-on #answers .sign .token { width:78%;height:78%;max-height:none }
+.site { position:absolute;translate:-50% -50%;width:16%;aspect-ratio:1;padding:0;border:none;border-radius:50%;background:none;cursor:pointer }
+.site:disabled {pointer-events:none!important}
+.site.ring {border:3px dashed var(--paper-pencil);background:#fff8e9a3}
+.site.is-right {outline:5px solid var(--paper-yes)}
+.site.is-hint {outline:5px solid var(--paper-look)}
+.site.is-off {opacity:.23}
+.symbols .sign {width:min(100%,17vh)}
+.big-sign .sign {width:47%}
+.week {container-type:inline-size;padding:1.6%;gap:1.4%}
+.week .pp-card {display:grid;justify-items:center;gap:12px;align-content:center;padding:3% .5%;width:25%;min-width:0;font-size:clamp(12px,2.9cqw,25px)}
+.week .pp-card:disabled {cursor:default}
+.week .pp-card:has(~ :nth-child(5)), .week:has(:nth-child(5)) .pp-card {width:18.8%;font-size:clamp(11px,2.73cqw,23px)}
+.week .sign {width:84%}
+.tools .measure {height:83%;width:40%;max-width:100%}
+.tools .level {transform-origin:center bottom;transform-box:fill-box}
+.tools.pictures .measure {width:85%}
+#world.muted:has(.clear-weather) {opacity:1}
+#world.muted:has(.clear-weather) .land, #world.muted:has(.clear-weather) .piece:not(.clear-weather) {opacity:.3}
+.planet {position:relative;height:94%;aspect-ratio:1}
+.planet img {height:100%}
+.equator {position:absolute;inset:50% 0 auto;height:1.5%;translate:0 -50%;background:#ffefbc;box-shadow:0 2px 2px #55371985}
+.zone,.shine {height:22%;width:40%;border-radius:50%}
+.z0,.shine:not(.pole) {width:64%;height:16%;border-radius:8px}
+.shine,.zone.dim {position:absolute;translate:-50% -50%;left:50%;pointer-events:none}
+.dim {background:var(--paper-page);opacity:.6}
+.zone.is-off {background:var(--paper-page);opacity:.72}
+.shine {background:#ffbb668f;filter:blur(7px)}
+.shine.pole {background:#e5f9ffd1;width:29%}
+.tile,.tile>img:first-child,.country>img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile,.drizzle {overflow:hidden}
+.drizzle {position:absolute;left:15%;top:100%;width:70%;height:100%}
+.local-fall,.piece>img.local-fall {position:absolute;inset:auto;width:14%;height:auto}
+.tile>.local-fall {width:3%}
+.ring.filled {border:none}
+.ring.filled img {width:100%;vertical-align:middle}
+@media(max-width:620px) {
+  .symbols .sign {width:min(100%,13vh)}
+  #desk.week {flex-wrap:wrap;align-content:center;gap:5% 2%}
+  #desk.week .pp-card {width:30%;font-size:15px;gap:4px;padding:4px}
+  #desk.week .sign {width:61%}
+  #answers.names:has([data-key="North Pole"])>:nth-child(3) {width:80%}
+}
