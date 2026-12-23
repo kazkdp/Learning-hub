@@ -2,7 +2,7 @@
 
 For the AI that builds this app (Kas has chosen ChatGPT). Claude wrote this script and checks the result. Kas agreed the plan it comes from on 22 Dec 2026: https://claude.ai/artifact/GEDktUaEgw5iBVTyfqhvtH
 
-**Build exactly this and no more: chapter 1 (Weather), stages 1 to 3, all Reception (`eyfs`).** Kas's son tries it before anything else is built. If something here is unclear or can't work, say so in your reply. Don't make up new questions, facts or stages.
+**Stages 1 to 3 are built and Claude has checked them (23 Dec 2026). The next stages are in `SCRIPT-2.md`.** This file covers chapter 1 (Weather), stages 1 to 3, all Reception (`eyfs`), and the rules every later stage follows. If something here is unclear or can't work, say so in your reply. Don't make up new questions, facts or stages.
 
 ## 1. The job
 
