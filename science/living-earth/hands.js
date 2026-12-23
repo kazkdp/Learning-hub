@@ -124,7 +124,7 @@ const Hands = (() => {
       M.soften();
       if (carry) M.move(M.pieces.cloud,540,310,120);
       M.cameraTo('hill');
-      await t.wait(1180);
+      await M.settleCamera();
     } else if (!carry) await t.wait(610);
     if (turn!==t) return;
     frame.classList.add('by-hand');

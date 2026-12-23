@@ -4,7 +4,7 @@ const STAGE_LIST = [
   { id: 'sun-cloud-rain', name: 'Sun, cloud, rain', skill: 'Finding the weather', band: 'eyfs',
     line: 'Find the Sun, the cloud and the rain.', parts: 9,
     steps: [{ note: '2 things stay bright, far apart' }, { note: '3 things stay bright' }, { note: 'The whole picture' }] },
-  { id: 'wind-snow', name: 'Wind and snow', skill: 'Making the weather', band: 'eyfs',
+  { id: 'wind-snow', name: 'Wind and snow', skill: 'Making the weather', skills: { find: 'Finding the weather' }, band: 'eyfs',
     line: 'Now you make the weather.', noJump: true, parts: 11,
     steps: [{ note: '2 to choose from' }, { note: '3 to choose from' }, { note: 'The whole picture, and 4 pieces' }] },
   { id: 'weather-words', name: 'What is the weather?', skill: 'Weather words', band: 'eyfs',

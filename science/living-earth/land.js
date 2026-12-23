@@ -64,7 +64,10 @@ const Land = (() => {
   function vary(q,shuffle,count,counts) {
     const {stage,step,answer:k,example} = q;
     if (stage===15 || coast.includes(k) && [16,19].includes(stage)) q.place='coast';
-    if (stage===16 && example) q.choices=['river','forest'];
+    if (stage===16) {
+      // All nine names can be asked for, with two, three or four cards in the tray.
+      q.choices=example?['river','forest']:[k,...shuffle(q.others).slice(0,step+1)];
+    }
     if (stage===17) {
       const missing = step===2 ? shuffle(pieces.filter(p=>p!==k)).slice(0,2) : [];
       const wrong = k==='island'?'meadow':'sea';

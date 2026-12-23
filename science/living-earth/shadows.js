@@ -175,7 +175,8 @@ const Shadows = (() => {
     const to=high?1:2-from;
     const time=v=>from+(to-from)*v;
     return {node:part('sun'),control:true,segments:high?8:1,
-      tap:el=>high&&el.closest('.sun-stop'),
+      // Leave the starting stop available for a drag. A tap there finishes on release.
+      tap:el=>high&&el.closest('.sun-stop')?.dataset.key==='midday',
       point:v=>sky(time(v),high),paint(v){set(time(v));}};
   }
   function mini(k) {

@@ -7,6 +7,7 @@
 .site.is-hint {outline:5px solid var(--paper-look)}
 .site.is-off {opacity:.23}
 .symbols .sign {width:min(100%,17vh)}
+#answers.symbols:has(>:nth-child(5)) {grid-template-columns:repeat(3,minmax(0,1fr))}
 .big-sign .sign {width:47%}
 .week {container-type:inline-size;padding:1.6%;gap:1.4%}
 .week .pp-card {display:grid;justify-items:center;gap:12px;align-content:center;padding:3% .5%;width:25%;min-width:0;font-size:clamp(12px,2.9cqw,25px)}

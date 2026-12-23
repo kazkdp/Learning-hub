@@ -169,7 +169,7 @@ function followPaper(t,frame,move,finish,begin,touch) {
     if (!start.moved || Paper.calm()) finish();
     start=null;
   });
-  on(frame,'pointercancel',()=>{ start=null; });
+  on(frame,'pointercancel',e=>{ if (start?.id===e.pointerId) start=null; });
   on(frame,'keydown',e=>{
     if (['Enter',' '].includes(e.key)) {e.preventDefault();finish();}
   });
@@ -234,10 +234,15 @@ function listenWeather(t,frame,M,caught,idle,complete) {
     if (start?.id!==e.pointerId) return;
     const {moved}=start;
     start=null;
-    const [x,y]=M.local(e.clientX,e.clientY);
-    if (!moved || !carry || Math.abs(x-330)<176 && y>292) complete(t,true);
+    if (!moved || Paper.calm()) return complete(t,true);
+    if (!carry) return;
+    // Use the visible crown on the front sheet, not the cloud's parallax coordinates.
+    const tree=M.part('tree').getBoundingClientRect();
+    const pad=Math.min(60,tree.height*.3);
+    if (e.clientX>=tree.left-pad && e.clientX<=tree.right+pad &&
+        e.clientY>=tree.top-pad && e.clientY<=tree.bottom+pad) complete(t,true);
   });
-  on('pointercancel',()=>{start=null;});
+  on('pointercancel',e=>{if (start?.id===e.pointerId) start=null;});
   on('keydown',e=>{
     if (['Enter',' '].includes(e.key)) { e.preventDefault(); complete(t,true); }
   });

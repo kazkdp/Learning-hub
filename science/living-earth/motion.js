@@ -128,12 +128,22 @@ const Motion = (() => {
     root.lastChild.id='paper-tags';
     ready=Promise.all([...root.querySelectorAll('img[src]')].map(im=>im.decode().catch(()=>{})));
   }
+  // A single moving piece can wake the whole world. Avoid asking the browser
+  // to parse transforms again for the pieces and sheets that stayed put.
+  function transform(o,node,value) {
+    if (o.lastTransform===value) return;
+    node.style.transform=value;
+    o.lastTransform=value;
+  }
   function render(o) {
     const {node,x,y,lift,home}=o;
     const [a,b,k]=node.parentNode===out?project(x,y,home.depth):[x,y,1];
     const size=k*o.size*(1+lift*.75);
-    node.style.transform=`translate3d(${a*unit}px,${(b-26*lift)*unit}px,0) rotate(${o.tilt}deg) scale(${size*(1+o.squash)},${size*(1-o.squash)})`;
-    node.style.opacity=o.opacity;
+    transform(o,node,`translate3d(${a*unit}px,${(b-26*lift)*unit}px,0) rotate(${o.tilt}deg) scale(${size*(1+o.squash)},${size*(1-o.squash)})`);
+    if (o.lastOpacity!==o.opacity) {
+      node.style.opacity=o.opacity;
+      o.lastOpacity=o.opacity;
+    }
     if (o.bend!=null) {
       node.children[0].style.opacity=1-Math.max(o.bend,o.snow);
       node.children[1].style.opacity=o.bend;
@@ -144,9 +154,12 @@ const Motion = (() => {
     for (const l of Object.values(layers)) {
       if (!l.sheet) { l.node.style.opacity=l.opacity; continue; }
       const [x,y,k]=project(0,0,l.depth);
-      l.sheet.style.transform=`translate3d(${x*unit}px,${y*unit}px,0) scale(${k})`;
+      transform(l,l.sheet,`translate3d(${x*unit}px,${y*unit}px,0) scale(${k})`);
       l.fold.style.transform=l.angle?`perspective(${1500*unit}px) rotateX(${l.angle}deg)`:'';
-      for (const im of l.whites) im.style.opacity=l.snow;
+      if (l.lastSnow!==l.snow) {
+        for (const im of l.whites) im.style.opacity=l.snow;
+        l.lastSnow=l.snow;
+      }
     }
     for (const k of ['rain','snow']) {
       const band=pieces[k],cloud=pieces[k==='rain'?'cloud':'cloud-a'];
@@ -167,21 +180,22 @@ const Motion = (() => {
     const changed=goals.size||dirty;
     for (let i=0;i<steps;i++) springs(dt/steps);
     if (changed) { Hands.paint(); Shadows.drawMotion(); }
-    let moving=wind&&!calm();
+    const still=calm();
+    let moving=wind&&!still;
     if (moving) for (const [i,k] of Weather.moving.world.entries())
       pieces[k].tilt=pieces[k].bend*Math.sin(clock*(3+i)+i)*(i===1?3:1.4);
     if (changed) { draw(); dirty=false; }
     else if (moving) for (const k of Weather.moving.world) render(pieces[k]);
     for (const d of drops) {
       if (d.band.opacity<=.001) continue;
-      const t=(d.phase+(calm()?0:clock*d.speed))%1;
+      const t=(d.phase+(still?0:clock*d.speed))%1;
       const y=(t-.5)*d.band.h-10;
       d.node.style.transform=`translate3d(${d.speed<1?Math.sin(t*7)*36-50:-50}%,${y*unit}px,0)`;
-      moving ||= !calm();
+      moving ||= !still;
     }
     for (const {leaf,j,start} of leaves) {
       const t=clock-start;
-      if (t>2.2 || calm()) { if (leaf.style.opacity!=='0') leaf.style.opacity=0; continue; }
+      if (t>2.2 || still) { if (leaf.style.opacity!=='0') leaf.style.opacity=0; continue; }
       if (t<0) { moving=true; continue; }
       const [x,y,k]=project(346+t*(630+j*47),630-j*12-120*t+Math.sin(t*7+j)*36,1.05);
       leaf.style.opacity=Math.min(1,t*6,(2.2-t)*3);
@@ -216,6 +230,10 @@ const Motion = (() => {
     aim(camera,'y',next==='hill'?526:y+w/3,120);
     aim(camera,'z',W/w,120);
     place=next;
+  }
+  async function settleCamera() {
+    const id=epoch;
+    while (id===epoch && goals.has(camera)) await pause(20);
   }
   function move(o,x,y,s=90) { aim(o,'x',x,s);aim(o,'y',y,s); }
   function lift(on,o=pieces.cloud) {
@@ -395,7 +413,7 @@ const Motion = (() => {
       Seasons.animate(splash,[{scale:.2,opacity:1},{scale:1,opacity:0}],850,dx+100).then(()=>splash.remove());
     }
   }
-  return {camera,invalidate,get epoch(){return epoch;},layers,aim,project,out,loadStage,prepare,soften,part,pieces,frame,move,tag:Seasons.tag,clearTags:Seasons.clearTags,cameraTo,travel,hide,mark:Earth.paperMark,reward,reset,destination,lift,local,fall,gust,fit,
+  return {camera,invalidate,get epoch(){return epoch;},layers,aim,project,out,loadStage,prepare,soften,part,pieces,frame,move,tag:Seasons.tag,clearTags:Seasons.clearTags,cameraTo,settleCamera,travel,hide,mark:Earth.paperMark,reward,reset,destination,lift,local,fall,gust,fit,
     wander(fn) {
       if (drift && !fn) {
         const fields=goals.get(pieces.cloud);

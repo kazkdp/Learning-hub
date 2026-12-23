@@ -60,7 +60,10 @@ const Seasons = (() => {
     let leaves=0;
     for (const key in colours) {
       const {images,opacity}=colours[key];
-      for (const im of images) im.style.opacity=opacity;
+      if (colours[key].painted!==opacity) {
+        for (const im of images) im.style.opacity=opacity;
+        colours[key].painted=opacity;
+      }
       const v=variants[key],tree=Motion.pieces.tree;
       v.node.style.opacity=v.opacity*(1-Math.max(tree.bend,tree.snow));
       leaves+=v.opacity;
