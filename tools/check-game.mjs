@@ -43,6 +43,11 @@ function check(path) {
   if (/\blocalStorage\b|\bsessionStorage\b|document\.cookie/.test(code)) {
     problems.push('uses localStorage, sessionStorage or cookies: use Stars.save() and Stars.load() instead');
   }
+  // Kit.setting(name, value) SAVES the value: a "default" written there switches the voice or sounds off for every app.
+  if (/\bsetting(\?\.)?\(\s*['"]\w+['"]\s*,\s*(true|false)\s*\)\s*(!==|===|!=|==|\)\s*[\w{])/.test(html + '\n' + scripts)) {
+    problems.push('reads a setting with Kit.setting(name, true or false): that SAVES the value for every app. Read it with Kit.setting(name)');
+  }
+  if (/\bKit\.setSetting\b/.test(html + '\n' + scripts)) problems.push('calls Kit.setSetting, which does not exist: save with Kit.setting(name, value)');
   if (!/<html[^>]*\blang=["']en-GB["']/i.test(html)) warnings.push('the <html> tag should have lang="en-GB"');
   if (!/<meta[^>]+name=["']robots["'][^>]*noindex/i.test(html)) warnings.push('missing <meta name="robots" content="noindex, nofollow">');
   if (!/<meta[^>]+name=["']viewport["']/i.test(html)) warnings.push('missing the viewport line, so it will look tiny on a phone');
