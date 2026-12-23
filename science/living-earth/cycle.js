@@ -101,10 +101,11 @@ const Cycle=(()=>{
   }
   function arrows(q,total=3,scene=false){
     const lake=q.place==='lakes',island=q.place==='palms';
-    const x=lake?70:89,y=lake?77:82,down=lake?44:island?35:21;
+    const x=lake?78:89,y=lake?77:82,down=lake?44:island?35:21;
     set(q.place,piece('cloud',down,11,27,18)+piece('Sun',lake?87:9,11,14,20));
     const lines=[[[x,y],[x,22]],[[x-4,15],[down+13,11]],[[down,19],[down,island?52:lake?40:34]]];
-    const labels=[[76,56],[57,28],[23,52]];
+    // Each name lies clear of all three arrows.
+    const labels=[[lake?62:73,56],[lake?61:57,29],island?[18,40]:[23,52]];
     lines.slice(0,total).forEach(([[a,b],[u,v]],i)=>{
       const active=Water.terms[i]===q.answer;
       const angle=Math.atan2((v-b)*10.24,(u-a)*15.36)*180/Math.PI;

@@ -1,4 +1,5 @@
-.river-map path{fill:none;stroke:transparent}
+.river-map path{fill:none;stroke:transparent;outline:none}
+.river-map path[data-key]:focus-visible{stroke:var(--paper-pick)}
 .river-map .banks{stroke-width:112;stroke-linejoin:round;fill:none}
 .river-map .banks[data-key]{pointer-events:stroke;fill:none}
 .river-map .small-water[data-key]{pointer-events:all;stroke-width:46}

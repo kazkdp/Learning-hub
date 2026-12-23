@@ -20,7 +20,7 @@ const WaterArt=(()=>{
   }
   function path(){
     return bg('world','yard')+Earth.svg('<path fill="#b7b6a9" stroke="#837c6d" stroke-width="10" d="M-12 550L1545 550V1040H-12Z"/>'+
-      '<path stroke="#817e72" stroke-width="9" fill="none" d="M0 710H1536M0 960H1536M220 550L116 710M607 550L590 710M989 550L1030 710M1350 550L1430 710M318 710L242 960M1180 710L1255 960M757 960V1024"/>');
+      '<path stroke="#817e72" stroke-width="9" fill="none" d="M0 710H1536M0 960H1536M220 550L116 710M607 550L590 710M989 550L1030 710M1350 550L1430 710M318 710L242 960M1180 710L1255 960M757 960V1024"/>').replace('<svg','<svg preserveAspectRatio="xMidYMid slice"');
   }
   const surface=k=>k==='path'?path():k==='coast'?bg('world','blue-sea'):bg(k);
   const base=k=>'<span class="wb">'+surface(k)+'</span>';
@@ -52,7 +52,9 @@ const WaterArt=(()=>{
     if(liquid)return piece(k,36,37,57,61,'tipping')+box('',75,72,5,40,'pour '+k);
     if(['rain','snow','hail','sleet'].includes(k))return falls(k);
     if(['ball','balloon'].includes(k))return piece(k,50,57,64,72)+dots(50,49,50,49,'escaping');
-    if(['drying','washing-air','sea-air'].includes(k))return dry(k==='drying'?'puddle':k.split('-')[0],true,true);
+    // The puddle has gone, so no liquid water is left in a picture of vapour.
+    if(k==='drying')return path()+piece('Sun',78,18,30,33)+box('',50,80,60,20,'pencil-pool')+dots(50,43,72,54);
+    if(['washing-air','sea-air'].includes(k))return dry(k.split('-')[0],true,true);
     if(k==='puddle')return dry(k);
     if(k==='river')return bg('world','river-cut');
     if(k==='sea')return bg('world','blue-sea');

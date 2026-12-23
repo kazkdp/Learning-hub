@@ -126,6 +126,10 @@ const Water=(()=>{
     if([33,34].includes(q.stage)&&q.kind==='pick'){
       q.pictures={};
       for(const k of q.choices)q.pictures[k]=take(k,q.example?lists[k][0]:null);
+      // The sea is water too, and a ball keeps its shape: never a wrong
+      // answer that could be right.
+      if(q.id==='s33-water'&&q.pictures['water vapour']==='sea-air')q.pictures['water vapour']='washing-air';
+      if(q.id==='s34-shape'&&q.pictures.gas)q.pictures.gas='drying';
     }
     if(q.id==='s35-word'&&!q.step)q.picture=q.answer==='melting'?'frozen-cup':'cup';
     else if(q.id==='s33-word'||q.kind==='sort'||q.id==='s35-word')q.picture=take(q.answer);

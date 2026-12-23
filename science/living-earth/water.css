@@ -9,7 +9,7 @@
 .wa.cut{filter:drop-shadow(1px 3px 2px #4f33193d)}
 .wa.wt{z-index:3;font-size:clamp(15px,2.1vw,27px);white-space:nowrap;min-height:0;padding:5px 12px}
 .wb>.land,.water-tile>.land{object-fit:cover}
-.land.yard{inset:auto;top:-67%;left:-29%;width:200%;height:160%;object-fit:fill}
+.land.yard{inset:auto;top:-60.5%;left:-19%;width:175%;height:140%;object-fit:fill}
 .land.river-cut{inset:auto;left:-79%;top:-210%;width:260%;height:385%}
 .land.blue-sea{inset:auto;left:-155%;top:-43%;width:255%;height:165%;object-fit:fill}
 .w-cards{background:#fff9ebaa;display:flex;justify-content:center;align-items:center;gap:3%;padding:3%}
@@ -73,7 +73,7 @@
 .in-air img{display:none}
 .in-air:before{content:'';position:absolute;inset:14%;background:#e8fcff;border:3px dashed #427692;border-radius:50%;box-shadow:0 0 0 3px white}
 .wa.drop-dot{width:auto;box-shadow:0 0 0 2px white}
-.water-work .arrow{stroke-width:15}
+.water-work .arrow{stroke-width:15;stroke:#2a5163;filter:drop-shadow(0 0 5px white) drop-shadow(0 0 3px white)}
 .wa.cycle-cell{min-height:0;display:block;padding:0;overflow:hidden}
 .wa.cycle-cell.next,.wt.blank{outline:3px dashed var(--paper-pick);outline-offset:1px}
 .wt.blank{width:28%;height:11%}
