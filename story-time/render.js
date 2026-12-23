@@ -35,43 +35,89 @@ function letters(str,x,y,font,color,tracking=0){
  c.save();c.fillStyle=color;c.font=font;c.textAlign='center';c.textBaseline='middle'
  c.letterSpacing=tracking+'px';c.fillText(str,x,y);c.restore()
 }
-function splitCaptions(w){
- const groups=[]
- function add(a,b){
-  const chars=(i,j)=>w.slice(i,j+1).map(q=>q.t).join(' ').length
-  if(chars(a,b)<=47||b-a<=1){groups.push([a,b]);return}
-  let k=a,best=1e5
-  for(let n=a;n<b;n++){
-   let score=Math.abs(chars(a,n)-chars(n+1,b))-( /[,;:]$/.test(w[n].t)?16:0)-( /^(and|but|with|when|then|so|for|because|in|at|to)$/i.test(w[n+1].t)?7:0)
-   if(score<best){best=score;k=n}
+// Lay out whole spoken phrases once, after the font loads. Keep the original word clock.
+const captionFont='700 37px Lexend'
+function splitCaptions(s){
+ c.save()
+ c.font=captionFont
+ const space=c.measureText(' ').width,limit=1120,groups=[]
+ let speaking=false
+ const words=s.words.map(w=>{
+  const before=speaking
+  const text=w.t.replace(/["“”]/g,()=>{speaking=!speaking;return speaking?'“':'”'})
+  return {...w,text,before,after:speaking}
+ })
+ function layout(a,b){
+  // If a long speech needs multiple cards, close and reopen it on each card.
+  const line=words.slice(a,b+1).map((word,i)=>{
+   const text=(!i&&word.before?'“':'')+word.text+(a+i===b&&word.after?'”':'')
+   return {...word,text,width:c.measureText(text).width}
+  })
+  const total=line.reduce((sum,w)=>sum+w.width+space,-space)
+  if(total<=limit||a===b)return [{line,width:total}]
+  let left=-space,best=Infinity,lines
+  for(let i=1;i<line.length;i++){
+   left+=line[i-1].width+space
+   const right=total-left-space
+   if(left>limit||right>limit)continue
+   const last=line[i-1].text
+   const score=Math.abs(left-right)-(/[.!?,;:]”?$/.test(last)?490:0)
+    +(/^(a|an|the|of|to|in|all|and|or|but)$/i.test(last)?300:0)
+   if(score<best){
+    best=score
+    lines=[{line:line.slice(0,i),width:left},{line:line.slice(i),width:right}]
+   }
   }
-  add(a,k);add(k+1,b)
+  return lines
+ }
+ function add(a,b){
+  const lines=layout(a,b)
+  if(lines){
+   groups.push({a,b,lines,space})
+   return
+  }
+  // Prefer a full sentence, then a clause, before splitting at a word boundary.
+  let cut=a,best=Infinity
+  for(let i=a;i<b;i++){
+   const text=words[i].text
+   const penalty=/[.!?]”?$/.test(text)?0:/[,;:]”?$/.test(text)?1:3
+   const balance=Math.abs((i-a+1)-(b-i))/(b-a+1)
+   if(penalty+balance<best){best=penalty+balance;cut=i}
+  }
+  add(a,cut);add(cut+1,b)
  }
  let a=0
- for(let k=0;k<w.length;k++){
-  if(k===w.length-1||/[.!?]["”]?$/.test(w[k].t)||w[k+1].s-w[k].e>1250){add(a,k);a=k+1}
+ for(const [i,w] of words.entries()){
+  const next=words[i+1]
+  // Keep "said Ben" on the same card as his question.
+  const sentence=/[.!?]”?$/.test(w.text)&&!(/[?!]”$/.test(w.text)&&/^[a-z]/.test(next?.text||''))
+  if(!next||(!w.after&&(sentence||next.s-w.e>1250))||i+1===s.reveal?.[0]||i===s.reveal?.at(-1)){
+   add(a,i);a=i+1
+  }
  }
+ c.restore()
  return groups
 }
 function captions(s,t){
  if(s.reveal&&t>=at(s,s.reveal[0])-.2&&t<(s.revealEnd||Infinity)-.32)return
- const w=s.words
- const groups=s.captions||(s.captions=splitCaptions(w))
- const g=groups.find(([a,b],i)=>t>=at(s,a)-.14&&t<(i===groups.length-1?w[b].e*.001+.5:at(s,b+1)-.14))
+ const groups=s.captions??=splitCaptions(s)
+ const g=groups.find(({a,b})=>t>=at(s,a)-.14&&t<(s.words[b+1]?at(s,b+1)-.14:s.words[b].e*.001+.5))
  if(!g)return
- let [start,end]=g,words=w.slice(start,end+1)
- let size=37
  c.save()
- c.font='700 '+size+'px Lexend'
- let string=words.map(x=>x.t).join(' ').replace(/"/g,'”')
- if(c.measureText(string).width>1120)size*=1120/c.measureText(string).width
- c.font='700 '+size+'px Lexend'
- let x=(width-c.measureText(words.map(w=>w.t).join(' ')).width)/2
- c.fillStyle='#153b3df2';c.beginPath();c.roundRect(x-24,606,1328-2*x,77,12);c.fill()
-
- for(let w of words){
-  c.fillStyle=t*1000>=w.s-30&&t*1000<w.e+35?'#ffcf70':'#fff9e9'
-  c.fillText(w.t,x,658);x+=c.measureText(w.t+' ').width
+ c.font=captionFont
+ const extra=(g.lines.length-1)*47
+ const widest=Math.max(...g.lines.map(l=>l.width))
+ c.fillStyle='#292439f2'
+ c.beginPath();c.roundRect((width-widest)/2-24,606-extra,widest+48,77+extra,12);c.fill()
+ let y=658-extra
+ for(const row of g.lines){
+  let x=(width-row.width)/2
+  for(const w of row.line){
+   c.fillStyle=t*1000>=w.s-30&&t*1000<w.e+35?'#ffcf70':'#fff9e9'
+   c.fillText(w.text,x,y)
+   x+=w.width+g.space
+  }
+  y+=47
  }
  c.restore()
 }

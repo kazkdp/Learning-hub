@@ -62,21 +62,10 @@ async function json(url){
  if(!res.ok)throw Error('Story unavailable')
  return res.json()
 }
-function modal(name,body){
- $('heading').textContent=name;$('details').innerHTML=body
- if(!$('modal').open)$('modal').showModal()
+// Keep each production's paper colour consistent on the shelf and in the theatre.
+function paperFor(index){
+ return ['blossom','sky','peach','lilac'][index%4]
 }
-function settings(){
- if(mode==='film')pause()
- const rows=[['speed','Voice speed'],['cc','Captions'],['calm','Less motion'],['sound','Sound effects'],['music','Music'],['read','Read questions aloud']]
- modal('Story settings',rows.map(([id,name])=>'<div class="setting">'+name+'<button class="pp-key" aria-label="'+name+'" id="set-'+id+'"></button></div>').join('')+(reader()?'':'<p>For questions without a recording, read aloud needs an English voice installed on this device.</p>'))
- for(const [id] of rows){
-  const el=$('set-'+id)
-  const refresh=()=>{el.textContent=id==='speed'?prefs.speed+'×':prefs[id]?'On':'Off';el.classList.toggle('is-lead',!!prefs[id]);if(id!=='speed')el.setAttribute('aria-pressed',prefs[id])}
-  refresh();el.onclick=()=>{prefs[id]=id==='speed'?({.92:.85,.85:1,1:.92})[prefs.speed]:!prefs[id];savePrefs();refresh();if(view==='watch'){controls();draw()}}
- }
-}
-button('close','close','Close',()=>$('modal').close())
 function reader(){
  return window.speechSynthesis?.getVoices().filter(v=>v.localService&&/^en[-_]/i.test(v.lang)).sort((a,b)=>Number(/GB/i.test(b.lang))-Number(/GB/i.test(a.lang)))[0]
 }
