@@ -49,7 +49,7 @@ function setupPanel({ ladder, show, warmups, voiceOn, openGame, next, demonstrat
     demonstrate({card:ladder.state.seen.includes(ladder.stage) ? 'again' : 'new', stage:ladder.stage});
   };
   $('restart').onclick = () => {
-    if ($('restart').textContent.startsWith('Tap')) change(() => { Weather.keep.reset(); Field.newSitting(); ladder.restart(); });
+    if ($('restart').textContent.startsWith('Tap')) change(() => { Weather.keep.reset(); Hands.newSitting(); ladder.restart(); });
     else $('restart').textContent = 'Tap again to restart and keep stars';
   };
   soundControls();

@@ -1,0 +1,31 @@
+#paper,.paper-fold,.paper-sheet,.paper-art,.paper-art>img {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#paper {background:var(--paper-page);isolation:isolate;overflow:hidden;z-index:3}
+.paper-fold {transform-origin:50% 100%}
+.paper-sheet {transform-origin:0 0}
+.paper-art img {display:block}
+.sky-fold .paper-art {width:150%;height:150%;left:-25%;top:-32%}
+.mirror-left,.mirror-right {transform:scaleX(-1);left:-99.7%}
+.mirror-right {left:99.7%}
+.paper-sheet .piece,.over-frame .piece {left:0;top:0;pointer-events:none}
+.paper-sheet .piece[data-key] {pointer-events:auto}
+.paper-sheet [data-part=rain]>img,.paper-sheet [data-part=snow]>img {top:50%;height:auto;filter:drop-shadow(1px 2px 1px #423d3280)}
+.paper-sheet :is([data-part=tree],[data-part=washing],[data-part=boat]) {transform-origin:50% 100%}
+.paper-sheet .piece[data-part=tree] {transform-origin:30% 100%}
+.over-frame {position:absolute;pointer-events:none;z-index:10;
+  clip-path:inset(-6% -3% -3% -4% round 12px)}
+.over-frame .raised {filter:drop-shadow(10px 20px 12px #3a2a1a5c)}
+.wind-leaf {position:absolute;top:0;left:0;width:3.4%;opacity:0}
+.wind-leaf img {display:block;width:100%}
+#frame.by-hand {touch-action:none;cursor:grab}
+#frame.by-hand:active {cursor:grabbing}
+#frame:not(.crossing):has(#paper:not([hidden])) #world {visibility:hidden}
+#paper .piece.missed {opacity:.14!important}
+#paper .hit {border-radius:40%}
+#paper :is([data-part=tree],[data-part=washing]) .hit {border-radius:50%}
+#paper .piece[data-part=rain] .hit,#paper .piece[data-part=snow] .hit {border-radius:14%}
+@media (orientation:portrait),(max-width:620px) {
+  body:not(.turn-on) #page:has(#paper:not([hidden]),#frame.crossing),body:not(.turn-on) main[data-question^=s4-] #page {grid-template-rows:15dvh auto auto auto;align-items:center}
+  .over-frame {clip-path:inset(-4% -3% -4% -3% round 10px)}
+}
+.last-view {inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.paper-sheet .piece > .pp-piece {transition:none}

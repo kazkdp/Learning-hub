@@ -264,5 +264,71 @@ const Earth = (() => {
     if (Paper.calm()) ribbon.remove();
     else ribbon.animate([{opacity:1},{opacity:0}], 600).onfinish = () => ribbon.remove();
   }
-  return { add, svg, art, img, disc, outlines, views, position, get boxes() { return boxes; }, view, paint, targets, mark, tag, part, slide, fadeWind, tray, destination, reward };
+  // Scenery is traced in the original coordinates. Each sheet carries its
+  // own hit areas, so a near and a far outline never share a transform.
+  function paperTargets(q,layers,pieces,precip,project) {
+    const {place}=q;
+    const trace=(layer,key,path)=>{
+      const sheet=layers[layer].sheet;
+      sheet.insertAdjacentHTML('afterbegin',svg(`<path data-key="${key}" d="${path}" fill-rule="evenodd"/>`));
+      sheet.firstChild.classList.add('paper-target');
+    };
+    const fixed={mountain:'mountain',house:'front',cliff:'middle'};
+    const stationary=place==='world'?Object.keys(fixed):place==='hill'?['mountain','house']:['cliff'];
+    const keys=[...stationary.filter(k=>k!=='mountain'||precip!=='snow'),...Weather.moving[place],
+      ...['sun','cloud','cloud-a','rain','snow'].filter(k=>pieces[k].opacity>.5)].filter(k=>k!=='washing'||precip!=='snow');
+    const holes=[];
+    function windowAt(layer,cut) {
+      const [x,y,z]=project(0,0,layer.depth);
+      holes.push(`<g transform="translate(${x} ${y}) scale(${z})">${cut}</g>`);
+    }
+    for (const k of keys) {
+      const o=pieces[k], l=o?.home||layers[fixed[k]];
+      const lean=k==='tree' && q.weather==='windy'?51:0;
+      const button=document.createElement('button');
+      button.className='hit'+(o||k==='house'?'':' scenery')+(q.choices.includes(k)?' bright':'');
+      button.dataset.key=k; button.setAttribute('aria-label',k==='sun'?'Sun':k==='cloud-a'?'white cloud':k);
+      if (o) {
+        if (k==='rain'||k==='snow') o.node.style.height=percent(o.h,1024);
+        o.node.dataset.key=k;
+        o.node.append(button);
+        Object.assign(button.style,{left:percent(o.w/2+lean,o.w),top:'50%',width:'100%',height:'100%'});
+      } else {
+        Object.assign(button.style,position({house:[605,768,118,122],mountain:[338,454,500,362],cliff:[1008,715,265,135]}[k]));
+        l.sheet.append(button);
+        trace(fixed[k],k,outlines[k]);
+      }
+      if (!q.choices.includes(k)) continue;
+      const cut=o?`<rect x="${o.x+lean-o.w/2}" y="${o.y-o.h/2}" width="${o.w}" height="${o.h}" rx="${o.w*.25}"/>`:`<path d="${outlines[k]}"/>`;
+      windowAt(l,cut);
+    }
+    if (precip==='snow') {
+      const {hill,forest,island,lake}=Land.paths;
+      const ground={
+        far:hill.slice(Land.front.length,hill.indexOf('M701')),
+        mountain:outlines.mountain,front:Land.front,
+        middle:'M0 612Q200 590 360 630Q474 639 482 669C492 708 626 688 656 730C690 795 818 754 870 808L840 860 490 823 0 810Z'+
+          lake+hill.slice(hill.indexOf('M701'))+forest+island+
+          'M360 630L870 635 701 718C674 668 622 689 524 667Q502 659 501 650Q491 628 360 630Z'
+      };
+      for (const [key,path] of Object.entries(ground)) {
+        trace(key,'snow',path);
+        windowAt(layers[key],`<path d="${path}" fill-rule="evenodd"/>`);
+      }
+    }
+    $('windows').innerHTML=holes.join('');
+    q.targets=keys;
+  }
+  function paperMark(k,state) {
+    const root=$('paper');
+    const btn=root.querySelector('button[data-key="'+k+'"]');
+    if (!btn) return;
+    btn.classList.remove('is-hint');btn.classList.add(state);
+    if (state==='is-off') {
+      btn.disabled=true;
+      btn.closest('.piece')?.classList.add('missed');
+      root.querySelectorAll('path[data-key="'+k+'"]').forEach(p=>p.classList.add('missed'));
+    }
+  }
+  return { paperMark, paperTargets, add, svg, art, img, disc, outlines, views, position, get boxes() { return boxes; }, view, paint, targets, mark, tag, part, slide, fadeWind, tray, destination, reward };
 })();

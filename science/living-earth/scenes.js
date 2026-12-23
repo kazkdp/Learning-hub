@@ -12,80 +12,53 @@ async function scene(s, q, { side, answer, make, pin, lift }) {
   if (q.stage > 12) return Field.scene(s,q,beat,lift);
   if (q.stage > 6) return YearScenes.run(s,q,beat,lift);
   if (q.stage > 3) return reception(s,q,beat,lift);
-  const paint = Earth.paint, slide = Earth.slide, tag = Earth.tag;
+  const M=Motion, tag=M.tag;
+  const weather=type=>M.travel({place:'world',weather:type},true);
+  await weather('still');
   if (q.stage === 1) {
     await beat('This is a world made of paper.');
-    paint('sunny');
-    await beat('This is the Sun.', 3100, async () => { await slide('sun'); tag('sun'); });
-    tag();
+    await beat('This is the Sun.', 3100, async () => { await weather('sunny'); tag('sun'); });
+    M.clearTags();
     await beat('It is sunny.');
-    paint('sun-cloud');
-    await beat('This is a cloud.', 3200, async () => { await slide('cloud'); tag('cloud'); });
-    paint('sun-rain');
+    await beat('This is a cloud.', 3200, async () => { await weather('sun-cloud'); tag('cloud'); });
+    M.fall('rain');
     tag('rain');
     await beat('This is rain.');
-    tag();
-    const cloud = Earth.part('cloud');
-    if (!Paper.calm()) cloud.animate([{top:cloud.style.top},{top:'16.5%'}], {duration:1050,fill:'forwards'});
+    M.clearTags();
+    M.move(M.pieces.cloud,700,169);
     await beat('The rain falls from the cloud.', 3800);
-    paint('sun-cloud');
-    await s.wait(1300);
-    s.bead();
-    await beat('I tap the cloud.', 2400, () => s.tap(Earth.part('cloud')));
-    paint('sun-rain');
-    await beat('Now it rains.', 3000);
-    paint('sun-cloud');
+    await beat('I catch the cloud.',2600,()=>Hands.demoCatch(s));
+    await beat('I take it to the tree.',3300,()=>Hands.demoCarry(s));
+    await beat('Now it rains.',3000);
   } else if (q.stage === 2) {
-    await beat('Everything is still.', 3450);
-    await slide('wind');
-    Earth.fadeWind();
-    await s.wait(600);
-    paint('still', {wind:['tree']});
-    await beat('Now it is windy.', 3400);
+    await beat('Everything is still.',3450);
+    await beat('I swipe. Now it is windy.',3950,()=>Hands.demoSwipe(s));
     tag('tree');
-    await beat('The wind moves the tree.', 3700);
-    paint('still', {wind:['tree','washing']});
+    await beat('The wind moves the tree.',3700);
     tag('tree','washing');
-    await beat('It moves the washing.', 3650);
-    paint('windy');
+    await beat('It moves the washing.',3650);
     tag('tree','washing','boat');
-    await beat('It moves the boat.', 3650);
-    paint(); tag();
-    await beat('Now everything is still.', 3750);
-    paint('overcast');
-    await slide('cloud-a');
-    paint('snowy');
-    tag('snow');
-    await beat('This is snow.', 4100);
-    await beat('Snow is white. Snow is cold.', 4300);
-    tag();
-    Earth.part('snow').remove();
-    await slide('cloud-a', true);
-    paint();
+    await beat('It moves the boat.',3650);
+    M.gust(false); M.clearTags();
+    await beat('Now everything is still.',3750);
+    await beat('This is snow.',4100,async()=>{ await weather('snowy');tag('snow'); });
+    await beat('Snow is white. Snow is cold.',4300);
+    M.clearTags();
+    await weather('still');
     side(q);
-    await beat('I want to make it snow.', 3400);
-    await beat('I put the snow cloud in the sky.', 4000, async () => {
-      await s.go(answer('snow'), {low:.5});
-      await make('snow', null, s);
+    await beat('I want to make it snow.',3400);
+    await beat('I put the snow cloud in the sky.',4000,async()=>{
+      await s.go(answer('snow'),{low:.5});
+      await make('snow',null,s);
     });
-    await beat('Now it snows.', 3000);
+    await beat('Now it snows.',3000);
   } else {
     for (const word of ['sunny','cloudy','rainy','windy','snowy']) {
-      if (word === 'cloudy') await slide('sun', true);
-      if (word === 'rainy') await Promise.all([slide('cloud-a', true), slide('cloud-b', true)]);
-      if (word === 'windy') { Earth.part('rain').remove(); await slide('cloud', true); }
-      if (word === 'snowy') {
-        paint('overcast');
-        await slide('cloud-a');
-      }
-      paint(word);
+      await weather(word);
       $('answers').innerHTML = `<div class="pp-card">${word}</div>`;
-      await beat('It is ' + word + '.', 4050, () => {
-        if (word === 'sunny') return slide('sun');
-        if (word === 'cloudy') return Promise.all(['cloud-a','cloud','cloud-b'].map(key => slide(key)));
-      });
+      await beat('It is ' + word + '.',4050);
     }
-    paint('rainy');
+    await weather('rainy');
     side(q);
     await beat('Drops are falling.', 3850);
     await beat('I pick rainy.', 3700, async () => { await s.tap(answer('rainy')); await pin('rainy'); });

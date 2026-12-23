@@ -23,9 +23,9 @@
     });
     return Promise.all([spoken, wait(minimum)]);
   }
-
   function clear() {
     round++;
+    Hands.stop(); Motion.reset();
     current = null;
     $('line').textContent = '';
     reading++;
@@ -69,7 +69,7 @@
       card(`<h2>${title}</h2><p>Shall we keep going?</p>
         <button class="pp-key" id="home">🏠 Home</button><button class="pp-key is-lead" id="next">Next</button>`);
       $('home').onclick = () => location.href = '../index.html';
-      $('next').onclick = () => { if (end) { ladder.newSitting(); Field.newSitting(); } next(); };
+      $('next').onclick = () => { if (end) { ladder.newSitting(); Hands.newSitting(); } next(); };
       if (end) Field.offers($('card'), ladder, openGame, true);
       return;
     }
@@ -117,7 +117,7 @@
   const effects = { sun:'sunny', rain:'rainy', snow:'snowy', wind:'windy' };
   async function make(key, copy, hand) {
     const btn = answer(key), token = btn.firstChild;
-    const target = Earth.destination(key);
+    const target = Motion.destination(key,current?.q || {place:'world'});
     copy ||= lift(token);
     btn.style.visibility = 'hidden';
     if (hand && Paper.calm()) {
@@ -134,17 +134,18 @@
     }
     if (!copy.isConnected) return;
     copy.remove();
-    Earth.paint(effects[key], { alternate:current?.q.alternate });
+    await Motion.travel({place:Motion.place,weather:effects[key],placed:true,alternate:current?.q.alternate},true);
   }
   async function returnPiece(key) {
     const btn = answer(key);
-    const target = Earth.destination(key);
+    const target = current.q.stage<=3 ? Motion.destination(key,current.q) : Earth.destination(key);
     const copy = lift(btn.firstChild);
     const r = target.getBoundingClientRect();
     copy.style.visibility = 'visible';
     copy.style.left = r.left + (r.width - copy.offsetWidth)/2 + 'px';
     copy.style.top = r.top + (r.height - copy.offsetHeight)/2 + 'px';
-    Earth.paint('still', { alternate:current.q.alternate, instant:true });
+    if (current.q.stage<=3) await Motion.travel({place:Motion.place,weather:'still'},true);
+    else Earth.paint('still', { alternate:current.q.alternate, instant:true });
     await Paper.glide(copy, btn.firstChild);
     copy.remove();
     btn.style.visibility = '';
@@ -167,6 +168,8 @@
       set() {
         $('cover').hidden = true;
         $('hear').hidden = true;
+        if (n<=3) return Motion.prepare();
+        Motion.hide();
         Earth.view(n === 15 ? 'world' : q.place, true);
         Earth.paint('still', { instant:true });
         if (n > 12) Field.prepare(q);
@@ -184,16 +187,17 @@
   async function play(plan, example = false, fixed = false) {
     const token = round;
     const q = Weather.question(plan, fixed, example);
-    Earth.paint('still', { instant:true });
-    await Earth.view(q.place);
-    if (token !== round) return;
-    if (q.stage > 12) Field.draw(q);
-    else if (q.stage > 3) Boards.draw(q);
-    else {
-      const finding = q.kind === 'find';
-      Earth.paint(q.weather, { alternate:q.alternate, bright:finding && q.step < 2 ? q.choices : null });
-      if (finding) Earth.targets(q);
+    if (q.stage<=3) {
+      await Motion.travel(q);
+      if (token !== round) return;
       side(q);
+    } else {
+      Earth.paint('still', { instant:true });
+      await Earth.view(q.place,!$('paper').hidden);
+      if (token !== round) return;
+      if (q.stage > 12) Field.draw(q);
+      else Boards.draw(q);
+      await Motion.hide(true);
     }
     if (example) await wait(1100); // curtains
     if (token !== round) return;
@@ -201,6 +205,7 @@
     main.dataset.question = example ? 'example' : q.id;
     main.dataset.place = q.place;
     main.inert = false;
+    if (q.movement) return Hands.run(q.movement,current,{say,wait,feedback,finish});
     guard.startItem();
     read();
     if (bias) pulse();
@@ -236,7 +241,8 @@
     }
   }
   $('hear').onclick = () => {
-    if (!current || current.busy) return;
+    if (current?.busy) return Hands.repeat();
+    if (!current) return;
     armIdle();
     read(true);
   };
@@ -245,7 +251,7 @@
     return say(text, duration);
   }
   function mark(q, key, state) {
-    if (q.kind === 'find') Earth.mark(key, state);
+    if (q.kind === 'find') (q.stage<=3?Motion:Earth).mark(key, state);
     else {
       const btn = Boards.button(key);
       btn.classList.remove('is-hint');
@@ -258,6 +264,7 @@
     const g = guard.finishItem(right);
     bias = g.positionBias;
     if (q.example) return;
+    Hands.scored();
     const stage = ladder.S(plan.stage);
     const meta = { stageId:stage.id, band:stage.band, step:q.step, prompt:q.line,
       support:item.prompted ? 'prompted' : 'none', ms:g.ms, impulsive:g.impulsive, hints:g.hints };
@@ -296,7 +303,7 @@
         await returnPiece(key);
         if (current !== item) return;
       } else if (!Paper.calm()) {
-        const el = answer(key) || Earth.part(key);
+        const el = answer(key) || Motion.pieces[key]?.node;
         el?.animate([{rotate:'0deg'},{rotate:'-4deg'},{rotate:'3deg'},{rotate:'0deg'}], 330);
       }
       mark(q, key, 'is-off');
@@ -308,7 +315,7 @@
         mark(q, target, 'is-hint');
       }
       const choices = q.kind === 'find' && q.step === 2
-        ? Array.from($('layers').querySelectorAll('button'), b => b.dataset.key) : q.choices;
+        ? q.targets : q.choices;
       const exhausted = choices.every(k => q.right.includes(k) || missed.has(k));
       if (!exhausted && missed.size < 4) {
         item.busy = false;
@@ -327,10 +334,12 @@
     }
     if (q.kind === 'make') await make(key, copy);
     else if (q.kind === 'word') await pin(key);
-    else if (right) Earth.reward(key);
+    else if (right) Motion.reward(key);
     if (current !== item) return;
     await feedback(right ? q.yes : q.shown, q.kind === 'make' || q.example && q.stage === 1 ? 3000 : 2050);
     if (current !== item) return;
+    const movement=Hands.due(item);
+    if (movement) return Hands.run(movement,item,{say,wait,feedback,finish});
     finish(item);
   }
   function finish(item) {
@@ -352,13 +361,13 @@
     }
     next();
   }
-
   const resetDrag = controls(main, () => current, choose, lift);
 
   function openGame(game) {
     panel.close();
     show.stop();
     clear();
+    Motion.hide();
     Earth.view(game.place || 'world',true);
     Earth.paint('still',{instant:true});
     const q = game.start();
@@ -376,14 +385,14 @@
     say(line);
     $('home').onclick = () => location.href = '../index.html';
     $('next').onclick = () => {
-      if (ladder.sitting() >= ladder.RULES.sitting) { ladder.newSitting(); Field.newSitting(); }
+      if (ladder.sitting() >= ladder.RULES.sitting) { ladder.newSitting(); Hands.newSitting(); }
       next();
     };
   }
   const panel = setupPanel({
     ladder, show, warmups, voiceOn, openGame, next, demonstrate,
-    pause:() => clearTimeout(idle),
-    resume() { if (current && !current.busy) armIdle(); }
+    pause() { clearTimeout(idle); Hands.pause(); },
+    resume() { Hands.resume(); if (current && !current.busy) armIdle(); }
   });
   $('stageLine').textContent = ladder.label();
   if (ladder.state.seen.length) next();

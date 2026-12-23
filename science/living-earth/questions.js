@@ -34,7 +34,7 @@ const Weather = (() => {
     others: others.split(' '), tip, shown: 'It is ' + answer + '.', yes: 'Yes! It is ' + answer + '.'
   }));
   const examples = [
-    { ...first[1], line: 'Tap the cloud. Make it rain.', yes: 'Yes! It is raining.' },
+    { ...first[1], line: 'Catch the cloud.', movement:'carry', yes: 'Yes! It is raining.' },
     { ...make[2], choices: ['sun', 'snow'] },
     { ...words[2], choices: ['rainy', 'sunny'] }
   ];
