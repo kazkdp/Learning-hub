@@ -8,10 +8,12 @@ For the AI that builds this app (Kas has chosen ChatGPT). Claude wrote this scri
 
 Finish one phase, check it, commit, push, and go straight on to the next. Each phase must work by itself, so Claude can publish it even if the next one isn't done. **Build exactly this and no more.** If something can't work, say so in your reply.
 
+**Read `SCRIPT-MOVEMENT.md` too.** It says how the world moves, and which hand movement goes in which of these stages. Where the two disagree about movement, that one wins.
+
 ## 1. The job
 
 - Change only `science/living-earth.html` and files inside `science/living-earth/`.
-- **Stages 1 to 12 have been checked. Don't change them.** Claude has moved every stage into one plain list, `stages.js`. Add the new stages there, in order, with the ids below. Their questions go in new files, one or two for each phase, so no file grows past about 400 lines.
+- **Stages 1 to 12 have been checked. Don't change them here** (`SCRIPT-MOVEMENT.md` changes how they move). Claude has moved every stage into one plain list, `stages.js`. Add the new stages there, in order, with the ids below. Their questions go in new files, one or two for each phase, so no file grows past about 400 lines.
 - `sidetrackable: true` on every new stage. `noJump: true` where written. Stages 13 to 24 are `band: 'y2'`, stages 25 to 32 `band: 'y3'`.
 - Take the number of beads from the number of lines in each scene.
 - Load the pictures of a stage when that stage is near, not all at the start.

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Living Earth: new movement</title>
+<meta name="claude:search" content="A short playable demo of a paper pop-up world. The player opens the book, catches a drifting cloud, carries it to a tree, swipes to make wind and pulls the Sun up out of the sea. Paper cut-out layers move with depth and pieces come out of the picture frame.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@500;600&display=swap');
+:root{color-scheme:light}*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:#eef0e6 radial-gradient(#dfe3d4 1px,transparent 1.4px) 0 0/7px 7px;color:#1c3550;font:600 22px/1.3 Lexend,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#room{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:min(4vh,28px)}
+#stage{position:relative;width:min(94vw,calc((100dvh - 150px)*1.5),1150px);aspect-ratio:3/2}
+#frame,#out{position:absolute;inset:0}
+#frame{overflow:hidden;border-radius:14px;background:#d8dccb;box-shadow:inset 0 2px 8px #4a3b2a66}
+#frame::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 3px 9px #3d301f77;pointer-events:none}
+#out{pointer-events:none;z-index:5}
+.fold,.layer{position:absolute;inset:0}.fold{transform-origin:50% 100%}
+.layer img{position:absolute;width:100%;height:100%;display:block}
+.layer{transform-origin:0 0;will-change:transform}
+.p{position:absolute;left:0;top:0;will-change:transform;transform-origin:50% 50%;filter:drop-shadow(2px 4px 3px #46321f66)}
+.p img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.out{filter:drop-shadow(12px 26px 16px #3a2a1a66)}
+#dusk{position:absolute;inset:0;background:#46548c;mix-blend-mode:multiply;opacity:0}
+#glow{position:absolute;left:0;top:0;width:60%;aspect-ratio:1;background:radial-gradient(#ffb347 0,#ff8a3a88 22%,#0000 66%);mix-blend-mode:screen;opacity:0}
+#card{min-height:74px;padding:14px 26px;border-radius:9px;background:#b3d0e4;box-shadow:inset 0 1.5px #fff8,0 3px #86abc6,4px 10px 16px #4a3b2a33;display:grid;place-items:center;text-align:center;transform-origin:50% 0;max-width:94vw}
+#card.flip{animation:flip .55s cubic-bezier(.3,1.5,.6,1)}
+@keyframes flip{from{transform:perspective(500px) rotateX(-95deg)}}
+@media (max-height:520px) and (orientation:landscape){#room{grid-template-columns:auto minmax(150px,27vw);gap:20px;align-items:center}#card{order:2;padding:12px 14px;font-size:20px}#stage{width:min(66vw,calc((100dvh - 34px)*1.5))}}
+button{font:inherit;color:inherit;border:0;border-radius:10px;min-height:60px;padding:0 34px;background:#f6e3c2;box-shadow:inset 0 1.5px #fff9,0 5px #d8bd90,4px 12px 14px #4a3b2a44;cursor:pointer}
+button:active{transform:translateY(4px)}
+</style></head><body>
+<div id="room"><div id="card"><button id="go">Open the book</button></div><div id="stage"><div id="frame"></div><div id="out"></div></div></div>
+<script>{
+const A=/*ART*/{};
+const $=i=>document.getElementById(i),frame=$('frame'),out=$('out'),stage=$('stage'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const W=1536,H=1024;let U=1;const fit=()=>U=stage.clientWidth/W;new ResizeObserver(fit).observe(stage);fit();
+// ---- springs: everything glides to where it should be; nothing is ever put there
+const spring=(o,k,to,s,d,dt)=>{const v='v'+k;o[v]=(o[v]||0)+((to-o[k])*s-(o[v]||0)*d)*dt;o[k]+=o[v]*dt};
+const cam={x:768,y:512,z:1,tx:768,ty:512,tz:1,s:9,d:6};
+const look=(x,y,z,s=9)=>{const mx=W/2/z,my=H/2/z;cam.tx=Math.max(mx,Math.min(W-mx,x));cam.ty=Math.max(my,Math.min(H-my,y));cam.tz=z;cam.s=s;cam.d=2*Math.sqrt(s)*.95};
+const px=p=>1+(cam.z-1)*p;                       // nearer paper grows more
+const proj=(x,y,p)=>{const k=px(p);return[(W/2+(x-cam.x)*k-(cam.x-768)*0+ (cam.x-768)*0)*U,(H/2+(y-cam.y)*k)*U,k*U]};
+const unproj=(X,Y,p=1)=>{const k=px(p);return[(X/U-W/2)/k+cam.x,(Y/U-H/2)/k+cam.y]};
+// ---- paper layers
+const layers=[];
+function layer(name,p){const f=document.createElement('div');f.className='fold';const l=document.createElement('div');l.className='layer';if(A[name])l.innerHTML=`<img alt="" src="${A[name]}">`;f.append(l);frame.append(f);const o={f,l,p,a:calm?0:-96,va:0,on:false};layers.push(o);return o}
+const L={sky:layer('sky',.55),sun:layer('',.55),far:layer('far',.8),mount:layer('mount',.9),mid:layer('mid',1),front:layer('front',1.14),air:layer('',1.05)};
+L.sky.a=0;Object.assign(L.sky.l.firstChild.style,{left:'-25%',top:'-32%',width:'150%',height:'150%'});
+L.far.l.insertAdjacentHTML('beforeend',`<img alt="" src="${A.far}" style="left:-99.7%;transform:scaleX(-1)">`);
+const dusk=document.createElement('div');dusk.id='dusk';frame.append(dusk);const glow=document.createElement('div');glow.id='glow';frame.append(glow);
+// ---- loose pieces: x,y are in the world; `lift` brings a piece out of the picture
+const pieces=[];
+function piece(img,x,y,w,h,where,p,more={}){const e=document.createElement('div');e.className='p';e.innerHTML=[].concat(img).map(i=>`<img alt="" src="${A[i]}">`).join('');where.append(e);
+ const o={e,x,y,w,h,p,r:0,vr:0,tr:0,sc:1,vsc:0,tsc:1,sq:0,vsq:0,lift:0,tl:0,vlift:0,sway:0,home:where,ox:50,oy:50,op:1,...more};pieces.push(o);return o}
+const inAir=(o,on)=>{const to=on?out:o.home;if(o.e.parentNode!==to){to.append(o.e);o.e.classList.toggle('out',on)}};
+const tree=piece('tree',405,667,256,190,L.front.f,1.14,{ox:30,oy:100,sc:0,tsc:0});
+const wash=piece('washing',475,758,120,84,L.front.f,1.14,{oy:100,sc:0,tsc:0});
+const boat=piece('boat',1370,742,165,143,L.mid.f,1,{oy:92,sc:0,tsc:0});
+const cloud=piece('cloud',-330,190,330,185,L.air.f,1.05,{grab:210});
+const sun=piece(['rays','sun'],1120,640,230,230,L.sun.f,.55,{grab:190,op:0});sun.e.lastChild.style.inset='16%';sun.e.lastChild.style.width=sun.e.lastChild.style.height='68%';
+const flowers=[[255,792],[300,806],[352,812],[398,800],[235,818],[440,816]].map(([x,y],i)=>piece('blossom',x,y,46,40,L.front.f,1.14,{sc:0,tsc:0,oy:100,r:i*17-40}));
+const drops=Array.from({length:30},()=>piece('drop',0,-200,20,30,L.air.f,1.05,{op:0,dead:true}));
+const leaves=Array.from({length:9},()=>piece('leaf',-200,-200,52,48,L.air.f,1.2,{op:0,dead:true}));
+for(const o of[...drops,...leaves])o.e.style.filter='none';let rain=false,wind=0,twind=0,night=0,tnight=0,rays=0,turn=0,t=0,held=null,step='shut',on=false,idle=0;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+// ---- sound and voice
+let ac;const noise=(f,d,v)=>{try{ac=ac||new AudioContext();const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=f;g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(v,ac.currentTime+d*.3);g.gain.linearRampToValueAtTime(0,ac.currentTime+d);s.connect(q).connect(g).connect(ac.destination);s.start()}catch{}};
+function say(text){const c=$('card');c.textContent=text;c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip');try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch{}}
+// ---- the frame-by-frame world
+let last=performance.now();
+function tick(now){const dt=Math.min(.033,(now-last)/1000);last=now;t+=dt;
+ for(let n=0;n<2;n++){const h=dt/2;
+  if(calm){cam.x=cam.tx;cam.y=cam.ty;cam.z=cam.tz}else{spring(cam,'x',cam.tx,cam.s,cam.d,h);spring(cam,'y',cam.ty,cam.s,cam.d,h);spring(cam,'z',cam.tz,cam.s,cam.d,h)}
+  for(const l of layers)if(l.on)spring(l,'a',0,42,6.5,h);
+  for(const o of pieces){if(o.dead)continue;spring(o,'sc',o.tsc,95,11,h);spring(o,'sq',0,230,9,h);spring(o,'lift',o.tl,60,10,h);spring(o,'r',o.tr,60,5.5,h);
+   if(o.tx!=null){spring(o,'x',o.tx,o.k||26,o.k?2*Math.sqrt(o.k)*.85:8.5,h);spring(o,'y',o.ty,o.k||26,o.k?2*Math.sqrt(o.k)*.85:8.5,h)}}}
+ wind+=(twind-wind)*dt*2.4;night+=(tnight-night)*dt*2.2;turn+=rays*dt;dusk.style.opacity=night;
+ behave(dt);
+ for(const l of layers){const[a,b,k]=proj(0,0,l.p);l.l.style.transform=`translate3d(${a}px,${b}px,0) scale(${k/U})`;l.f.style.transform=Math.abs(l.a)>.05?`perspective(${1500*U}px) rotateX(${l.a}deg)`:''}
+ const s=Math.sin(t*2.1);tree.r=wind*(17+5*Math.sin(t*5))+s*.7;wash.skew=wind*(24+10*Math.sin(t*8));if(!boat.sail)boat.tr=wind*(13+3*Math.sin(t*3));boat.bob=Math.sin(t*1.6)*4;
+ for(const d of drops)fall(d,dt);for(const l of leaves)blow(l,dt);
+ for(const o of pieces){const big=1+o.lift*.75;let[a,b,k]=proj(o.x,o.y+(o.bob||0),o.p);
+  // coming out of the picture: it drifts toward the middle of the page as it grows
+  const w=o.w*k,h=o.h*k;o.e.style.width=w+'px';o.e.style.height=h+'px';o.e.style.opacity=o.op;o.e.style.transformOrigin=o.ox+'% '+o.oy+'%';
+  o.e.style.transform=`translate3d(${a-w/2}px,${b-h/2-o.lift*26*U}px,0) rotate(${o.r}deg) skewX(${-(o.skew||0)}deg) scale(${Math.max(0,o.sc)*big*(1+o.sq)},${Math.max(0,o.sc)*big*(1-o.sq)})`}
+ {const[a,b]=proj(sun.x,sun.y,.55),g=frame.clientWidth*.3;glow.style.transform=`translate(${a-g}px,${b-g}px)`;glow.style.opacity=sun.op*night}
+ sun.e.firstChild.style.transform=`rotate(${turn}deg)`;
+ requestAnimationFrame(tick)}
+let nd=0;
+function fall(d,dt){if(d.dead){d.op=0;if(!rain)return;nd-=dt;if(nd>0)return;nd=.045;d.dead=false;d.x=cloud.x+(Math.random()-.5)*210;d.y=cloud.y+50;d.v=160;d.end=770+Math.random()*60;d.sc=1;d.sq=0;d.op=1;return}
+ d.v+=900*dt;d.y+=d.v*dt;if(d.y>d.end){d.sq+=dt*9;d.op-=dt*7;d.y=d.end;if(d.op<=0)d.dead=true}}
+let nl=0;
+function blow(l,dt){if(l.dead){l.op=0;if(twind<.5)return;nl-=dt;if(nl>0)return;nl=.24;l.dead=false;l.x=tree.x-30+Math.random()*60;l.y=600+Math.random()*60;l.v=300+Math.random()*240;l.u=-90-Math.random()*150;l.sc=.6;l.op=1;l.age=0;return}
+ l.age+=dt;l.x+=l.v*dt;l.y+=(l.u+Math.sin(l.age*5)*130)*dt;l.r+=210*dt;l.sc+=dt*.75;if(l.age>.45)inAir(l,true);if(l.age>2.1)l.op-=dt*2.2;if(l.op<=0){l.dead=true;inAir(l,false)}}
+// ---- what each moment does
+function behave(dt){idle+=dt;
+ if(step==='catch'&&!held){                         // the cloud wanders, slowly, and waits for him if he takes his time
+  const c=Math.min(1,Math.max(0,(14-idle)/3));cloud.wander=(cloud.wander||0)+dt*.42*c;cloud.tx=700-Math.cos(cloud.wander)*400;cloud.ty=215+Math.sin(cloud.wander*2.3)*46;cloud.k=5}
+ if(step==='carry'){look(held?cloud.x*.55+330*.45:430,540,1.34,5);if(!held){cloud.k=9}
+  if(Math.hypot(cloud.x-335,cloud.y-420)<150&&!cloud.done)water()}
+ if(step==='pull'&&!held&&!sun.done){sun.k=12;sun.tx=1120;sun.ty=548+Math.sin(t*2)*9}
+}
+async function open(){on=true;step='opening';noise(700,.5,.12);say('A paper world');sun.op=0;
+ for(const l of [L.sun,L.far,L.mount,L.mid,L.front,L.air]){l.on=true;l.a=calm?0:-96;if(l.l.innerHTML){noise(500+Math.random()*500,.22,.12);await wait(calm?0:210)}}
+ await wait(500);tree.tsc=1;await wait(160);wash.tsc=1;await wait(160);boat.tsc=1;await wait(700);
+ cloud.x=-330;cloud.tx=300;cloud.ty=200;cloud.wander=0;idle=0;step='catch';look(768,470,1.06,3);say('Catch the cloud.')}
+async function caught(){step='wow';cloud.sq=.3;cloud.tl=1;inAir(cloud,true);noise(300,.4,.16);cloud.done=false;say('You caught it!');await wait(1500);step='carry';say('Take the cloud to the tree.')}
+async function water(){cloud.done=true;held=null;step='rain';inAir(cloud,false);cloud.tl=0;cloud.k=14;cloud.tx=335;cloud.ty=400;look(380,560,1.5,5);await wait(700);rain=true;noise(2400,3.4,.05);say('It rains on the tree.');
+ for(const f of flowers){await wait(430);f.tsc=1;tree.sq=-.05}await wait(900);rain=false;await wait(900);step='wind';look(420,520,1.3,4);say('Swipe to blow the cloud away.')}
+async function gust(){step='gusting';twind=1;noise(420,3.6,.22);say('Now it is windy.');cloud.k=null;cloud.tr=8;await wait(350);
+ // the view travels with the cloud: that IS the move to the next place
+ look(1090,545,1.36,1.5);cloud.k=.9;cloud.tx=2150;cloud.ty=250;setTimeout(()=>{inAir(cloud,true);cloud.tl=.5},900);
+ await wait(1500);boat.sail=true;boat.tr=15;await wait(1700);twind=0;await wait(900);boat.sail=false;tnight=.8;say('The Sun goes down.');cloud.op=0;await wait(1900);
+ sun.x=1120;sun.y=760;sun.tx=1120;sun.ty=560;sun.op=1;sun.done=false;step='pull';idle=0;look(1100,500,1.3,3);say('Pull the Sun up.')}
+async function risen(){sun.done=true;held=null;step='up';sun.k=7;sun.tx=1010;sun.ty=215;tnight=0;look(900,430,1.12,3);await wait(700);inAir(sun,true);sun.tl=1;rays=150;noise(900,.8,.1);say('The Sun is up!');await wait(2300);sun.tl=0;rays=14;await wait(500);inAir(sun,false);look(768,512,1,2);await wait(1500);
+ $('card').innerHTML='<button id="again">Play it again</button>';$('again').onclick=async()=>{noise(500,.5,.14);for(const o of[tree,wash,boat,...flowers])o.tsc=0;sun.ty=760;rays=0;tnight=0;await wait(500);cloud.op=1;cloud.tl=0;cloud.tr=0;cloud.k=null;inAir(cloud,false);cloud.x=cloud.tx=-330;cloud.y=cloud.ty=200;for(const l of layers)if(l!==L.sky){l.on=false;l.a=calm?0:-96;l.va=0}sun.op=0;open()}}
+// ---- fingers
+let start=null;const at=e=>{const r=stage.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const near=(o,X,Y)=>{const[a,b,k]=proj(o.x,o.y,o.p);return Math.hypot(X-a,Y-b)<Math.max(56,o.grab*k*.8)};
+addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;idle=0;const[X,Y]=at(e);start=[X,Y,performance.now()];
+ if(step==='catch'&&near(cloud,X,Y)){held=cloud;caught()}else if(step==='carry'){held=cloud}else if(step==='pull'&&near(sun,X,Y))held=sun});
+addEventListener('pointermove',e=>{if(!start)return;const[X,Y]=at(e);
+ if(held===cloud&&(step==='carry'||step==='wow')){const[x,y]=unproj(X,Y,1.05);cloud.k=70;cloud.tx=x;cloud.ty=Math.min(560,y)}
+ if(held===sun&&step==='pull'){const[x,y]=unproj(X,Y,.55);sun.k=80;sun.tx=1120+(x-1120)*.25;sun.ty=Math.max(200,Math.min(580,y));tnight=.8*Math.max(0,Math.min(1,(sun.ty-300)/260));if(sun.ty<330)risen()}
+ if(step==='wind'&&X-start[0]>stage.clientWidth*.13)gust()});
+addEventListener('pointerup',e=>{if(!start)return;const[X,Y]=at(e),tap=Math.hypot(X-start[0],Y-start[1])<12;start=null;held=null;
+ // a tap does everything a drag does
+ if(tap&&step==='carry'){cloud.k=6;cloud.tx=335;cloud.ty=410}else if(tap&&step==='wind')gust();else if(tap&&step==='pull'&&near(sun,X,Y))risen()});
+addEventListener('pointercancel',()=>{start=held=null});
+$('go').onclick=()=>open();window.demo={get step(){return step},proj,cloud,sun};
+requestAnimationFrame(tick)}</script></body></html>
