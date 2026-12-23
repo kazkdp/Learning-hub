@@ -52,9 +52,10 @@ const Weather = (() => {
   const moving = { world: ['tree', 'washing', 'boat'], hill: ['tree', 'washing'], sea: ['boat'] };
   let history = [], counts = {}, turn = 0;
   const keep = {
-    save: () => ({ weather: { history, counts, turn } }),
+    save: () => ({ weather: { history, counts, turn }, worlds:Worlds.save() }),
     load(data) {
       // A partial weather record must not prevent the ladder resuming a valid save.
+      Worlds.load(data.worlds);
       const saved = data.weather || {};
       history = Array.isArray(saved.history)
         ? saved.history.filter(h => h && typeof h === 'object').slice(-4) : [];
@@ -62,7 +63,7 @@ const Weather = (() => {
       counts = Object.fromEntries(Object.entries(saved.counts || {}).filter(([,n]) => valid(n)));
       turn = valid(saved.turn) ? saved.turn : 0;
     },
-    reset() { history = []; counts = {}; turn = 0; }
+    reset() { Worlds.load(); history = []; counts = {}; turn = 0; }
   };
   function locations(task, stage, step) {
     // Keep the tree in view for the windy word's tip, and the whole house
@@ -107,7 +108,7 @@ const Weather = (() => {
       const q = (stage > 12 ? Field : Lessons).question(stage, step, fixed, example, history, counts, shuffle);
       if (!example) {
         const { id, place, answer, kind } = q;
-        history = [...history.slice(-3), { id, place, answer, kind, slot:q.choices.indexOf(answer) }];
+        history = [...history.slice(-3), { id, place, answer, kind, flip:q.flip, slot:q.choices.indexOf(answer) }];
         counts[id] = (counts[id] || 0) + 1;
       }
       return q;

@@ -163,7 +163,7 @@
       if (token !== round) return;
     }
     show.run({
-      again, parts:stage.parts,
+      again, parts:stage.parts+Number(Worlds.first(q.place)),
       set() {
         $('cover').hidden = true;
         $('hear').hidden = true;
@@ -182,7 +182,8 @@
     const token = round;
     const q = Weather.question(plan, fixed, example);
     Motion.loadStage(q.stage);
-    await Motion.travel(q.stage<=3?q:q.stage<=12?Seasons.plan(q):Field.view(q));
+    if (q.stage>12) await Worlds.travel(q,Field.view(q),null,say);
+    else await Motion.travel(q.stage<=3?q:Seasons.plan(q));
     if (token !== round) return;
     if (q.stage<=3) side(q);
     else if (q.stage<=12) Boards.draw(q);

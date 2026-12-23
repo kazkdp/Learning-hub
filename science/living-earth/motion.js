@@ -397,6 +397,10 @@ const Motion = (() => {
     const settling=()=>goals.has(camera) || (!fast && Object.values(pieces).some(o=>goals.has(o)));
     while (id===epoch && settling()) await pause(20);
     if (id!==epoch) return;
+    if (!q.retain && Worlds.sheet()) {
+      await Worlds.home(q.place);
+      if (id!==epoch) return;
+    } else if (!q.retain) Worlds.remember(q.place);
     if ((q.kind==='find'||q.press) && !q.movement) {
       Earth.paperTargets(q,layers,pieces,precip,project);
       if (q.step<2 && !q.press && !q.solo) {

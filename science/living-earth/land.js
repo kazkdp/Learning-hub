@@ -19,9 +19,9 @@ const Land = (() => {
   add(14,'salty',2,'word','sea','Which water is salty?',
     "It is very big.","Yes! The sea is salty.",'river lake');
   add(14,'downhill',2,'word','river','Which water runs downhill?',
-    "It starts near the mountain.","Yes! A river runs downhill.",'lake sea');
+    "It is long, and it bends.","Yes! A river runs downhill.",'lake sea');
   add(14,'round',3,'word','lake','Which water has land all round it?',
-    "It is in the meadow.","Yes! A lake has land all round it.",'river sea');
+    "I could walk all the way round it.","Yes! A lake has land all round it.",'river sea');
   add(15,'beach',1,'find','beach','Tap the beach.',
     "It has sand.","Yes! The beach.",'island cliff sea');
   add(15,'cliff',1,'find','cliff','Tap the cliff.',
@@ -54,7 +54,7 @@ const Land = (() => {
   add(18,'view',2,'word','from above','Where are we looking from?','I can see the tops of things.','Yes! From above.','from');
   for (const [wrong,k,other,tip,article] of [
     ['sea','hill','river',tips.hill,'the'],['lake','forest','river','Look at the trees.','a'],
-    ['river','mountain','valley','Look at the highest land.','a'],['forest','lake','hill','Look at the water in the meadow.','a'],
+    ['river','mountain','valley','Look at the highest land.','a'],['forest','lake','hill','Look at the water with land all round it.','a'],
     ['mountain','sea','lake','Look at the biggest water.','a'],['beach','cliff','island','Look at the high, steep land.','a'],
     ['island','beach','cliff','Look at the sand.','an']
   ]) add(19,wrong,wrong==='sea'?0:['lake','river','forest'].includes(wrong)?1:2,'fix',k,
@@ -63,10 +63,17 @@ const Land = (() => {
 
   function vary(q,shuffle,count,counts) {
     const {stage,step,answer:k,example} = q;
-    if (stage===15 || coast.includes(k) && [16,19].includes(stage)) q.place='coast';
+    const pool=Worlds.words(q.place);
+    if (stage<=15 && q.kind==='find') {
+      const available=pool.filter(p=>p!==k && !(k==='valley' && p==='river'));
+      const preferred=available.filter(p=>q.others.includes(p));
+      const rest=available.filter(p=>!preferred.includes(p));
+      q.others=[...shuffle(preferred),...shuffle(rest)].slice(0,3);
+      if (k==='valley') q.right=['valley','river'];
+    }
     if (stage===16) {
       // All nine names can be asked for, with two, three or four cards in the tray.
-      q.choices=example?['river','forest']:[k,...shuffle(q.others).slice(0,step+1)];
+      q.choices=example?['river','forest']:[k,...shuffle(pool.filter(p=>p!==k)).slice(0,step+1)];
     }
     if (stage===17) {
       const missing = step===2 ? shuffle(pieces.filter(p=>p!==k)).slice(0,2) : [];
@@ -85,9 +92,11 @@ const Land = (() => {
       }
     }
     if (stage===19) {
-      const pool = q.place==='coast' ? [...coast,'sea'] : names.slice(0,6);
-      q.choices = example ? ['mountain','lake','hill'] :
-        [k,...shuffle(pool.filter(p=>p!==k)).slice(0,step+1)];
+      // Avoid two copies of the wrong name when there are spare places.
+      // The home coast needs all four places at the last step.
+      const other=shuffle(pool.filter(p=>p!==k && p!==q.wrong));
+      if (pool.includes(q.wrong)) other.push(q.wrong);
+      q.choices = example ? ['mountain','lake','hill'] : [k,...other.slice(0,step+1)];
       q.cards = example ? [k,q.other] : shuffle([k,q.other]);
     }
   }
@@ -119,45 +128,57 @@ const Land = (() => {
   const mapPins = {mountain:[300,204],house:[580,682],forest:[721,307],lake:[186,542],
     river:[594,509],sea:[1307,600],island:[1365,184]};
   function find(q) {
-    const top = q.stage===18, shapes = top ? above : paths;
+    const top = q.stage===18, map=Worlds.maps[q.place];
+    const shapes = top ? above : map?.paths || {...paths,hill:front};
     const keys = q.choices;
-    const coords = top ? mapPins : pins;
+    const coords = top ? mapPins : map?.pins || pins;
     const order=k=>k==='island'?2:['hill','valley','sea'].includes(k)?0:1;
     const path = k => `<path fill-rule="evenodd" d="${shapes[k]}" data-key="${k}"/>`;
     const mask = q.step===2 ? '' : `<defs><mask id="pale"><rect width="1536" height="1024" fill="white"/>${
       keys.map(k=>path(k).replace('data-key','fill="black" data-mask')).join('')}</mask></defs>
       <rect width="1536" height="1024" fill="var(--paper-page)" opacity=".68" mask="url(#pale)"/>`;
     desk.insertAdjacentHTML('beforeend',keys.map(k=>{
-      const [x,y]=top?coords[k]:Motion.project(...coords[k],k==='mountain'?.9:k==='hill'?1.14:1);
-      return spot(k,[x/15.36,y/10.24],'hit feature');
+      const [x,y]=top||map?Worlds.point(coords[k],q.flip):Motion.project(...coords[k],k==='mountain'?.9:k==='hill'?1.14:1);
+      return spot(k,[x/15.36,y/10.24],top?'hit feature':'hit feature outlined');
     }).join('')+
       Earth.svg(mask+keys.slice().sort((a,b)=>order(a)-order(b)).map(path).join('')));
+    if (q.flip) desk.lastChild.style.scale='-1 1';
     if (q.place==='coast') desk.lastChild.setAttribute('viewBox','696 464 840 560');
     if (q.slide) desk.lastChild.animate({opacity:[0,1]},500);
   }
-  const at = {mountain:[293,139],hill:[396,933],forest:[928,241],lake:[283,437],river:[754,434],sea:[1246,417],
-    valley:[824,357],cliff:[850,533],beach:[874,957],island:[1375,704]};
-  function tags(keys,empty,wrong,interactive=false) {
-    const near = keys.some(k=>coast.includes(k)), w = near ? 840 : 1536;
-    const size = Math.max(27*w/840,16*w/$('frame').clientWidth);
-    const positions = near ? {...at,sea:[1380,947]} : at;
-    const box = near ? '696 464 840 560' : '0 0 1536 1024';
+  const at={mountain:[262,97],hill:[765,102],forest:[768,310],lake:[258,105],
+    river:[762,307],sea:[1275,284]};
+  const nearAt={cliff:[1113,510],beach:[837,623],island:[1390,503],sea:[837,509]};
+  function tags(keys,empty,wrong,interactive=false,q=wrong||{}) {
+    const near=q.place==='coast', w=near?840:1536;
+    const map=Worlds.maps[q.place];
+    const size=Math.min(w/22,Math.max(27*w/840,16*w/$('frame').clientWidth));
+    const positions=map?.at || (near?nearAt:at);
+    const box=near?'696 464 840 560':'0 0 1536 1024';
+    // Up to four tags. Reserve distinct sky slots before mirroring the
+    // coordinates, so even an empty tag leaves its neighbours readable.
+    const used=[];
+    const free=([x,y])=>used.every(([a,b])=>Math.abs(a-x)>7*size || Math.abs(b-y)>2*size);
     desk.innerHTML = `<svg class="trace labels" viewBox="${box}">${keys.map(k=>{
-      const word = k===empty ? '' : wrong?.answer===k ? wrong.wrong : k;
-      const label = Paper.label({word,id:k,size,at:positions[k],pin:pins[k],state:word?'':'is-empty',
-        width:word?undefined:7*size});
+      const word=k===empty?'':wrong?.answer===k?wrong.wrong:k;
+      const pos=[positions[k],...Object.values(positions)].find(free);
+      used.push(pos);
+      const label=Paper.label({word,id:k,size,at:Worlds.point(pos,q.flip),
+        pin:Worlds.point((map?.pins||pins)[k],q.flip),state:word?'':'is-empty',width:word?undefined:7*size});
       return interactive ? label.replace('class="pp-tag"',`class="pp-tag" data-key="${k}" tabindex="0" role="button"`) : label;
     }).join('')}</svg>`;
+    const svg=desk.lastChild;
+    svg.prepend(...svg.querySelectorAll('.pp-thread'));
   }
   function label(q) {
     const k = q.answer;
     const list = q.tags || (q.example ? ['mountain','lake','sea','river'] :
-      [...found.filter(p=>p!==k && coast.includes(p)===coast.includes(k)).slice(-3),k]);
-    tags(list,k);
+      [...found.filter(p=>p!==k).slice(-3),k]);
+    tags(list,k,null,false,q);
     q.accept = async (key,copy,c) => {
       await Boards.carry(el(key).firstChild,desk.querySelector('.is-empty .pp-tag'),copy,null,c.lift);
       if (!c.active()) return;
-      tags(list);
+      tags(list,null,null,false,q);
       if (q.stage===16 && !found.includes(k)) found.push(k);
     };
   }
@@ -221,7 +242,7 @@ const Land = (() => {
     if (q.kind==='back') back(q);
     if (q.kind==='fix') fix(q);
   }
-  for (let i=13;i<=19;i++) Field.lessons[i]={vary,draw};
+  for (let i=13;i<=19;i++) Field.lessons[i]={vary,draw,choose:i===17||i===18?null:(...args)=>Worlds.choose(...args)};
   function sail(q,travelling) {
     const M=Motion, boat=M.pieces.boat;
     if (!q.puzzle) $('paper').classList.remove('puzzle');

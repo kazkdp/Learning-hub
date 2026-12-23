@@ -18,6 +18,9 @@ const Hands = (() => {
       q.stage===25&&q.kind!=='order'?'grass':q.id==='s29-next1'?'mud':
       q.stage===31&&q.id!=='s31-blocks'?'swing':
       q.stage===32&&q.kind!=='make'?'short':null;
+    // A mountain pull needs both pieces, and a river trip must reach the sea.
+    if (kind==='hill' && !['world','uplands'].includes(q.place) ||
+        kind==='river' && !['world','waters'].includes(q.place)) return false;
     if (kind) { last=count; total++; }
     return kind;
   }
@@ -186,6 +189,11 @@ const Hands = (() => {
     const {kind,q,demo}=t;
     $('pin').replaceChildren();
     if (kind==='tip') return Bird.handle();
+    if (Worlds.maps[q.place] && ['hill','mountain','river','coast'].includes(kind)) {
+      Field.desk.replaceChildren();
+      return kind==='hill'||kind==='mountain'?WorldHands.pop(kind,q,demo):WorldHands.follow(kind,q);
+    }
+    if (kind==='coast' && q.place==='world') await S.visit({place:'coast'});
     if (kind==='hill'||kind==='mountain') return Land.pop(kind);
     if (kind==='river'||kind==='coast') return Land.follow(kind);
     if (kind==='spin') return Places.spin();
