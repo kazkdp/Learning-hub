@@ -9,6 +9,7 @@ async function scene(s, q, { side, answer, make, pin, lift }) {
     await Promise.all([s.tell(text), s.wait(duration), motion?.()]);
     s.bead();
   }
+  if (q.stage > 12) return Field.scene(s,q,beat,lift);
   if (q.stage > 6) return YearScenes.run(s,q,beat,lift);
   if (q.stage > 3) return reception(s,q,beat,lift);
   const paint = Earth.paint, slide = Earth.slide, tag = Earth.tag;

@@ -2,7 +2,7 @@
 const Earth = (() => {
   const $ = id => document.getElementById(id);
   const world = $('world'), layers = $('layers'), labels = $('labels');
-  const views = { world: [0, 0, 1536], hill: [0, 170, 960], sea: [576, 190, 960] };
+  const views = { world: [0, 0, 1536], hill: [0, 170, 960], sea: [576, 190, 960], coast: [696, 464, 840] };
   const sky = {
     world: [[1330, 150], [700, 190]], alternate: [[560, 160], [1130, 190]],
     hill: [[806.4, 298], [537.6, 310.8]], sea: [[710.4, 318], [1152, 330.8]]
@@ -38,7 +38,7 @@ const Earth = (() => {
   $('winter').outerHTML = svg(`<defs><clipPath id="snowCut"><path clip-rule="evenodd" d="${outlines.snow}"/></clipPath></defs>
     <image id="winter" width="1536" height="1024" href="${art('world-snow')}" clip-path="url(#snowCut)"/>`);
   function locate(alternate) {
-    coords = sky[alternate && place === 'world' ? 'alternate' : place];
+    coords = sky[alternate && place === 'world' ? 'alternate' : place] || sky.world;
     boxes = {
       sun: [...coords[0], 190, 190], cloud: [...coords[1], 300, 168],
       'cloud-a': [...coords[1], 280, 163], wind: [...coords[1], 300, 166],

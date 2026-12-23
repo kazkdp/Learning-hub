@@ -50,11 +50,11 @@ const Weather = (() => {
   }
   const places = ['world', 'hill', 'sea'];
   const moving = { world: ['tree', 'washing', 'boat'], hill: ['tree', 'washing'], sea: ['boat'] };
-  let history = [], counts = {};
+  let history = [], counts = {}, turn = 0;
   const keep = {
-    save: () => ({ weather: { history, counts } }),
-    load(data) { if (data.weather) ({ history, counts } = data.weather); },
-    reset() { history = []; counts = {}; }
+    save: () => ({ weather: { history, counts, turn } }),
+    load(data) { if (data.weather) ({ history, counts, turn = 0 } = data.weather); },
+    reset() { history = []; counts = {}; turn = 0; }
   };
   function locations(task, stage, step) {
     // Keep the tree in view for the windy word's tip, and the whole house
@@ -93,7 +93,7 @@ const Weather = (() => {
 
   function question({ stage, step = 0 }, fixed = false, example = false) {
     if (stage > 3) {
-      const q = Lessons.question(stage, step, fixed, example, history, counts, shuffle);
+      const q = (stage > 12 ? Field : Lessons).question(stage, step, fixed, example, history, counts, shuffle);
       if (!example) {
         const { id, place, answer, kind } = q;
         history = [...history.slice(-3), { id, place, answer, kind, slot:q.choices.indexOf(answer) }];
@@ -135,5 +135,5 @@ const Weather = (() => {
     }
     return q;
   }
-  return { stages: STAGE_LIST, keep, question, moving, effect: key => make.find(t => t.answer === key).effect };
+  return { get turn() { return turn; }, set turn(value) { turn = value; }, stages: STAGE_LIST, keep, question, moving, effect: key => make.find(t => t.answer === key).effect };
 })();
