@@ -16,16 +16,17 @@ function make(saved) {
   return { l, p };
 }
 
-test('all 11 chapters use private stage copies and default to teaching first', () => {
+// The app's own rule before every puzzle (game.js, previewRules).
+const rules = (stages, l) => stages.forEach(st => { st.noJump = !P.mayTry(st, l); });
+
+test('all 11 chapters use private stage copies, may step aside, and start with no early tries', () => {
   assert.equal(Object.keys(chapters).length, 11);
-  const safe = [];
   for (const ch of Object.values(chapters)) for (const st of ch.STAGES) {
     const copy = P.stage(ch.id, st);
     assert.notEqual(copy, st);
     assert(copy.role);
-    if (!copy.noJump && !copy.fluent) safe.push(ch.id + '/' + st.id);
+    assert.equal(copy.sidetrackable, true); assert.equal(copy.noJump, true); assert.equal(copy.taught, !st.noJump);
   }
-  assert.deepEqual(safe.sort(), ['bones/label','food/order','food/place','outside/label','outside/name','outside/scenes']);
   assert.equal(chapters.outside.STAGES[6].noJump, undefined);
   assert.equal(Ladder.RULES.warmups, 2);
 });
@@ -47,11 +48,13 @@ test('independent boards advance through Stage 6 without a hand preview', () => 
   if (l.sitting() === 10) l.newSitting();
   assert.deepEqual(p.next(l), { card: 'new', stage: 7 });
 });
-test('failed safe preview returns before a due review, without discarding it', () => {
+test('a missed try at a harder one returns before a due review, without discarding it', () => {
   const { l, p } = make();
   l.moveTo(2);
   l.shown({ card: 'new', stage: 1 }); l.shown({ card: 'new', stage: 2 });
-  assert(p.ready(l.S(3), l));
+  l.state.step = 1;                      // past the easiest step: now a harder one may be offered
+  l.S(3).noJump = !P.mayTry(l.S(3), l);
+  assert.equal(l.S(3).noJump, false);
   l.state.sinceReview = 2;
   for (let i = 0; i < 2; i++) l.result(p.next(l), true);
   assert.equal(p.next(l).card, 'challenge');
@@ -97,7 +100,7 @@ test('spaced individual practice prioritises an error after a gap and keeps corr
   const resumed = P.create(); resumed.load(p.save());
   assert.equal(resumed.rank('label', ['head','elbow','foot'])[0], 'foot');
 });
-test('all 98 stages block unfamiliar previews and preserve normal stage introductions', () => {
+test('no stage offers a harder one from its easiest step, and every stage is introduced', () => {
   let count = 0;
   for (const ch of Object.values(chapters)) {
     const stages = ch.STAGES.map(st => P.stage(ch.id, st));
@@ -108,13 +111,9 @@ test('all 98 stages block unfamiliar previews and preserve normal stage introduc
       l.moveTo(i); l.newSitting();
       assert.deepEqual(p.next(l), { card: 'new', stage: i }, ch.id + '/' + i);
       l.shown({ card: 'new', stage: i });
-      for (const st of stages) st.noJump = !!ch.STAGES[l.num(st.id)-1].noJump || !p.ready(st,l);
-      for (let j = 0; j < 2; j++) l.result(p.next(l), true);
+      for (let j = 0; j < 2; j++) { rules(stages, l); if (l.state.step === 0) assert(stages.every(st => st.noJump)); l.result(p.next(l), true); }
       const plan = p.next(l);
-      if (plan.card === 'challenge' || plan.peek) {
-        assert.equal(plan.stage, i + 1);
-        assert(p.ready(l.S(plan.stage),l));
-      }
+      if (plan.card === 'challenge' || plan.peek) assert.equal(plan.stage, i + 1);
     }
   }
   assert.equal(count, 98);

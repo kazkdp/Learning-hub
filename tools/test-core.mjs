@@ -3097,8 +3097,36 @@ test('My Body route: a chapter that waits is "up to date", not finished; Years 7
   assert.equal(BodyRoute.next(bodyChapters, settings).finished, true);
 });
 
-test('My Body route: a hidden chapter is left out, and Pick a topic opens only what he has reached', () => {
+test('My Body route: a hidden chapter is left out', () => {
   assert.equal(BodyRoute.next(bodyChapters, {}, (ch) => ch !== 'outside').ch, 'breathing');
-  assert.equal(BodyRoute.reached(bodyChapters, {}, 'bones', 0), false);
-  assert.equal(BodyRoute.reached(bodyChapters, {}, 'bones', BodyRoute.YEARS.indexOf('y3')), true);
+});
+
+test('My Body route: a stage he is stuck in steps aside, and the chapter comes back two days later', () => {
+  const stuck = { sid: 'big', level: 1, stageTried: 16, stageHist: [1, 0, 0, 1, 0, 0, 1, 0], stageDays: [bodyDay] };
+  const settings = { [bodyKey('outside')]: { data: stuck }, [BodyRoute.SETTING]: { last: 'outside' } };
+  assert.equal(BodyRoute.isStuck(stuck), true);
+  assert.equal(BodyRoute.next(bodyChapters, settings, null, bodyDay).ch, 'breathing', 'the others stay open');
+  assert.equal(BodyRoute.next(bodyChapters, settings, null, '2026-12-23').ch, 'outside', 'and it comes back');
+  assert.equal(BodyRoute.isStuck({ ...stuck, stageHist: [1, 1, 0, 1, 1, 1, 0, 1] }), false, 'a few misses are not stuck');
+});
+
+test('My Body route: three stages of one chapter, then another chapter with work in that year has a turn', () => {
+  const y3 = (id) => ({ id, band: 'y3', ...step });
+  const two = { bones: { STAGES: ['a', 'b', 'c', 'd'].map(y3) }, food: { STAGES: ['e', 'f'].map(y3) } };
+  assert.equal(BodyRoute.openStages(two, {}, 'bones'), 3);
+  assert.equal(BodyRoute.openStages({ bones: two.bones }, {}, 'bones'), 4, 'nothing else waiting: it goes on');
+  const settings = { [BodyRoute.SETTING]: { last: 'bones', from: 0 }, [bodyKey('bones')]: { data: { sid: 'd', level: 4, resting: true } } };
+  assert.equal(BodyRoute.next(two, settings).ch, 'food');
+});
+
+test('My Body route: a topic a grown-up chooses comes first, and only for the year it was chosen in', () => {
+  const at = (y) => ({ [BodyRoute.SETTING]: { topic: 'bones', topicYear: BodyRoute.YEARS.indexOf(y) } });
+  assert.equal(BodyRoute.next(bodyChapters, at('y3')).ch, 'bones');
+  assert.equal(BodyRoute.next(bodyChapters, at('y1')).ch, 'outside');
+});
+
+test('My Body route: a game waits for what the other chapters teach, unless he is stuck there', () => {
+  const mix = { outside: bodyChapters.outside, body: { STAGES: [{ id: 'who', band: 'eyfs', after: ['outside/face'], ...step }] } };
+  assert.equal(BodyRoute.isBlocked(mix, {}, mix.body.STAGES[0], 0), true);
+  assert.equal(BodyRoute.isBlocked(mix, { [bodyKey('outside')]: { data: { sid: 'sides', level: 3 } } }, mix.body.STAGES[0], 0), false);
 });

@@ -249,7 +249,7 @@
     return out;
   }
 
-  const api = { isDone, rememberRound, reviewed, keyOf, isoDay, YEARS, ORDER, STARTS, SETTING, PARKED, yearOf, floorOf, savedOf, doneCount, stageAt, next, whereIn, isStuck, openYear, openCount, openStages, toLadder, fromLadder };
+  const api = { isBlocked, isAside, isDone, rememberRound, reviewed, keyOf, isoDay, YEARS, ORDER, STARTS, SETTING, PARKED, yearOf, floorOf, savedOf, doneCount, stageAt, next, whereIn, isStuck, openYear, openCount, openStages, toLadder, fromLadder };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.BodyRoute = api;
 })(typeof window !== 'undefined' ? window : globalThis);
