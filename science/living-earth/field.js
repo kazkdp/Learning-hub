@@ -143,6 +143,7 @@ const Field = (() => {
     if (epoch!==Motion.epoch) return;
     outgoing?.remove(); outgoing=null;
     ask(q);
+    await q.ready?.();
     if (!q.before && ['word','label'].includes(q.kind)) words(q);
   }
   function reset() {

@@ -290,6 +290,7 @@ const Worlds = (() => {
   // stays on the desk so the last frame can dissolve directly into it.
   const yearPlaces={waters:'world','forest-river':'world','world-above':'world',table:'hill',path:'hill',lakes:'world',palms:'world'};
   function yearView(q){
+    if(q.stage>=42){YearFive.preload(q.stage);return {place:"world",weather:"still",noBoat:true};}
     Water.preload(q.stage);
     return {place:yearPlaces[q.place]||q.place,weather:'still',noBoat:true};
   }

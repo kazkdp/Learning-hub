@@ -123,5 +123,20 @@ const STAGE_LIST = [
     steps: [{ note: "Start and end, on many rivers" }, { note: "Which way the water runs" }, { note: "The words, without the picture" }] },
   { id: 'river-parts', name: 'Parts of a river', skill: 'Rivers', line: 'Two more river words, then label it all.', noJump: true, band: 'y4',
     sidetrackable: true, parts: 6, example: 'bank', opening: 'tributary',
-    steps: [{ note: "Two new words" }, { note: "One name at a time" }, { note: "All four names" }] }
+    steps: [{ note: "Two new words" }, { note: "One name at a time" }, { note: "All four names" }] },
+  { id: 'sun-earth-moon', name: 'Sun, Earth and Moon', skill: 'Earth and space', line: 'Leave the ground and look at the Earth from space.', band: 'y5',
+    sidetrackable: true, parts: 8, example: 'find', opening: 'find',
+    steps: [{ note: "Find them, and the Earth's shape" }, { note: "The star, the biggest and the smallest" }, { note: "Names and order" }] },
+  { id: 'earth-turns', name: 'Why we have day and night', skill: 'Earth and space', line: 'Turn the Earth and make it night.', noJump: true, band: 'y5',
+    sidetrackable: true, parts: 8, example: 'night', opening: 'night',
+    steps: [{ note: "Turn it to day and to night" }, { note: "What we see, and how long" }, { note: "The other side, and why" }] },
+  { id: 'sun-seems', name: 'The Sun seems to move', skill: 'Earth and space', line: 'Find out what is really moving.', noJump: true, band: 'y5',
+    sidetrackable: true, parts: 8, example: 'up', opening: 'up',
+    steps: [{ note: "Make the Sun come up and go down" }, { note: "What moves, and what only seems to" }, { note: "Morning or evening" }] },
+  { id: 'one-year', name: 'One day, one year', skill: 'Earth and space', line: 'Take the Earth all the way round the Sun.', band: 'y5',
+    sidetrackable: true, parts: 7, example: 'year', opening: 'long',
+    steps: [{ note: "One day or one year" }, { note: "Days and years in other pictures" }, { note: "Months and days in a year" }] },
+  { id: 'moon-round', name: 'The Moon goes round the Earth', skill: 'Earth and space', line: 'Send the Moon round the Earth.', noJump: true, band: 'y5',
+    sidetrackable: true, parts: 8, example: 'round', opening: 'round',
+    steps: [{ note: "What goes round what, and its light" }, { note: "When we see it" }, { note: "One day, four weeks, one year" }] }
 ];

@@ -25,7 +25,7 @@
   }
   function clear() {
     round++;
-    if (current?.q.stage>12 || current?.q.game) Field.leave();
+    if (current?.q.stage>12 || current?.q.game || Field.desk.classList.contains('y-work')) Field.leave();
     current?.q.dispose?.();
     Garden.close();
     Hands.stop(); Motion.reset();
@@ -157,6 +157,7 @@
     const token = round;
     const n = plan.stage, stage = ladder.S(n);
     const q = Weather.question({ stage:n, step:0 }, false, true);
+    if(n>=42)Field.view(q,true);
     const again = plan.card === 'again';
     if (!again) {
       card(`<h2>✨ New kind of puzzle!</h2><strong>${stage.name}</strong><p>${stage.line}</p>
@@ -420,7 +421,7 @@
     show.stop();
     clear();
     Motion.loadStage(game.stage);
-    if (game.id!=='dress') {
+    if (game.id!=='dress' && game.stage<42) {
       const token=round;
       await Motion.travel({place:'world',weather:'still',puzzle:game.id==='mixed',noBoat:game.id==='mixed'});
       if (token!==round) return;
