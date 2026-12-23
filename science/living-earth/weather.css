@@ -54,7 +54,6 @@ main { height:calc(100dvh - var(--bar-h,64px)); padding:clamp(12px,2.6vh,34px) 2
 .token > img:is(.drop,.flake) { left:21%; width:15%; height:25%; top:73%; filter:drop-shadow(1px 2px 1px #423d3280) }
 .token > img:nth-child(3) { left:44%; top:76% }
 .token > img:nth-child(4) { left:67% }
-#feedback { grid-area:feedback; text-align:center; font-size:clamp(19px,2vw,26px); font-weight:500; color:var(--paper-lead-ink) }
 .turn-on #page { align-content:center; grid-template-rows:1fr auto 1fr }
 .turn-on #ask { align-self:end }
 .turn-on #frame { align-self:center }
@@ -103,7 +102,6 @@ main { height:calc(100dvh - var(--bar-h,64px)); padding:clamp(12px,2.6vh,34px) 2
   #answers .pp-card { padding:5px; font-size:20px; min-height:56px }
   .token { width:88px; height:68px }
   .token.sun { width:68px }
-  #feedback { font-size:17px }
   .turn-on .turn-beads { gap:4px }
   .turn-on .turn-beads b { width:11px }
   #card .token { display:none }

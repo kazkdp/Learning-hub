@@ -20,5 +20,8 @@
   "kit/paper.js": 1,
   "kit/calc.js": 1,
   "kit/keypad.js": 2,
-  "kit/keypad.css": 2
+  "kit/keypad.css": 2,
+  "kit/route.js": 1,
+  "kit/feel.js": 1,
+  "kit/feel.css": 1
 }

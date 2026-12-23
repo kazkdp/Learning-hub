@@ -12,7 +12,8 @@
 .labels .pp-tag:is([data-key]) path { stroke-width:12; stroke:transparent; pointer-events:all }
 .labels .pp-tag[data-key]:is(.is-hint,.is-right) path {stroke-width:4px;stroke:var(--paper-yes)}
 .labels .pp-tag[data-key].is-hint path {stroke:var(--paper-look)}
-#answers.names .pp-card { font-size:clamp(19px,2vw,27px);padding:8px 3px;min-height:64px;background-color:var(--paper-card);box-shadow:var(--paper-lift) }
+#answers.names .pp-card { font-size:clamp(19px,2vw,27px);padding:8px 3px;min-height:64px }
+#answers.names .pp-card:not([class*="is-"],:active) { box-shadow:var(--paper-lift) }
 #answers.names .pp-card span, .flying { font:600 clamp(18px,2vw,27px) var(--paper-font) }
 #answers.objects:has(>:only-child) {grid-template-columns:1fr}
 #answers.objects .token {height:clamp(78px,17vh,150px);width:100%}
