@@ -58,8 +58,10 @@
     $('start').onclick = next;
   }
   function next() {
+    present(warmups.shift() || ladder.next());
+  }
+  function present(plan, fixed = false) {
     clear();
-    const plan = warmups.shift() || ladder.next();
     $('stageLine').textContent = ladder.label();
     if (plan.card === 'end' || plan.card === 'expert') {
       const end = plan.card === 'end';
@@ -73,7 +75,7 @@
       return;
     }
     if (plan.card) return demonstrate(plan);
-    play(plan);
+    play(plan, false, fixed);
   }
   function side(q) {
     $('ask').hidden = false;
@@ -341,7 +343,6 @@
     if (item.q.example) {
       ladder.shown(item.plan);
       if (item.plan.card === 'new' || item.q.stage > 3 && ['challenge','review'].includes(item.plan.card)) {
-        clear();
         // A return visit may have older warm-ups queued. The new example
         // and its fixed first practice question always stay together.
         let opening = ladder.next();
@@ -349,7 +350,7 @@
           warmups.push(opening);
           opening = ladder.next();
         }
-        play(opening, false, true);
+        present(opening, true);
         return;
       }
     }

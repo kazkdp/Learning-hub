@@ -174,15 +174,18 @@
     desk.replaceChildren();
     for (const [,k] of q.list) {
       if (!c.active()) return;
+      let band;
       if (k==='sun') await Seasons.visit({weather:'sunny',sky:{sun:[605,160]}});
       else if (k==='wind') await Seasons.visit({weather:'windy'});
       else {
         const snow=k==='snow';
         await Seasons.visit({weather:snow?'still':'cloud',white:snow,sky:{sun:[300,106],cloud:[300,106]}});
         if (!c.active()) return;
-        shower(Seasons.add('local-band','',[300,266,260,193],Motion.layers.air.sheet),k==='snow');
+        band=Seasons.add('local-band','',[300,266,260,193],Motion.layers.air.sheet);
+        shower(band,snow);
       }
       await c.wait(2400);
+      band?.remove();
     }
     if (c.active()) c.end('That is the weather. Well done.');
   }

@@ -53,7 +53,15 @@ const Weather = (() => {
   let history = [], counts = {}, turn = 0;
   const keep = {
     save: () => ({ weather: { history, counts, turn } }),
-    load(data) { if (data.weather) ({ history, counts, turn = 0 } = data.weather); },
+    load(data) {
+      // A partial weather record must not prevent the ladder resuming a valid save.
+      const saved = data.weather || {};
+      history = Array.isArray(saved.history)
+        ? saved.history.filter(h => h && typeof h === 'object').slice(-4) : [];
+      const valid = n => Number.isSafeInteger(n) && n >= 0;
+      counts = Object.fromEntries(Object.entries(saved.counts || {}).filter(([,n]) => valid(n)));
+      turn = valid(saved.turn) ? saved.turn : 0;
+    },
     reset() { history = []; counts = {}; turn = 0; }
   };
   function locations(task, stage, step) {

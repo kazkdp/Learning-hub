@@ -33,9 +33,17 @@ function setupPanel({ ladder, show, warmups, voiceOn, openGame, next, demonstrat
     pause();
   };
   panel.onclose = () => { resume(); };
-  function change(action) {
+  function leaveForLesson() {
     panel.close();
     show.stop();
+    // Starting a lesson from the end card also starts the next sitting.
+    if (ladder.sitting() >= ladder.RULES.sitting) {
+      ladder.newSitting();
+      Hands.newSitting();
+    }
+  }
+  function change(action) {
+    leaveForLesson();
     warmups.length = 0;
     action();
     next();
@@ -44,8 +52,7 @@ function setupPanel({ ladder, show, warmups, voiceOn, openGame, next, demonstrat
   $('easier').onclick = () => change(ladder.easier);
   $('harder').onclick = () => change(ladder.harder);
   $('replay').onclick = () => {
-    panel.close();
-    show.stop();
+    leaveForLesson();
     demonstrate({card:ladder.state.seen.includes(ladder.stage) ? 'again' : 'new', stage:ladder.stage});
   };
   $('restart').onclick = () => {
