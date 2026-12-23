@@ -2,6 +2,8 @@
 
 For the AI that builds this app (Kas has chosen ChatGPT). **Read `LEARNED.md` first.** It says what works with Kas's son and what went wrong, and this script is built on it. The world, help, truth rules, sounds, calm mode, kinds of question and movement in the earlier scripts still hold.
 
+**Start only when `SCRIPT-SEASONS.md` is built.** The three worlds of `SCRIPT-WORLDS.md` are in the app already.
+
 - **Phase 7, water:** stages 33 to 39 and the game The drop's adventure.
 - **Phase 8, rivers:** stages 40 and 41 and the game What is it?
 

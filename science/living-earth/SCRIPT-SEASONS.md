@@ -2,6 +2,18 @@
 
 For the AI that builds this app (Kas has chosen ChatGPT). Read `LEARNED.md` first. This script changes stages 6 and 8 to 12, and mends one fault. Where it disagrees with `SCRIPT-2.md` or `SCRIPT-MOVEMENT.md`, this one wins. Everything it doesn't name stays exactly as it is: stage ids, names, steps, scoring, levelling, movement.
 
+## 0. Where the app is now (this part wins over the rest)
+
+Checked on 23 December after the Worlds work: **nothing in sections 1 to 9 has been built yet.** There is no garden, stage 11 still asks him to drag a tree to make the evening light or dark, and the page still grows wider when the wind blows (2666 pixels wide in a 2033 window on the hill).
+
+Since this script was written, the playtest fixes added a guided tree to dress in stages 6, 8, 9 and 10, snow and a longer scene in stage 6, and dressed trees in the pictures. **Keep all of that.** It is how the tree teaches the season first. The garden comes after it. So:
+
+- **Don't make the scenes of stages 6 and 8 any longer.** Leave out the pool, gloves and garden rows that sections 2 and 3 add to them. He meets each of those things, and the garden, just before the first question that needs them, as "Meet it first" in section 1 says. The first time a garden opens in a season, the line is "This is the garden in summer." (and so on).
+- Never the guided tree and a "Meet it first" straight after each other. A scored question comes in between.
+- Winter can have snow or not in the big world, as now. The winter garden has frost only.
+- Where a tree picture is used, use the dressed one the app has now.
+- Stage 11 changes completely, as in section 6. Its old way of putting a tree in the evening picture goes.
+
 ## 1. The idea
 
 The tree still teaches each season first. Then he meets the same season in a **garden**, with things that belong only to that season. By the end he can name a season with no tree in the picture.
