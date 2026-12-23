@@ -16,7 +16,7 @@ For the AI that builds this app (Kas has chosen ChatGPT). Claude wrote this scri
 
 There is one picture of a paper world. It fills the left 60% of the screen and stays there the whole time. The question card is at the top right and the answers are under it (`PAPER-LOOK.md` section 3).
 
-Positions below are on a picture 1536 wide and 1024 high. They come from Claude's layout guide. If the painting Kas approved differs, move them to fit it.
+Positions below are on a picture 1536 wide and 1024 high. Claude has checked them against the picture Kas approved on 23 Dec 2026, `art-brief/world-approved.jpg`. The app never shows that file; it is the reference for every picture.
 
 **Three places to look at the same world.** Each is a window onto the one picture, so nothing extra is painted. The window glides from one to another in about a second. The question comes after it has stopped.
 
@@ -38,7 +38,7 @@ In `world`, Sun 1330 goes with cloud 700, and Sun 560 goes with cloud 1130, so t
 | White clouds A and B | about 280 and 340 wide | Used for "cloudy" and as the snow cloud |
 | Snow | falls from white cloud A | Paper flakes drift slowly, and the plain world fades into the snowy world |
 | Tree | stands on the front hill at 330, 762, about 190 high | Still, or bent by the wind |
-| Washing line | on the front hill between the tree and the house, about 120 wide | Still, or blown out sideways |
+| Washing line | on the front hill between the tree and the house, its feet at 475, 800, about 120 wide | Still, or blown out sideways |
 | Sailing boat | on the sea at 1290, 740, about 150 wide | Still, or leaning with a full sail |
 | Leaves | 4 or 5 blow past from left to right | Only when it is windy |
 | Wind piece | a curl of paper ribbon | Only used to make wind. It is a piece to pick, not something that is really in the sky |
@@ -226,12 +226,12 @@ Reading the words out is not help, so it never counts as `prompted`. Tapping the
 
 ## 7. The pictures
 
-Kas approves the picture of the whole world first. Attach it as the style reference every time. No text, faces, people or animals in any of them. Save finished pictures as `.webp` in `science/living-earth/art/`, the worlds no bigger than 400 KB each and the pieces no bigger than 80 KB each.
+Kas has approved the picture of the whole world: `art-brief/world-approved.jpg`. Attach it as the style reference every time. Match its paper, light and colours. No text, faces, people or animals in any of them. Save finished pictures as `.webp` in `science/living-earth/art/`, the worlds no bigger than 400 KB each and the pieces no bigger than 80 KB each.
 
 **Two worlds** (3:2, as large as you can)
 
-1. `world`: "Make an exact copy of the attached picture with one change: take away the single tree on the front hill and finish the hill and everything behind it. Everything else stays exactly the same, in the same place and size."
-2. `world-snow`: "Make an exact copy of the attached picture after snow has fallen: clean white paper snow on the hills, mountain, forest, meadow, cliff top, island, beach and roof. The sky, the sea, the river, the lake and the cut-open ground stay the same. Nothing moves or changes size."
+1. `world`: "Make an exact copy of the attached picture with one change: take away the single tree on the front hill and the soft shadow it throws on the meadow, and finish the hill, the lake's edge, the meadow and the mountain behind it. Everything else stays exactly the same, in the same place and size."
+2. `world-snow`, made from your finished `world`, not from the approved picture: "Make an exact copy of the attached picture after snow has fallen: clean white paper snow on the hills, mountain, forest, meadow, cliff top, island, beach and roof. The sky, the sea, the river, the lake and the cut-open ground stay the same. Nothing moves or changes size."
 
 Lay the two over each other. If anything has shifted, paint `world-snow` again, because the app fades from one to the other.
 
