@@ -8,6 +8,10 @@ Start here when work on Living Earth begins again. Written 23 December 2026.
 - All stages are in `stages.js` and registered in `kit/curriculum.js`.
 - `main` is the source of truth. The old `living-earth-…` branches are finished work: don't build on them.
 
+## Pressing and answering
+
+Kas chose this on 23 December 2026, the same as My Body. `feel.js` and `feel.css` hold it all: keys that go down with a knock, pieces that are drawn into a place and click in, and the strip along the bottom. The strip holds `#feedback`, so a lesson only calls `feedback(text)`: the tip turns it yellow with Try again, the "Yes!" line green with Next (it moves on after 5 seconds), anything else is plain card. Place pieces with `Paper.glide` or `Boards.carry` and they click by themselves. Keep the bottom 88 pixels free.
+
 ## What is still to do, in this order
 
 1. **Children play it.** Note what is too easy, too hard or confusing, and which words to change.

@@ -24,7 +24,7 @@ function controls(main, getItem, choose, lift) {
   const tray = main;
   tray.onpointerdown = e => {
     const current = getItem();
-    if (!current || current.busy || drag || e.button!==0) return;
+    if (!current || current.busy && !current.open || drag || e.button!==0) return;
     let btn=e.target.closest('.loose'),copy;
     if (movable(current.q) && !e.target.closest('#ask,.ring')) {
       if (waiting) {
@@ -59,21 +59,28 @@ function controls(main, getItem, choose, lift) {
       btn.firstChild.style.opacity = .2;
     }
     drag.moved=true;
-    const node=drag.copy,scale=movable(getItem()?.q)&&!Paper.calm()?1.12:1;
-    node.style.transform='translate('+(e.clientX-parseFloat(node.style.left)-node.offsetWidth/2)+'px,'+
-      (e.clientY-parseFloat(node.style.top)-node.offsetHeight/2)+'px) scale('+scale+')';
+    const at=getItem()?.q.dressing?null:Feel.place(e.clientX,e.clientY);
+    drag.at=at;
+    const node=drag.copy,fit=at?.w?Math.min(1,at.w/node.offsetWidth,at.h/node.offsetHeight):1;
+    const scale=at?fit:Paper.calm()?1:1.12,{x:cx,y:cy}=at||{x:e.clientX,y:e.clientY};
+    node.classList.toggle('is-in',!!at);
+    node.style.transform='translate('+(cx-parseFloat(node.style.left)-node.offsetWidth/2)+'px,'+
+      (cy-parseFloat(node.style.top)-node.offsetHeight/2)+'px) scale('+scale+')';
   };
   tray.onpointerup = tray.onpointercancel = e => {
     if (drag?.id !== e.pointerId) return;
     const current = getItem();
     const { btn, copy, moved } = drag;
+    // Let go near a place and it counts as in it.
+    const x=drag.at?.x??e.clientX, y=drag.at?.y??e.clientY;
     drag = null;
     if (!copy) return;
+    copy.classList.remove('is-in');
     {
       const r=copy.getBoundingClientRect(), f=$('frame').getBoundingClientRect();
       Object.assign(copy.style,{transform:'none',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
-      const outside=e.clientX<f.left||e.clientX>f.right||e.clientY<f.top||e.clientY>f.bottom;
-      const away=current?.q.dressing?outside:!document.elementFromPoint(e.clientX,e.clientY)?.closest('.ring');
+      const outside=x<f.left||x>f.right||y<f.top||y>f.bottom;
+      const away=current?.q.dressing?outside:!document.elementFromPoint(x,y)?.closest('.ring');
       if (movable(current?.q) && (e.type==='pointercancel'||moved&&away)) {
         waiting={btn,copy};
         btn.addEventListener('click',event=>event.stopPropagation(),{once:true,signal:AbortSignal.timeout(350)});
@@ -88,19 +95,19 @@ function controls(main, getItem, choose, lift) {
     const r = $('frame').getBoundingClientRect();
     if (current?.q.dressing) return choose(btn.dataset.key,copy);
     if (current?.q.kind === 'sort') {
-      const bin = document.elementFromPoint(e.clientX,e.clientY)?.closest('.bins button');
+      const bin = document.elementFromPoint(x,y)?.closest('.bins button');
       if (bin && e.type === 'pointerup') choose(bin.dataset.key,copy);
       else copy.remove();
       return;
     }
     if (current?.q.drop) {
-      if (e.type === "pointerup") current.q.drop(btn,copy,e,choose);
+      if (e.type === "pointerup") current.q.drop(btn,copy,{clientX:x,clientY:y},choose);
       else copy.remove();
       return;
     }
     const limit = current?.q.kind === 'order' || current?.q.stage >= 11 || current?.q.game ? 1 : .6;
-    if (e.type === 'pointerup' && e.clientX >= r.left && e.clientX <= r.right &&
-        e.clientY >= r.top && e.clientY <= r.top + r.height * limit) choose(btn.dataset.key, copy);
+    if (e.type === 'pointerup' && x >= r.left && x <= r.right &&
+        y >= r.top && y <= r.top + r.height * limit) choose(btn.dataset.key, copy);
     else copy.remove();
   };
 

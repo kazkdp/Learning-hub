@@ -42,7 +42,8 @@
     $('answers').replaceChildren();
     $('pin').replaceChildren();
     $('pin').style.visibility = '';
-    $('feedback').textContent = '';
+    Feel.clear();
+    Feel.fits = false;
     Seasons.reset();
     Field.reset();
     Skies.stop();
@@ -113,6 +114,9 @@
   async function pin(key) {
     const btn = answer(key);
     btn.classList.add('is-right');
+    // The key goes down before its card leaves for the picture.
+    await wait(260);
+    if (!btn.isConnected) return;
     const copy = lift(btn);
     // Out of #answers it would lose its lettering.
     Object.assign(copy.style, { font:getComputedStyle(btn).font, textAlign:'center' });
@@ -230,6 +234,7 @@
   function armIdle() {
     clearTimeout(idle);
     const item = current;
+    if (item.missed?.size && !item.busy && !item.tried) Feel.put('miss');
     if (item.q.game || item.prompted || item.missed.size) return;
     idle = setTimeout(() => {
       if (item !== current || item.busy || $('panel').open) return;
@@ -274,11 +279,32 @@
     current.q.replay?.();
     read(true);
   };
-  function feedback(text, duration) {
-    $('feedback').textContent = text;
-    return say(text, duration);
+  function spent({ q, missed }) {
+    if (q.game || !q.choices || !q.right) return false;
+    const options = q.kind === 'find' && q.step === 2 && q.targets || q.choices;
+    return options.every(k => q.right.includes(k) || missed.has(k));
+  }
+  function feedback(text = '', duration) {
+    const item = current, q = item?.q;
+    const yes = !item?.shown && (text === q?.yes || text.startsWith('Yes') || q?.game && !item.wrong && text === q.answer);
+    const miss = !yes && !item?.shown && (text === q?.tip || q?.game && item.wrong);
+    const shown = item?.shown && text === q.shown;
+    // Short lines in the middle of a longer task carry on by themselves, and so
+    // does a clue when only the answer is left: the lesson shows it next.
+    if (miss ? spent(item) : !((yes || shown) && duration >= 2000)) {
+      Feel.put(miss ? 'look' : yes ? 'yes' : 'clue', text);
+      return say(text, duration);
+    }
+    return new Promise(resolve => {
+      const done = () => { if (item) item.open = null; resolve(); };
+      const cut = () => { reading++; Kit.stopSpeaking(); done(); };
+      if (miss) item.open = cut;
+      Feel.put(yes ? 'yes' : miss ? 'miss' : 'clue', text, () => { item.tried = miss; cut(); });
+      say(text, miss ? duration : 5000).then(done);
+    });
   }
   function mark(q, key, state) {
+    if (state === 'is-right') Feel.fits = true;
     if (q.kind === 'find' && !q.garden) Motion.mark(key, state);
     else {
       const btn = Boards.button(key);
@@ -329,8 +355,15 @@
   }
   async function choose(key, copy) {
     const item = current;
-    if (!item || item.busy || $('panel').open) { copy?.remove(); return; }
+    // He may answer again while the clue is still being read out.
+    if (item?.busy && item.open) { item.open(); await wait(0); }
+    if (!item || item !== current || item.busy || $('panel').open) { copy?.remove(); return; }
     const { q, missed } = item;
+    item.tried = false;
+    if (q.game) {
+      item.wrong = q.answer !== undefined && key !== q.answer;
+      Feel.fits = !item.wrong;
+    }
     if (q.game) return (q.play || Dress.play)(item,key,copy,{
       active:() => current === item, lift, wait, feedback, say, end:item.end || gameEnd
     });
@@ -342,8 +375,9 @@
     reading++;
     clearTimeout(idle);
     Kit.stopSpeaking();
-    $('feedback').textContent = '';
+    Feel.clear();
     const right = q.right.includes(key);
+    Feel.fits = right;
     if (!right && !q.press && !q.before) guard.recordMiss(slot);
     if (q.stage > 3) return (q.stage > 12 ? Field : Boards).respond(item,key,copy,{
       active:() => current === item, guard, score, mark, feedback, wait, lift, pin, returnPiece, finish:after, read, armIdle
@@ -375,10 +409,12 @@
       const exhausted = choices.every(k => q.right.includes(k) || missed.has(k));
       if (!exhausted && missed.size < 4) {
         item.busy = false;
+        armIdle();
         return;
       }
       if (missed.size === 2) await wait(850);
       if (current !== item) return;
+      item.shown = true;
       key = target;
       copy = null;
     }
@@ -431,6 +467,7 @@
     }
     next();
   }
+  Feel.busy = () => current?.busy && !current.open;
   const resetDrag = controls(main, () => current, choose, lift);
 
   async function openGame(game,end) {
