@@ -59,7 +59,7 @@ const Experiments=(()=>{
   }
   function movie(q){
     const k=q.picture;
-    const transitions={lolly:'dripping',snowball:'water',icicles:'water',puddle:'frozen-puddle','tray-water':'tray-ice',cup:'frozen-cup'};
+    const transitions={'frozen-cup':'cup',lolly:'dripping',snowball:'water',icicles:'water',puddle:'frozen-puddle','tray-water':'tray-ice',cup:'frozen-cup'};
     let running=false;
     q.replay=async()=>{
       if(running)return;
@@ -67,8 +67,9 @@ const Experiments=(()=>{
       const fridge=k==='cup'||k==='tray-water';
       const scene=set(fridge?'table-freezer':q.place);
       if(k==='puddle')add('<span class="night"></span>'+piece('moon',70,20,20,27));
+      if(k==='frozen-cup')add(piece('Sun',87,19,18,26));
       if(k==='lolly'||k==='icicles')add(piece('Sun',80,19,21,30));
-      const obj=add(fridge?piece(k,26,32,18,16):piece(k==='puddle'?'water':k,46,k==='icicles'?27:67,52,k==='puddle'?30:42));
+      const obj=add(k==='frozen-cup'?piece(k,80,44,17,24):fridge?piece(k,26,32,18,16):piece(k==='puddle'?'water':k,46,k==='icicles'?27:67,52,k==='puddle'?30:42));
       if(fridge)scene.parentNode.firstChild.style.transform='scale(2.4) translate(24%,18%)';
       if(fridge)Object.assign(obj.style,{left:'50%',top:'50%',width:'43.2%',height:'38.4%'});
       await wait(1200);

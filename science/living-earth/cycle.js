@@ -12,7 +12,7 @@ const Cycle=(()=>{
     q.sequence=all?round.slice(1):[round[0]];
     q.answer=q.sequence[0];q.tip=tip(q.answer);
     q.choices=all?q.sequence.slice():[q.answer,...shuffle(round.slice(1)).slice(0,2)];
-    if(!all)q.yes='Yes! '+yes[i];
+    if(!all)q.yes=i===4?yes[i]:'Yes! '+yes[i];
   }
   const drop=(x,y,cls='')=>piece('drop',x,y,8,12,'hero-drop '+cls);
   const air=(x,y)=>box('',x,y,6,9,'drop-dot');

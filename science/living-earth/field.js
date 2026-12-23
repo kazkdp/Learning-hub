@@ -13,10 +13,10 @@ const Field = (() => {
   function question(stage,step,fixed,example,history,counts,shuffle) {
     const info = STAGE_LIST[stage-1], last = history.at(-1);
     const first = 's'+stage+'-'+(example ? info.example : info.opening);
-    const list = tasks[stage].filter(t => example || fixed ? t.id === first : t.from && t.from <= step+1);
-    if(stage===35&&step&&!example&&!fixed&&history.length>=2&&
+    let list = tasks[stage].filter(t => example || fixed ? t.id === first : t.from && t.from <= step+1);
+    if(stage===35&&!example&&history.length>=2&&
         history.slice(-2).every(h=>h.id?.startsWith('s35-')&&h.kind==='make')){
-      for(let i=list.length-1;i>=0;i--)if(list[i].kind==='make')list.splice(i,1);
+      list=step&&!fixed?list.filter(t=>t.kind!=='make'):tasks[35].filter(t=>t.id==='s35-word');
     }
     const select=lessons[stage].choose;
     const pool=select?[select(list.map(t=>({...t,step,example,fixed})),history,counts,shuffle)]:shuffle(list);
@@ -194,7 +194,7 @@ const Field = (() => {
       if (!c.active()) return;
       item.busy = false;
       if (read) {
-        missed.clear();
+        if(q.pair)item.missed=new Set();else missed.clear();
         $('feedback').textContent = '';
         ask(q);
         c.guard.startItem();
@@ -226,7 +226,7 @@ const Field = (() => {
         src.style.visibility = '';
       }
       if (!c.active()) return;
-      mark(key,'is-off');
+      if(!q.pair)mark(key,'is-off');
       if (missed.size === 1) await c.feedback(q.tip,1600);
       if (!c.active()) return;
       if (missed.size === 2) {

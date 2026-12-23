@@ -4,9 +4,12 @@ const WaterHands=(()=>{
     pour:['Tip the jug.','A liquid pours.'],
     dry:['Move the cloud away.','The Sun warms the puddle. It dries.'],
     glass:['Take the glass out.','Drops form on the cold glass.'],
+    springDrop:['Take the drop to the top.','Water runs downhill.'],
+    release:['Let it go.','Water runs downhill.'],
+    stream:['Follow the small river.','It joins the big river.'],
     cycle:['Follow the drop.','The same water goes round.']
   };
-  function kind(q){return ({34:'pour',36:'dry',37:'glass',38:'cycle'})[q.stage];}
+  function kind(q){return ({34:'pour',36:'dry',37:'glass',38:'cycle',40:'springDrop',41:'stream'})[q.stage];}
   async function condense(){
     const glass=one('.glass-out');
     const air=add(dots(49,47,72,66));
@@ -19,6 +22,7 @@ const WaterHands=(()=>{
     drops.remove();
   }
   function prepare(kind,q,demo){
+    if(['springDrop','release','stream'].includes(kind))return RiverScene.prepare(kind,q,demo);
     if(kind==='cycle'){
       if(demo)return Cycle.trip(Cycle.river);
       Cycle.film(83,90,piece('Sun',72,14,14,21)+piece('cloud',84,14,33,22,'moving-cloud'));

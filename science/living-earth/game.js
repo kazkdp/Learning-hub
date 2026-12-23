@@ -316,11 +316,13 @@
   }
   async function choose(key, copy) {
     const item = current;
-    if (!item || item.busy || item.missed?.has(key) || $('panel').open) { copy?.remove(); return; }
+    if (!item || item.busy || $('panel').open) { copy?.remove(); return; }
     const { q, missed } = item;
     if (q.game) return (q.play || Dress.play)(item,key,copy,{
       active:() => current === item, lift, wait, feedback, say, end:item.end || gameEnd
     });
+    if(q.pair)key=q.pair(item,key,copy);
+    if(!key||item.missed?.has(key)){copy?.remove();return;}
     const slot = q.kind === 'find' ? key : q.choices.indexOf(key);
     if (!guard.checkTap(slot).allow) { copy?.remove(); return; }
     item.busy = true;

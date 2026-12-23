@@ -62,6 +62,7 @@
         }
       }else if(step==='rise'){
         await move(el(k),56,16);
+        if(!c.active())return;
         hero.hidden=false;hero.style.visibility='';
         hero.classList.remove('in-air');
         hero.style.left='56%';hero.style.top='16%';x=56;y=16;
@@ -72,7 +73,7 @@
         setStep('fill','Fill the cloud.',piece('cloud',56,16,34,28)+repeat(5,i=>button('drop'+i,'drop',14+i*18,48+i%2*20,14,19)));
       }else if(step==='fill'){
         const b=el(k);b.disabled=true;
-        await move(b,56,16);b.remove();
+        await move(b,56,16);if(!c.active())return;b.remove();
         group.firstChild.style.filter='brightness('+(1-++count*.09)+')';
         group.firstChild.style.top=16+count+'%';
         if(count<5){item.busy=false;begin(item,c);return;}
@@ -84,7 +85,7 @@
         const [a,b]=sites[k],snow=k==='summit';
         const cloud=el('cloud');
         group.replaceChildren(cloud);
-        await move(cloud,a,Math.max(10,b-30));
+        await Promise.all([move(cloud,a,Math.max(10,b-30)),move(hero,a,Math.max(10,b-30))]);
         if(!c.active())return;
         hero.style.left=a+'%';hero.style.top=cloud.style.top;x=a;y=parseFloat(cloud.style.top);
         if(snow)hero.innerHTML=Earth.img('flake');
@@ -93,6 +94,7 @@
           tween(bit,[{top:y+'%'},{top:b+'%',opacity:0}],730+i*78);
         }
         await go([[a,b]],1100);
+        if(!c.active())return;
         group.replaceChildren();
         if(k==='mountain')await go(Cycle.river,3100);
         else warm(snow?'The snow waits. Warm it.':'Warm it.');

@@ -117,5 +117,11 @@ const STAGE_LIST = [
     steps: [{ note: "What happens next" }, { note: "One gap in the ring" }, { note: "The whole journey" }] },
   { id: 'water-names', name: 'The science names', skill: 'The water cycle', line: 'Put the science names on the journey.', noJump: true, band: 'y4',
     sidetrackable: true, parts: 5, example: 'evaporation', opening: 'precipitation',
-    steps: [{ note: "Names on the arrows, in three lands" }, { note: "Rain, snow, sleet and hail" }, { note: "The meaning, without the picture" }] }
+    steps: [{ note: "Names on the arrows, in three lands" }, { note: "Rain, snow, sleet and hail" }, { note: "The meaning, without the picture" }] },
+  { id: 'river-start', name: 'From start to sea', skill: 'Rivers', line: 'Follow a river from its start to its end.', band: 'y4',
+    sidetrackable: true, parts: 6, example: 'source', opening: 'mouth',
+    steps: [{ note: "Start and end, on many rivers" }, { note: "Which way the water runs" }, { note: "The words, without the picture" }] },
+  { id: 'river-parts', name: 'Parts of a river', skill: 'Rivers', line: 'Two more river words, then label it all.', noJump: true, band: 'y4',
+    sidetrackable: true, parts: 6, example: 'bank', opening: 'tributary',
+    steps: [{ note: "Two new words" }, { note: "One name at a time" }, { note: "All four names" }] }
 ];

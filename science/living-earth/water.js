@@ -54,6 +54,7 @@ const Water=(()=>{
     melting:['lolly','snowball','icicles'],freezing:['puddle','tray-water','cup'],
     warm:['puddle','washing','prints'],cold:['juice','window','bottle'],
     evaporation:['puddle','washing','sea'],condensation:['juice','window','cloud'],
+    rivers:['world','waters','world-above','forest-river'],branches:['waters','forest-river'],
     falls:['rain','snow','sleet','hail'],lands:['world','lakes','palms']
   };
   let cursors={},labelled={};
@@ -75,7 +76,7 @@ const Water=(()=>{
       33:'ice icicles frozen-puddle cup',34:'table jug bowl juice-bowl milk spoon brick balloon flat-balloon ball',
       35:'table table-freezer cup frozen-cup dripping tray-water tray-ice frozen-puddle',
       36:'washing salt',37:'table table-fridge juice wet-juice window wet-window bottle wet-bottle',
-      38:'drop cloud',39:'lakes palms hail'
+      38:'drop cloud',39:'lakes palms hail',40:'world-above waters forest-river lips',41:'waters forest-river bank-building boat'
     };
     for(const k of (assets[n]||'').split(' '))if(k&&!loaded.has(k)){
       loaded.add(k);new Image().src=Earth.art(k);
@@ -99,8 +100,8 @@ const Water=(()=>{
         rotate(materials.map(k=>'a '+k));q.tip=tips[i];q.picture=['ice','cup','drying'][i];
         q.line='What is '+states[i]+'?';q.yes='Yes! '+capital(states[i])+' is '+q.answer+'.';break;
       case 's35-word':
-        rotate(['melting','freezing'],count%2);
-        if(count%2)q.tip='It is getting colder.';
+        rotate(['melting','freezing'],q.step?count%2:Math.floor(Math.random()*2));
+        if(q.answer==='freezing')q.tip='It is getting colder.';
         q.yes='Yes! It is '+q.answer+'.';break;
       case 's36-first':if(q.example)q.line='Which puddle dries first?';break;
       case 's37-cold':if(q.example)q.line='Which glass is cold?';break;
@@ -126,7 +127,8 @@ const Water=(()=>{
       q.pictures={};
       for(const k of q.choices)q.pictures[k]=take(k,q.example?lists[k][0]:null);
     }
-    if(q.id==='s33-word'||q.kind==='sort'||q.id==='s35-word')q.picture=take(q.answer);
+    if(q.id==='s35-word'&&!q.step)q.picture=q.answer==='melting'?'frozen-cup':'cup';
+    else if(q.id==='s33-word'||q.kind==='sort'||q.id==='s35-word')q.picture=take(q.answer);
     if(q.id==='s36-first'||q.id==='s37-cold')q.picture=take(q.answer,q.example?lists[q.answer][0]:q.fixed?(q.stage===36?'washing':'window'):null);
     if(q.id==='s36-word')q.picture=take('evaporation');
     if(q.id==='s37-word')q.picture=take('condensation');
@@ -163,5 +165,5 @@ const Water=(()=>{
     else await Cycle.draw(q);
   }
   for(let n=33;n<=39;n++)lessons[n]={vary,deal,draw};
-  return {preload,load,save,help,remember,terms,lists};
+  return {take,preload,load,save,help,remember,terms,lists};
 })();
