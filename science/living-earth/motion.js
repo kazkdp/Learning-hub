@@ -52,7 +52,8 @@ const Motion = (() => {
         const v='v'+k;
         o[v]=(o[v]||0)+((to-o[k])*s-(o[v]||0)*d)*dt;
         o[k]+=o[v]*dt;
-        const eps=k==='x'||k==='y'?.08:.0002;
+        // Fold angles are degrees. Stop subpixel rocking before the first camera move.
+        const eps=k==='angle'?.05:k==='x'||k==='y'?.08:.0002;
         if (Math.abs(to-o[k])<eps && Math.abs(o[v])<eps*12) {
           o[k]=to; o[v]=0; fields.delete(k);
         }
@@ -306,7 +307,7 @@ const Motion = (() => {
     if (calm()) return;
     for (const key of order) {
       if (id!==epoch) return;
-      aim(layers[key],'angle',0,42,6.5);
+      aim(layers[key],'angle',0,42,9.5);
       await pause(210);
     }
     await pause(500);
