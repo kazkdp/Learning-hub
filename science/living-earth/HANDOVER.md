@@ -1,8 +1,36 @@
 # Living Earth handover for Claude
 
+## Worlds
+
+[`living-earth-worlds`](https://github.com/kazkdp/Learning-hub/commits/living-earth-worlds/) · App `78a69db` · Based on `living-earth-final` at `787f5e3` with `living-earth-worlds-art` at `f47e559` merged in. The earlier fixes and seasons work are included. This branch has not been published to main.
+
+Uplands, Waters and Shore open for stages 13, 14 and 15. The first visits have 8, 7 and 6 beads respectively, including “This is another place.” Replays after that visit have 7, 6 and 5. Stages 16 and 19 teach at home and use the new pictures in practice. Stages 17 and 18 and Mixed-up world stay at home. The stage and question IDs, facts, scoring and ladder are unchanged.
+
+`worlds.js` holds the outlines traced on the approved pictures, pins, tag positions, movement paths and world choices. The app requests the pictures on demand. It saves visited worlds and the next mirror orientation under `worlds` in Living Earth's existing save. The coast close-up counts as home for the three-question rule. Tags clear on a change of view. A first visit starts at home. On later visits the old page remains while the next one loads and fades in.
+
+### Kas's clarification and teaching notes
+
+- The world rows constrain tappable places, tags and stage 16 name cards. Retain the original written choices, including both correction cards in stage 19. A wrong written choice can be absent. The answer and all places in a comparison must be visible.
+- `s13-high` uses home and Uplands. `s14-salty`, `s14-downhill` and `s14-round` use home and Waters. `s15-water` uses the home coast close-up and Shore. `s15-coast` uses the whole home picture and Shore.
+- Kept the three-question minimum where the ladder allows it. A world with only one eligible question can repeat it three times. This happened with “Tap the sea.” on Shore in stage 14. It also applies to the river in Uplands in 14, the hill on Shore in 13 and the river tag on the mountain in Uplands in 19. No extra questions were added.
+- Changed the three specified first-miss tips. The river trip and its line “A river runs into the sea.” need a visible mouth. Uplands shows a river but no mouth, so the optional trip runs only at home and in Waters. The two-part pull and height comparison need both a hill and a mountain, available together at home and in Uplands. The home coast gesture zooms in after the wide-view answer. I found no further home-only lines in these stages.
+- In stage 19 the wrong word is kept off the other tags when there are enough alternatives. The four-tag home coast question uses all four places. One correctly placed tag can therefore repeat the misplaced word.
+
+### Section 7 checks
+
+- `node tools/check-game.mjs science/living-earth.html` and `node tools/check-all.mjs` passed.
+- I looked at stages 13, 14, 15, 16 and 19 in the running app at **1366×650 and 390×844**. I checked the picture without relying on the words, possible colour or shape shortcuts, what the hand actually moves and whether the scene teaches the answer. I also looked at the raised pieces, the boat and coast movement, the flipped views and every tag in each world. The pictures show the landforms and water boundaries. Saltiness still depends on the spoken lesson.
+- All 88 centre and near-edge touch probes passed after fixing a phone tap on the home river that went to the forest. These checked the resolved tap target before scoring. They covered home and its coast close-up, both orientations of every new world, both Uplands hills and the small joining river in Waters. The Uplands river lies inside the valley target when the valley is asked for. Rechecked the adjusted phone tags. No page-width overflow appeared in the checked views.
+- Watched the joins for 12 consecutive step 3 questions each in 14 and 16. The local harness held each stage for the run to get past the normal ten-question break. Frame checks in the final runs found no blank or home flash in 332 and 425 frames respectively.
+- A seeded stage 21 save with no world record got the introduction before a stage 13 valley review in calm mode. The answer scored once and the visited world was saved. Played just one scored question each in 1, 12, 17, 18 and 25. All five opened and accepted the answer.
+
+**Limits.** Local Chromium with accelerated timing, seeded saves, touch emulation and sound off. Visual inspection used in-memory screen-media renders of the live app. No physical device, other browser, audible voice, live deployment, full ladder run, exhaustive question combinations or other game retest. The earlier reports below describe separate passes.
+
+---
+
 [`living-earth-final`](https://github.com/kazkdp/Learning-hub/commits/living-earth-final/) · App `3861ddb` · Based on published `7a70c34` · Awaiting review
 
-## Playtest changes
+## Earlier playtest changes
 
 This pass stays inside `science/living-earth/`. The 32 stage IDs and their order, practice IDs, scoring, ladder, saves, hub and wall are unchanged. These notes supersede the corresponding directions in the original scripts.
 
@@ -23,7 +51,7 @@ The end card no longer offers Dress the tree. The three-tree version remains ava
 - The foreground, close-ups, picture cards, season ring and trays use the dressing artwork. The distant forest, bare and snowy trees and projected shadow silhouettes keep their existing art.
 - Living Earth shows the daily repeat explanation once per page load. Every scored first answer still reaches Stars. The local filter in `game.js` recognises the specific English notice in the Stars shadow root, including its live announcement. Recheck this if the shared wording or markup changes. A kit option for this message would remove that dependency.
 
-## Checks on this revision
+## Checks on the playtest revision
 
 Headless Chromium with seeded saves, accelerated timers, local assets and no screenshots. JavaScript syntax, `check-game`, `check-all` and whitespace checks passed.
 
@@ -36,7 +64,7 @@ Headless Chromium with seeded saves, accelerated timers, local assets and no scr
 
 ## Before publishing
 
-Refresh the query versions in `science/living-earth.html` for all 18 changed assets together. The HTML is outside this pass. Update the voice recording list from `questions.js`, `scenes.js`, `year-scenes.js` and `dress.js` when preparing narration. The cloud prompt in `hands.js` comes from `questions.js`.
+The Worlds pass refreshed the query versions in `science/living-earth.html` for the 18 playtest assets below and the new land changes. Update the voice recording list from `questions.js`, `scenes.js`, `year-scenes.js`, `dress.js`, `land.js` and `worlds.js` when preparing narration. The cloud prompt in `hands.js` comes from `questions.js`.
 
 - CSS — `weather`, `lessons`, `motion`
 - JS — `boards`, `dress`, `field`, `game`, `hands`, `motion`, `questions`, `scenes`, `seasons`, `shadows`, `skies`, `stages`, `world`, `year-scenes`, `year`
