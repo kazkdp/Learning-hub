@@ -71,9 +71,12 @@ const Field = (() => {
   function draw(q) {
     ask(q);
     lessons[q.stage].draw(q);
+    desk.cleanup=q.cleanup;
     if (!q.before && ['word','label'].includes(q.kind)) words(q);
   }
   function reset() {
+    desk.cleanup?.();
+    desk.cleanup=null;
     $('world').style.removeProperty('opacity');
     $('world').style.removeProperty('transform');
     $('frame').classList.remove('bird');

@@ -1,0 +1,102 @@
+.digger>.ground {position:absolute;left:0;top:0;width:100%;height:225%}
+.dig-tool,.test-tool,.patch {position:absolute;border:0;padding:0;background:none;cursor:pointer;min-width:56px;min-height:56px;border-radius:12px}
+.dig-tool {left:67%;top:1%;width:17%}
+.dig-tool img,.test-tool img,.patch img {display:block;width:100%;max-height:100%;object-fit:contain}
+.dig-tool img {rotate:175deg}
+.cutaway {height:96%;aspect-ratio:2/3;position:relative}
+.cutaway img {height:100%;width:100%}
+.stratum {position:absolute;left:0;width:100%;height:45%;border:none;background:none;cursor:pointer;top:5%}
+.stratum:nth-child(2) {top:0;height:5%;min-height:56px;z-index:1}
+.stratum:last-child {height:50%;top:50%}
+.stratum:is(.is-off,:disabled:not([data-key])) {background:var(--paper-page)}
+.stratum.is-off,.shadow-hit.is-off,.slab .hit.is-off {background-color:#fff9e9aa}
+.stratum.is-right,.test-tool.is-right,.dig-tool.is-right {outline:4px solid var(--paper-yes);outline-offset:-4px}
+.stratum.is-hint {outline:4px solid var(--paper-look);outline-offset:-4px}
+.handful>img,.close-up>img {max-width:65%;height:70%;object-fit:contain}
+.handful>div {position:absolute;width:23%;height:35%;translate:-50% -50%}
+.handful>div img {width:100%;height:100%;object-fit:contain}
+#answers.bins:has([data-key="living things"]) .pp-card {overflow-wrap:normal;font-size:clamp(17px,2vw,24px)}
+.bench {gap:5%;padding:0 6%}
+.specimen {position:relative;width:46%;aspect-ratio:1;top:11%}
+.digger .specimen {top:0}
+.specimen>img:first-child {width:100%;height:100%;object-fit:contain}
+.lens {position:absolute;width:89%;aspect-ratio:304/292;left:17%;top:12%;pointer-events:none}
+.lens>img {position:absolute;width:58%;left:5%;top:6%;border-radius:50%}
+.lens>.glass {inset:0;width:100%;border-radius:0}
+.specimen>img:is(.coin,.drop),.groove,.stain {position:absolute}
+.specimen>.coin {width:25%;top:30%;left:60%}
+.specimen>.drop {width:13%;top:12%;left:44%}
+.groove {width:45%;height:3%;left:25%;top:51%;background:#baac96;rotate:-4deg;box-shadow:0 3px 1px #fff}
+.stain {border-radius:50%;width:25%;height:19%;left:38%;top:23%;background:#543a2b82;mix-blend-mode:multiply}
+.test-tool {width:12%;height:22%;top:4%;left:44%}
+.bottom>.test-tool {width:24%;left:38%}
+.buried {position:absolute;width:26%;aspect-ratio:1;top:70%;left:50%;translate:-50% -50%}
+.buried.open {width:55%;top:50%}
+.buried img {position:absolute;width:100%;height:100%;object-fit:contain}
+.buried .fossil {width:54%;height:54%;inset:27%}
+.bottom>.mound {position:absolute;width:36%;left:32%}
+.story-shot,.sample {display:block;position:relative;overflow:hidden;width:100%;height:100%;border-radius:inherit}
+.story-shot .bed {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story-shot img:nth-child(2) {position:absolute;object-fit:contain;width:60%;height:63%;left:20%;bottom:12%}
+.story-shot.sinking img:nth-child(2) {bottom:34%;height:47%}
+.story-shot .brush {position:absolute;width:32%;left:62%;bottom:9%}
+.story-card .story-shot {width:80%;height:81%;border-radius:12px}
+.landscapes .story-shot {position:absolute;inset:4%;width:92%;height:92%}
+#desk.sequence {justify-content:space-around}
+#desk.down {flex-direction:column}
+.sequence .hole {width:19%;overflow:hidden;border:3px solid #f7e9cd}
+.sequence.across .hole {width:20%}
+.sequence .hole.next {overflow:visible}
+.hole.lit {outline:6px solid #ffce68}
+.sequence .hole.is-right {outline:4px solid var(--paper-yes)}
+.sample img,.hole .sample img {width:100%;height:auto;position:absolute;left:0}
+.sample.grass img {height:1800%;top:0;object-fit:fill}
+.sample.soil img {height:240%;top:-17%;object-fit:fill}
+.sample.rock img {height:240%;bottom:0;object-fit:fill}
+.objects .token:has(.sample,.story-shot,.fragment) {aspect-ratio:1;width:auto!important;border-radius:50%}
+.slab {height:94%;aspect-ratio:399/421;position:relative;touch-action:none}
+.slab>img {width:100%;height:100%}
+.slab .rock {left:50%;top:50%;width:98%;height:95%}
+.slab .fossil-hit {left:51%;top:54%;width:69%;height:53%;clip-path:polygon(0 0,100% 0,100% 59%,65% 100%,35% 100%,0 59%)}
+.slab .fossil-hit.is-right,.slab .fossil-hit.is-hint {clip-path:none}
+.patch {width:50%;translate:-50% -50%;touch-action:none}
+.jigsaw {position:relative;width:58%;aspect-ratio:395/330}
+.jigsaw>img {width:100%;height:100%;opacity:.25;filter:brightness(.5) drop-shadow(0 0 2px #3c2e1b)}
+.jigsaw.complete>img {opacity:1;filter:drop-shadow(0 0 14px #ffde82)}
+.socket {position:absolute;width:50%;height:50%}
+.fragment {position:relative;display:block;overflow:hidden;width:100%;height:100%}
+.fragment img {position:absolute;width:200%;height:200%;max-width:none;filter:none}
+.socket.ne,.socket.se {left:50%}
+.socket.nw,.socket.sw {left:0}
+.socket.nw,.socket.ne {top:0}
+.socket.se,.socket.sw {top:50%}
+.fragment.ne img,.fragment.se img {left:-100%}
+.fragment.se img,.fragment.sw img {top:-100%}
+.fragment.nw img,.fragment.sw img {left:0}
+.fragment.nw img,.fragment.ne img {top:0}
+.objects .token:has(.fragment) {aspect-ratio:395/330;border-radius:0}
+.piece[data-part=shade] {mix-blend-mode:multiply;opacity:.35}
+.piece[data-part=shade].faint {opacity:.13}
+.piece[data-part=shade] img {width:171%;max-width:none;left:-1.5%;transform-origin:29.4% 100%;filter:brightness(0)}
+.shadow-hit {width:17%;height:22%}
+.shadow-hit.shadow {width:22%;height:11%}
+.shadow-hit.tree {height:30%}
+.shadow-hit.lake {width:23%;height:12%}
+.sample-shadow img {height:100%;filter:brightness(0);opacity:.35;transform:rotate(90deg) scaleY(.47)}
+.sample-shadow {display:block;height:100%}
+.sun-track {fill:none;stroke:#fbebcc;stroke-width:17;stroke-linecap:round;filter:drop-shadow(2px 4px 3px #73452c55)}
+.sun-stop {position:absolute;translate:-50% -50%;width:14%;aspect-ratio:1;min-width:56px;min-height:56px;
+  border:none;background:none;cursor:pointer;padding:0;touch-action:none}
+.sun-stop .pp-name {position:absolute;top:95%;left:50%;translate:-50% 0;font-size:clamp(15px,1.7vw,24px);padding:3px 7px}
+.sun-stop.is-off {opacity:.4}
+.sun-stop.is-hint .pp-name {outline:4px solid var(--paper-look)}
+.sun-stop.is-right .pp-name {outline:4px solid var(--paper-yes)}
+#desk.shadow-cards {gap:2%;padding:2%}
+.shadow-cards .pp-card {aspect-ratio:1.42;height:auto}
+.shadow-cards:has(:nth-child(3)) .pp-card {width:31%}
+@media(max-width:620px) {
+  #desk.shadow-cards:has(:nth-child(3)) {flex-wrap:wrap;align-content:space-around}
+  .shadow-cards:has(:nth-child(3)) .pp-card {width:43%}
+  .sun-stop:first-of-type .pp-name {left:72%}
+  .sun-stop:last-of-type .pp-name {left:28%}
+}
