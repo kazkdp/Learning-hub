@@ -57,5 +57,20 @@ const STAGE_LIST = [
     steps: [{ note: '2 things stay bright' }, { note: '3 things stay bright, and where we look from' }, { note: 'The whole picture' }] },
   { id: 'land-fix', name: 'Fix the label', skill: 'Labelling the land', line: 'One name is in the wrong place. Find it.', noJump: true, band: 'y2',
     sidetrackable: true, parts: 3, example: 'sea', opening: 'forest',
-    steps: [{ note: '2 names' }, { note: '3 names' }, { note: '4 names' }] }
+    steps: [{ note: '2 names' }, { note: '3 names' }, { note: '4 names' }] },
+  { id: 'weather-signs', name: 'Weather signs', skill: 'Weather maps', line: 'Each weather has its own sign.', band: 'y2',
+    sidetrackable: true, parts: 6, example: 'put-rain', opening: 'put-sun',
+    steps: [{ note: '2 signs or words' }, { note: '3 signs or words' }, { note: 'Reading the whole map' }] },
+  { id: 'weather-week', name: 'A week of weather', skill: 'Weather maps', line: 'The weather changes from day to day.', band: 'y2',
+    sidetrackable: true, parts: 7, example: 'day', opening: 'day',
+    steps: [{ note: '3 days' }, { note: '5 days, and what each day was like' }, { note: 'Counting days' }] },
+  { id: 'measure-weather', name: 'Measure the weather', skill: 'Measuring the weather', line: 'Two tools that measure the weather.', noJump: true, band: 'y2',
+    sidetrackable: true, parts: 6, example: 'up', opening: 'fill',
+    steps: [{ note: 'Make the tools move' }, { note: 'Read the tools' }, { note: 'Name the tools' }] },
+  { id: 'equator-poles', name: 'The Equator and the Poles', skill: 'Hot and cold places', line: 'Find the hot middle and the cold ends of the Earth.', band: 'y2',
+    sidetrackable: true, parts: 6, example: 'cold', opening: 'equator',
+    steps: [{ note: 'Find the three places' }, { note: 'Hot or very cold' }, { note: 'Put the names on' }] },
+  { id: 'hot-cold-lands', name: 'Hot lands and cold lands', skill: 'Hot and cold places', line: 'Visit a rainforest, a desert and a land of ice.', band: 'y2',
+    sidetrackable: true, parts: 4, example: 'dry', opening: 'wet',
+    steps: [{ note: '2 pictures' }, { note: '3 pictures, and what each is like' }, { note: 'Where they are on the Earth' }] }
 ];
