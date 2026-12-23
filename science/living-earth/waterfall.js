@@ -65,7 +65,8 @@ const Falls=(()=>{
     else if(q.kind==='pick'){
       const next=q.id==='s49-next';
       if(next)play(q,'tall');else set('');
-      cards(q,k=>slice(q,k),next);
+      // Close in on the edge, where the three pictures differ.
+      cards(q,k=>next?'<span class="y-fill" style="scale:1.8;transform-origin:'+(q.flip?41:59)+'% 74%">'+slice(q,k)+'</span>':slice(q,k),next);
       q.accept=()=>{if(next){Banks.time();return breakOff();}return wear(q);};
     }else play(q,'tall');
   }

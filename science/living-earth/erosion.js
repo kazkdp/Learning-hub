@@ -8,8 +8,9 @@ const Slope=(()=>{
   const water=svg('<path d="M-3 28 C15 27 25 25 28 32 C33 50 36 56 51 56 L154 54" stroke="#218cc3" stroke-width="12" fill="none"/>'+
     repeat(4,i=>marks('M0 '+(24+i*2.4)+' C25 '+(22+i*2.4)+' 28 '+(20+i*3)+' '+(32-i*.85)+' 33 Q'+(37-i*2)+' '+(52+i*2)+' 47 '+(52+i*2),true))+
     marks('M52 55 L150 53')+marks('M60 59 L148 57'));
-  function picture(q,k=''){
-    const group=(x,y)=>repeat(5,i=>sand(x+i*3,y+(i%2)*4,10));
+  // On the small order cards the bits are drawn large enough to follow.
+  function picture(q,k='',size=10){
+    const group=(x,y)=>repeat(5,i=>sand(x+i*size*.3,y+(i%2)*size*.4,size));
     const grain=k==='loose'?group(14,33):k==='carried'?group(34,49):k==='dropped'?group(103,58):'';
     return Banks.flip(bg('slope')+water+grain,q);
   }
@@ -62,7 +63,7 @@ const Slope=(()=>{
   function draw(q){
     if(q.kind==='word')return set('');
     if(q.kind==='sort')return moving(q);
-    if(q.kind==='order')return order(q,k=>picture(q,k));
+    if(q.kind==='order')return order(q,k=>picture(q,k,20));
     if(q.kind==='pick'){
       set('');cards(q,k=>pic(k,75,50,k==='boulder'?108:k==='stone'?62:75,82));
     }else slice(q,true);

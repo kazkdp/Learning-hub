@@ -32,7 +32,7 @@ const Space=(()=>{
   ask(45,'days',3,'word','365','About how many days are in one year?','It is a big number.','Yes! About 365 days.',['24','12']);
   ask(46,'round',1,'find','Moon','','','');
   ask(46,'long',1,'word','about four weeks','How long does the Moon take to go round the Earth?','The weeks filled up, one by one.','Yes! About four weeks.',['one day','one year']);
-  ask(46,'light',1,'word','the Sun',"Where does the Moon's light come from?",'The Moon has no light of its own.','Yes! The Sun shines on the Moon.',['the Moon','the Earth']);
+  ask(46,'light',1,'word','the Sun',"What makes the Moon's light?",'The Moon makes no light of its own.','Yes! The Sun shines on the Moon.',['the Moon','the Earth']);
   ask(46,'see',2,'word','at night, and sometimes in the day','When can we see the Moon?','Think of the blue sky.','Yes! Sometimes in the day too.',['only at night','only in the day']);
   const times=['one day','about four weeks','one year'];
   ask(46,'times',3,'label',times[0],'How long does it take?','','',times.slice(1));
@@ -155,9 +155,12 @@ const Space=(()=>{
         const node=boat(false);
         replay(q,async()=>{await sailing(node);await sailing(node,true);});return;
       }
+      if(id==='s43-why')q.light=180;
       const make=q.kind==='make',split=n===44&&id!=='s44-match',tent=id==='s43-other';
       const phase=make?(id==='s44-down'?272:k==='night'?0:180):tent?phases[q.others[0]]:phases[k]??(n===44?180:0);
       const t=local(q,{split,phase:phase+(q.offset||0),tent,hide:make});
+      // The answer card hangs clear of the Earth and its arrow.
+      desk.classList.add('pin-left');
       if(tent){
         add(put(Orbit.cover,...Orbit.polar(t.p,t.d*.22,t.a+phase+171),t.d*.5,t.d*.57,'sky-hole-view tent-cover'),t.root);
         q.accept=()=>Orbit.lift(t.root);
@@ -185,7 +188,8 @@ const Space=(()=>{
       if(q.study)return replay(q,()=>t.action(q.study));
       for(const key of choices)control(t,key,t.spots[key]);
       control(t,'year',t.ep,17);
-      q.accept=key=>t.action(key);
+      // The finger spots stay behind when the Earth moves off.
+      q.accept=key=>{t.root.querySelectorAll('.spin-pad').forEach(n=>n.style.opacity=0);return t.action(key);};
       q.reject=async(key,copy,c)=>{await t.action(key);if(c.active())await c.feedback('That was one '+key+'.',1350);};
     }else if(q.kind==='find'){
       trio(q.light,choices);

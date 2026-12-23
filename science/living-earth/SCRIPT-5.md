@@ -232,7 +232,7 @@ After two makes comes `s45-long`, in every step. The wrong arrow still does what
 |---|---|---|---|---|---|---|---|
 | `s46-round` | 1 | find it; nothing moves, no rings | Tap what goes round the Earth. · Tap what the Earth goes round. | Moon · Sun | the other two | "It is the smallest." · "It is a star." | "Yes! The Moon goes round the Earth." · "Yes! The Earth goes round the Sun." |
 | `s46-long` | 1 | say its name | How long does the Moon take to go round the Earth? | about four weeks | one day, one year | "The weeks filled up, one by one." | "Yes! About four weeks." |
-| `s46-light` | 1 | say its name | Where does the Moon's light come from? | the Sun | the Moon, the Earth | "The Moon has no light of its own." | "Yes! The Sun shines on the Moon." |
+| `s46-light` | 1 | say its name | What makes the Moon's light? | the Sun | the Moon, the Earth | "The Moon makes no light of its own." | "Yes! The Sun shines on the Moon." |
 | `s46-see` | 2 | say its name; a plain sky, the Moon not shown | When can we see the Moon? | at night, and sometimes in the day | only at night, only in the day | "Think of the blue sky." | "Yes! Sometimes in the day too." |
 | `s46-times` | 3 | label it: three empty tags, on the small arrow, the Moon's ring and the Earth's ring | How long does it take? | one day · about four weeks · one year | the other two | "The Earth turns once." · "The Moon goes round the Earth." · "The Earth goes round the Sun." | "Yes! One day." · "Yes! About four weeks." · "Yes! One year." |
 
@@ -280,7 +280,7 @@ A small round window shows his house from the ground all the time: light, dark, 
 
 | Id | Step | Kind | Card says | Right | Others | First-miss tip | Right |
 |---|---|---|---|---|---|---|---|
-| `s47-which` | 1 | pick a picture | It is a freezing night. Which rock will the ice break? | crack with water | no crack, dry crack | "Look for the water." | "Yes! The water freezes and pushes." |
+| `s47-which` | 1 | pick a picture | It will freeze tonight. Which rock will the ice break? | crack with water | no crack, dry crack | "Look for the water." | "Yes! The water freezes and pushes." |
 | `s47-crack` | 1 | pick a picture; first he sees water in the crack | The water freezes. What happens to the crack? | the same rock, wider crack | the same crack, no crack at all | "Ice needs more room." | "Yes! The crack gets wider." |
 | `s47-order` | 2 | put in order, 3 pictures | What happens first? | water in the crack, ice in a wider crack, rock in two parts | | "First, rain runs in." | "Yes! Water, ice, broken rock." |
 | `s47-time` | 2 | say its name | How long does it take to break a big rock? | many winters | one night, one week | "The crack grows a little each time." | "Yes! Many winters." |
@@ -370,7 +370,7 @@ In `s49-rock` nothing runs, and the soft rock is on top half of the time, so "th
 | 5 | Quick lines run along the outside. Bits come off the bank | "The water runs fast on the outside. It wears the bank away." |
 | 6 | Slow lines on the inside. Sand gathers | "It runs slowly on the inside. It drops sand." |
 | 7 | The bend grows. The time bar fills | "Over many years the bend gets bigger." |
-| 8 | A new bend the other way. The hand taps the outside | "Where does the river wear the bank away? On the outside." |
+| 8 | A new bend the other way. The hand taps the outside | "Which side of the bend wears away? The outside." |
 
 **First go:** that bend. "Tap the outside of the bend." "Yes! The outside."
 
@@ -378,7 +378,7 @@ In `s49-rock` nothing runs, and the soft rock is on top half of the time, so "th
 |---|---|---|---|---|---|---|---|
 | `s50-bend` | 1 | find it: round spots on the river | Tap a meander. | any clear bend | a straight part, the mouth | "Look for a bend." | "Yes! A meander." |
 | `s50-side` | 1 | find it: spots on the two edges | Tap the outside of the bend. · Tap the inside of the bend. | that edge | the other edge, a straight part | "It is the long way round." · "It is the short way round." | "Yes! The outside." · "Yes! The inside." |
-| `s50-wear` | 2 | find it: the same spots | Where does the river wear the bank away? · Where does the river drop its sand? | outside · inside | the other edge, a straight part | "The fast water does it." · "The slow water does it." | "Yes! On the outside." · "Yes! On the inside." |
+| `s50-wear` | 2 | find it: the same spots | Which side of the bend wears away? · Which side of the bend gets the sand? | outside · inside | the other edge, a straight part | "The fast water does it." · "The slow water does it." | "Yes! The outside." · "Yes! The inside." |
 | `s50-later` | 2 | pick a picture | Many years go by. What will the bend look like? | the same bend, bigger | a straight river, the same bend with no water | "The outside wears away." | "Yes! The bend gets bigger." |
 | `s50-word` | 3 | say its name, no picture | A bend in a river. What is it called? | meander | tributary, mouth | "Think of the river from above." | "Yes! A meander." |
 

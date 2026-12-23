@@ -2,7 +2,7 @@
 
 ## Year 5
 
-`living-earth-year-5` starts at `8fead1f` on `claude/project-thread-8fns2v`. Phase 9 adds stages 42–46 and Space controller. Phase 10 adds 47–52 and Build a river. NOT live yet. Claude still needs to sync `kit/curriculum.js` before publication.
+`living-earth-year-5` starts at `8fead1f` on `claude/project-thread-8fns2v`. Phase 9 adds stages 42–46 and Space controller. Phase 10 adds 47–52 and Build a river. Claude's final check, 23 Dec 2026: stages 42–52 are registered in `kit/curriculum.js`. `s46-light` now asks "What makes the Moon's light?" and `s50-wear` asks which side of the bend wears away or gets the sand, so the limits below on moonlight and straight reaches no longer apply. The order cards in 48 and the prediction cards in 49 show the part that changes larger, and answer cards in 43 and 44 hang clear of the arrow.
 
 ### What passed
 

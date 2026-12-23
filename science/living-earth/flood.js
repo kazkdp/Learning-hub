@@ -6,13 +6,13 @@ const Flood=(()=>{
     low:[[52,52,52,53,54,54,55,55,54,54,54,55,55,55,55,55],[57,57,58,60,61,60,61,61,61,62,62,62,61,61,61,61]],
     full:[[50,51,51,52,52,52,53,54,53,52,52,53,53,54,54,53],[59,59,60,61,62,62,62,62,63,63,63,63,63,62,62,63]],
     flood:[[44,45,45,45,47,47,45,44,48,48,47,49,49,49,48,48],[77,80,82,81,79,78,79,75,74,76,79,78,80,83,81,78]],
-    field:[61,66],hill:[125,27],mountains:[36,31],path:[72,70],cloud:[43,12],
+    field:[61,66],hill:[125,27],mountains:[36,31],path:[72,70],cloud:[43,12],run:41,
   };
   const wood={
     low:[[63,63,64,63,63,63,63,62,63,63,64,63,63,64,63,63],[70,70,70,71,70,69,70,71,70,69,70,70,70,71,70,71]],
     full:[[62,62,62,62,62,62,61,61,62,62,62,62,62,62,62,62],[71,72,72,72,72,71,71,72,71,71,71,72,71,72,72,72]],
     flood:[[57,55,54,55,57,58,57,54,52,51,51,54,55,53,54,55],[80,81,81,83,83,84,86,84,87,89,88,88,85,85,86,85]],
-    field:[83,77],hill:[28,27],mountains:[81,41],path:[79,87],cloud:[93,17],
+    field:[83,77],hill:[28,27],mountains:[81,41],path:[79,87],cloud:[93,17],run:52,
   };
   const data=q=>q.place==='flood-wood'?wood:land;
   // Low water exposes both sand-coloured banks. Full water covers them.
@@ -55,7 +55,7 @@ const Flood=(()=>{
   async function rain(q,to){
     const d=data(q);
     const drops=add(Banks.flip(Banks.drops(d.cloud[0],22,33)+svg('<path class="flow-line fast runoff" d="M'+
-      (d.cloud[0]-14)+' 37l10 18 M'+(d.cloud[0]+4)+' 36l-6 21 M'+(d.cloud[0]+16)+' 39l-6 17"/>'),q));
+      (d.cloud[0]-14)+' '+d.run+'l5 8 M'+(d.cloud[0]+2)+' '+(d.run-1)+'l-3 9 M'+(d.cloud[0]+16)+' '+d.run+'l-5 8"/>'),q));
     await rise(q,to);drops.remove();
   }
   function carry(q,demo){

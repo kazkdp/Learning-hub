@@ -236,6 +236,10 @@
     'DfE-Y4-S-Change': { code: 'DfE-Y4-S-Change', framework: 'DfE NC', band: 'y4', title: 'States of matter: observe that some materials change state when they are heated or cooled' },
     'DfE-Y4-S-WaterCycle': { code: 'DfE-Y4-S-WaterCycle', framework: 'DfE NC', band: 'y4', title: 'States of matter: identify the part played by evaporation and condensation in the water cycle' },
     'DfE-KS2-G-Physical': { code: 'DfE-KS2-G-Physical', framework: 'DfE NC', band: 'y4', title: 'physical geography, including: climate zones, biomes and vegetation belts, rivers, mountains, volcanoes and earthquakes, and the water cycle' },
+    'DfE-Y5-S-Bodies': { code: 'DfE-Y5-S-Bodies', framework: 'DfE NC', band: 'y5', title: 'Earth and space: describe the Sun, Earth and Moon as approximately spherical bodies' },
+    'DfE-Y5-S-DayNight': { code: 'DfE-Y5-S-DayNight', framework: 'DfE NC', band: 'y5', title: 'Earth and space: use the idea of the Earth’s rotation to explain day and night and the apparent movement of the sun across the sky' },
+    'DfE-Y5-S-Orbit': { code: 'DfE-Y5-S-Orbit', framework: 'DfE NC', band: 'y5', title: 'Earth and space: describe the movement of the Earth, and other planets, relative to the Sun in the solar system' },
+    'DfE-Y5-S-Moon': { code: 'DfE-Y5-S-Moon', framework: 'DfE NC', band: 'y5', title: 'Earth and space: describe the movement of the Moon relative to the Earth' },
     'DfE-G-World':  { code: 'DfE-G-World',  framework: 'DfE NC',      band: 'y2',     title: 'Locational Knowledge: name and locate the 7 continents, key world countries and flags' }
   };
 
@@ -323,7 +327,7 @@
         { activity: 'science/human-body/cells.html', title: 'My Body: cells', range: ['y7', 'y8'], live: true },
         { activity: 'science/human-body/growing.html', title: 'My Body: growing up', range: ['y2', 'y5'], live: true },
         { activity: 'science/human-body/body.html', title: 'My Body: the whole body', range: ['y7', 'y9'], live: true },
-        { activity: 'science/living-earth.html', title: 'Living Earth', range: ['eyfs', 'y4'], live: true },
+        { activity: 'science/living-earth.html', title: 'Living Earth', range: ['eyfs', 'y5'], live: true },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
         { activity: null, title: 'Working Scientifically & KS3 Science', range: ['y7', 'y9'], live: false }
       ]
@@ -1056,10 +1060,10 @@
       pathway: 'science',
       kind: 'ladder',
       stageSource: 'science/living-earth/stages.js',
-      range: ['eyfs', 'y4'],
+      range: ['eyfs', 'y5'],
       ukCode: 'EYFS-S-Seasons',
       aet: ['aet-learn', 'aet-comm'],
-      summary: 'Explore weather and seasons, read maps, compare rocks, fossils and shadows, and follow water and rivers in a paper world from Reception to Year 4.',
+      summary: 'Explore weather and seasons, read maps, compare rocks, fossils and shadows, follow water and rivers, and turn the Earth to make day and night, in a paper world from Reception to Year 5.',
       stages: [
         { id: 'sun-cloud-rain', name: 'Sun, cloud, rain',     skill: 'Finding the weather', band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-learn'], homeTip: 'Look out of the window together and point to a cloud. Say one short sentence: “That is a cloud.”' },
         { id: 'wind-snow',      name: 'Wind and snow',        skill: 'Making the weather',  band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-learn'], homeTip: 'On a windy day, find something the wind is moving, such as a tree or the washing.' },
@@ -1101,7 +1105,18 @@
         { id: 'drop-journey', name: 'The drop’s journey', skill: 'The water cycle', band: 'y4', ukCode: 'DfE-Y4-S-WaterCycle', aet: ['aet-learn'], homeTip: 'When it rains, ask where the water goes next.' },
         { id: 'water-names', name: 'The science names', skill: 'The water cycle', band: 'y4', ukCode: 'DfE-Y4-S-WaterCycle', aet: ['aet-comm'], homeTip: 'Say “evaporation” when washing dries and “condensation” when a cold window has drops on it.' },
         { id: 'river-start', name: 'From start to sea', skill: 'Rivers', band: 'y4', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'On a map, trace a river from the hills to the sea with a finger.' },
-        { id: 'river-parts', name: 'Parts of a river', skill: 'Rivers', band: 'y4', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-comm'], homeTip: 'By a stream or river, point to the bank and the water.' }
+        { id: 'river-parts', name: 'Parts of a river', skill: 'Rivers', band: 'y4', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-comm'], homeTip: 'By a stream or river, point to the bank and the water.' },
+        { id: 'sun-earth-moon', name: 'Sun, Earth and Moon', skill: 'Earth and space', band: 'y5', ukCode: 'DfE-Y5-S-Bodies', aet: ['aet-learn'], homeTip: 'Use a beach ball, a pea and a grain of rice to talk about the Sun, the Earth and the Moon.' },
+        { id: 'earth-turns', name: 'Why we have day and night', skill: 'Earth and space', band: 'y5', ukCode: 'DfE-Y5-S-DayNight', aet: ['aet-learn'], homeTip: 'Shine a torch on a ball in a dark room and turn the ball slowly.' },
+        { id: 'sun-seems', name: 'The Sun seems to move', skill: 'Earth and space', band: 'y5', ukCode: 'DfE-Y5-S-DayNight', aet: ['aet-learn'], homeTip: 'On a bus or train, watch the trees seem to go past.' },
+        { id: 'one-year', name: 'One day, one year', skill: 'Earth and space', band: 'y5', ukCode: 'DfE-Y5-S-Orbit', aet: ['aet-learn'], homeTip: 'Walk once round a chair for one year, and turn on the spot for one day.' },
+        { id: 'moon-round', name: 'The Moon goes round the Earth', skill: 'Earth and space', band: 'y5', ukCode: 'DfE-Y5-S-Moon', aet: ['aet-learn'], homeTip: 'Look for the Moon in the day as well as at night.' },
+        { id: 'weathering', name: 'Ice breaks rock', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Fill a plastic tub to the line with water, freeze it, and see how the ice comes up higher.' },
+        { id: 'erosion', name: 'The river carries the bits', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Pour water down a pile of sand and see where the sand ends up.' },
+        { id: 'waterfall', name: 'How a waterfall is made', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Look at a photo of a waterfall and find the rock at the top.' },
+        { id: 'meander', name: 'Bends in a river', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Find a river on a map and trace its bends with a finger.' },
+        { id: 'flood', name: 'When a river floods', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'After heavy rain, look at a river from a safe place and see how high it is.' },
+        { id: 'river-story', name: 'The river’s whole story', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Tell the story of a river together, from the hills to the sea.' }
       ]
     },
     'geography/world-explorer.html': {
@@ -3068,7 +3083,7 @@
   }
 
   var api = {
-    version: 44,
+    version: 46,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

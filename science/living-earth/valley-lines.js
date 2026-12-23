@@ -37,7 +37,7 @@ const ValleyLines = {
     "The water runs fast on the outside. Over many years it wears the bank away.",
     "It runs slowly on the inside. It drops sand.",
     "Over many years the bend gets bigger.",
-    "Where does the river wear the bank away? On the outside."
+    "Which side of the bend wears away? The outside."
   ],
   "51": [
     "The river is inside its banks.",

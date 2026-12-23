@@ -3,7 +3,7 @@
 const Valley=(()=>{
   const {add:ask}=Field;
   const {cycle,variant}=YearFive;
-  ask(47,'which',1,'pick','water','It is a freezing night. Which rock will the ice break?','Look for the water.','Yes! The water freezes and pushes.','solid dry');
+  ask(47,'which',1,'pick','water','It will freeze tonight. Which rock will the ice break?','Look for the water.','Yes! The water freezes and pushes.','solid dry');
   ask(47,'crack',1,'pick','wider','The water freezes. What happens to the crack?','Ice needs more room.','Yes! The crack gets wider.','same solid');
   ask(47,'order',2,'order','water','What happens first?','First, rain runs in.','Yes! Water, ice, broken rock.','ice split');
   ask(47,'time',2,'word','many winters','How long does it take to break a big rock?','The crack grows a little each time.','Yes! Many winters.',['one night','one week']);
@@ -23,7 +23,7 @@ const Valley=(()=>{
   ask(49,'time',3,'word','thousands of years','How long does it take?','Rock wears away very slowly.','Yes! Thousands of years.',['one day','one year']);
   ask(50,'bend',1,'find','bend','Tap a meander.','Look for a bend.','Yes! A meander.','straight mouth');
   ask(50,'side',1,'find','outside','Tap the outside of the bend.','It is the long way round.','Yes! The outside.','inside straight');
-  ask(50,'wear',2,'find','outside','Where does the river wear the bank away?','The fast water does it.','Yes! On the outside.','inside straight');
+  ask(50,'wear',2,'find','outside','Which side of the bend wears away?','The fast water does it.','Yes! The outside.','inside straight');
   ask(50,'later',2,'pick','bigger','Many years go by. What will the bend look like?','The outside wears away.','Yes! The bend gets bigger.','straight dry');
   ask(50,'word',3,'word','meander','A bend in a river. What is it called?','Think of the river from above.','Yes! A meander.','tributary mouth');
   ask(51,'make',1,'make','rain','Make the river flood.','It needs more water.','Yes! Too much rain.','white Sun');
@@ -71,7 +71,7 @@ const Valley=(()=>{
       q.bend=q.example?1:cycle(q,counts,'bend-direction',3);
       q.place=bend?['meadow-above','forest-river','meadow-above','waters','meadow-above'][count%5]:'meadow-above';
       if(q.id==='s50-side'&&odd&&!first)variant(q,'inside',['outside','straight'],'It is the short way round.','The inside.','Tap the inside of the bend.');
-      if(q.id==='s50-wear'&&odd)variant(q,'inside',['outside','straight'],'The slow water does it.','On the inside.','Where does the river drop its sand?');
+      if(q.id==='s50-wear'&&odd)variant(q,'inside',['outside','straight'],'The slow water does it.','The inside.','Which side of the bend gets the sand?');
       if(!q.step&&q.id==='s50-side')q.choices=['outside','inside'];
     }
     if(n===51){
