@@ -39,7 +39,7 @@ const YearScenes = (() => {
     await beat('In a storm, I go indoors.',6900,()=>visit());
   }
   async function tree(s,q,beat) {
-    await beat('The tree is bare. It is winter.',6700,async () => {
+    await beat('It is winter. There is no snow. The tree is bare.',6700,async () => {
       await S.grow('winter');
       label('winter');
     });

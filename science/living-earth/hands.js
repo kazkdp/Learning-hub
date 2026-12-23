@@ -72,7 +72,6 @@ const Hands = (() => {
     t.carrying=true;
     M.lift(true);
     if (manual) noise(300,.4,.1);
-    instruction(t,'Take it to the tree.');
     frame.dataset.hand='carry';
   }
   async function water(wait,valid) {
@@ -131,7 +130,7 @@ const Hands = (() => {
     frame.dataset.hand=carry?'catch':'swipe';
     frame.tabIndex=0;
     if (carry) wander();
-    instruction(t,carry?'Catch the cloud.':'Swipe to make wind.');
+    instruction(t,carry?Weather.carryLine:'Swipe to make wind.');
     listenWeather(t,frame,M,caught,idle,complete);
   }
   async function demoCatch(s) {

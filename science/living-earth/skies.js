@@ -36,7 +36,9 @@ const Skies = (() => {
     playing = source;
   }
   function stormTag(word) {
-    tag({word,key:'storm',offset:word==='lightning'?173:0,at:[1098,word==='lightning'?430:177]});
+    const storm=Motion.pieces.storm;
+    const [x]=Motion.project(storm.x,storm.y,storm.home.depth);
+    tag({word,key:'storm',offset:word==='lightning'?173:0,at:[x>768?454:1098,word==='lightning'?430:177]});
   }
   const add=(k,html,box)=>S.add(k,html,box,Motion.layers.air.sheet);
   async function strike(wait, thunder) {

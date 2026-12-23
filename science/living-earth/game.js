@@ -253,6 +253,25 @@
       if (state === 'is-off') btn.disabled = true;
     }
   }
+  // Stars records every first answer. Explain its daily limit only once per
+  // page, leaving other notices (including slow-down prompts) untouched.
+  let explained=false;
+  function dailyNotice() {
+    const fx=document.querySelector('lh-stars-fx')?.shadowRoot;
+    const toast=fx?.querySelector('.toast');
+    const text=toast?.textContent;
+    if (!text?.startsWith('You already won a star for this one today')) return;
+    if (!explained) { explained=true; return; }
+    toast.remove();
+    const live=fx.querySelector('.sr');
+    if (!live) return;
+    const observer=new MutationObserver(()=>{
+      if (live.textContent===text) live.textContent='';
+      observer.disconnect();
+    });
+    observer.observe(live,{childList:true});
+    setTimeout(()=>observer.disconnect(),500);
+  }
   function score(item, right) {
     const { q, plan } = item;
     const g = guard.finishItem(right);
@@ -263,8 +282,9 @@
     const meta = { stageId:stage.id, band:stage.band, step:q.step, prompt:q.line,
       support:item.prompted ? 'prompted' : 'none', ms:g.ms, impulsive:g.impulsive, hints:g.hints };
     const skill = stage.skills?.[q.kind] || stage.skill;
-    if (right) Stars.win(skill, q.id, meta);
-    else Stars.miss(skill, q.id, meta);
+    if (right) {
+      if (!Stars.win(skill, q.id, meta)) dailyNotice();
+    } else Stars.miss(skill, q.id, meta);
     ladder.result(plan, right, meta);
   }
   async function choose(key, copy) {
