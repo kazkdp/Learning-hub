@@ -1,0 +1,8 @@
+# Living Earth atlas
+
+Run `python art-brief/atlas.py downloads` from this folder with the following files in downloads. The app serves only local artwork and projected points. The two hemispheres use orthographic projection. The flat map uses Robinson interpolation, centred on Greenwich.
+
+* [Natural Earth](https://www.naturalearthdata.com/), public domain. [50m land](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson) as `coast` and [110m countries](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson) as `countries`. The latter provides the two continental silhouettes.
+* Peter Bird (2003), [An updated digital model of plate boundaries](https://doi.org/10.1029/2001GC000252), PB2002 via fraxen/tectonicplates. [Boundaries](https://raw.githubusercontent.com/fraxen/tectonicplates/master/GeoJSON/PB2002_boundaries.json) as `borders`, [plates](https://raw.githubusercontent.com/fraxen/tectonicplates/master/GeoJSON/PB2002_plates.json) as `plates`. Small subdivisions omitted.
+* USGS Earthquake Hazards Program, [ComCat, M6.5+ from 2000 to 2024](https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2000-01-01&endtime=2025-01-01&minmagnitude=6.5) as `earthquakes`. Sampled for legibility.
+* Smithsonian Institution, Global Volcanism Program, Volcanoes of the World 5.4.1, [Holocene list](https://volcano.si.edu/database/list_volcano_holocene_excel.cfm) as `volcanos`. [DOI](https://doi.org/10.5479/si.GVP.VOTW5-2022). A teaching selection of 59 near boundaries and Kīlauea.

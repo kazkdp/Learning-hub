@@ -52,8 +52,9 @@ const Weather = (() => {
   const moving = { world: ['tree', 'washing', 'boat'], hill: ['tree', 'washing'], sea: ['boat'] };
   let history = [], counts = {}, turn = 0;
   const keep = {
-    save: () => ({ weather: { history, counts, turn }, worlds:Worlds.save(),garden:Garden.save(),water:Water.save() }),
+    save: () => ({ explorer:Explorer.again, weather: { history, counts, turn }, worlds:Worlds.save(),garden:Garden.save(),water:Water.save() }),
     load(data) {
+      Explorer.again=data.explorer;
       // A partial weather record must not prevent the ladder resuming a valid save.
       Worlds.load(data.worlds); Garden.load(data.garden); Water.load(data.water);
       const saved = data.weather || {};
@@ -63,7 +64,7 @@ const Weather = (() => {
       counts = Object.fromEntries(Object.entries(saved.counts || {}).filter(([,n]) => valid(n)));
       turn = valid(saved.turn) ? saved.turn : 0;
     },
-    reset() { Worlds.load(); Garden.load(); Water.load(); history = []; counts = {}; turn = 0; }
+    reset() { Explorer.again=false; Worlds.load(); Garden.load(); Water.load(); history = []; counts = {}; turn = 0; }
   };
   function locations(task, stage, step) {
     // Keep the tree in view for the windy word's tip, and the whole house

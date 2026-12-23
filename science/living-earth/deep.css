@@ -1,0 +1,59 @@
+.y-work .deep-ring{z-index:2;min-width:36px;min-height:36px;box-sizing:border-box}
+.y-work .deep-ring.is-off{opacity:.35}
+.lit-part{border-radius:50%;background:#fff7b588;box-shadow:0 0 0 .56cqw #fff,0 0 0 .88cqw #815320,0 0 2cqw 1cqw #ffca39;z-index:1}
+.y-work .y-label{display:grid;place-items:center;font-size:clamp(12px,2.65cqw,24px);background:#fff7dc}
+.core-hole{background:#482813;box-shadow:inset 2px 6px 7px #20130f;border-radius:50%}
+.slice-cap{clip-path:polygon(51% 4%,98% 0,100% 65%,34% 65%,38% 28%)}
+.deep-time{isolation:isolate;border-radius:1em;overflow:hidden;display:grid;place-items:center;background:#fffae9;box-shadow:var(--paper-lift);font-size:clamp(12px,3cqw,25px);font-weight:600;color:#273248;z-index:4}
+.deep-time b{position:absolute;inset:0;background:#f6ca65;transform-origin:left;animation:deep-fill 2s ease-out both;z-index:-1}
+@keyframes deep-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.y-sheet .geo-map{filter:drop-shadow(0 .7cqw .6cqw #31220750)}
+.geo-map .land,.y-sheet .land{pointer-events:none}
+.south-lift{filter:drop-shadow(0 4px 3px #142635);transform:translateY(-4%)}
+.south-lift img{filter:brightness(1.23)}
+.y-work .atlas-pin{filter:drop-shadow(0 0 1px white) drop-shadow(0 0 1px white)}
+.y-sheet .material{border-radius:50%;overflow:hidden}
+.y-sheet .material img{transform:scale(1.045)}
+.ruler{background:repeating-linear-gradient(to right,#6c4d22 0 2px,transparent 2px 22%) top/100% 40% no-repeat,#ffd884;box-shadow:var(--paper-lift)}
+.nail{background:#ffe5c1;border:1px solid white;border-radius:44%;transform-origin:bottom}
+.deep-sea{background:#62bedb}
+.deep-continent{filter:drop-shadow(.4cqw .6cqw .36cqw #16325f77)}
+.deep-static{border-radius:50%}
+.rock-block{filter:drop-shadow(.5cqw 1cqw .65cqw #48302244)}
+.rock-strip{position:absolute;top:0;width:2.153%;height:100%;overflow:hidden}
+.rock-strip img{position:absolute;width:4645.16%;max-width:none;height:40%;top:47%}
+.rock-strip:nth-child(36),.rock-strip:last-child{width:1.39%}
+.rock-strip:nth-child(36) img,.rock-strip:last-child img{width:7194.24%;left:auto!important;right:0}
+.rock-strip:nth-child(36) img{right:-3597%}
+.rock-strip:nth-child(37):after{content:"";position:absolute;top:47%;height:40%;border-left:solid .36cqw #382e26}
+.fault .rock-strip:nth-child(37):after{top:18%;height:66%}
+.rock-strip:nth-child(37):before{border-left:0}
+.rock-strip:before{content:'';position:absolute;inset:46% 0 14%;background:#afbf70}
+.fault .rock-strip:before{top:18%;background:linear-gradient(#a5bc69,#b9c77e 64%,#809055 65%)}
+.fault .rock-strip .wall{top:60%;height:24%}
+.fault .rock-strip .across{top:24%;height:27%}
+.rock-grip{background:#f6cb70;border-radius:38%;border:.5cqw solid #fff5d2;box-shadow:var(--paper-lift);z-index:1}
+.rock-grip:after{content:'';position:absolute;inset:20% 28%;background:repeating-linear-gradient(90deg,#96743d 0 14%,transparent 15% 38%)}
+.rock-grip.vertical:after{rotate:90deg}
+.rock-grip.turn-grip{outline:3px solid #214f60}
+.grip-tap{z-index:3;cursor:grab}
+.quake-wave{border-radius:50%;border:.5cqw solid #fff7d6;animation:spread-wave 1.1s both}
+@keyframes spread-wave{from{scale:.4}to{scale:7;opacity:0}}
+.cone-close{transform:scale(1.33);transform-origin:60% 47%}
+.volcano-cap{clip-path:polygon(43% 17%,57% 17%,65% 37%,81% 78%,70% 90%,50% 93%,30% 90%,21% 78%,35% 37%)}
+.volcano-cap.wide{clip-path:polygon(36% 32%,64% 32%,98% 57%,63% 89%,36% 89%,4% 57%)}
+.press-hot{border:.55cqw dashed #fff5c5;border-radius:50%}
+.ash-cloud i{position:absolute;width:48%;height:87%;border-radius:50%;background:#777671;box-shadow:inset 0 -.5cqw .5cqw #39302d55,0 .3cqw .2cqw #55473a44}
+.ash-cloud i:nth-child(2){left:52%;top:10%;background:#928e88}
+.ash-cloud i:last-child{left:26%;top:-17%;background:#afaca6}
+.tiny-dot{border-radius:50%;background:#ffdb4d;outline:.1cqw solid #3c2716}
+.example-card{overflow:hidden;box-shadow:var(--paper-lift);border-radius:5%}
+.deep-rock{overflow:hidden}
+.deep-therm{border:.64cqw solid #fff4db;border-radius:4cqw;background:#eae6d9;box-shadow:var(--paper-lift)}
+.deep-therm b{position:absolute;bottom:0;left:0;width:100%;background:#d44c30;height:8%;border-radius:4cqw}
+.deep-therm:after{content:'';position:absolute;bottom:-5%;left:-50%;width:200%;aspect-ratio:1;border-radius:50%;background:#d44c30;border:.55cqw solid #fff4db}
+.lamp-light{background:#fff38c7a;clip-path:polygon(0 34%,100% 0,100% 100%,0 37%)}
+.activity .deep-time{width:88%!important;font-size:clamp(12px,2.6cqw,22px);height:20%!important}
+.y-work .pod.loose>img{width:100%;height:100%}
+.rising .magma-rise,.flowing .lava-run{stroke-dasharray:100;stroke-dashoffset:100}
+.flowing .ash-cloud{opacity:0}
