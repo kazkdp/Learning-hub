@@ -20,24 +20,781 @@
     "They had hot chocolate, just as they always did. Nia drew the pipes on the back of the list. She drew the crack, the new piece and the red wheel.",
     "The next Saturday, the pool was open. Nia floated on her back and listened. Glug, glug, glug. Nobody else knew what it was. Nia did."
   ],
+  "easyPages": [
+    "Every Saturday, Nia went swimming with Dad. First the bus. Then the pool. Then hot chocolate.",
+    "This Saturday, the pool was closed. A pipe had burst.",
+    "Nia's tummy felt tight. She flapped her hands.",
+    "\"I want to swim,\" said Nia. \"Me too,\" said Dad. They sat on the wall.",
+    "Dad got out a pen. \"One thing has changed,\" he said. \"What is the same?\"",
+    "The bag was the same. The bus was the same. The hot chocolate was the same.",
+    "Nia felt a bit better. \"Where does the water go?\" she asked.",
+    "\"Good question,\" said Jo. Jo had come to mend the pipe.",
+    "Jo showed Nia the pipes. One pipe had a long crack.",
+    "Jo put in a new pipe. Nia turned the big red wheel. Glug, glug, glug!",
+    "Then they had hot chocolate. Nia drew the pipes.",
+    "Next Saturday, the pool was open. Nia heard a sound in the water. Glug, glug, glug. Nia knew what it was."
+  ],
   "talk": {
     "order": [
       2,
       6,
       10
     ],
-    "questions": [
-      {
-        "ask": "What was different that Saturday?",
-        "right": "No swimming",
-        "wrong": [
-          "No bus",
-          "No hot chocolate"
-        ]
-      }
+    "ask": [
+      "What stayed the same that Saturday?",
+      "What helped Nia feel better?"
     ]
   },
-  "newWords": {},
+  "newWords": {
+    "after": {
+      "phonics": [
+        "af",
+        "ter"
+      ]
+    },
+    "always": {
+      "phonics": [
+        "al",
+        "ways"
+      ]
+    },
+    "an": {
+      "phonics": [
+        "a",
+        "n"
+      ]
+    },
+    "as": {
+      "phonics": [
+        "a",
+        "s"
+      ]
+    },
+    "asked": {
+      "phonics": [
+        "ask",
+        "ed"
+      ]
+    },
+    "away": {
+      "phonics": [
+        "a",
+        "way"
+      ]
+    },
+    "bag": {
+      "phonics": [
+        "b",
+        "a",
+        "g"
+      ]
+    },
+    "before": {
+      "phonics": [
+        "be",
+        "fore"
+      ]
+    },
+    "best": {
+      "phonics": [
+        "b",
+        "e",
+        "st"
+      ]
+    },
+    "better": {
+      "phonics": [
+        "bet",
+        "ter"
+      ]
+    },
+    "boots": {
+      "phonics": [
+        "b",
+        "oo",
+        "t",
+        "s"
+      ]
+    },
+    "brings": {
+      "phonics": [
+        "br",
+        "i",
+        "ng",
+        "s"
+      ]
+    },
+    "broken": {
+      "phonics": [
+        "bro",
+        "ken"
+      ]
+    },
+    "burst": {
+      "phonics": [
+        "b",
+        "ur",
+        "st"
+      ]
+    },
+    "bursts": {
+      "phonics": [
+        "b",
+        "ur",
+        "st",
+        "s"
+      ]
+    },
+    "bus": {
+      "phonics": [
+        "b",
+        "u",
+        "s"
+      ]
+    },
+    "but": {
+      "phonics": [
+        "b",
+        "u",
+        "t"
+      ]
+    },
+    "changed": {
+      "phonics": [
+        "ch",
+        "a",
+        "n",
+        "g",
+        "ed"
+      ]
+    },
+    "cheer": {
+      "phonics": [
+        "ch",
+        "eer"
+      ]
+    },
+    "chocolate": {
+      "phonics": [
+        "choc",
+        "o",
+        "late"
+      ]
+    },
+    "closed": {
+      "phonics": [
+        "cl",
+        "o",
+        "s",
+        "ed"
+      ]
+    },
+    "come": {
+      "phonics": [
+        "c",
+        "o",
+        "me"
+      ]
+    },
+    "cover": {
+      "phonics": [
+        "cov",
+        "er"
+      ]
+    },
+    "crack": {
+      "phonics": [
+        "cr",
+        "a",
+        "ck"
+      ]
+    },
+    "dad": {
+      "phonics": [
+        "d",
+        "a",
+        "d"
+      ]
+    },
+    "day": {
+      "phonics": [
+        "d",
+        "ay"
+      ]
+    },
+    "drew": {
+      "phonics": [
+        "dr",
+        "ew"
+      ]
+    },
+    "else": {
+      "phonics": [
+        "el",
+        "se"
+      ]
+    },
+    "every": {
+      "phonics": [
+        "ev",
+        "ery"
+      ]
+    },
+    "far": {
+      "phonics": [
+        "f",
+        "ar"
+      ]
+    },
+    "fat": {
+      "phonics": [
+        "f",
+        "a",
+        "t"
+      ]
+    },
+    "felt": {
+      "phonics": [
+        "f",
+        "e",
+        "l",
+        "t"
+      ]
+    },
+    "flap": {
+      "phonics": [
+        "fl",
+        "a",
+        "p"
+      ]
+    },
+    "flapped": {
+      "phonics": [
+        "fl",
+        "a",
+        "pp",
+        "ed"
+      ]
+    },
+    "floated": {
+      "phonics": [
+        "fl",
+        "oa",
+        "t",
+        "ed"
+      ]
+    },
+    "glug": {
+      "phonics": [
+        "gl",
+        "u",
+        "g"
+      ]
+    },
+    "go": {
+      "phonics": [
+        "g",
+        "o"
+      ]
+    },
+    "hand": {
+      "phonics": [
+        "h",
+        "a",
+        "n",
+        "d"
+      ]
+    },
+    "has": {
+      "phonics": [
+        "h",
+        "a",
+        "s"
+      ]
+    },
+    "heard": {
+      "phonics": [
+        "h",
+        "ear",
+        "d"
+      ]
+    },
+    "hot": {
+      "phonics": [
+        "h",
+        "o",
+        "t"
+      ]
+    },
+    "i": {
+      "phonics": [
+        "I"
+      ]
+    },
+    "is": {
+      "phonics": [
+        "i",
+        "s"
+      ]
+    },
+    "jo": {
+      "phonics": [
+        "J",
+        "o"
+      ]
+    },
+    "know": {
+      "phonics": [
+        "kn",
+        "ow"
+      ]
+    },
+    "let": {
+      "phonics": [
+        "l",
+        "e",
+        "t"
+      ]
+    },
+    "lifted": {
+      "phonics": [
+        "lift",
+        "ed"
+      ]
+    },
+    "liked": {
+      "phonics": [
+        "l",
+        "i",
+        "k",
+        "ed"
+      ]
+    },
+    "list": {
+      "phonics": [
+        "l",
+        "i",
+        "st"
+      ]
+    },
+    "listened": {
+      "phonics": [
+        "lis",
+        "ten",
+        "ed"
+      ]
+    },
+    "me": {
+      "phonics": [
+        "m",
+        "e"
+      ]
+    },
+    "mend": {
+      "phonics": [
+        "m",
+        "e",
+        "n",
+        "d"
+      ]
+    },
+    "metal": {
+      "phonics": [
+        "met",
+        "al"
+      ]
+    },
+    "name": {
+      "phonics": [
+        "n",
+        "a-e",
+        "m"
+      ]
+    },
+    "new": {
+      "phonics": [
+        "n",
+        "ew"
+      ]
+    },
+    "nia": {
+      "phonics": [
+        "N",
+        "ia"
+      ]
+    },
+    "nia's": {
+      "phonics": [
+        "N",
+        "ia",
+        "'s"
+      ]
+    },
+    "nobody": {
+      "phonics": [
+        "no",
+        "bod",
+        "y"
+      ]
+    },
+    "number": {
+      "phonics": [
+        "num",
+        "ber"
+      ]
+    },
+    "old": {
+      "phonics": [
+        "o",
+        "l",
+        "d"
+      ]
+    },
+    "ones": {
+      "phonics": [
+        "one",
+        "s"
+      ]
+    },
+    "only": {
+      "phonics": [
+        "on",
+        "ly"
+      ]
+    },
+    "open": {
+      "phonics": [
+        "o",
+        "pen"
+      ]
+    },
+    "order": {
+      "phonics": [
+        "or",
+        "der"
+      ]
+    },
+    "part": {
+      "phonics": [
+        "p",
+        "ar",
+        "t"
+      ]
+    },
+    "pen": {
+      "phonics": [
+        "p",
+        "e",
+        "n"
+      ]
+    },
+    "piece": {
+      "phonics": [
+        "p",
+        "ie",
+        "ce"
+      ]
+    },
+    "pipe": {
+      "phonics": [
+        "p",
+        "i-e",
+        "p"
+      ]
+    },
+    "pipes": {
+      "phonics": [
+        "p",
+        "i-e",
+        "p",
+        "s"
+      ]
+    },
+    "pool": {
+      "phonics": [
+        "p",
+        "oo",
+        "l"
+      ]
+    },
+    "question": {
+      "phonics": [
+        "ques",
+        "tion"
+      ]
+    },
+    "read-past": {
+      "phonics": [
+        "r",
+        "ea",
+        "d"
+      ],
+      "say": "red"
+    },
+    "same": {
+      "phonics": [
+        "s",
+        "a-e",
+        "m"
+      ]
+    },
+    "saturday": {
+      "phonics": [
+        "Sat",
+        "ur",
+        "day"
+      ]
+    },
+    "see": {
+      "phonics": [
+        "s",
+        "ee"
+      ]
+    },
+    "shall": {
+      "phonics": [
+        "sh",
+        "a",
+        "ll"
+      ]
+    },
+    "showed": {
+      "phonics": [
+        "sh",
+        "ow",
+        "ed"
+      ]
+    },
+    "sign": {
+      "phonics": [
+        "s",
+        "i",
+        "gn"
+      ]
+    },
+    "so": {
+      "phonics": [
+        "s",
+        "o"
+      ]
+    },
+    "sound": {
+      "phonics": [
+        "s",
+        "ou",
+        "n",
+        "d"
+      ]
+    },
+    "still": {
+      "phonics": [
+        "st",
+        "i",
+        "ll"
+      ]
+    },
+    "swim": {
+      "phonics": [
+        "sw",
+        "i",
+        "m"
+      ]
+    },
+    "swimming": {
+      "phonics": [
+        "swim",
+        "ming"
+      ]
+    },
+    "tell": {
+      "phonics": [
+        "t",
+        "e",
+        "ll"
+      ]
+    },
+    "that": {
+      "phonics": [
+        "th",
+        "a",
+        "t"
+      ]
+    },
+    "them": {
+      "phonics": [
+        "th",
+        "e",
+        "m"
+      ]
+    },
+    "thin": {
+      "phonics": [
+        "th",
+        "i",
+        "n"
+      ]
+    },
+    "thing": {
+      "phonics": [
+        "th",
+        "i",
+        "ng"
+      ]
+    },
+    "this": {
+      "phonics": [
+        "th",
+        "i",
+        "s"
+      ]
+    },
+    "ticket": {
+      "phonics": [
+        "tick",
+        "et"
+      ]
+    },
+    "tight": {
+      "phonics": [
+        "t",
+        "igh",
+        "t"
+      ]
+    },
+    "today": {
+      "phonics": [
+        "to",
+        "day"
+      ]
+    },
+    "too": {
+      "phonics": [
+        "t",
+        "oo"
+      ]
+    },
+    "took": {
+      "phonics": [
+        "t",
+        "oo",
+        "k"
+      ]
+    },
+    "turn": {
+      "phonics": [
+        "t",
+        "ur",
+        "n"
+      ]
+    },
+    "turned": {
+      "phonics": [
+        "t",
+        "ur",
+        "n",
+        "ed"
+      ]
+    },
+    "twelve": {
+      "phonics": [
+        "tw",
+        "e",
+        "l",
+        "ve"
+      ]
+    },
+    "up": {
+      "phonics": [
+        "u",
+        "p"
+      ]
+    },
+    "voice": {
+      "phonics": [
+        "v",
+        "oi",
+        "ce"
+      ]
+    },
+    "wall": {
+      "phonics": [
+        "w",
+        "all"
+      ]
+    },
+    "want": {
+      "phonics": [
+        "w",
+        "a",
+        "n",
+        "t"
+      ]
+    },
+    "wanted": {
+      "phonics": [
+        "want",
+        "ed"
+      ]
+    },
+    "water": {
+      "phonics": [
+        "wa",
+        "ter"
+      ]
+    },
+    "we": {
+      "phonics": [
+        "w",
+        "e"
+      ]
+    },
+    "what": {
+      "phonics": [
+        "wh",
+        "a",
+        "t"
+      ]
+    },
+    "wheel": {
+      "phonics": [
+        "wh",
+        "ee",
+        "l"
+      ]
+    },
+    "where": {
+      "phonics": [
+        "wh",
+        "ere"
+      ]
+    },
+    "while": {
+      "phonics": [
+        "wh",
+        "i-e",
+        "l"
+      ]
+    },
+    "with": {
+      "phonics": [
+        "w",
+        "i",
+        "th"
+      ]
+    },
+    "woman": {
+      "phonics": [
+        "wo",
+        "man"
+      ]
+    },
+    "you": {
+      "phonics": [
+        "y",
+        "ou"
+      ]
+    }
+  },
   "look": "Nia is about eight, with brown skin and two short plaits, in a red coat with a blue swimming bag. Dad has a short beard and a green coat. Jo wears orange work clothes and big boots. Nia's feelings show quietly, in her hands and shoulders. The list and the sign show little drawings, never words. Soft watercolour and pencil on cream, few objects, plenty of empty space, no letters or numbers anywhere.",
   "pictures": {
     "p01": "Nia and Dad on the bus. The blue bag is on her knee.",
