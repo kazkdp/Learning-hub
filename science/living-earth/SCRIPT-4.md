@@ -55,7 +55,7 @@ Each comes back after a right answer, as in `SCRIPT-MOVEMENT.md` section 6. Neve
 - **`table`:** a wooden table under a window, inside the red-roofed house. The view goes in through the house's door and comes back out the same way. On the left stands a small fridge with a freezer at the top; on the right a sunny window sill. Used in stages 34, 35 and 37.
 - **`path`:** the flat stone path in front of the house, in place `hill`. The puddles of stage 36 lie on it.
 - `lakes` and `palms`: two other landscapes, for stage 39.
-- `valley` and `forest-river`: two rivers with a tributary, for stages 40 and 41. Each may be flipped left to right, which makes four.
+- `waters` and `forest-river`: two rivers with a tributary, for stages 40 and 41. `waters` is already painted and traced (see `SCRIPT-WORLDS.md` and `worlds.js`), so add only the outlines for its source, mouth, tributary and banks. Each may be flipped left to right, which makes four. Add the new places to `worlds.js`.
 
 ---
 
@@ -298,7 +298,7 @@ If he does nothing for 12 seconds, the line is said again and the piece pulses.
 
 `{ id: 'river-start', name: 'From start to sea', skill: 'Rivers', line: 'Follow a river from its start to its end.' }`
 
-**Picture list:** `world` · `world-above` · `valley` and `forest-river`, each also flipped. In the pictures the river runs left to right and right to left equally often, so left never means start.
+**Picture list:** `world` · `world-above` · `waters` and `forest-river`, each also flipped. In the pictures the river runs left to right and right to left equally often, so left never means start.
 
 **Scene** (place `world`)
 
@@ -327,7 +327,7 @@ Notes: 1 "Start and end, on many rivers" · 2 "Which way the water runs" · 3 "T
 
 `{ id: 'river-parts', name: 'Parts of a river', skill: 'Rivers', line: 'Two more river words, then label it all.', noJump: true }`
 
-**Scene** (place `valley`)
+**Scene** (place `waters`)
 
 | # | What moves | Voice |
 |---|---|---|
@@ -375,8 +375,7 @@ Rules as before: no text, faces, people or animals; places under 400 KB, pieces 
 - `table`: "Inside a small paper house: a plain wooden table along the bottom, nothing on it. A sunny window with a wide empty sill on the right. On the left a small cream fridge with a freezer door at the top, both doors shut. Plain warm wall." Also `table-freezer` and `table-fridge`, exact copies with only that door open and nothing inside.
 - `lakes`: "Layered paper mountains with snow on top, a big blue lake in the middle with land all round it, dark green hills, open sky above." Its arrows go up from the lake, not from a sea.
 - `palms`: "A small hot island: a yellow beach, a few palm trees, one low green hill with a little stream, blue sea all round, open sky above."
-- `valley`: "A wide paper valley seen from a high hill. One big river starts as a thin stream high in the mountains, bends through green fields and gets wider until it reaches the sea at the side. One small river comes from other hills and joins it halfway. Clear green banks on both sides."
-- `forest-river`: "The same kind of scene in another land: a river from a high rocky hill through a dark green forest to the sea, with one small river joining it. The colours, bends and hills are different from the first picture."
+- `forest-river`: "A new land, in the same style as `waters`: a river from a high rocky hill through a dark green forest to the sea, with one small river joining it. The river runs left to right. The colours, bends and hills are different from `waters`."
 
 In both river pictures the source is clearly the highest part of the river, there is exactly one small river, and the water never crosses itself. Check that before you trace the outlines.
 
@@ -398,6 +397,6 @@ After each phase:
 - **Each stage looked at with your own eyes** at 1366×650 and 390×844, with the four checks in `LEARNED.md`. Automatic tests missed a black square behind the globe and shadows too small to see.
 - One play in calm mode, and one with sound off and no speech voice.
 - The page is never wider than the window.
-- A saved game from the live app at stage 32 goes on to stage 33. Then play one question in stages 1, 11, 20 and 32. Don't test the older stages again.
+- A saved game at stage 32 goes on to stage 33. Then play one question in stages 1, 11, 20 and 32. Don't test the older stages again.
 
 At the end, add a part called "Year 4" to `HANDOVER.md`: what passed, what you fixed, what you **didn't** test, anything different from this script, and any fact, line or picture you aren't sure about. Hand back your branch name. No screenshots.

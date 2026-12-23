@@ -5,7 +5,7 @@ Read this before you write or build anything here. It comes from Kas and his son
 ## What works: keep doing it
 
 1. **Show, then ask.** A short scene with no buttons shows every fact that is asked. The first question is about the last thing shown.
-2. **One familiar paper world.** Every close-up comes out of it, so he always knows where it came from.
+2. **One familiar home world.** Every close-up and every other place opens out of it, so he always knows where it came from.
 3. **The view follows something that is really going there,** such as the boat or the cloud. 🔒 Kas about the movement: "That's it."
 4. **Movement teaches.** At most one new hand movement in a stage, always shown first, never scored. A tap always does it too.
 5. **Few choices, big pictures.** Two, then three, then all. Short lines with one idea in each.
@@ -24,6 +24,7 @@ Read this before you write or build anything here. It comes from Kas and his son
 9. **The part that mattered was too small.** The shadows in "Which is midday?" could hardly be seen. The thing he must look at fills at least a third of its card.
 10. **A cut-out had a black square round it.** The globe passed every automatic test. Look at each new piece on its real background, in the app.
 11. **Pieces that had blown away made the page wider.** A piece that has left must not stay outside the page, even when it can't be seen.
+12. **One landscape had to teach every land word.** 🔒 Kas at stage 16: hill, river and beach were hard to tell apart. Home stays home, but a word is taught in the picture that shows it best, and then asked in several places. Change the picture when the lesson needs it, never just for a change.
 
 ## Four checks for every question
 
