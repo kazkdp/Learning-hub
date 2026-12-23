@@ -1,19 +1,6 @@
 // The ladder picks the stage and step. Only the picture, task and order of
 // the alternatives vary here. Keep the last four across visits with the ladder.
 const Weather = (() => {
-  const steps = (...notes) => notes.map(note => ({ note }));
-  const STAGE_LIST = [
-    { id: 'sun-cloud-rain', name: 'Sun, cloud, rain', skill: 'Finding the weather',
-      line: 'Find the Sun, the cloud and the rain.', band: 'eyfs',
-      parts:9, steps:steps('2 things stay bright, far apart', '3 things stay bright', 'The whole picture') },
-    { id: 'wind-snow', name: 'Wind and snow', skill: 'Making the weather',
-      line: 'Now you make the weather.', noJump: true, band: 'eyfs',
-      parts:11, skills: {find:"Finding the weather"}, steps:steps('2 to choose from', '3 to choose from', 'The whole picture, and 4 pieces') },
-    { id: 'weather-words', name: 'What is the weather?', skill: 'Weather words',
-      line: 'Say what the weather is like.', noJump: true, band: 'eyfs',
-      parts:7, steps:steps('2 words, read out straight away', '3 words, read out after a pause',
-        '3 words, in the hill and sea places') }
-  ].concat(Lessons.stages);
 
   const find = (id, answer, line, tip, shown, yes) => ({ id, kind: 'find', answer, line, tip, shown, yes });
   const first = [

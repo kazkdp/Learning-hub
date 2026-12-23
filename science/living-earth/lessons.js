@@ -1,21 +1,17 @@
 // A lesson has an unscored example, a fixed opening and three practice pools.
 const Lessons = (() => {
-  const stages = [], tasks = {};
-  function stage(id, name, skill, line, parts, notes, example, opening, noJump = false) {
-    const n = stages.length + 4;
-    stages.push({ id, name, skill, line, parts, sidetrackable:true, noJump, band:n < 7 ? 'eyfs' : 'y1',
-      steps:notes.map(note => ({note})), example, opening });
+  const stages = STAGE_LIST.slice(3), tasks = {};
+  let n = 3;
+  const stage = id => {
+    n = STAGE_LIST.findIndex(s => s.id === id) + 1;
     tasks[n] = [];
-  }
+  };
   const task = (id, step, kind, answer, line, tip, yes, choices, extra = {}) => {
-    const n = stages.length + 3;
     tasks[n].push({ id:'s'+n+'-'+id, from:step-1, kind, answer, line, tip, yes,
       shown:yes.replace(/^(Yes!|That's right\.) /, ''), choices:choices.split(' '), ...extra });
   };
 
-  stage('hot-cold','Hot and cold','Hot and cold','Find out what is hot and what is cold.',8,
-    ['Hot or cold, with real things','More things, and keeping ice cold','The ice melting, in order'],
-    'melt','melt',true);
+  stage('hot-cold');
   for (const [piece, answer, tip] of [
     ['ice','cold','Ice is cold.'], ['snowball','cold','Snow is cold.'], ['lolly','cold','An ice lolly is cold.'],
     ['fire','hot','Fire is hot.'], ['drink','hot','The steam shows it is hot.'], ['sun','hot','The Sun is hot.']
@@ -26,9 +22,7 @@ const Lessons = (() => {
   task('order',3,'order','melting','Put the pictures in order. The ice is melting.','The ice gets smaller.',
     'Yes! Ice melts into water.','melting water',{ sequence:['melting','water'], shown:'Ice, then melting ice, then water.' });
 
-  stage('day-night','Day and night','Day and night','Find out about day and night.',9,
-    ['2 to choose from, with the Sun, Moon and stars to help','The words day and night','An empty sky: only light or dark'],
-    'sun','stars');
+  stage('day-night');
   task('sun',1,'find','sun','Press the Sun. Make it night.','The Sun goes down.','Yes! Now it is night.','sun',{demoOnly:true});
   task('moon',1,'find','moon','Tap the Moon.','It is big and round.','Yes! The Moon.','moon stars house');
   task('stars',1,'find','stars','Tap the stars.','They are small. There are lots.','Yes! The stars.','stars moon house');
@@ -41,8 +35,7 @@ const Lessons = (() => {
   }
 
   const pair = 'summer winter';
-  stage('summer-winter','Summer and winter','The seasons','See the same tree in summer and winter.',9,
-    ['Two trees','The words, and what I wear','Warmest and coldest too'],'winter','summer');
+  stage('summer-winter');
   task('winter',1,'pick','winter','Tap the winter tree.','Its branches are bare.','Yes! The winter tree.',pair);
   task('summer',1,'pick','summer','Tap the summer tree.','It has green leaves.','Yes! The summer tree.',pair);
   task('cold',3,'pick','winter','Which season is the coldest?','Winter is the coldest.','Yes! Winter.',pair);
@@ -58,9 +51,7 @@ const Lessons = (() => {
   const year = ['spring','summer','autumn','winter'];
   const four = year.join(' ');
   const capital = name => name[0].toUpperCase()+name.slice(1);
-  stage('fog-rainbow-storm','Fog, rainbow and storm','More weather','Meet three new kinds of weather.',9,
-    ['Find the new weather, 2 bright','3 bright, and make a rainbow from 3 pieces','The whole picture, and 4 pieces'],
-    'press','storm');
+  stage('fog-rainbow-storm');
   task('press',1,'find','storm','Press the storm cloud.','It is big and dark.','Yes! Lightning, then thunder.',
     'storm',{demoOnly:true});
   task('fog',1,'find','fog','Tap the fog.','It covers the hills.','Yes! Fog.','fog boat house');
@@ -71,8 +62,7 @@ const Lessons = (() => {
     'lightning thunder',{press:true});
   task('make',2,'make','sun','Make a rainbow.','It needs Sun and rain.','Yes! Sun and rain.','sun rain snow wind');
 
-  stage('spring-autumn','Spring and autumn','The seasons','Two more seasons for the same tree.',7,
-    ['2 trees, spring or autumn is always the answer','3 trees, or 3 words','All 4 trees, or 4 words'],'autumn','spring');
+  stage('spring-autumn');
   const tips = ['It has blossom.','It has lots of green leaves.','Its leaves are orange and red.','Its branches are bare.'];
   year.forEach((name,i) => {
     const yes = 'Yes! '+capital(name)+'.';
@@ -80,8 +70,7 @@ const Lessons = (() => {
     task('word-'+name,2,'word',name,'Which season is it?',tips[i],yes,four);
   });
 
-  stage('round-year','Round the year','The order of the seasons','The seasons go round and round.',8,
-    ['1 gap, 2 trees','1 gap, 3 trees','2 gaps, 3 trees, no words on the ring'],'spring','summer',true);
+  stage('round-year');
   const nextTip = {summer:'Next come lots of green leaves.',autumn:'Next, the leaves change colour.',
     winter:'Next, the branches are bare.',spring:'Next, new leaves grow.'};
   year.forEach((name,i) => {
@@ -91,8 +80,7 @@ const Lessons = (() => {
   });
   task('two',3,'order','summer','Put the seasons in order.',nextTip.summer,'Yes! The seasons go round.',four);
 
-  stage('season-weather','Weather in each season','The seasons','What is the weather like in each season?',7,
-    ['2 trees','3 trees, and yes or no','4 trees, and yes or no'],'snow','snow');
+  stage('season-weather');
   task('snow',1,'pick','winter','When is snow most likely?','Snow needs cold weather.','Yes! In winter.',four);
   task('cold',1,'pick','winter','Which season is the coldest?','The branches are bare.','Yes! Winter.',four);
   task('warm',1,'pick','summer','Which season is the warmest?','It has lots of green leaves.','Yes! Summer.',four);
@@ -102,8 +90,7 @@ const Lessons = (() => {
   task('not-cold',2,'word','no','Is summer the coldest season?','Summer is the warmest.',
     "That's right. Summer is the warmest.",'yes no',{season:'summer'});
 
-  stage('long-short-days','Long days and short days','Day and night','Is it light or dark in the evening?',7,
-    ['The trees help','The words long and short','No tree to help: only light or dark'],'light','dark');
+  stage('long-short-days');
   task('light',1,'make','summer','Make the evening light.','Summer days are long.','Yes! Summer evenings are light.',pair);
   task('dark',1,'make','winter','Make the evening dark.','Winter days are short.','Yes! Winter evenings are dark.',pair);
   task('winter',1,'pick','winter',"It is 7 o'clock in the evening. Tap winter.",'In winter it gets dark early.','Yes! Winter.',pair);
@@ -111,8 +98,7 @@ const Lessons = (() => {
   task('long',2,'word','summer','When are the days long?','It is still light in the evening.','Yes! In summer.',pair);
   task('short',2,'word','winter','When are the days short?','It gets dark early.','Yes! In winter.',pair);
 
-  stage('season-fix','What is wrong?','The seasons','One thing is in the wrong season. Find it.',5,
-    ['2 things stay bright','3 things stay bright, all four seasons','The whole picture'],'summer-tree','winter-hat',true);
+  stage('season-fix');
   for (const [season,answer,wrong,replacements,tip,after] of [
     ['summer','tree','winter','summer autumn','In summer the tree has green leaves.','Yes! That is a winter tree.'],
     ['summer','hat','woolly','sunhat woolly','What do I wear when it is warm?','Yes! That is for winter.'],
