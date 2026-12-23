@@ -1,0 +1,30 @@
+[
+  {
+    "id": "who-ate-the-cake",
+    "title": "Who Ate the Cake?",
+    "band": "y1",
+    "poster": [
+      3,
+      "50% 52%",
+      1
+    ],
+    "total": 98.03033333333333,
+    "speed": 0.92,
+    "version": 1,
+    "image": "books/who-ate-the-cake/art/p03.webp"
+  },
+  {
+    "id": "the-lighthouse-code",
+    "title": "The Lighthouse Code",
+    "band": "y4",
+    "poster": [
+      7,
+      "100% 83%",
+      1.38
+    ],
+    "total": 322.18854166666665,
+    "speed": 0.92,
+    "version": 1,
+    "image": "books/the-lighthouse-code/art/p07.webp"
+  }
+]

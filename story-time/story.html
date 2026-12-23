@@ -1,238 +1,58 @@
-<!DOCTYPE html>
-<html lang="en-GB" data-root=".." data-stars-query="s">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
-  <title>Story Time – Learning Hub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../kit/kit.css?v=10">
-  <link rel="stylesheet" href="../kit/topbar.css?v=2">
-  <style>
-    body { display: flex; flex-direction: column; height: 100vh; }
-
-    /* Two panels: video on the left, questions on the right */
-    .story-grid {
-      flex: 1; min-height: 0;
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: 16px; padding: 16px;
-    }
-    .video-panel { display: flex; flex-direction: column; justify-content: center; gap: 8px; min-height: 0; }
-    .video-box {
-      width: 100%; aspect-ratio: 16 / 9; max-height: 100%;
-      background: #0f172a; border-radius: 18px; overflow: hidden;
-      box-shadow: var(--shadow); position: relative;
-    }
-    .video-box iframe, .video-box #yt { width: 100%; height: 100%; border: 0; display: block; }
-    /* The YouTube player can't be tapped (no way off the site); our own buttons drive it. */
-    .video-box iframe { pointer-events: none; }
-    .video-shield { position: absolute; inset: 0; z-index: 2; cursor: pointer; }
-    .video-box.unlocked iframe { pointer-events: auto; }
-    .video-box.unlocked .video-shield { display: none; }
-    /* While unlocked only the middle (YouTube's play button) can be tapped. */
-    .video-edge { display: none; position: absolute; z-index: 2; background: transparent; }
-    .video-box.unlocked .video-edge { display: block; }
-    .edge-top { left: 0; right: 0; top: 0; height: 32%; }
-    .edge-bottom { left: 0; right: 0; bottom: 0; height: 32%; }
-    .edge-left { left: 0; top: 32%; bottom: 32%; width: 34%; }
-    .edge-right { right: 0; top: 32%; bottom: 32%; width: 34%; }
-    .video-cover {
-      position: absolute; inset: 0; z-index: 3;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-      padding: 16px; text-align: center; color: #fff;
-      background: rgba(15, 23, 42, 0.82) center / cover no-repeat;
-    }
-    .video-cover[hidden] { display: none; }
-    .video-cover.with-thumb::before { content: ""; position: absolute; inset: 0; background: rgba(15, 23, 42, 0.35); }
-    .video-cover > * { position: relative; }
-    .cover-play {
-      width: 96px; height: 96px; border-radius: 50%; border: 4px solid #fff;
-      background: var(--green); color: #fff; font-size: 2.6rem; line-height: 1;
-      display: inline-flex; align-items: center; justify-content: center; padding-left: 8px;
-      cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-    .cover-play:hover { transform: scale(1.05); }
-    .cover-label, .cover-end { font-weight: 700; font-size: 1.35rem; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); }
-    .cover-end { font-size: 1.8rem; }
-    .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-    .video-frame { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
-    .video-controls {
-      display: flex; align-items: center; gap: 8px;
-      background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 6px 10px;
-    }
-    .video-controls[hidden] { display: none; }
-    .vc-btn {
-      font-family: inherit; font-weight: 700; font-size: 1.05rem; white-space: nowrap;
-      min-height: 46px; min-width: 52px; padding: 6px 12px;
-      border-radius: 12px; border: 2px solid var(--line); background: #f8fafc; color: var(--ink); cursor: pointer;
-    }
-    .vc-btn[hidden] { display: none; }
-    .vc-play { background: var(--green); border-color: var(--green); color: #fff; min-width: 108px; }
-    .vc-seek { flex: 1; min-width: 60px; height: 30px; accent-color: var(--green); cursor: pointer; }
-    .vc-time { color: var(--muted); font-size: 0.95rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .video-frame:fullscreen { background: #000; padding: 12px; justify-content: center; }
-    .video-frame:fullscreen .video-box { flex: 1; aspect-ratio: auto; max-height: none; border-radius: 0; }
-    .video-frame:-webkit-full-screen { background: #000; padding: 12px; justify-content: center; }
-    .video-frame:-webkit-full-screen .video-box { flex: 1; aspect-ratio: auto; max-height: none; border-radius: 0; }
-    .video-fallback {
-      position: absolute; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 10px; padding: 20px;
-      color: #e2e8f0; text-align: center; font-size: 1.1rem;
-    }
-    .video-fallback .vf-big { font-size: 1.35rem; font-weight: 700; color: #fff; }
-    .video-fallback .vf-code { font-size: 0.85rem; color: #94a3b8; }
-    .video-help {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
-      background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px;
-      font-size: 1.05rem;
-    }
-    .video-help small { color: var(--muted); }
-    .credit { color: var(--muted); font-size: 0.9rem; text-align: center; }
-
-    .quiz-panel { padding: 22px 24px; overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
-
-    /* Intro */
-    .intro-title { font-size: 1.5rem; color: var(--green); }
-    .intro-text {
-      background: var(--gold-soft); border: 2px solid #ffe3a8; border-radius: 14px;
-      padding: 14px 18px; font-size: 1.15rem; color: #5c3f09;
-    }
-    .steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-    .steps li { display: flex; align-items: center; gap: 12px; font-size: 1.1rem; }
-    .steps .num {
-      flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
-      display: inline-flex; align-items: center; justify-content: center;
-      background: var(--green); color: #fff; font-weight: 700;
-    }
-    .check { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; cursor: pointer; }
-    .check input { width: 26px; height: 26px; accent-color: var(--green); }
-
-    /* Question */
-    .q-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .chip {
-      background: var(--green-soft); color: var(--green); border: 1px solid #c7e6d2;
-      border-radius: 10px; padding: 5px 12px; font-size: 0.95rem; font-weight: 700;
-    }
-    .partbar { display: flex; border-radius: 10px; overflow: hidden; border: 2px solid var(--line); font-size: 0.85rem; }
-    .partbar span { padding: 4px 10px; color: #94a3b8; background: #f8fafc; }
-    .partbar span + span { border-left: 2px solid var(--line); }
-    .partbar span.on { background: var(--green); color: #fff; }
-
-    .q-text { font-size: 1.45rem; line-height: 1.35; }
-    .q-tools { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .options { display: flex; flex-direction: column; gap: 10px; }
-    .option {
-      display: flex; align-items: center; gap: 14px; width: 100%;
-      text-align: left; font-family: inherit; font-weight: 700; font-size: 1.2rem;
-      color: var(--ink); background: #fbfcfe;
-      border: 3px solid var(--line); border-radius: 16px;
-      padding: 12px 16px; min-height: 64px; cursor: pointer;
-      transition: border-color .15s, background .15s;
-    }
-    .option:hover:not(:disabled) { border-color: #94a3b8; background: #fff; }
-    .option .key {
-      flex-shrink: 0; width: 38px; height: 38px; border-radius: 10px;
-      display: inline-flex; align-items: center; justify-content: center;
-      background: #e2e8f0; color: #334155; font-size: 1rem;
-    }
-    .option .opt-emoji { font-size: 1.7rem; line-height: 1; }
-    .option .opt-note { margin-left: auto; font-size: 0.9rem; color: var(--muted); font-weight: 600; }
-
-    .option.is-correct { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-ink); }
-    .option.is-correct .key { background: var(--gold); color: #fff; }
-    .option.is-wrong { opacity: 0.55; border-style: dashed; cursor: default; }
-    .option:disabled { cursor: default; }
-
-    .feedback { border-radius: 14px; padding: 14px 18px; font-size: 1.15rem; }
-    .feedback.good { background: var(--gold-soft); border: 2px solid #ffd666; color: var(--gold-ink); }
-    .feedback.clue { background: var(--clue); border: 2px solid var(--clue-line); color: var(--clue-ink); }
-    .feedback .tag { display: block; font-weight: 700; margin-bottom: 4px; }
-    .feedback .btn-tool { margin-top: 10px; }
-
-    .q-bottom { display: flex; justify-content: flex-end; margin-top: auto; padding-top: 4px; }
-
-    /* Results */
-    .score {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: var(--gold-soft); border: 2px solid #ffd666; border-radius: 16px; padding: 14px 18px;
-    }
-    .score h2 { font-size: 1.45rem; color: #854d0e; }
-    .score .big { font-size: 1.8rem; font-weight: 700; color: #b26b00; white-space: nowrap; }
-    .review { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-    .review li { border-radius: 12px; padding: 10px 14px; border: 2px solid var(--line); background: #fff; font-size: 1rem; }
-    .review li.first { border-color: #ffd666; background: #fffbea; }
-    .review li.clued { border-color: var(--clue-line); background: var(--clue); }
-    .review .r-q { font-weight: 700; display: flex; justify-content: space-between; gap: 10px; }
-    .review .r-fact { color: var(--ink); font-weight: 600; margin-top: 2px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-
-    .error-box { margin: auto; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; }
-
-    @media (max-width: 900px) {
-      body { height: auto; min-height: 100vh; }
-      .story-grid { grid-template-columns: minmax(0, 1fr); }
-      .quiz-panel { overflow: visible; }
-    }
-
-    @media (max-width: 520px) {
-      .video-controls { gap: 6px; padding: 6px; }
-      .vc-btn { min-width: 46px; padding: 6px 8px; font-size: 1rem; }
-      .vc-play { min-width: 88px; }
-      .vc-time { display: none; }
-    }
-
-    @media print {
-      .topbar, .video-panel, .actions { display: none !important; }
-      body { height: auto; background: #fff; }
-      .story-grid { display: block; padding: 0; }
-      .quiz-panel { box-shadow: none; border: none; overflow: visible; }
-    }
-    html[data-spacious="1"] .q-text { font-size: 1.55rem; line-height: 1.55; letter-spacing: 0.015em; }
-    html[data-spacious="1"] .option { line-height: 1.5; letter-spacing: 0.01em; padding: 14px 18px; }
-    html[data-spacious="1"] .intro-text, html[data-spacious="1"] .feedback { line-height: 1.6; }
-  </style>
-</head>
-<body>
-  <header class="topbar" id="topbar">
-    <a class="btn-home" href="../index.html"><span aria-hidden="true">🏠</span><span class="bar-label">Home</span></a>
-    <a class="btn-tool" href="./"><span aria-hidden="true">📺</span><span class="bar-label">Stories</span></a>
-    <div class="game-id"><h1 class="topbar-title" id="story-title">Story Time</h1><span class="stage-line">📺 Story Time</span></div>
-    <button class="btn-tool" id="btn-sounds" type="button" aria-pressed="true"><span class="ico" aria-hidden="true">🔔</span><span class="tool-text">Sound on</span></button>
-  </header>
-
-  <main class="story-grid">
-    <section class="video-panel" aria-label="Story video">
-      <div class="video-frame" id="video-frame">
-        <div class="video-box" id="video-box"><div id="yt"></div></div>
-        <div class="video-controls" id="video-controls" hidden>
-          <button class="vc-btn vc-play" id="vc-play" type="button" aria-label="Play the video">▶ Play</button>
-          <button class="vc-btn" id="vc-back" type="button" aria-label="Back 10 seconds">⏪ 10</button>
-          <input class="vc-seek" id="vc-seek" type="range" min="0" max="100" step="1" value="0" aria-label="Where you are in the video">
-          <span class="vc-time" id="vc-time">0:00 / 0:00</span>
-          <button class="vc-btn" id="vc-full" type="button" aria-label="Full screen">⛶ Big</button>
-        </div>
-      </div>
-      <div class="video-help" id="video-help" hidden></div>
-      <p class="credit" id="credit"></p>
-    </section>
-
-    <section class="quiz-panel card" id="quiz" aria-live="polite">
-      <p class="message-box">Loading the story…</p>
-    </section>
-  </main>
-
-  <script src="../kit/store.js?v=5"></script>
-  <script src="../kit/stars.js"></script>
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Story Time</title>
+<link rel="stylesheet" href="assets/fonts.css?family=Quicksand">
+<link rel="icon" href="../kit/art/story-time.webp">
+<link rel="stylesheet" href="../kit/topbar.css?v=2">
+<link rel="stylesheet" href="../kit/paper.css?v=2">
+<link rel="stylesheet" href="theatre.css?v=1">
+<body data-mode="kid" data-paper="ocean" data-weave="linen">
+<header class="topbar" id="topbar">
+ <a class="btn-home" href="../index.html" aria-label="Home">🏠<span class="bar-label">Home</span></a>
+ <a class="btn-tool" href="./" aria-label="Story Time shelf">📚<span class="bar-label">Story Time</span></a>
+ <div class="game-id"><div class="topbar-title" id="gameTitle">Story Time</div></div>
+ <button class="btn-tool" id="sounds">🔔<span class="tool-text">Sound</span></button>
+ <a class="btn-tool" data-grownups href="../parent-report.html" aria-label="Grown-ups (press and hold)">👪<span class="tool-text">Grown-ups</span></a>
+</header>
+<main id="main">
+<div id="loading" role="status">Loading story…</div>
+<section id="watch" hidden>
+<div id="stage">
+<div id="screen">
+<canvas id="canvas" width="1280" height="720"></canvas>
+<button id="playCenter" class="pp-key is-lead" hidden></button>
+</div>
+<div class="controls">
+<button id="leave"></button>
+<button id="toggle" class="pp-key is-lead"></button>
+<button id="startOver"></button>
+<input aria-label="Story position" id="seek" type="range" min="0" max="100" step=".01" value="0">
+<time id="time"></time>
+<button id="volume"></button>
+<button id="cc"></button>
+<button id="options"></button>
+<button id="quizBtn" class="pp-key"></button>
+<button id="full"></button>
+</div>
+</div>
+</section>
+<section id="quiz" hidden></section>
+<section id="finish" hidden></section>
+<dialog id="modal" aria-labelledby="heading"><div class="dialogBar"><h2 id="heading"></h2><button id="close" aria-label="Close"></button></div><div id="details"></div></dialog>
+<div id="message" hidden role="status"></div>
+</main>
+<script src="../kit/store.js?v=5"></script>
+<script src="../kit/stars.js"></script>
   <script>window.Stars = window.Stars || { win: function () { return false; }, miss: function () {}, done: function () { return 0; }, save: function () {}, load: function () { return null; }, total: function () { return 0; }, lastAward: function () { return { stars: 0, effort: 0, charge: 0 }; } };</script>
-  <script src="../kit/hub-core.js?v=7"></script>
-  <script src="../kit/kit.js?v=28"></script>
-  <script src="../kit/curriculum.js?v=44"></script>
-  <script src="../kit/guard.js?v=1"></script>
-  <script src="player.js?v=8"></script>
-</body>
-</html>
+<script src="../kit/hub-core.js?v=7"></script>
+<script src="../kit/kit.js?v=28"></script>
+<script src="../kit/curriculum.js?v=45"></script>
+<script src="common.js?v=1"></script>
+<script src="../kit/guard.js?v=1"></script>
+<script src="render.js?v=1"></script>
+<script src="record.js?v=1"></script>
+<script src="player.js?v=9"></script>
+</body></html>
