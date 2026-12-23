@@ -33,6 +33,12 @@ Read this before you write or build anything here. It comes from Kas and his son
 18. **A name tag lay on top of the arrow it named,** and brown arrows vanished on brown land. Tags lie clear of arrows, and arrows stand out from every background. Check on the phone size too.
 19. **A piece behind another one stuck out,** and tapping drew a box round a river. Look at each scene after a tap, not only before it.
 20. **"Included" was said about work that wasn't there.** Go through the script section by section and look for each part in the running app before you call it finished.
+21. **The question gave its own answer away.** "Which star shines on the Moon?" can only be the Sun, so he needn't know anything about the Moon. Never name the group that only the right answer belongs to.
+22. **The question left room for a second answer.** "Where does the river wear the bank away?" can also be a straight part. "Which side of the bend wears away?" has one answer. Ask "Which side" or "What makes" when "Where" is too wide.
+23. **The card was the right size, but the part that changes in it wasn't.** The stones and the waterfall's edge were tiny. Zoom each small card in on what is different.
+24. **The words and the picture disagreed.** "It is a freezing night" stood over a daytime picture. Read the card, then look at the picture: the same time, place and weather?
+25. **The answer card covered the arrow he needed.** Check where the card lies in every layout of a picture, not only the first.
+26. **Water hung in the sky like sticks.** Whatever the app draws must lie on the ground, the slope or the edge that is really in the painting. Look at it in each painting it is used on.
 
 ## Five checks for every question
 
