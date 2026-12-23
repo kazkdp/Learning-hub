@@ -66,7 +66,7 @@
         { note: '5 parts', mix: [{ k: 'order', path: TUBE, n: 5, views: IN }] },
       ] },
     { id: 'check', name: 'What\u2019s missing? Which is wrong?', short: 'Missing or wrong', band: 'y4', skill: 'Spotting the wrong one', fluent: true,
-      line: 'One label is missing, or one is wrong. Can you find it?',
+      line: 'One name is missing, or one is wrong. Can you find it?',
       steps: [
         { note: 'The wrong label', mix: [{ k: 'wrong', pool: ORGANS, n: 4, views: IN }] },
         { note: 'A missing label too', mix: [{ k: 'missing', pool: ORGANS, n: 5, views: IN }, { k: 'wrong', pool: ORGANS, n: 5, views: IN }] },

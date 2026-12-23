@@ -1,25 +1,46 @@
 # My Body handover
 
-These notes cover the changes in `ee33683` and their regression tests in `57a2dc2`. They apply to `science/human-body.html` and this directory only. The shared ladder, its pass criteria, other games and chapter unlocks are unchanged.
+How `science/human-body.html` and this directory work, and why. The hub's ladder (`kit/ladder.js`) and other games are not changed for it.
 
-## What changed and why
+## Who decides what (Kas, 22 Dec 2026)
 
-- **Speech.** The old idle prompts could repeat while a child was thinking or dragging. `pacing.js` controls speech and inactivity during questions and interactive teaching scenes. Where choices are read, they are spoken once after five quiet seconds following the question. Movement restarts the wait and holding a pointer suspends it. Repeated instructions are shortened or skipped. The speaker button replays the question. Reading choices and giving motor guidance do not count as answer hints.
-- **Teaching and reviews.** The shared ladder can offer a preview before the next stage. `practice.js` restricts My Body previews to familiar tasks whose prerequisite lessons have been seen. New stages default to teaching first. After a failed preview the child gets a question at their current step before a due review. In Outside, Stage 6 now leads into the hand lesson, including the wrist, before the first scored thumb question.
-- **Progress.** The old warm-up called `moveTo`, which resets the current step. `game.js` now supplies warm-ups for this chapter without moving the ladder. Keep stage IDs stable. The chapter save adds `practice` for part history and question rotation, and `returnTo` for returning after a preview. Existing saves without these fields still load. Previously lost results cannot be recovered.
-- **Repetition.** Stage 6 still covers all 11 labels in rounds of five and six on the final step. Shorter checks follow. Selection favours unfamiliar or difficult items after a gap. Each completed puzzle sends one result to the ladder. A clear error can affect that result while independently correct parts remain recorded for future practice.
-- **Input.** `game.js`, `games.js` and `theatre.js` handle drags and tap alternatives. Cancelled, empty and ambiguous drops are neutral. A clear wrong target can still count. Help escalates for the individual item.
-- **Content.** The first cells lesson leaves identification of cell parts to the lesson that teaches them. The gas exchange introduction explains bronchioles and capillaries. Outside stage descriptions reflect the new pacing.
+- **The ladder decides when he moves on**, as in every other app. Its two ways past a stage are on for every stage: a stage he is stuck on steps aside (`sidetrackable`), and two right in a row can bring a try at a harder one. `practice.js` (`mayTry`) only waits until he is past a stage's easiest step, because two right with two parts glowing can be luck.
+- **My Body decides what he sees.** A new stage's scene always plays first, also before a harder one. One miss never moves him down. Don't add a second placement or scoring system here: if the ladder's rule is wrong, improve it for every app.
+- **`route.js` decides which chapter comes next:** lowest school year first, up to three stages of one chapter at a time, a stuck chapter rests until the day after tomorrow, and a game waits for what the other chapters teach (`after`).
+- 🔒 **No topic list for the child.** A grown-up chooses a topic, or the start year, in the press-and-hold panel on the front page.
+
+## Teaching, Watch me and turns
+
+- The figure talks about its own body ("This is my knee."). Ollie does Watch me, and talks only about himself. One of them talks at a time.
+- Sand card: telling. Sage card with the paper hand: asking, his turn.
+- `watch.js`: Ollie shows each WAY of answering once (tap, pick a card, put names on…), the first time it comes up, inside the scene if there is one. The ways he has met are kept with the program (`ways`). His first go is Ollie's example again: no star, no record. A tap on Ollie in the corner shows one again, then the same puzzle comes back.
+- Help steps up: a clue, then a glow, then the paper hand does it with him.
+
+## Fair answers
+
+- `choiceAt` in `game.js`: a tap just beside the right part counts, a tap just over its edge asks him to tap again, and only a clear tap on another part is a miss. Empty, cancelled and too-close drops are neutral. `kit/guard.js` holds back rushed taps.
+- `pacing.js`: being slow is never a mistake. The names are read once after five quiet seconds, the choices pulse at ten, and a clue comes about twelve seconds later. A harder one gives twice as long.
+- `practice.js` remembers each part by itself, asks the shaky ones sooner, and keeps the parts he got right in a puzzle with one miss.
+
+## Words and voice
+
+- Everything said is a whole line of 12 words or fewer a sentence, so that it can be recorded (`VOICE.md`). After changing any words run `node science/human-body/tests/voice-lines.cjs`, which writes `tools/voice-lines/human-body.json`, then `node tools/check-voice.mjs`.
+
+## Saved progress
+
+Keep stage ids as they are. The chapter save adds `practice` (part history) and `returnTo`; the program setting holds `startAt`, `last`, `from`, `topic`, `topicYear`, `remembered`, `layers` and `ways`. Saves without them still load.
 
 ## Checking future edits
 
-From the repository root run `node --test science/human-body/tests/practice.cjs`. Serve the Hub locally with `python3 -m http.server 8765 --bind 127.0.0.1`. In a second terminal with Playwright and Chromium available, run the following.
+From the repository root run `node --test science/human-body/tests/practice.cjs`. Serve the hub with `python3 -m http.server 8765 --bind 127.0.0.1`, then run these (they can run at the same time):
 
 ```sh
 node science/human-body/tests/play.cjs
 node science/human-body/tests/scenes.cjs
 node science/human-body/tests/formats.cjs
 node science/human-body/tests/render.cjs
+node science/human-body/tests/watch.cjs
+node science/human-body/tests/voice-lines.cjs --check
 ```
 
-Set `CHROMIUM` if the executable is outside `/usr/bin/chromium`. The tests use synthetic progress and simulated speech. The format and rendering checks expose future years only inside their test browsers. Listen on a real device to judge voice quality and pacing.
+Set `CHROMIUM` if the browser is not at `/usr/bin/chromium`. The tests use made-up progress and silent speech, and open the later years only inside their own browser. Listen on a real device to judge the voice and the pace.

@@ -262,7 +262,7 @@
 
   /* ---------- the ways of answering he has met (watch.js), kept with the program ----------
      Someone who was already playing has met the two that every stage uses. */
-  if (!program().ways) saveProgram({ ways: R.ORDER.some((ch) => CHAPTERS[ch] && R.savedOf(settings(), ch)) ? ['tap', 'card'] : [] });
+  if (!program().ways) saveProgram({ ways: R.ORDER.some((ch) => CHAPTERS[ch] && (R.savedOf(settings(), ch) || {}).solved > 0) ? ['tap', 'card'] : [] });
   const knows = (way) => (program().ways || []).indexOf(way) >= 0;
   function met(way) { if (way && !knows(way)) saveProgram({ ways: (program().ways || []).concat(way) }); }
   // Ollie's example is a small one.
@@ -1365,7 +1365,7 @@
     if (!ollie) $('newKindSmall').textContent = 'Stage ' + plan.stage + ' of ' + TOP + '.';
     coach.showCard('newKindCard');
     if (again) { await coach.wait(1800, tok); runDemo(plan, makeItem({ stage: plan.stage, step: 0 }, true), true); return; }
-    await coach.tell(st.same ? 'Next stage!' : 'Here\u2019s a new puzzle.', tok);
+    await coach.tell(st.same ? 'Next stage!' : 'Here’s a new puzzle.', tok);
     if (!ollie) for (const line of sentencesOf(st.line)) await coach.tell(line, tok);
     await coach.wait(ollie ? 1400 : 700, tok);
     ladder.shown(plan);
@@ -1389,7 +1389,7 @@
       $('newKindBadge').textContent = '\u2B06\uFE0F Let\u2019s try a harder one';
       $('newKindSmall').textContent = 'Watch first. Then have a go.';
       coach.showCard('newKindCard');
-      await coach.tell('Let\u2019s try a harder one.', tok);
+      await coach.tell('Let’s try a harder one.', tok);
       await coach.wait(700, tok);
     }
     const scene = sceneOf(plan.stage), playing = Theatre.play(scene, { clothed: chId === 'outside', keep: true, knows, did: met, demo: ollieInScene });
@@ -1593,11 +1593,12 @@
     practice.load(); Object.keys(MET).forEach(k => delete MET[k]);
   });
   $('sceneBtn').addEventListener('click', replayScene);
+  if (window.Kit && Kit.loadVoicePack) Kit.loadVoicePack('human-body/audio');   // Ollie's recordings (VOICE.md); the device's voice says a line that has none yet
   coach.bind();
   coach.updatePanel();
   $('startCard').classList.add('show');
   // test hook
-  window.myBodyGame = { ladder, coach, S, knows, showMeAgain, playScene,  get current() { return current; }, makeItem, next, show, STAGES, STG, MET, get round() { return round; }, lookItem };
+  window.myBodyGame = { ladder, coach, S, knows, showMeAgain, playScene, helpAfterMiss, right, gameOf, asLine, sentencesOf, idleClue, get current() { return current; }, makeItem, next, show, STAGES, STG, MET, get round() { return round; }, lookItem };
 
   /* ======================================================================
      THE FRONT PAGE: one job (Kas, 21 and 22 Dec 2026). A big "Carry on" that follows the route, and nothing else to
@@ -1608,7 +1609,7 @@
     const go = R.next(CHAPTERS, settings(), isShown);
     const carry = $('carryOn');
     if (go) {
-      const c = CHAPTERS[go.ch], begun = R.ORDER.some((ch) => CHAPTERS[ch] && R.savedOf(settings(), ch));
+      const c = CHAPTERS[go.ch], begun = R.ORDER.some((ch) => CHAPTERS[ch] && (R.savedOf(settings(), ch) || {}).solved > 0);
       carry.href = '?ch=' + encodeURIComponent(go.ch);
       carry.innerHTML = '<span class="carry-small">' + (begun ? 'Carry on' : 'Start') + '</span><span class="carry-title">' + esc(c.title) + '</span><span class="carry-go" aria-hidden="true"></span>';
     }

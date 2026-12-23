@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB" data-root=".." data-chapter-param="ch">
+<html lang="en-GB" data-root=".." data-chapter-param="ch" data-voice="ollie">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -258,6 +258,7 @@
     color: var(--ink); font-size: 0.95rem; line-height: 1.4; user-select: text; -webkit-user-select: text;
   }
   .grownups-dock.open .grownups-panel { display: flex; }
+  @media (max-width: 560px) { .grownups-panel { position: fixed; top: 64px; left: 10px; right: 10px; width: auto; max-width: none; max-height: calc(100dvh - 76px); } }
   .gp-title { font-weight: 700; font-size: 1.05rem; color: var(--green); margin: 0; }
   .gp-status { margin: 0; }
   .gp-label { margin: 4px 0 0; font-size: 0.84rem; font-weight: 700; color: var(--soft); }
@@ -452,7 +453,7 @@
   .look-pic.is-right .card-word { visibility: visible; }
 </style>
 <link rel="stylesheet" href="../kit/turn.css?v=4">
-<link rel="stylesheet" href="human-body/paper.css?v=5">
+<link rel="stylesheet" href="human-body/paper.css?v=6">
 </head>
 <body data-mode="kid">
 <header class="topbar" id="topbar">
@@ -558,7 +559,7 @@
 <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
 <script src="../kit/hub-core.js?v=7"></script>
 <script src="../kit/kit.js?v=27"></script>
-<script src="../kit/curriculum.js?v=38"></script>
+<script src="../kit/curriculum.js?v=39"></script>
 <script src="../kit/guard.js?v=1"></script>
 <script src="../kit/ladder.js?v=7"></script>
 <script src="../kit/turn.js?v=4"></script>
@@ -573,30 +574,30 @@
 <script src="human-body/cells-art.js?v=2"></script>
 <script src="human-body/life-art.js?v=3"></script>
 <script src="human-body/play-art.js?v=4"></script>
-<script src="human-body/flow-art.js?v=3"></script>
-<script src="human-body/atlas.js?v=10"></script>
-<script src="human-body/ch-outside.js?v=5"></script>
-<script src="human-body/ch-growing.js?v=3"></script>
-<script src="human-body/ch-teeth.js?v=5"></script>
-<script src="human-body/ch-food.js?v=5"></script>
-<script src="human-body/ch-bones.js?v=5"></script>
-<script src="human-body/ch-muscles.js?v=5"></script>
-<script src="human-body/ch-heart.js?v=5"></script>
-<script src="human-body/ch-breathing.js?v=7"></script>
-<script src="human-body/ch-senses.js?v=4"></script>
+<script src="human-body/flow-art.js?v=4"></script>
+<script src="human-body/atlas.js?v=11"></script>
+<script src="human-body/ch-outside.js?v=6"></script>
+<script src="human-body/ch-growing.js?v=4"></script>
+<script src="human-body/ch-teeth.js?v=6"></script>
+<script src="human-body/ch-food.js?v=6"></script>
+<script src="human-body/ch-bones.js?v=6"></script>
+<script src="human-body/ch-muscles.js?v=6"></script>
+<script src="human-body/ch-heart.js?v=6"></script>
+<script src="human-body/ch-breathing.js?v=8"></script>
+<script src="human-body/ch-senses.js?v=5"></script>
 <script src="human-body/ch-cells.js?v=4"></script>
 <script src="human-body/ch-body.js?v=2"></script>
-<script src="human-body/route.js?v=2"></script>
-<script src="human-body/scenes.js?v=8"></script>
-<script src="human-body/scenes-y34.js?v=1"></script>
-<script src="human-body/scenes-y56.js?v=3"></script>
-<script src="human-body/pacing.js?v=1"></script>
-<script src="human-body/practice.js?v=1"></script>
+<script src="human-body/route.js?v=3"></script>
+<script src="human-body/scenes.js?v=9"></script>
+<script src="human-body/scenes-y34.js?v=2"></script>
+<script src="human-body/scenes-y56.js?v=4"></script>
+<script src="human-body/pacing.js?v=2"></script>
+<script src="human-body/practice.js?v=2"></script>
 <script src="human-body/watch.js?v=1"></script>
-<script src="human-body/theatre.js?v=13"></script>
-<script src="human-body/games.js?v=4"></script>
+<script src="human-body/theatre.js?v=14"></script>
+<script src="human-body/games.js?v=5"></script>
 <script src="human-body/paper.js?v=1"></script>
 <script src="human-body/remembers.js?v=1"></script>
-<script src="human-body/game.js?v=20"></script>
+<script src="human-body/game.js?v=21"></script>
 </body>
 </html>

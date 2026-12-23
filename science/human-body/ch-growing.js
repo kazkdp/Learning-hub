@@ -80,6 +80,6 @@
   window.BodyChapters = window.BodyChapters || {};
   window.BodyChapters.growing = {
     id: 'growing', title: 'Growing up', short: 'Growing', emoji: '\uD83C\uDF31', STAGES, BANKS, OPTS, SORTS,
-    words: { item: 'question', items: 'questions', expert: 'Growing-up expert', expertLine: 'You know the stages of a life, from a baby to an older adult, and how the body changes.' },
+    words: { item: 'question', items: 'questions', expert: 'Growing-up expert', expertLine: 'You know every stage of a life.' },
   };
 })();

@@ -54,7 +54,7 @@ The rules are in `RULES.md` §5. Whoever has the paper hand has the turn: the cu
 | Describing Studio | yes | yes |
 | Reading Detective | no demo | yes |
 | Sentence Studio | yes | not yet (Kas is holding its voice until the word bank has grown) |
-| My Body | not yet (Kas is opening a new thread for My Body) | no |
+| My Body | yes | words ready, nothing recorded yet: `tools/voice-lines/human-body.json` (Kas is giving this to another agent). Changed its words? Run `science/human-body/tests/voice-lines.cjs` to write the list again |
 
 Story Time reads its questions in the device's own voice: each new story brings new words. Solar System, Living Things and World Explorer are unfinished and still use the old recordings (`science/audio`, `geography/audio`).
 

@@ -400,7 +400,7 @@
 
     check: { beats: [
       { enter: 'front' },
-      { close: 'inside', from: 'tummy', say: 'Look at my labels. One is wrong.' },
+      { close: 'inside', from: 'tummy', say: 'Look at these names. One is wrong.' },
       { label: ['mouth', 'oesophagus', 'smallIntestine'], glow: false },
       { label: 'stomach', tag: 'liver', place: 'left', glow: false },
       { tapTag: 'stomach', ask: 'One name is wrong. Tap it.' },

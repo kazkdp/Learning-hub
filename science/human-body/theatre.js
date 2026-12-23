@@ -1056,7 +1056,7 @@
       });
       out.push(s.end || s.turn || 'Your turn!');
     }));
-    return out.filter((x, i) => out.indexOf(x) === i);
+    return out.filter((x, i) => /[.!?]$/.test(x) && out.indexOf(x) === i);   // (a beat's `move` can also be the name of a piece)
   }
 
   const onScreen = (p) => { const r = stage.getBoundingClientRect(); return p && [r.left + p[0] * K, r.top + p[1] * K]; };
