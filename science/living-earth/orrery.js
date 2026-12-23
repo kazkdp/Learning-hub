@@ -45,7 +45,7 @@ const Orbit=(()=>{
   function ground(hill=false,moon=false){
     return '<span class="y-fill y-ground '+(hill?'hill':'')+'">'+bg('world')+
       '<i class="y-fill ground-dark"></i>'+pic('Sun',50,21,37,37,'ground-sun')+
-      (moon?pic('moon',43,16,16,22,'ground-moon'):'')+'</span>';
+      (moon?pic('moon',53,16,16,22,'ground-moon'):'')+'</span>';
   }
   function sky(root,t){
     if(!root)return;
@@ -115,7 +115,7 @@ const Orbit=(()=>{
     };
     root.onpointerdown=e=>{
       if(e.button||drag||!e.target.closest('.spin-pad,.turn-stop'))return;
-      drag={id:e.pointerId,last:pointer(e),start:table.phase,btn:e.target.closest('button')};
+      drag={id:e.pointerId,last:pointer(e),start:table.phase,angle:table.phase,btn:e.target.closest('button')};
       root.setPointerCapture(e.pointerId);
     };
     root.onpointermove=e=>{
@@ -127,18 +127,21 @@ const Orbit=(()=>{
         if(!drag.pulsed)glow(root.querySelector('.turn-sign'));
         drag.pulsed=true;return;
       }
-      if(!Paper.calm())paint(table.phase+diff);
+      drag.angle+=diff;
+      if(!Paper.calm())paint(drag.angle);
       drag.moved=true;
     };
     root.onpointercancel=()=>{if(drag)paint(drag.start);drag=null;};
     root.onpointerup=e=>{
       if(drag?.id!==e.pointerId)return;
-      const {btn,moved,pulsed}=drag;drag=null;
+      const {btn,moved,pulsed,angle,start}=drag;drag=null;
       if(!moved){if(!pulsed)btn?.click();return;}
-      const distance=t=>mod(t-table.phase+12);
+      // A short pull away from the starting stop should advance to the next one.
+      const slack=Math.min(12,(angle-start)*.5);
+      const distance=t=>mod(t-angle+slack);
       const next=stops.filter(s=>!s.node.disabled).sort((x,y)=>distance(x.t)-distance(y.t))[0];
       if(next){
-        if(distance(next.t)<12)paint(next.t);
+        if(!Paper.calm()&&distance(next.t)<slack)paint(next.t);
         next.node.click();
       }
     };
@@ -196,7 +199,7 @@ const Orbit=(()=>{
     function action(key,ms=key==='day'?2200:3800){
       const start=phase;
       return run(root,ms,t=>{
-        if(key in phases)paint(start+(mod(phases[key]-start)||360)*t);
+        if(key!=='day'&&key in phases)paint(start+(mod(phases[key]-start)||360)*t);
         else if(key==='day')paint(start+t*360);
         else if(key==='month')paint(start,0,t);
         else paint(start+(key==='all'?t*1080:0),t,both?t*3:0);
@@ -206,7 +209,21 @@ const Orbit=(()=>{
   }
   function control(table,key,p,size=17){
     const node=add(button(key,...p,size,size,'spin-pad'),table.root);
-    node.onpointerdown=e=>{if(!e.button)node.setPointerCapture(e.pointerId);};
+    let pull;
+    node.onpointerdown=e=>{
+      if(e.button)return;
+      node.setPointerCapture(e.pointerId);
+      pull={x:e.clientX,y:e.clientY,id:e.pointerId};
+    };
+    node.onpointermove=e=>{
+      if(pull?.id!==e.pointerId||Math.hypot(e.clientX-pull.x,e.clientY-pull.y)<14)return;
+      pull.used=true;
+      // Pull a short way, then let the orbit complete on its own.
+      pull.id=null;
+      node.click();
+    };
+    node.onclick=e=>{if(e.detail&&pull?.used)e.stopPropagation();};
+    node.onpointercancel=()=>{pull=null;};
     return node;
   }
   function follow(node,route,paint,end){

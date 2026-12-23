@@ -25,7 +25,7 @@
     if(!old)return;
     const earth=add(ball('Earth',[75,50],74));
     pose(earth,180,90);
-    await tween(earth,[{opacity:0},{opacity:1}],1300);
+    await Promise.all([tween(earth,[{opacity:0},{opacity:1}],1300),tween(one('.uk'),[{opacity:1},{opacity:0}],1150)]);
     old.remove();one('.uk')?.remove();
   }
   async function meet(q,i,s){
@@ -62,10 +62,23 @@
     if(i===8){Space.trio(180);await s.tap(one('.Earth'));}
   }
   function turnPath(t,from,to){
-    return follow(t.earth,v=>polar(t.p,t.d*.31,t.a+from+v*(to-from)),v=>t.paint(from+v*(to-from)));
+    const route=v=>polar(t.p,t.d*.30,t.a+from+v*(to-from));
+    const stop=add(put('',...route(1),t.d*.27,t.d*.27,'turn-stop spin-pad'),t.root);
+    const path=follow(t.earth,route,v=>{if(!Paper.calm())t.paint(from+v*(to-from));},()=>{
+      stop.remove();
+      if(Paper.calm())return t.turn(to,700);
+    });
+    path.tap=node=>node===stop;
+    return path;
   }
   function roundPath(t,moon){
-    return follow(moon?t.moon:t.earth,v=>t.route(moon?'month':'year',v),v=>moon?t.paint(0,0,v):t.paint(0,v));
+    const key=moon?'month':'year';
+    const path=follow(moon?t.moon:t.earth,v=>t.route(key,v),v=>{
+      if(!Paper.calm())t.paint(0,moon?0:v,moon?v:0);
+    },()=>Paper.calm()?t.action(key,3200):undefined);
+    path.duration=moon?5100:8900;
+    if(Paper.calm())path.segments=1;
+    return path;
   }
   teach(43,['night','day','which'],'Turn the Earth.','Now it is night at our house.',(q,demo)=>
     turnPath(demo?q.table:local(q,{window:true}),0,180));
@@ -103,15 +116,20 @@
     if(i===6)await q.table.turn(111);
     if(i===7){await glow(one('.turn-sign'));await q.table.turn(180);}
   }
+  function timeTag(label,x,y,point){
+    const [u,v]=point;
+    add('<span class="time-tag">'+YearFive.svg('<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="#fff5ce" stroke-width=".55"/>')+tag(label,x,y)+'</span>');
+  }
   async function year(q,i,s){
     if(i===1){
       q.table=table('year',180,{bars:true});
       await tween(one('.orbit-ring'),[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],1300);
     }
     if(i===2)await Hands.demo(s,'lesson45',q);
-    if(i===3){add(tag('one year',26,20));await glow(one('.y-strip'));}
+    if(i===3){timeTag('one year',26,20,polar(q.table.c,31,130));await glow(one('.y-strip'));}
     if(i===4){
-      one('.wt').remove();add(tag('one day',130,30));
+      one('.time-tag').remove();
+      timeTag('one day',131,30,polar(q.table.ep,15,-20));
       await q.table.action('day',3000);
     }
     if(i===5){
@@ -125,9 +143,9 @@
   async function moon(q,i,s){
     if(i===1)q.table=table('month',180,{bars:true});
     if(i===2)await Hands.demo(s,'lesson46',q);
-    if(i===3)add(tag('about four weeks',119,9));
+    if(i===3)timeTag('about four weeks',118,9,polar(q.table.ep,34,54));
     if(i===4){
-      one('.wt').remove();
+      one('.time-tag').remove();
       const rays=add(YearFive.svg('<path d="M22 39L69 14 M75 18L75 26 M25 46L56 46" fill="none" stroke="#ffe9a3" stroke-width="2" stroke-dasharray="4 1"/>'));
       await tween(rays,[{opacity:0},{opacity:1}],1250);
     }

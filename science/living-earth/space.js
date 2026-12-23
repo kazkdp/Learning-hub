@@ -27,7 +27,7 @@ const Space=(()=>{
   ask(45,'day',1,'make','day','Make one whole day go by.','The Earth turns once.','Yes! One day has gone by.','year');
   ask(45,'long',1,'word','one day','How long does this take?','','');
   ask(45,'sort',2,'sort','one day','How long does it take?','','');
-  ask(45,'middle',2,'word','the Sun','What does the Earth go round?','It is in the middle.','Yes! The Earth goes round the Sun.',['the Moon','the stars']);
+  ask(45,'middle',2,'word','the Sun','What does the Earth go round?','It is in the middle.','Yes! The Earth goes round the Sun.',['the Moon','the other stars']);
   ask(45,'months',3,'word','12','How many months are in one year?','January is the first. December is the last.','Yes! 12 months.',['7','24']);
   ask(45,'days',3,'word','365','About how many days are in one year?','It is a big number.','Yes! About 365 days.',['24','12']);
   ask(46,'round',1,'find','Moon','','','');
@@ -197,7 +197,7 @@ const Space=(()=>{
       set(put(bg('world'),0,245,450,490,'plain-sky'));q.accept=twin;
     }else if(id==='s46-times'){
       const t=table('both',180);
-      const spots=[[132,43],[121,86],[22,48]];
+      const spots=[[132,36],[121,86],[22,48]];
       spots.forEach(([x,y],i)=>{
         const end=[Orbit.polar(t.ep,11,-10),[109,64],[47,50]][i];
         add(svg('<path d="M'+x+' '+y+' L'+end.join(' ')+'" stroke="#fff5ce" stroke-width=".65"/>'));

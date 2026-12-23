@@ -350,7 +350,7 @@ const Hands = (() => {
     for (let i=1;i<=steps;i++) {
       const a=p.point((i-1)/steps), b=p.point(i/steps);
       Object.assign(dot.style,Earth.position([...b,12,12]));
-      await s.go(dot,{low:.5,ms:(kind==='ring'?5400:2600)/steps,move(x,y) {
+      await s.go(dot,{low:.5,ms:(p.duration||(kind==='ring'?5400:2600))/steps,move(x,y) {
         const r=frame.getBoundingClientRect();
         const v=Math.abs(b[0]-a[0])<Math.abs(b[1]-a[1])?((y-r.top)*1024/r.height-a[1])/(b[1]-a[1]):
           ((x-r.left)*1536/r.width-a[0])/(b[0]-a[0]);

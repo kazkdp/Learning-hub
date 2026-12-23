@@ -1,5 +1,30 @@
 # Living Earth handover for Claude
 
+## Year 5
+
+`living-earth-year-5` starts at `8fead1f` on `claude/project-thread-8fns2v`. Phase 9 adds stages 42–46 and Space controller. Phase 10 adds 47–52 and Build a river. NOT live yet. Claude still needs to sync `kit/curriculum.js` before publication.
+
+### What passed
+
+- I read LEARNED first and checked the running lessons against SCRIPT-5, including all 86 scene lines, the examples and the first scored questions. I inspected every stage at 1366×650 and 390×844 and looked at the new pictures and cut edges on their actual backgrounds. I checked the five prompts from LEARNED, including whether a child could justify each wrong choice. See the qualifications below.
+- Local Chromium with simulated input. Most runs used accelerated clocks and in-memory test hooks to select the item, stop after feedback and inspect the score. I also reopened the ordinary page at stage 43, muted, with zero speech voices. All 65 question IDs appeared on both sizes. Tested misses by kind and full sets of misses in every stage, including sequences. A separate 3,960 selections checked the question lists, make limits and excluded river pairs.
+- Both games completed by tap and by drag. Tested other moves in Space controller and both sets of river pieces. The seven follow-up activities finished unscored. In 52 I filled the five gaps in different orders, checked the score changed once, and tried ambiguous pairs without a miss. Also dragged each single piece into its own gap.
+- Tested the three Sun layouts, morning and evening, backwards pulls, a little past a stop, and the direction of the shadow around the orbit. Checked calm turns and the four stills for a year. Twelve consecutive questions each in 44, 48 and 52 kept the picture in place through the joins. Both viewport widths held on the final question runs.
+- With Chromium CPU throttled 4× at ordinary speed, Earth averaged about 46 fps and the flood about 40 fps. Their 95th percentile frame times were 33 and 50 ms. A simulated stage 41 save reloaded and advanced to 42. Answered one older question each in 5, 11, 32 and 41.
+- `node tools/check-game.mjs science/living-earth.html` passed in each phase. I ran `node tools/check-all.mjs` in a disposable copy to keep its generated report out of the repo. The only failure was the expected list of stages missing from the curriculum.
+
+### Changes and fixes
+
+- Kas approved “the other stars” for 45 and “Over many years” where a slow change lacked a duration. The time bar accompanies river and wave erosion in 48, the overhang in 49 and the outer bank in 50. The monthly line names January through December.
+- `art-brief/polar.py` uses Natural Earth 1:50m public-domain land outlines. The UK sits about 60% of the way out from the pole. Used the permitted dissolve between globe views. Corrected the split view, tent cover, Moon lighting, turn stops, short pulls, and spacing between time tags and arrows.
+- Fixed the hard-rock layer style, made low and full rivers easier to distinguish and combined foreground cut-outs per valley to keep the flood moving smoothly. Adjusted the river joins, traced the leaf route, moved a straight-reach target, and fixed a single-gap drop. Kept the Stars counter's bounce inside the page on phones.
+
+### Limits and points to review
+
+- I checked each wrong answer in words against the picture. I could not literally read them aloud or assess recorded speech in this environment. I did not test physical phones or Chromebooks, other browsers, a child's play, an uninterrupted 41–52 promotion run, every possible river design, or the live site.
+- The script uses the Sun as the source of moonlight in `s46-light`. Earth can also reflect sunlight onto the Moon. In `s50-wear`, a straight reach can erode or collect sand too. The lesson models the fast outer edge and slow inner edge of this bend. I kept the supplied questions and answers. The long times in 47 and 49 describe the gradual processes shown. A rock already near failure can break much sooner.
+- The space diagrams compress sizes, distances and the number of turns shown during a year. The two long rivers are examples. The waterfall and meander sequences model the particular rocks and currents pictured.
+
 ## Year 4
 
 ### Phase 7 · Water

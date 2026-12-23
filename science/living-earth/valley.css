@@ -1,0 +1,90 @@
+.y-flip{scale:-1 1}
+.y-frame{overflow:hidden;box-shadow:var(--paper-lift);border-radius:12px}
+.y-work .elapsed{z-index:3}
+.y-work .y-ice-stop{outline:.45cqw dashed #fff8d6;box-shadow:0 0 3px 3px #264758aa;border-radius:50%;pointer-events:auto}
+.y-work .spin-pad.night-paper{border-radius:12px}
+.bank-drop{animation:y-rain 1.16s ease-in infinite}
+.bank-drop:nth-child(2n){animation-delay:-.45s}
+.bank-drop:nth-child(3n){animation-delay:-.82s}
+@keyframes y-rain{0%{transform:translateY(-65%);opacity:0}12%,85%{opacity:1}100%{transform:translateY(590%);opacity:0}}
+.mountain-rock{filter:drop-shadow(.4cqw .6cqw .5cqw #2b171456)}
+.rock-half{transition:transform .65s}
+.rock-half:first-child{clip-path:polygon(0 0,51% 0,44% 28%,54% 44%,45.33% 64%,52% 80%,47.33% 100%,0 100%);transform:translateX(calc(-1 * var(--apart,0%)))}
+.rock-half:nth-child(2){clip-path:polygon(51% 0,100% 0,100% 100%,47.33% 100%,52% 80%,45.33% 64%,54% 44%,44% 28%);transform:translateX(var(--apart,0%))}
+.mountain-rock .crack{stroke:#463831;stroke-width:5;transition:stroke .6s,stroke-width .7s}
+.mountain-rock.water .crack{stroke:#0c92d0;stroke-width:7}
+.mountain-rock:is(.ice,.same,.wider) .crack{stroke:#efffff;stroke-width:11;filter:drop-shadow(0 0 1px #76c9ea)}
+.mountain-rock.same .crack{stroke-width:6}
+.mountain-rock.wider,.mountain-rock.ice{--apart:2%}
+.mountain-rock.wider .crack{stroke-width:18}
+.mountain-rock.wider{--apart:4%}
+.mountain-rock.split{--apart:13%}
+.mountain-rock.split .crack{opacity:0}
+.winter-dark{background:#142648;opacity:0}
+.frost-action .rock-half:first-child{animation:y-split-left 2.8s both}
+.frost-action .rock-half:nth-child(2){animation:y-split-right 2.8s both}
+.frost-action .crack{animation:y-melt 2.8s both}
+@keyframes y-split-left{to{transform:translateX(-13%) rotate(-4deg)}}
+@keyframes y-split-right{to{transform:translateX(13%) rotate(4deg)}}
+@keyframes y-melt{0%,60%{opacity:1}100%{opacity:0}}
+.flow-line{fill:none;stroke:#b8edff;stroke-width:1.25;stroke-linecap:round;stroke-dasharray:9 22;animation:y-stream 4s linear infinite}
+.flow-line.fast{stroke-dasharray:12 4;animation-duration:.68s}
+@keyframes y-stream{to{stroke-dashoffset:-31}}
+.flow-line.fast{animation-name:y-rapid}
+@keyframes y-rapid{to{stroke-dashoffset:-32}}
+.lapping{animation:y-lap 1.6s ease-in-out infinite}
+@keyframes y-lap{0%{opacity:0;transform:translate(-7%,-6%)}65%{opacity:1}100%{opacity:0;transform:translate(4%,0)}}
+.cliff-stone{animation:y-cliff 3s linear both}
+@keyframes y-cliff{35%{translate:-50% 65%}100%{translate:-420% 180%;rotate:-180deg}}
+.rolling,.bank-bits{animation:y-roll 3s ease-out both}
+@keyframes y-roll{30%{left:22%;top:45%;rotate:80deg}55%{left:32%;top:55%;rotate:174deg}100%{left:68%;top:57%;rotate:290deg}}
+.bank-bits:nth-child(2n),.cliff-stone:nth-child(2n){animation-delay:.45s}
+.bank-bits:nth-child(3n){animation-delay:.85s}
+.formation{overflow:hidden;background:#bbe2ef}
+.falls-sky{clip-path:inset(0 0 72%);height:115%!important;top:57.5%!important}
+.base-layer{clip-path:polygon(0 0,var(--bank) 0,var(--bank) calc((var(--bed) - 32%)*1.47),100% calc((var(--bed) - 32%)*1.47),100% 100%,0 100%)}
+.cap-layer{width:var(--lip)!important;left:calc(var(--lip)/2)!important;box-shadow:0 .3cqw .5cqw #2c211c62}
+.broken-block{visibility:hidden}
+.formation[data-kind=break] .cap-layer{width:40.67%!important;left:20.33%!important}
+.formation[data-kind=break] .broken-block{visibility:visible;transform:translate(80%,48%) rotate(66deg)}
+.formation .pouring{filter:drop-shadow(0 .7px .45px #0a476a88)}
+.formation:is([data-kind=hard],[data-kind=soft],[data-kind=both],[data-kind=layers]) .cap-layer{width:100%!important;left:50%!important}
+.formation[data-kind=layers] .flow-line{animation:none}
+.y-work .stratum-hit{border-radius:13px;min-height:20px}
+.y-work .stratum-hit:is(.is-right,.is-hint){outline:none;box-shadow:none;background:#ffec995e}
+.y-work .stratum-hit.is-off{background:#fff5}
+.y-work .y-spot{min-width:36px;min-height:36px}
+@media (prefers-reduced-motion:reduce){.frost-action{--apart:12%}.frost-action .crack{opacity:0}}
+.edge-light{stroke:#ffdf5c;stroke-width:3;stroke-linecap:round;fill:none;filter:drop-shadow(0 0 1px #633f07)}
+.bend-bed{filter:drop-shadow(0 1px .7px #20374599)}
+.worn{animation:wear-bank 2.1s ease-out both}
+.settled{animation:drop-sand 2.2s ease-in-out both}
+@keyframes wear-bank{to{translate:350% 20%;opacity:.3}}
+@keyframes drop-sand{from{scale:.1;translate:-300% 0}}
+.flood-level{fill:#389dcb;opacity:.84;transition:fill .45s}
+.flood-level.flood{fill:#5e828c;opacity:.96}
+.runoff{stroke:#3888b9;stroke-width:1.3;filter:drop-shadow(0 0 1px white)}
+.cloud-piece{filter:drop-shadow(0 2px 2px #3455)}
+.y-strip i:empty{height:80%;box-shadow:0 1px 3px #0004}
+.cut-disc {position:relative;display:block;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff4d2,0 3px 6px #1a251f66;width:100%;pointer-events:none}
+.story-gap {border-radius:50%;pointer-events:auto;background:#fffae9;box-shadow:inset 0 3px 12px #644f3899;border:2px dashed #82654a}
+.y-work .story-gap.next,.story-gap.pairing,.story-tray .pairing{outline:4px solid var(--paper-pick);outline-offset:2px}
+#answers.story-tray {display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+#answers.story-tray button.loose {flex:0 0 28%;width:28%;min-height:0;aspect-ratio:1;display:block}
+#answers.story-tray button.loose:only-child{flex-basis:45%}
+#answers.story-tray:has(:nth-child(2):last-child) button{flex-basis:41%}
+#answers.story-tray button.loose:nth-child(3):last-child{width:28%}
+.y-sheet:has(.story-gap) .hit{border-radius:50%}
+.builder>.land{filter:saturate(.75)}
+.build-gap{border:3px dashed #fffadb;box-shadow:0 0 0 3px #24567288;border-radius:10%;background:#fff8bf63}
+.build-tile{display:block;position:absolute;inset:0;overflow:hidden}
+.built{box-shadow:0 .6cqw 1cqw #322c1e55}
+#answers.water-options .y-cards.n1{display:flex;justify-content:center}
+#answers.water-options .y-cards.n1 button{width:47%;height:clamp(93px,21vh,180px)}
+.y-sheet .story-gap.next {pointer-events:auto}
+.y-work .y-sheet:has(.story-gap){touch-action:none}
+.y-work .y-sort .moving-sand .cut{filter:drop-shadow(0 0 .3cqw white)}
+.y-work .y-sheet .stratum-hit.is-hint{background:#f7dd7c84}
+.flood-front {transform:translateZ(0)}
+.flood-level {will-change:transform}
+.builder-land{clip-path:polygon(0 33%,20% 33%,28% 42%,38% 53%,50% 58%,62% 59%,100% 58%,100% 100%,0 100%)}

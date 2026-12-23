@@ -148,6 +148,11 @@ const Water=(()=>{
     q.shown=q.yes.replace(/^Yes! /,'');
   }
   function help(item,active,guard){
+    if(item.q.id==="s47-word"){
+      const hint=()=>{if(active()&&!item.busy&&!item.scored){Field.mark("weathering","is-hint");guard.noteHint();item.prompted=true;}};
+      if(item.q.firstWord)hint();else setTimeout(hint,5000);
+      return;
+    }
     const {q}=item;
     if(q.stage!==39||q.kind!=='label'||q.example)return;
     const name=q.answer,n=labelled[name]||0;

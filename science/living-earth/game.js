@@ -427,6 +427,7 @@
       if (token!==round) return;
     }
     const q = game.start();
+    if(game.id==="build-river")q.again=()=>openGame(game,end);
     current = { q, busy:false, end };
     $('stageLine').textContent = game.name;
     main.dataset.question = game.id;

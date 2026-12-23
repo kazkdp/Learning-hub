@@ -74,3 +74,8 @@
 .y-sort .y-strip{height:44%;display:grid;grid-template-columns:repeat(4,1fr);bottom:27%;left:7%;right:7%;font-size:clamp(14px,5cqw,36px);gap:1cqw}
 .y-work .ground-moon{filter:none}
 .y-work .y-hit:disabled{pointer-events:none}
+#answers.water-options .y-cards{grid-auto-rows:min(29vw,19vh,160px)}
+#answers.water-options .y-cards .sky-hole-view{aspect-ratio:1;width:auto}
+/* A two-digit Stars count can bounce 2px past the phone's right edge. */
+#topbar{overflow-x:clip}
+.y-work .time-tag .wa.wt{font-size:clamp(13px,3.1cqw,25px);padding:.32em .56em}

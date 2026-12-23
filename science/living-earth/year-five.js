@@ -58,7 +58,7 @@ const YearFive=(()=>{
       const follow={43:'which',44:alternate?'seems':'really',45:'long'};
       return pool.find(t=>t.id==='s'+stage+'-'+follow[stage]);
     }
-    const rank=t=>(counts[t.id]||0)+(t.id===last?.id?1000:0)+(t.answer===last?.answer?.toString()&&h.at(-2)?.answer===t.answer?10:0);
+    const rank=t=>(counts[t.id]||0)+(t.id===last?.id?1000:0)+(t.answer===last?.answer&&h.at(-2)?.answer===t.answer?10:0);
     return shuffle(pool).sort((a,b)=>rank(a)-rank(b))[0];
   }
   function cycle(q,counts,key,n){
