@@ -62,7 +62,7 @@
         { note: 'Run and rest', mix: [{ k: 'cause', bank: 'pulse', n: 2 }, { k: 'press', bank: 'feel', n: 4 }] },
         { note: 'Why it gets faster', mix: [{ k: 'cause', bank: 'pulse', n: 3 }, { k: 'choose', bank: 'pulse', n: 3 }] },
       ] },
-    { id: 'gameFill', name: 'Game: Fill the two gaps', short: 'Fill the gaps', band: 'y6', skill: 'How the parts of the body work together', noJump: true, sidetrackable: true, gateNeed: 6,
+    { id: 'gameFill', name: 'Game: Fill the two gaps', short: 'Fill the gaps', band: 'y6', skill: 'How the parts of the body work together', noJump: true, sidetrackable: true, gateNeed: 6, after: ['breathing/airway', 'senses/eyebrain', 'muscles/move'],
       line: 'Two pieces are missing. Drag each one to its gap.',
       steps: [
         { note: '1 silly one', mix: [{ k: 'gap', bank: 'two', level: 'silly', extra: 1 }] },
@@ -107,8 +107,8 @@
     allTime: O('Yes. It pumps all the time.'), restsNight: O('No. It stops at night.'),
     muscle: { word: 'muscle', prop: 'muscle-strong' }, bone: { word: 'bone', prop: 'bone-adult' }, skin: { word: 'skin', prop: 'hand-young' },
     red: { word: 'red', prop: 'blood-drop' }, blue: { word: 'blue', prop: 'drop-blue' }, green: { word: 'green', prop: 'drop-green' },
-    oxygen: { word: 'oxygen', prop: 'oxygen' }, 'food-bit': { word: 'food', prop: 'food-bit' },
-    awayHeart: O('away from the heart'), toHeart: O('back to the heart'),
+    oxygen: { word: 'oxygen', prop: 'oxygen' }, 'food-bit': { word: 'tiny bits of food', prop: 'food-bit' },
+    awayHeart: O('away from my heart'), toHeart: O('back to my heart'),
     reason: O('to take oxygen and food to every part'), cool: O('to keep my skin clean'), pushAir: O('to push air out of my lungs'),
     beat: O('the beat of my heart'), breath: O('the air in my lungs'), rumble: O('my tummy rumbling'),
     needOxygen: O('My muscles need more oxygen.'), bonesLonger: O('My bones are getting longer.'),
@@ -119,11 +119,11 @@
   const PRESS = {
     pickUp: [
       { view: 'bloodFig', a: 'lungs', from: ['lungs', 'smallIntestine', 'head'], ask: 'Where does my blood pick up oxygen? Tap it.', tip: 'Oxygen is in the air I breathe.', then: 'My blood picks up oxygen in my lungs.' },
-      { view: 'bloodFig', a: 'smallIntestine', from: ['smallIntestine', 'lungs', 'head'], ask: 'Where does my blood pick up food? Tap it.', tip: 'Think where my food goes, after my stomach.', then: 'My blood picks up food in my small intestine.' },
+      { view: 'bloodFig', a: 'smallIntestine', from: ['smallIntestine', 'lungs', 'head'], ask: 'Where does my blood pick up tiny bits of food? Tap it.', tip: 'Think where my food goes, after my stomach.', then: 'My blood picks up food in my small intestine.' },
     ],
     feel: [
       { view: 'front', a: 'wrist', from: ['wrist', 'shoulder', 'tummy', 'shin'], ask: 'Where can I feel my pulse? Tap it.', tip: 'Look where my hand joins my arm.', then: 'I can feel my pulse in my wrist.' },
-      { view: 'front', a: 'neck', from: ['neck', 'shoulder', 'tummy', 'shin'], ask: 'Where else can I feel my pulse? Tap it.', tip: 'Look just under my head.', then: 'I can feel my pulse in my neck.' },
+      { view: 'front', a: 'neck', from: ['neck', 'shoulder', 'tummy', 'shin'], ask: 'Where can I feel my pulse, near my head? Tap it.', tip: 'Look just under my head.', then: 'I can feel my pulse in my neck.' },
     ],
   };
   const SORTS = {
@@ -156,8 +156,8 @@
     ],
     colours: [
       { q: 'What colour is real blood?', view: 'bloodLoop', a: 'red', opts: ['red', 'blue', 'green'], tip: 'Red and blue are only a key in this picture. Think of a cut knee.', after: 'Real blood is always red.' },
-      { q: 'Arteries carry blood\u2026', view: 'bloodLoop', glow: ['arteries'], a: 'awayHeart', opts: ['awayHeart', 'toHeart'], tip: 'Look at the arrows on the red tube.', after: 'Arteries carry blood away from the heart.' },
-      { q: 'Veins carry blood\u2026', view: 'bloodLoop', glow: ['veins'], a: 'toHeart', opts: ['toHeart', 'awayHeart'], tip: 'Look at the arrows on the blue tube.', after: 'Veins carry blood back to the heart.' },
+      { q: 'Arteries carry blood\u2026', view: 'bloodLoop', glow: ['arteries'], a: 'awayHeart', opts: ['awayHeart', 'toHeart'], tip: 'Look at the arrows on the red tube.', after: 'Arteries carry blood away from my heart.' },
+      { q: 'Veins carry blood\u2026', view: 'bloodLoop', glow: ['veins'], a: 'toHeart', opts: ['toHeart', 'awayHeart'], tip: 'Look at the arrows on the blue tube.', after: 'Veins carry blood back to my heart.' },
     ],
     carries: [
       { q: 'Why does my heart pump blood round my body?', view: 'bloodFig', a: 'reason', opts: ['reason', 'cool', 'pushAir'], tip: 'Think of what my blood carries.', after: 'Every part of me needs oxygen and food.' },

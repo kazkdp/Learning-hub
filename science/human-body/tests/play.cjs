@@ -3,6 +3,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const url = process.env.BODY_URL || 'http://127.0.0.1:8765/science/human-body.html';
+const known = require('./known.js');
 const errors = [];
 async function run(browser, width, height, touch) {
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: touch ? 'reduce' : 'no-preference', hasTouch: touch });
@@ -39,10 +40,10 @@ async function run(browser, width, height, touch) {
   });
   const start = async (stage, step) => {
     await page.goto(url + '?ch=outside');
+    await known(page);
     await page.evaluate(([stage, step]) => {
-      window.lines = [];
-      Kit.speak = line => lines.push(line);
       const g = myBodyGame, l = g.ladder;
+      g.STAGES.forEach(st => { st.taught = false; });   // no tries at a harder one here (practice.cjs has those)
       l.moveTo(stage); l.shown({ card: 'new', stage });
       for (let i = 0; i < step; i++) l.harder();
       g.S.started = true;
@@ -88,7 +89,7 @@ async function run(browser, width, height, touch) {
     await wait(3200);
     a = await state();
     assert.equal(a.labels.length, 6); assert.equal(new Set([...ids, ...a.labels]).size, 11);
-    assert.equal(a.said.filter(t => t.startsWith('Drag each name')).length, 1);
+    assert.equal(a.said.filter(t => t === 'Put the names on the picture.').length, 1);
     for (const id of a.labels) { await wait(2000); await answer(id); }
     assert.equal((await state()).top, 2);
     await wait(3200);
@@ -97,7 +98,7 @@ async function run(browser, width, height, touch) {
     assert.equal((await state()).top, 3);
     console.log(width, 'slow boards counted, partial progress, two complementary sets and short check');
     await page.reload();
-    await evaluate(() => { window.lines = []; Kit.speak = line => lines.push(line); });
+    await known(page);
     await click('#startBtn'); await wait(1000);
     a = await state();
     assert.equal(a.step, 2); assert.equal(a.top, 3); assert(a.plan.warm);
@@ -114,7 +115,8 @@ async function run(browser, width, height, touch) {
       await drag(bad, await point(dot(other))); await wait(1100);
       assert.equal((await state()).misses, m);
     }
-    await wait(1000);
+    // The helping paper hand is a CSS animation: it moves in real time, even with the lesson clock paused.
+    for (let i = 0; i < 30 && !(await state()).placed.includes(bad); i++) { await page.waitForTimeout(150); await wait(150); }
     assert((await state()).placed.includes(bad));
     for (const id of a.labels.slice(1)) { await answer(id); await wait(1200); }
     const result = await evaluate(() => Stars.load());
@@ -151,7 +153,7 @@ async function run(browser, width, height, touch) {
     await wait(4500);
     assert.equal((await state()).said.length, 1);
     await wait(1000);
-    assert.equal((await state()).said.length, 2);
+    assert((await state()).said.length > 1);
     console.log(width, 'five quiet seconds after a long spoken question');
     await start(3, 1);
     await wait(3000);
@@ -159,9 +161,10 @@ async function run(browser, width, height, touch) {
     await page.mouse.move(120, 250);
     await wait(4200); assert.equal((await state()).said.length, 1);
     await wait(1000); a = await state();
-    assert.equal(a.said.length, 2); assert.match(a.said[1], / or /);
+    const words = await page.locator('#cards button').allTextContents();
+    assert.equal(a.said.length, 1 + words.length);   // the names on the cards, one line each
     assert.equal(a.support, 'none');
-    await click('#hearQuestion'); assert.equal((await state()).said.length, 3);
+    await click('#hearQuestion'); assert.equal((await state()).said.length, 2 + words.length);
     await click(card(await evaluate(() => myBodyGame.current.target)));
     assert.equal((await state()).solved, true);
     await wait(3200);

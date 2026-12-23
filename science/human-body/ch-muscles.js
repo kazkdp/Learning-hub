@@ -21,7 +21,7 @@
       steps: [
         { note: 'The biceps or the bone?', mix: [{ k: 'tap', pool: ['biceps', 'upperArmBone'], n: 2, views: ARM }] },
         { note: 'Tap the muscle and watch the arm bend', mix: [{ k: 'press', bank: 'bend', n: 2 }, { k: 'tap', pool: ['biceps', 'upperArmBone'], n: 2, views: ARM }] },
-        { note: 'No glows', mix: [{ k: 'press', bank: 'bend', n: 2 }, { k: 'tap', pool: ['biceps', 'upperArmBone'], n: 0, views: ARM }] },
+        { note: 'No glows', mix: [{ k: 'press', bank: 'bend', n: 2 }, { k: 'tap', pool: ['biceps', 'upperArmBone'], n: 0, views: ARM }, { k: 'name', pool: ['biceps', 'upperArmBone'], n: 2, views: ARM }] },
       ] },
     { id: 'pull', name: 'Muscles pull', short: 'Muscles pull', band: 'y3', skill: 'How muscles work', same: true,
       line: 'Muscles only pull. They never push. My biceps bends my arm. My triceps pulls it straight. A tendon joins muscle to bone.',
@@ -31,14 +31,14 @@
         { note: 'Which part does this job?', mix: [{ k: 'press', bank: 'both', n: 2 }, { k: 'jobTap', pool: ['tendon', 'biceps', 'triceps'], n: 3, views: ARM }] },
       ] },
     { id: 'label', name: 'Muscles at my front', short: 'Front muscles', band: 'y3', skill: 'Labelling the muscles', same: true,
-      line: 'At my front I have shoulder muscles, chest muscles, tummy muscles and thigh muscles.',
+      line: 'At my front: shoulder muscles, chest muscles, tummy muscles and thigh muscles.',
       steps: [
         { note: '2 muscles glow', mix: [{ k: 'tap', pool: FRONT, n: 2, views: ['muscles'] }] },
         { note: '4 muscles glow', mix: [{ k: 'tap', pool: FRONT, n: 4, views: ['muscles'] }] },
         { note: '4 labels', mix: [{ k: 'label', pool: FRONT, n: 4, views: ['muscles'] }, { k: 'tap', pool: FRONT, n: 0, views: ['muscles'] }] },
       ] },
     { id: 'back', name: 'Muscles at my back', short: 'Back muscles', band: 'y3', skill: 'Labelling the muscles', same: true,
-      line: 'At my back I have back muscles, a bottom muscle, and calf muscles in my legs.',
+      line: 'At my back: back muscles and a bottom muscle. My calf muscles are in my legs.',
       steps: [
         { note: '2 muscles glow', mix: [{ k: 'tap', pool: BACK, n: 2, views: ['musclesBack'] }] },
         { note: '3 muscles glow', mix: [{ k: 'tap', pool: BACK, n: 3, views: ['musclesBack'] }] },
@@ -48,10 +48,10 @@
       line: 'My brain sends a message to my muscles. The message tells them to pull.',
       steps: [
         { note: 'Follow the message, 2 parts glow', mix: [{ k: 'follow', path: ['brain', 'arm', 'hand'], thing: 'message', n: 2, views: ['signals'], ask: 'I want to wave. Where does the message go next?', others: ['mouth', 'tummy'] }] },
-        { note: 'Where does the message start?', mix: [{ k: 'jobTap', pool: ['brain'], n: 0, views: ['signals'] }, { k: 'follow', path: ['brain', 'arm', 'hand'], thing: 'message', n: 3, views: ['signals'], ask: 'I want to wave. Where does the message go next?', others: ['mouth', 'tummy'] }] },
+        { note: 'Where does the message start?', mix: [{ k: 'jobTap', pool: ['brain'], others: ['mouth', 'tummy', 'hand'], n: 0, views: ['signals'], ask: 'Which part sends the message? Tap it.' }, { k: 'follow', path: ['brain', 'arm', 'hand'], thing: 'message', n: 3, views: ['signals'], ask: 'I want to wave. Where does the message go next?', others: ['mouth', 'tummy'] }, { k: 'follow', path: ['brain', 'mouth'], thing: 'message', n: 3, views: ['signals'], ask: 'I want to bite an apple. Where does the message go?', others: ['hand', 'tummy'] }] },
       ] },
     { id: 'byself', name: 'Muscles that work by themselves', short: 'By themselves', band: 'y4', skill: 'Muscles inside the body',
-      line: 'Some muscles work by themselves, even when I sleep: my heart, my stomach and my oesophagus.',
+      line: 'Some muscles work by themselves, even when I sleep. My heart, stomach and oesophagus do.',
       steps: [
         { note: '3 to sort', mix: [{ k: 'sort', bank: 'byself', n: 3 }] },
         { note: '4 to sort', mix: [{ k: 'sort', bank: 'byself', n: 4 }] },

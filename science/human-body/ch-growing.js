@@ -20,7 +20,7 @@
 
   const STAGES = [
     { id: 'grow', name: 'Babies grow up', short: 'Growing', band: 'y2', skill: 'Growing up', same: true,
-      line: 'Every person starts as a baby. A baby grows into a child, and a child grows into an adult.',
+      line: 'Every person starts as a baby. A baby grows into a child. A child grows into an adult.',
       steps: [
         { note: '2 of them glow', mix: [{ k: 'tap', pool: THREE, n: 2, views: L3 }] },
         { note: 'Baby, child, adult', mix: [{ k: 'tap', pool: THREE, n: 0, views: L3 }, { k: 'choose', bank: 'grow', n: 2 }] },
@@ -53,7 +53,7 @@
   const OPTS = {
     yes: O('Yes'), no: O('No'),
     longerBones: { word: 'They get longer.', prop: 'bones-longer' }, shorterBones: { word: 'They get shorter.', prop: 'bones-shorter' },
-    adultTeeth: { word: 'adult teeth', prop: 'teeth-adult' }, noTeeth: { word: 'no more teeth', prop: 'teeth-child' },
+    adultTeeth: { word: 'adult teeth', prop: 'teeth-adult' }, noTeeth: { word: 'no more teeth', prop: 'teeth-none' },
     oldSkin: { word: 'It gets wrinkles.', prop: 'hand-old' }, youngSkin: { word: 'It gets smoother.', prop: 'hand-young' },
     weaker: { word: 'They often get weaker.', prop: 'muscle-weak' }, stronger: { word: 'They get stronger.', prop: 'muscle-strong' },
   };
@@ -80,6 +80,6 @@
   window.BodyChapters = window.BodyChapters || {};
   window.BodyChapters.growing = {
     id: 'growing', title: 'Growing up', short: 'Growing', emoji: '\uD83C\uDF31', STAGES, BANKS, OPTS, SORTS,
-    words: { item: 'question', items: 'questions', expert: 'Growing-up expert', expertLine: 'You know the stages of a life, from a baby to an older adult, and how the body changes.' },
+    words: { item: 'question', items: 'questions', expert: 'Growing-up expert', expertLine: 'You know every stage of a life.' },
   };
 })();

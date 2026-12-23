@@ -4,8 +4,12 @@
    comes next, and how much of a chapter is open:
      1. The next stage is the one with the lowest school year, over all the chapters.
      2. A finished stage is skipped, and so is a side skill the ladder has moved him on from.
-     3. It stays in the chapter he is in while that chapter has more work in the same year.
+     3. It stays in the chapter he is in for up to three stages (BLOCK), then another chapter with work in the same
+        year has a turn, so no topic goes on and on.
      4. It never goes below the grown-up's "Start around" year.
+     5. A chapter he is stuck in, or whose next kind is waiting for him to be fluent, does not hold the others up: it
+        steps aside and comes back every other day (isStuck). The ladder alone decides when he passes it.
+     6. A game that uses what other chapters teach waits for them (a stage's `after: ['muscles/brain']`).
    So a chapter opens a school year at a time: Breathing stops after its Year 2 stage, and its Year 6 stage comes
    when the rest of the route has reached Year 6.
 
@@ -26,7 +30,9 @@
   // Within a school year, the chapters come in this order (the lesson plan's "whole route" table).
   const ORDER = ['outside', 'growing', 'bones', 'teeth', 'food', 'muscles', 'heart', 'breathing', 'senses', 'cells', 'body'];
   const STARTS = [{ id: 'eyfs', name: 'Reception' }, { id: 'y3', name: 'Year 3' }, { id: 'y5', name: 'Year 5' }];
-  const SETTING = 'program:science/human-body.html';   // { startAt, last }: the grown-up's year, the last chapter played
+  const SETTING = 'program:science/human-body.html';   // { startAt, last, from, topic, topicYear }: the grown-up's year; the last chapter played, and how many of its stages were done when he came to it; a topic a grown-up has chosen
+  const BLOCK = 3;                                     // stages of one chapter in a row, while others have work in that year
+  const STUCK_AFTER = 14, STUCK_BELOW = 0.65, STUCK_REST = 2;   // about two sittings with no progress; days until it comes back
 
   const yearOf = (st) => Math.max(0, YEARS.indexOf(st && st.band));
   const floorOf = (startAt) => Math.max(0, YEARS.indexOf(startAt));
@@ -55,33 +61,61 @@
   // (d.floor: the start year is only applied once to a chapter, so a grown-up can still move him back below it.)
   const stageAt = (stages, d, floor) => Math.max(doneCount(stages, d), d && Number(d.floor) >= floor ? 0 : firstFrom(stages, floor));
 
+  // He is in the middle of a stage that is not getting anywhere, or waiting for a fluent stage to open.
+  function isStuck(d) {
+    if (!d || d.expert || d.resting) return false;
+    const h = d.stageHist || [], right = h.reduce((a, b) => a + b, 0);
+    return !!d.wait || (Number(d.stageTried) >= STUCK_AFTER && h.length > 0 && right / h.length < STUCK_BELOW);
+  }
+  // ... and he has played it today or yesterday, so it rests now.
+  function isAside(d, day) {
+    const last = isStuck(d) && (d.stageDays || []).slice(-1)[0];
+    return !!last && addDays(last, STUCK_REST) > isoDay(day);
+  }
+  // Is a stage still waiting for something another chapter teaches? (Not for a hidden chapter, or one he is stuck in.)
+  function isBlocked(chapters, settings, st, floor, shown) {
+    return (st.after || []).some((a) => {
+      const [ch, id] = a.split('/');
+      if (!chapters[ch] || (shown && !shown(ch))) return false;
+      const L = chapters[ch].STAGES, d = savedOf(settings, ch);
+      return !isStuck(d) && stageAt(L, d, floor) <= L.findIndex((s) => s.id === id);
+    });
+  }
+
   /* chapters: { id: { STAGES } }; settings: the hub's settings; shown(ch): false for a chapter a grown-up has hidden
      or retired. Returns { ch, stage (index), year, fresh, finished }. */
-  function next(chapters, settings, shown) {
-    const mine = (settings && settings[SETTING]) || {};
-    const floor = floorOf(mine.startAt), open = ORDER.filter((ch) => chapters[ch] && (!shown || shown(ch)));
-    let best = null;
+  function next(chapters, settings, shown, day) {
+    const mine = (settings && settings[SETTING]) || {}, floor = floorOf(mine.startAt);
+    const open = ORDER.filter((ch) => chapters[ch] && (!shown || shown(ch))), all = [];
     open.forEach((ch) => {
       const L = chapters[ch].STAGES, d = savedOf(settings, ch), i = stageAt(L, d, floor);
-      if (i >= L.length) return;
-      const y = yearOf(L[i]);
-      if (y > TOP_YEAR) return;
-      if (!best || y < best.year || (y === best.year && ch === mine.last)) best = { ch, stage: i, year: y, fresh: !d, finished: false };
+      if (i >= L.length || yearOf(L[i]) > TOP_YEAR) return;
+      all.push({ ch, stage: i, year: yearOf(L[i]), fresh: !d, finished: false, aside: isAside(d, day) || isBlocked(chapters, settings, L[i], floor, shown) });
     });
-    if (best) return best;
-    // everything on the route is done: go round the chapters he has played, for review
-    const played = open.filter((ch) => savedOf(settings, ch));
-    if (!played.length) return null;
-    const ch = played[(played.indexOf(mine.last) + 1) % played.length];
+    // a topic a grown-up has chosen comes first, until its stages of that year are done
+    const chosen = all.find((x) => x.ch === mine.topic && x.year <= Number(mine.topicYear) && !isBlocked(chapters, settings, chapters[x.ch].STAGES[x.stage], floor, shown));
+    if (chosen) { delete chosen.aside; return chosen; }
+    // everything that is left may be resting: then he reviews a finished chapter, or, with none finished, plays it
+    const done = open.filter((ch) => savedOf(settings, ch) && !all.some((x) => x.ch === ch));
+    const now = all.some((x) => !x.aside) || done.length ? all.filter((x) => !x.aside) : all;
+    if (now.length) {
+      const year = Math.min.apply(null, now.map((x) => x.year)), same = now.filter((x) => x.year === year);
+      const at = open.indexOf(mine.last), turn = (x) => (open.indexOf(x.ch) - at + open.length) % open.length;   // 0: the chapter he is in
+      const full = at >= 0 && Number(mine.from) >= 0 && doneCount(chapters[mine.last].STAGES, savedOf(settings, mine.last)) - mine.from >= BLOCK;
+      const best = (at < 0 ? same : same.slice().sort((a, b) => (full ? (turn(a) || 99) - (turn(b) || 99) : turn(a) - turn(b))))[0];
+      delete best.aside;
+      return best;
+    }
+    // nothing new to play: go round the finished chapters, for review
+    if (!done.length) return null;
+    const ch = done[(done.indexOf(mine.last) + 1) % done.length];
     return { ch, stage: chapters[ch].STAGES.length - 1, year: TOP_YEAR, fresh: false, finished: true };
   }
 
-  // Has he reached this chapter? (He has played it, or the route has got to its first stage's year.)
-  function reached(chapters, settings, ch, routeYear) {
-    const L = chapters[ch].STAGES, mine = (settings && settings[SETTING]) || {};
-    if (savedOf(settings, ch)) return true;
-    const i = firstFrom(L, floorOf(mine.startAt));
-    return i < L.length && yearOf(L[i]) <= Math.min(routeYear, TOP_YEAR);
+  // For the grown-ups' list: the stage he is at in this chapter, and its year (null: nothing left on the route).
+  function whereIn(chapters, settings, ch) {
+    const L = chapters[ch].STAGES, i = stageAt(L, savedOf(settings, ch), floorOf(((settings && settings[SETTING]) || {}).startAt));
+    return i < L.length && yearOf(L[i]) <= TOP_YEAR ? { stage: i, year: yearOf(L[i]) } : null;
   }
 
   // Every stage of the chapter that is on the route is done (a chapter with only parked stages never is).
@@ -96,8 +130,8 @@
     let year = TOP_YEAR;
     ORDER.forEach((k) => {
       if (k === ch || !chapters[k] || (shown && !shown(k))) return;
-      const L = chapters[k].STAGES, i = stageAt(L, savedOf(settings, k), floor);
-      if (i < L.length) year = Math.min(year, yearOf(L[i]));
+      const L = chapters[k].STAGES, d = savedOf(settings, k), i = stageAt(L, d, floor);
+      if (i < L.length && !isStuck(d)) year = Math.min(year, yearOf(L[i]));
     });
     return year;
   }
@@ -111,6 +145,23 @@
       n = Math.max(n, d.resting || d.expert ? i : upTo(yearOf(stages[Math.min(i, stages.length - 1)])));
     }
     return n || upTo(yearOf(stages[0]));   // a parked chapter opened by its own link
+  }
+
+  /* How many of this chapter's stages the ladder is given now: up to openYear; while other chapters have work in the same
+     year, at most BLOCK more than when he came to it; and never a game that is still waiting for another chapter. */
+  function openStages(chapters, settings, ch, shown) {
+    const mine = (settings && settings[SETTING]) || {}, floor = floorOf(mine.startAt), L = chapters[ch].STAGES, d = savedOf(settings, ch);
+    const year = openYear(chapters, settings, ch, shown), n = openCount(L, d, year, floor), at = stageAt(L, d, floor);
+    if (at >= n || (d && d.expert)) return n;
+    const others = mine.topic !== ch && ORDER.some((k) => {
+      if (k === ch || !chapters[k] || (shown && !shown(k))) return false;
+      const M = chapters[k].STAGES, e = savedOf(settings, k), i = stageAt(M, e, floor);
+      return i < M.length && yearOf(M[i]) <= yearOf(L[at]) && !isStuck(e) && !isBlocked(chapters, settings, M[i], floor, shown);
+    });
+    const from = mine.last === ch && Number(mine.from) >= 0 && Number(mine.from) <= at ? Math.max(Number(mine.from), firstFrom(L, floor)) : at;
+    let to = others ? Math.min(n, Math.max(at + 1, from + BLOCK)) : n;
+    for (let i = at + 1; i < to; i++) if (isBlocked(chapters, settings, L[i], floor, shown)) to = i;
+    return to;
   }
 
   const clean = { step: 0, stepHist: [], stageHist: [], topHist: [], topCount: 0, missRun: 0, sinceReview: 0, stageDays: [], wait: false,
@@ -198,7 +249,7 @@
     return out;
   }
 
-  const api = { isDone, rememberRound, reviewed, keyOf, isoDay, YEARS, ORDER, STARTS, SETTING, PARKED, yearOf, floorOf, savedOf, doneCount, stageAt, next, reached, openYear, openCount, toLadder, fromLadder };
+  const api = { isBlocked, isAside, isDone, rememberRound, reviewed, keyOf, isoDay, YEARS, ORDER, STARTS, SETTING, PARKED, yearOf, floorOf, savedOf, doneCount, stageAt, next, whereIn, isStuck, openYear, openCount, openStages, toLadder, fromLadder };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.BodyRoute = api;
 })(typeof window !== 'undefined' ? window : globalThis);

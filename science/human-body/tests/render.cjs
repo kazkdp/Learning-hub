@@ -11,7 +11,7 @@ const url = process.env.BODY_URL || 'http://127.0.0.1:8765/science/human-body.ht
     page.on('pageerror', e => errors.push(e.stack));
     await page.route('**/game.js?*', async route => {
       const r = await route.fetch();
-      await route.fulfill({ response: r, body: 'BodyRoute.openCount = all => all.length;\n' + await r.text() });
+      await route.fulfill({ response: r, body: 'BodyRoute.openStages = (all, s, ch) => all[ch].STAGES.length;\n' + await r.text() });
     });
     await page.goto(url);
     const chapters = await page.evaluate(() => Object.keys(BodyChapters));
@@ -22,7 +22,7 @@ const url = process.env.BODY_URL || 'http://127.0.0.1:8765/science/human-body.ht
       for (const ch of chapters) {
         await page.goto(url + '?ch=' + ch);
         const report = await page.evaluate(() => {
-          Kit.speak = () => {};
+          Kit.speak = () => {}; Kit.speakThen = async () => {};
           const g = myBodyGame, errors = [], kinds = [];
           g.coach.hideAllCards();
           for (const [i, st] of g.STG.entries()) {

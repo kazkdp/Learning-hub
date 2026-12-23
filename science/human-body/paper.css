@@ -20,7 +20,7 @@ body::after {
   background: url("paper-linen.webp") 0 0 / 256px; opacity: .34;
 }
 /* the cards are a coarser card than the page: their own weave shows more, the painted skin stays clean */
-.prompt, .answer-card.lh-btn:not(.has-pic):not(.is-used), .carry-on, .chapter-card, .card, .big-btn.lh-btn, #turnBtn, .th-say, .mat, .mat-word, .gap-hole, .gap-word,
+.prompt, .answer-card.lh-btn:not(.has-pic):not(.is-used), .carry-on, .card, .big-btn.lh-btn, #turnBtn, .th-say, .mat, .mat-word, .gap-hole, .gap-word,
 .cards:has(> .has-pic), .life-track, .life-name, .who-card, .cause-heart em, .look-pic.lh-btn { background-image: url("paper-linen.webp") !important; background-size: 256px !important; }
 
 /* ---------- where things sit ---------- */
@@ -142,16 +142,9 @@ body::after {
 .big-btn.lh-btn, #turnBtn { border-radius: 10px; background: var(--sage); border: 0; color: var(--cream); font-weight: 600; --card-edge: var(--sage-edge); box-shadow: var(--lift-1); }
 body.is-home .app-shell { min-height: calc(100dvh - var(--bar-h, 64px)); }
 body.is-home .home { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; column-gap: 5vw; row-gap: 26px; max-width: 1080px; padding: 0; }
-body.is-picking .home { padding: 14px 0 28px; }
 .home-pic { height: calc(100dvh - var(--bar-h, 64px) - 34px); align-self: end; }
 body.is-home .app-shell { padding-bottom: 0; }
 .home-pic svg, .home-pic img { width: 100%; height: 100%; display: block; object-fit: contain; object-position: bottom; }
-/* "Pick a topic": the big picture makes way for the topics */
-body.is-picking .home { grid-template-columns: 1fr; align-items: start; align-content: start; }
-body.is-picking .home-pic { display: none; }
-body.is-picking .home-words { display: grid; grid-template-columns: 1fr auto; align-items: center; }
-body.is-picking .carry-on { grid-column: 1 / -1; grid-row: 2; display: none; }
-body.is-picking .home-title { font-size: 2.2rem; }
 .home-words { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .home-title { font-size: clamp(2.4rem, 5vw, 3.6rem); letter-spacing: -.02em; line-height: 1; text-align: left; margin: 0; }
 .carry-on { position: relative; align-self: stretch; align-items: flex-start; color: var(--cream); --card-edge: var(--sage-edge); background: var(--sage); border-radius: 12px; padding: 22px 96px 24px 28px; box-shadow: var(--lift-2); transition: transform .16s ease; }
@@ -160,11 +153,7 @@ body.is-picking .home-title { font-size: 2.2rem; }
 .carry-title { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; }
 .carry-go { position: absolute; right: 22px; top: 50%; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; background: #C99A3C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / 28px no-repeat; }
 .topic-btn { align-self: flex-start; background: none; border: 0; box-shadow: none; padding: 0 6px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: #CBB994; }
-.chapter-list { grid-column: 1 / -1; gap: 16px; }
-.chapter-card { background: var(--card); border: 0; border-radius: 10px; box-shadow: var(--lift-1); padding: 10px 16px 10px 10px; }
-.cc-pic { flex: none; width: 76px; height: 76px; border-radius: 8px; overflow: hidden; background: var(--page); }
-.cc-pic svg, .cc-pic img { object-fit: contain; width: 100%; height: 100%; display: block; }
-@media (hover: hover) { .carry-on:hover, .chapter-card:hover { transform: translateY(-2px); } }
+@media (hover: hover) { .carry-on:hover { transform: translateY(-2px); } }
 
 /* the scenes and the hands-on games: the same card, the same pencil */
 .th-tag, .th-word, .th-say, .mat, .th-zone { background: var(--card); }
@@ -219,8 +208,30 @@ body.is-picking .home-title { font-size: 2.2rem; }
 body[data-calm="true"] .tag *, body[data-calm="true"] .light, body[data-calm="true"] .carry-on { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .tag *, .light, .answer-card.lh-btn, .carry-on { animation: none !important; transition: none !important; } }
 
-/* in a scene his turn is asked where every question is asked: at the top, to the right of the body */
-.th-turn.at-side { top: 120px; bottom: auto; right: 60px; max-width: 480px; border-radius: 22px; }
+/* ---------- telling and asking: two cards that never look alike (Kas, 22 Dec 2026) ----------
+   The figure talking: a sand speech card, its tail towards the head. The child's turn: the sage question card with the
+   paper hand on its green pad, always at the top right, in the scenes and in the puzzles. */
+.turn-mark { flex: none; position: relative; width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 38% 30%, #43A878, #2F8F62 62%, #27794F);
+  box-shadow: 0 0 0 4px var(--cream), 0 3px 0 4px #D9CBAE, 2px 7px 9px rgba(30, 40, 20, .35); }
+.turn-mark img { position: absolute; left: 50%; top: 6px; width: 36px; transform: translateX(-46%); filter: drop-shadow(1px 3px 2px rgba(0, 40, 20, .35)); }
+.prompt .turn-mark { display: none; margin: 4px 4px 6px 0; }
+body.his-turn .prompt .turn-mark { display: block; }
+.th-say { position: absolute; z-index: 7; max-width: 600px; padding: 16px 28px 18px; background: var(--card); color: var(--ink); border-radius: 10px; box-shadow: var(--lift-1); opacity: 0; transition: opacity .25s;
+  font-weight: 600; font-size: 34px; line-height: 1.25; }
+.th-say.tail-left::before { content: ""; position: absolute; left: -17px; top: 24px; border: 17px solid transparent; border-right-color: var(--card); border-left: 0; }
+.th-turn { --card-edge: var(--sage-edge); position: absolute; z-index: 9; top: 22px; right: 24px; max-width: 580px; box-sizing: border-box; display: flex; align-items: center; gap: 22px; padding: 16px 30px 18px 20px;
+  background: var(--sage) url("paper-linen.webp") 0 0 / 256px; color: var(--cream); border-radius: 12px; box-shadow: var(--lift-2); opacity: 0; font-weight: 600; font-size: 36px; line-height: 1.2; }
+.th-turn.is-tall { top: 20px; right: 20px; max-width: 440px; }
+.th-turn .turn-mark { width: 84px; height: 84px; }
+.th-turn .turn-mark img { width: 52px; top: 8px; animation: markHand 2.4s ease-in-out infinite; }
+@keyframes markHand { 50% { transform: translate(-46%, -5px) rotate(-3deg); } }
+body[data-calm="true"] .th-turn .turn-mark img { animation: none; }
+@media (prefers-reduced-motion: reduce) { .th-turn .turn-mark img { animation: none; } }
+/* the hand that comes to help on his own puzzle, after three misses */
+.help-hand { position: fixed; z-index: 190; width: 0; height: 0; pointer-events: none; transform-origin: 0 0; }
+.help-hand img { position: absolute; width: 84px; max-width: none; left: -34px; top: -4px; filter: drop-shadow(3px 6px 5px rgba(40, 30, 20, .35)); }
+/* Ollie waits by the puzzles that are done by hand: tap him to see it again */
+.tip-row .turn-again { position: relative; left: auto; top: auto; flex: none; background: var(--card); box-shadow: var(--lift-1); }
 
 /* ---------- loose pieces: painted cut-outs in a shallow tray, with no box round them ---------- */
 .cards:has(> .has-pic) { background: var(--tray); border-radius: 18px; box-shadow: var(--dug); padding: 14px; box-sizing: border-box; gap: 6px; }
@@ -328,3 +339,7 @@ body[data-calm="true"] .gap-goes { animation: none; }
 .th-say, .th-tag, .th-word, .th-turn, .life-name { font-family: var(--read); }
 .look-row { padding: 0 8px; box-sizing: border-box; }   /* room for the ring round a chosen picture */
 .end-choice a.big-btn.lh-btn { background: var(--card); color: var(--ink); --card-edge: var(--edge); }   /* Home is the quiet one, Next the green one */
+
+/* the ring where Ollie presses stays under his fingertip as it grows */
+.turn-ring.is-on { animation-name: ringHere; }
+@keyframes ringHere { 0% { opacity: .95; width: 26px; height: 26px; margin: -13px 0 0 -13px; } 100% { opacity: 0; width: 82px; height: 82px; margin: -41px 0 0 -41px; } }

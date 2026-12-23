@@ -15,14 +15,14 @@
 
   const STAGES = [
     { id: 'mouth', name: 'Inside my mouth', short: 'My mouth', band: 'y1', skill: 'Parts of the mouth', same: true,
-      line: 'Look inside the mouth: lips, tongue, gums and teeth.',
+      line: 'Inside my mouth: my lips, tongue, gums and teeth.',
       steps: [
         { note: '2 parts glow, far apart', mix: [{ k: 'tap', pool: MOUTH, n: 2, far: true, views: ['mouth'] }] },
         { note: '3 parts glow', mix: [{ k: 'tap', pool: MOUTH, n: 3, views: ['mouth'] }] },
         { note: 'Name it from 3; the whole mouth', mix: [{ k: 'name', pool: MOUTH, n: 3, views: ['mouth'] }, { k: 'tap', pool: MOUTH, n: 0, views: ['mouth'] }] },
       ] },
     { id: 'kinds', name: 'Kinds of teeth', short: 'Kinds of teeth', band: 'y4', skill: 'Kinds of teeth', noJump: true,
-      line: 'My incisors are at the front. Next are my pointed canines, then my premolars, then my big molars at the back.',
+      line: 'My incisors are at the front. Next to them are my pointed canines. Then my premolars. My big molars are at the back.',
       steps: [
         { note: '2 kinds glow', mix: [{ k: 'tap', pool: ['incisor', 'molar'], n: 2, views: ['teeth'] }] },
         { note: '4 kinds glow', mix: [{ k: 'tap', pool: KINDS4, n: 4, views: ['teeth'] }, { k: 'tap', pool: KINDS4, n: 4, views: ['toothkinds'] }] },
@@ -33,7 +33,7 @@
       steps: [
         { note: '2 kinds glow', mix: [{ k: 'jobTap', pool: KINDS3, n: 2, views: ['toothkinds'] }] },
         { note: '3 kinds glow', mix: [{ k: 'jobTap', pool: KINDS3, n: 3, views: ['toothkinds'] }, { k: 'jobTap', pool: KINDS3, n: 3, views: ['teeth'] }] },
-        { note: 'No glows', mix: [{ k: 'jobTap', pool: KINDS3, n: 0, views: ['teeth'] }] },
+        { note: 'No glows; pick its job', mix: [{ k: 'jobTap', pool: KINDS3, n: 0, views: ['teeth'] }, { k: 'job', pool: KINDS3, n: 3, views: ['toothkinds'] }] },
       ] },
     { id: 'food', name: 'Which teeth for this food?', short: 'Teeth and food', band: 'y4', skill: 'Which teeth for this food',
       line: 'I cut an apple with my incisors. I tear meat with my canines. I grind nuts with my molars.',

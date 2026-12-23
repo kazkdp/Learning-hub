@@ -2,6 +2,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const url = process.env.BODY_URL || 'http://127.0.0.1:8765/science/human-body.html';
+const known = require('./known.js');
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' });
   try {
@@ -12,9 +13,8 @@ const url = process.env.BODY_URL || 'http://127.0.0.1:8765/science/human-body.ht
     await page.clock.pauseAt(new Date('2026-10-02T12:00:03Z'));
     const wait = ms => page.clock.runFor(ms);
     await page.goto(url + '?ch=outside');
+    await known(page);
     await page.evaluate(() => {
-      window.lines = [];
-      Kit.speak = (line, opts) => { lines.push(line); opts?.onend?.(); };
       const g = myBodyGame;
       g.coach.hideAllCards(); g.S.started = true;
       g.ladder.moveTo(6);
@@ -50,9 +50,9 @@ const url = process.env.BODY_URL || 'http://127.0.0.1:8765/science/human-body.ht
     await wait(4600);
     assert.equal(await page.evaluate(() => lines.at(-1)), 'What is it called?');
     await wait(600);
-    assert.equal(await page.evaluate(() => lines.at(-1)), 'arm, or leg?');
+    assert.equal(await page.evaluate(() => lines.at(-1)), 'Leg.');
     await wait(30000);
-    assert.equal(await page.evaluate(() => lines.filter(t => t === 'arm, or leg?').length), 1);
+    assert.equal(await page.evaluate(() => lines.filter(t => t === 'Leg.').length), 1);
     await click('.th-word[data-word="leg"]');
     await wait(8000); assert.equal(await page.evaluate(() => Theatre.playing), false);
     console.log('Scene choices wait for inactivity and speak just once');
@@ -66,9 +66,9 @@ const url = process.env.BODY_URL || 'http://127.0.0.1:8765/science/human-body.ht
     await page.mouse.click(...move.from); await wait(600); await page.mouse.click(...move.to);
     await wait(7000); assert.equal(await page.evaluate(() => Theatre.playing), false);
     assert.equal(await page.evaluate(() => myBodyGame.current.kind), 'label');
-    assert.equal(await page.evaluate(() => lines.some(t => t.startsWith('Drag each name'))), false);
+    assert.equal(await page.evaluate(() => lines.some(t => t === 'Put the names on the picture.')), false);
     await click('#hearQuestion');
-    assert.equal(await page.evaluate(() => lines.filter(t => t.startsWith('Drag each name')).length), 1);
+    assert.equal(await page.evaluate(() => lines.filter(t => t === 'Put the names on the picture.').length), 1);
     console.log('Two taps complete the teaching drag, full instructions only on request');
     await page.evaluate(() => { myBodyGame.S.paused = true; });
     const scenes = await page.evaluate(() =>
@@ -85,7 +85,7 @@ const url = process.env.BODY_URL || 'http://127.0.0.1:8765/science/human-body.ht
         if (await page.evaluate(([ch, key]) => BodyScenes[ch][key].beats.some(b => b.pose), pair)) await page.waitForTimeout(80);
         await wait(12000);
         const state = await page.evaluate(() => ({
-          done: window.complete, turn: document.querySelector('.th-turn:not(.th-watch)') && Theatre.turnAt
+          done: window.complete, turn: document.querySelector('.th-turn') && Theatre.turnAt
         }));
         if (state.done) { completed = true; break; }
         if (!state.turn) continue;

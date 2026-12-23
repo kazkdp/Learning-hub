@@ -25,7 +25,7 @@
   const IN = { air: true };
 
   const STAGES = [
-    { id: 'air', name: 'You breathe air', short: 'Air', band: 'y2', skill: 'Breathing', same: true,
+    { id: 'air', name: 'I breathe air', short: 'Air', band: 'y2', skill: 'Breathing', same: true,
       line: 'I breathe air in through my nose and my mouth. It goes down to my lungs. I need air all the time, even asleep.',
       steps: [
         { note: '2 parts glow', mix: [{ k: 'tap', pool: ['nose', 'mouth', 'lungs'], n: 2, far: true, views: CH }] },
@@ -33,7 +33,7 @@
         { note: 'The whole picture', mix: [{ k: 'choose', bank: 'air', n: 3 }, { k: 'tap', pool: ['nose', 'mouth', 'lungs'], n: 0, views: CH }] },
       ] },
     { id: 'airway', name: 'Where the air goes', short: 'The airway', band: 'y6', skill: 'The air\u2019s journey',
-      line: 'Air goes in through my nose, down a tube in my neck called the windpipe, and into my lungs.',
+      line: 'Air goes in through my nose. It goes down my windpipe, a tube in my neck. Then it goes into my lungs.',
       steps: [
         { note: 'Move the air: 2 glow', mix: [{ k: 'follow', path: AIR, thing: 'air', n: 2, views: OC, others: ['heart'], small: 0.7 }] },
         { note: 'Move the air; 3 names', mix: [{ k: 'follow', path: AIR, thing: 'air', n: 0, views: OC, others: ['heart'], small: 0.7 }, { k: 'label', pool: AIR, n: 3, views: OC }] },
@@ -104,8 +104,8 @@
   };
   const BANKS = {
     air: [
-      { q: 'What do you breathe in?', view: 'chestIn', a: 'air', opts: ['air', 'water', 'food'] },
-      { q: 'Do you breathe when you are asleep?', prop: 'asleep', a: 'yes', opts: ['yes', 'no'], after: 'I breathe all day and all night.' },
+      { q: 'What do I breathe in?', view: 'openChest', a: 'air', opts: ['air', 'water', 'food'] },
+      { q: 'I am asleep. Am I still breathing?', prop: 'asleep', a: 'yes', opts: ['yes', 'no'], after: 'I breathe all day and all night.' },
     ],
     // the picture shows the arrow, and the child looks at what the diaphragm and lungs do
     inOut: [

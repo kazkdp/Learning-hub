@@ -751,7 +751,7 @@
       ukCode: 'DfE-Y1-S-Body',
       aet: ['aet-learn'],
       homeTip: 'Name body parts in the bath or while dressing: “Arm in the sleeve. Where is your elbow?”',
-      summary: 'One program from Reception to Year 9. “Carry on” follows one route in school-year order across the chapters; “Pick a topic” opens the chapters he has reached. Each chapter has its own ladder and its own line in this report.'
+      summary: 'One program from Reception to Year 9. “Carry on” follows one route in school-year order across the chapters; a grown-up can choose one topic to work on from the Grown-ups button. Each chapter has its own ladder and its own line in this report.'
     },
     'science/human-body/outside.html': {
       title: 'My Body: the outside of my body',
@@ -2998,7 +2998,7 @@
   }
 
   var api = {
-    version: 38,
+    version: 39,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

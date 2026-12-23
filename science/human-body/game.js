@@ -1,15 +1,19 @@
 /* My Body – the app (game.js).
    One app, a ladder per chapter (Kas, 21 Dec 2026): science/human-body.html?ch=outside is chapter 1, saved and
    reported as "science/human-body/outside.html" (kit/stars.js and kit/kit.js read <html data-chapter-param="ch">).
-   With no chapter in the address it is the front page: one big "Carry on" and a quiet "Pick a topic".
+   With no chapter in the address it is the front page: one big "Carry on". A child never picks a topic (Kas, 22 Dec
+   2026): a grown-up can, in the press-and-hold panel.
 
    One route (RULES.md §9, Kas, 21 Dec 2026): route.js picks the next chapter in school-year order and says how many
    of this chapter's stages are open. When he finishes the open ones, the end card takes him on to the next chapter.
 
    Teach first (Kas, 21 Dec 2026): each stage starts with its scene (scenes.js, played by theatre.js): the figure
-   shows and names the parts by itself, nothing can be pressed, then the "your turn" chime, then the questions.
-   A new kind of puzzle gets its "Watch me" demo inside the scene (a beat with watch: true) or, where the scene has
-   none, straight after it. The first question is about the last thing he saw. "Watch again" replays the scene.
+   shows and names the parts by itself, nothing can be pressed, then he does one small thing in it, then the questions.
+   The first question is about the last thing he saw. "Watch again" replays the scene.
+
+   Watch me (watch.js, kit/turn.js): the first time a way of answering comes up, Ollie shows it with the paper hand,
+   inside the scene or just before the puzzle; the child's first go is the same example, with no star. Tapping Ollie
+   shows it again. A child who knows how to drag a name never sees it for the next set of names.
 
    The ladder (kit/ladder.js) decides what comes next; the coach (kit/coach.js) does the cards, the demo finger,
    the banner and the 👪 panel; the tap guard (kit/guard.js) ignores fast tapping. This file makes each puzzle
@@ -21,7 +25,7 @@
    wrong choice greys out; "tap everything" never works; a few words after a right answer, no explanations. */
 (function () {
   'use strict';
-  const A = window.BodyArt, AT = window.BodyAtlas, P = window.BodyPaper;
+  const A = window.BodyArt, AT = window.BodyAtlas, P = window.BodyPaper, W = window.BodyWatch;
   const $ = (id) => document.getElementById(id);
   const rand = (n) => Math.floor(Math.random() * n);
   const pick = (a) => a[rand(a.length)];
@@ -29,6 +33,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const asLine = (word) => cap(word) + (/[.!?]$/.test(word) ? '' : '.');   // a name or an answer, as it is said (one recording each)
 
   const chId = (new URLSearchParams(location.search).get('ch') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   let CH = (window.BodyChapters || {})[chId];             // (the "Remember" round borrows other chapters' questions)
@@ -111,10 +116,7 @@
   // The route says how many of this chapter's stages are open (route.js); the ladder is given only those, and the
   // record it loads and saves goes through the route, so a chapter can wait for a later school year.
   const ALL = CH.STAGES, START_YEAR = R.floorOf(program().startAt);
-  function openStages() {
-    const d = R.savedOf(settings(), chId);
-    return ALL.slice(0, R.openCount(ALL, d, R.openYear(CHAPTERS, settings(), chId, isShown), START_YEAR));
-  }
+  const openStages = () => ALL.slice(0, R.openStages(CHAPTERS, settings(), chId, isShown));
   /* ---------- one fact at a time (autism first: no paragraph before a puzzle) ----------
      A stage's line is its teaching. The stage card shows only its first sentence or two, plus any sentence no
      puzzle in the stage leads to. Every other sentence is taught where it is needed: the first time a puzzle
@@ -199,14 +201,15 @@
     ladder: () => ladder, stages: STG, top: TOP, shell: '.app-shell',
     words: { items: CH.words.items, expert: CH.words.expert, expertLine: CH.words.expertLine },
     onPause: () => { S.paused = true; clearTimers(); },
-    onStart: () => { S.started = true; saveProgram({ last: chId }); coach.hideAllCards(); startRound(); S.warmups = practice.warmups(ladder, !!round); next(); },
-    onTurn: () => { $('turnBtn').classList.remove('visible'); coach.hideBanner(); S.demo = false; next(); },
+    onStart: () => { S.started = true; cameHere(); coach.hideAllCards(); startRound(); S.warmups = practice.warmups(ladder, !!round); next(); },
+    turn: { curtain: '#617359', top: '#EBD9B8' },      // the paper stage and the hand, in this app's sage and sand (kit/turn.js)
+    onTurn: () => takeTurn(),
     onKeepGoing: () => { const to = moveOn(); if (to) { location.href = '?ch=' + encodeURIComponent(to.ch); return; } coach.hideAllCards(); next(); },
     canNext: () => S.solved && !S.paused && !coach.demo.running,
     onNext: () => next(),
-    onRestart: () => { practice.returning(null); S.warmups = []; S.after = null; pacing.reset(); endRound(); if (!S.started) return; if (window.Theatre) Theatre.stop(); coach.stopDemo(); coach.hideAllCards(); coach.hideBanner(); $('turnBtn').classList.remove('visible'); next(); },
-    onShowHow: (n) => { clearTimers(); S.warmups = []; S.started = true; endRound(); if (window.Theatre) Theatre.stop(); runDemo({ card: 'again', stage: n }); },
-    onStopDemo: () => { S.demo = false; },
+    onRestart: () => { practice.returning(null); S.warmups = []; S.after = S.held = S.back = null; pacing.reset(); endRound(); if (!S.started) return; if (window.Theatre) Theatre.stop(); coach.stopDemo(); coach.hideAllCards(); coach.hideBanner(); $('turnBtn').classList.remove('visible'); next(); },
+    onShowHow: (n) => { clearTimers(); S.warmups = []; S.held = S.back = null; S.started = true; endRound(); if (window.Theatre) Theatre.stop(); runDemo({ stage: n, step: 0 }, makeItem({ stage: n, step: 0 }, true), true); },
+    onStopDemo: () => { S.demo = false; S.hand = S.first = null; },
   });
   document.title = 'My Body: ' + CH.title;
   $('chapterTitle').textContent = CH.title;
@@ -214,36 +217,56 @@
 
   const pacing = BodyPacing.create(coach, S, pulseChoices, idleClue);
   function clearTimers() { pacing.stop(); clearTimeout(S.nextTimer); }
-  function previewRules() {
-    STAGES.forEach((st, i) => {
-      st.noJump = !!ALL[i].noJump || !practice.ready(st, ladder);
-    });
-  }
+  // May the ladder offer a try at the next stage? (practice.js: not after two easy answers alone.)
+  function previewRules() { STAGES.forEach((st) => { st.noJump = !BodyPractice.mayTry(st, ladder); }); }
   previewRules();
   // An old save may have been in the middle of a preview that now requires teaching.
   if (ladder.state.chal && ladder.S(ladder.state.chal.to).noJump) ladder.state.chal = null;
+
+  // The route remembers the chapter, and how far he had got when he came to it (so he moves on after a few stages).
+  function cameHere() {
+    const was = program();
+    saveProgram(was.last === chId ? { last: chId } : { last: chId, from: R.stageAt(ALL, R.savedOf(settings(), chId), START_YEAR) });
+  }
 
   /* ---------- what comes next ---------- */
   function next() {
     clearTimers();
     coach.hideBanner();
     if (round) { askRound(); return; }
-    const plan = S.warmups.shift() || practice.next(ladder);
+    if (S.back) { comeBack(); return; }                 // the puzzle he was on when he asked Ollie to show one again
+    const held = S.held; S.held = null;                 // …or the one Ollie's example came before
+    const plan = held || S.warmups.shift() || practice.next(ladder);
     if (!plan.card && !plan.review && !plan.warm && !plan.peek && S.plan?.review) plan.returning = true;
     coach.updatePanel();
+    if (plan.card && window.Theatre) Theatre.leave();
     if (plan.card === 'end') { S.paused = true; coach.endSitting(); return; }
     if (plan.card === 'expert') { S.paused = true; partDone(); return; }
     if (plan.card) {
       pacing.reset();
-      const st = STG[plan.stage];
-      if (sceneOf(plan.stage) && window.Theatre) { playScene(plan); return; }
-      if (st.same && plan.card !== 'again') { stageCard(plan).then(ok => { if (ok) { S.paused = false; next(); } }); return; }
-      runDemo(plan);
+      if (sceneOf(plan.stage) && window.Theatre) playScene(plan); else kindCard(plan);
       return;
     }
     S.plan = plan;
-    show(makeItem(plan), false);
+    const it = makeItem(plan);
+    // a way of answering he has not met: Ollie shows this one first, and his own first go is the same one
+    if (!plan.review && !plan.warm && !knows(W.wayOf(it.kind))) { S.held = plan; runDemo(plan, short(it)); return; }
+    if (window.Theatre && Theatre.playing) {            // the scene has just ended: its last words, then the question
+      const tok = coach.demo.token;
+      S.paused = true;
+      Theatre.finish().then((ok) => { if (ok && tok === coach.demo.token) show(it, false); });
+      return;
+    }
+    show(it, false);
   }
+
+  /* ---------- the ways of answering he has met (watch.js), kept with the program ----------
+     Someone who was already playing has met the two that every stage uses. */
+  if (!program().ways) saveProgram({ ways: R.ORDER.some((ch) => CHAPTERS[ch] && (R.savedOf(settings(), ch) || {}).solved > 0) ? ['tap', 'card'] : [] });
+  const knows = (way) => (program().ways || []).indexOf(way) >= 0;
+  function met(way) { if (way && !knows(way)) saveProgram({ ways: (program().ways || []).concat(way) }); }
+  // Ollie's example is a small one.
+  function short(it) { if (it.labels && it.labels.length > 3 && (it.kind === 'label' || it.kind === 'place')) it.labels = it.labels.slice(0, 3); return it; }
 
   /* ---------- the daily "Remember" round ----------
      The first chapter opened each day starts with three short questions from the OTHER chapters he has finished stages
@@ -290,7 +313,7 @@
   const LOOKS = [['skull', 'ribs', 'backbone', 'pelvis', 'kneecap', 'footBones'], ['stomach', 'smallIntestine', 'largeIntestine', 'liver', 'heart', 'lungs', 'brain'],
     ['canine', 'molar', 'incisor'], ['eye', 'nose', 'mouth', 'ear', 'hand', 'foot'], ['baby', 'child', 'olderAdult']];
   // (the atlas says where a part is on the body, which is no help when it is shown on its own)
-  const CLUE = { eye: 'Think: you see with it.', ear: 'Think: you hear with it.', nose: 'Think: you smell with it.', mouth: 'Think: you eat and talk with it.', hand: 'Think: it is at the end of an arm.',
+  const CLUE = { eye: 'Think: I see with it.', ear: 'Think: I hear with it.', nose: 'Think: I smell with it.', mouth: 'Think: I eat and talk with it.', hand: 'Think: it is at the end of an arm.',
     foot: 'Think: it is at the end of a leg.', baby: 'Think: the smallest person.', child: 'Think: bigger than a baby, smaller than an adult.', olderAdult: 'Think: a person who has lived a long time.' };
   function lookItem(x) {
     if (!window.Theatre) return null;
@@ -302,7 +325,7 @@
     const set = pick(sets), a = pick(set.here), p = AT.BY[a], many = !p.teeth && AT.plural(a), opts = [a].concat(shuffle(set.all.filter((id) => id !== a)).slice(0, 2));
     const nameOf = (id) => AT.BY[id].teeth ? AT.BY[id].name : AT.word(id);
     const who = LOOKS[4].indexOf(a) >= 0;
-    const the = p.teeth ? (/^[aeiou]/.test(p.name) ? 'an ' : 'a ') + p.name : (p.art === 'a' || p.art === 'an' ? p.art + ' ' : 'the ') + nameOf(a);
+    const the = p.teeth ? (/^[aeiou]/.test(p.name) ? 'an ' : 'a ') + p.name : AT.phrase(a);
     const naming = Math.random() < 0.5;
     const it = { spec: { k: 'choose' }, stage: x.stage + 1, kind: 'choose', tone: S.tone, look: naming ? 'name' : 'find', options: shuffle(opts) };
     it.q = { a, opts, names: {}, prop: naming ? a : '', tip: CLUE[a] || (p.job ? 'Think: ' + (p.teeth || many ? 'they ' : 'it ') + p.job + '.' : p.where), after: (many ? 'These are ' : 'This is ') + the + '.',
@@ -319,8 +342,8 @@
       const b = addCard({ word: q.names[id], pic: find ? Theatre.picture(id) : '', id, onTap: () => answerCard(id === q.a, id) });
       if (find) { b.classList.add('look-pic'); b.setAttribute('aria-label', 'Picture ' + (i + 1)); row.appendChild(b); }
     });
-    if (find) { fig().innerHTML = ''; fig().appendChild(row); return { text: q.q, voice: q.q }; }
-    return { text: q.q, options: it.options.map((id) => q.names[id]).join(', or ') + '?' };
+    if (find) { fig().innerHTML = ''; fig().appendChild(row); return { text: q.q }; }
+    return { text: q.q, options: it.options.map((id) => asLine(q.names[id])) };
   }
   // After the questions: a small movement with his own body. No answer to get wrong, no star.
   const TOUCH = ['knee', 'nose', 'elbow', 'ear', 'shoulder', 'chin', 'tummy', 'foot'];
@@ -334,15 +357,15 @@
     drawFigure(it); showWhere(it, false); shownView = '';
     glow(id, 'target');
     const line = 'Now you. Touch your own ' + AT.BY[id].name + '.';
-    setPrompt(line, '');
+    setPrompt(line, ''); hisTurn(true);
     addCard({ word: 'I did it', id: 'did', onTap: () => {
       S.solved = true; S.paused = true; pacing.stop();
       endRound();
       const to = 'Now: ' + CH.title + '.';
-      $('tip').textContent = to; coach.say('Good. ' + to);
+      hisTurn(false); $('tip').textContent = to; BodyPacing.say(['Good.', to]);
       S.nextTimer = setTimeout(() => { S.paused = false; next(); }, 2200);
     } });
-    pacing.begin(it, { text: line });
+    pacing.begin(it, { text: line, voice: ['Now you.', 'Touch your own ' + AT.BY[id].name + '.'] });
   }
   // An answer in the round: the star as always, and the other chapter's own record (its ladder is not running).
   function roundAnswer(res) {
@@ -361,25 +384,24 @@
     saveProgram({ remembered: R.isoDay() });
     round.i++;
   }
-  // He has finished every open stage of this chapter: where the route goes next (null: stay here).
+  // Where the route goes next (null: stay here): after a few stages, or when this chapter has to wait or step aside.
   function moveOn() {
-    if (!ladder.state.expert) return null;
     const to = R.next(CHAPTERS, settings(), isShown);
     return to && !to.finished && to.ch !== chId ? to : null;
   }
   function partDone() {
     const to = moveOn();
     if (TOP === ALL.length && !to) { coach.endCard('expert'); return; }
-    const line = (to ? 'Next: ' + CHAPTERS[to.ch].title + '. ' : '') + 'Shall we keep going?';
+    const said = (to ? ['Next: ' + CHAPTERS[to.ch].title + '.'] : []).concat('Shall we keep going?');
     coach.hideBanner();
     $('endTitle').textContent = 'You finished this part! \u{1F3C6}';
-    $('endLine').textContent = line;
-    coach.say('You finished this part! ' + line);
+    $('endLine').textContent = said.join(' ');
+    BodyPacing.say(['You finished this part!'].concat(said));
     coach.showCard('endCard');
   }
 
   /* ---------- the hands-on puzzles and the games (games.js): this file's own tools, handed over ---------- */
-  const GAMES = window.BodyGames ? BodyGames.create({ A, AT, CH, S, $, pick, shuffle, esc, coach, bySize, tip, sound, wobble, pacing, evidence, motorRetry, prioritise, canTap, glow, glowFor, svgPoint, addCard, setPrompt, right, answerCard,
+  const GAMES = window.BodyGames ? BodyGames.create({ A, AT, CH, S, $, pick, shuffle, esc, coach, bySize, tip, sound, wobble, pacing, evidence, motorRetry, prioritise, canTap, glow, glowFor, svgPoint, choiceAt, screenAt, said: (ids) => ids.map((id) => asLine(AT.word(id))), addCard, setPrompt, right, answerCard,
     optPic: (o) => optPic(o, S.tone), fig: () => fig(), svgEl: () => svgEl(), layer: (n) => layer(n), cardFor: (id) => cardFor(id), motionOK: () => motionOK(), current: () => current, redraw: (it) => drawFigure(it, true), miss: missed }) : {};
   const gameOf = (it) => GAMES[it.kind];
 
@@ -390,7 +412,7 @@
     return round || it.demo ? shuffle(list) : practice.rank(it.stageId, shuffle(list), key);
   }
   function evidence(it, id, clean) {
-    if (round || S.demo || it !== current) return;
+    if (round || S.demo || S.copy || it !== current) return;
     practice.result(it, id, clean && !it.clues.has(id));
     if (clean) pacing.progress();
   }
@@ -402,11 +424,11 @@
     }
     return { ...step.mix[turn % step.mix.length] };
   }
-  function makeItem(plan, forDemo) {
+  function makeItem(plan, forDemo, only) {   // only: one kind of puzzle (Ollie's example, when he is asked to show it again)
     const stageId = STG[plan.stage].id, step = forDemo ? 0 : plan.step;
     const turnKey = stageId + ':' + step + (plan.warm || plan.review ? ':review' : plan.peek ? ':peek' : '');
     const turn = practice.turn(turnKey);
-    const spec = specFor(plan.stage, step, turn);
+    const spec = only ? { ...only } : specFor(plan.stage, step, turn);
     const first = firstOf(plan.stage);
     if (first && !forDemo) S.after = null;
     // Keep the first two complementary boards, then check individual parts.
@@ -501,13 +523,13 @@
     it.sense = sense; it.concept = scene ? x.text : sense.part;
     if (sense.id === 'touch') {
       it.kind = 'choose';
-      it.q = { q: scene ? x.text + ' Which part feels it?' : sense.ask, prop: scene ? '' : sense.prop, view: scene ? 'front' : '', a: 'hand', opts: ['hand', 'ear', 'eye'], tip: 'Think: which part is touching it?' };
+      it.q = { q: scene ? x.text + ' Which part feels it?' : sense.ask, prop: scene ? '' : sense.prop, view: scene ? 'front' : '', a: 'hand', opts: ['hand', 'ear', 'eye'], tip: 'Which part is touching it?', say: scene ? [x.text, 'Which part feels it?'] : '' };
       it.options = shuffle(it.q.opts);
       return it;
     }
     it.kind = 'tap'; it.view = 'face'; it.target = sense.part;
-    it.ask = scene ? x.text + ' Tap the part that tells you.' : sense.ask;
-    if (scene) it.hint = 'Think: do you see it, hear it, smell it or taste it?';
+    it.ask = scene ? x.text + ' Tap the part that tells me.' : sense.ask;
+    if (scene) { it.askSaid = [x.text, 'Tap the part that tells me.']; it.hint = 'Do I see it, hear it, smell it or taste it?'; }
     it.choices = spec.n > 0 ? shuffle([sense.part].concat(shuffle(FACE_SENSES.filter((p) => p !== sense.part)).slice(0, spec.n - 1))) : FACE_SENSES.slice();
     return it;
   }
@@ -561,20 +583,25 @@
   const svgEl = () => fig().querySelector('svg');
   let current = null;   // the puzzle on screen
 
-  function show(it, demo) {
+  // copy: his first go at Ollie's own example. No star, nothing saved, and the level doesn't move.
+  function show(it, demo, copy) {
     pacing.stop();
+    if (!demo) S.raw = W.twin(it);   // as it was made, so it can come back after Ollie has shown one again
+    S.copy = !!copy;
     it.clues = new Set(); it.attempts = {}; it.slips = 0;
     $('hearQuestion').hidden = !!demo || !coach.voiceOn();
     if (!round) {
-      const recall = !demo && (S.plan?.review || S.plan?.warm);
-      $('remember').hidden = !!demo || (!recall && !S.plan?.returning);
+      const recall = !demo && !copy && (S.plan?.review || S.plan?.warm);
+      $('remember').hidden = !!demo || !!copy || (!recall && !S.plan?.returning);
       $('remember').querySelector('b').textContent = recall ? 'Remember' : 'Back to';
       $('rememberWhat').textContent = STG[it.stage].short;
       $('rememberDots').innerHTML = '';
     }
     current = it; S.item = it; S.missed = false; S.misses = 0; S.solved = false; S.support = 'none'; S.picked = null;
     S.paused = false; S.demo = !!demo;
-    $('sceneBtn').hidden = !!demo || !sceneOf(it.stage);
+    $('sceneBtn').hidden = !!demo || !!copy || !sceneOf(it.stage);
+    hisTurn(!demo);
+    showOllie(!demo && !round && !['tap', 'card'].includes(W.wayOf(it.kind)));
     $('cards').innerHTML = ''; $('cards').className = 'cards';
     $('tip').textContent = '';
     drawFigure(it);
@@ -585,7 +612,8 @@
     showWhere(it, view !== shownView);
     shownView = view;
     setPrompt(say.text, say.pic);
-    const learn = demo || round ? '' : learnFirst(it);
+    // (not on a harder one: that is there to see what he knows already)
+    const learn = demo || copy || round || S.plan?.peek ? '' : learnFirst(it);
     $('learnLine').hidden = !learn;
     $('learnLine').textContent = learn ? '\u{1F4D6} ' + learn : '';
     if (learn) {
@@ -686,11 +714,11 @@
   function tapItem(it) {
     if (it.spec.n > 0) it.choices.forEach((id) => glow(id, 'choice'));
     const t = it.ask || 'Tap ' + AT.phrase(it.target) + '.';
-    return { text: t };
+    return { text: t, voice: it.askSaid };
   }
   function sideItem(it) {
     glow(it.target, 'choice');
-    const t = 'Tap the ' + it.side + ' ' + AT.BY[it.target].name + '.';
+    const t = 'Tap my ' + it.side + ' ' + AT.BY[it.target].name + '.';
     return { text: t };
   }
   function nameItem(it) {
@@ -700,7 +728,7 @@
     it.choices.forEach((id) => addCard({ word: w(id), id, onTap: () => answerCard(id === it.target, id) }));
     const p = AT.BY[it.target], noun = p.noun || 'part';
     const q = p.nameAsk ? p.nameAsk : teeth ? 'What are these teeth called?' : p.many ? 'What are these ' + noun + 's called?' : 'What is this ' + noun + ' called?';
-    return { text: q, options: it.choices.map(w).join(', or ') + '?' };
+    return { text: q, options: it.choices.map((id) => asLine(w(id))) };
   }
   // What does it do? The part glows; the cards are jobs.
   function jobItem(it) {
@@ -708,34 +736,37 @@
     it.choices.forEach((id) => addCard({ word: AT.jobWord(id), id, onTap: () => answerCard(id === it.target, id) }));
     $('cards').classList.add('is-long');
     const q = AT.jobAsk(it.target);
-    return { text: q, options: it.choices.map((id) => AT.jobWord(id)).join('. Or, ') + '?' };
+    return { text: q, options: it.choices.map((id) => asLine(AT.jobWord(id))) };
   }
   // Which part does this job? Tap it.
   function jobTapItem(it) {
     if (it.spec.n > 0) it.choices.forEach((id) => glow(id, 'choice'));
     const p = AT.BY[it.target];
-    return { text: AT.jobQuestion(it.target) + (p.teeth ? ' Tap one of them.' : p.many ? ' Tap them.' : ' Tap it.') };
+    if (it.spec.ask) return { text: it.spec.ask };
+    const said = [AT.jobQuestion(it.target), p.teeth ? 'Tap one of them.' : p.many ? 'Tap them.' : 'Tap it.'];
+    return { text: said.join(' '), voice: said };
   }
   function nextItem(it) {
     glow(it.cur, 'found');
     it.options.forEach((id) => addCard({ word: optionInfo(id).word, id, onTap: () => answerCard(id === it.target, id) }));
     if (it.options.indexOf('out') >= 0) $('cards').classList.add('is-long');
-    const t = 'The food is in the ' + AT.BY[it.cur].name + '. Where does it go next?';
-    return { text: t, options: it.options.map((id) => optionInfo(id).word).join(', or ') + '?' };
+    const said = ['My food is in ' + AT.phrase(it.cur) + '.', 'Where does it go next?'];
+    return { text: said.join(' '), voice: said, options: it.options.map((id) => asLine(optionInfo(id).word)) };
   }
+  const WHOSE = { food: 'my food', blood: 'my blood', air: 'the air', message: 'the message', light: 'the light', sound: 'the sound' };
   function orderItem(it) {
     shuffle(it.seq).forEach((id) => addCard({ word: optionInfo(id).word, pic: it.spec.build ? optPic(optionInfo(id), it.tone) : '', id, order: true, onTap: (b) => orderTap(id, b) }));
     if (it.seq.indexOf('out') >= 0) $('cards').classList.add('is-long');
-    if (it.spec.ask) return { text: it.spec.ask, voice: it.spec.ask };   // an order that is not a journey (smallest to biggest)
-    const th = it.spec.thing || 'food';   // whose journey: the food's, the blood's, the air's
-    return { text: 'Put the ' + th + '\u2019s journey in order. Tap the parts, first to last.', voice: 'Put the ' + th + '\u2019s journey in order. Tap the parts, from the first to the last.' };
+    if (it.spec.ask) return { text: it.spec.ask };   // an order that is not a journey (smallest to biggest)
+    const said = ['Put ' + WHOSE[it.spec.thing || 'food'] + '\u2019s journey in order.', 'Tap the parts, first to last.'];
+    return { text: said.join(' '), voice: said };
   }
   function chooseItem(it) {
     const q = it.q;
     if (it.look) return lookCards(it);
     it.options.forEach((id) => { const o = optionInfo(id); addCard({ word: o.word, pic: optPic(o, it.tone), id, onTap: () => answerCard(id === q.a, id) }); });
     if (it.options.some((id) => optionInfo(id).word.length > 22)) $('cards').classList.add('is-long');
-    return { text: q.q, voice: q.say || q.q, options: it.options.map((id) => optionInfo(id).word).join('. Or, ') + '?' };
+    return { text: q.q, voice: q.say || q.q, options: it.options.map((id) => asLine(optionInfo(id).word)) };
   }
   function cropSvg(part, tone) {
     const c = typeof part === 'string' ? AT.CROPS[part] : part;
@@ -784,8 +815,7 @@
     const piece = (id) => (it.kind === 'place' && window.Theatre && A.piece && A.piece(id) ? Theatre.picture(id) : '');
     shuffle(it.labels).forEach((l) => addCard({ word: AT.BY[l.id].name, pic: piece(l.id), id: l.id, label: true, onTap: (btn) => pickLabel(l.id, btn) }));
     $('cards').classList.add('is-labels');
-    if (it.kind === 'place') return { text: 'Put each part in its place.', voice: 'Drag each part into place, or tap the part and then its place.' };
-    return { text: 'Put the names on the picture.', voice: 'Drag each name to its dot, or tap the name and then the dot.' };
+    return { text: it.kind === 'place' ? 'Put each part in its place.' : 'Put the names on the picture.' };
   }
   function missingItem(it) {
     const u = labelGeometry(it);
@@ -796,7 +826,7 @@
     });
     layer('marks').innerHTML = s;
     it.options.forEach((id) => addCard({ word: AT.BY[id].name, id, onTap: () => answerCard(id === it.gap, id) }));
-    return { text: 'One name is missing. Which word goes there?', options: it.options.map(id => AT.BY[id].name).join(', or ') + '?' };
+    return { text: 'One name is missing. Which word goes there?', voice: ['One name is missing.', 'Which word goes there?'], options: it.options.map((id) => asLine(AT.BY[id].name)) };
   }
   function wrongItem(it) {
     const u = labelGeometry(it);
@@ -809,7 +839,7 @@
     layer('marks').querySelectorAll('.tag.pickable').forEach((g) => {
       g.addEventListener('pointerdown', (e) => { e.stopPropagation(); if (!canTap('w' + g.dataset.part)) return; answerWrongTag(g); });
     });
-    return { text: 'One label is wrong. Tap it.' };
+    return { text: 'One name is wrong. Tap it.' };
   }
 
   /* ---------- cards ---------- */
@@ -901,20 +931,54 @@
   }
   // A knee is part of the leg: asked for a leg, a tap on the knee is right.
   const WITHIN = { knee: 'leg', thigh: 'leg', shin: 'leg', calf: 'leg', elbow: 'arm' };
+  // How far a tap is from a part, in screen pixels (0: inside it).
+  function pxFrom(view, id, p, scale) {
+    let d = 1e9;
+    for (const sh of A.hits(view)[id] || []) {
+      if (A.inShape(sh, p.x, p.y)) return 0;
+      if (sh.c) { d = Math.min(d, Math.hypot(sh.c[0] - p.x, sh.c[1] - p.y) - sh.r); continue; }
+      sh.p.forEach((a, i) => {
+        const b = sh.p[(i + 1) % sh.p.length], w = b[0] - a[0], h = b[1] - a[1];
+        const k = Math.max(0, Math.min(1, ((p.x - a[0]) * w + (p.y - a[1]) * h) / (w * w + h * h || 1)));
+        d = Math.min(d, Math.hypot(a[0] + w * k - p.x, a[1] + h * k - p.y));
+      });
+    }
+    return d * scale;
+  }
+  /* Which part did he mean? A finger that lands just beside the right part, or just over its edge onto the next one, is
+     not a mistake: beside it counts, and on the edge he is asked once to tap again. Only a clear tap on another part is. */
+  const NEAR = 16, BESIDE = 24;
+  function choiceAt(it, p) {
+    const scale = svgEl().getScreenCTM().a, id = A.partAt(it.view, p.x, p.y, bySize(it.view, it.choices));
+    if (id === it.target || WITHIN[id] === it.target) return it.target;
+    const off = pxFrom(it.view, it.target, p, scale);
+    if (id) {
+      if (off > NEAR || it.edge === it.target) return id;
+      it.edge = it.target;
+      tapAgain();
+      return '';
+    }
+    if (off > BESIDE) return '';
+    const next = Math.min(1e9, ...it.choices.filter((x) => x !== it.target && WITHIN[x] !== it.target).map((x) => pxFrom(it.view, x, p, scale)));
+    if (next - off >= 7) return it.target;
+    tapAgain();
+    return '';
+  }
+  function tapAgain() { tip('Tap again, in the middle of the part.'); }
   function onFigureTap(e) {
     if (!current || S.solved || S.paused) return;
     if (S.demo) return;
     const p = svgPoint(e), it = current;
     if (gameOf(it)) { if (gameOf(it).tap) gameOf(it).tap(it, p); return; }
     if (it.kind === 'tap' || it.kind === 'jobTap') {
-      const order = bySize(it.view, it.choices);
-      const id = A.partAt(it.view, p.x, p.y, order);
+      const id = choiceAt(it, p);
       if (!id) return;   // a tap on nothing we asked about: nothing happens
       if (!canTap('p' + id)) return;
-      if (id === it.target || WITHIN[id] === it.target) right({ x: p.x, y: p.y }); else wrongPart(id);
+      if (id === it.target) right({ x: p.x, y: p.y }); else wrongPart(id);
     } else if (it.kind === 'side') {
       const id = A.partAt(it.view, p.x, p.y, [it.target]);
       if (!id) return;
+      if (Math.abs(p.x - 250) * svgEl().getScreenCTM().a < 10) { tapAgain(); return; }   // between the two: it could be either
       const side = A.sideOf(it.view, p.x);
       if (!canTap('s' + side)) return;
       if (side === it.side) right({ x: p.x, y: p.y }); else wrongSide(side);
@@ -942,6 +1006,7 @@
     S.solved = true;
     $('hearQuestion').hidden = true;
     $('sceneBtn').hidden = true;
+    hisTurn(false); showOllie(false);
     pacing.stop();
     const it = current;
     if (it.kind === 'tap' || it.kind === 'side' || it.kind === 'jobTap') {
@@ -957,11 +1022,11 @@
     if (it.kind === 'next') moveFood(it.target);
     putName(it);
     if (gameOf(it) && gameOf(it).done) gameOf(it).done(it);
-    if (it.after) it.after();   // "press and watch": what happens next is the answer
+    if (it.after) it.after(it);   // "press and watch": what happens next is the answer
     if (S.demo) return;
     const res = coach.guard ? coach.guard.finishItem(!S.missed) : { ms: null, impulsive: false };
-    const out = round ? roundAnswer(res) : scored(it, res);
-    sound('right');
+    const out = S.copy ? null : round ? roundAnswer(res) : scored(it, res);
+    sound(S.copy ? 'tick' : 'right');
     const words = S.missed ? 'That\u2019s it.' : pick(['Well done!', 'That\u2019s it.', 'Yes!']);
     $('tip').textContent = (out && out.note) ? out.note : words;
     const own = it.said || (gameOf(it) && gameOf(it).said && gameOf(it).said(it));
@@ -980,6 +1045,7 @@
   function firstMiss(what) {
     if (S.missed) return;
     S.missed = true;
+    if (S.copy) return;
     const it = current, st = STG[it.stage];
     if (round) Stars.miss(CH.title + ': ' + st.skill, null, { band: st.band, mode: 'review', support: S.support, prompt: $('promptText').textContent, errorType: what });
     else if (!S.demo) Stars.miss(st.skill, null, coach.metaFor(it.stage, { support: S.support, step: S.plan.step, prompt: $('promptText').textContent, errorType: what }));
@@ -1106,11 +1172,11 @@
     firstMiss('order: ' + id + ' at ' + (it.done + 1));
     S.misses++; it.stepMisses++;
     sound('soft'); wobble(btn);
-    const prev = it.done ? optionInfo(it.seq[it.done - 1]).word : '';
+    const last = it.seq[it.done - 1], prev = it.done ? (AT.BY[last] && !(CH.OPTS && CH.OPTS[last]) ? AT.phrase(last) : optionInfo(last).word) : '';
     const th = it.spec.thing || 'food';
     if (it.stepMisses === 1) {
-      if (it.spec.ask) tip(it.done ? 'What comes after ' + prev + '?' + (it.spec.askHint ? ' ' + it.spec.askHint : '') : it.spec.askFirst || 'Which comes first?');
-      else tip(it.done ? 'Where does the ' + th + ' go after the ' + prev + '?' : th === 'food' ? 'Where does the food go in first?' : 'Where does the ' + th + ' go first?');
+      if (it.spec.ask) { const said = it.done ? ['What comes after ' + prev + '?'].concat(it.spec.askHint || []) : [it.spec.askFirst || 'Which comes first?']; tip(said.join(' '), said); }
+      else tip(it.done ? 'What comes after ' + prev + '?' : th === 'food' ? 'Where does my food go in first?' : 'Where does ' + WHOSE[th] + ' go first?');
     }
     else if (it.stepMisses === 2) { const b = cardFor(it.seq[it.done]); if (b) b.classList.add('is-hint'); tip('Look at the name that glows.'); }
     else { S.support = 'assisted'; const b = cardFor(it.seq[it.done]); if (b) orderTap(it.seq[it.done], b); }
@@ -1125,8 +1191,7 @@
   /* After a miss on a fact question, teach it again: the sentence of the stage's own line that fits the
      question best ("Remember: ..."). Nothing new is said, only what the stage card taught. */
   function teachHint(it, answerWord) {
-    const best = bestSentence(it.stage, answerWord, it.q ? it.q.q : '');
-    return best ? 'Remember: ' + best : '';
+    return bestSentence(it.stage, answerWord, it.q ? it.q.q : '');
   }
 
   /* ---------- help that steps up (never the answer first) ---------- */
@@ -1149,9 +1214,9 @@
       S.support = 'assisted';
       it.busy = true;
       const tok = coach.demo.token;
-      coach.point(dot?.querySelector('.dot-mark') || dot, tok, null).then(() => {
+      helpHand(dot?.querySelector('.dot-mark') || dot).then(() => {
         if (it !== current || tok !== coach.demo.token || S.paused) return;
-        coach.hideFinger(); it.busy = false;
+        it.busy = false;
         S.picked = labelId;
         placeLabel(labelId, true);
       });
@@ -1163,13 +1228,13 @@
       return;
     }
     if (it.kind === 'next') {
-      if (m === 1) tip('Follow the tube from the ' + AT.BY[it.cur].name + '. Food goes through one part after another.');
+      if (m === 1) tip('Follow the tube down from ' + AT.phrase(it.cur) + '.');
       else if (m === 2) { const b = cardFor(it.target); if (b) b.classList.add('is-hint'); tip('Look at the card that glows.'); }
       else showAnswer();
       return;
     }
     if (it.kind === 'choose') {
-      if (m === 1) tip(it.q.tip || teachHint(it, optionInfo(it.q.a).word) || 'Read the question again, slowly.');
+      if (m === 1) { if (it.q.tip) tip(it.q.tip); else remind(teachHint(it, optionInfo(it.q.a).word), 'Read the question again, slowly.'); }
       else if (m === 2) { const b = cardFor(it.q.a); if (b) b.classList.add('is-hint'); tip('Look at the card that glows.'); }
       else showAnswer();
       return;
@@ -1186,18 +1251,32 @@
         answerWrongTag(layer('marks').querySelector('.tag[data-part="' + it.wrongAt + '"]'));
         return;
       }
-      if (m === 1) tip('Read each label and look where its line goes.');
-      else { const g = layer('marks').querySelector('.tag[data-part="' + it.wrongAt + '"]'); if (g) g.classList.add('hint'); tip('Look at the label that glows.'); }
+      if (m === 1) tip('Look where each line goes.');
+      else { const g = layer('marks').querySelector('.tag[data-part="' + it.wrongAt + '"]'); if (g) g.classList.add('hint'); tip('Look at the name that glows.'); }
       return;
     }
     // tap and name
-    if (m === 1) tip(it.hint || (it.kind === 'job' && teachHint(it, AT.BY[it.target].name + ' ' + (AT.BY[it.target].job || ''))) || where);
+    if (m === 1) { if (it.hint) tip(it.hint); else remind(it.kind === 'job' && teachHint(it, AT.BY[it.target].name + ' ' + (AT.BY[it.target].job || '')), where); }
     else if (m === 2) {
       if (it.kind === 'name' || it.kind === 'job') { const b = cardFor(it.target); if (b) b.classList.add('is-hint'); tip('Look at the card that glows.'); }
       else { const g = glowFor(it.target) || glow(it.target, 'choice'); g.setAttribute('class', 'glow hint'); tip('Look at the part that glows.'); }
     } else showAnswer();
   }
   function tip(text, voice) { $('tip').textContent = text; pacing.feedback(voice || text); }
+  function remind(line, or) { if (line) tip('Remember: ' + line, ['Remember.', line]); else tip(or); }
+  // The paper hand comes and shows him the place, on his own puzzle (never the curtains: that is Ollie's go).
+  // to: an element, or a function that gives a point on the screen.
+  async function helpHand(to) {
+    const at = pointOf(to)(), h = document.createElement('div');
+    h.className = 'help-hand'; h.setAttribute('aria-hidden', 'true');
+    h.innerHTML = '<img src="../kit/art/turn/hand.webp" alt="">';
+    h.style.left = at[0] + 'px'; h.style.top = at[1] + 'px';
+    document.body.appendChild(h);
+    const go = (frames, ms) => h.animate(frames, { duration: motionOK() ? ms : 60, easing: 'cubic-bezier(.3,.1,.3,1)', fill: 'forwards' }).finished.catch(() => {});
+    await go([{ transform: 'translate(90px,170px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 800);
+    await go([{ transform: 'none' }, { transform: 'scale(.86)' }, { transform: 'none' }], 420);
+    go([{ opacity: 1 }, { opacity: 0 }], 350).then(() => h.remove());
+  }
   // After 3 misses it is done for him, and play carries on (recorded as help).
   function showAnswer() {
     S.support = 'assisted';
@@ -1207,16 +1286,16 @@
     it.busy = true;
     const assist = action => {
       if (it !== current || S.paused || S.solved || tok !== coach.demo.token) return;
-      it.busy = false; coach.hideFinger(); action();
+      it.busy = false; action();
     };
     if (cardId) {
       const id = cardId;
       const b = cardFor(id);
-      if (b) { b.classList.add('is-hint'); coach.point(b, coach.demo.token, null).then(() => assist(() => answerCard(true, id))); }
+      if (b) { b.classList.add('is-hint'); helpHand(b).then(() => assist(() => answerCard(true, id))); }
       return;
     }
     const g = it.kind === 'side' ? glow(it.target, 'hint', it.side) : (glowFor(it.target) || glow(it.target, 'hint'));
-    if (g) { g.setAttribute('class', 'glow hint'); coach.point(g, coach.demo.token, null).then(() => assist(right)); }
+    if (g) { g.setAttribute('class', 'glow hint'); helpHand(() => screenAt(it.target, it.kind === 'side' ? it.side : '')).then(() => assist(right)); }
   }
   // A visual reminder highlights all available choices equally. Only a
   // subsequent clue that actually supplies information is scored as help.
@@ -1277,26 +1356,21 @@
     } catch (e) { /* no sound: carry on */ }
   }
 
-  /* The stage card holds the stage's teaching line, so it stays up long enough
-     to be read and heard to the end (a fixed 4 s cut long lines off). */
-  async function cardWait(text, tok) {
-    await coach.wait(Math.min(22000, Math.max(4200, 1800 + 60 * text.length)), tok);
-    for (let n = 0; n < 50 && window.Kit && Kit.isSpeaking && Kit.isSpeaking(); n++) await coach.wait(300, tok);
-    await coach.wait(600, tok);
-  }
-  // A stage done the same way as the one before: the "Next stage!" card, then on.
-  async function stageCard(plan) {
+  // A stage with no scene of its own (the games): a card with its name and its line, then on.
+  async function kindCard(plan) {
     coach.stopDemo();
-    const tok = coach.demo.token;
-    coach.kindCard(plan.stage, 'next');
+    const tok = coach.demo.token, st = STG[plan.stage], again = plan.card === 'again';
+    const ollie = again || !knows(W.wayOf(st.steps[0].mix[0].k));      // is Ollie going to show one?
+    coach.kindCard(plan.stage, again ? 'again' : st.same ? 'next' : plan.card === 'challenge' ? 'challenge' : 'new');
+    if (!ollie) $('newKindSmall').textContent = 'Stage ' + plan.stage + ' of ' + TOP + '.';
     coach.showCard('newKindCard');
-    const said = 'Next stage! ' + STG[plan.stage].line;
-    coach.say(said);
-    await cardWait(said, tok);
-    if (tok !== coach.demo.token) return false;
-    coach.hideCard('newKindCard');
+    if (again) { await coach.wait(1800, tok); runDemo(plan, makeItem({ stage: plan.stage, step: 0 }, true), true); return; }
+    await coach.tell(st.same ? 'Next stage!' : 'Here’s a new puzzle.', tok);
+    if (!ollie) for (const line of sentencesOf(st.line)) await coach.tell(line, tok);
+    await coach.wait(ollie ? 1400 : 700, tok);
     ladder.shown(plan);
-    return true;
+    if (!ollie) coach.hideCard('newKindCard');
+    next();
   }
 
   /* ======================================================================
@@ -1309,17 +1383,24 @@
     S.paused = true;
     coach.hideAllCards(); coach.hideBanner();
     $('turnBtn').classList.remove('visible');
-    $('sceneBtn').hidden = true;
-    const ok = await Theatre.play(sceneOf(plan.stage), { clothed: chId === 'outside' });
+    $('sceneBtn').hidden = true; showOllie(false);
+    if (plan.card === 'challenge') {
+      coach.kindCard(plan.stage, 'challenge');
+      $('newKindBadge').textContent = '\u2B06\uFE0F Let\u2019s try a harder one';
+      $('newKindSmall').textContent = 'Watch first. Then have a go.';
+      coach.showCard('newKindCard');
+      await coach.tell('Let’s try a harder one.', tok);
+      await coach.wait(700, tok);
+    }
+    const scene = sceneOf(plan.stage), playing = Theatre.play(scene, { clothed: chId === 'outside', keep: true, knows, did: met, demo: ollieInScene });
+    coach.hideAllCards();
+    const ok = await playing;
     if (!ok || tok !== coach.demo.token) return;
-    const scene = sceneOf(plan.stage);
     // The child just placed a name in the scene. Keep the next instruction
     // visible and replayable without immediately repeating it aloud.
     if (scene.beats.some(b => b.dragTag && b.ask)) pacing.demonstrated('label');
     S.after = scene.first ? { stage: plan.stage, scene } : null;
-    // no demo after it: a kind he knows, or the scene has already shown it ("Watch me")
-    if (STG[plan.stage].same || scene.beats.some((b) => b.watch)) { ladder.shown(plan); S.paused = false; next(); return; }
-    runDemo(plan, true);
+    ladder.shown(plan); S.paused = false; next();
   }
   // "Watch again": the scene once more, then the same kind of question
   function replayScene() {
@@ -1342,81 +1423,147 @@
   }
 
   /* ======================================================================
-     WATCH ME: the demo plays by itself for each new kind (RULES.md §5)
+     WATCH ME (RULES.md §5): the curtains close, Ollie does one with the paper hand, and then the hand is the child's
      ====================================================================== */
-  async function runDemo(plan, afterScene) {
-    coach.stopDemo();
-    const tok = coach.demo.token;
-    coach.demo.running = true;
-    S.paused = true;
-    if (!afterScene) {
-      coach.kindCard(plan.stage, plan.card === 'again' ? 'again' : (plan.card === 'challenge' ? 'challenge' : 'new'));
-      coach.showCard('newKindCard');
-      const said = (plan.card === 'again' ? 'Let\u2019s watch it again. ' : 'New kind of puzzle! ') + STG[plan.stage].line;
-      coach.say(said);
-      await cardWait(said, tok);
-      if (tok !== coach.demo.token) return;
-      coach.hideCard('newKindCard');
-    }
-    const it = makeItem({ stage: plan.stage, step: 0 }, true);
-    show(it, true);
-    coach.showBanner('watch', '\u{1F440} Watch me \u2013 this is a demo', 'You don\u2019t need to press anything yet');
-    await coach.wait(900, tok);
-    coach.say($('promptText').textContent);
-    await coach.wait(1800, tok);
-    if (tok !== coach.demo.token) return;
-    const sh = coach.shellRect();
-    coach.showFinger(sh.width / 2, sh.height * 0.8);
-    if (gameOf(it)) await gameOf(it).demo(it, tok);
-    else if (it.kind === 'tap' || it.kind === 'side' || it.kind === 'jobTap') {
-      const g = it.kind === 'side' ? glow(it.target, 'choice', it.side) : (glowFor(it.target) || glow(it.target, 'choice'));
-      await coach.point(g || fig(), tok, null);
-      right();
+  // The middle of a part on the screen (side: the body's own left or right).
+  function screenAt(id, side) {
+    const v = current.view, list = (A.hits(v)[id] || []).filter((sh) => !side || A.sideOf(v, centreOf(sh)[0]) === side);
+    const by = !side && A.anchor(v, id), fits = list.filter((q) => A.inShape(q, ...centreOf(q)));
+    const sh = (by && fits.find((q) => A.inShape(q, by[0], by[1]))) || fits[0], at = sh ? centreOf(sh) : A.anchor(v, id), m = svgEl().getScreenCTM();
+    return [at[0] * m.a + m.e, at[1] * m.d + m.f];
+  }
+  // Where the fingertip goes: an element (a little below its middle, so its words can be read), or a point on the screen.
+  const pointOf = (t) => (typeof t === 'function' ? t : () => { const r = t.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * (r.height > 40 ? 0.72 : 0.5)]; });
+  // What Ollie can do. If the demo is stopped, none of these ever goes on.
+  function ollie(tok) {
+    const live = async (p) => { const v = await p; return tok === coach.demo.token ? v : new Promise(() => {}); };
+    const o = {
+      say: (line) => live(coach.tell(line, tok)),
+      wait: (ms) => live(coach.wait(ms, tok)),
+      press: () => live(coach.press(tok)),
+      bead: () => { if (tok === coach.demo.token) coach.bead(); },
+      go(t, ms, move) {   // move(x, y), in screen points, follows the hand: something it carries
+        const at = pointOf(t), s = coach.shellRect();
+        return live(coach.fingerTo(() => { const p = at(); return { x: p[0] - s.left, y: p[1] - s.top }; }, ms || 750, tok, move && ((x, y) => move(x + s.left, y + s.top))));
+      },
+      async tap(t, ms) { await o.go(t, ms); await o.press(); },
+      async carry(card, to) {
+        await o.tap(card);
+        const x0 = coach.demo.fx, y0 = coach.demo.fy, s = coach.shellRect();
+        coach.holdFinger(true); card.classList.add('is-dragging');
+        await o.go(to, 1000, (x, y) => { card.style.transform = 'translate(' + (x - s.left - x0) + 'px,' + (y - s.top - y0) + 'px)'; });
+        coach.holdFinger(false); card.classList.remove('is-dragging'); card.style.transform = '';
+      },
+    };
+    return o;
+  }
+  // The example itself, kind by kind.
+  async function actOut(it, o) {
+    const lines = W.doing(it.kind);
+    await o.say(lines[0]);
+    if (gameOf(it)) { await gameOf(it).demo(it, o, lines); return; }
+    if (it.kind === 'tap' || it.kind === 'side' || it.kind === 'jobTap') {
+      o.bead();
+      await o.go(() => screenAt(it.target, it.side)); await o.say(lines[1]); await o.press();
+      right(); o.bead();
+      await o.wait(it.after ? 1500 : 800);
     } else if (it.kind === 'order') {
-      for (const id of it.seq) {
-        if (tok !== coach.demo.token) return;
-        const b = cardFor(id);
-        await coach.point(b, tok, optionInfo(id).word);
-        S.demo = false; S.paused = false; orderTapDemo(id, b); S.demo = true; S.paused = true;
-        await coach.wait(400, tok);
-      }
+      for (const id of it.seq) { const b = cardFor(id); await o.tap(b); orderTapDemo(id, b); o.bead(); await o.wait(350); }
     } else if (it.kind === 'label' || it.kind === 'place') {
       for (const l of it.labels) {
-        if (tok !== coach.demo.token) return;
         const b = cardFor(l.id);
-        await coach.point(b, tok, AT.BY[l.id].name);
-        S.picked = l.id; b.classList.add('is-picked');
-        const d = layer('marks').querySelector('.dot[data-part="' + l.id + '"] .dot-mark');
-        await coach.wait(300, tok);
-        await coach.point(d, tok, null);
-        S.paused = false; const was = S.demo; S.demo = false; placeLabelDemo(l.id); S.demo = was; S.paused = true;
-        await coach.wait(500, tok);
+        await o.carry(b, layer('marks').querySelector('.dot[data-part="' + l.id + '"] .dot-mark'));
+        placeLabelDemo(l.id); o.bead();
+        await o.say(asLine(AT.BY[l.id].name));
       }
     } else if (it.kind === 'wrong') {
+      o.bead();
       const g = layer('marks').querySelector('.tag[data-part="' + it.wrongAt + '"]');
-      await coach.point(g, tok, 'This one is wrong.');
+      await o.go(g); await o.say(lines[1]); await o.press();
       const t = g.querySelector('text'); if (t) t.textContent = AT.BY[it.wrongAt].name;
-      g.setAttribute('class', 'tag fixed');
+      g.setAttribute('class', 'tag fixed'); o.bead();
+      await o.wait(900);
     } else {
-      const id = answerId(it);
-      const b = cardFor(id);
-      await coach.point(b, tok, b.querySelector('.card-word').textContent);
+      const id = answerId(it), b = cardFor(id);
+      o.bead();
+      await o.go(b); await o.say(lines[1]); await o.press();
       b.classList.add('is-right');
       putName(it);
       if (it.kind === 'next') moveFood(it.target);
       else { const g = it.target && glowFor(it.target); if (g) g.setAttribute('class', 'glow found'); }
+      o.bead();
+      await o.wait(900);
     }
-    if (tok !== coach.demo.token) return;
-    coach.hideFinger();
-    await coach.wait(900, tok);
-    if (tok !== coach.demo.token) return;
-    coach.demo.running = false;
-    if (['label', 'place', 'order', 'mixed', 'wrong', 'missing'].includes(it.kind)) pacing.demonstrated(it.kind);
-    if (plan.card) ladder.shown(plan);
-    coach.showBanner('turn', 'That\u2019s how you do it. Now it\u2019s your turn!');
-    coach.say('That\u2019s how you do it. Now it\u2019s your turn!');
-    $('turnBtn').classList.add('visible');
   }
+  async function runDemo(plan, raw, again) {
+    const card = coach.cardShowing('newKindCard');
+    coach.stopDemo();
+    if (card) coach.showCard('newKindCard');      // it stays up until the curtains have closed over it
+    clearTimers();
+    const tok = coach.demo.token;
+    coach.demo.running = true; S.paused = true;
+    await coach.stageIn(tok);
+    if (window.Theatre) Theatre.leave();
+    coach.hideAllCards();
+    const it = W.twin(raw), o = ollie(tok);
+    show(it, true);
+    await coach.stageOpen(W.beads(it), tok, again);
+    await actOut(it, o);
+    await o.say('All done.');
+    met(W.wayOf(it.kind));
+    pacing.demonstrated(it.kind);
+    S.first = { plan, raw };
+    await coach.handOver(tok);         // calls takeTurn() when the child takes the hand
+  }
+  // The same thing inside a scene: theatre.js says where things are, and gets its own turn card ready for him.
+  async function ollieInScene(d) {
+    const tok = coach.demo.token, o = ollie(tok);
+    coach.demo.running = true;
+    await coach.stageIn(tok);
+    await coach.stageOpen(2, tok);
+    await o.say(d.line); o.bead();
+    await o.tap(d.at);
+    if (d.to) { coach.holdFinger(true); await o.go(d.to, 1200, d.move); coach.holdFinger(false); }
+    d.done(); o.bead();
+    await o.wait(900);
+    await o.say('All done.');
+    met(d.way);
+    return new Promise((go) => { S.hand = () => { if (d.yours) d.yours(); go(); }; coach.handOver(tok); });
+  }
+  // The child has pressed the pad: the hand is his.
+  function takeTurn() {
+    S.demo = false;
+    const hand = S.hand, f = S.first; S.hand = S.first = null;
+    if (hand) { hand(); return; }
+    if (f) { S.plan = f.plan; show(W.twin(f.raw), false, true); return; }
+    next();
+  }
+  // Ollie waits beside the puzzles that are done by hand: a tap on him shows one like it again, then the same puzzle comes back.
+  let owl = null;
+  function showOllie(on) {
+    if (!owl && on && coach.turn) owl = coach.turn.againButton(document.querySelector('.tip-row'), showMeAgain);
+    if (owl) owl.hidden = !on;
+  }
+  function showMeAgain() {
+    if (S.paused || S.solved || S.demo || round || current?.busy || coach.demo.running) return;
+    if (S.copy) { runDemo(S.plan, S.raw, true); return; }
+    const it = current, like = STG[it.stage].steps.flatMap((sp) => sp.mix).find((m) => m.k === it.spec.k) || it.spec;
+    // a miss he has already made stays made: this is help, not a second first try
+    S.back = { plan: S.plan, raw: S.raw, missed: S.missed, evidence: it.evidence };
+    runDemo(S.plan, short(makeItem({ stage: it.stage, step: 0 }, true, like)), true);
+  }
+  function comeBack() {
+    const b = S.back; S.back = null;
+    S.plan = b.plan;
+    show(W.twin(b.raw), false);
+    S.missed = b.missed; current.evidence = b.evidence;
+    if (S.support === 'none') S.support = 'prompted';
+    for (const l of current.labels || []) current.clues.add(l.id);
+    coach.guard?.noteHint();
+  }
+  // The question card carries the paper hand while it is his turn, as the scenes do.
+  function hisTurn(on) { document.body.classList.toggle('his-turn', !!on); }
+
   // The same as a right tap in the order, without stars (the demo).
   function orderTapDemo(id, btn) {
     const it = current; it.done++;
@@ -1446,51 +1593,29 @@
     practice.load(); Object.keys(MET).forEach(k => delete MET[k]);
   });
   $('sceneBtn').addEventListener('click', replayScene);
+  if (window.Kit && Kit.loadVoicePack) Kit.loadVoicePack('human-body/audio');   // Ollie's recordings (VOICE.md); the device's voice says a line that has none yet
   coach.bind();
   coach.updatePanel();
   $('startCard').classList.add('show');
   // test hook
-  window.myBodyGame = { ladder, coach, S, get current() { return current; }, makeItem, next, show, STAGES, STG, MET, get round() { return round; }, lookItem };
+  window.myBodyGame = { ladder, coach, S, knows, showMeAgain, playScene, helpAfterMiss, right, gameOf, asLine, sentencesOf, idleClue, get current() { return current; }, makeItem, next, show, STAGES, STG, MET, get round() { return round; }, lookItem };
 
   /* ======================================================================
-     THE FRONT PAGE: one job (Kas, 21 Dec 2026). A big "Carry on" that follows the route, and a quiet "Pick a topic"
-     that opens the chapters he has reached (nothing ahead of him shows). Grown-ups: "Start around".
+     THE FRONT PAGE: one job (Kas, 21 and 22 Dec 2026). A big "Carry on" that follows the route, and nothing else to
+     choose. Grown-ups (press and hold): "Start around", and one topic to work on.
      ====================================================================== */
   function home() {
     document.body.classList.add('is-home');
     const go = R.next(CHAPTERS, settings(), isShown);
     const carry = $('carryOn');
     if (go) {
-      const c = CHAPTERS[go.ch], begun = R.ORDER.some((ch) => CHAPTERS[ch] && R.savedOf(settings(), ch));
+      const c = CHAPTERS[go.ch], begun = R.ORDER.some((ch) => CHAPTERS[ch] && (R.savedOf(settings(), ch) || {}).solved > 0);
       carry.href = '?ch=' + encodeURIComponent(go.ch);
       carry.innerHTML = '<span class="carry-small">' + (begun ? 'Carry on' : 'Start') + '</span><span class="carry-title">' + esc(c.title) + '</span><span class="carry-go" aria-hidden="true"></span>';
     }
     carry.hidden = !go;
     bodySoFar();
 
-    // the chapters he has reached
-    const list = $('chapterList'), btn = $('topicBtn');
-    const reached = R.ORDER.filter((ch) => CHAPTERS[ch] && isShown(ch) && go && R.reached(CHAPTERS, settings(), ch, go.year));
-    list.innerHTML = '';
-    reached.forEach((ch) => {
-      const c = CHAPTERS[ch], d = R.savedOf(settings(), ch), floor = R.floorOf(program().startAt);
-      const n = R.openCount(c.STAGES, d, R.openYear(CHAPTERS, settings(), ch, isShown), floor), done = Math.min(n, R.stageAt(c.STAGES, d, floor));
-      const a = document.createElement('a');
-      a.className = 'chapter-card';
-      a.href = '?ch=' + encodeURIComponent(ch);
-      a.innerHTML = '<span class="cc-pic" aria-hidden="true">' + cover(ch) + '</span><span class="cc-words"><span class="cc-title">' + esc(c.title) +
-        '</span><span class="cc-state">' + (done >= n ? '\u2B50 Done so far' : (d ? 'Stage ' + (done + 1) + ' of ' + n : 'New')) + '</span></span>';
-      list.appendChild(a);
-    });
-    btn.hidden = reached.length < 2;                       // one chapter so far: "Carry on" already goes there
-    if (btn.hidden) list.hidden = true;
-    btn.onclick = () => {
-      list.hidden = !list.hidden;
-      document.body.classList.toggle('is-picking', !list.hidden);
-      btn.textContent = list.hidden ? 'Pick a topic' : 'Back';
-      btn.setAttribute('aria-expanded', String(!list.hidden));
-      if (!list.hidden) list.scrollIntoView({ block: 'nearest' });
-    };
     homePanel();
   }
   /* "The body remembers": each finished chapter is a paper layer on the figure (remembers.js). A new one lands the first
@@ -1516,14 +1641,7 @@
     back.onclick = () => { Theatre.stop(); end(); };
     Theatre.play(scene, { clothed: ch === 'outside' }).then(end, end);
   }
-  // Each topic's own picture: [view, and the part of it to show].
-  function cover(ch) {
-    const top = [90, 0, 320, 380];
-    const C = { growing: ['lifeThree'], teeth: ['mouth'], food: ['inside'], bones: ['skeleton', top], muscles: ['muscles', top],
-      breathing: ['chest'], senses: ['eye'], cells: ['cell'], body: ['back', top] }[ch] || ['front', top];
-    if (ch === 'heart' && window.Theatre) return Theatre.picture('heart');
-    return A.svg(C[0], { tone: 0 }).replace(/viewBox="[^"]*"/, 'viewBox="' + (C[1] || A.box(C[0])).join(' ') + '"');
-  }
+  function yearName(y) { return y ? 'Year ' + y : 'Reception'; }
   // The front page's own grown-ups corner (press and hold, kit.js).
   function homePanel() {
     const dock = $('homeDock'), open = $('homeGrownups'), row = $('startAround'), now = program().startAt || 'eyfs';
@@ -1534,8 +1652,26 @@
       b.className = 'gp-btn' + (st.id === now ? ' active' : '');
       b.setAttribute('aria-pressed', String(st.id === now));
       b.textContent = st.name;
-      b.onclick = () => { saveProgram({ startAt: st.id, last: '' }); home(); };
+      b.onclick = () => { saveProgram({ startAt: st.id, last: '', topic: '' }); home(); };
       row.appendChild(b);
+    });
+    // One topic to work on: "Carry on" goes there until its stages of that school year are done, then the path goes on.
+    const topics = $('gpTopics'), go = R.next(CHAPTERS, settings(), isShown), chosen = go && program().topic === go.ch ? go.ch : '';
+    const topic = (words, on, pickIt) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'gp-btn' + (on ? ' active' : '');
+      b.setAttribute('aria-pressed', String(on));
+      b.textContent = words;
+      b.onclick = () => { pickIt(); home(); };
+      topics.appendChild(b);
+    };
+    topics.innerHTML = '';
+    topic('Let the app choose', !chosen, () => saveProgram({ topic: '' }));
+    R.ORDER.filter((ch) => CHAPTERS[ch] && isShown(ch)).forEach((ch) => {
+      const at = R.whereIn(CHAPTERS, settings(), ch), n = CHAPTERS[ch].STAGES.filter((st) => R.yearOf(st) < R.YEARS.indexOf(R.PARKED)).length;
+      if (at) topic(CHAPTERS[ch].title + ' (' + yearName(at.year) + ', ' + at.stage + ' of ' + n + ' done)', chosen === ch, () => saveProgram({ topic: ch, topicYear: at.year }));
+      else if (n) topic(CHAPTERS[ch].title + ' (all done: practise again)', false, () => { location.href = '?ch=' + encodeURIComponent(ch); });
     });
     const show = (on) => { dock.classList.toggle('open', on); open.setAttribute('aria-expanded', String(on)); };
     open.onclick = (e) => { e.stopPropagation(); show(!dock.classList.contains('open')); };
