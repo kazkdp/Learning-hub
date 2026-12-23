@@ -9,7 +9,7 @@
 .piece[data-part=time] { border-radius:12px; background:var(--paper-card); box-shadow:var(--paper-lift) }
 .piece[data-part=time] > i { display:block; height:100%; background:#f4cf78; border-radius:inherit }
 .piece[data-part=time] .sun.token { position:absolute; width:17%; top:50%; left:100%; translate:-50% -50% }
-#desk.pictures { padding:4%; gap:5% }
+:is(#desk,.last-desk).pictures { padding:4%; gap:5% }
 .pictures .pp-card { position:relative; width:46%; height:80%; padding:0 }
 .pictures .pp-card > img { position:absolute; width:86%; height:86%; inset:7%; object-fit:contain }
 .pictures.landscapes .pp-card { height:auto; aspect-ratio:1.4 }
@@ -42,9 +42,9 @@
 .piece[data-part=flash] { background:#fff9ce; opacity:0; clip-path:polygon(0 0,100% 0,100% 100%,78% 100%,60% 88%,49% 91%,38% 83%,34% 84%,28% 64%,24% 70%,18% 47%,10% 84%,0 89%) }
 .piece[data-part=bolt] { z-index:2 }
 .piece[data-part=storm] { z-index:3 }
-#desk.count-3 { gap:3% }
+:is(#desk,.last-desk).count-3 { gap:3% }
 .count-3 .pp-card { height:64%; width:31% }
-#desk.count-4 { display:grid; grid-template-columns:repeat(2,1fr); grid-template-rows:repeat(2,1fr); gap:5%; padding:4% 12% }
+:is(#desk,.last-desk).count-4 { display:grid; grid-template-columns:repeat(2,1fr); grid-template-rows:repeat(2,1fr); gap:5%; padding:4% 12% }
 .count-4 .pp-card { width:100%; height:100% }
 #answers:not(.pp-tray):has(>:nth-child(4)) { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-flow:row }
 .clock { position:absolute; top:4%; left:3%; width:19%; filter:drop-shadow(1px 3px 2px #55432655) }

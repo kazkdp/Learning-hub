@@ -222,7 +222,7 @@ const Motion = (() => {
     previous.inert=true;
     previous.querySelectorAll('svg').forEach(e=>e.remove());
     root.after(previous);
-    previous.animate({opacity:[1,0]},480).finished.finally(()=>previous.remove());
+    previous.animate({opacity:[getComputedStyle(root).opacity,0]},480).finished.finally(()=>previous.remove());
   }
   function cameraTo(next) {
     const [x,y,w]=views[next];

@@ -173,7 +173,7 @@ const Hands = (() => {
     warm:['Move the cloud away.','The Sun warms the ice. It melts.'],
     down:['Pull the Sun down.','Now it is night.'],up:['Pull the Sun up.','Now it is day.'],
     tab:['Pull the tab.','It is the same tree.'],wipe:['Wipe the fog.','Fog hides things far away.'],
-    spring:['Swipe to make wind.','Leaves fall in autumn.'],
+    spring:['Swipe to make wind.','Petals fall in spring.'],
     autumn:['Swipe to make wind.','Leaves fall in autumn.'],
     ring:['Go round the ring.',''],arc:['Pull the Sun across.','Summer days are long.','Winter days are short.']
   };

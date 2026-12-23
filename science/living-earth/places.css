@@ -17,7 +17,7 @@
 .tools .measure {height:83%;width:40%;max-width:100%}
 .tools .level {transform-origin:center bottom;transform-box:fill-box}
 .tools.pictures .measure {width:85%}
-#desk.filling .measure {height:57%;align-self:flex-end}
+:is(#desk,.last-desk).filling .measure {height:57%;align-self:flex-end}
 .planet:has(.longitude) {overflow:hidden;border-radius:50%}
 .longitude {position:absolute;top:0;width:calc(100% / 32 + .5px);height:100%;background-size:3200% 100%;transform-origin:left;
   mask-image:linear-gradient(transparent 3%,black 16% 84%,transparent 97%)}
@@ -40,8 +40,8 @@
 .ring.filled img {width:100%;vertical-align:middle}
 @media(max-width:620px) {
   .symbols .sign {width:min(100%,13vh)}
-  #desk.week {flex-wrap:wrap;align-content:center;gap:5% 2%}
-  #desk.week .pp-card {width:30%;font-size:15px;gap:4px;padding:4px}
-  #desk.week .sign {width:61%}
+  :is(#desk,.last-desk).week {flex-wrap:wrap;align-content:center;gap:5% 2%}
+  :is(#desk,.last-desk).week .pp-card {width:30%;font-size:15px;gap:4px;padding:4px}
+  :is(#desk,.last-desk).week .sign {width:61%}
   #answers.names:has([data-key="North Pole"])>:nth-child(3) {width:80%}
 }

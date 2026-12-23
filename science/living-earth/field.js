@@ -69,6 +69,7 @@ const Field = (() => {
     answers.innerHTML = keys.map(k => `<button class="loose" data-key="${k}" aria-label="${k}"><span class="token">${picture(k)}</span></button>`).join('');
   }
   let outgoing;
+  const onBoard=q=>q.stage>=20&&q.stage<=30&&!(q.stage===22&&q.kind==='make')||q.stage===32&&q.kind==='pick';
   function view(q,demo=false) {
     const map=q.stage===18&&!q.slide&&!q.example&&q.answer!=='from the side'||q.stage===20&&!q.sign;
     const globe=q.stage===23||q.stage===24&&['word','back'].includes(q.kind);
@@ -79,9 +80,16 @@ const Field = (() => {
         outgoing.classList.add('stay');
       }
     }
+    // From one board to the next, the last board stays up over the pale world
+    // until the new one is ready. The whole picture never flashes back.
+    const muted=!demo && onBoard(q) && !!outgoing;
+    if (muted) {
+      if (outgoing.board && !outgoing.classList.contains('stay')) outgoing.classList.add('stay','cross');
+      $('paper').classList.add('muted');
+    }
     const place=demo && q.stage===15?'world':q.stage===29?'coast':q.place;
-    if (q.stage>=31) return Shadows.view(q,demo);
-    return {place,weather:'still',puzzle:q.stage===17,noBoat:!demo&&q.stage!==18&&q.kind==='find'&&q.choices.includes('sea')};
+    if (q.stage>=31) return {...Shadows.view(q,demo),muted};
+    return {place,muted,weather:'still',puzzle:q.stage===17,noBoat:!demo&&q.stage!==18&&q.kind==='find'&&q.choices.includes('sea')};
   }
   function leave() {
     // Keep the outgoing paper over the moving world until its ink fades.
@@ -90,6 +98,7 @@ const Field = (() => {
     const old=outgoing=desk.cloneNode(false);
     old.append(...desk.childNodes);
     old.removeAttribute('id');
+    old.board=$('paper').classList.contains('muted')||old.matches('.digger,.bottom')||!!old.querySelector('.map');
     old.classList.add('last-desk');
     old.inert=true;
     old.querySelectorAll('path[data-key]').forEach(n=>{n.style.fill='transparent';});
@@ -101,6 +110,7 @@ const Field = (() => {
   }
   async function draw(q) {
     const epoch=Motion.epoch;
+    if (outgoing?.classList.contains('cross')) outgoing.animate({opacity:[1,0]},{duration:460,fill:'forwards'});
     await lessons[q.stage].draw(q);
     if (epoch!==Motion.epoch) return;
     desk.cleanup=q.cleanup;

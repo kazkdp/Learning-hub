@@ -180,7 +180,7 @@ const Shadows = (() => {
       point:v=>sky(time(v),high),paint(v){set(time(v));}};
   }
   function mini(k) {
-    return `<span class="mini"><span class="mini-world" style="width:160%;top:-26.5625%;left:0">
+    return `<span class="mini"><span class="mini-world" style="width:265%;top:-124%;left:-7%">
       <img class="land" alt="" src="${Earth.art('world')}">
       <span class="piece" data-part="shade" style="left:21.48%;top:65.14%;width:9.76%;height:18.55%">
         <img alt="" src="${Earth.art('tree')}" style="transform:${matrix(stops.indexOf(k))}"></span>

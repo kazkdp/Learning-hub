@@ -151,6 +151,8 @@ const Lessons = (() => {
         if (last?.answer === answer) rank += prev?.answer === answer ? 10000 : 2;
         if (history.some(h => h.id === t.id && h.place === place)) rank += 200;
         if (last?.place === place && prev?.place === place) rank += 100;
+        // Between equal tasks, stay where he is so the view moves less often.
+        if (last?.place === place) rank -= .25;
         if (order && t.kind === 'order') rank -= 1000;
         if (stage === 4 && t.kind === 'order' && !order) rank += 30;
         pool.push({ ...t, answer, place, rank });

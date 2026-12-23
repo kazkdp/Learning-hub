@@ -95,6 +95,9 @@ const Weather = (() => {
     const eligible = preferred.length ? preferred : options;
     const least = Math.min(...eligible.map(t => counts[t.id] || 0));
     const candidates = eligible.filter(t => (counts[t.id] || 0) === least);
+    // Stay where he is when the task allows it, so the view moves less often.
+    const here = candidates.filter(t => t.place === last?.place);
+    if (here.length) return pick(here);
     const wide = candidates.filter(t => t.place === 'world');
     return pick(stage === 3 && wide.length ? wide : candidates);
   }

@@ -42,8 +42,8 @@
 .story-shot .brush {position:absolute;width:32%;left:62%;bottom:9%}
 .story-card .story-shot {width:80%;height:81%;border-radius:12px}
 .landscapes .story-shot {position:absolute;inset:4%;width:92%;height:92%}
-#desk.sequence {justify-content:space-around}
-#desk.down {flex-direction:column}
+:is(#desk,.last-desk).sequence {justify-content:space-around}
+:is(#desk,.last-desk).down {flex-direction:column}
 .sequence .hole {width:19%;overflow:hidden;border:3px solid #f7e9cd}
 .sequence.across .hole {width:20%}
 .sequence .hole.next {overflow:visible}
@@ -92,12 +92,12 @@
 .sun-stop.is-off {opacity:.4}
 .sun-stop.is-hint .pp-name {outline:4px solid var(--paper-look)}
 .sun-stop.is-right .pp-name {outline:4px solid var(--paper-yes)}
-#desk.shadow-cards {gap:2%;padding:2%}
-.shadow-cards .pp-card {aspect-ratio:1.42;height:auto}
-.shadow-cards:has(:nth-child(3)) .pp-card {width:31%}
+:is(#desk,.last-desk).shadow-cards {gap:2%;padding:2%}
+:is(#desk,.last-desk).shadow-cards .pp-card {aspect-ratio:1.42;height:auto;width:46%}
+:is(#desk,.last-desk).shadow-cards:has(>:nth-child(3)) .pp-card {width:31%}
 @media(max-width:620px) {
-  #desk.shadow-cards:has(:nth-child(3)) {flex-wrap:wrap;align-content:space-around}
-  .shadow-cards:has(:nth-child(3)) .pp-card {width:43%}
+  :is(#desk,.last-desk).shadow-cards:has(>:nth-child(3)) {flex-wrap:wrap;align-content:space-around}
+  :is(#desk,.last-desk).shadow-cards:has(>:nth-child(3)) .pp-card {width:43%}
   .sun-stop:first-of-type .pp-name {left:72%}
   .sun-stop:last-of-type .pp-name {left:28%}
 }

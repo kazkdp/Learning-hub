@@ -395,6 +395,9 @@
     pause() { clearTimeout(idle); Hands.pause(); },
     resume() { Hands.resume(); if (current && !current.busy) armIdle(); }
   });
+  // Leaving in the middle of a new puzzle's scene must not skip it next time.
+  const peek = ladder.state.chal;
+  if (peek && !peek.ok) peek.demo = false;
   $('stageLine').textContent = ladder.label();
   if (ladder.state.seen.length) next();
   else start();
