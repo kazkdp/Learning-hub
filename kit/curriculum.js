@@ -199,6 +199,7 @@
     'DfE-S-Space':  { code: 'DfE-S-Space',  framework: 'DfE NC',      band: 'y3',     title: 'Earth & Space: name and order the Sun, Moon and 8 planets and identify key features' },
     'DfE-S-Hab':    { code: 'DfE-S-Hab',    framework: 'DfE NC',      band: 'y4',     title: 'Living Things & Habitats: identify UK/world habitats, adaptations and simple food chains' },
     'EYFS-S-Body':  { code: 'EYFS-S-Body',  framework: 'DfE EYFS',    band: 'eyfs',   title: 'Understanding the World / Physical Development: name the main parts of the body and face' },
+    'EYFS-S-Seasons': { code: 'EYFS-S-Seasons', framework: 'DfE EYFS', band: 'eyfs', title: 'The Natural World: understand important processes and changes in the natural world, including the seasons and changing states of matter' },
     'DfE-Y1-S-Body': { code: 'DfE-Y1-S-Body', framework: 'DfE NC',    band: 'y1',     title: 'Animals including humans: identify, name, draw and label the basic parts of the human body' },
     'DfE-Y1-S-Sense': { code: 'DfE-Y1-S-Sense', framework: 'DfE NC',  band: 'y1',     title: 'Animals including humans: say which part of the body is associated with each sense' },
     'DfE-Y4-S-Teeth': { code: 'DfE-Y4-S-Teeth', framework: 'DfE NC',  band: 'y4',     title: 'Animals including humans: identify the different types of teeth in humans and their simple functions' },
@@ -309,6 +310,7 @@
         { activity: 'science/human-body/cells.html', title: 'My Body: cells', range: ['y7', 'y8'], live: true },
         { activity: 'science/human-body/growing.html', title: 'My Body: growing up', range: ['y2', 'y5'], live: true },
         { activity: 'science/human-body/body.html', title: 'My Body: the whole body', range: ['y7', 'y9'], live: true },
+        { activity: 'science/living-earth.html', title: 'Living Earth', range: ['eyfs', 'eyfs'], live: true },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
         { activity: null, title: 'Working Scientifically & KS3 Science', range: ['y7', 'y9'], live: false }
       ]
@@ -1034,6 +1036,23 @@
       ]
     },
 
+    'science/living-earth.html': {
+      title: 'Living Earth',
+      emoji: '🌍',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/living-earth/questions.js',
+      range: ['eyfs', 'eyfs'],
+      ukCode: 'EYFS-S-Seasons',
+      aet: ['aet-learn', 'aet-comm'],
+      summary: 'A paper world where he finds the weather, makes the weather and says its name: Sun, cloud, rain, wind and snow. Reception.',
+      stages: [
+        { id: 'sun-cloud-rain', name: 'Sun, cloud, rain',     skill: 'Finding the weather', band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-learn'], homeTip: 'Look out of the window together and point to a cloud. Say one short sentence: “That is a cloud.”' },
+        { id: 'wind-snow',      name: 'Wind and snow',        skill: 'Making the weather',  band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-learn'], homeTip: 'On a windy day, find something the wind is moving, such as a tree or the washing.' },
+        { id: 'weather-words',  name: 'What is the weather?', skill: 'Weather words',       band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-comm'],  homeTip: 'Each morning ask “What is the weather?” and wait for one word: sunny, cloudy, rainy, windy or snowy.' }
+      ]
+    },
     'geography/world-explorer.html': {
       title: 'World Explorer',
       emoji: '🌍',
@@ -2998,7 +3017,7 @@
   }
 
   var api = {
-    version: 39,
+    version: 41,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

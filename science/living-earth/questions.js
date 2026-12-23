@@ -2,7 +2,7 @@
 // the alternatives vary here. Keep the last four across visits with the ladder.
 const Weather = (() => {
   const steps = (...notes) => notes.map(note => ({ note }));
-  const stages = [
+  const STAGE_LIST = [
     { id: 'sun-cloud-rain', name: 'Sun, cloud, rain', skill: 'Finding the weather',
       line: 'Find the Sun, the cloud and the rain.', band: 'eyfs',
       steps: steps('2 things stay bright, far apart', '3 things stay bright', 'The whole picture') },
@@ -139,5 +139,5 @@ const Weather = (() => {
     }
     return q;
   }
-  return { stages, keep, question, moving, effect: key => make.find(t => t.answer === key).effect };
+  return { stages: STAGE_LIST, keep, question, moving, effect: key => make.find(t => t.answer === key).effect };
 })();

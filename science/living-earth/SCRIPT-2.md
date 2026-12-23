@@ -529,6 +529,6 @@ The Moon must not look like the Sun: no rays, no yellow. The clock and the "very
 - A child who taps at random stays in stage 1.
 - The storm has been watched at full speed: one soft flash and no flicker.
 - The screenshots pass the "Is it premium yet?" list in `PAPER-LOOK.md`.
-- Hand back: your branch name, screenshots of each stage's scene and each kind of question, and a list of anything you had to change from this script and why.
+- Hand back only your branch name and a short list of anything you had to change from this script and why. No screenshots.
 
 Every spoken line is in this file, so don't edit `VOICE-TO-RECORD.md`.

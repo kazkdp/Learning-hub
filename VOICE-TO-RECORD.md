@@ -6,7 +6,7 @@ Changed or added something Ollie says? Write it here if the checker can't see it
 
 One line each: `- page: "The words exactly as the app says them."` Delete a line once it is recorded.
 
-(none)
+- science/living-earth.html: every line, once Kas has settled the words. They are all in `science/living-earth/SCRIPT.md`.
 
 ## Found by the checker
 
