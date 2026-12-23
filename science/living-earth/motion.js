@@ -329,11 +329,13 @@ const Motion = (() => {
   }
   function hide() {
     epoch++; active=false; root.hidden=true; out.hidden=true;
+    Worlds.cancelRetry();
     cancelAnimationFrame(raf);raf=0;drift=null;
   }
 
   function reset() {
     epoch++;
+    Worlds.cancelRetry();
     if (!ready) return;
     Seasons.clearTags(); drift=null; lift(false);
     for (const k of ['front','mountain']) layers[k].fold.style.opacity='';

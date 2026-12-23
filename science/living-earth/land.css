@@ -55,6 +55,7 @@
 
 main:is([data-question^="s17-"],[data-question=mixed]) #page {touch-action:none}
 
+.world-retry {position:fixed;z-index:202;top:50%;left:50%;translate:-50% -50%;max-width:90vw;width:max-content;white-space:normal}
 /* A complete opaque page above home but below the questions and paper tags. */
 .atlas {inset:0;z-index:3;overflow:hidden;pointer-events:none;transform-origin:50% 100%}
 .atlas-sheet {position:absolute;inset:0;transform-origin:0 0}

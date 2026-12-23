@@ -65,7 +65,10 @@ const Land = (() => {
     const {stage,step,answer:k,example} = q;
     const pool=Worlds.words(q.place);
     if (stage<=15 && q.kind==='find') {
-      const available=pool.filter(p=>p!==k && !(k==='valley' && p==='river'));
+      // In Uplands the river is part of the valley. Use the full valley
+      // for the land lesson and the river alone for the water lesson.
+      const omit=q.place==='uplands' ? (stage===13?'river':'valley') : null;
+      const available=pool.filter(p=>p!==k && p!==omit);
       const preferred=available.filter(p=>q.others.includes(p));
       const rest=available.filter(p=>!preferred.includes(p));
       q.others=[...shuffle(preferred),...shuffle(rest)].slice(0,3);
@@ -73,7 +76,8 @@ const Land = (() => {
     }
     if (stage===16) {
       // All nine names can be asked for, with two, three or four cards in the tray.
-      q.choices=example?['river','forest']:[k,...shuffle(pool.filter(p=>p!==k)).slice(0,step+1)];
+      const other=pool.filter(p=>p!==k && names.includes(p));
+      q.choices=example?['river','forest']:[k,...shuffle(other).slice(0,step+1)];
     }
     if (stage===17) {
       const missing = step===2 ? shuffle(pieces.filter(p=>p!==k)).slice(0,2) : [];

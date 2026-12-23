@@ -87,7 +87,12 @@ const Worlds = (() => {
   // distractors. A forced opening or review can shorten a visit.
   function choose(pool,history,counts,shuffle) {
     const last=history.at(-1);
-    const options=shuffle(pool.flatMap(q=>places(q).map(place=>({...q,place}))));
+    // Keep a visit going only while it has a different puzzle to offer.
+    // In particular, Shore can only ask for the sea in stage 14.
+    const different=pool.filter(q=>q.id!==last?.id);
+    const varied=different.filter(q=>q.answer!==last?.answer || q.answer!==history.at(-2)?.answer);
+    const eligible=varied.length?varied:different.length?different:pool;
+    const options=shuffle(eligible.flatMap(q=>places(q).map(place=>({...q,place}))));
     // The coast close-up and wide view both count as home. Stage 15
     // can zoom out for the coast word card during a home visit.
     const world=p=>p==='coast'?'world':p;
@@ -116,6 +121,40 @@ const Worlds = (() => {
   const $=id=>document.getElementById(id);
   const intro='This is another place.';
   let current, previousPlace;
+  // A failed download must not leave the lesson inert, or advance to a
+  // different question. Retry once silently, then let the family retry.
+  let retry;
+  function cancelRetry() { retry?.(); }
+  async function loadArt(images) {
+    const epoch=Motion.epoch;
+    let pending=[...images], attempts=0;
+    while (pending.length && epoch===Motion.epoch) {
+      const failed=[];
+      await Promise.all(pending.map(async image=>{
+        try { await image.decode(); }
+        catch {
+          if (image.classList.contains('atlas-cloud')) image.remove();
+          else failed.push(image);
+        }
+      }));
+      if (!failed.length || epoch!==Motion.epoch) return;
+      if (++attempts>1) {
+        const button=document.createElement('button');
+        button.className='pp-key world-retry';
+        button.textContent='Picture didn’t load. Tap to try again.';
+        document.body.append(button);
+        await new Promise(resolve=>{
+          retry=button.onclick=resolve;
+          button.focus();
+        });
+        button.remove();
+        retry=null;
+        if (epoch!==Motion.epoch) return;
+      }
+      pending=failed;
+      for (const image of pending) image.src=image.src;
+    }
+  }
   const fade=(el,from,to,ms=600)=>el.animate([{opacity:from},{opacity:to}],{duration:ms,fill:'forwards'}).finished;
   function remember(place) {
     if (place!==previousPlace) Field.found.length=0;
@@ -165,7 +204,8 @@ const Worlds = (() => {
       return;
     }
     const page=picture(q);
-    const ready=Promise.all([...page.querySelectorAll('img')].map(im=>im.decode()));
+    await loadArt(page.querySelectorAll('img'));
+    if (!live()) return;
     if (beat && q.place==='uplands') {
       const back=await WorldHands.layers(page.firstChild);
       for (const piece of back.querySelectorAll('.fold-out')) WorldHands.folded(piece,0);
@@ -183,7 +223,6 @@ const Worlds = (() => {
       Motion.aim(camera,'z',1.72,20);
       await Motion.settleCamera();
     }
-    await ready;
     if (!live()) return;
     const old=current;
     current=page;
@@ -211,7 +250,7 @@ const Worlds = (() => {
   }
 
   function sheet() { return current?.firstChild; }
-  return {maps,words,first,choose,load,save,point,travel,home,remember,sheet};
+  return {maps,words,first,choose,load,save,point,travel,home,remember,sheet,loadArt,cancelRetry};
 })();
 
 // Hand positions are in frame coordinates. The boat and land are in
@@ -233,7 +272,7 @@ const WorldHands = (() => {
       Object.assign(piece.style,Earth.position([x,y,w,h]));
       back.append(piece);
     }
-    await Promise.all([...back.children].map(node=>node.decode()));
+    await Worlds.loadArt(back.children);
     sheet.firstChild.after(back);
     return back;
   }
@@ -266,7 +305,7 @@ const WorldHands = (() => {
     view.className='voyage';
     const boat=new Image();
     boat.alt=''; boat.className='traveller'; boat.src=Earth.art('boat');
-    await boat.decode();
+    await Worlds.loadArt([boat]);
     for (const ripple of sheet.querySelectorAll('[data-water]')) ripple.style.display='none';
     const land=sheet.firstChild;
     sheet.prepend(view);
