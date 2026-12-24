@@ -2,67 +2,67 @@
 const Animals = (() => {
   'use strict';
   const STAGES = [{
-    id: 'fish-birds', band: 'y1', ref: '13', name: 'Fish and birds',
-    line: 'Explore fins and feathers', skill: 'Fish and birds',
+    id: 'fish-birds', band: 'y1', ref: '13', name: 'Above and under the water',
+    line: 'Look under the water', skill: 'Fish and birds',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Name a robin and a trout' },
-      { note: 'Compare a duck and a goldfish' },
-      { note: 'Group a carp and a pigeon' }
+      { note: 'Meet a fish and a duck: fins and feathers' },
+      { note: 'Fish have scales, birds have feathers' },
+      { note: 'Tell birds and fish apart' }
     ]
   }, {
-    id: 'mammals', band: 'y1', ref: '14', name: 'Mammals including pets',
-    line: 'Meet the families', skill: 'Mammals',
+    id: 'amphibians', band: 'y1', ref: '15', name: 'A frog grows up',
+    line: 'Open the folds', skill: 'Amphibians',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Recognise a rabbit' },
-      { note: 'Link fur and milk with mammals' },
-      { note: 'Identify a mammal among birds and fish' }
+      { note: 'From frogspawn to tadpole' },
+      { note: 'Legs grow and the frog climbs out' },
+      { note: 'Meet the newt, another amphibian' }
     ]
   }, {
-    id: 'amphibians', band: 'y1', ref: '15', name: 'Amphibians',
-    line: 'Meet the pond families', skill: 'Amphibians',
+    id: 'reptiles', band: 'y1', ref: '15b', name: 'The lizard on the wall',
+    line: 'Warm up the lizard', skill: 'Reptiles',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Identify a common frog' },
-      { note: 'Pair a newt with its young' },
-      { note: 'Recognise an amphibian alongside a bird' }
+      { note: 'A lizard warms up in the Sun' },
+      { note: 'Dry scales, not smooth wet skin' },
+      { note: 'Meet a tortoise, another reptile' }
     ]
   }, {
-    id: 'reptiles', band: 'y1', ref: '15b', name: 'Reptiles',
-    line: 'Explore skin up close', skill: 'Reptiles',
+    id: 'mammals', band: 'y1', ref: '14', name: 'Fur and milk',
+    line: 'Open the burrow', skill: 'Mammals',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Meet a reptile' },
-      { note: 'Find the lizard beside a frog' },
-      { note: 'Compare the lizard and the newt' }
+      { note: 'Fur, and milk for the babies' },
+      { note: 'Pets are mammals too' },
+      { note: 'People are mammals too' }
     ]
   }, {
-    id: 'animal-parts', band: 'y1', ref: '16', name: 'Comparing animal bodies',
-    line: 'Mark the parts animals have', skill: 'Animal body comparison',
+    id: 'animal-parts', band: 'y1', ref: '16', name: 'What is it covered in?',
+    line: 'Peep through the card', skill: 'Animal body comparison',
     branch: 'aet-flex', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Compare fins and wings' },
-      { note: 'Find a feature shared by two animals' },
-      { note: 'Find a difference between a frog and a bird' }
+      { note: 'Tell the group from the coat' },
+      { note: 'Same parts and different parts' },
+      { note: 'Sort every group he has met' }
     ]
   }, {
     id: 'two-diets', band: 'y1', ref: '17', name: 'Plant eaters and meat eaters',
-    line: 'Match food to its eater', skill: 'Herbivores and carnivores',
+    line: 'Feed the animals', skill: 'Herbivores and carnivores',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Match rabbit and barn owl food' },
-      { note: 'Compare plant and animal foods' },
-      { note: 'Use food records to group animals' }
+      { note: 'Feed the rabbit and the heron' },
+      { note: 'Garden animals and their food' },
+      { note: 'Sort herbivores and carnivores' }
     ]
   }, {
-    id: 'mixed-diet', band: 'y1', ref: '18', name: 'Eating both kinds of food',
-    line: 'Complete the food records', skill: 'Omnivores',
+    id: 'mixed-diet', band: 'y1', ref: '18', name: 'Eating both',
+    line: 'Feed the robin', skill: 'Omnivores',
     branch: 'aet-flex', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Discover a blackbird diet' },
-      { note: 'Compare the diets of a badger and a rabbit' },
-      { note: 'Use a mixed diet to recognise an omnivore' }
+      { note: 'The robin eats worms and berries' },
+      { note: 'Herbivore, carnivore or omnivore' },
+      { note: 'Meet the badger' }
     ]
   }];
   return { title: 'Animals', STAGES };

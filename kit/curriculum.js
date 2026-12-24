@@ -1437,13 +1437,13 @@
       appOf: 'science/living-things.html', range: ['y1', 'y1'], ukCode: 'DfE-Y1-S-Animals',
       aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Use body features and food records to compare familiar animals.',
       stages: [
-        { id: 'fish-birds', name: 'Fish and birds', skill: 'Fish and birds', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Find a swimming bird in a book.' },
-        { id: 'mammals', name: 'Mammals including pets', skill: 'Mammals', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Name a pet with fur.' },
-        { id: 'amphibians', name: 'Amphibians', skill: 'Amphibians', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Match a tadpole to a frog in a book.' },
-        { id: 'reptiles', name: 'Reptiles', skill: 'Reptiles', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Use a guide to compare a lizard and a newt.' },
-        { id: 'animal-parts', name: 'Comparing animal bodies', skill: 'Animal body comparison', band: 'y1', ukCode: 'DfE-Y1-S-AnimalParts', aet: ['aet-flex', 'aet-learn'], homeTip: 'Find a feature two animals share.' },
-        { id: 'two-diets', name: 'Plant eaters and meat eaters', skill: 'Herbivores and carnivores', band: 'y1', ukCode: 'DfE-Y1-S-Diets', aet: ['aet-comm', 'aet-learn'], homeTip: 'Match grass to a cow and fish to a heron.' },
-        { id: 'mixed-diet', name: 'Eating both kinds of food', skill: 'Omnivores', band: 'y1', ukCode: 'DfE-Y1-S-Diets', aet: ['aet-flex', 'aet-learn'], homeTip: 'Find two foods a blackbird eats.' }
+        { id: 'fish-birds', name: 'Above and under the water', skill: 'Fish and birds', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Find a swimming bird in a book.' },
+        { id: 'amphibians', name: 'A frog grows up', skill: 'Amphibians', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Match a tadpole to a frog in a book.' },
+        { id: 'reptiles', name: 'The lizard on the wall', skill: 'Reptiles', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look for a lizard picture. Is its skin dry or wet?' },
+        { id: 'mammals', name: 'Fur and milk', skill: 'Mammals', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Name a pet with fur.' },
+        { id: 'animal-parts', name: 'What is it covered in?', skill: 'Animal body comparison', band: 'y1', ukCode: 'DfE-Y1-S-AnimalParts', aet: ['aet-flex', 'aet-learn'], homeTip: 'Look at two animals in a book. Find one part that is the same.' },
+        { id: 'two-diets', name: 'Plant eaters and meat eaters', skill: 'Herbivores and carnivores', band: 'y1', ukCode: 'DfE-Y1-S-Diets', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look at a pet or a bird. What does it eat?' },
+        { id: 'mixed-diet', name: 'Eating both', skill: 'Omnivores', band: 'y1', ukCode: 'DfE-Y1-S-Diets', aet: ['aet-flex', 'aet-learn'], homeTip: 'Watch a bird in the garden. Does it eat worms, berries or seeds?' }
       ]
     },
     'science/habitats.html': {
@@ -3305,7 +3305,7 @@
   }
 
   var api = {
-    version: 58,
+    version: 59,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
