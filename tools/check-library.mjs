@@ -187,6 +187,8 @@ if (hasCatalog) {
         if (!SHELVES.has(entry.topic)) problems.push(`catalog.json "${id}" topic "${entry.topic}" is not a shelf (${[...SHELVES].join(', ')})`);
         if (entry.series !== undefined && !SERIES.has(entry.series)) problems.push(`catalog.json "${id}" series "${entry.series}" is not in books/series.json`);
         if (!CLOTHS.has(entry.cloth)) problems.push(`catalog.json "${id}" cloth "${entry.cloth}" is not a cover colour (${[...CLOTHS].join(', ')})`);
+        for (const k of ['ground', 'ink']) if (!/^#[0-9a-f]{6}$/i.test(entry[k] || '')) problems.push(`catalog.json "${id}" needs "${k}", the cover's colour: run tools/bake-book.py cover ${id}`);
+        if (!Number.isInteger(entry.endPage) || entry.endPage < 1 || entry.endPage > entry.pageCount) problems.push(`catalog.json "${id}" needs "endPage", the picture on its end screen: run tools/bake-book.py cover ${id}`);
         if (!Number.isInteger(entry.pageCount) || entry.pageCount < 1) {
           problems.push(`catalog.json "${id}" must have integer pageCount >= 1`);
         }

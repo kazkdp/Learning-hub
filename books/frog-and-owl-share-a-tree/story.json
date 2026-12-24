@@ -22,6 +22,7 @@
     "x": 0.5,
     "y": 0.5
   },
+  "endPage": 8,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "voices": {
     "Owl": "en-GB-Chirp3-HD-Algenib",

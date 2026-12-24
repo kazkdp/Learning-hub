@@ -15,7 +15,7 @@
   var esc = Kit.esc;
   var reader = $('#reader'), desk = $('#desk'), bookEl = $('#book');
 
-  var book = null, base = '', wordsMap = {}, N = 0;
+  var book = null, endPage = 1, base = '', wordsMap = {}, N = 0;
   var at = 0, one = false, turning = false, pageW = 0, pageH = 0, settledAt = 0;
   var finished = false;      // this read-through has been counted
   var listened = {}, tapped = {};
@@ -174,13 +174,14 @@
   };
   function windowArt(from, to) {      // upright: the free space between the words and the button, from and to as shares of the height
     var W = one ? 100 : 186, H = one ? 100 * pageH / pageW : 100, topic = WINDOWS[book.topic] ? book.topic : 'Everyday stories';
-    var wide = /real world|plays/.test(topic) ? .87 : 1, r = (one ? Math.min(37, H * (to - from) / 2.5) : 39) * wide;
+    var wide = /real world|plays/.test(topic) ? .87 : 1, cloud = topic === 'Feelings and new places', r = (one ? Math.min(37, H * (to - from) / 2.5) : 39) * wide;
     var cx = one ? 50 : 56, cy = one ? H * (from + to) / 2 : 50, round = topic === 'Mysteries';
+    if (cloud) r *= .9;      // the widest shape: it stays clear of the words
     if (round) { r *= .94; cx -= one ? 3 : 4; cy -= 4; }
     var sheet = function (n, size) {
       return '<g filter="url(#lift)"><path class="ply ply-' + n + '" fill-rule="evenodd" transform="translate(' + cx + ' ' + cy + ') scale(' + size + ')" d="M-30 -30H30V30H-30Z' + WINDOWS[topic] + '"/></g>';
     };
-    var tall = r * (wide < 1 ? 2.2 : 2.1), across = tall * 4 / 3;
+    var tall = r * (cloud ? 2.35 : wide < 1 ? 2.2 : 2.1), across = tall * 4 / 3;
     return '<svg class="window" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
       '<defs><filter id="lift" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><feDropShadow dx=".7" dy="1.3" stdDeviation="1.1" flood-color="#1E130A" flood-opacity=".42"/></filter></defs>' +
       '<image href="' + esc(url('cover.webp')) + '" x="' + (cx - across * (wide < 1 ? .54 : .57)) + '" y="' + (cy - tall / 2) + '" width="' + across + '" height="' + tall + '" preserveAspectRatio="xMidYMid slice"/>' +
@@ -193,18 +194,21 @@
       '<button type="button" class="big" data-do="next">Start reading</button></div></div>';
   }
 
-  function endFace() {
-    return ['sheet', ollie({ eyes: 'happy', mouth: 'open', wings: 'up' }) + '<h1>The End</h1><p>You read all ' + N + ' pages.</p>' +
+  /* The end: one opening like the others, with a moment from the story ("endPage", chosen by the book's maker) and The End beside it. */
+  function endSpread(copy) {
+    var side = /right$/.test(layoutOf(endPage)) ? 'right' : 'left';
+    return '<div class="spread end" data-layout="' + side + '" data-format="' + (one ? 'upright' : 'wide') + '"' + (copy ? ' inert aria-hidden="true"' : '') + '>' +
+      '<img class="scene" src="' + esc(url(book.pages[endPage - 1].image)) + '" alt="" draggable="false">' +
+      '<div class="copy finish"><h1>The End</h1><p>You read all ' + N + ' pages.</p>' +
       '<div class="row"><button type="button" class="big quiet" data-do="again">Read it again</button>' +
-      '<a class="big" href="index.html">Back to the shelf</a></div>'];
+      '<a class="big" href="index.html">Back to the shelf</a></div></div></div>';
   }
 
   var LINING = ['lining', ''];
-  function opening(n, copy) { return n === 0 ? titleSpread(copy) : spread(n, plan()[n - 1].layout, copy); }
+  function opening(n, copy) { return n === 0 ? titleSpread(copy) : n > N ? endSpread(copy) : spread(n, plan()[n - 1].layout, copy); }
   function half(n, side) { return ['painted ' + side, opening(n, true)]; }      // while a page turns
-  function leftOf(n) { return n >= 0 && n <= N ? half(n, 'half-l') : LINING; }
+  function leftOf(n) { return half(n, 'half-l'); }
   function rightOf(n) {
-    if (n > N) return endFace();
     return one ? ['painted', opening(n, false)] : half(n, 'half-r');
   }
   function face(f, side, extra) {
@@ -254,10 +258,9 @@
 
   function draw() {
     measure();
-    var painted = at <= N;
     bookEl.className = 'cloth-' + (book.cloth || 'sage') + (one ? ' one' : '');
     bookEl.style.cssText = '--p:' + pageW / 100 + 'px;width:' + (one ? pageW : pageW * 2) + 'px;height:' + pageH + 'px;';
-    bookEl.innerHTML = SHELL + (painted && !one ? face(['painted open', opening(at, false)], 'l') : (one ? '' : face(leftOf(at), 'l')) + face(rightOf(at), 'r'));
+    bookEl.innerHTML = SHELL + (one ? face(rightOf(at), 'r') : face(['painted open', opening(at, false)], 'l'));
     dress(at);
     buttons();
     ruler($('#book .word-btn'));
@@ -271,6 +274,7 @@
     $('#bar .where').textContent = story ? 'Page ' + at + ' of ' + N : '';
     label(false);
     [at + 1, at + 2].forEach(function (n) { if (n >= 1 && n <= N) new Image().src = url(book.pages[n - 1].image); });
+    if (at === N) new Image().src = url(book.pages[endPage - 1].image);
   }
 
   function turn(by) {
@@ -495,9 +499,12 @@
 
   /* The table is another colour each time a book is opened, and stays that colour while it is read. */
   var TABLES = ['green', 'ocean', 'plum', 'slate', 'clay', 'moss', 'teal'];
-  var LIKE = { clay: 'clay', blue: 'ocean', sage: 'green moss', gold: 'moss', teal: 'teal green', lavender: 'plum' };      // too close to the cover's own colour
-  function table(cloth) {
-    var choose = TABLES.filter(function (t) { return (LIKE[cloth] || '').split(' ').indexOf(t) < 0; });
+  var FELT = { green: '315E57', ocean: '35607A', plum: '644A6C', slate: '46505F', clay: '87483A', moss: '55663F', teal: '2B666E' };      // as in reader.css
+  function table(ground) {
+    var part = function (c, i) { return parseInt(c.substr(i * 2, 2), 16); };
+    var choose = TABLES.filter(function (t) {      // not one too close to the cover's own colour
+      return !ground || [0, 1, 2].reduce(function (sum, i) { return sum + Math.abs(part(FELT[t], i) - part(ground.slice(1), i)); }, 0) > 75;
+    });
     if (choose.indexOf(reader.dataset.table) < 0) reader.dataset.table = choose[Math.floor(Math.random() * choose.length)];
   }
   table();
@@ -533,6 +540,7 @@
   Promise.all([
     json(base + 'book.json'),
     json('../books/_words/words-map.json').catch(function () { return {}; }),
+    json('../books/catalog.json').catch(function () { return {}; }),
     letters(),
     ownStyle()
   ]).then(function (got) {
@@ -541,7 +549,14 @@
     wordsMap = got[1];
     N = book.pages.length;
     bookEl.dataset.book = book.id;
-    table(book.cloth || 'sage');
+    /* The boards, the title page and the cover on the shelf are one colour (Kas, 24 Dec 2026). */
+    var shelf = (got[2].books || []).filter(function (b) { return b.id === book.id; })[0] || {};
+    endPage = book.pages[shelf.endPage - 1] ? shelf.endPage : N;
+    if (shelf.ground) {
+      reader.style.setProperty('--ground', shelf.ground);
+      reader.style.setProperty('--ground-ink', shelf.ink);
+    }
+    table(shelf.ground);
     $('#barTitle').textContent = book.title;
     document.title = book.title + ' – Learning Hub';
     draw();

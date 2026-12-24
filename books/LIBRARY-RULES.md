@@ -18,7 +18,7 @@ books/
 │       └── <word>.mp3        # Reusable British Chirp 3: HD single-word clips
 └── <slug>/
     ├── book.json             # Book metadata, page text, and word-level timestamps
-    ├── front.webp            # The printed front cover on the shelf: title, author, owl (made by the tool, 640x800)
+    ├── front.webp            # The printed front cover on the shelf: title and owl (made by the tool, 640x800)
     ├── cover.webp            # The text-free picture on the title page
     ├── hero.webp             # The character sheet, in the first book of a series (for painting, never shown)
     ├── art/
@@ -64,7 +64,9 @@ books/
 6. **One book, one set of words** (Kas, 22 Dec 2026). No easier or shorter version of the same book. A child who needs easier words picks an easier book.
 7. 🔒 **Nothing comes after The End** (Kas, 24 Dec 2026). No questions, no quiz and no mini-game, in any book: the last page, then the end screen. This replaces "Talk about it".
 8. **Old tales** are retold in our own words from an out-of-copyright version, with our own characters. Nothing from a film, and no modern retelling.
-9. 🔒 **Every book has a proper cover** (Kas, 24 Dec 2026): it must look like a real book, written and published, with a big title, one strong picture on a strong colour, an author and the owl mark. The AI that makes the book designs its cover too, from the pictures the book already has. How: `HOW-TO-MAKE-A-BOOK.md`, "Designing the cover". The authors are the Library's own pen names, one for each shelf, never a real person.
+9. 🔒 **Every book has a proper cover** (Kas, 24 Dec 2026): it must look like a real published book, with a big title, one strong picture on a strong colour, and the owl mark. **No author's name**: never invent one. The AI that makes the book designs its cover too, from the pictures the book already has. How: `HOW-TO-MAKE-A-BOOK.md`, "Designing the cover".
+    - **The title page matches the cover** (Kas, 24 Dec 2026). The reader takes the cover's colour and the colour of its title for the boards and the title page, by itself.
+    - **The end screen shows a picture from the story** (Kas, 24 Dec 2026), melting into the page beside The End: the maker chooses it with `endPage`.
 10. 🔒 **The shelves hold only books** (Kas, 24 Dec 2026): no ornaments, characters or icons. A book opens straight on its title page.
 11. **Six questions before a book is finished.** Would you pick it off the shelf by its cover? Would a child ask for it again? Did Kas agree the story? Does every picture match its words? Is every character the same on every page? Does it sound right, all the way through?
 
@@ -84,6 +86,9 @@ books/
       "pageCount": 8,
       "topic": "Everyday stories",
       "cloth": "clay",
+      "ground": "#A33B34",
+      "ink": "#FFF1D2",
+      "endPage": 5,
       "cover": "books/book-slug/cover.webp",
       "book": "books/book-slug/book.json"
     }
@@ -95,7 +100,8 @@ books/
 - `pageCount`: positive integer matching `book.json`'s `pages.length`.
 - `topic`: the shelf, and the shape of the paper window on the title page (a doorway, a tunnel, a magnifying glass, a castle window, a cloud, a stage or a splat). The reader makes the title page by itself from `cover.webp`. One of `Everyday stories`, `Tales everyone knows`, `The real world`, `Feelings and new places`, `Mysteries`, `Poems and plays`, `Strange and funny` (our own made-up worlds).
 - `series` (in `story.json` and `catalog.json`), only when the book belongs to someone we meet again: one of the names in `books/series.json`, such as `Pip`. Two or more books with the same one stand together in the bookcase, under that name. For a new character or world, add its name to `series.json`.
-- `cloth`: the colour of the cover and the title page. One of `clay`, `blue`, `sage`, `gold`, `teal`, `lavender`.
+- `ground`, `ink`: the cover's colour and its title's colour, for the title page. `endPage`: the page whose picture is on the end screen. The tool writes all three from `story.json`; never type them here.
+- `cloth`: the book's colour family, for the headings on its pages. One of `clay`, `blue`, `sage`, `gold`, `teal`, `lavender`.
 
 ### `books/_words/words-map.json`
 ```json

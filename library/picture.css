@@ -106,12 +106,12 @@ html[data-spacious="1"] .copy .lead { line-height: 1.5; letter-spacing: .03em; }
 [data-format="upright"] .foot { z-index: 2; justify-content: center; }
 
 /* ---- the title page: a window cut through layers of coloured paper, and the title beside it ---- */
-.title { --deep: color-mix(in srgb, var(--cloth) 84%, #1C1712); background: var(--deep); color: #FFF6E2; }
+.title { --deep: var(--ground, var(--cloth)); background: var(--deep); color: var(--ground-ink, #FFF6E2); }
 .title::before { z-index: 2; background: url(../kit/art/paper-linen.webp) 0 0 / 256px; opacity: .55; }
 .window { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ply-1 { fill: var(--deep); }
-.ply-2 { fill: color-mix(in srgb, var(--cloth) 62%, #FFF1D6); }
-.ply-3 { fill: color-mix(in srgb, var(--cloth) 24%, #FFF3DC); }
+.ply-2 { fill: color-mix(in srgb, var(--deep) 62%, #FFF1D6); }
+.ply-3 { fill: color-mix(in srgb, var(--deep) 24%, #FFF3DC); }
 .handle { fill: #C99A5B; }
 .name { position: absolute; z-index: 4; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: calc(var(--p) * 4); }
 [data-format="wide"] .name { left: 59%; right: 5%; top: 5%; bottom: 5%; }
@@ -120,3 +120,11 @@ html[data-spacious="1"] .copy .lead { line-height: 1.5; letter-spacing: .03em; }
 .name p { margin: 0; font: 500 max(17px, calc(var(--p) * 3.4))/1.2 var(--lh-font); }
 [data-format="upright"] .name .big { margin-top: auto; }
 #reader .name .big { background-color: #FFD98A; color: #33240A; box-shadow: inset 0 1.5px 0 #FFFCF099, 0 4px 0 #C99B45, 3px 9px 10px #1E130A4D; }
+
+/* ---- the end: a moment from the story, melting into the page, and The End beside it ---- */
+.finish { align-items: center; gap: calc(var(--p) * 3.4); text-align: center; font-size: max(16px, calc(var(--p) * 3.4)); }
+.finish h1 { margin: 0; font: 760 calc(var(--p) * 11)/1.05 Literata, Georgia, serif; letter-spacing: -.025em; color: var(--ink); }
+.finish .row { flex-direction: column; align-items: stretch; margin-top: calc(var(--p) * 1.5); }
+#reader .finish .big { justify-content: center; }
+.low .finish .row { gap: 9px; margin-top: 0; }
+#reader.low .finish .big { min-height: 44px; padding-inline: 14px; font-size: 16px; white-space: nowrap; }
