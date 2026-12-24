@@ -163,7 +163,7 @@ Use a map only if a child needs to see how two locations connect, where a resour
 
 | Original map | Use in these stages | What needs to be visible |
 | --- | --- | --- |
-| Courtyard garden | 24, 53, 54 | A curved hedge, a flower strip, a covered pile of fallen branches and an open path. Compare access to cover. Use the calendar alone for a question about flowering dates. |
+| Courtyard garden | 24, 53, 54 | A curved hedge, a flower strip, a covered pile of fallen branches and an open path. Compare access to cover. Teach the flowering timeline with aligned flower records before using any dates. |
 | Woodland floor | 25, 26 | A canopy gap, a shaded fallen trunk, leaf litter and a dry track. Locate the damp patch. Move to a cross section to see the woodlouse under bark. |
 | Reed pools | 25, 52, 53 | Two unequal pools, shallow water, reeds, a boardwalk and a fixed boulder. Keep the viewpoint still when the wet edge retreats. A cutaway shows depth. |
 | Rock pools | 27 | Pool basins, a dry ledge and a channel exposed as the tide falls. Pair low-tide views of two sites. Use sample labels to distinguish salt water from fresh. |
@@ -457,11 +457,11 @@ After 12, locate a different leafy or bare crown in two photographs of the same 
 2. Recognise peas as seeds.
 3. Identify edible roots and leaves.
 
-**Ask** “What is inside this pod?”
+**Ask** “What are the peas inside this pod?”
 
 **Hint** “Look along the opened seam.”
 
-**Answer** “Yes. The peas are seeds.”
+**Answer** “Yes. Seeds.”
 
 **At home**   Examine a tomato opened by a grown-up.
 
@@ -653,7 +653,7 @@ A covered dry site is a useful contrast. A damp gap could suit a woodlouse even 
 
 ### Play after 27 and 33b
 
-At 27, uncover paper windows into three microhabitats. Leave each open for comparison. At 33b, turn over the dated views to complete two growth strips, one for a seed and one for a bulb. The calendar moves forward before the plant changes.
+At 27, uncover paper windows into three microhabitats. Leave each open for comparison. At 33b, turn over the dated views to complete two growth strips, one for a seed and one for a bulb. The tab moves to a later observation, with time passing visible between views.
 
 ### Look again another day
 
@@ -682,9 +682,9 @@ Use calm plant examples and dated records. Give a literal preview before the wor
 
 **Ask**  “Find the living thing.”
 
-**Hint**  “Compare the two days for each one.”  
+**Hint**  “Compare the two days for each one.”
 
-**Answer**  “Yes, the plant.”  
+**Answer**  “Yes, the plant.”
 
 **At home**   Find something alive that is very still. Look again another day.
 
@@ -700,9 +700,9 @@ Use calm plant examples and dated records. Give a literal preview before the wor
 
 **Ask**  “Show the dead leaf.”
 
-**Hint**  “Look at the last day of each record.”  
+**Hint**  “Look at the last day of each record.”
 
-**Answer**  “Yes, the dry leaf.”  
+**Answer**  “Yes, the dry leaf.”
 
 **At home**   Point to a fully decayed leaf in a photo. Trace it back to its tree.
 
@@ -718,9 +718,9 @@ Use calm plant examples and dated records. Give a literal preview before the wor
 
 **Ask**  “Find something that has never been alive.”
 
-**Hint**  “Follow each picture back to its start.”  
+**Hint**  “Follow each picture back to its start.”
 
-**Answer**  “Yes, the pebble.”  
+**Answer**  “Yes, the pebble.”
 
 **At home**   Find a metal spoon and a plant. Ask which one grew.
 
@@ -745,9 +745,9 @@ Open with a familiar animal doing something ordinary. Use calm records and pictu
 
 **Ask**  “Find the complete set.”
 
-**Hint**  “Check what goes in with each breath.”  
+**Hint**  “Check what goes in with each breath.”
 
-**Answer**  “Yes, air is there too.”  
+**Answer**  “Yes, air is there too.”
 
 **At home**   Point to water and food in a picture. Show the symbol for air.
 
@@ -761,11 +761,11 @@ Open with a familiar animal doing something ordinary. Use calm records and pictu
 2. Choose an adult for a differently coloured youngster.
 3. Complete a known sequence in which the body shape changes.
 
-**Ask**  “What does this tadpole grow into?”  
+**Ask**  “What does this tadpole grow into?”
 
-**Hint**  “Look at the next picture when legs grow.”  
+**Hint**  “Look at the next picture when legs grow.”
 
-**Answer**  “Yes, a frog.”  
+**Answer**  “Yes, a frog.”
 
 **At home**   Order two pictures of one animal at different ages.
 
@@ -779,11 +779,11 @@ Open with a familiar animal doing something ordinary. Use calm records and pictu
 2. Find cover in a log pile.
 3. Identify which of two garden plans still has a covered rest site.
 
-**Ask**  “Where can it rest under cover?”  
+**Ask**  “Where can it rest under cover?”
 
-**Hint**  “Look for a roof of leaves or wood.”  
+**Hint**  “Look for a roof of leaves or wood.”
 
-**Answer**  “Yes, under the hedge.”  
+**Answer**  “Yes, under the hedge.”
 
 **At home**   Find shelter in a garden photo. Avoid moving leaves or logs.
 
@@ -806,11 +806,11 @@ The local plans answer questions about where features lie. Open a close view to 
 2. Locate a named animal on a new bank.
 3. Pair pictured field records with a different wood or pond using the visible surroundings.
 
-**Ask**  “Where was this water lily growing?”  
+**Ask**  “Where was this water lily growing?”
 
-**Hint**  “Look beneath the floating leaves.”  
+**Hint**  “Look beneath the floating leaves.”
 
-**Answer**  “Yes, in the pond.”  
+**Answer**  “Yes, in the pond.”
 
 **At home**   Find one plant and one animal together in a wildlife book.
 
@@ -844,9 +844,9 @@ The local plans answer questions about where features lie. Open a close view to 
 
 **Ask**  “Find a damp, shaded gap.”
 
-**Hint**  “Check the moisture marks under the cover.”  
+**Hint**  “Check the moisture marks under the cover.”
 
-**Answer**  “Yes, that gap.”  
+**Answer**  “Yes, that gap.”
 
 **At home**   Study a photograph of a wall crack. Point to a small plant growing there.
 
@@ -862,9 +862,9 @@ The local plans answer questions about where features lie. Open a close view to 
 
 **Ask**  “Point to the fresh water.”
 
-**Hint**  “Use the water sample beside each picture.”  
+**Hint**  “Use the water sample beside each picture.”
 
-**Answer**  “Yes, the pond.”  
+**Answer**  “Yes, the pond.”
 
 **At home**   Compare a coast picture with a garden pond. Point to the source of each water sample.
 
@@ -962,11 +962,11 @@ Use photographs, feeding records and large pieces on a table. Keep the source of
 2. Find what the bee carries to another flower.
 3. Match both benefits on a new pair of flowers.
 
-**Ask**  “What did the bee get to eat here?”  
+**Ask**  “What did the bee get to eat here?”
 
-**Hint**  “Look where it put its tongue.”  
+**Hint**  “Look where it put its tongue.”
 
-**Answer**  “Yes, nectar.”  
+**Answer**  “Yes, nectar.”
 
 **At home**   Watch a flower visitor from indoors or use a still picture.
 
@@ -980,11 +980,11 @@ Use photographs, feeding records and large pieces on a table. Keep the source of
 2. Choose a plant or animal source.
 3. Match two sources to a taught animal with a mixed diet.
 
-**Ask**  “What did this robin eat?”  
+**Ask**  “What did this robin eat?”
 
-**Hint**  “Look back at the robin’s beak.”  
+**Hint**  “Look back at the robin’s beak.”
 
-**Answer**  “Yes, a worm.”  
+**Answer**  “Yes, a worm.”
 
 **At home**   Match an animal picture to one food using a book as evidence.
 
@@ -998,11 +998,11 @@ Use photographs, feeding records and large pieces on a table. Keep the source of
 2. Put the next card after the leaf.
 3. Complete grass → rabbit → fox from two new records.
 
-**Ask**  “What eats the caterpillar in this record?”  
+**Ask**  “What eats the caterpillar in this record?”
 
-**Hint**  “Follow the second feeding picture.”  
+**Hint**  “Follow the second feeding picture.”
 
-**Answer**  “Yes, the blue tit.”  
+**Answer**  “Yes, the blue tit.”
 
 **At home**   Use three paper pictures. Read each link aloud as “is eaten by”.
 
@@ -1027,9 +1027,9 @@ Follow real sequences with consistent scales and dates. Time passing, rather tha
 
 **Ask**  “Add the next picture after sprouting.”
 
-**Hint**  “Look for the first small shoot.”  
+**Hint**  “Look for the first small shoot.”
 
-**Answer**  “Yes, the seedling.”  
+**Answer**  “Yes, the seedling.”
 
 **At home**   With an adult, grow cress on damp kitchen paper in daylight. Draw it on two dates. Do not eat the sample.
 
@@ -1045,9 +1045,9 @@ Follow real sequences with consistent scales and dates. Time passing, rather tha
 
 **Ask**  “Find the start of this tulip record.”
 
-**Hint**  “Look below the soil line.”  
+**Hint**  “Look below the soil line.”
 
-**Answer**  “Yes, the bulb.”  
+**Answer**  “Yes, the bulb.”
 
 **At home**   Use bulb pictures. Compare the bulb with a small seed, without handling either.
 
@@ -1141,11 +1141,11 @@ Begin with an entire flowering plant. Enlarge one part while its connection to t
 2. Match roots to holding a sunflower in place.
 3. Identify a root’s job in a picture of a young tree.
 
-**Ask**  “Where does water enter from the soil?”  
+**Ask**  “Where does water enter from the soil?”
 
-**Hint**  “Look at the part touching the damp soil.”  
+**Hint**  “Look at the part touching the damp soil.”
 
-**Answer**  “Yes, through the roots.”  
+**Answer**  “Yes, through the roots.”
 
 **At home**   Point to the buried part of a plant on a gardening diagram.
 
@@ -1161,9 +1161,9 @@ Begin with an entire flowering plant. Enlarge one part while its connection to t
 
 **Ask**  “Trace the water up to the flower.”
 
-**Hint**  “Follow the coloured lines below the petals.”  
+**Hint**  “Follow the coloured lines below the petals.”
 
-**Answer**  “Yes, the stem.”  
+**Answer**  “Yes, the stem.”
 
 **At home**   Trace the route from roots to leaves on a tree picture.
 
@@ -1177,11 +1177,11 @@ Begin with an entire flowering plant. Enlarge one part while its connection to t
 2. Trace a second plant’s water to a leaf.
 3. Identify the main food-making part on a tree.
 
-**Ask**  “Where does this bean plant make most of its food?”  
+**Ask**  “Where does this bean plant make most of its food?”
 
-**Hint**  “Find the broad parts facing the light.”  
+**Hint**  “Find the broad parts facing the light.”
 
-**Answer**  “Yes, in its leaves.”  
+**Answer**  “Yes, in its leaves.”
 
 **At home**   Look at a houseplant. Point to the leaves receiving light.
 
@@ -1224,9 +1224,9 @@ Keep the comparison on a bench with aligned scales. Revisit water, light and war
 
 **Ask**  “Find the plant with more new leaves in shade.”
 
-**Hint**  “Read the shaded row for both plants.”  
+**Hint**  “Read the shaded row for both plants.”
 
-**Answer**  “Yes, this fern.”  
+**Answer**  “Yes, this fern.”
 
 **At home**   Compare the light or watering advice on two plant labels.
 
@@ -1242,7 +1242,7 @@ Keep the comparison on a bench with aligned scales. Revisit water, light and war
 
 **Ask**  “Make a pair that tests spacing alone.”
 
-**Hint**  “Check the water symbols as well as the gaps.”  
+**Hint**  “Check the water symbols as well as the gaps.”
 
 **Answer**  “Yes. Only the gaps change.”
 
@@ -1267,11 +1267,11 @@ Follow a single flower across time. Use another flower for the next example. Kee
 2. Follow pollen to the receiving part.
 3. Select the pollination event in a second flower sequence.
 
-**Ask**  “Where did the pollen land on the next flower?”  
+**Ask**  “Where did the pollen land on the next flower?”
 
-**Hint**  “Look for the part the bee brushed second.”  
+**Hint**  “Look for the part the bee brushed second.”
 
-**Answer**  “Yes, the stigma.”  
+**Answer**  “Yes, the stigma.”
 
 **At home**   Follow the route with a fingertip on two pictured flowers.
 
@@ -1287,9 +1287,9 @@ Follow a single flower across time. Use another flower for the next example. Kee
 
 **Ask**  “Find the part that could grow into a plant.”
 
-**Hint**  “Look inside the opened pod.”  
+**Hint**  “Look inside the opened pod.”
 
-**Answer**  “Yes, a seed.”  
+**Answer**  “Yes, a seed.”
 
 **At home**   Point to the seeds in a picture of a cut tomato.
 
@@ -1303,11 +1303,11 @@ Follow a single flower across time. Use another flower for the next example. Kee
 2. Match a hook to fur.
 3. Order a new seed journey from parent to landing place.
 
-**Ask**  “What carried this burr away?”  
+**Ask**  “What carried this burr away?”
 
-**Hint**  “Look at the hooks close up.”  
+**Hint**  “Look at the hooks close up.”
 
-**Answer**  “Yes, the animal’s fur.”  
+**Answer**  “Yes, the animal’s fur.”
 
 **At home**   Sketch a wing or hook on a seed picture and show what it catches.
 
@@ -1350,9 +1350,9 @@ Use examples from animals first. Reconnect with the equivalent human function in
 
 **Ask**  “Make a meal that matches this rabbit’s guide.”
 
-**Hint**  “Check the food and the marked amount.”  
+**Hint**  “Check the food and the marked amount.”
 
-**Answer**  “Yes, that matches.”  
+**Answer**  “Yes, that matches.”
 
 **At home**   Find two foods in an animal care book. Use pictures only.
 
@@ -1368,9 +1368,9 @@ Use examples from animals first. Reconnect with the equivalent human function in
 
 **Ask**  “Cover the heart with the bones that protect it.”
 
-**Hint**  “Look around the chest.”  
+**Hint**  “Look around the chest.”
 
-**Answer**  “Yes, the ribs.”  
+**Answer**  “Yes, the ribs.”
 
 **At home**   Find the skull and ribs on a diagram of another animal.
 
@@ -1384,11 +1384,11 @@ Use examples from animals first. Reconnect with the equivalent human function in
 2. Choose the muscle that bends the joint from the demonstrated pair.
 3. Predict the new position on a second animal model.
 
-**Ask**  “What pulls this bone as the leg bends?”  
+**Ask**  “What pulls this bone as the leg bends?”
 
-**Hint**  “Watch which strip gets shorter.”  
+**Hint**  “Watch which strip gets shorter.”
 
-**Answer**  “Yes, the muscle.”  
+**Answer**  “Yes, the muscle.”
 
 **At home**   Watch an arm bend in a picture sequence. Point to the joint.
 
@@ -1448,9 +1448,9 @@ Use large, equally detailed specimens on plain paper. Keep the active question i
 
 **Ask**  “Group the animals with webbed feet.”
 
-**Hint**  “Look between the toes on each foot panel.”  
+**Hint**  “Look between the toes on each foot panel.”
 
-**Answer**  “Yes, the duck and frog.”  
+**Answer**  “Yes, the duck and frog.”
 
 **At home**   Sort four animal pictures twice. Show the new rule before the second sort.
 
@@ -1464,11 +1464,11 @@ Use large, equally detailed specimens on plain paper. Keep the active question i
 2. Use the other branch on a second specimen.
 3. Use a different one-fork key with a clear feature.
 
-**Ask**  “Does this animal have a visible shell?”  
+**Ask**  “Does this animal have a visible shell?”
 
-**Hint**  “Check the whole back before deciding.”  
+**Hint**  “Check the whole back before deciding.”
 
-**Answer**  “Yes, follow this branch.”  
+**Answer**  “Yes, follow this branch.”
 
 **At home**   Make a two-picture key using “Does it have feathers?”
 
@@ -1502,9 +1502,9 @@ Use large, equally detailed specimens on plain paper. Keep the active question i
 
 **Ask**  “Follow the path for eight legs.”
 
-**Hint**  “Look at the second fork.”  
+**Hint**  “Look at the second fork.”
 
-**Answer**  “Yes, spider.”  
+**Answer**  “Yes, spider.”
 
 **At home**   Trace a route for a beetle in a simple book key.
 
@@ -1527,11 +1527,11 @@ Keep the printed key beside the organism. Provide spoken alternatives for the la
 2. Follow the edge question.
 3. Name a new leaf using both decisions and an enlarged edge.
 
-**Ask**  “Where does this lobed leaf lead?”  
+**Ask**  “Where does this lobed leaf lead?”
 
-**Hint**  “Follow the smooth rounded lobes.”  
+**Hint**  “Follow the smooth rounded lobes.”
 
-**Answer**  “Yes, English oak.”  
+**Answer**  “Yes, English oak.”
 
 **At home**   Use a leaf guide with a close picture of the margin.
 
@@ -1547,9 +1547,9 @@ Keep the printed key beside the organism. Provide spoken alternatives for the la
 
 **Ask**  “Follow the key for five radiating arms.”
 
-**Hint**  “Follow the branch about arms.”  
+**Hint**  “Follow the branch about arms.”
 
-**Answer**  “Yes, a starfish.”  
+**Answer**  “Yes, a starfish.”
 
 **At home**   Look up one coastal animal in an illustrated index.
 
@@ -1565,7 +1565,7 @@ Keep the printed key beside the organism. Provide spoken alternatives for the la
 
 **Ask**  “Separate the cat and trout with one question.”
 
-**Hint**  “Compare their body coverings.”  
+**Hint**  “Compare their body coverings.”
 
 **Answer**  “Yes. Fur separates the cat from the trout.”
 
@@ -1592,9 +1592,9 @@ Use matched maps with the same scale, viewpoint and season unless season is the 
 
 **Ask**  “Mark the patch that used to be under water.”
 
-**Hint**  “Compare the waterlines beside the stone.”  
+**Hint**  “Compare the waterlines beside the stone.”
 
-**Answer**  “Yes, this patch dried.”  
+**Answer**  “Yes, this patch dried.”
 
 **At home**   Trace the two waterlines in a pair of pond photographs.
 
@@ -1608,17 +1608,17 @@ Use matched maps with the same scale, viewpoint and season unless season is the 
 2. Select the resource that decreased.
 3. Choose a possible risk on a fresh before-and-after plan.
 
-**Ask**  “What might be harder for this hedgehog to find?”  
+**Ask**  “What might be harder for this hedgehog to find?”
 
-**Hint**  “Compare the covered parts of the two plans.”  
+**Hint**  “Compare the covered parts of the two plans.”
 
-**Answer**  “Yes, a sheltered place.”  
+**Answer**  “Yes, a sheltered place.”
 
 **At home**   Find a shelter in a photograph. Cover it with paper and consider what changed.
 
 ### 54  People can help a habitat  ·  Independence
 
-**Show**   On the courtyard plan locate flower beds and a gap in cover. Use the beds’ calendar to find a gap between two flowering months. Compare two planting plans with flowering dates. Explain why one could provide nectar during the gap.
+**Show**   On the courtyard plan locate flower beds and a gap in cover. First teach how a marker follows the pictured visits along the calendar. Read each date aloud. Use a visible break between flowering strips to find a gap in the nectar supply. Compare two planting plans with flowering dates. Explain why one could provide nectar during the gap.
 
 **Do**   Set the flowering strips on a calendar and close the June gap.
 
@@ -1628,9 +1628,9 @@ Use matched maps with the same scale, viewpoint and season unless season is the 
 
 **Ask**  “Put a flowering strip in June.”
 
-**Hint**  “Find June on both strips.”  
+**Hint**  “Find June on both strips.”
 
-**Answer**  “Yes, this plan fills the gap.”  
+**Answer**  “Yes, this plan fills the gap.”
 
 **At home**   Check one planting calendar for a month when flowers are open.
 
@@ -1655,9 +1655,9 @@ Start with known feeding records. Use separate cards for living things and for r
 
 **Ask**  “Put the producer at the start.”
 
-**Hint**  “Find the one making food using light.”  
+**Hint**  “Find the one making food using light.”
 
-**Answer**  “Yes, the pondweed.”  
+**Answer**  “Yes, the pondweed.”
 
 **At home**   Lay out a short chain and point to its producer.
 
@@ -1673,9 +1673,9 @@ Start with known feeding records. Use separate cards for living things and for r
 
 **Ask**  “Find the sparrowhawk’s prey in this chain.”
 
-**Hint**  “Follow the arrow into the sparrowhawk.”  
+**Hint**  “Follow the arrow into the sparrowhawk.”
 
-**Answer**  “Yes, the blue tit.”  
+**Answer**  “Yes, the blue tit.”
 
 **At home**   Hide all but one link. Switch which link is showing.
 
@@ -1689,11 +1689,11 @@ Start with known feeding records. Use separate cards for living things and for r
 2. Build the three-piece chain.
 3. Interpret an unfamiliar four-piece chain using feeding records.
 
-**Ask**  “What does this record show the owl eats?”  
+**Ask**  “What does this record show the owl eats?”
 
-**Hint**  “Check the arrow ending at the owl.”  
+**Hint**  “Check the arrow ending at the owl.”
 
-**Answer**  “Yes, the vole.”  
+**Answer**  “Yes, the vole.”
 
 **At home**   Draw arrows on a paper chain and read them as “is eaten by”.
 
@@ -1753,9 +1753,9 @@ Keep stages on a line until the return to the next generation is clear. Then ben
 
 **Ask**  “Show the beginning of the next generation.”
 
-**Hint**  “Look for the new litter.”  
+**Hint**  “Look for the new litter.”
 
-**Answer**  “Yes, the newborn rabbits.”  
+**Answer**  “Yes, the newborn rabbits.”
 
 **At home**   Draw a loop around a mammal sequence and mark where a new life starts.
 
@@ -1771,9 +1771,9 @@ Keep stages on a line until the return to the next generation is clear. Then ben
 
 **Ask**  “Show the moment of hatching.”
 
-**Hint**  “Look for a chick breaking out of the shell.”  
+**Hint**  “Look for a chick breaking out of the shell.”
 
-**Answer**  “Yes, it is hatching.”  
+**Answer**  “Yes, it is hatching.”
 
 **At home**   Compare a robin chick with a duckling in a book.
 
@@ -1789,9 +1789,9 @@ Keep stages on a line until the return to the next generation is clear. Then ben
 
 **Ask**  “Find the froglet.”
 
-**Hint**  “Check the legs and the short tail together.”  
+**Hint**  “Check the legs and the short tail together.”
 
-**Answer**  “Yes, the froglet.”  
+**Answer**  “Yes, the froglet.”
 
 **At home**   Use a second frog sequence. Point to two changes in the body.
 
@@ -1816,9 +1816,9 @@ Make trays the same length. A position, colour or number of boxes must not signa
 
 **Ask**  “Fill the gap after the larva.”
 
-**Hint**  “Follow the two changes after the caterpillar.”  
+**Hint**  “Follow the two changes after the caterpillar.”
 
-**Answer**  “Yes, the pupa.”  
+**Answer**  “Yes, the pupa.”
 
 **At home**   Look for the same insect in two different forms in a guide.
 
@@ -1834,9 +1834,9 @@ Make trays the same length. A position, colour or number of boxes must not signa
 
 **Ask**  “Show the mother that fed her young with milk.”
 
-**Hint**  “Check the first feeding picture in each row.”  
+**Hint**  “Check the first feeding picture in each row.”
 
-**Answer**  “Yes, the rabbit.”  
+**Answer**  “Yes, the rabbit.”
 
 **At home**   Use two book pages to show one similarity and one difference.
 
@@ -1852,9 +1852,9 @@ Make trays the same length. A position, colour or number of boxes must not signa
 
 **Ask**  “Find the cycle with a tadpole.”
 
-**Hint**  “Follow the animal that grows legs in water.”  
+**Hint**  “Follow the animal that grows legs in water.”
 
-**Answer**  “Yes, the frog row.”  
+**Answer**  “Yes, the frog row.”
 
 **At home**   Choose one feature such as hatching. Show each pictured animal it fits.
 
@@ -1879,9 +1879,9 @@ Preview the scientific words with the grown-up. Use still diagrams of non-human 
 
 **Ask**  “Show where the cells join.”
 
-**Hint**  “Look for the two cells joining.”  
+**Hint**  “Look for the two cells joining.”
 
-**Answer**  “Yes, they have joined.”  
+**Answer**  “Yes, they have joined.”
 
 **At home**   Trace the sequence on a science diagram. Use animal examples.
 
@@ -1895,11 +1895,11 @@ Preview the scientific words with the grown-up. Use still diagrams of non-human 
 2. Find the later joining inside the ovule.
 3. Order pollination, fertilisation and seed development in another flower.
 
-**Ask**  “Which event happens inside the ovule?”  
+**Ask**  “Which event happens inside the ovule?”
 
-**Hint**  “Look inside the ovary.”  
+**Hint**  “Look inside the ovary.”
 
-**Answer**  “Yes, fertilisation.”  
+**Answer**  “Yes, fertilisation.”
 
 **At home**   Follow the path with a pencil on a large flower diagram.
 
@@ -1913,11 +1913,11 @@ Preview the scientific words with the grown-up. Use still diagrams of non-human 
 2. Follow a different runner to its parent.
 3. Identify a new plant growing from a tuber after seeing its record.
 
-**Ask**  “Where is a new plant taking root?”  
+**Ask**  “Where is a new plant taking root?”
 
-**Hint**  “Trace the runner along the ground.”  
+**Hint**  “Trace the runner along the ground.”
 
-**Answer**  “Yes, at this plantlet.”  
+**Answer**  “Yes, at this plantlet.”
 
 **At home**   Look for a runner in a strawberry picture without needing to grow one.
 
@@ -1942,9 +1942,9 @@ Use a tabletop and a small number of dated field records. Separate a prediction 
 
 **Ask**  “Trace a route without fertilisation.”
 
-**Hint**  “Follow each record back to where it started.”  
+**Hint**  “Follow each record back to where it started.”
 
-**Answer**  “Yes, the runner route.”  
+**Answer**  “Yes, the runner route.”
 
 **At home**   Trace two routes from one parent plant in a diagram.
 
@@ -1958,11 +1958,11 @@ Use a tabletop and a small number of dated field records. Separate a prediction 
 2. Find the first day a root was seen.
 3. Compare equally spaced records and choose the earlier observation.
 
-**Ask**  “On which check did we first see a root?”  
+**Ask**  “On which check did we first see a root?”
 
-**Hint**  “Read the visits from the beginning.”  
+**Hint**  “Read the visits from the beginning.”
 
-**Answer**  “Yes, on check three.”  
+**Answer**  “Yes, on check three.”
 
 **At home**   Mark a calendar on two observation days. Leave unobserved days blank.
 
@@ -1978,9 +1978,9 @@ Use a tabletop and a small number of dated field records. Separate a prediction 
 
 **Ask**  “Make a pair that changes only contact with compost.”
 
-**Hint**  “Check the age and watering in both rows.”  
+**Hint**  “Check the age and watering in both rows.”
 
-**Answer**  “Yes, those match.”  
+**Answer**  “Yes, those match.”
 
 **At home**   Sketch the next trial. Pick one thing to keep the same.
 
@@ -2040,9 +2040,9 @@ Start from visible evidence and reliable records. Make scale explicit on enlarge
 
 **Ask**  “Place the new record with the fungi.”
 
-**Hint**  “Check how the organism takes in nutrients.”  
+**Hint**  “Check how the organism takes in nutrients.”
 
-**Answer**  “Yes, the mushroom.”  
+**Answer**  “Yes, the mushroom.”
 
 **At home**   Choose a fungus in a guide. Find the evidence for its group.
 
@@ -2056,11 +2056,11 @@ Start from visible evidence and reliable records. Make scale explicit on enlarge
 2. Group examples seen with a microscope.
 3. Select the record that belongs to both fungi and micro-organisms.
 
-**Ask**  “Which microscopic example is a fungus?”  
+**Ask**  “Which microscopic example is a fungus?”
 
-**Hint**  “Check the group recorded for each sample.”  
+**Hint**  “Check the group recorded for each sample.”
 
-**Answer**  “Yes, yeast.”  
+**Answer**  “Yes, yeast.”
 
 **At home**   Compare the scale marks on two published micrographs. Use images only.
 
@@ -2074,11 +2074,11 @@ Start from visible evidence and reliable records. Make scale explicit on enlarge
 2. Add a fern’s spore cases.
 3. Choose a reason for grouping a new plant using its yearly record.
 
-**Ask**  “Why do these two plants belong together here?”  
+**Ask**  “Why do these two plants belong together here?”
 
-**Hint**  “Compare what each one produced that year.”  
+**Hint**  “Compare what each one produced that year.”
 
-**Answer**  “Yes, both made flowers.”  
+**Answer**  “Yes, both made flowers.”
 
 **At home**   Find a photograph of grass in flower. Look for the small flower parts.
 
@@ -2103,9 +2103,9 @@ Show whole animals, then evidence cards such as internal skeleton diagrams and m
 
 **Ask**  “Use the diagrams to identify a vertebrate.”
 
-**Hint**  “Trace the joined bones behind the skull.”  
+**Hint**  “Trace the joined bones behind the skull.”
 
-**Answer**  “Yes, the snake.”  
+**Answer**  “Yes, the snake.”
 
 **At home**   Compare a snake and worm diagram with legs hidden in both.
 
@@ -2119,11 +2119,11 @@ Show whole animals, then evidence cards such as internal skeleton diagrams and m
 2. Select the feature that separates the pair.
 3. Give a reason for a classification using a fresh example.
 
-**Ask**  “Which clue puts this bat with mammals?”  
+**Ask**  “Which clue puts this bat with mammals?”
 
-**Hint**  “Look at how the young are fed.”  
+**Hint**  “Look at how the young are fed.”
 
-**Answer**  “Yes, the mother makes milk.”  
+**Answer**  “Yes, the mother makes milk.”
 
 **At home**   Compare two animals that swim. Find a stronger clue than swimming.
 
@@ -2137,11 +2137,11 @@ Show whole animals, then evidence cards such as internal skeleton diagrams and m
 2. Choose a reason among two true facts.
 3. Use the method on both a leaf record and an animal record.
 
-**Ask**  “Which clue separates this robin from a bat?”  
+**Ask**  “Which clue separates this robin from a bat?”
 
-**Hint**  “Check whether both have the feature.”  
+**Hint**  “Check whether both have the feature.”
 
-**Answer**  “Yes, only the robin has feathers.”  
+**Answer**  “Yes, only the robin has feathers.”
 
 **At home**   Ask a partner to test a two-way key using another photograph.
 
@@ -2182,11 +2182,11 @@ Use pictured plant and animal families with documented relationships. Keep peopl
 2. Identify one varying feature.
 3. Use a small table to describe a spread of measurements in a new group.
 
-**Ask**  “What varies between these kittens?”  
+**Ask**  “What varies between these kittens?”
 
-**Hint**  “Compare the pattern of patches.”  
+**Hint**  “Compare the pattern of patches.”
 
-**Answer**  “Yes, their markings.”  
+**Answer**  “Yes, their markings.”
 
 **At home**   Compare leaves from one tree in a photograph and describe one difference.
 
@@ -2200,11 +2200,11 @@ Use pictured plant and animal families with documented relationships. Keep peopl
 2. Identify the changed growing condition.
 3. Select which claim the supplied comparison supports.
 
-**Ask**  “Which condition differed for these cuttings?”  
+**Ask**  “Which condition differed for these cuttings?”
 
-**Hint**  “Check the two daily light records.”  
+**Hint**  “Check the two daily light records.”
 
-**Answer**  “Yes, the light.”  
+**Answer**  “Yes, the light.”
 
 **At home**   Find one plant label that mentions growing conditions. Predict one possible effect.
 
@@ -2227,11 +2227,11 @@ Use dated museum records with clear scale bars. Mark examples from millions of y
 2. Match a feature across views.
 3. Choose a supported claim for a different fossil record.
 
-**Ask**  “What can this impression tell us about the leaf?”  
+**Ask**  “What can this impression tell us about the leaf?”
 
-**Hint**  “Trace the outline left in the rock.”  
+**Hint**  “Trace the outline left in the rock.”
 
-**Answer**  “Yes, its shape.”  
+**Answer**  “Yes, its shape.”
 
 **At home**   Find a museum fossil picture. Point to evidence for one claim.
 
@@ -2247,9 +2247,9 @@ Use dated museum records with clear scale bars. Mark examples from millions of y
 
 **Ask**  “Show the larger hind limbs in these records.”
 
-**Hint**  “Compare the hind limbs against the scale bars.”  
+**Hint**  “Compare the hind limbs against the scale bars.”
 
-**Answer**  “Yes, the older record.”  
+**Answer**  “Yes, the older record.”
 
 **At home**   Compare a fossil and a living relative. Leave unsupported details open.
 
@@ -2263,11 +2263,11 @@ Use dated museum records with clear scale bars. Mark examples from millions of y
 2. Match a feature to its function.
 3. Join feature, function and habitat using a new feeding record.
 
-**Ask**  “How does this long bill help the curlew?”  
+**Ask**  “How does this long bill help the curlew?”
 
-**Hint**  “Look where the food lies in the mud.”  
+**Hint**  “Look where the food lies in the mud.”
 
-**Answer**  “Yes, it reaches buried food.”  
+**Answer**  “Yes, it reaches buried food.”
 
 **At home**   Use a bird guide to pair a beak with evidence of feeding.
 
@@ -2290,11 +2290,11 @@ Start with a plant the child can inspect. Move to population records only after 
 2. Link it to a need.
 3. Choose the explanation supported by a different habitat record.
 
-**Ask**  “How can this thick leaf help in dry weeks?”  
+**Ask**  “How can this thick leaf help in dry weeks?”
 
-**Hint**  “Look inside the cutaway.”  
+**Hint**  “Look inside the cutaway.”
 
-**Answer**  “Yes, it stores water.”  
+**Answer**  “Yes, it stores water.”
 
 **At home**   Trace the water storage tissue in a plant diagram.
 
@@ -2361,7 +2361,7 @@ Start with a plant the child can inspect. Move to population records only after 
 
 Use the Hub’s programme model from day one, following [My Body’s route](../human-body/route.js), [adult controls](../human-body/game.js) and [Hub rules §§9–11](../../RULES.md). First look, Plants and Animals each keep a separate place. Never grow one Reception ladder into a list for the whole subject. A chapter can be ahead, behind, resting, complete, hidden or restarted independently of every other chapter. No build or registration in this phase. Codex leads the project through implementation, testing and fixes. Nothing goes live until Kas says to publish.
 
-Use the shared Hub topic route, key sounds and answer strip used for the My Body and Living Earth pattern. Check the merged kit interfaces at build time. The behavioural references here stand until then. Do not fork another app’s private implementation or commit a local substitute. No changes to the shared kit, existing Habitats deck, My Body or Living Earth are part of this plan.
+Use the shared Hub topic route, key sounds and answer strip. Check the merged kit interfaces at build time. The behavioural references here stand until then. Do not fork another app’s private implementation or commit a local substitute. No changes to the shared kit, existing Habitats deck, My Body or Living Earth are part of this plan.
 
 ### Topic register and order
 
@@ -2405,7 +2405,7 @@ For example, a parent who wants to skip garden animals today opens First look an
 
 ### Acceptance examples for the programme
 
-Use disposable test records for another topic if only 01–03 are ready. Never expose fake lessons to children. These are future checks, not test results.
+Use separate test profiles for current topics. Treat the later topics as planned cases until they exist. These examples specify what to verify at implementation.
 
 - **Different places.** Leave Plants part-way through roots at 10. Focus on Animals, reach 16 and exit. Reopen Plants at 10 with its own step and Animals at 16 with its own record. Check after reload and restore from backup.
 - **Skip inside a topic.** Go straight to 03 from a blank save, then back to 02. Both teach from scratch. No question, review credit or record of seeing an insect appears because of the jump.
@@ -2416,7 +2416,7 @@ Use disposable test records for another topic if only 01–03 are ready. Never e
 
 Build only through Year 6 when authorised. Years 7–9 have no live route, chapter choices, review targets, artwork or locked placeholders. The adult report describes available work only. The final primary scene belongs to the end of the available route, even when 84 was visited early or a topic was retired. Retain familiar practice.
 
-Before expansion, review [the script](SCRIPT.md) and trial the first three lessons on a real Chromebook, tablet and narrow phone using familiar communication supports. Then check an independent second topic before adding a year’s content. At 24 test whether the first spatial comparison really needs a map. At 39 test fair comparisons. At 57 test arrow direction. At 84 test an explanation against a fresh data set.
+Before expanding to Year 2, review the [Year 1 journeys](YEAR-1.md) on a Chromebook, tablet and narrow phone using familiar communication supports. Include an independent start in Animals, a return to Plants and a sustained run at one step. At 24 test whether the first spatial comparison really needs a map. At 39 test fair comparisons. At 57 test arrow direction. At 84 test an explanation against a fresh data set.
 
 Keep 45 for movement in another animal, 50 for transferring a key, 67 for comparing methods, 69 for testing a prediction and 75 for rejecting a true but useless reason. Stage 76 now asks for evidence of a relationship. These are different judgements from the preceding lesson. Keep each short and revisit the split after observing real use.
 
@@ -2471,11 +2471,11 @@ Revisit the leaf from stage 01 through a whole leaf, a section and a micrograph.
 2. Centre it before increasing magnification.
 3. Reconstruct the order of actions with a new prepared image.
 
-**Ask**  “Which view shows more of the leaf?”  
+**Ask**  “Which view shows more of the leaf?”
 
-**Hint**  “Compare how many cells fit across.”  
+**Hint**  “Compare how many cells fit across.”
 
-**Answer**  “The low power view.”  
+**Answer**  “The low power view.”
 
 **At home**   Match a close photograph to the area it came from.
 
@@ -2487,11 +2487,11 @@ Revisit the leaf from stage 01 through a whole leaf, a section and a micrograph.
 2. Draw or assemble its visible outline.
 3. Add a straight label line and a scale from a second micrograph.
 
-**Ask**  “Where should the cell wall label end?”  
+**Ask**  “Where should the cell wall label end?”
 
-**Hint**  “Trace the shared edge between cells.”  
+**Hint**  “Trace the shared edge between cells.”
 
-**Answer**  “At the wall.”  
+**Answer**  “At the wall.”
 
 **At home**   Compare a scientific drawing with its source photograph. Identify one visible detail.
 
@@ -2503,11 +2503,11 @@ Revisit the leaf from stage 01 through a whole leaf, a section and a micrograph.
 2. Locate a wall outside the membrane.
 3. Justify the plant label for a non-green example.
 
-**Ask**  “Which structure supports the plant identification here?”  
+**Ask**  “Which structure supports the plant identification here?”
 
-**Hint**  “Compare the layers at the outer edge.”  
+**Hint**  “Compare the layers at the outer edge.”
 
-**Answer**  “The cell wall.”  
+**Answer**  “The cell wall.”
 
 **At home**   Outline a membrane and add a separate wall to a plant cell drawing.
 
@@ -2528,11 +2528,11 @@ Introduce one pair of functions at a time on large labelled models. Distinguish 
 2. Match each structure to its job.
 3. Add both labels to a different animal cell model.
 
-**Ask**  “Which part controls what enters the cell?”  
+**Ask**  “Which part controls what enters the cell?”
 
-**Hint**  “Look where the inside meets the surroundings.”  
+**Hint**  “Look where the inside meets the surroundings.”
 
-**Answer**  “The cell membrane.”  
+**Answer**  “The cell membrane.”
 
 **At home**   Point to the boundary and interior of a cell diagram.
 
@@ -2544,11 +2544,11 @@ Introduce one pair of functions at a time on large labelled models. Distinguish 
 2. Match mitochondria to respiration.
 3. Justify a muscle cell’s many mitochondria from its job.
 
-**Ask**  “Where does most aerobic respiration happen in this cell?”  
+**Ask**  “Where does most aerobic respiration happen in this cell?”
 
-**Hint**  “Look for the repeated structures with folded inner membranes.”  
+**Hint**  “Look for the repeated structures with folded inner membranes.”
 
-**Answer**  “In mitochondria.”  
+**Answer**  “In mitochondria.”
 
 **At home**   Use a diagram to distinguish one nucleus from many mitochondria.
 
@@ -2560,11 +2560,11 @@ Introduce one pair of functions at a time on large labelled models. Distinguish 
 2. Locate the sap inside the vacuole.
 3. Label a chloroplast and explain its role in another leaf cell.
 
-**Ask**  “Which structures absorb light here?”  
+**Ask**  “Which structures absorb light here?”
 
-**Hint**  “Look inside the leaf cell for the parts containing chlorophyll.”  
+**Hint**  “Look inside the leaf cell for the parts containing chlorophyll.”
 
-**Answer**  “The chloroplasts.”  
+**Answer**  “The chloroplasts.”
 
 **At home**   Match three loose paper labels to a leaf cell model.
 
@@ -2585,11 +2585,11 @@ Use still pairs first. A moving model must show the same mechanism as the stills
 2. Place a net arrow.
 3. Explain a fresh example of oxygen moving into a cell.
 
-**Ask**  “Which way is the net movement at first?”  
+**Ask**  “Which way is the net movement at first?”
 
-**Hint**  “Count the same-sized areas on each side.”  
+**Hint**  “Count the same-sized areas on each side.”
 
-**Answer**  “Towards the lower concentration.”  
+**Answer**  “Towards the lower concentration.”
 
 **At home**   Use counters on two equal squares to show a concentration difference.
 
@@ -2601,11 +2601,11 @@ Use still pairs first. A moving model must show the same mechanism as the stills
 2. Match cilia to movement.
 3. Select the structure that removes excess water from a different view.
 
-**Ask**  “Which structures help it swim?”  
+**Ask**  “Which structures help it swim?”
 
-**Hint**  “Look at the fine hairs around the edge.”  
+**Hint**  “Look at the fine hairs around the edge.”
 
-**Answer**  “The cilia.”  
+**Answer**  “The cilia.”
 
 **At home**   Trace the outline of one organism in a published micrograph.
 
@@ -2617,11 +2617,11 @@ Use still pairs first. A moving model must show the same mechanism as the stills
 2. Put leaf and shoot system in order.
 3. Build the complete sequence using a new plant example.
 
-**Ask**  “Which level contains several tissues working together?”  
+**Ask**  “Which level contains several tissues working together?”
 
-**Hint**  “Look at the whole leaf.”  
+**Hint**  “Look at the whole leaf.”
 
-**Answer**  “The organ.”  
+**Answer**  “The organ.”
 
 **At home**   Use nesting paper frames to show the five levels.
 
@@ -2642,11 +2642,11 @@ Use linked root and leaf cutaways instead of a landscape. Reintroduce the path w
 2. Choose the larger contact surface.
 3. Link shape to uptake using an unfamiliar cross section.
 
-**Ask**  “How does this extension help the root?”  
+**Ask**  “How does this extension help the root?”
 
-**Hint**  “Trace the surface touching the soil.”  
+**Hint**  “Trace the surface touching the soil.”
 
-**Answer**  “It increases the contact area.”  
+**Answer**  “It increases the contact area.”
 
 **At home**   Compare the edges of a smooth and folded paper strip.
 
@@ -2658,11 +2658,11 @@ Use linked root and leaf cutaways instead of a landscape. Reintroduce the path w
 2. Match palisade cells to light absorption.
 3. Use a labelled section to explain one advantage of a thin leaf.
 
-**Ask**  “Why does a short path help gas exchange?”  
+**Ask**  “Why does a short path help gas exchange?”
 
-**Hint**  “Trace the distance to an inner cell.”  
+**Hint**  “Trace the distance to an inner cell.”
 
-**Answer**  “Gases have less distance to diffuse.”  
+**Answer**  “Gases have less distance to diffuse.”
 
 **At home**   Sketch a top view and side view of one leaf.
 
@@ -2674,11 +2674,11 @@ Use linked root and leaf cutaways instead of a landscape. Reintroduce the path w
 2. Add a carbon dioxide arrow during active photosynthesis.
 3. Predict what closure does to water loss and gas entry.
 
-**Ask**  “What happens to water loss as pores close?”  
+**Ask**  “What happens to water loss as pores close?”
 
-**Hint**  “Compare the size of each opening.”  
+**Hint**  “Compare the size of each opening.”
 
-**Answer**  “Less water vapour escapes.”  
+**Answer**  “Less water vapour escapes.”
 
 **At home**   Point to a stoma and its guard cells in a leaf section.
 
@@ -2699,11 +2699,11 @@ Return to stage 36. Keep light as an energy source above the reaction arrow. Pla
 2. Supply the two products.
 3. Rebuild the equation and place the energy source separately.
 
-**Ask**  “Which gas is released in photosynthesis?”  
+**Ask**  “Which gas is released in photosynthesis?”
 
-**Hint**  “Look on the product side of the arrow.”  
+**Hint**  “Look on the product side of the arrow.”
 
-**Answer**  “Oxygen.”  
+**Answer**  “Oxygen.”
 
 **At home**   Read the word equation in either speech or symbols.
 
@@ -2715,11 +2715,11 @@ Return to stage 36. Keep light as an energy source above the reaction arrow. Pla
 2. Build an aquatic chain from feeding records.
 3. Explain where the energy in one consumer’s food first entered the chain.
 
-**Ask**  “Which organism captured light in this food chain?”  
+**Ask**  “Which organism captured light in this food chain?”
 
-**Hint**  “Find the one making sugars.”  
+**Hint**  “Find the one making sugars.”
 
-**Answer**  “The algae.”  
+**Answer**  “The algae.”
 
 **At home**   Trace one food to a plant or algal source.
 
@@ -2731,11 +2731,11 @@ Return to stage 36. Keep light as an energy source above the reaction arrow. Pla
 2. Compare gas records in light and dark.
 3. Build a reason for net oxygen release when photosynthesis is faster.
 
-**Ask**  “Which process continues in the dark?”  
+**Ask**  “Which process continues in the dark?”
 
-**Hint**  “Look for the process present in both records.”  
+**Hint**  “Look for the process present in both records.”
 
-**Answer**  “Respiration.”  
+**Answer**  “Respiration.”
 
 **At home**   Explain a day and night diagram with one arrow at a time.
 
@@ -2791,11 +2791,11 @@ Recall the flower sequence in 40–42 and 65. Match parts to their jobs before c
 2. Add the supporting parts.
 3. Trace the complete route on a different section, locating the ovary and ovules.
 
-**Ask**  “Which part makes pollen?”  
+**Ask**  “Which part makes pollen?”
 
-**Hint**  “Look at the top of a stamen.”  
+**Hint**  “Look at the top of a stamen.”
 
-**Answer**  “The anther.”  
+**Answer**  “The anther.”
 
 **At home**   Label two parts at a time on a flower drawing.
 
@@ -2807,11 +2807,11 @@ Recall the flower sequence in 40–42 and 65. Match parts to their jobs before c
 2. Pair a structure with its function.
 3. Justify a likely carrier in a fresh example using two features.
 
-**Ask**  “What helps this grass flower catch airborne pollen?”  
+**Ask**  “What helps this grass flower catch airborne pollen?”
 
-**Hint**  “Look at the branching surface.”  
+**Hint**  “Look at the branching surface.”
 
-**Answer**  “The feathery stigma.”  
+**Answer**  “The feathery stigma.”
 
 **At home**   Compare a grass flower close-up with an insect-visited flower.
 
@@ -2823,11 +2823,11 @@ Recall the flower sequence in 40–42 and 65. Match parts to their jobs before c
 2. Match ovules to seeds.
 3. Reconstruct the origin of pod and seeds on another plant.
 
-**Ask**  “Which structure develops into the pod wall here?”  
+**Ask**  “Which structure develops into the pod wall here?”
 
-**Hint**  “Trace the outer wall around the ovules.”  
+**Hint**  “Trace the outer wall around the ovules.”
 
-**Answer**  “The ovary wall.”  
+**Answer**  “The ovary wall.”
 
 **At home**   Compare a flower section with a pea pod diagram.
 
@@ -2848,11 +2848,11 @@ Use a paper model, a ruler and a data table. Allow the learner to direct another
 2. Match one structure to an action.
 3. Build a feature and function explanation for another species.
 
-**Ask**  “Which feature caught on the fur?”  
+**Ask**  “Which feature caught on the fur?”
 
-**Hint**  “Look where the fruit touches a hair.”  
+**Hint**  “Look where the fruit touches a hair.”
 
-**Answer**  “The hooks.”  
+**Answer**  “The hooks.”
 
 **At home**   Match a hook and a wing to two different journeys.
 
@@ -2864,11 +2864,11 @@ Use a paper model, a ruler and a data table. Allow the learner to direct another
 2. Select the distance to measure.
 3. Build a fair comparison, keeping release height and airflow the same.
 
-**Ask**  “What distance will we measure?”  
+**Ask**  “What distance will we measure?”
 
-**Hint**  “Look from the point below release to first landing.”  
+**Hint**  “Look from the point below release to first landing.”
 
-**Answer**  “Horizontal travel.”  
+**Answer**  “Horizontal travel.”
 
 **At home**   Mark a start and finish on paper. Show how to measure the gap.
 
@@ -2880,11 +2880,11 @@ Use a paper model, a ruler and a data table. Allow the learner to direct another
 2. Calculate a mean with support.
 3. Compare means and ranges, then identify an improvement.
 
-**Ask**  “What is the mean for this first model?”  
+**Ask**  “What is the mean for this first model?”
 
-**Hint**  “Share the total equally across three trials.”  
+**Hint**  “Share the total equally across three trials.”
 
-**Answer**  “22 centimetres.”  
+**Answer**  “22 centimetres.”
 
 **At home**   Order three distances. Find the difference between the largest and smallest.
 
@@ -2905,11 +2905,11 @@ Keep respiration distinct from breathing. Use static process diagrams and word e
 2. Arrange the products.
 3. Link energy transfer to a cell function in a plant and an animal.
 
-**Ask**  “Which gas is used in aerobic respiration?”  
+**Ask**  “Which gas is used in aerobic respiration?”
 
-**Hint**  “Look on the input side.”  
+**Hint**  “Look on the input side.”
 
-**Answer**  “Oxygen.”  
+**Answer**  “Oxygen.”
 
 **At home**   Compare the two word equations for photosynthesis and aerobic respiration.
 
@@ -2921,11 +2921,11 @@ Keep respiration distinct from breathing. Use static process diagrams and word e
 2. Complete the word summary.
 3. Compare oxygen use and energy transfer in the two pathways.
 
-**Ask**  “Which pathway needs oxygen?”  
+**Ask**  “Which pathway needs oxygen?”
 
-**Hint**  “Compare both input rows.”  
+**Hint**  “Compare both input rows.”
 
-**Answer**  “Aerobic respiration.”  
+**Answer**  “Aerobic respiration.”
 
 **At home**   Make a two-column comparison using the given equations.
 
@@ -2937,11 +2937,11 @@ Keep respiration distinct from breathing. Use static process diagrams and word e
 2. Choose the gas on the yeast row.
 3. Construct a comparison across three word summaries.
 
-**Ask**  “Which gas is released in the yeast example?”  
+**Ask**  “Which gas is released in the yeast example?”
 
-**Hint**  “Look at the gas named on the yeast row.”  
+**Hint**  “Look at the gas named on the yeast row.”
 
-**Answer**  “Carbon dioxide.”  
+**Answer**  “Carbon dioxide.”
 
 **At home**   Use the three printed equations to sort products by pathway.
 
@@ -2962,11 +2962,11 @@ Follow more than one feeding link without adding movement. Build each web from a
 2. Add an arrow using a new record.
 3. Trace two routes from grass to fox in a fresh layout.
 
-**Ask**  “Which animal here eats both rabbits and voles?”  
+**Ask**  “Which animal here eats both rabbits and voles?”
 
-**Hint**  “Follow the arrows into each predator.”  
+**Hint**  “Follow the arrows into each predator.”
 
-**Answer**  “The fox.”  
+**Answer**  “The fox.”
 
 **At home**   Join two paper chains using one shared card.
 
@@ -2978,11 +2978,11 @@ Follow more than one feeding link without adding movement. Build each web from a
 2. Select a direct effect.
 3. Give a conditional prediction and identify extra evidence needed.
 
-**Ask**  “What else would help us predict the effect on owls?”  
+**Ask**  “What else would help us predict the effect on owls?”
 
-**Hint**  “Check for a second feeding link.”  
+**Hint**  “Check for a second feeding link.”
 
-**Answer**  “Records of other prey.”  
+**Answer**  “Records of other prey.”
 
 **At home**   Add another food source to a diagram and revisit one prediction.
 
@@ -2994,11 +2994,11 @@ Follow more than one feeding link without adding movement. Build each web from a
 2. Read fruit counts per equal number of flowers.
 3. Explain how fewer visits could affect food supply.
 
-**Ask**  “Which crop in these records relies more on visiting insects?”  
+**Ask**  “Which crop in these records relies more on visiting insects?”
 
-**Hint**  “Follow the pollination evidence for each crop.”  
+**Hint**  “Follow the pollination evidence for each crop.”
 
-**Answer**  “The apples.”  
+**Answer**  “The apples.”
 
 **At home**   Find two plant foods with different pollination records.
 
@@ -3019,11 +3019,11 @@ Compare paired measurements, mapped records already introduced in the primary co
 2. Show an effect on plants in return.
 3. Build two arrows to explain a new example such as shade beneath a canopy.
 
-**Ask**  “Which tray lost more soil here?”  
+**Ask**  “Which tray lost more soil here?”
 
-**Hint**  “Compare the sediment that settled.”  
+**Hint**  “Compare the sediment that settled.”
 
-**Answer**  “The bare tray.”  
+**Answer**  “The bare tray.”
 
 **At home**   Draw a two-way link between a tree and conditions below it.
 
@@ -3035,11 +3035,11 @@ Compare paired measurements, mapped records already introduced in the primary co
 2. Plot a second and third point.
 3. Use a balance of uptake and removal to explain the trend.
 
-**Ask**  “When would the amount in an organism rise?”  
+**Ask**  “When would the amount in an organism rise?”
 
-**Hint**  “Compare what enters with what leaves.”  
+**Hint**  “Compare what enters with what leaves.”
 
-**Answer**  “When more enters than leaves.”  
+**Answer**  “When more enters than leaves.”
 
 **At home**   Draw equal arrows for a steady amount, then change one arrow.
 
@@ -3051,11 +3051,11 @@ Compare paired measurements, mapped records already introduced in the primary co
 2. Align the concentration records.
 3. Construct a claim and identify a limit, such as only one sample per group.
 
-**Ask**  “Which sample has the greatest concentration in this record?”  
+**Ask**  “Which sample has the greatest concentration in this record?”
 
-**Hint**  “Compare values in the same units.”  
+**Hint**  “Compare values in the same units.”
 
-**Answer**  “The fish sample.”  
+**Answer**  “The fish sample.”
 
 **At home**   Read a simple chart and name the measurement that would be worth repeating.
 
@@ -3111,11 +3111,11 @@ Use fictional plants and animal records. Keep the scale changes from organism to
 2. Complete both paths to the offspring.
 3. Compare a seed-grown plant with a cutting using labelled records.
 
-**Ask**  “Where did this seedling’s inherited information come from?”  
+**Ask**  “Where did this seedling’s inherited information come from?”
 
-**Hint**  “Follow the two gamete paths.”  
+**Hint**  “Follow the two gamete paths.”
 
-**Answer**  “From both parents.”  
+**Answer**  “From both parents.”
 
 **At home**   Draw a pair of arrows for a fictional plant cross.
 
@@ -3127,11 +3127,11 @@ Use fictional plants and animal records. Keep the scale changes from organism to
 2. Mark one gene on a DNA strip.
 3. Reassemble the nested model and explain the relationship.
 
-**Ask**  “Which part represents one gene?”  
+**Ask**  “Which part represents one gene?”
 
-**Hint**  “Look for a marked length of DNA.”  
+**Hint**  “Look for a marked length of DNA.”
 
-**Answer**  “This section of DNA.”  
+**Answer**  “This section of DNA.”
 
 **At home**   Mark a section on a paper strip. Explain what the strip represents.
 
@@ -3143,11 +3143,11 @@ Use fictional plants and animal records. Keep the scale changes from organism to
 2. Distinguish an observation from a model.
 3. Assemble the evidence and model sequence, giving credit to all contributors.
 
-**Ask**  “Which item records diffraction evidence?”  
+**Ask**  “Which item records diffraction evidence?”
 
-**Hint**  “Compare the recorded pattern with the model.”  
+**Hint**  “Compare the recorded pattern with the model.”
 
-**Answer**  “The X-ray pattern.”  
+**Answer**  “The X-ray pattern.”
 
 **At home**   Choose one scientific model in a book and identify a source of evidence.
 
@@ -3168,11 +3168,11 @@ First compare organisms whose species are known. Vary one feature at a time. Pre
 2. Identify a between-species comparison.
 3. Explain why one overlapping measurement cannot settle identity.
 
-**Ask**  “Which pair shows variation within one species?”  
+**Ask**  “Which pair shows variation within one species?”
 
-**Hint**  “Check the species labels on the two records.”  
+**Hint**  “Check the species labels on the two records.”
 
-**Answer**  “The two English oaks.”  
+**Answer**  “The two English oaks.”
 
 **At home**   Look at several leaves on one tree and identify a difference.
 
@@ -3184,11 +3184,11 @@ First compare organisms whose species are known. Vary one feature at a time. Pre
 2. Place it in one interval.
 3. Build a frequency diagram with touching bars for equal-width intervals.
 
-**Ask**  “Where does a 50 mm leaf go in these groups?”  
+**Ask**  “Where does a 50 mm leaf go in these groups?”
 
-**Hint**  “Check which interval includes its lower boundary.”  
+**Hint**  “Check which interval includes its lower boundary.”
 
-**Answer**  “The 50 to under 60 mm group.”  
+**Answer**  “The 50 to under 60 mm group.”
 
 **At home**   Compare two leaf outlines using one measuring rule.
 
@@ -3200,11 +3200,11 @@ First compare organisms whose species are known. Vary one feature at a time. Pre
 2. Construct the labelled bar chart.
 3. Choose an appropriate graph for a second set and justify it.
 
-**Ask**  “Why leave gaps between these bars?”  
+**Ask**  “Why leave gaps between these bars?”
 
-**Hint**  “Check whether the categories form a scale.”  
+**Hint**  “Check whether the categories form a scale.”
 
-**Answer**  “They are separate categories.”  
+**Answer**  “They are separate categories.”
 
 **At home**   Sort picture records into named categories and compare with a length scale.
 
@@ -3225,11 +3225,11 @@ Return to the Year 6 population records. Keep individuals, the whole group and s
 2. Separate competition within and between species.
 3. Explain an observed difference and name another possible factor.
 
-**Ask**  “What resource do the taller plants intercept in this diagram?”  
+**Ask**  “What resource do the taller plants intercept in this diagram?”
 
-**Hint**  “Follow the rays above the lower leaves.”  
+**Hint**  “Follow the rays above the lower leaves.”
 
-**Answer**  “Light.”  
+**Answer**  “Light.”
 
 **At home**   Use overlapping paper leaves to show how shade changes.
 
@@ -3241,11 +3241,11 @@ Return to the Year 6 population records. Keep individuals, the whole group and s
 2. Link breeding records to inheritance.
 3. Construct a four-part explanation from a new example.
 
-**Ask**  “Which record connects feeding success to the next generation?”  
+**Ask**  “Which record connects feeding success to the next generation?”
 
-**Hint**  “Find evidence about offspring.”  
+**Hint**  “Find evidence about offspring.”
 
-**Answer**  “The surviving offspring counts.”  
+**Answer**  “The surviving offspring counts.”
 
 **At home**   Use a counter for each offspring and compare the proportions.
 
@@ -3257,11 +3257,11 @@ Return to the Year 6 population records. Keep individuals, the whole group and s
 2. Compare the direction of the advantage.
 3. Revise a prediction using a new food supply record.
 
-**Ask**  “Which beak group had more surviving young with mostly soft seeds?”  
+**Ask**  “Which beak group had more surviving young with mostly soft seeds?”
 
-**Hint**  “Check both soft-seed trials.”  
+**Hint**  “Check both soft-seed trials.”
 
-**Answer**  “The shallower-beaked group.”  
+**Answer**  “The shallower-beaked group.”
 
 **At home**   Make a prediction for a change in food supply and give a reason.
 
@@ -3282,11 +3282,11 @@ Show the limits of evidence before asking for a decision about an environment. A
 2. Compare local and global records.
 3. Explain what further evidence a claim of extinction would require.
 
-**Ask**  “Does an empty survey at one site prove extinction?”  
+**Ask**  “Does an empty survey at one site prove extinction?”
 
-**Hint**  “Check the records from other sites.”  
+**Hint**  “Check the records from other sites.”
 
-**Answer**  “No. It may live elsewhere.”  
+**Answer**  “No. It may live elsewhere.”
 
 **At home**   Mark which places were surveyed in a fictional report.
 
@@ -3298,11 +3298,11 @@ Show the limits of evidence before asking for a decision about an environment. A
 2. Apply the edge rule consistently.
 3. Calculate a mean count and suggest how to reduce sampling bias.
 
-**Ask**  “Why select positions before counting flowers?”  
+**Ask**  “Why select positions before counting flowers?”
 
-**Hint**  “Consider which patches someone might choose by eye.”  
+**Hint**  “Consider which patches someone might choose by eye.”
 
-**Answer**  “It reduces selection bias.”  
+**Answer**  “It reduces selection bias.”
 
 **At home**   Place a paper frame on a printed meadow and count the visible flower heads.
 
@@ -3314,11 +3314,11 @@ Show the limits of evidence before asking for a decision about an environment. A
 2. Compare two records with equal totals.
 3. Choose a supported conclusion and name a sampling limitation.
 
-**Ask**  “Which site had more species in this sample?”  
+**Ask**  “Which site had more species in this sample?”
 
-**Hint**  “Count the different names, including rare ones.”  
+**Hint**  “Count the different names, including rare ones.”
 
-**Answer**  “Site B, with four species.”  
+**Answer**  “Site B, with four species.”
 
 **At home**   Compare two fictional lists with the same total number of individuals.
 
@@ -3339,11 +3339,11 @@ Use a field report with a question that matters. The learner chooses evidence an
 2. Match preservation to future options.
 3. Explain one benefit and one limit of a gene bank.
 
-**Ask**  “What does saving many crop varieties help preserve?”  
+**Ask**  “What does saving many crop varieties help preserve?”
 
-**Hint**  “Think about differences passed on to offspring.”  
+**Hint**  “Think about differences passed on to offspring.”
 
-**Answer**  “Genetic diversity.”  
+**Answer**  “Genetic diversity.”
 
 **At home**   Compare two seed catalogue pages and identify different varieties of one crop.
 
@@ -3355,11 +3355,11 @@ Use a field report with a question that matters. The learner chooses evidence an
 2. Compare benefits of two actions.
 3. Build a recommendation and identify what to monitor.
 
-**Ask**  “Which proposal directly adds food for pollinators here?”  
+**Ask**  “Which proposal directly adds food for pollinators here?”
 
-**Hint**  “Check the flowering months in each plan.”  
+**Hint**  “Check the flowering months in each plan.”
 
-**Answer**  “Planting for the missing months.”  
+**Answer**  “Planting for the missing months.”
 
 **At home**   Suggest a second observation that would help assess the proposal.
 
@@ -3371,11 +3371,11 @@ Use a field report with a question that matters. The learner chooses evidence an
 2. Attach evidence and one uncertainty.
 3. Revise the report after a different survey and propose a better comparison.
 
-**Ask**  “What can we safely say about this visit?”  
+**Ask**  “What can we safely say about this visit?”
 
-**Hint**  “Separate what we counted from why it happened.”  
+**Hint**  “Separate what we counted from why it happened.”
 
-**Answer**  “We recorded more species on this visit.”  
+**Answer**  “We recorded more species on this visit.”
 
 **At home**   Give a two-sentence report or arrange its parts on a page.
 
@@ -3728,7 +3728,7 @@ Can the relevant evidence be seen or accessed without reading? Could colour, pos
 
 ### Close the primary journey
 
-Return to the runner bean from stage 01. A new leaf opens. A caterpillar takes a bite. A bird settles nearby. Ollie says, “I can see how they are connected.” Finish on the still branch. Use the normal choice to stop or continue in either case. No quiz interrupts the ending.
+Return to the runner bean from stage 01. A new leaf opens. A caterpillar takes a bite. A bird settles nearby. Ollie says, “I can see how they are connected.” Finish on the still bean plant. Use the normal choice to stop or continue in either case. No quiz interrupts the ending.
 
 
 ## Curriculum and project sources
@@ -3741,13 +3741,13 @@ This plan uses England’s published EYFS and primary and KS3 science requiremen
 
 The statutory sources set the intended knowledge and enquiry skills. Development Matters gives non-statutory examples. The lesson numbering, year allocations within the teaching route and proposed mix of pictures are local planning decisions.
 
-[EYFS statutory framework for group and school based providers](https://assets.publishing.service.gov.uk/media/6a5f8e4fb00f3323bf1a23a1/EYFS_group_and_school_based_from_September_2026.pdf)  
+[EYFS statutory framework for group and school based providers](https://assets.publishing.service.gov.uk/media/6a5f8e4fb00f3323bf1a23a1/EYFS_group_and_school_based_from_September_2026.pdf)
 The Natural World early learning goal, including observations, drawing, contrasting environments and change.
 
-[National curriculum in England science programmes of study](https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study)  
+[National curriculum in England science programmes of study](https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study)
 Years 1 to 6 and the KS3 Biology and Working scientifically sections. Distinguish statutory statements from the examples in the notes.
 
-[Development Matters](https://www.gov.uk/government/publications/development-matters--2/development-matters)  
+[Development Matters](https://www.gov.uk/government/publications/development-matters--2/development-matters)
 Understanding the world in Reception, including local observation, contrasting environments and seasonal change.
 
 ### Learning Hub on GitHub
