@@ -10,7 +10,7 @@ import {
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const page = read('../living-things.html');
 const files = Array.from(page.matchAll(/src="living-things\/((?:garden|player|lessons\/[^?]+)\.js)/g), m => m[
-  1]);
+  1]).filter(f => f !== 'lessons/seed.js');   // lessons on the board: check-board.mjs
 let seed = 715;
 const math = Object.create(Math);
 math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32);

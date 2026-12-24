@@ -1,0 +1,67 @@
+// The lessons on the board (board.js). Run from any directory: node science/living-things/check-board.mjs
+import assert from 'node:assert/strict';
+import { readFileSync, statSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+const file = name => new URL(name, import.meta.url);
+const read = name => readFileSync(file(name), 'utf8');
+const names = [...read('../living-things.html').matchAll(/src="living-things\/([^?]+)\?/g)].map(m => m[1]);
+const lessons = names.filter(n => n.startsWith('lessons/') && read(n).includes('Lessons.board['));
+const { Garden, Board, Lessons, LessonPlayer } = runInNewContext(
+  ['garden.js', 'player.js', 'board.js'].map(read).join('\n') + '\nconst Lessons = { lessons: {}, questions: {} };\n' +
+  lessons.map(read).join('\n') + '\n;({ Garden, Board, Lessons, LessonPlayer })',
+  { Math, Object, Array });
+
+const seen = new Set();
+function art(name) {
+  if (seen.has(name)) return 0;
+  seen.add(name);
+  return statSync(file(Garden.url(name).replace('living-things/', ''))).size;
+}
+function line(text, key) {
+  assert(text && text.split(/\s+/).length <= 12, 'over 12 words: ' + text);
+  if (key) assert(/\*.+\*/.test(text), 'no *key word*: ' + text);
+}
+for (const [id, l] of Object.entries(Lessons.board)) {
+  let weight = art(l.painting);
+  const shown = [];
+  for (const q of [...l.yours, ...l.questions]) {
+    line(q.ask, true);
+    const pieces = q.scene ? l.scene(q.scene) : [];
+    pieces.forEach(p => weight += art(p.art || p.id));
+    if (q.tap) assert(q.right in q.tap, q.id);
+    else {
+      assert(q.tray.length <= 4, q.id + ': too much in the tray');
+      for (const [thing, spot] of Object.entries(q.put)) {
+        assert(q.tray.includes(thing), q.id + ': ' + thing + ' is not in the tray');
+        assert(spot === '*' || spot in q.spots, q.id + ': no place called ' + spot);
+      }
+      if (q.kind === 'tag') Object.keys(q.spots).forEach(w => assert(l.words.includes(w), q.id + ': ' + w + ' is not in words'));
+      else for (const thing of q.tray) l.cards?.[thing] ? l.cards[thing].forEach(c => weight += art(c[0])) : weight += art(thing);
+    }
+    if (l.yours.includes(q)) continue;
+    line(q.yes);
+    (typeof q.tip === 'string' ? [q.tip] : Object.values(q.tip)).forEach(t => line(t));
+    shown.push(q);
+  }
+  assert.equal(new Set(shown.map(q => q.id)).size, shown.length, id + ': the same id twice');
+  assert(l.words.length <= 3, id + ': more than 3 new words');
+  for (const step of [1, 2, 3]) {
+    const list = shown.filter(q => q.step === step);
+    assert(list.length >= 4 && new Set(list.map(q => q.kind)).size >= 2, id + ': step ' + step + ' needs 4 questions of 2 kinds');
+    assert(list.filter(q => q.tap).length * 2 <= list.length, id + ': step ' + step + ' has too much tapping');
+  }
+  // Fifty sittings: there is always another question, never the same one twice running.
+  for (let go = 0; go < 50; go++) {
+    const state = { seen: [1], met: [], history: [], counts: {} };
+    let last;
+    for (let i = 0; i < 27; i++) {
+      const item = LessonPlayer.pick(Lessons.questions[id], 1 + Math.floor(i / 9), state, !i);
+      assert(item, id + ': no question left');
+      assert(item.id !== last, id + ': the same question twice');
+      LessonPlayer.remember(state, item);
+      last = item.id;
+    }
+  }
+  assert(weight < 1.6e6, id + ': pictures weigh ' + weight);
+  console.log(`${id}: ${shown.length} questions, pictures ${Math.round(weight / 1024)} KB`);
+}

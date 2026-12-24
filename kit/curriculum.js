@@ -1407,10 +1407,10 @@
       appOf: 'science/living-things.html', range: ['eyfs', 'eyfs'], ukCode: 'EYFS-S-Nature',
       aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Plant a seed, watch it grow into a bean plant, meet the garden animals and visit a pond and the shore.',
       stages: [
+        { id: 'new-leaf', name: 'A seed grows', skill: 'How a seed grows', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'], homeTip: 'Plant a bean in a clear jar together and look at it every few days.' },
         { id: 'leaf-flower', name: 'A leaf and a flower', skill: 'Recognising plant parts', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'], homeTip: 'Look at a plant together. Point to a leaf and a flower or draw one detail.' },
         { id: 'garden-animals', name: 'Animals in the garden', skill: 'Recognising animals', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-comm', 'aet-learn'], homeTip: 'Find an animal in a book and show one feature.' },
         { id: 'bird-close', name: 'Look closely at a bird', skill: 'Bird parts and their uses', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-comm', 'aet-learn'], homeTip: 'Point to the beak, wing or feet of a bird.' },
-        { id: 'new-leaf', name: 'A new leaf', skill: 'Comparing plant growth', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'], homeTip: 'Plant a bean in a clear jar together and look at it every few days.' },
         { id: 'apple-branch', name: 'From flower to seed', skill: 'Flowers, fruit and seeds', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-flex', 'aet-learn'], homeTip: 'Look inside a bean pod and a cut apple together. Can you find the seeds in both?' },
         { id: 'pond-shore', name: 'Our pond and the shore', skill: 'Comparing environments', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-flex', 'aet-learn'], homeTip: 'Compare two outdoor pictures. Never taste water samples.' }
       ]
@@ -3305,7 +3305,7 @@
   }
 
   var api = {
-    version: 56,
+    version: 57,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

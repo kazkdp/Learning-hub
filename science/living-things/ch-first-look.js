@@ -2,6 +2,15 @@
 const FirstLook = (() => {
   'use strict';
   const STAGES = [{
+    id: 'new-leaf', band: 'eyfs', name: 'A seed grows',
+    line: 'Plant a seed and see what grows.', skill: 'How a seed grows',
+    branch: 'aet-learn', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Plant a seed, water it, and name the root and shoot' },
+      { note: 'Say what comes next and what a seed needs' },
+      { note: 'Put the changes in order, and grow a different seed' }
+    ]
+  }, {
     id: 'leaf-flower', band: 'eyfs', name: 'A leaf and a flower',
     line: 'Find the leaf and the flower.', skill: 'Recognising plant parts',
     branch: 'aet-learn', noJump: true, gateNeed: 9,
@@ -27,15 +36,6 @@ const FirstLook = (() => {
       { note: 'Find the beak, wing and feet' },
       { note: 'Match each part to its action' },
       { note: 'Compare feet and beaks on different birds' }
-    ]
-  }, {
-    id: 'new-leaf', band: 'eyfs', name: 'A new leaf',
-    line: 'Two visits to one plant', skill: 'Comparing plant growth',
-    branch: 'aet-learn', noJump: true, gateNeed: 9,
-    steps: [
-      { note: 'Water the seed and watch the shoot grow' },
-      { note: 'Find the root, shoot and leaves' },
-      { note: 'Order the changes in a growing plant' }
     ]
   }, {
     id: 'apple-branch', band: 'eyfs', name: 'From flower to seed',

@@ -12,7 +12,17 @@ function Reception({
 }) {
   const $ = id => document.getElementById(id);
   const world = Garden.create(stage),
-    player = LessonPlayer.create(world, strip, guard);
+    player = LessonPlayer.create(world, strip, guard),
+    board = Board.create({
+      world,
+      strip,
+      guard,
+      player,
+      colours: {
+        curtain: '#42705c',
+        top: '#f3dfb6'
+      }
+    });
   const stages = here && program.open(here),
     params = new URLSearchParams(location.search);
   const plants = here === 'plants';
@@ -66,7 +76,7 @@ function Reception({
   function reset(name) {
     phase = name;
     current = null;
-    player.stop();
+    board.stop();
     world.clear();
     $('room').dataset.screen = name;
     $('line').textContent = '';
@@ -84,13 +94,23 @@ function Reception({
   function start() {
     reset('cover');
     $('line').textContent = stages[ladder.stage - 1].name;
-    world.look('garden', plants ? 'flowering' : !state.planted ? 'garden' : ladder.stage === 1 ? 'climbing' :
-      'flowering');
-    lead('Start', () => {
+    cover();
+    const go = () => {
       program.arrive(here);
-      if (!plants && (!state.planted || params.has('opening'))) opening();
-      else next()
-    });
+      next();
+    };
+    // He pressed Next in the topic before this one: carry straight on.
+    if (params.has('go')) {
+      history.replaceState(null, '', '?ch=' + here);
+      go();
+    } else lead('Start', go);
+  }
+
+  // The garden as he has grown it so far.
+  async function cover() {
+    const first = !plants && ladder.stage === 1;
+    await world.look('garden', first ? 'garden' : 'flowering', 0);
+    if (phase === 'cover' && first && state.seen.includes(1)) Lessons.board['new-leaf'].cover(world);
   }
 
   function free(q, setup) {
@@ -98,26 +118,36 @@ function Reception({
       ...q
     }, setup, resolve));
   }
-  async function opening() {
-    reset('opening');
-    if (!await player.scene(Lessons.opening.slice(0, 3))) return;
-    await free(Lessons.planting, Lessons.plantTask);
-    await free(Lessons.watering, Lessons.plantTask);
-    if (!await player.scene(Lessons.opening.slice(3))) return;
-    state.planted = true;
-    save();
-    program.save({
-      garden: Math.max(0, program.program().garden || 0)
+  // A lesson on the board: Ollie shows it, then he does the same thing himself, then the questions.
+  function boardStory(n, replay) {
+    const lesson = Lessons.board[stageId(n)],
+      done = state.seen.includes(n);
+    clearInterval(Lessons.idle);
+    board.show(lesson, {
+      again: done,
+      async yours() {
+        if (replay && state.pending) return ask();
+        for (const task of lesson.yours) await new Promise(resolve => board.question(task, {
+          free: true,
+          done: resolve
+        }));
+        if (!done) state.seen.push(n);
+        ladder.shown({
+          stage: n,
+          card: 'new'
+        });
+        state.history = [];
+        save();
+        next(true);
+      }
     });
-    params.delete('opening');
-    history.replaceState(null, '', '?ch=' + here);
-    lead('Carry on', () => next());
   }
   async function story(n, replay = false) {
+    if (Lessons.board[stageId(n)]) return boardStory(n, replay);
     reset('scene');
     const lesson = Lessons.lessons[stageId(n)];
 
-    await world.look('garden', !plants && n === 1 ? 'climbing' : 'flowering');
+    await world.look('garden', stageId(n) === 'leaf-flower' ? 'climbing' : 'flowering');
     if (!await player.scene(lesson.beats)) return;
     await free(lesson.turn, lesson.setup);
     if (!state.seen.includes(n)) state.seen.push(n);
@@ -147,8 +177,15 @@ function Reception({
     $('line').textContent = line;
     speak(line);
     player.key('🏠 Home', () => location.assign('../index.html'));
-    lead('Next', () => completed ? open('') : next());
-    if (completed) {
+    // One press and the next lesson begins.
+    lead('Next', () => {
+      const to = finished && program.next()?.ch;
+      if (to && to !== here) location.assign('?ch=' + to + '&go=1');
+      else next();
+    });
+    const lesson = Lessons.board[stageId(completed || ladder.stage)];
+    if (lesson?.cover) world.look('garden', 'garden', 0).then(() => phase === 'cover' && lesson.cover(world));
+    else if (completed) {
       if (plants) PlantBook.home(world, program.program());
       else Lessons.home(world, completed);
     }
@@ -172,7 +209,7 @@ function Reception({
       });
       if (plants && n === 8) await PlantBook.finale(world, player, program.program());
       else if (!plants && n === 6) await Lessons.finale(world, player);
-      else {
+      else if (!Lessons.board[stageId(n)]) {
         world.clear();
         await world.look('garden', 'flowering')
       }
@@ -238,7 +275,7 @@ function Reception({
       {
         plan
       } = q,
-      lesson = Lessons.lessons[stageId(plan.stage)];
+      lesson = Lessons.board[stageId(plan.stage)] || Lessons.lessons[stageId(plan.stage)];
     if (q.arrival && !state.met.includes(q.arrival)) {
       world.clear();
       if (!await player.scene(Lessons.arrivals[q.arrival])) return;
@@ -292,12 +329,18 @@ function Reception({
       }
       save();
     };
-    player.question(q, lesson.setup, () => next(), () => story(plan.stage, true));
+    if (Lessons.board[stageId(plan.stage)]) {
+      board.lesson = lesson;
+      board.question(q, {
+        done: () => next(),
+        again: () => story(plan.stage, true)
+      });
+    } else player.question(q, lesson.setup, () => next(), () => story(plan.stage, true));
   }
 
   function change(fn) {
     adults.close();
-    player.stop();
+    board.stop();
     delete state.pending;
     delete state.newStage;
     state.turns = 0;
@@ -414,7 +457,6 @@ function Reception({
   $('hear').onclick = () => speak($('line').textContent);
   $('gpBtn').onclick = panel;
   $('visitorMode').hidden = $('quietAnimals').hidden = true;
-  $('opening').onclick = () => location.assign('?ch=first-look&opening=1');
   $('go').onclick = () => move(+$('jump').value);
   $('show').onclick = () => {
     adults.close();
@@ -436,11 +478,12 @@ function Reception({
     else $('reset').textContent = 'Tap again to start over'
   };
   soundLabels();
-  Feel.keys('.pp-key,.targets button,#hear');
+  Feel.keys('.pp-key,.thing,.targets button,#hear');
   window.LivingThingsGame = {
     ladder,
     route,
     program,
+    board,
     get phase() {
       return phase
     },
@@ -451,8 +494,8 @@ function Reception({
       return current
     }
   };
-  if (blocked() || asked && !here) return open('');
-  if (!here) return home();
+  if (asked && (!here || blocked())) return open('');
+  if (!here || blocked()) return home();
   if (+params.get('move') > 0 && +params.get('move') <= stages.length) {
     history.replaceState(null, '', '?ch=' + here);
     return move(+params.get('move'));
