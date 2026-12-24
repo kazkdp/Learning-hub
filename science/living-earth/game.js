@@ -2,11 +2,23 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const main = document.querySelector('main');
+  const { program, here } = Topics;
+  if (!here) return home();
+  // Once a day, three questions from the other topics come first.
+  const recall = program.remember(here).map(x => ({ remember:x, review:true, step:1 }));
+  // What he has met (pictures, gardens, the last questions) belongs to all the topics, so it is kept with the program.
+  Weather.keep.load(program.program().kept || {});
+  const stages = program.open(here);
   const ladder = Ladder.create({
-    stages: Weather.stages, keep: Weather.keep,
-    words: { item:'question', items:'questions', expert:'Living Earth expert' }
+    stages, storage: program.storage(here), rules: { warmups:recall.length ? 0 : 2 },
+    keep: { save() { program.save({ kept:Weather.keep.save() }); return {}; } },
+    words: { item:'question', items:'questions', expert:Topics.title(here) + ' expert' }
   });
-  window.livingEarthGame = { ladder };
+  window.livingEarthGame = { ladder, recall };
+  // The lesson a plan is about: the ladder counts the stages of this topic, the lessons have their own numbers.
+  const stageOf = plan => plan.remember ? Topics.stage(plan.remember) : ladder.S(plan.stage);
+  const label = plan => plan.remember ? 'Remember: ' + Topics.title(plan.remember.ch)
+    : Topics.title(here) + ': ' + ladder.S(plan.stage || ladder.stage).name;
   const guard = Guard.create({ onCalmReset: cue => guard.showCalmBanner(cue.message, cue.pauseMs) });
   const show = Turn.show({ curtain:'#6096b8', top:'#fae8c7' });
   const warmups = [];
@@ -57,25 +69,31 @@
   }
   function start() {
     Earth.cover();
-    card(Earth.tray('sun') + '<h2>Living Earth</h2><button class="pp-key is-lead" id="start">Start</button>');
-    $('start').onclick = next;
+    card(picture(here) + `<h2>${Topics.title(here)}</h2><button class="pp-key is-lead" id="start">Start</button>`);
+    $('start').onclick = () => { program.arrive(here); next(); };
   }
   function next() {
-    present(warmups.shift() || ladder.next());
+    present(recall.shift() || warmups.shift() || ladder.next());
   }
   function present(plan, fixed = false) {
     clear();
-    $('stageLine').textContent = ladder.label();
+    $('stageLine').textContent = label(plan);
     if (plan.card === 'end' || plan.card === 'expert') {
       const end = plan.card === 'end';
       if (end) Stars.done({ kind:'sitting', fullSitting:true, quiet:true });
-      const title = end ? 'That’s ' + ladder.sitting() + ' questions! 🎉' : 'Living Earth expert! 🏆';
-      card(`<h2>${title}</h2><p>Shall we keep going?</p>
+      const all = !end && program.allDone(), to = !end && program.onward(here);
+      const title = end ? 'That’s ' + ladder.sitting() + ' questions! 🎉' : all ? 'Living Earth expert! 🏆' : 'You finished this part! 🏆';
+      card(`<h2>${title}</h2>${to ? '<p>Next: ' + Topics.title(to.ch) + '.</p>' : ''}<p>Shall we keep going?</p>
         <button class="pp-key" id="home">🏠 Home</button><button class="pp-key is-lead" id="next">Next</button>`);
       $('home').onclick = () => location.href = '../index.html';
-      $('next').onclick = () => { if (end) { ladder.newSitting(); Hands.newSitting(); } next(); };
+      $('next').onclick = () => {
+        const to = program.onward(here);
+        if (to) return Topics.open(to.ch);
+        if (end) { ladder.newSitting(); Hands.newSitting(); }
+        next();
+      };
       if (end) Field.offers($('card'), ladder, openGame, true);
-      else {
+      else if (all) {
         const game=Field.games.find(g=>g.id==='whole-world');
         const button=document.createElement('button');
         button.className='pp-key';button.textContent=game.name;
@@ -166,13 +184,13 @@
   async function demonstrate(plan) {
     clear();
     const token = round;
-    const n = plan.stage, stage = ladder.S(n);
+    const stage = stageOf(plan), n = stage.n;
     const q = Weather.question({ stage:n, step:0 }, false, true);
     if(n>=42)Field.view(q,true);
     const again = plan.card === 'again';
     if (!again) {
       card(`<h2>✨ New kind of puzzle!</h2><strong>${stage.name}</strong><p>${stage.line}</p>
-        <p>Stage ${n} of ${ladder.top}. Watch me do the first one.</p>`);
+        <p>Watch me do the first one.</p>`);
       await say(stage.line, 3400);
       if (token !== round) return;
     }
@@ -194,7 +212,8 @@
 
   async function play(plan, example = false, fixed = false) {
     const token = round;
-    const q = Weather.question(plan, fixed, example);
+    const { steps, n } = stageOf(plan);
+    const q = Weather.question({ stage:n, step:Math.min(plan.step || 0, steps.length - 1) }, fixed, example);
     Motion.loadStage(q.stage);
     if (q.stage>12) await Worlds.travel(q,Field.view(q),null,say);
     else await Motion.travel(q.stage<=3?q:Seasons.plan(q));
@@ -339,17 +358,25 @@
     if (q.example) return;
     Water.remember(item,right);
     Hands.scored();
-    const stage = ladder.S(plan.stage);
+    const stage = stageOf(plan);
     const meta = { stageId:stage.id, band:stage.band, step:q.step, prompt:q.line,
       support:item.prompted ? 'prompted' : 'none', ms:g.ms, impulsive:g.impulsive, hints:g.hints };
     const skill = stage.skills?.[q.kind] || stage.skill;
-    const final=plan.stage===63&&!ladder.state.expert&&right;
+    if (plan.remember) {
+      // The other topic's own record: its ladder is not running.
+      delete meta.stageId;
+      if (right) { if (!Stars.win(skill,q.id,{ ...meta, mode:'review' })) dailyNotice(); }
+      if (!g.impulsive && (!right || meta.support==='none')) program.remembered(plan.remember,right);
+      return;
+    }
+    // The very last lesson of the whole app plays the ending before its star.
+    const final=right&&!ladder.state.expert&&Topics.last(here);
     const award=()=>{ if (!Stars.win(skill,q.id,meta)) dailyNotice(); };
     if(!right)Stars.miss(skill,q.id,meta);
     else if(!final)award();
     ladder.result(plan,right,meta);
     if(final){
-      if(ladder.state.expert)item.ending=award;
+      if(ladder.state.expert&&program.allDone())item.ending=award;
       else award();
     }
   }
@@ -438,7 +465,7 @@
       item.ending=null;
       return Ending.play(say).then(()=>{award();if(current===item)next();});
     }
-    const movement=Hands.due(item);
+    const movement=!item.plan.remember&&Hands.due(item);
     if (movement) return Hands.run(movement,item,{say,wait,feedback,finish});
     finish(item);
   }
@@ -446,7 +473,7 @@
     const tree=item.q.example && Dress.lesson(item.q.stage);
     if (tree) {
       // Keep the original plan until the child has finished the guided tree.
-      return openGame({id:'dress',stage:item.q.stage,name:ladder.label(),start:()=>tree},()=>advance(item));
+      return openGame({id:'dress',stage:item.q.stage,name:label(item.plan),start:()=>tree},()=>advance(item));
     }
     advance(item);
   }
@@ -517,7 +544,20 @@
   // Leaving in the middle of a new puzzle's scene must not skip it next time.
   const peek = ladder.state.chal;
   if (peek && !peek.ok) peek.demo = false;
-  $('stageLine').textContent = ladder.label();
-  if (ladder.state.seen.length) next();
-  else start();
+  $('stageLine').textContent = label({});
+  start();
+  function picture(id) { return '<span class="token">' + Earth.img(Topics.icon(id)) + '</span>'; }
+
+  // The front page: one big "Carry on", and nothing else for the child to choose.
+  function home() {
+    const go = program.next();
+    main.classList.add('is-home');
+    Earth.cover();
+    $('cover').hidden = false;
+    $('card').innerHTML = (go ? picture(go.ch) : '') + '<h2>Living Earth</h2>' + (go
+      ? `<p>${Topics.title(go.ch)}</p><button class="pp-key is-lead" id="start">${program.begun() ? 'Carry on' : 'Start'}</button>`
+      : '<p>All the topics are hidden just now.</p>');
+    if (go) $('start').onclick = () => Topics.open(go.ch);
+    setupPanel({ voiceOn:() => Kit.setting('readAloud') !== false });
+  }
 })();

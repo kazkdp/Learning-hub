@@ -158,7 +158,9 @@
        year, at most BLOCK more than when he came to it; and never a game that is still waiting for another chapter. */
     function openStages(chapters, settings, ch, shown) {
       const mine = (settings && settings[SETTING]) || {}, floor = floorOf(mine.startAt), L = chapters[ch].STAGES, d = savedOf(settings, ch);
-      const year = openYear(chapters, settings, ch, shown), n = openCount(L, d, year, floor), at = stageAt(L, d, floor);
+      const at = stageAt(L, d, floor);
+      let n = openCount(L, d, openYear(chapters, settings, ch, shown), floor);
+      if (mine.topic === ch && !(d && d.expert)) n = Math.max(n, L.filter((s) => yearOf(s) <= Math.min(TOP_YEAR, Number(mine.topicYear) || 0)).length);   // a grown-up chose it, ahead of the others
       if (at >= n || (d && d.expert)) return n;
       const others = mine.topic !== ch && ORDER.some((k) => {
         if (k === ch || !chapters[k] || (shown && !shown(k))) return false;

@@ -63,6 +63,14 @@ main { height:calc(100dvh - var(--bar-h,64px)); padding:clamp(12px,2.6vh,34px) 2
 .turn-on .turn-beads { gap:clamp(5px,1vw,12px) }
 .turn-on .turn-beads b { width:clamp(12px,2vmin,22px); height:auto; aspect-ratio:1 }
 #cover { position:fixed; inset:var(--bar-h,64px) 0 0; display:grid; place-items:center; background:rgb(245 244 236 / .86); z-index:100; padding:14px }
+/* The front page: the world in the middle, with one card on it. */
+main.is-home #page { grid-template:1fr / 1fr }
+main.is-home #frame { grid-area:1/1; place-self:center }
+main.is-home ~ #cover { background:rgb(245 244 236 / .3) }
+/* The grown-ups' list of topics */
+#topicList { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:0 8px }
+#panel #topicList .pp-key { font-size:17px }
+#panel h3 { margin:22px 0 4px }
 #card { max-width:min(570px,100%); text-align:center; font-size:clamp(18px,2vw,24px); line-height:1.4; overflow:auto; max-height:100% }
 #card h2 { margin:4px 0 12px; font-size:1.42em }
 #card p { margin:10px 0 }
