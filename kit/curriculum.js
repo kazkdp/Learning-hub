@@ -216,6 +216,7 @@
     'DfE-Y3-S-Skel': { code: 'DfE-Y3-S-Skel', framework: 'DfE NC',  band: 'y3',     title: 'Animals including humans: identify that humans and some other animals have skeletons and muscles for support, protection and movement' },
     'KS3-S-Skel':   { code: 'KS3-S-Skel',   framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: the structure and functions of the human skeleton: support, protection, movement and making blood cells' },
     'KS3-S-Muscle': { code: 'KS3-S-Muscle', framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: biomechanics, the function of muscles and examples of antagonistic muscles, and measuring the force muscles exert' },
+    'DfE-Y2-S-Living': { code: 'DfE-Y2-S-Living', framework: 'DfE NC', band: 'y2', title: 'Living things and their habitats: explore and compare the differences between things that are living, dead, and things that have never been alive' },
     'DfE-Y2-S-Needs': { code: 'DfE-Y2-S-Needs', framework: 'DfE NC',  band: 'y2',     title: 'Animals including humans: find out about and describe the basic needs of animals, including humans, for survival (water, food and air)' },
     'DfE-Y6-S-Circ': { code: 'DfE-Y6-S-Circ', framework: 'DfE NC',    band: 'y6',     title: 'Animals including humans: identify and name the main parts of the human circulatory system, and describe the functions of the heart, blood vessels and blood; describe how nutrients and water are transported within the body' },
     'KS3-S-Gas':    { code: 'KS3-S-Gas',    framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: the structure and functions of the gas exchange system, the mechanism of breathing (a pressure model), and the impact of exercise and asthma' },
@@ -1418,15 +1419,16 @@
       title: 'Living Things: Plants', emoji: '🌱', section: 'Science', pathway: 'science', kind: 'ladder',
       stageSource: 'science/living-things/ch-plants.js', href: 'science/living-things.html?ch=plants',
       appOf: 'science/living-things.html', range: ['y1', 'y1'], ukCode: 'DfE-Y1-S-Plants',
-      aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Name wild and garden plants, recognise plant parts and compare trees through the year.',
+      aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Name wild and garden plants, open the soil and a fruit, follow trees through a year and sort living things.',
       stages: [
         { id: 'wild-flowers', name: 'Wild flowers nearby', skill: 'Naming wild flowers', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-comm', 'aet-learn'], homeTip: 'Spot a wild flower in a familiar photo.' },
-        { id: 'garden-flowers', name: 'Flowers people grow', skill: 'Garden flowers', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-comm', 'aet-learn'], homeTip: 'Find a tulip in a garden leaflet.' },
+        { id: 'garden-flowers', name: 'Flowers people grow', skill: 'Garden flowers', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look for a rose or a sunflower in a garden or a shop.' },
         { id: 'tree-names', name: 'Names of trees', skill: 'Naming trees', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-comm', 'aet-learn'], homeTip: 'Compare an oak leaf and a holly leaf in a book.' },
         { id: 'roots-stems', name: 'Roots and stems', skill: 'Plant parts', band: 'y1', ukCode: 'DfE-Y1-S-PlantParts', aet: ['aet-comm', 'aet-learn'], homeTip: 'Trace the stem and roots in a picture.' },
         { id: 'plant-tree', name: 'Flowers, leaves and trunks', skill: 'Comparing plants', band: 'y1', ukCode: 'DfE-Y1-S-PlantParts', aet: ['aet-flex', 'aet-learn'], homeTip: 'Find blossom on a tree.' },
         { id: 'food-parts', name: 'Fruit, seeds and parts we eat', skill: 'Edible plant parts', band: 'y1', ukCode: 'DfE-Y1-S-PlantParts', aet: ['aet-comm', 'aet-learn'], homeTip: 'Find seeds in a cut tomato with a grown-up.' },
-        { id: 'tree-year', name: 'Trees through the year', skill: 'Deciduous and evergreen trees', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-flex', 'aet-learn'], homeTip: 'Compare two pictures of the same tree in summer and winter.' }
+        { id: 'tree-year', name: 'Trees through the year', skill: 'Deciduous and evergreen trees', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-flex', 'aet-learn'], homeTip: 'Compare two pictures of the same tree in summer and winter.' },
+        { id: 'living-or-not', name: 'Living or not living', skill: 'Living and not living', band: 'y1', ukCode: 'DfE-Y2-S-Living', aet: ['aet-flex', 'aet-learn'], homeTip: 'Sort a few things at home: a plant, a spoon, a pet, a toy. Which ones grow?' }
       ]
     },
     'science/living-things/animals.html': {
@@ -3303,7 +3305,7 @@
   }
 
   var api = {
-    version: 55,
+    version: 56,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

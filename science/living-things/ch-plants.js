@@ -3,66 +3,75 @@ const Plants = (() => {
   'use strict';
   const STAGES = [{
     id: 'wild-flowers', band: 'y1', ref: '7', name: 'Wild flowers nearby',
-    line: 'Open the flowers', skill: 'Naming wild flowers',
+    line: 'Pull the Sun up', skill: 'Naming wild flowers',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Meet the daisy and dandelion' },
-      { note: 'Recognise them in grass' },
-      { note: 'Compare a buttercup with two other wild flowers' }
+      { note: 'Meet the daisy and the dandelion' },
+      { note: 'Dandelion seeds and leaves' },
+      { note: 'Meet the buttercup' }
     ]
   }, {
     id: 'garden-flowers', band: 'y1', ref: '8', name: 'Flowers people grow',
-    line: 'Fit a flower to its plant', skill: 'Garden flowers',
+    line: 'Open the greenhouse', skill: 'Garden flowers',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Distinguish a tulip from a sunflower' },
-      { note: 'Fit a flower in a pot' },
-      { note: 'Find a rose, tulip or sunflower in a bed' }
+      { note: 'Meet lavender and plant it' },
+      { note: 'Meet the rose' },
+      { note: 'What people plant and what grows by itself' }
     ]
   }, {
     id: 'tree-names', band: 'y1', ref: '9', name: 'Names of trees',
-    line: 'Match leaves to branches', skill: 'Naming trees',
+    line: 'Look behind the leaves', skill: 'Naming trees',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Match an oak or horse chestnut leaf' },
-      { note: 'Name a tree from a leaf' },
-      { note: 'Identify holly and compare branches without fruit' }
+      { note: 'Oak and horse chestnut leaves' },
+      { note: 'Acorns and conkers' },
+      { note: 'Meet the holly' }
     ]
   }, {
     id: 'roots-stems', band: 'y1', ref: '10', name: 'Roots and stems',
-    line: 'Open a window in the soil', skill: 'Plant parts',
+    line: 'Open the soil', skill: 'Plant parts',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Find the roots of a bean plant' },
-      { note: 'Trace roots and stem on a sunflower' },
-      { note: 'Find both parts on another plant' }
+      { note: 'Roots and stem of a sunflower' },
+      { note: 'Dandelion root and bean stem' },
+      { note: 'Meet the poppy' }
     ]
   }, {
     id: 'plant-tree', band: 'y1', ref: '11', name: 'Flowers, leaves and trunks',
-    line: 'Follow a stem up a plant', skill: 'Comparing plants',
+    line: 'Climb a tree with the snail', skill: 'Comparing plants',
     branch: 'aet-flex', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Find a flower and leaf on a strawberry plant' },
-      { note: 'Find blossom on a tree' },
+      { note: 'Trunk and branches' },
+      { note: 'Tree roots and blossom' },
       { note: 'Compare a stem and a trunk' }
     ]
   }, {
     id: 'food-parts', band: 'y1', ref: '11b', name: 'Fruit, seeds and parts we eat',
-    line: 'Open a fruit', skill: 'Edible plant parts',
+    line: 'Open a tomato', skill: 'Edible plant parts',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Find seeds in a tomato' },
-      { note: 'Find seeds in a pea pod' },
-      { note: 'Match a food to its plant part' }
+      { note: 'Seeds inside a tomato' },
+      { note: 'Peas in a pod' },
+      { note: 'Roots and leaves we eat' }
     ]
   }, {
     id: 'tree-year', band: 'y1', ref: '12', name: 'Trees through the year',
-    line: 'Turn summer into winter', skill: 'Deciduous and evergreen trees',
+    line: 'Turn the wheel of the year', skill: 'Deciduous and evergreen trees',
     branch: 'aet-flex', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Compare dates for an oak' },
-      { note: 'Find the tree that kept leaves' },
-      { note: 'Compare birch and Scots pine' }
+      { note: 'An oak through one year' },
+      { note: 'A tree that stays green' },
+      { note: 'Evergreen and deciduous trees' }
+    ]
+  }, {
+    id: 'living-or-not', band: 'y1', ref: '12b', name: 'Living or not living',
+    line: 'Sort living things', skill: 'Living and not living',
+    branch: 'aet-flex', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'A plant grows and a stone does not' },
+      { note: 'A still snail and a toy car' },
+      { note: 'Sort living and not living things' }
     ]
   }];
   return { title: 'Plants', STAGES };
