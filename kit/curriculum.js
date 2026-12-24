@@ -199,6 +199,7 @@
     'DfE-S-Space':  { code: 'DfE-S-Space',  framework: 'DfE NC',      band: 'y3',     title: 'Earth & Space: name and order the Sun, Moon and 8 planets and identify key features' },
     'DfE-S-Hab':    { code: 'DfE-S-Hab',    framework: 'DfE NC',      band: 'y4',     title: 'Living Things & Habitats: identify UK/world habitats, adaptations and simple food chains' },
     'EYFS-S-Body':  { code: 'EYFS-S-Body',  framework: 'DfE EYFS',    band: 'eyfs',   title: 'Understanding the World / Physical Development: name the main parts of the body and face' },
+    'EYFS-S-Nature': { code: 'EYFS-S-Nature', framework: 'DfE EYFS', band: 'eyfs', title: 'The Natural World: explore the natural world around them, making observations and drawing pictures of animals and plants' },
     'EYFS-S-Seasons': { code: 'EYFS-S-Seasons', framework: 'DfE EYFS', band: 'eyfs', title: 'The Natural World: understand important processes and changes in the natural world, including the seasons and changing states of matter' },
     'DfE-Y1-S-Seasons': { code: 'DfE-Y1-S-Seasons', framework: 'DfE NC', band: 'y1', title: 'Seasonal changes: observe changes across the four seasons; observe and describe weather associated with the seasons and how day length varies' },
     'DfE-Y1-S-Body': { code: 'DfE-Y1-S-Body', framework: 'DfE NC',    band: 'y1',     title: 'Animals including humans: identify, name, draw and label the basic parts of the human body' },
@@ -315,6 +316,7 @@
       goal: 'Everyday observations & habitats through Working Scientifically to KS3 Science',
       chapters: [
         { activity: 'science/planets.html',  title: 'Solar System Explorer',    range: ['eyfs', 'y3'], live: true },
+        { activity: 'science/living-things.html', title: 'Living Things', range: ['eyfs', 'eyfs'], live: true },
         { activity: 'science/habitats.html', title: 'Living Things & Habitats', range: ['eyfs', 'y4'], live: true },
         { activity: 'science/human-body/outside.html', title: 'My Body: the outside of my body', range: ['eyfs', 'y2'], live: true },
         { activity: 'science/human-body/teeth.html', title: 'My Body: my teeth', range: ['y1', 'y4'], live: true },
@@ -1235,6 +1237,21 @@
       ]
     },
 
+    'science/living-things.html': {
+      title: 'Living Things', emoji: '🌱', section: 'Science', pathway: 'science', kind: 'program',
+      range: ['eyfs', 'eyfs'], ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'],
+      summary: 'Explore a plant with a magnifier and compare different leaves and flowers.',
+      homeTip: 'Find a plant in a book. Point to a leaf and a flower.'
+    },
+    'science/living-things/first-look.html': {
+      title: 'Living Things: First look', emoji: '🌱', section: 'Science', pathway: 'science', kind: 'ladder',
+      stageSource: 'science/living-things/ch-first-look.js', href: 'science/living-things.html?ch=first-look',
+      appOf: 'science/living-things.html', range: ['eyfs', 'eyfs'], ukCode: 'EYFS-S-Nature',
+      aet: ['aet-learn', 'aet-comm'], summary: 'Recognise a leaf and a flower on different plants.',
+      stages: [
+        { id: 'leaf-flower', name: 'A leaf and a flower', skill: 'Recognising plant parts', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'], homeTip: 'Look at a plant together. Point to a leaf and a flower or draw one detail.' }
+      ]
+    },
     'science/habitats.html': {
       title: 'Living Things & Habitats',
       emoji: '🌿',
@@ -3094,7 +3111,7 @@
   }
 
   var api = {
-    version: 47,
+    version: 50,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
