@@ -95,6 +95,17 @@
       "cloth": "sage",
       "cover": "books/the-three-little-pigs/cover.webp",
       "book": "books/the-three-little-pigs/book.json"
+    },
+    {
+      "id": "oddle",
+      "title": "Oddle",
+      "band": "eyfs",
+      "pageCount": 10,
+      "topic": "Strange and funny",
+      "cloth": "sage",
+      "series": "Oddle",
+      "cover": "books/oddle/cover.webp",
+      "book": "books/oddle/book.json"
     }
   ]
 }
