@@ -227,7 +227,7 @@
       return PZ.opts.map((o, i) => {
         const m = V.marks['opt' + i] || '';
         const off = V.solved || V.revealed || m === 'gone' ? ' disabled' : '';
-        return `<button type="button" class="opt k-${SC.optionKind(o)} ${m}" data-act="opt" data-i="${i}" aria-label="${esc(o.say || o.text || A.name(o.tok) || 'answer')}"${lock}${off && !m.includes('right') ? off : ''}>${SC.option(o, piece)}</button>`;
+        return `<button type="button" class="opt k-${SC.optionKind(o)} ${m}" data-act="opt" data-i="${i}" aria-label="${esc(o.say || o.text || A.name(o.tok) || 'answer')}"${lock}${off && !m.includes('right') ? off : ''}>${SC.option(o, PZ.opts)}</button>`;
       }).join('');
     }
     if (PZ.mech === 'fill' || PZ.mech === 'build') {
@@ -251,7 +251,7 @@
     if (screenNow === 'map') label = session && !session.done && session.count ? 'Carry on' : (P.rounds ? 'Keep going' : 'Let’s go');
     else if (screenNow === 'card') label = cardLabel;
     else if (V && V.demo) label = '';
-    else if (V && V.solved) label = 'Next';
+    else if (screenNow === 'play' && V && V.solved) label = 'Next';
     main.hidden = !label;
     main.innerHTML = `${esc(label)}${A.icon('next', 24, '#FFFFFF', 3)}`;
     const canHint = screenNow === 'play' && V && !V.locked && !V.solved && !V.revealed && V.hints < PZ.hints.length;
@@ -530,7 +530,7 @@
     if (PZ.mech === 'choose') {
       const i = PZ.opts.findIndex(o => o.right);
       const to = PZ.target && $(`#scene [data-id="${PZ.target}"]`) ? `#scene [data-id="${PZ.target}"]` : null;
-      s.push({ from: `#answers [data-i="${i}"]`, carry: to ? SC.option(PZ.opts[i], piece) : null, to, apply: () => { V.marks['opt' + i] = 'right'; V.solved = true; } });
+      s.push({ from: `#answers [data-i="${i}"]`, carry: to ? SC.option(PZ.opts[i], PZ.opts) : null, to, apply: () => { V.marks['opt' + i] = 'right'; V.solved = true; } });
     } else if (PZ.mech === 'fill') {
       PZ.slots.forEach((id, k) => {
         const want = findCell(id).tok, pi = PZ.palette.findIndex(t => A.key(t) === A.key(want));
@@ -699,7 +699,7 @@
       cardLabel = '';   // Home and Next are on the card
       sound('level');
       h = `<div class="card-in"><div class="sum-star">${A.starIcon(110)}</div>` +
-        `<p class="card-kicker">You finished all ${TOP} stages</p><h2>Pattern Expert</h2><p class="card-text">You can spot patterns in lines, circles, tiles, numbers, mirrors and machines. Shall we keep going?</p><div class="sum-btns"><a class="tool" href="../index.html">🏠 Home</a><button type="button" class="tool check" id="card-next">Next${A.icon('next', 24, '#FFFFFF', 3)}</button></div></div>`;
+        `<p class="card-kicker">You finished all ${TOP} stages</p><h2>Pattern Expert</h2><p class="card-text">You can spot patterns in lines, circles, tiles, numbers, mirrors and machines. Shall we keep going?</p><div class="sum-btns"><a class="tool" href="../index.html">${A.icon('home', 22)}Home</a><button type="button" class="tool check" id="card-next">Next${A.icon('next', 24, '#FFFFFF', 3)}</button></div></div>`;
       setMsg('You are a Pattern Expert!', 'good');
     }
     $('#card').innerHTML = h;
@@ -745,7 +745,7 @@
     $('#summary').innerHTML = `<div class="sum-in"><div class="sum-star">${A.starIcon(110)}</div>` +
       `<h2>That’s ${n} ${n === 1 ? 'puzzle' : 'puzzles'}!</h2><p class="sum-sub">Shall we keep going?</p>` +
       `<p class="sum-where">${esc(ladder.label())}</p>` +
-      `<div class="sum-btns"><a class="tool" href="../index.html">🏠 Home</a><button type="button" class="tool check" id="sum-next">Next${A.icon('next', 24, '#FFFFFF', 3)}</button></div></div>`;
+      `<div class="sum-btns"><a class="tool" href="../index.html">${A.icon('home', 22)}Home</a><button type="button" class="tool check" id="sum-next">Next${A.icon('next', 24, '#FFFFFF', 3)}</button></div></div>`;
     $('#sum-next').addEventListener('click', onMain);
     setMsg('Well done!', 'good');
     drawTop(); drawButtons();

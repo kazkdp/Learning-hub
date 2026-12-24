@@ -81,18 +81,18 @@
     const pt = (a, r = R) => [50 + r * Math.cos(a * Math.PI / 180), 50 + r * Math.sin(a * Math.PI / 180)];
     let svg = `<svg class="ring-svg" viewBox="0 0 100 100" aria-hidden="true">`;
     if (units) {
-      const L = sc.unit;
+      const L = sc.unit, guide = R - size * .5 - 1.2;
       for (let u = 0; u * L < cells.length; u++) {
         const a0 = -90 + u * L * step + 1.5, a1 = -90 + Math.min(cells.length, (u + 1) * L) * step - 1.5;
-        const [x0, y0] = pt(a0), [x1, y1] = pt(a1);
-        svg += `<path class="uarc" data-u="${u}" d="M${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}" stroke-width="${(size * 1.15).toFixed(2)}"/>`;
+        const [x0, y0] = pt(a0, guide), [x1, y1] = pt(a1, guide);
+        svg += `<path class="uarc" data-u="${u}" d="M${x0.toFixed(2)} ${y0.toFixed(2)}A${guide} ${guide} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}"/>`;
       }
     }
     svg += `<g fill="none">
       <circle cx="50" cy="50" r="38" stroke="#967357" stroke-width="1.2"/>
       <circle cx="50" cy="50" r="38" stroke="#cfab7e" stroke-width=".8"/>
       <circle cx="50" cy="50" r="38" stroke="#ffe5b6" stroke-width=".6" stroke-dasharray=".28 .8"/>
-      <path d="M50 26Q56 26 62 29.4M60.8 26.6L62.2 29.6L59.2 30.2" stroke="#886f54" stroke-width=".7" stroke-linecap="round"/>
+      <path d="M50 31Q56 31 61 35M60 32L61.3 35.2L58 35.6" stroke="#886f54" stroke-width=".7" stroke-linecap="round"/>
       <g transform="translate(50 12) scale(${Math.min(.2, 2.65 / n)})" stroke="#926c39" stroke-width="3">
         <circle cx="-17" r="6"/><circle cx="17" r="6"/>
         <rect x="-15" y="-9" width="30" height="19" rx="5" fill="#e1ac58"/>
@@ -167,7 +167,7 @@
       const x = b[0] * 10, y = (rows - 1 - b[1]) * 10, isNew = fresh.has(blocks[i].join(','));
       s += `<g class="blk${isNew ? ' nb' : ''}" transform="translate(${x + .4} ${y + .2})">
         <rect y=".8" width="9.2" height="9" rx="1" fill="#af8962"/>
-        <rect width="9.2" height="9" rx="1" fill="${isNew ? '#e16c51' : opts.highlight ? '#80a486' : face}" stroke="#fff7df" stroke-width=".35"/></g>`;
+        <rect width="9.2" height="9" rx="1" fill="${isNew ? '#f29573' : opts.highlight ? '#58836b' : face}" stroke="#fff7df" stroke-width=".35"/></g>`;
     });
     return s + '</svg>';
   }
@@ -281,16 +281,17 @@
     const sc = pz.scene;
     if (sc.build) {
       const want = new Set(pz.want);
-      let cells = '';
+      let cells = '', fold = '';
       sc.cells.forEach(c => {
         const on = c.on || V.sel.has(c.id) || (V.revealed && want.has(c.id));
         const ghost = !on && V.vis.has('ghost') && want.has(c.id);
         const live = c.tap && !V.solved && !V.revealed && !V.locked;
         const tag = live ? 'button' : 'div';
+        if (done(V)) fold += `<span class="mcell${on ? ' on' : ''}"></span>`;
         cells += `<${tag} class="mcell${on ? ' on' : ''}${c.on ? ' given' : ''}${ghost ? ' ghost' : ''}${c.tap ? ' open' : ''}${V.marks[c.id] ? ' ' + V.marks[c.id] : ''}" data-id="${c.id}"${live ? ' type="button" data-act="cell" aria-label="Square"' : ''}></${tag}>`;
       });
       const lines = (sc.axis === 'v' || sc.axis === 'both' ? `<span class="mline-v" style="left:50%"></span>` : '') + (sc.axis === 'h' || sc.axis === 'both' ? `<span class="mline-h" style="top:50%"></span>` : '');
-      return `<div class="gridw gk-mirror fold-${sc.axis}${done(V) ? ' folded' : ''}" style="--w:${sc.w};--h:${sc.h};--mc:${A.C[sc.col][1]};--md:${A.C[sc.col][2]}"><div class="grid">${cells}${lines}${done(V) ? '<div aria-hidden="true" class="fold-layer grid">' + cells.replace(/ data-id="[^"]+"/g, '') + '</div>' : ''}</div></div>`;
+      return `<div class="gridw gk-mirror fold-${sc.axis}${done(V) ? ' folded' : ''}" style="--w:${sc.w};--h:${sc.h};--mc:${A.C[sc.col][1]};--md:${A.C[sc.col][2]}"><div class="grid">${cells}${lines}${fold ? `<div aria-hidden="true" class="fold-layer grid">${fold}</div>` : ''}</div></div>`;
     }
     if (sc.side) {
       const ans = pz.opts.find(o => o.right);
@@ -302,15 +303,16 @@
   }
 
   /* ---------- the answer buttons ---------- */
-  function mini(toks, piece) { return `<span class="mini">${toks.map(t => `<span class="mc">${piece(t)}</span>`).join('')}</span>`; }
-  function option(o, piece = pc) {
-    if (o.tok) return piece(o.tok);
-    if (o.mini) return mini(o.mini, piece);
+  function mini(toks) { return `<span class="mini">${toks.map(t => `<span class="mc">${pc(t)}</span>`).join('')}</span>`; }
+  function option(o, choices = [o]) {
+    if (o.tok) return pc(o.tok);
+    if (o.mini) return mini(o.mini);
     if (o.row) return `<span class="mini tiles">${o.row.map(t => `<span class="mc">${pc(t)}</span>`).join('')}</span>`;
     if (o.block) return `<span class="mini quad">${o.block.map(t => `<span class="mc">${pc(t)}</span>`).join('')}</span>`;
     if (o.fig) {
-      const nb = norm(o.fig), rows = Math.max(...nb.map(b => b[1])) + 1, cols = Math.max(...nb.map(b => b[0])) + 1;
-      return `<span class="ofig" style="--u:min(clamp(12px, 3.4dvh, 30px), calc(var(--opt) * .8 / ${Math.max(rows, cols, 1)}))">${blocksSvg(o.fig, o.col || 'orange')}</span>`;
+      // All the answers use the same unit, so an extra block makes a taller tower.
+      const span = Math.max(...choices.flatMap(choice => norm(choice.fig).flat())) + 1;
+      return `<span class="ofig" style="--u:min(32px, calc(var(--opt) * .82 / ${span}))">${blocksSvg(o.fig, o.col || 'orange')}</span>`;
     }
     if (o.pic) return picSvg(o.pic) + (o.text && o.line ? `<span class="otext small">${esc(o.text)}</span>` : '');
     return `<span class="otext${o.letters ? ' letters' : ''}">${esc(o.text)}</span>`;

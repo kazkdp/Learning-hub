@@ -21,6 +21,10 @@
   function prepare(puzzle, view) {
     if (!active) return;
     const answers = $('#answers');
+    // The square input and output tickets keep their shape in the hand.
+    if (puzzle.scene.type === 'machine') {
+      for (const token of document.querySelectorAll('#play .p-num')) token.classList.add('machine-number');
+    }
     answers.dataset.count = (puzzle.palette || puzzle.opts || []).length;
     for (const button of answers.querySelectorAll('button')) button.classList.add('pp-card');
     // Only a puzzle with a physical destination accepts a drop. Comparisons,
