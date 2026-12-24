@@ -1,474 +1,340 @@
-# Living Things: Plants, Year 1 (lessons 7 to 12b)
+# Living Things: Plants, lessons 7 to 12b
 
-Written by Claude, 24 Dec 2026, for ChatGPT to paint, build and test. It replaces `YEAR-1.md` and every earlier script for the Plants chapter. `SCRIPT-RECEPTION.md` sections 2 (how we teach) and 5 (how every lesson runs) are the rules here too. Read them first: this file only says what is new.
+Written by Claude, 24 Dec 2026, for ChatGPT to build and test. It replaces the first version of this file, which was written before the board, Ollie's curtain and the tray existed. Read `HOW-TO-BUILD-A-LESSON.md` first. What the board has to learn is in `SCRIPT-RECEPTION.md` section 1; the tables work the same way as there.
 
-**The idea in one line:** he does more with his own hands. He pulls the Sun up, opens the greenhouse, lifts the soil, opens a tomato, turns the year and sorts things into trays.
+**Most pictures and the seven paper moves are already there** (`art/plants/`, `moves.js`), and they are good. The lessons around them are new. The old `plants/` lessons go.
 
-## 1. The job
+| Lesson | Stage id | The one question | New words | Later | Move |
+|---|---|---|---|---|---|
+| 7 Wild flowers nearby | `wild-flowers` | When do these flowers open? | daisy, dandelion | step 3: buttercup | `tab`, the Sun |
+| 8 Flowers people grow | `garden-flowers` | Who planted it? | greenhouse, lavender | step 2: rose | `doors` |
+| 9 Names of trees | `tree-names` | Which tree is it from? | oak, acorn | step 2: horse chestnut; step 3: holly | `swing` |
+| 10 Roots and stems | `roots-stems` | What holds a plant up, and what holds it down? | stem, roots | step 3: poppy | `flap` |
+| 11 Flowers, leaves and trunks | `plant-tree` | Is a tree a plant too? | trunk, branch | step 2: blossom | `path` |
+| 11b Fruit, seeds and parts we eat | `food-parts` | What is inside a fruit? | tomato, fruit | step 2: peas; step 3: carrot | `halves` |
+| 12 Trees through the year | `tree-year` | What happens to a tree in one year? | year | step 2: evergreen; step 3: deciduous | `wheel` |
+| 12b Living or not living | `living-or-not` | How do we know it is living? | living, not living | | he sorts |
 
-1. Build the paper moves (section 3) and the new kinds of question (section 4) as parts that any lesson can use.
-2. Build the eight lessons exactly as written.
-3. Use the same garden, the same lesson player and the same look as lessons 1 to 6. Those six lessons must keep working exactly as they do now.
-4. Put Plants on the route. The old Animals lessons stay hidden until they are written again: in `game.js` leave `animals` out of the chapters and the route order, and set `parked: 'y2'`. Keep `ch-animals.js`, because the curriculum file reads it.
-5. Tidy up. `reception.js` becomes the page for any chapter. Lessons are found by their stage id, not by a number. The two lists of Reception question ids inside `player.js` (`largeCards`, `tagPlaces`) become `large` and `tagAt` on the questions themselves.
-6. Then delete what nothing loads any more: `workshop.js`, `year-one.js`, `year-one.css`, `field-art.js`, `YEAR-1.md`, `check-year-one.mjs`, and the old pictures in `art/` that no page or script uses.
+## 1. Rules for these lessons
 
-`ch-plants.js` is already up to date, with the new stage `living-or-not`. Don't change its ids or names.
+- **New for `board.js`:** `turn`, the wheel. He turns it (drag, tap or keys), and then puts a tag on or taps the tree he sees. Turning is never a mistake. Two trees on one wheel are always at the same time of the year.
+- **One new paper move in a lesson,** and Ollie shows it first. A move that has come back is used without a new explanation.
+- **Trays for sorting** (`tray`, `tray2`) stand in the picture as two places. Each has a small picture sign and a word that can be heard. A thing that lands does something true: the tomato opens, the oak loses its leaves, the snail comes out.
+- **Views:** `lawn`, `house`, `patch`, `wood`, `veg` and `pots` are paintings that exist. The camera goes there from the garden, or the page turns, and comes back at the end. Each of these is over 330 KB: only one of them in a lesson, plus the garden.
+- Days, months and seasons are never named to him. The Grown-ups page may name them.
+- Everybody's hands are a grown-up's when something is cut: "A grown-up cut this one." No knife is shown.
 
-Change only `science/living-things.html` and files inside `science/living-things/`.
+**True facts (keep to these)**
 
-## 2. Places
-
-Everything grows out of the garden and goes back into it. Two places are reached by turning a big paper page, the way we go to the shore: the greenhouse and the wood.
-
-| View | What it is | Used in |
-|---|---|---|
-| `garden`, `top`, `ground`, `grass`, `tree`, `bed`, `pot` | as in lessons 1 to 6 | all |
-| `lawn` | new painting, grows out of `grass`: short grass in front, a low green hill behind, a good strip of sky for the Sun | 7 |
-| `house` | new painting: a small white paper greenhouse with two sliding doors, one shelf inside with room for three pots | 8 |
-| `patch` | new painting, grows out of `bed`: a strip of ground with a closed front of grass and soil (the flap), room for one tall plant | 10 |
-| `wood` | new painting: a path through a gate, an oak at the left, a horse chestnut in the middle, a holly at the right, all in late summer | 9, 12 |
-| `oak`, `chestnut`, `holly` | one big branch of that tree, close, growing out of the tree in `wood` | 9 |
-| `branches` | three branches hanging side by side on one thread, with space between | 9 |
-| `apple` | window in the garden painting that shows the whole apple tree, down to its foot | 11 |
-| `blossom` | an apple branch with open flowers and young leaves, close | 11 |
-| `veg` | new painting, grows out of the garden: a vegetable patch with a wooden bench in front | 11b |
-| `year` | the oak on a round paper wheel; later two trees side by side with one wheel under them | 12 |
-| `pots` | two cut-open pots side by side on the bench, made like the cut-open pot in lesson 4 | 12b |
-
-The garden itself is always summer. Only `year` shows other times of year. `blossom` is a close picture on its own, so it says nothing about the garden.
-
-## 3. The paper moves
-
-Kas's three pictures in `art-brief/paper-moves/` show the style: thick cream card, clean cut edges, brass pins, soft real shadows. Copy the way they are *made*. Leave out the printed words and arrows ("PULL", "TWIST TO OPEN"), because he shouldn't need to read.
-
-**One new move in a lesson, and each one is used because the movement itself shows the idea.**
-
-| Move | Lesson | What it shows |
-|---|---|---|
-| `tab`: a paper tab in a slot | 7 | the Sun comes up and the flowers open |
-| `doors`: two doors slide apart | 8 | what grows inside a greenhouse |
-| `swing`: a branch swings aside on a brass pin | 9 | what grows behind the leaves |
-| `flap`: a front of soil folds down | 10, and again in 11 | what is under the ground |
-| `path`: a small thing goes along a line, part by part | 11 | how trunk, branch and leaf are joined |
-| `halves`: two halves slide apart | 11b | what is inside a fruit |
-| `wheel`: a round wheel with a scalloped edge | 12 | one year goes round and starts again |
-
-Build them once in `moves.js`, as plain parts with nothing about daisies or oaks in them.
-
-**The same for every move**
-
-- **One handle he learns once:** a cream paper tab with a half-moon cut out for the thumb. It looks the same everywhere. The wheel has it on its edge.
-- **Two ways, always:** drag it, or just tap it. A tap moves it to the next stop. Enter and Space do the same.
-- The paper follows his finger with no delay, then settles on the nearest stop with the soft click from `kit/feel.js`. It never needs speed or exactness.
-- The handle is at least 64 pixels each way, never under the strip and never at the screen's edge.
-- It can go back as well as forward, unless the script says the thing can't (seeds that have flown).
-- Real layers: the piece behind is painted whole, the front casts a shadow on it, and nothing fades in from nowhere.
-- Ollie always shows it once before he does it, with the same handle.
-- Moving a handle to look is never a mistake. Only an answer can be a miss.
-- **Calm mode:** no sliding. A tap melts one still picture into the next.
-
-## 4. New kinds of question
-
-The kinds from lessons 1 to 6 stay: `find`, `tag`, `make`, `cards`, `next`, `new`, `gone`. These are new:
-
-| Kind | What he does |
-|---|---|
-| `look` | Something is hidden. He opens or moves things until he finds it, then taps it. Opening the "wrong" one is fine: he sees what is there and goes on looking. Only tapping a wrong thing is a miss |
-| `build` | Three parts lie beside a faint paper outline. He puts each one where it goes (drag, or tap the part and then the place). When the last one is in, the plant stands up whole |
-| `sort` | Two paper trays. Four things come one at a time, and he puts each into a tray |
-| `order` | Three cards and three places on a path. He puts them in order. The first card is already there |
-| `turn` | He turns the wheel and taps the tree when it looks the way the card says |
-
-**`sort`, exactly**
-
-- Each tray has a picture sign and a short label. Tapping a tray's sign says its label.
-- One thing at a time stands in the middle, big. Its name is said once: "Snail."
-- Right: it slides into the tray with a soft click and stays there to be seen. Wrong: the yellow strip gives the tip and the thing goes back to the middle. After a second miss on the same thing the right tray gets the amber ring.
-- The whole round is one question: a win if all four went right first time.
-- The four things come in a new order each time, never more than two in a row for the same tray.
-- **Before the very first sort of a lesson Ollie puts two things in, one for each tray,** and says the lines in the arrivals table. Those two may come back in the round.
-- End: both trays are shown full for two quiet seconds, then the right line.
-
-**`build` and `order`:** a wrong place gives the tip and the part goes back. The whole thing is one question. A part that is right stays.
-
-**Two choices only** are allowed in steps 2 and 3 when the picture has just two trees side by side (lesson 12), and nowhere else.
-
-**Help** is the same everywhere: after 12 quiet seconds the question is said again and all the choices pulse alike. The amber ring comes only after another 12 seconds, or after a second miss.
-
-## 5. True facts (keep to these)
-
-- Daisy: white petals round a yellow middle, small spoon-shaped leaves flat on the ground. Dandelion: yellow all over, a bare hollow stalk, leaves with a zigzag edge flat on the ground. Both close in the evening and open in the light.
-- Dandelion seeds form a white fluffy ball. Each seed has its own little parachute.
-- Meadow buttercup: five shiny yellow petals, thin branching stalks.
-- Lavender: many thin upright stems with small purple flowers, narrow grey-green leaves. Sunflower: one thick stem, wide leaves, a big brown middle with yellow petals round it. Rose: thorns on a woody stem.
-- English oak: leaves with wavy, rounded edges. Acorns sit in small cups on long stalks. Horse chestnut: one leaf has five long parts that meet at one stalk. Conkers are shiny brown and grow in a green case with short spikes. Holly: thick dark green leaves with sharp points, red berries in small bunches close to the twig.
-- An acorn stays in the soil. The root comes first, then the shoot.
-- Dandelion: one long thick root. Sunflower: a main root with many side roots. Poppy: a thin hairy stem, four red petals.
+- Daisy: white petals round a yellow middle, spoon-shaped leaves flat on the ground. Dandelion: yellow all over, bare hollow stalk, zigzag leaves flat on the ground. Both close in the evening and open in the light. Dandelion seeds fly, each on its own parachute. Buttercup: five shiny yellow petals.
+- Lavender: thin upright stems, tiny purple flowers. Rose: thorns on a woody stem.
+- Oak: wavy, rounded leaf edges, acorns in cups. Horse chestnut: one leaf has five long parts that meet at one stalk; conkers in a green case with short spikes. Holly: thick leaves with sharp points, red berries close to the twig; the berries are not food for people.
+- An acorn stays in the soil. The root comes first.
+- Dandelion: one long thick root. Sunflower: many side roots. Poppy: thin hairy stem, four red petals. A bean stem winds; the cane is not a part of the plant.
 - A tree has roots, a trunk, branches, leaves and flowers. The trunk is its stem.
-- A tomato is a fruit with small flat seeds inside. A pea pod is a fruit and the peas are its seeds, all joined along one side. A carrot is a root. Lettuce is leaves.
-- Oak and birch lose all their leaves every year. Holly and Scots pine keep green leaves all year; they do drop old ones, so never say "never loses a leaf". Pine leaves are needles, in pairs. A birch has white bark with dark marks.
-- A bare tree is living. A still snail is living. A toy that moves is not.
-- Don't use wood, shells, picked flowers, dry leaves or a loose seed in the living and not living questions. They were living once, and that comes in Year 2.
+- A tomato and a pea pod are fruits; the peas are seeds, joined along one side. A carrot is a root. Lettuce is leaves.
+- Oak and birch lose all their leaves every year. Holly and pine are green all year; they do drop old leaves, so never say "never loses a leaf". Pine leaves are needles.
+- A bare tree is living. A still snail is living. A toy that moves is not. No wood, shells, picked flowers, dry leaves or loose seeds in "living or not": they come in Year 2.
 
 ---
 
-## 6. Lesson 7 · `wild-flowers` · Wild flowers nearby
-
-**He learns:** daisy, dandelion, later buttercup. They open in the light. **New:** daisy (he saw one in a pot), dandelion. **Move:** `tab`, the Sun.
-
-| # | View | What moves | Line |
-|---|---|---|---|
-| 1 | `garden` to `lawn` | The view glides down to the grass | "Here is the grass." |
-| 2 | `lawn` | One daisy lifts a little. *Tag* "daisy" | "This is a daisy." |
-| 3 | `lawn` | Its petals spread, its middle warms | "White petals and a yellow middle." |
-| 4 | `lawn` | A dandelion lifts. *Tag* "dandelion" | "This is a dandelion." |
-| 5 | `lawn` | It turns to the light | "It is yellow all over." |
-| 6 | `lawn` | The Sun sinks behind the hill. The light dims. Both flowers close, slowly | "The Sun goes down. The flowers close." |
-| 7 | `lawn` | Ollie's hand pulls the tab. The Sun comes up, the light comes back, both open | "I pull the Sun up. They open." |
-
-**His go:** it is evening again. "Pull the Sun up." After: "Yes! They open in the light."
-
-**First question:** `w-dandelion`.
-
-| Id | Step | Kind, view | Card says | Right | Others | First-miss tip | Right line |
-|---|---|---|---|---|---|---|---|
-| `w-dandelion` | 1 | find, `lawn` | Tap the dandelion. | dandelion | daisy | "It is yellow all over." | "Yes! The dandelion." |
-| `w-daisy` | 1 | find, `lawn` | Tap the daisy. | daisy | dandelion | "It has white petals." | "Yes! The daisy." |
-| `w-open` | 1 | make, `lawn` | It is dark. Make the flowers open. | Sun tab | watering can | "They open in the light." | "Yes! The light opens them." |
-| `w-closed` | 1 | cards | Which daisy is closed? | closed daisy | open daisy | "Its petals are folded up." | "Yes! It is closed for the night." |
-| `w-tag-daisy` | 1 | tag, `lawn` | Hang up the word: daisy. | daisy | dandelion | "It has white petals." | "Yes! Daisy." |
-| `w-seeds` | 2 | make, `lawn` | Make the seeds fly. | fluffy seed ball | dandelion flower, daisy | "Look for the white, fluffy one." | "Yes! The seeds fly away." |
-| `w-next` | 2 | next, `lawn` | A seed is in the soil. What comes next? | tiny zigzag leaves | fluffy seed ball, yellow flower | "It grows a little bit first." | "Yes! A new dandelion is growing." |
-| `w-leaf` | 2 | find, `lawn` | Tap the dandelion leaf. | zigzag leaf | daisy leaf, blade of grass | "It has a zigzag edge." | "Yes! The dandelion leaf." |
-| `w-tag-dandelion` | 2 | tag, `lawn` | Hang up the word: dandelion. | dandelion flower | daisy, blade of grass | "It is yellow all over." | "Yes! Dandelion." |
-| `w-buttercup` | 3 | find, `lawn` | Tap the buttercup. | buttercup | dandelion, daisy | "It has five shiny petals." | "Yes! The buttercup." |
-| `w-five` | 3 | cards | Which one has five petals? | buttercup | dandelion, daisy | "Count the petals." | "Yes! The buttercup has five petals." |
-| `w-look` | 3 | look, `lawn` | Find the daisy. Move the grass. | daisy | dandelion, buttercup | "It has white petals." | "Yes! You found the daisy." |
-| `w-tag-buttercup` | 3 | tag, `lawn` | Hang up the word: buttercup. | buttercup | dandelion, daisy | "It has five shiny petals." | "Yes! Buttercup." |
-| `w-new` | 3 | new, `lawn` | Which one is new? | the new one | two others | "Look at each flower." | "Yes! The [name] is new." |
-
-**Arrivals.** Seed ball: "This dandelion has seeds now." "They fly in the wind." Zigzag leaf: "This is a dandelion leaf. It has a zigzag edge." Buttercup: "This is a buttercup. It has five shiny petals."
-
-After `w-seeds` one seed lands and goes into the soil, so `w-next` can follow it. In `w-five`, the three flowers are painted straight from above, and the five petals light up one by one after a right answer. In `w-look`, three tufts of long grass each hide one flower.
-
-## 7. Lesson 8 · `garden-flowers` · Flowers people grow
-
-**He learns:** people plant flowers. Lavender, sunflower, rose. **New:** greenhouse, lavender. **Move:** `doors`.
-
-| # | View | What moves | Line |
-|---|---|---|---|
-| 1 | page turns to `house` | The greenhouse, doors closed. *Tag* "greenhouse" | "This is a greenhouse." |
-| 2 | `house` | Ollie's hand slides the doors apart | "I open the doors." |
-| 3 | `house` | Three pots inside, one still empty | "People grow plants in here." |
-| 4 | `house` | The lavender lifts. *Tag* "lavender" | "This is lavender." |
-| 5 | `house` | Its small flowers sway | "It has lots of tiny purple flowers." |
-| 6 | page turns to `bed` | Ollie's hand lowers the lavender, roots and all, into a hole. The soil closes | "I plant it in the garden." |
-
-**His go:** the hole is open again and the lavender is in its pot. "Plant the lavender." After: "Yes! Now it grows here."
-
-**First question:** `g-lavender`.
-
-| Id | Step | Kind, view | Card says | Right | Others | First-miss tip | Right line |
-|---|---|---|---|---|---|---|---|
-| `g-lavender` | 1 | find, `house` | Tap the lavender. | lavender | sunflower | "It has tiny purple flowers." | "Yes! The lavender." |
-| `g-sunflower` | 1 | find, `house` | Tap the sunflower. | sunflower | lavender | "It has a big brown middle." | "Yes! The sunflower." |
-| `g-plant-sunflower` | 1 | make, `bed` | Plant the sunflower. | sunflower to the hole | lavender | "It has one big flower." | "Yes! You planted the sunflower." |
-| `g-tag-lavender` | 1 | tag, `house` | Hang up the word: lavender. | lavender | sunflower | "It has tiny purple flowers." | "Yes! Lavender." |
-| `g-rose` | 2 | look, `house` | Open the doors. Find the rose. | rose | lavender, sunflower | "It has sharp thorns." | "Yes! The rose." |
-| `g-thorns` | 2 | cards | Which stem has thorns? | rose stem | sunflower stem, lavender stem | "Thorns are sharp." | "Yes! The rose has thorns." |
-| `g-plant-rose` | 2 | make, `bed` | Plant the rose. | rose to the hole | lavender, sunflower | "Look for the thorns." | "Yes! You planted the rose." |
-| `g-water` | 2 | make, `bed` | Help the lavender grow. | watering can to the soil | stone, empty pot | "Plants need water." | "Yes! It needs water to grow." |
-| `g-sort` | 3 | sort | Did we plant it? | We planted it: lavender, rose; It grew by itself: dandelion, buttercup | | "Think. Did we plant this one?" | "Yes! People plant some. Some grow by themselves." |
-| `g-wild` | 3 | find, `bed` | Which one grew by itself? | dandelion | lavender, rose | "We did not plant it." | "Yes! The dandelion grew by itself." |
-| `g-middle` | 3 | cards | Which one has a big brown middle? | sunflower | rose, daisy | "It is the biggest flower." | "Yes! The sunflower." |
-| `g-tag-rose` | 3 | tag, `bed` | Hang up the word: rose. | rose | lavender, sunflower | "Look for the thorns." | "Yes! Rose." |
-| `g-gone` | 3 | gone, `bed` | Which one has gone? | the one that left | two others | "Look at the space." | "Yes! The [name] has gone." |
-
-**Arrivals.** Rose: "This is a rose. Its stem has sharp thorns." Before `g-sort`: "We planted the lavender. It goes here." "The dandelion grew by itself. It goes here." Before `g-wild`, seeds float in and a dandelion grows in the bed: "A seed landed here. We did not plant it."
-
-Tray signs: a hand putting a plant into the soil; a dandelion in the grass with a flying seed.
-
-**At the end, not scored:** "Choose one for your garden." Lavender, sunflower or rose. He plants it where he likes in the bed (three places), and that is where it stays.
-
-## 8. Lesson 9 · `tree-names` · Names of trees
-
-**He learns:** oak, horse chestnut, later holly, by their leaves and what grows on them. **New:** oak, acorn, horse chestnut. **Move:** `swing`.
-
-| # | View | What moves | Line |
-|---|---|---|---|
-| 1 | page turns to `wood` | The trees. The holly stays faded | "Here are two big trees." |
-| 2 | `oak` | A branch comes close, out of the tree. *Tag* "oak" | "This is an oak." |
-| 3 | `oak` | One leaf lifts. Light runs along its edge | "Its leaves have wavy edges." |
-| 4 | `oak` | Ollie's hand swings the leafy twig aside | "I move the leaves." |
-| 5 | `oak` | An acorn hangs there. *Tag* "acorn" | "This is an acorn. It grows on the oak." |
-| 6 | `chestnut` | The other tree's branch comes close. *Tag* "horse chestnut" | "This is a horse chestnut." |
-| 7 | `chestnut` | The five parts light up one by one | "One leaf has five long parts." |
-
-**His go:** back at the oak, leaves closed. "Move the leaves." After: "Yes! There is an acorn."
-
-**First question:** `t-acorn`.
-
-| Id | Step | Kind, view | Card says | Right | Others | First-miss tip | Right line |
-|---|---|---|---|---|---|---|---|
-| `t-acorn` | 1 | find, `oak` | Tap the acorn. | acorn | oak leaf | "It sits in a little cup." | "Yes! The acorn." |
-| `t-oak-leaf` | 1 | cards | Which leaf is from the oak? | oak leaf | horse chestnut leaf | "It has wavy edges." | "Yes! The oak leaf." |
-| `t-chestnut-leaf` | 1 | cards | Which leaf is from the horse chestnut? | horse chestnut leaf | oak leaf | "It has five long parts." | "Yes! The horse chestnut leaf." |
-| `t-oak-home` | 1 | make, `branches` | Put the leaf back on its tree. | oak leaf to the oak branch | horse chestnut branch | "Look for more wavy edges." | "Yes! It is from the oak." |
-| `t-tag-oak` | 1 | tag, `branches` | Hang up the word: oak. | oak branch | horse chestnut branch | "Look for the wavy leaves." | "Yes! Oak." |
-| `t-conker` | 2 | look, `branches` | Find the conker. Move the leaves. | conker | acorn, apple | "It is shiny and brown." | "Yes! You found the conker." |
-| `t-conker-home` | 2 | make, `branches` | Where did the conker grow? | conker to the horse chestnut branch | oak branch, apple branch | "Look for the leaf with five parts." | "Yes! On the horse chestnut." |
-| `t-five` | 2 | cards | Which leaf has five long parts? | horse chestnut leaf | oak leaf, apple leaf | "Count the long parts." | "Yes! The horse chestnut leaf." |
-| `t-acorn-next` | 2 | next, `ground` | The acorn is in the soil. What comes next? | small shoot | big oak, conker | "It grows a little bit first." | "Yes! A tiny oak is growing." |
-| `t-holly` | 3 | find, `branches` | Tap the holly. | holly branch | oak branch, horse chestnut branch | "Its leaves have sharp points." | "Yes! The holly." |
-| `t-holly-home` | 3 | make, `branches` | Put the leaf back on its tree. | holly leaf to the holly branch | oak branch, horse chestnut branch | "Look for the sharp points." | "Yes! It is from the holly." |
-| `t-sort` | 3 | sort | Which tree is it from? | Oak: oak leaf, acorn; Holly: holly leaf, red berries | | "Look at the branch on the tray." | "Yes! Now they are all sorted." |
-| `t-tag-holly` | 3 | tag, `branches` | Hang up the word: holly. | holly branch | oak branch, horse chestnut branch | "Its leaves have sharp points." | "Yes! Holly." |
-| `t-gone` | 3 | gone, `branches` | Which one has gone? | the one that left | two others | "Look at the space." | "Yes! The [name] has gone." |
-
-**Arrivals.** Conker (Ollie swings the leaves and the green case opens): "This is a conker. It grows on the horse chestnut." Holly: "This is a holly. Its leaves have sharp points." Then: "The red berries are not food for people." Before `t-sort`: "The oak leaf goes here." "The holly leaf goes here."
-
-Each tray's sign is a small branch of that tree.
-
-## 9. Lesson 10 · `roots-stems` · Roots and stems
-
-**He learns:** every plant here has roots and a stem. **New:** stem. He met *root* in lesson 4. **Move:** `flap`.
-
-| # | View | What moves | Line |
-|---|---|---|---|
-| 1 | `garden` | His plant | "Here is your plant." |
-| 2 | `ground` to `top` | Light runs up the stem from the soil. *Tag* "stem" | "This is the stem." |
-| 3 | `top` | The light reaches a leaf and a flower | "It goes up to the leaves and flowers." |
-| 4 | `patch` | A sunflower. The soil is closed | "Here is a sunflower." |
-| 5 | `patch` | Ollie's hand folds the soil down | "I open the soil." |
-| 6 | `patch` | The roots are there. *Tag* "roots" | "These are the roots." |
-| 7 | `patch` | Wind. The flower leans over and back, the roots stay still | "The roots hold the plant in the soil." |
-
-**His go:** the soil is closed. "Open the soil." After: "Yes! There are the roots."
-
-**First question:** `r-roots`.
-
-| Id | Step | Kind, view | Card says | Right | Others | First-miss tip | Right line |
-|---|---|---|---|---|---|---|---|
-| `r-roots` | 1 | find, `patch` | Tap the roots. | roots | leaf | "They are under the soil." | "Yes! The roots." |
-| `r-stem` | 1 | find, `patch` | Tap the stem. | stem | flower | "It holds the flower up." | "Yes! The stem." |
-| `r-build` | 1 | build, `patch` | Put the sunflower together. | roots, stem with leaves, flower | | "The roots go in the soil." | "Yes! Roots, stem and flower." |
-| `r-tag-stem` | 1 | tag, `patch` | Hang up the word: stem. | stem | roots | "It goes up from the soil." | "Yes! Stem." |
-| `r-bean-stem` | 2 | find, `ground` | Tap the stem. | bean stem | cane, leaf | "It winds round the cane." | "Yes! The stem winds round the cane." |
-| `r-long` | 2 | cards | Which root is from the dandelion? | one long root | sunflower roots, bean roots | "It is one long root." | "Yes! One long root." |
-| `r-find-roots` | 2 | make, `patch` | Show me the dandelion's roots. | soil flap | leaf, flower | "They are under the soil." | "Yes! There is the long root." |
-| `r-build-dandelion` | 2 | build, `patch` | Put the dandelion together. | long root, leaves, stalk with flower | | "The root goes in the soil." | "Yes! Root, leaves and flower." |
-| `r-tag-roots` | 2 | tag, `patch` | Hang up the word: roots. | roots | stem, leaf | "They are under the soil." | "Yes! Roots." |
-| `r-poppy-stem` | 3 | find, `patch` | Tap the poppy's stem. | stem | roots, flower | "It is thin and hairy." | "Yes! The poppy's stem." |
-| `r-hold` | 3 | find, `patch` | Which part holds the plant in the soil? | roots | stem, flower | "It is under the ground." | "Yes! The roots hold it." |
-| `r-missing` | 3 | cards | One part is missing. Which one? | roots | leaf, flower | "Look under the soil." | "Yes! Now it has roots." |
-| `r-sort` | 3 | sort | Where does each part grow? | Under the soil: sunflower roots, dandelion root; Above the soil: leaf, flower | | "Is it under the ground?" | "Yes! Roots below. The rest above." |
-| `r-build-poppy` | 3 | build, `patch` | Put the poppy together. | roots, stem with leaves, flower | | "The roots go in the soil." | "Yes! Roots, stem and flower." |
-
-**Arrivals.** Dandelion: "This is a dandelion. It has one long root." Poppy: "This is a poppy. Its stem is thin and hairy." Before `r-sort`: "Roots grow under the soil." "Leaves grow above the soil."
-
-The two trays of `r-sort` are the ground itself: the upper half of the picture and the opened soil. In `r-missing` the flap is open, the plant stands there without roots, and after a right answer the roots go into place.
-
-## 10. Lesson 11 · `plant-tree` · Flowers, leaves and trunks
-
-**He learns:** a tree is a plant too, with the same parts, only big. **New:** trunk, branch. **Move:** `path`, with the snail he knows.
-
-| # | View | What moves | Line |
-|---|---|---|---|
-| 1 | `garden` to `apple` | The whole apple tree | "A tree is a plant, too." |
-| 2 | `apple` | Light runs up the trunk. *Tag* "trunk" | "This is the trunk." |
-| 3 | `apple` | The trunk stays lit | "The trunk is the stem of a tree." |
-| 4 | `apple` | Light runs along one branch. *Tag* "branch" | "This is a branch." |
-| 5 | `apple` | Leaves on it stir | "Leaves grow on the branches." |
-| 6 | `apple` | Ollie's hand takes the snail up the trunk, along the branch, to a leaf | "I take the snail up to a leaf." |
-
-**His go:** the snail is at the foot of the tree. "Take the snail up to a leaf." After: "Yes! Trunk, branch, leaf." Each word is said as the snail gets there.
-
-**First question:** `p-branch`.
-
-| Id | Step | Kind, view | Card says | Right | Others | First-miss tip | Right line |
-|---|---|---|---|---|---|---|---|
-| `p-branch` | 1 | find, `apple` | Tap a branch. | any branch | trunk | "It grows out of the trunk." | "Yes! A branch." |
-| `p-trunk` | 1 | find, `apple` | Tap the trunk. | trunk | branch | "It is the thickest part." | "Yes! The trunk." |
-| `p-snail` | 1 | make, `apple` | Take the snail to a branch. | snail to a branch | trunk | "Go up the trunk first." | "Yes! The snail is on a branch." |
-| `p-tag-trunk` | 1 | tag, `apple` | Hang up the word: trunk. | trunk | branch | "It goes up from the ground." | "Yes! Trunk." |
-| `p-roots` | 2 | make, `apple` | Show me the tree's roots. | soil flap | trunk, leaves | "They are under the soil." | "Yes! A tree has roots, too." |
-| `p-blossom` | 2 | find, `blossom` | Tap the blossom. | blossom | leaf, branch | "Blossom is flowers on a tree." | "Yes! The blossom." |
-| `p-bee` | 2 | make, `blossom` | Where does the bee drink? | bee to the blossom | leaf, branch | "It drinks from a flower." | "Yes! It drinks from the blossom." |
-| `p-build` | 2 | build, `apple` | Put the tree together. | roots, trunk, branches with leaves | | "The roots go in the soil." | "Yes! Roots, trunk and branches." |
-| `p-tree-stem` | 2 | cards | Which one is the stem of a tree? | trunk | branch, tree roots | "It is the thickest part." | "Yes! The trunk is its stem." |
-| `p-bend` | 3 | find, `patch` | Which one bends in the wind? | sunflower stem | apple trunk, oak trunk | "It is thin and green." | "Yes! The stem bends." |
-| `p-has-trunk` | 3 | cards | Which one has a trunk? | oak | sunflower, bean plant | "It is a tree." | "Yes! The oak has a trunk." |
-| `p-sort` | 3 | sort | Does it have a trunk? | Trunk: apple tree, oak; No trunk: daisy, sunflower | | "Is it a tree?" | "Yes! Trees have a trunk." |
-| `p-same` | 3 | make, `apple` | Where does this leaf grow? | apple leaf to a branch | trunk, tree roots | "Leaves grow on the branches." | "Yes! On a branch." |
-| `p-tag-branch` | 3 | tag, `apple` | Hang up the word: branch. | branch | trunk, leaf | "It grows out of the trunk." | "Yes! Branch." |
-
-**Arrivals.** Tree roots (Ollie folds the soil down): "A tree has roots, too." Blossom: "These are flowers on an apple tree." "They are called blossom." Wind: "The wind blows. This stem bends." "The trunk stays still." Before `p-sort`: "The apple tree has a trunk." "The daisy has no trunk."
-
-In `p-bend` the wind blows again after a right answer. The things in `p-sort` are all painted as whole plants, with nothing cut off.
-
-## 11. Lesson 11b · `food-parts` · Fruit, seeds and parts we eat
-
-**He learns:** a fruit has seeds inside. We also eat roots and leaves. **New:** tomato, fruit. **Move:** `halves`.
-
-| # | View | What moves | Line |
-|---|---|---|---|
-| 1 | `garden` to `veg` | The vegetable patch | "People grow food here." |
-| 2 | `veg` | One tomato swings on its plant. *Tag* "tomato" | "This is a tomato." |
-| 3 | `veg` | A tomato lies on the bench with a thin cut line | "A grown-up cut this one." |
-| 4 | `veg` | Ollie's hand slides the halves apart | "I open it." |
-| 5 | `veg` | The seeds light up. *Tag* "seeds" | "There are seeds inside." |
-| 6 | `veg` | Both halves rest open. *Tag* "fruit" | "A tomato is a fruit." |
-
-**His go:** the tomato is closed. "Open the tomato." After: "Yes! There are seeds inside."
-
-**First question:** `f-seeds`.
-
-| Id | Step | Kind, view | Card says | Right | Others | First-miss tip | Right line |
-|---|---|---|---|---|---|---|---|
-| `f-seeds` | 1 | find, `veg` | Tap the seeds. | tomato seeds | red skin | "They are small and flat." | "Yes! The seeds." |
-| `f-open` | 1 | make, `veg` | Open the fruit. | tomato | tomato leaf | "It is round and red." | "Yes! A fruit has seeds inside." |
-| `f-home` | 1 | make, `veg` | Where does this seed go? | seed to inside the tomato | tomato leaf | "Look for more seeds." | "Yes! Inside the fruit." |
-| `f-tag-fruit` | 1 | tag, `veg` | Hang up the word: fruit. | tomato | tomato leaf | "It has seeds inside." | "Yes! Fruit." |
-| `f-peas` | 2 | find, `veg` | Tap the seeds. | peas | pod, pea leaf | "They are round, in a row." | "Yes! The peas are seeds." |
-| `f-look` | 2 | look, `veg` | Find the peas. Open one. | peas | tomato seeds, apple pips | "They are round and green." | "Yes! The peas were in the pod." |
-| `f-which-seed` | 2 | cards | Which seed is from the pea pod? | pea | tomato seed, bean seed | "It is round and green." | "Yes! The pea." |
-| `f-pea-next` | 2 | next, `ground` | A pea is in the soil. What comes next? | small shoot | pea pod, tall pea plant | "It grows a little bit first." | "Yes! A pea plant is growing." |
-| `f-pull` | 3 | make, `veg` | We eat this root. Pull it up. | carrot | lettuce, tomato | "It grows under the soil." | "Yes! A carrot is a root." |
-| `f-leaves` | 3 | find, `veg` | Which one has leaves we eat? | lettuce | carrot, tomato | "It has big green leaves." | "Yes! We eat lettuce leaves." |
-| `f-sort` | 3 | sort | Are there seeds inside? | Seeds inside: tomato, pea pod; No seeds inside: carrot, lettuce | | "Think. What was inside?" | "Yes! The fruits have seeds inside." |
-| `f-root-card` | 3 | cards | Which food is a root? | carrot | tomato, lettuce | "It grows under the soil." | "Yes! The carrot." |
-| `f-tag-root` | 3 | tag, `veg` | Hang up the word: root. | carrot root | carrot leaves, lettuce | "It grows under the soil." | "Yes! Root." |
-
-**Arrivals.** Pea pod (Ollie opens it along its seam): "This is a pea pod. It is a fruit." "The peas are its seeds." Carrot (Ollie pulls it up by its leaves): "This is a carrot. We eat the root." Lettuce: "This is lettuce. We eat the leaves." Before `f-sort`, both opened: "The tomato has seeds inside." "The carrot has no seeds inside."
-
-In `f-sort` each thing opens as it lands in its tray, so he can see that it is true. In `f-look`, a closed pod, tomato and apple lie on the bench. Nothing shows a knife.
-
-## 12. Lesson 12 · `tree-year` · Trees through the year
-
-**He learns:** some trees lose all their leaves every year, and some stay green. **New:** the wheel of one year, later evergreen and deciduous. **Move:** `wheel`.
-
-The oak stands on the wheel in the same place, the same size, with the same branches every time. Only its leaves, the grass and the light change. Four stops: green leaves; brown leaves, some falling; no leaves; small new leaves. Then green again.
-
-| # | View | What moves | Line |
-|---|---|---|---|
-| 1 | `wood` to `year` | The oak, green. The wheel slides in under it | "Here is the oak. Its leaves are green." |
-| 2 | `year` | The wheel's edge lights up once, all the way round. *Tag* "one year" | "This wheel shows one year." |
-| 3 | `year` | Ollie's hand turns it one stop. The leaves go brown, some fall | "The leaves go brown and fall." |
-| 4 | `year` | One stop. Bare | "Now the oak has no leaves." |
-| 5 | `year` | One stop. Small new leaves open | "New leaves grow." |
-| 6 | `year` | One stop. Green | "It is green again. That was one year." |
-
-**His go:** the oak is green. "Turn the wheel all the way round." After: "Yes! That was one year." There are no lines at the stops, so he can look.
-
-**First question:** `y-bare`.
-
-| Id | Step | Kind, view | Card says | Right | Others | First-miss tip | Right line |
-|---|---|---|---|---|---|---|---|
-| `y-bare` | 1 | cards | Which oak has no leaves? | bare oak | green oak | "Look at the branches." | "Yes! It has no leaves." |
-| `y-turn-bare` | 1 | turn, `year` | Turn the wheel. Tap the oak with no leaves. | bare oak | brown oak | "Keep turning. Look at the branches." | "Yes! No leaves now." |
-| `y-next-bare` | 1 | next, `year` | The leaves are falling. What comes next? | bare oak | green oak | "All the leaves fall." | "Yes! Now it has no leaves." |
-| `y-next-new` | 1 | next, `year` | The oak has no leaves. What comes next? | small new leaves | brown leaves | "They are small and light green." | "Yes! New leaves grow." |
-| `y-kept` | 2 | find, `year` | Which tree still has its leaves? | holly | oak | "Look for the green one." | "Yes! The holly is still green." |
-| `y-order` | 2 | order | What happens to the oak? Put them in order. | green oak, brown oak, bare oak | | "The leaves go brown before they fall." | "Yes! Green, brown, no leaves." |
-| `y-evergreen` | 2 | turn, `year` | Turn the wheel. Tap the evergreen tree. | holly | oak | "It stays green all year." | "Yes! The holly is evergreen." |
-| `y-tag-evergreen` | 2 | tag, `year` | Hang up the word: evergreen. | holly | oak | "It is green all year." | "Yes! Evergreen." |
-| `y-pine` | 3 | turn, `year` | Turn the wheel. Which tree is evergreen? | pine | birch | "Look when the birch is bare." | "Yes! The pine is evergreen." |
-| `y-birch` | 3 | turn, `year` | Turn the wheel. Which tree loses its leaves? | birch | pine | "Look for bare branches." | "Yes! The birch is deciduous." |
-| `y-order-new` | 3 | order | What happens next? Put them in order. | bare oak, new leaves, green oak | | "New leaves are small at first." | "Yes! The leaves grew again." |
-| `y-tag-deciduous` | 3 | tag, `year` | Hang up the word: deciduous. | birch | pine | "It loses all its leaves." | "Yes! Deciduous." |
-| `y-sort` | 3 | sort | Does it stay green all year? | Evergreen: holly, pine; Deciduous: oak, birch | | "Think. Did it lose its leaves?" | "Yes! Some stay green. Some lose their leaves." |
-
-**Arrivals.** Holly, beside the oak on one wheel (Ollie turns to the bare oak): "The oak has no leaves. The holly is still green." "It is green all year. It is evergreen." Oak: "The oak loses all its leaves every year." "It is called deciduous." Birch: "This is a birch. Its trunk is white." Pine: "This is a pine. Its leaves are thin needles." Before `y-sort`: "The holly goes here. It is evergreen." "The oak goes here. It is deciduous."
-
-- Where two trees stand side by side, one wheel turns both, so they are always at the same time of year.
-- `y-pine` and `y-birch` start with both trees green, so he has to turn the wheel to find out. If he answers before he has turned it, that counts like any answer.
-- In `y-sort` each thing in the middle is the whole tree, green. When it lands in its tray it turns to the bare stop, so he can see.
-- Change of day, month or season is never named to him. The Grown-ups page may say spring, summer, autumn and winter.
-
-## 13. Lesson 12b · `living-or-not` · Living or not living
-
-**He learns:** living things grow. A stone, a pot and a toy don't. **New:** living, not living. **Move:** none that is new. He sorts, and he does a real test.
-
-| # | View | What moves | Line |
-|---|---|---|---|
-| 1 | `garden` to `pots` | A bean seed drops into one pot, a stone into the other | "Here is a seed. Here is a stone." |
-| 2 | `pots` | Ollie's hand waters one, then the other | "I give them both water." |
-| 3 | `pots` | The Sun crosses the sky three times | "The days go by." |
-| 4 | `pots` | Root, shoot and two leaves grow. The stone lies there | "The plant grew." |
-| 5 | `pots` | The stone's pot is lit, quite still for two seconds | "The stone did not grow." |
-| 6 | `pots` | *Tag* "living" on the plant | "A plant is living." |
-| 7 | `pots` | *Tag* "not living" on the stone | "A stone is not living." |
-
-**His go:** two new pots, dry. "Give them both water." He waters one, then the other. The days go by. After: "Yes! Only the plant grew."
-
-**First question:** `v-stone`.
-
-| Id | Step | Kind, view | Card says | Right | Others | First-miss tip | Right line |
-|---|---|---|---|---|---|---|---|
-| `v-stone` | 1 | find, `pots` | Which one is not living? | stone | bean plant | "It did not grow." | "Yes! The stone is not living." |
-| `v-plant` | 1 | find, `pots` | Which one is living? | bean plant | stone | "It grew." | "Yes! The plant is living." |
-| `v-water` | 1 | make, `pots` | Water the one that will grow. | watering can to the seed's pot | the stone's pot | "A stone does not grow." | "Yes! The plant is growing." |
-| `v-tag-living` | 1 | tag, `pots` | Hang up the word: living. | bean plant | stone | "It grew." | "Yes! Living." |
-| `v-snail` | 2 | cards | Which one is living? | snail | stone, toy car | "It eats and it grows." | "Yes! The snail is living." |
-| `v-car` | 2 | cards | Which one is not living? | toy car | snail, daisy | "It does not eat or grow." | "Yes! The toy car is not living." |
-| `v-eats` | 2 | make, `ground` | Who eats the leaf? | leaf to the snail | stone, toy car | "Living things need food." | "Yes! The snail eats it." |
-| `v-sort` | 2 | sort | Is it living? | Living: bean plant, snail; Not living: stone, toy car | | "Does it grow?" | "Yes! Living things grow." |
-| `v-oak` | 3 | cards | Which one is living? | bare oak | watering can, toy car | "New leaves will grow on it." | "Yes! The oak is living." |
-| `v-robin` | 3 | cards | Which robin is living? | robin | tin robin with a key, plastic robin | "A living robin eats and grows." | "Yes! This robin is living." |
-| `v-find` | 3 | find, `ground` | Find something that is not living. | watering can | snail, sunflower | "It does not eat or grow." | "Yes! The watering can is not living." |
-| `v-tag-not` | 3 | tag, `ground` | Hang up the words: not living. | toy car | ladybird, bean plant | "It does not eat or grow." | "Yes! Not living." |
-| `v-sort-big` | 3 | sort | Is it living? | Living: robin, bare oak; Not living: tin robin, watering can | | "Does it eat or grow?" | "Yes! You sorted them all." |
-
-**Arrivals.** Snail (quite still in its shell): "This snail is very still. It is living." Then it comes out and eats: "It eats and it grows." Toy car (Ollie pushes it): "This car moves when I push it." "It does not eat or grow. It is not living." Bare oak: "This oak has no leaves now. It is living." "New leaves will grow." Before `v-sort`: "The plant is living. It goes here." "The stone is not living. It goes here."
-
-- Tray signs: the bean plant with two leaves; the stone.
-- `v-sort-big` picks two and two from a bigger box each time: robin, bare oak, daisy, ladybird, frog; tin robin, watering can, clay pot, stone, toy car. Only things he has met.
-- Toys are plainly toys: tin or plastic, with a key, a seam or wheels. Never wood.
-- When he puts a living thing into its tray it moves a little: the robin turns its head, the plant opens a leaf. The others stay still.
-
-**The end of the chapter:** the garden, quiet. Each living thing in it moves a little, one after another: his plant, the snail, the robin, the flowers. The stone and the watering can don't. "All of these are living." Then the usual end card.
+## 2. Lesson 7 · `wild-flowers` · Wild flowers nearby
+
+**He finds out:** daisies and dandelions close when it gets dark and open in the light. **Starts:** he knows the Sun opens leaves (lesson 2). Now he moves the Sun himself, up from behind the hill.
+
+**Ollie's turn, 4 beads**
+
+| Bead | What happens | Lines |
+|---|---|---|
+| 1 | The camera goes to `lawn`. One daisy among the grass moves a little in the wind. He hangs up *daisy* | "These flowers grow by themselves." "A *daisy*." |
+| 2 | A dandelion beside it. He hangs up *dandelion* | "It is yellow all over." "A *dandelion*." |
+| 3 | He pulls the tab down. The Sun sinks behind the hill with a warm glow, it gets dim, the petals fold up one by one | "The Sun goes *down*. They close." |
+| 4 | He pulls it up. The light comes across the grass, and they open again | "The Sun comes *up*. They open." |
+
+**His go:** (it is dim) "Pull the *Sun* up." · "Hang up its name: *daisy*." · "Hang up its name: *dandelion*." It ends: a bee comes to the open daisy.
+
+**Arrival, step 3:** a buttercup, its petals shine as the light crosses. "This is a *buttercup*. It has five shiny petals."
+
+| Id | Step | Kind | He hears | Tray, or what he can tap | Tip | Yes |
+|---|---|---|---|---|---|---|
+| `w-tag-dandelion` | 1 | tag | Hang up the word *dandelion*. | **dandelion → dandelion** · empty tags: daisy, dandelion | It is yellow all over. | Yes! That is the dandelion. |
+| `w-open` | 1 | open | It is dark. Make the flowers *open*. | the Sun's tab | Pull the Sun up. | Yes! They open in the light. |
+| `w-tag-daisy` | 1 | tag | Hang up the word *daisy*. | **daisy → daisy** · empty tags: daisy, dandelion | It has white petals. | Yes! That is the daisy. |
+| `w-night` | 1 | put | It is getting dark. Which daisy is it *now*? | **closed daisy → ring in the grass** · open daisy | That one is open. It opens in the light. | Yes! It closes in the dark. |
+| `w-white` | 1 | tap | Tap the flower with *white* petals. | **daisy** · dandelion | The dandelion is yellow all over. | Yes! The daisy has white petals. |
+| `w-seeds` | 2 | tap | Which one has *seeds* that fly? | **seed ball** · dandelion flower · daisy | Look for the white, round, fluffy one. | Yes! The seeds fly away. |
+| `w-land` | 2 | put | Where can this *seed* grow? | **flying seed → soil** · other places: stone, leaf | A seed grows in the soil. | Yes! It can grow in the soil. |
+| `w-next` | 2 | next | The seed is in the soil. What comes *next*? | **tiny zigzag leaves → ring** · flower · seed ball | flower: The leaves come first. seed ball: That comes last of all. | Yes! A new dandelion grows. |
+| `w-leaf` | 2 | put | Which *leaf* is from the dandelion? | **zigzag leaf → its outline** · daisy leaf · blade of grass | daisy leaf: That one is round, like a spoon. blade of grass: That is grass. | Yes! It has a zigzag edge. |
+| `w-order` | 2 | order | Put them in *order*. | cards: **flower 1**, **seed ball 2**, **flying seed 3** | First the flower. Then it makes seeds. | Yes! Flower, seeds, and away. |
+| `w-tag-buttercup` | 3 | tag | Hang up the word *buttercup*. | **buttercup → buttercup** · empty tags: buttercup, dandelion | It has five shiny petals. | Yes! That is the buttercup. |
+| `w-five` | 3 | put | Which one has *five* petals? | **buttercup → the ring** · dandelion · daisy, all seen from above | Count the petals. | Yes! One, two, three, four, five. |
+| `w-look` | 3 | open | Look in the long grass. Find the *daisy*. | tabs on three tufts; one hides the **daisy** | Pull a tab and look. | Yes! It was in the long grass. |
+| `w-tag-all` | 3 | tag | Hang up all three *names*. | **daisy**, **dandelion**, **buttercup**, each → its own | daisy: It has white petals. dandelion: It is yellow all over. buttercup: It has five petals. | Yes! You know them all. |
+| `w-both` | 3 | sort | Put them where they belong: *day* and *night*. | **open daisy → light side**, **open dandelion → light side**, **closed daisy → dark side**, **closed dandelion → dark side** | Open in the light. Closed in the dark. | Yes! Open by day, closed by night. |
+
+`w-both`: the lawn is one picture; the left half is in sunlight, the right half in moonlight.
+
+## 3. Lesson 8 · `garden-flowers` · Flowers people grow
+
+**He finds out:** some plants grow by themselves, and some are planted and looked after by people. **Known:** dandelion, daisy, sunflower.
+
+**Ollie's turn, 4 beads**
+
+| Bead | What happens | Lines |
+|---|---|---|
+| 1 | The page turns to `house`. He slides the doors apart; warm light, pots inside. He hangs up *greenhouse* | "I open the *greenhouse*." "People grow plants in here." |
+| 2 | The lavender sways, a bee is on it. He hangs up *lavender* | "This is *lavender*." |
+| 3 | Back to the flower bed. The lavender with its roots is in the tray. He puts it in the hole, the soil closes, crumbs jump | "I *plant* it in the garden." |
+| 4 | He waters it. It stands up straighter | "I give it *water*." |
+
+**His go:** "Open the *greenhouse*." · "Hang up its name: *lavender*." · "*Plant* the lavender." · "Give it *water*." It ends: "You *planted* it."
+
+**Arrival, step 2:** a rose in the greenhouse. The light runs up the stem and stops at each thorn. "This is a *rose*. It has sharp thorns."
+
+| Id | Step | Kind | He hears | Tray, or what he can tap | Tip | Yes |
+|---|---|---|---|---|---|---|
+| `g-tag-lavender` | 1 | tag | Hang up the word *lavender*. | **lavender → lavender** · empty tags: lavender, sunflower (no word) | It has lots of tiny purple flowers. | Yes! That is lavender. |
+| `g-open` | 1 | open | Look for the *plants*. Open the doors. | the tab on the doors | Pull the tab. | Yes! They grow in the greenhouse. |
+| `g-plant` | 1 | put | *Plant* the lavender. Where does it go? | **lavender → hole in the soil** · other place: on the wall | Its roots grow in the soil. | Yes! Its roots are in the soil. |
+| `g-water` | 1 | care | You planted it. What does it *need* now? | **can → soil** · stone | A stone does not help it. | Yes! It needs water. |
+| `g-tag-house` | 1 | tag | Hang up the word *greenhouse*. | **greenhouse → greenhouse** · empty tags: greenhouse, tree (no word) | It is made of glass. | Yes! That is the greenhouse. |
+| `g-tag-rose` | 2 | tag | Hang up the word *rose*. | **rose → rose** · empty tags: rose, lavender | It has thorns. | Yes! That is the rose. |
+| `g-stem` | 2 | put | Which stem is from the *rose*? | **rose stem → under the rose flower** · sunflower stem · lavender stem | sunflower stem: This one is smooth. lavender stem: Those are thin, with purple flowers. | Yes! The rose has thorns. |
+| `g-order` | 2 | order | How do we *plant* it? Put them in order. | cards: **hole 1**, **plant in the hole 2**, **watered 3** | First make a hole. Then the plant. | Yes! Hole, plant, water. |
+| `g-dry` | 2 | care | The rose hangs its head. What does it *need*? | **can → soil** · Sun · stone | Sun: The Sun is out. Look at the soil. stone: A stone does not help it. | Yes! Now it stands up. |
+| `g-find` | 2 | open | Find the *rose*. Look inside. | tabs on: **greenhouse**, a big pot turned over, long grass | Pull a tab and look. | Yes! There is the rose. |
+| `g-wild` | 3 | tap | We did not plant this one. Which one grew by *itself*? | **dandelion** · lavender · rose | lavender: We planted the lavender. rose: We planted the rose. | Yes! Its seed flew here. |
+| `g-how` | 3 | put | How did the *dandelion* get here? | **flying seed → the dandelion** · can · pot | can: Nobody planted it. pot: It did not come in a pot. | Yes! Its seed flew here. |
+| `g-sort` | 3 | sort | Who *planted* it? | **lavender → people**, **rose → people**, **dandelion → by itself**, **daisy → by itself** | lavender: You planted it. rose: It came from the greenhouse. dandelion: Its seed flew here. daisy: It grows in the grass. | Yes! People plant some. Some just grow. |
+| `g-two` | 3 | build | Plant the flower bed. Put *both* in. | **lavender → hole**, **rose → hole** · stone | A stone does not grow. | Yes! What a good garden. |
+| `g-tag-all` | 3 | tag | Hang up both *names*. | **rose → rose**, **lavender → lavender** | rose: It has thorns. lavender: It has tiny purple flowers. | Yes! Rose and lavender. |
+
+Before `g-wild` a seed floats in over the wall, lands in the bed, and a dandelion comes up. **At the end, not marked:** "Choose one for *your* garden." He plants lavender, sunflower or rose in one of three places in the bed, and it stays there.
+
+## 4. Lesson 9 · `tree-names` · Names of trees
+
+**He finds out:** each tree has its own leaves and its own seeds. **Two trees only until step 3.**
+
+**Ollie's turn, 3 beads**
+
+| Bead | What happens | Lines |
+|---|---|---|
+| 1 | The page turns to `wood`. The oak comes near; a branch comes out of it, close. The light runs along one leaf's wavy edge. He hangs up *oak* | "This is an *oak*." "Its leaves have *wavy* edges." |
+| 2 | He swings the leafy twig aside on its brass pin. An acorn hangs there, still swinging. He hangs up *acorn* | "I move the leaves." "An *acorn*." |
+| 3 | The acorn falls, rolls and lies still. It goes into the tray and he plants it. A root, a shoot, two leaves | "I *plant* it." "A tiny oak!" |
+
+**His go:** "Move the *leaves*." · "Hang up its name: *acorn*." · "*Plant* the acorn." It ends: "Your own little *oak*."
+
+**Arrival, step 2:** the other big tree. The five parts of one leaf light up one after another. "This is a *horse chestnut*." "One leaf has five parts." **Arrival, step 3:** "This is a *holly*. Its leaves have sharp points."
+
+| Id | Step | Kind | He hears | Tray, or what he can tap | Tip | Yes |
+|---|---|---|---|---|---|---|
+| `t-tag-acorn` | 1 | tag | Hang up the word *acorn*. | **acorn → acorn** · empty tags: acorn, oak | It sits in a little cup. | Yes! That is an acorn. |
+| `t-look` | 1 | open | Find the *acorn*. Move the leaves. | the tab on the twig | Pull the tab. | Yes! It grows on the oak. |
+| `t-tag-oak` | 1 | tag | Hang up the word *oak*. | **oak → oak** · empty tags: oak, acorn | The oak is the big tree. | Yes! That is the oak. |
+| `t-edge` | 1 | put | Which *leaf* is from the oak? | **oak leaf → its outline on the twig** · apple leaf | Look for the wavy edge. | Yes! It has a wavy edge. |
+| `t-plant` | 1 | care | Grow a new *oak*. What goes in the soil? | **acorn → hole** · oak leaf | A leaf does not grow into a tree. | Yes! A tiny oak is growing. |
+| `t-tag-chestnut` | 2 | tag | Hang up the words *horse chestnut*. | **horse chestnut → horse chestnut** · empty tags: oak, horse chestnut | One leaf has five long parts. | Yes! That is the horse chestnut. |
+| `t-conker` | 2 | open | Find the *conker*. Open the green case. | tabs on: **the case**, the oak twig | Pull a tab and look. | Yes! A shiny brown conker. |
+| `t-home` | 2 | sort | Which tree is it *from*? | **oak leaf → oak**, **acorn → oak**, **big leaf → horse chestnut**, **conker → horse chestnut** | oak leaf: It has wavy edges. acorn: It grows on the oak. big leaf: It has five parts. conker: It was in the green case. | Yes! All back on their trees. |
+| `t-next` | 2 | next | The acorn has a root. What comes *next*? | **small shoot → ring** · big oak · conker | big oak: That takes many, many years. conker: That is from the other tree. | Yes! It grows up slowly. |
+| `t-five` | 2 | put | Which leaf has *five* parts? | **horse chestnut leaf → its outline** · oak leaf · apple leaf | Count the long parts. | Yes! One, two, three, four, five. |
+| `t-tag-holly` | 3 | tag | Hang up the word *holly*. | **holly → holly** · empty tags: holly, oak | Its leaves have sharp points. | Yes! That is the holly. |
+| `t-leaves` | 3 | sort | Put each *leaf* back on its tree. | **oak leaf → oak**, **big leaf → horse chestnut**, **holly leaf → holly** | oak leaf: It has wavy edges. big leaf: It has five parts. holly leaf: It has sharp points. | Yes! Three trees, three leaves. |
+| `t-seed` | 3 | put | What grows on the *holly*? | **red berries → ring on the branch** · acorn · conker | acorn: That grows on the oak. conker: That grows on the horse chestnut. | Yes! Red berries. They are not for eating. |
+| `t-shadow` | 3 | tap | Which leaf has *sharp points*? | **holly leaf** · oak leaf · apple leaf | oak leaf: Its edges are round and wavy. apple leaf: That one is smooth. | Yes! The holly leaf. |
+| `t-tag-all` | 3 | tag | Hang up all three *names*. | **oak**, **horse chestnut**, **holly**, each → its own | oak: Look for wavy leaves. horse chestnut: Look for five parts. holly: Look for sharp points. | Yes! You know three trees. |
+
+## 5. Lesson 10 · `roots-stems` · Roots and stems
+
+**He finds out:** the stem holds the plant up, and the roots hold it in the soil. **Known:** root, leaf, flower. View `patch`.
+
+**Ollie's turn, 4 beads**
+
+| Bead | What happens | Lines |
+|---|---|---|
+| 1 | His bean plant. Light runs up its stem from the soil to the top. He hangs up *stem* | "This is the *stem*." "It holds the leaves up." |
+| 2 | `patch`: a sunflower, the soil is closed. He folds the soil down. He hangs up *roots* | "I open the *soil*." "The *roots*." |
+| 3 | The wind blows. The flower leans far over and comes back; the roots do not move | "The wind *blows*." "The roots hold on." |
+| 4 | Three parts lie in the tray. He puts roots, stem and flower on their outlines; it stands up whole | "I put it *together*." |
+
+**His go:** "Open the *soil*." · "Hang up its name: *roots*." · "Put it *together*." (roots, stem, flower) It ends: the wind blows, and his plant holds.
+
+**Arrival, step 3:** "This is a *poppy*. Its stem is thin and hairy."
+
+| Id | Step | Kind | He hears | Tray, or what he can tap | Tip | Yes |
+|---|---|---|---|---|---|---|
+| `r-tag-stem` | 1 | tag | Hang up the word *stem*. | **stem → stem** · empty tags: stem, roots | It holds the leaves up. | Yes! That is the stem. |
+| `r-find` | 1 | open | Find the *roots*. | the tab on the soil | Pull the tab. | Yes! Roots grow in the soil. |
+| `r-tag-roots` | 1 | tag | Hang up the word *roots*. | **roots → roots** · empty tags: stem, roots | They are in the soil. | Yes! Those are the roots. |
+| `r-build` | 1 | build | Put the sunflower *together*. | **roots**, **stem**, **flower**, each → its outline | roots: They go in the soil. stem: It goes in the middle. flower: It goes at the top. | Yes! Roots, stem and flower. |
+| `r-hold` | 1 | tap | The wind blows. Which part *holds on* in the soil? | **roots** · flower | The flower moves in the wind. | Yes! The roots hold on. |
+| `r-falls` | 2 | care | This plant falls over. What is *missing*? | **roots → under the stem** · leaf · flower | leaf: It has leaves. Look under the soil. flower: It has a flower. Look under the soil. | Yes! Now it stands. |
+| `r-long` | 2 | put | The dandelion has one *long root*. Which one? | **long root → its outline** · sunflower roots | Those are lots of thin roots. | Yes! One long root. |
+| `r-build-dandy` | 2 | build | Put the dandelion *together*. | **root**, **leaves**, **flower**, each → its outline | root: It goes in the soil. leaves: They lie on the ground. flower: It goes at the top. | Yes! Root, leaves and flower. |
+| `r-bean` | 2 | tag | Hang up the word *stem*. | **stem → stem** · empty tags: stem, cane (no word) | The stem winds round the cane. | Yes! The stem winds round. |
+| `r-where` | 2 | sort | Where does it *grow*? | **roots → in the soil**, **long root → in the soil**, **leaf → above**, **flower → above** | Roots grow in the soil. The rest grows above. | Yes! Roots below, the rest above. |
+| `r-tag-poppy` | 3 | tag | Hang up the word *poppy*. | **poppy → poppy** · empty tags: poppy, sunflower (no word) | It has red petals. | Yes! That is the poppy. |
+| `r-build-poppy` | 3 | build | Put the poppy *together*. | **roots**, **stem**, **flower**, each → its outline | roots: They go in the soil. stem: It goes in the middle. flower: It goes at the top. | Yes! Every part is in place. |
+| `r-tops` | 3 | sort | Which *root* is from which plant? | **long root → dandelion**, **many roots → sunflower** | long root: The dandelion has one long root. many roots: The sunflower has lots of roots. | Yes! Every plant has its roots. |
+| `r-look` | 3 | open | One plant has one *long root*. Look for it. | tabs on the soil of: sunflower, poppy, **dandelion** | Pull a tab and look. | Yes! One long root. |
+| `r-tag-all` | 3 | tag | Hang up all three *words*. | **stem**, **roots**, **flower**, each → its own | stem: It holds the leaves up. roots: They hold on in the soil. flower: It is at the top. | Yes! You know the parts. |
+
+In `r-falls` the wind really tips the plant; when the roots are there, the same wind comes again and it stands.
+
+## 6. Lesson 11 · `plant-tree` · Flowers, leaves and trunks
+
+**He finds out:** a tree is a plant too. It has roots, a stem (called a trunk), branches, leaves and flowers. **Known:** roots, stem, leaf, and the snail.
+
+**Ollie's turn, 4 beads**
+
+| Bead | What happens | Lines |
+|---|---|---|
+| 1 | The apple tree in the garden. The light runs up the trunk. He hangs up *trunk* | "This is the *trunk*." "It is the stem of a tree." |
+| 2 | The light runs out along a branch, small leaves move. He hangs up *branch* | "This is a *branch*." |
+| 3 | He folds the soil down: big roots | "A tree has *roots* too." |
+| 4 | The snail is in the tray. He puts it at the foot and it goes up along the path: trunk, branch, leaf. Slowly, with its trail | "Up the *trunk*, along the *branch*." "It finds a leaf." |
+
+**His go:** "Hang up its name: *trunk*." · "Hang up its name: *branch*." · "Take the *snail* up to a leaf." It ends: the snail eats a small bite.
+
+**Arrival, step 2:** a branch with flowers comes close. "Flowers on a tree are called *blossom*."
+
+| Id | Step | Kind | He hears | Tray, or what he can tap | Tip | Yes |
+|---|---|---|---|---|---|---|
+| `p-tag-trunk` | 1 | tag | Hang up the word *trunk*. | **trunk → trunk** · empty tags: trunk, branch | It goes up from the ground. | Yes! That is the trunk. |
+| `p-snail` | 1 | open | Take the *snail* up to a leaf. | the tab with the snail, along the path | Go up the trunk first. | Yes! Trunk, branch, leaf. |
+| `p-tag-branch` | 1 | tag | Hang up the word *branch*. | **branch → branch** · empty tags: trunk, branch | It grows out of the trunk. | Yes! That is a branch. |
+| `p-leaf` | 1 | put | Where does this *leaf* grow? | **leaf → branch** · other place: trunk | Leaves grow on the branches. | Yes! On a branch. |
+| `p-thick` | 1 | tap | Tap the *thickest* part. | **trunk** · branch | A branch is thinner. | Yes! The trunk is thick and strong. |
+| `p-tag-blossom` | 2 | tag | Hang up the word *blossom*. | **blossom → blossom** · empty tags: blossom, leaf | It is the flower of a tree. | Yes! That is blossom. |
+| `p-bee` | 2 | care | An apple can *grow* here. Who helps? | **bee → blossom** · snail | The snail eats leaves. | Yes! The bee came. An apple grew. |
+| `p-build` | 2 | build | Put the *tree* together. | **roots**, **trunk**, **branches**, each → its outline | roots: They go in the soil. trunk: It goes in the middle. branches: They go at the top. | Yes! Roots, trunk and branches. |
+| `p-roots` | 2 | open | Does a tree have *roots*? Look. | the tab on the soil | Pull the tab. | Yes! Big, strong roots. |
+| `p-same` | 2 | sort | Match the *same* parts. | **tree roots → flower's roots**, **trunk → flower's stem**, **blossom → flower** | tree roots: They grow in the soil. trunk: It is the stem of a tree. blossom: It is the flower of a tree. | Yes! A tree is a plant too. |
+| `p-wind` | 3 | tap | The wind blows. Which one *bends*? | **sunflower stem** · apple tree's trunk | The trunk is thick. It stays still. | Yes! A thin stem bends. |
+| `p-sort` | 3 | sort | Does it have a *trunk*? | **apple tree → trunk**, **oak → trunk**, **daisy → no trunk**, **sunflower → no trunk** | apple tree: It is a tree. oak: It is a tree. daisy: It has a small, thin stem. sunflower: It has a green stem. | Yes! Trees have a trunk. |
+| `p-build-two` | 3 | build | Two plants! Put the *stem* and the *trunk* in. | **trunk → tree**, **stem → sunflower** | trunk: It is for the tree. stem: It is for the flower. | Yes! A trunk and a stem. |
+| `p-order` | 3 | order | Put the *apple* story in order. | cards: **blossom 1**, **little apple 2**, **red apple 3** | First the flower, like the bean. | Yes! Blossom, then an apple. |
+| `p-tag-all` | 3 | tag | Hang up all three *words*. | **roots**, **trunk**, **branch**, each → its own | roots: They are in the soil. trunk: It goes up from the ground. branch: It grows out of the trunk. | Yes! You know the parts of a tree. |
+
+## 7. Lesson 11b · `food-parts` · Fruit, seeds and parts we eat
+
+**He finds out:** a fruit has seeds inside. We also eat roots and leaves. **Known:** seed, pod, roots, leaf.
+
+**Ollie's turn, 4 beads**
+
+| Bead | What happens | Lines |
+|---|---|---|
+| 1 | The page turns to `veg`. A ripe tomato swings on its plant. He hangs up *tomato* | "People grow *food* here." "A *tomato*." |
+| 2 | One lies on the bench with a thin line. He slides the halves apart; the seeds shine | "A grown-up cut this one." "There are *seeds* inside." |
+| 3 | He hangs up *fruit* on it | "It has seeds, so it is a *fruit*." |
+| 4 | A tomato seed is in the tray. He plants it, the Sun goes over, a small plant comes up | "A new *tomato* plant!" |
+
+**His go:** "*Open* the tomato." · "Hang up its name: *fruit*." · "*Plant* a tomato seed." It ends with a small red tomato on his own plant.
+
+**Arrival, step 2:** a pod opens along its edge. "These are *peas*. They are the seeds." **Arrival, step 3:** a hand pulls green leaves; the soil opens, crumbs fall, and there is a carrot. "This is a *carrot*. It is a root."
+
+| Id | Step | Kind | He hears | Tray, or what he can tap | Tip | Yes |
+|---|---|---|---|---|---|---|
+| `f-tag-tomato` | 1 | tag | Hang up the word *tomato*. | **tomato → tomato** · empty tags: tomato, leaf | It is round and red. | Yes! That is a tomato. |
+| `f-open` | 1 | open | Are there *seeds* inside? Look. | the tab on the tomato | Pull the tab. | Yes! Lots of little seeds. |
+| `f-tag-fruit` | 1 | tag | Hang up the word *fruit*. | **fruit → the open tomato** · empty tags: fruit, leaf | A fruit has seeds inside. | Yes! A tomato is a fruit. |
+| `f-gap` | 1 | put | Where does this *seed* go? | **tomato seed → inside the tomato** · other place: on the leaf | Look for more seeds like it. | Yes! Seeds are inside the fruit. |
+| `f-plant` | 1 | care | Grow a new *tomato* plant. | **tomato seed → soil** · tomato leaf | A seed grows into a new plant. | Yes! A new plant is growing. |
+| `f-tag-peas` | 2 | tag | Hang up the word *peas*. | **peas → peas** · empty tags: peas, pod | They are round, in a row. | Yes! Those are the peas. |
+| `f-look` | 2 | open | Find the *peas*. Open one. | tabs on: **pod**, tomato, apple | Pull a tab and look. | Yes! The peas are in the pod. |
+| `f-seeds` | 2 | sort | Put each *seed* back in its fruit. | **pea → pod**, **pip → apple**, **tomato seed → tomato** | pea: It is round and green. pip: It is brown. tomato seed: It is small and flat. | Yes! Every fruit has its seeds. |
+| `f-pea-next` | 2 | next | A pea is in the soil. What comes *next*? | **small shoot → ring** · pod · flower | pod: The pod comes much later. flower: The flower comes later. | Yes! A pea is a seed. |
+| `f-find-seeds` | 2 | tap | Tap the *seeds*. | **peas** · green pod · leaf | The seeds are inside. They are round. | Yes! Peas are seeds. |
+| `f-tag-carrot` | 3 | tag | Hang up the word *carrot*. | **carrot → carrot** · empty tags: carrot, lettuce (no word) | It is long and orange. | Yes! That is a carrot. |
+| `f-pull` | 3 | open | We eat this *root*. Pull it up. | tabs on the leaves of: **carrot**, lettuce | Pull and look. Is there a big root? | Yes! A carrot is a root. |
+| `f-part` | 3 | sort | Which *part* do we eat? | **carrot → root**, **lettuce → leaves**, **tomato → fruit** | carrot: It grew in the soil. lettuce: It is flat and green. tomato: It has seeds inside. | Yes! Root, leaves and fruit. |
+| `f-sort` | 3 | sort | Are there *seeds* inside? | **tomato → seeds**, **pod → seeds**, **carrot → no seeds**, **lettuce → no seeds** | tomato: Remember what was inside. pod: Remember the peas. carrot: It is a root. lettuce: It is leaves. | Yes! Fruits have seeds inside. |
+| `f-lunch` | 3 | put | Which one is a *fruit*? Put it on the plate. | **tomato → plate** · carrot · lettuce | carrot: It has no seeds. It is a root. lettuce: It has no seeds. We eat its leaves. | Yes! It has seeds inside. |
+
+In `f-sort` each thing opens when it lands, so that he sees it is true.
+
+## 8. Lesson 12 · `tree-year` · Trees through the year
+
+**He finds out:** the oak changes all year and then it starts again; some trees stay green. The oak stands on the paper wheel (`wheel`), with the same trunk and branches in the same place at every stop. Between two stops the leaves really turn colour, let go and fall one by one, or open from buds. The light and the grass change with them.
+
+**Ollie's turn, 4 beads**
+
+| Bead | What happens | Lines |
+|---|---|---|
+| 1 | The oak with green leaves. The wheel slides in under it. He turns one stop: brown, and they fall | "I turn the *wheel*." "The leaves go brown and *fall*." |
+| 2 | One stop: bare branches, thin light, a robin sits there | "Now it has *no leaves*." |
+| 3 | One stop: small light green leaves open | "*New leaves* grow." |
+| 4 | One stop: full and green again. He hangs up *year* on the wheel | "Green again! That was one *year*." |
+
+**His go:** "Turn the *wheel* all the way round." (no words at the stops, he can look) · "Hang up its name: *year*." It ends: "One *year* went by."
+
+**Arrival, step 2:** a holly beside the oak, on one wheel. He turns to the bare oak. "The oak has no leaves. The holly is still *green*." "It is *evergreen*." **Arrival, step 3:** the oak drops its last leaf. "It loses all its leaves. It is *deciduous*."
+
+| Id | Step | Kind | He hears | Tray, or what he can tap | Tip | Yes |
+|---|---|---|---|---|---|---|
+| `y-bare` | 1 | turn | Turn the wheel. Stop when it has *no leaves*. | the wheel; stop at the **bare oak** | Keep turning. Look at the branches. | Yes! It has no leaves now. |
+| `y-tag-year` | 1 | tag | Hang up the word *year*. | **year → the wheel** · empty tags: year, oak | All the way round is one year. | Yes! One year. |
+| `y-next-bare` | 1 | next | The leaves are falling. What comes *next*? | **bare oak → ring** · green oak | All the leaves fall first. | Yes! Now it has no leaves. |
+| `y-next-new` | 1 | next | It has no leaves. What comes *next*? | **oak with new leaves → ring** · brown oak | The brown leaves are gone. | Yes! New leaves grow. |
+| `y-stop-new` | 1 | turn | Turn the wheel. Stop when *new leaves* grow. | the wheel; stop at the **new leaves** | They are small and light green. | Yes! Small new leaves. |
+| `y-tag-evergreen` | 2 | tag | Hang up the word *evergreen*. | **evergreen → holly** · empty tags: evergreen, oak | It stays green all year. | Yes! The holly is evergreen. |
+| `y-order` | 2 | order | Put them in *order*. | cards: **green 1**, **brown 2**, **bare 3** | They go brown before they fall. | Yes! Green, brown, no leaves. |
+| `y-kept` | 2 | tap | Which tree *still* has its leaves? | **holly** · oak | The oak has no leaves now. | Yes! The holly is still green. |
+| `y-leaf` | 2 | put | This brown leaf fell. Which *tree* is it from? | **brown leaf → oak** · other place: holly | Holly leaves have sharp points. | Yes! It fell from the oak. |
+| `y-turn-ever` | 2 | turn | Turn the wheel. Which tree is *evergreen*? | the wheel, then tap **holly** · oak | Turn until one of them is bare. | Yes! It stayed green all year. |
+| `y-tag-deciduous` | 3 | tag | Hang up the word *deciduous*. | **deciduous → oak** · empty tags: deciduous, evergreen | It loses all its leaves. | Yes! The oak is deciduous. |
+| `y-pine` | 3 | turn | Two new trees. Turn the wheel. Which is *evergreen*? | the wheel, then tap **pine** · birch | Turn until one of them is bare. | Yes! The pine is evergreen. |
+| `y-order-new` | 3 | order | What happens after that? Put them in *order*. | cards: **bare 1**, **new leaves 2**, **green 3** | New leaves are small at first. | Yes! The leaves grew again. |
+| `y-sort` | 3 | sort | Does it stay *green* all year? | **holly → evergreen**, **pine → evergreen**, **oak → deciduous**, **birch → deciduous** | holly: Remember, it stayed green. pine: Remember, it stayed green. oak: It lost its leaves. birch: It lost its leaves. | Yes! Some stay green. Some don't. |
+| `y-tag-both` | 3 | tag | Hang up both *words*. | **evergreen → pine**, **deciduous → birch** | evergreen: It is green all year. deciduous: It loses all its leaves. | Yes! Now you know both. |
+
+In `y-sort` each tree turns to the bare stop as it lands: two go bare, two stay green.
+
+## 9. Lesson 12b · `living-or-not` · Living or not living
+
+**He finds out:** living things grow and need food or water. A stone and a toy don't. He finds it out with a real test, and then he sorts. Kas asked for this one himself.
+
+**Ollie's turn, 4 beads**
+
+| Bead | What happens | Lines |
+|---|---|---|
+| 1 | `pots`: two cut-open pots. A bean seed goes in one, a stone in the other | "A seed here. A stone here." |
+| 2 | He waters both. The Sun goes over three times | "I give *both* water." "The days go by." |
+| 3 | Root, shoot, leaves. He hangs up *living* | "The plant *grew*." "It is *living*." |
+| 4 | The stone lies there. Quite still for two seconds. He hangs up *not living* | "The stone did not grow." "It is *not living*." |
+
+**His go:** "Put the *seed* and the *stone* in." · "Give *both* water." · "Hang up the word *living*." It ends: his plant opens its leaves, the stone just lies there.
+
+| Id | Step | Kind | He hears | Tray, or what he can tap | Tip | Yes |
+|---|---|---|---|---|---|---|
+| `v-tag-not` | 1 | tag | Hang up the words *not living*. | **not living → stone** · empty tags: living, not living | It did not grow. | Yes! A stone is not living. |
+| `v-water` | 1 | care | One will *grow*. Give it water. | **can → the seed's pot** · other place: the stone's pot | A stone does not grow. | Yes! The seed is growing. |
+| `v-tag-living` | 1 | tag | Hang up the word *living*. | **living → plant** · empty tags: living, not living | It grew. | Yes! The plant is living. |
+| `v-next` | 1 | next | Both had water. What does the *seed* look like now? | **seedling → ring in its pot** · seed · stone | seed: It had water. It did not stay the same. stone: A seed does not turn into a stone. | Yes! It grew. |
+| `v-grew` | 1 | tap | Which one *grew*? | **plant** · stone | The stone is still the same. | Yes! Living things grow. |
+| `v-snail` | 2 | care | Who *eats* the leaf? | **leaf → snail** · other places: stone, toy car | stone: A stone does not eat. toy car: A toy does not eat. | Yes! The snail eats. It is living. |
+| `v-car` | 2 | open | Push the car. Does it *move* by itself? | the tab on the toy car | Push it with the tab. | Yes! You pushed it. It is not living. |
+| `v-tag-two` | 2 | tag | Hang up *living* and *not living*. | **living → snail**, **not living → toy car** | living: It eats and grows. not living: It does not eat or grow. | Yes! You know why. |
+| `v-still` | 2 | tap | They are both still. Which one is *living*? | **snail in its shell** · stone | Wait and watch. Who comes out? | Yes! It was only resting. |
+| `v-sort` | 2 | sort | Is it *living*? | **plant → living**, **snail → living**, **stone → not living**, **toy car → not living** | plant: It grows. snail: It eats and grows. stone: It does not grow. toy car: It moves when you push it. | Yes! Living things grow. |
+| `v-oak` | 3 | turn | No leaves! Is the oak *living*? Turn the wheel. | the wheel; stop at the **new leaves** | Keep turning and watch the branches. | Yes! New leaves grow. It is living. |
+| `v-robins` | 3 | care | Which *robin* eats the berry? | **berry → robin** · other places: tin robin, plastic bird | tin robin: It is made of tin. plastic bird: It is a toy with wheels. | Yes! This robin is living. |
+| `v-tag-robins` | 3 | tag | Hang up *living* and *not living*. | **living → robin**, **not living → tin robin** | living: It eats and grows. not living: It has a key. It is a toy. | Yes! One is living. One is a toy. |
+| `v-garden` | 3 | tap | Find something *not living* in the garden. | **can** · snail · sunflower | snail: The snail eats and grows. sunflower: The sunflower grows. | Yes! The can is not living. |
+| `v-sort-big` | 3 | sort | Is it *living*? | two and two from: **robin, bare oak, daisy, ladybird, frog → living** · **tin robin, can, pot, stone, toy car → not living** | living: It grows. not living: It does not eat or grow. | Yes! You sorted them all. |
+
+When a living thing lands in its tray it moves a little. The others stay quite still. In `v-still` both lie still for two quiet seconds; after the right answer the snail comes out.
+
+**The end of the chapter:** the garden, quiet. Each living thing moves once, one after another. The stone and the can do not. "All of these are *living*."
 
 ---
 
-## 14. The garden goes on filling up
+## 10. The garden goes on filling up
 
-| Finished | What stays |
-|---|---|
-| 7 | daisies and dandelions in the grass |
-| 8 | the plant he chose, where he planted it |
-| 9 | a tiny oak in a pot, from the acorn |
-| 10 | three poppies at the foot of the wall |
-| 11 | the snail, now on the apple trunk |
-| 11b | a tomato plant and a row of carrots |
-| 12 | a small holly by the wall |
-| 12b | the watering can and the toy car, on the path |
+7 daisies and dandelions in the grass · 8 the plant he chose, where he planted it · 9 his tiny oak in a pot · 10 three poppies by the wall · 11 the snail, now on the apple tree's trunk · 11b a tomato plant and a row of carrots · 12 a small holly by the wall · 12b the can and the toy car on the path. Plants stay; three animals at a time, others on another day. His bean plant is still the first thing one sees.
 
-Plants stay. The animals take turns: three of them at a time on the front page, a different three on another day. The picture must stay calm: his bean plant is still the first thing one sees.
+## 11. Pictures
 
-## 15. Check before you hand it over
-
-**Before you build each question,** use the five checks in `science/living-earth/LEARNED.md`. **By hand, once, with your own eyes, at 1366 × 650 with the sound on:** all eight lessons to the end of step 3. Then one scene, every paper move and one question of each new kind at 1024 × 768, 768 × 1024 and 390 × 844, and once in calm mode. Every paper move: dragged, tapped, with the keyboard, let go halfway, and dragged off the screen.
-
-**By `check-plants.mjs`,** which reads the tables in this file, everything `check-reception.mjs` checks, and also: every lesson has at least one of `look`, `build`, `sort`, `order`, `turn` or `make` in each step (lesson 12, step 1 has `turn`); no `sort` has a thing he hasn't met; an opened flap, door or branch is never counted as a miss. `check-reception.mjs` must still pass.
-
-Also: `node tools/check-game.mjs science/living-things.html` and `node tools/check-all.mjs`; a save from lessons 1 to 6 still opens; leaving in the middle of a sort and coming back.
-
-**Hand over:** the branch name; one screenshot of each scene's last beat, of each paper move half open, and of each new kind of question; and an honest list of anything that is different from this script or not tested.
-
-## 16. Pictures to paint
-
-All new and in the garden's style. Pieces from lessons 1 to 6 may be used again when they are the same thing. Loose pieces have see-through backgrounds, a soft cut edge and no shadow box. Paint what is *behind* a flap, door or branch as its own whole layer.
-
-**Show Kas these first in the chat, then carry on:** `lawn` with the Sun half up; the greenhouse with its doors half open; the oak on its wheel.
-
-| Group | Pieces |
-|---|---|
-| Places | lawn; greenhouse with separate doors; patch with a separate soil front; wood; vegetable patch with bench; two cut-open pots |
-| Paper parts | the thumb tab; the year wheel with a scalloped edge and a brass pin; two sorting trays; the faint outlines for `build`; a path with three places for `order`; two brass pins |
-| Wild flowers | daisy open, closed and from above, with leaves; dandelion open, closed and from above, zigzag leaf, seed ball, one flying seed, tiny new plant; buttercup, also from above; three tufts of long grass |
-| Garden flowers | lavender, sunflower and rose, each in a pot and with bare roots; the three stems, close; empty pot |
-| Trees | oak, horse chestnut, holly and apple branches with a leafy twig that swings; one leaf of each; acorn; conker in its case, closed and open, and alone; red berries; acorn shoot; whole oak, holly, birch and pine at the four stops, trunk and branches exactly the same each time |
-| Plant parts | sunflower, dandelion and poppy as roots, stem or leaves, and flower that fit together without a gap; bean roots; apple tree as roots, trunk and crown that fit together; blossom branch |
-| Food | tomato plant; tomato closed and as two halves; pea plant; pod closed and open; one pea; one tomato seed; apple as two halves; carrot in the soil and pulled up; lettuce; carrot and lettuce cut open |
-| Living or not | stone; toy car; tin robin with a key; plastic robin; plus the robin, snail, ladybird and frog he knows |
+Keep what is in `art/plants/`. **Paint new only:** a small glass pane or two for the closed greenhouse if the doors hide everything; a plate; the hole in the flower bed; leaves that can fall one by one (oak green, oak brown); the two tray signs (a hand planting, a flying seed; a green tree, a bare tree). **Make lighter:** `veg` and `wood` (under 400 KB each) and the ten whole trees (under 60 KB each). Delete what no script uses.
