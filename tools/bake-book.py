@@ -52,6 +52,7 @@ WORDS_DIR = BOOKS / '_words'
 WORDS_MAP = WORDS_DIR / 'words-map.json'
 CATALOG = BOOKS / 'catalog.json'
 WAITING = 'books/WAITING-LIST.md'
+PLAN = 'books/STORY-PLAN.md'       # what each book is about, and how a story should feel
 
 # One voice for every single-word clip, whatever voice a book is read in, so shared words always match.
 WORD_VOICE = 'en-GB-Chirp3-HD-Sulafat'
@@ -63,7 +64,7 @@ ART_MAX_BYTES = 150_000
 CELL_MIN_W = 500     # Kas, 22 Dec 2026: pictures from a grid may be this small
 BANDS = {'eyfs', 'y1', 'y2', 'y3', 'y4', 'y5', 'y6'}
 SHELVES = {'Everyday stories', 'Tales everyone knows', 'The real world', 'Feelings and new places', 'Mysteries',
-           'Poems and plays'}
+           'Poems and plays', 'Strange and funny'}
 # How a page is set (library/picture.css). Kept the same as LAYOUTS in library/reader.js.
 LAYOUTS = ('left', 'right', 'inset', 'inset-right', 'corner-left', 'corner-right', 'centre', 'sky', 'classic')
 SMALL_LAYOUTS = {'inset', 'inset-right', 'classic'}     # the only ones a small picture looks sharp in
@@ -189,6 +190,8 @@ def load_story(slug):
         problems.append('story.json needs "pages"')
     if story.get('topic') not in SHELVES:
         problems.append(f'"topic" is the shelf: one of {", ".join(sorted(SHELVES))}')
+    if story.get('series') and story['series'] not in load_json(BOOKS / 'series.json'):
+        problems.append(f'"series" is whose book it is: one of the names in books/series.json, or leave it out')
     if story.get('cloth') not in CLOTHS:
         problems.append(f'"cloth" is the colour of the cover: one of {", ".join(sorted(CLOTHS))}')
     voices = story.get('voices') or {}
@@ -396,6 +399,11 @@ def make_pictures(folder, count, cover_page):
         print(f'  picture {name}: {out.stat().st_size // 1024} KB')
 
 
+def with_series(about, story):
+    """Whose book it is goes in the catalogue only: book.json stays as it was baked (Story Time checks it hasn't changed)."""
+    return {**about, 'series': story['series']} if story.get('series') else about
+
+
 def put_on_shelf(path, about):
     slug, catalog = about['id'], load_json(path)
     entry = {**about, 'cover': f'books/{slug}/cover.webp', 'book': f'books/{slug}/book.json'}
@@ -514,7 +522,7 @@ def bake(slug, again):
     extra = {k: story[k] for k in ('voices',) if story.get(k)}
     save_json(book_path, {**about, 'voice': story['voice'], **extra, 'pages': out_pages})
     save_bank(bank)
-    put_on_shelf(CATALOG, about)
+    put_on_shelf(CATALOG, with_series(about, story))
     size = sum(p.stat().st_size for p in folder.rglob('*') if p.is_file() and 'raw' not in p.parts)
     print(f'Done: {count} pages, {len(new)} new words, {len(keys) - len(new)} reused, {size / 1e6:.1f} MB.')
     print('Now run: node tools/check-library.mjs')
@@ -577,7 +585,8 @@ def copy_book(slug, source, site):
             bank[k] = {**theirs[k], 'audio': f'books/_words/audio/{clip_name(k)}'}
             shutil.copyfile(clip, site / bank[k]['audio'])
     save_bank(bank, bank_path)
-    put_on_shelf(site / 'books/catalog.json', {k: book[k] for k in ('id', 'title', 'band', 'pageCount', 'topic', 'cloth')})
+    about = {k: book[k] for k in ('id', 'title', 'band', 'pageCount', 'topic', 'cloth')}
+    put_on_shelf(site / 'books/catalog.json', with_series(about, story if story.get('series') else plan))
     return book
 
 
@@ -730,6 +739,15 @@ def add_idea(idea):
     print(f'Added to the waiting list: {idea}')
 
 
+def idea_for(title):
+    """What books/STORY-PLAN.md says happens in this book, or nothing."""
+    for line in git(ROOT, 'show', f'origin/main:{PLAN}').splitlines():
+        cells = [c.strip() for c in line.strip('| ').split(' | ')]
+        if line.startswith('| ') and len(cells) == 4 and slug_of(cells[0]) == slug_of(title):      # book, shelf, whose, what happens
+            return cells[-1]
+    return ''
+
+
 def start(wanted, maker, title):
     if not maker:
         raise BookError('say who is making it, such as: start --by ChatGPT')
@@ -760,6 +778,9 @@ def start(wanted, maker, title):
 
     change_live(change)
     print(f'Yours: {taken["line"]}\nFolder: books/{taken["slug"]}/')
+    idea = idea_for(WaitingList.title(taken['line']))
+    if idea:
+        print(f'The idea: {idea}\nThe rules for a good story, and who lives in each world: {PLAN}')
     print('The story is written and agreed: get the latest main, then paint.' if taken['ready'] else
           'There is no story yet: write it, and show Kas before you paint anything.')
 

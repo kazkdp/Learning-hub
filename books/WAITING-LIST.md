@@ -4,12 +4,16 @@ One list for everybody, so no book is made twice. The next book is the first one
 
 **Kas:** to add an idea, tell any of the AIs "add this to the book waiting list", or type a new line starting with `- ` under "Kas's ideas" here on GitHub. A few words are enough. Move a line up to have it made sooner.
 
+**How it is ordered (Kas, 24 Dec 2026):** first one book from each new world, then the books that stand alone, then the second and later books of the new worlds. Kas moves a world's next book up when its first one keeps being opened. A line is title · school year · shelf · whose book it is.
+
+**What each book is about,** the rules for a good story, and the titles put aside for now: `books/STORY-PLAN.md`.
+
 **AIs:** change this file only with `tools/bake-book.py` (`list`, `add`, `start`, `drop`; `publish` ticks a book off by itself). The steps are in `books/HOW-TO-MAKE-A-BOOK.md`.
 
 ## Being made now
 
-- The Three Little Pigs · Year 1 · Tales everyone knows · ChatGPT, 22 Dec 2026
 - Wheels · Reception · The real world · ChatGPT, 22 Dec 2026
+- Oddle · Reception · Strange and funny · Oddle · ChatGPT, 24 Dec 2026
 
 ## Story ready
 
@@ -17,96 +21,95 @@ One list for everybody, so no book is made twice. The next book is the first one
 
 ## From the plan
 
+- Mrs Puddock's Mud Shop · Reception · Strange and funny · Mrs Puddock's Mud Shop
+- Night Bus Nine · Year 1 · Strange and funny · Night Bus Nine
+- Exactly · Year 2 · Strange and funny · Exactly
+- Juno and the Lift · Year 2 · Strange and funny · Juno and the Lift
+- Slow Street · Year 3 · Strange and funny · Slow Street
+- The Comet Yard · Year 3 · Strange and funny · The Comet Yard
+- Spin! · Reception · Strange and funny
+- Ben and the Snowy Kitchen · Year 1 · Mysteries · Ben
+- The Longest Marble Run in the World · Year 2 · Strange and funny
+- How a Lift Knows Where to Stop · Year 3 · The real world
+- The Thing in Locker Nineteen · Year 4 · Strange and funny
+- The Locked Room · Year 5 · Mysteries · Idris
+- The Baker Who Raised a City · Year 6 · Strange and funny
+- Pip and the Jam Feet · Reception · Everyday stories · Pip
+- Wobbleton · Year 1 · Strange and funny
+- The Missing Key · Year 2 · Mysteries · Ben
+- Frog and Owl and the Perfect Puddle · Year 3 · Poems and plays · Frog and Owl
+- Down to the Deepest Place · Year 4 · The real world
+- The Keeper of Slow Things · Year 5 · Strange and funny
+- The Quiet Witness · Year 6 · Mysteries · Idris
+- The Bubble That Did Not Pop · Reception · Strange and funny
+- The Big Box · Year 1 · Everyday stories
 - Little Red Riding Hood · Year 2 · Tales everyone knows
-- Someone New at Our Table · Year 3 · Feelings and new places
-- The Last Train North · Year 4 · Mysteries
-- The Owl and the Pussy-Cat and Other Old Poems · Year 5 · Poems and plays
-- Darwin's Finches · Year 6 · The real world
+- Frog and Owl Wait for Snow · Year 3 · Poems and plays · Frog and Owl
+- The Last Train North · Year 4 · Mysteries · Idris
+- Ten Minutes to Space · Year 5 · The real world
+- Alice in Wonderland · Year 6 · Tales everyone knows
 - Where Is Cat? · Reception · Everyday stories
 - The Three Billy Goats Gruff · Year 1 · Tales everyone knows
-- A Trip to the Dentist · Year 2 · Feelings and new places
-- The Clock That Ran Backwards · Year 3 · Mysteries
-- Poems That Make a Shape · Year 4 · Poems and plays
-- The Vikings · Year 5 · The real world
-- Moving Day · Year 6 · Everyday stories
-- The Enormous Turnip · Reception · Tales everyone knows
-- A New Pair of Shoes · Year 1 · Feelings and new places
-- The Missing Key · Year 2 · Mysteries
-- A Stone Age Day · Year 3 · The real world
-- A Roman Soldier's Day · Year 4 · The real world
-- The Allotment · Year 5 · Everyday stories
-- Alice in Wonderland · Year 6 · Tales everyone knows
-- Loud! Quiet! · Reception · Feelings and new places
-- Rainy Day Rhymes · Year 1 · Poems and plays
-- Poems to Say Out Loud · Year 2 · Poems and plays
-- The Den in the Rain · Year 3 · Everyday stories
-- The Broken Window · Year 4 · Everyday stories
-- Beowulf · Year 5 · Tales everyone knows
-- A New School · Year 6 · Feelings and new places
-- Nursery Rhymes · Reception · Poems and plays
-- What a Bus Driver Does · Year 1 · The real world
 - Inside a Beehive · Year 2 · The real world
-- Anansi and the Stories · Year 3 · Tales everyone knows
+- The Clock That Ran Backwards · Year 3 · Mysteries
 - Theseus and the Minotaur · Year 4 · Tales everyone knows
-- The Way I See It · Year 5 · Feelings and new places
-- The Quiet Witness · Year 6 · Mysteries
-- In the Garden · Reception · The real world
-- A Kite Up a Tree · Year 1 · Everyday stories
-- The Wrong Bus · Year 2 · Everyday stories
-- I Don't Want to Talk Right Now · Year 3 · Feelings and new places
-- What Did She Mean? · Year 4 · Feelings and new places
-- The Locked Room · Year 5 · Mysteries
-- A Midsummer Night's Dream, told short · Year 6 · Poems and plays
-- My Red Coat · Reception · Everyday stories
-- Jack and the Beanstalk · Year 1 · Tales everyone knows
+- The Island of Machines · Year 5 · Mysteries
+- Inside the Storm · Year 6 · The real world
+- The Enormous Turnip · Reception · Tales everyone knows
+- Big Diggers · Year 1 · The real world
 - The Tortoise and the Hare · Year 2 · Tales everyone knows
 - The Museum After Dark · Year 3 · Mysteries
-- Electricity at Home · Year 4 · The real world
-- The Planets · Year 5 · The real world
-- Home in the Second World War · Year 6 · The real world
-- Goldilocks and the Three Bears · Reception · Tales everyone knows
-- Waiting My Turn · Year 1 · Feelings and new places
-- The Map in the Attic · Year 2 · Mysteries
-- Volcanoes · Year 3 · The real world
-- Night Shift at the Bakery · Year 4 · Everyday stories
-- The Voyage of Odysseus · Year 5 · Tales everyone knows
-- The Wind in the Willows · Year 6 · Tales everyone knows
-- My Day · Reception · Feelings and new places
-- From Seed to Sunflower · Year 1 · The real world
-- The Great Fire of London · Year 2 · The real world
-- The Swimming Badge · Year 3 · Everyday stories
 - King Midas · Year 4 · Tales everyone knows
-- The Island of Machines · Year 5 · Mysteries
-- How the Internet Works · Year 6 · The real world
-- Animal Rhymes · Reception · Poems and plays
-- Gran's Noisy Kitchen · Year 1 · Everyday stories
-- Two Friends and One Bench · Year 2 · Everyday stories
-- The Stonecutter · Year 3 · Tales everyone knows
-- The Party with a Quiet Room · Year 4 · Feelings and new places
 - How Bridges Stay Up · Year 5 · The real world
 - A Christmas Carol · Year 6 · Tales everyone knows
-- Hot and Cold · Reception · The real world
-- The Elves and the Shoemaker · Year 1 · Tales everyone knows
-- The Ugly Duckling · Year 2 · Tales everyone knows
-- Losing a Game · Year 3 · Feelings and new places
-- From Hill to Sea · Year 4 · The real world
-- Mud! · Reception · Everyday stories
-- The Haircut · Year 1 · Feelings and new places
-- Polar Animals · Year 2 · The real world
-- Your Skeleton · Year 3 · The real world
-- Robin Hood · Year 4 · Tales everyone knows
-- The Little Red Hen · Reception · Tales everyone knows
-- Cats and Kittens · Year 1 · The real world
-- The Shop That Ran Out of Bread · Year 2 · Everyday stories
+- Squelch, Splat, Plop · Reception · Poems and plays
+- Jack and the Beanstalk · Year 1 · Tales everyone knows
+- Poems to Say Out Loud · Year 2 · Poems and plays
+- Anansi and the Stories · Year 3 · Tales everyone knows
+- Idris and the Humming Wall · Year 4 · Mysteries · Idris
+- The Voyage of Odysseus · Year 5 · Tales everyone knows
+- How the Internet Works · Year 6 · The real world
+- Goldilocks and the Three Bears · Reception · Tales everyone knows
+- Rainy Day Rhymes · Year 1 · Poems and plays
+- The Emperor's New Clothes · Year 2 · Tales everyone knows
+- Volcanoes · Year 3 · The real world
+- Poems That Make a Shape · Year 4 · Poems and plays
+- The Way I See It · Year 5 · Feelings and new places
+- A Midsummer Night's Dream, told short · Year 6 · Poems and plays
+- The Gingerbread Man · Reception · Tales everyone knows
+- I Don't Want to Talk Right Now · Year 3 · Feelings and new places
+- The Toughest Animal in the World · Year 4 · The real world
+- The Owl and the Pussy-Cat and Other Old Poems · Year 5 · Poems and plays
+- A New School · Year 6 · Feelings and new places
+- Nursery Rhymes · Reception · Poems and plays
 - Stone Soup · Year 3 · Tales everyone knows
 - The Moon · Year 4 · The real world
-- The Gingerbread Man · Reception · Tales everyone knows
-- The Big Box · Year 1 · Everyday stories
-- The Emperor's New Clothes · Year 2 · Tales everyone knows
-- Light and Shadows · Year 3 · The real world
-- Big Diggers · Year 1 · The real world
-- Where Rain Comes From · Year 2 · The real world
-- The Pied Piper · Year 3 · Tales everyone knows
+- Oddle in the Rain · Reception · Strange and funny · Oddle
+- Oddle and the Fork · Year 1 · Strange and funny · Oddle
+- Mrs Puddock's Midnight Customer · Year 2 · Strange and funny · Mrs Puddock's Mud Shop
+- The Hump That Took a Week · Year 3 · Strange and funny · Slow Street
+- The Drum Under Slow Street · Year 4 · Strange and funny · Slow Street
+- The Night Number Nine Drifted Away · Year 5 · Strange and funny · Slow Street
+- The Comet Nobody Ordered · Year 6 · Strange and funny · The Comet Yard
+- Oddle Goes Under the Door · Reception · Strange and funny · Oddle
+- Oddle Stays a Star · Year 1 · Strange and funny · Oddle
+- Nib and the Crunchiest Leaf · Year 2 · Strange and funny · Mrs Puddock's Mud Shop
+- Exactly Plays Hide and Seek · Year 3 · Strange and funny · Exactly
+- Exactly Tells the Truth · Year 4 · Strange and funny · Exactly
+- Two Comets, One Track · Year 5 · Strange and funny · The Comet Yard
+- Exactly for Mayor · Year 6 · Strange and funny · Exactly
+- Mrs Puddock and the Wrong Mud · Year 1 · Strange and funny · Mrs Puddock's Mud Shop
+- The Floor of Lights · Year 2 · Strange and funny · Juno and the Lift
+- Exactly and the School Play · Year 3 · Strange and funny · Exactly
+- Between Floors · Year 4 · Strange and funny · Juno and the Lift
+- Nib and the Dry Shelf · Year 1 · Strange and funny · Mrs Puddock's Mud Shop
+- Night Bus Nine and the Moon · Year 2 · Strange and funny · Night Bus Nine
+- The Button With No Number · Year 3 · Strange and funny · Juno and the Lift
+- The Comet With No Tail · Year 4 · Strange and funny · The Comet Yard
+- Night Bus Nine in the Bus Wash · Year 1 · Strange and funny · Night Bus Nine
+- Exactly Makes Breakfast · Year 2 · Strange and funny · Exactly
+- Night Bus Nine and the Echo · Year 1 · Strange and funny · Night Bus Nine
+- The Floor of Odd Socks · Year 2 · Strange and funny · Juno and the Lift
 
 ## Finished
 
@@ -118,3 +121,4 @@ One list for everybody, so no book is made twice. The next book is the first one
 - The Lighthouse Code · Year 4 · Mysteries · ChatGPT, 22 Dec 2026
 - When Plans Change · Year 2 · Feelings and new places · Antigravity, 22 Dec 2026
 - The Lost Lunchbox · Year 1 · Everyday stories · Antigravity, 23 Dec 2026
+- The Three Little Pigs · Year 1 · Tales everyone knows · ChatGPT, 22 Dec 2026
