@@ -15,9 +15,9 @@ const FirstLook = (() => {
     line: 'Find the animals in the garden.', skill: 'Recognising animals',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Recognise an animal beside a plant part' },
+      { note: 'Find the ladybird, robin and snail' },
       { note: 'Find a named animal among animals' },
-      { note: 'Recognise animals with and without legs' }
+      { note: 'Notice which animal came or went away' }
     ]
   }, {
     id: 'bird-close', band: 'eyfs', name: 'Look closely at a bird',
@@ -26,15 +26,15 @@ const FirstLook = (() => {
     steps: [
       { note: 'Find the beak, wing and feet' },
       { note: 'Match each part to its action' },
-      { note: 'Complete a drawing and recognise parts on other birds' }
+      { note: 'Compare feet and beaks on different birds' }
     ]
   }, {
     id: 'new-leaf', band: 'eyfs', name: 'A new leaf',
     line: 'Two visits to one plant', skill: 'Comparing plant growth',
     branch: 'aet-learn', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Watch the root and shoot grow' },
-      { note: 'Find the new leaf above the first pair' },
+      { note: 'Water the seed and watch the shoot grow' },
+      { note: 'Find the root, shoot and leaves' },
       { note: 'Order the changes in a growing plant' }
     ]
   }, {
@@ -42,7 +42,7 @@ const FirstLook = (() => {
     line: 'Discover the seeds inside.', skill: 'Flowers, fruit and seeds',
     branch: 'aet-flex', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Follow a flower as a pod grows' },
+      { note: 'Compare pods and apples' },
       { note: 'Discover seeds inside a pod' },
       { note: 'Compare bean seeds and apple pips' }
     ]
@@ -53,7 +53,7 @@ const FirstLook = (() => {
     steps: [
       { note: 'Locate water in each place' },
       { note: 'Match the frog and crab to their homes' },
-      { note: 'Compare still water and waves' }
+      { note: 'Compare what lives at a pond and at the seashore' }
     ]
   }];
 

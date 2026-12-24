@@ -33,3 +33,6 @@
 #actions:has(.option){flex-wrap:nowrap}
 #actions .option{flex:1;min-width:56px;max-width:170px;height:min(18vh,12vw);aspect-ratio:1}
 @media(max-aspect-ratio:10/11){#actions .option{height:26vw}}
+.yourTurn{display:flex;align-items:center;gap:14px;padding:8px 21px;background:#f2d89c;color:#4f3b26;box-shadow:0 4px #bb9258;border-radius:10px;font-size:1.35rem}
+.yourTurn img{width:42px;height:55px;object-fit:contain}
+.option.is-right{outline:4px solid #2e7d50}

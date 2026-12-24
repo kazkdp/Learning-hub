@@ -1,176 +1,360 @@
-function Reception({route,program,here,open,chapters,asked,stage,strip,guard,adults}){
- const $=id=>document.getElementById(id);
- const world=Garden.create(stage),player=LessonPlayer.create(world,strip,guard);
- const stages=here&&program.open(here), params=new URLSearchParams(location.search);
- const blank=()=>({seen:[],met:[],turns:0,history:[],counts:{}});
- let state=blank(),current,phase,run=0;
- const ladder=here&&Ladder.create({stages,storage:program.storage(here),rules:{gateTopNeed:9},
-   words:{item:'question',items:'questions',expert:'First look'},
-   keep:{save:()=>({reception:state}),load:d=>{state={...blank(),...d.reception}}}});
- const save=()=>ladder.save();
- const blocked=()=>here&&(!program.shown(here)||HubCore.checkPlanAccess(Kit.getPlan(),Kit.activity())?.locked);
- const lead=(label,fn)=>{const b=player.key(label,fn);b.classList.add('is-lead');return b};
- const speak=text=>{if(Kit.setting('voice')!==false)Kit.speak(text)};
- function reset(name){
-   run++;phase=name;current=null;player.stop();world.clear();
-   $('room').dataset.screen=name;$('line').textContent='';$('stageLine').textContent=ladder?ladder.label():'';
- }
- async function home(){
-   reset('cover');
-   const progress=program.program().garden??-1;
-   await world.look('garden',progress<0?'garden':progress===0?'climbing':'flowering');
-   Lessons.home?.(world,progress);
-   $('line').textContent='Living Things';
-   lead('Carry on',()=>open(program.next()?.ch||'first-look'));
- }
- function start(){
-   reset('cover');$('line').textContent=stages[ladder.stage-1].name;
-   world.look('garden',!state.planted?'garden':ladder.stage===1?'climbing':'flowering');
-   lead('Start',()=>{program.arrive(here);if(!state.planted||params.has('opening'))opening();else next()});
- }
- function free(q,setup){
-   return new Promise(resolve=>player.question({...q},setup,resolve));
- }
- async function opening(){
-   reset('opening');
-   if(!await player.scene(Lessons.opening.slice(0,3)))return;
-   await free(Lessons.planting,Lessons.plantTask);
-   await free(Lessons.watering,Lessons.plantTask);
-   world.clear();
-   if(!await player.scene(Lessons.opening.slice(3)))return;
-   state.planted=true;save();program.save({garden:Math.max(0,program.program().garden||0)});
-   params.delete('opening');history.replaceState(null,'','?ch='+here);
-   lead('Carry on',next);
- }
- async function story(n,replay=false){
-   reset('scene');const lesson=Lessons.lessons[n];
-   if(!lesson)return start();
-   await world.look('garden',n===1?'climbing':'flowering');
-   if(!await player.scene(lesson.beats))return;
-   await free(lesson.turn,lesson.setup);
-   if(!state.seen.includes(n))state.seen.push(n);
-   ladder.shown({stage:n,card:'new'});save();
-   if(replay&&state.pending)return ask();
-   next(true);
- }
- function end(finished){
-   reset('cover');const count=state.turns;
-   state.turns=0;ladder.newSitting();save();
-   Stars.done({kind:'sitting',fullSitting:true,quiet:true});
-   const line=(finished?'First look expert!':'That’s '+count+' questions!')+' Shall we keep going?';
-   $('line').textContent=line;speak(line);
-   player.key('🏠 Home',()=>location.assign('../index.html'));
-   lead('Next',()=>finished||state.newStage?open(''):next());
- }
- async function next(first=false){
-   if(blocked())return open('');
-   if(state.newStage&&!first){
-     const n=state.newStage;delete state.newStage;
-     program.save({garden:Math.max(n,program.program().garden||0)});
-     if(n===6&&Lessons.finale)await Lessons.finale(world,player);
-     else await world.look('garden','flowering');
-     Lessons.home?.(world,n);
-     end(n===6);state.newStage=0;save();
-     $('actions').lastChild.onclick=()=>open('');return;
-   }
-   if(state.turns>=ladder.RULES.sitting&&!first)return end(false);
-   if(state.pending&&!first)return ask();
-   let plan=first?{stage:ladder.stage,step:0,warm:ladder.step>0}:ladder.next();
-   if(plan.card==='end'||plan.card==='expert')return end(plan.card==='expert');
-   if(plan.card==='review')plan=ladder.next();
-   if(!state.seen.includes(ladder.stage)||plan.card==='again')return story(ladder.stage);
-   if(plan.card||!state.seen.includes(plan.stage))plan={stage:ladder.stage,step:ladder.step};
-   const list=Lessons.questions[plan.stage];
-   let item=LessonPlayer.pick(list,plan.step+1,state,first);
-   if(!item)item=LessonPlayer.pick(list,plan.step+1,{...state,history:[]},first);
-   const row=list.find(q=>q.id===item.id);
-   if(row.step!==plan.step+1)plan={...plan,step:row.step-1,warm:true};
-   state.pending={...row,...item,plan,variant:Math.floor(Math.random()*12)};
-   save();ask();
- }
- async function ask(){
-   const q=state.pending,{plan}=q,lesson=Lessons.lessons[plan.stage];
-   if(q.arrival&&!state.met.includes(q.arrival)){
-     world.clear();
-     if(!await player.scene(Lessons.arrivals[q.arrival]))return;
-     state.met.push(q.arrival);save();
-   }
-   phase='question';current=q;$('stageLine').textContent=ladder.label();
-   q.save=save;
-   q.record=(clean,g)=>{
-     const st=stages[plan.stage-1];
-     const meta={stageId:st.id,branch:st.branch,band:'eyfs',step:plan.step,ms:g.ms,impulsive:g.impulsive,hints:g.hints,support:g.support,prompt:q.ask};
-     if(clean)Stars.win(st.skill,q.id,meta);else Stars.miss(st.skill,q.id,meta);
-     LessonPlayer.remember(state,{id:q.id,kind:q.kind,place:q.place,view:q.view});
-     state.turns++;delete state.pending;
-     const before=ladder.stage,expert=ladder.state.expert;
-     ladder.result(plan,clean,meta);
-     if(ladder.stage>before||(!expert&&ladder.state.expert))state.newStage=before;
-     save();
-   };
-   player.question(q,lesson.setup,()=>next(),()=>story(plan.stage,true));
- }
- function change(fn){
-   adults.close();player.stop();delete state.pending;delete state.newStage;state.turns=0;ladder.newSitting();
-   fn();save();start();
- }
- function move(n){
-   if(n>stages.length){program.choose(here);return location.assign('?ch='+here+'&move='+n)}
-   change(()=>{ladder.state.expert=false;ladder.moveTo(n);state.seen=state.seen.filter(i=>i!==n)});
- }
+function Reception({
+  route,
+  program,
+  here,
+  open,
+  chapters,
+  asked,
+  stage,
+  strip,
+  guard,
+  adults
+}) {
+  const $ = id => document.getElementById(id);
+  const world = Garden.create(stage),
+    player = LessonPlayer.create(world, strip, guard);
+  const stages = here && program.open(here),
+    params = new URLSearchParams(location.search);
+  const blank = () => ({
+    seen: [],
+    met: [],
+    turns: 0,
+    history: [],
+    counts: {}
+  });
+  let state = blank(),
+    current, phase;
+  const ladder = here && Ladder.create({
+    stages,
+    storage: program.storage(here),
+    rules: {
+      gateTopNeed: 9
+    },
+    words: {
+      item: 'question',
+      items: 'questions',
+      expert: 'First look'
+    },
+    keep: {
+      save: () => ({
+        reception: state
+      }),
+      load: d => {
+        state = {
+          ...blank(),
+          ...d.reception
+        }
+      }
+    }
+  });
+  const save = () => ladder.save();
+  const blocked = () => here && (!program.shown(here) || HubCore.checkPlanAccess(Kit.getPlan(), Kit.activity())
+    ?.locked);
+  const lead = (label, fn) => {
+    const b = player.key(label, fn);
+    b.classList.add('is-lead');
+    return b
+  };
+  const speak = text => {
+    if (Kit.setting('voice') !== false) Kit.speak(text)
+  };
+
+  function reset(name) {
+    phase = name;
+    current = null;
+    player.stop();
+    world.clear();
+    $('room').dataset.screen = name;
+    $('line').textContent = '';
+    $('stageLine').textContent = ladder ? ladder.label() : '';
+  }
+  async function home() {
+    reset('cover');
+    const progress = program.program().garden ?? -1;
+    await world.look('garden', progress < 0 ? 'garden' : progress === 0 ? 'climbing' : 'flowering');
+    Lessons.home(world, progress);
+    $('line').textContent = 'Living Things';
+    lead('Carry on', () => open(program.next()?.ch || 'first-look'));
+  }
+
+  function start() {
+    reset('cover');
+    $('line').textContent = stages[ladder.stage - 1].name;
+    world.look('garden', !state.planted ? 'garden' : ladder.stage === 1 ? 'climbing' : 'flowering');
+    lead('Start', () => {
+      program.arrive(here);
+      if (!state.planted || params.has('opening')) opening();
+      else next()
+    });
+  }
+
+  function free(q, setup) {
+    return new Promise(resolve => player.question({
+      ...q
+    }, setup, resolve));
+  }
+  async function opening() {
+    reset('opening');
+    if (!await player.scene(Lessons.opening.slice(0, 3))) return;
+    await free(Lessons.planting, Lessons.plantTask);
+    await free(Lessons.watering, Lessons.plantTask);
+    world.clear();
+    if (!await player.scene(Lessons.opening.slice(3))) return;
+    state.planted = true;
+    save();
+    program.save({
+      garden: Math.max(0, program.program().garden || 0)
+    });
+    params.delete('opening');
+    history.replaceState(null, '', '?ch=' + here);
+    lead('Carry on', () => next());
+  }
+  async function story(n, replay = false) {
+    reset('scene');
+    const lesson = Lessons.lessons[n];
+
+    await world.look('garden', n === 1 ? 'climbing' : 'flowering');
+    if (!await player.scene(lesson.beats)) return;
+    await free(lesson.turn, lesson.setup);
+    if (!state.seen.includes(n)) state.seen.push(n);
+    ladder.shown({
+      stage: n,
+      card: 'new'
+    });
+    save();
+    if (replay && state.pending) return ask();
+    state.history = [];
+    next(true);
+  }
+
+  function end(finished, completed = 0) {
+    reset('cover');
+    const count = state.turns;
+    state.turns = 0;
+    ladder.newSitting();
+    save();
+    Stars.done({
+      kind: 'sitting',
+      fullSitting: true,
+      quiet: true
+    });
+    const line = (finished ? 'First look expert!' : 'That’s ' + count + ' questions!') +
+    ' Shall we keep going?';
+    $('line').textContent = line;
+    speak(line);
+    player.key('🏠 Home', () => location.assign('../index.html'));
+    lead('Next', () => completed ? open('') : next());
+    if (completed) Lessons.home(world, completed);
+  }
+  async function next(first = false) {
+    if (blocked()) return open('');
+    if (state.newStage && !first) {
+      const n = state.newStage;
+      delete state.newStage;
+      program.save({
+        garden: Math.max(n, program.program().garden || 0)
+      });
+      if (n === 6) await Lessons.finale(world, player);
+      else {
+        world.clear();
+        await world.look('garden', 'flowering')
+      }
+      end(n === 6, n);
+      return;
+    }
+    if (state.turns >= ladder.RULES.sitting && !first) return end(false);
+    if (state.pending && !first) return ask();
+    let plan = first ? {
+      stage: ladder.stage,
+      step: 0,
+      warm: ladder.step > 0
+    } : ladder.next();
+    if (plan.card === 'end' || plan.card === 'expert') return end(plan.card === 'expert');
+    if (plan.card === 'review') plan = ladder.next();
+    if (!state.seen.includes(ladder.stage) || plan.card === 'again') return story(ladder.stage);
+    if (plan.card || !state.seen.includes(plan.stage)) plan = {
+      stage: ladder.stage,
+      step: ladder.step
+    };
+    const list = Lessons.questions[plan.stage];
+    let item = LessonPlayer.pick(list, plan.step + 1, state, first);
+    if (!item) {
+      // A review can have fewer legal alternatives than the current step.
+      plan = {
+        stage: ladder.stage,
+        step: ladder.step,
+        warm: true
+      };
+      item = LessonPlayer.pick(Lessons.questions[plan.stage], 3, state);
+    }
+    const row = Lessons.questions[plan.stage].find(q => q.id === item.id);
+    if (row.step !== plan.step + 1) plan = {
+      ...plan,
+      step: row.step - 1,
+      warm: true
+    };
+    state.pending = {
+      ...row,
+      ...item,
+      plan
+    };
+    save();
+    ask();
+  }
+  async function ask() {
+    const q = {
+        ...state.pending
+      },
+      {
+        plan
+      } = q,
+      lesson = Lessons.lessons[plan.stage];
+    if (q.arrival && !state.met.includes(q.arrival)) {
+      world.clear();
+      if (!await player.scene(Lessons.arrivals[q.arrival])) return;
+      state.met.push(q.arrival);
+      save();
+    }
+    phase = 'question';
+    current = q;
+    $('stageLine').textContent = ladder.label();
+    q.save = () => {
+      Object.assign(state.pending, {
+        prompted: q.prompted,
+        misses: q.misses,
+        used: q.used
+      });
+      save()
+    };
+    q.record = (clean, g) => {
+      const st = stages[plan.stage - 1];
+      const meta = {
+        stageId: st.id,
+        branch: st.branch,
+        band: 'eyfs',
+        step: plan.step,
+        ms: g.ms,
+        impulsive: g.impulsive,
+        hints: g.hints,
+        support: g.support,
+        prompt: q.ask
+      };
+      if (clean) Stars.win(st.skill, q.id, meta);
+      else Stars.miss(st.skill, q.id, meta);
+      LessonPlayer.remember(state, {
+        id: q.id,
+        kind: q.kind,
+        place: q.place,
+        view: q.view
+      });
+      state.turns++;
+      delete state.pending;
+      const before = ladder.stage,
+        expert = ladder.state.expert;
+      ladder.result(plan, clean, meta);
+      if (ladder.stage > before || (!expert && ladder.state.expert)) {
+        state.newStage = before;
+        program.save({
+          garden: Math.max(before, program.program().garden || 0)
+        });
+      }
+      save();
+    };
+    player.question(q, lesson.setup, () => next(), () => story(plan.stage, true));
+  }
+
+  function change(fn) {
+    adults.close();
+    player.stop();
+    delete state.pending;
+    delete state.newStage;
+    state.turns = 0;
+    ladder.newSitting();
+    fn();
+    save();
+    start();
+  }
+
+  function move(n) {
+    if (n > stages.length) {
+      program.choose(here);
+      return location.assign('?ch=' + here + '&move=' + n)
+    }
+    change(() => {
+      ladder.state.expert = false;
+      ladder.moveTo(n);
+      state.seen = state.seen.filter(i => i !== n)
+    });
+  }
+
   function soundLabels() {
-    const sound = Kit.soundsOn(), voice = Kit.setting("voice")!==false, on = sound || voice;
+    const sound = Kit.soundsOn(),
+      voice = Kit.setting("voice") !== false,
+      on = sound || voice;
     $('soundBtn').firstElementChild.textContent = on ? '🔔' : '🔕';
     $('soundBtn').lastElementChild.textContent = on ? 'Sound on' : 'Sound off';
-    $('soundBtn').setAttribute('aria-pressed',String(on));
+    $('soundBtn').setAttribute('aria-pressed', String(on));
     $('sounds').textContent = sound ? 'Sounds on' : 'Sounds off';
     $('voice').textContent = voice ? 'Voice on' : 'Voice off';
     if (!voice) Kit.stopSpeaking();
   }
+
   function routePanel() {
     const box = $('routeControls');
     box.replaceChildren();
+
     function heading(line) {
       const h = document.createElement('h3');
       h.textContent = line;
       box.append(h);
     }
+
     function option(text, selected, act) {
-      const b = key(text, () => { act(); routePanel(); }, box, selected);
-      b.setAttribute('aria-pressed',String(selected));
+      const b = key(text, () => {
+        act();
+        routePanel();
+      }, box, selected);
+      b.setAttribute('aria-pressed', String(selected));
     }
     heading('Start around');
     for (const start of route.STARTS) {
       if (Object.values(chapters).some(ch => ch.STAGES.some(st => st.band === start.id))) {
-        option(start.name,(program.program().startAt || 'eyfs') === start.id, () => program.startAround(start.id));
+        option(start.name, (program.program().startAt || 'eyfs') === start.id, () => program.startAround(start
+          .id));
       }
     }
     heading('Work on one topic');
     const topics = program.topics();
-    option('Let the app choose',!topics.some(t => t.chosen),() => program.choose(''));
+    option('Let the app choose', !topics.some(t => t.chosen), () => program.choose(''));
     for (const t of topics) {
-      if (t.year === null) key(t.title + ' · Practise again', () => open(t.ch),box,false);
+      if (t.year === null) key(t.title + ' · Practise again', () => open(t.ch), box, false);
       else option(`${t.title} · ${Route.yearName(t.year)} · ${t.stage} of ${t.of} done`, t.chosen,
         () => {
           program.choose(t.ch);
-          if(here && here!==t.ch) open(t.ch);
+          if (here && here !== t.ch) open(t.ch);
         });
     }
   }
- const key=(label,fn,host,selected)=>{const b=player.key(label,fn,host);if(selected)b.classList.add('is-lead');return b};
- const voiceOn=()=>Kit.setting('voice')!==false;
- const topic='First look';
+  const key = (label, fn, host, selected) => {
+    const b = player.key(label, fn, host);
+    if (selected) b.classList.add('is-lead');
+    return b
+  };
+  const voiceOn = () => Kit.setting('voice') !== false;
+  const topic = 'First look';
+
   function panel() {
     if (here && blocked()) return open('');
     routePanel();
     $('lessonControls').hidden = !ladder;
     if (ladder) {
-      document.querySelector('#lessonControls h3').textContent=topic;
+      document.querySelector('#lessonControls h3').textContent = topic;
       const p = ladder.panel();
       $('place').textContent = p.where;
       $('rule').textContent = p.rule;
       $('record').textContent = p.skills.map(k => `${k.name} · ${k.f} of ${k.t} right first time`).join(' · ');
-      $('jump').replaceChildren(...chapters[here].STAGES.map((s,i) => new Option(`${s.ref || i+1}. ${s.name}`,i+1,i+1===ladder.stage,i+1===ladder.stage)));
+      $('jump').replaceChildren(...chapters[here].STAGES.map((s, i) => new Option(`${s.ref || i+1}. ${s.name}`,
+        i + 1, i + 1 === ladder.stage, i + 1 === ladder.stage)));
       $('reset').textContent = 'Start this topic again';
       $('easier').disabled = ladder.step === 0;
       $('harder').disabled = ladder.step === ladder.topStep(ladder.stage);
@@ -181,25 +365,58 @@ function Reception({route,program,here,open,chapters,asked,stage,strip,guard,adu
   $('harder').onclick = () => change(() => ladder.harder());
   $('soundBtn').onclick = () => {
     const on = !Kit.soundsOn() && !voiceOn();
-    Kit.setting('sounds',on);
-    Kit.setting('voice',on);
+    Kit.setting('sounds', on);
+    Kit.setting('voice', on);
     soundLabels();
   };
-  $('sounds').onclick = () => { Kit.setting('sounds',!Kit.soundsOn()); soundLabels(); };
-  $('voice').onclick = () => { Kit.setting('voice',!voiceOn()); soundLabels(); };
+  $('sounds').onclick = () => {
+    Kit.setting('sounds', !Kit.soundsOn());
+    soundLabels();
+  };
+  $('voice').onclick = () => {
+    Kit.setting('voice', !voiceOn());
+    soundLabels();
+  };
   $('hear').onclick = () => speak($('line').textContent);
   $('gpBtn').onclick = panel;
- $('visitorMode').hidden=$('quietAnimals').hidden=true;
- $('opening').onclick=()=>location.assign('?ch=first-look&opening=1');
- $('go').onclick=()=>move(+$('jump').value);
- $('show').onclick=()=>{adults.close();story(ladder.stage,true)};
- $('reset').onclick=()=>{if($('reset').textContent.startsWith('Tap again'))change(()=>{state=blank();ladder.restart();program.save({garden:-1})});else $('reset').textContent='Tap again to start over'};
- soundLabels();Feel.keys('.pp-key,.targets button,#hear');
- window.LivingThingsGame={ladder,route,program,get phase(){return phase},get job(){return state},get question(){return current}};
- if(blocked()||asked&&!here)return open('');
- if(!here)return home();
- if(+params.get('move')>0&&+params.get('move')<=stages.length){
-   history.replaceState(null,'','?ch='+here);return move(+params.get('move'));
- }
- start();
+  $('visitorMode').hidden = $('quietAnimals').hidden = true;
+  $('opening').onclick = () => location.assign('?ch=first-look&opening=1');
+  $('go').onclick = () => move(+$('jump').value);
+  $('show').onclick = () => {
+    adults.close();
+    story(ladder.stage, true)
+  };
+  $('reset').onclick = () => {
+    if ($('reset').textContent.startsWith('Tap again')) change(() => {
+      state = blank();
+      ladder.restart();
+      program.save({
+        garden: -1
+      })
+    });
+    else $('reset').textContent = 'Tap again to start over'
+  };
+  soundLabels();
+  Feel.keys('.pp-key,.targets button,#hear');
+  window.LivingThingsGame = {
+    ladder,
+    route,
+    program,
+    get phase() {
+      return phase
+    },
+    get job() {
+      return state
+    },
+    get question() {
+      return current
+    }
+  };
+  if (blocked() || asked && !here) return open('');
+  if (!here) return home();
+  if (+params.get('move') > 0 && +params.get('move') <= stages.length) {
+    history.replaceState(null, '', '?ch=' + here);
+    return move(+params.get('move'));
+  }
+  start();
 }

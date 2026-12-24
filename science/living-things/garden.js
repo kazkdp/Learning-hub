@@ -1,80 +1,220 @@
 // World coordinates belong to the painting. Overlays use a 900 × 600 window.
 const Garden = (() => {
- const views={garden:[4,4,1528,1016],top:[330,60,660,440],ground:[340,560,690,460],log:[760,520,320,213],grass:[60,400,660,440],tree:[10,120,480,320],bed:[960,380,450,300],pond:[900,520,636,424]};
- const url=name=>name==='hand'?'../kit/art/turn/hand.webp':'living-things/art/reception/'+name+'.webp';
- const wait=ms=>new Promise(done=>setTimeout(done,ms));
- async function motion(el,frames,ms=700){
-   if(!el)return;
-   if(Paper.calm()) {frames=[{opacity:.55},{opacity:1}]; ms=200}
-   const anim=el.animate(frames,{duration:ms,easing:'ease-in-out'});
-   await anim.finished.catch(()=>{});
- }
- function box(el,[x,y,w,h=w]){
-   Object.assign(el.style,{left:(x-w/2)/9+'%',top:(y-h/2)/6+'%',width:w/9+'%',height:h/6+'%'});
-   return el;
- }
- function create(host){
-   host.innerHTML='<div class="window"><div class="land"><img class="base" alt=""></div><div class="pieces"></div><div class="targets"></div><svg class="labels" viewBox="0 0 900 600"></svg></div>';
-   const frame=host.firstChild, [land,pieces,targets,labels]=frame.children,base=land.firstChild;
-   let view='garden',painting='',tags=[];
-   function camera(v){
-     const [x,y,w,h]=views[v];
-     return {width:153600/w+'%',height:102400/h+'%',left:-100*x/w+'%',top:-100*y/h+'%'};
-   }
-   Object.assign(land.style,camera(view));
-   function project([x,y,w,h=w],v=view){
-     const [a,b,c,d]=views[v];
-     return [(x-a)*900/c,(y-b)*600/d,w*900/c,h*600/d];
-   }
-   async function look(v,name,ms=1400){
-     const old=camera(view),next=camera(v);
-     if(name && name!==painting){
-       const im=new Image(); im.src=url(name); await im.decode();
-       const prev=base.cloneNode(); base.src=im.src;
-       if(painting){
-         land.append(prev);
-         const page=[name,painting].includes('shore');
-         prev.style.transformOrigin='left';
-         await motion(prev,page?[{transform:'perspective(1200px) rotateY(0)'},{transform:'perspective(1200px) rotateY(-90deg)'}]:[{opacity:1},{opacity:0}],page?1100:330);
-         prev.remove();
-       }
-       painting=name;
-     }
-     if(v!==view){
-       view=v;Object.assign(land.style,next);
-       await motion(land,[old,next],ms);
-     }
-   }
-   function piece(id,rect,art=id){
-     remove(id);
-     const el=box(document.createElement('img'),rect);
-     el.dataset.piece=id; el.alt='';el.src=url(art);el.draggable=false;
-     pieces.append(el);return el;
-   }
-   const get=id=>pieces.querySelector('[data-piece="'+id+'"]');
-   const remove=id=>get(id)?.remove();
-   function clear(){land.style.opacity='';pieces.style.background='';pieces.replaceChildren(); targets.replaceChildren();labels.innerHTML='';tags=[]}
-   function tag(word,pin,at){
-     tags.push({word,pin,at:at||[pin[0]<450?690:205,Math.max(74,Math.min(525,pin[1]-90))],size:frame.clientWidth<500?43:32});
-     labels.innerHTML=tags.map(t=>Paper.label(t)).join('');
-   }
-   function tick(){tags=tags.filter(t=>!t.held);tags.forEach(t=>t.held=true);labels.innerHTML=tags.map(t=>Paper.label(t)).join('')}
-   function shade(rects){
-     const holes=rects.map(([x,y,w,h=w])=>'<ellipse fill="black" cx="'+x+'" cy="'+y+'" rx="'+w*.56+'" ry="'+h*.56+'"/>').join('');
-     targets.innerHTML='<svg viewBox="0 0 900 600"><mask id="light"><rect width="900" height="600" fill="white"/>'+holes+'</mask><rect width="900" height="600" fill="#faf5e8" opacity=".58" mask="url(#light)"/></svg>';
-   }
-   async function move(id,rect,ms=800){
-     const el=get(id);if(!el)return;
-     const {left,top,width,height}=el.style;box(el,rect);
-     await motion(el,[{left,top,width,height},{left:el.style.left,top:el.style.top,width:el.style.width,height:el.style.height}],ms);
-   }
-   async function sheet(change,ms=2000){
-     const paper=document.createElement('div'); paper.className='sheet';frame.append(paper);
-     await motion(paper,[{translate:'0 -100%'},{translate:'0 0'}],400);
-     await change();await wait(ms);
-     await motion(paper,[{translate:'0 0'},{translate:'0 -100%'}],400);paper.remove();
-   }
-   return {frame,land,pieces,targets,labels,project,look,piece,remove,get,clear,tag,tick,shade,move,sheet,get view(){return view},get painting(){return painting}};
- }
- return {create,views,url,box,wait,motion};
+  const views = {
+    garden: [4, 4, 1528, 1016],
+    top: [330, 60, 660, 440],
+    ground: [340, 560, 690, 460],
+    log: [760, 520, 320, 213],
+    grass: [60, 400, 660, 440],
+    tree: [10, 120, 480, 320],
+    bed: [960, 380, 450, 300],
+    pond: [900, 520, 636, 424]
+  };
+  const url = name => name === 'hand' ? '../kit/art/turn/hand.webp' : 'living-things/art/reception/' +
+    name + '.webp';
+  const wait = ms => new Promise(done => setTimeout(done, ms));
+  async function motion(el, frames, ms = 700) {
+    if (!el) return;
+    if (Paper.calm()) {
+      frames = [{
+        opacity: .55
+      }, {
+        opacity: 1
+      }];
+      ms = 200
+    }
+    const anim = el.animate(frames, {
+      duration: ms,
+      easing: 'ease-in-out'
+    });
+    await anim.finished.catch(() => {});
+  }
+
+  function box(el, [x, y, w, h = w]) {
+    Object.assign(el.style, {
+      left: (x - w / 2) / 9 + '%',
+      top: (y - h / 2) / 6 + '%',
+      width: w / 9 + '%',
+      height: h / 6 + '%'
+    });
+    return el;
+  }
+
+  function create(host) {
+    host.innerHTML =
+      '<div class="window"><div class="land"><img class="base" alt=""></div><div class="pieces"></div><div class="targets"></div><svg class="labels" viewBox="0 0 900 600"></svg></div>';
+    const frame = host.firstChild,
+      [land, pieces, targets, labels] = frame.children,
+      base = land.firstChild;
+    let view = 'garden',
+      painting = '',
+      tags = [];
+
+    function camera(v) {
+      const [x, y, w, h] = views[v];
+      return {
+        width: 153600 / w + '%',
+        height: 102400 / h + '%',
+        left: -100 * x / w + '%',
+        top: -100 * y / h + '%'
+      };
+    }
+    Object.assign(land.style, camera(view));
+
+    function project([x, y, w, h = w], v = view) {
+      const [a, b, c, d] = views[v];
+      return [(x - a) * 900 / c, (y - b) * 600 / d, w * 900 / c, h * 600 / d];
+    }
+    async function look(v, name, ms = 1400) {
+      const old = camera(view),
+        next = camera(v);
+      if (name && name !== painting) {
+        const im = new Image();
+        im.src = url(name);
+        await im.decode();
+        const prev = base.cloneNode();
+        base.src = im.src;
+        if (painting) {
+          land.append(prev);
+          const page = [name, painting].includes('shore');
+          prev.style.transformOrigin = 'left';
+          await motion(prev, page ? [{
+            transform: 'perspective(1200px) rotateY(0)'
+          }, {
+            transform: 'perspective(1200px) rotateY(-90deg)'
+          }] : [{
+            opacity: 1
+          }, {
+            opacity: 0
+          }], page ? 1100 : 330);
+          prev.remove();
+        }
+        painting = name;
+      }
+      if (v !== view) {
+        view = v;
+        Object.assign(land.style, next);
+        await motion(land, [old, next], ms);
+      }
+    }
+
+    function piece(id, rect, art = id) {
+      remove(id);
+      const el = box(document.createElement('img'), rect);
+      el.dataset.piece = id;
+      el.alt = '';
+      el.src = url(art);
+      el.draggable = false;
+      pieces.append(el);
+      return el;
+    }
+    const get = id => pieces.querySelector('[data-piece="' + id + '"]');
+    const remove = id => get(id)?.remove();
+
+    function clear() {
+      land.style.opacity = '';
+      pieces.style.background = '';
+      pieces.replaceChildren();
+      targets.replaceChildren();
+      labels.innerHTML = '';
+      tags = []
+    }
+
+    function tag(word, pin, at) {
+      tags.push({
+        word,
+        pin,
+        at: at || [pin[0] < 450 ? 690 : 205, Math.max(74, Math.min(525, pin[1] - 90))],
+        size: frame.clientWidth < 500 ? 43 : 32
+      });
+      labels.innerHTML = tags.map(t => Paper.label(t)).join('');
+    }
+
+    function tick() {
+      tags = tags.filter(t => !t.held);
+      tags.forEach(t => t.held = true);
+      labels.innerHTML = tags.map(t => Paper.label(t)).join('')
+    }
+
+    function shade(rects) {
+      const holes = rects.map(([x, y, w, h = w]) => '<ellipse fill="black" cx="' + x + '" cy="' + y +
+        '" rx="' + w * .56 + '" ry="' + h * .56 + '"/>').join('');
+      targets.innerHTML =
+        '<svg viewBox="0 0 900 600"><mask id="light"><rect width="900" height="600" fill="white"/>' +
+        holes +
+        '</mask><rect width="900" height="600" fill="#faf5e8" opacity=".58" mask="url(#light)"/></svg>';
+    }
+    async function move(id, rect, ms = 800) {
+      const el = get(id);
+      if (!el) return;
+      const {
+        left,
+        top,
+        width,
+        height
+      } = el.style;
+      box(el, rect);
+      await motion(el, [{
+        left,
+        top,
+        width,
+        height
+      }, {
+        left: el.style.left,
+        top: el.style.top,
+        width: el.style.width,
+        height: el.style.height
+      }], ms);
+    }
+    async function sheet(change, ms = 2000) {
+      const paper = document.createElement('div');
+      paper.className = 'sheet';
+      frame.append(paper);
+      await motion(paper, [{
+        translate: '0 -100%'
+      }, {
+        translate: '0 0'
+      }], 400);
+      await change();
+      await wait(ms);
+      await motion(paper, [{
+        translate: '0 0'
+      }, {
+        translate: '0 -100%'
+      }], 400);
+      paper.remove();
+    }
+    return {
+      frame,
+      land,
+      pieces,
+      targets,
+      labels,
+      project,
+      look,
+      piece,
+      remove,
+      get,
+      clear,
+      tag,
+      tick,
+      shade,
+      move,
+      sheet,
+      get view() {
+        return view
+      },
+      get painting() {
+        return painting
+      }
+    };
+  }
+  return {
+    create,
+    views,
+    url,
+    box,
+    wait,
+    motion
+  };
 })();

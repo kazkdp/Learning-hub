@@ -11,9 +11,10 @@
   const open = ch => location.assign(ch ? '?ch=' + encodeURIComponent(ch) : location.pathname);
   const adults = $('adults'), stage = $('stage'), actions = $('actions');
   const strip = Feel.strip({ text: 'feedback' });
-  const demo = Turn.show({ curtain: '#42705c', top: '#f3dfb6' });
+  const demo = yearOne && Turn.show({ curtain: '#42705c', top: '#f3dfb6' });
   const guard = Guard.create({ onCalmReset: g => Guard.showCalmBanner(g.message) });
   if(!yearOne)return Reception({route,program,here,open,chapters,asked,stage,strip,guard,adults});
+  $("opening").hidden=true;
   const again = demo.againButton($('again'), replay);
   again.id='watchAgain';
   $('again').insertAdjacentHTML('beforeend','<label for="watchAgain">Show me again</label>');
@@ -42,13 +43,10 @@
   const live = () => !adults.open && !document.hidden;
   // One clock per view. A tab switch or an adult visit suspends the whole wait.
   function cancel() { clearTimeout(timer); timerFn = null; }
-  let narration;
   function pause() {
-    narration?.pause();
     if (timerFn) { clearTimeout(timer); remaining = Math.max(0, dueAt - Date.now()); }
   }
   function resume() {
-    if (live()) narration?.resume();
     if (!timerFn || !live()) return;
     dueAt = Date.now() + remaining;
     clearTimeout(timer);
@@ -105,120 +103,18 @@
     box.querySelector('h2').focus({preventScroll:true});
     return box;
   }
-  function cover() {
-    if (!program.next()) return card('Living Things', 'A grown-up can choose a topic.');
-    screen('cover', 'Living Things');
-    stage.innerHTML=GardenWorld.cover();
-    key('Carry on', () => {
-      const to = program.next();
-      if (to) open(to.ch);
-      else cover();
-    });
-  }
-
   function startCard() {
     screen('cover', stages[ladder.stage-1].name);
     if (yearOne) stage.innerHTML = YearOne.cover(stages[ladder.stage-1].ref);
-    else stage.innerHTML=GardenWorld.cover();
     key('Start', () => {
       program.arrive(here);
       next();
     });
   }
 
-  const smallKey = 'living-things:small-visitors';
-  const small = () => Kit.setting(smallKey) !== false;
   function record(n) {
     const id=stages[n-1].id;
     return job.activities[id] ||= {count:0,steps:[0,0,0],met:[],positions:[]};
-  }
-  const gardenStage=()=>here==='first-look';
-  const gardenMode=n=>n===2 && !small()?'quiet':'full';
-  // Kit.speak notifies us on actual completion. With no working audio,
-  // use the silent reading time. Interruptions cannot advance a stale beat.
-  function narrate(beat,advanceBeat) {
-    let suspended=false;
-    function stop() {
-      voiceToken++;
-      cancel();
-      Kit.stopSpeaking();
-    }
-    function start() {
-      stop();
-      if(!live()) {suspended=true;return;}
-      suspended=false;
-      const token=voiceToken;
-      let audible=false;
-      const silent=()=>after(beat.ms/demo.speed,advanceBeat);
-      if(!voiceOn()) return silent();
-      Kit.speak(beat.line,{
-        onstart:()=>{audible=true;},
-        onend:()=>queueMicrotask(()=>{
-          if(token!==voiceToken || suspended) return;
-          if(!audible) return silent();
-          if(live()) advanceBeat();
-          else suspended=true;
-        })
-      });
-    }
-    narration={pause(){suspended=true;stop();},resume(){if(suspended) start();},start};
-    start();
-  }
-  function gardenStory(plan, complete, extra=false) {
-    screen('watch');
-    const beats=extra?GardenWorld.sunStory():GardenWorld.story(plan.stage,small());
-    cleanup=()=>{narration=null;};
-    const mode=gardenMode(plan.stage);
-    if(plan.stage!==ladder.stage) $('stageLine').textContent='Practice · '+stages[plan.stage-1].name;
-    $('hear').hidden=true;
-    const state=record(plan.stage);
-    const key=mode+(extra?'-sun':'-story');
-    let index=state.story?.key===key && state.story.index<beats.length ? state.story.index : 0;
-    function playBeat() {
-      narration=null;
-      const beat=beats[index++];
-      if (!beat) {
-        delete state.story;
-        if(extra) state.sunSeen=true;
-        else state.gardenMode=mode;
-        ladder.save();
-        if(plan.card) ladder.shown(plan);
-        return complete();
-      }
-      $('room').dataset.screen=phase=beat.act?'garden':'watch';
-      $('hear').hidden=!beat.act;
-      state.story={key,index:index-1};
-      ladder.save();
-      GardenWorld.paint(stage,beat);
-      setLine(beat.line,!!beat.act);
-      if(beat.act) {
-        const action=stage.querySelector('.vista:last-child [data-part]');
-        action.onclick=()=>{
-          if(!live() || phase!=='garden') return;
-          action.disabled=true;
-          Feel.snap();
-          playBeat();
-        };
-      } else narrate(beat,playBeat);
-    }
-    playBeat();
-  }
-  function gardenLesson(plan) {
-    const state=record(plan.stage);
-    const quiz=()=>{
-      if(plan.stage===4 && plan.step===2 && !state.sunSeen) return gardenStory(plan,quiz,true);
-      const q=GardenWorld.question(plan,state,small());
-      ask(q);
-    };
-    if(plan.card || state.gardenMode!==gardenMode(plan.stage))
-      return gardenStory(plan,plan.card?next:quiz);
-    quiz();
-  }
-  function saveGarden(q) {
-    if(!q.garden) return;
-    GardenWorld.remember(record(q.plan.stage),q,small());
-    job.resume={plan:q.plan,at:ladder.stage,step:ladder.step};
-    ladder.save();
   }
   function drawAction(item,fn) {
     stage.innerHTML=item.html;
@@ -367,7 +263,6 @@
       again:true,parts:2,
       set(){
         stage.innerHTML=q.html;
-        if(q.garden && q.task==='order') GardenWorld.arrange(stage,q.picked||[],false);
       },
       async act(hand) {
         const b=stage.querySelector('[data-part="'+q.target+'"]');
@@ -377,8 +272,6 @@
         if(move) await Workshop.model(hand,stage,b);
         else await hand.tap(b);
         b.classList.add('found');
-        if(q.garden && q.task==='order') GardenWorld.arrange(stage,[...(q.picked||[]),q.target]);
-        if(q.garden) GardenWorld.finish(stage,b);
         if(q.done) stage.innerHTML=q.done;
         await say(q.order?.length ? q.labels[q.target] : q.shown);
       },
@@ -389,11 +282,9 @@
     if (demo.on || !ladder) return;
     if (phase === 'question') {
       current.support = 'assisted';
-      if(current.garden) saveGarden(current);
       guard.noteHint();
       return modelAnswer(current);
     }
-    if (gardenStage()) return gardenStory({stage:ladder.stage},next);
     fieldDemo(ladder.stage,null,again.hidden ? next : replayAfter,replayModel);
   }
   // Pointer capture keeps a fast drag on its piece even if the first move
@@ -405,7 +296,6 @@
   }
 
   function ask(q, returning = false) {
-    const previous=q.garden && stage.querySelector('.grove .vista:last-child');
     screen('question', q.line);
     current = q;
     stage.innerHTML=q.html;
@@ -423,14 +313,6 @@
         node.setAttribute('aria-label',neutral[part]||part);
       }
     }
-    if(q.garden) {
-      if(q.garden && q.task==='order') GardenWorld.arrange(stage,q.picked||[],false);
-      for(const area of el.querySelectorAll('[data-also]')) {
-        area.onclick=()=>nodes[area.dataset.also].click();
-      }
-      GardenWorld.bind(stage);
-      GardenWorld.enter(stage,previous);
-    }
     if(yearOne) Workshop.bind(stage);
     if(q.plan.stage!==ladder.stage) $('stageLine').textContent='Practice · '+stages[q.plan.stage-1].name;
     let right = nodes[q.target];
@@ -445,7 +327,6 @@
       q.support ||= 'none';
       q.missed ||= false;
       q.used ||= [];
-      if(q.garden) saveGarden(q);
       if (positionCue) {
         el.classList.add('look');
         positionCue = false;
@@ -491,7 +372,6 @@
         right.disabled=true;
         right.classList.add('picked');
         (q.picked ||= []).push(part);
-        if(q.garden && q.task==='order') GardenWorld.arrange(stage,q.picked);
         [q.target,q.line,q.hint]=q.order.shift();
         q.model=q.hint;
         right=nodes[q.target];
@@ -500,7 +380,6 @@
           nodes[id].classList.remove('used');
         }
         q.used=[];
-        if(q.garden) saveGarden(q);
         Feel.snap();
         setLine(q.line);
         return;
@@ -508,7 +387,6 @@
       if (part === q.target) return settle(false);
       q.missed = true;
       q.used.push(part);
-      if(q.garden) saveGarden(q);
       guard.recordMiss(slot);
       guard.noteHint();
       missed(part);
@@ -523,15 +401,8 @@
       Object.values(nodes).forEach(b => { b.disabled = true; });
       right.classList.remove('hint');
       right.classList.add('found');
-      if(q.garden && q.task==='order') GardenWorld.arrange(stage,[...q.picked,q.target]);
-      if(q.garden) GardenWorld.finish(stage,right);
       if(q.done) {
         if(yearOne) Workshop.assemble(stage,right,q.done);
-        else {
-          const last=stage.querySelector('.vista:last-child');
-          stage.innerHTML=q.done;
-          if(q.task!=='fit'&&q.task!=='match') GardenWorld.enter(stage,last);
-        }
         stage.firstElementChild.classList.add('fitted');
         Feel.snap();
       }
@@ -546,12 +417,6 @@
       const id = [st.id,q.id,q.target].join('/');
       if (clean) Stars.win(skill,id,meta);
       else Stars.miss(skill,id,meta);
-      if(q.garden) {
-        const state=record(q.plan.stage);
-        GardenWorld.remember(state,q,small(),true);
-        job.gardenTurns=sitting()+1;
-        delete job.resume;
-      }
       if (!g.impulsive) {
         const state=record(q.plan.stage);
         delete state.pending;
@@ -585,7 +450,6 @@
       if (q.support === 'none') q.support = 'prompted';
       guard.noteHint();
       el.classList.add('look');
-      if(q.garden) saveGarden(q);
       speak(q.line);
     });
   }
@@ -595,16 +459,12 @@
     return !program.shown(here) || !!HubCore.checkPlanAccess(Kit.getPlan(), Kit.activity())?.locked;
   }
 
-  // The shared ladder counts turns for the current page load. Keep the
-  // child's remaining turns too when they return to a saved garden visit.
-  const sitting=()=>gardenStage()?(job.gardenTurns||0):ladder.sitting();
+  const sitting=()=>ladder.sitting();
   function freshSitting() {
     ladder.newSitting();
-    if(gardenStage()) { job.gardenTurns=0; ladder.save(); }
   }
   function end(expert) {
     const finished=sitting();
-    if(gardenStage() && !expert) { job.gardenTurns=0; ladder.save(); }
     if (!expert) Stars.done({ kind:'sitting', fullSitting:true, quiet:true });
     const words = expert ? (stages.length < chapters[here].STAGES.length ? 'A good place to pause.' : topic + ' expert!') : `That’s ${finished} questions!`;
     const choice = 'Would you like to keep going?';
@@ -629,18 +489,11 @@
   function next() {
     if (blocked()) return open('');
     if (sitting() >= ladder.RULES.sitting) return end(false);
-    if(gardenStage() && job.resume) {
-      const {plan,at,step}=job.resume;
-      if(at===ladder.stage && step===ladder.step && stages[plan.stage-1] && record(plan.stage).unfinished)
-        return gardenLesson(plan);
-      delete job.resume;
-    }
     let plan = ladder.next();
     // Consume the paired review request without opening a skipped stage.
     if(plan.card==='review' && !ladder.state.seen.includes(plan.stage)) plan=ladder.next();
     if (plan.card === 'end' || plan.card === 'expert') return end(plan.card === 'expert');
     if (plan.card) {
-      if(gardenStage()) return gardenLesson(plan);
       return startDemo(plan);
     }
     // A parent can start at any stage. Never test earlier material skipped by that choice.
@@ -648,7 +501,6 @@
     if((plan.review || plan.warm) && (!ladder.state.seen.includes(plan.stage) || copying)) {
       plan={stage:ladder.stage,step:ladder.step,warm:true};
     }
-    if(gardenStage()) return gardenLesson(plan);
     return teachField(plan);
   }
 
@@ -659,8 +511,7 @@
     $('soundBtn').setAttribute('aria-pressed',String(on));
     $('sounds').textContent = sound ? 'Sounds on' : 'Sounds off';
     $('voice').textContent = voice ? 'Voice on' : 'Voice off';
-    if (narration && live()) narration.start();
-    else if (!voice) Kit.stopSpeaking();
+    if (!voice) Kit.stopSpeaking();
   }
   function routePanel() {
     const box = $('routeControls');
@@ -708,14 +559,6 @@
     };
     const visitorButton=$('visitorMode');
     visitorButton.hidden=yearOne;
-    visitorButton.textContent=small()?'Garden animals · All seven':'Garden animals · Bird, fish and rabbit';
-    visitorButton.setAttribute('aria-pressed',String(!small()));
-    visitorButton.onclick=()=>{
-      Kit.setting(smallKey,!small());
-      if(ladder && (ladder.stage===2 || (phase==='question' && current.plan.stage===2))) {
-        change(()=>{});
-      } else panel();
-    };
     $('lessonControls').hidden = !ladder;
     if (ladder) {
       document.querySelector('#lessonControls h3').textContent=topic;
@@ -734,7 +577,6 @@
     adults.close();
     demo.stop();
     screen('changing');
-    if(gardenStage()) delete job.resume;
     if (Math.max(ladder.sitting(),sitting()) >= ladder.RULES.sitting) freshSitting();
     act();
     next();
@@ -754,7 +596,6 @@
         ladder.state.expertAt='';
         ladder.state.checkedAt='';
       }
-      if(gardenStage()) delete record(n).story;
       ladder.moveTo(n);
     });
   }
@@ -767,8 +608,7 @@
     else if (!again.hidden) replay();
     else {
       demo.stop();
-      if(gardenStage()) gardenStory({stage:ladder.stage},next);
-      else fieldDemo(ladder.stage,null,next);
+      fieldDemo(ladder.stage,null,next);
     }
   };
   $('reset').onclick = () => {
@@ -810,7 +650,6 @@
     get question(){ return phase === 'question' ? current : null; }, get job(){ return job; } };
   if (here && blocked()) return open('');
   if (asked && !here) return location.replace(location.pathname);
-  if (!here) return cover();
   const destination=Number(new URLSearchParams(location.search).get('move'));
   if(Number.isInteger(destination) && destination>0 && destination<=stages.length) {
     history.replaceState(null,'','?ch='+here);

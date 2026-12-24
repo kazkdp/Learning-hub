@@ -14,3 +14,4 @@ Lessons.questions[2] = [
   {"id": "l2-new", "step": 3, "kind": "new", "view": "ground", "choices": ["snail", "ladybird", "robin"], "ask": "Who is new?", "tip": "Look at each one. Who came?", "yes": "Yes! The … came.", "needs": ["worm"], "place": "ground-snail"},
   {"id": "l2-gone", "step": 3, "kind": "gone", "view": "ground", "choices": ["snail", "ladybird", "robin"], "ask": "Who went away?", "tip": "Look who is still here.", "yes": "Yes! The … went away.", "needs": ["worm"], "place": "ground-snail", "cards": true},
 ];
+Lessons.questions[2].find(q=>q.kind==='new').positions=['ground-snail','ground-ladybird','ground-robin','ground-worm'];
