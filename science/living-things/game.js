@@ -2,7 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const chapters = { 'first-look': FirstLook, plants: Plants, animals: Animals };
-  const route = Route.create({ app: 'science/living-things.html', order: Object.keys(chapters), parked: 'y7' });
+  const route = Route.create({ app: 'science/living-things.html', order: Object.keys(chapters), parked: 'y1' });
   const program = route.live(chapters);
   const asked = new URLSearchParams(location.search).get('ch');
   const here = Object.hasOwn(chapters, asked) && program.shown(asked) ? asked : '';
