@@ -1,0 +1,328 @@
+{
+  "id": "night-bus-nine",
+  "title": "Night Bus Nine",
+  "band": "y1",
+  "topic": "Strange and funny",
+  "series": "Night Bus Nine",
+  "cloth": "blue",
+  "coverPage": 1,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "At nine each night, Mr Tarrow the badger drove Night Bus Nine.",
+    "\"Can't sleep? Hop on!\nI'll get you home before the sun comes up.\"",
+    "On got a yawn.\nIt stretched across three seats.",
+    "On hopped a lost sock.\nIn flew a little gold star, wide awake.",
+    "The star sat by the bell.\n\"Can I ring it?\"\n\"At every stop,\" said Mr Tarrow.",
+    "\"My stop!\" said the yawn.\nDing, ding!",
+    "A kitten in a basket opened her mouth.\nThe yawn slipped in.\nThe kitten went to sleep.",
+    "\"My stop!\" said the sock.\nDing, ding!",
+    "One stripy sock hung on the line.\nUp hopped the other.\nTheir woolly toes touched.",
+    "Mr Tarrow drove up past the moon.\nThe star did not ring the bell.",
+    "\"Where do you live{live-in}?\" asked Mr Tarrow.\n\"On the end of a long blue hat.\"",
+    "\"I've got a hat like that!\"\nMr Tarrow drove home.",
+    "He took off his bus cap.\nHe put on his long blue nightcap.",
+    "\"My stop!\" said the star.\nDing, ding!",
+    "The star snuggled into the wool.\nEveryone was home.\nThe sun came up.",
+    "\"My stop,\" yawned Mr Tarrow.\n\"Ding, ding,\" whispered the star."
+  ],
+  "layouts": [
+    "sky",
+    "right",
+    "left",
+    "right",
+    "inset",
+    "inset-right",
+    "left",
+    "inset",
+    "right",
+    "sky",
+    "left",
+    "right",
+    "left",
+    "inset-right",
+    "sky",
+    "inset"
+  ],
+  "talk": {
+    "order": [
+      3,
+      9,
+      15
+    ],
+    "questions": [
+      {
+        "ask": "Where did the star live?",
+        "right": 15,
+        "wrong": [
+          7,
+          9
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "nine": {
+      "phonics": [
+        "n",
+        "i-e",
+        "n"
+      ]
+    },
+    "mr": {
+      "phonics": [
+        "mr"
+      ],
+      "say": "Mister"
+    },
+    "tarrow": {
+      "phonics": [
+        "ta",
+        "rrow"
+      ]
+    },
+    "badger": {
+      "phonics": [
+        "bad",
+        "ger"
+      ]
+    },
+    "drove": {
+      "phonics": [
+        "d",
+        "r",
+        "o-e",
+        "v"
+      ]
+    },
+    "can't": {
+      "phonics": [
+        "c",
+        "a",
+        "n",
+        "'t"
+      ]
+    },
+    "hop": {
+      "phonics": [
+        "h",
+        "o",
+        "p"
+      ]
+    },
+    "i'll": {
+      "phonics": [
+        "i",
+        "'ll"
+      ]
+    },
+    "sun": {
+      "phonics": [
+        "s",
+        "u",
+        "n"
+      ]
+    },
+    "yawn": {
+      "phonics": [
+        "y",
+        "aw",
+        "n"
+      ]
+    },
+    "across": {
+      "phonics": [
+        "a",
+        "cross"
+      ]
+    },
+    "seats": {
+      "phonics": [
+        "s",
+        "ea",
+        "t",
+        "s"
+      ]
+    },
+    "hopped": {
+      "phonics": [
+        "h",
+        "o",
+        "pp",
+        "ed"
+      ]
+    },
+    "lost": {
+      "phonics": [
+        "l",
+        "o",
+        "s",
+        "t"
+      ]
+    },
+    "sock": {
+      "phonics": [
+        "s",
+        "o",
+        "ck"
+      ]
+    },
+    "gold": {
+      "phonics": [
+        "g",
+        "o",
+        "l",
+        "d"
+      ]
+    },
+    "awake": {
+      "phonics": [
+        "a",
+        "wake"
+      ]
+    },
+    "bell": {
+      "phonics": [
+        "b",
+        "e",
+        "ll"
+      ]
+    },
+    "ding": {
+      "phonics": [
+        "d",
+        "i",
+        "ng"
+      ]
+    },
+    "kitten": {
+      "phonics": [
+        "kit",
+        "ten"
+      ]
+    },
+    "mouth": {
+      "phonics": [
+        "m",
+        "ou",
+        "th"
+      ]
+    },
+    "slipped": {
+      "phonics": [
+        "s",
+        "l",
+        "i",
+        "pp",
+        "ed"
+      ]
+    },
+    "stripy": {
+      "phonics": [
+        "stri",
+        "py"
+      ]
+    },
+    "hung": {
+      "phonics": [
+        "h",
+        "u",
+        "ng"
+      ]
+    },
+    "line": {
+      "phonics": [
+        "l",
+        "i-e",
+        "n"
+      ]
+    },
+    "woolly": {
+      "phonics": [
+        "wool",
+        "ly"
+      ]
+    },
+    "touched": {
+      "phonics": [
+        "t",
+        "ou",
+        "ch",
+        "ed"
+      ]
+    },
+    "past": {
+      "phonics": [
+        "p",
+        "a",
+        "s",
+        "t"
+      ]
+    },
+    "i've": {
+      "phonics": [
+        "i",
+        "'ve"
+      ]
+    },
+    "cap": {
+      "phonics": [
+        "c",
+        "a",
+        "p"
+      ]
+    },
+    "nightcap": {
+      "phonics": [
+        "night",
+        "cap"
+      ]
+    },
+    "snuggled": {
+      "phonics": [
+        "snug",
+        "gled"
+      ]
+    },
+    "everyone": {
+      "phonics": [
+        "ev",
+        "er",
+        "y",
+        "one"
+      ]
+    },
+    "yawned": {
+      "phonics": [
+        "y",
+        "aw",
+        "n",
+        "ed"
+      ]
+    },
+    "whispered": {
+      "phonics": [
+        "whis",
+        "pered"
+      ]
+    }
+  },
+  "look": "Large landscape 4:3 single illustration. Exquisite traditional British bedtime picture book, loose translucent watercolour washes with delicate textured coloured pencil hatching and soft graphite contours on warm cream paper. Muted indigo, petrol blue and warm amber lamplight. Gentle, tender, whimsical. No lettering, numerals, words, signs, logos or borders whatsoever. Vignette fades to blank warm cream #FBF1DE towards all edges with generous safe margins. No gloss or 3D. Character reference sheet on plain cream, no background. Whole bodies side by side, no overlap. A stout friendly anthropomorphic European badger Mr Tarrow in dark teal brass-button bus driver jacket, navy trousers and matching dark teal peaked driver's cap with round brass badge. Soft grey fur, black and white striped face. His tiny passengers: a yawn shaped like one small floating lavender wisp of mist with curled ends, sleepy closed eyes and an oval yawning mouth; a single knitted red-and-cream horizontally striped sock with red heel toe and cuff, tiny eyes and smile; a tiny wide awake five-pointed golden star with dot eyes and rosy cheeks; little marmalade tabby kitten. Below, separate objects: a very long floppy cornflower blue knitted pointed nightcap without pompom; vintage single-decker red British bus with cream roof, round headlamps, empty windows; a small brass desk bell with button.",
+  "pictures": {
+    "p01": "Night on a winding country lane, few tiny cottage lights. Iconic red and cream bus, three quarter view, facing left headlights glowing, Mr Tarrow the badger clearly visible at wheel to left of centre. No passengers.",
+    "p02": "Warm welcoming portrait of Mr Tarrow the badger in full uniform at open front entrance of red bus, beckoning us aboard with one paw by brass rail, amber light on steps, night outside. Nobody else.",
+    "p03": "Inside the bus, frontal row of exactly THREE distinct adjacent caramel brown upholstered seats under dark blue windows. A single long lavender mist yawn, one sleepy face, stretched horizontally across all three cushions like a soft scarf, ends curling. Nobody else.",
+    "p04": "Close view of the lit entrance steps of the red bus from inside. ONE red stripy sock mid hop above step and ONE wide awake little gold star flying in through door above, with golden dust. Indigo night beyond. Only those two passengers.",
+    "p05": "Inside the bus at night, tender view of Mr Tarrow in cap looking down at the tiny star sitting beside the brass push bell on wooden dashboard, paws at steering wheel, the star looking up eagerly. Only those two.",
+    "p06": "Close-up of the lavender mist yawn drifting towards open bus door, looking delighted, alongside little gold star pressing top of brass desk bell with one point on dashboard. Fine tiny vibration strokes. Only these two passengers.",
+    "p07": "Close tender scene of ginger kitten in wicker basket on windowsill at night with eyes closed mouth open yawning, a tiny thin trailing curl of lavender yawn mist just slipping into its mouth. No other characters.",
+    "p08": "By open bus door on a moonlit night ONE cheerful stripy red sock springs high into air to get off as the little gold star pushes brass desk bell on dashboard. Fine vibration strokes. Only these two.",
+    "p09": "Two matching red and cream striped socks facing each other, woolly red toes just touching, one pegged to clothesline, the other just hopped up beside it. Tiny contented smiles. Night garden, soft light.",
+    "p10": "Magical wide view of same red bus floating diagonally up past luminous pale full moon through wisps of indigo night cloud. Mr Tarrow at wheel and tiny gold star in adjacent window. Faces away from centre. No road.",
+    "p11": "Close two-shot inside stopped bus at night. Cap-wearing Mr Tarrow bends to listen, one paw cupped to ear, little star on wood dashboard talking earnestly to him. Brass push bell untouched. No blue hat yet.",
+    "p12": "Wide view of red bus driving down towards a cosy round green front door set into a grassy bank under an oak tree, lit by one porch lamp in blue predawn. Badger driver and tiny gold star visible through windscreen.",
+    "p13": "Inside cosy badger bedroom by bed. Mr Tarrow still in uniform jacket now adjusting a very long floppy blue knitted nightcap on his head, long tip bare. His old peaked bus cap clearly on bedside table. No star yet.",
+    "p14": "Close-up inside bedroom, excited little gold star presses button of the brass desk bell with one point on bedside table, tiny vibration strokes, and looks up at long blue knit hat tip dangling down beside it from above. No other characters.",
+    "p15": "Mr Tarrow in long blue nightcap reclining in bed, quilt pulled up to chin. Little smiling gold star nestled snugly on very end of nightcap like its pompom, on pillow next to him. Small window to one side with rising sun at horizon, peach light.",
+    "p16": "Intimate close-up in dawn light. Sleepy Mr Tarrow tucked in bed, eyes closed mouth open in gentle yawn. His long blue knitted nightcap curls across pillow, tiny gold star snuggled into the very tip leaning close to his ear with tiny round whispering mouth. No bell."
+  }
+}

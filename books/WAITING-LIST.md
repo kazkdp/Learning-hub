@@ -12,7 +12,7 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## Being made now
 
-- Night Bus Nine · Year 1 · Strange and funny · Night Bus Nine · Antigravity, 24 Dec 2026
+- Exactly · Year 2 · Strange and funny · Exactly · Antigravity, 24 Dec 2026
 
 ## Story ready
 
@@ -20,7 +20,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## From the plan
 
-- Exactly · Year 2 · Strange and funny · Exactly
 - Juno and the Lift · Year 2 · Strange and funny · Juno and the Lift
 - Slow Street · Year 3 · Strange and funny · Slow Street
 - The Comet Yard · Year 3 · Strange and funny · The Comet Yard
@@ -121,3 +120,4 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - Oddle · Reception · Strange and funny · Oddle · ChatGPT, 24 Dec 2026
 - Wheels · Reception · The real world · ChatGPT, 22 Dec 2026
 - Mrs Puddock's Mud Shop · Reception · Strange and funny · Mrs Puddock's Mud Shop · ChatGPT, 24 Dec 2026
+- Night Bus Nine · Year 1 · Strange and funny · Night Bus Nine · Antigravity, 24 Dec 2026
