@@ -19,6 +19,7 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - Slow Street · Year 3 · Strange and funny · Slow Street
 - The Comet Yard · Year 3 · Strange and funny · The Comet Yard
 - Where Is Cat? · Reception · Everyday stories
+- Wobbleton · Year 1 · Strange and funny
 
 ## Kas's ideas
 
@@ -32,7 +33,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - The Locked Room · Year 5 · Mysteries · Idris
 - The Baker Who Raised a City · Year 6 · Strange and funny
 - Pip and the Jam Feet · Reception · Everyday stories · Pip
-- Wobbleton · Year 1 · Strange and funny
 - The Missing Key · Year 2 · Mysteries · Ben
 - Frog and Owl and the Perfect Puddle · Year 3 · Poems and plays · Frog and Owl
 - Down to the Deepest Place · Year 4 · The real world
