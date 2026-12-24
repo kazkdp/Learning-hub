@@ -1404,13 +1404,13 @@
       title: 'Living Things: First look', emoji: '🌱', section: 'Science', pathway: 'science', kind: 'ladder',
       stageSource: 'science/living-things/ch-first-look.js', href: 'science/living-things.html?ch=first-look',
       appOf: 'science/living-things.html', range: ['eyfs', 'eyfs'], ukCode: 'EYFS-S-Nature',
-      aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Observe plants and animals, compare dated views and match water samples to places.',
+      aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Watch a bean plant grow, meet garden animals and compare a pond with the shore.',
       stages: [
         { id: 'leaf-flower', name: 'A leaf and a flower', skill: 'Recognising plant parts', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'], homeTip: 'Look at a plant together. Point to a leaf and a flower or draw one detail.' },
         { id: 'garden-animals', name: 'Animals in the garden', skill: 'Recognising animals', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-comm', 'aet-learn'], homeTip: 'Find an animal in a book and show one feature.' },
         { id: 'bird-close', name: 'Look closely at a bird', skill: 'Bird parts and their uses', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-comm', 'aet-learn'], homeTip: 'Point to the beak, wing or feet of a bird.' },
         { id: 'new-leaf', name: 'A new leaf', skill: 'Comparing plant growth', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'], homeTip: 'Compare two visits to a plant. It may look the same.' },
-        { id: 'apple-branch', name: 'One apple branch through the seasons', skill: 'Seasonal changes in an apple tree', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-flex', 'aet-learn'], homeTip: 'Compare pictures of an apple tree in spring and summer.' },
+        { id: 'apple-branch', name: 'From flower to seed', skill: 'Flowers, fruit and seeds', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-flex', 'aet-learn'], homeTip: 'Look inside a bean pod and a cut apple together. Can you find the seeds in both?' },
         { id: 'pond-shore', name: 'Our pond and the shore', skill: 'Comparing environments', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-flex', 'aet-learn'], homeTip: 'Compare two outdoor pictures. Never taste water samples.' }
       ]
     },
@@ -3303,7 +3303,7 @@
   }
 
   var api = {
-    version: 53,
+    version: 54,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
