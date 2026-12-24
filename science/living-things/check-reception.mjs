@@ -270,6 +270,8 @@ const [remaining, other] = await trial(all[0]);
 await other.onclick();
 assert(!remaining.disabled && !result);
 await alarm();
+assert(!remaining.classList.contains('hint') && !result);
+await alarm();
 assert(remaining.classList.contains('hint') && !result);
 await alarm();
 assert(!result);

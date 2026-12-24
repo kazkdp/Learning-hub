@@ -287,7 +287,8 @@ const LessonPlayer = (() => {
       }
       const target = buttons.find(b => b.dataset.choice === right);
       const hint = () => target.classList.add('hint');
-      let quiet = 0;
+      let quiet = 0,
+        called = false;
       if (misses >= 2) hint();
       function arm() {
         clearTimeout(timer);
@@ -298,10 +299,10 @@ const LessonPlayer = (() => {
         if (!active() || busy) return;
         if (!live()) return arm();
         if (target.classList.contains('hint') && ++quiet === 2) return finish(true, target);
-        const firstPrompt = !target.classList.contains('hint');
-        hint();
         timer = setTimeout(help, 12000);
-        if (!firstPrompt) return;
+        // The question comes again first, for every choice alike. The answer lights up later.
+        if (called) return hint();
+        called = true;
         prompted = q.prompted = true;
         guard.noteHint();
         q.save?.();
