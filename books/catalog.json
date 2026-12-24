@@ -127,6 +127,17 @@
       "series": "Mrs Puddock's Mud Shop",
       "cover": "books/mrs-puddocks-mud-shop/cover.webp",
       "book": "books/mrs-puddocks-mud-shop/book.json"
+    },
+    {
+      "id": "night-bus-nine",
+      "title": "Night Bus Nine",
+      "band": "y1",
+      "pageCount": 16,
+      "topic": "Strange and funny",
+      "cloth": "blue",
+      "series": "Night Bus Nine",
+      "cover": "books/night-bus-nine/cover.webp",
+      "book": "books/night-bus-nine/book.json"
     }
   ]
 }
