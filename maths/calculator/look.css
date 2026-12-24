@@ -92,7 +92,6 @@ button { font-family: inherit; }
 body.turn-on .desk .kp { --k: min(72px, 6vw, calc((100vh - var(--bar-h, 64px) - 372px) / 5)); } body.turn-on .desk .kp.has-extra { --k: min(54px, calc((100vh - var(--bar-h, 64px) - 380px) / 6)); }
 body.turn-on .picks { padding-left: 96px; gap: 12px; }
 body.turn-on .desk .kp-key { min-height: 0; cursor: default; } body.turn-on .hear { visibility: hidden; }
-.task .turn-again { left: 0; top: -2px; }
 .demo-banner { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); z-index: 40; display: none; padding: 9px 26px; border-radius: 10px; font-size: 1.25rem; font-weight: 600; text-align: center; pointer-events: none; } .demo-banner.show { display: block; } .demo-banner.note { background: #F6DC9B; color: #4B3503; }
 .hint-pulse { animation: hint .9s ease 2; } @keyframes hint { 50% { transform: scale(1.08); } }
 
@@ -123,7 +122,7 @@ body.turn-on .desk .kp-key { min-height: 0; cursor: default; } body.turn-on .hea
 }
 @media (max-width: 640px) {
   .app-shell { padding: 6px 10px 10px; gap: 6px; } .left { gap: 6px; } .task { min-height: 48px; padding: 0 50px; } .hear { width: 44px; height: 44px; top: 2px; } .ask { font-size: 1.05rem; padding: 7px 12px 8px; }
-  .task .turn-again { width: 46px; height: 46px; } .task .turn-again img { width: 40px; height: 40px; }
+
   .model { min-height: 40px; gap: 4px 12px; } .caps { gap: 5px; } .cap { min-width: 30px; height: 40px; padding: 0 7px; font-size: 1.2rem; } .huge .cap { min-width: 62px; height: 58px; font-size: 2.1rem; } .huge .kp-seg, .huge .kp-seg svg { height: 40px; } .sumtext { font-size: 1.8rem; } .words { font-size: 1rem; }
   .tray { border-radius: 14px; min-height: 100px; } .tray .go { min-height: 46px; right: 10px; bottom: 10px; padding: 0 20px 3px; font-size: 1.1rem; }
   .picks { min-height: 56px; gap: 8px; } .pick { min-height: 52px; font-size: 1.02rem; padding: 6px 8px; flex: 1 1 0; }
@@ -137,7 +136,7 @@ body.turn-on .desk .kp-key { min-height: 0; cursor: default; } body.turn-on .hea
 }
 /* phone sideways */
 @media (max-height: 460px) and (min-aspect-ratio: 1/1) {
-  .app-shell { padding: 6px 12px 8px; gap: 14px; } .left { gap: 5px; } .task { min-height: 40px; } .ask { font-size: 1rem; padding: 5px 14px 6px; } .hear { width: 40px; height: 40px; top: 0; } .task .turn-again { width: 42px; height: 42px; } .task .turn-again img { width: 36px; height: 36px; }
+  .app-shell { padding: 6px 12px 8px; gap: 14px; } .left { gap: 5px; } .task { min-height: 40px; } .ask { font-size: 1rem; padding: 5px 14px 6px; } .hear { width: 40px; height: 40px; top: 0; }
   .model { min-height: 34px; } .cap { height: 34px; min-width: 30px; padding: 0 8px; font-size: 1.1rem; } .huge .cap { height: 42px; min-width: 50px; font-size: 1.6rem; } .huge .kp-seg, .huge .kp-seg svg { height: 30px; } .sumtext { font-size: 1.5rem; } .words { font-size: .95rem; } .picks { min-height: 46px; } .pick { min-height: 44px; font-size: 1rem; padding: 4px 10px; } .tray .go { min-height: 42px; bottom: 8px; right: 8px; font-size: 1rem; padding: 0 18px 3px; }
   .desk .kp { --g: 8px; --k: calc((100vh - var(--bar-h, 58px) - 98px) / 5); width: 320px; padding: 7px 12px 13px; } .desk .kp.has-extra { --k: calc((100vh - var(--bar-h, 58px) - 106px) / 6); } .desk .kp-top { display: none; } .desk .kp-screen { height: 44px; margin-bottom: 7px; padding: 0 12px; flex-direction: row; align-items: center; } .desk .kp-tape { height: 40px; line-height: 40px; font-size: 1.05rem; } .desk .kp-digits { font-size: 1.8rem; height: 40px; line-height: 40px; } .desk .kp-seg, .desk .kp-seg svg { height: 28px; } .desk .kp-keys { gap: 8px; } .desk .kp-key { min-height: 28px; }
   body.turn-on .desk .kp { --k: calc((100vh - var(--bar-h, 58px) - 158px) / 5); width: 270px; } body.turn-on .desk .kp.has-extra { --k: calc((100vh - var(--bar-h, 58px) - 168px) / 6); } body.turn-on .desk .kp-keys { gap: 6px; }

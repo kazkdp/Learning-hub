@@ -18,7 +18,8 @@ books/
 │       └── <word>.mp3        # Reusable British Chirp 3: HD single-word clips
 └── <slug>/
     ├── book.json             # Book metadata, page text, and word-level timestamps
-    ├── cover.webp            # Book cover artwork (text-free or clean title cover for shelf)
+    ├── front.webp            # The printed front cover on the shelf: title, author, owl (made by the tool, 640x800)
+    ├── cover.webp            # The text-free picture on the title page
     ├── hero.webp             # The character sheet, in the first book of a series (for painting, never shown)
     ├── art/
     │   ├── p01.webp          # Clean, text-free page illustrations
@@ -30,7 +31,7 @@ books/
 ```
 
 ### Adding a new book
-1. Create `books/<slug>/` with `book.json`, `cover.webp`, `art/p01.webp`…`pNN.webp`, and `audio/p01.mp3`…`pNN.mp3`.
+1. Create `books/<slug>/` with `book.json`, `front.webp`, `cover.webp`, `art/p01.webp`…`pNN.webp`, and `audio/p01.mp3`…`pNN.mp3`.
 2. Add any new single-word clips to `books/_words/audio/` and register them in `books/_words/words-map.json`.
 3. Append one entry to `books/catalog.json`.
 4. Every page has a layout, chosen in `story.json` and written into `book.json` by the tool. The names are in `HOW-TO-MAKE-A-BOOK.md`.
@@ -41,6 +42,7 @@ books/
 | File | Made as | At most |
 |---|---|---|
 | Picture | WebP, 1152×864 | 200 KB (the tool aims for under 150) |
+| Front cover | WebP, 640×800 (not counted in the whole book) | 200 KB |
 | Page recording | MP3, one channel, 64 kbps | 400 KB |
 | Word recording | the same | 40 KB |
 | Whole book | | 4 MB (most are about 1.5) |
@@ -60,9 +62,11 @@ books/
    - **Read it to me** is always an explicit, separate button that plays the full-page narration with live word highlighting.
 5. **The ladder guides, it never locks.** Every book sits on one band, and any child may open any book.
 6. **One book, one set of words** (Kas, 22 Dec 2026). No easier or shorter version of the same book. A child who needs easier words picks an easier book.
-7. **Talk about it** at the end is in every book, and doing it is the child's choice; it is never scored. Two questions for now (Kas, 22 Dec 2026), and books for older children may have more: first three pictures to put in order, then a question with three answers to tap. Never ask a question that has no place to answer it. No mini-games inside a book.
+7. 🔒 **Nothing comes after The End** (Kas, 24 Dec 2026). No questions, no quiz and no mini-game, in any book: the last page, then the end screen. This replaces "Talk about it".
 8. **Old tales** are retold in our own words from an out-of-copyright version, with our own characters. Nothing from a film, and no modern retelling.
-9. **Five questions before a book is finished.** Would a child ask for it again? Did Kas agree the story? Does every picture match its words? Is every character the same on every page? Does it sound right, all the way through?
+9. 🔒 **Every book has a proper cover** (Kas, 24 Dec 2026): it must look like a real book, written and published, with a big title, one strong picture on a strong colour, an author and the owl mark. The AI that makes the book designs its cover too, from the pictures the book already has. How: `HOW-TO-MAKE-A-BOOK.md`, "Designing the cover". The authors are the Library's own pen names, one for each shelf, never a real person.
+10. 🔒 **The shelves hold only books** (Kas, 24 Dec 2026): no ornaments, characters or icons. A book opens straight on its title page.
+11. **Six questions before a book is finished.** Would you pick it off the shelf by its cover? Would a child ask for it again? Did Kas agree the story? Does every picture match its words? Is every character the same on every page? Does it sound right, all the way through?
 
 ---
 
@@ -143,12 +147,6 @@ books/
   - `e`: end timestamp in milliseconds (`>= s`).
 - **Optional:**
   - `words[].br: true` starts a new line. `words[].by: "Owl"` starts a speaker's line in a play, and the book then has `voices`.
-
-### `talk.json` and `talk-1.mp3` (beside `book.json`, both made by the tool)
-```json
-{ "order": [2, 4, 9], "questions": [{ "ask": "What did Pip put back?", "choices": [3, 5, 7], "right": 1, "audio": "talk-1.mp3", "say": "What did Pip put back?" }] }
-```
-- `order`: three page numbers, first to last. `choices`: three page numbers (their pictures) or three short texts. `right`: which choice is right, counting from 0.
 
 ---
 

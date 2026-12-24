@@ -77,6 +77,7 @@
     const dy = to.top + to.height / 2 - from.top - from.height / 2;
     // Bake in the end of the tap glide so the return starts at the gap.
     position(item, from.left + from.width / 2, from.top + from.height / 2, from.width);
+    copy.style.transformOrigin = '';
     copy.style.transform = '';
     return copy.animate([
       { transform: 'none' },
@@ -99,7 +100,19 @@
         const r = source.getBoundingClientRect();
         position(item, r.left + width / 2, r.top + r.height / 2, width);
         const dest = target.getBoundingClientRect();
-        await Paper.glide(copy, target, { scale: fit(item, dest.width, dest.height) / width, ms: 440 });
+        if (gap.matches('.row-gap')) {
+          // Align the entire strip with the opening, then slide it under the edge.
+          const x = dest.left - r.left, y = dest.top - r.top;
+          const scale = `scale(${dest.width / width},${dest.height / r.height})`;
+          copy.style.transformOrigin = 'top left';
+          const end = `translate(${x}px,${y}px) ${scale}`;
+          await copy.animate([{ transform: 'none' },
+            { transform: `translate(${x + dest.width * .23}px,${y}px) ${scale}`, offset: .72 },
+            { transform: end }], { duration: 490, easing: 'ease-in-out' }).finished.catch(() => {});
+          copy.style.transform = end;
+        } else {
+          await Paper.glide(copy, target, { scale: fit(item, dest.width, dest.height) / width, ms: 440 });
+        }
       }
       if (flight !== item) return;
       if (!fits) await putBack(item);
@@ -131,7 +144,11 @@
       if (!drag.item && Math.hypot(x - drag.x, y - drag.y) < 7) return;
       const item = drag.item || (drag.item = lift(drag.button));
       const hit = near(x, y);
-      if (hit) position(item, hit.x, hit.y, fit(item, hit.w, hit.h));
+      if (hit && item.copy.matches('.tiles')) {
+        position(item, hit.x, hit.y, hit.w);
+        item.copy.style.height = hit.h + 'px';
+        item.copy.style.top = hit.y - hit.h / 2 + 'px';
+      } else if (hit) position(item, hit.x, hit.y, fit(item, hit.w, hit.h));
       else position(item, x, y, item.width * 1.06);
       item.copy.classList.toggle('aligned', !!hit);
       return hit;

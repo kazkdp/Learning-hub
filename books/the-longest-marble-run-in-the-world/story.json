@@ -42,23 +42,6 @@
     "left",
     "classic"
   ],
-  "talk": {
-    "order": [
-      5,
-      9,
-      13
-    ],
-    "questions": [
-      {
-        "ask": "What made the marble roll again?",
-        "right": "The church clock",
-        "wrong": [
-          "A push from Nell",
-          "The gull"
-        ]
-      }
-    ]
-  },
   "newWords": {
     "nell": {
       "phonics": [

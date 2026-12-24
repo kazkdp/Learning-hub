@@ -469,7 +469,7 @@
   });
 
   /* ================================================================
-     World 3: Tile garden – patterns in rows and columns
+     World 3: Tile patterns – patterns in rows and columns
      ================================================================ */
   const TILE_COLS = ['green', 'blue', 'yellow', 'orange', 'purple', 'pink', 'teal', 'brown', 'white'];
   function tileColours(k) {
@@ -547,13 +547,13 @@
       let palette = uniqToks(g.tiles);
       if (g.pat === 'half') palette = uniqToks(palette.concat([0, 90, 180, 270].map(rot => Object.assign({}, g.tiles[0], { rot }))));
       return {
-        prompt: 'Fill the gaps in the garden.', mech: 'fill', scene: grid(g, cells), slots: at.map(i => cells[i].id),
+        prompt: 'Fill the gaps.', mech: 'fill', scene: grid(g, cells), slots: at.map(i => cells[i].id),
         palette: shuffle(palette), hints: tileHints(g), explain: g.text,
       };
     },
   });
   def('tileFinish', {
-    w: 2, name: 'Finish the garden', base: { pats: ['rows'], k: 2, size: [4, 4] },
+    w: 2, name: 'Finish the tile pattern', base: { pats: ['rows'], k: 2, size: [4, 4] },
     gen(p) {
       const g = tilePattern(p), cells = tileCells(g), last = g.h - 1;
       const at = cells.filter(c => c.r === last).map(c => +c.id.slice(1));
@@ -561,7 +561,7 @@
       let palette = uniqToks(g.tiles);
       if (g.pat === 'half') palette = uniqToks(palette.concat([0, 90, 180, 270].map(rot => Object.assign({}, g.tiles[0], { rot }))));
       return {
-        prompt: 'Finish the garden.', mech: 'fill', scene: grid(g, cells), slots: at.map(i => cells[i].id),
+        prompt: 'Carry on the pattern.', mech: 'fill', scene: grid(g, cells), slots: at.map(i => cells[i].id),
         palette: shuffle(palette), hints: [{ show: 'col', text: 'Look up the column. What comes next at the bottom?' }, { show: 'motif', text: g.text }],
         explain: g.text,
       };
@@ -623,9 +623,9 @@
       const opts = shuffle([{ block: right, right: true }].concat(wrong.slice(0, ch - 1).map(b => ({ block: b, right: false }))))
         .map(o => Object.assign(o, { say: words(o.block.map(NAME)) }));
       return {
-        prompt: 'Which little block repeats to make this garden?', mech: 'choose', scene: grid(g, cells, { corner: true }), opts,
+        prompt: 'Which bit repeats?', mech: 'choose', scene: grid(g, cells, { corner: true }), opts,
         hints: [{ text: 'Look at the 4 tiles in the top left corner.' }, { show: 'motif', text: 'I’ve drawn lines around each block that repeats.' }],
-        explain: 'That block of 4 tiles repeats across and down to make the whole garden.',
+        explain: 'The same little block of tiles repeats across and down.',
       };
     },
   });
@@ -1489,7 +1489,7 @@
           S('Bits of five, up to 20 beads', Object.assign({ units: U5 }, R20)),
           S('Bits of five, an extra bead', Object.assign({ units: U5, spare: 1 }, R20))),
       ] },
-    { id: 'tiles', name: 'Tile garden', short: 'Tiles', col: '#6BAF85', tint: '#EEF4EC', intro: 'Patterns that go across and down, like tiles on a garden path.',
+    { id: 'tiles', name: 'Tile patterns', short: 'Tiles', col: '#6BAF85', tint: '#EEF4EC', intro: 'Patterns on tiles go across and down.',
       fact: 'A pattern can repeat in two directions at once: across and down.',
       blocks: [
         B('tileRow',

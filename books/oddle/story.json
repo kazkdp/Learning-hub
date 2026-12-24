@@ -6,6 +6,22 @@
   "series": "Oddle",
   "cloth": "sage",
   "coverPage": 1,
+  "cover": {
+    "page": 7,
+    "ground": [
+      "#26396E",
+      "#3A4468"
+    ],
+    "ink": "#D9EBA6",
+    "title": [
+      "Oddle"
+    ],
+    "letters": "bubble",
+    "wash": 0.8,
+    "zoom": 2.2,
+    "x": 0.28,
+    "y": 0.6
+  },
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "This is Oddle. Oddle is round. Oddle is soft. He lives{lives-in} in a blue bowl.",
@@ -31,23 +47,6 @@
     "classic",
     "left"
   ],
-  "talk": {
-    "order": [
-      4,
-      7,
-      10
-    ],
-    "questions": [
-      {
-        "ask": "Who left the dots on Oddle?",
-        "right": 10,
-        "wrong": [
-          4,
-          6
-        ]
-      }
-    ]
-  },
   "newWords": {
     "oddle": {
       "phonics": [

@@ -6,6 +6,24 @@
   "series": "Idris",
   "cloth": "blue",
   "coverPage": 7,
+  "cover": {
+    "page": 7,
+    "ground": [
+      "#1B2C4E",
+      "#123A52"
+    ],
+    "ink": "#FFD98A",
+    "title": [
+      "The",
+      "Lighthouse",
+      "Code"
+    ],
+    "letters": "classic",
+    "zoom": 1.9,
+    "x": 0.68,
+    "wash": 0.8,
+    "y": 0.59
+  },
   "voice": "en-GB-Chirp3-HD-Algenib",
   "pages": [
     "Idris was staying with his grandad for a week. Grandad's cottage stood at the end of a long stony path, and at the end of the path stood a lighthouse. Every night, its light swept over the sea.",
@@ -25,23 +43,6 @@
     "\"I shouted, but the wind{wind-air} was too loud,\" she said, back in Grandad's warm kitchen. \"Then I thought, who would notice one tiny light in all this rain? Only somebody who counts it every night.\" She looked at Idris. \"I knew you'd be watching.\"",
     "The next evening, the storm was gone. Flash, flash, flash. Dark for twenty seconds. Then, from the small window, came a tiny yellow light. Idris counted carefully and wrote the numbers down. Twenty, eight, one, fourteen, eleven, nineteen. He smiled, and turned to his code."
   ],
-  "talk": {
-    "order": [
-      4,
-      9,
-      14
-    ],
-    "questions": [
-      {
-        "ask": "What did the last message say?",
-        "right": "Thanks",
-        "wrong": [
-          "Hello",
-          "Sorry"
-        ]
-      }
-    ]
-  },
   "newWords": {
     "idris": {
       "phonics": [

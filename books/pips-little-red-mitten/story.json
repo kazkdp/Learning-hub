@@ -5,6 +5,20 @@
   "topic": "Everyday stories",
   "series": "Pip",
   "cloth": "clay",
+  "cover": {
+    "page": 9,
+    "ground": "#A33B34",
+    "ink": "#FFF1D2",
+    "title": [
+      "Pip's Little",
+      "Red Mitten"
+    ],
+    "letters": "playful",
+    "zoom": 1.65,
+    "x": 0.5,
+    "floor": 0.735,
+    "y": 0.5
+  },
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "Pip was a very small mouse. Pip had one little red mitten. It was soft. It was warm.",
@@ -30,23 +44,6 @@
     "centre",
     "centre"
   ],
-  "talk": {
-    "order": [
-      1,
-      3,
-      8
-    ],
-    "questions": [
-      {
-        "ask": "Where was the other mitten?",
-        "right": 7,
-        "wrong": [
-          3,
-          5
-        ]
-      }
-    ]
-  },
   "newWords": {
     "jumper": {
       "phonics": [

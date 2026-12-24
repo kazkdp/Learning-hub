@@ -45,23 +45,6 @@
     "right",
     "left"
   ],
-  "talk": {
-    "order": [
-      3,
-      9,
-      14
-    ],
-    "questions": [
-      {
-        "ask": "What do the first letters of the last page spell?",
-        "right": "Home",
-        "wrong": [
-          "Help",
-          "Hope"
-        ]
-      }
-    ]
-  },
   "newWords": {
     "last": {
       "phonics": [

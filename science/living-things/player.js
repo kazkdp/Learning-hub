@@ -72,7 +72,7 @@ const LessonPlayer = (() => {
     state.counts[item.id] = (state.counts[item.id] || 0) + 1;
   }
 
-  function create(world, strip, guard) {
+  function create(world, strip, guard, helper = () => {}) {
     const $ = id => document.getElementById(id),
       actions = $('actions');
     const {
@@ -91,7 +91,7 @@ const LessonPlayer = (() => {
       world.tick();
       strip.clear();
       actions.replaceChildren();
-      $('again').replaceChildren()
+      helper(null)
     }
     async function rest(ms) {
       await wait(ms);
@@ -342,7 +342,7 @@ const LessonPlayer = (() => {
             opacity: 1
           }]));
       }
-      if (replay) key('Show me again', async () => {
+      if (replay) helper(async () => {
         if (busy) return;
         guard.noteHint();
         prompted = q.prompted = true;
@@ -352,7 +352,7 @@ const LessonPlayer = (() => {
           await task.repeat();
           busy = false
         } else replay();
-      }, $('again'));
+      });
       if (!q.offered) say(q.ask).then(() => {
         if (active() && !busy) task.start?.()
       });
@@ -426,7 +426,7 @@ const LessonPlayer = (() => {
         strip.clear();
         const stats = guard.finishItem(!shown && !misses);
         buttons.concat(sources).forEach(n => n.disabled = true);
-        $('again').replaceChildren();
+        helper(null);
         if (shown) {
           b = task.guide?.() || b;
           const r = b.getBoundingClientRect();

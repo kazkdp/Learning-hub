@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit/kit.css?v=10">
 <link rel="stylesheet" href="../kit/topbar.css?v=2">
-<link rel="stylesheet" href="../kit/turn.css?v=4">
+<link rel="stylesheet" href="../kit/turn.css?v=5">
 <link rel="stylesheet" href="../kit/paper.css?v=2">
 <link rel="stylesheet" href="../kit/feel.css?v=1">
 <style>
@@ -164,7 +164,7 @@
   .gk-matrix .cell.q { border: 3px dashed var(--q); background: var(--q-bg); }
   .gk-matrix .cell .qm { font-size: calc(var(--cell) * .45); }
   .motif { position: absolute; left: calc(var(--g) * -.5); top: calc(var(--g) * -.5); width: calc(100% + var(--g)); height: calc(100% + var(--g)); pointer-events: none; overflow: visible; }
-  .motif line { stroke: var(--blue); stroke-width: .07; stroke-dasharray: .2 .13; vector-effect: none; }
+  .motif line { stroke: var(--blue); stroke-width: 2px; stroke-dasharray: 6px 5px; vector-effect: non-scaling-stroke; }
   .mcell { width: var(--cell); height: var(--cell); padding: 0; border-radius: 18%; background: #FFFFFF; border: 2px solid #E3DACB; }
   .mcell.open { background: #FBF8F2; border-style: dashed; cursor: pointer; }
   .mcell.on { background: var(--mc); border: 2px solid var(--md); }
@@ -409,7 +409,7 @@
     .answers { gap: 10px; }
   }
 </style>
-<link rel="stylesheet" href="patterns/play.css?v=2">
+<link rel="stylesheet" href="patterns/play.css?v=4">
 </head>
 <body data-paper="ocean" data-mode="kid" data-screen="map">
 <header class="topbar" id="topbar">
@@ -451,18 +451,18 @@
 <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
 <script src="../kit/hub-core.js?v=7"></script>
 <script src="../kit/kit.js?v=29"></script>
-<script src="../kit/turn.js?v=5"></script>
+<script src="../kit/turn.js?v=6"></script>
 <script src="../kit/curriculum.js?v=57"></script>
 <script src="../kit/guard.js?v=1"></script>
 <script src="../kit/ladder.js?v=7"></script>
 <script src="../kit/ollie.js?v=2"></script>
 <script src="../kit/paper.js?v=1"></script>
 <script src="../kit/feel.js?v=1"></script>
-<script src="patterns/art.js?v=4"></script>
-<script src="patterns/worlds.js?v=4"></script>
+<script src="patterns/art.js?v=5"></script>
+<script src="patterns/worlds.js?v=5"></script>
 <script src="patterns/stages.js?v=1"></script>
-<script src="patterns/scenes.js?v=3"></script>
-<script src="patterns/interaction.js?v=2"></script>
-<script src="patterns/game.js?v=12"></script>
+<script src="patterns/scenes.js?v=4"></script>
+<script src="patterns/interaction.js?v=3"></script>
+<script src="patterns/game.js?v=14"></script>
 </body>
 </html>

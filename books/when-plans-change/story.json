@@ -5,6 +5,20 @@
   "topic": "Feelings and new places",
   "cloth": "teal",
   "coverPage": 2,
+  "cover": {
+    "page": 7,
+    "ground": "#5E9BA3",
+    "ink": "#FFFDF0",
+    "title": [
+      "When Plans",
+      "Change"
+    ],
+    "letters": "playful",
+    "x": 0.42,
+    "wash": 0.45,
+    "zoom": 1.6,
+    "y": 0.42
+  },
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "Every Saturday, Nia went swimming with Dad. First the blue bag. Then the number twelve bus. Then the pool. Then hot chocolate. Nia liked it best when Saturday went in the right order.",
@@ -34,17 +48,6 @@
     "Then they had hot chocolate. Nia drew the pipes.",
     "Next Saturday, the pool was open. Nia heard a sound in the water. Glug, glug, glug. Nia knew what it was."
   ],
-  "talk": {
-    "order": [
-      2,
-      6,
-      10
-    ],
-    "ask": [
-      "What stayed the same that Saturday?",
-      "What helped Nia feel better?"
-    ]
-  },
   "newWords": {
     "after": {
       "phonics": [

@@ -123,7 +123,9 @@ Every game with stages uses the one ladder, so every game starts, moves on, find
   - A tap while it's his turn gets a kind answer ("Watch me, then it's your turn."), and he carries on.
   - Then the curtains close and the hand goes to a green pad, **Your turn**. Nothing starts until the child presses it.
   - The child's first go is the same example: no star, and it doesn't move the level.
-  - Ollie stays in the corner: tapping him shows it again, then the same puzzle comes back.
+  - 🔒 **"Show me again" is Ollie, in the top left corner just under the bar, the same place and size in every app** (Kas, 24 Dec 2026). He stays there while the child plays. Tapping him plays the last thing he showed, the child copies it, then the same puzzle (or one just like it) comes back, counted as helped.
+    - Every app that has a demo has him. Make him with `againButton(playScreen, showMeAgain)` from `kit/turn.js`; it puts him in his place. Never draw another one, move him, resize him, or add a "Show me again" button somewhere else.
+    - The corner is his. An app keeps its question, picture and answers clear of it with `var(--again)`, the room he takes (`kit/turn.css`).
 - A harder version of a kind already learned (a stage marked `same`) gets only the "⬆️ Next stage!" card.
 - The demo plays again after 3 misses in a row, and grown-ups can replay it from the 👪 panel.
 

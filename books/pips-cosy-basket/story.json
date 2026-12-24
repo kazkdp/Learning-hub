@@ -6,6 +6,30 @@
   "series": "Pip",
   "cloth": "blue",
   "coverPage": 9,
+  "cover": {
+    "page": 6,
+    "ground": "#2F5F86",
+    "ink": "#FFE9B8",
+    "title": [
+      "Pip's",
+      "Cosy Basket"
+    ],
+    "letters": "playful",
+    "zoom": 1.5,
+    "x": 0.51,
+    "floor": 0.72,
+    "y": 0.46,
+    "holes": [
+      [
+        0.216,
+        0.49
+      ],
+      [
+        0.787,
+        0.495
+      ]
+    ]
+  },
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "It was a cold night. Pip had a big brown basket. He sat in it.",
@@ -31,23 +55,6 @@
     "right",
     "left"
   ],
-  "talk": {
-    "order": [
-      2,
-      4,
-      9
-    ],
-    "questions": [
-      {
-        "ask": "What did Pip put back?",
-        "right": 5,
-        "wrong": [
-          3,
-          7
-        ]
-      }
-    ]
-  },
   "newWords": {
     "night": {
       "phonics": [

@@ -1,11 +1,11 @@
 /* The lesson board (board.js): picture on the left; on the right one column, exactly as tall as the picture.
-   --h is the height of both. The tray is sunk into the page and holds what he uses. Help is round, so it never looks like an answer. */
-#room[data-screen="board"] {padding:22px 3vw calc(var(--strip) + 10px)}
+   --h is the height of both. The tray is sunk into the page and holds what he uses. Ollie waits in the top left corner, so the picture starts beside him. */
+#room[data-screen="board"] {padding:22px 3vw calc(var(--strip) + 10px) max(3vw,calc(var(--again) + 6px))}
 #room[data-screen="board"] #desk {width:min(1620px,100%);display:flex;justify-content:center;align-items:center;gap:clamp(16px,2.4cqw,34px);container-type:size}
 #room[data-screen="board"] #desk > * {--h:min(100cqh,41cqw);flex:none;align-self:center;margin:0}
 #room[data-screen="board"] #stage {width:calc(var(--h)*1.5);height:var(--h)}
 #room[data-screen="board"] #side {width:min(100cqw - var(--h)*1.5 - clamp(16px,2.4cqw,34px),var(--h)*1.05);height:var(--h);
-  display:grid;grid-template-rows:minmax(23%,auto) minmax(0,1fr) auto;gap:clamp(12px,calc(var(--h)*.036),24px);align-items:stretch}
+  display:grid;grid-template-rows:minmax(23%,auto) minmax(0,1fr);gap:clamp(12px,calc(var(--h)*.036),24px);align-items:stretch}
 #room[data-screen="board"] #ask {grid-row:1;padding:10px 14px 12px 26px;visibility:visible}
 #room[data-screen="board"] #line {font-size:clamp(1.35rem,calc(var(--h)*.061),2.6rem);line-height:1.35;text-wrap:balance}
 #line em {font-style:normal;display:inline-block;padding:0 .32em .04em;margin:0 .03em;border-radius:7px;background:#ffe39c;color:#2b3b30;box-shadow:0 2px 0 #c39c4c}
@@ -41,12 +41,8 @@ body[data-calm="true"] #actions.is-off img {animation:none}
 .held.pp-name {display:grid;place-items:center;white-space:nowrap;padding:0}
 .held.is-hand {left:0;top:0;width:92px;z-index:500}
 
-#room[data-screen="board"] #again {grid-row:3;display:flex;align-items:center;gap:14px;min-height:72px}
-/* no help yet: the tray reaches down to the foot of the picture */
-#room[data-screen="board"] #again:empty {display:none}
-#room[data-screen="board"] #side:has(#again:empty) #actions {grid-row:2/4}
-#again label {margin:0;font-size:1.15rem}
-body.turn-on #again label {display:none}
+/* the older lessons, until they are on the board too */
+#room[data-screen="question"]:has(.turn-again:not([hidden])) {padding-left:max(4vw,calc(var(--again) + 6px))}
 
 /* places in the picture */
 .window .place {display:grid;place-items:center;padding:0;border:0;background:none;pointer-events:auto;min-width:0;min-height:0;border-radius:50%}
@@ -71,21 +67,19 @@ body.turn-on #again label {display:none}
 
 /* taller than wide: the picture on top, everything else under it */
 @media (max-aspect-ratio:10/11) {
-  #room[data-screen="board"] {padding:12px 14px calc(var(--strip) + 8px)}
+  #room[data-screen="board"] {padding:calc(var(--again) + 2px) 14px calc(var(--strip) + 8px)}
   #room[data-screen="board"] #desk {flex-direction:column;justify-content:flex-start;gap:14px}
   #room[data-screen="board"] #desk > * {--h:min(66cqw,52cqh);align-self:center}
-  #room[data-screen="board"] #side {width:100cqw;height:auto;flex:1 1 0;max-height:560px;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+  #room[data-screen="board"] #side {width:100cqw;height:auto;flex:1 1 0;max-height:560px;grid-template-rows:auto minmax(0,1fr);gap:12px}
   #room[data-screen="board"] #line {font-size:clamp(1.3rem,4.4vw,2.2rem)}
-  #room[data-screen="board"] #again {min-height:54px}
 }
 @media (max-aspect-ratio:10/11) {
   #actions.is-off img {rotate:0deg;animation-name:pointUp}
   @keyframes pointUp {50% {translate:0 -14px}}
 }
 @media (max-height:480px) {
-  #room[data-screen="board"] {padding:8px 12px calc(var(--strip) + 4px)}
+  #room[data-screen="board"] {padding:8px 12px calc(var(--strip) + 4px) calc(var(--again) + 4px)}
   #room[data-screen="board"] #line {font-size:1.15rem}
-  #room[data-screen="board"] #again {min-height:52px}
   #room[data-screen="board"] #actions {flex-wrap:nowrap;padding:6px;gap:4px}
   .thing {min-width:52px;min-height:52px;padding:2px}
   .thing .pp-name {font-size:1.05rem!important}

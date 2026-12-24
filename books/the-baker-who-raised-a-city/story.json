@@ -52,23 +52,6 @@
     "right",
     "classic"
   ],
-  "talk": {
-    "order": [
-      4,
-      13,
-      20
-    ],
-    "questions": [
-      {
-        "ask": "What had Dorothea never done?",
-        "right": "Seen the city rise",
-        "wrong": [
-          "Made the city rise",
-          "Slept in a bed"
-        ]
-      }
-    ]
-  },
   "newWords": {
     "city": {
       "phonics": [

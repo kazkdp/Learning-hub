@@ -14,7 +14,6 @@
 #actions .source{touch-action:none}
 #room[data-screen="story"] #ask{background-color:#efdbb4;color:#433420}
 #room[data-screen="story"] #hear{color:inherit}
-#again button{font-size:17px}
 #room[data-screen="question"] #side{align-self:start;margin-top:3vh}
 #room[data-screen="question"] #actions{width:100%}
 @media(max-aspect-ratio:10/11){

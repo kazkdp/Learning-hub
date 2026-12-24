@@ -36,6 +36,7 @@ The key is a Google Cloud key that Kas saved in the project's cloud environment 
 The rules are in `RULES.md` §5. Whoever has the paper hand has the turn: the curtains close, Ollie does one example on a dimmed stage, and the hand then goes to the child. It is built once, in `kit/turn.js`; apps with `kit/coach.js` switch it on with `turn: { curtain, top }` in the app's own colours (example: `maths/addition.html`); apps with their own code use `Turn.show()` (example: `maths/place-value.html`, `DEMOS`, `runDemo`, `yourTurn`, `showMeAgain`).
 
 - Ollie talks about himself ("I count the balls."), in short lines. Never "Tap…" or a question to the child while he has the hand.
+- Add Ollie's "Show me again" too: `againButton(playScreen, showMeAgain)`. It is always the top left corner (`RULES.md` §5).
 - The card says "Here's a new puzzle." and no more; its text is there to read.
 
 ## Where each app is

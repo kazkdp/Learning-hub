@@ -60,7 +60,7 @@ One screen, one question, one place to look. The layout is the same in every app
 
 ```
 +--------------------------------+----------------------+
-|                                |  the question (card) |
+| (Ollie)                        |  the question (card) |
 |                                +----------------------+
 |     the picture, big           |  the answers         |
 |     about 60% of the width     |                      |
@@ -71,6 +71,7 @@ One screen, one question, one place to look. The layout is the same in every app
 +-------------------------------------------------------+
 ```
 
+- **Ollie** waits in the top left corner in every app, for "Show me again" (🔒 `RULES.md` §5). `kit/turn.js` puts him there; leave `var(--again)` clear for him. "Watch again" in the drawing is for an app that replays a film-like scene.
 - The **picture** is on the left and as big as it can be. It is the first thing seen.
 - The **question** is on strong card at the top right, with a small point towards the picture, because the picture is asking.
 - The **answers** are straight under the question, close to it. Eyes and hand travel a short way.

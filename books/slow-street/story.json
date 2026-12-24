@@ -6,6 +6,18 @@
   "series": "Slow Street",
   "cloth": "teal",
   "coverPage": 6,
+  "cover": {
+    "page": 17,
+    "ground": "#C4553B",
+    "ink": "#FFF0C9",
+    "title": [
+      "Slow Street"
+    ],
+    "letters": "poster",
+    "zoom": 1.65,
+    "x": 0.47,
+    "y": 0.44
+  },
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "Ines lived on Slow Street. It looked like any other street, with a lamp post at each end and a cat on most of the walls. But it was not made of stone. Nobody was quite sure what it was made of.",
@@ -45,23 +57,6 @@
     "right",
     "classic"
   ],
-  "talk": {
-    "order": [
-      6,
-      9,
-      17
-    ],
-    "questions": [
-      {
-        "ask": "How did Ines get her boots out?",
-        "right": "She pulled slowly",
-        "wrong": [
-          "She pulled hard",
-          "She jumped up"
-        ]
-      }
-    ]
-  },
   "newWords": {
     "ines": {
       "phonics": [

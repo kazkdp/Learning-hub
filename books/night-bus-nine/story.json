@@ -6,6 +6,20 @@
   "series": "Night Bus Nine",
   "cloth": "blue",
   "coverPage": 1,
+  "cover": {
+    "page": 10,
+    "ground": "#26315F",
+    "ink": "#FFE08F",
+    "title": [
+      "Night Bus",
+      "Nine"
+    ],
+    "letters": "bold",
+    "zoom": 1.45,
+    "x": 0.56,
+    "y": 0.62,
+    "wash": 0.3
+  },
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "At nine each night, Mr Tarrow the badger drove Night Bus Nine.",
@@ -43,23 +57,6 @@
     "sky",
     "inset"
   ],
-  "talk": {
-    "order": [
-      3,
-      9,
-      15
-    ],
-    "questions": [
-      {
-        "ask": "Where did the star live?",
-        "right": 15,
-        "wrong": [
-          7,
-          9
-        ]
-      }
-    ]
-  },
   "newWords": {
     "nine": {
       "phonics": [

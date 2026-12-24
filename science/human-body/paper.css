@@ -229,8 +229,6 @@ body[data-calm="true"] .th-turn .turn-mark img { animation: none; }
 /* the hand that comes to help on his own puzzle, after three misses */
 .help-hand { position: fixed; z-index: 190; width: 0; height: 0; pointer-events: none; transform-origin: 0 0; }
 .help-hand img { position: absolute; width: 84px; max-width: none; left: -34px; top: -4px; filter: drop-shadow(3px 6px 5px rgba(40, 30, 20, .35)); }
-/* Ollie waits by the puzzles that are done by hand: tap him to see it again */
-.tip-row .turn-again { position: relative; left: auto; top: auto; flex: none; background: var(--card); box-shadow: var(--lift-1); }
 
 /* ---------- loose pieces: painted cut-outs in a shallow tray, with no box round them ---------- */
 .cards:has(> .has-pic) { background: var(--tray); border-radius: 18px; box-shadow: var(--dug); padding: 14px; box-sizing: border-box; gap: 6px; }
@@ -462,3 +460,8 @@ body.is-answered #hearQuestion { opacity: .3; pointer-events: none; }
 }
 body[data-calm="true"] :is(.mat-piece, .gap-hole.is-full .paper-pic, .tag.placed .tag-card) { animation: none; }
 @media (prefers-reduced-motion: reduce) { .mat-piece, .gap-hole.is-full .paper-pic, .tag.placed .tag-card { animation: none !important; } }
+
+/* Ollie has the top left corner (kit/turn.css). Wide screen: the small body that shows where we are hangs under him.
+   Upright screen: the question moves along. */
+@media (min-aspect-ratio: 5/4) { body:has(.turn-again:not([hidden])) .where:not(.is-right, .is-low) { top: calc(var(--again) - 4px); } }
+@media (max-aspect-ratio: 5/4) { body:has(.turn-again:not([hidden])) .prompt { margin-left: calc(var(--again) - 12px); } }

@@ -1,7 +1,7 @@
 // The lesson board. Every lesson looks and works the same way:
 //   the picture | what to do now (the key word on yellow paper)
 //               | the tray: things he uses wait here, never in the picture
-//               | Ollie: "Show me again"
+// Ollie waits in the top left corner for "Show me again", as in every app (kit/turn.js).
 // Ollie shows it first behind his curtain (kit/turn.js), then it is the child's turn.
 // A lesson is data; lessons/seed.js is the example to copy. A question has:
 //   ask, tip, yes      lines of 12 words or fewer; the *key word* stands between stars. tip may be { thing: line }
@@ -26,9 +26,8 @@ const Board = (() => {
     return { needs: [], view: 'board', ...q, choices, cards, place: q.right || Object.values(q.put)[0] };
   }
 
-  function create({ world, strip, guard, player, colours }) {
-    const tray = $('actions'), foot = $('again'), room = $('room');
-    const ollie = Turn.show(colours);
+  function create({ world, strip, guard, player, ollie, helper }) {
+    const tray = $('actions'), room = $('room');
     const live = () => !document.hidden && !$('adults').open;
     let serial = 0, timer, lesson, spots = {}, items = {};
 
@@ -243,7 +242,6 @@ const Board = (() => {
         async set() {
           room.dataset.screen = 'board';
           room.classList.add('is-ollie');
-          foot.replaceChildren();
           write('');
           setTray([]);
           clearSpots();
@@ -272,7 +270,7 @@ const Board = (() => {
       write('');
       clearSpots();
       setTray(q.tap ? null : []);
-      foot.replaceChildren();
+      if (!again) helper(null);
       room.dataset.screen = 'board';
       if (world.view !== lesson.view) await world.look(lesson.view, lesson.painting);
       if (q.scene) await draw(q.scene);
@@ -287,20 +285,13 @@ const Board = (() => {
         Object.values(spots).forEach(s => s.el.classList.add('is-tap'));
       }
       else setTray(q.order || q.tray, kind);
-      if (again) {
-        const b = ollie.againButton(foot, () => {
-          if (busy) return;
-          guard.noteHint();
-          q.prompted = true;
-          q.save?.();
-          again();
-        });
-        b.hidden = false;
-        const words = document.createElement('label');
-        words.textContent = 'Show me again';
-        words.onclick = () => b.click();
-        foot.append(words);
-      }
+      if (again) helper(() => {
+        if (busy) return;
+        guard.noteHint();
+        q.prompted = true;
+        q.save?.();
+        again();
+      });
 
       const left = () => Object.keys(need).filter(id => !Object.values(spots).some(s => s.full === id));
       const open = () => Object.values(spots).filter(s => !s.full);
@@ -442,7 +433,6 @@ const Board = (() => {
         clearTimeout(timer);
         strip.clear();
         unhint();
-        foot.querySelectorAll('button,label').forEach(b => b.disabled = true);
         const stats = guard.finishItem(!shown && !misses);
         if (q.tap) {
           Feel.snap();

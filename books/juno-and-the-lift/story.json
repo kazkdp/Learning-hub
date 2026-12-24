@@ -6,6 +6,20 @@
   "series": "Juno and the Lift",
   "cloth": "lavender",
   "coverPage": 8,
+  "cover": {
+    "page": 10,
+    "ground": "#6B4C94",
+    "ink": "#FFE9A6",
+    "title": [
+      "Juno",
+      "and the Lift"
+    ],
+    "letters": "storybook",
+    "zoom": 1.65,
+    "x": 0.4,
+    "floor": 0.45,
+    "y": 0.46
+  },
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "Juno lived at the top of a tall building, with Mum and an old dog called Tuppence. The lift had one button for the street and five buttons for the floors.\nOn the way up, Juno pressed all five, in order. One. Two. Three. Four. Five.",
@@ -43,23 +57,6 @@
     "inset",
     "inset-right"
   ],
-  "talk": {
-    "order": [
-      3,
-      9,
-      14
-    ],
-    "questions": [
-      {
-        "ask": "What did Juno give to Hush?",
-        "right": "The bell",
-        "wrong": [
-          "The button",
-          "The pillow"
-        ]
-      }
-    ]
-  },
   "newWords": {
     "juno": {
       "phonics": [

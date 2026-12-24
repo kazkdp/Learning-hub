@@ -5,6 +5,31 @@
   "topic": "Tales everyone knows",
   "cloth": "sage",
   "coverPage": 1,
+  "cover": {
+    "page": 1,
+    "ground": "#2F5B46",
+    "ink": "#FFE9B8",
+    "title": [
+      "The Three",
+      "Little Pigs"
+    ],
+    "letters": "storybook",
+    "zoom": 1.75,
+    "x": 0.73,
+    "y": 0.62,
+    "arch": 1,
+    "wash": 0.36,
+    "holes": [
+      [
+        0.819,
+        0.851
+      ],
+      [
+        0.663,
+        0.851
+      ]
+    ]
+  },
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "source": "Traditional English tale. Retold in our own words from the version in James Halliwell-Phillipps, The Nursery Rhymes of England (1886 edition), which is out of copyright.",
   "pages": [
@@ -21,23 +46,6 @@
     "The wolf climbed down the chimney. Splash! His tail went into a pot of warm soup. He ran up the lane and never came back.",
     "The three pigs lived in the brick house. They mended the chimney. Then they made some more soup."
   ],
-  "talk": {
-    "order": [
-      2,
-      6,
-      10
-    ],
-    "questions": [
-      {
-        "ask": "Which house did the wolf not blow down?",
-        "right": 4,
-        "wrong": [
-          2,
-          3
-        ]
-      }
-    ]
-  },
   "layouts": [
     "right",
     "left",

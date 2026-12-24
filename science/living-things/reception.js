@@ -12,16 +12,25 @@ function Reception({
 }) {
   const $ = id => document.getElementById(id);
   const world = Garden.create(stage),
-    player = LessonPlayer.create(world, strip, guard),
+    ollie = Turn.show({
+      curtain: '#42705c',
+      top: '#f3dfb6'
+    });
+  // "Show me again": one Ollie, in the corner. He is there whenever there is something to show.
+  let showAgain;
+  const corner = ollie.againButton($('room'), () => showAgain?.());
+  const helper = fn => {
+    showAgain = fn;
+    corner.hidden = !fn;
+  };
+  const player = LessonPlayer.create(world, strip, guard, helper),
     board = Board.create({
       world,
       strip,
       guard,
       player,
-      colours: {
-        curtain: '#42705c',
-        top: '#f3dfb6'
-      }
+      ollie,
+      helper
     });
   const stages = here && program.open(here),
     params = new URLSearchParams(location.search);

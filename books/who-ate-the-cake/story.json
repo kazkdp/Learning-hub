@@ -6,6 +6,19 @@
   "series": "Ben",
   "cloth": "gold",
   "coverPage": 3,
+  "cover": {
+    "page": 2,
+    "ground": "#1F6B66",
+    "ink": "#FFE7A6",
+    "title": [
+      "Who Ate",
+      "the Cake?"
+    ],
+    "letters": "storybook",
+    "zoom": 1.42,
+    "x": 0.57,
+    "y": 0.44
+  },
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "Gran made a cake. It had pink icing and six red cherries. She put it on the kitchen table.",
@@ -35,23 +48,6 @@
     "inset-right",
     "centre"
   ],
-  "talk": {
-    "order": [
-      1,
-      8,
-      11
-    ],
-    "questions": [
-      {
-        "ask": "Who ate the cake?",
-        "right": 11,
-        "wrong": [
-          5,
-          6
-        ]
-      }
-    ]
-  },
   "newWords": {
     "gran": {
       "phonics": [

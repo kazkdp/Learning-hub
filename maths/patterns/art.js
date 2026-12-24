@@ -345,7 +345,8 @@
   /* ---------- tiles for the tile garden ---------- */
   function tile(t) {
     const c = t.col;
-    let s = `<rect x="-46" y="-46" width="92" height="92" rx="7" fill="${fill(c)}" stroke="#fff7df" stroke-width="1.5"/>`;
+    let s = `<rect x="-46" y="-46" width="92" height="92" rx="3" fill="${fill(c)}" stroke="#fff7df" stroke-width="1.5"/>`;
+    if (!t.motif || t.motif === 'plain') s += '<path d="M-45 -45H45L-45 45Z" fill="#fff6d6" opacity=".07"/>';
     if (t.motif === 'dot') s += '<circle r="14" fill="#FFFFFF" opacity=".75"/>';
     if (t.motif === 'half') s += `<path d="M-44 -44H44L-44 44Z" fill="${C[t.col2 || 'white'][1]}" transform="rotate(${t.rot || 0})"/>`;
     if (t.motif === 'arc') s += `<path d="M-46 -6A40 40 0 0 0 -6 -46" fill="none" stroke="#FFFFFF" stroke-width="9" opacity=".85" transform="rotate(${t.rot || 0})"/>` +
