@@ -27,13 +27,26 @@ const Keepsakes = (() => {
       add('sapling',[267,346,91],'@tinyOak');
       w.piece('pot',[267,396,61],'@pot');
     }
+    if(has(4)) [536,564,592].forEach((x,i)=>{
+      add('poppy'+i,[x,285-(i%2)*7,36,101],'@poppy');
+      w.get('poppy'+i).style.clipPath='inset(0 0 29%)';
+    });
+    if(has(6)){
+      add('tomato',[479,309,79,103],'@tomatoPlant');
+      for(let i=0;i<4;i++){
+        add('row'+i,[438+i*16,356,22,47],'@carrot');
+        w.get('row'+i).style.clipPath='inset(0 0 55%)';
+      }
+    }
     const visitors = [
-      ['snail',[374,401,65]],['ladybird',[450,337,36]],['worm',[521,489,92,54]],
+      ['snail',has(5)?[129,309,46]:[374,401,65]],['ladybird',[450,337,36]],['worm',[521,489,92,54]],
       ['robin',[540,344,103,100]],['frog',[599,400,72,56]]
     ];
     const available=visitors.slice(0,n>=6?5:n>=5?4:n>=4?3:0);
     const day=Math.floor(Date.now()/86400000);
-    const guests=final ? available : available.filter((_,i)=>(day+i)%available.length<3);
+    const guests=final ? available : plots.length
+      ? available.filter((_,i)=>(day+i)%available.length<3)
+      : available.filter(v=>v[0]!=='worm');
     guests.forEach(v=>add(...v));
     if(!final && !Paper.calm()){
       let i=0;

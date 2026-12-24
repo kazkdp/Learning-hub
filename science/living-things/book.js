@@ -116,3 +116,53 @@ const Field = (() => {
   }
   return {plant,sort,light,wind,grow,spotlight};
 })();
+
+// The three cuts of each painting share their original scale. All the stems
+// pivot on the soil line, including the flower attached to the far end.
+const Specimen = (() => {
+  const {motion}=Garden;
+  const {plant}=Field;
+  const cuts={
+    sunPlant:[332,605,203,406],poppy:[216,592,176,422],
+    dandy:[400,599,154,337],appleTree:[385,603,287,412]
+  };
+  const style={objectFit:'fill'};
+  function parts(key,x=450){
+    const [w,h,a,z]=cuts[key],k=Math.min(347/z,215/(h-z));
+    return ['Roots','Middle','Top'].map((name,i)=>{
+      const bottom=[h,z,a][i],top=[z,a,0][i];
+      return plant('@'+key+name,[x,371+((top+bottom)/2-z)*k,w*k,(bottom-top)*k+2],key+name,style);
+    });
+  }
+  function assemble(list,extra={}){
+    const task=Book.build([],Object.fromEntries(list.map(p=>[p.id,p.at])),extra);
+    for(const s of Object.values(task.spots))s.style=style;
+    return task;
+  }
+  function flap(key,x=450,width=529){
+    const id='cover'+x;
+    return Book.open([...parts(key,x),plant(id,[x,483,width,247],'soil',style)],{
+      [id]:Book.handle('flap',[x+width*.28,404],[x+width*.28,537])
+    });
+  }
+  async function bend(b,key='sunPlant',fall=false){
+    const frames=(fall?[0,18,29,55,75,70,73]:[0,19,13,34,20,-7,4,0]).map(r=>({rotate:r+'deg'}));
+    await Promise.all(parts(key).slice(1).map(p=>{
+      const el=b.world.get(p.id);
+      el.style.transformOrigin='50% '+(50+100*(371-p.at[1])/p.at[3])+'%';
+      el.style.rotate=frames.at(-1).rotate;
+      return motion(el,frames,2340);
+    }));
+  }
+  async function together(o,b,task,line){
+    b.setTray(task.tray);
+    b.setSpots(task.spots);
+    await o.say(line);
+    for(const id of task.tray){
+      await o.put(id,id,'build');
+      b.world.targets.querySelector('[data-choice="'+id+'"]').classList.add('is-done');
+    }
+    b.clearSpots();b.setTray([]);
+  }
+  return {parts,assemble,flap,bend,together};
+})();

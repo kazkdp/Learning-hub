@@ -251,6 +251,11 @@ const Board = (() => {
     // All thumb tabs use the same rail for the demo, tap, drag and assisted turn.
     function handles(list, changed, can) {
       for (const [id, def] of Object.entries(list)) {
+        // A turned flap or swung twig must be reset when the question comes back.
+        for(const key of def.layers || [id]){
+          const el=world.get(key);
+          if(el) delete el.dataset.sign;
+        }
         const control = Moves.mount(world,def.move,{
           ...def, can, label:id, layers:(def.layers || [id]).map(world.get),
           paint:n => def.paint?.(api,n)
@@ -282,7 +287,10 @@ const Board = (() => {
           const h = controls[id];
           await s.go(h.button,{low:.5});
           s.hold(true);
-          await Promise.all([h.go(to ?? h.destination, 'ollie'), s.go(h.button,{ms:1250,low:.5})]);
+          const end=to ?? h.destination;
+          if(h.button.dataset.move==='path'){
+            for(let i=1;i<=end;i++) await Promise.all([h.go(i,'ollie'),s.go(h.button,{ms:1250,low:.5})]);
+          } else await Promise.all([h.go(end, 'ollie'), s.go(h.button,{ms:1250,low:.5})]);
           s.hold(false);
           h.button.remove();
           await s.go(tray,{low:.8});
@@ -437,12 +445,12 @@ const Board = (() => {
         } else if (!free || lesson.known) showIt();
       }
 
-      async function wrong(id, tapped) {
+      async function wrong(id, tapped, place) {
         misses = q.misses = misses + 1;
         guard.recordMiss(slot(id));
         guard.noteHint();
         q.save?.();
-        const tip = typeof q.tip === 'string' ? q.tip : q.tip[id] || q.tip.all;
+        const tip = q.byPlace?.[place] || (typeof q.tip === 'string' ? q.tip : q.tip[id] || q.tip.all);
         const b = q.tap ? spots[id].el : items[id];
         // Something that never fits here is put away. Something for another place he can try again.
         if (q.tap ? tapped : !(id in need)) {
@@ -473,7 +481,13 @@ const Board = (() => {
         if (!active()) return;
         if (!fits(id, spot)) {
           await piece.back();
-          return wrong(id);
+          if (free) {
+            select('');
+            goal(id).el.classList.add('is-hint');
+            busy=false;
+            return arm();
+          }
+          return wrong(id,false,spot.id);
         }
         await place(id, spot, piece);
         if (!active()) return;
@@ -522,7 +536,7 @@ const Board = (() => {
           const r = el.getBoundingClientRect();
           return { transform: `translate(${r.x + r.width / 2 - 34}px,${r.y + r.height * .55}px)` };
         };
-        for (const id of q.tap ? [q.right] : left()) {
+        for (const id of q.tap ? [q.right] : q.chooseOne ? left().slice(0,1) : left()) {
           const spot = goal(id);
           if (q.tap) {
             hand.style.transform = over(spot.el).transform;

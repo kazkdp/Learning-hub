@@ -114,7 +114,7 @@ const Nature = (() => {
     if (!day.isConnected) return;
     await fade(day, 0, t(350));
     if (!day.isConnected) return;
-    await camera(w, w.home, t(1200));
+    if (w.home) await camera(w, w.home, t(1200));
     [day, glow, dark, night].forEach(el => el.remove());
   }
 
