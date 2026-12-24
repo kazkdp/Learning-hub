@@ -1,11 +1,11 @@
-# Living Things · every stage
+# Living Things: start here
 
-## Make the action clear, then ask about the science
+1. `HOW-TO-BUILD-A-LESSON.md`: how every lesson is made. Read all of it first.
+2. `lessons/seed.js`: lesson 1, the finished example. Play it before you build anything.
+3. `SCRIPT-RECEPTION.md` (lessons 2 to 6) and `SCRIPT-PLANTS-1.md` (lessons 7 to 12b): what to build.
 
-- Ollie models a new action first. Give one short instruction for the child's first attempt, such as “Tap the flower.” Keep an easy tap and keyboard option for every drag.
-- Once the child knows the action, ask a natural question such as “Which one is the leaf?” or use “Select the leaf.” Vary the words without changing the task. A familiar Next button needs no spoken instruction.
-- “Look”, “watch” and “listen” mean observation alone is enough. Use a clear action and target when a new gesture is required. Keep the picture, words, narration and controls consistent.
-- Respond to the object the child chose. Clear conflicting magnifiers or highlights. After success, replace the question with the result. Replay the same choices in the same positions.
-- Keep the learning goal in focus. Teach whole plants first. Later, use occasional same-colour pairs so colour alone cannot answer the question. Leave the colours unnamed unless colour is the lesson.
-- Keep the journal and printing steps out of the lessons. Old saves must still work.
-- Before release check sound on and off, the other choice, retry, inactivity, cancelled gestures, Show me again, Hear again and resume.
+Claude writes the lessons and has the last look. ChatGPT paints, builds and tests. Nothing goes live until Kas says so.
+
+Work only in `science/living-things.html` and `science/living-things/`. `ch-*.js` must match `kit/curriculum.js` exactly, and a stage id never changes, because children's progress is saved under it. If you need something in `kit/`, ask Claude.
+
+Old saves must still open.

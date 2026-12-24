@@ -11,49 +11,49 @@ const FirstLook = (() => {
       { note: 'Put the changes in order, and grow a different seed' }
     ]
   }, {
-    id: 'leaf-flower', band: 'eyfs', name: 'A leaf and a flower',
-    line: 'Find the leaf and the flower.', skill: 'Recognising plant parts',
+    id: 'leaf-flower', band: 'eyfs', name: 'Leaves, then a flower',
+    line: 'Put the Sun in the sky.', skill: 'Recognising plant parts',
     branch: 'aet-learn', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Find a leaf and a flower on a plant' },
-      { note: 'Recognise a leaf and a flower on different plants' },
-      { note: 'Use veins and petals to recognise plant parts' }
-    ]
-  }, {
-    id: 'garden-animals', band: 'eyfs', name: 'Animals in the garden',
-    line: 'Find the animals in the garden.', skill: 'Recognising animals',
-    branch: 'aet-comm', noJump: true, gateNeed: 9,
-    steps: [
-      { note: 'Find the ladybird, robin and snail' },
-      { note: 'Find a named animal among animals' },
-      { note: 'Notice which animal came or went away' }
-    ]
-  }, {
-    id: 'bird-close', band: 'eyfs', name: 'Look closely at a bird',
-    line: 'A finished bird drawing', skill: 'Bird parts and their uses',
-    branch: 'aet-comm', noJump: true, gateNeed: 9,
-    steps: [
-      { note: 'Find the beak, wing and feet' },
-      { note: 'Match each part to its action' },
-      { note: 'Compare feet and beaks on different birds' }
+      { note: 'Name the leaf and the flower, and take a bee to drink' },
+      { note: 'Say what comes next, and choose water or light' },
+      { note: 'Find leaves and flowers on other plants' }
     ]
   }, {
     id: 'apple-branch', band: 'eyfs', name: 'From flower to seed',
-    line: 'Discover the seeds inside.', skill: 'Flowers, fruit and seeds',
+    line: 'Open the pod.', skill: 'Flowers, fruit and seeds',
     branch: 'aet-flex', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Compare pods and apples' },
-      { note: 'Discover seeds inside a pod' },
-      { note: 'Compare bean seeds and apple pips' }
+      { note: 'See a pod grow from a flower, and open it' },
+      { note: 'Find the seeds in a pod and in an apple' },
+      { note: 'Put the story in order, and plant the new seed' }
     ]
   }, {
-    id: 'pond-shore', band: 'eyfs', name: 'Our pond and the shore',
-    line: 'Two places with water', skill: 'Comparing environments',
+    id: 'garden-animals', band: 'eyfs', name: 'Who lives here?',
+    line: 'Lift the leaf.', skill: 'Recognising animals',
+    branch: 'aet-comm', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Find the snail, the worm and the ladybird' },
+      { note: 'Say where each one lives and what it eats' },
+      { note: 'Take every animal home' }
+    ]
+  }, {
+    id: 'bird-close', band: 'eyfs', name: 'Look closely at a bird',
+    line: 'Open its wing.', skill: 'Bird parts and their uses',
+    branch: 'aet-comm', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Name the beak, wing and feet of a robin' },
+      { note: 'What each part does, and a duck' },
+      { note: 'Compare a robin, a duck and a heron' }
+    ]
+  }, {
+    id: 'pond-shore', band: 'eyfs', name: 'The pond and the seashore',
+    line: 'Take the crab home.', skill: 'Comparing environments',
     branch: 'aet-flex', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Locate water in each place' },
-      { note: 'Match the frog and crab to their homes' },
-      { note: 'Compare what lives at a pond and at the seashore' }
+      { note: 'Name the two places, and take the frog and crab home' },
+      { note: 'What grows and lives in each place' },
+      { note: 'Another pond and another seashore' }
     ]
   }];
 
