@@ -13,10 +13,9 @@ One list for everybody, so no book is made twice. The next book is the first one
 ## Being made now
 
 - Wheels · Reception · The real world · ChatGPT, 22 Dec 2026
+- Oddle · Reception · Strange and funny · Oddle · ChatGPT, 24 Dec 2026
 
 ## Story ready
-
-- Oddle · Reception · Strange and funny · Oddle
 
 ## Kas's ideas
 
