@@ -43,7 +43,8 @@ const Board = (() => {
       clearTimeout(timer);
       ollie.stop();
       Nature.stop(world);
-      world.frame.classList.remove('dusk');
+      world.frame.classList.remove('dusk','halfLight');
+      world.land.style.filter='';
       player.stop();
       clearSpots();
       document.querySelectorAll('.held').forEach(el => el.remove());
@@ -332,6 +333,8 @@ const Board = (() => {
       clearTimeout(timer);
       const token = ++serial, active = () => token === serial;
       task = q;
+      world.frame.classList.remove('dusk','halfLight');
+      world.land.style.filter='';
       const kind = q.kind, need = { ...q.put };
       let busy = true, held = '', called = false, quiet = 0, misses = q.misses || 0, prompted = !!q.prompted;
       strip.clear();
@@ -487,6 +490,7 @@ const Board = (() => {
         b.classList.add('is-out');
         b.disabled = true;
         delete need[id];
+        if (q.chooseOne) { Object.keys(need).forEach(k=>delete need[k]); q.chosen?.(id,spot.at[0]); }
         (spot.filled ||= []).push(id);
         const full = spot.filled.length >= (spot.holds || 1);
         spot.el.disabled = full;

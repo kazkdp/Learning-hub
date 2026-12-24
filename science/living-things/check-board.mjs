@@ -42,7 +42,7 @@ for (const [id, l] of Object.entries(Lessons.board)) {
     assert(!l.questions.some(q=>q.step<step && q.kind==='tag' && q.tray.includes(word)),word);
   }
   const shown = [];
-  for (const q of [...l.yours, ...l.questions]) {
+  for (const q of [...l.yours, ...(l.gift?[l.gift]:[]), ...l.questions]) {
     line(q.ask, true);
     const pieces = q.scene ? l.scene(q.scene) : [];
     pieces.forEach(p => weight += art(p.art || p.id));
@@ -59,7 +59,7 @@ for (const [id, l] of Object.entries(Lessons.board)) {
       if (q.kind === 'tag') q.tray.forEach(w => assert(words.includes(w), q.id + ': ' + w + ' is not in words'));
       else for (const thing of q.tray) l.cards?.[thing] ? l.cards[thing].forEach(c => weight += art(c[0])) : weight += art(thing);
     }
-    if (l.yours.includes(q)) continue;
+    if (l.yours.includes(q)||q===l.gift) continue;
     line(q.yes);
     (typeof q.tip === 'string' ? [q.tip] : Object.values(q.tip)).forEach(t => line(t));
     shown.push(q);

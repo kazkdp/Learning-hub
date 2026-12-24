@@ -20,3 +20,4 @@ body[data-calm="true"] .sways {animation:none}
 .window.dusk :is(.land,.pieces) {filter:brightness(.56) saturate(.54) hue-rotate(12deg)}
 .window .slime {border-bottom:5px solid #fffde3;box-shadow:0 4px 2px #7e733c55;border-radius:50%;transform-origin:right;rotate:3deg}
 .window .ripple {border:3px solid #fffdec;box-shadow:0 3px #306c7177;border-radius:50%}
+.window.halfLight::after {position:absolute;inset:0 0 0 50%;content:"";background:#23255380;mix-blend-mode:multiply;pointer-events:none}

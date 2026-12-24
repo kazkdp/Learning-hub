@@ -15,13 +15,26 @@ const Keepsakes = (() => {
       el.style.transformOrigin='bottom';
       cast.push(el);
     };
-    if(n>=4){
-      add('snail',[374,401,65]);
-      add('ladybird',[450,337,36]);
-      if(final)add('worm',[521,489,92,54]);
+    const plots = data.plots || [];
+    const has = i => plots.includes(Plants.STAGES[i-1].id);
+    if(has(1)) [59,98,155,201].forEach((x,i)=>add('wild'+i,[x,391+(i%2)*9,39],i%2?'@daisy':'@dandelion'));
+    if(has(2) && data.flower){
+      const {id,x}=data.flower;
+      add('choice',[477+x*.466,255,106,145],'@'+id+'Root');
+      w.get('choice').style.clipPath='inset(0 0 15%)';
     }
-    if(n>=5)add('robin',[540,344,103,100]);
-    if(n>=6)add('frog',[599,400,72,56]);
+    if(has(3)){
+      add('sapling',[267,346,91],'@tinyOak');
+      w.piece('pot',[267,396,61],'@pot');
+    }
+    const visitors = [
+      ['snail',[374,401,65]],['ladybird',[450,337,36]],['worm',[521,489,92,54]],
+      ['robin',[540,344,103,100]],['frog',[599,400,72,56]]
+    ];
+    const available=visitors.slice(0,n>=6?5:n>=5?4:n>=4?3:0);
+    const day=Math.floor(Date.now()/86400000);
+    const guests=final ? available : available.filter((_,i)=>(day+i)%available.length<3);
+    guests.forEach(v=>add(...v));
     if(!final && !Paper.calm()){
       let i=0;
       function schedule(){

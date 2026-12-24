@@ -85,3 +85,34 @@ const Cut = (() => {
   }
   return {pod,halves};
 })();
+
+const Field = (() => {
+  const {motion,wait}=Garden;
+  const {piece,put}=Book;
+  const plant=(id,at,key=id,style)=>piece(id,at,'@'+key,style);
+  const bin=(x,y,w,h,sign,icon,holds=2)=>({shape:'bin',at:[x,y,w,h],sign,icon,holds});
+  function sort(putMap,signs,icons,land,extra={}){
+    const keys=Object.keys(signs),step=900/keys.length;
+    const scene=[],places={};
+    keys.forEach((key,i)=>{
+      const x=(i+.5)*step;
+      scene.push(plant('tray'+i,[x,408,step-12,236],i?'tray2':'tray',{objectFit:'fill'}));
+      places[key]=bin(x,349,step-58,231,signs[key],icons[i],Object.values(putMap).filter(v=>v===key).length);
+    });
+    return put(scene,putMap,places,[],{land,...extra});
+  }
+  async function light(el){
+    await motion(el,[{filter:'brightness(1)'},{filter:'brightness(1.32) drop-shadow(0 0 6px #ffe398)'},{filter:'brightness(1)'}],1090);
+  }
+  async function wind(el){
+    el.style.transformOrigin='bottom';
+    await motion(el,[0,16,7,19,-4,2,0].map(r=>({rotate:r+'deg'})),2460);
+  }
+  async function grow(b,id,s){await b.grow(id,s.holds?b.seat(s):s.at,{ms:1240});}
+  function spotlight(b,at){
+    const light=Garden.box(document.createElement('div'),at);
+    light.className='shine';b.world.pieces.append(light);
+    return motion(light,[{opacity:0},{opacity:1},{opacity:0}],640).then(()=>light.remove());
+  }
+  return {plant,sort,light,wind,grow,spotlight};
+})();

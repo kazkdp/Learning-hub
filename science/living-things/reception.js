@@ -208,13 +208,17 @@ function Reception({
     if (state.newStage && !first) {
       const n = state.newStage;
       if (plants) {
-        const page = PlantBook.pages[stageId(n)];
+        const page = Lessons.board[stageId(n)];
         program.save({
           plots: [...new Set([...(program.program().plots || []), stageId(n)])]
         });
-        if (page.gift) await free(page.gift(flower => program.save({
-          flower
-        })), page.setup);
+        if (page?.gift) {
+          board.lesson = page;
+          await new Promise(done => board.question({
+            ...page.gift,
+            chosen: (id,x) => program.save({flower:{id:id.replace('@','').replace('Root',''),x}})
+          }, {free:true,done}));
+        }
       }
       delete state.newStage;
       program.save({
