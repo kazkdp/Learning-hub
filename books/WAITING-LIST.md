@@ -12,11 +12,11 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## Being made now
 
-- Exactly · Year 2 · Strange and funny · Exactly · Antigravity, 24 Dec 2026
-
 ## Story ready
 
 ## Kas's ideas
+
+- Exactly · Year 2 · Strange and funny · Exactly
 
 ## From the plan
 
