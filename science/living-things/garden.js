@@ -1,6 +1,7 @@
 // World coordinates belong to the painting. Overlays use a 900 × 600 window.
 const Garden = (() => {
   const views = {
+    apple: [0, 75, 885, 590],
     garden: [4, 4, 1528, 1016],
     top: [330, 60, 660, 440],
     ground: [340, 560, 690, 460],
@@ -11,7 +12,7 @@ const Garden = (() => {
     pot: [72, 350, 549, 366],
     pond: [900, 520, 636, 424]
   };
-  const url = name => name === 'hand' ? '../kit/art/turn/hand.webp' : 'living-things/art/reception/' +
+  const url = name => name === 'hand' ? '../kit/art/turn/hand.webp' : name.startsWith('@') ? 'living-things/art/plants/' + name.slice(1) + '.webp' : 'living-things/art/reception/' +
     name + '.webp';
   const wait = ms => new Promise(done => setTimeout(done, ms));
   async function motion(el, frames, ms = 700) {
@@ -77,7 +78,7 @@ const Garden = (() => {
         base.src = im.src;
         if (painting) {
           land.append(prev);
-          const page = [name, painting].includes('shore');
+          const page = [name, painting].some(key => ['shore','@house','@wood'].includes(key));
           prev.style.transformOrigin = 'left';
           await motion(prev, page ? [{
             transform: 'perspective(1200px) rotateY(0)'
@@ -122,6 +123,8 @@ const Garden = (() => {
       frame.classList.remove('robinClose', 'cardsOnly', 'podClose');
       frame.querySelector('.cardRow')?.remove();
       land.style.opacity = '';
+    land.style.filter = '';
+    pieces.style.filter = '';
       pieces.style.background = '';
       pieces.replaceChildren();
       targets.replaceChildren();

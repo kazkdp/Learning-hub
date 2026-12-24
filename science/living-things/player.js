@@ -10,6 +10,7 @@ const LessonPlayer = (() => {
     const allowed = (key, value) => last?.[key] !== value || prior?.[key] !== value;
     const options = [];
     for (const q of list) {
+      if (q.after && !counts[q.after]) continue;
       const missing = q.needs.filter(n => !met.includes(n));
       const revisit = step > q.step && q.revisit && !met.includes(q.revisit);
       const alt = revisit ? q.revisit : q.alternate;
@@ -30,7 +31,7 @@ const LessonPlayer = (() => {
       // Leave a legal follow-up when the only alternative kind shares a target.
       if (last?.kind === q.kind && last.place === place && !list.some(next => next.step <= step && next
           .kind !== q.kind && (next.cards || next.place !== place))) continue;
-      const score = (revisit ? -1000 : q.step === step ? 0 : 1000) + (counts[q.id] || 0) * 5 + (last
+      const score = (q.after && last?.id === q.after ? -2000 : 0) + (revisit ? -1000 : q.step === step ? 0 : 1000) + (counts[q.id] || 0) * 5 + (last
         ?.view === q.view ? 0 : 1) + Math.random();
       options.push({
         id: q.id,
@@ -199,7 +200,7 @@ const LessonPlayer = (() => {
       }
       const rects = id => Array.isArray(zones[id]?.[0]) ? zones[id] : [zones[id]];
       const rectsAll = q.choices.flatMap(rects);
-      if (!q.cards && q.step < 3 && !q.free && world.view !== 'pot') {
+      if (!task.bind && !q.cards && q.step < 3 && !q.free && world.view !== 'pot') {
         world.shade([...rectsAll, ...(task.source ? [task.source] : [])]);
       }
       if (q.free) {
@@ -275,11 +276,13 @@ const LessonPlayer = (() => {
           }
         }
       }
-      const target = buttons.find(b => b.dataset.choice === right);
-      const hint = () => target.classList.add('hint');
+      const choice = id => buttons.find(b => b.dataset.choice === id);
+      const target = choice(right);
+      task.bind?.({choice, hit, drag, arm, answer: id => answer(id, choice(id))});
+      const hint = () => (task.guide?.() || target).classList.add('hint');
       let quiet = 0,
         called = false;
-      if (misses >= 2) hint();
+      if ((task.errors?.() ?? misses) >= 2) hint();
       function arm() {
         clearTimeout(timer);
         quiet = 0;
@@ -288,7 +291,7 @@ const LessonPlayer = (() => {
       async function help() {
         if (!active() || busy) return;
         if (!live()) return arm();
-        if (target.classList.contains('hint') && ++quiet === 2) return finish(true, target);
+        if ((task.guide?.() || target).classList.contains('hint') && ++quiet === 2) return finish(true, target);
         timer = setTimeout(help, 12000);
         // The question comes again first, for every choice alike. The answer lights up later.
         if (called) return hint();
@@ -329,15 +332,27 @@ const LessonPlayer = (() => {
         if (!active() || busy || !live() || (!q.free && !guard
             .checkTap(order.indexOf(id)).allow)) return;
         clearTimeout(timer);
-        if (id === right) return finish(false, b);
+        if (task.attempt) {
+          busy = true;
+          const result = await task.attempt(id, b);
+          if (!active()) return;
+          busy = false;
+          if (result === true) return finish(false, b);
+          if (result !== false) {
+            strip.clear();
+            called = false;
+            q.save?.();
+            return arm();
+          }
+        } else if (id === right) return finish(false, b);
         if (q.free) return;
         busy = true;
         guard.recordMiss(order.indexOf(id));
         guard.noteHint();
         q.misses = ++misses;
-        (q.used ||= []).push(id);
+        if (!task.attempt) (q.used ||= []).push(id);
         q.save?.();
-        buttons.filter(n => n.dataset.choice === id).forEach(n => {
+        if (!task.attempt) buttons.filter(n => n.dataset.choice === id).forEach(n => {
           n.disabled = true;
           n.classList.add('used')
         });
@@ -353,8 +368,8 @@ const LessonPlayer = (() => {
         }
         await task.wrong?.(id);
         if (!active()) return;
-        if (misses >= 2) hint();
-        const show = misses >= 4;
+        if ((task.errors?.() ?? misses) >= 2) hint();
+        const show = (task.errors?.() ?? misses) >= 4;
         strip.put(show ? 'look' : 'miss', q.tip, () => task.repeat?.());
         if (Kit.setting('voice') !== false) Kit.speak(q.tip);
         if (show) {
@@ -399,7 +414,7 @@ const LessonPlayer = (() => {
         if (q.kind === 'tag') actions.replaceChildren();
         if (sources.length) Feel.snap();
         if (q.cards) b.classList.add('is-right');
-        await task.win?.(b);
+        await task.win?.(b, shown);
         if (!active()) return;
         if (q.kind === 'tag') world.tag(q.word, rects(right)[0], q.tagAt);
         if (!q.free) q.record(!misses && !shown, {

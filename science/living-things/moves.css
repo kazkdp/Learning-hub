@@ -9,3 +9,6 @@
 .window .thumb .guide {width:115%;top:50%;left:27%;filter:drop-shadow(3px 5px 4px #562b1a55)}
 .window .fold {transform-origin:50% 100%}
 .window .swing {transform-origin:8% 50%}
+.window .sunSlot{left:80.5%;top:41%;height:42%;width:1.3%;background:#60442e;border-radius:1em;box-shadow:2px 1px #fffbd5, inset 2px 3px 3px #392011}
+.window .cardRow .option .countLight {position:absolute;inset:0}
+.window .cardRow .option:has(.countLight){position:relative}
