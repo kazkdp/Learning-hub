@@ -10,6 +10,51 @@ const FirstLook = (() => {
       { note: 'Compare leaves and flowers of the same colour' },
       { note: 'Find a part on another plant or branch' }
     ]
+  }, {
+    id: 'garden-animals', band: 'eyfs', name: 'Animals in the garden',
+    line: 'Three animal portraits', skill: 'Recognising animals',
+    branch: 'aet-comm', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Recognise an animal beside a plant part' },
+      { note: 'Find a named animal among animals' },
+      { note: 'Recognise animals with and without legs' }
+    ]
+  }, {
+    id: 'bird-close', band: 'eyfs', name: 'Look closely at a bird',
+    line: 'A finished bird drawing', skill: 'Bird parts and their uses',
+    branch: 'aet-comm', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Find the beak, wing and feet' },
+      { note: 'Match each part to its action' },
+      { note: 'Complete a drawing and recognise parts on other birds' }
+    ]
+  }, {
+    id: 'new-leaf', band: 'eyfs', name: 'A new leaf',
+    line: 'Two visits to one plant', skill: 'Comparing plant growth',
+    branch: 'aet-learn', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Identify the extra leaf' },
+      { note: 'Match old leaves before finding a new leaf' },
+      { note: 'Compare observations with and without new growth' }
+    ]
+  }, {
+    id: 'apple-branch', band: 'eyfs', name: 'One apple branch through the seasons',
+    line: 'Four visits to an apple tree', skill: 'Seasonal changes in an apple tree',
+    branch: 'aet-flex', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Recognise blossom and buds' },
+      { note: 'Order the small and larger apple' },
+      { note: 'Compare spring and summer on another branch' }
+    ]
+  }, {
+    id: 'pond-shore', band: 'eyfs', name: 'Our pond and the shore',
+    line: 'Two places with water', skill: 'Comparing environments',
+    branch: 'aet-flex', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Locate water in each place' },
+      { note: 'Match fresh and salty samples' },
+      { note: 'Compare new views using the sample records' }
+    ]
   }];
 
   // Hit areas follow the actual paintings, as percentages of a single frame.

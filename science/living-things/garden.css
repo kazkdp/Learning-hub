@@ -29,7 +29,7 @@ main, #strip {user-select:none;-webkit-user-select:none}
 #actions:empty,#again:has([hidden]),#again:empty {display:none}
 #actions button {min-height:56px}
 #again .turn-again {position:relative;inset:auto;vertical-align:middle}
-#again::after {content:"Show me again";display:inline-block;margin-left:15px;font-size:1.04rem;color:#514838;font-weight:500;pointer-events:none}
+#again label {display:inline-block;margin-left:15px;font-size:1.04rem;color:#514838;font-weight:500;cursor:pointer;padding-block:12px}
 #desk:has(#again:not(:empty) .turn-again:not([hidden])) #side {align-self:center}
 #room[data-screen="cover"] {padding-bottom:max(20px,5vh)}
 #room[data-screen="cover"] #desk {grid-template-columns:1.28fr 1fr;gap:5vw;max-width:1220px}
@@ -99,8 +99,7 @@ main, #strip {user-select:none;-webkit-user-select:none}
 .prints {display:flex;align-items:center;justify-content:center;width:92%;gap:5%;padding:7% 4%;background:#fff6d9 url(../../kit/art/paper-linen.webp) 0 0/256px;transform:rotate(-2deg);box-shadow:3px 6px 7px #52311f45;border-radius:3px}
 .prints svg {width:46%;mix-blend-mode:multiply}
 .prints .empty {visibility:hidden}
-.prints .stamped {animation:stamp .6s ease}
-@keyframes stamp {from{transform:translateY(-8%) scale(1.13);opacity:.1}}
+
 .press {background:#fff4d8 url(../../kit/art/paper-linen.webp);border-radius:8px;box-shadow:var(--paper-lift);width:clamp(94px,15vw,178px);aspect-ratio:1;display:grid;place-items:center;position:relative}
 .press svg {width:90%}
 .press::before {content:"";position:absolute;inset:9%;border:2px dashed #967d5d;border-radius:5px}
@@ -177,3 +176,182 @@ html[data-calm="1"] *,body[data-calm="true"] * {transition:none!important;animat
   .topbar .btn-home,.topbar .btn-tool {padding-inline:7px}
   #actions .pp-key {font-size:1rem;padding-inline:12px}
 }
+
+/* First look. Everything stays inside the work surface, including on a phone. */
+.study,.study-sheet {
+  width:min(98cqw,149cqh);aspect-ratio:3/2;position:relative;isolation:isolate;
+  display:flex;align-items:center;justify-content:center;gap:4%;min-width:0;min-height:0
+}
+.study {
+  background:#c6e5e3 url(../../kit/art/paper-linen.webp) 0 0/256px;
+  border-radius:15px;overflow:hidden;box-shadow:0 4px #c3b797,4px 10px 18px #50381935
+}
+.study-sheet .study,.study-sheet .study-sheet {width:100%}
+.model,.specimen-img {display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.study .model {max-height:100%}
+.study:has(.model)::after,.record::after{
+  content:"";position:absolute;inset:0;pointer-events:none;background:url(../../kit/art/paper-linen.webp);
+  background-size:var(--paper-weave-size);mix-blend-mode:multiply;opacity:.94
+}
+.model .relief,.model .head {filter:drop-shadow(2px 4px 3px #57341a55)}
+.single {padding:5%}
+.single .specimen-img {width:68%;height:82%}
+.preview {width:clamp(72px,11vw,110px);height:76px;transform:rotate(-4deg);background:#fffae8;padding:7px;box-shadow:var(--paper-lift)}
+.habitat>.model,.blind {position:absolute;inset:0}
+.visitor {position:absolute;bottom:21%;width:52%;height:62%}
+.visitor img {object-position:50% 100%}
+.ladybird .visitor {width:32%;bottom:19%}
+.snail .visitor,.earthworm .visitor,.fish .visitor {bottom:24%}
+.rabbit .visitor {bottom:18%}
+.twig .visitor {bottom:22%}
+.butterfly .visitor {bottom:23%}
+.habitat.soil {background-color:#e8bb8f}
+.habitat.pool {background-color:#87c9cd}
+.blind {background:#7a9b77 url(../../kit/art/paper-linen.webp) 0 0/256px;inset:6% 14% 5%;box-shadow:var(--paper-lift-high);
+ border:8px solid #fbf1d4;border-radius:10px;transition:transform .8s ease-in-out;transform-origin:top left}
+.blind::before {content:"";position:absolute;top:5%;left:46%;width:8%;aspect-ratio:1;background:#dfb069;box-shadow:var(--paper-lift);border-radius:50%}
+.blind::after {content:"";position:absolute;inset:23% 36% 32%;border-top:8px solid #fff1cc;border-left:8px solid #fff1cc;transform:rotate(45deg) scale(.57)}
+.ladybird .blind {border:none;background:none;box-shadow:none;inset:4% 6%}
+.ladybird .blind::after,.ladybird .blind::before {display:none}
+.opened .blind {transform:translateY(-125%)}
+.opened.ladybird .blind {transform:rotate(-86deg) translateY(-55%)}
+.opened.pool .blind {transform:translateY(125%)}
+.pair {gap:3%;padding:1.2%}
+.pair>* {flex:1 1 0;min-width:0}
+.field-choice,.portrait,.record,.loose-part,.loose-sample {
+  position:relative;display:grid;place-items:center;aspect-ratio:1;min-height:0;
+  border-radius:11px;background:#fff8e3 url(../../kit/art/paper-linen.webp) 0 0/256px;
+  padding:3%;color:#304d3e
+}
+.field-choice img,.portrait img {position:absolute;width:86%;height:84%}
+.pair.reverse img,.whole-bird.reverse {transform:scaleX(-1)}
+.portrait {box-shadow:var(--paper-lift-high);transform:rotate(-4deg)}
+.portrait:nth-child(2) {transform:rotate(4deg)}
+.portrait:nth-child(3) {transform:rotate(-2deg)}
+.field-choice.used {background-color:#e0ddd4;filter:grayscale(.85);box-shadow:inset 2px 4px 4px #55452943}
+.field-choice.found {background-color:#d2e9ba;box-shadow:0 0 0 5px #2d794c,inset 1px 2px 3px #46571b46}
+.study.look,.study-sheet.look {animation:look .8s ease}
+.spot,.activity-tap {background:none;padding:0;border:none;display:grid;place-items:center}
+.spot {position:absolute;transform:translate(-50%,-50%);border-radius:50%;min-width:56px;min-height:56px}
+.spot.used {background:#756f6294;box-shadow:inset 0 3px 4px #47322278}
+.spot.found,.spot.ring,.spot.hint,.marked .spot,.field-choice.hint {
+  box-shadow:0 0 0 4px #fff9dc,0 0 0 9px #347053,0 4px 0 10px #5c49313d
+}
+.whole-bird {position:relative;aspect-ratio:var(--ratio);height:78%;max-width:90%}
+.drawing {background-color:#fff7de}
+.drawing .outline * {fill:none;stroke:#826f56;stroke-width:2.4;stroke-dasharray:5 4}
+.fitting .study {flex:0 0 65%}
+.loose-part,.loose-sample {background:#fff7de url(../../kit/art/paper-linen.webp);width:28%;padding:2%;box-shadow:var(--paper-lift-high);z-index:3}
+.fitted {animation:set-piece .65s ease-out}
+@keyframes set-piece {from {scale:.86;rotate:-3deg}}
+.assembly,.sampling,.match-count,.compare-sites {flex-direction:column}
+.assembly>.study {height:63%;width:auto;aspect-ratio:1.5}
+.assembly .parts {height:32%;width:68%;aspect-ratio:auto;gap:6%}
+.parts .field-choice {height:100%;padding:0 2%;aspect-ratio:auto}
+.parts .model,.loose-part .model {max-width:100%;height:100%;position:absolute;width:85%;max-height:88%}
+.bird-model .model {position:absolute;width:97%}
+.bird-model .head {transform-origin:180px 152px}
+.bird-model .jaw {transform-origin:109px 112px}
+.held-seed {opacity:0}
+.motion-beak.moving .head {animation:peck 1.1s ease-in-out}
+.motion-beak.moving .jaw {animation:pick 1.1s ease-in-out}
+.motion-beak.moving .seed {opacity:0;animation:give-seed 1.1s step-end}
+.motion-beak.moving .held-seed {opacity:1;animation:take-seed 1.1s step-end}
+@keyframes peck {0%,100% {transform:rotate(0)}45%,57%{transform:rotate(-38deg)}}
+@keyframes pick {0%,56% {transform:rotate(0)}37%,46%{transform:rotate(-13deg)}}
+@keyframes give-seed {0%{opacity:1}52%{opacity:0}}
+@keyframes take-seed {0%{opacity:0}52%{opacity:1}}
+.wing {transform-origin:252px 177px;transition:transform .88s ease}
+.motion-wing.moving .wing {transform:rotate(-54deg)}
+.quill {transform-origin:255px 182px;transition:rotate .88s ease}
+.motion-wing.moving .quill {rotate:var(--fan)}
+.q0{--fan:0deg}.q1{--fan:4deg}.q2{--fan:9deg}.q3{--fan:14deg}.q4{--fan:20deg}.q5{--fan:26deg}
+.motion-feet .toe {transform-origin:221px 315px;transform:rotate(29deg);transition:transform .82s ease-in-out}
+.motion-feet.moving .toe {transform:translateY(0)}
+.record {padding:0;aspect-ratio:.96;overflow:hidden;background-color:#c6e5e3;box-shadow:var(--paper-lift)}
+.record>span,.sample-tag {
+ position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ color:#344332;font-size:clamp(1rem,3.45cqw,1.55rem);font-weight:600;line-height:1.2;
+ background:#fff4d8 url(../../kit/art/paper-linen.webp);border-radius:7px;padding:.2em .58em;box-shadow:var(--paper-lift)
+}
+.record .model {position:absolute;bottom:0;height:83%}
+.record>span {position:absolute;top:3%}
+.one-record .record {height:100%;width:100%;box-shadow:none;background:none}
+.one-record .model {width:100%}
+.one-record.page-turn .record {animation:reveal-date .72s ease}
+@keyframes reveal-date {from {transform:translateX(40%);opacity:.15}}
+.unfolding .blade {animation:open-leaf .88s ease;transform-origin:180px 189px}
+@keyframes open-leaf {from {opacity:0;rotate:15deg}}
+.leaf-new {top:42%;left:var(--cx,43%);width:39%;height:35%}
+.plants .record:nth-child(2) .leaf-new {left:50%}
+.leaf-left,.leaf-right {width:38%;height:28%;top:59%}
+.leaf-left {left:23%}.leaf-right {left:77%}
+.plants .record {overflow:visible}
+.match-count>.plants {width:76%;height:61%}
+.match-count>.counts {height:32%;width:48%;aspect-ratio:auto;gap:10%;padding:0}
+.counts .field-choice {height:100%}
+.counts .model {position:absolute;width:96%;height:95%}
+.apple-pair .field-choice {padding:0}
+.apple-pair .record {width:100%;box-shadow:none;pointer-events:none}
+.apple-pair .used .record {opacity:.6}
+.water-view {width:100%;height:100%;background:url(art/waters.webp) 0 0/201% 201%;border-radius:10px}
+.v1 {background-position:100% 0}.v2 {background-position:0 100%}.v3 {background-position:100% 100%}
+.water-marker {position:absolute;inset:53% 29% 9% 26%}
+.water-marker svg {height:75%;width:60%;opacity:0;filter:var(--paper-drop)}
+.marked .water-marker svg {opacity:1;animation:mark-water .6s ease}
+@keyframes mark-water {from{translate:0 -30%}}
+.patch {border:4px solid #fffbe9;box-shadow:0 0 0 2px #1b4f5d77}
+.sampling>.study {width:70%;height:69%}
+.sampling .loose-sample {width:auto;aspect-ratio:auto}
+.sample-tag .model {width:1.58em;height:1.75em;filter:drop-shadow(1px 2px 1px #34526040)}
+.loose-sample .sample-tag {background:none;box-shadow:none}
+.water-scene>.sample-tag,.water-card>.sample-tag {position:absolute;top:6%;left:4%}
+.site-portrait {position:absolute;bottom:7%;right:7%;width:35%;height:38%;background:#fff6dd url(../../kit/art/paper-linen.webp);box-shadow:var(--paper-lift-high);padding:2%;border-radius:12px}
+.water-card {position:relative;width:100%;height:100%}
+.sites .field-choice {padding:0;aspect-ratio:1.15}
+.sites>.water-card {height:auto;aspect-ratio:1.05;box-shadow:var(--paper-lift)}
+.compare-sites>.sites {height:67%}
+.evidence {height:25%;display:grid;place-items:center}
+.evidence img {width:auto;max-width:50cqw}
+.evidence .sample-tag {font-size:clamp(1.25rem,4.2cqw,2rem)}
+.paper-stamp {position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;animation:ink .95s ease-in-out}
+.paper-stamp .prints {background:none;box-shadow:none}
+.paper-stamp.flower path[fill="#ce602d"] {fill:#f07924;stroke:#ffe6aa;stroke-width:2}
+.paper-stamp.leaf path[fill="#507e5a"] {fill:#82a741;stroke:#fff6c1;stroke-width:2}
+.paper-stamp.leaf svg:last-child,.paper-stamp.flower svg:first-child {visibility:hidden}
+.paper-stamp svg {filter:drop-shadow(2px 6px 6px #492e1a55)}
+.prints .stamped {animation:impression .95s step-end}
+@keyframes impression {0%{opacity:0}45%{opacity:1}}
+@keyframes ink {0%{opacity:1;translate:0 -28%;scale:1.15}40%,55%{opacity:1;translate:0;scale:1}100%{opacity:0;translate:0 -30%}}
+#journalView .folio {width:100%;aspect-ratio:1.5;container-type:size;display:grid;place-items:center}
+#journalView .folio>* {max-width:98%;max-height:100%}
+#journalView form {display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+@media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:10/11) {
+  #room:not([data-screen="card"]) #stage:has(.study,.study-sheet) {height:min(72vw,40vh)}
+  .pair {padding:2%}
+  .patch {min-height:44px}
+  .sample-tag {gap:2px;padding:.22em .3em}
+  .preview {height:60px}
+}
+@media(max-height:600px),(max-width:365px) {
+ #side {gap:12px}
+ #actions {gap:10px}
+ #actions button {min-height:46px;font-size:1rem;padding:7px 12px}
+}
+
+.patch {width:20%;height:auto;aspect-ratio:1;min-height:56px}
+.patch.found {background:#d7f5c24a}
+.water-marker {inset:49% 1% 2% 2%;width:97%}
+.water-marker svg {width:26%}
+.marked .water-marker {pointer-events:none}
+.ladybird:not(.opened) .visitor {visibility:hidden}
+.ladybird.opened .visitor {animation:appear .5s ease}
+@keyframes appear {from{opacity:0}}
+.opened.fish .visitor {animation:swim 1.4s ease-in-out}
+@keyframes swim {0%,40%{transform:translateX(24%)}}
+.opened.robin .visitor {animation:hop 1.48s ease}
+@keyframes hop {0%,60% {transform:translateX(12%)} 78% {transform:translate(6%,-10%)}}
+.opened.snail .visitor {animation:slide-out 1.55s ease-in-out}
+@keyframes slide-out {0%,44%{transform:translateX(-9%)}}
+.whole-bird .ring {min-width:0;min-height:0}
+#room[data-screen="activity"] .marked .spot {pointer-events:none}
