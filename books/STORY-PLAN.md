@@ -1,4 +1,4 @@
-# The story plan: 100 books
+# The story plan: 99 books
 
 Kas agreed this plan on 24 December 2026. It says what each book is about and how our stories feel. What to make next is in `books/WAITING-LIST.md`, how to make it is in `books/HOW-TO-MAKE-A-BOOK.md`, and what a finished book must be is in `books/LIBRARY-RULES.md`.
 
@@ -7,6 +7,8 @@ The idea beside a title is where to start, not the whole story. Make it funnier,
 ## What Kas wants
 
 Real stories that children enjoy and ask for again, with characters they remember. They build imagination: not everything is a lesson. Every book is written with autistic children in mind.
+
+The Library is small, so every book has to be as good as one from a professional studio. A weak book is taken out (Kas, 24 Dec 2026).
 
 ## Rules for a story worth asking for again
 
@@ -49,7 +51,7 @@ Another seven made-up stories stand alone: The Bubble That Did Not Pop, Spin!, W
 - **Before the first book of a new world is painted,** search for its name, to be sure no children's book in the shops already has it. Picture books about a magic lift do exist, so Juno's must be clearly our own.
 - **A second book in a world** uses the character sheet from the first (`hero.webp`), and the same `series` in `story.json`. Two books or more get their own named place in the bookcase.
 
-## The 100 books
+## The 99 books
 
 ### Reception (16)
 
@@ -72,12 +74,11 @@ Another seven made-up stories stand alone: The Bubble That Did Not Pop, Spin!, W
 | Squelch, Splat, Plop | Poems and plays |  | Very short rhymes made of messy sounds. |
 | Nursery Rhymes | Poems and plays |  | The old ones, with new pictures. |
 
-### Year 1 (17)
+### Year 1 (16)
 
 | Book | Shelf | Whose book | What happens |
 | --- | --- | --- | --- |
 | Who Ate the Cake? | Mysteries | Ben | Made. |
-| The Lost Lunchbox | Everyday stories |  | Made. |
 | The Three Little Pigs | Tales everyone knows |  | Straw, sticks and bricks, and a wolf who runs out of puff. The story is written. |
 | Oddle and the Fork | Strange and funny | Oddle | Fork leaves four neat lines. Oddle wants more, until he is the stripiest lump in the kitchen. |
 | Oddle Stays a Star | Strange and funny | Oddle | Everyone waits for the flump. Oddle likes being a star today, so a star he stays. |

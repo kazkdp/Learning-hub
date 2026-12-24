@@ -77,16 +77,6 @@
       "book": "books/when-plans-change/book.json"
     },
     {
-      "id": "the-lost-lunchbox",
-      "title": "The Lost Lunchbox",
-      "band": "y1",
-      "pageCount": 12,
-      "topic": "Everyday stories",
-      "cloth": "clay",
-      "cover": "books/the-lost-lunchbox/cover.webp",
-      "book": "books/the-lost-lunchbox/book.json"
-    },
-    {
       "id": "the-three-little-pigs",
       "title": "The Three Little Pigs",
       "band": "y1",

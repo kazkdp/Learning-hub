@@ -1,14 +1,14 @@
 # Library books: the waiting list
 
-One list for everybody, so no book is made twice. The next book is the first one under "Story ready", then under "Kas's ideas", then under "From the plan".
+One list for everybody, so no book is made twice. **Only a book under "Story ready" can be made** (Kas, 24 Dec 2026): its whole story is written and Kas has said yes to it. The books under "Kas's ideas" and "From the plan" have no agreed story yet, so nobody can take them.
 
-**Kas:** to add an idea, tell any of the AIs "add this to the book waiting list", or type a new line starting with `- ` under "Kas's ideas" here on GitHub. A few words are enough. Move a line up to have it made sooner.
+**Kas:** to add an idea, tell any of the AIs "add this to the book waiting list", or type a new line starting with `- ` under "Kas's ideas" here on GitHub. A few words are enough. Move a line up to have its story written sooner.
 
 **How it is ordered (Kas, 24 Dec 2026):** first one book from each new world, then the books that stand alone, then the second and later books of the new worlds. Kas moves a world's next book up when its first one keeps being opened. A line is title · school year · shelf · whose book it is.
 
 **What each book is about,** the rules for a good story, and the titles put aside for now: `books/STORY-PLAN.md`.
 
-**AIs:** change this file only with `tools/bake-book.py` (`list`, `add`, `start`, `drop`; `publish` ticks a book off by itself). The steps are in `books/HOW-TO-MAKE-A-BOOK.md`.
+**AIs:** change this file only with `tools/bake-book.py` (`list`, `add`, `ready`, `start`, `drop`; `publish` ticks a book off by itself). The steps are in `books/HOW-TO-MAKE-A-BOOK.md`.
 
 ## Being made now
 
@@ -117,7 +117,6 @@ One list for everybody, so no book is made twice. The next book is the first one
 - Frog and Owl Share a Tree · Year 3 · Poems and plays · ChatGPT, 22 Dec 2026
 - The Lighthouse Code · Year 4 · Mysteries · ChatGPT, 22 Dec 2026
 - When Plans Change · Year 2 · Feelings and new places · Antigravity, 22 Dec 2026
-- The Lost Lunchbox · Year 1 · Everyday stories · Antigravity, 23 Dec 2026
 - The Three Little Pigs · Year 1 · Tales everyone knows · ChatGPT, 22 Dec 2026
 - Oddle · Reception · Strange and funny · Oddle · ChatGPT, 24 Dec 2026
 - Wheels · Reception · The real world · ChatGPT, 22 Dec 2026
