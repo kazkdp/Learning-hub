@@ -23,6 +23,12 @@ const LessonPlayer = (() => {
       if (q.cards) {
         const slots = order.map((_, i) => i).filter(i => last?.place !== 'card' + i);
         order.shift();
+        if (q.id.includes('-') && !/^s[123]-/.test(q.id)) {
+          for (let i=order.length-1;i>0;i--) {
+            const j=Math.floor(Math.random()*(i+1));
+            [order[i],order[j]]=[order[j],order[i]];
+          }
+        }
         order.splice(slots[Math.floor(Math.random() * slots.length)], 0, q.choices[0]);
       }
       const place = q.cards ? 'card' + order.indexOf(q.choices[0]) : q.positions?.[variant % q.positions

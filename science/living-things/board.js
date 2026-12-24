@@ -11,6 +11,11 @@
 //   spots              the places: { at: [x, y, w, h], shape: 'ring' | 'part' | 'slot' | 'tag', pin, art, n }
 //   tap, right         instead of a tray: places in the picture to tap
 //   win(b)             what the right answer causes
+//   view, painting     override the lesson camera or turn to a new painting. A pair makes two windows.
+//   words, known, later  new tags, earlier tags, and one new tag per step. arrive[step] shows it.
+//   open               named Moves handles. required:false allows harmless exploration. ollie.open uses the same rail.
+//   holds              number of pieces side by side in a place. One result for the whole sort.
+//   before, land       prepare a scene and animate the effect of each successful placement.
 // All places use the picture's 900 × 600 points, measured to the middle.
 const Board = (() => {
   const { wait, motion, box, url } = Garden;
@@ -20,6 +25,7 @@ const Board = (() => {
 
   // What LessonPlayer.pick needs to deal the questions out evenly.
   function normal(q) {
+    if (q.open && !q.tap) return { needs: [], choices: Object.keys(q.open), place: Object.keys(q.open)[0], ...q };
     const choices = q.tap ? [q.right, ...Object.keys(q.tap).filter(id => id !== q.right)] :
       [...Object.keys(q.put), ...q.tray.filter(id => !(id in q.put))];
     const cards = !q.tap && q.tray.length > 1;
@@ -29,6 +35,7 @@ const Board = (() => {
   function create({ world, strip, guard, player, ollie, helper }) {
     const tray = $('actions'), room = $('room');
     const live = () => !document.hidden && !$('adults').open;
+    let controls = {}, task;
     let serial = 0, timer, lesson, spots = {}, items = {};
 
     function stop() {
@@ -36,6 +43,7 @@ const Board = (() => {
       clearTimeout(timer);
       ollie.stop();
       Nature.stop(world);
+      world.frame.classList.remove('dusk');
       player.stop();
       clearSpots();
       document.querySelectorAll('.held').forEach(el => el.remove());
@@ -57,12 +65,13 @@ const Board = (() => {
     /* ---------- the picture ---------- */
     // Only what is different changes, so his plant stays where it is from one question to the next.
     async function draw(scene) {
-      const want = lesson.scene(scene), sign = p => [p.art || p.id, ...p.at].join();
+      const want = lesson.scene(scene), sign = p => [p.art || p.id, ...p.at, ...(p.style ? [JSON.stringify(p.style)] : [])].join();
       const old = [...world.pieces.children].filter(el => !want.some(p => p.id === el.dataset.piece && sign(p) === el.dataset.sign));
       await Promise.all(old.map(el => motion(el, [{ opacity: 1 }, { opacity: 0 }], 300).then(() => el.remove())));
       const fresh = want.filter(p => !world.get(p.id)).map(p => {
         const el = world.piece(p.id, p.at, p.art);
         el.dataset.sign = sign(p);
+        Object.assign(el.style, p.style);
         if (lesson.sways?.includes(p.id)) el.classList.add('sways');
         return el;
       });
@@ -83,13 +92,15 @@ const Board = (() => {
     }
 
     /* ---------- places in the picture ---------- */
-    const tagSize = () => world.frame.clientWidth < 500 ? 46 : 36;
+    const vocabulary = () => [...lesson.words, ...(lesson.known || []), ...Object.values(lesson.later || {}).flat()];
+    const tagSize = () => Math.min(world.frame.clientWidth < 500 ? 46 : 36, 366 / Paper.widest(vocabulary(), 1));
     function tagAt(word, spot, state = '') {
       // Every tag is as wide as the longest word here, so its length gives nothing away.
-      const size = tagSize(), width = Paper.widest(lesson.words, size);
+      const size = tagSize(), width = Paper.widest(vocabulary(), size);
       return Paper.label({ word, pin: spot.pin, at: spot.at, size, width, state, id: word });
     }
     function clearSpots() {
+      controls = {};
       world.targets.replaceChildren();
       world.labels.replaceChildren();
       spots = {};
@@ -99,17 +110,29 @@ const Board = (() => {
       if (!more) clearSpots();
       for (const [id, s] of Object.entries(list)) {
         const spot = spots[id] = { ...s, id };
+        if (spot.shape === 'tag') {
+          const margin = Paper.widest(vocabulary(), tagSize()) / 2 + 8;
+          spot.at = [Math.max(margin, Math.min(900-margin, spot.at[0])), spot.at[1]];
+        }
         const b = document.createElement('button');
         const size = tagSize();
         b.className = 'place is-' + (spot.shape || 'ring');
         b.dataset.choice = spot.id;
+        if (spot.sign) {
+          const sign = document.createElement('span');
+          sign.className = 'sortSign';
+          sign.textContent = spot.sign;
+          if (spot.icon) sign.insertAdjacentHTML('afterbegin', '<img alt="" src="' + url(spot.icon) + '">');
+          b.append(sign);
+          b.setAttribute('title',spot.sign);
+        }
         b.setAttribute('aria-label', spot.shape === 'tag' ? 'An empty name tag' : 'Put it here');
-        box(b, spot.shape === 'tag' ? [...spot.at, Paper.widest(lesson.words, size), size * 2.1] : spot.at);
+        box(b, spot.shape === 'tag' ? [...spot.at, Paper.widest(vocabulary(), size), size * 2.1] : spot.at);
         if (spot.shape === 'part') {
           const im = new Image();
           im.src = url(spot.art);
           im.alt = '';
-          b.append(im);
+          Object.assign(im.style,spot.style); b.append(im);
         }
         if (spot.n) b.textContent = spot.n;
         world.targets.append(b);
@@ -141,6 +164,7 @@ const Board = (() => {
       if (cards) {
         const s = document.createElement('span');
         s.className = 'mini';
+        if (lesson.known) s.classList.add('paperCard');
         for (const [art, x, y, w, h = w] of cards) {
           const im = new Image();
           im.src = url(art);
@@ -204,13 +228,44 @@ const Board = (() => {
         label(spot.id).outerHTML = tagAt(id, spot, 'is-right');
         return;
       }
+      if (!task && lesson.demoDrop?.[id]) return lesson.demoDrop[id](api,spot);
+      if (task?.land) return task.land(api, id, spot);
       if (lesson.drop?.[id]) return lesson.drop[id](api, spot);
       if (spot.shape === 'slot') {
         spot.el.replaceChildren(face(id));
         spot.el.classList.add('is-full');
       } else {
-        world.piece(id, spot.at, spot.art || id).dataset.sign = [spot.art || id, ...spot.at].join();
+        const rect = seat(spot);
+        const el = add(id, rect, spot.art || id);
+        Object.assign(el.style,spot.style);
+        if (lesson.known && kind !== 'build') await motion(el,[{scale:'1.12',rotate:'-4deg'},{scale:'.95',rotate:'2deg'},{scale:'1',rotate:'0deg'}],480);
       }
+    }
+
+    function seat(spot) {
+      if (!spot.holds) return spot.at;
+      const [x,y,w,h=w] = spot.at, width = w/spot.holds;
+      return [x-w/2 + width*(spot.filled.length-.5), y, width*.92, h*.8];
+    }
+    // All thumb tabs use the same rail for the demo, tap, drag and assisted turn.
+    function handles(list, changed, can) {
+      for (const [id, def] of Object.entries(list)) {
+        const control = Moves.mount(world,def.move,{
+          ...def, can, label:id, layers:(def.layers || [id]).map(world.get),
+          paint:n => def.paint?.(api,n)
+        });
+        control.button.dataset.handle = id;
+        control.onChange = n => changed?.(id,n);
+        control.destination = def.to ?? def.rail?.length-1;
+        controls[id] = control;
+      }
+    }
+    async function scene(view, painting, pieces, ms) {
+      clearSpots();
+      if (world.view !== view || JSON.stringify(world.painting) !== JSON.stringify(painting)) {
+        await world.look(view, painting, ms);
+      }
+      if (pieces) await draw(pieces);
     }
 
     /* ---------- Ollie's turn ---------- */
@@ -222,6 +277,15 @@ const Board = (() => {
         wait: s.wait,
         point: el => s.go(el, { low: .5 }),
         rest: () => s.go(tray, { low: .8 }),     // the hand waits by the tray, so it hides nothing
+        async open(id, to) {
+          const h = controls[id];
+          await s.go(h.button,{low:.5});
+          s.hold(true);
+          await Promise.all([h.go(to ?? h.destination, 'ollie'), s.go(h.button,{ms:1250,low:.5})]);
+          s.hold(false);
+          h.button.remove();
+          await s.go(tray,{low:.8});
+        },
         async put(id, place, kind) {
           await s.go(items[id], { low: .6 });
           s.hold(true);
@@ -235,12 +299,13 @@ const Board = (() => {
         }
       };
     }
-    function show(l, { again, yours }) {
+    function show(l, { again, yours, demo = l.show }) {
       stop();
       lesson = l;
+      task = null;
       ollie.run({
         again,
-        parts: l.show.parts,
+        parts: demo.parts,
         async set() {
           room.dataset.screen = 'board';
           room.classList.add('is-ollie');
@@ -248,9 +313,9 @@ const Board = (() => {
           setTray([]);
           clearSpots();
           world.pieces.replaceChildren();
-          await l.show.set(api);
+          await demo.set(api);
         },
-        act: s => l.show.act(hands(s), api),
+        act: s => demo.act(hands(s), api),
         yours() {
           room.classList.remove('is-ollie');
           clearSpots();
@@ -266,6 +331,7 @@ const Board = (() => {
     async function question(q, { done, again, free }) {
       clearTimeout(timer);
       const token = ++serial, active = () => token === serial;
+      task = q;
       const kind = q.kind, need = { ...q.put };
       let busy = true, held = '', called = false, quiet = 0, misses = q.misses || 0, prompted = !!q.prompted;
       strip.clear();
@@ -274,9 +340,11 @@ const Board = (() => {
       setTray(q.tap ? null : []);
       if (!again) helper(null);
       room.dataset.screen = 'board';
-      if (world.view !== lesson.view) await world.look(lesson.view, lesson.painting);
-      if (q.scene) await draw(q.scene);
+      await scene(q.view && q.view !== 'board' ? q.view : lesson.view, q.painting || lesson.painting, q.scene);
+      if (active()) await q.before?.(api);
       if (!active()) return;
+      let opening = !!q.open;
+      function answers() {
       setSpots(q.tap || q.spots);
       if (q.tap) {
         // The answer is in the picture: the paper hand points there.
@@ -287,6 +355,11 @@ const Board = (() => {
         Object.values(spots).forEach(s => s.el.classList.add('is-tap'));
       }
       else setTray(q.order || q.tray, kind);
+      }
+      if (opening) {
+        setTray(null);
+        handles(q.open, opened, () => can() && opening);
+      } else answers();
       if (again) helper(() => {
         if (busy) return;
         guard.noteHint();
@@ -295,7 +368,27 @@ const Board = (() => {
         again();
       });
 
-      const left = () => Object.keys(need).filter(id => !Object.values(spots).some(s => s.full === id));
+      const left = () => Object.keys(need);
+      const nextHandle = () => Object.keys(q.open).find(id => q.open[id].required !== false && controls[id].button.isConnected);
+      async function opened(id,n,shown = false) {
+        if (!active()) return;
+        busy = true;
+        clearTimeout(timer);
+        unhint();
+        const def = q.open[id];
+        const again = await def.after?.(api,n);
+        if (!active()) return;
+        if (again !== false) controls[id].button.remove();
+        if (def.line) await say(def.line);
+        if (!nextHandle()) {
+          opening = false;
+          if (!q.tap) return finish(shown);
+          answers();
+          bind();
+        }
+        busy = false;
+        if (!shown) arm();
+      }
       const open = () => Object.values(spots).filter(s => !s.full);
       const fits = (id, spot) => id in need && (need[id] === '*' || need[id] === spot.id);
       const goal = id => q.tap ? spots[q.right] : spots[need[id]] || open()[0];
@@ -312,6 +405,7 @@ const Board = (() => {
         timer = setTimeout(help, 12000);
       }
       function hint() {
+        if (opening) return controls[nextHandle()].button.classList.add('is-hint');
         const id = q.tap ? q.right : left()[0];
         items[id]?.classList.add('is-hint');
         const spot = goal(id);
@@ -332,12 +426,12 @@ const Board = (() => {
         if (!called) {
           called = true;
           say(q.ask);
-          const all = q.tap ? open().map(s => s.el) : Object.values(items);
+          const all = opening ? Object.values(controls).map(c => c.button) : q.tap ? open().map(s => s.el) : Object.values(items);
           if (!Paper.calm()) all.forEach(b => motion(b, [{ scale: '1' }, { scale: '1.08' }, { scale: '1' }], 800));
         } else if (!document.querySelector('#desk .is-hint')) {
           hint();
           say(q.ask);
-        } else if (!free) showIt();
+        } else if (!free || lesson.known) showIt();
       }
 
       async function wrong(id, tapped) {
@@ -392,15 +486,28 @@ const Board = (() => {
         const b = items[id];
         b.classList.add('is-out');
         b.disabled = true;
-        spot.el.disabled = true;
-        spot.el.classList.add('is-done');
+        delete need[id];
+        (spot.filled ||= []).push(id);
+        const full = spot.filled.length >= (spot.holds || 1);
+        spot.el.disabled = full;
+        if (full) spot.el.classList.add('is-done');
         await land(id, spot, kind);
+        if (!full) spot.full = null;
       }
       // After four misses, or a long quiet time, the paper hand does it with him watching.
       async function showIt() {
         busy = true;
         clearTimeout(timer);
         strip.clear();
+        while (opening && active()) {
+          const id = nextHandle(), h = controls[id];
+          h.onChange = null;
+          await h.demo(h.button.dataset.move === 'wheel' ? h.stop+1 : h.destination);
+          await opened(id,h.stop,true);
+          if (!q.tap && !opening) return;
+          busy = true;
+        }
+        if (!active()) return;
         const hand = new Image();
         hand.src = url('hand');
         hand.className = 'held is-hand';
@@ -466,6 +573,7 @@ const Board = (() => {
         const ready = Object.entries(items).filter(([, b]) => !b.disabled);
         if (ready.length === 1 && !one()) select(ready[0][0], true);
       }
+      function bind() {
       for (const [id, b] of Object.entries(items)) {
         b.onclick = () => {
           if (!can()) return;
@@ -483,10 +591,14 @@ const Board = (() => {
           if (!guard.checkTap(slot(spot.id)).allow) return;
           clearTimeout(timer);
           busy = true;
+          if (q.also?.includes(spot.id)) q.right = spot.id;
           return spot.id === q.right ? finish(false) : wrong(spot.id, true);
         }
+        if (spot.sign && voiceOn()) Kit.speak(spot.sign);
         if (held) put(held, spot, lift(held));
       };
+      }
+      if (!opening) bind();
       function drag(e, id) {
         if (e.button || !can()) return;
         const b = items[id], near = Feel.near('.place:not(:disabled)');
@@ -519,7 +631,7 @@ const Board = (() => {
       }
 
       busy = false;
-      only();
+      if (!opening) only();
       if (misses >= 2) hint();
       guard.startItem();
       arm();
@@ -528,7 +640,7 @@ const Board = (() => {
 
     const api = {
       world, draw, add, grow, say,
-      days: speed => Nature.days(world, speed), crumbs: (x, y) => Nature.crumbs(world, x, y), water: o => Nature.water(world, o),
+      seat, handles, scene, days: (speed,options) => Nature.days(world, speed,options), crumbs: (x, y) => Nature.crumbs(world, x, y), water: o => Nature.water(world, o),
       setSpots, hang, setTray, clearSpots, rest, stop, show, question,
       get lesson() { return lesson; },
       set lesson(l) { lesson = l; },

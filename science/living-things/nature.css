@@ -16,3 +16,5 @@
 @keyframes sway {0%,100% {rotate:-1.4deg} 50% {rotate:1.8deg}}
 body[data-calm="true"] .sways {animation:none}
 @media (prefers-reduced-motion:reduce) {.sways {animation:none}}
+.window .land,.window .pieces {transition:filter 1s ease}
+.window.dusk :is(.land,.pieces) {filter:brightness(.56) saturate(.54) hue-rotate(12deg)}

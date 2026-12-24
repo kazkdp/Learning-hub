@@ -118,8 +118,10 @@ function Reception({
   // The garden as he has grown it so far.
   async function cover() {
     const first = !plants && ladder.stage === 1;
-    await world.look('garden', first ? 'garden' : 'flowering', 0);
-    if (phase === 'cover' && first && state.seen.includes(1)) Lessons.board['new-leaf'].cover(world);
+    await world.look('garden', 'garden', 0);
+    if (phase !== 'cover') return;
+    const n = Math.max(first && state.seen.includes(1) ? 1 : 0, program.program().garden || 0, plants ? 6 : ladder.stage-1);
+    if (n) (Lessons.board[FirstLook.STAGES[Math.min(n,6)-1].id]?.cover || Bean.cover)(world);
   }
 
   function free(q, setup) {
@@ -132,15 +134,20 @@ function Reception({
     const lesson = Lessons.board[stageId(n)],
       done = state.seen.includes(n);
     clearInterval(Lessons.idle);
+    const last = replay && state.lastShow?.[stageId(n)];
+    const demo = last && lesson.arrive?.[last];
     board.show(lesson, {
+      demo: demo || lesson.show,
       again: done,
       async yours() {
+        if (demo && !state.pending) return next();
         if (replay && state.pending) return ask();
-        for (const task of lesson.yours) await new Promise(resolve => board.question(task, {
+        for (const task of lesson.yours) await new Promise(resolve => board.question({...task}, {
           free: true,
           done: resolve
         }));
         if (!done) state.seen.push(n);
+        (state.lastShow ||= {})[stageId(n)] = 1;
         ladder.shown({
           stage: n,
           card: 'new'
@@ -226,7 +233,11 @@ function Reception({
       return;
     }
     if (state.turns >= ladder.RULES.sitting && !first) return end(false);
-    if (state.pending && !first) return ask();
+    if (state.pending && !first) {
+      const {plan,id} = state.pending;
+      if (plan && stages[plan.stage-1] && Lessons.questions[stageId(plan.stage)].some(q => q.id === id)) return ask();
+      delete state.pending;
+    }
     let plan = first ? {
       stage: ladder.stage,
       step: 0,
@@ -249,6 +260,12 @@ function Reception({
         warm: true
       };
       item = LessonPlayer.pick(Lessons.questions[stageId(plan.stage)], 3, state);
+    }
+    const activeLesson = Lessons.board[stageId(plan.stage)];
+    const arrival = Object.keys(activeLesson?.arrive || {}).find(step => +step <= plan.step+1 && !state.met.includes(stageId(plan.stage)+'/'+step));
+    if (arrival) {
+      const intro = list.find(q => q.step === +arrival && q.kind === 'tag' && q.tray.includes(activeLesson.later[arrival][0]));
+      item = {id:intro.id, order:intro.tray};
     }
     const row = Lessons.questions[stageId(plan.stage)].find(q => q.id === item.id);
     if (row.step !== plan.step + 1) plan = {
@@ -273,6 +290,7 @@ function Reception({
       } : {}),
       plan
     };
+    if (activeLesson) state.pending = {...item,plan};
     save();
     ask();
   }
@@ -285,6 +303,15 @@ function Reception({
         plan
       } = q,
       lesson = Lessons.board[stageId(plan.stage)] || Lessons.lessons[stageId(plan.stage)];
+    const step = q.step, key = stageId(plan.stage)+'/'+step;
+    if (lesson.arrive?.[step] && !state.met.includes(key)) {
+      return board.show(lesson,{demo:lesson.arrive[step],yours(){
+        state.met.push(key);
+        (state.lastShow ||= {})[stageId(plan.stage)] = step;
+        save();
+        ask();
+      }});
+    }
     if (q.arrival && !state.met.includes(q.arrival)) {
       world.clear();
       if (!await player.scene(Lessons.arrivals[q.arrival])) return;

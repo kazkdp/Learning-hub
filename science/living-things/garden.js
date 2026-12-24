@@ -1,6 +1,7 @@
 // World coordinates belong to the painting. Overlays use a 900 × 600 window.
 const Garden = (() => {
   const views = {
+    plant: [100,40,1140,760], low: [400,520,720,480],
     apple: [0, 75, 885, 590],
     garden: [4, 4, 1528, 1016],
     top: [330, 60, 660, 440],
@@ -70,26 +71,36 @@ const Garden = (() => {
       tick();
       const old = camera(view),
         next = camera(v);
-      if (name && name !== painting) {
-        const im = new Image();
-        im.src = url(name);
-        await im.decode();
-        const prev = base.cloneNode();
-        base.src = im.src;
+      if (name && JSON.stringify(name) !== JSON.stringify(painting)) {
+        const images = await Promise.all([name].flat().map(async art => {
+          const im = new Image();
+          im.src = url(art);
+          im.alt = '';
+          im.className = 'base';
+          await im.decode();
+          return im;
+        }));
+        const prev = land.cloneNode(true);
+        const back = name === 'garden';
+        land.classList.toggle('windows', images.length === 2);
+        land.replaceChildren(...images);
         if (painting) {
-          land.append(prev);
-          const page = [name, painting].some(key => ['shore','@house','@wood'].includes(key));
-          prev.style.transformOrigin = 'left';
-          await motion(prev, page ? [{
-            transform: 'perspective(1200px) rotateY(0)'
-          }, {
-            transform: 'perspective(1200px) rotateY(-90deg)'
-          }] : [{
-            opacity: 1
-          }, {
-            opacity: 0
-          }], page ? 1100 : 330);
-          prev.remove();
+          pieces.replaceChildren();
+          Object.assign(land.style,next);
+          view = v;
+          if (ms) {
+            const sheet = document.createElement('div');
+            sheet.className = 'pageTurn';
+            frame.insertBefore(sheet,pieces);
+            sheet.append(back ? land : prev);
+            if (back) frame.insertBefore(prev,sheet);
+            const flat = {transform:'perspective(1350px) rotateY(0)',filter:'brightness(1)'};
+            const turn = {transform:'perspective(1350px) rotateY(-91deg)',filter:'brightness(.68)'};
+            await motion(sheet,back ? [turn,flat] : [flat,turn],1050);
+            if (back) frame.insertBefore(land,prev);
+            prev.remove();
+            sheet.remove();
+          }
         }
         painting = name;
       }
@@ -114,7 +125,6 @@ const Garden = (() => {
     function remove(id) {
       const el = get(id);
       if (el) {
-        tick();
         el.remove();
       }
     }

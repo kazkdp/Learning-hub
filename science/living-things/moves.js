@@ -77,7 +77,7 @@ const Moves = (() => {
     async function go(to, demo = false) {
       const id = ++run,
         from = value;
-      if (demo) {
+      if (demo === true) {
         const hand = new Image();
         hand.src = Garden.url('hand');
         hand.className = 'guide';
@@ -138,9 +138,10 @@ const Moves = (() => {
       return go(stop + direction)
     }
     b.onclick = e => {
-      if (!e.detail) return next()
+      if (!e.detail && (!options.can || options.can())) return next()
     };
     b.onpointerdown = e => {
+      if (options.can && !options.can()) return;
       if (e.button || gesture) return;
       ++run;
       b.setPointerCapture(e.pointerId);
