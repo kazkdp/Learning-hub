@@ -201,6 +201,11 @@
     'EYFS-S-Body':  { code: 'EYFS-S-Body',  framework: 'DfE EYFS',    band: 'eyfs',   title: 'Understanding the World / Physical Development: name the main parts of the body and face' },
     'EYFS-S-Nature': { code: 'EYFS-S-Nature', framework: 'DfE EYFS', band: 'eyfs', title: 'The Natural World: explore the natural world around them, making observations and drawing pictures of animals and plants' },
     'EYFS-S-Seasons': { code: 'EYFS-S-Seasons', framework: 'DfE EYFS', band: 'eyfs', title: 'The Natural World: understand important processes and changes in the natural world, including the seasons and changing states of matter' },
+    'DfE-Y1-S-Plants': { code: 'DfE-Y1-S-Plants', framework: 'DfE NC', band: 'y1', title: 'Identify and name common wild and garden plants, including deciduous and evergreen trees' },
+    'DfE-Y1-S-PlantParts': { code: 'DfE-Y1-S-PlantParts', framework: 'DfE NC', band: 'y1', title: 'Identify and describe the basic structure of common flowering plants, including trees' },
+    'DfE-Y1-S-Animals': { code: 'DfE-Y1-S-Animals', framework: 'DfE NC', band: 'y1', title: 'Identify and name common fish, amphibians, reptiles, birds and mammals' },
+    'DfE-Y1-S-AnimalParts': { code: 'DfE-Y1-S-AnimalParts', framework: 'DfE NC', band: 'y1', title: 'Describe and compare the structure of common animals including pets' },
+    'DfE-Y1-S-Diets': { code: 'DfE-Y1-S-Diets', framework: 'DfE NC', band: 'y1', title: 'Identify and name common carnivores, herbivores and omnivores' },
     'DfE-Y1-S-Seasons': { code: 'DfE-Y1-S-Seasons', framework: 'DfE NC', band: 'y1', title: 'Seasonal changes: observe changes across the four seasons; observe and describe weather associated with the seasons and how day length varies' },
     'DfE-Y1-S-Body': { code: 'DfE-Y1-S-Body', framework: 'DfE NC',    band: 'y1',     title: 'Animals including humans: identify, name, draw and label the basic parts of the human body' },
     'DfE-Y1-S-Sense': { code: 'DfE-Y1-S-Sense', framework: 'DfE NC',  band: 'y1',     title: 'Animals including humans: say which part of the body is associated with each sense' },
@@ -316,7 +321,7 @@
       goal: 'Everyday observations & habitats through Working Scientifically to KS3 Science',
       chapters: [
         { activity: 'science/planets.html',  title: 'Solar System Explorer',    range: ['eyfs', 'y3'], live: true },
-        { activity: 'science/living-things.html', title: 'Living Things', range: ['eyfs', 'eyfs'], live: true },
+        { activity: 'science/living-things.html', title: 'Living Things', range: ['eyfs', 'y1'], live: true },
         { activity: 'science/habitats.html', title: 'Living Things & Habitats', range: ['eyfs', 'y4'], live: true },
         { activity: 'science/human-body/outside.html', title: 'My Body: the outside of my body', range: ['eyfs', 'y2'], live: true },
         { activity: 'science/human-body/teeth.html', title: 'My Body: my teeth', range: ['y1', 'y4'], live: true },
@@ -1391,8 +1396,8 @@
 
     'science/living-things.html': {
       title: 'Living Things', emoji: '🌱', section: 'Science', pathway: 'science', kind: 'program',
-      range: ['eyfs', 'eyfs'], ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm', 'aet-flex'],
-      summary: 'Explore plants and animals, notice changes over time and compare a pond with the shore.',
+      range: ['eyfs', 'y1'], ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm', 'aet-flex'],
+      summary: 'Explore living things, name plant parts and compare animal groups and diets.',
       homeTip: 'Find a plant in a book. Point to a leaf and a flower.'
     },
     'science/living-things/first-look.html': {
@@ -1407,6 +1412,36 @@
         { id: 'new-leaf', name: 'A new leaf', skill: 'Comparing plant growth', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'], homeTip: 'Compare two visits to a plant. It may look the same.' },
         { id: 'apple-branch', name: 'One apple branch through the seasons', skill: 'Seasonal changes in an apple tree', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-flex', 'aet-learn'], homeTip: 'Compare pictures of an apple tree in spring and summer.' },
         { id: 'pond-shore', name: 'Our pond and the shore', skill: 'Comparing environments', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-flex', 'aet-learn'], homeTip: 'Compare two outdoor pictures. Never taste water samples.' }
+      ]
+    },
+    'science/living-things/plants.html': {
+      title: 'Living Things: Plants', emoji: '🌱', section: 'Science', pathway: 'science', kind: 'ladder',
+      stageSource: 'science/living-things/ch-plants.js', href: 'science/living-things.html?ch=plants',
+      appOf: 'science/living-things.html', range: ['y1', 'y1'], ukCode: 'DfE-Y1-S-Plants',
+      aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Name wild and garden plants, recognise plant parts and compare trees through the year.',
+      stages: [
+        { id: 'wild-flowers', name: 'Wild flowers nearby', skill: 'Naming wild flowers', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-comm', 'aet-learn'], homeTip: 'Spot a wild flower in a familiar photo.' },
+        { id: 'garden-flowers', name: 'Flowers people grow', skill: 'Garden flowers', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-comm', 'aet-learn'], homeTip: 'Find a tulip in a garden leaflet.' },
+        { id: 'tree-names', name: 'Names of trees', skill: 'Naming trees', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-comm', 'aet-learn'], homeTip: 'Compare an oak leaf and a holly leaf in a book.' },
+        { id: 'roots-stems', name: 'Roots and stems', skill: 'Plant parts', band: 'y1', ukCode: 'DfE-Y1-S-PlantParts', aet: ['aet-comm', 'aet-learn'], homeTip: 'Trace the stem and roots in a picture.' },
+        { id: 'plant-tree', name: 'Flowers, leaves and trunks', skill: 'Comparing plants', band: 'y1', ukCode: 'DfE-Y1-S-PlantParts', aet: ['aet-flex', 'aet-learn'], homeTip: 'Find blossom on a tree.' },
+        { id: 'food-parts', name: 'Fruit, seeds and parts we eat', skill: 'Edible plant parts', band: 'y1', ukCode: 'DfE-Y1-S-PlantParts', aet: ['aet-comm', 'aet-learn'], homeTip: 'Find seeds in a cut tomato with a grown-up.' },
+        { id: 'tree-year', name: 'Trees through the year', skill: 'Deciduous and evergreen trees', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-flex', 'aet-learn'], homeTip: 'Compare two pictures of the same tree in summer and winter.' }
+      ]
+    },
+    'science/living-things/animals.html': {
+      title: 'Living Things: Animals', emoji: '🌱', section: 'Science', pathway: 'science', kind: 'ladder',
+      stageSource: 'science/living-things/ch-animals.js', href: 'science/living-things.html?ch=animals',
+      appOf: 'science/living-things.html', range: ['y1', 'y1'], ukCode: 'DfE-Y1-S-Animals',
+      aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Use body features and food records to compare familiar animals.',
+      stages: [
+        { id: 'fish-birds', name: 'Fish and birds', skill: 'Fish and birds', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Find a swimming bird in a book.' },
+        { id: 'mammals', name: 'Mammals including pets', skill: 'Mammals', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Name a pet with fur.' },
+        { id: 'amphibians', name: 'Amphibians', skill: 'Amphibians', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Match a tadpole to a frog in a book.' },
+        { id: 'reptiles', name: 'Reptiles', skill: 'Reptiles', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Use a guide to compare a lizard and a newt.' },
+        { id: 'animal-parts', name: 'Comparing animal bodies', skill: 'Animal body comparison', band: 'y1', ukCode: 'DfE-Y1-S-AnimalParts', aet: ['aet-flex', 'aet-learn'], homeTip: 'Find a feature two animals share.' },
+        { id: 'two-diets', name: 'Plant eaters and meat eaters', skill: 'Herbivores and carnivores', band: 'y1', ukCode: 'DfE-Y1-S-Diets', aet: ['aet-comm', 'aet-learn'], homeTip: 'Match grass to a cow and fish to a heron.' },
+        { id: 'mixed-diet', name: 'Eating both kinds of food', skill: 'Omnivores', band: 'y1', ukCode: 'DfE-Y1-S-Diets', aet: ['aet-flex', 'aet-learn'], homeTip: 'Find two foods a blackbird eats.' }
       ]
     },
     'science/habitats.html': {
@@ -3268,7 +3303,7 @@
   }
 
   var api = {
-    version: 52,
+    version: 53,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
