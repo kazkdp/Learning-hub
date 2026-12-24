@@ -1391,17 +1391,22 @@
 
     'science/living-things.html': {
       title: 'Living Things', emoji: '🌱', section: 'Science', pathway: 'science', kind: 'program',
-      range: ['eyfs', 'eyfs'], ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'],
-      summary: 'Explore a plant with a magnifier and compare different leaves and flowers.',
+      range: ['eyfs', 'eyfs'], ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm', 'aet-flex'],
+      summary: 'Explore plants and animals, notice changes over time and compare a pond with the shore.',
       homeTip: 'Find a plant in a book. Point to a leaf and a flower.'
     },
     'science/living-things/first-look.html': {
       title: 'Living Things: First look', emoji: '🌱', section: 'Science', pathway: 'science', kind: 'ladder',
       stageSource: 'science/living-things/ch-first-look.js', href: 'science/living-things.html?ch=first-look',
       appOf: 'science/living-things.html', range: ['eyfs', 'eyfs'], ukCode: 'EYFS-S-Nature',
-      aet: ['aet-learn', 'aet-comm'], summary: 'Recognise a leaf and a flower on different plants.',
+      aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Observe plants and animals, compare dated views and match water samples to places.',
       stages: [
-        { id: 'leaf-flower', name: 'A leaf and a flower', skill: 'Recognising plant parts', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'], homeTip: 'Look at a plant together. Point to a leaf and a flower or draw one detail.' }
+        { id: 'leaf-flower', name: 'A leaf and a flower', skill: 'Recognising plant parts', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'], homeTip: 'Look at a plant together. Point to a leaf and a flower or draw one detail.' },
+        { id: 'garden-animals', name: 'Animals in the garden', skill: 'Recognising animals', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-comm', 'aet-learn'], homeTip: 'Find an animal in a book and show one feature.' },
+        { id: 'bird-close', name: 'Look closely at a bird', skill: 'Bird parts and their uses', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-comm', 'aet-learn'], homeTip: 'Point to the beak, wing or feet of a bird.' },
+        { id: 'new-leaf', name: 'A new leaf', skill: 'Comparing plant growth', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'], homeTip: 'Compare two visits to a plant. It may look the same.' },
+        { id: 'apple-branch', name: 'One apple branch through the seasons', skill: 'Seasonal changes in an apple tree', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-flex', 'aet-learn'], homeTip: 'Compare pictures of an apple tree in spring and summer.' },
+        { id: 'pond-shore', name: 'Our pond and the shore', skill: 'Comparing environments', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-flex', 'aet-learn'], homeTip: 'Compare two outdoor pictures. Never taste water samples.' }
       ]
     },
     'science/habitats.html': {
@@ -3263,7 +3268,7 @@
   }
 
   var api = {
-    version: 51,
+    version: 52,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
