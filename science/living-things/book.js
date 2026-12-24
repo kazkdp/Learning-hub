@@ -53,3 +53,35 @@ const Book = (() => {
   }
   return {piece,tag,put,names,tap,build,order,handle,open,free,show,name,give,register};
 })();
+
+// Fold a painted cover along its seam. Slide two pieces of a fruit apart to see the cut face.
+const Cut = (() => {
+  const {piece,handle}=Book;
+  const fill={objectFit:'fill'};
+  function pod(x=450,y=300,w=800,outer='pod',inside='open'){
+    const scene=[piece('row',[x,y,w,w*.32],inside,{...fill,visibility:'hidden'}),piece('lid',[x,y+w*.079,w,w*.165],outer,fill)];
+    const tab=handle('flap',[x+w*.27,y+w*.12],[x+w*.27,y-w*.16],{
+      paint(b,n){
+        const el=b.world.get('lid'), row=b.world.get('row');
+        el.style.transformOrigin='top';
+        el.style.transform='perspective(850px) rotateX('+160*n+'deg)';
+        el.style.opacity=Math.max(0,1-n*1.2);
+        row.style.visibility='';
+        row.style.clipPath='inset('+(1-n)*53+'% 0 0)';
+        row.style.opacity=Math.min(1,n*7);
+      }
+    });
+    return {scene,tab};
+  }
+  function halves(x=450,y=300,w=394,outer='apple',inside='half'){
+    const scene=[piece('inside',[x,y,w],inside),...['leftSide','rightSide'].map((id,i)=>piece(id,[x,y,w],outer,{clipPath:i?'inset(0 0 0 50%)':'inset(0 50% 0 0)'}))];
+    const tab=handle('halves',[x+w*.15,y+w*.24],[x+w*.62,y+w*.24],{
+      layers:['leftSide','rightSide'],travel:54,paint(b,n){
+        const el=b.world.get('inside');
+        el.style.clipPath='inset(0 '+(50-n*50)+'%)';
+      }
+    });
+    return {scene,tab};
+  }
+  return {pod,halves};
+})();

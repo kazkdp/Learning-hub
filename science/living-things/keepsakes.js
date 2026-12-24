@@ -1,0 +1,56 @@
+// The garden remembers progress, never a second score. The route owns this record.
+const Keepsakes = (() => {
+  let timer;
+  function stop(){clearTimeout(timer);}
+  function draw(w,n,data={},final=false){
+    stop();
+    w.pieces.replaceChildren();
+    if(!n)return [];
+    if(n===1){Lessons.board['new-leaf'].cover(w);return [];}
+    if(n===2)Bean.cover(w);
+    else Lessons.board['apple-branch'].cover(w);
+    const cast=[];
+    const add=(name,at,art=name)=>{
+      const el=w.piece(name,at,art);
+      el.style.transformOrigin='bottom';
+      cast.push(el);
+    };
+    if(n>=4){
+      add('snail',[374,401,65]);
+      add('ladybird',[450,337,36]);
+      if(final)add('worm',[521,489,92,54]);
+    }
+    if(n>=5)add('robin',[540,344,103,100]);
+    if(n>=6)add('frog',[599,400,72,56]);
+    if(!final && !Paper.calm()){
+      let i=0;
+      function schedule(){
+        timer=setTimeout(async()=>{
+          const el=cast.length?cast[i++%cast.length]:w.get(n===2?'bee':'little');
+          if(el?.isConnected){await stir(el);schedule();}
+        },8000+Math.random()*4000);
+      }
+      schedule();
+    }
+    return cast;
+  }
+  function stir(el){
+    const id=el.dataset.piece;
+    if(id==='worm'||id==='frog'||id==='ladybird'||id==='snail')return Actors[id].rest(el);
+    if(id==='robin')return Garden.motion(el,[{translate:'0 0'},{translate:'-13% -30%',rotate:'6deg'},{translate:'-22% 0'},{translate:'-10% -17%'},{translate:'0 0'}],1260);
+    return Garden.motion(el,[{rotate:'0deg'},{rotate:'-7deg'},{rotate:'3deg'},{rotate:'0deg'}],1260);
+  }
+  async function finish(b,data,n){
+    b.stop();
+    const w=b.world;
+    w.clear();
+    await w.look('garden','garden');
+    const cast=draw(w,n,data,true);
+    await b.say('This is *your* garden.');
+    for(const el of [w.get('hanging'),w.get('little'),...cast]){
+      if(!el?.isConnected)return;
+      await stir(el);
+    }
+  }
+  return {draw,finish,stop};
+})();

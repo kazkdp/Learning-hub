@@ -85,6 +85,7 @@ function Reception({
   function reset(name) {
     phase = name;
     current = null;
+    Keepsakes.stop();
     board.stop();
     world.clear();
     $('room').dataset.screen = name;
@@ -121,7 +122,7 @@ function Reception({
     await world.look('garden', 'garden', 0);
     if (phase !== 'cover') return;
     const n = Math.max(first && state.seen.includes(1) ? 1 : 0, program.program().garden || 0, plants ? 6 : ladder.stage-1);
-    if (n) (Lessons.board[FirstLook.STAGES[Math.min(n,6)-1].id]?.cover || Bean.cover)(world);
+    Keepsakes.draw(world,n,program.program());
   }
 
   function free(q, setup) {
@@ -199,12 +200,8 @@ function Reception({
       if (to && to !== here) location.assign('?ch=' + to + '&go=1');
       else next();
     });
-    const lesson = Lessons.board[stageId(completed || ladder.stage)];
-    if (lesson?.cover) world.look('garden', 'garden', 0).then(() => phase === 'cover' && lesson.cover(world));
-    else if (completed) {
-      if (plants) PlantBook.home(world, program.program());
-      else Lessons.home(world, completed);
-    }
+    const progress = Math.max(program.program().garden || 0, completed || ladder.stage-1);
+    world.look('garden','garden',0).then(()=>phase==='cover' && Keepsakes.draw(world,progress,program.program()));
   }
   async function next(first = false) {
     if (blocked()) return open('');
@@ -224,7 +221,7 @@ function Reception({
         garden: Math.max(plants ? 6 : n, program.program().garden || 0)
       });
       if (plants && n === 8) await PlantBook.finale(world, player, program.program());
-      else if (!plants && n === 6) await Lessons.finale(world, player);
+      else if (!plants && n === 6) await Keepsakes.finish(board,program.program(),6);
       else if (!Lessons.board[stageId(n)]) {
         world.clear();
         await world.look('garden', 'flowering')
@@ -232,7 +229,7 @@ function Reception({
       end(n === chapters[here].STAGES.length, n);
       return;
     }
-    if (state.turns >= ladder.RULES.sitting && !first) return end(false);
+    if (state.turns >= Math.min(9,ladder.RULES.sitting) && !first) return end(false);
     if (state.pending && !first) {
       const {plan,id} = state.pending;
       if (plan && stages[plan.stage-1] && Lessons.questions[stageId(plan.stage)].some(q => q.id === id)) return ask();
@@ -263,6 +260,14 @@ function Reception({
     }
     const activeLesson = Lessons.board[stageId(plan.stage)];
     const arrival = Object.keys(activeLesson?.arrive || {}).find(step => +step <= plan.step+1 && !state.met.includes(stageId(plan.stage)+'/'+step));
+    // First practice makes room for each name he did not hang in his unmarked go.
+    if (activeLesson?.known && plan.step === 0) {
+      const tags = list.filter(q => q.step === 1 && q.kind === 'tag');
+      const named = [...activeLesson.yours, ...tags.filter(q => state.counts[q.id])]
+        .filter(q => q.kind === 'tag').flatMap(q => Object.keys(q.put));
+      const needed = tags.find(q => Object.keys(q.put).some(key => !named.includes(key)) && q.id !== state.history.at(-1)?.id);
+      if (needed) item = {id:needed.id, order:needed.tray};
+    }
     if (arrival) {
       const intro = list.find(q => q.step === +arrival && q.kind === 'tag' && q.tray.includes(activeLesson.later[arrival][0]));
       item = {id:intro.id, order:intro.tray};
@@ -376,6 +381,7 @@ function Reception({
 
   function change(fn) {
     adults.close();
+    Keepsakes.stop();
     board.stop();
     delete state.pending;
     delete state.newStage;

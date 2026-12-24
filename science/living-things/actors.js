@@ -33,3 +33,200 @@ const Actors = (() => {
   };
   return {bee};
 })();
+
+(() => {
+  const {motion,wait,url,box}=Garden;
+  function trail(b,at) {
+    const line=box(document.createElement('i'),at);
+    line.className='slime';
+    b.world.pieces.append(line);
+    return line;
+  }
+  const snail={
+    async arrive(b,at=[177,260,181]){
+      const [x,y,w]=at;
+      const shell=b.add('shell',[x+w*.18,y,w*.64],'tucked');
+      const body=b.add('snail',at);
+      body.style.transformOrigin='80% 80%';
+      body.style.clipPath='inset(100%)';
+      body.before(shell);
+      await wait(460);
+      body.style.clipPath='';
+      await motion(body,[{clipPath:'inset(55% 0 0 46%)',scale:'.65 .6'},{clipPath:'inset(37% 0 0 9%)',scale:'1 .87'},{clipPath:'inset(0 0 0 0)',scale:'1'}],1560);
+      shell.remove();
+      const line=trail(b,[x+w*.5,y+w*.29,w*.76,20]);
+      await Promise.all([motion(line,[{scale:'0 1'},{scale:'1'}],1520),
+        motion(body,[{translate:'27% 0',scale:'.91 1'},{translate:'11% 0',scale:'1.14 .94'},{translate:'0 0',scale:'1'}],1520)]);
+    },
+    rest:el=>motion(el,[{scale:'1'},{scale:'1.04 .95'},{scale:'1'}],1210),
+    async do(b,at=[177,260,181]){
+      const el=b.world.get('snail');
+      if(!el)return;
+      await motion(el,[{clipPath:'inset(0)'},{clipPath:'inset(27% 0 0 0)'},{clipPath:'inset(29% 0 0 38%)',scale:'.74'}],960);
+      b.add('snail',[at[0],at[1],at[2]*.74],'tucked');
+    }
+  };
+  const worm={
+    async arrive(b){
+      const el=b.world.get('worm');
+      await motion(el,Array.from({length:7},(_,i)=>({translate:(6-i)*13+'% '+(i%2?-8:0)+'%',scale:i%2?'1.19 .82':'.89 1.14',rotate:(i%2?-8:6)+'deg'})),2400);
+      await worm.do(b);
+    },
+    rest:el=>motion(el,[{scale:'1'},{scale:'1.1 .8'},{scale:'1'}],1600),
+    async do(b){
+      const leaf=b.add('old',[265,460,92],'loose');
+      leaf.style.filter='sepia(1)';
+      await Promise.all([motion(leaf,[{translate:'-75% -54%',rotate:'-35deg'},{rotate:'15deg'},{translate:'85% 34%',rotate:'48deg',scale:'.18'}],1460),
+        motion(b.world.get('worm'),[{scale:'1'},{scale:'1.28 .85'},{scale:'1'}],1460)]);
+      leaf.remove();
+    }
+  };
+  const ladybird={
+    async arrive(b){
+      const el=b.world.get('ladybird');
+      await motion(el,Array.from({length:12},(_,i)=>({rotate:(i%2?32:19)+'deg',translate:(i-11)*6+'% '+(11-i)*4+'%'})),1590);
+      await ladybird.rest(el);
+      el.src=url('flying');
+      await motion(el,[{scale:'.85'},{translate:'33% -74%',rotate:'26deg'},{translate:'104% -91%',rotate:'76deg'},{translate:'44% -56%',rotate:'-62deg'},{translate:'0 0'}],1600);
+      el.src=url('ladybird');
+    },
+    rest:el=>motion(el,[{rotate:'30deg'},{rotate:'-2deg'},{rotate:'0deg'}],700),
+    do:b=>eat(b,'ladybird','greenfly')
+  };
+  async function eat(b,id,food){
+    const el=b.world.get(food);
+    for(let i=0;i<3;i++){
+      await motion(b.world.get(id),[{scale:'1'},{translate:id==='snail'?'-9% 3%':'6% -8%',rotate:'-6deg'},{scale:'1'}],460);
+      el.style.clipPath='inset(0 0 '+(i+1)*33.4+'% 0)';
+      Feel.snap();
+    }
+    el.remove();
+  }
+  Object.assign(Actors,{snail,worm,ladybird,eat,trail});
+})();
+
+(() => {
+  const {motion,wait,url}=Garden;
+  async function rings(b,x,y,r=165){
+    if(Paper.calm())return;
+    await Promise.all([0,1,2].map(async i=>{
+      await wait(i*270);
+      const ring=Garden.box(document.createElement('i'),[x,y,r,r*.27]);
+      ring.className='ripple';b.world.pieces.append(ring);
+      await motion(ring,[{scale:'.14',opacity:'.9'},{scale:'1.35',opacity:0}],1260);
+      ring.remove();
+    }));
+  }
+  const robin={
+    async arrive(b){
+      const el=b.add('flight',[441,311,518,425]);
+      await motion(el,[{translate:'86% -85%',scale:'.46',rotate:'-18deg'},{translate:'28% -36%',rotate:'-4deg'},{translate:'0 0',rotate:'9deg'}],1460);
+      el.remove();
+      await b.draw(robin.parts);
+      await Promise.all([motion(b.world.land,[{translate:'0 0'},{translate:'0 1.2%'},{translate:'0 0'}],620),motion(b.world.pieces,[{translate:'0 0'},{translate:'0 2%'},{translate:'0 0'}],620)]);
+      await robin.rest(b);
+    },
+    parts:[['feet',[396,468,203]],['breast',[515,298,522,317]],['head',[316,198,256]],['wing',[517,276,306,225]]].map(([id,at])=>({id,at,style:{transformOrigin:id==='wing'?'12% 24%':'55% 68%'}})),
+    async rest(b){
+      const head=b.world.get('head');
+      await motion(head,[{rotate:'0deg'},{rotate:'-9deg',offset:.16},{rotate:'-9deg',offset:.61},{rotate:'5deg',offset:.74},{rotate:'0deg'}],1150);
+    },
+    async do(b){
+      b.world.pieces.replaceChildren();
+      const el=b.add('flight',[446,304,485,425]);
+      await Promise.all([motion(el,[{translate:'0 0'},{translate:'-34% -24%',rotate:'21deg',scale:'.74'},{translate:'-39% -39%',scale:'.43'},{translate:'0 -47%',scale:'.3'},{translate:'57% -28%',scale:'.52',rotate:'15deg'},{translate:'34% -20%',scale:'.78'},{translate:'0 0',scale:'1'}],3520),
+        (async()=>{for(let i=0;i<10;i++){el.src=url(i%2?'flight':'wings');await wait(Paper.calm()?15:335);}})()]);
+      el.remove();
+      await b.draw(robin.parts);
+      await motion(b.world.pieces,[{translate:'0 -6%'},{translate:'0 1%'},{translate:'0 0'}],620);
+    },
+    async bend(b){
+      b.clearSpots();
+      const berry=b.add('berry',[187,487,70]);
+      await motion(berry,[{translate:'0 -115%'},{translate:'0 0'},{translate:'-12% -5%'},{translate:'0 0'}],640);
+      const head=b.world.get('head');
+      const parts=['breast','wing','head'].map(id=>b.world.get(id));
+      const origin=parts.map(el=>el.style.transformOrigin);
+      parts.forEach((el,i)=>el.style.transformOrigin=['29% 90%','26% 113%','87% 146%'][i]);
+      await Promise.all([...parts.map(el=>motion(el,[{rotate:'0deg'},{rotate:'-29deg',offset:.41},{rotate:'-29deg',offset:.57},{rotate:'0deg'}],1650)),
+        (async()=>{await wait(Paper.calm()?50:620);berry.remove();const bend=b.add('bend',[440,318,529,448]);parts.forEach(el=>el.hidden=true);b.world.get('feet').hidden=true;
+          await motion(bend,[{rotate:'0deg'},{rotate:'-4deg'},{rotate:'0deg'}],350);bend.remove();parts.forEach(el=>el.hidden=false);b.world.get('feet').hidden=false;})()]);
+      parts.forEach((el,i)=>el.style.transformOrigin=origin[i]);
+      await robin.rest(b);
+    }
+  };
+  const duck={
+    async arrive(b){const el=b.world.get('duck');await Promise.all([motion(el,[{translate:'60% 0',rotate:'4deg'},{translate:'22% -3%',rotate:'-2deg'},{translate:'0 0'}],1870),duck.do(b)]);},
+    rest:el=>motion(el,[{rotate:'0deg'},{rotate:'2deg'},{rotate:'0deg'}],1200),
+    async do(b){
+      return Promise.all([rings(b,542,418,303),...[0,1].map(async i=>{
+        await wait(i*280);const el=b.world.get('duck');
+        await motion(el,[{rotate:'0deg'},{rotate:i?'-3deg':'3deg'},{rotate:'0deg'}],1260);
+      })]);
+    }
+  };
+  const heron={
+    arrive:b=>heron.do(b),rest:()=>wait(700),
+    async do(b){
+      const el=b.world.get('heron');
+      el.style.transformOrigin='bottom';
+      await motion(el,[{rotate:'0deg'},{rotate:'-14deg',scale:'1 .87'}],350);
+      el.src=url('dip');
+      await Promise.all([motion(el,[{scale:'1 .88'},{scale:'1 .8'},{scale:'1'}],1140),rings(b,328,476)]);
+      el.src=url('heron');
+      await motion(el,[{rotate:'-10deg',scale:'1 .82'},{rotate:'0deg',scale:'1'}],1380);
+    }
+  };
+  Object.assign(Actors,{robin,duck,heron,rings});
+})();
+
+(() => {
+  const {motion,wait,url}=Garden;
+  const frog={
+    rest:el=>motion(el,[{scale:'1'},{scale:'1.04 1.09'},{scale:'1'}],1010),
+    async arrive(b){
+      const el=b.world.get('frog');
+      await frog.rest(el);
+      el.src=url('jump');
+      await motion(el,[{translate:'0 0',rotate:'0deg'},{translate:'78% -58%',rotate:'9deg'},{translate:'161% -34%',rotate:'31deg'},{translate:'201% 72%',rotate:'56deg'}],1170);
+      el.remove();
+      await frog.do(b);
+    },
+    async do(b){
+      const eyes=b.add('eyes',[478,427,140],'frog');
+      eyes.style.clipPath='inset(0 0 73%)';
+      await Promise.all([Actors.rings(b,504,392,302),motion(eyes,[{translate:'0 22%',opacity:0},{opacity:0},{translate:'0 0',opacity:1}],1650),
+        ...[-2,-1,1,2].map(async i=>{
+          const drop=b.add('spray'+i,[499,369,21,29],'drop');
+          await motion(drop,[{translate:'0 0'},{translate:i*135+'% -260%'},{translate:i*216+'% 55%',opacity:0}],790);
+          drop.remove();
+        })]);
+    }
+  };
+  const crab={
+    async arrive(b,at){
+      const el=b.add('crab',at);
+      await motion(el,Array.from({length:16},(_,i)=>({translate:((i<6?i:i<10?6:i-4)-11)*6+'% '+(i%2?0:-3)+'%',rotate:(i%2?2:-2)+'deg'})),1610);
+      await crab.rest(el);
+    },
+    rest:el=>motion(el,[{scale:'1'},{scale:'.94 1.04'},{scale:'1'}],730),
+    async do(b,at){
+      const el=b.world.get('crab');
+      const weed=b.add('shelter',at,'seaweed');
+      el.before(weed);
+      await motion(el,[{translate:'0 0'},{translate:'-23% 2%'},{translate:'-12% -3%'},{translate:'1% -12%',scale:'.74'}],960);
+      weed.before(el);
+    }
+  };
+  async function wave(b,at=[450,280,936,152]){
+    const wet=b.add('wash',at,'sea');
+    wet.style.objectFit='fill';
+    wet.style.maskImage='linear-gradient(transparent,black 70%)';
+    const el=b.add('wave',at,'sea');Object.assign(el.style,{objectFit:'fill',maskImage:wet.style.maskImage});
+    await Promise.all([
+      motion(wet,[{opacity:0},{filter:'brightness(.64)',translate:'0 43%',opacity:'.66'},{opacity:0,translate:'0 43%'}],2970),
+      motion(el,[{translate:'0 -26%',opacity:0},{translate:'0 10%',opacity:1},{translate:'0 57%',scale:'1 .75'},{translate:'0 43%',scale:'1 .6'},{translate:'0 -19%',opacity:0}],2800)]);
+    el.remove();wet.remove();
+  }
+  Object.assign(Actors,{frog,crab,wave});
+})();

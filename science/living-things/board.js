@@ -369,7 +369,7 @@ const Board = (() => {
       });
 
       const left = () => Object.keys(need);
-      const nextHandle = () => Object.keys(q.open).find(id => q.open[id].required !== false && controls[id].button.isConnected);
+      const nextHandle = () => Object.keys(q.open).find(id => q.open[id].required !== false && controls[id]?.button.isConnected);
       async function opened(id,n,shown = false) {
         if (!active()) return;
         busy = true;
@@ -378,7 +378,7 @@ const Board = (() => {
         const def = q.open[id];
         const again = await def.after?.(api,n);
         if (!active()) return;
-        if (again !== false) controls[id].button.remove();
+        if (again !== false) controls[id]?.button.remove();
         if (def.line) await say(def.line);
         if (!nextHandle()) {
           opening = false;
@@ -491,7 +491,9 @@ const Board = (() => {
         const full = spot.filled.length >= (spot.holds || 1);
         spot.el.disabled = full;
         if (full) spot.el.classList.add('is-done');
-        await land(id, spot, kind);
+        world.targets.setAttribute('aria-busy', 'true');
+        try { await land(id, spot, kind); }
+        finally { world.targets.removeAttribute('aria-busy'); }
         if (!full) spot.full = null;
       }
       // After four misses, or a long quiet time, the paper hand does it with him watching.
