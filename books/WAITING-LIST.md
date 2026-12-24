@@ -23,6 +23,7 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - Ben and the Snowy Kitchen · Year 1 · Mysteries · Ben
 - The Longest Marble Run in the World · Year 2 · Strange and funny
 - The Thing in Locker Nineteen · Year 4 · Strange and funny
+- The Last Train North · Year 4 · Mysteries · Idris
 
 ## Kas's ideas
 
@@ -42,7 +43,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - The Big Box · Year 1 · Everyday stories
 - Little Red Riding Hood · Year 2 · Tales everyone knows
 - Frog and Owl Wait for Snow · Year 3 · Poems and plays · Frog and Owl
-- The Last Train North · Year 4 · Mysteries · Idris
 - Ten Minutes to Space · Year 5 · The real world
 - Alice in Wonderland · Year 6 · Tales everyone knows
 - The Three Billy Goats Gruff · Year 1 · Tales everyone knows
