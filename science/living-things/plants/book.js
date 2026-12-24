@@ -24,6 +24,7 @@ const PlantBook = (() => {
 
   function add(id, lines, [ask, yes], rows) {
     Lessons.questions[id] = rows;
+    for (const row of rows) row.prerequisites = row.kind !== "sort" && row.needs.length > 1;
     const setup = async (w, q) => {
       const page = pages[id];
       if (q.cards && q.large) {

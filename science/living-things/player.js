@@ -45,7 +45,20 @@ const LessonPlayer = (() => {
         score
       });
     }
-    return first ? options.find(o => o.id === list[0].id) : options.sort((a, b) => a.score - b.score)[0];
+    if (first) return options.find(o => o.id === list[0].id);
+    options.sort((a,b) => a.score-b.score);
+    // A comparison may need two introductions. Put one before a familiar
+    // review, leaving the other for the comparison. Never bundle arrivals.
+    const waiting = list.filter(q => q.step <= step && q.prerequisites)
+      .map(q => q.needs.filter(id => !met.includes(id)))
+      .find(missing => missing.length > 1);
+    if (waiting) {
+      const direct = options.find(o => o.arrival === waiting[0]);
+      if (direct) return direct;
+      const review = options.find(o => !o.arrival && o.kind !== 'sort');
+      if (review) return {...review,arrival:waiting[0]};
+    }
+    return options[0];
   }
 
   function remember(state, item) {
