@@ -8,7 +8,7 @@ const PlantBook = (() => {
       wait
     } = Garden;
   const familiar = new Set(
-    'can hand bee stone apple leaf flower bean seed snail frog robin ladybird shoot seedling shell water pour twig blossom pod sun sunflowerSeed'
+    'can hand wet root tucked butterfly bee stone apple leaf flower bean seed snail frog robin ladybird shoot seedling shell water pour twig blossom pod sun sunflowerSeed'
     .split(' '));
   const art = key => familiar.has(key) ? key : '@' + key;
   const put = (w, id, rect, key = id) => w.piece(id, rect, art(key));
@@ -22,9 +22,19 @@ const PlantBook = (() => {
     else w.land.style.opacity = '0';
   }
 
+  // A pinned branch or a fruit moves as a unit even when opened. Keep its
+  // back and front together in the same stacking context.
+  function joint(w, layers) {
+    const group = document.createElement('div');
+    group.className = 'joint';
+    group.append(...layers);
+    w.pieces.append(group);
+    return group;
+  }
+
   function add(id, lines, [ask, yes], rows) {
     Lessons.questions[id] = rows;
-    for (const row of rows) row.prerequisites = row.kind !== "sort" && row.needs.length > 1;
+    for (const row of rows) row.prerequisites = row.needs.length > 1;
     const setup = async (w, q) => {
       const page = pages[id];
       if (q.cards && q.large) {
@@ -164,6 +174,7 @@ const PlantBook = (() => {
   }
   return {
     pages,
+    joint,
     kinds,
     art,
     put,

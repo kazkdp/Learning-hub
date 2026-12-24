@@ -83,8 +83,10 @@
     } = sortTable(w, spec), from = spec.from || [450, 273, 208, 265];
     if (!q.progress) {
       const groups = spec.groups.map(g => shuffle(g).slice(0, 2));
+      const deck = shuffle(groups.flat());
+      if (q.previous?.every((id, i) => id === deck[i])) deck.push(deck.shift());
       q.progress = {
-        deck: shuffle(groups.flat()),
+        deck,
         placed: [],
         errors: 0
       };
@@ -101,8 +103,13 @@
     const name = id => spec.names?.[id] || id.replace(/[A-Z]/g, m => ' ' + m.toLowerCase());
     let api, handle;
     const guide = () => api.choice(sides[side(current())]);
+    let named;
     const nameIt = () => {
-      if (current()) say(name(current()) + '.')
+      if (current() && named !== current()) {
+        named = current();
+        const label = name(named);
+        say(label[0].toUpperCase() + label.slice(1) + '.')
+      }
     };
 
     function offer() {
@@ -127,6 +134,7 @@
       await spec.move?.(w, id, side(id));
       state.errors = 0;
     }
+    const signs = [...w.targets.querySelectorAll('.sortSign')];
     placed.forEach(id => put(w, id, dest(id), spec.open?.[id] || id));
     return {
       zones,
@@ -156,6 +164,10 @@
           const id = current();
           put(w, id, from);
           await land(id, true);
+        }
+        for (const sign of signs) {
+          sign.disabled = true;
+          w.pieces.append(sign);
         }
         await wait(2000);
       }

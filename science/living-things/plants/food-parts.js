@@ -60,6 +60,7 @@ PlantBook.add("food-parts", [
       cover.style.clipPath = i ? 'inset(0 0 0 50.6%)' : 'inset(0 50.6% 0 0)';
       return cover
     });
+    PlantBook.joint(w, [core, second, ...layers].filter(Boolean));
     const ctrl = Moves.mount(w, 'halves', {
       rail: [
         [x + size * .15, y + size * .22],

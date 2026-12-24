@@ -51,7 +51,8 @@ function Reception({
     }
   });
   const save = () => ladder.save();
-  const blocked = () => here && (!program.shown(here) || HubCore.checkPlanAccess(Kit.getPlan(), Kit.activity())
+  const blocked = () => here && (!program.shown(here) || HubCore.checkPlanAccess(Kit.getPlan(), Kit
+      .activity())
     ?.locked);
   const lead = (label, fn) => {
     const b = player.key(label, fn);
@@ -75,7 +76,7 @@ function Reception({
     reset('cover');
     const progress = program.program().garden ?? -1;
     await world.look('garden', progress < 0 ? 'garden' : progress === 0 ? 'climbing' : 'flowering');
-    Lessons.home(world, progress);
+    PlantBook.home(world, program.program());
     $('line').textContent = 'Living Things';
     lead('Carry on', () => open(program.next()?.ch || 'first-look'));
   }
@@ -83,7 +84,8 @@ function Reception({
   function start() {
     reset('cover');
     $('line').textContent = stages[ladder.stage - 1].name;
-    world.look('garden', plants ? 'flowering' : !state.planted ? 'garden' : ladder.stage === 1 ? 'climbing' : 'flowering');
+    world.look('garden', plants ? 'flowering' : !state.planted ? 'garden' : ladder.stage === 1 ? 'climbing' :
+      'flowering');
     lead('Start', () => {
       program.arrive(here);
       if (!plants && (!state.planted || params.has('opening'))) opening();
@@ -141,12 +143,15 @@ function Reception({
       quiet: true
     });
     const line = (finished ? topic + ' expert!' : 'That’s ' + count + ' questions!') +
-    ' Shall we keep going?';
+      ' Shall we keep going?';
     $('line').textContent = line;
     speak(line);
     player.key('🏠 Home', () => location.assign('../index.html'));
     lead('Next', () => completed ? open('') : next());
-    if (completed) Lessons.home(world, completed);
+    if (completed) {
+      if (plants) PlantBook.home(world, program.program());
+      else Lessons.home(world, completed);
+    }
   }
   async function next(first = false) {
     if (blocked()) return open('');
@@ -154,13 +159,19 @@ function Reception({
       const n = state.newStage;
       if (plants) {
         const page = PlantBook.pages[stageId(n)];
-        if (page.gift) await free(page.gift(flower => program.save({flower})),page.setup);
+        program.save({
+          plots: [...new Set([...(program.program().plots || []), stageId(n)])]
+        });
+        if (page.gift) await free(page.gift(flower => program.save({
+          flower
+        })), page.setup);
       }
       delete state.newStage;
       program.save({
         garden: Math.max(plants ? 6 : n, program.program().garden || 0)
       });
-      if (!plants && n === 6) await Lessons.finale(world, player);
+      if (plants && n === 8) await PlantBook.finale(world, player, program.program());
+      else if (!plants && n === 6) await Lessons.finale(world, player);
       else {
         world.clear();
         await world.look('garden', 'flowering')
@@ -202,6 +213,18 @@ function Reception({
     state.pending = {
       ...row,
       ...item,
+      ...(row.kind === 'sort' ? {
+        previous: state.deals?.[row.id]
+      } : {}),
+      ...(plants ? {
+        known: [
+          ...state.met,
+          ...(state.seen.includes(1) ? ['daisy'] : []),
+          ...(state.seen.includes(2) ? ['pot'] : []),
+          ...(state.counts['v-tag-not'] ? ['ladybird'] : []),
+          ...(program.passed('first-look', 'pond-shore') ? ['frog', 'ladybird', 'pot', 'daisy'] : [])
+        ]
+      } : {}),
       plan
     };
     save();
@@ -209,6 +232,7 @@ function Reception({
   }
   async function ask() {
     const q = {
+        ...Lessons.questions[stageId(state.pending.plan.stage)].find(row => row.id === state.pending.id),
         ...state.pending
       },
       {
@@ -254,6 +278,7 @@ function Reception({
         place: q.place,
         view: q.view
       });
+      if (q.kind === 'sort' && q.progress)(state.deals ||= {})[q.id] = q.progress.deck;
       state.turns++;
       delete state.pending;
       const before = ladder.stage,
@@ -359,8 +384,10 @@ function Reception({
       const p = ladder.panel();
       $('place').textContent = p.where;
       $('rule').textContent = p.rule;
-      $('record').textContent = p.skills.map(k => `${k.name} · ${k.f} of ${k.t} right first time`).join(' · ');
-      $('jump').replaceChildren(...chapters[here].STAGES.map((s, i) => new Option(`${s.ref || i+1}. ${s.name}`,
+      $('record').textContent = p.skills.map(k => `${k.name} · ${k.f} of ${k.t} right first time`).join(
+        ' · ');
+      $('jump').replaceChildren(...chapters[here].STAGES.map((s, i) => new Option(
+        `${s.ref || i+1}. ${s.name}`,
         i + 1, i + 1 === ladder.stage, i + 1 === ladder.stage)));
       $('reset').textContent = 'Start this topic again';
       $('easier').disabled = ladder.step === 0;
@@ -398,7 +425,12 @@ function Reception({
       state = blank();
       ladder.restart();
       program.save({
-        garden: -1
+        ...(plants ? {
+          plots: [],
+          flower: null
+        } : {
+          garden: -1
+        })
       })
     });
     else $('reset').textContent = 'Tap again to start over'

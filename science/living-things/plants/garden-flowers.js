@@ -14,7 +14,7 @@ PlantBook.add("garden-flowers", [
   {"id": "g-thorns", "step": 2, "kind": "cards", "view": "cards", "choices": ["roseStem", "sunflowerStem", "lavenderStem"], "ask": "Which stem has thorns?", "tip": "Thorns are sharp.", "yes": "Yes! The rose has thorns.", "needs": ["rose"], "place": "cards-roseStem", "cards": true, "large": true},
   {"id": "g-plant-rose", "step": 2, "kind": "make", "view": "bed", "choices": ["rose", "lavender", "sunflower"], "ask": "Plant the rose.", "tip": "Look for the thorns.", "yes": "Yes! You planted the rose.", "needs": ["rose"], "place": "bed-rose"},
   {"id": "g-water", "step": 2, "kind": "make", "view": "bed", "choices": ["can", "stone", "pot"], "ask": "Help the lavender grow.", "tip": "Plants need water.", "yes": "Yes! It needs water to grow.", "needs": [], "place": "bed-can"},
-  {"id": "g-sort", "step": 3, "kind": "sort", "view": "sort", "choices": ["left", "right"], "ask": "Did we plant it?", "tip": "Think. Did we plant this one?", "yes": "Yes! People plant some. Some grow by themselves.", "needs": ["rose", "gSort"], "place": "sort-left"},
+  {"id": "g-sort", "step": 3, "kind": "sort", "view": "sort", "choices": ["left", "right"], "ask": "Did we plant it?", "tip": "Think. Did we plant this one?", "yes": "Yes! People plant some. Some grow by themselves.", "needs": ["rose", "gWild", "buttercup", "gSort"], "place": "sort-left"},
   {"id": "g-wild", "step": 3, "kind": "find", "view": "bed", "choices": ["dandelion", "lavender", "rose"], "ask": "Which one grew by itself?", "tip": "We did not plant it.", "yes": "Yes! The dandelion grew by itself.", "needs": ["rose", "gWild"], "place": "bed-dandelion"},
   {"id": "g-middle", "step": 3, "kind": "cards", "view": "cards", "choices": ["sunflower", "rose", "daisy"], "ask": "Which one has a big brown middle?", "tip": "It is the biggest flower.", "yes": "Yes! The sunflower.", "needs": ["rose"], "place": "cards-sunflower", "cards": true, "large": true},
   {"id": "g-tag-rose", "step": 3, "kind": "tag", "view": "bed", "choices": ["rose", "lavender", "sunflower"], "ask": "Hang up the word: rose.", "tip": "Look for the thorns.", "yes": "Yes! Rose.", "needs": ["rose"], "place": "bed-rose", "word": "rose"},
@@ -80,7 +80,7 @@ PlantBook.add("garden-flowers", [
     const r = [x, 350, 236, 383];
     if (model) await carry(w, id, from, r);
     else await w.move(id, r);
-    el.style.clipPath = 'inset(0 0 22% 0)';
+    el.style.clipPath = 'inset(0 0 28% 0)';
     w.pieces.querySelectorAll('.darkHole').forEach(n => n.remove());
     Feel.snap();
     await lift(el)
@@ -149,7 +149,8 @@ PlantBook.add("garden-flowers", [
     const water = q.id === 'g-water',
       choice = q.choose;
     const goals = choice ? row(3, 458, 195, 92) : [hole];
-    if (water) put(w, 'lavender', [467, 389, 151, 220], "lavenderRoot").style.clipPath="inset(0 0 22% 0)";
+    if (water) put(w, 'lavender', [467, 389, 151, 220], "lavenderRoot").style.clipPath =
+      "inset(0 0 22% 0)";
     else goals.forEach(r => openBed(w, r));
     const {
       zones

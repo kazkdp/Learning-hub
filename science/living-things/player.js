@@ -10,6 +10,7 @@ const LessonPlayer = (() => {
     const allowed = (key, value) => last?.[key] !== value || prior?.[key] !== value;
     const options = [];
     for (const q of list) {
+      if (q.seenStages?.some(n => !state.seen?.includes(n))) continue;
       if (q.after && !counts[q.after]) continue;
       const missing = q.needs.filter(n => !met.includes(n));
       const revisit = step > q.step && q.revisit && !met.includes(q.revisit);
@@ -31,7 +32,8 @@ const LessonPlayer = (() => {
       // Leave a legal follow-up when the only alternative kind shares a target.
       if (last?.kind === q.kind && last.place === place && !list.some(next => next.step <= step && next
           .kind !== q.kind && (next.cards || next.place !== place))) continue;
-      const score = (q.after && last?.id === q.after ? -2000 : 0) + (revisit ? -1000 : q.step === step ? 0 : 1000) + (counts[q.id] || 0) * 5 + (last
+      const score = (q.after && last?.id === q.after ? -2000 : 0) + (revisit ? -1000 : q.step === step ?
+        0 : 1000) + (counts[q.id] || 0) * 5 + (last
         ?.view === q.view ? 0 : 1) + Math.random();
       options.push({
         id: q.id,
@@ -46,7 +48,7 @@ const LessonPlayer = (() => {
       });
     }
     if (first) return options.find(o => o.id === list[0].id);
-    options.sort((a,b) => a.score-b.score);
+    options.sort((a, b) => a.score - b.score);
     // A comparison may need two introductions. Put one before a familiar
     // review, leaving the other for the comparison. Never bundle arrivals.
     const waiting = list.filter(q => q.step <= step && q.prerequisites)
@@ -56,7 +58,10 @@ const LessonPlayer = (() => {
       const direct = options.find(o => o.arrival === waiting[0]);
       if (direct) return direct;
       const review = options.find(o => !o.arrival && o.kind !== 'sort');
-      if (review) return {...review,arrival:waiting[0]};
+      if (review) return {
+        ...review,
+        arrival: waiting[0]
+      };
     }
     return options[0];
   }
@@ -96,7 +101,8 @@ const LessonPlayer = (() => {
       $('line').textContent = line;
       if (!line) return;
       const time = 1100 + line.split(' ').length * 310;
-      await Promise.all([rest(time), Kit.setting('voice') === false ? null : Kit.speakThen(line, 12000)]);
+      await Promise.all([rest(time), Kit.setting('voice') === false ? null : Kit.speakThen(line,
+        12000)]);
     }
 
     function key(text, fn, host = actions) {
@@ -191,7 +197,8 @@ const LessonPlayer = (() => {
       if (!q.offered) $('line').textContent = '';
       const task = await setup(world, q);
       if (!active()) return;
-      await Promise.all([...world.pieces.querySelectorAll('img')].map(im => im.decode().catch(() => {})));
+      await Promise.all([...world.pieces.querySelectorAll('img')].map(im => im.decode().catch(
+      () => {})));
       if (!active()) return;
       $('room').dataset.screen = 'question';
       const right = q.choices[0],
@@ -233,6 +240,7 @@ const LessonPlayer = (() => {
       }
 
       let movable;
+
       function source(id, b, art) {
         movable = art;
         sources.push(b);
@@ -263,6 +271,7 @@ const LessonPlayer = (() => {
         tray.className = 'cardRow' + (task.source ? ' withSource' : '');
         world.frame.append(tray);
       }
+
       function card(id) {
         const b = key('', null, tray);
         b.classList.add('option');
@@ -291,11 +300,18 @@ const LessonPlayer = (() => {
       }
       const choice = id => buttons.find(b => b.dataset.choice === id);
       const target = choice(right);
-      task.bind?.({choice, hit, drag, arm, answer: id => answer(id, choice(id))});
+      task.bind?.({
+        choice,
+        hit,
+        drag,
+        arm,
+        answer: id => answer(id, choice(id))
+      });
       const hint = () => (task.guide?.() || target).classList.add('hint');
       let quiet = 0,
         called = false;
       if ((task.errors?.() ?? misses) >= 2) hint();
+
       function arm() {
         clearTimeout(timer);
         quiet = 0;
@@ -304,7 +320,8 @@ const LessonPlayer = (() => {
       async function help() {
         if (!active() || busy) return;
         if (!live()) return arm();
-        if ((task.guide?.() || target).classList.contains('hint') && ++quiet === 2) return finish(true, target);
+        if ((task.guide?.() || target).classList.contains('hint') && ++quiet === 2) return finish(
+          true, target);
         timer = setTimeout(help, 12000);
         // The question comes again first, for every choice alike. The answer lights up later.
         if (called) return hint();
@@ -315,14 +332,15 @@ const LessonPlayer = (() => {
         if (task.repeat) await task.repeat();
         if (!active() || busy) return;
         say(q.ask);
-        if (!Paper.calm()) buttons.forEach(b => motion(b, [{
-          opacity: 1
-        }, {
-          opacity: .5,
-          background: '#fff8dd88'
-        }, {
-          opacity: 1
-        }]));
+        if (!Paper.calm())[...buttons, ...world.targets.querySelectorAll('.thumb')].forEach(b =>
+          motion(b, [{
+            opacity: 1
+          }, {
+            opacity: .5,
+            background: '#fff8dd88'
+          }, {
+            opacity: 1
+          }]));
       }
       if (replay) key('Show me again', async () => {
         if (busy) return;
@@ -335,7 +353,9 @@ const LessonPlayer = (() => {
           busy = false
         } else replay();
       }, $('again'));
-      if (!q.offered) say(q.ask).then(() => {if (active() && !busy) task.start?.()});
+      if (!q.offered) say(q.ask).then(() => {
+        if (active() && !busy) task.start?.()
+      });
       guard.startItem();
       arm();
       for (const b of [...buttons, ...sources]) b.addEventListener('pointerdown', () => {
@@ -358,7 +378,10 @@ const LessonPlayer = (() => {
             return arm();
           }
         } else if (id === right) return finish(false, b);
-        if (q.free) {arm(); return;}
+        if (q.free) {
+          arm();
+          return;
+        }
         busy = true;
         guard.recordMiss(order.indexOf(id));
         guard.noteHint();
@@ -370,14 +393,17 @@ const LessonPlayer = (() => {
           n.classList.add('used')
         });
         if (movable && !Paper.calm()) {
-          const from = movable.getBoundingClientRect(), to = b.getBoundingClientRect();
+          const from = movable.getBoundingClientRect(),
+            to = b.getBoundingClientRect();
           const dx = to.left - from.left + (to.width - from.width) / 2;
           const dy = to.top - from.top + (to.height - from.height) / 2;
-          await motion(movable, [
-            {transform: 'none'},
-            {transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.78)'},
-            {transform: 'none'}
-          ], 600);
+          await motion(movable, [{
+            transform: 'none'
+          }, {
+            transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.78)'
+          }, {
+            transform: 'none'
+          }], 600);
         }
         await task.wrong?.(id);
         if (!active()) return;
@@ -424,12 +450,16 @@ const LessonPlayer = (() => {
           hand.remove();
         }
         if (!active()) return;
-        world.targets.replaceChildren();
+        // A guided reveal needs its paper handle in the frame until it settles.
+        const handles = [...world.targets.querySelectorAll('.thumb')];
+        for (const handle of handles) handle.disabled = true;
+        world.targets.replaceChildren(...(shown ? handles : []));
         if (q.kind === 'tag') actions.replaceChildren();
         if (sources.length) Feel.snap();
         if (q.cards) b.classList.add('is-right');
         await task.win?.(b, shown);
         if (!active()) return;
+        for (const handle of handles) handle.remove();
         if (q.kind === 'tag') world.tag(q.word, rects(right)[0], q.tagAt);
         if (!q.free) q.record(!misses && !shown, {
           ...stats,

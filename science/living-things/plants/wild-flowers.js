@@ -68,8 +68,13 @@ PlantBook.add("wild-flowers", [
         disc.style.clipPath = 'inset(0 0 ' + Math.max(0, 111 - 105 * t) + '% 0)';
         w.land.style.filter = 'brightness(' + (0.56 + .44 * t) + ')';
         for (const id of Object.keys(flowers)) {
-          w.get(id).style.opacity = t;
-          w.get(id + 'Closed').style.opacity = 1 - t;
+          const open = w.get(id),
+            bud = w.get(id + 'Closed');
+          // The stalk stays put while the painted bloom unfolds above it.
+          bud.style.visibility = t < .42 ? 'visible' : 'hidden';
+          open.style.visibility = t < .42 ? 'hidden' : 'visible';
+          open.style.transformOrigin = '50% 82%';
+          open.style.transform = 'perspective(800px) rotateX(' + Math.max(0, (1 - t) * 47) + 'deg)';
         }
       }
     });
@@ -118,6 +123,10 @@ PlantBook.add("wild-flowers", [
     const seed = put(w, 'parachute', [160, 260, 67]);
     w.get('ball').src = Garden.url('@bare');
     const x = (parseFloat(w.get('ball').style.left) + parseFloat(w.get('ball').style.width) / 2) * 9;
+    for (const end of [956, -65]) {
+      Garden.box(seed, [x, 257, 69]);
+      await w.move('parachute', [end, 99, 42], 880);
+    }
     Garden.box(seed, [x, 257, 75]);
     await w.move('parachute', [420, 104, 85], 1150);
     await w.move('parachute', [578, 515, 26], 1150);

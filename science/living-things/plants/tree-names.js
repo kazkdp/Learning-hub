@@ -65,6 +65,7 @@ PlantBook.add("tree-names", [
     const front = put(w, leaf, [x, y + 69 * scale, size * .97, size * .86]);
     const pivot = x - size * .405;
     put(w, key + 'Pin', [pivot, y + 69 * scale, Math.max(27, 44 * scale)], 'rivet');
+    PlantBook.joint(w, [w.get(key + 'Branch'), w.get(item), front, w.get(key + 'Pin')]);
     const ctrl = Moves.mount(w, 'swing', {
       rail: [
         [x + 70 * scale, y + 164 * scale],

@@ -138,7 +138,7 @@ const Moves = (() => {
       return go(stop + direction)
     }
     b.onclick = e => {
-      if (!e.detail) next()
+      if (!e.detail) return next()
     };
     b.onpointerdown = e => {
       if (e.button || gesture) return;

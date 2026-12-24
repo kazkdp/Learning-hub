@@ -80,8 +80,8 @@ PlantBook.add("roots-stems", [
     return Moves.mount(w, 'flap', {
       layers: [el],
       rail: [
-        [x+159, 392],
-        [x+159, 506]
+        [x + 159, 392],
+        [x + 159, 506]
       ],
       label: 'soil'
     });
@@ -106,7 +106,12 @@ PlantBook.add("roots-stems", [
   }
   PlantBook.kinds.build = async (w, q) => {
     await place(w, 'patch');
-    const order = [[0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1]][q.variant % 4];
+    const order = [
+      [0, 2, 1],
+      [1, 0, 2],
+      [1, 2, 0],
+      [2, 0, 1]
+    ][q.variant % 4];
     const parts = cuts(q.plant, 567).map((part, i) => {
       const h = part.to[3],
         size = Math.min(1, 156 / h, 228 / part.to[2]);
