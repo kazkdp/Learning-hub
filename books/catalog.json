@@ -106,6 +106,16 @@
       "series": "Oddle",
       "cover": "books/oddle/cover.webp",
       "book": "books/oddle/book.json"
+    },
+    {
+      "id": "wheels",
+      "title": "Wheels",
+      "band": "eyfs",
+      "pageCount": 12,
+      "topic": "The real world",
+      "cloth": "blue",
+      "cover": "books/wheels/cover.webp",
+      "book": "books/wheels/book.json"
     }
   ]
 }
