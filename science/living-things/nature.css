@@ -1,0 +1,18 @@
+/* nature.js: sky, night, water and soil */
+.skyline {inset:0;pointer-events:none;
+  /* the sky of the garden painting: behind the tree, the cane and the hills */
+  clip-path:polygon(0 0,100% 0,100% 34%,94.4% 35.8%,88.9% 37.3%,83.3% 36%,77.8% 34%,72.2% 32.7%,66.7% 32.2%,61.1% 33%,55.6% 34.2%,50% 35.5%,44.4% 36.5%,42.2% 36.5%,42.2% 9.2%,40.8% 9.2%,40.8% 36.5%,33.3% 36.5%,28.3% 35%,27.6% 26.5%,24.5% 20.5%,20.5% 14.5%,14.8% 11.6%,8% 14%,2% 22.5%,0 25%)}
+.skyline.is-night {opacity:0;z-index:3}
+.skyline img {object-fit:contain}
+.skyline.is-night img {filter:drop-shadow(0 0 7px #fff3c4aa)}
+.sunDisc img:first-child {inset:0;width:100%;height:100%}
+.sunDisc img:last-child {inset:15.5%;width:69%;height:69%}
+.sunDisc {filter:drop-shadow(0 0 16px #ffe58acc) drop-shadow(2px 4px 3px #75471944)}
+.glow {inset:0;opacity:0;background:linear-gradient(#ffb25c99,#ff8f4a55 40%,#ffb26b22);mix-blend-mode:multiply;pointer-events:none;z-index:1}
+.nightfall {inset:0;opacity:0;background:#46548f;mix-blend-mode:multiply;pointer-events:none;z-index:2}
+.pieces .bit {pointer-events:none;z-index:1;filter:none}
+.crumb {border-radius:34% 48% 40% 52%}
+.sways {animation:sway 5.5s ease-in-out infinite;transform-origin:bottom!important}
+@keyframes sway {0%,100% {rotate:-1.4deg} 50% {rotate:1.8deg}}
+body[data-calm="true"] .sways {animation:none}
+@media (prefers-reduced-motion:reduce) {.sways {animation:none}}

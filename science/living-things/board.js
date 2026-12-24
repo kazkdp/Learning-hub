@@ -35,6 +35,7 @@ const Board = (() => {
       serial++;
       clearTimeout(timer);
       ollie.stop();
+      Nature.stop(world);
       player.stop();
       clearSpots();
       document.querySelectorAll('.held').forEach(el => el.remove());
@@ -62,33 +63,23 @@ const Board = (() => {
       const fresh = want.filter(p => !world.get(p.id)).map(p => {
         const el = world.piece(p.id, p.at, p.art);
         el.dataset.sign = sign(p);
+        if (lesson.sways?.includes(p.id)) el.classList.add('sways');
         return el;
       });
       want.forEach(p => world.pieces.append(world.get(p.id)));
       await Promise.all(fresh.map(el => el.decode().catch(() => {})));
       await Promise.all(fresh.map(el => motion(el, [{ opacity: 0 }, { opacity: 1 }], 300)));
     }
-    async function grow(id, at, { from = 'bottom', ms = 1500, art } = {}) {
+    function add(id, at, art) {
       const el = world.piece(id, at, art);
       el.dataset.sign = [art || id, ...at].join();
-      el.style.transformOrigin = from;
+      return el;
+    }
+    async function grow(id, at, { from = 'bottom', ms, art } = {}) {
+      const el = add(id, at, art);
       await el.decode().catch(() => {});
-      await motion(el, [{ scale: '.2 0' }, { scale: '1 1' }], ms);
-    }
-    async function pour([x, y]) {
-      const at = [x + 105, y - 150, 215];
-      const can = world.piece('can', at, 'pour');
-      await motion(can, [{ opacity: 0, rotate: '-14deg' }, { opacity: 1, rotate: '0deg' }], 350);
-      await wait(900);
-      return () => motion(can, [{ opacity: 1 }, { opacity: 0 }], 350).then(() => can.remove());
-    }
-    async function days(n = 2) {
-      for (let i = 0; i < n; i++) {
-        world.piece('sun', [60, 80, 96]);
-        await Promise.all([world.move('sun', [840, 80, 96], 1500)]);
-        world.remove('sun');
-        await motion(world.frame, [{ filter: 'brightness(1)' }, { filter: 'brightness(.6)' }, { filter: 'brightness(1)' }], 750);
-      }
+      await Nature.grow(world, el, from, ms);
+      if (lesson.sways?.includes(id)) el.classList.add('sways');
     }
 
     /* ---------- places in the picture ---------- */
@@ -124,6 +115,16 @@ const Board = (() => {
         world.targets.append(b);
         spot.el = b;
         if (spot.shape === 'tag') world.labels.insertAdjacentHTML('beforeend', tagAt(spot.id, spot, 'is-empty'));
+      }
+    }
+    // A name that hangs there already
+    function hang(list) {
+      setSpots(list, true);
+      for (const word of Object.keys(list)) {
+        const spot = spots[word];
+        spot.full = word;
+        spot.el.disabled = true;
+        label(word).outerHTML = tagAt(word, spot, 'is-right');
       }
     }
     const label = id => world.labels.querySelector('[data-id="' + id + '"]');
@@ -225,10 +226,11 @@ const Board = (() => {
           await s.go(items[id], { low: .6 });
           s.hold(true);
           const held = lift(id), spot = spots[place];
-          await s.go(spot.el, { ms: 1300, low: .55, move: (x, y) => held.to(x, y - held.el.offsetHeight * .1, 1) });
+          await s.go(spot.el, { ms: 1300, low: kind === 'tag' ? .95 : .55, move: (x, y) => held.to(x, y - held.el.offsetHeight * .1, 1) });
           s.hold(false);
           held.done();
-          await land(id, spot, kind);
+          // His hand gets out of the way, so what happens next can be seen.
+          await Promise.all([land(id, spot, kind), kind === 'tag' ? null : s.go(tray, { low: .8 })]);
           await s.wait(150);
         }
       };
@@ -525,7 +527,9 @@ const Board = (() => {
     }
 
     const api = {
-      world, draw, grow, pour, days, say, setSpots, setTray, clearSpots, rest, stop, show, question,
+      world, draw, add, grow, say,
+      days: speed => Nature.days(world, speed), crumbs: (x, y) => Nature.crumbs(world, x, y), water: o => Nature.water(world, o),
+      setSpots, hang, setTray, clearSpots, rest, stop, show, question,
       get lesson() { return lesson; },
       set lesson(l) { lesson = l; },
       get ollie() { return ollie.on; }

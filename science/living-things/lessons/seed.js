@@ -18,24 +18,34 @@
   const grown = { seed: 'seed', wet: true, root: true, shoot: true };
   const wetSeed = { seed: 'seed', wet: true };
 
+  const TOP = 207;                  // where the soil begins
   async function water(b, spot) {
-    const [x, y] = spot.at;
+    const [x] = spot.at;
     spot.el.classList.add('is-done');
-    const away = await b.pour([x, y]);
-    const soil = b.world.piece('bed', bed(x), 'wet');
-    soil.dataset.sign = ['wet', ...bed(x)].join();
-    b.world.pieces.prepend(soil);
-    await Garden.motion(soil, [{ opacity: 0 }, { opacity: 1 }], 700);
-    await away();
+    await b.water({
+      x, top: TOP, to: 285,
+      async soak() {
+        const dry = b.world.get('bed'), soil = b.add('bed-wet', bed(x), 'wet');
+        if (dry) dry.after(soil);
+        else b.world.pieces.prepend(soil);
+        await Garden.motion(soil, [{ opacity: 0 }, { opacity: 1 }], 1500);
+        dry?.remove();
+        soil.dataset.piece = 'bed';
+      }
+    });
   }
   const sow = art => async (b, spot) => {
-    const [x] = spot.at, el = b.world.piece('seed' + (x === X ? '' : x), at.seed(x), art);
-    el.dataset.sign = [art, ...at.seed(x)].join();
+    const [x] = spot.at, el = b.add('seed' + (x === X ? '' : x), at.seed(x), art);
+    b.crumbs(x, 262);
     await Garden.motion(el, [{ translate: '0 -45%', scale: '1.15' }, { translate: '0 0', scale: '1' }], 420);
   };
   async function sprout(b) {
-    await b.days(2);
+    await b.days(1.5);
+    await up(b);
+  }
+  async function up(b) {
     await b.grow('root', at.root(), { from: 'top' });
+    b.crumbs(X, TOP);
     await b.grow('shoot', at.shoot());
   }
 
@@ -44,6 +54,7 @@
     view: 'ground',
     painting: 'garden',
     words: ['seed', 'root', 'shoot'],
+    sways: ['shoot'],               // it moves a little, because it is alive
     pale: ['root'],                 // too pale for the tray: it gets a patch of soil behind it
 
     // What a scene is made of. seed: which seed (false = none) · wet · root · shoot · more: other pieces
@@ -66,7 +77,7 @@
     drop: { seed: sow('seed'), sunflowerSeed: sow('sunflowerSeed'), can: water },
 
     show: {
-      parts: 4,
+      parts: 5,
       set: b => b.world.look('garden', 'garden', 0),
       async act(ollie, b) {
         await ollie.say('This is a garden.');
@@ -77,24 +88,31 @@
         const put = ollie.put('seed', 'bed');
         await Promise.all([put, ollie.say('I put it in the soil.')]);
         ollie.bead();
-        b.setSpots({ bed: hole() });
+        b.setSpots(only('seed'));
+        b.setTray(['seed'], 'tag');
+        await ollie.say('I hang up its *name*.');
+        await ollie.put('seed', 'seed', 'tag');
+        await ollie.say('*Seed*.');
+        ollie.bead();
+        b.setSpots({ bed: hole() }, true);
         b.setTray(['can']);
         await ollie.say('I give it *water*.');
         await ollie.put('can', 'bed');
         ollie.bead();
         b.clearSpots();
         b.setTray([]);
-        await ollie.rest();
-        await Promise.all([ollie.say('The days go by.'), b.days(2)]);
-        await Promise.all([ollie.say('A *root* grows down.'), b.grow('root', at.root(), { from: 'top', ms: 2000 })]);
-        b.setSpots(only('root'));
+        await Promise.all([ollie.say('The days go by.'), b.days()]);
+        await Promise.all([ollie.say('A *root* grows down.'), b.grow('root', at.root(), { from: 'top', ms: 2400 })]);
+        b.hang(only('seed'));
+        b.setSpots(only('root'), true);
         b.setTray(['root'], 'tag');
-        await ollie.say('I hang up its name.');
+        await ollie.wait(300);
         await ollie.put('root', 'root', 'tag');
         await ollie.say('*Root*.');
         await ollie.rest();
         ollie.bead();
-        await Promise.all([ollie.say('A *shoot* grows up.'), b.grow('shoot', at.shoot(), { ms: 2000 })]);
+        b.crumbs(X, TOP);
+        await Promise.all([ollie.say('A *shoot* grows up.'), b.grow('shoot', at.shoot(), { ms: 2400 })]);
         b.setSpots(only('shoot'), true);
         b.setTray(['shoot'], 'tag');
         await ollie.wait(300);
@@ -107,13 +125,13 @@
 
     yours: [
       { ask: 'Put the *seed* in the soil.', scene: {}, tray: ['seed'], put: { seed: 'bed' }, spots: { bed: hole() } },
+      { ask: 'Hang up its name: *seed*.', kind: 'tag', tray: ['seed'], put: { seed: 'seed' }, spots: only('seed') },
       {
         ask: 'Give it *water*.', tray: ['can'], put: { can: 'bed' }, spots: { bed: hole() },
         async win(b) {
           b.clearSpots();
-          await Promise.all([b.say('The days go by.'), b.days(2)]);
-          await Promise.all([b.say('It is growing!'), b.grow('root', at.root(), { from: 'top' })
-            .then(() => b.grow('shoot', at.shoot()))]);
+          await Promise.all([b.say('The days go by.'), b.days()]);
+          await Promise.all([b.say('It is *growing*!'), up(b)]);
           await b.say('This is *your* plant.');
           await b.rest(700);
         }
@@ -147,6 +165,10 @@
         ask: 'Tap the part that grows *up*.', right: 'shoot',
         tap: { root: { at: [X, 425, 200, 210] }, shoot: { at: [X, 150, 130, 160] } },
         tip: 'Up is out of the soil.', yes: 'Yes! The shoot grows up.'
+      }, {
+        id: 's1-tag-seed', step: 1, kind: 'tag', scene: grown,
+        ask: 'Hang up the word *seed*.', tray: ['seed'], put: { seed: 'seed' }, spots: only('seed', 'root'),
+        tip: 'The root grows out of the seed.', yes: 'Yes! That is the seed.'
       }, {
         id: 's1-plant', step: 1, kind: 'plant', scene: {},
         ask: 'Put the *seed* in the soil.', tray: ['seed', 'stone'], put: { seed: 'bed' }, spots: { bed: hole() },
@@ -183,8 +205,7 @@
         yes: 'Yes! This seed has water.',
         async win(b) {
           b.clearSpots();
-          await b.grow('root', at.root(), { from: 'top' });
-          await b.grow('shoot', at.shoot());
+          await up(b);
         }
       }, {
         id: 's2-build', step: 2, kind: 'build', scene: wetSeed,
@@ -219,8 +240,9 @@
         ask: 'This is a sunflower seed. Help it *grow*.', tray: ['can', 'stone', 'flower'], put: { can: 'bed' },
         spots: { bed: hole() }, tip: 'This seed needs water too.', yes: 'Yes! Every seed needs water.',
         async win(b) {
-          await b.days(2);
+          await b.days(1.5);
           b.world.remove('seed');
+          b.crumbs(X, TOP);
           await b.grow('sunShoot', [X, 192, 130, 210]);
         }
       }, {
