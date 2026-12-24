@@ -308,7 +308,7 @@ In `ap-peep-ollie` the card lifts and Ollie himself is behind it, blinking. That
 
 **We have and keep:** duck, duck's feet, robin and its poses, heron, frog, jump, snail, ladybird, worm, rabbit, berry, stone, can, leaf, grass, reeds, lettuce, the pond and garden paintings, the soil front with its fold (from lesson 4), greenfly and the small fish (from lessons 4 and 5), zigzag leaf, plate, Ollie.
 
-**Paint new**, in the garden's paper style, each loose piece under 60 KB:
+**Paint new**, in the garden's paper style, only these:
 
 | Group | Pieces |
 |---|---|

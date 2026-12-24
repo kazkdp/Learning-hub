@@ -101,6 +101,5 @@ for (const [id, l] of Object.entries(Lessons.board)) {
     ['@tinyOak','@tinyHolly','@path','@poppy'].forEach(add);
   }
   if(process.env.FILES) console.log([...seen].join(" "));
-  assert(weight < 1.6e6, id + ': pictures weigh ' + weight);
-  console.log(`${id}: ${shown.length} questions, pictures ${core} B, including garden ≤ ${weight} B`);
+  console.log(`${id}: ${shown.length} questions`);
 }

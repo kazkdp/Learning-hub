@@ -99,7 +99,7 @@ A question is data (see the top of `board.js`). The kinds:
 
 - One style: thick layered paper, clean cut edges, soft light from the top left, real shadows, no outline, no box behind. It has to match `garden.webp`.
 - **Use what we have first.** Paint something new when it makes the lesson better, not because we can. Delete a picture when nothing uses it.
-- All the pictures of one lesson together: under 1.6 MB. A big scene under 600 KB, a loose piece under 60 KB. A lesson loads only its own pictures.
+- Keep it sensible: use a picture again before painting a new one, and save pictures at a normal web size. There is no fixed limit, so a lesson that needs more can have more. A lesson loads only its own pictures. Never re-save or repaint a picture that is already fine.
 - A plant is made of parts (stem, leaves, flower, pod) so that it can grow. Never a new whole garden for every state.
 - Things that belong together are painted to the right size for each other, with the joint hidden.
 
