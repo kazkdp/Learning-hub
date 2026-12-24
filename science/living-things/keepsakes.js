@@ -5,6 +5,7 @@ const Keepsakes = (() => {
   function draw(w,n,data={},final=false){
     stop();
     w.pieces.replaceChildren();
+    const originalWorld=w;
     if(!n)return [];
     if(n===1){Lessons.board['new-leaf'].cover(w);return [];}
     // At cover scale a 50-pixel plant should not fetch its whole close-up.
@@ -57,6 +58,11 @@ const Keepsakes = (() => {
       ['snail',has(5)?[129,309,46]:[374,401,65]],['ladybird',[430,329,34]],['worm',[521,489,92,54]],
       ['robin',[540,344,103,100]],['frog',[599,400,72,56]]
     ];
+    if(data.wildlife){
+      const guests=Animals.STAGES.slice(0,data.wildlife).flatMap(stage=>Lessons.board[stage.id]?.visitors || []);
+      guests.slice(-3).forEach(([id,at,art])=>originalWorld.piece(id,at,art));
+      return cast;
+    }
     const available=visitors.slice(0,n>=6?5:n>=5?4:n>=4?3:0);
     const day=Math.floor(Date.now()/86400000);
     const guests=final && !has(8) ? available : plots.length

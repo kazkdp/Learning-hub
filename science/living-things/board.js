@@ -15,6 +15,9 @@ const Lessons = { questions: {} };
 //   view, painting     override the lesson camera or turn to a new painting. A pair makes two windows.
 //   words, known, later  new tags, earlier tags, and one new tag per step. arrive[step] shows it.
 //   open               named Moves handles. required:false allows harmless exploration. ollie.open uses the same rail.
+//   peep               [x,y,r] on a tag question. Lift to show the answer or give the clue.
+//   refuse             care: {head, origin, angle} turns a separate head away at the feeding spot.
+//   sign, icon         spoken sorting place name and its picture (or array of pictures).
 //   holds              number of pieces side by side in a place. One result for the whole sort.
 //   before, land       prepare a scene and animate the effect of each successful placement.
 // All places use the picture's 900 × 600 points, measured to the middle.
@@ -102,6 +105,7 @@ const Board = (() => {
       return Paper.label({ word, pin: spot.pin, at: spot.at, size, width, state, id: word });
     }
     function clearSpots() {
+      world.labels.style.translate='';
       controls = {};
       world.targets.replaceChildren();
       world.labels.replaceChildren();
@@ -124,11 +128,16 @@ const Board = (() => {
           const sign = document.createElement('span');
           sign.className = 'sortSign';
           sign.textContent = spot.sign;
-          if (spot.icon) sign.insertAdjacentHTML('afterbegin', '<img alt="" src="' + url(spot.icon) + '">');
+          for (const art of [spot.icon].flat().filter(Boolean)) {
+            const icon = new Image();
+            icon.alt = '';
+            icon.src = url(art);
+            sign.prepend(icon);
+          }
           b.append(sign);
           b.setAttribute('title',spot.sign);
         }
-        b.setAttribute('aria-label', spot.shape === 'tag' ? 'An empty name tag' : 'Put it here');
+        b.setAttribute('aria-label', spot.sign || (spot.shape === 'tag' ? 'An empty name tag' : 'Put it here'));
         box(b, spot.shape === 'tag' ? [...spot.at, Paper.widest(vocabulary(), size), size * 2.1] : spot.at);
         if (spot.shape === 'part') {
           const im = new Image();
@@ -264,7 +273,7 @@ const Board = (() => {
         control.button.dataset.handle = id;
         control.ms=def.ms;
         control.onChange = n => changed?.(id,n);
-        control.destination = def.to ?? def.rail?.length-1;
+        control.destination = def.to ?? def.patches?.length ?? ((def.panels || def.rail)?.length - 1);
         controls[id] = control;
       }
     }
@@ -294,7 +303,7 @@ const Board = (() => {
             for(let i=1;i<=end;i++) await Promise.all([h.go(i,'ollie'),s.go(h.button,{ms:h.ms||1250,low:.5})]);
           } else await Promise.all([h.go(end, 'ollie'), s.go(h.button,{ms:h.ms||1250,low:.5})]);
           s.hold(false);
-          h.button.remove();
+          if (h.button.dataset.move!=='fold' || end===h.destination) h.button.remove();
           await s.go(tray,{low:.8});
         },
         async put(id, place, kind) {
@@ -356,6 +365,7 @@ const Board = (() => {
       await scene(q.view && q.view !== 'board' ? q.view : lesson.view, q.painting || lesson.painting, q.scene);
       if (active()) await q.before?.(api);
       if (!active()) return;
+      const liftCard=q.peep && Moves.peep(world,q.peep);
       let opening = !!q.open;
       function answers() {
       setSpots(q.tap || q.spots);
@@ -460,8 +470,13 @@ const Board = (() => {
           b.classList.add('is-used');
         }
         if (misses >= 2) hint();
+        if(liftCard) await liftCard(true);
         strip.put(misses >= 4 ? 'look' : 'miss', plain(tip), () => {});
-        if (voiceOn()) Kit.speak(plain(tip));
+        if (liftCard) {
+          await Promise.all([rest(1700),voiceOn() && Kit.speakThen(plain(tip),12000)]);
+          if (!active()) return;
+          await liftCard(false);
+        } else if (voiceOn()) Kit.speak(plain(tip));
         if (misses < 4) {
           busy = false;
           return arm();
@@ -482,6 +497,12 @@ const Board = (() => {
         if (!piece.near) await Paper.glide(piece.el, spot.el, { ms: 600, scale: piece.fit(spot) });
         if (!active()) return;
         if (!fits(id, spot)) {
+          if (q.kind==='care' && q.refuse) {
+            const {head,origin='bottom',angle=-35}=q.refuse;
+            const el=world.get(head);
+            el.style.transformOrigin=origin;
+            await motion(el,[0,angle,angle,angle,0].map(a=>({rotate:a+'deg'})),1150);
+          }
           await piece.back();
           if (free) {
             select('');
@@ -524,7 +545,7 @@ const Board = (() => {
         while (opening && active()) {
           const id = nextHandle(), h = controls[id];
           h.onChange = null;
-          await h.demo(h.button.dataset.move === 'wheel' ? h.position+1 : h.destination);
+          await h.demo(['wheel','fold','lens'].includes(h.button.dataset.move) ? h.position+1 : h.destination);
           await opened(id,h.stop,true);
           if (!q.tap && !opening) return;
           busy = true;
@@ -570,6 +591,7 @@ const Board = (() => {
           spots[q.right].el.classList.add('is-right');
           Object.values(spots).forEach(s => s.el.disabled = true);
         }
+        if(liftCard) await liftCard(true);
         await q.win?.(api);
         if (!active()) return;
         if (free) return done();

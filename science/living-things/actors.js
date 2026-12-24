@@ -200,11 +200,11 @@ const Actors = (() => {
   const duck={
     arrive:b=>duck.do(b,true),
     rest:el=>motion(el,[{rotate:'0deg'},{rotate:'2deg'},{rotate:'0deg'}],1200),
-    async do(b,swim=false){
+    async do(b,swim=false,at=[536,351,421,274],wake=[542,418,303]){
       const el=b.world.get('duck');
       const glide=swim?['54% 0','34% -3%','17% 0','6% -2%','0 0']:['0 0','0 -2%','0 0','0 -2%','0 0'];
       const legs=[0,1].map(i=>{
-        const foot=b.add('paddle'+i,[536,351,421,274],'duck');
+        const foot=b.add('paddle'+i,at,'duck');
         Object.assign(foot.style,{
           clipPath:i?'inset(79% 0 0 61%)':'inset(79% 40% 0 0)',
           transformOrigin:(i?72:45)+'% 80%',opacity:.79
@@ -213,7 +213,7 @@ const Actors = (() => {
         return foot;
       });
       el.style.clipPath='inset(0 0 19%)';
-      await Promise.all([rings(b,542,418,303),motion(el,glide.map(translate=>({translate})),2040),
+      await Promise.all([rings(b,...wake),motion(el,glide.map(translate=>({translate})),2040),
         ...legs.map((foot,i)=>motion(foot,glide.map((translate,j)=>({
           translate,rotate:(j===4?0:((i+j)%2?24:-25))+'deg'
         })),2040))]);
