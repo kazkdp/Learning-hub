@@ -6,7 +6,7 @@
   const $ = (id) => document.getElementById(id);
   const CHAPTER = (new URLSearchParams(location.search).get('ch') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   const setting = (k, v) => { try { return window.Kit ? (v === undefined ? Kit.setting(k) : Kit.setting(k, v)) : undefined; } catch (e) { return undefined; } };
-  const soundsOn = () => setting('sounds') !== false, voiceOn = () => setting('readAloud') !== false;
+  const soundsOn = () => setting('sounds') !== false, voiceOn = () => setting('voice') !== false;
   const calm = () => document.documentElement.getAttribute('data-calm') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* soft clicks (the hub plays the star's chime) */

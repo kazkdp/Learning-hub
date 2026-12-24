@@ -13,11 +13,11 @@ function setupPanel({ watchAgain, ladder, show, warmups, voiceOn, openGame, next
   $('soundBtn').onclick = () => {
     const on = !Kit.soundsOn() && !voiceOn();
     Kit.setting('sounds',on);
-    Kit.setting('readAloud',on);
+    Kit.setting('voice',on);
     soundControls();
   };
   $('sounds').onclick = () => { Kit.setting('sounds',!Kit.soundsOn()); soundControls(); };
-  $('voice').onclick = () => { Kit.setting('readAloud',!voiceOn()); soundControls(); };
+  $('voice').onclick = () => { Kit.setting('voice',!voiceOn()); soundControls(); };
   const panel = $('panel');
   $('gpBtn').onclick = () => {
     const p = ladder.panel();

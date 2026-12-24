@@ -293,14 +293,9 @@
     return data.settings[name];
   }
 
-  // Until 23 Dec 2026, Place Value and Habitats switched the voice off for the whole hub just by looking at the setting
-  // (a second argument to setting() saves it). Once on each device: the voice comes back, unless sounds are off too.
-  try {
-    if (setting('voiceFix') !== 1) {
-      if (setting('readAloud') === false && setting('sounds') !== false) setting('readAloud', undefined);
-      setting('voiceFix', 1);
-    }
-  } catch (e) {}
+  // May Ollie talk? Only an app's own Voice / Sound switch says no, saved as 'voice'. 'readAloud' is a different thing
+  // ("read each question out by itself", off unless ticked): it must never silence him (🔒 Kas, 24 Dec 2026).
+  function voiceOn() { return setting('voice') !== false; }
 
   /* ---------- Read aloud (Pre-baked Warm British MP3 sprite packs + en-GB Speech fallback) ---------- */
   var chosenVoice = null;
@@ -1478,6 +1473,7 @@
     readyVoicePacks: readyVoicePacks,
     lookupVoiceClip: lookupVoiceClip,
     hasVoiceClip: hasVoiceClip,
+    voiceOn: voiceOn,
     speakThen: speakThen,
     PHRASES: PHRASES,
     pickPhrase: pickPhrase,

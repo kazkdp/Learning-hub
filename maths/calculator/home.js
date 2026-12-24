@@ -41,7 +41,7 @@
 
   /* ---------- the top bar ---------- */
   function soundBtn() { const on = S.soundsOn() || S.voiceOn(), b = $('soundBtn'); b.innerHTML = '<span class="ico" aria-hidden="true">' + (on ? '🔔' : '🔕') + '</span><span class="tool-text">' + (on ? 'Sound on' : 'Sound off') + '</span>'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
-  $('soundBtn').addEventListener('click', () => { const on = !(S.soundsOn() || S.voiceOn()); S.setting('sounds', on); S.setting('readAloud', on); if (!on && window.Kit && Kit.stopSpeaking) Kit.stopSpeaking(); soundBtn(); });
+  $('soundBtn').addEventListener('click', () => { const on = !(S.soundsOn() || S.voiceOn()); S.setting('sounds', on); S.setting('voice', on); if (!on && window.Kit && Kit.stopSpeaking) Kit.stopSpeaking(); soundBtn(); });
   const dock = $('grownupsDock');
   $('grownupsBtn').addEventListener('click', (e) => { e.stopPropagation(); $('grownupsBtn').setAttribute('aria-expanded', dock.classList.toggle('open') ? 'true' : 'false'); });
   document.addEventListener('click', (e) => { if (!dock.contains(e.target)) dock.classList.remove('open'); });
