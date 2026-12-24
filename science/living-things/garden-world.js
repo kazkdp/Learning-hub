@@ -1,7 +1,8 @@
 // One camera plane for the paper, its moving layers and every touch target.
 const GardenWorld = (() => {
   'use strict';
-  const local = new Set(['garden','graze','peck','cane','lawn','pond','bed','close','walk','step','snail','blade','bite','bean','can','shoot','three']);
+  const local = new Set(['mallow','stem','shore','tree','pool','beach','coast','lilies','bud','opening','bloom','tiny','pod','ripe','split','bee','heart','blossom','apple','core','buds','young','pip','up','down','wing','perch','bill',
+    'garden','graze','peck','cane','lawn','pond','bed','close','walk','step','snail','blade','bite','bean','can','shoot','three']);
   const art = id => 'living-things/art/' + (local.has(id) ? 'world/' : '') + id + '.webp';
   const img = id => `<img draggable="false" src="${art(id)}" alt="">`;
   const pos = (x,y,w,h) => `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
@@ -207,9 +208,11 @@ const GardenWorld = (() => {
     } else if(gift && !gift.classList.contains('replacement')) {
       const a=gift.getBoundingClientRect(), z=b.getBoundingClientRect();
       const eat=b.classList.contains('visitor');
+      const beak=b.dataset.part==='beak';
+      const bean=b.dataset.part==='pod';
       gift.style.transition='translate .64s ease, scale .64s ease';
-      gift.style.translate=`${z.left+z.width*(eat ? .01 : .5)-a.left-a.width/2}px ${z.top+z.height*(eat ? .96 : .5)-a.top-a.height/2}px`;
-      gift.style.scale=eat?'.38':'.8';
+      gift.style.translate=`${z.left+z.width*(eat ? .01 : beak ? .28 : bean ? .69 : .5)-a.left-a.width/2}px ${z.top+z.height*(eat ? .96 : .5)-a.top-a.height/2}px`;
+      gift.style.scale=eat||beak||bean?'.38':'.8';
       gift.style.pointerEvents='none';
     }
     host.querySelector('.vista:last-child').classList.add('solved');
@@ -285,19 +288,22 @@ const GardenWorld = (() => {
       case 9:return ['after','What grew after the first two leaves?','Find the leaf with three parts.','new',row([4,0,2],[4,0,2]),'One more leaf grew.'];
     }
   }
+  const journeys=gardenJourneys({scene,garden,piece,pos,img});
+  const stories={...journeys.stories,2:animals,4:growing};
+  const turns={...journeys.turns,2:animalsTurn,4:sequenceTurn};
   function question(plan,count,all) {
     const i=count%10;
-    const [kind,line,hint,target,s,answer]=plan.stage===2?animalsTurn(i,all):sequenceTurn(i);
-    const labels={...facts};
+    const [kind,line,hint,target,s,answer,result,sequence]=turns[plan.stage](i,all);
+    const labels={...facts,...journeys.labels};
     if(plan.stage===4) {
       growth.forEach((id,k)=>{if(!labels[id]||s.body.includes('moment')) labels[id]=times[k]+'.';});
     }
     const yes=answer||labels[target];
-    const order=kind==='order' ? [
+    const order=sequence || (kind==='order' ? [
       ['shoot','What came next?','Find the shoot.'],
       ['pair','Finish with the open leaves.','Choose the two leaves.']
-    ] : null;
-    return {plan,kind:'field',garden:true,order,id:'garden-'+kind+'-'+i,line,hint,labels,target,yes,shown:yes,model:hint,html:view(s)};
+    ] : null);
+    return {plan,kind:'field',task:kind,garden:true,order,done:result?view(result):null,id:'garden-'+kind+'-'+i,line,hint,labels,target,yes,shown:yes,model:hint,html:view(s)};
   }
   function enter(stage,previous) {
     if(!previous || Feel.calm()) return;
@@ -308,5 +314,5 @@ const GardenWorld = (() => {
     previous.animate([{opacity:1},{opacity:0}],{duration:420,fill:'forwards'})
       .finished.then(()=>previous.remove(),()=>previous.remove());
   }
-  return {cover:()=>view(garden()),enter,story:(n,all)=>n===2?animals(all):growing(),paint,question,finish,bind};
+  return {cover:()=>view(garden()),enter,story:(n,all)=>stories[n](all),paint,question,finish,bind};
 })();

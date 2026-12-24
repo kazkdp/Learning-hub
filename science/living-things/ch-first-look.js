@@ -12,7 +12,7 @@ const FirstLook = (() => {
     ]
   }, {
     id: 'garden-animals', band: 'eyfs', name: 'Animals in the garden',
-    line: 'Three animal portraits', skill: 'Recognising animals',
+    line: 'Find the animals in the garden.', skill: 'Recognising animals',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
       { note: 'Recognise an animal beside a plant part' },
@@ -33,18 +33,18 @@ const FirstLook = (() => {
     line: 'Two visits to one plant', skill: 'Comparing plant growth',
     branch: 'aet-learn', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Identify the extra leaf' },
-      { note: 'Match old leaves before finding a new leaf' },
-      { note: 'Compare observations with and without new growth' }
+      { note: 'Watch the root and shoot grow' },
+      { note: 'Find the new leaf above the first pair' },
+      { note: 'Order the changes in a growing plant' }
     ]
   }, {
-    id: 'apple-branch', band: 'eyfs', name: 'One apple branch through the seasons',
-    line: 'Four visits to an apple tree', skill: 'Seasonal changes in an apple tree',
+    id: 'apple-branch', band: 'eyfs', name: 'From flower to seed',
+    line: 'Discover the seeds inside.', skill: 'Flowers, fruit and seeds',
     branch: 'aet-flex', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Recognise blossom and buds' },
-      { note: 'Order the small and larger apple' },
-      { note: 'Compare spring and summer on another branch' }
+      { note: 'Follow a flower as a pod grows' },
+      { note: 'Discover seeds inside a pod' },
+      { note: 'Compare bean seeds and apple pips' }
     ]
   }, {
     id: 'pond-shore', band: 'eyfs', name: 'Our pond and the shore',
@@ -52,68 +52,10 @@ const FirstLook = (() => {
     branch: 'aet-flex', noJump: true, gateNeed: 9,
     steps: [
       { note: 'Locate water in each place' },
-      { note: 'Match fresh and salty samples' },
-      { note: 'Compare new views using the sample records' }
+      { note: 'Match the frog and crab to their homes' },
+      { note: 'Compare still water and waves' }
     ]
   }];
 
-  // Hit areas follow the actual paintings, as percentages of a single frame.
-  // Each tuple describes the centre and the outline width and height.
-  const plates = {
-    pot: { name: 'Potted nasturtium', leaf: [24,35,44,63], flower: [72,33,47,64] },
-    red: { name: 'Maple and tulip', tile: [0,0], colour: 'red', leaf: [28,47,48,55], flower: [75,51,42,46] },
-    yellow: { name: 'Birch and primrose', tile: [1,0], colour: 'yellow', leaf: [25,48,42,60], flower: [72,52,48,47] },
-    purple: { name: 'Beech and mallow', tile: [2,0], colour: 'purple', leaf: [24,45,41,60], flower: [72,51,52,52] },
-    second: { name: 'Another nasturtium', tile: [0,1], leaf: [74,35,47,48], flower: [27,36,49,49] },
-    primrose: { name: 'Primrose', tile: [1,1], leaf: [24,37,38,53], flower: [69,36,50,49] },
-    apple: { name: 'Apple blossom', tile: [2,1], leaf: [77,37,39,51], flower: [30,36,52,52] }
-  };
-
-  function plantPrompt(kind, target, count) {
-    const leaf = target === 'leaf';
-    const line = kind === 'branch' ? `Where is the ${target} on this branch?` :
-      count % 3 === 2 ? `Select the ${target}.` : `Which one is the ${target}?`;
-    const hint = leaf ? 'Find the leaf with veins.' : 'Find the flower with petals.';
-    const yes = leaf ? 'Yes! A leaf.' : kind === 'branch' ? 'Yes! This is blossom.' : 'Yes! A flower.';
-    return {line, hint, yes, shown: `Here is the ${target}.`};
-  }
-
-  function choose(plan, job) {
-    const { recent, seen } = job;
-    const last = recent.at(-1);
-    const count = job.answered;
-    const step = plan.step;
-    const opposite = part => part === 'leaf' ? 'flower' : 'leaf';
-    const random = list => list[Math.floor(Math.random() * list.length)];
-    const opening = count < 2;
-    const bench = ['red','yellow','purple'];
-    // First distinguish the parts on whole plants. Occasionally remove colour as a
-    // shortcut later, with a leaf and a flower of the same hue. Never ask its name.
-    const compare = step === 2 && count >= 5 && count % 4 === 1;
-    const pool = compare ? bench : step === 0 ? ['pot','second','primrose'] :
-      step === 1 ? ['second','primrose'] : ['apple','primrose','second'];
-    const familiar = pool.filter(id => seen.includes(id));
-    const fresh = pool.filter(id => !seen.includes(id));
-    const candidates = !compare && last?.met && familiar.some(id => id !== last.id) ? familiar : fresh.length ? fresh : pool;
-    const leastUsed = candidates.filter(id => !recent.slice(-2).some(r => r.id === id));
-    const others = candidates.filter(id => id !== last?.id);
-    const id = opening ? 'pot' : random(leastUsed.length ? leastUsed : others.length ? others : candidates);
-    const plate = plates[id];
-    const kind = plate.colour ? 'bench' : id === 'apple' ? 'branch' : 'plant';
-    // Avoid predictable alternation. Never ask the same thing twice on the
-    // same pair. Each ten-turn block has five answers on each side.
-    const streak = recent.length >= 2 && recent.at(-2).target === last.target;
-    const target = opening ? (count ? 'leaf' : 'flower') :
-      streak || last?.id === id ? opposite(last.target) : random(['leaf','flower']);
-    const n = count % 10;
-    const block = n ? recent.slice(-n) : [];
-    const left = block.filter(r => r.left).length;
-    const wantLeft = Math.random() < (5-left)/(10-n);
-    const flip = opening ? false : (plate[target][0] < 50) !== wantLeft;
-    const {line,hint,yes,shown} = plantPrompt(kind,target,count);
-    return { id, kind, target, flip, line, hint, yes, shown, plan,
-      left: (plate[target][0] < 50) !== flip, met: !seen.includes(id) };
-  }
-
-  return { title: 'First look', STAGES, plates, choose };
+  return {title:'First look', STAGES};
 })();

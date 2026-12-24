@@ -16,9 +16,7 @@
   const again = demo.againButton($('again'), replay);
   again.id='watchAgain';
   $('again').insertAdjacentHTML('beforeend','<label for="watchAgain">Show me again</label>');
-  const blank = () => ({
-    activities: {}, answered: 0, recent: [], seen: ['pot'], observed: [], oak: false, bud: false
-  });
+  const blank = () => ({activities:{}});
   let job = blank();
   const stages = here && program.open(here);
   const ladder = here && Ladder.create({
@@ -30,15 +28,12 @@
       load: d => {
         if (yearOne) { job.activities = d.fieldWork || {}; return; }
         if (!d.firstLook) return;
-        const { prints = [], ...saved } = d.firstLook;
-        job = { ...blank(), ...saved };
-        // A completed impression in the original stage also meant the part had been explored.
-        job.observed = [...new Set([...job.observed, ...prints])];
+        job = {...blank(), ...d.firstLook};
       }
     }
   });
   let phase = '', generation = 0, timer, cleanup, current, voiceToken = 0;
-  let replayModel, demoPart, advance, positionCue = false, replayAfter, timerFn, remaining, dueAt;
+  let replayModel, advance, positionCue = false, replayAfter, timerFn, remaining, dueAt;
   const voiceOn = () => Kit.setting('voice') !== false;
   const speak = words => {
     if (voiceOn()) Kit.speak(words);
@@ -109,9 +104,7 @@
   function cover() {
     if (!program.next()) return card('Living Things', 'A grown-up can choose a topic.');
     screen('cover', 'Living Things');
-    const el = frame('pot');
-    el.setAttribute('role','img');
-    el.setAttribute('aria-label','A nasturtium with a round leaf and an orange flower.');
+    stage.innerHTML=GardenWorld.cover();
     key('Carry on', () => {
       const to = program.next();
       if (to) open(to.ch);
@@ -122,200 +115,26 @@
   function startCard() {
     screen('cover', stages[ladder.stage-1].name);
     if (yearOne) stage.innerHTML = YearOne.cover(stages[ladder.stage-1].ref);
-    else if (ladder.stage === 1) frame('pot');
-    else stage.innerHTML = front(ladder.stage);
+    else stage.innerHTML=GardenWorld.cover();
     key('Start', () => {
       program.arrive(here);
       next();
     });
   }
 
-  // Background position selects a single square cut from the 3 by 2 specimen sheet.
-  function frame(id, flip = false) {
-    const plate = FirstLook.plates[id];
-    const el = document.createElement('div');
-    el.className = 'frame' + (flip ? ' flip' : '');
-    el.dataset.plate = id;
-    if (plate.tile) {
-      el.classList.add('specimens');
-      el.style.backgroundPosition = `${plate.tile[0] * 50}% ${plate.tile[1] * 100}%`;
-    }
-    stage.append(el);
-    return el;
-  }
-  function targets(el, callback, training = false) {
-    const plate = FirstLook.plates[el.dataset.plate];
-    const flip = el.classList.contains('flip');
-    const nodes = {};
-    const order = ['leaf','flower'].sort((a,b) => (plate[a][0] - plate[b][0]) * (flip ? -1 : 1));
-    order.forEach((part,index) => {
-      const [x,y,w,h] = plate[part];
-      const b = document.createElement('button');
-      b.className = 'hit';
-      b.dataset.part = part;
-      const detail = part === 'leaf' ? 'lines spreading across one surface' : 'shapes around a centre';
-      b.setAttribute('aria-label', training ? part : (index ? 'Right, ' : 'Left, ') + detail);
-      Object.assign(b.style, { left: (x-w/2)+'%', top: (y-h/2)+'%', width:w+'%', height:h+'%' });
-      if (!plate.tile) b.innerHTML = `<span class="${part}-stalk"></span>`;
-      b.onclick = () => callback(part);
-      el.append(b);
-      nodes[part] = b;
-    });
-    return nodes;
-  }
-
-  // The enlarged image uses the same coordinates as the source, including after a resize.
-  function lens(el, part, x, y) {
-    let glass = el.querySelector('.lens');
-    if (!glass) {
-      glass = document.createElement('span');
-      el.append(glass);
-    }
-    const [cx,cy] = FirstLook.plates.pot[part];
-    x = Math.max(21,Math.min(79,x ?? cx));
-    y = Math.max(29,Math.min(53,y ?? cy));
-    glass.className = 'lens ' + part;
-    glass.style.left = x + '%';
-    glass.style.top = y + '%';
-    const zoom = 2.15, size = el.clientWidth * zoom;
-    glass.style.backgroundSize = size + 'px auto';
-    glass.style.backgroundPosition = `${glass.clientWidth/2 - size*x/100}px ${glass.clientHeight/2 - el.clientHeight*zoom*y/100}px`;
-    glass.dataset.x = x;
-    glass.dataset.y = y;
-    glass.dataset.part = part;
-  }
-
-  // Only exploration uses the lens. A science question has two stationary choices.
-  function inspect(wanted) {
-    const line = wanted === 'flower' ? 'Tap the flower.' : 'Now select the leaf.';
-    screen('inspect', line);
-    const el = frame('pot');
-    again.hidden = false;
-    demoPart = wanted;
-    replayAfter = () => inspect(wanted);
-    let met = false, held = null;
-    function inspectPart(part, x, y) {
-      cancel();
-      if (part !== wanted) {
-        el.querySelector('.lens')?.remove();
-        actions.replaceChildren();
-        met = false;
-        setLine(`That’s the ${part}. ${line}`);
-        return;
-      }
-      lens(el, part, x, y);
-      const message = part === 'leaf' ? 'This leaf has veins.' : 'This flower has petals.';
-      setLine(message);
-      if (met) return;
-      met = true;
-      if (!job.observed.includes(part)) job.observed.push(part);
-      ladder.save();
-      key('Next', next);
-    }
-    el.classList.add('inspect');
-    targets(el, part => inspectPart(part), true);
-    const observer = new ResizeObserver(() => {
-      const g = el.querySelector('.lens')?.dataset;
-      if (g) lens(el, g.part, +g.x, +g.y);
-    });
-    observer.observe(el);
-    cleanup = () => observer.disconnect();
-    el.onpointerdown = e => {
-      if (!e.isPrimary || !e.target.closest('.lens,.hit')) return;
-      const handle = e.target.closest('.lens,.hit');
-      handle.setPointerCapture(e.pointerId);
-      held = { id: e.pointerId, x: e.clientX, y: e.clientY, handle };
-    };
-    function track(e, commit) {
-      if (held?.id !== e.pointerId) return;
-      if (!held.dragging && Math.hypot(e.clientX-held.x, e.clientY-held.y)<7) return;
-      held.dragging = true;
-
-      const rect = el.getBoundingClientRect();
-      const x = (e.clientX-rect.left)/rect.width*100, y = (e.clientY-rect.top)/rect.height*100;
-      const part = x < 48 ? 'leaf' : 'flower';
-      if (!commit) lens(el, part, x, y);
-      else if (x >= 0 && x <= 100 && y >= 0 && y <= 72) inspectPart(part,x,y);
-      else restoreLens();
-    }
-    el.onpointermove = e => track(e,false);
-    el.onpointerup = e => {
-      track(e,true);
-      if (held?.dragging) swallowDragClick(held.handle);
-      held = null;
-    };
-    function restoreLens() {
-      if (met) lens(el, wanted);
-      else el.querySelector('.lens')?.remove();
-    }
-    el.onpointercancel = () => { restoreLens(); held = null; };
-    speak(line);
-    after(12000, () => {
-      el.classList.add('look');
-      speak(line);
-    });
-  }
-  function oak(done) {
-    screen('oak','Turn the leaf over.');
-    stage.innerHTML = `<div class="mat"><button class="oak" aria-label="Turn the leaf over">${GardenArt.oak()}</button></div>`;
-    const leaf = stage.querySelector('.oak');
-    const turn = key('Turn over', flip);
-    let finished = false;
-    function flip() {
-      const back = leaf.classList.toggle('flipped');
-      leaf.setAttribute('aria-pressed', String(back));
-      turn.textContent = back ? 'Turn back' : 'Turn over';
-      setLine(back ? 'It is the same leaf.' : 'Here is the top again.');
-      if (!finished) {
-        finished = true;
-        job.oak = true;
-        ladder.save();
-        key('Next', done);
-      }
-    }
-    leaf.onclick = flip;
-    speak($('line').textContent);
-  }
-  function bud(done) {
-    const days = ['This is a bud. Choose Next day.', 'The petals are opening.',
-      'The flower opened over several days.'];
-    screen('bud',days[0]);
-    stage.innerHTML = `<div class="mat" data-day="0">${GardenArt.tulip()}<span class="date">Day 1</span></div>`;
-    let day = 0;
-    const tab = key('Next day', () => {
-      day = (day+1)%3;
-      stage.firstChild.dataset.day = day;
-      stage.querySelector('.date').textContent = 'Day ' + (day+1);
-      tab.textContent = day === 2 ? 'See again' : 'Next day';
-      setLine(days[day]);
-      if (day === 2 && actions.children.length === 1) {
-        job.bud = true;
-        ladder.save();
-        key('Next', done);
-      }
-    });
-    speak(days[0]);
-  }
-
-  // First look shares a ladder, but partial practical work belongs to one stable stage ID.
   const smallKey = 'living-things:small-visitors';
   const small = () => Kit.setting(smallKey) !== false;
   function record(n) {
     const id=stages[n-1].id;
     return job.activities[id] ||= {count:0,steps:[0,0,0],met:[],positions:[]};
   }
-  function front(n) {
-    if(n===2 || n===4) return GardenWorld.cover();
-    if(n===3) return FieldArt.bird('beak');
-    if(n===5) return FieldArt.tile(FieldArt.branch(1),'single');
-    return Fieldwork.sites(0,1);
-  }
-  const gardenStage=n=>here==='first-look' && (n===2 || n===4);
+  const gardenStage=()=>here==='first-look';
   const gardenMode=n=>n===2 && !small()?'quiet':'full';
   function gardenStory(plan, complete) {
     screen('watch');
     const beats=GardenWorld.story(plan.stage,small());
     const mode=gardenMode(plan.stage);
+    if(plan.stage!==ladder.stage) $('stageLine').textContent='Practice · '+stages[plan.stage-1].name;
     $('hear').hidden=true;
     let index=0;
     function playBeat() {
@@ -369,9 +188,8 @@
     }
   }
   function fieldDemo(n,plan,go,scene) {
-    const first=scene||(yearOne ? YearOne.demo(stages[n-1].ref) : Fieldwork.demo(n,small()));
+    const first=scene||YearOne.demo(stages[n-1].ref);
     const items=[first];
-    if(!yearOne && n===3 && !scene) items.push(Fieldwork.fit('beak',[]));
     screen('demo');
     const token=generation;
     let target;
@@ -402,7 +220,7 @@
   }
   function teachField(plan) {
     const n=plan.stage, state=record(n);
-    const {scenes,question}=yearOne ? YearOne.lesson(stages[n-1].ref,plan,state) : Fieldwork.lesson(plan,state,small());
+    const {scenes,question}=YearOne.lesson(stages[n-1].ref,plan,state);
     let i=0;
     function show() {
       if(i>=scenes.length) return ask(question);
@@ -481,10 +299,10 @@
     const box=card(stages[plan.stage-1].name,stages[plan.stage-1].line,
       plan.card==='again'?'Let’s watch it again':'✨ New kind of puzzle!');
     const note=document.createElement('p');
-    note.textContent=yearOne ? 'Watch me do the first one.' : ladder.label().split(':')[0]+'. Watch me do the first one.';
+    note.textContent='Watch me do the first one.';
     box.append(note);
     speak('Here’s a new puzzle.');
-    after(2000,()=>!yearOne && plan.stage===1?demonstrate(plan):fieldDemo(plan.stage,plan,next));
+    after(2000,()=>fieldDemo(plan.stage,plan,next));
   }
 
 
@@ -495,8 +313,7 @@
     demo.run({
       again:true,parts:2,
       set(){
-        if (q.kind==='field') stage.innerHTML=q.html;
-        else targets(frame(q.id,q.flip),()=>{});
+        stage.innerHTML=q.html;
       },
       async act(hand) {
         const b=stage.querySelector('[data-part="'+q.target+'"]');
@@ -518,45 +335,11 @@
     if (phase === 'question') {
       current.support = 'assisted';
       guard.noteHint();
+      return modelAnswer(current);
     }
-    const n = phase === 'question' ? current.plan.stage : phase === 'inspect' ? 1 : ladder.stage;
-    if (phase==='question') return modelAnswer(current);
-    if (gardenStage(n)) return gardenStory({stage:n},next);
-    if (yearOne || n > 1) return fieldDemo(n,null,again.hidden ? next : replayAfter,replayModel);
-    if (again.hidden) return demonstrate(null, next);
-    demonstrate(null, replayAfter, demoPart);
+    if (gardenStage()) return gardenStory({stage:ladder.stage},next);
+    fieldDemo(ladder.stage,null,again.hidden ? next : replayAfter,replayModel);
   }
-  function demonstrate(plan, resumeLesson, part = 'flower') {
-    const other = part === 'flower' ? 'leaf' : 'flower';
-    const repeat = !plan || plan.card === 'again';
-    let board, parts;
-    screen('demo');
-    const token = generation;
-    demo.run({
-      again: repeat, parts: 3,
-      set() {
-        board = frame('pot');
-        parts = targets(board, () => {}, true);
-        setLine('A plant with a leaf and a flower.', false);
-      },
-      async act(hand) {
-        const tell = async words => { setLine(words,false); await hand.tell(words); hand.bead(); };
-        await hand.go(parts[other], { low: .52 });
-        await tell(`I can see a ${other}.`);
-        await tell(`I tap the ${part} to look closer.`);
-        await hand.tap(parts[part], { low: .5 });
-        lens(board,part);
-        await tell(part === 'flower' ? 'I can see its petals.' : 'I can see its veins.');
-      },
-      yours() {
-        if (token !== generation) return;
-        if (plan) ladder.shown(plan);
-        if (resumeLesson) resumeLesson();
-        else inspect('flower');
-      }
-    });
-  }
-
   // Pointer capture keeps a fast drag on its piece even if the first move
   // is already beyond the edge. The release must not also count as a tap.
   function swallowDragClick(node) {
@@ -565,50 +348,24 @@
     setTimeout(() => node.removeEventListener('click',swallow,true),0);
   }
 
-  function introduce(q) {
-    const message = q.id === 'apple' ? 'The flowers on this tree are called blossom.' :
-      q.kind === 'bench' ? 'Here are a leaf and a flower.' : 'This plant has a leaf and a flower.';
-    screen('meet',message);
-    const el = frame(q.id, q.flip);
-    const labels = targets(el, describe, true);
-    function describe(part) {
-      for (const node of Object.values(labels)) node.classList.remove('examined');
-      labels[part].classList.add('examined');
-      setLine(`This is a ${part}.`);
-    }
-    speak(message);
-    key('Next', () => {
-      job.seen.push(q.id);
-      ladder.save();
-      ask(q);
-    });
-  }
-
   function ask(q, returning = false) {
     const previous=q.garden && stage.querySelector('.grove .vista:last-child');
     screen('question', q.line);
     current = q;
-    const field=q.kind==='field';
-    let el,nodes;
-    if(field) {
-      stage.innerHTML=q.html;
-      el=stage.firstElementChild;
-      nodes={};
-      for(const node of el.querySelectorAll('[data-part]')) {
-        const part=node.dataset.part;
-        nodes[part]=node;
-        node.onclick=()=>answer(part);
-        if(!node.hasAttribute('aria-label')) {
-          const neutral={young:'June',large:'August',blossom:'April',bud:'March',three:'Three leaves',two:'Two leaves',
-            fish:'Fins and a tail',rabbit:'Two long ears',robin:'Feathers and a beak',ladybird:'Spotted back',
-            snail:'Spiral shell',earthworm:'Long ringed body',butterfly:'Patterned wings',leaf:'A blade with veins',
-            stone:'Smooth grey object',beak:'Pointed bill',wing:'Folded feathers',feet:'Toes'};
-          node.setAttribute('aria-label',neutral[part]||part);
-        }
+    stage.innerHTML=q.html;
+    const el=stage.firstElementChild;
+    const nodes={};
+    for(const node of el.querySelectorAll('[data-part]')) {
+      const part=node.dataset.part;
+      nodes[part]=node;
+      node.onclick=()=>answer(part);
+      if(!node.hasAttribute('aria-label')) {
+        const neutral={three:'Three leaves',two:'Two leaves',fish:'Fins and a tail',rabbit:'Two long ears',
+          robin:'Feathers and a beak',ladybird:'Spotted back',snail:'Spiral shell',earthworm:'Long ringed body',
+          butterfly:'Patterned wings',leaf:'A blade with veins',stone:'Smooth grey object',beak:'Pointed bill',
+          wing:'Folded feathers',feet:'Toes'};
+        node.setAttribute('aria-label',neutral[part]||part);
       }
-    } else {
-      el=frame(q.id,q.flip);
-      nodes=targets(el,part=>answer(part));
     }
     if(q.garden) {
       GardenWorld.bind(stage);
@@ -622,7 +379,6 @@
       nodes[part].classList.add('picked');
     }
     again.hidden = false;
-    demoPart = q.target;
     replayAfter = () => ask(q,true);
     if (!returning) {
       guard.startItem();
@@ -655,7 +411,7 @@
         firstAvailable?.focus({preventScroll:true});
       });
       const token = ++voiceToken;
-      const first = field ? q.labels[part] : part === 'leaf' ? 'This is a leaf.' : 'This is a flower.';
+      const first = q.labels[part];
       setLine(first+' '+q.line,false);
       if (voiceOn()) Kit.speakThen(first, 3200).then(() => {
         if (token === voiceToken && phase === 'question') speak(q.hint);
@@ -664,7 +420,7 @@
     }
     function answer(part) {
       if (phase !== 'question' || nodes[part].disabled || adults.open) return;
-      const slot = field ? Object.keys(nodes).indexOf(part) : (part === q.target) === q.left ? 'left' : 'right';
+      const slot = Object.keys(nodes).indexOf(part);
       if (!guard.checkTap(slot).allow) return;
       if (part===q.target && q.order?.length) {
         cancel();
@@ -706,7 +462,11 @@
       if(q.garden) GardenWorld.finish(stage,right);
       if(q.done) {
         if(yearOne) Workshop.assemble(stage,right,q.done);
-        else stage.innerHTML=q.done;
+        else {
+          const last=stage.querySelector('.vista:last-child');
+          stage.innerHTML=q.done;
+          GardenWorld.enter(stage,last);
+        }
         stage.firstElementChild.classList.add('fitted');
         Feel.snap();
       }
@@ -716,8 +476,8 @@
       const st = stages[q.plan.stage-1];
       const meta = { stageId: st.id, branch: st.branch, band: st.band, step: q.plan.step,
         ms: g.ms, impulsive:g.impulsive, hints:g.hints,
-        support: shown ? 'assisted' : q.support, prompt:q.line + ' · ' + (field ? st.name : FirstLook.plates[q.id].name) };
-      const skill = field ? (q.skill || st.skill) : q.target === 'leaf' ? 'Finding leaves' : 'Finding flowers';
+        support: shown ? 'assisted' : q.support, prompt:q.line + ' · ' + st.name };
+      const skill = q.skill || st.skill;
       const id = [st.id,q.id,q.target].join('/');
       if (clean) Stars.win(skill,id,meta);
       else Stars.miss(skill,id,meta);
@@ -725,17 +485,13 @@
         const state=record(q.plan.stage);
         state.gardenCount=(state.gardenCount||0)+1;
       }
-      if (!g.impulsive && field) {
+      if (!g.impulsive) {
         const state=record(q.plan.stage);
         delete state.pending;
         state.count++;
         state.steps[q.plan.step]++;
         state.last=q.target;
         state.positions=[...state.positions.slice(-8),Object.keys(nodes).indexOf(q.target)];
-      } else if (!g.impulsive) {
-        job.answered++;
-        job.recent.push({id:q.id,target:q.target,left:q.left,met:q.met});
-        job.recent = job.recent.slice(-9);
       }
       ladder.result(q.plan,clean,meta);
       const words = shown ? q.shown : q.yes;
@@ -796,16 +552,12 @@
   function next() {
     if (blocked()) return open('');
     if (ladder.sitting() >= ladder.RULES.sitting) return end(false);
-    if (!yearOne && ladder.stage===1 && ladder.state.seen.includes(1)) {
-      if (!job.observed.includes('flower')) return inspect('flower');
-      if (!job.observed.includes('leaf')) return inspect('leaf');
-    }
     let plan = ladder.next();
     // Consume the paired review request without opening a skipped stage.
     if(plan.card==='review' && !ladder.state.seen.includes(plan.stage)) plan=ladder.next();
     if (plan.card === 'end' || plan.card === 'expert') return end(plan.card === 'expert');
     if (plan.card) {
-      if(gardenStage(plan.stage)) return gardenLesson(plan);
+      if(gardenStage()) return gardenLesson(plan);
       return startDemo(plan);
     }
     // A parent can start at any stage. Never test earlier material skipped by that choice.
@@ -813,16 +565,8 @@
     if((plan.review || plan.warm) && (!ladder.state.seen.includes(plan.stage) || copying)) {
       plan={stage:ladder.stage,step:ladder.step,warm:true};
     }
-    if(gardenStage(plan.stage)) return gardenLesson(plan);
-    if(yearOne || plan.stage>1) return teachField(plan);
-    function play() {
-      const q = FirstLook.choose(plan,job);
-      if (q.met) introduce(q);
-      else ask(q);
-    }
-    if (ladder.stage===1 && job.answered >= 2 && !job.oak) return oak(play);
-    if (ladder.stage===1 && job.answered >= 4 && !job.bud) return bud(play);
-    play();
+    if(gardenStage()) return gardenLesson(plan);
+    return teachField(plan);
   }
 
   function soundLabels() {
@@ -899,13 +643,6 @@
       $('reset').textContent = 'Start this topic again';
       $('easier').disabled = ladder.step === 0;
       $('harder').disabled = ladder.step === ladder.topStep(ladder.stage);
-      const looks = $('lookAgain');
-      looks.replaceChildren();
-      // Optional activities interrupt neither a scored turn nor the current sitting.
-      if (phase === 'cover' && ladder.stage===1 && (job.oak || job.bud)) {
-        if (job.oak) key('Turn a leaf', () => { adults.close(); oak(startCard); }, looks, false);
-        if (job.bud) key('Open a flower', () => { adults.close(); bud(startCard); }, looks, false);
-      }
     }
     adults.showModal();
   }
@@ -944,8 +681,7 @@
     else if (!again.hidden) replay();
     else {
       demo.stop();
-      if(!yearOne && ladder.stage===1) demonstrate(null,next);
-      else if(gardenStage(ladder.stage)) gardenStory({stage:ladder.stage},next);
+      if(gardenStage()) gardenStory({stage:ladder.stage},next);
       else fieldDemo(ladder.stage,null,next);
     }
   };
