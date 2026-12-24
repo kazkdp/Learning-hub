@@ -22,6 +22,7 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - Wobbleton · Year 1 · Strange and funny
 - Ben and the Snowy Kitchen · Year 1 · Mysteries · Ben
 - The Longest Marble Run in the World · Year 2 · Strange and funny
+- The Thing in Locker Nineteen · Year 4 · Strange and funny
 
 ## Kas's ideas
 
@@ -29,7 +30,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 - Spin! · Reception · Strange and funny
 - How a Lift Knows Where to Stop · Year 3 · The real world
-- The Thing in Locker Nineteen · Year 4 · Strange and funny
 - The Locked Room · Year 5 · Mysteries · Idris
 - The Baker Who Raised a City · Year 6 · Strange and funny
 - Pip and the Jam Feet · Reception · Everyday stories · Pip
