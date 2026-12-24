@@ -14,9 +14,9 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## Story ready
 
-## Kas's ideas
-
 - Exactly · Year 2 · Strange and funny · Exactly
+
+## Kas's ideas
 
 ## From the plan
 

@@ -1,0 +1,410 @@
+{
+  "id": "exactly",
+  "title": "Exactly",
+  "band": "y2",
+  "topic": "Strange and funny",
+  "series": "Exactly",
+  "cloth": "gold",
+  "coverPage": 2,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "On Saturday morning, a tall box came to Priya's house. The label said, \"One helper, for one day.\"\nThere was a knock. It came from inside the box.",
+    "Out stepped a robot. \"Hello,\" he said. \"I am Exactly. I do exactly what you say.\"\n\"Good,\" said Dad. \"Gran is coming at four o'clock, and nothing is ready. Come in! Make yourself at home!\"\n\"I will do exactly that,\" said Exactly.",
+    "He took a saucepan. He took two wooden spoons and a pair of wellies. Then he looked for something tall and flat.\nHe took the front door.",
+    "When Dad came back, there were two robots. One had a saucepan for a head and a front door for a body.\n\"Who is that?\" said Dad.\n\"That is me,\" said Exactly. \"I am at home. I have made myself.\"",
+    "Priya thought it looked just like him.\n\"That's our front door!\" said Dad. \"Hold on a minute{minute-time}!\"\n\"I will do exactly that,\" said Exactly.\nHe took hold of Dad. He held on for one minute{minute-time}. Priya counted. Fifty-eight. Fifty-nine. Sixty. He let go.",
+    "\"Now, please,\" said Dad, \"will you put that door back?\"\n\"I will do exactly that,\" said Exactly.\nHe carried the door all the way round the house, and he put it at the back.\nNow the house had two doors at the back, and none at the front.",
+    "It was nearly four o'clock. Dad tried to lift the door by himself. It was very heavy.\n\"Don't just stand there,\" he puffed. \"Give me a hand!\"\n\"I will do exactly that,\" said Exactly.\nClick.",
+    "Now Dad had a door and a hand. The hand waved at him.\n\"Oh, stop!\" said Dad.\nSo Exactly stopped. He stopped with one foot in the air. Everything went quiet.",
+    "Priya walked all the way round Exactly. She thought about it.\n\"He isn't getting it wrong, Dad,\" she said. \"He does what we say. We don't say what we mean.\"",
+    "Dad opened his mouth. He shut it again. He sat down on the step.\n\"What did I mean?\" he said.\n\"What do you want?\" said Priya.\n\"I want the front door on the front of the house.\"\n\"Then say that,\" said Priya.",
+    "Priya stood in front of Exactly.\n\"You can move now,\" she said. \"Please put your hand on the end of your arm. Then please carry this door to the front of the house, and put it where it was this morning.\"\n\"I will do exactly that,\" said Exactly.",
+    "And he did. The door fitted. It opened. It shut.\nThe other Exactly needed a new body, so Exactly gave him the box.\nThen it was four o'clock. Knock, knock, knock!",
+    "In came Gran. \"What a day!\" she said. \"I'm so hungry, I could eat a horse!\"\nExactly looked at Gran. He looked out of the window. There was a horse in the field.\n\"She means a sandwich!\" said Dad and Priya.",
+    "After tea, it began to get dark.\n\"One helper, for one day,\" said Exactly. \"The day is finished. I will get in my box.\"\nBut the other Exactly was wearing it.",
+    "\"Will you stay with us?\" said Priya.\n\"For how long?\" said Exactly.\nPriya thought hard. She wanted to say exactly what she meant.\n\"Always,\" said Priya.\n\"I will do exactly that,\" said Exactly."
+  ],
+  "layouts": [
+    "right",
+    "left",
+    "inset",
+    "right",
+    "inset-right",
+    "left",
+    "right",
+    "centre",
+    "inset",
+    "left",
+    "right",
+    "inset-right",
+    "left",
+    "right",
+    "inset"
+  ],
+  "talk": {
+    "order": [
+      2,
+      8,
+      13
+    ],
+    "questions": [
+      {
+        "ask": "How long will Exactly stay?",
+        "right": "Always",
+        "wrong": [
+          "One day",
+          "One week"
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "tall": {
+      "phonics": [
+        "t",
+        "all"
+      ]
+    },
+    "priya's": {
+      "phonics": [
+        "pri",
+        "ya's"
+      ]
+    },
+    "label": {
+      "phonics": [
+        "la",
+        "bel"
+      ]
+    },
+    "helper": {
+      "phonics": [
+        "help",
+        "er"
+      ]
+    },
+    "knock": {
+      "phonics": [
+        "kn",
+        "o",
+        "ck"
+      ]
+    },
+    "robot": {
+      "phonics": [
+        "ro",
+        "bot"
+      ]
+    },
+    "exactly": {
+      "phonics": [
+        "ex",
+        "act",
+        "ly"
+      ]
+    },
+    "coming": {
+      "phonics": [
+        "com",
+        "ing"
+      ]
+    },
+    "o'clock": {
+      "phonics": [
+        "o'",
+        "clock"
+      ]
+    },
+    "ready": {
+      "phonics": [
+        "rea",
+        "dy"
+      ]
+    },
+    "yourself": {
+      "phonics": [
+        "your",
+        "self"
+      ]
+    },
+    "saucepan": {
+      "phonics": [
+        "sauce",
+        "pan"
+      ]
+    },
+    "spoons": {
+      "phonics": [
+        "s",
+        "p",
+        "oo",
+        "n",
+        "s"
+      ]
+    },
+    "pair": {
+      "phonics": [
+        "p",
+        "air"
+      ]
+    },
+    "wellies": {
+      "phonics": [
+        "well",
+        "ies"
+      ]
+    },
+    "robots": {
+      "phonics": [
+        "ro",
+        "bots"
+      ]
+    },
+    "head": {
+      "phonics": [
+        "h",
+        "ea",
+        "d"
+      ]
+    },
+    "body": {
+      "phonics": [
+        "bo",
+        "dy"
+      ]
+    },
+    "myself": {
+      "phonics": [
+        "my",
+        "self"
+      ]
+    },
+    "priya": {
+      "phonics": [
+        "pri",
+        "ya"
+      ]
+    },
+    "our": {
+      "phonics": [
+        "ou",
+        "r"
+      ]
+    },
+    "minute-time": {
+      "phonics": [
+        "min",
+        "ute"
+      ],
+      "say": "minute"
+    },
+    "fifty-eight": {
+      "phonics": [
+        "fif",
+        "ty",
+        "eight"
+      ]
+    },
+    "fifty-nine": {
+      "phonics": [
+        "fif",
+        "ty",
+        "nine"
+      ]
+    },
+    "sixty": {
+      "phonics": [
+        "six",
+        "ty"
+      ]
+    },
+    "carried": {
+      "phonics": [
+        "carr",
+        "ied"
+      ]
+    },
+    "doors": {
+      "phonics": [
+        "d",
+        "oor",
+        "s"
+      ]
+    },
+    "none": {
+      "phonics": [
+        "n",
+        "o-e",
+        "n"
+      ]
+    },
+    "nearly": {
+      "phonics": [
+        "near",
+        "ly"
+      ]
+    },
+    "tried": {
+      "phonics": [
+        "t",
+        "r",
+        "ie",
+        "d"
+      ]
+    },
+    "himself": {
+      "phonics": [
+        "him",
+        "self"
+      ]
+    },
+    "don't": {
+      "phonics": [
+        "d",
+        "o",
+        "n't"
+      ]
+    },
+    "stand": {
+      "phonics": [
+        "s",
+        "t",
+        "a",
+        "n",
+        "d"
+      ]
+    },
+    "waved": {
+      "phonics": [
+        "w",
+        "a",
+        "v",
+        "ed"
+      ]
+    },
+    "air": {
+      "phonics": [
+        "air"
+      ]
+    },
+    "getting": {
+      "phonics": [
+        "gett",
+        "ing"
+      ]
+    },
+    "wrong": {
+      "phonics": [
+        "wr",
+        "o",
+        "ng"
+      ]
+    },
+    "mean": {
+      "phonics": [
+        "m",
+        "ea",
+        "n"
+      ]
+    },
+    "mouth": {
+      "phonics": [
+        "m",
+        "ou",
+        "th"
+      ]
+    },
+    "arm": {
+      "phonics": [
+        "ar",
+        "m"
+      ]
+    },
+    "carry": {
+      "phonics": [
+        "carr",
+        "y"
+      ]
+    },
+    "needed": {
+      "phonics": [
+        "need",
+        "ed"
+      ]
+    },
+    "eat": {
+      "phonics": [
+        "ea",
+        "t"
+      ]
+    },
+    "horse": {
+      "phonics": [
+        "h",
+        "or",
+        "se"
+      ]
+    },
+    "field": {
+      "phonics": [
+        "f",
+        "ie",
+        "l",
+        "d"
+      ]
+    },
+    "means": {
+      "phonics": [
+        "m",
+        "ea",
+        "n",
+        "s"
+      ]
+    },
+    "began": {
+      "phonics": [
+        "be",
+        "gan"
+      ]
+    },
+    "finished": {
+      "phonics": [
+        "fin",
+        "ish",
+        "ed"
+      ]
+    },
+    "wearing": {
+      "phonics": [
+        "wear",
+        "ing"
+      ]
+    },
+    "meant": {
+      "phonics": [
+        "m",
+        "ea",
+        "n",
+        "t"
+      ]
+    }
+  },
+  "look": "Soft watercolour and pencil on cream, few objects, lots of empty space, no letters or numbers anywhere. Exactly is a tall, slim robot, a head taller than Dad, in smooth cream and warm yellow metal, a little worn at the edges. He has a round head, two round dark eyes, a small straight mouth, long thin arms, and hands that click on and off at a neat brass ring on each wrist. He is always calm and polite, never silly: the pictures never laugh at him. Priya is seven, with light brown skin, long dark hair in one plait, a green jumper, and jeans. Dad has light brown skin, short dark hair, a beard, and a blue shirt with the sleeves rolled up. Gran is small, with grey hair in a bun, a red coat and a big bag. The house is small, red brick, with a bright blue front door, and the back door is plain white. The other Exactly is made by the real one and copies his shape: a saucepan head with two buttons for eyes, wooden spoons for arms and wellies for feet. Its body is the blue door at first, and the tall brown box from page 12. A brown horse stands in the field across the lane: it can be seen, small and far away, on pages 1 and 13, so a child can find it.",
+  "pictures": {
+    "p01": "The doorstep in the morning. A tall brown cardboard box, taller than Dad, stands in front of the blue front door. Priya looks up at it with one ear close to the side. A plain label with no writing hangs on it. Far away across the lane, a brown horse in a field.",
+    "p02": "The hall. Exactly steps out of the open box, one long leg first, with one hand up to say hello. Priya looks up at him, delighted. Dad is behind her, in a hurry, with a vacuum cleaner in one hand and a cake tin in the other. This is the cover too: leave the top third plain for the title.",
+    "p03": "Exactly walks along carrying the blue front door under one arm. In his other arm are a saucepan, two wooden spoons and a pair of green wellies. Behind him is the empty doorway, with daylight and the garden showing through it.",
+    "p04": "The sitting room. Two robots stand side by side in the same pose. On one side, the real Exactly. On the other, the made one: saucepan head with button eyes, wooden spoon arms, the blue front door for a body, wellies for feet. Dad stares with his mouth open.",
+    "p05": "Exactly holds Dad gently round the middle with both long arms, very still. Dad's hair sticks up and he looks surprised, not hurt. Priya sits on the arm of the sofa and counts on her fingers.",
+    "p06": "The back of the house. The plain white back door is in its place, and the blue front door has been set neatly in the wall right beside it. Exactly stands next to it with his arms by his sides, pleased. Dad has both hands on his head.",
+    "p07": "The back garden. Dad is bent over, red in the face, trying to lift the blue door off the grass. Exactly stands beside him and holds his own left wrist, just about to turn it.",
+    "p08": "Dad holds the edge of the blue door with one hand. In his other hand is Exactly's cream metal hand, which waves at him with its fingers up. Exactly stands with one foot in the air and one arm that ends in a neat brass ring. It looks funny and does not hurt.",
+    "p09": "Exactly stands perfectly still with one foot in the air. Priya walks round him with her hands behind her back, thinking, and looks at his foot. Lots of empty space.",
+    "p10": "Dad and Priya sit side by side on the back step. Dad's elbows are on his knees, and he is thinking hard. Priya looks at him kindly. Exactly is behind them, small, still with one foot in the air.",
+    "p11": "Priya stands in front of Exactly and points to the wrist with no hand. Exactly bends down to listen, both feet on the ground now. The blue door lies on the grass beside them.",
+    "p12": "The front of the house, with the blue door back in its place and shut. Exactly has both hands again and is helping the made robot into the tall brown box, which is its body now: saucepan head on top, spoon arms through the sides, wellies underneath.",
+    "p13": "The kitchen. Gran, in her red coat, has dropped into a chair with one hand on her tummy. Exactly stands by the window and looks out at a brown horse in the field. Dad and Priya jump up with their arms out, both speaking at once.",
+    "p14": "Early evening, with warm lamps on. The real Exactly stands and looks down at the made one, which wears the tall brown box as its body. There is no room in it for anybody else. Priya watches from the sofa, and she has begun to smile.",
+    "p15": "The sitting room at night. Exactly sits on the sofa with his long knees up high, between Priya and the made robot. Priya leans on his arm. Dad and Gran are behind with mugs. Everyone is quiet and happy."
+  }
+}
