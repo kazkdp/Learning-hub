@@ -895,7 +895,7 @@
 
   <script src="kit/store.js?v=5"></script>
   <script src="kit/hub-core.js?v=7"></script>
-  <script src="kit/kit.js?v=28"></script>
+  <script src="kit/kit.js?v=29"></script>
   <script src="kit/curriculum.js?v=49"></script>
   <script>
     (function () {
@@ -1304,7 +1304,7 @@
             '<p style="margin:0 0 10px;font-size:0.88rem;color:var(--lh-ink-soft)"><strong>' + esc(pw.subject + ': ' + pw.name) + '</strong> — ' + esc(pw.goal) + '.</p>' +
             '<ul class="list-clean">' + pw.chapters.map(function (ch) {
               var isThis = ch.activity === rep.activity;
-              var range = C.bandInfo(ch.range[0]).short + '–' + C.bandInfo(ch.range[1]).short;
+              var range = [...new Set(ch.range)].map(b => C.bandInfo(b).short).join('–');
               return '<li><div class="item-main"><div class="item-title">' +
                 (isThis ? esc(ch.title) + ' (this game)' : (ch.live && ch.activity
                   ? '<a href="?game=' + encodeURIComponent(ch.activity) + '" data-open-game="' + esc(ch.activity) + '">' + esc(ch.title) + '</a>'
@@ -1606,7 +1606,7 @@
         document.getElementById('pathwayList').innerHTML = hub.pathways.map(function (pw) {
           var status = pw.workingBand ? 'Working at ' + pw.workingBand.name + (pw.highestSecureBand ? ' · secure to ' + pw.highestSecureBand.short : '') : 'Not started';
           var chaps = pw.chapters.map(function (ch) {
-            var range = C.bandInfo(ch.range[0]).short + '–' + C.bandInfo(ch.range[1]).short;
+            var range = [...new Set(ch.range)].map(b => C.bandInfo(b).short).join('–');
             if (ch.live && ch.activity) return '<span class="chapter-link">' + esc(ch.title) + ' (' + esc(range) + ')</span>';
             return '<span class="chapter-planned">' + esc(ch.title) + ' (' + esc(range) + ', planned)</span>';
           }).join('<span aria-hidden="true">→</span>');

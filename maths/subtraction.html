@@ -9,12 +9,12 @@
   <script src="../kit/stars.js"></script>
   <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
   <script src="../kit/hub-core.js?v=7"></script>
-  <script src="../kit/kit.js?v=28"></script>
+  <script src="../kit/kit.js?v=29"></script>
   <script src="../kit/curriculum.js?v=49"></script>
   <script src="../kit/guard.js?v=1"></script>
   <script src="../kit/ladder.js?v=7"></script>
-  <script src="../kit/turn.js?v=4"></script>
-  <script src="../kit/coach.js?v=10"></script>
+  <script src="../kit/turn.js?v=5"></script>
+  <script src="../kit/coach.js?v=11"></script>
   <!-- 23 Nov 2026: Taking Away, a twin of Addition (maths/addition.html): the same look, pot, balls, cards,
        demos, hints, 👪 panel and ladder (kit/ladder.js), built for taking away. 11 stages, one new idea at a time. -->
   <link rel="stylesheet" href="../kit/nightsky.css?v=3">
@@ -333,7 +333,7 @@
 
     // Sounds and the voice follow the hub's shared switches (the same in every game).
     const soundsOn = () => !(window.Kit && Kit.setting('sounds') === false);
-    const voiceOn = () => !(window.Kit && Kit.setting('readAloud') === false);
+    const voiceOn = () => !(window.Kit && Kit.setting('voice') === false);
 
     // Where he is: the hub's ladder keeps it (by stage id, through Stars.save).
     let ladder = null, plan = null;

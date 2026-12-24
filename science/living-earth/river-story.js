@@ -45,7 +45,7 @@ const Story=(()=>{
           if(copy){const returning=copy.cloneNode(true);document.body.append(returning);Boards.back(returning,el(piece).firstChild);}
           else tween(el(piece),[{translate:'0 0'},{translate:'0 -10%'},{translate:'0 0'}],600);
           Feel.put('miss',q.tip);
-          if(Kit.setting('readAloud')!==false)Kit.speak(q.tip);
+          if(Kit.setting('voice')!==false)Kit.speak(q.tip);
           return;
         }
         return piece;

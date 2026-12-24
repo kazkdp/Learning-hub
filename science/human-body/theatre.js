@@ -192,7 +192,7 @@
       const end = () => { if (!done) { done = true; res(live(my)); } };
       const t0 = Date.now();
       setTimeout(end, min + 6000);   // never stuck if the voice never says it has finished
-      const voiceOn = !(window.Kit && Kit.setting && Kit.setting('readAloud') === false);
+      const voiceOn = !(window.Kit && Kit.setting && Kit.setting('voice') === false);
       if (!voiceOn || !window.Kit || !Kit.speak) { setTimeout(end, min); return; }
       Kit.speak(text, { onend: () => setTimeout(end, Math.max(250, Math.min(min, 1400) - (Date.now() - t0))) });
     });
