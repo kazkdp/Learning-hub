@@ -59,6 +59,8 @@ function check(path) {
   }
   // the button that opens the grown-ups panel (not its Close button)
   // (also in the game's own scripts, for pages that draw their buttons from code)
+  // Kas, 24 Dec 2026 (RULES.md §5): an app that shows how has Ollie's "Show me again" in the top left corner.
+  if (/kit\/turn\.js/.test(html) && !/againButton\(/.test(scripts)) problems.push('no "Show me again": add Ollie with againButton(playScreen, showMeAgain) from kit/turn.js (RULES.md §5)');
   const openers = ((html + '\n' + scripts).match(/<button\b[^>]*>/gi) || []).filter((b) => /grown/i.test(b) && !/close/i.test(b));
   if (openers.some((b) => !/\bdata-grownups\b/i.test(b))) {
     warnings.push('the grown-ups button should be marked data-grownups (with kit/kit.js loaded) so it opens with a press-and-hold');

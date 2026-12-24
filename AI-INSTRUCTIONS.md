@@ -60,7 +60,7 @@ Plain static HTML, CSS and JavaScript: no build step, no server, nothing to inst
 | `kit/curriculum.js` | School bands for each stage (stars use them) | Always |
 | `kit/guard.js` | The tap guard (`Guard.create()`) | Any game with choices to tap |
 | `kit/ladder.js` | `Ladder.create()` for stages, `Ladder.createDeck()` for a topic deck | Any game with stages or cards |
-| `kit/turn.js`, `kit/turn.css` | The new Watch me stage, through `Coach.create({ turn: { curtain, top } })` (RULES.md §5) | Addition only for now; ask Claude before using it |
+| `kit/turn.js`, `kit/turn.css` | The new Watch me stage, through `Coach.create({ turn: { curtain, top } })` or `Turn.show()`, and Ollie's "Show me again" in the top left corner, `againButton(playScreen, showMeAgain)` (RULES.md §5) | Any game that shows how to do something |
 | `kit/keypad.js` | A working calculator (`Keypad.create()`), with `kit/calc.js` before it and `kit/keypad.css` | When the child needs a calculator in the app |
 | `kit/paper.js` | Names on thread (`Paper.label`) and pieces that move like paper (`Paper.glide`), with `kit/paper.css` | When the game has named pictures or pieces that move |
 | `kit/feel.js`, `kit/feel.css` | Keys that go down with a knock, pieces that click into place, and the yellow and green answer strip (`PAPER-LOOK.md` §7) | Any app with the paper look |

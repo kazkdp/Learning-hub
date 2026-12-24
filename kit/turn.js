@@ -216,13 +216,23 @@
       root = null; $ = {}; phase = 'off'; answering = false; gate = Promise.resolve();
       if (document.body.classList.contains('turn-on')) { document.body.classList.remove('turn-on'); window.dispatchEvent(new Event('resize')); }
     }
-    // Ollie in the game's corner: tap him to see it again
+    // "Show me again": Ollie in the top left corner, the same place in every app (kit/turn.css; RULES.md §5).
+    // parent: the play screen. It only decides when he is there: he goes away with it.
     function againButton(parent, onTap) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'turn-again'; b.setAttribute('aria-label', 'Show me again'); b.hidden = true;
       b.innerHTML = img('owl-body') + img('owl-wing') + img('owl-head');
       b.addEventListener('click', onTap);
       parent.appendChild(b);
+      // He hangs from the top bar. On a page that scrolls he goes up with it, so he never covers what comes up from below.
+      var bar = document.querySelector('.topbar');
+      if (bar) {
+        var hang = function () { b.style.setProperty('--again-top', Math.round(bar.getBoundingClientRect().bottom) + 'px'); };
+        hang();
+        window.addEventListener('scroll', hang, { passive: true });
+        window.addEventListener('resize', hang);
+        if (window.ResizeObserver) new ResizeObserver(hang).observe(bar);
+      }
       return b;
     }
     return {
