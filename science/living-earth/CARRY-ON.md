@@ -5,12 +5,14 @@ Start here when work on Living Earth begins again. Written 23 December 2026.
 ## Where it stands
 
 - **The whole lesson plan is built:** 63 stages, Reception to Year 6, with 10 games and a short ending. The plan: https://claude.ai/artifact/GEDktUaEgw5iBVTyfqhvtH
-- All stages are in `stages.js` and registered in `kit/curriculum.js`.
+- **Nine topics on one route, like My Body** (Kas, 23 December 2026): weather, sky, seasons, land, places, ground, water, rivers, earth. Each has its own file of stages (`ch-*.js`), its own ladder and saved progress (`science/living-earth.html?ch=water`), and its own entry in `kit/curriculum.js`. `topics.js` puts them on the hub's shared route (`kit/route.js`), which picks the next one in school-year order. The older scripts here say `stages.js` and one ladder: that is history.
+- **A stage has two numbers.** `n`, 1 to 63, is its lesson number: the lesson files use it (`q.stage`, tasks, pictures) and it never changes. Its place in its topic is what the ladder counts; only `game.js` turns one into the other.
+- A game opens when its lesson and the ones it asks about are passed (`stage` and `needs` in `Field.games`).
 - `main` is the source of truth. The old `living-earth-…` branches are finished work: don't build on them.
 
 ## Pressing and answering
 
-Kas chose this on 23 December 2026, the same as My Body. `feel.js` and `feel.css` hold it all: keys that go down with a knock, pieces that are drawn into a place and click in, and the strip along the bottom. The strip holds `#feedback`, so a lesson only calls `feedback(text)`: the tip turns it yellow with Try again, the "Yes!" line green with Next (it moves on after 5 seconds), anything else is plain card. Place pieces with `Paper.glide` or `Boards.carry` and they click by themselves. Keep the bottom 88 pixels free.
+Kas chose this on 23 December 2026, the same as My Body. It is shared code, `kit/feel.js` and `kit/feel.css`; `feel.js` here only joins it to this app. It gives keys that go down with a knock, pieces that are drawn into a place and click in, and the strip along the bottom. The strip holds `#feedback`, so a lesson only calls `feedback(text)`: the tip turns it yellow with Try again, the "Yes!" line green with Next (it moves on after 5 seconds), anything else is plain card. Place pieces with `Paper.glide` or `Boards.carry` and they click by themselves. Keep the bottom 88 pixels free.
 
 ## What is still to do, in this order
 

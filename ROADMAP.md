@@ -41,10 +41,10 @@ Wait for Kas's feedback from real play first, then in small steps:
 Found 20 Dec 2026. Each is a small job; tick it off here when done.
 
 **Games that don't yet follow `RULES.md`:**
-- Living Earth: all 63 stages (Reception to Year 6) are built. Still to do: play it on a real tablet and Chromebook, record Ollie's voice, and later Years 7 to 9. How to carry on: `science/living-earth/CARRY-ON.md`.
+- Living Earth: all 63 stages (Reception to Year 6) are built, in nine topics on one route like My Body. Still to do: play it on a real tablet and Chromebook, record Ollie's voice, and later Years 7 to 9. How to carry on: `science/living-earth/CARRY-ON.md`.
 - Describing Studio's demo banner uses its own words (§2).
 - Games still use `kit/kit.css`, not the shared UI kit (§3).
-- Only My Body and Calculator Studio have the paper look (§3). The others move over when they are next worked on; My Body still has its own copy of the styles (`science/human-body/paper.css`).
+- My Body, Living Earth, Calculator Studio, UK Coins, Sentence Studio and Time Studio have the paper look (§3). The others move over when they are next worked on; My Body still has its own copy of the styles (`science/human-body/paper.css`).
 - `kit/stars.js` gives warm-ups and reviews 0.85 of the points when a game passes `mode` (Addition, Taking Away, Time Studio, Describing Studio and others still do), but §7 says they earn the same.
 
 **Bugs:**

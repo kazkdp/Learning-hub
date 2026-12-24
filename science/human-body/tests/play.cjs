@@ -173,7 +173,7 @@ async function run(browser, width, height, touch) {
     await click(card(await evaluate(() => myBodyGame.current.target)));
     assert.equal((await state()).solved, true);
     await goOn();
-    await evaluate(() => { window.lines = []; Kit.setting('readAloud', false); });
+    await evaluate(() => { window.lines = []; Kit.setting('voice', false); });
     await wait(12000);
     assert.equal((await state()).said.length, 0);
     console.log(width, 'movement, delayed reading, replay, voice-off');

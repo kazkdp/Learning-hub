@@ -148,5 +148,5 @@ const Weather = (() => {
     }
     return q;
   }
-  return { get turn() { return turn; }, set turn(value) { turn = value; }, stages: STAGE_LIST, carryLine:examples[0].line, keep, question, moving, effect: key => make.find(t => t.answer === key).effect };
+  return { get turn() { return turn; }, set turn(value) { turn = value; }, carryLine:examples[0].line, keep, question, moving, effect: key => make.find(t => t.answer === key).effect };
 })();

@@ -327,7 +327,15 @@
         { activity: 'science/human-body/cells.html', title: 'My Body: cells', range: ['y7', 'y8'], live: true },
         { activity: 'science/human-body/growing.html', title: 'My Body: growing up', range: ['y2', 'y5'], live: true },
         { activity: 'science/human-body/body.html', title: 'My Body: the whole body', range: ['y7', 'y9'], live: true },
-        { activity: 'science/living-earth.html', title: 'Living Earth', range: ['eyfs', 'y6'], live: true },
+        { activity: 'science/living-earth/weather.html', title: 'Living Earth: the weather', range: ['eyfs', 'y2'], live: true },
+        { activity: 'science/living-earth/sky.html', title: 'Living Earth: day, night and space', range: ['eyfs', 'y5'], live: true },
+        { activity: 'science/living-earth/seasons.html', title: 'Living Earth: the seasons', range: ['eyfs', 'y1'], live: true },
+        { activity: 'science/living-earth/land.html', title: 'Living Earth: the land', range: ['y2', 'y2'], live: true },
+        { activity: 'science/living-earth/places.html', title: 'Living Earth: hot and cold places', range: ['y2', 'y6'], live: true },
+        { activity: 'science/living-earth/ground.html', title: 'Living Earth: under my feet', range: ['y3', 'y3'], live: true },
+        { activity: 'science/living-earth/water.html', title: 'Living Earth: water', range: ['y4', 'y4'], live: true },
+        { activity: 'science/living-earth/rivers.html', title: 'Living Earth: rivers', range: ['y4', 'y5'], live: true },
+        { activity: 'science/living-earth/earth.html', title: 'Living Earth: inside the Earth', range: ['y6', 'y6'], live: true },
         { activity: null, title: 'Forces, Materials & States of Matter', range: ['y3', 'y6'], live: false },
         { activity: null, title: 'Working Scientifically & KS3 Science', range: ['y7', 'y9'], live: false }
       ]
@@ -759,7 +767,7 @@
 
     // My Body: one app, one ladder per chapter (Kas, 21 Dec 2026). The page is science/human-body.html; each
     // chapter is its own activity, science/human-body/<chapter>.html, opened as science/human-body.html?ch=<chapter>.
-    // The chapters have no prereqs: the app's route (science/human-body/route.js) opens them, a school year at a time.
+    // The chapters have no prereqs: the app's route (science/human-body/route.js, on kit/route.js) opens them, a school year at a time.
     'science/human-body.html': {
       title: 'My Body',
       emoji: '🧍',
@@ -1053,70 +1061,217 @@
       ]
     },
 
+    // Living Earth: one app, one ladder per topic, like My Body (Kas, 23 Dec 2026). The topics have no prereqs: the
+    // app's route (science/living-earth/topics.js, on kit/route.js) opens them, a school year at a time.
     'science/living-earth.html': {
       title: 'Living Earth',
       emoji: '🌍',
       section: 'Science',
       pathway: 'science',
-      kind: 'ladder',
-      stageSource: 'science/living-earth/stages.js',
+      kind: 'program',
       range: ['eyfs', 'y6'],
       ukCode: 'EYFS-S-Seasons',
       aet: ['aet-learn', 'aet-comm'],
-      summary: 'Explore weather and seasons, read maps, compare rocks, fossils and shadows, follow water and rivers, turn the Earth to make day and night, and look inside the Earth at volcanoes, earthquakes and climate, in a paper world from Reception to Year 6.',
+      homeTip: 'Look out of the window together and say one short sentence about the weather.',
+      summary: 'One program from Reception to Year 6. “Carry on” follows one route in school-year order across nine topics; a grown-up can choose one topic to work on, or where to start, from the Grown-ups button. Each topic has its own ladder and its own line in this report.'
+    },
+    'science/living-earth/weather.html': {
+      title: 'Living Earth: the weather',
+      emoji: '🌦️',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/living-earth/ch-weather.js',
+      href: 'science/living-earth.html?ch=weather',
+      appOf: 'science/living-earth.html',
+      range: ['eyfs', 'y2'],
+      ukCode: 'EYFS-S-Seasons',
+      aet: ['aet-learn', 'aet-comm'],
+      summary: 'Finding, making and naming the weather, hot and cold, fog, rainbows and storms, then weather signs, a week of weather and measuring it. Reception to Year 2.',
       stages: [
         { id: 'sun-cloud-rain', name: 'Sun, cloud, rain',     skill: 'Finding the weather', band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-learn'], homeTip: 'Look out of the window together and point to a cloud. Say one short sentence: “That is a cloud.”' },
         { id: 'wind-snow',      name: 'Wind and snow',        skill: 'Making the weather',  band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-learn'], homeTip: 'On a windy day, find something the wind is moving, such as a tree or the washing.' },
         { id: 'weather-words',  name: 'What is the weather?', skill: 'Weather words',       band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-comm'],  homeTip: 'Each morning ask “What is the weather?” and wait for one word: sunny, cloudy, rainy, windy or snowy.' },
         { id: 'hot-cold', name: 'Hot and cold', skill: 'Hot and cold', band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-learn'], homeTip: 'Put an ice cube on a plate and look at it together every few minutes as it melts.' },
-        { id: 'day-night', name: 'Day and night', skill: 'Day and night', band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-learn'], homeTip: 'At bedtime look out of the window and say one short sentence: “It is dark. It is night.”' },
-        { id: 'summer-winter', name: 'Summer and winter', skill: 'The seasons', band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-comm'], homeTip: 'Look at a tree near home and say what is on it today: green leaves, or bare branches.' },
         { id: 'fog-rainbow-storm', name: 'Fog, rainbow and storm', skill: 'More weather', band: 'y1', ukCode: 'DfE-Y1-S-Seasons', aet: ['aet-learn'], homeTip: 'On a foggy morning, pick something he can usually see from the window and ask if he can see it now.' },
+        { id: 'weather-signs', name: 'Weather signs', skill: 'Weather maps', band: 'y2', ukCode: 'DfE-KS1-G-Maps', aet: ['aet-comm'], homeTip: 'Make a weather key together with a sun for sunny and drops for rain.' },
+        { id: 'weather-week', name: 'A week of weather', skill: 'Weather maps', band: 'y2', ukCode: 'DfE-KS1-G-Weather', aet: ['aet-learn'], homeTip: 'Draw the weather on a calendar each day and count the rainy days together.' },
+        { id: 'measure-weather', name: 'Measure the weather', skill: 'Measuring the weather', band: 'y2', ukCode: 'DfE-KS1-G-Weather', aet: ['aet-comm'], homeTip: 'Read an indoor thermometer together in the morning and afternoon.' }
+      ]
+    },
+    'science/living-earth/sky.html': {
+      title: 'Living Earth: day, night and space',
+      emoji: '🌙',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/living-earth/ch-sky.js',
+      href: 'science/living-earth.html?ch=sky',
+      appOf: 'science/living-earth.html',
+      range: ['eyfs', 'y5'],
+      ukCode: 'EYFS-S-Seasons',
+      aet: ['aet-learn'],
+      summary: 'Day and night, then shadows and how they change through the day, then how the Earth turns, goes round the Sun and has the Moon going round it. Reception to Year 5.',
+      stages: [
+        { id: 'day-night', name: 'Day and night', skill: 'Day and night', band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-learn'], homeTip: 'At bedtime look out of the window and say one short sentence: “It is dark. It is night.”' },
+        { id: 'shadows', name: 'Shadows', skill: 'Shadows', band: 'y3', ukCode: 'DfE-Y3-S-Shadows', aet: ['aet-learn'], homeTip: 'Hold a book in front of a torch aimed at a wall and find its shadow.' },
+        { id: 'shadow-day', name: 'Shadows through the day', skill: 'Shadows', band: 'y3', ukCode: 'DfE-Y3-S-ShadowSize', aet: ['aet-learn'], homeTip: 'Move a torch closer to a toy and watch its shadow change on the wall.' },
+        { id: 'sun-earth-moon', name: 'Sun, Earth and Moon', skill: 'Earth and space', band: 'y5', ukCode: 'DfE-Y5-S-Bodies', aet: ['aet-learn'], homeTip: 'Use a beach ball, a pea and a grain of rice to talk about the Sun, the Earth and the Moon.' },
+        { id: 'earth-turns', name: 'Why we have day and night', skill: 'Earth and space', band: 'y5', ukCode: 'DfE-Y5-S-DayNight', aet: ['aet-learn'], homeTip: 'Shine a torch on a ball in a dark room and turn the ball slowly.' },
+        { id: 'sun-seems', name: 'The Sun seems to move', skill: 'Earth and space', band: 'y5', ukCode: 'DfE-Y5-S-DayNight', aet: ['aet-learn'], homeTip: 'On a bus or train, watch the trees seem to go past.' },
+        { id: 'one-year', name: 'One day, one year', skill: 'Earth and space', band: 'y5', ukCode: 'DfE-Y5-S-Orbit', aet: ['aet-learn'], homeTip: 'Walk once round a chair for one year, and turn on the spot for one day.' },
+        { id: 'moon-round', name: 'The Moon goes round the Earth', skill: 'Earth and space', band: 'y5', ukCode: 'DfE-Y5-S-Moon', aet: ['aet-learn'], homeTip: 'Look for the Moon in the day as well as at night.' }
+      ]
+    },
+    'science/living-earth/seasons.html': {
+      title: 'Living Earth: the seasons',
+      emoji: '🍂',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/living-earth/ch-seasons.js',
+      href: 'science/living-earth.html?ch=seasons',
+      appOf: 'science/living-earth.html',
+      range: ['eyfs', 'y1'],
+      ukCode: 'EYFS-S-Seasons',
+      aet: ['aet-comm', 'aet-flex'],
+      summary: 'The four seasons on one tree, their order, their weather, long and short days, and finding what is in the wrong season. Reception and Year 1.',
+      stages: [
+        { id: 'summer-winter', name: 'Summer and winter', skill: 'The seasons', band: 'eyfs', ukCode: 'EYFS-S-Seasons', aet: ['aet-comm'], homeTip: 'Look at a tree near home and say what is on it today: green leaves, or bare branches.' },
         { id: 'spring-autumn', name: 'Spring and autumn', skill: 'The seasons', band: 'y1', ukCode: 'DfE-Y1-S-Seasons', aet: ['aet-comm'], homeTip: 'Pick up a fallen leaf or look at some blossom and name the season.' },
         { id: 'round-year', name: 'Round the year', skill: 'The order of the seasons', band: 'y1', ukCode: 'DfE-Y1-S-Seasons', aet: ['aet-flex'], homeTip: 'Point to the seasons in order on a calendar and ask “What comes next?”' },
         { id: 'season-weather', name: 'Weather in each season', skill: 'The seasons', band: 'y1', ukCode: 'DfE-Y1-S-Seasons', aet: ['aet-learn'], homeTip: 'When it rains, say the season too: “It is winter and it is raining.”' },
         { id: 'long-short-days', name: 'Long days and short days', skill: 'Day and night', band: 'y1', ukCode: 'DfE-Y1-S-Seasons', aet: ['aet-learn'], homeTip: 'At the same time each evening, look outside and say whether it is light or dark.' },
-        { id: 'season-fix', name: 'What is wrong?', skill: 'The seasons', band: 'y1', ukCode: 'DfE-Y1-S-Seasons', aet: ['aet-learn'], homeTip: 'Put a sun hat by the door on a cold day and let him tell you what is wrong.' },
+        { id: 'season-fix', name: 'What is wrong?', skill: 'The seasons', band: 'y1', ukCode: 'DfE-Y1-S-Seasons', aet: ['aet-learn'], homeTip: 'Put a sun hat by the door on a cold day and let him tell you what is wrong.' }
+      ]
+    },
+    'science/living-earth/land.html': {
+      title: 'Living Earth: the land',
+      emoji: '⛰️',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/living-earth/ch-land.js',
+      href: 'science/living-earth.html?ch=land',
+      appOf: 'science/living-earth.html',
+      range: ['y2', 'y2'],
+      ukCode: 'DfE-KS1-G-Features',
+      aet: ['aet-learn', 'aet-comm'],
+      summary: 'Hills, mountains, valleys, forests, rivers, lakes, the sea and the coast: finding them, labelling them and looking at them from above. Year 2.',
+      stages: [
         { id: 'land-words', name: 'High land and low land', skill: 'Land words', band: 'y2', ukCode: 'DfE-KS1-G-Features', aet: ['aet-learn'], homeTip: 'Make two hills with a blanket and point to the valley between them.' },
         { id: 'water-words', name: 'River, lake and sea', skill: 'Land words', band: 'y2', ukCode: 'DfE-KS1-G-Features', aet: ['aet-learn'], homeTip: 'Trace a river to the sea with a finger on a paper map.' },
         { id: 'coast', name: 'Where the land meets the sea', skill: 'Land words', band: 'y2', ukCode: 'DfE-KS1-G-Features', aet: ['aet-learn'], homeTip: 'Draw an island and run a finger round its coast.' },
         { id: 'label-land', name: 'Label the land', skill: 'Labelling the land', band: 'y2', ukCode: 'DfE-KS1-G-Features', aet: ['aet-comm'], homeTip: 'Draw a hill together and put its name underneath.' },
         { id: 'land-back', name: 'Put the land back', skill: 'Where things belong', band: 'y2', ukCode: 'DfE-KS1-G-Features', aet: ['aet-learn'], homeTip: 'Arrange cushions as mountains and add a scarf for a river between them.' },
         { id: 'from-above', name: 'From the side and from above', skill: 'Looking from above', band: 'y2', ukCode: 'DfE-KS1-G-Maps', aet: ['aet-flex'], homeTip: 'Look at a mug from the side and then from above. Draw its shape each time.' },
-        { id: 'land-fix', name: 'Fix the label', skill: 'Labelling the land', band: 'y2', ukCode: 'DfE-KS1-G-Features', aet: ['aet-flex'], homeTip: 'Draw a tree and a hill, swap their labels and ask him to fix them.' },
-        { id: 'weather-signs', name: 'Weather signs', skill: 'Weather maps', band: 'y2', ukCode: 'DfE-KS1-G-Maps', aet: ['aet-comm'], homeTip: 'Make a weather key together with a sun for sunny and drops for rain.' },
-        { id: 'weather-week', name: 'A week of weather', skill: 'Weather maps', band: 'y2', ukCode: 'DfE-KS1-G-Weather', aet: ['aet-learn'], homeTip: 'Draw the weather on a calendar each day and count the rainy days together.' },
-        { id: 'measure-weather', name: 'Measure the weather', skill: 'Measuring the weather', band: 'y2', ukCode: 'DfE-KS1-G-Weather', aet: ['aet-comm'], homeTip: 'Read an indoor thermometer together in the morning and afternoon.' },
+        { id: 'land-fix', name: 'Fix the label', skill: 'Labelling the land', band: 'y2', ukCode: 'DfE-KS1-G-Features', aet: ['aet-flex'], homeTip: 'Draw a tree and a hill, swap their labels and ask him to fix them.' }
+      ]
+    },
+    'science/living-earth/places.html': {
+      title: 'Living Earth: hot and cold places',
+      emoji: '🌵',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/living-earth/ch-places.js',
+      href: 'science/living-earth.html?ch=places',
+      appOf: 'science/living-earth.html',
+      range: ['y2', 'y6'],
+      ukCode: 'DfE-KS1-G-Weather',
+      aet: ['aet-learn', 'aet-comm'],
+      summary: 'The Equator and the Poles, hot lands and cold lands, then climate, climate zones and what grows where. Year 2 and Year 6.',
+      stages: [
         { id: 'equator-poles', name: 'The Equator and the Poles', skill: 'Hot and cold places', band: 'y2', ukCode: 'DfE-KS1-G-Weather', aet: ['aet-learn'], homeTip: 'On a globe, trace the Equator and point to the two Poles.' },
         { id: 'hot-cold-lands', name: 'Hot lands and cold lands', skill: 'Hot and cold places', band: 'y2', ukCode: 'DfE-KS1-G-Weather', aet: ['aet-learn'], homeTip: 'Find a snowy place in a picture book and say whether it looks hot or cold.' },
+        { id: 'weather-climate', name: 'Weather and climate', skill: 'Climate', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Say what the weather is like today, then what it is usually like here in winter.' },
+        { id: 'climate-zones', name: 'Climate zones', skill: 'Climate', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-comm'], homeTip: 'Find the Equator on a map or globe and name a hot place near it.' },
+        { id: 'what-grows-where', name: 'What grows where', skill: 'Climate', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Look at a cactus in a shop or a photo and talk about the water in its stem.' }
+      ]
+    },
+    'science/living-earth/ground.html': {
+      title: 'Living Earth: under my feet',
+      emoji: '⛏️',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/living-earth/ch-ground.js',
+      href: 'science/living-earth.html?ch=ground',
+      appOf: 'science/living-earth.html',
+      range: ['y3', 'y3'],
+      ukCode: 'DfE-Y3-S-Soil',
+      aet: ['aet-learn', 'aet-flex'],
+      summary: 'Digging down through soil to rock, comparing and testing rocks, and how a fossil is made. Year 3.',
+      stages: [
         { id: 'dig-down', name: 'Dig down', skill: 'Under the ground', band: 'y3', ukCode: 'DfE-Y3-S-Soil', aet: ['aet-learn'], homeTip: 'Layer brown paper over grey paper and lift the soil to find the rock.' },
         { id: 'soil', name: 'What is soil made of?', skill: 'Under the ground', band: 'y3', ukCode: 'DfE-Y3-S-Soil', aet: ['aet-learn'], homeTip: 'Look at the soil in a plant pot together and spot a bit of leaf or stone.' },
         { id: 'four-rocks', name: 'Four rocks', skill: 'Rocks', band: 'y3', ukCode: 'DfE-Y3-S-Rocks', aet: ['aet-learn'], homeTip: 'Find two different stones in a wall and compare their colours.' },
         { id: 'test-rocks', name: 'Testing rocks', skill: 'Rocks', band: 'y3', ukCode: 'DfE-Y3-S-Rocks', aet: ['aet-learn'], homeTip: 'Drip water onto two paving stones and watch which dries first.' },
         { id: 'fossil-made', name: 'How a fossil is made', skill: 'Fossils', band: 'y3', ukCode: 'DfE-Y3-S-Fossils', aet: ['aet-learn'], homeTip: 'Press a leaf into modelling clay and lift it to see its print.' },
-        { id: 'fossil-story', name: 'The fossil’s story', skill: 'Fossils', band: 'y3', ukCode: 'DfE-Y3-S-Fossils', aet: ['aet-flex'], homeTip: 'Draw a shell, a buried shell and a fossil together and put the pictures in order.' },
-        { id: 'shadows', name: 'Shadows', skill: 'Shadows', band: 'y3', ukCode: 'DfE-Y3-S-Shadows', aet: ['aet-learn'], homeTip: 'Hold a book in front of a torch aimed at a wall and find its shadow.' },
-        { id: 'shadow-day', name: 'Shadows through the day', skill: 'Shadows', band: 'y3', ukCode: 'DfE-Y3-S-ShadowSize', aet: ['aet-learn'], homeTip: 'Move a torch closer to a toy and watch its shadow change on the wall.' },
+        { id: 'fossil-story', name: 'The fossil’s story', skill: 'Fossils', band: 'y3', ukCode: 'DfE-Y3-S-Fossils', aet: ['aet-flex'], homeTip: 'Draw a shell, a buried shell and a fossil together and put the pictures in order.' }
+      ]
+    },
+    'science/living-earth/water.html': {
+      title: 'Living Earth: water',
+      emoji: '💧',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/living-earth/ch-water.js',
+      href: 'science/living-earth.html?ch=water',
+      appOf: 'science/living-earth.html',
+      range: ['y4', 'y4'],
+      ukCode: 'DfE-Y4-S-Change',
+      aet: ['aet-learn', 'aet-comm'],
+      summary: 'Ice, water and vapour, solids, liquids and gases, melting and freezing, then the water cycle and its science names. Year 4.',
+      stages: [
         { id: 'three-waters', name: 'Ice, water and vapour', skill: 'Ice, water and vapour', band: 'y4', ukCode: 'DfE-Y4-S-Change', aet: ['aet-learn'], homeTip: 'Put an ice cube on a plate and look at it again after an hour.' },
         { id: 'solid-liquid-gas', name: 'Solid, liquid, gas', skill: 'Solid, liquid, gas', band: 'y4', ukCode: 'DfE-Y4-S-States', aet: ['aet-learn'], homeTip: 'At the table, find one thing that pours and one thing that keeps its shape.' },
         { id: 'melt-freeze', name: 'Melting and freezing', skill: 'Melting and freezing', band: 'y4', ukCode: 'DfE-Y4-S-Change', aet: ['aet-learn'], homeTip: 'Fill an ice tray together, freeze it, then watch one cube melt.' },
         { id: 'drying-up', name: 'Drying up', skill: 'The water cycle', band: 'y4', ukCode: 'DfE-Y4-S-WaterCycle', aet: ['aet-learn'], homeTip: 'Draw round a puddle with chalk and see how it shrinks in the sun.' },
         { id: 'drops-on-glass', name: 'Drops on a cold glass', skill: 'The water cycle', band: 'y4', ukCode: 'DfE-Y4-S-WaterCycle', aet: ['aet-learn'], homeTip: 'Take a cold drink out of the fridge and wait for drops on the outside.' },
         { id: 'drop-journey', name: 'The drop’s journey', skill: 'The water cycle', band: 'y4', ukCode: 'DfE-Y4-S-WaterCycle', aet: ['aet-learn'], homeTip: 'When it rains, ask where the water goes next.' },
-        { id: 'water-names', name: 'The science names', skill: 'The water cycle', band: 'y4', ukCode: 'DfE-Y4-S-WaterCycle', aet: ['aet-comm'], homeTip: 'Say “evaporation” when washing dries and “condensation” when a cold window has drops on it.' },
+        { id: 'water-names', name: 'The science names', skill: 'The water cycle', band: 'y4', ukCode: 'DfE-Y4-S-WaterCycle', aet: ['aet-comm'], homeTip: 'Say “evaporation” when washing dries and “condensation” when a cold window has drops on it.' }
+      ]
+    },
+    'science/living-earth/rivers.html': {
+      title: 'Living Earth: rivers',
+      emoji: '🏞️',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/living-earth/ch-rivers.js',
+      href: 'science/living-earth.html?ch=rivers',
+      appOf: 'science/living-earth.html',
+      range: ['y4', 'y5'],
+      ukCode: 'DfE-KS2-G-Physical',
+      aet: ['aet-learn', 'aet-comm'],
+      summary: 'A river from its source to the sea and its parts, then how ice and water wear the land away and make waterfalls, bends and floods. Year 4 and Year 5.',
+      stages: [
         { id: 'river-start', name: 'From start to sea', skill: 'Rivers', band: 'y4', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'On a map, trace a river from the hills to the sea with a finger.' },
         { id: 'river-parts', name: 'Parts of a river', skill: 'Rivers', band: 'y4', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-comm'], homeTip: 'By a stream or river, point to the bank and the water.' },
-        { id: 'sun-earth-moon', name: 'Sun, Earth and Moon', skill: 'Earth and space', band: 'y5', ukCode: 'DfE-Y5-S-Bodies', aet: ['aet-learn'], homeTip: 'Use a beach ball, a pea and a grain of rice to talk about the Sun, the Earth and the Moon.' },
-        { id: 'earth-turns', name: 'Why we have day and night', skill: 'Earth and space', band: 'y5', ukCode: 'DfE-Y5-S-DayNight', aet: ['aet-learn'], homeTip: 'Shine a torch on a ball in a dark room and turn the ball slowly.' },
-        { id: 'sun-seems', name: 'The Sun seems to move', skill: 'Earth and space', band: 'y5', ukCode: 'DfE-Y5-S-DayNight', aet: ['aet-learn'], homeTip: 'On a bus or train, watch the trees seem to go past.' },
-        { id: 'one-year', name: 'One day, one year', skill: 'Earth and space', band: 'y5', ukCode: 'DfE-Y5-S-Orbit', aet: ['aet-learn'], homeTip: 'Walk once round a chair for one year, and turn on the spot for one day.' },
-        { id: 'moon-round', name: 'The Moon goes round the Earth', skill: 'Earth and space', band: 'y5', ukCode: 'DfE-Y5-S-Moon', aet: ['aet-learn'], homeTip: 'Look for the Moon in the day as well as at night.' },
         { id: 'weathering', name: 'Ice breaks rock', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Fill a plastic tub to the line with water, freeze it, and see how the ice comes up higher.' },
         { id: 'erosion', name: 'The river carries the bits', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Pour water down a pile of sand and see where the sand ends up.' },
         { id: 'waterfall', name: 'How a waterfall is made', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Look at a photo of a waterfall and find the rock at the top.' },
         { id: 'meander', name: 'Bends in a river', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Find a river on a map and trace its bends with a finger.' },
         { id: 'flood', name: 'When a river floods', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'After heavy rain, look at a river from a safe place and see how high it is.' },
-        { id: 'river-story', name: 'The river’s whole story', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Tell the story of a river together, from the hills to the sea.' },
+        { id: 'river-story', name: 'The river’s whole story', skill: 'How rivers change the land', band: 'y5', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Tell the story of a river together, from the hills to the sea.' }
+      ]
+    },
+    'science/living-earth/earth.html': {
+      title: 'Living Earth: inside the Earth',
+      emoji: '🌋',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/living-earth/ch-earth.js',
+      href: 'science/living-earth.html?ch=earth',
+      appOf: 'science/living-earth.html',
+      range: ['y6', 'y6'],
+      ukCode: 'DfE-KS2-G-Physical',
+      aet: ['aet-comm', 'aet-learn'],
+      summary: 'The layers of the Earth, its plates, how mountains are made, volcanoes and earthquakes, and where they happen. Year 6.',
+      stages: [
         { id: 'inside-earth', name: 'Inside the Earth', skill: 'Inside the Earth', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-comm'], homeTip: 'Cut a peach or an avocado in half and talk about the thin skin, the thick middle and the stone.' },
         { id: 'layers-made-of', name: 'What the layers are made of', skill: 'Inside the Earth', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Sort things in the kitchen into solid and liquid.' },
         { id: 'plates', name: 'The Earth’s plates', skill: 'Inside the Earth', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'When you cut fingernails, say that the Earth’s plates move about that slowly.' },
@@ -1124,10 +1279,7 @@
         { id: 'volcano-inside', name: 'Inside a volcano', skill: 'Volcanoes and earthquakes', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-comm'], homeTip: 'Draw a volcano together and name the magma, the vent, the crater and the lava.' },
         { id: 'eruption', name: 'A volcano erupts', skill: 'Volcanoes and earthquakes', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Tell the story of an eruption in three steps: it rises, it comes out, it cools.' },
         { id: 'earthquakes', name: 'Earthquakes', skill: 'Volcanoes and earthquakes', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Press your palms together hard and slide them until they slip.' },
-        { id: 'where-they-are', name: 'Where earthquakes and volcanoes are', skill: 'Volcanoes and earthquakes', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Find the UK and Japan on a map or globe. Which one has more big earthquakes?' },
-        { id: 'weather-climate', name: 'Weather and climate', skill: 'Climate', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Say what the weather is like today, then what it is usually like here in winter.' },
-        { id: 'climate-zones', name: 'Climate zones', skill: 'Climate', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-comm'], homeTip: 'Find the Equator on a map or globe and name a hot place near it.' },
-        { id: 'what-grows-where', name: 'What grows where', skill: 'Climate', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Look at a cactus in a shop or a photo and talk about the water in its stem.' }
+        { id: 'where-they-are', name: 'Where earthquakes and volcanoes are', skill: 'Volcanoes and earthquakes', band: 'y6', ukCode: 'DfE-KS2-G-Physical', aet: ['aet-learn'], homeTip: 'Find the UK and Japan on a map or globe. Which one has more big earthquakes?' }
       ]
     },
     'geography/world-explorer.html': {
@@ -3094,7 +3246,7 @@
   }
 
   var api = {
-    version: 47,
+    version: 49,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

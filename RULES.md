@@ -182,7 +182,7 @@ Every live page is registered in `kit/curriculum.js` (rules for that in `CURRICU
 | `ladder` | Stages in school order | `Ladder.create` (§4); stage ids registered 1-to-1 | Addition, Sentence Studio, Time Studio, Tallies and Bar Charts, Patterns |
 | `deck` | A topic to explore and remember | `Ladder.createDeck`: spaced repetition, no stages | Solar System, Habitats, World Explorer |
 | `comprehension` | Stories with questions | Child picks the story; never locked behind stages | Story Time, Reading Detective, School Work |
-| `program` | One app for a big knowledge world: topic chapters, each its own ladder, on one school-year route | One "Carry on" route across the chapters (below) | My Body |
+| `program` | One app for a big knowledge world: topic chapters, each its own ladder, on one school-year route | One "Carry on" route across the chapters (below) | My Body, Living Earth |
 | `reading` | Picture books to read | No questions or scores (`books/LIBRARY-RULES.md`) | Library |
 
 - **Stories:** every story carries a school band, and every question one of five skill tags: `literal`, `sequence`, `feelings`, `why`, `evidence`. A child is only reported secure at a band from stories he has actually read at that band (6 or more independent answers at 80%).
@@ -192,7 +192,7 @@ Every live page is registered in `kit/curriculum.js` (rules for that in `CURRICU
   - The front page is one big "Carry on" and nothing else to choose (🔒 Kas, 22 Dec 2026: no topic list for the child). A grown-up can choose one topic to work on in the press-and-hold panel. Chapters don't unlock each other with `prereqs`: the route does it.
   - It is built in waves by school year (Reception–Year 2, Years 3–4, Years 5–6, Years 7–9); each wave is planned, agreed, painted, built and tried by a child before it goes live.
   - Skill apps (maths, English) stay separate ladders: children's skills are spiky, and Now & Next schedules a single skill.
-  - My Body is the first program (`kind: 'program'`; its route is `science/human-body/route.js`).
+  - The route is shared code, `kit/route.js`, so every program works the same way (🔒 Kas, 23 Dec 2026: one way, not two). My Body and Living Earth use it; every later big app does too (`kind: 'program'` in `kit/curriculum.js`).
 - **Unlocking:** a chapter with `prereqs` stays hidden from the child until he reaches them (Place Value & Bar Models: Addition stage 6).
 - **Retiring:** the hub never hides a game by itself. When a game is known ("knows it", §11: ladder, every stage done and the top stage right again on a later day, with nothing stuck; deck, every card mastered) or a later game takes over (More or Less once Addition reaches stage 8), the Parent Report suggests **Ready to retire**. Only a grown-up retires it; a retired or locked game is completely hidden from the child, its history kept and restorable.
 

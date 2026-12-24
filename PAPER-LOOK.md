@@ -176,7 +176,7 @@ Variety is wanted too: two apps next to each other should not look the same. Sta
 - When only one answer is left and the app shows it itself, the yellow strip has only the clue, without Try again.
 - With "extra calm" or "reduce motion" the strip is simply there. The sounds follow the 🔔 button.
 
-**To build it,** copy `science/living-earth/feel.js` and `science/living-earth/feel.css` into your app's own folder and change the names of the pieces to yours. Don't load them from there: apps never use each other's files. The strip's HTML is in `science/living-earth.html`.
+**To build it,** use `kit/feel.js` with `kit/feel.css`: the knock and click, keys that go down, pieces that are drawn into a place, and the strip. The calls are at the top of `kit/feel.js`, and the strip's HTML is in `science/living-earth.html`. `science/living-earth/feel.js` is a short example of using it. Don't copy it: a change in the kit then reaches every app.
 
 ## 8. The kit
 

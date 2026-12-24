@@ -100,13 +100,8 @@
      THE FRONT PAGE (no chapter in the address)
      ====================================================================== */
   const R = window.BodyRoute, CHAPTERS = window.BodyChapters || {};
-  function settings() { try { return (window.Kit && Kit.rawStore && Kit.rawStore().settings) || {}; } catch (e) { return {}; } }
-  function program() { return settings()[R.SETTING] || {}; }   // { startAt, last } (route.js)
-  function saveProgram(patch) { try { Kit.setting(R.SETTING, Object.assign({}, program(), patch)); } catch (e) { /* not saved: carry on */ } }
-  // A chapter a grown-up has hidden or retired (Parent Report) is left out of the route and the list.
-  function isShown(ch) {
-    try { return Curriculum.chapterVisibility('science/human-body/' + ch + '.html', Kit.rawStore()).status === 'active'; } catch (e) { return true; }
-  }
+  // The route on the saved record (kit/route.js). A chapter a grown-up has hidden or retired (Parent Report) is left out.
+  const route = R.live(CHAPTERS), settings = route.settings, program = route.program, saveProgram = route.save, isShown = route.shown;
   const shows = {};   // front page: how many times each layer's scenes have been watched on this visit
   if (!CH) { home(); return; }
 
@@ -115,8 +110,7 @@
      ====================================================================== */
   // The route says how many of this chapter's stages are open (route.js); the ladder is given only those, and the
   // record it loads and saves goes through the route, so a chapter can wait for a later school year.
-  const ALL = CH.STAGES, START_YEAR = R.floorOf(program().startAt);
-  const openStages = () => ALL.slice(0, R.openStages(CHAPTERS, settings(), chId, isShown));
+  const ALL = CH.STAGES;
   /* ---------- one fact at a time (autism first: no paragraph before a puzzle) ----------
      A stage's line is its teaching. The stage card shows only its first sentence or two, plus any sentence no
      puzzle in the stage leads to. Every other sentence is taught where it is needed: the first time a puzzle
@@ -182,14 +176,11 @@
   }
 
   const practice = BodyPractice.create();
-  const STAGES = openStages().map(st => BodyPractice.stage(chId, st)), TOP = STAGES.length;
+  const STAGES = route.open(chId).map(st => BodyPractice.stage(chId, st)), TOP = STAGES.length;
   let STG = [null].concat(STAGES.map((st) => Object.assign({}, st, { full: st.line })));
   const sceneOf = (n) => (!round && STG[n] && SCENES[STG[n].id]) || null;   // the stage's scene (scenes.js), if it has one
   STAGES.forEach((st, i) => { STG[i + 1].line = cardOf(STG[i + 1], i + 1); });
-  const ladder = Ladder.create({ stages: STAGES, rules: { warmups: 0 }, words: CH.words, storage: {
-    load: () => R.toLadder(ALL, TOP, window.Stars ? Stars.load() : null, START_YEAR),
-    save: (d) => { if (window.Stars) Stars.save(R.fromLadder(ALL, TOP, d, START_YEAR)); },
-  }, keep: {
+  const ladder = Ladder.create({ stages: STAGES, rules: { warmups: 0 }, words: CH.words, storage: route.storage(chId), keep: {
     save: () => ({ ...practice.save(), met: Object.keys(MET) }),
     load: (d) => { practice.load(d); (d && Array.isArray(d.met) ? d.met : []).forEach((k) => { MET[k] = 1; }); },
   } });
@@ -201,7 +192,7 @@
     ladder: () => ladder, stages: STG, top: TOP, shell: '.app-shell',
     words: { items: CH.words.items, expert: CH.words.expert, expertLine: CH.words.expertLine },
     onPause: () => { S.paused = true; clearTimers(); },
-    onStart: () => { S.started = true; cameHere(); coach.hideAllCards(); startRound(); S.warmups = practice.warmups(ladder, !!round); next(); },
+    onStart: () => { S.started = true; route.arrive(chId); coach.hideAllCards(); startRound(); S.warmups = practice.warmups(ladder, !!round); next(); },
     turn: { curtain: '#617359', top: '#EBD9B8' },      // the paper stage and the hand, in this app's sage and sand (kit/turn.js)
     onTurn: () => takeTurn(),
     onKeepGoing: () => { const to = moveOn(); if (to) { location.href = '?ch=' + encodeURIComponent(to.ch); return; } coach.hideAllCards(); next(); },
@@ -223,12 +214,6 @@
   previewRules();
   // An old save may have been in the middle of a preview that now requires teaching.
   if (ladder.state.chal && ladder.S(ladder.state.chal.to).noJump) ladder.state.chal = null;
-
-  // The route remembers the chapter, and how far he had got when he came to it (so he moves on after a few stages).
-  function cameHere() {
-    const was = program();
-    saveProgram(was.last === chId ? { last: chId } : { last: chId, from: R.stageAt(ALL, R.savedOf(settings(), chId), START_YEAR) });
-  }
 
   /* ---------- what comes next ---------- */
   function next() {
@@ -264,7 +249,7 @@
 
   /* ---------- the ways of answering he has met (watch.js), kept with the program ----------
      Someone who was already playing has met the two that every stage uses. */
-  if (!program().ways) saveProgram({ ways: R.ORDER.some((ch) => CHAPTERS[ch] && (R.savedOf(settings(), ch) || {}).solved > 0) ? ['tap', 'card'] : [] });
+  if (!program().ways) saveProgram({ ways: route.begun() ? ['tap', 'card'] : [] });
   const knows = (way) => (program().ways || []).indexOf(way) >= 0;
   function met(way) { if (way && !knows(way)) saveProgram({ ways: (program().ways || []).concat(way) }); }
   // Ollie's example is a small one.
@@ -279,7 +264,7 @@
   const OWN = { CH, STG };
   let round = null;   // { list, i, body } while it runs
   function startRound() {
-    const list = R.rememberRound(CHAPTERS, settings(), chId, { shown: isShown, usable: quickMix });
+    const list = route.remember(chId, quickMix);
     if (!list.length) return;
     round = { list, i: 0 };
     document.body.classList.add('is-remember');
@@ -389,10 +374,7 @@
     round.i++;
   }
   // Where the route goes next (null: stay here): after a few stages, or when this chapter has to wait or step aside.
-  function moveOn() {
-    const to = R.next(CHAPTERS, settings(), isShown);
-    return to && !to.finished && to.ch !== chId ? to : null;
-  }
+  const moveOn = () => route.onward(chId);
   function partDone() {
     const to = moveOn();
     if (TOP === ALL.length && !to) { coach.endCard('expert'); return; }
@@ -1654,10 +1636,10 @@
      ====================================================================== */
   function home() {
     document.body.classList.add('is-home');
-    const go = R.next(CHAPTERS, settings(), isShown);
+    const go = route.next();
     const carry = $('carryOn');
     if (go) {
-      const c = CHAPTERS[go.ch], begun = R.ORDER.some((ch) => CHAPTERS[ch] && (R.savedOf(settings(), ch) || {}).solved > 0);
+      const c = CHAPTERS[go.ch], begun = route.begun();
       carry.href = '?ch=' + encodeURIComponent(go.ch);
       carry.innerHTML = '<span class="carry-small">' + (begun ? 'Carry on' : 'Start') + '</span><span class="carry-title">' + esc(c.title) + '</span><span class="carry-go" aria-hidden="true"></span>';
     }
@@ -1689,7 +1671,6 @@
     back.onclick = () => { Theatre.stop(); end(); };
     Theatre.play(scene, { clothed: ch === 'outside' }).then(end, end);
   }
-  function yearName(y) { return y ? 'Year ' + y : 'Reception'; }
   // The front page's own grown-ups corner (press and hold, kit.js).
   function homePanel() {
     const dock = $('homeDock'), open = $('homeGrownups'), row = $('startAround'), now = program().startAt || 'eyfs';
@@ -1700,11 +1681,11 @@
       b.className = 'gp-btn' + (st.id === now ? ' active' : '');
       b.setAttribute('aria-pressed', String(st.id === now));
       b.textContent = st.name;
-      b.onclick = () => { saveProgram({ startAt: st.id, last: '', topic: '' }); home(); };
+      b.onclick = () => { route.startAround(st.id); home(); };
       row.appendChild(b);
     });
     // One topic to work on: "Carry on" goes there until its stages of that school year are done, then the path goes on.
-    const topics = $('gpTopics'), go = R.next(CHAPTERS, settings(), isShown), chosen = go && program().topic === go.ch ? go.ch : '';
+    const topics = $('gpTopics'), list = route.topics();
     const topic = (words, on, pickIt) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -1715,11 +1696,10 @@
       topics.appendChild(b);
     };
     topics.innerHTML = '';
-    topic('Let the app choose', !chosen, () => saveProgram({ topic: '' }));
-    R.ORDER.filter((ch) => CHAPTERS[ch] && isShown(ch)).forEach((ch) => {
-      const at = R.whereIn(CHAPTERS, settings(), ch), n = CHAPTERS[ch].STAGES.filter((st) => R.yearOf(st) < R.YEARS.indexOf(R.PARKED)).length;
-      if (at) topic(CHAPTERS[ch].title + ' (' + yearName(at.year) + ', ' + at.stage + ' of ' + n + ' done)', chosen === ch, () => saveProgram({ topic: ch, topicYear: at.year }));
-      else if (n) topic(CHAPTERS[ch].title + ' (all done: practise again)', false, () => { location.href = '?ch=' + encodeURIComponent(ch); });
+    topic('Let the app choose', !list.some((t) => t.chosen), () => route.choose(''));
+    list.forEach((t) => {
+      if (t.year != null) topic(t.title + ' (' + Route.yearName(t.year) + ', ' + t.stage + ' of ' + t.of + ' done)', t.chosen, () => route.choose(t.ch));
+      else topic(t.title + ' (all done: practise again)', false, () => { location.href = '?ch=' + encodeURIComponent(t.ch); });
     });
     const show = (on) => { dock.classList.toggle('open', on); open.setAttribute('aria-expanded', String(on)); };
     open.onclick = (e) => { e.stopPropagation(); show(!dock.classList.contains('open')); };
