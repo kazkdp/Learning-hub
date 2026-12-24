@@ -1,0 +1,111 @@
+/* A small paper workbench. The viewBox, hit areas and gestures scale together. */
+.work.mat {container-type:inline-size;overflow:hidden;color:#294b3d;background-color:#c9e4dd;--open:0}
+.work.woods,.work.front {background-color:#e5eacb}
+.work.pond,.work.winter {background-color:#bddde7}
+.work.pot-bed {background-color:#f0dfc0}
+.work.meadow {background-color:#d1e4b0}
+.work .wp,.work .spec,.work .duo,.work .twig {display:grid;place-items:center;min-height:0;min-width:0;position:absolute;grid-template:100%/100%}
+.work .wp {border:0;padding:0;color:inherit}
+.work button {background:none}
+.work img,.work svg {width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+.work svg {filter:drop-shadow(1px 3px 2px #4e301333)}
+.work .twig {inset:0}
+.work .turn-leaf {rotate:-85deg}
+.work .mirror {scale:-1 1}
+.work .landing,.work .mounted,.work .shutter,.work .carry,.work .evidence {border-radius:2.4cqw;background:#fff8e8 url(../../kit/art/paper-linen.webp) 0 0/220px;box-shadow:0 .55cqw #bba984,.6cqw 1.25cqw 1.5cqw #5c422631}
+.work .landing {padding:1.6%;transition:box-shadow .14s}
+.work .landing.used,.work .mark.used {opacity:.44;box-shadow:inset 0 0 0 .7cqw #665447}
+.work .wp.hint,.work .wp.over,.work .wp:focus-visible,.work .ringed {outline:.85cqw solid #235d56;outline-offset:.35cqw;box-shadow:0 0 0 1.65cqw #ffefbf;z-index:2}
+.work .wp.hint {outline-color:#b16816}
+.work .spec {inset:5% 4% 18%}
+.work strong {position:absolute;bottom:3.2%;font-size:clamp(15px,4cqw,30px);text-align:center}
+.work .duo {inset:0;display:flex;gap:4%;align-items:center;justify-content:center}
+.work .duo>* {position:relative;display:grid;place-items:center;height:93%;width:46%;object-fit:contain}
+.work .duo:has(strong) {flex-direction:column;gap:0}
+.work .duo:has(strong)>* {height:50%;width:100%}
+.work .duo strong {font-size:clamp(12px,3.5cqw,26px)}
+.work .carry {z-index:4;touch-action:none;cursor:grab;background-color:#fff6d1;outline:.5cqw dashed #8c653d;outline-offset:-.8cqw;padding:1.4%}
+.work .carry:active {cursor:grabbing;scale:1.06}
+.work .carry img,.work .carry svg,.work .carry span {pointer-events:none}
+.work .complete {animation:piece-land .51s ease-out both}
+.work.fitted .complete .specimen-img {animation:piece-land .45s ease-out}
+@keyframes piece-land {from {translate:0 -6%;scale:.89;rotate:-3deg}}
+.work .zoom {position:relative;display:block;width:auto;max-width:98%;height:auto;max-height:96%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff5da;box-shadow:0 0 0 .55cqw #926036,0 0 0 1.3cqw #f2ca82,1cqw 2cqw 1.2cqw #40331f44}
+.work .zoom img {position:absolute;max-width:none;left:50%;top:50%;height:auto}
+.work .mounted>.zoom {width:86%}
+.work .carry>.zoom {height:90%}
+.work .petals .zoom {height:95%;box-shadow:none}
+.work .shutter {background-color:#45715c;color:#fff7e9;transition:transform .68s ease,opacity .35s;touch-action:none;cursor:grab}
+.work .shutter b {background:#fff6d9;color:#345a45;border-radius:3em;font-size:clamp(16px,4.4cqw,35px);padding:.38em .82em;box-shadow:0 .19em #48321e55}
+.work .shutter:active {transition:none}
+.work.opened {--open:1}
+.work.opened .shutter {pointer-events:none}
+.work .flap {transform:translateY(calc(-118% * var(--open)));border:.85cqw solid #f2e0b4}
+.work .soil {background-color:#905939;border-radius:0;transform:translateY(calc(110% * var(--open)))}
+.work .shutter.pea,.work .shutter.tomato {border-radius:50%;background-color:#6d9838;transform-origin:right;transform:rotate(calc(102deg * var(--open)))}
+.work .shutter.tomato {background-color:#ce4326}
+.work .shutter.wheel {border-radius:50%;height:auto!important;aspect-ratio:1;top:16.25%!important;border:1.2cqw dotted #fff5d2;transform:rotate(calc(180deg * var(--open))) scale(calc(1 - var(--open)));background-color:#426c79}
+.work.wheel-board:not(.opened) .mounted:nth-child(2) {opacity:var(--open)}
+.work .shutter.join {background:none;box-shadow:none;transform:translateX(calc(-120% * var(--open)))}
+.work .join-base .spec {opacity:.35}
+.work .shutter.path {border-radius:50%;aspect-ratio:1;height:auto!important;transform:translateY(calc(-110% * var(--open)));opacity:calc(1 - var(--open))}
+.work .trace path {stroke-dasharray:1200;animation:trace-stem 1.35s ease both}
+.work.path-board:not(.opened) :is(.trace,.ringed) {opacity:0}
+@keyframes trace-stem {from{stroke-dashoffset:1200}}
+.work .mark,.work .ringed {border-radius:48%;min-width:44px;min-height:44px}
+.work .mark {border:.6cqw dashed #234834a8;background:#fffffc14}
+.work .ringed {animation:piece-land .4s ease}
+.work .evidence {background-color:#f5e7bf;box-shadow:inset 0 .45cqw .5cqw #72593738}
+.work.meadow .landing,.work.pot-bed .landing {background-color:transparent;box-shadow:none}
+.work.meadow::before,.work.pot-bed::before {content:'';position:absolute;inset:83% 0 0;background:#85a157 url(../../kit/art/paper-linen.webp) 0 0/220px;transform:skewY(-2deg)}
+.work.pot-bed .landing {padding-bottom:9%}
+.work.pot-bed .landing:after {content:'';position:absolute;bottom:0;width:55%;height:24%;background:#bd6437 url(../../kit/art/paper-linen.webp) 0 0/220px;clip-path:polygon(0 0,100% 0,83% 100%,17% 100%);border-top:1.9cqw solid #e68f5c}
+.work.look {animation:look .9s ease}
+.work :disabled {cursor:default}
+
+
+.work .ringed {pointer-events:none}
+.work .mark:active {background:linear-gradient(to top,#ffe28c85 var(--trace,0%),transparent var(--trace,0%))}
+.work.opened .flap,.work.opened .tomato,.work.opened .pea,.work.opened .soil {visibility:hidden;transition:transform .67s,visibility 0s .67s}
+.work.ref-9.opened .join-base .spec {opacity:1;transition:opacity .5s}
+.work.ref-9.opened .join {opacity:0;transition:transform .6s,opacity .15s .48s}
+.work.ref-16 .join-base .spec {filter:brightness(0);opacity:.23}
+.work.ref-16.opened .join {transform:translateX(-120%) scale(1.03)}
+.work .landing.used {opacity:.42}
+.work .landing.over {outline:.7cqw solid #316049;box-shadow:0 0 0 1.2cqw #fff4c1}
+.work .duo img {width:46%;height:88%}
+.work .duo:has(strong) .spec {inset:0 0 23%}
+.work .duo .spec svg {width:100%}
+
+
+.work.construction {background-color:#d9e5c5}
+.work.construction .dock {border:.75cqw dashed #68583d;background:#fff8e6db;box-shadow:inset 1px 3px 4px #503a2433}
+.work.construction .dock.over {background-color:#fff3a8}
+.work .loose {touch-action:none;cursor:grab}
+.work .loose:active {z-index:3;cursor:grabbing}
+.work .loose .zoom {height:96%;box-shadow:none}
+.work .grown {animation:fill-gap .46s ease-out}
+.work.finished .grown {animation:fill-gap .46s ease-out}
+.work .cut-stem {clip-path:inset(53% 0 0 0)}
+.work .cut-stem.sunflower,.work .cut-stem.rose {clip-path:inset(61% 0 0 0)}
+.work .cut-stem.sunflower.alt {clip-path:inset(65% 0 0 0)}
+.work .cut-stem.rose.alt {clip-path:inset(48% 0 0 0)}
+@keyframes fill-gap {from {translate:16% -6%;scale:.85}}
+
+
+.work .no-roots {clip-path:inset(0 0 40% 0)}
+.work.finish .hidden-detail {opacity:var(--open);transition:opacity .7s}
+.work.finish.opened .join {opacity:0;transition:transform .55s,opacity .2s .45s}
+.work.finish:not(.opened) .join {background-color:#fff6da;box-shadow:var(--paper-lift)}
+.work .wp.loose .ringed,.work .wp.carry .ringed {min-height:0;min-width:0;outline-width:.42cqw;box-shadow:none}
+.work .wp.loose .zoom {max-width:92%}
+.work.finished .mounted {transition:transform .4s}
+
+
+.work .flying {pointer-events:none;z-index:5;filter:drop-shadow(3px 6px 8px #4e381f44)}
+.work .flying .zoom {height:94%}
+.work.assembling > :not(.flying) {animation-delay:.28s;animation-fill-mode:backwards}
+.work.ref-12.opened .mounted:nth-child(2) {animation:appear .9s ease}
+.work.ref-17.opened .duo img,.work.ref-18.opened .duo img,.work.finish.opened .duo img {animation:piece-land .45s .25s backwards}
+.work.ref-17.opened .duo img+img,.work.ref-18.opened .duo img+img,.work.finish.opened .duo img+img {animation-delay:.62s}
+.work.ref-10.opened svg path:nth-child(2) {stroke-dasharray:1100;animation:trace-stem 1.5s ease both}

@@ -1,11 +1,13 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const chapters = { 'first-look': FirstLook };
+  const chapters = { 'first-look': FirstLook, plants: Plants, animals: Animals };
   const route = Route.create({ app: 'science/living-things.html', order: Object.keys(chapters), parked: 'y7' });
   const program = route.live(chapters);
   const asked = new URLSearchParams(location.search).get('ch');
   const here = Object.hasOwn(chapters, asked) && program.shown(asked) ? asked : '';
+  const yearOne = here === 'plants' || here === 'animals';
+  const topic = chapters[here]?.title;
   const open = ch => location.assign(ch ? '?ch=' + encodeURIComponent(ch) : location.pathname);
   const adults = $('adults'), stage = $('stage'), actions = $('actions');
   const strip = Feel.strip({ text: 'feedback' });
@@ -21,11 +23,12 @@
   const stages = here && program.open(here);
   const ladder = here && Ladder.create({
     stages, storage: program.storage(here),
-    words: { item: 'question', items: 'questions', expert: 'First look' },
+    words: { item: 'question', items: 'questions', expert: topic },
     rules: { gateTopNeed: 9 },
     keep: {
-      save: () => ({ firstLook: job }),
+      save: () => yearOne ? { fieldWork: job.activities } : { firstLook: job },
       load: d => {
+        if (yearOne) { job.activities = d.fieldWork || {}; return; }
         if (!d.firstLook) return;
         const { prints = [], ...saved } = d.firstLook;
         job = { ...blank(), ...saved };
@@ -91,7 +94,7 @@
     $('room').dataset.screen = phase = name;
     $('room').inert = name === 'demo';
     $('hear').hidden = ['demo','cover','card'].includes(name);
-    $('stageLine').textContent = ladder ? ladder.label() : '';
+    $('stageLine').textContent = yearOne ? topic + ' · Stage ' + stages[ladder.stage-1].ref + ' · ' + stages[ladder.stage-1].name : ladder ? ladder.label() : '';
     setLine(line, false);
   }
   function card(title, line, badge = '') {
@@ -118,7 +121,8 @@
 
   function startCard() {
     screen('cover', stages[ladder.stage-1].name);
-    if (ladder.stage === 1) frame('pot');
+    if (yearOne) stage.innerHTML = YearOne.cover(stages[ladder.stage-1].ref);
+    else if (ladder.stage === 1) frame('pot');
     else stage.innerHTML = front(ladder.stage);
     key('Start', () => {
       program.arrive(here);
@@ -336,9 +340,9 @@
     }
   }
   function fieldDemo(n,plan,go,scene) {
-    const first=scene||Fieldwork.demo(n,small());
+    const first=scene||(yearOne ? YearOne.demo(stages[n-1].ref) : Fieldwork.demo(n,small()));
     const items=[first];
-    if(n===3 && !scene) items.push(Fieldwork.fit('beak',[]));
+    if(!yearOne && n===3 && !scene) items.push(Fieldwork.fit('beak',[]));
     screen('demo');
     const token=generation;
     let target;
@@ -369,7 +373,7 @@
   }
   function teachField(plan) {
     const n=plan.stage, state=record(n);
-    const {scenes,question}=Fieldwork.lesson(plan,state,small());
+    const {scenes,question}=yearOne ? YearOne.lesson(stages[n-1].ref,plan,state) : Fieldwork.lesson(plan,state,small());
     let i=0;
     function show() {
       if(i>=scenes.length) return ask(question);
@@ -406,6 +410,7 @@
         again.hidden=false;
         replayAfter=show;
         replayModel=item;
+        if(yearOne) Workshop.bind(stage);
         if(item.fit||item.preview) enablePull(b,act,item.fit);
       }
       speak(item.line);
@@ -447,10 +452,10 @@
     const box=card(stages[plan.stage-1].name,stages[plan.stage-1].line,
       plan.card==='again'?'Let’s watch it again':'✨ New kind of puzzle!');
     const note=document.createElement('p');
-    note.textContent=ladder.label().split(':')[0]+'. Watch me do the first one.';
+    note.textContent=yearOne ? 'Watch me do the first one.' : ladder.label().split(':')[0]+'. Watch me do the first one.';
     box.append(note);
     speak('Here’s a new puzzle.');
-    after(2000,()=>plan.stage===1?demonstrate(plan):fieldDemo(plan.stage,plan,next));
+    after(2000,()=>!yearOne && plan.stage===1?demonstrate(plan):fieldDemo(plan.stage,plan,next));
   }
 
 
@@ -467,8 +472,10 @@
       async act(hand) {
         const b=stage.querySelector('[data-part="'+q.target+'"]');
         const say=async line=>{setLine(line,false);await hand.tell(line);hand.bead();};
-        await say('I choose this one.');
-        await hand.tap(b);
+        const move=yearOne && !Feel.calm() && stage.querySelector('.loose,.carry');
+        await say(move ? 'I move this piece here.' : q.model || 'I choose this one.');
+        if(move) await Workshop.model(hand,stage,b);
+        else await hand.tap(b);
         b.classList.add('found');
         if(q.done) stage.innerHTML=q.done;
         await say(q.shown);
@@ -484,7 +491,7 @@
     }
     const n = phase === 'question' ? current.plan.stage : phase === 'inspect' ? 1 : ladder.stage;
     if (phase==='question') return modelAnswer(current);
-    if (n > 1) return fieldDemo(n,null,again.hidden ? next : replayAfter,replayModel);
+    if (yearOne || n > 1) return fieldDemo(n,null,again.hidden ? next : replayAfter,replayModel);
     if (again.hidden) return demonstrate(null, next);
     demonstrate(null, replayAfter, demoPart);
   }
@@ -571,6 +578,7 @@
       el=frame(q.id,q.flip);
       nodes=targets(el,part=>answer(part));
     }
+    if(yearOne) Workshop.bind(stage);
     if(q.plan.stage!==ladder.stage) $('stageLine').textContent='Practice · '+stages[q.plan.stage-1].name;
     const right = nodes[q.target];
     again.hidden = false;
@@ -631,7 +639,8 @@
       right.classList.remove('hint');
       right.classList.add('found');
       if(q.done) {
-        stage.innerHTML=q.done;
+        if(yearOne) Workshop.assemble(stage,right,q.done);
+        else stage.innerHTML=q.done;
         stage.firstElementChild.classList.add('fitted');
         Feel.snap();
       }
@@ -694,7 +703,7 @@
 
   function end(expert) {
     if (!expert) Stars.done({ kind:'sitting', fullSitting:true, quiet:true });
-    const words = expert ? 'First look expert!' : `That’s ${ladder.sitting()} questions!`;
+    const words = expert ? (stages.length < chapters[here].STAGES.length ? 'A good place to pause.' : topic + ' expert!') : `That’s ${ladder.sitting()} questions!`;
     const choice = 'Would you like to keep going?';
     const box = card(words + (expert ? ' 🏆' : ' 🎉'),choice);
     const buttons = document.createElement('div');
@@ -717,7 +726,7 @@
   function next() {
     if (blocked()) return open('');
     if (ladder.sitting() >= ladder.RULES.sitting) return end(false);
-    if (ladder.stage===1 && ladder.state.seen.includes(1)) {
+    if (!yearOne && ladder.stage===1 && ladder.state.seen.includes(1)) {
       if (!job.observed.includes('flower')) return inspect('flower');
       if (!job.observed.includes('leaf')) return inspect('leaf');
     }
@@ -726,7 +735,7 @@
     if(plan.card==='review' && !ladder.state.seen.includes(plan.stage)) plan=ladder.next();
     if (plan.card === 'end' || plan.card === 'expert') return end(plan.card === 'expert');
     if (plan.card) {
-      if(plan.stage===2 && Kit.setting(smallKey)==null) return chooseVisitors(plan);
+      if(!yearOne && plan.stage===2 && Kit.setting(smallKey)==null) return chooseVisitors(plan);
       return startDemo(plan);
     }
     // A parent can start at any stage. Never test earlier material skipped by that choice.
@@ -734,7 +743,7 @@
     if((plan.review || plan.warm) && (!ladder.state.seen.includes(plan.stage) || copying)) {
       plan={stage:ladder.stage,step:ladder.step,warm:true};
     }
-    if(plan.stage>1) return teachField(plan);
+    if(yearOne || plan.stage>1) return teachField(plan);
     function play() {
       const q = FirstLook.choose(plan,job);
       if (q.met) introduce(q);
@@ -767,7 +776,7 @@
       b.setAttribute('aria-pressed',String(selected));
     }
     heading('Start around');
-    for (const start of route.STARTS) {
+    for (const start of [...route.STARTS, {id:'y1', name:'Year 1'}]) {
       if (Object.values(chapters).some(ch => ch.STAGES.some(st => st.band === start.id))) {
         option(start.name,(program.program().startAt || 'eyfs') === start.id, () => program.startAround(start.id));
       }
@@ -778,14 +787,28 @@
     for (const t of topics) {
       if (t.year === null) key(t.title + ' · Practise again', () => open(t.ch),box,false);
       else option(`${t.title} · ${Route.yearName(t.year)} · ${t.stage} of ${t.of} done`, t.chosen,
-        () => program.choose(t.ch));
+        () => {
+          program.choose(t.ch);
+          if(here && here!==t.ch) open(t.ch);
+        });
     }
   }
   function panel() {
     if (here && blocked()) return open('');
     pause();
     routePanel();
+    const quiet=$('quietAnimals');
+    quiet.hidden=here==='plants'||here==='first-look';
+    const gentle=Kit.setting('living-things:gentle')===true;
+    quiet.textContent=gentle?'Reptiles · Lizard only':'Reptiles · Snake and lizard';
+    quiet.setAttribute('aria-pressed',String(gentle));
+    quiet.onclick=()=>{
+      Kit.setting('living-things:gentle',!gentle);
+      if(here==='animals') { adults.close(); location.reload(); }
+      else panel();
+    };
     const visitorButton=$('visitorMode');
+    visitorButton.hidden=yearOne;
     visitorButton.textContent=small()?'Garden animals · All seven':'Garden animals · Bird, fish and rabbit';
     visitorButton.setAttribute('aria-pressed',String(!small()));
     visitorButton.onclick=()=>{
@@ -796,11 +819,12 @@
     };
     $('lessonControls').hidden = !ladder;
     if (ladder) {
+      document.querySelector('#lessonControls h3').textContent=topic;
       const p = ladder.panel();
-      $('place').textContent = p.where;
+      $('place').textContent = yearOne ? p.where.replace(/^Stage \d+ of \d+/, 'Stage '+stages[ladder.stage-1].ref) : p.where;
       $('rule').textContent = p.rule;
       $('record').textContent = p.skills.map(k => `${k.name} · ${k.f} of ${k.t} right first time`).join(' · ');
-      $('jump').replaceChildren(...p.stages.map(s => new Option(`${s.n}. ${s.name}`,s.n,s.current,s.current)));
+      $('jump').replaceChildren(...chapters[here].STAGES.map((s,i) => new Option(`${s.ref || i+1}. ${s.name}`,i+1,i+1===ladder.stage,i+1===ladder.stage)));
       $('reset').textContent = 'Start this topic again';
       $('easier').disabled = ladder.step === 0;
       $('harder').disabled = ladder.step === ladder.topStep(ladder.stage);
@@ -822,15 +846,25 @@
     act();
     next();
   }
-  $('go').onclick = () => change(() => {
-    // Moving back from a completed chapter must resume here on reload.
-    if(+$('jump').value < stages.length && ladder.state.expert) {
-      ladder.state.expert=false;
-      ladder.state.expertAt='';
-      ladder.state.checkedAt='';
+  function move(n) {
+    // The shared route normally opens a three-stage block. An explicit
+    // grown-up jump can open the full topic before the ladder is created.
+    if (n > stages.length) {
+      program.choose(here);
+      location.assign('?ch='+here+'&move='+n);
+      return;
     }
-    ladder.moveTo(+$('jump').value);
-  });
+    change(() => {
+      // Moving back from a completed chapter must resume here on reload.
+      if(ladder.state.expert) {
+        ladder.state.expert=false;
+        ladder.state.expertAt='';
+        ladder.state.checkedAt='';
+      }
+      ladder.moveTo(n);
+    });
+  }
+  $('go').onclick = () => move(+$('jump').value);
   $('easier').onclick = () => change(() => ladder.easier());
   $('harder').onclick = () => change(() => ladder.harder());
   $('show').onclick = () => {
@@ -839,7 +873,7 @@
     else if (!again.hidden) replay();
     else {
       demo.stop();
-      if(ladder.stage===1) demonstrate(null,next);
+      if(!yearOne && ladder.stage===1) demonstrate(null,next);
       else fieldDemo(ladder.stage,null,next);
     }
   };
@@ -877,11 +911,17 @@
     }
   });
   soundLabels();
-  Feel.keys('.pp-key,.hit,.spot,.activity-tap,#hear');
+  Feel.keys('.work button,.pp-key,.hit,.spot,.activity-tap,#hear');
   window.LivingThingsGame = { ladder, route, program, demo, get phase(){ return phase; },
     get question(){ return phase === 'question' ? current : null; }, get job(){ return job; } };
   if (here && blocked()) return open('');
   if (asked && !here) return location.replace(location.pathname);
   if (!here) return cover();
+  const destination=Number(new URLSearchParams(location.search).get('move'));
+  if(Number.isInteger(destination) && destination>0 && destination<=stages.length) {
+    history.replaceState(null,'','?ch='+here);
+    program.arrive(here);
+    return move(destination);
+  }
   startCard();
 })();
