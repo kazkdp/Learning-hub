@@ -208,7 +208,7 @@
       vs.find((v) => /en-GB/i.test(v.lang)) || vs.find((v) => /^en/i.test(v.lang)) || null;
   }
   if ('speechSynthesis' in window) { pickVoice(); try { window.speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch (e) {} }
-  const voiceOn = () => setting('readAloud') !== false;
+  const voiceOn = () => setting('voice') !== false;
   const soundsOn = () => setting('sounds') !== false;
   let talkGen = 0;
   const keepU = [];
@@ -1719,7 +1719,7 @@
     $('expertBtn').addEventListener('click', () => { hide('expertCard'); nextPuzzle(); });
     $('soundBtn').addEventListener('click', () => {
       const on = !(voiceOn() || soundsOn());
-      setting('readAloud', on); setting('sounds', on);
+      setting('voice', on); setting('sounds', on);
       if (!on) stopTalk();
       updateSoundBtn();
     });
@@ -1738,7 +1738,7 @@
     $('gpUndoJump').addEventListener('click', () => { ladder.undoJump(); here(); });
     $('gpHarder').addEventListener('click', () => { ladder.harder(); here(); });
     $('gpShow').addEventListener('click', () => { hide('gpCard'); stopDemo(); hideCards(); started = true; showNewKind(ladder.stage, 'again'); });
-    $('gpVoice').addEventListener('click', () => { setting('readAloud', !voiceOn()); if (!voiceOn()) stopTalk(); renderGrownups(); updateSoundBtn(); });
+    $('gpVoice').addEventListener('click', () => { setting('voice', !voiceOn()); if (!voiceOn()) stopTalk(); renderGrownups(); updateSoundBtn(); });
     $('gpSounds').addEventListener('click', () => { setting('sounds', !soundsOn()); renderGrownups(); updateSoundBtn(); });
     $('gpTags').addEventListener('click', () => { const k = Object.keys(TAGS); st.tags = k[(k.indexOf(st.tags) + 1) % k.length]; saveState(); renderGrownups(); if (P && P.scene && P.scene.setup && !P.pics) buildScene(P.scene); });
     $('gpReset').addEventListener('click', () => {

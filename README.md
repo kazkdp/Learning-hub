@@ -17,6 +17,7 @@ This file is a map. Rules live in the files it points to.
 | `story-time/AI-INSTRUCTIONS.md` | Story Time production, ten questions, replay and release. |
 | `books/LIBRARY-RULES.md` | The Library book format. |
 | `books/HOW-TO-MAKE-A-BOOK.md` | How ChatGPT/Codex makes a Library book, step by step. |
+| `books/STORY-PLAN.md` | What each of the 100 books is about, who lives in each world, and the rules for a good story. |
 
 ## The shared parts (`kit/`)
 

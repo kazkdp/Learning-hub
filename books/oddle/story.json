@@ -1,0 +1,198 @@
+{
+  "id": "oddle",
+  "title": "Oddle",
+  "band": "eyfs",
+  "topic": "Strange and funny",
+  "series": "Oddle",
+  "cloth": "sage",
+  "coverPage": 1,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "This is Oddle. Oddle is round. Oddle is soft. He lives{lives-in} in a blue bowl.",
+    "Press Oddle, and he keeps the shape. Then, flump! He is round again.",
+    "One day, Oddle woke up. He was not round. He had one big dot. He had four little dots.\n\"Who did that?\" said Oddle.",
+    "Was it Spoon? Press. Hold. Look! One long dip. It was not Spoon. Flump!",
+    "Was it Key? Press. Hold. Look! A ring and a zigzag. It was not Key. Flump!",
+    "Was it Fork? Press. Hold. Look! Four long lines. It was not Fork. Flump!",
+    "It was night. The kitchen was dark. Oddle did not go to sleep. Pad, pad, pad. What was that?",
+    "It was warm. It was fluffy. It stepped on Oddle. Press. Hold.",
+    "Look! One big dot. Four little dots. It was Cat!",
+    "Cat curled up on Oddle. \"You are the best bed,\" said Cat. Purr. This time, Oddle did not flump."
+  ],
+  "layouts": [
+    "right",
+    "centre",
+    "left",
+    "inset-right",
+    "inset",
+    "inset-right",
+    "corner-left",
+    "centre",
+    "right",
+    "left"
+  ],
+  "talk": {
+    "order": [
+      4,
+      7,
+      10
+    ],
+    "questions": [
+      {
+        "ask": "Who left the dots on Oddle?",
+        "right": 10,
+        "wrong": [
+          4,
+          6
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "oddle": {
+      "phonics": [
+        "odd",
+        "le"
+      ]
+    },
+    "bowl": {
+      "phonics": [
+        "b",
+        "ow",
+        "l"
+      ]
+    },
+    "press": {
+      "phonics": [
+        "p",
+        "r",
+        "e",
+        "ss"
+      ]
+    },
+    "keeps": {
+      "phonics": [
+        "k",
+        "ee",
+        "p",
+        "s"
+      ]
+    },
+    "flump": {
+      "phonics": [
+        "f",
+        "l",
+        "u",
+        "m",
+        "p"
+      ]
+    },
+    "dots": {
+      "phonics": [
+        "d",
+        "o",
+        "t",
+        "s"
+      ]
+    },
+    "spoon": {
+      "phonics": [
+        "s",
+        "p",
+        "oo",
+        "n"
+      ]
+    },
+    "dip": {
+      "phonics": [
+        "d",
+        "i",
+        "p"
+      ]
+    },
+    "key": {
+      "phonics": [
+        "k",
+        "ey"
+      ]
+    },
+    "ring": {
+      "phonics": [
+        "r",
+        "i",
+        "ng"
+      ]
+    },
+    "zigzag": {
+      "phonics": [
+        "zig",
+        "zag"
+      ]
+    },
+    "fork": {
+      "phonics": [
+        "f",
+        "or",
+        "k"
+      ]
+    },
+    "lines": {
+      "phonics": [
+        "l",
+        "i-e",
+        "n",
+        "s"
+      ]
+    },
+    "pad": {
+      "phonics": [
+        "p",
+        "a",
+        "d"
+      ]
+    },
+    "stepped": {
+      "phonics": [
+        "s",
+        "t",
+        "e",
+        "pp",
+        "ed"
+      ]
+    },
+    "cat": {
+      "phonics": [
+        "c",
+        "a",
+        "t"
+      ]
+    },
+    "curled": {
+      "phonics": [
+        "c",
+        "ur",
+        "l",
+        "ed"
+      ]
+    },
+    "purr": {
+      "phonics": [
+        "p",
+        "urr"
+      ]
+    }
+  },
+  "look": "Soft watercolour and pencil on cream, few objects, lots of empty space, no letters or numbers anywhere. Oddle is a smooth, soft, round lump of pale sage green, like very soft dough, about as big as a grapefruit. He has two small dark eyes and a small calm mouth, low on his front, and no arms, legs, hair or clothes. He sits in the same plain blue bowl on the same wooden kitchen table. Marks pressed into him are shallow, clean and easy to read, on top of him where we can see them, and never hurt him: he looks curious or pleased. Cat is a big, fluffy, pale grey cat with round paws: one big pad and four small toes. Spoon, Key and Fork are ordinary things with no faces. Page 3's marks must be exactly the marks a paw makes, because the child solves the mystery from the picture. The marks on page 9 are the same marks.",
+  "pictures": {
+    "p01": "Oddle, round and smooth, in his blue bowl on the kitchen table, looking at us. Far behind, small and pale, Cat sits on the kitchen floor, looking the other way. This is the cover too: leave the top third plain for the title.",
+    "p02": "One finger-sized round dent in the top of Oddle, with a wooden button lying beside the bowl that is exactly the size of the dent. Oddle looks pleased.",
+    "p03": "Morning light. Oddle has one big round dent with four small round dents in a curve above it, clear and easy to count. He looks up at them, puzzled.",
+    "p04": "A silver spoon lies beside Oddle. One long, smooth, oval dip in Oddle. No other marks.",
+    "p05": "An old brass key lies beside Oddle. Pressed into him is the key's shape: a ring at one end and a zigzag at the other. No other marks.",
+    "p06": "A silver fork with four prongs lies beside Oddle. Pressed into him are four long, straight lines side by side. No other marks.",
+    "p07": "Night in the kitchen, dark blue and gentle, with a little moonlight on the table. Oddle, round and smooth, is wide awake in his bowl and looks to one side. No cat yet, only a soft shadow at the edge of the table.",
+    "p08": "Close up: one big, fluffy, pale grey paw pressing gently into the top of Oddle. Only the paw and the leg are seen. Oddle's eyes are wide, and he is smiling.",
+    "p09": "Moonlight. Oddle has one big dent and four small dents, the same as on page 3. Cat stands beside the bowl on the table with one paw lifted, looking at him.",
+    "p10": "Cat curled up asleep on top of Oddle in the blue bowl, like a cushion, with Oddle squashed wide and happy underneath, his eyes closed and smiling."
+  }
+}

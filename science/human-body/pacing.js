@@ -8,7 +8,7 @@
   // Says one line, or a list of lines one after another (a question, then its clue; the names on the cards). Each is a
   // line of its own, so each can be one recording. Anything said later, or hush(), ends the list.
   async function say(lines) {
-    if (root.Kit?.setting?.('readAloud') === false || !root.Kit?.speakThen) return;
+    if (root.Kit?.setting?.('voice') === false || !root.Kit?.speakThen) return;
     const mine = ++saying;
     for (const line of [].concat(lines).filter(Boolean)) {
       if (mine !== saying) return;

@@ -252,7 +252,7 @@
     var speed = function () { return Math.max(1, Number(api.speed) || 1); };
     var K = function () { return window.Kit || {}; };
     var soundsOn = function () { return !K().setting || Kit.setting('sounds') !== false; };
-    var voiceOn = function () { return !!K().speak && (!K().setting || Kit.setting('readAloud') !== false); };
+    var voiceOn = function () { return !!K().speak && (!K().setting || Kit.setting('voice') !== false); };
     function speak(text) {
       var guess = (700 + String(text).length * 62) / speed();
       if (!voiceOn()) return sleep(guess);

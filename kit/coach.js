@@ -49,7 +49,7 @@
     /* ---------- voice and sounds (the hub's shared settings) ---------- */
     function setting(k) { return window.Kit ? Kit.setting(k) : undefined; }
     function soundsOn() { return setting('sounds') !== false; }
-    function voiceOn() { return setting('readAloud') !== false; }
+    function voiceOn() { return setting('voice') !== false; }
     function say(text, force) {
       if (!text) return;
       if (!voiceOn() && !force) return;
@@ -440,7 +440,7 @@
       if (soundBtn) {
         soundBtn.addEventListener('click', function () {
           var on = !(soundsOn() || voiceOn());
-          if (window.Kit) { Kit.setting('sounds', on); Kit.setting('readAloud', on); }
+          if (window.Kit) { Kit.setting('sounds', on); Kit.setting('voice', on); }
           if (!on && window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) {} }
           if (!on && window.Kit && Kit.stopSpeaking) { try { Kit.stopSpeaking(); } catch (e) {} }
           updatePanel();
@@ -448,7 +448,7 @@
         drawSoundBtn();
       }
       $('gpVoice').addEventListener('click', function () {
-        if (window.Kit) Kit.setting('readAloud', !voiceOn());
+        if (window.Kit) Kit.setting('voice', !voiceOn());
         if (!voiceOn()) {
           if (window.Kit && Kit.stopSpeaking) Kit.stopSpeaking();
           else if ('speechSynthesis' in window) window.speechSynthesis.cancel();

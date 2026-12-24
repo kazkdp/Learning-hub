@@ -12,7 +12,7 @@
   const warmups = [];
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   const answer = key => $('answers').querySelector('[data-key="' + key + '"]');
-  const voiceOn = () => Kit.setting('readAloud') !== false;
+  const voiceOn = () => Kit.setting('voice') !== false;
   let current, reading = 0, idle, round = 0, bias = false;
 
   function say(text, minimum = 0) {

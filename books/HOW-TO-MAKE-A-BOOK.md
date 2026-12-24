@@ -12,7 +12,7 @@ You can make a whole book from here: the story, the pictures and the Google voic
 ## The steps
 
 1. **Take the next book:** `python3 tools/bake-book.py start --by ChatGPT` (or your own name). It takes the first book on `books/WAITING-LIST.md` and marks it as yours on the live site, so nobody else makes it. If Kas names a book, add it: `start "three little pigs" --by ChatGPT`. For an idea with no proper title yet, choose one with `--title "The Late Snail"`. If you can't finish a book, `drop <slug>` puts it back. Then **get the latest `main`**, before every book: `git switch main`, then `git pull`. If git says your own changes are in the way, `git stash -u` puts them aside safely.
-2. **Write the story**, unless `start` said there is one, in `books/<slug>/story.json` (format below). Kas agrees the story before any picture is painted.
+2. **Write the story**, unless `start` said there is one, in `books/<slug>/story.json` (format below). First read `books/STORY-PLAN.md`: the idea for this book, whose world it is, and the rules for a story worth asking for again. Kas agrees the story before any picture is painted.
 3. **See which words are new:** `python3 tools/bake-book.py check <slug>`. It lists the words already recorded and the new ones. Where a recorded word says the same thing just as well, use it: the child meets it again, and nothing needs recording. Never bend a sentence out of shape to save a word.
 4. **Choose a layout for every page, then paint.** Put one layout name for each page in `layouts` in `story.json` (see "Choosing a layout" below), so you know where each picture needs its quiet space. Paint into `books/<slug>/raw/`, exactly as `books/ART-REQUEST.md` says. Don't stop between pictures: finish the book. If a finished picture suits another layout better, just change its name in the list.
 5. **Record and build:** `python3 tools/bake-book.py bake <slug>`. It makes the pictures web-sized, records each page, records only the new words, times every word for the highlighting, records the questions at the end, and writes `book.json`, the word bank and the catalogue. Use only this tool: don't write your own script, and don't record or time anything another way. To record a page again: `--again 3`, only if it came out wrong.
@@ -59,6 +59,7 @@ Make one book at a time.
 ```
 
 - `topic` is the shelf and `cloth` is the colour of the cover: `LIBRARY-RULES.md` §3 lists both.
+- `series`: whose book it is, for a character or world with more than one book. It is the fourth part of the book's line on the waiting list. Leave it out if there isn't one.
 - `coverPage`: the page whose picture is the cover too. Its top third stays plain, because the title is printed there. Choose one that doesn't give the ending away.
 - `pages`: one string for each page. Write numbers as words. `\n` starts a new line, such as when someone else speaks. Up to Year 2 the reader puts every sentence on its own line by itself.
 - `layouts`: one layout name for each page, in order.

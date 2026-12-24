@@ -63,3 +63,10 @@ Story Time reads its questions in the device's own voice: each new story brings 
 `kit/kit.js` looks after this, so an app doesn't have to: it waits for the recordings to arrive, wakes the sound on every tap and when the child comes back to the page, starts a stuck sound again, and says the line in the device's voice if a recording hasn't come after 9 seconds.
 
 An app that waits for a line to end (a demo) uses `Kit.speakThen(words, ms)`: `ms` is counted from when the line can be heard. Don't start a timer when the line is asked for, or the animation runs on in silence on a slow connection.
+
+## Turning Ollie's voice off (24 Dec 2026)
+
+Ask `Kit.voiceOn()`. Only an app's own Voice or Sound switch turns it off, by saving `Kit.setting('voice', false)`.
+`readAloud` means one thing only: "read each question out by itself" (off unless a grown-up ticks it). Never use it
+to decide whether Ollie talks: a box unticked in one app used to silence him in all of them.
+

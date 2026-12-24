@@ -7,6 +7,7 @@
       "band": "eyfs",
       "pageCount": 10,
       "topic": "Everyday stories",
+      "series": "Pip",
       "cloth": "clay",
       "cover": "books/pips-little-red-mitten/cover.webp",
       "book": "books/pips-little-red-mitten/book.json"
@@ -17,6 +18,7 @@
       "band": "eyfs",
       "pageCount": 10,
       "topic": "Everyday stories",
+      "series": "Pip",
       "cloth": "blue",
       "cover": "books/pips-cosy-basket/cover.webp",
       "book": "books/pips-cosy-basket/book.json"
@@ -27,6 +29,7 @@
       "band": "y1",
       "pageCount": 12,
       "topic": "Mysteries",
+      "series": "Ben",
       "cloth": "gold",
       "cover": "books/who-ate-the-cake/cover.webp",
       "book": "books/who-ate-the-cake/book.json"
@@ -47,6 +50,7 @@
       "band": "y3",
       "pageCount": 10,
       "topic": "Poems and plays",
+      "series": "Frog and Owl",
       "cloth": "lavender",
       "cover": "books/frog-and-owl-share-a-tree/cover.webp",
       "book": "books/frog-and-owl-share-a-tree/book.json"
@@ -57,6 +61,7 @@
       "band": "y4",
       "pageCount": 16,
       "topic": "Mysteries",
+      "series": "Idris",
       "cloth": "blue",
       "cover": "books/the-lighthouse-code/cover.webp",
       "book": "books/the-lighthouse-code/book.json"
