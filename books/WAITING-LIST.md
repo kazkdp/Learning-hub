@@ -12,9 +12,10 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## Being made now
 
+- Juno and the Lift · Year 2 · Strange and funny · Juno and the Lift · Antigravity, 24 Dec 2026
+
 ## Story ready
 
-- Juno and the Lift · Year 2 · Strange and funny · Juno and the Lift
 - Slow Street · Year 3 · Strange and funny · Slow Street
 - The Comet Yard · Year 3 · Strange and funny · The Comet Yard
 - Where Is Cat? · Reception · Everyday stories
