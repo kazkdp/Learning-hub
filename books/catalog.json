@@ -150,6 +150,17 @@
       "series": "Juno and the Lift",
       "cover": "books/juno-and-the-lift/cover.webp",
       "book": "books/juno-and-the-lift/book.json"
+    },
+    {
+      "id": "slow-street",
+      "title": "Slow Street",
+      "band": "y3",
+      "pageCount": 17,
+      "topic": "Strange and funny",
+      "cloth": "teal",
+      "series": "Slow Street",
+      "cover": "books/slow-street/cover.webp",
+      "book": "books/slow-street/book.json"
     }
   ]
 }
