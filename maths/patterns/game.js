@@ -13,7 +13,7 @@
    - Kas, 15 Dec 2026: only a few words after a puzzle. */
 (function () {
   'use strict';
-  const A = window.PArt, PW = window.PWorlds, SC = window.PScenes, Train = window.PTrain;
+  const A = window.PArt, PW = window.PWorlds, SC = window.PScenes, Interaction = window.PInteraction;
   const { WORLDS, KINDS, kindOf } = PW;
   const { STAGES } = window.PStages;
   const TOP = STAGES.length;
@@ -140,7 +140,7 @@
   /* ---------- screens ---------- */
   let screenNow = 'map';
   function screen(name) {
-    Train.layout(name === 'play' && isTrain());
+    Interaction.layout(name === 'play');
     screenNow = name;
     ['map', 'play', 'card', 'summary'].forEach(s => { $('#' + s).hidden = s !== name; });
     document.body.dataset.screen = name;
@@ -150,7 +150,7 @@
     msgText = text;
     const m = $('#msg');
     m.dataset.kind = kind || 'info';
-    m.classList.toggle('repeat-prompt', screenNow === 'play' && isTrain() && text === PZ.prompt);
+    m.classList.toggle('repeat-prompt', screenNow === 'play' && text === PZ.prompt);
     $('#msg-text').textContent = text;
   }
 
@@ -169,8 +169,7 @@
 
   /* ---------- the puzzle screen ---------- */
   let PZ = null, PLAN = null, V = null;
-  const isTrain = () => PZ && PZ.scene.style === 'train';
-  const piece = t => isTrain() ? A.trainPiece(t) : A.svg(t, 'pc');
+  const piece = A.paperPiece;
   function freshV(o) {
     return {
       id: (V ? V.id : 0) + 1, demo: !!o.demo, copy: !!o.copy, locked: !!o.demo, solved: false, revealed: false, lit: false,
@@ -205,9 +204,8 @@
   const FLAVOUR = { warm: 'Warm-up', review: 'Remember this one?', retry: 'Another one like that' };
   function drawAll() { drawTop(); drawPlay(); drawButtons(); }
   function drawPlay() {
-    const W = WORLDS[PZ.w];
-    $('#play').style.setProperty('--tint', W.tint);
     $('#q').textContent = PZ.prompt;
+    $('#q').classList.toggle('long', PZ.prompt.length > 45);
     const fl = $('#flavour');
     fl.hidden = !(PLAN && FLAVOUR[PLAN.flavour]) || V.demo;
     fl.textContent = PLAN && FLAVOUR[PLAN.flavour] || '';
@@ -220,7 +218,7 @@
     sc.innerHTML = SC.render(PZ, V);
     $('#answers').innerHTML = answersHTML();
     $('#answers').className = `answers m-${PZ.mech}${V.locked ? ' locked' : ''}`;
-    Train.prepare((PZ.palette || PZ.opts || []).length);
+    Interaction.prepare(PZ, V);
     V.justId = null; V.justBuilt = false;
   }
   function answersHTML() {
@@ -275,7 +273,7 @@
     setMsg(text || pick(['Not that one. Have another look.', 'Not quite. Look again.', 'Have another look.']), 'try');
   }
   function answer(b, dropped) {
-    if (!b || Train.busy() || !V || V.locked || V.solved || V.revealed || b.getAttribute('aria-disabled') === 'true') return;
+    if (!b || Interaction.busy() || !V || V.locked || V.solved || V.revealed || b.getAttribute('aria-disabled') === 'true') return;
     if (Date.now() < V.cool) return;
     const act = b.dataset.act;
     if (guard && (act === 'opt' || act === 'check' || (act === 'pal' && PZ.mech === 'fill') || (act === 'cell' && (PZ.mech === 'tap' || PZ.mech === 'order')))) {
@@ -293,7 +291,7 @@
   function pickOption(i, btn, dropped) {
     const o = PZ.opts[i];
     if (!o || V.marks['opt' + i]) return;
-    Train.place(btn, o.right, () => markOption(i, btn, o), dropped);
+    Interaction.place(btn, o.right, () => markOption(i, btn, o), dropped);
   }
   function markOption(i, btn, o) {
     V.tries++;
@@ -306,9 +304,8 @@
     const tok = PZ.palette[i];
     if (PZ.mech === 'build') {
       if (V.built.length >= PZ.n) { setMsg('Your train is full. Press Check, or take one off.', 'try'); return; }
-      Train.place(btn, true, () => {
+      Interaction.place(btn, true, () => {
         V.built.push(tok); V.justBuilt = true;
-        if (!isTrain()) sound('tick');
         redraw();
       }, dropped);
       return;
@@ -316,12 +313,12 @@
     const id = PZ.slots[V.fillAt]; if (!id) return;
     const cell = findCell(id);
     const fits = A.key(tok) === A.key(cell.tok);
-    Train.place(btn, fits, () => fillSlot(btn, cell, tok, fits), dropped);
+    Interaction.place(btn, fits, () => fillSlot(btn, cell, tok, fits), dropped);
   }
   function fillSlot(btn, cell, tok, fits) {
     const id = cell.id, i = btn.dataset.i;
     if (fits) {
-      V.filled[id] = tok; V.justId = id; V.fillAt++; V.slotMiss = 0; if (!isTrain()) sound('tick');
+      V.filled[id] = tok; V.justId = id; V.fillAt++; V.slotMiss = 0;
       if (V.fillAt >= PZ.slots.length) solve(V.misses === 0); else { redraw(); setMsg(PZ.slots.length > 1 ? 'Yes. Now the next one.' : PZ.prompt, 'info'); }
       return;
     }
@@ -340,7 +337,7 @@
     if (PZ.mech === 'tap') {
       V.tries++;
       if (PZ.rightIds.includes(id)) {
-        if (isTrain()) Feel.snap();
+        Feel.snap();
         V.marks[id] = 'right'; solve(V.tries === 1); return;
       }
       V.marks[id] = 'nope'; V.misses++;
@@ -355,12 +352,13 @@
         }
         V.sel.add(id);
       }
-      sound('tick'); redraw();
+      if (V.sel.has(id)) Feel.snap(); else sound('tick');
+      redraw();
     } else if (PZ.mech === 'order') {
       if (V.order.includes(id)) return;
       const want = PZ.orderIds[V.order.length];
       if (id === want) {
-        V.order.push(id); V.marks[id] = 'picked'; sound('tick');
+        V.order.push(id); V.marks[id] = 'picked'; Feel.snap();
         if (V.order.length === PZ.orderIds.length) solve(V.misses === 0); else redraw();
         return;
       }
@@ -579,7 +577,7 @@
           const quick = st.quick || n > 0;
           const done = () => {
             carry.hidden = true; carry.innerHTML = ''; st.apply();
-            if (isTrain() && st.to) Feel.snap(); else sound('tick');
+            if (st.to) Feel.snap(); else sound('tick');
             redraw();
           };
           if (st.from) await s.tap(() => $(st.from), { quick, then: () => { if (st.to) { carry.innerHTML = st.carry || ''; const e = $(st.from).getBoundingClientRect(); hold(e.left + e.width / 2, e.top + e.height * 0.7); carry.hidden = false; sound('tick'); } else done(); } });
@@ -599,7 +597,7 @@
   }
   // Ollie in the corner: he shows it once more, the child copies it, then it's back to the same puzzle (as if with a hint)
   function showMeAgain() {
-    if (Train.busy() || screenNow !== 'play' || !V || V.demo || !PLAN) return;
+    if (Interaction.busy() || screenNow !== 'play' || !V || V.demo || !PLAN) return;
     if (!V.copy && !V.solved) resume = { plan: PLAN, pz: PZ };
     P.met[PLAN.e] = 1;
     runDemo(PLAN);
@@ -607,7 +605,7 @@
 
   /* ---------- hints ---------- */
   function showHint() {
-    if (Train.busy() || !V || V.solved || V.locked) return;
+    if (Interaction.busy() || !V || V.solved || V.locked) return;
     const h = PZ.hints[V.hints];
     if (!h) return;
     V.hints++;
@@ -656,10 +654,36 @@
   }
 
   /* ---------- cards: a new stage, the next stage, Pattern Expert ---------- */
-  function stageIcon(n, size) {
-    const stg = stageOf(n), W = WORLDS[stg.w];
-    return `<svg class="card-icon" viewBox="-50 -50 100 100" aria-hidden="true"${size ? ` width="${size}" height="${size}"` : ''}><circle r="48" fill="${W.col}"/><g transform="scale(1.3)">${A.worldIcon(stg.w, W.col)}</g></svg>`;
+  // Each journey ticket and its stage card share the same little paper model.
+  function stageIcon(n) {
+    const kind = stageOf(n).id;
+    const token = (theme, id) => piece({ theme, id });
+    const beads = ids => ids.map(id => token('bead', id)).join('');
+    const dot = id => token('colours', id);
+    const disc = v => piece({ theme: 'num', v });
+    const tile = col => piece({ theme: 'tile', col });
+    const grid = cols => `<span class="patch">${cols.map(tile).join('')}</span>`;
+    const models = {
+      copy: () => A.engine(),
+      next: () => beads(['round','flower']),
+      carry: () => dot('green') + dot('yellow') + dot('green'),
+      three: () => beads(['cube','round','heart']),
+      size: () => dot('blue') + dot('blue'),
+      tiles: () => grid(['blue','yellow','yellow','blue']),
+      long: () => grid(['red','yellow','blue','green']),
+      count: () => disc(2) + disc(4),
+      grow: () => SC.blocksSvg([[0,0],[1,0],[1,1],[2,0],[2,1],[2,2]], 'green'),
+      turns: () => piece({ theme: 'turn', g: 'arrow', col: 'blue', deg: 90 }),
+      mirror: () => grid(['red','red','yellow','yellow']),
+      missing: () => beads(['star']) + '<span class="unknown">?</span>',
+      wrong: () => dot('blue') + dot('red') + dot('blue'),
+      repeat: () => beads(['round','cube','round','cube']),
+      far: () => disc(1) + '<span>…</span>' + disc(9),
+      machine: () => '<span class="rule-window">+ 3</span>'
+    };
+    return `<span class="model model-${kind}" aria-hidden="true">${models[kind]()}</span>`;
   }
+
   function showCard(type, ev, then) {
     hideOwl();
     screen('card');
@@ -669,12 +693,12 @@
       const stg = stageOf(ev.stage);
       cardLabel = type === 'next' ? 'Keep going' : 'Let’s go';
       h = `<div class="card-in">${stageIcon(ev.stage)}` +
-        `<p class="card-kicker">${type === 'next' ? '⬆️ Next stage! ' : ''}Stage ${ev.stage} of ${TOP}</p><h2>${esc(stg.name)}</h2><p class="card-text">${esc(stg.line)}</p></div>`;
+        `<p class="card-kicker">${type === 'next' ? 'Next stage! ' : ''}Stage ${ev.stage} of ${TOP}</p><h2>${esc(stg.name)}</h2><p class="card-text">${esc(stg.line)}</p></div>`;
       setMsg(stg.line, 'info');
     } else {
       cardLabel = '';   // Home and Next are on the card
       sound('level');
-      h = `<div class="card-in"><svg class="card-icon" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" fill="#F4C452"/><g transform="scale(1.3)">${A.worldIcon(8, '#F4C452')}</g></svg>` +
+      h = `<div class="card-in"><div class="sum-star">${A.starIcon(110)}</div>` +
         `<p class="card-kicker">You finished all ${TOP} stages</p><h2>Pattern Expert</h2><p class="card-text">You can spot patterns in lines, circles, tiles, numbers, mirrors and machines. Shall we keep going?</p><div class="sum-btns"><a class="tool" href="../index.html">🏠 Home</a><button type="button" class="tool check" id="card-next">Next${A.icon('next', 24, '#FFFFFF', 3)}</button></div></div>`;
       setMsg('You are a Pattern Expert!', 'good');
     }
@@ -686,68 +710,32 @@
   }
 
   /* ---------- the journey map ---------- */
-  // 16 stops on a winding path: 4 rows of 4 on a wide screen, 2 columns of 8 on a phone held upright.
-  function mapLayout() {
-    const box = $('#map').getBoundingClientRect();
-    const tall = box.width > 0 && box.width < box.height * 0.95;
-    if (tall) {
-      const pts = [];
-      for (let r = 0; r < 8; r++) for (let c = 0; c < 2; c++) pts.push([r % 2 ? [440, 160][c] : [160, 440][c], 76 + r * 146]);
-      return { w: 600, h: 1180, pts, r: 44, font: 25 };
-    }
-    const pts = [];
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) pts.push([r % 2 ? [1135, 820, 505, 190][c] : [190, 505, 820, 1135][c], 70 + r * 145]);
-    return { w: 1326, h: 590, pts, r: 42, font: 22 };
-  }
-  function mapSVG() {
-    const L = mapLayout(), now = ladder.stage - 1, expert = !!ladder.state.expert;
-    const pts = L.pts, seg = [];
-    const p = [pts[0]].concat(pts, [pts[pts.length - 1]]);
-    for (let i = 1; i < p.length - 2; i++) {
-      const [p0, p1, p2, p3] = [p[i - 1], p[i], p[i + 1], p[i + 2]];
-      seg.push(`M${p1[0]} ${p1[1]}C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0]} ${p2[1]}`);
-    }
-    let s = `<svg class="map-svg" viewBox="0 0 ${L.w} ${L.h}" preserveAspectRatio="xMidYMin meet" role="group" aria-label="The pattern journey: ${TOP} stages joined by a path.">` +
-      `<rect x="6" y="6" width="${L.w - 12}" height="${L.h - 12}" rx="24" fill="#F8EEDB"/>`;
-    s += `<path d="${seg.join('')}" fill="none" stroke="#EDDDBD" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>`;
-    seg.forEach((d, i) => { s += `<path d="${d}" fill="none" stroke="${i < now || expert ? '#E3A12A' : '#BF9761'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 16"/>`; });
-    const R = L.r;
-    pts.forEach(([x, y], i) => {
-      const stg = STAGES[i], W = WORLDS[stg.w], state = i < now || expert ? 'done' : i === now ? 'now' : 'later';
-      let g = '';
-      if (state === 'now') g += `<g class="map-go" role="button" tabindex="0" aria-label="Go: stage ${i + 1}, ${esc(stg.name)}"><circle cx="${x}" cy="${y + 10}" r="${R + 44}" fill="transparent"/><circle class="map-pulse" cx="${x}" cy="${y}" r="${R + 12}" fill="none" stroke="#F4C452" stroke-width="7"/>`;
-      g += `<g${state === 'later' ? ' class="later"' : ''}><circle cx="${x}" cy="${y}" r="${R}" fill="#FFFDF7" stroke="#D9C29A" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${R - 8}" fill="${W.col}"/><g transform="translate(${x} ${y}) scale(${((R - 8) / 46).toFixed(2)})">${A.worldIcon(stg.w, W.col)}</g></g>`;
-      g += `<circle cx="${x - R * 0.72}" cy="${y - R * 0.72}" r="15" fill="${state === 'now' ? '#2F5DA8' : '#FFFDF7'}" stroke="${state === 'now' ? '#2F5DA8' : '#D9C29A'}" stroke-width="2.5"/><text x="${x - R * 0.72}" y="${y - R * 0.72 + 6}" text-anchor="middle" class="map-num${state === 'now' ? ' on' : ''}">${i + 1}</text>`;
-      if (state === 'done') g += `<circle cx="${x + R * 0.72}" cy="${y - R * 0.72}" r="15" fill="#F4C452" stroke="#FFFDF7" stroke-width="3"/><path d="M${x + R * 0.72 - 7} ${y - R * 0.72}l5 5 9 -10" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-      const name = stg.short, w = Math.round(name.length * L.font * 0.52 + 26);
-      g += `<rect x="${x - w / 2}" y="${y + R + 6}" width="${w}" height="${L.font + 12}" rx="${(L.font + 12) / 2}" fill="${state === 'now' ? '#2F5DA8' : '#FFFDF7'}" stroke="${state === 'now' ? '#2F5DA8' : '#E2CBA3'}" stroke-width="2"/>` +
-        `<text x="${x}" y="${y + R + 6 + L.font * 0.98}" text-anchor="middle" class="map-label${state === 'now' ? ' on' : ''}" style="font-size:${L.font}px">${esc(name)}</text>`;
-      if (state === 'now') g += '</g>';
-      s += g;
-    });
-    const [cx, cy] = pts[Math.min(now, TOP - 1)];
-    const right = cx + R + 70 < L.w;
-    s += `<g transform="translate(${right ? cx + R + 34 : cx - R - 34} ${cy + 22}) scale(.42)"><g class="owl-bob">${A.owl(false)}</g></g>`;
-    return s + '</svg>';
+  // Reading order stays 1–16. CSS winds the path back across alternate rows.
+  function tickets() {
+    const now = ladder.stage - 1;
+    return STAGES.map((stage, i) => {
+      const done = i < now || ladder.state.expert, go = !done && i === now;
+      const tag = go ? 'button' : 'div';
+      const action = go ? ` type="button" aria-current="step" aria-label="Go: stage ${i + 1}, ${esc(stage.name)}"` : '';
+      return `<${tag} class="ticket ${go ? 'map-go' : done ? 'done' : 'later'}"${action}>
+        <span class="ticket-no">${i + 1}</span>${stageIcon(i + 1)}
+        <span>${esc(stage.short)}</span>${done ? '<span class="stamp">✓</span>' : ''}
+      </${tag}>`;
+    }).join('');
   }
   function showMap() {
     hideOwl();
     screen('map');
     const stg = stageOf(ladder.stage);
-    $('#map').innerHTML = `<div class="map-head"><h2>Your pattern journey</h2><p>${TOP} stages. Each one starts easy.</p></div><div class="map-box"></div>`;
-    $('#map .map-box').innerHTML = mapSVG();
+    $('#map').innerHTML = `<div class="map-head"><svg viewBox="-64 -65 128 136" aria-hidden="true">${A.owl(false)}</svg>
+      <div><h2>Your pattern journey</h2><p>${TOP} stages. Each one starts easy.</p></div></div>
+      <div class="map-box">${tickets()}</div>`;
     setMsg(P.rounds ? `Stage ${ladder.stage}: ${stg.name}. Tap it to go in.` : 'Welcome to Patterns! Tap stage 1 to start.', 'info');
     const go = $('#map .map-go');
-    if (go) {
-      go.addEventListener('click', onMain);
-      go.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onMain(); } });
-    }
+    if (go) go.addEventListener('click', onMain);
     drawTop(); drawButtons();
   }
-  let mapTimer = 0;
-  window.addEventListener('resize', () => { clearTimeout(mapTimer); mapTimer = setTimeout(() => { if (screenNow === 'map') showMap(); }, 200); });
 
-  /* ---------- end of a sitting ---------- */
   function showSummary() {
     hideOwl();
     screen('summary');
@@ -755,7 +743,7 @@
     Stars.done({ quiet: true, kind: 'sitting', tried: session.nonImpulsive, targetSitting: sitLen(), fullSitting: true });
     const n = session.count;
     $('#summary').innerHTML = `<div class="sum-in"><div class="sum-star">${A.starIcon(110)}</div>` +
-      `<h2>That’s ${n} ${n === 1 ? 'puzzle' : 'puzzles'}! 🎉</h2><p class="sum-sub">Shall we keep going?</p>` +
+      `<h2>That’s ${n} ${n === 1 ? 'puzzle' : 'puzzles'}!</h2><p class="sum-sub">Shall we keep going?</p>` +
       `<p class="sum-where">${esc(ladder.label())}</p>` +
       `<div class="sum-btns"><a class="tool" href="../index.html">🏠 Home</a><button type="button" class="tool check" id="sum-next">Next${A.icon('next', 24, '#FFFFFF', 3)}</button></div></div>`;
     $('#sum-next').addEventListener('click', onMain);
@@ -773,7 +761,7 @@
     const tog = (key, label, on) => `<label class="g-toggle"><input type="checkbox" data-set="${key}"${on ? ' checked' : ''}> ${label}</label>`;
     const themes = PW.ALL_THEMES.map(t => {
       const first = Object.keys(A.THEMES[t].pieces)[0];
-      return `<button type="button" class="g-theme" data-theme="${t}" aria-pressed="${SET.themes[t] !== false}">${A.svg({ theme: t, id: first }, 'pc')}${esc(A.THEMES[t].label)}</button>`;
+      return `<button type="button" class="g-theme" data-theme="${t}" aria-pressed="${SET.themes[t] !== false}">${piece({ theme: t, id: first })}${esc(A.THEMES[t].label)}</button>`;
     }).join('');
     const stg = stageOf(ladder.stage), step = stg.steps[ladder.step] || stg.steps[0];
     $('#grown-body').innerHTML =
@@ -852,9 +840,10 @@
     $('#say-btn').innerHTML = A.icon('speak', 22);
     $('#hint-btn').innerHTML = `${A.icon('bulb', 22)}Hint`;
     if (Kit.loadVoicePack) Kit.loadVoicePack(Kit.url('maths/patterns/audio'));
-    againBtn = show.againButton($('#play'), showMeAgain);
+    againBtn = show.againButton($('#help'), showMeAgain);
+    $('#help').prepend(againBtn);
     $('#grown-close').innerHTML = A.icon('close', 22);
-    Train.init(answer);
+    Interaction.init(answer);
     $('#play').addEventListener('click', ev => answer(ev.target.closest('[data-act]')));
     $('#main-btn').addEventListener('click', onMain);
     $('#hint-btn').addEventListener('click', showHint);
