@@ -40,23 +40,6 @@
     "left",
     "inset"
   ],
-  "talk": {
-    "order": [
-      4,
-      10,
-      12
-    ],
-    "questions": [
-      {
-        "ask": "How did Pim stop the wobble?",
-        "right": "She sent another wobble",
-        "wrong": [
-          "She held the houses",
-          "She shut the doors"
-        ]
-      }
-    ]
-  },
   "newWords": {
     "wobbleton": {
       "phonics": [

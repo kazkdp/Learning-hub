@@ -43,23 +43,6 @@
     "inset",
     "left"
   ],
-  "talk": {
-    "order": [
-      3,
-      8,
-      14
-    ],
-    "questions": [
-      {
-        "ask": "Where did the glass for the window come from?",
-        "right": "The torch",
-        "wrong": [
-          "The lamps",
-          "The stopwatch"
-        ]
-      }
-    ]
-  },
   "newWords": {
     "comet": {
       "phonics": [

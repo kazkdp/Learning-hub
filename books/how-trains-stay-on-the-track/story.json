@@ -5,6 +5,23 @@
   "topic": "The real world",
   "cloth": "blue",
   "coverPage": 7,
+  "cover": {
+    "page": 7,
+    "ground": [
+      "#F2B632",
+      "#7E9A4C"
+    ],
+    "ink": "#1E3F66",
+    "title": [
+      "How Trains",
+      "Stay on",
+      "the Track"
+    ],
+    "letters": "bold",
+    "zoom": 1.55,
+    "x": 0.45,
+    "y": 0.56
+  },
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "A train has no steering wheel. The driver can make it go faster or slower, but cannot turn it left or right. So how does it stay on the track?",
@@ -34,23 +51,6 @@
     "left",
     "right"
   ],
-  "talk": {
-    "order": [
-      1,
-      8,
-      12
-    ],
-    "questions": [
-      {
-        "ask": "What steers the train round a bend?",
-        "right": "The wheels",
-        "wrong": [
-          "The driver",
-          "The sand"
-        ]
-      }
-    ]
-  },
   "newWords": {
     "train": {
       "phonics": [

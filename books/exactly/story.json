@@ -6,6 +6,18 @@
   "series": "Exactly",
   "cloth": "gold",
   "coverPage": 2,
+  "cover": {
+    "page": 9,
+    "ground": "#2C64A6",
+    "ink": "#FFE38F",
+    "title": [
+      "Exactly"
+    ],
+    "letters": "poster",
+    "zoom": 1.6,
+    "x": 0.52,
+    "y": 0.42
+  },
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "On Saturday morning, a tall box came to Priya's house. The label said, \"One helper, for one day.\"\nThere was a knock. It came from inside the box.",
@@ -41,23 +53,6 @@
     "right",
     "inset"
   ],
-  "talk": {
-    "order": [
-      2,
-      8,
-      13
-    ],
-    "questions": [
-      {
-        "ask": "How long will Exactly stay?",
-        "right": "Always",
-        "wrong": [
-          "One day",
-          "One week"
-        ]
-      }
-    ]
-  },
   "newWords": {
     "tall": {
       "phonics": [

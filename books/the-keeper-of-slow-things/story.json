@@ -50,23 +50,6 @@
     "left",
     "inset"
   ],
-  "talk": {
-    "order": [
-      2,
-      14,
-      20
-    ],
-    "questions": [
-      {
-        "ask": "How did Wren wake Mr Abernathy without looking away?",
-        "right": "She pulled a string",
-        "wrong": [
-          "She called his name",
-          "She rang a bell"
-        ]
-      }
-    ]
-  },
   "newWords": {
     "card": {
       "phonics": [

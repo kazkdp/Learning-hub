@@ -6,6 +6,22 @@
   "series": "Frog and Owl",
   "cloth": "lavender",
   "coverPage": 2,
+  "cover": {
+    "page": 10,
+    "ground": [
+      "#2A2F66",
+      "#2C3A2C"
+    ],
+    "ink": "#FFE9B0",
+    "title": [
+      "Frog and Owl",
+      "Share a Tree"
+    ],
+    "letters": "storybook",
+    "zoom": 1.6,
+    "x": 0.5,
+    "y": 0.5
+  },
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "voices": {
     "Owl": "en-GB-Chirp3-HD-Algenib",
@@ -23,23 +39,6 @@
     "Owl: It is dark, Frog. You may begin.\nFrog: CROAK! CROAK! Oh! Owl, you are still here.\nOwl: I woke up early. I wanted to hear verse one.\nFrog: Did you like it?\nOwl: It was very loud.\nFrog: Thank you!",
     "Frog: Look, Owl. The moon is over the hill.\nOwl: So it is.\nFrog: Good night, Owl.\nOwl: Good night, Frog.\nFrog: Owl?\nOwl: Yes, Frog?\nFrog: It is nice and quiet, isn't it?\nOwl: It was, Frog. It was."
   ],
-  "talk": {
-    "order": [
-      1,
-      6,
-      9
-    ],
-    "questions": [
-      {
-        "ask": "When does Frog stop singing?",
-        "right": "When the moon is over the hill",
-        "wrong": [
-          "When the sun comes up",
-          "When it is very cold and wet"
-        ]
-      }
-    ]
-  },
   "newWords": {
     "beautiful": {
       "phonics": [

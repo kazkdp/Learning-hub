@@ -4,7 +4,7 @@
 //   1. Required Library files exist (books/LIBRARY-RULES.md, books/catalog.json, books/_words/words-map.json, library/index.html, library/reader.html).
 //   2. library/reader.html uses Web Audio API only (zero <audio> tags, zero new Audio(), zero createElement('audio')).
 //   3. books/catalog.json and books/_words/words-map.json conform to the locked schema.
-//   4. Every book in books/catalog.json has valid cover.webp, book.json, page art/audio files, UK band (eyfs..y6), shelf, cover colour, and valid word timestamps.
+//   4. Every book in books/catalog.json has valid front.webp, cover.webp, book.json, page art/audio files, UK band (eyfs..y6), shelf, cover colour, and valid word timestamps.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -40,6 +40,15 @@ function checkPicture(path) {
   if (!size) problems.push(`${path} is not a WebP picture`);
   else if (size[0] < 500 || size[0] > 1600) problems.push(`${path} is ${size[0]} pixels wide; book pictures are 500 to 1600 pixels wide (1152 full page, ~530 from a 2x2 grid)`);
   return checkSize(path, 'picture');
+}
+
+// The front cover that stands on the shelf (Kas, 24 Dec 2026): printed by tools/make_cover.py from "cover" in story.json.
+function checkFront(id) {
+  const path = `books/${id}/front.webp`;
+  if (!existsSync(path)) { problems.push(`${path} is missing: get the latest main, design "cover" in story.json, then run tools/bake-book.py cover ${id}`); return; }
+  const size = webpSize(path);
+  if (!size || size[0] !== 640 || size[1] !== 800) problems.push(`${path} must be the 640x800 cover that tools/bake-book.py cover ${id} makes`);
+  checkSize(path, 'picture');
 }
 
 function checkExists(path, label) {
@@ -143,29 +152,6 @@ function checkWords(p, prefix, id) {
   });
 }
 
-// Talk about it, at the end of every book: each question must have a place to answer (Kas, 22 Dec 2026).
-function checkTalk(id, pages) {
-  const path = `books/${id}/talk.json`;
-  if (!existsSync(path)) { problems.push(`${path} is missing: every book ends with its questions (tools/bake-book.py talk ${id})`); return; }
-  let talk;
-  try { talk = JSON.parse(readFileSync(path, 'utf8')); } catch (err) { problems.push(`${path} is not valid JSON: ${err.message}`); return; }
-  const isPage = (n) => Number.isInteger(n) && n >= 1 && n <= pages;
-  const { order, questions } = talk;
-  if (!Array.isArray(order) || order.length !== 3 || !order.every((n, i) => isPage(n) && n > (i ? order[i - 1] : 0))) {
-    problems.push(`${path}: order must be three page numbers, first to last`);
-  }
-  if (!Array.isArray(questions) || questions.length < 1 || questions.length > 3) { problems.push(`${path}: needs one to three questions`); return; }
-  for (const q of questions) {
-    const c = q.choices;
-    if (!q.ask || !Array.isArray(c) || new Set(c).size !== 3 || !(c.every(isPage) || c.every((x) => typeof x === 'string' && x))) {
-      problems.push(`${path}: "${q.ask}" needs three different answers, all words or all page numbers`);
-    }
-    if (![0, 1, 2].includes(q.right)) problems.push(`${path}: "${q.ask}" does not say which answer is right`);
-    if (!q.audio || !existsSync(`books/${id}/${q.audio}`)) problems.push(`${path}: "${q.ask}" has no recording`);
-    else checkSize(`books/${id}/${q.audio}`, 'page');
-  }
-}
-
 // 3. Validate books/catalog.json and every listed book
 let bookCount = 0;
 if (hasCatalog) {
@@ -240,7 +226,7 @@ if (hasCatalog) {
         }
 
         if (book.topic !== entry.topic || book.cloth !== entry.cloth) problems.push(`${bookPath}: topic and cloth must match catalog.json`);
-        checkTalk(id, book.pages.length);
+        checkFront(id);      // not counted in the 4 MB: the shelf loads it, not the book
         let kb = checkPicture(coverPath);
         for (const p of book.pages) {
           if (p?.image) kb += checkPicture(join('books', id, p.image));

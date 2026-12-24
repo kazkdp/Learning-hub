@@ -5,6 +5,18 @@
   "topic": "The real world",
   "cloth": "blue",
   "coverPage": 4,
+  "cover": {
+    "page": 8,
+    "ground": "#F4BC3F",
+    "ink": "#B02A25",
+    "title": [
+      "Wheels"
+    ],
+    "letters": "bold",
+    "zoom": 1.6,
+    "x": 0.5,
+    "y": 0.5
+  },
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "My bus has little wheels.",
@@ -34,23 +46,6 @@
     "inset",
     "right"
   ],
-  "talk": {
-    "order": [
-      2,
-      7,
-      10
-    ],
-    "questions": [
-      {
-        "ask": "Where did my bus go slowly at home?",
-        "right": 8,
-        "wrong": [
-          9,
-          10
-        ]
-      }
-    ]
-  },
   "newWords": {
     "slowly": {
       "phonics": [

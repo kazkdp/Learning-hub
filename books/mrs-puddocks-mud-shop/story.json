@@ -6,6 +6,25 @@
   "series": "Mrs Puddock's Mud Shop",
   "cloth": "gold",
   "coverPage": 1,
+  "cover": {
+    "page": 7,
+    "ground": "#4B3527",
+    "ink": "#FFDFA0",
+    "title": [
+      "Mrs Puddock's",
+      "Mud Shop"
+    ],
+    "letters": "storybook",
+    "zoom": 1.45,
+    "x": 0.5,
+    "y": 0.45,
+    "holes": [
+      [
+        0.456,
+        0.679
+      ]
+    ]
+  },
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "Mrs Puddock had a mud shop.",
@@ -35,23 +54,6 @@
     "inset",
     "inset-right"
   ],
-  "talk": {
-    "order": [
-      5,
-      7,
-      9
-    ],
-    "questions": [
-      {
-        "ask": "What did Nib use for Worm's front door?",
-        "right": 11,
-        "wrong": [
-          4,
-          8
-        ]
-      }
-    ]
-  },
   "newWords": {
     "mrs": {
       "phonics": [

@@ -34,23 +34,6 @@
     "left",
     "centre"
   ],
-  "talk": {
-    "order": [
-      2,
-      7,
-      12
-    ],
-    "questions": [
-      {
-        "ask": "Where was Cat when Grandad put on his hat?",
-        "right": 7,
-        "wrong": [
-          3,
-          5
-        ]
-      }
-    ]
-  },
   "newWords": {
     "bedtime": {
       "phonics": [
