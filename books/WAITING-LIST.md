@@ -12,8 +12,6 @@ One list for everybody, so no book is made twice. The next book is the first one
 
 ## Being made now
 
-- Mrs Puddock's Mud Shop · Reception · Strange and funny · Mrs Puddock's Mud Shop · ChatGPT, 24 Dec 2026
-
 ## Story ready
 
 ## Kas's ideas
@@ -122,3 +120,4 @@ One list for everybody, so no book is made twice. The next book is the first one
 - The Three Little Pigs · Year 1 · Tales everyone knows · ChatGPT, 22 Dec 2026
 - Oddle · Reception · Strange and funny · Oddle · ChatGPT, 24 Dec 2026
 - Wheels · Reception · The real world · ChatGPT, 22 Dec 2026
+- Mrs Puddock's Mud Shop · Reception · Strange and funny · Mrs Puddock's Mud Shop · ChatGPT, 24 Dec 2026

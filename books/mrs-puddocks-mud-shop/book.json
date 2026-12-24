@@ -1,0 +1,813 @@
+{
+  "id": "mrs-puddocks-mud-shop",
+  "title": "Mrs Puddock's Mud Shop",
+  "band": "eyfs",
+  "pageCount": 12,
+  "topic": "Strange and funny",
+  "cloth": "gold",
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    {
+      "page": 1,
+      "image": "art/p01.webp",
+      "layout": "right",
+      "audio": "audio/p01.mp3",
+      "text": "Mrs Puddock had a mud shop.",
+      "words": [
+        {
+          "t": "Mrs",
+          "k": "mrs",
+          "s": 250,
+          "e": 540
+        },
+        {
+          "t": "Puddock",
+          "k": "puddock",
+          "s": 540,
+          "e": 950
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 950,
+          "e": 1130
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1130,
+          "e": 1170
+        },
+        {
+          "t": "mud",
+          "k": "mud",
+          "s": 1170,
+          "e": 1430
+        },
+        {
+          "t": "shop.",
+          "k": "shop",
+          "s": 1430,
+          "e": 1840
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "image": "art/p02.webp",
+      "layout": "inset",
+      "audio": "audio/p02.mp3",
+      "text": "Nib had a shelf of dry leaves. Nib liked dry things.",
+      "words": [
+        {
+          "t": "Nib",
+          "k": "nib",
+          "s": 0,
+          "e": 270
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 270,
+          "e": 440
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 440,
+          "e": 480
+        },
+        {
+          "t": "shelf",
+          "k": "shelf",
+          "s": 480,
+          "e": 920
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 920,
+          "e": 1020
+        },
+        {
+          "t": "dry",
+          "k": "dry",
+          "s": 1020,
+          "e": 1290
+        },
+        {
+          "t": "leaves.",
+          "k": "leaves",
+          "s": 1290,
+          "e": 1820
+        },
+        {
+          "t": "Nib",
+          "k": "nib",
+          "s": 2420,
+          "e": 2700
+        },
+        {
+          "t": "liked",
+          "k": "liked",
+          "s": 2700,
+          "e": 3030
+        },
+        {
+          "t": "dry",
+          "k": "dry",
+          "s": 3030,
+          "e": 3290
+        },
+        {
+          "t": "things.",
+          "k": "things",
+          "s": 3290,
+          "e": 3790
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "image": "art/p03.webp",
+      "layout": "inset-right",
+      "audio": "audio/p03.mp3",
+      "text": "In came Pig.\n\"Thick mud, please.\"",
+      "words": [
+        {
+          "t": "In",
+          "k": "in",
+          "s": 310,
+          "e": 510
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 510,
+          "e": 780
+        },
+        {
+          "t": "Pig.",
+          "k": "pig",
+          "s": 780,
+          "e": 1160
+        },
+        {
+          "t": "\"Thick",
+          "k": "thick",
+          "br": true,
+          "s": 1400,
+          "e": 1620
+        },
+        {
+          "t": "mud,",
+          "k": "mud",
+          "s": 1620,
+          "e": 1870
+        },
+        {
+          "t": "please.\"",
+          "k": "please",
+          "s": 1870,
+          "e": 2560
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "image": "art/p04.webp",
+      "layout": "left",
+      "audio": "audio/p04.mp3",
+      "text": "Mrs Puddock tipped up a pot. Nothing came out.",
+      "words": [
+        {
+          "t": "Mrs",
+          "k": "mrs",
+          "s": 280,
+          "e": 580
+        },
+        {
+          "t": "Puddock",
+          "k": "puddock",
+          "s": 580,
+          "e": 980
+        },
+        {
+          "t": "tipped",
+          "k": "tipped",
+          "s": 980,
+          "e": 1290
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 1290,
+          "e": 1420
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1420,
+          "e": 1460
+        },
+        {
+          "t": "pot.",
+          "k": "pot",
+          "s": 1460,
+          "e": 1930
+        },
+        {
+          "t": "Nothing",
+          "k": "nothing",
+          "s": 2150,
+          "e": 2590
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 2590,
+          "e": 2840
+        },
+        {
+          "t": "out.",
+          "k": "out",
+          "s": 2840,
+          "e": 3320
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "image": "art/p05.webp",
+      "layout": "right",
+      "audio": "audio/p05.mp3",
+      "text": "She gave it a tap.\nPLOP!\n\"Just right!\" said Pig.",
+      "words": [
+        {
+          "t": "She",
+          "k": "she",
+          "s": 270,
+          "e": 460
+        },
+        {
+          "t": "gave",
+          "k": "gave",
+          "s": 460,
+          "e": 680
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 680,
+          "e": 780
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 780,
+          "e": 840
+        },
+        {
+          "t": "tap.",
+          "k": "tap",
+          "s": 840,
+          "e": 1290
+        },
+        {
+          "t": "PLOP!",
+          "k": "plop",
+          "br": true,
+          "s": 1970,
+          "e": 2480
+        },
+        {
+          "t": "\"Just",
+          "k": "just",
+          "br": true,
+          "s": 3620,
+          "e": 3920
+        },
+        {
+          "t": "right!\"",
+          "k": "right",
+          "s": 3920,
+          "e": 4420
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 4580,
+          "e": 4820
+        },
+        {
+          "t": "Pig.",
+          "k": "pig",
+          "s": 4820,
+          "e": 5440
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "image": "art/p06.webp",
+      "layout": "inset",
+      "audio": "audio/p06.mp3",
+      "text": "In came Duck.\n\"Runny mud, please.\"",
+      "words": [
+        {
+          "t": "In",
+          "k": "in",
+          "s": 290,
+          "e": 520
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 520,
+          "e": 790
+        },
+        {
+          "t": "Duck.",
+          "k": "duck",
+          "s": 790,
+          "e": 1190
+        },
+        {
+          "t": "\"Runny",
+          "k": "runny",
+          "br": true,
+          "s": 1700,
+          "e": 1940
+        },
+        {
+          "t": "mud,",
+          "k": "mud",
+          "s": 1940,
+          "e": 2180
+        },
+        {
+          "t": "please.\"",
+          "k": "please",
+          "s": 2180,
+          "e": 2720
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "image": "art/p07.webp",
+      "layout": "inset-right",
+      "audio": "audio/p07.mp3",
+      "text": "Mrs Puddock tipped up a pot.\nSplish, splash!\n\"Just right!\" said Duck.",
+      "words": [
+        {
+          "t": "Mrs",
+          "k": "mrs",
+          "s": 670,
+          "e": 1020
+        },
+        {
+          "t": "Puddock",
+          "k": "puddock",
+          "s": 1020,
+          "e": 1420
+        },
+        {
+          "t": "tipped",
+          "k": "tipped",
+          "s": 1420,
+          "e": 1760
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 1760,
+          "e": 1890
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1890,
+          "e": 1940
+        },
+        {
+          "t": "pot.",
+          "k": "pot",
+          "s": 1940,
+          "e": 2350
+        },
+        {
+          "t": "Splish,",
+          "k": "splish",
+          "br": true,
+          "s": 3440,
+          "e": 3870
+        },
+        {
+          "t": "splash!",
+          "k": "splash",
+          "s": 3870,
+          "e": 4510
+        },
+        {
+          "t": "\"Just",
+          "k": "just",
+          "br": true,
+          "s": 5380,
+          "e": 5660
+        },
+        {
+          "t": "right!\"",
+          "k": "right",
+          "s": 5660,
+          "e": 6100
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 6330,
+          "e": 6600
+        },
+        {
+          "t": "Duck.",
+          "k": "duck",
+          "s": 6600,
+          "e": 6950
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "image": "art/p08.webp",
+      "layout": "inset-right",
+      "audio": "audio/p08.mp3",
+      "text": "In came Worm.\n\"A little hill of mud, please.\"",
+      "words": [
+        {
+          "t": "In",
+          "k": "in",
+          "s": 290,
+          "e": 480
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 480,
+          "e": 740
+        },
+        {
+          "t": "Worm.",
+          "k": "worm",
+          "s": 740,
+          "e": 1160
+        },
+        {
+          "t": "\"A",
+          "k": "a",
+          "br": true,
+          "s": 1700,
+          "e": 1800
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 1800,
+          "e": 2100
+        },
+        {
+          "t": "hill",
+          "k": "hill",
+          "s": 2100,
+          "e": 2270
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 2270,
+          "e": 2380
+        },
+        {
+          "t": "mud,",
+          "k": "mud",
+          "s": 2380,
+          "e": 2630
+        },
+        {
+          "t": "please.\"",
+          "k": "please",
+          "s": 2630,
+          "e": 3150
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "image": "art/p09.webp",
+      "layout": "right",
+      "audio": "audio/p09.mp3",
+      "text": "Mrs Puddock made a little hill. Worm dug a hole and went in.",
+      "words": [
+        {
+          "t": "Mrs",
+          "k": "mrs",
+          "s": 380,
+          "e": 700
+        },
+        {
+          "t": "Puddock",
+          "k": "puddock",
+          "s": 700,
+          "e": 1050
+        },
+        {
+          "t": "made",
+          "k": "made",
+          "s": 1050,
+          "e": 1260
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1260,
+          "e": 1310
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 1310,
+          "e": 1580
+        },
+        {
+          "t": "hill.",
+          "k": "hill",
+          "s": 1580,
+          "e": 1970
+        },
+        {
+          "t": "Worm",
+          "k": "worm",
+          "s": 2320,
+          "e": 2680
+        },
+        {
+          "t": "dug",
+          "k": "dug",
+          "s": 2680,
+          "e": 2870
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 2870,
+          "e": 2900
+        },
+        {
+          "t": "hole",
+          "k": "hole",
+          "s": 2900,
+          "e": 3350
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 3350,
+          "e": 3540
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 3540,
+          "e": 3820
+        },
+        {
+          "t": "in.",
+          "k": "in",
+          "s": 3820,
+          "e": 4160
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "image": "art/p10.webp",
+      "layout": "left",
+      "audio": "audio/p10.mp3",
+      "text": "\"Just right!\" said Worm.\n\"Now I need a front door.\"",
+      "words": [
+        {
+          "t": "\"Just",
+          "k": "just",
+          "s": 180,
+          "e": 440
+        },
+        {
+          "t": "right!\"",
+          "k": "right",
+          "s": 440,
+          "e": 970
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 970,
+          "e": 1210
+        },
+        {
+          "t": "Worm.",
+          "k": "worm",
+          "s": 1210,
+          "e": 1550
+        },
+        {
+          "t": "\"Now",
+          "k": "now",
+          "br": true,
+          "s": 1890,
+          "e": 2120
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 2120,
+          "e": 2220
+        },
+        {
+          "t": "need",
+          "k": "need",
+          "s": 2220,
+          "e": 2390
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 2390,
+          "e": 2430
+        },
+        {
+          "t": "front",
+          "k": "front",
+          "s": 2430,
+          "e": 2760
+        },
+        {
+          "t": "door.\"",
+          "k": "door",
+          "s": 2760,
+          "e": 3280
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "image": "art/p11.webp",
+      "layout": "inset",
+      "audio": "audio/p11.mp3",
+      "text": "Nib picked one small, dry leaf. It fitted the hole.",
+      "words": [
+        {
+          "t": "Nib",
+          "k": "nib",
+          "s": 0,
+          "e": 310
+        },
+        {
+          "t": "picked",
+          "k": "picked",
+          "s": 310,
+          "e": 660
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 660,
+          "e": 990
+        },
+        {
+          "t": "small,",
+          "k": "small",
+          "s": 990,
+          "e": 1530
+        },
+        {
+          "t": "dry",
+          "k": "dry",
+          "s": 1530,
+          "e": 1850
+        },
+        {
+          "t": "leaf.",
+          "k": "leaf",
+          "s": 1850,
+          "e": 2300
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 2750,
+          "e": 2850
+        },
+        {
+          "t": "fitted",
+          "k": "fitted",
+          "s": 2850,
+          "e": 3200
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3200,
+          "e": 3280
+        },
+        {
+          "t": "hole.",
+          "k": "hole",
+          "s": 3280,
+          "e": 3710
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "image": "art/p12.webp",
+      "layout": "inset-right",
+      "audio": "audio/p12.mp3",
+      "text": "Nib tapped on the leaf.\nTap, tap.\n\"Who is it?\" said Worm.",
+      "words": [
+        {
+          "t": "Nib",
+          "k": "nib",
+          "s": 640,
+          "e": 900
+        },
+        {
+          "t": "tapped",
+          "k": "tapped",
+          "s": 900,
+          "e": 1230
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 1230,
+          "e": 1320
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1320,
+          "e": 1400
+        },
+        {
+          "t": "leaf.",
+          "k": "leaf",
+          "s": 1400,
+          "e": 1840
+        },
+        {
+          "t": "Tap,",
+          "k": "tap",
+          "br": true,
+          "s": 2290,
+          "e": 2530
+        },
+        {
+          "t": "tap.",
+          "k": "tap",
+          "s": 2530,
+          "e": 2930
+        },
+        {
+          "t": "\"Who",
+          "k": "who",
+          "br": true,
+          "s": 3630,
+          "e": 3780
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 3780,
+          "e": 3930
+        },
+        {
+          "t": "it?\"",
+          "k": "it",
+          "s": 3930,
+          "e": 4240
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 4490,
+          "e": 4750
+        },
+        {
+          "t": "Worm.",
+          "k": "worm",
+          "s": 4750,
+          "e": 5120
+        }
+      ]
+    }
+  ]
+}

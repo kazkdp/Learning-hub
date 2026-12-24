@@ -1,0 +1,208 @@
+{
+  "id": "mrs-puddocks-mud-shop",
+  "title": "Mrs Puddock's Mud Shop",
+  "band": "eyfs",
+  "topic": "Strange and funny",
+  "series": "Mrs Puddock's Mud Shop",
+  "cloth": "gold",
+  "coverPage": 1,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "Mrs Puddock had a mud shop.",
+    "Nib had a shelf of dry leaves. Nib liked dry things.",
+    "In came Pig.\n\"Thick mud, please.\"",
+    "Mrs Puddock tipped up a pot. Nothing came out.",
+    "She gave it a tap.\nPLOP!\n\"Just right!\" said Pig.",
+    "In came Duck.\n\"Runny mud, please.\"",
+    "Mrs Puddock tipped up a pot.\nSplish, splash!\n\"Just right!\" said Duck.",
+    "In came Worm.\n\"A little hill of mud, please.\"",
+    "Mrs Puddock made a little hill. Worm dug a hole and went in.",
+    "\"Just right!\" said Worm.\n\"Now I need a front door.\"",
+    "Nib picked one small, dry leaf. It fitted the hole.",
+    "Nib tapped on the leaf.\nTap, tap.\n\"Who is it?\" said Worm."
+  ],
+  "layouts": [
+    "right",
+    "inset",
+    "inset-right",
+    "left",
+    "right",
+    "inset",
+    "inset-right",
+    "inset-right",
+    "right",
+    "left",
+    "inset",
+    "inset-right"
+  ],
+  "talk": {
+    "order": [
+      5,
+      7,
+      9
+    ],
+    "questions": [
+      {
+        "ask": "What did Nib use for Worm's front door?",
+        "right": 11,
+        "wrong": [
+          4,
+          8
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "mrs": {
+      "phonics": [
+        "mrs"
+      ],
+      "say": "Missus"
+    },
+    "puddock": {
+      "phonics": [
+        "pud",
+        "dock"
+      ]
+    },
+    "shop": {
+      "phonics": [
+        "sh",
+        "o",
+        "p"
+      ]
+    },
+    "nib": {
+      "phonics": [
+        "n",
+        "i",
+        "b"
+      ]
+    },
+    "things": {
+      "phonics": [
+        "th",
+        "i",
+        "ng",
+        "s"
+      ]
+    },
+    "please": {
+      "phonics": [
+        "p",
+        "l",
+        "ea",
+        "se"
+      ]
+    },
+    "tipped": {
+      "phonics": [
+        "t",
+        "i",
+        "pp",
+        "ed"
+      ]
+    },
+    "nothing": {
+      "phonics": [
+        "noth",
+        "ing"
+      ]
+    },
+    "tap": {
+      "phonics": [
+        "t",
+        "a",
+        "p"
+      ]
+    },
+    "plop": {
+      "phonics": [
+        "p",
+        "l",
+        "o",
+        "p"
+      ]
+    },
+    "duck": {
+      "phonics": [
+        "d",
+        "u",
+        "ck"
+      ]
+    },
+    "runny": {
+      "phonics": [
+        "run",
+        "ny"
+      ]
+    },
+    "splish": {
+      "phonics": [
+        "s",
+        "p",
+        "l",
+        "i",
+        "sh"
+      ]
+    },
+    "worm": {
+      "phonics": [
+        "w",
+        "or",
+        "m"
+      ]
+    },
+    "dug": {
+      "phonics": [
+        "d",
+        "u",
+        "g"
+      ]
+    },
+    "hole": {
+      "phonics": [
+        "h",
+        "o-e",
+        "l"
+      ]
+    },
+    "picked": {
+      "phonics": [
+        "p",
+        "i",
+        "ck",
+        "ed"
+      ]
+    },
+    "fitted": {
+      "phonics": [
+        "fit",
+        "ted"
+      ]
+    },
+    "tapped": {
+      "phonics": [
+        "t",
+        "a",
+        "pp",
+        "ed"
+      ]
+    }
+  },
+  "look": "Soft watercolour and pencil on cream. A woodland shop under a tree. Mrs Puddock is a very proper olive toad in a plum apron and tiny round spectacles. Nib is a little brown hedgehog with a dry wooden shelf of leaves. A pink pig, a white duck with orange feet and a small rose-pink earthworm visit in turn. Plain terracotta pots. No writing. Nib stays on dry ground.",
+  "pictures": {
+    "p01": "Mrs Puddock stands proudly beside her neat pots of mud in the open shop. Keep the top third plain for the cover.",
+    "p02": "Nib carefully arranges dry golden leaves on his dry wooden shelf. One small heart-shaped leaf is at the end.",
+    "p03": "Pig trots up to the counter with a wide empty tub.",
+    "p04": "Mrs Puddock holds a pot upside down over Pig's empty tub. Thick mud is stuck inside the pot.",
+    "p05": "Mrs Puddock taps the pot. A single thick lump lands in the tub. Pig looks delighted.",
+    "p06": "Duck waddles in with a shallow empty tray.",
+    "p07": "Mrs Puddock pours a thin stream of runny mud into the tray. Duck splashes happily with one foot.",
+    "p08": "Tiny Worm looks up from the bare ground at Mrs Puddock, who bends to listen.",
+    "p09": "Worm's tail disappears into a round tunnel in a little mound of mud by the shop. Mrs Puddock pats the mound.",
+    "p10": "Worm peeps out from the round opening. Nib listens from the dry wooden step.",
+    "p11": "Nib holds the small golden heart-shaped leaf by its stalk, fitting it over the tunnel mouth. His paws stay dry.",
+    "p12": "Close view of Nib tapping the closed golden leaf door. Worm peeks through a tiny gap at the side."
+  }
+}
