@@ -26,6 +26,7 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - The Last Train North · Year 4 · Mysteries · Idris
 - The Keeper of Slow Things · Year 5 · Strange and funny
 - Ten Minutes to Space · Year 5 · The real world
+- The Baker Who Raised a City · Year 6 · Strange and funny
 
 ## Kas's ideas
 
@@ -34,7 +35,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - Spin! · Reception · Strange and funny
 - How a Lift Knows Where to Stop · Year 3 · The real world
 - The Locked Room · Year 5 · Mysteries · Idris
-- The Baker Who Raised a City · Year 6 · Strange and funny
 - Pip and the Jam Feet · Reception · Everyday stories · Pip
 - The Missing Key · Year 2 · Mysteries · Ben
 - Frog and Owl and the Perfect Puddle · Year 3 · Poems and plays · Frog and Owl
