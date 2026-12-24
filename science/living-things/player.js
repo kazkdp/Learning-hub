@@ -59,7 +59,7 @@ const LessonPlayer = (() => {
      }
      return token===serial;
    }
-   function drag(handle,art,drop){
+   function drag(handle,art,drop,anywhere=false){
      handle.onpointerdown=e=>{
        if(e.button!==0)return;
        handle.setPointerCapture(e.pointerId);
@@ -78,7 +78,7 @@ const LessonPlayer = (() => {
          art.style.transform=art.style.zIndex='';
          if(!moved||ev.type==='pointercancel')return;
          handle.addEventListener('click',e=>e.stopImmediatePropagation(),{once:true,capture:true});
-         if(over)drop(document.elementFromPoint(over.x,over.y)?.closest('[data-choice]'));
+         if(anywhere)drop();else if(over)drop(document.elementFromPoint(over.x,over.y)?.closest('[data-choice]'));
        };
      };
    }
@@ -121,7 +121,7 @@ const LessonPlayer = (() => {
        for(const b of nodes){
          buttons.push(b);b.dataset.choice=id;
          b.onclick=()=>answer(id,b);
-         if(task.dragEach)drag(b,world.get(id),()=>answer(id,b));
+         if(task.dragEach)drag(b,world.get(id),()=>answer(id,b),true);
          if(task.swipe)b.onpointerup=()=>answer(id,b);
          if(q.used?.includes(id)){b.disabled=true;b.classList.add('used')}
        }

@@ -53,7 +53,7 @@ const Garden = (() => {
    }
    const get=id=>pieces.querySelector('[data-piece="'+id+'"]');
    const remove=id=>get(id)?.remove();
-   function clear(){pieces.replaceChildren(); targets.replaceChildren();labels.innerHTML='';tags=[]}
+   function clear(){land.style.opacity='';pieces.style.background='';pieces.replaceChildren(); targets.replaceChildren();labels.innerHTML='';tags=[]}
    function tag(word,pin,at){
      tags.push({word,pin,at:at||[pin[0]<450?690:205,Math.max(74,Math.min(525,pin[1]-90))],size:frame.clientWidth<500?43:32});
      labels.innerHTML=tags.map(t=>Paper.label(t)).join('');
