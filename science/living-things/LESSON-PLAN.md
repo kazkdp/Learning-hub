@@ -1,5 +1,7 @@
 # Living Things lesson plan
 
+**[Required for every stage](AGENTS.md)** · Give the physical action and target whenever the app waits for input. “Tap the flower.” Looking or watching alone must be enough when that is all we ask. Earlier sample questions and hints describe the learning goal. Before using any as final copy, check them against the actual controls, demonstration, narration and replay.
+
 **England · Reception to Year 9 · Planning only**
 
 A child turns over a leaf, opens a window into the soil and watches a robin grip a branch. Every investigation ends with something the child can see. An optional **My Nature Journal** can keep a copy for later. By Year 6 they can use the same book to compare fossils, test a classification or explain why an inherited feature became more common.
@@ -98,7 +100,7 @@ Use one short scene. Introduce the answer before its contrast, at most two new t
 
 ### Model the action once
 
-For a new action, Ollie has the paper hand. “I touch the leaf.” Ollie does it. The hand then passes to Your turn. Wait for the child to start. The first try repeats the model, with no star or change of place. Replaying Ollie brings back the same unfinished task.
+For a new action, Ollie has the paper hand. “I tap the leaf.” Ollie does it. The hand then passes to Your turn. Wait for the child to start. The first try repeats the model, with no star or change of place. Replaying Ollie brings back the same unfinished task.
 
 ### Change one thing at a time
 
@@ -257,9 +259,9 @@ Open on one potted plant with a large leaf and flower. The first tap brings the 
 2. Separate similar-coloured leaves and flowers from new specimens.
 3. Find the named part in a fresh, untinted view with both present.
 
-**Ask**  “Find the flower.”
+**Ask**  “Tap the flower.”
 
-**Hint**  “Look for the petals.”
+**Hint**  “Tap the flower with petals.”
 
 **Answer**  “Yes. This flower has petals.”
 

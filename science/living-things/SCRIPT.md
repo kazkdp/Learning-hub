@@ -1,5 +1,7 @@
 # Living Things · First look
 
+**[Required for every stage](AGENTS.md)** · Give the physical action and target whenever the app waits for input. “Tap the flower.” Looking or watching alone must be enough when that is all we ask. Earlier sample questions and hints describe the learning goal. Before using any as final copy, check them against the actual controls, demonstration, narration and replay.
+
 **Teaching script for Reception stages 01–03 · Planning only**
 
 [Full lesson plan and topic register](LESSON-PLAN.md#one-programme-with-eight-chapters) · [Hub rules](../../RULES.md) · [Paper look](../../PAPER-LOOK.md) · [Voice](../../VOICE.md)
@@ -70,7 +72,7 @@ Use layered handmade paper with visible fibres, cut edges, slight thickness and 
 | Give a science answer | A stationary, unambiguous choice or a deliberate piece selection | One eligible first response for the shared ladder. Corrections stay within that item. |
 | Complete the job | Two prints, three portraits or one bird on the working surface | Activity state only. Copy to the optional book if available. |
 
-On an observation turn **Look closely**, **Turn over**, **Next day**, **Open** or **Try it** has one meaning. On a question turn a target answers the spoken prompt. Never assign an inspection and an answer to the same tap. Return from Ollie’s replay to the same choices in the same positions. A replay that supplies the answer cannot produce clean evidence.
+On an observation turn name the target or control, for example “Tap the leaf.” or “Tap Next day.” On a question turn a target answers the spoken prompt. Never assign an inspection and an answer to the same tap. Return from Ollie’s replay to the same choices in the same positions. A replay that supplies the answer cannot produce clean evidence.
 
 ### Access and timing
 
@@ -108,22 +110,22 @@ The copied page is a quiet look back during an existing pause. No extra Continue
 | --- | --- | --- |
 | Preview | “A plant with a leaf and a flower.” | A round nasturtium leaf and an open orange flower sit on separate stalks. No other choices. |
 | Ollie | “I can see a leaf.” | A hand points to the whole round leaf. The leaf stays on its stalk. |
-| Ollie | “I look closely at the flower.” | The hand sets the lens on the flower. The lens reveals an enlarged, correctly registered petal detail. |
+| Ollie | “I tap the flower to look closer.” | The hand sets the lens on the flower. The lens reveals an enlarged, correctly registered petal detail. |
 | Ollie | “I can see its petals.” | The lens rests. Give the hand back. |
-| Copy | “Look closely at the flower.” | Return to the same plant. The child places the lens. Let them see the petals. Offer the first impression on the bench. |
-| First fresh check | “Find the flower.” | Same specimen in a fresh still view. Both parts have equal emphasis. No lens, pointer or print in sight. |
-| Observation | “Look closely at this leaf.” | After that turn, the child centres the lens on an isolated leaf. “This leaf has veins.” Offer its impression. |
-| Next check | “Find the leaf.” | Return to a still plant with the leaf on the other side. The flower is present too. |
+| Copy | “Tap the flower.” | Return to the same plant. The child places the lens. Let them see the petals. Offer the first impression on the bench. |
+| First fresh check | “Tap the flower.” | Same specimen in a fresh still view. Both parts have equal emphasis. No lens, pointer or print in sight. |
+| Observation | “Tap the leaf.” | After that turn, the child taps the leaf on the same plant. “This leaf has veins.” Offer its impression. |
+| Next check | “Tap the leaf.” | Return to the still plant. Vary sides in later checks. The flower is present too. |
 
-If the child explores the leaf first during copying, show it and say “This is a leaf.” Then re-offer the flower without marking a mistake. Accept a tap on any clearly visible petal or the whole leaf including its own stalk. The main stem, soil and pot are neutral. Close up the two parts again if the stalks overlap.
+If the other part is tapped during inspection, clear the lens and keep “That’s the flower. Tap the leaf.” or “That’s the leaf. Tap the flower.” visible without scoring. Show me again models the requested part. On success name the feature, then say “Tap Make a print.” On the print page say “Tap Next.” Accept a tap on any clearly visible petal or the whole leaf including its own stalk. The main stem, soil and pot are neutral. Close up the two parts again if the stalks overlap.
 
 ### Three investigations, spread across visits
 
 | Action and cue | Paper movement and finish | Extra calm and what it teaches |
 | --- | --- | --- |
-| Place the lens. “Look closely.” | Slide a card ring over the selected area. Replace only the surface within it with a larger detail. On the round leaf show several veins radiating from the stalk attachment. On the bloom show edges where separate petals overlap. | Switch between whole and enlarged stills. “These lines are leaf veins.” or “These are petals.” The detail stays available after a miss. |
-| Press the tab. “Turn this leaf over.” | Use a separate, already fallen oak leaf. Lift one edge, turn about its midline, settle on the back with the correct reversed outline and raised midrib. Let the child turn it back. | Show front and back on request. “It is the same leaf.” No live leaf is pulled off. |
-| Advance a dated view. “See the next day.” | One press advances one recorded date on a separate plant study. Begin with a closed flower bud. Reveal a partly open flower, then the open bloom. Each outer petal pivots away from its base as overlapping inner layers become visible. Keep stem and viewpoint fixed. | Use three dated stills. “The flower opened over several days.” Dates come from one actual sequence. The button moves time forward. Touching a plant cannot make it flower. |
+| Place the lens. “Tap the flower.” or “Tap the leaf.” | Slide a card ring over the selected area. Replace only the surface within it with a larger detail. On the round leaf show several veins radiating from the stalk attachment. On the bloom show edges where separate petals overlap. | Switch between whole and enlarged stills. “These lines are leaf veins.” or “These are petals.” The detail stays available after a miss. |
+| Turn the leaf. “Tap the leaf to turn it over.” | Use a separate, already fallen oak leaf. Lift one edge, turn about its midline, settle on the back with the correct reversed outline and raised midrib. Let the child turn it back. | Show front and back on request. “It is the same leaf.” No live leaf is pulled off. |
+| Advance a dated view. “This is a bud. Tap Next day.” | One press advances one recorded date on a separate plant study. Begin with a closed flower bud. Reveal a partly open flower, then the open bloom. Each outer petal pivots away from its base as overlapping inner layers become visible. Keep stem and viewpoint fixed. | Use three dated stills. “The flower opened over several days.” Dates come from one actual sequence. The button moves time forward. Touching a plant cannot make it flower. |
 
 **Print finish.** The two inspected specimens have corresponding flat paper impressions on the bench. One tap per impression seats it on a plain sheet. Offer the other if needed, or seat both after the observation. “A leaf and a flower.” Keep the source pictures nearby. No shape-matching holes or silhouettes that could pre-answer the next question. Put the sheet away before another check. The flower can come first. A second leaf never fills the flower place.
 
@@ -133,14 +135,14 @@ Each row provides a whole spoken prompt, first hint, success and shown line. Use
 
 | Check | Prompt | First hint | Success | Shown |
 | --- | --- | --- | --- | --- |
-| Flower on the plant | Find the flower. | Look for the petals. | Yes! This flower has petals. | Here is the flower. |
-| Leaf on the plant | Find the leaf. | Follow the lines across this leaf. | Yes! This is the leaf. | Here is the leaf. |
-| Loose flower specimen | Put the flower here. | Look for petals around the middle. | Yes! A flower. | This is the flower. |
-| Loose leaf specimen | Put the leaf here. | Look for one blade on a stalk. | Yes! A leaf. | This is the leaf. |
-| Flower on a branch | Find the flower on this branch. | Look for petals around the centre. | Yes! This is blossom. | Here is the flower on the branch. |
-| Leaf on a branch | Find the leaf on this branch. | Follow the stalk to the blade. | Yes! This is a leaf. | Here is the leaf on the branch. |
+| Flower on the plant | Tap the flower. | Tap the flower with petals. | Yes! This flower has petals. | Here is the flower. |
+| Leaf on the plant | Tap the leaf. | Tap the leaf with veins. | Yes! This is the leaf. | Here is the leaf. |
+| Loose flower specimen | Tap the flower. | Tap the flower with petals. | Yes! A flower. | This is the flower. |
+| Loose leaf specimen | Tap the leaf. | Tap the leaf with veins. | Yes! A leaf. | This is the leaf. |
+| Flower on a branch | Tap the flower on this branch. | Tap the flower with petals. | Yes! This is blossom. | Here is the flower on the branch. |
+| Leaf on a branch | Tap the leaf on this branch. | Tap the leaf with veins. | Yes! This is a leaf. | Here is the leaf on the branch. |
 
-Use “This is the flower.” or “This is the leaf.” to identify a mistaken choice, followed by the hint. Teach the word *blade* with a tracing of the broad part before using that hint. Use blossom only after “A flower on this tree is called blossom.” A bench placement is a single deliberate selection from two or three pieces into the same unshaped press. The press moves after the choice.
+Use “This is the flower.” or “This is the leaf.” to identify a mistaken choice, followed by the hint. Use blossom only after “A flower on this tree is called blossom.” A bench placement is a single deliberate selection from two or three pieces into the same unshaped press. The press moves after the choice.
 
 ### Step plan and picture bank
 
@@ -170,15 +172,15 @@ A small, still preview shows the animal and its size in the upcoming view. “A 
 
 | Turn | Spoken line | What actually happens |
 | --- | --- | --- |
-| Ollie | “I lift this fallen leaf.” | Lift the loose paper leaf by its upper tab. A still ladybird rests on the ground behind it. |
+| Ollie | “I tap the tab to lift the leaf.” | Lift the loose paper leaf by its upper tab. A still ladybird rests on the ground behind it. |
 | Ollie | “I can see a ladybird.” | Hold. A small picture tag appears. No zoom. |
 | Ollie | “I found an animal.” | A copy of the portrait settles beside the leaf picture. Return the hand. |
-| Copy | “Lift the leaf.” | Same cover and same place. Opening it reveals the ladybird. “A ladybird is an animal.” The first portrait joins the field strip. |
-| First check | “Find the animal.” | On a plain bench show a still ladybird portrait beside a fallen leaf. Include “This is a leaf.” in the preview if 01 was skipped. |
-| Later observation | “Open the grass window.” | Preview and reveal the snail at ground level. “A snail is an animal.” The child can inspect the shell. |
-| Later check | “Find the snail.” | New view of the snail beside the known ladybird. No animal-category prompt for this pair. |
+| Copy | “Tap the tab to lift the leaf.” | Same cover and same place. Opening it reveals the ladybird. “A ladybird is an animal.” The first portrait joins the field strip. |
+| First check | “Tap the animal.” | On a plain bench show a still ladybird portrait beside a fallen leaf. Include “This is a leaf.” in the preview if 01 was skipped. |
+| Later observation | “Tap the tab to open the grass window.” | Preview and reveal the snail at ground level. “A snail is an animal.” The child can inspect the shell. |
+| Later check | “Tap the snail.” | New view of the snail beside the known ladybird. No animal-category prompt for this pair. |
 
-**Alternative direct entry.** Preview “A robin is behind the screen.” Ollie says “I lift the screen.” “I can see a robin.” “I found an animal.” Repeat with “Lift the screen.” Then “A robin is an animal.” Introduce “This is a stone.” Show a still robin and stone for the first category question. Teach a fish and rabbit on later turns using the same tab. The optional substitute is a complete route through this stage.
+**Alternative direct entry.** Preview “A robin is behind the screen.” Ollie says “I tap the tab to lift the screen.” “I can see a robin.” “I found an animal.” Repeat with “Tap the tab to lift the screen.” Then “A robin is an animal.” Introduce “This is a stone.” Show a still robin and stone for the first category question. Teach a fish and rabbit on later turns using the same tab. The optional substitute is a complete route through this stage.
 
 ### Reveals, movement and still alternatives
 
@@ -200,17 +202,17 @@ The third discovery can be any new animal the child has deliberately revealed. R
 
 ### Teaching and feedback bank
 
-The meet line follows the preview on a child’s observation turn. It may be replayed. In a **name** check the question is the exact named prompt. Use **Find the animal.** only when there is exactly one animal. In that case use the category success line. The shown line is the full meet line with a modelled point.
+The meet line follows the preview on a child’s observation turn. It may be replayed. In a **name** check the question is the exact named prompt. Use **Tap the animal.** only when there is exactly one animal. In that case use the category success line. The shown line is the full meet line with a modelled point.
 
 | Exact name prompt | Meet or shown | First hint on this picture | Name success | Category success |
 | --- | --- | --- | --- | --- |
-| Find the ladybird. | A ladybird is an animal. | Look for the spotted wing cases. | Yes! The ladybird. | Yes! A ladybird is an animal. |
-| Find the snail. | A snail is an animal. | Look for the spiral shell. | Yes! The snail. | Yes! A snail is an animal. |
-| Find the earthworm. | An earthworm is an animal. | Look for the long, ringed body. | Yes! The earthworm. | Yes! An earthworm is an animal. |
-| Find the butterfly. | A butterfly is an animal. | Look at the broad, patterned wings. | Yes! The butterfly. | Yes! A butterfly is an animal. |
-| Find the robin. | A robin is an animal. | Look for the feathers and beak. | Yes! The robin. | Yes! A robin is an animal. |
-| Find the fish. | This goldfish is an animal. | Look for the fins and tail. | Yes! The goldfish. | Yes! This fish is an animal. |
-| Find the rabbit. | A rabbit is an animal. | Look for two long ears. | Yes! The rabbit. | Yes! A rabbit is an animal. |
+| Tap the ladybird. | A ladybird is an animal. | Tap the animal with the spotted wing cases. | Yes! The ladybird. | Yes! A ladybird is an animal. |
+| Tap the snail. | A snail is an animal. | Tap the animal with the spiral shell. | Yes! The snail. | Yes! A snail is an animal. |
+| Tap the earthworm. | An earthworm is an animal. | Tap the animal with the long, ringed body. | Yes! The earthworm. | Yes! An earthworm is an animal. |
+| Tap the butterfly. | A butterfly is an animal. | Tap the animal with the broad, patterned wings. | Yes! The butterfly. | Yes! A butterfly is an animal. |
+| Tap the robin. | A robin is an animal. | Tap the animal with the feathers and beak. | Yes! The robin. | Yes! A robin is an animal. |
+| Tap the fish. | This goldfish is an animal. | Tap the animal with the fins and tail. | Yes! The goldfish. | Yes! This fish is an animal. |
+| Tap the rabbit. | A rabbit is an animal. | Tap the animal with two long ears. | Yes! The rabbit. | Yes! A rabbit is an animal. |
 
 Use a butterfly view showing both pairs of wings. Use only hints visible in the exact picture. When the child presses another animal in a name check, identify it without rejecting its category. For example, “That is a snail.” Then give the target hint. For other contrast pictures use “This is a leaf.” “This is a stone.” “This is a twig.” “This is a flower.” Meet each before first use.
 
@@ -241,9 +243,9 @@ Use comparable colours and levels of detail. Vary materials so that a shiny, rou
 | Preview | “This bird is a robin.” | A whole robin perches in profile. A seed rests on a flat feeding ledge within reach. Use clear separation between beak, wing and feet. |
 | Ollie | “I look at the beak.” | Point to the beak on the intact head. |
 | Ollie | “I watch the beak pick up a seed.” | Model the short peck described below. End with the seed in the beak. |
-| Ollie | “I put the beak on my drawing.” | Move one matching paper piece to a simple outline beside the whole bird. |
-| Copy | “Put the beak on the drawing.” | Restore the intact robin and the same outline. Offer one piece. The child fits it. No scoring. |
-| First check | “Find the beak.” | Use the intact bird in a new still view. Offer its head and folded wing as equal regions after introducing “This is the wing.” No missing outline. |
+| Ollie | “I tap the beak to add it to my drawing.” | Move one matching paper piece to a simple outline beside the whole bird. |
+| Copy | “Tap the beak to add it to the drawing.” | Restore the intact robin and the same outline. Offer one piece. The child fits it. No scoring. |
+| First check | “Tap the beak.” | Use the intact bird in a new still view. Offer its head and folded wing as equal regions after introducing “This is the wing.” No missing outline. |
 | Next observation | “Try the wing.” | Open one wing. “This wing opened out.” Add the wing to the drawing in an unscored turn. |
 | Later observation | “Look at the feet.” | Open a close view of the foot contacting the perch. “The toes curled around the branch.” Add feet to the drawing. |
 
@@ -283,10 +285,10 @@ Each action has an immediate still result and an optional repeat. A new bird is 
 
 | Prompt | Correct target | First hint | Success | Shown |
 | --- | --- | --- | --- | --- |
-| Find the beak. | Beak | Look at the front of the head. | Yes! The beak. | This is the beak. |
-| Find the wing. | Wing | Look along the side of the body. | Yes! The wing. | This is the wing. |
-| Find the feet. | Either visible foot | Look where the toes touch. | Yes! The feet. | These are the feet. |
-| Show the part that picked up the seed. | Beak | Look at the front of the head. | Yes! The beak picked it up. | The beak picked up the seed. |
+| Tap the beak. | Beak | Tap the beak at the front of the head. | Yes! The beak. | This is the beak. |
+| Tap the wing. | Wing | Tap the wing on the side of the body. | Yes! The wing. | This is the wing. |
+| Tap the feet. | Either visible foot | Tap a foot where the toes touch the branch. | Yes! The feet. | These are the feet. |
+| Show the part that picked up the seed. | Beak | Tap the beak at the front of the head. | Yes! The beak picked it up. | The beak picked up the seed. |
 | Show the part that opened out. | Wing | Look at the long feathers on the side. | Yes! The wing opened out. | The wing opened out. |
 | Show the part that held the branch. | Feet | Look where the toes curled. | Yes! The feet held the branch. | The feet held the branch. |
 | Show the part that pushed the water. | Mallard foot | Look for the webbing between the toes. | Yes! The foot pushed the water. | This foot pushed the water. |
