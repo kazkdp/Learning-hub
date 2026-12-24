@@ -1,0 +1,558 @@
+{
+  "id": "the-comet-yard",
+  "title": "The Comet Yard",
+  "band": "y3",
+  "topic": "Strange and funny",
+  "series": "The Comet Yard",
+  "cloth": "blue",
+  "coverPage": 3,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "A comet cannot stop. It is the first thing you learn at the Comet Yard. So when a comet needs mending, it comes in fast, drops onto the great round track, and goes round and round while you work.",
+    "Zadie put on her belt. Spanner, brush, tape, torch. Always in that order. High on the platform, Hob had his stopwatch.\n\"One coming in!\" he shouted. \"Green! Fizzing! Four minutes!\"",
+    "Whoosh! The whole yard turned green. The comet came so near that Zadie's plaits stood straight out behind her. It fizzed like a shaken bottle.",
+    "Round it went, and each time it was a little faster. In four minutes, it would be too fast to catch.\nTo mend a comet, you have to go as fast as it does. Zadie jumped into the chase cart and pushed the lever. Faster. Faster. The lamps on the wall turned into one long yellow line.",
+    "Then she was beside it, and the comet seemed to be standing still. Zadie could see every crack. There were five. Green light was leaking out of them all.\nAnd from the smallest crack, somebody was looking back at her.",
+    "There was no time to wonder about it. Spanner first. The tail had come loose, so Zadie made it tight. One turn, two turns, three turns.\n\"Three minutes!\" shouted Hob.",
+    "Next, the brush. She swept the old sparks out of the cracks, and they went popping past her ears. Next, the tape. She stuck it down flat, and the light stopped leaking. One crack. Two. Three. Four.\n\"Two minutes!\" shouted Hob.",
+    "There was one crack left. It was the smallest. Zadie pulled off a piece of tape.\nA hand came up on the other side of the crack. It was green, and no bigger than a leaf. It was held out flat. Stop.",
+    "Zadie looked in. The somebody was about as tall as a teacup, with very big eyes. It did not say anything. It pointed at the tape, and shook its head. It pointed at its eyes. Then it pointed past Zadie, at the lamps, and the sky, and all the stars.",
+    "\"One minute{minute-time}!\" shouted Hob. \"Tape it up!\"\n\"I can't!\" shouted Zadie. \"It isn't a crack. It's a window!\"\nHob looked at his stopwatch. He looked at the comet. He said nothing for four whole seconds. Hob had never lost four seconds before.\n\"Then it needs some glass!\" he shouted.",
+    "Zadie had no glass. She looked down at her belt. Spanner. No. Brush. No. Tape. No.\nTorch.\nOn the front of the torch, there was one small, round piece of glass.",
+    "\"Thirty seconds!\" The comet was going faster now. The cart rattled and shook. Zadie kept her eyes on the crack, and turned the front of the torch. One turn, two turns, three turns. The glass dropped into her hand.",
+    "She held it over the crack. It fitted. She ran the tape round the edge, all the way round, and pressed it flat with her thumb.\n\"Ten!\" shouted Hob. \"Nine! Eight!\"\nInside, the somebody put its nose on the glass. It looked at Zadie. Zadie looked at it.",
+    "\"Three! Two! One!\"\nZadie let go. Whoosh! The comet flew off the track, up through the open roof, and out over the town. It did not leak at all. And in the smallest window you ever saw, somebody was looking at everything.",
+    "Hob opened the big book and wrote it down. \"Green,\" he said. \"Fizzing. Five cracks mended.\"\n\"Four,\" said Zadie. \"Four cracks, and one window.\"\nHob crossed it out, and wrote it again.",
+    "Zadie put her tools back on her belt. Spanner, brush, tape, torch. The torch had a hole in the front now. She put it in its place just the same.\nHigh on the platform, Hob picked up his stopwatch.\n\"One coming in!\" he shouted. \"Blue! Wobbling! Three minutes!\"\nZadie ran for the cart."
+  ],
+  "layouts": [
+    "right",
+    "left",
+    "sky",
+    "right",
+    "left",
+    "inset-right",
+    "left",
+    "centre",
+    "right",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "sky",
+    "inset",
+    "left"
+  ],
+  "talk": {
+    "order": [
+      3,
+      8,
+      14
+    ],
+    "questions": [
+      {
+        "ask": "Where did the glass for the window come from?",
+        "right": "The torch",
+        "wrong": [
+          "The lamps",
+          "The stopwatch"
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "comet": {
+      "phonics": [
+        "com",
+        "et"
+      ]
+    },
+    "learn": {
+      "phonics": [
+        "l",
+        "ear",
+        "n"
+      ]
+    },
+    "yard": {
+      "phonics": [
+        "y",
+        "ar",
+        "d"
+      ]
+    },
+    "needs": {
+      "phonics": [
+        "n",
+        "ee",
+        "d",
+        "s"
+      ]
+    },
+    "mending": {
+      "phonics": [
+        "mend",
+        "ing"
+      ]
+    },
+    "drops": {
+      "phonics": [
+        "d",
+        "r",
+        "o",
+        "p",
+        "s"
+      ]
+    },
+    "work": {
+      "phonics": [
+        "w",
+        "or",
+        "k"
+      ]
+    },
+    "zadie": {
+      "phonics": [
+        "za",
+        "die"
+      ]
+    },
+    "belt": {
+      "phonics": [
+        "b",
+        "e",
+        "l",
+        "t"
+      ]
+    },
+    "spanner": {
+      "phonics": [
+        "spann",
+        "er"
+      ]
+    },
+    "brush": {
+      "phonics": [
+        "b",
+        "r",
+        "u",
+        "sh"
+      ]
+    },
+    "platform": {
+      "phonics": [
+        "plat",
+        "form"
+      ]
+    },
+    "hob": {
+      "phonics": [
+        "h",
+        "o",
+        "b"
+      ]
+    },
+    "stopwatch": {
+      "phonics": [
+        "stop",
+        "watch"
+      ]
+    },
+    "coming": {
+      "phonics": [
+        "com",
+        "ing"
+      ]
+    },
+    "fizzing": {
+      "phonics": [
+        "fizz",
+        "ing"
+      ]
+    },
+    "minutes": {
+      "phonics": [
+        "min",
+        "utes"
+      ]
+    },
+    "whoosh": {
+      "phonics": [
+        "wh",
+        "oo",
+        "sh"
+      ]
+    },
+    "near": {
+      "phonics": [
+        "n",
+        "ear"
+      ]
+    },
+    "zadie's": {
+      "phonics": [
+        "za",
+        "die's"
+      ]
+    },
+    "plaits": {
+      "phonics": [
+        "p",
+        "l",
+        "ai",
+        "t",
+        "s"
+      ]
+    },
+    "fizzed": {
+      "phonics": [
+        "fizz",
+        "ed"
+      ]
+    },
+    "shaken": {
+      "phonics": [
+        "sha",
+        "ken"
+      ]
+    },
+    "bottle": {
+      "phonics": [
+        "bot",
+        "tle"
+      ]
+    },
+    "catch": {
+      "phonics": [
+        "c",
+        "a",
+        "tch"
+      ]
+    },
+    "jumped": {
+      "phonics": [
+        "jump",
+        "ed"
+      ]
+    },
+    "chase": {
+      "phonics": [
+        "ch",
+        "a-e",
+        "s"
+      ]
+    },
+    "cart": {
+      "phonics": [
+        "c",
+        "ar",
+        "t"
+      ]
+    },
+    "lever": {
+      "phonics": [
+        "le",
+        "ver"
+      ]
+    },
+    "lamps": {
+      "phonics": [
+        "l",
+        "a",
+        "m",
+        "p",
+        "s"
+      ]
+    },
+    "line": {
+      "phonics": [
+        "l",
+        "i-e",
+        "n"
+      ]
+    },
+    "seemed": {
+      "phonics": [
+        "seem",
+        "ed"
+      ]
+    },
+    "standing": {
+      "phonics": [
+        "stand",
+        "ing"
+      ]
+    },
+    "leaking": {
+      "phonics": [
+        "leak",
+        "ing"
+      ]
+    },
+    "smallest": {
+      "phonics": [
+        "small",
+        "est"
+      ]
+    },
+    "looking": {
+      "phonics": [
+        "look",
+        "ing"
+      ]
+    },
+    "wonder": {
+      "phonics": [
+        "won",
+        "der"
+      ]
+    },
+    "loose": {
+      "phonics": [
+        "l",
+        "oo",
+        "se"
+      ]
+    },
+    "sparks": {
+      "phonics": [
+        "s",
+        "p",
+        "ar",
+        "k",
+        "s"
+      ]
+    },
+    "cracks": {
+      "phonics": [
+        "c",
+        "r",
+        "a",
+        "ck",
+        "s"
+      ]
+    },
+    "popping": {
+      "phonics": [
+        "popp",
+        "ing"
+      ]
+    },
+    "past": {
+      "phonics": [
+        "p",
+        "a",
+        "s",
+        "t"
+      ]
+    },
+    "ears": {
+      "phonics": [
+        "ear",
+        "s"
+      ]
+    },
+    "tall": {
+      "phonics": [
+        "t",
+        "all"
+      ]
+    },
+    "teacup": {
+      "phonics": [
+        "tea",
+        "cup"
+      ]
+    },
+    "eyes": {
+      "phonics": [
+        "eye",
+        "s"
+      ]
+    },
+    "anything": {
+      "phonics": [
+        "an",
+        "y",
+        "thing"
+      ]
+    },
+    "pointed": {
+      "phonics": [
+        "point",
+        "ed"
+      ]
+    },
+    "shook": {
+      "phonics": [
+        "sh",
+        "oo",
+        "k"
+      ]
+    },
+    "head": {
+      "phonics": [
+        "h",
+        "ea",
+        "d"
+      ]
+    },
+    "sky": {
+      "phonics": [
+        "s",
+        "k",
+        "y"
+      ]
+    },
+    "stars": {
+      "phonics": [
+        "s",
+        "t",
+        "ar",
+        "s"
+      ]
+    },
+    "minute-time": {
+      "phonics": [
+        "min",
+        "ute"
+      ],
+      "say": "minute"
+    },
+    "can't": {
+      "phonics": [
+        "c",
+        "a",
+        "n't"
+      ]
+    },
+    "lost": {
+      "phonics": [
+        "l",
+        "o",
+        "s",
+        "t"
+      ]
+    },
+    "glass": {
+      "phonics": [
+        "g",
+        "l",
+        "a",
+        "ss"
+      ]
+    },
+    "thirty": {
+      "phonics": [
+        "thir",
+        "ty"
+      ]
+    },
+    "kept": {
+      "phonics": [
+        "k",
+        "e",
+        "p",
+        "t"
+      ]
+    },
+    "dropped": {
+      "phonics": [
+        "dropp",
+        "ed"
+      ]
+    },
+    "edge": {
+      "phonics": [
+        "e",
+        "dge"
+      ]
+    },
+    "pressed": {
+      "phonics": [
+        "press",
+        "ed"
+      ]
+    },
+    "thumb": {
+      "phonics": [
+        "th",
+        "u",
+        "mb"
+      ]
+    },
+    "ten": {
+      "phonics": [
+        "t",
+        "e",
+        "n"
+      ]
+    },
+    "nine": {
+      "phonics": [
+        "n",
+        "i-e",
+        "n"
+      ]
+    },
+    "nose": {
+      "phonics": [
+        "n",
+        "o-e",
+        "s"
+      ]
+    },
+    "roof": {
+      "phonics": [
+        "r",
+        "oo",
+        "f"
+      ]
+    },
+    "town": {
+      "phonics": [
+        "t",
+        "ow",
+        "n"
+      ]
+    },
+    "leak": {
+      "phonics": [
+        "l",
+        "ea",
+        "k"
+      ]
+    },
+    "crossed": {
+      "phonics": [
+        "cross",
+        "ed"
+      ]
+    },
+    "wobbling": {
+      "phonics": [
+        "wobb",
+        "ling"
+      ]
+    }
+  },
+  "look": "Watercolour and pencil, for a child of about eight: fast, bright and exciting, never babyish. Deep night blues and warm yellow lamps, with glowing colour from the comets, and the edges of each picture fading to plain cream. Few objects, no letters or numbers anywhere: the stopwatch face and the book show only plain marks. The Comet Yard is a huge round building like an old engine shed, open to the night sky at the top, with a great round track running round the wall, yellow lamps, and a high wooden platform. Speed is shown by long, smooth streaks of light, never by flashes. Zadie is ten, with dark brown skin, two long black plaits, orange overalls, big round goggles pushed up on her head, and a wide brown belt with four loops, always in this order from left to right: silver spanner, wooden brush, roll of silver tape, small red torch with a round glass front. Hob is about sixty, thin, with pale skin, wild white hair, a long grey coat, and a large brass stopwatch on a cord. The chase cart is a small, open, red cart on wheels with one big lever. The green comet is as big as a van: a rough, round, glassy green rock with a long tail of light, held on by one big nut. It has five cracks with green light coming out, and the smallest is round, as big as a biscuit, and near the front. The somebody is as tall as a teacup, soft and leaf-green, with very big dark eyes and small flat hands. It is curious and never frightened.",
+  "pictures": {
+    "p01": "The inside of the huge, round Comet Yard at night, open to the stars, with its great round track and yellow lamps. Zadie, small, sweeps the floor in the middle. Far up in the sky is one tiny green light.",
+    "p02": "Zadie does up her wide belt. The spanner, brush, tape and red torch hang from it in order, all easy to see. Above and behind her, Hob leans over the rail of the high platform with his stopwatch held up, and points at the sky.",
+    "p03": "The great green comet rushes round the track with a long tail of light. Zadie stands beside it with her two plaits blown straight out behind her, thrilled. The whole yard glows green. This is the cover too: leave the top third plain for the title.",
+    "p04": "Zadie in the red chase cart, goggles down, leaning forward with both hands on the lever. The wall lamps have become one long yellow line behind her.",
+    "p05": "The cart is right beside the comet, and both look perfectly still in front of a wall of long yellow streaks. Five cracks glow green. In the smallest and roundest, two big dark eyes look out at Zadie, and she looks back.",
+    "p06": "Zadie leans out of the cart and turns the big nut at the back of the comet with her silver spanner. The long tail of light streams away from it.",
+    "p07": "Zadie smooths silver tape over the fourth crack. Three neat strips of tape are there already. A few green sparks pop past her ears. The smallest crack still glows.",
+    "p08": "Close up: the small round crack, with a tiny, flat, leaf-green hand held up inside it. On this side, Zadie's hand has stopped in the air with a strip of silver tape.",
+    "p09": "Close up: the somebody, as tall as a teacup, stands inside the round crack in warm green light and points out past Zadie with one small arm. Its big eyes shine. In the background, the lamps and the starry sky.",
+    "p10": "Hob on his high platform, with his stopwatch in one hand, quite still, his mouth a little open. Far below, the red cart and the green comet go round together.",
+    "p11": "Zadie looks down at her belt: spanner, brush, tape and red torch, in order. Her hand is just above the torch, and its round glass front catches the green light.",
+    "p12": "Zadie holds the red torch in one hand, and the small round glass has just dropped into the other. Her eyes are on the comet. The yellow streaks behind her are longer and thinner than before.",
+    "p13": "Close up: the round glass is in place over the smallest crack, with silver tape neatly all round its edge. Inside, the somebody has its nose and both hands on the glass. Outside, Zadie's face is close, with a small smile. They look at each other.",
+    "p14": "A wide view of the night sky over the rooftops of a small, sleeping town. The green comet sails up and away with a long, smooth tail. In its one small round window, a tiny shape looks out.",
+    "p15": "Hob, on the platform, bends over a very big old book with a pen in his hand. Zadie stands beside him and holds up four fingers on one hand and one finger on the other. The book shows only plain lines and one crossed-out mark.",
+    "p16": "Zadie runs to the red cart, her plaits flying, with all four tools on her belt in order. The torch has a dark, round hole where its glass was. High above, a wobbling blue light is coming in through the open roof, and Hob is waving from the platform."
+  }
+}

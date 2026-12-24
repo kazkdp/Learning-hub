@@ -1,0 +1,670 @@
+{
+  "id": "slow-street",
+  "title": "Slow Street",
+  "band": "y3",
+  "topic": "Strange and funny",
+  "series": "Slow Street",
+  "cloth": "teal",
+  "coverPage": 6,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "Ines lived on Slow Street. It looked like any other street, with a lamp post at each end and a cat on most of the walls. But it was not made of stone. Nobody was quite sure what it was made of.",
+    "If you walked quickly, it was as hard as a pavement. If you stood still, your boots began to sink, slowly and gently, as far as your knees. Then they stopped. It was never deeper than knees. It felt like cool, thick custard.",
+    "So people on Slow Street kept moving. They jigged while they waited. They hopped while they talked. \"Can't stop!\" they called to each other, and nobody ever did. Only the lamp posts stood still, and that is why they leaned.",
+    "No cars came to Slow Street. One tried, years ago. It stopped to let a duck go by, and it has been there ever since. The duck likes it.",
+    "On Saturday, Bettina the postwoman had a cold. \"Ines,\" she said, jigging on the step, \"could you take this parcel to number forty? Go quickly. Don't stop. And check your laces.\"\nInes checked her laces. They were both tied. One of them was only just tied.",
+    "Off she went. Stamp, stamp, stamp! The street was as hard as a drum. Number two. Number four. Number six.\n\"Good morning, Ines!\" called the baker, hopping past with the bread.\n\"Can't stop!\" called Ines.",
+    "Outside number twenty, something went flap. It was her left lace. Flap, flap, flap. Ines looked down at it. When you look down, you walk a little more slowly. Her left boot began to stick.",
+    "She tried to tie the lace while she hopped. She tried with the parcel under her chin. It could not be done. So Ines stopped, only for a second.\nDown went her boots, slowly and gently. Ankles. Shins. Knees.",
+    "\"She's stuck!\" shouted the baker. People came hopping out of every house. \"Pull!\" they shouted. \"Pull hard! Be quick!\"\nInes pulled as hard as she could. The street went as hard as stone, and held on tight.",
+    "\"Harder! Quicker!\" They hopped up and down all round her. It was much too loud. Ines put her hands over her ears, and thought.\nWhen I am quick, it goes hard. Everybody knows that. So what does it do when I am slow?",
+    "Ines stopped pulling. Then she lifted one foot, as slowly as the hand of a clock. Nobody on Slow Street had ever tried it.\nThe street went soft. It let go of her boot with a long, happy sound.\nShloop.",
+    "She put that foot down slowly, and lifted the other one. Shloop. She was in up to her knees, and she was not stuck at all. She was only slow.\nEverybody was so surprised that they nearly stopped hopping.",
+    "When she came to the old car, Ines climbed up beside the duck and tied her lace. She tied it twice. She could have gone quickly after that. She thought about it. Then she climbed down and went slowly, because she liked the sound.\nShloop. Shloop. Shloop.",
+    "At number forty, a very old man opened the door. His name was Mr Tull.\n\"You're not very quick,\" he said.\n\"No,\" said Ines. \"I came the slow way.\"\nMr Tull looked at her knees. Then he looked at the street. \"There's a slow way?\" he said.",
+    "He opened the parcel. Inside were the longest boots that Ines had ever seen. They had no laces at all.\n\"I'm too old to be quick,\" said Mr Tull. \"I haven't been out for three years. I hoped these might help, but everybody says I'll get stuck.\"\n\"Only if you pull hard,\" said Ines.",
+    "The boots came right up to the tops of his legs. Mr Tull held Ines's hand and stepped off his step. Ankles. Shins. Knees. He waited. Then he lifted one foot, as slowly as the hand of a clock.\nShloop.\n\"Oh,\" said Mr Tull. \"Oh, that is lovely.\"",
+    "It took them all afternoon to get to the car. They sat on the roof with the duck and ate jam sandwiches. People went hopping by on every side.\n\"Can't stop!\" they called.\n\"We can,\" said Ines."
+  ],
+  "layouts": [
+    "right",
+    "inset",
+    "left",
+    "inset-right",
+    "right",
+    "corner-left",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "centre",
+    "right",
+    "left",
+    "inset-right",
+    "left",
+    "right",
+    "classic"
+  ],
+  "talk": {
+    "order": [
+      6,
+      9,
+      17
+    ],
+    "questions": [
+      {
+        "ask": "How did Ines get her boots out?",
+        "right": "She pulled slowly",
+        "wrong": [
+          "She pulled hard",
+          "She jumped up"
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "ines": {
+      "phonics": [
+        "i",
+        "nes"
+      ]
+    },
+    "street": {
+      "phonics": [
+        "s",
+        "t",
+        "r",
+        "ee",
+        "t"
+      ]
+    },
+    "post": {
+      "phonics": [
+        "p",
+        "o",
+        "s",
+        "t"
+      ]
+    },
+    "most": {
+      "phonics": [
+        "m",
+        "o",
+        "s",
+        "t"
+      ]
+    },
+    "walls": {
+      "phonics": [
+        "w",
+        "all",
+        "s"
+      ]
+    },
+    "stone": {
+      "phonics": [
+        "s",
+        "t",
+        "o-e",
+        "n"
+      ]
+    },
+    "sure": {
+      "phonics": [
+        "s",
+        "ure"
+      ]
+    },
+    "quickly": {
+      "phonics": [
+        "quick",
+        "ly"
+      ]
+    },
+    "pavement": {
+      "phonics": [
+        "pave",
+        "ment"
+      ]
+    },
+    "began": {
+      "phonics": [
+        "be",
+        "gan"
+      ]
+    },
+    "sink": {
+      "phonics": [
+        "s",
+        "i",
+        "n",
+        "k"
+      ]
+    },
+    "gently": {
+      "phonics": [
+        "gent",
+        "ly"
+      ]
+    },
+    "knees": {
+      "phonics": [
+        "kn",
+        "ee",
+        "s"
+      ]
+    },
+    "deeper": {
+      "phonics": [
+        "deep",
+        "er"
+      ]
+    },
+    "cool": {
+      "phonics": [
+        "c",
+        "oo",
+        "l"
+      ]
+    },
+    "custard": {
+      "phonics": [
+        "cus",
+        "tard"
+      ]
+    },
+    "kept": {
+      "phonics": [
+        "k",
+        "e",
+        "p",
+        "t"
+      ]
+    },
+    "jigged": {
+      "phonics": [
+        "jigg",
+        "ed"
+      ]
+    },
+    "hopped": {
+      "phonics": [
+        "hopp",
+        "ed"
+      ]
+    },
+    "talked": {
+      "phonics": [
+        "talk",
+        "ed"
+      ]
+    },
+    "can't": {
+      "phonics": [
+        "c",
+        "a",
+        "n't"
+      ]
+    },
+    "posts": {
+      "phonics": [
+        "p",
+        "o",
+        "s",
+        "t",
+        "s"
+      ]
+    },
+    "why": {
+      "phonics": [
+        "wh",
+        "y"
+      ]
+    },
+    "leaned": {
+      "phonics": [
+        "l",
+        "ea",
+        "n",
+        "ed"
+      ]
+    },
+    "cars": {
+      "phonics": [
+        "c",
+        "ar",
+        "s"
+      ]
+    },
+    "tried": {
+      "phonics": [
+        "t",
+        "r",
+        "ie",
+        "d"
+      ]
+    },
+    "years": {
+      "phonics": [
+        "y",
+        "ear",
+        "s"
+      ]
+    },
+    "ago": {
+      "phonics": [
+        "a",
+        "go"
+      ]
+    },
+    "been": {
+      "phonics": [
+        "b",
+        "ee",
+        "n"
+      ]
+    },
+    "since": {
+      "phonics": [
+        "s",
+        "i",
+        "n",
+        "ce"
+      ]
+    },
+    "likes": {
+      "phonics": [
+        "l",
+        "i-e",
+        "k",
+        "s"
+      ]
+    },
+    "bettina": {
+      "phonics": [
+        "bett",
+        "i",
+        "na"
+      ]
+    },
+    "postwoman": {
+      "phonics": [
+        "post",
+        "wo",
+        "man"
+      ]
+    },
+    "jigging": {
+      "phonics": [
+        "jigg",
+        "ing"
+      ]
+    },
+    "take": {
+      "phonics": [
+        "t",
+        "a-e",
+        "k"
+      ]
+    },
+    "parcel": {
+      "phonics": [
+        "par",
+        "cel"
+      ]
+    },
+    "don't": {
+      "phonics": [
+        "d",
+        "o",
+        "n't"
+      ]
+    },
+    "laces": {
+      "phonics": [
+        "la",
+        "ces"
+      ]
+    },
+    "stamp": {
+      "phonics": [
+        "s",
+        "t",
+        "a",
+        "m",
+        "p"
+      ]
+    },
+    "drum": {
+      "phonics": [
+        "d",
+        "r",
+        "u",
+        "m"
+      ]
+    },
+    "baker": {
+      "phonics": [
+        "ba",
+        "ker"
+      ]
+    },
+    "hopping": {
+      "phonics": [
+        "hopp",
+        "ing"
+      ]
+    },
+    "past": {
+      "phonics": [
+        "p",
+        "a",
+        "s",
+        "t"
+      ]
+    },
+    "bread": {
+      "phonics": [
+        "b",
+        "r",
+        "ea",
+        "d"
+      ]
+    },
+    "lace": {
+      "phonics": [
+        "l",
+        "a",
+        "ce"
+      ]
+    },
+    "walk": {
+      "phonics": [
+        "w",
+        "al",
+        "k"
+      ]
+    },
+    "boot": {
+      "phonics": [
+        "b",
+        "oo",
+        "t"
+      ]
+    },
+    "tie": {
+      "phonics": [
+        "t",
+        "ie"
+      ]
+    },
+    "chin": {
+      "phonics": [
+        "ch",
+        "i",
+        "n"
+      ]
+    },
+    "done": {
+      "phonics": [
+        "d",
+        "o-e",
+        "n"
+      ]
+    },
+    "ankles": {
+      "phonics": [
+        "an",
+        "kles"
+      ]
+    },
+    "shins": {
+      "phonics": [
+        "sh",
+        "i",
+        "n",
+        "s"
+      ]
+    },
+    "she's": {
+      "phonics": [
+        "sh",
+        "e",
+        "'s"
+      ]
+    },
+    "pull": {
+      "phonics": [
+        "p",
+        "u",
+        "ll"
+      ]
+    },
+    "quick": {
+      "phonics": [
+        "qu",
+        "i",
+        "ck"
+      ]
+    },
+    "harder": {
+      "phonics": [
+        "hard",
+        "er"
+      ]
+    },
+    "quicker": {
+      "phonics": [
+        "quick",
+        "er"
+      ]
+    },
+    "much": {
+      "phonics": [
+        "m",
+        "u",
+        "ch"
+      ]
+    },
+    "ears": {
+      "phonics": [
+        "ear",
+        "s"
+      ]
+    },
+    "everybody": {
+      "phonics": [
+        "eve",
+        "ry",
+        "bo",
+        "dy"
+      ]
+    },
+    "knows": {
+      "phonics": [
+        "kn",
+        "ow",
+        "s"
+      ]
+    },
+    "happy": {
+      "phonics": [
+        "happ",
+        "y"
+      ]
+    },
+    "shloop": {
+      "phonics": [
+        "sh",
+        "l",
+        "oo",
+        "p"
+      ]
+    },
+    "surprised": {
+      "phonics": [
+        "sur",
+        "prised"
+      ]
+    },
+    "nearly": {
+      "phonics": [
+        "near",
+        "ly"
+      ]
+    },
+    "car": {
+      "phonics": [
+        "c",
+        "ar"
+      ]
+    },
+    "because": {
+      "phonics": [
+        "be",
+        "cause"
+      ]
+    },
+    "man": {
+      "phonics": [
+        "m",
+        "a",
+        "n"
+      ]
+    },
+    "mr": {
+      "phonics": [
+        "mr"
+      ]
+    },
+    "tull": {
+      "phonics": [
+        "t",
+        "u",
+        "ll"
+      ]
+    },
+    "you're": {
+      "phonics": [
+        "you",
+        "'re"
+      ]
+    },
+    "longest": {
+      "phonics": [
+        "long",
+        "est"
+      ]
+    },
+    "haven't": {
+      "phonics": [
+        "hav",
+        "en't"
+      ]
+    },
+    "hoped": {
+      "phonics": [
+        "h",
+        "o",
+        "p",
+        "ed"
+      ]
+    },
+    "might": {
+      "phonics": [
+        "m",
+        "igh",
+        "t"
+      ]
+    },
+    "says": {
+      "phonics": [
+        "s",
+        "ay",
+        "s"
+      ]
+    },
+    "i'll": {
+      "phonics": [
+        "i",
+        "'ll"
+      ]
+    },
+    "tops": {
+      "phonics": [
+        "t",
+        "o",
+        "p",
+        "s"
+      ]
+    },
+    "legs": {
+      "phonics": [
+        "l",
+        "e",
+        "g",
+        "s"
+      ]
+    },
+    "ines's": {
+      "phonics": [
+        "i",
+        "nes's"
+      ]
+    },
+    "lovely": {
+      "phonics": [
+        "love",
+        "ly"
+      ]
+    },
+    "afternoon": {
+      "phonics": [
+        "af",
+        "ter",
+        "noon"
+      ]
+    },
+    "roof": {
+      "phonics": [
+        "r",
+        "oo",
+        "f"
+      ]
+    },
+    "jam": {
+      "phonics": [
+        "j",
+        "a",
+        "m"
+      ]
+    },
+    "sandwiches": {
+      "phonics": [
+        "sand",
+        "wich",
+        "es"
+      ]
+    }
+  },
+  "look": "Watercolour and pencil on cream, for a child of about eight: funny and full of character, never babyish. Few objects, plenty of empty space, no letters or numbers anywhere, not even on doors. Slow Street is a narrow, friendly street of tall, thin, coloured houses, each with a stone doorstep. The road itself is smooth, pale and thick, the colour of vanilla custard, with a soft shine and no lines on it. When somebody is quick, it is flat and hard under their feet. When somebody is slow, it dips and folds round their legs like thick custard. It is never deeper than the knees, and never on anybody's face or clothes above the knee. The lamp posts lean. Ines is nine, with olive skin, a straight dark bob with a fringe, a navy coat, and big brown lace-up boots with red laces. Bettina is tall, in a post-office blue jacket, with a red nose from her cold. The baker is round, in a white apron. Mr Tull is very old, tall and thin, with a big white moustache and a mustard cardigan. The old car is small, round and green, sunk to the tops of its wheels and covered in moss, with a white duck living on its roof. Everybody except Ines and Mr Tull always has at least one foot off the ground.",
+  "pictures": {
+    "p01": "The whole of Slow Street from one end: tall, thin, coloured houses, a leaning lamp post, cats on the walls, and the smooth, pale road. Ines sits on her doorstep and laces her boots.",
+    "p02": "Two pairs of legs, side by side. One pair hurries along on top of the hard, flat road. The other pair stands still, and the road has folded softly round them up to the knees.",
+    "p03": "Neighbours in the street, all in the middle of a hop or a jig: two people chatting, a woman with a pram, a man with a newspaper. The lamp post behind them leans a long way over.",
+    "p04": "The small, round, mossy green car, sunk to the tops of its wheels in the pale road. A white duck sits on its roof like a queen.",
+    "p05": "Ines's doorstep. Bettina, with a red nose and a hanky, jigs on one foot and holds out a long brown parcel tied with string. Ines looks down at her boots. The bow on her left boot is loose.",
+    "p06": "Ines strides along the hard road with the long parcel under her arm, one boot high in the air. The baker hops the other way with a tray of bread. This is the cover too: leave the top third plain for the title.",
+    "p07": "Close up: Ines's two boots on the road. The red lace of the left boot has come undone and flies out. The road has just begun to dimple under that boot.",
+    "p08": "Ines stands still at last, bent over, the long parcel held under her chin and the lace in both hands. The road has folded round her legs up to her knees. She looks more cross than afraid.",
+    "p09": "Ines pulls at one leg with both hands. The road round her legs is flat and hard, with little cracks in it like stone. Neighbours hop all round her, waving their arms.",
+    "p10": "Ines, with her eyes shut and her hands over her ears, thinking, the parcel tucked under one arm. The hopping people are only soft, pale shapes round the edge.",
+    "p11": "Close up: one brown boot comes slowly up out of the pale road, which stretches in a long, soft, shining curl and lets it go. Ines's face above it is very interested.",
+    "p12": "Ines wades slowly along, knee deep, with the parcel on her shoulder and a small, proud smile. On both sides the neighbours stare, and the baker has nearly stopped with one toe on the road.",
+    "p13": "Ines sits on the roof of the green car beside the duck, with one boot up on her knee, and pulls the red bow tight. The long parcel lies beside her. The duck watches closely.",
+    "p14": "The doorstep of the last house. Mr Tull, very tall and old, leans out of the door and looks down at Ines's pale, wet knees. Ines holds up the parcel. Behind her is one slow, wavy track, all the way down the street.",
+    "p15": "Mr Tull sits on a chair in his doorway and holds up a pair of enormous, shiny black rubber boots, as long as his legs. Brown paper and string are on the step. Ines looks at the boots as if they were treasure.",
+    "p16": "Mr Tull stands knee deep in the road in his tall black boots and holds Ines's hand. One boot is just coming out with a long, soft curl. His eyebrows are up and he is starting to laugh.",
+    "p17": "Late golden afternoon. Mr Tull, Ines and the duck sit in a row on the roof of the green car with jam sandwiches, perfectly still and very happy. All round them the neighbours hop past, a little blurred."
+  }
+}
