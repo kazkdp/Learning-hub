@@ -1,5 +1,5 @@
-/* The Library's book (library/reader.html): the table, a hardback that opens with pages that turn, the title of the cover,
-   the end pages and the buttons. The painted pages and the title page are picture.css.
+/* The Library's book (library/reader.html): the table, a hardback that opens with pages that turn,
+   the end page and the buttons. The painted pages and the title page are picture.css.
    reader.js sets --p, one hundredth of a page's width, so everything on the paper scales with the book. */
 /* Colours are the hub's (kit/ui.css): the blue main button, cream paper for the rest. The table is felt and linen like the hub's paper apps. */
 :root { --paper: #FFFDF8; --main: linear-gradient(180deg, #4A85C6 0%, #346BA8 100%); --lit: #FBE3A0; --turn: cubic-bezier(.45, .05, .3, 1); }
@@ -27,8 +27,7 @@ body { overflow: hidden; }
 #desk { position: relative; display: grid; place-items: center; perspective: 2400px; min-height: 0; }
 
 /* ---- the book ---- */
-#book { position: relative; transition: transform 1s var(--turn); }
-#book.shut { cursor: pointer; }
+#book { position: relative; }
 .board { position: absolute; inset: -7px -13px -9px; border-radius: 9px; background: var(--cloth); box-shadow: 0 20px 32px -10px #0F0A06A6, 0 2px 5px #0F0A0680, inset 0 1px 2px #FFFFFF6B; }
 /* the pages stacked under each side get thinner and thicker as he reads */
 .edge { position: absolute; top: 3px; bottom: -4px; background: repeating-linear-gradient(90deg, #EFE6D3 0 1px, #D3C7AE 1px 2px); transition: width .8s; }
@@ -70,47 +69,6 @@ html[data-ruler="1"] .ruler.is-on { display: block; }
 #reader .big:active { transform: translateY(3px); }
 #reader .big.quiet { background-color: #F0DFBF; color: #1B2028; box-shadow: inset 0 1.5px 0 #FFFCF099, 0 4px 0 #CFB98F, 2px 8px 9px #4A341C42; }
 
-/* Talk about it */
-.order { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
-#reader .order button { position: relative; padding: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; border: 3px solid #fff; box-shadow: 0 1px 5px #0003; }
-.order img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.order b { position: absolute; left: 5px; top: 5px; width: 32px; height: 32px; border-radius: 50%; background: var(--main); color: #fff; display: grid; place-items: center; }
-/* Talk about it: numbers on top, then one question with its own place to answer. */
-.talk { gap: calc(var(--p) * 2.2); }
-.asks { display: flex; gap: 10px; }
-#reader .asks button { width: 44px; height: 44px; border-radius: 50%; background: #F1EDE5; font-weight: 700; }
-#reader .asks button[aria-pressed="true"] { background: var(--main); color: #fff; }
-.question { display: flex; align-items: center; gap: 12px; text-align: left; font-size: 20px; line-height: 1.35; }
-#reader .hear { flex: none; width: 48px; height: 48px; border-radius: 50%; background: #E2EEF9; color: #234E7A; display: grid; place-items: center; }
-.choices { display: grid; gap: 10px; width: 100%; }
-#reader .choices button { position: relative; min-height: 54px; padding: 6px 48px; border-radius: 14px; background: #fff; border: 2px solid var(--lh-border-strong); font-size: 19px; }
-#reader .talk .right { border-color: #4D735A; background: #F0F6F1; }
-.talk .right b { background: #4D735A; }
-.choices b { position: absolute; left: 8px; top: 50%; margin-top: -16px; width: 32px; height: 32px; border-radius: 50%; color: #fff; display: grid; place-items: center; }
-#reader .talk .out { opacity: .4; cursor: default; }
-.talk .hint { min-height: 1.4em; font-weight: 700; }
-.talk .row { min-height: 52px; }
-.talk .row:empty { min-height: 0; }
-@media (max-height: 480px) and (orientation: landscape) {      /* a phone on its side */
-  .talk { padding-block: 6px; gap: 5px; }
-  .talk h2 { display: none; }
-  .talk .question { font-size: 16px; line-height: 1.2; }
-  #reader .choices button { min-height: 40px; font-size: 15px; padding-block: 2px; }
-  .choices { gap: 5px; }
-  .talk .order { width: 84%; }
-  .talk .hint { font-size: 14px; min-height: 0; }
-  #reader .talk .big { min-height: 40px; }
-  .talk .row { min-height: 0; }
-}
-
-.cover { border-radius: 4px 9px 9px 4px !important; background: #F1E8D6; }
-.cover img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block; }
-.cover h1 { position: absolute; inset: 0 0 auto; margin: 0; padding: calc(var(--p) * 6) calc(var(--p) * 8) 0 calc(var(--p) * 12); font-size: calc(var(--p) * 7.8); line-height: 1.1; text-align: center; color: var(--cloth); z-index: 1; }
-.cover::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 5.5%; background: linear-gradient(90deg, #0003, #fff1 60%, #0003), var(--cloth); z-index: 2; box-shadow: 2px 0 3px #0003; }
-.shut .cover { box-shadow: 5px 4px 0 -1px #EFE6D3, 8px 7px 0 -1px var(--cloth), 12px 24px 40px -10px #2B40315C; }
-.one .cover img { position: absolute; bottom: 0; height: 58%; -webkit-mask: linear-gradient(#0000, #000 22%); mask: linear-gradient(#0000, #000 22%); }
-.one .cover h1 { padding-top: calc(var(--p) * 20); font-size: calc(var(--p) * 9.4); }
-
 /* ---- buttons: cream card on the table ---- */
 #reader .big, #bar { font-family: var(--lh-font); }
 #reader svg.ico { width: 26px; height: 26px; flex: none; }
@@ -143,5 +101,5 @@ html[data-ruler="1"] .ruler.is-on { display: block; }
 .phonics-pill.under { transform: translate(-50%, 0); }
 .message { margin: auto; max-width: 520px; background: var(--paper); border-radius: 18px; padding: 28px; --cloth: #4D735A; --p: 5px; }
 
-html[data-calm="1"] #book, html[data-calm="1"] .edge { transition: none; }
-@media (prefers-reduced-motion: reduce) { #book, .edge { transition: none; } }
+html[data-calm="1"] .edge { transition: none; }
+@media (prefers-reduced-motion: reduce) { .edge { transition: none; } }

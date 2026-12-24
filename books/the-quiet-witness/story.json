@@ -55,23 +55,6 @@
     "left",
     "classic"
   ],
-  "talk": {
-    "order": [
-      1,
-      14,
-      18
-    ],
-    "questions": [
-      {
-        "ask": "What was Mr Flint's message meant to say?",
-        "right": "The ship is dry",
-        "wrong": [
-          "The sheep is dry",
-          "The shop is shut"
-        ]
-      }
-    ]
-  },
   "newWords": {
     "ship": {
       "phonics": [

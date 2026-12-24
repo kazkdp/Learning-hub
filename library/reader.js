@@ -2,7 +2,8 @@
    The format of a book is in books/LIBRARY-RULES.md; the look is reader.css (the book, the table, the buttons) and
    picture.css (the pages).
 
-   The book is a row of openings: -1 the closed cover, 0 the title page, 1..N the story, N+1 the end.
+   The book is a row of openings: 0 the title page, 1..N the story, N+1 the end. It opens on the title page: the closed
+   cover is only on the shelf, and nothing comes after The End (Kas, 24 Dec 2026).
    On a wide screen an opening is two pages; on an upright one it is one page. Every story opening is one painting with
    the words in its quiet part. Each page says how ("layout" in book.json); one book's own changes are in book-styles/.
    Nothing speaks or moves until the child asks. Sound is Web Audio only (LIBRARY-RULES §4). */
@@ -14,12 +15,10 @@
   var esc = Kit.esc;
   var reader = $('#reader'), desk = $('#desk'), bookEl = $('#book');
 
-  var book = null, talk = null, base = '', wordsMap = {}, N = 0;
-  var at = -1, one = false, turning = false, pageW = 0, pageH = 0, settledAt = 0;
-  var talking = false;       // upright screens: the end page shows Talk about it
+  var book = null, base = '', wordsMap = {}, N = 0;
+  var at = 0, one = false, turning = false, pageW = 0, pageH = 0, settledAt = 0;
   var finished = false;      // this read-through has been counted
   var listened = {}, tapped = {};
-  var asked = 0, answers = [];   // Talk about it: the question on show, and what has been tapped for each
 
   /* ---------- Small helpers ---------- */
 
@@ -161,8 +160,6 @@
     return (plans[key] = pages);
   }
 
-  function coverFace() { return ['cover', '<h1>' + esc(book.title) + '</h1><img src="' + esc(url('cover.webp')) + '" alt="">']; }
-
   /* The title page: the cover's picture seen through a window cut in layers of coloured paper, and the title beside it.
      The shape of the window comes from the shelf the book stands on, so a new book gets its own with no extra work.
      Each shape is drawn round 0,0 and is about 2 high. */
@@ -197,68 +194,16 @@
   }
 
   function endFace() {
-    if (talking) return talkFace();
     return ['sheet', ollie({ eyes: 'happy', mouth: 'open', wings: 'up' }) + '<h1>The End</h1><p>You read all ' + N + ' pages.</p>' +
-      '<div class="row">' + (one && talk ? '<button type="button" class="big quiet" data-do="talk">Talk about it</button>' : '') +
-      '<button type="button" class="big quiet" data-do="again">Read it again</button>' +
+      '<div class="row"><button type="button" class="big quiet" data-do="again">Read it again</button>' +
       '<a class="big" href="index.html">Back to the shelf</a></div>'];
-  }
-
-  /* Talk about it: optional and never scored. Question 1 puts three pictures in order; the others have three
-     answers to tap. One question shows at a time, and every one has its own place to answer. */
-  function mixed(list) {      // never in the right order, and not the same way in every book
-    var n = 0, ways = [[1, 2, 0], [2, 0, 1], [1, 0, 2], [0, 2, 1], [2, 1, 0]];
-    for (var i = 0; i < book.id.length; i++) n = (n * 31 + book.id.charCodeAt(i)) % 9973;
-    return ways[n % ways.length].map(function (k) { return list[k]; });
-  }
-  function picture(n) { return '<img src="' + esc(url(book.pages[n - 1].image)) + '" alt="Picture from page ' + n + '">'; }
-  function isDone(k) {
-    var a = answers[k];
-    return !!a && (k === 0 ? a.picked.length === talk.order.length : a.picked.indexOf(talk.questions[k - 1].right) >= 0);
-  }
-
-  function talkFace() {
-    var total = talk.questions.length + 1, now = answers[asked] = answers[asked] || { picked: [], miss: false };
-    var done = isDone(asked), ask, hint, body, tabs = '';
-    for (var k = 0; k < total; k++) {
-      tabs += '<button type="button" data-ask="' + k + '" aria-label="Question ' + (k + 1) + (isDone(k) ? ', done' : '') + '" aria-pressed="' + (k === asked) + '">' + (isDone(k) ? '✓' : k + 1) + '</button>';
-    }
-    if (asked === 0) {
-      ask = 'Which picture came first in the book? Tap them in order.';
-      hint = done ? 'Yes, that is the story!' : now.miss ? 'Have another look. Which one comes next?' : '';
-      body = '<div class="order">' + mixed(talk.order).map(function (n) {
-        var place = now.picked.indexOf(n);
-        return '<button type="button" data-order="' + n + '">' + picture(n) + (place < 0 ? '' : '<b>' + (place + 1) + '</b>') + '</button>';
-      }).join('') + '</div>';
-    } else {
-      var q = talk.questions[asked - 1], pictures = typeof q.choices[0] === 'number';
-      ask = q.ask;
-      hint = done ? 'Yes, that is right!' : now.miss ? 'Not that one. Try another.' : '';
-      body = '<div class="' + (pictures ? 'order' : 'choices') + '">' + q.choices.map(function (c, n) {
-        var right = done && n === q.right, out = !right && (done || now.picked.indexOf(n) >= 0);
-        return '<button type="button" data-choice="' + n + '"' + (right ? ' class="right"' : out ? ' class="out" disabled' : '') + '>' +
-          (pictures ? picture(c) : esc(c)) + (right ? '<b>✓</b>' : '') + '</button>';
-      }).join('') + '</div>';
-    }
-    return ['sheet talk', '<h2>Talk about it</h2><div class="asks" role="group" aria-label="Questions">' + tabs + '</div>' +
-      '<div class="question"><button type="button" class="hear" aria-label="Read the question to me">' + SPEAKER + '</button><p>' + esc(ask) + '</p></div>' + body +
-      '<p class="hint" role="status">' + hint + '</p>' +
-      '<div class="row">' + (one ? '<button type="button" class="big quiet" data-do="untalk">Back</button>' : '') +
-      (done && asked < total - 1 ? '<button type="button" class="big" data-ask="' + (asked + 1) + '">Next question</button>' : '') + '</div>'];
-  }
-
-  function hearQuestion() {
-    hush();
-    var q = talk.questions[asked - 1];
-    play(q ? url(q.audio) : 'audio/order.mp3', $('.question p').textContent, null, function () {});
   }
 
   var LINING = ['lining', ''];
   function opening(n, copy) { return n === 0 ? titleSpread(copy) : spread(n, plan()[n - 1].layout, copy); }
   function half(n, side) { return ['painted ' + side, opening(n, true)]; }      // while a page turns
-  function leftOf(n) { return n >= 0 && n <= N ? half(n, 'half-l') : n > N && talk ? talkFace() : LINING; }
+  function leftOf(n) { return n >= 0 && n <= N ? half(n, 'half-l') : LINING; }
   function rightOf(n) {
-    if (n < 0) return coverFace();
     if (n > N) return endFace();
     return one ? ['painted', opening(n, false)] : half(n, 'half-r');
   }
@@ -309,10 +254,10 @@
 
   function draw() {
     measure();
-    var shut = at === -1, painted = at >= 0 && at <= N;
-    bookEl.className = 'cloth-' + (book.cloth || 'sage') + (one ? ' one' : '') + (shut ? ' shut' : '');
-    bookEl.style.cssText = '--p:' + pageW / 100 + 'px;width:' + (one ? pageW : pageW * 2) + 'px;height:' + pageH + 'px;' + (shut && !one ? 'transform:translateX(' + -pageW / 2 + 'px)' : '');
-    bookEl.innerHTML = (shut ? '' : SHELL) + (painted && !one ? face(['painted open', opening(at, false)], 'l') : (one || shut ? '' : face(leftOf(at), 'l')) + face(rightOf(at), 'r'));
+    var painted = at <= N;
+    bookEl.className = 'cloth-' + (book.cloth || 'sage') + (one ? ' one' : '');
+    bookEl.style.cssText = '--p:' + pageW / 100 + 'px;width:' + (one ? pageW : pageW * 2) + 'px;height:' + pageH + 'px;';
+    bookEl.innerHTML = SHELL + (painted && !one ? face(['painted open', opening(at, false)], 'l') : (one ? '' : face(leftOf(at), 'l')) + face(rightOf(at), 'r'));
     dress(at);
     buttons();
     ruler($('#book .word-btn'));
@@ -320,7 +265,7 @@
 
   function buttons() {
     var story = at >= 1 && at <= N;
-    $('#bar .prev').classList.toggle('off', at < 0);
+    $('#bar .prev').classList.toggle('off', at < 1);
     $('#bar .next').classList.toggle('off', at > N);
     $('#bar .say').classList.toggle('off', !story);
     $('#bar .where').textContent = story ? 'Page ' + at + ' of ' + N : '';
@@ -330,22 +275,19 @@
 
   function turn(by) {
     var to = at + by;
-    if (!book || turning || to < -1 || to > N + 1 || Date.now() - settledAt < 250) return;
+    if (!book || turning || to < 0 || to > N + 1 || Date.now() - settledAt < 250) return;
     hush();
     if (by > 0 && to <= N) save(false);
     if (still()) return arrive(to);
 
     turning = true;
     var fwd = by > 0, early = Math.min(at, to), late = Math.max(at, to);   // the two openings either side of the leaf
-    if (late > N) { talking = false; }
-    bookEl.classList.remove('shut');
-    bookEl.style.transform = early === -1 && !fwd && !one ? 'translateX(' + -pageW / 2 + 'px)' : '';
-    bookEl.innerHTML = (early === -1 ? '' : SHELL) + (one || early === -1 ? '' : face(leftOf(early), 'l')) + face(rightOf(late), 'r') +
+    bookEl.innerHTML = SHELL + (one ? '' : face(leftOf(early), 'l')) + face(rightOf(late), 'r') +
       '<div class="leaf" style="width:' + pageW + 'px">' + face(rightOf(early), 'r', '') + face(one ? LINING : leftOf(late), 'l', 'back') + '</div>';
     dress(at);
     requestAnimationFrame(function () { thickness(to); });
 
-    var how = { duration: early === -1 ? 1100 : 900, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'both', direction: fwd ? 'normal' : 'reverse' };
+    var how = { duration: 900, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'both', direction: fwd ? 'normal' : 'reverse' };
     var leaf = $('.leaf'), move = leaf.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-180deg)' }], how);
     if (one) leaf.animate([{ opacity: 1 }, { opacity: 1, offset: .45 }, { opacity: 0, offset: .6 }, { opacity: 0 }], how);
     all('.shade').forEach(function (s) { s.animate([{ opacity: 0 }, { opacity: .2 }, { opacity: 0 }], how); });
@@ -356,7 +298,7 @@
     at = to;
     settledAt = Date.now();
     if (at > N) finish();
-    if (at === 0) { finished = false; listened = {}; asked = 0; answers = []; talking = false; }
+    if (at === 0) { finished = false; listened = {}; }
     draw();
   }
 
@@ -521,28 +463,11 @@
   reader.addEventListener('click', function (e) {
     var hit = function (q) { return e.target.closest(q); }, el;
     if (!book || turning) return;
-    if (hit('.next') || hit('[data-do="next"]') || hit('.shut')) return turn(1);
+    if (hit('.next') || hit('[data-do="next"]')) return turn(1);
     if (hit('.prev')) return turn(-1);
     if (hit('.say')) return readPage();
     if ((el = hit('.word-btn'))) return tapWord(el);
     if (hit('[data-do="again"]')) return arrive(0);
-    if (hit('[data-do="talk"]')) { talking = true; return draw(); }
-    if (hit('[data-do="untalk"]')) { talking = false; return draw(); }
-    if (hit('.hear')) return hearQuestion();
-    if ((el = hit('[data-ask]'))) { hush(); asked = +el.dataset.ask; return draw(); }
-    if ((el = hit('[data-order]'))) {
-      var n = +el.dataset.order, a = answers[0];
-      if (a.picked.indexOf(n) >= 0) return;
-      a.miss = n !== talk.order[a.picked.length];
-      if (!a.miss) a.picked.push(n);
-      return draw();
-    }
-    if ((el = hit('[data-choice]')) && !isDone(asked)) {
-      var choice = +el.dataset.choice;
-      answers[asked].picked.push(choice);
-      answers[asked].miss = choice !== talk.questions[asked - 1].right;
-      draw();
-    }
   });
   reader.addEventListener('focusin', function (e) { if (e.target.classList.contains('word-btn')) ruler(e.target); });
   document.addEventListener('keydown', function (e) {
@@ -608,14 +533,12 @@
   Promise.all([
     json(base + 'book.json'),
     json('../books/_words/words-map.json').catch(function () { return {}; }),
-    json(base + 'talk.json').catch(function () { return null; }),
     letters(),
     ownStyle()
   ]).then(function (got) {
     if (!got[0].pages || !got[0].pages.length) throw new Error('empty book');
     book = got[0];
     wordsMap = got[1];
-    talk = got[2];
     N = book.pages.length;
     bookEl.dataset.book = book.id;
     table(book.cloth || 'sage');

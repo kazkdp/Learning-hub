@@ -5,7 +5,7 @@
   python3 tools/bake-book.py bake  <slug>    records the voice and writes the book (needs the key)
   python3 tools/bake-book.py bake  <slug> --again 3,5   record pages 3 and 5 again
   python3 tools/bake-book.py split <slug> grid-1.png p01 p02 p03 p04   cuts a 2x2 picture from raw/ into four ("-" = leave out)
-  python3 tools/bake-book.py talk  <slug>    makes only the questions at the end (bake does this too)
+  python3 tools/bake-book.py cover <slug>    prints only the front cover, front.webp (bake does this too)
   python3 tools/bake-book.py publish <slug>  puts a finished book on the live site, and touches nothing else
   python3 tools/bake-book.py publish <slug> --from ../old-copy   the same, for a book made in another copy of the repo
 
@@ -18,17 +18,18 @@
   python3 tools/bake-book.py ready <slug> --idea "snail"    the same, when the list has an idea and not the title
   python3 tools/bake-book.py drop <slug>               puts a book back, when you can't finish it
 
-You write books/<slug>/story.json and put the pictures in books/<slug>/raw/ (cover.png, p01.png …).
+You write books/<slug>/story.json and put the pictures in books/<slug>/raw/ (p01.png, p02.png …).
 The steps and the story.json format are in books/HOW-TO-MAKE-A-BOOK.md.
 
 What "bake" does:
   - pictures: raw/*.png or .jpg -> cover.webp and art/pNN.webp (1152x864), and raw/hero.png -> hero.webp
+  - the front cover for the shelf, from "cover" in story.json -> front.webp (tools/make_cover.py)
   - one narration clip per page, and the time of every word in it (worked out offline by pocketsphinx)
   - one clip for each word that books/_words/ does not have yet; words already there are reused
   - each page's layout from story.json, which says how the reader sets it
   - writes book.json, books/_words/words-map.json and the book's line in books/catalog.json
 
-Needs: ffmpeg, `pip install pocketsphinx`, and for "bake" a Google Cloud Text-to-Speech key in the
+Needs: ffmpeg, `pip install pocketsphinx pillow numpy`, and for "bake" a Google Cloud Text-to-Speech key in the
 environment as GOOGLE_TTS_KEY. Never put the key in a file, a commit or a chat.
 """
 import argparse
@@ -151,22 +152,6 @@ def read_page(marked, voices):
     return {'text': '\n'.join(shown_lines), 'words': words, 'lines': lines}
 
 
-def talk_problems(talk, count):
-    """Talk about it: three pictures to put in order, then one to three questions with three answers to tap."""
-    order, questions = (talk or {}).get('order'), (talk or {}).get('questions')
-    out = []
-    if not (isinstance(order, list) and len(order) == 3 and order == sorted(set(order)) and 1 <= order[0] and order[-1] <= count):
-        out.append('"talk.order" must be three page numbers, first to last')
-    if not (isinstance(questions, list) and 1 <= len(questions) <= 3):
-        return out + ['"talk.questions" must have one to three questions (see HOW-TO-MAKE-A-BOOK.md)']
-    for q in questions:
-        answers = [q.get('right'), *(q.get('wrong') or [])]
-        pages = all(isinstance(a, int) and 1 <= a <= count for a in answers)
-        if not q.get('ask') or len(answers) != 3 or len(set(answers)) != 3 or not (pages or all(isinstance(a, str) and a for a in answers)):
-            out.append(f'the question "{q.get("ask")}" needs one "right" and two "wrong" answers, all words or all page numbers')
-    return out
-
-
 def layout_problems(layouts, count):
     if not isinstance(layouts, list) or len(layouts) != count:
         return [f'"layouts" needs one name for each of the {count} pages (see "Choosing a layout" in HOW-TO-MAKE-A-BOOK.md)']
@@ -202,8 +187,9 @@ def load_story(slug):
     cover_page = story.get('coverPage')
     if cover_page is not None and cover_page not in range(1, len(full) + 1):
         problems.append('"coverPage" must be the number of one of the pages')
-    if 'questions' in (story.get('talk') or {}) or not (folder / 'talk.json').exists():
-        problems += talk_problems(story.get('talk'), len(full))
+    story.pop('talk', None)            # questions at the end: no longer used (Kas, 24 Dec 2026)
+    if 'cover' in story:
+        problems += covers().problems(story)
     if 'layouts' in story:
         problems += layout_problems(story['layouts'], len(full))
     pages = []
@@ -441,26 +427,20 @@ def split(slug, picture, names):
         print(f'  {name}.png')
 
 
-def make_talk(folder, story):
-    """talk.json: the questions at the end, their answers mixed up, and a recording of each question."""
-    plan = story.get('talk') or {}
-    if 'questions' not in plan:
-        return
-    path, questions = folder / 'talk.json', []
-    old = {q['say']: q for q in load_json(path)['questions']} if path.exists() else {}
-    for n, q in enumerate(plan['questions'], 1):
-        mix = random.Random(f'{story["id"]}: {q["ask"]}')
-        choices = mix.sample([q['right'], *q['wrong']], 3)
-        say = q['ask'] if isinstance(q['right'], int) else ' '.join([q['ask'], *(f'{c.rstrip(".!?")}.' for c in choices)])
-        mp3 = folder / f'talk-{n}.mp3'
-        if not (mp3.exists() and (old.get(say) or {}).get('audio') == mp3.name):
-            key = os.environ.get('GOOGLE_TTS_KEY', '').strip()
-            if not key:
-                raise BookError('no GOOGLE_TTS_KEY in the environment, so the questions cannot be recorded')
-            to_mp3(speak(say, story['voice'], key), mp3, trim=False)
-            print(f'  question {n}: recorded')
-        questions.append({'ask': q['ask'], 'choices': choices, 'right': choices.index(q['right']), 'audio': mp3.name, 'say': say})
-    save_json(path, {'order': plan['order'], 'questions': questions})
+def covers():
+    """tools/make_cover.py, which needs Pillow and numpy."""
+    try:
+        import make_cover
+    except ImportError as err:
+        raise BookError(f'the cover needs two more tools ({err}): pip install pillow numpy')
+    return make_cover
+
+
+def print_cover(folder, story):
+    if 'cover' not in story:
+        print('  cover: a plain one for now. Design it before you publish (HOW-TO-MAKE-A-BOOK.md, "Designing the cover")')
+    out = covers().make_cover(folder, story)
+    print(f'  cover: {out.relative_to(ROOT)}, {out.stat().st_size // 1024} KB. Open it and look at it.')
 
 
 def keep_hero(folder):
@@ -497,7 +477,7 @@ def bake(slug, again):
     count = len(story['pages'])
     make_pictures(folder, count, story.get('coverPage'))
     keep_hero(folder)
-    make_talk(folder, story)
+    print_cover(folder, story)
     out_pages = []
     for page in pages:
         mp3 = folder / 'audio' / f'{page["name"]}.mp3'
@@ -560,9 +540,13 @@ def copy_book(slug, source, site):
         page.pop('easy', None)         # no longer used: one book has one set of words
     story.pop('easyPages', None)
 
+    story.pop('talk', None)            # no questions at the end any more (Kas, 24 Dec 2026)
+    problems = covers().problems({**plan, **story})
+    if problems or not (made / 'front.webp').exists():
+        raise BookError('\n  '.join(['the front cover is not finished: put "cover" in story.json, then run: python3 tools/bake-book.py cover ' + slug] + problems))
     for old in ('art', 'audio'):
         shutil.rmtree(live / old, ignore_errors=True)
-    for pattern in ('story.json', 'cover.webp', 'hero.webp', 'talk.json', 'talk-*.mp3', 'art/*.webp', 'audio/*.mp3'):
+    for pattern in ('story.json', 'cover.webp', 'front.webp', 'hero.webp', 'art/*.webp', 'audio/*.mp3'):
         for f in made.glob(pattern):
             to = live / f.relative_to(made)
             if f.name.endswith('-easy.mp3'):
@@ -838,7 +822,7 @@ def check(slug):
 
 def main():
     ap = argparse.ArgumentParser(description='Make a Library book.')
-    ap.add_argument('job', choices=['check', 'bake', 'split', 'talk', 'publish', 'list', 'add', 'ready', 'start', 'drop'])
+    ap.add_argument('job', choices=['check', 'bake', 'split', 'cover', 'publish', 'list', 'add', 'ready', 'start', 'drop'])
     ap.add_argument('slug', nargs='?', default='')
     ap.add_argument('grid', nargs='*', help='split: the picture in raw/, then four names')
     ap.add_argument('--again', default='', help='pages to record again, such as 3,5')
@@ -853,9 +837,9 @@ def main():
             check(a.slug)
         elif a.job == 'split':
             split(a.slug, a.grid[0] if a.grid else '', a.grid[1:])
-        elif a.job == 'talk':
+        elif a.job == 'cover':
             folder, story, _ = load_story(a.slug)
-            make_talk(folder, story)
+            print_cover(folder, story)
         elif a.job == 'publish':
             publish(a.slug, Path(a.source).resolve())
         elif a.job == 'list':

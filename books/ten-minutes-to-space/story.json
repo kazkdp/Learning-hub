@@ -50,23 +50,6 @@
     "right",
     "inset-right"
   ],
-  "talk": {
-    "order": [
-      5,
-      11,
-      17
-    ],
-    "questions": [
-      {
-        "ask": "Why does the crew float in orbit?",
-        "right": "They are always falling",
-        "wrong": [
-          "There is no gravity there",
-          "The engines hold them up"
-        ]
-      }
-    ]
-  },
   "newWords": {
     "smallest": {
       "phonics": [

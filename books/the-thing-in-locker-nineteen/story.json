@@ -44,23 +44,6 @@
     "left",
     "right"
   ],
-  "talk": {
-    "order": [
-      4,
-      9,
-      15
-    ],
-    "questions": [
-      {
-        "ask": "What does the thing in the locker eat?",
-        "right": "Noise",
-        "wrong": [
-          "Crisps",
-          "PE bags"
-        ]
-      }
-    ]
-  },
   "newWords": {
     "noise": {
       "phonics": [

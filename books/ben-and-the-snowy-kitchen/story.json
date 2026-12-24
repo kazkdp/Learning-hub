@@ -39,23 +39,6 @@
     "right",
     "inset"
   ],
-  "talk": {
-    "order": [
-      2,
-      8,
-      11
-    ],
-    "questions": [
-      {
-        "ask": "Who was in the freezer?",
-        "right": 11,
-        "wrong": [
-          5,
-          3
-        ]
-      }
-    ]
-  },
   "newWords": {
     "july": {
       "phonics": [
