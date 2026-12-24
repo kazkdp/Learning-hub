@@ -96,18 +96,7 @@ main, #strip {user-select:none;-webkit-user-select:none}
 .oak-face {position:absolute;inset:2%;backface-visibility:hidden;filter:drop-shadow(5px 8px 4px #5c30194d)}
 .oak-face svg {height:100%;width:100%}
 .oak.flipped,.oak-face.back {transform:rotateY(180deg)}
-.prints {display:flex;align-items:center;justify-content:center;width:92%;gap:5%;padding:7% 4%;background:#fff6d9 url(../../kit/art/paper-linen.webp) 0 0/256px;transform:rotate(-2deg);box-shadow:3px 6px 7px #52311f45;border-radius:3px}
-.prints svg {width:46%;mix-blend-mode:multiply}
-.prints .empty {visibility:hidden}
 
-.press {background:#fff4d8 url(../../kit/art/paper-linen.webp);border-radius:8px;box-shadow:var(--paper-lift);width:clamp(94px,15vw,178px);aspect-ratio:1;display:grid;place-items:center;position:relative}
-.press svg {width:90%}
-.press::before {content:"";position:absolute;inset:9%;border:2px dashed #967d5d;border-radius:5px}
-.press.filled::before {display:none}
-.drag-copy {position:fixed;z-index:95;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;box-shadow:6px 12px 15px #38281740}
-#journalView {position:relative}
-#journalView .prints {margin:auto;box-shadow:none}
-#journalView h2 {margin-top:0}
 #adults {width:min(620px,95vw);max-height:90dvh;background-color:#fff3d9;line-height:1.5;color:#3d3528}
 #adults::backdrop {background:#2115055e}
 #adults h2,#adults h3 {margin:.6em 0;color:#2c523f}
@@ -129,7 +118,6 @@ main, #strip {user-select:none;-webkit-user-select:none}
   #actions .pp-key {font-size:1.1rem;padding:10px 17px}
   #again .turn-again {height:52px;width:52px}
   #again .turn-again img {height:44px;width:44px}
-  .press {width:min(94px,14vh)}
   .lens {width:35%}
 }
 @media(max-height:560px) and (orientation:landscape) {
@@ -139,7 +127,6 @@ main, #strip {user-select:none;-webkit-user-select:none}
   #hear {width:44px;height:44px}
   #actions .pp-key {font-size:1.03rem;padding:8px 14px;min-height:44px}
   #actions {gap:10px}
-  .press {width:72px}
   #again .turn-again {width:46px;height:46px}
   #again .turn-again img {width:38px;height:38px}
   .notice {padding:10px 18px}
@@ -151,9 +138,6 @@ main, #strip {user-select:none;-webkit-user-select:none}
 }
 html[data-calm="1"] *,body[data-calm="true"] * {transition:none!important;animation:none!important}
 
-#journalView {width:min(90vw,610px);background-color:#ffefd2;color:#35503e;text-align:center}
-#journalView::backdrop {background:#39260b66}
-#journalView .prints {width:min(92%,70vh);box-shadow:var(--paper-lift)}
 #room[data-screen="cover"] .mat {transform:rotate(-2deg)}
 .notice .end-choice .pp-key {margin:0}
 .notice h2:focus {outline:none}
@@ -166,10 +150,6 @@ html[data-calm="1"] *,body[data-calm="true"] * {transition:none!important;animat
   .topbar .topbar-title {font-size:.98rem;white-space:normal;line-height:1.06}
 }
 .hit.examined {outline:4px solid #396285;outline-offset:2px}
-.sample {display:block;width:65.75%;height:100%;background-image:url(art/specimens.webp)}
-.press.filled,.drag-copy {background:#c5e8e7;border-radius:8px}
-.press.filled {display:flex;justify-content:center}
-.drag-copy {display:flex;justify-content:center;aspect-ratio:1}
 @media(max-width:360px) {
   .topbar {gap:3px;padding-inline:4px}
   .topbar .topbar-title {font-size:.86rem}
@@ -314,18 +294,6 @@ html[data-calm="1"] *,body[data-calm="true"] * {transition:none!important;animat
 .evidence {height:25%;display:grid;place-items:center}
 .evidence img {width:auto;max-width:50cqw}
 .evidence .sample-tag {font-size:clamp(1.25rem,4.2cqw,2rem)}
-.paper-stamp {position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;animation:ink .95s ease-in-out}
-.paper-stamp .prints {background:none;box-shadow:none}
-.paper-stamp.flower path[fill="#ce602d"] {fill:#f07924;stroke:#ffe6aa;stroke-width:2}
-.paper-stamp.leaf path[fill="#507e5a"] {fill:#82a741;stroke:#fff6c1;stroke-width:2}
-.paper-stamp.leaf svg:last-child,.paper-stamp.flower svg:first-child {visibility:hidden}
-.paper-stamp svg {filter:drop-shadow(2px 6px 6px #492e1a55)}
-.prints .stamped {animation:impression .95s step-end}
-@keyframes impression {0%{opacity:0}45%{opacity:1}}
-@keyframes ink {0%{opacity:1;translate:0 -28%;scale:1.15}40%,55%{opacity:1;translate:0;scale:1}100%{opacity:0;translate:0 -30%}}
-#journalView .folio {width:100%;aspect-ratio:1.5;container-type:size;display:grid;place-items:center}
-#journalView .folio>* {max-width:98%;max-height:100%}
-#journalView form {display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 @media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:10/11) {
   #room:not([data-screen="card"]) #stage:has(.study,.study-sheet) {height:min(72vw,40vh)}
   .pair {padding:2%}

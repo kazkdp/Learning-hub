@@ -15,7 +15,7 @@
   again.id='watchAgain';
   $('again').insertAdjacentHTML('beforeend','<label for="watchAgain">Show me again</label>');
   const blank = () => ({
-    activities: {}, answered: 0, recent: [], seen: ['pot'], prints: [], observed: [], oak: false, bud: false
+    activities: {}, answered: 0, recent: [], seen: ['pot'], observed: [], oak: false, bud: false
   });
   let job = blank();
   const stages = here && program.open(here);
@@ -25,7 +25,13 @@
     rules: { gateTopNeed: 9 },
     keep: {
       save: () => ({ firstLook: job }),
-      load: d => { if (d.firstLook) job = { ...blank(), ...d.firstLook }; }
+      load: d => {
+        if (!d.firstLook) return;
+        const { prints = [], ...saved } = d.firstLook;
+        job = { ...blank(), ...saved };
+        // A completed impression in the original stage also meant the part had been explored.
+        job.observed = [...new Set([...job.observed, ...prints])];
+      }
     }
   });
   let phase = '', generation = 0, timer, cleanup, current, voiceToken = 0;
@@ -56,9 +62,6 @@
     remaining = ms;
     dueAt = Date.now() + ms;
     resume();
-  }
-  function journal(method, ...args) {
-    try { window.NatureJournal?.[method](...args); } catch { /* the book is optional */ }
   }
   function key(label, fn, host = actions, lead = true) {
     const btn = document.createElement('button');
@@ -115,7 +118,8 @@
 
   function startCard() {
     screen('cover', stages[ladder.stage-1].name);
-    stage.innerHTML = front(ladder.stage);
+    if (ladder.stage === 1) frame('pot');
+    else stage.innerHTML = front(ladder.stage);
     key('Start', () => {
       program.arrive(here);
       next();
@@ -179,7 +183,7 @@
 
   // Only exploration uses the lens. A science question has two stationary choices.
   function inspect(wanted) {
-    const line = `Tap the ${wanted}.`;
+    const line = wanted === 'flower' ? 'Tap the flower.' : 'Now select the leaf.';
     screen('inspect', line);
     const el = frame('pot');
     again.hidden = false;
@@ -196,20 +200,13 @@
         return;
       }
       lens(el, part, x, y);
-      const label = job.prints.includes(part) ? 'Next' : 'Make a print';
       const message = part === 'leaf' ? 'This leaf has veins.' : 'This flower has petals.';
-      setLine(`${message} Tap “${label}”.`);
+      setLine(message);
       if (met) return;
       met = true;
       if (!job.observed.includes(part)) job.observed.push(part);
       ladder.save();
-      key(label, () => {
-        if (job.prints.includes(part)) return next();
-        job.prints.push(part);
-        ladder.save();
-        Feel.snap();
-        printPage(part);
-      });
+      key('Next', next);
     }
     el.classList.add('inspect');
     targets(el, part => inspectPart(part), true);
@@ -254,33 +251,8 @@
       speak(line);
     });
   }
-  function drawPrint(part,prints) {
-    stage.innerHTML = `<div class="mat">${GardenArt.pair()}</div>`;
-    stage.querySelectorAll('svg').forEach((node,i) => {
-      const kind = i ? 'flower' : 'leaf';
-      node.classList.toggle('empty',!prints.includes(kind));
-      node.classList.toggle('stamped',kind === part);
-    });
-    const stamp = document.createElement('div');
-    stamp.className = 'paper-stamp '+part;
-    stamp.setAttribute('aria-hidden','true');
-    stamp.innerHTML = GardenArt.pair();
-    stage.querySelector('.mat').append(stamp);
-  }
-  function printPage(part) {
-    const complete = job.prints.length === 2;
-    screen('print', complete ? 'A leaf and a flower. Tap Next.' : 'A flower print. Tap Next.');
-    drawPrint(part,job.prints);
-    speak($('line').textContent);
-    key('Next', next);
-    if (complete) {
-      journal('keep');
-      if (!Kit.getPlan()?.lockToPlan) journal('offer', actions);
-    }
-  }
-
   function oak(done) {
-    screen('oak','Tap the leaf to turn it over.');
+    screen('oak','Turn the leaf over.');
     stage.innerHTML = `<div class="mat"><button class="oak" aria-label="Turn the leaf over">${GardenArt.oak()}</button></div>`;
     const leaf = stage.querySelector('.oak');
     const turn = key('Turn over', flip);
@@ -289,7 +261,7 @@
       const back = leaf.classList.toggle('flipped');
       leaf.setAttribute('aria-pressed', String(back));
       turn.textContent = back ? 'Turn back' : 'Turn over';
-      setLine(back ? 'It is the same leaf. Tap Next.' : 'Here is the top again. Tap Next.');
+      setLine(back ? 'It is the same leaf.' : 'Here is the top again.');
       if (!finished) {
         finished = true;
         job.oak = true;
@@ -301,8 +273,8 @@
     speak($('line').textContent);
   }
   function bud(done) {
-    const days = ['This is a bud. Tap “Next day”.', 'The petals are opening. Tap “Next day”.',
-      'The flower opened over several days. Tap Next.'];
+    const days = ['This is a bud. Choose Next day.', 'The petals are opening.',
+      'The flower opened over several days.'];
     screen('bud',days[0]);
     stage.innerHTML = `<div class="mat" data-day="0">${GardenArt.tulip()}<span class="date">Day 1</span></div>`;
     let day = 0;
@@ -329,20 +301,19 @@
     return job.activities[id] ||= {count:0,steps:[0,0,0],met:[],positions:[]};
   }
   function front(n) {
-    if(n===1) return `<div class="mat">${GardenArt.pair()}</div>`;
     if(n===2) return FieldArt.tile(FieldArt.picture('robin'),'single');
     if(n===3) return FieldArt.bird('beak');
     if(n===4) return FieldArt.tile(FieldArt.seedling(2),'single');
     if(n===5) return FieldArt.tile(FieldArt.branch(1),'single');
-    return Fieldwork.page(n);
+    return Fieldwork.sites(0,1);
   }
   function chooseVisitors(plan) {
-    screen('visitors','Tap a set of animals.');
+    screen('visitors','Which animals would you like to see?');
     stage.innerHTML=front(2);
     const choose=value=>{ Kit.setting(smallKey,value); startDemo(plan); };
     key('All seven',()=>choose(true));
     key('Bird, fish and rabbit',()=>choose(false),actions,false);
-    setLine('Tap one button to choose the animals.');
+    speak($('line').textContent);
   }
   function drawAction(item,fn) {
     stage.innerHTML=item.html;
@@ -377,10 +348,10 @@
       async act(hand) {
         for(const item of items) {
           if(item!==first) target=drawAction(item,()=>{});
-          for(const words of item.model) {
+          for(const [index,words] of item.model.entries()) {
             setLine(words,false);
             await hand.tell(words);
-            if(words.startsWith('I tap')) {
+            if(index===item.actAt) {
               await hand.tap(target);
               reveal(item);
               await hand.wait(950);
@@ -419,10 +390,6 @@
       };
       function finish() {
         key('Next',advanceScene);
-        if(item.finish) {
-          journal('keep',n,item.finish);
-          if(!Kit.getPlan()?.lockToPlan) journal('offer',actions,n);
-        }
       }
       function act() {
         if(token!==generation || adults.open || phase!=='activity') return;
@@ -430,7 +397,7 @@
         reveal(item);
         remember();
         again.hidden=true;
-        setLine(item.result+' Tap Next.');
+        setLine(item.result);
         finish();
       }
       const b=drawAction(item,act);
@@ -493,11 +460,14 @@
     const token=generation;
     demo.run({
       again:true,parts:2,
-      set(){stage.innerHTML=q.html;},
+      set(){
+        if (q.kind==='field') stage.innerHTML=q.html;
+        else targets(frame(q.id,q.flip),()=>{});
+      },
       async act(hand) {
         const b=stage.querySelector('[data-part="'+q.target+'"]');
         const say=async line=>{setLine(line,false);await hand.tell(line);hand.bead();};
-        await say(q.line.replace(/^Tap /,'I tap '));
+        await say('I choose this one.');
         await hand.tap(b);
         b.classList.add('found');
         if(q.done) stage.innerHTML=q.done;
@@ -513,7 +483,7 @@
       guard.noteHint();
     }
     const n = phase === 'question' ? current.plan.stage : phase === 'inspect' ? 1 : ladder.stage;
-    if (phase==='question' && current.kind==='field') return modelAnswer(current);
+    if (phase==='question') return modelAnswer(current);
     if (n > 1) return fieldDemo(n,null,again.hidden ? next : replayAfter,replayModel);
     if (again.hidden) return demonstrate(null, next);
     demonstrate(null, replayAfter, demoPart);
@@ -525,7 +495,7 @@
     screen('demo');
     const token = generation;
     demo.run({
-      again: repeat, parts: 5,
+      again: repeat, parts: 3,
       set() {
         board = frame('pot');
         parts = targets(board, () => {}, true);
@@ -539,13 +509,6 @@
         await hand.tap(parts[part], { low: .5 });
         lens(board,part);
         await tell(part === 'flower' ? 'I can see its petals.' : 'I can see its veins.');
-        const stamp = key('Make a print', () => {});
-        await tell('I tap “Make a print”.');
-        await hand.tap(stamp);
-        actions.replaceChildren();
-        drawPrint(part,[part]);
-        await hand.wait(900);
-        await tell(`I made a ${part} print on paper.`);
       },
       yours() {
         if (token !== generation) return;
@@ -556,22 +519,6 @@
     });
   }
 
-  // Keep the exact outline and colour on the paper press. Do not substitute
-  // the round nasturtium print for a maple or beech leaf.
-  function specimen(el, part) {
-    const plate = FirstLook.plates[el.dataset.plate];
-    const [x,y] = plate[part];
-    const [column, row] = plate.tile;
-    const w = .48, h = .73;
-    const crop = document.createElement('span');
-    crop.className = 'sample';
-    crop.style.backgroundSize = `${300/w}% ${200/h}%`;
-    crop.style.backgroundPosition =
-      `${100*(column + x/100 - w/2)/(3-w)}% ${100*(row + .5 - h/2)/(2-h)}%`;
-    if (el.classList.contains('flip')) crop.style.transform = 'scaleX(-1)';
-    return crop;
-  }
-
   // Pointer capture keeps a fast drag on its piece even if the first move
   // is already beyond the edge. The release must not also count as a tap.
   function swallowDragClick(node) {
@@ -580,59 +527,16 @@
     setTimeout(() => node.removeEventListener('click',swallow,true),0);
   }
 
-  // A deliberate tap and a drop in the press have identical science value.
-  function benchDrag(el, nodes, press, answer) {
-    let drag = null;
-    const clear = () => { drag?.ghost?.remove(); drag = null; };
-    cleanup = clear;
-    for (const [part, node] of Object.entries(nodes)) {
-      node.style.touchAction = 'none';
-      node.onpointerdown = e => {
-        if (!e.isPrimary || node.disabled) return;
-        node.setPointerCapture(e.pointerId);
-        drag = { x:e.clientX, y:e.clientY, id:e.pointerId };
-      };
-      node.onpointermove = e => {
-        if (drag?.id !== e.pointerId) return;
-        if (!drag.ghost) {
-          if (Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<9) return;
-          const ghost = document.createElement('span');
-          ghost.className = 'drag-copy';
-          ghost.style.width = press.offsetWidth + 'px';
-          ghost.append(specimen(el,part));
-          document.body.append(ghost);
-          drag.ghost = ghost;
-        }
-        const r = press.getBoundingClientRect();
-        drag.near = e.clientX > r.left-18 && e.clientX < r.right+18 && e.clientY > r.top-18 && e.clientY < r.bottom+18;
-        drag.ghost.style.left = (drag.near ? r.left+r.width/2 : e.clientX)+'px';
-        drag.ghost.style.top = (drag.near ? r.top+r.height/2 : e.clientY)+'px';
-      };
-      node.onpointerup = e => {
-        if (drag?.id !== e.pointerId) return;
-        if (drag.ghost) {
-          swallowDragClick(node);
-          if (drag.near) answer(part, true);
-        }
-        clear();
-      };
-      node.onpointercancel = clear;
-    }
-  }
-
   function introduce(q) {
-    // Keep the same colour on both sides. Remove all labels before the check.
-    const plate = FirstLook.plates[q.id];
-    const description = plate.colour ? `A ${plate.colour} leaf and a ${plate.colour} flower.` :
-      q.id === 'apple' ? 'A flower on this tree is called blossom.' : 'Another plant with a leaf and a flower.';
-    const message = description + ' Tap Next.';
+    const message = q.id === 'apple' ? 'The flowers on this tree are called blossom.' :
+      q.kind === 'bench' ? 'Here are a leaf and a flower.' : 'This plant has a leaf and a flower.';
     screen('meet',message);
     const el = frame(q.id, q.flip);
     const labels = targets(el, describe, true);
     function describe(part) {
       for (const node of Object.values(labels)) node.classList.remove('examined');
       labels[part].classList.add('examined');
-      setLine(`This is a ${part}. Tap Next.`);
+      setLine(`This is a ${part}.`);
     }
     speak(message);
     key('Next', () => {
@@ -669,14 +573,6 @@
     }
     if(q.plan.stage!==ladder.stage) $('stageLine').textContent='Practice · '+stages[q.plan.stage-1].name;
     const right = nodes[q.target];
-    let press;
-    if (q.kind === 'bench') {
-      press = document.createElement('div');
-      press.className = 'press';
-      press.setAttribute('aria-hidden','true');
-      actions.append(press);
-      benchDrag(el,nodes,press,answer);
-    }
     again.hidden = false;
     demoPart = q.target;
     replayAfter = () => ask(q,true);
@@ -713,11 +609,11 @@
       });
       after(5000,cue);
     }
-    function answer(part,dropped = false) {
+    function answer(part) {
       if (phase !== 'question' || nodes[part].disabled || adults.open) return;
       const slot = field ? Object.keys(nodes).indexOf(part) : (part === q.target) === q.left ? 'left' : 'right';
       if (!guard.checkTap(slot).allow) return;
-      if (part === q.target) { q.dropped = dropped; return settle(false); }
+      if (part === q.target) return settle(false);
       q.missed = true;
       q.used.push(part);
       guard.recordMiss(slot);
@@ -739,18 +635,6 @@
         stage.firstElementChild.classList.add('fitted');
         Feel.snap();
       }
-      if (press) {
-        press.append(specimen(el,q.target));
-        const from = right.getBoundingClientRect(), to = press.getBoundingClientRect();
-        if (!Feel.calm() && !q.dropped) {
-          const x = from.left+from.width/2-to.left-to.width/2;
-          const y = from.top+from.height/2-to.top-to.height/2;
-          press.firstChild.animate([{translate:`${x}px ${y}px`},{translate:'0px 0px'}],
-            { duration:530, easing:'ease-in-out' });
-        }
-        press.classList.add('filled');
-        Feel.snap();
-      }
       const clean = !q.missed && !shown;
       const g = guard.finishItem(clean);
       positionCue = g.positionBias;
@@ -758,8 +642,7 @@
       const meta = { stageId: st.id, branch: st.branch, band: st.band, step: q.plan.step,
         ms: g.ms, impulsive:g.impulsive, hints:g.hints,
         support: shown ? 'assisted' : q.support, prompt:q.line + ' · ' + (field ? st.name : FirstLook.plates[q.id].name) };
-      const skill = field ? (q.skill || st.skill) : q.kind === 'bench' ? 'Matching plant prints' :
-        q.target === 'leaf' ? 'Finding leaves' : 'Finding flowers';
+      const skill = field ? (q.skill || st.skill) : q.target === 'leaf' ? 'Finding leaves' : 'Finding flowers';
       const id = [st.id,q.id,q.target].join('/');
       if (clean) Stars.win(skill,id,meta);
       else Stars.miss(skill,id,meta);
@@ -812,7 +695,7 @@
   function end(expert) {
     if (!expert) Stars.done({ kind:'sitting', fullSitting:true, quiet:true });
     const words = expert ? 'First look expert!' : `That’s ${ladder.sitting()} questions!`;
-    const choice = 'Tap Next to keep going or tap Home to stop.';
+    const choice = 'Would you like to keep going?';
     const box = card(words + (expert ? ' 🏆' : ' 🎉'),choice);
     const buttons = document.createElement('div');
     buttons.className = 'end-choice';
@@ -835,8 +718,8 @@
     if (blocked()) return open('');
     if (ladder.sitting() >= ladder.RULES.sitting) return end(false);
     if (ladder.stage===1 && ladder.state.seen.includes(1)) {
-      if (!job.prints.includes('flower')) return inspect('flower');
-      if (job.answered >= 1 && !job.prints.includes('leaf')) return inspect('leaf');
+      if (!job.observed.includes('flower')) return inspect('flower');
+      if (!job.observed.includes('leaf')) return inspect('leaf');
     }
     let plan = ladder.next();
     // Consume the paired review request without opening a skipped stage.
@@ -902,7 +785,6 @@
     if (here && blocked()) return open('');
     pause();
     routePanel();
-    journal('settings',$('journalSettings'));
     const visitorButton=$('visitorMode');
     visitorButton.textContent=small()?'Garden animals · All seven':'Garden animals · Bird, fish and rabbit';
     visitorButton.setAttribute('aria-pressed',String(!small()));
@@ -929,7 +811,6 @@
         if (job.oak) key('Turn a leaf', () => { adults.close(); oak(startCard); }, looks, false);
         if (job.bud) key('Open a flower', () => { adults.close(); bud(startCard); }, looks, false);
       }
-      if (!Kit.getPlan()?.lockToPlan && phase !== 'question') journal('offer',looks);
     }
     adults.showModal();
   }

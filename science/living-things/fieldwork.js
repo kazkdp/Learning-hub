@@ -16,13 +16,13 @@ const Fieldwork = (() => {
   };
   const partLabels={beak:'pointed bill',wing:'folded feathers',feet:'toes'};
   const actions={beak:'picked up the seed',wing:'opened out',feet:'held the branch'};
-  const partHints={beak:'Tap the beak on the head.',wing:'Tap the wing on the side.',feet:'Tap the feet with toes.'};
+  const partHints={beak:'Find the beak on the head.',wing:'Find the wing on the side.',feet:'Which part has toes?'};
   const partsLine={beak:'The beak picked up the seed.',wing:'The wing opened out.',feet:'The toes held the branch.'};
   const space=(label,inner,cls='')=>`<button class="pp-key field-choice ${cls}" data-part="${label}">${inner}</button>`;
   const button=(name,el,cls='')=>`<button class="activity-tap ${cls}" aria-label="${name}" data-do>${el}</button>`;
   const pair=(arr,cls='')=>sheet(arr.join(''),'pair '+cls);
-  const action=(id,html,key,line,result,model,after='',extra={})=>({id,html,key,line,result,model,after,...extra});
-  const note=(id,html,line,extra={})=>({id,html,line:line+' Tap Next.',...extra});
+  const action=(id,html,key,line,result,model,after='',extra={})=>({id,html,key,line,result,model,after,actAt:0,...extra});
+  const note=(id,html,line,extra={})=>({id,html,line,...extra});
   const join=(a,b)=>[...a,...b.filter(x=>!a.includes(x))];
   const slots=(count,state)=>{
     // Draw from a balanced bag and never keep one position for three turns.
@@ -42,8 +42,8 @@ const Fieldwork = (() => {
   function album(ids) { return pair(ids.map(id=>`<div class="portrait">${picture(id)}</div>`),'album'); }
   function discover(id) {
     const cover=id==='ladybird'?'lift the leaf':'open the window';
-    return action(id,visitor(id),'Open',`A${id==='earthworm'?'n':''} ${name(id)} is here. Tap Open.`,
-      animalLine(id),[`I tap Open to ${cover}.`,`I can see ${article(id).toLowerCase()} ${name(id)}.`,'I found an animal.'],
+    return action(id,visitor(id),'Open',`A${id==='earthworm'?'n':''} ${name(id)} is here. Select Open.`,
+      animalLine(id),[`I choose Open to ${cover}.`,`I can see ${article(id).toLowerCase()} ${name(id)}.`,'I found an animal.'],
       '',{effect:'opened',portrait:id,preview:picture(id)});
   }
   function garden(state,step,k,small) {
@@ -56,7 +56,7 @@ const Fieldwork = (() => {
     if(!pending && !fresh && target===state.last) target=pool[(state.count+1)%pool.length];
     if(fresh) scenes.push(discover(target));
     const known=join(met,[target]);
-    if(known.length===3 && !state.met.includes('strip')) scenes.push(note('strip',album(known),'You found three different animals.',{finish:known}));
+    if(known.length===3 && !state.met.includes('strip')) scenes.push(note('strip',album(known),'You found three different animals.',{finish:true}));
     if(!state.met.includes('leaf')) scenes.push(note('leaf',tile(picture('leaf'),'single'),'This is a leaf.'));
     if((step>0||state.count>0)&&!state.met.includes('stone')) scenes.push(note('stone',tile(picture('stone'),'single'),'This is a stone.'));
     const named=step===1 && known.length>1;
@@ -68,21 +68,21 @@ const Fieldwork = (() => {
     const foils=named?[other[k%other.length],k%2?'leaf':'stone']:step===2?['stone','leaf']:[state.count%2?'stone':'leaf'];
     const html=choices(state,target,foils,id=>picture(id),`portraits ${state.count%2?'reverse':''}`);
     const labels=Object.fromEntries([...pool,'leaf','stone'].map(id=>[id,`That’s ${article(id).toLowerCase()} ${name(id)}.`]));
-    return {scenes,question:q(target,target,html,named?`Tap the ${target}.`:'Tap the animal.',
-      `Tap the animal with ${traits[target]}.`,named?`Yes! The ${target}.`:'Yes! '+animalLine(target),animalLine(target),labels,
+    return {scenes,question:q(target,target,html,named?`Where is the ${target}?`:k%2?'Which one is an animal?':'Select the animal.',
+      `Which one has ${traits[target]}?`,named?`Yes! The ${target}.`:'Yes! '+animalLine(target),animalLine(target),labels,
       {skill:named?'Naming garden animals':small?'Recognising animals':'Recognising birds, fish and rabbits'})};
   }
 
   function tryPart(id) {
     const key='Try the '+id;
-    return action('try-'+id,bird(id),key,`Tap “${key}”.`,partsLine[id],
-      [`I tap “${key}”.`,`I see how the ${id} ${actions[id]}.`],'',{effect:'moving'});
+    return action('try-'+id,bird(id),key,`What can the ${id} do?`,partsLine[id],
+      [`I choose “${key}”.`,`I see how the ${id} ${actions[id]}.`],'',{effect:'moving'});
   }
   function fit(id,done) {
     const filled=join(done,[id]);
     return action('fit-'+id,sheet(bird('',done)+button('Add the '+id,part(id),'loose-part'),'fitting'),
-      '',`Tap the ${id} to finish this part.`,filled.length===3?'The drawing is complete.':`I can see the ${id}.`,
-      [`I tap the ${id} for my drawing.`,`I added the ${id}.`],bird('',filled),
+      '',`Add the ${id} to the drawing.`,filled.length===3?'The drawing is complete.':`I can see the ${id}.`,
+      [`I add the ${id} to my drawing.`,`I added the ${id}.`],bird('',filled),
       {fit:id,finish:filled.length===3?true:null});
   }
   // Target centres on the actual portraits (x,y,w,h in percentages).
@@ -124,14 +124,14 @@ const Fieldwork = (() => {
     const labels={beak:'That’s the beak.',wing:'That’s the wing.',feet:'Those are the feet.'};
     if(fitting) {
       const html=sheet(bird('',rest)+choices(state,target,rest,part,'parts'),'assembly');
-      return {scenes,question:q('drawing',target,html,'Tap the missing part for this drawing.',
-        partHints[target],`Yes! The ${target}.`,`The ${target} fits here.`,labels,{done:bird('',pieces)})};
+      return {scenes,question:q('drawing',target,html,'Which part is missing?',
+        partHints[target],`Yes! The ${target}.`,`The ${target} ${target==='feet'?'fit':'fits'} here.`,labels,{done:bird('',pieces)})};
     }
     if(id!=='robin'&&!state.met.includes(id+'-'+target))
       scenes.push(note(id+'-'+target,onBird(id,target,flip,true),`This ${animalNames[id]} has ${target==='feet'?'feet':'a '+target}.`));
     const functional=step===1;
     return {scenes,question:q(id,target,onBird(id,target,flip),functional?
-      `Tap the part that ${actions[target]}.`:`Tap the ${target}.`,partHints[target],
+      `Which part ${actions[target]}?`:`Select the ${target}.`,partHints[target],
       functional?'Yes! '+partsLine[target]:`Yes! The ${target}.`,functional?partsLine[target]:`Here ${target==='feet'?'are':'is'} the ${target}.`,labels,
       {skill:functional?'What bird parts do':'Finding bird parts'})};
   }
@@ -144,17 +144,17 @@ const Fieldwork = (() => {
   function visitPlant(i=0) {
     const [a,b]=weekdays[i%3];
     return action('visit-'+i,tile(caption(a,seedling(2,i)),'one-record'),b,
-      `Two seed leaves on ${a}. Tap ${b}.`,'One new leaf has opened.',
-      [`I see two leaves on ${a}.`,`I tap ${b}.`,'I see one new leaf.'],
-      tile(caption(b,seedling(3,i)),'one-record unfolding'));
+      `Two seed leaves on ${a}. Choose ${b}.`,'One new leaf has opened.',
+      [`I see two leaves on ${a}.`,`I choose ${b}.`,'I see one new leaf.'],
+      tile(caption(b,seedling(3,i)),'one-record unfolding'),{actAt:1});
   }
   const leafSpot=(id,tag,attrs='')=>`<${tag} class="spot leaf-${id}" ${attrs}></${tag}>`;
   function markLeaf(i,id) {
     const which=id==='new'?'new leaf':id==='left'?'left seed leaf':'right seed leaf';
     const marks=leafSpot(id,'button',`data-do aria-label="${which}"`);
-    return action('mark-'+i+id,plantPair(i,true,marks),'',`Tap the ${which} on ${weekdays[i][1]}.`,
+    return action('mark-'+i+id,plantPair(i,true,marks),'',`Select the ${which} on ${weekdays[i][1]}.`,
       id==='new'?'This leaf opened later.':'This leaf was here before.',
-      [`I tap the ${which}.`,id==='new'?'It opened later.':'It was here before.'],'',{effect:'marked',finish:id==='new'?true:null});
+      [`I select the ${which}.`,id==='new'?'It opened later.':'It was here before.'],'',{effect:'marked',finish:id==='new'?true:null});
   }
   function growth(state,step,k) {
     const scenes=[];
@@ -173,16 +173,16 @@ const Fieldwork = (() => {
         x=>seedling(x==='two'?2:3,i),'counts'),'match-count');
       const date=weekdays[i][1];
       const result=grew?'One new leaf opened.':'No new leaf opened.';
-      return {scenes,question:q('compare-'+i,target,html,`Tap the plant below that matches ${date}.`,
-        `Count the leaves on ${date}. Tap the match.`,'Yes! '+result,result,
+      return {scenes,question:q('compare-'+i,target,html,`Which plant below matches ${date}?`,
+        `How many leaves did you see on ${date}?`,'Yes! '+result,result,
         {two:'That plant has two leaves.',three:'That plant has three leaves.'})};
     }
     const target=k%3===1?'right':step===1&&k%3===0?'left':'new';
     const nodes=['left','right','new'].map(id=>leafSpot(id,'button',`data-part="${id}" aria-label="${id==='new'?'Upper':id} leaf"`)).join('');
     const date=weekdays[i][1];
-    const line=target==='new'?`Tap the new leaf on ${date}.`:`Tap the ${target} seed leaf on ${date}.`;
+    const line=target==='new'?`Which leaf is new on ${date}?`:`Select the ${target} seed leaf on ${date}.`;
     return {scenes,question:q('leaves-'+i,target,plantPair(i,true,nodes),line,
-      target==='new'?'Tap the leaf with the jagged edge.':`Tap the smooth leaf on the ${target}.`,
+      target==='new'?'Which leaf has a jagged edge?':`Find the smooth leaf on the ${target}.`,
       target==='new'?'Yes! A new leaf.':'Yes! A seed leaf.',target==='new'?'This leaf opened later.':'This leaf was here before.',
       {new:'That’s the new leaf.',left:'That’s a seed leaf.',right:'That’s a seed leaf.'})};
   }
@@ -191,9 +191,9 @@ const Fieldwork = (() => {
   const appleFacts=['The flower buds are closed.','The apple blossom is open.','A small apple has grown.','The apple is bigger.'];
   function dateTurn(d) {
     return action('date-'+d,tile(fruitView(d,0),'one-record'),dates[d+1],
-      `${appleFacts[d]} Tap ${dates[d+1]}.`,appleFacts[d+1],
-      [`I see buds in ${dates[d]}.`,`I tap ${dates[d+1]}.`,'I see blossom in spring.'],
-      tile(fruitView(d+1,0),'one-record page-turn'),{finish:d===2?true:null});
+      `${appleFacts[d]} Choose ${dates[d+1]}.`,appleFacts[d+1],
+      [`I see buds in ${dates[d]}.`,`I choose ${dates[d+1]}.`,'I see blossom in spring.'],
+      tile(fruitView(d+1,0),'one-record page-turn'),{actAt:1,finish:d===2});
   }
   function orchard(state,step,k) {
     const scenes=[];
@@ -205,16 +205,16 @@ const Fieldwork = (() => {
     }
     if(step===2&&!state.met.includes('seasons')) scenes.push(note('seasons',pair([fruitView(1,1),fruitView(3,1)]),'Here, April is spring. August is summer.'));
     const sets=[
-      [[1,0,'Tap the open blossom.'],[0,1,'Tap the closed buds.']],
-      [[2,3,'Tap the apple we saw first.'],[3,2,'Tap the apple we saw later.']],
-      [[1,3,'Tap the spring picture.'],[3,1,'Tap the late summer picture.'],[1,2,'Tap the branch with blossom.'],
-       [3,0,'Tap the branch with the big apple.'],[0,3,'Tap the branch before the flowers opened.'],[2,1,'Tap the picture just after blossom.']]
+      [[1,0,'Which picture shows blossom?'],[0,1,'Select the closed buds.']],
+      [[2,3,'Which apple did we see first?'],[3,2,'Which apple did we see later?']],
+      [[1,3,'Which picture shows spring?'],[3,1,'Select the late summer picture.'],[1,2,'Where is the blossom?'],
+       [3,0,'Which branch has the big apple?'],[0,3,'Which picture came before the flowers opened?'],[2,1,'Which picture came just after blossom?']]
     ];
     const [day,other,line]=sets[step][k%sets[step].length];
     const ids=['bud','blossom','young','large'];
     const target=ids[day],v=step===2?1+(Math.floor(k/2)%2):0;
     const art=id=>fruitView(ids.indexOf(id),v);
-    const hints=['Tap the closed buds.','Tap the open flowers.','Tap the small apple.','Tap the big apple.'];
+    const hints=['Find the tightly closed buds.','Find the open flowers.','Find the small apple.','Find the big apple.'];
     const facts=['Buds in March.','Blossom in April.','A small apple in June.','A bigger apple in August.'];
     return {scenes,question:q('branch-'+v,target,choices(state,target,[ids[other]],art,'apple-pair'),line,
       hints[day],'Yes! '+facts[day],facts[day],{[ids[other]]:facts[other]})};
@@ -226,15 +226,15 @@ const Fieldwork = (() => {
   const waterPic=(i,extra='')=>tile(site(i)+extra,'water-scene');
   function markWater(i) {
     return action('water-'+i,waterPic(i,button('Water',drop(),'water-marker')),'',
-      `This is the ${siteName(i)}. Tap the water.`,`There is water at the ${siteName(i)}.`,
-      [`I see the ${siteName(i)}.`,'I tap the water.','I marked the water.'],'',{effect:'marked'});
+      `Select the water at the ${siteName(i)}.`,`There is water at the ${siteName(i)}.`,
+      [`I see the ${siteName(i)}.`,'I select the water.','I marked the water.'],'',{effect:'marked',actAt:1});
   }
   function matchWater(i) {
     const specimen=shore(i)?'crab':'pondSnail';
     return action('sample-'+i,sheet(waterPic(i)+button(saltName(i)+' water',sample(shore(i)),'loose-sample'),'sampling'),'',
-      `This ${siteName(i)} has ${saltName(i)} water. Tap the drop.`,
+      `This ${siteName(i)} has ${saltName(i)} water. Choose the drop.`,
       `A ${name(specimen)} lives here.`,
-      ['I tap the drop.','I can see the sample.'],
+      ['I choose the drop.','I can see the sample.'],
       waterPic(i,sample(shore(i))+`<div class="site-portrait">${picture(specimen)}</div>`));
   }
   const sites=(a,b)=>pair([place(a),place(b)],'sites');
@@ -253,8 +253,8 @@ const Fieldwork = (() => {
       const areas=[[[62,78],[14,43]],[[32,53],[79,27]],[[68,55],[14,83]],[[42,71],[78,30]]];
       const html=waterPic(i,areas[i].map(([x,y],j)=>
         `<button class="spot patch" aria-label="${x<50?'Left':'Right'} ring" data-part="${j?'land':'water'}" style="left:${x}%;top:${y}%"></button>`).join(''));
-      return {scenes,question:q('water-'+i,'water',html,`Tap the ring on the ${siteName(i)} water.`,
-        'Tap the ring over the water.','Yes! Water.','Here is the water.',{land:['Those are reeds.','That’s a cliff.','Those are stones.','Those are trees.'][i]})};
+      return {scenes,question:q('water-'+i,'water',html,`Which ring is on the water?`,
+        'Find the ring over the ripples.','Yes! Water.','Here is the water.',{land:['Those are reeds.','That’s a cliff.','Those are stones.','Those are trees.'][i]})};
     }
     const i=(step===1?[0,1]:[2,3,2,3,1,0])[k%(step===1?2:6)];
     const other=step===1?1-i:([2,3,0,1][i]);
@@ -266,8 +266,8 @@ const Fieldwork = (() => {
       `A ${name(specimen)} lives at this ${target}.`));
     const model=animal?picture(specimen):sample(shore(i));
     const html=sheet(`<div class="evidence">${model}</div>`+choices(state,target,[siteName(other)],id=>place(id===target?i:other),'sites'),'compare-sites');
-    return {scenes,question:q('samples-'+i,target,html,animal?`Tap the home of this ${name(specimen)}.`:
-      `Tap the place with ${saltName(i)} water.`,animal?`Tap the ${target}.`:'Tap the place with the matching drop.',
+    return {scenes,question:q('samples-'+i,target,html,animal?`Where does this ${name(specimen)} live?`:
+      `Which place has ${saltName(i)} water?`,animal?`Select the ${target}.`:'Find the matching drop.',
       `Yes! The ${target}.`,`The ${target} has ${saltName(i)} water.`,{pond:'That’s the pond.',shore:'That’s the shore.'})};
   }
 
@@ -279,13 +279,5 @@ const Fieldwork = (() => {
   function demo(stage,small) {
     return [null,null,()=>discover(visitors(small)[0]),()=>tryPart('beak'),visitPlant,()=>dateTurn(0),()=>markWater(0)][stage]();
   }
-  function page(n,ids) {
-    if(n===2) return album(ids);
-    if(n===3) return bird('',pieces);
-    if(n===4) return plantPair(0,true);
-    if(n===5) return pair([fruitView(1,0),fruitView(3,0)]);
-    if(n===6) return sites(0,1);
-    return GardenArt.pair();
-  }
-  return {lesson,demo,page,fit,visitors};
+  return {lesson,demo,sites,fit,visitors};
 })();

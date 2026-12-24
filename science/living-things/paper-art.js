@@ -1,26 +1,7 @@
-// Separate paper mechanisms. These remain available if the journal is removed.
 const GardenArt = (() => {
   'use strict';
   const svg = (label, content, view = '0 0 300 300') =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" role="img" aria-label="${label}">${content}</svg>`;
-  const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
-
-  function print(part) {
-    const leaf = part === 'leaf';
-    const art = leaf ?
-      `<path fill="#507e5a" d="M144 20C193 10 222 36 248 64S290 140 276 176 250 245 211 261 140 287 98 268 28 212 20 173 23 91 56 59 106 14 144 20Z"/>
-       <g fill="none" stroke="#fff4d7" stroke-linecap="round">${repeat(9,i =>
-        `<path transform="rotate(${i * 40 + 7} 150 148)" d="M150 148 Q146 98 150 28 M149 80l-22-28M149 94l23-26" stroke-width="3.6"/>`)}
-       <circle cx="150" cy="148" r="6" fill="#fff4d7"/></g>` :
-      `${repeat(5,i => `<g transform="rotate(${i * 72 + 36} 150 147)">
-       <path fill="#ce602d" d="M150 147C133 124 83 101 89 54Q94 12 148 16C189 9 212 37 208 68Q203 98 150 147Z"/>
-       <path stroke="#fff1d6" stroke-width="3" fill="none" d="M149 140L135 76M149 140L162 62M149 140L184 92"/></g>`)}
-       <circle fill="#d89932" cx="150" cy="147" r="15"/>`;
-    return svg(leaf ? 'Leaf print' : 'Flower print', art);
-  }
-  function pair() {
-    return `<div class="prints">${print('leaf')}${print('flower')}</div>`;
-  }
 
   // A fallen English oak leaf, with one short stalk and the veins raised on the underside.
   function oak() {
@@ -64,5 +45,5 @@ const GardenArt = (() => {
       <path d="M0 -6Q-26 -62 -20 -117M0 -6Q25 -56 22 -121" stroke="#ffce87" opacity=".48" stroke-width="2.6" fill="none"/>
     </g>`;
   }
-  return { print, pair, oak, tulip };
+  return { oak, tulip };
 })();
