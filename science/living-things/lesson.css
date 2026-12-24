@@ -36,3 +36,24 @@
 .yourTurn{display:flex;align-items:center;gap:14px;padding:8px 21px;background:#f2d89c;color:#4f3b26;box-shadow:0 4px #bb9258;border-radius:10px;font-size:1.35rem}
 .yourTurn img{width:42px;height:55px;object-fit:contain}
 .option.is-right{outline:4px solid #2e7d50}
+
+#ask:has(#line:empty){visibility:hidden}
+.cardsOnly .land{visibility:hidden}
+.window .cardRow{inset:4% 2%;display:flex;gap:2%;align-items:center;justify-content:center}
+.window .cardRow.withSource{bottom:39%}
+.window .cardRow .option{position:relative;width:0;flex:1;max-width:48%;aspect-ratio:1;max-height:100%;padding:1.2%}
+.window .cardRow .option *{position:static}
+.window .cardRow .option .snapshot{position:relative}
+.window .cardRow .option .inSoil img{position:absolute}
+.window .cardRow .option.used{opacity:.35}
+.window .cardRow .option.hint{outline:5px solid #dc910d}
+.window.robinClose .land{filter:blur(5px);opacity:.58}
+
+.podStalk{left:50%;top:45%;width:20%;height:9%;border-top:clamp(2px,.65cqw,5px) solid #828632;border-radius:50%;transform:rotate(-36deg);filter:drop-shadow(1px 2px 1px #57442066)}
+.podClose .podStalk{display:none}
+
+.window .cardRow.withSource{z-index:1}
+.window.cardsOnly .pieces{z-index:2}
+.window .targets{z-index:3}
+.window .labels{z-index:4}
+.window .sheet{z-index:5}

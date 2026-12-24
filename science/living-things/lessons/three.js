@@ -7,67 +7,54 @@
     card,
     liftPart
   } = Lessons;
-  const close = [450, 300, 900, 600],
-    body = [454, 274, 819, 535],
-    berry = [765, 439, 73],
-    spot = [91, 472, 70];
+  // All three standing poses grip the bark at the same two points.
+  const poses = {
+    robin: [418, 321, 519, 452],
+    wings: [436, 287, 431, 520],
+    bend: [408, 298, 546, 484],
+    flight: [409, 302, 659, 564]
+  };
+  const berry = [765, 439, 73],
+    spot = [134, 474, 70];
   const parts = {
-    beak: [113, 89, 126, 78],
-    feet: [312, 494, 337, 118],
-    wing: [444, 225, 304, 182]
+    beak: [203, 137, 120, 74],
+    feet: [351, 492, 256, 118],
+    wing: [443, 271, 233, 139]
   };
 
-  function portrait(w) {
-    const el = w.piece('portrait', close, 'close');
-    el.style.filter = 'none';
-    return el;
+  function robinClose(w) {
+    w.frame.classList.add('robinClose');
+    const log = w.piece('log', [450, 300, 900, 600], 'close');
+    log.style.clipPath = 'polygon(0 84%,5% 82%,13% 85%,20% 89%,26% 87%,37% 87%,46% 86%,58% 84%,66% 86%,75% 85%,85% 87%,94% 85%,100% 84%,100% 100%,0 100%)';
+    return pose(w, 'robin');
   }
-
   function pose(w, name) {
-    const pic = w.get('portrait');
-    pic.style.clipPath = 'inset(83% 0 0)';
-    w.pieces.style.background = '#fff0da';
-    return w.piece('pose', body, name);
-  }
-
-  function still(w) {
-    w.remove('pose');
-    w.pieces.style.background = '';
-    portrait(w)
+    return w.piece('pose', poses[name], name);
   }
   async function fly(w) {
     const el = pose(w, 'flight');
-    await Garden.motion(el, [{
-      scale: '.6',
-      translate: '0 0'
-    }, {
-      scale: '.5',
-      translate: '-22% -24%'
-    }, {
-      scale: '.46',
-      translate: '18% -18%'
-    }, {
-      scale: '.62',
-      translate: '0 0'
-    }], 1800);
-    still(w);
+    await Garden.motion(el, [
+      {translate: '0 0'}, {translate: '-8% -2%'},
+      {translate: '10% -1%'}, {translate: '0 0'}
+    ], 1800);
+    pose(w, 'robin');
   }
   async function eat(w) {
     pose(w, 'bend');
-    await w.move('berry', [190, 493, 52], 500);
+    await w.move('berry', [165, 480, 52], 500);
     w.remove('berry');
     await Garden.wait(450);
-    still(w);
+    pose(w, 'robin');
   }
   const duck = [492, 209, 442, 294],
-    heron = [322, 209, 280, 411];
+    heron = [286, 235, 268, 386];
   const duckZones = {
     beak: [323, 129, 112, 70],
     wing: [542, 211, 218, 107],
     feet: [522, 322, 265, 79]
   };
   const heronZones = {
-    beak: [251, 44, 150, 68],
+    beak: [223, 82, 150, 68],
     wing: [377, 215, 153, 185],
     feet: [327, 370, 154, 85]
   };
@@ -79,7 +66,7 @@
   }
   async function action(w, id) {
     if (id === 'heron') {
-      w.piece(id, [404, 245, 379, 374], 'dip');
+      w.piece(id, [286, 253, 350, 350], 'dip');
       await Garden.wait(1150);
       waterBird(w, id);
     } else await w.move('duck', [402, 209, 442, 294], 1250);
@@ -97,21 +84,18 @@
         w.piece('robin', [549, 335, 104]);
       }, null, 'flowering'),
       beat('This is its wing.', 'log', async w => {
-        await Garden.motion(portrait(w), [{
-          scale: '.25'
-        }, {
-          scale: '1'
-        }], 980);
-        await lift(pose(w, 'wings'));
-      }, ['wing', [546, 147],
-        [174, 260]
+        robinClose(w);
+        await Garden.wait(980);
+        pose(w, 'wings');
+      }, ['wing', [553, 168],
+        [114, 291]
       ]),
       beat('It flies with its wings.', null, fly),
       beat('These are its feet.', null, w => liftPart(w, parts.feet), ['feet', [323, 490],
         [698, 424]
       ]),
       beat('It holds on with its feet.', null, w => liftPart(w, parts.feet)),
-      beat('This is its beak.', null, w => liftPart(w, [174, 119, 271, 190]), ['beak', parts.beak, [583,
+      beat('This is its beak.', null, w => liftPart(w, parts.beak), ['beak', parts.beak, [583,
         79
       ]]),
       beat('I put a berry here.', null, w => {
@@ -129,7 +113,7 @@
       w.pieces.style.background = '';
       await w.look(q.view, 'flowering');
       if (q.view === 'log') {
-        portrait(w);
+        robinClose(w);
         if (q.source) w.piece('berry', berry);
         if (q.id === 'l3-eat') w.piece('berry', spot);
         return {
@@ -140,7 +124,7 @@
           source: q.source && berry,
           win: async () => {
             if (q.source) {
-              await w.move('berry', q.free ? spot : [68, 100, 60]);
+              await w.move('berry', q.free ? spot : [173, 137, 60]);
               if (!q.free) {
                 w.remove('berry');
                 return liftPart(w, parts.beak)
@@ -159,17 +143,26 @@
           q.choices = q.choices.map(swap);
           q.order = q.order.map(swap);
           q.yes = who[id];
-          const bird = w.piece('hiddenBird', [556, 177, 378, 281], id);
-          bird.style.clipPath = id === 'heron' ? 'inset(0 60% 69% 0)' : id === 'duck' ? 'inset(0 0 0 0)' :
-            'inset(0 0 0 0)';
-          if (id !== 'heron') bird.style.clipPath = 'inset(0 76% 57% 0)';
-          w.piece('reeds', [540, 156, 260, 370]);
-          w.piece('veil', [475, 166, 199, 366], 'reeds');
+          const rect = {
+            heron: [475, 277, 315, 454],
+            duck: [513, 224, 429, 291],
+            robin: [511, 248, 402, 350]
+          }[id];
+          const bird = w.piece('hiddenBird', rect, id);
+          bird.style.clipPath = {
+            heron: 'inset(0 46% 77% 0)',
+            duck: 'ellipse(23% 23% at 17% 20%)',
+            robin: 'ellipse(23% 23% at 17% 20%)'
+          }[id];
+          w.piece('reeds', [565, 184, 303, 388]);
+          w.piece('veil', [491, 211, 255, 317], 'reeds');
+          w.piece('fringe', [415, 268, 221, 210], 'reeds');
           return {
             card,
             win: () => {
               w.remove('reeds');
               w.remove('veil');
+              w.remove('fringe');
               bird.style.clipPath = '';
               return lift(bird)
             }
@@ -195,6 +188,6 @@
     Lessons.arrivals[id] = [beat(line, 'pond', w => {
       waterBird(w, id);
       return action(w, id)
-    }, [id, r], 'flowering')];
+    }, [id, id === 'duck' ? [402, 209] : r, [682, 100]], 'flowering')];
   }
 })();

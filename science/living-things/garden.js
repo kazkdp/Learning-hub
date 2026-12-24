@@ -4,10 +4,11 @@ const Garden = (() => {
     garden: [4, 4, 1528, 1016],
     top: [330, 60, 660, 440],
     ground: [340, 560, 690, 460],
-    log: [760, 520, 320, 213],
+    log: [585, 232, 601, 401],
     grass: [60, 400, 660, 440],
     tree: [10, 120, 480, 320],
-    bed: [960, 380, 450, 300],
+    bed: [960, 293, 450, 300],
+    pot: [72, 350, 549, 366],
     pond: [900, 520, 636, 424]
   };
   const url = name => name === 'hand' ? '../kit/art/turn/hand.webp' : 'living-things/art/reception/' +
@@ -47,8 +48,7 @@ const Garden = (() => {
       [land, pieces, targets, labels] = frame.children,
       base = land.firstChild;
     let view = 'garden',
-      painting = '',
-      tags = [];
+      painting = '';
 
     function camera(v) {
       const [x, y, w, h] = views[v];
@@ -66,6 +66,7 @@ const Garden = (() => {
       return [(x - a) * 900 / c, (y - b) * 600 / d, w * 900 / c, h * 600 / d];
     }
     async function look(v, name, ms = 1400) {
+      tick();
       const old = camera(view),
         next = camera(v);
       if (name && name !== painting) {
@@ -109,44 +110,49 @@ const Garden = (() => {
       return el;
     }
     const get = id => pieces.querySelector('[data-piece="' + id + '"]');
-    const remove = id => get(id)?.remove();
+    function remove(id) {
+      const el = get(id);
+      if (el) {
+        tick();
+        el.remove();
+      }
+    }
 
     function clear() {
+      frame.classList.remove('robinClose', 'cardsOnly', 'podClose');
+      frame.querySelector('.cardRow')?.remove();
       land.style.opacity = '';
       pieces.style.background = '';
       pieces.replaceChildren();
       targets.replaceChildren();
-      labels.innerHTML = '';
-      tags = []
+      tick();
     }
 
     function tag(word, pin, at) {
-      tags.push({
-        word,
-        pin,
-        at: at || [pin[0] < 450 ? 690 : 205, Math.max(74, Math.min(525, pin[1] - 90))],
-        size: frame.clientWidth < 500 ? 43 : 32
+      const size = frame.clientWidth < 500 ? 43 : 32;
+      const margin = Paper.widest([word], size) / 2 + 12;
+      const [x, y] = at || [pin[0] < 450 ? 749 : 153, Math.max(74, Math.min(525, pin[1] - 90))];
+      labels.innerHTML = Paper.label({
+        word, pin, size, at: [Math.max(margin, Math.min(900 - margin, x)), y]
       });
-      labels.innerHTML = tags.map(t => Paper.label(t)).join('');
     }
 
     function tick() {
-      tags = tags.filter(t => !t.held);
-      tags.forEach(t => t.held = true);
-      labels.innerHTML = tags.map(t => Paper.label(t)).join('')
+      labels.replaceChildren();
     }
 
     function shade(rects) {
-      const holes = rects.map(([x, y, w, h = w]) => '<ellipse fill="black" cx="' + x + '" cy="' + y +
-        '" rx="' + w * .56 + '" ry="' + h * .56 + '"/>').join('');
+      const holes = rects.map(([x, y, w, h = w]) => '<ellipse fill="url(#feather)" cx="' + x + '" cy="' + y +
+        '" rx="' + w * .78 + '" ry="' + h * .78 + '"/>').join('');
       targets.innerHTML =
-        '<svg viewBox="0 0 900 600"><mask id="light"><rect width="900" height="600" fill="white"/>' +
+        '<svg viewBox="0 0 900 600"><radialGradient id="feather"><stop offset=".52"/><stop offset="1" stop-opacity="0"/></radialGradient><mask id="light"><rect width="900" height="600" fill="white"/>' +
         holes +
         '</mask><rect width="900" height="600" fill="#faf5e8" opacity=".58" mask="url(#light)"/></svg>';
     }
     async function move(id, rect, ms = 800) {
       const el = get(id);
       if (!el) return;
+      tick();
       const {
         left,
         top,

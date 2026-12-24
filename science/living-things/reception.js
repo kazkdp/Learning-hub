@@ -98,7 +98,6 @@ function Reception({
     if (!await player.scene(Lessons.opening.slice(0, 3))) return;
     await free(Lessons.planting, Lessons.plantTask);
     await free(Lessons.watering, Lessons.plantTask);
-    world.clear();
     if (!await player.scene(Lessons.opening.slice(3))) return;
     state.planted = true;
     save();

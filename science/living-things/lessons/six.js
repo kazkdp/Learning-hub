@@ -138,19 +138,20 @@
       }
       if (!q.cards) {
         const zones = id === 'l6-wrong-pond' ? {
-          crab: [318, 484, 148],
-          frog: [687, 404, 161],
-          duck: [424, 309, 199],
-          reeds: [112, 308, 139, 279]
+          crab: [252, 548, 112],
+          frog: [718, 512, 135],
+          duck: [436, 383, 199, 135],
+          reeds: [151, 413, 108, 210]
         } : beach;
         q.choices.forEach(k => w.piece(k, zones[k]));
+        if (id === 'l6-wrong-pond') w.get('duck').style.clipPath = 'inset(0 0 31%)';
         return {
           zones,
           win: () => home(w, q.choices[0])
         };
       }
       if (id === 'l6-both') compare(w);
-      const source = q.source && [453, 306, 284, 247];
+      const source = q.source && [450, 485, 222, 203];
       if (source) {
         w.land.style.opacity = '.28';
         w.piece(q.source, source)
@@ -205,11 +206,11 @@
       [2, 'snail', [447, 399, 59]],
       [2, 'butterfly', [161, 183, 68]],
       [3, 'robin', [553, 333, 97]],
-      [4, 'sunflower', [291, 300, 134, 231]],
-      [5, 'pod', [452, 189, 119, 41]],
+      [4, 'sunflower', [232, 246, 126, 210]],
+      [5, 'pod', [429, 174, 23, 104]],
       [6, 'frog', [624, 398, 61]]
     ];
-    return rows.filter(([level]) => level <= n).map(([, id, r]) => w.piece(id, r));
+    return rows.filter(([level]) => level <= n).map(([, id, r]) => w.piece(id, r, id === 'pod' ? 'hanging' : id));
   }
   Lessons.home = (w, n) => {
     clearInterval(Lessons.idle);
@@ -221,6 +222,8 @@
     }, 10000);
   };
   Lessons.finale = async (w, player) => {
+    player.stop();
+    document.getElementById('line').textContent = '';
     w.clear();
     await w.look('garden', 'flowering');
     const items = fill(w, 6);

@@ -13,19 +13,19 @@
 
   function field(w, view) {
     if (view === 'grass') {
-      w.piece('daisy', [458, 152, 230, 236]);
+      w.piece('daisy', [458, 175, 186, 190]);
       return {
-        flower: [458, 84, 138, 105],
-        leaf: [458, 228, 224, 92],
+        flower: [458, 122, 138, 105],
+        leaf: [458, 240, 224, 92],
         pot: [455, 350, 178, 144]
       };
     }
     if (view === 'bed') {
-      w.piece('rose', [440, 158, 308, 274]);
+      w.piece('rose', [440, 273, 354, 319]);
       return {
-        flower: [470, 102, 156],
-        red: [338, 165, 98, 106],
-        leaf: [540, 216, 123, 115]
+        flower: [474, 208, 174],
+        red: [323, 281, 114, 123],
+        leaf: [556, 341, 144, 133]
       };
     }
     if (view === 'tree') return {
@@ -55,7 +55,7 @@
     };
   }
   async function drink(w, r, demo = false) {
-    const dest = [r[0] + 46, r[1] - 48, 120];
+    const dest = [r[0] + 46, r[1] - 34, 120];
     if (demo) await carry(w, 'bee', bee, dest);
     else await w.move('bee', dest);
     w.piece('bee', dest, 'drink');
@@ -64,28 +64,20 @@
   Lessons.lessons[1] = {
     beats: [
       beat('Here is your plant.', 'garden', null, null, 'climbing'),
-      beat('This is a leaf.', 'top', w => lift(w.piece('leaf', leaf)), ['leaf', leaf]),
-      beat('It is flat and green.', null, w => Garden.motion(w.get('leaf'), [{
-        rotate: '0deg'
-      }, {
-        rotate: '14deg',
-        filter: 'brightness(1.15)'
-      }, {
-        rotate: '0deg'
-      }])),
+      beat('This is a leaf.', 'top', w => liftPart(w, leaf), ['leaf', leaf]),
+      beat('It is flat and green.', null, w => liftPart(w, leaf)),
       beat('This is a flower.', null, async w => {
-        w.remove('leaf');
         w.piece('bud', flower);
         await Garden.wait(500);
         w.remove('bud');
         await grow(w.piece('flower', flower), 1300);
         await w.look('top', 'flowering');
         w.remove('flower');
-      }, ['flower', flower]),
+      }, ['flower', flower, [746, 167]]),
       beat('Here comes a bee.', null, w => {
         w.piece('bee', [984, 99, 120]);
         return w.move('bee', bee)
-      }, ['bee', bee, [548, 85]]),
+      }, ['bee', bee, [742, 61]]),
       beat('I take the bee to the flower.', null, w => carry(w, 'bee', bee, [598, 213, 120])),
       beat('The bee drinks from the flower.', null, w => lift(w.piece('bee', [598, 213, 120], 'drink')))
     ],
@@ -128,9 +120,9 @@
   }
   Lessons.liftPart = liftPart;
   for (const [id, view, line, pin] of [
-      ['daisy', 'grass', 'This is a daisy. It has leaves and a flower.', [458, 90]],
+      ['daisy', 'grass', 'This is a daisy. It has leaves and a flower.', [458, 122]],
       ['tree', 'tree', 'This is an apple tree.', [350, 289]],
-      ['rose', 'bed', 'This is a rose. Its new leaves are red.', [461, 93]]
+      ['rose', 'bed', 'This is a rose. Its new leaves are red.', [474, 208]]
     ]) {
     Lessons.arrivals[id] = [beat(line, view, w => {
       field(w, view);

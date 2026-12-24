@@ -14,7 +14,7 @@
   const ground = {
     snail,
     ladybird: [306, 137, 104],
-    worm: [592, 407, 242],
+    worm: [592, 407, 162],
     robin: [748, 54, 118]
   };
   const pond = {
@@ -23,9 +23,9 @@
     butterfly: [549, 130, 170]
   };
   const lawn = {
-    rabbit: [654, 297, 256],
-    ladybird: [176, 395, 94],
-    robin: [358, 185, 178]
+    rabbit: [280, 306, 166],
+    ladybird: [661, 284, 82],
+    robin: [488, 193, 154]
   };
   const garden = {
     butterfly: [184, 163, 146],
@@ -115,7 +115,7 @@
         w.piece('robin', [862, 102, 156], 'flight');
         await w.move('robin', robin);
         w.piece('robin', robin)
-      }, ['robin', robin, [736, 192]]),
+      }, ['robin', robin, [747, 124]]),
       beat('Something is under this leaf.', 'ground', w => {
         hide(w);
         return lift(w.get('low'))
@@ -183,7 +183,7 @@
         if (q.view === 'ground' && q.choices.includes('ladybird')) w.piece('low', [298, 152, 196]);
         q.choices.forEach(id => w.piece(id, zones[id]));
       }
-      const source = q.source && [461, 490, 128];
+      const source = q.source && [96, 335, 125];
       if (source) w.piece('grass', source);
       return {
         zones,
@@ -191,7 +191,7 @@
         card,
         win: async () => {
           if (source) {
-            await w.move('grass', [558, 370, 81]);
+            await w.move('grass', [221, 323, 81]);
             w.remove('grass')
           }
           const id = q.choices[0];
@@ -214,8 +214,8 @@
     Lessons.arrivals[id] = [beat(line, view, w => {
       if (id === 'trail') shine(w);
       const el = w.piece(id, r, id === 'trail' ? 'snail' : id);
-      if (id === 'worm') return w.move(id, [525, 421, 242], 1500);
+      if (id === 'worm') return w.move(id, [525, 421, 162], 1500);
       return lift(el);
-    }, [id, r], 'flowering')];
+    }, [id, id === 'worm' ? [525, 421] : r], 'flowering')];
   }
 })();

@@ -95,8 +95,9 @@ const Lessons = (() => {
     await im.decode();
     im.className = 'base';
     w.land.append(im);
-    w.clear();
-    await Promise.all([motion(im, [{
+    // Once growth begins, the painted roots take over from the loose seedling.
+    const fading = motion(w.pieces, [{opacity: 1}, {opacity: 0}], 450).then(() => w.clear());
+    await Promise.all([fading, motion(im, [{
       clipPath: 'inset(69% 0 0)'
     }, {
       clipPath: 'inset(0 0 0)'
@@ -117,9 +118,8 @@ const Lessons = (() => {
       w.piece('wet', hole);
       await carry(w, 'seed', [560, 155], offer);
     }),
-    beat('The days go by.', 'garden', w => days(w)),
+    beat('The days go by.', 'ground', w => days(w)),
     beat('It is growing!', 'ground', w => {
-      sow(w, 391);
       return climb(w)
     }),
     beat('This is your plant.', 'garden')

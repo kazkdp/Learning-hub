@@ -6,12 +6,11 @@
     grow,
     show,
     card,
-    days,
-    climb
+    days
   } = Lessons;
-  const flower = [437, 202, 149, 226],
-    tiny = [427, 353, 103, 160],
-    pod = [615, 319, 384, 92],
+  const flower = [592, 225, 158, 195],
+    tiny = [616, 287, 103, 160],
+    pod = [635, 399, 75, 330],
     close = [450, 300, 847, 285];
   const apple = [452, 295, 538],
     half = [449, 300, 495],
@@ -21,8 +20,17 @@
     return w.piece('branch', apple, id)
   }
 
+  async function bringForward(w) {
+    w.remove('pod');
+    const el = w.piece('pod', close);
+    await Garden.motion(el, [
+      {transform: 'translate(14%,39%) rotate(90deg) scale(.4)'},
+      {transform: 'none'}
+    ]);
+  }
+
   function front(w) {
-    w.land.style.opacity = '.28';
+    soften(w);
     w.piece('pod', close);
   }
   async function open(w, hand = false) {
@@ -47,7 +55,7 @@
   async function long(w) {
     await days(w);
     w.remove('tiny');
-    await grow(w.piece('pod', pod), 1550, 'left');
+    await grow(w.piece('pod', pod, 'hanging'), 1550, 'top');
   }
 
   function bloom(w) {
@@ -57,39 +65,54 @@
     await days(w, 1);
     w.remove('flower');
     w.piece('petal', flower);
-    await w.move('petal', [436, 710, 93], 1250);
+    await w.move('petal', [587, 710, 93], 1250);
     w.remove('petal');
   }
   const planting = {
-    seed: [556, 147, 102],
-    petal: [237, 149, 98],
-    loose: [725, 351, 144],
-    empty: [488, 485, 218]
+    seed: [98, 371, 97],
+    petal: [346, 300, 91],
+    loose: [342, 494, 117],
+    empty: [111, 521, 181]
   };
+  // The middle bunch alone gives way to a pod. Keep the other flowering stems.
+  function flowers(w) {
+    const patch = w.piece('patch', [597, 616, 2095, 1396], 'climbing');
+    patch.style.clipPath = 'polygon(43.5% 20%,47% 20%,48% 17%,52% 17%,52% 28%,47.7% 31.8%,44% 31%,43.5% 27%)';
+    patch.style.filter = 'none';
+    const stalk = document.createElement('span');
+    stalk.className = 'podStalk';
+    w.pieces.append(stalk);
+  }
+  function soften(w) {
+    w.land.style.opacity = '.28';
+    w.get('patch').style.opacity = '.28';
+    w.frame.classList.add('podClose');
+  }
   Lessons.lessons[5] = {
     beats: [
       beat('Here is a flower.', 'top', w => {
+        flowers(w);
         bloom(w);
         return grow(w.get('flower'))
-      }, null, 'climbing'),
+      }, null, 'flowering'),
       beat('The bee comes to drink.', null, async w => {
         w.piece('bee', bee);
-        await w.move('bee', [513, 193, 110]);
-        w.piece('bee', [513, 193, 110], 'drink');
+        await w.move('bee', [642, 175, 110]);
+        w.piece('bee', [642, 175, 110], 'drink');
         await Garden.wait(550);
         await w.move('bee', [1010, 194, 112]);
         w.remove('bee');
       }),
       beat('The petals fall off.', null, petals),
-      beat('Now there is a tiny pod.', null, w => grow(w.piece('tiny', tiny), 850, 'top'), ['pod', tiny]),
+      beat('Now there is a tiny pod.', null, w => grow(w.piece('tiny', tiny), 850, 'top'), ['pod', tiny, [779, 160]]),
       beat('The pod grows and grows.', null, long),
       beat('I open the pod.', null, async w => {
-        w.land.style.opacity = '.28';
-        await w.move('pod', close);
+        soften(w);
+        await bringForward(w);
         await open(w, true)
       }),
       beat('There are seeds inside.', null, null, ['seeds', [452, 369],
-        [629, 91]
+        [740, 91]
       ])
     ],
     turn: {
@@ -99,8 +122,10 @@
     async setup(w, q) {
       await show(w, {
         ...q,
-        paint: q.view === 'tree' ? 'flowering' : 'climbing'
+        view: q.id === 'l5-plant' ? 'pot' : q.view,
+        paint: 'flowering'
       });
+      if (q.view === 'top' && q.id !== 'l5-first') flowers(w);
       if (q.free) {
         front(w);
         return {
@@ -112,7 +137,7 @@
         }
       }
       if (q.id === 'l5-seeds') {
-        w.land.style.opacity = '.28';
+        soften(w);
         w.piece('open', close);
         const seeds = [188, 285, 381, 479, 576, 675, 770].map(x => [x, 366, 96, 98]);
         return {
@@ -124,16 +149,16 @@
         };
       }
       if (q.id === 'l5-plant') {
-        w.piece('wet', [259, 273, 144, 86]);
+        Lessons.plantPot.pot(w);
         Object.entries(planting).forEach(([id, r]) => w.piece(id, r));
         return {
           dragEach: true,
           zones: planting,
           win: async () => {
-            await w.move('seed', [259, 274, 73]);
+            await w.move('seed', Lessons.plantPot.seed);
             ['petal', 'loose', 'empty'].forEach(k => w.remove(k));
             await days(w);
-            await Lessons.sprout(w, 259);
+            await Lessons.plantPot.sprout(w);
           }
         };
       }
@@ -172,19 +197,17 @@
         };
       }
       if (!q.cards) {
-        bloom(w);
-        w.piece('pod', pod);
+        w.piece('pod', pod, 'hanging');
         return {
           zones: {
             pod,
-            flower: [441, 170, 143, 163],
+            flower: [490, 102, 122, 163],
             leaf: [287, 254, 177]
           },
           win: async () => {
             if (q.id === 'l5-open') {
-              w.remove('flower');
-              w.land.style.opacity = '.28';
-              await w.move('pod', close);
+              soften(w);
+              await bringForward(w);
               return open(w)
             }
             return lift(w.get('pod'));
@@ -196,10 +219,10 @@
         bloom(w);
         await petals(w)
       }
-      if (q.id === 'l5-from') w.piece('pod', pod);
+      if (q.id === 'l5-from') w.piece('pod', pod, 'hanging');
       if (q.id === 'l5-apple-from') branch(w);
       return {
-        card: id => id === 'seed' ? Lessons.picture(id) : card(id),
+        card: id => id === 'seed' ? Lessons.picture(id) : card(id === 'pod' ? 'hanging' : id),
         win: b => {
           if (q.id === 'l5-next-big') return long(w);
           if (q.id === 'l5-next-pod') return grow(w.piece('tiny', tiny), 800, 'top');

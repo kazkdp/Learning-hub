@@ -53,6 +53,16 @@ const LessonPlayer = (() => {
     state.counts[item.id] = (state.counts[item.id] || 0) + 1;
   }
 
+  const largeCards = new Set([
+    'l3-which-feet', 'l3-which-beak', 'l4-leaves', 'l4-seed', 'l4-dry', 'l4-first', 'l4-last',
+    'l5-which-seed', 'l5-first', 'l6-shore', 'l6-pond', 'l6-shore-2',
+    'l6-crab-home', 'l6-frog-home', 'l6-reeds', 'l6-seaweed'
+  ]);
+  const tagPlaces = {
+    'l1-tag-flower': [757, 175], 'l2-tag-snail': [730, 314],
+    'l2-tag-worm': [224, 414], 'l3-tag-beak': [136, 142]
+  };
+
   function create(world, strip, guard) {
     const $ = id => document.getElementById(id),
       actions = $('actions');
@@ -69,6 +79,7 @@ const LessonPlayer = (() => {
       serial++;
       clearTimeout(timer);
       Kit.stopSpeaking();
+      world.tick();
       strip.clear();
       actions.replaceChildren();
       $('again').replaceChildren()
@@ -99,13 +110,20 @@ const LessonPlayer = (() => {
       for (const beat of beats) {
         if (token !== serial) return false;
         world.tick();
+        $('line').textContent = '';
         if (beat.view && beat.view !== world.view) world.pieces.replaceChildren();
         if (beat.view) await world.look(beat.view, beat.paint);
         if (token !== serial) return false;
         if (beat.before) await beat.before(world);
         if (token !== serial) return false;
-        if (beat.tag) world.tag(...beat.tag);
-        await Promise.all([say(beat.line), beat.act?.(world)]);
+        const speech = say(beat.line);
+        await beat.act?.(world);
+        if (token !== serial) return false;
+        if (beat.tag) {
+          world.tag(...beat.tag);
+          await rest(700);
+        }
+        await speech;
         await rest(600);
       }
       return token === serial;
@@ -166,6 +184,7 @@ const LessonPlayer = (() => {
       stop();
       const token = serial;
       const active = () => token === serial;
+      if (!q.offered) $('line').textContent = '';
       const task = await setup(world, q);
       if (!active()) return;
       await Promise.all([...world.pieces.querySelectorAll('img')].map(im => im.decode().catch(() => {})));
@@ -175,7 +194,7 @@ const LessonPlayer = (() => {
         buttons = [],
         sources = [];
       let busy = false,
-        selected, misses = q.misses || 0,
+        misses = q.misses || 0,
         prompted = q.prompted || false;
       const zones = task.zones || {};
 
@@ -190,8 +209,9 @@ const LessonPlayer = (() => {
       }
       const rects = id => Array.isArray(zones[id]?.[0]) ? zones[id] : [zones[id]];
       const rectsAll = q.choices.flatMap(rects);
-      if (!q.cards && q.step < 3 && !q.free) world.shade([...rectsAll, ...(task.source ? [task.source] :
-      [])]);
+      if (!q.cards && q.step < 3 && !q.free && world.view !== 'pot') {
+        world.shade([...rectsAll, ...(task.source ? [task.source] : [])]);
+      }
       if (q.free) {
         const pad = document.createElement('strong');
         pad.className = 'yourTurn';
@@ -208,12 +228,14 @@ const LessonPlayer = (() => {
         }]);
       }
 
+      let movable;
       function source(id, b, art) {
+        movable = art;
         sources.push(b);
         b.classList.add('source');
 
         function choose() {
-          selected = id;
+          arm();
           sources.forEach(s => s.classList.toggle('selected', s === b));
           if (q.kind === 'tag' && Kit.setting('voice') !== false) Kit.speak(id);
         }
@@ -230,8 +252,15 @@ const LessonPlayer = (() => {
       const order = [...(q.order || q.choices)];
       if (!q.cards) order.sort((a, b) => rects(a)[0][0] - rects(b)[0][0]);
 
+      let tray = actions;
+      if (largeCards.has(q.id)) {
+        world.frame.classList.add('cardsOnly');
+        tray = document.createElement('div');
+        tray.className = 'cardRow' + (task.source ? ' withSource' : '');
+        world.frame.append(tray);
+      }
       function card(id) {
-        const b = key('');
+        const b = key('', null, tray);
         b.classList.add('option');
         b.setAttribute('aria-label', id);
         b.append(task.card(id));
@@ -258,14 +287,26 @@ const LessonPlayer = (() => {
       }
       const target = buttons.find(b => b.dataset.choice === right);
       const hint = () => target.classList.add('hint');
+      let quiet = 0;
       if (misses >= 2) hint();
+      function arm() {
+        clearTimeout(timer);
+        quiet = 0;
+        timer = setTimeout(help, 12000);
+      }
       async function help() {
         if (!active() || busy) return;
+        if (!live()) return arm();
+        if (target.classList.contains('hint') && ++quiet === 2) return finish(true, target);
+        const firstPrompt = !target.classList.contains('hint');
+        hint();
+        timer = setTimeout(help, 12000);
+        if (!firstPrompt) return;
         prompted = q.prompted = true;
         guard.noteHint();
         q.save?.();
         if (task.repeat) await task.repeat();
-        if (!active()) return;
+        if (!active() || busy) return;
         say(q.ask);
         if (!Paper.calm()) buttons.forEach(b => motion(b, [{
           opacity: 1
@@ -275,7 +316,6 @@ const LessonPlayer = (() => {
         }, {
           opacity: 1
         }]));
-        if (q.free) timer = setTimeout(() => live() ? finish(true, target) : help(), 12000);
       }
       if (replay) key('Show me again', async () => {
         if (busy) return;
@@ -290,12 +330,12 @@ const LessonPlayer = (() => {
       }, $('again'));
       if (!q.offered) say(q.ask);
       guard.startItem();
-      timer = setTimeout(async () => {
-        await rest(0);
-        await help()
-      }, 12000);
+      arm();
+      for (const b of [...buttons, ...sources]) b.addEventListener('pointerdown', () => {
+        if (!busy) arm();
+      });
       async function answer(id, b) {
-        if (!active() || busy || !live() || (sources.length && !selected) || (!q.free && !guard
+        if (!active() || busy || !live() || (!q.free && !guard
             .checkTap(order.indexOf(id)).allow)) return;
         clearTimeout(timer);
         if (id === right) return finish(false, b);
@@ -310,16 +350,29 @@ const LessonPlayer = (() => {
           n.disabled = true;
           n.classList.add('used')
         });
+        if (movable && !Paper.calm()) {
+          const from = movable.getBoundingClientRect(), to = b.getBoundingClientRect();
+          const dx = to.left - from.left + (to.width - from.width) / 2;
+          const dy = to.top - from.top + (to.height - from.height) / 2;
+          await motion(movable, [
+            {transform: 'none'},
+            {transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.78)'},
+            {transform: 'none'}
+          ], 600);
+        }
         await task.wrong?.(id);
         if (!active()) return;
         if (misses >= 2) hint();
-        const show = misses >= 4 || order.every(k => k === right || q.used.includes(k));
+        const show = misses >= 4;
         strip.put(show ? 'look' : 'miss', q.tip, () => task.repeat?.());
         if (Kit.setting('voice') !== false) Kit.speak(q.tip);
         if (show) {
           await rest(2600);
           if (active()) await finish(true, target)
-        } else busy = false;
+        } else {
+          busy = false;
+          arm();
+        }
       }
       async function finish(shown, b) {
         if (!active()) return;
@@ -352,11 +405,12 @@ const LessonPlayer = (() => {
         }
         if (!active()) return;
         world.targets.replaceChildren();
-        if (q.kind === 'tag') world.tag(q.word, rects(right)[0]);
+        if (q.kind === 'tag') actions.replaceChildren();
         if (sources.length) Feel.snap();
         if (q.cards) b.classList.add('is-right');
         await task.win?.(b);
         if (!active()) return;
+        if (q.kind === 'tag') world.tag(q.word, rects(right)[0], tagPlaces[q.id]);
         if (!q.free) q.record(!misses && !shown, {
           ...stats,
           support: shown ? 'assisted' : prompted || misses ? 'prompted' : 'none'
