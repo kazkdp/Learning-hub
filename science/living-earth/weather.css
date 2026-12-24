@@ -114,3 +114,7 @@ main.is-home ~ #cover { background:rgb(245 244 236 / .3) }
   .turn-on .turn-beads b { width:11px }
   #card .token { display:none }
 }
+
+/* "Show me again": Ollie has the top left corner (kit/turn.css), so the picture, or the question on an upright screen, keeps clear of him */
+@media (orientation:landscape) and (min-width:621px) { main:not(.is-home) { padding-left:max(2.4vw,var(--again)) } }
+@media (orientation:portrait), (max-width:620px) { body:not(.turn-on) #ask { margin-left:calc(var(--again) - 3.5vw) } }

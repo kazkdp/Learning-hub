@@ -26,6 +26,14 @@
   const answer = key => $('answers').querySelector('[data-key="' + key + '"]');
   const voiceOn = () => Kit.setting('voice') !== false;
   let current, reading = 0, idle, round = 0, bias = false;
+  // "Show me again": Ollie in the corner shows this lesson once more, the child copies it, and then comes a
+  // question like the one he left. It counts as helped, and a first answer already given is not counted twice.
+  let comeBack = null;
+  const again = show.againButton(main, () => {
+    const item = current;
+    if (!item || item.busy && !item.open || show.on || $('panel').open) return;
+    demonstrate(item.plan, item.q.example ? comeBack : { plan:item.plan, scored:item.scored || item.missed.size > 0 }, true);
+  });
 
   function say(text, minimum = 0) {
     if (!voiceOn()) return wait(minimum);
@@ -37,6 +45,7 @@
   }
   function clear() {
     round++;
+    again.hidden = true;
     if (current?.q.stage>12 || current?.q.game || Field.desk.classList.contains('y-work')) Field.leave();
     current?.q.dispose?.();
     Garden.close();
@@ -77,6 +86,7 @@
   }
   function present(plan, fixed = false) {
     clear();
+    comeBack = null;
     $('stageLine').textContent = label(plan);
     if (plan.card === 'end' || plan.card === 'expert') {
       const end = plan.card === 'end';
@@ -180,21 +190,22 @@
     btn.style.visibility = '';
   }
 
-  async function demonstrate(plan) {
+  async function demonstrate(plan, back = null, asked = false) {
     clear();
+    comeBack = back;
     const token = round;
     const stage = stageOf(plan), n = stage.n;
     const q = Weather.question({ stage:n, step:0 }, false, true);
     if(n>=42)Field.view(q,true);
-    const again = plan.card === 'again';
-    if (!again) {
+    const seen = asked || plan.card === 'again';
+    if (!seen) {
       card(`<h2>✨ New kind of puzzle!</h2><strong>${stage.name}</strong><p>${stage.line}</p>
         <p>Watch me do the first one.</p>`);
       await say(stage.line, 3400);
       if (token !== round) return;
     }
     show.run({
-      again, parts:stage.parts+Number(n<33&&Worlds.first(q.place)),
+      again:seen, parts:stage.parts+Number(n<33&&Worlds.first(q.place)),
       set() {
         $('cover').hidden = true;
         $('hear').hidden = true;
@@ -209,7 +220,7 @@
     });
   }
 
-  async function play(plan, example = false, fixed = false) {
+  async function play(plan, example = false, fixed = false, back = null) {
     const token = round;
     const { steps, n } = stageOf(plan);
     const q = Weather.question({ stage:n, step:Math.min(plan.step || 0, steps.length - 1) }, fixed, example);
@@ -226,7 +237,8 @@
     else await Field.draw(q);
     if (example) await wait(1100); // curtains
     if (token !== round) return;
-    current = { q, plan, missed:new Set(), prompted:false, busy:false };
+    current = { q, plan, missed:new Set(), prompted:!!back, counted:!!back?.scored, busy:false };
+    again.hidden = !!(q.game || q.movement);
     main.dataset.question = example ? 'example' : q.id;
     main.dataset.place = q.place;
     main.inert = false;
@@ -354,7 +366,7 @@
     const { q, plan } = item;
     const g = guard.finishItem(right);
     bias = g.positionBias;
-    if (q.example) return;
+    if (q.example || item.counted) return;
     Water.remember(item,right);
     Hands.scored();
     const stage = stageOf(plan);
@@ -477,6 +489,13 @@
     advance(item);
   }
   function advance(item) {
+    if (item.q.example && comeBack) {
+      const back = comeBack;
+      clear();
+      comeBack = null;
+      play(back.plan, false, false, back);
+      return;
+    }
     if (item.q.example) {
       ladder.shown(item.plan);
       if (item.plan.card === 'new' || item.q.stage > 3 && ['challenge','review'].includes(item.plan.card)) {

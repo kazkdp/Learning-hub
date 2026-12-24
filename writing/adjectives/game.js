@@ -2020,7 +2020,7 @@
 
   /* "Watch me" on the hub's paper stage (kit/turn.js): Ollie does one, then the child copies that same one. */
   const demo = Turn.show({ curtain: '#2B7F88', top: '#F6E7C8' });
-  const againBtn = demo.againButton(document.querySelector('.stage-wrap'), () => showMeAgain());
+  const againBtn = demo.againButton(document.querySelector('.turn-room'), () => showMeAgain());
   againBtn.hidden = true;
   let resume = null;
 

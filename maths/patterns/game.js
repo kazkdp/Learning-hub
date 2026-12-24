@@ -849,8 +849,7 @@
     $('#say-btn').innerHTML = A.icon('speak', 22);
     $('#hint-btn').innerHTML = `${A.icon('bulb', 22)}Hint`;
     if (Kit.loadVoicePack) Kit.loadVoicePack(Kit.url('maths/patterns/audio'));
-    againBtn = show.againButton($('#help'), showMeAgain);
-    $('#help').prepend(againBtn);
+    againBtn = show.againButton($('#play'), showMeAgain);
     $('#grown-close').innerHTML = A.icon('close', 22);
     Interaction.init(answer);
     $('#play').addEventListener('click', ev => answer(ev.target.closest('[data-act]')));

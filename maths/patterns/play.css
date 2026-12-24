@@ -52,9 +52,6 @@ body[data-paper]:not(.turn-on) .stage { margin: 0; }
 #panel #say-btn svg, #help svg { width: 26px; height: 26px; }
 #help { display: flex; flex: none; align-items: center; justify-content: center; gap: 5%; padding-top: 6px; }
 #help button { position: relative; inset: auto; height: 54px; flex: none; }
-#help .turn-again { width: auto; padding-left: 59px; }
-#help .turn-again::after { content: attr(aria-label); }
-#help .turn-again img { width: 48px; height: 48px; top: 3px; }
 #panel #say-btn:active, #help button:active, [data-paper] .go:active {
   translate: none; transform: translateY(4px); box-shadow: 0 1px #b59972;
 }
@@ -187,8 +184,6 @@ body.turn-on #help { display: none; }
   #panel .qrow { padding: 6px 12px; }
   #panel .q { font-size: 18px; }
   #panel #say-btn, #panel .tool, #help button { height: 41px; }
-  #help .turn-again img { width: 36px; height: 36px; }
-  #help .turn-again { padding-left: 42px; }
   #panel .opt:is(.k-text,.k-wide) { min-height: 40px; padding: 4px; font-size: 16px; }
   #panel .answers { --mini: 29px; row-gap: 10px; }
   [data-paper] #bar { min-height: 54px; padding: 5px 12px; }
@@ -576,3 +571,7 @@ body[data-paper] {
 }
 @keyframes open-flap {from{transform:perspective(500px) rotateX(-82deg)}}
 @keyframes pass-rule {from{transform:translateX(-6%)}60%{transform:translateX(3%)}}
+
+/* "Show me again": Ollie has the top left corner (kit/turn.css), so the pattern and the question keep clear of him. */
+@media (orientation: landscape) { [data-paper] #play { padding-left: max(4%, var(--again)); } }
+@media (orientation: portrait) and (max-width: 700px) { #panel .qrow { justify-self: end; width: calc(97% - var(--again) + 6px); } }

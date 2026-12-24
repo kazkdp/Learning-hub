@@ -1492,7 +1492,7 @@
   const DEMOKIND = { which: (n) => demo(1, 2, { kind: 'which', scene: byId('m-rex-jump-garden') }) };
   /* "Watch me" on the hub's paper stage (kit/turn.js): Ollie builds one, then the child copies that same one. */
   const watch = Turn.show({ curtain: '#4C6284', top: '#F6E8CB' });
-  const againBtn = watch.againButton($('picture'), () => showMeAgain());
+  const againBtn = watch.againButton($('game'), () => showMeAgain());
   const shownOnce = new Set();   // stages Ollie has shown on this visit
   let resume = null;
   function stopDemo() { watch.stop(); resume = null; }
@@ -1554,7 +1554,7 @@
       yours() { startPuzzle(Object.assign(p.kind === 'fix' ? make() : p, { demo: false, copy: true })); }
     });
   }
-  // Ollie waits in the picture's corner: tap him to see it again
+  // Ollie waits in the corner: tap him to see it again
   function showMeAgain() {
     if (!P || !T || T.phase !== 'build' || P.kind === 'free' || watch.on || anyCardOpen()) return;
     const back = P.copy ? resume : Object.assign(P, { prompted: true });

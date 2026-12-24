@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../kit/kit.css?v=10">
   <link rel="stylesheet" href="../kit/topbar.css?v=2">
-  <link rel="stylesheet" href="../kit/turn.css?v=4">
+  <link rel="stylesheet" href="../kit/turn.css?v=5">
   <link rel="stylesheet" href="../kit/paper.css?v=2">
   <style>
     /* The paper look (PAPER-LOOK.md): a paper day. Plum card for dusk, a flip clock made of card, a garden with a washing line,
@@ -53,7 +53,6 @@
     .foot { position: absolute; right: 36px; bottom: 26px; z-index: 6; }
     .btn { min-height: 60px; padding: 0 32px 3px; font-size: 22px; } #nextBtn, #turnBtn { display: none; } #nextBtn.visible, #turnBtn.visible { display: block; }
     #turnBtn { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; z-index: 7; }
-    .app > .turn-again { left: auto; top: auto; right: 34px; bottom: 26px; background: var(--paper-weave) 0 0 / 256px var(--paper-card); box-shadow: 0 2px 0 var(--paper-card-edge), 2px 6px 9px rgba(var(--paper-shade), .3); }
 
     /* ---------- answers on card ---------- */
     .opt { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 126px; min-height: 76px; padding: 10px 20px 12px; text-align: center; }
@@ -205,7 +204,7 @@
     @media (orientation: portrait), (max-width: 700px) {
       .app { display: flex; flex-direction: column; padding: 18px 24px 24px; } .tag { order: 0; align-self: stretch; margin: 0 0 0 78px; } .tag::before { display: none; } .tip { order: 1; margin: 14px 4px 6px; text-align: center; } .demo-banner { order: 1; align-self: center; margin: 4px 0 8px; } .scene { order: 2; flex: 1 1 0; } .answers { order: 3; justify-content: center; padding: 22px 0 0; }
       .scene:empty ~ .answers, .scene.slim ~ .answers { flex: 1 1 auto; } .row { justify-content: center; } .row:has(.duo) { align-items: center; } .answers:has(.pegcard) { align-self: stretch; }
-      .app > .turn-again { left: 18px; top: 16px; right: auto; bottom: auto; } .foot { right: 24px; bottom: 24px; }
+      .foot { right: 24px; bottom: 24px; }
       .garden { height: min(100cqh, 84cqw); } .opt .win { width: min(27vw, 210px); } .scene:empty ~ .answers .opt .win { width: min(42vw, 330px); } .scene:empty ~ .answers .opt .ic, .scene.slim ~ .answers .opt .ic, .opt .disc, .opt .clock { width: min(27vw, 220px); height: min(27vw, 220px); }
       .handbox { flex-direction: column; gap: 4cqh; } .handbox .clock { height: min(74cqh, 92cqw); max-width: 92cqw; } .handbox .dig { font-size: min(12cqh, 74px); }
       .card { grid-template-columns: 1fr; width: min(560px, 100%); padding: 26px 30px 32px; text-align: center; } .card > *, .card > .cardart { grid-column: 1; grid-row: auto; justify-self: center !important; } .card::before { display: none; } .cardart { width: 100%; min-height: 200px; order: -1; margin-bottom: 14px; }
@@ -215,7 +214,7 @@
       .veh { display: none; } .veh ~ .tbl .tr, .tr { min-width: min(560px, 80cqw); }
     }
     @media (max-width: 600px) {
-      .app { padding: 10px 14px 14px; } .tag { margin-left: 56px; padding: 9px 14px 11px 9px; gap: 10px; } #ask { font-size: 20px; } .say { width: 44px; height: 44px; } .app > .turn-again { left: 8px; top: 10px; } .tip { font-size: 17px; margin: 8px 2px 2px; min-height: 24px; }
+      .app { padding: 10px 14px 14px; } .tag { margin-left: 56px; padding: 9px 14px 11px 9px; gap: 10px; } #ask { font-size: 20px; } .say { width: 44px; height: 44px; } .tip { font-size: 17px; margin: 8px 2px 2px; min-height: 24px; }
       .answers { gap: 10px; padding-top: 12px; } .opt { min-width: 92px; min-height: 60px; padding: 8px 12px 10px; } .opt .dig { font-size: 31px; } .opt .ic, .answers:has(.pegcard) .opt .ic { width: 62px; height: 62px; } .answers:has(.pegcard) { margin-top: 10px; padding: 12px 8px; gap: 8px 10px; } .opt > .lb { padding: 5px 9px 7px !important; font-size: 15px; }
       .scene:empty ~ .answers .opt .win { width: 74vw; } .opt .win { width: 27vw; } .win { border-width: 3px; } .scene:empty ~ .answers .opt .ic, .scene.slim ~ .answers .opt .ic { width: min(38vw, 19vh); height: min(38vw, 19vh); } .opt .disc, .opt .clock { width: min(42vw, 21vh); height: min(42vw, 21vh); }
       .garden { height: min(100cqh, 104cqw); } .wash { gap: 5px; --cw: calc((94cqw - 4px) / var(--n) - 6px); max-width: none; } .wash:not(.week) { --cw: min(calc((94cqw - 4px) / var(--n) - 6px), 120px); } .hung { padding: 20px 2px 8px; gap: 4px; } .hung .lb { font-size: 13px; } .hung .ic { width: 88%; } .week.wash { gap: 3px; } .week .slot { --cw: calc((94cqw - 4px) / 7 - 3px); } .week .tx { font-size: 15px !important; } .here { padding: 3px 6px 4px; font-size: 14px; } .end { font-size: 15px; } .post { width: 8px; } .peg { width: 11px; margin-left: -5px; height: 28px; }
@@ -229,13 +228,15 @@
       .pcard .clock { width: 26cqw; height: 26cqw; } .prow { gap: 8px; } .look > .hourbar { height: 120px; } .look > .hourbar .hb-run { height: 70px; } .look > .hourbar > span { top: 90px; font-size: 15px; } .hourbar > span:last-of-type { translate: -70% 24px; } .hourbar > span:last-of-type::before { left: 70%; top: -38px; }
       .strip24 { gap: 5px !important; } .strip24 span, .look > .strip24:only-child span { width: 13.8cqw; padding: 5px 0 7px; } .strip24 b, .look > .strip24:only-child b { font-size: 22px; } .strip24 i, .look > .strip24:only-child i { font-size: 14px; }
     }
+    /* Ollie has the top left corner (kit/turn.css) */
+    @media (orientation: landscape) and (min-width: 701px) { .app { padding-left: max(36px, var(--again)) !important; } }
     @media (max-width: 600px) and (orientation: portrait) { .scene:empty ~ .answers[data-n="2"]:not(.line) { flex-wrap: wrap; } }
     /* a phone on its side */
     @media (max-height: 480px) and (orientation: landscape) {
       .app { padding: 10px 16px 10px; column-gap: 26px; } .tag { padding: 7px 14px 9px 9px; margin-top: 0; } #ask { font-size: 18px; } .say { width: 42px; height: 42px; } .tip { margin-top: 8px; font-size: 16px; min-height: 22px; } .answers { padding-top: 12px; gap: 10px; } .opt { min-width: 88px; min-height: 54px; padding: 6px 12px 8px; } .opt .dig { font-size: 28px; } .opt .win { width: 88px; } .opt .ic, .answers:has(.pegcard) .opt .ic { width: 46px; height: 46px; } .answers:has(.pegcard) { margin-top: 10px; padding: 8px; gap: 6px 10px; } .opt > .lb { padding: 3px 8px 5px !important; font-size: 14px; }
       .tool { min-height: 50px; min-width: 50px; } .tool.go { min-width: 104px; } .tool.go.bigger { min-height: 56px; min-width: 150px; } .tool.hop { font-size: 17px; padding: 0 12px 3px; } .duo span { min-width: 62px; font-size: 16px; } .row { gap: 8px; } .arr { min-height: 48px; } .flip { --d: min(20cqh, 60px); padding: 10px 14px 14px; } .barhold ~ .flip { --d: min(13cqh, 40px); } .col { gap: 6px; } .flipbox { gap: 2cqh; } .barhold .hourbar { height: 56px; } .barhold .hb-run { height: 28px; padding: 4px; } .barhold .hourbar > span { top: 42px; font-size: 14px; }
       .hung { padding: 16px 3px 6px; gap: 2px; } .hung .ic { width: 62%; } .hung .lb { font-size: 13px; } .tbl { padding: 12px 14px 14px; gap: 5px; } .tr { min-height: 0; padding: 1px 14px 3px; } .pr .ic { width: 34px; height: 34px; } .pr { font-size: 16px; } .tr .dig { font-size: 24px; } .tr.th { font-size: 14px; }
-      .mover { width: 70px; height: 70px; margin: -63px 0 0 -35px; } .goal { width: 54px; height: 54px; margin: 40px 0 0 -27px; } .card { padding: 14px 24px 18px; } .card h2 { margin: 4px 0; } .card p { margin-bottom: 8px; } .card .btn { min-height: 52px; } .cardart { min-height: 200px; } .foot { right: 16px; bottom: 12px; } .app > .turn-again { right: 12px; bottom: 10px; width: 52px; height: 52px; } .turn-again img { width: 46px; height: 46px; left: 3px; top: 4px; }
+      .mover { width: 70px; height: 70px; margin: -63px 0 0 -35px; } .goal { width: 54px; height: 54px; margin: 40px 0 0 -27px; } .card { padding: 14px 24px 18px; } .card h2 { margin: 4px 0; } .card p { margin-bottom: 8px; } .card .btn { min-height: 52px; } .cardart { min-height: 200px; } .foot { right: 16px; bottom: 12px; }
     }
     @media (max-height: 480px) and (orientation: landscape) { .answers:has(.pegcard:nth-child(4)) .opt .ic { width: 34px; height: 34px; } .answers:has(.pegcard:nth-child(4)) .pegcard { gap: 3px; min-height: 48px; padding: 0; } .answers:has(.pegcard:nth-child(4)) .pegcard > .lb { font-size: 13px; padding: 2px 6px 3px !important; } .answers:has(.pegcard:nth-child(5)) { gap: 4px 6px; padding: 6px; } .look.stack { gap: 14px; } .look.stack .strip24 span { padding: 2px 2px 4px; width: 7.8cqw; gap: 0; } .look.stack .strip24 { gap: 4px; flex-wrap: nowrap; } .look.stack .strip24 b { font-size: 17px; } .look.stack .strip24 i { font-size: 11px; } }
     /* while Ollie shows one on the paper stage there is less room */
@@ -335,7 +336,7 @@
   <script src="../kit/curriculum.js?v=55"></script>
   <script src="../kit/guard.js?v=1"></script>
   <script src="../kit/ladder.js?v=7"></script>
-  <script src="../kit/turn.js?v=5"></script>
+  <script src="../kit/turn.js?v=6"></script>
   <script src="../kit/coach.js?v=11"></script>
   <script src="time/art.js?v=3"></script>
   <script src="time/content.js?v=4"></script>

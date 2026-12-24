@@ -288,11 +288,9 @@ html[data-calm="1"] *, body[data-calm="true"] * { animation: none !important; tr
   .gp-skills { margin: 0; padding-left: 1.2em; }
 
 
-/* Ollie in the corner (tap him to see it again), and more room for the shop on his stage */
-.prompt .turn-again { left: 0; top: 0; width: 56px; height: 56px; } .prompt .turn-again img { width: 48px; height: 48px; }
+/* More room for the shop on his stage */
 body.turn-on .say { visibility: hidden; } body.turn-on .prompt { padding: 0; min-height: 40px; } body.turn-on .tip-row { min-height: 0; }
 @media (max-width: 700px) { .prompt { padding: 0 58px; } .prompt .say { position: absolute; right: 0; } }
-@media (max-height: 480px) { .prompt .turn-again { width: 46px; height: 46px; } .prompt .turn-again img { width: 40px; height: 40px; } }
 body.turn-on .paper { padding-left: 34px; padding-right: 34px; }
 
 /* money at home: the 👪 panel's choices, the slip with a real job, the calculator that is always there (home.js) */

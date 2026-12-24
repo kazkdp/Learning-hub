@@ -175,9 +175,6 @@ h2, p { margin: 0; }
 .gp-status { background: rgba(255, 252, 240, .6); border-radius: 8px; padding: 10px 12px; }
 .gp-list { margin: 0; max-height: 190px; overflow: auto; background: rgba(255, 252, 240, .6); border-radius: 8px; padding: 8px 12px 8px 34px; }
 
-/* Ollie waits by the picture: tap him to see it again */
-.turn-again { z-index: 12; }
-
 /* ---------- smaller screens ---------- */
 @media (max-height: 760px) and (min-width: 901px) {
   .game { padding: 12px 22px 14px; row-gap: 12px; }
@@ -187,7 +184,7 @@ h2, p { margin: 0; }
 /* a tablet or a phone held upright: the question, the picture, the sentence, the cards */
 @media (max-width: 900px) and (orientation: portrait), (max-width: 600px) {
   .game, .game.wide { grid-template: "ask" auto "pic" minmax(0, 1fr) "strip" auto "bank" auto "tip" auto / minmax(0, 1fr); row-gap: 18px; }
-  .ask-row { padding-top: 0; }
+  .ask-row { padding-top: 0; padding-left: calc(var(--again) - 12px); }   /* Ollie has the top left corner (kit/turn.css) */
   .pp-ask.points-left::before { display: none; }
   .bank { justify-content: center; }
   .bank-row { min-height: 142px; }

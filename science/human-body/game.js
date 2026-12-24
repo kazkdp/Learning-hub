@@ -1568,10 +1568,10 @@
     if (f) { S.plan = f.plan; show(W.twin(f.raw), false, true); return; }
     next();
   }
-  // Ollie waits beside the puzzles that are done by hand: a tap on him shows one like it again, then the same puzzle comes back.
+  // Ollie waits in the corner for the puzzles that are done by hand: a tap on him shows one like it again, then the same puzzle comes back.
   let owl = null;
   function showOllie(on) {
-    if (!owl && on && coach.turn) owl = coach.turn.againButton(document.querySelector('.tip-row'), showMeAgain);
+    if (!owl && on && coach.turn) owl = coach.turn.againButton(document.querySelector('.app-shell'), showMeAgain);
     if (owl) owl.hidden = !on;
   }
   function showMeAgain() {
