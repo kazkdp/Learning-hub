@@ -20,13 +20,13 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - The Comet Yard · Year 3 · Strange and funny · The Comet Yard
 - Where Is Cat? · Reception · Everyday stories
 - Wobbleton · Year 1 · Strange and funny
+- Ben and the Snowy Kitchen · Year 1 · Mysteries · Ben
 
 ## Kas's ideas
 
 ## From the plan
 
 - Spin! · Reception · Strange and funny
-- Ben and the Snowy Kitchen · Year 1 · Mysteries · Ben
 - The Longest Marble Run in the World · Year 2 · Strange and funny
 - How a Lift Knows Where to Stop · Year 3 · The real world
 - The Thing in Locker Nineteen · Year 4 · Strange and funny
