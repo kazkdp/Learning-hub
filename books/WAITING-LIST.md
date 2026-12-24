@@ -18,6 +18,7 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - Juno and the Lift · Year 2 · Strange and funny · Juno and the Lift
 - Slow Street · Year 3 · Strange and funny · Slow Street
 - The Comet Yard · Year 3 · Strange and funny · The Comet Yard
+- Where Is Cat? · Reception · Everyday stories
 
 ## Kas's ideas
 
@@ -44,7 +45,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - The Last Train North · Year 4 · Mysteries · Idris
 - Ten Minutes to Space · Year 5 · The real world
 - Alice in Wonderland · Year 6 · Tales everyone knows
-- Where Is Cat? · Reception · Everyday stories
 - The Three Billy Goats Gruff · Year 1 · Tales everyone knows
 - Inside a Beehive · Year 2 · The real world
 - The Clock That Ran Backwards · Year 3 · Mysteries
