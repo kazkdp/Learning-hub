@@ -63,6 +63,8 @@ Plain static HTML, CSS and JavaScript: no build step, no server, nothing to inst
 | `kit/turn.js`, `kit/turn.css` | The new Watch me stage, through `Coach.create({ turn: { curtain, top } })` (RULES.md §5) | Addition only for now; ask Claude before using it |
 | `kit/keypad.js` | A working calculator (`Keypad.create()`), with `kit/calc.js` before it and `kit/keypad.css` | When the child needs a calculator in the app |
 | `kit/paper.js` | Names on thread (`Paper.label`) and pieces that move like paper (`Paper.glide`), with `kit/paper.css` | When the game has named pictures or pieces that move |
+| `kit/feel.js`, `kit/feel.css` | Keys that go down with a knock, pieces that click into place, and the yellow and green answer strip (`PAPER-LOOK.md` §7) | Any app with the paper look |
+| `kit/route.js` | `Route.create()`: one "Carry on" across the chapters of a big app (`RULES.md` §9) | Only a program; load it before the app's own files |
 | `kit/coach.js` | Cards, demo finger, banners and 👪 panel already built (needs set element ids, see its header) | Optional, for ladder games |
 | `kit/ollie.js`, `kit/art/cast.js`, `kit/art/things.js`, `kit/art/friends.js` | Ollie the owl, Leo, Maya, Milo, Rex and things, already drawn | When the game shows them (never draw your own) |
 
@@ -144,7 +146,7 @@ const g = guard.finishItem(rightFirstTime);      // when solved: { impulsive, ms
 
 Pass `g.impulsive` and `g.ms` into `Stars.win`/`Stars.miss` and `ladder.result`. If `g.positionBias` is true, add a clearer visual cue to the next item.
 
-**A big knowledge world (the body, the Earth) is a program, not a game per topic** (`RULES.md` §9): one page, its topics as chapters (each a ladder with its own `STAGE_LIST` and saved progress), one school-year route across them. Don't start a new program without Kas; ask Claude, who keeps the route and registers it. My Body (`science/human-body.html`) is the example to copy.
+**A big knowledge world (the body, the Earth) is a program, not a game per topic** (`RULES.md` §9): one page, its topics as chapters (each a ladder with its own `STAGE_LIST` and saved progress), one school-year route across them. The route is `kit/route.js`; never write your own, and never put the whole subject in one long ladder. Give each chapter its own file with its `STAGES`, and put `data-chapter-param="ch"` on `<html>`. Don't start a new program without Kas; ask Claude, who keeps the route and registers it. Living Earth is the shortest example: `science/living-earth/topics.js`, its `ch-*.js` files, and `home()` in its `game.js`.
 
 ## 6. What to hand back
 

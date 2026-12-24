@@ -1,0 +1,1038 @@
+{
+  "id": "oddle",
+  "title": "Oddle",
+  "band": "eyfs",
+  "pageCount": 10,
+  "topic": "Strange and funny",
+  "cloth": "sage",
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    {
+      "page": 1,
+      "image": "art/p01.webp",
+      "layout": "right",
+      "audio": "audio/p01.mp3",
+      "text": "This is Oddle. Oddle is round. Oddle is soft. He lives in a blue bowl.",
+      "words": [
+        {
+          "t": "This",
+          "k": "this",
+          "s": 0,
+          "e": 390
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 390,
+          "e": 580
+        },
+        {
+          "t": "Oddle.",
+          "k": "oddle",
+          "s": 580,
+          "e": 1000
+        },
+        {
+          "t": "Oddle",
+          "k": "oddle",
+          "s": 1440,
+          "e": 1800
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 1800,
+          "e": 2000
+        },
+        {
+          "t": "round.",
+          "k": "round",
+          "s": 2000,
+          "e": 2520
+        },
+        {
+          "t": "Oddle",
+          "k": "oddle",
+          "s": 2910,
+          "e": 3290
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 3290,
+          "e": 3360
+        },
+        {
+          "t": "soft.",
+          "k": "soft",
+          "s": 3360,
+          "e": 3920
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 4130,
+          "e": 4310
+        },
+        {
+          "t": "lives",
+          "k": "lives-in",
+          "s": 4310,
+          "e": 4550
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 4550,
+          "e": 4660
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 4660,
+          "e": 4710
+        },
+        {
+          "t": "blue",
+          "k": "blue",
+          "s": 4710,
+          "e": 4950
+        },
+        {
+          "t": "bowl.",
+          "k": "bowl",
+          "s": 4950,
+          "e": 5440
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "image": "art/p02.webp",
+      "layout": "centre",
+      "audio": "audio/p02.mp3",
+      "text": "Press Oddle, and he keeps the shape. Then, flump! He is round again.",
+      "words": [
+        {
+          "t": "Press",
+          "k": "press",
+          "s": 120,
+          "e": 410
+        },
+        {
+          "t": "Oddle,",
+          "k": "oddle",
+          "s": 410,
+          "e": 680
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 980,
+          "e": 1140
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 1140,
+          "e": 1270
+        },
+        {
+          "t": "keeps",
+          "k": "keeps",
+          "s": 1270,
+          "e": 1580
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1580,
+          "e": 1660
+        },
+        {
+          "t": "shape.",
+          "k": "shape",
+          "s": 1660,
+          "e": 2120
+        },
+        {
+          "t": "Then,",
+          "k": "then",
+          "s": 2400,
+          "e": 2780
+        },
+        {
+          "t": "flump!",
+          "k": "flump",
+          "s": 3030,
+          "e": 3520
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 3950,
+          "e": 4080
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 4080,
+          "e": 4200
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 4200,
+          "e": 4470
+        },
+        {
+          "t": "again.",
+          "k": "again",
+          "s": 4470,
+          "e": 4840
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "image": "art/p03.webp",
+      "layout": "left",
+      "audio": "audio/p03.mp3",
+      "text": "One day, Oddle woke up. He was not round. He had one big dot. He had four little dots.\n\"Who did that?\" said Oddle.",
+      "words": [
+        {
+          "t": "One",
+          "k": "one",
+          "s": 0,
+          "e": 290
+        },
+        {
+          "t": "day,",
+          "k": "day",
+          "s": 290,
+          "e": 630
+        },
+        {
+          "t": "Oddle",
+          "k": "oddle",
+          "s": 840,
+          "e": 1120
+        },
+        {
+          "t": "woke",
+          "k": "woke",
+          "s": 1120,
+          "e": 1450
+        },
+        {
+          "t": "up.",
+          "k": "up",
+          "s": 1450,
+          "e": 1680
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 2080,
+          "e": 2200
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2200,
+          "e": 2360
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 2360,
+          "e": 2590
+        },
+        {
+          "t": "round.",
+          "k": "round",
+          "s": 2590,
+          "e": 3070
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 3330,
+          "e": 3460
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 3460,
+          "e": 3660
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 3660,
+          "e": 4000
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 4000,
+          "e": 4210
+        },
+        {
+          "t": "dot.",
+          "k": "dot",
+          "s": 4210,
+          "e": 4620
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 4820,
+          "e": 4970
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 4970,
+          "e": 5130
+        },
+        {
+          "t": "four",
+          "k": "four",
+          "s": 5130,
+          "e": 5460
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 5460,
+          "e": 5740
+        },
+        {
+          "t": "dots.",
+          "k": "dots",
+          "s": 5740,
+          "e": 6220
+        },
+        {
+          "t": "\"Who",
+          "k": "who",
+          "br": true,
+          "s": 7000,
+          "e": 7110
+        },
+        {
+          "t": "did",
+          "k": "did",
+          "s": 7110,
+          "e": 7320
+        },
+        {
+          "t": "that?\"",
+          "k": "that",
+          "s": 7320,
+          "e": 7680
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 7940,
+          "e": 8160
+        },
+        {
+          "t": "Oddle.",
+          "k": "oddle",
+          "s": 8160,
+          "e": 8520
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "image": "art/p04.webp",
+      "layout": "inset-right",
+      "audio": "audio/p04.mp3",
+      "text": "Was it Spoon? Press. Hold. Look! One long dip. It was not Spoon. Flump!",
+      "words": [
+        {
+          "t": "Was",
+          "k": "was",
+          "s": 360,
+          "e": 540
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 540,
+          "e": 660
+        },
+        {
+          "t": "Spoon?",
+          "k": "spoon",
+          "s": 660,
+          "e": 1170
+        },
+        {
+          "t": "Press.",
+          "k": "press",
+          "s": 1600,
+          "e": 2100
+        },
+        {
+          "t": "Hold.",
+          "k": "hold",
+          "s": 2560,
+          "e": 2940
+        },
+        {
+          "t": "Look!",
+          "k": "look",
+          "s": 3240,
+          "e": 3580
+        },
+        {
+          "t": "One",
+          "k": "one",
+          "s": 4040,
+          "e": 4320
+        },
+        {
+          "t": "long",
+          "k": "long",
+          "s": 4320,
+          "e": 4550
+        },
+        {
+          "t": "dip.",
+          "k": "dip",
+          "s": 4550,
+          "e": 4920
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 5250,
+          "e": 5380
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 5380,
+          "e": 5530
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 5530,
+          "e": 5730
+        },
+        {
+          "t": "Spoon.",
+          "k": "spoon",
+          "s": 5730,
+          "e": 6270
+        },
+        {
+          "t": "Flump!",
+          "k": "flump",
+          "s": 7390,
+          "e": 8080
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "image": "art/p05.webp",
+      "layout": "inset",
+      "audio": "audio/p05.mp3",
+      "text": "Was it Key? Press. Hold. Look! A ring and a zigzag. It was not Key. Flump!",
+      "words": [
+        {
+          "t": "Was",
+          "k": "was",
+          "s": 310,
+          "e": 450
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 450,
+          "e": 580
+        },
+        {
+          "t": "Key?",
+          "k": "key",
+          "s": 580,
+          "e": 1050
+        },
+        {
+          "t": "Press.",
+          "k": "press",
+          "s": 1310,
+          "e": 1870
+        },
+        {
+          "t": "Hold.",
+          "k": "hold",
+          "s": 2300,
+          "e": 2770
+        },
+        {
+          "t": "Look!",
+          "k": "look",
+          "s": 3250,
+          "e": 3650
+        },
+        {
+          "t": "A",
+          "k": "a",
+          "s": 4010,
+          "e": 4110
+        },
+        {
+          "t": "ring",
+          "k": "ring",
+          "s": 4110,
+          "e": 4430
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 4430,
+          "e": 4520
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 4520,
+          "e": 4570
+        },
+        {
+          "t": "zigzag.",
+          "k": "zigzag",
+          "s": 4570,
+          "e": 5270
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 5740,
+          "e": 5870
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 5870,
+          "e": 6020
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 6020,
+          "e": 6240
+        },
+        {
+          "t": "Key.",
+          "k": "key",
+          "s": 6240,
+          "e": 6720
+        },
+        {
+          "t": "Flump!",
+          "k": "flump",
+          "s": 7010,
+          "e": 7600
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "image": "art/p06.webp",
+      "layout": "inset-right",
+      "audio": "audio/p06.mp3",
+      "text": "Was it Fork? Press. Hold. Look! Four long lines. It was not Fork. Flump!",
+      "words": [
+        {
+          "t": "Was",
+          "k": "was",
+          "s": 640,
+          "e": 770
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 770,
+          "e": 870
+        },
+        {
+          "t": "Fork?",
+          "k": "fork",
+          "s": 870,
+          "e": 1360
+        },
+        {
+          "t": "Press.",
+          "k": "press",
+          "s": 1810,
+          "e": 2310
+        },
+        {
+          "t": "Hold.",
+          "k": "hold",
+          "s": 2700,
+          "e": 3150
+        },
+        {
+          "t": "Look!",
+          "k": "look",
+          "s": 3420,
+          "e": 3820
+        },
+        {
+          "t": "Four",
+          "k": "four",
+          "s": 4050,
+          "e": 4350
+        },
+        {
+          "t": "long",
+          "k": "long",
+          "s": 4350,
+          "e": 4580
+        },
+        {
+          "t": "lines.",
+          "k": "lines",
+          "s": 4580,
+          "e": 5160
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 5490,
+          "e": 5630
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 5630,
+          "e": 5770
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 5770,
+          "e": 5960
+        },
+        {
+          "t": "Fork.",
+          "k": "fork",
+          "s": 5960,
+          "e": 6430
+        },
+        {
+          "t": "Flump!",
+          "k": "flump",
+          "s": 6920,
+          "e": 7370
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "image": "art/p07.webp",
+      "layout": "corner-left",
+      "audio": "audio/p07.mp3",
+      "text": "It was night. The kitchen was dark. Oddle did not go to sleep. Pad, pad, pad. What was that?",
+      "words": [
+        {
+          "t": "It",
+          "k": "it",
+          "s": 310,
+          "e": 460
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 460,
+          "e": 630
+        },
+        {
+          "t": "night.",
+          "k": "night",
+          "s": 630,
+          "e": 1150
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 1450,
+          "e": 1560
+        },
+        {
+          "t": "kitchen",
+          "k": "kitchen",
+          "s": 1560,
+          "e": 1970
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 1970,
+          "e": 2160
+        },
+        {
+          "t": "dark.",
+          "k": "dark",
+          "s": 2160,
+          "e": 2660
+        },
+        {
+          "t": "Oddle",
+          "k": "oddle",
+          "s": 2990,
+          "e": 3330
+        },
+        {
+          "t": "did",
+          "k": "did",
+          "s": 3330,
+          "e": 3480
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 3480,
+          "e": 3710
+        },
+        {
+          "t": "go",
+          "k": "go",
+          "s": 3710,
+          "e": 3970
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 3970,
+          "e": 4100
+        },
+        {
+          "t": "sleep.",
+          "k": "sleep",
+          "s": 4100,
+          "e": 4650
+        },
+        {
+          "t": "Pad,",
+          "k": "pad",
+          "s": 5190,
+          "e": 5600
+        },
+        {
+          "t": "pad,",
+          "k": "pad",
+          "s": 5880,
+          "e": 6200
+        },
+        {
+          "t": "pad.",
+          "k": "pad",
+          "s": 6200,
+          "e": 6670
+        },
+        {
+          "t": "What",
+          "k": "what",
+          "s": 7750,
+          "e": 7900
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 7900,
+          "e": 8040
+        },
+        {
+          "t": "that?",
+          "k": "that",
+          "s": 8040,
+          "e": 8680
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "image": "art/p08.webp",
+      "layout": "centre",
+      "audio": "audio/p08.mp3",
+      "text": "It was warm. It was fluffy. It stepped on Oddle. Press. Hold.",
+      "words": [
+        {
+          "t": "It",
+          "k": "it",
+          "s": 180,
+          "e": 370
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 370,
+          "e": 520
+        },
+        {
+          "t": "warm.",
+          "k": "warm",
+          "s": 520,
+          "e": 920
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 920,
+          "e": 1080
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 1080,
+          "e": 1240
+        },
+        {
+          "t": "fluffy.",
+          "k": "fluffy",
+          "s": 1240,
+          "e": 1800
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 1800,
+          "e": 1910
+        },
+        {
+          "t": "stepped",
+          "k": "stepped",
+          "s": 1910,
+          "e": 2270
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 2270,
+          "e": 2390
+        },
+        {
+          "t": "Oddle.",
+          "k": "oddle",
+          "s": 2390,
+          "e": 2680
+        },
+        {
+          "t": "Press.",
+          "k": "press",
+          "s": 3060,
+          "e": 3560
+        },
+        {
+          "t": "Hold.",
+          "k": "hold",
+          "s": 4180,
+          "e": 4710
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "image": "art/p09.webp",
+      "layout": "classic",
+      "audio": "audio/p09.mp3",
+      "text": "Look! One big dot. Four little dots. It was Cat!",
+      "words": [
+        {
+          "t": "Look!",
+          "k": "look",
+          "s": 410,
+          "e": 760
+        },
+        {
+          "t": "One",
+          "k": "one",
+          "s": 1140,
+          "e": 1400
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 1400,
+          "e": 1580
+        },
+        {
+          "t": "dot.",
+          "k": "dot",
+          "s": 1580,
+          "e": 2100
+        },
+        {
+          "t": "Four",
+          "k": "four",
+          "s": 2100,
+          "e": 2390
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 2390,
+          "e": 2620
+        },
+        {
+          "t": "dots.",
+          "k": "dots",
+          "s": 2620,
+          "e": 3080
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 3210,
+          "e": 3360
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 3360,
+          "e": 3520
+        },
+        {
+          "t": "Cat!",
+          "k": "cat",
+          "s": 3520,
+          "e": 4160
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "image": "art/p10.webp",
+      "layout": "left",
+      "audio": "audio/p10.mp3",
+      "text": "Cat curled up on Oddle. \"You are the best bed,\" said Cat. Purr. This time, Oddle did not flump.",
+      "words": [
+        {
+          "t": "Cat",
+          "k": "cat",
+          "s": 310,
+          "e": 640
+        },
+        {
+          "t": "curled",
+          "k": "curled",
+          "s": 640,
+          "e": 940
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 940,
+          "e": 1110
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 1110,
+          "e": 1220
+        },
+        {
+          "t": "Oddle.",
+          "k": "oddle",
+          "s": 1220,
+          "e": 1560
+        },
+        {
+          "t": "\"You",
+          "k": "you",
+          "s": 2880,
+          "e": 3070
+        },
+        {
+          "t": "are",
+          "k": "are",
+          "s": 3070,
+          "e": 3130
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3130,
+          "e": 3220
+        },
+        {
+          "t": "best",
+          "k": "best",
+          "s": 3220,
+          "e": 3560
+        },
+        {
+          "t": "bed,\"",
+          "k": "bed",
+          "s": 3560,
+          "e": 3920
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 4100,
+          "e": 4320
+        },
+        {
+          "t": "Cat.",
+          "k": "cat",
+          "s": 4320,
+          "e": 4690
+        },
+        {
+          "t": "Purr.",
+          "k": "purr",
+          "s": 5170,
+          "e": 5310
+        },
+        {
+          "t": "This",
+          "k": "this",
+          "s": 6460,
+          "e": 6660
+        },
+        {
+          "t": "time,",
+          "k": "time",
+          "s": 6660,
+          "e": 6950
+        },
+        {
+          "t": "Oddle",
+          "k": "oddle",
+          "s": 6950,
+          "e": 7260
+        },
+        {
+          "t": "did",
+          "k": "did",
+          "s": 7260,
+          "e": 7430
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 7430,
+          "e": 7610
+        },
+        {
+          "t": "flump.",
+          "k": "flump",
+          "s": 7610,
+          "e": 8200
+        }
+      ]
+    }
+  ]
+}

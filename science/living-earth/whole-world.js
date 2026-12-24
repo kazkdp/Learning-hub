@@ -31,6 +31,6 @@
     if(Climate.places.includes(k))return bg(Climate.habitats[Climate.places.indexOf(k)][0]);
     return ClueGame.draw(name);
   }
-  Field.games.push({stage:63,id:'whole-world',name:'What is it? The whole world',icon:'earth-cut',
+  Field.games.push({stage:63,needs:[46,50,54,56,57],id:'whole-world',name:'What is it? The whole world',icon:'earth-cut',
     start:()=>ClueGame.start(rows,draw)});
 })();

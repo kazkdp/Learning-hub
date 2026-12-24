@@ -1,0 +1,623 @@
+{
+  "id": "wheels",
+  "title": "Wheels",
+  "band": "eyfs",
+  "pageCount": 12,
+  "topic": "The real world",
+  "cloth": "blue",
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    {
+      "page": 1,
+      "image": "art/p01.webp",
+      "layout": "right",
+      "audio": "audio/p01.mp3",
+      "text": "My bus has little wheels.",
+      "words": [
+        {
+          "t": "My",
+          "k": "my",
+          "s": 680,
+          "e": 910
+        },
+        {
+          "t": "bus",
+          "k": "bus",
+          "s": 910,
+          "e": 1240
+        },
+        {
+          "t": "has",
+          "k": "has",
+          "s": 1240,
+          "e": 1460
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 1460,
+          "e": 1780
+        },
+        {
+          "t": "wheels.",
+          "k": "wheels",
+          "s": 1780,
+          "e": 2360
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "image": "art/p02.webp",
+      "layout": "left",
+      "audio": "audio/p02.mp3",
+      "text": "Here comes a big bus. Big wheels!",
+      "words": [
+        {
+          "t": "Here",
+          "k": "here",
+          "s": 230,
+          "e": 360
+        },
+        {
+          "t": "comes",
+          "k": "comes",
+          "s": 360,
+          "e": 610
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 610,
+          "e": 670
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 670,
+          "e": 900
+        },
+        {
+          "t": "bus.",
+          "k": "bus",
+          "s": 900,
+          "e": 1410
+        },
+        {
+          "t": "Big",
+          "k": "big",
+          "s": 1700,
+          "e": 1910
+        },
+        {
+          "t": "wheels!",
+          "k": "wheels",
+          "s": 1910,
+          "e": 2550
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "image": "art/p03.webp",
+      "layout": "inset-right",
+      "audio": "audio/p03.mp3",
+      "text": "On we get. Me and my bus.",
+      "words": [
+        {
+          "t": "On",
+          "k": "on",
+          "s": 180,
+          "e": 390
+        },
+        {
+          "t": "we",
+          "k": "we",
+          "s": 390,
+          "e": 590
+        },
+        {
+          "t": "get.",
+          "k": "get",
+          "s": 590,
+          "e": 1070
+        },
+        {
+          "t": "Me",
+          "k": "me",
+          "s": 1310,
+          "e": 1460
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 1460,
+          "e": 1560
+        },
+        {
+          "t": "my",
+          "k": "my",
+          "s": 1560,
+          "e": 1710
+        },
+        {
+          "t": "bus.",
+          "k": "bus",
+          "s": 1710,
+          "e": 2270
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "image": "art/p04.webp",
+      "layout": "sky",
+      "audio": "audio/p04.mp3",
+      "text": "The big bus goes slowly. Round and round.",
+      "words": [
+        {
+          "t": "The",
+          "k": "the",
+          "s": 0,
+          "e": 200
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 200,
+          "e": 410
+        },
+        {
+          "t": "bus",
+          "k": "bus",
+          "s": 410,
+          "e": 800
+        },
+        {
+          "t": "goes",
+          "k": "goes",
+          "s": 800,
+          "e": 1030
+        },
+        {
+          "t": "slowly.",
+          "k": "slowly",
+          "s": 1030,
+          "e": 1650
+        },
+        {
+          "t": "Round",
+          "k": "round",
+          "s": 1920,
+          "e": 2350
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 2350,
+          "e": 2500
+        },
+        {
+          "t": "round.",
+          "k": "round",
+          "s": 2500,
+          "e": 3160
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "image": "art/p05.webp",
+      "layout": "left",
+      "audio": "audio/p05.mp3",
+      "text": "Now it goes fast. Round and round and round!",
+      "words": [
+        {
+          "t": "Now",
+          "k": "now",
+          "s": 250,
+          "e": 440
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 440,
+          "e": 560
+        },
+        {
+          "t": "goes",
+          "k": "goes",
+          "s": 560,
+          "e": 870
+        },
+        {
+          "t": "fast.",
+          "k": "fast",
+          "s": 870,
+          "e": 1380
+        },
+        {
+          "t": "Round",
+          "k": "round",
+          "s": 1730,
+          "e": 2010
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 2010,
+          "e": 2140
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 2140,
+          "e": 2410
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 2410,
+          "e": 2550
+        },
+        {
+          "t": "round!",
+          "k": "round",
+          "s": 2550,
+          "e": 3020
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "image": "art/p06.webp",
+      "layout": "right",
+      "audio": "audio/p06.mp3",
+      "text": "The big bus stops. Off we get.",
+      "words": [
+        {
+          "t": "The",
+          "k": "the",
+          "s": 0,
+          "e": 100
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 100,
+          "e": 290
+        },
+        {
+          "t": "bus",
+          "k": "bus",
+          "s": 290,
+          "e": 570
+        },
+        {
+          "t": "stops.",
+          "k": "stops",
+          "s": 570,
+          "e": 1160
+        },
+        {
+          "t": "Off",
+          "k": "off",
+          "s": 1470,
+          "e": 1720
+        },
+        {
+          "t": "we",
+          "k": "we",
+          "s": 1720,
+          "e": 1860
+        },
+        {
+          "t": "get.",
+          "k": "get",
+          "s": 1860,
+          "e": 2480
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "image": "art/p07.webp",
+      "layout": "inset",
+      "audio": "audio/p07.mp3",
+      "text": "At home, I give my bus a push.",
+      "words": [
+        {
+          "t": "At",
+          "k": "at",
+          "s": 0,
+          "e": 150
+        },
+        {
+          "t": "home,",
+          "k": "home",
+          "s": 150,
+          "e": 540
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 620,
+          "e": 700
+        },
+        {
+          "t": "give",
+          "k": "give",
+          "s": 700,
+          "e": 870
+        },
+        {
+          "t": "my",
+          "k": "my",
+          "s": 870,
+          "e": 1020
+        },
+        {
+          "t": "bus",
+          "k": "bus",
+          "s": 1020,
+          "e": 1270
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1270,
+          "e": 1300
+        },
+        {
+          "t": "push.",
+          "k": "push",
+          "s": 1300,
+          "e": 1760
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "image": "art/p08.webp",
+      "layout": "left",
+      "audio": "audio/p08.mp3",
+      "text": "Over the rug. Slowly, slowly.",
+      "words": [
+        {
+          "t": "Over",
+          "k": "over",
+          "s": 0,
+          "e": 270
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 270,
+          "e": 390
+        },
+        {
+          "t": "rug.",
+          "k": "rug",
+          "s": 390,
+          "e": 690
+        },
+        {
+          "t": "Slowly,",
+          "k": "slowly",
+          "s": 1570,
+          "e": 2190
+        },
+        {
+          "t": "slowly.",
+          "k": "slowly",
+          "s": 2340,
+          "e": 2920
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "image": "art/p09.webp",
+      "layout": "right",
+      "audio": "audio/p09.mp3",
+      "text": "Onto the smooth floor. Fast, fast, fast!",
+      "words": [
+        {
+          "t": "Onto",
+          "k": "onto",
+          "s": 250,
+          "e": 570
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 570,
+          "e": 660
+        },
+        {
+          "t": "smooth",
+          "k": "smooth",
+          "s": 660,
+          "e": 1010
+        },
+        {
+          "t": "floor.",
+          "k": "floor",
+          "s": 1010,
+          "e": 1490
+        },
+        {
+          "t": "Fast,",
+          "k": "fast",
+          "s": 1940,
+          "e": 2660
+        },
+        {
+          "t": "fast,",
+          "k": "fast",
+          "s": 2660,
+          "e": 3340
+        },
+        {
+          "t": "fast!",
+          "k": "fast",
+          "s": 3340,
+          "e": 4000
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "image": "art/p10.webp",
+      "layout": "inset-right",
+      "audio": "audio/p10.mp3",
+      "text": "Bump! My bus tips over.",
+      "words": [
+        {
+          "t": "Bump!",
+          "k": "bump",
+          "s": 0,
+          "e": 330
+        },
+        {
+          "t": "My",
+          "k": "my",
+          "s": 570,
+          "e": 710
+        },
+        {
+          "t": "bus",
+          "k": "bus",
+          "s": 710,
+          "e": 970
+        },
+        {
+          "t": "tips",
+          "k": "tips",
+          "s": 970,
+          "e": 1260
+        },
+        {
+          "t": "over.",
+          "k": "over",
+          "s": 1260,
+          "e": 1640
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "image": "art/p11.webp",
+      "layout": "inset",
+      "audio": "audio/p11.mp3",
+      "text": "My bus has stopped. But one little wheel is still going.",
+      "words": [
+        {
+          "t": "My",
+          "k": "my",
+          "s": 650,
+          "e": 840
+        },
+        {
+          "t": "bus",
+          "k": "bus",
+          "s": 840,
+          "e": 1090
+        },
+        {
+          "t": "has",
+          "k": "has",
+          "s": 1090,
+          "e": 1180
+        },
+        {
+          "t": "stopped.",
+          "k": "stopped",
+          "s": 1180,
+          "e": 1670
+        },
+        {
+          "t": "But",
+          "k": "but",
+          "s": 2580,
+          "e": 2760
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 2760,
+          "e": 2990
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 2990,
+          "e": 3280
+        },
+        {
+          "t": "wheel",
+          "k": "wheel",
+          "s": 3280,
+          "e": 3590
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 3590,
+          "e": 3700
+        },
+        {
+          "t": "still",
+          "k": "still",
+          "s": 3700,
+          "e": 3990
+        },
+        {
+          "t": "going.",
+          "k": "going",
+          "s": 3990,
+          "e": 4640
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "image": "art/p12.webp",
+      "layout": "right",
+      "audio": "audio/p12.mp3",
+      "text": "Round and round and round.",
+      "words": [
+        {
+          "t": "Round",
+          "k": "round",
+          "s": 690,
+          "e": 1090
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 1090,
+          "e": 1250
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 1250,
+          "e": 1570
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 1570,
+          "e": 1710
+        },
+        {
+          "t": "round.",
+          "k": "round",
+          "s": 1710,
+          "e": 2360
+        }
+      ]
+    }
+  ]
+}

@@ -77,6 +77,6 @@ const ClueGame=(()=>{
     }
     deal();return q;
   }
-  Field.games.push({stage:41,id:'clues',name:'What is it?',icon:'ice',start});
+  Field.games.push({stage:41,needs:[14,15,28,30,31,33],id:'clues',name:'What is it?',icon:'ice',start});
   return {start,draw};
 })();

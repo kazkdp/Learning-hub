@@ -1,0 +1,108 @@
+{
+  "id": "wheels",
+  "title": "Wheels",
+  "band": "eyfs",
+  "topic": "The real world",
+  "cloth": "blue",
+  "coverPage": 4,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "My bus has little wheels.",
+    "Here comes a big bus. Big wheels!",
+    "On we get. Me and my bus.",
+    "The big bus goes slowly. Round and round.",
+    "Now it goes fast. Round and round and round!",
+    "The big bus stops. Off we get.",
+    "At home, I give my bus a push.",
+    "Over the rug. Slowly, slowly.",
+    "Onto the smooth floor. Fast, fast, fast!",
+    "Bump! My bus tips over.",
+    "My bus has stopped. But one little wheel is still going.",
+    "Round and round and round."
+  ],
+  "layouts": [
+    "right",
+    "left",
+    "inset-right",
+    "sky",
+    "left",
+    "right",
+    "inset",
+    "left",
+    "right",
+    "inset-right",
+    "inset",
+    "right"
+  ],
+  "talk": {
+    "order": [
+      2,
+      7,
+      10
+    ],
+    "questions": [
+      {
+        "ask": "Where did my bus go slowly at home?",
+        "right": 8,
+        "wrong": [
+          9,
+          10
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "slowly": {
+      "phonics": [
+        "slow",
+        "ly"
+      ]
+    },
+    "fast": {
+      "phonics": [
+        "f",
+        "a",
+        "s",
+        "t"
+      ]
+    },
+    "give": {
+      "phonics": [
+        "g",
+        "i",
+        "ve"
+      ]
+    },
+    "smooth": {
+      "phonics": [
+        "s",
+        "m",
+        "oo",
+        "th"
+      ]
+    },
+    "tips": {
+      "phonics": [
+        "t",
+        "i",
+        "p",
+        "s"
+      ]
+    }
+  },
+  "look": "Soft watercolour and pencil on cream. A small child with brown skin, short black curls, a mustard jumper and teal trousers, with Mum in a plum cardigan. A palm-sized red double-decker toy bus with black wheels and yellow hubs. The full-sized British double-decker is blue. No text or numbers.",
+  "pictures": {
+    "p01": "Close view of the child holding the little red bus on one palm by a bus stop.",
+    "p02": "Low view of the big blue bus arriving, its large black front wheel close. Mum and child wait safely back on the pavement.",
+    "p03": "Mum and child stepping aboard the stationary blue bus with the toy held securely.",
+    "p04": "Blue bus moving slowly away from the stop, child and Mum seated together visible through the lower window. Plain top third for cover.",
+    "p05": "Same bus along an open road, wheels spinning, hedges streaking softly past.",
+    "p06": "Mum and child stepping onto the pavement with the toy at their home stop.",
+    "p07": "Child kneeling at home, hand giving the toy a push at the edge of a short thick green rug beside a bare wooden floor.",
+    "p08": "Close view of the red toy wheels nestled in thick green rug pile as the bus rolls down a slight slope towards the floor.",
+    "p09": "Low view of the toy rolling quickly across smooth wood, rug behind, little wooden block ahead.",
+    "p10": "Toy tipped upside down against the block on bare wood.",
+    "p11": "Child lying on tummy watching one yellow hub spin on the tipped bus.",
+    "p12": "Extreme close-up of the same spinning wheel, soft arcs of movement, hub just off centre, edges cream."
+  }
+}

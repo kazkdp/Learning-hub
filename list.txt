@@ -39,6 +39,7 @@ Writing | Sentences | Sentence Studio | writing/sentence-studio.html | 🧱
 Writing | Adjectives | Describing Studio | writing/describing-studio.html | 🎨
 
 Science | Space | Solar System Explorer | science/planets.html | 🪐
+Science | Nature | Living Things | science/living-things.html | 🌱
 Science | Nature | Living Things & Habitats | science/habitats.html | 🌿
 Science | Body | My Body | science/human-body.html | 🧍
 Science | Earth | Living Earth | science/living-earth.html | 🌍

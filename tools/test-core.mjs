@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -3122,4 +3125,33 @@ test('My Body route: a game waits for what the other chapters teach, unless he i
   const mix = { outside: bodyChapters.outside, body: { STAGES: [{ id: 'who', band: 'eyfs', after: ['outside/face'], ...step }] } };
   assert.equal(BodyRoute.isBlocked(mix, {}, mix.body.STAGES[0], 0), true);
   assert.equal(BodyRoute.isBlocked(mix, { [bodyKey('outside')]: { data: { sid: 'sides', level: 3 } } }, mix.body.STAGES[0], 0), false);
+});
+
+test('The route: a topic chosen ahead of the others opens for the year it was chosen in', () => {
+  const settings = { [BodyRoute.SETTING]: { topic: 'bones', topicYear: BodyRoute.YEARS.indexOf('y3') } };
+  assert.equal(BodyRoute.openStages(bodyChapters, settings, 'bones'), 2);
+  assert.equal(BodyRoute.openStages(bodyChapters, { [BodyRoute.SETTING]: { topic: 'breathing', topicYear: 2 } }, 'breathing'), 1, 'and not for later years');
+});
+
+test('Living Earth: nine topics on one route reach all 63 lessons, in school-year order', () => {
+  const dir = fileURLToPath(new URL('../science/living-earth', import.meta.url)), chapters = {};
+  const Topics = { add(id, topic) { chapters[id] = topic; } };
+  for (const f of fs.readdirSync(dir).filter((f) => /^ch-.*\.js$/.test(f))) new Function('Topics', fs.readFileSync(path.join(dir, f), 'utf8'))(Topics);
+  const order = JSON.parse(fs.readFileSync(path.join(dir, 'topics.js'), 'utf8').match(/order: (\[[^\]]*\])/)[1].replace(/'/g, '"'));
+  assert.deepEqual([...order].sort(), Object.keys(chapters).sort());
+  const numbers = Object.values(chapters).flatMap((c) => c.STAGES.map((s) => s.n)).sort((a, b) => a - b);
+  assert.deepEqual(numbers, Array.from({ length: 63 }, (_, i) => i + 1), 'every lesson number once');
+
+  const route = require('../kit/route.js').create({ app: 'science/living-earth.html', order, parked: 'y7' });
+  const settings = {}, years = [], seen = new Set();
+  for (let go; (go = route.next(chapters, settings)) && !go.finished;) {
+    const all = chapters[go.ch].STAGES, mine = settings[route.SETTING] || {};
+    if (mine.last !== go.ch) settings[route.SETTING] = { last: go.ch, from: go.stage };
+    const n = route.openStages(chapters, settings, go.ch);
+    assert.ok(n > go.stage, go.ch + ' opens something new');
+    all.slice(go.stage, n).forEach((s) => { years.push(route.yearOf(s)); seen.add(s.id); });
+    settings[route.keyOf(go.ch)] = { data: route.fromLadder(all, n, { sid: all[n - 1].id, level: n, expert: true }, 0, bodyDay) };
+  }
+  assert.equal(seen.size, 63);
+  assert.deepEqual(years, [...years].sort((a, b) => a - b), 'never a harder year before an easier one');
 });

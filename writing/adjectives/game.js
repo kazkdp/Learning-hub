@@ -88,7 +88,7 @@
     pickVoice();
     try { window.speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch (e) {}
   }
-  const voiceOn = () => setting('readAloud') !== false;
+  const voiceOn = () => setting('voice') !== false;
   const soundsOn = () => setting('sounds') !== false;
   const W = window.DescribingWords;   // what is said out loud (words.js)
   let talkGen = 0;
@@ -2270,7 +2270,7 @@
     $('expertBtn').addEventListener('click', () => { hide('expertCard'); nextPuzzle(); });
     $('soundBtn').addEventListener('click', () => {
       const on = !(voiceOn() || soundsOn());
-      setting('readAloud', on);
+      setting('voice', on);
       setting('sounds', on);
       if (!on) stopTalk();
       updateSoundBtn();
@@ -2303,7 +2303,7 @@
       showNewKind(ladder.stage, 'again');
     });
     $('gpVoice').addEventListener('click', () => {
-      setting('readAloud', !voiceOn());
+      setting('voice', !voiceOn());
       if (!voiceOn()) stopTalk();
       renderGrownups();
       updateSoundBtn();

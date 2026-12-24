@@ -43,11 +43,11 @@ const Field = (() => {
     lessons[stage].deal?.(q,counts);
     return q;
   }
+  // A game opens once its own lesson, and any others that it asks about (needs), are passed.
   function offers(el,ladder,open,rotate=false) {
     const unlocked = games.filter(g => {
       if (rotate && g.id==='dress') return false; // Already in the lessons.
-      const m = ladder.state.mem[ladder.id(g.stage)];
-      return m?.passedAt || m?.placedAt;
+      return Topics.passed([g.stage,...g.needs||[]]);
     });
     if (!unlocked.length) return;
     if (rotate) {
