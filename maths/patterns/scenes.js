@@ -141,7 +141,14 @@
       cells += `<${tag} class="${cls}" data-id="${c.id}"${attrs(c)}${act}>${inner}</${tag}>`;
     });
     let over = '';
-    if (sc.qRow != null && !done(V)) cells += '<span class="row-gap" data-id="row"></span>';
+    if (sc.kind === 'tile') {
+      cells += '<span class="binding left"></span><span class="binding right"></span>';
+      // Separate the horizontal strips without covering the tappable cells.
+      for (let i = 0; i < h; i++) {
+        cells += `<span class="paper-row" aria-hidden="true" style="--row:${i}"></span>`;
+      }
+    }
+    if (sc.qRow != null && !done(V)) cells += '<span class="row-gap" data-id="row" aria-hidden="true">?</span>';
     const motif = sc.unitBox && (V.vis.has('motif') || (V.lit && sc.kind === 'tile' && !pz.noLight) || (sc.corner && V.lit));
     if (motif) {
       const [mw, mh] = sc.unitBox;
@@ -150,7 +157,7 @@
       for (let y = mh; y < h; y += mh) over += `<line x1="0" y1="${y}" x2="${w}" y2="${y}"/>`;
       over += '</svg>';
     }
-    return `<div class="gridw gk-${sc.kind}" style="--w:${w};--h:${h}"><div class="grid">${cells}${over}</div></div>`;
+    return `<div class="gridw gk-${sc.kind}${sc.qRow != null ? ' whole-row' : ''}" style="--w:${w};--h:${h}"><div class="grid">${cells}${over}</div></div>`;
   }
 
   /* ---------- growing blocks ---------- */
@@ -166,11 +173,24 @@
     nb.forEach((b, i) => {
       const x = b[0] * 10, y = (rows - 1 - b[1]) * 10, isNew = fresh.has(blocks[i].join(','));
       s += `<g class="blk${isNew ? ' nb' : ''}" transform="translate(${x + .4} ${y + .2})">
-        <rect y=".8" width="9.2" height="9" rx="1" fill="#af8962"/>
-        <rect width="9.2" height="9" rx="1" fill="${isNew ? '#f29573' : opts.highlight ? '#58836b' : face}" stroke="#fff7df" stroke-width=".35"/></g>`;
+        <rect y=".8" width="9.2" height="9" rx=".55" fill="#af8962"/>
+        <rect width="9.2" height="9" rx=".55" fill="${isNew ? '#f29573' : opts.highlight ? '#58836b' : face}" stroke="#fff7df" stroke-width=".35"/>
+        <path d="M.3 1.2H9" stroke="#fff5d3" stroke-opacity=".44" stroke-width=".22"/>
+        <path d="M7.9 .3L9 1.3V8.6H7.9Z" fill="#66341f" opacity=".16"/></g>`;
     });
     return s + '</svg>';
   }
+  function tower(height) {
+    const fold = '<span class="fold-block"><i class="face"></i><i class="crease"></i></span>';
+    return `<span class="stack" aria-hidden="true">${fold.repeat(height)}</span>`;
+  }
+
+  function direction(down) {
+    const samples = [3, 2, 1].map(n => `<span>${'<i></i>'.repeat(n)}</span>`).join('');
+    return `<div class="direction${down ? '' : ' rising'}" aria-hidden="true">${samples}
+      <svg viewBox="0 0 122 68"><path d="M8 6Q72 5 108 53M108 34L109 55L88 54" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+  }
+
   function figsScene(pz, V) {
     const sc = pz.scene, figs = sc.figs;
     const dims = figs.map(f => { const nb = norm(f.blocks); return [Math.max(...nb.map(b => b[0])) + 1, Math.max(...nb.map(b => b[1])) + 1]; });
@@ -185,7 +205,7 @@
       vars += `;--uhn:calc((74cqh - 80px) / ${figRows + sc.build.h});--uwn:calc((94cqw - ${slots - 1} * min(6cqw, 48px)) / ${Math.max(figCols, sc.build.w, 3)})`;
     }
     const showNew = V.vis.has('add') || (V.lit && !sc.order);
-    let h = `<div class="figs${sc.table ? ' has-table' : ''}${sc.build ? ' has-build' : ''}" style="${vars}"><div class="fig-row">`;
+    let h = `<div class="figs${sc.order ? ' towers' : ''}${sc.table ? ' has-table' : ''}${sc.build ? ' has-build' : ''}" style="${vars};--slots:${slots};--high:${maxRows}"><div class="fig-row">`;
     figs.forEach((f, i) => {
       const id = f.id || `f${i}`;
       let fresh = [];
@@ -198,8 +218,10 @@
       if (f.q && !done(V)) {
         const [cw, ch] = dims[i];
         inner = `<span class="fig-q" style="width:calc(var(--u) * ${Math.max(cw, 1.4)});height:calc(var(--u) * ${Math.max(ch, 1.4)})"><span class="qm">?</span></span>`;
-      } else inner = blocksSvg(f.blocks, f.col || 'orange', { fresh, highlight: showNew });
+      } else if (sc.order) inner = tower(f.blocks.length);
+      else inner = blocksSvg(f.blocks, f.col || 'orange', { fresh, highlight: showNew });
       const order = V.order.indexOf(id);
+      if (order >= 0 && order === V.order.length - 1) cls += ' newest';
       const badge = order >= 0 ? `<span class="order-n">${order + 1}</span>` : '';
       const count = V.vis.has('count') || (V.lit && !sc.order && sc.table === undefined) ? `<span class="fig-count">${f.blocks.length}</span>` : '';
       h += `<${tag} class="${cls}" data-id="${id}"${live ? ` type="button" data-act="cell" aria-label="Tower of ${f.blocks.length}"` : ''}>${inner}${badge}` +
@@ -307,7 +329,7 @@
   function option(o, choices = [o]) {
     if (o.tok) return pc(o.tok);
     if (o.mini) return mini(o.mini);
-    if (o.row) return `<span class="mini tiles">${o.row.map(t => `<span class="mc">${pc(t)}</span>`).join('')}</span>`;
+    if (o.row) return `<span class="mini tiles" style="--length:${o.row.length}">${o.row.map(t => `<span class="mc">${pc(t)}</span>`).join('')}</span>`;
     if (o.block) return `<span class="mini quad">${o.block.map(t => `<span class="mc">${pc(t)}</span>`).join('')}</span>`;
     if (o.fig) {
       // All the answers use the same unit, so an extra block makes a taller tower.
@@ -337,5 +359,5 @@
     }
   }
 
-  window.PScenes = { render, option, optionKind, blocksSvg, picSvg, mini };
+  window.PScenes = { direction, render, option, optionKind, blocksSvg, picSvg, mini };
 })();

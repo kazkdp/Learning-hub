@@ -247,6 +247,7 @@
       }
       return h;
     }
+    if (PZ.mech === 'order') return SC.direction(PZ.prompt.includes('tallest to'));
     if (PZ.mech === 'select' && !(V.solved || V.revealed)) {
       return `<div class="tools"><button type="button" class="tool" data-act="clear"${lock}${V.sel.size ? '' : ' disabled'}>${A.icon('undo', 22)}Clear</button>` +
         `<button type="button" class="tool check" data-act="check"${lock}${V.sel.size ? '' : ' disabled'}>${A.icon('check', 22, 'currentColor', 3)}Check</button></div>`;
