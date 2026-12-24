@@ -1,36 +1,82 @@
 # Living Things lesson plan
 
-**Planning draft     /     England     /     EYFS to Key Stage 3**
+**England · Reception to Year 9 · Planning only**
 
-**Reception to Year 9**
+A child turns over a leaf, opens a window into the soil and watches a robin grip a branch. Every investigation ends with something the child can see. An optional **My Nature Journal** can keep a copy for later. By Year 6 they can use the same book to compare fossils, test a classification or explain why an inherited feature became more common.
 
-Build through Year 6 only. Stages 01–84 form the first build. The 45 stages for Years 7–9 are planned for later. The primary course has its own ending.
+Living Things is a separate Hub programme. Follow [My Body’s programme model](#one-programme-with-eight-chapters) from the first sample. Use original places, specimens and paper mechanisms. The only choice on the child’s front page is **Carry on**.
 
-One route for autistic learners connects a first look at a leaf to cells, ecosystems and evolution. Each year includes an enquiry and two optional activities.
+**Next teaching material to review** · [The full First look script for 01–03](SCRIPT.md). The [earlier review](REVIEW.md) records the proposals that led to this revision. This plan and the new script supersede its counts, groupings and production suggestions. No build or artwork is commissioned here.
 
-| Section | What to find | Stages | Pages |
+| Year | Teaching focus | References including inserts | Stages | Scope |
+| --- | --- | --- | ---: | --- |
+| Reception | First observations, drawing and change | 01–06 | 6 | Primary |
+| Year 1 | Names, visible structures, groups and diets | 07–18 including 11b and 15b | 14 | Primary |
+| Year 2 | Living things, local and wider habitats, food and growth | 19–33b including 25b and 27b–27e | 21 | Primary |
+| Year 3 | Plant functions, decay and animal bodies | 34–45 including 42b | 13 | Primary |
+| Year 4 | Grouping, keys, habitat change and food chains | 46–57 including 47b | 13 | Primary |
+| Year 5 | Life cycles, reproduction and investigations | 58–69 | 12 | Primary |
+| Year 6 | Classification, inheritance and evolution | 70–84 including 83b | 16 | Primary |
+| Year 7 | Cells, leaves and photosynthesis | 85–99 | 15 | Future plan only |
+| Year 8 | Reproduction, respiration and food webs | 100–114 | 15 | Future plan only |
+| Year 9 | Genetics, selection and biodiversity | 115–129 | 15 | Future plan only |
+
+**Eventual build limit** · 95 stages through Year 6. Another 45 are curriculum notes for KS3. Keep the original numbers for review. Each lettered insertion is a full stage immediately following its base number in the planning sequence. For example, 27b–27e are four separate lessons. Numbers never determine saved progress or appear to the child.
+
+Each year has an enquiry, two optional activities and three practice steps per lesson. Use the [chapter table](#one-programme-with-eight-chapters) for play order, the [primary crosswalk](#from-reception-to-year-6) for curriculum coverage and the [enquiry records](#a-fair-comparison-in-year-3) for worked data. The Year 7–9 split is our proposed sequence within England’s key stage.
+
+## My Nature Journal
+
+First design the complete lesson with the journal off. The book can hold copies of what the child actually looked at. The first page can be a bird, even if the child never opens the plant lesson. It is never a map, a row of grey spaces or a test the child must finish.
+
+### One short visit
+
+1. **See the job.** Show the object and a small finished example. In the first lesson a leaf print and a flower print sit together. A child can see what finishing means.
+2. **Have a go.** Ollie gives one short model. The child performs the same action without a score. Let the child examine a detail, change one thing and see the result before asking them to recognise it elsewhere.
+3. **Check the idea.** Give a fresh, still problem. Keep the action familiar. Supply the same way to inspect every candidate. No helpful twitch, bright edge, sound or empty silhouette on the answer.
+4. **Finish the job.** The prints sit together, three animal portraits are visible or the bird is complete. The result lives in the lesson. A supported outcome is just as welcome. Only an eligible first answer counts as assessment.
+5. **Offer a copy if enabled.** At a natural pause the journal may take a copy of an observation the child chose to inspect. Show it in the book once, with an immediate way back. Never ask for a second answer. The normal end card comes on time, even if a job is unfinished.
+
+### The journal must come off cleanly
+
+This is a release condition. A grown-up can turn the book off in the programme’s existing adult settings. The whole journal feature must also be removable from the application. Test both cases. No child-facing preference screen.
+
+| Belongs to the lesson in every version | Belongs only to the optional journal |
+| --- | --- |
+| Specimens, viewing tools, picture pieces, in-lesson drawing, job goal and finished result | Book cover, page layout, copies, favourites and read-only browsing |
+| Chapter ladder, demonstrations, examples met, practice history, partial job, support and reviews | A separate optional record of selected, already revealed observations |
+| Ordinary transitions, exit, Carry on, adult controls and reporting | A brief page view at an existing break when enabled |
+
+After the lesson has committed its own state, it can offer a copy of the observation to the book. Nothing waits for a response. The journal never chooses a question, advances a stage, writes a chapter save or supplies an image needed by a lesson. Any later comparison has its own source records and a fresh example for a learner starting here.
+
+With the setting off, the feature absent, storage full or a page unreadable, finish in the lesson with the same words, timing, controls and next action. Suppress all book UI, prompts, loading and writes. Use no empty placeholder. Switching off preserves existing pages without changing the learner’s progress. Re-enabling shows available past pages only. Removing the feature or deleting its separate data requires no ladder migration. Keep page data outside the required programme and chapter records, subject to the same Hub privacy, testing and deletion rules.
+
+### How the pages grow
+
+| Band | What the child does | A finished page | What a revisit adds |
 | --- | --- | --- | --- |
-| Teaching guide | Access, examples and when to use a map | — | 2–5 |
-| Reception | Observing plants, animals and change | 01–06 | 6–8 |
-| Year 1 | Naming, comparing and grouping | 07–18 | 9–13 |
-| Year 2 | Life, needs, habitats, food and growth | 19–33 | 14–19 |
-| Year 3 | Plant functions and animal bodies | 34–45 | 20–24 |
-| Year 4 | Keys, habitat changes and food chains | 46–57 | 25–29 |
-| Year 5 | Life cycles and reproduction | 58–69 | 30–34 |
-| Year 6 | Classification, inheritance and evolution | 70–84 | 35–40 |
-| Build scope | Chapters and first three lessons | — | 41–43 |
-| Year 7 plan | Cells, leaves and photosynthesis | 85–99 | 44–49 |
-| Year 8 plan | Reproduction, respiration and food webs | 100–114 | 50–55 |
-| Year 9 plan | Genetics, selection and biodiversity | 115–129 | 56–61 |
-| Enquiry records | Primary evidence and wider habitats | — | 62–66 |
-| Reference | Curriculum, assessment and sources | — | 67–73 |
+| Reception | Turn a fallen leaf, open a viewing flap, fit bird parts | Two plant prints, three animal portraits or a labelled bird drawing | A second example beside a familiar one |
+| Year 1 | Match a tree to dated branches or fit a food record | The same tree in two seasons | Test the feature on a different tree |
+| Year 2 | Lift cover, compare places or link food to its eater | A pictured need and where it was met | Compare a local site with a distant habitat |
+| Year 3 | Trace water or put two trays side by side | A route through a plant or a fair pair | Add the measured result, even if nothing changed |
+| Year 4 | Fold a key, try a specimen or join a chain | One tested path or a chain with directed arrows | Find and repair a branch that fails |
+| Year 5 | Align life cycles or turn a dated record | One similarity and one difference | Put the prediction next to the result |
+| Year 6 | Overlay a fossil or move population counters | A claim with the evidence alongside it | Check whether a second record supports it |
 
-### How to use this plan
+### Page ownership, return and privacy
 
-Start on page 43 for the first three lessons. Each stage includes a demonstration, three practice steps, an example question, a hint, an answer and an optional home activity.
+- Keep one spread per visited stage within that learner’s chapter. Key it by stable chapter and stage IDs. Use a separate journal record indexed by learner, chapter and stage. Keep a compact record of example IDs, side or view, observed details and chosen prepared pieces. Store through the Hub’s approved per-learner save path. No camera, recordings, personal text or separate account. Free marks can stay on paper or on the current screen.
+- Record an observation only after the child requests or accepts its revealed result. Introductory animation, an adult jump, placement, idle time and a shown answer alone create no page. Revisiting the same example updates its view once. For a full spread, offer a comparison or a favourite, without erasing the original automatically.
+- Reopen the current spread quietly at its next relevant observation. Offer a look back at a natural pause inside play or with a grown-up. Past pages are read-only there. Closing returns to the same place. Suppress journal access during an assessed turn and in restricted sessions where a diversion would break Now & Next.
+- Save partial jobs in the chapter’s own activity state, independently of the optional copy and lesson mastery. On return use the chapter ladder for the next teaching turn. Never restore a stale question, score an interrupted gesture or require completion of the previous page. A skipped page leaves no visible hole.
+- Keep chapter visibility consistent everywhere. Hide its pages and review material when hidden or retired. Restore the pages with that chapter. On a confirmed chapter restart, clear that chapter’s partial jobs and records of introduced examples with its teaching state. Keep earned stars and completed observations for looking back, never as evidence for the restarted ladder. A full learner data deletion must include journal data.
+- The Parent Report is the account of learning. Distinguish looked at, copied, answered with support and answered independently on a different example. A complete picture can result from help. An empty book says nothing about ability.
 
-> The proposed KS3 sequence can change after primary playtesting. It adds no work to the first build.
+### Motion that explains the science
 
+Start with still paper. Move one part the child can follow, settle it, then wait. A flap reveals something already there. A date tab represents time passing. A joint turns at its attachment. A data counter represents a recorded individual. Give a tap and a keyboard equivalent for every pull, drag or trace. Replace motion with child-paced before and after views when requested. Every teaching action is available on the first visit and after a mistake.
+
+Teach at most one unfamiliar movement in a stage. The **Do** line is the meaningful job. The sample **Ask** is one check within it. Avoid turning the job into a row of multiple-choice buttons. For optional play, give a visible finish, such as two matching records, three opened windows or one working chain. Stop early freely. Never grade exploration.
 
 ## How a lesson works
 
@@ -40,11 +86,11 @@ A stage teaches one idea. A sitting is a short visit. A child can stay with the 
 
 ### One route through Living Things
 
-Offer one route in school order with progress saved by chapter. The route is on page 42. Year labels guide adults. Keep them off the child’s screen. Start with the lowest useful step for that particular idea. A strong understanding of animals can coexist with a need for concrete help with plants or symbols.
+Offer one route in school order with progress saved by chapter. See [the route and parent controls](#one-programme-with-eight-chapters). Year labels guide adults. Keep them off the child’s screen. Start with the lowest useful step for that particular idea. A strong understanding of animals can coexist with a need for concrete help with plants or symbols.
 
 ### What each lesson page contains
 
-Each group of three stages shares a teaching focus. The three numbered steps within each stage are a progression over many questions. The task, first hint and short response form one example. The response identifies the intended answer. The last line offers an optional activity away from the screen.
+Each group of lessons shares a teaching focus. The three numbered steps within each stage are a progression over many questions. The task, first hint and short response form one example. The response identifies the intended answer. The last line offers an optional activity away from the screen.
 
 ### Show the idea first
 
@@ -102,7 +148,7 @@ First check visibility, vocabulary, movement and processing time. Reoffer the sa
 
 **Visual planning**
 
-The opening is an oak leaf in a courtyard garden. There is no journey from a home map. Living Things has its own settings, viewpoints and landmarks. Ollie, the paper materials and familiar turns provide continuity with the Hub.
+The opening is a close view of a potted nasturtium in a new courtyard garden. An oak branch follows as another example. There is no journey from a home map. Living Things has its own settings, viewpoints and landmarks. Ollie, the paper materials and familiar turns provide continuity with the Hub.
 
 ### When to use a map
 
@@ -184,7 +230,7 @@ Ask “What can you see now?” Return to one detail the child noticed. Compare 
 
 ### Play after 03 and 06
 
-At 03, open a paper viewing window over a bird. The child reveals one detail at a time. At 06, arrange two pictures in a little nature book and turn the page to revisit a favourite. Neither activity has a right order.
+At 03, find a bird detail behind each of three viewing windows to complete one portrait. At 06, place a water marker on each site, then mark one difference. Both games finish on the lesson board and work without the book.
 
 ### Look again another day
 
@@ -199,49 +245,61 @@ A photograph indoors is a full alternative to a walk. Offer a choice of animal w
 
 **Reception     /     Stages 01–03**
 
-Open on one low branch in the courtyard garden. Keep the leaf still. A single large tap is enough for the first turn.
+Open on one potted plant with a large leaf and flower. The first tap brings the flower into focus. Each of these lessons has its own model, finished result and optional journal copy.
 
-### 01  A leaf on the tree  ·  Communication
+### 01  A leaf and a flower  ·  Communication
 
-**Show**   Follow one branch to a large oak leaf. Ollie points. “This is a leaf.” Leave the leaf in view beside a smooth twig.
+**Show**   Start close to a potted nasturtium. Show its leaf, then its flower. “This leaf has veins.” “This flower has petals.” Show them separately before comparing.
 
-1. Tap the leaf beside the twig.
-2. Find a leaf on a bean plant.
-3. Find one on a real mint plant in a photograph.
+**Do**   Place a lens on each, turn a fallen leaf and advance dated bud views. Make one leaf print and one flower print.
 
-**Ask**  “Tap the leaf.”  
-**Hint**  “Look along the little stalk.”  
-**Answer**  “Yes, the leaf.”  
+1. Find the flower from the model, then the leaf.
+2. Separate similar-coloured leaves and flowers from new specimens.
+3. Find the named part in a fresh, untinted view with both present.
 
-**At home**   Point to one leaf through a window or in a book.
+**Ask**  “Find the flower.”
 
-### 02  An animal on the leaf  ·  Communication
+**Hint**  “Look for the petals.”
 
-**Show**   A ladybird walks onto a leaf and stops. Show the legs close up. “This ladybird is an animal.” Introduce a snail separately.
+**Answer**  “Yes. This flower has petals.”
 
-1. Find the ladybird beside a pebble.
-2. Find a still snail beside a leaf.
-3. Pick the animal in a new view of a garden with a bird.
+**At home**   Point to a leaf and a flower in a book. Make a mark for each.
 
-**Ask**  “Which is the animal?”  
-**Hint**  “Look for the little legs on the leaf.”  
-**Answer**  “Yes, the ladybird.”  
+### 02  Animals in the garden  ·  Communication
 
-**At home**   Watch a bird without approaching it. Point to a part it moves.
+**Show**   Preview a viewing flap. A ladybird rests behind a fallen leaf. “A ladybird is an animal.” Show the leaf separately. Later show a snail, earthworm, butterfly, robin, goldfish and rabbit in turn.
 
-### 03  A closer look at a bird  ·  Communication
+**Do**   Lift covers in prepared views, inspect three different animals and bring their portraits together. Use the same action to part grass or open a soil or pond window.
 
-**Show**   A robin folds its wings. Enlarge its beak, then its feet. Model noticing one detail that could go in a drawing.
+1. Find the animal beside a familiar plant part.
+2. Find a named visitor among familiar things, including another animal.
+3. Recognise a different view of an animal without legs among two non-animals.
 
-1. Find the beak on a side view.
-2. Find it on a duck with a broad bill.
-3. Show a pigeon’s beak or feet, one request at a time.
+**Ask**  “Find the animal.”
 
-**Ask**  “Tap the beak.”  
-**Hint**  “Look at the front of the head.”  
-**Answer**  “Yes, the beak.”  
+**Hint**  “Look for the long, ringed body.”
 
-**At home**   Draw a bird from a picture together. Let the child choose a detail to add.
+**Answer**  “Yes. This earthworm is an animal.”
+
+**At home**   Notice an animal in a picture. Point to its outline, draw or describe it.
+
+### 03  Look closely at a bird  ·  Communication
+
+**Show**   Show a robin’s beak picking up a seed. On separate turns unfold its wing and watch its toes close around a twig. Introduce pigeon, mallard, hen and grey heron later.
+
+**Do**   Try the three actions. Fit the matching pieces to a bird drawing and see the complete bird. Offer a mark or a choice of prepared detail.
+
+1. Find a named part on a familiar bird.
+2. Connect the part with an action just observed.
+3. Supply a missing part on a fresh drawing. Check the same idea on an intact bird.
+
+**Ask**  “Show the part that picked up the seed.”
+
+**Hint**  “Look at the front of the head.”
+
+**Answer**  “Yes. The beak picked it up.”
+
+**At home**   Draw one bird detail or choose a piece for a partner to place.
 
 > Look for a detail the child has picked out. A spoken name is welcome and never required.
 
@@ -254,45 +312,57 @@ Use two still pictures with the same viewpoint. Pause on each change. Keep evide
 
 ### 04  A new leaf  ·  Learning
 
-**Show**   Hold two dated pictures of the same bean side by side. A second leaf has opened. Trace the old leaf first, then the new one.
+**Show**   Compare dated views of one courgette with two seed leaves. A single true leaf has unfolded between observations. Keep the camera fixed and identify the older leaves first.
 
-1. Touch the new leaf.
-2. Find the new leaf on a cress seedling.
-3. Pick the later picture of a pea with more leaves, with sides swapped.
+**Do**   Slide between dates, match the old leaves and mark the new one.
 
-**Ask**  “Which leaf is new?”  
-**Hint**  “Look at the first picture again.”  
-**Answer**  “Yes, that one grew.”  
+1. Find the extra leaf beside the earlier view.
+2. Match old leaves on a second plant before identifying a new one.
+3. Use a new dated pair, including an example with no new leaf.
 
-**At home**   Draw a potted plant now. Add a mark for each new leaf another day.
+**Ask**  “Show the leaf that opened since Monday.”
 
-### 05  Changes through the seasons  ·  Flexibility
+**Hint**  “Match the leaves you saw on Monday.”
 
-**Show**   Compare the same garden in spring and autumn. Name the season for each visit. Show new buds opening, then fallen leaves later in the year.
+**Answer**  “Yes. This leaf opened later.”
 
-1. Find the open flowers on one visit.
-2. Find fallen leaves on a different path.
-3. Compare two visits to an orchard for fruit appearing.
+**At home**   Look at the same plant twice. Record no change if appropriate.
 
-**Ask**  “Which visit shows fruit on this tree?”  
-**Hint**  “Look along both branches.”  
-**Answer**  “Yes, there are apples.”  
+### 05  One apple branch through the seasons  ·  Flexibility
 
-**At home**   Keep two dated views of a street tree. Name one change, even a small one.
+**Show**   On one documented branch, follow a flower bud, spring blossom, a small apple and the larger apple in late summer. Use separate dates. Only some flowers set fruit.
+
+**Do**   Turn the date tabs and match the fruit to the same branch on two visits.
+
+1. Find blossom in two visits.
+2. Put the smaller and larger apple in time order.
+3. Use the dates on a new branch to compare spring and late summer.
+
+**Ask**  “When did we see blossom here?”
+
+**Hint**  “Look for open petals on this branch.”
+
+**Answer**  “Yes. It had blossom in spring.”
+
+**At home**   Compare two seasonal pictures of one tree.
 
 ### 06  Our pond and the shore  ·  Flexibility
 
-**Show**   Look closely at floating pond leaves. Open a book at a rocky shore with seaweed and a crab. Point out water in both views.
+**Show**   Show water at both sites. Give a fresh-water sample symbol for this pond and a salty-water symbol for this shore. Read both aloud. Show a pond snail and a shore crab with their own site records.
 
-1. Find water in each.
-2. Find the crab in the shore picture.
-3. Compare a second pond and shore with a familiar feature in a new position.
+**Do**   Place a water marker on each view, then pair each site with its sample. Finish with one similarity and one difference.
 
-**Ask**  “Which picture shows a crab?”  
-**Hint**  “Look for two claws.”  
-**Answer**  “Yes, beside the rock.”  
+1. Find water in both.
+2. Match fresh and salty sample records.
+3. Repeat with new pond and shore views, using the supplied evidence.
 
-**At home**   Use a wildlife book to find one thing seen outdoors and one different thing.
+**Ask**  “Where was the salty water found?”
+
+**Hint**  “Check the sample beside each place.”
+
+**Answer**  “Yes. At this shore.”
+
+**At home**   Find something alike in two places in a book. Never taste water samples.
 
 > A new view can show the same idea. Keep the response the same when the place changes.
 
@@ -321,7 +391,7 @@ Ask the child to match an unfamiliar specimen to a guide entry. Swap the backgro
 
 ### Play after 12 and 18
 
-At 12, put one leaf page beside its tree and reveal the same tree in another season. At 18, open a field notebook and lay a feeding record beside a known animal. Show the source picture as each page opens.
+At 12, put one leaf page beside its tree and reveal the same tree in another season. At 18, lay a feeding record beside a known animal. Show the source picture as each record opens.
 
 ### Look again another day
 
@@ -342,6 +412,8 @@ Use large portraits in flower, then a different specimen in its setting. A plant
 
 **Show**   Show a daisy and a dandelion from flower to leaves. Open one close view at a time. Point out the daisy’s centre and the dandelion’s toothed leaves.
 
+**Do**   Open two flower heads in turn. Match each to a wild plant portrait.
+
 1. Name one from two.
 2. Find a second example among grass.
 3. Identify a daisy, dandelion or buttercup after showing buttercup separately.
@@ -356,11 +428,14 @@ Use large portraits in flower, then a different specimen in its setting. A plant
 
 **Show**   Compare a tulip’s cup with a sunflower’s broad head. Show a rose on a leafy stem next. Give each flower more than one colour across examples.
 
+**Do**   Fit an enlarged bloom to the garden plant it came from.
+
 1. Pick a tulip beside a sunflower.
 2. Find a different tulip in a pot.
 3. Pick out the named flower in a bed of three.
 
-**Ask**  “Which is the tulip?”  
+**Ask**  “Find the tulip.”
+
 **Hint**  “Look for the deep cup.”  
 **Answer**  “Yes, a tulip.”  
 
@@ -369,6 +444,8 @@ Use large portraits in flower, then a different specimen in its setting. A plant
 ### 09  Names of trees  ·  Communication
 
 **Show**   Pair an English oak with a lobed leaf and acorn. Pair a horse chestnut with a fan of leaflets and a conker. Add holly with a close view of its leaves.
+
+**Do**   Slide one leaf portrait next to each tree, then reveal the whole branch.
 
 1. Match a leaf to its tree.
 2. Name a second tree from the leaf.
@@ -393,6 +470,8 @@ Reveal the whole plant, then one part. Keep the same orientation through a compa
 
 **Show**   Open a soil window beside a bean. Trace the branching roots below the soil and the stem that holds the leaves. Keep the soil line visible.
 
+**Do**   Lift the soil cover and trace a continuous path from root to stem.
+
 1. Find the roots.
 2. Find roots on a sunflower in a clear pot.
 3. Choose roots or stem on a third flowering plant shown whole.
@@ -407,25 +486,49 @@ Reveal the whole plant, then one part. Keep the same orientation through a compa
 
 **Show**   Find a flower and leaf on a strawberry plant. Compare with blossom and leaves on an apple tree. Follow the woody stem up the tree and name its trunk.
 
+**Do**   Trace the stem upwards. Fit the corresponding part on the tree.
+
 1. Point to a flower.
 2. Find blossom on a different tree.
 3. Match stem to trunk across a plant and a tree.
 
-**Ask**  “Which part is the trunk?”  
+**Ask**  “Follow the trunk from the ground.”
+
 **Hint**  “Follow the tree up from the ground.”  
 **Answer**  “Yes, the trunk.”  
 
 **At home**   Look at a flowering tree or its picture. Point to a branch and a leaf.
 
+### 11b  Fruit, seeds and parts we eat  ·  Communication
+
+**Show**   Open a tomato to reveal its seeds. Later show a pea pod, a carrot root and a lettuce leaf as separate food examples. Identify the plant part before naming its use.
+
+**Do**   Open a paper fruit and place a seed detail back inside. Match a separate food to its plant.
+
+1. Find the seeds in the tomato.
+2. Find them in another opened fruit.
+3. Show the part we eat on a familiar plant and match its name.
+
+**Ask**  “Find the seeds inside this fruit.”
+
+**Hint**  “Look inside the cut tomato.”
+
+**Answer**  “Yes. Here are its seeds.”
+
+**At home**   Use a food picture to find a root or leaf.
+
 ### 12  Trees through the year  ·  Flexibility
 
 **Show**   Show dated views of one oak losing its leaves and a holly keeping foliage through winter. Say “deciduous” and “evergreen” separately. Evergreens replace leaves too.
+
+**Do**   Turn one tree’s date wheel. Keep the record showing winter leaves.
 
 1. Follow the oak across two dates.
 2. Choose the tree that kept foliage in a new pair.
 3. Name each kind using birch and Scots pine across a year.
 
-**Ask**  “Which tree kept leaves all winter?”  
+**Ask**  “Find the tree that kept leaves all winter.”
+
 **Hint**  “Compare the winter branches.”  
 **Answer**  “Yes, the evergreen.”  
 
@@ -436,7 +539,7 @@ Reveal the whole plant, then one part. Keep the same orientation through a compa
 
 ## Getting to know animals
 
-**Year 1     /     Stages 13–15**
+**Year 1     /     Stages 13–15b**
 
 Show a whole animal and a close view. Give its name before its group. Use evidence about a particular animal when a feature is hidden.
 
@@ -444,11 +547,14 @@ Show a whole animal and a close view. Give its name before its group. Use eviden
 
 **Show**   Introduce a trout’s fins and a robin’s feathers. Give the group names. Show more named pairs separately, including a goldfish and duck in water.
 
+**Do**   Move a viewing window from fin to feathers. Pair each detail with its owner.
+
 1. Pick the named robin.
 2. Find the bird beside a fish in the same pond.
 3. Select the fish or bird from carp, pigeon and an already known animal.
 
-**Ask**  “Which is the bird?”  
+**Ask**  “Find the bird.”
+
 **Hint**  “Look for feathers on the wings.”  
 **Answer**  “Yes, the duck.”  
 
@@ -456,31 +562,56 @@ Show a whole animal and a close view. Give its name before its group. Use eviden
 
 ### 14  Mammals including pets  ·  Communication
 
-**Show**   Show a rabbit feeding its young with milk. Introduce a cat and dog in separate family pictures. Explain that mothers in this group make milk for their young.
+**Show**   Show a rabbit’s fur and a record of a mother feeding her young milk. Introduce a cat and dog in separate family pictures with hair and feeding evidence always visible. Explain that mothers in this group make milk for their young.
+
+**Do**   Place the fur and milk records beside their animal. Check a second family.
 
 1. Find the rabbit.
 2. Choose the mammal beside a bird.
 3. Find a mammal among new views of a cat, trout and duck.
 
-**Ask**  “Which one is a mammal?”  
-**Hint**  “Remember which mother made milk.”  
+**Ask**  “Show me a mammal.”
+
+**Hint**  “Check the fur and milk pictures.”
 **Answer**  “Yes, the cat.”  
 
 **At home**   Find a mammal in a picture book. Show how its young feed.
 
-### 15  Amphibians and reptiles  ·  Communication
+### 15  Amphibians  ·  Communication
 
-**Show**   Show a common frog’s smooth moist skin and a grass snake’s dry scales. Name the groups. Show a smooth newt and a common lizard with skin details enlarged.
+**Show**   Introduce a common frog beside its own pond record. Then show a smooth newt with a close skin view. Name both as amphibians. Show an adult and its early life together.
 
-1. Pick the frog or snake by name.
-2. Choose the scaly reptile from newt and lizard.
-3. Identify the group of a taught animal in another view.
+**Do**   Open two portrait windows and pair each named adult with its own record.
 
-**Ask**  “Which is the reptile?”  
-**Hint**  “Look closely at the skin panels.”  
-**Answer**  “Yes, the lizard.”  
+1. Recognise the common frog.
+2. Find the smooth newt after meeting it.
+3. Name or indicate an amphibian beside a familiar bird in another view.
 
-**At home**   Compare a frog and lizard in a guide. Point to the skin detail.
+**Ask**  “Find the newt.”
+
+**Hint**  “Look at the long tail on this adult.”
+
+**Answer**  “Yes. A newt is an amphibian.”
+
+**At home**   Find a frog and a newt in an illustrated guide.
+
+### 15b  Reptiles  ·  Communication
+
+**Show**   Name a grass snake and then a common lizard. Enlarge their dry scales. Revisit an adult smooth newt from a reliable guide beside the lizard. Avoid classifying unfamiliar species on skin alone.
+
+**Do**   Open matched skin windows and place each teaching portrait beside its group.
+
+1. Find the named snake.
+2. Identify the lizard as a reptile beside the familiar frog.
+3. Compare lizard and newt with visible skin detail and supporting records.
+
+**Ask**  “Show the reptile in this pair.”
+
+**Hint**  “Look for scales on the lizard.”
+
+**Answer**  “Yes. This lizard is a reptile.”
+
+**At home**   Compare a lizard and a newt in a guide.
 
 > Build a bank of named examples. A pond, the ability to fly or a long tail alone cannot tell the group.
 
@@ -495,11 +626,14 @@ Bring familiar animals onto a plain paper background. For diets, show records of
 
 **Show**   Place a goldfish and pet budgie side by side. Trace a fin and a wing. Next compare visible legs, tails or coverings on the animals already named.
 
+**Do**   Overlay the outlines, then mark a part only one animal has.
+
 1. Find a fin.
 2. Show a shared feature of cat and lizard.
 3. Pick the difference shown by a close view of a frog and a robin.
 
-**Ask**  “Which animal has wings?”  
+**Ask**  “Show the animal with wings.”
+
 **Hint**  “Look along the sides of each body.”  
 **Answer**  “Yes, the budgie.”  
 
@@ -509,11 +643,14 @@ Bring familiar animals onto a plain paper background. For diets, show records of
 
 **Show**   Show typical food records for a rabbit and barn owl. Name a herbivore and carnivore. Use icons for foods, with no chase or injury.
 
+**Do**   Open a feeding record. Match the plant food to its eater.
+
 1. Find the grass eater.
 2. Match a cow and a lion to usual foods.
 3. Name the group from new food records for a horse and a heron.
 
-**Ask**  “Which is the herbivore?”  
+**Ask**  “Find the herbivore.”
+
 **Hint**  “Check which foods came from plants.”  
 **Answer**  “Yes, the horse.”  
 
@@ -523,11 +660,14 @@ Bring familiar animals onto a plain paper background. For diets, show records of
 
 **Show**   Show a blackbird’s fruit and worm records. “An omnivore eats plants and animals.” Revisit known single diet groups beside that record.
 
+**Do**   Use two records of usual foods to fill a food strip for one animal.
+
 1. Select the mixed diet.
 2. Identify a badger from berries and worms.
 3. Group a pig, rabbit and owl from their labelled usual foods.
 
-**Ask**  “Which is the omnivore?”  
+**Ask**  “Find the animal that usually eats plants and animals.”
+
 **Hint**  “Look for both kinds of food in one row.”  
 **Answer**  “Yes, the pig.”  
 
@@ -538,7 +678,7 @@ Bring familiar animals onto a plain paper background. For diets, show records of
 
 ## Needs and habitats
 
-**Year 2     /     Stages 19–33     /     Enquiry and play**
+**Year 2     /     Stages 19–33b     /     Enquiry and play**
 
 Can the child connect a living thing to something its surroundings provide?
 
@@ -558,9 +698,9 @@ Use a row per site. Mark cover and moisture separately with pictures. Count the 
 
 A covered dry site is a useful contrast. A damp gap could suit a woodlouse even when none is visible. “We did not see one” is different from “none live here”. Ask what an additional visit might tell us.
 
-### Play after 27 and 33
+### Play after 27 and 33b
 
-At 27, uncover paper windows into three microhabitats. Leave each open for comparison. At 33, turn dated pages to see a seed and a bulb develop. The calendar moves forward before the plant changes.
+At 27, uncover paper windows into three microhabitats. Leave each open for comparison. At 33b, turn over the dated views to complete two growth strips, one for a seed and one for a bulb. The calendar moves forward before the plant changes.
 
 ### Look again another day
 
@@ -581,11 +721,14 @@ Use calm plant examples and dated records. Give a literal preview before the wor
 
 **Show**   Compare a bean plant growing new leaves with a toy car rolling down a slope. “The plant is alive.” Show a real snail growing over time beside a moving toy.
 
+**Do**   Turn two date cards to compare growth with a toy changing position.
+
 1. Pick the growing plant.
 2. Find the living snail when it is still.
 3. Identify a newly germinated seedling beside a spinning top.
 
-**Ask**  “Which is alive?”  
+**Ask**  “Find the living thing.”
+
 **Hint**  “Compare the two days for each one.”  
 **Answer**  “Yes, the plant.”  
 
@@ -595,11 +738,14 @@ Use calm plant examples and dated records. Give a literal preview before the wor
 
 **Show**   Show an attached green leaf, then that leaf fully dried and dead much later. “It was alive. Now it is dead.” Use a completely dead annual plant as a second example.
 
+**Do**   Follow one marked leaf across dates and place the dead leaf last.
+
 1. Follow a leaf through time.
 2. Choose the dead plant from two known histories.
 3. Find the dead flower beside a live flower in a different sequence.
 
-**Ask**  “Which leaf is dead now?”  
+**Ask**  “Show the dead leaf.”
+
 **Hint**  “Look at the last day of each record.”  
 **Answer**  “Yes, the dry leaf.”  
 
@@ -609,11 +755,14 @@ Use calm plant examples and dated records. Give a literal preview before the wor
 
 **Show**   Trace a pebble back to rock. It was never alive. Compare with a plant that lived and died. Introduce a living plant as a third choice only after the contrast is secure.
 
+**Do**   Complete an object’s history strip back to its source.
+
 1. Pick the pebble beside a dead leaf.
 2. Classify a glass marble from its history.
 3. Group a growing plant, dead annual and steel spoon made from ore.
 
-**Ask**  “Which has never been alive?”  
+**Ask**  “Find something that has never been alive.”
+
 **Hint**  “Follow each picture back to its start.”  
 **Answer**  “Yes, the pebble.”  
 
@@ -632,11 +781,14 @@ Open with a familiar animal doing something ordinary. Use calm records and pictu
 
 **Show**   Show a rabbit eating and drinking. Later show breathing with a moving chest. Compare these needs with a dog and a person. Introduce air on its own turn.
 
+**Do**   Supply the missing need in a set of food, water and air records.
+
 1. Find what the rabbit drinks.
 2. Match eating and breathing to their needs.
 3. Choose a complete set of needs for a person from two pictured sets.
 
-**Ask**  “Which set has all three needs?”  
+**Ask**  “Find the complete set.”
+
 **Hint**  “Check what goes in with each breath.”  
 **Answer**  “Yes, air is there too.”  
 
@@ -645,6 +797,8 @@ Open with a familiar animal doing something ordinary. Use calm records and pictu
 ### 23  Young grow into adults  ·  Learning
 
 **Show**   Pair a lamb with an adult sheep in a dated record. Later show chick to hen, then tadpole to frog. Include child to adult without personal photographs.
+
+**Do**   Slide the young animal’s record forward and match its adult.
 
 1. Match lamb to sheep.
 2. Choose an adult for a differently coloured youngster.
@@ -659,6 +813,8 @@ Open with a familiar animal doing something ordinary. Use calm records and pictu
 ### 24  What a habitat provides  ·  Independence
 
 **Show**   Open the courtyard plan to locate the covered hedge beside an open path. Follow a hedgehog to a sheltered resting place. Enlarge it.
+
+**Do**   Position a pointer under cover, then check in a side view.
 
 1. Point to cover in the hedge.
 2. Find cover in a log pile.
@@ -683,6 +839,8 @@ The local plans answer questions about where features lie. Open a close view to 
 
 **Show**   Show a pond lily and a pond snail at the waterline. Separately visit an oak and a squirrel in the wood. Name each before asking about it.
 
+**Do**   Return each portrait to the site in its observation record.
+
 1. Find the named pond plant.
 2. Locate a named animal on a new bank.
 3. Pair pictured field records with a different wood or pond using the visible surroundings.
@@ -693,15 +851,36 @@ The local plans answer questions about where features lie. Open a close view to 
 
 **At home**   Find one plant and one animal together in a wildlife book.
 
+### 25b  Small animals up close  ·  Communication
+
+**Show**   Introduce an earthworm, slug, beetle, spider and woodlouse individually, over several visits. Use still views of the whole body first. Show appendages clearly without overlaps.
+
+**Do**   Open a detail flap and pair a body feature with the correct whole animal.
+
+1. Find the worm and later the slug by name.
+2. Compare an adult beetle and a spider with legs visible.
+3. Match a woodlouse’s overlapping plates to a fresh portrait among known animals.
+
+**Ask**  “Find the woodlouse.”
+
+**Hint**  “Look for overlapping plates along the back.”
+
+**Answer**  “Yes. This is the woodlouse.”
+
+**At home**   Use pictures to compare two small animals without disturbing them.
+
 ### 26  A tiny habitat  ·  Learning
 
 **Show**   Move from woodland floor to the damp space beneath fallen bark. Show moss on the surface and a woodlouse underneath. Name this small place a microhabitat.
+
+**Do**   Raise the bark flap and match dampness and shade to a gap.
 
 1. Find the woodlouse in the enlarged view.
 2. Locate damp cover under leaves.
 3. Choose a second damp refuge in a wall or log cross section.
 
-**Ask**  “Which gap stays damp and shaded here?”  
+**Ask**  “Find a damp, shaded gap.”
+
 **Hint**  “Check the moisture marks under the cover.”  
 **Answer**  “Yes, that gap.”  
 
@@ -711,18 +890,96 @@ The local plans answer questions about where features lie. Open a close view to 
 
 **Show**   Use two rock pool plans at low tide. A pool holds water around a shore crab. A bare high ledge has dried. Show a pond snail in fresh water separately.
 
+**Do**   Trace the retreating tide, then attach a sample record to its site.
+
 1. Locate retained seawater.
 2. Choose a wet refuge in another pool.
 3. Compare fresh and salty sites for a named pond species with its needs shown.
 
-**Ask**  “Which pool holds fresh water?”  
+**Ask**  “Point to the fresh water.”
+
 **Hint**  “Use the water sample beside each picture.”  
 **Answer**  “Yes, the pond.”  
 
 **At home**   Compare a coast picture with a garden pond. Point to the source of each water sample.
 
-> Ask where a particular need is met in the evidence shown. Several species use more than one habitat.
+## World habitats
 
+**Year 2     /     Stages 27b–27e**
+
+Start each place with one survival need and one large piece of visible evidence. Show the animal and explain the symbols again on direct entry. Use original side views. At a later visit pair two places with a similar need, such as shade or shelter.
+
+### 27b  Shade in a hot desert  ·  Learning
+
+**Show**   Show a hot desert at midday. Compare sunlit ground and the inside of a shaded burrow using readings. Show a fennec fox resting in its burrow.
+
+**Do**   Lift the sand cutaway, compare warmth symbols and mark the cooler resting place.
+
+1. Locate the burrow.
+2. Compare readings at the same time.
+3. Use a different pair of shelters with new readings.
+
+**Ask**  “Where was it cooler at noon?”
+
+**Hint**  “Check both warmth pictures.”
+
+**Answer**  “Yes. Inside this burrow.”
+
+**At home**   Compare sunny and shaded resting places in a picture.
+
+### 27c  Shelter on Arctic tundra  ·  Flexibility
+
+**Show**   Compare a windswept ridge with a hollow on Arctic tundra. Show a ptarmigan in the lee of a snow bank. Use measured wind symbols at the same time.
+
+**Do**   Unfold a ground section and place a shelter marker where the wind is weaker.
+
+1. Find the sheltered hollow.
+2. Match the shorter wind symbol to the calmer place.
+3. Use a second snow bank with the wind coming from another direction.
+
+**Ask**  “Where was the wind weaker?”
+
+**Hint**  “Compare the two wind signs.”
+
+**Answer**  “Yes. Behind this bank.”
+
+**At home**   Find a wall that shelters a plant in a photograph.
+
+### 27d  Light in a tropical rainforest  ·  Learning
+
+**Show**   Show one tropical forest in cross section. Compare light at the canopy and near the floor. Show a fern growing below. Some light reaches the ground.
+
+**Do**   Open two viewing windows, compare light readings and match the fern to its recorded site.
+
+1. Find the ground below the canopy.
+2. Find the dimmer of two sites.
+3. Use a second record with a gap letting in more light.
+
+**Ask**  “Where did less light reach today?”
+
+**Hint**  “Compare the two light readings.”
+
+**Answer**  “Yes. Under this canopy.”
+
+**At home**   Look for light and shade beneath a tree in a book.
+
+### 27e  Shelter on a coral reef  ·  Independence
+
+**Show**   Show a small damselfish beside branching coral. Tiny animals build this structure. Compare gaps in the branches with nearby open water.
+
+**Do**   Slide a fish-sized paper marker into a suitable gap. Recheck the same view after branches break.
+
+1. Locate the branching coral.
+2. Find a gap large enough to shelter this fish.
+3. Compare two dated views and identify a lost shelter.
+
+**Ask**  “Where could this fish shelter between branches?”
+
+**Hint**  “Look for a gap wider than this fish.”
+
+**Answer**  “Yes. This gap has room.”
+
+**At home**   Compare the reef shelter with shelter under leaves.
 
 ## Finding food
 
@@ -732,7 +989,9 @@ Use photographs, feeding records and large pieces on a table. Keep the source of
 
 ### 28  Plants and animals help each other  ·  Learning
 
-**Show**   A honeybee takes nectar from an apple flower. Pollen on its body reaches a second apple flower. Show the two benefits separately, then replay the visit.
+**Show**   A honeybee takes nectar from an apple flower. Pollen on its body reaches a flower on a different, compatible apple tree. Show the two benefits separately, then replay the visit.
+
+**Do**   Guide a bee to a second tree. Inspect the pollen that arrived.
 
 1. Find nectar for the bee.
 2. Find what the bee carries to another flower.
@@ -748,6 +1007,8 @@ Use photographs, feeding records and large pieces on a table. Keep the source of
 
 **Show**   Read one feeding record at a time. A caterpillar eats a cabbage leaf. A robin takes a worm. Later include a blackbird with fruit and worms.
 
+**Do**   Follow a picture record backwards from the animal to its food.
+
 1. Point to the food eaten.
 2. Choose a plant or animal source.
 3. Match two sources to a taught animal with a mixed diet.
@@ -761,6 +1022,8 @@ Use photographs, feeding records and large pieces on a table. Keep the source of
 ### 30  A short food chain  ·  Learning
 
 **Show**   Read “leaf is eaten by caterpillar” and “caterpillar is eaten by blue tit”. Lay down the cards in that order. Only then add arrows from food to eater.
+
+**Do**   Join the food pictures with an arrow from food to eater.
 
 1. Choose the eater for one link.
 2. Put the next card after the leaf.
@@ -777,7 +1040,7 @@ Use photographs, feeding records and large pieces on a table. Keep the source of
 
 ## Growing plants over time
 
-**Year 2     /     Stages 31–33**
+**Year 2     /     Stages 31–33b**
 
 Follow real sequences with consistent scales and dates. Time passing, rather than a single tap, explains the growth. Use a tabletop throughout.
 
@@ -785,11 +1048,14 @@ Follow real sequences with consistent scales and dates. Time passing, rather tha
 
 **Show**   Show a bean seed sprouting a root, then a shoot. Across later dated views it becomes a mature flowering plant. Mark elapsed days, then weeks.
 
+**Do**   Turn dated seed windows and fit the missing view after sprouting.
+
 1. Choose what followed the seed.
 2. Place the seedling between seed and mature plant.
 3. Order sunflower or pea pictures after meeting each sequence.
 
-**Ask**  “Which picture comes just after this seed sprouted?”  
+**Ask**  “Add the next picture after sprouting.”
+
 **Hint**  “Look for the first small shoot.”  
 **Answer**  “Yes, the seedling.”  
 
@@ -799,29 +1065,54 @@ Follow real sequences with consistent scales and dates. Time passing, rather tha
 
 **Show**   Cut away the picture of the soil around a daffodil bulb. Follow stored growth through roots and a shoot to a flowering plant. Show a tulip separately.
 
+**Do**   Rewind a growth strip to the underground bulb and complete the sequence.
+
 1. Find the starting bulb.
 2. Place an emerging shoot in order.
 3. Follow the same change in another bulb such as a hyacinth.
 
-**Ask**  “Which picture began this tulip record?”  
+**Ask**  “Find the start of this tulip record.”
+
 **Hint**  “Look below the soil line.”  
 **Answer**  “Yes, the bulb.”  
 
 **At home**   Use bulb pictures. Compare the bulb with a small seed, without handling either.
 
-### 33  Healthy growing conditions  ·  Independence
+### 33  Water and light for growth  ·  Independence
 
-**Show**   Use matched records of established seedlings. In each pair only water, light or temperature varies. Show each factor in a separate trial and compare several signs of health.
+**Show**   Show dated records of established seedlings with different water supplies. Later introduce a separate light comparison. Hold the other conditions constant. Check colour, leaf number and firmness together.
+
+**Do**   Open one condition tab and compare the two final records before changing trials.
 
 1. Compare watered and dry records.
-2. Compare light conditions in a new pair.
-3. Use thermometer records to choose a suitable temperature for this plant.
+2. Compare a light and a shaded position with equal watering.
+3. Identify what changed and use the new leaf records to describe the result.
 
-**Ask**  “Which plant grew firm new leaves?”  
-**Hint**  “Compare the new leaves on the last day.”  
-**Answer**  “Yes, this one has firm new leaves.”  
+**Ask**  “Show the plant with firm new leaves.”
 
-**At home**   Find a plant care label. Match its light symbol to a place in the room.
+**Hint**  “Compare the new leaves on the last day.”
+
+**Answer**  “Yes. These new leaves are firm.”
+
+**At home**   Read a plant care label with a partner.
+
+### 33b  A suitable temperature  ·  Independence
+
+**Show**   Use three dated records for one kind of established seedling with equal water and light. Show cool, suitable and overly hot conditions. Introduce thermometer pictures before using them.
+
+**Do**   Pair the same dates and mark the temperature at which this plant grew healthy new leaves.
+
+1. Compare a cool and a moderate record.
+2. Compare a hot and a moderate record.
+3. Read a new species record where the suitable temperature differs.
+
+**Ask**  “Where did this plant grow healthy new leaves?”
+
+**Hint**  “Read the leaves beside each thermometer.”
+
+**Answer**  “Yes. Here it grew healthy leaves.”
+
+**At home**   Find a recommended temperature in a gardening guide.
 
 > Distinguish starting to sprout from growing healthily over time. Many seeds can germinate in darkness.
 
@@ -834,7 +1125,7 @@ Can the child connect a part to its job and use an observation to support the li
 
 ### Starting point
 
-Revisit roots, stems and healthy growth in 10–11 and 31–33. Begin with a whole plant before using any cutaway. For animal comparisons, recall 16 and 22.
+Revisit roots, stems and healthy growth in 10–11 and 31–33b. Begin with a whole plant before using any cutaway. For animal comparisons, recall 16 and 22.
 
 ### Following water up a stem
 
@@ -871,6 +1162,8 @@ Begin with an entire flowering plant. Enlarge one part while its connection to t
 
 **Show**   Show the anchoring roots of a bean. A magnified model traces soil water and dissolved minerals into the root. Show the anchoring and uptake jobs separately.
 
+**Do**   Lift a soil window and follow a water marker into the root.
+
 1. Find where water enters.
 2. Match roots to holding a sunflower in place.
 3. Identify a root’s job in a picture of a young tree.
@@ -885,11 +1178,14 @@ Begin with an entire flowering plant. Enlarge one part while its connection to t
 
 **Show**   Compare an adult’s white carnation in coloured water with one in clear water. After several hours trace colour in stem and petals. A trunk also supports branches and carries water.
 
+**Do**   Pull a paper strip to trace dyed water up the cut stem.
+
 1. Find where colour appeared.
 2. Trace the continuous stem route.
 3. Predict the route on a second flower, then check the dated view.
 
-**Ask**  “Which part carried the water up to the flower?”  
+**Ask**  “Trace the water up to the flower.”
+
 **Hint**  “Follow the coloured lines below the petals.”  
 **Answer**  “Yes, the stem.”  
 
@@ -898,6 +1194,8 @@ Begin with an entire flowering plant. Enlarge one part while its connection to t
 ### 36  Leaves make food  ·  Communication
 
 **Show**   Use a leaf close-up. Show light reaching it and water arriving. Add carbon dioxide from air in a later view. Explain that green leaves use light to make sugars.
+
+**Do**   Open separate input flaps for light, water and air. Mark where sugars form.
 
 1. Identify the food-making part.
 2. Trace a second plant’s water to a leaf.
@@ -918,29 +1216,36 @@ Begin with an entire flowering plant. Enlarge one part while its connection to t
 
 Keep the comparison on a bench with aligned scales. Revisit water, light and warmth before adding air, mineral nutrients and space. Read the evidence one variable at a time.
 
-### 37  Space and resources for growth  ·  Learning
+### 37  Room to grow  ·  Learning
 
-**Show**   Use three brief records. Air supplies carbon dioxide, roots take up mineral nutrients, and closely packed plants share limited space. Keep the other conditions visible.
+**Show**   Use the same number of seedlings in two equal trays, with different distances between them. Show room for leaves and roots in separate views. Keep the other conditions alike.
 
-1. Find the air supply.
-2. Identify the source of minerals in soil.
-3. Compare the room available to two sets of seedlings.
+**Do**   Move a spacing strip and compare the gaps. Check a later record separately.
 
-**Ask**  “Which tray gives each seedling more room?”  
-**Hint**  “Look at the gaps between neighbours.”  
-**Answer**  “Yes, the wider gaps.”  
+1. Find the bigger gap.
+2. Compare equal numbers of seedlings with different spacing.
+3. Use a second arrangement without assuming every spaced plant grows faster.
 
-**At home**   Compare two plant pots. Show where roots could spread.
+**Ask**  “Show the tray with more room between seedlings.”
+
+**Hint**  “Look at the gaps between neighbours.”
+
+**Answer**  “Yes. These gaps are wider.”
+
+**At home**   Look for gaps between plants in a photograph.
 
 ### 38  Different plants need different amounts  ·  Flexibility
 
 **Show**   Compare growth records for a shade-loving fern and a sun-loving lavender plant. Use the same light scale. In a separate example compare water needs of two other named plants.
 
+**Do**   Compare dated records under the same shade. Line up the new leaf counts.
+
 1. Read one plant’s best result.
 2. Compare both on the same scale.
 3. Use a new record to select a suitable place for one plant.
 
-**Ask**  “Which plant grew more new leaves in shade?”  
+**Ask**  “Find the plant with more new leaves in shade.”
+
 **Hint**  “Read the shaded row for both plants.”  
 **Answer**  “Yes, this fern.”  
 
@@ -950,13 +1255,16 @@ Keep the comparison on a bench with aligned scales. Revisit water, light and war
 
 **Show**   Ask whether spacing affects leaf number. Show two trays of the same seedlings, same age, soil, light and watering. Only the gaps change. Put dates and counts beside them.
 
+**Do**   Set two trays side by side and alter only the gaps.
+
 1. Choose the factor to change.
 2. Match the things to keep the same.
 3. Pick a conclusion supported by a fresh set of counts.
 
-**Ask**  “Which pair tests only the spacing?”  
+**Ask**  “Make a pair that tests spacing alone.”
+
 **Hint**  “Check the water symbols as well as the gaps.”  
-**Answer**  “Yes, only the gaps change.”  
+**Answer**  “Yes. Only the gaps change.”
 
 **At home**   Draw two pots and mark the one thing you would change.
 
@@ -965,13 +1273,15 @@ Keep the comparison on a bench with aligned scales. Revisit water, light and war
 
 ## From flower to new plant
 
-**Year 3     /     Stages 40–42**
+**Year 3     /     Stages 40–42b**
 
 Follow a single flower across time. Use another flower for the next example. Keep pollination, seed formation and dispersal as three distinct events.
 
 ### 40  Pollen moves between flowers  ·  Communication
 
 **Show**   Use a large open lily. Show pollen on an anther and the sticky stigma that receives it. Trace a bee carrying pollen to the stigma of another lily. Name pollination.
+
+**Do**   Carry the pollen marker from anther to stigma on a second flower.
 
 1. Find the pollen source.
 2. Follow pollen to the receiving part.
@@ -985,13 +1295,16 @@ Follow a single flower across time. Use another flower for the next example. Kee
 
 ### 41  Flowers form seeds  ·  Learning
 
-**Show**   After pollination and fertilisation, a pea flower fades and its ovary grows into a pod. Enlarge the seeds forming inside. Return to the pea plant’s whole cycle.
+**Show**   Follow one successful pea flower after pollination. Later the flower fades and its ovary grows into a pod. Explain that only some flowers form fruit. Leave the intervening cell event to 65. Enlarge the seeds forming inside. Return to the pea plant’s whole cycle.
+
+**Do**   Open the mature pod and place one seed beside the next seedling.
 
 1. Find the young pod.
 2. Choose the seeds inside a mature pod.
 3. Follow a tomato flower to a fruit with seeds in a different sequence.
 
-**Ask**  “Which part of this pod could grow into a new plant?”  
+**Ask**  “Find the part that could grow into a plant.”
+
 **Hint**  “Look inside the opened pod.”  
 **Answer**  “Yes, a seed.”  
 
@@ -1000,6 +1313,8 @@ Follow a single flower across time. Use another flower for the next example. Kee
 ### 42  Seeds travel  ·  Flexibility
 
 **Show**   Show wind carrying a dandelion fruit with its seed. Separately show hooked burrs on fur and peas scattered by a splitting wild pea pod. Connect dispersal with new sites for growth.
+
+**Do**   Release a paper seed model. Match the journey to an observed carrier.
 
 1. Choose wind for a drifting seed.
 2. Match a hook to fur.
@@ -1010,6 +1325,24 @@ Follow a single flower across time. Use another flower for the next example. Kee
 **Answer**  “Yes, the animal’s fur.”  
 
 **At home**   Sketch a wing or hook on a seed picture and show what it catches.
+
+### 42b  What happens to fallen leaves  ·  Learning
+
+**Show**   Compare dated woodland litter records. Small animals fragment leaves. Fungi and bacteria break down dead material, returning mineral nutrients to soil. A leaf does not become all of the soil.
+
+**Do**   Turn dated layers and fit the fragment between a whole leaf and later decayed material.
+
+1. Recognise the original dead leaf.
+2. Sequence whole and fragmented records.
+3. Link decomposers to the return of nutrients using another record.
+
+**Ask**  “What helped break down these dead leaves?”
+
+**Hint**  “Look at the fungus on the fragments.”
+
+**Answer**  “Yes. Fungi helped break them down.”
+
+**At home**   Use photographs to compare fallen leaves over time.
 
 > Moving pollen is different from moving seeds. Show the size and position of each in context before zooming in.
 
@@ -1024,11 +1357,14 @@ Use examples from animals first. Reconnect with the equivalent human function in
 
 **Show**   Compare a leaf making sugars with a rabbit eating leaves. Animals, including people, get nutrients from food. Show species-specific feeding guides with types and amounts already marked.
 
+**Do**   Fit the food portions to a pictured species guide and check quantities.
+
 1. Find the animal’s food source.
 2. Choose the kind of food on a care record.
 3. Match the amount to a different animal’s supplied guide.
 
-**Ask**  “Which bowl matches this rabbit’s guide?”  
+**Ask**  “Make a meal that matches this rabbit’s guide.”
+
 **Hint**  “Check the food and the marked amount.”  
 **Answer**  “Yes, that matches.”  
 
@@ -1038,11 +1374,14 @@ Use examples from animals first. Reconnect with the equivalent human function in
 
 **Show**   Overlay a dog skeleton on a side view. Show the skull surrounding the brain and ribs around the chest. Trace supporting leg bones. Compare a person and a bird separately.
 
+**Do**   Fit a ribcage over a heart diagram. Check what lies inside.
+
 1. Select a skull for protection.
 2. Match a supporting bone to a leg.
 3. Use an unfamiliar skeleton to show the protected area.
 
-**Ask**  “Which bones protect the heart here?”  
+**Ask**  “Cover the heart with the bones that protect it.”
+
 **Hint**  “Look around the chest.”  
 **Answer**  “Yes, the ribs.”  
 
@@ -1051,6 +1390,8 @@ Use examples from animals first. Reconnect with the equivalent human function in
 ### 45  Muscles move bones  ·  Learning
 
 **Show**   Reveal a diagram of a bent foreleg. Shortening muscle pulls on a bone across a joint. Show a partner straightening it in a separate movement. Compare a human arm.
+
+**Do**   Pull each muscle model in turn. Stop the hinged leg bent and then straight.
 
 1. Follow a single pull.
 2. Choose the muscle that bends the joint from the demonstrated pair.
@@ -1110,11 +1451,14 @@ Use large, equally detailed specimens on plain paper. Keep the active question i
 
 **Show**   Sort duck, robin, frog and cat by feathers. Clear the first rule visibly. Sort the same four by visible webbed feet using enlarged feet of an adult common frog and a mallard.
 
+**Do**   Sort one set twice. Keep the animals fixed while changing the grouping rule.
+
 1. Choose a feathered animal.
 2. Use a different set with the same rule.
 3. Re-sort familiar animals under a newly demonstrated rule.
 
-**Ask**  “Which animals have webbed feet here?”  
+**Ask**  “Group the animals with webbed feet.”
+
 **Hint**  “Look between the toes on each foot panel.”  
 **Answer**  “Yes, the duck and frog.”  
 
@@ -1123,6 +1467,8 @@ Use large, equally detailed specimens on plain paper. Keep the active question i
 ### 47  A yes or no question  ·  Learning
 
 **Show**   Introduce a key as a route to a name. Ask “Does it have a shell?” for a garden snail and an earthworm. Follow the yes path, then show the no path separately.
+
+**Do**   Put the portrait at one end of a yes or no fork and open the evidence.
 
 1. Take one yes branch.
 2. Use the other branch on a second specimen.
@@ -1134,15 +1480,36 @@ Use large, equally detailed specimens on plain paper. Keep the active question i
 
 **At home**   Make a two-picture key using “Does it have feathers?”
 
+### 47b  A backbone or no backbone  ·  Communication
+
+**Show**   Use checked internal diagrams of a fish and beetle. Trace the backbone behind the fish skull. Invertebrates lack a backbone. Some have hard external coverings.
+
+**Do**   Slide the internal view over the portrait and sort by the backbone evidence.
+
+1. Find the backbone in one illustration.
+2. Sort a fish and beetle using internal views.
+3. Compare a snake and a worm. Both lack legs.
+
+**Ask**  “Find the animal with a backbone.”
+
+**Hint**  “Follow the joined bones behind the skull.”
+
+**Answer**  “Yes. The snake has a backbone.”
+
+**At home**   Find a labelled vertebrate skeleton in a book.
+
 ### 48  A key for small animals  ·  Communication
 
 **Show**   Show a woodlouse, an adult beetle and a spider from above with every leg visible. Follow “Six legs?” then, on the no route, “Eight legs?” Only these three are in the key.
+
+**Do**   Count the visible legs and walk the counter along the key.
 
 1. Follow one decision.
 2. Follow two with the first decision retained.
 3. Identify a different individual without a traced route.
 
-**Ask**  “Which name ends this path for eight legs?”  
+**Ask**  “Follow the path for eight legs.”
+
 **Hint**  “Look at the second fork.”  
 **Answer**  “Yes, spider.”  
 
@@ -1161,6 +1528,8 @@ Keep the printed key beside the organism. Provide spoken alternatives for the la
 
 **Show**   Give a leaf key for holly, English oak and horse chestnut. Split a fan of separate leaflets from a single blade. Use lobed versus prickly edges for the chosen specimens only.
 
+**Do**   Hold a leaf by each fork of the key and follow just one path.
+
 1. Find a leaf made of leaflets.
 2. Follow the edge question.
 3. Name a new leaf using both decisions and an enlarged edge.
@@ -1175,11 +1544,14 @@ Keep the printed key beside the organism. Provide spoken alternatives for the la
 
 **Show**   Use a shore guide for a limpet, a shore crab and a common starfish. Compare visible jointed legs, then arms radiating from a centre. Give a second view of each.
 
+**Do**   Run a new shore specimen through the local guide. Check a second view.
+
 1. Trace the crab route.
 2. Use the arms question for the remaining pair.
 3. Identify a specimen from a different pool without the outline guide.
 
-**Ask**  “Which name fits the animal with five radiating arms here?”  
+**Ask**  “Follow the key for five radiating arms.”
+
 **Hint**  “Follow the branch about arms.”  
 **Answer**  “Yes, a starfish.”  
 
@@ -1189,13 +1561,16 @@ Keep the printed key beside the organism. Provide spoken alternatives for the la
 
 **Show**   Lay out a pigeon, trout and cat. Model a question which splits the set. Place the next question below the unfinished branch. Keep the animals in view throughout.
 
+**Do**   Choose a fork, then run both animal cards through it to test the split.
+
 1. Choose a first question that splits the set.
 2. Add the second fork.
 3. Test the key with new pictures of all three.
 
-**Ask**  “Which question separates the cat from the trout?”  
+**Ask**  “Separate the cat and trout with one question.”
+
 **Hint**  “Compare their body coverings.”  
-**Answer**  “Yes, “Does it have fur?””  
+**Answer**  “Yes. Fur separates the cat from the trout.”
 
 **At home**   Dictate a two-way key to a partner. Swap the pictures and try it.
 
@@ -1212,11 +1587,14 @@ Use matched maps with the same scale, viewpoint and season unless season is the 
 
 **Show**   Open two dated plans of one pool on the wetland map. The later waterline lies inside the earlier one. Keep a fixed stone and boardwalk as reference points.
 
+**Do**   Lower the illustrated waterline against a fixed landmark and mark the exposed patch.
+
 1. Identify the wet area.
 2. Mark the patch that dried.
 3. Compare the change on a different pool plan with a new outline.
 
-**Ask**  “Which patch used to be under water?”  
+**Ask**  “Mark the patch that used to be under water.”
+
 **Hint**  “Compare the waterlines beside the stone.”  
 **Answer**  “Yes, this patch dried.”  
 
@@ -1225,6 +1603,8 @@ Use matched maps with the same scale, viewpoint and season unless season is the 
 ### 53  A change can create a risk  ·  Flexibility
 
 **Show**   Show tadpoles needing water and a nursery pool shrinking. Link the change to less space in water. Compare a hedgerow cut back and a loss of covered resting sites.
+
+**Do**   Overlay the two habitat records and mark a resource that has disappeared.
 
 1. Match a need with a site.
 2. Select the resource that decreased.
@@ -1240,11 +1620,14 @@ Use matched maps with the same scale, viewpoint and season unless season is the 
 
 **Show**   On the courtyard plan locate flower beds and a gap in cover. Use the beds’ calendar to find a gap between two flowering months. Compare two planting plans with flowering dates. Explain why one could provide nectar during the gap.
 
+**Do**   Set the flowering strips on a calendar and close the June gap.
+
 1. Find the gap.
 2. Choose flowers open in that month.
 3. Check a new plan against a different recorded need, such as cover.
 
-**Ask**  “Which planting plan has flowers in June?”  
+**Ask**  “Put a flowering strip in June.”
+
 **Hint**  “Find June on both strips.”  
 **Answer**  “Yes, this plan fills the gap.”  
 
@@ -1263,11 +1646,14 @@ Start with known feeding records. Use separate cards for living things and for r
 
 **Show**   Return to grass making food in light. Name the producer. Show a rabbit getting food by eating it. Add a second chain beginning with a cabbage plant.
 
+**Do**   Build a chain starting with the organism that makes its own food.
+
 1. Find the plant making food.
 2. Choose the producer from another chain.
 3. Identify a known pond plant as producer in an aquatic record.
 
-**Ask**  “Which is the producer in this chain?”  
+**Ask**  “Put the producer at the start.”
+
 **Hint**  “Find the one making food using light.”  
 **Answer**  “Yes, the pondweed.”  
 
@@ -1277,11 +1663,14 @@ Start with known feeding records. Use separate cards for living things and for r
 
 **Show**   Read plant → caterpillar → blue tit → sparrowhawk. Isolate the caterpillar and blue tit link. Then isolate the bird pair. No chase or capture needs to be shown.
 
+**Do**   Unfold one link at a time and swap the predator and prey labels as needed.
+
 1. Name the predator for one link.
 2. Name the prey on another.
 3. Identify both roles of the blue tit with one link highlighted at a time.
 
-**Ask**  “Which is prey for the sparrowhawk here?”  
+**Ask**  “Find the sparrowhawk’s prey in this chain.”
+
 **Hint**  “Follow the arrow into the sparrowhawk.”  
 **Answer**  “Yes, the blue tit.”  
 
@@ -1290,6 +1679,8 @@ Start with known feeding records. Use separate cards for living things and for r
 ### 57  Build and interpret a chain  ·  Learning
 
 **Show**   Use two records to build grass → vole → barn owl. Trace what food passes along each arrow. Model a second chain with four members. Keep the evidence beside it.
+
+**Do**   Join three feeding records and read one arrow aloud or by pointing.
 
 1. Complete one link.
 2. Build the three-piece chain.
@@ -1328,7 +1719,7 @@ Compare repeated observations and the range of results. Report which group showe
 
 ### Play after 63 and 69
 
-At 63, open two life-cycle wheels at a chosen stage and align hatching or feeding. At 69, arrange seed, runner and tuber records in a propagation notebook. Reveal the next dated observation on request.
+At 63, open two life-cycle wheels at a chosen stage and align hatching or feeding. At 69, match seed, runner and tuber records to the resulting plants. Reveal the next dated observation on request.
 
 ### Look again another day
 
@@ -1349,11 +1740,14 @@ Keep stages on a line until the return to the next generation is clear. Then ben
 
 **Show**   Follow a rabbit from birth through milk feeding to adult and a new litter. Link back to parents with a second rabbit family. Compare a cat and mouse from dated records.
 
+**Do**   Turn a mammal life wheel and link the adult to the next generation.
+
 1. Order young and adult.
 2. Position milk feeding in the sequence.
 3. Link a different adult to the start of a new generation.
 
-**Ask**  “Which picture starts the next generation?”  
+**Ask**  “Show the beginning of the next generation.”
+
 **Hint**  “Look for the new litter.”  
 **Answer**  “Yes, the newborn rabbits.”  
 
@@ -1363,11 +1757,14 @@ Keep stages on a line until the return to the next generation is clear. Then ben
 
 **Show**   Follow a hen’s fertilised egg, a chick hatching, a growing bird and an adult. Use a nest record of a robin separately. Show actual dates without imposing one timescale on all birds.
 
+**Do**   Turn the egg window to reveal the hatchling. Place that record on the wheel.
+
 1. Find the hatching stage.
 2. Put chick and adult in order.
 3. Complete a different bird cycle starting at a different point.
 
-**Ask**  “Which picture shows hatching?”  
+**Ask**  “Show the moment of hatching.”
+
 **Hint**  “Look for a chick breaking out of the shell.”  
 **Answer**  “Yes, it is hatching.”  
 
@@ -1377,11 +1774,14 @@ Keep stages on a line until the return to the next generation is clear. Then ben
 
 **Show**   Follow common frog spawn to tadpole, tadpole with legs, froglet and adult. Enlarge the shortening tail. Show an adult returning to breed and a new batch of eggs.
 
+**Do**   Fit the stage with a shortened tail between tadpole and adult.
+
 1. Place tadpole after egg.
 2. Order the two leg stages.
 3. Find the stage just before the adult in another record.
 
-**Ask**  “Which one is the froglet?”  
+**Ask**  “Find the froglet.”
+
 **Hint**  “Check the legs and the short tail together.”  
 **Answer**  “Yes, the froglet.”  
 
@@ -1400,11 +1800,14 @@ Make trays the same length. A position, colour or number of boxes must not signa
 
 **Show**   Show a butterfly’s egg, caterpillar, pupa and adult. Explain that the caterpillar is a larva. Compare a ladybird’s larva and pupa. Some other insects have no pupal stage.
 
+**Do**   Unfold the insect’s life history. Fill the gap between larva and adult.
+
 1. Choose the larva.
 2. Place the pupa before the adult.
 3. Complete a new example of full metamorphosis, such as a moth.
 
-**Ask**  “Which stage comes between larva and adult here?”  
+**Ask**  “Fill the gap after the larva.”
+
 **Hint**  “Follow the two changes after the caterpillar.”  
 **Answer**  “Yes, the pupa.”  
 
@@ -1414,11 +1817,14 @@ Make trays the same length. A position, colour or number of boxes must not signa
 
 **Show**   Align records of rabbit and hen. Ask about birth or hatching, then feeding of young. Add duck and cat and later a second new pair. Keep both records on view.
 
+**Do**   Align the two feeding records and mark where milk appears.
+
 1. Choose the example that hatched.
 2. Find a feature shared by the pair.
 3. Select a complete comparison of how these young feed.
 
-**Ask**  “Which mother fed her young with milk?”  
+**Ask**  “Show the mother that fed her young with milk.”
+
 **Hint**  “Check the first feeding picture in each row.”  
 **Answer**  “Yes, the rabbit.”  
 
@@ -1428,11 +1834,14 @@ Make trays the same length. A position, colour or number of boxes must not signa
 
 **Show**   First compare frog and butterfly. Both change form, but only this butterfly has a pupal stage. Bring back rabbit and hen through separate paired comparisons before showing the four rows.
 
+**Do**   Align two cycles at a time and mark the one containing a tadpole.
+
 1. Compare two early stages.
 2. Pick the row with a pupa.
 3. Build a comparison across four records with one feature visible at a time.
 
-**Ask**  “Which row has a tadpole stage?”  
+**Ask**  “Find the cycle with a tadpole.”
+
 **Hint**  “Follow the animal that grows legs in water.”  
 **Answer**  “Yes, the frog row.”  
 
@@ -1449,13 +1858,16 @@ Preview the scientific words with the grown-up. Use still diagrams of non-human 
 
 ### 64  Fertilisation in animals  ·  Communication
 
-**Show**   Show an egg cell and sperm cell in a simple model. Their joining is fertilisation. In a common frog this usually happens outside the body. In a hen it happens inside, before the shell forms.
+**Show**   Proposed scope for adult review before scripting this stage. Preview a still, simple egg cell and sperm cell model using only common frogs and chickens. No human example or mating scene. Allow moving past this stage through the grown-up panel. Their joining is fertilisation. In a common frog this usually happens outside the body. In a hen it happens inside, before the shell forms.
+
+**Do**   Step through a prepared common frog record and mark the joining event. Preview it first.
 
 1. Find the two cells.
 2. Select the joining event.
 3. Match where fertilisation occurs in the two taught examples, then a fresh frog record.
 
-**Ask**  “Which picture shows fertilisation?”  
+**Ask**  “Show where the cells join.”
+
 **Hint**  “Look for the two cells joining.”  
 **Answer**  “Yes, they have joined.”  
 
@@ -1463,7 +1875,9 @@ Preview the scientific words with the grown-up. Use still diagrams of non-human 
 
 ### 65  Fertilisation in flowering plants  ·  Learning
 
-**Show**   Recall pollen arriving on a stigma. In a separate close-up a pollen tube grows towards an ovule in the ovary. A male cell joins an egg cell there. A fertilised ovule develops into a seed.
+**Show**   Recall pollen arriving on a stigma. Later a male cell from the pollen joins an egg cell inside an ovule. Leave the pollen tube to KS3. A fertilised ovule develops into a seed.
+
+**Do**   Match pollen arrival, cell joining and a developing seed to three ordered windows.
 
 1. Locate pollen arrival.
 2. Find the later joining inside the ovule.
@@ -1478,6 +1892,8 @@ Preview the scientific words with the grown-up. Use still diagrams of non-human 
 ### 66  Growing without seeds  ·  Learning
 
 **Show**   Follow a strawberry runner to a new plant forming roots while attached. Show a potato tuber sprouting separately. Name asexual reproduction in these examples. No cells join in fertilisation here.
+
+**Do**   Trace the strawberry runner. Mark the place where new roots enter the compost.
 
 1. Locate a rooted plantlet.
 2. Follow a different runner to its parent.
@@ -1502,11 +1918,14 @@ Use a tabletop and a small number of dated field records. Separate a prediction 
 
 **Show**   Compare a strawberry grown from a seed after fertilisation with one grown from a runner. Label the processes sexual and asexual. Keep the parent plant the same species in both rows.
 
+**Do**   Put the seed and runner records together. Trace the route without fertilisation.
+
 1. Match one route to its starting point.
 2. Identify the route involving fertilisation.
 3. Compare a fresh seed and vegetative growth record using the same rule.
 
-**Ask**  “Which route grew a new plant without fertilisation?”  
+**Ask**  “Trace a route without fertilisation.”
+
 **Hint**  “Follow each record back to where it started.”  
 **Answer**  “Yes, the runner route.”  
 
@@ -1515,6 +1934,8 @@ Use a tabletop and a small number of dated field records. Separate a prediction 
 ### 68  Time to a new stage  ·  Independence
 
 **Show**   Plot the first visible root on dated runner records. Mark the first observation and the previous check. A root could have appeared between checks. Repeat with three new records.
+
+**Do**   Move a marker back from visible roots to the previous check. Bracket the interval.
 
 1. Read a date.
 2. Find the first day a root was seen.
@@ -1530,11 +1951,14 @@ Use a tabletop and a small number of dated field records. Separate a prediction 
 
 **Show**   A grower predicts that plantlets touching moist compost will root sooner. Compare equal-age runners on the same kind of parent, with contact as the changed factor. Show repeated records.
 
+**Do**   Build a matched comparison and turn over the recorded result to check a prediction.
+
 1. Choose a fair pair.
 2. Read the repeated observations.
 3. Choose a cautious prediction for another trial and a way to check it.
 
-**Ask**  “Which comparison changes only contact with compost?”  
+**Ask**  “Make a pair that changes only contact with compost.”
+
 **Hint**  “Check the age and watering in both rows.”  
 **Answer**  “Yes, those match.”  
 
@@ -1567,7 +1991,7 @@ Offer a claim, evidence and a limitation as separate choices. Include a countere
 
 ### Play after 75 and 84
 
-At 75, curate a tiny collection by attaching one reason to each group. At 84, choose two observations for a field notebook, one about life today and one about past life. The final scene can be watched or skipped.
+At 75, curate a tiny collection by attaching one reason to each group. At 84, pair two observations on a display, one about life today and one about past life. The final scene can be watched or skipped.
 
 ### Look again another day
 
@@ -1588,11 +2012,14 @@ Start from visible evidence and reliable records. Make scale explicit on enlarge
 
 **Show**   Compare an oak, a blackbird and a mushroom with evidence of how each obtains food. Introduce fungi separately from plants and animals. Show a second set including a non-green fungus.
 
+**Do**   Attach a group label to a specimen, then open the supporting record.
+
 1. Use two known groups.
 2. Add a fungus after teaching it.
 3. Group familiar organisms in a fresh set and select a supporting feature.
 
-**Ask**  “Which record belongs with the other fungi?”  
+**Ask**  “Place the new record with the fungi.”
+
 **Hint**  “Check how the organism takes in nutrients.”  
 **Answer**  “Yes, the mushroom.”  
 
@@ -1600,7 +2027,9 @@ Start from visible evidence and reliable records. Make scale explicit on enlarge
 
 ### 71  Life through a microscope  ·  Communication
 
-**Show**   Switch from an unaided view to labelled microscope images. Compare a bacterium, yeast cells and a single-celled pond organism. Yeast is a fungus. “Micro-organism” describes size across different groups.
+**Show**   Switch from an unaided view to labelled microscope images. Introduce a bacterium and then yeast cells separately. Only at the last step show that yeast is also a fungus. “Micro-organism” describes size across groups. Keep the pond organism for KS3.
+
+**Do**   Slide the magnified view alongside its sample. Add a second label to yeast.
 
 1. Match an enlarged view to its source.
 2. Group examples seen with a microscope.
@@ -1614,7 +2043,9 @@ Start from visible evidence and reliable records. Make scale explicit on enlarge
 
 ### 72  Reasons for grouping plants  ·  Learning
 
-**Show**   Use reproductive records for flowering plants, cone-bearing conifers and spore-producing ferns. Include grasses with small flowers. A flowering plant may have no open flowers today.
+**Show**   Sort into flowering and non-flowering using full reproductive records. A conifer’s cones and a fern’s spore cases supply contrasting examples. Include grasses with small flowers. A flowering plant may have no open flowers today.
+
+**Do**   Pair the yearly records and mark the evidence for flowering.
 
 1. Follow flower or cone evidence.
 2. Add a fern’s spore cases.
@@ -1637,13 +2068,16 @@ Show whole animals, then evidence cards such as internal skeleton diagrams and m
 
 ### 73  Animals with and without backbones  ·  Communication
 
-**Show**   Compare a fish skeleton with an insect’s external covering. Trace the backbone before naming vertebrate and invertebrate. Then show a snake and earthworm, both without legs.
+**Show**   Compare a fish skeleton with an insect’s external covering. Revisit the backbone from 47b and reintroduce vertebrate and invertebrate before asking for a reason. Then show a snake and earthworm, both without legs.
+
+**Do**   Build a claim from two internal views. Remove the misleading clue about legs.
 
 1. Locate the backbone.
 2. Sort using internal diagrams.
 3. Give the group and one reason for an unfamiliar paired record.
 
-**Ask**  “Which animal has a backbone?”  
+**Ask**  “Use the diagrams to identify a vertebrate.”
+
 **Hint**  “Trace the joined bones behind the skull.”  
 **Answer**  “Yes, the snake.”  
 
@@ -1652,6 +2086,8 @@ Show whole animals, then evidence cards such as internal skeleton diagrams and m
 ### 74  Features that separate similar animals  ·  Flexibility
 
 **Show**   Show a bat and bird with wings. Compare hair, milk feeding and feathers. Later compare whale and shark with records of breathing and feeding. Show a second bird and another mammal.
+
+**Do**   Place evidence for the bat beside the group it supports. Discard an irrelevant clue.
 
 1. Choose a shared feature.
 2. Select the feature that separates the pair.
@@ -1666,6 +2102,8 @@ Show whole animals, then evidence cards such as internal skeleton diagrams and m
 ### 75  Defend a grouping with evidence  ·  Independence
 
 **Show**   Offer a small field guide with animal and plant routes. Model choosing a group and attaching one feature that rules out the other available group. Test another specimen against the same rule.
+
+**Do**   Test a proposed reason on both animals. Replace it if it fits both.
 
 1. Complete one reason.
 2. Choose a reason among two true facts.
@@ -1686,23 +2124,29 @@ Show whole animals, then evidence cards such as internal skeleton diagrams and m
 
 Use pictured plant and animal families with documented relationships. Keep people and personal family histories out of the task. Teach the comparison first.
 
-### 76  Young of the same kind  ·  Learning
+### 76  How we know young belong to a species  ·  Learning
 
-**Show**   Show a known litter of kittens with their mother. Compare with a family of mice. Revisit a butterfly and caterpillar through its documented cycle despite their different shapes.
+**Show**   Trace one documented butterfly family through eggs, caterpillars and adult butterflies. Compare with a moth family whose larvae look similar. A recorded link is stronger evidence than a guess from appearance.
 
-1. Match young to adult in one record.
-2. Match a different family.
-3. Use a sequence to show that the young and adult are the same kind.
+**Do**   Join the dated records to the correct family, leaving an untracked photograph undecided.
 
-**Ask**  “What will this kitten grow into?”  
-**Hint**  “Follow its own dated record.”  
-**Answer**  “Yes, a cat.”  
+1. Match an adult to the record of its eggs.
+2. Trace a known caterpillar to the adult in that series.
+3. Show why an unlabelled lookalike alone cannot establish the family.
 
-**At home**   Choose a young animal and trace it to the adult in a book.
+**Ask**  “What links this caterpillar to the butterfly?”
+
+**Hint**  “Follow the dates for this individual.”
+
+**Answer**  “Yes. The same individual was tracked.”
+
+**At home**   Trace one animal through an illustrated record of its life.
 
 ### 77  Differences within a group  ·  Flexibility
 
 **Show**   Line up several siblings from a known litter. Keep age and picture scale constant. Compare markings. Later compare the lengths of pods from one variety of pea.
+
+**Do**   Align the family portraits and mark one feature that differs.
 
 1. Identify a shared feature.
 2. Identify one varying feature.
@@ -1717,6 +2161,8 @@ Use pictured plant and animal families with documented relationships. Keep peopl
 ### 78  Inheritance and growing conditions  ·  Learning
 
 **Show**   Use a breeder’s record for inherited pea seed shape. Separately show genetically alike cuttings growing to different heights under different light. Many features involve both inheritance and surroundings.
+
+**Do**   Match the cuttings to the same source. Reveal the condition that varied.
 
 1. Find the recorded inherited feature.
 2. Identify the changed growing condition.
@@ -1741,6 +2187,8 @@ Use dated museum records with clear scale bars. Mark examples from millions of y
 
 **Show**   Compare a fossil fern impression with a living fern. Trace the repeated leaflet pattern. Contrast the preserved outline with an artist’s choice of colour. Add a dated shell fossil.
 
+**Do**   Overlay the fossil impression and keep only features the trace supports.
+
 1. Point to preserved evidence.
 2. Match a feature across views.
 3. Choose a supported claim for a different fossil record.
@@ -1755,11 +2203,14 @@ Use dated museum records with clear scale bars. Mark examples from millions of y
 
 **Show**   Use museum records of an early whale relative with large hind limbs, a later relative with reduced limbs and a living whale. Use dates and skeletons. Show branching relatives, without claiming direct descent.
 
+**Do**   Align the dated skeletons at the same scale. Compare the hind limbs.
+
 1. Order two ages.
 2. Match limbs using the same scale.
 3. Describe a difference across three records in a fresh fossil series.
 
-**Ask**  “Which record shows the larger hind limbs here?”  
+**Ask**  “Show the larger hind limbs in these records.”
+
 **Hint**  “Compare the hind limbs against the scale bars.”  
 **Answer**  “Yes, the older record.”  
 
@@ -1768,6 +2219,8 @@ Use dated museum records with clear scale bars. Mark examples from millions of y
 ### 81  How an animal feature helps  ·  Communication
 
 **Show**   Enlarge a duck’s webbed foot and model the broad surface pushing water. Compare the long probing bill of a curlew in mud. Later show a seal flipper with its movement.
+
+**Do**   Try the bill model at two depths and mark the food it can reach.
 
 1. Identify a feature.
 2. Match a feature to its function.
@@ -1792,6 +2245,8 @@ Start with a plant the child can inspect. Move to population records only after 
 
 **Show**   Compare water storage in a succulent leaf with a thin leaf using labelled cutaways. Show a floating water lily leaf with air spaces. Later introduce a cactus stem storing water.
 
+**Do**   Open a water-storage cross section. Pair the feature with a need.
+
 1. Locate the feature.
 2. Link it to a need.
 3. Choose the explanation supported by a different habitat record.
@@ -1802,123 +2257,130 @@ Start with a plant the child can inspect. Move to population records only after 
 
 **At home**   Trace the water storage tissue in a plant diagram.
 
-### 83  Inherited differences across generations  ·  Learning
+### 83  Differences before the drought  ·  Learning
 
-**Show**   Use a fictional island seed-eater model. Birds already differ in inherited beak depth. Hard seeds remain in dry years. Data show more surviving young on average for deeper-beaked birds here.
+**Show**   In a fictional population, compare two beak depths before a drought. Beak depth is partly inherited in this model. Use parent and offspring records. Keep the same individuals unchanged.
 
-1. Identify the variation before drought.
-2. Compare surviving young per parent in matched groups.
-3. Predict which inherited feature may become more common.
+**Do**   Align the old portraits with the depth guide and mark both kinds on the earlier record.
 
-**Ask**  “Which group left more surviving young in this record?”  
-**Hint**  “Read both rows for the same dry year.”  
-**Answer**  “Yes, the deeper-beaked group.”  
+1. Find the deeper beak at the same scale.
+2. Identify both kinds before the dry year.
+3. Reject the claim that the drought made individual birds change beaks.
 
-**At home**   Move paper counters to represent offspring. Keep the parent pictures unchanged.
+**Ask**  “When were both beak depths already present?”
+
+**Hint**  “Check the record before the drought.”
+
+**Answer**  “Yes. Both were already present.”
+
+**At home**   Make two paper beak shapes and keep them unchanged.
+
+### 83b  Surviving young in the records  ·  Independence
+
+**Show**   Hard seeds remain in the dry years of the model. Compare the total numbers of surviving young for two equal-sized groups of parents over the same period. State that this is one environment.
+
+**Do**   Place offspring counters beside each fixed parent group and compare the two rows.
+
+1. Match counts to the right group.
+2. Compare surviving young for the same period.
+3. Interpret a new record where the opposite pattern occurs.
+
+**Ask**  “Which group left more surviving young in this record?”
+
+**Hint**  “Read both rows for the same dry year.”
+
+**Answer**  “Yes. The deeper-beaked group here.”
+
+**At home**   Try both outcomes with counters. Keep the parents unchanged.
 
 ### 84  An explanation for change  ·  Flexibility
 
 **Show**   Use samples of ten birds on three dated charts. Follow an inherited feature becoming more common over many generations. Name evolution. Compare a plant population with inherited drought tolerance.
 
+**Do**   Line up dated sets of ten counters and attach two pieces of evidence to a claim.
+
 1. Read the change in frequency.
 2. Link it to differences in reproduction.
 3. Assemble a possible explanation for a fresh population and name evidence needed to test it.
 
-**Ask**  “Which kind became more common?”  
-**Hint**  “Compare the share of each kind in each row.”  
-**Answer**  “Yes, more had deeper beaks.”  
+**Ask**  “Show the kind that became more common.”
+
+**Hint**  “Compare the share of each kind in each row.”
+
+**Answer**  “Yes, more had deeper beaks.”
 
 **At home**   Use ten counters per generation. Show a change in the group without changing an individual.
 
 > The primary ending returns to the courtyard branch. Look for a change in the child’s explanation, with no final test or demand to speak.
 
 
+## One programme with eight chapters
+
+**Design decision for the first three lessons and every later release**
+
+Use the Hub’s programme model from day one, following [My Body’s route](../human-body/route.js), [adult controls](../human-body/game.js) and [Hub rules §§9–11](../../RULES.md). Even a first sample with only First look present is a programme with one available chapter. Never grow one Reception ladder into a list for the whole subject. A chapter can be ahead, behind, resting, complete, hidden or restarted independently of every other chapter. No build or registration in this phase. Codex leads the project through implementation, testing and fixes. Nothing goes live until Kas says to publish.
+
+Use the shared Hub topic route, key sounds and answer strip being prepared for the My Body and Living Earth pattern. Check the merged kit interfaces at build time. The behavioural references here stand until then. Do not fork another app’s private implementation or commit a local substitute. No changes to the shared kit, existing Habitats deck, My Body or Living Earth are part of this plan.
+
+### Topic register and order
+
+Each primary reference appears once. Each reference below names a single stage. An animal appearing in Plants for pollination does not transfer progress to Animals. Within each row teach the references in the given order, grouped by school year.
+
+| Adult topic and stable chapter ID | Through Year 6 | Later KS3 only |
+| --- | --- | --- |
+| First look · `first-look` | 01, 02, 03, 04, 05, 06 | — |
+| Plants · `plants` | 07, 08, 09, 10, 11, 11b, 12, 31, 32, 33, 33b, 34, 35, 36, 37, 38, 39, 40, 41, 42, 42b | 94, 95, 96, 97, 98, 99 |
+| Animals · `animals` | 13, 14, 15, 15b, 16, 17, 18, 22, 25b, 43, 44, 45 | — |
+| Habitats and food · `habitats-food` | 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 52, 53, 54, 55, 56, 57 | 109, 110, 111, 112, 113, 114, 125, 126, 128 |
+| World habitats · `world-habitats` | 27b, 27c, 27d, 27e | — |
+| Life cycles · `life-cycles` | 23, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69 | 100, 101, 102, 103, 104, 105 |
+| Classification and cells · `classification` | 46, 47, 47b, 48, 49, 50, 51, 70, 71, 72, 73, 74, 75 | 85, 86, 87, 88, 89, 90, 91, 92, 93, 106, 107, 108 |
+| Inheritance and change · `inheritance` | 76, 77, 78, 79, 80, 81, 82, 83, 83b, 84 | 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 127, 129 |
+
+The single Reception topic keeps the ordinary new teaching sequence **01 → 02 → 03 → 04 → 05 → 06**. Warm-ups, reviews, support and deliberate grown-up changes can intervene. All six are directly teachable from a fresh start. Every later topic has its own entry lesson. A creature seen in 25b is introduced again before a question in 26 or 48 if needed.
+
+### What a parent can do
+
+| Where | Parent action | Result |
+| --- | --- | --- |
+| Front page, press and hold Grown-ups | **Start around** Reception, Year 3 or Year 5 | Set the starting floor and clear topic focus. Offer only supported starts. Apply the floor on entry as in My Body. Preserve further progress. Earlier work passed over supplies no evidence of learning. |
+| Same panel | **Work on one topic** | List available topics with year and place. Choose Animals and Carry on resumes Animals at its own place, through the work in that school year. It then rejoins the normal route. **Let the app choose** releases focus early. A completed topic offers practice. |
+| Within a chapter, press and hold Grown-ups | **Move to a stage** | Pick an open stage in this chapter to skip a section or go back. Start at its first step, show the model and clear the old turn. Earlier skipped items earn no stars, journal entries or independent answers. Other chapters keep their places. |
+| Same chapter panel | Adjust the step, replay teaching, set voice or sounds | Show current stage, step, recent first answers and the next progression rule. Easier and harder operate inside the stage. Replaying teaching returns to the unsolved item. |
+| Same chapter panel | **Start again** with two taps | Restart this chapter only. Keep earned stars. Discard transient choices, warm-ups, pending feedback and partial jobs from the old run. |
+| Parent Report, Show or hide games | Hide, lock or retire a topic and later restore it | Use the shared visibility policy. Remove ineligible chapters from Carry on, focus, reviews, journal browsing and direct links. Keep saved work. Restoring a topic makes it eligible at its own place. |
+| Parent Report, Progress and Now & Next | Inspect one chapter or put an allowed activity on the plan | Independent report rows. Honour Focus Lock and the normal sitting boundary. No topic link, old tab, journal or review can bypass the plan. |
+
+For example, a parent who wants to skip garden animals today opens First look and moves to **Look closely at a bird**. A parent who wants to leave a whole topic out uses the Parent Report. To come back to an earlier lesson in the same topic, use Move to a stage again. Topic focus is temporary. Finishing all available stages in one topic leaves it available for practice without completing the rest of Living Things.
+
+### Carry on and separate saves
+
+1. Register one future `program` at `science/living-things.html` with front-page settings under `program:science/living-things.html`. Keep only routing preferences and shared programme history there. Use the shared kit’s approved settings store. Never use one subject-wide level.
+2. A play link such as `?ch=first-look` resolves to the virtual chapter identity `science/living-things/first-look.html`. Each chapter owns a separate ladder and progress record, for example `progress:science/living-things/first-look.html`. Stable stage IDs survive reordered or inserted lessons. Restore by ID before considering a legacy index. The chapter owns its practice, review dates, met examples, partial jobs and help history.
+3. At every entry, return or settings change, check visibility and Focus Lock first. Honour valid grown-up focus, otherwise choose the lowest eligible unfinished school year. Pass completed work and side skills the ladder has moved on from. Rotate after up to three stages when another topic in that year is ready. A difficult chapter steps aside for other work with the usual every-other-day return.
+4. Supply only the stages open under the shared year, block and dependency rules. With later years still to come, report **up to date** for the pause. Avoid hard chapter prerequisites. Reintroduce an essential idea briefly after a jump. A hidden topic can never trap the child elsewhere.
+5. Follow the kit for warm-ups and due reviews. At most once a day, a cross-topic recall may use previously played eligible work with its original chapter attribution. Never generate recall from a jump, hidden topic or journal entry. When only completed topics remain, offer familiar practice. With none available, return calmly to the Hub’s adult guidance without a redirect loop.
+6. On a change of chapter or an adult jump, cancel the former voice, movement, pending answer and auto-advance. Restore only the destination chapter. A late tap or delayed callback must never affect the new turn. On return recalculate the route using the saved state.
+
+### Acceptance examples before expanding beyond First look
+
+Use disposable test records for another topic if only 01–03 are ready. Never expose fake lessons to children. These are future checks, not test results.
+
+- **Different places.** Leave Plants part-way through roots at 10. Focus on Animals, reach 16 and exit. Reopen Plants at 10 with its own step and Animals at 16 with its own record. Neither needs the journal. Check after reload and restore from backup.
+- **Skip inside a topic.** Go straight to 03 from a blank save, then back to 02. Both teach from scratch. No question, review credit or record of seeing an insect appears because of the jump.
+- **Finish a topic.** Finish World habitats with 27e while Habitats and food remains unfinished. Only World habitats is complete. Check practice, retirement, restoration, chapter restart and the two separate report rows.
+- **Change the starting point.** Start around Year 3 on a fresh profile. Confirm an eligible introduction, no false evidence for earlier work and no loss of higher existing work on another profile. Test focus release, end of a year, a stuck chapter, all hidden and a stale link under Focus Lock.
+- **Remove the book.** Repeat an identical set of actions with the journal on, off, unavailable and removed. Compare ladder position, reviews, stars, report, normal end card and next topic. They must agree, including when disabling it halfway through a collection.
+
 ## Where the first build stops
 
-**Build scope**
+Build only through Year 6 when authorised. Years 7–9 have no live route, chapter choices, review targets, artwork or locked placeholders. The adult report describes available work only. The final primary scene belongs to the end of the available route, even when 84 was visited early or a topic was retired. Retain familiar practice.
 
-Plan one Living Things programme through Year 9. The first build covers Reception to Year 6, stages 01–84. Stages 85–129 are a curriculum plan for later. They have no live lessons, artwork, progress targets or child-facing prompts in this first build.
+Before expansion, review [the script](SCRIPT.md) and trial the first three lessons on a real Chromebook, tablet and narrow phone using familiar communication supports. Then check an independent second topic before adding a year’s content. At 24 test whether the first spatial comparison really needs a map. At 39 test fair comparisons. At 57 test arrow direction. At 84 test an explanation against a fresh data set.
 
-| Teaching sequence | Stages | Scope and review point |
-| --- | --- | --- |
-| Reception to Year 2 | 01–33 | Begin with 01–03. Check recognition in new pictures before expanding. Return to the first map question at 24 to check that the location really helps. |
-| Years 3 and 4 | 34–57 | Check that an action models a real cause. Follow water and pollen routes. Test keys and food-chain arrows on new examples. |
-| Years 5 and 6 | 58–84 | Compare full life cycles, interpret data and explain change over generations. Finish the primary journey at 84. |
-| Years 7 to 9 | 85–129 | Future plan only. Revisit the curriculum, primary play observations and shared Hub rules before commissioning any KS3 work. |
+Keep 45 for movement in another animal, 50 for transferring a key, 67 for comparing methods, 69 for testing a prediction and 75 for rejecting a true but useless reason. Stage 76 now asks for evidence of a relationship. These are different judgements from the preceding lesson. Keep each short and revisit the split after observing real use.
 
-### End the primary experience positively
-
-After stage 84, return to the courtyard branch for a quiet ending. Keep the usual review and return options. The child sees no locked KS3 section or unfinished route. The adult report describes only the available work.
-
-### Give the activity a fair trial
-
-Review the learning script first, then the art and a small playable sample. Observe a child with the communication and sensory supports they usually use. Try the sample on a real Chromebook and tablet as well as a narrow phone view. Changes should follow what the child actually experienced.
-
-### Preserve the connection for later
-
-The leaf in 01 becomes the microscope specimen in 85. Seed movement in 42 becomes a measured enquiry in 103–105. Variation in 77–84 becomes the evidence for inheritance and selection in 115–123. These connections work without sharing any background map.
-
-> The proposed KS3 allocation is local to this course. England sets the science content for the key stage as a whole. The order can be revised when the older lessons are commissioned.
-
-
-## One route with six chapters
-
-**Programme design**
-
-The child sees one Carry on choice. The adult can focus on a topic or choose a starting point in the grown-up panel. Each chapter has separate progress, reviews and a Parent Report entry. The stage numbers here identify lessons, not a compulsory play order.
-
-| Proposed chapter | First build through Year 6 | Later KS3 plans |
-| --- | --- | --- |
-| Plants | 01, 04, 07–12, 31–42 | 94–99 |
-| Animals | 02–03, 13–18, 22, 43–45 | Animal examples continue in other chapters. |
-| Habitats and food | 05–06, 19–21, 24–30, 52–57 | 109–114, 125–126, 128 |
-| Life cycles | 23, 58–69 | 100–105 |
-| Classification and cells | 46–51, 70–75 | 85–93, 106–108 |
-| Inheritance and change | 76–84 | 115–124, 127, 129 |
-
-### Follow the Hub programme rules
-
-Carry on selects the earliest school band with available work. After up to three stages in one chapter, offer another ready chapter in that band. Give a difficult chapter a rest and revisit it on another day. A child’s interest in animals can develop while plant vocabulary is still emerging.
-
-### Protect the teaching order
-
-Within a chapter, keep each idea’s foundations first. If an activity uses ideas from other chapters, show the needed evidence again. For example, revisit a flower before comparing pollination in 101. Keep the last primary explanation at 84 for the end of the primary journey. Use short recaps if a grown-up starts later.
-
-### Keep the examples flexible
-
-At Reception the proposed first turns are a leaf, the animal on it and the bird’s beak. After that, the plant and habitat observations can alternate as the learner is ready. The optional activities on each year page follow the relevant knowledge, even if that lesson comes up on a different day.
-
-> This chapter grouping is a planning recommendation. The existing Habitats deck stays in place during planning. Decide how to register its successor and retain the old history with the Hub maintainer before publication.
-
-
-## The first three Reception lessons
-
-**Next step**
-
-Prepare one small teaching script for stages 01–03. This is an adult review brief for the script. Start on a low branch in the new courtyard. Leave the map out. The child can answer by a single tap or their usual communication method.
-
-### 01   A leaf
-
-Ollie says, “This is a leaf. I touch the leaf.” A hand touches one oak leaf beside a smooth bare twig. The child sees the same pair for the first unscored turn. “Tap the leaf.” If needed, “Look along the little stalk.” Later show a bean leaf, then mint in a photo. Vary which side the leaf is on.
-
-### 02   An animal on the leaf
-
-Preview a ladybird on a leaf and wait until it is still. “This ladybird is an animal.” Offer the ladybird and a pebble. Ask “Which is the animal?” A later turn introduces a snail beside a leaf, then a bird beside a stone. Use stills and tell the child before changing scale. Show a familiar pet instead if insects are uncomfortable.
-
-### 03   A bird’s beak
-
-Open on a robin’s head from the side. “This is the beak.” Touch it once. “Tap the beak.” Hint, “Look at the front of the head.” Introduce a duck’s broad bill and a pigeon’s shorter beak. If precise pointing is a barrier, offer two large cut-outs of the beak and feet.
-
-### What to prepare before artwork
-
-Write the exact shown example, words, first independent question, first hint, later help and accepted response for each stage. Specify three distinct examples plus genuine alternative choices. Sketch the tap areas and the still version of each change. Identify what can be omitted without losing the science.
-
-### What to observe in the first trial
-
-Can the child start without an explanation from the adult? Does the answer follow the object when its position changes? Can a still animal be recognised? Does a new bird need extra teaching? Record what helped. A pause or an awkward touch gives no evidence against understanding.
-
-> Review the words and picture list first. Then commission only the pictures for these three stages and try the small sample. Use the result to refine 04–06 before expanding the first build.
-
+The leaf in 01 can lead into the microscope in 85. Seed movement in 42 becomes a measured enquiry in 103–105. Variation in 77–84 leads into inheritance and selection in 115–123. Every future connection works without a prior page or a shared map. Check overlap with My Body and the then-current English curriculum before commissioning KS3.
 
 ## Cells and green plants
 
@@ -2524,7 +2986,7 @@ For a separate visit to A, record 4, 3, 3, 0. Three species were recorded that d
 
 ### Play after 120 and 129
 
-At 120, choose a display for two kinds of variation, then assemble the axes. At 129, curate a field notebook with a recommendation and a reason. A second reader asks one evidence question. The learner may revise the claim privately.
+At 120, choose a display for two kinds of variation, then assemble the axes. At 129, present one recommendation and a reason. A second reader asks one evidence question. The learner may revise the claim privately.
 
 ### Look again another day
 
@@ -2862,7 +3324,7 @@ Select more plantlets of the same variety and similar age. Repeat with checks tw
 
 **Enquiry records**
 
-Stages 83 and 84 use a simplified fictional bird population. Explain the model before asking for a prediction. In this example beak depth varies, is partly inherited and affects how well different seeds can be opened.
+Stages 83, 83b and 84 use a simplified fictional bird population. Explain the model before asking for a prediction. In this example beak depth varies, is partly inherited and affects how well different seeds can be opened.
 
 ### Compare two food supplies
 
@@ -2935,21 +3397,21 @@ Choose the record of young surviving on dry ground. Combine it with the informat
 
 **Teaching resources**
 
-Use these examples within the existing stages when the child is ready to transfer an idea. Each opens on the organism and the evidence it needs. No additional map, travel routine or geography knowledge is required.
+Teach the four World habitats stages in Year 2 as part of the ordinary route. These places are our examples for the habitat requirements. England does not prescribe a separate lesson for each. Revisit them for the new questions below. Each opens on the organism and the evidence it needs. No additional map, travel routine or geography knowledge is required.
 
-### Arctic tundra in 06 and 81
+### Arctic tundra in 27c and 81
 
 Start with a low shrub and a patch of lichen on open ground in summer. Compare vegetation with the courtyard. Later compare winter and summer records of an Arctic fox’s coat. Show a cutaway with trapped air and a warmth record. Ask which feature slows heat loss. Accept the insulating coat, independently of its colour.
 
-### Hot desert in 38 and 82
+### Hot desert in 27b, 38 and 82
 
 Pair a close view of a prickly pear with a woodland fern. Give dated watering records for each. “Which plant stayed firm with less frequent watering in these records?” Later open the fleshy green stem and trace the stored water. Establish that plants in dry habitats still need water.
 
-### Tropical rainforest in 37 and 50
+### Tropical rainforest in 27d, 38 and 50
 
 Look up through two layers of forest and show light readings at each. Ask which site received less light. Later give a two-way key for two pictured specimens, a fern with spore cases and an orchid with flowers. Supply the reproductive records so that the absence of a flower in one view is never decisive.
 
-### Coral reef in 24 and 53
+### Coral reef in 27e and 53
 
 Use a close-up of a small reef fish within branching coral. Explain that the coral is made by living animals. Show another dated view in which the branching structure has broken. “What is harder to find here now?” Offer a narrow sheltered gap or open water. The gap is lost. Avoid implying that every reef fish uses this shelter.
 
@@ -2964,15 +3426,15 @@ Revisit woodland, pond, shore and meadow in distinct close views. A flower-rich 
 
 **Curriculum reference**
 
-This is the living world strand of England’s science curriculum. The rows paraphrase the relevant DfE requirements. Stage numbers are planning references. They are not official curriculum codes.
+This is the living world strand of England’s science curriculum. The rows paraphrase the relevant DfE requirements. References include all lettered stages within the range. They are local planning labels. Fruit and seeds in 11b, decay in 42b and the model of selection in 83–83b develop or extend the published statements.
 
 | Band | Knowledge and enquiry | Stages |
 | --- | --- | --- |
 | Reception | The Natural World. Observe and draw animals and plants, compare familiar and contrasting environments, notice growth and seasonal changes. | 01–06 |
 | Year 1 | Name common wild and garden plants, deciduous and evergreen trees. Identify the basic structure of flowering plants and trees. | 07–12 |
 | Year 1 | Name fish, amphibians, reptiles, birds and mammals. Compare structures including pets. Name herbivores, carnivores and omnivores. | 13–18 |
-| Year 2 | Living, dead and never alive. Habitat suitability, microhabitats, plants and animals, interdependence, food sources and simple chains. | 19–21, 24–30 |
-| Year 2 | Animal needs and young growing into adults. Seeds and bulbs to maturity. Water, light and suitable temperature for growth and health. | 22–23, 31–33 |
+| Year 2 | Living, dead and never alive. Habitat suitability, microhabitats, plants and animals, interdependence, food sources and simple chains. | 19–21, 24–30 including 25b and 27b–27e |
+| Year 2 | Animal needs and young growing into adults. Seeds and bulbs to maturity. Water, light and suitable temperature for growth and health. | 22–23, 31–33b |
 | Year 3 | Functions of plant parts. Water transport, varying conditions and requirements. Pollination, seed formation and dispersal. Animal nutrition, skeleton and muscles. | 34–45 |
 | Year 4 | Group in different ways. Use keys locally and beyond. Consequences of environmental change. Build and interpret food chains with producers, predators and prey. | 46–57 |
 | Year 5 | Compare life cycles of a mammal, bird, amphibian and insect. Reproduction in some plants and animals. Observe and compare propagation. | 58–69 |
@@ -3084,7 +3546,7 @@ Move through the three steps when the first two answers are independently correc
 
 ### Protect new ideas
 
-Show new content before a scored question. Keep placement out of unfamiliar actions and concepts such as the first branching key, fertilisation or population charts. Plan a fluency check before the primary explanation in 84. Protect 83 as its foundation. Review new KS3 reasoning tasks separately before building them. Never skip the skill a later lesson relies on.
+Show new content before a scored question. Keep placement out of unfamiliar actions and concepts such as the first branching key, fertilisation or population charts. Plan a fluency check before the primary explanation in 84. Protect 83 and 83b as its foundations. Review new KS3 reasoning tasks separately before building them. If a grown-up skips ahead, include a short, unscored model of any essential earlier skill at the point of need.
 
 ### Help that fades
 
@@ -3136,7 +3598,7 @@ Can the relevant evidence be seen or accessed without reading? Could colour, pos
 
 ### Close the primary journey
 
-Return to the courtyard branch from stage 01. A new leaf opens. A caterpillar takes a bite. A bird settles nearby. Ollie says, “I can see how they are connected.” Offer a final look at the notebook, then the normal choice to stop or continue. No quiz interrupts the ending.
+Return to the courtyard branch from stage 01. A new leaf opens. A caterpillar takes a bite. A bird settles nearby. Ollie says, “I can see how they are connected.” Finish on the still branch. If enabled, the journal can offer a copy at the usual break. Use the normal choice to stop or continue in either case. No quiz interrupts the ending.
 
 
 ## Curriculum and project sources
@@ -3160,24 +3622,26 @@ Understanding the world in Reception, including local observation, contrasting e
 
 ### Learning Hub on GitHub
 
-Reviewed on the main branch at revision bc352ea. Links below point to that revision so the planning decisions can be traced even if the Hub changes.
+Reviewed on the main branch at revision 986212e. Links below point to that revision so the planning decisions can be traced even if the Hub changes.
 
-[Curriculum blueprint and stage mapping](https://github.com/kazkdp/Learning-hub/blob/bc352ea46a367e75b32ab77929ec7fb4d6439057/CURRICULUM-BLUEPRINT.md)  
+[Curriculum blueprint and stage mapping](https://github.com/kazkdp/Learning-hub/blob/986212e89edfd1ad70ebd402921913a3e77244fd/CURRICULUM-BLUEPRINT.md)
 Dual academic and access planning. The current Habitats deck has a single broad entry. Each future stage needs its own checked objective and home activity.
 
-[Curriculum register](https://github.com/kazkdp/Learning-hub/blob/bc352ea46a367e75b32ab77929ec7fb4d6439057/kit/curriculum.js)  
+[Curriculum register](https://github.com/kazkdp/Learning-hub/blob/986212e89edfd1ad70ebd402921913a3e77244fd/kit/curriculum.js)
 Existing My Body chapters, Living Earth stages and Habitats entry. No new official codes or live registrations are claimed here.
 
-[Hub teaching rules](https://github.com/kazkdp/Learning-hub/blob/bc352ea46a367e75b32ab77929ec7fb4d6439057/RULES.md)  
+[Hub teaching rules](https://github.com/kazkdp/Learning-hub/blob/986212e89edfd1ad70ebd402921913a3e77244fd/RULES.md)
 Sections 4 to 8 on progression, modelling, help and language. Shared ladder rules govern progress.
 
-[The My Body teaching route](https://github.com/kazkdp/Learning-hub/blob/bc352ea46a367e75b32ab77929ec7fb4d6439057/science/human-body/CLAUDE.md)  
+[Hub paper style and interaction guide](../../PAPER-LOOK.md) · [Voice guide](../../VOICE.md) · [My Body chapter route](../human-body/route.js) · [Shared ladder](../../kit/ladder.js)
+
+[The My Body teaching route](https://github.com/kazkdp/Learning-hub/blob/986212e89edfd1ad70ebd402921913a3e77244fd/science/human-body/CLAUDE.md)
 Chapter rotation, demonstrations and fair treatment of imprecise presses.
 
-[What Living Earth taught us](https://github.com/kazkdp/Learning-hub/blob/bc352ea46a367e75b32ab77929ec7fb4d6439057/science/living-earth/LEARNED.md)  
+[What Living Earth taught us](https://github.com/kazkdp/Learning-hub/blob/986212e89edfd1ad70ebd402921913a3e77244fd/science/living-earth/LEARNED.md)
 Playtest findings on repeated pictures, ambiguous choices, motion, clue size and transfer.
 
-[Why Living Earth needed more worlds](https://github.com/kazkdp/Learning-hub/blob/bc352ea46a367e75b32ab77929ec7fb4d6439057/science/living-earth/SCRIPT-WORLDS.md)  
+[Why Living Earth needed more worlds](https://github.com/kazkdp/Learning-hub/blob/986212e89edfd1ad70ebd402921913a3e77244fd/science/living-earth/SCRIPT-WORLDS.md)
 The stage 16 problem and the reason for using a different view when an idea cannot be seen clearly.
 
 > Living Things has its own four proposed maps and original settings. No Living Earth map or artwork is included. The source records were read for planning. Years 7 to 9 remain future proposals.
