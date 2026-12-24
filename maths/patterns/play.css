@@ -38,6 +38,10 @@ body[data-paper]:not(.turn-on) .stage { margin: 0; }
 }
 #panel .qrow::before { top: calc(50% - 13px); }
 #panel .q { font: 600 clamp(22px, 7.5cqw, 30px)/1.18 var(--font); color: inherit; }
+#panel .q mark {
+  color: #273f38; background: #ffda83; border-radius: .12em; padding: 0 .1em;
+  font-weight: 700; box-shadow: 0 .06em #bb8b42;
+}
 #panel .flavour { position: absolute; bottom: calc(100% + 5px); left: 0; font: 500 14px var(--font); border-radius: 5px; }
 #panel #say-btn, #help button, [data-paper] .go {
   padding: 0 14px; border-radius: 9px; border: 0; background: #f3e7d0 var(--paper-weave) center/176px;

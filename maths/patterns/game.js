@@ -204,8 +204,16 @@
   const FLAVOUR = { warm: 'Warm-up', review: 'Remember this one?', retry: 'Another one like that' };
   function drawAll() { drawTop(); drawPlay(); drawButtons(); }
   function drawPlay() {
-    $('#q').textContent = PZ.prompt;
-    $('#q').classList.toggle('long', PZ.prompt.length > 45);
+    const question = $('#q');
+    question.textContent = PZ.prompt;
+    question.classList.toggle('long', PZ.prompt.length > 45);
+    // Both directions use the same two words. Emphasise only the starting end.
+    const start = PZ.mech === 'order' && /\b(shortest|tallest)\b/.exec(PZ.prompt);
+    if (start) {
+      const mark = document.createElement('mark');
+      mark.textContent = start[0];
+      question.replaceChildren(PZ.prompt.slice(0, start.index), mark, PZ.prompt.slice(start.index + start[0].length));
+    }
     const fl = $('#flavour');
     fl.hidden = !(PLAN && FLAVOUR[PLAN.flavour]) || V.demo;
     fl.textContent = PLAN && FLAVOUR[PLAN.flavour] || '';
@@ -493,7 +501,7 @@
     copy: ['I look at the top train.', 'I make mine the same.'], next: [ALONG, 'This one comes next.'], ringNext: [ROUND, 'This bead comes next.'],
     carry: [ALONG, 'I keep it going.'], ringFinish: [ROUND, 'I keep it going.'],
     order: ['I look at all the towers.', () => (/tallest to/.test(PZ.prompt) ? 'I start with the tallest.' : 'I start with the shortest.')],
-    size: ['I look at the sizes.', 'This size comes next.'], tileRow: ['I look down the garden.', 'This row comes next.'], tileFinish: [TILES, 'I keep it going.'],
+    size: ['I look at the sizes.', 'This size comes next.'], tileRow: [TILES, 'This row comes next.'], tileFinish: [TILES, 'I keep it going.'],
     numNext: [JUMPS, 'This number comes next.'], gridNext: ['I look at the coloured numbers.', 'I count on. This one comes next.'], gridShape: ['I look at the coloured numbers.', 'This one matches.'],
     grow: [GROWS, 'This step comes next.'], growBuild: [GROWS, 'I build the next step.'], growAdd: ['I look for the new blocks.', 'This many are added.'],
     turnNext: [TURNS, 'This one comes next.'], flipNext: ['I look at how it flips.', 'This one comes next.'],
