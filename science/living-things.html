@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB" data-root=".." data-chapter-param="ch">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Living Things</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../kit/ui.css?v=2">
+  <link rel="stylesheet" href="../kit/topbar.css?v=2">
+  <link rel="stylesheet" href="../kit/paper.css?v=2">
+  <link rel="stylesheet" href="../kit/turn.css?v=4">
+  <link rel="stylesheet" href="../kit/feel.css?v=1">
+  <link rel="stylesheet" href="living-things/garden.css?v=1">
+  <link rel="preload" href="living-things/art/nasturtium.webp" as="image">
+</head>
+<body data-mode="kid" data-paper="sage" data-weave="linen">
+  <header class="topbar" id="topbar">
+    <a class="btn-home" href="../index.html"><span aria-hidden="true">🏠</span><span class="bar-label">Home</span></a>
+    <a class="btn-tool" href="./"><span aria-hidden="true">🔬</span><span class="bar-label">Science</span></a>
+    <div class="game-id"><h1 class="topbar-title">Living Things</h1><span class="stage-line" id="stageLine"></span></div>
+    <button class="btn-tool" id="soundBtn"><span class="ico">🔔</span><span class="tool-text">Sound on</span></button>
+    <button class="btn-tool" id="gpBtn" data-grownups><span class="ico">👪</span><span class="tool-text">Grown-ups</span></button>
+  </header>
+  <main class="turn-room" id="room">
+    <div id="desk">
+      <div id="stage"></div>
+      <div id="side">
+        <section class="pp-ask points-left" id="ask">
+          <h2 id="line" tabindex="-1" aria-live="polite"></h2>
+          <button id="hear" aria-label="Hear again"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12h5l7-6v20l-7-6H4zM21 11q5 5 0 10M25 6q10 10 0 20"/></svg></button>
+        </section>
+        <div id="actions"></div>
+        <div id="again"></div>
+      </div>
+    </div>
+  </main>
+  <div id="strip" class="strip" hidden>
+    <i class="strip-mark"><img src="../kit/art/turn/hand.webp" alt=""><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 17l7 7L26 9"/></svg></i>
+    <p role="status"><b id="stripHead"></b><span id="feedback" class="strip-text"></span></p>
+    <button class="pp-key" id="stripBtn">Next</button>
+  </div>
+  <dialog class="pp-sheet" id="adults" aria-labelledby="panelTitle">
+    <form method="dialog"><button class="pp-key is-lead">Close</button></form>
+    <h2 id="panelTitle">Living Things</h2>
+    <div id="routeControls"></div>
+    <section id="lessonControls" hidden>
+      <h3>First look</h3>
+      <p id="place"></p><p id="rule"></p><p id="record"></p>
+      <label>Move to a stage <select id="jump"></select></label>
+      <button class="pp-key" id="go">Go</button>
+      <div><button class="pp-key" id="easier">Easier</button> <button class="pp-key" id="harder">Harder</button></div>
+      <button class="pp-key" id="show">Show how to play</button>
+      <div id="lookAgain"></div>
+      <button class="pp-key" id="reset">Start this topic again</button>
+    </section>
+    <h3>Comfort settings</h3>
+    <button class="pp-key" id="sounds"></button>
+    <button class="pp-key" id="voice"></button>
+    <div id="journalSettings"></div>
+    <p><a href="../parent-report.html">Open the Parent Report</a></p>
+  </dialog>
+  <script src="../kit/store.js?v=5"></script>
+  <script src="../kit/stars.js"></script>
+  <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
+  <script src="../kit/hub-core.js?v=7"></script>
+  <script src="../kit/kit.js?v=29"></script>
+  <script src="../kit/curriculum.js?v=49"></script>
+  <script src="../kit/guard.js?v=1"></script>
+  <script src="../kit/ladder.js?v=7"></script>
+  <script src="../kit/turn.js?v=5"></script>
+  <script src="../kit/paper.js?v=1"></script>
+  <script src="../kit/feel.js?v=1"></script>
+  <script src="../kit/route.js?v=1"></script>
+  <script src="living-things/ch-first-look.js?v=1"></script>
+  <script src="living-things/paper-art.js?v=1"></script>
+  <script src="living-things/journal.js?v=1"></script>
+  <script src="living-things/game.js?v=1"></script>
+</body>
+</html>
