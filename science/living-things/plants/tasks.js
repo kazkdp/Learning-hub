@@ -209,3 +209,92 @@
   });
   PlantBook.kinds.sort = sort;
 })();
+
+// Assemble a picture from its registered cuts, or cards from successive states.
+// Each stop owns its hit area, independent of the size of the printed piece.
+PlantBook.assemble = (w, q, parts, fixed = 0) => {
+  const state = q.progress ||= {
+    done: parts.slice(0, fixed).map(p => p.id),
+    errors: 0
+  };
+  q.save?.();
+  let selected, api;
+  const zones = {};
+  const available = () => parts.filter(p => !state.done.includes(p.id));
+  for (const part of parts) {
+    const {
+      id,
+      to,
+      key,
+      from
+    } = part;
+    zones[id] = part.zone || to;
+    if (state.done.includes(id)) PlantBook.put(w, id, to, key);
+    else {
+      if (q.kind === 'build') {
+        const outline = PlantBook.put(w, 'outline' + id, to, key);
+        outline.style.filter = 'brightness(0) invert(1) drop-shadow(1px 2px 2px #482a16)';
+        outline.style.opacity = '.52';
+      }
+      PlantBook.put(w, id, from, key);
+    }
+  }
+
+  function select(p) {
+    api.arm();
+    selected = p;
+    for (const item of available()) item.handle.classList.toggle('selected', p === item)
+  }
+  async function seat(p, model = false) {
+    if (model) await Lessons.carry(w, p.id, p.from, p.to);
+    else await w.move(p.id, p.to, 480);
+    Feel.snap();
+    w.remove('outline' + p.id);
+    api.choice(p.id).hidden = true;
+    p.handle.remove();
+    state.done.push(p.id);
+    selected = null;
+    state.errors = 0;
+  }
+  return {
+    zones,
+    errors: () => state.errors,
+    guide: () => selected ? api.choice(selected.id) : available()[0]?.handle,
+    bind(a) {
+      api = a;
+      for (const p of parts) {
+        if (state.done.includes(p.id)) {
+          api.choice(p.id).hidden = true;
+          continue
+        }
+        const b = p.handle = api.hit(p.id, p.from);
+        b.dataset.part = p.id;
+        b.className = 'source';
+        b.onclick = () => select(p);
+        api.drag(b, w.get(p.id), target => {
+          select(p);
+          target?.click()
+        });
+      }
+    },
+    async attempt(id) {
+      if (!selected) return;
+      if (id !== selected.id) {
+        state.errors++;
+        await w.move(selected.id, zones[id], 330);
+        await w.move(selected.id, selected.from, 350);
+        return false
+      }
+      await seat(selected);
+      if (!available().length) return true
+    },
+    async win() {
+      for (const p of available()) await seat(p, true);
+      if (q.kind === 'build') {
+        w.pieces.replaceChildren();
+        const full = PlantBook.put(w, q.plant, parts[0].whole);
+        await Lessons.lift(full);
+      }
+    }
+  }
+};

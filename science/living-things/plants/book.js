@@ -8,7 +8,7 @@ const PlantBook = (() => {
       wait
     } = Garden;
   const familiar = new Set(
-    'can hand stone apple leaf flower bean seed snail frog robin ladybird shoot seedling shell water pour twig blossom pod sun sunflowerSeed'
+    'can hand bee stone apple leaf flower bean seed snail frog robin ladybird shoot seedling shell water pour twig blossom pod sun sunflowerSeed'
     .split(' '));
   const art = key => familiar.has(key) ? key : '@' + key;
   const put = (w, id, rect, key = id) => w.piece(id, rect, art(key));
