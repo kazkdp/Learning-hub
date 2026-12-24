@@ -1,0 +1,3480 @@
+{
+  "id": "exactly",
+  "title": "Exactly",
+  "band": "y2",
+  "pageCount": 15,
+  "topic": "Strange and funny",
+  "cloth": "gold",
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    {
+      "page": 1,
+      "image": "art/p01.webp",
+      "layout": "right",
+      "audio": "audio/p01.mp3",
+      "text": "On Saturday morning, a tall box came to Priya's house. The label said, \"One helper, for one day.\"\nThere was a knock. It came from inside the box.",
+      "words": [
+        {
+          "t": "On",
+          "k": "on",
+          "s": 0,
+          "e": 140
+        },
+        {
+          "t": "Saturday",
+          "k": "saturday",
+          "s": 140,
+          "e": 650
+        },
+        {
+          "t": "morning,",
+          "k": "morning",
+          "s": 650,
+          "e": 1100
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1100,
+          "e": 1180
+        },
+        {
+          "t": "tall",
+          "k": "tall",
+          "s": 1180,
+          "e": 1550
+        },
+        {
+          "t": "box",
+          "k": "box",
+          "s": 1550,
+          "e": 1900
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 1900,
+          "e": 2140
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 2140,
+          "e": 2240
+        },
+        {
+          "t": "Priya's",
+          "k": "priya's",
+          "s": 2240,
+          "e": 2600
+        },
+        {
+          "t": "house.",
+          "k": "house",
+          "s": 2600,
+          "e": 3080
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 3660,
+          "e": 3740
+        },
+        {
+          "t": "label",
+          "k": "label",
+          "s": 3740,
+          "e": 4100
+        },
+        {
+          "t": "said,",
+          "k": "said",
+          "s": 4100,
+          "e": 4530
+        },
+        {
+          "t": "\"One",
+          "k": "one",
+          "s": 4870,
+          "e": 5070
+        },
+        {
+          "t": "helper,",
+          "k": "helper",
+          "s": 5070,
+          "e": 5590
+        },
+        {
+          "t": "for",
+          "k": "for",
+          "s": 5790,
+          "e": 5940
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 5940,
+          "e": 6230
+        },
+        {
+          "t": "day.\"",
+          "k": "day",
+          "s": 6230,
+          "e": 6600
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "br": true,
+          "s": 7400,
+          "e": 7540
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 7540,
+          "e": 7680
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 7680,
+          "e": 7720
+        },
+        {
+          "t": "knock.",
+          "k": "knock",
+          "s": 7720,
+          "e": 8150
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 8460,
+          "e": 8590
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 8590,
+          "e": 8910
+        },
+        {
+          "t": "from",
+          "k": "from",
+          "s": 8910,
+          "e": 9110
+        },
+        {
+          "t": "inside",
+          "k": "inside",
+          "s": 9110,
+          "e": 9650
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9650,
+          "e": 9750
+        },
+        {
+          "t": "box.",
+          "k": "box",
+          "s": 9750,
+          "e": 10190
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "image": "art/p02.webp",
+      "layout": "left",
+      "audio": "audio/p02.mp3",
+      "text": "Out stepped a robot. \"Hello,\" he said. \"I am Exactly. I do exactly what you say.\"\n\"Good,\" said Dad. \"Gran is coming at four o'clock, and nothing is ready. Come in! Make yourself at home!\"\n\"I will do exactly that,\" said Exactly.",
+      "words": [
+        {
+          "t": "Out",
+          "k": "out",
+          "s": 160,
+          "e": 390
+        },
+        {
+          "t": "stepped",
+          "k": "stepped",
+          "s": 390,
+          "e": 730
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 730,
+          "e": 780
+        },
+        {
+          "t": "robot.",
+          "k": "robot",
+          "s": 780,
+          "e": 1290
+        },
+        {
+          "t": "\"Hello,\"",
+          "k": "hello",
+          "s": 2060,
+          "e": 2650
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 2910,
+          "e": 3040
+        },
+        {
+          "t": "said.",
+          "k": "said",
+          "s": 3040,
+          "e": 3400
+        },
+        {
+          "t": "\"I",
+          "k": "i",
+          "s": 3620,
+          "e": 3760
+        },
+        {
+          "t": "am",
+          "k": "am",
+          "s": 3760,
+          "e": 3930
+        },
+        {
+          "t": "Exactly.",
+          "k": "exactly",
+          "s": 4170,
+          "e": 4870
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 5150,
+          "e": 5250
+        },
+        {
+          "t": "do",
+          "k": "do",
+          "s": 5250,
+          "e": 5380
+        },
+        {
+          "t": "exactly",
+          "k": "exactly",
+          "s": 5380,
+          "e": 5840
+        },
+        {
+          "t": "what",
+          "k": "what",
+          "s": 5840,
+          "e": 6020
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 6020,
+          "e": 6150
+        },
+        {
+          "t": "say.\"",
+          "k": "say",
+          "s": 6150,
+          "e": 6600
+        },
+        {
+          "t": "\"Good,\"",
+          "k": "good",
+          "br": true,
+          "s": 7730,
+          "e": 8070
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 8510,
+          "e": 8740
+        },
+        {
+          "t": "Dad.",
+          "k": "dad",
+          "s": 8740,
+          "e": 9070
+        },
+        {
+          "t": "\"Gran",
+          "k": "gran",
+          "s": 9940,
+          "e": 10190
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 10190,
+          "e": 10320
+        },
+        {
+          "t": "coming",
+          "k": "coming",
+          "s": 10320,
+          "e": 10600
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 10600,
+          "e": 10680
+        },
+        {
+          "t": "four",
+          "k": "four",
+          "s": 10680,
+          "e": 10960
+        },
+        {
+          "t": "o'clock,",
+          "k": "o'clock",
+          "s": 10960,
+          "e": 11320
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 11320,
+          "e": 11580
+        },
+        {
+          "t": "nothing",
+          "k": "nothing",
+          "s": 11580,
+          "e": 11920
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 11920,
+          "e": 12050
+        },
+        {
+          "t": "ready.",
+          "k": "ready",
+          "s": 12050,
+          "e": 12420
+        },
+        {
+          "t": "Come",
+          "k": "come",
+          "s": 12560,
+          "e": 12750
+        },
+        {
+          "t": "in!",
+          "k": "in",
+          "s": 12750,
+          "e": 13030
+        },
+        {
+          "t": "Make",
+          "k": "make",
+          "s": 14230,
+          "e": 14460
+        },
+        {
+          "t": "yourself",
+          "k": "yourself",
+          "s": 14460,
+          "e": 14860
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 14860,
+          "e": 14970
+        },
+        {
+          "t": "home!\"",
+          "k": "home",
+          "s": 14970,
+          "e": 15380
+        },
+        {
+          "t": "\"I",
+          "k": "i",
+          "br": true,
+          "s": 16280,
+          "e": 16420
+        },
+        {
+          "t": "will",
+          "k": "will",
+          "s": 16420,
+          "e": 16600
+        },
+        {
+          "t": "do",
+          "k": "do",
+          "s": 16600,
+          "e": 16760
+        },
+        {
+          "t": "exactly",
+          "k": "exactly",
+          "s": 16760,
+          "e": 17280
+        },
+        {
+          "t": "that,\"",
+          "k": "that",
+          "s": 17280,
+          "e": 17800
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 17800,
+          "e": 18020
+        },
+        {
+          "t": "Exactly.",
+          "k": "exactly",
+          "s": 18020,
+          "e": 18660
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "image": "art/p03.webp",
+      "layout": "inset",
+      "audio": "audio/p03.mp3",
+      "text": "He took a saucepan. He took two wooden spoons and a pair of wellies. Then he looked for something tall and flat.\nHe took the front door.",
+      "words": [
+        {
+          "t": "He",
+          "k": "he",
+          "s": 160,
+          "e": 270
+        },
+        {
+          "t": "took",
+          "k": "took",
+          "s": 270,
+          "e": 460
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 460,
+          "e": 510
+        },
+        {
+          "t": "saucepan.",
+          "k": "saucepan",
+          "s": 510,
+          "e": 1270
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 1490,
+          "e": 1590
+        },
+        {
+          "t": "took",
+          "k": "took",
+          "s": 1590,
+          "e": 1790
+        },
+        {
+          "t": "two",
+          "k": "two",
+          "s": 1790,
+          "e": 2060
+        },
+        {
+          "t": "wooden",
+          "k": "wooden",
+          "s": 2060,
+          "e": 2320
+        },
+        {
+          "t": "spoons",
+          "k": "spoons",
+          "s": 2320,
+          "e": 2780
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 2780,
+          "e": 2870
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 2870,
+          "e": 2900
+        },
+        {
+          "t": "pair",
+          "k": "pair",
+          "s": 2900,
+          "e": 3170
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 3170,
+          "e": 3270
+        },
+        {
+          "t": "wellies.",
+          "k": "wellies",
+          "s": 3270,
+          "e": 3770
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 4060,
+          "e": 4210
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 4210,
+          "e": 4340
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 4340,
+          "e": 4530
+        },
+        {
+          "t": "for",
+          "k": "for",
+          "s": 4530,
+          "e": 4630
+        },
+        {
+          "t": "something",
+          "k": "something",
+          "s": 4630,
+          "e": 5020
+        },
+        {
+          "t": "tall",
+          "k": "tall",
+          "s": 5020,
+          "e": 5420
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 5420,
+          "e": 5530
+        },
+        {
+          "t": "flat.",
+          "k": "flat",
+          "s": 5530,
+          "e": 6010
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "br": true,
+          "s": 6360,
+          "e": 6470
+        },
+        {
+          "t": "took",
+          "k": "took",
+          "s": 6470,
+          "e": 6670
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6670,
+          "e": 6750
+        },
+        {
+          "t": "front",
+          "k": "front",
+          "s": 6750,
+          "e": 7020
+        },
+        {
+          "t": "door.",
+          "k": "door",
+          "s": 7020,
+          "e": 7480
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "image": "art/p04.webp",
+      "layout": "right",
+      "audio": "audio/p04.mp3",
+      "text": "When Dad came back, there were two robots. One had a saucepan for a head and a front door for a body.\n\"Who is that?\" said Dad.\n\"That is me,\" said Exactly. \"I am at home. I have made myself.\"",
+      "words": [
+        {
+          "t": "When",
+          "k": "when",
+          "s": 470,
+          "e": 690
+        },
+        {
+          "t": "Dad",
+          "k": "dad",
+          "s": 690,
+          "e": 910
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 910,
+          "e": 1140
+        },
+        {
+          "t": "back,",
+          "k": "back",
+          "s": 1140,
+          "e": 1420
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 1420,
+          "e": 1550
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 1550,
+          "e": 1650
+        },
+        {
+          "t": "two",
+          "k": "two",
+          "s": 1650,
+          "e": 1940
+        },
+        {
+          "t": "robots.",
+          "k": "robots",
+          "s": 1940,
+          "e": 2590
+        },
+        {
+          "t": "One",
+          "k": "one",
+          "s": 2940,
+          "e": 3130
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 3130,
+          "e": 3310
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3310,
+          "e": 3350
+        },
+        {
+          "t": "saucepan",
+          "k": "saucepan",
+          "s": 3350,
+          "e": 3930
+        },
+        {
+          "t": "for",
+          "k": "for",
+          "s": 3930,
+          "e": 4100
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 4100,
+          "e": 4130
+        },
+        {
+          "t": "head",
+          "k": "head",
+          "s": 4130,
+          "e": 4490
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 4700,
+          "e": 4850
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 4850,
+          "e": 4890
+        },
+        {
+          "t": "front",
+          "k": "front",
+          "s": 4890,
+          "e": 5220
+        },
+        {
+          "t": "door",
+          "k": "door",
+          "s": 5220,
+          "e": 5410
+        },
+        {
+          "t": "for",
+          "k": "for",
+          "s": 5410,
+          "e": 5590
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 5590,
+          "e": 5630
+        },
+        {
+          "t": "body.",
+          "k": "body",
+          "s": 5630,
+          "e": 6110
+        },
+        {
+          "t": "\"Who",
+          "k": "who",
+          "br": true,
+          "s": 6930,
+          "e": 7100
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 7100,
+          "e": 7250
+        },
+        {
+          "t": "that?\"",
+          "k": "that",
+          "s": 7250,
+          "e": 7740
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 7740,
+          "e": 8000
+        },
+        {
+          "t": "Dad.",
+          "k": "dad",
+          "s": 8000,
+          "e": 8350
+        },
+        {
+          "t": "\"That",
+          "k": "that",
+          "br": true,
+          "s": 8700,
+          "e": 8940
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 8940,
+          "e": 9100
+        },
+        {
+          "t": "me,\"",
+          "k": "me",
+          "s": 9100,
+          "e": 9510
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 9800,
+          "e": 10020
+        },
+        {
+          "t": "Exactly.",
+          "k": "exactly",
+          "s": 10020,
+          "e": 10650
+        },
+        {
+          "t": "\"I",
+          "k": "i",
+          "s": 10990,
+          "e": 11200
+        },
+        {
+          "t": "am",
+          "k": "am",
+          "s": 11200,
+          "e": 11340
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 11340,
+          "e": 11490
+        },
+        {
+          "t": "home.",
+          "k": "home",
+          "s": 11490,
+          "e": 11900
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 12290,
+          "e": 12420
+        },
+        {
+          "t": "have",
+          "k": "have",
+          "s": 12420,
+          "e": 12580
+        },
+        {
+          "t": "made",
+          "k": "made",
+          "s": 12580,
+          "e": 12820
+        },
+        {
+          "t": "myself.\"",
+          "k": "myself",
+          "s": 12820,
+          "e": 13560
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "image": "art/p05.webp",
+      "layout": "inset-right",
+      "audio": "audio/p05.mp3",
+      "text": "Priya thought it looked just like him.\n\"That's our front door!\" said Dad. \"Hold on a minute!\"\n\"I will do exactly that,\" said Exactly.\nHe took hold of Dad. He held on for one minute. Priya counted. Fifty-eight. Fifty-nine. Sixty. He let go.",
+      "words": [
+        {
+          "t": "Priya",
+          "k": "priya",
+          "s": 710,
+          "e": 980
+        },
+        {
+          "t": "thought",
+          "k": "thought",
+          "s": 980,
+          "e": 1260
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 1260,
+          "e": 1330
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 1330,
+          "e": 1520
+        },
+        {
+          "t": "just",
+          "k": "just",
+          "s": 1520,
+          "e": 1760
+        },
+        {
+          "t": "like",
+          "k": "like",
+          "s": 1760,
+          "e": 1980
+        },
+        {
+          "t": "him.",
+          "k": "him",
+          "s": 1980,
+          "e": 2270
+        },
+        {
+          "t": "\"That's",
+          "k": "that's",
+          "br": true,
+          "s": 3400,
+          "e": 3660
+        },
+        {
+          "t": "our",
+          "k": "our",
+          "s": 3660,
+          "e": 3770
+        },
+        {
+          "t": "front",
+          "k": "front",
+          "s": 3770,
+          "e": 4030
+        },
+        {
+          "t": "door!\"",
+          "k": "door",
+          "s": 4030,
+          "e": 4470
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 4750,
+          "e": 4980
+        },
+        {
+          "t": "Dad.",
+          "k": "dad",
+          "s": 4980,
+          "e": 5360
+        },
+        {
+          "t": "\"Hold",
+          "k": "hold",
+          "s": 5860,
+          "e": 6080
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 6080,
+          "e": 6190
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 6190,
+          "e": 6230
+        },
+        {
+          "t": "minute!\"",
+          "k": "minute-time",
+          "s": 6230,
+          "e": 6660
+        },
+        {
+          "t": "\"I",
+          "k": "i",
+          "br": true,
+          "s": 7720,
+          "e": 7830
+        },
+        {
+          "t": "will",
+          "k": "will",
+          "s": 7830,
+          "e": 7960
+        },
+        {
+          "t": "do",
+          "k": "do",
+          "s": 7960,
+          "e": 8090
+        },
+        {
+          "t": "exactly",
+          "k": "exactly",
+          "s": 8090,
+          "e": 8620
+        },
+        {
+          "t": "that,\"",
+          "k": "that",
+          "s": 8620,
+          "e": 9020
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 9210,
+          "e": 9450
+        },
+        {
+          "t": "Exactly.",
+          "k": "exactly",
+          "s": 9450,
+          "e": 10090
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "br": true,
+          "s": 11400,
+          "e": 11530
+        },
+        {
+          "t": "took",
+          "k": "took",
+          "s": 11530,
+          "e": 11740
+        },
+        {
+          "t": "hold",
+          "k": "hold",
+          "s": 11740,
+          "e": 11930
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 11930,
+          "e": 12030
+        },
+        {
+          "t": "Dad.",
+          "k": "dad",
+          "s": 12030,
+          "e": 12460
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 12730,
+          "e": 12860
+        },
+        {
+          "t": "held",
+          "k": "held",
+          "s": 12860,
+          "e": 13130
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 13130,
+          "e": 13320
+        },
+        {
+          "t": "for",
+          "k": "for",
+          "s": 13320,
+          "e": 13480
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 13480,
+          "e": 13680
+        },
+        {
+          "t": "minute.",
+          "k": "minute-time",
+          "s": 13680,
+          "e": 14140
+        },
+        {
+          "t": "Priya",
+          "k": "priya",
+          "s": 15090,
+          "e": 15410
+        },
+        {
+          "t": "counted.",
+          "k": "counted",
+          "s": 15410,
+          "e": 16030
+        },
+        {
+          "t": "Fifty-eight.",
+          "k": "fifty-eight",
+          "s": 17590,
+          "e": 18290
+        },
+        {
+          "t": "Fifty-nine.",
+          "k": "fifty-nine",
+          "s": 19340,
+          "e": 20140
+        },
+        {
+          "t": "Sixty.",
+          "k": "sixty",
+          "s": 21650,
+          "e": 22300
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 25010,
+          "e": 25120
+        },
+        {
+          "t": "let",
+          "k": "let",
+          "s": 25120,
+          "e": 25320
+        },
+        {
+          "t": "go.",
+          "k": "go",
+          "s": 25320,
+          "e": 25730
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "image": "art/p06.webp",
+      "layout": "left",
+      "audio": "audio/p06.mp3",
+      "text": "\"Now, please,\" said Dad, \"will you put that door back?\"\n\"I will do exactly that,\" said Exactly.\nHe carried the door all the way round the house, and he put it at the back.\nNow the house had two doors at the back, and none at the front.",
+      "words": [
+        {
+          "t": "\"Now,",
+          "k": "now",
+          "s": 0,
+          "e": 220
+        },
+        {
+          "t": "please,\"",
+          "k": "please",
+          "s": 220,
+          "e": 670
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 670,
+          "e": 990
+        },
+        {
+          "t": "Dad,",
+          "k": "dad",
+          "s": 990,
+          "e": 1310
+        },
+        {
+          "t": "\"will",
+          "k": "will",
+          "s": 1520,
+          "e": 1640
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 1640,
+          "e": 1750
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 1750,
+          "e": 1950
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 1950,
+          "e": 2170
+        },
+        {
+          "t": "door",
+          "k": "door",
+          "s": 2170,
+          "e": 2400
+        },
+        {
+          "t": "back?\"",
+          "k": "back",
+          "s": 2400,
+          "e": 2750
+        },
+        {
+          "t": "\"I",
+          "k": "i",
+          "br": true,
+          "s": 3150,
+          "e": 3260
+        },
+        {
+          "t": "will",
+          "k": "will",
+          "s": 3260,
+          "e": 3400
+        },
+        {
+          "t": "do",
+          "k": "do",
+          "s": 3400,
+          "e": 3550
+        },
+        {
+          "t": "exactly",
+          "k": "exactly",
+          "s": 3550,
+          "e": 4090
+        },
+        {
+          "t": "that,\"",
+          "k": "that",
+          "s": 4090,
+          "e": 4350
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 4350,
+          "e": 4580
+        },
+        {
+          "t": "Exactly.",
+          "k": "exactly",
+          "s": 4580,
+          "e": 5260
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "br": true,
+          "s": 5800,
+          "e": 5920
+        },
+        {
+          "t": "carried",
+          "k": "carried",
+          "s": 5920,
+          "e": 6270
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6270,
+          "e": 6350
+        },
+        {
+          "t": "door",
+          "k": "door",
+          "s": 6350,
+          "e": 6530
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 6530,
+          "e": 6900
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6900,
+          "e": 6980
+        },
+        {
+          "t": "way",
+          "k": "way",
+          "s": 6980,
+          "e": 7150
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 7150,
+          "e": 7440
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7440,
+          "e": 7500
+        },
+        {
+          "t": "house,",
+          "k": "house",
+          "s": 7500,
+          "e": 7910
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 8080,
+          "e": 8200
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 8200,
+          "e": 8260
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 8260,
+          "e": 8470
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 8470,
+          "e": 8580
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 8580,
+          "e": 8660
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8660,
+          "e": 8730
+        },
+        {
+          "t": "back.",
+          "k": "back",
+          "s": 8730,
+          "e": 9080
+        },
+        {
+          "t": "Now",
+          "k": "now",
+          "br": true,
+          "s": 9420,
+          "e": 9670
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9670,
+          "e": 9770
+        },
+        {
+          "t": "house",
+          "k": "house",
+          "s": 9770,
+          "e": 10100
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 10100,
+          "e": 10290
+        },
+        {
+          "t": "two",
+          "k": "two",
+          "s": 10290,
+          "e": 10490
+        },
+        {
+          "t": "doors",
+          "k": "doors",
+          "s": 10490,
+          "e": 10790
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 10790,
+          "e": 10860
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 10860,
+          "e": 10950
+        },
+        {
+          "t": "back,",
+          "k": "back",
+          "s": 10950,
+          "e": 11290
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 11480,
+          "e": 11670
+        },
+        {
+          "t": "none",
+          "k": "none",
+          "s": 11670,
+          "e": 11870
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 11870,
+          "e": 11960
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 11960,
+          "e": 12030
+        },
+        {
+          "t": "front.",
+          "k": "front",
+          "s": 12030,
+          "e": 12680
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "image": "art/p07.webp",
+      "layout": "right",
+      "audio": "audio/p07.mp3",
+      "text": "It was nearly four o'clock. Dad tried to lift the door by himself. It was very heavy.\n\"Don't just stand there,\" he puffed. \"Give me a hand!\"\n\"I will do exactly that,\" said Exactly.\nClick.",
+      "words": [
+        {
+          "t": "It",
+          "k": "it",
+          "s": 720,
+          "e": 850
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 850,
+          "e": 1030
+        },
+        {
+          "t": "nearly",
+          "k": "nearly",
+          "s": 1030,
+          "e": 1370
+        },
+        {
+          "t": "four",
+          "k": "four",
+          "s": 1370,
+          "e": 1650
+        },
+        {
+          "t": "o'clock.",
+          "k": "o'clock",
+          "s": 1650,
+          "e": 2120
+        },
+        {
+          "t": "Dad",
+          "k": "dad",
+          "s": 2570,
+          "e": 2870
+        },
+        {
+          "t": "tried",
+          "k": "tried",
+          "s": 2870,
+          "e": 3090
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 3090,
+          "e": 3190
+        },
+        {
+          "t": "lift",
+          "k": "lift",
+          "s": 3190,
+          "e": 3440
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3440,
+          "e": 3550
+        },
+        {
+          "t": "door",
+          "k": "door",
+          "s": 3550,
+          "e": 3790
+        },
+        {
+          "t": "by",
+          "k": "by",
+          "s": 3790,
+          "e": 3960
+        },
+        {
+          "t": "himself.",
+          "k": "himself",
+          "s": 3960,
+          "e": 4550
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 4950,
+          "e": 5070
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 5070,
+          "e": 5240
+        },
+        {
+          "t": "very",
+          "k": "very",
+          "s": 5240,
+          "e": 5530
+        },
+        {
+          "t": "heavy.",
+          "k": "heavy",
+          "s": 5530,
+          "e": 5940
+        },
+        {
+          "t": "\"Don't",
+          "k": "don't",
+          "br": true,
+          "s": 6930,
+          "e": 7150
+        },
+        {
+          "t": "just",
+          "k": "just",
+          "s": 7150,
+          "e": 7400
+        },
+        {
+          "t": "stand",
+          "k": "stand",
+          "s": 7400,
+          "e": 7760
+        },
+        {
+          "t": "there,\"",
+          "k": "there",
+          "s": 7760,
+          "e": 8060
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 8210,
+          "e": 8340
+        },
+        {
+          "t": "puffed.",
+          "k": "puffed",
+          "s": 8340,
+          "e": 8730
+        },
+        {
+          "t": "\"Give",
+          "k": "give",
+          "s": 9080,
+          "e": 9260
+        },
+        {
+          "t": "me",
+          "k": "me",
+          "s": 9260,
+          "e": 9410
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 9410,
+          "e": 9460
+        },
+        {
+          "t": "hand!\"",
+          "k": "hand",
+          "s": 9460,
+          "e": 9930
+        },
+        {
+          "t": "\"I",
+          "k": "i",
+          "br": true,
+          "s": 10560,
+          "e": 10680
+        },
+        {
+          "t": "will",
+          "k": "will",
+          "s": 10680,
+          "e": 10830
+        },
+        {
+          "t": "do",
+          "k": "do",
+          "s": 10830,
+          "e": 10970
+        },
+        {
+          "t": "exactly",
+          "k": "exactly",
+          "s": 10970,
+          "e": 11480
+        },
+        {
+          "t": "that,\"",
+          "k": "that",
+          "s": 11480,
+          "e": 11880
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 12400,
+          "e": 12630
+        },
+        {
+          "t": "Exactly.",
+          "k": "exactly",
+          "s": 12630,
+          "e": 13310
+        },
+        {
+          "t": "Click.",
+          "k": "click",
+          "br": true,
+          "s": 13680,
+          "e": 14070
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "image": "art/p08.webp",
+      "layout": "centre",
+      "audio": "audio/p08.mp3",
+      "text": "Now Dad had a door and a hand. The hand waved at him.\n\"Oh, stop!\" said Dad.\nSo Exactly stopped. He stopped with one foot in the air. Everything went quiet.",
+      "words": [
+        {
+          "t": "Now",
+          "k": "now",
+          "s": 330,
+          "e": 580
+        },
+        {
+          "t": "Dad",
+          "k": "dad",
+          "s": 580,
+          "e": 840
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 840,
+          "e": 1040
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1040,
+          "e": 1110
+        },
+        {
+          "t": "door",
+          "k": "door",
+          "s": 1110,
+          "e": 1490
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 1490,
+          "e": 1620
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1620,
+          "e": 1650
+        },
+        {
+          "t": "hand.",
+          "k": "hand",
+          "s": 1650,
+          "e": 2220
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 2510,
+          "e": 2600
+        },
+        {
+          "t": "hand",
+          "k": "hand",
+          "s": 2600,
+          "e": 2940
+        },
+        {
+          "t": "waved",
+          "k": "waved",
+          "s": 2940,
+          "e": 3260
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 3260,
+          "e": 3380
+        },
+        {
+          "t": "him.",
+          "k": "him",
+          "s": 3380,
+          "e": 3650
+        },
+        {
+          "t": "\"Oh,",
+          "k": "oh",
+          "br": true,
+          "s": 4330,
+          "e": 4440
+        },
+        {
+          "t": "stop!\"",
+          "k": "stop",
+          "s": 4440,
+          "e": 5000
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 5260,
+          "e": 5480
+        },
+        {
+          "t": "Dad.",
+          "k": "dad",
+          "s": 5480,
+          "e": 5860
+        },
+        {
+          "t": "So",
+          "k": "so",
+          "br": true,
+          "s": 6140,
+          "e": 6300
+        },
+        {
+          "t": "Exactly",
+          "k": "exactly",
+          "s": 6300,
+          "e": 6660
+        },
+        {
+          "t": "stopped.",
+          "k": "stopped",
+          "s": 6660,
+          "e": 7150
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 7670,
+          "e": 7800
+        },
+        {
+          "t": "stopped",
+          "k": "stopped",
+          "s": 7800,
+          "e": 8210
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 8210,
+          "e": 8320
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 8320,
+          "e": 8530
+        },
+        {
+          "t": "foot",
+          "k": "foot",
+          "s": 8530,
+          "e": 8760
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 8760,
+          "e": 8830
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8830,
+          "e": 8950
+        },
+        {
+          "t": "air.",
+          "k": "air",
+          "s": 8950,
+          "e": 9250
+        },
+        {
+          "t": "Everything",
+          "k": "everything",
+          "s": 9600,
+          "e": 10050
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 10050,
+          "e": 10220
+        },
+        {
+          "t": "quiet.",
+          "k": "quiet",
+          "s": 10220,
+          "e": 10760
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "image": "art/p09.webp",
+      "layout": "inset",
+      "audio": "audio/p09.mp3",
+      "text": "Priya walked all the way round Exactly. She thought about it.\n\"He isn't getting it wrong, Dad,\" she said. \"He does what we say. We don't say what we mean.\"",
+      "words": [
+        {
+          "t": "Priya",
+          "k": "priya",
+          "s": 740,
+          "e": 1040
+        },
+        {
+          "t": "walked",
+          "k": "walked",
+          "s": 1040,
+          "e": 1470
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 1470,
+          "e": 1730
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1730,
+          "e": 1800
+        },
+        {
+          "t": "way",
+          "k": "way",
+          "s": 1800,
+          "e": 2010
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 2010,
+          "e": 2490
+        },
+        {
+          "t": "Exactly.",
+          "k": "exactly",
+          "s": 2950,
+          "e": 3600
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 4530,
+          "e": 4680
+        },
+        {
+          "t": "thought",
+          "k": "thought",
+          "s": 4680,
+          "e": 4940
+        },
+        {
+          "t": "about",
+          "k": "about",
+          "s": 4940,
+          "e": 5240
+        },
+        {
+          "t": "it.",
+          "k": "it",
+          "s": 5240,
+          "e": 5440
+        },
+        {
+          "t": "\"He",
+          "k": "he",
+          "br": true,
+          "s": 6260,
+          "e": 6430
+        },
+        {
+          "t": "isn't",
+          "k": "isn't",
+          "s": 6430,
+          "e": 6660
+        },
+        {
+          "t": "getting",
+          "k": "getting",
+          "s": 6660,
+          "e": 6990
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 6990,
+          "e": 7060
+        },
+        {
+          "t": "wrong,",
+          "k": "wrong",
+          "s": 7060,
+          "e": 7350
+        },
+        {
+          "t": "Dad,\"",
+          "k": "dad",
+          "s": 7350,
+          "e": 7690
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 8080,
+          "e": 8250
+        },
+        {
+          "t": "said.",
+          "k": "said",
+          "s": 8250,
+          "e": 8560
+        },
+        {
+          "t": "\"He",
+          "k": "he",
+          "s": 9000,
+          "e": 9110
+        },
+        {
+          "t": "does",
+          "k": "does",
+          "s": 9110,
+          "e": 9330
+        },
+        {
+          "t": "what",
+          "k": "what",
+          "s": 9330,
+          "e": 9510
+        },
+        {
+          "t": "we",
+          "k": "we",
+          "s": 9510,
+          "e": 9620
+        },
+        {
+          "t": "say.",
+          "k": "say",
+          "s": 9620,
+          "e": 10070
+        },
+        {
+          "t": "We",
+          "k": "we",
+          "s": 10490,
+          "e": 10590
+        },
+        {
+          "t": "don't",
+          "k": "don't",
+          "s": 10590,
+          "e": 10790
+        },
+        {
+          "t": "say",
+          "k": "say",
+          "s": 10790,
+          "e": 10960
+        },
+        {
+          "t": "what",
+          "k": "what",
+          "s": 10960,
+          "e": 11190
+        },
+        {
+          "t": "we",
+          "k": "we",
+          "s": 11190,
+          "e": 11320
+        },
+        {
+          "t": "mean.\"",
+          "k": "mean",
+          "s": 11320,
+          "e": 11790
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "image": "art/p10.webp",
+      "layout": "left",
+      "audio": "audio/p10.mp3",
+      "text": "Dad opened his mouth. He shut it again. He sat down on the step.\n\"What did I mean?\" he said.\n\"What do you want?\" said Priya.\n\"I want the front door on the front of the house.\"\n\"Then say that,\" said Priya.",
+      "words": [
+        {
+          "t": "Dad",
+          "k": "dad",
+          "s": 160,
+          "e": 360
+        },
+        {
+          "t": "opened",
+          "k": "opened",
+          "s": 360,
+          "e": 660
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 660,
+          "e": 840
+        },
+        {
+          "t": "mouth.",
+          "k": "mouth",
+          "s": 840,
+          "e": 1290
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 1620,
+          "e": 1750
+        },
+        {
+          "t": "shut",
+          "k": "shut",
+          "s": 1750,
+          "e": 2010
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 2010,
+          "e": 2120
+        },
+        {
+          "t": "again.",
+          "k": "again",
+          "s": 2120,
+          "e": 2520
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 2900,
+          "e": 3030
+        },
+        {
+          "t": "sat",
+          "k": "sat",
+          "s": 3030,
+          "e": 3270
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 3270,
+          "e": 3530
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 3530,
+          "e": 3630
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3630,
+          "e": 3700
+        },
+        {
+          "t": "step.",
+          "k": "step",
+          "s": 3700,
+          "e": 4160
+        },
+        {
+          "t": "\"What",
+          "k": "what",
+          "br": true,
+          "s": 4720,
+          "e": 4890
+        },
+        {
+          "t": "did",
+          "k": "did",
+          "s": 4890,
+          "e": 5020
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 5020,
+          "e": 5130
+        },
+        {
+          "t": "mean?\"",
+          "k": "mean",
+          "s": 5130,
+          "e": 5480
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 5480,
+          "e": 5660
+        },
+        {
+          "t": "said.",
+          "k": "said",
+          "s": 5660,
+          "e": 6020
+        },
+        {
+          "t": "\"What",
+          "k": "what",
+          "br": true,
+          "s": 6580,
+          "e": 6770
+        },
+        {
+          "t": "do",
+          "k": "do",
+          "s": 6770,
+          "e": 6920
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 6920,
+          "e": 7060
+        },
+        {
+          "t": "want?\"",
+          "k": "want",
+          "s": 7060,
+          "e": 7570
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 7570,
+          "e": 7810
+        },
+        {
+          "t": "Priya.",
+          "k": "priya",
+          "s": 7810,
+          "e": 8190
+        },
+        {
+          "t": "\"I",
+          "k": "i",
+          "br": true,
+          "s": 8590,
+          "e": 8730
+        },
+        {
+          "t": "want",
+          "k": "want",
+          "s": 8730,
+          "e": 8920
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8920,
+          "e": 8980
+        },
+        {
+          "t": "front",
+          "k": "front",
+          "s": 8980,
+          "e": 9300
+        },
+        {
+          "t": "door",
+          "k": "door",
+          "s": 9300,
+          "e": 9500
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 9500,
+          "e": 9590
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9590,
+          "e": 9650
+        },
+        {
+          "t": "front",
+          "k": "front",
+          "s": 9650,
+          "e": 9920
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 9920,
+          "e": 9990
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9990,
+          "e": 10070
+        },
+        {
+          "t": "house.\"",
+          "k": "house",
+          "s": 10070,
+          "e": 10540
+        },
+        {
+          "t": "\"Then",
+          "k": "then",
+          "br": true,
+          "s": 10880,
+          "e": 11070
+        },
+        {
+          "t": "say",
+          "k": "say",
+          "s": 11070,
+          "e": 11300
+        },
+        {
+          "t": "that,\"",
+          "k": "that",
+          "s": 11300,
+          "e": 11690
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 12050,
+          "e": 12280
+        },
+        {
+          "t": "Priya.",
+          "k": "priya",
+          "s": 12280,
+          "e": 12650
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "image": "art/p11.webp",
+      "layout": "right",
+      "audio": "audio/p11.mp3",
+      "text": "Priya stood in front of Exactly.\n\"You can move now,\" she said. \"Please put your hand on the end of your arm. Then please carry this door to the front of the house, and put it where it was this morning.\"\n\"I will do exactly that,\" said Exactly.",
+      "words": [
+        {
+          "t": "Priya",
+          "k": "priya",
+          "s": 440,
+          "e": 730
+        },
+        {
+          "t": "stood",
+          "k": "stood",
+          "s": 730,
+          "e": 1060
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 1060,
+          "e": 1170
+        },
+        {
+          "t": "front",
+          "k": "front",
+          "s": 1170,
+          "e": 1500
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 1500,
+          "e": 1610
+        },
+        {
+          "t": "Exactly.",
+          "k": "exactly",
+          "s": 1880,
+          "e": 2430
+        },
+        {
+          "t": "\"You",
+          "k": "you",
+          "br": true,
+          "s": 3090,
+          "e": 3230
+        },
+        {
+          "t": "can",
+          "k": "can",
+          "s": 3230,
+          "e": 3390
+        },
+        {
+          "t": "move",
+          "k": "move",
+          "s": 3390,
+          "e": 3700
+        },
+        {
+          "t": "now,\"",
+          "k": "now",
+          "s": 3700,
+          "e": 4050
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 4350,
+          "e": 4500
+        },
+        {
+          "t": "said.",
+          "k": "said",
+          "s": 4500,
+          "e": 4770
+        },
+        {
+          "t": "\"Please",
+          "k": "please",
+          "s": 5230,
+          "e": 5480
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 5480,
+          "e": 5630
+        },
+        {
+          "t": "your",
+          "k": "your",
+          "s": 5630,
+          "e": 5740
+        },
+        {
+          "t": "hand",
+          "k": "hand",
+          "s": 5740,
+          "e": 6010
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 6010,
+          "e": 6090
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6090,
+          "e": 6220
+        },
+        {
+          "t": "end",
+          "k": "end",
+          "s": 6220,
+          "e": 6440
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 6440,
+          "e": 6520
+        },
+        {
+          "t": "your",
+          "k": "your",
+          "s": 6520,
+          "e": 6630
+        },
+        {
+          "t": "arm.",
+          "k": "arm",
+          "s": 6630,
+          "e": 7050
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 7730,
+          "e": 7890
+        },
+        {
+          "t": "please",
+          "k": "please",
+          "s": 7890,
+          "e": 8210
+        },
+        {
+          "t": "carry",
+          "k": "carry",
+          "s": 8210,
+          "e": 8510
+        },
+        {
+          "t": "this",
+          "k": "this",
+          "s": 8510,
+          "e": 8710
+        },
+        {
+          "t": "door",
+          "k": "door",
+          "s": 8710,
+          "e": 8920
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 8920,
+          "e": 9030
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9030,
+          "e": 9120
+        },
+        {
+          "t": "front",
+          "k": "front",
+          "s": 9120,
+          "e": 9380
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 9380,
+          "e": 9450
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9450,
+          "e": 9530
+        },
+        {
+          "t": "house,",
+          "k": "house",
+          "s": 9530,
+          "e": 9960
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 9960,
+          "e": 10310
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 10310,
+          "e": 10520
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 10520,
+          "e": 10660
+        },
+        {
+          "t": "where",
+          "k": "where",
+          "s": 10660,
+          "e": 10830
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 10830,
+          "e": 10930
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 10930,
+          "e": 11160
+        },
+        {
+          "t": "this",
+          "k": "this",
+          "s": 11160,
+          "e": 11350
+        },
+        {
+          "t": "morning.\"",
+          "k": "morning",
+          "s": 11350,
+          "e": 11770
+        },
+        {
+          "t": "\"I",
+          "k": "i",
+          "br": true,
+          "s": 12480,
+          "e": 12590
+        },
+        {
+          "t": "will",
+          "k": "will",
+          "s": 12590,
+          "e": 12750
+        },
+        {
+          "t": "do",
+          "k": "do",
+          "s": 12750,
+          "e": 12890
+        },
+        {
+          "t": "exactly",
+          "k": "exactly",
+          "s": 12890,
+          "e": 13430
+        },
+        {
+          "t": "that,\"",
+          "k": "that",
+          "s": 13430,
+          "e": 13760
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 14000,
+          "e": 14230
+        },
+        {
+          "t": "Exactly.",
+          "k": "exactly",
+          "s": 14230,
+          "e": 14860
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "image": "art/p12.webp",
+      "layout": "inset-right",
+      "audio": "audio/p12.mp3",
+      "text": "And he did. The door fitted. It opened. It shut.\nThe other Exactly needed a new body, so Exactly gave him the box.\nThen it was four o'clock. Knock, knock, knock!",
+      "words": [
+        {
+          "t": "And",
+          "k": "and",
+          "s": 540,
+          "e": 730
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 730,
+          "e": 840
+        },
+        {
+          "t": "did.",
+          "k": "did",
+          "s": 840,
+          "e": 1260
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 1640,
+          "e": 1750
+        },
+        {
+          "t": "door",
+          "k": "door",
+          "s": 1750,
+          "e": 1990
+        },
+        {
+          "t": "fitted.",
+          "k": "fitted",
+          "s": 1990,
+          "e": 2670
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 2670,
+          "e": 2820
+        },
+        {
+          "t": "opened.",
+          "k": "opened",
+          "s": 2820,
+          "e": 3280
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 3280,
+          "e": 3390
+        },
+        {
+          "t": "shut.",
+          "k": "shut",
+          "s": 3390,
+          "e": 3840
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "br": true,
+          "s": 4030,
+          "e": 4200
+        },
+        {
+          "t": "other",
+          "k": "other",
+          "s": 4200,
+          "e": 4420
+        },
+        {
+          "t": "Exactly",
+          "k": "exactly",
+          "s": 4420,
+          "e": 4970
+        },
+        {
+          "t": "needed",
+          "k": "needed",
+          "s": 4970,
+          "e": 5290
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 5290,
+          "e": 5320
+        },
+        {
+          "t": "new",
+          "k": "new",
+          "s": 5320,
+          "e": 5540
+        },
+        {
+          "t": "body,",
+          "k": "body",
+          "s": 5540,
+          "e": 5960
+        },
+        {
+          "t": "so",
+          "k": "so",
+          "s": 5960,
+          "e": 6140
+        },
+        {
+          "t": "Exactly",
+          "k": "exactly",
+          "s": 6140,
+          "e": 6690
+        },
+        {
+          "t": "gave",
+          "k": "gave",
+          "s": 6690,
+          "e": 6930
+        },
+        {
+          "t": "him",
+          "k": "him",
+          "s": 6930,
+          "e": 7090
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7090,
+          "e": 7170
+        },
+        {
+          "t": "box.",
+          "k": "box",
+          "s": 7170,
+          "e": 7640
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "br": true,
+          "s": 8030,
+          "e": 8200
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 8200,
+          "e": 8280
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 8280,
+          "e": 8440
+        },
+        {
+          "t": "four",
+          "k": "four",
+          "s": 8440,
+          "e": 8660
+        },
+        {
+          "t": "o'clock.",
+          "k": "o'clock",
+          "s": 8660,
+          "e": 9090
+        },
+        {
+          "t": "Knock,",
+          "k": "knock",
+          "s": 9280,
+          "e": 9560
+        },
+        {
+          "t": "knock,",
+          "k": "knock",
+          "s": 9560,
+          "e": 9810
+        },
+        {
+          "t": "knock!",
+          "k": "knock",
+          "s": 9810,
+          "e": 10170
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "image": "art/p13.webp",
+      "layout": "left",
+      "audio": "audio/p13.mp3",
+      "text": "In came Gran. \"What a day!\" she said. \"I'm so hungry, I could eat a horse!\"\nExactly looked at Gran. He looked out of the window. There was a horse in the field.\n\"She means a sandwich!\" said Dad and Priya.",
+      "words": [
+        {
+          "t": "In",
+          "k": "in",
+          "s": 340,
+          "e": 590
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 590,
+          "e": 900
+        },
+        {
+          "t": "Gran.",
+          "k": "gran",
+          "s": 900,
+          "e": 1370
+        },
+        {
+          "t": "\"What",
+          "k": "what",
+          "s": 1560,
+          "e": 1730
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1730,
+          "e": 1790
+        },
+        {
+          "t": "day!\"",
+          "k": "day",
+          "s": 1790,
+          "e": 2110
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 2110,
+          "e": 2280
+        },
+        {
+          "t": "said.",
+          "k": "said",
+          "s": 2280,
+          "e": 2570
+        },
+        {
+          "t": "\"I'm",
+          "k": "i'm",
+          "s": 2760,
+          "e": 2900
+        },
+        {
+          "t": "so",
+          "k": "so",
+          "s": 2900,
+          "e": 3120
+        },
+        {
+          "t": "hungry,",
+          "k": "hungry",
+          "s": 3120,
+          "e": 3530
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 3530,
+          "e": 3670
+        },
+        {
+          "t": "could",
+          "k": "could",
+          "s": 3670,
+          "e": 3820
+        },
+        {
+          "t": "eat",
+          "k": "eat",
+          "s": 3820,
+          "e": 3960
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3960,
+          "e": 4040
+        },
+        {
+          "t": "horse!\"",
+          "k": "horse",
+          "s": 4040,
+          "e": 4570
+        },
+        {
+          "t": "Exactly",
+          "k": "exactly",
+          "br": true,
+          "s": 4730,
+          "e": 5260
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 5260,
+          "e": 5490
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 5490,
+          "e": 5570
+        },
+        {
+          "t": "Gran.",
+          "k": "gran",
+          "s": 5570,
+          "e": 5990
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 6560,
+          "e": 6690
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 6690,
+          "e": 6920
+        },
+        {
+          "t": "out",
+          "k": "out",
+          "s": 6920,
+          "e": 7080
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 7080,
+          "e": 7160
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7160,
+          "e": 7230
+        },
+        {
+          "t": "window.",
+          "k": "window",
+          "s": 7230,
+          "e": 7690
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "s": 7970,
+          "e": 8090
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 8090,
+          "e": 8220
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 8220,
+          "e": 8270
+        },
+        {
+          "t": "horse",
+          "k": "horse",
+          "s": 8270,
+          "e": 8630
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 8630,
+          "e": 8720
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8720,
+          "e": 8780
+        },
+        {
+          "t": "field.",
+          "k": "field",
+          "s": 8780,
+          "e": 9260
+        },
+        {
+          "t": "\"She",
+          "k": "she",
+          "br": true,
+          "s": 9670,
+          "e": 9850
+        },
+        {
+          "t": "means",
+          "k": "means",
+          "s": 9850,
+          "e": 10140
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 10140,
+          "e": 10170
+        },
+        {
+          "t": "sandwich!\"",
+          "k": "sandwich",
+          "s": 10170,
+          "e": 10930
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 11050,
+          "e": 11270
+        },
+        {
+          "t": "Dad",
+          "k": "dad",
+          "s": 11270,
+          "e": 11540
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 11540,
+          "e": 11700
+        },
+        {
+          "t": "Priya.",
+          "k": "priya",
+          "s": 11700,
+          "e": 12140
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "image": "art/p14.webp",
+      "layout": "right",
+      "audio": "audio/p14.mp3",
+      "text": "After tea, it began to get dark.\n\"One helper, for one day,\" said Exactly. \"The day is finished. I will get in my box.\"\nBut the other Exactly was wearing it.",
+      "words": [
+        {
+          "t": "After",
+          "k": "after",
+          "s": 740,
+          "e": 1020
+        },
+        {
+          "t": "tea,",
+          "k": "tea",
+          "s": 1020,
+          "e": 1410
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 1410,
+          "e": 1480
+        },
+        {
+          "t": "began",
+          "k": "began",
+          "s": 1480,
+          "e": 1810
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 1810,
+          "e": 1890
+        },
+        {
+          "t": "get",
+          "k": "get",
+          "s": 1890,
+          "e": 2110
+        },
+        {
+          "t": "dark.",
+          "k": "dark",
+          "s": 2110,
+          "e": 2610
+        },
+        {
+          "t": "\"One",
+          "k": "one",
+          "br": true,
+          "s": 3490,
+          "e": 3720
+        },
+        {
+          "t": "helper,",
+          "k": "helper",
+          "s": 3720,
+          "e": 4190
+        },
+        {
+          "t": "for",
+          "k": "for",
+          "s": 4190,
+          "e": 4370
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 4370,
+          "e": 4690
+        },
+        {
+          "t": "day,\"",
+          "k": "day",
+          "s": 4690,
+          "e": 5110
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 5240,
+          "e": 5590
+        },
+        {
+          "t": "Exactly.",
+          "k": "exactly",
+          "s": 5590,
+          "e": 6270
+        },
+        {
+          "t": "\"The",
+          "k": "the",
+          "s": 6750,
+          "e": 6860
+        },
+        {
+          "t": "day",
+          "k": "day",
+          "s": 6860,
+          "e": 7090
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 7090,
+          "e": 7260
+        },
+        {
+          "t": "finished.",
+          "k": "finished",
+          "s": 7260,
+          "e": 7720
+        },
+        {
+          "t": "I",
+          "k": "i",
+          "s": 7910,
+          "e": 8000
+        },
+        {
+          "t": "will",
+          "k": "will",
+          "s": 8000,
+          "e": 8140
+        },
+        {
+          "t": "get",
+          "k": "get",
+          "s": 8140,
+          "e": 8350
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 8350,
+          "e": 8420
+        },
+        {
+          "t": "my",
+          "k": "my",
+          "s": 8420,
+          "e": 8560
+        },
+        {
+          "t": "box.\"",
+          "k": "box",
+          "s": 8560,
+          "e": 9080
+        },
+        {
+          "t": "But",
+          "k": "but",
+          "br": true,
+          "s": 9830,
+          "e": 9990
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9990,
+          "e": 10170
+        },
+        {
+          "t": "other",
+          "k": "other",
+          "s": 10170,
+          "e": 10470
+        },
+        {
+          "t": "Exactly",
+          "k": "exactly",
+          "s": 10470,
+          "e": 11040
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 11040,
+          "e": 11220
+        },
+        {
+          "t": "wearing",
+          "k": "wearing",
+          "s": 11220,
+          "e": 11580
+        },
+        {
+          "t": "it.",
+          "k": "it",
+          "s": 11580,
+          "e": 11920
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "image": "art/p15.webp",
+      "layout": "inset",
+      "audio": "audio/p15.mp3",
+      "text": "\"Will you stay with us?\" said Priya.\n\"For how long?\" said Exactly.\nPriya thought hard. She wanted to say exactly what she meant.\n\"Always,\" said Priya.\n\"I will do exactly that,\" said Exactly.",
+      "words": [
+        {
+          "t": "\"Will",
+          "k": "will",
+          "s": 490,
+          "e": 590
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 590,
+          "e": 730
+        },
+        {
+          "t": "stay",
+          "k": "stay",
+          "s": 730,
+          "e": 1010
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 1010,
+          "e": 1170
+        },
+        {
+          "t": "us?\"",
+          "k": "us",
+          "s": 1170,
+          "e": 1360
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 1360,
+          "e": 1580
+        },
+        {
+          "t": "Priya.",
+          "k": "priya",
+          "s": 1580,
+          "e": 1900
+        },
+        {
+          "t": "\"For",
+          "k": "for",
+          "br": true,
+          "s": 2320,
+          "e": 2460
+        },
+        {
+          "t": "how",
+          "k": "how",
+          "s": 2460,
+          "e": 2610
+        },
+        {
+          "t": "long?\"",
+          "k": "long",
+          "s": 2610,
+          "e": 3110
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 3350,
+          "e": 3560
+        },
+        {
+          "t": "Exactly.",
+          "k": "exactly",
+          "s": 3560,
+          "e": 4250
+        },
+        {
+          "t": "Priya",
+          "k": "priya",
+          "br": true,
+          "s": 4670,
+          "e": 4900
+        },
+        {
+          "t": "thought",
+          "k": "thought",
+          "s": 4900,
+          "e": 5190
+        },
+        {
+          "t": "hard.",
+          "k": "hard",
+          "s": 5190,
+          "e": 5630
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 5930,
+          "e": 6070
+        },
+        {
+          "t": "wanted",
+          "k": "wanted",
+          "s": 6070,
+          "e": 6390
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 6390,
+          "e": 6480
+        },
+        {
+          "t": "say",
+          "k": "say",
+          "s": 6480,
+          "e": 6690
+        },
+        {
+          "t": "exactly",
+          "k": "exactly",
+          "s": 6690,
+          "e": 7150
+        },
+        {
+          "t": "what",
+          "k": "what",
+          "s": 7150,
+          "e": 7320
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 7320,
+          "e": 7460
+        },
+        {
+          "t": "meant.",
+          "k": "meant",
+          "s": 7460,
+          "e": 7800
+        },
+        {
+          "t": "\"Always,\"",
+          "k": "always",
+          "br": true,
+          "s": 8320,
+          "e": 8790
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 8790,
+          "e": 9040
+        },
+        {
+          "t": "Priya.",
+          "k": "priya",
+          "s": 9040,
+          "e": 9370
+        },
+        {
+          "t": "\"I",
+          "k": "i",
+          "br": true,
+          "s": 9830,
+          "e": 9930
+        },
+        {
+          "t": "will",
+          "k": "will",
+          "s": 9930,
+          "e": 10070
+        },
+        {
+          "t": "do",
+          "k": "do",
+          "s": 10070,
+          "e": 10220
+        },
+        {
+          "t": "exactly",
+          "k": "exactly",
+          "s": 10220,
+          "e": 10770
+        },
+        {
+          "t": "that,\"",
+          "k": "that",
+          "s": 10770,
+          "e": 11160
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 11350,
+          "e": 11570
+        },
+        {
+          "t": "Exactly.",
+          "k": "exactly",
+          "s": 11570,
+          "e": 12250
+        }
+      ]
+    }
+  ]
+}
