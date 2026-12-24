@@ -10,6 +10,8 @@ This file locks the permanent rules for every custom picture book in the Learnin
 books/
 ├── LIBRARY-RULES.md          # This locked contract
 ├── catalog.json              # Single shelf index read by library/index.html
+├── series.json               # The characters and worlds that have more than one book
+├── STORY-PLAN.md             # What each book is about, and the rules for a good story
 ├── _words/
 │   ├── words-map.json        # Shared deduplicated single-word phonics + audio dictionary
 │   └── audio/
@@ -51,7 +53,7 @@ books/
 
 1. **Never bake text into illustrations.** Every `art/p01.webp`…`pNN.webp` is a clean picture with no words in it. The reader prints the words itself, as real word buttons, so letter size, spacing, the Reading Ruler and word taps work on every screen. There is one look, with nothing to choose (Kas, 22 Dec 2026): the words stand in the quiet part of the painting, and the words never cover a face, an action or a clue, and always stand out clearly.
 2. **Upfront predictability (`RULES.md` §3).** Always display the exact page position (`Page 1 of N`) from the first page. Never add surprise scored quizzes, timers, countdowns, or UK year-group badges (`EYFS`, `Year 1`, etc.) on the child's Library shelf or reader screen.
-3. **Literal-first, concrete British English.** Use UK spelling (*colour*, *favourite*, *mum*, *lorry*, *biscuit*), concrete literal descriptions, and calm, predictable sentence structures matched explicitly to one UK curriculum band (`eyfs`, `y1` … `y6`).
+3. **Literal-first, concrete British English.** Use UK spelling (*colour*, *favourite*, *mum*, *lorry*, *biscuit*), concrete literal descriptions, and calm, predictable sentence structures matched explicitly to one UK curriculum band (`eyfs`, `y1` … `y6`). The worlds may be as strange as you like; the words for them stay plain. What the band means, and what makes a good story: `STORY-PLAN.md`.
 4. **Default = Read Myself (NO Echo Mode).** Every page opens calm and silent so the child reads at their own pace.
    - Tapping any word once plays its single-word British clip and silently logs it as a word tapped for help (grown-ups only).
    - Tapping the same word a second time reveals a calm phonics breakdown (`as · tro · naut`) directly beside/above the word and gently replays the clip.
@@ -87,7 +89,8 @@ books/
 - `id`: lowercase URL-safe slug matching `books/<slug>/` (`^[a-z0-9-]+$`).
 - `band`: one of `"eyfs"`, `"y1"` … `"y6"` (used strictly in `kit/curriculum.js` and `parent-report.html`, never shown on child screens).
 - `pageCount`: positive integer matching `book.json`'s `pages.length`.
-- `topic`: the shelf, and the shape of the paper window on the title page (a doorway, a tunnel, a magnifying glass, a castle window, a cloud or a stage). The reader makes the title page by itself from `cover.webp`. One of `Everyday stories`, `Tales everyone knows`, `The real world`, `Feelings and new places`, `Mysteries`, `Poems and plays`.
+- `topic`: the shelf, and the shape of the paper window on the title page (a doorway, a tunnel, a magnifying glass, a castle window, a cloud, a stage or a splat). The reader makes the title page by itself from `cover.webp`. One of `Everyday stories`, `Tales everyone knows`, `The real world`, `Feelings and new places`, `Mysteries`, `Poems and plays`, `Strange and funny` (our own made-up worlds).
+- `series` (in `story.json` and `catalog.json`), only when the book belongs to someone we meet again: one of the names in `books/series.json`, such as `Pip`. Two or more books with the same one stand together in the bookcase, under that name. For a new character or world, add its name to `series.json`.
 - `cloth`: the colour of the cover and the title page. One of `clay`, `blue`, `sage`, `gold`, `teal`, `lavender`.
 
 ### `books/_words/words-map.json`

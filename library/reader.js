@@ -172,7 +172,8 @@
     'Mysteries': 'M-1 0A1 1 0 0 1 1 0A1 1 0 0 1 -1 0Z',                                                // a magnifying glass
     'Tales everyone knows': 'M-.95 .98V-.1Q-.93 -.62 0 -1.06Q.93 -.62 .95 -.1V.98Z',                   // a castle window
     'Feelings and new places': 'M-.8 .74A.52 .52 0 0 1 -.98 -.26A.6 .6 0 0 1 -.16 -.72A.64 .64 0 0 1 .88 -.3A.54 .54 0 0 1 .82 .74Z',   // a cloud
-    'Poems and plays': 'M-1.16 .86V-.7Q-.87 -.42 -.58 -.7Q-.29 -.42 0 -.7Q.29 -.42 .58 -.7Q.87 -.42 1.16 -.7V.86Z'                      // a stage
+    'Poems and plays': 'M-1.16 .86V-.7Q-.87 -.42 -.58 -.7Q-.29 -.42 0 -.7Q.29 -.42 .58 -.7Q.87 -.42 1.16 -.7V.86Z',                     // a stage
+    'Strange and funny': 'M-.98 .3C-1.3 -.1 -1.06 -.72 -.62 -.66C-.42 -1.12 .2 -1.1 .36 -.76C.82 -.98 1.2 -.5 .98 -.12C1.26 .26 1 .78 .56 .72C.34 1.08 -.2 1.06 -.36 .78C-.66 .92 -.98 .7 -.98 .3Z'   // a splat
   };
   function windowArt(from, to) {      // upright: the free space between the words and the button, from and to as shares of the height
     var W = one ? 100 : 186, H = one ? 100 * pageH / pageW : 100, topic = WINDOWS[book.topic] ? book.topic : 'Everyday stories';

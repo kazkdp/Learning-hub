@@ -9,7 +9,8 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ALLOWED_BANDS = new Set(['eyfs', 'y1', 'y2', 'y3', 'y4', 'y5', 'y6']);
-const SHELVES = new Set(['Everyday stories', 'Tales everyone knows', 'The real world', 'Feelings and new places', 'Mysteries', 'Poems and plays']);
+const SHELVES = new Set(['Everyday stories', 'Tales everyone knows', 'The real world', 'Feelings and new places', 'Mysteries', 'Poems and plays', 'Strange and funny']);
+const SERIES = new Set(existsSync('books/series.json') ? JSON.parse(readFileSync('books/series.json', 'utf8')) : []);   // whose book it is
 const CLOTHS = new Set(['clay', 'blue', 'sage', 'gold', 'teal', 'lavender']);
 const LAYOUTS = new Set(['left', 'right', 'inset', 'inset-right', 'corner-left', 'corner-right', 'centre', 'sky', 'classic']);
 const SLUG_RE = /^[a-z0-9-]+$/;
@@ -198,6 +199,7 @@ if (hasCatalog) {
           problems.push(`catalog.json "${id}" has invalid band "${entry.band}" (allowed: ${[...ALLOWED_BANDS].join(', ')})`);
         }
         if (!SHELVES.has(entry.topic)) problems.push(`catalog.json "${id}" topic "${entry.topic}" is not a shelf (${[...SHELVES].join(', ')})`);
+        if (entry.series !== undefined && !SERIES.has(entry.series)) problems.push(`catalog.json "${id}" series "${entry.series}" is not in books/series.json`);
         if (!CLOTHS.has(entry.cloth)) problems.push(`catalog.json "${id}" cloth "${entry.cloth}" is not a cover colour (${[...CLOTHS].join(', ')})`);
         if (!Number.isInteger(entry.pageCount) || entry.pageCount < 1) {
           problems.push(`catalog.json "${id}" must have integer pageCount >= 1`);
