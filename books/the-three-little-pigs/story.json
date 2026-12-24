@@ -38,7 +38,267 @@
       }
     ]
   },
-  "newWords": {},
+  "layouts": [
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "inset-right",
+    "inset",
+    "inset",
+    "left"
+  ],
+  "newWords": {
+    "pigs": {
+      "phonics": [
+        "p",
+        "i",
+        "g",
+        "s"
+      ]
+    },
+    "enough": {
+      "phonics": [
+        "e",
+        "nough"
+      ]
+    },
+    "leave": {
+      "phonics": [
+        "l",
+        "ea",
+        "ve"
+      ]
+    },
+    "pig": {
+      "phonics": [
+        "p",
+        "i",
+        "g"
+      ]
+    },
+    "build": {
+      "phonics": [
+        "b",
+        "ui",
+        "l",
+        "d"
+      ]
+    },
+    "straw": {
+      "phonics": [
+        "s",
+        "t",
+        "r",
+        "aw"
+      ]
+    },
+    "easy": {
+      "phonics": [
+        "ea",
+        "sy"
+      ]
+    },
+    "lift": {
+      "phonics": [
+        "l",
+        "i",
+        "f",
+        "t"
+      ]
+    },
+    "built": {
+      "phonics": [
+        "b",
+        "ui",
+        "l",
+        "t"
+      ]
+    },
+    "second": {
+      "phonics": [
+        "sec",
+        "ond"
+      ]
+    },
+    "tied": {
+      "phonics": [
+        "t",
+        "ie",
+        "d"
+      ]
+    },
+    "string": {
+      "phonics": [
+        "s",
+        "t",
+        "r",
+        "i",
+        "ng"
+      ]
+    },
+    "tea": {
+      "phonics": [
+        "t",
+        "ea"
+      ]
+    },
+    "third": {
+      "phonics": [
+        "th",
+        "ir",
+        "d"
+      ]
+    },
+    "bricks": {
+      "phonics": [
+        "b",
+        "r",
+        "i",
+        "ck",
+        "s"
+      ]
+    },
+    "heavy": {
+      "phonics": [
+        "heav",
+        "y"
+      ]
+    },
+    "worked": {
+      "phonics": [
+        "w",
+        "or",
+        "k",
+        "ed"
+      ]
+    },
+    "wolf": {
+      "phonics": [
+        "w",
+        "o",
+        "l",
+        "f"
+      ]
+    },
+    "lane": {
+      "phonics": [
+        "l",
+        "a-e",
+        "n"
+      ]
+    },
+    "hungry": {
+      "phonics": [
+        "hun",
+        "gry"
+      ]
+    },
+    "knocked": {
+      "phonics": [
+        "kn",
+        "o",
+        "ck",
+        "ed"
+      ]
+    },
+    "huffed": {
+      "phonics": [
+        "h",
+        "u",
+        "ff",
+        "ed"
+      ]
+    },
+    "puffed": {
+      "phonics": [
+        "p",
+        "u",
+        "ff",
+        "ed"
+      ]
+    },
+    "stick": {
+      "phonics": [
+        "s",
+        "t",
+        "i",
+        "ck"
+      ]
+    },
+    "brick": {
+      "phonics": [
+        "b",
+        "r",
+        "i",
+        "ck"
+      ]
+    },
+    "click": {
+      "phonics": [
+        "c",
+        "l",
+        "i",
+        "ck"
+      ]
+    },
+    "climbed": {
+      "phonics": [
+        "c",
+        "l",
+        "i",
+        "mb",
+        "ed"
+      ]
+    },
+    "chimney": {
+      "phonics": [
+        "chim",
+        "ney"
+      ]
+    },
+    "splash": {
+      "phonics": [
+        "s",
+        "p",
+        "l",
+        "a",
+        "sh"
+      ]
+    },
+    "tail": {
+      "phonics": [
+        "t",
+        "ai",
+        "l"
+      ]
+    },
+    "soup": {
+      "phonics": [
+        "s",
+        "ou",
+        "p"
+      ]
+    },
+    "lived": {
+      "phonics": [
+        "l",
+        "i",
+        "v",
+        "ed"
+      ]
+    },
+    "mended": {
+      "phonics": [
+        "mend",
+        "ed"
+      ]
+    }
+  },
   "look": "Three pigs who are easy to tell apart on every page: the first is the smallest, with a blue scarf; the second has a yellow scarf; the third is the tallest, with a green scarf. The wolf is grey, thin and a bit scruffy, hungry but never frightening. Our own characters: nothing like any film. Soft watercolour and pencil on cream, few objects, plenty of empty space, no letters or numbers anywhere.",
   "pictures": {
     "p01": "The three pigs on a country lane, each with a small bag. This is the cover too: leave the top third plain for the title.",
