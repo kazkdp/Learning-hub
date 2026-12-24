@@ -1,0 +1,804 @@
+{
+  "id": "the-last-train-north",
+  "title": "The Last Train North",
+  "band": "y4",
+  "topic": "Mysteries",
+  "series": "Idris",
+  "cloth": "blue",
+  "coverPage": 1,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "The last train north left the city at nine o'clock, with only two carriages and hardly anybody in them. Idris had the window seat. Mum had the seat beside him, and was asleep before the first bridge.\nIdris was much too busy to sleep. He had a timetable.",
+    "There were eight stops, and he wrote them in his notebook, because they were good names, and he wanted to have them.\nFallow. Kelling. Elmsby. Orrin. Thornby. Larkhill. Oakley. Lowick.\nAfter that there was nothing but the sea, and then Skerry Head, where Grandad would be waiting with the van.",
+    "The guard came down the train to look at the tickets. Her name was Mrs Penrose.\n\"Forty years I've worked on this line,\" she told Idris. \"Tonight's my last night. Forty years, and never one station called out wrong.\"\nAbove the door, the loudspeaker crackled.\n\"The next stop,\" it said, \"is Larkhill.\"",
+    "Mrs Penrose went quite white.\n\"It isn't Larkhill,\" said Idris, looking at his list. \"It's Fallow. Larkhill is number six.\"\n\"I know it is,\" said Mrs Penrose. And she hurried off to stop a man with a cello from getting out in the wrong place.",
+    "Twelve minutes later, the train slowed down again.\n\"The next stop is Oakley.\"\nIt was Kelling.\n\"The next stop is Orrin.\"\nIt was Elmsby. The lady with the hen got off, looked at the sign, and got back on.",
+    "\"It must be broken,\" said Mrs Penrose. She sat down on the seat across from Idris. She folded her hands to keep them still. \"I did so want it to be right,\" she said. \"Tonight of all nights.\"\nIdris didn't know what to say, so he looked at his notebook instead.",
+    "Broken things go wrong in a messy way. Idris knew that. When his clock was broken, it was wrong by a different amount each day.\nBut this was tidy. Every name it called was a real stop on this line. And it had never called the same one twice.\nThat wasn't broken. That was somebody choosing.",
+    "\"The next stop is Kelling,\" said the loudspeaker. It was Orrin.\nIdris wrote it down under the other three. Then he looked at the four names, one on top of the other, and the back of his neck went cold.\nLarkhill. Oakley. Orrin. Kelling.\nHe drew a ring round every first letter.",
+    "Look.\n\"It's telling you to look!\" said Idris.\n\"Look at what?\" said Mrs Penrose.\nHe didn't know. But there were eight stops, so there were eight letters, and there were only four names that it hadn't used. Fallow. Elmsby. Thornby. Lowick. He didn't need to wait. He could work it out now.",
+    "F, E, T and L. Felt? No. \"Look felt\" didn't mean anything.\nIdris pushed the letters round in his head, like coins on a table. Then they fell into place.\n\"Left,\" he said. \"Look left.\"\nThe loudspeaker crackled. \"The next stop,\" it said, \"is Lowick.\"\nIt was Thornby, of course.",
+    "\"But there's nothing on the left,\" said Mrs Penrose. \"Not until after the last stop. Then the line goes round the bay. And at night you can't see a thing. The lamps are on in here, and all you see in the window is yourself.\"\nShe stopped.\nShe looked at the big brass key on her belt.",
+    "Elmsby. Fallow. Thornby. The loudspeaker called the last three, all of them wrong. The train left the houses behind and began to lean, slowly, round the bend.\nMrs Penrose put her key in the little box by the door.\n\"Forty years,\" she said, \"and I've never once done this.\"\nShe turned out all the lamps.",
+    "At first it was only dark. Then Idris saw one light, low down by the water. Then there was another. Then the whole shore was shining.\nThere were lamps and lanterns and torches, all the way round the bay, and a person was holding up every one.",
+    "They had come from all eight stations. There were porters and painters, and the man who sold the tea. There were grown men who had been babies in prams on her train.\nMrs Penrose put her hand flat on the glass. She didn't say anything. Idris didn't look at her, because he thought she might like that.",
+    "The loudspeaker crackled. This time it was only the driver, and you could hear that he was smiling.\n\"The next stop,\" he said, \"is Skerry Head. Sorry about the others, Rose. It was the only way we could think of to make you look up.\"",
+    "At Skerry Head, Grandad was waiting with the van.\n\"Was it a good trip?\" he said. \"Did anything happen?\"\n\"Yes,\" said Idris, and he gave him the notebook, and showed him where to look.\nAfter that night, Idris always looked at the first letters of things. You never knew.",
+    "Her train stood empty at the end of the line.\nOne by one, the lights went out along the shore.\nMrs Penrose hung up her whistle, and turned to look back.\nEverything was in its right place."
+  ],
+  "layouts": [
+    "left",
+    "right",
+    "inset",
+    "left",
+    "right",
+    "inset-right",
+    "left",
+    "right",
+    "inset",
+    "left",
+    "right",
+    "inset-right",
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left"
+  ],
+  "talk": {
+    "order": [
+      3,
+      9,
+      14
+    ],
+    "questions": [
+      {
+        "ask": "What do the first letters of the last page spell?",
+        "right": "Home",
+        "wrong": [
+          "Help",
+          "Hope"
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "last": {
+      "phonics": [
+        "l",
+        "a",
+        "s",
+        "t"
+      ]
+    },
+    "north": {
+      "phonics": [
+        "n",
+        "or",
+        "th"
+      ]
+    },
+    "city": {
+      "phonics": [
+        "cit",
+        "y"
+      ]
+    },
+    "o'clock": {
+      "phonics": [
+        "o'",
+        "clock"
+      ]
+    },
+    "carriages": {
+      "phonics": [
+        "carr",
+        "iag",
+        "es"
+      ]
+    },
+    "hardly": {
+      "phonics": [
+        "hard",
+        "ly"
+      ]
+    },
+    "anybody": {
+      "phonics": [
+        "an",
+        "y",
+        "bod",
+        "y"
+      ]
+    },
+    "seat": {
+      "phonics": [
+        "s",
+        "ea",
+        "t"
+      ]
+    },
+    "mum": {
+      "phonics": [
+        "m",
+        "u",
+        "m"
+      ]
+    },
+    "bridge": {
+      "phonics": [
+        "b",
+        "r",
+        "i",
+        "dge"
+      ]
+    },
+    "much": {
+      "phonics": [
+        "m",
+        "u",
+        "ch"
+      ]
+    },
+    "busy": {
+      "phonics": [
+        "bus",
+        "y"
+      ]
+    },
+    "timetable": {
+      "phonics": [
+        "time",
+        "ta",
+        "ble"
+      ]
+    },
+    "because": {
+      "phonics": [
+        "be",
+        "cause"
+      ]
+    },
+    "names": {
+      "phonics": [
+        "n",
+        "a-e",
+        "m",
+        "s"
+      ]
+    },
+    "fallow": {
+      "phonics": [
+        "fal",
+        "low"
+      ]
+    },
+    "kelling": {
+      "phonics": [
+        "kell",
+        "ing"
+      ]
+    },
+    "elmsby": {
+      "phonics": [
+        "elms",
+        "by"
+      ]
+    },
+    "orrin": {
+      "phonics": [
+        "or",
+        "rin"
+      ]
+    },
+    "thornby": {
+      "phonics": [
+        "thorn",
+        "by"
+      ]
+    },
+    "larkhill": {
+      "phonics": [
+        "lark",
+        "hill"
+      ]
+    },
+    "oakley": {
+      "phonics": [
+        "oak",
+        "ley"
+      ]
+    },
+    "lowick": {
+      "phonics": [
+        "low",
+        "ick"
+      ]
+    },
+    "skerry": {
+      "phonics": [
+        "sker",
+        "ry"
+      ]
+    },
+    "head": {
+      "phonics": [
+        "h",
+        "ea",
+        "d"
+      ]
+    },
+    "waiting": {
+      "phonics": [
+        "wait",
+        "ing"
+      ]
+    },
+    "guard": {
+      "phonics": [
+        "gu",
+        "ar",
+        "d"
+      ]
+    },
+    "tickets": {
+      "phonics": [
+        "tick",
+        "ets"
+      ]
+    },
+    "penrose": {
+      "phonics": [
+        "pen",
+        "rose"
+      ]
+    },
+    "years": {
+      "phonics": [
+        "y",
+        "ear",
+        "s"
+      ]
+    },
+    "told": {
+      "phonics": [
+        "t",
+        "o",
+        "l",
+        "d"
+      ]
+    },
+    "tonight's": {
+      "phonics": [
+        "to",
+        "night's"
+      ]
+    },
+    "station": {
+      "phonics": [
+        "sta",
+        "tion"
+      ]
+    },
+    "wrong": {
+      "phonics": [
+        "wr",
+        "o",
+        "ng"
+      ]
+    },
+    "above": {
+      "phonics": [
+        "a",
+        "bove"
+      ]
+    },
+    "loudspeaker": {
+      "phonics": [
+        "loud",
+        "speak",
+        "er"
+      ]
+    },
+    "crackled": {
+      "phonics": [
+        "crack",
+        "led"
+      ]
+    },
+    "looking": {
+      "phonics": [
+        "look",
+        "ing"
+      ]
+    },
+    "hurried": {
+      "phonics": [
+        "hurr",
+        "ied"
+      ]
+    },
+    "man": {
+      "phonics": [
+        "m",
+        "a",
+        "n"
+      ]
+    },
+    "cello": {
+      "phonics": [
+        "cel",
+        "lo"
+      ]
+    },
+    "getting": {
+      "phonics": [
+        "gett",
+        "ing"
+      ]
+    },
+    "minutes": {
+      "phonics": [
+        "min",
+        "utes"
+      ]
+    },
+    "slowed": {
+      "phonics": [
+        "s",
+        "l",
+        "ow",
+        "ed"
+      ]
+    },
+    "lady": {
+      "phonics": [
+        "la",
+        "dy"
+      ]
+    },
+    "must": {
+      "phonics": [
+        "m",
+        "u",
+        "s",
+        "t"
+      ]
+    },
+    "folded": {
+      "phonics": [
+        "fold",
+        "ed"
+      ]
+    },
+    "tonight": {
+      "phonics": [
+        "to",
+        "night"
+      ]
+    },
+    "nights": {
+      "phonics": [
+        "n",
+        "igh",
+        "t",
+        "s"
+      ]
+    },
+    "didn't": {
+      "phonics": [
+        "did",
+        "n't"
+      ]
+    },
+    "instead": {
+      "phonics": [
+        "in",
+        "stead"
+      ]
+    },
+    "messy": {
+      "phonics": [
+        "mess",
+        "y"
+      ]
+    },
+    "different": {
+      "phonics": [
+        "dif",
+        "fer",
+        "ent"
+      ]
+    },
+    "amount": {
+      "phonics": [
+        "a",
+        "mount"
+      ]
+    },
+    "tidy": {
+      "phonics": [
+        "ti",
+        "dy"
+      ]
+    },
+    "real": {
+      "phonics": [
+        "r",
+        "ea",
+        "l"
+      ]
+    },
+    "wasn't": {
+      "phonics": [
+        "was",
+        "n't"
+      ]
+    },
+    "choosing": {
+      "phonics": [
+        "choos",
+        "ing"
+      ]
+    },
+    "letter": {
+      "phonics": [
+        "let",
+        "ter"
+      ]
+    },
+    "telling": {
+      "phonics": [
+        "tell",
+        "ing"
+      ]
+    },
+    "letters": {
+      "phonics": [
+        "let",
+        "ters"
+      ]
+    },
+    "hadn't": {
+      "phonics": [
+        "had",
+        "n't"
+      ]
+    },
+    "used": {
+      "phonics": [
+        "u",
+        "s",
+        "ed"
+      ]
+    },
+    "wait": {
+      "phonics": [
+        "w",
+        "ai",
+        "t"
+      ]
+    },
+    "work": {
+      "phonics": [
+        "w",
+        "or",
+        "k"
+      ]
+    },
+    "f": {
+      "phonics": [
+        "f"
+      ]
+    },
+    "t": {
+      "phonics": [
+        "t"
+      ]
+    },
+    "mean": {
+      "phonics": [
+        "m",
+        "ea",
+        "n"
+      ]
+    },
+    "anything": {
+      "phonics": [
+        "an",
+        "y",
+        "thing"
+      ]
+    },
+    "coins": {
+      "phonics": [
+        "c",
+        "oi",
+        "n",
+        "s"
+      ]
+    },
+    "fell": {
+      "phonics": [
+        "f",
+        "e",
+        "ll"
+      ]
+    },
+    "course": {
+      "phonics": [
+        "c",
+        "our",
+        "se"
+      ]
+    },
+    "until": {
+      "phonics": [
+        "un",
+        "til"
+      ]
+    },
+    "bay": {
+      "phonics": [
+        "b",
+        "ay"
+      ]
+    },
+    "lamps": {
+      "phonics": [
+        "l",
+        "a",
+        "m",
+        "p",
+        "s"
+      ]
+    },
+    "yourself": {
+      "phonics": [
+        "your",
+        "self"
+      ]
+    },
+    "brass": {
+      "phonics": [
+        "b",
+        "r",
+        "a",
+        "ss"
+      ]
+    },
+    "belt": {
+      "phonics": [
+        "b",
+        "e",
+        "l",
+        "t"
+      ]
+    },
+    "houses": {
+      "phonics": [
+        "hou",
+        "ses"
+      ]
+    },
+    "began": {
+      "phonics": [
+        "be",
+        "gan"
+      ]
+    },
+    "lean": {
+      "phonics": [
+        "l",
+        "ea",
+        "n"
+      ]
+    },
+    "done": {
+      "phonics": [
+        "d",
+        "o-e",
+        "n"
+      ]
+    },
+    "low": {
+      "phonics": [
+        "l",
+        "ow"
+      ]
+    },
+    "shore": {
+      "phonics": [
+        "sh",
+        "ore"
+      ]
+    },
+    "shining": {
+      "phonics": [
+        "shin",
+        "ing"
+      ]
+    },
+    "lanterns": {
+      "phonics": [
+        "lan",
+        "terns"
+      ]
+    },
+    "torches": {
+      "phonics": [
+        "torch",
+        "es"
+      ]
+    },
+    "person": {
+      "phonics": [
+        "per",
+        "son"
+      ]
+    },
+    "holding": {
+      "phonics": [
+        "hold",
+        "ing"
+      ]
+    },
+    "stations": {
+      "phonics": [
+        "sta",
+        "tions"
+      ]
+    },
+    "porters": {
+      "phonics": [
+        "port",
+        "ers"
+      ]
+    },
+    "painters": {
+      "phonics": [
+        "paint",
+        "ers"
+      ]
+    },
+    "sold": {
+      "phonics": [
+        "s",
+        "o",
+        "l",
+        "d"
+      ]
+    },
+    "grown": {
+      "phonics": [
+        "g",
+        "r",
+        "ow",
+        "n"
+      ]
+    },
+    "men": {
+      "phonics": [
+        "m",
+        "e",
+        "n"
+      ]
+    },
+    "been": {
+      "phonics": [
+        "b",
+        "ee",
+        "n"
+      ]
+    },
+    "babies": {
+      "phonics": [
+        "ba",
+        "bies"
+      ]
+    },
+    "prams": {
+      "phonics": [
+        "p",
+        "r",
+        "a",
+        "m",
+        "s"
+      ]
+    },
+    "glass": {
+      "phonics": [
+        "g",
+        "l",
+        "a",
+        "ss"
+      ]
+    },
+    "might": {
+      "phonics": [
+        "m",
+        "igh",
+        "t"
+      ]
+    },
+    "smiling": {
+      "phonics": [
+        "smi",
+        "ling"
+      ]
+    },
+    "sorry": {
+      "phonics": [
+        "sorr",
+        "y"
+      ]
+    },
+    "others": {
+      "phonics": [
+        "o",
+        "thers"
+      ]
+    },
+    "rose": {
+      "phonics": [
+        "r",
+        "o-e",
+        "s"
+      ]
+    },
+    "trip": {
+      "phonics": [
+        "t",
+        "r",
+        "i",
+        "p"
+      ]
+    },
+    "happen": {
+      "phonics": [
+        "hap",
+        "pen"
+      ]
+    },
+    "empty": {
+      "phonics": [
+        "emp",
+        "ty"
+      ]
+    },
+    "lights": {
+      "phonics": [
+        "l",
+        "igh",
+        "t",
+        "s"
+      ]
+    },
+    "whistle": {
+      "phonics": [
+        "whis",
+        "tle"
+      ]
+    }
+  },
+  "look": "Watercolour and pencil, detailed and beautiful, for an older child: never babyish. No readable letters or numbers anywhere. Use the Idris from The Lighthouse Code (see `books/the-lighthouse-code/art/`): ten, light brown skin, dark messy hair, glasses, navy jumper, red notebook. It is a winter night, deep blue outside and warm gold inside. The train is old and handsome, dark green, with only two carriages, wooden tables, and small lamps with cream shades. Idris's mum is with him, with a long dark plait, a rust-coloured coat and a sleepy face. Mrs Penrose, the guard, is about sixty-five, tall and straight, with silver hair pinned up, a dark uniform with bright buttons, and a whistle. The other passengers are always the same: a man with a cello in its case, a woman with a brown hen in a basket, and two students asleep against each other. The sea and the bay are on the left side of the train. The notebook and the timetable show only marks. The loudspeaker is a round brass grille over the door.",
+  "pictures": {
+    "p01": "The old green train crosses a high bridge at night, with gold windows, stars, and dark water below. This is the cover too: leave the top third plain for the title.",
+    "p02": "Idris writes in his red notebook by the light of the little lamp. Mum is asleep with her head on the window.",
+    "p03": "Mrs Penrose, tall and proud, clips Idris's ticket. Both of them look up at the round brass loudspeaker over the door.",
+    "p04": "Mrs Penrose holds the arm of a man who is halfway out of the door with a huge cello case. Outside is a tiny, dark, empty platform.",
+    "p05": "The lady with the hen in a basket steps back up into the train, cross. The hen looks out at the platform.",
+    "p06": "Mrs Penrose sits very straight with her hands folded and her eyes on the dark window. Idris, across the table, looks down at his notebook.",
+    "p07": "Close to Idris: his pencil taps his chin, and the lamp shines in his glasses. In the dark window we see his face again.",
+    "p08": "The notebook on the table, with four lines of marks. Idris draws a small ring at the start of each one. The brown hen looks over the edge of the seat.",
+    "p09": "Idris is on his feet with both hands on the table. Mrs Penrose leans in. The man with the cello has turned round to listen.",
+    "p10": "Idris with his eyes shut, one finger moving in the air. The hen, the lady, the man with the cello and one of the students all watch him.",
+    "p11": "Mrs Penrose stands with one hand on a big brass key at her belt. In the black window behind her there is only her own face and the row of lamps.",
+    "p12": "The carriage at the very moment the lamps go out: deep blue and shadowy, with Mrs Penrose's hand on the key. The passengers are only shapes.",
+    "p13": "From inside the dark train, through the big window: the black curve of the bay with hundreds of small gold lights along the shore, shining again in the water.",
+    "p14": "The people on the beach: old porters in caps, a tea seller with his urn, families, a man with a baby on his shoulders, all holding lights up high and looking at us.",
+    "p15": "The brass loudspeaker over the door. Under it, Mrs Penrose laughs with wet cheeks. The passengers clap, and the hen flaps its wings.",
+    "p16": "The windy end platform, with sea spray and one lamp. Grandad, in his tweed cap, bends over the red notebook. Mum yawns behind them with the bags.",
+    "p17": "Mrs Penrose stands alone on the platform in her long coat, small and straight, with the empty green train beside her. Across the dark bay, the last few gold lights."
+  }
+}

@@ -12,39 +12,38 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## Being made now
 
+- Slow Street · Year 3 · Strange and funny · Slow Street · Antigravity, 24 Dec 2026
+
 ## Story ready
 
-- Exactly · Year 2 · Strange and funny · Exactly
-- Juno and the Lift · Year 2 · Strange and funny · Juno and the Lift
-- Slow Street · Year 3 · Strange and funny · Slow Street
 - The Comet Yard · Year 3 · Strange and funny · The Comet Yard
+- Where Is Cat? · Reception · Everyday stories
+- Wobbleton · Year 1 · Strange and funny
+- Ben and the Snowy Kitchen · Year 1 · Mysteries · Ben
+- The Longest Marble Run in the World · Year 2 · Strange and funny
+- The Thing in Locker Nineteen · Year 4 · Strange and funny
+- The Last Train North · Year 4 · Mysteries · Idris
+- The Keeper of Slow Things · Year 5 · Strange and funny
+- Ten Minutes to Space · Year 5 · The real world
+- The Baker Who Raised a City · Year 6 · Strange and funny
+- The Quiet Witness · Year 6 · Mysteries · Idris
 
 ## Kas's ideas
 
 ## From the plan
 
 - Spin! · Reception · Strange and funny
-- Ben and the Snowy Kitchen · Year 1 · Mysteries · Ben
-- The Longest Marble Run in the World · Year 2 · Strange and funny
 - How a Lift Knows Where to Stop · Year 3 · The real world
-- The Thing in Locker Nineteen · Year 4 · Strange and funny
 - The Locked Room · Year 5 · Mysteries · Idris
-- The Baker Who Raised a City · Year 6 · Strange and funny
 - Pip and the Jam Feet · Reception · Everyday stories · Pip
-- Wobbleton · Year 1 · Strange and funny
 - The Missing Key · Year 2 · Mysteries · Ben
 - Frog and Owl and the Perfect Puddle · Year 3 · Poems and plays · Frog and Owl
 - Down to the Deepest Place · Year 4 · The real world
-- The Keeper of Slow Things · Year 5 · Strange and funny
-- The Quiet Witness · Year 6 · Mysteries · Idris
 - The Bubble That Did Not Pop · Reception · Strange and funny
 - The Big Box · Year 1 · Everyday stories
 - Little Red Riding Hood · Year 2 · Tales everyone knows
 - Frog and Owl Wait for Snow · Year 3 · Poems and plays · Frog and Owl
-- The Last Train North · Year 4 · Mysteries · Idris
-- Ten Minutes to Space · Year 5 · The real world
 - Alice in Wonderland · Year 6 · Tales everyone knows
-- Where Is Cat? · Reception · Everyday stories
 - The Three Billy Goats Gruff · Year 1 · Tales everyone knows
 - Inside a Beehive · Year 2 · The real world
 - The Clock That Ran Backwards · Year 3 · Mysteries
@@ -121,3 +120,5 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - Wheels · Reception · The real world · ChatGPT, 22 Dec 2026
 - Mrs Puddock's Mud Shop · Reception · Strange and funny · Mrs Puddock's Mud Shop · ChatGPT, 24 Dec 2026
 - Night Bus Nine · Year 1 · Strange and funny · Night Bus Nine · Antigravity, 24 Dec 2026
+- Exactly · Year 2 · Strange and funny · Exactly · Antigravity, 24 Dec 2026
+- Juno and the Lift · Year 2 · Strange and funny · Juno and the Lift · Antigravity, 24 Dec 2026
