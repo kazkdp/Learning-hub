@@ -41,10 +41,13 @@
   const live = () => !adults.open && !document.hidden;
   // One clock per view. A tab switch or an adult visit suspends the whole wait.
   function cancel() { clearTimeout(timer); timerFn = null; }
+  let narration;
   function pause() {
+    narration?.pause();
     if (timerFn) { clearTimeout(timer); remaining = Math.max(0, dueAt - Date.now()); }
   }
   function resume() {
+    if (live()) narration?.resume();
     if (!timerFn || !live()) return;
     dueAt = Date.now() + remaining;
     clearTimeout(timer);
@@ -130,24 +133,63 @@
   }
   const gardenStage=()=>here==='first-look';
   const gardenMode=n=>n===2 && !small()?'quiet':'full';
-  function gardenStory(plan, complete) {
+  // Kit.speak notifies us on actual completion. With no working audio,
+  // use the silent reading time. Interruptions cannot advance a stale beat.
+  function narrate(beat,advanceBeat) {
+    let suspended=false;
+    function stop() {
+      voiceToken++;
+      cancel();
+      Kit.stopSpeaking();
+    }
+    function start() {
+      stop();
+      if(!live()) {suspended=true;return;}
+      suspended=false;
+      const token=voiceToken;
+      let audible=false;
+      const silent=()=>after(beat.ms/demo.speed,advanceBeat);
+      if(!voiceOn()) return silent();
+      Kit.speak(beat.line,{
+        onstart:()=>{audible=true;},
+        onend:()=>queueMicrotask(()=>{
+          if(token!==voiceToken || suspended) return;
+          if(!audible) return silent();
+          if(live()) advanceBeat();
+          else suspended=true;
+        })
+      });
+    }
+    narration={pause(){suspended=true;stop();},resume(){if(suspended) start();},start};
+    start();
+  }
+  function gardenStory(plan, complete, extra=false) {
     screen('watch');
-    const beats=GardenWorld.story(plan.stage,small());
+    const beats=extra?GardenWorld.sunStory():GardenWorld.story(plan.stage,small());
+    cleanup=()=>{narration=null;};
     const mode=gardenMode(plan.stage);
     if(plan.stage!==ladder.stage) $('stageLine').textContent='Practice · '+stages[plan.stage-1].name;
     $('hear').hidden=true;
-    let index=0;
+    const state=record(plan.stage);
+    const key=mode+(extra?'-sun':'-story');
+    let index=state.story?.key===key && state.story.index<beats.length ? state.story.index : 0;
     function playBeat() {
+      narration=null;
       const beat=beats[index++];
       if (!beat) {
-        record(plan.stage).gardenMode=mode;
+        delete state.story;
+        if(extra) state.sunSeen=true;
+        else state.gardenMode=mode;
+        ladder.save();
         if(plan.card) ladder.shown(plan);
         return complete();
       }
       $('room').dataset.screen=phase=beat.act?'garden':'watch';
       $('hear').hidden=!beat.act;
+      state.story={key,index:index-1};
+      ladder.save();
       GardenWorld.paint(stage,beat);
-      setLine(beat.line);
+      setLine(beat.line,!!beat.act);
       if(beat.act) {
         const action=stage.querySelector('.vista:last-child [data-part]');
         action.onclick=()=>{
@@ -156,16 +198,26 @@
           Feel.snap();
           playBeat();
         };
-      } else after(beat.ms/demo.speed,playBeat);
+      } else narrate(beat,playBeat);
     }
     playBeat();
   }
   function gardenLesson(plan) {
     const state=record(plan.stage);
-    const quiz=()=>ask(GardenWorld.question(plan,state.gardenCount||0,small()));
+    const quiz=()=>{
+      if(plan.stage===4 && plan.step===2 && !state.sunSeen) return gardenStory(plan,quiz,true);
+      const q=GardenWorld.question(plan,state,small());
+      ask(q);
+    };
     if(plan.card || state.gardenMode!==gardenMode(plan.stage))
       return gardenStory(plan,plan.card?next:quiz);
     quiz();
+  }
+  function saveGarden(q) {
+    if(!q.garden) return;
+    GardenWorld.remember(record(q.plan.stage),q,small());
+    job.resume={plan:q.plan,at:ladder.stage,step:ladder.step};
+    ladder.save();
   }
   function drawAction(item,fn) {
     stage.innerHTML=item.html;
@@ -314,6 +366,7 @@
       again:true,parts:2,
       set(){
         stage.innerHTML=q.html;
+        if(q.garden && q.task==='order') GardenWorld.arrange(stage,q.picked||[],false);
       },
       async act(hand) {
         const b=stage.querySelector('[data-part="'+q.target+'"]');
@@ -323,6 +376,7 @@
         if(move) await Workshop.model(hand,stage,b);
         else await hand.tap(b);
         b.classList.add('found');
+        if(q.garden && q.task==='order') GardenWorld.arrange(stage,[...(q.picked||[]),q.target]);
         if(q.garden) GardenWorld.finish(stage,b);
         if(q.done) stage.innerHTML=q.done;
         await say(q.order?.length ? q.labels[q.target] : q.shown);
@@ -334,6 +388,7 @@
     if (demo.on || !ladder) return;
     if (phase === 'question') {
       current.support = 'assisted';
+      if(current.garden) saveGarden(current);
       guard.noteHint();
       return modelAnswer(current);
     }
@@ -368,6 +423,10 @@
       }
     }
     if(q.garden) {
+      if(q.garden && q.task==='order') GardenWorld.arrange(stage,q.picked||[],false);
+      for(const area of el.querySelectorAll('[data-also]')) {
+        area.onclick=()=>nodes[area.dataset.also].click();
+      }
       GardenWorld.bind(stage);
       GardenWorld.enter(stage,previous);
     }
@@ -382,9 +441,10 @@
     replayAfter = () => ask(q,true);
     if (!returning) {
       guard.startItem();
-      q.support = 'none';
-      q.missed = false;
-      q.used = [];
+      q.support ||= 'none';
+      q.missed ||= false;
+      q.used ||= [];
+      if(q.garden) saveGarden(q);
       if (positionCue) {
         el.classList.add('look');
         positionCue = false;
@@ -430,6 +490,7 @@
         right.disabled=true;
         right.classList.add('picked');
         (q.picked ||= []).push(part);
+        if(q.garden && q.task==='order') GardenWorld.arrange(stage,q.picked);
         [q.target,q.line,q.hint]=q.order.shift();
         q.model=q.hint;
         right=nodes[q.target];
@@ -438,6 +499,7 @@
           nodes[id].classList.remove('used');
         }
         q.used=[];
+        if(q.garden) saveGarden(q);
         Feel.snap();
         setLine(q.line);
         return;
@@ -445,6 +507,7 @@
       if (part === q.target) return settle(false);
       q.missed = true;
       q.used.push(part);
+      if(q.garden) saveGarden(q);
       guard.recordMiss(slot);
       guard.noteHint();
       missed(part);
@@ -459,13 +522,14 @@
       Object.values(nodes).forEach(b => { b.disabled = true; });
       right.classList.remove('hint');
       right.classList.add('found');
+      if(q.garden && q.task==='order') GardenWorld.arrange(stage,[...q.picked,q.target]);
       if(q.garden) GardenWorld.finish(stage,right);
       if(q.done) {
         if(yearOne) Workshop.assemble(stage,right,q.done);
         else {
           const last=stage.querySelector('.vista:last-child');
           stage.innerHTML=q.done;
-          GardenWorld.enter(stage,last);
+          if(q.task!=='fit'&&q.task!=='match') GardenWorld.enter(stage,last);
         }
         stage.firstElementChild.classList.add('fitted');
         Feel.snap();
@@ -483,7 +547,9 @@
       else Stars.miss(skill,id,meta);
       if(q.garden) {
         const state=record(q.plan.stage);
-        state.gardenCount=(state.gardenCount||0)+1;
+        GardenWorld.remember(state,q,small(),true);
+        job.gardenTurns=sitting()+1;
+        delete job.resume;
       }
       if (!g.impulsive) {
         const state=record(q.plan.stage);
@@ -518,6 +584,7 @@
       if (q.support === 'none') q.support = 'prompted';
       guard.noteHint();
       el.classList.add('look');
+      if(q.garden) saveGarden(q);
       speak(q.line);
     });
   }
@@ -527,9 +594,18 @@
     return !program.shown(here) || !!HubCore.checkPlanAccess(Kit.getPlan(), Kit.activity())?.locked;
   }
 
+  // The shared ladder counts turns for the current page load. Keep the
+  // child's remaining turns too when they return to a saved garden visit.
+  const sitting=()=>gardenStage()?(job.gardenTurns||0):ladder.sitting();
+  function freshSitting() {
+    ladder.newSitting();
+    if(gardenStage()) { job.gardenTurns=0; ladder.save(); }
+  }
   function end(expert) {
+    const finished=sitting();
+    if(gardenStage() && !expert) { job.gardenTurns=0; ladder.save(); }
     if (!expert) Stars.done({ kind:'sitting', fullSitting:true, quiet:true });
-    const words = expert ? (stages.length < chapters[here].STAGES.length ? 'A good place to pause.' : topic + ' expert!') : `That’s ${ladder.sitting()} questions!`;
+    const words = expert ? (stages.length < chapters[here].STAGES.length ? 'A good place to pause.' : topic + ' expert!') : `That’s ${finished} questions!`;
     const choice = 'Would you like to keep going?';
     const box = card(words + (expert ? ' 🏆' : ' 🎉'),choice);
     const buttons = document.createElement('div');
@@ -539,7 +615,7 @@
     key('Next', () => {
       const to = program.onward(here);
       if (to) return open(to.ch);
-      if (!expert) ladder.newSitting();
+      if (!expert) freshSitting();
       next();
     },buttons);
     if (voiceOn()) {
@@ -551,7 +627,13 @@
   }
   function next() {
     if (blocked()) return open('');
-    if (ladder.sitting() >= ladder.RULES.sitting) return end(false);
+    if (sitting() >= ladder.RULES.sitting) return end(false);
+    if(gardenStage() && job.resume) {
+      const {plan,at,step}=job.resume;
+      if(at===ladder.stage && step===ladder.step && stages[plan.stage-1] && record(plan.stage).unfinished)
+        return gardenLesson(plan);
+      delete job.resume;
+    }
     let plan = ladder.next();
     // Consume the paired review request without opening a skipped stage.
     if(plan.card==='review' && !ladder.state.seen.includes(plan.stage)) plan=ladder.next();
@@ -576,7 +658,8 @@
     $('soundBtn').setAttribute('aria-pressed',String(on));
     $('sounds').textContent = sound ? 'Sounds on' : 'Sounds off';
     $('voice').textContent = voice ? 'Voice on' : 'Voice off';
-    if (!voice) Kit.stopSpeaking();
+    if (narration && live()) narration.start();
+    else if (!voice) Kit.stopSpeaking();
   }
   function routePanel() {
     const box = $('routeControls');
@@ -650,7 +733,8 @@
     adults.close();
     demo.stop();
     screen('changing');
-    if (ladder.sitting() >= ladder.RULES.sitting) ladder.newSitting();
+    if(gardenStage()) delete job.resume;
+    if (Math.max(ladder.sitting(),sitting()) >= ladder.RULES.sitting) freshSitting();
     act();
     next();
   }
@@ -669,6 +753,7 @@
         ladder.state.expertAt='';
         ladder.state.checkedAt='';
       }
+      if(gardenStage()) delete record(n).story;
       ladder.moveTo(n);
     });
   }

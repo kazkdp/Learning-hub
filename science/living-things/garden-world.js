@@ -8,7 +8,7 @@ const GardenWorld = (() => {
   const pos = (x,y,w,h) => `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
   function piece(id,x,y,w,h,cls='',part='',name='') {
     const tag=part?'button':'span';
-    const pose=id==='robin'?'peck':id==='rabbit'?'graze':'';
+    const pose=/(^| )(peck|robin|nibbler|rabbit)( |$)/.test(cls) ? (id==='robin'?'peck':id==='rabbit'?'graze':'') : '';
     const hit=part?`data-part="${part}" aria-label="${name||part}"`:'';
     return `<${tag} class="cut ${cls}" style="${pos(x,y,w,h)}" ${hit}>${img(id)}${pose?img(pose):''}</${tag}>`;
   }
@@ -103,7 +103,6 @@ const GardenWorld = (() => {
       add(scene('lawn',piece('bite',13,27,51,60)+piece('snail',36,63,32,24,'sleeper'),[43,62,1.4],'creep'),'It nibbles a leaf.');
     }
     add(garden(),'These animals eat food.',2450);
-    add(garden([45,53,1.35]),'Plants make their own food.',3050);
     if(all) {
       add(scene('lawn',hiding(),[45,64,1.23]),'Someone is hiding here.',1950);
       beats.push({...scene('lawn',hiding(true),[45,64,1.23]),line:'Lift the leaf.',act:'lift'});
@@ -119,28 +118,26 @@ const GardenWorld = (() => {
   function growing() {
     const beats=[];
     const add=(s,line,ms=3000)=>beats.push({...s,line,ms});
-    add(garden(),'How did our bean grow?',2300);
-    add(garden([49,87,2.2]),'Let’s look under the soil.',2700);
-    add(bed(0,'',can()),'First, a seed.',2400);
-    add(bed(0,'pour',can()),'Water soaks into the soil.');
-    add(bed(0,'night'),'Night comes.',2000);
-    add(bed(1,'rooting'),'A root grows down.',3100);
-    add(bed(1,'night'),'More nights pass.',2000);
-    add(bed(2,'rising'),'Next, a shoot comes up.');
-    add(bed(2,'night'),'The seed stays under the soil.');
-    add(bed(3,'unfold'),'Two leaves open together.',3200);
-    add(bed(3,'night'),'Still two leaves.',2100);
-    add(bed(4,'unroll'),'Later, a new leaf opens.',3100);
-    add(bed(4,'','',[50,24,1.65]),'One leaf with three parts.');
-    add(row([0,2,3],[],true),'The seed came before the shoot.');
-    add(row([0,2,3],[],true),'The leaves came after the shoot.');
-    add(bed(0,'',can()),'Here’s another seed.',2200);
-    beats.push({...bed(0,'',can(true)),act:'water',line:'Choose the can to water the soil.'});
-    add(bed(0,'pour',can()),'The soil is damp.',2500);
-    add(bed(0,'night'),'Time passes.',1800);
-    add(bed(1,'rooting'),'The root grows down.',2250);
-    add(bed(2,'rising'),'The shoot grows up.',2400);
-    add(bed(3,'unfold'),'Two leaves open.',2600);
+    // Inspect one seed first. The child starts the only growing sequence.
+    add(garden(),'How did our bean grow?',2400);
+    add(garden([68,49,1.9]),'Here are its leaves.',2400);
+    add(garden([49,87,2.2]),'Down by the soil…',2300);
+    add(bed(0),'A seed is buried here.',2800);
+    add(bed(0,'','',[50,70,1.95]),'This is a bean seed.',2700);
+    add(bed(0,'','',[50,59,1.45]),'Soil covers the seed.',2600);
+    add(bed(0,'',can()),'The seed needs water.',2700);
+    add(bed(0,'',can(),[70,43,1.2]),'Here is our watering can.',2300);
+    beats.push({...bed(0,'',can(true)),line:'Choose the can to water the soil.',act:'water'});
+    add(bed(0,'pour',can()),'Water soaks into the soil.',2600);
+    add(bed(0,'night'),'Night comes.',1900);
+    add(bed(1,'rooting'),'The root grows down.',2300);
+    add(bed(1,'night'),'More nights pass.',1900);
+    add(bed(2,'rising'),'The shoot comes up.',2300);
+    add(bed(3,'unfold'),'Two leaves open together.',2400);
+    add(row([0,2,3],[],true),'First a seed, then a shoot, then leaves.',3000);
+    add(bed(3,'night'),'The seed halves stay under the soil.',2400);
+    add(bed(4,'unroll'),'Later, a new leaf opens.',2400);
+    add(bed(4,'','',[50,26,1.45]),'One leaf with three parts.',2400);
     return beats;
   }
 
@@ -155,21 +152,27 @@ const GardenWorld = (() => {
   };
   const names={walk:'ladybird',earthworm:'worm',blade:'leaf',bite:'nibbled leaf',land:'grass',water:'pond'};
   function targets(ids,options={}) {
-    const {food,hide,ground='pond'}=options;
+    const {food,hide,ground='pond',close}=options;
     const water=ids.includes('fish');
     const land=ids.filter(id=>id!=='fish');
-    let body=water?piece('fish',55,39,18,13,'swimmer','fish'):'';
+    // Recognise fins on a different garden fish and the same animals
+    // bending to eat. All are still while the child decides.
+    const fish=close?'carp':'fish';
+    let body=water?piece(fish,53,37,20,16,'swimmer','fish'):'';
     land.forEach((id,i)=>{
       const w=land.length===3?26:land.length===2?32:35;
       const x=land.length===3?4+33*i:land.length===2?10+i*46:11;
-      const y=(food?72:water?94:83)-w*1.18;
+      const y=(food?72:water?94:87)-w*1.18;
       const insect=id==='walk'||id==='butterfly';
-      const width=insect && ids.includes('robin') ? w*.61 : w;
-      body+=piece(id,x+(w-width)/2,y,width,w*1.18,'visitor '+id,id,names[id]);
+      const width=insect && ids.includes('robin') ? w*.80 : w;
+      const pose=close&&!food&&!hide ? ({rabbit:'graze',robin:'peck',walk:'step'})[id]||id : id;
+      body+=piece(pose,x+(w-width)/2,y,width,w*1.18,'visitor '+id,id,names[id]);
       if(hide) body+=piece('blade',x-5,y+w*.48,w,w*.96,'veil');
     });
     if(food) body+=piece(food,40,74,20,22,'gift');
-    return scene(ground,body,undefined,hide?'peek':food?'picnic':'');
+    // A lower view along the grass bank for transfer. Keep moving pieces
+    // at 1:1 scale so a drag always tracks the child's finger.
+    return scene(ground,body,close&&!food?[50,water?63:69,1.075]:undefined,hide?'peek':food?'picnic':'');
   }
   const bank=gift=>scene('pond',
     '<button class="cut region" style="left:42%;top:35%;width:55%;height:20%" data-part="water" aria-label="Water"></button>'+
@@ -181,6 +184,7 @@ const GardenWorld = (() => {
   function bind(host) {
     const gift=host.querySelector('.vista:last-child .gift');
     if(!gift) return;
+    const direction=gift.closest('.mirrored')?-1:1;
     gift.onpointerdown=e=>{
       if(!e.isPrimary || e.button!==0) return;
       gift.setPointerCapture(e.pointerId);
@@ -188,13 +192,13 @@ const GardenWorld = (() => {
         gift.style.translate='';
         gift.onpointermove=gift.onpointerup=gift.onpointercancel=null;
       };
-      gift.onpointermove=m=>{gift.style.translate=`${m.clientX-e.clientX}px ${m.clientY-e.clientY}px`;};
+      gift.onpointermove=m=>{gift.style.translate=`${(m.clientX-e.clientX)*direction}px ${m.clientY-e.clientY}px`;};
       gift.onpointercancel=release;
       gift.onpointerup=m=>{
         release();
         if(Math.hypot(m.clientX-e.clientX,m.clientY-e.clientY)<5) return;
         gift.style.pointerEvents='none';
-        const b=document.elementFromPoint(m.clientX,m.clientY)?.closest('[data-part]');
+        const b=document.elementFromPoint(m.clientX,m.clientY)?.closest('[data-part],[data-also]');
         gift.style.pointerEvents='';
         if(b && host.contains(b)) b.click();
       };
@@ -211,44 +215,15 @@ const GardenWorld = (() => {
       const beak=b.dataset.part==='beak';
       const bean=b.dataset.part==='pod';
       gift.style.transition='translate .64s ease, scale .64s ease';
-      gift.style.translate=`${z.left+z.width*(eat ? .01 : beak ? .28 : bean ? .69 : .5)-a.left-a.width/2}px ${z.top+z.height*(eat ? .96 : .5)-a.top-a.height/2}px`;
+      const mirror=!!gift.closest('.mirrored');
+      const x=eat ? .01 : beak ? .28 : bean ? .69 : .5;
+      const dx=z.left+z.width*(mirror?1-x:x)-a.left-a.width/2;
+      gift.style.translate=`${mirror?-dx:dx}px ${z.top+z.height*(eat ? .96 : .5)-a.top-a.height/2}px`;
       gift.style.scale=eat||beak||bean?'.38':'.8';
       gift.style.pointerEvents='none';
     }
     host.querySelector('.vista:last-child').classList.add('solved');
   }
-  function animalsTurn(index,all) {
-
-    // The three-animal route has its own clues. No covered-up extra visitors.
-    if(!all) switch(index) {
-      case 0:return ['find','Find the animal.','Look for feathers.', 'robin',targets(['blade','robin'])];
-      case 1:return ['feed','Give the grass to the rabbit.','Choose the long ears.','rabbit',targets(['rabbit','robin'],{food:'grass'})];
-      case 2:return ['clue','Who has fins?','Find the fish.','fish',targets(['fish','rabbit','daisy'])];
-      case 3:return ['home','Where could a fish swim?','Find the pond.','water',bank('fish'),'The fish swims in the pond.'];
-      case 4:return ['hide','Find the hidden rabbit.','Look for the ears.','rabbit',targets(['robin','rabbit'],{hide:true,ground:'lawn'})];
-      case 5:return ['clue','Which animal has a beak?','Find the robin.','robin',targets(['grass','robin','fish'])];
-      case 6:return ['feed','Who will take a seed in its beak?','Choose the robin.','robin',targets(['robin','rabbit'],{food:'grain'})];
-      case 7:return ['home','Choose grass for the rabbit.','Find the grass.','land',bank('rabbit'),'The rabbit eats grass.'];
-      case 8:return ['compare','Find the plant part.','Find a leaf.','blade',targets(['rabbit','blade','robin'])];
-      case 9:return ['find','Who swims here?','Find the fins.','fish',targets(['fish','robin','rabbit'])];
-    }
-    switch(index) {
-      case 0:return ['find','Find the animal.','Look for the long ears.','rabbit',scene('cane',garden().body+piece('rabbit',10,58,23,29,'visitor rabbit','rabbit')+'<button class="cut region" style="left:56%;top:32%;width:30%;height:36%" data-part="blade" aria-label="Leaf"></button>')];
-      case 1:return ['feed','Give the seeds to the robin.','Choose the bird with a beak.','robin',targets(['robin','butterfly'],{food:'grain'})];
-      case 2:return ['hide','Whose shell is peeping out?','Find the snail.','snail',targets(['earthworm','snail'],{hide:true,ground:'lawn'})];
-      case 3:return ['clue','Who has fins?','Look in the pond.','fish',targets(['fish','robin','rabbit'])];
-      case 4:return ['feed','Who eats this grass?','Find the rabbit.','rabbit',targets(['robin','rabbit'],{food:'grass'}),'The rabbit eats the grass.'];
-      case 5:return ['closer','Find the ladybird.','Look for spots.','walk',scene('close',
-        piece('walk',25,28,21,23,'visitor walk','walk','Ladybird')+piece('snail',59,50,26,22,'visitor snail','snail'))];
-      case 6:return ['clue','Who nibbled this leaf?','Look for the shell.','snail',targets(['butterfly','snail'],{food:'bite'}),'The snail nibbled it.'];
-      case 7:return ['find','Find the butterfly.','Look for patterned wings.','butterfly',scene('cane',garden().body+
-        piece('walk',27,33,12,15,'visitor walk','walk','Ladybird')+
-        piece('butterfly',58,11,17,23,'visitor butterfly','butterfly'),[51,36,1.17])];
-      case 8:return ['compare','Which animal has no legs?','Find the long worm.','earthworm',targets(['earthworm','butterfly','walk'],{ground:'lawn'})];
-      case 9:return ['home','Where could a fish swim?','Find the pond.','water',bank('fish'),'The fish swims in the pond.'];
-    }
-  }
-
   function row(series,choices=[],ordered=false) {
     const size=series.length===2 ? .94 : .71;
     let body='';
@@ -263,7 +238,11 @@ const GardenWorld = (() => {
     return scene('bed',body);
   }
   function fillLeaf() {
-    return scene('bed',plant(4,50,1,['a','new'])+
+    const outline=`<svg width="0" height="0" aria-hidden="true"><filter id="blade-rim">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="outer"/>
+      <feComposite in="outer" in2="SourceAlpha" operator="out" result="edge"/>
+      <feFlood flood-color="#51642c"/><feComposite in2="edge" operator="in"/></filter></svg>`;
+    return scene('bed',outline+plant(4,50,1,['a','b','new'])+
       piece('blade',4,64,21.12,22.08,'gift replacement'),undefined,'puzzle');
   }
   function waterAgain() {
@@ -272,41 +251,14 @@ const GardenWorld = (() => {
       '<button class="cut region" style="left:4%;top:57%;width:92%;height:42%" aria-label="Soil" data-part="soil"></button>'+
       can().replace('sprinkle','sprinkle gift'));
   }
-  function sequenceTurn(i) {
-    const close=(step,parts,zoom)=>scene('bed',plant(step,50,1,parts),zoom);
-    switch(i) {
-      case 0:return ['find','Find the seed under the soil.','Look for the bean.','seed',close(3,['a','b','seed','root'])];
-      case 1:return ['before','Which came first?','Find the seed.','seed',row([2,0],[2,0]),'First, the seed.'];
-      case 2:return ['trace','Find what grew down.','Look below the seed.','root',
-        scene('bed',plant(2,50,1,['seed','root'])+'<button class="cut region" style="left:44%;top:34%;width:17%;height:26%" aria-label="Shoot" data-part="shoot"></button>'),'The root grew down.'];
-      case 3:return ['after','What came after the shoot?','Find the two open leaves.','pair',row([3,1],[3,1]),'Two leaves opened.'];
-      case 4:return ['change','Find the new leaf.','Look for three parts together.','new',close(4,['a','b','new'],[50,26,1.55]),'One new leaf in three parts.'];
-      case 5:return ['order','Start with the seed.','Choose the bean on its own.','seed',row([3,0,2],[0,2,3]),'First the seed. Then the shoot. Then two leaves.'];
-      case 6:return ['match','Put the loose leaf back.','Choose the matching shape.','a',fillLeaf(),'Two single leaves together.'];
-      case 7:return ['water','Where should we pour the water?','Choose the soil.','soil',waterAgain(),'Water soaks into the soil.'];
-      case 8:return ['change','Which plant still has just two leaves?','Look for just two leaves.','pair',row([4,3],[4,3]),'Two leaves opened together.'];
-      case 9:return ['after','What grew after the first two leaves?','Find the leaf with three parts.','new',row([4,0,2],[4,0,2]),'One more leaf grew.'];
-    }
-  }
   const journeys=gardenJourneys({scene,garden,piece,pos,img});
   const stories={...journeys.stories,2:animals,4:growing};
-  const turns={...journeys.turns,2:animalsTurn,4:sequenceTurn};
-  function question(plan,count,all) {
-    const i=count%10;
-    const [kind,line,hint,target,s,answer,result,sequence]=turns[plan.stage](i,all);
-    const labels={...facts,...journeys.labels};
-    if(plan.stage===4) {
-      growth.forEach((id,k)=>{if(!labels[id]||s.body.includes('moment')) labels[id]=times[k]+'.';});
-    }
-    const yes=answer||labels[target];
-    const order=sequence || (kind==='order' ? [
-      ['shoot','What came next?','Find the shoot.'],
-      ['pair','Finish with the open leaves.','Choose the two leaves.']
-    ] : null);
-    return {plan,kind:'field',task:kind,garden:true,order,done:result?view(result):null,id:'garden-'+kind+'-'+i,line,hint,labels,target,yes,shown:yes,model:hint,html:view(s)};
-  }
+  const practice=gardenPractice({scene,piece,img,pos,view,art,plant,row,fillLeaf,waterAgain,
+    targets,bank,growth,times,facts,...journeys});
   function enter(stage,previous) {
     if(!previous || Feel.calm()) return;
+    // Even during a dissolve the outline must show only the bird being fitted.
+    if(previous.classList.contains('sketch') || stage.querySelector('.sketch')) return;
     previous.inert=true;
     previous.querySelectorAll('[data-part]').forEach(b=>b.removeAttribute('data-part'));
     const g=stage.firstElementChild;
@@ -314,5 +266,5 @@ const GardenWorld = (() => {
     previous.animate([{opacity:1},{opacity:0}],{duration:420,fill:'forwards'})
       .finished.then(()=>previous.remove(),()=>previous.remove());
   }
-  return {cover:()=>view(garden()),enter,story:(n,all)=>stories[n](all),paint,question,finish,bind};
+  return {cover:()=>view(garden()),enter,story:(n,all)=>stories[n](all),paint,...practice,finish,bind};
 })();

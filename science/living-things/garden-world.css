@@ -1,10 +1,18 @@
 /* All distances are proportional to the paper sheet, including touch targets. */
-#room:has(.grove) {padding:1.1vw 2vw calc(var(--strip) + 5px)}
-#room:has(.grove) #desk {max-width:1640px;gap:2.7vw;grid-template-columns:minmax(0,1.93fr) minmax(0,1fr)}
-#room[data-screen="watch"]:has(.grove),#room[data-screen="garden"]:has(.grove),#room[data-screen="cover"]:has(.grove) {padding-block:2vh}
+#room:has(.grove) {padding:8px 1.4vw 12px}
+#room:has(.grove) #desk {width:100%;max-width:1860px;gap:2.1vw;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr)}
 #room:has(.grove) #line {text-wrap:balance}
-#room:has(.grove) #ask {font-size:clamp(20px,2.12vw,36px)}
-#room:has(.grove) #stage {margin:0}
+#room:has(.grove) #ask {padding:14px 16px 14px 21px;font-size:clamp(19px,1.9vw,32px)}
+#room:has(.grove) #stage {margin:0;place-items:center end}
+#room:has(.grove) #side {gap:18px}
+@media(min-aspect-ratio:11/10) {
+  #room:has(.grove) #desk {max-width:min(1860px,calc(150dvh + 21vw))}
+  #room:has(.grove) ~ #strip {left:auto;right:1vw;width:28vw;border-radius:18px 18px 0 0;gap:10px;padding:12px}
+  #room:has(.grove) ~ #strip .strip-mark {display:none}
+  #room:has(.grove) ~ #strip :is(.strip-text,b) {font-size:clamp(16px,1.35vw,22px)}
+  #room:has(.grove) ~ #strip button {padding:0 14px;min-width:0}
+  body:has(.grove):has(#strip:not([hidden])) #side {padding-bottom:min(25vh,140px)}
+}
 .grove {position:relative;isolation:isolate;overflow:hidden;width:min(100cqw,150cqh);aspect-ratio:1.5;container-type:inline-size;
   border-radius:2.3cqw;background:#ddd6ba;box-shadow:0 4px 0 #8f734555,0 13px 22px #503c1d29}
 .grove .vista,.grove .vista>img {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -101,9 +109,14 @@
 .grove.still :is(.feeding .peck,.grazing .nibbler,.picnic.solved .found:is(.robin,.rabbit)) img+img {opacity:1}
 body:has(#adults[open]) .grove * {animation-play-state:paused!important}
 @media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:10/11) {
-  #room:has(.grove) {padding-inline:2vw}
-  #room:has(.grove) #desk {grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:3.5vh}
-  #room:has(.grove) #stage {height:64vw;align-self:center}
+  #room:has(.grove) {padding:10px 1vw calc(var(--strip) + 6px)}
+  #room:has(.grove) #desk {grid-template-columns:1fr;grid-template-rows:minmax(0,min(90vw,100% - 190px)) min(23dvh,170px);align-content:center;gap:2.4vh}
+  #room:not([data-screen="card"]):has(.grove) #stage {height:100%;place-items:center}
+  .grove {width:100%;height:min(88cqw,100cqh);aspect-ratio:auto;container-type:size}
+  #room:has(.grove) #side {align-self:start;gap:12px}
+  #room:has(.grove) #ask {padding:9px 13px 9px 17px}
+  #room:has(.grove) #hear {width:42px;height:46px}
+  #room:has(.grove) #line {font-size:clamp(19px,5.4vw,24px)}
   #room:has(.grove) #side {padding-inline:3vw}
 }
 @media(max-height:560px) and (orientation:landscape) {
@@ -119,7 +132,8 @@ body:has(#adults[open]) .grove * {animation-play-state:paused!important}
 @keyframes stir {42%{rotate:-6deg}75%{rotate:2deg}}
 .grove .returning {visibility:hidden}
 .grove .solved .returning {visibility:visible;animation:drift 2s}
-.grove .puzzle :is(.pair-a,.latest) img {filter:brightness(.35) sepia(.7);opacity:.55}
+.grove .puzzle .pair-a img {filter:url(#blade-rim)}
+.grove .puzzle .replacement img {object-fit:fill}
 .grove .puzzle.solved .pair-a img {filter:none;opacity:1}
 .grove .puzzle.solved .gift {display:none}
 .grove .moment.picked .vine {box-shadow:inset 0 0 0 .6cqw #fff2b5;border-radius:38%}
@@ -154,9 +168,6 @@ body:has(#adults[open]) .grove * {animation-play-state:paused!important}
 @keyframes petal-drop {0%{translate:0 -30%;rotate:0deg}to{translate:-100% 350%;rotate:125deg}}
 .grove .savedBean {animation:seed-fall 1.5s both}
 @keyframes seed-fall {from{translate:190% -80%;scale:.45}to{translate:0 0;scale:1}}
-.grove .bean-spur {position:absolute;left:37.4%;top:3.4%;width:1.3%;height:21%;rotate:1deg;background:linear-gradient(90deg,#638121,#c5cc54,#6d8d1f);border-radius:22%}
-.grove .spur {position:absolute;top:16%;width:1.5%;height:21%;border-radius:50%;background:#91603a url("../../kit/art/paper-linen.webp");background-blend-mode:multiply}
-.grove .missingLeaf [data-part=leaf] {background:#523e22a8;clip-path:polygon(58% 14%,80% 13%,97% 33%,78% 63%,37% 92%,8% 55%,3% 33%,23% 10%)}
 .grove .perch img {object-fit:fill}
 .grove :is(.fly-down,.fly-up) {animation:land-on-cane 2.8s ease-out both}
 .grove .fly-up img {animation:wing-high .56s steps(1) 5 both}
@@ -168,12 +179,6 @@ body:has(#adults[open]) .grove * {animation-play-state:paused!important}
 @keyframes leave-pond {from{translate:15% 30%}to{translate:-33% -8%}}
 .grove .takes .crumbs {animation:seed-taken 2s both}
 @keyframes seed-taken {from{translate:-60% 90%}60%{translate:24% -20%}to{translate:24% -20%;scale:.22}}
-.grove .sketch .perched img {filter:grayscale(1) sepia(.36);opacity:.84}
-.grove .sketch :is([data-part=wing],[data-part=beak],[data-part=feet]) {border-radius:44%}
-.grove .sketch.missing-wing [data-part=wing],.grove .sketch.missing-beak [data-part=beak] {
-  background:#fff2cd url("../../kit/art/paper-linen.webp");background-blend-mode:multiply;border:2px dashed #664323}
-.grove .sketch.missing-wing [data-part=wing] {border-radius:55% 85% 36% 77%;rotate:15deg}
-.grove .sketch.missing-beak [data-part=beak] {clip-path:polygon(0 54%,95% 15%,95% 86%)}
 .grove .ripple {position:absolute;left:49%;top:40%;width:21%;height:10%;border:.5cqw solid #fff4dc;border-radius:50%}
 .grove .hopper {transform:scaleX(-1)}
 .grove .jumpIn .hopper {translate:91% -85%;scale:.6;animation:pond-hop 1.55s ease-in-out both}
@@ -196,3 +201,51 @@ body:has(#adults[open]) .grove * {animation-play-state:paused!important}
 .grove.still .sunlit>img {filter:brightness(1.08)}
 .grove.still .takes .crumbs {translate:22% -12%;scale:.4}
 .grove.still .falling {translate:-80% 180%;rotate:90deg}
+/* Same physical sheet at every step, including a reflected arrangement. */
+.grove .vista.mirrored {scale:-1 1;translate:100% 0}
+.grove .sprig,.grove .paper-bird,.grove .leaf-rim {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.grove .paper-bird,.grove .sprig {filter:drop-shadow(.2cqw .45cqw .34cqw #44291352)}
+.grove .perched img {object-fit:contain}
+.grove .specimen img,.grove .botany img {object-position:center}
+.grove .cut.specimen img {object-fit:fill}
+.grove .bird-body {position:absolute;aspect-ratio:var(--shape);top:auto;transform:translateY(-100%);pointer-events:none}
+.grove .bird-body button {pointer-events:auto}
+.grove .carrier {background:#fff7e5;border-radius:50%;padding:1.4cqw;box-shadow:0 .4cqw 1cqw #57371355}
+.grove .carrier img {object-position:center}
+.grove .view-beach>img {object-position:10% 50%}
+.grove .cut .spare {display:block;width:100%;height:100%;filter:drop-shadow(.3cqw .5cqw .4cqw #42250882)}
+.grove .cut.gap,.grove .cut.replacement {overflow:visible}
+.grove .sketch .gift {filter:drop-shadow(0 0 .4cqw ivory)}
+.grove .sketch .region[data-part=beak] {height:25%!important}
+.grove .solved .placed.found:after {clip-path:polygon(0 50%,20% 31%,41% 51%,82% 7%,100% 25%,41% 90%)}
+.grove .replacement img {object-position:center}
+.grove .cut .leaf-rim {overflow:visible}
+@media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:10/11) {
+  .grove .window .visit-frame {aspect-ratio:1.14}
+  .grove .paper-bird {height:auto!important;top:auto!important;bottom:24%}
+  .grove .sketch .spare {overflow:visible}
+}
+.grove .hanging.buds img {transform:scaleY(-1);object-fit:fill}
+.grove .window {position:absolute;overflow:hidden;border:0;padding:0;margin:0;border-radius:0;
+  box-shadow:none;min-width:0;min-height:0;background:none}
+.grove .window:not(:first-of-type) {box-shadow:inset .3cqw 0 #fff5dc}
+.grove .visit-frame {height:100%;width:auto;aspect-ratio:1.5;position:absolute;inset:0 auto 0 50%;transform:translateX(-50%);pointer-events:none}
+.grove .visit-frame.bean-cane {transform:translateX(-69.4%)}
+.grove .visit-frame>img {display:block;width:100%;height:100%}
+.grove .window.reference {outline:.7cqw dashed #fffcdb;outline-offset:-1.5cqw}
+.grove .window:is(:focus-visible,.found,.hint),.grove .placed {outline:.6cqw solid #fff2b5;outline-offset:-.8cqw}
+.grove .placed::after {content:"";position:absolute;bottom:3%;left:44%;background:#f7e7b2;width:12%;aspect-ratio:1;clip-path:polygon(0 35%,38% 35%,38% 5%,100% 50%,38% 95%,38% 65%,0 65%);filter:drop-shadow(0 0 3px #704d2d)}
+.grove .moment.solar {display:grid;place-items:center}
+.grove .sun-seedling {display:block;height:100%;width:min(100%,54cqw);filter:drop-shadow(.24cqw .3cqw .25cqw #170e075e)}
+.grove .sun-root {fill:none;stroke:#ffedb9;stroke-linecap:round;stroke-width:4}
+.grove .solar:is(.found,.hint,:focus-visible) {outline:.55cqw solid ivory;outline-offset:-1cqw}
+.grove .window.used {opacity:1;filter:grayscale(.8) brightness(.8)}
+.grove .window .hanging {filter:drop-shadow(0 .4cqw .3cqw #49361766)}
+.grove .window .hanging img {filter:none}
+.grove .window {border-inline:solid .19cqw #ffffed}
+.grove .window .visit-frame.apple-tree {transform:translateX(-48.7%)}
+.grove .paper-bird {overflow:visible}
+.grove .sketch .perch {opacity:.8}
+.grove .gap {filter:drop-shadow(0 .15cqw .2cqw ivory)}
+.grove :is(.fitted-heart,.replacement) img {object-fit:fill}
+.grove .footing img {object-fit:fill}
