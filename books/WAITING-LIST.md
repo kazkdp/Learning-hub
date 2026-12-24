@@ -12,13 +12,14 @@ One list for everybody, so no book is made twice. The next book is the first one
 
 ## Being made now
 
+- Night Bus Nine · Year 1 · Strange and funny · Night Bus Nine · Antigravity, 24 Dec 2026
+
 ## Story ready
 
 ## Kas's ideas
 
 ## From the plan
 
-- Night Bus Nine · Year 1 · Strange and funny · Night Bus Nine
 - Exactly · Year 2 · Strange and funny · Exactly
 - Juno and the Lift · Year 2 · Strange and funny · Juno and the Lift
 - Slow Street · Year 3 · Strange and funny · Slow Street
