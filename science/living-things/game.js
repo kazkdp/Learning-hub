@@ -13,6 +13,7 @@
   const strip = Feel.strip({ text: 'feedback' });
   const demo = Turn.show({ curtain: '#42705c', top: '#f3dfb6' });
   const guard = Guard.create({ onCalmReset: g => Guard.showCalmBanner(g.message) });
+  if(!yearOne)return Reception({route,program,here,open,chapters,asked,stage,strip,guard,adults});
   const again = demo.againButton($('again'), replay);
   again.id='watchAgain';
   $('again').insertAdjacentHTML('beforeend','<label for="watchAgain">Show me again</label>');

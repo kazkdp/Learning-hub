@@ -92,6 +92,7 @@ const LessonPlayer = (() => {
      const zones=task.zones||{};
      function hit(id,r){
        const b=box(document.createElement('button'),r);
+       b.style.left=r[0]/9+'%';b.style.top=r[1]/6+'%';b.style.translate='-50% -50%';
        b.setAttribute('aria-label',id);world.targets.append(b);return b;
      }
      const rects=id=>Array.isArray(zones[id]?.[0])?zones[id]:[zones[id]];
@@ -102,7 +103,7 @@ const LessonPlayer = (() => {
        sources.push(b);b.classList.add('source');
        function choose(){
          selected=id;sources.forEach(s=>s.classList.toggle('selected',s===b));
-         if(q.kind==='tag')Kit.speak(id);
+         if(q.kind==='tag'&&Kit.setting('voice')!==false)Kit.speak(id);
        }
        b.onclick=choose;
        drag(b,art,target=>{if(target){choose();target.click()}});
@@ -173,9 +174,9 @@ const LessonPlayer = (() => {
        if(sources.length)Feel.snap();
        await task.win?.(b);
        if(!active())return;
-       if(!q.free)q.record(!misses&&!shown,{...stats,support:shown?'assisted':prompted||misses?'prompted':'independent'});
+       if(!q.free)q.record(!misses&&!shown,{...stats,support:shown?'assisted':prompted||misses?'prompted':'none'});
        const line=shown?q.yes.replace(/^Yes! /,''):q.yes;
-       if(q.free){await say(line);await rest(600);if(active())done();return}
+       if(q.free){actions.replaceChildren();await say(line);await rest(600);if(active())done();return}
        const next=()=>{if(active()){stop();done()}};
        strip.put(shown?'clue':'yes',line,next);say(line);
        timer=setTimeout(async()=>{await rest(0);next()},5000);
