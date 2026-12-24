@@ -144,7 +144,7 @@
           return '<div class="board">' + row.parts.map(function (part) {
             return '<section class="group"><h2 class="pp-name">' + Kit.esc(part.name) + '</h2><div class="books">' + part.books.map(function (b) {
               return '<a class="book' + (read[b.id] ? ' is-read' : '') + '" href="reader.html?book=' + encodeURIComponent(b.id) + '">' +
-                '<img src="../books/' + encodeURIComponent(b.id) + '/front.webp" width="640" height="800" alt="' + Kit.esc(b.title) + '" loading="lazy" decoding="async"></a>';
+                '<img src="../books/' + encodeURIComponent(b.id) + '/front.webp?v=2" width="640" height="800" alt="' + Kit.esc(b.title) + '" loading="lazy" decoding="async"></a>';
             }).join('') + '</div></section>';
           }).join('') + '</div>';
         }).join('') + '</div>';

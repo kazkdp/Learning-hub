@@ -16,8 +16,8 @@ You can make a whole book from here: the story, the pictures and the Google voic
 3. **See which words are new:** `python3 tools/bake-book.py check <slug>`. It lists the words already recorded and the new ones. Where a recorded word says the same thing just as well, use it: the child meets it again, and nothing needs recording. Never bend a sentence out of shape to save a word.
 4. **Choose a layout for every page, then paint.** Put one layout name for each page in `layouts` in `story.json` (see "Choosing a layout" below), so you know where each picture needs its quiet space. Paint into `books/<slug>/raw/`, exactly as `books/ART-REQUEST.md` says. Don't stop between pictures: finish the book. If a finished picture suits another layout better, just change its name in the list.
 5. **Record and build:** `python3 tools/bake-book.py bake <slug>`. It makes the pictures web-sized, records each page, records only the new words, times every word for the highlighting, prints the front cover, and writes `book.json`, the word bank and the catalogue. Use only this tool: don't write your own script, and don't record or time anything another way. To record a page again: `--again 3`, only if it came out wrong.
-6. **Design the cover** (see "Designing the cover" below), then `python3 tools/bake-book.py cover <slug>`, and look at `front.webp`. Change it until it could stand in a bookshop. `publish` refuses a book without one.
-7. **Check** it against the six questions in `LIBRARY-RULES.md` §2, then run `node tools/check-library.mjs`. Then open `library/reader.html?book=<slug>` through a local web server, turn every page and see that the words sit on a quiet part of the picture, with every face and clue clear (if not, change that page's layout and `bake` again: nothing is recorded again), play every page and tap every new word. Look at the Library page too, with the new cover beside the others.
+6. **Design the cover and choose the end picture** (`endPage`; see "Designing the cover" below), then `python3 tools/bake-book.py cover <slug>`, and look at `front.webp`. Change it until it could stand in a bookshop. `publish` refuses a book without one.
+7. **Check** it against the six questions in `LIBRARY-RULES.md` §2, then run `node tools/check-library.mjs`. Then open `library/reader.html?book=<slug>` through a local web server, turn every page and see that the words sit on a quiet part of the picture, with every face and clue clear (if not, change that page's layout and `bake` again: nothing is recorded again), play every page and tap every new word. Look at the title page and the end screen. Look at the Library page too, with the new cover beside the others.
 8. **Put it live:** `python3 tools/bake-book.py publish <slug>`. It takes the latest live site, adds this one book, its new words and its place on the shelf, ticks it off the waiting list, checks the whole Library, and pushes to `main`. It changes nothing else and refuses a book that fails the check. Never push to `main` any other way, and never force it. If it stops, give Kas its message.
 9. **Tell Kas** the link it prints, and anything you were unsure about. He reads it on the site and comes back if something needs fixing: put it right, `bake`, and `publish` again.
 
@@ -50,6 +50,7 @@ Make one book at a time.
   "cloth": "teal",
   "coverPage": 2,
   "cover": { "page": 7, "ground": "#5E9BA3", "ink": "#FFFDF0", "title": ["When Plans", "Change"], "letters": "playful", "zoom": 1.6, "x": 0.42, "y": 0.42 },
+  "endPage": 9,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": ["It was a cold night.", "He read{read-past} the note.\n\"Oh,\" said Dad."],
   "layouts": ["right", "sky"],
@@ -66,6 +67,7 @@ Make one book at a time.
 - `series`: whose book it is, for a character or world with more than one book. It is the fourth part of the book's line on the waiting list. Leave it out if there isn't one.
 - `coverPage`: the page whose picture is on the title page, inside the paper window. Choose one that doesn't give the ending away.
 - `cover`: the design of the front cover ("Designing the cover" below). It comes after the pictures, so a story can be ready without it.
+- `endPage`: the page whose picture is on the end screen, beside The End. Choose a moment worth remembering, such as the funniest or the kindest. Not the last page, because the child has only just seen it, and best not the cover's page or `coverPage`. Its main thing should sit clear of the side where The End goes: that is the side where the words go on that page. After changing it, run `cover <slug>` again.
 - `pages`: one string for each page. Write numbers as words. `\n` starts a new line, such as when someone else speaks. Up to Year 2 the reader puts every sentence on its own line by itself.
 - `layouts`: one layout name for each page, in order.
 - **A play:** add `"voices": { "Owl": "en-GB-Chirp3-HD-Algenib", "Frog": "en-GB-Chirp3-HD-Puck" }` and write each line as `Owl: Is it long?`, with `\n` between lines. The name is shown, not read out.
@@ -95,12 +97,13 @@ The Library shows each opening as one painting with the words in its quiet part.
 
 ## Designing the cover
 
-The front cover is what a child sees on the shelf, so it has to look like a real published book. **Nothing new is painted.** You choose one of the book's own pictures and a few settings; the tool lifts the painting off its cream paper, prints it on a strong colour, sets the title, and adds the author and the owl by itself. Look at the covers already in the Library first (`books/*/front.webp`) and their settings (`"cover"` in each `story.json`).
+The front cover is what a child sees on the shelf, so it has to look like a real published book. **Nothing new is painted.** You choose one of the book's own pictures and a few settings; the tool lifts the painting off its cream paper, prints it on a strong colour, sets the title, and adds the owl by itself. Look at the covers already in the Library first (`books/*/front.webp`) and their settings (`"cover"` in each `story.json`).
 
 1. **Choose the picture** (`page`) with the strongest single thing in it: one face, one creature, one bus, big and clear. It needn't be `coverPage`. Never one that gives away the ending or answers the mystery.
 2. **Choose the colour** (`ground`): one strong, deep colour, or a clear bright one, that makes the main character stand out. Never cream or pale. For a picture with its own sky or night, use that same colour and the painting melts into it. Two colours, `["#2A2F66", "#2C3A2C"]`, are top and bottom. Pick a different one from the books that stand beside it.
 3. **Choose the title's colour and letters** (`ink`, `letters`): warm cream or pale gold on dark, deep blue or red on bright.
-4. **Print it, open `front.webp`, and look.** Move the picture and print again, as often as you need: it takes a second and costs nothing.
+4. **Look at the title page too:** it turns the same colour as the cover, with the title in `ink`, so the two must read well together. With two `ground` colours it takes the one behind the title.
+5. **Print it, open `front.webp`, and look.** Move the picture and print again, as often as you need: it takes a second and costs nothing.
 
 | Setting | What it does |
 |---|---|
@@ -113,7 +116,6 @@ The front cover is what a child sees on the shelf, so it has to look like a real
 | `place` | `top` (usual) or `bottom`: where the title goes |
 | `arch` | `1` bends the title into a gentle arch, for an old tale |
 | `line` | A few small words above the title, if there is a reason |
-| `by` | Only to change the author. Each shelf has its own pen name, and the tool adds it |
 
 **If the painting doesn't come off its paper cleanly:**
 - A pale patch of washed-in background is left behind: add `wash`, from 0.3 to 0.8. Too much, and pale faces and white clothes start to disappear.

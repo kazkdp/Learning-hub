@@ -5,7 +5,7 @@
 
 The maker designs it with a few lines in story.json, "cover"; this file does the printing. How to design one is in
 books/HOW-TO-MAKE-A-BOOK.md, "Designing the cover". It takes the painting off its cream paper and prints it on the
-cover's own colour, sets the title in one of a few lettering styles, and adds the author and the little owl.
+cover's own colour, sets the title in one of a few lettering styles, and adds the little owl.
 
 Needs: pip install pillow numpy
 """
@@ -34,11 +34,7 @@ LETTERS = {
 SHELF_LETTERS = {'Everyday stories': 'playful', 'Tales everyone knows': 'storybook', 'The real world': 'bold', 'Feelings and new places': 'playful',
                  'Mysteries': 'classic', 'Poems and plays': 'storybook', 'Strange and funny': 'storybook'}
 CLOTHS = {'clay': '#A84F3C', 'blue': '#2C5A8C', 'sage': '#486B50', 'gold': '#C98F2B', 'teal': '#26646C', 'lavender': '#66518F'}
-# The Library's own pen names, one for each shelf, so every book on a shelf is by the same author. None is a real person.
-AUTHORS = {'Everyday stories': 'Hettie Larkmoor', 'Tales everyone knows': 'Wilf Tansyfield', 'The real world': 'Tobias Wrenmoor',
-           'Feelings and new places': 'Nell Brackenby', 'Mysteries': 'Edmund Harrowgale', 'Poems and plays': 'Orla Fennimoor',
-           'Strange and funny': 'Dottie Plumridge'}
-KEYS = {'page', 'ground', 'ink', 'title', 'letters', 'place', 'zoom', 'x', 'y', 'arch', 'paper', 'wash', 'floor', 'holes', 'by', 'line'}
+KEYS = {'page', 'ground', 'ink', 'title', 'letters', 'place', 'zoom', 'x', 'y', 'arch', 'paper', 'wash', 'floor', 'holes', 'line'}
 
 
 def rgb(colour):
@@ -222,6 +218,14 @@ def owl(size, ink, hole):
 
 # ---------- The cover ----------
 
+def colours_of(story):
+    """What the reader needs so the title page matches the cover: its colour, and the colour of the words on it."""
+    c = story.get('cover') or {}
+    ground = c.get('ground') or CLOTHS[story.get('cloth', 'sage')]
+    ground = ground if isinstance(ground, str) else ground[0 if c.get('place', 'top') == 'top' else 1]
+    return {'ground': ground, 'ink': c.get('ink') or ('#FFF3D6' if light(ground) < 150 else '#2B2A3A')}
+
+
 def ground_of(colours):
     top, low = (colours, colours) if isinstance(colours, str) else colours
     y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
@@ -284,21 +288,15 @@ def make_cover(folder, story):
     full.paste(words, (0, title_top))
     im.paste(Image.new('RGB', (W, H), rgb(ink)), (0, 0), full)
 
-    # the author, the owl, and a line above the title if there is one
-    small = lambda size: font_of('playful', size)
+    # the owl, as a publisher's mark, and a line above the title if there is one
     foot = colours[-1] if place == 'top' else colours[0]
-    by = c.get('by') or ('Retold by ' if story['topic'] == 'Tales everyone knows' else '') + AUTHORS.get(story['topic'], AUTHORS['Everyday stories'])
     shown = Image.new('L', (W, H), 0)
     d = ImageDraw.Draw(shown)
-    by_y = H - 78
-    size = 62
-    font = ImageFont.truetype(str(FONTS / 'Gloock.ttf'), size)
-    d.text((MARGIN - 14, by_y), by, font=font, fill=255, anchor='ls')
     if line:
         spaced(d, W / 2, 106, line.upper(), ImageFont.truetype(str(FONTS / 'LilitaOne.ttf'), 40), 255, 7)
     foot_ink = c.get('ink') if c.get('ink') and abs(light(c['ink']) - light(foot)) > 90 else ('#FFF3D6' if light(foot) < 150 else '#2B2A3A')
     band = np.clip((np.arange(H, dtype=np.float32) - (H - 270)) / 210, 0, 1)
-    band = Image.fromarray(np.repeat((band * 200).astype(np.uint8)[:, None], W, 1))
+    band = Image.fromarray(np.repeat((band * 120).astype(np.uint8)[:, None], W, 1))
     im.paste(Image.new('RGB', (W, H), rgb(foot)), (0, 0), band)
     im.paste(Image.new('RGB', (W, H), rgb(foot_ink)), (0, 0), shown)
     mark = owl(104, rgb(foot_ink) + (255,), rgb(foot) + (255,))

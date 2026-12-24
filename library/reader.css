@@ -28,7 +28,7 @@ body { overflow: hidden; }
 
 /* ---- the book ---- */
 #book { position: relative; }
-.board { position: absolute; inset: -7px -13px -9px; border-radius: 9px; background: var(--cloth); box-shadow: 0 20px 32px -10px #0F0A06A6, 0 2px 5px #0F0A0680, inset 0 1px 2px #FFFFFF6B; }
+.board { position: absolute; inset: -7px -13px -9px; border-radius: 9px; background: var(--ground, var(--cloth)); box-shadow: 0 20px 32px -10px #0F0A06A6, 0 2px 5px #0F0A0680, inset 0 1px 2px #FFFFFF6B; }
 /* the pages stacked under each side get thinner and thicker as he reads */
 .edge { position: absolute; top: 3px; bottom: -4px; background: repeating-linear-gradient(90deg, #EFE6D3 0 1px, #D3C7AE 1px 2px); transition: width .8s; }
 .edge-l { right: 100%; border-radius: 4px 0 0 4px; }
@@ -56,7 +56,7 @@ body { overflow: hidden; }
 html[data-ruler="1"] .ruler.is-on { display: block; }
 .foot { position: absolute; left: calc(var(--p) * 11); right: calc(var(--p) * 8); bottom: calc(var(--p) * 3); display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--lh-ink-soft); }
 
-.lining { background: url(../kit/art/paper-linen.webp) 0 0 / 256px, color-mix(in srgb, var(--cloth) 84%, #1C1712); }
+.lining { background: url(../kit/art/paper-linen.webp) 0 0 / 256px, var(--ground, var(--cloth)); }
 .sheet { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--p) * 3); text-align: center; padding: calc(var(--p) * 5) calc(var(--p) * 8); font-size: 17px; line-height: 1.4; }
 .sheet :is(h1, h2) { font-family: Literata, Georgia, serif; letter-spacing: -.02em; }
 .sheet h1 { margin: 0; font-size: calc(var(--p) * 7.8); line-height: 1.15; color: var(--ink, var(--cloth)); }

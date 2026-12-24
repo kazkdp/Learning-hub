@@ -190,6 +190,8 @@ def load_story(slug):
     story.pop('talk', None)            # questions at the end: no longer used (Kas, 24 Dec 2026)
     if 'cover' in story:
         problems += covers().problems(story)
+    if story.get('endPage', 1) not in range(1, len(full) + 1):
+        problems.append('"endPage" must be the number of one of the pages')
     if 'layouts' in story:
         problems += layout_problems(story['layouts'], len(full))
     pages = []
@@ -386,9 +388,11 @@ def make_pictures(folder, count, cover_page):
         print(f'  picture {name}: {out.stat().st_size // 1024} KB')
 
 
-def with_series(about, story):
-    """Whose book it is goes in the catalogue only: book.json stays as it was baked (Story Time checks it hasn't changed)."""
-    return {**about, 'series': story['series']} if story.get('series') else about
+def with_looks(about, story):
+    """Whose book it is, the cover's colours and the picture on the end screen go in the catalogue only: book.json stays
+    as it was baked (Story Time checks it hasn't changed)."""
+    out = {**about, **covers().colours_of(story), 'endPage': story.get('endPage') or (story.get('cover') or {}).get('page') or 1}
+    return {**out, 'series': story['series']} if story.get('series') else out
 
 
 def put_on_shelf(path, about):
@@ -437,10 +441,15 @@ def covers():
 
 
 def print_cover(folder, story):
+    """Prints the cover, and gives a book that is on the shelf already its new colours."""
     if 'cover' not in story:
         print('  cover: a plain one for now. Design it before you publish (HOW-TO-MAKE-A-BOOK.md, "Designing the cover")')
     out = covers().make_cover(folder, story)
     print(f'  cover: {out.relative_to(ROOT)}, {out.stat().st_size // 1024} KB. Open it and look at it.')
+    on_shelf = {b['id']: b for b in load_json(CATALOG)['books']}.get(story['id'])
+    if on_shelf:
+        about = {k: on_shelf[k] for k in ('id', 'title', 'band', 'pageCount', 'topic', 'cloth')}
+        put_on_shelf(CATALOG, with_looks(about, story))
 
 
 def keep_hero(folder):
@@ -503,7 +512,7 @@ def bake(slug, again):
     extra = {k: story[k] for k in ('voices',) if story.get(k)}
     save_json(book_path, {**about, 'voice': story['voice'], **extra, 'pages': out_pages})
     save_bank(bank)
-    put_on_shelf(CATALOG, with_series(about, story))
+    put_on_shelf(CATALOG, with_looks(about, story))
     size = sum(p.stat().st_size for p in folder.rglob('*') if p.is_file() and 'raw' not in p.parts)
     print(f'Done: {count} pages, {len(new)} new words, {len(keys) - len(new)} reused, {size / 1e6:.1f} MB.')
     print('Now run: node tools/check-library.mjs')
@@ -542,6 +551,8 @@ def copy_book(slug, source, site):
 
     story.pop('talk', None)            # no questions at the end any more (Kas, 24 Dec 2026)
     problems = covers().problems({**plan, **story})
+    if not {**plan, **story}.get('endPage'):
+        problems.append('"endPage" is missing: choose the picture for the end screen (see HOW-TO-MAKE-A-BOOK.md)')
     if problems or not (made / 'front.webp').exists():
         raise BookError('\n  '.join(['the front cover is not finished: put "cover" in story.json, then run: python3 tools/bake-book.py cover ' + slug] + problems))
     for old in ('art', 'audio'):
@@ -571,7 +582,7 @@ def copy_book(slug, source, site):
             shutil.copyfile(clip, site / bank[k]['audio'])
     save_bank(bank, bank_path)
     about = {k: book[k] for k in ('id', 'title', 'band', 'pageCount', 'topic', 'cloth')}
-    put_on_shelf(site / 'books/catalog.json', with_series(about, story if story.get('series') else plan))
+    put_on_shelf(site / 'books/catalog.json', with_looks(about, {**plan, **story}))
     return book
 
 
