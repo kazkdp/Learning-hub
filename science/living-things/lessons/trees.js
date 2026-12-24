@@ -55,7 +55,7 @@
   });
   const leafScene=['oakLeaf','hollyLeaf','appleLeaf'].map((k,i)=>a(k,[152+i*298,305,254]));
   register('tree-names',lines,{
-    painting:wood,words:['oak','acorn'],later:{2:['horse chestnut'],3:['holly']},demoDrop:{'@acorn':sprout},
+    painting:wood,art:['@hollyTwig'],words:['oak','acorn'],later:{2:['horse chestnut'],3:['holly']},demoDrop:{'@acorn':sprout},
     show:show(3,'garden',[],async(o,b)=>{
       await o.say('This is an *oak*.');
       await name(o,b,'oak',oak);b.clearSpots();

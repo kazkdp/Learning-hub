@@ -1,3 +1,4 @@
+const Lessons = { questions: {} };
 // The lesson board. Every lesson looks and works the same way:
 //   the picture | what to do now (the key word on yellow paper)
 //               | the tray: things he uses wait here, never in the picture
@@ -25,11 +26,11 @@ const Board = (() => {
 
   // What LessonPlayer.pick needs to deal the questions out evenly.
   function normal(q) {
-    if (q.open && !q.tap) return { needs: [], choices: Object.keys(q.open), place: Object.keys(q.open)[0], ...q };
+    if (q.open && !q.tap) return { choices: Object.keys(q.open), place: Object.keys(q.open)[0], ...q };
     const choices = q.tap ? [q.right, ...Object.keys(q.tap).filter(id => id !== q.right)] :
       [...Object.keys(q.put), ...q.tray.filter(id => !(id in q.put))];
     const cards = !q.tap && q.tray.length > 1;
-    return { needs: [], view: 'board', ...q, choices, cards, place: q.right || Object.values(q.put)[0] };
+    return { view: 'board', ...q, choices, cards, place: q.right || Object.values(q.put)[0] };
   }
 
   function create({ world, strip, guard, player, ollie, helper }) {
@@ -78,7 +79,7 @@ const Board = (() => {
       });
       want.forEach(p => world.pieces.append(world.get(p.id)));
       await Promise.all(fresh.map(el => el.decode().catch(() => {})));
-      await Promise.all(fresh.map(el => motion(el, [{ opacity: 0 }, { opacity: 1 }], 300)));
+      await Promise.all(fresh.filter(el=>el.style.opacity!=='0').map(el => motion(el, [{ opacity: 0 }, { opacity: el.style.opacity || 1 }], 300)));
     }
     function add(id, at, art) {
       const el = world.piece(id, at, art);
@@ -388,7 +389,7 @@ const Board = (() => {
         clearTimeout(timer);
         unhint();
         const def = q.open[id];
-        const again = await def.after?.(api,n);
+        const again = await def.after?.(api,n,controls[id]?.position);
         if (!active()) return;
         if (again !== false) controls[id]?.button.remove();
         if (def.line) await say(def.line);
@@ -523,7 +524,7 @@ const Board = (() => {
         while (opening && active()) {
           const id = nextHandle(), h = controls[id];
           h.onChange = null;
-          await h.demo(h.button.dataset.move === 'wheel' ? h.stop+1 : h.destination);
+          await h.demo(h.button.dataset.move === 'wheel' ? h.position+1 : h.destination);
           await opened(id,h.stop,true);
           if (!q.tap && !opening) return;
           busy = true;

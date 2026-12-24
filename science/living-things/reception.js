@@ -23,7 +23,7 @@ function Reception({
     showAgain = fn;
     corner.hidden = !fn;
   };
-  const player = LessonPlayer.create(world, strip, guard, helper),
+  const player = LessonPlayer.create(world, strip, helper),
     board = Board.create({
       world,
       strip,
@@ -94,9 +94,8 @@ function Reception({
   }
   async function home() {
     reset('cover');
-    const progress = program.program().garden ?? -1;
-    await world.look('garden', progress < 0 ? 'garden' : progress === 0 ? 'climbing' : 'flowering');
-    PlantBook.home(world, program.program());
+    await world.look('garden','garden',0);
+    Keepsakes.draw(world, Math.max(0,program.program().garden || 0), program.program());
     $('line').textContent = 'Living Things';
     lead('Carry on', () => open(program.next()?.ch || 'first-look'));
   }
@@ -125,16 +124,10 @@ function Reception({
     Keepsakes.draw(world,n,program.program());
   }
 
-  function free(q, setup) {
-    return new Promise(resolve => player.question({
-      ...q
-    }, setup, resolve));
-  }
   // A lesson on the board: Ollie shows it, then he does the same thing himself, then the questions.
-  function boardStory(n, replay) {
+  function story(n, replay = false) {
     const lesson = Lessons.board[stageId(n)],
       done = state.seen.includes(n);
-    clearInterval(Lessons.idle);
     const last = replay && state.lastShow?.[stageId(n)];
     const demo = last && lesson.arrive?.[last];
     board.show(lesson, {
@@ -159,25 +152,6 @@ function Reception({
       }
     });
   }
-  async function story(n, replay = false) {
-    if (Lessons.board[stageId(n)]) return boardStory(n, replay);
-    reset('scene');
-    const lesson = Lessons.lessons[stageId(n)];
-
-    await world.look('garden', stageId(n) === 'leaf-flower' ? 'climbing' : 'flowering');
-    if (!await player.scene(lesson.beats)) return;
-    await free(lesson.turn, lesson.setup);
-    if (!state.seen.includes(n)) state.seen.push(n);
-    ladder.shown({
-      stage: n,
-      card: 'new'
-    });
-    save();
-    if (replay && state.pending) return ask();
-    state.history = [];
-    next(true);
-  }
-
   function end(finished, completed = 0) {
     reset('cover');
     const count = state.turns;
@@ -226,17 +200,13 @@ function Reception({
       });
       if (plants && n === 8) await Keepsakes.finish(board,program.program(),8);
       else if (!plants && n === 6) await Keepsakes.finish(board,program.program(),6);
-      else if (!Lessons.board[stageId(n)]) {
-        world.clear();
-        await world.look('garden', 'flowering')
-      }
       end(n === chapters[here].STAGES.length, n);
       return;
     }
     if (state.turns >= Math.min(9,ladder.RULES.sitting) && !first) return end(false);
     if (state.pending && !first) {
       const {plan,id} = state.pending;
-      if (plan && stages[plan.stage-1] && Lessons.questions[stageId(plan.stage)].some(q => q.id === id)) return ask();
+      if (state.pending.board && plan && stages[plan.stage-1] && Lessons.questions[stageId(plan.stage)].some(q => q.id === id)) return ask();
       delete state.pending;
     }
     let plan = first ? {
@@ -251,7 +221,7 @@ function Reception({
       stage: ladder.stage,
       step: ladder.step
     };
-    const list = Lessons.questions[stageId(plan.stage)];
+    let list = Lessons.questions[stageId(plan.stage)];
     let item = LessonPlayer.pick(list, plan.step + 1, state, first);
     if (!item) {
       // A review can have fewer legal alternatives than the current step.
@@ -260,7 +230,8 @@ function Reception({
         step: ladder.step,
         warm: true
       };
-      item = LessonPlayer.pick(Lessons.questions[stageId(plan.stage)], 3, state);
+      list = Lessons.questions[stageId(plan.stage)];
+      item = LessonPlayer.pick(list, ladder.step + 1, {...state,history:[]});
     }
     const activeLesson = Lessons.board[stageId(plan.stage)];
     const arrival = Object.keys(activeLesson?.arrive || {}).find(step => +step <= plan.step+1 && !state.met.includes(stageId(plan.stage)+'/'+step));
@@ -282,24 +253,7 @@ function Reception({
       step: row.step - 1,
       warm: true
     };
-    state.pending = {
-      ...row,
-      ...item,
-      ...(row.kind === 'sort' ? {
-        previous: state.deals?.[row.id]
-      } : {}),
-      ...(plants ? {
-        known: [
-          ...state.met,
-          ...(state.seen.includes(1) ? ['daisy'] : []),
-          ...(state.seen.includes(2) ? ['pot'] : []),
-          ...(state.counts['v-tag-not'] ? ['ladybird'] : []),
-          ...(program.passed('first-look', 'pond-shore') ? ['frog', 'ladybird', 'pot', 'daisy'] : [])
-        ]
-      } : {}),
-      plan
-    };
-    if (activeLesson) state.pending = {...item,plan};
+    state.pending = {board:true,...item,plan};
     save();
     ask();
   }
@@ -311,7 +265,7 @@ function Reception({
       {
         plan
       } = q,
-      lesson = Lessons.board[stageId(plan.stage)] || Lessons.lessons[stageId(plan.stage)];
+      lesson = Lessons.board[stageId(plan.stage)];
     if(q.deal){
       const set=q.deal((state.counts[q.id]||0)%5);
       Object.assign(q,set,{tip:set.clues,order:q.order.map(id=>set.tray[q.tray.indexOf(id)])});
@@ -324,12 +278,6 @@ function Reception({
         save();
         ask();
       }});
-    }
-    if (q.arrival && !state.met.includes(q.arrival)) {
-      world.clear();
-      if (!await player.scene(Lessons.arrivals[q.arrival])) return;
-      state.met.push(q.arrival);
-      save();
     }
     phase = 'question';
     current = q;
@@ -364,7 +312,6 @@ function Reception({
         place: q.place,
         view: q.view
       });
-      if (q.kind === 'sort' && q.progress)(state.deals ||= {})[q.id] = q.progress.deck;
       state.turns++;
       delete state.pending;
       const before = ladder.stage,
@@ -378,13 +325,11 @@ function Reception({
       }
       save();
     };
-    if (Lessons.board[stageId(plan.stage)]) {
-      board.lesson = lesson;
-      board.question(q, {
-        done: () => next(),
-        again: () => story(plan.stage, true)
-      });
-    } else player.question(q, lesson.setup, () => next(), () => story(plan.stage, true));
+    board.lesson = lesson;
+    board.question(q, {
+      done: () => next(),
+      again: () => story(plan.stage, true)
+    });
   }
 
   function change(fn) {
@@ -506,7 +451,6 @@ function Reception({
   };
   $('hear').onclick = () => speak($('line').textContent);
   $('gpBtn').onclick = panel;
-  $('visitorMode').hidden = $('quietAnimals').hidden = true;
   $('go').onclick = () => move(+$('jump').value);
   $('show').onclick = () => {
     adults.close();

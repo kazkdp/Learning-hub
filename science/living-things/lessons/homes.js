@@ -41,8 +41,8 @@
     else await Actors[id].arrive(b);
   }
   const back=put(shade,{snail:'leaf'},{leaf:destinations.leaf},[],{land:home});
-  const hidden=[...base,low,soil,swing];
-  const trail=[0,1,2].map(i=>p('leaf'+i,[152+298*i,220,282,199],'low',fill));
+  const hidden=[...base,p('shell',[210,246,116],'tucked'),low,soil,swing];
+  const trail=[0,1,2].map(i=>p('leaf'+i,[152+298*i,220,282,199],i===1?'left':'low',fill));
   const lift=i=>handle('swing',[207+298*i,253],[99+298*i,72],{angle:-70,required:i===2,after:i===2?b=>snail.arrive(b,[740,255,161]):null});
   const log=p('robin',[639,174,166]);
   register('garden-animals',lines,{
@@ -76,7 +76,7 @@
     'l4-snail-home':{...back,spots:{...back.spots,tunnel:{at:destinations.tunnel}}},
     'l4-worm-home':put(shade,{worm:'tunnel'},destinations,[],{land:home}),
     'l4-lady-home':put([...shade,aphids],{ladybird:'plant'},destinations,[],{land:home}),
-    'l4-trail':open([...trail,soil],{leaf0:lift(0),leaf1:lift(1),leaf2:lift(2)},{before:b=>Actors.trail(b,[580,300,479,92])}),
+    'l4-trail':open([p('shell',[769,247,103],'tucked'),...trail,soil],{leaf0:lift(0),leaf1:lift(1),leaf2:lift(2)},{before:b=>Actors.trail(b,[580,300,479,92])}),
     'l4-snail-eats':put([...base,p('snail',[439,222,320])],{leaf:'mouth'},{mouth:[277,217,136]},['stone','greenfly'],{async land(b){b.add('leaf',[255,203,132]);await Actors.eat(b,'snail','leaf');}}),
     'l4-lady-eats':put([...base,animals[2]],{greenfly:'mouth'},{mouth:[573,86,140]},['leaf','stone'],{async land(b){b.add('greenfly',[586,78,89]);await ladybird.do(b);}}),
     'l4-all-home':put(shade,{snail:'leaf',worm:'tunnel',ladybird:'plant'},destinations,[],{land:home}),

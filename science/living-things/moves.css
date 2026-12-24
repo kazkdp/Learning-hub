@@ -9,16 +9,7 @@
 .window .thumb .guide {width:115%;top:50%;left:27%;filter:drop-shadow(3px 5px 4px #562b1a55)}
 .window .fold {transform-origin:50% 100%}
 .window .swing {transform-origin:8% 50%}
-.window .sunSlot{left:80.5%;top:41%;height:42%;width:1.3%;background:#60442e;border-radius:1em;box-shadow:2px 1px #fffbd5, inset 2px 3px 3px #392011}
-.window .cardRow .option .countLight {position:absolute;inset:0}
-.window .cardRow .option:has(.countLight){position:relative}
 .window :is(.targets,.pieces) .sortSign{background:#fff9e9 url(../../kit/art/paper-linen.webp);border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:2px 5px 6px #58381b45;color:#453121;font:600 clamp(12px,2.9cqw,24px)/1.05 Lexend,sans-serif;padding:1%}
 .window .sortSign img{position:static;width:33%;height:89%;object-fit:contain}
 .window .sortSign img+img{width:21%;margin-left:-8%}
-.window .pieces .panel{object-fit:fill}
-.window .darkHole{border-radius:50%;background:#482c1c;box-shadow:inset 3px 6px 6px #291912,1px 3px #eedcb682}
-.window .thread{top:14%;width:100%;height:3px;background:#806147;box-shadow:1px 3px 3px #582a1c44}
 .window .shine{border-radius:50%;box-shadow:0 0 15px 5px #fff8bd88;background:#fff2ad52;mix-blend-mode:screen}
-.window .stop{border-radius:50%;background:#fffaeb88;box-shadow:inset 2px 3px 5px #75370f4a}
-.pieces img.orderCard{background:#fff9ea url(../../kit/art/paper-linen.webp);box-sizing:border-box;padding:1%;border:2px solid ivory;border-radius:10px}
-.window .joint{inset:0;isolation:isolate}

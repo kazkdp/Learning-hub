@@ -64,7 +64,7 @@
   const twin=parts('appleTree',219);
   register('plant-tree',lines,{
     painting:patch,words:['trunk','branch'],known:['roots'],later:{2:['blossom']},art:['drink','apple','@oak'],
-    cards:{flower:[['blossom',50,49,84]],small:[['@appleTwig',52,44,75]],ripe:[['apple',50,50,88]]},
+    cards:{flower:[['blossom',50,49,84]],small:[['little',52,44,75]],ripe:[['apple',50,50,88]]},
     show:show(4,'apple',[],async(o,b)=>{
       await b.scene('garden',patch,soil.scene);
       await Promise.all([o.say('This is the *trunk*.'),(async()=>{

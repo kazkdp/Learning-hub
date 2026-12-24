@@ -59,7 +59,7 @@
   const tagBee=names(bee,{bee:beeTag,flower:flowerTag},['bee']);
   const sunflower=shoot.map(p=>p.id==='shoot'?piece('shoot',p.at,'sunShoot'):p.id==='seed'?piece('seed',p.at,'sunflowerSeed'):p);
   register('leaf-flower',lines,{
-    view:'top',words:['leaf','flower','bee'],known:['root','shoot','seed'],art:['petal','bud','vine','trio','bee','drink','rays','sun'],days:true,water:true,
+    view:'top',words:['leaf','flower','bee'],known:['root','shoot','seed'],art:['sunLeaves','petal','bud','vine','trio','bee','drink','rays','sun'],days:true,water:true,
     cards:{first:[['shoot',50,50,70,80]],second:[['seedling',50,50,88]],third:[['flower',50,50,84]]},
     demoDrop:{sun:light,bee:visit},
     cover:w=>Bean.cover(w),

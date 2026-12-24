@@ -45,14 +45,20 @@ const Actors = (() => {
   const snail={
     async arrive(b,at=[177,260,181]){
       const [x,y,w]=at;
-      const shell=b.add('shell',[x+w*.18,y,w*.64],'tucked');
+      const shell=b.world.get('shell') || b.add('shell',[x+w*.18,y,w*.64],'tucked');
       const body=b.add('snail',at);
       body.style.transformOrigin='80% 80%';
       body.style.clipPath='inset(100%)';
       body.before(shell);
       await wait(460);
       body.style.clipPath='';
-      await motion(body,[{clipPath:'inset(55% 0 0 46%)',scale:'.65 .6'},{clipPath:'inset(37% 0 0 9%)',scale:'1 .87'},{clipPath:'inset(0 0 0 0)',scale:'1'}],1560);
+      // The painted feelers sit above the head. Uncover them from the base.
+      await motion(body,[
+        {clipPath:'inset(52% 0 0 42%)',scale:'.65 .6'},
+        {clipPath:'inset(47% 0 0 7%)',scale:'.94 .81',offset:.45},
+        {clipPath:'inset(38% 0 0 0)',scale:'1 .92',offset:.65},
+        {clipPath:'inset(0 0 0 0)',scale:'1'}
+      ],2090);
       shell.remove();
       const line=trail(b,[x+w*.5,y+w*.29,w*.76,20]);
       await Promise.all([motion(line,[{scale:'0 1'},{scale:'1'}],1520),
@@ -84,9 +90,37 @@ const Actors = (() => {
   const ladybird={
     async arrive(b){
       const el=b.world.get('ladybird');
-      await motion(el,Array.from({length:12},(_,i)=>({rotate:(i%2?32:19)+'deg',translate:(i-11)*6+'% '+(11-i)*4+'%'})),1590);
+      // Slice the six legs from the painted ladybird. Alternate two groups of three.
+      const walk=document.createElement('div');
+      walk.style.cssText=el.style.cssText;
+      el.before(walk);
+      el.style.visibility='hidden';
+      const part=clip=>{
+        const img=el.cloneNode();
+        img.removeAttribute('data-piece');
+        img.style.cssText='inset:0;width:100%;height:100%;filter:none';
+        img.style.clipPath=clip;
+        walk.append(img);
+        return img;
+      };
+      const legs=[];
+      for(const side of [0,1]){
+        const x=side?76:24;
+        [36,51,75].forEach((y,i)=>{
+          const clip=['polygon(0 20%, 29% 20%, 29% 39%, 0 39%)',
+            'polygon(0 42%, 21% 42%, 21% 67%, 0 67%)',
+            'polygon(0 69%, 24% 69%, 24% 100%, 0 100%)'][i];
+          const leg=part(side?clip.replace(/(\d+)%? /g,(_,n)=>(100-n)+'% '):clip);
+          leg.style.transformOrigin=x+'% '+y+'%';
+          legs.push(motion(leg,Array.from({length:12},(_,k)=>({rotate:((k+i+side)%2?13:-13)+'deg'})),1810));
+        });
+      }
+      part('polygon(27% 0,73% 0,73% 36%,80% 46%,82% 64%,75% 82%,65% 100%,35% 100%,25% 82%,18% 64%,20% 46%,27% 36%)');
+      await Promise.all([...legs,motion(walk,Array.from({length:12},(_,i)=>({rotate:(i%2?29:22)+'deg',translate:(i-11)*5+'% '+(11-i)*3+'%'})),1810)]);
+      walk.remove();el.style.visibility='';
       await ladybird.rest(el);
       el.src=url('flying');
+      await motion(el,[{scale:'.65 1'},{scale:'1.1 .96'},{scale:'1'}],480);
       await motion(el,[{scale:'.85'},{translate:'33% -74%',rotate:'26deg'},{translate:'104% -91%',rotate:'76deg'},{translate:'44% -56%',rotate:'-62deg'},{translate:'0 0'}],1600);
       el.src=url('ladybird');
     },
@@ -130,6 +164,14 @@ const Actors = (() => {
     async rest(b){
       const head=b.world.get('head');
       await motion(head,[{rotate:'0deg'},{rotate:'-9deg',offset:.16},{rotate:'-9deg',offset:.61},{rotate:'5deg',offset:.74},{rotate:'0deg'}],1150);
+      if(!head || Paper.calm())return;
+      // A small fold of feathers from below the painted eye closes over it.
+      const lid=head.cloneNode();
+      lid.removeAttribute('data-piece');
+      Object.assign(lid.style,{translate:'0 -14%',transformOrigin:'46% 47%',clipPath:'ellipse(6.5% 6.3% at 46% 48%)',filter:'none'});
+      head.after(lid);
+      await motion(lid,[{scale:'1 0'},{scale:'1 1'},{scale:'1 0'}],230);
+      lid.remove();
     },
     async do(b){
       b.world.pieces.replaceChildren();
@@ -156,13 +198,27 @@ const Actors = (() => {
     }
   };
   const duck={
-    async arrive(b){const el=b.world.get('duck');await Promise.all([motion(el,[{translate:'60% 0',rotate:'4deg'},{translate:'22% -3%',rotate:'-2deg'},{translate:'0 0'}],1870),duck.do(b)]);},
+    arrive:b=>duck.do(b,true),
     rest:el=>motion(el,[{rotate:'0deg'},{rotate:'2deg'},{rotate:'0deg'}],1200),
-    async do(b){
-      return Promise.all([rings(b,542,418,303),...[0,1].map(async i=>{
-        await wait(i*280);const el=b.world.get('duck');
-        await motion(el,[{rotate:'0deg'},{rotate:i?'-3deg':'3deg'},{rotate:'0deg'}],1260);
-      })]);
+    async do(b,swim=false){
+      const el=b.world.get('duck');
+      const glide=swim?['54% 0','34% -3%','17% 0','6% -2%','0 0']:['0 0','0 -2%','0 0','0 -2%','0 0'];
+      const legs=[0,1].map(i=>{
+        const foot=b.add('paddle'+i,[536,351,421,274],'duck');
+        Object.assign(foot.style,{
+          clipPath:i?'inset(79% 0 0 61%)':'inset(79% 40% 0 0)',
+          transformOrigin:(i?72:45)+'% 80%',opacity:.79
+        });
+        el.before(foot);
+        return foot;
+      });
+      el.style.clipPath='inset(0 0 19%)';
+      await Promise.all([rings(b,542,418,303),motion(el,glide.map(translate=>({translate})),2040),
+        ...legs.map((foot,i)=>motion(foot,glide.map((translate,j)=>({
+          translate,rotate:(j===4?0:((i+j)%2?24:-25))+'deg'
+        })),2040))]);
+      legs.forEach(foot=>foot.remove());
+      el.style.clipPath='';
     }
   };
   const heron={

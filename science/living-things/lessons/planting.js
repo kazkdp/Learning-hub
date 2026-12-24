@@ -25,13 +25,13 @@
   const doors=[a('leftDoor',[301,329,177,306],'door'),a('rightDoor',[602,329,177,306],'door')];
   const slide=handle('doors',[478,354],[682,354],{layers:['leftDoor','rightDoor'],travel:1.16*100,after:b=>light(b.world.get('lavender')||b.world.get('rose'))});
   const enter=open([...pots,...doors],{greenhouse:slide},house);
-  const soil=[456,472,189,88],hole=a('hole',soil);
-  const rooted=(key,x=456,r=0)=>a(key,[x,359,231,316],key+'Root',{clipPath:'inset(0 0 15%)',transformOrigin:'50% 84%',rotate:r+'deg'});
+  const soil=[456,472,168,55],hole=a('hole',soil);
+  const rooted=(key,x=456,r=0)=>a(key,[x,405,258,331],key+'Root',{clipPath:'inset(0 0 29%)',transformOrigin:'50% 70%',rotate:r+'deg'});
   async function plant(b,id,s){
     const x=s.at[0],art=id.replace('@','').replace('Root','');
-    const el=b.add(art,[x,359,231,316],'@'+art+'Root');
-    el.style.clipPath='inset(0 0 15%)';
-    await motion(el,[{translate:'0 -48%',rotate:'-9deg',clipPath:'inset(0)'},{translate:'0 -10%',rotate:'1deg',clipPath:'inset(0)'},{translate:'0 0',rotate:'0deg',clipPath:'inset(0 0 15%)'}],1030);
+    const el=b.add(art,[x,405,258,331],'@'+art+'Root');
+    el.style.clipPath='inset(0 0 29%)';
+    await motion(el,[{translate:'0 -48%',rotate:'-9deg',clipPath:'inset(0)'},{translate:'0 -10%',rotate:'1deg',clipPath:'inset(0)'},{translate:'0 0',rotate:'0deg',clipPath:'inset(0 0 29%)'}],1030);
     b.crumbs(x,467);
     const pit=b.world.get('hole')||b.world.get('hole'+x);
     if(pit){
@@ -43,7 +43,7 @@
     b.clearSpots();
     const el=b.world.get('lavender')||b.world.get('rose');
     await b.water({x:490,top:464,to:505,async soak(){
-      const soil=b.add('wet',[478,486,188,53]);
+      const soil=b.add('wet',[467,476,167,42]);
       await motion(soil,[{scale:'0'},{scale:'1'}],1300);
     }});
     el.style.rotate='0deg';
@@ -52,10 +52,10 @@
   const plantIt=put([hole],{'@lavenderRoot':'soil'},{soil},[],{...bed,land:plant});
   const waterIt=put([rooted('lavender',456,20)],{can:'soil'},{soil},[],{...bed,land:water});
   const red=[pots[0],a('rose',[605,319,228,260])];
-  const gift=free('Choose one for *your* garden.',put([286,461,632].map(x=>a('hole'+x,[x,471,134,80],'hole')),{'@lavenderRoot':'*','@roseRoot':'*','@sunflowerRoot':'*'},[[286,471,134,80],[461,471,134,80],[632,471,134,80]],[],{...bed,chooseOne:true,land:plant}));
+  const gift=free('Choose one for *your* garden.',put([286,461,632].map(x=>a('hole'+x,[x,471,134,54],'hole')),{'@lavenderRoot':'*','@roseRoot':'*','@sunflowerRoot':'*'},[[286,471,134,54],[461,471,134,54],[632,471,134,54]],[],{...bed,chooseOne:true,land:plant}));
   register('garden-flowers',lines,{
     ...house,words:['greenhouse','lavender'],later:{2:['rose']},known:['dandelion','daisy','sunflower'],gift,water:true,
-    art:['bee','drink','@sunflowerRoot'],demoDrop:{'@lavenderRoot':(b,s)=>plant(b,'@lavenderRoot',s),can:water},
+    art:['bee','drink','@sunflowerRoot','@dandelion'],demoDrop:{'@lavenderRoot':(b,s)=>plant(b,'@lavenderRoot',s),can:water},
     cards:{hole:[['@hole',50,67,84]],inSoil:[['@hole',50,77,62],['@lavenderRoot',50,46,79]],watered:[['@lavenderRoot',50,50,86],['can',79,47,38],['wet',50,83,66]]},
     show:show(4,'garden',enter.scene,async(o,b)=>{
       b.handles(enter.open);await o.say('I open the *greenhouse*.');await o.open('greenhouse');
@@ -78,14 +78,14 @@
     'g-tag-rose':names(red,{rose,lavender},['rose']),
     'g-stem':put([a('rose',[445,342,387,484],'roseRoot',{clipPath:'inset(0 0 63%)'})],{'@roseStem':'stem'},{stem:[445,388,158,256]},['@sunflowerStem','@lavenderStem']),
     'g-order':order('hole','inSoil','watered'),
-    'g-dry':put([rooted('rose',456,22),p('sun',[657,97,125]),p('dry',[474,488,164,58])],{can:'soil'},{soil},['sun','stone'],{...bed,land:water}),
+    'g-dry':put([rooted('rose',456,22),p('sun',[657,97,125]),p('dry',[474,475,164,42])],{can:'soil'},{soil},['sun','stone'],{...bed,land:water}),
     'g-find':open([red[1],...doors,a('pot',[159,463,151],'pot',{rotate:'180deg'}),a('grass',[764,462,162],'tuft2')],{greenhouse:slide,pot:handle('swing',[150,473],[74,359],{required:false}),grass:handle('swing',[769,495],[659,355],{required:false})},house),
     'g-wild':tap([rooted('lavender',298),rooted('rose',625)],'dandelion',{dandelion:[460,424,128],lavender:[291,359,173,265],rose:[625,359,173,265]},{...bed,async before(b){
       const seed=b.add('seed',[461,461,78],'@parachute');await motion(seed,[{translate:'-420% -380%',rotate:'-20deg'},{translate:'-117% -310%',rotate:'52deg'},{translate:'0 0'}],1980);seed.remove();await b.grow('dandelion',[459,404,126],{art:'@dandelion'});
     }}),
     'g-how':put([a('dandelion',[467,332,292])],{'@parachute':'dandelion'},{dandelion:[446,375,163]},['can','@pot'],bed),
     'g-sort':sort({'@lavender':'people','@rose':'people','@dandelion':'wild','@daisy':'wild'},{people:'people',wild:'by itself'},['@gardener','@flyingSeed'],Field.grow,bed),
-    'g-two':put([305,581].map(x=>a('hole'+x,[x,473,163,79],'hole')),{'@lavenderRoot':'*','@roseRoot':'*'},{one:[305,473,163,79],two:[581,473,163,79]},['stone'],{...bed,land:plant}),
+    'g-two':put([305,581].map(x=>a('hole'+x,[x,473,163,54],'hole')),{'@lavenderRoot':'*','@roseRoot':'*'},{one:[305,473,163,54],two:[581,473,163,54]},['stone'],{...bed,land:plant}),
     'g-tag-all':names(red,{rose,lavender})
   });
 })();

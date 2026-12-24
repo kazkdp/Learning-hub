@@ -59,6 +59,10 @@ const Nature = (() => {
     const t = ms => ms / speed;
     w.tick();
     const day = layer(w, 'skyline', w.pieces), glow = layer(w, 'glow'), dark = layer(w, 'nightfall'), night = layer(w, 'skyline is-night');
+    // The bench and the cut-open pots have an uninterrupted skyline.
+    if(w.painting==='@pots'||w.painting==='@veg'){
+      day.style.clipPath=night.style.clipPath='inset(0 0 58%)';
+    }
     const sun = document.createElement('div');
     sun.className = 'sunDisc';
     for (const name of ['rays', 'sun']) {

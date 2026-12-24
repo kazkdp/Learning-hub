@@ -25,9 +25,21 @@
   const names3={daisy:tag(151,297,187,100),dandelion:tag(450,248,450,511),buttercup};
   const sun=[p('rays',[749,98,145]),p('sun',[749,98,100])];
   const field=[...sun,...blooms];
-  const lightScene=[...field,...blooms.map(el=>a(el.id+'Closed',el.at,el.id+'Closed'))];
+  // Keep the rosette and the stalk still. The two sides of each flower
+  // cup towards one another, each hinged just above the stem.
+  const lightScene=[...sun,...blooms.flatMap(({id,at})=>{
+    const joint=id==='daisy'?46:42;
+    return [
+      a(id,at,id,{clipPath:'inset('+joint+'% 0 0)'}),
+      a(id+'Closed',at,id+'Closed',{opacity:0,clipPath:'inset(0 0 '+(99-joint)+'%)'}),
+      ...[-1,1].map(side=>a(id+side,at,id,{
+        clipPath:'inset(0 '+(side<0?49.7:0)+'% '+(99-joint)+'% '+(side<0?0:49.7)+'%)',
+        transformOrigin:'50% '+joint+'%'
+      }))
+    ];
+  })];
   function sunTab(up){
-    return handle('tab',up?[782,282]:[782,120],up?[782,120]:[782,282],{travel:0,layers:['sun'],paint(b,t){
+    return handle('tab',up?[782,282]:[782,120],up?[782,120]:[782,282],{travel:0,ms:2050,layers:['sun'],paint(b,t){
       const f=up?t:1-t,w=b.world;
       for(const id of ['rays','sun']){
         const el=w.get(id);el.style.translate='0 '+(1-f)*(id==='sun'?196:135)+'%';
@@ -35,10 +47,15 @@
       }
       w.land.style.filter='brightness(' + (.45+.55*f)+') saturate(' + (.58+.42*f)+')';
       for(const id of ['daisy','dandelion']){
-        const el=w.get(id),closed=w.get(id+'Closed');
-        closed.style.opacity=1-Math.min(1,f*1.8);
-        el.style.transformOrigin='bottom';
-        el.style.scale=(.3+.7*f)+' '+(.88+.12*f);el.style.opacity=Math.min(1,f*2.3);
+        const closed=w.get(id+'Closed');
+        const open=Math.max(0,Math.min(1,(f-(id==='daisy'?0:.08))*1.1));
+        closed.style.opacity=1-Math.min(1,open*1.7);
+        for(const side of [-1,1]){
+          const half=w.get(id+side);
+          half.style.rotate=(-side*24*(1-open))+'deg';
+          half.style.scale=(.34+.66*open)+' '+(.84+.16*open);
+          half.style.opacity=Math.min(1,open*2.7);
+        }
       }
     }});
   }

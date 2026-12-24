@@ -50,8 +50,9 @@ const Year = (() => {
       });
     }
     const wheel={move:'wheel',center:[cx,cy],radius:d*.464,start,to:start+1,ms:1780,paint,
-      after(b,n){
-        return round?n===0:n===until;
+      after(b,n,position){
+        // Back to the first stop after one step and its undo is not a year.
+        return round ? n===0 && Math.abs(position)>=4 : n===until;
       }};
     return open(scene,{wheel});
   }

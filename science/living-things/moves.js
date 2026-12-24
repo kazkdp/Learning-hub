@@ -24,7 +24,7 @@ const Moves = (() => {
     let value = options.start || 0,
       stop = value,
       direction = 1,
-      gesture, run = 0;
+      gesture, run = 0, moving = false;
     const b = document.createElement('button');
     b.className = 'thumb';
     b.dataset.move = kind;
@@ -75,6 +75,7 @@ const Moves = (() => {
       paint?.(n);
     }
     async function go(to, demo = false) {
+      moving = true;
       const id = ++run,
         from = value;
       if (demo === true) {
@@ -104,6 +105,7 @@ const Moves = (() => {
       if (run !== id || !b.isConnected) return;
       draw(to);
       b.replaceChildren();
+      moving = false;
       if (to !== stop) {
         stop = to;
         if (!wheel && (stop === end || stop === 0)) direction = stop ? -1 : 1;
@@ -138,11 +140,18 @@ const Moves = (() => {
       return go(stop + direction)
     }
     b.onclick = e => {
-      if (!e.detail && (!options.can || options.can())) return next()
+      if (!moving && !e.detail && (!options.can || options.can())) return next()
+    };
+    b.onkeydown = e => {
+      if (!wheel || moving || (options.can && !options.can())) return;
+      const delta = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1}[e.key];
+      if (!delta) return;
+      e.preventDefault();
+      go(stop + delta);
     };
     b.onpointerdown = e => {
       if (options.can && !options.can()) return;
-      if (e.button || gesture) return;
+      if (moving || e.button || gesture) return;
       ++run;
       b.setPointerCapture(e.pointerId);
       const start = point(e);
@@ -182,6 +191,7 @@ const Moves = (() => {
       go,
       next,
       demo: to => go(to, true),
+      get position() { return stop; },
       get stop() {
         return norm(stop)
       }

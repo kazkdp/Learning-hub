@@ -6,7 +6,7 @@ const Garden = (() => {
     garden: [4, 4, 1528, 1016],
     top: [330, 60, 660, 440],
     ground: [340, 560, 690, 460],
-    flowerBed: [814, 67, 711, 474],
+    flowerBed: [814, 144, 711, 474],
     perch: [661, 385, 480, 320],
     log: [585, 232, 601, 401],
     grass: [60, 400, 660, 440],
@@ -15,7 +15,8 @@ const Garden = (() => {
     pot: [72, 350, 549, 366],
     pond: [900, 520, 636, 424]
   };
-  const url = name => name === 'hand' ? '../kit/art/turn/hand.webp' : name.startsWith('@') ? 'living-things/art/plants/' + name.slice(1) + '.webp' : 'living-things/art/reception/' +
+  const url = name => name.startsWith('~') ? 'living-things/art/garden/'+name.slice(1)+'.webp' :
+    name === 'hand' ? '../kit/art/turn/hand.webp' : name.startsWith('@') ? 'living-things/art/plants/' + name.slice(1) + '.webp' : 'living-things/art/reception/' +
     name + '.webp';
   const wait = ms => new Promise(done => setTimeout(done, ms));
   async function motion(el, frames, ms = 700) {
@@ -132,79 +133,17 @@ const Garden = (() => {
     }
 
     function clear() {
-      frame.classList.remove('robinClose', 'cardsOnly', 'podClose');
-      frame.querySelector('.cardRow')?.remove();
-      land.style.opacity = '';
-    land.style.filter = '';
-    pieces.style.filter = '';
-      pieces.style.background = '';
+      land.style.filter = '';
+      pieces.style.filter = '';
       pieces.replaceChildren();
       targets.replaceChildren();
       tick();
-    }
-
-    function tag(word, pin, at) {
-      const size = frame.clientWidth < 500 ? 43 : 32;
-      const margin = Paper.widest([word], size) / 2 + 12;
-      const [x, y] = at || [pin[0] < 450 ? 749 : 153, Math.max(74, Math.min(525, pin[1] - 90))];
-      labels.innerHTML = Paper.label({
-        word, pin, size, at: [Math.max(margin, Math.min(900 - margin, x)), y]
-      });
     }
 
     function tick() {
       labels.replaceChildren();
     }
 
-    function shade(rects) {
-      const holes = rects.map(([x, y, w, h = w]) => '<ellipse fill="url(#feather)" cx="' + x + '" cy="' + y +
-        '" rx="' + w * .78 + '" ry="' + h * .78 + '"/>').join('');
-      targets.innerHTML =
-        '<svg viewBox="0 0 900 600"><radialGradient id="feather"><stop offset=".52"/><stop offset="1" stop-opacity="0"/></radialGradient><mask id="light"><rect width="900" height="600" fill="white"/>' +
-        holes +
-        '</mask><rect width="900" height="600" fill="#faf5e8" opacity=".58" mask="url(#light)"/></svg>';
-    }
-    async function move(id, rect, ms = 800) {
-      const el = get(id);
-      if (!el) return;
-      tick();
-      const {
-        left,
-        top,
-        width,
-        height
-      } = el.style;
-      box(el, rect);
-      await motion(el, [{
-        left,
-        top,
-        width,
-        height
-      }, {
-        left: el.style.left,
-        top: el.style.top,
-        width: el.style.width,
-        height: el.style.height
-      }], ms);
-    }
-    async function sheet(change, ms = 2000) {
-      const paper = document.createElement('div');
-      paper.className = 'sheet';
-      frame.append(paper);
-      await motion(paper, [{
-        translate: '0 -100%'
-      }, {
-        translate: '0 0'
-      }], 400);
-      await change();
-      await wait(ms);
-      await motion(paper, [{
-        translate: '0 0'
-      }, {
-        translate: '0 -100%'
-      }], 400);
-      paper.remove();
-    }
     return {
       frame,
       land,
@@ -217,11 +156,7 @@ const Garden = (() => {
       remove,
       get,
       clear,
-      tag,
       tick,
-      shade,
-      move,
-      sheet,
       get view() {
         return view
       },
