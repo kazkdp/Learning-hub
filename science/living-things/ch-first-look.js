@@ -3,7 +3,7 @@ const FirstLook = (() => {
   'use strict';
   const STAGES = [{
     id: 'leaf-flower', band: 'eyfs', name: 'A leaf and a flower',
-    line: 'Make a leaf print and a flower print.', skill: 'Recognising plant parts',
+    line: 'A flower print and a leaf print.', skill: 'Recognising plant parts',
     branch: 'aet-learn', noJump: true, gateNeed: 9,
     steps: [
       { note: 'Find a leaf and a flower on a plant' },
@@ -26,16 +26,16 @@ const FirstLook = (() => {
 
   const prompts = {
     plant: {
-      leaf: ['Find the leaf.', 'Follow the lines across this leaf.', 'Yes! This is the leaf.', 'Here is the leaf.'],
-      flower: ['Find the flower.', 'Look for the petals.', 'Yes! This flower has petals.', 'Here is the flower.']
+      leaf: ['Tap the leaf.', 'Tap the leaf with veins.', 'Yes! This is the leaf.', 'Here is the leaf.'],
+      flower: ['Tap the flower.', 'Tap the flower with petals.', 'Yes! This flower has petals.', 'Here is the flower.']
     },
     bench: {
-      leaf: ['Put the leaf here.', 'Follow the stalk to the broad part.', 'Yes! A leaf.', 'This is the leaf.'],
-      flower: ['Put the flower here.', 'Look for petals around the middle.', 'Yes! A flower.', 'This is the flower.']
+      leaf: ['Tap the leaf.', 'Tap the leaf with veins.', 'Yes! A leaf.', 'This is the leaf.'],
+      flower: ['Tap the flower.', 'Tap the flower with petals.', 'Yes! A flower.', 'This is the flower.']
     },
     branch: {
-      leaf: ['Find the leaf on this branch.', 'Follow the stalk to the broad part.', 'Yes! This is a leaf.', 'Here is the leaf on the branch.'],
-      flower: ['Find the flower on this branch.', 'Look for petals around the centre.', 'Yes! This is blossom.', 'Here is the flower on the branch.']
+      leaf: ['Tap the leaf on this branch.', 'Tap the leaf with veins.', 'Yes! This is a leaf.', 'Here is the leaf on the branch.'],
+      flower: ['Tap the flower on this branch.', 'Tap the flower with petals.', 'Yes! This is blossom.', 'Here is the flower on the branch.']
     }
   };
 

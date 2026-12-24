@@ -27,7 +27,7 @@
     }
   });
   let phase = '', generation = 0, timer, cleanup, current, voiceToken = 0;
-  let advance, positionCue = false, replayAfter, timerFn, remaining, dueAt;
+  let demoPart, advance, positionCue = false, replayAfter, timerFn, remaining, dueAt;
   const voiceOn = () => Kit.setting('voice') !== false;
   const speak = words => {
     if (voiceOn()) Kit.speak(words);
@@ -176,29 +176,31 @@
 
   // Only exploration uses the lens. A science question has two stationary choices.
   function inspect(wanted) {
-    const line = wanted === 'leaf' ? 'Look closely at this leaf.' : 'Look closely at the flower.';
+    const line = `Tap the ${wanted}.`;
     screen('inspect', line);
     const el = frame('pot');
     again.hidden = false;
+    demoPart = wanted;
     replayAfter = () => inspect(wanted);
     let met = false, held = null;
     function inspectPart(part, x, y) {
-      lens(el, part, x, y);
+      cancel();
       if (part !== wanted) {
+        el.querySelector('.lens')?.remove();
         actions.replaceChildren();
         met = false;
-        setLine(part === 'leaf' ? 'This is a leaf.' : 'This is a flower.');
-        after(1600, () => setLine(line));
+        setLine(`That’s the ${part}. ${line}`);
         return;
       }
-      cancel();
+      lens(el, part, x, y);
+      const label = job.prints.includes(part) ? 'Next' : 'Make a print';
       const message = part === 'leaf' ? 'This leaf has veins.' : 'This flower has petals.';
-      setLine(message);
+      setLine(`${message} Tap “${label}”.`);
       if (met) return;
       met = true;
       if (!job.observed.includes(part)) job.observed.push(part);
       ladder.save();
-      key(job.prints.includes(part) ? 'Next' : 'Make a print', () => {
+      key(label, () => {
         if (job.prints.includes(part)) return next();
         job.prints.push(part);
         ladder.save();
@@ -230,6 +232,7 @@
       const part = x < 48 ? 'leaf' : 'flower';
       if (!commit) lens(el, part, x, y);
       else if (x >= 0 && x <= 100 && y >= 0 && y <= 72) inspectPart(part,x,y);
+      else restoreLens();
     }
     el.onpointermove = e => track(e,false);
     el.onpointerup = e => {
@@ -237,7 +240,11 @@
       if (held?.dragging) swallowDragClick(held.handle);
       held = null;
     };
-    el.onpointercancel = () => { held = null; };
+    function restoreLens() {
+      if (met) lens(el, wanted);
+      else el.querySelector('.lens')?.remove();
+    }
+    el.onpointercancel = () => { restoreLens(); held = null; };
     speak(line);
     after(12000, () => {
       el.classList.add('look');
@@ -246,7 +253,7 @@
   }
   function printPage(part) {
     const complete = job.prints.length === 2;
-    screen('print', complete ? 'A leaf and a flower.' : 'A flower print.');
+    screen('print', complete ? 'A leaf and a flower. Tap Next.' : 'A flower print. Tap Next.');
     stage.innerHTML = `<div class="mat">${GardenArt.pair()}</div>`;
     stage.querySelectorAll('svg').forEach((node,i) => {
       const kind = i ? 'flower' : 'leaf';
@@ -262,7 +269,7 @@
   }
 
   function oak(done) {
-    screen('oak','Turn this leaf over.');
+    screen('oak','Tap the leaf to turn it over.');
     stage.innerHTML = `<div class="mat"><button class="oak" aria-label="Turn the leaf over">${GardenArt.oak()}</button></div>`;
     const leaf = stage.querySelector('.oak');
     const turn = key('Turn over', flip);
@@ -271,7 +278,7 @@
       const back = leaf.classList.toggle('flipped');
       leaf.setAttribute('aria-pressed', String(back));
       turn.textContent = back ? 'Turn back' : 'Turn over';
-      setLine(back ? 'It is the same leaf.' : 'Here is the top again.');
+      setLine(back ? 'It is the same leaf. Tap Next.' : 'Here is the top again. Tap Next.');
       if (!finished) {
         finished = true;
         job.oak = true;
@@ -283,7 +290,9 @@
     speak($('line').textContent);
   }
   function bud(done) {
-    screen('bud','See the next day.');
+    const days = ['This is a bud. Tap “Next day”.', 'The petals are opening. Tap “Next day”.',
+      'The flower opened over several days. Tap Next.'];
+    screen('bud',days[0]);
     stage.innerHTML = `<div class="mat" data-day="0">${GardenArt.tulip()}<span class="date">Day 1</span></div>`;
     let day = 0;
     const tab = key('Next day', () => {
@@ -291,14 +300,14 @@
       stage.firstChild.dataset.day = day;
       stage.querySelector('.date').textContent = 'Day ' + (day+1);
       tab.textContent = day === 2 ? 'See again' : 'Next day';
-      setLine(['This is a bud.', 'The petals are opening.', 'The flower opened over several days.'][day]);
+      setLine(days[day]);
       if (day === 2 && actions.children.length === 1) {
         job.bud = true;
         ladder.save();
         key('Next', done);
       }
     });
-    speak('This is a bud.');
+    speak(days[0]);
   }
 
   function replay() {
@@ -308,9 +317,10 @@
       guard.noteHint();
     }
     if (again.hidden) return demonstrate(null, next);
-    demonstrate(null, replayAfter);
+    demonstrate(null, replayAfter, demoPart);
   }
-  function demonstrate(plan, resumeLesson) {
+  function demonstrate(plan, resumeLesson, part = 'flower') {
+    const other = part === 'flower' ? 'leaf' : 'flower';
     const repeat = !plan || plan.card === 'again';
     let board, parts;
     screen('demo');
@@ -324,12 +334,12 @@
       },
       async act(hand) {
         const tell = async words => { setLine(words,false); await hand.tell(words); hand.bead(); };
-        await hand.go(parts.leaf, { low: .52 });
-        await tell('I can see a leaf.');
-        await hand.tap(parts.flower, { low: .5 });
-        lens(board,'flower');
-        await tell('I look closely at the flower.');
-        await tell('I can see its petals.');
+        await hand.go(parts[other], { low: .52 });
+        await tell(`I can see a ${other}.`);
+        await tell(`I tap the ${part} to look closer.`);
+        await hand.tap(parts[part], { low: .5 });
+        lens(board,part);
+        await tell(part === 'flower' ? 'I can see its petals.' : 'I can see its veins.');
       },
       yours() {
         if (token !== generation) return;
@@ -407,15 +417,16 @@
   function introduce(q) {
     // Keep the same colour on both sides. Remove all labels before the check.
     const plate = FirstLook.plates[q.id];
-    const message = plate.colour ? `A ${plate.colour} leaf and a ${plate.colour} flower.` :
+    const description = plate.colour ? `A ${plate.colour} leaf and a ${plate.colour} flower.` :
       q.id === 'apple' ? 'A flower on this tree is called blossom.' : 'Another plant with a leaf and a flower.';
+    const message = description + ' Tap Next.';
     screen('meet',message);
     const el = frame(q.id, q.flip);
     const labels = targets(el, describe, true);
     function describe(part) {
       for (const node of Object.values(labels)) node.classList.remove('examined');
       labels[part].classList.add('examined');
-      setLine(part === 'leaf' ? 'This is a leaf.' : 'This is a flower.');
+      setLine(`This is a ${part}. Tap Next.`);
     }
     speak(message);
     key('Next', () => {
@@ -440,6 +451,7 @@
       benchDrag(el,nodes,press,answer);
     }
     again.hidden = false;
+    demoPart = q.target;
     replayAfter = () => ask(q,true);
     if (!returning) {
       guard.startItem();
@@ -522,7 +534,7 @@
       const words = shown ? q.shown : q.yes;
       advance = next;
       strip.put(shown ? 'clue' : 'yes', words, next);
-      speak(words);
+      setLine(words);
       const started = Date.now();
       const onward = () => {
         if (Date.now()-started < 12000 && Kit.isSpeaking?.()) after(250,onward);
@@ -549,7 +561,8 @@
   function end(expert) {
     if (!expert) Stars.done({ kind:'sitting', fullSitting:true, quiet:true });
     const words = expert ? 'First look expert!' : `That’s ${ladder.sitting()} questions!`;
-    const box = card(words + (expert ? ' 🏆' : ' 🎉'),'Shall we keep going?');
+    const choice = 'Tap Next to keep going or tap Home to stop.';
+    const box = card(words + (expert ? ' 🏆' : ' 🎉'),choice);
     const buttons = document.createElement('div');
     buttons.className = 'end-choice';
     box.append(buttons);
@@ -563,7 +576,7 @@
     if (voiceOn()) {
       const token = generation;
       Kit.speakThen(words,5000).then(() => {
-        if (generation === token) speak('Shall we keep going?');
+        if (generation === token) speak(choice);
       });
     }
   }

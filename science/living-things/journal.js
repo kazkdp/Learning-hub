@@ -34,7 +34,7 @@ window.NatureJournal = (() => {
       view.className = 'pp-sheet';
       view.setAttribute('aria-label','My Nature Journal');
       view.innerHTML = `<h2>My Nature Journal</h2>${GardenArt.pair()}
-        <p>A leaf and a flower</p><form method="dialog"><button class="pp-key is-lead">Back</button></form>`;
+        <p>A leaf and a flower. Tap Back.</p><form method="dialog"><button class="pp-key is-lead">Back</button></form>`;
       view.addEventListener('close', () => view.remove(), { once: true });
       document.body.append(view);
       view.showModal();
