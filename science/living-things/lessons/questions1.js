@@ -1,4 +1,4 @@
-Lessons.questions[1] = [
+Lessons.questions['leaf-flower'] = [
   {"id": "l1-flower", "step": 1, "kind": "find", "view": "top", "choices": ["flower", "leaf"], "ask": "Tap the flower.", "tip": "The bee drinks from it.", "yes": "Yes! The flower.", "needs": [], "place": "top-flower"},
   {"id": "l1-leaf", "step": 1, "kind": "find", "view": "top", "choices": ["leaf", "flower"], "ask": "Tap the leaf.", "tip": "It is flat.", "yes": "Yes! The leaf.", "needs": [], "place": "top-leaf"},
   {"id": "l1-bee", "step": 1, "kind": "make", "view": "top", "choices": ["flower", "leaf"], "ask": "Where does the bee drink?", "tip": "Look for the petals. It drinks there.", "yes": "Yes! It drinks from the flower.", "needs": [], "place": "top-flower", "source": "bee"},
@@ -6,7 +6,7 @@ Lessons.questions[1] = [
   {"id": "l1-daisy-flower", "step": 2, "kind": "find", "view": "grass", "choices": ["flower", "leaf", "pot"], "ask": "Tap the flower.", "tip": "A bee can drink there.", "yes": "Yes! A daisy is a flower, too.", "needs": ["daisy"], "place": "grass-flower"},
   {"id": "l1-daisy-leaf", "step": 2, "kind": "find", "view": "grass", "choices": ["leaf", "flower", "pot"], "ask": "Tap a leaf.", "tip": "Look low down, near the soil.", "yes": "Yes! A daisy leaf.", "needs": ["daisy"], "place": "grass-leaf"},
   {"id": "l1-bee-daisy", "step": 2, "kind": "make", "view": "grass", "choices": ["flower", "leaf", "pot"], "ask": "Where does the bee drink?", "tip": "It drinks from a flower.", "yes": "Yes! From the daisy flower.", "needs": ["daisy"], "place": "grass-flower", "source": "bee"},
-  {"id": "l1-tag-flower", "step": 2, "kind": "tag", "view": "top", "choices": ["flower", "leaf", "cane"], "ask": "Hang up the word: flower.", "tip": "A bee drinks from it.", "yes": "Yes! Flower.", "needs": [], "place": "top-flower", "word": "flower"},
+  {"id": "l1-tag-flower", "tagAt": [757, 175], "step": 2, "kind": "tag", "view": "top", "choices": ["flower", "leaf", "cane"], "ask": "Hang up the word: flower.", "tip": "A bee drinks from it.", "yes": "Yes! Flower.", "needs": [], "place": "top-flower", "word": "flower"},
   {"id": "l1-tree-leaf", "step": 3, "kind": "find", "view": "tree", "choices": ["leaf", "trunk", "apple"], "ask": "Tap a leaf on the tree.", "tip": "It is flat and thin.", "yes": "Yes! A tree has leaves, too.", "needs": ["tree"], "place": "tree-leaf"},
   {"id": "l1-rose-flower", "step": 3, "kind": "find", "view": "bed", "choices": ["flower", "red", "leaf"], "ask": "Tap the flower.", "tip": "It has lots of petals.", "yes": "Yes! The rose flower.", "needs": ["rose"], "place": "bed-flower"},
   {"id": "l1-rose-leaf", "step": 3, "kind": "find", "view": "bed", "choices": ["red", "flower", "leaf"], "ask": "Tap the red leaf.", "tip": "It is flat, like the green ones.", "yes": "Yes! A leaf can be red.", "needs": ["rose"], "place": "bed-red"},

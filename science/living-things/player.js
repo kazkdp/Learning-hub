@@ -53,16 +53,6 @@ const LessonPlayer = (() => {
     state.counts[item.id] = (state.counts[item.id] || 0) + 1;
   }
 
-  const largeCards = new Set([
-    'l3-which-feet', 'l3-which-beak', 'l4-leaves', 'l4-seed', 'l4-dry', 'l4-first', 'l4-last',
-    'l5-which-seed', 'l5-first', 'l6-shore', 'l6-pond', 'l6-shore-2',
-    'l6-crab-home', 'l6-frog-home', 'l6-reeds', 'l6-seaweed'
-  ]);
-  const tagPlaces = {
-    'l1-tag-flower': [757, 175], 'l2-tag-snail': [730, 314],
-    'l2-tag-worm': [224, 414], 'l3-tag-beak': [136, 142]
-  };
-
   function create(world, strip, guard) {
     const $ = id => document.getElementById(id),
       actions = $('actions');
@@ -253,7 +243,7 @@ const LessonPlayer = (() => {
       if (!q.cards) order.sort((a, b) => rects(a)[0][0] - rects(b)[0][0]);
 
       let tray = actions;
-      if (largeCards.has(q.id)) {
+      if (q.large) {
         world.frame.classList.add('cardsOnly');
         tray = document.createElement('div');
         tray.className = 'cardRow' + (task.source ? ' withSource' : '');
@@ -411,7 +401,7 @@ const LessonPlayer = (() => {
         if (q.cards) b.classList.add('is-right');
         await task.win?.(b);
         if (!active()) return;
-        if (q.kind === 'tag') world.tag(q.word, rects(right)[0], tagPlaces[q.id]);
+        if (q.kind === 'tag') world.tag(q.word, rects(right)[0], q.tagAt);
         if (!q.free) q.record(!misses && !shown, {
           ...stats,
           support: shown ? 'assisted' : prompted || misses ? 'prompted' : 'none'

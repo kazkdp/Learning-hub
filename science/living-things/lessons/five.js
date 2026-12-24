@@ -88,7 +88,7 @@
     w.get('patch').style.opacity = '.28';
     w.frame.classList.add('podClose');
   }
-  Lessons.lessons[5] = {
+  Lessons.lessons['apple-branch'] = {
     beats: [
       beat('Here is a flower.', 'top', w => {
         flowers(w);

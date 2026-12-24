@@ -61,7 +61,7 @@
     w.piece('bee', dest, 'drink');
     await lift(w.get('bee'));
   }
-  Lessons.lessons[1] = {
+  Lessons.lessons['leaf-flower'] = {
     beats: [
       beat('Here is your plant.', 'garden', null, null, 'climbing'),
       beat('This is a leaf.', 'top', w => liftPart(w, leaf), ['leaf', leaf]),

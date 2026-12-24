@@ -76,7 +76,7 @@
     duck: 'Yes! It is the duck.',
     heron: 'Yes! It is the heron.'
   };
-  Lessons.lessons[3] = {
+  Lessons.lessons['bird-close'] = {
     beats: [
       beat('Here comes the robin.', 'garden', async w => {
         w.piece('robin', [373, 50, 87], 'flight');

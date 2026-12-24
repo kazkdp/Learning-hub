@@ -15,6 +15,9 @@ function Reception({
     player = LessonPlayer.create(world, strip, guard);
   const stages = here && program.open(here),
     params = new URLSearchParams(location.search);
+  const plants = here === 'plants';
+  const topic = chapters[here]?.title || 'First look';
+  const stageId = n => stages[n - 1].id;
   const blank = () => ({
     seen: [],
     met: [],
@@ -33,7 +36,7 @@ function Reception({
     words: {
       item: 'question',
       items: 'questions',
-      expert: 'First look'
+      expert: topic
     },
     keep: {
       save: () => ({
@@ -80,10 +83,10 @@ function Reception({
   function start() {
     reset('cover');
     $('line').textContent = stages[ladder.stage - 1].name;
-    world.look('garden', !state.planted ? 'garden' : ladder.stage === 1 ? 'climbing' : 'flowering');
+    world.look('garden', plants ? 'flowering' : !state.planted ? 'garden' : ladder.stage === 1 ? 'climbing' : 'flowering');
     lead('Start', () => {
       program.arrive(here);
-      if (!state.planted || params.has('opening')) opening();
+      if (!plants && (!state.planted || params.has('opening'))) opening();
       else next()
     });
   }
@@ -110,9 +113,9 @@ function Reception({
   }
   async function story(n, replay = false) {
     reset('scene');
-    const lesson = Lessons.lessons[n];
+    const lesson = Lessons.lessons[stageId(n)];
 
-    await world.look('garden', n === 1 ? 'climbing' : 'flowering');
+    await world.look('garden', !plants && n === 1 ? 'climbing' : 'flowering');
     if (!await player.scene(lesson.beats)) return;
     await free(lesson.turn, lesson.setup);
     if (!state.seen.includes(n)) state.seen.push(n);
@@ -137,7 +140,7 @@ function Reception({
       fullSitting: true,
       quiet: true
     });
-    const line = (finished ? 'First look expert!' : 'That’s ' + count + ' questions!') +
+    const line = (finished ? topic + ' expert!' : 'That’s ' + count + ' questions!') +
     ' Shall we keep going?';
     $('line').textContent = line;
     speak(line);
@@ -151,14 +154,14 @@ function Reception({
       const n = state.newStage;
       delete state.newStage;
       program.save({
-        garden: Math.max(n, program.program().garden || 0)
+        garden: Math.max(plants ? 6 : n, program.program().garden || 0)
       });
-      if (n === 6) await Lessons.finale(world, player);
+      if (!plants && n === 6) await Lessons.finale(world, player);
       else {
         world.clear();
         await world.look('garden', 'flowering')
       }
-      end(n === 6, n);
+      end(n === stages.length, n);
       return;
     }
     if (state.turns >= ladder.RULES.sitting && !first) return end(false);
@@ -175,7 +178,7 @@ function Reception({
       stage: ladder.stage,
       step: ladder.step
     };
-    const list = Lessons.questions[plan.stage];
+    const list = Lessons.questions[stageId(plan.stage)];
     let item = LessonPlayer.pick(list, plan.step + 1, state, first);
     if (!item) {
       // A review can have fewer legal alternatives than the current step.
@@ -184,9 +187,9 @@ function Reception({
         step: ladder.step,
         warm: true
       };
-      item = LessonPlayer.pick(Lessons.questions[plan.stage], 3, state);
+      item = LessonPlayer.pick(Lessons.questions[stageId(plan.stage)], 3, state);
     }
-    const row = Lessons.questions[plan.stage].find(q => q.id === item.id);
+    const row = Lessons.questions[stageId(plan.stage)].find(q => q.id === item.id);
     if (row.step !== plan.step + 1) plan = {
       ...plan,
       step: row.step - 1,
@@ -207,7 +210,7 @@ function Reception({
       {
         plan
       } = q,
-      lesson = Lessons.lessons[plan.stage];
+      lesson = Lessons.lessons[stageId(plan.stage)];
     if (q.arrival && !state.met.includes(q.arrival)) {
       world.clear();
       if (!await player.scene(Lessons.arrivals[q.arrival])) return;
@@ -221,7 +224,8 @@ function Reception({
       Object.assign(state.pending, {
         prompted: q.prompted,
         misses: q.misses,
-        used: q.used
+        used: q.used,
+        progress: q.progress
       });
       save()
     };
@@ -230,7 +234,7 @@ function Reception({
       const meta = {
         stageId: st.id,
         branch: st.branch,
-        band: 'eyfs',
+        band: st.band,
         step: plan.step,
         ms: g.ms,
         impulsive: g.impulsive,
@@ -254,7 +258,7 @@ function Reception({
       if (ladder.stage > before || (!expert && ladder.state.expert)) {
         state.newStage = before;
         program.save({
-          garden: Math.max(before, program.program().garden || 0)
+          garden: Math.max(plants ? 6 : before, program.program().garden || 0)
         });
       }
       save();
@@ -340,7 +344,7 @@ function Reception({
     return b
   };
   const voiceOn = () => Kit.setting('voice') !== false;
-  const topic = 'First look';
+
 
   function panel() {
     if (here && blocked()) return open('');

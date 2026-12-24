@@ -83,7 +83,7 @@
       el.classList.remove('lit');
     }
   }
-  Lessons.lessons[4] = {
+  Lessons.lessons['new-leaf'] = {
     beats: [
       beat('Here is a new seed.', 'pot', w => {
         pot(w, false);

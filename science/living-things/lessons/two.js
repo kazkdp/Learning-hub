@@ -99,7 +99,7 @@
   }
   Lessons.change = change;
   Lessons.pond = pond;
-  Lessons.lessons[2] = {
+  Lessons.lessons['garden-animals'] = {
     beats: [
       beat('Animals live in the garden, too.', 'garden', null, null, 'flowering'),
       beat('This is a ladybird.', 'top', w => {

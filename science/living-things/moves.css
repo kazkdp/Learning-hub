@@ -1,0 +1,11 @@
+.window .targets .thumb {
+  width:10%;height:15%;min-width:64px;min-height:64px;
+  background:url(art/plants/thumb.webp) center /contain no-repeat;
+  filter:drop-shadow(2px 4px 2px #4c301f66);
+  z-index:6;cursor:grab;translate:-50% -50%;touch-action:none;
+}
+.window .targets .thumb:active {cursor:grabbing}
+.window .targets .thumb:disabled {pointer-events:none}
+.window .thumb .guide {width:115%;top:50%;left:27%;filter:drop-shadow(3px 5px 4px #562b1a55)}
+.window .fold {transform-origin:50% 100%}
+.window .swing {transform-origin:8% 50%}

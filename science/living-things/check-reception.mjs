@@ -38,6 +38,7 @@ const {
     })
   }
 });
+const stageIds = Object.keys(L.lessons);
 const script = read('SCRIPT-RECEPTION.md');
 const rows = script.split('\n').filter(s => /^\| `l[1-6]-/.test(s)).map(s => s.split('|').slice(1, -1).map(x =>
   x.trim().replaceAll('`', '')));
@@ -67,11 +68,11 @@ for (const beats of [L.opening, ...Object.values(L.lessons).map(l => l.beats), .
   }
 }
 for (let n = 1; n <= 6; n++) {
-  const lesson = L.lessons[n];
+  const lesson = L.lessons[stageIds[n-1]];
   words(lesson.turn.ask);
   words(lesson.turn.yes);
   for (let step = 1; step <= 3; step++) {
-    const rows = L.questions[n].filter(q => q.step === step);
+    const rows = L.questions[stageIds[n-1]].filter(q => q.step === step);
     assert(rows.length >= 4);
     assert(new Set(rows.map(q => q.kind)).size >= 2);
   }
@@ -137,7 +138,7 @@ for (const lesson of Object.values(L.lessons)) {
     await b.before?.(w);
     await b.act?.(w);
   }
-  for (const row of [lesson.turn, ...L.questions[Object.values(L.lessons).indexOf(lesson) + 1]]) {
+  for (const row of [lesson.turn, ...L.questions[stageIds[Object.values(L.lessons).indexOf(lesson)]]]) {
     for (let variant = 0; variant < 4; variant++) {
       const q = {
         ...row,
@@ -166,7 +167,7 @@ for (let i = 0; i < 200; i++) {
       for (let k = 0; k < 10; k++) {
         const start = step === 1 && !k;
         if (start) s.history = []; // A new lesson starts a new sitting after the end card.
-        const item = P.pick(L.questions[n], step, s, start);
+        const item = P.pick(L.questions[stageIds[n-1]], step, s, start);
         assert(item, JSON.stringify([n, step, s.history]));
         if (start) assert.equal(item.id, first[n - 1]);
         if (item.arrival) s.met.push(item.arrival);

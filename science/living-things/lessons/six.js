@@ -67,7 +67,7 @@
     w.land.style.opacity = '.17';
     for (const [i, id] of ['park', 'rocky'].entries()) w.piece(id, [229 + 443 * i, 301, 425, 387]);
   }
-  Lessons.lessons[6] = {
+  Lessons.lessons['pond-shore'] = {
     beats: [
       beat('This is the pond.', 'pond', w => {
         w.piece('frog', pond.frog)
