@@ -116,6 +116,17 @@
       "cloth": "blue",
       "cover": "books/wheels/cover.webp",
       "book": "books/wheels/book.json"
+    },
+    {
+      "id": "mrs-puddocks-mud-shop",
+      "title": "Mrs Puddock's Mud Shop",
+      "band": "eyfs",
+      "pageCount": 12,
+      "topic": "Strange and funny",
+      "cloth": "gold",
+      "series": "Mrs Puddock's Mud Shop",
+      "cover": "books/mrs-puddocks-mud-shop/cover.webp",
+      "book": "books/mrs-puddocks-mud-shop/book.json"
     }
   ]
 }
