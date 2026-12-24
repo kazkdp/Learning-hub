@@ -22,3 +22,5 @@
  .option{width:min(27vw,142px)}
  #side{gap:16px}
 }
+.trail{left:12%;top:31%;width:38%;height:7%;border-bottom:6px solid #fbf9d9;border-radius:50%;rotate:-4deg;filter:drop-shadow(0 2px 1px #7e733c)}
+.swimming{mask-image:linear-gradient(black 76%,#000a 76%)}

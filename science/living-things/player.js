@@ -49,6 +49,7 @@ const LessonPlayer = (() => {
      for(const beat of beats){
        if(token!==serial)return false;
        world.tick();
+       if(beat.view&&beat.view!==world.view)world.pieces.replaceChildren();
        if(beat.view)await world.look(beat.view,beat.paint);
        if(token!==serial)return false;
        if(beat.before)await beat.before(world);
