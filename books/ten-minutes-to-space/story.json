@@ -1,0 +1,1095 @@
+{
+  "id": "ten-minutes-to-space",
+  "title": "Ten Minutes to Space",
+  "band": "y5",
+  "topic": "The real world",
+  "cloth": "blue",
+  "coverPage": 6,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "The smallest member of the crew was called Hurry. He was a knitted tortoise, about as big as a bun. He hung on a string from the ceiling of the spacecraft, and he had one job to do.",
+    "Space crews often take something small and soft with them. While the engines are pushing, it hangs straight and still on its string. But when they reach orbit, the string goes loose, and the toy floats away.\nThen everybody knows, without looking at a single dial, that they have arrived.",
+    "Ada had chosen him. Ada was eight, and her mum was in the seat at the end.\n\"A tortoise?\" said Mum. \"On a rocket?\"\n\"It's fine,\" said Ada. \"His name is Hurry.\"\nNow Ada stood on the grass with Grandpa, five kilometres away. It was as near as they were allowed to be.",
+    "One minute{minute-time} to go.\nThe rocket was as tall as a block of flats, and nearly all of its weight was fuel. At the very top, in a cabin not much bigger than a van, four people lay on their backs with their visors shut.\nNobody chatted. Each of them had a list, and they went down it in order.",
+    "Three seconds to go.\nNine engines woke up, all at once. The rocket roared, and shook, and didn't move. It was being held down, while a computer checked every engine.\nTwo. One.\nThen it was let go.",
+    "From the grass, the strangest thing was the quiet.\nAda saw a light, almost too bright to look at. She saw the rocket climb up on top of it. But there was no sound at all. Light is quick. Sound is slow, and it had five kilometres to come.\nAda counted. She got to fourteen.",
+    "And then it came. It came over the water and through the grass, and up through the bottoms of her shoes. It crackled like a giant ripping paper. It shook the tea in Grandpa's cup.\n\"Go on, Hurry!\" shouted Ada, and she couldn't even hear herself.",
+    "One minute{minute-time}.\nInside, it was like driving fast down a stony road with somebody sitting on your chest. They were already going faster than sound. The air in front couldn't get out of the way in time.\nThis is the hardest part for a rocket. The engines turn down a little, and wait for the air to get thin.",
+    "Two minutes.\nThe window went from blue to dark blue, and from dark blue to black. It was still the middle of the morning. But the sky is only blue where there is air to make it blue.\nMum weighed three times as much as usual. Hurry was only one little tortoise, and he was as heavy as three.",
+    "Two and a half minutes.\nThe engines stopped. Everybody was thrown forward in their straps. For half a second, nothing was pushing them at all, and Hurry bobbed up on his string.\n\"Is that it?\" said Mum.\n\"Not yet,\" said the commander.",
+    "The bottom part of the rocket had done its work, so they left it behind. It let go and dropped away, back towards the sea.\nThen one new engine lit up behind them, with a kick. Hurry's string went tight again.",
+    "Three minutes.\nThey were a hundred kilometres up. There is no line there, and no gate. But most people agree that this is where space begins.\nSo why wasn't Hurry floating?\nBecause the engine was still pushing. It had to. Getting up to space is the easy part. The hard part is staying there.",
+    "Throw a ball, and it curves down to the ground. Throw it harder, and it lands further away.\nNow think of a ball going so fast that, while it falls, the round Earth curves away underneath it. It falls, and it falls, and it never lands. It goes all the way round.\nThat is an orbit. It is falling, and missing.",
+    "Six minutes.\nOn the grass, there was nothing left to see but a crooked white trail. People began to fold up their chairs.\n\"Is she there?\" said Grandpa.\n\"Not yet,\" said Ada. She had the picture from the cabin on her phone. She wasn't watching the faces. She was watching the tortoise.",
+    "Eight minutes.\nThe spacecraft was nearly empty of fuel now, so it was light, and it was going faster and faster. Everybody weighed four times as much as usual. You can't take a big breath like that. You take small ones, like sips.\nAt that speed, you could go from London to Edinburgh in just over one minute{minute-time}.",
+    "Then, not quite nine minutes after they left the ground, the engine stopped.\nIt was very quiet. Mum's arms came up in front of her, all by themselves, as if the sea had lifted them. A pen went slowly past her nose.",
+    "And on the end of his string, with no hurry at all, a small green tortoise turned over, and floated.",
+    "Ada had thought that she would shout. She didn't. She held out one hand, flat, and lifted it slowly into the air.\n\"She's there,\" said Ada.\nFar out at sea, the bottom part of the rocket came down backwards, all on its own, and landed standing up, on a ship.",
+    "People say that there is no gravity up there. There is. It is nearly as strong as it is on the ground.\nThe crew float because they are falling. Mum, and Hurry, and the pen are all falling together, all the way round the world, and missing it every time.\nIt takes them ninety minutes. Then they do it again.",
+    "Hurry is made up. But he would not be the first tortoise in space.\nIn nineteen sixty-eight, before any person had gone so far, two real tortoises flew all the way round the Moon. They came home safely, and a little thinner.\nNobody had told them that it was a race."
+  ],
+  "layouts": [
+    "right",
+    "inset",
+    "left",
+    "right",
+    "left",
+    "classic",
+    "left",
+    "right",
+    "inset",
+    "left",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "right",
+    "inset",
+    "left",
+    "right",
+    "inset-right"
+  ],
+  "talk": {
+    "order": [
+      5,
+      11,
+      17
+    ],
+    "questions": [
+      {
+        "ask": "Why does the crew float in orbit?",
+        "right": "They are always falling",
+        "wrong": [
+          "There is no gravity there",
+          "The engines hold them up"
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "smallest": {
+      "phonics": [
+        "small",
+        "est"
+      ]
+    },
+    "member": {
+      "phonics": [
+        "mem",
+        "ber"
+      ]
+    },
+    "crew": {
+      "phonics": [
+        "c",
+        "r",
+        "ew"
+      ]
+    },
+    "hurry": {
+      "phonics": [
+        "hurr",
+        "y"
+      ]
+    },
+    "knitted": {
+      "phonics": [
+        "knit",
+        "ted"
+      ]
+    },
+    "tortoise": {
+      "phonics": [
+        "tor",
+        "toise"
+      ]
+    },
+    "bun": {
+      "phonics": [
+        "b",
+        "u",
+        "n"
+      ]
+    },
+    "ceiling": {
+      "phonics": [
+        "ceil",
+        "ing"
+      ]
+    },
+    "spacecraft": {
+      "phonics": [
+        "space",
+        "craft"
+      ]
+    },
+    "space": {
+      "phonics": [
+        "s",
+        "p",
+        "a",
+        "ce"
+      ]
+    },
+    "crews": {
+      "phonics": [
+        "c",
+        "r",
+        "ew",
+        "s"
+      ]
+    },
+    "often": {
+      "phonics": [
+        "of",
+        "ten"
+      ]
+    },
+    "take": {
+      "phonics": [
+        "t",
+        "a-e",
+        "k"
+      ]
+    },
+    "engines": {
+      "phonics": [
+        "en",
+        "gines"
+      ]
+    },
+    "pushing": {
+      "phonics": [
+        "push",
+        "ing"
+      ]
+    },
+    "hangs": {
+      "phonics": [
+        "h",
+        "a",
+        "ng",
+        "s"
+      ]
+    },
+    "reach": {
+      "phonics": [
+        "r",
+        "ea",
+        "ch"
+      ]
+    },
+    "orbit": {
+      "phonics": [
+        "or",
+        "bit"
+      ]
+    },
+    "loose": {
+      "phonics": [
+        "l",
+        "oo",
+        "se"
+      ]
+    },
+    "toy": {
+      "phonics": [
+        "t",
+        "oy"
+      ]
+    },
+    "floats": {
+      "phonics": [
+        "f",
+        "l",
+        "oa",
+        "t",
+        "s"
+      ]
+    },
+    "everybody": {
+      "phonics": [
+        "eve",
+        "ry",
+        "bo",
+        "dy"
+      ]
+    },
+    "knows": {
+      "phonics": [
+        "kn",
+        "ow",
+        "s"
+      ]
+    },
+    "without": {
+      "phonics": [
+        "with",
+        "out"
+      ]
+    },
+    "looking": {
+      "phonics": [
+        "look",
+        "ing"
+      ]
+    },
+    "single": {
+      "phonics": [
+        "sin",
+        "gle"
+      ]
+    },
+    "dial": {
+      "phonics": [
+        "di",
+        "al"
+      ]
+    },
+    "arrived": {
+      "phonics": [
+        "ar",
+        "rived"
+      ]
+    },
+    "ada": {
+      "phonics": [
+        "a",
+        "da"
+      ]
+    },
+    "chosen": {
+      "phonics": [
+        "cho",
+        "sen"
+      ]
+    },
+    "mum": {
+      "phonics": [
+        "m",
+        "u",
+        "m"
+      ]
+    },
+    "seat": {
+      "phonics": [
+        "s",
+        "ea",
+        "t"
+      ]
+    },
+    "rocket": {
+      "phonics": [
+        "rock",
+        "et"
+      ]
+    },
+    "fine": {
+      "phonics": [
+        "f",
+        "i-e",
+        "n"
+      ]
+    },
+    "grass": {
+      "phonics": [
+        "g",
+        "r",
+        "a",
+        "ss"
+      ]
+    },
+    "grandpa": {
+      "phonics": [
+        "grand",
+        "pa"
+      ]
+    },
+    "kilometres": {
+      "phonics": [
+        "kil",
+        "o",
+        "me",
+        "tres"
+      ]
+    },
+    "near": {
+      "phonics": [
+        "n",
+        "ear"
+      ]
+    },
+    "allowed": {
+      "phonics": [
+        "a",
+        "llow",
+        "ed"
+      ]
+    },
+    "minute-time": {
+      "phonics": [
+        "min",
+        "ute"
+      ],
+      "say": "minute"
+    },
+    "tall": {
+      "phonics": [
+        "t",
+        "all"
+      ]
+    },
+    "flats": {
+      "phonics": [
+        "f",
+        "l",
+        "a",
+        "t",
+        "s"
+      ]
+    },
+    "nearly": {
+      "phonics": [
+        "near",
+        "ly"
+      ]
+    },
+    "weight": {
+      "phonics": [
+        "w",
+        "eigh",
+        "t"
+      ]
+    },
+    "fuel": {
+      "phonics": [
+        "fu",
+        "el"
+      ]
+    },
+    "cabin": {
+      "phonics": [
+        "cab",
+        "in"
+      ]
+    },
+    "much": {
+      "phonics": [
+        "m",
+        "u",
+        "ch"
+      ]
+    },
+    "lay": {
+      "phonics": [
+        "l",
+        "ay"
+      ]
+    },
+    "backs": {
+      "phonics": [
+        "b",
+        "a",
+        "ck",
+        "s"
+      ]
+    },
+    "visors": {
+      "phonics": [
+        "vi",
+        "sors"
+      ]
+    },
+    "chatted": {
+      "phonics": [
+        "chat",
+        "ted"
+      ]
+    },
+    "roared": {
+      "phonics": [
+        "r",
+        "oar",
+        "ed"
+      ]
+    },
+    "shook": {
+      "phonics": [
+        "sh",
+        "oo",
+        "k"
+      ]
+    },
+    "didn't": {
+      "phonics": [
+        "did",
+        "n't"
+      ]
+    },
+    "being": {
+      "phonics": [
+        "be",
+        "ing"
+      ]
+    },
+    "computer": {
+      "phonics": [
+        "com",
+        "pu",
+        "ter"
+      ]
+    },
+    "engine": {
+      "phonics": [
+        "en",
+        "gine"
+      ]
+    },
+    "strangest": {
+      "phonics": [
+        "strang",
+        "est"
+      ]
+    },
+    "almost": {
+      "phonics": [
+        "al",
+        "most"
+      ]
+    },
+    "quick": {
+      "phonics": [
+        "qu",
+        "i",
+        "ck"
+      ]
+    },
+    "bottoms": {
+      "phonics": [
+        "bot",
+        "toms"
+      ]
+    },
+    "shoes": {
+      "phonics": [
+        "sh",
+        "oe",
+        "s"
+      ]
+    },
+    "crackled": {
+      "phonics": [
+        "crack",
+        "led"
+      ]
+    },
+    "giant": {
+      "phonics": [
+        "gi",
+        "ant"
+      ]
+    },
+    "ripping": {
+      "phonics": [
+        "rip",
+        "ping"
+      ]
+    },
+    "grandpa's": {
+      "phonics": [
+        "grand",
+        "pa's"
+      ]
+    },
+    "cup": {
+      "phonics": [
+        "c",
+        "u",
+        "p"
+      ]
+    },
+    "couldn't": {
+      "phonics": [
+        "could",
+        "n't"
+      ]
+    },
+    "even": {
+      "phonics": [
+        "e",
+        "ven"
+      ]
+    },
+    "herself": {
+      "phonics": [
+        "her",
+        "self"
+      ]
+    },
+    "driving": {
+      "phonics": [
+        "driv",
+        "ing"
+      ]
+    },
+    "road": {
+      "phonics": [
+        "r",
+        "oa",
+        "d"
+      ]
+    },
+    "sitting": {
+      "phonics": [
+        "sit",
+        "ting"
+      ]
+    },
+    "chest": {
+      "phonics": [
+        "ch",
+        "e",
+        "s",
+        "t"
+      ]
+    },
+    "air": {
+      "phonics": [
+        "air"
+      ]
+    },
+    "hardest": {
+      "phonics": [
+        "hard",
+        "est"
+      ]
+    },
+    "wait": {
+      "phonics": [
+        "w",
+        "ai",
+        "t"
+      ]
+    },
+    "minutes": {
+      "phonics": [
+        "min",
+        "utes"
+      ]
+    },
+    "black": {
+      "phonics": [
+        "b",
+        "l",
+        "a",
+        "ck"
+      ]
+    },
+    "sky": {
+      "phonics": [
+        "s",
+        "k",
+        "y"
+      ]
+    },
+    "weighed": {
+      "phonics": [
+        "w",
+        "eigh",
+        "ed"
+      ]
+    },
+    "usual": {
+      "phonics": [
+        "u",
+        "su",
+        "al"
+      ]
+    },
+    "half": {
+      "phonics": [
+        "h",
+        "al",
+        "f"
+      ]
+    },
+    "thrown": {
+      "phonics": [
+        "th",
+        "r",
+        "ow",
+        "n"
+      ]
+    },
+    "forward": {
+      "phonics": [
+        "for",
+        "ward"
+      ]
+    },
+    "straps": {
+      "phonics": [
+        "s",
+        "t",
+        "r",
+        "a",
+        "p",
+        "s"
+      ]
+    },
+    "bobbed": {
+      "phonics": [
+        "b",
+        "o",
+        "bb",
+        "ed"
+      ]
+    },
+    "yet": {
+      "phonics": [
+        "y",
+        "e",
+        "t"
+      ]
+    },
+    "commander": {
+      "phonics": [
+        "com",
+        "mand",
+        "er"
+      ]
+    },
+    "done": {
+      "phonics": [
+        "d",
+        "o-e",
+        "n"
+      ]
+    },
+    "work": {
+      "phonics": [
+        "w",
+        "or",
+        "k"
+      ]
+    },
+    "dropped": {
+      "phonics": [
+        "dropp",
+        "ed"
+      ]
+    },
+    "lit": {
+      "phonics": [
+        "l",
+        "i",
+        "t"
+      ]
+    },
+    "kick": {
+      "phonics": [
+        "k",
+        "i",
+        "ck"
+      ]
+    },
+    "hurry's": {
+      "phonics": [
+        "hurr",
+        "y's"
+      ]
+    },
+    "gate": {
+      "phonics": [
+        "g",
+        "a-e",
+        "t"
+      ]
+    },
+    "most": {
+      "phonics": [
+        "m",
+        "o",
+        "s",
+        "t"
+      ]
+    },
+    "agree": {
+      "phonics": [
+        "a",
+        "gree"
+      ]
+    },
+    "begins": {
+      "phonics": [
+        "be",
+        "gins"
+      ]
+    },
+    "why": {
+      "phonics": [
+        "wh",
+        "y"
+      ]
+    },
+    "wasn't": {
+      "phonics": [
+        "was",
+        "n't"
+      ]
+    },
+    "floating": {
+      "phonics": [
+        "float",
+        "ing"
+      ]
+    },
+    "because": {
+      "phonics": [
+        "be",
+        "cause"
+      ]
+    },
+    "getting": {
+      "phonics": [
+        "gett",
+        "ing"
+      ]
+    },
+    "throw": {
+      "phonics": [
+        "th",
+        "r",
+        "ow"
+      ]
+    },
+    "ball": {
+      "phonics": [
+        "b",
+        "all"
+      ]
+    },
+    "curves": {
+      "phonics": [
+        "c",
+        "ur",
+        "v",
+        "e",
+        "s"
+      ]
+    },
+    "ground": {
+      "phonics": [
+        "g",
+        "r",
+        "ou",
+        "n",
+        "d"
+      ]
+    },
+    "harder": {
+      "phonics": [
+        "hard",
+        "er"
+      ]
+    },
+    "lands": {
+      "phonics": [
+        "l",
+        "a",
+        "n",
+        "d",
+        "s"
+      ]
+    },
+    "falls": {
+      "phonics": [
+        "f",
+        "all",
+        "s"
+      ]
+    },
+    "earth": {
+      "phonics": [
+        "ear",
+        "th"
+      ]
+    },
+    "falling": {
+      "phonics": [
+        "fall",
+        "ing"
+      ]
+    },
+    "missing": {
+      "phonics": [
+        "miss",
+        "ing"
+      ]
+    },
+    "crooked": {
+      "phonics": [
+        "crook",
+        "ed"
+      ]
+    },
+    "trail": {
+      "phonics": [
+        "t",
+        "r",
+        "ai",
+        "l"
+      ]
+    },
+    "began": {
+      "phonics": [
+        "be",
+        "gan"
+      ]
+    },
+    "fold": {
+      "phonics": [
+        "f",
+        "o",
+        "l",
+        "d"
+      ]
+    },
+    "chairs": {
+      "phonics": [
+        "ch",
+        "air",
+        "s"
+      ]
+    },
+    "picture": {
+      "phonics": [
+        "pic",
+        "ture"
+      ]
+    },
+    "faces": {
+      "phonics": [
+        "fa",
+        "ces"
+      ]
+    },
+    "empty": {
+      "phonics": [
+        "emp",
+        "ty"
+      ]
+    },
+    "breath": {
+      "phonics": [
+        "b",
+        "r",
+        "ea",
+        "th"
+      ]
+    },
+    "sips": {
+      "phonics": [
+        "s",
+        "i",
+        "p",
+        "s"
+      ]
+    },
+    "speed": {
+      "phonics": [
+        "s",
+        "p",
+        "ee",
+        "d"
+      ]
+    },
+    "london": {
+      "phonics": [
+        "lon",
+        "don"
+      ]
+    },
+    "edinburgh": {
+      "phonics": [
+        "ed",
+        "in",
+        "burgh"
+      ]
+    },
+    "mum's": {
+      "phonics": [
+        "m",
+        "u",
+        "m",
+        "'s"
+      ]
+    },
+    "arms": {
+      "phonics": [
+        "ar",
+        "m",
+        "s"
+      ]
+    },
+    "nose": {
+      "phonics": [
+        "n",
+        "o-e",
+        "s"
+      ]
+    },
+    "shout": {
+      "phonics": [
+        "sh",
+        "ou",
+        "t"
+      ]
+    },
+    "she's": {
+      "phonics": [
+        "sh",
+        "e",
+        "'s"
+      ]
+    },
+    "backwards": {
+      "phonics": [
+        "back",
+        "wards"
+      ]
+    },
+    "landed": {
+      "phonics": [
+        "land",
+        "ed"
+      ]
+    },
+    "standing": {
+      "phonics": [
+        "stand",
+        "ing"
+      ]
+    },
+    "ship": {
+      "phonics": [
+        "sh",
+        "i",
+        "p"
+      ]
+    },
+    "gravity": {
+      "phonics": [
+        "grav",
+        "ity"
+      ]
+    },
+    "float": {
+      "phonics": [
+        "f",
+        "l",
+        "oa",
+        "t"
+      ]
+    },
+    "world": {
+      "phonics": [
+        "w",
+        "or",
+        "l",
+        "d"
+      ]
+    },
+    "takes": {
+      "phonics": [
+        "t",
+        "a-e",
+        "k",
+        "s"
+      ]
+    },
+    "ninety": {
+      "phonics": [
+        "nine",
+        "ty"
+      ]
+    },
+    "sixty-eight": {
+      "phonics": [
+        "six",
+        "ty",
+        "eight"
+      ]
+    },
+    "person": {
+      "phonics": [
+        "per",
+        "son"
+      ]
+    },
+    "real": {
+      "phonics": [
+        "r",
+        "ea",
+        "l"
+      ]
+    },
+    "tortoises": {
+      "phonics": [
+        "tor",
+        "toises"
+      ]
+    },
+    "safely": {
+      "phonics": [
+        "safe",
+        "ly"
+      ]
+    },
+    "thinner": {
+      "phonics": [
+        "thinn",
+        "er"
+      ]
+    },
+    "told": {
+      "phonics": [
+        "t",
+        "o",
+        "l",
+        "d"
+      ]
+    },
+    "race": {
+      "phonics": [
+        "r",
+        "a",
+        "ce"
+      ]
+    }
+  },
+  "look": "Watercolour and pencil, detailed, true and exciting, for an older child: never babyish. No readable letters, numbers, flags or badges anywhere, and no real company's spacecraft. Everything must be correct. The rocket is tall, slim and white, in two parts, with a small rounded crew cabin at the very top. The cabin inside is clean and white, with four seats in a line, lying back, and two windows. The crew wear plain white suits and helmets with clear visors: Mum, in the seat at the end, has light brown skin and a dark plait; the commander is a Black woman of about fifty; the other two are a tall, pale man and a man with a grey beard. Hurry is a small green knitted tortoise, as big as a bun, on a short string from the ceiling. When the engines push, his string is pulled tight towards the crew's backs. When they stop, he floats. Ada is eight, with light brown skin, two dark plaits and a yellow anorak. Her grandpa is round, with a flask of tea.",
+  "pictures": {
+    "p01": "A small green knitted tortoise hangs on a string in a clean white cabin. Behind him, out of focus, are four white helmets.",
+    "p02": "A plain drawing in two halves: on one side, the tortoise with his string pulled tight. On the other, the same tortoise floating, with his string in a loose curl.",
+    "p03": "Ada and Grandpa on wide, flat grass by the water, early in the morning. Far, far away, small and white, stands the rocket. Ada holds a phone.",
+    "p04": "The whole height of the white rocket on its pad, with thin clouds of cold vapour rolling off it. Tiny lit windows at the very top.",
+    "p05": "The bottom of the rocket at the moment the engines light: gold fire, and great white clouds pouring out to both sides. The rocket has not moved yet.",
+    "p06": "Wide view across the still water: the rocket climbs on a long, bright flame, and the light is on the water. Ada and Grandpa are small and dark at the front, looking up. This is the cover too: leave the top third plain for the title.",
+    "p07": "Close on Ada and Grandpa in the roar. Ada shouts with her fists up. Grandpa's tea jumps in neat rings in his cup. The grass lies flat.",
+    "p08": "The rocket from the side, high in a deep blue sky, with a soft cone of white mist round its nose.",
+    "p09": "From inside: Mum in her seat, her face pressed back but smiling, and a black window with a thin blue curve at the bottom. Hurry's string is as straight as a ruler.",
+    "p10": "The cabin: four people thrown forward against their straps, arms flying up. Hurry has bounced up with his legs out, very surprised.",
+    "p11": "High above the blue curve of the Earth, the rocket has come apart in two. The long bottom part falls away, and one clean engine glows on the top part.",
+    "p12": "The small white spacecraft, alone, climbs over the edge of the Earth. Below it is the thin blue line of the air, and above it is black.",
+    "p13": "A round Earth with a tiny child standing on top, throwing a ball. Four curved lines: three land further and further away, and the last goes all the way round and comes back behind her.",
+    "p14": "Ada sits on the grass, bent over the phone, with its light on her face. Behind her, people carry folded chairs away under a long, bent white trail in the sky.",
+    "p15": "Mum, close up, pressed deep into her seat with her eyes nearly shut, breathing carefully. The commander's gloved hand is flat on the arm of the next seat.",
+    "p16": "The quiet cabin in soft sunlight. Mum looks at her own hands floating up in front of her. A pen turns in the air. We can't see Hurry yet, only the loose end of a string.",
+    "p17": "Hurry, alone, in the middle of the picture, upside down, with his string in a loose curl. Behind him, the window is full of the bright blue Earth.",
+    "p18": "Ada, with her hand held out flat above her head, looks up at an empty blue sky. In a small second scene below, far out at sea, a tall white rocket stage stands upright on a flat ship.",
+    "p19": "The spacecraft, tiny, over a huge, beautiful Earth with clouds, sea and the edge of the night. A soft pencil line shows its path all the way round.",
+    "p20": "Two real tortoises, side by side, look calmly out of a small round window at the big grey Moon."
+  }
+}
