@@ -38,13 +38,20 @@ const Keepsakes = (() => {
         w.get('row'+i).style.clipPath='inset(0 0 55%)';
       }
     }
+    if(has(7))add('holly',[821,266,75,112],'@tinyHolly');
+    if(has(8)){
+      w.piece('path',[733,402,234,46],'@path').style.objectFit='fill';
+      w.piece('can',[683,375,76]);
+      w.piece('car',[772,384,70],'@car');
+      w.piece('stone',[858,392,42]);
+    }
     const visitors = [
       ['snail',has(5)?[129,309,46]:[374,401,65]],['ladybird',[450,337,36]],['worm',[521,489,92,54]],
       ['robin',[540,344,103,100]],['frog',[599,400,72,56]]
     ];
     const available=visitors.slice(0,n>=6?5:n>=5?4:n>=4?3:0);
     const day=Math.floor(Date.now()/86400000);
-    const guests=final ? available : plots.length
+    const guests=final && !has(8) ? available : plots.length
       ? available.filter((_,i)=>(day+i)%available.length<3)
       : available.filter(v=>v[0]!=='worm');
     guests.forEach(v=>add(...v));
@@ -72,7 +79,7 @@ const Keepsakes = (() => {
     w.clear();
     await w.look('garden','garden');
     const cast=draw(w,n,data,true);
-    await b.say('This is *your* garden.');
+    await b.say(n===8?'All of these are *living*.':'This is *your* garden.');
     for(const el of [w.get('hanging'),w.get('little'),...cast]){
       if(!el?.isConnected)return;
       await stir(el);

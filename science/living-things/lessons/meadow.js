@@ -22,7 +22,7 @@
   const daisy=tag(282,283,146,125),dandelion=tag(586,263,540,94),buttercup=tag(730,304,726,119);
   const blooms=[a('daisy',[279,387,246,294]),a('dandelion',[581,362,290,348])];
   const three=[a('daisy',[151,392,222,264]),a('dandelion',[447,363,268,320]),a('buttercup',[731,393,230,268])];
-  const names3={daisy:tag(151,297,187,100),dandelion:tag(450,248,450,173),buttercup};
+  const names3={daisy:tag(151,297,187,100),dandelion:tag(450,248,450,511),buttercup};
   const sun=[p('rays',[749,98,145]),p('sun',[749,98,100])];
   const field=[...sun,...blooms];
   const lightScene=[...field,...blooms.map(el=>a(el.id+'Closed',el.at,el.id+'Closed'))];

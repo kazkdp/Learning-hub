@@ -261,6 +261,7 @@ const Board = (() => {
           paint:n => def.paint?.(api,n)
         });
         control.button.dataset.handle = id;
+        control.ms=def.ms;
         control.onChange = n => changed?.(id,n);
         control.destination = def.to ?? def.rail?.length-1;
         controls[id] = control;
@@ -289,8 +290,8 @@ const Board = (() => {
           s.hold(true);
           const end=to ?? h.destination;
           if(h.button.dataset.move==='path'){
-            for(let i=1;i<=end;i++) await Promise.all([h.go(i,'ollie'),s.go(h.button,{ms:1250,low:.5})]);
-          } else await Promise.all([h.go(end, 'ollie'), s.go(h.button,{ms:1250,low:.5})]);
+            for(let i=1;i<=end;i++) await Promise.all([h.go(i,'ollie'),s.go(h.button,{ms:h.ms||1250,low:.5})]);
+          } else await Promise.all([h.go(end, 'ollie'), s.go(h.button,{ms:h.ms||1250,low:.5})]);
           s.hold(false);
           h.button.remove();
           await s.go(tray,{low:.8});

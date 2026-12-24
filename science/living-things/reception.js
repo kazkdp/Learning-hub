@@ -224,7 +224,7 @@ function Reception({
       program.save({
         garden: Math.max(plants ? 6 : n, program.program().garden || 0)
       });
-      if (plants && n === 8) await PlantBook.finale(world, player, program.program());
+      if (plants && n === 8) await Keepsakes.finish(board,program.program(),8);
       else if (!plants && n === 6) await Keepsakes.finish(board,program.program(),6);
       else if (!Lessons.board[stageId(n)]) {
         world.clear();
@@ -312,6 +312,10 @@ function Reception({
         plan
       } = q,
       lesson = Lessons.board[stageId(plan.stage)] || Lessons.lessons[stageId(plan.stage)];
+    if(q.deal){
+      const set=q.deal((state.counts[q.id]||0)%5);
+      Object.assign(q,set,{tip:set.clues,order:q.order.map(id=>set.tray[q.tray.indexOf(id)])});
+    }
     const step = q.step, key = stageId(plan.stage)+'/'+step;
     if (lesson.arrive?.[step] && !state.met.includes(key)) {
       return board.show(lesson,{demo:lesson.arrive[step],yours(){

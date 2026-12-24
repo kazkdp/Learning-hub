@@ -89,7 +89,7 @@ const Moves = (() => {
         await Garden.motion(w.pieces, []);
       } else if (from !== to) {
         const start = performance.now(),
-          duration = demo ? 1250 : 360;
+          duration = options.ms || (demo ? 1250 : 360);
         await new Promise(resolve => {
           function tick(now) {
             if (id !== run || !b.isConnected) return resolve();

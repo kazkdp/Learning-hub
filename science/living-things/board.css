@@ -102,3 +102,8 @@ body[data-calm="true"] #actions.is-off img {animation:none}
  #actions:has(.thing:nth-child(4)) .thing>img {width:min(21cqw,65cqh);height:min(21cqw,65cqh)}
 }
 .window .place[data-choice="soil"].is-ring:not(.is-done){background:transparent;box-shadow:none}
+@media(max-height:480px) {
+ #room[data-screen="board"] #actions:has(.pp-name){flex-wrap:wrap}
+ #room[data-screen="board"] #actions:has(.pp-name) .thing{min-height:40px}
+ #room[data-screen="board"] #actions:has(.thing:nth-child(3)) .pp-name{font-size:1rem!important;padding:.32em .48em}
+}
