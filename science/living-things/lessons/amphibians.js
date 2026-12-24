@@ -140,7 +140,7 @@
   const wet=[231,200,166,119],pool=[561,375,283,128];
   register('amphibians',lines,{
     view:'pond',words:['frogspawn','tadpole','amphibian'],later:{3:['newt']},
-    visitors:[['tadpole',[808,519,61]],['bank',[625,411,76],'stone'],['littleFrog',[630,380,53]]],
+    visitors:[['tadpole',[808,519,61]],['bank',[625,411,76],'stone',{scenery:true}],['littleFrog',[630,380,53]]],
     cards:{eggs:[['frogspawn',50,50,84]],swimmer:[['tadpole',50,50,93]],adult:[['littleFrog',50,50,81]]},
     show:show(5,'pond',[stone,spawn,p('frog',[217,163,163])],async(o,b)=>{
       const old=b.world.get('frog');

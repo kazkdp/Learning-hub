@@ -60,7 +60,9 @@ const Keepsakes = (() => {
     ];
     if(data.wildlife){
       const guests=Animals.STAGES.slice(0,data.wildlife).flatMap(stage=>Lessons.board[stage.id]?.visitors || []);
-      guests.slice(-3).forEach(([id,at,art])=>originalWorld.piece(id,at,art));
+      const drawGuest=([id,at,art])=>originalWorld.piece(id,at,art);
+      guests.filter(g=>g[3]?.scenery).forEach(drawGuest);
+      [...visitors.slice(3,4),...guests.filter(g=>!g[3]?.scenery)].slice(-3).forEach(drawGuest);
       return cast;
     }
     const available=visitors.slice(0,n>=6?5:n>=5?4:n>=4?3:0);

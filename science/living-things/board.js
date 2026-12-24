@@ -399,6 +399,14 @@ const Board = (() => {
         clearTimeout(timer);
         unhint();
         const def = q.open[id];
+        if(def.inspectAll){
+          (controls[id].seen ||= new Set()).add(n);
+          if(controls[id].seen.size<def.patches.length){
+            busy=false;
+            if(!shown)arm();
+            return;
+          }
+        }
         const again = await def.after?.(api,n,def.move === "fold" ? controls[id]?.previous : controls[id]?.position);
         if (!active()) return;
         if (again !== false) controls[id]?.button.remove();
@@ -545,7 +553,8 @@ const Board = (() => {
         while (opening && active()) {
           const id = nextHandle(), h = controls[id];
           h.onChange = null;
-          await h.demo(['wheel','fold','lens'].includes(h.button.dataset.move) ? h.position+1 : h.destination);
+          const move=h.button.dataset.move;
+          await h.demo(move==='lens' ? h.position%h.destination+1 : ['wheel','fold'].includes(move) ? h.position+1 : h.destination);
           await opened(id,h.stop,true);
           if (!q.tap && !opening) return;
           busy = true;
