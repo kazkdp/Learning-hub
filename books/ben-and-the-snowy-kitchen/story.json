@@ -1,0 +1,259 @@
+{
+  "id": "ben-and-the-snowy-kitchen",
+  "title": "Ben and the Snowy Kitchen",
+  "band": "y1",
+  "topic": "Mysteries",
+  "series": "Ben",
+  "cloth": "blue",
+  "coverPage": 2,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "It was July. The sun was hot. Ben came in to get a drink. Then he stopped.",
+    "There was snow on the kitchen floor.",
+    "Snow in July? Ben got his notebook. He was going to look for clues.",
+    "Was it flour? Ben put one finger in it. It was cold! Flour is not cold. It was real snow.",
+    "Was it Dot the dog? Dot was licking the floor. She liked the snow. But a dog can't make snow.",
+    "Ben found a clue. There was a little carrot under the chair. Nobody had bitten it.",
+    "Ben found another clue. There were two black buttons on the floor. Ben looked down at his shirt. All his buttons were on.",
+    "Ben found one more clue. The freezer door was open, just a bit. In it, next to the peas, was a gap. It was round at the bottom, and round at the top.",
+    "Snow. A carrot. Two buttons. A round gap. Ben looked at his notebook. Now he knew who had been in the freezer. But where was he?",
+    "Drip, drip, drip. Small wet drips went out of the back door. Ben went after them.",
+    "Under the big tree sat Tom. Next to him sat a very small snowman.\n\"I made him in January,\" said Tom. \"He has never seen the summer.\"",
+    "So they showed him the summer. They showed him a bee. They showed him the roses and the paddling pool. He got a bit smaller.",
+    "\"He is dripping!\" said Ben. \"Quick!\"\nThey ran all the way back. Ben put on the carrot. Tom put on the buttons. In he went. Click!",
+    "After tea, Gran went to get the ice cream.\n\"Hello,\" said Gran. \"Who are you?\"\nThere he sat, next to the peas. He had a daisy in his hat."
+  ],
+  "layouts": [
+    "left",
+    "centre",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "inset",
+    "left",
+    "right",
+    "inset-right",
+    "left",
+    "right",
+    "inset"
+  ],
+  "talk": {
+    "order": [
+      2,
+      8,
+      11
+    ],
+    "questions": [
+      {
+        "ask": "Who was in the freezer?",
+        "right": 11,
+        "wrong": [
+          5,
+          3
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "july": {
+      "phonics": [
+        "ju",
+        "ly"
+      ]
+    },
+    "drink": {
+      "phonics": [
+        "d",
+        "r",
+        "i",
+        "n",
+        "k"
+      ]
+    },
+    "snow": {
+      "phonics": [
+        "s",
+        "n",
+        "ow"
+      ]
+    },
+    "finger": {
+      "phonics": [
+        "fin",
+        "ger"
+      ]
+    },
+    "real": {
+      "phonics": [
+        "r",
+        "ea",
+        "l"
+      ]
+    },
+    "licking": {
+      "phonics": [
+        "lick",
+        "ing"
+      ]
+    },
+    "carrot": {
+      "phonics": [
+        "car",
+        "rot"
+      ]
+    },
+    "bitten": {
+      "phonics": [
+        "bit",
+        "ten"
+      ]
+    },
+    "black": {
+      "phonics": [
+        "b",
+        "l",
+        "a",
+        "ck"
+      ]
+    },
+    "buttons": {
+      "phonics": [
+        "butt",
+        "ons"
+      ]
+    },
+    "shirt": {
+      "phonics": [
+        "sh",
+        "ir",
+        "t"
+      ]
+    },
+    "freezer": {
+      "phonics": [
+        "freez",
+        "er"
+      ]
+    },
+    "peas": {
+      "phonics": [
+        "p",
+        "ea",
+        "s"
+      ]
+    },
+    "been": {
+      "phonics": [
+        "b",
+        "ee",
+        "n"
+      ]
+    },
+    "drip": {
+      "phonics": [
+        "d",
+        "r",
+        "i",
+        "p"
+      ]
+    },
+    "drips": {
+      "phonics": [
+        "d",
+        "r",
+        "i",
+        "p",
+        "s"
+      ]
+    },
+    "snowman": {
+      "phonics": [
+        "snow",
+        "man"
+      ]
+    },
+    "january": {
+      "phonics": [
+        "jan",
+        "u",
+        "ary"
+      ]
+    },
+    "summer": {
+      "phonics": [
+        "summ",
+        "er"
+      ]
+    },
+    "bee": {
+      "phonics": [
+        "b",
+        "ee"
+      ]
+    },
+    "roses": {
+      "phonics": [
+        "ro",
+        "ses"
+      ]
+    },
+    "paddling": {
+      "phonics": [
+        "padd",
+        "ling"
+      ]
+    },
+    "dripping": {
+      "phonics": [
+        "drip",
+        "ping"
+      ]
+    },
+    "quick": {
+      "phonics": [
+        "qu",
+        "i",
+        "ck"
+      ]
+    },
+    "ice": {
+      "phonics": [
+        "i",
+        "ce"
+      ]
+    },
+    "cream": {
+      "phonics": [
+        "c",
+        "r",
+        "ea",
+        "m"
+      ]
+    },
+    "daisy": {
+      "phonics": [
+        "dai",
+        "sy"
+      ]
+    }
+  },
+  "look": "Soft watercolour and pencil on cream, few objects, lots of empty space, no letters or numbers anywhere. Use the same characters as Who Ate the Cake? (see the pictures in `books/who-ate-the-cake/art/`): Ben with his notebook, Gran, Tom, and Dot the dog, looking exactly the same. It is a hot, bright July day, with a sunny garden outside the kitchen door. The snowman is very small, about as tall as a milk bottle: two round balls of snow, two black buttons for eyes, a little carrot for a nose, and a blue egg cup for a hat. The clues must be easy to see, because the child solves the mystery from the pictures. The notebook shows only scribbles.",
+  "pictures": {
+    "p01": "Ben in shorts in the kitchen doorway, with the sunny garden behind him, staring down at something on the floor we can't see yet.",
+    "p02": "The kitchen floor with a scatter of white snow on it, sparkling in the sun. Ben's bare toes are at the edge. This is the cover too: leave the top third plain for the title.",
+    "p03": "Ben kneels on the floor with his notebook and a magnifying glass.",
+    "p04": "Ben holds up one finger with a bit of snow on it, very surprised. The flour bag stands shut on the shelf.",
+    "p05": "Dot licks a patch of snow with her tail up. Ben looks at her and shakes his head.",
+    "p06": "Close up: a small, whole, orange carrot under a kitchen chair.",
+    "p07": "Two round black buttons on the floor tiles. Ben holds out his shirt and counts his own white buttons.",
+    "p08": "The open freezer, white with frost. Beside a bag of peas is an empty shape in the frost: a big circle with a smaller circle on top.",
+    "p09": "Ben looks up from his notebook with a big smile. In front of him on the floor are the carrot and the buttons, side by side.",
+    "p10": "Ben follows a line of small wet spots across the step and over the grass in the bright sun.",
+    "p11": "Tom sits in the shade with one arm round the little snowman, which has an egg cup hat and no eyes or nose. Tom looks shy.",
+    "p12": "Ben and Tom hold the snowman up to look at a bee on a rose. A drip falls off him. The paddling pool is behind them.",
+    "p13": "Ben and Tom, both out of breath, put the snowman back beside the peas. He has his carrot nose and his button eyes now.",
+    "p14": "Gran bends down to the open freezer, with the ice cream tub in her hand. The little snowman looks back at her, with a daisy tucked into his egg cup hat."
+  }
+}

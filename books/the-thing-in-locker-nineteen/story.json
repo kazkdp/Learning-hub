@@ -1,0 +1,890 @@
+{
+  "id": "the-thing-in-locker-nineteen",
+  "title": "The Thing in Locker Nineteen",
+  "band": "y4",
+  "topic": "Strange and funny",
+  "cloth": "lavender",
+  "coverPage": 4,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "Every noise in the school came down the bottom corridor. Kofi knew them all. There was the bang of the fire door, and the squeak of wet trainers. There was Mrs Dunn's whistle, and forty lunchboxes, and Bea, who was in his class and had never whispered in her life.",
+    "One at a time, Kofi didn't mind them. Some of them he even liked. But they never did come one at a time. They came all together, like a cupboard falling down the stairs.\nSo he was surprised, on Monday, to find that his locker was quiet.",
+    "It wasn't quiet like an empty box. It was quiet like snow. If he stood near it, the whole corridor seemed to be happening a long way off.\nAnd something inside was humming.",
+    "Behind his PE bag, in the corner, sat something soft and blue. It was about as big as a mitten. It had two round eyes, and it was trying very hard to look like a hat.\n\"Hello,\" said Kofi.\nThe thing stopped humming, and went pink.",
+    "Kofi didn't tell anybody. He just watched, because he was good at that. On Tuesday, he found out what it ate.\nIt didn't want his apple. It didn't want his crisps. But when he opened the packet, there was no crackle. The thing had closed its eyes, and it looked like somebody eating toast.",
+    "It ate noise.\nIt ate the crackle first, and then the squeak of Kofi's shoe. It liked bangs best. When the fire door shut, the bang never came, and the thing gave a small, happy hiccup.",
+    "By Wednesday, it was as big as a loaf of bread. By Wednesday lunchtime, Kofi had hung his ear defenders on the hook, because he didn't need them.\nIt was the best place in the school. He did his spellings there. He leaned on the locker and thought about things all the way to the end.",
+    "\"What have you got in there?\" said Bea on Thursday. At least, Kofi thought that was what she said. Her mouth moved, and nothing came out.\nBea stopped. She tried again. She put her hand on her own throat. Then, for the first time in her life, Bea looked frightened.",
+    "The locker door wouldn't shut any more. The thing had eaten the bell, and the whole of singing practice. It was as big as a dog, and its hum had gone wobbly.\nIt wasn't being greedy. Kofi could see that. It had only been trying to help him. It just didn't know how to stop.",
+    "On Friday, there was no noise at all. The whistle didn't whistle. The taps didn't drip. In every classroom, the teachers opened and shut their mouths like fish.\nAnd that evening, at six o'clock, it was the school concert.",
+    "Kofi got the thing down the corridor on the dinner trolley, under a tablecloth. By now it was the size of a cow. Behind the stage curtain, it looked at him with its big round eyes. It had the hiccups, and every hiccup shook the floor.\nIt was much too full.",
+    "It has to come out, thought Kofi. But if it all comes out together, it will be a cupboard falling down the stairs, and this time it will be the biggest cupboard in the world.\nThen he thought: so it mustn't come out all together.\nHe knew every noise in the school. He knew exactly where each one went.",
+    "The curtain went up. Two hundred people looked at one boy and one very large tablecloth.\nKofi lifted his hand. He pointed.\nDrip, went the tablecloth. Drip. Drip. Drip.\nIt was the tap in the art room, and it kept perfect time.",
+    "Then he let in the trainers. Squeak, squeak. He let in the fire door, very low, on every fourth drip. Boom. He brought in forty lunchboxes, clicking. He brought in rain on the hall roof, and a page being turned, and somebody trying not to laugh in assembly.",
+    "Nobody had ever really heard the school before. It had always been too loud.\nHe kept Mrs Dunn's whistle for the top of the tune. And right at the end, when everybody thought that it was over, he pointed once more, and out came Bea, as loud as anything, saying, \"What have you got in there?\"",
+    "They clapped for a very long time. Kofi didn't put his hands over his ears. It was a good noise. It was all one thing.\nUnder the tablecloth, somebody quite small gave one last hiccup, and went to sleep.",
+    "The corridor is loud again now. But locker nineteen is still the quietest place in the school. Kofi opens one packet of crisps there every lunchtime. One is plenty.\n\"What do you keep in there?\" people ask.\n\"My PE bag,\" says Kofi, which is true.\nAnd his PE bag hums, all the way through maths."
+  ],
+  "layouts": [
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "left",
+    "right",
+    "inset",
+    "left",
+    "right"
+  ],
+  "talk": {
+    "order": [
+      4,
+      9,
+      15
+    ],
+    "questions": [
+      {
+        "ask": "What does the thing in the locker eat?",
+        "right": "Noise",
+        "wrong": [
+          "Crisps",
+          "PE bags"
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "noise": {
+      "phonics": [
+        "n",
+        "oi",
+        "se"
+      ]
+    },
+    "school": {
+      "phonics": [
+        "s",
+        "ch",
+        "oo",
+        "l"
+      ]
+    },
+    "corridor": {
+      "phonics": [
+        "corr",
+        "i",
+        "dor"
+      ]
+    },
+    "kofi": {
+      "phonics": [
+        "ko",
+        "fi"
+      ]
+    },
+    "bang": {
+      "phonics": [
+        "b",
+        "a",
+        "ng"
+      ]
+    },
+    "fire": {
+      "phonics": [
+        "f",
+        "i-e",
+        "r"
+      ]
+    },
+    "squeak": {
+      "phonics": [
+        "s",
+        "qu",
+        "ea",
+        "k"
+      ]
+    },
+    "trainers": {
+      "phonics": [
+        "train",
+        "ers"
+      ]
+    },
+    "dunn's": {
+      "phonics": [
+        "d",
+        "u",
+        "nn",
+        "'s"
+      ]
+    },
+    "whistle": {
+      "phonics": [
+        "whis",
+        "tle"
+      ]
+    },
+    "lunchboxes": {
+      "phonics": [
+        "lunch",
+        "box",
+        "es"
+      ]
+    },
+    "bea": {
+      "phonics": [
+        "b",
+        "ea"
+      ]
+    },
+    "class": {
+      "phonics": [
+        "c",
+        "l",
+        "a",
+        "ss"
+      ]
+    },
+    "life": {
+      "phonics": [
+        "l",
+        "i-e",
+        "f"
+      ]
+    },
+    "didn't": {
+      "phonics": [
+        "did",
+        "n't"
+      ]
+    },
+    "mind": {
+      "phonics": [
+        "m",
+        "i",
+        "n",
+        "d"
+      ]
+    },
+    "even": {
+      "phonics": [
+        "e",
+        "ven"
+      ]
+    },
+    "cupboard": {
+      "phonics": [
+        "cup",
+        "board"
+      ]
+    },
+    "falling": {
+      "phonics": [
+        "fall",
+        "ing"
+      ]
+    },
+    "surprised": {
+      "phonics": [
+        "sur",
+        "prised"
+      ]
+    },
+    "monday": {
+      "phonics": [
+        "mon",
+        "day"
+      ]
+    },
+    "locker": {
+      "phonics": [
+        "lock",
+        "er"
+      ]
+    },
+    "wasn't": {
+      "phonics": [
+        "was",
+        "n't"
+      ]
+    },
+    "empty": {
+      "phonics": [
+        "emp",
+        "ty"
+      ]
+    },
+    "snow": {
+      "phonics": [
+        "s",
+        "n",
+        "ow"
+      ]
+    },
+    "near": {
+      "phonics": [
+        "n",
+        "ear"
+      ]
+    },
+    "seemed": {
+      "phonics": [
+        "seem",
+        "ed"
+      ]
+    },
+    "happening": {
+      "phonics": [
+        "hap",
+        "pen",
+        "ing"
+      ]
+    },
+    "humming": {
+      "phonics": [
+        "hum",
+        "ming"
+      ]
+    },
+    "pe": {
+      "phonics": [
+        "p",
+        "e"
+      ]
+    },
+    "eyes": {
+      "phonics": [
+        "eye",
+        "s"
+      ]
+    },
+    "trying": {
+      "phonics": [
+        "try",
+        "ing"
+      ]
+    },
+    "anybody": {
+      "phonics": [
+        "an",
+        "y",
+        "bod",
+        "y"
+      ]
+    },
+    "watched": {
+      "phonics": [
+        "w",
+        "a",
+        "tch",
+        "ed"
+      ]
+    },
+    "because": {
+      "phonics": [
+        "be",
+        "cause"
+      ]
+    },
+    "tuesday": {
+      "phonics": [
+        "tues",
+        "day"
+      ]
+    },
+    "crisps": {
+      "phonics": [
+        "c",
+        "r",
+        "i",
+        "s",
+        "p",
+        "s"
+      ]
+    },
+    "packet": {
+      "phonics": [
+        "pack",
+        "et"
+      ]
+    },
+    "crackle": {
+      "phonics": [
+        "crack",
+        "le"
+      ]
+    },
+    "eating": {
+      "phonics": [
+        "eat",
+        "ing"
+      ]
+    },
+    "toast": {
+      "phonics": [
+        "t",
+        "oa",
+        "s",
+        "t"
+      ]
+    },
+    "kofi's": {
+      "phonics": [
+        "ko",
+        "fi's"
+      ]
+    },
+    "shoe": {
+      "phonics": [
+        "sh",
+        "oe"
+      ]
+    },
+    "bangs": {
+      "phonics": [
+        "b",
+        "a",
+        "ng",
+        "s"
+      ]
+    },
+    "happy": {
+      "phonics": [
+        "happ",
+        "y"
+      ]
+    },
+    "hiccup": {
+      "phonics": [
+        "hic",
+        "cup"
+      ]
+    },
+    "wednesday": {
+      "phonics": [
+        "wednes",
+        "day"
+      ]
+    },
+    "loaf": {
+      "phonics": [
+        "l",
+        "oa",
+        "f"
+      ]
+    },
+    "bread": {
+      "phonics": [
+        "b",
+        "r",
+        "ea",
+        "d"
+      ]
+    },
+    "ear": {
+      "phonics": [
+        "ear"
+      ]
+    },
+    "defenders": {
+      "phonics": [
+        "de",
+        "fend",
+        "ers"
+      ]
+    },
+    "hook": {
+      "phonics": [
+        "h",
+        "oo",
+        "k"
+      ]
+    },
+    "spellings": {
+      "phonics": [
+        "spell",
+        "ings"
+      ]
+    },
+    "leaned": {
+      "phonics": [
+        "l",
+        "ea",
+        "n",
+        "ed"
+      ]
+    },
+    "thursday": {
+      "phonics": [
+        "thurs",
+        "day"
+      ]
+    },
+    "least": {
+      "phonics": [
+        "l",
+        "ea",
+        "s",
+        "t"
+      ]
+    },
+    "tried": {
+      "phonics": [
+        "t",
+        "r",
+        "ie",
+        "d"
+      ]
+    },
+    "throat": {
+      "phonics": [
+        "th",
+        "r",
+        "oa",
+        "t"
+      ]
+    },
+    "frightened": {
+      "phonics": [
+        "fright",
+        "en",
+        "ed"
+      ]
+    },
+    "wouldn't": {
+      "phonics": [
+        "would",
+        "n't"
+      ]
+    },
+    "eaten": {
+      "phonics": [
+        "eat",
+        "en"
+      ]
+    },
+    "practice": {
+      "phonics": [
+        "prac",
+        "tice"
+      ]
+    },
+    "hum": {
+      "phonics": [
+        "h",
+        "u",
+        "m"
+      ]
+    },
+    "wobbly": {
+      "phonics": [
+        "wobb",
+        "ly"
+      ]
+    },
+    "being": {
+      "phonics": [
+        "be",
+        "ing"
+      ]
+    },
+    "greedy": {
+      "phonics": [
+        "gree",
+        "dy"
+      ]
+    },
+    "been": {
+      "phonics": [
+        "b",
+        "ee",
+        "n"
+      ]
+    },
+    "friday": {
+      "phonics": [
+        "fri",
+        "day"
+      ]
+    },
+    "taps": {
+      "phonics": [
+        "t",
+        "a",
+        "p",
+        "s"
+      ]
+    },
+    "drip": {
+      "phonics": [
+        "d",
+        "r",
+        "i",
+        "p"
+      ]
+    },
+    "classroom": {
+      "phonics": [
+        "class",
+        "room"
+      ]
+    },
+    "teachers": {
+      "phonics": [
+        "teach",
+        "ers"
+      ]
+    },
+    "mouths": {
+      "phonics": [
+        "m",
+        "ou",
+        "th",
+        "s"
+      ]
+    },
+    "fish": {
+      "phonics": [
+        "f",
+        "i",
+        "sh"
+      ]
+    },
+    "o'clock": {
+      "phonics": [
+        "o'",
+        "clock"
+      ]
+    },
+    "concert": {
+      "phonics": [
+        "con",
+        "cert"
+      ]
+    },
+    "dinner": {
+      "phonics": [
+        "din",
+        "ner"
+      ]
+    },
+    "trolley": {
+      "phonics": [
+        "trol",
+        "ley"
+      ]
+    },
+    "tablecloth": {
+      "phonics": [
+        "ta",
+        "ble",
+        "cloth"
+      ]
+    },
+    "size": {
+      "phonics": [
+        "s",
+        "i-e",
+        "z"
+      ]
+    },
+    "cow": {
+      "phonics": [
+        "c",
+        "ow"
+      ]
+    },
+    "stage": {
+      "phonics": [
+        "s",
+        "t",
+        "a",
+        "ge"
+      ]
+    },
+    "curtain": {
+      "phonics": [
+        "cur",
+        "tain"
+      ]
+    },
+    "hiccups": {
+      "phonics": [
+        "hic",
+        "cups"
+      ]
+    },
+    "shook": {
+      "phonics": [
+        "sh",
+        "oo",
+        "k"
+      ]
+    },
+    "much": {
+      "phonics": [
+        "m",
+        "u",
+        "ch"
+      ]
+    },
+    "full": {
+      "phonics": [
+        "f",
+        "u",
+        "ll"
+      ]
+    },
+    "biggest": {
+      "phonics": [
+        "bigg",
+        "est"
+      ]
+    },
+    "world": {
+      "phonics": [
+        "w",
+        "or",
+        "l",
+        "d"
+      ]
+    },
+    "mustn't": {
+      "phonics": [
+        "must",
+        "n't"
+      ]
+    },
+    "exactly": {
+      "phonics": [
+        "ex",
+        "act",
+        "ly"
+      ]
+    },
+    "boy": {
+      "phonics": [
+        "b",
+        "oy"
+      ]
+    },
+    "large": {
+      "phonics": [
+        "l",
+        "ar",
+        "ge"
+      ]
+    },
+    "pointed": {
+      "phonics": [
+        "point",
+        "ed"
+      ]
+    },
+    "kept": {
+      "phonics": [
+        "k",
+        "e",
+        "p",
+        "t"
+      ]
+    },
+    "perfect": {
+      "phonics": [
+        "per",
+        "fect"
+      ]
+    },
+    "low": {
+      "phonics": [
+        "l",
+        "ow"
+      ]
+    },
+    "fourth": {
+      "phonics": [
+        "f",
+        "our",
+        "th"
+      ]
+    },
+    "boom": {
+      "phonics": [
+        "b",
+        "oo",
+        "m"
+      ]
+    },
+    "brought": {
+      "phonics": [
+        "b",
+        "r",
+        "ough",
+        "t"
+      ]
+    },
+    "clicking": {
+      "phonics": [
+        "click",
+        "ing"
+      ]
+    },
+    "roof": {
+      "phonics": [
+        "r",
+        "oo",
+        "f"
+      ]
+    },
+    "laugh": {
+      "phonics": [
+        "l",
+        "augh"
+      ]
+    },
+    "assembly": {
+      "phonics": [
+        "as",
+        "sembly"
+      ]
+    },
+    "really": {
+      "phonics": [
+        "real",
+        "ly"
+      ]
+    },
+    "tune": {
+      "phonics": [
+        "t",
+        "u-e",
+        "n"
+      ]
+    },
+    "everybody": {
+      "phonics": [
+        "eve",
+        "ry",
+        "bo",
+        "dy"
+      ]
+    },
+    "anything": {
+      "phonics": [
+        "an",
+        "y",
+        "thing"
+      ]
+    },
+    "saying": {
+      "phonics": [
+        "say",
+        "ing"
+      ]
+    },
+    "clapped": {
+      "phonics": [
+        "clapp",
+        "ed"
+      ]
+    },
+    "ears": {
+      "phonics": [
+        "ear",
+        "s"
+      ]
+    },
+    "last": {
+      "phonics": [
+        "l",
+        "a",
+        "s",
+        "t"
+      ]
+    },
+    "quietest": {
+      "phonics": [
+        "qui",
+        "et",
+        "est"
+      ]
+    },
+    "opens": {
+      "phonics": [
+        "o",
+        "pens"
+      ]
+    },
+    "plenty": {
+      "phonics": [
+        "plen",
+        "ty"
+      ]
+    },
+    "ask": {
+      "phonics": [
+        "a",
+        "s",
+        "k"
+      ]
+    },
+    "says": {
+      "phonics": [
+        "s",
+        "ay",
+        "s"
+      ]
+    },
+    "true": {
+      "phonics": [
+        "t",
+        "r",
+        "ue"
+      ]
+    },
+    "hums": {
+      "phonics": [
+        "h",
+        "u",
+        "m",
+        "s"
+      ]
+    },
+    "maths": {
+      "phonics": [
+        "m",
+        "a",
+        "th",
+        "s"
+      ]
+    }
+  },
+  "look": "Watercolour and pencil, detailed and beautiful, for an older child: never babyish. No readable letters or numbers anywhere. Warm and funny, with real school colours. The Thing is as soft as a very old jumper, dusty blue, with no legs that anyone can see, two round dark eyes, and no mouth. It is shy, never scary. Its size matters: as big as a mitten on page 4, a loaf of bread on page 7, a big dog on page 9, as big as a cow on page 11, and a mitten again on page 17. Kofi is nine, tall and thin, with dark brown skin, very short hair, and big blue ear defenders round his neck or on his ears. He watches everything. Mrs Dunn, the head teacher, has a grey bob, a red suit and a silver whistle. Bea is in Kofi's class, small and loud, with ginger curls. The school is old, with long shiny corridors and tall green metal lockers. When there is no sound, the picture has more empty space and paler colours.",
+  "pictures": {
+    "p01": "Kofi stands against the wall of a packed school corridor with his ear defenders on. Children rush past in a blur of coats and bags.",
+    "p02": "Kofi has taken off his ear defenders and stands with one hand on the door of a tall green locker, surprised. The rush of children behind him has gone pale.",
+    "p03": "Kofi has his ear against the green metal door and his eyes shut. Lots of calm, empty space round him.",
+    "p04": "The open locker: a PE bag, a coat, and behind them a small, soft, blue thing with two round eyes, blushing pink at the edges. This is the cover too: leave the top third plain for the title.",
+    "p05": "Kofi sits on the floor by his locker and pulls open a crisp packet. The blue thing leans towards it with its eyes shut, blissful.",
+    "p06": "The big fire door swings shut, and round it is nothing but calm, empty air. In the front, the blue thing bounces with one hiccup.",
+    "p07": "Kofi sits against the lockers with a book on his knees, relaxed and smiling. The ear defenders hang on the hook. A soft blue shape, as big as a loaf, looks out beside him.",
+    "p08": "Bea stands in front of Kofi with her mouth wide open and one hand on her throat. Her eyes are big. The locker door behind Kofi is bulging.",
+    "p09": "The blue thing, as big as a large dog, is squeezed into the locker, with soft blue bulging out round the door. It looks at Kofi, worried. Kofi has one hand on it.",
+    "p10": "Three classroom windows side by side. In each one a teacher waves her arms with her mouth open, and rows of children stare back. All pale and silent.",
+    "p11": "Kofi pushes an enormous, wobbling shape under a white tablecloth on a dinner trolley. Two round eyes look out from under the edge.",
+    "p12": "Kofi, small, in front of the huge blue thing in the dark behind the curtain. He holds up one finger, thinking. His eyes are bright.",
+    "p13": "A school stage with warm lights. Kofi stands beside the enormous tablecloth with one hand up, like a conductor. The first few people in the crowd lean forward.",
+    "p14": "Kofi conducts with both arms. Soft coloured ribbons come from under the tablecloth, each a different shape, and curl neatly over the heads of the crowd.",
+    "p15": "The crowd on their feet, clapping. Bea in the front row points at herself, amazed and delighted. Mrs Dunn has both hands on her whistle and shining eyes.",
+    "p16": "Kofi takes a small bow in the stage light. On the trolley, the tablecloth has gone almost flat, with one tiny bump in the middle.",
+    "p17": "Kofi walks away down the busy corridor with his ear defenders round his neck, smiling to himself. Behind him the locker door is open a crack. Beside the PE bag, two round eyes, as small as they were at the start."
+  }
+}

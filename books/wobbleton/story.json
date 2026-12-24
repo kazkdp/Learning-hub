@@ -1,0 +1,306 @@
+{
+  "id": "wobbleton",
+  "title": "Wobbleton",
+  "band": "y1",
+  "topic": "Strange and funny",
+  "cloth": "clay",
+  "coverPage": 1,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "Wobbleton is a town made of jelly. The houses are jelly. The hill is jelly. The bridge is jelly too.",
+    "In Wobbleton, everybody walks on soft feet. They shut the doors with one finger. When one thing wobbles, the next thing wobbles too.",
+    "One morning, Pim smelled a flower. It smelled very good. Then her nose began to tickle.\n\"Ah,\" said Pim. \"Ah...\"",
+    "\"Choo!\"\nIt was a very small sneeze.",
+    "The flower wobbled the wall. The wall wobbled the hat shop. All the hats jumped up, and they all came down on the wrong heads.",
+    "The hat shop wobbled the bridge. The bridge wobbled the river. The duck went up. The duck went down.",
+    "The river wobbled the town hall. Out came the Mayor. He wobbled from his hat to his boots.\n\"Who did that?\" said the Mayor.",
+    "The town hall wobbled the hill. Then the wobble came all the way round to the flower. It did not stop. It went round again, and now it was bigger!",
+    "\"Hold the houses!\" said the Mayor. So everybody held the houses. But the people wobbled, so the houses wobbled more.",
+    "Pim sat down to look. Flower. Wall. Hat shop. Bridge. Town hall. Hill. Flower.\n\"It always goes the same way round,\" said Pim. \"What if I send one the other way?\"",
+    "Pim ran to the hill. She found a feather, and she tickled her nose.\n\"Ah. Ah. CHOO!\"\nIt was a very big sneeze.",
+    "Off went the new wobble, the other way round. Hill. Town hall. Bridge. And there, on the bridge, it met the old one.",
+    "Wibble! Wobble! Flop.\nEverything was still.",
+    "\"Well done, Pim!\" said the Mayor. \"And from today, nobody in Wobbleton may sneeze. Not ever!\"\nPim gave him a flower.",
+    "The Mayor smelled the flower.\n\"Ah,\" said the Mayor. \"Ah...\"\nPim got her feather ready."
+  ],
+  "layouts": [
+    "sky",
+    "right",
+    "inset",
+    "centre",
+    "left",
+    "right",
+    "inset-right",
+    "left",
+    "right",
+    "inset",
+    "left",
+    "right",
+    "centre",
+    "left",
+    "inset"
+  ],
+  "talk": {
+    "order": [
+      4,
+      10,
+      12
+    ],
+    "questions": [
+      {
+        "ask": "How did Pim stop the wobble?",
+        "right": "She sent another wobble",
+        "wrong": [
+          "She held the houses",
+          "She shut the doors"
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "wobbleton": {
+      "phonics": [
+        "wobb",
+        "le",
+        "ton"
+      ]
+    },
+    "town": {
+      "phonics": [
+        "t",
+        "ow",
+        "n"
+      ]
+    },
+    "jelly": {
+      "phonics": [
+        "jell",
+        "y"
+      ]
+    },
+    "houses": {
+      "phonics": [
+        "hou",
+        "ses"
+      ]
+    },
+    "bridge": {
+      "phonics": [
+        "b",
+        "r",
+        "i",
+        "dge"
+      ]
+    },
+    "everybody": {
+      "phonics": [
+        "eve",
+        "ry",
+        "bo",
+        "dy"
+      ]
+    },
+    "walks": {
+      "phonics": [
+        "w",
+        "al",
+        "k",
+        "s"
+      ]
+    },
+    "doors": {
+      "phonics": [
+        "d",
+        "oor",
+        "s"
+      ]
+    },
+    "finger": {
+      "phonics": [
+        "fin",
+        "ger"
+      ]
+    },
+    "wobbles": {
+      "phonics": [
+        "wobb",
+        "les"
+      ]
+    },
+    "pim": {
+      "phonics": [
+        "p",
+        "i",
+        "m"
+      ]
+    },
+    "smelled": {
+      "phonics": [
+        "smell",
+        "ed"
+      ]
+    },
+    "flower": {
+      "phonics": [
+        "flow",
+        "er"
+      ]
+    },
+    "nose": {
+      "phonics": [
+        "n",
+        "o-e",
+        "s"
+      ]
+    },
+    "began": {
+      "phonics": [
+        "be",
+        "gan"
+      ]
+    },
+    "tickle": {
+      "phonics": [
+        "tick",
+        "le"
+      ]
+    },
+    "ah": {
+      "phonics": [
+        "ah"
+      ]
+    },
+    "choo": {
+      "phonics": [
+        "ch",
+        "oo"
+      ]
+    },
+    "sneeze": {
+      "phonics": [
+        "s",
+        "n",
+        "ee",
+        "ze"
+      ]
+    },
+    "wobbled": {
+      "phonics": [
+        "wobb",
+        "led"
+      ]
+    },
+    "hats": {
+      "phonics": [
+        "h",
+        "a",
+        "t",
+        "s"
+      ]
+    },
+    "jumped": {
+      "phonics": [
+        "jump",
+        "ed"
+      ]
+    },
+    "wrong": {
+      "phonics": [
+        "wr",
+        "o",
+        "ng"
+      ]
+    },
+    "heads": {
+      "phonics": [
+        "h",
+        "ea",
+        "d",
+        "s"
+      ]
+    },
+    "river": {
+      "phonics": [
+        "riv",
+        "er"
+      ]
+    },
+    "mayor": {
+      "phonics": [
+        "may",
+        "or"
+      ]
+    },
+    "wobble": {
+      "phonics": [
+        "wobb",
+        "le"
+      ]
+    },
+    "tickled": {
+      "phonics": [
+        "tick",
+        "led"
+      ]
+    },
+    "met": {
+      "phonics": [
+        "m",
+        "e",
+        "t"
+      ]
+    },
+    "wibble": {
+      "phonics": [
+        "wibb",
+        "le"
+      ]
+    },
+    "flop": {
+      "phonics": [
+        "f",
+        "l",
+        "o",
+        "p"
+      ]
+    },
+    "well": {
+      "phonics": [
+        "w",
+        "e",
+        "ll"
+      ]
+    },
+    "done": {
+      "phonics": [
+        "d",
+        "o-e",
+        "n"
+      ]
+    },
+    "ready": {
+      "phonics": [
+        "rea",
+        "dy"
+      ]
+    }
+  },
+  "look": "Soft watercolour and pencil on cream, few objects, lots of empty space, no letters or numbers anywhere. Wobbleton is a whole town made of clear, shining fruit jelly: raspberry red, orange, lime green and blackcurrant. The light shines through everything. Houses, bridge, walls, river, hill and town hall are all smooth jelly shapes, as if they came out of moulds. A wobble is shown by soft, wavy edges and a few thin curved pencil lines. The people are not jelly and nobody eats anything in the town. The town goes round in a ring, always in this order: flower, wall, hat shop, bridge over the river, town hall, hill, and back to the flower. Pim is six, small, with pale skin, freckles, short red hair, a striped jumper and bare feet. The Mayor is very large and round, with brown skin, a tall black hat, a gold chain, and shiny boots. A white duck lives on the river.",
+  "pictures": {
+    "p01": "A wide view of the whole shining jelly town in a ring round a river, with the hill behind. This is the cover too: leave the top third plain for the title.",
+    "p02": "People tiptoe down a jelly street. A woman shuts a lime jelly door with the tip of one finger.",
+    "p03": "Pim bends over a big raspberry jelly flower. Her eyes are half shut and her nose is wrinkled up.",
+    "p04": "Pim sneezes, facing us, with her hands on her knees. The jelly flower beside her has gone wavy.",
+    "p05": "The hat shop wobbles. Hats fall on people: a bride's veil on a postman, a baby's bonnet on a tall man, a crown on a dog.",
+    "p06": "The orange jelly bridge bends like a wave over the river, and the duck rides high on a bump of water, very calm.",
+    "p07": "The Mayor in the wavy doorway of the town hall. His tummy, his chain and his hat all go different ways.",
+    "p08": "The whole ring of the town from above. A big wave runs round it, and rooftops lean over.",
+    "p09": "People hug the corners of jelly houses with all their might. Everyone and everything is wavy.",
+    "p10": "Pim sits on the grass, the only still thing in the picture, and draws a circle in the air with one finger.",
+    "p11": "Pim on top of the lime jelly hill with a white duck feather in her hand, sneezing the other way. Her hair flies up.",
+    "p12": "Two big waves run towards each other along the orange bridge, one from each side. The duck looks from one to the other.",
+    "p13": "The bridge and the town are perfectly smooth again. The duck sits on flat, shining water, facing us, with its feathers sticking up.",
+    "p14": "The Mayor points at the sky, very grand, with somebody else's bonnet on his head. Pim holds up a big raspberry jelly flower to him. The crowd claps with one finger each.",
+    "p15": "The Mayor's eyes are half shut over the flower and his nose is wrinkled up. Behind him, everybody holds on to something. Pim, smiling, lifts the feather."
+  }
+}
