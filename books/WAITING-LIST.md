@@ -15,12 +15,12 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 ## Story ready
 
 - Exactly · Year 2 · Strange and funny · Exactly
+- Juno and the Lift · Year 2 · Strange and funny · Juno and the Lift
 
 ## Kas's ideas
 
 ## From the plan
 
-- Juno and the Lift · Year 2 · Strange and funny · Juno and the Lift
 - Slow Street · Year 3 · Strange and funny · Slow Street
 - The Comet Yard · Year 3 · Strange and funny · The Comet Yard
 - Spin! · Reception · Strange and funny
