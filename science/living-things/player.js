@@ -322,7 +322,7 @@ const LessonPlayer = (() => {
           busy = false
         } else replay();
       }, $('again'));
-      if (!q.offered) say(q.ask);
+      if (!q.offered) say(q.ask).then(() => {if (active() && !busy) task.start?.()});
       guard.startItem();
       arm();
       for (const b of [...buttons, ...sources]) b.addEventListener('pointerdown', () => {
@@ -345,7 +345,7 @@ const LessonPlayer = (() => {
             return arm();
           }
         } else if (id === right) return finish(false, b);
-        if (q.free) return;
+        if (q.free) {arm(); return;}
         busy = true;
         guard.recordMiss(order.indexOf(id));
         guard.noteHint();
@@ -389,6 +389,7 @@ const LessonPlayer = (() => {
         buttons.concat(sources).forEach(n => n.disabled = true);
         $('again').replaceChildren();
         if (shown) {
+          b = task.guide?.() || b;
           const r = b.getBoundingClientRect();
           const hand = document.createElement('img');
           hand.src = Garden.url('hand');

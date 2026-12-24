@@ -152,6 +152,10 @@ function Reception({
     if (blocked()) return open('');
     if (state.newStage && !first) {
       const n = state.newStage;
+      if (plants) {
+        const page = PlantBook.pages[stageId(n)];
+        if (page.gift) await free(page.gift(flower => program.save({flower})),page.setup);
+      }
       delete state.newStage;
       program.save({
         garden: Math.max(plants ? 6 : n, program.program().garden || 0)
@@ -161,7 +165,7 @@ function Reception({
         world.clear();
         await world.look('garden', 'flowering')
       }
-      end(n === stages.length, n);
+      end(n === chapters[here].STAGES.length, n);
       return;
     }
     if (state.turns >= ladder.RULES.sitting && !first) return end(false);
