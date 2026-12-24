@@ -42,7 +42,9 @@ body[data-calm="true"] #actions.is-off img {animation:none}
 .held.is-hand {left:0;top:0;width:92px;z-index:500}
 
 #room[data-screen="board"] #again {grid-row:3;display:flex;align-items:center;gap:14px;min-height:72px}
-#room[data-screen="board"] #again:empty {display:flex}
+/* no help yet: the tray reaches down to the foot of the picture */
+#room[data-screen="board"] #again:empty {display:none}
+#room[data-screen="board"] #side:has(#again:empty) #actions {grid-row:2/4}
 #again label {margin:0;font-size:1.15rem}
 body.turn-on #again label {display:none}
 
