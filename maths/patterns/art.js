@@ -40,7 +40,7 @@
   const dark = c => C[c][2];
   const n = x => { let s = (Math.round(x * 10) / 10).toString(); return s === '-0' ? '0' : s; };
   const hl = (x, y, rx, ry, rot = -30, op = 0.45) =>
-    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#FFFFFF" opacity="${op}" transform="rotate(${rot} ${x} ${y})"/>`;
+    `<ellipse class="glint" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#FFFFFF" opacity="${op}" transform="rotate(${rot} ${x} ${y})"/>`;
   function starPts(ro, ri, cx = 0, cy = 0, k = 5, rot = -90) {
     const out = [];
     for (let i = 0; i < 2 * k; i++) {
@@ -336,22 +336,21 @@
     else s = String(Math.round(a));
     return (neg ? '−' : '') + s;
   }
-  function stone(text, opts = {}) {
-    const len = [...text].length, fs = len <= 2 ? 42 : len === 3 ? 36 : len === 4 ? 29 : 24;
-    const c = opts.col || 'cream';
-    return `<rect x="-43" y="-38" width="86" height="76" rx="24" fill="${fill(c)}" stroke="${opts.line || '#D7C9AF'}" stroke-width="3"/>` +
-      `<text y="${n(fs * 0.35)}" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="${fs}" fill="#26324B">${text}</text>`;
+  function stone(text) {
+    const len = [...text].length, fs = len <= 2 ? 42 : len === 3 ? 34 : len === 4 ? 27 : 21;
+    return `<circle cy="2" r="39" fill="#b99870"/><circle r="39" fill="#faeac9" stroke="#fffcf1" stroke-width="1.5"/>
+      <text y="${n(fs * .35)}" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="600" font-size="${fs}" fill="#254845">${text}</text>`;
   }
 
   /* ---------- tiles for the tile garden ---------- */
   function tile(t) {
     const c = t.col;
-    let s = `<rect x="-46" y="-46" width="92" height="92" rx="10" fill="${fill(c)}" stroke="${dark(c)}" stroke-width="3"/>`;
+    let s = `<rect x="-46" y="-46" width="92" height="92" rx="7" fill="${fill(c)}" stroke="#fff7df" stroke-width="1.5"/>`;
     if (t.motif === 'dot') s += '<circle r="14" fill="#FFFFFF" opacity=".75"/>';
     if (t.motif === 'half') s += `<path d="M-44 -44H44L-44 44Z" fill="${C[t.col2 || 'white'][1]}" transform="rotate(${t.rot || 0})"/>`;
     if (t.motif === 'arc') s += `<path d="M-46 -6A40 40 0 0 0 -6 -46" fill="none" stroke="#FFFFFF" stroke-width="9" opacity=".85" transform="rotate(${t.rot || 0})"/>` +
       `<path d="M46 6A40 40 0 0 0 6 46" fill="none" stroke="#FFFFFF" stroke-width="9" opacity=".85" transform="rotate(${t.rot || 0})"/>`;
-    s += '<rect x="-38" y="-38" width="76" height="76" rx="7" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="3"/>';
+    s += `<path d="M-44 43Q-43 47 -39 47H39Q44 47 45 43" fill="none" stroke="${dark(c)}" stroke-width="2"/>`;
     return s;
   }
 
@@ -387,14 +386,14 @@
   function draw(t) {
     if (!t) return '';
     switch (t.theme) {
-      case 'num': return stone(numText(t.v, t.fmt), t);
+      case 'num': return stone(numText(t.v, t.fmt));
       case 'size': return `<g transform="scale(${[0.5, 0.75, 1][t.s]})">${draw(t.base)}</g>`;
       case 'bead': { const b = BEADS[t.id]; return SHAPE[b.shape](b.col); }
       case 'tile': return tile(t);
       case 'turn': return `<g transform="rotate(${t.deg || 0})">${TURN[t.g](t.col || 'blue')}</g>`;
       case 'flip': return `<g transform="rotate(${t.deg || 0}) scale(${t.flip ? -1 : 1} 1)">${TURN[t.g](t.col || 'green')}</g>`;
       case 'm': return mshape(t);
-      case 'letter': return `<text y="15" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="46" fill="#26324B">${t.v}</text>`;
+      case 'letter': return `<text y="15" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="46" fill="#26324B">${t.v}</text>`;
       default: { const p = piece(t); return p ? p.art : ''; }
     }
   }
@@ -440,20 +439,77 @@
     return window.Ollie.still({ y: 56, flap });
   }
 
-  /* ---------- a simple, quiet train engine (faces left) ---------- */
+  /* ---------- paper pieces ---------- */
+  const beadShapes = {
+    round: '<circle r="39"/>',
+    cube: '<rect x="-35" y="-35" width="70" height="70" rx="8"/>',
+    long: '<ellipse rx="25" ry="41"/>',
+    heart: '<path d="M0 -19C-18 -49 -54 -24 -33 4Q-21 21 0 37Q26 17 34 3C54 -25 17 -49 0 -19Z"/>',
+    star: `<polygon points="${starPts(42, 23)}"/>`,
+    flower: Array.from({ length: 8 }, (_, i) =>
+      `<ellipse cy="-21" rx="13" ry="20" transform="rotate(${45 * i})"/>`).join('')
+  };
+  function bead(id) {
+    const shape = beadShapes[id], [, face, edge] = C[BEADS[id].col];
+    const flower = id === 'flower';
+    return `<g stroke-linejoin="round">
+      <g transform="translate(.7 3)" fill="${edge}">${shape}</g>
+      <g fill="${face}" stroke="#fffae9" stroke-width="1.5">${shape}</g>
+      ${flower ? '<circle cy="1.8" r="16" fill="#b65f30"/><circle r="16" fill="#f5c25c" stroke="#ffe6a9"/>' :
+        `<g transform="scale(.83)" fill="none" stroke="#fff6d9" stroke-opacity=".42">${shape}</g>`}
+      <circle cy=".6" r="8" fill="#ffedc9"/><circle r="7" fill="#775039"/><circle cx=".8" cy="1.6" r="5.2" fill="#cfa777"/>
+    </g>`;
+  }
+
+  function paperPiece(t) {
+    const token = t.theme === 'size' ? t.base : t;
+    const scale = t.theme === 'size' ? [0.5, 0.75, 1][t.s] : 1;
+    const { theme, id } = token;
+    let art;
+    if (theme === 'colours') {
+      art = `<circle cy="1" r="40" fill="${dark(id)}"/><circle cy="-1" r="40" fill="${C[id][1]}" stroke="#fff4dd" stroke-width="1.2"/>`;
+    } else if (theme === 'bead') {
+      art = bead(id);
+    } else {
+      art = draw(token).replace(/url\(#pg-(\w+)\)/g, (match, col) => C[col] ? C[col][1] : match);
+      if (theme === 'turn' && token.g === 'arrow') art += '<circle r="6" fill="#bc853b" stroke="#fff3c9" stroke-width="1.5"/><circle cx="-1" cy="-2" r="2" fill="#ffdb83"/>';
+    }
+    const r = theme === 'tile' ? 49 : theme === 'bead' ? 45 : 42;
+    return `<svg class="pc cutout p-${theme}" viewBox="-${r} -${r} ${2*r} ${2*r}" aria-hidden="true" focusable="false"><g transform="scale(${scale})">${art}</g></svg>`;
+  }
+
+  function wheel(x, radius) {
+    return `<g transform="translate(${x} ${-radius}) scale(${radius / 14})">
+      <circle r="14" fill="#39444a" stroke="#fff5de"/><circle r="10" fill="#54626a"/>
+      <circle cy="1" r="5.5" fill="#875832"/><circle r="5" fill="#e5b66a"/>
+      <circle cx="-1.5" cy="-1.8" r="2" fill="#ffebb3"/></g>`;
+  }
+
+  function wheels() {
+    return `<svg class="wheels" viewBox="0 -36 136 36" aria-hidden="true" focusable="false">
+      <rect y="-36" width="136" height="11" rx="3" fill="#bf8254" stroke="#fff4dd"/>
+      ${wheel(27, 14)}${wheel(109, 14)}</svg>`;
+  }
+
   function engine() {
-    return '<svg class="engine" viewBox="0 0 120 92" aria-hidden="true" focusable="false">' +
-      '<rect x="6" y="64" width="110" height="11" rx="5.5" fill="#4E6782"/>' +
-      '<rect x="14" y="34" width="64" height="34" rx="17" fill="#7393B3"/>' +
-      '<rect x="7" y="36" width="17" height="30" rx="8.5" fill="#4E6782"/>' +
-      '<rect x="24" y="15" width="15" height="23" rx="4" fill="#4E6782"/>' +
-      '<rect x="70" y="18" width="42" height="50" rx="9" fill="#7393B3"/>' +
-      '<rect x="65" y="11" width="52" height="11" rx="5.5" fill="#4E6782"/>' +
-      '<rect x="81" y="28" width="21" height="18" rx="5" fill="#F7F1E6"/>' +
-      '<rect x="22" y="40" width="44" height="6" rx="3" fill="#FFFFFF" opacity=".2"/>' +
-      '<circle cx="34" cy="80" r="11" fill="#3A4150"/><circle cx="34" cy="80" r="4" fill="#AEB8C6"/>' +
-      '<circle cx="92" cy="80" r="11" fill="#3A4150"/><circle cx="92" cy="80" r="4" fill="#AEB8C6"/>' +
-      '</svg>';
+    return `<svg class="engine" viewBox="0 -123 174 123" aria-hidden="true" focusable="false">
+      <g stroke="#fff4dd" stroke-width="1.3">
+        <path fill="#2c5052" d="M32-72v-25h-6v-12h31v12h-6v25z"/>
+        <rect x="71" y="-91" width="18" height="24" rx="9" fill="#cf9653"/>
+        <rect x="19" y="-80" width="94" height="54" rx="17" fill="#407e79"/>
+        <rect x="14" y="-78" width="19" height="52" rx="8" fill="#2c5052"/>
+        <path stroke="#e6b162" stroke-width="6" d="M31-94h21M45-80v53M84-80v53"/>
+        <rect x="96" y="-116" width="63" height="92" rx="6" fill="#407e79"/>
+        <rect x="87" y="-121" width="80" height="13" rx="5" fill="#2c5052"/>
+        <rect x="110" y="-96" width="35" height="33" rx="4" fill="#ffedbf" stroke="#305d59"/>
+        <path stroke="#b49d74" stroke-width="3" d="M128-96v33M111-81h34"/>
+        <rect x="6" y="-42" width="162" height="14" rx="4" fill="#ab6a41"/>
+        <rect x="4" y="-50" width="14" height="21" rx="3" fill="#2c5052"/>
+      </g>
+      ${wheel(37, 16)}${wheel(75, 16)}${wheel(127, 25)}
+      <rect x="34" y="-19" width="45" height="6" rx="3" fill="#edcc91"/>
+      <circle cx="37" cy="-16" r="2" fill="#2c5052"/><circle cx="75" cy="-16" r="2" fill="#2c5052"/>
+    </svg>`;
   }
 
   /* ---------- small line icons for buttons ---------- */
@@ -526,7 +582,7 @@
   }
 
   window.PArt = {
-    C, defs, draw, svg, name, key, colourOf, numText, owl, engine, icon, starIcon, note, worldIcon, starPts,
+    C, defs, draw, svg, name, key, colourOf, numText, owl, engine, wheels, paperPiece, icon, starIcon, note, worldIcon, starPts,
     THEMES, BEADS, SHAPES: Object.keys(SHAPE), TURN_KINDS: Object.keys(TURN),
   };
 })();
