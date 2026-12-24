@@ -12,13 +12,14 @@ One list for everybody, so no book is made twice. The next book is the first one
 
 ## Being made now
 
+- Mrs Puddock's Mud Shop · Reception · Strange and funny · Mrs Puddock's Mud Shop · ChatGPT, 24 Dec 2026
+
 ## Story ready
 
 ## Kas's ideas
 
 ## From the plan
 
-- Mrs Puddock's Mud Shop · Reception · Strange and funny · Mrs Puddock's Mud Shop
 - Night Bus Nine · Year 1 · Strange and funny · Night Bus Nine
 - Exactly · Year 2 · Strange and funny · Exactly
 - Juno and the Lift · Year 2 · Strange and funny · Juno and the Lift
