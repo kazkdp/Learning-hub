@@ -286,3 +286,30 @@ const Actors = (() => {
   }
   Object.assign(Actors,{frog,crab,wave});
 })();
+
+// Walk on alternating diagonal pairs. Each leg pivots at its attachment to the body.
+// Joints are fractions of the painting's width and the height of the belly.
+Actors.walk = async function(el,at,joints,belly,steps,frames,ms){
+  const group=Garden.box(document.createElement('div'),at);
+  el.before(group);
+  const parts=[el.cloneNode(),...joints.map(()=>el.cloneNode())];
+  el.hidden=true;
+  for(const [i,part] of parts.entries()){
+    part.removeAttribute('data-piece');
+    Object.assign(part.style,{inset:'0',width:'100%',height:'100%'});
+    if(i===0)part.style.clipPath='inset(0 0 '+(100-belly)+'% 0)';
+    else {
+      const [x,left,right]=joints[i-1];
+      part.style.clipPath='inset('+(belly-6)+'% '+(100-right)+'% 0 '+left+'%)';
+      part.style.transformOrigin=x+'% '+(belly-4)+'%';
+    }
+    group.append(part);
+  }
+  await Promise.all([Garden.motion(group,frames,ms),...parts.slice(1).map((leg,i)=>
+    Garden.motion(leg,Array.from({length:steps*4+1},(_,j)=>{
+      const turn=Math.sin(j*Math.PI/2)*[1,-1,-1,1][i];
+      return {rotate:turn*24+'deg'};
+    }),ms))]);
+  el.hidden=false;
+  group.remove();
+};

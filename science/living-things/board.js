@@ -399,7 +399,7 @@ const Board = (() => {
         clearTimeout(timer);
         unhint();
         const def = q.open[id];
-        const again = await def.after?.(api,n,controls[id]?.position);
+        const again = await def.after?.(api,n,def.move === "fold" ? controls[id]?.previous : controls[id]?.position);
         if (!active()) return;
         if (again !== false) controls[id]?.button.remove();
         if (def.line) await say(def.line);

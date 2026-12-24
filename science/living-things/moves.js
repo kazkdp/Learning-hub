@@ -154,6 +154,7 @@ const Moves = (() => {
     const wheel = kind === 'wheel';
     const end = wheel ? 4 : rail.length - 1;
     let value = options.start || 0,
+      previous = value,
       stop = value,
       direction = 1,
       gesture, run = 0, moving = false;
@@ -240,6 +241,7 @@ const Moves = (() => {
       b.replaceChildren();
       moving = false;
       if (to !== stop) {
+        previous = stop;
         stop = to;
         if (!wheel && (stop === end || stop === 0)) direction = stop ? -1 : 1;
         Feel.snap();
@@ -327,6 +329,7 @@ const Moves = (() => {
       go,
       next,
       demo: to => go(to, true),
+      get previous() { return previous; },
       get position() { return stop; },
       get stop() {
         return norm(stop)
