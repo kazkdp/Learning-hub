@@ -1,3 +1,5 @@
+> Historical review of an earlier design. Use the [garden plan](LESSON-PLAN.md) and [current scripts](SCRIPT.md) for new work.
+
 # Living Things: Claude's review of the lesson plan
 
 23 December 2026. A review of `LESSON-PLAN.md` (commit 70db408), read in full, before anything is built. The script for stages 1 to 3 is in `SCRIPT.md`.

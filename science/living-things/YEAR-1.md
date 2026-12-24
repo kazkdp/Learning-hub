@@ -1,45 +1,90 @@
-# Living Things · Year 1
+# Living Things · Year 1 garden scripts
 
-Can he recognise a living thing from its parts when its colour, setting or position changes? Can he use what an animal eats as evidence about its diet?
+[Master plan](LESSON-PLAN.md) · [Reception continuity](RECEPTION.md) · [Stage index](SCRIPT.md) · [Plants register](ch-plants.js) · [Animals register](ch-animals.js)
 
-This is the playable sequence for [the programme plan](https://github.com/kazkdp/Learning-hub/blob/living-things-lesson-plan/science/living-things/LESSON-PLAN.md). References 11b and 15b keep fruit and seeds separate from flowers and leaves, and reptiles separate from amphibians. There are seven lessons in Plants and seven in Animals. The next year starts at 19.
+**Production draft for a future redesign.** Seven Plants and seven Animals scripts replace the earlier teaching outline. Keep the saved IDs, bands, steps, chapter routes and parental choices. No new registration or change to the live app is part of this draft.
 
-## A short session
+## Open a full script
 
-Start with one named example, Ollie’s model and a turn with the real object. Leave the result in place for as long as the child needs. Use Next to move on. Only introduce a new specimen when it is needed. Keep the words, positions and target steady during a retry. A photograph or an outdoor observation on another day is a useful extra. A child can point, sign, speak or use their communication aid. No recording, speech or fine motor task is required to progress.
+| Stage | Journey and paper action | What a fresh example must establish |
+|---|---|---|
+| [07 · Wild flowers nearby](year-1/07.md) | Lawn · part the grass | Two yellow flowers can have different names |
+| [08 · Flowers people grow](year-1/08.md) | Flower bed · follow a bloom back | Colour and pot position can change |
+| [09 · Names of trees](year-1/09.md) | Canopy · lift a twig into close view | One leaf can have several leaflets |
+| [10 · Roots and stems](year-1/10.md) | Bean bed · hinge open the soil | Stem and roots belong to the same plant |
+| [11 · Flowers, leaves and trunks](year-1/11.md) | Orchard · trace a branching path | A trunk is a woody stem |
+| [11b · Fruit, seeds and parts we eat](year-1/11b.md) | Vegetable patch · open a prepared fruit | A pea is a seed, a carrot is a root |
+| [12 · Trees through the year](year-1/12.md) | Boundary · slide between visits | Leaf retention requires time evidence |
+| [13 · Fish and birds](year-1/13.md) | Stream and pond · open a recessed bank | Two swimmers belong to different groups |
+| [14 · Mammals including pets](year-1/14.md) | Bank and home · open a family view | Milk and hair matter more than ears |
+| [15 · Amphibians](year-1/15.md) | Reeds · extend a fold | A young animal can change shape |
+| [15b · Reptiles](year-1/15b.md) | Sunny wall · enlarge the surface | A tail alone cannot settle the group |
+| [16 · Comparing animal bodies](year-1/16.md) | Pond and pets · align two views | A shared part can exist alongside differences |
+| [17 · Plant eaters and meat eaters](year-1/17.md) | Meadow · uncover food sources | Usual food can be traced to plants or animals |
+| [18 · Eating both kinds of food](year-1/18.md) | Hedge · join two visits | One meal can hide a mixed diet |
 
-Offer a single press or keyboard selection alongside each movement. Show me again can model the actual placement on the current problem. A cancelled drag or an empty drop does nothing. Reduced motion keeps the before and after views. Give processing time and a break at the Hub sitting boundary. Keep the journal off.
+## How to read the scripts
 
-## Plants
+Each file is a lesson across visits. The rows are authored options for the ladder. They are never a compulsory ten-question sitting or a fixed sequence. A, B and C map to the three existing steps. Use the registered target even if a return starts partway through. A direct start teaches the evidence first. A completed familiar introduction can be replayed. Never require another topic to have been completed.
 
-| Stage and aim | Guided action | Practice and transfer | Outside the app |
-| --- | --- | --- | --- |
-| 7 · Name wild flowers | Open the daisy window and the dandelion leaf window. Notice the centre and the jagged edges. | Fit a close-up, find a plant in grass, then distinguish a five-petalled buttercup. | Find a wild flower in a photo. Leave it growing. |
-| 8 · Name garden flowers | Compare a tulip cup and a broad sunflower head. Fit a missing bloom to a stem. | Change the flower colour, use a pot, then add a rose with overlapping petals. | Find a tulip in a garden leaflet. People can grow wild flowers too. |
-| 9 · Name common trees | Slide each leaf to its branch. Look for oak lobes, horse chestnut leaflets and holly points. | Match an acorn or conker, then use branches without fruit. | Compare two leaves in a tree guide. |
-| 10 · Locate roots and stem | Lift the soil cover on a bean. Follow the branching roots to the stem. | Complete a sunflower underground, then trace or mark the part on a poppy. | Trace a seedling in a photo from the soil upwards. |
-| 11 · Compare a plant and a tree | Trace the strawberry stem and the woody trunk. Find the flower and leaf. | Locate apple and cherry blossom, then match the plant stem to a tree trunk. | Point to a trunk, branch and leaf in a picture. |
-| 11b · Identify seeds and edible parts | Open a tomato, then a pea pod. Return the correct seeds to each fruit. | Compare peas and flat tomato seeds. Match a carrot to a root and lettuce to a leaf. | Look inside a tomato cut by a grown-up. |
-| 12 · Compare dated tree views | Turn July to January on an oak, then holly. Name deciduous and evergreen separately. | Complete a winter view, compare birch with Scots pine and finish with an oak leaf and two dates. Evergreens replace old leaves. | Compare two dated photographs of the same tree. |
+### Arrival, observation and the handover
 
-## Animals
+- The opening time codes include establishing the location. Read each quoted sentence separately with matching visible words. Allow speech to finish and leave quiet space. Check the actual voice timing before production. No response, quiz controls or background hotspots during the 20–45 second scene. Preserve Hub access and sound controls.
+- A new gesture has a first-person model, a visible paper hand, then one clear invitation on the real object. Replay the model at the current place on request. Its first use is unscored. One new gesture at most. The first evidence question uses what just happened.
+- Short later demonstrations introduce every new species, vocabulary item, contrast or source before a question depends on it. Read the quoted lines, showing the relevant part or record for each in turn. After a jump supply any earlier demonstration needed, in small pieces. Limit new named examples to two before a turn. The lettered visits are independent entry points.
+- An encounter can be a return to a plant in a different view. A new species needs its own whole view and name. Where time, place or specimen changes, show the transition. Never fold a different plant into the same stalk or one animal into another. Avoid travelling back to the overview between questions.
 
-| Stage and aim | Guided action | Practice and transfer | Outside the app |
-| --- | --- | --- | --- |
-| 13 · Fish and birds | Open a robin and trout detail. Move a feather or fin to its owner. | Compare a duck and a goldfish in the same setting. Use the features again with a carp and pigeon. | Find feathers on a swimming bird. |
-| 14 · Mammals | Open a rabbit family picture. Connect fur with evidence about milk. | Place milk beside a family. Find the mammal among familiar animals, changing the pet and the position. | Name a pet with fur. Talk about how its young feed. |
-| 15 · Amphibians | Pair a common frog with a tadpole. Introduce the smooth newt and its young separately. | When both adults are amphibians use their names. Ask for the group alongside a bird. | Follow one pond family in a book. |
-| 15b · Reptiles | Open the skin windows for a grass snake and common lizard. Grown-ups can choose lizard only. | Match scales, then compare a named newt and lizard. Both have tails. Use the species record to check the group. | Compare two labelled guide pictures. |
-| 16 · Compare bodies | Overlay each animal on its outline. Associate wings with a budgie and fins with a goldfish. | Find a shared feature of a cat and lizard. Contrast frog skin with robin feathers. | Point to a feature shared by two pets. |
-| 17 · Herbivores and carnivores | Open rabbit and barn owl food strips. Add a missing usual food. | Compare a cow with a lion. Use multiple foods to classify a horse and a heron. | Sort pictures of grass and fish by eater. |
-| 18 · Omnivores | Pair a blackbird with berries and worms. Complete a food strip from both sources. | Contrast badger and rabbit records, then group pig, rabbit and owl. Finish with the complete blackbird record. | Look for two different kinds of food in a bird guide. |
+### Familiar controls, different thinking
 
-The illustrated records are examples of usual foods. One meal alone cannot tell us an animal’s diet. The winter scenes are example observations. Local trees can differ. Check one change at a time if an unfamiliar word or gesture is getting in the way.
+All scored responses can be made by selecting one visible target. When the question names a piece to return, that piece is already raised. Selecting its destination places it. A blank opening can instead receive one of two visible sources. The child can drag or select either way. A trace accepts any point on the intended continuous structure, with no drawing accuracy test. A comparison can use one selection of the shared evidence or a linked pair. A two-part demonstration never becomes two marks.
 
-## Route and checks
+| If unfamiliar | Show once on an easy example, then invite a free turn | Press or keyboard equivalent |
+|---|---|---|
+| Locate or enlarge | “I choose the leaf.” Then “Choose the leaf.” | Select the real part to enlarge. |
+| Return or link | “I put the leaf here.” Then “Put the leaf on its branch.” | With the leaf already raised, choose the destination. |
+| Follow | “I follow the stem.” Then “Follow the stem.” | Select anywhere on the stem to reveal its full course. |
+| Compare | “I check both leaves.” Then “Choose the matching pair.” | Two linked details form one target. |
+| Complete | “I add the flower.” Then “Add the flower.” | Select a source for the open view. |
 
-One Carry on follows the Hub route. First look retains all six Reception stages. The virtual chapters `plants` and `animals` each store a ladder and their own teaching history. In Grown-ups choose a topic, use Move to a stage for a particular lesson or release focus with Let the app choose. The numbered references in the lesson selector follow this plan. Skipping a lesson earns no answers.
+Use the actual named item in place of the example noun. Model a new motor action outside assessment. If the child is new to several tasks, use the same simple selection throughout. Do not introduce several controls to satisfy a variety count. A lens, shutter, fold or slider is part of the scene. Operate it with a generous press target, optional drag or keyboard focus and Enter or Space. A failed drag, pointer leaving the target, or empty release has no scoring effect.
 
-The content covers the English Year 1 science objectives for common plants, flowering plant structure, animal groups, body comparisons and diets. My Body covers human body parts and senses. Living Earth covers the wider seasonal changes objectives.
+### Direction for every paper piece
 
-Run `node science/living-things/check-year-one.mjs`, `node science/living-things/check-reception.mjs` and `node tools/check-all.mjs`. For release, check the shared register includes both Year 1 chapters, verify hiding one in Parent Report leaves the other available, then try a saved Reception profile and a fresh Year 1 start.
+Keep a visible fibre texture, fine cut edge, top-left light, soft shadows and an unbroken background behind every moving layer. Use original Living Things art. Separate the actual working parts. Hold the landmark while the camera moves, settle the camera before local movement, then hold the evidence. One movement at a time. Use a quiet handover to another place. Never require following a moving target. No loop, spinner, flashing, loose quiz cards or rotating labels. The Hub prompt and strip sit clear of the science. The important feature fills at least a third of its close view.
+
+For reduced motion, cut directly from whole to detail. Display the named before and after states in register. Keep a static hand on the model only. Where order matters leave a small sequence visible, with a larger current view. Offer replay and an untimed pause to inspect the result. No judgement depends on speed, reading, speech, colour vision, hearing or fine movement. A partner may indicate the learner's choice. Offer the gentle path before a sensitive scene, including on direct entry or replay.
+
+### Help responds to the evidence
+
+1. Keep the actual turn still. A quiet pause is processing time. Use the shared idle cue on the whole relevant region and repeat the request. No assumed diagnosis or automatic difficulty change.
+2. After a miss, acknowledge the actual selection briefly with its taught name, then use the row’s first clue. For a true but irrelevant observation, name that feature. Never call the chosen flower a leaf. Close any unrelated lens. Keep all positions fixed. The original alternatives remain visible under Hub feedback.
+3. If needed, follow the Hub help sequence and demonstrate the correct connection. The last column supplies the result. For a modelled answer use its noun and the relevant taught reason, without “Yes”. After an independent answer use “Yes” and the short result only. Show what the response changed and keep it through feedback. Hear again repeats the active line. Show me again models that exact turn and restores it.
+4. Use the lesson’s specific second explanation when a pattern recurs. Offer a **fresh** check with a different specimen or observation. A supported success remains supported. Do not infer a misconception from one mistake. If two answers fit, withdraw the item. A motor difficulty changes the input offered, never the science.
+5. Use the shared ladder, strip, sensory settings, breaks and review timing. Never award extra progress for a reveal, a parent jump, a repeated answer or a finished scene. Restore topic, step and previously introduced examples independently. Cancel old narration and movements on leaving. There is no new score, tracking service, journal or extra child menu.
+
+## Planning ten fresh turns at the same step
+
+Use the authored turns in each file for their stated steps. The **return sets** in each script give two taught subjects or structures and their identifying evidence per step. The following additional arrangements work at any one step, including when the learner needs repeated practice. X and Y stand for those subjects, x and y for their two details. Say the real noun with its article. Use the evidenced relationship, never the letters. For a diet use the eater and its usual-food record, for a tree through time use the whole history and the identifying view. Keep the offered alternatives equally legible.
+
+| Design | Spoken pattern | Fresh view and evidence | Correct result |
+|---|---|---|---|
+| Locate | “Find X.” | Two complete examples in the first setting | X |
+| Return | “Where does y belong?” | A raised detail and two unfamiliar whole views | Y |
+| Follow | “Follow x.” | Two real paths or records on one specimen or linked pair | x |
+| Compare | “Which pair shows Y twice?” | Two successive views of Y versus X then Y, both in place | Y pair |
+| Complete | “Finish the view of X.” | A different whole with the evidence window open. Offer y and x in equal apertures | x |
+| Identify from evidence | “Who has y?” or “Where can you see y?” | A changed situation with both features visible | Y |
+| Find a detail | “Show me y.” | An enlarged observation with a different plausible part alongside | y |
+| Rejoin | “Put x back.” | A second detail view and a fresh choice of connected sources | X |
+| Compare observations | “Which view goes with Y?” | Hold a new example of Y beside two further observations | y |
+| Apply | “Where is X here?” | A new individual, planting, family or record at a second site | X |
+
+These are **authoring patterns**, not automatic text substitutions. Use natural lines from the script for the same relationship. A plant cannot own a separate tree, a fin cannot own a fish and a shared feature cannot identify just one animal. For part-only contrasts use an intact reference and two details on the same plant. For a path follow an attachment, sequence or documented source. If the clue fits both, choose a different relation. Model any unfamiliar comparison first. Keep the first hint evidence-specific as in the authored example, then name the selected result.
+
+- Author independent pictures for each arrangement. Use the named return settings, then a third real instance. A new crop or new position of the same pair does not qualify. Vary the actual foil between another whole, a competing detail, a different attachment and an alternative record. Both sides must be plausible. On steps B and C, omit the opening example on at least half of fresh turns.
+- Track the last nine fresh turns within the stage across steps and sittings. Choose the next with at least four different reasoning tasks per rolling ten, no question line more than twice and no picture set twice. Test meaningful wording patterns too. Shuffle targets between fresh turns, never during retry. Do not let one alternative always lose. Avoid predictable alternation or a fixed ten-turn cycle. A different spoken line alone cannot rescue a repeated set.
+- Test ten at A alone, ten at B alone, ten at C alone, mixed transitions, returning saves and both routes at 15b. Check the boundary between visits. If a pool runs short, author more evidence before release. The scripts specify the intended examples and behaviour. Future production still needs illustrated variants and playtesting.
+
+## Before a future build is accepted
+
+Follow [Hub rules](../../RULES.md), [paper guide](../../PAPER-LOOK.md), [local guidance](AGENTS.md) and [Living Earth findings](../living-earth/LEARNED.md). Check the visible and spoken prompt against every enabled target. Hide the words and inspect every answer. Can someone win by size, brightness, movement, position or avoiding one repeated object? Check both the actual clue and the scientific consequence. Use 1366×650 and 390×844, touch, keyboard, reduced motion, muted sound, all parent jumps, review, interruption and resume. Keep the same registers. Stage 12’s existing month-based wording will need a later local copy review before implementation. No stage rename is proposed.
