@@ -767,7 +767,7 @@
 
     // My Body: one app, one ladder per chapter (Kas, 21 Dec 2026). The page is science/human-body.html; each
     // chapter is its own activity, science/human-body/<chapter>.html, opened as science/human-body.html?ch=<chapter>.
-    // The chapters have no prereqs: the app's route (science/human-body/route.js) opens them, a school year at a time.
+    // The chapters have no prereqs: the app's route (science/human-body/route.js, on kit/route.js) opens them, a school year at a time.
     'science/human-body.html': {
       title: 'My Body',
       emoji: '🧍',
@@ -3246,7 +3246,7 @@
   }
 
   var api = {
-    version: 48,
+    version: 49,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

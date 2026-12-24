@@ -81,13 +81,12 @@
     if (plan.card === 'end' || plan.card === 'expert') {
       const end = plan.card === 'end';
       if (end) Stars.done({ kind:'sitting', fullSitting:true, quiet:true });
-      const all = !end && program.allDone(), to = !end && program.onward(here);
+      const all = !end && program.allDone(), to = program.onward(here);
       const title = end ? 'That’s ' + ladder.sitting() + ' questions! 🎉' : all ? 'Living Earth expert! 🏆' : 'You finished this part! 🏆';
       card(`<h2>${title}</h2>${to ? '<p>Next: ' + Topics.title(to.ch) + '.</p>' : ''}<p>Shall we keep going?</p>
         <button class="pp-key" id="home">🏠 Home</button><button class="pp-key is-lead" id="next">Next</button>`);
       $('home').onclick = () => location.href = '../index.html';
       $('next').onclick = () => {
-        const to = program.onward(here);
         if (to) return Topics.open(to.ch);
         if (end) { ladder.newSitting(); Hands.newSitting(); }
         next();

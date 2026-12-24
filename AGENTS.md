@@ -70,7 +70,7 @@ Pull from GitHub into AI Studio before every editing session. If the sync shows 
 | Solar System · Living Things & Habitats (Kas's unfinished tests: leave alone) | `science/planets.html`, `science/planets-data.js` · `science/habitats.html`, `science/habitats-data.js` |
 | World Explorer (Kas's unfinished test: leave alone) | `geography/world-explorer.html`, `geography/world-data.js` |
 | My Body (one app, a ladder per chapter) | `science/human-body.html`, `science/human-body/` |
-| Living Earth (Claude writes the scripts in its folder; ChatGPT paints and builds) | `science/living-earth.html`, `science/living-earth/` |
+| Living Earth (one app, a ladder per topic; Claude writes the scripts in its folder; ChatGPT paints and builds) | `science/living-earth.html`, `science/living-earth/` |
 | Story Time | `story-time/` |
 | School Work (the Crayons books) | `school/` |
 | Library books (ChatGPT/Codex) | `books/` |
