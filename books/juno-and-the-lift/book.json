@@ -1,0 +1,3876 @@
+{
+  "id": "juno-and-the-lift",
+  "title": "Juno and the Lift",
+  "band": "y2",
+  "pageCount": 16,
+  "topic": "Strange and funny",
+  "cloth": "lavender",
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    {
+      "page": 1,
+      "image": "art/p01.webp",
+      "layout": "right",
+      "audio": "audio/p01.mp3",
+      "text": "Juno lived at the top of a tall building, with Mum and an old dog called Tuppence. The lift had one button for the street and five buttons for the floors.\nOn the way up, Juno pressed all five, in order. One. Two. Three. Four. Five.",
+      "words": [
+        {
+          "t": "Juno",
+          "k": "juno",
+          "s": 0,
+          "e": 420
+        },
+        {
+          "t": "lived",
+          "k": "lived",
+          "s": 420,
+          "e": 720
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 720,
+          "e": 800
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 800,
+          "e": 880
+        },
+        {
+          "t": "top",
+          "k": "top",
+          "s": 880,
+          "e": 1120
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 1120,
+          "e": 1210
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1210,
+          "e": 1280
+        },
+        {
+          "t": "tall",
+          "k": "tall",
+          "s": 1280,
+          "e": 1590
+        },
+        {
+          "t": "building,",
+          "k": "building",
+          "s": 1590,
+          "e": 2130
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 2480,
+          "e": 2630
+        },
+        {
+          "t": "Mum",
+          "k": "mum",
+          "s": 2630,
+          "e": 2960
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 2960,
+          "e": 3120
+        },
+        {
+          "t": "an",
+          "k": "an",
+          "s": 3120,
+          "e": 3220
+        },
+        {
+          "t": "old",
+          "k": "old",
+          "s": 3220,
+          "e": 3460
+        },
+        {
+          "t": "dog",
+          "k": "dog",
+          "s": 3460,
+          "e": 3760
+        },
+        {
+          "t": "called",
+          "k": "called",
+          "s": 3760,
+          "e": 4020
+        },
+        {
+          "t": "Tuppence.",
+          "k": "tuppence",
+          "s": 4020,
+          "e": 4520
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 5530,
+          "e": 5620
+        },
+        {
+          "t": "lift",
+          "k": "lift",
+          "s": 5620,
+          "e": 5800
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 5800,
+          "e": 5970
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 5970,
+          "e": 6230
+        },
+        {
+          "t": "button",
+          "k": "button",
+          "s": 6230,
+          "e": 6580
+        },
+        {
+          "t": "for",
+          "k": "for",
+          "s": 6580,
+          "e": 6670
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6670,
+          "e": 6760
+        },
+        {
+          "t": "street",
+          "k": "street",
+          "s": 6760,
+          "e": 7330
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 7330,
+          "e": 7480
+        },
+        {
+          "t": "five",
+          "k": "five",
+          "s": 7480,
+          "e": 7830
+        },
+        {
+          "t": "buttons",
+          "k": "buttons",
+          "s": 7830,
+          "e": 8250
+        },
+        {
+          "t": "for",
+          "k": "for",
+          "s": 8250,
+          "e": 8330
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8330,
+          "e": 8410
+        },
+        {
+          "t": "floors.",
+          "k": "floors",
+          "s": 8410,
+          "e": 8940
+        },
+        {
+          "t": "On",
+          "k": "on",
+          "br": true,
+          "s": 9620,
+          "e": 9760
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9760,
+          "e": 9830
+        },
+        {
+          "t": "way",
+          "k": "way",
+          "s": 9830,
+          "e": 10040
+        },
+        {
+          "t": "up,",
+          "k": "up",
+          "s": 10040,
+          "e": 10250
+        },
+        {
+          "t": "Juno",
+          "k": "juno",
+          "s": 10560,
+          "e": 10900
+        },
+        {
+          "t": "pressed",
+          "k": "pressed",
+          "s": 10900,
+          "e": 11240
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 11240,
+          "e": 11400
+        },
+        {
+          "t": "five,",
+          "k": "five",
+          "s": 11400,
+          "e": 11850
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 12100,
+          "e": 12260
+        },
+        {
+          "t": "order.",
+          "k": "order",
+          "s": 12260,
+          "e": 12630
+        },
+        {
+          "t": "One.",
+          "k": "one",
+          "s": 12960,
+          "e": 13330
+        },
+        {
+          "t": "Two.",
+          "k": "two",
+          "s": 13690,
+          "e": 14130
+        },
+        {
+          "t": "Three.",
+          "k": "three",
+          "s": 14360,
+          "e": 14910
+        },
+        {
+          "t": "Four.",
+          "k": "four",
+          "s": 15270,
+          "e": 15670
+        },
+        {
+          "t": "Five.",
+          "k": "five",
+          "s": 16810,
+          "e": 17320
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "image": "art/p02.webp",
+      "layout": "left",
+      "audio": "audio/p02.mp3",
+      "text": "So the lift stopped at every floor.\nDing! On One, it smelled of toast.\nDing! On Two, somebody was playing a trumpet.\nDing! On Three, a man was talking to his plant.\nDing! On Four, a cat looked at Tuppence, and Tuppence looked at the cat.\nDing! Five was home.",
+      "words": [
+        {
+          "t": "So",
+          "k": "so",
+          "s": 710,
+          "e": 940
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 940,
+          "e": 1060
+        },
+        {
+          "t": "lift",
+          "k": "lift",
+          "s": 1060,
+          "e": 1450
+        },
+        {
+          "t": "stopped",
+          "k": "stopped",
+          "s": 1450,
+          "e": 1880
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 1880,
+          "e": 2020
+        },
+        {
+          "t": "every",
+          "k": "every",
+          "s": 2020,
+          "e": 2350
+        },
+        {
+          "t": "floor.",
+          "k": "floor",
+          "s": 2350,
+          "e": 2930
+        },
+        {
+          "t": "Ding!",
+          "k": "ding",
+          "br": true,
+          "s": 3670,
+          "e": 4060
+        },
+        {
+          "t": "On",
+          "k": "on",
+          "s": 4450,
+          "e": 4670
+        },
+        {
+          "t": "One,",
+          "k": "one",
+          "s": 4670,
+          "e": 4960
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 4960,
+          "e": 5120
+        },
+        {
+          "t": "smelled",
+          "k": "smelled",
+          "s": 5120,
+          "e": 5540
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 5540,
+          "e": 5660
+        },
+        {
+          "t": "toast.",
+          "k": "toast",
+          "s": 5660,
+          "e": 6180
+        },
+        {
+          "t": "Ding!",
+          "k": "ding",
+          "br": true,
+          "s": 6580,
+          "e": 6960
+        },
+        {
+          "t": "On",
+          "k": "on",
+          "s": 7370,
+          "e": 7610
+        },
+        {
+          "t": "Two,",
+          "k": "two",
+          "s": 7610,
+          "e": 7960
+        },
+        {
+          "t": "somebody",
+          "k": "somebody",
+          "s": 7960,
+          "e": 8440
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 8440,
+          "e": 8600
+        },
+        {
+          "t": "playing",
+          "k": "playing",
+          "s": 8600,
+          "e": 8940
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 8940,
+          "e": 8980
+        },
+        {
+          "t": "trumpet.",
+          "k": "trumpet",
+          "s": 8980,
+          "e": 9560
+        },
+        {
+          "t": "Ding!",
+          "k": "ding",
+          "br": true,
+          "s": 9930,
+          "e": 10350
+        },
+        {
+          "t": "On",
+          "k": "on",
+          "s": 11290,
+          "e": 11470
+        },
+        {
+          "t": "Three,",
+          "k": "three",
+          "s": 11470,
+          "e": 11940
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 12260,
+          "e": 12340
+        },
+        {
+          "t": "man",
+          "k": "man",
+          "s": 12340,
+          "e": 12700
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 12700,
+          "e": 12860
+        },
+        {
+          "t": "talking",
+          "k": "talking",
+          "s": 12860,
+          "e": 13240
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 13240,
+          "e": 13340
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 13340,
+          "e": 13510
+        },
+        {
+          "t": "plant.",
+          "k": "plant",
+          "s": 13510,
+          "e": 13990
+        },
+        {
+          "t": "Ding!",
+          "k": "ding",
+          "br": true,
+          "s": 14280,
+          "e": 14700
+        },
+        {
+          "t": "On",
+          "k": "on",
+          "s": 15710,
+          "e": 15900
+        },
+        {
+          "t": "Four,",
+          "k": "four",
+          "s": 15900,
+          "e": 16460
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 16810,
+          "e": 16880
+        },
+        {
+          "t": "cat",
+          "k": "cat",
+          "s": 16880,
+          "e": 17250
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 17250,
+          "e": 17500
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 17500,
+          "e": 17590
+        },
+        {
+          "t": "Tuppence,",
+          "k": "tuppence",
+          "s": 17590,
+          "e": 18220
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 18550,
+          "e": 18740
+        },
+        {
+          "t": "Tuppence",
+          "k": "tuppence",
+          "s": 18740,
+          "e": 19220
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 19220,
+          "e": 19470
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 19470,
+          "e": 19540
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 19540,
+          "e": 19630
+        },
+        {
+          "t": "cat.",
+          "k": "cat",
+          "s": 19630,
+          "e": 20090
+        },
+        {
+          "t": "Ding!",
+          "k": "ding",
+          "br": true,
+          "s": 20690,
+          "e": 21180
+        },
+        {
+          "t": "Five",
+          "k": "five",
+          "s": 21580,
+          "e": 22050
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 22050,
+          "e": 22220
+        },
+        {
+          "t": "home.",
+          "k": "home",
+          "s": 22220,
+          "e": 22840
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "image": "art/p03.webp",
+      "layout": "inset-right",
+      "audio": "audio/p03.mp3",
+      "text": "It took a long time, and that was fine. Tuppence was slow. Her legs were stiff, and the ground was hard. She took one step, and then she had a rest.\nThe small bell on her collar went tink.\nOne step. Tink. Rest.",
+      "words": [
+        {
+          "t": "It",
+          "k": "it",
+          "s": 710,
+          "e": 860
+        },
+        {
+          "t": "took",
+          "k": "took",
+          "s": 860,
+          "e": 1070
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1070,
+          "e": 1140
+        },
+        {
+          "t": "long",
+          "k": "long",
+          "s": 1140,
+          "e": 1420
+        },
+        {
+          "t": "time,",
+          "k": "time",
+          "s": 1420,
+          "e": 1840
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 2090,
+          "e": 2260
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 2260,
+          "e": 2380
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2380,
+          "e": 2580
+        },
+        {
+          "t": "fine.",
+          "k": "fine",
+          "s": 2580,
+          "e": 3050
+        },
+        {
+          "t": "Tuppence",
+          "k": "tuppence",
+          "s": 3670,
+          "e": 4100
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 4100,
+          "e": 4220
+        },
+        {
+          "t": "slow.",
+          "k": "slow",
+          "s": 4220,
+          "e": 4720
+        },
+        {
+          "t": "Her",
+          "k": "her",
+          "s": 5340,
+          "e": 5440
+        },
+        {
+          "t": "legs",
+          "k": "legs",
+          "s": 5440,
+          "e": 5760
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 5760,
+          "e": 5840
+        },
+        {
+          "t": "stiff,",
+          "k": "stiff",
+          "s": 5840,
+          "e": 6500
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 6500,
+          "e": 6640
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6640,
+          "e": 6710
+        },
+        {
+          "t": "ground",
+          "k": "ground",
+          "s": 6710,
+          "e": 7020
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 7020,
+          "e": 7160
+        },
+        {
+          "t": "hard.",
+          "k": "hard",
+          "s": 7160,
+          "e": 7580
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 8270,
+          "e": 8450
+        },
+        {
+          "t": "took",
+          "k": "took",
+          "s": 8450,
+          "e": 8680
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 8680,
+          "e": 8890
+        },
+        {
+          "t": "step,",
+          "k": "step",
+          "s": 8890,
+          "e": 9280
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 9560,
+          "e": 9700
+        },
+        {
+          "t": "then",
+          "k": "then",
+          "s": 9700,
+          "e": 9820
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 9820,
+          "e": 9960
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 9960,
+          "e": 10110
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 10110,
+          "e": 10180
+        },
+        {
+          "t": "rest.",
+          "k": "rest",
+          "s": 10180,
+          "e": 10710
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "br": true,
+          "s": 11560,
+          "e": 11680
+        },
+        {
+          "t": "small",
+          "k": "small",
+          "s": 11680,
+          "e": 12090
+        },
+        {
+          "t": "bell",
+          "k": "bell",
+          "s": 12090,
+          "e": 12400
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 12400,
+          "e": 12530
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 12530,
+          "e": 12670
+        },
+        {
+          "t": "collar",
+          "k": "collar",
+          "s": 12670,
+          "e": 13000
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 13000,
+          "e": 13250
+        },
+        {
+          "t": "tink.",
+          "k": "tink",
+          "s": 13250,
+          "e": 13640
+        },
+        {
+          "t": "One",
+          "k": "one",
+          "br": true,
+          "s": 14490,
+          "e": 14700
+        },
+        {
+          "t": "step.",
+          "k": "step",
+          "s": 14700,
+          "e": 15120
+        },
+        {
+          "t": "Tink.",
+          "k": "tink",
+          "s": 15690,
+          "e": 16110
+        },
+        {
+          "t": "Rest.",
+          "k": "rest",
+          "s": 16630,
+          "e": 17140
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "image": "art/p04.webp",
+      "layout": "right",
+      "audio": "audio/p04.mp3",
+      "text": "On Tuesday, they came home from the park. One. Two. Three. Four. Five.\nJuno stopped, with her finger in the air.\nThere was one more button. It was round and fat. It had not been there on Monday.",
+      "words": [
+        {
+          "t": "On",
+          "k": "on",
+          "s": 670,
+          "e": 850
+        },
+        {
+          "t": "Tuesday,",
+          "k": "tuesday",
+          "s": 850,
+          "e": 1520
+        },
+        {
+          "t": "they",
+          "k": "they",
+          "s": 1520,
+          "e": 1750
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 1750,
+          "e": 2000
+        },
+        {
+          "t": "home",
+          "k": "home",
+          "s": 2000,
+          "e": 2210
+        },
+        {
+          "t": "from",
+          "k": "from",
+          "s": 2210,
+          "e": 2380
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2380,
+          "e": 2450
+        },
+        {
+          "t": "park.",
+          "k": "park",
+          "s": 2450,
+          "e": 2930
+        },
+        {
+          "t": "One.",
+          "k": "one",
+          "s": 3280,
+          "e": 3680
+        },
+        {
+          "t": "Two.",
+          "k": "two",
+          "s": 4270,
+          "e": 4680
+        },
+        {
+          "t": "Three.",
+          "k": "three",
+          "s": 5000,
+          "e": 5530
+        },
+        {
+          "t": "Four.",
+          "k": "four",
+          "s": 5770,
+          "e": 6340
+        },
+        {
+          "t": "Five.",
+          "k": "five",
+          "s": 6660,
+          "e": 7260
+        },
+        {
+          "t": "Juno",
+          "k": "juno",
+          "br": true,
+          "s": 8490,
+          "e": 8800
+        },
+        {
+          "t": "stopped,",
+          "k": "stopped",
+          "s": 8800,
+          "e": 9400
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 9400,
+          "e": 9550
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 9550,
+          "e": 9670
+        },
+        {
+          "t": "finger",
+          "k": "finger",
+          "s": 9670,
+          "e": 9980
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 9980,
+          "e": 10110
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 10110,
+          "e": 10250
+        },
+        {
+          "t": "air.",
+          "k": "air",
+          "s": 10250,
+          "e": 10570
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "br": true,
+          "s": 11170,
+          "e": 11310
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 11310,
+          "e": 11480
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 11480,
+          "e": 11690
+        },
+        {
+          "t": "more",
+          "k": "more",
+          "s": 11690,
+          "e": 11920
+        },
+        {
+          "t": "button.",
+          "k": "button",
+          "s": 11920,
+          "e": 12380
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 12660,
+          "e": 12830
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 12830,
+          "e": 12970
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 12970,
+          "e": 13460
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 13460,
+          "e": 13580
+        },
+        {
+          "t": "fat.",
+          "k": "fat",
+          "s": 13580,
+          "e": 14020
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 15020,
+          "e": 15150
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 15150,
+          "e": 15280
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 15280,
+          "e": 15490
+        },
+        {
+          "t": "been",
+          "k": "been",
+          "s": 15490,
+          "e": 15690
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 15690,
+          "e": 15910
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 15910,
+          "e": 16030
+        },
+        {
+          "t": "Monday.",
+          "k": "monday",
+          "s": 16030,
+          "e": 16640
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "image": "art/p05.webp",
+      "layout": "inset",
+      "audio": "audio/p05.mp3",
+      "text": "There was no floor six. Above floor five, there was only the roof.\nJuno thought about that. But when there is a next button, you press it.\nIt went in slowly, like a thumb into a cushion.\n\"Six,\" said Juno.",
+      "words": [
+        {
+          "t": "There",
+          "k": "there",
+          "s": 320,
+          "e": 500
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 500,
+          "e": 730
+        },
+        {
+          "t": "no",
+          "k": "no",
+          "s": 730,
+          "e": 910
+        },
+        {
+          "t": "floor",
+          "k": "floor",
+          "s": 910,
+          "e": 1180
+        },
+        {
+          "t": "six.",
+          "k": "six",
+          "s": 1180,
+          "e": 1680
+        },
+        {
+          "t": "Above",
+          "k": "above",
+          "s": 1950,
+          "e": 2230
+        },
+        {
+          "t": "floor",
+          "k": "floor",
+          "s": 2230,
+          "e": 2520
+        },
+        {
+          "t": "five,",
+          "k": "five",
+          "s": 2520,
+          "e": 2980
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 3100,
+          "e": 3250
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 3250,
+          "e": 3410
+        },
+        {
+          "t": "only",
+          "k": "only",
+          "s": 3410,
+          "e": 3600
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3600,
+          "e": 3710
+        },
+        {
+          "t": "roof.",
+          "k": "roof",
+          "s": 3710,
+          "e": 4060
+        },
+        {
+          "t": "Juno",
+          "k": "juno",
+          "br": true,
+          "s": 4710,
+          "e": 5040
+        },
+        {
+          "t": "thought",
+          "k": "thought",
+          "s": 5040,
+          "e": 5310
+        },
+        {
+          "t": "about",
+          "k": "about",
+          "s": 5310,
+          "e": 5540
+        },
+        {
+          "t": "that.",
+          "k": "that",
+          "s": 5540,
+          "e": 5910
+        },
+        {
+          "t": "But",
+          "k": "but",
+          "s": 6420,
+          "e": 6540
+        },
+        {
+          "t": "when",
+          "k": "when",
+          "s": 6540,
+          "e": 6700
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 6700,
+          "e": 6850
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 6850,
+          "e": 6970
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 6970,
+          "e": 7010
+        },
+        {
+          "t": "next",
+          "k": "next",
+          "s": 7010,
+          "e": 7350
+        },
+        {
+          "t": "button,",
+          "k": "button",
+          "s": 7350,
+          "e": 7780
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 8090,
+          "e": 8180
+        },
+        {
+          "t": "press",
+          "k": "press",
+          "s": 8180,
+          "e": 8480
+        },
+        {
+          "t": "it.",
+          "k": "it",
+          "s": 8480,
+          "e": 8720
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "br": true,
+          "s": 9190,
+          "e": 9330
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 9330,
+          "e": 9580
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 9580,
+          "e": 9720
+        },
+        {
+          "t": "slowly,",
+          "k": "slowly",
+          "s": 9720,
+          "e": 10330
+        },
+        {
+          "t": "like",
+          "k": "like",
+          "s": 10460,
+          "e": 10640
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 10640,
+          "e": 10680
+        },
+        {
+          "t": "thumb",
+          "k": "thumb",
+          "s": 10680,
+          "e": 10980
+        },
+        {
+          "t": "into",
+          "k": "into",
+          "s": 10980,
+          "e": 11200
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 11200,
+          "e": 11250
+        },
+        {
+          "t": "cushion.",
+          "k": "cushion",
+          "s": 11250,
+          "e": 11800
+        },
+        {
+          "t": "\"Six,\"",
+          "k": "six",
+          "br": true,
+          "s": 12700,
+          "e": 13260
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 13510,
+          "e": 13730
+        },
+        {
+          "t": "Juno.",
+          "k": "juno",
+          "s": 13730,
+          "e": 14160
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "image": "art/p06.webp",
+      "layout": "left",
+      "audio": "audio/p06.mp3",
+      "text": "Ding! Toast.\nDing! Trumpet.\nDing! Plant.\nDing! Cat.\nDing! Home. Nobody got out.\nThe doors shut, and the lift went up. It stopped. This time, it did not go ding.",
+      "words": [
+        {
+          "t": "Ding!",
+          "k": "ding",
+          "s": 0,
+          "e": 330
+        },
+        {
+          "t": "Toast.",
+          "k": "toast",
+          "s": 620,
+          "e": 1070
+        },
+        {
+          "t": "Ding!",
+          "k": "ding",
+          "br": true,
+          "s": 1310,
+          "e": 1650
+        },
+        {
+          "t": "Trumpet.",
+          "k": "trumpet",
+          "s": 1650,
+          "e": 2190
+        },
+        {
+          "t": "Ding!",
+          "k": "ding",
+          "br": true,
+          "s": 2440,
+          "e": 2790
+        },
+        {
+          "t": "Plant.",
+          "k": "plant",
+          "s": 3050,
+          "e": 3530
+        },
+        {
+          "t": "Ding!",
+          "k": "ding",
+          "br": true,
+          "s": 3800,
+          "e": 4180
+        },
+        {
+          "t": "Cat.",
+          "k": "cat",
+          "s": 4410,
+          "e": 4790
+        },
+        {
+          "t": "Ding!",
+          "k": "ding",
+          "br": true,
+          "s": 5020,
+          "e": 5350
+        },
+        {
+          "t": "Home.",
+          "k": "home",
+          "s": 5560,
+          "e": 5900
+        },
+        {
+          "t": "Nobody",
+          "k": "nobody",
+          "s": 6360,
+          "e": 6760
+        },
+        {
+          "t": "got",
+          "k": "got",
+          "s": 6760,
+          "e": 6970
+        },
+        {
+          "t": "out.",
+          "k": "out",
+          "s": 6970,
+          "e": 7300
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "br": true,
+          "s": 7580,
+          "e": 7710
+        },
+        {
+          "t": "doors",
+          "k": "doors",
+          "s": 7710,
+          "e": 8020
+        },
+        {
+          "t": "shut,",
+          "k": "shut",
+          "s": 8020,
+          "e": 8470
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 8670,
+          "e": 8850
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8850,
+          "e": 8910
+        },
+        {
+          "t": "lift",
+          "k": "lift",
+          "s": 8910,
+          "e": 9340
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 9340,
+          "e": 9660
+        },
+        {
+          "t": "up.",
+          "k": "up",
+          "s": 9660,
+          "e": 9980
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 10300,
+          "e": 10450
+        },
+        {
+          "t": "stopped.",
+          "k": "stopped",
+          "s": 10450,
+          "e": 11020
+        },
+        {
+          "t": "This",
+          "k": "this",
+          "s": 11250,
+          "e": 11480
+        },
+        {
+          "t": "time,",
+          "k": "time",
+          "s": 11480,
+          "e": 11740
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 11740,
+          "e": 11840
+        },
+        {
+          "t": "did",
+          "k": "did",
+          "s": 11840,
+          "e": 11980
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 11980,
+          "e": 12180
+        },
+        {
+          "t": "go",
+          "k": "go",
+          "s": 12180,
+          "e": 12340
+        },
+        {
+          "t": "ding.",
+          "k": "ding",
+          "s": 12340,
+          "e": 12840
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "image": "art/p07.webp",
+      "layout": "right",
+      "audio": "audio/p07.mp3",
+      "text": "The doors opened. Everything was soft. The hills were soft. The trees were soft, and they leaned on each other.\nJuno put one foot out. The ground sank under her shoe, and came slowly up again. It did not make a sound.",
+      "words": [
+        {
+          "t": "The",
+          "k": "the",
+          "s": 520,
+          "e": 640
+        },
+        {
+          "t": "doors",
+          "k": "doors",
+          "s": 640,
+          "e": 1010
+        },
+        {
+          "t": "opened.",
+          "k": "opened",
+          "s": 1010,
+          "e": 1530
+        },
+        {
+          "t": "Everything",
+          "k": "everything",
+          "s": 1950,
+          "e": 2390
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2390,
+          "e": 2500
+        },
+        {
+          "t": "soft.",
+          "k": "soft",
+          "s": 2500,
+          "e": 3040
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 3180,
+          "e": 3310
+        },
+        {
+          "t": "hills",
+          "k": "hills",
+          "s": 3310,
+          "e": 3710
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 3710,
+          "e": 3770
+        },
+        {
+          "t": "soft.",
+          "k": "soft",
+          "s": 3770,
+          "e": 4290
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 4460,
+          "e": 4560
+        },
+        {
+          "t": "trees",
+          "k": "trees",
+          "s": 4560,
+          "e": 5000
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 5000,
+          "e": 5060
+        },
+        {
+          "t": "soft,",
+          "k": "soft",
+          "s": 5060,
+          "e": 5660
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 5660,
+          "e": 5810
+        },
+        {
+          "t": "they",
+          "k": "they",
+          "s": 5810,
+          "e": 5910
+        },
+        {
+          "t": "leaned",
+          "k": "leaned",
+          "s": 5910,
+          "e": 6250
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 6250,
+          "e": 6350
+        },
+        {
+          "t": "each",
+          "k": "each",
+          "s": 6350,
+          "e": 6550
+        },
+        {
+          "t": "other.",
+          "k": "other",
+          "s": 6550,
+          "e": 6920
+        },
+        {
+          "t": "Juno",
+          "k": "juno",
+          "br": true,
+          "s": 7390,
+          "e": 7720
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 7720,
+          "e": 7900
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 7900,
+          "e": 8230
+        },
+        {
+          "t": "foot",
+          "k": "foot",
+          "s": 8230,
+          "e": 8490
+        },
+        {
+          "t": "out.",
+          "k": "out",
+          "s": 8490,
+          "e": 8860
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 9570,
+          "e": 9680
+        },
+        {
+          "t": "ground",
+          "k": "ground",
+          "s": 9680,
+          "e": 10080
+        },
+        {
+          "t": "sank",
+          "k": "sank",
+          "s": 10080,
+          "e": 10520
+        },
+        {
+          "t": "under",
+          "k": "under",
+          "s": 10520,
+          "e": 10730
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 10730,
+          "e": 10850
+        },
+        {
+          "t": "shoe,",
+          "k": "shoe",
+          "s": 10850,
+          "e": 11260
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 11560,
+          "e": 11710
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 11710,
+          "e": 11940
+        },
+        {
+          "t": "slowly",
+          "k": "slowly",
+          "s": 11940,
+          "e": 12430
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 12430,
+          "e": 12570
+        },
+        {
+          "t": "again.",
+          "k": "again",
+          "s": 12570,
+          "e": 12980
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 13510,
+          "e": 13590
+        },
+        {
+          "t": "did",
+          "k": "did",
+          "s": 13590,
+          "e": 13750
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 13750,
+          "e": 14010
+        },
+        {
+          "t": "make",
+          "k": "make",
+          "s": 14010,
+          "e": 14240
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 14240,
+          "e": 14270
+        },
+        {
+          "t": "sound.",
+          "k": "sound",
+          "s": 14270,
+          "e": 14760
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "image": "art/p08.webp",
+      "layout": "inset-right",
+      "audio": "audio/p08.mp3",
+      "text": "Tuppence put out one paw. She took one step.\nShe did not have a rest. She took another step, and that one was a bounce.",
+      "words": [
+        {
+          "t": "Tuppence",
+          "k": "tuppence",
+          "s": 0,
+          "e": 450
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 450,
+          "e": 660
+        },
+        {
+          "t": "out",
+          "k": "out",
+          "s": 660,
+          "e": 930
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 930,
+          "e": 1220
+        },
+        {
+          "t": "paw.",
+          "k": "paw",
+          "s": 1220,
+          "e": 1620
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 1820,
+          "e": 1960
+        },
+        {
+          "t": "took",
+          "k": "took",
+          "s": 1960,
+          "e": 2190
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 2190,
+          "e": 2410
+        },
+        {
+          "t": "step.",
+          "k": "step",
+          "s": 2410,
+          "e": 2910
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "br": true,
+          "s": 2910,
+          "e": 3070
+        },
+        {
+          "t": "did",
+          "k": "did",
+          "s": 3070,
+          "e": 3230
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 3230,
+          "e": 3490
+        },
+        {
+          "t": "have",
+          "k": "have",
+          "s": 3490,
+          "e": 3680
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3680,
+          "e": 3750
+        },
+        {
+          "t": "rest.",
+          "k": "rest",
+          "s": 3750,
+          "e": 4220
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 4320,
+          "e": 4500
+        },
+        {
+          "t": "took",
+          "k": "took",
+          "s": 4500,
+          "e": 4670
+        },
+        {
+          "t": "another",
+          "k": "another",
+          "s": 4670,
+          "e": 4950
+        },
+        {
+          "t": "step,",
+          "k": "step",
+          "s": 4950,
+          "e": 5330
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 5530,
+          "e": 5740
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 5740,
+          "e": 5960
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 5960,
+          "e": 6150
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 6150,
+          "e": 6360
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 6360,
+          "e": 6410
+        },
+        {
+          "t": "bounce.",
+          "k": "bounce",
+          "s": 6410,
+          "e": 6910
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "image": "art/p09.webp",
+      "layout": "corner-left",
+      "audio": "audio/p09.mp3",
+      "text": "Then Tuppence ran! She had not run since Juno was three.\nWhen she went up, her ears went down. When she came down, her ears went up.\nTink! Tink! Tink!",
+      "words": [
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 0,
+          "e": 400
+        },
+        {
+          "t": "Tuppence",
+          "k": "tuppence",
+          "s": 400,
+          "e": 870
+        },
+        {
+          "t": "ran!",
+          "k": "ran",
+          "s": 870,
+          "e": 1170
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 1860,
+          "e": 2080
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 2080,
+          "e": 2250
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 2250,
+          "e": 2470
+        },
+        {
+          "t": "run",
+          "k": "run",
+          "s": 2470,
+          "e": 2750
+        },
+        {
+          "t": "since",
+          "k": "since",
+          "s": 2750,
+          "e": 3040
+        },
+        {
+          "t": "Juno",
+          "k": "juno",
+          "s": 3040,
+          "e": 3380
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 3380,
+          "e": 3560
+        },
+        {
+          "t": "three.",
+          "k": "three",
+          "s": 3560,
+          "e": 3980
+        },
+        {
+          "t": "When",
+          "k": "when",
+          "br": true,
+          "s": 4730,
+          "e": 4890
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 4890,
+          "e": 5070
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 5070,
+          "e": 5300
+        },
+        {
+          "t": "up,",
+          "k": "up",
+          "s": 5300,
+          "e": 5670
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 5670,
+          "e": 5740
+        },
+        {
+          "t": "ears",
+          "k": "ears",
+          "s": 5740,
+          "e": 6090
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 6090,
+          "e": 6300
+        },
+        {
+          "t": "down.",
+          "k": "down",
+          "s": 6300,
+          "e": 6700
+        },
+        {
+          "t": "When",
+          "k": "when",
+          "s": 7230,
+          "e": 7370
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 7370,
+          "e": 7510
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 7510,
+          "e": 7750
+        },
+        {
+          "t": "down,",
+          "k": "down",
+          "s": 7750,
+          "e": 8100
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 8100,
+          "e": 8250
+        },
+        {
+          "t": "ears",
+          "k": "ears",
+          "s": 8250,
+          "e": 8570
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 8570,
+          "e": 8790
+        },
+        {
+          "t": "up.",
+          "k": "up",
+          "s": 8790,
+          "e": 9020
+        },
+        {
+          "t": "Tink!",
+          "k": "tink",
+          "br": true,
+          "s": 9240,
+          "e": 9650
+        },
+        {
+          "t": "Tink!",
+          "k": "tink",
+          "s": 9650,
+          "e": 10170
+        },
+        {
+          "t": "Tink!",
+          "k": "tink",
+          "s": 10170,
+          "e": 10720
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "image": "art/p10.webp",
+      "layout": "left",
+      "audio": "audio/p10.mp3",
+      "text": "\"Excuse me,\" said one of the hills.\nIt was not a hill. It was somebody very big and very round. \"My name is Hush,\" he whispered. \"What is that?\"\n\"That is Tuppence,\" said Juno. \"She is a dog.\"\n\"Not the dog,\" said Hush. \"The little pointed noise.\"",
+      "words": [
+        {
+          "t": "\"Excuse",
+          "k": "excuse",
+          "s": 160,
+          "e": 690
+        },
+        {
+          "t": "me,\"",
+          "k": "me",
+          "s": 690,
+          "e": 980
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 1110,
+          "e": 1320
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 1320,
+          "e": 1470
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 1470,
+          "e": 1550
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1550,
+          "e": 1630
+        },
+        {
+          "t": "hills.",
+          "k": "hills",
+          "s": 1630,
+          "e": 2160
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "br": true,
+          "s": 2450,
+          "e": 2620
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2620,
+          "e": 2750
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 2750,
+          "e": 3090
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3090,
+          "e": 3140
+        },
+        {
+          "t": "hill.",
+          "k": "hill",
+          "s": 3140,
+          "e": 3500
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 3840,
+          "e": 3960
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 3960,
+          "e": 4060
+        },
+        {
+          "t": "somebody",
+          "k": "somebody",
+          "s": 4060,
+          "e": 4510
+        },
+        {
+          "t": "very",
+          "k": "very",
+          "s": 4510,
+          "e": 4910
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 4910,
+          "e": 5280
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 5280,
+          "e": 5580
+        },
+        {
+          "t": "very",
+          "k": "very",
+          "s": 5580,
+          "e": 5880
+        },
+        {
+          "t": "round.",
+          "k": "round",
+          "s": 5880,
+          "e": 6430
+        },
+        {
+          "t": "\"My",
+          "k": "my",
+          "s": 7300,
+          "e": 7460
+        },
+        {
+          "t": "name",
+          "k": "name",
+          "s": 7460,
+          "e": 7700
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 7700,
+          "e": 7850
+        },
+        {
+          "t": "Hush,\"",
+          "k": "hush",
+          "s": 7850,
+          "e": 8360
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 8540,
+          "e": 8640
+        },
+        {
+          "t": "whispered.",
+          "k": "whispered",
+          "s": 8640,
+          "e": 9110
+        },
+        {
+          "t": "\"What",
+          "k": "what",
+          "s": 9450,
+          "e": 9650
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 9650,
+          "e": 9810
+        },
+        {
+          "t": "that?\"",
+          "k": "that",
+          "s": 9810,
+          "e": 10260
+        },
+        {
+          "t": "\"That",
+          "k": "that",
+          "br": true,
+          "s": 11580,
+          "e": 11820
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 11820,
+          "e": 11970
+        },
+        {
+          "t": "Tuppence,\"",
+          "k": "tuppence",
+          "s": 11970,
+          "e": 12380
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 12380,
+          "e": 12620
+        },
+        {
+          "t": "Juno.",
+          "k": "juno",
+          "s": 12980,
+          "e": 13430
+        },
+        {
+          "t": "\"She",
+          "k": "she",
+          "s": 14420,
+          "e": 14640
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 14640,
+          "e": 14750
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 14750,
+          "e": 14800
+        },
+        {
+          "t": "dog.\"",
+          "k": "dog",
+          "s": 14800,
+          "e": 15200
+        },
+        {
+          "t": "\"Not",
+          "k": "not",
+          "br": true,
+          "s": 16300,
+          "e": 16540
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 16540,
+          "e": 16660
+        },
+        {
+          "t": "dog,\"",
+          "k": "dog",
+          "s": 16660,
+          "e": 17180
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 17180,
+          "e": 17390
+        },
+        {
+          "t": "Hush.",
+          "k": "hush",
+          "s": 17390,
+          "e": 17780
+        },
+        {
+          "t": "\"The",
+          "k": "the",
+          "s": 18010,
+          "e": 18120
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 18120,
+          "e": 18380
+        },
+        {
+          "t": "pointed",
+          "k": "pointed",
+          "s": 18380,
+          "e": 18780
+        },
+        {
+          "t": "noise.\"",
+          "k": "noise",
+          "s": 18780,
+          "e": 19330
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "image": "art/p11.webp",
+      "layout": "right",
+      "audio": "audio/p11.mp3",
+      "text": "Hush clapped his big soft hands. Nothing. He stamped his big soft foot. Nothing. On floor six, nothing had ever gone tink.\n\"Again, please,\" said Hush. He shut his eyes to listen.\nTink.",
+      "words": [
+        {
+          "t": "Hush",
+          "k": "hush",
+          "s": 350,
+          "e": 630
+        },
+        {
+          "t": "clapped",
+          "k": "clapped",
+          "s": 630,
+          "e": 930
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 930,
+          "e": 1120
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 1120,
+          "e": 1320
+        },
+        {
+          "t": "soft",
+          "k": "soft",
+          "s": 1320,
+          "e": 1590
+        },
+        {
+          "t": "hands.",
+          "k": "hands",
+          "s": 1590,
+          "e": 2070
+        },
+        {
+          "t": "Nothing.",
+          "k": "nothing",
+          "s": 2760,
+          "e": 3300
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 4000,
+          "e": 4160
+        },
+        {
+          "t": "stamped",
+          "k": "stamped",
+          "s": 4160,
+          "e": 4560
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 4560,
+          "e": 4740
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 4740,
+          "e": 4920
+        },
+        {
+          "t": "soft",
+          "k": "soft",
+          "s": 4920,
+          "e": 5230
+        },
+        {
+          "t": "foot.",
+          "k": "foot",
+          "s": 5230,
+          "e": 5570
+        },
+        {
+          "t": "Nothing.",
+          "k": "nothing",
+          "s": 6000,
+          "e": 6520
+        },
+        {
+          "t": "On",
+          "k": "on",
+          "s": 7700,
+          "e": 7840
+        },
+        {
+          "t": "floor",
+          "k": "floor",
+          "s": 7840,
+          "e": 8130
+        },
+        {
+          "t": "six,",
+          "k": "six",
+          "s": 8130,
+          "e": 8620
+        },
+        {
+          "t": "nothing",
+          "k": "nothing",
+          "s": 8840,
+          "e": 9250
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 9250,
+          "e": 9410
+        },
+        {
+          "t": "ever",
+          "k": "ever",
+          "s": 9410,
+          "e": 9650
+        },
+        {
+          "t": "gone",
+          "k": "gone",
+          "s": 9650,
+          "e": 9880
+        },
+        {
+          "t": "tink.",
+          "k": "tink",
+          "s": 9880,
+          "e": 10270
+        },
+        {
+          "t": "\"Again,",
+          "k": "again",
+          "br": true,
+          "s": 11460,
+          "e": 11810
+        },
+        {
+          "t": "please,\"",
+          "k": "please",
+          "s": 11810,
+          "e": 12290
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 12640,
+          "e": 12890
+        },
+        {
+          "t": "Hush.",
+          "k": "hush",
+          "s": 12890,
+          "e": 13280
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 13740,
+          "e": 13880
+        },
+        {
+          "t": "shut",
+          "k": "shut",
+          "s": 13880,
+          "e": 14140
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 14140,
+          "e": 14280
+        },
+        {
+          "t": "eyes",
+          "k": "eyes",
+          "s": 14280,
+          "e": 14560
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 14560,
+          "e": 14680
+        },
+        {
+          "t": "listen.",
+          "k": "listen",
+          "s": 14680,
+          "e": 15120
+        },
+        {
+          "t": "Tink.",
+          "k": "tink",
+          "br": true,
+          "s": 16000,
+          "e": 16470
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "image": "art/p12.webp",
+      "layout": "inset-right",
+      "audio": "audio/p12.mp3",
+      "text": "Behind them, the doors shut, and the lift went away.\n\"It always comes back,\" said Juno.\nThey counted it down. Five. Four. Three. Two. One. They counted it up again. One. Two. Three. Four. Five. Six.\nAnd there it was.",
+      "words": [
+        {
+          "t": "Behind",
+          "k": "behind",
+          "s": 700,
+          "e": 1190
+        },
+        {
+          "t": "them,",
+          "k": "them",
+          "s": 1190,
+          "e": 1470
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1470,
+          "e": 1770
+        },
+        {
+          "t": "doors",
+          "k": "doors",
+          "s": 1770,
+          "e": 2040
+        },
+        {
+          "t": "shut,",
+          "k": "shut",
+          "s": 2040,
+          "e": 2500
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 2690,
+          "e": 2880
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2880,
+          "e": 2940
+        },
+        {
+          "t": "lift",
+          "k": "lift",
+          "s": 2940,
+          "e": 3220
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 3220,
+          "e": 3410
+        },
+        {
+          "t": "away.",
+          "k": "away",
+          "s": 3410,
+          "e": 3780
+        },
+        {
+          "t": "\"It",
+          "k": "it",
+          "br": true,
+          "s": 6000,
+          "e": 6110
+        },
+        {
+          "t": "always",
+          "k": "always",
+          "s": 6110,
+          "e": 6520
+        },
+        {
+          "t": "comes",
+          "k": "comes",
+          "s": 6520,
+          "e": 6800
+        },
+        {
+          "t": "back,\"",
+          "k": "back",
+          "s": 6800,
+          "e": 7170
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 7390,
+          "e": 7640
+        },
+        {
+          "t": "Juno.",
+          "k": "juno",
+          "s": 7640,
+          "e": 8070
+        },
+        {
+          "t": "They",
+          "k": "they",
+          "br": true,
+          "s": 8070,
+          "e": 8350
+        },
+        {
+          "t": "counted",
+          "k": "counted",
+          "s": 8350,
+          "e": 8700
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 8700,
+          "e": 8820
+        },
+        {
+          "t": "down.",
+          "k": "down",
+          "s": 8820,
+          "e": 9250
+        },
+        {
+          "t": "Five.",
+          "k": "five",
+          "s": 9530,
+          "e": 10060
+        },
+        {
+          "t": "Four.",
+          "k": "four",
+          "s": 10440,
+          "e": 10950
+        },
+        {
+          "t": "Three.",
+          "k": "three",
+          "s": 11230,
+          "e": 11710
+        },
+        {
+          "t": "Two.",
+          "k": "two",
+          "s": 12020,
+          "e": 12400
+        },
+        {
+          "t": "One.",
+          "k": "one",
+          "s": 13080,
+          "e": 13540
+        },
+        {
+          "t": "They",
+          "k": "they",
+          "s": 14250,
+          "e": 14380
+        },
+        {
+          "t": "counted",
+          "k": "counted",
+          "s": 14380,
+          "e": 14740
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 14740,
+          "e": 14850
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 14850,
+          "e": 14960
+        },
+        {
+          "t": "again.",
+          "k": "again",
+          "s": 14960,
+          "e": 15360
+        },
+        {
+          "t": "One.",
+          "k": "one",
+          "s": 15620,
+          "e": 16010
+        },
+        {
+          "t": "Two.",
+          "k": "two",
+          "s": 17080,
+          "e": 17470
+        },
+        {
+          "t": "Three.",
+          "k": "three",
+          "s": 18240,
+          "e": 18760
+        },
+        {
+          "t": "Four.",
+          "k": "four",
+          "s": 19320,
+          "e": 19810
+        },
+        {
+          "t": "Five.",
+          "k": "five",
+          "s": 20890,
+          "e": 21430
+        },
+        {
+          "t": "Six.",
+          "k": "six",
+          "s": 22770,
+          "e": 23440
+        },
+        {
+          "t": "And",
+          "k": "and",
+          "br": true,
+          "s": 25290,
+          "e": 25450
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 25450,
+          "e": 25630
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 25630,
+          "e": 25700
+        },
+        {
+          "t": "was.",
+          "k": "was",
+          "s": 25700,
+          "e": 26210
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "image": "art/p13.webp",
+      "layout": "left",
+      "audio": "audio/p13.mp3",
+      "text": "It was time to go home. Tuppence looked at the lift. It had a hard floor. She sat down and would not get in.\nHush looked at her stiff old legs. He pulled up a piece of hill, as big as a pillow, and put it in the corner of the lift.\n\"It grows back,\" he said.",
+      "words": [
+        {
+          "t": "It",
+          "k": "it",
+          "s": 0,
+          "e": 170
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 170,
+          "e": 330
+        },
+        {
+          "t": "time",
+          "k": "time",
+          "s": 330,
+          "e": 560
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 560,
+          "e": 650
+        },
+        {
+          "t": "go",
+          "k": "go",
+          "s": 650,
+          "e": 820
+        },
+        {
+          "t": "home.",
+          "k": "home",
+          "s": 820,
+          "e": 1260
+        },
+        {
+          "t": "Tuppence",
+          "k": "tuppence",
+          "s": 1460,
+          "e": 1890
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 1890,
+          "e": 2130
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 2130,
+          "e": 2210
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2210,
+          "e": 2290
+        },
+        {
+          "t": "lift.",
+          "k": "lift",
+          "s": 2290,
+          "e": 2750
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 3100,
+          "e": 3260
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 3260,
+          "e": 3380
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3380,
+          "e": 3430
+        },
+        {
+          "t": "hard",
+          "k": "hard",
+          "s": 3430,
+          "e": 3740
+        },
+        {
+          "t": "floor.",
+          "k": "floor",
+          "s": 3740,
+          "e": 4180
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 4540,
+          "e": 4730
+        },
+        {
+          "t": "sat",
+          "k": "sat",
+          "s": 4730,
+          "e": 4950
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 4950,
+          "e": 5320
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 5440,
+          "e": 5560
+        },
+        {
+          "t": "would",
+          "k": "would",
+          "s": 5560,
+          "e": 5680
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 5680,
+          "e": 5870
+        },
+        {
+          "t": "get",
+          "k": "get",
+          "s": 5870,
+          "e": 6090
+        },
+        {
+          "t": "in.",
+          "k": "in",
+          "s": 6090,
+          "e": 6390
+        },
+        {
+          "t": "Hush",
+          "k": "hush",
+          "br": true,
+          "s": 7260,
+          "e": 7540
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 7540,
+          "e": 7780
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 7780,
+          "e": 7880
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 7880,
+          "e": 7970
+        },
+        {
+          "t": "stiff",
+          "k": "stiff",
+          "s": 7970,
+          "e": 8340
+        },
+        {
+          "t": "old",
+          "k": "old",
+          "s": 8340,
+          "e": 8510
+        },
+        {
+          "t": "legs.",
+          "k": "legs",
+          "s": 8510,
+          "e": 9020
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 9120,
+          "e": 9280
+        },
+        {
+          "t": "pulled",
+          "k": "pulled",
+          "s": 9280,
+          "e": 9570
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 9570,
+          "e": 9700
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 9700,
+          "e": 9750
+        },
+        {
+          "t": "piece",
+          "k": "piece",
+          "s": 9750,
+          "e": 10010
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 10010,
+          "e": 10100
+        },
+        {
+          "t": "hill,",
+          "k": "hill",
+          "s": 10100,
+          "e": 10440
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 10720,
+          "e": 10850
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 10850,
+          "e": 11050
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 11050,
+          "e": 11160
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 11160,
+          "e": 11220
+        },
+        {
+          "t": "pillow,",
+          "k": "pillow",
+          "s": 11220,
+          "e": 11640
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 11890,
+          "e": 12030
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 12030,
+          "e": 12210
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 12210,
+          "e": 12320
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 12320,
+          "e": 12410
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 12410,
+          "e": 12490
+        },
+        {
+          "t": "corner",
+          "k": "corner",
+          "s": 12490,
+          "e": 12850
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 12850,
+          "e": 12950
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 12950,
+          "e": 13040
+        },
+        {
+          "t": "lift.",
+          "k": "lift",
+          "s": 13040,
+          "e": 13490
+        },
+        {
+          "t": "\"It",
+          "k": "it",
+          "br": true,
+          "s": 14590,
+          "e": 14770
+        },
+        {
+          "t": "grows",
+          "k": "grows",
+          "s": 14770,
+          "e": 15080
+        },
+        {
+          "t": "back,\"",
+          "k": "back",
+          "s": 15080,
+          "e": 15530
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 15760,
+          "e": 15900
+        },
+        {
+          "t": "said.",
+          "k": "said",
+          "s": 15900,
+          "e": 16270
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "image": "art/p14.webp",
+      "layout": "right",
+      "audio": "audio/p14.mp3",
+      "text": "Juno took the bell off Tuppence's collar. \"This is for you,\" she said. \"You do it like this.\"\nTink.\nHush held the bell in both hands. He was so happy that he did not say anything at all.",
+      "words": [
+        {
+          "t": "Juno",
+          "k": "juno",
+          "s": 0,
+          "e": 350
+        },
+        {
+          "t": "took",
+          "k": "took",
+          "s": 350,
+          "e": 540
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 540,
+          "e": 650
+        },
+        {
+          "t": "bell",
+          "k": "bell",
+          "s": 650,
+          "e": 900
+        },
+        {
+          "t": "off",
+          "k": "off",
+          "s": 900,
+          "e": 1010
+        },
+        {
+          "t": "Tuppence's",
+          "k": "tuppence's",
+          "s": 1010,
+          "e": 1550
+        },
+        {
+          "t": "collar.",
+          "k": "collar",
+          "s": 1550,
+          "e": 1960
+        },
+        {
+          "t": "\"This",
+          "k": "this",
+          "s": 2270,
+          "e": 2460
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 2460,
+          "e": 2590
+        },
+        {
+          "t": "for",
+          "k": "for",
+          "s": 2590,
+          "e": 2690
+        },
+        {
+          "t": "you,\"",
+          "k": "you",
+          "s": 2690,
+          "e": 3120
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 3120,
+          "e": 3300
+        },
+        {
+          "t": "said.",
+          "k": "said",
+          "s": 3300,
+          "e": 3670
+        },
+        {
+          "t": "\"You",
+          "k": "you",
+          "s": 3850,
+          "e": 3970
+        },
+        {
+          "t": "do",
+          "k": "do",
+          "s": 3970,
+          "e": 4120
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 4120,
+          "e": 4220
+        },
+        {
+          "t": "like",
+          "k": "like",
+          "s": 4220,
+          "e": 4460
+        },
+        {
+          "t": "this.\"",
+          "k": "this",
+          "s": 4460,
+          "e": 4850
+        },
+        {
+          "t": "Tink.",
+          "k": "tink",
+          "br": true,
+          "s": 5490,
+          "e": 5920
+        },
+        {
+          "t": "Hush",
+          "k": "hush",
+          "br": true,
+          "s": 6350,
+          "e": 6590
+        },
+        {
+          "t": "held",
+          "k": "held",
+          "s": 6590,
+          "e": 6820
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6820,
+          "e": 6910
+        },
+        {
+          "t": "bell",
+          "k": "bell",
+          "s": 6910,
+          "e": 7110
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 7110,
+          "e": 7260
+        },
+        {
+          "t": "both",
+          "k": "both",
+          "s": 7260,
+          "e": 7500
+        },
+        {
+          "t": "hands.",
+          "k": "hands",
+          "s": 7500,
+          "e": 7980
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 8140,
+          "e": 8260
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 8260,
+          "e": 8420
+        },
+        {
+          "t": "so",
+          "k": "so",
+          "s": 8420,
+          "e": 8670
+        },
+        {
+          "t": "happy",
+          "k": "happy",
+          "s": 8670,
+          "e": 9030
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 9030,
+          "e": 9150
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 9150,
+          "e": 9260
+        },
+        {
+          "t": "did",
+          "k": "did",
+          "s": 9260,
+          "e": 9420
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 9420,
+          "e": 9580
+        },
+        {
+          "t": "say",
+          "k": "say",
+          "s": 9580,
+          "e": 9840
+        },
+        {
+          "t": "anything",
+          "k": "anything",
+          "s": 9840,
+          "e": 10260
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 10260,
+          "e": 10430
+        },
+        {
+          "t": "all.",
+          "k": "all",
+          "s": 10430,
+          "e": 10880
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "image": "art/p15.webp",
+      "layout": "inset",
+      "audio": "audio/p15.mp3",
+      "text": "On Wednesday, there were five buttons. Juno pressed them all, in order.\nTuppence lay in her soft corner all the way up, with her paws in the air.",
+      "words": [
+        {
+          "t": "On",
+          "k": "on",
+          "s": 0,
+          "e": 170
+        },
+        {
+          "t": "Wednesday,",
+          "k": "wednesday",
+          "s": 170,
+          "e": 740
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 740,
+          "e": 900
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 900,
+          "e": 1000
+        },
+        {
+          "t": "five",
+          "k": "five",
+          "s": 1000,
+          "e": 1510
+        },
+        {
+          "t": "buttons.",
+          "k": "buttons",
+          "s": 1510,
+          "e": 2120
+        },
+        {
+          "t": "Juno",
+          "k": "juno",
+          "s": 2620,
+          "e": 3020
+        },
+        {
+          "t": "pressed",
+          "k": "pressed",
+          "s": 3020,
+          "e": 3340
+        },
+        {
+          "t": "them",
+          "k": "them",
+          "s": 3340,
+          "e": 3500
+        },
+        {
+          "t": "all,",
+          "k": "all",
+          "s": 3500,
+          "e": 3760
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 3890,
+          "e": 4040
+        },
+        {
+          "t": "order.",
+          "k": "order",
+          "s": 4040,
+          "e": 4460
+        },
+        {
+          "t": "Tuppence",
+          "k": "tuppence",
+          "br": true,
+          "s": 4810,
+          "e": 5250
+        },
+        {
+          "t": "lay",
+          "k": "lay",
+          "s": 5250,
+          "e": 5430
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 5430,
+          "e": 5520
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 5520,
+          "e": 5630
+        },
+        {
+          "t": "soft",
+          "k": "soft",
+          "s": 5630,
+          "e": 6060
+        },
+        {
+          "t": "corner",
+          "k": "corner",
+          "s": 6060,
+          "e": 6410
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 6410,
+          "e": 6710
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6710,
+          "e": 6790
+        },
+        {
+          "t": "way",
+          "k": "way",
+          "s": 6790,
+          "e": 7000
+        },
+        {
+          "t": "up,",
+          "k": "up",
+          "s": 7000,
+          "e": 7440
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 7440,
+          "e": 7550
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 7550,
+          "e": 7650
+        },
+        {
+          "t": "paws",
+          "k": "paws",
+          "s": 7650,
+          "e": 8090
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 8090,
+          "e": 8180
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8180,
+          "e": 8330
+        },
+        {
+          "t": "air.",
+          "k": "air",
+          "s": 8330,
+          "e": 8720
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "image": "art/p16.webp",
+      "layout": "inset-right",
+      "audio": "audio/p16.mp3",
+      "text": "That night, Juno lay in bed and looked at the ceiling. There was no floor six. There was only the roof.\nTink.\n\"Good night, Hush,\" said Juno.",
+      "words": [
+        {
+          "t": "That",
+          "k": "that",
+          "s": 250,
+          "e": 500
+        },
+        {
+          "t": "night,",
+          "k": "night",
+          "s": 500,
+          "e": 1100
+        },
+        {
+          "t": "Juno",
+          "k": "juno",
+          "s": 1100,
+          "e": 1480
+        },
+        {
+          "t": "lay",
+          "k": "lay",
+          "s": 1480,
+          "e": 1670
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 1670,
+          "e": 1820
+        },
+        {
+          "t": "bed",
+          "k": "bed",
+          "s": 1820,
+          "e": 2150
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 2150,
+          "e": 2430
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 2430,
+          "e": 2650
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 2650,
+          "e": 2710
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2710,
+          "e": 2770
+        },
+        {
+          "t": "ceiling.",
+          "k": "ceiling",
+          "s": 2770,
+          "e": 3270
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "s": 3900,
+          "e": 4020
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 4020,
+          "e": 4170
+        },
+        {
+          "t": "no",
+          "k": "no",
+          "s": 4170,
+          "e": 4340
+        },
+        {
+          "t": "floor",
+          "k": "floor",
+          "s": 4340,
+          "e": 4570
+        },
+        {
+          "t": "six.",
+          "k": "six",
+          "s": 4570,
+          "e": 5110
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "s": 5540,
+          "e": 5660
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 5660,
+          "e": 5830
+        },
+        {
+          "t": "only",
+          "k": "only",
+          "s": 5830,
+          "e": 6150
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6150,
+          "e": 6260
+        },
+        {
+          "t": "roof.",
+          "k": "roof",
+          "s": 6260,
+          "e": 6710
+        },
+        {
+          "t": "Tink.",
+          "k": "tink",
+          "br": true,
+          "s": 7570,
+          "e": 8030
+        },
+        {
+          "t": "\"Good",
+          "k": "good",
+          "br": true,
+          "s": 8930,
+          "e": 9070
+        },
+        {
+          "t": "night,",
+          "k": "night",
+          "s": 9070,
+          "e": 9360
+        },
+        {
+          "t": "Hush,\"",
+          "k": "hush",
+          "s": 9360,
+          "e": 9730
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 9880,
+          "e": 10100
+        },
+        {
+          "t": "Juno.",
+          "k": "juno",
+          "s": 10100,
+          "e": 10450
+        }
+      ]
+    }
+  ]
+}

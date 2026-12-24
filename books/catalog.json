@@ -139,6 +139,17 @@
       "series": "Exactly",
       "cover": "books/exactly/cover.webp",
       "book": "books/exactly/book.json"
+    },
+    {
+      "id": "juno-and-the-lift",
+      "title": "Juno and the Lift",
+      "band": "y2",
+      "pageCount": 16,
+      "topic": "Strange and funny",
+      "cloth": "lavender",
+      "series": "Juno and the Lift",
+      "cover": "books/juno-and-the-lift/cover.webp",
+      "book": "books/juno-and-the-lift/book.json"
     }
   ]
 }

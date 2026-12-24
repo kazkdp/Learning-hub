@@ -33,7 +33,7 @@
     "inset",
     "left",
     "right",
-    "centre",
+    "inset-right",
     "corner-left",
     "left",
     "right",
@@ -41,7 +41,7 @@
     "left",
     "right",
     "inset",
-    "sky"
+    "inset-right"
   ],
   "talk": {
     "order": [
