@@ -13,7 +13,7 @@
    - Kas, 15 Dec 2026: only a few words after a puzzle. */
 (function () {
   'use strict';
-  const A = window.PArt, PW = window.PWorlds, SC = window.PScenes;
+  const A = window.PArt, PW = window.PWorlds, SC = window.PScenes, Train = window.PTrain;
   const { WORLDS, KINDS, kindOf } = PW;
   const { STAGES } = window.PStages;
   const TOP = STAGES.length;
@@ -140,6 +140,7 @@
   /* ---------- screens ---------- */
   let screenNow = 'map';
   function screen(name) {
+    Train.layout(name === 'play' && isTrain());
     screenNow = name;
     ['map', 'play', 'card', 'summary'].forEach(s => { $('#' + s).hidden = s !== name; });
     document.body.dataset.screen = name;
@@ -149,6 +150,7 @@
     msgText = text;
     const m = $('#msg');
     m.dataset.kind = kind || 'info';
+    m.classList.toggle('repeat-prompt', screenNow === 'play' && isTrain() && text === PZ.prompt);
     $('#msg-text').textContent = text;
   }
 
@@ -167,6 +169,8 @@
 
   /* ---------- the puzzle screen ---------- */
   let PZ = null, PLAN = null, V = null;
+  const isTrain = () => PZ && PZ.scene.style === 'train';
+  const piece = t => isTrain() ? A.trainPiece(t) : A.svg(t, 'pc');
   function freshV(o) {
     return {
       id: (V ? V.id : 0) + 1, demo: !!o.demo, copy: !!o.copy, locked: !!o.demo, solved: false, revealed: false, lit: false,
@@ -216,6 +220,7 @@
     sc.innerHTML = SC.render(PZ, V);
     $('#answers').innerHTML = answersHTML();
     $('#answers').className = `answers m-${PZ.mech}${V.locked ? ' locked' : ''}`;
+    Train.prepare((PZ.palette || PZ.opts || []).length);
     V.justId = null; V.justBuilt = false;
   }
   function answersHTML() {
@@ -224,12 +229,12 @@
       return PZ.opts.map((o, i) => {
         const m = V.marks['opt' + i] || '';
         const off = V.solved || V.revealed || m === 'gone' ? ' disabled' : '';
-        return `<button type="button" class="opt k-${SC.optionKind(o)} ${m}" data-act="opt" data-i="${i}" aria-label="${esc(o.say || o.text || A.name(o.tok) || 'answer')}"${lock}${off && !m.includes('right') ? off : ''}>${SC.option(o)}</button>`;
+        return `<button type="button" class="opt k-${SC.optionKind(o)} ${m}" data-act="opt" data-i="${i}" aria-label="${esc(o.say || o.text || A.name(o.tok) || 'answer')}"${lock}${off && !m.includes('right') ? off : ''}>${SC.option(o, piece)}</button>`;
       }).join('');
     }
     if (PZ.mech === 'fill' || PZ.mech === 'build') {
       const done = V.solved || V.revealed;
-      let h = '<div class="pal">' + PZ.palette.map((t, i) => `<button type="button" class="opt k-tok pal-b" data-act="pal" data-i="${i}" aria-label="${esc(A.name(t))}"${lock}${done ? ' disabled' : ''}>${A.svg(t, 'pc')}</button>`).join('') + '</div>';
+      let h = '<div class="pal">' + PZ.palette.map((t, i) => `<button type="button" class="opt k-tok pal-b" data-act="pal" data-i="${i}" aria-label="${esc(A.name(t))}"${lock}${done ? ' disabled' : ''}>${piece(t)}</button>`).join('') + '</div>';
       if (PZ.mech === 'build' && !done) {
         h += `<div class="tools"><button type="button" class="tool" data-act="undo"${lock}${V.built.length ? '' : ' disabled'}>${A.icon('undo', 22)}Take one off</button>` +
           `<button type="button" class="tool check" data-act="check"${lock}${V.built.length ? '' : ' disabled'}>${A.icon('check', 22, 'currentColor', 3)}Check</button></div>`;
@@ -269,9 +274,8 @@
     if (el) { el.classList.remove('nudge'); void el.offsetWidth; el.classList.add('nudge'); }
     setMsg(text || pick(['Not that one. Have another look.', 'Not quite. Look again.', 'Have another look.']), 'try');
   }
-  function onPlayClick(ev) {
-    const b = ev.target.closest('[data-act]');
-    if (!b || !V || V.locked || V.solved || V.revealed || b.getAttribute('aria-disabled') === 'true') return;
+  function answer(b, dropped) {
+    if (!b || Train.busy() || !V || V.locked || V.solved || V.revealed || b.getAttribute('aria-disabled') === 'true') return;
     if (Date.now() < V.cool) return;
     const act = b.dataset.act;
     if (guard && (act === 'opt' || act === 'check' || (act === 'pal' && PZ.mech === 'fill') || (act === 'cell' && (PZ.mech === 'tap' || PZ.mech === 'order')))) {
@@ -279,32 +283,45 @@
       if (!chk.ok) return;
     }
     audio();
-    if (act === 'opt') pickOption(+b.dataset.i, b);
-    else if (act === 'pal') pickPalette(+b.dataset.i, b);
+    if (act === 'opt') pickOption(+b.dataset.i, b, dropped);
+    else if (act === 'pal') pickPalette(+b.dataset.i, b, dropped);
     else if (act === 'cell') tapCell(b.dataset.id, b);
     else if (act === 'undo') { V.built.pop(); sound('tick'); redraw(); }
     else if (act === 'clear') { V.sel.clear(); sound('tick'); redraw(); }
     else if (act === 'check') check();
   }
-  function pickOption(i, btn) {
+  function pickOption(i, btn, dropped) {
     const o = PZ.opts[i];
     if (!o || V.marks['opt' + i]) return;
+    Train.place(btn, o.right, () => markOption(i, btn, o), dropped);
+  }
+  function markOption(i, btn, o) {
     V.tries++;
     if (o.right) { V.marks['opt' + i] = 'right'; solve(V.tries === 1); return; }
     V.marks['opt' + i] = 'gone'; V.misses++;
     if (V.misses >= 2 || PZ.opts.filter((x, k) => !V.marks['opt' + k]).length <= 1) { missed(btn); giveAnswer(); return; }
     redraw(); missed($(`#answers [data-i="${i}"]`));
   }
-  function pickPalette(i, btn) {
+  function pickPalette(i, btn, dropped) {
     const tok = PZ.palette[i];
     if (PZ.mech === 'build') {
       if (V.built.length >= PZ.n) { setMsg('Your train is full. Press Check, or take one off.', 'try'); return; }
-      V.built.push(tok); V.justBuilt = true; sound('tick'); redraw(); return;
+      Train.place(btn, true, () => {
+        V.built.push(tok); V.justBuilt = true;
+        if (!isTrain()) sound('tick');
+        redraw();
+      }, dropped);
+      return;
     }
     const id = PZ.slots[V.fillAt]; if (!id) return;
     const cell = findCell(id);
-    if (A.key(tok) === A.key(cell.tok)) {
-      V.filled[id] = tok; V.justId = id; V.fillAt++; V.slotMiss = 0; sound('tick');
+    const fits = A.key(tok) === A.key(cell.tok);
+    Train.place(btn, fits, () => fillSlot(btn, cell, tok, fits), dropped);
+  }
+  function fillSlot(btn, cell, tok, fits) {
+    const id = cell.id, i = btn.dataset.i;
+    if (fits) {
+      V.filled[id] = tok; V.justId = id; V.fillAt++; V.slotMiss = 0; if (!isTrain()) sound('tick');
       if (V.fillAt >= PZ.slots.length) solve(V.misses === 0); else { redraw(); setMsg(PZ.slots.length > 1 ? 'Yes. Now the next one.' : PZ.prompt, 'info'); }
       return;
     }
@@ -322,7 +339,10 @@
   function tapCell(id, el) {
     if (PZ.mech === 'tap') {
       V.tries++;
-      if (PZ.rightIds.includes(id)) { V.marks[id] = 'right'; solve(V.tries === 1); return; }
+      if (PZ.rightIds.includes(id)) {
+        if (isTrain()) Feel.snap();
+        V.marks[id] = 'right'; solve(V.tries === 1); return;
+      }
       V.marks[id] = 'nope'; V.misses++;
       if (V.misses >= 2) { missed(el); giveAnswer(); return; }
       redraw(); missed($(`#scene [data-id="${id}"]`));
@@ -512,11 +532,11 @@
     if (PZ.mech === 'choose') {
       const i = PZ.opts.findIndex(o => o.right);
       const to = PZ.target && $(`#scene [data-id="${PZ.target}"]`) ? `#scene [data-id="${PZ.target}"]` : null;
-      s.push({ from: `#answers [data-i="${i}"]`, carry: to ? SC.option(PZ.opts[i]) : null, to, apply: () => { V.marks['opt' + i] = 'right'; V.solved = true; } });
+      s.push({ from: `#answers [data-i="${i}"]`, carry: to ? SC.option(PZ.opts[i], piece) : null, to, apply: () => { V.marks['opt' + i] = 'right'; V.solved = true; } });
     } else if (PZ.mech === 'fill') {
       PZ.slots.forEach((id, k) => {
         const want = findCell(id).tok, pi = PZ.palette.findIndex(t => A.key(t) === A.key(want));
-        s.push({ from: `#answers [data-i="${pi}"]`, carry: A.svg(want, 'pc'), to: `#scene [data-id="${id}"]`, apply: () => { V.filled[id] = want; V.fillAt = k + 1; V.justId = id; } });
+        s.push({ from: `#answers [data-i="${pi}"]`, carry: piece(want), to: `#scene [data-id="${id}"]`, apply: () => { V.filled[id] = want; V.fillAt = k + 1; V.justId = id; } });
       });
     } else if (PZ.mech === 'tap') {
       const id = PZ.showRight || PZ.rightIds[0];
@@ -525,7 +545,7 @@
       const row = PZ.scene.rows.findIndex(r => r.build);
       PZ.solution.forEach((t, k) => {
         const pi = PZ.palette.findIndex(x => A.key(x) === A.key(t));
-        s.push({ from: `#answers [data-i="${pi}"]`, carry: A.svg(t, 'pc'), to: `#scene [data-id="r${row}c${k}"]`, apply: () => { V.built.push(t); V.justBuilt = true; } });
+        s.push({ from: `#answers [data-i="${pi}"]`, carry: piece(t), to: `#scene [data-id="r${row}c${k}"]`, apply: () => { V.built.push(t); V.justBuilt = true; } });
       });
       s.push({ to: '#answers [data-act="check"]', tap: true, apply: () => { V.solved = true; } });
     } else if (PZ.mech === 'select') {
@@ -557,7 +577,11 @@
           const press = /"check"/.test(st.to || '');
           if (press) s.bead();
           const quick = st.quick || n > 0;
-          const done = () => { carry.hidden = true; carry.innerHTML = ''; st.apply(); sound('tick'); redraw(); };
+          const done = () => {
+            carry.hidden = true; carry.innerHTML = ''; st.apply();
+            if (isTrain() && st.to) Feel.snap(); else sound('tick');
+            redraw();
+          };
           if (st.from) await s.tap(() => $(st.from), { quick, then: () => { if (st.to) { carry.innerHTML = st.carry || ''; const e = $(st.from).getBoundingClientRect(); hold(e.left + e.width / 2, e.top + e.height * 0.7); carry.hidden = false; sound('tick'); } else done(); } });
           if (press) { await s.go(() => $(st.to)); await s.tell('I press Check.'); }
           if (st.to) {
@@ -575,7 +599,7 @@
   }
   // Ollie in the corner: he shows it once more, the child copies it, then it's back to the same puzzle (as if with a hint)
   function showMeAgain() {
-    if (screenNow !== 'play' || !V || V.demo || !PLAN) return;
+    if (Train.busy() || screenNow !== 'play' || !V || V.demo || !PLAN) return;
     if (!V.copy && !V.solved) resume = { plan: PLAN, pz: PZ };
     P.met[PLAN.e] = 1;
     runDemo(PLAN);
@@ -583,7 +607,7 @@
 
   /* ---------- hints ---------- */
   function showHint() {
-    if (!V || V.solved || V.locked) return;
+    if (Train.busy() || !V || V.solved || V.locked) return;
     const h = PZ.hints[V.hints];
     if (!h) return;
     V.hints++;
@@ -830,7 +854,8 @@
     if (Kit.loadVoicePack) Kit.loadVoicePack(Kit.url('maths/patterns/audio'));
     againBtn = show.againButton($('#play'), showMeAgain);
     $('#grown-close').innerHTML = A.icon('close', 22);
-    $('#play').addEventListener('click', onPlayClick);
+    Train.init(answer);
+    $('#play').addEventListener('click', ev => answer(ev.target.closest('[data-act]')));
     $('#main-btn').addEventListener('click', onMain);
     $('#hint-btn').addEventListener('click', showHint);
     $('#say-btn').addEventListener('click', () => { audio(); say(screenNow === 'play' && V && !V.solved && $('#msg').dataset.kind === 'info' ? PZ.prompt : msgText); });

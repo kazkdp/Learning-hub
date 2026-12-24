@@ -40,7 +40,7 @@
   const dark = c => C[c][2];
   const n = x => { let s = (Math.round(x * 10) / 10).toString(); return s === '-0' ? '0' : s; };
   const hl = (x, y, rx, ry, rot = -30, op = 0.45) =>
-    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#FFFFFF" opacity="${op}" transform="rotate(${rot} ${x} ${y})"/>`;
+    `<ellipse class="glint" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#FFFFFF" opacity="${op}" transform="rotate(${rot} ${x} ${y})"/>`;
   function starPts(ro, ri, cx = 0, cy = 0, k = 5, rot = -90) {
     const out = [];
     for (let i = 0; i < 2 * k; i++) {
@@ -440,20 +440,50 @@
     return window.Ollie.still({ y: 56, flap });
   }
 
-  /* ---------- a simple, quiet train engine (faces left) ---------- */
+  /* ---------- paper train and its cargo ---------- */
+  // A punched counter or a cut-out of the same picture used in the other worlds.
+  function trainPiece(t) {
+    const token = t.theme === 'size' ? t.base : t;
+    const scale = t.theme === 'size' ? [0.5, 0.75, 1][t.s] : 1;
+    const counter = token.theme === 'colours';
+    const art = counter
+      ? `<circle cy="1" r="40" fill="${dark(token.id)}"/><circle cy="-1" r="40" fill="${C[token.id][1]}" stroke="#fff4dd" stroke-width="1.2"/>`
+      : draw(token).replace(/url\(#pg-(\w+)\)/g, (match, col) => C[col] ? C[col][1] : match);
+    return `<svg class="pc cutout" viewBox="-42 -42 84 84" aria-hidden="true" focusable="false"><g transform="scale(${scale})">${art}</g></svg>`;
+  }
+
+  function wheel(x, radius) {
+    return `<g transform="translate(${x} ${-radius}) scale(${radius / 14})">
+      <circle r="14" fill="#39444a" stroke="#fff5de"/><circle r="10" fill="#54626a"/>
+      <circle cy="1" r="5.5" fill="#875832"/><circle r="5" fill="#e5b66a"/>
+      <circle cx="-1.5" cy="-1.8" r="2" fill="#ffebb3"/></g>`;
+  }
+
+  function wheels() {
+    return `<svg class="wheels" viewBox="0 -36 136 36" aria-hidden="true" focusable="false">
+      <rect y="-36" width="136" height="11" rx="3" fill="#bf8254" stroke="#fff4dd"/>
+      ${wheel(27, 14)}${wheel(109, 14)}</svg>`;
+  }
+
   function engine() {
-    return '<svg class="engine" viewBox="0 0 120 92" aria-hidden="true" focusable="false">' +
-      '<rect x="6" y="64" width="110" height="11" rx="5.5" fill="#4E6782"/>' +
-      '<rect x="14" y="34" width="64" height="34" rx="17" fill="#7393B3"/>' +
-      '<rect x="7" y="36" width="17" height="30" rx="8.5" fill="#4E6782"/>' +
-      '<rect x="24" y="15" width="15" height="23" rx="4" fill="#4E6782"/>' +
-      '<rect x="70" y="18" width="42" height="50" rx="9" fill="#7393B3"/>' +
-      '<rect x="65" y="11" width="52" height="11" rx="5.5" fill="#4E6782"/>' +
-      '<rect x="81" y="28" width="21" height="18" rx="5" fill="#F7F1E6"/>' +
-      '<rect x="22" y="40" width="44" height="6" rx="3" fill="#FFFFFF" opacity=".2"/>' +
-      '<circle cx="34" cy="80" r="11" fill="#3A4150"/><circle cx="34" cy="80" r="4" fill="#AEB8C6"/>' +
-      '<circle cx="92" cy="80" r="11" fill="#3A4150"/><circle cx="92" cy="80" r="4" fill="#AEB8C6"/>' +
-      '</svg>';
+    return `<svg class="engine" viewBox="0 -123 174 123" aria-hidden="true" focusable="false">
+      <g stroke="#fff4dd" stroke-width="1.3">
+        <path fill="#2c5052" d="M32-72v-25h-6v-12h31v12h-6v25z"/>
+        <rect x="71" y="-91" width="18" height="24" rx="9" fill="#cf9653"/>
+        <rect x="19" y="-80" width="94" height="54" rx="17" fill="#407e79"/>
+        <rect x="14" y="-78" width="19" height="52" rx="8" fill="#2c5052"/>
+        <path stroke="#e6b162" stroke-width="6" d="M31-94h21M45-80v53M84-80v53"/>
+        <rect x="96" y="-116" width="63" height="92" rx="6" fill="#407e79"/>
+        <rect x="87" y="-121" width="80" height="13" rx="5" fill="#2c5052"/>
+        <rect x="110" y="-96" width="35" height="33" rx="4" fill="#ffedbf" stroke="#305d59"/>
+        <path stroke="#b49d74" stroke-width="3" d="M128-96v33M111-81h34"/>
+        <rect x="6" y="-42" width="162" height="14" rx="4" fill="#ab6a41"/>
+        <rect x="4" y="-50" width="14" height="21" rx="3" fill="#2c5052"/>
+      </g>
+      ${wheel(37, 16)}${wheel(75, 16)}${wheel(127, 25)}
+      <rect x="34" y="-19" width="45" height="6" rx="3" fill="#edcc91"/>
+      <circle cx="37" cy="-16" r="2" fill="#2c5052"/><circle cx="75" cy="-16" r="2" fill="#2c5052"/>
+    </svg>`;
   }
 
   /* ---------- small line icons for buttons ---------- */
@@ -526,7 +556,7 @@
   }
 
   window.PArt = {
-    C, defs, draw, svg, name, key, colourOf, numText, owl, engine, icon, starIcon, note, worldIcon, starPts,
+    C, defs, draw, svg, name, key, colourOf, numText, owl, engine, wheels, trainPiece, icon, starIcon, note, worldIcon, starPts,
     THEMES, BEADS, SHAPES: Object.keys(SHAPE), TURN_KINDS: Object.keys(TURN),
   };
 })();

@@ -11,21 +11,21 @@
   const done = V => V.solved || V.revealed;
 
   /* ---------- what goes in one cell (line, circle, grid) ---------- */
-  function content(c, V, pz) {
-    if (c.q) return done(V) ? { html: pc(c.tok), cls: 'q just' } : { html: '<span class="qm" aria-hidden="true">?</span>', cls: 'q' };
+  function content(c, V, pz, piece = pc) {
+    if (c.q) return done(V) ? { html: piece(c.tok), cls: 'q just' } : { html: '<span class="qm" aria-hidden="true">?</span>', cls: 'q' };
     if (c.gap) {
       const got = V.filled[c.id];
-      if (got) return { html: pc(got), cls: 'gap filled' + (V.justId === c.id ? ' just' : '') };
-      if (V.revealed) return { html: pc(c.tok), cls: 'gap filled shown' };
+      if (got) return { html: piece(got), cls: 'gap filled' + (V.justId === c.id ? ' just' : '') };
+      if (V.revealed) return { html: piece(c.tok), cls: 'gap filled shown' };
       const now = pz.slots && pz.slots[V.fillAt] === c.id && !V.locked ? ' now' : '';
-      const ghost = (c.ghost || V.vis.has('ghost') || V.ghostSlots.has(c.id)) ? `<span class="ghost">${pc(c.tok)}</span>` : '';
+      const ghost = (c.ghost || V.vis.has('ghost') || V.ghostSlots.has(c.id)) ? `<span class="ghost">${piece(c.tok)}</span>` : '';
       return { html: ghost, cls: 'gap' + now };
     }
     if (c.empty) return { html: '', cls: 'empty' + (c.now && !V.locked ? ' now' : '') };
-    if (c.wrong && done(V) && c.fixTo) return { html: pc(c.fixTo), cls: 'fixed just' };
+    if (c.wrong && done(V) && c.fixTo) return { html: piece(c.fixTo), cls: 'fixed just' };
     if (c.later) return { html: '', cls: 'later' };
     if (c.faint) return { html: '', cls: 'later' };
-    return { html: pc(c.tok), cls: c.justB ? 'just' : '' };
+    return { html: piece(c.tok), cls: c.justB ? 'just' : '' };
   }
   const attrs = c => (c.u !== undefined ? ` data-u="${c.u}"` : '') + (c.note !== undefined && c.note >= 0 ? ` data-note="${c.note}"` : '');
   function tagFor(c, V) {
@@ -39,18 +39,24 @@
     const units = sc.unit && (V.vis.has('units') || V.lit) && !pz.noLight;
     const labels = V.vis.has('labels'), hops = V.vis.has('hops') || (V.lit && style === 'stones'), turns = V.vis.has('turns') || V.lit;
     const maxN = Math.max(...sc.rows.map(r => r.cells.length + (r.cells.some(c => c.far) ? 1 : 0)));
-    let h = `<div class="ln ln-${style}${units ? ' show-units' : ''}${labels ? ' show-labels' : ''}${hops ? ' show-hops' : ''}${sc.positions ? ' show-pos' : ''}${sc.roomy ? ' roomy' : ''}" style="--n:${maxN};--rows:${sc.rows.length}">`;
+    // Long single trains continue left to right on a second rail on narrow phones.
+    const train = style === 'train';
+    const wrap = train && !sc.positions && sc.rows.length === 1 && maxN >= 8;
+    const cols = Math.ceil(maxN / 2);
+    let h = `<div class="ln${wrap ? ' two-rails' : ''} ln-${style}${units ? ' show-units' : ''}${labels ? ' show-labels' : ''}${hops ? ' show-hops' : ''}${sc.positions ? ' show-pos' : ''}${sc.roomy ? ' roomy' : ''}" style="--n:${maxN};--rows:${sc.rows.length};--cols:${cols}">`;
     sc.rows.forEach(row => {
       h += '<div class="ln-row">' + (row.label ? `<div class="ln-label">${esc(row.label)}</div>` : '') + '<div class="ln-track">';
-      if (style === 'train') h += A.engine();
+      if (train) h += A.engine();
       const cells = row.build ? row.cells.map((c, i) => V.built[i]
         ? Object.assign({}, c, { tok: V.built[i], empty: false, justB: i === V.built.length - 1 && V.justBuilt })
         : Object.assign({}, c, { empty: true, now: i === V.built.length })) : row.cells;
       const L = sc.unit;
       cells.forEach((c, i) => {
-        const cc = content(c, V, pz), [tag, act] = tagFor(c, V);
+        const cc = content(c, V, pz, train ? A.trainPiece : pc), [tag, act] = tagFor(c, V);
+        const cargo = train ? `<span class="load">${cc.html}</span>${A.wheels()}` : cc.html;
         let cls = `car ${cc.cls}`;
         if (units && c.u !== undefined && L) { if (i % L === 0) cls += ' ustart'; if (i % L === L - 1 || i === cells.length - 1 || (cells[i + 1] && cells[i + 1].far)) cls += ' uend'; }
+        if (wrap && i === cols) cls += ' continuation';
         if (V.marks[c.id]) cls += ' ' + V.marks[c.id];
         if (c.dim && !done(V)) cls += ' dim';
         if (c.far) { cls += ' far'; h += '<span class="far-gap" aria-hidden="true">…</span>'; }
@@ -59,7 +65,7 @@
           (turns && c.turnHint ? `<span class="hop turn">${c.turnHint > 0 ? '↻' : '↺'}</span>` : '') +
           (c.pos ? `<span class="pos">${c.pos}</span>` : '') +
           (units && c.u !== undefined && L ? '<span class="ubar"></span>' : '');
-        h += `<${tag} class="${cls}" data-id="${c.id}"${attrs(c)}${act}><span class="box">${cc.html}</span>${extra}</${tag}>`;
+        h += `<${tag} class="${cls}" data-id="${c.id}"${attrs(c)}${act}><span class="box">${cargo}</span>${extra}</${tag}>`;
       });
       h += '</div></div>';
     });
@@ -286,10 +292,10 @@
   }
 
   /* ---------- the answer buttons ---------- */
-  function mini(toks) { return `<span class="mini">${toks.map(t => `<span class="mc">${pc(t)}</span>`).join('')}</span>`; }
-  function option(o) {
-    if (o.tok) return pc(o.tok);
-    if (o.mini) return mini(o.mini);
+  function mini(toks, piece) { return `<span class="mini">${toks.map(t => `<span class="mc">${piece(t)}</span>`).join('')}</span>`; }
+  function option(o, piece = pc) {
+    if (o.tok) return piece(o.tok);
+    if (o.mini) return mini(o.mini, piece);
     if (o.row) return `<span class="mini tiles">${o.row.map(t => `<span class="mc">${pc(t)}</span>`).join('')}</span>`;
     if (o.block) return `<span class="mini quad">${o.block.map(t => `<span class="mc">${pc(t)}</span>`).join('')}</span>`;
     if (o.fig) {
