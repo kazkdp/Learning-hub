@@ -105,11 +105,12 @@ A question is data (see the top of `board.js`). The kinds:
 
 ## 8. Before you say it is finished
 
-1. `node science/living-things/check-board.mjs`, `node tools/check-game.mjs science/living-things.html`, `node tools/check-all.mjs`.
-2. **Film every movement:** a still every quarter of a second, all of them on one sheet, and look at them. Is anything cut off, floating, in front of what it should be behind, or gone too early?
-3. **Watch Ollie's whole turn** with the sound on. Does his hand cover what he is showing? Could you follow it without the words?
-4. **Play every question** right, wrong, and by doing nothing for 40 seconds.
-5. Look at 1366 × 650, 1024 × 768, 768 × 1024, 390 × 844 and 844 × 390, and once in calm mode.
-6. **Then play lesson 1 and yours one after the other.** If yours feels cheaper, find out why and mend it before anybody else sees it. Kas should never have to tell us that the Sun looks poor.
+Pictures cost a lot to look at, so look at few and look well. Never look at the same thing twice unless you changed it.
+
+1. `node science/living-things/check-board.mjs`, `node tools/check-game.mjs science/living-things.html`, `node tools/check-all.mjs`. These cost nothing: run them as often as you like.
+2. **A new movement** (one that `nature.js`, `actors.js` or `moves.js` didn't have before): film it once, about 8 small stills on one sheet, and look at that sheet. A movement that is already used elsewhere is not filmed again.
+3. **Each lesson, once, at the end:** one picture of the last moment of Ollie's turn at 1366 × 650. Look at it next to the same picture of lesson 1.
+4. **Play the questions with a script, not with pictures:** right, wrong, and doing nothing for 40 seconds. Read the results as text.
+5. **Other sizes and calm mode:** once for the whole batch, on one lesson, not for every lesson.
 
 Write down honestly what you didn't do or couldn't test.
