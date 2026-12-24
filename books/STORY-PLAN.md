@@ -20,9 +20,27 @@ The Library is small, so every book has to be as good as one from a professional
 6. **Changes are gentle.** Soft characters are never hurt, and we always see them end up safe.
 7. **Nobody eats dough, mud or slime.** Some children copy what they see. Jelly and custard are food, so those are fine.
 
+8. **Something must really happen.** Fun is enough: a book needs no lesson. But characters who only turn up one after another, or get on and off a bus, are not a story (Kas, 24 Dec 2026). Somebody wants something, it goes wrong in a way nobody expected, and the ending is worth waiting for.
+
 The worlds can be as strange as you like. The words that describe them stay plain and mean what they say.
 
 **What the school year means:** how hard the story is to follow and how long the sentences are. It does not mean that a child of that age can sound out every word: any word can be tapped to hear it.
+
+**How long a book is.** The length suits the school year the book is written for (Kas, 24 Dec 2026). These sizes follow UK reading schemes and the national reading tests:
+
+| School year | Words in the whole book |
+| --- | --- |
+| Reception | 80 to 150 |
+| Year 1 | 250 to 450 |
+| Year 2 | 450 to 800 |
+| Year 3 | 600 to 1,000 |
+| Year 4 | 800 to 1,000 |
+| Year 5 | 1,000 to 1,200 |
+| Year 6 | 1,100 to 1,300 |
+
+Keep every page to about 65 words, or the reader makes the letters smaller all through the book. Older books are also harder to follow: hints, feelings nobody names, and endings the child works out.
+
+**The stories stop here for now** (Kas, 24 Dec 2026). The books under "Story ready" in the waiting list are the last ones to make. Every other title below is only an idea until Kas asks for more.
 
 ## The worlds and who lives in them
 
