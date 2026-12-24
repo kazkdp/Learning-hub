@@ -12,8 +12,10 @@
   The waiting list, books/WAITING-LIST.md. These always use the live list, and change nothing else:
   python3 tools/bake-book.py list                      what is being made, and what is next
   python3 tools/bake-book.py add "A snail who is late"     puts an idea on the list
-  python3 tools/bake-book.py start --by ChatGPT        takes the next book, so nobody else makes it
-  python3 tools/bake-book.py start "snail" --title "The Late Snail" --by ChatGPT     takes the one you name
+  python3 tools/bake-book.py start --by ChatGPT        takes the next book whose story is written, so nobody else makes it
+  python3 tools/bake-book.py start "snail" --by ChatGPT     takes the one you name, if its story is written
+  python3 tools/bake-book.py ready <slug>              Kas has said yes to the story: it can be made now
+  python3 tools/bake-book.py ready <slug> --idea "snail"    the same, when the list has an idea and not the title
   python3 tools/bake-book.py drop <slug>               puts a book back, when you can't finish it
 
 You write books/<slug>/story.json and put the pictures in books/<slug>/raw/ (cover.png, p01.png …).
@@ -52,7 +54,6 @@ WORDS_DIR = BOOKS / '_words'
 WORDS_MAP = WORDS_DIR / 'words-map.json'
 CATALOG = BOOKS / 'catalog.json'
 WAITING = 'books/WAITING-LIST.md'
-PLAN = 'books/STORY-PLAN.md'       # what each book is about, and how a story should feel
 
 # One voice for every single-word clip, whatever voice a book is read in, so shared words always match.
 WORD_VOICE = 'en-GB-Chirp3-HD-Sulafat'
@@ -739,50 +740,72 @@ def add_idea(idea):
     print(f'Added to the waiting list: {idea}')
 
 
-def idea_for(title):
-    """What books/STORY-PLAN.md says happens in this book, or nothing."""
-    for line in git(ROOT, 'show', f'origin/main:{PLAN}').splitlines():
-        cells = [c.strip() for c in line.strip('| ').split(' | ')]
-        if line.startswith('| ') and len(cells) == 4 and slug_of(cells[0]) == slug_of(title):      # book, shelf, whose, what happens
-            return cells[-1]
-    return ''
+def unfinished(slug):
+    """What a story still needs before anybody may paint it. Pictures and recordings come later, so they don't count."""
+    folder, story, pages = load_story(slug)
+    problems = [p for p in survey(folder, story, pages, load_json(WORDS_MAP))[-1] if not p.startswith('no picture for')]
+    if not story.get('look'):
+        problems.append('"look" must say how every picture should look')
+    shown = story.get('pictures') or {}
+    problems += [f'"pictures" must say what page {p["n"]} shows' for p in pages if not shown.get(p['name'])]
+    return story, problems
 
 
-def start(wanted, maker, title):
+def ready(slug, idea):
+    """The whole story goes on the live site and the book moves to "Story ready", the only place a book can be taken from."""
+    story, problems = unfinished(slug)
+    if problems:
+        raise BookError('\n  '.join(['the story is not finished:'] + problems))
+
+    def change(site):
+        waiting = WaitingList(site)
+        name, line = waiting.find(idea or story['title'], (waiting.READY, waiting.IDEAS, waiting.PLAN))
+        if not line:
+            raise BookError(f'"{idea or story["title"]}" is not waiting, so add it first')
+        if slug_of(waiting.title(line)) != slug and not idea:
+            raise BookError(f'the list calls it "{waiting.title(line)}": use the same title, or name its line with --idea')
+        if name != waiting.READY:
+            waiting.lists[name].remove(line)
+            waiting.lists[waiting.READY].append(' · '.join([story['title'], *line.split(' · ')[1:]]))
+        waiting.save()
+        live = site / 'books' / slug
+        live.mkdir(parents=True, exist_ok=True)
+        save_json(live / 'story.json', load_json(BOOKS / slug / 'story.json'))
+        return f'Library: the story of {story["title"]} is ready to paint'
+
+    print(f'Ready to be made: {story["title"]}' if change_live(change) else 'Nothing to do: it was ready already.')
+
+
+def start(wanted, maker):
+    """Only a book whose whole story is written can be taken (Kas, 24 Dec 2026)."""
     if not maker:
         raise BookError('say who is making it, such as: start --by ChatGPT')
     taken = {}
 
     def change(site):
         waiting = WaitingList(site)
-        queue = (waiting.READY, waiting.IDEAS, waiting.PLAN)
+        written = [x for x in waiting.lists[waiting.READY] if waiting.has_story(x)]
         if wanted:
-            name, line = waiting.find(wanted, queue)
+            name, line = waiting.find(wanted, (waiting.READY, waiting.IDEAS, waiting.PLAN))
             if not line:
                 where, line = waiting.find(wanted, (waiting.MAKING, waiting.DONE))
                 raise BookError(f'"{wanted}" is not waiting' + (f'. It is under "{where}": {line}' if line else ', so add it first'))
+            if line not in written:
+                raise BookError(f'the story of "{waiting.title(line)}" is not ready, so nobody can make it yet. '
+                                + ('These are: ' + '; '.join(map(waiting.title, written)) if written else 'No story is ready: tell Kas'))
+        elif written:
+            line = written[0]
         else:
-            name, line = next(((n, waiting.lists[n][0]) for n in queue if waiting.lists[n]), (None, None))
-            if not line:
-                raise BookError('the waiting list is empty')
-        waiting.lists[name].remove(line)
-        if title:
-            other, clash = waiting.find(title, waiting.lists)
-            if clash and slug_of(waiting.title(clash)) == slug_of(title):
-                raise BookError(f'there is a book called "{title}" already, under "{other}"')
-            line = ' · '.join([title, *line.split(' · ')[1:]])
-        taken.update(line=line, slug=slug_of(waiting.title(line)), ready=waiting.has_story(line))
+            raise BookError('no story is ready, so there is nothing to make yet: tell Kas')
+        waiting.lists[waiting.READY].remove(line)
+        taken.update(line=line, slug=slug_of(waiting.title(line)))
         waiting.lists[waiting.MAKING].append(f'{line} · {maker}, {time.strftime("%d %b %Y").lstrip("0")}')
         waiting.save()
         return f'Library waiting list: {maker} is making {waiting.title(line)}'
 
     change_live(change)
     print(f'Yours: {taken["line"]}\nFolder: books/{taken["slug"]}/')
-    idea = idea_for(WaitingList.title(taken['line']))
-    if idea:
-        print(f'The idea: {idea}\nThe rules for a good story, and who lives in each world: {PLAN}')
-    print('The story is written and agreed: get the latest main, then paint.' if taken['ready'] else
-          'There is no story yet: write it, and show Kas before you paint anything.')
+    print('The story is written and agreed: get the latest main, then paint. Do not change its words.')
 
 
 def drop(wanted):
@@ -815,13 +838,13 @@ def check(slug):
 
 def main():
     ap = argparse.ArgumentParser(description='Make a Library book.')
-    ap.add_argument('job', choices=['check', 'bake', 'split', 'talk', 'publish', 'list', 'add', 'start', 'drop'])
+    ap.add_argument('job', choices=['check', 'bake', 'split', 'talk', 'publish', 'list', 'add', 'ready', 'start', 'drop'])
     ap.add_argument('slug', nargs='?', default='')
     ap.add_argument('grid', nargs='*', help='split: the picture in raw/, then four names')
     ap.add_argument('--again', default='', help='pages to record again, such as 3,5')
     ap.add_argument('--from', dest='source', default=ROOT, help='publish: the copy of the repo the book was made in')
     ap.add_argument('--by', default='', help='start: who is making the book')
-    ap.add_argument('--title', default='', help="start: the book's proper title, when the list only has an idea")
+    ap.add_argument('--idea', default='', help="ready: a few words of the book's line, when the list has an idea and not the title")
     a = ap.parse_args()
     if not a.slug and a.job not in ('list', 'start'):
         ap.error(f'{a.job} needs the book')
@@ -840,7 +863,9 @@ def main():
         elif a.job == 'add':
             add_idea(a.slug)
         elif a.job == 'start':
-            start(a.slug, a.by, a.title)
+            start(a.slug, a.by)
+        elif a.job == 'ready':
+            ready(a.slug, a.idea)
         elif a.job == 'drop':
             drop(a.slug)
         else:

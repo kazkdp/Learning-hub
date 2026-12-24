@@ -77,16 +77,6 @@
       "book": "books/when-plans-change/book.json"
     },
     {
-      "id": "the-lost-lunchbox",
-      "title": "The Lost Lunchbox",
-      "band": "y1",
-      "pageCount": 12,
-      "topic": "Everyday stories",
-      "cloth": "clay",
-      "cover": "books/the-lost-lunchbox/cover.webp",
-      "book": "books/the-lost-lunchbox/book.json"
-    },
-    {
       "id": "the-three-little-pigs",
       "title": "The Three Little Pigs",
       "band": "y1",
@@ -127,6 +117,39 @@
       "series": "Mrs Puddock's Mud Shop",
       "cover": "books/mrs-puddocks-mud-shop/cover.webp",
       "book": "books/mrs-puddocks-mud-shop/book.json"
+    },
+    {
+      "id": "night-bus-nine",
+      "title": "Night Bus Nine",
+      "band": "y1",
+      "pageCount": 16,
+      "topic": "Strange and funny",
+      "cloth": "blue",
+      "series": "Night Bus Nine",
+      "cover": "books/night-bus-nine/cover.webp",
+      "book": "books/night-bus-nine/book.json"
+    },
+    {
+      "id": "exactly",
+      "title": "Exactly",
+      "band": "y2",
+      "pageCount": 15,
+      "topic": "Strange and funny",
+      "cloth": "gold",
+      "series": "Exactly",
+      "cover": "books/exactly/cover.webp",
+      "book": "books/exactly/book.json"
+    },
+    {
+      "id": "juno-and-the-lift",
+      "title": "Juno and the Lift",
+      "band": "y2",
+      "pageCount": 16,
+      "topic": "Strange and funny",
+      "cloth": "lavender",
+      "series": "Juno and the Lift",
+      "cover": "books/juno-and-the-lift/cover.webp",
+      "book": "books/juno-and-the-lift/book.json"
     }
   ]
 }

@@ -1,0 +1,534 @@
+{
+  "id": "the-longest-marble-run-in-the-world",
+  "title": "The Longest Marble Run in the World",
+  "band": "y2",
+  "topic": "Strange and funny",
+  "cloth": "clay",
+  "coverPage": 8,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "Nell lived at the top of the hill. Grandpa lived at the bottom, on a boat. Every night he came to Nell's house for tea. Every night he was late, and the tea was cold.",
+    "\"I can't hear you call me,\" said Grandpa. \"It's too far. You need to ring my bell.\"\nBut the bell was at the bottom of the hill, and Nell was at the top.\nNell looked at the hill. Then she looked at her marble.",
+    "It took her nine days. She used drainpipes and spoons and eleven funnels. She knocked on every door on the hill.\n\"Please may I put a marble run in your house?\" said Nell.\nMost people said yes.",
+    "On Saturday, just before six o'clock, it was ready. It was the longest marble run in the world. Everybody came out to look.\nNell had one rule.\n\"One push,\" she said. \"After that, nobody touches it.\"",
+    "She put the marble at the top of her stairs. She gave it one small push.\nTick, tick, tick, tick. It went down the stairs, and out of the letter box.",
+    "It rolled along Mrs Moss's washing line. It went past nine socks and one very big pair of pants.",
+    "It went in at the baker's window. It rolled once round the buns. It came out of the door with sugar on it.",
+    "It went into the church, and down the pipes of the organ. Every pipe it touched sang one note. It was nearly a tune.",
+    "It went down the slide in the park. It came to the road. Two buses, a milk van and a tractor all stopped, and waited for one marble.",
+    "Then it rolled out along the harbour wall. The boat was near now. The marble rolled slowly. Then more slowly.\nThen, one hand away from the bell, it stopped.",
+    "Nobody spoke. A boy put out his finger.\n\"Don't touch,\" said Nell. \"One push. That's the rule.\"\nA gull came down to look at the marble. It looked with one eye. Then it looked with the other.",
+    "Above them, the church clock began to strike six.\nDong! The wall shook, just a very little bit.\nDong! The marble rocked.\nDong! Dong! Dong! Dong!",
+    "The marble rolled.\nDing!",
+    "Grandpa put his head out. He looked at the bell. He looked at all the people.\n\"Is it time for tea?\" he said.\nEverybody cheered.\n\"Did you plan that, with the clock?\" said the baker.\n\"No,\" said Nell.",
+    "Then Nell and Grandpa walked home. It was a very steep hill, and it took them a very long time.\nWhen they got to the top, the tea was cold.",
+    "Nell ate her cold peas. She looked out of the window, all the way down the hill. Then she picked up a potato. It was small, and very round.\n\"Grandpa,\" said Nell, \"do you like eating on your boat?\""
+  ],
+  "layouts": [
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "corner-left",
+    "left",
+    "right",
+    "inset",
+    "left",
+    "right",
+    "inset-right",
+    "left",
+    "classic"
+  ],
+  "talk": {
+    "order": [
+      5,
+      9,
+      13
+    ],
+    "questions": [
+      {
+        "ask": "What made the marble roll again?",
+        "right": "The church clock",
+        "wrong": [
+          "A push from Nell",
+          "The gull"
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "nell": {
+      "phonics": [
+        "n",
+        "e",
+        "ll"
+      ]
+    },
+    "grandpa": {
+      "phonics": [
+        "grand",
+        "pa"
+      ]
+    },
+    "boat": {
+      "phonics": [
+        "b",
+        "oa",
+        "t"
+      ]
+    },
+    "nell's": {
+      "phonics": [
+        "n",
+        "e",
+        "ll",
+        "'s"
+      ]
+    },
+    "late": {
+      "phonics": [
+        "l",
+        "a-e",
+        "t"
+      ]
+    },
+    "call": {
+      "phonics": [
+        "c",
+        "all"
+      ]
+    },
+    "marble": {
+      "phonics": [
+        "mar",
+        "ble"
+      ]
+    },
+    "days": {
+      "phonics": [
+        "d",
+        "ay",
+        "s"
+      ]
+    },
+    "used": {
+      "phonics": [
+        "u",
+        "s",
+        "ed"
+      ]
+    },
+    "drainpipes": {
+      "phonics": [
+        "drain",
+        "pipes"
+      ]
+    },
+    "spoons": {
+      "phonics": [
+        "s",
+        "p",
+        "oo",
+        "n",
+        "s"
+      ]
+    },
+    "funnels": {
+      "phonics": [
+        "fun",
+        "nels"
+      ]
+    },
+    "run": {
+      "phonics": [
+        "r",
+        "u",
+        "n"
+      ]
+    },
+    "most": {
+      "phonics": [
+        "m",
+        "o",
+        "s",
+        "t"
+      ]
+    },
+    "o'clock": {
+      "phonics": [
+        "o'",
+        "clock"
+      ]
+    },
+    "ready": {
+      "phonics": [
+        "rea",
+        "dy"
+      ]
+    },
+    "longest": {
+      "phonics": [
+        "long",
+        "est"
+      ]
+    },
+    "world": {
+      "phonics": [
+        "w",
+        "or",
+        "l",
+        "d"
+      ]
+    },
+    "everybody": {
+      "phonics": [
+        "eve",
+        "ry",
+        "bo",
+        "dy"
+      ]
+    },
+    "rule": {
+      "phonics": [
+        "r",
+        "u-e",
+        "l"
+      ]
+    },
+    "touches": {
+      "phonics": [
+        "touch",
+        "es"
+      ]
+    },
+    "tick": {
+      "phonics": [
+        "t",
+        "i",
+        "ck"
+      ]
+    },
+    "letter": {
+      "phonics": [
+        "let",
+        "ter"
+      ]
+    },
+    "rolled": {
+      "phonics": [
+        "r",
+        "o",
+        "ll",
+        "ed"
+      ]
+    },
+    "moss's": {
+      "phonics": [
+        "moss",
+        "'s"
+      ]
+    },
+    "washing": {
+      "phonics": [
+        "wash",
+        "ing"
+      ]
+    },
+    "socks": {
+      "phonics": [
+        "s",
+        "o",
+        "ck",
+        "s"
+      ]
+    },
+    "pair": {
+      "phonics": [
+        "p",
+        "air"
+      ]
+    },
+    "pants": {
+      "phonics": [
+        "p",
+        "a",
+        "n",
+        "t",
+        "s"
+      ]
+    },
+    "baker's": {
+      "phonics": [
+        "ba",
+        "ker's"
+      ]
+    },
+    "buns": {
+      "phonics": [
+        "b",
+        "u",
+        "n",
+        "s"
+      ]
+    },
+    "sugar": {
+      "phonics": [
+        "su",
+        "gar"
+      ]
+    },
+    "church": {
+      "phonics": [
+        "ch",
+        "ur",
+        "ch"
+      ]
+    },
+    "organ": {
+      "phonics": [
+        "or",
+        "gan"
+      ]
+    },
+    "sang": {
+      "phonics": [
+        "s",
+        "a",
+        "ng"
+      ]
+    },
+    "note": {
+      "phonics": [
+        "n",
+        "o-e",
+        "t"
+      ]
+    },
+    "nearly": {
+      "phonics": [
+        "near",
+        "ly"
+      ]
+    },
+    "tune": {
+      "phonics": [
+        "t",
+        "u-e",
+        "n"
+      ]
+    },
+    "slide": {
+      "phonics": [
+        "s",
+        "l",
+        "i-e",
+        "d"
+      ]
+    },
+    "park": {
+      "phonics": [
+        "p",
+        "ar",
+        "k"
+      ]
+    },
+    "road": {
+      "phonics": [
+        "r",
+        "oa",
+        "d"
+      ]
+    },
+    "buses": {
+      "phonics": [
+        "bus",
+        "es"
+      ]
+    },
+    "milk": {
+      "phonics": [
+        "m",
+        "i",
+        "l",
+        "k"
+      ]
+    },
+    "tractor": {
+      "phonics": [
+        "tract",
+        "or"
+      ]
+    },
+    "harbour": {
+      "phonics": [
+        "har",
+        "bour"
+      ]
+    },
+    "near": {
+      "phonics": [
+        "n",
+        "ear"
+      ]
+    },
+    "spoke": {
+      "phonics": [
+        "s",
+        "p",
+        "o-e",
+        "k"
+      ]
+    },
+    "boy": {
+      "phonics": [
+        "b",
+        "oy"
+      ]
+    },
+    "finger": {
+      "phonics": [
+        "fin",
+        "ger"
+      ]
+    },
+    "don't": {
+      "phonics": [
+        "d",
+        "o",
+        "n't"
+      ]
+    },
+    "touch": {
+      "phonics": [
+        "t",
+        "ou",
+        "ch"
+      ]
+    },
+    "gull": {
+      "phonics": [
+        "g",
+        "u",
+        "ll"
+      ]
+    },
+    "eye": {
+      "phonics": [
+        "eye"
+      ]
+    },
+    "above": {
+      "phonics": [
+        "a",
+        "bove"
+      ]
+    },
+    "began": {
+      "phonics": [
+        "be",
+        "gan"
+      ]
+    },
+    "strike": {
+      "phonics": [
+        "s",
+        "t",
+        "r",
+        "i-e",
+        "k"
+      ]
+    },
+    "dong": {
+      "phonics": [
+        "d",
+        "o",
+        "ng"
+      ]
+    },
+    "shook": {
+      "phonics": [
+        "sh",
+        "oo",
+        "k"
+      ]
+    },
+    "rocked": {
+      "phonics": [
+        "r",
+        "o",
+        "ck",
+        "ed"
+      ]
+    },
+    "head": {
+      "phonics": [
+        "h",
+        "ea",
+        "d"
+      ]
+    },
+    "cheered": {
+      "phonics": [
+        "ch",
+        "eer",
+        "ed"
+      ]
+    },
+    "baker": {
+      "phonics": [
+        "ba",
+        "ker"
+      ]
+    },
+    "steep": {
+      "phonics": [
+        "s",
+        "t",
+        "ee",
+        "p"
+      ]
+    },
+    "peas": {
+      "phonics": [
+        "p",
+        "ea",
+        "s"
+      ]
+    },
+    "potato": {
+      "phonics": [
+        "po",
+        "ta",
+        "to"
+      ]
+    },
+    "eating": {
+      "phonics": [
+        "eat",
+        "ing"
+      ]
+    }
+  },
+  "look": "Soft watercolour and pencil on cream, few objects, lots of empty space, no letters or numbers anywhere. A steep seaside town: a hill of small, bright houses, with one road winding down past the church to a harbour full of boats. Nell's house is at the very top. Grandpa's little red boat is at the very bottom, tied to the end of the harbour wall, with a brass bell on it. The marble is clear glass with one blue twist in it, always easy to find. The marble run is made of things a child could collect: grey drainpipes, wooden spoons, cardboard tubes and kitchen funnels, tied up with string and pegs. Nell is eight, with pale skin, a brown fringe, a red jumper and a tape measure round her neck. She is serious and sure of herself. Grandpa has a white beard, a blue jersey and a woolly hat.",
+  "pictures": {
+    "p01": "The whole steep town, with Nell's house at the top and the little red boat at the bottom. Grandpa, tiny, climbs the long road.",
+    "p02": "Nell at her window with a glass marble held up to one eye. Through the window we see the hill, the harbour and the tiny red boat.",
+    "p03": "Nell on a doorstep with an armful of pipes and funnels and a pencil behind her ear. A tall man in a dressing gown looks down at her.",
+    "p04": "The street full of neighbours. The marble run goes from Nell's front door, over walls and through windows, down and out of sight.",
+    "p05": "Nell at the top of the stairs with one finger out. The marble drops from step to step along a line of wooden spoons.",
+    "p06": "A long pipe is pegged to a washing line between flapping socks and an enormous pair of spotty pants. The marble rolls out of the end.",
+    "p07": "The marble, a little white with sugar, rolls round the edge of a big tray of buns. The baker holds his breath with his hands in the air.",
+    "p08": "Inside the church, the marble bounces down the tall silver organ pipes like stairs. The organ player, a tiny old lady, listens with her hand on her heart. This is the cover too: leave the top third plain for the title.",
+    "p09": "A policewoman holds up her hand. A marble crosses the road in a half pipe, in front of two buses, a milk van and a tractor.",
+    "p10": "The end of the harbour wall. The marble has stopped on a flat bit of pipe. Just past it, the last funnel points down at the brass bell on the red boat.",
+    "p11": "A long line of neighbours on the wall, all leaning over, all quite still. A big gull stands right beside the marble with its head on one side.",
+    "p12": "The church tower stands right over the harbour wall, with its big bell swinging. Everybody looks up. The marble has begun to tip.",
+    "p13": "The marble drops off the last funnel and hits the brass bell. A tiny splash of light. The gull flies up.",
+    "p14": "Grandpa looks out of the little boat with his hat on crooked. The whole wall of people cheers. Nell has her arms folded, very pleased.",
+    "p15": "Nell and Grandpa, small, climb the long winding road past the marble run in golden evening light. They are both puffing.",
+    "p16": "The tea table. Nell holds a small round potato up to one eye, just as she held the marble. Grandpa has stopped with his fork in the air."
+  }
+}

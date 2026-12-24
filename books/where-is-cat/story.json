@@ -1,0 +1,97 @@
+{
+  "id": "where-is-cat",
+  "title": "Where Is Cat?",
+  "band": "eyfs",
+  "topic": "Everyday stories",
+  "cloth": "teal",
+  "coverPage": 2,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "It is bedtime. Where is Cat?",
+    "Is she in the box? No.",
+    "Is she under the bed? No.",
+    "Is she in the bath? No. Just Duck.",
+    "Dad looked in the big pan. He looked in the little pan. \"No Cat in here,\" said Dad.",
+    "Gran looked behind the chair. \"No Cat here,\" said Gran.",
+    "Grandad put on his hat. It was warm. It was heavy. It said, \"Purr.\"\n\"No Cat here,\" said Grandad.",
+    "They all looked under the table. \"Cat! Cat! Where are you?\"",
+    "Cat looked at the bed. Nobody was in it. Cat looked at the chair. Nobody was on it.",
+    "Is Mia in the box? No. Is Dad in the pan? No.",
+    "Cat looked under the table.",
+    "\"There you are,\" said Cat."
+  ],
+  "layouts": [
+    "right",
+    "centre",
+    "left",
+    "inset",
+    "right",
+    "inset-right",
+    "centre",
+    "corner-left",
+    "inset",
+    "right",
+    "left",
+    "centre"
+  ],
+  "talk": {
+    "order": [
+      2,
+      7,
+      12
+    ],
+    "questions": [
+      {
+        "ask": "Where was Cat when Grandad put on his hat?",
+        "right": 7,
+        "wrong": [
+          3,
+          5
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "bedtime": {
+      "phonics": [
+        "bed",
+        "time"
+      ]
+    },
+    "bath": {
+      "phonics": [
+        "b",
+        "a",
+        "th"
+      ]
+    },
+    "pan": {
+      "phonics": [
+        "p",
+        "a",
+        "n"
+      ]
+    },
+    "mia": {
+      "phonics": [
+        "mi",
+        "a"
+      ]
+    }
+  },
+  "look": "Soft watercolour and pencil on cream, few objects, lots of empty space, no letters or numbers anywhere. Cat is a small, neat black cat with a white nose, white paws, and round yellow eyes. Cat is in plain sight on every page, and nobody in the picture can see her until the end. That is the whole joke, so she must always be easy for the child to find, calm and a little proud. Mia is four, with brown skin, two black bunches, and yellow pyjamas. Dad is tall, with a beard and an apron. Gran has short white hair, a purple cardigan and big round glasses. Grandad is small and round, with a moustache and a flat grey hat. The house is warm and ordinary, at bedtime.",
+  "pictures": {
+    "p01": "Mia stands in the hall in her pyjamas, with her hands out, looking all round. Cat sits on the stairs just behind her.",
+    "p02": "Mia kneels and looks right inside an open cardboard box. Cat sits on top of the box's open flap, above her head. This is the cover too: leave the top third plain for the title.",
+    "p03": "Mia lies on the floor and looks under the bed with a torch. Cat lies on the pillow, on top of the bed, with her paws tucked in.",
+    "p04": "Mia lifts a yellow toy duck out of an empty bath. Cat sits on the edge of the bath with a white flannel on her head.",
+    "p05": "Dad lifts the lid of a pan and looks in. On the shelf in front of his nose are two round black teapots, and Cat, round and still, between them.",
+    "p06": "Gran bends over the back of a big armchair and looks behind it, with her knitting bag over her arm. Cat sits up in the knitting bag, with a ball of wool on her nose.",
+    "p07": "Grandad, facing us, pats the thing on his head. It is not his hat. It is Cat, curled up. His flat grey hat hangs on its hook behind him.",
+    "p08": "Four bottoms in a line: Mia, Dad, Gran and Grandad are on their hands and knees with their heads under the tablecloth. Cat steps down from Grandad's back onto a chair.",
+    "p09": "Cat stands alone in the doorway of the empty bedroom. The bed is empty, and so is the armchair beside it. She looks puzzled.",
+    "p10": "Cat stands on her back legs and looks into the cardboard box. Next to it, a pan lies on its side, and she has one paw in it.",
+    "p11": "Seen from under the table: Cat lifts the edge of the cloth with her nose. Four surprised faces look at her from the dark.",
+    "p12": "Under the table, all together. Mia hugs Cat, and Dad, Gran and Grandad laugh. Cat looks very pleased to have found them all."
+  }
+}

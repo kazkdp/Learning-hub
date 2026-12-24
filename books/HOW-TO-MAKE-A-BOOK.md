@@ -11,8 +11,8 @@ You can make a whole book from here: the story, the pictures and the Google voic
 
 ## The steps
 
-1. **Take the next book:** `python3 tools/bake-book.py start --by ChatGPT` (or your own name). It takes the first book on `books/WAITING-LIST.md` and marks it as yours on the live site, so nobody else makes it. If Kas names a book, add it: `start "three little pigs" --by ChatGPT`. For an idea with no proper title yet, choose one with `--title "The Late Snail"`. If you can't finish a book, `drop <slug>` puts it back. Then **get the latest `main`**, before every book: `git switch main`, then `git pull`. If git says your own changes are in the way, `git stash -u` puts them aside safely.
-2. **Write the story**, unless `start` said there is one, in `books/<slug>/story.json` (format below). First read `books/STORY-PLAN.md`: the idea for this book, whose world it is, and the rules for a story worth asking for again. Kas agrees the story before any picture is painted.
+1. **Take the next book:** `python3 tools/bake-book.py start --by ChatGPT` (or your own name). It takes the first book under "Story ready" on `books/WAITING-LIST.md` and marks it as yours on the live site, so nobody else makes it. If Kas names a book, add it: `start "slow street" --by ChatGPT`. **You can only take a book whose whole story is written** (Kas, 24 Dec 2026): the tool refuses the rest. If no story is ready, tell Kas and stop; don't write one so that you have something to make. If you can't finish a book, `drop <slug>` puts it back. Then **get the latest `main`**, before every book: `git switch main`, then `git pull`. If git says your own changes are in the way, `git stash -u` puts them aside safely.
+2. **Read the whole story** in `books/<slug>/story.json` before you paint: the words, `look` and `pictures`. The words are agreed, so don't change them. If something seems wrong, ask Kas.
 3. **See which words are new:** `python3 tools/bake-book.py check <slug>`. It lists the words already recorded and the new ones. Where a recorded word says the same thing just as well, use it: the child meets it again, and nothing needs recording. Never bend a sentence out of shape to save a word.
 4. **Choose a layout for every page, then paint.** Put one layout name for each page in `layouts` in `story.json` (see "Choosing a layout" below), so you know where each picture needs its quiet space. Paint into `books/<slug>/raw/`, exactly as `books/ART-REQUEST.md` says. Don't stop between pictures: finish the book. If a finished picture suits another layout better, just change its name in the list.
 5. **Record and build:** `python3 tools/bake-book.py bake <slug>`. It makes the pictures web-sized, records each page, records only the new words, times every word for the highlighting, records the questions at the end, and writes `book.json`, the word bank and the catalogue. Use only this tool: don't write your own script, and don't record or time anything another way. To record a page again: `--again 3`, only if it came out wrong.
@@ -29,6 +29,12 @@ python3 ../learning-hub-latest/tools/bake-book.py publish <slug> --from .
 ```
 
 Make one book at a time.
+
+## Writing a story (only when Kas asks you to)
+
+1. Read `books/STORY-PLAN.md`: the idea for the book, whose world it is, and the rules for a story worth asking for again.
+2. Write all of `books/<slug>/story.json` (format below): the words, the questions, the new words, the layouts, and what every picture shows. `check <slug>` says what is missing; a missing picture is fine at this point.
+3. Show Kas the story. When he says yes, `python3 tools/bake-book.py ready <slug>` puts it under "Story ready", and from then on it can be made.
 
 **When Kas has an idea for a book:** `python3 tools/bake-book.py add "A snail who is late for school"`. `list` shows what is being made and what comes next.
 

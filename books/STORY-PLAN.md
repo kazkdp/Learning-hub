@@ -1,4 +1,4 @@
-# The story plan: 100 books
+# The story plan: 99 books
 
 Kas agreed this plan on 24 December 2026. It says what each book is about and how our stories feel. What to make next is in `books/WAITING-LIST.md`, how to make it is in `books/HOW-TO-MAKE-A-BOOK.md`, and what a finished book must be is in `books/LIBRARY-RULES.md`.
 
@@ -7,6 +7,8 @@ The idea beside a title is where to start, not the whole story. Make it funnier,
 ## What Kas wants
 
 Real stories that children enjoy and ask for again, with characters they remember. They build imagination: not everything is a lesson. Every book is written with autistic children in mind.
+
+The Library is small, so every book has to be as good as one from a professional studio. A weak book is taken out (Kas, 24 Dec 2026).
 
 ## Rules for a story worth asking for again
 
@@ -18,9 +20,27 @@ Real stories that children enjoy and ask for again, with characters they remembe
 6. **Changes are gentle.** Soft characters are never hurt, and we always see them end up safe.
 7. **Nobody eats dough, mud or slime.** Some children copy what they see. Jelly and custard are food, so those are fine.
 
+8. **Something must really happen.** Fun is enough: a book needs no lesson. But characters who only turn up one after another, or get on and off a bus, are not a story (Kas, 24 Dec 2026). Somebody wants something, it goes wrong in a way nobody expected, and the ending is worth waiting for.
+
 The worlds can be as strange as you like. The words that describe them stay plain and mean what they say.
 
 **What the school year means:** how hard the story is to follow and how long the sentences are. It does not mean that a child of that age can sound out every word: any word can be tapped to hear it.
+
+**How long a book is.** The length suits the school year the book is written for (Kas, 24 Dec 2026). These sizes follow UK reading schemes and the national reading tests:
+
+| School year | Words in the whole book |
+| --- | --- |
+| Reception | 80 to 150 |
+| Year 1 | 250 to 450 |
+| Year 2 | 450 to 800 |
+| Year 3 | 600 to 1,000 |
+| Year 4 | 800 to 1,000 |
+| Year 5 | 1,000 to 1,200 |
+| Year 6 | 1,100 to 1,300 |
+
+Keep every page to about 65 words, or the reader makes the letters smaller all through the book. Older books are also harder to follow: hints, feelings nobody names, and endings the child works out.
+
+**The stories stop here for now** (Kas, 24 Dec 2026). The books under "Story ready" in the waiting list are the last ones to make. Every other title below is only an idea until Kas asks for more.
 
 ## The worlds and who lives in them
 
@@ -49,7 +69,7 @@ Another seven made-up stories stand alone: The Bubble That Did Not Pop, Spin!, W
 - **Before the first book of a new world is painted,** search for its name, to be sure no children's book in the shops already has it. Picture books about a magic lift do exist, so Juno's must be clearly our own.
 - **A second book in a world** uses the character sheet from the first (`hero.webp`), and the same `series` in `story.json`. Two books or more get their own named place in the bookcase.
 
-## The 100 books
+## The 99 books
 
 ### Reception (16)
 
@@ -72,12 +92,11 @@ Another seven made-up stories stand alone: The Bubble That Did Not Pop, Spin!, W
 | Squelch, Splat, Plop | Poems and plays |  | Very short rhymes made of messy sounds. |
 | Nursery Rhymes | Poems and plays |  | The old ones, with new pictures. |
 
-### Year 1 (17)
+### Year 1 (16)
 
 | Book | Shelf | Whose book | What happens |
 | --- | --- | --- | --- |
 | Who Ate the Cake? | Mysteries | Ben | Made. |
-| The Lost Lunchbox | Everyday stories |  | Made. |
 | The Three Little Pigs | Tales everyone knows |  | Straw, sticks and bricks, and a wolf who runs out of puff. The story is written. |
 | Oddle and the Fork | Strange and funny | Oddle | Fork leaves four neat lines. Oddle wants more, until he is the stripiest lump in the kitchen. |
 | Oddle Stays a Star | Strange and funny | Oddle | Everyone waits for the flump. Oddle likes being a star today, so a star he stays. |

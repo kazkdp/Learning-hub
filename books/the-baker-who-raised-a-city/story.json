@@ -1,0 +1,1059 @@
+{
+  "id": "the-baker-who-raised-a-city",
+  "title": "The Baker Who Raised a City",
+  "band": "y6",
+  "topic": "Strange and funny",
+  "cloth": "gold",
+  "coverPage": 1,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "The city of Leaven was made of dough, and every morning it rose.\nFirst the doorsteps swelled. Then the walls came up, soft and slow, and the windows opened in them like yawns. The roofs grew round. By seven o'clock, the clock tower was standing, a little to the left, and people could go to work.",
+    "And every night, when the ovens under the streets went cold, it all sank down again. People went to bed upstairs, and woke up in the dark, for a moment, on the ground floor. They turned over. It was a comfortable sort of feeling, like rain on a roof.\nNobody ate the city. You don't eat your own stairs.",
+    "Nobody in Leaven minded this, and nobody wondered about it. Cities went up, and cities went down. That was just what cities did.\nThe only person who wondered was Ruby. She lived at the top of a tall house in Bun Street, and she didn't sleep very well.",
+    "At ten minutes to four each morning, when the city lay as flat as a blanket, she heard footsteps. There was one long one and one short one. She heard a key. And after that, from under the ground, there came a sound like a big, slow heart.\nThump. Turn. Thump. Turn.\nOne night, Ruby followed it.",
+    "She looked down through a grating in the street. She saw a long stone room, and a stone table, and a woman with flour up to her elbows.\nThe woman was kneading the city. She pushed it, and folded it, and turned it, and pushed it again. She was singing to it, not very well.",
+    "In the morning, Ruby asked who made the city.\n\"It makes itself,\" said her father, tapping his egg.\n\"It's the yeast,\" said her teacher.\nShe wrote to the Mayor. The Mayor wrote back, and said that it was the Mayor.",
+    "Then there came a morning in March when Ruby lay awake, and heard nothing.\nTen minutes to four. Four o'clock. Five past.\nGo on, thought Ruby. Thump.\nBut it didn't. At six the sun came up, and the city of Leaven lay exactly where it had been all night.",
+    "People woke up with their ceilings on their noses. They climbed out through their letter boxes. The clock tower lay across the square like a dropped scarf. The library was a puddle with books in it.\nThe pigeons had nothing to sit on. They walked up and down and complained.",
+    "\"This is a disgrace!\" said the Mayor. He was in his nightshirt. \"Who is in charge of this?\"\n\"You are,\" said somebody.\n\"Well, yes,\" said the Mayor. \"But who does it?\"\nTen thousand people stood in the square and looked at each other. Not one of them had ever asked.\n\"I know who does it,\" said Ruby.",
+    "She took them down the steps to the bakehouse. The ovens were cold. The baker was in a chair by the wall, with one boot on, and she was fast asleep with the other boot in her hand.\nBehind her were chalk marks, one for every morning. They went all along the wall, and along the next wall, and up over the ceiling.",
+    "\"Somebody wake her up,\" said the Mayor. \"Somebody shout.\"\nRuby stood in front of the chair. She was ten, and she wasn't very big.\n\"How many mornings is that?\" she said.\nHer teacher began to count, because that is what teachers do. It took her a long time.\n\"Forty-one years,\" she said at last.",
+    "\"And how many days off?\" said Ruby.\nThe teacher looked again. She looked along one wall, and along the next, and up over the ceiling.\n\"None,\" she said.\nIt isn't easy for ten thousand people to feel ashamed without making a noise. But they did it.",
+    "Somebody took the boot out of her hand. Somebody put a coat over her knees. Then Ruby's father, who had said that the city made itself, rolled up the sleeves of his pyjamas.\n\"How hard can it be?\" whispered the Mayor.",
+    "It was very hard. It stuck to their fingers. It stuck to the Mayor. They pushed when they should have folded, and they folded when they should have turned.\n\"It likes warm water,\" said Ruby, who had watched. \"And you can't stop. And I think that you have to sing.\"\nSo they sang, not very well.",
+    "At eleven o'clock, with a long, soft sigh, the city began to rise.\nIt wasn't right. The library came up leaning on the bank. There was a staircase that didn't go anywhere. The town hall had a dent in it, exactly the shape of the Mayor. And the bridge, for some reason, was a plait.",
+    "But in every wall, if you looked, there were thumbprints. People walked along the streets, finding their own.\n\"This is me,\" said the postman, and he held his thumb against the side of the school. It fitted. \"I did this bit.\"",
+    "The baker woke at noon. She saw the light, and cried out, and ran up the steps with one boot on.\nThen she stopped.\nShe walked down Bun Street, one long step and one short one. She looked at the library. She looked at the town hall for some time. She put her hand on the bridge.\n\"Who did this?\" she said.",
+    "\"We all did,\" said the Mayor, and for once in his life he looked at his feet.\n\"It's a plait,\" said the baker.\n\"Yes,\" said the Mayor.\n\"On a bridge.\"\n\"We can take it down tonight,\" he said.\nThe baker looked at it again. Something happened at one corner of her mouth.\n\"Don't you dare,\" she said.",
+    "Her name was Dorothea. Nobody had known that, either.\nThat evening, they put a list on the bakehouse door, with ten thousand names on it, forty for each morning. And at the top, beside Monday, somebody had written, \"Anyone but Dorothea.\"",
+    "On Monday, at ten minutes to four, she woke up anyway. She didn't know what to do with her hands.\nThere was a knock. It was Ruby, in her coat and pyjamas, with her father yawning behind her.\n\"Come on,\" said Ruby. \"There's something that you haven't seen.\"\nAnd they climbed the hill outside the city, in the dark.",
+    "Far below, somebody began to sing, not very well.\nFirst the doorsteps swelled. Then the walls came up, soft and slow, and the windows opened in them like yawns. The roofs grew round, and the sun reached them one by one, until it was gold all the way across.\nFor forty-one years, Dorothea had been underneath.\n\"Is that what it does?\" she said.\n\"Every day,\" said Ruby."
+  ],
+  "layouts": [
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "inset",
+    "left",
+    "right",
+    "inset",
+    "left",
+    "right",
+    "inset-right",
+    "left",
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "classic"
+  ],
+  "talk": {
+    "order": [
+      4,
+      13,
+      20
+    ],
+    "questions": [
+      {
+        "ask": "What had Dorothea never done?",
+        "right": "Seen the city rise",
+        "wrong": [
+          "Made the city rise",
+          "Slept in a bed"
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "city": {
+      "phonics": [
+        "cit",
+        "y"
+      ]
+    },
+    "leaven": {
+      "phonics": [
+        "leav",
+        "en"
+      ]
+    },
+    "dough": {
+      "phonics": [
+        "d",
+        "ough"
+      ]
+    },
+    "rose": {
+      "phonics": [
+        "r",
+        "o-e",
+        "s"
+      ]
+    },
+    "doorsteps": {
+      "phonics": [
+        "door",
+        "steps"
+      ]
+    },
+    "swelled": {
+      "phonics": [
+        "s",
+        "w",
+        "e",
+        "ll",
+        "ed"
+      ]
+    },
+    "walls": {
+      "phonics": [
+        "w",
+        "all",
+        "s"
+      ]
+    },
+    "windows": {
+      "phonics": [
+        "win",
+        "dows"
+      ]
+    },
+    "yawns": {
+      "phonics": [
+        "y",
+        "aw",
+        "n",
+        "s"
+      ]
+    },
+    "roofs": {
+      "phonics": [
+        "r",
+        "oo",
+        "f",
+        "s"
+      ]
+    },
+    "grew": {
+      "phonics": [
+        "g",
+        "r",
+        "ew"
+      ]
+    },
+    "seven": {
+      "phonics": [
+        "sev",
+        "en"
+      ]
+    },
+    "o'clock": {
+      "phonics": [
+        "o'",
+        "clock"
+      ]
+    },
+    "tower": {
+      "phonics": [
+        "tow",
+        "er"
+      ]
+    },
+    "standing": {
+      "phonics": [
+        "stand",
+        "ing"
+      ]
+    },
+    "work": {
+      "phonics": [
+        "w",
+        "or",
+        "k"
+      ]
+    },
+    "ovens": {
+      "phonics": [
+        "ov",
+        "ens"
+      ]
+    },
+    "streets": {
+      "phonics": [
+        "s",
+        "t",
+        "r",
+        "ee",
+        "t",
+        "s"
+      ]
+    },
+    "sank": {
+      "phonics": [
+        "s",
+        "a",
+        "n",
+        "k"
+      ]
+    },
+    "upstairs": {
+      "phonics": [
+        "up",
+        "stairs"
+      ]
+    },
+    "moment": {
+      "phonics": [
+        "mo",
+        "ment"
+      ]
+    },
+    "ground": {
+      "phonics": [
+        "g",
+        "r",
+        "ou",
+        "n",
+        "d"
+      ]
+    },
+    "comfortable": {
+      "phonics": [
+        "com",
+        "fort",
+        "a",
+        "ble"
+      ]
+    },
+    "sort": {
+      "phonics": [
+        "s",
+        "or",
+        "t"
+      ]
+    },
+    "feeling": {
+      "phonics": [
+        "feel",
+        "ing"
+      ]
+    },
+    "roof": {
+      "phonics": [
+        "r",
+        "oo",
+        "f"
+      ]
+    },
+    "don't": {
+      "phonics": [
+        "d",
+        "o",
+        "n't"
+      ]
+    },
+    "eat": {
+      "phonics": [
+        "ea",
+        "t"
+      ]
+    },
+    "minded": {
+      "phonics": [
+        "mind",
+        "ed"
+      ]
+    },
+    "wondered": {
+      "phonics": [
+        "won",
+        "dered"
+      ]
+    },
+    "cities": {
+      "phonics": [
+        "cit",
+        "ies"
+      ]
+    },
+    "person": {
+      "phonics": [
+        "per",
+        "son"
+      ]
+    },
+    "ruby": {
+      "phonics": [
+        "ru",
+        "by"
+      ]
+    },
+    "tall": {
+      "phonics": [
+        "t",
+        "all"
+      ]
+    },
+    "bun": {
+      "phonics": [
+        "b",
+        "u",
+        "n"
+      ]
+    },
+    "street": {
+      "phonics": [
+        "s",
+        "t",
+        "r",
+        "ee",
+        "t"
+      ]
+    },
+    "didn't": {
+      "phonics": [
+        "did",
+        "n't"
+      ]
+    },
+    "well": {
+      "phonics": [
+        "w",
+        "e",
+        "ll"
+      ]
+    },
+    "ten": {
+      "phonics": [
+        "t",
+        "e",
+        "n"
+      ]
+    },
+    "minutes": {
+      "phonics": [
+        "min",
+        "utes"
+      ]
+    },
+    "lay": {
+      "phonics": [
+        "l",
+        "ay"
+      ]
+    },
+    "blanket": {
+      "phonics": [
+        "blan",
+        "ket"
+      ]
+    },
+    "footsteps": {
+      "phonics": [
+        "foot",
+        "steps"
+      ]
+    },
+    "short": {
+      "phonics": [
+        "sh",
+        "or",
+        "t"
+      ]
+    },
+    "heart": {
+      "phonics": [
+        "h",
+        "ear",
+        "t"
+      ]
+    },
+    "thump": {
+      "phonics": [
+        "th",
+        "u",
+        "m",
+        "p"
+      ]
+    },
+    "followed": {
+      "phonics": [
+        "fol",
+        "lowed"
+      ]
+    },
+    "grating": {
+      "phonics": [
+        "grat",
+        "ing"
+      ]
+    },
+    "stone": {
+      "phonics": [
+        "s",
+        "t",
+        "o-e",
+        "n"
+      ]
+    },
+    "elbows": {
+      "phonics": [
+        "el",
+        "bows"
+      ]
+    },
+    "kneading": {
+      "phonics": [
+        "knead",
+        "ing"
+      ]
+    },
+    "folded": {
+      "phonics": [
+        "fold",
+        "ed"
+      ]
+    },
+    "makes": {
+      "phonics": [
+        "m",
+        "a-e",
+        "k",
+        "s"
+      ]
+    },
+    "father": {
+      "phonics": [
+        "fa",
+        "ther"
+      ]
+    },
+    "tapping": {
+      "phonics": [
+        "tap",
+        "ping"
+      ]
+    },
+    "egg": {
+      "phonics": [
+        "e",
+        "gg"
+      ]
+    },
+    "yeast": {
+      "phonics": [
+        "y",
+        "ea",
+        "s",
+        "t"
+      ]
+    },
+    "teacher": {
+      "phonics": [
+        "teach",
+        "er"
+      ]
+    },
+    "mayor": {
+      "phonics": [
+        "may",
+        "or"
+      ]
+    },
+    "march": {
+      "phonics": [
+        "m",
+        "ar",
+        "ch"
+      ]
+    },
+    "exactly": {
+      "phonics": [
+        "ex",
+        "act",
+        "ly"
+      ]
+    },
+    "been": {
+      "phonics": [
+        "b",
+        "ee",
+        "n"
+      ]
+    },
+    "ceilings": {
+      "phonics": [
+        "ceil",
+        "ings"
+      ]
+    },
+    "noses": {
+      "phonics": [
+        "no",
+        "ses"
+      ]
+    },
+    "letter": {
+      "phonics": [
+        "let",
+        "ter"
+      ]
+    },
+    "boxes": {
+      "phonics": [
+        "box",
+        "es"
+      ]
+    },
+    "square": {
+      "phonics": [
+        "s",
+        "qu",
+        "are"
+      ]
+    },
+    "dropped": {
+      "phonics": [
+        "dropp",
+        "ed"
+      ]
+    },
+    "scarf": {
+      "phonics": [
+        "s",
+        "c",
+        "ar",
+        "f"
+      ]
+    },
+    "library": {
+      "phonics": [
+        "li",
+        "brar",
+        "y"
+      ]
+    },
+    "books": {
+      "phonics": [
+        "b",
+        "oo",
+        "k",
+        "s"
+      ]
+    },
+    "pigeons": {
+      "phonics": [
+        "pig",
+        "eons"
+      ]
+    },
+    "complained": {
+      "phonics": [
+        "com",
+        "plained"
+      ]
+    },
+    "disgrace": {
+      "phonics": [
+        "dis",
+        "grace"
+      ]
+    },
+    "nightshirt": {
+      "phonics": [
+        "night",
+        "shirt"
+      ]
+    },
+    "charge": {
+      "phonics": [
+        "ch",
+        "ar",
+        "ge"
+      ]
+    },
+    "thousand": {
+      "phonics": [
+        "thou",
+        "sand"
+      ]
+    },
+    "bakehouse": {
+      "phonics": [
+        "bake",
+        "house"
+      ]
+    },
+    "baker": {
+      "phonics": [
+        "ba",
+        "ker"
+      ]
+    },
+    "boot": {
+      "phonics": [
+        "b",
+        "oo",
+        "t"
+      ]
+    },
+    "chalk": {
+      "phonics": [
+        "ch",
+        "al",
+        "k"
+      ]
+    },
+    "marks": {
+      "phonics": [
+        "m",
+        "ar",
+        "k",
+        "s"
+      ]
+    },
+    "ceiling": {
+      "phonics": [
+        "ceil",
+        "ing"
+      ]
+    },
+    "wake": {
+      "phonics": [
+        "w",
+        "a-e",
+        "k"
+      ]
+    },
+    "shout": {
+      "phonics": [
+        "sh",
+        "ou",
+        "t"
+      ]
+    },
+    "wasn't": {
+      "phonics": [
+        "was",
+        "n't"
+      ]
+    },
+    "many": {
+      "phonics": [
+        "man",
+        "y"
+      ]
+    },
+    "mornings": {
+      "phonics": [
+        "morn",
+        "ings"
+      ]
+    },
+    "began": {
+      "phonics": [
+        "be",
+        "gan"
+      ]
+    },
+    "because": {
+      "phonics": [
+        "be",
+        "cause"
+      ]
+    },
+    "teachers": {
+      "phonics": [
+        "teach",
+        "ers"
+      ]
+    },
+    "forty-one": {
+      "phonics": [
+        "for",
+        "ty",
+        "one"
+      ]
+    },
+    "years": {
+      "phonics": [
+        "y",
+        "ear",
+        "s"
+      ]
+    },
+    "last": {
+      "phonics": [
+        "l",
+        "a",
+        "s",
+        "t"
+      ]
+    },
+    "days": {
+      "phonics": [
+        "d",
+        "ay",
+        "s"
+      ]
+    },
+    "none": {
+      "phonics": [
+        "n",
+        "o-e",
+        "n"
+      ]
+    },
+    "feel": {
+      "phonics": [
+        "f",
+        "ee",
+        "l"
+      ]
+    },
+    "ashamed": {
+      "phonics": [
+        "a",
+        "shamed"
+      ]
+    },
+    "without": {
+      "phonics": [
+        "with",
+        "out"
+      ]
+    },
+    "making": {
+      "phonics": [
+        "mak",
+        "ing"
+      ]
+    },
+    "noise": {
+      "phonics": [
+        "n",
+        "oi",
+        "se"
+      ]
+    },
+    "knees": {
+      "phonics": [
+        "kn",
+        "ee",
+        "s"
+      ]
+    },
+    "ruby's": {
+      "phonics": [
+        "ru",
+        "by's"
+      ]
+    },
+    "rolled": {
+      "phonics": [
+        "r",
+        "o",
+        "ll",
+        "ed"
+      ]
+    },
+    "sleeves": {
+      "phonics": [
+        "s",
+        "l",
+        "ee",
+        "ve",
+        "s"
+      ]
+    },
+    "pyjamas": {
+      "phonics": [
+        "py",
+        "ja",
+        "mas"
+      ]
+    },
+    "likes": {
+      "phonics": [
+        "l",
+        "i-e",
+        "k",
+        "s"
+      ]
+    },
+    "watched": {
+      "phonics": [
+        "w",
+        "a",
+        "tch",
+        "ed"
+      ]
+    },
+    "sang": {
+      "phonics": [
+        "s",
+        "a",
+        "ng"
+      ]
+    },
+    "rise": {
+      "phonics": [
+        "r",
+        "i-e",
+        "s"
+      ]
+    },
+    "leaning": {
+      "phonics": [
+        "lean",
+        "ing"
+      ]
+    },
+    "bank": {
+      "phonics": [
+        "b",
+        "a",
+        "n",
+        "k"
+      ]
+    },
+    "staircase": {
+      "phonics": [
+        "stair",
+        "case"
+      ]
+    },
+    "anywhere": {
+      "phonics": [
+        "any",
+        "where"
+      ]
+    },
+    "town": {
+      "phonics": [
+        "t",
+        "ow",
+        "n"
+      ]
+    },
+    "dent": {
+      "phonics": [
+        "d",
+        "e",
+        "n",
+        "t"
+      ]
+    },
+    "bridge": {
+      "phonics": [
+        "b",
+        "r",
+        "i",
+        "dge"
+      ]
+    },
+    "reason": {
+      "phonics": [
+        "rea",
+        "son"
+      ]
+    },
+    "plait": {
+      "phonics": [
+        "p",
+        "l",
+        "ai",
+        "t"
+      ]
+    },
+    "thumbprints": {
+      "phonics": [
+        "thumb",
+        "prints"
+      ]
+    },
+    "finding": {
+      "phonics": [
+        "find",
+        "ing"
+      ]
+    },
+    "postman": {
+      "phonics": [
+        "post",
+        "man"
+      ]
+    },
+    "thumb": {
+      "phonics": [
+        "th",
+        "u",
+        "mb"
+      ]
+    },
+    "school": {
+      "phonics": [
+        "s",
+        "ch",
+        "oo",
+        "l"
+      ]
+    },
+    "noon": {
+      "phonics": [
+        "n",
+        "oo",
+        "n"
+      ]
+    },
+    "cried": {
+      "phonics": [
+        "c",
+        "r",
+        "ie",
+        "d"
+      ]
+    },
+    "life": {
+      "phonics": [
+        "l",
+        "i-e",
+        "f"
+      ]
+    },
+    "take": {
+      "phonics": [
+        "t",
+        "a-e",
+        "k"
+      ]
+    },
+    "tonight": {
+      "phonics": [
+        "to",
+        "night"
+      ]
+    },
+    "happened": {
+      "phonics": [
+        "happ",
+        "en",
+        "ed"
+      ]
+    },
+    "dare": {
+      "phonics": [
+        "d",
+        "are"
+      ]
+    },
+    "dorothea": {
+      "phonics": [
+        "dor",
+        "o",
+        "the",
+        "a"
+      ]
+    },
+    "known": {
+      "phonics": [
+        "kn",
+        "ow",
+        "n"
+      ]
+    },
+    "either": {
+      "phonics": [
+        "ei",
+        "ther"
+      ]
+    },
+    "names": {
+      "phonics": [
+        "n",
+        "a-e",
+        "m",
+        "s"
+      ]
+    },
+    "monday": {
+      "phonics": [
+        "mon",
+        "day"
+      ]
+    },
+    "written": {
+      "phonics": [
+        "writt",
+        "en"
+      ]
+    },
+    "anyone": {
+      "phonics": [
+        "an",
+        "y",
+        "one"
+      ]
+    },
+    "anyway": {
+      "phonics": [
+        "any",
+        "way"
+      ]
+    },
+    "knock": {
+      "phonics": [
+        "kn",
+        "o",
+        "ck"
+      ]
+    },
+    "yawning": {
+      "phonics": [
+        "yawn",
+        "ing"
+      ]
+    },
+    "haven't": {
+      "phonics": [
+        "hav",
+        "en't"
+      ]
+    },
+    "until": {
+      "phonics": [
+        "un",
+        "til"
+      ]
+    }
+  },
+  "look": "Watercolour and pencil, detailed and beautiful, for an older child: never babyish. No readable letters or numbers anywhere. Rich, golden and a little grand, like an old storybook for older children. Leaven is a beautiful city made of bread dough: rounded walls, plump roofs, soft windows, a leaning clock tower, and a bridge, all the colours of cream, wheat and toasted gold. Before it rises it is flat and pale, like a thick blanket with small lumps in it. It must look soft and puffy, never sticky or dirty, and nobody ever eats it. The hill outside the city is real grass. Ruby is ten, small, with brown skin, a cloud of dark curly hair, blue striped pyjamas and a big coat. Dorothea, the baker, is about sixty-five, broad and strong, with pale skin, grey hair in a scarf, floury arms, a brown apron, and one leg a little shorter than the other. The Mayor is long and thin, with a pointed beard, a nightshirt and his gold chain. The bakehouse is a long, low, arched stone room under the street, with a stone table as long as the room.",
+  "pictures": {
+    "p01": "The whole golden city of Leaven early in the morning, rounded and plump, with a leaning clock tower and steam rising softly between the roofs. This is the cover too: leave the top third plain for the title.",
+    "p02": "A tall, soft house at night with its front cut away. It is gently sinking, and a family sleeps on three floors, one a little squashed above another.",
+    "p03": "Ruby sits up in bed at a round, soft window, wide awake, with her chin in her hands. Over the flat dark roofs is one star.",
+    "p04": "Ruby, in her pyjamas and big coat, creeps across the flat, pale city by moonlight. Ahead of her, gold light comes up out of a small round grating in the ground.",
+    "p05": "Seen from above through the round grating: Dorothea, strong and alone, pushes an enormous fold of pale dough down a stone table that goes on out of sight.",
+    "p06": "Three small scenes side by side: Ruby's father taps his egg with a spoon, her teacher points at a jar of bubbles, and the Mayor, in his chain, writes a letter with a very long feather pen.",
+    "p07": "Pink dawn over a completely flat, pale city, like a rumpled quilt, all the way to the hill. One small dark curly head has come up out of it.",
+    "p08": "People in nightclothes crawl and wriggle out of flat, floppy buildings. The clock tower lies curled across the square. Cross pigeons walk up and down on it.",
+    "p09": "A great crowd in nightcaps and blankets fills the flat square. The Mayor stands on the fallen clock tower. In the middle, everybody has turned to look at one small girl with her hand up.",
+    "p10": "Dorothea asleep in a wooden chair, with one boot on and one in her hand. Behind her, thousands and thousands of small neat chalk lines cover the wall and climb over the arched ceiling.",
+    "p11": "Ruby stands in front of the sleeping baker with her arms out to both sides. The Mayor has stopped with his mouth open. Behind them, the teacher, on tiptoe with a lantern, counts the marks.",
+    "p12": "The crowd on the bakehouse steps, all the way up and out into the daylight, with their heads down and their nightcaps in their hands. Quiet, warm light.",
+    "p13": "Ruby's father, in pyjamas, rolls up his sleeves at the end of the long stone table. Others do the same behind him. A coat lies over Dorothea, who sleeps on.",
+    "p14": "Hundreds of people along the endless stone table, floury to the ears, push and pull a mountain of dough. The Mayor has dough on his beard. Ruby stands on a stool and shows them how to fold.",
+    "p15": "The city again, golden, but all wrong and wonderful: crooked roofs, stairs into the empty air, a Mayor-shaped dent in the town hall, and a bridge in a fat, shining plait over the river.",
+    "p16": "Close up: a postman with his thumb in a small dent in a soft golden wall, smiling like a child. All along the wall, other people hold up their own thumbs.",
+    "p17": "Dorothea stands with one boot on in front of the plaited bridge, with one hand flat on it. The whole city has stopped behind her. Nobody dares to breathe.",
+    "p18": "Dorothea and the Mayor, side by side, look up at the fat plaited bridge. The Mayor looks at his feet. She has just begun to smile, on one side.",
+    "p19": "A very long paper list with rows of plain marks hangs on the bakehouse door and rolls away down the steps. People wait in line with pencils. Dorothea reads the top of it with her hand on her heart.",
+    "p20": "Ruby and Dorothea, hand in hand, climb a grassy hill at night. Ruby's father comes behind them with a small lantern, yawning. Below them the city lies flat and pale.",
+    "p21": "Sunrise from the hill. Ruby and Dorothea sit side by side on the grass, seen from behind, small, with Ruby's father asleep on his back beside them, and the whole city rises below them, gold, with its crooked library, its leaning tower and its plaited bridge."
+  }
+}

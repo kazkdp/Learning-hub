@@ -1,0 +1,479 @@
+{
+  "id": "juno-and-the-lift",
+  "title": "Juno and the Lift",
+  "band": "y2",
+  "topic": "Strange and funny",
+  "series": "Juno and the Lift",
+  "cloth": "lavender",
+  "coverPage": 8,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "Juno lived at the top of a tall building, with Mum and an old dog called Tuppence. The lift had one button for the street and five buttons for the floors.\nOn the way up, Juno pressed all five, in order. One. Two. Three. Four. Five.",
+    "So the lift stopped at every floor.\nDing! On One, it smelled of toast.\nDing! On Two, somebody was playing a trumpet.\nDing! On Three, a man was talking to his plant.\nDing! On Four, a cat looked at Tuppence, and Tuppence looked at the cat.\nDing! Five was home.",
+    "It took a long time, and that was fine. Tuppence was slow. Her legs were stiff, and the ground was hard. She took one step, and then she had a rest.\nThe small bell on her collar went tink.\nOne step. Tink. Rest.",
+    "On Tuesday, they came home from the park. One. Two. Three. Four. Five.\nJuno stopped, with her finger in the air.\nThere was one more button. It was round and fat. It had not been there on Monday.",
+    "There was no floor six. Above floor five, there was only the roof.\nJuno thought about that. But when there is a next button, you press it.\nIt went in slowly, like a thumb into a cushion.\n\"Six,\" said Juno.",
+    "Ding! Toast.\nDing! Trumpet.\nDing! Plant.\nDing! Cat.\nDing! Home. Nobody got out.\nThe doors shut, and the lift went up. It stopped. This time, it did not go ding.",
+    "The doors opened. Everything was soft. The hills were soft. The trees were soft, and they leaned on each other.\nJuno put one foot out. The ground sank under her shoe, and came slowly up again. It did not make a sound.",
+    "Tuppence put out one paw. She took one step.\nShe did not have a rest. She took another step, and that one was a bounce.",
+    "Then Tuppence ran! She had not run since Juno was three.\nWhen she went up, her ears went down. When she came down, her ears went up.\nTink! Tink! Tink!",
+    "\"Excuse me,\" said one of the hills.\nIt was not a hill. It was somebody very big and very round. \"My name is Hush,\" he whispered. \"What is that?\"\n\"That is Tuppence,\" said Juno. \"She is a dog.\"\n\"Not the dog,\" said Hush. \"The little pointed noise.\"",
+    "Hush clapped his big soft hands. Nothing. He stamped his big soft foot. Nothing. On floor six, nothing had ever gone tink.\n\"Again, please,\" said Hush. He shut his eyes to listen.\nTink.",
+    "Behind them, the doors shut, and the lift went away.\n\"It always comes back,\" said Juno.\nThey counted it down. Five. Four. Three. Two. One. They counted it up again. One. Two. Three. Four. Five. Six.\nAnd there it was.",
+    "It was time to go home. Tuppence looked at the lift. It had a hard floor. She sat down and would not get in.\nHush looked at her stiff old legs. He pulled up a piece of hill, as big as a pillow, and put it in the corner of the lift.\n\"It grows back,\" he said.",
+    "Juno took the bell off Tuppence's collar. \"This is for you,\" she said. \"You do it like this.\"\nTink.\nHush held the bell in both hands. He was so happy that he did not say anything at all.",
+    "On Wednesday, there were five buttons. Juno pressed them all, in order.\nTuppence lay in her soft corner all the way up, with her paws in the air.",
+    "That night, Juno lay in bed and looked at the ceiling. There was no floor six. There was only the roof.\nTink.\n\"Good night, Hush,\" said Juno."
+  ],
+  "layouts": [
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "inset",
+    "left",
+    "right",
+    "inset-right",
+    "corner-left",
+    "left",
+    "right",
+    "inset-right",
+    "left",
+    "right",
+    "inset",
+    "inset-right"
+  ],
+  "talk": {
+    "order": [
+      3,
+      9,
+      14
+    ],
+    "questions": [
+      {
+        "ask": "What did Juno give to Hush?",
+        "right": "The bell",
+        "wrong": [
+          "The button",
+          "The pillow"
+        ]
+      }
+    ]
+  },
+  "newWords": {
+    "juno": {
+      "phonics": [
+        "ju",
+        "no"
+      ]
+    },
+    "tall": {
+      "phonics": [
+        "t",
+        "all"
+      ]
+    },
+    "building": {
+      "phonics": [
+        "build",
+        "ing"
+      ]
+    },
+    "mum": {
+      "phonics": [
+        "m",
+        "u",
+        "m"
+      ]
+    },
+    "tuppence": {
+      "phonics": [
+        "tupp",
+        "ence"
+      ]
+    },
+    "street": {
+      "phonics": [
+        "s",
+        "t",
+        "r",
+        "ee",
+        "t"
+      ]
+    },
+    "buttons": {
+      "phonics": [
+        "butt",
+        "ons"
+      ]
+    },
+    "floors": {
+      "phonics": [
+        "f",
+        "l",
+        "oor",
+        "s"
+      ]
+    },
+    "pressed": {
+      "phonics": [
+        "press",
+        "ed"
+      ]
+    },
+    "ding": {
+      "phonics": [
+        "d",
+        "i",
+        "ng"
+      ]
+    },
+    "smelled": {
+      "phonics": [
+        "smell",
+        "ed"
+      ]
+    },
+    "toast": {
+      "phonics": [
+        "t",
+        "oa",
+        "s",
+        "t"
+      ]
+    },
+    "playing": {
+      "phonics": [
+        "play",
+        "ing"
+      ]
+    },
+    "trumpet": {
+      "phonics": [
+        "trum",
+        "pet"
+      ]
+    },
+    "man": {
+      "phonics": [
+        "m",
+        "a",
+        "n"
+      ]
+    },
+    "plant": {
+      "phonics": [
+        "p",
+        "l",
+        "a",
+        "n",
+        "t"
+      ]
+    },
+    "fine": {
+      "phonics": [
+        "f",
+        "i-e",
+        "n"
+      ]
+    },
+    "legs": {
+      "phonics": [
+        "l",
+        "e",
+        "g",
+        "s"
+      ]
+    },
+    "stiff": {
+      "phonics": [
+        "s",
+        "t",
+        "i",
+        "ff"
+      ]
+    },
+    "ground": {
+      "phonics": [
+        "g",
+        "r",
+        "ou",
+        "n",
+        "d"
+      ]
+    },
+    "bell": {
+      "phonics": [
+        "b",
+        "e",
+        "ll"
+      ]
+    },
+    "collar": {
+      "phonics": [
+        "coll",
+        "ar"
+      ]
+    },
+    "tink": {
+      "phonics": [
+        "t",
+        "i",
+        "n",
+        "k"
+      ]
+    },
+    "tuesday": {
+      "phonics": [
+        "tues",
+        "day"
+      ]
+    },
+    "park": {
+      "phonics": [
+        "p",
+        "ar",
+        "k"
+      ]
+    },
+    "finger": {
+      "phonics": [
+        "fin",
+        "ger"
+      ]
+    },
+    "air": {
+      "phonics": [
+        "air"
+      ]
+    },
+    "been": {
+      "phonics": [
+        "b",
+        "ee",
+        "n"
+      ]
+    },
+    "monday": {
+      "phonics": [
+        "mon",
+        "day"
+      ]
+    },
+    "above": {
+      "phonics": [
+        "a",
+        "bove"
+      ]
+    },
+    "roof": {
+      "phonics": [
+        "r",
+        "oo",
+        "f"
+      ]
+    },
+    "thumb": {
+      "phonics": [
+        "th",
+        "u",
+        "mb"
+      ]
+    },
+    "doors": {
+      "phonics": [
+        "d",
+        "oor",
+        "s"
+      ]
+    },
+    "hills": {
+      "phonics": [
+        "h",
+        "i",
+        "ll",
+        "s"
+      ]
+    },
+    "trees": {
+      "phonics": [
+        "t",
+        "r",
+        "ee",
+        "s"
+      ]
+    },
+    "leaned": {
+      "phonics": [
+        "l",
+        "ea",
+        "n",
+        "ed"
+      ]
+    },
+    "sank": {
+      "phonics": [
+        "s",
+        "a",
+        "n",
+        "k"
+      ]
+    },
+    "shoe": {
+      "phonics": [
+        "sh",
+        "oe"
+      ]
+    },
+    "bounce": {
+      "phonics": [
+        "b",
+        "ou",
+        "n",
+        "ce"
+      ]
+    },
+    "run": {
+      "phonics": [
+        "r",
+        "u",
+        "n"
+      ]
+    },
+    "since": {
+      "phonics": [
+        "s",
+        "i",
+        "n",
+        "ce"
+      ]
+    },
+    "ears": {
+      "phonics": [
+        "ear",
+        "s"
+      ]
+    },
+    "excuse": {
+      "phonics": [
+        "ex",
+        "cuse"
+      ]
+    },
+    "hush": {
+      "phonics": [
+        "h",
+        "u",
+        "sh"
+      ]
+    },
+    "whispered": {
+      "phonics": [
+        "whis",
+        "per",
+        "ed"
+      ]
+    },
+    "pointed": {
+      "phonics": [
+        "point",
+        "ed"
+      ]
+    },
+    "noise": {
+      "phonics": [
+        "n",
+        "oi",
+        "se"
+      ]
+    },
+    "clapped": {
+      "phonics": [
+        "clapp",
+        "ed"
+      ]
+    },
+    "stamped": {
+      "phonics": [
+        "stamp",
+        "ed"
+      ]
+    },
+    "eyes": {
+      "phonics": [
+        "eye",
+        "s"
+      ]
+    },
+    "pillow": {
+      "phonics": [
+        "pill",
+        "ow"
+      ]
+    },
+    "grows": {
+      "phonics": [
+        "g",
+        "r",
+        "ow",
+        "s"
+      ]
+    },
+    "tuppence's": {
+      "phonics": [
+        "tupp",
+        "ence's"
+      ]
+    },
+    "happy": {
+      "phonics": [
+        "happ",
+        "y"
+      ]
+    },
+    "anything": {
+      "phonics": [
+        "an",
+        "y",
+        "thing"
+      ]
+    },
+    "wednesday": {
+      "phonics": [
+        "wednes",
+        "day"
+      ]
+    },
+    "lay": {
+      "phonics": [
+        "l",
+        "ay"
+      ]
+    },
+    "ceiling": {
+      "phonics": [
+        "ceil",
+        "ing"
+      ]
+    }
+  },
+  "look": "Soft watercolour and pencil on cream, few objects, lots of empty space, no letters or numbers anywhere. Juno is seven, with dark brown skin, short curly black hair, a yellow raincoat, and red boots. Tuppence is a big, old, shaggy brown dog with a grey face, long floppy ears, a red collar, and one small round gold bell. The lift is old and handsome: a small wooden room with a brass gate, a hard tiled floor, and a brass plate of plain round buttons with nothing written on them. One button is low down, for the street. Five are in a straight line going up. The sixth, on pages 4 to 14 only, is above them: bigger, rounder, soft and pale pink, like a tiny cushion. The building is warm and ordinary. Floor six is a different world, and should make you want to touch it: round hills like folded blankets, fat trees that lean on each other like pillows, pale pink, lavender and cream, with a soft light from everywhere. Nothing there has a hard edge or a corner. Hush is as big as a bus and the same colours as the hills, round and heavy like a beanbag, with small kind eyes, a shy smile, and big soft hands. He is gentle and never frightening. This must not look like any other picture book about a lift.",
+  "pictures": {
+    "p01": "Inside the lift. Juno stands on her toes and presses the top button of the line of five. Tuppence sits beside her and leans on her leg.",
+    "p02": "The tall building with its front wall left off, like a doll's house, five floors one above another. From the bottom: toast popping up in a kitchen, a girl with a trumpet, a man bending down to talk to a tall plant, a ginger cat on a mat, and at the top Juno's own front door. The lift, with Juno and Tuppence in it, is at the fourth floor, and the dog and the cat look at each other.",
+    "p03": "The pavement outside. Tuppence has stopped for a rest with one paw forward, tired and patient. Juno waits beside her, in no hurry at all. The small gold bell on the red collar is easy to see.",
+    "p04": "Close up: the brass plate with one low button, five round brass buttons in a line, and above them one big, soft, pale pink button. Juno's finger has stopped in the air just below it. Her eyes are wide.",
+    "p05": "Juno's finger sinks into the soft pink button as if it were a cushion. The button bulges round her finger. Tuppence looks up.",
+    "p06": "The outside of the tall building at dusk, with five rows of windows. The glowing lift is just above the top row, coming up through the roof into a soft pink cloud.",
+    "p07": "The open lift doors, seen from behind Juno and Tuppence. In front of them are soft, round hills and fat trees that lean on each other, pink, lavender and cream. Juno has put one red boot out, and the ground dips under it. One of the hills, a little way off, has two small closed eyes that you only find if you look.",
+    "p08": "Tuppence, facing us, in the middle of the first small bounce: all four paws just off the ground, very surprised and pleased. Soft hills behind. This is the cover too: leave the top third plain for the title.",
+    "p09": "Tuppence leaps high over a soft hill with her legs stretched out, like a young dog. The gold bell shines. Juno bounces below with both arms up, laughing.",
+    "p10": "One of the hills has opened its eyes: it is Hush, enormous, round and shy, bending down to look. Juno looks up at him, small and not afraid at all. Tuppence sits between them with her head on one side.",
+    "p11": "Hush sits with his eyes shut and one big hand behind his ear. Tuppence, close to him, shakes her head, and the bell swings. Juno watches Hush's face.",
+    "p12": "Juno, Tuppence and Hush sit in a row on a soft hill, seen from behind, and look at the lift's empty brass doorway. Juno holds up her fingers to count.",
+    "p13": "Tuppence sits outside the lift and looks away from its hard tiled floor. Hush gently tucks a soft pink piece of hill, as big as a pillow, into the corner of the lift. Behind him is a round dip where it came from, already filling up.",
+    "p14": "Hush holds the tiny gold bell on the palm of both huge hands and looks down at it with shining eyes. Juno stands in front of him with one finger out, having just shown him how. Tuppence has the red collar and no bell now.",
+    "p15": "Inside the lift the next day. Juno presses the top button of the line of five. There is no pink button. Tuppence lies on her back on the soft pink piece in the corner, with all four paws in the air and no bell on her collar.",
+    "p16": "Night. A wide, calm view: at the bottom, Juno in bed under a window, looking up and smiling, with Tuppence asleep on the rug. Above is only the pale ceiling and a great deal of quiet space."
+  }
+}
