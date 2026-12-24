@@ -2,7 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const chapters = { 'first-look': FirstLook, plants: Plants };
-  const route = Route.create({ app: 'science/living-things.html', order: Object.keys(chapters), parked: 'y1' });
+  const route = Route.create({ app: 'science/living-things.html', order: Object.keys(chapters) });
   const program = route.live(chapters);
   const asked = new URLSearchParams(location.search).get('ch');
   // The front page is the next lesson itself, so there is one Start and not two.

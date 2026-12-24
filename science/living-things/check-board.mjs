@@ -1,13 +1,13 @@
 // The lessons on the board (board.js). Run from any directory: node science/living-things/check-board.mjs
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 const file = name => new URL(name, import.meta.url);
 const read = name => readFileSync(file(name), 'utf8');
 const names = [...read('../living-things.html').matchAll(/src="living-things\/([^?]+)\?/g)].map(m => m[1]);
-const lessons = names.filter(n => n.startsWith('lessons/') && read(n).includes('Lessons.board['));
+const lessons = names.filter(n => ['actors.js','parts.js','book.js','lessons/seed.js'].includes(n) || n.startsWith('lessons/') && read(n).includes('register('));
 const { Garden, Board, Lessons, LessonPlayer } = runInNewContext(
-  ['garden.js', 'player.js', 'board.js'].map(read).join('\n') + '\nconst Lessons = { lessons: {}, questions: {} };\n' +
+  ['garden.js', 'player.js', 'board.js'].map(read).join('\n') + '\n\n' +
   lessons.map(read).join('\n') + '\n;({ Garden, Board, Lessons, LessonPlayer })',
   { Math, Object, Array });
 
@@ -22,23 +22,55 @@ function line(text, key) {
   if (key) assert(/\*.+\*/.test(text), 'no *key word*: ' + text);
 }
 for (const [id, l] of Object.entries(Lessons.board)) {
-  let weight = art(l.painting);
+  seen.clear();
+  let weight = 0;
+  const add = name => weight += art(name);
+  ['garden',l.painting,...(l.art||[])].flat().forEach(add);
+  if (l.days || id==='new-leaf') ['rays','sun','star','moon'].forEach(add);
+  if (l.water || id==='new-leaf') ['can','drop','wet'].forEach(add);
+  if (id==='new-leaf') add('sunShoot');
+  const words = [...l.words,...(l.known||[]),...Object.values(l.later||{}).flat()];
+  for (const q of [l.show,...Object.values(l.arrive||{})]) {
+    assert(q.parts <= (q===l.show ? 5:2));
+    for (const m of q.act.toString().matchAll(/\.say\(\s*['"]([^'"]+)['"]/g)) line(m[1]);
+  }
+  for (const [step,arrival] of Object.entries(l.later||{})){
+    assert(arrival.length===1 && l.arrive[step],id);
+    const word=arrival[0];
+    assert(l.arrive[step].act.toString().includes(word),id+' arrival '+word);
+    assert(l.questions.filter(q=>q.step===+step).slice(0,2).some(q=>q.kind==='tag' && q.tray.includes(word)),word);
+    assert(!l.questions.some(q=>q.step<step && q.kind==='tag' && q.tray.includes(word)),word);
+  }
+  for (const word of l.words) {
+    assert([...l.yours,...l.questions.filter(q=>q.step===1)].some(q=>q.kind==='tag' && word in q.put),
+      id+': he never hangs '+word);
+  }
   const shown = [];
-  for (const q of [...l.yours, ...l.questions]) {
+  for (const q of [...l.yours, ...(l.gift?[l.gift]:[]), ...l.questions]) {
     line(q.ask, true);
     const pieces = q.scene ? l.scene(q.scene) : [];
     pieces.forEach(p => weight += art(p.art || p.id));
+    if (q.painting) [q.painting].flat().forEach(add);
+    if(q.open) {
+      add('@thumb');
+      assert(Object.values(q.open).some(handle=>handle.required!==false),q.id);
+      for(const [key,handle] of Object.entries(q.open)){
+        if(q.scene) for(const layer of handle.layers || [key]) assert(pieces.some(p=>p.id===layer),id+' missing '+layer);
+        assert(handle.rail?.length>=2 || handle.move==='wheel' && handle.radius>0,q.id);
+      }
+    }
+    for (const s of Object.values(q.spots||{})) if(s.icon) add(s.icon);
     if (q.tap) assert(q.right in q.tap, q.id);
-    else {
+    else if(!q.open) {
       assert(q.tray.length <= 4, q.id + ': too much in the tray');
       for (const [thing, spot] of Object.entries(q.put)) {
         assert(q.tray.includes(thing), q.id + ': ' + thing + ' is not in the tray');
         assert(spot === '*' || spot in q.spots, q.id + ': no place called ' + spot);
       }
-      if (q.kind === 'tag') Object.keys(q.spots).forEach(w => assert(l.words.includes(w), q.id + ': ' + w + ' is not in words'));
+      if (q.kind === 'tag') q.tray.forEach(w => assert(words.includes(w), q.id + ': ' + w + ' is not in words'));
       else for (const thing of q.tray) l.cards?.[thing] ? l.cards[thing].forEach(c => weight += art(c[0])) : weight += art(thing);
     }
-    if (l.yours.includes(q)) continue;
+    if (l.yours.includes(q)||q===l.gift) continue;
     line(q.yes);
     (typeof q.tip === 'string' ? [q.tip] : Object.values(q.tip)).forEach(t => line(t));
     shown.push(q);
@@ -47,7 +79,7 @@ for (const [id, l] of Object.entries(Lessons.board)) {
   assert(l.words.length <= 3, id + ': more than 3 new words');
   for (const step of [1, 2, 3]) {
     const list = shown.filter(q => q.step === step);
-    assert(list.length >= 4 && new Set(list.map(q => q.kind)).size >= 2, id + ': step ' + step + ' needs 4 questions of 2 kinds');
+    assert(list.length >= 5 && new Set(list.map(q => q.kind)).size >= 3, id + ': step ' + step + ' needs 5 questions of 3 kinds');
     assert(list.filter(q => q.tap).length * 2 <= list.length, id + ': step ' + step + ' has too much tapping');
   }
   // Fifty sittings: there is always another question, never the same one twice running.
@@ -62,6 +94,13 @@ for (const [id, l] of Object.entries(Lessons.board)) {
       last = item.id;
     }
   }
+  const core = weight;
+  // Count the most crowded cover too, even the alternatives for the child's flower.
+  {
+    readdirSync(file('art/garden/')).forEach(f=>add('~'+f.replace('.webp','')));
+    ['@tinyOak','@tinyHolly','@path','@poppy'].forEach(add);
+  }
+  if(process.env.FILES) console.log([...seen].join(" "));
   assert(weight < 1.6e6, id + ': pictures weigh ' + weight);
-  console.log(`${id}: ${shown.length} questions, pictures ${Math.round(weight / 1024)} KB`);
+  console.log(`${id}: ${shown.length} questions, pictures ${core} B, including garden ≤ ${weight} B`);
 }

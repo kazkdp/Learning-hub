@@ -55,10 +55,14 @@ const Nature = (() => {
     });
     await Promise.all([motion(sun, frames, ms), calm() ? null : motion(sun.firstChild, [{ rotate: '0deg' }, { rotate: '40deg' }], ms)]);
   }
-  async function days(w, speed = 1) {
+  async function days(w, speed = 1, { from } = {}) {
     const t = ms => ms / speed;
     w.tick();
     const day = layer(w, 'skyline', w.pieces), glow = layer(w, 'glow'), dark = layer(w, 'nightfall'), night = layer(w, 'skyline is-night');
+    // The bench and the cut-open pots have an uninterrupted skyline.
+    if(w.painting==='@pots'||w.painting==='@veg'){
+      day.style.clipPath=night.style.clipPath='inset(0 0 58%)';
+    }
     const sun = document.createElement('div');
     sun.className = 'sunDisc';
     for (const name of ['rays', 'sun']) {
@@ -80,13 +84,29 @@ const Nature = (() => {
     };
     await Promise.all([sun, moon].flatMap(el => el.decode ? el.decode() : [...el.children].map(i => i.decode())).map(p => p.catch(() => {})));
     if (!day.isConnected) return;
-    await camera(w, 'garden', t(1200));
+    if (from) {
+      box(sun, from);
+      day.style.opacity = 1;
+      day.style.clipPath = 'none';
+      const [a,b,c,d] = views[w.view];
+      const [x,y,r] = from;
+      const start = w.project([a+x*c/900,b+y*d/600,r*c/900], 'garden');
+      const style = rect => {
+        const {left,top,width,height} = box(sun,rect).style;
+        return {left,top,width,height};
+      };
+      const frames = [style(from),style(start)];
+      await Promise.all([camera(w,'garden',t(1200)),motion(sun,frames,t(1200)),motion(sun.firstChild,[{rotate:'-35deg'},{rotate:'0deg'}],t(1200))]);
+      day.style.clipPath = '';
+      const path = [start,...arc(.62,1)];
+      await Promise.all([motion(sun,path.map(style),t(2400)),motion(sun.firstChild,[{rotate:'0deg'},{rotate:'45deg'}],t(2400))]);
+    } else await camera(w, 'garden', t(1200));
     if (!day.isConnected) return;
     day.style.opacity = 1;
     glow.style.opacity = .85;
     await Promise.all([
-      cross(sun, 0, 1, t(2700)),
-      calm() ? null : motion(glow, [{ opacity: .1 }, { opacity: .75, offset: .1 }, { opacity: 0, offset: .35 }, { opacity: 0, offset: .7 }, { opacity: .85 }], t(2700))
+      from ? null : cross(sun, 0, 1, t(2700)),
+      from || calm() ? null : motion(glow, [{ opacity: .1 }, { opacity: .75, offset: .1 }, { opacity: 0, offset: .35 }, { opacity: 0, offset: .7 }, { opacity: .85 }], t(2700))
     ]);
     if (!day.isConnected) return;
     await Promise.all([fade(glow, 0, t(700)), fade(dark, 1, t(700)), fade(night, 1, t(700)),
@@ -98,7 +118,7 @@ const Nature = (() => {
     if (!day.isConnected) return;
     await fade(day, 0, t(350));
     if (!day.isConnected) return;
-    await camera(w, w.home, t(1200));
+    if (w.home) await camera(w, w.home, t(1200));
     [day, glow, dark, night].forEach(el => el.remove());
   }
 
