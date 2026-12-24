@@ -24,6 +24,7 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - The Longest Marble Run in the World · Year 2 · Strange and funny
 - The Thing in Locker Nineteen · Year 4 · Strange and funny
 - The Last Train North · Year 4 · Mysteries · Idris
+- The Keeper of Slow Things · Year 5 · Strange and funny
 
 ## Kas's ideas
 
@@ -37,7 +38,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - The Missing Key · Year 2 · Mysteries · Ben
 - Frog and Owl and the Perfect Puddle · Year 3 · Poems and plays · Frog and Owl
 - Down to the Deepest Place · Year 4 · The real world
-- The Keeper of Slow Things · Year 5 · Strange and funny
 - The Quiet Witness · Year 6 · Mysteries · Idris
 - The Bubble That Did Not Pop · Reception · Strange and funny
 - The Big Box · Year 1 · Everyday stories
