@@ -9,6 +9,8 @@ ChatGPT paints, builds, tests and fixes these six lessons. Claude reads its list
 3. **Practice.** Three steps of five short goes. Step 1 is what he just did. In step 2 he has to think. Step 3 uses new plants or animals.
 4. **Another day.** The hub already brings back an old lesson after 1, 3, 7 and 21 days. When it does, it uses only the “Another day” goes.
 
+In the practice tables, the words in brackets are for building: the choices, the answer and what happens. Ollie doesn’t say them.
+
 When he gets one right, the thing really happens in the picture. When he gets one wrong, the piece goes back and Ollie gives the clue written here.
 
 He moves on by the hub’s usual rule, about 8 right out of 10. If he needs more goes, the same ones come back in a different order with different things to choose from.
@@ -172,6 +174,7 @@ Each animal answers to one simple hand movement. Too fast or too slow is never w
 - **Walk** (tortoise, cat): one tap is a few steps, and the legs really step.
 - **Slide** (snail): it follows his finger along the ground at its own slow pace. A tap ahead of it sends it there.
 - The tags say *flap*, *tap* and *slide*.
+- In practice, choosing the animal or the part is what is marked. Moving it afterwards is the reward: it can’t go wrong, and it isn’t marked.
 
 **Ollie’s part:** “I move my finger up and down.” “My robin flaps its wings and flies.”
 
@@ -182,28 +185,28 @@ Each animal answers to one simple hand movement. Too fast or too slow is never w
 | Moves his finger up and down | Each flap lifts the robin a little, until it lands on a branch | “Birds have wings. Most birds use them to fly.” |
 | Taps the frog | It folds its back legs, then leaps to the next stone | “Animals use their legs to walk and hop.” |
 | Slides his finger slowly | The snail glides along and leaves a silver trail | “The snail has no legs. It slides.” |
-| Touches the snail’s feeler | It pulls right into its shell, waits, then peeps out | “A shell is hard. It keeps the snail safe.” |
-| Hangs up the three words, in any order | Each part moves when its word is right | “Wing. Leg. Shell.” |
+| Taps the snail’s feeler | It pulls right into its shell, waits, then peeps out | “A shell is hard. It keeps the snail safe.” |
+| Hangs up the three words, in any order. Each empty tag has a thread to one part: the robin’s wing, the frog’s leg, the snail’s shell | Each part moves when its word is right | “Wing. Leg. Shell.” |
 
 ### Practice
 
 | Step | He is asked | Clue if it goes wrong |
 |---|---|---|
-| 1 | Fly the robin to its branch. | “Up and down, like a wing.” |
-| 1 | Hop the frog to the pond. | “Tap to make it hop.” |
-| 1 | Slide the snail to the leaf. | “Slide along the ground.” |
+| 1 | Who can fly to the branch? (robin, snail. Then he flies it there) | “Look for wings.” |
+| 1 | Who can hop to the pond? (frog, snail. Then he hops it there) | “Look for long back legs.” |
+| 1 | Who slides along the ground? (snail, robin. Then he slides it to the leaf) | “Look for the one with no legs.” |
 | 1 | Hang up the words. (*wing*, *shell*) | The clue for the word he is holding |
 | 1 | Which one has a shell? (snail, frog) | “A shell is hard and round.” |
 | 2 | The berry is high up. Who can fly to it? (robin, frog, snail) | “Look for wings.” |
-| 2 | Someone left this silver trail. Who was it? | “Who slides along the ground?” |
+| 2 | Someone left this silver trail. Who was it? (snail, frog, robin) | “Who slides along the ground?” |
 | 2 | This paper robin has a wing missing. Find it. (wing, leg, shell) | “That is a leg.” or “That is a shell.” |
 | 2 | Hang up *leg* on the one that has legs. (frog, snail) | “The snail slides. It has no legs.” |
-| 2 | Three paper animals each have a part missing. Give each one its own part. (robin: wing, frog: leg, snail: shell) | The clue for the part he is holding |
-| 3 | Fly the heron over the pond. | “Up and down, like a wing.” |
+| 2 | Give each animal its missing part. (three paper animals. robin: wing, frog: leg, snail: shell) | The clue for the part he is holding |
+| 3 | This is a heron. Find its wing. (he touches the wing or the leg on the heron. Then he flies it over the pond) | “Wings are for flapping.” |
 | 3 | Find the tortoise’s shell and hang up its word. | “A shell is hard.” |
 | 3 | The tortoise has a shell. Does it have legs too? Find one. | “Look under the shell.” |
 | 3 | Who has wings? (heron, tortoise, cat) | “Wings are for flapping.” |
-| 3 | Take all three across: the heron flies, the tortoise and the cat walk. | “Up and down, like a wing.” or “Tap to make it walk.” |
+| 3 | Who flies over the pond, and who walks round it? (he puts each animal on its way: the heron over, the tortoise and the cat round. Then they all go) | For the heron: “It has wings. It can fly.” For the others: “It has no wings. It walks.” |
 
 **Another day:** He meets a duck and a rabbit. He finds the one with wings, hangs up *wing* and *leg* (either animal’s leg is right), then flies the duck and hops the rabbit.
 
@@ -214,7 +217,7 @@ Say the clue for the word or part he is holding.
 | Word | Clue |
 |---|---|
 | *wing* | “Wings are for flapping.” |
-| *leg* | “Animals walk and hop on their legs.” |
+| *leg* | “Legs are for walking and hopping.” |
 | *shell* | “A shell is hard and round.” |
 
 ## Lesson 5: Whose shadow?
@@ -226,7 +229,7 @@ A sheet of paper hangs across the picture with a soft evening light behind it. E
 **How the torch works**
 
 - He drags the torch, and its light falls just above his finger, so his hand never hides what he is looking at. He can also tap a place, and the light glides there. The tag says *drag*.
-- Outside the light the shadow is only a very soft shape. The soft one and the sharp one are the same animal, moved by the same numbers.
+- Outside the light the shadow is only a very soft shape, too soft to tell who it is. The soft one and the sharp one are the same animal, moved by the same numbers.
 - Looking is never wrong. In a “Find it” go, he has found it when the part has been in the light for about half a second. The clue is said if he hasn’t found it after a while.
 - Nothing a shadow shows may name the animal: no colour, and no word on the screen.
 
@@ -238,9 +241,9 @@ A sheet of paper hangs across the picture with a soft evening light behind it. E
 |---|---|---|
 | Moves the torch over a new shadow | A tail comes into the light, and it moves | “A tail is at the back of an animal.” |
 | Moves it along | Four legs, then two pointed ears | “It has four legs.” |
-| Chooses who it is, from three pictures | The paper lifts, and the cat walks out | “It’s a cat!” |
+| Chooses who it is, from three pictures (cat, robin, snail) | The paper lifts, and the cat walks out | “It’s a cat!” |
 | Moves the torch over the next shadow | A beak comes into the light | “A beak is a bird’s mouth.” |
-| Chooses who it is | The paper lifts, and the duck swims off | “It’s a duck!” |
+| Chooses who it is, from three pictures (duck, cat, snail) | The paper lifts, and the duck steps into the pond and swims off | “It’s a duck!” |
 | Hangs up both words | The beak opens and the tail moves | “Beak. Tail.” |
 
 ### Practice
@@ -250,20 +253,22 @@ A sheet of paper hangs across the picture with a soft evening light behind it. E
 | 1 | Find the beak with your torch. (robin) | “A beak is on its face.” |
 | 1 | Find the tail with your torch. (cat) | “A tail is at the back.” |
 | 1 | Who is it? (robin, cat. The shadow is the robin) | “Look for a beak.” |
-| 1 | Hang up the words on the shadow. (*beak*, *tail*) | The clue for the word he is holding |
+| 1 | Hang up the words on the robin’s shadow. (*beak*, *tail*) | The clue for the word he is holding |
 | 1 | Who is it? (duck, rabbit. The shadow is the rabbit) | “Look at the ears.” |
-| 2 | Who is it? (duck, hen, robin. The shadow is the duck) | “Look at the feet.” |
+| 2 | Who is it? (duck, hen, robin. The shadow is the duck) | “Look at its wide, flat feet.” |
 | 2 | Two shadows, a snail and a frog. Which one has a shell? | “A shell is hard and round.” |
 | 2 | Two shadows, a hen and a rabbit. Which one has a beak? | “A beak is a bird’s mouth.” |
 | 2 | Give each shadow its animal. (cat, duck, snail) | “Look at the shape again.” |
 | 2 | Hang the right word on the lit part. (*beak*, *tail*, *wing*. The lit part is the robin’s tail) | The clue for the word he chose |
-| 3 | Only a tail shows behind the bush. Who is it? (cat, rabbit) | “This tail is long.” or “This tail is short.” |
-| 3 | Only a beak shows. Who is it? (heron, hen) | “This beak is long.” or “This beak is short.” |
+| 3 | Only a tail shows behind the bush. Who is it? (cat, rabbit. It is the cat) | “This tail is long.” |
+| 3 | Only a beak shows. Who is it? (heron, hen. It is the hen) | “This beak is short.” |
 | 3 | Who is it? (lizard, snail, tortoise. The shadow is the tortoise) | For the lizard: “Look for a shell.” For the snail: “Look for legs.” |
 | 3 | Two shadows, a heron and a cat. Find something they both have. (wing, leg, shell) | “Look at the other one too.” |
-| 3 | Now you choose. Make a shadow and ask someone who it is. | None. Nothing he picks is wrong |
+| 3 | Hang up the words on the hen’s shadow. (*beak*, *tail*) | The clue for the word he is holding |
 
 **Another day:** He looks at a pigeon and a squirrel in the light. He finds the one with a beak, the one with four legs, and something they both have. (tail, beak, wing)
+
+**For play, with no questions:** Make a shadow and ask someone who it is. Leave this out for now, like “Invent a plant”.
 
 ### Clues for the words
 
@@ -294,9 +299,9 @@ Each place is one wide, roomy picture in four or five paper layers. He slides it
 
 | He does | What happens | Ollie says |
 |---|---|---|
-| Slides the garden | He finds his own sunflower, the snail and the ladybird | “This is the garden.” |
+| Slides the garden | He finds a sunflower like the one he grew, the snail and the ladybird | “This is the garden.” |
 | Opens two paper doors | Waves roll in over the sand | “The seashore is where the land meets the sea.” |
-| Lifts the seaweed | A crab walks out sideways | “A crab has a hard shell and ten legs.” |
+| Lifts the seaweed in the shallow water at the edge of the sand | A crab walks out sideways | “A crab has a hard shell and ten legs. Two are claws.” |
 | Lets the seaweed go | It floats back down in the water | “Seaweed grows in the sea.” |
 | Takes the crab and the snail home | Each one goes to its own place and settles | “The crab lives at the seashore.” “The snail lives in the garden.” |
 | Hangs up the three words | Each thing moves when its word is right | “Seashore. Crab. Seaweed.” |
@@ -307,22 +312,22 @@ Each place is one wide, roomy picture in four or five paper layers. He slides it
 | Step | He is asked | Clue if it goes wrong |
 |---|---|---|
 | 1 | Take the crab home. | “The crab lives by the sea.” |
-| 1 | Take the ladybird home. | “The ladybird lives on plants.” |
+| 1 | Take the ladybird home. | “The ladybird lives in the garden.” |
 | 1 | Hang up the words. (*crab*, *seaweed*) | The clue for the word he is holding |
 | 1 | Which one is the seashore? | “Look for the sea.” |
-| 1 | Lift something to find the crab. (seaweed, bucket) | Looking is never wrong. Under the bucket is only sand: “Not there. Try the other one.” |
-| 2 | One thing is in the wrong place. Take it home. (the crab is in the garden) | “Where does it live?” |
-| 2 | Take four things home. (crab, gull, snail, ladybird) | The clue for the thing he is holding |
+| 1 | Find the seaweed and lift it. (seaweed, rock. The crab walks out from under it) | “Seaweed is green and soft.” |
+| 2 | One thing is in the wrong place. Take it home. (the crab is in the garden, with the snail and the ladybird) | “That lives in the garden. Look again.” |
+| 2 | Take four things home. (crab, seaweed, snail, sunflower) | The clue for the thing he is holding |
 | 2 | Find something that is the same in both. (bird, sand, grass) | “Is it in the other place too?” |
 | 2 | Find something only the seashore has. (sand, bird, Sun) | “The garden has that too.” |
-| 2 | What is under your feet here? (sand for the shore, soil for the garden) | “Look at the ground.” |
-| 3 | A different beach, with rocks. Find the seaweed. (seaweed, rock, bucket) | “Seaweed grows in the sea.” |
+| 2 | What is under your feet in the garden? (soil, sand) | “Look at the ground.” |
+| 3 | A different beach, with rocks. Find the seaweed. (seaweed, rock, gull) | “Seaweed is green and soft.” |
 | 3 | A different garden. Find something that lives there. (hedgehog, crab, gull) | “That lives by the sea.” |
 | 3 | Take four things home, to the new beach and the new garden. (crab, gull, hedgehog, squirrel) | The clue for the thing he is holding |
 | 3 | Find something that is the same in both. (Sun, sea, flower) | “Is it in the other place too?” |
-| 3 | Find something only this garden has. (flower, bird, Sun) | “Both places have that.” |
+| 3 | Find something only the garden has. (flower, bird, Sun) | “Both places have that.” |
 
-**Another day:** He does it with a pond and a wood. He takes the frog, the duck, the squirrel and the acorn home, then finds one thing that is the same in both (bird, water, acorn) and one that only the pond has (water, bird, Sun).
+**Another day:** He does it with a pond and a wood. A pigeon already sits in the wood. He takes the frog, the duck, the squirrel and the acorn home, then finds one thing that is the same in both (bird, water, acorn) and one that only the pond has (water, bird, Sun).
 
 ### Clues for the words
 
@@ -332,9 +337,9 @@ Say the clue for the word or part he is holding.
 |---|---|
 | *seashore* | “Look for the sea.” |
 | *crab* | “A crab has a hard shell.” |
-| *seaweed* | “Seaweed grows in the sea.” |
+| *seaweed* | “Seaweed is green and soft.” |
 
-For taking things home, the clue says where it lives: “The crab lives by the sea.” “The gull lives by the sea.” “The snail lives in the garden.” “The ladybird lives on plants.” “The hedgehog lives in the garden.” “The squirrel lives in trees.” “The frog lives by the pond.” “The duck lives on the pond.” “The acorn grows on a tree.”
+For taking things home, the clue says where it lives: “The crab lives by the sea.” “The gull lives by the sea.” “The snail lives in the garden.” “The ladybird lives in the garden.” “The hedgehog lives in the garden.” “The squirrel lives in the trees.” “The seaweed grows in the sea.” “The sunflower grows in the garden.” “The frog lives by the pond.” “The duck lives on the pond.” “The acorn grows on a tree.”
 
 ## Pictures
 
@@ -348,8 +353,8 @@ We use what we have first. ChatGPT paints only what this list names, in thick la
 | Animals that move, in parts | Robin: body with head, wing, lower beak, tail, legs. Frog: body, front leg, back leg in two pieces. Snail: body, shell, feeler. Heron: body with neck, wing, legs. Tortoise: shell, head, leg. Cat, walking: body with head, front leg, back leg, tail. Duck: body with head, wing, foot, lower beak. Rabbit: body with head, front leg, back leg, tail. Crab: body, walking leg, claw. Gull: body, wing. Seaweed: one strand, used many times |
 | The animals’ place (lesson 4) | Sky, far hedge, grass bank, a branch, and a pond with stepping stones. The same pond comes back in lesson 6 |
 | The seashore | Sky, sea, waves, sand and rocks, each on its own layer. The beach with rocks is the same one with more rocks |
-| The garden to look around, and the wood | The same kind of layers, with empty space for the animals. The different garden is the same one with other flowers and a fence |
-| A bucket, a bush | One of each |
+| The garden to look around, and the wood | The same kind of layers, with empty space for the animals. The different garden is the same one with other flowers, a fence and a tree for the squirrel |
+| A bush | One, to hide behind in lesson 5 |
 | Shadow sheet and torch | One sheet of paper with a soft light behind it. The shadows are made from the animal pictures we have |
 | The seed wheel, the album and the flip book | Plain paper, with room for the pictures |
 
@@ -366,9 +371,9 @@ ChatGPT puts these in `ch-first-look.js` and `kit/curriculum.js` for lessons 4 t
 | name | Move like it | Whose shadow? | Two places |
 | line | Make the animals move. | Shine your torch and find out. | Look around the garden and the seashore. |
 | skill | How animals move, and the parts they use | Telling an animal from one of its parts | What lives in a garden and at the seashore |
-| step 1 note | Move a robin, a frog and a snail, and name a wing and a shell | Find a beak and a tail, and say whose shadow it is | Take the crab and the ladybird home, and find the seashore |
+| step 1 note | Say who flies, who hops and who slides, and name a wing and a shell | Find a beak and a tail, and say whose shadow it is | Take the crab and the ladybird home, and find the seashore |
 | step 2 note | Say who can fly, who slides, and which part is missing | Tell shadows apart by their parts | Say what is the same in both places, and what is not |
-| step 3 note | Do it again with a heron, a tortoise and a cat | Tell who it is from only a tail or a beak | Do it again with another beach and another garden |
+| step 3 note | Do it again with a heron, a tortoise and a cat | Tell who it is from only a tail or a beak, and find a part two animals share | Do it again with another beach and another garden |
 | homeTip | Move like an animal together: flap, hop or slide. Ask which part the animal uses. | Make shadows on a wall with a torch and some toy animals. Take turns to guess who it is. | Look at photos of a beach and a garden together. Find one thing that is the same and one that is different. |
 
 In `kit/curriculum.js`, the chapter's summary becomes: Plant a seed, watch it grow into a sunflower, move like the animals and look around a garden and the seashore.
