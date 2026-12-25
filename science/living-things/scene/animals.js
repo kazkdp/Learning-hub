@@ -4,9 +4,10 @@ LivingScene.animals = (() => {
   const pieces = {
     robin:'body wing tail leg jaw', frog:'body arm thigh foot', snail:'body shell feeler',
     heron:'body wing leg', duck:'body wing leg jaw', tortoise:'shell head leg',
-    cat:'body arm leg tail', rabbit:'body arm leg tail'
+    cat:'body arm leg tail', rabbit:'body arm leg tail', gull:'body wing', crab:'body leg claw'
   };
   const birds = {
+    gull:{body:[-102,-93,204],shoulder:[24,-56,139],wing:[-34,-48],beak:[83,-68],tip:[-91,-50]},
     robin:{body:[-54,-163,150], shoulder:[6,-104,116], tail:[-25,-91,86],
       leg:[-8,-49,44], jaw:[73,-132,26], wing:[-23,-90], beak:[89,-131], tip:[-91,-70]},
     heron:{body:[-52,-239,127],shoulder:[-2,-143,134],leg:[-18,-99,67],
@@ -20,7 +21,7 @@ LivingScene.animals = (() => {
   // last foothold until swing, then reaches the next one before taking load.
   function foot(a,phase) {
     const {stride,distance=0} = a;
-    const pitch = a.name==='tortoise'?38:64;
+    const pitch = a.name==='tortoise'?38:a.name==='crab'?33:64;
     // End on a whole pair of strides. The first and last swings are shorter.
     const span = distance ? distance/Math.max(1,Math.round(distance/pitch)) : pitch;
     const cycle = Math.floor(stride/span-phase);
@@ -59,7 +60,21 @@ LivingScene.animals = (() => {
       put(id,0,0,width,.5,0,0,sx); ctx.restore();
     }
     const rock = Math.sin(a.stride*(name==='tortoise'?.33:.196))*2;
-    if (!pieces[name]) {
+    if (name==='crab') {
+      // Four walking legs on each side. The two front claws hinge separately.
+      for (const d of [-1,1]) for (let i=0;i<4;i++) {
+        const [dx,lift] = foot(a,((i+(d>0?1:0))%2)*.5);
+        const reach = 78-i*8, drop = 35+i*3;
+        ctx.save(); ctx.translate(d*(39-i*4),-79+i*10+rock);
+        // The tip is (.97,.99) and the hip (.07,.22) in the painted leg.
+        ctx.transform(d,0,dx/drop,1+(lift-rock)/drop,0,0);
+        put('leg',0,0,reach,.07,.22,0,1,drop/(.515*reach));
+        ctx.restore();
+      }
+      put('body',0,-72+rock+breathe,119);
+      for (const d of [-1,1]) put('claw',d*37,-54+rock,54,.87,.17,
+        d*(wiggle*.46+.08*breathe),d);
+    } else if (!pieces[name]) {
       draw(name,0,0,200,{ay:1});
     } else if (bird) {
       const {body,shoulder:[x,y,width],leg,jaw,tail} = bird;
