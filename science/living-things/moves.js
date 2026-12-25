@@ -436,8 +436,8 @@ Moves.roll = (b,id,t,dx,dy) => {
     if(!el)continue;
     el.style.visibility=(t>=.5)===back?'visible':'hidden';
     el.style.translate=(dx*t)+'% '+(dy*t-38*turn)+'%';
-    el.style.rotate=side*(t-(back?1:0))*166+'deg';
-    el.style.scale='1 '+(1-.2*turn);
+    el.style.rotate=side*turn*8+'deg';
+    el.style.scale='1 '+Math.abs(Math.cos(t*Math.PI));
     el.style.filter='brightness('+(1-.19*turn)+')';
   }
 };
