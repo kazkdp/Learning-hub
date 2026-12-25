@@ -206,6 +206,20 @@
       "series": "Slow Street",
       "cover": "books/slow-street/cover.webp",
       "book": "books/slow-street/book.json"
+    },
+    {
+      "id": "the-comet-yard",
+      "title": "The Comet Yard",
+      "band": "y3",
+      "pageCount": 16,
+      "topic": "Strange and funny",
+      "cloth": "blue",
+      "ground": "#144B48",
+      "ink": "#FFF1C9",
+      "endPage": 13,
+      "series": "The Comet Yard",
+      "cover": "books/the-comet-yard/cover.webp",
+      "book": "books/the-comet-yard/book.json"
     }
   ]
 }

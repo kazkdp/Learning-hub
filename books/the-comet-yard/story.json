@@ -6,6 +6,21 @@
   "series": "The Comet Yard",
   "cloth": "blue",
   "coverPage": 3,
+  "cover": {
+    "page": 3,
+    "ground": "#144B48",
+    "ink": "#FFF1C9",
+    "title": [
+      "The Comet",
+      "Yard"
+    ],
+    "letters": "poster",
+    "zoom": 1.38,
+    "x": 0.48,
+    "y": 0.5,
+    "floor": 0.82
+  },
+  "endPage": 13,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "A comet cannot stop. It is the first thing you learn at the Comet Yard. So when a comet needs mending, it comes in fast, drops onto the great round track, and goes round and round while you work.",
