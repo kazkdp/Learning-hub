@@ -11,3 +11,8 @@
 }
 #ask:has(#line:empty){visibility:hidden}
 .window .targets{z-index:3}
+/* The nest is quiet, but the hedgehog is alive even in winter. */
+@keyframes tuckedBreath { 0%,100% {scale:1} 46% {scale:1.035 1.085} }
+.window [data-piece="winterSleeper"] {
+  transform-origin:50% 92%;animation:tuckedBreath 5.7s ease-in-out infinite
+}

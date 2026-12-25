@@ -1220,3 +1220,16 @@ Board.crowd=({from,to,places,art,size,id='visitor',rail=[[110,520],[774,520]],an
   const tab=Book.handle('tab',...rail,{layers:scene.map(p=>p.id),travel:0,ms,paint});
   return {scene,tab,paint};
 };
+
+// The same rain fills a dry pool or a newly dug one.
+Board.fillPond=async b=>{
+    const water=b.world.get('pool'),cloud=b.world.get('cloud')||b.add('cloud',[450,116,299,169],'@rainCloud');
+    if(!Paper.calm())for(let i=0;i<16;i++){
+      const drop=b.add('shower'+i,[323+i*47%260,162,16,24],'drop');
+      Garden.motion(drop,[{opacity:0},{opacity:1},{translate:'0 960%',opacity:0}],670+i*63).then(()=>drop.remove());
+    }
+    delete water.dataset.sign;
+    await Garden.motion(water,[{scale:water.style.scale||'0'},{scale:'1'}],1770);
+    water.style.scale=1;
+    await Field.light(cloud);
+  };
