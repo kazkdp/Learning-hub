@@ -9,7 +9,7 @@ For the next Claude thread. Written 25 Dec 2026.
 - `PLAN.md`: how we plan, and the Reception plan. Kas agreed it on 25 Dec.
 - `SCRIPT-RECEPTION.md`: the script for all six lessons.
 - `example/`: the sunflower minute Kas loves. It shows how everything must move.
-- ChatGPT builds lesson 1 first, on the branch `living-things-reception`. Kas sees it before the other five are built.
+- ChatGPT builds lesson 1 first, on the branch `living-things-new-reception`. Kas sees it before the other five are built.
 
 ## What happens next
 
@@ -17,7 +17,7 @@ For the next Claude thread. Written 25 Dec 2026.
 2. Lessons 2 and 3, then 4 to 6.
 3. A new front page to match, once the six are done. The old one still shows a bean on a cane.
 4. The six go live together when Kas says so. Then their old lessons, pictures and `example/` can be deleted.
-5. His son plays Reception. Then the Year 1 plan, made the way `PLAN.md` says.
+5. Kas’s son plays Reception. Then the Year 1 plan, made the way `PLAN.md` says.
 
 When the lessons go live, Claude changes the names, skills and home tips of the six stages in `ch-first-look.js` and `kit/curriculum.js`. The ids stay.
 
