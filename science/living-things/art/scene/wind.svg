@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="268" viewBox="0 0 260 134">
+<defs><linearGradient id="cloud" x2=".3" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#c0dce9"/></linearGradient></defs>
+<path fill="url(#cloud)" d="M36 100C-10 99 -7 36 40 39C47 9 79 -4 105 10C141 -12 178 4 187 35C214 22 255 37 254 67Q253 98 217 100Z"/>
+<path fill="#fcfbef" d="M12 72Q8 37 45 43Q62 -7 108 17C75 9 60 25 49 49Q22 44 12 72Z"/>
+<path fill="#91b9d3" d="M22 94C50 98 53 81 52 75C66 81 89 78 98 66C125 80 151 78 167 58Q178 80 204 74Q218 92 247 83Q242 100 215 100H36Z"/>
+<path fill="#f8fcfa" d="M52 110H193C231 110 200 83 196 103C198 73 244 114 194 116H57ZM8 122H149Q184 134 150 129L7 128Z"/>
+</svg>

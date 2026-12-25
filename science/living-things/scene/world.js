@@ -2,7 +2,7 @@
 const LivingScene = { lessons: {} };
 LivingScene.world = function(canvas) {
   let ctx = canvas.getContext('2d');
-  const extras = ['lady-body','lady-cover','lady-leg','lady-wing'];
+  const extras = ['wind','soil-lid','lady-body','lady-cover','lady-leg','lady-wing'];
   const ART = Object.fromEntries('sun rays moon star drop can grain'.split(' ')
     .map(n => [n, 'living-things/art/scene/' + n + '.webp']));
   ART.acorn = 'living-things/art/plants/acorn.webp';
@@ -194,10 +194,29 @@ LivingScene.world = function(canvas) {
   function drawLayer(l, f, y0) { const s = Math.exp(mix(Math.log(Hh / 760), Math.log(cam.s), f)); ctx.save(); ctx.translate(W / 2, Hh / 2 - (cam.y * f + -150 * (1 - f)) * s); ctx.scale(s, s); ctx.drawImage(l.c, -l.w / 2, y0, l.w, l.h); ctx.restore(); }
 
   function paint(printing = false) {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawSky(); drawLayer(far, .3, -260); drawLayer(near, .62, -150);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (S.sample) {
+      const [span,cy] = {stem:[S.len+20,-S.len/2],leaf:[152,0],flower:[238,-S.len],root:[236,82]}[S.sample];
+      ctx.translate(W/2,Hh/2); ctx.scale(W/span,W/span); ctx.translate(0,-cy);
+      plant.paint(ctx,S,clock); return;
+    }
+    drawSky(); drawLayer(far, .3, -260); drawLayer(near, .62, -150);
     ctx.save(); ctx.translate(W / 2, Hh / 2 - cam.y * cam.s); ctx.scale(cam.s, cam.s);
     ctx.drawImage(ground.c, -ground.w / 2, -40, ground.w, ground.h);
-    drawWet(); drawHole(); plant.paint(ctx, S, clock);
+    drawWet(); drawHole();
+    for (const state of [S,...(S.neighbours || [])]) {
+      ctx.save(); ctx.translate(state.x || 0,0); plant.paint(ctx,state,clock); ctx.restore();
+    }
+    if (S.lid != null) draw('soil-lid',0,0,335,{ay:0,sy:Math.cos(S.lid*Math.PI)});
+    if (S.cloud != null) {
+      const x = mix(-440,365,S.cloud);
+      draw('wind',x,-609,216);
+      ctx.strokeStyle = '#fffcdf'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      for (let i=0;i<3;i++) {
+        const a = x+50-i*19, y = -557+i*28;
+        ctx.beginPath(); ctx.moveTo(a,y); ctx.quadraticCurveTo(a+62,y+14,a+118,y-6); ctx.stroke();
+      }
+    }
     if (!printing) { drawBits(); frame.threads?.(ctx); }
     ctx.restore();
     const low = S.day ? clamp(1 - Math.sin(clamp(S.sun) * Math.PI) * 2.1) * (1 - S.night) : 0;

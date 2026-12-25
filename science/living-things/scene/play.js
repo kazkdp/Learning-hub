@@ -12,9 +12,15 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
     el.type = 'button'; el.className = 'scene-thing' + (o.tag ? ' is-tag' : ''); el.style.cssText = `width:${w}px;height:${h}px`; el.innerHTML = inner; el.setAttribute('aria-label', name); document.body.append(el);
     const t = { name, el, home, w, h, x: 0, y: 0, tx: 0, ty: 0, rot: 0, trot: 0, held: false, away: null, ...o };
     el.dataset.item = name;
+    if (S.guided && !show.on) {
+      const tag = document.createElement('span');
+      home.classList.add('guided');
+      tag.className = 'flip-tag tray-cue'; tag.innerHTML = '<b>drag</b><i></i>';
+      el.append(tag);
+    }
     const h0 = homeOf(t); t.x = t.tx = h0.x; t.y = t.ty = h0.y;
     let start = null;
-    el.addEventListener('pointerdown', e => { if (t.locked || show.on) return; el.setPointerCapture(e.pointerId); start = { x: e.clientX, y: e.clientY, dx: t.x - e.clientX, dy: t.y - e.clientY, far: false }; t.held = true; t.away = null; el.style.zIndex = 60; stir(); });
+    el.addEventListener('pointerdown', e => { if (t.locked || show.on) return; stopPreview(); el.setPointerCapture(e.pointerId); start = { x: e.clientX, y: e.clientY, dx: t.x - e.clientX, dy: t.y - e.clientY, far: false }; t.held = true; t.away = null; el.style.zIndex = 60; stir(); });
     el.addEventListener('pointermove', e => { if (!start) return; if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 9) start.far = true; t.tx = e.clientX + start.dx; t.ty = e.clientY + start.dy; stir(); });
     const end = e => { if (!start) return; const f = start.far; start = null; t.held = false; el.style.zIndex = ''; if (e.type === 'pointercancel') return; f ? t.drop?.(t) : t.tap?.(t); };
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
@@ -39,11 +45,32 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
   let idle = 0, hint = null;
   const stir = () => { idle = w.clock; };
   let help, level = 0;
+  let preview;
+  function stopPreview() {
+    if (!preview) return;
+    preview.hand.remove(); preview.item.away = null; preview = null;
+  }
+  function guideTray() {
+    const item = things.find(t=>!t.locked && !t.el.hidden);
+    if (!item || item.previewed || !item.el.querySelector('.tray-cue')) return;
+    things.forEach(t=>t.previewed = true);
+    const hand = new Image(); hand.src = '../kit/art/turn/hand.webp'; hand.alt = '';
+    hand.className = 'scene-hand'; document.body.append(hand);
+    const token = preview = {hand,item};
+    tween(1.55,k=>{
+      if (preview !== token) return;
+      const a = homeOf(item), b = centre(pic);
+      item.away = () => ({x:mix(a.x,b.x,k*.13), y:mix(a.y,b.y,k*.13)});
+      hand.style.left = item.x-28+'px'; hand.style.top = item.y-8+'px';
+    },t=>Math.sin(t*Math.PI)**2).then(()=>{ if (preview === token) stopPreview(); });
+  }
   function ready(text, source, target, perform, prompted) {
     hint = text; level = 0; stir();
     help = { source, target, perform, prompted };
+    if (S.guided) guideTray();
   }
   function quiet() {
+    stopPreview();
     hint = null;
     document.querySelectorAll('.scene-glow').forEach(el => el.classList.remove('scene-glow'));
   }
@@ -270,6 +297,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
       async yours() {
         await start();
         helper(() => show(lesson, { again: true, yours }));
+        S.guided = !!lesson.guided;
         await lesson.turn(api);
         yours();
       }
@@ -473,6 +501,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
   // A question may have several placements. Only the whole answer counts.
   async function question(q, { free, done, again }) {
     stop(); await start(q.species);
+    S.guided = !!q.guided;
     guard.startItem();
     let shown = !!q.progress?.assisted, recorded = false;
     const slot = t => q.order.indexOf(t.name);

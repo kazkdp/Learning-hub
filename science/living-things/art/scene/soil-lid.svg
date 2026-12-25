@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="528" viewBox="0 0 360 264">
+<defs><linearGradient id="earth" x2=".2" y2="1"><stop stop-color="#ac7551"/><stop offset="1" stop-color="#6f422e"/></linearGradient></defs>
+<path fill="url(#earth)" d="M3 6L95 8L138 4L243 8L357 4L355 154L358 231L347 251L244 254L189 263L112 253L28 257L1 236Z"/>
+<path fill="#bf8961" d="M5 6L355 4L352 12L133 18L9 11L3 221Z"/>
+<path fill="#774130" d="M23 87Q39 62 61 84L59 89L35 94ZM274 182Q284 163 309 180L310 187L277 189ZM86 211L106 195L116 213Z"/>
+<path fill="#c8976d" d="M22 84Q39 56 59 83L36 90ZM276 179Q285 159 309 178L279 184ZM86 207L105 193L114 209Z"/>
+</svg>

@@ -51,3 +51,47 @@ LivingScene.gestures = function({w,c,pic,add}) {
   frame.layout = layout;
   return {mark,cue,remove,clear};
 };
+
+// A pull stays where he leaves it. Tapping or pressing Enter completes the stroke.
+LivingScene.stroke = async function(api,{name,line,point,set,result,offset,axis = 'x',size = 84}) {
+  const {w,c,pic} = api, ui = LivingScene.gestures(api);
+  let at = 0, hold, busy = false;
+  const move = n => { at = w.clamp(n); set(at); };
+  const from = () => point(at);
+  const el = ui.mark(name,from,'walker');
+  el.style.width = size+'px'; el.style.height = Math.min(size,80)+'px';
+  el.dataset.pull = name;
+  const hint = ui.cue('pull',from,()=>point(1),k=>move(.13*k),offset);
+  await new Promise(done => {
+    async function finish(shown = false) {
+      if (busy) return;
+      busy = true; hint.clear(); c.quiet();
+      if (shown) result?.assist();
+      const start = at;
+      await w.tween(.22+1.55*(1-at),k=>move(w.mix(start,1,k)));
+      ui.clear(); done();
+    }
+    for (const button of [el,hint.tag]) {
+      button.onpointerdown = e => {
+        if (busy || hold) return;
+        hint.finish(); c.stir(); button.setPointerCapture(e.pointerId);
+        hold = {id:e.pointerId,x:e.clientX,y:e.clientY,at};
+      };
+      button.onpointermove = e => {
+        if (hold?.id !== e.pointerId) return;
+        const distance = (axis === 'x' ? e.clientX:e.clientY)-hold[axis];
+        c.stir();
+        if (Math.abs(distance)>5) hold.drag = true;
+        if (hold.drag) move(hold.at+distance/(point(1)[axis]-point(0)[axis]));
+      };
+      button.onpointercancel = () => { hold = null; };
+      button.onpointerup = e => {
+        if (hold?.id !== e.pointerId) return;
+        const tapped = !hold.drag; hold = null;
+        if (tapped || at>.89) finish();
+      };
+      button.onclick = e => { if (!e.detail) finish(); };
+    }
+    c.ready(line,()=>el,()=>hint.tag,()=>finish(true),result?.noteHelp);
+  }).then(w.live(w.run));
+};

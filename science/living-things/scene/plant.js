@@ -51,10 +51,10 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
   /* ---------- the stem: a line of points from the collar to the tip ---------- */
   function stemLine() {
     const L = Math.max(.01, S.len), n = 44, ds = L / n, hl = Math.min(L, 74), pts = [];
-    const lean = (S.sway || 0) + part(S.G, .02, .3) * (S.night ? 0 : clamp(S.sun, 0, 1) - .5) * .2 + (calm ? 0 : Math.sin(clock * .9) * .012 * part(S.G, 0, .4)) + S.react.stem * Math.sin(clock * 8) * .09;
+    const lean = (S.bend || 0) + (S.sway || 0) + part(S.G, .02, .3) * (S.night ? 0 : clamp(S.sun, 0, 1) - .5) * .2 + (calm ? 0 : Math.sin(clock * .9) * .012 * part(S.G, 0, .4)) + S.react.stem * Math.sin(clock * 8) * .09;
     let x = 0, y = S.base ?? COLLAR;
     for (let i = 0; i <= n; i++) {
-      const s = i * ds, a = lean * Math.pow(s / L, 1.6) + .035 * Math.sin(s / 62) * part(L, 60, 200) + S.hook * 2.75 * part(s, L - hl, L);
+      const s = i * ds, a = (S.tilt || 0) + lean * Math.pow(s / L, 1.6) + .035 * Math.sin(s / 62) * part(L, 60, 200) + S.hook * 2.75 * part(s, L - hl, L);
       pts.push({ x, y, a, s }); x += Math.sin(a) * ds; y -= Math.cos(a) * ds;
     }
     return pts;
@@ -172,6 +172,16 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
   function paint(context, state, time) {
     ctx = context; S = state; clock = time; species = LivingScene.species[S.species];
     const line = stemLine();
+    if (S.sample) {
+      if (S.sample === 'root') { ctx.translate(0,-COLLAR); drawRoots(); }
+      if (S.sample === 'stem') drawStem(line);
+      if (S.sample === 'flower') drawFlower(line);
+      if (S.sample === 'leaf') {
+        const l = leavesOn(line)[1];
+        piece(l.name,0,0,l.size);
+      }
+      return;
+    }
     ctx.save(); ctx.translate(0,(S.base ?? COLLAR)-COLLAR); drawRoots(); ctx.restore();
     if (S.len > 0 && S.fall <= 0) { drawStem(line); drawLeaves(line); drawSeed(line); } else { drawSeed(line); drawLeaves(line); drawStem(line); }
     drawFlower(line);

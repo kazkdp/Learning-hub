@@ -100,7 +100,20 @@ LivingScene.lessons['leaf-flower'] = (() => {
       await c.say(line);
     }
     await lady.fly({x:135,y:-12});
+    const garden = LivingScene.garden(api);
+    const neighbour = garden.pair('marigold');
+    neighbour.root = 0;
+    await w.tween(1.3,k=>{
+      w.S.x = -208*k; neighbour.x = w.mix(850,208,k);
+    });
+    const missing = 'This one has no *roots*.';
+    await garden.wind(missing); await c.say(missing);
+    const roots = 'The *root* holds the plant in the ground.';
+    c.write(roots);
+    await garden.repair(neighbour,['root'],roots); await c.say(roots);
+    const stays = 'Now it *stays up*.';
+    await garden.wind(stays); await c.say(stays);
   }
-  return {title:'The ladybird walk',cover:w=>({...w.adult(),y:-279,span:578,
+  return {guided:true,title:'The ladybird walk',cover:w=>({...w.adult(),y:-279,span:578,
     bug:{s:301,angle:.12,wings:0,stride:1,size:74}}),show,turn,questions:[]};
 })();
