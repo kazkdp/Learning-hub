@@ -1113,7 +1113,7 @@ Board.turnAway=id=>b=>{
       const animal=b.add('passenger',[...at,106,54],art);
       for(let i=start;i<path.length;i++){
         const route=path.slice(0,i+1),[x,y]=point(route);
-        const stop=ends[route]?[x,516]:[x,y];
+        const stop=ends[route]?[x,516]:[x+(i+1===path.length?(x<450?-133:133):0),y];
         await Promise.all([card,animal].map(async(el,j)=>{
           const size=j?[106,54]:[124,68];
           const frame=([cx,cy])=>({left:(cx-size[0]/2)/9+'%',top:(cy-size[1]/2)/6+'%'});
