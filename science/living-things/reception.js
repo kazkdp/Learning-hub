@@ -121,10 +121,11 @@ function Reception({
 
   // The garden as he has grown it so far.
   async function cover() {
+    const paper = paperLesson(ladder.stage);
+    if (paper) return scene.cover(stage.querySelector('.window'), paper);
     const first = !animals && !plants && ladder.stage === 1;
     await world.look('garden', 'garden', 0);
     if (phase !== 'cover') return;
-    if (paperLesson(ladder.stage)) return scene.cover(stage.querySelector('.window'), paperLesson(ladder.stage));
     const n = Math.max(first && state.seen.includes(1) ? 1 : 0, program.program().garden || 0, plants || animals ? 6 : ladder.stage-1);
     Keepsakes.draw(world,n,program.program());
   }

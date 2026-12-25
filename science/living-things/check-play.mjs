@@ -218,7 +218,9 @@ async function sceneLesson(id,probe,errors) {
     return el.evaluate(e => {
       const r = e.getBoundingClientRect(), x = r.x+r.width/2, y = r.y+r.height/2;
       const top = document.elementFromPoint(x,y);
-      if (e.disabled || !(e.contains(top) || top?.contains(e))) throw Error(e.getAttribute('aria-label')+' is covered, disabled or off screen');
+      // On a phone the ladybird, her tag and her stops overlap. A press goes to the nearest vein, not to the button on top.
+      const stops = e.dataset.walk && top?.closest('.joint');
+      if (e.disabled || !(e.contains(top) || top?.contains(e) || stops)) throw Error(e.getAttribute('aria-label')+' is covered, disabled or off screen');
       return {x,y};
     });
   }

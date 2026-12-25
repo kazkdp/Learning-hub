@@ -2,7 +2,8 @@
 // To change branches she must walk back through their junctions.
 LivingScene.ladybird = function(w, plant) {
   const {clamp, mix, TAU} = w;
-  const bug = plant.bug = {s:16, branch:null, d:0, stride:0, angle:0, wings:0};
+  const bug = plant.bug = {s:16, branch:null, d:0, stride:0, angle:0, wings:0,
+    get size() { return clamp(42/w.cam.s,47,80); }};   // she stays big enough to see on a phone
   // All eight leaf targets share this frame's transformed veins.
   let stamp, current;
   function geometry() {

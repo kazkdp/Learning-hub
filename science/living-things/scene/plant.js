@@ -256,7 +256,7 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
     if (S.bug) {
       const b = S.bug;
       const p = b.air || (b.branch == null ? at(line,b.s) : S.walker.point(b));
-      LivingScene.drawLady(ctx,draw,b,p,b.size || 47);
+      LivingScene.drawLady(ctx,draw,b,p,b.size);
     }
   }
   return { paint, height, geometry, at, tip: () => stemLine().pop() };

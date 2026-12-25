@@ -52,7 +52,8 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
   }
   function guideTray() {
     const item = things.find(t=>!t.locked && !t.el.hidden);
-    if (!item || item.previewed || !item.el.querySelector('.tray-cue')) return;
+    // Only in his first go: in a question the hand could point at a wrong answer, or give the right one away.
+    if (S.asking || !item || item.previewed || !item.el.querySelector('.tray-cue')) return;
     things.forEach(t=>t.previewed = true);
     const hand = new Image(); hand.src = '../kit/art/turn/hand.webp'; hand.alt = '';
     hand.className = 'scene-hand'; document.body.append(hand);
@@ -207,7 +208,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
       let picked = false;
       const go = shown => {
         if (t.locked) return;
-        quiet(); t.locked = true; t.away = at;
+        quiet(); t.locked = true; t.away = at; t.el.classList.remove('scene-picked');
         if (shown) onHelp?.(true);
         resolve();
       };
@@ -298,7 +299,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
       async yours() {
         await start();
         helper(() => show(lesson, { again: true, yours }));
-        S.guided = !!lesson.guided;
+        S.guided = !!lesson.guided; S.asking = false;
         await lesson.turn(api);
         yours();
       }
@@ -501,7 +502,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
   // A question may have several placements. Only the whole answer counts.
   async function question(q, { free, done, again }) {
     stop(); await start(q.species);
-    S.guided = !!q.guided;
+    S.guided = !!q.guided; S.asking = true;
     guard.startItem();
     let shown = !!q.progress?.assisted, recorded = false;
     const slot = t => q.order.indexOf(t.name);

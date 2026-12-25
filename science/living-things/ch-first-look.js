@@ -11,22 +11,22 @@ const FirstLook = (() => {
       { note: 'Do it again with a marigold' }
     ]
   }, {
-    id: 'leaf-flower', band: 'eyfs', name: 'Leaves, then a flower',
-    line: 'Put the Sun in the sky.', skill: 'Recognising plant parts',
+    id: 'leaf-flower', band: 'eyfs', name: 'The ladybird walk',
+    line: 'Take the ladybird up the plant.', skill: 'The parts of a plant, and what holds it up',
     branch: 'aet-learn', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Name the leaf and the flower, and take a bee to drink' },
-      { note: 'Say what comes next, and choose water or light' },
-      { note: 'Find leaves and flowers on other plants' }
+      { note: 'Take the ladybird to the stem, a leaf and the flower, and see what roots do' },
+      { note: 'Say where she is, and put back a missing part' },
+      { note: 'Find the same parts on a marigold' }
     ]
   }, {
-    id: 'apple-branch', band: 'eyfs', name: 'From flower to seed',
-    line: 'Open the pod.', skill: 'Flowers, fruit and seeds',
+    id: 'apple-branch', band: 'eyfs', name: 'Round and round',
+    line: 'Turn the wheel from seed to seed.', skill: 'A flower makes new seeds',
     branch: 'aet-flex', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'See a pod grow from a flower, and open it' },
-      { note: 'Find the seeds in a pod and in an apple' },
-      { note: 'Put the story in order, and plant the new seed' }
+      { note: 'Find the new seeds in the flower, and plant one' },
+      { note: 'Fill the missing pieces of the wheel, and say what comes next' },
+      { note: 'Do it again with a marigold' }
     ]
   }, {
     id: 'garden-animals', band: 'eyfs', name: 'Who lives here?',
