@@ -73,6 +73,33 @@ const Plants = (() => {
       { note: 'A still snail and a toy car' },
       { note: 'Sort living and not living things' }
     ]
+  }, {
+    id: 'seeds-bulbs', band: 'y2', ref: '19', name: 'Seeds and bulbs',
+    line: 'Open the side of the pot', skill: 'Plants from bulbs',
+    branch: 'aet-comm', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Plant a bulb and watch a tulip grow' },
+      { note: 'Seeds and bulbs' },
+      { note: 'Daffodils and onions' }
+    ]
+  }, {
+    id: 'plant-needs', band: 'y2', ref: '20', name: 'What a plant needs',
+    line: 'Open the cupboard', skill: 'What plants need',
+    branch: 'aet-flex', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Water, light and warmth' },
+      { note: 'Find what each plant needs' },
+      { note: 'Every plant needs them' }
+    ]
+  }, {
+    id: 'grow-big', band: 'y2', ref: '21', name: 'From seed to grown plant',
+    line: 'Pull it up the cane', skill: 'How a plant grows up',
+    branch: 'aet-comm', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'A sunflower grows from a seed' },
+      { note: 'Young and grown plants' },
+      { note: 'Round and round again' }
+    ]
   }];
   return { title: 'Plants', STAGES };
 })();

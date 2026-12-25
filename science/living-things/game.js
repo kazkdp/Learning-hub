@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const chapters = { 'first-look': FirstLook, plants: Plants, animals: Animals };
+  const chapters = { 'first-look': FirstLook, plants: Plants, animals: Animals, habitats: Habitats };
   const route = Route.create({ app: 'science/living-things.html', order: Object.keys(chapters) });
   const program = route.live(chapters);
   const asked = new URLSearchParams(location.search).get('ch');
