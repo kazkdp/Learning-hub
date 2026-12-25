@@ -182,16 +182,16 @@ const Actors = (() => {
       await b.draw(robin.parts);
       await motion(b.world.pieces,[{translate:'0 -6%'},{translate:'0 1%'},{translate:'0 0'}],620);
     },
-    async bend(b){
+    async bend(b,project=at=>at){
       b.clearSpots();
-      const berry=b.add('berry',[187,487,70]);
+      const berry=b.add('berry',project([187,487,70]));
       await motion(berry,[{translate:'0 -115%'},{translate:'0 0'},{translate:'-12% -5%'},{translate:'0 0'}],640);
       const head=b.world.get('head');
       const parts=['breast','wing','head'].map(id=>b.world.get(id));
       const origin=parts.map(el=>el.style.transformOrigin);
       parts.forEach((el,i)=>el.style.transformOrigin=['29% 90%','26% 113%','87% 146%'][i]);
       await Promise.all([...parts.map(el=>motion(el,[{rotate:'0deg'},{rotate:'-29deg',offset:.41},{rotate:'-29deg',offset:.57},{rotate:'0deg'}],1650)),
-        (async()=>{await wait(Paper.calm()?50:620);berry.remove();const bend=b.add('bend',[440,318,529,448]);parts.forEach(el=>el.hidden=true);b.world.get('feet').hidden=true;
+        (async()=>{await wait(Paper.calm()?50:620);berry.remove();const bend=b.add('bend',project([440,318,529,448]));parts.forEach(el=>el.hidden=true);b.world.get('feet').hidden=true;
           await motion(bend,[{rotate:'0deg'},{rotate:'-4deg'},{rotate:'0deg'}],350);bend.remove();parts.forEach(el=>el.hidden=false);b.world.get('feet').hidden=false;})()]);
       parts.forEach((el,i)=>el.style.transformOrigin=origin[i]);
       await robin.rest(b);
