@@ -1141,7 +1141,7 @@ Board.turnAway=id=>b=>{
     return {scene,choice,follow,flip,point,unfold};
   }
   // Let him hear a printed question without selecting an answer.
-  document.addEventListener("pointerdown",event=>{
+  if(typeof document!=="undefined")document.addEventListener("pointerdown",event=>{
     const frame=event.target.closest(".window");
     if(!frame || event.target.closest("button"))return;
     const questions={legs:"Does it have legs?",back:"Does it have a backbone?",flower:"Does it have flowers?",cone:"Does it have cones?"};
