@@ -38,7 +38,7 @@ LivingScene.animals = (() => {
   }
   function at(a,part) {
     const bird = birds[a.name];
-    const point = bird ? {wing:bird.wing,beak:bird.beak,tail:bird.tip,leg:[0,-19]} :
+    const point = a.name==='hen'?{beak:[-95,-177],tail:[77,-147]} : bird ? {wing:bird.wing,beak:bird.beak,tail:bird.tip,leg:[0,-19]} :
       a.name==='cat'?{tail:[-95,-80],leg:[40,-24],ears:[68,-115]} :
       a.name==='tortoise'?{leg:[43,-16],shell:[-16,-65]}:
       {leg:[-47,-34],shell:[-24,-70],feeler:[79,-83]};
@@ -59,7 +59,9 @@ LivingScene.animals = (() => {
       put(id,0,0,width,.5,0,0,sx); ctx.restore();
     }
     const rock = Math.sin(a.stride*(name==='tortoise'?.33:.196))*2;
-    if (bird) {
+    if (!pieces[name]) {
+      draw(name,0,0,200,{ay:1});
+    } else if (bird) {
       const {body,shoulder:[x,y,width],leg,jaw,tail} = bird;
       const sweep = -.36 + 1.53*flap;
       function wing(far) {

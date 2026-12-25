@@ -3,11 +3,12 @@
 LivingScene.places = (() => {
   const A = LivingScene.animals;
   function art() {
-    const files = {hedgerow:'scene/hedgerow.svg',bank:'scene/bank.svg'};
+    const files = {hedgerow:'scene/hedgerow.svg',bank:'scene/bank.svg',screen:'scene/screen.svg'};
     for (const [animal,list] of Object.entries(A.pieces))
       for (const part of list.split(' ')) files[animal+'-'+part] = 'scene/'+animal+'-'+part+'.webp';
-    for (const id of ['branch','pool']) files[id] = 'scene/'+id+'.webp';
-    for (const id of ['berry','leaf']) files[id] = 'reception/'+id+'.webp';
+    for (const id of ['branch','pool','bush','torch']) files[id] = 'scene/'+id+'.webp';
+    for (const id of ['berry','leaf','lizard','pigeon']) files[id] = 'reception/'+id+'.webp';
+    for (const id of ['squirrel','hen']) files[id]='plants/'+id+'.webp';
     return files;
   }
   function garden(draw,pan=0) {

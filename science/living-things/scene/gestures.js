@@ -54,7 +54,7 @@ LivingScene.gestures = function({w,c,pic,add}) {
     pic.onpointerdown = pic.onpointermove = pic.onpointerup = pic.onpointercancel = null;
   }
   frame.layout = layout;
-  return {mark,cue,remove,clear};
+  return {mark,cue,remove,clear,layout};
 };
 
 // A pull stays where he leaves it. Tapping or pressing Enter completes the stroke.

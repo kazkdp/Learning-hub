@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="940" viewBox="0 0 750 470">
+  <defs>
+    <radialGradient id="evening" cx=".5" cy=".48" r=".66">
+      <stop stop-color="#ffe9b2"/><stop offset=".64" stop-color="#f4cf9c"/><stop offset="1" stop-color="#d79977"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#evening)" d="M0 0H750V462Q604 452 432 464T0 460Z"/>
+  <path fill="#aa5d3940" d="M0 30Q200 25 375 32T750 29V35Q558 42 375 35T0 34Z"/>
+  <path fill="#ffefc8" d="M0 30Q200 25 375 32T750 29V31Q558 38 375 34T0 32Z"/>
+</svg>
