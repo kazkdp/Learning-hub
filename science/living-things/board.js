@@ -621,7 +621,14 @@ const Board = (() => {
           support: shown ? 'assisted' : prompted || misses ? 'prompted' : 'none'
         });
         const line = plain(shown ? q.yes.replace(/^Yes! /, '') : q.yes);
-        const next = () => { if (active()) done(); };
+        // Keep the result visible through the answer, then put the place right.
+        let leaving=false;
+        const next = async () => {
+          if(!active() || leaving)return;
+          leaving=true;
+          if(q.restore)await q.restore(api);
+          if(active())done();
+        };
         strip.put(shown ? 'clue' : 'yes', line, next);
         const speech = voiceOn() ? Kit.speakThen(line, 12000) : wait(0);
         timer = setTimeout(async () => {
@@ -1191,7 +1198,7 @@ Board.stepped=cards=>{
 
 // Each position owns a cut-out. Only the travellers beyond the common
 // count move. A reversible answer follows the same clock as the tab.
-Board.crowd=({from,to,places,art,size,id='visitor',rail=[[110,520],[774,520]],answer,fly=false,side=1,ms=2900})=>{
+Board.crowd=({from,to,places,art,size,id='visitor',rail=[[110,520],[774,520]],answer,ground,fly=false,side=1,ms=2900})=>{
   const low=Math.min(from,to),count=Math.max(from,to);
   const scene=places.slice(0,count).map(([x,y],i)=>
     Book.piece(id+i,[x,y,...size],art,{opacity:i<from?1:0}));
@@ -1200,8 +1207,10 @@ Board.crowd=({from,to,places,art,size,id='visitor',rail=[[110,520],[774,520]],an
       const el=b.world.get(id+i),[x,y,w,h=w]=scene[i].at;
       const f=Math.max(0,Math.min(1,(to>from?t:1-t)*(count-low+1)*.5-(i-low)*.5));
       const u=f*f*(3-2*f);
-      const dx=(side>0?900+w-x:-w-x)*(1-u);
-      const dy=fly?-Math.sin(u*Math.PI)*Math.min(103,y-h/2):Math.sin(u*36)*4;
+      const entry=ground==null?u:Math.min(1,u*1.85);
+      const dx=(side>0?900+w-x:-w-x)*(1-entry);
+      const dy=fly?-Math.sin(u*Math.PI)*Math.min(103,y-h/2):Math.sin(u*36)*4+
+        (ground==null?0:(ground-y)*Math.min(1,(1-u)*2.18));
       el.style.opacity=f?1:0;
       el.style.translate=dx*100/w+'% '+dy*100/h+'%';
       el.style.rotate=(fly?12:5)*Math.sin(u*Math.PI*8)+'deg';
