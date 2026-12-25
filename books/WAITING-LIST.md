@@ -12,9 +12,10 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## Being made now
 
+- Where Is Cat? · Reception · Everyday stories · Antigravity, 25 Dec 2026
+
 ## Story ready
 
-- Where Is Cat? · Reception · Everyday stories
 - Wobbleton · Year 1 · Strange and funny
 - Ben and the Snowy Kitchen · Year 1 · Mysteries · Ben
 - The Longest Marble Run in the World · Year 2 · Strange and funny
