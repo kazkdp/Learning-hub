@@ -146,32 +146,7 @@ LivingScene.lessons['new-leaf'] = (() => {
     set(w,{...shot(w,'root'),y:127,span:280});
     w.look(127,485,280); w.moveCam(0,true);
     const tags = { root:{x:-146,y:192,px:-12,py:160}, seed:{x:146,y:59,px:0,py:74} };
-    const z = c.tagSize(), places = [];
-    const words = q.order.map(name => c.thing(name,z.w,z.h,name,{tag:true}));
-    const threads = {};
-    for (const [id,t] of Object.entries(tags)) {
-      const label = q.order.includes(id);
-      const el = add(pic,label ? 'label-slot' : 'seed-spot','button');
-      el.dataset.part = id; el.setAttribute('aria-label',label?'Empty tag':'Seed');
-      if (label) {
-        threads[id] = t;
-        el.style.width = z.w+'px'; el.style.height = z.h+'px';
-      }
-      places.push(el);
-    }
-    c.threads(threads);
-    frame.layout = () => {
-      for (const el of places) {
-        const s = tags[el.dataset.part];
-        const p = threads[el.dataset.part] ? toPic(c.slotX(s),s.y) : toPic(s.px,s.py);
-        el.style.left = p.x+'px'; el.style.top = p.y+'px';
-      }
-    };
-    await w.tween(.65,k => { S.threads = k; });
-    await match(words,places,(t,el) => t.name === el.dataset.part,q.ask,{
-      ...result, get misses() { return result.misses; },
-      land(t,el) { el.textContent = t.name; S.react[t.name] = 1; }
-    });
+    return LivingScene.labels({w,c,pic,add,match},q,result,tags);
   }
 
   async function planting({w,c,match},q,result) {

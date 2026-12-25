@@ -3,7 +3,12 @@
 LivingScene.ladybird = function(w, plant) {
   const {clamp, mix, TAU} = w;
   const bug = plant.bug = {s:16, branch:null, d:0, stride:0, angle:0, wings:0};
-  const geometry = () => w.plant.geometry(plant,w.clock);
+  // All eight leaf targets share this frame's transformed veins.
+  let stamp, current;
+  function geometry() {
+    if (stamp !== w.clock) { stamp = w.clock; current = w.plant.geometry(plant,stamp); }
+    return current;
+  }
   const onLeaf = (leaf,d) => {
     const pts = leaf.path, f = clamp(d/leaf.length)*(pts.length-1);
     const i = Math.min(Math.floor(f),pts.length-2), a = pts[i], b = pts[i+1];

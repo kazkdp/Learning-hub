@@ -3,6 +3,7 @@
 LivingScene.species = {
   sunflower: { tall: 430, disc: 44, petals: 13, seed: .66, pairs: [{ g: .16, r: .23, w: 128 }, { g: .34, r: .44, w: 116 }, { g: .5, r: .64, w: 88 }] },
   marigold: { tall: 302, disc: 30, petals: 16, seed: .235, pairs: [{ g: .16, r: .23, w: 123 }, { g: .31, r: .46, w: 106 }, { g: .49, r: .68, w: 77 }] },
+  poppy: { tall: 370, disc: 24, petals: 4, seed: .9, pairs: [{ g:.16, r:.23, w:115 }, { g:.33, r:.47, w:97 }, { g:.5, r:.68, w:72 }] },
   bean: { tall: 381, disc: 16, petals: 5, seed: .79, pairs: [{ g: .16, r: .28, w: 110 }, { g: .36, r: .6, w: 100 }] }
 };
 LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded, draw, spr, ink, calm }) {
@@ -61,7 +62,8 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
   }
   const at = (line, s) => { const L = line[line.length - 1].s || 1, f = clamp(s / L) * (line.length - 1), i = Math.min(line.length - 2, Math.floor(f)), k = f - i, p = line[i], q = line[i + 1]; return { x: mix(p.x, q.x, k), y: mix(p.y, q.y, k), a: mix(p.a, q.a, k) }; };
   function drawStem(line) {
-    if (S.len < 2) return;
+    if (S.hiddenParts?.stem || S.len < 2) return;
+    if (S.growing?.stem < 1) line = line.map(p=>at(line,p.s*S.growing.stem)).map((p,i)=>({...p,s:line[i].s}));
     const w0 = mix(8.5, 17, part(S.G, 0, .9)), shape = (k, off) => {
       const p = new Path2D(), W = i => w0 * (1 - .32 * i / line.length) * mix(.58, 1, part(line[i].s, 0, 34)) * k / 2;
       line.forEach((q, i) => { const c = Math.cos(q.a), s = Math.sin(q.a), w = W(i) - off; p[i ? 'lineTo' : 'moveTo'](q.x - c * w, q.y - s * w); });
@@ -113,7 +115,8 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
     return leaves;
   }
   function drawLeaves(line) {
-    for (const leaf of leavesOn(line)) piece(leaf.name,leaf.x,leaf.y,leaf.size,leaf.opts);
+    if (S.hiddenParts?.leaf) return;
+    for (const leaf of leavesOn(line)) piece(leaf.name,leaf.x,leaf.y,leaf.size*(S.growing?.leaf ?? 1),leaf.opts);
   }
   function geometry(state,time) {
     S = state; clock = time; species = LivingScene.species[S.species];
@@ -123,6 +126,7 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
 
   /* ---------- the flower: green covers, then yellow petals, fold out from the rim like paper ---------- */
   function drawFlower(line) {
+    if (S.hiddenParts?.flower) return;
     const bud = part(S.G, .56, .8); if (bud <= 0) return;
     const q = line[line.length - 1], B = clamp((S.G - .8) / .2), r = mix(7, species.disc, mix(bud * .72, 1, B)), wave = S.react.flower, list = [];
     for (let i = 0; i < 12; i++) list.push({ n: 'sepal', a: (i + .5) / 12 * TAU, k: 1, long: r * mix(1.05, 1.3, B), z: 3 });      // the green star behind the bud
@@ -132,6 +136,7 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
       list.push({ n: 'petal', a: (i + (ring ? 0 : .5)) / count * TAU, k: mix(-1, 1, t < 1 ? part(t, 0, 1) : 1) * (t >= 1 ? 1 : 1), long: mix(r * .9, ring ? 62 : 68, part(t, .3, 1)) * (1 + wave * .1 * Math.sin(clock * 10 - i)), z: ring });
     }
     ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.a + (wave ? Math.sin(clock * 6) * .08 * wave : 0));
+    if (S.growing?.flower != null) ctx.scale(S.growing.flower,S.growing.flower);
     const one = p => {
       if (Math.abs(p.k) < .02) return;
       ctx.save(); ctx.rotate(p.a); ctx.translate(0, -r * (p.k > 0 ? .86 : p.z === 2 ? 1.04 : .9));

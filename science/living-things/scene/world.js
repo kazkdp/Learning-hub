@@ -273,7 +273,7 @@ LivingScene.world = function(canvas) {
       if (over && can.rot < -22) { wetting = true; S.wet = Math.min(1, S.wet + dt / 3); for (spill += dt * 95; spill > 1; spill--) bits.push({ k: 'water', x: m.x + (Math.random() - .5) * 20, y: m.y + (Math.random() - .5) * 10, vx: -34 + Math.random() * 26, vy: 40, end: -6 }); }
     } else if (can) can.trot = 0;
     if (wetting !== step.was) { pour(wetting); step.was = wetting; }
-    S.walker?.step(dt); moveBits(dt); moveCam(dt); frame.step?.(dt);
+    S.walker?.step(dt); for (const p of S.neighbours || []) p.walker?.step(dt); moveBits(dt); moveCam(dt); frame.step?.(dt);
   }
   const frame = {};
   const plant = LivingScene.plant({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded, draw, spr, ink, calm });

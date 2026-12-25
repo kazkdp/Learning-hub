@@ -77,3 +77,6 @@
 .scene-thing:active .tray-cue,.scene-picked .tray-cue,.scene-used .tray-cue {visibility:hidden}
 #actions:has(.scene-home.guided) {row-gap:30px!important;padding-top:28px!important}
 @media(max-width:760px) {.tray-cue i {rotate:-90deg}}
+.joint.socket {width:clamp(48px,14cqh,100px);height:auto;aspect-ratio:1;background:#fffbea77;border:2px dashed #fff4d5;border-radius:14px}
+.socket .plant-piece {opacity:.45}
+.joint[hidden],.scene-thing[hidden],.scene-home[hidden] {display:none}
