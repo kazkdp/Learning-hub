@@ -72,8 +72,10 @@
   });
   const fish=Board.groupSigns({vertebrate:['@fishCard'],invertebrate:[]},true);
   const childAt=[450,290,187,530];
-  const child=put([p('child',childAt,'@standingChild'),p('ghost',childAt,'@childBackLayer',{opacity:.4})],
-    {'@childBack':'back'},{back:[450,229,90,159]},['shell'],{land:b=>b.add('spine',childAt,'@childBackLayer')});
+  // From behind: the bones start at the neck, under the hair.
+  const neck={clipPath:'inset(26% 0 0 0)'};
+  const child=put([p('child',childAt,'@childFromBehind'),p('ghost',childAt,'@childBackLayer',{opacity:.4,...neck})],
+    {'@childBack':'back'},{back:[450,229,90,159]},['shell'],{land:b=>{Object.assign(b.add('spine',childAt,'@childBackLayer').style,neck)}});
   const winged=[p('ring',[450,347,849,436],'@goldHoop',{objectFit:'fill'}),
     p('robin',[224,311,211,186],'@wingRobin'),p('bee',[453,271,188,165]),p('open',[675,318,232,178],'@ladyFlight')];
   const wrong=[...hoops,p('sign',[220,111,132,103],'@childBack'),p('none',[676,111,132,103],'@jellyCard'),

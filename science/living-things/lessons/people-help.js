@@ -27,7 +27,7 @@
   const pollution=p('brown',[318,445,636,160],band,{clipPath:'inset(0 0 0 27%)'});
   const fish=x=>p('brookFish',[x,463,149,68],'stickleback');
   const clean=[basket,fish(350),...pipe],dirty=[basket,fish(793),...pipe,pollution];
-  const tags={litter:tag(386,311,407,154),pollution:tag(488,487,653,545)};
+  const tags={litter:tag(386,311,490,132),pollution:tag(488,487,653,545)};
   const shut=(b,t)=>{
     const el=b.world.get('cap');delete el.dataset.sign;
     el.style.rotate=(-58+58*t)+'deg';el.style.translate=(-70*t)+'% '+(56*t)+'%';
@@ -46,6 +46,11 @@
   }
   async function clear(b){await flush(b);await swim(b)}
   async function tidy(b){
+    // The words leave with the things they name, so no pin is left pointing at nothing.
+    for(const word of ['litter','pollution']){
+      const el=b.world.labels.querySelector('[data-id="'+word+'"]');
+      if(el)motion(el,[{opacity:1},{opacity:0}],400).then(()=>el.remove());
+    }
     for(const id of ['can','bottle']){
       const el=b.world.get(id);if(!el)continue;
       await motion(el,[{scale:'1'},{translate:(id==='can'?'-129%':'-301%')+' -185%',scale:'.45'},
@@ -160,6 +165,6 @@
       {path:[235,315,132,268],nest:[724,308,169,154]},[],{painting:meadow,byPlace:true}),
     'ph-help':{...help,painting:meadow},
     'ph-tag-all':names([...dirty,trash[0],p('sign',[789,216,141,213],'@birdPost')],
-      {litter:tag(321,329,387,164),pollution:tags.pollution,'nature reserve':tag(779,153,699,63)},undefined,[],{restore:tidy})
+      {litter:tag(321,329,490,140),pollution:tags.pollution,'nature reserve':tag(779,153,699,63)},undefined,[],{restore:tidy})
   });
 })();

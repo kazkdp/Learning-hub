@@ -115,7 +115,8 @@
         await o.say('A pine has no flowers. It has a *cone*.');o.bead();
         await Promise.all([dry(b),o.say('Its *seeds* are inside.')]);o.bead();
       }),
-      3:demo(2,key.scene,async(o,b)=>{
+      3:demo(2,key.scene.map(s=>({...s,style:{...s.style,opacity:0}})),async(o,b)=>{
+        for(const s of key.scene)b.world.get(s.id).style.opacity='';
         await Promise.all([key.unfold(b),o.say('Here is the *key* again.')]);o.bead();
         await o.say('It works for *plants* too.');o.bead();
       })

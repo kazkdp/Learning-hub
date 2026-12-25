@@ -61,7 +61,7 @@
     for(const s of visitors.scene)b.add(s.id,s.at,s.art);
     await animate(b,t=>{visitors.paint(b,clamp(3*t));less.paint(b,clamp(1.5*t-.5));down(b,1-t,'right')},2050);
   };
-  const tags={more:tag(674,239,768,130),fewer:tag(229,218,130,130)};
+  const tags={more:tag(674,400,670,562),fewer:tag(229,400,230,562)};
   const tagOne=tag(478,230,718,149);
   const slugs=Board.crowd({from:1,to:6,places:dots(6,i=>[198+101*i,419+i%2*52]),size:[94,52],art:slug,id:'slug',
     answer(b,t){

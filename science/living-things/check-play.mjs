@@ -5,6 +5,7 @@
 // It also makes two small sheets for each lesson. Look at each once:
 //   <id>-questions.jpg  the picture after every right answer
 //   <id>-ollie.jpg      Ollie's turn and the arrivals, in order
+// Each question's picture is also saved full size (<question id>.jpg), to zoom in on one that looks wrong.
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
@@ -172,6 +173,7 @@ async function question(id, n, part = 0) {
   }, Object.keys(info.put).length));
   const frame = await page.evaluate(() => { const r = LivingThingsGame.board.world.frame.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; });
   const image = await page.screenshot({ clip: frame, type: 'jpeg', quality: 80 });
+  await writeFile(join(out, info.id + '.jpg'), image);
   await close();
   return { label: info.id, image, faults, text: info.id + ' (' + info.kind + ')' };
 }
@@ -179,11 +181,11 @@ async function question(id, n, part = 0) {
 async function ollie(id, step) {
   const faults = [], shots = [];
   const { page, close } = await open(id, faults);
-  if (step) await page.evaluate(([id, step]) => {
+  // Shown directly: Start would open another lesson when this one still waits for an earlier chapter.
+  await page.evaluate(([id, step]) => {
     const { board } = LivingThingsGame, lesson = Lessons.board[id];
-    board.show(lesson, { demo: lesson.arrive[step], yours() {} });
+    board.show(lesson, { demo: step ? lesson.arrive[step] : lesson.show, yours() {} });
   }, [id, step]);
-  else await page.locator('.is-lead:visible').first().click();
   const start = Date.now();
   while (Date.now() - start < 130000 && !await page.locator('.turn.is-offer').count()) {
     await page.waitForTimeout(step ? 2300 : 3600);

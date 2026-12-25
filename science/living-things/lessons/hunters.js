@@ -99,7 +99,7 @@
     'hp-roles':sort,
     'hp-both':tap(pond,'stickleback',Object.fromEntries(pond.map(s=>[s.id,s.at])),{painting:'pond'}),
     'hp-start':{...start.order,put:{rose:'0'},tray:['rose','worm']},
-    'hp-who':names([p('rose',[321,282,424,363]),p('flies',[441,260,153,110],'greenfly'),p('ladybird',[658,298,170])],
+    'hp-who':names([p('rose',[321,282,424,363]),p('flies',[452,268,240,172],'greenfly'),p('ladybird',[658,298,170])],
       {prey:tag(449,233,412,102),predator:tag(652,326,680,476)},['prey']),
     'hp-tag-owl':names(barn,{owl:tag(628,129,435,92),prey:tag(348,457,428,325)},['owl'],[],{painting:'@barnDusk'}),
     'hp-eyes':tap([p('front',[238,294,378,242],'@owlFace'),p('side',[672,294,360,220],'@mouseFace')],'owl',{owl:[238,294,390,299],mouse:[672,294,378,288]}),

@@ -67,11 +67,11 @@
   function spread(b,t){
     for(const [id,d] of [['left',-1],['right',1]]){
       const el=b.world.get(id);delete el.dataset.sign;
-      el.style.transformOrigin='50% 41%';el.style.rotate=d*t*68+'deg';
+      el.style.transformOrigin='50% 41%';el.style.rotate=-d*t*68+'deg';
     }
     for(const side of [-1,1]){
       const el=b.world.get('wing'+side);if(!el)continue;
-      el.style.transformOrigin='50% 43%';el.style.rotate=side*Math.max(0,t-.45)*54+'deg';
+      el.style.transformOrigin='50% 43%';el.style.rotate=-side*Math.max(0,t-.45)*54+'deg';
     }
   }
   const wingScene=lady(451,302,410).flatMap(el=>el.id==='wings'?[-1,1].map(side=>p('wing'+side,el.at,el.art,
@@ -85,7 +85,7 @@
     const frames=[{scale:'1'},{translate:'-28% -14%',scale:'.46',rotate:'-24deg'},
       {translate:'12% -28%',scale:'.4',rotate:'90deg'},{translate:'29% 17%',scale:'.39',rotate:'174deg'},
       {translate:'-14% 21%',scale:'.49',rotate:'276deg'},away?{translate:'-62% -28%',scale:'.35',rotate:'324deg'}:{scale:'1',rotate:'360deg'}];
-    if(!Paper.calm())for(const side of [-1,1])b.world.get('wing'+side).animate([{rotate:side*23+'deg'},{rotate:side*49+'deg'}],{duration:108,iterations:27,direction:'alternate'});
+    if(!Paper.calm())for(const side of [-1,1])b.world.get('wing'+side).animate([{rotate:-side*23+'deg'},{rotate:-side*49+'deg'}],{duration:108,iterations:27,direction:'alternate'});
     await motion(group,frames,3010);
     if(!away)while(group.firstChild)group.before(group.firstChild);
     group.remove();

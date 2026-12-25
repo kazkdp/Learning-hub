@@ -25,7 +25,7 @@
   const slow=p('slow',[458,64,335,91],'@slowWorm');
   const slug=p('slug',[451,64,228,97],'@slug');
   const view=[grass,...key.scene,slow];
-  const keyTag=tag(398,157,133,88),slowTag=tag(498,64,758,81);
+  const keyTag=tag(268,133,133,88),slowTag=tag(498,64,758,81);
   const labels={key:keyTag,'slow worm':slowTag};
   const frame=Board.seeInside('slow','@slowWorm','@slowInside',[450,321,714,194],[450,321,765,242]);
   const inside=[grass,...key.scene,p('bones',slow.at,'@slowInside'),p('frame',[458,63,373,117],'@viewFrame',{objectFit:'fill'})];
@@ -78,7 +78,9 @@
   const census=[p('frog',[198,293,267,205]),p('slug',[658,304,316,154],'@slug'),p('slow',[464,474,576,159],'@slowWorm')];
   const wrong=[p('ring',[455,358,834,395],'@goldHoop',{objectFit:'fill'}),p('wing',[385,100,159,102]),
     p('tick',[551,111,109,103],'@tickYes'),p('snail',[240,364,213,131]),p('bird',[459,330,205,186],'@wingRobin'),p('bee',[677,325,189,182])];
-  const together=[grass,...key.scene,p('slow',[173,46,239,66],'@slowWorm'),p('slug',[675,44,183,78],'@slug')];
+  const together=[grass,...key.scene.filter(a=>a.id!=='endNY'&&a.id!=='endNN'),
+    p('faceSlow',[562.5,516,196,110],'@keyFace'),p('slow',[562,516,157,63],'@slowWorm'),
+    p('faceSlug',[787.5,516,196,110],'@keyFace'),p('slug',[787,516,135,66],'@slug')];
   register('yes-no-key',lines,{
     painting:'@lawn',words:['key','slow worm'],known:['slug'],later:{2:['slug']},
     art:['@slowWorm','@slowInside','@viewFrame','@keyBack','@keyFace','@leafPile','@slug'],
@@ -124,6 +126,6 @@
     'ky-wings':Board.groupSigns({yes:['robin','bee'],no:['cat','lizard']}),
     'ky-next':choose(last,'@askFur','@askFeet'),
     'ky-wrong':tap(wrong,'snail',{snail:wrong[3].at,robin:wrong[4].at,bee:wrong[5].at}),
-    'ky-tag-all':names(together,{key:tag(450,161,450,58),'slow worm':tag(226,48,134,129),slug:tag(667,42,767,129)})
+    'ky-tag-all':names(together,{key:tag(450,128,450,54),'slow worm':tag(500,505,175,474),slug:tag(735,535,175,556)})
   });
 })();

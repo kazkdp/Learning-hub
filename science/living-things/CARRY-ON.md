@@ -18,11 +18,11 @@ For the next Claude thread. Written 25 Dec 2026. Read this, then `AGENTS.md`, th
 | 25-29 | Year 2: food chains, hot and cold places, rainforest and ocean, what animals need, babies grow up | LIVE 25 Dec 2026 |
 | 30-33 | Year 3 Plants: water goes up, a leaf makes food, room to grow, pollen travels | LIVE 25 Dec 2026 |
 | 34-37 | Year 3: seeds travel, the right food, bones inside, muscles pull | The same |
-| 38-41 | Year 4: with or without a backbone, count the legs, yes or no (keys), plants with no flowers | Scripted and registered 25 Dec 2026 on `claude/project-thread-wn0ai1`; prompt K1 |
+| 38-41 | Year 4: with or without a backbone, count the legs, yes or no (keys), plants with no flowers | Built by ChatGPT, checked and fixed 25 Dec 2026 on `claude/project-thread-wn0ai1`; waiting for Kas to say publish |
 | 42-45 | Year 4: hunters and hunted, when one goes away, when a place changes, people can help | The same; prompt K2 |
 | Years 5-6 | | Only the grand plan (six big ideas) in the plan doc. The new national curriculum is final in summer 2027; the draft moves pollination and food chains to Year 4 |
 
-Year 3 is on `main`. ChatGPT builds Year 4 on `living-things-year-4`. The Year 4 stages must not go to `main` before the lessons exist.
+Year 3 is on `main`. Year 4 is finished on `claude/project-thread-wn0ai1` and is not live yet. ChatGPT built it on `living-things-year-4`; the fixes are only on Claude's branch.
 
 Prompts are in the project files: `/mnt/project-files/next-app/living-things/new-plan/` (K1 and K2 for Year 4, J1 and J2 for Year 3, and the old ones).
 
@@ -50,6 +50,8 @@ ChatGPT may not touch `kit/`. Claude adds the stage to its `ch-*.js` and to `kit
 - A sign with a small round picture (fur looked like a coconut). Signs need a picture nobody can mistake.
 - `babies-grow`'s `cover` clears earlier visitors one step after `Keepsakes.draw`: anything drawn after it must wait for that.
 - Backgrounds pasted in as a block (a wall, a pond) that don't stand on the ground.
+- **Year 4 (lessons 38 to 45):** something that opens turned inwards and crossed over (the ladybird's wing cases); bones drawn over the front of a child, across his mouth; a word tag or its pin on top of the thing or the print it names, worst on a phone where tags are bigger; tags still pointing after their things had gone; prey too small to see. Look at the sheets for exactly these.
+- **Look at who is in the Ollie sheet.** Lessons with `after:` stay locked on an empty record. `check-play` used to press Start and film the wrong lesson without saying so; it now shows the lesson directly.
 
 ## Small things noticed, not fixed
 - After a drop, the board ignores taps for about 2 s while the piece lands.
