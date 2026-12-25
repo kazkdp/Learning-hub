@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="564" viewBox="0 0 100 188">
+<defs><linearGradient id="sheet" x2=".72" y2="1"><stop stop-color="#9ec957"/><stop offset="1" stop-color="#40743c"/></linearGradient></defs>
+<g fill="url(#sheet)"><path d="M35 188Q-42 100 48 0Q140 104 62 188Z" fill="url(#sheet)" opacity="1"/>
+<path d="M48 0Q140 104 62 188L50 188Z" fill="#223d13" opacity="0.23"/>
+<path d="M49 188L48 23L54 188Z" fill="#fff4ae" opacity="0.69"/>
+</g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="360" viewBox="0 0 24 120">
+<defs><linearGradient id="sheet" x2=".72" y2="1"><stop stop-color="#9ec957"/><stop offset="1" stop-color="#40743c"/></linearGradient></defs>
+<g fill="url(#sheet)"><path d="M0 0H24V120H0z"/><path d="M17 0H24V120H17Z" fill="#223d13" opacity="0.23"/>
+<path d="M3 0H5V120H3Z" fill="#fff4ae" opacity="0.69"/>
+</g>
+</svg>

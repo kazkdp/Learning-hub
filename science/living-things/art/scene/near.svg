@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3800" height="1120" viewBox="0 0 1900 560">
+<defs><linearGradient id="paper" x2="0" y2="1"><stop stop-color="#c6d888"/><stop offset="1" stop-color="#9eba64"/></linearGradient></defs>
+<g fill="url(#paper)"><path d="M0 41Q120 72 265 43T487 57Q543 71 631 43T795 43Q888 93 962 68C1095 20 1094 28 1238 56S1423 68 1556 32Q1621 18 1746 60T1900 39V560H0Z"/></g>
+</svg>

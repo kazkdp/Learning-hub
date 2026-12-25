@@ -2,8 +2,13 @@
 const LivingScene = { lessons: {} };
 LivingScene.world = function(canvas) {
   let ctx = canvas.getContext('2d');
-  const ART = Object.fromEntries('seed baby leafA leafB petal sepal disc sun rays moon star drop can grain soil'.split(' ')
+  const ART = Object.fromEntries('sun rays moon star drop can grain'.split(' ')
     .map(n => [n, 'living-things/example/pictures/' + n + '.webp']));
+  const parts = 'seed caseL caseR left right stem leafA leafB sepal petal disc seeded'.split(' ');
+  for (const name of ['sky', 'near', 'far', 'soil', 'album', 'book',
+    ...Object.keys(LivingScene.species).flatMap(n => parts.map(part => n + '-' + part))]) {
+    ART[name] = 'living-things/art/scene/' + name + '.svg';
+  }
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
   const part = (v, a, b) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -14,7 +19,7 @@ LivingScene.world = function(canvas) {
 
   /* ---------- the state: every picture on the screen is worked out from these numbers ---------- */
   let S, run = 0, clock = 0;
-  const fresh = () => ({ follow: false, fallen: 0, top: null, hole: 1, seed: null, planted: 0, fill: 0, wet: 0, swell: 0, split: 0, root: 0, len: 0, hook: 0, fall: 0, open: 0,
+  const fresh = () => ({ species: 'sunflower', follow: false, fallen: 0, top: null, hole: 1, seed: null, planted: 0, fill: 0, wet: 0, swell: 0, split: 0, root: 0, len: 0, hook: 0, fall: 0, open: 0,
     G: 0, Gto: 0, day: 0, sun: -.2, sunTo: -.2, night: 0, moon: 0, trail: 0, threads: 0, nudge: 0, react: { root: 0, stem: 0, leaf: 0, flower: 0 } });
   S = fresh();
   /* ---------- pictures ---------- */
@@ -27,6 +32,11 @@ LivingScene.world = function(canvas) {
     const k = big / Math.max(im.width, im.height), w = im.width * k, h = im.height * k, pad = big * .07, c = sheet(w + pad * 2, h + pad * 2), g = c.getContext('2d');
     g.shadowColor = 'rgba(44,34,12,.42)'; g.shadowBlur = pad * .55; g.shadowOffsetX = pad * .12; g.shadowOffsetY = pad * .36;
     g.drawImage(im, pad, pad, w, h);
+    g.shadowColor = 'transparent';
+    g.globalCompositeOperation = 'source-atop';
+    g.save(); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .06;
+    g.fillStyle = ctx.createPattern(art.grain, 'repeat'); g.fillRect(0, 0, c.width, c.height);
+    g.restore(); g.globalAlpha = 1;
     if (tint) { g.shadowColor = 'transparent'; g.globalCompositeOperation = 'source-atop'; g.fillStyle = tint; g.fillRect(0, 0, c.width, c.height); }
     spr[name] = { c, w, h, pad };
   }
@@ -45,32 +55,33 @@ LivingScene.world = function(canvas) {
   }
   let far, near, ground, clouds;
   const wob = (x, n, a) => Math.sin(x * .011 + n) * a + Math.sin(x * .031 + n * 2.3) * a * .45 + Math.sin(x * .083 + n * 5) * a * .18;
-  // one cut paper layer: its top edge, its paper, a pale cut edge and a shadow on what is behind
-  function layer(w, top, h, dens, fill, edge) {
-    const c = sheet(w * dens, h * dens), g = c.getContext('2d'), p = new Path2D();
-    g.scale(dens, dens); p.moveTo(-20, h + 20);
-    for (let x = -20; x <= w + 20; x += 3) p.lineTo(x, top(x));
-    p.lineTo(w + 20, h + 20); p.closePath();
-    g.save(); g.shadowColor = 'rgba(40,45,20,.4)'; g.shadowBlur = 12 * dens; g.shadowOffsetY = -3 * dens; g.fillStyle = '#888'; g.fill(p); g.restore();
-    g.fillStyle = fill; g.fill(p); g.strokeStyle = edge; g.lineWidth = 2.4; g.stroke(p);
+  // Cache the paper and its edge shadow once, independently of the camera.
+  function layer(im) {
+    const w = im.width / 2, h = im.height / 2, c = sheet(im.width, im.height), g = c.getContext('2d');
+    g.scale(2, 2);
+    g.save(); g.shadowColor = 'rgba(40,45,20,.38)'; g.shadowBlur = 19; g.shadowOffsetY = -4;
+    g.drawImage(im, 0, 1.6, w, h);
+    g.shadowColor = 'transparent'; g.globalCompositeOperation = 'source-over';
+    g.globalAlpha = .94; g.drawImage(im, 0, 0, w, h);
+    g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .085; g.fillStyle = ctx.createPattern(art.grain, 'repeat'); g.fillRect(0, 0, w, h);
+    g.restore();
     return { c, g, w, h };
   }
   function prepare() {
-    cutout('seed', art.seed, 300); cutout('baby', art.baby, 260); cutout('leafA', art.leafA, 330); cutout('leafB', art.leafB, 330);
-    cutout('petal', art.petal, 260); cutout('petalIn', art.petal, 260, 'rgba(120,70,0,.34)'); cutout('sepal', art.sepal, 220); cutout('sepalIn', art.sepal, 220, 'rgba(20,50,10,.12)');
-    cutout('disc', art.disc, 260); cutout('sun', art.sun, 220); cutout('rays', art.rays, 300); cutout('moon', art.moon, 200); cutout('star', art.star, 60); cutout('drop', art.drop, 64);
-    // the seed case comes apart down the middle
-    const im = art.seed, half = (n, x) => { const c = sheet(im.width / 2, im.height); c.getContext('2d').drawImage(im, x, 0); cutout(n, c, 300); };
-    half('caseL', 0); half('caseR', -im.width / 2);
-    ink.stem = paper('#8aa53a', art.grain, .42); ink.cream = paper('#efe0b8', art.grain, .7); ink.kernel = paper('#f3e6bd', art.grain, .6);
-    ink.soil = ctx.createPattern(art.soil, 'repeat');
-    far = layer(1700, x => 60 + wob(x, 1, 26), 520, 1, paper('#a9c3a0', art.grain, .5), '#d9e4c8');
-    near = layer(1900, x => 50 + wob(x, 4, 20), 560, 1, paper('#bccf7c', art.grain, .55), '#e6eebd');
-    // the ground: cut-open soil, pebbles, and a strip of grass along the top
-    const W = 2300, r = seeded(11), soilTop = x => 40 + wob(x, 2, 2.4);
-    ground = layer(W, soilTop, 620, 1.35, ink.soil, '#c79a6a');
-    const g = ground.g, deep = g.createLinearGradient(0, 40, 0, 620); deep.addColorStop(0, 'rgba(40,18,8,0)'); deep.addColorStop(1, 'rgba(40,18,8,.5)');
-    g.fillStyle = deep; g.fillRect(0, 60, W, 560);
+    for (const species of Object.keys(LivingScene.species)) {
+      for (const part of parts) {
+        const name = species + '-' + part;
+        cutout(name, art[name], part.startsWith('leaf') ? 420 : 320);
+        if (part === 'sepal' || part === 'petal') cutout(name + 'In', art[name], 320, 'rgba(83,54,8,.28)');
+      }
+      ink[species] = ctx.createPattern(art[species + '-stem'], 'repeat');
+    }
+    cutout('sun', art.sun, 220); cutout('rays', art.rays, 300); cutout('moon', art.moon, 200); cutout('star', art.star, 60); cutout('drop', art.drop, 64);
+    ink.kernel = paper('#f3e6bd', art.grain, .35);
+    ink.soil = paper('#905a3c', art.grain, .25);
+    far = layer(art.far); near = layer(art.near); ground = layer(art.soil);
+    const W = ground.w, r = seeded(11), soilTop = x => 40 + wob(x, 2, 2.4);
+    const g = ground.g;
     for (let i = 0; i < 46; i++) {
       const x = r() * W, y = 95 + r() * 420, s = 7 + r() * 12; if (Math.abs(x - W / 2) < 130 && y < 330) continue;
       g.save(); g.translate(x, y); g.rotate(r() * 3); g.shadowColor = 'rgba(20,8,0,.6)'; g.shadowBlur = 6; g.shadowOffsetY = 4; g.fillStyle = blend([150, 128, 104], [196, 176, 146], r());
@@ -148,7 +159,7 @@ LivingScene.world = function(canvas) {
   const look = (y, w, h) => { aim.y = y; aim.w = w; aim.h = h; };
   const aimS = () => Math.min(W / aim.w, Hh / aim.h);
   function moveCam(dt, now) {
-    if (S.follow) { const top = -(plant.height(S.G) + mix(95, 225, part(S.G, .5, .8))), h = Math.max(380, 105 - top); look((top + 105) / 2, 330, h); }
+    if (S.follow) { const top = -(plant.height(S.G, S.species) + mix(95, 225, part(S.G, .5, .8))), h = Math.max(380, 105 - top); look((top + 105) / 2, 330, h); }
     const k = now ? 1 : 1 - Math.exp(-dt * (calm ? 6 : 2.7)); cam.y = mix(cam.y, aim.y, k); cam.s = Math.exp(mix(Math.log(cam.s), Math.log(aimS()), k));
   }
   const toWorld = (x, y) => { const b = canvas.getBoundingClientRect(); return { x: (x - b.left - W / 2) / cam.s, y: (y - b.top - Hh / 2) / cam.s + cam.y }; };
@@ -161,7 +172,9 @@ LivingScene.world = function(canvas) {
   function drawSky() {
     const low = clamp(1 - Math.sin(clamp(S.sun) * Math.PI) * 2.1) * (S.day ? 1 : 0), c = i => SKY.day[i].map((v, j) => mix(mix(v, SKY.warm[i][j], low * .85), SKY.night[i][j], S.night));
     const g = ctx.createLinearGradient(0, 0, 0, Hh * .75); g.addColorStop(0, blend(c(0), c(0), 0)); g.addColorStop(1, blend(c(1), c(1), 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hh);
-    ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = .5; ctx.fillStyle = ink.sky; ctx.fillRect(0, 0, W, Hh); ctx.restore();
+    ctx.save(); ctx.globalAlpha = (1 - S.night) * (1 - low);
+    ctx.drawImage(art.sky, 0, 0, W, Hh);
+    ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = .24; ctx.fillStyle = ink.sky; ctx.fillRect(0, 0, W, Hh); ctx.restore();
     if (S.night > .02) {
       const r = seeded(5); for (let i = 0; i < 16; i++) { const x = r() * W, y = r() * Hh * .42, s = 7 + r() * 11; draw('star', x, y, s, { a: clamp(S.night * 1.6 - r() * .6) * (calm ? 1 : .75 + .25 * Math.sin(clock * 2 + i)), rot: r() }); }
       const m = S.moon; draw('moon', W * mix(.2, .8, m), Hh * (.4 - .24 * Math.sin(m * Math.PI)), sunSize() * 1.6, { a: clamp(S.night * 1.5) });
@@ -209,7 +222,7 @@ LivingScene.world = function(canvas) {
     clock += dt;
     for (const j of [...jobs]) j.tok === run ? j.f(dt) : jobs.delete(j);
     S.sun = mix(S.sun, S.sunTo, 1 - Math.exp(-dt * 12)); S.G = mix(S.G, S.Gto, 1 - Math.exp(-dt * 3.4)); if (S.Gto - S.G < .0008) S.G = S.Gto;
-    if (S.day) S.len = COLLAR + plant.height(S.G);
+    if (S.day) S.len = COLLAR + plant.height(S.G, S.species);
     for (const n in S.react) S.react[n] = Math.max(0, S.react[n] - dt * .75);
     S.nudge = Math.max(0, S.nudge - dt * .8);
     const can = frame.can?.(); wetting = false;

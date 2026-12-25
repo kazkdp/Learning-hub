@@ -50,7 +50,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
     moveThings(dt);
     if (hint && !show.on && w.clock - idle > 9) { stir(); S.nudge = 1; say(hint); }
   };
-  const seedThing = o => { const k = clamp(cam.s, .9, 1.6), t = thing('seed', 37 * k * 1.6, 56 * k * 1.6, `<img alt="" src="${ART.seed}" style="transform:rotate(180deg)">`, { nudge: true, ...o }); return t; };
+  const seedThing = o => { const k = clamp(cam.s, .9, 1.6), t = thing('seed', 56 * LivingScene.species[S.species].seed * k * 1.6, 56 * k * 1.6, `<img alt="" src="${ART[S.species + '-seed']}" style="transform:rotate(180deg)">`, { nudge: true, ...o }); return t; };
   const canThing = o => { const w = canSize(); return thing('watering can', w, w * .935, `<img alt="" src="${ART.can}">`, { nudge: true, ...o }); };
 
   async function plant(t) {                                         // the seed leaves the hand and goes down its hole

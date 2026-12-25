@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="474" height="600" viewBox="0 0 158 200">
+<defs><linearGradient id="sheet" x2=".72" y2="1"><stop stop-color="#e39864"/><stop offset="1" stop-color="#782c2c"/></linearGradient></defs>
+<g fill="url(#sheet)"><g transform="scale(1.58 1)"><path d="M4 40C-3 -12 96 -18 99 84C109 235 -14 213 3 154C17 108 34 112 4 40Z" fill="url(#sheet)" opacity="1"/>
+<path d="M16 70Q50 106 10 138Q72 117 16 70" fill="#fff3c8" opacity="1"/>
+<path d="M47 12Q97 34 81 131Q88 40 47 12" fill="#f3b279" opacity="0.6"/>
+</g></g>
+</svg>

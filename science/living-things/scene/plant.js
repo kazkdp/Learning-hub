@@ -1,10 +1,15 @@
 // Each leaf and petal has its own hinge. The only geometry kept between frames is
 // the branching root path. All above-ground positions come from the current stem.
+LivingScene.species = {
+  sunflower: { tall: 430, disc: 44, petals: 13, seed: .66, pairs: [{ g: .16, r: .23, w: 128 }, { g: .34, r: .44, w: 116 }, { g: .5, r: .64, w: 88 }] },
+  marigold: { tall: 302, disc: 30, petals: 16, seed: .235, pairs: [{ g: .16, r: .23, w: 123 }, { g: .31, r: .46, w: 106 }, { g: .49, r: .68, w: 77 }] },
+  bean: { tall: 381, disc: 16, petals: 5, seed: .79, pairs: [{ g: .16, r: .28, w: 110 }, { g: .36, r: .6, w: 100 }] }
+};
 LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded, draw, spr, ink, calm }) {
   let S, ctx, clock;
-  const sunflower = { tall: 430, disc: 44, pairs: [{ g: .16, r: .23, w: 128 }, { g: .34, r: .44, w: 116 }, { g: .5, r: .64, w: 88 }] };
-  let species = sunflower;
-  const height = g => mix(64, species.tall, 1 - Math.pow(1 - g, 1.25));
+  let species;
+  const height = (g, name = S.species) => mix(64, LivingScene.species[name].tall, 1 - Math.pow(1 - g, 1.25));
+  const piece = (name, ...args) => draw(S.species + '-' + name, ...args);
   /* ---------- the roots: grown once, then shown as far as they have come ---------- */
   const roots = (() => {
     const r = seeded(77), out = [];
@@ -64,7 +69,7 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
       p.closePath(); return p;
     };
     ctx.save(); ctx.translate(2.5, 3.5); ctx.fillStyle = 'rgba(40,32,8,.28)'; ctx.fill(shape(1.12, 0)); ctx.restore();
-    const body = shape(1, 0); ctx.fillStyle = ink.stem; ctx.fill(body);
+    const body = shape(1, 0); ctx.fillStyle = ink[S.species]; ctx.fill(body);
     ctx.fillStyle = 'rgba(58,78,12,.3)'; ctx.fill(shape(.42, w0 * .26)); ctx.fillStyle = 'rgba(236,244,160,.32)'; ctx.fill(shape(.26, -w0 * .2));
     const pale = ctx.createLinearGradient(0, -14, 0, 62); pale.addColorStop(0, 'rgba(240,228,186,0)'); pale.addColorStop(1, 'rgba(240,228,186,.92)'); ctx.fillStyle = pale; ctx.fill(body);   // white under the ground, green in the light
     if (S.react.stem > .02) { ctx.fillStyle = `rgba(255,245,150,${.5 * S.react.stem})`; ctx.fill(body); }
@@ -79,12 +84,12 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
       const place = COLLAR + height(S.G) * mix(1, p.r, part(S.G, p.g, p.g + .5)), size = p.w * pop(t) * .5 + p.w * part(t, 0, 1) * .5, open = part(t, .1, 1);
       for (const d of [-1, 1]) {
         const q = at(line, place - (d < 0 ? 11 : 0)), rot = mix(-1.2, [-.3, -.34, -.42][i], open) + breathe(i, d) + flap;
-        draw(i % 2 ? 'leafB' : 'leafA', q.x + d * 1.5, q.y, size, { ax: .012, ay: .8, sx: d, rot: d * rot + q.a });
+        piece(i === 2 ? 'leafB' : 'leafA', q.x + d * 1.5, q.y, size, { ax: .012, ay: .8, sx: d, rot: d * rot + q.a });
       }
     });
     if (S.open > 0) {                                               // the two smooth first leaves
       const q = at(line, S.G > .16 ? COLLAR + height(S.G) * mix(1, .11, part(S.G, .1, .5)) : S.len), size = mix(40, 70, S.open) * mix(1, .7, part(S.G, .5, .9));
-      for (const d of [-1, 1]) draw('baby', q.x, q.y + 2, size, { ax: .02, ay: .96, sx: d, rot: q.a + d * (mix(-.95, .1, pop(S.open)) + breathe(5, d) + flap * .6) });
+      for (const d of [-1, 1]) piece(d < 0 ? 'left' : 'right', q.x, q.y + 2, size, { ax: .02, ay: .96, sx: d, rot: q.a + d * (mix(-.95, .1, pop(S.open)) + breathe(5, d) + flap * .6) });
     }
   }
 
@@ -94,7 +99,7 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
     const q = line[line.length - 1], B = clamp((S.G - .8) / .2), r = mix(7, species.disc, mix(bud * .72, 1, B)), wave = S.react.flower, list = [];
     for (let i = 0; i < 12; i++) list.push({ n: 'sepal', a: (i + .5) / 12 * TAU, k: 1, long: r * mix(1.05, 1.3, B), z: 3 });      // the green star behind the bud
     for (let i = 0; i < 9; i++) list.push({ n: 'sepal', a: i / 9 * TAU + .1, k: mix(-1, 1, part(B, i * .014, .22 + i * .014)), long: r * mix(1.2, 1.4, B), z: 2, slim: .86 });
-    for (const [ring, count] of [[0, 13], [1, 13]]) for (let i = 0; i < count; i++) {
+    for (const [ring, count] of [[0, species.petals], [1, species.petals]]) for (let i = 0; i < count; i++) {
       const go = .16 + (i / count) * .56 + (1 - ring) * .06, t = clamp((B - go) / .2);
       list.push({ n: 'petal', a: (i + (ring ? 0 : .5)) / count * TAU, k: mix(-1, 1, t < 1 ? part(t, 0, 1) : 1) * (t >= 1 ? 1 : 1), long: mix(r * .9, ring ? 62 : 68, part(t, .3, 1)) * (1 + wave * .1 * Math.sin(clock * 10 - i)), z: ring });
     }
@@ -102,10 +107,10 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
     const one = p => {
       if (Math.abs(p.k) < .02) return;
       ctx.save(); ctx.rotate(p.a); ctx.translate(0, -r * (p.k > 0 ? .86 : p.z === 2 ? 1.04 : .9));
-      const s = spr[p.n], w = p.long * s.w / s.h * (p.slim || 1.12); draw(p.k > 0 ? p.n : p.n + 'In', 0, 0, w, { ay: 1, sy: p.k * p.long / (w * s.h / s.w) }); ctx.restore();
+      const s = spr[S.species + '-' + p.n], w = p.long * s.w / s.h * (p.slim || 1.12); piece(p.k > 0 ? p.n : p.n + 'In', 0, 0, w, { ay: 1, sy: p.k * p.long / (w * s.h / s.w) }); ctx.restore();
     };
     list.filter(p => p.k > 0).sort((a, b) => (b.z > 1) - (a.z > 1) || a.z - b.z).forEach(one);
-    draw('disc', 0, 0, r * 2.06);
+    piece('disc', 0, 0, r * 2.06);
     list.filter(p => p.k <= 0).sort((a, b) => a.z - b.z).forEach(one);
     ctx.restore();
   }
@@ -113,27 +118,27 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
   /* ---------- the seed ---------- */
   function drawSeed(line) {
     const H = 56 * (1 + .14 * S.swell);
-    if (S.seed) { draw('seed', S.seed.x, S.seed.y, S.seed.h * .657, { ay: 0, rot: Math.PI + (S.seed.rot || 0) }); return; }
+    if (S.seed) { piece('seed', S.seed.x, S.seed.y, S.seed.h * species.seed, { ay: 0, rot: Math.PI + (S.seed.rot || 0) }); return; }
     if (!S.planted) return;
-    const q = line[line.length - 1], w = H * .657, base = q.a + Math.PI;
+    const q = line[line.length - 1], w = H * species.seed, base = q.a + Math.PI;
     if (S.fall <= 0) {
       if (S.split > 0) {                                            // the pale inside shows as the case opens at its point
         ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(base); ctx.fillStyle = ink.kernel; ctx.beginPath(); ctx.ellipse(0, H * .5, w * .33, H * .42, 0, 0, TAU); ctx.fill();
-        for (const d of [-1, 1]) { ctx.save(); ctx.translate(0, H); ctx.rotate(d * S.split * .24); draw(d < 0 ? 'caseL' : 'caseR', 0, 0, w / 2, { ax: d < 0 ? 1 : 0, ay: 1 }); ctx.restore(); }
+        for (const d of [-1, 1]) { ctx.save(); ctx.translate(0, H); ctx.rotate(d * S.split * .24); piece(d < 0 ? 'caseL' : 'caseR', 0, 0, w / 2, { ax: d < 0 ? 1 : 0, ay: 1 }); ctx.restore(); }
         ctx.restore();
-      } else draw('seed', q.x, q.y, w, { ay: 0, rot: base });
+      } else piece('seed', q.x, q.y, w, { ay: 0, rot: base });
       return;
     }
     // the two halves drop off and lie on the grass
     for (const d of [-1, 1]) {
       const t = S.fall, x0 = q.x + Math.sin(q.a) * H * .6, y0 = q.y - Math.cos(q.a) * H * .6;
       const X = d * 66, y = mix(Math.min(y0, S.top ?? y0), -7, t * t) - Math.sin(t * Math.PI) * 16;
-      draw(d < 0 ? 'caseL' : 'caseR', mix(x0, X, t), y, w / 2, { rot: mix(base, Math.PI + d * 1.9, t) });
+      piece(d < 0 ? 'caseL' : 'caseR', mix(x0, X, t), y, w / 2, { rot: mix(base, Math.PI + d * 1.9, t) });
     }
   }
 
   function paint(context, state, time) {
-    ctx = context; S = state; clock = time;
+    ctx = context; S = state; clock = time; species = LivingScene.species[S.species];
     const line = stemLine();
     drawRoots();
     if (S.len > 0 && S.fall <= 0) { drawStem(line); drawLeaves(line); drawSeed(line); } else { drawSeed(line); drawLeaves(line); drawStem(line); }
