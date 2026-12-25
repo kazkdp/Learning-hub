@@ -32,11 +32,14 @@ function Reception({
       ollie,
       helper
     });
+  const scene = LivingScene.create({ stage, strip, guard, ollie, helper });
   const stages = here && program.open(here),
     params = new URLSearchParams(location.search);
   const plants = here === 'plants', animals = here === 'animals';
   const topic = chapters[here]?.title || 'First look';
   const stageId = n => stages[n - 1].id;
+  const paperLesson = n => LivingScene.lessons[stageId(n)];
+  const rows = n => paperLesson(n)?.questions || Lessons.questions[stageId(n)];
   const blank = () => ({
     seen: [],
     met: [],
@@ -86,6 +89,7 @@ function Reception({
     phase = name;
     current = null;
     Keepsakes.stop();
+    scene.stop();
     board.stop();
     world.clear();
     $('room').dataset.screen = name;
@@ -102,7 +106,7 @@ function Reception({
 
   function start() {
     reset('cover');
-    $('line').textContent = stages[ladder.stage - 1].name;
+    $('line').textContent = paperLesson(ladder.stage)?.title || stages[ladder.stage - 1].name;
     cover();
     const go = () => {
       program.arrive(here);
@@ -126,17 +130,21 @@ function Reception({
 
   // A lesson on the board: Ollie shows it, then he does the same thing himself, then the questions.
   function story(n, replay = false) {
-    const lesson = Lessons.board[stageId(n)],
+    const paper = paperLesson(n);
+    const lesson = paper || Lessons.board[stageId(n)],
       done = state.seen.includes(n);
     const last = replay && state.lastShow?.[stageId(n)];
     const demo = last && lesson.arrive?.[last];
-    board.show(lesson, {
+    scene.stop();
+    if (paper) board.stop();
+    const presenter = paper ? scene : board;
+    presenter.show(lesson, {
       demo: demo || lesson.show,
       again: done,
       async yours() {
         if (demo && !state.pending) return next();
         if (replay && state.pending) return ask();
-        for (const task of lesson.yours) await new Promise(resolve => board.question({...task}, {
+        if (!paper) for (const task of lesson.yours) await new Promise(resolve => board.question({...task}, {
           free: true,
           done: resolve
         }));
@@ -216,7 +224,7 @@ function Reception({
     if (state.turns >= Math.min(9,ladder.RULES.sitting) && !first) return end(false);
     if (state.pending && !first) {
       const {plan,id} = state.pending;
-      if (state.pending.board && plan && stages[plan.stage-1] && Lessons.questions[stageId(plan.stage)].some(q => q.id === id)) return ask();
+      if (state.pending.board && plan && stages[plan.stage-1] && rows(plan.stage).some(q => q.id === id && !!q.day === !!(paperLesson(plan.stage) && plan.review))) return ask();
       delete state.pending;
     }
     let plan = first ? {
@@ -231,6 +239,14 @@ function Reception({
       stage: ladder.stage,
       step: ladder.step
     };
+    const paper = paperLesson(plan.stage);
+    if (paper) {
+      // Reviews have their own pool, independent of the current practice step.
+      const item = LivingScene.pick(paper,plan,state,first);
+      state.pending = {board:true,...item,plan};
+      save();
+      return ask();
+    }
     let list = Lessons.questions[stageId(plan.stage)];
     let item = LessonPlayer.pick(list, plan.step + 1, state, first);
     if (!item) {
@@ -272,13 +288,16 @@ function Reception({
   }
   async function ask() {
     const q = {
-        ...Lessons.questions[stageId(state.pending.plan.stage)].find(row => row.id === state.pending.id),
+        ...rows(state.pending.plan.stage).find(row => row.id === state.pending.id),
         ...state.pending
       },
       {
         plan
       } = q,
-      lesson = Lessons.board[stageId(plan.stage)];
+      paper = paperLesson(plan.stage),
+      lesson = paper || Lessons.board[stageId(plan.stage)];
+    if (paper) board.stop();
+    else scene.stop();
     if(q.deal){
       const set=q.deal((state.counts[q.id]||0)%5);
       Object.assign(q,set,{tip:set.clues,order:q.order.map(id=>set.tray[q.tray.indexOf(id)])});
@@ -338,8 +357,9 @@ function Reception({
       }
       save();
     };
-    board.lesson = lesson;
-    board.question(q, {
+    const presenter = paper ? scene : board;
+    if (!paper) board.lesson = lesson;
+    presenter.question(q, {
       done: () => next(),
       again: () => story(plan.stage, true)
     });
@@ -348,6 +368,7 @@ function Reception({
   function change(fn) {
     adults.close();
     Keepsakes.stop();
+    scene.stop();
     board.stop();
     delete state.pending;
     delete state.newStage;
@@ -492,6 +513,7 @@ function Reception({
     route,
     program,
     board,
+    scene,
     get phase() {
       return phase
     },

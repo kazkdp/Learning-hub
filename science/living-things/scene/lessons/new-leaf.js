@@ -70,7 +70,10 @@ LivingScene.lessons['new-leaf'] = (() => {
       shot.len = part(k,0,.57)*(COLLAR+plant.height(shot.G,shot.species));
       shot.fall = part(g,.38,.68); shot.open = part(g,.36,.92);
       shot.split = mix(.6,1.5,part(g,.2,.4));
-      shot.top = b.top; shot.day = g > 0 ? 1 : 0; shot.sun = g > 0 ? g : -.2;
+      shot.top = b.top;
+      // Only the child's photographs include the Sun. Practice has no Sun to pull.
+      shot.day = b.day && g > 0 ? 1 : 0;
+      shot.sun = shot.sunTo = b.day ? (g > 0 ? g : -.2) : .5;
       shot.y = mix(a.y,b.y,part(k,0,.76));
     } else if (a.len && b.len) {
       shot.len = COLLAR + plant.height(shot.G,shot.species);
@@ -186,7 +189,7 @@ LivingScene.lessons['new-leaf'] = (() => {
     });
     if (mary) {
       w.look(20,330,400);
-      await c.water(q.ask,shown => shown ? result.assist() : result.prompt());
+      await c.water(q.ask,shown => shown ? result.assist() : result.noteHelp());
       await c.wake(); w.look(150,260,300);
       await w.tween(2,k => { S.root = k*.42; });
     }
@@ -206,7 +209,7 @@ LivingScene.lessons['new-leaf'] = (() => {
     set(w,start);
     if (q.water) {
       w.look(20,330,400);
-      await c.water(q.ask,shown => shown ? result.assist() : result.prompt());
+      await c.water(q.ask,shown => shown ? result.assist() : result.noteHelp());
       await c.wake(); Object.assign(start,{wet:1,swell:1,split:.6});
     }
     const size = Math.min(164,(tray.clientWidth-52)/2,tray.clientHeight-36);

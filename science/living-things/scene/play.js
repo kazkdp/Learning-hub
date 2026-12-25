@@ -311,7 +311,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     const aim = t => free().find(el => fits(t,el));
     function arm() {
       const t = remaining().find(aim);
-      ready(line, () => t.el, () => aim(t), () => place(t,aim(t),true), result.prompt);
+      ready(line, () => t.el, () => aim(t), () => place(t,aim(t),true), result.noteHelp);
     }
     function select(t) {
       picked = t;
@@ -418,22 +418,22 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     guard.startItem();
     let shown = !!q.progress?.assisted, recorded = false;
     const slot = t => q.order.indexOf(t.name);
-    function prompt() {
+    function noteHelp() {
       guard.noteHint(); q.prompted = true; q.save?.();
     }
     const result = {
       allow:t => guard.checkTap(slot(t)).allow,
       get misses() { return q.misses || 0; },
-      prompt,
-      assist() { shown = true; q.progress = { ...q.progress, assisted:true }; prompt(); },
+      noteHelp,
+      assist() { shown = true; q.progress = { ...q.progress, assisted:true }; noteHelp(); },
       wrong(t) {
         q.misses = (q.misses || 0) + 1;
-        guard.recordMiss(slot(t)); prompt();
+        guard.recordMiss(slot(t)); noteHelp();
         const clue = typeof q.tip === 'string' ? q.tip : q.tip[t.name];
         strip.put(q.misses >= 4 ? 'look' : 'miss',clue,() => strip.clear()); say(clue);
       }
     };
-    helper(again ? () => { if (!recorded) { prompt(); again(); } } : null);
+    helper(again ? () => { if (!recorded) { noteHelp(); again(); } } : null);
     write(q.ask); say(q.ask);
     await q.play(api,q,result);
     quiet(); strip.clear(); helper(null);
@@ -457,7 +457,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     const answer = items.find(t => t.name === q.choices[0]);
     let busy = false;
     return new Promise(done => {
-      const arm = () => ready(q.ask, () => answer.el, null, () => take(answer,true), result.prompt);
+      const arm = () => ready(q.ask, () => answer.el, null, () => take(answer,true), result.noteHelp);
       async function take(t,shown = false) {
         if (busy || t.locked || (!shown && !result.allow(t))) return;
         quiet(); strip.clear();
@@ -486,4 +486,24 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     get world() { return w; }, get ollie() { return ollie.on; },
     set speed(value) { ollie.speed = w.speed = value; } };
   return api;
+};
+
+// Deal every go in a step before repeating. Keep the deal in Reception's pending
+// record, including the positions, so refreshing cannot change the question.
+LivingScene.pick = function(lesson,plan,state,first) {
+  const pool = lesson.questions.filter(q => plan.review ? q.day : !q.day && q.step === plan.step+1);
+  const count = q => state.counts[q.id] || 0;
+  const last = state.history.at(-1);
+  const available = pool.filter(q => pool.length === 1 || q.id !== last?.id);
+  const min = Math.min(...available.map(count));
+  const least = available.filter(q => count(q) === min);
+  const q = first ? pool[0] : least[Math.floor(Math.random()*least.length)];
+  const order = [...q.choices];
+  for (let i=order.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [order[i],order[j]] = [order[j],order[i]];
+  }
+  if (q.sequence && q.gap == null && q.sequence.every((v,i) => v === order[i])) order.push(order.shift());
+  if (!q.sequence && order.length > 1 && last?.place === order.indexOf(q.choices[0])) order.push(order.shift());
+  return { id:q.id,order,place:order.indexOf(q.choices[0]) };
 };
