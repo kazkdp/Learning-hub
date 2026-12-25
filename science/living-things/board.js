@@ -1,3 +1,4 @@
+// Year 4 additions below: Board.groupSigns, regroup, legs and key (one or two forks).
 // gust, see-inside (seeInside) and pull use the standard handle rail and paper hand.
 // pictureSigns(items, names) supplies spoken signs for travel, diets, anatomy and movement.
 // plantSigns(items, pair) uses the standard spoken sorting bins with pictorial plant signs.
@@ -983,3 +984,171 @@ Board.turnAway=id=>b=>{
   const animal=b.world.get(id);
   Garden.motion(animal,[{scale:'1 1'},{scale:'-.85 1'},{scale:'-1 1'},{scale:'1 1'}],1120);
 };
+
+// Shared paper mechanisms. Coordinates are in the same 900 by 600 view as Book.
+(() => {
+  const signs={
+    backbone:'@childBack','no backbone':'@jellyCard',vertebrate:'@childBack',invertebrate:'@jellyCard',
+    reptile:'dryScales',amphibian:'wetSkin',mammal:'fur',none:'@paper0',two:'@paper2',
+    four:'@paper4',six:'@paper6',eight:'@paper8',insect:'@paper6',spider:'@paper8',
+    'in the pond':'pond','under the ground':'tunnel',yes:'@tickYes',no:'@dotNo',
+    flowers:'@buttercupHead','no flowers':'leaf',seeds:'seed',spores:'@sporeDots'
+  };
+  function groupSigns(groups,hoops=false){
+    const titles=Object.keys(groups),put={};
+    titles.forEach((title,i)=>groups[title].forEach(id=>put[id]=String(i)));
+    const q=Board.pictureSigns(put,titles);
+    titles.forEach((title,i)=>{
+      q.spots[i].icon=signs[title];
+      if(hoops)Object.assign(q.scene[i],{art:i%2?'@aquaHoop':'@goldHoop',at:[q.spots[i].at[0],361,900/titles.length-8,294]});
+    });
+    return q;
+  }
+
+  // Keep the actual four cut-outs in view while the headings change.
+  async function regroup(b,first,next){
+    const {motion}=Garden;
+    const animals=[];
+    await b.draw(first.scene);b.setSpots(first.spots);
+    for(const [i,spot] of Object.entries(first.spots)){
+      const ids=first.tray.filter(id=>first.put[id]===i);
+      ids.forEach((id,j)=>animals.push(b.add(id,[spot.at[0]+(j-(ids.length-1)/2)*172,368,157,138],id)));
+    }
+    await Garden.wait(450);
+    const turn=opening=>Promise.all([...b.world.targets.querySelectorAll('.sortSign')].map(el=>{
+      el.style.transformOrigin='top';
+      const frames=[{opacity:1},{opacity:0,transform:Paper.calm()?'none':'perspective(400px) rotateX(89deg)'}];
+      return motion(el,opening?frames.reverse():frames,465);
+    }));
+    await turn(false);b.clearSpots();
+    for(const item of first.scene)b.world.remove(item.id);
+    for(const item of next.scene)Object.assign(b.add(item.id,item.at,item.art).style,item.style);
+    b.setSpots(next.spots);await turn(true);
+    b.setTray(first.tray);
+    const targets=[...document.querySelectorAll('.thing[data-thing]')];
+    targets.forEach(el=>el.style.opacity=0);
+    for(const el of animals){
+      const dest=targets.find(target=>target.querySelector('img')?.src===el.src);
+      if(!dest)continue;
+      const a=el.getBoundingClientRect(),z=dest.getBoundingClientRect();
+      const dx=z.x+z.width/2-a.x-a.width/2,dy=z.y+z.height/2-a.y-a.height/2;
+      const copy=el.cloneNode();
+      copy.style.cssText='position:fixed;pointer-events:none;object-fit:contain;z-index:99';
+      Object.assign(copy.style,{left:a.x+'px',top:a.y+'px',width:a.width+'px',height:a.height+'px'});
+      document.body.append(copy);el.remove();
+      await motion(copy,[{opacity:1},{translate:Paper.calm()?'none':dx+'px '+dy+'px',opacity:Paper.calm()?0:1}],465);
+      copy.remove();dest.style.opacity=1;
+    }
+    targets.forEach(el=>el.style.opacity=1);
+  }
+
+  // A pair is one tray piece. Its left and right halves hinge independently.
+  function legs(id,pairs,number=[764,227],rail=[[740,368],[740,529]]){
+    const scene=pairs.flatMap(({art,at,joint},i)=>[-1,1].map(side=>
+      Book.piece(id+i+':'+side,at,art,{clipPath:side<0?'inset(0 50% 0 0)':'inset(0 0 0 50%)',
+        transformOrigin:(50+side*joint[0])+'% '+joint[1]+'%',opacity:0})));
+    let last;
+    function paint(b,t){
+      let count=b.world.pieces.querySelector('[data-count]');
+      if(!count){
+        count=document.createElement('b');count.dataset.count='0';count.textContent='0';
+        count.style.cssText='position:absolute;display:grid;place-items:center;background:#ffedbd;color:#254753;border-radius:18%;box-shadow:1px 4px 4px #542b1455;font:bold 8cqw sans-serif';
+        Garden.box(count,[...number,123,114]);b.world.pieces.append(count);last=0;
+      }
+      const n=Math.floor(t*pairs.length+.001);
+      if(n!==last){
+        if(n>last)Kit.chime('tap');
+        count.textContent=String(n*2);last=n;
+      }
+      scene.forEach(({id},i)=>{
+        const progress=Math.min(1,Math.max(0,t*pairs.length-Math.floor(i/2)));
+        const el=b.world.get(id);delete el.dataset.sign;
+        el.style.opacity=Math.min(1,progress*(Paper.calm()?1:4));
+        if(!Paper.calm()){
+          el.style.rotate=(i%2?1:-1)*(1-progress)*62+'deg';
+          el.style.scale=(.22+.78*progress)+' 1';
+        }
+      });
+    }
+    return {scene,paint,tab:Book.handle('tab',...rail,{layers:[],travel:0,paint,ms:pairs.length*670})};
+  }
+
+  function key({question,yes,no}){
+    const {piece:p}=Book,{motion}=Garden;
+    const scene=[p('table',[450,356,943,493],'@keyTable',{objectFit:'fill'})];
+    const forks={},ends={};
+    function branch(node,x,y,w,path){
+      if(typeof node==='string'){
+        ends[path]={x,y:516,art:node};
+        scene.push(p('end'+path,[x,516,196,110],'@keyBack'));return;
+      }
+      const id='fork'+path;
+      forks[path]={x,y:y+42,w,question:node.question};
+      scene.push(p(id,[x,y+85.5,w,171],'@fork'+node.question,{objectFit:'fill'}));
+      for(const [ans,side] of [['yes',-1],['no',1]]){
+        const child=node[ans],cx=x+side*w/4;
+        if(typeof child==='string'&&!path)
+          scene.push(p('link'+ans,[cx,374,18,181],'@keyFace',{objectFit:'fill'}));
+        branch(child,cx,y+169,w/2,path+(side<0?'Y':'N'));
+      }
+    }
+    branch({question,yes,no},450,119,900,'');
+    function point(path){
+      if(!path)return [450,161];
+      const {x,y,w}=forks[path.slice(0,-1)];
+      return [x+(path.endsWith('Y')?-1:1)*w/4,y+78];
+    }
+    function flip(b,path){
+      const {x,y,art}=ends[path],back=b.world.get('end'+path);
+      const face=b.add('face'+path,[x,y,196,110],'@keyFace');
+      const picture=b.add('find'+path,[x,y,155,82],art);
+      const edge={opacity:0,transform:Paper.calm()?'none':'perspective(500px) rotateY(90deg)'};
+      back.style.opacity=0;
+      return Promise.all([motion(back,[{opacity:1},{...edge,offset:.5},{opacity:0}],1050),
+        ...[face,picture].map(el=>motion(el,[{opacity:0},{...edge,offset:.5},{opacity:1}],1050))]);
+    }
+    async function follow(b,art,path,start=0,reveal=true){
+      const at=point(path.slice(0,start));
+      const card=b.add('traveller',[...at,124,68],'@keyFace');
+      const animal=b.add('passenger',[...at,106,54],art);
+      for(let i=start;i<path.length;i++){
+        const route=path.slice(0,i+1),[x,y]=point(route);
+        const stop=ends[route]?[x,516]:[x,y];
+        await Promise.all([card,animal].map(async(el,j)=>{
+          const size=j?[106,54]:[124,68];
+          const frame=([cx,cy])=>({left:(cx-size[0]/2)/9+'%',top:(cy-size[1]/2)/6+'%'});
+          await motion(el,[frame(at),frame([x,y]),frame(stop)],900);
+          Garden.box(el,[...stop,...size]);
+        }));
+        at.splice(0,2,...stop);
+      }
+      if(ends[path]){
+        card.remove();animal.remove();if(reveal)await flip(b,path);
+      }
+    }
+    function choice(item,path,extra=[],all=false){
+      const spots={},start=all?0:path.length-1;
+      if(all)for(const [route,{x,y}] of Object.entries(ends))spots[route]=[x,y,202,125];
+      else for(const [label,dir] of [['yes','Y'],['no','N']])
+        spots[label]=[...point(path.slice(0,start)+dir),167,88];
+      return Book.put([...scene,...extra],{[item]:all?path:path.endsWith('Y')?'yes':'no'},spots,[],
+        {byPlace:true,land:b=>follow(b,item,path,start)});
+    }
+    function unfold(b){
+      return Promise.all(scene.map(item=>motion(b.world.get(item.id),
+        [{opacity:0,transform:Paper.calm()?'none':'perspective(500px) rotateX(-80deg)'},{opacity:1,transform:'none'}],850)));
+    }
+    return {scene,choice,follow,flip,point,unfold};
+  }
+  // Let him hear a printed question without selecting an answer.
+  document.addEventListener("pointerdown",event=>{
+    const frame=event.target.closest(".window");
+    if(!frame || event.target.closest("button"))return;
+    const questions={legs:"Does it have legs?",back:"Does it have a backbone?",flower:"Does it have flowers?",cone:"Does it have cones?"};
+    for(const item of frame.querySelectorAll("[data-piece^=fork]")){
+      const r=item.getBoundingClientRect(),name=item.src.match(/fork(\w+)\.webp/)?.[1];
+      if(questions[name] && event.clientY>=r.top && event.clientY<r.top+r.height*.48 && event.clientX>r.left && event.clientX<r.right)Kit.speak(questions[name]);
+    }
+  });
+  Object.assign(Board,{groupSigns,regroup,legs,key});
+})();
