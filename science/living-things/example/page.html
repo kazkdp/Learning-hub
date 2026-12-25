@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Grow a sunflower</title>
+<meta name="claude:search" content="A one-minute paper garden for young children. Plant a seed, water it, pull the Sun across the sky and a sunflower grows from root to flower, then hang up the words root, stem, leaf and flower. An owl shows the first part from behind a curtain. Also: plant life cycle, seed to flower, growing game.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&display=swap">
+<style>
+/*TURN-CSS*/
+:root { color-scheme: light; --bar-h: 52px; --linen: #a9bfa4; --card: #2f6b4c; --paper: #fffaf0; --ink: #2d2a1f; --gold: #ffd766; --gap: 16px; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { overflow: hidden; background: var(--linen) var(--weave) 0 0 / 260px; background-blend-mode: soft-light; color: var(--ink); font: 600 18px/1.3 Lexend, "Trebuchet MS", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+header { position: relative; z-index: 201; height: var(--bar-h); display: flex; align-items: center; justify-content: space-between; padding: 0 14px 0 20px; background: var(--paper); box-shadow: 0 3px 8px rgba(40, 50, 30, .22); }
+h1 { margin: 0; font-size: 20px; font-weight: 700; }
+#sound { min-height: 40px; padding: 0 16px; border-radius: 12px; background: #ece4d0; font-size: 16px; }
+main { height: calc(100% - var(--bar-h)); padding: var(--gap); }
+.room { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) clamp(250px, 27vw, 360px); grid-template-rows: auto minmax(0, 1fr); gap: var(--gap); }
+#pic { position: relative; grid-row: 1 / 3; border-radius: 20px; overflow: hidden; border: 7px solid var(--paper); background: #cfe3ea; box-shadow: 0 2px 0 #d8cdb2, 0 12px 22px -6px rgba(40, 50, 30, .5); }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#ask { display: flex; align-items: center; min-height: 128px; padding: 20px 24px; border-radius: 18px; background: var(--card) var(--weave) 0 0 / 260px; background-blend-mode: soft-light; color: #fff; font-size: clamp(22px, 2.3vw, 30px); line-height: 1.22; box-shadow: 0 5px 0 #214d37, 0 14px 20px -6px rgba(40, 50, 30, .5); }
+#ask p { margin: 0; text-wrap: balance; }
+#ask b { color: var(--gold); font-weight: 700; }
+#tray { position: relative; display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: 16px; padding: 14px; border-radius: 18px; background: #dfd3b6 var(--weave) 0 0 / 260px; background-blend-mode: soft-light; box-shadow: inset 0 4px 9px rgba(70, 50, 20, .34), 0 1px 0 #fff8; }
+#tray { transition: opacity .5s; }
+#tray:empty { opacity: 0; }
+.home { width: var(--w); height: var(--h); flex: none; border-radius: 14px; }
+.home.is-tag { background: rgba(90, 66, 30, .1); box-shadow: inset 0 2px 4px rgba(70, 50, 20, .28); }
+.thing { position: fixed; left: 0; top: 0; z-index: 30; padding: 0; background: none; touch-action: none; cursor: grab; will-change: transform; }
+.thing img { display: block; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(1px 5px 4px rgba(50, 35, 10, .4)); }
+.thing:active { cursor: grabbing; }
+.thing.is-tag { border-radius: 12px; background: var(--paper); font-size: clamp(20px, 2vw, 26px); font-weight: 700; box-shadow: 0 3px 0 #d8cdb2, 1px 8px 10px -1px rgba(50, 35, 10, .45); }
+.thing.is-tag::before { content: ""; position: absolute; left: 50%; top: 5px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #8d7d5c; box-shadow: inset 0 2px 2px rgba(0, 0, 0, .4); }
+.thing.is-tag span { position: relative; top: 5px; }
+.thing.is-picked { outline: 5px solid var(--gold); }
+.thing.is-hung { cursor: default; background: #fff3c9; }
+.slot { position: absolute; padding: 0; border-radius: 12px; background: rgba(255, 250, 240, .38); border: 3px dashed #fffaf0; transform: translate(-50%, -50%); opacity: 0; transition: opacity .5s; box-shadow: 0 2px 6px rgba(30, 40, 20, .25); }
+.slot.is-on { opacity: 1; }
+.slot.is-full { opacity: 0; pointer-events: none; }
+.spot { position: absolute; width: 2px; height: 2px; pointer-events: none; }
+#go { position: absolute; left: 50%; top: 30%; transform: translate(-50%, -50%); z-index: 5; min-width: 190px; padding: 18px 38px 20px; border-radius: 20px; background: var(--card); color: #fff; font-size: 30px; font-weight: 700; box-shadow: 0 7px 0 #214d37, 0 18px 26px -4px rgba(30, 40, 20, .55); }
+#go:active { transform: translate(-50%, calc(-50% + 5px)); box-shadow: 0 2px 0 #214d37; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 4px solid #2f6fc4; outline-offset: 3px; }
+@media (max-width: 760px) {
+  :root { --gap: 10px; }
+  .room { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; }
+  #pic { grid-row: 1; }
+  #ask { min-height: 74px; padding: 12px 18px; font-size: 21px; }
+  #tray { min-height: 128px; gap: 10px; padding: 8px; }
+}
+</style>
+</head>
+<body>
+<header><h1>Grow a sunflower</h1><button id="sound" type="button" aria-pressed="true">Sound on</button></header>
+<main class="turn-room"><div class="room">
+  <div id="pic"><canvas id="c" aria-label="A paper garden with the soil cut open"></canvas><i class="spot" id="holeSpot"></i><i class="spot" id="canSpot"></i><button id="go" type="button">Play</button></div>
+  <div id="ask" aria-live="polite"><p>Grow a <b>sunflower</b>.</p></div>
+  <div id="tray"></div>
+</div></main>
+<script>
+/* Pictures and Ollie's recorded lines, put in by build.py */
+window.ART = /*ART*/{};
+window.VOICE = /*VOICE*/{};
+window.TURN_ART = /*TURN-ART*/{};
+document.documentElement.style.setProperty('--weave', 'url(' + ART.grain + ')');
+/* The few parts of the hub's kit that the curtain needs: Ollie's voice and the sound switch */
+{
+  const norm = t => t.replace(/[’‘]/g, "'").trim().toLowerCase();
+  let now = null, on = true;
+  const stop = () => { if (now) { now.pause(); now.done(); } };
+  const speak = text => {
+    stop();
+    const src = VOICE[norm(text)];
+    if (!on || !src) return null;
+    const a = new Audio(src);
+    a.end = new Promise(r => { a.done = () => { if (now === a) now = null; r(); }; });
+    a.onended = a.onerror = a.done; now = a;
+    a.play().catch(a.done);
+    return a;
+  };
+  window.Kit = {
+    setting: () => on, speak, stop, isSpeaking: () => !!now,
+    set sound(v) { on = v; if (!v) stop(); }, get sound() { return on; },
+    speakThen: (text, ms) => { const a = speak(text); return Promise.race([a ? a.end : Promise.resolve(), new Promise(r => setTimeout(r, ms))]); }
+  };
+}
+</script>
+<script>/*TURN-JS*/</script>
+<script>/*GAME*/</script>
+</body>
+</html>

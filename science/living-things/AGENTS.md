@@ -1,11 +1,27 @@
 # Living Things: start here
 
-1. `HOW-TO-BUILD-A-LESSON.md`: how every lesson is made. Read all of it first.
-2. `lessons/seed.js`: lesson 1, the finished example. Play it before you build anything.
-3. `SCRIPT-RECEPTION.md` (lessons 2 to 6), `SCRIPT-PLANTS-1.md` (lessons 7 to 12b), `SCRIPT-ANIMALS-1.md` (lessons 13 to 18), `SCRIPT-YEAR-2-PART-1.md` (lessons 19 to 24), `SCRIPT-YEAR-2-PART-2.md` (lessons 25 to 29), `SCRIPT-YEAR-3.md` (lessons 30 to 37) and `SCRIPT-YEAR-4.md` (lessons 38 to 45): what to build.
+Living Things is being rebuilt from Reception up (Kas, 25 Dec 2026). The new way replaces every older plan, script and guide. Older ones were taken out on purpose: don't look for them in the history, and don't copy the old lessons.
 
-Claude writes the lessons and has the last look. ChatGPT paints, builds and tests. Nothing goes live until Kas says so.
+Read in this order:
 
-Work only in `science/living-things.html` and `science/living-things/`. `ch-*.js` must match `kit/curriculum.js` exactly, and a stage id never changes, because children's progress is saved under it. If you need something in `kit/`, ask Claude.
+1. `HOW-TO-BUILD-A-LESSON.md`: how a lesson is made now, and what to check.
+2. `example/`: the working example. Kas played it and wants every lesson to move like this. Build it with `python3 science/living-things/example/build.py`, open `/tmp/sunflower-minute.html` and play it before you write any code.
+3. `SCRIPT-RECEPTION.md`: what to build. Read the top, then only the lesson you are building, then "Pictures".
 
-Old saves must still open.
+`PLAN.md` says what each lesson teaches and why. `CARRY-ON.md` is for Claude.
+
+## What is new and what is old
+
+| | New | Old |
+|---|---|---|
+| Lessons | The six in `SCRIPT-RECEPTION.md` | Everything in `lessons/` |
+| Code | `scene/` | `board.js`, `book.js`, `nature.js`, `moves.js`, `actors.js`, `parts.js`, `garden.js` |
+| Pictures | `art/scene/` | The rest of `art/` (an animal may be used if the script names it) |
+
+The old lessons stay live until the new ones take their place, so don't change or tidy them.
+
+## Rules
+
+- Claude writes the plan and the scripts and makes the last check. ChatGPT paints, builds and tests. Nothing goes live until Kas says so.
+- Work only in `science/living-things.html` and `science/living-things/`. If you need something in `kit/`, ask Claude.
+- A stage id never changes, because children's progress is saved under it. Claude changes the names in `ch-*.js` and `kit/curriculum.js`.
