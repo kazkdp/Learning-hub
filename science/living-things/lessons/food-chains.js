@@ -147,7 +147,12 @@
         await o.say('This food chain is *longer*.');o.bead();
       },'pond')
     },
-    cover(w){w.piece('blueTit',[155,149,71,62],tit);}
+    cover(w){
+      const visitor=w.piece('blueTit',[155,149,71,62],tit);
+      // Keep two earlier animals beside the new bird in the completed garden.
+      const earlier=visitor.parentElement?.querySelectorAll('[data-piece=robin],[data-piece=rabbit],[data-piece=lizard],[data-piece=snail],[data-piece=ladybird],[data-piece=frog],[data-piece=bug],[data-piece=centipede],[data-piece=beetle]');
+      [...(earlier||[])].slice(0,-2).forEach(el=>el.remove());
+    }
   },{
     'fc-leaf':{...give,tray:[leaf,'worm']},
     'fc-tag-cat':names(both,tagBoth,['caterpillar']),
