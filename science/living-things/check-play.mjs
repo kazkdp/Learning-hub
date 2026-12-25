@@ -1,6 +1,8 @@
 // Plays lessons with a real mouse, the way a child does, and says in words what is wrong.
 //   node science/living-things/check-play.mjs leaf-flower apple-branch        all questions and Ollie's turn
 //   options: --questions or --ollie (only that part), --phone (390 x 844), --calm
+// --reminder --no-film with GO=turn waits for help on the first unmarked
+// choice in the animal lessons instead of supplying that answer by mouse.
 // Needs Playwright. Every question starts on a fresh page, so one can't disturb the next.
 // Scene lessons produce one movement sheet unless --no-film is set.
 // Older board lessons make two small sheets:
@@ -300,6 +302,20 @@ async function sceneLesson(id,probe,errors) {
     },[index,key,threshold]);
     await still(label,scene); await speed(resume);
   }
+  async function lateReminder(name) {
+    await page.locator(item(name)).waitFor();
+    await page.evaluate(()=>{
+      window.pointed=false;
+      window.hands=new MutationObserver(records=>{
+        if (records.some(r=>[...r.addedNodes].some(n=>n.classList?.contains('scene-hand')))) window.pointed=true;
+      });
+      window.hands.observe(document.body,{childList:true});
+    });
+    await speed(8);
+    await page.locator(item(name)).waitFor({state:'hidden',timeout:20000});
+    await speed(2.5);
+    if (await page.evaluate(()=>{hands.disconnect(); return window.pointed;})) errors.push('Reminder hand pointed at a choice');
+  }
   async function animalTurn() {
     await speed(.48);
     const bird=moving('robin');
@@ -316,7 +332,8 @@ async function sceneLesson(id,probe,errors) {
     await press(moving('feeler')); await pose('6   Tucking in',2,'tuck',.94);
     await speed(2.5);
     await page.locator(tag('leg')).waitFor(); await wait(600);
-    await hang(['leg','shell','wing']);
+    if (flag('reminder')) { await lateReminder('leg'); await wait(640); await hang(['shell','wing']); }
+    else await hang(['leg','shell','wing']);
   }
   async function shine(key,x,y,slide=false) {
     const sel='[data-seek="'+key+'"]';
@@ -338,12 +355,52 @@ async function sceneLesson(id,probe,errors) {
     await shine('ears',114,-92,true);
     await page.locator(item('cat')).waitFor(); await wait(620); await phoneView('bird-close');
     await still('4   Pointed ears',scene);
-    await press(item('cat')); await pose('5   Walking out',0,'stride',17,2);
+    if (flag('reminder')) await lateReminder('cat'); else await press(item('cat'));
+    await pose('5   Walking out',0,'stride',17,2);
     await shine('beak',141,-56); await wait(380); await still('6   A beak',scene);
     await page.locator(item('duck')).waitFor(); await wait(500); await press(item('duck'));
     await pose('7   Stepping in',0,'stride',8,1);
     await pose('8   Swimming',0,'x',131,2.5);
     await page.locator(tag('beak')).waitFor(); await wait(650); await hang(['beak','tail']);
+  }
+  const view=n=>'[data-view="'+n+'"]', lifting=n=>'[data-lift="'+n+'"]';
+  const homeFor=n=>({crab:'seashore',gull:'seashore',seaweed:'seashore',squirrel:'garden',frog:'pond',duck:'pond',acorn:'wood'})[n]||'garden';
+  async function home(n,day=false) {
+    const id=day&&n==='squirrel'?'wood':homeFor(n);
+    const origin=await page.evaluateHandle(n=>LivingThingsGame.scene.c.things.find(t=>t.name===n).home,n);
+    await put(n,tag(id),true);
+    // The paper piece leaves first, then the animal finishes arriving.
+    await page.waitForFunction(el=>!el.isConnected || el.hidden,origin);
+    await wait(490);
+  }
+  async function placesTurn() {
+    await speed(1);
+    const box=await page.locator(scene).boundingBox();
+    await still('1   Far hedge and near bank',scene);
+    await drag('.paper-cue',-box.width*.51,0);
+    await page.locator(view('doors')).first().waitFor();
+    await still('2   Across the garden',scene);
+    await press(view('doors')); await wait(640); await still('3   Opening the doors',scene);
+    await page.locator(lifting('seaweed')).waitFor(); await wait(680);
+    await press('[data-coast="1"]'); await wait(790);
+    await still('4   Rolling waves',scene);
+    const start=await centre(lifting('seaweed'));
+    await page.mouse.move(start.x,start.y); await page.mouse.down();
+    await page.mouse.move(start.x,start.y-box.height*.27,{steps:11});
+    await pose('5   Under the seaweed',0,'stride',53);
+    await pose('6   Sideways on eight feet',0,'stride',237);
+    await page.mouse.up(); await wait(280); await speed(2);
+    await page.locator(item('crab')).waitFor(); await wait(530);
+    await phoneView('pond-shore');
+    if (flag('reminder')) { await lateReminder('snail'); await wait(1480); }
+    else await home('snail');
+    await home('crab');
+    await page.locator(tag('seashore')).waitFor(); await wait(380);
+    await still('7   Three word tags',scene);
+    await page.locator(tag('crab')).waitFor(); await wait(620);
+    await hang(['crab','seaweed','seashore']);
+    await page.locator(item('bird')).waitFor(); await wait(580);
+    await speed(.7); await press(item('bird')); await pose('8   Birds in both',1,'flap',.83,3);
   }
   async function ladyTurn() {
     const bug = '.joint[aria-label="ladybird"]';
@@ -455,9 +512,10 @@ async function sceneLesson(id,probe,errors) {
     await wait(750); await press('.turn-pad');
     await speed(3); await wait(1550);
     // Dispatch on the first visible gesture, independently of the stage id.
-    await page.waitForFunction(()=>document.querySelector('[data-walk],[data-pull],[data-item],[data-move],[data-torch]'));
+    await page.waitForFunction(()=>document.querySelector('[data-walk],[data-pull],[data-item],[data-move],[data-torch],[data-view]'));
     const album = await page.locator(item('seed')).count();
-    if (await page.locator('[data-torch]').count()) await torchTurn();
+    if (await page.locator('[data-view]').count()) await placesTurn();
+    else if (await page.locator('[data-torch]').count()) await torchTurn();
     else if (await page.locator('[data-move]').count()) await animalTurn();
     else if (await page.locator('[data-walk]').count()) await ladyTurn();
     else if (await page.locator(pull('Sun')).count()) await roundTurn();
@@ -528,7 +586,18 @@ async function sceneLesson(id,probe,errors) {
           .catch(() => errors.push('Missing clue after '+name+' — '+tip));
         await wait(870);
       }
-      if (q.kind==='seek') {
+      if (q.kind==='homes' || q.kind==='mixed') {
+        if (q.kind==='mixed') await miss(wrong,tag('seashore'));
+        else await miss(right,tag(q.day?'wood':homeFor(right)==='garden'?'seashore':'garden'));
+        for (const n of q.kind==='mixed'?[right]:q.choices) await home(n,q.day);
+        if (q.day) {
+          await press(item('bird')); await page.locator(item('water')).waitFor(); await wait(650); await press(item('water'));
+        }
+      } else if (q.kind==='label') {
+        await miss(wrong,tag(right)); await hang(q.choices);
+      } else if (q.kind==='lift') {
+        await miss(wrong,null,lifting(wrong)); await press(lifting(right));
+      } else if (q.kind==='seek') {
         const blank=await page.locator(scene).boundingBox();
         await page.mouse.click(blank.x+blank.width*.51,blank.y+blank.height*.17);
         await wait(620);

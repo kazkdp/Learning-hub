@@ -87,7 +87,9 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
     } else if (from && perform) {
       const token = help;
       quiet();
-      if (S.outside && S.asking) { perform(); return; }
+      // His unmarked turn can contain a choice too. Even a late reminder
+      // must never steer the hand to one of the answers.
+      if (S.outside && (S.asking || from.hasAttribute('data-item'))) { perform(); return; }
       const hand = new Image(); hand.src = '../kit/art/turn/hand.webp'; hand.alt = '';
       hand.className = 'scene-hand'; document.body.append(hand);
       const a = centre(from), b = centre(to);
