@@ -3,6 +3,7 @@ const Keepsakes = (() => {
   let timer;
   function stop(){clearTimeout(timer);}
   function draw(w,n,data={},final=false){
+    queueMicrotask(()=>animalKeepsakes(w));
     stop();
     w.pieces.replaceChildren();
     const originalWorld=w;
@@ -161,6 +162,7 @@ const Keepsakes = (() => {
         case 'badger': await rock(el,'64% 95%',[0,-5,-3,-6,0]);break;
       }
     }
+    Lessons.board['babies-grow'].flock(window.LivingThingsGame.board.world);
     if(guests[0].isConnected)await b.say('Every animal needs *food* and a *home*.');
   }
   return {draw,finish,finale,stop};
@@ -187,3 +189,14 @@ const Keepsakes = (() => {
     return cast;
   };
 })();
+// Year 2 Animals follows the earlier animal visitors. A completed lesson
+// uses its own cover, just as the other Year 2 chapters do.
+function animalKeepsakes(world){
+  const game=window.LivingThingsGame;
+  if(!game||!world)return;
+  const stages=Animals.STAGES;
+  const count=game.route.doneCount(stages,game.route.savedOf(game.program.settings(),'animals'));
+  for(const id of ['animal-needs','babies-grow']){
+    if(stages.slice(0,count).some(stage=>stage.id===id))Lessons.board[id].cover(world);
+  }
+}

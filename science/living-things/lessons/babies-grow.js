@@ -132,7 +132,45 @@
   const out=open([stem,...change.scene],{case:change.tab},{win:b=>emerge(b)});
   const mum=p('cat',[300,273,350,305]),kit=p('kitten',[667,351,212,135]);
   const rabbits=[p('small',[145,417,184,122],'baby'),p('tiny',[701,443,168,112],'baby'),p('big',[455,282,442,340],'rabbit')];
+  function family(w,arrive=false,garden=false){
+    const mum=w.piece('gardenHen',[garden?202:322,366,96,105],'@hen');
+    const near=w.piece('firstChick',[garden?144:250,402,32,38],'@chick');
+    const far=w.piece('secondChick',[garden?104:210,389,33,39],'@chick');
+    if(arrive){
+      [mum,near,far].forEach((el,i)=>el.animate(
+        [{opacity:0,translate:'17% -4%'},{opacity:1,translate:'0 0'}],
+        {duration:720,delay:1740+i*150,fill:'backwards',easing:'ease-out'}));
+    }
+  }
+  function flock(w){
+    family(w);
+    w.piece('gardenBloom',[387,320,50,97],'daisy');
+    const visitor=w.piece('gardenButterfly',[382,257,53,41],'@peacock');
+    if(!Kit.sensory().calmVisuals)visitor.animate(
+      [{translate:'-258% -129%',scale:'.42 1'},{translate:'-123% -57%',scale:'1'},
+        {translate:'-47% -93%',scale:'.26 1'},{translate:'0 0',scale:'1'}],
+      {duration:2310,easing:'ease-in-out'});
+  }
+  function cover(w){
+    // In a finished garden the family takes the place of earlier visitors.
+    const perch=w.piece('lastFlower',[382,309,52,105],'daisy');
+    const layer=perch.parentElement;
+    const previous=['stone','centipedeStone','leaves','robin','snail','ladybird','worm','frog','lizard','rabbit','duck','cat','heron',
+      'goldfish','badger','bug','centipede','beetle','blueTit','tail','side','paddle0','paddle1'];
+    for(const el of layer.querySelectorAll('[data-piece]')){
+      if(previous.includes(el.dataset.piece))el.remove();
+    }
+    const calm=Kit.sensory().calmVisuals;
+    if(!calm){
+      const butterfly=w.piece('gardenButterfly',[382,247,35,40],'@wingsUp');
+      butterfly.animate([{translate:'0 0'},{translate:'0 0',offset:.33},{translate:'110% -126%'},
+        {translate:'210% -171%'},{translate:'401% -370%',opacity:0}],
+        {duration:1680,easing:'ease-in-out',fill:'forwards'});
+    }
+    family(w,!calm,true);
+  }
   register('babies-grow',lines,{
+    cover,flock,
     painting:'@lawn',words:['chick','hen','adult'],later:{2:['chrysalis'],3:['butterfly']},
     art:['@egg','@straw','@henHouse','@brooding','@hen','@chick','@wetChick','@halves','@pullet'],
     drop:{'@hen':sit},
@@ -184,3 +222,18 @@
     'bg-tag-all':names([...two,p('fly',[639,128,211,160],'@peacock')],{...pair,butterfly:tag(652,138,703,279)})
   });
 })();
+
+// The reassurance belongs in Grown-ups, outside the child's narration.
+if(typeof document!=='undefined'){
+  const adults=document.getElementById('adults');
+  adults?.addEventListener('toggle',()=>{
+    if(!adults.open)return;
+    adults.querySelector('#eggNote')?.remove();
+    const ladder=window.LivingThingsGame?.ladder;
+    if(ladder?.stages[ladder.stage-1]?.id!=='babies-grow')return;
+    const note=document.createElement('p');
+    note.id='eggNote';
+    note.textContent='The eggs we eat have no chick inside.';
+    adults.querySelector('#place')?.after(note);
+  });
+}
