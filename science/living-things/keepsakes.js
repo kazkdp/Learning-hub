@@ -172,7 +172,7 @@ const Keepsakes = (() => {
   const draw = Keepsakes.draw;
   const year2 = {
     plants: ['seeds-bulbs', 'plant-needs', 'grow-big'],
-    habitats: ['alive-dead', 'home-fits', 'tiny-homes']
+    habitats: ['alive-dead', 'home-fits', 'tiny-homes','food-chains']
   };
   Keepsakes.draw = (w, count, data) => {
     const cast = draw(w, count, data);

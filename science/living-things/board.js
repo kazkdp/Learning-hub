@@ -1,3 +1,4 @@
+// chain: linked order cards and removable links. popup: folding scenery. signs: illustrated sorting bins.
 // Board.places assigns a spoken name and a picture to each sorting place.
 const Lessons = { questions: {} };
 // The lesson board. Every lesson looks and works the same way:
@@ -711,3 +712,84 @@ Board.places = (items, names, land = Field.grow) => {
   const bins=Object.fromEntries(Object.entries(items).map(([art,name])=>[art,String(names.indexOf(name))]));
   return Field.sort(bins,names,names.map(name=>signs[name]),land);
 };
+// Each card, ring and picture shares one pivot. The tab drives the same
+// paint function for dragging, Ollie's hand and keyboard activation.
+(() => {
+  const clamp=t=>Math.min(1,Math.max(0,t));
+  const ease=t=>t*t*(3-2*t);
+  const calm=()=>Kit.sensory().calmVisuals;
+  const change=(b,id,styles)=>{
+    const el=b.world.get(id);
+    if(el){delete el.dataset.sign;Object.assign(el.style,styles);}
+  };
+  Board.chain=(cards,empty=[])=>{
+    const scene=[],spots={},n=cards.length,step=810/n,size=n===4?136:160;
+    const x=i=>45+step*(i+.5), y=450;
+    const picture=i=>[x(i),y,size*.83,size*.78];
+    const frame=i=>[x(i),y,size,size*.89];
+    const cardStyle={background:'#fff9e8',borderRadius:'9%',boxShadow:'0 3px 5px #452e2240',objectFit:'contain',padding:'1%'};
+    for(let i=0;i<n;i++){
+      scene.push(Book.piece('ring'+i,[x(i),y-size*.47,79,58],'@paperRing'));
+      if(i)scene.push(Book.piece('arrow'+i,[x(i)-step/2,y,step-size-16,58],'@paperArrow'));
+      if(empty.includes(i))spots[i]={shape:'slot',at:frame(i),n:i+1};
+      else scene.push(Book.piece('link'+i,picture(i),cards[i],cardStyle));
+    }
+    function hang(b,i){
+      const el=b.add('link'+i,picture(i),cards[i]);
+      Object.assign(el.style,cardStyle);
+      return Garden.motion(el,[{rotate:'-9deg',scale:'.87'},{rotate:'3deg'},{rotate:'0deg',scale:'1'}],410);
+    }
+    function paint(b,t,take=-1){
+      for(let i=0;i<n;i++){
+        const u=clamp(t*n-i),wave=Math.sin(Math.PI*ease(u));
+        const loose=take>=0&&i>take;
+        const angle=loose?Math.sin(u*7)*(1-u)*34:wave*10;
+        const removed=take===i;
+        change(b,'link'+i,{
+          transformOrigin:'50% -12%',rotate:(calm()||removed?0:angle)+'deg',
+          translate:'0 '+(calm()?0:removed?135*t:loose?12*u:-12*wave)+'%',
+          opacity:removed?1-t:1,filter:'brightness('+(1+.32*wave)+')'
+        });
+        if(take>=0&&i>take)change(b,'arrow'+i,{opacity:1-t});
+      }
+    }
+    function tab(take=-1){
+      const off=take>=0;
+      return Book.handle('tab',off?[x(take),511]:[65,387],off?[x(take),590]:[65,543],{
+        layers:['ring0'],travel:0,ms:off?1550:1950,paint:(b,t)=>paint(b,t,take)
+      });
+    }
+    const land=(b,item)=>hang(b,cards.indexOf(item));
+    const order={...Book.order(...cards),scene,spots,land};
+    return {scene,spots,hang,land,order,tab,paint,async restore(b,i){
+      await Garden.wait(530);
+      await Moves.returnHome(b,t=>paint(b,t,i),880);
+      await Moves.returnHome(b,t=>paint(b,1-t),1850);
+    }};
+  };
+
+  // Layers are groups of ordinary board pieces, back to front. All are
+  // hinged on the bottom edge of the page, even the small cutouts.
+  Board.popup=(groups,down=false)=>{
+    const layers=groups.flat().map(p=>p.id);
+    function style(p,i,t){
+      const u=clamp((t*3.8-i)/1.8),s=ease(u);
+      const hinge=(600-p.at[1])/(p.at[3]||p.at[2])*100+50;
+      const angle=89*(1-s)-Math.sin(Math.PI*u)*u**5*74;
+      return {transformOrigin:'50% '+hinge+'%',opacity:calm()?s:clamp(8*u),
+        transform:calm()?'none':'perspective(1400px) rotateX('+angle+'deg)'};
+    }
+    function paint(b,t){
+      groups.forEach((g,i)=>g.forEach(p=>change(b,p.id,style(p,i,down?1-t:t))));
+    }
+    const scene=groups.flatMap((g,i)=>g.map(p=>({...p,style:{...p.style,...style(p,i,down?1:0)}})));
+    const rail=[[450,512],[450,96]];
+    if(down)rail.reverse();
+    return {scene,paint,tab:Book.handle('tab',...rail,{layers,travel:0,ms:down?1250:1990,paint})};
+  };
+  Board.signs=(items,labels)=>{
+    const icons={'starts it':'@oakLeaf',eats:'@openBeak',desert:'@dunes',Arctic:'@ice',
+      rainforest:'@wetLeaf',ocean:'@wave'};
+    return Field.sort(items,labels,labels.map(k=>icons[k]),Field.grow);
+  };
+})();
