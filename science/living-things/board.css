@@ -116,3 +116,22 @@ body[data-calm="true"] #actions.is-off img {animation:none}
 .is-bin[title="looks like it"] .sortSign::before {background-image:url(art/reception/kitten.webp);height:1.1em}
 .is-bin[title="looks different"] .sortSign::before {background-image:url(art/reception/frog.webp)}
 .is-bin[title="cat and child"] .sortSign::before {background-image:url(art/reception/child.webp)}
+
+/* Keep the spoken bin label and its picture together at phone widths. */
+.is-bin[title="takes in water"] .sortSign img {
+  background: url(art/reception/drop.webp) left 70% / 31% auto no-repeat,
+              url(art/reception/drop.webp) right 35% / 33% auto no-repeat;
+}
+.is-bin[title="carries it up"] .sortSign img {
+  padding-right: .85em;
+  background: linear-gradient(#247775,#247775) right .27em center / .22em 58% no-repeat;
+}
+.is-bin[title="carries it up"] .sortSign::before {
+  content:"↑";font-weight:bold;font-size:1.6em;color:#166968;
+}
+.is-bin[title="makes food"]:has(+ .is-bin[title="must eat"]) .sortSign img {
+  padding-top:.5em;background:url(art/reception/sun.webp) top right / 49% auto no-repeat;
+}
+.is-bin[title="can't"] .sortSign img {filter:grayscale(1)}
+.is-bin[title="shade"] .sortSign img {background:radial-gradient(ellipse 49% 14% at 50% 86%,#46452d 60%,transparent 100%)}
+.is-bin[title="wind"] .sortSign img {transform:skewX(-29deg) rotate(13deg)}

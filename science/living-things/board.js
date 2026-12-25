@@ -1,3 +1,4 @@
+// plantSigns(items, pair) uses the standard spoken sorting bins with pictorial plant signs.
 // hatch: pull along a paper seam to open the two sides and reveal the young animal.
 // chain: linked order cards and removable links. popup: folding scenery. signs: illustrated sorting bins.
 // Board.places assigns a spoken name and a picture to each sorting place.
@@ -875,4 +876,18 @@ Board.hatch=(shell,inside,vertical=false)=>{
   }
   const ends=vertical?[[x,y-h*.44],[x,y+h*.44]]:[[x-w*.45,y],[x+w*.45,y]];
   return {scene,tab:Book.handle('tab',...ends,{layers:sides,travel:0,ms:2520,paint})};
+};
+
+Board.plantSigns = (items,pair) => {
+  const signs={
+    water:[['takes in water','root'],['carries it up','@stemTubes']],
+    food:[['makes food','leaf'],['must eat','@openBeak']],
+    green:[['makes food','leaf'],["can't",'leaf']],
+    light:[['Sun','sun'],['shade','@oak']],
+    drink:[['a little','drop'],['a lot','pond']],
+    pollen:[['bee','bee'],['wind','grass']]
+  }[pair];
+  const task=Board.signs(items,signs.map(([word])=>word));
+  signs.forEach(([,icon],i)=>task.spots[i].icon=icon);
+  return task;
 };

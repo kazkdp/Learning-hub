@@ -1,3 +1,5 @@
+// rise(world, points, options) colours a route by distance. Use paint(t) for a tab or play(ms).
+// dust(world, carrier, count) transfers grains between board points and a moving paper piece.
 // Moves.rewind draws the film strip and scrubs between now and then.
 // Moves.roll turns a cover onto its other face. Moves.returnHome lowers it again.
 // Moves.cane(id, x, base, top, mark) gives the tab one step along a five-mark cane.
@@ -459,4 +461,86 @@ Moves.returnHome = async (b, paint, ms=1250) => {
     }
     requestAnimationFrame(frame);
   });
+};
+
+// Paths use the same 900 by 600 coordinates as the paper pieces.
+Moves.rise = (w, points, {colour='#168ac8', width=9, size=10, count=3, grain=false}={}) => {
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 900 600');
+  svg.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+  w.pieces.append(svg);
+  function shape(kind,attrs){
+    const el=document.createElementNS(svg.namespaceURI,kind);
+    for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);
+    svg.append(el);return el;
+  }
+  const line=shape('path',{d:'M'+points.join(' L'),fill:'none',stroke:colour,
+    'stroke-width':width,'stroke-linecap':'round',opacity:.57});
+  const length=line.getTotalLength();
+  line.style.strokeDasharray=length;
+  const drops=Array.from({length:count},()=>shape('path',{
+    d:grain?'M-8 -5L1 -10L10 -3L7 8L-5 9Z':'M0 -13Q17 7 0 10Q-17 7 0 -13',
+    fill:grain?'#fffbea':colour,stroke:grain?'#be9058':'#d7f8ff','stroke-width':2
+  }));
+  function paint(t){
+    const head=t*(1+.14*(count-1));
+    line.style.strokeDashoffset=length*(1-Math.min(1,head));
+    drops.forEach((el,i)=>{
+      const f=head-i*.14,{x,y}=line.getPointAtLength(f*length);
+      el.setAttribute('transform','translate('+x+' '+y+') scale('+size/10+')');
+      el.style.opacity=Math.max(0,Math.min(1,f*22,(1-f)*19));
+    });
+  }
+  paint(0);
+  async function play(ms=1800){
+    if(Kit.sensory().calmVisuals){
+      for(const t of [.3,.6,1]){
+        paint(t);await Garden.motion(svg,[{opacity:.45},{opacity:1}],ms/3);
+      }
+      return;
+    }
+    const start=performance.now();
+    await new Promise(done=>{
+      function tick(now){
+        const t=Math.min(1,(now-start)/ms);
+        paint(t);if(t<1 && svg.isConnected)requestAnimationFrame(tick);else done();
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+  return {paint,play,remove:()=>svg.remove()};
+};
+
+// The carrier is a wrapper. Its path, size and direction can change while
+// the grains stay on the same patch of fur.
+Moves.dust = (w,carrier,count=8) => {
+  const grains=Array.from({length:count},(_,i)=>{
+    const el=document.createElement('i');
+    el.style.cssText='position:absolute;width:1.85%;aspect-ratio:1;background:radial-gradient(circle at 35% 25%,#fff3a3,#ffce21 48%,#da7c0d);border-radius:54% 46% 60% 40%;box-shadow:0 1px 2px #734113;translate:-50% -50%;pointer-events:none';
+    return el;
+  });
+  function place(el,parent,x,y){
+    parent.append(el);el.style.left=x+'%';el.style.top=y+'%';
+    el.style.width=parent===carrier?'9%':'1.85%';
+  }
+  function scatter(el,i,[x,y]){
+    const angle=i*2.4,r=7*Math.sqrt(i+1);
+    place(el,w.pieces,(x+r*Math.cos(angle))/9,(y+r*Math.sin(angle))/6);
+  }
+  function stick(el,i){
+    place(el,carrier,29+(i%4)*9,61+Math.floor(i/4)*11+(i%2)*3);
+  }
+  async function transfer(list,to){
+    for(const [i,el] of list.entries()){
+      const before=el.getBoundingClientRect();to(el,i);
+      const after=el.getBoundingClientRect();
+      await Garden.motion(el,[{transform:'translate('+(before.x-after.x)+'px,'+(before.y-after.y)+'px)'},{transform:'none'}],130);
+    }
+  }
+  return {
+    scatter:at=>grains.forEach((el,i)=>scatter(el,i,at)),
+    stick:()=>grains.forEach(stick),
+    collect:()=>transfer(grains,stick),
+    leave:(at,n=5)=>transfer(grains.filter(el=>el.parentNode===carrier).slice(0,n),(el,i)=>scatter(el,i,at))
+  };
 };
