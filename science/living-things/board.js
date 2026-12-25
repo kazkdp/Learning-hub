@@ -1003,7 +1003,7 @@ Board.turnAway=id=>b=>{
     'in the pond':'pond','under the ground':'tunnel',yes:'@tickYes',no:'@dotNo',
     producer:'leaf',prey:'@grassHide',predator:'@owlClaw',more:'@dotNo',fewer:'@dotNo',
     'flies away':'@wave','deep sleep':'@leafPile','stays here':'@oakBare',
-    litter:'@parkBin','from nature':'@oak',helps:'nest',harms:'@wave',
+    litter:'@parkBin','from nature':'@oak',helps:'nest',harms:'@brookBank',
     flowers:'@buttercupHead','no flowers':'leaf',seeds:'seed',spores:'@sporeDots'
   };
   function groupSigns(groups,hoops=false){

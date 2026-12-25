@@ -16,3 +16,15 @@
 .window [data-piece="winterSleeper"] {
   transform-origin:50% 92%;animation:tuckedBreath 5.7s ease-in-out infinite
 }
+@keyframes riverLight {
+  from {background-position:0 0}
+  to {background-position:-14cqw 0}
+}
+.window .pieces:has([data-piece="brookFish"])::after {
+  content:"";position:absolute;inset:68% 0 0 20%;pointer-events:none;
+  background:radial-gradient(ellipse 35% 4% at 50% 50%,#eaffec8a,transparent) 0 0/14cqw 5cqw;
+  animation:riverLight 6s linear infinite
+}
+@media (prefers-reduced-motion:reduce) {
+  .window .pieces:has([data-piece="brookFish"])::after {animation:none}
+}
