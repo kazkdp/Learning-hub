@@ -146,8 +146,8 @@
       stream.remove();jug.remove();
     }}),
     'rf-makes':tap([p('rabbit',[156,369,264,206]),p('bean',[449,353,206,235],'seedling'),
-      p('desk',[745,352,301,272],'@kitchen',{objectFit:'fill',clipPath:'inset(59% 0 0 0)'}),p('child',[741,248,219,267],'@atTable')],
-      'bean',{bean:[449,353,229,228],rabbit:[156,369,257,205],child:[741,248,222,270]}),
+      p('child',[741,322,147,420],'@standingChild')],
+      'bean',{bean:[449,353,229,228],rabbit:[156,369,257,205],child:[741,322,170,436]}),
     'rf-tag-all':names([p('eat',[244,345,341,197],'walkingCat',{rotate:'-24deg'}),
       p('meal',[132,439,184,114],'catFood'),dash],{diet:tag(131,444,205,138),energy:tags.energy})
   });

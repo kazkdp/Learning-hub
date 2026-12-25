@@ -897,7 +897,7 @@ Board.plantSigns = (items,pair) => {
 };
 
 Board.pictureSigns=(items,labels)=>{
-  const icons={wind:'grass',fur:'fur',bird:'robin',water:'@wave',hay:'@hay',meat:'catFood',
+  const icons={wind:'grass',fur:'badger',bird:'robin',water:'@wave',hay:'@hay',meat:'catFood',
     grain:'@grain','gives energy':'@runner','helps you grow':'@heightChart',cat:'cat',
     'bones inside':'@fishCard','shell outside':'crab','no bones':'worm',bone:'@pawCard',
     muscle:'@legMuscle',jumps:'jump',flies:'flight',slides:'snail'};

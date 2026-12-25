@@ -49,12 +49,12 @@
     await motion(seed,frames,2580);Object.assign(seed.style,frames.at(-1));
   }
   const burr=p('burr',[473,303,171,160],'@burr');
-  const badger=p('badger',[536,379,561,291]);
+  const badger=p('badger',[600,379,561,291]);
   const hitch=[badger,p('stone',[119,446,209,141])];
   const stick=async b=>{
-    const fur=b.world.get('badger'),seed=b.add('rider',[572,324,81,79],'@burr');
+    const fur=b.world.get('badger'),seed=b.add('rider',[636,324,81,79],'@burr');
     delete fur.dataset.sign;
-    const steps=Array.from({length:11},(_,i)=>({translate:-13*i+'px '+(-5*(i%2))+'px'}));
+    const steps=Array.from({length:11},(_,i)=>({translate:-7*i+'px '+(-5*(i%2))+'px'}));
     await Promise.all([fur,seed].map(async el=>{await motion(el,steps,1670);Object.assign(el.style,steps.at(-1))}));
   };
 
@@ -124,18 +124,17 @@
     'st-room':tap([hill[0],p('dark',[302,438,136,119],'@sycamore'),p('light',[693,438,136,119],'@sycamore')],'light',
       {light:[693,438,157,140],dark:[302,438,157,140]}),
     'st-tag-hook':names([para,hooks],{hook:tag(755,175,666,486),parachute:tags.parachute},['hook']),
-    'st-burr':put(hitch,{'@burr':'fur'},{fur:[572,324,146],'smooth stone':[119,446,156,114]},[],{byPlace:true,land:stick}),
+    'st-burr':put(hitch,{'@burr':'fur'},{fur:[636,324,146],'smooth stone':[119,446,156,114]},[],{byPlace:true,land:stick}),
     'st-look':open([burr],{burr:handle('lens',[151,153],[473,303],{start:[151,153],radius:117,patches:[{at:[473,303,158],art:'@hooks'}]})}),
-    'st-acorn':put([p('squirrel',[477,371,273,276],'@squirrel'),p('pool',[717,464,331,174],'pond',{clipPath:'ellipse(49% 46%)',objectFit:'cover'}),
-      p('soil',[263,530,514,174],'@soil',{objectFit:'fill'})],{'@acorn':'soil'},{soil:[308,488,173,101],pond:[776,503,167,90]},[],{byPlace:true,land:async b=>{
-        b.world.remove('squirrel');const a=b.add('dig',[439,391,287,248],'@squirrelDigs');
+    'st-acorn':put([p('squirrel',[452,320,212,214],'@squirrel')],{'@acorn':'soil'},{soil:[310,482,173,101],pond:[785,500,167,90]},[],{painting:'garden',byPlace:true,land:async b=>{
+        b.world.remove('squirrel');const a=b.add('dig',[423,335,222,192],'@squirrelDigs');
         a.style.transformOrigin='76% 90%';
         const paws=Array.from({length:9},(_,i)=>({rotate:i%2?'-9deg':'0deg'}));
-        await motion(a,paws,1030);b.add('hole',[311,499,119,47],'@hole');
-        const el=b.add('nut',[311,475,79,88],'@acorn');el.style.clipPath='inset(58% 0 0)';
+        await motion(a,paws,1030);b.add('hole',[310,449,119,47],'@hole');
+        const el=b.add('nut',[310,428,79,88],'@acorn');el.style.clipPath='inset(58% 0 0)';
         await motion(el,[{translate:'0 -121%'},{translate:'0 0'}],411);
         await motion(a,paws,898);el.remove();b.world.remove('hole');
-        await b.grow('oak',[279,432,108,133],{art:'@tinyOak'});
+        await b.grow('oak',[310,366,96,118],{art:'@tinyOak'});
       }}),
     'st-ride':Board.pictureSigns({'@flyingSeed':'0','@sycamoreSeed':'0','@burr':'1','@goosegrass':'1'},['wind','fur']),
     'st-berry':put([robin],{blackberry:'beak'},{beak:[223,355,124]},['@burr'],{land:eat,reaction:Board.turnAway('robin')}),

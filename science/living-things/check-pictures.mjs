@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 // These really are white there. Add a name only after you have looked at it on blue.
-const WHITE = ['marble', 'metalSpoon', 'paw'];
+const WHITE = ['marble', 'metalSpoon', 'paw', 'blueJug', 'bubble', 'glassJar', 'shinyTrail'];
 const want = process.argv.slice(2), files = [];
 for (const folder of ['plants', 'reception']) {
   const base = new URL('art/' + folder + '/', import.meta.url);

@@ -16,11 +16,11 @@ For the next Claude thread. Written 25 Dec 2026. Read this, then `AGENTS.md`, th
 | 19-21 | Year 2 Plants | LIVE 25 Dec 2026 |
 | 22-24 | Year 2 Habitats | LIVE 25 Dec 2026 |
 | 25-29 | Year 2: food chains, hot and cold places, rainforest and ocean, what animals need, babies grow up | LIVE 25 Dec 2026 |
-| 30-33 | Year 3 Plants: water goes up, a leaf makes food, room to grow, pollen travels | Scripted 25 Dec (`SCRIPT-YEAR-3.md`) and registered on `claude/project-thread-dl3zg5`; prompt J1 |
-| 34-37 | Year 3: seeds travel, the right food, bones inside, muscles pull | Scripted and registered there too; prompt J2, after J1 |
+| 30-33 | Year 3 Plants: water goes up, a leaf makes food, room to grow, pollen travels | Built by ChatGPT, checked and fixed 25 Dec on `claude/project-thread-dl3zg5`; goes live when Kas says publish |
+| 34-37 | Year 3: seeds travel, the right food, bones inside, muscles pull | The same |
 | Years 4-6 | | Only the grand plan (six big ideas) in the plan doc. The new national curriculum is final in summer 2027; the draft moves pollination and food chains to Year 4 |
 
-ChatGPT builds Year 3 on the branch `living-things-year-3`. `main` doesn't have lessons 30 to 37 or the new checks yet.
+ChatGPT built Year 3 on `living-things-year-3`; the checked version is on `claude/project-thread-dl3zg5`.
 
 Prompts are in the project files: `/mnt/project-files/next-app/living-things/new-plan/` (J1 and J2 for Year 3, and the old ones).
 
@@ -36,6 +36,10 @@ ChatGPT may not touch `kit/`. Claude adds the stage to its `ch-*.js` and to `kit
 - A handle's `swing` only turns its first layer; any other layer needs `paint`.
 - A lesson's `drop` also fires in its order questions, so give those their own `land`.
 - Keepsakes must be drawn in the original world, not the one that swaps in small garden pictures.
+
+- A sign with a small round picture (fur looked like a coconut). Signs need a picture nobody can mistake.
+- `babies-grow`'s `cover` clears earlier visitors one step after `Keepsakes.draw`: anything drawn after it must wait for that.
+- Backgrounds pasted in as a block (a wall, a pond) that don't stand on the ground.
 
 ## Small things noticed, not fixed
 - After a drop, the board ignores taps for about 2 s while the piece lands.

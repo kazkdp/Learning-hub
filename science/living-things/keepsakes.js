@@ -116,10 +116,26 @@ const Keepsakes = (() => {
       await stir(el);
     }
   }
+  // The cat stretches on the wall, jumps down and walks along.
+  async function stroll(b,cat){
+    if(!cat?.isConnected)return;
+    cat.style.transformOrigin='bottom';
+    await Garden.motion(cat,[{scale:'1'},{scale:'1.13 .84'},{scale:'.96 1.07'},{scale:'1'}],1300);
+    if(!cat.isConnected)return;
+    cat.remove();
+    const walker=visitor(b.world,['strollingCat',[702,332,112,72],'walkingCat']);
+    await Garden.motion(walker,[{translate:'55% -205%',rotate:'-9deg'},{translate:'28% -190%',rotate:'-14deg'},{translate:'0 0'}],760);
+    const steps=Array.from({length:9},(_,i)=>({translate:-5*i+'% '+(i%2?-3:0)+'%'}));
+    await Garden.motion(walker,steps,2100);
+    walker.style.translate='-40% 0';
+  }
   async function finale(b,data){
     const w=b.world;
     await w.look('garden','garden',0);
     draw(w,6,data,true);
+    // The keepsakes are drawn one step later and clear earlier visitors, so they go first.
+    await null;
+    ['lastFlower','gardenButterfly','gardenHen','firstChick','secondChick','snail'].forEach(w.remove);
     const sky=document.createElement('div'),glow=document.createElement('div');
     sky.className='skyline';glow.className='glow';
     glow.style.opacity='1';
@@ -162,6 +178,7 @@ const Keepsakes = (() => {
         case 'badger': await rock(el,'64% 95%',[0,-5,-3,-6,0]);break;
       }
     }
+    await stroll(b,guests.find(el=>el.dataset.piece==='cat'));
     Lessons.board['babies-grow'].flock(window.LivingThingsGame.board.world);
     if(guests[0].isConnected)await b.say('Every animal needs *food* and a *home*.');
   }

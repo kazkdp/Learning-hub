@@ -136,7 +136,7 @@
     'rg-tag-nut':names(soil,tags,['nutrients']),
     'rg-leaves':put(row,{'@leafPile':'soil'},{soil:[620,369,230,109]},['stone'],{land:b=>rot(b,620)}),
     'rg-tag-shade':names(under,{shade,sunlight:tag(728,102,710,469)},['shade']),
-    'rg-fern':put([p('wall',[450,300,900,600],'garden',{clipPath:'inset(34% 5% 46% 60%)'}),oak,shadow,sunny],{'@fern':'shade'},{shade:fern.at,'hot, dry wall':[699,308,224,112]},[],{byPlace:true,land:b=>{b.clearSpots();return b.grow('fern',fern.at,{art:fern.art})}}),
+    'rg-fern':put([p('wall',[450,381,900,600],'garden',{clipPath:'inset(38.5% 7.8% 48.3% 63.4%)'}),oak,shadow,sunny],{'@fern':'shade'},{shade:fern.at,'hot, dry wall':[699,341,236,84]},[],{byPlace:true,land:b=>{b.clearSpots();return b.grow('fern',fern.at,{art:fern.art})}}),
     'rg-light':Board.plantSigns({'@sunflower':'0','@lavender':'0','@fern':'1','@ivy':'1'},'light'),
     'rg-why':tap([...carrots,sunny,p('can',[432,324,104,92])],'crowded',{crowded:[207,353,313,226],'watering can':[432,324,110,99],Sun:[729,90,133]}),
     'rg-move':put(sprouts,{'@carrotSprout':'empty'},{empty:[663,333,177,126],'back in the row':[212,326,189,119]},[],{byPlace:true,land:move}),

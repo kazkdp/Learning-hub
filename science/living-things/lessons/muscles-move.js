@@ -57,9 +57,8 @@
   const limb=leg('',588,301,173);
   const straight=[...shore,...limb.layers];
   const bent=b=>limb.paint(b,1);
-  const bend=open(straight,{muscle:limb.tab},{win:async b=>{
-    await Field.light(b.world.get('joint'));await Moves.returnHome(b,t=>limb.paint(b,t),1330);
-  }});
+  // The leg stays bent, so he can see what his pull did.
+  const bend=open(straight,{muscle:limb.tab},{win:b=>Field.light(b.world.get('joint'))});
   const labels={muscle:tag(553,260,310,105),joint:tag(588,301,753,547)};
   const other=leg('cat',588,301,173,'cat');
   const cat=[mat,p('cat',[167,324,307,169],'@tabby'),...other.layers];
@@ -140,8 +139,8 @@
       },'@lawn')
     },
     cover(w){
-      const animal=w.get('snail');if(!animal)return;
-      const trail=w.piece('trail',[166,313,64,9],'@shinyTrail');animal.before(trail);
+      w.piece('trail',[141,349,58,9],'@shinyTrail').style.rotate='84deg';
+      w.piece('snail',[132,302,40,32],'snail');
     }
   },{
     'mm-bend':bend,
