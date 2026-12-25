@@ -105,3 +105,6 @@
 .joint.field-spot.ring {border:3px dashed #fffbea;background:#fff5b614;box-shadow:0 1px 5px #41392655}
 .joint.field-spot.filled {background:#fffae9;color:#413926;font-weight:bold;font-size:21px;border-radius:12px}
 .joint.field-spot.socket {aspect-ratio:auto}
+.paper-scene .joint.view-arrow {background:#ffedbb;color:#356753;font-size:38px;font-weight:700;line-height:40px;box-shadow:0 4px #c69d5d,2px 6px 9px #583e2140}
+.joint.field-spot.window-place {border:3px dashed #fff7db;border-radius:14px}
+.scene-thing>img.field-print {width:88%;height:88%;object-fit:contain}

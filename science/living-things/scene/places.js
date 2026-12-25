@@ -72,13 +72,15 @@ LivingScene.windows = (() => {
       draw('view-'+id,-pan*speed+drift,y*H,width,{ay:0,sy:h*H/(width*ratio)});
     };
     layer('sky',-.55,.04,1.15,.633);
-    const sunX=-W*.34-pan*.085, sunY=-H*.315;
-    draw('rays',sunX,sunY,102*k,{rot:t*.05}); draw('sun',sunX,sunY,70*k);
+    const sunX=-W*.34-pan*.085, sunY=-H*.354;
+    const sunScale=Math.min(k,H/425);
+    const pulse=name=>s.pulse?.name===name?s.pulse.k:0;
+    draw('rays',sunX,sunY,(102+33*pulse('Sun'))*sunScale,{rot:t*.05}); draw('sun',sunX,sunY,(70+17*pulse('Sun'))*sunScale);
     if (name==='seashore') {
       layer('sea-band',-.228,.15,.5,.254);
-      layer('shore-sand',-.09,.59,.64,.254);
+      layer('shore-sand',-.09-.066*pulse('sand'),.59,.64,.254);
       // A thin leading edge runs further up the sand than the following swell.
-      const phase=t*1.48+(s.surge||0)*1.5;
+      const phase=t*1.48+((s.surge||0)+pulse('sea'))*1.5;
       layer('surf',-.158+.023*Math.sin(phase-.92),.24,.27,.147,12*Math.cos(phase));
       layer('surf',-.111+.034*Math.sin(phase),.39,.313,.147,16*Math.cos(phase+.55));
       if (s.other) {
@@ -96,7 +98,7 @@ LivingScene.windows = (() => {
         draw('oak',W*.33-pan*.48,.095*H,H*.54,{ay:1});
       }
       draw('bank',-pan*.65,-H*.06,1180,{ay:0,sy:H/478});
-      if (name==='pond') draw('pool',-pan*.72,H*.219,W*1.11,{sy:1.67,ay:.46});
+      if (name==='pond') draw('pool',-pan*.72,H*(.219-.04*pulse('water')),W*1.11,{sy:1.67,ay:.46});
       else {
         draw('grass',-W*.45-pan*.92,H*.42,94*k,{ay:1});
         draw('grass',W*.47-pan*.95,H*.43,116*k,{ay:1});
@@ -121,6 +123,7 @@ LivingScene.windows = (() => {
       ctx.scale(k,k);
       for (const a of s.cast) if (name===a.home) {
         ctx.save(); ctx.translate((a.u||0)*W/k-pan*(a.depth??1),(a.v||0)*H/k);
+        if (a.name==='soil' && s.pulse) ctx.translate(0,-26*s.pulse.k);
         item(ctx,draw,a,t); ctx.restore();
       }
       ctx.restore();

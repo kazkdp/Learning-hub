@@ -72,8 +72,8 @@ LivingScene.animals = (() => {
         ctx.restore();
       }
       put('body',0,-72+rock+breathe,119);
-      for (const d of [-1,1]) put('claw',d*37,-54+rock,54,.87,.17,
-        d*(wiggle*.46+.08*breathe),d);
+      for (const d of [-1,1]) put('claw',d*42,-57+rock,46,.87,.17,
+        d*(-.1-wiggle*.46+.07*breathe),d);
     } else if (!pieces[name]) {
       draw(name,0,0,200,{ay:1});
     } else if (bird) {

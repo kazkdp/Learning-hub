@@ -18,15 +18,22 @@ LivingScene.field = function(api) {
   }
   const pictures = {wing:'robin-wing',leg:'frog-thigh',shell:'snail-shell',tail:'cat-tail',beak:'robin-jaw'};
   function tile(name,n,action='drag') {
-    const size = Math.min(158,(tray.clientWidth-42)/n,tray.clientHeight-58);
+    const size = Math.min(158,(tray.clientWidth-(w.width<500?42:78))/n,tray.clientHeight-58);
     const t = c.thing(name,size,size,'',{action});
     const print = add(t.el,'field-print','canvas');
     print.width = print.height = 360;
     const g = print.getContext('2d'), draw = w.stamp(g);
     g.translate(180,180);
-    if (A.pieces[name]) {
+    if (name==='bird') A.paint(g,draw,A.animal('robin',0,110,1.34));
+    else if (name==='Sun') {draw('rays',0,0,280);draw('sun',0,0,185);}
+    else if (['soil','sand','sea','water'].includes(name)) {
+      const id={soil:'earth',water:'sea'}[name]||name;
+      draw(id,0,0,288,{sy:id==='earth'?1.17:3.04});
+    } else if (['flower','sunflower','ladybird','grass','seaweed','squirrel','hedgehog','hen','acorn'].includes(name)) {
+      const im=add(t.el,'field-print','img'); im.src=w.ART[name]; im.alt=''; print.remove();
+    } else if (A.pieces[name]) {
       const tall = name==='heron';
-      A.paint(g,draw,A.animal(name,0,tall?148:98,tall?1.23:1.42));
+      A.paint(g,draw,A.animal(name,0,tall?148:98,tall?1.23:name==='crab'?1.25:1.42));
     } else if (name==='leg') {
       draw('frog-foot',-98,38,223,{ax:.1}); draw('frog-thigh',-14,-9,231,{rot:-.21});
     } else if (name==='beak') {

@@ -31,7 +31,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
   const clearTray = () => { things.forEach(t => t.el.remove()); things = []; tray.textContent = ''; };
   function moveThings(dt) {
     for (const t of things) {
-      if (!t.held) { const p = t.away ? t.away() : homeOf(t); t.tx = p.x; t.ty = p.y; }
+      if (!t.held) { const p = t.away ? t.away() : t.rest ? t.rest() : homeOf(t); t.tx = p.x; t.ty = p.y; }
       const k = 1 - Math.exp(-dt * (t.held ? 26 : 9)); t.x = mix(t.x, t.tx, k); t.y = mix(t.y, t.ty, k); t.rot = mix(t.rot, t.trot, 1 - Math.exp(-dt * 9));
       const wig = S.nudge && t.nudge ? Math.sin(w.clock * 9) * S.nudge : 0;
       t.el.style.transform = `translate(${(t.x - t.w / 2).toFixed(1)}px,${(t.y - t.h / 2 - Math.abs(wig) * 8).toFixed(1)}px) rotate(${(t.rot + wig * 5).toFixed(1)}deg)`;
@@ -355,15 +355,15 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     const remaining = () => items.filter(t => !t.locked);
     const free = () => spots.filter(el => !el.disabled);
     const aim = t => free().find(el => fits(t,el));
-    function arm() {
-      const t = remaining().find(aim);
-      ready(line, () => t.el, () => aim(t), () => place(t,aim(t),true), result.noteHelp);
-    }
     function select(t) {
       picked = t;
       for (const item of items) item.el.classList.toggle('scene-picked', item === t);
     }
     return new Promise(done => {
+      function arm() {
+        const t = remaining().find(aim);
+        ready(line, () => t.el, () => aim(t), () => place(t,aim(t),true), result.noteHelp);
+      }
       async function place(t, el, shown = false) {
         if (!t || !el || busy || t.locked || el.disabled || (!shown && result.allow && !result.allow(t))) return;
         busy = true; quiet(); select(null); strip.clear();
