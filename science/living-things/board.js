@@ -1,3 +1,4 @@
+// Board.stepped(cards) lifts indexed pages. Board.crowd({from,to,places,answer}) links a group to its effect.
 // Year 4 additions below: Board.groupSigns, regroup, legs and key (one or two forks).
 // gust, see-inside (seeInside) and pull use the standard handle rail and paper hand.
 // pictureSigns(items, names) supplies spoken signs for travel, diets, anatomy and movement.
@@ -280,6 +281,7 @@ const Board = (() => {
           paint:n => def.paint?.(api,n)
         });
         control.button.dataset.handle = id;
+        if(def.hidden) control.button.hidden=true;
         control.ms=def.ms;
         control.onChange = n => changed?.(id,n);
         control.destination = def.to ?? def.patches?.length ?? ((def.panels || def.rail)?.length - 1);
@@ -992,6 +994,9 @@ Board.turnAway=id=>b=>{
     reptile:'dryScales',amphibian:'wetSkin',mammal:'fur',none:'@paper0',two:'@paper2',
     four:'@paper4',six:'@paper6',eight:'@paper8',insect:'@paper6',spider:'@paper8',
     'in the pond':'pond','under the ground':'tunnel',yes:'@tickYes',no:'@dotNo',
+    producer:['leaf','sun'],prey:'@grassHide',predator:'@owlClaw',more:'@dotNo',fewer:'@dotNo',
+    'flies away':['@wave','sun'],'deep sleep':['@leafPile','moon'],'stays here':'@oakBare',
+    litter:'@parkBin','from nature':'@oak',helps:['nest','robin'],harms:'@wave',
     flowers:'@buttercupHead','no flowers':'leaf',seeds:'seed',spores:'@sporeDots'
   };
   function groupSigns(groups,hoops=false){
@@ -1152,3 +1157,57 @@ Board.turnAway=id=>b=>{
   });
   Object.assign(Board,{groupSigns,regroup,legs,key});
 })();
+
+// The two front pages stand up in turn, revealing the page behind.
+Board.stepped=cards=>{
+  const scene=[],tabs={};
+  for(let i=2;i>=0;i--){
+    const x=450+36*i,y=343-i*30;
+    scene.push(Book.piece('page'+i,[x,y,280,210],'@stepPage'+i),
+      Book.piece('print'+i,[x,y,210,160],cards[i]));
+  }
+  for(let i=0;i<2;i++){
+    const layers=['page'+i,'print'+i];
+    tabs['lift'+i]=Book.handle('tab',[350+185*i,425-i*30],[350+185*i,174],{
+      travel:0,layers,ms:1350,paint(b,t){
+        const next=b.world.pieces.parentElement.querySelector('[data-handle=lift1]');
+        if(!i && next)next.hidden=t<1;
+        if(i)for(const name of ["page2","print2"]){
+          const el=b.world.get(name);delete el.dataset.sign;
+          el.style.translate=(228*t*100/(name==="page2"?280:210))+"% 0";
+        }
+        layers.forEach(id=>{
+          const el=b.world.get(id),h=id.startsWith('page')?210:160;
+          el.style.transformOrigin='50% '+(50+10500/h)+'%';
+          const lift=Math.sin(Math.PI*t);
+          el.style.transform='translate('+((i?-36:-300)*t*100/(h*4/3))+'%,'+((i?-30:-60)*t*100/h)+'%) rotateX('+(-65*lift)+'deg)';
+        });
+      }
+    });
+    if(i)tabs.lift1.hidden=true;
+  }
+  return Book.open(scene,tabs);
+};
+
+// Each position owns a cut-out. Only the travellers beyond the common
+// count move. A reversible answer follows the same clock as the tab.
+Board.crowd=({from,to,places,art,size,id='visitor',rail=[[110,520],[774,520]],answer,fly=false,side=1,ms=2900})=>{
+  const low=Math.min(from,to),count=Math.max(from,to);
+  const scene=places.slice(0,count).map(([x,y],i)=>
+    Book.piece(id+i,[x,y,...size],art,{opacity:i<from?1:0}));
+  function paint(b,t){
+    for(let i=low;i<count;i++){
+      const el=b.world.get(id+i),[x,y,w,h=w]=scene[i].at;
+      const f=Math.max(0,Math.min(1,(to>from?t:1-t)*(count-low+1)*.5-(i-low)*.5));
+      const u=f*f*(3-2*f);
+      const dx=(side>0?900+w-x:-w-x)*(1-u);
+      const dy=fly?-Math.sin(u*Math.PI)*Math.min(103,y-h/2):Math.sin(u*36)*4;
+      el.style.opacity=f?1:0;
+      el.style.translate=dx*100/w+'% '+dy*100/h+'%';
+      el.style.rotate=(fly?12:5)*Math.sin(u*Math.PI*8)+'deg';
+    }
+    answer?.(b,t);
+  }
+  const tab=Book.handle('tab',...rail,{layers:scene.map(p=>p.id),travel:0,ms,paint});
+  return {scene,tab,paint};
+};

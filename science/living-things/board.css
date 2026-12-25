@@ -158,3 +158,14 @@ img[src$="/beeVisit.webp"] {
 }
 /* The two fruit stages share the same card size. */
 img[src$="/fruitlet.webp"]:not([data-piece="small"]):not([data-piece="fruitlet"]) {scale:.56}
+.window .thumb[hidden] {display:none}
+.is-bin:is([title="more"],[title="fewer"]) .sortSign img {
+  width:.56em;height:.56em;margin-right:1.3em;filter:drop-shadow(.78em 0 #304941)
+}
+.is-bin[title="more"] .sortSign img {
+  filter:drop-shadow(.78em 0 #304941) drop-shadow(0 .73em #304941) drop-shadow(0 -.73em #304941)
+}
+.is-bin[title="harms"] .sortSign img {filter:grayscale(1)}
+.is-bin:is([title="deep sleep"],[title="flies away"],[title="helps"]) .sortSign img:first-child {
+  margin-right:-1em;transform:translateY(-.54em) scale(.73);z-index:1
+}
