@@ -24,6 +24,14 @@ Year 3 is on `main`. Year 4 is next, when Kas asks.
 
 Prompts are in the project files: `/mnt/project-files/next-app/living-things/new-plan/` (J1 and J2 for Year 3, and the old ones).
 
+## Planning the next year (Kas asked for Year 4 on 25 Dec 2026, in two prompts)
+1. Read the plan doc's big ideas, the current curriculum for that year and the draft one (nationalcurriculum.uk opens; consult.education.gov.uk is blocked). Draft Year 4 biology: pollination, seed dispersal, animals can't make their own food, food chains. Lessons 25 and 33 to 35 already teach much of that, so go deeper and don't repeat it. The current Year 4 also has grouping living things, classification keys, changing environments, teeth and digestion.
+2. Check what My Body (teeth, digestion) and Living Earth already teach, and leave that there.
+3. Copy the shape of `SCRIPT-YEAR-3.md`: at a glance, new board parts, true facts, faults that must not come back, lessons, pictures. 15 questions a lesson.
+4. Look at every old picture you name with `check-pictures.mjs <names>`; names mislead.
+5. Register the stages on a branch, run all checks, then write two prompts like J1 and J2 in the project files (`next-app/living-things/new-plan/`).
+6. Start from `main` (it has everything except the last edits of this note).
+
 ## Register a stage before ChatGPT builds it
 ChatGPT may not touch `kit/`. Claude adds the stage to its `ch-*.js` and to `kit/curriculum.js` on a branch, and that branch only goes to main once the lessons exist.
 
