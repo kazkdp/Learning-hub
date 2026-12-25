@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 600 600">
+<defs>
+<linearGradient id="card" x2=".38" y2="1"><stop stop-color="#fff9e7"/><stop offset="1" stop-color="#ebd8aa"/></linearGradient>
+<linearGradient id="rim" x2=".43" y2="1"><stop stop-color="#5d998d"/><stop offset="1" stop-color="#38716e"/></linearGradient>
+<g id="arc"><path fill="#bfa97c" d="M392 88Q479 115 513 194L485 182L488 194L522 213L529 170L520 164L515 185Q474 105 392 88"/></g>
+</defs>
+<circle cx="300" cy="300" r="299" fill="url(#rim)"/>
+<circle cx="300" cy="300" r="280" fill="#a58554"/>
+<circle cx="300" cy="296" r="280" fill="url(#card)"/>
+<circle cx="300" cy="300" r="290" fill="none" stroke="#c0e7c9" stroke-width="3" stroke-dasharray="6 11"/>
+<use href="#arc"/><use href="#arc" transform="rotate(90 300 300)"/><use href="#arc" transform="rotate(180 300 300)"/><use href="#arc" transform="rotate(270 300 300)"/>
+<circle cx="300" cy="304" r="53" fill="#b78a42"/><circle cx="300" cy="300" r="53" fill="#f8c258"/>
+<circle cx="300" cy="300" r="33" fill="#f9d48b"/><circle cx="300" cy="300" r="15" fill="#b58b4c"/><circle cx="296" cy="296" r="12" fill="#fff5d9"/>
+</svg>

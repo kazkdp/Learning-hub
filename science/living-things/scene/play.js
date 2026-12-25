@@ -181,6 +181,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
   const slotX = s => Math.sign(s.x) * Math.min(Math.abs(s.x), w.width / 2 / cam.s - tagSize().w / 2 / cam.s - 10 / cam.s);
 
   function clear() {
+    pic.onkeydown = null;
     pic.onpointerdown = pic.onpointermove = pic.onpointerup = pic.onpointercancel = null;
     canvas.onclick = null; quiet(); help = null; frame.layout = null; canvas.tabIndex = -1;
     document.querySelectorAll('.scene-hand,.flying-print').forEach(el => el.remove());
@@ -495,8 +496,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     }).then(live(w.run));
     quiet(); write(line); say(line);
     // The child can still scrub back and forth until pressing Next.
-    await new Promise(done => strip.put('clue',line.replaceAll('*',''),done)).then(live(w.run));
-    strip.clear();
+    await next(line);
   }
   // A question may have several placements. Only the whole answer counts.
   async function question(q, { free, done, again }) {
@@ -569,7 +569,11 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
       arm();
     }).then(live(w.run));
   }
-  const api = { cover, question, choose, w, c, pic, tray, add, camera, order, book, match, photoThing, photo, show, stop,
+  async function next(line) {
+    await new Promise(done => strip.put('clue',line.replaceAll('*',''),done)).then(live(w.run));
+    strip.clear();
+  }
+  const api = { next, cover, question, choose, w, c, pic, tray, add, camera, order, book, match, photoThing, photo, show, stop,
     get world() { return w; }, get ollie() { return ollie.on; },
     set speed(value) { ollie.speed = w.speed = value; } };
   return api;

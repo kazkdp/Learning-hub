@@ -46,6 +46,7 @@ LivingScene.gestures = function({w,c,pic,add}) {
   function clear() {
     c.quiet(); for (const el of marks.keys()) remove(el);
     if (frame.layout === layout) frame.layout = null;
+    pic.onkeydown = null;
     pic.onpointerdown = pic.onpointermove = pic.onpointerup = pic.onpointercancel = null;
   }
   frame.layout = layout;

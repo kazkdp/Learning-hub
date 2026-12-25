@@ -110,6 +110,13 @@ LivingScene.lessons['apple-branch'] = (() => {
     await w.tween(1.5,k=>w.S.root=k*.42);
     await LivingScene.growth.shoot(api);
     await c.say(grow);
+    const cycle = 'Seed. Little plant. Flower. New seeds.', again = 'Round and round!';
+    const wheel = await LivingScene.wheel(api);
+    c.write(cycle); c.say(cycle);
+    await LivingScene.spin(api,wheel,cycle,null,null,n=>{
+      if (n===1) { c.write(again); c.say(again); }
+    });
+    await api.next(again);
   }
   return {title:'Round and round',guided:true,cover:w=>({...w.adult(),age:.71,reveal:1,y:-343,span:335}),show,turn,questions:[]};
 })();
