@@ -23,7 +23,7 @@ He moves on by the hub’s usual rule, about 8 right out of 10. If he needs more
 | Painting and building | ChatGPT |
 | Plays every go once, right and wrong, with a script that reports in words | ChatGPT |
 | Looks once at each new movement, about 8 small pictures | ChatGPT |
-| Plays every go at phone size, and once in calm mode | ChatGPT |
+| Plays every go once in calm mode | ChatGPT |
 | Fixes everything those checks find | ChatGPT |
 | Puts in the names from the “Names” table at the end | ChatGPT |
 | Lists what it changed, what it couldn’t test and what it isn’t sure of | ChatGPT |
@@ -290,7 +290,7 @@ Each place is one wide, roomy picture in four or five paper layers. He slides it
 
 - He slides the picture with his finger, or taps an arrow at its edge. The tag says *slide*. It glides on a little, then settles, and stops softly at each end.
 - What he needs for a question is on the screen when the question starts. He never has to hunt off the edge for an answer.
-- For taking things home, both places are there side by side, each a window with a little of its place in it. On a phone, one is above the other.
+- For taking things home, both places are there side by side, each a window with a little of its place in it.
 - Each thing arrives in its own way: the crab walks sideways, the snail slides, the gull flies.
 
 **Ollie’s part:** “I look around my garden.” “I open the doors. This is the seashore.”
