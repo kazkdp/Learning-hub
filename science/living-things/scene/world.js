@@ -9,7 +9,7 @@ LivingScene.world = function(canvas) {
     ...Object.keys(LivingScene.species).flatMap(n => parts.map(part => n + '-' + part))]) {
     ART[name] = 'living-things/art/scene/' + name + '.svg';
   }
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = Kit.sensory().calmVisuals || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
   const part = (v, a, b) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   const pop = t => { t = clamp(t); return 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2); };       // lands a little past, then settles
@@ -189,14 +189,32 @@ LivingScene.world = function(canvas) {
   }
   function drawLayer(l, f, y0) { const s = Math.exp(mix(Math.log(Hh / 760), Math.log(cam.s), f)); ctx.save(); ctx.translate(W / 2, Hh / 2 - (cam.y * f + -150 * (1 - f)) * s); ctx.scale(s, s); ctx.drawImage(l.c, -l.w / 2, y0, l.w, l.h); ctx.restore(); }
 
-  function paint() {
+  function paint(printing = false) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawSky(); drawLayer(far, .3, -260); drawLayer(near, .62, -150);
     ctx.save(); ctx.translate(W / 2, Hh / 2 - cam.y * cam.s); ctx.scale(cam.s, cam.s);
     ctx.drawImage(ground.c, -ground.w / 2, -40, ground.w, ground.h);
     drawWet(); drawHole(); plant.paint(ctx, S, clock);
-    drawBits(); frame.threads?.(ctx); ctx.restore();
+    if (!printing) { drawBits(); frame.threads?.(ctx); }
+    ctx.restore();
     const low = S.day ? clamp(1 - Math.sin(clamp(S.sun) * Math.PI) * 2.1) * (1 - S.night) : 0;
     if (S.night > .01 || low > .01) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = blend([255, mix(255, 236, low), mix(255, 208, low)], [128, 142, 206], S.night); ctx.fillRect(0, 0, W, Hh); ctx.restore(); }
+  }
+
+  // Print a copy of the numbers through the same renderer, at the requested size.
+  // Keep the camera height in world units so a square print keeps the whole plant.
+  function photo() {
+    return { ...S, react: { ...S.react }, y: cam.y, span: Hh / cam.s, time: clock };
+  }
+  function print(target, shot) {
+    const saved = [ctx, S, clock, cam.y, cam.s, W, Hh, dpr];
+    try {
+      ctx = target.getContext('2d'); S = shot; clock = shot.time;
+      W = target.width; Hh = target.height; dpr = 1;
+      cam.y = shot.y; cam.s = Hh / shot.span;
+      paint(true);
+    } finally {
+      [ctx, S, clock, cam.y, cam.s, W, Hh, dpr] = saved;
+    }
   }
 
   /* ---------- sounds ---------- */
@@ -258,7 +276,7 @@ LivingScene.world = function(canvas) {
     observer.observe(canvas);
     last = performance.now(); raf = requestAnimationFrame(tick);
   }
-  return { start, stop, S, fresh, frame, cam, plant, ART, COLLAR, TAU, calm, part, clamp, mix, pop,
+  return { start, stop, photo, print, S, fresh, frame, cam, plant, ART, COLLAR, TAU, calm, part, clamp, mix, pop,
     tween, until, wait, live, note, rustle, crumb, look, moveCam, toWorld, toPic, sunAt, sunSize,
     get run() { return run; }, get clock() { return clock; }, get width() { return W; },
     get speed() { return speed; }, set speed(v) { speed = v; } };

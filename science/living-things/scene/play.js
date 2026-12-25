@@ -37,24 +37,59 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
   /* ---------- a quiet reminder when nothing happens ---------- */
   let idle = 0, hint = null;
   const stir = () => { idle = w.clock; };
-  const ready = text => { hint = text; stir(); };
+  let help, level = 0;
+  function ready(text, source, target, perform, prompted) {
+    hint = text; level = 0; stir();
+    help = { source, target, perform, prompted };
+  }
+  function quiet() {
+    hint = null;
+    document.querySelectorAll('.scene-glow').forEach(el => el.classList.remove('scene-glow'));
+  }
+  async function remind() {
+    const { source, target, perform, prompted } = help;
+    const from = source?.(), to = target?.() || from;
+    stir(); prompted?.();
+    if (++level === 1) {
+      S.nudge = 1; say(hint);
+      if (!w.calm) from?.animate([{translate:'0 0'}, {translate:'0 -9px'}, {translate:'0 0'}], 750);
+    } else if (level === 2) {
+      from?.classList.add('scene-glow'); to?.classList.add('scene-glow');
+    } else if (from && perform) {
+      const token = help;
+      quiet();
+      const hand = new Image(); hand.src = '../kit/art/turn/hand.webp'; hand.alt = '';
+      hand.className = 'scene-hand'; document.body.append(hand);
+      const a = centre(from), b = centre(to);
+      await tween(1.25, k => {
+        hand.style.left = mix(a.x,b.x,k) - 28 + 'px';
+        hand.style.top = mix(a.y,b.y,k) - 8 + 'px';
+      });
+      hand.remove();
+      if (help === token) perform();
+    }
+  }
 
-  const write = text => { ask.innerHTML = text; };
+  const write = text => { ask.innerHTML = text.replace(/\*([^*]+)\*/g, '<em>$1</em>'); };
   const say = text => {
     if (!text) return Promise.resolve();
+    text = text.replaceAll('*', '');
     if (Kit.setting('voice') === false) return wait(.5 + text.length * .045);
     return Kit.speakThen(text, 2500 + text.length * 100).then(live(w.run));
   };
   frame.can = () => things.find(t => t.name === 'watering can');
   frame.step = dt => {
     moveThings(dt);
-    if (hint && !show.on && w.clock - idle > 9) { stir(); S.nudge = 1; say(hint); }
+    if (hint && !show.on && w.clock - idle > 10) remind();
+    if (pulling) position(sunSpot, sunAt(S.sun));
+    frame.layout?.();
   };
   const seedThing = o => { const k = clamp(cam.s, .9, 1.6), t = thing('seed', 56 * LivingScene.species[S.species].seed * k * 1.6, 56 * k * 1.6, `<img alt="" src="${ART[S.species + '-seed']}" style="transform:rotate(180deg)">`, { nudge: true, ...o }); return t; };
   const canThing = o => { const w = canSize(); return thing('watering can', w, w * .935, `<img alt="" src="${ART.can}">`, { nudge: true, ...o }); };
 
   async function plant(t) {                                         // the seed leaves the hand and goes down its hole
     hint = null; t.locked = true; const p = toWorld(t.x, t.y - 0), h = t.h / cam.s; t.el.remove(); things = things.filter(x => x !== t); t.home.style.visibility = 'hidden';
+    clearTray();
     const from = { x: p.x, y: p.y + h / 2, h }; S.seed = { ...from };
     await tween(.55, k => { S.seed.x = mix(from.x, 0, k); S.seed.y = mix(from.y, -26, k) - Math.sin(k * Math.PI) * 26; S.seed.h = mix(from.h, 56, k); });
     look(62, 250, 300);
@@ -77,17 +112,23 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
     await tween(1.3, k => { S.night = Math.min(S.night, 1 - k); S.sunTo = mix(-.22, .02, k); }); S.night = 0;
   }
   function pull(day, line, news) {
+    canvas.tabIndex = 0; canvas.setAttribute('aria-label', 'Sun');
+    canvas.onkeydown = e => {
+      if (pulling && ['Enter',' ','ArrowRight'].includes(e.key)) {
+        e.preventDefault(); pulling.tap();
+      }
+    };
     const [g0, g1] = DAYS[day]; let best = 0, told = false, tok = w.run;
     return new Promise(done => {
       const move = p => {
         p = clamp(p, .02, 1); S.sunTo = p; best = Math.max(best, p); stir();
         S.Gto = Math.max(S.Gto, mix(g0, g1, best)); if (S.root < 1) S.root = Math.max(S.root, mix(.5, 1, (day - 1 + best) / 2.4));
         if (day === 1) { S.hook = Math.min(S.hook, 1 - part(best, .02, .36)); S.split = Math.max(S.split, mix(.6, 1.5, part(best, .2, .4))); if (best > .38 && !S.fallen) { S.fallen = 1; const q = w.plant.tip(); S.top = q.y - 34; rustle(1300, .15, .08); tween(.8, k => { S.fall = Math.max(.001, k); }, t => t).then(() => rustle(700, .12, .06)); } S.open = Math.max(S.open, part(best, .36, .92)); }
-        if (news && best > news.at && !told) { told = true; hint = null; write(news.html); say(news.text); note(587, 0, .4, .05); }
-        if (p > .93 && pulling) { pulling = null; S.trail = 0; hint = null; canvas.style.cursor = ''; tween(.9, k => { S.sunTo = mix(p, 1, k); }).then(async () => { S.Gto = Math.max(S.Gto, g1); if (day === 1) { S.hook = 0; S.open = 1; } await until(() => !Kit.isSpeaking(), 2500); await wait(.5); done(); }); }
+        if (news && best > news.at && !told) { told = true; write(news.html); say(news.text); note(587, 0, .4, .05); }
+        if (p > .93 && pulling) { quiet(); canvas.tabIndex = -1; pulling = null; S.trail = 0; hint = null; canvas.style.cursor = ''; tween(.9, k => { S.sunTo = mix(p, 1, k); }).then(async () => { S.Gto = Math.max(S.Gto, g1); if (day === 1) { S.hook = 0; S.open = 1; } await until(() => !Kit.isSpeaking(), 2500); await wait(.5); done(); }); }
       };
-      pulling = { move, drag: false, tap: () => { const from = S.sunTo; tween(4.4 * (1 - from), k => pulling && move(mix(from, 1, k)), t => t); } };
-      tween(.5, k => { S.trail = k; }); say(line).then(() => { if (pulling) ready(line); });
+      pulling = { move, drag: false, tap: () => { if (pulling.drag) return; pulling.drag = true; const from = S.sunTo; tween(4.4 * (1 - from), k => pulling && move(mix(from, 1, k)), t => t); } };
+      tween(.5, k => { S.trail = k; }); say(line).then(() => { if (pulling) ready(line, () => sunSpot, null, () => pulling?.tap()); });
     }).then(live(tok));
   }
   async function nightfall() {
@@ -112,9 +153,263 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
   const slotX = s => Math.sign(s.x) * Math.min(Math.abs(s.x), w.width / 2 / cam.s - tagSize().w / 2 / cam.s - 10 / cam.s);
 
   function clear() {
+    canvas.onclick = null; quiet(); help = null; frame.layout = null; canvas.tabIndex = -1;
+    document.querySelectorAll('.scene-hand,.flying-print').forEach(el => el.remove());
     pulling = hold = hint = null; SLOTS = {}; canvas.style.cursor = ''; clearTray();
   }
-  return { thing, seedThing, canThing, canAim, clear, clearTray, settle, inPage, plant, wake,
+  const sunSpot = document.createElement('i');
+  sunSpot.className = 'sun-spot'; pic.append(sunSpot);
+  const centre = el => {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width/2, y: r.top + r.height/2 };
+  };
+  const position = (el, p) => { el.style.left = p.x+'px'; el.style.top = p.y+'px'; };
+  function target(name, at) {
+    const el = document.createElement('button');
+    el.className = 'scene-target'; el.setAttribute('aria-label', name);
+    pic.append(el); position(el, at());
+    frame.layout = () => position(el, at());
+    return el;
+  }
+  async function carry(t, place, line, onHelp) {
+    const at = () => centre(place);
+    await new Promise(resolve => {
+      let picked = false;
+      const go = shown => {
+        if (t.locked) return;
+        quiet(); t.locked = true; t.away = at;
+        if (shown) onHelp?.(true);
+        resolve();
+      };
+      t.tap = () => { picked = true; t.el.classList.add('scene-picked'); };
+      t.drop = () => {
+        const b = pic.getBoundingClientRect();
+        if (t.tx > b.left && t.tx < b.right && t.ty > b.top && t.ty < b.bottom) go();
+      };
+      place.onclick = canvas.onclick = () => { if (picked) go(); };
+      ready(line, () => t.el, () => place, () => go(true), () => onHelp?.(false));
+    }).then(live(w.run));
+    canvas.onclick = null;
+    await wait(.12); await settle(t, 12);
+    place.remove(); frame.layout = null;
+  }
+  async function water(line, onHelp) {
+    const can = canThing({});
+    const aim = target('Water the seed', canAim);
+    can.el.dataset.tool = 'water';
+    await carry(can, aim, line, onHelp);
+    can.pouring = true; can.away = () => inPage(canAim());
+    await until(() => S.wet >= 1);
+    can.pouring = false; can.away = null; await wait(.65);
+    can.away = () => ({ x: innerWidth + 200, y: can.y });
+    await wait(.45); clearTray();
+  }
+  return { centre, target, carry, water, quiet, thing, seedThing, canThing, canAim, clear, clearTray, settle, inPage, plant, wake,
     sunrise, pull, nightfall, write, say, stir, ready, tagSize, slotX,
     threads(slots) { SLOTS = slots; }, get things() { return things; }, get pulling() { return pulling; } };
+};
+
+// The board contract used by Reception. Keep one stage through the whole unmarked go.
+LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
+  const room = document.getElementById('room'), tray = document.getElementById('actions');
+  const pic = document.createElement('div'), canvas = document.createElement('canvas');
+  pic.className = 'paper-scene'; pic.append(canvas);
+  const w = LivingScene.world(canvas);
+  const c = LivingScene.controls(w, canvas, tray, document.getElementById('line'), ollie);
+  const { S, tween, wait, live, mix, clamp, part, frame } = w;
+  const { centre, thing, ready, quiet, write, say } = c;
+  const add = (host, name, tag = 'div') => {
+    const el = document.createElement(tag); el.className = name; host.append(el); return el;
+  };
+  let album, active = false;
+  function reset() {
+    c.clear(); strip.clear(); Kit.stopSpeaking();
+    album?.remove(); album = null;
+    pic.querySelectorAll(':scope > :not(canvas,.sun-spot)').forEach(el => el.remove());
+    room.classList.remove('is-ollie');
+  }
+  function stop() {
+    if (!active) return;
+    active = false; ollie.stop(); w.stop(); reset(); helper(null);
+    pic.remove(); room.classList.remove('in-scene');
+  }
+  async function start(species = 'sunflower') {
+    reset(); active = true;
+    room.dataset.screen = 'board'; room.classList.add('in-scene');
+    stage.append(pic); write('');
+    await w.start();
+    S.species = species;
+  }
+  function show(lesson, { demo = lesson.show, again, yours }) {
+    stop(); helper(null);
+    let prepared;
+    active = true;
+    ollie.run({
+      again, parts: 3,
+      set() {
+        prepared = start().then(() => {
+          room.classList.add('is-ollie');
+          return demo.set(api);
+        });
+      },
+      async act(s) { await prepared; await demo.act(api, s); },
+      async yours() {
+        await start();
+        helper(() => show(lesson, { again: true, yours }));
+        await lesson.turn(api);
+        yours();
+      }
+    });
+  }
+
+  function photo(host, shot, label) {
+    const print = add(host, 'scene-print', 'canvas');
+    print.width = print.height = 288;
+    print.setAttribute('aria-label', label);
+    w.print(print, shot);
+    return print;
+  }
+  function page(host, count) {
+    const sheet = add(host, 'paper-album');
+    for (let i = 0; i < count; i++) {
+      const slot = add(sheet, 'photo-slot', 'button');
+      slot.setAttribute('aria-label', 'Photo ' + (i+1)); slot.disabled = true;
+    }
+    return sheet;
+  }
+  async function camera(shots, line) {
+    album ||= page(document.getElementById('side'), 4);
+    const camera = add(tray, 'scene-camera', 'button');
+    camera.setAttribute('aria-label', 'Take a photo');
+    write(line); say(line);
+    await new Promise(resolve => {
+      camera.onclick = resolve; ready(line, () => camera, null, resolve);
+    }).then(live(w.run));
+    quiet(); camera.disabled = true; w.rustle(2200, .14); w.note(530, .08, .07, .04);
+    const shot = w.photo(), dest = album.children[shots.length];
+    shots.push(shot);
+    const print = photo(document.body, shot, 'Photo ' + shots.length);
+    print.classList.add('flying-print');
+    const a = centre(camera), b = centre(dest), size = dest.clientWidth;
+    await tween(1.05, k => {
+      const scale = mix(.22,1,k) + Math.sin(k*Math.PI)*.98;
+      print.style.width = size*scale + 'px';
+      print.style.left = mix(a.x,b.x,k)+'px';
+      print.style.top = mix(a.y,b.y,k) - Math.sin(k*Math.PI)*90+'px';
+      print.style.rotate = (-9 * Math.sin(k*Math.PI))+'deg';
+    });
+    print.classList.remove('flying-print'); print.removeAttribute('style'); dest.append(print);
+    camera.remove(); w.rustle(550,.2); await wait(.32);
+  }
+
+  // Tap a piece then a place, or drag. Merely picking it up has no score.
+  function match(items, spots, fits, line, result = {}) {
+    let picked, busy = false;
+    const remaining = () => items.filter(t => !t.locked);
+    const free = () => spots.filter(el => !el.disabled);
+    const aim = t => free().find(el => fits(t,el));
+    function arm() {
+      const t = remaining()[0];
+      ready(line, () => t.el, () => aim(t), () => place(t,aim(t),true), result.prompt);
+    }
+    function select(t) {
+      picked = t;
+      for (const item of items) item.el.classList.toggle('scene-picked', item === t);
+    }
+    return new Promise(done => {
+      async function place(t, el, shown = false) {
+        if (!t || !el || busy || t.locked || el.disabled || (!shown && result.allow && !result.allow(t))) return;
+        busy = true; quiet(); select(null); strip.clear();
+        const right = fits(t,el);
+        t.locked = true; t.away = () => centre(el);
+        await wait(.12); await c.settle(t, 6);
+        if (!right) {
+          result.wrong?.(t,el); t.away = null;
+          await wait(.65); t.locked = false;
+          busy = false; arm();
+          if (result.misses >= 2) { aim(t)?.classList.add('scene-glow'); t.el.classList.add('scene-glow'); }
+          if (result.misses >= 4) place(t,aim(t),true);
+          return;
+        }
+        Feel.snap(); el.disabled = true; el.classList.add('filled');
+        if (shown) result.assist?.();
+        await result.land?.(t,el);
+        if (t.el.isConnected) { t.el.hidden = true; t.home.hidden = true; }
+        if (!remaining().length || result.single) { quiet(); c.clearTray(); done(); return; }
+        busy = false; arm();
+      }
+      for (const t of items) {
+        t.tap = () => { if (!busy) { select(t); if (t.tag) say(t.name); } };
+        t.drop = () => {
+          const el = free().find(el => {
+            const r = el.getBoundingClientRect();
+            return Math.abs(t.tx-r.left-r.width/2)<r.width/2+16 && Math.abs(t.ty-r.top-r.height/2)<r.height/2+16;
+          });
+          place(t,el);
+        };
+      }
+      spots.forEach(el => el.onclick = () => place(picked,el));
+      arm();
+    }).then(live(w.run));
+  }
+
+  function photoThing(name, shot, size) {
+    const t = thing(name, size, size, '', {});
+    photo(t.el, shot, name); t.el.dataset.photo = name;
+    return t;
+  }
+  async function order(shots, names, shuffled, line, result = {}, missing) {
+    const desk = add(pic, 'sorting-paper');
+    const old = album, origins = old && Array.from(old.children,centre);
+    album = page(desk, names.length); old?.remove();
+    const slots = [...album.children];
+    slots.forEach((el,i) => {
+      el.dataset.index = i;
+      el.disabled = missing != null && missing !== i;
+      if (el.disabled) photo(el,shots[i],names[i]);
+    });
+    const size = Math.min(134, (tray.clientWidth-60)/2, (tray.clientHeight-48)/(shuffled.length>2?2:1));
+    const pieces = shuffled.map(name => photoThing(name, shots[names.indexOf(name)],size));
+    for (const t of pieces) {
+      const a = origins?.[names.indexOf(t.name)] || centre(t.home);
+      t.x = a.x; t.y = a.y; t.locked = true;
+    }
+    await tween(.75,k => { desk.style.translate = '0 '+ (100-k*100)+'%'; });
+    for (const t of pieces) t.locked = false;
+    await match(pieces, slots, (t,el) => names[el.dataset.index] === t.name, line, {
+      ...result, get misses() { return result.misses; },
+      land(t,el) { el.append(t.el.firstChild); }
+    });
+    await wait(.5);
+    return desk;
+  }
+  async function book(desk, draw, line) {
+    const cover = add(desk,'flip-book'), leaf = add(cover,'flip-page','canvas');
+    leaf.width = 900; leaf.height = 510;
+    const slider = add(cover,'flip-thumb','input');
+    slider.type = 'range'; slider.min = 0; slider.max = 1000; slider.value = 0;
+    slider.setAttribute('aria-label','Grow a sunflower');
+    const turn = f => { slider.value = Math.round(f*1000); w.print(leaf, draw(f)); };
+    turn(0); slider.disabled = true;
+    const pages = [...album.children];
+    await tween(.72, k => {
+      pages.forEach(el => { el.style.translate = ((1.5-pages.indexOf(el))*k*109)+'% 0'; });
+      album.style.scale = 1-k*.22;
+    });
+    await tween(.72, k => { cover.style.scale = .26+.74*k; });
+    album.remove(); slider.disabled = false; write(line); say(line);
+    await new Promise(done => {
+      slider.oninput = () => { c.stir(); turn(+slider.value/1000); };
+      slider.onchange = () => { if (+slider.value >= 985) done(); };
+      ready(line, () => slider, null, async () => { await tween(4, turn); done(); });
+    }).then(live(w.run));
+    quiet();
+    // The child can still scrub back and forth until pressing Next.
+    await new Promise(done => strip.put('clue',line.replaceAll('*',''),done)).then(live(w.run));
+    strip.clear();
+  }
+  const api = { w, c, pic, tray, add, camera, order, book, match, photoThing, photo, show, stop,
+    get world() { return w; }, get ollie() { return ollie.on; },
+    set speed(value) { ollie.speed = w.speed = value; } };
+  return api;
 };
