@@ -18,11 +18,11 @@ For the next Claude thread. Written 25 Dec 2026. Read this, then `AGENTS.md`, th
 | 25-29 | Year 2: food chains, hot and cold places, rainforest and ocean, what animals need, babies grow up | LIVE 25 Dec 2026 |
 | 30-33 | Year 3 Plants: water goes up, a leaf makes food, room to grow, pollen travels | LIVE 25 Dec 2026 |
 | 34-37 | Year 3: seeds travel, the right food, bones inside, muscles pull | The same |
-| 38-41 | Year 4: with or without a backbone, count the legs, yes or no (keys), plants with no flowers | Built by ChatGPT, checked and fixed 25 Dec 2026 on `claude/project-thread-wn0ai1`; waiting for Kas to say publish |
+| 38-41 | Year 4: with or without a backbone, count the legs, yes or no (keys), plants with no flowers | Live since 25 Dec 2026 |
 | 42-45 | Year 4: hunters and hunted, when one goes away, when a place changes, people can help | The same; prompt K2 |
 | Years 5-6 | | Only the grand plan (six big ideas) in the plan doc. The new national curriculum is final in summer 2027; the draft moves pollination and food chains to Year 4 |
 
-Year 3 is on `main`. Year 4 is finished on `claude/project-thread-wn0ai1` and is not live yet. ChatGPT built it on `living-things-year-4`; the fixes are only on Claude's branch.
+Reception to Year 4 is on `main`.
 
 Prompts are in the project files: `/mnt/project-files/next-app/living-things/new-plan/` (K1 and K2 for Year 4, J1 and J2 for Year 3, and the old ones).
 
