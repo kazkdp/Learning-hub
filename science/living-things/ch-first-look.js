@@ -29,31 +29,31 @@ const FirstLook = (() => {
       { note: 'Do it again with a marigold' }
     ]
   }, {
-    id: 'garden-animals', band: 'eyfs', name: 'Who lives here?',
-    line: 'Lift the leaf.', skill: 'Recognising animals',
+    id: 'garden-animals', band: 'eyfs', name: 'Move like it',
+    line: 'Make the animals move.', skill: 'How animals move, and the parts they use',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Find the snail, the worm and the ladybird' },
-      { note: 'Say where each one lives and what it eats' },
-      { note: 'Take every animal home' }
+      { note: 'Say who flies, who hops and who slides, and name a wing and a shell' },
+      { note: 'Say who can fly, who slides, and which part is missing' },
+      { note: 'Do it again with a heron, a tortoise and a cat' }
     ]
   }, {
-    id: 'bird-close', band: 'eyfs', name: 'Look closely at a bird',
-    line: 'Open its wing.', skill: 'Bird parts and their uses',
+    id: 'bird-close', band: 'eyfs', name: 'Whose shadow?',
+    line: 'Shine your torch and find out.', skill: 'Telling an animal from one of its parts',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Name the beak, wing and feet of a robin' },
-      { note: 'What each part does, and a duck' },
-      { note: 'Compare a robin, a duck and a heron' }
+      { note: 'Find a beak and a tail, and say whose shadow it is' },
+      { note: 'Tell shadows apart by their parts' },
+      { note: 'Tell who it is from only a tail or a beak, and find a part two animals share' }
     ]
   }, {
-    id: 'pond-shore', band: 'eyfs', name: 'The pond and the seashore',
-    line: 'Take the crab home.', skill: 'Comparing environments',
+    id: 'pond-shore', band: 'eyfs', name: 'Two places',
+    line: 'Look around the garden and the seashore.', skill: 'What lives in a garden and at the seashore',
     branch: 'aet-flex', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Name the two places, and take the frog and crab home' },
-      { note: 'What grows and lives in each place' },
-      { note: 'Another pond and another seashore' }
+      { note: 'Take the crab and the ladybird home, and find the seashore' },
+      { note: 'Say what is the same in both places, and what is not' },
+      { note: 'Do it again with another beach and another garden' }
     ]
   }];
 

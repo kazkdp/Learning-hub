@@ -1419,14 +1419,14 @@
       title: 'Living Things: First look', emoji: '🌱', section: 'Science', pathway: 'science', kind: 'ladder',
       stageSource: 'science/living-things/ch-first-look.js', href: 'science/living-things.html?ch=first-look',
       appOf: 'science/living-things.html', range: ['eyfs', 'eyfs'], ukCode: 'EYFS-S-Nature',
-      aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Plant a seed, watch it grow into a sunflower, meet the garden animals and visit a pond and the shore.',
+      aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Plant a seed, watch it grow into a sunflower, move like the animals and look around a garden and the seashore.',
       stages: [
         { id: 'new-leaf', name: 'Grow a sunflower', skill: 'How a seed grows into a plant', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'], homeTip: 'Plant a bean in a clear jar together. Take a photo every few days, then put the photos in order.' },
         { id: 'leaf-flower', name: 'The ladybird walk', skill: 'The parts of a plant, and what holds it up', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'], homeTip: 'Look at a real plant together. Ask your child to find the stem, a leaf and the flower, then draw it. If you pull up a weed, look at its roots.' },
         { id: 'apple-branch', name: 'Round and round', skill: 'A flower makes new seeds', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-flex', 'aet-learn'], homeTip: 'Look for the seeds in an old flower or a dandelion clock. Plant one together and see what grows.' },
-        { id: 'garden-animals', name: 'Who lives here?', skill: 'Recognising animals', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-comm', 'aet-learn'], homeTip: 'Lift a stone or a big leaf outside and look who lives there. Put it back gently.' },
-        { id: 'bird-close', name: 'Look closely at a bird', skill: 'Bird parts and their uses', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-comm', 'aet-learn'], homeTip: 'Point to the beak, wing or feet of a bird.' },
-        { id: 'pond-shore', name: 'The pond and the seashore', skill: 'Comparing environments', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-flex', 'aet-learn'], homeTip: 'Compare two outdoor pictures. Never taste water samples.' }
+        { id: 'garden-animals', name: 'Move like it', skill: 'How animals move, and the parts they use', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-comm', 'aet-learn'], homeTip: 'Move like an animal together: flap, hop or slide. Ask which part the animal uses.' },
+        { id: 'bird-close', name: 'Whose shadow?', skill: 'Telling an animal from one of its parts', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-comm', 'aet-learn'], homeTip: 'Make shadows on a wall with a torch and some toy animals. Take turns to guess who it is.' },
+        { id: 'pond-shore', name: 'Two places', skill: 'What lives in a garden and at the seashore', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-flex', 'aet-learn'], homeTip: 'Look at photos of a beach and a garden together. Find one thing that is the same and one that is different.' }
       ]
     },
     'science/living-things/plants.html': {
@@ -3354,7 +3354,7 @@
   }
 
   var api = {
-    version: 65,
+    version: 66,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
