@@ -49,7 +49,7 @@ Build each once, in `moves.js` or `board.js`, with nothing about one lesson in i
 
 ## 3. True facts (keep to these)
 
-- **Roots** hold the plant in the soil and take in water. The water goes in through tiny **root hairs**. It goes up through very thin **tubes** in the stem, and along the **veins** into the leaves and petals. It only ever starts at the roots, never at the flower. A cut flower has no roots, but its tubes still work, so coloured water goes up into the petals. That takes about a day.
+- **Roots** hold the plant in the soil and take in water. The water goes in through tiny **root hairs**. It goes up through very thin **tubes** in the stem, and along the **veins** into the leaves and petals. It always goes up, and never in through the petals. A cut flower has no roots, but the tubes in its stem still work, so coloured water goes up into the petals. That takes about a day.
 - **Leaves make the plant's food.** It is a kind of **sugar**. They use sunlight, water, and air that goes in through tiny holes, most of them under the leaf. The green parts do it. Some of the sugar goes to the roots; a carrot keeps a lot of it there. A cactus has spines instead of flat leaves, and its green stem makes the food.
 - **Soil is not food.** It gives water and **nutrients**. Never say "plant food" for what is in the soil.
 - **Crowded plants stay small,** because they share the light, the water and the nutrients. Old leaves rot, and that puts nutrients back into the soil.
