@@ -1,3 +1,4 @@
+// pictureSigns(items, names) supplies spoken signs for travel, diets, anatomy and movement.
 // plantSigns(items, pair) uses the standard spoken sorting bins with pictorial plant signs.
 // hatch: pull along a paper seam to open the two sides and reveal the young animal.
 // chain: linked order cards and removable links. popup: folding scenery. signs: illustrated sorting bins.
@@ -137,6 +138,7 @@ const Board = (() => {
             const icon = new Image();
             icon.alt = '';
             icon.src = url(art);
+            if(spot.sign==='wind')icon.style.transform='skewX(-30deg)';
             sign.prepend(icon);
           }
           b.append(sign);
@@ -889,5 +891,15 @@ Board.plantSigns = (items,pair) => {
   }[pair];
   const task=Board.signs(items,signs.map(([word])=>word));
   signs.forEach(([,icon],i)=>task.spots[i].icon=icon);
+  return task;
+};
+
+Board.pictureSigns=(items,labels)=>{
+  const icons={wind:'grass',fur:'fur',bird:'robin',water:'@wave',hay:'@hay',meat:'catFood',
+    grain:'@grain','gives energy':'@runner','helps you grow':'@heightChart',cat:'cat',
+    'bones inside':'@fishCard','shell outside':'crab','no bones':'worm',bone:'@pawCard',
+    muscle:'@legMuscle',jumps:'jump',flies:'flight',slides:'snail'};
+  const task=Board.signs(items,labels);
+  labels.forEach((label,i)=>task.spots[i].icon=icons[label]);
   return task;
 };
