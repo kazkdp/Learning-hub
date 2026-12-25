@@ -113,7 +113,7 @@
       3:demo(1,spoons,async(o,b)=>{await hand(o,b,spoon);await Field.light(b.world.get('metal'));o.bead();})
     },
     cover(w){
-      w.piece('log',[555,373,138,64],'@oldLog');w.piece('stone',[718,382,89,67],'stone');
+      w.piece('log',[485,384,142,65],'@oldLog');w.piece('stone',[792,387,68,52],'stone');
     }
   },{
     'ad-rewind':back,'ad-tag-dead':names(oak,{dead:tags.dead,alive:tags.alive},['dead']),

@@ -252,7 +252,10 @@ function Reception({
       if (needed) item = {id:needed.id, order:needed.tray};
     }
     if (arrival) {
-      const intro = list.find(q => q.step === +arrival && q.kind === 'tag' && q.tray.includes(activeLesson.later[arrival][0]));
+      // Some arrivals show a new example without introducing a new name.
+      const intro = activeLesson.later?.[arrival]?.length
+        ? list.find(q => q.step === +arrival && q.kind === 'tag' && q.tray.includes(activeLesson.later[arrival][0]))
+        : list.find(q => q.step === Number(arrival));
       item = {id:intro.id, order:intro.tray};
     }
     const row = Lessons.questions[stageId(plan.stage)].find(q => q.id === item.id);

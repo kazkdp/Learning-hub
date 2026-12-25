@@ -188,7 +188,7 @@
       }),
       3:demo(1,[...doors,...flowers,...bean('b',right,'sun')],async o=>{await o.say('Every plant needs them.');o.bead();})
     },
-    cover(w){w.piece('bean',[421,352,175,153],'seedling');}
+    cover(w){w.piece('bean',[318,352,141,144],'seedling');}
   },{
     'pn-water':help(dry),
     'pn-tag-water':names(symbols,{water:tags.water,light:tags.light},['water']),

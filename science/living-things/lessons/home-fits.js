@@ -64,10 +64,11 @@
     }
     for(let i=0;i<feet;i++){
       const x=22+78*i/feet;
+      if(feet===15)piece('inset(0 '+(100-x-78/feet-.12)+'% 67% '+x+'%)',(x+39/feet)+'% 33%',11,i*2.4+Math.PI);
       piece('inset('+edge+'% '+(100-x-78/feet-.12)+'% 0 '+x+'%)',(x+39/feet)+'% '+edge+'%',13,i*2.4);
     }
     piece('inset(0 78% 0 0)','22% 52%',9,0);
-    el.style.clipPath='inset(0 0 '+(100-edge)+'% 21.9%)';
+    el.style.clipPath='inset('+(feet===15?33:0)+'% 0 '+(100-edge)+'% 21.9%)';
     await Promise.all([...jobs,motion(el,path,ms)]);
     parts.forEach(bit=>bit.remove());el.style.clipPath=old;el.style.translate=path.at(-1).translate;
   }
@@ -152,8 +153,8 @@
       3:demo(1,dry,async(o,b)=>{await Promise.all([rain(b),o.say('A worm needs damp soil.')]);o.bead();})
     },
     cover(w){
-      w.piece('leaves',[715,295,160,77],'@leafPile');w.piece('bug',[519,388,55,29],'@woodlouse');
-      w.piece('log',[573,372,138,64],'@oldLog');
+      w.piece('hedge',[703,274,374,117],'hedge');w.piece('leaves',[689,326,160,77],'@leafPile');
+      w.piece('bug',[460,419,55,29],'@woodlouse');
     }
   },{
     'hf-roll':{...run,async win(b){await scatter(b);await replace(b);}},

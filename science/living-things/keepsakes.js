@@ -165,3 +165,23 @@ const Keepsakes = (() => {
   }
   return {draw,finish,finale,stop};
 })();
+
+// Year 2 keeps its finds in the chapter garden. A completed chapter uses
+// the same three covers as its front page, including the last discovery.
+(() => {
+  const draw = Keepsakes.draw;
+  Keepsakes.draw = (w, count, program) => {
+    const habitats = program?.topic === 'habitats';
+    // Older cover counters stop at Reception's sixth stage.
+    const completed = Math.max(count, (window.LivingThingsGame?.ladder.stage || 1) - 1);
+    const plants = program?.topic === 'plants' && completed > 8;
+    if (!habitats && !plants) return draw(w, count, program);
+    const lessons = habitats
+      ? ['alive-dead', 'home-fits', 'tiny-homes']
+      : ['seeds-bulbs', 'plant-needs', 'grow-big'];
+    w.clear();
+    for (const id of lessons.slice(0, habitats ? count : completed - 8)) {
+      Lessons.board[id].cover(w);
+    }
+  };
+})();
