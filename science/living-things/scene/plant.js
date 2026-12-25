@@ -50,13 +50,14 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
   }
 
   /* ---------- the stem: a line of points from the collar to the tip ---------- */
-  function stemLine() {
+  function stemLine(age = S.age) {
     const L = Math.max(.01, S.len), n = 44, ds = L / n, hl = Math.min(L, 74), pts = [];
-    const lean = (S.bend || 0) + (S.sway || 0) + part(S.G, .02, .3) * (S.night ? 0 : clamp(S.sun, 0, 1) - .5) * .2 + (calm ? 0 : Math.sin(clock * .9) * .012 * part(S.G, 0, .4)) + S.react.stem * Math.sin(clock * 8) * .09;
+    const lean = age != null ? 0 : (S.bend || 0) + (S.sway || 0) + part(S.G, .02, .3) * (S.night ? 0 : clamp(S.sun, 0, 1) - .5) * .2 + (calm ? 0 : Math.sin(clock * .9) * .012 * part(S.G, 0, .4)) + S.react.stem * Math.sin(clock * 8) * .09;
     let x = 0, y = S.base ?? COLLAR;
     for (let i = 0; i <= n; i++) {
       const s = i * ds, a = (S.tilt || 0) + lean * Math.pow(s / L, 1.6) + .035 * Math.sin(s / 62) * part(L, 60, 200) + S.hook * 2.75 * part(s, L - hl, L);
-      pts.push({ x, y, a, s }); x += Math.sin(a) * ds; y -= Math.cos(a) * ds;
+      const tilt = age == null ? a : a + 2.21*part(age,.07,1)*part(s,L-145,L);
+      pts.push({ x, y, a:tilt, s }); x += Math.sin(tilt) * ds; y -= Math.cos(tilt) * ds;
     }
     return pts;
   }
@@ -125,6 +126,57 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
   }
 
   /* ---------- the flower: green covers, then yellow petals, fold out from the rim like paper ---------- */
+  // The petal starts falling from its hinge at the instant it lets go, even
+  // when the Sun is pulled a whole day in one pointer move.
+  const departures = new Map();
+  function drying(p,tip,r) {
+    const count = species.petals*2;
+    const index = Math.round(p.a/TAU*count);
+    const release = .19+.57*((index*7)%count)/(count-1);
+    const curl = part(S.age,release-.19,release);
+    if (!curl) return false;
+    const fall = clamp((S.age-release)/.24), key = S.species+index;
+    if (fall && !departures.has(key)) departures.set(key,stemLine(release).at(-1));
+    const joint = fall ? departures.get(key) : tip;
+    const a = p.a+joint.a;
+    const x = joint.x+Math.sin(a)*r*.86, y = joint.y-Math.cos(a)*r*.86;
+    const side = Math.cos(index*2.4), flutter = Math.sin(fall*10)*Math.sin(fall*Math.PI);
+    const landing = side*164+index%3*17;
+    const turn = a+Math.atan2(Math.sin(Math.PI/2-a),Math.cos(Math.PI/2-a))*fall;
+    ctx.save();
+    ctx.translate(mix(x,landing,fall)+flutter*31,mix(y,-9,fall*fall));
+    ctx.rotate(turn+flutter*.7+curl*side*.43*(1-fall));
+    ctx.transform(1,0,curl*.22*Math.sin(index),1,0,0);
+    const sprite = spr[S.species+'-petal'], width = p.long*sprite.w/sprite.h*1.12;
+    const opts = {ay:1,sx:1-curl*.39,sy:(1-.36*curl)/1.12};
+    // Roll the dry edge down the blade, keeping the bottom fixed to the rim.
+    const fold = -p.long*(1-curl);
+    if (curl<1) {
+      ctx.save(); ctx.beginPath(); ctx.rect(-width,fold,width*2,-fold+4); ctx.clip();
+      piece('petal',0,0,width,opts); ctx.restore();
+    }
+    ctx.beginPath(); ctx.rect(-width,-p.long*1.2,width*2,p.long*1.2+fold+.5); ctx.clip();
+    piece('dry',0,0,width,opts); ctx.restore();
+    return true;
+  }
+  function seedHead(r) {
+    const open = S.reveal || 0, w = r*2.06;
+    if (!open) { piece('disc',0,0,w); return; }
+    piece('open',0,0,w);
+    const thin = S.species==='marigold', n = thin ? 23:55;
+    for (let i=0;i<n;i++) {
+      const a = i*2.39996, d = Math.sqrt(i/n)*r*(thin ? .68:.79);
+      piece('seed',d*Math.cos(a),d*Math.sin(a),r*(thin?.112:.143),{rot:a-Math.PI/2});
+    }
+    // Fold the two halves away about opposite edges, exposing the actual seeds.
+    for (const side of [-1,1]) {
+      ctx.save(); ctx.translate(side*w/2,0); ctx.scale(Math.cos(open*2.35),1);
+      ctx.translate(-side*w/2,0);
+      ctx.beginPath(); ctx.rect(side<0?-w:0,-w,w,w*2); ctx.clip();
+      piece('disc',0,0,w); ctx.restore();
+    }
+  }
+
   function drawFlower(line) {
     if (S.hiddenParts?.flower) return;
     const bud = part(S.G, .56, .8); if (bud <= 0) return;
@@ -135,6 +187,12 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
       const go = .16 + (i / count) * .56 + (1 - ring) * .06, t = clamp((B - go) / .2);
       list.push({ n: 'petal', a: (i + (ring ? 0 : .5)) / count * TAU, k: mix(-1, 1, t < 1 ? part(t, 0, 1) : 1) * (t >= 1 ? 1 : 1), long: mix(r * .9, ring ? 62 : 68, part(t, .3, 1)) * (1 + wave * .1 * Math.sin(clock * 10 - i)), z: ring });
     }
+    if (S.age) {
+      for (let i=list.length-1;i>=0;i--) {
+        if (list[i].n === 'petal' && drying(list[i],q,r)) list.splice(i,1);
+      }
+      for (const p of list) if (p.n==='sepal') p.long *= 1-.66*S.age;
+    }
     ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.a + (wave ? Math.sin(clock * 6) * .08 * wave : 0));
     if (S.growing?.flower != null) ctx.scale(S.growing.flower,S.growing.flower);
     const one = p => {
@@ -143,7 +201,7 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
       const s = spr[S.species + '-' + p.n], w = p.long * s.w / s.h * (p.slim || 1.12); piece(p.k > 0 ? p.n : p.n + 'In', 0, 0, w, { ay: 1, sy: p.k * p.long / (w * s.h / s.w) }); ctx.restore();
     };
     list.filter(p => p.k > 0).sort((a, b) => (b.z > 1) - (a.z > 1) || a.z - b.z).forEach(one);
-    piece('disc', 0, 0, r * 2.06);
+    seedHead(r);
     list.filter(p => p.k <= 0).sort((a, b) => a.z - b.z).forEach(one);
     ctx.restore();
   }

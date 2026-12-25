@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="540" viewBox="0 0 240 180">
+<defs><linearGradient id="breast" x2=".35" y2="1"><stop stop-color="#fff197"/><stop offset=".68" stop-color="#f9d047"/><stop offset="1" stop-color="#df9e37"/></linearGradient></defs>
+<path fill="#565050" d="M71 124L82 165L58 174L80 172L69 179L86 173L101 176L89 168L82 120ZM106 132L121 165L104 174L127 172L135 179L132 170L148 175L130 164L115 121Z"/>
+<path fill="#32679b" d="M119 66L239 117L232 126L238 132L125 109Z"/>
+<path fill="#68a6cc" d="M150 81L239 117L236 121L157 95Z"/>
+<path fill="url(#breast)" d="M23 24C69 -11 138 8 163 95C125 169 33 160 10 91Q-1 54 23 24"/>
+<path fill="#93a84a" d="M50 16Q118 -11 160 78L111 93L81 68Z"/>
+<path fill="#294768" d="M8 71L18 44L83 41Q67 78 22 94Z"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 100 100">
+<defs><linearGradient id="cheek" x2=".66" y2="1"><stop stop-color="#fffff6"/><stop offset="1" stop-color="#efe7d5"/></linearGradient></defs>
+<path fill="url(#cheek)" d="M3 49Q6 3 48 2C114 1 119 95 55 97Q10 99 3 49"/>
+<path fill="#214367" d="M3 47Q30 38 65 46L95 38Q99 91 51 97Q25 98 10 72C34 89 65 85 72 66Q77 54 60 54L33 52L6 60Z"/>
+<path fill="#377fbf" d="M10 27C30 -9 76 -5 92 34Q80 23 64 29Q39 18 10 27Z"/>
+<path fill="#72b5da" d="M13 23Q43 -11 78 16C54 6 30 17 13 23"/>
+<circle fill="#171f30" cx="30" cy="48" r="8.5"/><circle fill="white" cx="28" cy="45" r="2.65"/>
+</svg>

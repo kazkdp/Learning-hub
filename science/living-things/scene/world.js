@@ -2,7 +2,9 @@
 const LivingScene = { lessons: {} };
 LivingScene.world = function(canvas) {
   let ctx = canvas.getContext('2d');
-  const extras = ['wind','soil-lid','lady-body','lady-cover','lady-leg','lady-wing'];
+  const extras = ['tit-head','tit-body','tit-wing','tit-upper','tit-lower',
+    ...['sunflower','marigold','poppy'].flatMap(name=>[name+'-dry',name+'-open']),
+    'wind','soil-lid','lady-body','lady-cover','lady-leg','lady-wing'];
   const ART = Object.fromEntries('sun rays moon star drop can grain'.split(' ')
     .map(n => [n, 'living-things/art/scene/' + n + '.webp']));
   ART.acorn = 'living-things/art/plants/acorn.webp';
@@ -207,6 +209,7 @@ LivingScene.world = function(canvas) {
     for (const state of [S,...(S.neighbours || [])]) {
       ctx.save(); ctx.translate(state.x || 0,0); plant.paint(ctx,state,clock); ctx.restore();
     }
+    if (S.bird) LivingScene.tit(ctx,draw,S.bird,clock,ink.kernel);
     if (S.lid != null) draw('soil-lid',0,0,335,{ay:0,sy:Math.cos(S.lid*Math.PI)});
     if (S.cloud != null) {
       const x = mix(-440,365,S.cloud);
@@ -263,7 +266,7 @@ LivingScene.world = function(canvas) {
     clock += dt;
     for (const j of [...jobs]) j.tok === run ? j.f(dt) : jobs.delete(j);
     S.sun = mix(S.sun, S.sunTo, 1 - Math.exp(-dt * 12)); S.G = mix(S.G, S.Gto, 1 - Math.exp(-dt * 3.4)); if (S.Gto - S.G < .0008) S.G = S.Gto;
-    if (S.day) S.len = COLLAR + plant.height(S.G, S.species);
+    if (S.day && S.base == null) S.len = COLLAR + plant.height(S.G, S.species);
     for (const n in S.react) S.react[n] = Math.max(0, S.react[n] - dt * .75);
     S.nudge = Math.max(0, S.nudge - dt * .8);
     const can = frame.can?.(); wetting = false;
