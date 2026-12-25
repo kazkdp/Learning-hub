@@ -717,7 +717,7 @@ Board.places = (items, names, land = Field.grow) => {
 (() => {
   const clamp=t=>Math.min(1,Math.max(0,t));
   const ease=t=>t*t*(3-2*t);
-  const calm=()=>Kit.sensory().calmVisuals;
+  const calm=()=>typeof Kit!=='undefined'&&Kit.sensory().calmVisuals;
   const change=(b,id,styles)=>{
     const el=b.world.get(id);
     if(el){delete el.dataset.sign;Object.assign(el.style,styles);}
@@ -793,3 +793,42 @@ Board.places = (items, names, land = Field.grow) => {
     return Field.sort(items,labels,labels.map(k=>icons[k]),Field.grow);
   };
 })();
+
+// A landscape is stored once. Its three cut lines also give the matching
+// miniature in a two-window question and the postcard on the garden string.
+Board.landscape=(id,art,middle,front)=>{
+  const p=Book.piece,box=[450,300,902,602];
+  const whole=p(id,box,art,{objectFit:'fill'});
+  const paper=p('paper',box,art,{filter:'grayscale(1) contrast(.07) brightness(1.6) sepia(.26)',objectFit:'fill'});
+  const page=p('fold',[450,521,807,124],art,{filter:'grayscale(1) contrast(.04) brightness(1.9) sepia(.18)',
+    transform:'perspective(600px) rotateX(43deg)',boxShadow:'0 6px 2px #aa9064,0 13px 10px #72572d66',borderRadius:'4%'});
+  const cuts=[middle,front];
+  const groups=[0,1,2].map(i=>{
+    const top=i?cuts[i-1]:'0 0,100% 0';
+    const bottom=i===2?'100% 100%,0 100%':cuts[i].split(',').reverse().map(pt=>pt.replace(/([0-9]+)%$/,(_,n)=>(Number(n)+.18)+'%')).join(',');
+    return [p(id+i,box,art,{objectFit:'fill',clipPath:'polygon('+top+','+bottom+')'})];
+  });
+  const up=Board.popup(groups),closed=[paper,page,...up.scene];
+  const scene=[whole];
+  function windowAt(side){
+    return p(id,[225+450*side,300,445,600],art,{objectFit:'cover'});
+  }
+  async function turn(o,b,down=false,extra=[]){
+    const move=down?Board.popup(groups.map((g,i)=>i===2?[...g,...extra]:g),true):up;
+    for(const part of [paper,page,...move.scene]){
+      if(!b.world.get(part.id)){
+        const el=b.add(part.id,part.at,part.art);Object.assign(el.style,part.style);
+      }
+    }
+    b.clearSpots();b.setTray([]);b.handles({page:move.tab});await o.open('page');b.clearSpots();
+    if(down)for(const part of move.scene)b.world.remove(part.id);
+  }
+  function postcard(w,index,swing=false){
+    const card=w.piece('postcard'+index,[622+index*70,266,65,48],art);
+    Object.assign(card.style,{objectFit:'cover',border:'2px solid ivory',boxShadow:'0 2px 3px #533a2455',
+      transformOrigin:'50% 0',rotate:(index%2?4:-4)+'deg'});
+    if(swing&&!Kit.sensory().calmVisuals)card.animate([{rotate:'-4deg'},{rotate:'14deg'},{rotate:'-10deg'},{rotate:'3deg'}],{delay:index*370,duration:1070});
+    return card;
+  }
+  return {scene,closed,turn,windowAt,postcard,open:Book.open(closed,{page:up.tab})};
+};
