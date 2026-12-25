@@ -6,14 +6,14 @@
     ["hf-tag-habitat",1,"tag","Hang up the word *habitat*.","It is where it lives.","Yes! The log is its habitat."],
     ["hf-back",1,"care","Put the log *back*.","Roll it back gently.","Yes! Now they are safe."],
     ["hf-tag-shelter",2,"tag","Hang up the word *shelter*.","It hides it and keeps it warm.","Yes! The leaves are shelter."],
-    ["hf-sort",2,"sort","Damp or *dry*?",{"@oldLog":"It is dark and wet.","@leafPile":"It is dark and wet.","stone":"The sun dries them.","@path":"The sun dries them."},"Yes! Two damp, two dry."],
+    ["hf-sort",2,"sort","Damp or *dry*?",{"@oldLog":"It is dark and wet.","@leafPile":"It is dark and wet.","stone":"The sun dries it.","@path":"The sun dries it."},"Yes! Two damp, two dry."],
     ["hf-hedgehog",2,"put","Where does the *hedgehog* sleep in the day?","There is nowhere to hide.","Yes! Under the leaves."],
-    ["hf-why",2,"tap","Why does the woodlouse *hurry* off the stone?","It is too dry for it.","Yes! It needs damp."],
+    ["hf-why",2,"tap","Why does the woodlouse *hurry* off the stone?","It is damp there. The stone is hot and dry.","Yes! It needs damp."],
     ["hf-food",2,"care","The hedgehog wakes up. What does it *eat*?","It eats small animals.","Yes! It finds beetles at night."],
     ["hf-worm",3,"put","Where does the *worm* live?","It is hard and dry.","Yes! It needs damp soil."],
     ["hf-rain",3,"care","Bring the worm *up*.","It dries the soil. Worms come up when it rains.","Yes! It comes up in the rain."],
     ["hf-match",3,"sort","Which home *fits*?",{"@woodlouse":"Dark and damp.","@hedgehog":"A shelter of leaves.","worm":"Damp soil."},"Yes! Each one in its home."],
-    ["hf-wrong",3,"tap","Which animal is in the *wrong* home?","It needs damp soil.","Yes! Let's take it home."],
+    ["hf-wrong",3,"tap","Which animal is in the *wrong* home?",{"woodlouse":"It is dark and damp there. It fits.","hedgehog":"The leaves are its shelter. It fits."},"Yes! Let's take it home."],
     ["hf-tag-all",3,"tag","Hang up all three *words*.",{"habitat":"Where it lives.","damp":"A little wet.","shelter":"It keeps it safe."},"Yes! You know what a home gives."]
   ];
   const {piece:p,tag,put,names,tap,open,handle,show,free,register}=Book;
@@ -55,6 +55,7 @@
       const t=i/16,step=Math.sin(Math.PI*i/2);
       return {translate:(dx*t)+'% '+(dy*t+2*step)+'%'};
     });
+    delete el.dataset.sign;   // it has moved: the next question draws it afresh
     const old=el.style.clipPath;
     function piece(clip,origin,amount,phase){
       const bit=el.cloneNode();bit.removeAttribute('data-piece');

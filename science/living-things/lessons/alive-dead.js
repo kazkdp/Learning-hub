@@ -8,12 +8,12 @@
     ["ad-log",2,"open","Was the log ever *alive*?","Pull the strip back.","Yes! It was a tree."],
     ["ad-log-put",2,"put","Where does the *log* go?",{"0":"It has no leaves. It cannot grow.","2":"It was a tree once."},"Yes! The log is dead."],
     ["ad-snail",2,"put","The snail is very *still*. Where does it go?","Wait and watch. Its eyes come out.","Yes! It is alive. It was resting."],
-    ["ad-sort-2",2,"sort","Alive, dead or *never alive*?",{"robin":"They grow.","@oak":"They grow.","twig":"It fell off the tree.","stone":"It was always a stone."},"Yes! You sorted them."],
+    ["ad-sort-2",2,"sort","Alive, dead or *never alive*?",{"robin":"It is alive. It grows.","@oak":"It is alive. It grows.","twig":"It fell off the tree.","stone":"It was always a stone."},"Yes! You sorted them."],
     ["ad-odd",2,"tap","Which one was *never* alive?","They came from a tree.","Yes! A marble was never alive."],
     ["ad-spoons",3,"open","Go back in time. Where did the *wooden* spoon come from?","Pull the strip back.","Yes! It was a tree."],
     ["ad-spoon-put",3,"sort","Was it ever *alive*?",{"@woodSpoon":"It was made from a tree.","@metalSpoon":"It was never alive."},"Yes! One was a tree."],
     ["ad-living",3,"care","Show it is *alive*. Help it grow.","Water won't make it grow.","Yes! Living things grow."],
-    ["ad-sort-3",3,"sort","Put them *all* away.",{"seedling":"They grow.","snail":"They grow.","@woodSpoon":"It was a tree.","@metalSpoon":"It was never alive."},"Yes! All in the right place."],
+    ["ad-sort-3",3,"sort","Put them *all* away.",{"seedling":"It is alive. It grows.","snail":"It is alive. It grows.","@woodSpoon":"It was a tree.","@metalSpoon":"It was never alive."},"Yes! All in the right place."],
     ["ad-tag-all",3,"tag","Hang up all three *words*.",{"alive":"It grows.","dead":"It was alive once.","never alive":"Always a stone."},"Yes! You know all three."]
   ];
   const {piece:p,tag,put,names,tap,open,handle,show,free,register}=Book;
@@ -23,10 +23,10 @@
   const oak=[tree,leaf];
   const pebble=[tree,p('autumn',tree.at,'@oakBrown',{opacity:0}),p('grass',[491,391,187,117],'@tuft1'),stone];
   const log=[p('hedge',[440,288,931,265]),p('log',[458,382,319,148],'@oldLog'),
-    p('young',[458,234,395,395],'@tinyOak',{transformOrigin:'bottom',scale:'0'})];
+    p('young',[458,234,395,395],'@oak',{transformOrigin:'bottom',scale:'0'})];
   const spoons=[p('table',[458,381,850,170],'@tray',{objectFit:'fill'}),
     p('metal',[238,378,325,115],'@metalSpoon'),p('wood',[662,378,325,115],'@woodSpoon'),
-    p('young',[662,230,358,359],'@tinyOak',{transformOrigin:'bottom',scale:'0'})];
+    p('young',[662,230,358,359],'@oak',{transformOrigin:'bottom',scale:'0'})];
   const tags={alive:tag(275,145,164,70),dead:tag(551,389,621,211),'never alive':tag(684,391,692,514)};
   const three=[tree,p('leaf',[399,450,127,111],'@autumnLeaf'),stone];
   const own={...tags,dead:tag(403,446,272,539)};
@@ -63,8 +63,8 @@
   }
   const branch=forward=>rewind('leaf',['@oak','@greenLeaf','@oakLeaf','@autumnLeaf','@autumnLeaf'],leafTime,forward);
   const still=rewind('stone',['stone','stone','stone','stone','stone'],seasons);
-  const timber=rewind('log',['@tinyOak','@oak','@oakBrown','@oldLog','@oldLog'],wood('log'));
-  const spoon=rewind('wood',['@tinyOak','@oak','@oldLog','@woodSpoon','@woodSpoon'],wood('wood'));
+  const timber=rewind('log',['@oak','@oak','@oakBrown','@oldLog','@oldLog'],wood('log'));
+  const spoon=rewind('wood',['@oak','@oak','@oldLog','@woodSpoon','@woodSpoon'],wood('wood'));
   const back=open(oak,{strip:branch(false)});
   const demo=(parts,scene,act)=>show(parts,'garden',scene,act,lawn);
   const hand=async(o,b,strip)=>{
@@ -110,7 +110,8 @@
     ],
     arrive:{
       2:demo(1,log,async(o,b)=>{await Promise.all([hand(o,b,timber),o.say('The log was a *tree*.')]);await o.say('It is dead.');o.bead();}),
-      3:demo(1,spoons,async(o,b)=>{await hand(o,b,spoon);await Field.light(b.world.get('metal'));o.bead();})
+      3:demo(1,spoons,async(o,b)=>{await Promise.all([hand(o,b,spoon),o.say('The wooden spoon was a *tree*.')]);
+        await Promise.all([Field.light(b.world.get('metal')),o.say('The metal spoon was *never alive*.')]);o.bead();})
     },
     cover(w){
       w.piece('log',[485,384,142,65],'@oldLog');w.piece('stone',[792,387,68,52],'stone');
@@ -120,7 +121,7 @@
     'ad-stone':open(pebble,{strip:still}),
     'ad-tag-never':names(three,{dead:own.dead,'never alive':own['never alive']},['never alive']),
     'ad-sort-1':each,'ad-log':open(log,{strip:timber}),
-    'ad-log-put':sort({'@oldLog':'dead'}),
+    'ad-log-put':{...sort({'@oldLog':'dead'}),byPlace:{0:'It has no leaves. It cannot grow.',2:'It was a tree once.'}},
     'ad-snail':sort({snail:'alive'},['alive','dead'],wake),
     'ad-sort-2':sort({robin:'alive',twig:'dead',stone:'never alive','@oak':'alive'}),
     'ad-odd':tap([p('twig',[153,343,190]),p('marble',[450,365,153],'@marble'),p('leaf',[737,353,177],'@autumnLeaf')],

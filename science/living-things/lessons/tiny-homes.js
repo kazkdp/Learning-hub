@@ -121,7 +121,7 @@
       3:demo(1,masonry,async(o,b)=>{await Promise.all([o.say('A *crack* in the wall is a tiny home too.'),Field.light(b.world.get('wall'))]);o.bead();})
     },
     cover(w){
-      w.piece('centipedeStone',[335,391,101,78],'stone');w.piece('centipede',[323,424,111,29],'@centipede');
+      w.piece('centipedeStone',[628,391,92,66],'stone');w.piece('centipede',[616,421,104,28],'@centipede');
       w.piece('beetle',[689,361,64,41],'@groundBeetle');
     }
   },{

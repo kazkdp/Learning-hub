@@ -126,7 +126,6 @@
   }
   const finalTags={water:tag(107,242,135,67),light:tag(303,135,329,422),warm:tag(717,266,749,123)};
   const trio=[...bean('a',left,'dry'),...bean('b',dark,'dark'),...bean('c',step,'cold')];
-  const choices={grows:{sign:'grows',icon:'seedling',at:[220,350,380,287],shape:'bin',holds:1},still:{sign:"won't grow",icon:'star',at:[674,350,390,287],shape:'bin',holds:2}};
   const stressed=bean('a',shelf,'dry');
   for(const part of stressed.slice(2))part.style.filter=pale;
   const needs=put([...stressed,...doors],{drop:'soil',sun:'sky','@door':'door'},
@@ -201,12 +200,9 @@
     'pn-tag-warm':names(symbols,{warm:tags.warm,light:tags.light},['warm']),
     'pn-fair':tap([...doors,...bean('a',left),...bean('b',shelf),...pot('c',right,true),...bean('c',right).slice(2)],
       'dry',{first:[111,246,135,109],second:[301,246,135,109],dry:[498,246,135,109]}),
-    'pn-sort':put([],{healthy:'grows',cupboard:'still',step:'still'},choices,[],{
-      land(b,key,spot){
+    'pn-sort':Field.sort({healthy:'0',cupboard:'1',step:'1'},['grows',"won't grow"],['seedling','@autumnLeaf'],(b,key,spot)=>{
         const x=spot.at[0]+(spot.holds===1?0:spot.filled.length===1?-94:94);
-        if(key==='cupboard')add(b,[p('shade',[x,342,172,225],'@door',{filter:'brightness(.38)'})]);
         add(b,bean(key,[x,439],{step:'cold',cupboard:'dark'}[key]));
-      }
     }),
     'pn-tulip':help(flowers),
     'pn-seedling':bring('pale','shade',shelf,doors),

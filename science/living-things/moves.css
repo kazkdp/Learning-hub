@@ -10,7 +10,8 @@
 .window .fold {transform-origin:50% 100%}
 .window .swing {transform-origin:8% 50%}
 .window :is(.targets,.pieces) .sortSign{background:#fff9e9 url(../../kit/art/paper-linen.webp);border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:2px 5px 6px #58381b45;color:#453121;font:600 clamp(12px,2.9cqw,24px)/1.05 Lexend,sans-serif;padding:1%}
-.window .sortSign img{position:static;width:33%;height:89%;object-fit:contain}
+.window .sortSign{gap:4%}
+.window .sortSign img{position:static;min-width:0;width:33%;height:89%;object-fit:contain}
 .window .sortSign img+img{width:21%;margin-left:-8%}
 .window .shine{border-radius:50%;box-shadow:0 0 15px 5px #fff8bd88;background:#fff2ad52;mix-blend-mode:screen}
 .window .peep,.window .concertina span {background:#fff4d5 url(../../kit/art/paper-linen.webp);box-shadow:2px 5px 8px #49250855}

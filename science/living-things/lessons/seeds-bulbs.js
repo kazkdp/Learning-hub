@@ -9,7 +9,7 @@
     ["sb-order",2,"order","Put them in *order*.","First the bulb, then the shoot, then the flower.","Yes! Bulb, shoot, tulip."],
     ["sb-which",2,"sort","Seed or *bulb*?",{"seed":"It is small and flat.","sunflowerSeed":"It is small and flat.","@bulb":"It is round, with a point.","@daffBulb":"It is round, with a point."},"Yes! Two seeds and two bulbs."],
     ["sb-from",2,"put","What did the *tulip* grow from?","The sunflower grew from a seed.","Yes! A tulip grows from a bulb."],
-    ["sb-need-soil",2,"tap","Where does the bulb *grow*?",{"path":"It is hard.","pond":"It is wet water, not soil."},"Yes! In the soil."],
+    ["sb-need-soil",2,"tap","Where does the bulb *grow*?",{"path":"It is hard.","pond":"That is water, not soil."},"Yes! In the soil."],
     ["sb-tag-daffodil",3,"tag","Hang up the word *daffodil*.","It is yellow, with a trumpet.","Yes! That is a daffodil."],
     ["sb-daff-from",3,"put","What did the *daffodil* grow from?","It is like the tulip.","Yes! A bulb."],
     ["sb-tag-onion",3,"tag","Hang up the word *onion*.","We eat it.","Yes! An onion is a bulb."],

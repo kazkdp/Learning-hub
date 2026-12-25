@@ -166,22 +166,24 @@ const Keepsakes = (() => {
   return {draw,finish,finale,stop};
 })();
 
-// Year 2 keeps its finds in the chapter garden. A completed chapter uses
-// the same three covers as its front page, including the last discovery.
+// Year 2 adds to the same garden. What he has finished comes from the saved
+// record, so his plants and animals stay and every page shows the same garden.
 (() => {
   const draw = Keepsakes.draw;
-  Keepsakes.draw = (w, count, program) => {
-    const habitats = program?.topic === 'habitats';
-    // Older cover counters stop at Reception's sixth stage.
-    const completed = Math.max(count, (window.LivingThingsGame?.ladder.stage || 1) - 1);
-    const plants = program?.topic === 'plants' && completed > 8;
-    if (!habitats && !plants) return draw(w, count, program);
-    const lessons = habitats
-      ? ['alive-dead', 'home-fits', 'tiny-homes']
-      : ['seeds-bulbs', 'plant-needs', 'grow-big'];
-    w.clear();
-    for (const id of lessons.slice(0, habitats ? count : completed - 8)) {
-      Lessons.board[id].cover(w);
+  const year2 = {
+    plants: ['seeds-bulbs', 'plant-needs', 'grow-big'],
+    habitats: ['alive-dead', 'home-fits', 'tiny-homes']
+  };
+  Keepsakes.draw = (w, count, data) => {
+    const cast = draw(w, count, data);
+    const {route, program} = window.LivingThingsGame;
+    const settings = program.settings();
+    for (const [ch, STAGES] of [['plants', Plants.STAGES], ['habitats', Habitats.STAGES]]) {
+      const done = STAGES.slice(0, route.doneCount(STAGES, route.savedOf(settings, ch))).map(s => s.id);
+      // The hedge stands where the toy car and the can were.
+      if (done.includes('home-fits')) ['car', 'can', 'stone'].forEach(id => w.remove(id));
+      for (const id of year2[ch]) if (done.includes(id)) Lessons.board[id].cover(w);
     }
+    return cast;
   };
 })();

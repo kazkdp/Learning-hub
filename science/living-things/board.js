@@ -60,7 +60,8 @@ const Board = (() => {
       while (!live()) await wait(200);
     }
     function write(line) {
-      $('line').innerHTML = line.replace(/\*(.+?)\*/g, '<em>$1</em>');
+      // The full stop stays on the same line as its key word.
+      $('line').innerHTML = line.replace(/\*(.+?)\*([.,?!:]*)/g, '<span class="keyWord"><em>$1</em>$2</span>');
     }
     async function say(line) {
       write(line);
