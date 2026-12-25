@@ -7,7 +7,7 @@
     ["an-feather",1,"put","Is the cat *breathing*? Hold up the feather.","It breathes with its nose.","Yes! The air moves the feather."],
     ["an-tag-air",1,"tag","Hang up the word *air*.","You can't see it. It moves the feather.","Yes! The cat breathes air."],
     ["an-robin",2,"care","The bird bath is *empty*. Help the robin.","The Sun dries the water up.","Yes! The robin needs water."],
-    ["an-need",2,"sort","Does an animal *need* it?",{"catFood":"It must eat.","@jug":"It must drink.","@ball":"It can live without it.","@car":"It can live without it."},"Yes! Food and water."],
+    ["an-need",2,"sort","Does an animal *need* it?",{"catFood":"It must eat.","@jug":"It must drink.","@toyBall":"It can live without it.","@car":"It can live without it."},"Yes! Food and water."],
     ["an-fish",2,"tap","Where does the *fish* breathe?","Look for the part that opens and shuts.","Yes! Its gills."],
     ["an-missing",2,"care","What does the *rabbit* need here?","It has grass. Look at its bowl.","Yes! It needed water."],
     ["an-plants",2,"sort","Does it *eat*, or use light?",{"rabbit":"It is an animal.","robin":"It is an animal.","vine":"It is a plant. It has no mouth.","sunflower":"It is a plant. It has no mouth."},"Yes! Animals eat. Plants use light."],
@@ -116,11 +116,13 @@
     if(can){await ripples(b,x,y,177);return;}
     b.world.remove('blue');await taste(b,true);
   }
-  const fillFood=put([mat,awake,dish,water],{catFood:'bowl'},{bowl:dish.at},['@ball'],{land:feed});
+  const fillFood=put([mat,awake,dish,water],{catFood:'bowl'},{bowl:dish.at},['@toyBall'],{land:feed});
   const fillWater=put([mat,awake,food,empty],{'@jug':'bowl'},{bowl:water.at},[],{land:b=>pour(b)});
   const hold=put(sleeping,{feather:'nose'},{nose},[],{land:breathe});
   const bath=p('bath',[454,351,347,319],'@birdBath');
   const fish=p('fish',[445,316,598,308],'goldfish');
+  // Only the pond's water, close up, so the whole fish is in it.
+  const pool=p('pool',[-260,-150,2400,1600],'pond',{objectFit:'fill'});
   const kid=p('child',[199,301,268,370]);
   const windowFrame=p('window',[654,142,301,216],'@lawn',{objectFit:'cover',border:'7px solid #a76d37',boxShadow:'0 3px 6px #5230194a'});
   const plate=p('plate',[417,432,219,164],'@plate');
@@ -150,10 +152,13 @@
   });
   const bag=p('bag',[422,350,372,456],'@schoolBag');
   async function pack(b,item){
-    const el=b.add('packed'+item,[item==='@bottle'?347:445,218,143,154],item);
-    b.world.get('bag').before(el);
-    await motion(el,[{translate:'0 -89%'},{translate:'0 29%'}],880);
-    el.style.translate='0 29%';
+    // Down behind the front pocket, with the top still showing.
+    const el=b.add('packed'+item,[item==='@bottle'?355:440,220,120,150],item);
+    const front=b.world.get('front')||b.add('front',bag.at,bag.art);
+    front.style.clipPath='polygon(0 46%,9% 51%,25% 56%,40% 57%,56% 55%,70% 50%,100% 46%,100% 100%,0 100%)';
+    front.before(el);
+    await motion(el,[{translate:'0 -89%'},{translate:'0 22%'}],880);
+    el.style.translate='0 22%';
   }
   const bathWater={clipPath:'ellipse(33% 11% at 50% 29%)'};
   register('animal-needs',lines,{
@@ -197,8 +202,8 @@
     'an-feather':put(sleeping,{feather:'nose'},{nose,tail:[663,349,180,124]},[],{land:breathe,byPlace:{tail:'It breathes with its nose.'}}),
     'an-tag-air':names(breathing,{air:tags.air,water:tags.water},['air']),
     'an-robin':put([bath,p('robin',[239,161,178,156])],{can:'bath'},{bath:[451,227,308,124]},['sun'],{land:b=>pour(b,454,227,true)}),
-    'an-need':Board.signs({catFood:'0','@jug':'0','@ball':'1','@car':'1'},['needs it','for fun']),
-    'an-fish':tap([fish],'gills',{gills:[624,307,114,125],tail:[213,304,144,178],fin:[453,202,138,94]},{painting:'pond',win:b=>Field.light(b.world.get('fish'))}),
+    'an-need':Board.signs({catFood:'0','@jug':'0','@toyBall':'1','@car':'1'},['needs it','for fun']),
+    'an-fish':tap([pool,fish],'gills',{gills:[624,307,114,125],tail:[213,304,144,178],fin:[453,202,138,94]},{painting:'pond',win:b=>Field.light(b.world.get('fish'))}),
     'an-missing':put([p('rabbit',[365,278,369,284]),p('grass',[205,423,163,126]),empty],
       {'@jug':'bowl'},{bowl:water.at},['grass'],{land:b=>pour(b)}),
     'an-plants':Board.signs({rabbit:'0',robin:'0',vine:'1',sunflower:'1'},['eats food','uses light']),

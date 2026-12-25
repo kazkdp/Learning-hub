@@ -789,7 +789,7 @@ Board.places = (items, names, land = Field.grow) => {
     return {scene,paint,tab:Book.handle('tab',...rail,{layers,travel:0,ms:down?1250:1990,paint})};
   };
   Board.signs=(items,labels)=>{
-    const icons={'needs it':'catFood','for fun':'@ball','eats food':'@openBeak','uses light':'sun',
+    const icons={'needs it':'catFood','for fun':'@toyBall','eats food':'@openBeak','uses light':'sun',
       'cat and child':'cat','only the cat':'cat','only the child':'child','looks like it':'cat',
       'looks different':'tadpole',hen:'@hen',cat:'cat',frog:'frog','starts it':'@oakLeaf',eats:'@openBeak',desert:'@dunes',Arctic:'@ice',
       rainforest:'@wetLeaf',ocean:'@wave'};

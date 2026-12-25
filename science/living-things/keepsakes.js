@@ -3,7 +3,7 @@ const Keepsakes = (() => {
   let timer;
   function stop(){clearTimeout(timer);}
   function draw(w,n,data={},final=false){
-    queueMicrotask(()=>animalKeepsakes(w));
+    queueMicrotask(()=>animalKeepsakes(originalWorld));
     stop();
     w.pieces.replaceChildren();
     const originalWorld=w;

@@ -24,9 +24,11 @@
   const limb=p('limb',[440,178,919,215],'@rainBranch');
   const slow=p('slow',[405,315,343,268],sloth);
   const veil=p('veil',[432,325,948,218],'@rainBranch',{transformOrigin:'10% 51%'});
-  const leaf=p('leaf',[418,319,369,345],'@wetLeaf',{transformOrigin:'-86% 50%'});
+  const leaf=p('leaf',[418,319,369,345],'@wetLeaf',{transformOrigin:'-49% 52%'});
   const tree=[...rain.scene,limb],hanging=[...tree,slow],hidden=[...hanging,veil,leaf];
-  const swing=handle('swing',[460,331],[197,58],{layers:['veil','leaf'],center:[53,327],radius:406,start:0,angle:-67,ms:1420});
+  const swing=handle('swing',[460,331],[197,58],{layers:['veil','leaf'],center:[53,327],radius:406,start:0,angle:-67,ms:1420,
+    // The big leaf grows on this branch, so it swings away with it.
+    paint:(b,t)=>{const el=b.world.get('leaf');if(el){delete el.dataset.sign;el.style.rotate=-67*t+'deg';}}});
   const find=open(hidden,{branch:swing},{win:async b=>{
     const el=b.world.get('slow');delete el.dataset.sign;el.style.transformOrigin='55% 6%';
     await motion(el,[{rotate:'0deg'},{rotate:'5deg'},{rotate:'0deg'}],1410);
@@ -164,7 +166,7 @@
       {turtle:tag(446,248,308,104),clownfish:tag(702,392,695,521)},['turtle']),
     'wp-air':put(sea.scene,{[turtle]:'air'},{air:[401,91,390,137],bed:[476,505,390,126]},[],
       {byPlace:{bed:'There is no air down there.'},land:surface}),
-    'wp-flipper':put([...sea.scene,fit],{'@flipper':'leg'},{leg:[410,373,156,227]},['tortoiseLeg'],{
+    'wp-flipper':put([...sea.scene,fit],{'@flipper':'leg'},{leg:[410,373,156,227]},['@walkingLeg'],{
       spots:{leg:{at:[410,373,156,227],shape:'part',art:'@flipper'}},
       land:async b=>{const el=b.world.get('shell');delete el.dataset.sign;el.style.clipPath='';await Field.light(el);}
     }),

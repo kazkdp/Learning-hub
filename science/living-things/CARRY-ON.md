@@ -15,8 +15,8 @@ For the next Claude thread. Written 25 Dec 2026. Read this, then `AGENTS.md`, th
 | 13-18 | Year 1 Animals | LIVE (main 2ce3bf3) |
 | 19-21 | Year 2 Plants | LIVE 25 Dec 2026 |
 | 22-24 | Year 2 Habitats | LIVE 25 Dec 2026 |
-| 25-29 | Year 2: food chains, hot and cold places, rainforest and ocean, what animals need, babies grow up | scripted (`SCRIPT-YEAR-2-PART-2.md`) and registered on `claude/project-thread-dl3zg5` ONLY (never to main before the lessons exist); ChatGPT builds on `living-things-year-2-end` with prompts H1 (25-27) and H2 (28, 29) |
-| Years 3-6 | | only the grand plan (six big ideas) in the plan doc |
+| 25-29 | Year 2: food chains, hot and cold places, rainforest and ocean, what animals need, babies grow up | LIVE 25 Dec 2026 |
+| Years 3-6 | | only the grand plan (six big ideas) in the plan doc. ON HOLD: Kas said not to make the next part yet (25 Dec 2026), so wait until he asks |
 
 Prompts are in the project files: `/mnt/project-files/next-app/living-things/new-plan/` (H1, H2, and the old ones).
 
@@ -25,6 +25,13 @@ ChatGPT may not touch `kit/`. Claude adds the stage to its `ch-*.js` and to `kit
 
 ## How Claude checked (cheap, all by script)
 Play every question with a script through `LivingThingsGame.board.question(q)` (try a wrong answer, then the right one, wait about 2 s between drops), run Ollie's turn with `?ch=<chapter>&move=<n>` until `.turn.is-offer`, and look at one small sheet per batch. To open stages past the first three, set `Kit.setting('program:science/living-things.html', {topic:'<chapter>', topicYear:<year>})`.
+
+## Faults to look for in ChatGPT's work (found in lessons 19 to 29)
+- White patches left inside a cut-out (between legs, in a bag's strap). Look at each new picture on a coloured background.
+- An old picture with a misleading file name (`@ball` is a dandelion clock; the toy is `@toyBall`).
+- A handle's `swing` only turns its first layer; any other layer needs `paint`.
+- A lesson's `drop` also fires in its order questions, so give those their own `land`.
+- Keepsakes must be drawn in the original world, not the one that swaps in small garden pictures.
 
 ## Small things noticed, not fixed
 - After a drop, the board ignores taps for about 2 s while the piece lands.

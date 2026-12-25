@@ -17,7 +17,7 @@
     ["hc-tag-all",3,"tag","Hang up all three *words*.",{"desert":"Hot and dry.","Arctic":"Ice and snow.","polar bear":"Thick white fur."},"Yes! You know hot and cold places."]
   ];
   const {piece:p,tag,put,names,tap,open,handle,show,free,register}=Book;
-  const {motion,wait}=Garden;
+  const {motion,wait,box}=Garden;
   const desert=Board.landscape('desert','@dunes','0 47%,11% 48%,26% 41%,46% 48%,78% 32%,100% 43%','0 68%,100% 68%');
   const north=Board.landscape('north','@ice','0 58%,16% 58%,36% 52%,80% 52%,100% 58%','0 68%,30% 72%,42% 71%,57% 72%,78% 70%,100% 65%');
   const far=Board.landscape('far','@mesa','0 14%,19% 9%,40% 40%,55% 50%,80% 27%,100% 36%','0 62%,100% 62%');
@@ -70,7 +70,15 @@
       await motion(el,[{translate:'0 0',clipPath:'inset(0)'},{translate:'0 37%',clipPath:'inset(0 0 37% 0)'}],720);
     }else await motion(el,[{scale:'1'},{scale:'1.08 .96'},{scale:'1'}],430);
   }
-  const steps=put([...desert.scene,p('small',[653,291,418,281],'@camel')],{[wide]:'sand'},{sand:footAt},[],{land:press});
+  // The camel stands back, so that the two feet have clear sand in front.
+  const back=[653,291,418,281];
+  async function standBack(b){
+    for(let i=0;i<8;i++)b.world.remove('sand'+i);
+    const el=b.world.get('camel');delete el.dataset.sign;
+    await motion(el,[{translate:'0 0',scale:'1'},{translate:'30% 0',scale:'.73'}],900);
+    box(el,back);
+  }
+  const steps=put([...desert.scene,p('small',back,'@camel')],{[wide]:'sand'},{sand:footAt},[],{land:press});
   const lens=handle('lens',[699,160],[440,283],{layers:['bear'],start:[699,160],radius:104,
     patches:[{at:[440,283,208,208],art:'@bearFur'}]});
   const inside=p('inside',plant.at,'@cactusInside');
@@ -110,13 +118,13 @@
       await Promise.all([desert.turn(o,b),o.say('This is a *desert*.')]);
       await Book.name(o,b,'desert',tag(333,328,485,103),'It is hot and dry.');o.bead();
       b.clearSpots();await walk(b,camel);await blink(b);await Book.name(o,b,'camel',camelTag,'A *camel* lives here.');o.bead();
-      b.clearSpots();b.setTray([thin,wide]);
+      b.clearSpots();await standBack(b);b.setTray([thin,wide]);
       for(const [item,x,line] of [[thin,191,'This foot *sinks*.'],[wide,370,"The camel's foot is *wide*."]]){
         b.setSpots({sand:{shape:'ring',at:[x,405,163,211]}});await Promise.all([o.put(item,'sand'),o.say(line)]);b.clearSpots();
       }
       o.bead();
-      for(const id of ['narrow','wide',...marks.map((_,i)=>'sand'+i)])b.world.remove(id);
-      await desert.turn(o,b,true,[camel]);await Promise.all([north.turn(o,b),o.say('This is the *Arctic*.')]);
+      for(const id of ['narrow','wide'])b.world.remove(id);
+      await desert.turn(o,b,true,[{...camel,at:back}]);await Promise.all([north.turn(o,b),o.say('This is the *Arctic*.')]);
       await Book.name(o,b,'Arctic',tag(684,208,466,96),'It is very cold.');o.bead();
       await prints(b);await o.say('Who *lives* here?');o.bead();await o.wait(860);
     }),
