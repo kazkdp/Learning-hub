@@ -1,3 +1,4 @@
+// Board.places assigns a spoken name and a picture to each sorting place.
 const Lessons = { questions: {} };
 // The lesson board. Every lesson looks and works the same way:
 //   the picture | what to do now (the key word on yellow paper)
@@ -703,3 +704,9 @@ const Board = (() => {
   }
   return { create, normal, plain };
 })();
+
+Board.places = (items, names, land = Field.grow) => {
+  const signs={alive:'@greenLeaf',dead:'@autumnLeaf','never alive':'stone',damp:'drop',dry:'sun',dark:'moon',light:'sun'};
+  const bins=Object.fromEntries(Object.entries(items).map(([art,name])=>[art,String(names.indexOf(name))]));
+  return Field.sort(bins,names,names.map(name=>signs[name]),land);
+};

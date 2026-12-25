@@ -1,3 +1,5 @@
+// Moves.rewind draws the film strip and scrubs between now and then.
+// Moves.roll turns a cover onto its other face. Moves.returnHome lowers it again.
 // Moves.cane(id, x, base, top, mark) gives the tab one step along a five-mark cane.
 // Moves.climb continues a first pull, one mark at a time, in either direction.
 // Moves.days(board, speed) runs the usual night and morning without moving the camera.
@@ -407,4 +409,54 @@ Moves.climb = async (b, id, x, base, top, change) => {
     await change(next, mark);
     mark = next;
   }
+};
+
+Moves.rewind = (b, t, pictures, paint) => {
+  const w=b.world;
+  if(!w.pieces.querySelector('.time-strip')){
+    const strip=document.createElement('div');
+    strip.className='time-strip';
+    strip.dataset.piece='strip';
+    for(const art of pictures){
+      const image=document.createElement('img');
+      image.src=Garden.url(art);image.alt='';
+      strip.append(image);
+    }
+    w.pieces.append(strip);
+  }
+  paint(w,t);
+};
+
+// A curved path, with the contact edge changing halfway round. Keep both
+// faces on the same axis so that the ground is uncovered continuously.
+Moves.roll = (b,id,t,dx,dy) => {
+  const turn=Math.sin(t*Math.PI),side=Math.sign(dx);
+  for(const [face,back] of [[id,false],[id+'Back',true]]){
+    const el=b.world.get(face);
+    if(!el)continue;
+    el.style.visibility=(t>=.5)===back?'visible':'hidden';
+    el.style.translate=(dx*t)+'% '+(dy*t-38*turn)+'%';
+    el.style.rotate=side*(t-(back?1:0))*166+'deg';
+    el.style.scale='1 '+(1-.2*turn);
+    el.style.filter='brightness('+(1-.19*turn)+')';
+  }
+};
+
+Moves.returnHome = async (b, paint, ms=1250) => {
+  const start=performance.now(),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pieces=b.world.pieces;
+  if(calm){
+    await Garden.motion(pieces,[{opacity:1},{opacity:.45}],200);
+    paint(0);
+    await Garden.motion(pieces,[{opacity:.45},{opacity:1}],200);
+    return;
+  }
+  await new Promise(resolve=>{
+    function frame(now){
+      const t=Math.min(1,Math.max(0,(now-start)/ms));
+      paint((1+Math.cos(Math.PI*t))/2);
+      if(t===1)resolve();else requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  });
 };
