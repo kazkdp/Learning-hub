@@ -132,7 +132,7 @@
         a.style.transformOrigin='76% 90%';
         const paws=Array.from({length:9},(_,i)=>({rotate:i%2?'-9deg':'0deg'}));
         await motion(a,paws,1030);b.add('hole',[311,499,119,47],'@hole');
-        const el=b.add('nut',[311,475,79,88],nut.art);el.style.clipPath='inset(58% 0 0)';
+        const el=b.add('nut',[311,475,79,88],'@acorn');el.style.clipPath='inset(58% 0 0)';
         await motion(el,[{translate:'0 -121%'},{translate:'0 0'}],411);
         await motion(a,paws,898);el.remove();b.world.remove('hole');
         await b.grow('oak',[279,432,108,133],{art:'@tinyOak'});
