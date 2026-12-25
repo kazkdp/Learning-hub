@@ -182,16 +182,16 @@ const Actors = (() => {
       await b.draw(robin.parts);
       await motion(b.world.pieces,[{translate:'0 -6%'},{translate:'0 1%'},{translate:'0 0'}],620);
     },
-    async bend(b){
+    async bend(b,project=at=>at){
       b.clearSpots();
-      const berry=b.add('berry',[187,487,70]);
+      const berry=b.add('berry',project([187,487,70]));
       await motion(berry,[{translate:'0 -115%'},{translate:'0 0'},{translate:'-12% -5%'},{translate:'0 0'}],640);
       const head=b.world.get('head');
       const parts=['breast','wing','head'].map(id=>b.world.get(id));
       const origin=parts.map(el=>el.style.transformOrigin);
       parts.forEach((el,i)=>el.style.transformOrigin=['29% 90%','26% 113%','87% 146%'][i]);
       await Promise.all([...parts.map(el=>motion(el,[{rotate:'0deg'},{rotate:'-29deg',offset:.41},{rotate:'-29deg',offset:.57},{rotate:'0deg'}],1650)),
-        (async()=>{await wait(Paper.calm()?50:620);berry.remove();const bend=b.add('bend',[440,318,529,448]);parts.forEach(el=>el.hidden=true);b.world.get('feet').hidden=true;
+        (async()=>{await wait(Paper.calm()?50:620);berry.remove();const bend=b.add('bend',project([440,318,529,448]));parts.forEach(el=>el.hidden=true);b.world.get('feet').hidden=true;
           await motion(bend,[{rotate:'0deg'},{rotate:'-4deg'},{rotate:'0deg'}],350);bend.remove();parts.forEach(el=>el.hidden=false);b.world.get('feet').hidden=false;})()]);
       parts.forEach((el,i)=>el.style.transformOrigin=origin[i]);
       await robin.rest(b);
@@ -200,11 +200,11 @@ const Actors = (() => {
   const duck={
     arrive:b=>duck.do(b,true),
     rest:el=>motion(el,[{rotate:'0deg'},{rotate:'2deg'},{rotate:'0deg'}],1200),
-    async do(b,swim=false){
+    async do(b,swim=false,at=[536,351,421,274],wake=[542,418,303]){
       const el=b.world.get('duck');
       const glide=swim?['54% 0','34% -3%','17% 0','6% -2%','0 0']:['0 0','0 -2%','0 0','0 -2%','0 0'];
       const legs=[0,1].map(i=>{
-        const foot=b.add('paddle'+i,[536,351,421,274],'duck');
+        const foot=b.add('paddle'+i,at,'duck');
         Object.assign(foot.style,{
           clipPath:i?'inset(79% 0 0 61%)':'inset(79% 40% 0 0)',
           transformOrigin:(i?72:45)+'% 80%',opacity:.79
@@ -213,7 +213,7 @@ const Actors = (() => {
         return foot;
       });
       el.style.clipPath='inset(0 0 19%)';
-      await Promise.all([rings(b,542,418,303),motion(el,glide.map(translate=>({translate})),2040),
+      await Promise.all([rings(b,...wake),motion(el,glide.map(translate=>({translate})),2040),
         ...legs.map((foot,i)=>motion(foot,glide.map((translate,j)=>({
           translate,rotate:(j===4?0:((i+j)%2?24:-25))+'deg'
         })),2040))]);
@@ -286,3 +286,30 @@ const Actors = (() => {
   }
   Object.assign(Actors,{frog,crab,wave});
 })();
+
+// Walk on alternating diagonal pairs. Each leg pivots at its attachment to the body.
+// Joints are fractions of the painting's width and the height of the belly.
+Actors.walk = async function(el,at,joints,belly,steps,frames,ms){
+  const group=Garden.box(document.createElement('div'),at);
+  el.before(group);
+  const parts=[el.cloneNode(),...joints.map(()=>el.cloneNode())];
+  el.hidden=true;
+  for(const [i,part] of parts.entries()){
+    part.removeAttribute('data-piece');
+    Object.assign(part.style,{inset:'0',width:'100%',height:'100%'});
+    if(i===0)part.style.clipPath='inset(0 0 '+(100-belly)+'% 0)';
+    else {
+      const [x,left,right]=joints[i-1];
+      part.style.clipPath='inset('+(belly-6)+'% '+(100-right)+'% 0 '+left+'%)';
+      part.style.transformOrigin=x+'% '+(belly-4)+'%';
+    }
+    group.append(part);
+  }
+  await Promise.all([Garden.motion(group,frames,ms),...parts.slice(1).map((leg,i)=>
+    Garden.motion(leg,Array.from({length:steps*4+1},(_,j)=>{
+      const turn=Math.sin(j*Math.PI/2)*[1,-1,-1,1][i];
+      return {rotate:turn*24+'deg'};
+    }),ms))]);
+  el.hidden=false;
+  group.remove();
+};

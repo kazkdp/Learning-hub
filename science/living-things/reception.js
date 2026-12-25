@@ -34,7 +34,7 @@ function Reception({
     });
   const stages = here && program.open(here),
     params = new URLSearchParams(location.search);
-  const plants = here === 'plants';
+  const plants = here === 'plants', animals = here === 'animals';
   const topic = chapters[here]?.title || 'First look';
   const stageId = n => stages[n - 1].id;
   const blank = () => ({
@@ -117,10 +117,10 @@ function Reception({
 
   // The garden as he has grown it so far.
   async function cover() {
-    const first = !plants && ladder.stage === 1;
+    const first = !animals && !plants && ladder.stage === 1;
     await world.look('garden', 'garden', 0);
     if (phase !== 'cover') return;
-    const n = Math.max(first && state.seen.includes(1) ? 1 : 0, program.program().garden || 0, plants ? 6 : ladder.stage-1);
+    const n = Math.max(first && state.seen.includes(1) ? 1 : 0, program.program().garden || 0, plants || animals ? 6 : ladder.stage-1);
     Keepsakes.draw(world,n,program.program());
   }
 
@@ -152,7 +152,7 @@ function Reception({
       }
     });
   }
-  function end(finished, completed = 0) {
+  async function end(finished, completed = 0) {
     reset('cover');
     const count = state.turns;
     state.turns = 0;
@@ -163,17 +163,25 @@ function Reception({
       fullSitting: true,
       quiet: true
     });
-    const line = (finished ? topic + ' expert!' : 'That’s ' + count + ' questions!') +
-      ' Shall we keep going?';
-    $('line').textContent = line;
-    speak(line);
-    player.key('🏠 Home', () => location.assign('../index.html'));
+    const closing=animals && finished && completed===Animals.STAGES.length;
+    if(closing){
+      await Keepsakes.finale(board,program.program());
+      if(phase!=='cover')return;
+    }else{
+      const line = (finished ? topic + ' expert!' : 'That’s ' + count + ' questions!') +
+        ' Shall we keep going?';
+      $('line').textContent = line;
+      speak(line);
+      player.key('🏠 Home', () => location.assign('../index.html'));
+    }
     // One press and the next lesson begins.
     lead('Next', () => {
       const to = finished && program.next()?.ch;
       if (to && to !== here) location.assign('?ch=' + to + '&go=1');
+      else if(closing) open('');
       else next();
     });
+    if(closing)return;
     const progress = Math.max(program.program().garden || 0, completed || ladder.stage-1);
     world.look('garden','garden',0).then(()=>phase==='cover' && Keepsakes.draw(world,progress,program.program()));
   }
@@ -181,6 +189,7 @@ function Reception({
     if (blocked()) return open('');
     if (state.newStage && !first) {
       const n = state.newStage;
+      if (animals) program.save({ wildlife: Math.max(n, program.program().wildlife || 0) });
       if (plants) {
         const page = Lessons.board[stageId(n)];
         program.save({
@@ -196,12 +205,11 @@ function Reception({
       }
       delete state.newStage;
       program.save({
-        garden: Math.max(plants ? 6 : n, program.program().garden || 0)
+        garden: Math.max(plants || animals ? 6 : n, program.program().garden || 0)
       });
       if (plants && n === 8) await Keepsakes.finish(board,program.program(),8);
-      else if (!plants && n === 6) await Keepsakes.finish(board,program.program(),6);
-      end(n === chapters[here].STAGES.length, n);
-      return;
+      else if (!plants && !animals && n === 6) await Keepsakes.finish(board,program.program(),6);
+      return end(n === chapters[here].STAGES.length, n);
     }
     if (state.turns >= Math.min(9,ladder.RULES.sitting) && !first) return end(false);
     if (state.pending && !first) {
@@ -320,7 +328,7 @@ function Reception({
       if (ladder.stage > before || (!expert && ladder.state.expert)) {
         state.newStage = before;
         program.save({
-          garden: Math.max(plants ? 6 : before, program.program().garden || 0)
+          garden: Math.max(plants || animals ? 6 : before, program.program().garden || 0)
         });
       }
       save();
@@ -461,7 +469,7 @@ function Reception({
       state = blank();
       ladder.restart();
       program.save({
-        ...(plants ? {
+        ...(animals ? {wildlife: 0} : plants ? {
           plots: [],
           flower: null
         } : {

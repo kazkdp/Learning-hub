@@ -114,7 +114,15 @@ const Field = (() => {
     light.className='shine';b.world.pieces.append(light);
     return motion(light,[{opacity:0},{opacity:1},{opacity:0}],640).then(()=>light.remove());
   }
-  return {plant,sort,light,wind,grow,spotlight};
+  // Punch the holes with the very same paper pieces used in the tray.
+  function missing({id,at:[x,y,w,h],art},parts){
+    const masks=parts.map(({art,at:[u,v,a,d]})=>{
+      const left=(u-a/2-x+w/2)/(w-a)*100,top=(v-d/2-y+h/2)/(h-d)*100;
+      return 'url('+Garden.url(art)+') '+left+'% '+top+'% / '+a/w*100+'% '+d/h*100+'% no-repeat';
+    });
+    return piece(id,[x,y,w,h],art,{mask:'linear-gradient(black,black),'+masks.join(','),maskComposite:'subtract, add, add'});
+  }
+  return {missing,plant,sort,light,wind,grow,spotlight};
 })();
 
 // The three cuts of each painting share their original scale. All the stems

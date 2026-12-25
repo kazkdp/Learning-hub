@@ -1,5 +1,7 @@
 // A rail is a polyline in painting coordinates, with one point per stop.
 // Wheels measure a continuous angle instead, including across the join.
+// fold: panels of art, one stop per stage. lens: start [x,y], patches [{at:[x,y,r],art}].
+// peep: a lifting card with a circular window [x,y,r].
 const Moves = (() => {
   const clamp = (v, max = 1) => Math.max(0, Math.min(max, v));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -9,9 +11,147 @@ const Moves = (() => {
     return points[i].map((a, j) => lerp(a, points[i + 1][j], t - i));
   }
 
+  // A hinged strip below the scene. The right edge is also the rail.
+  function fold(w, panels) {
+    const strip = document.createElement('div');
+    strip.className = 'concertina';
+    w.pieces.querySelector('.concertina')?.remove();
+    w.pieces.append(strip);
+    const width = 760 / panels.length;
+    const rail = panels.map((art,i) => {
+      const panel = document.createElement('span');
+      const picture = new Image();
+      picture.src = Garden.url(art);
+      panel.style.width = width/9 + '%';
+      panel.append(picture);
+      strip.append(panel);
+      return [56 + width*(i+1), 516];
+    });
+    function draw(n) {
+      [...strip.children].forEach((panel,i) => {
+        const f = clamp(n+1-i);
+        panel.style.left = (40 + width*Math.min(i,n+1))/9 + '%';
+        panel.style.transform = 'rotateY(' + (i%2 ? 1 : -1)*Math.acos(f) + 'rad)';
+        panel.style.filter = 'brightness(' + (.6+.4*f) + ')';
+      });
+    }
+    return {rail,draw};
+  }
+
+  // A free two-dimensional drag. Stops are for taps, Ollie and the helping hand.
+  function lens(w, {start, patches, radius=112, can, label}) {
+    const glass = document.createElement('div'), button = document.createElement('button');
+    glass.className = 'glass';
+    w.pieces.querySelector('.glass')?.remove();
+    w.pieces.append(glass);
+    button.className = 'thumb';
+    button.dataset.move = 'lens';
+    button.setAttribute('aria-label',label);
+    w.targets.append(button);
+    const art = new Image();
+    const optic=document.createElement('span');
+    optic.className='optic';
+    optic.append(art);
+    glass.append(optic);
+    let pos=start, stop=0, drag, moving=false;
+    const points=[start,...patches.map(p=>p.at)];
+    function draw([x,y]) {
+      pos=[x,y];
+      Garden.box(glass,[x,y,radius*2]);
+      button.style.left=Math.max(67,x-radius*1.04)/9+'%';
+      button.style.top=Math.min(534,y+radius*1.04)/6+'%';
+      const index=patches.findIndex(({at:[u,v,r=95]})=>Math.hypot(x-u,y-v)<=r);
+      art.hidden=index<0;
+      if(index>=0) {
+        const patch=patches[index];
+        if(art.dataset.art!==patch.art) {
+          art.dataset.art=patch.art;
+          art.src=Garden.url(patch.art);
+        }
+        art.style.translate=(patch.at[0]-x)*.18+'% '+(patch.at[1]-y)*.18+'%';
+      }
+      return index+1;
+    }
+    async function go(to,demo=false,dest=points[to]) {
+      moving=true;
+      const from=pos;
+      if(demo===true) {
+        const hand=new Image();
+        hand.className='guide';
+        hand.src=Garden.url('hand');
+        button.append(hand);
+      }
+      if(!Paper.calm()){
+        const start=performance.now();
+        await new Promise(resolve=>requestAnimationFrame(function tick(now){
+          const t=clamp((now-start)/(demo?1250:380));
+          draw(along([from,dest],t*t*(3-2*t)));
+          if(t<1 && button.isConnected) requestAnimationFrame(tick);
+          else resolve();
+        }));
+      }
+      button.replaceChildren();
+      stop=draw(dest);
+      if(Paper.calm())await Garden.motion(glass,[]);
+      if(stop && button.isConnected)await control.onChange?.(stop);
+      moving=false;
+    }
+    const ready=()=>!moving && (!can || can());
+    const next=()=>go(stop%patches.length+1);
+    button.onclick=e=>{if(!e.detail && ready())next();};
+    button.onpointerdown=e=>{
+      if(!ready() || drag || e.button)return;
+      button.setPointerCapture(e.pointerId);
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,from:pos};
+    };
+    button.onpointermove=e=>{
+      if(e.pointerId!==drag?.id)return;
+      const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+      if(!drag.to && Math.hypot(dx,dy)<5)return;
+      drag.to=[clamp(drag.from[0]+dx*900/w.frame.clientWidth,900),clamp(drag.from[1]+dy*600/w.frame.clientHeight,600)];
+      if(!Paper.calm())draw(drag.to);
+    };
+    button.onpointerup=button.onpointercancel=button.onlostpointercapture=e=>{
+      if(e.pointerId!==drag?.id)return;
+      const {to,from}=drag;
+      drag=null;
+      if(e.type!=='pointerup')draw(from);
+      else if(to)go(0,false,to);
+      else next();
+    };
+    draw(pos);
+    const control={button,go,next,demo:n=>go(n,true),get stop(){return stop;},get position(){return stop;}};
+    return control;
+  }
+
+  function peep(w,[x,y,r,detail]) {
+    const layers=[w.labels];
+    if(detail){
+      const close=Garden.box(new Image(),[x,y,2.7*r]);
+      close.src=Garden.url(detail);
+      close.alt='';
+      w.pieces.append(close);
+      layers.push(close);
+    }
+    const card=document.createElement('div');
+    card.className='peep';
+    card.style.maskImage='radial-gradient(circle at '+x/9+'% '+y/6+'%,transparent '+r/9+'cqw,black '+(r+2)/9+'cqw)';
+    w.pieces.append(card);
+    return async up=>{
+      const frames=[{translate:'0 0'},{translate:'0 -103%'}];
+      if(!up)frames.reverse();
+      await Promise.all([card,...layers].map(async el=>{
+        await Garden.motion(el,frames,720);
+        el.style.translate=frames[1].translate;
+      }));
+    };
+  }
+
   function mount(w, kind, options) {
+    if (kind === 'lens') return lens(w,options);
+    const strip = kind === 'fold' && fold(w,options.panels);
     const {
-      rail,
+      rail = strip.rail,
       layers = [],
       center,
       radius,
@@ -22,6 +162,7 @@ const Moves = (() => {
     const wheel = kind === 'wheel';
     const end = wheel ? 4 : rail.length - 1;
     let value = options.start || 0,
+      previous = value,
       stop = value,
       direction = 1,
       gesture, run = 0, moving = false;
@@ -44,6 +185,7 @@ const Moves = (() => {
       b.dataset.value = n.toFixed(3);
       const [front, other] = layers;
       switch (kind) {
+        case 'fold': strip.draw(n); break;
         case 'wheel':
           front.style.rotate = t * 90 + 'deg';
           break;
@@ -107,6 +249,7 @@ const Moves = (() => {
       b.replaceChildren();
       moving = false;
       if (to !== stop) {
+        previous = stop;
         stop = to;
         if (!wheel && (stop === end || stop === 0)) direction = stop ? -1 : 1;
         Feel.snap();
@@ -174,7 +317,10 @@ const Moves = (() => {
         const a = angle(p);
         g.to += ((a - g.source + 6) % 4) - 2;
         g.source = a;
-      } else g.to = nearest(g.source[0] + dx, g.source[1] + dy);
+      } else {
+        g.to = nearest(g.source[0] + dx, g.source[1] + dy);
+        if (strip) g.to = Math.min(stop+1,Math.max(stop-1,g.to));
+      }
       if (!Paper.calm()) draw(g.to);
     };
     b.onpointerup = b.onpointercancel = b.onlostpointercapture = e => {
@@ -191,6 +337,7 @@ const Moves = (() => {
       go,
       next,
       demo: to => go(to, true),
+      get previous() { return previous; },
       get position() { return stop; },
       get stop() {
         return norm(stop)
@@ -199,6 +346,6 @@ const Moves = (() => {
     return control;
   }
   return {
-    mount
+    mount, peep
   };
 })();

@@ -5,6 +5,7 @@ const Keepsakes = (() => {
   function draw(w,n,data={},final=false){
     stop();
     w.pieces.replaceChildren();
+    const originalWorld=w;
     if(!n)return [];
     if(n===1){Lessons.board['new-leaf'].cover(w);return [];}
     // At cover scale a 50-pixel plant should not fetch its whole close-up.
@@ -57,6 +58,19 @@ const Keepsakes = (() => {
       ['snail',has(5)?[129,309,46]:[374,401,65]],['ladybird',[430,329,34]],['worm',[521,489,92,54]],
       ['robin',[540,344,103,100]],['frog',[599,400,72,56]]
     ];
+    if(data.wildlife && !final){
+      const earned=wildlife(data.wildlife);
+      const animals=earned.filter(g=>!g[3]?.scenery);
+      earned.filter(g=>g[3]?.scenery).forEach(g=>visitor(originalWorld,g));
+      // Keep this lesson's discoveries and rotate older visitors from day to day.
+      const current=animals.splice(data.wildlife<=2?-2:-1);
+      if(!animals.length)animals.push(visitors[3]);
+      if(data.wildlife===2)current.push(['littleTadpole',[741,501,48],'tadpole']);
+      const day=Math.floor(Date.now()/86400000);
+      for(let i=0;current.length<3;i++)current.push(animals[(day+i)%animals.length]);
+      current.forEach(g=>visitor(originalWorld,g));
+      return cast;
+    }
     const available=visitors.slice(0,n>=6?5:n>=5?4:n>=4?3:0);
     const day=Math.floor(Date.now()/86400000);
     const guests=final && !has(8) ? available : plots.length
@@ -74,6 +88,14 @@ const Keepsakes = (() => {
       schedule();
     }
     return cast;
+  }
+  function wildlife(n){
+    return Animals.STAGES.slice(0,n).flatMap(stage=>Lessons.board[stage.id]?.visitors || []);
+  }
+  function visitor(w,[id,at,art,options]){
+    const el=w.piece(id,at,art);
+    Object.assign(el.style,options?.style);
+    return el;
   }
   function stir(el){
     const id=el.dataset.piece;
@@ -93,5 +115,53 @@ const Keepsakes = (() => {
       await stir(el);
     }
   }
-  return {draw,finish,stop};
+  async function finale(b,data){
+    const w=b.world;
+    await w.look('garden','garden',0);
+    draw(w,6,data,true);
+    const sky=document.createElement('div'),glow=document.createElement('div');
+    sky.className='skyline';glow.className='glow';
+    glow.style.opacity='1';
+    const sun=Garden.box(new Image(),[495,183,86]);
+    sun.src=Garden.url('sun');sun.alt='';
+    sky.append(sun);
+    w.frame.insertBefore(sky,w.pieces);
+    w.frame.append(glow);
+    // Leave the pond edge clear. Keep his plants and the creatures' homes.
+    ['car','can','stone'].forEach(w.remove);
+    const all=wildlife(Animals.STAGES.length);
+    all.filter(g=>g[3]?.scenery).forEach(g=>visitor(w,g));
+    const duck=[706,404,91,60];
+    const fish=[744,487,80,41];
+    const cast=[['goldfish',fish],['duck',duck],['frog',[626,383,67,53]],['lizard',[621,220,100]],['rabbit'],
+      ['cat'],['heron'],['robin'],['badger',[201,321,119,60]]];
+    const guests=cast.map(([id,at])=>visitor(w,at?[id,at]:all.find(g=>g[0]===id)));
+    await Promise.all(guests.map(el=>el.decode().catch(()=>{})));
+    const rock=(el,origin,angles)=>{
+      el.style.transformOrigin=origin;
+      return Garden.motion(el,angles.map(r=>({rotate:r+'deg'})),950);
+    };
+    for(const el of guests){
+      if(!el.isConnected)return;
+      switch(el.dataset.piece){
+        case 'goldfish':
+          await Actors.swim(b,[[0,0],[32,-9,-7],[74,-6,7],[89,4,0,.05],[50,13,8,-1],[6,2,-6,-1],[0,0,0,.06],[0,0]],2500,false,fish);
+          break;
+        case 'duck': await Actors.duck.do(b,false,duck,[699,422,92]);break;
+        case 'frog': await Actors.frog.rest(el);break;
+        case 'lizard':
+          el.src=Garden.url('running');
+          await Garden.motion(el,[0,2,2,17,37,43,43].map((x,i)=>({translate:x+'% 0',rotate:(i%2?1:-1)+'deg'})),950);
+          el.src=Garden.url('lizard');el.style.translate='43% 0';
+          break;
+        case 'rabbit': await Actors.nibble(el);break;
+        case 'cat': await Actors.wash(el);break;
+        case 'heron': await rock(el,'58% 94%',[0,-4,-4,0]);break;
+        case 'robin': await stir(el);break;
+        case 'badger': await rock(el,'64% 95%',[0,-5,-3,-6,0]);break;
+      }
+    }
+    if(guests[0].isConnected)await b.say('Every animal needs *food* and a *home*.');
+  }
+  return {draw,finish,finale,stop};
 })();

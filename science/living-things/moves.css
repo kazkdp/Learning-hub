@@ -13,3 +13,14 @@
 .window .sortSign img{position:static;width:33%;height:89%;object-fit:contain}
 .window .sortSign img+img{width:21%;margin-left:-8%}
 .window .shine{border-radius:50%;box-shadow:0 0 15px 5px #fff8bd88;background:#fff2ad52;mix-blend-mode:screen}
+.window .peep,.window .concertina span {background:#fff4d5 url(../../kit/art/paper-linen.webp);box-shadow:2px 5px 8px #49250855}
+.window .peep {inset:0}
+.window .concertina {left:0;right:0;top:76%;height:20%;filter:drop-shadow(2px 5px 3px #512c1866)}
+.window .concertina span {height:100%;transform-origin:left;overflow:hidden;box-shadow:inset -6px 0 12px #65452233}
+.window .concertina span:nth-child(even){box-shadow:inset 6px 0 12px #65452240}
+.window .concertina img {inset:6%;width:88%;height:88%;object-fit:contain}
+.window .glass {border-radius:50%;box-shadow:0 0 0 .6cqw #fff4c7,0 0 0 1.4cqw #bf852d,0 0 0 1.65cqw #794b1c,1cqw 1.5cqw 1.8cqw #45271199;background:#d7faff40}
+.window .glass::after {content:"";position:absolute;top:86%;right:86%;width:51%;height:12%;background:linear-gradient(#90501e,#ffdd7e 38%,#ac6e26 87%,#743711);border-radius:12%;transform-origin:right;rotate:-45deg}
+.window .glass img {width:140%;height:140%;left:-20%;top:-20%;object-fit:cover}
+.window .glass {clip-path:none}
+.window .glass .optic {inset:0;border-radius:50%;overflow:hidden}

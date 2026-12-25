@@ -1,6 +1,8 @@
 // World coordinates belong to the painting. Overlays use a 900 × 600 window.
 const Garden = (() => {
   const views = {
+    wall: [960,205,450,300],
+    lawn: [841,183,690,460],
     plant: [100,40,1140,760], low: [400,520,720,480],
     apple: [0, 75, 885, 590],
     garden: [4, 4, 1528, 1016],
