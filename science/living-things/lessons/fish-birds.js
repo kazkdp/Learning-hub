@@ -92,14 +92,7 @@
   const pigeon=p('pigeon',[159,198,208]), bird=tag(168,193,378,74);
   const part=(art,at)=>({shape:'part',art,at});
   const fins={tailFin:part('tailFin',[230,317,262,277]),backFin:part('backFin',[488,185,242,130]),sideFin:part('sideFin',[584,390,126,77])};
-  // Punch the holes with the very same paper pieces used in the tray.
-  function missing({id,at:[x,y,w,h],art},parts){
-    const masks=parts.map(({art,at:[u,v,a,d]})=>{
-      const left=(u-a/2-x+w/2)/(w-a)*100,top=(v-d/2-y+h/2)/(h-d)*100;
-      return 'url('+Garden.url(art)+') '+left+'% '+top+'% / '+a/w*100+'% '+d/h*100+'% no-repeat';
-    });
-    return p(id,[x,y,w,h],art,{mask:'linear-gradient(black,black),'+masks.join(','),maskComposite:'subtract, add, add'});
-  }
+  const {missing}=Field;
   const body=missing(close[1],Object.values(fins));
   const wing=part('pigeonWing',[151,160,195,98]);
   const bare=missing(p('pigeon',[163,171,282,186]),[wing]);

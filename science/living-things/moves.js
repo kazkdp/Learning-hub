@@ -124,7 +124,15 @@ const Moves = (() => {
     return control;
   }
 
-  function peep(w,[x,y,r]) {
+  function peep(w,[x,y,r,detail]) {
+    const layers=[w.labels];
+    if(detail){
+      const close=Garden.box(new Image(),[x,y,2.7*r]);
+      close.src=Garden.url(detail);
+      close.alt='';
+      w.pieces.append(close);
+      layers.push(close);
+    }
     const card=document.createElement('div');
     card.className='peep';
     card.style.maskImage='radial-gradient(circle at '+x/9+'% '+y/6+'%,transparent '+r/9+'cqw,black '+(r+2)/9+'cqw)';
@@ -132,7 +140,7 @@ const Moves = (() => {
     return async up=>{
       const frames=[{translate:'0 0'},{translate:'0 -103%'}];
       if(!up)frames.reverse();
-      await Promise.all([card,w.labels].map(async el=>{
+      await Promise.all([card,...layers].map(async el=>{
         await Garden.motion(el,frames,720);
         el.style.translate=frames[1].translate;
       }));
