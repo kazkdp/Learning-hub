@@ -2,11 +2,12 @@
 const LivingScene = { lessons: {} };
 LivingScene.world = function(canvas) {
   let ctx = canvas.getContext('2d');
+  const extras = ['lady-body','lady-cover','lady-leg','lady-wing'];
   const ART = Object.fromEntries('sun rays moon star drop can grain'.split(' ')
     .map(n => [n, 'living-things/art/scene/' + n + '.webp']));
   ART.acorn = 'living-things/art/plants/acorn.webp';
   const parts = 'seed caseL caseR left right stem leafA leafB sepal petal disc seeded'.split(' ');
-  for (const name of ['sky', 'near', 'far', 'soil', 'album', 'book',
+  for (const name of [...extras, 'sky', 'near', 'far', 'soil', 'album', 'book',
     ...Object.keys(LivingScene.species).flatMap(n => parts.map(part => n + '-' + part))]) {
     ART[name] = 'living-things/art/scene/' + name + '.svg';
   }
@@ -77,6 +78,7 @@ LivingScene.world = function(canvas) {
       }
       ink[species] = ctx.createPattern(art[species + '-stem'], 'repeat');
     }
+    for (const name of extras) cutout(name,art[name],360);
     cutout('acorn',art.acorn,300);
     cutout('sun', art.sun, 220); cutout('rays', art.rays, 300); cutout('moon', art.moon, 200); cutout('star', art.star, 60); cutout('drop', art.drop, 64);
     ink.kernel = paper('#f3e6bd', art.grain, .35);
@@ -252,7 +254,7 @@ LivingScene.world = function(canvas) {
       if (over && can.rot < -22) { wetting = true; S.wet = Math.min(1, S.wet + dt / 3); for (spill += dt * 95; spill > 1; spill--) bits.push({ k: 'water', x: m.x + (Math.random() - .5) * 20, y: m.y + (Math.random() - .5) * 10, vx: -34 + Math.random() * 26, vy: 40, end: -6 }); }
     } else if (can) can.trot = 0;
     if (wetting !== step.was) { pour(wetting); step.was = wetting; }
-    moveBits(dt); moveCam(dt); frame.step?.(dt);
+    S.walker?.step(dt); moveBits(dt); moveCam(dt); frame.step?.(dt);
   }
   const frame = {};
   const plant = LivingScene.plant({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded, draw, spr, ink, calm });
@@ -273,12 +275,18 @@ LivingScene.world = function(canvas) {
   async function start() {
     stop();
     await ready().then(live(run));
+    for (const key of Object.keys(S)) delete S[key];
     Object.assign(S, fresh());
     look(-26, 330, 400); size(); moveCam(0, true);
     observer.observe(canvas);
     last = performance.now(); raf = requestAnimationFrame(tick);
   }
-  return { start, stop, ready, photo, print, S, fresh, frame, cam, plant, ART, COLLAR, TAU, calm, part, clamp, mix, pop,
+  function adult(species = 'sunflower') {
+    const len = plant.height(1,species);
+    return {...fresh(),species,len,base:0,open:1,root:1,G:1,Gto:1,hole:0,sun:.5,sunTo:.5,
+      y:-len/2,span:len+266,time:0};
+  }
+  return { adult, start, stop, ready, photo, print, S, fresh, frame, cam, plant, ART, COLLAR, TAU, calm, part, clamp, mix, pop,
     tween, until, wait, live, note, rustle, crumb, look, moveCam, toWorld, toPic, sunAt, sunSize,
     get run() { return run; }, get clock() { return clock; }, get width() { return W; },
     get speed() { return speed; }, set speed(v) { speed = v; } };

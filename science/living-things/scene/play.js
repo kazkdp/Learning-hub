@@ -154,6 +154,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
   const slotX = s => Math.sign(s.x) * Math.min(Math.abs(s.x), w.width / 2 / cam.s - tagSize().w / 2 / cam.s - 10 / cam.s);
 
   function clear() {
+    pic.onpointerdown = pic.onpointermove = pic.onpointerup = pic.onpointercancel = null;
     canvas.onclick = null; quiet(); help = null; frame.layout = null; canvas.tabIndex = -1;
     document.querySelectorAll('.scene-hand,.flying-print').forEach(el => el.remove());
     pulling = hold = hint = null; SLOTS = {}; canvas.style.cursor = ''; clearTray();
@@ -258,7 +259,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     let prepared;
     active = true;
     ollie.run({
-      again, parts: 3,
+      again, parts: demo.parts || 3,
       set() {
         prepared = start().then(() => {
           room.classList.add('is-ollie');

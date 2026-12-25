@@ -51,8 +51,8 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
   /* ---------- the stem: a line of points from the collar to the tip ---------- */
   function stemLine() {
     const L = Math.max(.01, S.len), n = 44, ds = L / n, hl = Math.min(L, 74), pts = [];
-    const lean = part(S.G, .02, .3) * (S.night ? 0 : clamp(S.sun, 0, 1) - .5) * .2 + (calm ? 0 : Math.sin(clock * .9) * .012 * part(S.G, 0, .4)) + S.react.stem * Math.sin(clock * 8) * .09;
-    let x = 0, y = COLLAR;
+    const lean = (S.sway || 0) + part(S.G, .02, .3) * (S.night ? 0 : clamp(S.sun, 0, 1) - .5) * .2 + (calm ? 0 : Math.sin(clock * .9) * .012 * part(S.G, 0, .4)) + S.react.stem * Math.sin(clock * 8) * .09;
+    let x = 0, y = S.base ?? COLLAR;
     for (let i = 0; i <= n; i++) {
       const s = i * ds, a = lean * Math.pow(s / L, 1.6) + .035 * Math.sin(s / 62) * part(L, 60, 200) + S.hook * 2.75 * part(s, L - hl, L);
       pts.push({ x, y, a, s }); x += Math.sin(a) * ds; y -= Math.cos(a) * ds;
@@ -77,20 +77,48 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
   }
 
   /* ---------- the leaves: each pair starts at the tip, then the stem below it stretches ---------- */
-  function drawLeaves(line) {
-    const flap = S.react.leaf * Math.sin(clock * 9) * .2, breathe = (i, d) => calm ? 0 : Math.sin(clock * 1.1 + i * 1.7 + d) * .018;
-    species.pairs.forEach((p, i) => {
-      const t = clamp((S.G - p.g) / .3); if (t <= 0) return;
-      const place = COLLAR + height(S.G) * mix(1, p.r, part(S.G, p.g, p.g + .5)), size = p.w * pop(t) * .5 + p.w * part(t, 0, 1) * .5, open = part(t, .1, 1);
-      for (const d of [-1, 1]) {
-        const q = at(line, place - (d < 0 ? 11 : 0)), rot = mix(-1.2, [-.3, -.34, -.42][i], open) + breathe(i, d) + flap;
-        piece(i === 2 ? 'leafB' : 'leafA', q.x + d * 1.5, q.y, size, { ax: .012, ay: .8, sx: d, rot: d * rot + q.a });
+  function leavesOn(line) {
+    const leaves = [], base = S.base ?? COLLAR;
+    const flap = S.react.leaf * Math.sin(clock * 9) * .2, breathe = (i,d) => calm ? 0 : Math.sin(clock * 1.1 + i * 1.7 + d) * .018;
+    function pair(i, place, size, tilt, first = false) {
+      for (const d of [-1,1]) {
+        const s = place - (!first && d < 0 ? 11 : 0), q = at(line,s);
+        const name = first ? (d < 0 ? 'left':'right') : i === 2 ? 'leafB':'leafA';
+        const dip = S.dips?.[leaves.length]?.x || 0;
+        const rot = q.a + d * (tilt + breathe(i,d) + flap*(first ? .6:1) + dip);
+        const x = q.x + (first ? 0:d*1.5), y = q.y + (first ? 2:0);
+        const leaf = {s,x,y,size,name,opts:{ax:first?.02:.012,ay:first?.96:.8,sx:d,rot}};
+        if (S.base != null) {
+          // Trace the central vein in the cut-out's coordinates, then turn it about its hinge.
+          const rib = first ? [[0,0],[.19,-.33],[.42,-.51],[.72,-.6]]
+            : S.species === 'sunflower' ? [[0,0],[.03,-.24],[.15,-.44],[.36,-.43],[.58,-.31],[.77,-.14],[.94,.1]]
+            : [[0,0],[.12,-.27],[.29,-.39],[.52,-.46],[.73,-.48],[.94,-.54]];
+          const sprite = spr[S.species+'-'+name];
+          leaf.path = rib.map(([u,v]) => {
+            const a = size*u*d, b = size*v*sprite.h/sprite.w;
+            return {x:x+a*Math.cos(rot)-b*Math.sin(rot), y:y+a*Math.sin(rot)+b*Math.cos(rot)};
+          });
+          leaf.length = size*(first ? 1:1.35);
+        }
+        leaves.push(leaf);
       }
-    });
-    if (S.open > 0) {                                               // the two smooth first leaves
-      const q = at(line, S.G > .16 ? COLLAR + height(S.G) * mix(1, .11, part(S.G, .1, .5)) : S.len), size = mix(40, 70, S.open) * mix(1, .7, part(S.G, .5, .9));
-      for (const d of [-1, 1]) piece(d < 0 ? 'left' : 'right', q.x, q.y + 2, size, { ax: .02, ay: .96, sx: d, rot: q.a + d * (mix(-.95, .1, pop(S.open)) + breathe(5, d) + flap * .6) });
     }
+    species.pairs.forEach((p,i) => {
+      const t = clamp((S.G-p.g)/.3); if (t <= 0) return;
+      const place = base + height(S.G)*mix(1,p.r,part(S.G,p.g,p.g+.5));
+      pair(i,place,p.w*(pop(t)+part(t,0,1))*.5,mix(-1.2,[-.3,-.34,-.42][i],part(t,.1,1)));
+    });
+    if (S.open > 0) pair(5,S.G > .16 ? base + height(S.G)*mix(1,.11,part(S.G,.1,.5)):S.len,
+      mix(40,70,S.open)*mix(1,.7,part(S.G,.5,.9)),mix(-.95,.1,pop(S.open)),true);
+    return leaves;
+  }
+  function drawLeaves(line) {
+    for (const leaf of leavesOn(line)) piece(leaf.name,leaf.x,leaf.y,leaf.size,leaf.opts);
+  }
+  function geometry(state,time) {
+    S = state; clock = time; species = LivingScene.species[S.species];
+    const line = stemLine();
+    return {line,leaves:leavesOn(line)};
   }
 
   /* ---------- the flower: green covers, then yellow petals, fold out from the rim like paper ---------- */
@@ -144,9 +172,14 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
   function paint(context, state, time) {
     ctx = context; S = state; clock = time; species = LivingScene.species[S.species];
     const line = stemLine();
-    drawRoots();
+    ctx.save(); ctx.translate(0,(S.base ?? COLLAR)-COLLAR); drawRoots(); ctx.restore();
     if (S.len > 0 && S.fall <= 0) { drawStem(line); drawLeaves(line); drawSeed(line); } else { drawSeed(line); drawLeaves(line); drawStem(line); }
     drawFlower(line);
+    if (S.bug) {
+      const b = S.bug;
+      const p = b.air || (b.branch == null ? at(line,b.s) : S.walker.point(b));
+      LivingScene.drawLady(ctx,draw,b,p,b.size || 47);
+    }
   }
-  return { paint, height, tip: () => stemLine().pop() };
+  return { paint, height, geometry, at, tip: () => stemLine().pop() };
 };
