@@ -12,6 +12,9 @@ const { Garden, Board, Lessons, LessonPlayer } = runInNewContext(
   { Math, Object, Array });
 
 const seen = new Set();
+// Lessons before Year 4 were made with other rules for their signs, and Kas has played them. They stay as they are.
+const fromYear4 = new Set(readdirSync(file('.')).filter(f => /^ch-.*\.js$/.test(f))
+  .flatMap(f => [...read(f).matchAll(/id: '([\w-]+)', band: 'y[4-9]'/g)].map(m => m[1])));
 function art(name) {
   if (seen.has(name)) return 0;
   seen.add(name);
@@ -72,6 +75,9 @@ for (const [id, l] of Object.entries(Lessons.board)) {
       }
     }
     for (const s of Object.values(q.spots||{})) if(s.icon) add(s.icon);
+    // A sign with the picture of something in the tray gives the answer away, or can't be told apart from it.
+    if (q.kind==='sort' && fromYear4.has(id)) for (const s of Object.values(q.spots||{})) for (const icon of [s.icon].flat().filter(Boolean))
+      assert(!q.tray.includes(icon), q.id + ': ' + icon + ' is both a sign and in the tray');
     if (q.tap) assert(q.right in q.tap, q.id);
     else if(!q.open) {
       assert(q.tray.length <= 4, q.id + ': too much in the tray');

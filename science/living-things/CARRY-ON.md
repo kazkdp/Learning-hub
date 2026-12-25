@@ -16,19 +16,29 @@ For the next Claude thread. Written 25 Dec 2026. Read this, then `AGENTS.md`, th
 | 19-21 | Year 2 Plants | LIVE 25 Dec 2026 |
 | 22-24 | Year 2 Habitats | LIVE 25 Dec 2026 |
 | 25-29 | Year 2: food chains, hot and cold places, rainforest and ocean, what animals need, babies grow up | LIVE 25 Dec 2026 |
-| 30-33 | Year 3 Plants: water goes up, a leaf makes food, room to grow, pollen travels | Built by ChatGPT, checked and fixed 25 Dec on `claude/project-thread-dl3zg5`; goes live when Kas says publish |
+| 30-33 | Year 3 Plants: water goes up, a leaf makes food, room to grow, pollen travels | LIVE 25 Dec 2026 |
 | 34-37 | Year 3: seeds travel, the right food, bones inside, muscles pull | The same |
-| Years 4-6 | | Only the grand plan (six big ideas) in the plan doc. The new national curriculum is final in summer 2027; the draft moves pollination and food chains to Year 4 |
+| 38-41 | Year 4: with or without a backbone, count the legs, yes or no (keys), plants with no flowers | Scripted and registered 25 Dec 2026 on `claude/project-thread-wn0ai1`; prompt K1 |
+| 42-45 | Year 4: hunters and hunted, when one goes away, when a place changes, people can help | The same; prompt K2 |
+| Years 5-6 | | Only the grand plan (six big ideas) in the plan doc. The new national curriculum is final in summer 2027; the draft moves pollination and food chains to Year 4 |
 
-ChatGPT built Year 3 on `living-things-year-3`; the checked version is on `claude/project-thread-dl3zg5`.
+Year 3 is on `main`. ChatGPT builds Year 4 on `living-things-year-4`. The Year 4 stages must not go to `main` before the lessons exist.
 
-Prompts are in the project files: `/mnt/project-files/next-app/living-things/new-plan/` (J1 and J2 for Year 3, and the old ones).
+Prompts are in the project files: `/mnt/project-files/next-app/living-things/new-plan/` (K1 and K2 for Year 4, J1 and J2 for Year 3, and the old ones).
+
+## Planning the next year
+1. Read the plan doc's big ideas, the current curriculum for that year and the draft one (nationalcurriculum.uk/subjects/biology/by-keystage/year4 opens, and so on). The draft Year 4 has keys, food chains with producer, predator and prey, and changes in a habitat: all three are in lessons 38 to 45.
+2. Check what My Body and Living Earth already teach, and leave that there.
+3. Copy the shape of `SCRIPT-YEAR-4.md`. 15 questions a lesson. Run `check-script.mjs` on it while you write.
+4. Look at every old picture you name with `check-pictures.mjs <names>`; names mislead.
+5. Register the stages on a branch. If one lesson needs another chapter's lesson first, give it `after`, and play the route through in Node to see the order.
+6. Write two prompts like K1 and K2. Start from `main`.
 
 ## Register a stage before ChatGPT builds it
 ChatGPT may not touch `kit/`. Claude adds the stage to its `ch-*.js` and to `kit/curriculum.js` on a branch, and that branch only goes to main once the lessons exist.
 
 ## How Claude checks (cheap, all by script)
-`node science/living-things/check-play.mjs <id> <id>` plays Ollie's turn and all questions with a real mouse, compares every clue with the script, and makes two small sheets for each lesson. `check-pictures.mjs` finds white patches. `check-board.mjs` checks the script rules. Then look at the sheets once (section 8 of the guide has the questions to ask), and at the front page with everything done.
+`node science/living-things/check-play.mjs <id> <id>` plays Ollie's turn and all questions with a real mouse, compares every clue with the script, and makes two small sheets for each lesson. `check-pictures.mjs` finds white patches. `check-board.mjs` checks the lesson rules. `check-script.mjs` compares the words with the script. `check-garden.mjs` plays the front page and the end scenes with everything done. Then look at the sheets once (section 8 of the guide has the questions to ask), and at the front page with everything done.
 
 ## Faults to look for in ChatGPT's work (found in lessons 19 to 29)
 - White patches left inside a cut-out (between legs, in a bag's strap). Look at each new picture on a coloured background.

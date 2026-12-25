@@ -145,6 +145,16 @@ const Plants = (() => {
       { note: 'Seeds that ride on fur' },
       { note: 'Birds and water carry them too' }
     ]
+  }, {
+    id: 'no-flowers', band: 'y4', ref: '41', name: 'Plants with no flowers',
+    line: 'Turn the leaf over', skill: 'Plants without flowers',
+    branch: 'aet-comm', noJump: true, gateNeed: 9,
+    after: ['animals/yes-no-key'],
+    steps: [
+      { note: 'Ferns, moss and spores' },
+      { note: 'A pine has cones' },
+      { note: 'The key works for plants too' }
+    ]
   }];
   return { title: 'Plants', STAGES };
 })();

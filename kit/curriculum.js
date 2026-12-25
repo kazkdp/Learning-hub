@@ -211,6 +211,10 @@
     'DfE-Y1-S-Sense': { code: 'DfE-Y1-S-Sense', framework: 'DfE NC',  band: 'y1',     title: 'Animals including humans: say which part of the body is associated with each sense' },
     'DfE-Y4-S-Teeth': { code: 'DfE-Y4-S-Teeth', framework: 'DfE NC',  band: 'y4',     title: 'Animals including humans: identify the different types of teeth in humans and their simple functions' },
     'DfE-Y4-S-Digest': { code: 'DfE-Y4-S-Digest', framework: 'DfE NC', band: 'y4',     title: 'Animals including humans: describe the simple functions of the basic parts of the digestive system in humans' },
+    'DfE-Y4-S-Groups': { code: 'DfE-Y4-S-Groups', framework: 'DfE NC', band: 'y4', title: 'Living things and their habitats: recognise that living things can be grouped in a variety of ways' },
+    'DfE-Y4-S-Keys': { code: 'DfE-Y4-S-Keys', framework: 'DfE NC', band: 'y4', title: 'Living things and their habitats: explore and use classification keys to help group, identify and name a variety of living things in their local and wider environment' },
+    'DfE-Y4-S-Changes': { code: 'DfE-Y4-S-Changes', framework: 'DfE NC', band: 'y4', title: 'Living things and their habitats: recognise that environments can change and that this can sometimes pose dangers to living things' },
+    'DfE-Y4-S-Chains': { code: 'DfE-Y4-S-Chains', framework: 'DfE NC', band: 'y4', title: 'Animals including humans: construct and interpret a variety of food chains, identifying producers, predators and prey' },
     'KS3-S-Digest': { code: 'KS3-S-Digest', framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: the organs of the digestive system, their adaptations, and how it digests food (enzymes as biological catalysts)' },
     'KS3-S-Absorb': { code: 'KS3-S-Absorb', framework: 'DfE NC',      band: 'y8',     title: 'KS3 Biology: absorption of digested food into the blood, and the importance of bacteria in the human digestive system' },
     'DfE-Y3-S-Skel': { code: 'DfE-Y3-S-Skel', framework: 'DfE NC',  band: 'y3',     title: 'Animals including humans: identify that humans and some other animals have skeletons and muscles for support, protection and movement' },
@@ -332,7 +336,7 @@
       goal: 'Everyday observations & habitats through Working Scientifically to KS3 Science',
       chapters: [
         { activity: 'science/planets.html',  title: 'Solar System Explorer',    range: ['eyfs', 'y3'], live: true },
-        { activity: 'science/living-things.html', title: 'Living Things', range: ['eyfs', 'y3'], live: true },
+        { activity: 'science/living-things.html', title: 'Living Things', range: ['eyfs', 'y4'], live: true },
         { activity: 'science/habitats.html', title: 'Living Things & Habitats', range: ['eyfs', 'y4'], live: true },
         { activity: 'science/human-body/outside.html', title: 'My Body: the outside of my body', range: ['eyfs', 'y2'], live: true },
         { activity: 'science/human-body/teeth.html', title: 'My Body: my teeth', range: ['y1', 'y4'], live: true },
@@ -1407,7 +1411,7 @@
 
     'science/living-things.html': {
       title: 'Living Things', emoji: '🌱', section: 'Science', pathway: 'science', kind: 'program',
-      range: ['eyfs', 'y3'], ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm', 'aet-flex'],
+      range: ['eyfs', 'y4'], ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm', 'aet-flex'],
       summary: 'Grow a bean plant from a seed and meet the plants and animals that share its garden.',
       homeTip: 'Find a plant in a book. Point to a leaf and a flower.'
     },
@@ -1428,8 +1432,8 @@
     'science/living-things/plants.html': {
       title: 'Living Things: Plants', emoji: '🌱', section: 'Science', pathway: 'science', kind: 'ladder',
       stageSource: 'science/living-things/ch-plants.js', href: 'science/living-things.html?ch=plants',
-      appOf: 'science/living-things.html', range: ['y1', 'y3'], ukCode: 'DfE-Y1-S-Plants',
-      aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Name wild and garden plants, open the soil and a fruit, follow trees through a year, sort living things, then grow bulbs and seeds, find out what plants need, and see how water, leaves, flowers and seeds do their jobs.',
+      appOf: 'science/living-things.html', range: ['y1', 'y4'], ukCode: 'DfE-Y1-S-Plants',
+      aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Name wild and garden plants, open the soil and a fruit, follow trees through a year, sort living things, then grow bulbs and seeds, find out what plants need, see how water, leaves, flowers and seeds do their jobs, and meet plants that never flower.',
       stages: [
         { id: 'wild-flowers', name: 'Wild flowers nearby', skill: 'Naming wild flowers', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-comm', 'aet-learn'], homeTip: 'Spot a wild flower in a familiar photo.' },
         { id: 'garden-flowers', name: 'Flowers people grow', skill: 'Garden flowers', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look for a rose or a sunflower in a garden or a shop.' },
@@ -1446,14 +1450,15 @@
         { id: 'leaf-food', name: 'A leaf makes food', skill: 'How a leaf makes food', band: 'y3', ukCode: 'DfE-Y3-S-PlantJobs', aet: ['aet-comm', 'aet-learn'], homeTip: 'Hold a big leaf up to the light. Find the veins together.' },
         { id: 'room-grow', name: 'Room to grow', skill: 'What different plants need', band: 'y3', ukCode: 'DfE-Y3-S-PlantNeeds', aet: ['aet-flex', 'aet-learn'], homeTip: 'Sow some seeds close together and some far apart. Which grow bigger?' },
         { id: 'pollen-travels', name: 'Pollen travels', skill: 'Pollination and fruit', band: 'y3', ukCode: 'DfE-Y3-S-Flowers', aet: ['aet-learn', 'aet-comm'], homeTip: 'Look inside a flower together. Can you find yellow pollen?' },
-        { id: 'seeds-travel', name: 'Seeds travel', skill: 'How seeds spread', band: 'y3', ukCode: 'DfE-Y3-S-Flowers', aet: ['aet-flex', 'aet-learn'], homeTip: 'Blow a dandelion clock, or drop a sycamore seed and watch it spin.' }
+        { id: 'seeds-travel', name: 'Seeds travel', skill: 'How seeds spread', band: 'y3', ukCode: 'DfE-Y3-S-Flowers', aet: ['aet-flex', 'aet-learn'], homeTip: 'Blow a dandelion clock, or drop a sycamore seed and watch it spin.' },
+        { id: 'no-flowers', name: 'Plants with no flowers', skill: 'Plants without flowers', band: 'y4', ukCode: 'DfE-Y4-S-Groups', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look for moss on a wall, or turn a fern leaf over and find the brown dots.' }
       ]
     },
     'science/living-things/animals.html': {
       title: 'Living Things: Animals', emoji: '🌱', section: 'Science', pathway: 'science', kind: 'ladder',
       stageSource: 'science/living-things/ch-animals.js', href: 'science/living-things.html?ch=animals',
-      appOf: 'science/living-things.html', range: ['y1', 'y3'], ukCode: 'DfE-Y1-S-Animals',
-      aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Compare familiar animals by their bodies and food, look after them, and see how bones and muscles hold them up and move them.',
+      appOf: 'science/living-things.html', range: ['y1', 'y4'], ukCode: 'DfE-Y1-S-Animals',
+      aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Compare familiar animals by their bodies and food, look after them, see how bones and muscles hold them up and move them, and find their names with yes or no questions.',
       stages: [
         { id: 'fish-birds', name: 'Above and under the water', skill: 'Fish and birds', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Find a swimming bird in a book.' },
         { id: 'amphibians', name: 'A frog grows up', skill: 'Amphibians', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Match a tadpole to a frog in a book.' },
@@ -1466,21 +1471,28 @@
         { id: 'babies-grow', name: 'Babies grow up', skill: 'Young animals and adults', band: 'y2', ukCode: 'DfE-Y2-S-Grow', aet: ['aet-learn', 'aet-comm'], homeTip: 'Look at a photo of a young animal and its mother. The eggs we eat have no chick inside.' },
         { id: 'right-food', name: 'The right food', skill: 'What animals eat, and how much', band: 'y3', ukCode: 'DfE-Y3-S-Nutrition', aet: ['aet-learn', 'aet-comm'], homeTip: 'Measure out food for a pet, or put seeds out for the birds. Just talk about food here: nobody has to taste anything.' },
         { id: 'bones-inside', name: 'Bones inside', skill: 'Skeletons', band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-comm', 'aet-learn'], homeTip: 'Feel your own ribs and the bumps down your back together.' },
-        { id: 'muscles-move', name: 'Muscles pull', skill: 'How muscles move bones', band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn', 'aet-comm'], homeTip: 'Bend your arm and feel the muscle on top get short and fat.' }
+        { id: 'muscles-move', name: 'Muscles pull', skill: 'How muscles move bones', band: 'y3', ukCode: 'DfE-Y3-S-Skel', aet: ['aet-learn', 'aet-comm'], homeTip: 'Bend your arm and feel the muscle on top get short and fat.' },
+        { id: 'with-backbone', name: 'With or without a backbone', skill: 'Vertebrates and invertebrates', band: 'y4', ukCode: 'DfE-Y4-S-Groups', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look at animal pictures together. Which ones have a backbone, like you?' },
+        { id: 'count-legs', name: 'Count the legs', skill: 'Insects, spiders and others', band: 'y4', ukCode: 'DfE-Y4-S-Groups', aet: ['aet-comm', 'aet-learn'], homeTip: 'Find a ladybird or an ant, or a picture of one. Count its legs together.' },
+        { id: 'yes-no-key', name: 'Yes or no', skill: 'Classification keys', band: 'y4', ukCode: 'DfE-Y4-S-Keys', aet: ['aet-flex', 'aet-learn'], homeTip: 'Think of an animal. He asks yes or no questions until he knows its name. Then swap.' }
       ]
     },
     'science/living-things/habitats.html': {
       title: 'Living Things: Habitats', emoji: '🌱', section: 'Science', pathway: 'science', kind: 'ladder',
       stageSource: 'science/living-things/ch-habitats.js', href: 'science/living-things.html?ch=habitats',
-      appOf: 'science/living-things.html', range: ['y2', 'y2'], ukCode: 'DfE-Y2-S-Habitat',
-      aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Find out what was ever alive, what a home gives an animal, and who lives in the tiny homes of the garden.',
+      appOf: 'science/living-things.html', range: ['y2', 'y4'], ukCode: 'DfE-Y2-S-Habitat',
+      aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Find out what was ever alive, what a home gives an animal, who lives in the tiny homes of the garden, who eats whom, and what happens when a place changes.',
       stages: [
         { id: 'alive-dead', name: 'Alive, dead, never alive', skill: 'Living, dead and never alive', band: 'y2', ukCode: 'DfE-Y2-S-Living', aet: ['aet-flex', 'aet-learn'], homeTip: 'Pick up a fallen leaf and a stone outside. Which one was alive once?' },
         { id: 'home-fits', name: 'A home that fits', skill: 'Habitats', band: 'y2', ukCode: 'DfE-Y2-S-Habitat', aet: ['aet-comm', 'aet-learn'], homeTip: 'Lift a log or a stone with a grown-up. Is it damp underneath? Put it back gently.' },
         { id: 'tiny-homes', name: 'Tiny homes', skill: 'Microhabitats', band: 'y2', ukCode: 'DfE-Y2-S-Micro', aet: ['aet-flex', 'aet-learn'], homeTip: 'Look in a leaf pile together. Who lives there?' },
         { id: 'food-chains', name: 'Who eats what', skill: 'Food chains', band: 'y2', ukCode: 'DfE-Y2-S-Chain', aet: ['aet-flex', 'aet-learn'], homeTip: 'Find a bird in a book. What does it eat?' },
         { id: 'hot-cold', name: 'Hot and cold places', skill: 'Animals and plants that fit their place', band: 'y2', ukCode: 'DfE-Y2-S-Habitat', aet: ['aet-learn', 'aet-comm'], homeTip: 'Press a finger, then a flat hand, into sand. Which sinks more?' },
-        { id: 'wet-places', name: 'The rainforest and the ocean', skill: 'Animals and plants that fit their place', band: 'y2', ukCode: 'DfE-Y2-S-Habitat', aet: ['aet-flex', 'aet-learn'], homeTip: 'Look for rainforest and ocean animals in a book.' }
+        { id: 'wet-places', name: 'The rainforest and the ocean', skill: 'Animals and plants that fit their place', band: 'y2', ukCode: 'DfE-Y2-S-Habitat', aet: ['aet-flex', 'aet-learn'], homeTip: 'Look for rainforest and ocean animals in a book.' },
+        { id: 'hunters', name: 'Hunters and hunted', skill: 'Producers, predators and prey', band: 'y4', ukCode: 'DfE-Y4-S-Chains', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look at an owl and a mouse in a book. Which one has eyes that look forward?' },
+        { id: 'one-goes', name: 'When one goes away', skill: 'Changes in a food chain', band: 'y4', ukCode: 'DfE-Y4-S-Changes', aet: ['aet-flex', 'aet-learn'], homeTip: 'Look for greenfly and ladybirds on a plant. Which are there more of?' },
+        { id: 'place-changes', name: 'When a place changes', skill: 'How animals live with change', band: 'y4', ukCode: 'DfE-Y4-S-Changes', aet: ['aet-flex', 'aet-learn'], homeTip: 'Put seeds out for the birds in winter and see who comes.' },
+        { id: 'people-help', name: 'People can help', skill: 'How people change places', band: 'y4', ukCode: 'DfE-Y4-S-Changes', aet: ['aet-learn', 'aet-flex'], homeTip: 'Do one small thing for wildlife together, such as sowing a few flower seeds in a pot.' }
       ]
     },
     'science/habitats.html': {
@@ -3342,7 +3354,7 @@
   }
 
   var api = {
-    version: 62,
+    version: 63,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

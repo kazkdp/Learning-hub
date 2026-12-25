@@ -109,6 +109,33 @@ const Animals = (() => {
       { note: 'Wings and legs' },
       { note: 'A snail’s big foot' }
     ]
+  }, {
+    id: 'with-backbone', band: 'y4', ref: '38', name: 'With or without a backbone',
+    line: 'Look for the backbone', skill: 'Vertebrates and invertebrates',
+    branch: 'aet-comm', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Two big groups' },
+      { note: 'Five groups have a backbone' },
+      { note: 'The same animals, another question' }
+    ]
+  }, {
+    id: 'count-legs', band: 'y4', ref: '39', name: 'Count the legs',
+    line: 'Pull out the legs', skill: 'Insects, spiders and others',
+    branch: 'aet-comm', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Six legs or eight' },
+      { note: 'An insect has three parts' },
+      { note: 'Is a woodlouse an insect?' }
+    ]
+  }, {
+    id: 'yes-no-key', band: 'y4', ref: '40', name: 'Yes or no',
+    line: 'Follow the key to a name', skill: 'Classification keys',
+    branch: 'aet-flex', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Yes or no, then the name' },
+      { note: 'Follow the whole key' },
+      { note: 'Choose a good question' }
+    ]
   }];
   return { title: 'Animals', STAGES };
 })();

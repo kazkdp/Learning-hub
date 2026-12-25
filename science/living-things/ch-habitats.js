@@ -55,6 +55,43 @@ const Habitats = (() => {
       { note: 'A clownfish in its anemone' },
       { note: 'A turtle comes up to breathe' }
     ]
+  }, {
+    id: 'hunters', band: 'y4', ref: '42', name: 'Hunters and hunted',
+    line: 'Lift the pages one by one', skill: 'Producers, predators and prey',
+    branch: 'aet-comm', noJump: true, gateNeed: 9,
+    after: ['plants/no-flowers'],
+    steps: [
+      { note: 'A plant, a hunter and its prey' },
+      { note: 'Hunter and hunted' },
+      { note: 'The owl hunts at night' }
+    ]
+  }, {
+    id: 'one-goes', band: 'y4', ref: '43', name: 'When one goes away',
+    line: 'See what happens to the others', skill: 'Changes in a food chain',
+    branch: 'aet-flex', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'The ladybirds fly away' },
+      { note: 'The frog hops away' },
+      { note: 'More flowers, more bees' }
+    ]
+  }, {
+    id: 'place-changes', band: 'y4', ref: '44', name: 'When a place changes',
+    line: 'Turn the wheel to winter', skill: 'How animals live with change',
+    branch: 'aet-flex', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Fly away or sleep deeply' },
+      { note: 'The pond dries up' },
+      { note: 'The old tree falls' }
+    ]
+  }, {
+    id: 'people-help', band: 'y4', ref: '45', name: 'People can help',
+    line: 'Clean up the stream', skill: 'How people change places',
+    branch: 'aet-learn', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Litter and dirty water' },
+      { note: 'A gap, a hedge and a pond' },
+      { note: 'A nature reserve' }
+    ]
   }];
   return { title: 'Habitats', STAGES };
 })();
