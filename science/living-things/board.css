@@ -135,3 +135,26 @@ body[data-calm="true"] #actions.is-off img {animation:none}
 .is-bin[title="can't"] .sortSign img {filter:grayscale(1)}
 .is-bin[title="shade"] .sortSign img {background:radial-gradient(ellipse 49% 14% at 50% 86%,#46452d 60%,transparent 100%)}
 .is-bin[title="wind"] .sortSign img {transform:skewX(-29deg) rotate(13deg)}
+
+/* Printed overlays keep the original bee and blossom intact in tray and row. */
+img[src$="/pollenBee.webp"] {
+  background:url(art/reception/bee.webp) center / contain no-repeat;
+}
+img[src$="/beeVisit.webp"] {
+  background:url(art/reception/drink.webp) 83% 19% / 61% auto no-repeat,
+             url(art/plants/appleFlower.webp) 13% 86% / 67% auto no-repeat;
+}
+
+/* Leave just the hen and her two chicks when the full garden is on show. */
+.pieces:has([data-piece="ripe0"]):has([data-piece="secondChick"]) [data-piece="gardenButterfly"] {display:none}
+.pieces [data-piece="cutBloom"], .pieces [data-piece="littleJar"] {z-index:1}
+#room:has([data-piece="hazel"]) .thing img[src$="/grass.webp"] {
+  transform:skewX(-28deg) rotate(12deg) scale(.83);
+}
+#room:has([data-piece="hazel"]) .thing:has(img[src$="/grass.webp"])::after {
+  content:"";position:absolute;left:9%;top:26%;width:53%;height:12%;
+  border-block:3px solid #559aab;border-radius:50%;transform:rotate(-9deg);
+  pointer-events:none;
+}
+/* The two fruit stages share the same card size. */
+img[src$="/fruitlet.webp"]:not([data-piece="small"]):not([data-piece="fruitlet"]) {scale:.56}
