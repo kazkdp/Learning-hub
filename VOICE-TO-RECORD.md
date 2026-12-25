@@ -7,6 +7,7 @@ Changed or added something Ollie says? Write it here if the checker can't see it
 One line each: `- page: "The words exactly as the app says them."` Delete a line once it is recorded.
 
 - science/living-earth.html: all lines in `science/living-earth/{SCRIPT,SCRIPT-2,SCRIPT-3,SCRIPT-4,SCRIPT-5,SCRIPT-6,SCRIPT-SEASONS,SCRIPT-WORLDS,SCRIPT-MOVEMENT}.md`, including variants assembled in the same folder’s `.js` files (questions, scenes, games and feedback).
+- science/living-things.html: Ollie's lines, questions and clues for lessons 4 to 6 in `science/living-things/SCRIPT-RECEPTION.md`, once those lessons are live.
 
 ## Found by the checker
 
