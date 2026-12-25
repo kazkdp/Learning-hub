@@ -7,7 +7,15 @@ LivingScene.torch = (() => {
     g.save(); g.scale(2,2); g.translate(320,210);
     if (only) {
       const a=cast[0], x=a.x+a.size*(only==='tail'?-66:-83);
-      g.beginPath(); g.rect(-320,-210,320+x,420); g.clip();
+      g.beginPath();
+      if (only==='beak') {
+        // Follow the edge under the hen's bill, above the hanging wattle.
+        g.moveTo(a.x-101*a.size,a.y-193*a.size);
+        g.lineTo(x,a.y-193*a.size); g.lineTo(x,a.y-176*a.size);
+        g.lineTo(a.x-101*a.size,a.y-178*a.size); g.closePath();
+      }
+      else g.rect(-320,-210,320+x,420);
+      g.clip();
     }
     for (const a of cast) A.paint(g,draw,a);
     g.restore(); g.globalCompositeOperation='source-in'; g.fillStyle='#574150';
@@ -35,7 +43,7 @@ LivingScene.torch = (() => {
       glow.addColorStop(0,'#fffdeb'); glow.addColorStop(.93,'#fff0b8'); glow.addColorStop(1,'#ffe4a1');
       ctx.fillStyle=glow; ctx.fillRect(x-r,y-r,r*2,r*2);
       ctx.drawImage(frame.sharp,-320,-210,640,420); ctx.restore();
-      if (options.only) draw('bush',120,137,528,{ay:1});
+      if (options.only) draw('bush',options.only==='beak'?97:106,137,528,{ay:1});
       if (!light.fixed) draw('torch',x,y+87,57,{ay:.46});
       ctx.restore(); light.layout?.();
     }
@@ -58,8 +66,14 @@ LivingScene.torch = (() => {
     const grip=()=>w.toPic(light.x,light.y+87);
     const el=ui.mark('torch',grip,'walker'); el.dataset.torch='';
     const start=light.y;
-    const hint=ui.cue('drag',grip,()=>w.toPic(light.x,light.y-60),k=>light.y=start-38*k,[0,-75]);
-    light.layout=ui.layout;
+    const offset=[76,13];
+    const hint=ui.cue('drag',grip,()=>w.toPic(light.x,light.y-60),k=>light.y=start-38*k,offset);
+    light.layout=()=>{
+      // Keep the tag beside the handle, clear of the lens on both layouts.
+      if (grip().x>w.width-126) offset[0]=-76;
+      if (grip().x<126) offset[0]=76;
+      ui.layout();
+    };
     let hold,sequence=0,used=false;
     function focus(x,y) {
       light.x=clamp(x,-267,267); light.y=clamp(y,-148,86);
@@ -77,7 +91,11 @@ LivingScene.torch = (() => {
     pic.onpointermove=e=>{
       if (hold?.id!==e.pointerId) return;
       const dx=e.clientX-hold.x,dy=e.clientY-hold.y;
-      if (Math.hypot(dx,dy)>6) hold.moved=true;
+      if (!hold.moved && Math.hypot(dx,dy)>6) {
+        hold.moved=true;
+        // A drag that begins on a choice is looking, never a tap.
+        pic.setPointerCapture(e.pointerId);
+      }
       if (hold.moved) { c.stir(); focus(hold.u+dx/w.cam.s,hold.v+dy/w.cam.s); }
     };
     pic.onpointerup=e=>{

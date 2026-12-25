@@ -24,6 +24,7 @@ LivingScene.places = (() => {
     }
   }
   function meadow(ctx,draw,s,time,width,height) {
+    if (s.light?.lift===0) { s.front(ctx,draw,time,width,height); return; }
     garden(draw,s.pan);
     if (s.pool) draw('pool',s.poolX||0,s.poolY||106,s.pool,{sy:1.06});
     if (s.branch) draw('branch',100,-25,550,{ax:0,ay:.66});
