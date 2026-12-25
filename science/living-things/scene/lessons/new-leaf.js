@@ -72,7 +72,6 @@ LivingScene.lessons['new-leaf'] = (() => {
     });
   }
   async function labels({w,c,pic,add,match},q,result) {
-    const { S,frame,toPic } = w;
     set(w,{...shot(w,'root'),y:127,span:280});
     w.look(127,485,280); w.moveCam(0,true);
     const tags = { root:{x:-146,y:192,px:-12,py:160}, seed:{x:146,y:59,px:0,py:74} };

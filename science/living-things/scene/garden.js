@@ -44,7 +44,7 @@ LivingScene.garden = function(api) {
     w.rustle(600,.4); S.react.root = 1;
   }
   function sizes(n) {
-    return Math.min(124,(tray.clientWidth-54)/(innerWidth<=760?n:2),(tray.clientHeight-46)/(n>2?2:1));
+    return Math.min(124,(tray.clientWidth-54)/(innerWidth<=760?n:2),(tray.clientHeight-84)/(n>2?2:1));
   }
   function piece(name,species,size) {
     const item = c.thing(name,size,size,'',{});

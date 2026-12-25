@@ -170,8 +170,8 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
     }
     // Fold the two halves away about opposite edges, exposing the actual seeds.
     for (const side of [-1,1]) {
-      ctx.save(); ctx.translate(side*w/2,0); ctx.scale(Math.cos(open*2.35),1);
-      ctx.translate(-side*w/2,0);
+      ctx.save(); ctx.translate(side*w*.445,0); ctx.scale(Math.cos(open*2.35),1);
+      ctx.translate(-side*w*.445,0);
       ctx.beginPath(); ctx.rect(side<0?-w:0,-w,w,w*2); ctx.clip();
       piece('disc',0,0,w); ctx.restore();
     }
@@ -247,6 +247,11 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
     }
     ctx.save(); ctx.translate(0,(S.base ?? COLLAR)-COLLAR); drawRoots(); ctx.restore();
     if (S.len > 0 && S.fall <= 0) { drawStem(line); drawLeaves(line); drawSeed(line); } else { drawSeed(line); drawLeaves(line); drawStem(line); }
+    if (S.tab) {
+      const p = line.at(-1), length = (species.disc+20+78*S.reveal)*S.tab;
+      ctx.fillStyle = '#c89646'; ctx.fillRect(p.x-6,p.y,14,length);
+      ctx.fillStyle = '#ffdf87'; ctx.fillRect(p.x-7,p.y,12,length);
+    }
     drawFlower(line);
     if (S.bug) {
       const b = S.bug;

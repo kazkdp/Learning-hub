@@ -1,8 +1,9 @@
 // Plays lessons with a real mouse, the way a child does, and says in words what is wrong.
-//   node science/living-things/check-play.mjs water-up leaf-food        all questions and Ollie's turn
+//   node science/living-things/check-play.mjs leaf-flower apple-branch        all questions and Ollie's turn
 //   options: --questions or --ollie (only that part), --phone (390 x 844), --calm
 // Needs Playwright. Every question starts on a fresh page, so one can't disturb the next.
-// It also makes two small sheets for each lesson. Look at each once:
+// Scene lessons produce one movement sheet unless --no-film is set.
+// Older board lessons make two small sheets:
 //   <id>-questions.jpg  the picture after every right answer
 //   <id>-ollie.jpg      Ollie's turn and the arrivals, in order
 // Each question's picture is also saved full size (<question id>.jpg), to zoom in on one that looks wrong.
@@ -250,9 +251,6 @@ async function sceneLesson(id,probe,errors) {
     try { await fn(); }
     catch (e) {
       const line = await page.locator('#line').textContent();
-      const state = await page.evaluate(()=>[document.getElementById('feedback').textContent,
-        LivingThingsGame.scene.w.S.bug,window.sceneRecords]);
-      errors.push('State: '+JSON.stringify(state));
       errors.push('At “'+line+'” '+e.message.split('\n').slice(0,3).join(' '));
       await page.mouse.up();
     }
@@ -318,6 +316,52 @@ async function sceneLesson(id,probe,errors) {
     await page.locator('.label-slot').first().waitFor(); await wait(740);
     await hang(['leaf','stem','root','flower']);
   }
+  const stop = i=>'.cycle-stop[data-index="'+i+'"]';
+  async function revolution(direction,caption) {
+    const ring = page.locator('.cycle.is-turning');
+    await ring.waitFor(); await wait(800);
+    const b = await ring.boundingBox(), x = b.x+b.width/2, y = b.y+b.height/2;
+    const point = t=>page.mouse.move(x+b.width*.36*Math.cos(t),y+b.height*.36*Math.sin(t));
+    await point(0); await page.mouse.down();
+    for (let i=1;i<=36;i++) {
+      await point(direction*Math.PI*i/18);
+      if (i===12 && caption) await still(caption,scene);
+    }
+    await wait(220); await page.mouse.up();
+    await page.locator('.cycle[data-settled="seed"]').waitFor();
+  }
+  async function roundTurn() {
+    const width = (await page.locator(scene).boundingBox()).width;
+    for (let day=1;day<=2;day++) {
+      await page.waitForFunction(day=>LivingThingsGame.scene.w.S.day===day && document.querySelector('[data-pull="Sun"]'),day);
+      const sun = await centre(pull('Sun'));
+      await page.mouse.move(sun.x,sun.y); await page.mouse.down();
+      await page.mouse.move(sun.x+width*.48,sun.y,{steps:15});
+      await still(day===1?'1   Drying and curling':'2   Dropping and bending',scene);
+      await page.mouse.move(sun.x+width*.77,sun.y,{steps:9}); await page.mouse.up();
+    }
+    await page.locator(pull('tab')).waitFor(); await wait(750);
+    const tab = await centre('.paper-cue');
+    await page.mouse.move(tab.x,tab.y); await page.mouse.down();
+    const distance = await page.evaluate(()=>78*LivingThingsGame.scene.w.cam.s);
+    await page.mouse.move(tab.x,tab.y+distance*.47,{steps:7}); await still('3   Pulling the tab',scene);
+    await page.mouse.move(tab.x,tab.y+distance,{steps:8}); await page.mouse.up();
+    await still('4   New seeds',scene);
+    const beak = '[aria-label="bird"]';
+    await page.locator(beak).waitFor(); await speed(.68);
+    await put('seed',beak,true);
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.bird?.split>.25);
+    await still('5   Cracking the shell',scene);
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.bird?.swallow>.62);
+    await still('6   Eating the kernel',scene);
+    await speed(3);
+    await page.locator('[aria-label="Soil"]').waitFor(); await wait(410);
+    await put('seed','.scene-target',true); await water();
+    await revolution(-1,'7   Turning the wheel');
+    await revolution(1);
+    await still('8   Back to the seed',scene);
+    await press('#stripBtn');
+  }
   const list = await page.evaluate(id => {
     const lesson = LivingScene.lessons[id], list = lesson.questions;
     for (const review of [true,false]) for (let step=0;step<3;step++) {
@@ -341,46 +385,50 @@ async function sceneLesson(id,probe,errors) {
     if (flag('ollie')) return;
     await wait(750); await press('.turn-pad');
     await speed(3); await wait(1550);
-    if (id === 'leaf-flower') await ladyTurn();
-    else {
-    await put('seed','.scene-target',true);
-    async function snap(n) {
-      await page.locator('.scene-camera:enabled').waitFor();
-      if (n===2) { await speed(1); await still('1   Press the camera','#side'); }
-      await press('.scene-camera:enabled');
-      if (n===2) { await wait(430); await still('2   Into the album','#side'); await speed(3); }
-      await page.waitForFunction(n => document.querySelectorAll('#side .photo-slot canvas').length === n,n);
-    }
-    await snap(1); await water(); await snap(2);
-    for (const day of [1,2,3]) {
-      await page.waitForFunction(day => LivingThingsGame.scene.c.pulling && LivingThingsGame.scene.w.S.day === day,day);
-      const a = await page.evaluate(() => {
-        const {w,c} = LivingThingsGame.scene;
-        return {...c.inPage(w.sunAt(w.S.sun)),width:w.width};
-      });
-      await page.mouse.move(a.x,a.y); await page.mouse.down();
-      await page.mouse.move(a.x+.77*a.width,a.y,{steps:16}); await page.mouse.up();
-      if (day !== 2) await snap(day===1?3:4);
-    }
-    await page.locator(slot(0)).waitFor(); await wait(650);
-    await put('root',slot(0)); await wait(740);
-    if (await page.locator(slot(0)+' canvas').count()) errors.push('The root was accepted before the seed');
-    await still('3   Finding the first photo','#desk');
-    await ordered(['seed','root','leaves','flower']);
-    const thumb = page.locator('.flip-thumb:enabled'); await thumb.waitFor();
-    const box = await thumb.boundingBox(), y = box.y+box.height/2;
-    await page.mouse.move(box.x+8,y); await page.mouse.down();
-    for (const [f,caption] of [[.3,'4   Root'],[.65,'5   Leaves'],[1,'6   Open flower']]) {
-      await page.mouse.move(box.x+box.width*f,y,{steps:10});
-      await still(caption,'.paper-scene');
-    }
-    await page.mouse.up(); await press('#stripBtn');
-    }
+    // Dispatch on the first visible gesture, independently of the stage id.
+    await page.waitForFunction(()=>document.querySelector('[data-walk],[data-pull],[data-item]'));
+    const album = await page.locator(item('seed')).count();
+    if (await page.locator('[data-walk]').count()) await ladyTurn();
+    else if (await page.locator(pull('Sun')).count()) await roundTurn();
+    else if (album) {
+      await put('seed','.scene-target',true);
+      async function snap(n) {
+        await page.locator('.scene-camera:enabled').waitFor();
+        if (n===2) { await speed(1); await still('1   Press the camera','#side'); }
+        await press('.scene-camera:enabled');
+        if (n===2) { await wait(430); await still('2   Into the album','#side'); await speed(3); }
+        await page.waitForFunction(n => document.querySelectorAll('#side .photo-slot canvas').length === n,n);
+      }
+      await snap(1); await water(); await snap(2);
+      for (const day of [1,2,3]) {
+        await page.waitForFunction(day => LivingThingsGame.scene.c.pulling && LivingThingsGame.scene.w.S.day === day,day);
+        const a = await page.evaluate(() => {
+          const {w,c} = LivingThingsGame.scene;
+          return {...c.inPage(w.sunAt(w.S.sun)),width:w.width};
+        });
+        await page.mouse.move(a.x,a.y); await page.mouse.down();
+        await page.mouse.move(a.x+.77*a.width,a.y,{steps:16}); await page.mouse.up();
+        if (day !== 2) await snap(day===1?3:4);
+      }
+      await page.locator(slot(0)).waitFor(); await wait(650);
+      await put('root',slot(0)); await wait(740);
+      if (await page.locator(slot(0)+' canvas').count()) errors.push('The root was accepted before the seed');
+      await still('3   Finding the first photo','#desk');
+      await ordered(['seed','root','leaves','flower']);
+      const thumb = page.locator('.flip-thumb:enabled'); await thumb.waitFor();
+      const box = await thumb.boundingBox(), y = box.y+box.height/2;
+      await page.mouse.move(box.x+8,y); await page.mouse.down();
+      for (const [f,caption] of [[.3,'4   Root'],[.65,'5   Leaves'],[1,'6   Open flower']]) {
+        await page.mouse.move(box.x+box.width*f,y,{steps:10});
+        await still(caption,'.paper-scene');
+      }
+      await page.mouse.up(); await press('#stripBtn');
+    } else throw Error('The first gesture needs a mouse action in check-play');
     await page.waitForFunction(key => LivingThingsGame.question?.id === key,list[0].id);
 
     if (await page.evaluate(() => LivingThingsGame.job.turns !== 0)) errors.push('The unmarked turn counted towards the level');
     await wait(950);
-    if (id !== 'new-leaf') return;
+    if (!album) return;
     await put('root',tag('root'),true); await wait(620); await put('seed',tag('seed'));
     await page.waitForFunction(() => LivingThingsGame.job.turns === 1);
     await page.reload(); await page.waitForFunction(() => window.LivingThingsGame);
@@ -408,7 +456,26 @@ async function sceneLesson(id,probe,errors) {
           .catch(() => errors.push('Missing clue after '+name+' — '+tip));
         await wait(870);
       }
-      if (q.kind === 'visit' || q.kind === 'both') {
+      if (q.kind==='spin') {
+        const cycle = ['seed','leaves','flower','seeds'];
+        await page.locator('.cycle.is-turning').waitFor(); await wait(700);
+        await miss(wrong,null,stop(cycle.indexOf(wrong)));
+        await press(stop(cycle.indexOf(right)));
+      } else if (q.kind==='find') {
+        await miss(wrong); await press(item(right));
+        await press('.paper-cue');
+      } else if (q.kind==='gaps') {
+        await page.locator(item(wrong)).waitFor(); await wait(600);
+        await miss(wrong,stop(q.missing[0]));
+        for (const i of q.missing) {
+          const name = ['seed','leaves','flower','seeds'][i];
+          await put(name,stop(i),true);
+          await page.locator(stop(i)+' canvas').waitFor(); await wait(800);
+        }
+        if (q.day) { await press(item('flower')); await press('.paper-cue'); }
+      } else if (q.kind==='give') {
+        await miss(wrong,tag(right)); await put(right,tag(right),true); await wait(1150); await put(wrong,tag(wrong));
+      } else if (q.kind==='visit' || q.kind==='both') {
         const route = q.route || ['leaf','leaf'];
         const other = route[0]==='flower'?'stem':'flower';
         await miss(other,null,walk(other));
@@ -433,8 +500,10 @@ async function sceneLesson(id,probe,errors) {
         if (q.gap != null) { await miss(wrong,slot(q.gap)); await put(right,slot(q.gap),true); }
         else { await miss(wrong,slot(0)); await ordered(q.sequence); }
       } else {
+        if (q.kind==='plantAgain') await put('seed','.scene-target',true);
+        if (['plantAgain','nextSeed'].includes(q.kind)) { await page.locator(item(wrong)).waitFor(); await wait(540); }
         for (const name of q.choices.slice(1)) await miss(name);
-        if (q.id === 'grow-marigold-next') await speed(1);
+        if (q.id === 'grow-marigold-next' && !flag('no-film')) await speed(1);
         await press(item(right));
       }
       if (q.id === 'grow-marigold-next' && !flag('no-film')) {

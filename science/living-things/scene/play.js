@@ -414,7 +414,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
       el.disabled = missing != null && missing !== i;
       if (el.disabled) photo(el,shots[i],names[i]);
     });
-    const size = Math.min(134, (tray.clientWidth-60)/2, (tray.clientHeight-48)/(shuffled.length>2?2:1));
+    const size = Math.min(134, (tray.clientWidth-60)/2, (tray.clientHeight-(S.guided?90:48))/(shuffled.length>2?2:1));
     const pieces = shuffled.map(name => photoThing(name, shots[names.indexOf(name)],size));
     for (const t of pieces) {
       const a = origins?.[names.indexOf(t.name)] || centre(t.home);
@@ -424,7 +424,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     for (const t of pieces) t.locked = false;
     await match(pieces, slots, (t,el) => names[el.dataset.index] === t.name, line, {
       ...result, single:missing != null, get misses() { return result.misses; },
-      land(t,el) { el.append(t.el.firstChild); }
+      land(t,el) { el.append(t.el.querySelector('canvas')); }
     });
     await wait(.5);
     return desk;

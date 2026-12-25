@@ -64,10 +64,10 @@
 }
 
 /* The sunflower book's paper handle, attached to the moving cut-out. */
-.paper-cue.flip-tag {--tag:88px;width:var(--tag);height:35px;translate:-50% -50%;z-index:4;touch-action:none;cursor:grab;border:none;padding:0;pointer-events:auto}
+.paper-cue.flip-tag {--tag:88px;position:absolute;width:var(--tag);height:35px;translate:-50% -50%;z-index:4;touch-action:none;cursor:grab;border:none;padding:0;pointer-events:auto}
 .paper-cue i {rotate:var(--direction)}
 .paper-cue:focus-visible,.joint:focus-visible {outline:4px solid #285588}
-.joint {position:absolute;translate:-50% -50%;width:48px;height:48px;border:none;background:none;border-radius:50%;padding:0;touch-action:none;cursor:pointer}
+.joint:not(.paper-cue) {position:absolute;translate:-50% -50%;width:48px;height:48px;border:none;background:none;border-radius:50%;padding:0;touch-action:none;cursor:pointer}
 .paper-scene .walker {cursor:grab;touch-action:none}
 .paper-scene .walker:active {cursor:grabbing}
 .joint.repair {width:clamp(72px,13cqw,154px);height:clamp(68px,17cqh,110px);border:3px dashed #fff3ce;background:#ffe0a52b;border-radius:32% 40% 45% 49%}
@@ -92,3 +92,7 @@
 .cycle.is-turning:active {cursor:grabbing}
 .cycle.is-turning::after {content:'';position:absolute;top:-4%;left:45%;width:10%;height:9%;background:#dd762e;clip-path:polygon(0 0,100% 0,100% 42%,50% 100%,0 42%);pointer-events:none}
 .cycle-stop:focus-visible {outline:4px solid #245174}
+.seed-choice {display:flex;align-items:center;justify-content:center;height:84%;width:100%;pointer-events:none}
+.seed-choice img {max-width:90%;height:100%;object-fit:contain;filter:drop-shadow(2px 4px 3px #452c154d)}
+.seed-choice img:not(:only-child) {width:32%;rotate:14deg}
+.seed-choice img:nth-child(2) {rotate:-8deg;translate:0 -14%}
