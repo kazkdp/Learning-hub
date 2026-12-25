@@ -426,6 +426,7 @@ function Reception({
 
 
   function panel() {
+    $('eggTip').hidden = !animals || stageId(ladder.stage) !== 'right-food';
     if (here && blocked()) return open('');
     routePanel();
     $('lessonControls').hidden = !ladder;
