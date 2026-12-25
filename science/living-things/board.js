@@ -1,3 +1,4 @@
+// hatch: pull along a paper seam to open the two sides and reveal the young animal.
 // chain: linked order cards and removable links. popup: folding scenery. signs: illustrated sorting bins.
 // Board.places assigns a spoken name and a picture to each sorting place.
 const Lessons = { questions: {} };
@@ -788,7 +789,9 @@ Board.places = (items, names, land = Field.grow) => {
     return {scene,paint,tab:Book.handle('tab',...rail,{layers,travel:0,ms:down?1250:1990,paint})};
   };
   Board.signs=(items,labels)=>{
-    const icons={'starts it':'@oakLeaf',eats:'@openBeak',desert:'@dunes',Arctic:'@ice',
+    const icons={'needs it':'catFood','for fun':'@ball','eats food':'@openBeak','uses light':'sun',
+      'cat and child':'cat','only the cat':'cat','only the child':'child','looks like it':'cat',
+      'looks different':'tadpole',hen:'@hen',cat:'cat',frog:'frog','starts it':'@oakLeaf',eats:'@openBeak',desert:'@dunes',Arctic:'@ice',
       rainforest:'@wetLeaf',ocean:'@wave'};
     return Field.sort(items,labels,labels.map(k=>icons[k]),Field.grow);
   };
@@ -831,4 +834,45 @@ Board.landscape=(id,art,middle,front)=>{
     return card;
   }
   return {scene,closed,turn,windowAt,postcard,open:Book.open(closed,{page:up.tab})};
+};
+
+// Cut both sides from the same painting, so they meet exactly. The tab
+// traces the seam in little steps before the sides hinge apart.
+Board.hatch=(shell,inside,vertical=false)=>{
+  const {id,at,art}=shell,[x,y,w,h]=at;
+  const sides=[id+'A',id+'B'],line=id+'Crack';
+  const point=(a,b)=>vertical?[b,a]:[a,b];
+  const seam=[51,46,54,43,56,45,51,42,55,47,51].map((v,i)=>point(10*i,v));
+  const polygon=points=>'polygon('+points.map(([a,b])=>a+'% '+b+'%').join(',')+')';
+  const scene=[{...inside,style:{...inside.style,opacity:0}},...sides.map((key,i)=>{
+    const edge=i*100;
+    return Book.piece(key,at,art,{...shell.style,
+      clipPath:polygon([point(0,edge),...seam,point(100,edge)]),
+      transformOrigin:vertical?'50% 2%':'6% 50%'});
+  }),Book.piece(line,at,art,{opacity:0,filter:'brightness(.31)'})];
+  function paint(b,t){
+    const n=Math.min(10,Math.floor(t*16)),trace=seam.slice(0,n+1);
+    const u=Math.max(0,(t-.625)/.375),open=u*u*(3-2*u);
+    const still=Kit.sensory().calmVisuals;
+    const crack=b.world.get(line);
+    if(!crack)return;
+    const offset=([a,c])=>vertical?[a+1.8,c]:[a,c+1.8];
+    delete crack.dataset.sign;
+    crack.style.clipPath=polygon([...trace,...trace.reverse().map(offset)]);
+    crack.style.opacity=n?1-open:0;
+    const child=b.world.get(inside.id);
+    delete child.dataset.sign;child.style.opacity=Math.min(1,open*3);
+    sides.forEach((key,i)=>{
+      const part=b.world.get(key),sign=i?1:-1;
+      delete part.dataset.sign;
+      part.style.opacity=still?1-open:1;
+      if(still)return;
+      const push=Math.sin(Math.PI*4*t)*Math.min(1,t*4)*(1-open);
+      part.style.rotate=(vertical?-sign*33:i?9:-51)*open+'deg';
+      part.style.translate=vertical?sign*26*open+'% '+push+'%':
+        (i?12:-30)*open+'% '+(push+(i?22:-32)*open)+'%';
+    });
+  }
+  const ends=vertical?[[x,y-h*.44],[x,y+h*.44]]:[[x-w*.45,y],[x+w*.45,y]];
+  return {scene,tab:Book.handle('tab',...ends,{layers:sides,travel:0,ms:2520,paint})};
 };

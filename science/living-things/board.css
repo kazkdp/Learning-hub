@@ -105,3 +105,14 @@ body[data-calm="true"] #actions.is-off img {animation:none}
  #room[data-screen="board"] #actions:has(.pp-name) .thing{min-height:40px}
  #room[data-screen="board"] #actions:has(.thing:nth-child(3)) .pp-name{font-size:1rem!important;padding:.32em .48em}
 }
+
+/* Show both members of a pair beside the spoken sorting sign. */
+.is-bin:is([title="looks like it"],[title="looks different"],[title="cat and child"]) .sortSign::before {
+  content:"";
+  width:1.8em;
+  height:1.8em;
+  background:center bottom / contain no-repeat;
+}
+.is-bin[title="looks like it"] .sortSign::before {background-image:url(art/reception/kitten.webp);height:1.1em}
+.is-bin[title="looks different"] .sortSign::before {background-image:url(art/reception/frog.webp)}
+.is-bin[title="cat and child"] .sortSign::before {background-image:url(art/reception/child.webp)}
