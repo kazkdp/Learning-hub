@@ -1070,7 +1070,7 @@ Board.turnAway=id=>b=>{
         }
       });
     }
-    return {scene,paint,tab:Book.handle('tab',...rail,{layers:[],travel:0,paint,ms:pairs.length*670})};
+    return {scene,paint,tab:Book.handle('tab',...rail,{layers:[scene[0].id],travel:0,paint,ms:pairs.length*670})};
   }
 
   function key({question,yes,no}){
