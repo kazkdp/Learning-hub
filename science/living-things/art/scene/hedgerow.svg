@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="620" viewBox="0 0 1100 310">
+<defs><linearGradient id="leaf" x2=".18" y2="1"><stop stop-color="#a2c899"/><stop offset="1" stop-color="#609365"/></linearGradient></defs>
+<path fill="url(#leaf)" d="M0 65Q32 22 88 49C117 3 183 19 193 52Q220 48 244 77C283 45 322 65 341 89Q386 54 429 93Q458 84 485 110Q509 85 546 102Q582 58 622 95Q660 74 685 89Q729 51 774 64Q827 1 875 45Q905 29 934 60Q974 3 1032 42Q1071 22 1100 37V310H0Z"/>
+</svg>
