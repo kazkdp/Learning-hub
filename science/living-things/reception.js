@@ -207,7 +207,8 @@ function Reception({
       program.save({
         garden: Math.max(plants || animals ? 6 : n, program.program().garden || 0)
       });
-      if (plants && n === 8) await Keepsakes.finish(board,program.program(),8);
+      if (plants && stageId(n) === "seeds-travel") await Keepsakes.breeze(board,program.program());
+      else if (plants && n === 8) await Keepsakes.finish(board,program.program(),8);
       else if (!plants && !animals && n === 6) await Keepsakes.finish(board,program.program(),6);
       return end(n === chapters[here].STAGES.length, n);
     }

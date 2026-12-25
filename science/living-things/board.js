@@ -1,3 +1,4 @@
+// gust, see-inside (seeInside) and pull use the standard handle rail and paper hand.
 // pictureSigns(items, names) supplies spoken signs for travel, diets, anatomy and movement.
 // plantSigns(items, pair) uses the standard spoken sorting bins with pictorial plant signs.
 // hatch: pull along a paper seam to open the two sides and reveal the young animal.
@@ -474,6 +475,7 @@ const Board = (() => {
 
       async function wrong(id, tapped, place) {
         misses = q.misses = misses + 1;
+        q.reaction?.(api,id,place);
         guard.recordMiss(slot(id));
         guard.noteHint();
         q.save?.();
@@ -902,4 +904,82 @@ Board.pictureSigns=(items,labels)=>{
   const task=Board.signs(items,labels);
   labels.forEach((label,i)=>task.spots[i].icon=icons[label]);
   return task;
+};
+// Each traveller starts at its own release point. A tug can be stopped
+// anywhere, so the grass, flight and spin are all functions of the same tab.
+Board.gust = (grass,seeds,from=[125,70],to=[764,70]) => {
+  const paint=(b,t)=>{
+    for(const id of grass){
+      const el=b.world.get(id);
+      el.style.transformOrigin='bottom';
+      el.style.transform='skewX('+(-26*Math.min(1,4*t)*(1-.74*t**6))+'deg)';
+    }
+    seeds.forEach(([id,kind,dx,dy,delay=.16],i)=>{
+      const el=b.world.get(id),u=Math.max(0,(t-delay)/(1-delay)),arc=Math.sin(u*Math.PI);
+      const fall=kind==='drop',spin=kind==='spin';
+      const x=fall?0:dx*u*(2-u),y=fall?dy*u*u:dy*u-arc*(spin?38:130);
+      el.style.left=(+el.dataset.windX+x)/9+'%';
+      el.style.top=(+el.dataset.windY+y)/6+'%';
+      el.style.transformOrigin=spin?'17% 76%':'50% 45%';
+      el.style.rotate=(spin?u*1080:fall?0:arc*26*Math.sin(9*u+i))+'deg';
+    });
+  };
+  return Book.handle('gust',from,to,{ms:2700,layers:[...grass,...seeds.map(s=>s[0])],paint(b,t){
+    for(const [id] of seeds){
+      const el=b.world.get(id);
+      el.dataset.windX??=parseFloat(el.style.left)*9;
+      el.dataset.windY??=parseFloat(el.style.top)*6;
+    }
+    paint(b,t);
+  }});
+};
+
+// A window onto a second registered layer, with no change of scale.
+// The box is in board coordinates, the clip is local to the picture.
+Board.seeInside = (id,art,inside,at,frame=at,start=-frame[2]/2) => {
+  const [x,y,w,h]=at,[cx,cy,width,height]=frame;
+  const cut=X=>'inset('+[(cy-height/2-y+h/2)*100/h,(x+w/2-X-width/2)*100/w,
+    (y+h/2-cy-height/2)*100/h,(X-width/2-x+w/2)*100/w].map(v=>Math.max(0,v)+'%').join(' ')+')';
+  const windowAt=X=>[X,cy,width+16,height+16];
+  const inner=id+'Inside',edge=id+'Frame',p=Book.piece;
+  const scene=(X=cx)=>[p(id,at,art),p(inner,at,inside,{clipPath:cut(X)}),
+    p(edge,windowAt(X),'@viewFrame',{objectFit:'fill'})];
+  function paint(b,t){
+    const X=start+(cx-start)*t;
+    b.world.get(inner).style.clipPath=cut(X);
+    Garden.box(b.world.get(edge),windowAt(X));
+  }
+  const railY=Math.min(520,cy+height/2+25);
+  const tab=Book.handle('see-inside',[97,railY],[Math.min(793,cx+width*.36),railY],
+    {layers:[inner,edge],paint,ms:2300});
+  return {scene:scene(),closed:scene(start),tab,paint};
+};
+
+// Rigid segments rotate about a common pin. The flexor spans two
+// attachments. The extensor runs over the outside of the joint.
+Board.pull = ({pivot:[x,y],length:r,lower,flex,extend,angle=88,from,to}) => {
+  function paint(b,t){
+    const a=angle*t*Math.PI/180;
+    for(const id of lower){
+      const el=b.world.get(id);
+      el.style.transformOrigin='50% 0%';
+      el.style.rotate=angle*t+'deg';
+    }
+    function fibre(id,x1,y1,x2,y2,thick){
+      const el=b.world.get(id),dx=x2-x1,dy=y2-y1;
+      Garden.box(el,[(x1+x2)/2,(y1+y2)/2,thick,Math.hypot(dx,dy)]);
+      el.style.rotate=Math.atan2(-dx,dy)+'rad';
+    }
+    const arm=.71*r,offset=r*.2;
+    fibre(flex,x-offset,y-arm,x-arm*Math.sin(a)-offset*Math.cos(a),
+      y+arm*Math.cos(a)-offset*Math.sin(a),r*(.18+.17*t));
+    fibre(extend,x+offset,y-r*(.58+.27*t),x+offset,y+.06*r,r*(.3-.15*t));
+  }
+  return {paint,tab:Book.handle('pull',from,to,{layers:[...lower,flex,extend],paint,ms:1640})};
+};
+
+// A brief refusal leaves the animal in place for the next choice.
+Board.turnAway=id=>b=>{
+  const animal=b.world.get(id);
+  Garden.motion(animal,[{scale:'1 1'},{scale:'-.85 1'},{scale:'-1 1'},{scale:'1 1'}],1120);
 };

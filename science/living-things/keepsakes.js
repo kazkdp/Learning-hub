@@ -194,3 +194,18 @@ function animalKeepsakes(world){
   if(!window.LivingThingsGame||!world)return;
   for(const id of finishedCovers('animals',Animals.STAGES))Lessons.board[id].cover(world);
 }
+
+Keepsakes.breeze=async (b,data)=>{
+  b.stop();
+  const w=b.world;
+  w.clear();await w.look('garden','garden');
+  Keepsakes.draw(w,8,data,true);
+  const grass=['wild0','wild1','wild3'].filter(id=>w.get(id));
+  const seeds=[0,1,2].map(i=>{
+    const id='landing'+i;
+    w.piece(id,[155+i*18,332-i*20,35,39],'@parachute');
+    return [id,'float',191+i*108,64+i*17,.1+i*.12];
+  });
+  const tab=Board.gust(grass,seeds);
+  await Moves.returnHome(b,t=>tab.paint(b,1-t),3650);
+};
