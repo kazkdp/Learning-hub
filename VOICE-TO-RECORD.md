@@ -12,4 +12,4 @@ One line each: `- page: "The words exactly as the app says them."` Delete a line
 
 Written by `tools/check-voice.mjs`: don't edit below this line.
 
-Nothing to record.
+- science/living-things.html: "Every animal needs *food* and a *home*."

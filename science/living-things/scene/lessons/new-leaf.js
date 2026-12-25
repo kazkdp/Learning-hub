@@ -22,9 +22,11 @@ LivingScene.lessons['new-leaf'] = (() => {
       await s.wait(700); await s.go(can.el,{low:.5}); s.hold(true);
       tell('I pour some *water*.');
       await s.go(aim,{ms:1200, move:carry(can)});
+      // Hold it exactly over the seed: on a phone the hand alone can rest too low to pour.
+      can.held = false; can.away = () => c.inPage(c.canAim());
       can.pouring = true;
       await w.until(() => w.S.wet >= 1);
-      s.hold(false); can.held = can.pouring = false;
+      s.hold(false); can.pouring = false; can.away = null;
       s.bead(); aim.remove(); w.frame.layout = null; await s.wait(600);
       c.clearTray();
       await Promise.all([tell('My seed opens, and a *root* grows down.'), (async () => {
@@ -279,5 +281,5 @@ LivingScene.lessons['new-leaf'] = (() => {
   go(1,'day-first',pick,first,last,['root','flower'],{from:'seed',parts:true,day:true});
   const bean = ['seed','root','leaves','bud'];
   go(1,'day-bean',photos,'Put four pictures in *order*.',start,bean,{day:true,species:'bean',sequence:bean});
-  return { title:'Grow a sunflower', show, turn, questions };
+  return { title:'Grow a sunflower', cover:w => shot(w,'flower'), show, turn, questions };
 })();

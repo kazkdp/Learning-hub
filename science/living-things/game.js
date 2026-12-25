@@ -12,5 +12,6 @@
   const adults = $('adults'), stage = $('stage');
   const strip = Feel.strip({ text: 'feedback' });
   const guard = Guard.create({ onCalmReset: g => Guard.showCalmBanner(g.message) });
+  Kit.loadVoicePack?.('living-things/audio');   // Ollie's recordings (VOICE.md); the device's voice says the rest
   Reception({route,program,here,open,chapters,asked,stage,strip,guard,adults});
 })();

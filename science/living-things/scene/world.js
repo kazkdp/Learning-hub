@@ -3,7 +3,7 @@ const LivingScene = { lessons: {} };
 LivingScene.world = function(canvas) {
   let ctx = canvas.getContext('2d');
   const ART = Object.fromEntries('sun rays moon star drop can grain'.split(' ')
-    .map(n => [n, 'living-things/example/pictures/' + n + '.webp']));
+    .map(n => [n, 'living-things/art/scene/' + n + '.webp']));
   ART.acorn = 'living-things/art/plants/acorn.webp';
   const parts = 'seed caseL caseR left right stem leafA leafB sepal petal disc seeded'.split(' ');
   for (const name of ['sky', 'near', 'far', 'soil', 'album', 'book',
@@ -269,16 +269,16 @@ LivingScene.world = function(canvas) {
     observer.disconnect(); cancelAnimationFrame(raf);
     if (pourGain) pour(false);
   }
+  const ready = () => loaded ||= load().then(() => { prepare(); ink.sky = ctx.createPattern(art.grain, 'repeat'); });
   async function start() {
     stop();
-    loaded ||= load().then(() => { prepare(); ink.sky = ctx.createPattern(art.grain, 'repeat'); });
-    await loaded.then(live(run));
+    await ready().then(live(run));
     Object.assign(S, fresh());
     look(-26, 330, 400); size(); moveCam(0, true);
     observer.observe(canvas);
     last = performance.now(); raf = requestAnimationFrame(tick);
   }
-  return { start, stop, photo, print, S, fresh, frame, cam, plant, ART, COLLAR, TAU, calm, part, clamp, mix, pop,
+  return { start, stop, ready, photo, print, S, fresh, frame, cam, plant, ART, COLLAR, TAU, calm, part, clamp, mix, pop,
     tween, until, wait, live, note, rustle, crumb, look, moveCam, toWorld, toPic, sunAt, sunSize,
     get run() { return run; }, get clock() { return clock; }, get width() { return W; },
     get speed() { return speed; }, set speed(v) { speed = v; } };

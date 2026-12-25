@@ -1421,7 +1421,7 @@
       appOf: 'science/living-things.html', range: ['eyfs', 'eyfs'], ukCode: 'EYFS-S-Nature',
       aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Plant a seed, watch it grow into a bean plant, meet the garden animals and visit a pond and the shore.',
       stages: [
-        { id: 'new-leaf', name: 'A seed grows', skill: 'How a seed grows', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'], homeTip: 'Plant a bean in a clear jar together and look at it every few days.' },
+        { id: 'new-leaf', name: 'Grow a sunflower', skill: 'How a seed grows into a plant', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'], homeTip: 'Plant a bean in a clear jar together. Take a photo every few days, then put the photos in order.' },
         { id: 'leaf-flower', name: 'Leaves, then a flower', skill: 'Recognising plant parts', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-learn', 'aet-comm'], homeTip: 'Look at a plant together. Point to a leaf and a flower or draw one detail.' },
         { id: 'apple-branch', name: 'From flower to seed', skill: 'Flowers, fruit and seeds', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-flex', 'aet-learn'], homeTip: 'Look inside a bean pod and a cut apple together. Can you find the seeds in both?' },
         { id: 'garden-animals', name: 'Who lives here?', skill: 'Recognising animals', band: 'eyfs', ukCode: 'EYFS-S-Nature', aet: ['aet-comm', 'aet-learn'], homeTip: 'Lift a stone or a big leaf outside and look who lives there. Put it back gently.' },
@@ -3354,7 +3354,7 @@
   }
 
   var api = {
-    version: 63,
+    version: 64,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

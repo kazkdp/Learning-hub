@@ -124,6 +124,7 @@ function Reception({
     const first = !animals && !plants && ladder.stage === 1;
     await world.look('garden', 'garden', 0);
     if (phase !== 'cover') return;
+    if (paperLesson(ladder.stage)) return scene.cover(stage.querySelector('.window'), paperLesson(ladder.stage));
     const n = Math.max(first && state.seen.includes(1) ? 1 : 0, program.program().garden || 0, plants || animals ? 6 : ladder.stage-1);
     Keepsakes.draw(world,n,program.program());
   }
@@ -191,7 +192,8 @@ function Reception({
     });
     if(closing)return;
     const progress = Math.max(program.program().garden || 0, completed || ladder.stage-1);
-    world.look('garden','garden',0).then(()=>phase==='cover' && Keepsakes.draw(world,progress,program.program()));
+    if (paperLesson(ladder.stage)) cover();
+    else world.look('garden','garden',0).then(()=>phase==='cover' && Keepsakes.draw(world,progress,program.program()));
   }
   async function next(first = false) {
     if (blocked()) return open('');

@@ -2,13 +2,13 @@
 const FirstLook = (() => {
   'use strict';
   const STAGES = [{
-    id: 'new-leaf', band: 'eyfs', name: 'A seed grows',
-    line: 'Plant a seed and see what grows.', skill: 'How a seed grows',
+    id: 'new-leaf', band: 'eyfs', name: 'Grow a sunflower',
+    line: 'Plant a seed and see what grows.', skill: 'How a seed grows into a plant',
     branch: 'aet-learn', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Plant a seed, water it, and name the root and shoot' },
-      { note: 'Say what comes next and what a seed needs' },
-      { note: 'Put the changes in order, and grow a different seed' }
+      { note: 'Plant a seed, water it, and name the seed and the root' },
+      { note: 'Say what comes next, and what came before' },
+      { note: 'Do it again with a marigold' }
     ]
   }, {
     id: 'leaf-flower', band: 'eyfs', name: 'Leaves, then a flower',

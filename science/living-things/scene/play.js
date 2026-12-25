@@ -71,7 +71,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
     }
   }
 
-  const write = text => { ask.innerHTML = text.replace(/\*([^*]+)\*/g, '<em>$1</em>'); };
+  const write = text => { ask.innerHTML = text.replace(/\*([^*]+)\*([.,?!]*)/g, '<span class="keyWord"><em>$1</em>$2</span>'); };
   const say = text => {
     if (!text) return Promise.resolve();
     text = text.replaceAll('*', '');
@@ -229,7 +229,19 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     pic.querySelectorAll(':scope > :not(canvas,.sun-spot)').forEach(el => el.remove());
     room.classList.remove('is-ollie');
   }
+  // The front page shows the lesson he is about to do, printed by the same code.
+  let front;
+  async function cover(host, lesson) {
+    front?.remove();
+    const print = front = add(host, 'scene-cover', 'canvas');
+    await w.ready();
+    if (print !== front) return;
+    const scale = Math.min(2, devicePixelRatio || 1);
+    print.width = host.clientWidth * scale; print.height = host.clientHeight * scale;
+    w.print(print, lesson.cover(w));
+  }
   function stop() {
+    front?.remove(); front = null;
     if (!active) return;
     active = false; ollie.stop(); w.stop(); reset(); helper(null);
     pic.remove(); room.classList.remove('in-scene');
@@ -482,7 +494,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
       arm();
     }).then(live(w.run));
   }
-  const api = { question, choose, w, c, pic, tray, add, camera, order, book, match, photoThing, photo, show, stop,
+  const api = { cover, question, choose, w, c, pic, tray, add, camera, order, book, match, photoThing, photo, show, stop,
     get world() { return w; }, get ollie() { return ollie.on; },
     set speed(value) { ollie.speed = w.speed = value; } };
   return api;

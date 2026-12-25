@@ -38,7 +38,7 @@ Take the example apart into parts that every lesson can use, in `scene/`. Don't 
 | `scene/world.js` | Paper, layers, cut-outs, camera, soil, water, sky, small moving bits, sounds, time |
 | `scene/plant.js` | One plant from a list: its parts, joints, height and colours. A sunflower, a marigold and a poppy are three lists, not three programs |
 | `scene/play.js` | Things to pick up, words on threads, photos and cards in a row, clues, the quiet reminder, dragging, tapping and the keyboard |
-| `scene/lessons/<stage id>.js` | One lesson: Ollie's part, his go, the practice and the "Another day" goes |
+| `scene/lessons/<stage id>.js` | One lesson: its front picture (`cover`), Ollie's part, his go, the practice and the "Another day" goes. `new-leaf.js` is the finished model |
 
 **The app around it stays.** Stars, saving, levels, Ollie's curtain and the grown-ups' panel already work in `reception.js`. It only asks the board for three things, so give `scene/play.js` the same three and let `reception.js` choose by lesson:
 
@@ -87,7 +87,7 @@ Copy the save and wrong-answer behaviour from `board.js`, not its look. The "Ano
 1. Extend `check-play.mjs` so it can also play the new lessons: every go once, right and wrong, with a real mouse, saying in words what is broken. Don't write another tool.
 2. For each movement that is new, film it once: about 8 small stills on one sheet. Look at it once with section 1 beside you.
 3. `node tools/check-game.mjs science/living-things.html` and `node tools/check-all.mjs`, before each push.
-4. Phone size and calm mode: once, after lesson 6.
+4. Ollie's part once at phone size (`check-play.mjs <id> --ollie --phone --no-film`): in lesson 1 it got stuck there. The rest at phone size and calm mode: once, after lesson 6.
 
 **Not needed, so don't:** film a movement you took from the example, test every screen size for each lesson, look at a picture again when nothing changed, replay the old lessons, or add anything that isn't in the script.
 
