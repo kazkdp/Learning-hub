@@ -64,6 +64,24 @@ const Animals = (() => {
       { note: 'Herbivore, carnivore or omnivore' },
       { note: 'Meet the badger' }
     ]
+  }, {
+    id: 'animal-needs', band: 'y2', ref: '28', name: 'What animals need',
+    line: 'Look after the cat', skill: 'What animals need to live',
+    branch: 'aet-comm', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Food, water and air for the cat' },
+      { note: 'What other animals need' },
+      { note: 'What people need' }
+    ]
+  }, {
+    id: 'babies-grow', band: 'y2', ref: '29', name: 'Babies grow up',
+    line: 'Open the egg', skill: 'Young animals and adults',
+    branch: 'aet-learn', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Egg, chick, hen' },
+      { note: 'A chrysalis on a stem' },
+      { note: 'Out comes a butterfly' }
+    ]
   }];
   return { title: 'Animals', STAGES };
 })();

@@ -28,6 +28,33 @@ const Habitats = (() => {
       { note: 'Each one in its tiny home' },
       { note: 'A crack in the wall' }
     ]
+  }, {
+    id: 'food-chains', band: 'y2', ref: '25', name: 'Who eats what',
+    line: 'Make a paper food chain', skill: 'Food chains',
+    branch: 'aet-flex', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Leaf, caterpillar, blue tit' },
+      { note: 'A second food chain' },
+      { note: 'A longer one in the pond' }
+    ]
+  }, {
+    id: 'hot-cold', band: 'y2', ref: '26', name: 'Hot and cold places',
+    line: 'Pull the page up', skill: 'Animals and plants that fit their place',
+    branch: 'aet-learn', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'A camel in the desert' },
+      { note: 'A polar bear in the Arctic' },
+      { note: 'A cactus keeps water inside' }
+    ]
+  }, {
+    id: 'wet-places', band: 'y2', ref: '27', name: 'The rainforest and the ocean',
+    line: 'Hang up the sloth', skill: 'Animals and plants that fit their place',
+    branch: 'aet-flex', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'A sloth in the rainforest' },
+      { note: 'A clownfish in its anemone' },
+      { note: 'A turtle comes up to breathe' }
+    ]
   }];
   return { title: 'Habitats', STAGES };
 })();

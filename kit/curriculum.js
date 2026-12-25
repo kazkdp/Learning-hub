@@ -230,6 +230,7 @@
     'DfE-Y2-S-PlantNeeds': { code: 'DfE-Y2-S-PlantNeeds', framework: 'DfE NC', band: 'y2', title: 'Plants: find out and describe how plants need water, light and a suitable temperature to grow and stay healthy' },
     'DfE-Y2-S-Habitat': { code: 'DfE-Y2-S-Habitat', framework: 'DfE NC', band: 'y2', title: 'Living things and their habitats: most living things live in habitats to which they are suited; how habitats provide for the basic needs of animals and plants' },
     'DfE-Y2-S-Micro': { code: 'DfE-Y2-S-Micro', framework: 'DfE NC', band: 'y2', title: 'Living things and their habitats: identify and name a variety of plants and animals in their habitats, including microhabitats' },
+    'DfE-Y2-S-Chain': { code: 'DfE-Y2-S-Chain', framework: 'DfE NC', band: 'y2', title: 'Living things and their habitats: describe how animals obtain their food from plants and other animals, using the idea of a simple food chain, and identify and name different sources of food' },
     'DfE-Y2-S-Grow': { code: 'DfE-Y2-S-Grow', framework: 'DfE NC',   band: 'y2',     title: 'Animals including humans: notice that animals, including humans, have offspring which grow into adults' },
     'DfE-Y5-M-Coin':{ code: 'DfE-Y5-M-Coin',framework: 'DfE NC',   band: 'y5',     title: 'Use all four operations to solve problems involving money' },
     'DfE-Y6-M-Coin':{ code: 'DfE-Y6-M-Coin',framework: 'DfE NC',   band: 'y6',     title: 'Solve problems involving the calculation of percentages, and compare prices' },
@@ -1441,7 +1442,7 @@
     'science/living-things/animals.html': {
       title: 'Living Things: Animals', emoji: '🌱', section: 'Science', pathway: 'science', kind: 'ladder',
       stageSource: 'science/living-things/ch-animals.js', href: 'science/living-things.html?ch=animals',
-      appOf: 'science/living-things.html', range: ['y1', 'y1'], ukCode: 'DfE-Y1-S-Animals',
+      appOf: 'science/living-things.html', range: ['y1', 'y2'], ukCode: 'DfE-Y1-S-Animals',
       aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Use body features and food records to compare familiar animals.',
       stages: [
         { id: 'fish-birds', name: 'Above and under the water', skill: 'Fish and birds', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Find a swimming bird in a book.' },
@@ -1450,7 +1451,9 @@
         { id: 'mammals', name: 'Fur and milk', skill: 'Mammals', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Name a pet with fur.' },
         { id: 'animal-parts', name: 'What is it covered in?', skill: 'Animal body comparison', band: 'y1', ukCode: 'DfE-Y1-S-AnimalParts', aet: ['aet-flex', 'aet-learn'], homeTip: 'Look at two animals in a book. Find one part that is the same.' },
         { id: 'two-diets', name: 'Plant eaters and meat eaters', skill: 'Herbivores and carnivores', band: 'y1', ukCode: 'DfE-Y1-S-Diets', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look at a pet or a bird. What does it eat?' },
-        { id: 'mixed-diet', name: 'Eating both', skill: 'Omnivores', band: 'y1', ukCode: 'DfE-Y1-S-Diets', aet: ['aet-flex', 'aet-learn'], homeTip: 'Watch a bird in the garden. Does it eat worms, berries or seeds?' }
+        { id: 'mixed-diet', name: 'Eating both', skill: 'Omnivores', band: 'y1', ukCode: 'DfE-Y1-S-Diets', aet: ['aet-flex', 'aet-learn'], homeTip: 'Watch a bird in the garden. Does it eat worms, berries or seeds?' },
+        { id: 'animal-needs', name: 'What animals need', skill: 'What animals need to live', band: 'y2', ukCode: 'DfE-Y2-S-Needs', aet: ['aet-comm', 'aet-learn'], homeTip: 'Put out a dish of water for the birds together.' },
+        { id: 'babies-grow', name: 'Babies grow up', skill: 'Young animals and adults', band: 'y2', ukCode: 'DfE-Y2-S-Grow', aet: ['aet-learn', 'aet-comm'], homeTip: 'Look at a photo of a young animal and its mother. The eggs we eat have no chick inside.' }
       ]
     },
     'science/living-things/habitats.html': {
@@ -1461,7 +1464,10 @@
       stages: [
         { id: 'alive-dead', name: 'Alive, dead, never alive', skill: 'Living, dead and never alive', band: 'y2', ukCode: 'DfE-Y2-S-Living', aet: ['aet-flex', 'aet-learn'], homeTip: 'Pick up a fallen leaf and a stone outside. Which one was alive once?' },
         { id: 'home-fits', name: 'A home that fits', skill: 'Habitats', band: 'y2', ukCode: 'DfE-Y2-S-Habitat', aet: ['aet-comm', 'aet-learn'], homeTip: 'Lift a log or a stone with a grown-up. Is it damp underneath? Put it back gently.' },
-        { id: 'tiny-homes', name: 'Tiny homes', skill: 'Microhabitats', band: 'y2', ukCode: 'DfE-Y2-S-Micro', aet: ['aet-flex', 'aet-learn'], homeTip: 'Look in a leaf pile together. Who lives there?' }
+        { id: 'tiny-homes', name: 'Tiny homes', skill: 'Microhabitats', band: 'y2', ukCode: 'DfE-Y2-S-Micro', aet: ['aet-flex', 'aet-learn'], homeTip: 'Look in a leaf pile together. Who lives there?' },
+        { id: 'food-chains', name: 'Who eats what', skill: 'Food chains', band: 'y2', ukCode: 'DfE-Y2-S-Chain', aet: ['aet-flex', 'aet-learn'], homeTip: 'Find a bird in a book. What does it eat?' },
+        { id: 'hot-cold', name: 'Hot and cold places', skill: 'Animals and plants that fit their place', band: 'y2', ukCode: 'DfE-Y2-S-Habitat', aet: ['aet-learn', 'aet-comm'], homeTip: 'Press a finger, then a flat hand, into sand. Which sinks more?' },
+        { id: 'wet-places', name: 'The rainforest and the ocean', skill: 'Animals and plants that fit their place', band: 'y2', ukCode: 'DfE-Y2-S-Habitat', aet: ['aet-flex', 'aet-learn'], homeTip: 'Look for rainforest and ocean animals in a book.' }
       ]
     },
     'science/habitats.html': {
@@ -3323,7 +3329,7 @@
   }
 
   var api = {
-    version: 60,
+    version: 61,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

@@ -15,10 +15,10 @@ For the next Claude thread. Written 25 Dec 2026. Read this, then `AGENTS.md`, th
 | 13-18 | Year 1 Animals | LIVE (main 2ce3bf3) |
 | 19-21 | Year 2 Plants | LIVE 25 Dec 2026 |
 | 22-24 | Year 2 Habitats | LIVE 25 Dec 2026 |
-| 25-29 | Year 2: food chains, hot and cold places, rainforest and sea, what animals need, babies grow up | in the Year 2 table only; being scripted next (Kas, 25 Dec: don't wait for his son to play 19-24) |
+| 25-29 | Year 2: food chains, hot and cold places, rainforest and ocean, what animals need, babies grow up | scripted (`SCRIPT-YEAR-2-PART-2.md`) and registered on `claude/project-thread-dl3zg5` ONLY (never to main before the lessons exist); ChatGPT builds on `living-things-year-2-end` with prompts H1 (25-27) and H2 (28, 29) |
 | Years 3-6 | | only the grand plan (six big ideas) in the plan doc |
 
-Prompts are in the project files: `/mnt/project-files/next-app/living-things/new-plan/` (G1, G2, and the old ones).
+Prompts are in the project files: `/mnt/project-files/next-app/living-things/new-plan/` (H1, H2, and the old ones).
 
 ## Register a stage before ChatGPT builds it
 ChatGPT may not touch `kit/`. Claude adds the stage to its `ch-*.js` and to `kit/curriculum.js` on a branch, and that branch only goes to main once the lessons exist.
