@@ -11,6 +11,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
     home.className = 'scene-home' + (o.tag ? ' is-tag' : ''); home.style.cssText = `--w:${w}px;--h:${h}px`; tray.append(home);
     el.type = 'button'; el.className = 'scene-thing' + (o.tag ? ' is-tag' : ''); el.style.cssText = `width:${w}px;height:${h}px`; el.innerHTML = inner; el.setAttribute('aria-label', name); document.body.append(el);
     const t = { name, el, home, w, h, x: 0, y: 0, tx: 0, ty: 0, rot: 0, trot: 0, held: false, away: null, ...o };
+    el.dataset.item = name;
     const h0 = homeOf(t); t.x = t.tx = h0.x; t.y = t.ty = h0.y;
     let start = null;
     el.addEventListener('pointerdown', e => { if (t.locked || show.on) return; el.setPointerCapture(e.pointerId); start = { x: e.clientX, y: e.clientY, dx: t.x - e.clientX, dy: t.y - e.clientY, far: false }; t.held = true; t.away = null; el.style.zIndex = 60; stir(); });
@@ -80,7 +81,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
   frame.can = () => things.find(t => t.name === 'watering can');
   frame.step = dt => {
     moveThings(dt);
-    if (hint && !show.on && w.clock - idle > 10) remind();
+    if (hint && !show.on && !document.hidden && !document.getElementById('adults').open && w.clock - idle > 10) remind();
     if (pulling) position(sunSpot, sunAt(S.sun));
     frame.layout?.();
   };
@@ -309,7 +310,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     const free = () => spots.filter(el => !el.disabled);
     const aim = t => free().find(el => fits(t,el));
     function arm() {
-      const t = remaining()[0];
+      const t = remaining().find(aim);
       ready(line, () => t.el, () => aim(t), () => place(t,aim(t),true), result.prompt);
     }
     function select(t) {
@@ -325,10 +326,13 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
         await wait(.12); await c.settle(t, 6);
         if (!right) {
           result.wrong?.(t,el); t.away = null;
-          await wait(.65); t.locked = false;
+          await wait(.65);
+          t.locked = result.single && !aim(t);
+          if (t.locked) { t.el.disabled = true; t.el.classList.add('scene-used'); }
           busy = false; arm();
-          if (result.misses >= 2) { aim(t)?.classList.add('scene-glow'); t.el.classList.add('scene-glow'); }
-          if (result.misses >= 4) place(t,aim(t),true);
+          const next = remaining().find(aim);
+          if (result.misses >= 2) { aim(next)?.classList.add('scene-glow'); next.el.classList.add('scene-glow'); }
+          if (result.misses >= 4) place(next,aim(next),true);
           return;
         }
         Feel.snap(); el.disabled = true; el.classList.add('filled');
@@ -361,7 +365,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
   async function order(shots, names, shuffled, line, result = {}, missing) {
     const desk = add(pic, 'sorting-paper');
     const old = album, origins = old && Array.from(old.children,centre);
-    album = page(desk, names.length); old?.remove();
+    album = page(desk, missing == null ? names.length : names.length-1); old?.remove();
     const slots = [...album.children];
     slots.forEach((el,i) => {
       el.dataset.index = i;
@@ -377,7 +381,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     await tween(.75,k => { desk.style.translate = '0 '+ (100-k*100)+'%'; });
     for (const t of pieces) t.locked = false;
     await match(pieces, slots, (t,el) => names[el.dataset.index] === t.name, line, {
-      ...result, get misses() { return result.misses; },
+      ...result, single:missing != null, get misses() { return result.misses; },
       land(t,el) { el.append(t.el.firstChild); }
     });
     await wait(.5);
@@ -408,7 +412,77 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     await new Promise(done => strip.put('clue',line.replaceAll('*',''),done)).then(live(w.run));
     strip.clear();
   }
-  const api = { w, c, pic, tray, add, camera, order, book, match, photoThing, photo, show, stop,
+  // A question may have several placements. Only the whole answer counts.
+  async function question(q, { free, done, again }) {
+    stop(); await start(q.species);
+    guard.startItem();
+    let shown = !!q.progress?.assisted, recorded = false;
+    const slot = t => q.order.indexOf(t.name);
+    function prompt() {
+      guard.noteHint(); q.prompted = true; q.save?.();
+    }
+    const result = {
+      allow:t => guard.checkTap(slot(t)).allow,
+      get misses() { return q.misses || 0; },
+      prompt,
+      assist() { shown = true; q.progress = { ...q.progress, assisted:true }; prompt(); },
+      wrong(t) {
+        q.misses = (q.misses || 0) + 1;
+        guard.recordMiss(slot(t)); prompt();
+        const clue = typeof q.tip === 'string' ? q.tip : q.tip[t.name];
+        strip.put(q.misses >= 4 ? 'look' : 'miss',clue,() => strip.clear()); say(clue);
+      }
+    };
+    helper(again ? () => { if (!recorded) { prompt(); again(); } } : null);
+    write(q.ask); say(q.ask);
+    await q.play(api,q,result);
+    quiet(); strip.clear(); helper(null);
+    const clean = !shown && !q.misses, info = guard.finishItem(clean);
+    if (free) return done();
+    recorded = true;
+    q.record(clean,{ ...info, support:shown ? 'assisted' : q.prompted || q.misses ? 'prompted' : 'none' });
+    const run = w.run;
+    let leaving = false;
+    function next() {
+      if (leaving || run !== w.run) return;
+      leaving = true; done();
+    }
+    strip.put(shown ? 'clue' : 'yes',q.yes,next);
+    await Promise.all([say(q.yes), wait(5)]);
+    await w.until(() => !document.hidden && !document.getElementById('adults').open);
+    next();
+  }
+
+  function choose(items, q, result) {
+    const answer = items.find(t => t.name === q.choices[0]);
+    let busy = false;
+    return new Promise(done => {
+      const arm = () => ready(q.ask, () => answer.el, null, () => take(answer,true), result.prompt);
+      async function take(t,shown = false) {
+        if (busy || t.locked || (!shown && !result.allow(t))) return;
+        quiet(); strip.clear();
+        if (t !== answer) {
+          t.locked = true; t.el.disabled = true; t.el.classList.add('scene-used');
+          result.wrong(t); arm();
+          if (result.misses >= 2) answer.el.classList.add('scene-glow');
+          return;
+        }
+        busy = true; t.locked = true; Feel.snap();
+        if (shown) result.assist();
+        t.el.classList.add('chosen');
+        await wait(.45); done(t);
+      }
+      items.forEach(t => {
+        t.tap = () => take(t);
+        t.drop = () => {
+          const r = pic.getBoundingClientRect();
+          if (t.tx >= r.left && t.tx <= r.right && t.ty >= r.top && t.ty <= r.bottom) take(t);
+        };
+      });
+      arm();
+    }).then(live(w.run));
+  }
+  const api = { question, choose, w, c, pic, tray, add, camera, order, book, match, photoThing, photo, show, stop,
     get world() { return w; }, get ollie() { return ollie.on; },
     set speed(value) { ollie.speed = w.speed = value; } };
   return api;

@@ -4,6 +4,7 @@ LivingScene.world = function(canvas) {
   let ctx = canvas.getContext('2d');
   const ART = Object.fromEntries('sun rays moon star drop can grain'.split(' ')
     .map(n => [n, 'living-things/example/pictures/' + n + '.webp']));
+  ART.acorn = 'living-things/art/plants/acorn.webp';
   const parts = 'seed caseL caseR left right stem leafA leafB sepal petal disc seeded'.split(' ');
   for (const name of ['sky', 'near', 'far', 'soil', 'album', 'book',
     ...Object.keys(LivingScene.species).flatMap(n => parts.map(part => n + '-' + part))]) {
@@ -19,7 +20,7 @@ LivingScene.world = function(canvas) {
 
   /* ---------- the state: every picture on the screen is worked out from these numbers ---------- */
   let S, run = 0, clock = 0;
-  const fresh = () => ({ species: 'sunflower', follow: false, fallen: 0, top: null, hole: 1, seed: null, planted: 0, fill: 0, wet: 0, swell: 0, split: 0, root: 0, len: 0, hook: 0, fall: 0, open: 0,
+  const fresh = () => ({ species: 'sunflower', acorn: false, follow: false, fallen: 0, top: null, hole: 1, seed: null, planted: 0, fill: 0, wet: 0, swell: 0, split: 0, root: 0, len: 0, hook: 0, fall: 0, open: 0,
     G: 0, Gto: 0, day: 0, sun: -.2, sunTo: -.2, night: 0, moon: 0, trail: 0, threads: 0, nudge: 0, react: { root: 0, stem: 0, leaf: 0, flower: 0 } });
   S = fresh();
   /* ---------- pictures ---------- */
@@ -76,6 +77,7 @@ LivingScene.world = function(canvas) {
       }
       ink[species] = ctx.createPattern(art[species + '-stem'], 'repeat');
     }
+    cutout('acorn',art.acorn,300);
     cutout('sun', art.sun, 220); cutout('rays', art.rays, 300); cutout('moon', art.moon, 200); cutout('star', art.star, 60); cutout('drop', art.drop, 64);
     ink.kernel = paper('#f3e6bd', art.grain, .35);
     ink.soil = paper('#905a3c', art.grain, .25);

@@ -118,6 +118,10 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
   /* ---------- the seed ---------- */
   function drawSeed(line) {
     const H = 56 * (1 + .14 * S.swell);
+    if (S.acorn) {
+      if (S.seed || S.planted) draw('acorn',S.seed?.x ?? 0,S.seed?.y ?? COLLAR,(S.seed?.h ?? 56)*.9,{ay:1, rot:S.seed?.rot});
+      return;
+    }
     if (S.seed) { piece('seed', S.seed.x, S.seed.y, S.seed.h * species.seed, { ay: 0, rot: Math.PI + (S.seed.rot || 0) }); return; }
     if (!S.planted) return;
     const q = line[line.length - 1], w = H * species.seed, base = q.a + Math.PI;
