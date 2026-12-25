@@ -19,7 +19,7 @@ Paint with your built-in image generation (in Antigravity, Nano Banana). Don't d
 
 1. **Read all of `story.json`:** the pages, `look` (the style and who everyone is) `pictures` (what each picture shows) and `layouts` (where the words will go: see "Choosing a layout" in `HOW-TO-MAKE-A-BOOK.md`).
 2. **New characters: paint `hero.png` first.** Everyone in the book side by side on plain cream, whole bodies, in the clothes they wear all the way through. Skip this if the series already has a `hero.webp`.
-3. **Paint the pages.** Give `hero.png` and the closest finished pictures as references every time. In the request, describe the scene in full, what must stay the same, and which part stays plain for the words.
+3. **Paint the pages.** Give `hero.png` and the closest finished pictures as references every time. In the request, describe the scene in full, what must stay the same, and which part of the scene stays simple, with no face or clue in it ("Every picture" below).
 4. **Look at each picture next to its words.** Then carry on: there is no need to stop and ask Kas between pictures.
 
 ## Mistakes to avoid (they happened in the first book)
@@ -32,10 +32,22 @@ Paint with your built-in image generation (in Antigravity, Nano Banana). Don't d
 
 - Landscape 4:3, PNG. Paint as large as your tool makes: `bake` sets the size for the site.
 - Soft watercolour and pencil on warm cream paper. Calm, muted colours, soft light, and a real storybook quality: hand-painted, never glossy, never 3D, never cartoon clip art.
-- Few things in it and plenty of empty space. One clear thing to look at.
+- One clear thing to look at, and few things around it. Calm comes from a simple background, not from a blank one.
 - Faces and hands show the feeling quietly. Nothing frightening.
-- The reader softens the edges into the paper, so keep everything that matters away from all four edges. Make the background fade to plain warm cream (about #FBF1DE) towards them.
-- **Leave the words their space**, as plain cream or very pale: for `right` the left edge, for `left` the right edge, for `corner-right` the top left, for `corner-left` the top right, for `centre` both sides, for `sky` the top third.
+- **Fill the whole picture with the scene** (Kas, 25 Dec 2026). Never leave a blank strip or a blank third for the words. The reader fades the picture into the page by itself, so a blank strip only makes the scene small and leaves a gap. Let the ground, the wall or the sky carry on, simpler and paler, towards the side where the words go.
+- **Don't paint an edge of your own:** no frame, no ragged border and no hard line where the scene stops.
+- **Keep every face, hand and clue out of the part that fades or sits under the words:**
+
+| Layout | Keep faces and clues out of | What to paint there |
+|---|---|---|
+| `right` · `left` | The quarter on the words' side: the left for `right`, the right for `left` | The scene carries on, simple and soft |
+| `inset-right` · `inset` | A thin band all round, about an eighth | The scene carries on |
+| `centre` | The fifth at each side | Very pale and plain: words touch it |
+| `sky` | The top quarter, and the bottom tenth, which is cut off | Calm sky or plain pale wall at the top |
+| `corner-right` · `corner-left` | The top corner on the words' side (left for `corner-right`, right for `corner-left`): a third of the way across and nearly halfway down | Very pale and plain: words sit on it |
+| `classic` | A sixth at each side, which may be cut off | The scene carries on |
+
+- The one page painted for the front cover (rule 2 above) is different: its main character stands on plain cream, so that the tool can lift it off the paper.
 - In `centre` and `sky` the fold of the book runs down the middle: keep a face or a small clue a little to one side of it.
 - **No letters, words or numbers anywhere**, not even on signs, books or clothes.
 

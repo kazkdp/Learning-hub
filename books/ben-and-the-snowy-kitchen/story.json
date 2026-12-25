@@ -222,10 +222,10 @@
       ]
     }
   },
-  "look": "Soft watercolour and pencil on cream, few objects, lots of empty space, no letters or numbers anywhere. Use the same characters as Who Ate the Cake? (see the pictures in `books/who-ate-the-cake/art/`): Ben with his notebook, Gran, Tom, and Dot the dog, looking exactly the same. It is a hot, bright July day, with a sunny garden outside the kitchen door. The snowman is very small, about as tall as a milk bottle: two round balls of snow, two black buttons for eyes, a little carrot for a nose, and a blue egg cup for a hat. The clues must be easy to see, because the child solves the mystery from the pictures. The notebook shows only scribbles.",
+  "look": "Soft watercolour and pencil on cream, few objects, simple backgrounds, no letters or numbers anywhere. Use the same characters as Who Ate the Cake? (see the pictures in `books/who-ate-the-cake/art/`): Ben with his notebook, Gran, Tom, and Dot the dog, looking exactly the same. It is a hot, bright July day, with a sunny garden outside the kitchen door. The snowman is very small, about as tall as a milk bottle: two round balls of snow, two black buttons for eyes, a little carrot for a nose, and a blue egg cup for a hat. The clues must be easy to see, because the child solves the mystery from the pictures. The notebook shows only scribbles.",
   "pictures": {
     "p01": "Ben in shorts in the kitchen doorway, with the sunny garden behind him, staring down at something on the floor we can't see yet.",
-    "p02": "The kitchen floor with a scatter of white snow on it, sparkling in the sun. Ben's bare toes are at the edge. This is the cover too: leave the top third plain for the title.",
+    "p02": "The kitchen floor with a scatter of white snow on it, sparkling in the sun. Ben's bare toes are at the edge. This is the title page picture too.",
     "p03": "Ben kneels on the floor with his notebook and a magnifying glass.",
     "p04": "Ben holds up one finger with a bit of snow on it, very surprised. The flour bag stands shut on the shelf.",
     "p05": "Dot licks a patch of snow with her tail up. Ben looks at her and shakes his head.",
