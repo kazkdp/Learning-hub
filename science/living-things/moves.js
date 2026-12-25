@@ -1,3 +1,6 @@
+// Moves.cane(id, x, base, top, mark) gives the tab one step along a five-mark cane.
+// Moves.climb continues a first pull, one mark at a time, in either direction.
+// Moves.days(board, speed) runs the usual night and morning without moving the camera.
 // A rail is a polyline in painting coordinates, with one point per stop.
 // Wheels measure a continuous angle instead, including across the join.
 // fold: panels of art, one stop per stage. lens: start [x,y], patches [{at:[x,y,r],art}].
@@ -349,3 +352,59 @@ const Moves = (() => {
     mount, peep
   };
 })();
+
+// Keep the sky, shadows and timings from Nature, even in a close-up.
+Moves.days = (b, speed = 3) => Nature.days({ ...b.world, look: async () => {} }, speed);
+
+Moves.cane = (id, x, base, top, mark = 0) => {
+  const point = n => [x, base + (top - base) * n / 5];
+  return Book.handle('tab', point(mark), point(mark + 1), { layers: [id], travel: 0, ms: 720 });
+};
+
+Moves.climb = async (b, id, x, base, top, change) => {
+  // The board has already guided the first pull, including its usual quiet help.
+  const w = b.world;
+  b.clearSpots();
+  await change(1, 0);
+  for (let mark = 1; mark < 5;) {
+    const stick = w.get(id);
+    if (!stick) return;
+    const step = Moves.cane(id, x, base, top, mark);
+    const next = await new Promise(resolve => {
+      const tab = Moves.mount(w, 'tab', {
+        ...step, layers: [stick], label: id, can: () => true,
+        settle: t => { if (t === 1) resolve(mark + 1); }
+      });
+      const el = tab.button;
+      el.dataset.handle = id;
+      let start;
+      function back(e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        resolve(mark - 1);
+      }
+      el.addEventListener('keydown', e => {
+        if (mark && e.key === 'ArrowDown') back(e);
+      }, true);
+      el.addEventListener('pointerdown', e => { start = e.clientY; }, true);
+      el.addEventListener('pointermove', e => {
+        if (mark && e.buttons && e.clientY > start + 14) back(e);
+      }, true);
+      tab.button.focus({ preventScroll: true });
+      // The same quiet reminder and hand as a single pull.
+      const help = setTimeout(() => { if (el.isConnected) tab.next(); }, 36000);
+      const observer = new MutationObserver(() => {
+        if (!el.isConnected) {
+          observer.disconnect();
+          clearTimeout(help);
+          resolve(null);
+        }
+      });
+      observer.observe(w.targets, { childList: true });
+    });
+    if (next == null) return;
+    w.targets.querySelector('[data-handle="' + id + '"]')?.remove();
+    await change(next, mark);
+    mark = next;
+  }
+};

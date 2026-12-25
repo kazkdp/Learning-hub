@@ -24,3 +24,4 @@
 .window .glass img {width:140%;height:140%;left:-20%;top:-20%;object-fit:cover}
 .window .glass {clip-path:none}
 .window .glass .optic {inset:0;border-radius:50%;overflow:hidden}
+.thing[data-thing="down"] img { rotate: 180deg; }
