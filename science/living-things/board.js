@@ -994,9 +994,9 @@ Board.turnAway=id=>b=>{
     reptile:'dryScales',amphibian:'wetSkin',mammal:'fur',none:'@paper0',two:'@paper2',
     four:'@paper4',six:'@paper6',eight:'@paper8',insect:'@paper6',spider:'@paper8',
     'in the pond':'pond','under the ground':'tunnel',yes:'@tickYes',no:'@dotNo',
-    producer:['leaf','sun'],prey:'@grassHide',predator:'@owlClaw',more:'@dotNo',fewer:'@dotNo',
-    'flies away':['@wave','sun'],'deep sleep':['@leafPile','moon'],'stays here':'@oakBare',
-    litter:'@parkBin','from nature':'@oak',helps:['nest','robin'],harms:'@wave',
+    producer:'leaf',prey:'@grassHide',predator:'@owlClaw',more:'@dotNo',fewer:'@dotNo',
+    'flies away':'@wave','deep sleep':'@leafPile','stays here':'@oakBare',
+    litter:'@parkBin','from nature':'@oak',helps:'nest',harms:'@wave',
     flowers:'@buttercupHead','no flowers':'leaf',seeds:'seed',spores:'@sporeDots'
   };
   function groupSigns(groups,hoops=false){

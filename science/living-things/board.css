@@ -166,6 +166,9 @@ img[src$="/fruitlet.webp"]:not([data-piece="small"]):not([data-piece="fruitlet"]
   filter:drop-shadow(.78em 0 #304941) drop-shadow(0 .73em #304941) drop-shadow(0 -.73em #304941)
 }
 .is-bin[title="harms"] .sortSign img {filter:grayscale(1)}
-.is-bin:is([title="deep sleep"],[title="flies away"],[title="helps"]) .sortSign img:first-child {
-  margin-right:-1em;transform:translateY(-.54em) scale(.73);z-index:1
+.is-bin:is([title="producer"],[title="flies away"]) {--above:url(art/reception/sun.webp)}
+.is-bin[title="deep sleep"] {--above:url(art/reception/moon.webp)}
+.is-bin[title="helps"] {--above:url(art/reception/robin.webp)}
+.is-bin:is([title="producer"],[title="flies away"],[title="deep sleep"],[title="helps"]) .sortSign::before {
+  content:"";width:1.4em;height:1.4em;margin:-1.1em -.55em 0 0;background:var(--above) center/contain no-repeat;z-index:1
 }
