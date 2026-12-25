@@ -1,0 +1,31 @@
+/* The Comet Yard: pull the painted scenes closer to the gutter, feather paper-tone edges, and scale up insets/skies so every spread feels full and balanced. What each variable does is at the top of ../picture.css. */
+#book[data-book="the-comet-yard"] { --paper: #FBF1DE; --ink: #174B4C; }
+
+/* 1, 4, 9, 11 (right): art already fades softly to cream on the left; a gentle edge feather hides the slight paper-tone seam */
+#book[data-book="the-comet-yard"] .spread[data-format="wide"][data-page="1"][data-layout="right"]  { --x: 20%; --y: -4%; --w: 80%; --h: 108%; --copy-w: 40%; --fade: linear-gradient(90deg, #0000 18%, #000 34%); }
+#book[data-book="the-comet-yard"] .spread[data-format="wide"][data-page="4"][data-layout="right"]  { --x: 20%; --y: -4%; --w: 80%; --h: 108%; --copy-w: 41%; --fade: linear-gradient(90deg, #0000 18%, #000 34%); }
+#book[data-book="the-comet-yard"] .spread[data-format="wide"][data-page="9"][data-layout="right"]  { --x: 16%; --y: -4%; --w: 84%; --h: 109%; --copy-w: 40%; --fade: linear-gradient(90deg, #0000 22%, #000 38%); }
+#book[data-book="the-comet-yard"] .spread[data-format="wide"][data-page="11"][data-layout="right"] { --x: 16%; --y: -5%; --w: 84%; --h: 112%; --copy-w: 40%; --fade: linear-gradient(90deg, #0000 24%, #000 40%); }
+
+/* 2, 5, 7, 12, 16 (left): mirror — pull the art cleanly onto the full left page up to the fold, with soft inner fade */
+#book[data-book="the-comet-yard"] .spread[data-format="wide"][data-page="2"][data-layout="left"]  { --x: 0%; --y: -3%; --w: 80%; --h: 107%; --copy-w: 40%; --fade: linear-gradient(-90deg, #0000 22%, #000 38%); }
+#book[data-book="the-comet-yard"] .spread[data-format="wide"][data-page="5"][data-layout="left"]  { --x: -1%; --y: -4%; --w: 81%; --h: 109%; --copy-w: 40%; --fade: linear-gradient(-90deg, #0000 22%, #000 38%); }
+#book[data-book="the-comet-yard"] .spread[data-format="wide"][data-page="7"][data-layout="left"]  { --x: -1%; --y: -5%; --w: 81%; --h: 109%; --copy-w: 40%; --fade: linear-gradient(-90deg, #0000 20%, #000 36%); }
+#book[data-book="the-comet-yard"] .spread[data-format="wide"][data-page="12"][data-layout="left"] { --x: 0%; --y: -1%; --w: 77%; --h: 103%; --copy-w: 40%; --fade: linear-gradient(-90deg, #0000 26%, #000 42%); }
+#book[data-book="the-comet-yard"] .spread[data-format="wide"][data-page="16"][data-layout="left"] { --x: 0%; --y: -1%; --w: 77%; --h: 103%; --copy-w: 40%; --fade: linear-gradient(-90deg, #0000 26%, #000 42%); }
+
+/* 3, 14 (sky): bring the wide night scenes up and spread them boldly beneath the words */
+#book[data-book="the-comet-yard"] .spread[data-format="wide"][data-page="3"][data-layout="sky"]  { --x: 1%; --y: -7%; --w: 98%; --h: 112%; --fit: contain; --copy-w: 44%; --copy-y: 3%; --copy-h: 22%; --fade: linear-gradient(0deg, #000 72%, #0000 84%), linear-gradient(90deg, #0000 2%, #000 8%, #000 92%, #0000 98%); }
+#book[data-book="the-comet-yard"] .spread[data-format="wide"][data-page="14"][data-layout="sky"] { --x: 6%; --y: -2%; --w: 94%; --h: 104%; --fit: cover; --focus: 55% 96%; --copy-w: 43%; --copy-y: 2%; --copy-h: 22%; --fade: linear-gradient(0deg, #000 68%, #0000 84%), linear-gradient(90deg, #0000 28%, #000 44%); }
+
+/* 6, 10, 13, 15 (insets): larger circular vignettes with soft feathered paper edges */
+#book[data-book="the-comet-yard"] .spread[data-format="wide"][data-page="6"][data-layout="inset-right"]  { --x: 37%; --y: 5%; --w: 64%; --h: 90%; --fit: contain; --copy-w: 39%; --fade: linear-gradient(90deg, #0000 6%, #000 20%, #000 84%, #0000 96%), linear-gradient(0deg, #0000 2%, #000 12%, #000 88%, #0000 98%); }
+#book[data-book="the-comet-yard"] .spread[data-format="wide"][data-page="10"][data-layout="inset"]       { --x: 0%; --y: 4%; --w: 58%; --h: 92%; --fit: contain; --copy-w: 39%; --fade: linear-gradient(90deg, #0000 2%, #000 12%, #000 86%, #0000 98%), linear-gradient(0deg, #0000 2%, #000 12%, #000 88%, #0000 98%); }
+#book[data-book="the-comet-yard"] .spread[data-format="wide"][data-page="13"][data-layout="inset-right"] { --x: 37%; --y: 3%; --w: 64%; --h: 94%; --fit: contain; --copy-w: 39%; --fade: linear-gradient(90deg, #0000 6%, #000 20%, #000 86%, #0000 96%), linear-gradient(0deg, #0000 2%, #000 12%, #000 88%, #0000 98%); }
+#book[data-book="the-comet-yard"] .spread[data-format="wide"][data-page="15"][data-layout="inset"]       { --x: -1%; --y: 4%; --w: 63%; --h: 92%; --fit: contain; --copy-w: 39%; --fade: linear-gradient(90deg, #0000 2%, #000 12%, #000 82%, #0000 96%), linear-gradient(0deg, #0000 2%, #000 12%, #000 88%, #0000 98%); }
+
+/* 8 (centre): scale up the close-up hands with soft side feathering */
+#book[data-book="the-comet-yard"] .spread[data-format="wide"][data-page="8"][data-layout="centre"] { --x: 10%; --y: -2%; --w: 80%; --h: 104%; --fit: contain; --copy-w: 22.5%; --copy-x: 4%; --fade: linear-gradient(90deg, #0000 10%, #000 24%, #000 76%, #0000 90%), linear-gradient(0deg, #0000 6%, #000 16%, #000 84%, #0000 94%); }
+
+/* End screen (p13): full size with feathered left/top/bottom edges so no paper-tone seam shows */
+#book[data-book="the-comet-yard"] .spread[data-format="wide"].end { --x: 40%; --y: 2%; --w: 62%; --h: 96%; --fit: contain; --fade: linear-gradient(90deg, #0000 10%, #000 26%, #000 90%, #0000 98%), linear-gradient(0deg, #0000 4%, #000 14%, #000 88%, #0000 98%); }

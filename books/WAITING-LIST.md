@@ -12,11 +12,10 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## Being made now
 
-- The Comet Yard · Year 3 · Strange and funny · The Comet Yard · Antigravity, 25 Dec 2026
+- Where Is Cat? · Reception · Everyday stories · Antigravity, 25 Dec 2026
 
 ## Story ready
 
-- Where Is Cat? · Reception · Everyday stories
 - Wobbleton · Year 1 · Strange and funny
 - Ben and the Snowy Kitchen · Year 1 · Mysteries · Ben
 - The Longest Marble Run in the World · Year 2 · Strange and funny
@@ -122,3 +121,4 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - Exactly · Year 2 · Strange and funny · Exactly · Antigravity, 24 Dec 2026
 - Juno and the Lift · Year 2 · Strange and funny · Juno and the Lift · Antigravity, 24 Dec 2026
 - Slow Street · Year 3 · Strange and funny · Slow Street · Antigravity, 24 Dec 2026
+- The Comet Yard · Year 3 · Strange and funny · The Comet Yard · Antigravity, 25 Dec 2026

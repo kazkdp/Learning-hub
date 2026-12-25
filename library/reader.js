@@ -47,7 +47,7 @@
   /* ---------- What is on each page ---------- */
 
   var LAYOUTS = ['left', 'right', 'inset', 'inset-right', 'corner-left', 'corner-right', 'centre', 'sky', 'classic'];
-  var STYLED = ['how-trains-stay-on-the-track', 'pips-cosy-basket', 'pips-little-red-mitten', 'who-ate-the-cake'];   // books with a file in book-styles/
+  var STYLED = ['how-trains-stay-on-the-track', 'pips-cosy-basket', 'pips-little-red-mitten', 'the-comet-yard', 'who-ate-the-cake'];   // books with a file in book-styles/
   function layoutOf(i) { var l = book.pages[i - 1].layout; return LAYOUTS.indexOf(l) < 0 ? (i % 2 ? 'right' : 'left') : l; }
 
   /* Books for beginners put each sentence on its own line. Older ones run on, as in any book, and start a new

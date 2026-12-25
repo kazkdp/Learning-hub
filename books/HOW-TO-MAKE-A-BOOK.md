@@ -86,7 +86,7 @@ The Library shows each opening as one painting with the words in its quiet part.
 | `inset-right` · `inset` | A smaller picture on the right · on the left, with paper all round it | Quiet pages, and any small picture |
 | `corner-right` · `corner-left` | A big picture with the subject on that side, and the words in the clear corner above, on the other side | Someone tall next to something low |
 | `centre` | The picture in the middle, a few words on each side | One thing or person facing us, short sentences |
-| `sky` | A wide scene with the words above it | Landscapes with a calm, pale top third; two or three short sentences |
+| `sky` | A wide scene with the words above it | Landscapes with calm sky or plain wall at the top; two or three short sentences |
 | `classic` | The picture on its own page and the words on the other | A busy picture with no quiet part |
 
 - **Mix them.** Three to five different ones in a book, and not the same one three times running.
