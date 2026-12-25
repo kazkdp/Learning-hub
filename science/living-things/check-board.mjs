@@ -51,6 +51,18 @@ for (const [id, l] of Object.entries(Lessons.board)) {
     const pieces = q.scene ? l.scene(q.scene) : [];
     pieces.forEach(p => weight += art(p.art || p.id));
     if (q.painting) [q.painting].flat().forEach(add);
+    // Faults that came back more than once. Each has cost a lesson its meaning, so they stop here.
+    if (q.put && Object.values(q.spots||{}).some(s => s.shape==='slot') && !q.land) {
+      for (const card of q.tray) {
+        assert(l.cards?.[card], q.id + ': use Book.row for whole pictures in order, or they overlap');
+        assert(!l.drop?.[card], q.id + ': the lesson\'s drop would fire on the card ' + card);
+      }
+    }
+    if (q.open) for (const [key, handle] of Object.entries(q.open)) {
+      const moved = handle.layers || [key], alone = !['doors','halves','fold','lens','wheel'].includes(handle.move);
+      assert(!alone || moved.length<2 || handle.paint || handle.travel===0,
+        q.id + ': ' + handle.move + ' only moves ' + moved[0] + ', so ' + moved.slice(1).join(', ') + ' stays behind. Give the handle a paint');
+    }
     if(q.open) {
       add('@thumb');
       assert(Object.values(q.open).some(handle=>handle.required!==false),q.id);

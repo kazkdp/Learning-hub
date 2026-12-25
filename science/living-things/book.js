@@ -11,7 +11,18 @@ const Book = (() => {
     put(scene,Object.fromEntries(words.map(w=>[w,w])),all,other,{kind:'tag',...extra});
   const tap = (scene,right,places,extra={}) => ({scene,right,tap:map(places,spot),...extra});
   const build = (scene,parts,extra={}) => put(scene,map(parts,(_,k)=>k),map(parts,(at,art)=>({at,art,shape:'part'})),[],extra);
+  // order: little cards that the lesson composes (its `cards`). row: whole pictures, such as '@egg'.
+  // In a row each picture stays inside its own numbered place, however wide its picture is. Because it has its
+  // own land, a lesson's drop (what the hen does in her nest) never fires here.
+  async function inRow(b,id,spot) {
+    spot.el.replaceChildren();
+    spot.el.classList.add('is-full');
+    const [x,y] = spot.at, el = b.add('row'+spot.id,[x,y,262,230],id);
+    el.style.objectFit = 'contain';
+    await Garden.motion(el,[{scale:'1.12',rotate:'-4deg'},{scale:'.95',rotate:'2deg'},{scale:'1',rotate:'0deg'}],480);
+  }
   const order = (...cards) => put([],Object.fromEntries(cards.map((c,i)=>[c,String(i)])),cards.map((_,i)=>({at:[165+i*285,315,254],shape:'slot',n:i+1})));
+  const row = (...pictures) => ({...order(...pictures),land:inRow});
   const handle = (move,a,z,options={}) => ({move,rail:[a,z],...options});
   const open = (scene,open,extra={}) => ({scene,open,...extra});
   const free = (ask,task) => ({ask,...task});
@@ -51,7 +62,7 @@ const Book = (() => {
     Lessons.board[id]={known:[],view:'garden',painting:'garden',scene:s=>s,questions,...lesson};
     Lessons.questions[id]=questions.map(Board.normal);
   }
-  return {piece,tag,put,names,tap,build,order,handle,open,free,show,name,give,register};
+  return {piece,tag,put,names,tap,build,order,row,handle,open,free,show,name,give,register};
 })();
 
 // Fold a painted cover along its seam. Slide two pieces of a fruit apart to see the cut face.

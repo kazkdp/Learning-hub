@@ -168,35 +168,29 @@ const Keepsakes = (() => {
   return {draw,finish,finale,stop};
 })();
 
-// Year 2 adds to the same garden. What he has finished comes from the saved
-// record, so his plants and animals stay and every page shows the same garden.
+// Year 2 and later add to the same garden. What he has finished comes from the saved record, so his
+// plants and animals stay and every page shows the same garden. A new lesson only needs its own
+// cover(w): it is drawn here as soon as he has finished it. Nothing has to be listed.
+const finishedCovers = (ch, STAGES) => {
+  const {route, program} = window.LivingThingsGame;
+  return STAGES.slice(0, route.doneCount(STAGES, route.savedOf(program.settings(), ch)))
+    .filter(s => /^y[2-9]$/.test(s.band) && Lessons.board[s.id]?.cover).map(s => s.id);
+};
 (() => {
   const draw = Keepsakes.draw;
-  const year2 = {
-    plants: ['seeds-bulbs', 'plant-needs', 'grow-big'],
-    habitats: ['alive-dead', 'home-fits', 'tiny-homes','food-chains','hot-cold','wet-places']
-  };
   Keepsakes.draw = (w, count, data) => {
     const cast = draw(w, count, data);
-    const {route, program} = window.LivingThingsGame;
-    const settings = program.settings();
     for (const [ch, STAGES] of [['plants', Plants.STAGES], ['habitats', Habitats.STAGES]]) {
-      const done = STAGES.slice(0, route.doneCount(STAGES, route.savedOf(settings, ch))).map(s => s.id);
+      const done = finishedCovers(ch, STAGES);
       // The hedge stands where the toy car and the can were.
       if (done.includes('home-fits')) ['car', 'can', 'stone'].forEach(id => w.remove(id));
-      for (const id of year2[ch]) if (done.includes(id)) Lessons.board[id].cover(w);
+      for (const id of done) Lessons.board[id].cover(w);
     }
     return cast;
   };
 })();
-// Year 2 Animals follows the earlier animal visitors. A completed lesson
-// uses its own cover, just as the other Year 2 chapters do.
+// Animals come last, after the earlier animal visitors have been drawn.
 function animalKeepsakes(world){
-  const game=window.LivingThingsGame;
-  if(!game||!world)return;
-  const stages=Animals.STAGES;
-  const count=game.route.doneCount(stages,game.route.savedOf(game.program.settings(),'animals'));
-  for(const id of ['animal-needs','babies-grow']){
-    if(stages.slice(0,count).some(stage=>stage.id===id))Lessons.board[id].cover(world);
-  }
+  if(!window.LivingThingsGame||!world)return;
+  for(const id of finishedCovers('animals',Animals.STAGES))Lessons.board[id].cover(world);
 }

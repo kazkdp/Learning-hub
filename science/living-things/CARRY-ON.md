@@ -16,15 +16,19 @@ For the next Claude thread. Written 25 Dec 2026. Read this, then `AGENTS.md`, th
 | 19-21 | Year 2 Plants | LIVE 25 Dec 2026 |
 | 22-24 | Year 2 Habitats | LIVE 25 Dec 2026 |
 | 25-29 | Year 2: food chains, hot and cold places, rainforest and ocean, what animals need, babies grow up | LIVE 25 Dec 2026 |
-| Years 3-6 | | only the grand plan (six big ideas) in the plan doc. ON HOLD: Kas said not to make the next part yet (25 Dec 2026), so wait until he asks |
+| 30-33 | Year 3 Plants: water goes up, a leaf makes food, room to grow, pollen travels | Scripted 25 Dec (`SCRIPT-YEAR-3.md`) and registered on `claude/project-thread-dl3zg5`; prompt J1 |
+| 34-37 | Year 3: seeds travel, the right food, bones inside, muscles pull | Scripted and registered there too; prompt J2, after J1 |
+| Years 4-6 | | Only the grand plan (six big ideas) in the plan doc. The new national curriculum is final in summer 2027; the draft moves pollination and food chains to Year 4 |
 
-Prompts are in the project files: `/mnt/project-files/next-app/living-things/new-plan/` (H1, H2, and the old ones).
+ChatGPT builds Year 3 on the branch `living-things-year-3`. `main` doesn't have lessons 30 to 37 or the new checks yet.
+
+Prompts are in the project files: `/mnt/project-files/next-app/living-things/new-plan/` (J1 and J2 for Year 3, and the old ones).
 
 ## Register a stage before ChatGPT builds it
 ChatGPT may not touch `kit/`. Claude adds the stage to its `ch-*.js` and to `kit/curriculum.js` on a branch, and that branch only goes to main once the lessons exist.
 
-## How Claude checked (cheap, all by script)
-Play every question with a script through `LivingThingsGame.board.question(q)` (try a wrong answer, then the right one, wait about 2 s between drops), run Ollie's turn with `?ch=<chapter>&move=<n>` until `.turn.is-offer`, and look at one small sheet per batch. To open stages past the first three, set `Kit.setting('program:science/living-things.html', {topic:'<chapter>', topicYear:<year>})`.
+## How Claude checks (cheap, all by script)
+`node science/living-things/check-play.mjs <id> <id>` plays Ollie's turn and all questions with a real mouse, compares every clue with the script, and makes two small sheets for each lesson. `check-pictures.mjs` finds white patches. `check-board.mjs` checks the script rules. Then look at the sheets once (section 8 of the guide has the questions to ask), and at the front page with everything done.
 
 ## Faults to look for in ChatGPT's work (found in lessons 19 to 29)
 - White patches left inside a cut-out (between legs, in a bag's strap). Look at each new picture on a coloured background.

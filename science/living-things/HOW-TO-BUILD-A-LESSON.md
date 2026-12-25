@@ -17,6 +17,12 @@ Read this before you write, build, paint or change any lesson. `lessons/seed.js`
 | "Tap the leaf", again and again | At most half of the questions in a step are tapping. The rest he does with his hands |
 | A flat yellow Sun, water that didn't move | What happens in nature is shown properly, every time (section 5) |
 | Three presses to go on | One press on Next and the next lesson starts |
+| A thing he had to name was hidden, half out of the picture, or gone | He can see it, whole and big enough, at the moment he needs it |
+| Fish on land, things floating in front of a wall | Everything is where it lives, or stands on something |
+| A wrong place gave the clue for another place | Every wrong choice has its own clue (`byPlace` for places) |
+| White patches between legs and twigs | Every gap in a picture is cut out |
+| An old picture wasn't what its name said | Look at it with `check-pictures.mjs` before you use it |
+| Cards in order lay over each other, or flew off somewhere else | `Book.row` puts whole pictures in order |
 
 ## 2. The lesson's idea
 
@@ -107,10 +113,18 @@ A question is data (see the top of `board.js`). The kinds:
 
 Pictures cost a lot to look at, so look at few and look well. Never look at the same thing twice unless you changed it.
 
-1. `node science/living-things/check-board.mjs`, `node tools/check-game.mjs science/living-things.html`, `node tools/check-all.mjs`. These cost nothing: run them as often as you like.
+1. `node science/living-things/check-board.mjs`, `node science/living-things/check-pictures.mjs`, `node tools/check-game.mjs science/living-things.html`, `node tools/check-all.mjs`. These cost nothing: run them as often as you like. `check-pictures` finds white patches; with names behind it (`check-pictures.mjs frog cat`) it makes one sheet of those pictures.
 2. **A new movement** (one that `nature.js`, `actors.js` or `moves.js` didn't have before): film it once, about 8 small stills on one sheet, and look at that sheet. A movement that is already used elsewhere is not filmed again.
-3. **Each lesson, once, at the end:** one picture of the last moment of Ollie's turn at 1366 × 650. Look at it next to the same picture of lesson 1.
-4. **Play the questions with a script, not with pictures:** right, wrong, and doing nothing for 40 seconds. Read the results as text.
-5. **Other sizes and calm mode:** once for the whole batch, on one lesson, not for every lesson.
+3. **Each lesson, when it is finished:** `node science/living-things/check-play.mjs <id>`. It plays Ollie's turn and every question with a real mouse, right and wrong, and says in words what is broken. Fix all of that first. It also makes two small sheets (it prints where): one picture after each right answer, and Ollie's turn. **Look at each sheet once** and ask:
+   - Can he see the thing he has to name, whole and big enough?
+   - Is everything where it lives, or standing on something?
+   - Is every picture what its name says? Is a wrong thing a real, whole thing?
+   - Can he still see what he has just put somewhere?
+   - Does anything lie over something he has to look at?
+4. **One question on doing nothing** for 40 seconds, once for each lesson, by script.
+5. **Phone size and calm mode:** once for the whole batch, on one lesson: `check-play.mjs <id> --phone` and `--calm`.
+6. **The front page** with every lesson done, once for the whole batch. It must stay calm.
+
+If `check-play` can't start because there is no Playwright browser, say so clearly in your report. Don't write another tool.
 
 Write down honestly what you didn't do or couldn't test.

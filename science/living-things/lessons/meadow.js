@@ -62,7 +62,7 @@
   const tab=sunTab(true),day=open(lightScene,{sun:tab});
   const tufts=three.map((el,i)=>a('grass'+i,[el.at[0],391,289,289],'tuft'+(i+1)));
   const grass=i=>handle('swing',[199+i*285,365],[101+285*i,212],{angle:-64,required:i===1});
-  const ball=a('ball',[458,330,295,401]);
+  const ball=a('ball',[458,330,295,401],'seedBall');
   async function scatter(b){
     const el=b.world.get('ball');
     await Promise.all(Array.from({length:9},async(_,i)=>{
@@ -76,7 +76,7 @@
   const night=b=>b.world.frame.classList.add('halfLight');
   register('wild-flowers',lines,{
     painting:'@lawn',words:['daisy','dandelion'],later:{3:['buttercup']},art:['bee','drink','@bare'],
-    cards:{head:[['@dandelionHead',50,50,83]],ball:[['@ball',50,50,85]],fly:[['@parachute',50,50,76]]},
+    cards:{head:[['@dandelionHead',50,50,83]],ball:[['@seedBall',50,50,85]],fly:[['@parachute',50,50,76]]},
     show:show(4,'garden',field,async(o,b)=>{
       await Promise.all([o.say('These flowers grow by themselves.'),Field.wind(b.world.get('daisy'))]);
       await name(o,b,'daisy',daisy,'A *daisy*.');o.bead();
@@ -95,7 +95,7 @@
     'w-white':tap(field,'daisy',{daisy:blooms[0].at,dandelion:blooms[1].at}),
     'w-seeds':tap([three[0],ball,a('dandelion',three[2].at)],'ball',{ball:ball.at,daisy:three[0].at,dandelion:three[2].at},{win:scatter}),
     'w-land':put([p('dry',[181,458,215]),p('stone',[458,439,187]),p('leaf',[716,406,168])],{'@parachute':'soil'},{soil:[181,411,156],stone:[458,402,147],leaf:[713,389,151]}),
-    'w-next':put([p('dry',[445,465,272]),a('parachute',[427,424,89])],{'@littleD':'sprout'},{sprout:[444,389,217]},['@dandelion','@ball'],{land:grow}),
+    'w-next':put([p('dry',[445,465,272]),a('parachute',[427,424,89])],{'@littleD':'sprout'},{sprout:[444,389,217]},['@dandelion','@seedBall'],{land:grow}),
     'w-leaf':put([a('dandelion',[446,340,358])],{'@zigzag':'tip'},{tip:{at:[588,415,159],shape:'part',art:'@zigzag'}},['@spoon','@blade']),
     'w-order':order('head','ball','fly'),
     'w-tag-buttercup':names(three.slice(1),{buttercup,dandelion:names3.dandelion},['buttercup']),

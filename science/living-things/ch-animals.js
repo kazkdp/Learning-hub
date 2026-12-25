@@ -82,6 +82,33 @@ const Animals = (() => {
       { note: 'A chrysalis on a stem' },
       { note: 'Out comes a butterfly' }
     ]
+  }, {
+    id: 'right-food', band: 'y3', ref: '35', name: 'The right food',
+    line: 'Feed the rabbit and the cat', skill: 'What animals eat, and how much',
+    branch: 'aet-learn', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'The right food, the right amount' },
+      { note: 'Food gives energy' },
+      { note: 'What people eat' }
+    ]
+  }, {
+    id: 'bones-inside', band: 'y3', ref: '36', name: 'Bones inside',
+    line: 'Slide the frame over the cat', skill: 'Skeletons',
+    branch: 'aet-comm', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'A skeleton holds the cat up' },
+      { note: 'Fish and birds have one too' },
+      { note: 'A hard shell, or no bones' }
+    ]
+  }, {
+    id: 'muscles-move', band: 'y3', ref: '37', name: 'Muscles pull',
+    line: 'Make the frog jump', skill: 'How muscles move bones',
+    branch: 'aet-learn', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Muscles pull the bones' },
+      { note: 'Wings and legs' },
+      { note: 'A snail’s big foot' }
+    ]
   }];
   return { title: 'Animals', STAGES };
 })();

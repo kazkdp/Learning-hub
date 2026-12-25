@@ -169,13 +169,6 @@
     }
     family(w,!calm,true);
   }
-  // Each picture stays inside its own place, however wide it is.
-  const row=(...cards)=>({...Book.order(...cards),land:async(b,id,spot)=>{
-    spot.el.replaceChildren();spot.el.classList.add('is-full');
-    const [x,y]=spot.at,el=b.add('row'+spot.id,[x,y,id==='@peacock'?270:236,230],id);
-    el.style.objectFit='contain';
-    await motion(el,[{scale:'1.12',rotate:'-4deg'},{scale:'.95',rotate:'2deg'},{scale:'1',rotate:'0deg'}],480);
-  }});
   register('babies-grow',lines,{
     cover,flock,
     painting:'@lawn',words:['chick','hen','adult'],later:{2:['chrysalis'],3:['butterfly']},
@@ -213,7 +206,7 @@
     'bg-hatch':hatch,
     'bg-tag-chick':names(two,pair,['chick']),
     'bg-tag-hen':names(two,pair,['hen']),
-    'bg-order':row('@egg','@chick','@hen'),
+    'bg-order':Book.row('@egg','@chick','@hen'),
     'bg-tag-adult':names([mum,kit],{adult:tag(287,292,195,79),kitten:tag(671,359,703,173)},['adult']),
     'bg-tag-chrys':names([stem,casing],{chrysalis:cocoonTag,leaf:tag(211,265,176,497)},['chrysalis']),
     'bg-warm':{...warm,tray:['@hen','can']},
@@ -224,7 +217,7 @@
     'bg-adult':tap(rabbits,'big',Object.fromEntries(rabbits.map(r=>[r.id,r.at]))),
     'bg-tag-fly':names([stem,split,fly],{butterfly:tag(684,461,690,551),chrysalis:cocoonTag},['butterfly']),
     'bg-out':out,
-    'bg-order-2':row('@spiky','@chrysalis','@peacock'),
+    'bg-order-2':Book.row('@spiky','@chrysalis','@peacock'),
     'bg-same':Board.signs({kitten:'0',baby:'0',tadpole:'1','@spiky':'1'},['looks like it','looks different']),
     'bg-tag-all':names([...two,p('fly',[639,128,211,160],'@peacock')],{...pair,butterfly:tag(652,138,703,279)})
   });

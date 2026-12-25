@@ -100,6 +100,51 @@ const Plants = (() => {
       { note: 'Young and grown plants' },
       { note: 'Round and round again' }
     ]
+  }, {
+    id: 'water-up', band: 'y3', ref: '30', name: 'Water goes up',
+    line: 'Pour in blue water', skill: 'How water moves in a plant',
+    branch: 'aet-learn', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Roots take the water in' },
+      { note: 'A white flower turns blue' },
+      { note: 'Veins in a leaf' }
+    ]
+  }, {
+    id: 'leaf-food', band: 'y3', ref: '31', name: 'A leaf makes food',
+    line: 'Open the leaf', skill: 'How a leaf makes food',
+    branch: 'aet-comm', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Sunlight, water and air' },
+      { note: 'Where the sugar goes' },
+      { note: 'The green parts do it' }
+    ]
+  }, {
+    id: 'room-grow', band: 'y3', ref: '32', name: 'Room to grow',
+    line: 'Pull up the carrots', skill: 'What different plants need',
+    branch: 'aet-flex', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Crowded, or with room' },
+      { note: 'Sun or shade' },
+      { note: 'A little water, or a lot' }
+    ]
+  }, {
+    id: 'pollen-travels', band: 'y3', ref: '33', name: 'Pollen travels',
+    line: 'Take the bee to a flower', skill: 'Pollination and fruit',
+    branch: 'aet-learn', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'A bee carries pollen' },
+      { note: 'Then an apple can grow' },
+      { note: 'The wind can do it too' }
+    ]
+  }, {
+    id: 'seeds-travel', band: 'y3', ref: '34', name: 'Seeds travel',
+    line: 'Pull the wind', skill: 'How seeds spread',
+    branch: 'aet-flex', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Seeds that fly' },
+      { note: 'Seeds that ride on fur' },
+      { note: 'Birds and water carry them too' }
+    ]
   }];
   return { title: 'Plants', STAGES };
 })();
