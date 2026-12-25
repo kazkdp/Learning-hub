@@ -399,13 +399,22 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     await wait(.5);
     return desk;
   }
-  async function book(desk, draw, line) {
+  // The finger moves a paper tag that says what to do. A tap on it or on the goal
+  // glides there. The range input is only for the keyboard and screen readers.
+  async function book(desk, draw, { ask, line, goal }) {
     const cover = add(desk,'flip-book'), leaf = add(cover,'flip-page','canvas');
     leaf.width = 900; leaf.height = 510;
-    const slider = add(cover,'flip-thumb','input');
-    slider.type = 'range'; slider.min = 0; slider.max = 1000; slider.value = 0;
-    slider.setAttribute('aria-label','Grow a sunflower');
-    const turn = f => { slider.value = Math.round(f*1000); w.print(leaf, draw(f)); };
+    const track = add(cover,'flip-track'), end = photo(track,goal,'');
+    const tag = add(track,'flip-tag'), slider = add(track,'flip-thumb','input');
+    end.className = 'flip-goal';
+    tag.innerHTML = '<img alt="" src="'+w.ART[S.species+'-seed']+'"><b>drag</b><i></i>';
+    slider.type = 'range'; slider.min = 0; slider.max = 1000; slider.step = 25; slider.value = 0;
+    let at = 0;
+    slider.setAttribute('aria-label',ask.replaceAll('*',''));
+    const turn = f => {
+      at = f; slider.value = f*1000; track.style.setProperty('--at',f);
+      w.print(leaf, draw(f));
+    };
     turn(0); slider.disabled = true;
     const pages = [...album.children];
     await tween(.72, k => {
@@ -413,13 +422,49 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
       album.style.scale = 1-k*.22;
     });
     await tween(.72, k => { cover.style.scale = .26+.74*k; });
-    album.remove(); slider.disabled = false; write(line); say(line);
+    album.remove(); write(ask); say(ask);
+    // The paper hand slides the tag a little way and back, so he sees what it does.
+    await wait(.5);
+    const hand = add(document.body,'scene-hand','img');
+    hand.src = '../kit/art/turn/hand.webp'; hand.alt = '';
+    await tween(2.6, k => {
+      turn(.3*Math.sin(k*Math.PI));
+      const p = centre(tag);
+      hand.style.left = p.x-28+'px'; hand.style.top = p.y-8+'px';
+    }, t => t);
+    hand.remove(); turn(0); slider.disabled = false; track.classList.add('is-ready');
     await new Promise(done => {
-      slider.oninput = () => { c.stir(); turn(+slider.value/1000); };
-      slider.onchange = () => { if (+slider.value >= 985) done(); };
-      ready(line, () => slider, null, async () => { await tween(4, turn); done(); });
+      let hold, glide = 0;
+      const used = () => { c.stir(); track.classList.remove('is-ready'); glide++; };
+      async function finish(seconds) {
+        used();
+        const from = at, mine = glide;
+        await tween(seconds, k => { if (mine === glide) turn(mix(from,1,k)); });
+        if (mine === glide) done();
+      }
+      track.onpointerdown = e => {
+        if (slider.disabled) return;
+        used(); track.setPointerCapture(e.pointerId);
+        hold = { x:e.clientX, at, far:false };
+      };
+      track.onpointermove = e => {
+        if (!hold) return;
+        const r = track.getBoundingClientRect(), way = r.width-tag.offsetWidth;
+        if (Math.abs(e.clientX-hold.x) > 6) hold.far = true;
+        if (hold.far) { c.stir(); turn(clamp(hold.at+(e.clientX-hold.x)/way)); }
+      };
+      track.onpointerup = track.onpointercancel = e => {
+        if (!hold) return;
+        const tapped = !hold.far && e.type === 'pointerup';
+        hold = null;
+        if (tapped) finish(4*(1-at)+.1);
+        else if (at > .9) finish(.3);
+      };
+      slider.oninput = () => { used(); turn(+slider.value/1000); };
+      slider.onchange = () => { if (at >= .985) done(); };
+      ready(ask, () => tag, () => end, () => finish(4));
     }).then(live(w.run));
-    quiet();
+    quiet(); write(line); say(line);
     // The child can still scrub back and forth until pressing Next.
     await new Promise(done => strip.put('clue',line.replaceAll('*',''),done)).then(live(w.run));
     strip.clear();

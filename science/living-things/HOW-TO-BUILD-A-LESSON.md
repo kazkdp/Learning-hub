@@ -65,6 +65,7 @@ Copy the save and wrong-answer behaviour from `board.js`, not its look. The "Ano
 
 - The picture is on the left. The instruction card is top right, with the key word in yellow. The tray is under it, and disappears when it is empty. On a phone they go from top to bottom.
 - Ollie in the top left corner is "Show me again". There is no other help button.
+- **He can always see what to do** (Kas, 25 Dec, after getting stuck on the flip book). Anything he pulls, drags, turns or slides carries a paper tag with that one word on it (*drag*, *turn*, *pull*) and an arrow, and it ends at a picture of where it goes. The card says the same thing. The first time, the paper hand moves it a little way and back. A plain slider or a bare handle is never enough. Copy `flip-track` in `scene/scene.css` and `book()` in `scene/play.js`.
 - Things he uses wait in the tray. He can drag, or tap the thing and then the place, or use the keyboard.
 - When words are to be hung up, all of them are there at once and go in any order. Never two empty tags with one word.
 - He can do everything without reading or speaking. Every line can be heard. 12 words at most.

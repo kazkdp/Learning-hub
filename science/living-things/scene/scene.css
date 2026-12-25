@@ -28,8 +28,18 @@
 .sorting-paper .photo-slot:focus-visible {outline:4px solid #285588}
 .flip-book {position:absolute;width:92%;aspect-ratio:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;background:url(../art/scene/book.svg) center/100% 100%;scale:0;filter:drop-shadow(4px 7px 6px #49291445)}
 .flip-page {width:86%;border-radius:7px}
-.flip-thumb {width:84%;height:12%;touch-action:none;accent-color:#276652;cursor:grab}
-.flip-thumb::-webkit-slider-thumb {transform:scale(1.8)}
+.flip-track {touch-action:none;cursor:grab;--tag:clamp(100px,20cqw,152px);--at:0;position:relative;width:86%;height:15%;margin-top:2.4%;border-radius:99px;background:#d9c69a;box-shadow:inset 0 3px 5px #6b4a1f66,0 1px 0 #fffdf2}
+.flip-track::before {content:"";position:absolute;inset:0 calc(var(--tag)/2);margin:auto;height:0;border-top:4px dotted #a48955}
+.flip-goal {position:absolute;right:0;top:50%;translate:0 -50%;height:128%;aspect-ratio:1;border-radius:50%;border:4px solid #fffdf4;box-shadow:1px 3px 6px #452c1566}
+.flip-tag {position:absolute;top:-9%;height:118%;width:var(--tag);left:calc((100% - var(--tag))*var(--at));display:flex;align-items:center;justify-content:center;gap:6%;border-radius:99px;background:#ffe08a;color:#3b3420;font-size:calc(var(--tag)*.18);box-shadow:0 4px 0 #cfa13c,1px 8px 9px #3a1a104d;pointer-events:none}
+.flip-tag img {height:78%}
+.flip-tag i {width:0;height:0;border:calc(var(--tag)*.07) solid transparent;border-left-color:#2b6a52;border-right:0}
+.flip-track.is-ready .flip-tag i {animation:flip-this-way 1.1s ease-in-out infinite alternate}
+@keyframes flip-this-way {to {translate:5px 0}}
+.flip-thumb {position:absolute;inset:-14% 0;width:100%;height:128%;margin:0;opacity:0;appearance:none;-webkit-appearance:none;pointer-events:none}
+.flip-track:active {cursor:grabbing}
+.flip-tag:has(+ .flip-thumb:focus-visible) {outline:4px solid #285588;outline-offset:3px}
+@media (prefers-reduced-motion:reduce) {.flip-track.is-ready .flip-tag i {animation:none}}
 .scene-thing.is-tag,.label-slot {font-size:clamp(20px,2vw,26px);font-weight:700;color:#413926;border-radius:11px}
 .scene-thing.is-tag,.label-slot.filled {background:#fffae9;box-shadow:0 4px #c3ad84,1px 6px 8px #3a1a1044}
 .scene-thing.is-tag::before,.label-slot.filled::before {content:"";position:absolute;width:9px;height:9px;top:5px;left:47%;border-radius:50%;background:#886f50}

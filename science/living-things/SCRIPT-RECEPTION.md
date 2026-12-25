@@ -48,7 +48,7 @@ At the end he can say what comes first and what comes next when a seed grows. Th
 | Pulls the Sun again, for two more days | More leaves, then a bud, then the petals fold out | “The flower opens!” |
 | Presses the camera | The last photo lands | “Take a photo.” |
 | Puts his four photos in order | They become a flip book | “What came first?” |
-| Slides his thumb along the book | His sunflower grows again, as fast or slowly as he likes | “You grew a sunflower!” |
+| Drags the seed tag along the book to the flower. The paper hand shows him first | His sunflower grows again, as fast or slowly as he likes | “Drag the seed to the flower.” Then “You grew a sunflower!” |
 
 ### Practice
 

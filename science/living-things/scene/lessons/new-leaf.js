@@ -112,7 +112,10 @@ LivingScene.lessons['new-leaf'] = (() => {
     const desk = await order(photos,names,['leaves','seed','flower','root'],line,{
       wrong() { say(line); }
     });
-    await book(desk,f => between(w,photos,f),'You grew a *sunflower*!');
+    await book(desk,f => between(w,photos,f),{
+      ask:'*Drag* the seed to the flower.', line:'You grew a *sunflower*!',
+      goal:{...shot(w,'flower'),span:205,y:-w.plant.height(1,w.S.species)}
+    });
   }
   // These are camera settings and growth values, never pictures of a finished plant.
   function shot(w, name, species = w.S.species) {
