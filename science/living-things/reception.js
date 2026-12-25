@@ -163,7 +163,7 @@ function Reception({
       fullSitting: true,
       quiet: true
     });
-    const closing=animals && finished && completed===Animals.STAGES.length;
+    const closing=animals && finished && completed===Animals.STAGES.length && stageId(completed)==='muscles-move';
     if(closing){
       await Keepsakes.finale(board,program.program());
       if(phase!=='cover')return;

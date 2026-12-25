@@ -3,7 +3,7 @@ const Keepsakes = (() => {
   let timer;
   function stop(){clearTimeout(timer);}
   function draw(w,n,data={},final=false){
-    queueMicrotask(()=>animalKeepsakes(originalWorld));
+    if(!final)queueMicrotask(()=>animalKeepsakes(originalWorld));
     stop();
     w.pieces.replaceChildren();
     const originalWorld=w;
@@ -116,6 +116,33 @@ const Keepsakes = (() => {
       await stir(el);
     }
   }
+  // The last visitor comes off the wall after the flock has settled.
+  async function downThePath(w,cat){
+    if(!cat)return;
+    const {motion,box}=Garden;
+    const body=w.piece('walker',[746,202,131,76],'walkingCat');
+    body.style.transformOrigin='63% 97%';
+    await body.decode().catch(()=>{});
+    cat.remove();
+    await motion(body,[{scale:'1'},{scale:'1.21 .75',rotate:'-5deg'},
+      {scale:'1.27 .69',rotate:'-6deg'},{scale:'1.04 .92'}],1360);
+    if(!body.isConnected)return;
+    const spring=Array.from({length:19},(_,i)=>{
+      const t=i/18;
+      return {translate:-73*t+'% '+(201*t-435*t*(1-t))+'%',rotate:27*Math.sin(t*Math.PI)+'deg'};
+    });
+    await motion(body,spring,1030);
+    box(body,[650,355,131,76]);
+    await motion(body,[{scale:'1'},{scale:'1.12 .81'},{scale:'1'}],340);
+    if(!body.isConnected)return;
+    await motion(body,[{scale:'1'},{scale:'.15 1'},{scale:'-1 1'}],410);
+    body.style.scale='-1 1';
+    const walk=Array.from({length:17},(_,i)=>({
+      translate:i*7+'% '+(i*.44-3*(i%2))+'%',rotate:1.4*Math.sin(i*Math.PI/2)+'deg'
+    }));
+    await motion(body,walk,2600);
+    Object.assign(body.style,walk.at(-1));
+  }
   async function finale(b,data){
     const w=b.world;
     await w.look('garden','garden',0);
@@ -162,8 +189,10 @@ const Keepsakes = (() => {
         case 'badger': await rock(el,'64% 95%',[0,-5,-3,-6,0]);break;
       }
     }
-    Lessons.board['babies-grow'].flock(window.LivingThingsGame.board.world);
-    if(guests[0].isConnected)await b.say('Every animal needs *food* and a *home*.');
+    await Lessons.board['babies-grow'].flock(w);
+    if(!w.frame.isConnected)return;
+    await downThePath(w,guests.find(el=>el.dataset.piece==='cat'));
+    await b.say('Every animal needs *food* and a *home*.');
   }
   return {draw,finish,finale,stop};
 })();
@@ -178,8 +207,8 @@ const finishedCovers = (ch, STAGES) => {
 };
 (() => {
   const draw = Keepsakes.draw;
-  Keepsakes.draw = (w, count, data) => {
-    const cast = draw(w, count, data);
+  Keepsakes.draw = (w, count, data, final=false) => {
+    const cast = draw(w, count, data, final);
     for (const [ch, STAGES] of [['plants', Plants.STAGES], ['habitats', Habitats.STAGES]]) {
       const done = finishedCovers(ch, STAGES);
       // The hedge stands where the toy car and the can were.
@@ -192,7 +221,18 @@ const finishedCovers = (ch, STAGES) => {
 // Animals come last, after the earlier animal visitors have been drawn.
 function animalKeepsakes(world){
   if(!window.LivingThingsGame||!world)return;
-  for(const id of finishedCovers('animals',Animals.STAGES))Lessons.board[id].cover(world);
+  const done=finishedCovers('animals',Animals.STAGES);
+  for(const id of done){
+    // The flock has its turn in the finale. Keep the completed garden still.
+    if(id==='babies-grow'&&done.includes('muscles-move'))continue;
+    if(id==='muscles-move'&&!world.get('snail')){
+      const visitor=world.get('centipede')||world.get('blueTit')||
+        wildlife(Animals.STAGES.length).filter(g=>!g[3]?.scenery).map(g=>world.get(g[0])).find(Boolean);
+      visitor?.remove();
+      world.piece('snail',[129,307,46],'snail');
+    }
+    Lessons.board[id].cover(world);
+  }
 }
 
 Keepsakes.breeze=async (b,data)=>{

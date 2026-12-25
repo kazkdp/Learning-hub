@@ -141,7 +141,7 @@
     },
     cover(w){
       const animal=w.get('snail');if(!animal)return;
-      const trail=w.piece('trail',[166,313,64,9],'@shinyTrail');animal.before(trail);
+      const trail=w.piece('trail',[129,341,57,10],'@shinyTrail');trail.style.rotate='90deg';animal.before(trail);
     }
   },{
     'mm-bend':bend,
