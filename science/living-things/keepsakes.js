@@ -195,8 +195,8 @@ const finishedCovers = (ch, STAGES) => {
 };
 (() => {
   const draw = Keepsakes.draw;
-  Keepsakes.draw = (w, count, data) => {
-    const cast = draw(w, count, data);
+  Keepsakes.draw = (w, count, data, final=false) => {
+    const cast = draw(w, count, data, final);
     for (const [ch, STAGES] of [['plants', Plants.STAGES], ['habitats', Habitats.STAGES]]) {
       const done = finishedCovers(ch, STAGES);
       // The hedge stands where the toy car and the can were.
@@ -210,6 +210,11 @@ const finishedCovers = (ch, STAGES) => {
 function animalKeepsakes(world){
   if(!window.LivingThingsGame||!world)return;
   for(const id of finishedCovers('animals',Animals.STAGES))Lessons.board[id].cover(world);
+  // The hen and chicks are a family. Leave two visitors beside the swallow.
+  if(world.get('highSwallow')){
+    const visitors=['gardenHen','gardenButterfly','snail','blueTit','robin','rabbit','lizard','ladybird','frog','bug','centipede','beetle','worm'];
+    visitors.filter(id=>world.get(id)).slice(2).forEach(id=>world.remove(id));
+  }
 }
 
 Keepsakes.breeze=async (b,data)=>{
@@ -225,4 +230,37 @@ Keepsakes.breeze=async (b,data)=>{
   });
   const tab=Board.gust(grass,seeds);
   await Moves.returnHome(b,t=>tab.paint(b,1-t),3650);
+};
+
+// The same garden at the end of Year 4. The board clears dusk on leaving.
+Keepsakes.evening=async (b,data)=>{
+  b.stop();
+  const w=b.world,calm=Paper.calm();
+  w.clear();await w.look('garden','garden');
+  Keepsakes.draw(w,10,data,true);
+  await Promise.resolve(); // the animal covers follow the plants
+  for(const id of ['hunters','people-help']){
+    const name=id==='hunters'?'owlBox':'hedgeArch';
+    if(!w.get(name))Lessons.board[id].cover(w);
+  }
+  const moon=w.piece('eveningMoon',[722,84,92],'moon');
+  moon.style.filter='brightness(1.65)';
+  const night='brightness(.56) saturate(.54) hue-rotate(12deg)';
+  await Promise.all([w.land,w.pieces].map(el=>Garden.motion(el,[{filter:'none'},{filter:night}],1750))
+    .concat(Garden.motion(moon,[{opacity:0,translate:calm?'0 0':'0 90%'},{opacity:1,translate:'0 0'}],1750)));
+  w.frame.classList.add('dusk');
+  w.remove('gardenButterfly');
+  const hedgehog=w.piece('eveningWalk',[836,327,70,43],'@hedgehog');
+  await Garden.motion(hedgehog,calm?[{opacity:0},{opacity:1},{opacity:0}]:[
+    {opacity:0,scale:'.4'},{opacity:1,scale:'.63',translate:'0 6%'},
+    {translate:'-7% 37%',rotate:'4deg'},{translate:'-9% 54%',scale:'-1 1'},
+    {translate:'49% 60%',scale:'-1 1'},{translate:'163% 63%',scale:'-1 1'}
+  ],2840);
+  hedgehog.remove();
+  const head=w.piece('owlAtHome',[154,122,31,23],'@owlFace');
+  head.style.clipPath='ellipse(48% 49%)';
+  head.style.filter='brightness(1.45)';
+  await Garden.motion(head,[{opacity:0,scale:calm?'1':'.55'},{opacity:1,scale:'1'}],960);
+  if(!calm)await Garden.motion(head,[{rotate:'0deg'},{rotate:'-17deg'},{rotate:'9deg'},{rotate:'0deg'}],1370);
+  await Garden.wait(850);
 };

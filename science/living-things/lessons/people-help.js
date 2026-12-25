@@ -134,7 +134,7 @@
       },meadow)
     },
     cover(w){
-      const gap=w.piece('hedgeArch',[719,329,41,39],'@mouseDen');
+      const gap=w.piece('hedgeArch',[838,316,48,34],'@mouseDen');
       gap.style.filter='brightness(.58) saturate(.58)';
     }
   },{

@@ -143,7 +143,7 @@
         await o.say('They bring *pollen* to the tree.');o.bead();
       })
     },
-    cover(w){flowers.forEach((a,i)=>w.piece('wildBloom'+i,[99+i*19,328+i%2*6,25,40],a))}
+    cover(w){flowers.forEach((a,i)=>w.piece('wildBloom'+i,[43+i*18,349+i%2*6,23,39],a))}
   },{
     'og-away':open(away.scene,{away:away.tab},{restore:recover}),
     'og-tag-more':names(compare,tags,['more']),
