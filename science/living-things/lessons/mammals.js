@@ -124,7 +124,9 @@
   Actors.wash=wash;
   register('mammals',lines,{
     view:'lawn',words:['fur','milk','mammal'],later:{2:['pet'],3:['hair']},
-    visitors:[['rabbit',[436,377,98]]],
+    visitors:[['burrow',[426,412,89,32],'soilFront',{scenery:true,style:{
+      objectFit:'fill',clipPath:'ellipse(48% 44%)',filter:'brightness(.48)'
+    }}],['rabbit',[429,377,87]]],
     show:show(4,'burrow',closed.scene,async(o,b)=>{
       await Promise.all([o.say('This rabbit has soft *fur*.'),nibble(b.world.get('rabbit')),Field.wind(b.world.get('grass'))]);
       await name(o,b,'fur',tag(773,158,443,82),'*Fur*.');o.bead();

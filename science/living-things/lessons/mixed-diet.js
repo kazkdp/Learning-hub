@@ -136,7 +136,7 @@
   const herbivore=tag(240,177,182,397),carnivore=tag(667,167,732,397);
   register('mixed-diet',lines,{
     view:'lawn',words:['omnivore'],known:['herbivore','carnivore'],later:{3:['badger']},
-    visitors:[['robin',[516,348,75]],['fourFeet',[318,379,42]]],
+    visitors:[['robin',[547,344,65]],['tracks',[310,368,54,38],'fourFeet',{scenery:true,style:{rotate:'-32deg',opacity:'.79'}}]],
     demoDrop:{worm:carryWorm,berry:pickBerry},
     show:show(3,'lawn',lawn,async(o,b)=>{
       await give(o,b,'worm',worm,'The robin eats *worms*.');o.bead();

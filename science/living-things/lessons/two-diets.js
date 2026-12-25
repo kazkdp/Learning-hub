@@ -132,7 +132,7 @@
     leaf:handle('swing',[134,221],[90,118],{required:false})
   });
   register('two-diets',lines,{
-    view:'pond',words:['herbivore','carnivore'],visitors:[['heron',[788,342,108]]],
+    view:'pond',words:['herbivore','carnivore'],visitors:[['heron',[832,357,94,132]]],
     demoDrop:{bunch:graze,fish:dip},
     show:show(4,'pond',pair,async(o,b)=>{
       b.setTray(['bunch','fish']);b.setSpots({rabbit:{at:grass}});

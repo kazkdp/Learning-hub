@@ -73,6 +73,7 @@
     p('lizard',[638,225,429,93],'lizard',{clipPath:'inset(0 0 0 40%)'}),
     p('goldfish',[522,428,342,176],'goldfish',{clipPath:'inset(0 0 0 35%)'})];
   register('animal-parts',lines,{
+    visitors:[['cat',[750,190,96]]],
     view:'pond',words:['tail'],known:['fish','bird','mammal','reptile','amphibian','fur'],
     show:show(4,'lawn',hide(Actors.robin.parts),async(o,b)=>{
       await reveal(o,b,'bird','feathers','I can see *feathers*.','It is a bird!',()=>Actors.robin.rest(b));

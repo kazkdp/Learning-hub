@@ -31,11 +31,11 @@
   const paddle=b=>Actors.duck.do(b,true,duck.at,[484,286,230]);
 
   // The tail bends at the narrow joint. The near fin sculls independently.
-  async function swim(b,course,ms,eat=false){
+  async function swim(b,course,ms,eat=false,at=gold.at){
     const el=b.world.get('goldfish');
-    const [x,y,w,h]=gold.at;
+    const [x,y,w,h]=at;
     const joint=(art,clip,origin)=>{
-      const part=b.add(art,gold.at,'goldfish');
+      const part=b.add(art,at,'goldfish');
       Object.assign(part.style,{clipPath:clip,transformOrigin:origin});
       return part;
     };
@@ -46,7 +46,7 @@
       left:(x+u)/9+'%',top:(y+v)/6+'%',rotate:r+'deg',scale:s+' 1'
     }));
     const parent=document.createElement('div');
-    Garden.box(parent,gold.at);
+    Garden.box(parent,at);
     b.world.pieces.append(parent);
     for(const a of [tail,el,side]){
       Object.assign(a.style,{inset:'0',width:'100%',height:'100%'});
@@ -66,8 +66,9 @@
     parent.before(el);
     parent.remove();
     el.removeAttribute('style');
-    Garden.box(el,gold.at);
+    Garden.box(el,at);
   }
+  Actors.swim=swim;
   const dart=b=>motion(b.world.get('stickleback'),[[0,0],[12,46],[12,46],[0,145],[0,145],[0,145],[0,145],[7,68],[0,0]].map(([x,y])=>({translate:x+'% '+y+'%'})),3200);
   async function feed(b,spot){
     spot.el.classList.add('is-done');

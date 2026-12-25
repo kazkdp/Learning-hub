@@ -152,7 +152,7 @@ function Reception({
       }
     });
   }
-  function end(finished, completed = 0) {
+  async function end(finished, completed = 0) {
     reset('cover');
     const count = state.turns;
     state.turns = 0;
@@ -163,17 +163,25 @@ function Reception({
       fullSitting: true,
       quiet: true
     });
-    const line = (finished ? topic + ' expert!' : 'That’s ' + count + ' questions!') +
-      ' Shall we keep going?';
-    $('line').textContent = line;
-    speak(line);
-    player.key('🏠 Home', () => location.assign('../index.html'));
+    const closing=animals && finished && completed===Animals.STAGES.length;
+    if(closing){
+      await Keepsakes.finale(board,program.program());
+      if(phase!=='cover')return;
+    }else{
+      const line = (finished ? topic + ' expert!' : 'That’s ' + count + ' questions!') +
+        ' Shall we keep going?';
+      $('line').textContent = line;
+      speak(line);
+      player.key('🏠 Home', () => location.assign('../index.html'));
+    }
     // One press and the next lesson begins.
     lead('Next', () => {
       const to = finished && program.next()?.ch;
       if (to && to !== here) location.assign('?ch=' + to + '&go=1');
+      else if(closing) open('');
       else next();
     });
+    if(closing)return;
     const progress = Math.max(program.program().garden || 0, completed || ladder.stage-1);
     world.look('garden','garden',0).then(()=>phase==='cover' && Keepsakes.draw(world,progress,program.program()));
   }
@@ -200,9 +208,8 @@ function Reception({
         garden: Math.max(plants || animals ? 6 : n, program.program().garden || 0)
       });
       if (plants && n === 8) await Keepsakes.finish(board,program.program(),8);
-      else if (!plants && n === 6) await Keepsakes.finish(board,program.program(),6);
-      end(n === chapters[here].STAGES.length, n);
-      return;
+      else if (!plants && !animals && n === 6) await Keepsakes.finish(board,program.program(),6);
+      return end(n === chapters[here].STAGES.length, n);
     }
     if (state.turns >= Math.min(9,ladder.RULES.sitting) && !first) return end(false);
     if (state.pending && !first) {
