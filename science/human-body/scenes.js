@@ -137,7 +137,7 @@
     ], end: 'Now you find more.', first: 'neck' },
 
     handsfeet: { beats: [
-      { enter: 'me' },
+      { enter: 'meSoft' },
       { close: 'myHand', from: 'hand', say: 'This is my hand.' },
       { label: 'finger', say: 'These are my fingers.' },
       { label: 'thumb', say: 'This is my thumb.' },
