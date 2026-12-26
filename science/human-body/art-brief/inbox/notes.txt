@@ -14,3 +14,8 @@ OK   person-adult: outline matches 100%, 87 KB, green background
 OK   person-older: outline matches 100%, 98 KB, green background
 OK   person-chair: outline matches 100%, 107 KB, green background
 
+Part 6 group B - side view
+All five pieces have separate boxes. Check the leg overlay at the hip and toes.
+The bones start a little lower and the bony foot is slightly longer. The hand shows most of its palm.
+OK   sheet-side: outline matches 100%, 74 KB, green background
+
