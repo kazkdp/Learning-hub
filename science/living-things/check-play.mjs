@@ -63,10 +63,11 @@ async function open(id, faults) {
   await page.goto(page0 + '?ch=' + at.ch + '&move=' + at.move);
   await page.waitForFunction(() => window.LivingThingsGame?.board);
   await page.waitForTimeout(500);
-  if (flag('goes') && ['tree-names','tree-year','roots-stems'].includes(id)) {
+  if (flag('goes') && ['tree-names','tree-year','roots-stems','mammals','animal-parts','two-diets'].includes(id)) {
     await page.waitForFunction(()=>document.querySelector('.scene-cover')?.width>300);
     const cover = await page.evaluate(([key,move])=>{
-      const stage=Plants.STAGES[move-1],title=LivingScene.lessons[key].title;
+      const chapter=['mammals','animal-parts','two-diets'].includes(key)?Animals:Plants;
+      const stage=chapter.STAGES[move-1],title=LivingScene.lessons[key].title;
       return stage.id===key && stage.name===title && document.getElementById('line').textContent===title &&
         document.getElementById('stageLine').textContent.includes(title);
     },[id,at.move]);
@@ -460,7 +461,7 @@ async function sceneLesson(id,probe,errors) {
     await put(n,tag(id),true);
     // The paper piece leaves first, then the animal finishes arriving.
     await page.waitForFunction(el=>!el.isConnected || el.hidden,origin);
-    await wait(800);
+    await wait(980);
   }
   async function placesTurn() {
     await speed(1);
@@ -1034,7 +1035,7 @@ async function sceneLesson(id,probe,errors) {
         await put(wrong,tag('stone'),true);
         const rabbit=q.who==='rabbit';
         const shot=async(label,test)=>{
-          if(flag('no-film'))return;
+          if(flag('no-film')||!flag('questions'))return;
           await page.waitForFunction(test);
           await speed(0);await still(label,scene);
           if(label.startsWith('7'))await page.locator(scene).screenshot({path:join(out,'beak.jpg')});
@@ -1051,12 +1052,10 @@ async function sceneLesson(id,probe,errors) {
         await wait(940);await put(right,tag('stone'));
         if(q.day)await shot(q.who+' eating',()=>LivingThingsGame.scene.w.S.left<.96);
         if(!q.day){
-          // Both halves of each bite use the same moving animal.
           await shot(rabbit?'3   Nibbling':'7   Taking the fish',()=>LivingThingsGame.scene.w.S.left<.99);
           await shot(rabbit?'4   Last bite':'8   Last bite',()=>LivingThingsGame.scene.w.S.left<.45);
         }
-      }else
-      if(id==='two-diets'){
+      }else if(id==='two-diets'){
         if(q.kind==='labels'||q.kind==='three'){
           if(q.step===3)await tablet('labels');
           await miss(wrong,tag(right));await hang(q.choices);
@@ -1080,8 +1079,7 @@ async function sceneLesson(id,probe,errors) {
         }else{
           await miss(wrong);await press(item(right));
         }
-      }else
-      if(id==='animal-parts'){
+      }else if(id==='animal-parts'){
         if(q.kind==='sort'){
           if(q.id==='drawer-five')await tablet('many');
           const dest=n=>q.animal?right:q.one?q.groups[0]:({
@@ -1102,8 +1100,7 @@ async function sceneLesson(id,probe,errors) {
         }else if(q.id==='drawer-same'){
           await miss('sand-lizard');await press(item('newt'));await wait(950);await press(item('frog'));
         }else{await miss(wrong);await press(item(right));}
-      }else
-      if(id==='mammals'){
+      }else if(id==='mammals'){
         if(q.kind==='names'){
           if(q.step===3)await tablet('labels');
           await miss(wrong,tag(right));await hang(q.choices);
@@ -1116,8 +1113,7 @@ async function sceneLesson(id,probe,errors) {
         }else if(q.kind==='find'){
           await miss('swan');await press(item(right));await wait(1100);await press(item('child'));
         }else{await miss(wrong);await press(item(right));}
-      }else
-      if(q.kind==='point'&&id==='roots-stems'){
+      }else if(q.kind==='point'&&id==='roots-stems'){
         await miss(wrong);await press(item(right));
       }else if(q.kind==='inspect'&&id==='roots-stems'){
         if(q.tabs){
@@ -1276,7 +1272,7 @@ async function sceneLesson(id,probe,errors) {
         else await miss(right,tag(q.day?'wood':homeFor(right)==='garden'?'seashore':'garden'));
         for (const n of q.kind==='mixed'?[right]:q.choices) await home(n,q.day);
         if (q.day) {
-          await press(item('bird')); await page.locator(item('water')).waitFor(); await wait(900); await press(item('water'));
+          await wait(910); await press(item('bird')); await page.locator(item('water')).waitFor(); await wait(900); await press(item('water'));
         }
       } else if (q.kind==='label') {
         await miss(wrong,tag(right)); await hang(q.choices);
@@ -1382,7 +1378,9 @@ async function sceneLesson(id,probe,errors) {
     });
   }
   await close();
-  await sheet(id+(flag('goes')?'-goes.jpg':'-movement.jpg'),shots,4);
+  if(errors.length)report({text:id+" cover",faults:errors.splice(0)});
+  const detail=id==='two-diets'&&flag('questions');
+  await sheet(id+(flag('goes')?'-goes.jpg':detail?'-bites.jpg':'-movement.jpg'),shots,4);
 }
 
 const report = r => {

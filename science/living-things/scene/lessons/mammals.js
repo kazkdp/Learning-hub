@@ -109,6 +109,7 @@ LivingScene.lessons.mammals=(()=>{
       if(!i)basket(g,d,s.cast[0],t,k);
       if(i===1){
         d('hutch',-24,5,410,{sy:.96});
+        d('fur',0,74,239,{sy:.26});
         A.paint(g,d,s.cast[1],t);young(g,d,s.cast[1],t);
         d('hutchDoor',146,17,284,{ax:1,sy:.54,sx:Math.cos(k*1.94)});
       }
@@ -319,8 +320,10 @@ LivingScene.lessons.mammals=(()=>{
           for(const i of [-1,1])d('chick',x+83*i,134,45,{ay:1,sx:i});
         }else{
           const a=mother(n,x,121,.96);
-          a.watch=k;
-          g.save();g.translate(x,121);g.rotate((1-k)*.24);g.scale(1-.26*(1-k),1+.18*(1-k));g.translate(-x,-121);
+          // Lower her chest towards the litter, pivoting on the haunches.
+          const up=1-k;
+          a.watch=k;a.chin=up*1.8;
+          g.save();g.translate(x+23,121);g.rotate(up*.67);g.translate(-x-23,-121);
           A.paint(g,d,a,t);g.restore();young(g,d,a,t,3,k);
         }
       }
