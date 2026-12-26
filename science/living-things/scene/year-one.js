@@ -1,0 +1,89 @@
+// Load just the paper for the current place. Paint at double size before
+// world.js adds the grain and makes the shadow once.
+LivingScene.paper = {};
+LivingScene.year = (() => {
+  function files(plants,scene='') {
+    const list = (dir,names) => names.split(' ').filter(Boolean).map(id=>[id,dir+'/'+id+'.webp']);
+    return Object.fromEntries([...list('plants',plants),...list('scene',scene)]);
+  }
+  function paint({sheet,cutout,paper,art},name,width,height,render) {
+    const canvas = sheet(width*2,height*2), g = canvas.getContext('2d');
+    g.scale(2,2);
+    function fill(colour,path) {
+      g.fillStyle = typeof colour==='string' && colour.startsWith('#') ? paper(colour,art.grain,.56) : colour;
+      g.fill(new Path2D(path));
+    }
+    render(g,fill);
+    cutout(name,canvas,Math.max(canvas.width,canvas.height));
+  }
+  function questions(outside,prefix) {
+    const rows = [];
+    function go(step,id,play,ask,tip,choices,extra={}) {
+      rows.push({step,id:prefix+'-'+id,play,kind:play.name,ask,tip,choices,yes:'Yes!',guided:true,outside,...extra});
+    }
+    return {rows,go};
+  }
+  // Move a physical object on the stage. Hold its grab point, even as the
+  // camera pans. A tap selects the object until a destination is tapped.
+  function carry(api,items,spots,{line,result={},cue,select,move,land,home,fit,done}) {
+    const {w,c,pic} = api;
+    let held,chosen,busy=false;
+    const aim = t=>spots.find(el=>fit(t,el));
+    return new Promise(resolve=>{
+      const arm = () => {
+        const t = items.find(t=>!t.el.disabled && aim(t));
+        c.ready(line,()=>t?.el,()=>aim(t),()=>place(t,aim(t),true),result.noteHelp);
+      };
+      function pick(t) {
+        cue?.finish?.(); c.stir();
+        if (chosen && chosen!==t) { chosen.el.classList.remove('scene-picked'); home(chosen); }
+        chosen=t; t.el.classList.add('scene-picked'); select?.(t);
+      }
+      async function place(t,el,shown=false) {
+        if (!t || busy) return;
+        busy=true; c.quiet(); chosen=null; t.el.classList.remove('scene-picked');
+        if (!el || (!shown && result.allow && !result.allow(t))) await home(t);
+        else {
+          if (shown) result.assist?.();
+          if (fit(t,el)) {
+            await land(t,el);
+            if (done()) { resolve(); return; }
+          } else {
+            result.wrong?.(t,el); await home(t);
+          }
+        }
+        busy=false; arm();
+      }
+      for (const t of items) {
+        t.el.onpointerdown=e=>{
+          if (busy || held) return;
+          const a=c.centre(t.el);
+          pick(t); t.el.setPointerCapture(e.pointerId);
+          held={t,id:e.pointerId,x:e.clientX,y:e.clientY,dx:a.x-e.clientX,dy:a.y-e.clientY};
+        };
+        t.el.onpointermove=e=>{
+          if (held?.id!==e.pointerId) return;
+          c.stir();
+          if (Math.hypot(e.clientX-held.x,e.clientY-held.y)>6) held.drag=true;
+          if (held.drag) move(t,w.toWorld(e.clientX+held.dx,e.clientY+held.dy));
+        };
+        t.el.onpointerup=t.el.onpointercancel=e=>{
+          if (held?.id!==e.pointerId) return;
+          const h=held; held=null;
+          if (e.type==='pointercancel') return place(t);
+          if (!h.drag) return;
+          const nearest=spots.find(el=>{
+            const b=el.getBoundingClientRect();
+            return Math.abs(e.clientX-b.left-b.width/2)<b.width/2+14 &&
+              Math.abs(e.clientY-b.top-b.height/2)<b.height/2+14;
+          });
+          place(t,nearest);
+        };
+        t.el.onclick=e=>{if (!e.detail && !busy) pick(t);};
+      }
+      for (const el of spots) el.onclick=()=>place(chosen,el);
+      arm();
+    }).then(w.live(w.run));
+  }
+  return {files,paint,questions,carry};
+})();

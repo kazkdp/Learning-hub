@@ -268,7 +268,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     front?.remove();
     const print = front = add(host, 'scene-cover', 'canvas');
     await w.ready();
-    if (lesson.outside) await w.outdoors();
+    if (lesson.outside) await w.outdoors(lesson.outside);
     if (print !== front) return;
     const scale = Math.min(2, devicePixelRatio || 1);
     print.width = host.clientWidth * scale; print.height = host.clientHeight * scale;
@@ -284,7 +284,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     reset(); active = true;
     room.dataset.screen = 'board'; room.classList.add('in-scene');
     stage.append(pic); write('');
-    if (outside) await w.outdoors().then(live(w.run));
+    if (outside) await w.outdoors(outside).then(live(w.run));
     await w.start();
     S.species = species;
   }

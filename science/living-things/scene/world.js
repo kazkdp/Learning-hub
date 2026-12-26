@@ -323,7 +323,22 @@ LivingScene.world = function(canvas) {
   }
   // Only the animal lessons load this second box of cut-outs.
   let loadedPaper;
-  function outdoors() {
+  const loadedSets = new Map();
+  function outdoors(set) {
+    if (typeof set === 'string') {
+      if (!loadedSets.has(set)) loadedSets.set(set,ready().then(async()=>{
+        const {files,prepare} = LivingScene.paper[set];
+        await Promise.all(Object.entries(files).map(async ([id,path])=>{
+          if (spr[id]) return;
+          const im = art[id] || new Image();
+          if (!art[id]) im.src = ART[id] = 'living-things/art/'+path;
+          await im.decode(); art[id] = im;
+          cutout(id,im,im.width);
+        }));
+        prepare?.({sheet,cutout,art,paper,seeded});
+      }));
+      return loadedSets.get(set);
+    }
     return loadedPaper ||= ready().then(()=>Promise.all(Object.entries(LivingScene.places.art()).map(async ([name,path])=>{
       const im = new Image();
       im.src = ART[name] = 'living-things/art/'+path;
