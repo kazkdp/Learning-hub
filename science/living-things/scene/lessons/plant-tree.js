@@ -75,7 +75,7 @@ LivingScene.lessons['plant-tree']=(()=>{
   async function seekFlap(api,names,answer,line,result){
     const {w,c}=api,s=w.S,field=LivingScene.field(api);
     const {spots,clear}=field.targets(names.map(n=>[n,...centres[n],...size[n]]),'ring');
-    const help=field.cue('open');help.style.left='76%';
+    const help=field.cue(s.asking?'open':({trunk:'open',branch:'lift',leaf:'fold',root:'bend'})[answer]);help.style.left='76%';
     let held,busy=false,waiting=true;
     if(!s.asking)s.at=answer;
     if(!s.asking)w.wait(5).then(async()=>{
@@ -137,8 +137,8 @@ LivingScene.lessons['plant-tree']=(()=>{
   }
   function threads(names){
     const tags={trunk:{x:-218,y:53},branch:{x:100,y:37},
-      root:{x:86,y:152},leaf:{x:170,y:-118}};
-    return Object.fromEntries(names.map(n=>[n,{...tags[n],px:centres[n][0],py:centres[n][1]}]));
+      root:{x:-243,y:179},leaf:{x:-212,y:-170}};
+    return Object.fromEntries(names.map(n=>[n,{...tags[n],px:centres[n][0],py:n==="root"?165:centres[n][1]}]));
   }
   async function comparePlants(api){
     const {w,c}=api,s=w.S,field=LivingScene.field(api);
@@ -178,5 +178,104 @@ LivingScene.lessons['plant-tree']=(()=>{
     await comparePlants(api);
   }
   const {rows:questions,go}=LivingScene.year.questions('trees','hide');
+  const [root,trunk,branch,leaf]=parts,stem='stem';
+  const tips={trunk:'The trunk is thick.',branch:clues.branch,root:'The roots are at the bottom.',leaf:clues.leaf};
+  const behind='The squirrel is behind the *trunk*. Find it.';
+  const along='It is on a *branch*. Find it.';
+  async function seekTree(api,q,result){
+    const s=tree.start(api,{kind:q.kindOfTree});
+    await hide(api.w,true);
+    await seekFlap(api,q.order,q.choices[0],q.ask,result);
+    if(q.day){
+      q.tip=tips.branch;
+      await hide(api.w);
+      LivingScene.field(api).say(along);
+      await seekFlap(api,q.order,branch,along,result);
+      await red.run(api.w,s.animal,X,42,.53,.93);
+      await red.run(api.w,s.animal,-390,Y,-.55,1.64);
+      s.show=0;
+      await api.w.tween(.54,k=>s.fold.branch=1-k);
+      api.w.look(47,710,524);
+      const ask='Lift the *soil*. What is under there? Hang up its word.';
+      LivingScene.field(api).say(ask);
+      await LivingScene.stroke(api,{name:'soil',line:ask,result,axis:'y',offset:[103,0],size:139,
+        point:p=>api.w.toPic(X,190-p*142),set:p=>s.lid=p});
+      q.clue=n=>clues[n];
+      const order=q.order.map(n=>n===leaf?root:n);
+      await LivingScene.field(api).labels({ask,order,single:true},result,{root:{x:125,y:194,px:X,py:170}});
+    }
+  }
+  async function treeWords(api,q,result){
+    const s=tree.start(api,{kind:q.kindOfTree});
+    if(q.single){
+      s.show=1;
+      Object.assign(s.animal,{x:X+86,y:-25,scale:.26});
+    }
+    if(q.order.includes(root)&&!q.single){
+      s.lid=1;api.w.look(37,717,526);api.w.moveCam(0,true);
+    }
+    await LivingScene.field(api).labels(q,result,threads(q.single?[branch]:q.order));
+  }
+  async function pointTree(api,q,result){
+    const s=tree.start(api,{kind:q.kindOfTree});
+    const options={stem:[sunX,73,53,82],grass:[272,116,68,57]};
+    const rows=q.order.map(n=>[n,...(options[n]||[...centres[n],...size[n]])]);
+    await LivingScene.field(api).touch(q,result,rows,'ring');
+    if(q.wind)await wind(api,true);
+    else {s.react[q.choices[0]]=1;await api.w.wait(1.23);}
+  }
+  function piece(g,draw,name){
+    if(name===root)draw('oak-roots',0,0,210);
+    if(name===trunk)draw('oak-trunk',0,0,212);
+    if(name===branch)draw('oak-bough0',0,0,210);
+    if(name===leaf)draw('oak-leaves0',0,0,207);
+    if(name===stem)draw('sunflower-stem',0,0,27,{sy:1.53});
+  }
+  function cut(api,el,n){
+    const print=api.add(el,'plant-piece','canvas');
+    print.width=print.height=240;
+    const g=print.getContext('2d');g.translate(120,120);piece(g,api.w.stamp(g),n);
+  }
+  async function buildTree(api,q,result){
+    const {w,c}=api,needed=q.single?[branch]:parts;
+    const s=tree.start(api,{sunflower:null,oneGap:q.single,hidden:Object.fromEntries(needed.map(n=>[n,true])),lid:1});
+    w.look(32,717,509);w.moveCam(0,true);
+    const spots=LivingScene.field(api).targets(needed.map(n=>[n,...(n===root?[X,181]:centres[n]),85,82]),'socket').spots;
+    for(const el of spots)cut(api,el,el.dataset.part);
+    const size=LivingScene.garden(api).sizes(q.order.length);
+    const items=q.order.map(n=>{
+      const t=c.thing(n,size,size,'',{});cut(api,t.el,n);return t;
+    });
+    const help=LivingScene.field(api).cue('drag');help.style.left='76%';
+    if(!q.single)q.clue=(n,el)=>parts.indexOf(n)>parts.indexOf(el.dataset.part)?
+      'That part goes higher up.':'That part goes lower down.';
+    await api.match(items,spots,(t,el)=>t.name===el.dataset.part,q.ask,{
+      ...result,single:q.single,get misses(){return result.misses;},
+      async land(t,el){
+        t.el.hidden=el.hidden=true;
+        s.hidden[t.name]=false;
+        await w.tween(.66,k=>s.fit[t.name]=w.pop(k));
+      }
+    });
+    help.remove();
+  }
+  go(1,'trunk',seekTree,behind,tips.trunk,[trunk,branch]);
+  go(1,'branch',seekTree,along,tips.branch,[branch,root]);
+  go(1,'root',seekTree,'It is down by the *roots*. Find it.',tips.root,[root,branch]);
+  go(1,'leaf',seekTree,'It is under the *leaves*. Find it.',tips.leaf,[leaf,trunk]);
+  go(1,'words',treeWords,'Hang up the *words*.',clues,[trunk,branch]);
+  go(2,'three',seekTree,behind,tips.trunk,[trunk,branch,root]);
+  go(2,'wind',pointTree,'Here comes the wind. Which one will *stay still*?','Which one is thick and hard?',[trunk,stem,'grass'],{wind:true});
+  go(2,'where',treeWords,'Where is the squirrel? Hang up the *word*.',clues,[branch,trunk,root],{single:true});
+  go(2,'missing',buildTree,'One part of this tree is *missing*. Find it.',
+    {stem:'That is thin and green.',root:'That goes in the ground.'},[branch,stem,root],{single:true});
+  go(2,'build',buildTree,'Build the *tree*.','That part goes higher up.',parts);
+  const birch={kindOfTree:'birch'};
+  go(3,'birch',seekTree,'A new tree. The squirrel is on a *branch*. Find it.',tips.branch,[branch,trunk,leaf],birch);
+  go(3,'read',pointTree,'Read the word. Find it on the *tree*.','It says trunk.',[trunk,branch,root],{read:trunk});
+  go(3,'which',pointTree,'Which one is a *trunk*?',{stem:'That is a thin, green stem.',branch:'That grows out from the trunk.'},[trunk,branch,stem],birch);
+  go(3,'both',pointTree,'What do the tree and the sunflower *both* have?','Look at the sunflower too.',[leaf,trunk,branch]);
+  go(3,'all',treeWords,'Hang up all four *words* on the birch.',clues,parts,birch);
+  go(1,'apple',seekTree,behind,tips.trunk,[trunk,branch,leaf],{day:true,kindOfTree:'apple'});
   return {title:'Hide and seek in a tree',guided:true,outside:'trees',questions,cover,show,turn};
 })();

@@ -489,6 +489,50 @@ async function sceneLesson(id,probe,errors) {
     await page.mouse.move(end.x-dx,end.y-25,{steps:8});await page.mouse.up();
     await wait(240);await still('8   Tied bow',scene);
   }
+  async function treeTurn(){
+    async function frame(label,condition){
+      if(flag('no-film'))return;
+      await page.waitForFunction(condition);
+      await still(label,scene);await speed(1);
+    }
+    await frame('1   Running to hide',()=>{
+      const a=LivingThingsGame.scene.w.S.animal;
+      if(a.x>-268&&a.y>80){LivingThingsGame.scene.speed=0;return true;}
+    });
+    await page.locator(tag('trunk')).waitFor();
+    await tablet('turn');
+    await press(tag('leaf'));await wait(1800);
+    if(await page.evaluate(()=>LivingThingsGame.scene.w.S.show))errors.push('The wrong flap revealed the squirrel');
+    await press(tag('trunk'));
+    await page.locator(tag('trunk')).waitFor({state:'detached'});
+    await frame('2   The trunk swings open',()=>{
+      const {scene}=LivingThingsGame;
+      if(scene.w.S.show>.54){scene.speed=0;return true;}
+    });
+    await frame('3   Climbing with the tail behind',()=>{
+      const {scene}=LivingThingsGame;
+      if(scene.w.S.animal.run>.45&&scene.w.S.animal.y<46){scene.speed=0;return true;}
+    });
+    await speed(2.5);
+    for(const [n,caption] of [['branch','4   Along the lifted branch'],['leaf','5   An acorn under the leaves'],['root','6   Burying it by the roots']]){
+      await press(tag(n));
+      await page.waitForFunction(n=>LivingThingsGame.scene.w.S.at===n&&LivingThingsGame.scene.w.S.show===1,n);
+      if(n==='root')await wait(240);
+      await still(caption,scene);
+    }
+    const cloud=pull('cloud');await page.locator(cloud).waitFor();await wait(810);
+    const a=await centre(cloud),dx=await page.evaluate(()=>472*LivingThingsGame.scene.w.cam.s);
+    await page.mouse.move(a.x,a.y);await page.mouse.down();
+    await page.mouse.move(a.x-dx*.62,a.y,{steps:15});
+    if(await page.evaluate(()=>LivingThingsGame.scene.w.S.wind<.95))errors.push('The wind did not bend the plant');
+    await still('7   The trunk stays still',scene);
+    await page.mouse.move(a.x-dx,a.y,{steps:10});await page.mouse.up();
+    await page.locator('.label-slot').first().waitFor();await wait(570);
+    await hang(['trunk','branch']);
+    await press(tag('oak'));await press(tag('sunflower'));
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.lid===1);
+    await still('8   Roots in both',scene);
+  }
   async function ladyTurn() {
     const bug = '.joint[aria-label="ladybird"]';
     await speed(1);
@@ -597,11 +641,15 @@ async function sceneLesson(id,probe,errors) {
     if (seconds>30) errors.push("Ollie's turn took over 30 seconds");
     if (flag('ollie')) return;
     await wait(750); await press('.turn-pad');
-    await speed(3); await wait(1550);
+    if(id==='plant-tree'){
+      await speed(1);
+      await page.waitForFunction(()=>LivingThingsGame.scene.w.S.animal?.x<-280);
+    } else {await speed(3);await wait(1550);}
     // Dispatch on the first visible gesture, independently of the stage id.
-    await page.waitForFunction(()=>document.querySelector('[data-door],[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch],[data-view]'));
+    if(id!=='plant-tree')await page.waitForFunction(()=>document.querySelector('[data-door],[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch],[data-view]'));
     const album = await page.locator(item('seed')).count();
-    if (await page.locator('[data-door]').count()) await shopTurn();
+    if(id==='plant-tree')await treeTurn();
+    else if (await page.locator('[data-door]').count()) await shopTurn();
     else if (await page.locator('[data-brush]').count()) await flowerTurn();
     else if (await page.locator('[data-view]').count()) await placesTurn();
     else if (await page.locator('[data-torch]').count()) await torchTurn();
@@ -679,7 +727,19 @@ async function sceneLesson(id,probe,errors) {
         if(flag('calm'))await press('#hear');else await wait(3300);
         if(await page.evaluate(()=>sceneRecords.length))errors.push('Hearing the word scored the answer');
       }
-      if (q.kind==='orderFlowers'){
+      if(q.kind==='seekTree'){
+        await miss(wrong,null,tag(wrong));await press(tag(right));
+        if(q.day){
+          await page.locator(tag('branch')).waitFor({state:'detached'});
+          await press(tag('branch'));await press(pull('soil'));
+          await page.locator('.label-slot').waitFor();await wait(500);await hang(['root']);
+        }
+      } else if(q.kind==='pointTree'){
+        await miss(wrong);await press(item(right));
+      } else if(q.kind==='buildTree'){
+        await miss(wrong,tag(right));
+        for(const n of q.single?[right]:q.choices){await put(n,tag(n),true);await wait(1200);}
+      } else if (q.kind==='orderFlowers'){
         if(q.id==='shop-three')await tablet('many');
         await miss(wrong,tag('vase'));
         for(const [i,n] of q.need.entries()){
@@ -706,7 +766,8 @@ async function sceneLesson(id,probe,errors) {
       } else if(q.kind==='sortPages'){
         await miss(wrong,tag(right));
         for(const n of q.choices){await put(n,tag(n),true);await wait(920);}
-      } else if(q.kind==='wildWords'||q.kind==='shopWords'){
+      } else if(q.kind==='wildWords'||q.kind==='shopWords'||q.kind==='treeWords'){
+        if(q.id==='hide-all')await tablet('many');
         await miss(wrong,tag(right));await hang(q.single?[right]:q.choices);
       } else if (q.kind==='homes' || q.kind==='mixed') {
         if (q.kind==='mixed') await miss(wrong,tag('seashore'));

@@ -4,7 +4,7 @@ LivingScene.trees=(()=>{
   const parts=['root','trunk','branch','leaf'];
   function prepare(box){
     red.prepare(box);
-    box.cutout('tree-roots',box.art.appleTreeRoots,450);
+    otherTrees(box);
     function bark(id,name,x,y,w,h,path){
       const c=box.sheet(w,h),g=c.getContext('2d');
       g.translate(-x,-y);g.clip(new Path2D(path));g.drawImage(box.art[name],0,0);
@@ -41,9 +41,91 @@ LivingScene.trees=(()=>{
       }
     });
   }
-  LivingScene.paper.trees={files:{...LivingScene.lawn.files,...files('squirrel oak oakLeaf appleTreeRoots soil')},prepare};
+  function otherTrees(box) {
+    paint(box,'bough-lining',188,101,(g,fill)=>{
+      fill('#be8558','M1 82Q40 80 67 51C92 29 116 48 157 24L182 8Q166 54 110 56Q79 53 64 78L5 99Z');
+      fill('#e5bb82','M1 82Q40 80 67 51C92 29 116 48 157 24Q127 50 98 48Q83 52 70 57L29 84Z');
+    });
+    const birch=box.art.birch;
+    // Keep the streaks in the white bark lined up with the long axis.
+    paint(box,'birch-trunk',62,199,g=>g.drawImage(birch,120,203,62,148,0,0,62,199));
+    for(let i=0;i<2;i++)paint(box,'birch-bough'+i,158,103,g=>{
+      g.clip(new Path2D(i?'M0 82Q45 75 85 21L74 0L93 15L133 1L98 29L69 63L146 37L92 68L45 80L8 103Z':
+        'M0 80Q55 74 73 50L61 7L83 40L118 1L92 46L153 19L114 51L67 68L12 102Z'));
+      g.translate(0,111);g.rotate(-2.07);
+      g.drawImage(birch,137,212,24,120,-62,-25,127,230);
+    });
+    for(let i=0;i<3;i++)paint(box,'birch-leaves'+i,182,143,g=>{
+      for(let j=0;j<21;j++){
+        const a=j*2.4+i,r=Math.sqrt(1-j/22);
+        g.save();g.translate(90+54*r*Math.sin(a),70+36*r*Math.cos(a));g.rotate(a*.73);
+        g.shadowColor='#353416a6';g.shadowBlur=6;g.shadowOffsetY=4;
+        g.drawImage(box.art.appleLeaf,-19,-30,41,61);g.restore();
+      }
+    });
+    paint(box,'apple-bough',156,102,g=>{
+      g.clip(new Path2D('M0 71Q43 74 60 38L55 11L74 32L114 2L83 40L154 20Q122 46 95 47L71 57Q46 96 8 100Z'));
+      g.translate(0,105);g.rotate(-2.03);
+      g.drawImage(box.art.appleTreeMiddle,171,2,31,105,-70,-30,115,211);
+    });
+    for(const id of ['oak','birch'])paint(box,id+'-roots',294,139,g=>{
+      const rand=box.seeded(id==='oak'?61:31);
+      function root(x,y,a,len,width,depth) {
+        const points=[[x,y]];
+        for(let i=0;i<9;i++){
+          a=a*.95+(rand()-.5)*.4;
+          x+=Math.sin(a)*len/9;y+=Math.cos(a)*len/9;
+          points.push([x,y]);
+        }
+        for(const [dy,colour,k] of [[2,'#60381f',1],[0,id==='oak'?'#b97744':'#c6a480',1],[-1,'#ffdf9a',.28]]){
+          g.lineCap='round';g.strokeStyle=colour;
+          for(let i=1;i<points.length;i++){
+            g.lineWidth=width*k*(1-i/10);g.beginPath();
+            g.moveTo(points[i-1][0],points[i-1][1]+dy);g.lineTo(points[i][0],points[i][1]+dy);g.stroke();
+          }
+        }
+        if(depth)for(const j of [3,6])root(...points[j],a+(j===3?.74:-.83),len*.44,width*.41,depth-1);
+      }
+      for(let i=-3;i<=3;i++)root(147+i*6,2,i*.52,i?115:121,17,2);
+    });
+  }
+  function orchard(g,draw,s,t){
+    const {fold,kind,react}=s,apple=kind==='apple';
+    if(apple){
+      draw('trunk-back',X,112,44,{ay:1,sy:1.4});
+      // Fold just the outer cluster, keeping the centre on the trunk.
+      const edge=X-60;
+      for(const left of [false,true]){
+        g.save();g.translate(edge,0);
+        if(left)g.scale(Math.cos(fold.leaf*2.28),1);
+        g.beginPath();g.rect(0,-240,left?-188:282,282);g.clip();
+        draw('appleTreeTop',60,-25,352,{ay:.94,sy:.65,rot:.03*s.shake*Math.sin(t*21)});
+        g.restore();
+      }
+    }else{
+      draw('birch-bough1',X,-12,173,{ax:.04,ay:.87,sx:-1});
+      draw('birch-leaves1',X,-82,191,{ay:.74,rot:.1*s.shake*Math.cos(t*24)});
+      draw('birch-leaves2',X+112,-45,154,{ay:.71,rot:.13*s.shake*Math.sin(t*24)});
+    }
+    g.save();g.translate(X-25,0);
+    const a=fold.trunk*2.29;
+    g.transform(Math.cos(a),-.1*Math.sin(a),0,1,0,0);
+    if(apple)draw('appleTreeMiddle',31,127,406,{ay:1,sy:1.25});
+    else draw('birch-trunk',25,128,63,{ay:1});
+    g.restore();
+    glow(g,X,43,56,102,react.trunk);
+    if(fold.branch)draw('bough-lining',X+7,9,162,{ax:.05,ay:.9});
+    draw(kind+'-bough'+(apple?'':'0'),X+6,11,167,{ax:.04,ay:.88,rot:-fold.branch*1.07});
+    glow(g,X+96,-20,99,45,react.branch);
+    if(!apple){
+      g.save();g.translate(0,-143);g.scale(1,Math.cos(fold.leaf*2.21));g.translate(0,143);
+      draw('birch-leaves0',X-102,-69,176,{ay:.77,rot:.09*s.shake*Math.sin(t*17)});g.restore();
+      glow(g,X-106,-100,120,76,react.leaf);
+    }
+  }
+  LivingScene.paper.trees={files:{...LivingScene.lawn.files,...files('squirrel oak oakLeaf appleTreeTop appleTreeMiddle appleTreeRoots appleTree birch appleLeaf soil')},prepare};
   const centres={root:[X,122],trunk:[X,49],branch:[X+93,-19],leaf:[X-111,-103]};
-  const holes={trunk:[X,82],branch:[X+103,-30],leaf:[X-108,-61],root:[X-45,132]};
+  const holes={trunk:[X,82],branch:[X+103,-33],leaf:[X-108,-61],root:[X-45,132]};
   function glow(g,x,y,width,height,k){
     if(!k)return;
     g.save();g.translate(x,y);g.scale(width,height);
@@ -60,10 +142,11 @@ LivingScene.trees=(()=>{
     const part=(name,paint)=>{
       if(hidden[name])return;
       const k=s.fit[name]??1;
-      g.save();g.translate(...centres[name]);g.scale(k,k);g.translate(-centres[name][0],-centres[name][1]);
+      g.save();const [x,y]=centres[name]||centres.branch;
+      g.translate(x,y);g.scale(k,k);g.translate(-x,-y);
       paint();g.restore();
     };
-    part('branch',()=>{
+    part(s.oneGap?'fixed':'branch',()=>{
       draw('oak-bough1',X,11,187,{ax:.05,ay:.88,sx:-1,rot:.09});
       draw('oak-bough2',X,-22,149,{ax:.05,ay:.9,rot:-.67});
     });
@@ -78,6 +161,7 @@ LivingScene.trees=(()=>{
       glow(g,X,43,61,104,react.trunk);
     });
     part('branch',()=>{
+      if(fold.branch)draw('bough-lining',X+18,16,177,{ax:.05,ay:.9});
       draw('oak-bough0',X+20,9,183,{ax:.06,ay:.88,rot:-fold.branch*.89});
       glow(g,X+98,-20,96,42,react.branch);
     });
@@ -85,7 +169,7 @@ LivingScene.trees=(()=>{
       leaves(draw,s,t,1,X-31,-67,196);
       leaves(draw,s,t,2,X+54,-89,193);
       leaves(draw,s,t,3,X+141,-55,157);
-      g.save();g.translate(0,-145);g.scale(1,Math.cos(fold.leaf*2.25));g.translate(0,145);
+      g.save();g.translate(X-70,-123);g.transform(1,0,-.35*fold.leaf,Math.cos(fold.leaf*2.25),0,0);g.translate(70-X,123);
       leaves(draw,s,t,0,X-128,-54,180);g.restore();
       glow(g,X-106,-100,120,76,react.leaf);
     });
@@ -93,23 +177,24 @@ LivingScene.trees=(()=>{
   function picture(g,draw,s,t){
     const {lid,react,animal,show,fold,hidden}=s;
     LivingScene.lawn.ground(draw,40);
-    draw('soil',0,Y,764,{ay:.08});
+    draw('soil',0,Y,905,{ay:.08});
     if(!hidden.root){
-      draw('tree-roots',X,Y-7,276,{ay:0,sy:s.fit.root??1});
+      draw(s.kind==='apple'?'appleTreeRoots':(s.kind||'oak')+'-roots',X,Y-7,276,{ay:0,sy:s.fit.root??1});
       glow(g,X,177,149,88,react.root);
     }
     if(s.sunflower){
-      g.save();g.translate(sunX,Y);g.scale(.423,.423);
+      const sx=s.kind==="birch" && lid?247:sunX;
+      g.save();g.translate(sx,Y);g.scale(.423,.423);
       const plant=s.sunflower;
       plant.bend=-1.42*s.wind;plant.tilt=-.54*s.wind;
       plant.react.leaf=react.leaf;plant.react.root=react.root;
       s.paintSun(g,plant,t);g.restore();
-      glow(g,sunX,164,80,52,react.root);glow(g,sunX,19,82,92,react.leaf);
+      glow(g,sx,164,80,52,react.root);glow(g,sx,19,82,92,react.leaf);
     }
     g.save();g.translate(0,Y+2);g.scale(1,Math.cos(lid*Math.PI/2));
-    draw('soil-lid',0,-5,765,{ay:0,sy:.38});g.restore();
-    (s.drawTree||oak)(g,draw,s,t);
-    if(!hidden.root){
+    draw('soil-lid',0,-5,905,{ay:0,sy:.38});g.restore();
+    (s.kind?orchard:oak)(g,draw,s,t);
+    if(!hidden.root && !s.lid){
       g.save();g.translate(X,137);g.scale(1,Math.cos(fold.root*2.18));
       for(const d of [-1,1])draw('tuft2',d*46,0,99,{ay:.92,sx:d,sy:.73,rot:d*.15-s.wind*.87});
       g.restore();
@@ -140,7 +225,7 @@ LivingScene.trees=(()=>{
   }
   function scene(w,props={}){
     const animal=red.animal(X,80);
-    return LivingScene.places.scene([],{outside:picture,surfaceBits:true,animal,walker:animal,react:{},show:0,wind:0,shake:0,
+    return LivingScene.places.scene([],{outside:picture,surfaceBits:true,animal,walker:animal,react:{root:0,trunk:0,branch:0,leaf:0},show:0,wind:0,shake:0,
       lid:0,hidden:{},fit:{},fold:{root:0,trunk:0,branch:0,leaf:0},sunflower:w.adult(),paintSun:w.plant.paint,...props});
   }
   function start(api,props){return LivingScene.places.start(api,[],scene(api.w,props));}

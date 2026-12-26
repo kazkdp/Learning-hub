@@ -47,7 +47,7 @@ LivingScene.squirrel=(()=>{
     leg(-1);arm(-1);
     draw('red-body',145,213,221,{ax:145/221,ay:213/296});
     leg(1);
-    if(a.acorn)draw('acorn',44,207+reach*40,62,{rot:-.43,ay:.55});
+    if(a.acorn)draw('acorn',16,242+reach*40,105,{rot:-.15,ay:.78});
     arm(1);g.restore();
   }
   // A stride advances with distance along the path. Turn around the hip,
