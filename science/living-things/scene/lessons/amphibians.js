@@ -171,6 +171,7 @@ LivingScene.lessons.amphibians=(()=>{
     const rows=F.row(q.order,q.before?82:42,q.choices.length===2?518:586);
     let chosen,scale=0;
     s.overlay=(g,d,t)=>{
+      if(q.order.includes('robin'))F.cards(g,rows);
       if(q.before)animal(g,d,q.before,-24,-99,.8,t);
       for(const [n,x,y] of rows){
         const k=n===chosen?scale:0;
@@ -195,18 +196,23 @@ LivingScene.lessons.amphibians=(()=>{
     }
   }
   async function whereEggs(api,q,result){
-    const s=P.start(api),rows=F.row(q.order,52,574);
+    const s=P.start(api,[],{line:-43}),rows=F.row(q.order,58,574);
     let over,fall=0;
     s.overlay=(g,d,t)=>{
       if(q.step===3)sample(g,d,5,-14,-93,.85,t);
       else if(!over)eggs(g,d,-14,-93,108,t);
+      F.cards(g,rows);
       for(const [name,x,y,width] of rows){
-        g.save();g.beginPath();g.roundRect(x-width/2,y-75,width,150,26);g.clip();
-        g.translate(x,y);
-        if(name==='pond')P.water(g,d,-32,t,false,700,420);
-        if(name==='grass'){d('pond-bank',0,77,821,{ay:1,sy:1.9});d('grass',0,55,96,{ay:1});}
-        if(name==='nest')d('nest',0,5,155);
-        if(name==='wall'){d('wall',0,24,610);d('sun',-29,-53,52);}
+        const b=width-26;
+        g.save();g.translate(x,y);
+        g.beginPath();g.roundRect(-b/2,-64,b,128,14);g.clip();
+        if(name==='pond'){
+          P.water(g,d,-19,t,false,700,420);
+          d('reeds',b/2-15,-14,32,{ay:1});
+        }
+        if(name==='grass'){d('pond-bank',0,83,821,{ay:1,sy:1.9});d('grass',0,48,96,{ay:1});}
+        if(name==='nest')d('nest',0,0,b-4);
+        if(name==='wall'){d('wall',0,27,485);d('sun',-29,-37,49);}
         g.restore();
       }
       if(over)eggs(g,d,api.w.mix(-14,over[1],fall),api.w.mix(-93,60,fall),95,t);

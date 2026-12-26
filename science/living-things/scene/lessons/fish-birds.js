@@ -143,10 +143,18 @@ LivingScene.lessons['fish-birds']=(()=>{
       r[4]=name==='heron'?191:140;
       return A.animal(name,x,water?127:16,name==='heron'?.79:.83);
     });
-    const s=P.start(api,cast,{other:q.day||q.step===3});
+    const s=P.start(api,q.patch?[]:cast,{other:q.day||q.step===3});
     if(q.patch){
-      s.overlay=(g,d,t)=>F.close(g,d,'feathers',0,-110,70,t);
-      for(const r of rows){r[2]=67;cast[rows.indexOf(r)].y=122;}
+      rows.forEach((r,i)=>{
+        r[2]=67;
+        const a=cast[i];
+        a.y=r[2]+a.size*(a.name==='duck'?66:a.name==='snail'?51:44);
+      });
+      s.overlay=(g,d,t)=>{
+        F.close(g,d,'feathers',0,-110,70,t);
+        F.cards(g,rows);
+        for(const a of cast)A.paint(g,d,a,t);
+      };
     }
     const n=await F.touch(api,q,result,rows),a=cast.find(v=>v.name===n);
     await api.w.tween(1.22,k=>{
