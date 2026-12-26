@@ -26,3 +26,30 @@ LivingScene.lawn = (() => {
   }
   return {files,ground,patch,spring,tufts};
 })();
+
+// Two edges of the same lawn, in the distance behind the flowers.
+LivingScene.lawn.edges = box=>{
+  LivingScene.year.paint(box,'wall',820,162,(g,fill)=>{
+    const r=box.seeded(45);
+    g.fillStyle='#b69d82';g.fillRect(0,0,820,162);
+    for(let row=0;row<4;row++){
+      let x=-row%2*64;
+      while(x<820){
+        const w=102+r()*49;
+        g.fillStyle=box.paper(['#d59975','#cd8761','#de9c76','#c07d5d'][Math.floor(r()*4)],box.art.grain);
+        g.beginPath();g.roundRect(x,row*41,w-5,36,5+r()*4);g.fill();
+        g.fillStyle='#ffe4b85c';g.fillRect(x+7,row*41,w-20,3);
+        x+=w;
+      }
+    }
+  });
+  LivingScene.year.paint(box,'path',820,180,(g,fill)=>{
+    fill('#d2b681','M0 0H820V45C627 61 522 182 0 174Z');
+    fill('#ecd9ad','M0 0H820V38C600 60 536 168 0 167Z');
+  });
+};
+LivingScene.lawn.border = (draw,edge)=>{
+  if(!edge)return;
+  draw(edge,0,-220,820,{ay:0});
+  if(edge==='wall')for(let i=-4;i<=4;i++)draw('tuft2',i*84,-42,105,{ay:1,sy:.68});
+};

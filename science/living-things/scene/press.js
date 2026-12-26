@@ -1,6 +1,8 @@
 LivingScene.press = (() => {
   const {paint,files} = LivingScene.year;
   function prepare(box) {
+    LivingScene.lawn.edges(box);
+    box.cutout('book',box.art.book,640);
     const grain = box.seeded(817);
     // Birch boards, with the grain following the bevel and the end grain
     // visible under the paper. The upper platen travels on the same spindle.
@@ -112,7 +114,7 @@ LivingScene.press = (() => {
     g.restore();
   }
   function picture(g,draw,s,t) {
-    const {grass,f,shift,zoom,depth,turn}=s;
+    const {grass,f,shift,depth,turn}=s;
     const bookX=122;
     LivingScene.lawn.ground(draw,-112,shift);
     g.save();g.translate(-shift,0);

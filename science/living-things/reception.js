@@ -487,7 +487,7 @@ function Reception({
     Kit.setting('voice', !voiceOn());
     soundLabels();
   };
-  $('hear').onclick = () => speak($('line').textContent);
+  $('hear').onclick = () => scene.hear() || speak($('line').textContent);
   $('gpBtn').onclick = panel;
   $('go').onclick = () => move(+$('jump').value);
   $('show').onclick = () => {
