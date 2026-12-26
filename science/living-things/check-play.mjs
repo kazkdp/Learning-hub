@@ -1,6 +1,6 @@
 // Plays lessons with a real mouse, the way a child does, and says in words what is wrong.
 //   node science/living-things/check-play.mjs leaf-flower apple-branch        all questions and Ollie's turn
-//   options: --questions or --ollie (only that part), --phone (390 x 844), --calm
+//   options: --questions or --ollie (only that part), --phone (390 x 844)
 // --reminder --no-film with GO=turn waits for help on the first unmarked
 // choice in the animal lessons instead of supplying that answer by mouse.
 // Needs Playwright. Every question starts on a fresh page, so one can't disturb the next.
@@ -42,7 +42,7 @@ const browser = await chromium.launch(!existsSync(chromium.executablePath()) && 
 let bad = 0;
 
 async function open(id, faults) {
-  const context = await browser.newContext({ viewport: size, reducedMotion: flag('calm') ? 'reduce' : 'no-preference' });
+  const context = await browser.newContext({ viewport: size });
   const page = await context.newPage();
   page.on('pageerror', e => faults.push('error: ' + e.message));
   page.on('response', r => { if (r.status() >= 400 && !r.url().includes('favicon')) faults.push('missing file: ' + r.url().split('/science/')[1]); });
@@ -706,7 +706,7 @@ const report = r => {
   console.log((faults.length ? ' ✗ ' : ' ✓ ') + r.text + faults.map(f => '\n     ' + f).join(''));
 };
 for (const id of ids) {
-  console.log('\n' + id + (flag('phone') ? ', phone' : '') + (flag('calm') ? ', calm' : ''));
+  console.log('\n' + id + (flag('phone') ? ', phone' : ''));
   const errors = [], probe = await open(id,errors);
   if (probe.scene) { await sceneLesson(id,probe,errors); continue; }
   const { count, steps } = await probe.page.evaluate(id => ({ count: Lessons.questions[id].length, steps: Object.keys(Lessons.board[id].arrive || {}) }), id);

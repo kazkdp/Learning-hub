@@ -5,7 +5,7 @@
        (all the same width in one question, so the length of a gap never gives the word away);
      - the light: when some parts can be chosen, only those stay bright and the rest of the body fades to the page;
      - a right answer puts its name on the body, so every part he finds ends up with its word beside it.
-   Calm (RULES.md §3): one thing moves at a time, once, and nothing moves with "extra calm" or "reduce motion". */
+   Calm (RULES.md §3): one thing moves at a time, once, and nothing moves if the device asks for reduced motion. */
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';

@@ -262,14 +262,14 @@ const Land = (() => {
     const x=hill?297:309, y=hill?772:301, rise=hill?174:483;
     desk.replaceChildren();
     const node=layer.fold;
-    const angle=Paper.calm()?0:hill?-79:-64;
+    const angle=Paper.still()?0:hill?-79:-64;
     Motion.aim(layer,'angle',angle,180);
-    if (Paper.calm()) node.style.opacity=.22;
+    if (Paper.still()) node.style.opacity=.22;
     await Seasons.wait(780);
     return {node,point:v=>[x,y+rise*(1-v)],next:hill?'mountain':null,
       paint(v) {
         layer.angle=angle*(1-v);
-        if (Paper.calm()) node.style.opacity=.22+.78*v;
+        if (Paper.still()) node.style.opacity=.22+.78*v;
       },end(){ node.style.opacity=''; }};
   }
   async function follow(kind) {
@@ -312,7 +312,7 @@ const Land = (() => {
       paint(v) {
         const {x,y,cx,cy,z}=pose(v);
         o.x=x; o.y=y;
-        if (!Paper.calm()) Object.assign(M.camera,{x:cx,y:cy,z});
+        if (!Paper.still()) Object.assign(M.camera,{x:cx,y:cy,z});
       }};
   }
   return { part,sail,pop,follow,pins,mapPins,homes,places,pieces,paths,front,tags,landscape,find,slide,back };

@@ -86,7 +86,7 @@ const Fossils = (() => {
     Field.$('paper').classList.remove('muted');
     return {node,control:true,point:v=>[768,154+548*v],
       paint(v) {
-        if (!Paper.calm()) node.style.transform='translateY('+v*245+'%) scale('+(1+.32*Math.sin(v*Math.PI))+')';
+        if (!Paper.still()) node.style.transform='translateY('+v*245+'%) scale('+(1+.32*Math.sin(v*Math.PI))+')';
       },
       async end(){
         node.remove();

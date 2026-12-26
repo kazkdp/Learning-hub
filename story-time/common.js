@@ -28,13 +28,13 @@ function button(id,k,name,fn,label=false){
 
 let mode='idle',view=canvas?'watch':'shelf'
 const sensory=Kit.sensory()
-const prefs={music:true,cc:true,sound:true,speed:.92,calm:false,...Kit.setting('storyTimePrefs'),
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches
+const prefs={music:true,cc:true,sound:true,speed:.92,...Kit.setting('storyTimePrefs'),
  mute:!Kit.soundsOn(),read:Kit.setting('readAloud')===true}
-if(sensory.calmVisuals||matchMedia('(prefers-reduced-motion:reduce)').matches)prefs.calm=true
 if(sensory.voiceRate===.85)prefs.speed=.85
 function savePrefs(){
- const {music,cc,sound,speed,calm,read}=prefs
- Kit.setting('storyTimePrefs',{music,cc,sound,speed,calm})
+ const {music,cc,sound,speed,read}=prefs
+ Kit.setting('storyTimePrefs',{music,cc,sound,speed})
  Kit.setting('readAloud',read)
 }
 function mute(){

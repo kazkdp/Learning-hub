@@ -76,7 +76,7 @@ const Shadows = (() => {
     if (travel && travel.shade.isConnected) set(travel.time);
   }
   async function move(from,to,ms=1700) {
-    if (Paper.calm()) Motion.soften();
+    if (Paper.still()) Motion.soften();
     const path=travel={time:from,shade:part('shade')};
     Motion.aim(path,'time',to,67*(1000/ms)**2);
     await Seasons.wait(ms);
@@ -142,7 +142,7 @@ const Shadows = (() => {
         start.drag=true;
       }
       t=Math.max(0,Math.min(2,start.t+dx*1536/desk.clientWidth/597));
-      if (!Paper.calm()) set(t);
+      if (!Paper.still()) set(t);
     });
     on('pointercancel',()=>{start=null;});
     on('pointerup',e=>{

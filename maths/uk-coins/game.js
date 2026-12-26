@@ -39,8 +39,7 @@
   /* ---------- small helpers ---------- */
   if (window.Kit && Kit.loadVoicePack) Kit.loadVoicePack(Kit.url('maths/uk-coins/audio'));
   const say = (t) => { const w = window.CoinWords.spoken(t); if (w) coach.say(w); };   // short, and recorded (words.js)
-  const calm = () => document.documentElement.getAttribute('data-calm') === '1' || document.body.getAttribute('data-calm') === 'true' ||
-    (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const still = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const tip = (t, quiet) => { $('tip').textContent = t || ''; if (t && !quiet) say(t); };
   let ac = null;
   function clink(f) {                                     // a soft coin sound
@@ -58,7 +57,7 @@
   }
   /* A copy of `from` glides to `to` (paper lifted and put down). */
   function glide(from, to, ms) {
-    if (!from || !to || S.dropped || calm() || !from.animate) return Promise.resolve();
+    if (!from || !to || S.dropped || still() || !from.animate) return Promise.resolve();
     const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
     if (!a.width || !b.width) return Promise.resolve();
     const g = from.cloneNode(true);
@@ -365,7 +364,7 @@
       if (it.own && S.put.length >= it.own.length) return;
       S.put.push(Number(v)); clink(1500 + 900 * Math.random()); redraw(); countOn();       // quick taps all count: the coin is down at once, and glides in
       const put = [...$('mat').querySelectorAll('[data-act="remove"]')].pop();
-      if (put && !calm()) { put.style.opacity = 0; glide(el.querySelector('.coin,.note'), put.querySelector('.coin,.note'), 300).then(() => { put.style.opacity = ''; }); }
+      if (put && !still()) { put.style.opacity = 0; glide(el.querySelector('.coin,.note'), put.querySelector('.coin,.note'), 300).then(() => { put.style.opacity = ''; }); }
       return;
     }
     if (a === 'scan') {
@@ -464,8 +463,8 @@
     if (look(it).react && look(it).react(it)) return;
     const buy = scene.querySelector('.forsale');
     if (it.kind === 'pay' || it.kind === 'next') {
-      if (it.world === 'machine') { const h = scene.querySelector('.mhatch'); glide(buy, h, 800).then(() => { h.innerHTML = A.thing(it.item.id); }); if (!calm()) buy.style.opacity = 0; }
-      else { glide(buy, scene.querySelector('.bagbox'), 800); if (!calm()) buy.style.opacity = 0; }
+      if (it.world === 'machine') { const h = scene.querySelector('.mhatch'); glide(buy, h, 800).then(() => { h.innerHTML = A.thing(it.item.id); }); if (!still()) buy.style.opacity = 0; }
+      else { glide(buy, scene.querySelector('.bagbox'), 800); if (!still()) buy.style.opacity = 0; }
       if (it.kind === 'next' && !it.whole) changeLine(it.target - it.price);
       if (!S.demo) S.bought.push({ id: it.item.id, price: it.price });
     }
@@ -480,7 +479,7 @@
     if (it.kind === 'count' && it.help === 2) scene.querySelector('.mbar').outerHTML = bar(it.order, { start: 0 });
     if (it.kind === 'cardok') {
       const c = scene.querySelector('.cardfly'), t = S.token; c.classList.add('tap');
-      setTimeout(() => { if (t !== S.token) return; scene.querySelector('.rscreen').innerHTML = it.answer ? APPROVED : DECLINED; if (it.answer) scene.querySelector('.mjar').outerHTML = jar({ from: it.from, spent: it.price, see: it.see }); clink(900); }, calm() ? 0 : 700);
+      setTimeout(() => { if (t !== S.token) return; scene.querySelector('.rscreen').innerHTML = it.answer ? APPROVED : DECLINED; if (it.answer) scene.querySelector('.mjar').outerHTML = jar({ from: it.from, spent: it.price, see: it.see }); clink(900); }, still() ? 0 : 700);
     }
     if (it.kind === 'card') scene.querySelector('.jnum').textContent = fm(it.answer);
     if (it.kind === 'off') scene.querySelector('.buy').insertAdjacentHTML('beforeend', A.tag(it.answer, { cls: 'now' }));
@@ -772,7 +771,7 @@
   /* ---------- begin ---------- */
   $('sayBtn').addEventListener('click', () => { if (!coach.demo.running && S.it) say(S.ask); });
   $('startPic').innerHTML = [2, 50, 100].map((v) => A.coin(v)).join('');
-  if (window.CoinPlay) window.CoinPlay.setup({ coach, say, at: ladder.at, clink, glide, calm, reach, S, onClose: () => { if (S.started) { coach.hideAllCards(); next(); } else coach.showCard('startCard'); } });
+  if (window.CoinPlay) window.CoinPlay.setup({ coach, say, at: ladder.at, clink, glide, still, reach, S, onClose: () => { if (S.started) { coach.hideAllCards(); next(); } else coach.showCard('startCard'); } });
   coach.bind();
   // the 👪 panel: the side path under its own heading, and its switch
   const row = $('gpStages'), sideBtns = [...row.children].slice(MAIN, TRIPS), tripBtns = [...row.children].slice(TRIPS), sideRow = document.createElement('div');
@@ -789,7 +788,7 @@
   $('gpSums').addEventListener('click', () => { ladder.setSums(ladder.sumsOff); drawSums(); coach.updatePanel(); });
   drawSums();
   /* what the other files with puzzles may use */
-  const G = { S, CD, A, scene, tray, $, fm, sum, say, tip, ask, clink, glide, calm, fit, redraw, win, miss, armIdle, coinBtn, checkBtn, reader, reach, yesNo, APPROVED, DECLINED, DRAW, coach, solve };
+  const G = { S, CD, A, scene, tray, $, fm, sum, say, tip, ask, clink, glide, still, fit, redraw, win, miss, armIdle, coinBtn, checkBtn, reader, reach, yesNo, APPROVED, DECLINED, DRAW, coach, solve };
   Object.keys(window.CoinLooks || {}).forEach((k) => { LOOKS[k] = window.CoinLooks[k](G); });
   coach.updatePanel(); coach.showCard('startCard');
 

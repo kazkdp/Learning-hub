@@ -27,7 +27,7 @@ Do them in this order without stopping in between. Commit and push after each. T
 - In the UK about 200 to 300 earthquakes are recorded in a year, and people feel only about 20 to 30 of them. Nearly all are small. There are no active volcanoes in the UK.
 - Not every mountain is a volcano.
 - Slow things use the time bar and say how long.
-- **Calm, not frightening:** no sudden flash or bang, nothing falls down, no house near a volcano or on a plate edge. The one shake in stage 59 is small and under 2 seconds, and moves the picture inside its frame, never the page. In calm mode nothing shakes: rings spread instead.
+- **Calm, not frightening:** no sudden flash or bang, nothing falls down, no house near a volcano or on a plate edge. The one shake in stage 59 is small and under 2 seconds, and moves the picture inside its frame, never the page.
 
 ## 3. Truth rules for climate
 
@@ -548,7 +548,7 @@ After each phase:
 - **The map:** the UK pin is on the UK. Near rings are on an edge and far rings aren't. Each zone ring lies well inside its zone. The Sahara is dry, the Amazon tropical, the UK temperate, Antarctica polar.
 - On an upright tablet the crust, the vent and the crater can be tapped easily, and all four tags fit clear of each other.
 - Tags clear of arrows and rings, on both sizes, before and after a tap. The answer card covers nothing he needs, in every picture of the list.
-- One play in calm mode: no shake, the folding and the eruption as still pictures that melt. One play with sound off and no speech voice.
+- One play with sound off and no speech voice.
 - The folding, the lava and the map with all its dots at 4 times slowed CPU: they stay smooth enough to follow.
 - The page is never wider than the window.
 - A saved game at stage 52 goes on to stage 53. Then one question in stages 23, 24, 42 and 52, and one round of the old What is it? Don't test the older stages again.

@@ -85,7 +85,7 @@
     shell.remove();
     const lid=box(document.createElement('i'),[645,394,23,18]);
     lid.style.cssText+=';background:#97622e;border-radius:50%;transform-origin:top';
-    if(!Paper.calm())b.world.pieces.append(lid);
+    if(!Paper.still())b.world.pieces.append(lid);
     await motion(lid,[0,1,0].map(y=>({scale:'1 '+y})),420);
     lid.remove();
   }

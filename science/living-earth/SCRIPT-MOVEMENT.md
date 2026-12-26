@@ -140,7 +140,7 @@ How often: after his first right answer about the fact in a sitting, then never 
 - **If he does nothing** for 12 seconds, the line is said once more and the thing pulses. After 12 more, the world does it by itself, he hears the line, and play goes on. That is fine and nobody mentions it.
 - **One thing moves a lot at a time.** The rest is still, or only sways.
 - **No surprises.** Nothing flies at him quickly, nothing flashes, and nothing covers the card or the answers. The lightning rule in `SCRIPT-2.md` stays.
-- **Calm mode** (`prefers-reduced-motion`): layers don't slide apart, nothing leaves the frame, and pictures fade gently from one to the next. Every movement still works, by tap.
+- **No calm mode:** there is one version of every movement, calm for everyone (`RULES.md` §3).
 - **Sound:** soft paper sounds made the way the demo makes them, quiet, and only for what he does himself. They keep to the hub's sound setting.
 
 ## 9. The order to work in
@@ -158,7 +158,7 @@ The movement code goes in its own file, `motion.js`, with each hand movement in 
 ## 10. Before you hand it back
 
 - `node tools/check-game.mjs science/living-earth.html` and `node tools/check-all.mjs` pass.
-- Played at 1366×650, 1180×820 and 820×1180 with no console errors: once with drags, once with taps only, once in calm mode, and once doing nothing at all.
+- Played at 1366×650, 1180×820 and 820×1180 with no console errors: once with drags, once with taps only, and once doing nothing at all.
 - Twelve questions in a row, watching only the joins. The world never empties, never jumps, never goes back to the whole picture in between, and no edge of paper shows.
 - Every tap area still sits on its thing, in every place, after the camera has moved.
 - Scores are the same as before: one `Stars` call for each question, none for a hand movement.

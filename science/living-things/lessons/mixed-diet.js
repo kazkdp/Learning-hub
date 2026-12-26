@@ -56,8 +56,8 @@
     const leaves=b.world.get('hedge');
     await Promise.all([motion(flock,[{translate:'0 0'},{translate:'-5% -7%',rotate:'9deg'},
       {translate:'-14% -22%',rotate:'14deg',scale:'.76'},{translate:'-21% -26%',scale:'.61'}],860),
-      (async()=>{await wait(Paper.calm()?130:475);leaves.before(flock);})(),
-      (async()=>{for(let i=0;i<5;i++){flight.src=url(i%2?'wings':'flight');await wait(Paper.calm()?24:155);}})()]);
+      (async()=>{await wait(Paper.still()?130:475);leaves.before(flock);})(),
+      (async()=>{for(let i=0;i<5;i++){flight.src=url(i%2?'wings':'flight');await wait(Paper.still()?24:155);}})()]);
     flock.remove();
     const birdIn=b.add('flight',[565,116,245,210]);
     await motion(birdIn,[{translate:'79% -120%'},{translate:'22% -17%'},{translate:'0 0'}],880);

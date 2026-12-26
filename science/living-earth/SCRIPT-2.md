@@ -50,7 +50,7 @@ One season fades into the next in about 1.5 seconds, as the snow does now. Winte
 
 ### Truth and safety rules
 
-- **Lightning is one soft flash.** The sky gets a little lighter once and fades back over 0.6 seconds, and the bolt shows for 1.5 seconds. Never two flashes within 4 seconds, never a flicker, never a full white screen. In calm mode the bolt simply appears, with no change in the light.
+- **Lightning is one soft flash.** The sky gets a little lighter once and fades back over 0.6 seconds, and the bolt shows for 1.5 seconds. Never two flashes within 4 seconds, never a flicker, never a full white screen.
 - **Thunder is a low, soft rumble** made in code, about 2 seconds long, starting 2 seconds after the bolt. It follows the hub's sound switch. When sounds are off, the word "thunder" on its tag stands in for it.
 - **A storm never starts by itself.** It waits until Ollie or the child presses the storm cloud.
 - With the rainbow, the Sun sits at the far left edge of the picture, half out of it, and the rainbow is on the right. A real rainbow is always on the other side of the sky from the Sun.
@@ -523,7 +523,7 @@ The Moon must not look like the Sun: no rays, no yellow. The clock and the "very
 - `node tools/check-game.mjs science/living-earth.html` and `node tools/check-all.mjs` pass.
 - Played from stage 1 to the end in a browser at 1366×650, 1024×768 and 820×1180, clicking only what can be seen, with no console errors.
 - Each question in this script has been seen at least once, and each wrong choice has been tried.
-- One full play in calm mode, and one using only taps, with no dragging.
+- One full play using only taps, with no dragging.
 - Stages 1 to 3 look and play as they did before.
 - A saved game from the three-stage version opens at the right place and goes on to stage 4.
 - A child who taps at random stays in stage 1.

@@ -34,7 +34,7 @@
       S.lastTarget = it.concept = key(x);
       return x;
     }
-    // A short move, a frame at a time; with "Extra calm" or reduced motion it goes straight to its end.
+    // A short move, a frame at a time; with the device's reduce motion on it goes straight to its end.
     function animate(ms, fn) {
       const it = G.current();
       if (!G.motionOK()) { fn(1); return Promise.resolve(); }

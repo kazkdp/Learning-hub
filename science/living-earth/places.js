@@ -220,7 +220,7 @@ const Places = (() => {
     desk.querySelectorAll('.hit,.zone,.shine,.trace').forEach(el=>el.remove());
     // Turn a fan of longitude strips under the two stationary polar caps.
     const bands=[], count=32;
-    if (!Paper.calm()) for (let i=0;i<count;i++) {
+    if (!Paper.still()) for (let i=0;i<count;i++) {
       const band=document.createElement('div');
       band.className='longitude';
       band.style.left=i*100/count+'%';
@@ -235,7 +235,7 @@ const Places = (() => {
         const dx=offset(i);
         band.style.transform='translateX('+dx*100+'%) scaleX('+(1+offset(i+1)-dx)+')';
       });
-      if (Paper.calm()) skin.style.opacity=.4+.6*v;
+      if (Paper.still()) skin.style.opacity=.4+.6*v;
     }
     paint(0);
     await Promise.all(bands.map(b=>b.animate({transform:['none',b.style.transform]},800).finished));
@@ -253,11 +253,11 @@ const Places = (() => {
       await tile.firstChild.decode().catch(()=>{});
     }
     const frames=(a,b)=>back?[b,a]:[a,b];
-    const zoom=Paper.calm()?'none':'scale(3.2)';
+    const zoom=Paper.still()?'none':'scale(3.2)';
     node.style.transform=back?'none':zoom;
     tile.style.opacity=back?0:1;
     await Promise.all([node.animate(frames({transform:'none'},{transform:zoom}),930).finished,
-      tile.animate(frames({opacity:0,transform:Paper.calm()?'none':'scale(.08)'},{opacity:1,transform:'none'}),930).finished]);
+      tile.animate(frames({opacity:0,transform:Paper.still()?'none':'scale(.08)'},{opacity:1,transform:'none'}),930).finished]);
     if (back) tile.remove();
     return tile;
   }

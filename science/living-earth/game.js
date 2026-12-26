@@ -160,7 +160,7 @@
     const target = Motion.destination(key,current?.q || {place:'world'});
     copy ||= lift(token);
     btn.style.visibility = 'hidden';
-    if (hand && Paper.calm()) {
+    if (hand && Paper.still()) {
       await hand.go(target, { low:.5 });
     } else if (hand) {
       hand.hold(true);
@@ -259,7 +259,7 @@
     armIdle();
   }
   function pulse() {
-    if (!Paper.calm()) $('frame').animate([{scale:1},{scale:1.014},{scale:1}], 1000);
+    if (!Paper.still()) $('frame').animate([{scale:1},{scale:1.014},{scale:1}], 1000);
   }
   function armIdle() {
     clearTimeout(idle);
@@ -283,7 +283,7 @@
       if (seq !== reading) return;
       const btn = answer(key);
       if (!btn) return;
-      if (!Paper.calm()) btn.classList.add('reading');
+      if (!Paper.still()) btn.classList.add('reading');
       await say(key, 840);
       btn.classList.remove('reading');
     }
@@ -430,7 +430,7 @@
         if (current !== item) return;
         await returnPiece(key);
         if (current !== item) return;
-      } else if (!Paper.calm()) {
+      } else if (!Paper.still()) {
         const el = answer(key) || Motion.pieces[key]?.node;
         el?.animate([{rotate:'0deg'},{rotate:'-4deg'},{rotate:'3deg'},{rotate:'0deg'}], 330);
       }

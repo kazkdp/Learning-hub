@@ -81,7 +81,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
     stir(); prompted?.();
     if (++level === 1) {
       S.nudge = 1; say(hint);
-      if (!w.calm) from?.animate([{translate:'0 0'}, {translate:'0 -9px'}, {translate:'0 0'}], 750);
+      if (!w.still) from?.animate([{translate:'0 0'}, {translate:'0 -9px'}, {translate:'0 0'}], 750);
     } else if (level === 2) {
       from?.classList.add('scene-glow'); to?.classList.add('scene-glow');
     } else if (from && perform) {

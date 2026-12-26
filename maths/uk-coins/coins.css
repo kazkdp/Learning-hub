@@ -215,7 +215,6 @@ button { font-family: inherit; color: inherit; }
   .receipt { font-size: .95rem; padding: 8px 14px 14px; gap: 1px; } .scanme .thing { width: 20dvh; } .weigh { font-size: 1rem; }
   .app-shell { padding: 4px 12px 6px; gap: 5px; } .prompt { min-height: 36px; } .say { width: 40px; height: 40px; } .tip-row { min-height: 30px; } .paper { gap: 6px; padding: 5px 12px; } .thing, .wide .thing, .shelfitem .thing { width: 21dvh; } .ans { min-height: 48px; padding: 4px 18px; } .purse { padding: 5px 16px; } .check.lh-btn { min-height: 48px; } .mat { min-height: 84px; padding: 6px 12px 32px; } .onecoin { min-height: 60px; padding: 0; } .mbar { margin-bottom: 22px; } .demo-banner { padding: 2px 14px; } .way .mbar { height: 20px; margin-bottom: 22px; } .way:first-child .mbar { margin-bottom: 0; } .mat.thin { min-height: 48px; padding: 0 10px; } .machine { padding: 5px; gap: 3px; width: 130px; } .machine .thing { width: 44px; } .mhatch { height: 24px; } .cbtn { min-width: 48px; min-height: 48px; padding: 2px; } .pair { max-height: 30dvh; aspect-ratio: auto; height: 30dvh; } .big-btn.lh-btn { min-height: 48px; margin-top: 8px; }
 }
-html[data-calm="1"] *, body[data-calm="true"] * { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
   /* ---------- cards: start, new kind, end (the coach shows them) ---------- */

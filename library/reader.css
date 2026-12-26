@@ -101,5 +101,4 @@ html[data-ruler="1"] .ruler.is-on { display: block; }
 .phonics-pill.under { transform: translate(-50%, 0); }
 .message { margin: auto; max-width: 520px; background: var(--paper); border-radius: 18px; padding: 28px; --cloth: #4D735A; --p: 5px; }
 
-html[data-calm="1"] .edge { transition: none; }
 @media (prefers-reduced-motion: reduce) { .edge { transition: none; } }

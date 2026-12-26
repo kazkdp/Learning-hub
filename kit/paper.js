@@ -2,9 +2,9 @@
      Paper.label({ word, pin: [x, y], at: [x, y], size, width, state })   svg text for a name on a card tag, tied by a thread to a
         brass pin. "at" is the middle of the tag; the hole and thread are on the side nearest the pin. state: '' | 'is-empty' | 'is-right' | 'is-hint'.
         In one question give every empty tag the same width, so its length doesn't give the word away: Paper.widest(words, size).
-     Paper.glide(el, target, { scale, ms })   a piece lifts, slides to the middle of target and settles there; a promise. With extra calm or
+     Paper.glide(el, target, { scale, ms })   a piece lifts, slides to the middle of target and settles there; a promise. If the device asks for
         reduce motion it is simply there. It only moves the element with a transform: afterwards put the piece in its place yourself.
-     Paper.calm()   true when nothing should move. */
+     Paper.still()   true when nothing should move. */
 (function (root) {
   'use strict';
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -28,15 +28,14 @@
       '<circle class="pp-tack" cx="' + n(o.pin[0]) + '" cy="' + n(o.pin[1]) + '" r="' + n(8 * u) + '"/><circle class="pp-tack-shine" cx="' + n(o.pin[0] - 2.4 * u) + '" cy="' + n(o.pin[1] - 2.4 * u) + '" r="' + n(2.3 * u) + '"/></g>';
   }
 
-  const calm = () => document.body.dataset.calm === 'true' || document.documentElement.dataset.calm === '1' ||
-    !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const still = () => !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   function glide(el, target, o) {
     o = o || {};
     const f = el.getBoundingClientRect(), t = target.getBoundingClientRect(), k = o.scale || 1;
     const dx = t.left + t.width / 2 - f.left - f.width / 2, dy = t.top + t.height / 2 - f.top - f.height / 2;
     const there = 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')';
-    if (calm() || !el.animate) { el.style.transform = there; return Promise.resolve(); }
+    if (still() || !el.animate) { el.style.transform = there; return Promise.resolve(); }
     const ms = o.ms || Math.min(1100, 520 + Math.hypot(dx, dy) * 0.7);
     return el.animate([
       { transform: 'none', easing: 'ease-out' },
@@ -45,5 +44,5 @@
       { transform: there }                                                                                                      // it settles
     ], { duration: ms, fill: 'none' }).finished.then(() => { el.style.transform = there; }, () => {});
   }
-  root.Paper = { label, widthOf, widest, glide, calm };
+  root.Paper = { label, widthOf, widest, glide, still };
 })(window);

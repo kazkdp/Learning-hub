@@ -1,6 +1,6 @@
 /* Learning Hub – Shared SEND Executive Function, Sensory Profile & Sync Core (kit/hub-core.js)
    Pure logic shared by the browser hub (window.HubCore) and Node unit tests (module.exports):
-   - Sensory Profile (voice rate, calm visuals, reading ruler, spacious text, sitting length)
+   - Sensory Profile (voice rate, reading ruler, spacious text, sitting length)
    - Optional "Now & Next" Visual Schedule (TEACCH daily session plan, auto-tick on completion)
    - Portable Device Sync Code (checksum-verified offline transfer between Chromebook & tablet)
    - "This Week at the Kitchen Table" screen-free real-world coaching matched to Focus Areas */
@@ -10,7 +10,6 @@
   /* ---------- 1. Sensory Profile ---------- */
   var SENSORY_DEFAULTS = {
     voiceRate: 1.0,       // 0.85 (calm slow) or 1.0 (natural)
-    calmVisuals: false,   // flat matte paper, reduced contrast edges, no flying stars
     readingRuler: false,  // subtle horizontal highlight band on reading passages
     spaciousText: false,  // extra letter/word/line spacing for visual-stress relief
     sittingLength: 10     // 5, 8, or 10 items per sitting
@@ -24,7 +23,6 @@
     if (len !== 5 && len !== 8 && len !== 10) len = 10;
     return {
       voiceRate: rate,
-      calmVisuals: !!s.calmVisuals,
       readingRuler: !!s.readingRuler,
       spaciousText: !!s.spaciousText,
       sittingLength: len
@@ -36,8 +34,6 @@
     if (!d || !d.documentElement) return;
     var s = normalizeSensory(sensory);
     var el = d.documentElement;
-    if (s.calmVisuals) el.setAttribute('data-calm', '1');
-    else el.removeAttribute('data-calm');
     if (s.spaciousText) el.setAttribute('data-spacious', '1');
     else el.removeAttribute('data-spacious');
     if (s.readingRuler) el.setAttribute('data-ruler', '1');

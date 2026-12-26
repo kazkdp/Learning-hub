@@ -51,7 +51,7 @@ In `world`, Sun 1330 goes with cloud 700, and Sun 560 goes with cloud 1130, so t
 - Nothing in the world talks or has a face. The voice says "This is a cloud", never "I am a cloud".
 - Never say "Look at the Sun". Children must not learn to look at the real one.
 
-**Calm mode** (`Paper.calm()`): things are simply in their place. Rain and snow are shown as still drops and flakes. The bent tree, blown washing and leaning boat are shown without moving, and that is still enough to answer every question.
+**No calm mode:** the app is calm by default and has one version only (`RULES.md` §3).
 
 ## 3. How every stage runs
 
@@ -153,7 +153,7 @@ First question after the scene: `s1-rain`.
 |---|---|---|---|---|
 | `s2-snow` | Tap the snow. | falling snow or white ground | "It is white." | "This is the snow." |
 | `s2-cold` | Tap something cold. | falling snow or white ground | "Snow is cold." | "The snow is cold." |
-| `s2-wind` | Tap something the wind is moving. | tree, washing or boat | "Look for something that moves." In calm mode: "Look for something that is leaning." | "The wind moves the tree." (or washing, or boat) |
+| `s2-wind` | Tap something the wind is moving. | tree, washing or boat | "Look for something that moves." | "The wind moves the tree." (or washing, or boat) |
 
 - With `s2-snow` and `s2-cold`, the other choices are the Sun, then the Sun and the house. This is the one time the Sun shows while it snows. Rain never shows.
 - With `s2-wind`, the other choices are the house, the mountain and the cliff, because the wind doesn't move them.
@@ -253,7 +253,7 @@ Rain, wind and snow may have a very quiet sound of 2 or 3 seconds, made in code 
 - `node tools/check-game.mjs science/living-earth.html` has no errors except that the app isn't registered yet, which is Claude's job.
 - Played from start to finish in a browser at 1366×650, 1024×768 and 820×1180, clicking only what can be seen, with no console errors.
 - Each question in this script has been seen at least once, and each wrong choice has been tried.
-- One full play in calm mode, and one using only taps, with no dragging.
+- One full play using only taps, with no dragging.
 - A child who taps at random stays in stage 1.
 - The screenshots pass the "Is it premium yet?" list in `PAPER-LOOK.md`.
 - Hand back: your branch name, screenshots of each stage's scene and each kind of question, and a list of anything you had to change from this script and why.

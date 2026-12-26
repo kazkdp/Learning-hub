@@ -119,5 +119,4 @@ body[data-paper] .lh-card { background: var(--paper-weave) 0 0 / var(--paper-wea
 body[data-paper] .lh-btn--primary { background: var(--paper-weave) 0 0 / var(--paper-weave-size) var(--paper-lead); color: var(--paper-lead-ink); border-radius: 10px; box-shadow: var(--paper-lift); }
 body[data-paper] .lh-btn--secondary { --paper-edge: var(--paper-card-edge); background: var(--paper-weave) 0 0 / var(--paper-weave-size) var(--paper-card); border: 0; border-radius: 10px; box-shadow: var(--paper-lift); }
 
-body[data-calm="true"] :is(.pp-card, .pp-key, .pp-piece), html[data-calm="1"] :is(.pp-card, .pp-key, .pp-piece) { transition: none; }
 @media (prefers-reduced-motion: reduce) { .pp-card, .pp-key, .pp-piece { transition: none !important; } }

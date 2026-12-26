@@ -55,9 +55,9 @@
     const beats=Array.from({length:23},(_,i)=>Math.sin(i*Math.PI/2));
     const bite=async()=>{
       if(!eat)return;
-      await wait(Paper.calm()?0:ms*.41);
+      await wait(Paper.still()?0:ms*.41);
       el.src=Garden.url('gulp');
-      await wait(Paper.calm()?160:ms*.18);
+      await wait(Paper.still()?160:ms*.18);
       el.src=Garden.url('goldfish');
     };
     await Promise.all([motion(parent,times.map(k=>({...k,left:parseFloat(k.left)-w/18+'%',top:parseFloat(k.top)-h/12+'%'})),ms),

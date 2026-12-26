@@ -103,6 +103,6 @@ After a fix, play again only what the fix touched.
 
 **Ollie's voice:** don't record anything. The device's own voice says the lines, and another model records them later. `VOICE-TO-RECORD.md` keeps the list.
 
-**Hand back:** the branch name, the last lines `check-play` said each time (mouse, calm), the sheets joined into one picture, and a short, honest list of what is different from the script, what you couldn't test and what you aren't sure of. A missing line costs more than a fault you admit.
+**Hand back:** the branch name, the last lines `check-play` said each time, the sheets joined into one picture, and a short, honest list of what is different from the script, what you couldn't test and what you aren't sure of. A missing line costs more than a fault you admit.
 
 **Claude,** once: reads that list, looks at that one sheet, runs `check-all` and publishes when Kas says so. Claude doesn't play it again and doesn't fix it. A fault goes back to ChatGPT as one short list.

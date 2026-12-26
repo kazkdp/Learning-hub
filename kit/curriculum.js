@@ -98,7 +98,7 @@
       id: 'aet-sensory',
       name: 'Sensory Processing & Access',
       pfa: 'pfa-health',
-      desc: 'Using tailored calm visuals, slower British voice speed, shorter sittings and the Reading Ruler to reduce overload.'
+      desc: 'Using a slower British voice speed, shorter sittings and the Reading Ruler to reduce overload.'
     },
     {
       id: 'aet-indep',
@@ -2403,7 +2403,6 @@
         var activeSupports = [];
         if (sensory.voiceRate && Number(sensory.voiceRate) < 0.95) activeSupports.push('0.85× calm voice');
         if (sensory.sittingLength && Number(sensory.sittingLength) < 10) activeSupports.push(sensory.sittingLength + '-item sittings');
-        if (sensory.calmVisuals) activeSupports.push('extra-calm visuals');
         if (sensory.spaciousText) activeSupports.push('spacious reading text');
         if (sensory.readingRuler) activeSupports.push('reading ruler');
         if (totalHubTried > 0) {
@@ -3354,7 +3353,7 @@
   }
 
   var api = {
-    version: 66,
+    version: 67,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

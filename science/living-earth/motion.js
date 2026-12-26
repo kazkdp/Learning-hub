@@ -10,7 +10,7 @@ const Motion = (() => {
   let curls, weather='still',place='world',drift,wind=false,precip='',ready;
   const pause=ms=>new Promise(done=>setTimeout(done,ms));
   const part=k=>pieces[k].node;
-  const calm=Paper.calm;
+  const still=Paper.still;
   const make=(parent,cls,html='')=>{
     const el=document.createElement('div');
     el.className=cls;
@@ -36,7 +36,7 @@ const Motion = (() => {
     else wake();
   });
   function aim(o,key,to,s=72,d=2*Math.sqrt(s)*.95) {
-    if (calm() && !['opacity','snow','bend'].includes(key)) {
+    if (still() && !['opacity','snow','bend'].includes(key)) {
       goals.get(o)?.delete(key); o[key]=to; o['v'+key]=0;
       dirty=true; wake(); return;
     }
@@ -185,8 +185,7 @@ const Motion = (() => {
     const changed=goals.size||dirty;
     for (let i=0;i<steps;i++) springs(dt/steps);
     if (changed) { Hands.paint(); Shadows.drawMotion(); }
-    const still=calm();
-    let moving=wind&&!still;
+    let moving=wind&&!still();
     if (moving) {
       for (const [i,k] of Weather.moving.world.entries())
         pieces[k].tilt=pieces[k].bend*Math.sin(clock*(3+i)+i)*[5,8,5][i];
@@ -195,7 +194,7 @@ const Motion = (() => {
     else if (moving) for (const k of Weather.moving.world) render(pieces[k]);
     for (const d of drops) {
       if (d.band.opacity<=.001) continue;
-      const t=(d.phase+(still?0:clock*d.speed))%1;
+      const t=(d.phase+(still()?0:clock*d.speed))%1;
       const y=(t-.5)*d.band.h-10;
       d.node.style.transform=`translate3d(${d.speed<1?Math.sin(t*7)*36-50:-50}%,${y*unit}px,0)`;
       moving ||= !still;
@@ -221,7 +220,7 @@ const Motion = (() => {
     return {sun,cloud,'cloud-a':q.weather==='cloudy'?other:cloud,'cloud-b':[alt?680:x+w*.82,y+(w===W?266:313)]};
   }
   function soften() {
-    if (!calm()) return;
+    if (!still()) return;
     const previous=root.cloneNode(true);
     previous.removeAttribute('id');
     previous.className='last-view';
@@ -245,11 +244,11 @@ const Motion = (() => {
   function move(o,x,y,s=90) { aim(o,'x',x,s);aim(o,'y',y,s); }
   function lift(on,o=pieces.cloud) {
     if (on) fit();
-    const home=on&&!calm()?out:o.home.sheet;
+    const home=on&&!still()?out:o.home.sheet;
     if (o.node.parentNode!==home) { home.append(o.node); dirty=true; }
-    o.node.classList.toggle('raised',on&&!calm());
-    if (on&&!calm()&&o.key==='cloud') o.squash=.24;
-    aim(o,'squash',0,230,13);aim(o,'lift',on&&!calm()?1:0,60,12);
+    o.node.classList.toggle('raised',on&&!still());
+    if (on&&!still()&&o.key==='cloud') o.squash=.24;
+    aim(o,'squash',0,230,13);aim(o,'lift',on&&!still()?1:0,60,12);
   }
   function gust(on,fly=false) {
     wind=on;
@@ -260,7 +259,7 @@ const Motion = (() => {
       aim(pieces[k],'bend',+on,84);
       if (!on) aim(pieces[k],'tilt',0,84);
     }
-    if (on && fly && !calm()) leaves.forEach(({j},i)=>leaves[i].start=clock+j*.2);
+    if (on && fly && !still()) leaves.forEach(({j},i)=>leaves[i].start=clock+j*.2);
     wake();
   }
   function fall(type) {
@@ -295,10 +294,10 @@ const Motion = (() => {
       for (const {leaf} of leaves) { leaf.style.opacity=0; leaf.style.transform="none"; }
       goals.clear(); Seasons.opening();
       for (const l of Object.values(layers)) if (l.sheet) {
-        l.snow=0; l.angle=calm()||!l.whites.length?0:-96;
+        l.snow=0; l.angle=still()||!l.whites.length?0:-96;
       }
       for (const o of Object.values(pieces)) {
-        o.opacity=+(o.bend!=null); o.size=o.opacity&&!calm()?0:1;
+        o.opacity=+(o.bend!=null); o.size=o.opacity&&!still()?0:1;
         if (o.opacity) o.tilt=o.bend=o.snow=0;
       }
       layers.wash.opacity=0; draw();
@@ -313,7 +312,7 @@ const Motion = (() => {
     if (opened) return;
     opened=true;
     const order=['far','mountain','middle','front'];
-    if (calm()) return;
+    if (still()) return;
     for (const key of order) {
       if (id!==epoch) return;
       aim(layers[key],'angle',0,42,9.5);
@@ -367,20 +366,20 @@ const Motion = (() => {
     pieces.rain.bottom=q.rainBottom;
     Seasons.arrive(q,pos);
     const travelling=q.place!==place || camera.z!==W/views[q.place][2];
-    if (travelling || calm() && pieces.cloud.y>350 && want.cloud) soften();
+    if (travelling || still() && pieces.cloud.y>350 && want.cloud) soften();
     for (const [k,on] of Object.entries(want)) {
       const o=pieces[k];
       if (on) {
         if (o.opacity<.001) {
           const [x,y]=pos[k];
-          o.x=q.placed||calm()?x:k==='sun'?(x<500?-230:W+230):-350;
+          o.x=q.placed||still()?x:k==='sun'?(x<500?-230:W+230):-350;
           o.y=y;
         }
         // Match the cloud and camera springs during a change of place.
         move(o,...pos[k],travelling?120:fast?180:90);
         aim(o,'opacity',1,120);
       } else if (o.opacity>0) {
-        if (!calm()) move(o,k==='sun'?o.x:W+380,k==='sun'?730:o.y,85);
+        if (!still()) move(o,k==='sun'?o.x:W+380,k==='sun'?730:o.y,85);
         aim(o,'opacity',0,k==='sun'?45:40);
       }
     }
@@ -422,7 +421,7 @@ const Motion = (() => {
   function reward(k) {
     if (k==='cloud') fall('rain');
     if (k==='sun') Seasons.animate(part(k).firstChild,[{rotate:'0deg'},{rotate:'25deg'}],900);
-    if (k==='rain'&&!calm()) for (const dx of [-90,0,90]) {
+    if (k==='rain'&&!still()) for (const dx of [-90,0,90]) {
       const splash=make(layers.air.sheet,'piece paper-target');
       splash.dataset.part='splash';
       Object.assign(splash.style,position([pieces.rain.x+dx,pieces.rain.y+pieces.rain.h/2,68,16]));

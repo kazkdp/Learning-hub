@@ -38,7 +38,7 @@
   const child=[p('child',childAt,'@standingChild'),p('frame',[451,296,267,576],'@viewFrame',{objectFit:'fill'})];
   const waters=[p('pool',[-260,-150,2400,1600],'pond',{objectFit:'fill'})];
   function tail(b){
-    if(Paper.calm())return;
+    if(Paper.still())return;
     // Both layers pivot at the tail root, inside the stationary frame.
     const el=b.world.get('catInside');
     const part=Actors.joint(el,'68% 36%,72% 36%,91% 18%,100% 18%,100% 69%,74% 63%,69% 52%','68% 40%');

@@ -90,7 +90,7 @@ const Story=(()=>{
     q.place='long-river';q.flip=false;
     if(i===1){
       const root=set(bg(q.place)+pic('leaf',19,19,5,6,'travelling-leaf'));
-      if(!Paper.calm())Banks.zoom(root,19,19,2.15);
+      if(!Paper.still())Banks.zoom(root,19,19,2.15);
     }
     const stops=[0,5,9,22,27,31],root=desk.firstChild;
     if(i<=5){
@@ -99,7 +99,7 @@ const Story=(()=>{
       await run(root,i===3?4400:2900,t=>{
         const p=Cycle.location(path,t);
         Orbit.move(leaf,p);
-        if(!Paper.calm())Banks.zoom(root,...p,2.15);
+        if(!Paper.still())Banks.zoom(root,...p,2.15);
       });
       if(i===5){
         const mud=add(pic('mud',134,85,6),root);
@@ -109,7 +109,7 @@ const Story=(()=>{
     }
     if(i===6){
       one('.travelling-leaf').remove();
-      await run(root,1700,t=>Banks.zoom(root,142,92,Paper.calm()?1:2.15-1.15*t));
+      await run(root,1700,t=>Banks.zoom(root,142,92,Paper.still()?1:2.15-1.15*t));
     }
     if(i===7){
       const hole=add(gap(q,'waterfall'));

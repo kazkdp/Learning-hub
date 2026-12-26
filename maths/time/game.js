@@ -94,7 +94,7 @@
     }
     return q;
   }
-  const still = () => document.documentElement.dataset.calm === '1' || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const still = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
   function clear() {

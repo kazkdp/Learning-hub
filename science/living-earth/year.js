@@ -86,7 +86,7 @@ const Year = (() => {
   }
   async function take(key) {
     const el=part(key);
-    if (!Paper.calm()) {
+    if (!Paper.still()) {
       Motion.fit();
       const copy=el.cloneNode(true);
       copy.querySelectorAll('button').forEach(n=>n.remove());
@@ -152,7 +152,7 @@ const Year = (() => {
     const epoch=Motion.epoch, start=performance.now();
     for(;;){
       if(Motion.epoch!==epoch||!$('desk').querySelector('.noon-sun'))return;
-      const t=Paper.calm()?1:Math.min(1,(performance.now()-start)/4000);
+      const t=Paper.still()?1:Math.min(1,(performance.now()-start)/4000);
       setTime(q,t);
       if(t===1)break;
       await S.wait(16);

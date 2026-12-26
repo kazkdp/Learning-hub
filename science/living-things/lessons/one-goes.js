@@ -46,7 +46,7 @@
   }
   const away=roseBed(),back=roseBed(true),teach=roseBed(false,true);
   async function animate(b,paint,ms=1450){
-    if(Paper.calm()){paint(b,1);return motion(b.world.pieces,[])}
+    if(Paper.still()){paint(b,1);return motion(b.world.pieces,[])}
     const start=performance.now();
     await new Promise(resolve=>requestAnimationFrame(function frame(now){
       const t=clamp((now-start)/ms);paint(b,t*t*(3-2*t));

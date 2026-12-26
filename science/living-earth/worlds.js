@@ -219,9 +219,9 @@ const Worlds = (() => {
   function still(q) {
     const target=q.kind==='label'?[...Field.found,q.answer]:q.choices;
     current.querySelectorAll('[data-water]').forEach(p=>{
-      p.style.display=target.includes(p.dataset.water)||q.answer==='valley'||Paper.calm()?'none':'';
+      p.style.display=target.includes(p.dataset.water)||q.answer==='valley'||Paper.still()?'none':'';
     });
-    current.classList.toggle('quiet',Paper.calm());
+    current.classList.toggle('quiet',Paper.still());
   }
   // Keep the outgoing page in place, even through an image decode or a
   // camera move underneath it. A cancelled lesson cannot commit a visit.
@@ -251,7 +251,7 @@ const Worlds = (() => {
       await Motion.travel({place:'world',weather:'still'});
       if (!live()) return;
     }
-    if (fresh&&!Paper.calm()) {
+    if (fresh&&!Paper.still()) {
       const [x,y]=maps[q.place].focus;
       const camera=Motion.camera;
       Motion.aim(camera,'x',x,20);
@@ -266,7 +266,7 @@ const Worlds = (() => {
     still(q);
     (old||$('paper')).after(page);
     const unfold=async()=>{
-      if (fresh&&!Paper.calm()) {
+      if (fresh&&!Paper.still()) {
         await page.animate([{transform:'perspective(1300px) rotateX(84deg)',opacity:0},
           {transform:'perspective(1300px) rotateX(0)',opacity:1}],{duration:1400,easing:'ease-out'}).finished;
       } else await fade(page,0,1);
@@ -315,7 +315,7 @@ const Worlds = (() => {
 // painting coordinates, inside the same moving, possibly mirrored sheet.
 const WorldHands = (() => {
   function folded(node,t) {
-    if (Paper.calm()) node.style.opacity=.18+.82*t;
+    if (Paper.still()) node.style.opacity=.18+.82*t;
     else node.style.transform='perspective(1050px) rotateX('+(-80*(1-t))+'deg)';
   }
   async function layers(sheet) {
@@ -370,7 +370,7 @@ const WorldHands = (() => {
     view.append(land,boat);
     function pose(v) {
       const {x,y}=path.getPointAtLength(length*v);
-      const z=river&&!Paper.calm()?1+.46*Math.sin(v*Math.PI/2):1;
+      const z=river&&!Paper.still()?1+.46*Math.sin(v*Math.PI/2):1;
       return {x,y,z,dx:x*(1-z),dy:y*(1-z)};
     }
     function point(v) {

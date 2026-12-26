@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../kit/kit.css?v=10">
+<link rel="stylesheet" href="../kit/kit.css?v=11">
   <link rel="stylesheet" href="../kit/topbar.css?v=2">
 <style>
   /* ============================================================
@@ -121,11 +121,9 @@
   html[data-ruler="1"] .story-text .sent.clue { background: var(--hi-clue); border-left-color: var(--hi-clue-line); }
   html[data-ruler="1"] .story-text .sent.proved { background: var(--hi-proved); border-left-color: var(--hi-proved-line); }
 
-  /* Spacious reading text & Extra-calm visuals (Sensory Profile) */
+  /* Spacious reading text (Sensory Profile) */
   html[data-spacious="1"] .story-text { letter-spacing: .04em; word-spacing: .16em; line-height: 2.15; }
   html[data-spacious="1"] .q-text { letter-spacing: .03em; word-spacing: .12em; line-height: 1.55; }
-  html[data-calm="1"] .story-text { background: #f8f5ec; border-color: #dfd8c7; }
-  html[data-calm="1"] .story-text .sent.miss { animation: none; }
 
   .clue-bar {
     flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -491,9 +489,9 @@
 <script src="../kit/store.js?v=5"></script>
 <script src="../kit/stars.js"></script>
 <script>window.Stars = window.Stars || { win: () => false, miss: () => {}, done: () => 0, save: () => {}, load: () => null, total: () => 0, lastAward: () => ({ stars: 0, effort: 0, charge: 0 }) };</script>
-<script src="../kit/hub-core.js?v=7"></script>
-<script src="../kit/kit.js?v=29"></script>
-<script src="../kit/curriculum.js?v=66"></script>
+<script src="../kit/hub-core.js?v=8"></script>
+<script src="../kit/kit.js?v=30"></script>
+<script src="../kit/curriculum.js?v=67"></script>
 <script src="../kit/guard.js?v=1"></script>
 <script src="stories.js?v=2"></script>
 <script>

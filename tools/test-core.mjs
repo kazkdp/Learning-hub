@@ -702,12 +702,12 @@ test('HubCore manages Sensory Profile, optional Now & Next plan lifecycle, Devic
   const sDefault = HubCore.normalizeSensory(null);
   assert.equal(sDefault.voiceRate, 1.0);
   assert.equal(sDefault.sittingLength, 10);
-  assert.equal(sDefault.calmVisuals, false);
+  assert.equal('calmVisuals' in sDefault, false, 'There is no calm mode (RULES.md §3)');
 
   const sCustom = HubCore.normalizeSensory({ voiceRate: 0.85, calmVisuals: true, readingRuler: true, spaciousText: true, sittingLength: 5 });
   assert.equal(sCustom.voiceRate, 0.85);
   assert.equal(sCustom.sittingLength, 5);
-  assert.equal(sCustom.calmVisuals, true);
+  assert.equal('calmVisuals' in sCustom, false, 'An old saved calm setting is dropped');
   assert.equal(sCustom.readingRuler, true);
   assert.equal(sCustom.spaciousText, true);
 
@@ -1179,7 +1179,7 @@ test('Curriculum.summarizeHub computes 8-branch AET Independence Profile & cross
 });
 
 test('Curriculum.summarizeAET reports all sensory accommodations neutrally without downgrading independence', () => {
-  const allSupports = { voiceRate: 0.85, sittingLength: 5, calmVisuals: true, spaciousText: true, readingRuler: true };
+  const allSupports = { voiceRate: 0.85, sittingLength: 5, spaciousText: true, readingRuler: true };
   // Before any hub use -> nyd, noting supports ready
   const beforeUse = Curriculum.summarizeHub({ v: 1, results: [], settings: { sensory: allSupports } });
   const sensBefore = beforeUse.aetProfile.find((b) => b.id === 'aet-sensory');
@@ -1201,7 +1201,7 @@ test('Curriculum.summarizeAET reports all sensory accommodations neutrally witho
   const sensAfter = activeUse.aetProfile.find((b) => b.id === 'aet-sensory');
   assert.equal(sensAfter.stage.code, 'achieved');
   assert.ok(sensAfter.supportNote.includes('active access supports'));
-  assert.ok(sensAfter.supportNote.includes('extra-calm visuals') && sensAfter.supportNote.includes('spacious reading text'));
+  assert.ok(sensAfter.supportNote.includes('spacious reading text'));
 });
 
 /* =========================================================================
@@ -1375,7 +1375,7 @@ test('HubCore.encodeSyncCode banks sittings beyond 250 into stars:bank without l
     const d = new Date(Date.UTC(2026, 0, 1 + i)).toISOString();
     results.push({ activity: 'maths/addition.html', title: 'Addition', score: 2, total: 10, adds: true, finishedAt: d });
   }
-  const store = { v: 1, results, settings: { sensory: { voiceRate: 0.85, calmVisuals: true } } };
+  const store = { v: 1, results, settings: { sensory: { voiceRate: 0.85 } } };
   const code = HubCore.encodeSyncCode(store);
   const dec = HubCore.decodeSyncCode(code);
   assert.equal(dec.ok, true);

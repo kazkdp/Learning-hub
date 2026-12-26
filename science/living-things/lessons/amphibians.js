@@ -82,7 +82,7 @@
     lid.style.cssText+=';border-radius:50%;background:#ae843d;transform-origin:top';
     const throat=box(document.createElement('i'),[273,154,23,13]);
     throat.style.cssText+=';background:#dfb66e;border-radius:50%;transform-origin:top';
-    if(!Paper.calm())b.world.pieces.append(lid,throat);
+    if(!Paper.still())b.world.pieces.append(lid,throat);
     await Promise.all([motion(lid,[0,0,1,0,0,0,0].map(y=>({scale:'1 '+y})),1040),
       motion(throat,[.6,1.3,.6,1.1,.6].map(y=>({scale:'1 '+y})),1040)]);
     lid.remove();throat.remove();

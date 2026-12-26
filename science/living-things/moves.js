@@ -88,7 +88,7 @@ const Moves = (() => {
         hand.src=Garden.url('hand');
         button.append(hand);
       }
-      if(!Paper.calm()){
+      if(!Paper.still()){
         const start=performance.now();
         await new Promise(resolve=>requestAnimationFrame(function tick(now){
           const t=clamp((now-start)/(demo?1250:380));
@@ -99,7 +99,7 @@ const Moves = (() => {
       }
       button.replaceChildren();
       stop=draw(dest);
-      if(Paper.calm())await Garden.motion(glass,[]);
+      if(Paper.still())await Garden.motion(glass,[]);
       if(stop && button.isConnected)await control.onChange?.(stop);
       moving=false;
     }
@@ -116,7 +116,7 @@ const Moves = (() => {
       const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
       if(!drag.to && Math.hypot(dx,dy)<5)return;
       drag.to=[clamp(drag.from[0]+dx*900/w.frame.clientWidth,900),clamp(drag.from[1]+dy*600/w.frame.clientHeight,600)];
-      if(!Paper.calm())draw(drag.to);
+      if(!Paper.still())draw(drag.to);
     };
     button.onpointerup=button.onpointercancel=button.onlostpointercapture=e=>{
       if(e.pointerId!==drag?.id)return;
@@ -234,7 +234,7 @@ const Moves = (() => {
         b.append(hand);
         await Garden.wait(350);
       }
-      if (Paper.calm()) {
+      if (Paper.still()) {
         draw(to);
         await Garden.motion(w.pieces, []);
       } else if (from !== to) {
@@ -328,7 +328,7 @@ const Moves = (() => {
         g.to = nearest(g.source[0] + dx, g.source[1] + dy);
         if (strip) g.to = Math.min(stop+1,Math.max(stop-1,g.to));
       }
-      if (!Paper.calm()) draw(g.to);
+      if (!Paper.still()) draw(g.to);
     };
     b.onpointerup = b.onpointercancel = b.onlostpointercapture = e => {
       if (gesture?.id !== e.pointerId) return;
@@ -445,9 +445,9 @@ Moves.roll = (b,id,t,dx,dy) => {
 };
 
 Moves.returnHome = async (b, paint, ms=1250) => {
-  const start=performance.now(),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start=performance.now(),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pieces=b.world.pieces;
-  if(calm){
+  if(still){
     await Garden.motion(pieces,[{opacity:1},{opacity:.45}],200);
     paint(0);
     await Garden.motion(pieces,[{opacity:.45},{opacity:1}],200);
@@ -493,7 +493,7 @@ Moves.rise = (w, points, {colour='#168ac8', width=9, size=10, count=3, grain=fal
   }
   paint(0);
   async function play(ms=1800){
-    if(Kit.sensory().calmVisuals){
+    if(Paper.still()){
       for(const t of [.3,.6,1]){
         paint(t);await Garden.motion(svg,[{opacity:.45},{opacity:1}],ms/3);
       }

@@ -48,7 +48,7 @@ const Skies = (() => {
     const {x,y}=Motion.pieces.storm;
     const bolt = add('bolt',img('lightning'),[x,y+192,116,210]);
 
-    if (!Paper.calm() && performance.now()-lastFlash >= 4000) {
+    if (!Paper.still() && performance.now()-lastFlash >= 4000) {
       lastFlash = performance.now();
       const flash = add('flash','',[768,289,1536,578]);
       S.animate(flash,[{opacity:0},{opacity:.19,offset:.22},{opacity:0}],600).then(() => flash.remove());
@@ -119,7 +119,7 @@ const Skies = (() => {
       line.setAttribute('d',d);
     }
     return {node:fog,rub,point:t=>[120+1300*t,508-68*Math.sin(2*Math.PI*t)],
-      paint(t){ if (this.auto&&!Paper.calm()) rub(...this.point(t),t===0); }};
+      paint(t){ if (this.auto&&!Paper.still()) rub(...this.point(t),t===0); }};
   }
   function daylight(up) {
     const {pieces:p}=Motion;
@@ -132,7 +132,7 @@ const Skies = (() => {
       if (up) {
         p.moon.opacity=Math.max(0,1-t*3);
         for (const star of S.stars) star.opacity=p.moon.opacity;
-        if (y<448 && !Paper.calm() && p.sun.node.parentNode!==Motion.out) Motion.lift(true,p.sun);
+        if (y<448 && !Paper.still() && p.sun.node.parentNode!==Motion.out) Motion.lift(true,p.sun);
       }
     }
     return {node:p.sun.node,point,paint};

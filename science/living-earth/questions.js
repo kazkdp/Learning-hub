@@ -140,7 +140,7 @@ const Weather = (() => {
       const target = pick(q.right);
       q.choices = step === 2 ? [target, ...q.right.filter(key => key !== target), ...still] : [target, ...shuffle(still).slice(0, step + 1)];
       q.shown = 'The wind moves the ' + target + '.';
-      if (Paper.calm()) q.tip = 'Look for something that is leaning.';
+      if (Paper.still()) q.tip = 'Look for something that is leaning.';
     }
     if (!example) {
       history = [...history.slice(-3), { place, answer, kind }];

@@ -30,7 +30,7 @@ button:active{transform:translateY(4px)}
 <div id="room"><div id="card"><button id="go">Open the book</button></div><div id="stage"><div id="frame"></div><div id="out"></div></div></div>
 <script>{
 const A=/*ART*/{};
-const $=i=>document.getElementById(i),frame=$('frame'),out=$('out'),stage=$('stage'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=i=>document.getElementById(i),frame=$('frame'),out=$('out'),stage=$('stage'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const W=1536,H=1024;let U=1;const fit=()=>U=stage.clientWidth/W;new ResizeObserver(fit).observe(stage);fit();
 // ---- springs: everything glides to where it should be; nothing is ever put there
 const spring=(o,k,to,s,d,dt)=>{const v='v'+k;o[v]=(o[v]||0)+((to-o[k])*s-(o[v]||0)*d)*dt;o[k]+=o[v]*dt};
@@ -41,7 +41,7 @@ const proj=(x,y,p)=>{const k=px(p);return[(W/2+(x-cam.x)*k-(cam.x-768)*0+ (cam.x
 const unproj=(X,Y,p=1)=>{const k=px(p);return[(X/U-W/2)/k+cam.x,(Y/U-H/2)/k+cam.y]};
 // ---- paper layers
 const layers=[];
-function layer(name,p){const f=document.createElement('div');f.className='fold';const l=document.createElement('div');l.className='layer';if(A[name])l.innerHTML=`<img alt="" src="${A[name]}">`;f.append(l);frame.append(f);const o={f,l,p,a:calm?0:-96,va:0,on:false};layers.push(o);return o}
+function layer(name,p){const f=document.createElement('div');f.className='fold';const l=document.createElement('div');l.className='layer';if(A[name])l.innerHTML=`<img alt="" src="${A[name]}">`;f.append(l);frame.append(f);const o={f,l,p,a:still?0:-96,va:0,on:false};layers.push(o);return o}
 const L={sky:layer('sky',.55),sun:layer('',.55),far:layer('far',.8),mount:layer('mount',.9),mid:layer('mid',1),front:layer('front',1.14),air:layer('',1.05)};
 L.sky.a=0;Object.assign(L.sky.l.firstChild.style,{left:'-25%',top:'-32%',width:'150%',height:'150%'});
 L.far.l.insertAdjacentHTML('beforeend',`<img alt="" src="${A.far}" style="left:-99.7%;transform:scaleX(-1)">`);
@@ -68,7 +68,7 @@ function say(text){const c=$('card');c.textContent=text;c.classList.remove('flip
 let last=performance.now();
 function tick(now){const dt=Math.min(.033,(now-last)/1000);last=now;t+=dt;
  for(let n=0;n<2;n++){const h=dt/2;
-  if(calm){cam.x=cam.tx;cam.y=cam.ty;cam.z=cam.tz}else{spring(cam,'x',cam.tx,cam.s,cam.d,h);spring(cam,'y',cam.ty,cam.s,cam.d,h);spring(cam,'z',cam.tz,cam.s,cam.d,h)}
+  if(still){cam.x=cam.tx;cam.y=cam.ty;cam.z=cam.tz}else{spring(cam,'x',cam.tx,cam.s,cam.d,h);spring(cam,'y',cam.ty,cam.s,cam.d,h);spring(cam,'z',cam.tz,cam.s,cam.d,h)}
   for(const l of layers)if(l.on)spring(l,'a',0,42,6.5,h);
   for(const o of pieces){if(o.dead)continue;spring(o,'sc',o.tsc,95,11,h);spring(o,'sq',0,230,9,h);spring(o,'lift',o.tl,60,10,h);spring(o,'r',o.tr,60,5.5,h);
    if(o.tx!=null){spring(o,'x',o.tx,o.k||26,o.k?2*Math.sqrt(o.k)*.85:8.5,h);spring(o,'y',o.ty,o.k||26,o.k?2*Math.sqrt(o.k)*.85:8.5,h)}}}
@@ -99,7 +99,7 @@ function behave(dt){idle+=dt;
  if(step==='pull'&&!held&&!sun.done){sun.k=12;sun.tx=1120;sun.ty=548+Math.sin(t*2)*9}
 }
 async function open(){on=true;step='opening';noise(700,.5,.12);say('A paper world');sun.op=0;
- for(const l of [L.sun,L.far,L.mount,L.mid,L.front,L.air]){l.on=true;l.a=calm?0:-96;if(l.l.innerHTML){noise(500+Math.random()*500,.22,.12);await wait(calm?0:210)}}
+ for(const l of [L.sun,L.far,L.mount,L.mid,L.front,L.air]){l.on=true;l.a=still?0:-96;if(l.l.innerHTML){noise(500+Math.random()*500,.22,.12);await wait(still?0:210)}}
  await wait(500);tree.tsc=1;await wait(160);wash.tsc=1;await wait(160);boat.tsc=1;await wait(700);
  cloud.x=-330;cloud.tx=300;cloud.ty=200;cloud.wander=0;idle=0;step='catch';look(768,470,1.06,3);say('Catch the cloud.')}
 async function caught(){step='wow';cloud.sq=.3;cloud.tl=1;inAir(cloud,true);noise(300,.4,.16);cloud.done=false;say('You caught it!');await wait(1500);step='carry';say('Take the cloud to the tree.')}
@@ -111,7 +111,7 @@ async function gust(){step='gusting';twind=1;noise(420,3.6,.22);say('Now it is w
  await wait(1500);boat.sail=true;boat.tr=15;await wait(1700);twind=0;await wait(900);boat.sail=false;tnight=.8;say('The Sun goes down.');cloud.op=0;await wait(1900);
  sun.x=1120;sun.y=760;sun.tx=1120;sun.ty=560;sun.op=1;sun.done=false;step='pull';idle=0;look(1100,500,1.3,3);say('Pull the Sun up.')}
 async function risen(){sun.done=true;held=null;step='up';sun.k=7;sun.tx=1010;sun.ty=215;tnight=0;look(900,430,1.12,3);await wait(700);inAir(sun,true);sun.tl=1;rays=150;noise(900,.8,.1);say('The Sun is up!');await wait(2300);sun.tl=0;rays=14;await wait(500);inAir(sun,false);look(768,512,1,2);await wait(1500);
- $('card').innerHTML='<button id="again">Play it again</button>';$('again').onclick=async()=>{noise(500,.5,.14);for(const o of[tree,wash,boat,...flowers])o.tsc=0;sun.ty=760;rays=0;tnight=0;await wait(500);cloud.op=1;cloud.tl=0;cloud.tr=0;cloud.k=null;inAir(cloud,false);cloud.x=cloud.tx=-330;cloud.y=cloud.ty=200;for(const l of layers)if(l!==L.sky){l.on=false;l.a=calm?0:-96;l.va=0}sun.op=0;open()}}
+ $('card').innerHTML='<button id="again">Play it again</button>';$('again').onclick=async()=>{noise(500,.5,.14);for(const o of[tree,wash,boat,...flowers])o.tsc=0;sun.ty=760;rays=0;tnight=0;await wait(500);cloud.op=1;cloud.tl=0;cloud.tr=0;cloud.k=null;inAir(cloud,false);cloud.x=cloud.tx=-330;cloud.y=cloud.ty=200;for(const l of layers)if(l!==L.sky){l.on=false;l.a=still?0:-96;l.va=0}sun.op=0;open()}}
 // ---- fingers
 let start=null;const at=e=>{const r=stage.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 const near=(o,X,Y)=>{const[a,b,k]=proj(o.x,o.y,o.p);return Math.hypot(X-a,Y-b)<Math.max(56,o.grab*k*.8)};

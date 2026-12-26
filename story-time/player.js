@@ -40,7 +40,7 @@ function toggle(){if(mode==='film')pause();else if(art&&mode!=='loading')play(vo
 function draw(){
  if(!art||view!=='watch')return
  const t=voice.currentTime
- art.render(t,prefs.cc||prefs.mute,prefs.calm)
+ art.render(t,prefs.cc||prefs.mute,still)
  $('seek').value=t;$('time').textContent=clock(t*book.speed/prefs.speed)+' / '+clock(book.total*book.speed/prefs.speed)
 }
 function tick(){
@@ -53,7 +53,7 @@ function tick(){
   rememberPosition();draw();if(performance.now()-lastStore>5000){bookmark();lastStore=performance.now()}
  }else{
   if(voice.currentTime>=clueEnd){endClue();return}
-  art.render(voice.currentTime,prefs.cc||prefs.mute,prefs.calm)
+  art.render(voice.currentTime,prefs.cc||prefs.mute,still)
  }
  raf=requestAnimationFrame(tick)
 }

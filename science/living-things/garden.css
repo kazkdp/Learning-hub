@@ -66,7 +66,6 @@ main, #strip {user-select:none;-webkit-user-select:none}
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {transition:none!important;animation:none!important}
 }
-html[data-calm="1"] *,body[data-calm="true"] * {transition:none!important;animation:none!important}
 
 @media(max-width:760px) and (orientation:portrait), (max-aspect-ratio: 10/11) {
   #desk,#room[data-screen="cover"] #desk {grid-template-rows:minmax(0,auto) auto}
