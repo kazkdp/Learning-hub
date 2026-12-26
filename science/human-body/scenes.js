@@ -116,13 +116,13 @@
     more: { beats: [
       { enter: 'me' },
       { say: 'Some parts of me bend.' },
-      { label: 'elbow', does: 'elbows', say: 'This is my elbow. It bends my arm.' },
+      { label: 'elbow', say: 'This is my elbow. It bends my arm.' },
       { clear: true },
-      { label: 'knee', does: 'knees', say: 'This is my knee. It bends my leg.' },
+      { label: 'knee', say: 'This is my knee. It bends my leg.' },
       { clear: true },
-      { label: 'neck', does: 'tip', place: 'left', say: 'This is my neck. It moves my head.' },
+      { label: 'neck', place: 'left', say: 'This is my neck. It moves my head.' },
       { clear: true },
-      { label: 'shoulder', does: 'swing', side: 'right', place: 'left', say: 'This is my shoulder. It moves my whole arm.' },
+      { label: 'shoulder', side: 'right', place: 'left', say: 'This is my shoulder. It moves my whole arm.' },
       { clear: true },
       { label: 'chest', place: 'left', say: 'This is my chest. It does not bend.' },
       { become: 'side', which: 'body' },
@@ -133,7 +133,7 @@
       { stand: [0.5, 1] },
       { become: 'me', which: 'body' },
       { pull: 'headTip', tag: 'tip', ask: 'Tip my head.', then: 'My neck bends.' },
-      { move: 'Now you. Bend your elbows.', does: 'elbows' },
+      { move: 'Now you. Bend your elbows.' },
     ], end: 'Now you find more.', first: 'neck' },
 
     handsfeet: { beats: [
