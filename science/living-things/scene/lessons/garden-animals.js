@@ -201,7 +201,8 @@ LivingScene.lessons['garden-animals'] = (() => {
     const cast = {heron:{...animal('heron',-167,46,.63),air:1},tortoise:animal('tortoise',-201,167,.64),cat:animal('cat',-51,184,.64)};
     await f.place(q,result,[['over',0,-46,480,103],['round',0,165,480,70]],{style:'ring',reuse:true,
       fit:(n,id)=>(n==='heron')===(id==='over'),land:n=>{s.cast.push(cast[n]);}});
-    await react(w,cast.heron,'wing');
+    // It is in the air, so its wing beats and then stays open.
+    await w.tween(1.5,k=>cast.heron.flap=.62*Math.min(1,k*4)+.38*Math.sin(Math.PI*2*k));
   }
   async function review(api,q,result) {
     const f=LivingScene.field(api),{w}=api;

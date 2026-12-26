@@ -1330,6 +1330,7 @@ async function sceneLesson(id,probe,errors) {
         for (const n of q.choices) {
           await put(n,tag(n===right?'over':'round'),true);
           await page.waitForFunction(n=>LivingThingsGame.scene.w.S.cast.some(a=>a.name===n),n);
+          await wait(600); // the next card can't be put down until this one has settled
         }
         await speed(.65);
         await frames('paths',.92,async()=>{

@@ -1,24 +1,13 @@
 LivingScene.lessons['two-diets']=(()=>{
   const A=LivingScene.animals,F=LivingScene.wild,P=LivingScene.pond,Y=LivingScene.year;
   const files=P.files('heron tortoise frog','fish leaf worm','cow-body cow-front cow-back cow-head cow-tail sheep-front sheep-back sheep-body sheep-head horse-front horse-back horse-body horse-head seal-body seal-head seal-flipper penguin dinnerRock sheaf hamper dish rabbit-rest rabbit-tail pool');
-  Object.assign(files,Y.files('carrot lettuce tuft1 tuft2 caterpillar hay'),{coast:'scene/sea-band.svg',bank:'scene/bank.svg',hedgerow:'scene/hedgerow.svg'});
+  Object.assign(files,Y.files('carrot lettuce tuft1 tuft2 caterpillar hay'),{coast:'scene/sea-band.svg',bank:'scene/bank.svg',hedgerow:'scene/hedgerow.svg',nibbler:'scene/rabbit-head.webp'},LivingScene.tabby.files);
   const Tabby=LivingScene.tabby;
   LivingScene.paper.meadows={files,prepare(box){
     P.prepare(box);Tabby.prepare(box);
-    Y.paint(box,'nibbler',115,145,(g,f)=>{
-      f('#935932','M39 94C12 71 8 11 24 8Q43 5 55 78Z');
-      f('#cf9763','M51 83C22 29 42 -9 56 3Q70 18 67 78Z');
-      f('#efa886','M52 65Q37 19 51 13Q62 19 59 65Z');
-      f('#c58954','M8 116Q6 80 42 69C80 56 86 84 108 103Q121 119 90 131C68 149 23 150 8 116');
-      f('#dea873','M26 77Q58 51 82 79Q60 67 26 83');
-      f('#f6daba','M40 142Q72 133 83 112Q94 104 110 111Q114 125 85 134Q68 147 40 142');
-      f('#925037','M99 106Q119 101 110 114Q105 117 99 106');
-      f('#885133','M90 121Q99 126 106 115Q101 129 90 121');
-      for(const y of [114,119,124])f('#fff3dc','M91 '+y+'l-36 '+(y-120)+' 36 1');
-    });
   }};
   const sizes={rabbit:1.22,heron:.92,cow:1.13,cat:1.03,tortoise:1.07,sheep:1.04,seal:1.12};
-  const reach={rabbit:111,heron:198,cow:82,cat:124,tortoise:92,sheep:73,seal:93,horse:62};
+  const reach={rabbit:111,heron:198,cow:82,cat:112,tortoise:92,sheep:73,seal:93,horse:62};
   const floor=65;
   function diner(n,side=1){
     const size=sizes[n]||1;
@@ -31,10 +20,14 @@ LivingScene.lessons['two-diets']=(()=>{
     d('rabbit-tail',-85,-35,33);
     d('rabbit-rest',-10,0,177,{ay:1,sx:-1});
     g.translate(45,-56);g.rotate(p.head);
-    d('nibbler',-24,-87,94,{ax:0,ay:0});
+    d('nibbler',-32,-86,92,{ax:0,ay:0});
     const blink=Math.max(a.shut||0,Math.max(0,1-10*Math.abs(t%4.3-2)));
-    g.fillStyle='#382218';g.beginPath();g.ellipse(31,-8,5,Math.max(1,6*(1-blink)),0,0,7);g.fill();
-    if(blink<.6){g.fillStyle='white';g.beginPath();g.arc(33,-10,1.6,0,7);g.fill();}
+    if(blink>.45){
+      g.translate(20.5,-20);
+      g.fillStyle='#b98a5e';g.beginPath();g.ellipse(0,0,6.6,6,0,0,7);g.fill();
+      g.strokeStyle='#5c3a22';g.lineWidth=1.6;g.lineCap='round';
+      g.beginPath();g.moveTo(-5.5,0);g.quadraticCurveTo(0,4.5,5.5,0);g.stroke();
+    }
     g.restore();
   }
   function animal(g,d,a,t){
