@@ -24,9 +24,13 @@ Physical paper-relief papercraft: heavy linen-textured card in layers, matte wat
 
 **Sheets** are the other way round: many separate cut-outs on flat green, and no cream version.
 
-## Part 7: the same people with their arms held out (8 pictures)
+## Nothing to paint now
 
-Parts 1 to 4 and part 6 are done. This part is on the branch **`claude/project-thread-it42fa`** (it isn't on `main` yet), so read this file and the pictures below from that branch.
+All parts are done (26 Dec 2026). Part 7 stays here as the example for the next request.
+
+## Part 7 (done): the same people with their arms held out (8 pictures)
+
+Parts 1 to 4 and part 6 are done too. This part is on the branch **`claude/project-thread-it42fa`** (it isn't on `main` yet), so read this file and the pictures below from that branch.
 
 **Why:** the people in the app now bend like paper, with no cuts. That needs one whole painting of each person with the arms held out. The main body is done and is your example of the pose: **`arms-out/body.webp`**. Open it first.
 

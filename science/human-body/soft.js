@@ -4,7 +4,9 @@
    net knows how much it follows each joint: a hand follows the shoulder fully, the chest not at all, and the skin between them a
    little less with every step. So a shoulder or a hip stretches and folds, and there is no edge anywhere.
 
-     A picture uses it with data-soft on the person: the view 'meSoft' is 'me' drawn this way (person.js).
+     A picture uses it with data-soft on the person: BodyPerson.svg(name, layers, set, true). The views meSoft, kidSoft, babeSoft,
+     elderSoft and threeSoft are me, kid, babe, elder and three drawn this way (person.js). Every front-facing person has a
+     painting: body, child, toddler, baby, teen, grown, older. The bones and the muscles are painted over the body, on its net.
      The numbers are person.js's own (armR, elbowR, hipR, head, nod …), and so are play, to, set, rest, point, reach and PULLS.
      BodySoft.MOVES, BodySoft.PULLS   the moves that are slower or smaller here than in person.js
      soft-art.js                      the net, made by art-brief/soft-net.py from art-brief/arms-out/
@@ -36,6 +38,7 @@
     const flip = (p) => [2 * Q.mid - p[0], p[1]], J = Q.J;
     const side = [1, -1].map((f) => { const q = (p) => (f > 0 ? J[p] : flip(J[p])); return { f, sh: q('shoulder'), el: q('elbow'), wr: q('wrist'), hip: q('hip'), kn: q('knee'), an: q('ankle'), col: [Q.mid - f * 0.24 * (Q.mid - J.shoulder[0]), J.shoulder[1] - 0.15 * (J.shoulder[1] - J.neck[1]) * 2] }; });
     return (nets[name] = { Q, n, at, w, side, J, mid: Q.mid, u: Q.W / 2048, tris: new Uint16Array(bytes(Q.tris).buffer),
+      spare: [Q.to[0] - 0.52 * Q.W * Q.to[2], Q.to[1] - 0.065 * Q.W * Q.to[2], 1.04 * Q.W * Q.to[2], 1.1 * Q.W * Q.to[2]],   // the room round the person, in the picture's units: arms go wide
       out: ([x, y]) => [Q.to[0] + (x - Q.mid) * Q.to[2], Q.to[1] + y * Q.to[2]], into: ([x, y]) => [(x - Q.to[0]) / Q.to[2] + Q.mid, (y - Q.to[1]) / Q.to[2]] });
   }
 
@@ -97,73 +100,100 @@
   }
 
   /* ---------- drawing: one shared WebGL canvas, copied to each person's own ---------- */
-  const SPARE = [-190, -50, 880, 990];                      // the room round the person, in the picture's units: arms go wide
   const SOFT = [[2, 12], [10, 8], [18, 12], [6, 18], [14, 18], [2, 25], [10, 28], [18, 25], [10, 35]];   // the shadow: the same shape, small and faint, laid down a few times
-  let gl = null, G = null, sheet = null, shade = null, ink = null, broken = false;
+  let gl = null, G = null, sheet = null, shade = null, ink = null, broken = false, fine = false;   // fine: the painting can be shrunk smoothly for a small person
   function start() {
     if (gl || broken) return !broken;
     sheet = document.createElement('canvas'); shade = document.createElement('canvas'); ink = shade.getContext('2d');
-    gl = sheet.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true, preserveDrawingBuffer: true });
+    const how = { alpha: true, premultipliedAlpha: true, antialias: true, preserveDrawingBuffer: true };
+    gl = sheet.getContext('webgl2', how); fine = !!gl; gl = gl || sheet.getContext('webgl', how);
     if (!gl) { broken = true; return false; }
     sheet.addEventListener('webglcontextlost', () => { broken = true; });
     const shader = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, p = gl.createProgram();
     gl.attachShader(p, shader(gl.VERTEX_SHADER, 'attribute vec2 a,u;uniform vec4 k;uniform vec2 o;varying vec2 v;void main(){v=u;vec2 q=(a+o)*k.xy+k.zw;gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,0.,1.);}'));
-    gl.attachShader(p, shader(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 v;uniform sampler2D c,m;uniform vec3 l;uniform vec4 s;void main(){float a=dot(texture2D(m,v).rgb,l);gl_FragColor=s.a>0.?vec4(s.rgb,1.)*(a*s.a):vec4(texture2D(c,v).rgb,1.)*a;}'));
+    gl.attachShader(p, shader(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 v;uniform sampler2D c,m;uniform vec3 l;uniform vec4 s;uniform float q;void main(){float a=dot(texture2D(m,v).rgb,l)*q;gl_FragColor=s.a>0.?vec4(s.rgb,1.)*(a*s.a):vec4(texture2D(c,v).rgb,1.)*a;}'));
     gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { broken = true; return false; }
     gl.useProgram(p); G = { a: gl.getAttribLocation(p, 'a'), u: gl.getAttribLocation(p, 'u') };
-    for (const n of 'kolscm') G[n] = gl.getUniformLocation(p, n);
+    for (const n of 'kolscmq') G[n] = gl.getUniformLocation(p, n);
     gl.uniform1i(G.c, 0); gl.uniform1i(G.m, 1); gl.enableVertexAttribArray(G.a); gl.enableVertexAttribArray(G.u);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     return true;
   }
-  // the painting and its outline, once for each person; N.ready says when it can be drawn
-  function load(N) {
-    if (N.loading) return; N.loading = true;
-    const get = (src) => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
-    Promise.all([get(N.Q.src), get(N.Q.mask)]).then((both) => {
-      if (broken) return;
-      N.tex = both.map((im) => {
-        const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-        for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-        return t;
-      });
-      const buf = (kind, data) => { const b = gl.createBuffer(); gl.bindBuffer(kind, b); gl.bufferData(kind, data, gl.STATIC_DRAW); return b; };
-      N.uv = buf(gl.ARRAY_BUFFER, N.at.map((v) => v / N.Q.W)); N.ix = buf(gl.ELEMENT_ARRAY_BUFFER, N.tris);
-      N.pos = gl.createBuffer(); N.now = new Float32Array(N.n * 2); N.ready = true;
-    }).catch(() => { N.loading = false; });
+  function texture(src) {
+    const i = new Image(); i.src = src;
+    return i.decode().then(() => {
+      if (broken) throw new Error('no WebGL');
+      const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, i);
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, fine ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      if (fine) gl.generateMipmap(gl.TEXTURE_2D);
+      return t;
+    });
   }
+  // the paintings that lie on this net (skin, bones, muscles) and its outline, each fetched once
+  function load(N, layers) {
+    N.tex = N.tex || {};
+    for (const [n, src] of layers.flatMap((l) => { const Q = l === 'skin' ? N.Q : ART[l]; return [[l, Q.src], [l + ' edge', Q.mask]]; })) {
+      if (!src || N.tex[n]) continue;
+      N.tex[n] = { t: null }; texture(src).then((t) => { N.tex[n].t = t; }).catch(() => {});
+    }
+    if (N.ix) return;
+    const buf = (kind, data) => { const b = gl.createBuffer(); gl.bindBuffer(kind, b); gl.bufferData(kind, data, gl.STATIC_DRAW); return b; };
+    N.uv = buf(gl.ARRAY_BUFFER, N.at.map((v) => v / N.Q.W)); N.ix = buf(gl.ELEMENT_ARRAY_BUFFER, N.tris);
+    N.pos = gl.createBuffer(); N.now = new Float32Array(N.n * 2);
+  }
+  // a bone doesn't bend: under the skin the thigh turns at the hip and nowhere else
+  const bony = (N) => N.bony || (N.bony = N.w.map((v, i) => (i % 7 === 2 || i % 7 === 6 ? ease((v - 0.08) / 0.38) : v)));
   const tmp = [0, 0];
-  function drawNet(N, g, b, pen, w, h) {
-    for (let i = 0; i < N.n; i++) { place(N, N.at[i * 2], N.at[i * 2 + 1], N.w, i * 7, g, b, tmp); N.now[i * 2] = tmp[0]; N.now[i * 2 + 1] = tmp[1]; }
+  function drawNet(N, layers, g, b, pen, w, h) {   // layers: [which painting, how solid]
+    const SPARE = N.spare;
     if (sheet.width < w || sheet.height < h) { sheet.width = Math.max(w, sheet.width); sheet.height = Math.max(h, sheet.height); }
-    N.tex.forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
     gl.bindBuffer(gl.ARRAY_BUFFER, N.uv); gl.vertexAttribPointer(G.u, 2, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, N.pos); gl.bufferData(gl.ARRAY_BUFFER, N.now, gl.DYNAMIC_DRAW); gl.vertexAttribPointer(G.a, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, N.pos); gl.vertexAttribPointer(G.a, 2, gl.FLOAT, false, 0, 0);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, N.ix);
     const [x0, y0, k] = N.Q.to; gl.uniform4f(G.k, k / SPARE[2], k / SPARE[3], (x0 + g.x - N.mid * k - SPARE[0]) / SPARE[2], (y0 + g.y - SPARE[1]) / SPARE[3]);
     gl.uniform2f(G.o, 0, 0); gl.clearColor(0, 0, 0, 0);
-    const draw = (W, H, tint) => {
-      gl.viewport(0, sheet.height - H, W, H); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform4f(G.s, 0.16, 0.14, 0.08, tint);      // (the top left corner, so that it can be copied from there)
+    const use = (n) => {      // this painting, and where its knots are now
+      const w = n === 'bones' ? bony(N) : N.w;
+      for (let i = 0; i < N.n; i++) { place(N, N.at[i * 2], N.at[i * 2 + 1], w, i * 7, g, b, tmp); N.now[i * 2] = tmp[0]; N.now[i * 2 + 1] = tmp[1]; }
+      gl.bufferData(gl.ARRAY_BUFFER, N.now, gl.DYNAMIC_DRAW);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, N.tex[n + ' edge'].t); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, N.tex[n].t);
+    };
+    // as one layer turns solid, the ones under it go: wider shorts don't stick out round the bones
+    const seen = layers.map(([n, k], i) => [n, k * layers.slice(i + 1).reduce((v, l) => v * (1 - ease((l[1] - 0.6) / 0.4)), 1)]).filter((l) => l[1] > 0);
+    const draw = (W, H, tint, solid) => {
+      gl.viewport(0, sheet.height - H, W, H); gl.clear(gl.COLOR_BUFFER_BIT);      // (the top left corner, so that it can be copied from there)
+      gl.uniform4f(G.s, 0.16, 0.14, 0.08, tint); gl.uniform1f(G.q, solid);
       N.Q.layers.forEach(([from, n], i) => { gl.uniform3f(G.l, i ? 0 : 1, i ? 1 : 0, 0); gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_SHORT, from * 2); });
     };
     // its shadow, drawn small so that it comes out soft
     const sw = Math.round(w / 2.5), sh = Math.round(h / 2.5), z = w / SPARE[2] * k * N.u;
     if (shade.width !== sw || shade.height !== sh) { shade.width = sw; shade.height = sh; }
-    draw(sw, sh, 1); ink.clearRect(0, 0, sw, sh); ink.drawImage(sheet, 0, 0, sw, sh, 0, 0, sw, sh);
-    pen.clearRect(0, 0, w, h); pen.globalAlpha = 0.058; for (const [x, y] of SOFT) pen.drawImage(shade, x * z, y * z, w, h);
-    draw(w, h, 0); pen.globalAlpha = 1; pen.drawImage(sheet, 0, 0, w, h, 0, 0, w, h);
+    pen.globalAlpha = 1; pen.clearRect(0, 0, w, h); if (!seen.length) return;
+    use(seen[0][0]); draw(sw, sh, 1, Math.max(...seen.map((l) => l[1]))); ink.clearRect(0, 0, sw, sh); ink.drawImage(sheet, 0, 0, sw, sh, 0, 0, sw, sh);
+    pen.globalAlpha = 0.058; for (const [x, y] of SOFT) pen.drawImage(shade, x * z, y * z, w, h);
+    pen.globalAlpha = 1;
+    seen.forEach(([n, solid], i) => { if (i) use(n); draw(w, h, 0, 1); pen.globalAlpha = solid; pen.drawImage(sheet, 0, 0, w, h, 0, 0, w, h); });
+    pen.globalAlpha = 1;
   }
 
   /* ---------- one person on the page ----------
      g: the <g class="person" data-soft>; spot(n): the piece and the place of a named point, on the person made of pieces */
   function join(g, name, spot) {
     const N = net(name);
-    if (!N || !start()) return null;
-    load(N);
+    if (!N || !N.Q.knots || !start()) return null;
+    const list = [...new Set([...g.querySelectorAll('[data-layer]')].map((e) => e.dataset.layer))].filter((l) => l === 'skin' || (ART[l] && ART[l].over === name));
+    if (!list.length) return null;
+    // By itself in a picture, its canvas lies under the picture's svg, which is the lightest to draw. With other things in the
+    // picture (a room, a mat, more people) it lies inside the svg, in its own place among them; Safari can't do that, and keeps the pieces.
+    const alone = !g.previousElementSibling && !g.nextElementSibling && !g.closest('[transform]');
+    if (!alone && /^((?!chrom|android).)*safari/i.test(navigator.userAgent)) return null;
+    load(N, list);
+    const SPARE = N.spare, sample = {}; for (const l of list) sample[l] = g.querySelector('[data-layer="' + l + '"]');
+    const layers = () => list.map((l) => [l, sample[l].hasAttribute('opacity') ? +sample[l].getAttribute('opacity') : 1]);
     const now = goals({}, {}), want = goals({}, {}), speed = {}, last = {}, hurry = {}, calm = still(), scratch = {}, held = {};
     for (const k of KEYS) { speed[k] = 0; last[k] = now[k]; hurry[k] = 1; }
-    let canvas = null, pen = null, then = 0, clock = 0, first = true, drawn = 0;
+    let canvas = null, holder = null, looks = '', pen = null, then = 0, clock = 0, first = true, drawn = 0;
     // the named point, on the painting, with the weights of the knot nearest to it
     function hold(n) {
       if (held[n]) return held[n];
@@ -177,6 +207,15 @@
     // the canvas lies under the picture's own svg, so taps, glows, names and things in the hand stay as they are
     function lay() {
       const svg = g.ownerSVGElement, page = svg && svg.parentElement; if (!page) return false;
+      if (!alone) {
+        if (!canvas) {
+          canvas = document.createElement('canvas'); pen = canvas.getContext('2d'); canvas.style.cssText = 'display:block;width:' + SPARE[2] + 'px;height:' + SPARE[3] + 'px';
+          holder = document.createElementNS('http://www.w3.org/2000/svg', 'foreignObject'); ['x', 'y', 'width', 'height'].forEach((k, i) => holder.setAttribute(k, SPARE[i])); holder.style.pointerEvents = 'none';
+          holder.appendChild(canvas); g.querySelector('[data-piece]').before(holder);
+        }
+        const m = g.getScreenCTM(); if (!m || !m.a) return false;
+        size(Math.hypot(m.a, m.b)); return true;
+      }
       if (!canvas) {
         canvas = document.createElement('canvas'); canvas.className = 'soft-person'; canvas.setAttribute('aria-hidden', 'true'); pen = canvas.getContext('2d');
         svg.before(canvas); if (getComputedStyle(svg).position === 'static') svg.style.position = 'relative';
@@ -186,9 +225,11 @@
       const left = (r.left - q.left + (r.width - v.width * k) / 2 + (SPARE[0] - v.x) * k) / z - page.clientLeft, top = (r.top - q.top + (r.height - v.height * k) / 2 + (SPARE[1] - v.y) * k) / z - page.clientTop;
       const at = [left, top, SPARE[2] * k / z, SPARE[3] * k / z].map((n) => n.toFixed(1) + 'px').join(' ');
       if (canvas.at !== at) { canvas.at = at; [canvas.style.left, canvas.style.top, canvas.style.width, canvas.style.height] = at.split(' '); }
-      const dots = Math.min(2, root.devicePixelRatio || 1) * k, w = Math.min(1800, Math.round(SPARE[2] * dots));
+      size(k); return true;
+    }
+    function size(k) {
+      const w = Math.max(40, Math.min(1800, Math.round(SPARE[2] * k * Math.min(2, root.devicePixelRatio || 1))));
       if (Math.abs(canvas.width - w) > w * 0.06) { canvas.width = w; canvas.height = Math.round(w * SPARE[3] / SPARE[2]); }   // (not at every step while it grows)
-      return true;
     }
     function follow(dt) {
       for (const k of KEYS) {
@@ -200,23 +241,23 @@
       now.leg = Math.abs(now.hipR) > Math.abs(now.hipL) ? now.hipR : -now.hipL;
     }
     function frame(t) {
-      if (!g.isConnected) { if (canvas) canvas.remove(); return; }
-      if (broken) { g.classList.remove('is-soft'); if (canvas) canvas.remove(); return; }   // the pieces take over
+      if (!g.isConnected) { if (canvas) (holder || canvas).remove(); return; }
+      if (broken) { g.classList.remove('is-soft'); if (canvas) (holder || canvas).remove(); return; }   // the pieces take over
       requestAnimationFrame(frame);
       const dt = Math.min(0.05, (t - (then || t)) / 1000); then = t;
       if (first) { Object.assign(now, want); for (const k of KEYS) last[k] = want[k]; } else follow(dt);
       clock += dt;
-      if (!N.ready) return;
-      const busy = KEYS.some((k) => Math.abs(speed[k]) > 0.05);
+      if (!list.every((l) => N.tex[l].t && N.tex[l + ' edge'].t)) return;
+      const L = layers(), look = L.join(), busy = look !== looks || KEYS.some((k) => Math.abs(speed[k]) > 0.05);
       if (!first && !busy && t - drawn < (calm ? 200 : 45)) return;   // only breathing: fewer drawings do
       if (!lay()) return;
-      drawn = t;
-      drawNet(N, now, calm ? 0 : Math.sin(clock * 1.6), pen, canvas.width, canvas.height);
+      drawn = t; looks = look;
+      drawNet(N, L, now, calm ? 0 : Math.sin(clock * 1.6), pen, canvas.width, canvas.height);
       if (first) { first = false; g.classList.add('is-soft'); }
     }
     requestAnimationFrame(frame);
     // when it has come to rest: names and rings wait for this (never longer than a second)
-    const settled = async () => { for (let i = 0; i < 20 && N.ready && !broken; i++) { if (KEYS.every((k) => Math.abs(want[k] - now[k]) < 0.7)) return; await new Promise((r) => setTimeout(r, 50)); } };
+    const settled = async () => { for (let i = 0; i < 20 && !first && !broken; i++) { if (KEYS.every((k) => Math.abs(want[k] - now[k]) < 0.7)) return; await new Promise((r) => setTimeout(r, 50)); } };
     return { goal(a) { goals(a, want); }, point, settled };
   }
 

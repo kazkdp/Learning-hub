@@ -140,7 +140,7 @@
         { note: 'The whole body, nothing glows', mix: [{ k: 'tap', goes: BIG1.concat(BIG2), n: 0, views: ['meSoft'] }] },
       ],
       // another day: the same questions on the child (when the lesson comes back as a review)
-      another: [{ k: 'tap', goes: BIG1.concat(BIG2), views: ['kid'] }] },
+      another: [{ k: 'tap', goes: BIG1.concat(BIG2), views: ['kidSoft'] }] },
     { id: 'face', name: 'My face', short: 'My face', band: 'eyfs', skill: 'Parts of the face',
       line: 'My face has eyes, a nose, a mouth and ears. Hair grows on top of the head.',
       steps: [

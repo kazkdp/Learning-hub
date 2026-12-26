@@ -27,9 +27,10 @@ The lessons were rebuilt from `plan/`, Reception to Year 6. To change one, start
 ## The person who bends (`soft.js`, 26 Dec 2026)
 
 - 🔒 Kas: "Simple, slow, tiny movements that add so much more." This is how every person moves from now on. `person.js` turned stiff pieces cut from a painting, which showed as rings at the joints and a shoulder that nothing moved with.
-- The view `meSoft` is `me` as one whole painting with a net over it. It takes the same numbers, moves, pulls, points and things to hold as `me`, so a lesson moves over by naming that view, in its scene and in its questions. **Lesson 1 (`big`) is the example.** The other lessons still use the pieces until they are moved over one at a time.
-- After moving a lesson over, film each of its moves and look: a move made for stiff pieces is usually too fast or too big. Put a slower one in `BodySoft.MOVES` under the same name. Check that raised hands stay inside the picture and that names and rings sit on the arms (they hang a little further out than in `me`).
-- Not possible yet: the other people, the skeleton and the muscles (each needs an arms-out painting, `art-brief/REQUEST.md` part 7, and its joints in `art-brief/soft-net.py`), the side view (`side`) and the close-ups.
+- A view with `Soft` at the end is the same view as one whole painting with a net over it: `meSoft`, `kidSoft`, `kidRoomSoft`, `babeSoft`, `elderSoft`, `threeSoft`. It takes the same numbers, moves, pulls, points and things to hold as the view without `Soft`, so a lesson moves over by naming that view, in its scene and in its questions. **Lesson 1 (`big`) is the example.** Which lessons are left, and how to move one: `plan/MOVE-THE-LESSONS.md`.
+- In a drawing of your own: `BodyPerson.svg(who, layers, set, true)`. Every front-facing person has a painting (`body`, `child`, `toddler`, `baby`, `teen`, `grown`, `older`), and `bones` and `muscles` lie over the body; `BodyPerson.of(el).layer('bones', 0 to 1)` fades them in.
+- Still stiff pieces: the side view (`side`), `chairKid`, the close-ups, and any drawing that takes the pieces apart or fixes things to one piece (`breath.js`, `blood.js`, `grow.js`, `mend.js`, `light.js`, `weeks.js`, `well.js`, `frame.js`). The stiff person is also what shows before the painting has loaded and where WebGL is missing. In Safari a person with other things round them (`babeSoft`, `threeSoft`) stays in pieces too.
+- The nets: `art-brief/soft-net.py` makes `soft-art.js` and `art/soft/` from `art-brief/arms-out/`. Run it again after changing a painting, then look at every person with an arm up, a leg out and the head tipped.
 
 ## Pressing and answering (Kas, 23 Dec 2026)
 

@@ -81,7 +81,7 @@ async function run(browser, width, height, calm) {
   const day = width < 1200;   // the laptop does the steps, the tablet does another day
   for (const [step, id] of [[0, 'arm'], [0, 'head'], [0, 'foot'], [1, 'tummy'], [1, 'hand'], [1, 'leg']]) {
     const q = await ask(step, id, day);
-    assert.equal(q.view, day ? 'kid' : 'meSoft'); assert.deepEqual([...q.choices].sort(), [id, ...q.with].sort());
+    assert.equal(q.view, day ? 'kidSoft' : 'meSoft'); assert.deepEqual([...q.choices].sort(), [id, ...q.with].sort());
     await page.waitForTimeout(750); await tap(q.with[0]); await page.waitForTimeout(500);
     assert.equal(await page.textContent('#tip'), q.clue);
     await page.waitForTimeout(900); await tap(id); await page.waitForTimeout(450);
@@ -89,7 +89,7 @@ async function run(browser, width, height, calm) {
     assert(await page.evaluate(() => Object.values(BodyPerson.of(document.getElementById('figure')).a).some((v) => v)), id + ' moves');
   }
   // a review, a warm-up and the daily round ask about the child; ordinary questions never do
-  assert.deepEqual(await page.evaluate(() => { const g = myBodyGame; g.ladder.moveTo(2); return [{ review: true }, { warm: true }, {}].map((p) => g.makeItem({ stage: 1, step: 0, ...p }).view); }), ['kid', 'kid', 'meSoft']);
+  assert.deepEqual(await page.evaluate(() => { const g = myBodyGame; g.ladder.moveTo(2); return [{ review: true }, { warm: true }, {}].map((p) => g.makeItem({ stage: 1, step: 0, ...p }).view); }), ['kidSoft', 'kidSoft', 'meSoft']);
   console.log(width, 'pull, slide, twist, brush, I did it, and lesson 1' + (day ? ' on another day' : ''));
   await page.close();
 }

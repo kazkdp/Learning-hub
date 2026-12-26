@@ -38,11 +38,11 @@
   const part = (who, p) => who.parts[p] || who.parts[p.slice(0, -1)];   // (from the side both arms and both legs are one picture)
   const img = (o, src, pad, cls) => '<image' + (cls ? ' class="' + cls + '"' : '') + ' href="' + src + '" x="' + (o.x - pad) + '" y="' + (o.y - pad) + '" width="' + (o.w + 2 * pad) + '" height="' + (o.h + 2 * pad) + '" preserveAspectRatio="none"/>';
 
-  function svg(name, layers, set) {
+  function svg(name, layers, set, soft) {
     const who = ART[name], list = order(who), on = layers || ['skin'];
     const drawn = (p) => on.map((l) => { const W = l === 'skin' ? who : ART[l]; return W ? '<g data-layer="' + l + '">' + img(part(W, p), part(W, p).src, 0) + '</g>' : ''; }).join('');
     const far = (p) => (who.side && p.endsWith('L') ? ' style="filter:brightness(.9)"' : '');
-    return '<g class="person" data-person="' + name + '"' + (set ? " data-set='" + JSON.stringify(set) + "'" : '') + '><g data-things="back"></g><g>' + list.map((p) => '<g data-shade="' + p + '">' + img(part(who, p), part(who, p).shade, who.pad) + '</g>').join('') + '</g>' +
+    return '<g class="person" data-person="' + name + '"' + (soft ? ' data-soft' : '') + (set ? " data-set='" + JSON.stringify(set) + "'" : '') + '><g data-things="back"></g><g>' + list.map((p) => '<g data-shade="' + p + '">' + img(part(who, p), part(who, p).shade, who.pad) + '</g>').join('') + '</g>' +
       list.map((p) => '<g data-piece="' + p + '"' + far(p) + '>' + drawn(p) + (part(who, p).edge ? img(part(who, p), part(who, p).edge, 0, 'person-edge').replace('<image', '<image opacity="0"') : '') + '</g>').join('') + '<g data-things="front"></g></g>';
   }
 
@@ -385,17 +385,22 @@
   };
 
   /* ---------- the two pictures ---------- */
+  /* The same view with the person as one whole painting that bends (soft.js): its name with Soft at the end. The arms hang a little
+     further out there, so the taps and names of the arm and the hand are turned out about the shoulder. */
+  function softView(view, name, o) {
+    const S = (root.BodySoftArt || {})[name], who = ART[name]; if (!S || !who) return;
+    const sh = who.parts.upperArmR.at, mid = who.parts.head.at[0], ARMS = ['arm', 'hand', 'elbow', 'wrist', 'finger', 'thumb'];
+    const outward = ([x, y]) => { const left = x > mid, p = through(turn(S.wider, sh), [left ? 2 * mid - x : x, y]); return [left ? 2 * mid - p[0] : p[0], p[1]]; };
+    const each = (all, f) => Object.fromEntries(Object.entries(all).map(([id, v]) => [id, ARMS.includes(id) ? f(v) : v]));
+    A.addView(view + 'Soft', { box: o.box, anchors: each(o.anchors, outward), draw: () => (o.under || '') + svg(name, null, null, true),
+      hits: each(o.hits, (L) => L.map((q) => Object.assign({}, q, q.c ? { c: outward(q.c) } : { p: q.p.map(outward) }))) });
+  }
   if (A && ART.body) {   // 'front', and its ears can be tapped too
     const hits = Object.assign({}, A.hits('front'), { ear: [{ c: [197, 91], r: 17 }, { c: [304, 91], r: 17 }] });
     const anchors = Object.fromEntries(Object.keys(hits).map((id) => [id, id === 'ear' ? [304, 91] : A.anchor('front', id)]).filter((x) => x[1]));
     anchors.cheek = [272, 112];
     A.addView('me', { box: A.box('front'), hits, anchors, draw: (T, o) => svg('body', o.layers) });
-    // the same person as one whole painting that bends (soft.js): lesson 1 first, then the others
-    // (its arms hang a little further out, so the taps and names of the arm and the hand are turned out about the shoulder)
-    const SH = ART.body.parts.upperArmR.at, OUT = 7.5, outward = ([x, y]) => { const left = x > 250, p = through(turn(OUT, SH), [left ? 500 - x : x, y]); return [left ? 500 - p[0] : p[0], p[1]]; }, ARMS = ['arm', 'hand', 'elbow', 'wrist', 'finger', 'thumb'];
-    const softHits = Object.fromEntries(Object.entries(hits).map(([id, L]) => [id, ARMS.includes(id) ? L.map((q) => (q.c ? Object.assign({}, q, { c: outward(q.c) }) : Object.assign({}, q, { p: q.p.map(outward) }))) : L]));
-    const softAnchors = Object.fromEntries(Object.entries(anchors).map(([id, p]) => [id, ARMS.includes(id) ? outward(p) : p]));
-    A.addView('meSoft', { box: A.box('front'), hits: softHits, anchors: softAnchors, draw: () => svg('body').replace('class="person"', 'class="person" data-soft') });
+    softView('me', 'body', { box: A.box('front'), hits, anchors });
     const [x, y, w, h] = A.box('front');   // the same person with room to jump: the head stays on the page
     A.addView('meRoom', { box: [x, y - 100, w, h + 100], hits, anchors, draw: () => svg('body') });
     // the feather is on one place (my skin, Year 1)
@@ -437,7 +442,10 @@
       at: { head: [98, 20], arm: [36, 160], hand: [20, 228], tummy: [98, 172], leg: [68, 320], foot: [62, 402] } },
   };
   VIEWS.kidRoom = Object.assign({}, VIEWS.kid, { box: [-14, -58, 217, 488] });   // with room to jump
-  if (A) for (const [v, o] of Object.entries(VIEWS)) if (ART[o.art]) A.addView(v, { box: o.box, draw: () => (o.under || '') + svg(o.art), hits: Object.assign(pairs(o.m, o.hits), o.own), anchors: o.at });
+  if (A) for (const [v, o] of Object.entries(VIEWS)) if (ART[o.art]) {
+    const hits = Object.assign(pairs(o.m, o.hits), o.own);
+    A.addView(v, { box: o.box, draw: () => (o.under || '') + svg(o.art), hits, anchors: o.at }); softView(v, o.art, { box: o.box, under: o.under, hits, anchors: o.at });
+  }
   if (A && ART.side) {
     A.addView('side', { box: [-60, 0, 560, 900], draw: () => svg('side'),
       hits: {
@@ -463,9 +471,14 @@
   // three people together: an older person, me, and a baby on a mat. hand, handElder and handBabe are the hands on the page's left
   if (A && ART.baby && ART.older) {
     const G = { elder: [0, 8, 2.1], me: [420, 0, 1], babe: [905, 356, 1.17] }, at = (who, p) => [G[who][0] + p[0] * G[who][2], G[who][1] + p[1] * G[who][2]];
-    const spot = { hand: at('me', [500 - A.anchor('front', 'hand')[0], A.anchor('front', 'hand')[1]]), handElder: at('elder', [20, 230]), handBabe: at('babe', [24, 218]) };
-    A.addView('three', { box: [-20, 0, 1240, 916], draw: () => Object.keys(G).map((w) => '<g data-who="' + w + '" transform="translate(' + G[w][0] + ' ' + G[w][1] + ') scale(' + G[w][2] + ')">' + (w === 'babe' ? VIEWS.babe.under : '') + svg({ me: 'body', elder: 'older', babe: 'baby' }[w]) + '</g>').join(''),
-      hits: { hand: [{ c: spot.hand, r: 46 }], handElder: [{ c: spot.handElder, r: 46 }], handBabe: [{ c: spot.handBabe, r: 38 }] }, anchors: Object.assign({ head: at('me', [250, 40]) }, spot) });
+    // (soft: the same three as whole paintings that bend, soft.js)
+    const three = (soft) => {
+      const handOf = (w, p) => at(w, soft ? A.hits(w + 'Soft').hand[0].c : p);
+      const spot = { hand: handOf('me', [500 - A.anchor('front', 'hand')[0], A.anchor('front', 'hand')[1]]), handElder: handOf('elder', [20, 230]), handBabe: handOf('babe', [24, 218]) };
+      A.addView(soft ? 'threeSoft' : 'three', { box: [-20, 0, 1240, 916], draw: () => Object.keys(G).map((w) => '<g data-who="' + w + '" transform="translate(' + G[w][0] + ' ' + G[w][1] + ') scale(' + G[w][2] + ')">' + (w === 'babe' ? VIEWS.babe.under : '') + svg({ me: 'body', elder: 'older', babe: 'baby' }[w], null, null, soft) + '</g>').join(''),
+        hits: { hand: [{ c: spot.hand, r: 46 }], handElder: [{ c: spot.handElder, r: 46 }], handBabe: [{ c: spot.handBabe, r: 38 }] }, anchors: Object.assign({ head: at('me', [250, 40]) }, spot) });
+    };
+    three(false); if (['body', 'older', 'baby'].every((n) => (root.BodySoftArt || {})[n])) three(true);
   }
   // a child who uses a wheelchair: one still picture
   const chair = (root.BodyCutouts || {})['person-chair'];
