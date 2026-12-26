@@ -72,7 +72,7 @@
     ], end: 'Now you find more.', first: 'foot' },
 
     face: { beats: [
-      { enter: 'me' },
+      { enter: 'meSoft' },
       { close: 'myFace', from: 'head', say: 'Let’s look closely at my face.' },
       { label: 'eye', does: 'blink', say: 'These are my eyes.' },
       { label: 'nose', does: 'nose', place: 'left', say: 'This is my nose.' },

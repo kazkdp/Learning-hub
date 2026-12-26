@@ -41,7 +41,7 @@
     { id: 'mouth', with: ['nose'], ask: 'Open my mouth.', clue: 'My mouth is under my nose.', do: 'open', then: 'My mouth opens wide.' },
     { id: 'ear', with: ['eye'], ask: 'Touch my ears.', clue: 'My ears are at the sides.', do: 'ears', then: 'These are my ears.' }];
   const FACE2A = { id: 'nose', with: ['ear', 'mouth'], ask: 'Touch my nose.', clue: 'My nose is in the middle.', do: 'nose', then: 'This is my nose.' };
-  const HAIR = { id: 'hair', with: ['ear', 'nose'], ask: 'Brush the child\u2019s hair.', clue: 'Hair grows on top of the head.', do: 'hair', then: 'Now the hair is smooth.' };
+  const HAIR = { id: 'hair', with: ['ear', 'nose'], ask: 'Brush the child\u2019s hair.', clue: 'Hair grows on top of the head.' };
   // the same parts on people of every age: a part glows and he picks its name, or he finds it
   const named = (id, view, clue, ...wrong) => ({ id, view, with: wrong, ask: 'What is this called?', clue, then: 'This is a ' + id + '.' });
   const find = (id, view, ask, clue, ...wrong) => ({ id, view, with: wrong, ask, clue, then: 'This is ' + (/^[aeiou]/.test(id) ? 'an ' : 'a ') + id + '.' });
