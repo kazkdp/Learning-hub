@@ -1,3 +1,7 @@
+My Body | Part 6 | 29 original PNGs | 137 named cut-outs
+All delivered paintings passed prepare.py from d269ab4. Each painting was tested once.
+Please take sheet-hands from the final push if you downloaded the first five sheets earlier.
+
 Part 6 group A - seven people
 Original 1024 x 1536 PNGs. The script reports the size of each prepared cut-out.
 For these grid images, 100% means the script found all named pieces. I checked the review boxes separately.
@@ -22,10 +26,14 @@ OK   sheet-side: outline matches 100%, 74 KB, green background
 Part 6 group C - sheets 1 to 5
 Original landscape sheets are 1536 x 1024 PNGs. The painted greens vary slightly around #00FF00 across the set. The script keys them out.
 All 30 named cut-outs have their own boxes. The lens centre is clear.
-sheet-hands - Only three curled fingertips are distinct in profile. Check the grip and scale the separate thumb to the hand.
+sheet-hands - Use the version in the final push for the grip. The first painting showed only three distinct curled fingers and an oversized thumb.
+First result, superseded after visual review
+OK   sheet-hands: outline matches 100%, 102 KB, green background
+The replacement has four visible fingers and a smaller thumb. Check the grip around the cup in the app.
+Delivered results
 sheet-heads - Align by eyes when swapping hair. The messy hair extends beyond the tidy silhouette.
 OK   sheet-heads: outline matches 100%, 151 KB, green background
-OK   sheet-hands: outline matches 100%, 102 KB, green background
+OK   sheet-hands: outline matches 100%, 86 KB, green background
 OK   sheet-wash: outline matches 100%, 106 KB, green background
 OK   sheet-food-1: outline matches 100%, 143 KB, green background
 OK   sheet-food-2: outline matches 100%, 175 KB, green background
@@ -62,3 +70,6 @@ OK   sheet-sun-care: outline matches 100%, 125 KB, green background
 OK   sheet-hold-up: outline matches 100%, 106 KB, green background
 OK   sheet-care-1: outline matches 100%, 81 KB, green background
 
+Part 6 group C - sheet 21
+Five cut-outs, a clear doorframe opening and an empty bottom right cell.
+OK   sheet-care-2: outline matches 100%, 77 KB, green background
