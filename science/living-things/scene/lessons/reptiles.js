@@ -2,7 +2,7 @@ LivingScene.lessons.reptiles=(()=>{
   const A=LivingScene.animals,L=LivingScene.glass,P=LivingScene.pond,F=LivingScene.wild;
   const lizard='sand-lizard',green='green-lizard',frog='brown';
   const files=P.files('robin tortoise snail','dryScales wetSkin tortoiseLeg newt stone leaf sideFin tailFin backFin',
-    'brown-head brown-body brown-tail brown-back brown-front frog-skin goldfish-body bush pool');
+    'brown-head brown-body brown-tail brown-back brown-front frog-skin goldfish-body bush pool snake snake-skin crocodile');
   for(const name of Object.keys(A.runners))for(const part of ['body','tail','front','back']){
     const id=name+'-'+part;files[id]='scene/'+id+'.webp';
   }
@@ -58,7 +58,8 @@ LivingScene.lessons.reptiles=(()=>{
   }
   async function run(w,a,x,temperature=()=>1){
     const start=a.x;
-    a.distance=(x-start)/a.size;
+    a.face=x<start?-1:1;
+    a.distance=Math.abs(x-start)/a.size;
     let p=0;
     const recent=w.S.walker;
     w.S.walker={step(dt){
@@ -101,7 +102,9 @@ LivingScene.lessons.reptiles=(()=>{
         const a=s.cast[Object.keys(tags).indexOf(n)];
         if(a.name===frog)moves.push(A.leap(w,a,a.x+28,a.y));
         else if(a.name===lizard)moves.push(run(w,a,a.x+67));
-        else moves.push(w.tween(.92,k=>{a.flap=a.wiggle=.53*Math.sin(k*Math.PI*2)}));
+        else if(a.name==="newt"){
+          const from=a.x;moves.push(w.tween(.93,k=>a.x=from+16*Math.sin(k*Math.PI)));
+        }else moves.push(w.tween(.92,k=>{a.flap=a.wiggle=.53*Math.sin(k*Math.PI*2);}));
       }
     }};
     await F.labels(api,q,result,tags);await Promise.all(moves);
@@ -136,5 +139,150 @@ LivingScene.lessons.reptiles=(()=>{
     await c.say(ask);
   }
   const {rows:questions,go}=LivingScene.year.questions('wall','sun');
+  function paint(g,d,n,x,y,k,t){
+    if(n===frog||n===lizard||n===green||n==='crocodile'){
+      const h=n===frog?60:n==='crocodile'?18:22;
+      A.paint(g,d,A.animal(n,x,y+h*k,k),t);
+    }else F.creature(g,d,n,x,y,k,t);
+  }
+  async function heat(api,q,result){
+    const a=cold(),s=start(api,[a],{clearSky:true});
+    await F.touch(api,q,result,[['Sun',sunX,cloudY-8,98,97],['pond',237,166,135,66]]);
+    await api.w.tween(2.6,(k,p)=>{s.cloud=k;a.lift=api.w.part(p,.59,.83);a.stretch=api.w.part(p,.82,1);});
+  }
+  async function skin(api,q,result){
+    start(api,[],{cloud:1,clearSky:true});
+    await F.compare(api,q,result,{[lizard]:'dryScales',[frog]:'frog-skin'});
+  }
+  async function reptiles(api,q,result){
+    const river=q.day,rows=F.row(q.order,river?6:48,590);
+    const s=river?P.start(api,[],{line:100,other:true}):start(api,[],{clearSky:true,cloud:1.5});
+    let pick,move=0;
+    s.overlay=(g,d,t)=>{
+      if(river)sunshine(d,-226,-136,t);
+      if(q.patch)F.close(g,d,'dryScales',142,-116,72,t);
+      for(const [name,x,y] of rows){
+        const size=rows.length===2?1.19:.8;
+        paint(g,d,name,x,y-(pick===name?18*move:0),size,t);
+      }
+    };
+    pick=await F.touch(api,q,result,rows);
+    await api.w.tween(.88,k=>move=Math.sin(k*Math.PI));
+  }
+  async function sunny(api,q,result){
+    const tort=q.step===3,a=A.animal(tort?'tortoise':lizard,-191,14,.95);
+    const rows=F.row(q.order,110,566);
+    const sun=rows.find(r=>r[0]==='sun')[1];
+    const s=start(api,[a],{clearSky:true,cloud:1.5});
+    s.behind=(g,d,t)=>{
+      g.fillStyle='#a3bb61';g.fillRect(-440,-53,880,388);
+      g.fillStyle='#b1d1df';g.fillRect(-420,-210,840,157);
+      sunshine(d,sun,-138,t);
+      for(const [name,x,y,b] of rows){
+        if(tort){
+          if(name==='bush')d('bush',x,y-23,177);
+          if(name==='wall')d('cool-wall',x,y-32,b,{sy:2.9});
+          d('grass',x,y+56,81,{ay:1});
+        }else d('stone',x,y,158);
+        if(name!=='sun'){
+          g.fillStyle='#34588688';g.beginPath();g.roundRect(x-b/2,y-77,b,154,18);g.fill();
+        }
+      }
+    };
+    await F.touch(api,q,result,rows);
+    const from=a.x;
+    a.distance=(sun-from)/a.size;
+    await api.w.tween(1.5,k=>{
+      a.x=api.w.mix(from,sun,k);a.y=api.w.mix(14,tort?148:69,k);
+      a.stride=a.distance*k;a.running=Math.sin(Math.PI*k);
+    });
+    a.stride=a.distance=0;
+  }
+  async function wallWords(api,q,result){
+    if(q.step===1){
+      const cast=[A.animal(lizard,-102,40,1.38),A.animal(frog,186,145,.92)];
+      start(api,cast,{cloud:1});await names(api,q,result,pairTags(cast));
+    }else{
+      const cast=[A.animal('tortoise',-189,68,.89),A.animal('newt',-2,111,.9),A.animal('robin',192,54,.82)];
+      start(api,cast,{cloud:1.45,clearSky:true});
+      await names(api,q,result,{
+        reptile:{x:-194,y:152,px:-198,py:23},amphibian:{x:0,y:-52,px:8,py:76},
+        feather:{x:180,y:142,px:180,py:-12}
+      });
+    }
+  }
+  async function fast(api,q,result){
+    const rows=F.row(q.order,51,585);
+    const cast=rows.map((row,i)=>{
+      row[2]=-10+i*83;row[4]=75;
+      const a=A.animal(lizard,row[1],row[2]+20,.78);
+      if(i===2)a.face=-1;
+      return a;
+    });
+    const runner=cast[q.order.indexOf('sun')];
+    const s=start(api,cast,{clearSky:true,cloud:1.5});
+    s.behind=(g,d,t)=>{
+      g.fillStyle='#b1d1df';g.fillRect(-420,-210,840,157);
+      for(const [name,x,y] of rows){
+        if(name==='sun')sunshine(d,x,-137,t);
+        else {g.fillStyle='#24477078';g.fillRect(x-96,-52,192,253);}
+        if(name==='leaf')d('leaf',x,y-53,104,{rot:1.26});
+      }
+    };
+    const [,x,y]=rows[q.order.indexOf('stone')];
+    s.overlay=(g,d)=>d('stone',x,y+39,88);
+    await F.touch(api,q,result,rows);
+    await api.w.tween(.65,k=>{runner.lift=runner.stretch=k;});
+    await run(api.w,runner,runner.x+(runner.face===-1?-173:173));
+  }
+  async function pointSkin(api,q,result){
+    const a=A.animal(lizard,-7,121,2.64);
+    start(api,[a],{clearSky:true,cloud:1.5});
+    await F.touch(api,q,result,[['skin',67,52,88,56],['legs',-42,112,95,57],['eye',230,25,48,48]]);
+    await api.w.tween(1.1,k=>a.lift=k);
+  }
+  async function sortSkin(api,q,result){
+    start(api,[],{cloud:1,clearSky:true});
+    await F.sort(api,q,result,{reptile:[lizard,green],amphibian:[frog,'newt']},paint,
+      {reptile:'dryScales',amphibian:'frog-skin',newt:'wetSkin'});
+  }
+  async function whichWord(api,q,result){
+    const a=A.animal(q.day?'snake':'tortoise',78,100,1.83);
+    const s=start(api,[a],{cloud:1,clearSky:true});
+    s.overlay=(g,d,t)=>F.close(g,d,q.day?'snake-skin':'tortoiseLeg',-195,19,93,t);
+    if(q.day){
+      await api.w.wait(3.2);await api.w.until(()=>!Kit.isSpeaking(),6500);
+      await LivingScene.field(api).say('Which *word* is right?');
+    }
+    await F.words(api,q,result);await api.w.tween(.92,k=>a.wiggle=Math.sin(k*6.28));
+  }
+  async function both(api,q,result){
+    const rows=q.order.map((n,i)=>[n,i%2?136:-136,i<2?-49:114,229,129]);
+    const s=start(api,[],{cloud:1.5,clearSky:true}),chosen=new Set();
+    s.overlay=(g,d,t)=>rows.forEach(([n,x,y])=>paint(g,d,n,x,y-10*chosen.has(n),.94,t));
+    const {spots,clear}=LivingScene.field(api).targets(rows,'ring'),help=F.cue(api,'tap');
+    await F.findAll(api,q,result,spots,n=>n==='tortoise'||n===green,chosen);
+    clear();help.remove();
+  }
+  const which='Which one is a *reptile*?',dry='Look for dry, scaly skin.',sun='Look for the sunshine.';
+  const wet='Its skin is smooth and wet.',scaly='Its skin is dry and scaly.',fish='A fish is wet, and it has fins.';
+  const words=['reptile','amphibian'];
+  go(1,'warm',heat,'The lizard is cold. What will *warm* it up?','The pond is cold.',['Sun','pond']);
+  go(1,'skin',skin,'Look closely. Which skin is *dry and scaly*?','Look for rows of little scales.',[lizard,frog]);
+  go(1,'reptile',reptiles,which,dry,[lizard,frog]);
+  go(1,'stone',sunny,'The lizard wants to get *warm*. Where does it go?',sun,['sun','shade']);
+  go(1,'words',wallWords,'Hang up the *words*.',clues,words);
+  go(2,'fast',fast,'Which lizard will run *fast*?','Look for the warm one.',['sun','leaf','stone']);
+  go(2,'which',reptiles,which,{goldfish:fish,brown:'A frog has smooth, wet skin.'},[lizard,'goldfish',frog]);
+  go(2,'whose',reptiles,'Look closely. Whose *skin* is this?','It is dry and scaly.',[lizard,frog,'snail'],{patch:true});
+  go(2,'shows',pointSkin,'What shows us the lizard is a *reptile*?','A frog has that too.',['skin','legs','eye']);
+  go(2,'sort',sortSkin,'Put each animal on its *card*.',{[lizard]:scaly,[green]:scaly,brown:wet,newt:wet},[lizard,green,frog,'newt']);
+  go(3,'tortoise',whichWord,'Look closely at the tortoise’s *leg*. Which word is right?',scaly,words);
+  go(3,'read',reptiles,'Read the word. Which one is it?','It says reptile.',['tortoise',frog,'goldfish'],{read:'reptile'});
+  go(3,'both',both,'Find both *reptiles*.',{newt:wet,goldfish:fish},['tortoise','newt',green,'goldfish']);
+  go(3,'grass',sunny,'The tortoise is cold. Where can it *warm up*?',sun,['sun','bush','wall']);
+  go(3,'all',wallWords,'Hang up all three *words*.',clues,[...words,'feather']);
+  go(1,'snake',whichWord,'It has no legs. Look closely at its *skin*.',scaly,words,{day:true});
+  go(1,'river',reptiles,which,dry,['crocodile',frog,'newt'],{day:true});
   return {title:'The lizard warms up',outside:'wall',guided:true,cover,show,turn,questions};
 })();

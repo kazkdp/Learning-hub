@@ -94,7 +94,7 @@ LivingScene.wild=(()=>{
   }
   // Both sorts keep their subjects on the cards after a successful drop.
   async function sort(api,q,result,groups,paint,skins){
-    const {w,c}=api,field=LivingScene.field(api);
+    const {w}=api,field=LivingScene.field(api);
     const bins=Object.keys(groups),rows=bins.map((n,i)=>[n,i?149:-149,101,274,171]);
     const {spots,clear}=field.targets(rows,'socket'),placed=[[],[]];
     for(const el of spots)el.style.background='transparent';
@@ -111,11 +111,18 @@ LivingScene.wild=(()=>{
       }
     };
     const help=cue(api,'drag');
+    let lens;
+    if(skins){
+      items.forEach(t=>t.home.classList.add("skin-tile"));
+      const layout=w.frame.layout;
+      lens=L.mount(api,[],null,items.map(item=>({item,key:skins[item.name]||skins[bins.find(n=>groups[n].includes(item.name))]})));
+      w.frame.layout=()=>{layout();lens.layout();};
+    }
     await api.match(items,spots,(t,el)=>groups[el.dataset.part].includes(t.name),q.ask,{
       ...result,reuse:true,get misses(){return result.misses;},
       land(t,el){placed[spots.indexOf(el)].push(t.name);}
     });
-    clear();help.remove();await w.wait(.6);
+    lens?.clear();clear();help.remove();await w.wait(.6);
   }
   return {cue,touch,findAll,fit,print,size,words,labels,close,compare,row,creature,sort};
 })();

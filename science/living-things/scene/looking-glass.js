@@ -33,9 +33,10 @@ LivingScene.glass=(()=>{
     draw('glass',x,y,210);
   }
   // Targets are [covering, centre x, centre y, horizontal and vertical radii].
-  function mount(api,targets,goal){
+  function mount(api,targets,goal,tiles){
     const {w,c,pic}=api,ui=LivingScene.gestures(api),s=w.S;
-    const l=s.lens={x:-207,y:0},point=()=>w.toPic(l.x,l.y);
+    const home=tiles?-98:0;
+    const l=s.lens={x:-207,y:home},point=()=>w.toPic(l.x,l.y);
     const handle=ui.mark('look',point,'walker');
     handle.dataset.look='';handle.style.borderRadius='50%';
     function layout(){
@@ -45,7 +46,28 @@ LivingScene.glass=(()=>{
     function move(x,y){
       l.x=w.clamp(x,-239,239);l.y=w.clamp(y,-131,131);l.key=hit()?.[0];layout();
     }
-    const hint=ui.cue('look',point,()=>w.toPic(0,0),k=>move(-207+k*35,0),[0,93*w.cam.s]);
+    const hint=ui.cue('look',point,()=>w.toPic(0,0),k=>move(-207+k*35,home),tiles?[112*w.cam.s,45*w.cam.s]:[0,93*w.cam.s]);
+    // Only the tray sort reaches outside the picture. The same ring follows
+    // the captured pointer there, in a small transparent canvas above the tiles.
+    let floating,examined=0;
+    function overTray(x,y){
+      const p=c.inPage(w.toPic(x,y)),tile=tiles.find(({item})=>!item.locked&&
+        Math.hypot(item.x-p.x,item.y-p.y)<item.w*.75);
+      if(!floating){
+        floating=api.add(document.body,'tray-glass flying-print','canvas');
+        floating.width=floating.height=480;
+      }
+      const side=225*w.cam.s;
+      floating.style.cssText='position:fixed;translate:none;pointer-events:none;z-index:80;left:'+(p.x-side/2)+'px;top:'+(p.y-side/2)+'px;width:'+side+'px;height:'+side+'px';
+      const g=floating.getContext('2d');
+      g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,480,480);
+      g.setTransform(2.13,0,0,2.13,240,240);
+      paint(g,w.stamp(g),{key:tile?.key,x:0,y:0},w.clock);
+      s.lens=null;
+    }
+    function park(){
+      floating?.remove();floating=null;s.lens=l;move(-207,home);
+    }
     const taps=goal?targets.map((a,i)=>{
       const el=ui.mark('look '+(i+1),()=>w.toPic(a[1],a[2]),'field-spot ring');
       el.style.width=a[3]*1.8*w.cam.s+'px';el.style.height=a[4]*1.8*w.cam.s+'px';
@@ -53,7 +75,7 @@ LivingScene.glass=(()=>{
     }):[];
     let held,busy=false,resolve;
     const done=new Promise(end=>resolve=end).then(w.live(w.run));
-    const clear=()=>{hint.clear();ui.clear();s.lens=null;};
+    const clear=()=>{floating?.remove();hint.clear();ui.clear();s.lens=null;};
     async function arrive(){
       if(!goal||hit()!==goal||busy)return;
       busy=true;c.quiet();hint.clear();taps.forEach(ui.remove);ui.remove(handle);
@@ -76,19 +98,30 @@ LivingScene.glass=(()=>{
       el.onpointermove=e=>{
         if(e.pointerId!==held?.id)return;
         c.stir();const p=w.toWorld(e.clientX,e.clientY);
-        held.drag=true;move(p.x-held.x,p.y-held.y);
+        held.drag=true;
+        if(tiles)overTray(p.x-held.x,p.y-held.y);
+        else move(p.x-held.x,p.y-held.y);
       };
       el.onpointerup=e=>{
         if(e.pointerId!==held?.id)return;
         const tap=!held.drag;held=null;
-        if(tap)cycle();else arrive();
+        if(tap)cycle();else if(tiles)park();else arrive();
       };
-      el.onpointercancel=()=>held=null;
+      el.onpointercancel=()=>{held=null;if(tiles)park();};
       el.onclick=e=>{if(!e.detail)cycle();};
     }
     function cycle(){
+      if(tiles){
+        const available=tiles.filter(t=>!t.item.locked);
+        const first=available[examined++%available.length];
+        if(first){
+          const p=w.toWorld(first.item.x,first.item.y);overTray(p.x,p.y);
+          w.wait(2).then(()=>{if(!held&&floating)park();});
+        }
+        return;
+      }
       const next=targets[targets.indexOf(hit())+1];
-      if(goal)go(goal);else if(next)go(next);else move(-207,0);
+      if(goal)go(goal);else if(next)go(next);else move(-207,home);
     }
     layout();
     if(goal)c.ready('look',()=>handle,()=>taps[targets.indexOf(goal)],()=>go(goal));

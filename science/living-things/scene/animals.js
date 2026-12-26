@@ -36,6 +36,7 @@ LivingScene.animals = (() => {
       ['goldfish-body',35,-44,139,.5,.5,'body'],
       ['sideFin',61,-32,41,.91,.19,'side']
     ],
+    crocodile:[['crocodile',0,-18,200]],snake:[['snake',0,-41,200]],
     penguin:[['penguin',0,-35,200]],swan:[['swan',0,-78,200]],
     trout:[['trout',0,-40,200]],fish:[['fish',0,-40,200]]
   };
@@ -163,7 +164,7 @@ LivingScene.animals = (() => {
       put(id,0,0,width,.5,0,0,sx); ctx.restore();
     }
     const rock = Math.sin(a.stride*(name==='tortoise'?.33:.196))*2;
-    if (runners[name]) runPose(ctx,a,time);
+    if (runners[name]) { if(a.face===-1)ctx.scale(-1,1);runPose(ctx,a,time); }
     else if (rigs[name]) articulated(ctx,draw,a,time);
     else if (name==='crab') {
       // Four walking legs on each side. The two front claws hinge separately.

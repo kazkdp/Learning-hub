@@ -127,3 +127,6 @@
 .joint.photo-slot {background:#fff8dc;border-radius:10px;box-shadow:1px 4px 7px #573a2044}
 .joint.photo-slot canvas {object-fit:contain}
 .scene-thing.is-tag[data-item="amphibian"],.label-slot[data-part="amphibian"] {font-size:21px}
+#room[data-screen="board"] #actions:has(.skin-tile) {
+  display:grid;grid-template-columns:repeat(2,max-content);justify-items:center;
+}

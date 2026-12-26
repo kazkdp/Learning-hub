@@ -553,6 +553,31 @@ async function sceneLesson(id,probe,errors) {
     await page.mouse.move(a.x,a.y,{steps:16});await page.mouse.up();await press('#stripBtn');
     await page.locator(tag('amphibian')).waitFor();await wait(700);await hang(['tadpole','amphibian']);
   }
+  async function wallTurn(){
+    await speed(.78);await press(moving('lizard'));
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.cast[0].cold>.85);
+    await still('1   Cold foot',scene);
+    const cloud=pull('cloud');await page.locator(cloud).waitFor();await speed(1);await wait(1780);
+    await tablet('turn');
+    const a=await centre(cloud),b=await stagePoint(-216,-132);
+    await page.mouse.move(a.x,a.y);await page.mouse.down();
+    await page.mouse.move((a.x+b.x)/2,b.y,{steps:9});
+    if(Math.abs(await page.evaluate(()=>LivingThingsGame.scene.w.S.cloud)-.5)>.02)errors.push('Shade lost the hand');
+    await still('2   Moving edge',scene);
+    await page.mouse.move(b.x,b.y,{steps:9});await page.mouse.up();
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.heat>.35);
+    await still('3   Head lifts',scene);
+    await pullTo(cloud,18,-132);
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.heat===0);
+    await wait(1750);await pullTo(cloud,-216,-132);
+    await page.locator(moving('lizard')).waitFor();await still('4   Stretched out',scene);
+    await speed(.45);await press(moving('lizard'));
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.cast[0].stride>20);await still('5   Push off',scene);
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.cast[0].stride>67);await still('6   Running',scene);
+    await speed(2);await inspect(66,17,'7   Scales');await inspect(192,97,'8   Wet skin');
+    await page.locator(tag('reptile')).waitFor();await wait(640);
+    await hang(['amphibian','reptile']);
+  }
   async function treeTurn(){
     async function frame(label,condition){
       if(flag('no-film'))return;
@@ -712,7 +737,8 @@ async function sceneLesson(id,probe,errors) {
     // Dispatch on the first visible gesture, independently of the stage id.
     if(id!=='plant-tree')await page.waitForFunction(()=>document.querySelector('[data-door],[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch],[data-view]'));
     const album = await page.locator(item('seed')).count();
-    if(id==="amphibians")await lifeTurn();
+    if(id==="reptiles")await wallTurn();
+    else if(id==="amphibians")await lifeTurn();
     else if(id==="fish-birds")await pondTurn();
     else if(id==="plant-tree")await treeTurn();
     else if (await page.locator('[data-door]').count()) await shopTurn();
@@ -814,7 +840,25 @@ async function sceneLesson(id,probe,errors) {
         if(heard.changed)errors.push('Hearing the word affected the answer');
         if(heard.words.at(-1)!==q.read || heard.words.length!==spoken.length+1)errors.push('Speaker did not read '+q.read+' immediately');
       }
-      if(q.kind==='lifeWords'){
+      if(q.kind==='wallWords'){
+        if(q.step===3)await tablet('labels');
+        await miss(wrong,tag(right));await hang(q.choices);
+      }else if(q.kind==='sortSkin'){
+        await tablet('many');
+        const lens=await centre('[data-look]'),p=await centre(item(right));
+        await page.mouse.move(lens.x,lens.y);await page.mouse.down();
+        await page.mouse.move(p.x,p.y,{steps:14});await page.locator('.tray-glass').waitFor();
+        await page.mouse.up();
+        if(await page.evaluate(()=>sceneRecords.length||document.querySelector('.scene-glow')))errors.push('Looking counted as help');
+        await miss(right,tag('amphibian'));
+        for(const n of q.choices){
+          await put(n,tag(n.includes('lizard')?'reptile':'amphibian'),true);await wait(950);
+        }
+      }else if(id==='reptiles'){
+        if(q.kind==='whichWord'&&q.day){await page.locator(item(right)).waitFor();await wait(660);}
+        await miss(wrong);await press(item(right));
+        if(q.kind==='both'){await wait(950);await press(item('green-lizard'));}
+      }else if(q.kind==='lifeWords'){
         if(q.id==='life-all')await tablet('labels');
         await miss(wrong,tag(right));await hang(q.choices);
       }else if(q.kind==='orderLife'){
