@@ -1,0 +1,145 @@
+"""Cuts a painted person into the pieces that person.js moves: head, body, and for each side upper arm, lower arm, hand, upper leg,
+lower leg and foot. Writes art/person/ and person-art.js. Run it again after changing a joint or when a new picture comes:
+
+    python3 science/human-body/art-brief/cut-person.py [name ...]
+
+A person needs a picture that stands straight and faces us, arms away from the body, and the numbers below, in its own pixels,
+for the side on the LEFT of the picture (the person's own right). The other side is the mirror image round `mid`.
+  joints   the middle of each joint. Both pieces get the same round end there, so a joint can turn and nothing opens
+  gap      a line from the armpit down between the arm and the body
+  crotch   where the legs part
+  hem      a T-shirt over the shorts: the legs then go under the body, and no shirt turns with them
+Every piece is three pictures: itself, `-edge` (the cut paper edge and its shadow, shown only while the joint is bent, so a person
+standing still is the painting again) and `-shade` (its soft shadow on the page)."""
+import hashlib, json, sys
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+
+HERE = Path(__file__).resolve().parent; HB = HERE.parent; OUT = HB / 'art' / 'person'
+ADULT = dict(mid=477, joints=dict(neck=(477, 340), shoulder=(283, 460), elbow=(228, 745), wrist=(163, 1000), hip=(374, 1004), knee=(371, 1425), ankle=(377, 1850)),
+             gap=[(283, 460), (286, 530), (300, 630), (298, 760), (262, 900), (236, 1000), (218, 1240)], crotch=1145, box=(40, 8, 420, 900))
+# The three layers of the grown-up are painted in the same frame, so they are cut with the same numbers (of: whose edges and shadows it uses).
+PEOPLE = {
+    'body': dict(ADULT, src='body-front-clothed.webp', guide='body-front-v2.png'),
+    'bones': dict(ADULT, src='skeleton.webp', of='body', guide='body-front-v2.png'),
+    'muscles': dict(ADULT, src='muscles-front.webp', of='body', guide='body-front-v2.png'),
+    # stand-in until `person-child` is painted: the small child of the "life" sheet, three times its size
+    'child': dict(src='child.webp', scale=3, mid=82, joints=dict(neck=(81.5, 77), shoulder=(48.5, 98), elbow=(39, 148), wrist=(27, 188), hip=(63.5, 201), knee=(64, 262), ankle=(66, 325)),
+                  gap=[(48.5, 98), (48.5, 118), (48.8, 146), (46, 170), (41, 190), (38, 236)], crotch=215, hem=192, box=(0, 0, 164, 363)),
+}
+CHAIN = dict(upperArm=('shoulder', 'elbow'), lowerArm=('elbow', 'wrist'), hand=('wrist', None), upperLeg=('hip', 'knee'), lowerLeg=('knee', 'ankle'), foot=('ankle', None))
+EDGE, SHADOW = (252, 248, 240), (58, 40, 20)
+
+
+def matte(c):
+    """The picture and a clean outline of the person (True inside)."""
+    im = Image.open(HB / 'art' / c['src'])
+    if c.get('guide'):
+        g = Image.open(HERE / 'guides' / c['guide']).convert('RGB').crop((386, 530, 386 + im.width, 530 + im.height))
+        a = np.asarray(g).astype(int)
+        m = ~((a[..., 1] > 200) & (a[..., 0] < 90) & (a[..., 2] < 90))
+        m = np.asarray(Image.fromarray((m * 255).astype('uint8')).filter(ImageFilter.MinFilter(5))) > 128
+        if c.get('of'):   # no shorts: the page beside the hips is taken away (paper and bone are yellower than the page)
+            p = np.asarray(im.convert('RGB').filter(ImageFilter.GaussianBlur(1.5))).astype(int)
+            f = Image.fromarray(np.where(m & (p[..., 0] - p[..., 2] > 31), 255, 0).astype('uint8')); f = ImageOps.expand(f, 2, 0)
+            ImageDraw.floodfill(f, (0, 0), 90)
+            m = np.asarray(ImageOps.crop(f, 2).point(lambda v: 0 if v == 90 else 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))) > 128
+        return im.convert('RGB'), m
+    im = im.convert('RGBA'); im = im.resize((im.width * c['scale'], im.height * c['scale']), Image.LANCZOS)
+    a = im.getchannel('A').filter(ImageFilter.GaussianBlur(1.6))
+    m = np.asarray(a) > 212
+    m &= ~((np.asarray(im.convert('RGB')).min(-1) > 205) & (np.arange(im.height)[:, None] > c['joints']['neck'][1] * c['scale']))   # scraps of white page beside the clothes
+    # the colour of the edge comes from a little further in, so no pale or green rim is cut out with it
+    rgb = im.convert('RGB'); solid = np.asarray(im.getchannel('A').filter(ImageFilter.MinFilter(7))) > 200
+    px, w = np.asarray(rgb).astype('float32') * solid[..., None], solid.astype('float32')
+    blur = lambda x: np.asarray(Image.fromarray(x.clip(0, 255).astype('uint8')).filter(ImageFilter.BoxBlur(6))).astype('float32')
+    near = np.stack([blur(px[..., i]) for i in range(3)], -1) / np.maximum(blur(w * 255) / 255, .02)[..., None]
+    return Image.fromarray(np.where(solid[..., None], np.asarray(rgb), near.clip(0, 255)).astype('uint8')), m
+
+
+def cut(name):
+    c = PEOPLE[name]; k = c.get('scale', 1); img, M = matte(c); H, W = M.shape
+    pt = lambda p: np.array(p, float) * k
+    J = {j: pt(p) for j, p in c['joints'].items()}; mid = c['mid'] * k
+    yy, xx = np.mgrid[:H, :W]
+    disc = lambda p, r: (xx - p[0]) ** 2 + (yy - p[1]) ** 2 <= r * r
+    # the biggest round end that stays inside the person
+    ey, ex = np.nonzero(M & ~(np.asarray(Image.fromarray((M * 255).astype('uint8')).filter(ImageFilter.MinFilter(3))) > 128))
+    R = {j: float(np.sqrt(((ex - p[0]) ** 2 + (ey - p[1]) ** 2).min())) - 1 for j, p in J.items()}
+    def past(j, n):   # further along the limb than joint j, square to it
+        d = J[n] - J[j] if n else J[j] - J[{'wrist': 'elbow', 'ankle': 'knee'}[j]]
+        if not n and j == 'ankle': d = np.array([0., 1.])
+        return (xx - J[j][0]) * d[0] + (yy - J[j][1]) * d[1] > 0
+    def left_of(line):
+        p = np.zeros((H, W), 'uint8'); im = Image.fromarray(p); q = [tuple(pt(a)) for a in line]
+        ImageDraw.Draw(im).polygon([(0, q[0][1])] + q + [(0, q[-1][1])], fill=1); return np.asarray(im) > 0
+    arm = (left_of(c['gap']) | disc(J['shoulder'], R['shoulder'])) & (xx < mid)
+    leg = (yy > J['hip'][1]) & (xx < mid) & ~arm
+    crotch = M & (yy > J['hip'][1] - 2) & (yy < c['crotch'] * k) & (np.abs(xx - mid) < (mid - J['hip'][0]) * (1 - (yy - J['hip'][1]) / (c['crotch'] * k - J['hip'][1])))
+    side = dict(
+        upperArm=arm & ~past('elbow', 'wrist') | disc(J['elbow'], R['elbow']),
+        lowerArm=arm & past('elbow', 'wrist') & ~past('wrist', None) | disc(J['elbow'], R['elbow']) | disc(J['wrist'], R['wrist']),
+        hand=arm & past('wrist', None) | disc(J['wrist'], R['wrist']),
+        upperLeg=leg & ~past('knee', 'ankle') | disc(J['hip'], R['hip']) | disc(J['knee'], R['knee']),
+        lowerLeg=leg & past('knee', 'ankle') & ~past('ankle', None) | disc(J['knee'], R['knee']) | disc(J['ankle'], R['ankle']),
+        foot=leg & past('ankle', None) | disc(J['ankle'], R['ankle']))
+    flip = lambda a: np.roll(a[:, ::-1], int(round(2 * mid)) - W + 1, axis=1)
+    neck = J['neck']
+    head = M & ((yy < neck[1]) & (np.abs(xx - neck[0]) < (R['neck'] + 2) * (1 + 9 * (yy < neck[1] - R['neck'] * .55)))) | disc(neck, R['neck']) & M
+    if c.get('hem'): leg_all = leg & (yy > c['hem'] * k)
+    else: leg_all = leg
+    body = M & ~(arm | flip(arm) | leg_all | flip(leg_all)) & ~(head & ~disc(neck, R['neck'])) | crotch
+    for j in ('shoulder',) + (() if c.get('hem') else ('hip',)): body |= (disc(J[j], R[j]) | flip(disc(J[j], R[j]))) & M
+    mirror = lambda p: np.array([2 * mid - p[0], p[1]])
+    parts = {'body': (body, None), 'head': (head, neck)}
+    for n, m in side.items():
+        a = J[CHAIN[n][0]]
+        parts[n + 'R'] = (m & M, a); parts[n + 'L'] = (flip(m) & M, mirror(a))
+    px = np.asarray(img).copy()
+    unit = c['box'][2] / W; bx, by = c['box'][:2]; data = {}
+    L = lambda a: Image.fromarray((a * 255).clip(0, 255).astype('uint8'))
+    for n, (m, at) in parts.items():
+        # two pixels over the cut, so no hair line shows between two pieces that stand still
+        grown = np.asarray(L(m).filter(ImageFilter.MaxFilter(5))) > 128
+        whole = grown & M
+        # (only its own corner of the picture from here on: much quicker)
+        ys, xs = np.nonzero(whole); pad = 26
+        x0, x1, y0, y1 = max(0, xs.min() - pad), min(W, xs.max() + pad), max(0, ys.min() - pad), min(H, ys.max() + pad)
+        full, here = whole[y0:y1, x0:x1], M[y0:y1, x0:x1]
+        colour = px
+        if c.get('hem') and n.startswith('upperLeg'):   # shorts instead of shirt above the hem
+            h = int((c['hem'] + 3) * k); colour = px.copy(); top = colour[:h]; src = np.minimum(2 * h - np.arange(h), H - 1); colour[:h] = px[src]
+        alpha = L(full).filter(ImageFilter.GaussianBlur(.9 if k == 1 else 1.4))
+        im = Image.fromarray(colour[y0:y1, x0:x1]); im.putalpha(alpha)
+        inside = np.asarray(L(full).filter(ImageFilter.GaussianBlur(1.2 * max(1, W / 900)))).astype('float32') / 255
+        # the cut edge: where this piece ends but the person goes on
+        cutline = np.asarray(L((~full) & np.asarray(L(here).filter(ImageFilter.MinFilter(3))).astype(bool)).filter(ImageFilter.MaxFilter(7 if W > 900 else 5))).astype('float32') / 255
+        rim = np.asarray(L(full & (cutline > .5)).filter(ImageFilter.GaussianBlur(1))).astype('float32') / 255
+        soft = np.asarray(Image.fromarray(np.roll((full * 255).astype('uint8'), (5, 3), (0, 1))).filter(ImageFilter.GaussianBlur(7))).astype('float32') / 255
+        near = np.asarray(L(full & (cutline > .5)).filter(ImageFilter.MaxFilter(25)).filter(ImageFilter.GaussianBlur(6))).astype('float32') / 255
+        sh = soft * (1 - inside) * near * .5
+        rim = rim * .8
+        e = np.zeros(full.shape + (4,), 'float32'); al = rim + sh * (1 - rim)
+        for i in range(3): e[..., i] = (EDGE[i] * rim + SHADOW[i] * sh * (1 - rim)) / np.maximum(al, .001)
+        e[..., 3] = al * 255
+        shade = Image.new('L', (x1 - x0 + 80, y1 - y0 + 80)); shade.paste(L(full), (40, 40)); shade = shade.resize((max(1, shade.width // 4), max(1, shade.height // 4)), Image.BOX).filter(ImageFilter.GaussianBlur(3.2))
+        s = Image.new('RGBA', shade.size, SHADOW + (0,)); s.putalpha(shade.point(lambda v: int(v * .28)))
+        files = {'src': (im, 88)}
+        if not c.get('of'): files['shade'] = (s, 60)
+        if at is not None and not c.get('of'): files['edge'] = (Image.fromarray(e.clip(0, 255).astype('uint8')), 70)
+        d = data[n] = dict(x=round(bx + x0 * unit, 2), y=round(by + y0 * unit, 2), w=round((x1 - x0) * unit, 2), h=round((y1 - y0) * unit, 2))
+        if at is not None: d['at'] = [round(bx + at[0] * unit, 2), round(by + at[1] * unit, 2)]
+        for key, (pic, q) in files.items():
+            f = OUT / f"{name}-{n}{'' if key == 'src' else '-' + key}.webp"
+            pic.save(f, quality=q, method=6)
+            d[key] = f'human-body/art/person/{f.name}?v=' + hashlib.md5(f.read_bytes()).hexdigest()[:8]
+    return dict(box=c['box'], pad=round(40 * unit, 2), under=bool(c.get('hem')), parts=data)
+
+
+if __name__ == '__main__':
+    OUT.mkdir(exist_ok=True)
+    f = HB / 'person-art.js'; head = '/* Made by art-brief/cut-person.py: do not change by hand. */\nwindow.BodyPersonArt = '
+    have = json.loads(f.read_text()[len(head):-2]) if f.exists() else {}
+    for n in sys.argv[1:] or PEOPLE: have[n] = cut(n); print(n, 'cut')
+    f.write_text(head + json.dumps(have, separators=(',', ':')) + ';\n')
