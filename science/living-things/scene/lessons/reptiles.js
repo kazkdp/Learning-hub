@@ -174,8 +174,16 @@ LivingScene.lessons.reptiles=(()=>{
     start(api,[],{cloud:1,clearSky:true});
     await F.compare(api,q,result,{[lizard]:'dryScales',[frog]:'frog-skin'});
   }
+  function riverBank(order){
+    let left=-300;
+    return order.map(name=>{
+      const span=name==='crocodile'?304:148;
+      const x=left+span/2;left+=span;
+      return [name,x,14,span-10,119];
+    });
+  }
   async function reptiles(api,q,result){
-    const river=q.day,rows=F.row(q.order,river?6:48,590);
+    const river=q.day,rows=river?riverBank(q.order):F.row(q.order,48,590);
     const s=river?P.start(api,[],{line:100,other:true}):start(api,[],{clearSky:true,cloud:1.5});
     let pick,move=0;
     s.overlay=(g,d,t)=>{
@@ -183,8 +191,11 @@ LivingScene.lessons.reptiles=(()=>{
       else F.cards(g,rows);
       if(q.patch)F.close(g,d,'dryScales',142,-116,72,t);
       for(const [name,x,y] of rows){
-        const size=rows.length===2?1.06:.78;
-        paint(g,d,name,x,y-(pick===name?18*move:0),size,t);
+        const lift=pick===name?18*move:0;
+        if(river){
+          const size=name==='crocodile'?1.43:.62;
+          A.paint(g,d,A.animal(name,x,53-lift,size),t);
+        }else paint(g,d,name,x,y-lift,rows.length===2?1.06:.78,t);
       }
     };
     pick=await F.touch(api,q,result,rows);
