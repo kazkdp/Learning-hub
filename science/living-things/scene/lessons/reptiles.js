@@ -62,17 +62,29 @@ LivingScene.lessons.reptiles=(()=>{
     d('tuft2',-253,234,123,{ay:1});d('tuft1',279,240,103,{ay:1});
   }
   function verge(g,d){bank(d,5);}
-  function wall(g,d,s,t){
+  function wall(g,d,s,t,width){
+    s.edge=width/2;
     if(s.place)s.place(g,d,t);
     else{
       const x=sunX-way*s.cloud;
       sunshine(d,sunX,cloudY-8,t);
       if(!s.clearSky)d('wind',x,cloudY,182);
-      stones(g,d,x);
-      d('pool',315,186,345,{sy:1.8});d('grass',293,171,86,{ay:1});
+      // Follow the wall to the pond after the runner has left the frame.
+      g.save();g.translate(s.pan||0,0);
+      if(s.pan){
+        g.save();g.translate(-824,0);stones(g,d,x);g.restore();
+      }
+      if(s.pan==null)stones(g,d,x);
+      else d('warm-wall',0,-52,831,{ay:0,sy:1.64});
+      if(!s.followWall||s.pan!=null){
+        d('pool',315,186,345,{sy:1.8});d('grass',293,171,86,{ay:1});
+      }
+      g.restore();
     }
     s.behind?.(g,d,t);
+    g.save();g.translate(s.pan||0,0);
     for(const a of s.cast)A.paint(g,d,a,t);
+    g.restore();
     s.overlay?.(g,d,t,s);L.paint(g,d,s.lens,t);
   }
   function scene(cast,extra={}){
@@ -89,7 +101,8 @@ LivingScene.lessons.reptiles=(()=>{
     const smooth=k=>k<=0?0:k>=1?1:k*k*(3-2*k);
     a.lift=smooth(s.heat*2.3);a.stretch=smooth((s.heat-.42)/.58);
   }
-  async function run(w,a,x,temperature=()=>1){
+  async function run(w,a,temperature=()=>1){
+    const x=(w.S.edge||420)+114*a.size;
     const start=a.x;
     a.distance=Math.abs(x-start)/a.size;
     let p=0;
@@ -133,7 +146,7 @@ LivingScene.lessons.reptiles=(()=>{
         played.add(n);
         const a=s.cast[Object.keys(tags).indexOf(n)];
         if(a.name===frog)moves.push(A.leap(w,a,a.x+28,a.y));
-        else if(a.name===lizard)moves.push(run(w,a,a.x+67));
+        else if(a.name===lizard)moves.push(run(w,a));
         else if(a.name==="newt"){
           const from=a.x;moves.push(w.tween(.93,k=>a.x=from+16*Math.sin(k*Math.PI)));
         }else moves.push(w.tween(.92,k=>{a.flap=a.wiggle=.53*Math.sin(k*Math.PI*2);}));
@@ -145,7 +158,7 @@ LivingScene.lessons.reptiles=(()=>{
     return {reptile:{x:-178,y:146,px:a.x+44,py:a.y-41},amphibian:{x:177,y:-105,px:b.x,py:b.y-53}};
   }
   async function turn(api){
-    const {w,c}=api,a=cold(),s=start(api,[a]),f=LivingScene.field(api);
+    const {w,c}=api,a=cold(),s=start(api,[a],{followWall:true}),f=LivingScene.field(api);
     await tap(api,a);await Promise.all([foot(w,a),f.say(lines[0])]);
     const rail=LivingScene.rail(api,{name:'cloud',from:[sunX,cloudY],to:[sunX-way,cloudY],
       read:()=>s.cloud,set:k=>s.cloud=k,size:116,offset:[0,68]});
@@ -158,8 +171,11 @@ LivingScene.lessons.reptiles=(()=>{
       if(s.heat>.85&&s.cloud>.65)break;
       await foot(w,a);
     }while(true);
-    await Promise.all([run(w,a,46,()=>s.heat),f.say(lines[2])]);
+    await Promise.all([run(w,a,()=>s.heat),f.say(lines[2])]);
     rail.clear();s.walker=null;
+    const travel=824;
+    a.x=46;s.pan=travel;
+    await w.tween(1.46,k=>s.pan=travel*(1-k));
     const targets=[['dryScales',a.x+20,17,131,56]];
     await L.inspect(api,targets,0,lines[3]);
     const b=A.animal(frog,401,149,.86);s.cast.push(b);
@@ -276,7 +292,7 @@ LivingScene.lessons.reptiles=(()=>{
     };
     await F.touch(api,q,result,rows,'ring');
     await api.w.tween(.65,k=>{runner.lift=runner.stretch=k;});
-    await run(api.w,runner,460);
+    await run(api.w,runner);
   }
   async function pointSkin(api,q,result){
     const a=A.animal(lizard,-7,121,2.64);

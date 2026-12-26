@@ -72,7 +72,6 @@ LivingScene.animals = (() => {
   // The same joints serve both colourways. Shoulders, ankles and the two
   // lengths of spine are all in the animal's local 200-unit frame.
   const runners=Object.fromEntries(['sand-lizard','green-lizard'].map(name=>[name,{
-    spine:[['tail',-104,92,-31.9,1.19],['body',-16,120,-44,1]],
     limbs:[['front',58,-23,44,.19,.21,.69],['back',-6,-21,32,.81,.18,.73]]
   }]));
   const skins={};
@@ -83,39 +82,32 @@ LivingScene.animals = (() => {
     }
   }
   function runPose(g,a,t){
-    const rig=runners[a.name],lift=a.lift||0,stretch=a.stretch||0;
-    const phase=a.stride*Math.PI/11,amp=(a.running||0);
-    // A wave travels nose to tail. The tail keeps following on the last stride.
-    const spine=x=>amp*(2.7+Math.max(-x,0)*.061)*Math.sin(phase+x*.044)
-      -lift*Math.max(0,x-50)*.159-stretch*2+.62*Math.sin(2.3*t+x*.024);
-    const reach=x=>x+stretch*Math.max(0,x+8)*.066;
+    const rig=runners[a.name],phase=a.stride*Math.PI/11;
+    const wave=(a.running||0)*Math.sin(phase);
+    const pose=LivingScene.motion.follow(a,t,{
+      chest:-.069*(a.lift||0)+.009*wave,
+      tail:.105*wave+.011*Math.sin(t*2),
+      forefoot:a.cold||0
+    },{chest:22,tail:18,forefoot:12});
     const im=part=>skins[a.name+'-'+part];
+    // Pivot each intact foot and leg at the contact point. The upper
+    // end swings under the body while the planted foot stays put.
     function limb([id,x,y,width,px,py,ankle],side){
-      const front=id==='front',image=im(id),h=width*image.height/image.width;
-      x+=side*5;
-      const sx=reach(x),sy=y+spine(x),end=h*(ankle-py);
-      const [dx,up]=foot(a,(front===(side===1))?0:.5);
-      const slow=front&&side===1?a.cold||0:0;
-      const ax=x+dx+slow*5,ay=y+end+up-slow*4-(side<0?5:0);
-      // Shear only above the ankle. All the toes share one rigid planted
-      // transform until the next swing, even while the shoulder moves.
-      g.save();g.translate(sx,sy);
-      g.transform(1,0,(ax-sx)/end,(ay-sy)/end,0,0);
-      g.drawImage(image,0,0,image.width,image.height*ankle,-px*width,-py*h,width,h*ankle);
+      const image=im(id),h=width*image.height/image.width;
+      const [dx,up]=foot(a,(id==='front')===(side===1)?0:.5);
+      const cold=id==='front'&&side===1?pose.forefoot:0;
+      const reach=dx+cold*5,length=h*(ankle-py);
+      g.save();g.translate(x+side*5+reach,y+length+up-cold*4-(side<0?5:0));
+      g.rotate(-Math.atan2(reach,length));
+      g.drawImage(image,-px*width,-ankle*h,width,h);
       g.restore();
-      g.drawImage(image,0,image.height*ankle,image.width,image.height*(1-ankle),ax-px*width,ay-.25,width,h*(1-ankle)+.25);
     }
     for(const part of rig.limbs)limb(part,-1);
-    for(const [id,left,width,y,scale] of rig.spine){
-      const image=im(id),h=width*image.height/image.width*scale;
-      const count=12,step=width/count;
-      for(let i=0;i<count;i++){
-        const x=left+step*i,dx=reach(x+step)-reach(x),dy=spine(x+step)-spine(x);
-        g.save();g.translate(reach(x),y+spine(x));g.transform(1,dy/dx,0,1,0,0);
-        g.drawImage(image,image.width*i/count,0,image.width/count,image.height,0,0,dx+.36,h);
-        g.restore();
-      }
-    }
+    const tail=im('tail'),body=im('body');
+    g.save();g.translate(-11,-23);g.rotate(pose.tail);
+    g.drawImage(tail,-93,-8,99,99*tail.height/tail.width);g.restore();
+    g.save();g.translate(-11,-23+.55*Math.sin(t*2.3)-1.6*(a.stretch||0));
+    g.rotate(pose.chest);g.drawImage(body,-5,-21,120,120*body.height/body.width);g.restore();
     for(const part of rig.limbs)limb(part,1);
   }
   // Positions in the standing animal’s frame.
