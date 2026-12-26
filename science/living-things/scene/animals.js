@@ -119,6 +119,46 @@ LivingScene.animals = (() => {
     }
     for(const part of rig.limbs)limb(part,1);
   }
+  // The shoulder is under the top of the foreleg. The sole stays on
+  // the ground while the shoulder moves to the next foothold.
+  const farm={
+    cow:  {body:[-14,-92,142],head:[39,-102,82,.19,.61],back:[-54,-102,68],front:[34,-94,37],tail:[-74,-125,27,.72]},
+    calf: {body:[-14,-93,140],head:[39,-103,82,.19,.62],back:[-54,-102,66],front:[34,-96,33],tail:[-74,-124,26,.76]},
+    dog:  {body:[-10,-79,140],head:[39,-94,84,.23,.64],back:[-51,-90,62],front:[35,-88,40],tail:[-68,-103,46,.52]}
+  };
+  function farmPose(g,d,a,t){
+    const r=farm[a.name],air=Math.sin(a.stride*.196)*2+Math.sin(2*t)*.68;
+    const put=(part,x,y,b,o)=>d(a.name+'-'+part,x,y,b,o);
+    for(const side of [-1,1]){
+      if(side===1){
+        const [x,y,width,ax]=r.tail;
+        put('tail',x,y+air,width,{ax,ay:.06,rot:.22+a.wiggle*.74+.036*Math.sin(t*2)});
+        const [cx,cy,b]=r.body;
+        put('body',cx,cy+air,b);
+        const [hx,hy,hb,px,py]=r.head;
+        put('head',hx,hy+air,hb,{ax:px,ay:py,rot:(a.nod||0)+.014*Math.sin(t*2)});
+      }
+      for(const part of ['front','back']){
+        const [x,y,b]=r[part],[dx,dy]=foot(a,(part==='front')===(side===1)?.5:0);
+        g.save();g.translate(x+side*7,y+air);g.transform(1,0,dx/-y,1+(dy-air)/-y,0,0);
+        put(part,0,0,b,{ay:0});g.restore();
+      }
+    }
+  }
+  const mothers={
+    cat:[-69,-49,85,.31,.71,1],dog:[-67,-49,92,.31,.7,1],
+    rabbit:[-68,-44,94,.69,.7,-1],mouse:[-70,-41,91,.34,.66,1]
+  };
+  function rest(g,d,a,t){
+    const [x,y,b,ax,ay,sx]=mothers[a.name];
+    const breath=Math.sin(t*2)*.5;
+    d(a.name+'-rest',0,0,200,{ay:1,sx:1+.075*(a.stretch||0),sy:1+breath*.012});
+    a.coat?.(g);
+    g.save();g.translate(x,y+breath);
+    g.rotate(-.32*(a.chin||0)+.27*(a.watch||0));
+    g.scale(sx,1);d(a.name+'-mother',0,0,b,{ax,ay});
+    a.blink?.(g,b,ax,ay);g.restore();
+  }
   const animal = (name,x=0,y=0,size=1) => ({name,x,y,size,flap:0,hop:0,tuck:0,
     stride:0,wiggle:0,bite:0,slide:0,air:0});
   // Compute foot positions in ground coordinates. A foot stays at its
@@ -164,7 +204,9 @@ LivingScene.animals = (() => {
       put(id,0,0,width,.5,0,0,sx); ctx.restore();
     }
     const rock = Math.sin(a.stride*(name==='tortoise'?.33:.196))*2;
-    if (runners[name]) { if(a.face===-1)ctx.scale(-1,1);runPose(ctx,a,time); }
+    if (a.rest) rest(ctx,draw,a,time);
+    else if (farm[name]) farmPose(ctx,draw,a,time);
+    else if (runners[name]) { if(a.face===-1)ctx.scale(-1,1);runPose(ctx,a,time); }
     else if (rigs[name]) articulated(ctx,draw,a,time);
     else if (name==='crab') {
       // Four walking legs on each side. The two front claws hinge separately.
@@ -291,5 +333,5 @@ LivingScene.animals = (() => {
     a.slide += Math.abs(x-a.x)/a.size*.091;
     a.x = x;
   }
-  return {bind,runners,rigs,pieces,birds,animal,at,paint,beat,fly,leap,hide,glide,walk};
+  return {farm,mothers,bind,runners,rigs,pieces,birds,animal,at,paint,beat,fly,leap,hide,glide,walk};
 })();
