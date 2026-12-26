@@ -16,7 +16,7 @@ For the next Claude thread. Written 25 Dec 2026.
 1. Kas plays lessons 2 to 6.
 2. No separate front page is needed: the app opens on the next lesson, with that lesson's own picture. The old garden with the bean only shows from Year 1 on, and goes when Year 1 is rebuilt.
 3. The six old Reception lessons, their pictures and `example/` can be deleted (nothing live uses `example/`).
-4. Kas reads the Year 1 plan (`PLAN-YEAR-1.md`). When he agrees it, Claude writes the scripts three lessons at a time, and ChatGPT builds them. We don't wait for his son to play Reception (Kas, 26 Dec).
+4. Kas agreed the Year 1 plan on 26 Dec (`PLAN-YEAR-1.md`). Claude writes the scripts three lessons at a time in `SCRIPT-YEAR-1.md`. Kas says yes to each batch, and then ChatGPT builds it. We don't wait for his son to play Reception (Kas, 26 Dec).
 
 From lesson 4 on (Kas, 25 Dec): ChatGPT tests, fixes and puts in the names; Claude only reads its list, looks at one sheet, runs `check-all` and publishes. Ollie's lines are not recorded for now: the device's voice says them. When there is usage, another model adds them to `tools/voice-lines/living-things.json` and records them (`VOICE.md`).
 
