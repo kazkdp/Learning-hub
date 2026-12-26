@@ -257,7 +257,7 @@
       steps: [
         { note: '2 arms and 2 legs', mix: [{ k: 'mend', kinds: ['arm', 'leg'] }] },
         { note: '2 hands and 2 feet', mix: [{ k: 'mend', kinds: ['hand', 'foot'] }] },
-        { note: 'All 8 pieces; hang 3 names', mix: [{ k: 'mend', kinds: ['arm', 'leg', 'hand', 'foot'] }, { k: 'label', pool: LABEL1, n: 3, views: ['me'] }] },
+        { note: 'All 8 pieces; hang 3 names', mix: [{ k: 'mend', kinds: ['arm', 'leg', 'hand', 'foot'] }, { k: 'label', pool: LABEL1, n: 3, views: ['meSoft'] }] },
       ],
       another: [{ k: 'mend', kinds: ['arm', 'leg', 'hand', 'foot'], view: 'mendKid' }] },
   ];

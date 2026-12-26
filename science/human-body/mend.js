@@ -30,7 +30,15 @@
       whole() { ['R', 'L'].forEach((s) => { S['arm' + s].pieces.push('hand' + s); S['leg' + s].pieces.push('foot' + s); }); },
       isOn: (id) => !gone[id],
       off(ids) { ids.forEach((id) => { gone[id] = true; paint(id); }); },
-      on(id) { delete gone[id]; paint(id); },
+      on(id) {
+        delete gone[id]; paint(id);
+        if (Object.keys(gone).length || BP.lessMotion()) return;
+        // The pieces stay at their joints. Only the chest rises a little.
+        const chest = person.querySelector('[data-piece="body"] [data-layer="skin"]');
+        chest.style.transformBox = 'fill-box'; chest.style.transformOrigin = 'center bottom';
+        chest.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.008, 1.006)' }],
+          { duration: 2000, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' });
+      },
       joint: (id) => P.parts[S[id].pieces[0]].at,
       middle: (id) => { const b = boxOf(P, S[id].pieces); return [b[0] + b[2] / 2, b[1] + b[3] / 2]; },
       // how far a piece is from its place when it lies on the mat (side: which mat)
