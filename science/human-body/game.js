@@ -236,6 +236,7 @@
       return;
     }
     S.plan = plan;
+    if (playBefore(plan)) return;
     const it = makeItem(plan);
     // a way of answering he has not met: Ollie shows this one first, and his own first go is the same one
     if (!plan.review && !plan.warm && !knows(W.wayOf(it.kind))) { S.held = plan; runDemo(plan, short(it)); return; }
@@ -801,7 +802,7 @@
     const piece = (id) => (it.kind === 'place' && window.Theatre && A.piece && A.piece(id) ? Theatre.picture(id) : '');
     shuffle(it.labels).forEach((l) => addCard({ word: AT.BY[l.id].name, pic: piece(l.id), id: l.id, label: true, onTap: (btn) => pickLabel(l.id, btn) }));
     $('cards').classList.add('is-labels');
-    return { text: it.kind === 'place' ? 'Put each part in its place.' : 'Put the names on the picture.' };
+    return { text: it.kind === 'place' ? it.spec.ask || 'Put each part in its place.' : 'Put the names on the picture.' };
   }
   function missingItem(it) {
     const u = labelGeometry(it);
@@ -1018,6 +1019,15 @@
     return ladder.result(S.plan, !S.missed, { support: S.support, impulsive: !!res.impulsive });
   }
   // Right first time (or right after help): the star, a few words, then on.
+  // My skeleton is whole: it stands up on its own feet and dances, and it dances with his hand.
+  function boneDance(it) {
+    it.then = 'I am ready! Pull my hand, and I dance.';
+    setTimeout(() => {
+      if (current !== it) return;
+      const svg = svgEl(), g = document.createElementNS(NS, 'g'); g.innerHTML = BodyPerson.svg('body', ['skin', 'bones']);
+      svg.innerHTML = ''; svg.appendChild(g); it.M = BodyPerson.of(g); GAMES.mend.dance(it);
+    }, motionOK() ? 900 : 0);
+  }
   function right(at) {
     if (S.solved || (S.paused && !S.demo)) return;
     S.solved = true;
@@ -1042,6 +1052,7 @@
     putName(it);
     if (gameOf(it) && gameOf(it).done) gameOf(it).done(it);
     if (it.does && window.BodyPerson) { const P = BodyPerson.of(fig()); if (P) { layer('glows').innerHTML = ''; P.play(it.does); } }   // the answer is the reward: the part he found moves
+    if (it.spec.dance && !S.demo) boneDance(it);
     const moving = it.kind === 'label' && it.spec.moves ? theyMove(it) : 0;
     if (it.after) it.after(it);   // "press and watch": what happens next is the answer
     if (S.demo) return;
@@ -1242,7 +1253,8 @@
     const where = it.target && AT.BY[it.target] ? AT.whereIn(it.target, it.view) : '';
     if (it.kind === 'label' || it.kind === 'place') {
       const count = it.attempts[labelId];
-      if (count === 1) return;
+      const own = it.spec.clues && it.spec.clues[labelId], first = own && own.match(/[^.]+\./g).map((x) => x.trim());   // (the lesson's own clue comes at once)
+      if (count === 1) { if (own) tip(own, first.length > 1 ? first : undefined); return; }
       if (count === 2) { tip(AT.whereIn(labelId, it.view)); return; }
       const dot = layer('marks').querySelector('.dot[data-part="' + labelId + '"]');
       dot?.classList.add('hint');
@@ -1439,6 +1451,18 @@
     if (scene.beats.some(b => b.dragTag && b.ask)) pacing.demonstrated('label');
     S.after = scene.first ? { stage: plan.stage, scene } : null;
     ladder.shown(plan); S.paused = false; next();
+  }
+  /* New things in a later step are taught just before it: the stage's scene can have before: { 1: { beats }, 2: { beats } }. Each plays once,
+     the first time he comes to that step (not in a review, a warm-up or a try at a harder one). */
+  function playBefore(plan) {
+    const scene = !plan.review && !plan.warm && !plan.peek && sceneOf(plan.stage), lead = scene && scene.before && scene.before[plan.step], key = STG[plan.stage].id + ':' + plan.step;
+    if (!lead || !window.Theatre || (S.led = S.led || {})[key] || practice.turn(key) > 1) return false;
+    coach.stopDemo(); clearTimers();
+    const tok = coach.demo.token;
+    S.led[key] = true; S.held = plan; S.paused = true;
+    $('sceneBtn').hidden = true; showOllie(false); hisTurn(false);
+    Theatre.play(lead, { clothed: PLAIN.includes(chId), keep: true, knows, did: met, demo: ollieInScene }).then((ok) => { if (!ok || tok !== coach.demo.token) return; S.paused = false; next(); });
+    return true;
   }
   // "Watch again": the scene once more, then the same kind of question
   function replayScene() {

@@ -5,9 +5,9 @@
 
   const purpose = {
     outside: { naming: 'name', consolidation: 'label', application: 'sides scenes missing', understanding: 'useit' },
-    care: { understanding: 'cleanhands foodwater needs foodjobs moving germs sleep' },
+    care: { understanding: 'cleanhands foodwater needs foodjobs moving germs sleep suncare plate' },
     growing: { application: 'order changes' },
-    bones: { consolidation: 'label', application: 'build gameMixed', understanding: 'jobs animals', assessment: 'jointKinds' },
+    bones: { application: 'build gameMixed', understanding: 'jobs feel animals', assessment: 'jointKinds' },
     teeth: { understanding: 'jobs food animals' },
     muscles: { understanding: 'pull brain byself pairs', application: 'levers' },
     food: { consolidation: 'label place', understanding: 'jobs', application: 'gameGap order gameFeed', assessment: 'check explain' },

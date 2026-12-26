@@ -1179,14 +1179,14 @@
     const out = [];
     Object.keys(scenes || {}).forEach((ch) => Object.keys(scenes[ch]).forEach((st) => {
       const s = scenes[ch][st];
-      (s.beats || []).forEach((b) => {
+      [s].concat(Object.values(s.before || {})).flatMap((x) => x.beats || []).forEach((b) => {
         ['say', 'move', 'then', 'out'].forEach((k) => { if (b[k]) out.push(b[k]); });
         if (b.ask) out.push(b.ask);
         if (b.tell) out.push(b.tell);
         if (b.words) b.words.forEach((w) => out.push(cap(w) + '.'));
         Object.keys(b.says || {}).forEach((k) => out.push(b.says[k]));
       });
-      out.push(s.end || s.turn || 'Your turn!');
+      out.push(s.end || s.turn || 'Your turn!'); Object.values(s.before || {}).forEach((x) => out.push(x.end));
     }));
     return out.filter((x, i) => /[.!?]$/.test(x) && out.indexOf(x) === i);   // (a beat's `move` can also be the name of a piece)
   }

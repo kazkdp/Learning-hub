@@ -1,4 +1,4 @@
-// The rebuilt lessons from lesson 2 (Reception to Year 2 so far): every question (another day's too), answered wrong once and then right, with real clicks on what can be
+// The rebuilt lessons from lesson 2 (Reception to Year 3 so far): every question (another day's too), answered wrong once and then right, with real clicks on what can be
 // seen. The wrong choice is really offered and gets its clue, the right one is accepted, and nothing covers a part.
 // node reception.cjs (each lesson at one size), SIZE=1366x650 node reception.cjs, or node reception.cjs feet mouth (only these; SHOTS=/tmp/x- keeps pictures)
 const { chromium } = require('playwright');
@@ -10,7 +10,8 @@ const LESSONS = [['outside', 'face', '1024x768'], ['outside', 'name', '768x1024'
   ['outside', 'more', '768x1024'], ['outside', 'handsfeet', '1366x650'], ['outside', 'feet', '1024x768'], ['teeth', 'mouth', '768x1024'], ['outside', 'label', '1366x650'],
   ['outside', 'senses', '1024x768'], ['outside', 'smelltaste', '768x1024'], ['outside', 'skin', '1366x650'], ['outside', 'scenes', '1024x768'],
   ['outside', 'back', '1366x650'], ['outside', 'missing', '768x1024'], ['growing', 'grow', '1366x650'], ['growing', 'order', '1024x768'], ['breathing', 'air', '768x1024'],
-  ['care', 'needs', '1366x650'], ['care', 'foodjobs', '1024x768'], ['care', 'moving', '768x1024'], ['care', 'germs', '1366x650'], ['care', 'sleep', '1024x768']]
+  ['care', 'needs', '1366x650'], ['care', 'foodjobs', '1024x768'], ['care', 'moving', '768x1024'], ['care', 'germs', '1366x650'], ['care', 'sleep', '1024x768'],
+  ['bones', 'jobs', '1366x650'], ['bones', 'feel', '768x1024'], ['bones', 'build', '1024x768'], ['bones', 'joints', '1366x650'], ['muscles', 'label', '768x1024']]
   .filter(([, id]) => process.argv.length < 3 || process.argv.includes(id));
 
 async function run(browser, [ch, id, size]) {
@@ -55,7 +56,7 @@ async function run(browser, [ch, id, size]) {
       let x;
       for (let n = 0; n < 80; n++) { x = g.makeItem(plan, false, m); if (!go || x.ask === go.ask) break; }
       g.show(x, false);
-      return { kind: x.kind, sort: x.kind === 'sort' && { home: x.home, pieces: x.pieces, mats: x.groups.map((g) => g.id) }, labels: x.kind === 'label' && x.labels.map((l) => l.id), target: x.kind === 'choose' ? x.q.a : x.target, choices: x.kind === 'tap' ? x.choices : x.options || x.choices, seq: x.seq, text: document.getElementById('promptText').textContent };
+      return { kind: x.kind, sort: x.kind === 'sort' && { home: x.home, pieces: x.pieces, mats: x.groups.map((g) => g.id) }, dance: !!x.spec.dance, labels: ['label', 'place'].includes(x.kind) && x.labels.map((l) => l.id), target: x.kind === 'choose' ? x.q.a : x.target, choices: x.kind === 'tap' ? x.choices : x.options || x.choices, seq: x.seq, text: document.getElementById('promptText').textContent };
     }, [ch, id, at]);
     const name = id + ' ' + at + ' ' + it.text;
     assert(it.text, name);
@@ -64,9 +65,11 @@ async function run(browser, [ch, id, size]) {
     if (it.labels) {   // the first name on the wrong dot, then every name on its own
       const put = async (name, part) => { await card(name); await page.waitForTimeout(150); await page.click('.dot[data-part="' + part + '"] .dot-mark', { force: true }); };
       await put(it.labels[0], it.labels[1]); await page.waitForTimeout(1100);
-      assert.equal(await page.evaluate(() => myBodyGame.S.misses), 1, name + ': a name on the wrong part');
+      assert.equal(await page.evaluate(() => myBodyGame.S.misses), 1, name + ': a name on the wrong part'); if (it.dance) assert((await now()).tip, name + ': its own clue');
       for (const l of it.labels) { if (!await page.locator('#cards [data-id="' + l + '"].is-picked').count()) await put(l, l); else await page.click('.dot[data-part="' + l + '"] .dot-mark', { force: true }); await page.waitForTimeout(700); }
       assert((await now()).solved, name + ': all the names are on');
+      if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + id + '-' + at.join('') + '-right.png' });
+      if (it.dance) { await page.waitForTimeout(1300); assert(await page.evaluate(() => { const a = BodyPerson.of(document.getElementById('figure')).a; return Object.values(a).some((v) => Math.abs(v) > 1); }), name + ': the skeleton dances'); }
       continue;
     }
     if (it.sort) {   // a piece on the wrong mat glides back with its clue; then every piece is dragged to its own
