@@ -93,10 +93,10 @@
       { does: 'wave', who: 'babe', say: 'This is a baby’s hand. It is small.' },
       { does: 'wave', who: 'elder', say: 'This is an older person’s hand. It has wrinkles.' },
       { say: 'They are all hands.' },
-      { dragTag: 'hand', word: 'hand', does: 'wave', who: 'me', tie: true, start: [[0.94, 0.36], [0.8, 0.25]], ask: 'Hang the word on my hand.', then: 'This is a hand.' },
-      { dragTag: 'handBabe', word: 'hand', does: 'wave', who: 'babe', tie: true, start: [[0.94, 0.36], [0.8, 0.25]], ask: 'Hang it on the baby’s hand.', then: 'This is a hand too.' },
-      { dragTag: 'handElder', word: 'hand', does: 'wave', who: 'elder', tie: true, start: [[0.94, 0.36], [0.8, 0.25]], ask: 'Hang it on the older person’s hand.', then: 'This is a hand too.' },
-      { does: 'wave', who: 'all', say: 'Big or small, they are all hands.' },
+      { dragTag: 'hand', word: 'hand', tie: true, start: [[0.94, 0.36], [0.8, 0.25]], ask: 'Hang the word on my hand.', then: 'This is a hand.' },
+      { dragTag: 'handBabe', word: 'hand', tie: true, start: [[0.94, 0.36], [0.8, 0.25]], ask: 'Hang it on the baby’s hand.', then: 'This is a hand too.' },
+      { dragTag: 'handElder', word: 'hand', tie: true, start: [[0.94, 0.36], [0.8, 0.25]], ask: 'Hang it on the older person’s hand.', then: 'This is a hand too.' },
+      { say: 'Big or small, they are all hands.' },
     ], end: 'Now you name more.', first: 'hand' },
 
     useit: { beats: [
