@@ -63,6 +63,16 @@ async function open(id, faults) {
   await page.goto(page0 + '?ch=' + at.ch + '&move=' + at.move);
   await page.waitForFunction(() => window.LivingThingsGame?.board);
   await page.waitForTimeout(500);
+  if (flag('goes') && ['tree-names','tree-year','roots-stems'].includes(id)) {
+    await page.waitForFunction(()=>document.querySelector('.scene-cover')?.width>300);
+    const cover = await page.evaluate(([key,move])=>{
+      const stage=Plants.STAGES[move-1],title=LivingScene.lessons[key].title;
+      return stage.id===key && stage.name===title && document.getElementById('line').textContent===title &&
+        document.getElementById('stageLine').textContent.includes(title);
+    },[id,at.move]);
+    if(!cover)faults.push('Cover, chapter and stage title disagree');
+    await page.screenshot({path:join(out,id+'-cover.jpg')});
+  }
   return { page, scene:at.scene, close: () => context.close() };
 }
 
