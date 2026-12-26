@@ -1,0 +1,16 @@
+Part 6 group A - seven people
+Original 1024 x 1536 PNGs. The script reports the size of each prepared cut-out.
+For these grid images, 100% means the script found all named pieces. I checked the review boxes separately.
+First wheelchair painting, excluded after the size check
+OK   person-chair: outline matches 100%, 222 KB, green background
+FAIL person-chair: over 140 KB
+I simplified the paper texture and wheel details for the second painting.
+Delivered results
+OK   person-child: outline matches 100%, 96 KB, green background
+OK   person-baby: outline matches 100%, 128 KB, green background
+OK   person-toddler: outline matches 100%, 124 KB, green background
+OK   person-teenager: outline matches 100%, 82 KB, green background
+OK   person-adult: outline matches 100%, 87 KB, green background
+OK   person-older: outline matches 100%, 98 KB, green background
+OK   person-chair: outline matches 100%, 107 KB, green background
+
