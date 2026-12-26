@@ -346,20 +346,21 @@
 
   S.breathing = {
     air: { beats: [
-      { enter: 'front' },
-      { move: 'Take a big breath in!' },
-      { close: 'chest', from: 'chest', say: 'I breathe in air. Where does it go?' },
-      { label: 'nose', say: 'In through my nose.' },
-      { label: 'mouth', place: 'left', say: 'Or in through my mouth.' },
+      { enter: 'me' },
+      { close: 'breathe', from: 'chest', say: 'Look inside my chest.' },
+      { label: 'lungs', say: 'These are my lungs.' },
       { clear: true },
-      { air: ['nose', 'windpipe', 'lungs'], say: 'Down it goes, into my lungs.' },
-      { label: 'lungs', place: 'left', say: 'These are my lungs.' },
-      { back: 'chest' },
-      { prop: 'asleep', at: [0.8, 0.62], say: 'Even asleep, I still breathe.' },
-      { clear: 'all' },
-      { close: 'chest', from: 'chest' },
-      { tap: 'lungs', ask: 'Tap my lungs.', then: 'Yes! My lungs.' },
-    ], end: 'Now you find more.', first: 'lungs' },
+      { does: 'breathIn', say: 'I breathe in. My lungs get bigger.' },
+      { does: 'breathOut', say: 'I breathe out. My lungs get smaller.' },
+      { does: 'yawn', say: 'Air can go in at my mouth too.' },
+      { does: 'breath', say: 'Air goes in and out, all day and all night.' },
+      { pull: 'airIn', tag: 'in', rest: false, ask: 'Pull the air in.', then: 'Air goes in.' },
+      { pull: 'airOut', tag: 'out', ask: 'Let the air out.', then: 'Air goes out.' },
+      { pull: 'breathe', tag: 'in', ask: 'Breathe with me. Go at your own speed.', then: 'In… and out.' },
+      { pull: 'breathe', tag: 'in', ask: 'And again.', then: 'In… and out.' },
+      { pull: 'breathe', tag: 'in', ask: 'One more time.', then: 'In… and out.' },
+      { move: 'Put your hand on your chest. Feel it move.', does: 'breaths' },
+    ], end: 'Now you tell me.' },
   };
 })();
 
