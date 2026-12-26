@@ -88,7 +88,7 @@
     ], end: 'Now you find more.', first: 'ear' },
 
     name: { beats: [
-      { enter: 'three' },
+      { enter: 'threeSoft' },
       { does: 'wave', who: 'me', say: 'This is my hand.' },
       { does: 'wave', who: 'babe', say: 'This is a baby’s hand. It is small.' },
       { does: 'wave', who: 'elder', say: 'This is an older person’s hand. It has wrinkles.' },

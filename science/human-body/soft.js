@@ -270,7 +270,7 @@
     lift: () => [[{ armR: 91, armL: 91, elbowR: 6, elbowL: 6 }, 1300], [{ armR: 93, armL: 93 }, 800]],   // (higher, and the hands would leave the picture)
     arms: () => [[{ armR: 80, armL: 80 }, 1300], [{ armR: 80, armL: 80 }, 700]],
     hands: () => [[{ armR: 30, armL: 30, elbowR: 62, elbowL: 62 }, 1000], ...again(2, [[{ wristR: 9, wristL: 9 }, 420], [{ wristR: -7, wristL: -7 }, 460]])],
-    wave: () => [[{ armR: 74, elbowR: 58 }, 1000], ...again(2, [[{ elbowR: 72, wristR: 7 }, 420], [{ elbowR: 52, wristR: -7 }, 460]])],
+    wave: () => [[{ armR: 28, elbowR: 104 }, 1250], ...again(1, [[{ elbowR: 119, wristR: 8 }, 540], [{ elbowR: 104, wristR: -5 }, 560]])],
     pat: () => [[{ armR: 10, elbowR: -88, wristR: -6 }, 1000], ...again(2, [[{ elbowR: -78 }, 340], [{ elbowR: -89 }, 320]])],
     kick: () => [[{ hipR: 22 }, 1000], [{ hipR: 22 }, 600]],
     legs: () => (still() ? [[{ hipR: 15 }, 400]] : [[{ hipR: 15 }, 850], [{ hipR: 0 }, 850], [{ hipL: 15 }, 850]]),

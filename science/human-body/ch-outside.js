@@ -153,10 +153,10 @@
       line: 'Big or small, young or old, everybody has the same parts.',
       steps: [
         { note: 'It glows: 2 names', mix: [{ k: 'name', goes: [
-          named('foot', 'kid', 'It is at the end of the leg.', 'hand'), named('hand', 'babe', 'It is at the end of the arm.', 'head'), { ...named('mouth', 'myFace', 'I eat with it.', 'ear'), do: 'open', then: 'This is my mouth.' }] }] },
+          named('foot', 'kidSoft', 'It is at the end of the leg.', 'hand'), named('hand', 'babeSoft', 'It is at the end of the arm.', 'head'), { ...named('mouth', 'myFace', 'I eat with it.', 'ear'), do: 'open', then: 'This is my mouth.' }] }] },
         { note: 'Find it on other people; name it from 3', mix: [
-          { k: 'tap', goes: [find('foot', 'babe', 'Find the baby\u2019s foot.', 'Feet are at the ends of legs.', 'hand', 'tummy'), { ...find('ear', 'elderFace', 'Find the older person\u2019s ear.', 'It is at the side of the head.', 'nose', 'mouth'), do: 'ears' }] },
-          { k: 'name', goes: [named('leg', 'kid', 'It goes from the body down to the foot.', 'arm', 'foot')] }] },
+          { k: 'tap', goes: [find('foot', 'babeSoft', 'Find the baby\u2019s foot.', 'Feet are at the ends of legs.', 'hand', 'tummy'), { ...find('ear', 'elderFace', 'Find the older person\u2019s ear.', 'It is at the side of the head.', 'nose', 'mouth'), do: 'ears' }] },
+          { k: 'name', goes: [named('leg', 'kidSoft', 'It goes from the body down to the foot.', 'arm', 'foot')] }] },
         { note: 'Three close-ups, no words', mix: [{ k: 'choose', bank: 'close' }] },
       ],
       another: [{ k: 'tap', goes: [find('hand', 'chairKid', 'Find the hand.', 'Hands are at the ends of arms.', 'foot', 'head'), find('foot', 'chairKid', 'Find the foot.', 'Feet are at the ends of legs.', 'hand', 'head'), { ...find('head', 'chairKid', 'Find the head.', 'The head is at the top.', 'hand', 'foot'), then: 'This is the head.' }] }] },

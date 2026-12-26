@@ -140,6 +140,7 @@
     const b = A.box(view), across = LAY === TALL && b[2] / b[3] >= 1.15 ? Math.max(W * 0.86, root.clientWidth / K * 0.94) : W * 0.86,   // a wide picture uses the tall page's side margins too
       k = Math.min(LAY.bodyH / b[3], across / b[2]), w = b[2] * k, h = b[3] * k, low = h < LAY.bodyH * 0.9;
     const d = el('div', 'th-fig'); d.innerHTML = figureInner(view); if (window.BodyPerson) BodyPerson.of(d);   // (a pose of its own is put on)
+    if (view === 'threeSoft' && window.BodyPerson) d.querySelectorAll('[data-who]').forEach((e) => BodyPerson.of(e));
     const f = mover(d, w, h);
     Object.assign(f, { view, b, k, kind: 'body', home: W / 2, homeY: LAY.bodyY + LAY.bodyH / 2 + (low ? 30 : 0) });
     f.set({ x: W / 2, y: f.homeY });
