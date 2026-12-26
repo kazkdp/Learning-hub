@@ -130,3 +130,6 @@
 #room[data-screen="board"] #actions:has(.skin-tile) {
   display:grid;grid-template-columns:repeat(2,max-content);justify-items:center;
 }
+.scene-thing.long-word,.label-slot.long-word {font-size:20px;line-height:1.02;padding:7px 9px 2px;min-width:0;white-space:normal}
+.paper-scene .label-slot.long-word.filled {min-width:0;padding:7px 9px 2px}
+.long-word::before {top:2px!important;width:6px!important;height:6px!important}

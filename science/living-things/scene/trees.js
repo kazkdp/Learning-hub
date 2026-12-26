@@ -231,3 +231,42 @@ LivingScene.trees=(()=>{
   function start(api,props){return LivingScene.places.start(api,[],scene(api.w,props));}
   return {scene,start,X,Y,sunX,parts,centres,holes,glow,oak};
 })();
+
+// The same leaf supplies the veins on the paper and the leaf on the twig.
+LivingScene.wood=(()=>{
+  const chestnut='horse chestnut',names=['oak','holly',chestnut];
+  const species={
+    oak:{leaf:'oakLeaf',foot:.34,fruit:'acorn',brown:'autumnLeaf'},
+    holly:{leaf:'hollyLeaf',foot:.5,fruit:'berries',frame:'hollyFrame'},
+    [chestnut]:{leaf:'chestnutLeaf',foot:.5,fruit:'conker',brown:'brownChestnut',frame:'chestnutFrame'},
+    apple:{leaf:'appleLeaf',foot:.26},
+    birch:{brown:'brownBirch'}
+  };
+  const files=LivingScene.year.files('oakLeaf appleLeaf chestnutLeaf hollyLeaf tuft1 tuft2 lawn',
+    'frontFork hollyFrame chestnutFrame berries');
+  // Equalise the leaf papers, retaining changes in light across the veins.
+  function prepare(box){
+    for(const [key,{leaf}] of Object.entries(species)){
+      if(!leaf)continue;
+      const im=box.art[leaf],c=box.sheet(400,400),g=c.getContext('2d');
+      const k=390/Math.max(im.width,im.height);
+      g.drawImage(im,200-im.width*k/2,5,im.width*k,390);
+      const frame=g.getImageData(0,0,400,400),d=frame.data;
+      let sum=0,count=0;
+      for(let j=0;j<d.length;j+=4)if(d[j+3]>190){sum+=d[j+1];count++;}
+      for(let j=0;j<d.length;j+=4){
+        const l=d[j+1]-sum/count;
+        d[j]=110+l*1.15;d[j+1]=131+l;d[j+2]=50+l*.88;
+      }
+      g.putImageData(frame,0,0);box.art['pressed-'+key]=c;
+      box.cutout('pressed-'+key,c,400);
+    }
+  }
+  function fork(draw,name,x,y,size,shake=0){
+    draw('frontFork',x,y,size,{ax:.08,ay:.94});
+    for(const [i,[u,v,a]] of [[.63,-.7,.65],[.76,-.56,1.7],[.39,-.38,-.7],[.72,-.33,1.46]].entries()){
+      draw('pressed-'+name,x+u*size,y+v*size,size*.61,{ax:species[name].foot,ay:.97,rot:a+shake*(i%2?1:-1)});
+    }
+  }
+  return {files,species,names,prepare,fork};
+})();

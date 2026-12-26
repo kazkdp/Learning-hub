@@ -87,3 +87,14 @@ LivingScene.year = (() => {
   }
   return {files,paint,questions,carry};
 })();
+
+// Reserve space for the longest word both in the tray and at the end of
+// each thread. The tags stay directly below their pins in both orientations.
+LivingScene.hang=async function(api,q,result,rows){
+  const {w,pic}=api;
+  const width=Math.min(rows.length===3?Math.floor(pic.clientWidth/3)-18:210,
+    q.order.includes('horse chestnut')?204:160);
+  w.S.nameTag={w:width,h:56,fit:true};
+  const tags=Object.fromEntries(rows.map(([name,x,py,y])=>[name,{x,y,px:x,py}]));
+  await LivingScene.field(api).labels(q,result,tags);
+};
