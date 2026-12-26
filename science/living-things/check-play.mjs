@@ -631,19 +631,10 @@ async function sceneLesson(id,probe,errors) {
     await page.locator('[data-look]').waitFor({state:'detached'});
   }
   async function pondTurn(){
-    await speed(1);await tablet('turn');
-    const window=pull('window'),a=await centre(window),b=await stagePoint(-260,72);
-    await still('1   At the surface',scene);
-    await page.mouse.move(a.x,a.y);await page.mouse.down();
-    await page.mouse.move(a.x,(a.y+b.y)/2,{steps:9});
-    const depth=await page.evaluate(()=>LivingThingsGame.scene.w.S.depth);
-    if(Math.abs(depth-.5)>.02)errors.push('Window lost the hand at '+depth);
-    await still('2   Halfway down',scene);
-    await page.mouse.move(a.x,b.y,{steps:9});await page.mouse.up();
-    await still('3   Below the surface',scene);
+    await still('1   Above and below',scene);
     await speed(2);
-    await inspect(-62,-124,'4   Feathers');
-    await inspect(8,8,'5   Scales');
+    await inspect(-62,-75,'2   Feathers');
+    await inspect(21,67,'3   Scales');
     const tail=await centre('[data-swish]');await speed(1);
     await page.mouse.move(tail.x,tail.y);await page.mouse.down();
     await page.mouse.move(tail.x+62,tail.y,{steps:7});await wait(80);
@@ -654,7 +645,6 @@ async function sceneLesson(id,probe,errors) {
     await page.locator(tag('fin')).waitFor();await wait(600);
     await hang(['scales','feather','fin']);
     await page.locator('.label-slot').first().waitFor({state:'detached'});await wait(580);
-    await pullTo(window,-260,-74);
   }
   async function lifeTurn(){
     for(let i=0;i<4;i++){

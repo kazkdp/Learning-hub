@@ -56,15 +56,14 @@ LivingScene.animals = (() => {
         knee:.21*(1-body)+push*1.83,arm:.21*(1-body)-.65*a.hop};
       draw(id,x,y+10*fold,width,{ax,ay,rot:angles[joint],sy:1-.14*fold});
     }
+    const stroke=a.name==='goldfish'?LivingScene.motion.follow(a,t,
+      {tail:a.wiggle,fin:a.wiggle,side:a.wiggle},{tail:26,fin:16,side:12}):null;
     for(const [id,x,y,b,ax=.5,ay=.5,part] of rigs[a.name]){
       if(Array.isArray(x)||part && a.missing===part)continue;
       const pose={ax,ay};
-      const fin=Math.sin(t*4.5)+2*a.wiggle;
-      if(part==='tail'){
-        pose.rot=.42*a.wiggle+.038*Math.sin(t*3);
-        pose.sx=1-.31*Math.abs(a.wiggle);
-      }else if(part==='fin'){pose.rot=.057*fin;pose.sy=1+.09*fin;}
-      else if(part==='side')pose.rot=.19*Math.sin(t*4)+.37*a.wiggle;
+      if(part==='tail')pose.rot=.42*stroke.tail+.038*Math.sin(t*3);
+      else if(part==='fin')pose.rot=.057*Math.sin(t*4.5)+.114*stroke.fin;
+      else if(part==='side')pose.rot=.19*Math.sin(t*4)+.37*stroke.side;
       else if(part==='ventral')pose.rot=.31+.12*Math.sin(t*4-.8);
       else if(!part)pose.rot=a.wiggle*.13+.015*Math.sin(t*2);
       draw(id,x,y,b,pose);

@@ -78,33 +78,23 @@ LivingScene.lessons['fish-birds']=(()=>{
   }
   async function turn(api){
     const {w,c,pic}=api,f=LivingScene.field(api),cast=pair(),[b,a]=cast;
-    const s=P.start(api,cast,{depth:0,overlay(g,draw){
-      g.strokeStyle='#fff2c7';g.lineWidth=5;g.beginPath();g.moveTo(-260,-300);g.lineTo(-260,-111+s.depth*146);g.stroke();
-      draw('porthole',-260,-74+s.depth*146,86);
-    }});
-    a.x=-9;
-    function sink(k){s.depth=k;s.line=61-146*k;b.y=s.line+23;a.y=s.line+142;}
-    sink(0);
-    const rail=LivingScene.rail(api,{name:'window',axis:'y',from:[-260,-74],to:[-260,72],
-      read:()=>s.depth,set:sink,offset:[85,0]});
-    s.walker={step(){rail.layout();if(s.threads)respond(s);}};
-    await rail.pull(1);
-    await f.say('A *duck* swims on top. A *goldfish* swims under the water.');
-    const targets=[['feathers',b.x,0,101,65],['fishScales',a.x,0,125,64]];
-    Object.defineProperty(targets[0],2,{get:()=>b.y-68});
-    Object.defineProperty(targets[1],2,{get:()=>a.y-54});
+    const s=P.start(api,cast,{line:-30});
+    b.y=s.line+23;a.x=-62;
+    s.walker={step(){if(s.threads)respond(s);}};
+    await Promise.all([f.say('A *duck* swims on top. A *goldfish* swims under the water.'),
+      w.tween(2.2,(k,t)=>{
+        a.x=w.mix(-62,-9,k);a.wiggle=.42*Math.sin(t*13)*Math.sin(t*Math.PI);
+      })]);
+    const targets=[['feathers',b.x,b.y-68,101,65],['fishScales',a.x+30,a.y-54,125,64]];
     for(const [i,line] of [clues.feather,clues.scales].entries()){
       await L.inspect(api,targets,i,line);
     }
     await swim(api,a);await f.say('A fish uses its *fins* to swim.');
-    if(s.depth<.93)await rail.pull(1);
-    rail.handle.hidden=true;
     const ask='Feather. Fin. Scales.';c.write(ask);
     await F.labels(api,{ask,order:['fin','scales','feather']},{wrong:t=>c.say(clues[t.name])},tags(cast));
     await c.say(ask);
     await w.tween(.45,k=>{s.threads=1-k;for(const el of pic.querySelectorAll('.label-slot'))el.style.scale=1-k;});
     pic.querySelectorAll('.label-slot').forEach(el=>el.remove());
-    rail.handle.hidden=false;await rail.pull(0);rail.clear();
     await Promise.all([f.say('Birds have *feathers*. Fish have *fins* and *scales*.'),
       w.tween(1.65,k=>{a.wiggle=b.flap=Math.sin(k*22)*.62*Math.sin(k*Math.PI);})]);
   }
