@@ -52,3 +52,13 @@ OK   sheet-touch: outline matches 100%, 184 KB, green background
 OK   sheet-ages: outline matches 100%, 142 KB, green background
 OK   sheet-moving: outline matches 100%, 130 KB, green background
 
+Part 6 group C - sheets 16 to 20
+The window panes are clear and the two lungs match closely.
+sheet-home - Prepared bed and blanket widths are 477 and 460 px respectively.
+sheet-hold-up - Prepared tent and poles are 486 and 459 px wide respectively. Both are 364 px tall.
+OK   sheet-home: outline matches 100%, 103 KB, green background
+OK   sheet-light: outline matches 100%, 124 KB, green background
+OK   sheet-sun-care: outline matches 100%, 125 KB, green background
+OK   sheet-hold-up: outline matches 100%, 106 KB, green background
+OK   sheet-care-1: outline matches 100%, 81 KB, green background
+
