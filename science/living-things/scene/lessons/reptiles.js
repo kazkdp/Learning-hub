@@ -27,8 +27,9 @@ LivingScene.lessons.reptiles=(()=>{
     });
     LivingScene.year.paint(box,'cool-shade',240,240,g=>{
       const shade=g.createRadialGradient(120,120,0,120,120,120);
-      shade.addColorStop(0,'#3d7db2ac');shade.addColorStop(.74,'#3d7db2ac');
-      shade.addColorStop(1,'#3d7db200');
+      // Dark green, not blue: blue shade on grass looks like a pond.
+      shade.addColorStop(0,'#1d3b2cb8');shade.addColorStop(.55,'#1d3b2ca0');
+      shade.addColorStop(1,'#1d3b2c00');
       g.fillStyle=shade;g.fillRect(0,0,240,240);
     });
     // Two paper prints of exactly the same courses of stone. Reveal the
