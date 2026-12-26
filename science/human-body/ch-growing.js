@@ -14,7 +14,7 @@
   const ALL = ['baby', 'toddler', 'child', 'teenager', 'adult', 'olderAdult'];
   // The pictures are the cards; each person stands in its place on the line when it is tapped.
   const pics = (window.BodyAges || {}).SIX;
-  const line6 = (n) => ({ k: 'order', path: ALL, n, views: SIX, pics, build: true, ask: 'Put them in order. Tap the youngest first.', askFirst: 'Look for the youngest one.', askHint: 'It is a little older.' });
+  const line6 = (n) => ({ k: 'order', path: ALL, n, views: SIX, pics, build: true, ask: 'Who comes first? Tap the youngest.', askFirst: 'Look for the youngest one.', askHint: 'It is a little older.' });
 
   /* Year 2 (rebuilt 26 Dec 2026, plan/): one person grows from a baby to an adult (grow.js), and a family shows what each can do. */
   const PEOPLE = { baby: 'person-baby', toddler: 'person-toddler', child: 'person-child', adult: 'person-adult' }, OTHERS = { baby: 'baby', toddler: 'toddler', child: 'child', adult: 'adult' };

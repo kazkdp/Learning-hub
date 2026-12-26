@@ -505,3 +505,10 @@ body.is-answered #hearQuestion { opacity: .3; pointer-events: none; }
 .big-pic .crop-svg.wide:has(.light-room, .den, .sunny, .plate-jars, .plate-groups, .rib-case, .tent-up) { width: min(96%, 760px); }
 /* a very wide thing on a card (sunglasses) keeps its shape */
 .answer-card .card-pic img.paper-pic { object-fit: contain; }
+
+/* Four or more pictures to put in order, on a Chromebook: small enough that the strip at the bottom never covers them. */
+@media (orientation: landscape) and (max-height: 720px) {
+  #cards.is-order .card-pic .paper-pic { height: 46px; }
+  #cards.is-order .answer-card.has-pic.lh-btn { padding: 5px 6px; gap: 2px; min-height: 0; }
+  #cards.is-order { gap: 9px; }
+}

@@ -106,6 +106,7 @@
   const shots = [['chewing', 0.6], ['swallowing', 0.55], ['churning', 0.72], ['soaking', 0.62]], shot = (v, k) => { const b = A.box(v); return '<g transform="scale(' + k + ') translate(' + -(b[0] + b[2] / 2) + ' ' + -(b[1] + b[3] / 2) + ')">' + inner(v) + '</g>'; };
   add('plate-trip', (g) => {
     const e = named(g), heart = g.querySelector('[data-organ="heart"]'), film = shots.map(([v], i) => BP.of(e['s' + i]));
+    e.s3.querySelectorAll('text').forEach((t) => { if (t.getAttribute('font-size') === '26') { t.previousElementSibling.remove(); t.remove(); } });   // its own name is cut by the round window: another is put beside it
     const soakAt = (v) => { const b = A.box('soaking'), k = shots[3][1]; return [LX + ((200 + 380 * v) - b[2] / 2) * k, LY + ((250 - 60 * v) - b[3] / 2) * k]; };
     return N(g, (a) => {
       const v = Math.max(0, Math.min(5, a.trip || 0)), p = tripAt(v), near = (i) => 1 - part(Math.abs(v - i), 0.42, 0.58);
@@ -121,7 +122,7 @@
     } });
   }, true);
   A.addView('plateTrip', { box: RB, hits, anchors, draw: () => ready(wrap('plate-trip', {}, fixed(true) + m('thread', '') + m('bite', m('b0', mid('bread-bite', 0, 0, 34)) + m('b1', mid('bread-bits', 0, 0, 36)) + m('b2', mid('food-soup', 0, 0, 36)) + m('b3', [[-6, -10], [5, 0], [-5, 10]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="6" fill="#F2B632" stroke="#FFF3CC" stroke-width="2"/>').join(''))) +
-    '<g transform="translate(' + LX + ' ' + LY + ')">' + lens(M.id('trip'), shots.map(([v, k], i) => m('s' + i, shot(v, k) + (i === 3 ? tag('my blood', 150, 150) : ''))).join('') + m('s4', flow())) + '</g>')) });
+    '<g transform="translate(' + LX + ' ' + LY + ')">' + lens(M.id('trip'), shots.map(([v, k], i) => m('s' + i, shot(v, k) + (i === 3 ? '<rect x="-26" y="124" width="112" height="40" rx="8" fill="#F4E6C6" stroke="#D9C08F" stroke-width="2"/>' + words('my blood', 30, 152, 22) : ''))).join('') + m('s4', flow())) + '</g>')) });
 
   /* ---------- the journey in order, and answer pictures ---------- */
   const P = A.props = A.props || {}, PLACE = { mouth: 'mouth-child', stomach: 'stomach', smallIntestine: 'smallIntestine', blood: 'blood-drop', muscle: 'muscle-strong' };

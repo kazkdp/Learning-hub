@@ -26,7 +26,7 @@
   const ROUND = ['heart', 'arteries', 'bodyBox', 'veins', 'heart'];              // one loop (Year 6)
   const follow = (n) => ({ k: 'follow', path: ROUND, thing: 'blood', n, views: BL, ask: 'Where does my blood go next? Tap each part.', hint: 'Follow the arrows.' });
   // from my plate to my toe, in order (Year 6)
-  const trip = (n, clue) => ({ k: 'order', path: ['mouth', 'stomach', 'smallIntestine', 'blood', 'muscle'], n, views: ['order' + n], pics: (window.BodyBlood || {}).PLACE, build: true, ask: 'Where does food go? Tap the first place.', askFirst: 'I chew it first.', askHint: clue });
+  const trip = (n, clue) => ({ k: 'order', path: ['mouth', 'stomach', 'smallIntestine', 'blood', 'muscle'], n, views: ['order' + n], pics: (window.BodyBlood || {}).PLACE, build: true, ask: 'Where does food go first?', askFirst: 'I chew it first.', askHint: clue });
   const TWO_LOOPS = ['rightSide', 'lungs', 'leftSide', 'bodyBox'];               // the double loop (KS3)
 
   const STAGES = [

@@ -66,7 +66,7 @@
       if (e.knob) put(e.knob, RX(y), RY); ['two', 'seven'].forEach((n) => see(e[n], a[n]));
     }, { nameTwo: () => stay([[{ two: 1 }, 600]]), sevenComes: () => stay([[{ seven: 1 }, 600]]) }, { point: () => [RX(0), RY], PULLS: { toOne: years(0, 1.001), toTen: years(1, 10.001), toTeen: years(10, 18.001), toEnd: years(18, 30) } });
   }, true);
-  const DB = [50, 0, 800, 830], CLOSE = [90, 0, 760, 716], dv = (n, box, set, o) => A.addView(n, { box, hits: {}, anchors: { head: [PX, 90] }, draw: () => lit(ready(door(set, o))) });
+  const DB = [50, -50, 800, 880], CLOSE = [90, 0, 760, 716], dv = (n, box, set, o) => A.addView(n, { box, hits: {}, anchors: { head: [PX, 90] }, draw: () => lit(ready(door(set, o))) });
   A.addView('doorMarks', { box: DB, hits: {}, anchors: { head: [PX, 90] }, draw: () => ready(door({})) });
   dv('doorAll', CLOSE, { years: 30 }, { quiet: 1 });
   dv('doorGapOne', CLOSE, { years: 30 }, { quiet: 1, brackets: [[0, 1, '0 to 1'], [7, 8, '7 to 8']] });
@@ -115,7 +115,7 @@
     return K;
   }
   add('life-lens', lensControl, true);
-  A.addView('lifeLens', { box: [40, 30, 1040, 780], hits: {}, anchors: { head: [LX, 90] }, draw: () => ready(life({ life: 2 })) });
+  A.addView('lifeLens', { box: [40, -80, 1040, 890], hits: {}, anchors: { head: [LX, 90] }, draw: () => ready(life({ life: 2 })) });
   const small = (inner, x, y, t) => { const id = M.id('small'); return '<g transform="translate(' + x + ' ' + y + ')">' + glass(inner, id, 110) + '<circle r="113" fill="none" stroke="#7F9170" stroke-width="13"/></g>' + tag(t, x, y + 146, t.length * 16 + 36); };
   const both = looks('S').split('<g data-m="l3S"');
   A.addView('lifeStay', { box: [40, 60, 960, 750], hits: {}, anchors: {}, draw: () => lit(ready(wrap('life-lens', { life: 5 }, '<rect x="60" y="' + (LG - 8) + '" width="360" height="20" rx="10" fill="#E3D6BC"/><g data-m="who">' + G.html() + '</g><path data-m="high" fill="none" stroke="#7A5C22" stroke-width="6" stroke-linecap="round"/>' + tag('height', 452, 560, 120) + small(both[0], 570, 260, 'skin') + small('<g data-m="l3S"' + both[1], 840, 260, 'eye colour') + track(), ' data-stays="1"'))) });

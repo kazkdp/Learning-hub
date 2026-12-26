@@ -137,7 +137,7 @@
   // the whole body, standing in the middle of the page
   function makeBody(view) {
     // (a wide picture, like the ear from the side, is as wide as the page allows, a little below the speech card)
-    const b = A.box(view), across = LAY === TALL && b[2] / b[3] >= 1.3 ? Math.max(W * 0.86, root.clientWidth / K * 0.94) : W * 0.86,   // a wide picture uses the tall page's side margins too
+    const b = A.box(view), across = LAY === TALL && b[2] / b[3] >= 1.15 ? Math.max(W * 0.86, root.clientWidth / K * 0.94) : W * 0.86,   // a wide picture uses the tall page's side margins too
       k = Math.min(LAY.bodyH / b[3], across / b[2]), w = b[2] * k, h = b[3] * k, low = h < LAY.bodyH * 0.9;
     const d = el('div', 'th-fig'); d.innerHTML = figureInner(view); if (window.BodyPerson) BodyPerson.of(d);   // (a pose of its own is put on)
     const f = mover(d, w, h);
@@ -706,6 +706,8 @@
   // The scene's poses are fetched while it starts, so each one is ready in time.
   function fetchPoses(scene) {
     scene.beats.forEach((b) => { const P = b.pose && posesOf('front')[b.pose]; if (P) new Image().src = P.src; });
+    // the pictures of every room and close-up in the scene, so that none is empty when he gets there
+    scene.beats.forEach((b) => { const v = b.enter || b.close; if (v && A.box(v)) for (const m of A.svg(v).matchAll(/href="([^"]+\.webp[^"]*)"/g)) new Image().src = m[1]; });
   }
   async function enter(view, out) {
     const was = body;

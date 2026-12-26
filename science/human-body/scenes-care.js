@@ -157,7 +157,7 @@
     ], end: 'Now you tell me.' }, 2: { beats: [
       { enter: 'castBack', say: 'My arm got weaker in the cast.' },
       { pull: 'eightWeeks', tag: 'weeks', rest: false, ask: 'Now I use it. Pull the 8 weeks.', then: 'Now it is strong again.' },
-      { say: 'My heart got stronger too.' }, { say: 'At rest, a strong heart needs fewer beats.' },
+      { enter: 'twoHearts', say: 'Here are two hearts at rest.' }, { say: 'A strong heart needs fewer beats.' },
     ], end: 'Now you tell me.' } } },
 
     habits: { beats: [
@@ -197,12 +197,12 @@
       { say: 'It harms a growing body.' },
       { enter: 'front' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
       { prop: 'vape', off: [0, 0], at: [0.7, 0.45], tallAt: [0.7, 0.4], h: 260, say: 'This is a vape. It can harm my lungs.' },
-      { say: 'I say no, and I tell a grown-up.' }, { clear: 'all' },
+      { say: 'I say no, and I tell a grown-up.' },
     ], end: 'Now you tell me.' }, 2: { beats: [
       { enter: 'front' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
       { prop: 'medicine-bottle', off: [0, 0], at: [0.7, 0.45], tallAt: [0.7, 0.4], h: 300, say: 'Some medicine looks like sweets.' },
       { say: 'If it is not mine, I leave it.' }, { say: 'I tell a grown-up.' },
-      { say: 'My own medicine helps me. The right amount helps.' }, { clear: 'all' },
+      { say: 'My own medicine helps me. The right amount helps.' },
     ], end: 'Now you tell me.' } } },
   };
 })();

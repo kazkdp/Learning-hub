@@ -747,6 +747,7 @@
   function orderItem(it) {
     shuffle(it.seq).forEach((id) => addCard({ word: optionInfo(id).word, pic: it.spec.pics ? Theatre.picture(it.spec.pics[id]) : it.spec.build ? optPic(optionInfo(id), it.tone) : '', id, order: true, onTap: (b) => orderTap(id, b) }));
     if (it.seq.indexOf('out') >= 0) $('cards').classList.add('is-long');
+    $('cards').classList.toggle('is-order', !!it.spec.pics && it.seq.length > 3);
     if (it.spec.ask) return { text: it.spec.ask };   // an order that is not a journey (smallest to biggest)
     const said = ['Put ' + WHOSE[it.spec.thing || 'food'] + '\u2019s journey in order.', 'Tap the parts, first to last.'];
     return { text: said.join(' '), voice: said };
