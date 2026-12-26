@@ -915,7 +915,7 @@
         p.L.gone(); M.on(hit); M.rings();
         it.placed++;
         if (!S.demo) { G.sound('tick'); $('tip').textContent = ''; }
-        if (it.placed === it.pieces.length) { if (!S.demo) G.right(); mend.dance(it); return; }
+        if (it.placed === it.pieces.length) { if (!S.demo) G.right(); return; }
         M.play(hit.slice(0, -1) + 'On' + hit.slice(-1));
       },
       help(it, m) {
@@ -925,7 +925,7 @@
         const hit = mend.open(it).find((id) => it.M.SLOTS[id].kind === kind && (!it.M.SLOTS[id].needs || it.M.isOn(it.M.SLOTS[id].needs)));
         if (hit) { S.support = 'assisted'; mend.home(it, p, hit); } else G.tip(MENDCLUE[kind]);
       },
-      // all of me is on: I dance, and any hand or foot he pulls dances with him
+      // Used by the skeleton puzzle only.
       dance(it) {
         const M = it.M, svg = G.svgEl(); let d = null; M.play('dance');
         if (S.demo) return;
@@ -939,7 +939,7 @@
         const up = (e) => { if (!d || e.pointerId !== d.id) return; d = null; M.play('dance').then(() => { if (!d) it.held = false; }); };
         svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
       },
-      said: () => 'I am ready. Pull my hand, and I dance!',
+      said: () => 'I am ready.',
       async demo(it, o) {
         const M = it.M, on = (xy) => () => { const m = G.svgEl().getScreenCTM(); return [xy[0] * m.a + m.e, xy[1] * m.d + m.f]; };
         for (const p of it.pieces) {

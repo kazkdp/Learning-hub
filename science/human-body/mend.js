@@ -48,8 +48,7 @@
         ringsAt.innerHTML = Object.keys(S).filter((id) => gone[id] && (!S[id].needs || !gone[S[id].needs])).map((id) => { const j = M.joint(id), on = S[id].kind === glow; return '<circle cx="' + j[0] + '" cy="' + j[1] + '" r="' + (on ? 34 : 26) * k + '" fill="' + (on ? '#F3D98A' : '#FBF7EE') + '" fill-opacity="' + (on ? 0.75 : 0.55) + '" stroke="#6E6252" stroke-width="' + 3.4 * k + '" stroke-dasharray="' + 10 * k + ' ' + 8 * k + '"/>'; }).join('');
       },
       PULLS: {
-        armOn: { from: 0, to: 1, goal: 0.7, hang: [-0.9, 0.9], at: (v) => M.held(v), set: (v) => ({ go: v }), after: async () => { await M.to({ go: 1 }, 240); loose.armR.gone(); M.on('armR'); M.rings(); if (root.BodyFeel) BodyFeel.snap(); return M.play('armOnR'); } },
-        dance: BP.PULLS.dance,
+        armOn: { from: 0, to: 1, goal: 0.7, hang: [-0.9, 0.9], at: (v) => M.held(v), set: (v) => ({ go: v }), after: async () => { await M.to({ go: 1 }, 240); loose.armR.gone(); M.on('armR'); M.rings(); if (root.BodyFeel) BodyFeel.snap(); } },
       },
     });
     function paint(id) { S[id].pieces.forEach((p) => person.querySelectorAll('[data-piece="' + p + '"], [data-shade="' + p + '"]').forEach((e) => { if (gone[id]) e.setAttribute('display', 'none'); else e.removeAttribute('display'); })); }

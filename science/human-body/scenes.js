@@ -273,7 +273,6 @@
       { enter: 'mendStart' },
       { say: 'I am made of paper. Let’s put me together!' },
       { pull: 'armOn', tag: 'put on', ask: 'Put my arm on.', then: 'Click! My arm is on.' },
-      { pull: 'dance', tag: 'pull', ask: 'Pull my hand.', then: 'I am dancing with you!' },
     ], end: 'Now you mend me.' },
   };
 

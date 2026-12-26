@@ -89,7 +89,7 @@ async function run(browser, [ch, id, size]) {
       assert((await now()).solved, name + ': everything is sorted'); assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), name + ': too wide');
       continue;
     }
-    if (it.kind === 'mend') {   // a piece on the wrong joint glides back with its clue; then every piece, dragged (the first by two taps); then all of it dances
+    if (it.kind === 'mend') {   // a piece on the wrong joint glides back with its clue; then every piece, dragged (the first by two taps); then it stays still
       const spots = (from, to) => page.evaluate(([from, to]) => {
         const I = myBodyGame.current, M = I.M, m = document.querySelector('#figure svg').getScreenCTM(), p = I.pieces.find((q) => !q.done && (!from || M.SLOTS[q.id].kind === from));
         const kind = p && M.SLOTS[p.id].kind, open = Object.keys(M.SLOTS).find((id) => !M.isOn(id) && M.SLOTS[id].kind === (to || kind)), on = (q) => [q[0] * m.a + m.e, q[1] * m.d + m.f];
@@ -107,11 +107,11 @@ async function run(browser, [ch, id, size]) {
         if (n) await drag(t); else { await page.mouse.click(...t.from); await page.waitForTimeout(700); await page.mouse.click(...t.to); await page.waitForTimeout(650); }
       }
       assert((await now()).solved, name + ': the person is whole');
-      await page.waitForTimeout(2600);
-      const hand = await page.evaluate(() => { const m = document.querySelector('#figure svg').getScreenCTM(), q = myBodyGame.current.M.point('handR'); return [q[0] * m.a + m.e, q[1] * m.d + m.f, m.a]; });
-      await page.mouse.move(hand[0], hand[1]); await page.mouse.down(); await page.mouse.move(hand[0] - 60 * hand[2], hand[1] - 200 * hand[2], { steps: 5 });
-      if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + id + '-' + at.join('') + '-dance.png' });
-      assert(await page.evaluate(() => myBodyGame.current.M.a.armR > 60), name + ': the person dances with his hand'); await page.mouse.up();
+      await page.waitForTimeout(900);
+      assert(await page.evaluate(() => {
+        const a = myBodyGame.current.M.a;
+        return ['armR', 'armL', 'hipR', 'hipL', 'head'].every((key) => !a[key]);
+      }), name + ': the whole person stands still');
       continue;
     }
     if (it.kind === 'plate') {   // a second food for a full jar gets its clue; then one food for each jar
