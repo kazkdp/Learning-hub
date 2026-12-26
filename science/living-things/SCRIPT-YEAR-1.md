@@ -1,6 +1,6 @@
 # Year 1 script: lessons 1 to 9
 
-Lessons 1 to 3 are finished and live. **Lessons 4 to 6 are being built.** Lessons 7 to 9 come after them. ChatGPT paints, builds, tests and fixes three lessons as one batch. Claude reads its list and publishes. Everything in “How every lesson runs” and “Who does what” in the Reception script still holds.
+Lessons 1 to 6 are finished and live. **Lessons 7 to 9 are being built.** ChatGPT paints, builds, tests and fixes three lessons as one batch. Claude reads its list and publishes. Everything in “How every lesson runs” and “Who does what” in the Reception script still holds.
 
 ## What is new in Year 1
 
