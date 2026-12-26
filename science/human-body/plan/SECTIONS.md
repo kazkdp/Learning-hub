@@ -21,7 +21,7 @@ If usage runs out in the middle: the next session starts at the first line that 
 | # | Section | Lessons | State |
 |---|---|---|---|
 | 1 | **The moving person.** Cut the figure, its skeleton and muscles into pieces. The beats to pull, turn, slide and brush, with tags and the paper hand. "I did it" in place of the short pause. Real soft sounds: bell, drum, clap, water, heartbeat. "Another day" goes. Lesson 1 finished as the model | 1 | **done** 26 Dec, branch `claude/project-thread-d2tqka` |
-| 2 | **Reception** | 2 to 6. Starts the new chapter `care` | not started |
+| 2 | **Reception** | 2 to 6. Starts the new chapter `care` | **done** 26 Dec, branch `claude/project-thread-6g4n6i` |
 | 3 | **Year 1, parts** | 7 to 11, with the side view | not started |
 | 4 | **Year 1, senses** | 12 to 15 | not started |
 | 5 | **Year 2, growing and breathing** | 16, 18 to 21, and take out `facesmall`, `every`, `wrong` | not started |
@@ -35,13 +35,20 @@ Sections 1 and 7 are the biggest. If one is too big for a sitting, push what is 
 
 ## Pictures
 
-ChatGPT paints 29 files from `art-brief/REQUEST.md`. The list comes from `pictures.py`: change it there, then run `python3 plan/pictures.py --write`. Section 1 needs none of them. Section 2 needs groups A and B and the sheets for heads, hands, washing and food.
+**All 29 of ChatGPT's pictures are in** (26 Dec): cut, in `art/`, and listed in `art/manifest.json`. No section needs a stand-in for them, and there is nothing to fetch from `chatgpt-art` unless a new request is made. The request list comes from `pictures.py`; ChatGPT's own notes are in `art-brief/inbox/notes.txt` on that branch.
 
-| Stand-in now in the app | Lesson |
+Look at these five when you first use them:
+
+| Sheet | What to check |
 |---|---|
-| The small child of the "life" sheet, enlarged, for `person-child` (`PEOPLE['child']` in `cut-person.py`): a little soft, bald, rough finger tips | 1, another day |
+| `sheet-side` | the leg bones line up with the leg (lessons 7 to 11, Year 3) |
+| `sheet-hands` | the grip fits round the cup |
+| `sheet-drinks` | the pot's lid is too wide: start at 86% |
+| `sheet-box` | the lid faces open side up, 452 px wide for a 414 px box |
+| `sheet-hold-up` | the tent is 486 px wide and its poles 459 px |
 
 ## Known faults
 
 - With both arms high, the round end of the upper arm shows a little below the shoulder.
 - `tests/scenes.cjs` plays every scene, so it takes nearly two minutes. Run all the tests side by side.
+- On the baby's face the nose and mouth are close: a tap between them says "Tap again, in the middle of the part." It is not a miss.

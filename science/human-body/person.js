@@ -287,7 +287,11 @@
   };
 
   /* ---------- the two pictures ---------- */
-  if (A && ART.body) A.addView('me', { box: A.box('front'), hits: A.hits('front'), anchors: Object.fromEntries(Object.keys(A.hits('front')).map((id) => [id, A.anchor('front', id)]).filter((x) => x[1])), draw: (T, o) => svg('body', o.layers) });
+  if (A && ART.body) {   // 'front', and its ears can be tapped too
+    const hits = Object.assign({}, A.hits('front'), { ear: [{ c: [197, 91], r: 17 }, { c: [304, 91], r: 17 }] });
+    const anchors = Object.fromEntries(Object.keys(hits).map((id) => [id, id === 'ear' ? [304, 91] : A.anchor('front', id)]).filter((x) => x[1]));
+    A.addView('me', { box: A.box('front'), hits, anchors, draw: (T, o) => svg('body', o.layers) });
+  }
   /* Taps on people of other ages: [left, top, width, height] of the picture's parts are too rough, so each has its own outlines, on the
      side at the left of the page; the other side is the mirror image. m: twice the middle. */
   const pairs = (m, L) => Object.fromEntries(Object.entries(L).map(([id, p]) => [id, p.c ? [{ c: p.c, r: p.r }, { c: [m - p.c[0], p.c[1]], r: p.r }] : [{ p }, { p: p.map(([x, y]) => [m - x, y]) }]]));

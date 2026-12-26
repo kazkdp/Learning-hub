@@ -19,15 +19,15 @@ function make(saved) {
 // The app's own rule before every puzzle (game.js, previewRules).
 const rules = (stages, l) => stages.forEach(st => { st.noJump = !P.mayTry(st, l); });
 
-test('all 11 chapters use private stage copies, may step aside, and start with no early tries', () => {
-  assert.equal(Object.keys(chapters).length, 11);
+test('all 12 chapters use private stage copies, may step aside, and start with no early tries', () => {
+  assert.equal(Object.keys(chapters).length, 12);
   for (const ch of Object.values(chapters)) for (const st of ch.STAGES) {
     const copy = P.stage(ch.id, st);
     assert.notEqual(copy, st);
     assert(copy.role);
     assert.equal(copy.sidetrackable, true); assert.equal(copy.noJump, true); assert.equal(copy.taught, !st.noJump);
   }
-  assert.equal(chapters.outside.STAGES[6].noJump, undefined);
+  assert.equal(chapters.outside.STAGES[7].noJump, undefined);
   assert.equal(Ladder.RULES.warmups, 2);
 });
 test('independent boards advance through Stage 6 without a hand preview', () => {
@@ -116,5 +116,5 @@ test('no stage offers a harder one from its easiest step, and every stage is int
       if (plan.card === 'challenge' || plan.peek) assert.equal(plan.stage, i + 1);
     }
   }
-  assert.equal(count, 98);
+  assert.equal(count, 101);
 });

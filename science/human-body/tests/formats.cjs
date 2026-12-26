@@ -24,7 +24,7 @@ const known = require('./known.js');
       return [b.x + b.width / 2, b.y + b.height / 2];
     };
     const click = async sel => page.mouse.click(...await point(sel));
-    const card = id => '#cards [data-id="' + id + '"]';
+    const card = id => '#cards [data-id="' + id + '"], #figure .look-row [data-id="' + id + '"]';   // picture answers stand in the picture's place
     await page.goto(url);
     for (const ch of await page.evaluate(() => Object.keys(BodyChapters))) {
       await page.goto(url + '?ch=' + ch);

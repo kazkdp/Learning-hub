@@ -49,6 +49,15 @@ Lesson 1 (`big`) is the model: its scene in `scenes.js`, its questions in `ch-ou
 - **Questions:** `goes: [{ id, with, ask, clue, do, then }]` in a `tap` puzzle writes one out in the plan's words. `another: [ … ]` on the stage holds its goes for another day: reviews, warm-ups of an earlier stage and the daily round then use only those.
 - **Sounds:** `BodySounds.play('bell' | 'drum' | 'clap' | 'water' | 'heartbeat' | 'stamp')`, and `BodySounds.level('water', 0 to 1)` for a tap.
 
+**Added in section 2** (models: `scenes.js` `face`, `name`, `useit`; `scenes-care.js`):
+
+- **More people:** pictures `me`, `kid`, `babe`, `elder`, `chairKid`, `seated`, and `three` (elder, me and baby together). `{ guest }` brings somebody in beside the speaker; `{ does, who, say }` makes one of them move.
+- **Faces that move** (`face.js`, cut by `cut-face.py`): `myFace`, `kidFace`, `babeFace`, `elderFace`. They blink, shut their eyes, open and chew, and the hair can be brushed.
+- **Washing hands** (`wash.js`): tap, pump, soap, foam, towel, a lens with dots, mud and paint, all from one set of numbers. Views `wash…` are the questions' pictures, and the step cards come from there too. Reuse it for `germs`.
+- **Pulls:** `kickBall`, `handsIn`, `down`, `tipGlass`, `bite` (`bite: 1` to `3`), `standUp`. A pull can also be a function. **Moves:** `sit`, `tummy`, `muddy`, kick, clap and jump.
+- **Questions:** a go can have its own `view` and `pic`; a bank question can have `do`, and `look: 'find'` with `names`. Two choices show as two big pictures.
+- **A chapter where the figure wears shorts** goes in `PLAIN` in `game.js`.
+
 ## How it fits the app
 
 - New scenes stay in the scene lists that `theatre.js` plays. The person and the pulls are new beats in it. Questions use the kinds that `game.js` and `games.js` already have wherever they fit (tap, name, jobTap, choose, sort, order, place, label, press).

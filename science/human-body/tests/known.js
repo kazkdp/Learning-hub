@@ -8,3 +8,8 @@ module.exports = (page) => page.evaluate(() => {
   Kit.speak = (line, o) => { lines.push(String(line)); o?.onend?.(); };
   Kit.speakThen = async (line) => { lines.push(String(line)); };
 });
+// Every lesson of a chapter is open, whatever the child has finished (widened in the test browser only).
+module.exports.open = (page) => page.route('**/game.js?*', async (route) => {
+  const r = await route.fetch();
+  await route.fulfill({ response: r, body: 'BodyRoute.openStages = (all, s, ch) => all[ch].STAGES.length;\n' + await r.text() });
+});
