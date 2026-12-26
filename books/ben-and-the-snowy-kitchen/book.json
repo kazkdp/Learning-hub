@@ -1,0 +1,1935 @@
+{
+  "id": "ben-and-the-snowy-kitchen",
+  "title": "Ben and the Snowy Kitchen",
+  "band": "y1",
+  "pageCount": 14,
+  "topic": "Mysteries",
+  "cloth": "blue",
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    {
+      "page": 1,
+      "image": "art/p01.webp",
+      "layout": "left",
+      "audio": "audio/p01.mp3",
+      "text": "It was July. The sun was hot. Ben came in to get a drink. Then he stopped.",
+      "words": [
+        {
+          "t": "It",
+          "k": "it",
+          "s": 0,
+          "e": 190
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 190,
+          "e": 390
+        },
+        {
+          "t": "July.",
+          "k": "july",
+          "s": 390,
+          "e": 940
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 1120,
+          "e": 1230
+        },
+        {
+          "t": "sun",
+          "k": "sun",
+          "s": 1230,
+          "e": 1600
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 1600,
+          "e": 1770
+        },
+        {
+          "t": "hot.",
+          "k": "hot",
+          "s": 1770,
+          "e": 2220
+        },
+        {
+          "t": "Ben",
+          "k": "ben",
+          "s": 2520,
+          "e": 2830
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 2830,
+          "e": 3080
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 3080,
+          "e": 3240
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 3240,
+          "e": 3340
+        },
+        {
+          "t": "get",
+          "k": "get",
+          "s": 3340,
+          "e": 3530
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3530,
+          "e": 3590
+        },
+        {
+          "t": "drink.",
+          "k": "drink",
+          "s": 3590,
+          "e": 4050
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 4740,
+          "e": 5040
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 5040,
+          "e": 5200
+        },
+        {
+          "t": "stopped.",
+          "k": "stopped",
+          "s": 5200,
+          "e": 5760
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "image": "art/p02.webp",
+      "layout": "centre",
+      "audio": "audio/p02.mp3",
+      "text": "There was snow on the kitchen floor.",
+      "words": [
+        {
+          "t": "There",
+          "k": "there",
+          "s": 270,
+          "e": 430
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 430,
+          "e": 540
+        },
+        {
+          "t": "snow",
+          "k": "snow",
+          "s": 540,
+          "e": 850
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 850,
+          "e": 960
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 960,
+          "e": 1030
+        },
+        {
+          "t": "kitchen",
+          "k": "kitchen",
+          "s": 1030,
+          "e": 1410
+        },
+        {
+          "t": "floor.",
+          "k": "floor",
+          "s": 1410,
+          "e": 1960
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "image": "art/p03.webp",
+      "layout": "inset",
+      "audio": "audio/p03.mp3",
+      "text": "Snow in July? Ben got his notebook. He was going to look for clues.",
+      "words": [
+        {
+          "t": "Snow",
+          "k": "snow",
+          "s": 580,
+          "e": 910
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 910,
+          "e": 1010
+        },
+        {
+          "t": "July?",
+          "k": "july",
+          "s": 1010,
+          "e": 1520
+        },
+        {
+          "t": "Ben",
+          "k": "ben",
+          "s": 1900,
+          "e": 2120
+        },
+        {
+          "t": "got",
+          "k": "got",
+          "s": 2120,
+          "e": 2260
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 2260,
+          "e": 2420
+        },
+        {
+          "t": "notebook.",
+          "k": "notebook",
+          "s": 2420,
+          "e": 2930
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 3400,
+          "e": 3510
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 3510,
+          "e": 3640
+        },
+        {
+          "t": "going",
+          "k": "going",
+          "s": 3640,
+          "e": 3770
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 3770,
+          "e": 3840
+        },
+        {
+          "t": "look",
+          "k": "look",
+          "s": 3840,
+          "e": 4010
+        },
+        {
+          "t": "for",
+          "k": "for",
+          "s": 4010,
+          "e": 4110
+        },
+        {
+          "t": "clues.",
+          "k": "clues",
+          "s": 4110,
+          "e": 4660
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "image": "art/p04.webp",
+      "layout": "right",
+      "audio": "audio/p04.mp3",
+      "text": "Was it flour? Ben put one finger in it. It was cold! Flour is not cold. It was real snow.",
+      "words": [
+        {
+          "t": "Was",
+          "k": "was",
+          "s": 640,
+          "e": 790
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 790,
+          "e": 910
+        },
+        {
+          "t": "flour?",
+          "k": "flour",
+          "s": 910,
+          "e": 1460
+        },
+        {
+          "t": "Ben",
+          "k": "ben",
+          "s": 1900,
+          "e": 2150
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 2150,
+          "e": 2300
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 2300,
+          "e": 2510
+        },
+        {
+          "t": "finger",
+          "k": "finger",
+          "s": 2510,
+          "e": 2840
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 2840,
+          "e": 2950
+        },
+        {
+          "t": "it.",
+          "k": "it",
+          "s": 2950,
+          "e": 3220
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 3780,
+          "e": 3920
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 3920,
+          "e": 4060
+        },
+        {
+          "t": "cold!",
+          "k": "cold",
+          "s": 4060,
+          "e": 4700
+        },
+        {
+          "t": "Flour",
+          "k": "flour",
+          "s": 5230,
+          "e": 5640
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 5640,
+          "e": 5750
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 5750,
+          "e": 5930
+        },
+        {
+          "t": "cold.",
+          "k": "cold",
+          "s": 5930,
+          "e": 6370
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 6720,
+          "e": 6840
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 6840,
+          "e": 7010
+        },
+        {
+          "t": "real",
+          "k": "real",
+          "s": 7010,
+          "e": 7270
+        },
+        {
+          "t": "snow.",
+          "k": "snow",
+          "s": 7270,
+          "e": 7870
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "image": "art/p05.webp",
+      "layout": "left",
+      "audio": "audio/p05.mp3",
+      "text": "Was it Dot the dog? Dot was licking the floor. She liked the snow. But a dog can't make snow.",
+      "words": [
+        {
+          "t": "Was",
+          "k": "was",
+          "s": 190,
+          "e": 350
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 350,
+          "e": 440
+        },
+        {
+          "t": "Dot",
+          "k": "dot",
+          "s": 440,
+          "e": 670
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 670,
+          "e": 820
+        },
+        {
+          "t": "dog?",
+          "k": "dog",
+          "s": 820,
+          "e": 1160
+        },
+        {
+          "t": "Dot",
+          "k": "dot",
+          "s": 1970,
+          "e": 2360
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2360,
+          "e": 2500
+        },
+        {
+          "t": "licking",
+          "k": "licking",
+          "s": 2500,
+          "e": 2800
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2800,
+          "e": 2870
+        },
+        {
+          "t": "floor.",
+          "k": "floor",
+          "s": 2870,
+          "e": 3410
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 3670,
+          "e": 3870
+        },
+        {
+          "t": "liked",
+          "k": "liked",
+          "s": 3870,
+          "e": 4190
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4190,
+          "e": 4270
+        },
+        {
+          "t": "snow.",
+          "k": "snow",
+          "s": 4270,
+          "e": 4800
+        },
+        {
+          "t": "But",
+          "k": "but",
+          "s": 5520,
+          "e": 5690
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 5690,
+          "e": 5750
+        },
+        {
+          "t": "dog",
+          "k": "dog",
+          "s": 5750,
+          "e": 6070
+        },
+        {
+          "t": "can't",
+          "k": "can't",
+          "s": 6070,
+          "e": 6420
+        },
+        {
+          "t": "make",
+          "k": "make",
+          "s": 6420,
+          "e": 6680
+        },
+        {
+          "t": "snow.",
+          "k": "snow",
+          "s": 6680,
+          "e": 7210
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "image": "art/p06.webp",
+      "layout": "inset-right",
+      "audio": "audio/p06.mp3",
+      "text": "Ben found a clue. There was a little carrot under the chair. Nobody had bitten it.",
+      "words": [
+        {
+          "t": "Ben",
+          "k": "ben",
+          "s": 500,
+          "e": 830
+        },
+        {
+          "t": "found",
+          "k": "found",
+          "s": 830,
+          "e": 1180
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1180,
+          "e": 1230
+        },
+        {
+          "t": "clue.",
+          "k": "clue",
+          "s": 1230,
+          "e": 1700
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "s": 2370,
+          "e": 2510
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2510,
+          "e": 2640
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 2640,
+          "e": 2690
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 2690,
+          "e": 2970
+        },
+        {
+          "t": "carrot",
+          "k": "carrot",
+          "s": 2970,
+          "e": 3390
+        },
+        {
+          "t": "under",
+          "k": "under",
+          "s": 3390,
+          "e": 3590
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3590,
+          "e": 3680
+        },
+        {
+          "t": "chair.",
+          "k": "chair",
+          "s": 3680,
+          "e": 4090
+        },
+        {
+          "t": "Nobody",
+          "k": "nobody",
+          "s": 4470,
+          "e": 4900
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 4900,
+          "e": 5030
+        },
+        {
+          "t": "bitten",
+          "k": "bitten",
+          "s": 5030,
+          "e": 5370
+        },
+        {
+          "t": "it.",
+          "k": "it",
+          "s": 5370,
+          "e": 5680
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "image": "art/p07.webp",
+      "layout": "right",
+      "audio": "audio/p07.mp3",
+      "text": "Ben found another clue. There were two black buttons on the floor. Ben looked down at his shirt. All his buttons were on.",
+      "words": [
+        {
+          "t": "Ben",
+          "k": "ben",
+          "s": 340,
+          "e": 630
+        },
+        {
+          "t": "found",
+          "k": "found",
+          "s": 630,
+          "e": 900
+        },
+        {
+          "t": "another",
+          "k": "another",
+          "s": 900,
+          "e": 1220
+        },
+        {
+          "t": "clue.",
+          "k": "clue",
+          "s": 1220,
+          "e": 1550
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "s": 2200,
+          "e": 2330
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 2330,
+          "e": 2420
+        },
+        {
+          "t": "two",
+          "k": "two",
+          "s": 2420,
+          "e": 2780
+        },
+        {
+          "t": "black",
+          "k": "black",
+          "s": 2780,
+          "e": 3120
+        },
+        {
+          "t": "buttons",
+          "k": "buttons",
+          "s": 3120,
+          "e": 3590
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 3590,
+          "e": 3700
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3700,
+          "e": 3770
+        },
+        {
+          "t": "floor.",
+          "k": "floor",
+          "s": 3770,
+          "e": 4220
+        },
+        {
+          "t": "Ben",
+          "k": "ben",
+          "s": 5130,
+          "e": 5350
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 5350,
+          "e": 5560
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 5560,
+          "e": 5810
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 5810,
+          "e": 5920
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 5920,
+          "e": 6020
+        },
+        {
+          "t": "shirt.",
+          "k": "shirt",
+          "s": 6020,
+          "e": 6510
+        },
+        {
+          "t": "All",
+          "k": "all",
+          "s": 6720,
+          "e": 6930
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 6930,
+          "e": 7120
+        },
+        {
+          "t": "buttons",
+          "k": "buttons",
+          "s": 7120,
+          "e": 7580
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 7580,
+          "e": 7740
+        },
+        {
+          "t": "on.",
+          "k": "on",
+          "s": 7740,
+          "e": 7990
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "image": "art/p08.webp",
+      "layout": "inset",
+      "audio": "audio/p08.mp3",
+      "text": "Ben found one more clue. The freezer door was open, just a bit. In it, next to the peas, was a gap. It was round at the bottom, and round at the top.",
+      "words": [
+        {
+          "t": "Ben",
+          "k": "ben",
+          "s": 400,
+          "e": 850
+        },
+        {
+          "t": "found",
+          "k": "found",
+          "s": 850,
+          "e": 1240
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 1240,
+          "e": 1450
+        },
+        {
+          "t": "more",
+          "k": "more",
+          "s": 1450,
+          "e": 1720
+        },
+        {
+          "t": "clue.",
+          "k": "clue",
+          "s": 1720,
+          "e": 2180
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 2650,
+          "e": 2740
+        },
+        {
+          "t": "freezer",
+          "k": "freezer",
+          "s": 2740,
+          "e": 3170
+        },
+        {
+          "t": "door",
+          "k": "door",
+          "s": 3170,
+          "e": 3410
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 3410,
+          "e": 3600
+        },
+        {
+          "t": "open,",
+          "k": "open",
+          "s": 3600,
+          "e": 4030
+        },
+        {
+          "t": "just",
+          "k": "just",
+          "s": 4380,
+          "e": 4670
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 4670,
+          "e": 4730
+        },
+        {
+          "t": "bit.",
+          "k": "bit",
+          "s": 4730,
+          "e": 5150
+        },
+        {
+          "t": "In",
+          "k": "in",
+          "s": 5580,
+          "e": 5760
+        },
+        {
+          "t": "it,",
+          "k": "it",
+          "s": 5760,
+          "e": 6100
+        },
+        {
+          "t": "next",
+          "k": "next",
+          "s": 6100,
+          "e": 6420
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 6420,
+          "e": 6520
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6520,
+          "e": 6610
+        },
+        {
+          "t": "peas,",
+          "k": "peas",
+          "s": 6610,
+          "e": 7280
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 7280,
+          "e": 7430
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 7430,
+          "e": 7490
+        },
+        {
+          "t": "gap.",
+          "k": "gap",
+          "s": 7490,
+          "e": 7880
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 8330,
+          "e": 8490
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 8490,
+          "e": 8690
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 8690,
+          "e": 9110
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 9110,
+          "e": 9210
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9210,
+          "e": 9290
+        },
+        {
+          "t": "bottom,",
+          "k": "bottom",
+          "s": 9290,
+          "e": 9780
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 10290,
+          "e": 10420
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 10420,
+          "e": 10730
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 10730,
+          "e": 10800
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 10800,
+          "e": 10880
+        },
+        {
+          "t": "top.",
+          "k": "top",
+          "s": 10880,
+          "e": 11400
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "image": "art/p09.webp",
+      "layout": "left",
+      "audio": "audio/p09.mp3",
+      "text": "Snow. A carrot. Two buttons. A round gap. Ben looked at his notebook. Now he knew who had been in the freezer. But where was he?",
+      "words": [
+        {
+          "t": "Snow.",
+          "k": "snow",
+          "s": 0,
+          "e": 550
+        },
+        {
+          "t": "A",
+          "k": "a",
+          "s": 1080,
+          "e": 1150
+        },
+        {
+          "t": "carrot.",
+          "k": "carrot",
+          "s": 1150,
+          "e": 1670
+        },
+        {
+          "t": "Two",
+          "k": "two",
+          "s": 2070,
+          "e": 2310
+        },
+        {
+          "t": "buttons.",
+          "k": "buttons",
+          "s": 2310,
+          "e": 2920
+        },
+        {
+          "t": "A",
+          "k": "a",
+          "s": 3250,
+          "e": 3350
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 3350,
+          "e": 3780
+        },
+        {
+          "t": "gap.",
+          "k": "gap",
+          "s": 3780,
+          "e": 4160
+        },
+        {
+          "t": "Ben",
+          "k": "ben",
+          "s": 5160,
+          "e": 5480
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 5480,
+          "e": 5740
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 5740,
+          "e": 5830
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 5830,
+          "e": 5960
+        },
+        {
+          "t": "notebook.",
+          "k": "notebook",
+          "s": 5960,
+          "e": 6460
+        },
+        {
+          "t": "Now",
+          "k": "now",
+          "s": 7730,
+          "e": 7950
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 7950,
+          "e": 8100
+        },
+        {
+          "t": "knew",
+          "k": "knew",
+          "s": 8100,
+          "e": 8410
+        },
+        {
+          "t": "who",
+          "k": "who",
+          "s": 8410,
+          "e": 8530
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 8530,
+          "e": 8670
+        },
+        {
+          "t": "been",
+          "k": "been",
+          "s": 8670,
+          "e": 8870
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 8870,
+          "e": 8950
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8950,
+          "e": 9010
+        },
+        {
+          "t": "freezer.",
+          "k": "freezer",
+          "s": 9010,
+          "e": 9540
+        },
+        {
+          "t": "But",
+          "k": "but",
+          "s": 11110,
+          "e": 11240
+        },
+        {
+          "t": "where",
+          "k": "where",
+          "s": 11240,
+          "e": 11500
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 11500,
+          "e": 11730
+        },
+        {
+          "t": "he?",
+          "k": "he",
+          "s": 11730,
+          "e": 11970
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "image": "art/p10.webp",
+      "layout": "right",
+      "audio": "audio/p10.mp3",
+      "text": "Drip, drip, drip. Small wet drips went out of the back door. Ben went after them.",
+      "words": [
+        {
+          "t": "Drip,",
+          "k": "drip",
+          "s": 280,
+          "e": 760
+        },
+        {
+          "t": "drip,",
+          "k": "drip",
+          "s": 760,
+          "e": 1280
+        },
+        {
+          "t": "drip.",
+          "k": "drip",
+          "s": 1280,
+          "e": 1680
+        },
+        {
+          "t": "Small",
+          "k": "small",
+          "s": 2110,
+          "e": 2520
+        },
+        {
+          "t": "wet",
+          "k": "wet",
+          "s": 2520,
+          "e": 2740
+        },
+        {
+          "t": "drips",
+          "k": "drips",
+          "s": 2740,
+          "e": 3130
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 3130,
+          "e": 3320
+        },
+        {
+          "t": "out",
+          "k": "out",
+          "s": 3320,
+          "e": 3530
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 3530,
+          "e": 3610
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3610,
+          "e": 3700
+        },
+        {
+          "t": "back",
+          "k": "back",
+          "s": 3700,
+          "e": 3980
+        },
+        {
+          "t": "door.",
+          "k": "door",
+          "s": 3980,
+          "e": 4390
+        },
+        {
+          "t": "Ben",
+          "k": "ben",
+          "s": 4650,
+          "e": 4890
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 4890,
+          "e": 5100
+        },
+        {
+          "t": "after",
+          "k": "after",
+          "s": 5100,
+          "e": 5400
+        },
+        {
+          "t": "them.",
+          "k": "them",
+          "s": 5400,
+          "e": 5760
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "image": "art/p11.webp",
+      "layout": "inset-right",
+      "audio": "audio/p11.mp3",
+      "text": "Under the big tree sat Tom. Next to him sat a very small snowman.\n\"I made him in January,\" said Tom. \"He has never seen the summer.\"",
+      "words": [
+        {
+          "t": "Under",
+          "k": "under",
+          "s": 700,
+          "e": 940
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 940,
+          "e": 1040
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 1040,
+          "e": 1290
+        },
+        {
+          "t": "tree",
+          "k": "tree",
+          "s": 1290,
+          "e": 1640
+        },
+        {
+          "t": "sat",
+          "k": "sat",
+          "s": 1640,
+          "e": 1950
+        },
+        {
+          "t": "Tom.",
+          "k": "tom",
+          "s": 1950,
+          "e": 2410
+        },
+        {
+          "t": "Next",
+          "k": "next",
+          "s": 2640,
+          "e": 2870
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 2870,
+          "e": 2960
+        },
+        {
+          "t": "him",
+          "k": "him",
+          "s": 2960,
+          "e": 3120
+        },
+        {
+          "t": "sat",
+          "k": "sat",
+          "s": 3120,
+          "e": 3350
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3350,
+          "e": 3390
+        },
+        {
+          "t": "very",
+          "k": "very",
+          "s": 3390,
+          "e": 3690
+        },
+        {
+          "t": "small",
+          "k": "small",
+          "s": 3690,
+          "e": 3990
+        },
+        {
+          "t": "snowman.",
+          "k": "snowman",
+          "s": 3990,
+          "e": 4630
+        },
+        {
+          "t": "\"I",
+          "k": "i",
+          "br": true,
+          "s": 5430,
+          "e": 5550
+        },
+        {
+          "t": "made",
+          "k": "made",
+          "s": 5550,
+          "e": 5780
+        },
+        {
+          "t": "him",
+          "k": "him",
+          "s": 5780,
+          "e": 5890
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 5890,
+          "e": 6010
+        },
+        {
+          "t": "January,\"",
+          "k": "january",
+          "s": 6010,
+          "e": 6480
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 6480,
+          "e": 6710
+        },
+        {
+          "t": "Tom.",
+          "k": "tom",
+          "s": 6710,
+          "e": 7030
+        },
+        {
+          "t": "\"He",
+          "k": "he",
+          "s": 7380,
+          "e": 7490
+        },
+        {
+          "t": "has",
+          "k": "has",
+          "s": 7490,
+          "e": 7620
+        },
+        {
+          "t": "never",
+          "k": "never",
+          "s": 7620,
+          "e": 7850
+        },
+        {
+          "t": "seen",
+          "k": "seen",
+          "s": 7850,
+          "e": 8130
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8130,
+          "e": 8190
+        },
+        {
+          "t": "summer.\"",
+          "k": "summer",
+          "s": 8190,
+          "e": 8720
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "image": "art/p12.webp",
+      "layout": "left",
+      "audio": "audio/p12.mp3",
+      "text": "So they showed him the summer. They showed him a bee. They showed him the roses and the paddling pool. He got a bit smaller.",
+      "words": [
+        {
+          "t": "So",
+          "k": "so",
+          "s": 220,
+          "e": 390
+        },
+        {
+          "t": "they",
+          "k": "they",
+          "s": 390,
+          "e": 510
+        },
+        {
+          "t": "showed",
+          "k": "showed",
+          "s": 510,
+          "e": 850
+        },
+        {
+          "t": "him",
+          "k": "him",
+          "s": 850,
+          "e": 960
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 960,
+          "e": 1050
+        },
+        {
+          "t": "summer.",
+          "k": "summer",
+          "s": 1050,
+          "e": 1480
+        },
+        {
+          "t": "They",
+          "k": "they",
+          "s": 1480,
+          "e": 1600
+        },
+        {
+          "t": "showed",
+          "k": "showed",
+          "s": 1600,
+          "e": 1850
+        },
+        {
+          "t": "him",
+          "k": "him",
+          "s": 1850,
+          "e": 1960
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1960,
+          "e": 2020
+        },
+        {
+          "t": "bee.",
+          "k": "bee",
+          "s": 2020,
+          "e": 2400
+        },
+        {
+          "t": "They",
+          "k": "they",
+          "s": 2400,
+          "e": 2530
+        },
+        {
+          "t": "showed",
+          "k": "showed",
+          "s": 2530,
+          "e": 2790
+        },
+        {
+          "t": "him",
+          "k": "him",
+          "s": 2790,
+          "e": 2890
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2890,
+          "e": 3010
+        },
+        {
+          "t": "roses",
+          "k": "roses",
+          "s": 3010,
+          "e": 3520
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 3520,
+          "e": 3610
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3610,
+          "e": 3670
+        },
+        {
+          "t": "paddling",
+          "k": "paddling",
+          "s": 3670,
+          "e": 4100
+        },
+        {
+          "t": "pool.",
+          "k": "pool",
+          "s": 4100,
+          "e": 4340
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 4340,
+          "e": 4440
+        },
+        {
+          "t": "got",
+          "k": "got",
+          "s": 4440,
+          "e": 4600
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 4600,
+          "e": 4640
+        },
+        {
+          "t": "bit",
+          "k": "bit",
+          "s": 4640,
+          "e": 4790
+        },
+        {
+          "t": "smaller.",
+          "k": "smaller",
+          "s": 4790,
+          "e": 5290
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "image": "art/p13.webp",
+      "layout": "right",
+      "audio": "audio/p13.mp3",
+      "text": "\"He is dripping!\" said Ben. \"Quick!\"\nThey ran all the way back. Ben put on the carrot. Tom put on the buttons. In he went. Click!",
+      "words": [
+        {
+          "t": "\"He",
+          "k": "he",
+          "s": 400,
+          "e": 550
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 550,
+          "e": 690
+        },
+        {
+          "t": "dripping!\"",
+          "k": "dripping",
+          "s": 690,
+          "e": 1270
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 1430,
+          "e": 1690
+        },
+        {
+          "t": "Ben.",
+          "k": "ben",
+          "s": 1690,
+          "e": 2020
+        },
+        {
+          "t": "\"Quick!\"",
+          "k": "quick",
+          "s": 2210,
+          "e": 2580
+        },
+        {
+          "t": "They",
+          "k": "they",
+          "br": true,
+          "s": 3260,
+          "e": 3400
+        },
+        {
+          "t": "ran",
+          "k": "ran",
+          "s": 3400,
+          "e": 3690
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 3690,
+          "e": 3840
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3840,
+          "e": 3920
+        },
+        {
+          "t": "way",
+          "k": "way",
+          "s": 3920,
+          "e": 4080
+        },
+        {
+          "t": "back.",
+          "k": "back",
+          "s": 4080,
+          "e": 4480
+        },
+        {
+          "t": "Ben",
+          "k": "ben",
+          "s": 4820,
+          "e": 5060
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 5060,
+          "e": 5250
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 5250,
+          "e": 5340
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5340,
+          "e": 5430
+        },
+        {
+          "t": "carrot.",
+          "k": "carrot",
+          "s": 5430,
+          "e": 5940
+        },
+        {
+          "t": "Tom",
+          "k": "tom",
+          "s": 6130,
+          "e": 6420
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 6420,
+          "e": 6600
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 6600,
+          "e": 6680
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6680,
+          "e": 6750
+        },
+        {
+          "t": "buttons.",
+          "k": "buttons",
+          "s": 6750,
+          "e": 7310
+        },
+        {
+          "t": "In",
+          "k": "in",
+          "s": 7490,
+          "e": 7690
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 7690,
+          "e": 7830
+        },
+        {
+          "t": "went.",
+          "k": "went",
+          "s": 7830,
+          "e": 8230
+        },
+        {
+          "t": "Click!",
+          "k": "click",
+          "s": 8750,
+          "e": 9360
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "image": "art/p14.webp",
+      "layout": "inset",
+      "audio": "audio/p14.mp3",
+      "text": "After tea, Gran went to get the ice cream.\n\"Hello,\" said Gran. \"Who are you?\"\nThere he sat, next to the peas. He had a daisy in his hat.",
+      "words": [
+        {
+          "t": "After",
+          "k": "after",
+          "s": 450,
+          "e": 680
+        },
+        {
+          "t": "tea,",
+          "k": "tea",
+          "s": 680,
+          "e": 1150
+        },
+        {
+          "t": "Gran",
+          "k": "gran",
+          "s": 1460,
+          "e": 1840
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 1840,
+          "e": 2030
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 2030,
+          "e": 2110
+        },
+        {
+          "t": "get",
+          "k": "get",
+          "s": 2110,
+          "e": 2280
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2280,
+          "e": 2390
+        },
+        {
+          "t": "ice",
+          "k": "ice",
+          "s": 2390,
+          "e": 2590
+        },
+        {
+          "t": "cream.",
+          "k": "cream",
+          "s": 2590,
+          "e": 2970
+        },
+        {
+          "t": "\"Hello,\"",
+          "k": "hello",
+          "br": true,
+          "s": 3770,
+          "e": 4160
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 4520,
+          "e": 4720
+        },
+        {
+          "t": "Gran.",
+          "k": "gran",
+          "s": 4720,
+          "e": 5100
+        },
+        {
+          "t": "\"Who",
+          "k": "who",
+          "s": 5330,
+          "e": 5490
+        },
+        {
+          "t": "are",
+          "k": "are",
+          "s": 5490,
+          "e": 5580
+        },
+        {
+          "t": "you?\"",
+          "k": "you",
+          "s": 5580,
+          "e": 6040
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "br": true,
+          "s": 6770,
+          "e": 6950
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 6950,
+          "e": 7120
+        },
+        {
+          "t": "sat,",
+          "k": "sat",
+          "s": 7120,
+          "e": 7630
+        },
+        {
+          "t": "next",
+          "k": "next",
+          "s": 7860,
+          "e": 8140
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 8140,
+          "e": 8240
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8240,
+          "e": 8340
+        },
+        {
+          "t": "peas.",
+          "k": "peas",
+          "s": 8340,
+          "e": 8910
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 9310,
+          "e": 9420
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 9420,
+          "e": 9610
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 9610,
+          "e": 9700
+        },
+        {
+          "t": "daisy",
+          "k": "daisy",
+          "s": 9700,
+          "e": 10200
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 10200,
+          "e": 10290
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 10290,
+          "e": 10470
+        },
+        {
+          "t": "hat.",
+          "k": "hat",
+          "s": 10470,
+          "e": 10920
+        }
+      ]
+    }
+  ]
+}

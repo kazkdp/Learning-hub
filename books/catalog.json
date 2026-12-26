@@ -246,6 +246,20 @@
       "endPage": 6,
       "cover": "books/wobbleton/cover.webp",
       "book": "books/wobbleton/book.json"
+    },
+    {
+      "id": "ben-and-the-snowy-kitchen",
+      "title": "Ben and the Snowy Kitchen",
+      "band": "y1",
+      "pageCount": 14,
+      "topic": "Mysteries",
+      "cloth": "blue",
+      "ground": "#2B5387",
+      "ink": "#FFF0BE",
+      "endPage": 12,
+      "series": "Ben",
+      "cover": "books/ben-and-the-snowy-kitchen/cover.webp",
+      "book": "books/ben-and-the-snowy-kitchen/book.json"
     }
   ]
 }

@@ -6,6 +6,26 @@
   "series": "Ben",
   "cloth": "blue",
   "coverPage": 2,
+  "cover": {
+    "page": 3,
+    "ground": "#2B5387",
+    "ink": "#FFF0BE",
+    "title": [
+      "Ben and the",
+      "Snowy Kitchen"
+    ],
+    "letters": "classic",
+    "zoom": 1.68,
+    "x": 0.49,
+    "y": 0.42,
+    "holes": [
+      [
+        0.55,
+        0.48
+      ]
+    ]
+  },
+  "endPage": 12,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "It was July. The sun was hot. Ben came in to get a drink. Then he stopped.",
