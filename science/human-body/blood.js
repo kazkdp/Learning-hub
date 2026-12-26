@@ -55,7 +55,7 @@
 
   /* ---------- 1. my blood goes round ---------- */
   const LX = 770, LY = 380, W1 = line([HEART, [240, 262], [212, 250]]), W2 = line([[212, 250], [256, 268], [257, 340], [256, 405]]), W3 = line([[256, 405], [257, 468], [278, 500], [288, 563], [290, 618], [284, 719], [283, 781], [290, 836]]), way = (v) => (v <= 1 ? W1(v) : v <= 2 ? W2(v - 1) : W3(v - 2));
-  const pump = async (K, g, n, ms) => { for (let i = 0; i < n; i++) { sound('heartbeat', 0.4); if (!await K.to({ press: 1 }, 130) || !await K.to({ press: 0 }, ms || 330)) return false; } return true; };
+  const pump = async (K, g, n, ms) => { for (let i = 0; i < n; i++) { sound('heartbeat', 0.55); if (!await K.to({ press: 1 }, 130) || !await K.to({ press: 0 }, ms || 330)) return false; } return true; };
   const thread = (e, p) => { const d = Math.hypot(LX - p[0], LY - p[1]); e.thread.innerHTML = '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="26" fill="none" stroke="#7A6A52" stroke-width="4"/><path d="M' + (p[0] + 28 * (LX - p[0]) / d).toFixed(1) + ' ' + (p[1] + 28 * (LY - p[1]) / d).toFixed(1) + 'L' + (LX - (R + 14) * (LX - p[0]) / d).toFixed(1) + ' ' + (LY - (R + 14) * (LY - p[1]) / d).toFixed(1) + '" stroke="#7A6A52" stroke-width="4" stroke-dasharray="4 11" stroke-linecap="round"/>'; };
   const base = (K, o) => { K.base = Object.assign({}, K.base, o); };
   const PRESS = (g, set, after) => ({ from: 0, to: 1, goal: 0.6, at: (v) => [HEART[0], HEART[1] - 60 + 56 * v], hang: [-1.2, -0.6], set: (v) => Object.assign({ press: v }, set ? set(v) : {}), after });
@@ -68,7 +68,7 @@
       put(e.blob, p[0], p[1]); thread(e, p); beatHeart(heart, -0.16 * on01(a.press)); see(e.atHeart, near(0)); see(e.atLungs, near(1)); see(e.atGut, near(2)); see(e.atFoot, near(3));
       put(e.atHeart, 0, 0, 1 - 0.12 * on01(a.press)); drawFlow(e, a, v + 0.12 * (a.pushes || 0)); lift(e, on01(a.toes));
     }, { waitOx: () => stay([[{ waito: 1 }, 10]]) }, { point: () => HEART, PULLS: {
-      pump: PRESS(g, (v) => ({ pushes: v }), async (P) => { base(P, { pushes: 3 }); sound('heartbeat', 0.5); if (!await P.to({ press: 0 }, 260)) return false; for (let i = 0; i < 2; i++) { sound('heartbeat', 0.5); if (!await P.to({ press: 1 }, 140) || !await P.to({ press: 0, pushes: i + 2 }, 420)) return false; } return true; }),
+      pump: PRESS(g, (v) => ({ pushes: v }), async (P) => { base(P, { pushes: 3 }); sound('heartbeat', 0.65); if (!await P.to({ press: 0 }, 260)) return false; for (let i = 0; i < 2; i++) { sound('heartbeat', 0.65); if (!await P.to({ press: 1 }, 140) || !await P.to({ press: 0, pushes: i + 2 }, 420)) return false; } return true; }),
       toLungs: leg(0, [-1.6, -0.5], { ox: 1 }), toGut: leg(1, [-1.6, 0.4], { food: 1 }), toFoot: leg(2, [-1.4, 0.2], { used: 1 }),
     } });
     let t = 0; each(g, (dt) => { if (K.a.quiet) return; t += dt; if (t > 1.1 && !(K.a.press > 0.02)) { t = 0; const h = heart; h.animate([{ scale: 1 }, { scale: 1.09 }, { scale: 1 }], { duration: 330 }); } });
@@ -117,7 +117,7 @@
     }, {}, { point: () => MOUTH, PULLS: {
       lead: { from: 0, to: 3, goal: 2.7, at: tripAt, hang: [-1.5, 0], set: (v) => ({ trip: v }), after: (K) => { base(K, { trip: 3 }); return K.to({ trip: 3 }, 300); } },
       dotsIn: { from: 0, to: 1, goal: 0.8, at: soakAt, hang: [0, -1.3], set: (v) => ({ soak: v }), after: async (K) => { base(K, { trip: 4, soak: 1 }); return await K.to({ soak: 1 }, 700) && K.to({ trip: 4 }, 1100); } },
-      pump: PRESS(g, null, async (K) => { base(K, { trip: 5 }); for (let i = 1; i <= 4; i++) { sound('heartbeat', 0.5); if (!await K.to({ press: 1 }, 130) || !await K.to({ press: 0, trip: 4 + i / 4 }, 480)) return false; } return true; }),
+      pump: PRESS(g, null, async (K) => { base(K, { trip: 5 }); for (let i = 1; i <= 4; i++) { sound('heartbeat', 0.65); if (!await K.to({ press: 1 }, 130) || !await K.to({ press: 0, trip: 4 + i / 4 }, 480)) return false; } return true; }),
       toe: { from: 0, to: 1, goal: 0.7, at: (v) => [LX + 150, LY - 40 - 95 * v], hang: [0.4, -1], set: (v) => ({ toes: v, used: v }), after: async (K) => { base(K, { used: 1 }); return await K.to({ used: 1, toes: 1 }, 300) && wiggle(K, 5); } },
     } });
   }, true);

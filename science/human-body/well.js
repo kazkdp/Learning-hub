@@ -137,7 +137,7 @@
       h += (s - h) * Math.min(1, dt / (s > h ? 0.9 : 1.5));   // the heart comes after, and takes longer to slow down
       if (!still) { phase = (phase + dt * (s < 0.02 ? 0 : 0.62 + 1.05 * s)) % 1; road += dt * s * 420; }
       const was = beat; beat = (beat + dt / lerp(1.08, 0.47, h)) % 1; breath = (breath + dt / lerp(3.6, 1.1, h)) % 1;
-      if (beat < was && (!quiet || beats++ < 9)) sound('heartbeat', 0.3 + 0.35 * h);
+      if (beat < was && (!quiet || beats++ < 9)) sound('heartbeat', 0.45 + 0.35 * h);
       draw(K.a);
     });
     return K;
@@ -220,7 +220,7 @@
     }, { point: () => moonAt(K.a.night || 0), PULLS: { moonIn: night(0, 1, moonAt), nightOn: night(1, 2, moonAt), sunUp: night(2, 3, sunAt) } });
     each(g, (dt) => {
       const deep = slow(K.a.night || 0); t = (t + dt / lerp(2.6, 4.4, deep)) % 1; up = BP.lessMotion() ? 0.5 : (1 - Math.cos(2 * Math.PI * t)) / 2;
-      const was = b; b = (b + dt / lerp(0.85, 1.15, deep)) % 1; if (b < was && K.a.heart > 0.5 && !g.closest('#figure')) sound('heartbeat', 0.28);
+      const was = b; b = (b + dt / lerp(0.85, 1.15, deep)) % 1; if (b < was && K.a.heart > 0.5 && !g.closest('#figure')) sound('heartbeat', 0.4);
       draw(K.a);
     });
     return K;

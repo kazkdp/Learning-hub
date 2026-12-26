@@ -86,7 +86,7 @@
     };
     const K = N(g, draw, { reveal: () => stay([[{ inside: 1 }, 900]]) },
     { point: () => [400, 300], PULLS: { shutRibs: { from: 0, to: 1, goal: 0.8, at: (v) => [600 + 170 * (1 - v), 330], hang: [1.1, 0.2], set: (v) => ({ shut: v }), after: (Q) => { Q.base = { shut: 1 }; return Q.to({ shut: 1 }, 220).then(() => { if (root.BodyFeel) BodyFeel.snap(); return true; }); } } } });
-    each(g, (dt) => { const was = beat; beat = (beat + dt / 1.05) % 1; if (!BP.lessMotion()) air = (air + dt / 3.6) % 1; if (beat < was && !quiet && n++ < 14) M.sound('heartbeat', 0.22); draw(K.a); });   // (set would stop a move that is on its way)
+    each(g, (dt) => { const was = beat; beat = (beat + dt / 1.05) % 1; if (!BP.lessMotion()) air = (air + dt / 3.6) % 1; if (beat < was && !quiet && n++ < 14) M.sound('heartbeat', 0.35); draw(K.a); });   // (set would stop a move that is on its way)
     return K;
   });
   const RB = [-62, 0, 924, 660];

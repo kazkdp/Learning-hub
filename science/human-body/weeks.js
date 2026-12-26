@@ -41,7 +41,7 @@
     each(g, (dt) => {
       const a = K.a, w = a.weeks || 0; if (Math.abs(w - last) > 0.002) moving = 0.9; last = w; moving = Math.max(0, moving - dt); const s = moving > 0 || a.quick ? 1 : 0;
       seen += (s - seen) * Math.min(1, dt * 4); if (run) run.set({ speed: seen < 0.03 ? 0 : seen });
-      const v = on01(w / 8), was = beat; beat = (beat + dt / (seen > 0.3 ? 0.5 : lerp(0.82, 1.25, v))) % 1; if (beat < was && !quiet && seen < 0.3) sound('heartbeat', lerp(0.2, 0.42, v));
+      const v = on01(w / 8), was = beat; beat = (beat + dt / (seen > 0.3 ? 0.5 : lerp(0.82, 1.25, v))) % 1; if (beat < was && !quiet && seen < 0.3) sound('heartbeat', lerp(0.32, 0.55, v));
       put(e.heart, 0, 0, 1 + lerp(0.08, 0.2, v) * (BP.lessMotion() ? 0 : lubdub(beat)));
     });
     return K;
@@ -92,7 +92,7 @@
   add('two-hearts', (g) => {
     const e = named(g), T = [1.3, 0.62]; let t = [0, 0], clock = 0;
     const K = N(g, () => {}, {}, { point: () => [180, 200] });
-    each(g, (dt) => { clock += dt; const on = Math.floor(clock / 4) % 2; [0, 1].forEach((i) => { const was = t[i]; t[i] = (t[i] + dt / T[i]) % 1; if (t[i] < was && i === on && clock < 16) sound('heartbeat', i ? 0.22 : 0.5); e['h' + i].setAttribute('transform', 'scale(' + (1 + (i ? 0.07 : 0.2) * lubdub(t[i])).toFixed(3) + ')'); see(e['r' + i], i === on && clock < 16 ? 1 : 0); }); });
+    each(g, (dt) => { clock += dt; const on = Math.floor(clock / 4) % 2; [0, 1].forEach((i) => { const was = t[i]; t[i] = (t[i] + dt / T[i]) % 1; if (t[i] < was && i === on && clock < 16) sound('heartbeat', i ? 0.35 : 0.65); e['h' + i].setAttribute('transform', 'scale(' + (1 + (i ? 0.07 : 0.2) * lubdub(t[i])).toFixed(3) + ')'); see(e['r' + i], i === on && clock < 16 ? 1 : 0); }); });
     return K;
   });
   A.addView('twoHearts', { box: [0, 0, 720, 380], hits: {}, anchors: {}, draw: () => lit(wrap('two-hearts', {}, [180, 540].map((x, i) => '<g transform="translate(' + x + ' 180)">' + m('r' + i, '<circle r="164" fill="none" stroke="#D9A441" stroke-width="9"/>') + '<circle r="150" fill="#F6EFE0" stroke="#7F9170" stroke-width="12"/>' + m('h' + i, mid('heart', 0, 2, 146)) + '</g>').join(''))) });
