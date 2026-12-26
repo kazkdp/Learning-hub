@@ -248,7 +248,7 @@ async function sceneLesson(id,probe,errors) {
     for (const [i,name] of names.entries()) {
       await put(name,slot(i),i%2 === 0);
       await page.locator(slot(i)+' canvas').waitFor();
-      await wait(460);
+      await wait(800);
     }
   }
   async function run(text,fn) {
@@ -371,7 +371,7 @@ async function sceneLesson(id,probe,errors) {
     await put(n,tag(id),true);
     // The paper piece leaves first, then the animal finishes arriving.
     await page.waitForFunction(el=>!el.isConnected || el.hidden,origin);
-    await wait(490);
+    await wait(800);
   }
   async function placesTurn() {
     await speed(1);
@@ -695,7 +695,7 @@ async function sceneLesson(id,probe,errors) {
     if (await page.evaluate(() => LivingThingsGame.job.turns !== 0)) errors.push('The unmarked turn counted towards the level');
     await wait(950);
     if (!album) return;
-    await put('root',tag('root'),true); await wait(620); await put('seed',tag('seed'));
+    await put('root',tag('root'),true); await wait(820); await put('seed',tag('seed'));
     await page.waitForFunction(() => LivingThingsGame.job.turns === 1);
     await page.reload(); await page.waitForFunction(() => window.LivingThingsGame);
     if (await page.evaluate(() => LivingThingsGame.job.turns !== 1 || !LivingThingsGame.job.seen.includes(1))) errors.push('Practice was lost on reload');
@@ -705,10 +705,22 @@ async function sceneLesson(id,probe,errors) {
     await run(q.id+(q.day?' (Another day)':''),async () => {
       await page.evaluate(([id,key]) => {
         const {board,scene} = LivingThingsGame;
-        board.stop(); scene.stop(); scene.speed = key.endsWith("-read")?1:2.5;
+        board.stop(); scene.stop();
         const row = LivingScene.lessons[id].questions.find(r => r.id === key);
+        scene.speed = row.read ? 1 : 2.5;
         window.sceneRecords = [];
-        scene.question({...row,order:[...row.choices].reverse(),save(){},
+        if(row.read){
+          // Listen at the boundary with the device, without making a recording.
+          const original=Kit.speakThen;
+          const voice=Kit.setting('voice');
+          Kit.setting('voice',true);
+          window.said=[];window.changedScore=false;
+          Kit.speakThen=async text=>{said.push({text,at:performance.now()});};
+          window.restoreVoice=()=>{Kit.speakThen=original;Kit.setting('voice',voice);};
+        }
+        scene.question({...row,order:[...row.choices].reverse(),save(){
+            if(row.read) window.changedScore=true;
+          },
           record(clean,info) { sceneRecords.push({clean,...info}); }},{done(){}});
       },[id,q.id]);
       await page.waitForFunction(line => document.getElementById('line').textContent === line,q.ask.replaceAll('*','')+(q.card?'':q.read||''));
@@ -724,8 +736,19 @@ async function sceneLesson(id,probe,errors) {
         await wait(870);
       }
       if(q.read) {
-        if(flag('calm'))await press('#hear');else await wait(3300);
-        if(await page.evaluate(()=>sceneRecords.length))errors.push('Hearing the word scored the answer');
+        if(!flag('calm'))await wait(3300);
+        const spoken=await page.evaluate(()=>said.slice());
+        if(!flag('calm')){
+          const delay=spoken[1]?.at-spoken[0]?.at;
+          if(spoken[1]?.text!==q.read || delay<3800 || delay>4500)errors.push('Did not hear '+q.read+' at four seconds');
+        } else if(spoken.length!==1)errors.push('The word was spoken before the speaker tap');
+        await press('#hear');
+        const heard=await page.evaluate(()=>{
+          restoreVoice();
+          return {words:said.map(s=>s.text),changed:changedScore||sceneRecords.length};
+        });
+        if(heard.changed)errors.push('Hearing the word affected the answer');
+        if(heard.words.at(-1)!==q.read || heard.words.length!==spoken.length+1)errors.push('Speaker did not read '+q.read+' immediately');
       }
       if(q.kind==='seekTree'){
         await miss(wrong,null,tag(wrong));await press(tag(right));
@@ -813,7 +836,7 @@ async function sceneLesson(id,probe,errors) {
         for (const n of q.single?[right]:q.choices) { await put(n,tag(n),true); await wait(755); }
       } else if (q.kind==='routes') {
         await miss(right,tag('round'));
-        for (const n of q.choices) { await put(n,tag(n===right?'over':'round'),true); await wait(470); }
+        for (const n of q.choices) { await put(n,tag(n===right?'over':'round'),true); await wait(800); }
         await still('7   First steps',scene); await wait(500); await still('8   Round the pond',scene);
       } else if (q.kind==='spin') {
         const cycle = ['seed','leaves','flower','seeds'];
@@ -841,7 +864,7 @@ async function sceneLesson(id,probe,errors) {
         for (const name of route) { await walkTo(name); await wait(720); }
         if (q.day) { await press(pull('soil')); await page.locator('.label-slot').waitFor(); await wait(690); await hang(['root']); }
       } else if (q.kind === 'words' || q.kind === 'soil') {
-        if (q.kind === 'soil') { await press(pull('soil')); await page.locator('.label-slot').waitFor(); await wait(680); }
+        if (q.kind === 'soil') { await press(pull('soil')); await page.locator('.label-slot').waitFor(); await wait(800); }
         await miss(wrong,tag(right));
         await hang(q.single || q.kind === 'soil' ? [right] : [...q.choices].reverse());
       } else if (q.kind === 'fallen' || q.kind === 'build') {
@@ -850,7 +873,7 @@ async function sceneLesson(id,probe,errors) {
         for (const name of one?[right]:q.choices) { await put(name,tag(name),true); await wait(930); }
       } else if (q.kind === 'labels') {
         for (const name of q.choices) await miss(name,tag(name==='seed'?'root':'seed'));
-        for (const name of [...q.choices].reverse()) { await put(name,tag(name),true); await wait(680); }
+        for (const name of [...q.choices].reverse()) { await put(name,tag(name),true); await wait(800); }
       } else if (q.kind === 'planting') {
         for (const name of q.choices.slice(1)) await miss(name,'.bed');
         await put(right,'.bed',true);
