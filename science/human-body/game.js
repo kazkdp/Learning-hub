@@ -102,6 +102,15 @@
      ====================================================================== */
   const R = window.BodyRoute, CHAPTERS = window.BodyChapters || {};
   // The route on the saved record (kit/route.js). A chapter a grown-up has hidden or retired (Parent Report) is left out.
+  // Progress from before the rebuild is brought over first, and he meets the lessons he never had (oldsaves.js).
+  const OLD = window.BodyOldSaves;
+  Object.keys(CHAPTERS).forEach((ch) => {
+    let all = {}; try { all = Kit.rawStore().settings || {}; } catch (e) { return; }
+    const d = R.savedOf(all, ch), now = OLD.bring(d, ch, CHAPTERS[ch].STAGES, R.YEARS);
+    if (!d) return;
+    if (now !== d) { const rec = all[R.keyOf(ch)]; try { Kit.setting(R.keyOf(ch), rec.data ? Object.assign({}, rec, { data: now }) : now); } catch (e) { /* not saved: next time */ } }
+    CHAPTERS[ch].STAGES = OLD.order(CHAPTERS[ch].STAGES, now.metBefore, R.YEARS);
+  });
   const route = R.live(CHAPTERS), settings = route.settings, program = route.program, saveProgram = route.save, isShown = route.shown;
   // One lesson a grown-up can leave out: medicines, smoke, vapes and alcohol. It is the last in its chapter, so no other lesson moves.
   const LEAVE = 'medicines', leftOut = () => (program().leaveOut || []).includes(LEAVE);
@@ -184,9 +193,10 @@
   let STG = [null].concat(STAGES.map((st) => Object.assign({}, st, { full: st.line })));
   const sceneOf = (n) => (!round && STG[n] && SCENES[STG[n].id]) || null;   // the stage's scene (scenes.js), if it has one
   STAGES.forEach((st, i) => { STG[i + 1].line = cardOf(STG[i + 1], i + 1); });
-  const ladder = Ladder.create({ stages: STAGES, rules: { warmups: 0 }, words: CH.words, storage: route.storage(chId), keep: {
-    save: () => ({ ...practice.save(), met: Object.keys(MET) }),
-    load: (d) => { practice.load(d); (d && Array.isArray(d.met) ? d.met : []).forEach((k) => { MET[k] = 1; }); },
+  let metBefore = [], ladder = null;   // (metBefore: finished before the rebuild, oldsaves.js; skipped: still to come, for the Parent Report)
+  ladder = Ladder.create({ stages: STAGES, rules: { warmups: 0 }, words: CH.words, storage: route.storage(chId), keep: {
+    save: () => ({ ...practice.save(), met: Object.keys(MET), rebuilt: 1, metBefore, skipped: metBefore.length ? ALL.slice(ladder ? ladder.stage : 0).map((s) => s.id) : [] }),
+    load: (d) => { practice.load(d); metBefore = (d && d.metBefore) || []; (d && Array.isArray(d.met) ? d.met : []).forEach((k) => { MET[k] = 1; }); },
   } });
   const S = {
     plan: null, item: null, missed: false, misses: 0, solved: false, paused: true, started: false,
@@ -266,10 +276,12 @@
      other chapter's, so the same question makers are used; the answer is kept in that chapter's own record. */
   const QUICK = ['tap', 'name', 'job', 'jobTap', 'choose', 'side'];
   const quickMix = (st) => st.steps.map((sp) => sp.mix.filter((m) => QUICK.indexOf(m.k) >= 0)).filter((m) => m.length).pop() || null;
+  // Only lessons he has been shown: one that was put in, or made new, is taught before it is asked about.
+  const wasShown = (st) => { const ch = Object.keys(CHAPTERS).find((c) => CHAPTERS[c].STAGES.includes(st)), d = ch && R.savedOf(settings(), ch); return !!d && (d.seen || []).includes(st.id); };
   const OWN = { CH, STG };
   let round = null;   // { list, i, body } while it runs
   function startRound() {
-    const list = route.remember(chId, quickMix);
+    const list = route.remember(chId, (st) => quickMix(st) && wasShown(st));
     if (!list.length) return;
     round = { list, i: 0 };
     document.body.classList.add('is-remember');
@@ -1657,7 +1669,7 @@
   });
   $('gpReset').addEventListener('click', () => {
     if (!$('gpReset').classList.contains('armed')) return;
-    practice.load(); Object.keys(MET).forEach(k => delete MET[k]);
+    practice.load(); metBefore = []; Object.keys(MET).forEach(k => delete MET[k]);
   });
   $('sceneBtn').addEventListener('click', replayScene);
   if (window.Kit && Kit.loadVoicePack) Kit.loadVoicePack('human-body/audio');   // Ollie's recordings (VOICE.md); the device's voice says a line that has none yet
