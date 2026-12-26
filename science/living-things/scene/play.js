@@ -5,7 +5,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
   const pic = canvas.parentElement;
   /* ---------- things to pick up ---------- */
   let things = [];
-  const small = () => innerWidth <= 760, tagSize = () => small() ? { w: 104, h: 50 } : { w: 132, h: 58 };
+  const small = () => innerWidth <= 760, tagSize = () => S.nameTag || (small() ? { w: 104, h: 50 } : { w: 132, h: 58 });
   function thing(name, w, h, inner, o) {
     const home = document.createElement('div'), el = document.createElement('button');
     home.className = 'scene-home' + (o.tag ? ' is-tag' : ''); home.style.cssText = `--w:${w}px;--h:${h}px`; tray.append(home);

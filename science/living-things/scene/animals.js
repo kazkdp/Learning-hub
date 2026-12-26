@@ -18,6 +18,17 @@ LivingScene.animals = (() => {
   // Extra cut-outs are loaded per Year 1 scene. Positions are in the
   // same local frame as the older animals, with the joint under the body.
   const rigs={
+    // [paper, joint at hatch, joint on land, pivot, movement, growth interval].
+    // The head (including the eye and mouth) stays on top throughout.
+    brown:[
+      ['brown-back',[10,-49,0],[-30,-47,97],.28,.27,'farKnee',2,3.57],
+      ['brown-front',[42,-52,0],[54,-69,64],.29,.13,'farArm',3,3.96],
+      ['brown-tail',[8,-48,130],[-48,-53,0],.9,.52,'swim',3.31,5],
+      ['brown-body',[25,-56,0],[-12,-64,142],.5,.5,'trunk',2,4.75],
+      ['brown-head',[37,-58,98],[41,-92,108],.5,.5,'head',2,5],
+      ['brown-back',[11,-51,0],[-48,-51,108],.28,.27,'knee',2,3.57],
+      ['brown-front',[40,-52,0],[28,-64,65],.29,.13,'arm',3,3.96]
+    ],
     goldfish:[
       ['tailFin',-31,-44,77,.91,.5,'tail'],
       ['backFin',27,-65,65,.5,.84,'fin'],
@@ -29,8 +40,24 @@ LivingScene.animals = (() => {
     trout:[['trout',0,-40,200]],fish:[['fish',0,-40,200]]
   };
   function articulated(ctx,draw,a,t){
+    const ease=(a,b,x)=>{
+      const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k);
+    };
+    for(const row of rigs[a.name]){
+      if(!Array.isArray(row[1]))continue;
+      const [id,start,end,ax,ay,joint,lo,hi]=row,age=a.age??5;
+      const body=ease(2,4.8,age),grown=ease(lo,hi,age),push=a.stretch||0,fold=a.fold||0;
+      const width=start[2]+(end[2]-start[2])*grown;
+      if(width<.01)continue;
+      const x=start[0]+(end[0]-start[0])*body,y=start[1]+(end[1]-start[1])*body;
+      const wave=Math.sin(t*6)*.23+a.wiggle*.24;
+      const angles={farKnee:.96*(1-body)+push*1.56,farArm:-.3-.39*a.hop,
+        swim:wave,trunk:-push*.13,head:-.14*body-.16*push+.014*Math.sin(t*2),
+        knee:.21*(1-body)+push*1.83,arm:.21*(1-body)-.65*a.hop};
+      draw(id,x,y+10*fold,width,{ax,ay,rot:angles[joint],sy:1-.14*fold});
+    }
     for(const [id,x,y,b,ax=.5,ay=.5,part] of rigs[a.name]){
-      if(part && a.missing===part)continue;
+      if(Array.isArray(x)||part && a.missing===part)continue;
       const pose={ax,ay};
       const fin=Math.sin(t*4.5)+2*a.wiggle;
       if(part==='tail'){
