@@ -189,25 +189,25 @@ LivingScene.lessons.reptiles=(()=>{
     await api.w.tween(.88,k=>move=Math.sin(k*Math.PI));
   }
   async function sunny(api,q,result){
-    const tort=q.step===3,a=A.animal(tort?'tortoise':lizard,-191,14,.95);
+    const tort=q.step===3,a=A.animal(tort?'tortoise':lizard,-191,-4,.95);
     const rows=F.row(q.order,110,566);
     const sun=rows.find(r=>r[0]==='sun')[1];
     const s=start(api,[a],{clearSky:true,cloud:1.5});
     s.place=(g,d,t)=>{
       sunshine(d,sun,-138,t);bank(d);
       for(const [name,x,y,b] of rows){
-        if(name==='bush'||name==='shade')d('bush',x,y-53,b*.97);
-        if(name==='wall')d('cool-wall',x,y-55,b,{sy:2.8});
+        if(name==='bush'||name==='shade')d('bush',x,y-47,b*.91);
+        if(name==='wall')d('cool-wall',x,y-49,b,{sy:2.55});
         if(tort)d('grass',x,y+49,78,{ay:1});
         else d('stone',x,y,158);
-        if(name!=='sun')d('cool-shade',x,y,b*1.14,{sy:tort?.66:.51});
+        if(name!=='sun')d('cool-shade',x,y,b*1.14,{sy:tort?.59:.49,a:.75});
       }
     };
     await F.touch(api,q,result,rows);
     const from=a.x;
     a.distance=(sun-from)/a.size;
     await api.w.tween(1.5,k=>{
-      a.x=api.w.mix(from,sun,k);a.y=api.w.mix(14,tort?148:69,k);
+      a.x=api.w.mix(from,sun,k);a.y=api.w.mix(-4,tort?148:69,k);
       a.stride=a.distance*k;a.running=Math.sin(Math.PI*k);
     });
     a.stride=a.distance=0;
@@ -228,23 +228,28 @@ LivingScene.lessons.reptiles=(()=>{
   async function fast(api,q,result){
     const rows=F.row(q.order,51,585);
     const cast=rows.map((row,i)=>{
-      row[2]=-10+i*83;row[4]=75;
-      const a=A.animal(lizard,row[1],row[2]+20,.78);
+      // Leave the sunny course clear for the run, whichever way the choices shuffle.
+      row[2]=row[0]==='sun'?0:107;row[4]=107;
+      const a=A.animal(lizard,row[1],row[2]+20,.8);
       if(i===2)a.face=-1;
       return a;
     });
-    const runner=cast[q.order.indexOf('sun')];
-    const s=start(api,cast,{clearSky:true,cloud:1.5});
+    const runner=cast[q.order.indexOf('sun')],sun=runner.x;
+    const s=start(api,cast);
     s.place=(g,d,t)=>{
-      sunshine(d,runner.x,-137,t);bank(d);
+      sunshine(d,sun,-137,t);bank(d);
+      d('stone',sun,39,185,{sy:.53});
       for(const [name,x,y] of rows){
-        if(name==='stone')d('bush',x,y,186);
-        if(name!=='sun')d('cool-shade',x,y,221,{sy:.49});
-        if(name==='leaf')d('leaf',x,y-53,104,{rot:1.26});
+        if(name!=='sun')d('cool-shade',x,y+7,220,{sy:.51});
       }
     };
-    const [,x,y]=rows[q.order.indexOf('stone')];
-    s.overlay=(g,d)=>d('stone',x,y+39,88);
+    s.overlay=(g,d)=>{
+      for(const [i,[name,x,y]] of rows.entries()){
+        const side=cast[i].face===-1?-1:1;
+        if(name==='stone')d('stone',x-42*side,y+6,106);
+        if(name==='leaf')d('leaf',x-33*side,y-24,107,{rot:.88*side});
+      }
+    };
     await F.touch(api,q,result,rows);
     await api.w.tween(.65,k=>{runner.lift=runner.stretch=k;});
     await run(api.w,runner,runner.x+(runner.face===-1?-173:173));
