@@ -12,7 +12,8 @@ const LESSONS = [['outside', 'face', '1024x768'], ['outside', 'name', '768x1024'
   ['outside', 'back', '1366x650'], ['outside', 'missing', '768x1024'], ['growing', 'grow', '1366x650'], ['growing', 'order', '1024x768'], ['breathing', 'air', '768x1024'],
   ['care', 'needs', '1366x650'], ['care', 'foodjobs', '1024x768'], ['care', 'moving', '768x1024'], ['care', 'germs', '1366x650'], ['care', 'sleep', '1024x768'],
   ['bones', 'jobs', '1366x650'], ['bones', 'feel', '768x1024'], ['bones', 'build', '1024x768'], ['bones', 'joints', '1366x650'], ['muscles', 'label', '768x1024'],
-  ['senses', 'myeye', '1366x650'], ['senses', 'light', '768x1024'], ['care', 'suncare', '1024x768'], ['care', 'plate', '1366x650']]
+  ['senses', 'myeye', '1366x650'], ['senses', 'light', '768x1024'], ['care', 'suncare', '1024x768'], ['care', 'plate', '1366x650'],
+  ['food', 'place', '768x1024'], ['food', 'jobs', '1366x650'], ['teeth', 'jobs', '1024x768'], ['teeth', 'food', '768x1024'], ['teeth', 'brush', '1366x650']]
   .filter(([, id]) => process.argv.length < 3 || process.argv.includes(id));
 
 async function run(browser, [ch, id, size]) {
@@ -149,5 +150,6 @@ async function run(browser, [ch, id, size]) {
 }
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' });
-  try { await Promise.all(LESSONS.map((l) => run(browser, l))); } finally { await browser.close(); }
+  const left = [...LESSONS], some = async () => { while (left.length) await run(browser, left.shift()); };   // a few at a time: all at once is too much for a small computer
+  try { await Promise.all([1, 2, 3, 4].map(some)); } finally { await browser.close(); }
 })().catch((e) => { console.error(e); process.exitCode = 1; });

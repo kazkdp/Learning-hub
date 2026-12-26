@@ -165,7 +165,7 @@
       const v = on01(a.tear), s = part(v, 0.3, 1), pull = 24 * part(v, 0, 0.3); put(e.L, X + pull * 0.4 * (1 - s), 300, 1); put(e.R, X + pull + 150 * s, 300 - 10 * s, 1, 5 * s); see(e.inL, s * 5); see(e.inR, s * 5);
       const x0 = X + CH[2], x1 = x0 + pull + 150 * s, k = 1 - part(s, 0.35, 0.62); see(e.strings, s > 0 ? k * 1.5 : 0);
       e.strings.setAttribute('d', [-58, -30, 0, 26, 52].map((y, i) => 'M' + (x0 - 6) + ' ' + (300 + y) + 'Q' + (x0 + x1) / 2 + ' ' + (300 + y + (i % 2 ? 9 : -7)) + ' ' + (x1 + 6) + ' ' + (296 + y)).join(''));
-    }, {}, { point: () => [X + 200, 300], PULLS: { tearAway: { from: 0, to: 1, goal: 0.75, at: (v) => [X + 190 + 165 * v, 296 - 10 * v], hang: [0, 1.4], set: (v) => ({ tear: v }), after: ends({ tear: 1 }, 260) } } });
+    }, {}, { point: () => [X + 200, 300], PULLS: { tearAway: { from: 0, to: 1, goal: 0.75, at: (v) => [X + 190 + 165 * v, 296 - 10 * v], hang: [0, -1.4], set: (v) => ({ tear: v }), after: ends({ tear: 1 }, 260) } } });
   });
   A.addView('tearTeeth', { box: [60, -40, 660, 700], hits: { canine: [{ p: [[CK - 60, 360], [CK + 60, 360], [CK + 60, 480], [CK - 60, 480]] }] }, anchors: { canine: [CK, 420] }, draw: () => ready(wrap('tearer', {}, '<path data-m="strings" fill="none" stroke="#EBCFA5" stroke-width="7" stroke-linecap="round"/>' + m('L', CH[0] + m('inL', rough(-24))) + m('R', CH[1] + m('inR', rough(24))) + tooth('canine', CK, 344) + tooth('canine', CK, 252, 1))) });
 

@@ -31,7 +31,7 @@ If usage runs out in the middle: the next session starts at the first line that 
 | 6 | **Year 2, keeping well** | 22 to 26 | **done** 26 Dec, branch `claude/project-thread-ua9jlm` |
 | | **Fresh check of sections 4 to 6** | 12 to 26, every scene and question played | **done** 26 Dec, branch `claude/project-thread-6lfb1r`. Section 7 starts here |
 | 7 | **Year 3** | 27 to 30, 35, 37, 40 to 42, and take out `armbones`, `legbones`, bones `label`, muscles `back` | **done** 26 Dec, branch `claude/project-thread-96vemu`. Section 8 starts here |
-| 8 | **Year 4** | 45, 46, 51, 52, 54, and take out food `label` and `check` | not started |
+| 8 | **Year 4** | 45, 46, 51, 52, 54, and take out food `label` and `check` | **done** 26 Dec, branch `claude/project-thread-2zun8t`. Section 9 starts here |
 | 9 | **Years 5 and 6** | 58 to 60, 63, 67, 71 to 74 | not started |
 | 10 | **Finish.** Swap every stand-in picture. Play the whole route once from Reception to Year 6. Old saves load. Grown-ups pages, home cards and the "he showed me" tick (say what `kit/` needs, and ask Kas). Update `CLAUDE.md`, the review's seven faults ticked off, a short list for Kas to play | all | not started |
 
@@ -58,6 +58,8 @@ Look at these five when you first use them:
 **Section 6, small changes from the plan:** the sleeper is the child, because only a child's bones grow. The "which two do I need" questions are sorts (in my bag or leave at home, must take or leave at home). A few teaching lines were added so that everything asked is shown first, such as "I breathe faster too." and "Dim light helps me get sleepy."
 
 **Section 7, small changes from the plan:** on another day the stairs and the tiptoes use the grown-up from the side, because the child has no side view. The sunny football match is two questions, not one "choose two". `build` puts six bones in (hands and feet too), then asks the six names. The door for the chest muscles is seen from its edge.
+
+**Section 8, small changes from the plan:** chewing is two pulls of the jaw (letting go closes it). "Which part did this?" and "Which tooth did it?" show one big picture with the answers as cards. In `brush` the hole never mends: he pulls the days back to before it, and the person says that a dentist mends holes. The drinks, and toothpaste, brush, spit, are taught in a short scene just before step 3.
 
 ## Found by the fresh check: watch for these in new lessons
 

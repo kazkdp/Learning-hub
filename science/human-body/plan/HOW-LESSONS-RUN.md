@@ -106,6 +106,14 @@ Lesson 1 (`big`) is the model: its scene in `scenes.js`, its questions in `ch-ou
 - `data-bright="all"` round a drawing keeps the whole picture bright in a question.
 - On a tablet held upright a wide picture in a scene now fills the page's width.
 
+**Added in section 8** (models: `scenes-y34.js` food `place`, `jobs`; teeth `jobs`, `food`, `brush`):
+
+- `eat.js`: chewing, swallowing, the stomach, both intestines, the toilet, the teeth at work, and a tooth over many days.
+- `rest: false` on a pull, with `K.base` in its `after`: what he did stays done (the soup stays soup).
+- `names` on a `place` question: the part's name is hung on it once it is in. Without it, a part put back has no name.
+- After a `tap` in a scene, add `{ clear: true }` before the next thing, or the green ring stays on the old answer.
+- Hang a pull's tag away from the paper hand (above it, not below), or the hand covers the word.
+
 ## How it fits the app
 
 - New scenes stay in the scene lists that `theatre.js` plays. The person and the pulls are new beats in it. Questions use the kinds that `game.js` and `games.js` already have wherever they fit (tap, name, jobTap, choose, sort, order, place, label, press).
