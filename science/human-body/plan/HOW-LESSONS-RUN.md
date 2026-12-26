@@ -66,6 +66,16 @@ Lesson 1 (`big`) is the model: its scene in `scenes.js`, its questions in `ch-ou
 - **Labels:** `moves: true` makes up to three named parts move once the picture is labelled. `all: true` keeps every name in a review instead of three.
 - **`touch` with `act`:** he taps the thing, then it moves. Until section 3 the tap was left out by mistake.
 
+**Added in section 4** (models: `scenes.js` `senses`, `smelltaste`, `skin`, `scenes`):
+
+- **The senses** (`sense.js`): the grown-up's face with one thing beside it (ball, bell, drum, kite, wall and bird, bag and phone, rainbow, soup, door, orange, lolly) or the mystery box, all from one set of numbers. Views `sense…` and `box…` are the questions' pictures. `feelHand` is a hand that feels things. Pulls: `lids`, `ribbon`, `cover`, `lidUp`, `lidBack`, `shakeBox`, `handIn`, `lidOff`, `touch`, and one that brings food to the tongue.
+- **The grown-up's face** can also put its tongue out, lick, smile and look sour (`cut-face.py`).
+- **`body: 'no'`** on a pull: the whole figure moves beside the close-up. **`does`** on a brush beat: what the figure does afterwards. **`own: 'feel'`**: rings spread where the feather touches.
+- **What the question is about stays bright** in a tap question: `data-bright="x y w h"` in the picture, or `"all"` (`paper.js`). Use it whenever the clue is not one of the parts to tap.
+- **`BodySounds.play(name, loud)`**: 0 to 1, for a sound heard through covered ears.
+- **Picture answers** for words that are not a part: `OPTS` in `ch-outside.js`. Give a `crop`, so that all the cards are the same size. Skin is always a bare arm with a feather, never a hand.
+- A question of two or three sentences is said one sentence at a time.
+
 ## How it fits the app
 
 - New scenes stay in the scene lists that `theatre.js` plays. The person and the pulls are new beats in it. Questions use the kinds that `game.js` and `games.js` already have wherever they fit (tap, name, jobTap, choose, sort, order, place, label, press).

@@ -132,7 +132,7 @@
   BANKS.boxDay = [inBox('ear', 'boxDrum', 'hearDrum', ['The box is shut and it goes bang.'], SHUT, 'My ears tell me. It is a drum!', 'eye', 'nose'), inBox('nose', 'boxOrange', 'smellBox', ['The box is shut and steam comes out.'], SNIFF, 'My nose tells me. It is an orange!', 'eye', 'tongue'), inBox('eye', 'boxKite', 'seeBox', ['The box has a window and makes no sound.'], LOOKIN, 'My eyes tell me. It is a kite!', 'ear', 'tongue'),
     inBox('skin', 'boxSponge', 'feelBox', ['My hand is in the hole.', 'It is wet.'], TOUCHING, 'My skin tells me. It is a sponge!', 'nose', 'ear'), inBox('tongue', 'boxSpoon', 'sourSpoon', SPOON, ONTONGUE, 'My tongue tells me. It is a lemon!', 'eye', 'ear')];
   const pic = (word, prop) => ({ word, prop: prop || word });
-  const OPTS = { eye: { word: 'eyes', crop: 'eye' }, ear: { word: 'ears', crop: 'ear' }, nose: { word: 'nose', crop: 'nose' }, tongue: { word: 'tongue', crop: { view: 'senseTongueOnly', box: [289, 476, 180, 112] } }, skin: pic('skin', 'skin-arm'), yes: { word: 'yes' }, no: { word: 'no' },
+  const OPTS = { eye: { word: 'eyes', crop: 'eye' }, ear: { word: 'ears', crop: 'ear' }, nose: { word: 'nose', crop: 'nose' }, tongue: { word: 'tongue', crop: { view: 'senseTongueOnly', box: [289, 476, 180, 112] } }, skin: { word: 'skin', crop: { view: 'skinArm', box: [0, 0, 300, 190] } }, yes: { word: 'yes' }, no: { word: 'no' },
     ...Object.fromEntries(['lemon', 'strawberry', 'bread', 'ice', 'feather', 'mug', 'stone', 'cat', 'bark', 'sponge'].map((n) => [n, pic(n)])) };
 
   const STAGES = [

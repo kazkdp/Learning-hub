@@ -4,6 +4,8 @@
 
 🔒 **No phones** (Kas, 26 Dec 2026): never design for or test a phone size. Check 1366 x 650 and a tablet both ways (1024 x 768, 768 x 1024).
 
+**No calm mode** (Kas, 26 Dec 2026): don't build for it or test it any more. Leave the calm-mode code that is already there alone.
+
 ## Every session
 
 1. Start from the branch of the last finished section (it is in the table), and merge `origin/main` if it has moved. Work on your own session's branch, push it, and write its name in the table when you are done.
@@ -24,7 +26,7 @@ If usage runs out in the middle: the next session starts at the first line that 
 | 2 | **Reception** | 2 to 6. Starts the new chapter `care` | **done** 26 Dec, branch `claude/project-thread-6g4n6i` |
 | 3 | **Year 1, parts** | 7 to 11, with the side view | **done** 26 Dec, branch `claude/project-thread-39o0oc` |
 | | **Fresh check of sections 1 to 3** | 1 to 11, every scene and question played | **done** 26 Dec, branch `claude/project-thread-w27a7j`. Section 4 starts here |
-| 4 | **Year 1, senses** | 12 to 15 | not started |
+| 4 | **Year 1, senses** | 12 to 15 | **done** 26 Dec, branch `claude/project-thread-vdusqp`. Section 5 starts here |
 | 5 | **Year 2, growing and breathing** | 16, 18 to 21, and take out `facesmall`, `every`, `wrong` | not started |
 | 6 | **Year 2, keeping well** | 22 to 26 | not started |
 | 7 | **Year 3** | 27 to 30, 35, 37, 40 to 42, and take out `armbones`, `legbones`, bones `label`, muscles `back` | not started |
@@ -59,7 +61,9 @@ Look at these five when you first use them:
 
 ## Known faults
 
-- `senses` (section 4 rebuilds it) still says "taste with my tongue" but asks for the mouth.
+- The new sounds (`bird`, `phone`, and the bell heard through covered ears) are made in code and nobody has listened to them yet.
+- In "Is the crisp salty?" the ring for the hand is on the hand that holds the crisp, so it sits away from the face.
+- Running all the tests side by side can make one time out while a page loads (`reception.cjs` did once). Run that one again by itself.
 - In step 2 of `mouth` the rings for lips, gums and teeth sit close together. The taps are told apart, but it looks busy.
 - On a tablet held sideways the foot to label (`feet`, step 3) is small.
 - With both arms high, the round end of the upper arm shows a little below the shoulder.

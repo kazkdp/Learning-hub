@@ -18,7 +18,7 @@ How `science/human-body.html` and this directory work, and why. The hub's ladder
 
 ## The rebuild (26 Dec 2026)
 
-The lessons are being rebuilt from `plan/`: start with `plan/SECTIONS.md` and `plan/HOW-LESSONS-RUN.md`. New here: `person.js` (the paper person that moves), `hands.js` (pull, slide, turn, brush), `sounds.js`, `face.js` (faces that move), `wash.js` (washing hands), `close.js` (hands, feet and a mouth that move, close up), the chapter `care` (`ch-care.js`, `scenes-care.js`), `tests/hands.cjs` and `tests/reception.cjs`. "I did it" has no timer: he moves his own body for as long as he likes.
+The lessons are being rebuilt from `plan/`: start with `plan/SECTIONS.md` and `plan/HOW-LESSONS-RUN.md`. New here: `person.js` (the paper person that moves), `hands.js` (pull, slide, turn, brush), `sounds.js`, `face.js` (faces that move), `wash.js` (washing hands), `close.js` (hands, feet and a mouth that move, close up), `sense.js` (the senses and the mystery box), the chapter `care` (`ch-care.js`, `scenes-care.js`), `tests/hands.cjs` and `tests/reception.cjs`. "I did it" has no timer: he moves his own body for as long as he likes.
 
 ## Pressing and answering (Kas, 23 Dec 2026)
 

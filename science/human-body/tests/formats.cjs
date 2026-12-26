@@ -114,6 +114,6 @@ const known = require('./known.js');
     }
     console.log(played.size, 'formats');
     assert.deepEqual(errors, []);
-    assert.equal(played.size, 23);
+    assert.equal(played.size, 21);
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

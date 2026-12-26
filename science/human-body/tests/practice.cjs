@@ -116,5 +116,5 @@ test('no stage offers a harder one from its easiest step, and every stage is int
       if (plan.card === 'challenge' || plan.peek) assert.equal(plan.stage, i + 1);
     }
   }
-  assert.equal(count, 101);
+  assert.equal(count, 103);
 });

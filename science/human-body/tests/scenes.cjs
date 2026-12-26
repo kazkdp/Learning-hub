@@ -31,23 +31,27 @@ const known = require('./known.js');
     for (const id of await page.evaluate(() => myBodyGame.current.labels.map(l => l.id))) {
       await click('#cards [data-id="'+id+'"]'); await click('.dot[data-part="'+id+'"] .dot-mark'); await wait(1500);
     }
-    // His turns in the senses scene: ring the bell, then tap the ear.
+    // His turns in the senses scene, with a real drag each: eyes shut, eyes open, the bell, hands over ears, the bell again, his own ears.
     const turnNow = () => page.evaluate(() => document.querySelector('.th-turn') && Theatre.turnAt);
-    for (let turns = 0; turns < 2; turns++) {
-      let turn = null;
-      for (let i = 0; i < 30 && !turn; i++) { await page.waitForTimeout(80); await wait(2000); turn = await turnNow(); }
-      assert(turn?.to, 'turn ' + (turns + 1));
-      await page.mouse.click(...turn.to); await wait(1500);
+    let turns = 0;
+    for (let i = 0; i < 90 && turns < 6; i++) {
+      await page.waitForTimeout(80); await wait(1000);
+      const turn = await turnNow(); if (!turn?.to) continue;
+      turns++;
+      if (turn.from) {
+        await page.mouse.move(...turn.from); await page.mouse.down(); await wait(200);
+        await page.mouse.move(...turn.to, { steps: 6 }); await page.mouse.up();
+      } else await page.mouse.click(...turn.to);
+      await wait(1500);
     }
-    await wait(5500);
+    assert.equal(turns, 6);
+    for (let i = 0; i < 20 && await page.evaluate(() => Theatre.playing); i++) await wait(1000);
     const scene = await page.evaluate(() => ({ lines, stage: myBodyGame.ladder.stage }));
     assert.equal(scene.stage, 9);
-    assert(scene.lines.includes('I see with my eyes.'));
-    assert(scene.lines.includes('Tap the bell.') && scene.lines.includes('Ding! I hear with my ears.'));
-    assert.equal(scene.lines.filter(t => t === 'Tap the bell.').length, 1);
+    assert(['I see with my eyes.', 'My eyes are shut. I can’t see.', 'I hear the bell.', 'It is quiet.'].every((t) => scene.lines.some((l) => l.replace(/'/g, '’') === t)), scene.lines.join(' | '));
     const first = await page.evaluate(() => [myBodyGame.current.target, myBodyGame.S.plan.stage, myBodyGame.S.plan.step, Theatre.playing]);
     assert.deepEqual(first, ['ear', 9, 0, false]);
-    console.log('Stage 8 completion → senses teaching → hearing first');
+    console.log('Stage 8 completion → senses teaching → its first question');
     await page.evaluate(() => {
       window.lines = [];
       Theatre.play({ beats: [

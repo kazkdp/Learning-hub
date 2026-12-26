@@ -251,7 +251,7 @@
       mid: () => who.parts.head.at[0], size,
       ground(o) { const low = (q) => Math.max(...SIDES.map((s) => through(places(who, q)['lowerLeg' + s], part(who, 'foot' + s).at)[1])); return Object.assign({}, o, { y: low({}) - low(Object.assign({}, o, { y: 0 })) }); },
       feel(x, y, r) { if (lastFelt && Math.hypot(lastFelt[0] - x, lastFelt[1] - y) < 26 * size) return; lastFelt = [x, y]; feel(x, y, 52 * size); },   // where the feather goes (theatre.js { brush, own: 'feel' })
-      touched: (n, r) => { const p = A.anchor('me', n); feel(p[0], p[1], r || 60); },
+      touched: (n, r) => { const p = n === 'hand' ? C.point('handL') : A.anchor('me', n); feel(p[0], p[1], r || 60); },
       layer(n, k) { g.querySelectorAll('[data-layer="' + n + '"]').forEach((e) => e.setAttribute('opacity', k)); },
     });
     return C;

@@ -37,6 +37,8 @@
   // the bottom edge of the curtain, from left to right (parts of the box): my hand goes in under it
   const HEM = [[0, 0.79], [0.16, 0.79], [0.28, 0.87], [0.34, 0.88], [0.42, 0.9], [0.5, 0.94], [0.58, 0.925], [0.65, 0.86], [0.73, 0.885], [0.83, 0.8], [1, 0.8]];
   let count = 0;
+  // in the dark he can still see the parts he may tap
+  const holes = () => ['eye', 'ear'].flatMap((q) => moved(A.hits('myFace')[q])).map((h) => 'M' + n1(h.c[0] - h.r) + ' ' + n1(h.c[1]) + 'a' + n1(h.r) + ' ' + n1(h.r) + ' 0 1 0 ' + n1(2 * h.r) + ' 0a' + n1(h.r) + ' ' + n1(h.r) + ' 0 1 0 ' + n1(-2 * h.r) + ' 0Z').join('');
   function draw(set) {
     const id = 'sense' + ++count, fade = (n, x1, x2) => '<linearGradient id="' + id + n + '" x1="' + x1 + '" x2="' + x2 + '"><stop offset="0" stop-color="' + PAPER + '" stop-opacity="0"/><stop offset="1" stop-color="' + PAPER + '"/></linearGradient>';
     const boxH = tallOf('box', MB.w), top = MB.y - boxH / 2, lidW = MB.w * 1.09;
@@ -45,7 +47,7 @@
       '<clipPath id="' + id + 'h"><path d="M' + HEM.map(([x, y]) => n1(MB.x + (x - 0.5) * MB.w) + ' ' + n1(top + y * boxH)).join('L') + 'V1000H600Z"/></clipPath><clipPath id="' + id + 'm"><rect x="0" y="' + n1(Y(FACE.mouth.at[1]) + 2) + '" width="1160" height="500"/></clipPath>' +
       // behind my head: everywhere but inside it
       '<clipPath id="' + id + 'o"><path clip-rule="evenodd" d="M-50 -50H1300V800H-50ZM' + [[196, 91], [198, 62], [212, 34], [250, 24], [288, 34], [302, 62], [312, 78], [310, 104], [300, 112], [290, 140], [250, 152]].map((p) => P(p).map(n1).join(' ')).join('L') + 'Z"/></clipPath></defs>' +
-      '<g class="sense" data-sense="face" data-set=\'' + JSON.stringify(set || {}) + "' clip-path=\"url(#" + id + 'page)"><rect x="-20" y="-20" width="1200" height="740" fill="' + PAPER + '"/>' +
+      '<g class="sense" data-sense="face" data-bright="' + (!set ? '' : set.night ? 'all' : set.lolly ? '400 520 230 160' : '690 0 470 692') + '" data-set=\'' + JSON.stringify(set || {}) + "' clip-path=\"url(#" + id + 'page)"><rect x="-20" y="-20" width="1200" height="740" fill="' + PAPER + '"/>' +
       '<g transform="translate(' + n1(110 - 186 * K) + ' ' + n1(70 - 22 * K) + ') scale(' + K + ')">' + BodyFace.svg('me') + '</g>' +
       '<rect x="616" y="60" width="34" height="650" fill="url(#' + id + 'r)"/><rect x="108" y="60" width="26" height="650" fill="url(#' + id + 'l)"/><rect x="100" y="50" width="560" height="24" fill="' + PAPER + '"/>' +
       g('rainbow', mid('rainbow', 430)) + g('ball', mid('ball', 230)) + g('drum', mid('drum', 270)) + g('kite', mid('kite', 200)) +
@@ -64,7 +66,7 @@
       g('steam', '') + g('wave', '') +
       '<g clip-path="url(#' + id + 'm)">' + g('spoon', '<image href="' + C.spoon.src + '" x="-34" y="-46" width="68" height="' + n1(68 * C.spoon.px[1] / C.spoon.px[0]) + '"/>') + g('lolly', '<image href="' + C['ice-lolly'].src + '" x="-52" y="-30" width="104" height="' + n1(104 * C['ice-lolly'].px[1] / C['ice-lolly'].px[0]) + '"/>') + '</g>' +
       g('carry', '<g transform="translate(34 44) rotate(-46) scale(.62)"><g transform="translate(0 96)">' + hand(5) + '</g></g>' + g('foodPic', '')) +
-      g('night', '<rect x="-20" y="-20" width="1200" height="740" fill="#1F2A3A"/>') + '</g>';
+      g('night', '<path fill="#1F2A3A" fill-rule="evenodd" d="' + (set && set.night ? 'M18 0H1142Q1160 0 1160 18V674Q1160 692 1142 692H18Q0 692 0 674V18Q0 0 18 0Z' + holes() : 'M-20 -20H1180V720H-20Z') + '"/>') + '</g>';
   }
   const FOOD = { strawberry: 104, lemon: 122, crisps: 136 }, SIZE = { bell: 104, bread: 150, ball: 150, feather: 96, drum: 150, orange: 150, kite: 104, sponge: 160, strawberry: 116 };
   function control(el) {
@@ -227,7 +229,7 @@
     lidBack: { from: 1, to: 0, goal: 0.7, point: 'lid', hang: [1.1, 0], set: (v) => ({ lid: v, steam: v }), after: (Q) => { keep(Q, { lid: 0, steam: 0 }); return Q.to({ lid: 0, steam: 0 }, 300); } },
     taste: (Q, b) => { const base = { food: at(b.food), carry: 1, eaten: 0, mouth: 0.5, tongue: 1, smile: 0, sour: 0, eyes: 0 };
       return { from: 0, to: 1, goal: 0.8, point: 'food', hang: [1.1, -0.5], set: (v) => Object.assign({ bring: v }, base), after: async (W) => { const L = taste(LOOK[b.food]); W.base = {}; return run(W, L); } }; },
-    shakeBox: { from: -46, to: 46, start: 0, goal: 20, point: 'box', hang: [0.2, 1.2], set: (v) => ({ shake: v }), after: (Q) => run(Q, BodyPerson.calm() ? [[{ shake: 0, wave: 1 }, 220, undefined, 'bell'], [{ wave: 2 }, 220]] : boxShakes('bell')) },
+    shakeBox: { from: -46, to: 46, start: 0, goal: 20, point: 'box', hang: [-1.6, 0.6], set: (v) => ({ shake: v }), after: (Q) => run(Q, BodyPerson.calm() ? [[{ shake: 0, wave: 1 }, 220, undefined, 'bell'], [{ wave: 2 }, 220]] : boxShakes('bell')) },
     handIn: { from: 0.55, to: 1, goal: 0.32, point: 'reach', hang: [-1.6, 0], set: (v) => ({ reach: v }), at: (v) => [MB.x + 6, mix(680, 560, (v - 0.55) / 0.45)], after: async (Q) => { await Q.to({ reach: 1 }, 200); await run(Q, [[{ reach: 0.94 }, 220], [{ reach: 1 }, 220]]); await wait(500); await Q.to({ reach: 0 }, 600); return true; } },
     lidOff: { from: 0, to: 1, goal: 0.65, point: 'boxLid', hang: [1.1, 0], set: (v) => ({ open: v }), after: async (Q) => { keep(Q, { open: 1 }); await Q.to({ open: 1 }, 300); return true; } },
     touch: (Q, b) => ({ from: 0, to: 1, goal: 0.8, point: 'it', hang: [1.1, -0.5], set: (v) => ({ thing: at(b.thing), go: v }), after: (W) => { W.base = { thing: at(b.thing) }; return run(W, FEEL[b.thing]); } }),
@@ -254,7 +256,7 @@
 
   /* The answer cards. Skin is a bare arm with a feather on it, never a hand, so it can't be mixed up with hands. */
   const M = A.props = A.props || {}, ARM = C['side-arm'];
-  if (ARM) M['skin-arm'] = [300, 190, '<clipPath id="skinArm"><rect x="0" y="0" width="153" height="560"/></clipPath><g transform="translate(6 132) rotate(-90) scale(.52)"><g clip-path="url(#skinArm)"><image href="' + ARM.src + '" width="153" height="816"/></g></g><g transform="translate(168 72) rotate(24)">' + mid('feather', 78) + '</g>'];
+  if (ARM) A.addView('skinArm', { box: [0, 0, 300, 190], draw: () => '<rect width="300" height="190" fill="' + PAPER + '"/><clipPath id="skinArm"><rect x="0" y="0" width="153" height="560"/></clipPath><g transform="translate(6 132) rotate(-90) scale(.52)"><g clip-path="url(#skinArm)"><image href="' + ARM.src + '" width="153" height="816"/></g></g><g transform="translate(168 72) rotate(24)">' + mid('feather', 78) + '</g>' });
   const pot = (off) => [400, 400, '<g transform="translate(200 250)">' + mid('soup-pot', 330) + '</g><g transform="' + (off ? 'translate(300 70) rotate(18)' : 'translate(200 128)') + '">' + mid('pot-lid', 254) + '</g>' + (off ? [[150, 0], [195, 1], [235, 0]].map(([x, k]) => '<path d="M' + x + ' 150c-24 -30 24 -50 0 -82s' + (k ? 20 : -20) + ' -40 0 -62" fill="none" stroke="#9DB5BE" stroke-width="13" stroke-linecap="round" opacity=".7"/>').join('') : '')];
   M['pot-off'] = pot(true); M['pot-on'] = pot(false);
   root.BodySense = { of, at, MOVES, PULLS, VIEWS, TONGUE };
