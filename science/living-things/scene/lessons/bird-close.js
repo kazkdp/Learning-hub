@@ -19,23 +19,18 @@ LivingScene.lessons['bird-close'] = (() => {
   };
   async function reveal(api,a) {
     const {w}=api;
-    await T.lift(w);
-    if (a.name==='cat') await A.walk(w,a,127);
-    else if (a.name==='duck') {
-      await A.walk(w,a,56);
-      const x=a.x, y=a.y;
-      // The nearer ribbon of water comes up over the feet.
-      w.S.front=(ctx,draw)=>{
-        ctx.save(); ctx.beginPath(); ctx.rect(-320,99,640,96); ctx.clip();
-        draw('pool',0,106,590,{sy:1.06}); ctx.restore();
+    let water;
+    const key={cat:'wiggle',duck:'bite',rabbit:'wiggle',tortoise:'away'}[a.name]||'flap';
+    if(a.name==='duck'){
+      // The pool covers the feet while the duck floats in the same spot.
+      a.y=137;
+      water=(ctx,draw)=>{
+        ctx.save();ctx.beginPath();ctx.rect(-320,82,640,130);ctx.clip();
+        draw('pool',0,106,590,{sy:1.06});ctx.restore();
       };
-      await w.tween(2.9,k=>{
-        a.x=w.mix(x,485,k); a.y=y+w.part(k,0,.24)*48+Math.sin(5*Math.PI*k)*3;
-      });
-    } else if (a.name==='rabbit') await A.leap(w,a,103,99);
-    else if (a.name==='tortoise') await A.walk(w,a,88);
-    else if (A.birds[a.name]) await w.tween(.85,k=>a.flap=Math.sin(k*Math.PI)*.64);
-    else await w.wait(.65);
+    }
+    await T.lift(w,water);
+    await w.tween(1.55,k=>a[key]=Math.sin(Math.PI*k)**2*(key==='flap'?.44:.77));
   }
   async function turn(api) {
     const {w,c}=api, f=LivingScene.field(api);
@@ -64,7 +59,6 @@ LivingScene.lessons['bird-close'] = (() => {
     c.write(line);
     const pair=[animal('cat',-126,45,.95),animal('duck',112,45,1.02)];
     const s=LivingScene.places.start(api,pair,{pool:545});
-    await w.tween(1,k=>{pair[0].x=w.mix(-464,-126,k);pair[1].x=w.mix(455,112,k);});
     s.front=()=>{
       pair[0].wiggle=Math.sin(Math.PI*(s.react.tail||0));
       pair[1].bite=Math.sin(Math.PI*(s.react.beak||0));

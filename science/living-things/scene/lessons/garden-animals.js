@@ -14,10 +14,10 @@ LivingScene.lessons['garden-animals'] = (() => {
     async act(api,s) {
       const {w} = api, a = w.S.cast[0], hand = LivingScene.field(api).demo(s,a.x,0);
       await hand.go(a.x,28); s.hold(true);
-      for (const line of ['I move my finger *up and down*.','My robin *flaps* its wings and flies.']) {
+      for (const [i,line] of ['I move my finger *up and down*.','My robin *flaps* its wings and flies.'].entries()) {
         const voice = hand.tell(line);
         await hand.go(a.x,a.y-120,520);
-        await Promise.all([voice,hand.go(a.x,a.y-26,820),A.fly(w,a,a.x+165,a.y-72,1)]);
+        await Promise.all([voice,hand.go(a.x,a.y-26,820),A.fly(w,a,a.x+165,a.y-72,1,i===1)]);
         s.bead();
       }
       s.hold(false); hand.clear();
@@ -89,9 +89,8 @@ LivingScene.lessons['garden-animals'] = (() => {
     } else while (at<beats) {
       await w.until(()=>queued>at);
       at++; if (at===beats) { hint.clear(); c.quiet(); done=true; }
-      if (bird) await A.fly(w,a,w.mix(origin.x,goal.x,at/beats),w.mix(origin.y,goal.y,at/beats),1);
+      if (bird) await A.fly(w,a,w.mix(origin.x,goal.x,at/beats),w.mix(origin.y,goal.y,at/beats),1,at===beats&&a.name==='robin');
       else if (feeler) await A.hide(w,a);
-      else if (a.name==='tortoise' || a.name==='cat') await A.walk(w,a,goal.x);
       else await A.leap(w,a,goal.x,goal.y);
     }
     hint.clear(); ui.clear(); await w.wait(.24);
@@ -105,7 +104,9 @@ LivingScene.lessons['garden-animals'] = (() => {
   function react(w,a,name) {
     return w.tween(.78,k=>{
       const f=Math.sin(Math.PI*k);
-      if (name==='leg') { a.fold=f; a.stretch=.32*f; }
+      if(a.name==='tortoise')a.away=.48*f;
+      else if(a.name==='rabbit')a.wiggle=f;
+      else if (name==='leg') { a.fold=f; a.stretch=.32*f; }
       else if (name==='wing') a.flap=f;
       else a.wiggle=f;
     });
@@ -126,7 +127,7 @@ LivingScene.lessons['garden-animals'] = (() => {
       // Only two words. Either leg belongs to a real animal.
       await f.place(q,result,[['wing',-151,-12,123,87],['leg',-124,59,121,52],['rabbit',116,44,132,71]],{
         words:true,style:'ring',fit:(n,id)=>n===id || n==='leg' && id==='rabbit',
-        land:(n,id)=>react(w,id==='rabbit'?cast[1]:cast[0],n)});
+        land:()=>w.wait(.18)});
     } else {
       w.S.front=()=>{
         names.forEach((n,i)=>{
@@ -192,15 +193,16 @@ LivingScene.lessons['garden-animals'] = (() => {
     if (heron) {
       await arrange(w,[a],[[-155,120,.69]]);
       await move(api,a,q.ask,{x:169,y:24});
-    } else if (leg) await A.walk(w,a,70);
+    } else if (leg) await react(w,a,'leg');
     else await react(w,a,'shell');
   }
   async function routes(api,q,result) {
     const {w}=api, f=LivingScene.field(api), s=P.start(api,[],{pool:530});
-    const cast = {heron:animal('heron',-167,46,.63),tortoise:animal('tortoise',-201,167,.64),cat:animal('cat',-51,184,.64)};
+    const cast = {heron:{...animal('heron',-167,46,.63),air:1},tortoise:animal('tortoise',-201,167,.64),cat:animal('cat',-51,184,.64)};
     await f.place(q,result,[['over',0,-46,480,103],['round',0,165,480,70]],{style:'ring',reuse:true,
       fit:(n,id)=>(n==='heron')===(id==='over'),land:n=>{s.cast.push(cast[n]);}});
-    await Promise.all([A.fly(w,cast.heron,188,24,4),A.walk(w,cast.tortoise,44),A.walk(w,cast.cat,212)]);
+    // It is in the air, so its wing beats and then stays open.
+    await w.tween(1.5,k=>cast.heron.flap=.62*Math.min(1,k*4)+.38*Math.sin(Math.PI*2*k));
   }
   async function review(api,q,result) {
     const f=LivingScene.field(api),{w}=api;
@@ -208,9 +210,8 @@ LivingScene.lessons['garden-animals'] = (() => {
     await f.pick(q,result); q.ask='Hang up the *words*.'; q.tip=clues; f.say(q.ask);
     await words(api,{...q,order:['leg','wing']},result);
     const [duck,rabbit]=w.S.cast;
-    await arrange(w,[duck,rabbit],[[-149,63,.77],[-155,158,.74]]);
-    await move(api,duck,q.ask,{x:160,y:-35});
-    await move(api,rabbit,q.ask,{x:108,y:158});
+    await react(w,duck,'wing');
+    await react(w,rabbit,'tail');
   }
   const questions=[];
   function go(step,id,play,ask,tip,choices,extra={}) {

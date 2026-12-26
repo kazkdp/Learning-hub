@@ -3,7 +3,6 @@ LivingScene.lessons['new-leaf'] = (() => {
   const waterLine = 'The *seed* drinks the water. It opens!';
   const rootLine = 'The *root* holds the plant in the ground.';
   const sunLine = 'The *Sun* helps the plant grow.';
-  const cameraLine = 'Take a *photo*.';
   const flowerLine = 'The *flower* opens!';
   const show = {
     set({c}) { return c.seedThing({}); },
@@ -40,7 +39,7 @@ LivingScene.lessons['new-leaf'] = (() => {
 
   async function turn(api) {
     const { w,c,camera,order,book } = api, { S,tween,look,wait } = w;
-    const photos = [], snap = () => camera(photos,cameraLine);
+    const photos = [], snap = () => camera(photos);
     const say = line => { c.write(line); return c.say(line); };
     const seed = c.seedThing({});
     say(plantLine);

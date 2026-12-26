@@ -58,20 +58,19 @@ LivingScene.lessons.amphibians=(()=>{
     }
     g.restore();
   }
-  // One continuous timeline for hatch, growth, climb, rest and leap.
+  // One continuous timeline for hatch, growth, climb and rest.
   function life(g,d,t,s){
-    const age=s.age,hatch=ease(age,1,2),land=ease(age,4,4.49),leap=ease(age,4.59,5);
-    const hop=4*leap*(1-leap),fold=ease(age,4.5,4.6)-ease(age,4.6,4.7);
+    const age=s.age,hatch=ease(age,1,2),land=ease(age,4,4.93);
     d('grass',237,-50,129,{ay:1});
     if(s.stone)d('stone',111,-38,119*s.stone,{sy:.83});
     g.save();g.translate(0,-245*s.lift);
     eggs(g,d,-130-277*hatch,-7,128*ease(age,0,.97),t);
     if(hatch){
-      const x=-132+65*hatch+178*land+114*leap;
-      const y=-9+63*hatch-116*land-44*hop;
+      const x=-132+65*hatch+178*land;
+      const y=-9+63*hatch-116*ease(age,4.12,4.81);
       const k=(.09+1.09*hatch-.42*land);
       const a=A.animal('brown',x,y,k);
-      Object.assign(a,{age,hop,fold,stretch:hop*.64});
+      a.age=age;
       A.paint(g,d,a,t);
     }
     g.restore();
@@ -102,7 +101,7 @@ LivingScene.lessons.amphibians=(()=>{
     const track=ui.mark('slide',()=>w.toPic(0,131),'walker');
     track.dataset.slide='';track.style.width=530*w.cam.s+'px';track.style.height=90*w.cam.s+'px';
     c.write('*slide*');
-    const hint=ui.cue('slide',at,()=>w.toPic(-212,131),k=>s.age=5-.52*k,[0,-70*w.cam.s]);
+    const hint=ui.cue('slide',at,()=>w.toPic(-212,131),k=>s.age=5-.06*k,[0,-70*w.cam.s]);
     await new Promise(done=>{
       let held,busy=false;
       function set(x,y){s.age=w.clamp((w.toWorld(x,y).x+265)/106+.5,1,5);}

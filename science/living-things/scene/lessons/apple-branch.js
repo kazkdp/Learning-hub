@@ -9,50 +9,38 @@ LivingScene.lessons['apple-branch'] = (() => {
   }
   function tip(w) { return w.plant.geometry(w.S,w.clock).line.at(-1); }
   async function openHead(api,line,demo,result) {
-    const {w} = api, {S,look,toPic} = w;
-    const p = tip(w);
-    look(p.y+32,400,308); await w.wait(1.25);
-    S.tab = 1; S.reveal = 0;
-    const point = k => toPic(p.x,p.y+LivingScene.species[S.species].disc+20+78*k);
-    const set = k => { S.reveal = k; };
-    if (demo) {
-      const ui = LivingScene.gestures(api);
-      const start = ui.mark('pull',()=>point(0),'flip-tag paper-cue');
-      start.innerHTML = '<b>pull</b><i style="rotate:90deg"></i>';
-      const end = ui.mark('seed head',()=>point(1));
-      await demo.go(start,{low:.5}); demo.hold(true);
-      await Promise.all([demo.go(end,{low:.5,ms:1500}),w.tween(1.5,k=>{
-        set(k); start.style.translate = '-50% calc(-50% + '+(78*k*w.cam.s)+'px)';
-      })]);
-      demo.hold(false); ui.clear();
-    } else {
-      await LivingScene.stroke(api,{name:'tab',point,set,line,axis:'y',offset:[0,0],result});
-    }
-    w.rustle(800,.28); await w.tween(.5,k=>S.tab=1-k);
+    const {w}=api,p=tip(w);
+    w.look(p.y-65,492,398);
+    await days(api,demo,line,result,true);
+    w.rustle(800,.28);
   }
-  async function days(api,demo) {
+  async function days(api,demo,line=petals,result,opening=false) {
     const {w,c} = api, {S,sunAt,tween} = w;
-    for (let day=1;day<=2;day++) {
-      if (day===2) await c.nightfall();
+    for (let day=opening?3:1;day<=(opening?3:2);day++) {
+      if (day>1 && demo) {
+        S.moon=0;
+        await tween(1.18,k=>{S.night=w.part(k,0,.5);S.moon=w.part(k,.32,1);});
+      } else if (day>1) await c.nightfall();
       S.day = day; S.sunTo = S.sun = -.22;
-      await tween(.86,k=>{ S.night = Math.min(1-k,S.night); S.sunTo = w.mix(-.22,.02,k); });
+      await tween(demo?.6:.86,k=>{ S.night = Math.min(1-k,S.night); S.sunTo = w.mix(-.22,.02,k); });
       S.trail = 1;
       const point = p => sunAt(.02+.98*p);
       const set = p => {
         S.sun = S.sunTo = .02+.98*p;
-        S.age = Math.max(S.age,(day-1+p)/2);
+        if(opening) S.reveal=Math.max(S.reveal||0,p);
+        else S.age = Math.max(S.age,(day-1+p)/2);
       };
       if (demo) {
         const ui = LivingScene.gestures(api);
         const sun = ui.mark('Sun',()=>sunAt(S.sun));
-        await demo.go(sun,{low:.5}); demo.hold(true);
-        await Promise.all([demo.go(sun,{ms:2700,low:.5}),tween(2.7,set)]);
+        await demo.go(sun,{ms:550,low:.5}); demo.hold(true);
+        await Promise.all([demo.go(sun,{ms:2100,low:.5}),tween(2.1,set)]);
         demo.hold(false); ui.clear();
       } else {
-        await LivingScene.stroke(api,{name:'Sun',point,set,line:petals,offset:[0,64],
+        await LivingScene.stroke(api,{name:'Sun',point,set,line,result,offset:[0,64],
           preview:p=>S.sun=S.sunTo=.02+.98*p});
       }
-      S.trail = 0; await w.wait(.34);
+      S.trail = 0; await w.wait(demo?.17:.34);
     }
     await tween(.7,k=>S.sunTo=1+k*.32); S.day = 0;
   }
@@ -86,7 +74,7 @@ LivingScene.lessons['apple-branch'] = (() => {
     await c.say(bird);
     await tween(1.35,k=>{
       b.flap = k*(1+Math.sin(k*33)*.84);
-      b.x = 5+k*480; b.y = -270*k;
+      b.x = 5-k*570; b.y = -270*k;
       S.x = -180-490*k;
     });
     delete S.bird;
@@ -153,9 +141,10 @@ LivingScene.lessons['apple-branch'] = (() => {
   async function gaps(api,q,result) {
     const {w,c,match,photoThing} = api;
     const wheel = await LivingScene.wheel(api,q.missing);
-    const names = LivingScene.cycle, size = LivingScene.garden(api).sizes(q.order.length);
+    const names = LivingScene.cycle, {sizes}=LivingScene.garden(api);
     const pieces = q.order.map(name=>{
-      const t = photoThing(name,wheel.pictures[names.indexOf(name)],size);
+      const t = photoThing(name,wheel.pictures[names.indexOf(name)],sizes(q.order.length));
+      t.fitTray=()=>sizes(q.order.length);
       t.el.classList.add('wheel-tile');
       return t;
     });

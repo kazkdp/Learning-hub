@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 240" width="204" height="240">
+ <radialGradient id="paper" cx=".51" cy=".98" r=".98">
+  <stop stop-color="#df8808"/><stop offset=".46" stop-color="#ffcb09"/><stop offset=".86" stop-color="#ffe734"/><stop offset="1" stop-color="#ffda12"/>
+ </radialGradient>
+ <path fill="url(#paper)" stroke="#edb01a" stroke-width="2" d="M90 234C81 199 6 155 4 83C1 17 55 -4 99 8C149 -5 203 28 200 84C196 156 125 191 114 234Z"/>
+ <path fill="#fffbd2" d="M22 84Q18 30 73 23Q38 36 33 78Q28 92 22 84M40 98Q52 75 84 69Q61 81 48 102Z"/>
+ <path fill="none" stroke="#fff17e" stroke-width="4" d="M63 124Q90 173 98 213M158 74Q159 121 116 185"/>
+</svg>

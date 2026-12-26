@@ -53,10 +53,12 @@ LivingScene.torch = (() => {
     const s=P.start(api,cast,screen(api.w,cast,options));
     return s.light;
   }
-  async function lift(w) {
-    const {light}=w.S;
+  async function lift(w,water) {
+    const {light,front}=w.S;
+    if(water) w.S.front=(ctx,draw)=>{water(ctx,draw);front(ctx,draw);};
     w.rustle(740,.72); await w.tween(1.24,k=>light.lift=k);
-    delete w.S.front; delete w.S.light;
+    w.S.front=water;
+    delete w.S.light;
   }
   // Pointer movement is relative to the grip. A tap anywhere else aims the
   // light at that point. Neither action submits an answer.

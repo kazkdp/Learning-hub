@@ -30,6 +30,14 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
   const homeOf = t => { const b = t.home.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; };
   const clearTray = () => { things.forEach(t => t.el.remove()); things = []; tray.textContent = ''; };
   function moveThings(dt) {
+    // These buttons float above their placeholders. Keep both in sync
+    // across tablet rotations, before reading the centre of any item.
+    for (const t of things) if(t.fitTray&&!t.rest){
+      const size=t.fitTray();
+      if(size<=0||size===t.w)continue;
+      t.w=t.h=size;
+      t.home.style.width=t.home.style.height=t.el.style.width=t.el.style.height=size+'px';
+    }
     for (const t of things) {
       if (!t.held) { const p = t.away ? t.away() : t.rest ? t.rest() : homeOf(t); t.tx = p.x; t.ty = p.y; }
       const k = 1 - Math.exp(-dt * (t.held ? 26 : 9)); t.x = mix(t.x, t.tx, k); t.y = mix(t.y, t.ty, k); t.rot = mix(t.rot, t.trot, 1 - Math.exp(-dt * 9));
@@ -335,20 +343,14 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     }
     return sheet;
   }
-  async function camera(shots, line) {
+  async function camera(shots) {
     album ||= page(document.getElementById('side'), 4);
-    const camera = add(tray, 'scene-camera', 'button');
-    camera.setAttribute('aria-label', 'Take a photo');
-    write(line); say(line);
-    await new Promise(resolve => {
-      camera.onclick = resolve; ready(line, () => camera, null, resolve);
-    }).then(live(w.run));
-    quiet(); camera.disabled = true; w.rustle(2200, .14); w.note(530, .08, .07, .04);
+    quiet(); w.rustle(2200, .14); w.note(530, .08, .07, .04);
     const shot = w.photo(), dest = album.children[shots.length];
     shots.push(shot);
     const print = photo(document.body, shot, 'Photo ' + shots.length);
     print.classList.add('flying-print');
-    const a = centre(camera), b = centre(dest), size = dest.clientWidth;
+    const a = centre(pic), b = centre(dest), size = dest.clientWidth;
     await tween(1.05, k => {
       const scale = mix(.22,1,k) + Math.sin(k*Math.PI)*.98;
       print.style.width = size*scale + 'px';
@@ -357,7 +359,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
       print.style.rotate = (-9 * Math.sin(k*Math.PI))+'deg';
     });
     print.classList.remove('flying-print'); print.removeAttribute('style'); dest.append(print);
-    camera.remove(); w.rustle(550,.2); await wait(.32);
+    w.rustle(550,.2); await wait(.32);
   }
 
   // Tap a piece then a place, or drag. Merely picking it up has no score.
@@ -429,9 +431,10 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
       el.disabled = missing != null ? missing !== i : !!fixed?.includes(i);
       if (el.disabled) photo(el,shots[i],names[i]);
     });
-    const size = Math.min(134, (tray.clientWidth-60)/2, (tray.clientHeight-(S.guided?90:48))/(shuffled.length>2?2:1));
-    const pieces = shuffled.map(name => photoThing(name, shots[names.indexOf(name)],size));
+    const fit = () => Math.min(134, (tray.clientWidth-60)/2, (tray.clientHeight-(S.guided?90:48))/(shuffled.length>2?2:1));
+    const pieces = shuffled.map(name => photoThing(name, shots[names.indexOf(name)],fit()));
     for (const t of pieces) {
+      t.fitTray=fit;
       const a = origins?.[names.indexOf(t.name)] || centre(t.home);
       t.x = a.x; t.y = a.y; t.locked = true;
     }

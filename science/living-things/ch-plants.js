@@ -3,7 +3,7 @@ const Plants = (() => {
   'use strict';
   const STAGES = [{
     id: 'wild-flowers', band: 'y1', ref: '7', name: 'My flower book',
-    line: 'Press wild flowers for your own book.', skill: 'Naming wild flowers',
+    line: 'Find wild flowers for your own book.', skill: 'Naming wild flowers',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
       { note: 'Find a daisy, a dandelion and a buttercup' },
@@ -30,7 +30,7 @@ const Plants = (() => {
     ]
   }, {
     id: 'tree-names', band: 'y1', ref: '9', name: 'Leaf rubbing',
-    line: 'Rub the crayon and find the leaf.', skill: 'Naming trees',
+    line: 'Find the leaf that fits.', skill: 'Naming trees',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
       { note: 'Find an oak, a holly and a horse chestnut leaf' },
