@@ -107,7 +107,7 @@ LivingScene.shop = (()=>{
     });
   }
   LivingScene.paper.shop={files:{...files('tulip daffodil roseStem'),...LivingScene.lawn.files},prepare};
-  const vase=189,rim=36;
+  const vase=204,rim=36;
   function bloom(draw,f,x,y,width,angle=0){
     const id=f.name+'-'+f.colour,a=f.open||0;
     draw(id,x,y,width,{rot:angle+(f.name==='daffodil'?-.3*a:0),sx:f.name==='daffodil'?1+.12*a:1});
@@ -117,10 +117,10 @@ LivingScene.shop = (()=>{
     const thorn=name==='rose';
     draw(thorn?'roseStem':'cut-stem',x,y,thorn?52:42,{ay:.01,sy:h/(thorn?62:149),rot});
   }
-  function flower(g,draw,f,t){
+  function flower(g,draw,f,t,layer){
     const {x,y,bx,by,width}=f,angle=Math.atan2(x-bx,by-y);
-    stem(draw,f.name,x,y,Math.hypot(bx-x,by-y),angle);
-    bloom(draw,f,x,y,width,angle*.55+.023*Math.sin(t*1.7+x));
+    if(layer!=="head")stem(draw,f.name,x,y,Math.hypot(bx-x,by-y),angle);
+    if(layer!=="stem")bloom(draw,f,x,y,width,angle*.55+.023*Math.sin(t*1.7+x));
   }
   function ribbon(g,s){
     const k=s.tie;
@@ -157,6 +157,7 @@ LivingScene.shop = (()=>{
     draw('shop-door',-222,-200,208,{ax:0,ay:0,sx:Math.cos(s.door*1.98)});
     draw('counter',0,69,840,{ay:0});
     if(s.card){
+      g.save();g.translate(-265,313);g.scale(1,.96);
       g.save();g.beginPath();g.rect(46,-220,266,106);g.clip();
       const y=-79-s.slide*73;
       draw('order',180,y,246);
@@ -165,7 +166,7 @@ LivingScene.shop = (()=>{
       lines.forEach((line,i)=>g.fillText(line,181,y+6+(i-(lines.length-1)/2)*23,213));
       g.restore();g.fillStyle='#93532f';g.fillRect(49,-116,263,13);
       g.fillStyle='#e8ac6c';g.fillRect(49,-116,263,5);
-      g.fillStyle='#663923';g.fillRect(55,-118,251,4);
+      g.fillStyle='#663923';g.fillRect(55,-118,251,4);g.restore();
     }
   }
   function picture(g,draw,s,t){
@@ -186,7 +187,8 @@ LivingScene.shop = (()=>{
       g.restore();
     }
     g.save();g.translate(0,s.lower||0);
-    for(const f of s.bunch)flower(g,draw,f,t);
+    // No stem may cross the face of a flower in the front row.
+    for(const layer of ['stem','head'])for(const f of s.bunch)flower(g,draw,f,t,layer);
     if(!s.noVase){
       draw('vase',vase,rim,108,{ay:0});
       ribbon(g,s);
@@ -215,7 +217,7 @@ LivingScene.shop = (()=>{
   // Project the stem through the mouth. The five fan positions occupy two
   // staggered rows and are recalculated whenever the bunch changes size.
   function position(i,n) {
-    const dx=[[0],[-43,43],[-69,0,69],[-81,-29,29,81],[-85,-45,0,45,85]][n-1][i];
+    const dx=[[0],[-43,43],[-69,0,69],[-78,-29,29,78],[-78,-43,0,43,78]][n-1][i];
     const y=n<3?-38:n===3?(i===1?-66:-24):n===4?(i%2?-66:-7):(i%2?-69:-5);
     const x=vase+dx,by=rim+19,bx=vase+dx*.1;
     return {x,y,bx,by,width:n>3?60:71,open:1};

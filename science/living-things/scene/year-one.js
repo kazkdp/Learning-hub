@@ -42,7 +42,7 @@ LivingScene.year = (() => {
       async function place(t,el,shown=false) {
         if (!t || busy) return;
         busy=true; c.quiet(); chosen=null; t.el.classList.remove('scene-picked');
-        if (!el || (!shown && result.allow && !result.allow(t))) await home(t);
+        if (!el || (!shown && result.allow && !result.allow(t,el))) await home(t);
         else {
           if (shown) result.assist?.();
           if (fit(t,el)) {

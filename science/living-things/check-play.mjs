@@ -455,6 +455,40 @@ async function sceneLesson(id,probe,errors) {
     await page.locator(tag('dandelion')+'.filled').waitFor();
     await still('8   Named flowers',scene);
   }
+  async function shopTurn(){
+    await speed(1);
+    await press('[data-door]');
+    await wait(520);await still('1   Hinged garden door',scene);
+    await page.locator(item('tulip')).first().waitFor();
+    await tablet('turn');
+    const a=await centre(item('tulip')),b=await centre(tag('vase'));
+    await page.mouse.move(a.x,a.y);await page.mouse.down();
+    await page.mouse.move(a.x+135,a.y-24,{steps:13});
+    await still('2   Water falls from the stem',scene);
+    await page.mouse.move(b.x,b.y,{steps:10});await page.mouse.up();
+    await wait(660);await still('3   Settling in the vase',scene);await speed(2.5);
+    const ready=n=>page.waitForFunction(n=>LivingThingsGame.scene.w.S.bunch.length===n &&
+      document.querySelector('[data-part="vase"]') && !document.querySelector('[data-item][disabled]'),n);
+    await ready(1);await put('daffodil',tag('vase'));await ready(2);
+    await still('4   Turning the trumpet',scene);await put('rose',tag('vase'),true);
+    await page.locator(tag('tulip')).waitFor();await wait(580);
+    await still('5   The rose opens',scene);
+    await hang(['rose','tulip','daffodil']);
+    await ready(0);
+    for(const [i,name] of ['rose','daffodil','tulip','rose','tulip'].entries()){
+      if(i)await ready(i);
+      await put(name,tag('vase'),i%2===0);
+    }
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.bunch.length===5&&!document.querySelector('[data-item]'));
+    await wait(760);
+    await still('6   Five separate flowers',scene);
+    const end=await centre(pull('ribbon')),dx=await page.evaluate(()=>56*LivingThingsGame.scene.w.cam.s);
+    await page.mouse.move(end.x,end.y);await page.mouse.down();
+    await page.mouse.move(end.x-dx*.56,end.y-16,{steps:10});
+    await still('7   Pulling the ribbon',scene);
+    await page.mouse.move(end.x-dx,end.y-25,{steps:8});await page.mouse.up();
+    await wait(240);await still('8   Tied bow',scene);
+  }
   async function ladyTurn() {
     const bug = '.joint[aria-label="ladybird"]';
     await speed(1);
@@ -565,9 +599,10 @@ async function sceneLesson(id,probe,errors) {
     await wait(750); await press('.turn-pad');
     await speed(3); await wait(1550);
     // Dispatch on the first visible gesture, independently of the stage id.
-    await page.waitForFunction(()=>document.querySelector('[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch],[data-view]'));
+    await page.waitForFunction(()=>document.querySelector('[data-door],[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch],[data-view]'));
     const album = await page.locator(item('seed')).count();
-    if (await page.locator('[data-brush]').count()) await flowerTurn();
+    if (await page.locator('[data-door]').count()) await shopTurn();
+    else if (await page.locator('[data-brush]').count()) await flowerTurn();
     else if (await page.locator('[data-view]').count()) await placesTurn();
     else if (await page.locator('[data-torch]').count()) await torchTurn();
     else if (await page.locator('[data-move]').count()) await animalTurn();
@@ -644,7 +679,26 @@ async function sceneLesson(id,probe,errors) {
         if(flag('calm'))await press('#hear');else await wait(3300);
         if(await page.evaluate(()=>sceneRecords.length))errors.push('Hearing the word scored the answer');
       }
-      if (q.kind==='findWild'||q.kind==='pathWalk'){
+      if (q.kind==='orderFlowers'){
+        if(q.id==='shop-three')await tablet('many');
+        await miss(wrong,tag('vase'));
+        for(const [i,n] of q.need.entries()){
+          await put(n,tag('vase'),i%2===0);await wait(930);
+          if(q.id==='shop-pair' && !i){
+            await put(n,tag('vase'));await wait(850);
+            if(await page.evaluate(()=>LivingThingsGame.scene.w.S.bunch.length!==1))errors.push('Extra flower kept');
+          }
+        }
+        if(q.day){await page.locator(tag(right)).waitFor();await wait(550);await hang(q.choices);}
+      } else if(q.kind==='mixedBucket'){
+        await miss(wrong,tag(right));
+        await put(right,tag(right),true);
+      } else if(q.kind==='trumpet'){
+        await miss(wrong);await press(item(right));
+      } else if(q.kind==='buckets' || q.kind==='attach'){
+        await miss(wrong,tag(right));
+        for(const n of q.kind==='attach'?[right]:q.choices){await put(n,tag(n),true);await wait(1140);}
+      } else if (q.kind==='findWild'||q.kind==='pathWalk'){
         if(q.count)await tablet('many');
         await miss(wrong);
         for(let i=0;i<(q.count||1);i++){await press(item(right));await wait(840);}
@@ -652,7 +706,7 @@ async function sceneLesson(id,probe,errors) {
       } else if(q.kind==='sortPages'){
         await miss(wrong,tag(right));
         for(const n of q.choices){await put(n,tag(n),true);await wait(920);}
-      } else if(q.kind==='wildWords'){
+      } else if(q.kind==='wildWords'||q.kind==='shopWords'){
         await miss(wrong,tag(right));await hang(q.single?[right]:q.choices);
       } else if (q.kind==='homes' || q.kind==='mixed') {
         if (q.kind==='mixed') await miss(wrong,tag('seashore'));
