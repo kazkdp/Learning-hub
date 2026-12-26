@@ -185,7 +185,7 @@
     ], end: 'Now you put the names on.' },
 
     senses: { beats: [
-      { enter: 'me' },
+      { enter: 'meSoft' },
       { close: 'senseSee', from: 'head' },
       { label: 'eye', does: 'blinkNow', say: 'I see with my eyes.' },
       { label: 'ear', does: 'earsNow', say: 'I hear with my ears.' },
