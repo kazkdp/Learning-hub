@@ -126,21 +126,60 @@ LivingScene.animals = (() => {
     calf: {body:[-14,-93,140],head:[39,-103,82,.19,.62],back:[-54,-102,66],front:[34,-96,33],tail:[-74,-124,26,.76]},
     dog:  {body:[-10,-79,140],head:[39,-94,84,.23,.64],back:[-51,-90,62],front:[35,-88,40],tail:[-68,-103,46,.52]}
   };
+  // Neck angle and shoulder drop are measured from each resting pose.
+  const grazers={
+    cow:{...farm.cow,bow:[1.13,28]},
+    horse:{body:[-24,-100,159],head:[33,-105,109,.22,.78],bow:[1.04,17],front:[31,-107,32],back:[-45,-114,74]},
+    sheep:{body:[-17,-79,151],head:[39,-82,79,.24,.68],bow:[1.07,22],front:[32,-81,40],back:[-52,-87,54]}
+  };
+  const seal=[['seal-body',-20,-2,166,.5,1],['seal-head',36,-24,77,.24,.72],['seal-flipper',27,-26,52,.16,.28]];
+  function sealPose(d,a){
+    for(const [id,x,y,b,ax,ay] of seal){
+      const press=a.press||0,head=id.endsWith('head'),fin=id.endsWith('flipper');
+      d(id,x,y-(head?6:0)*press,b,{ax,ay,sy:fin?1:1+.17*press,
+        rot:head?.46*a.lower-.43*a.away:fin?.79*press:0});
+    }
+  }
+  function catPose(g,d,a,t){
+    const lower=a.lower,lick=a.lick||0;
+    for(const side of [-1,1]){
+      if(side>0){
+        d('cat-tail',-52,-77,83,{ax:.09,ay:.67,sx:-1,rot:.1+.12*Math.sin(t*3)});
+        g.save();g.translate(-38,-80);g.rotate(.39*lower);g.translate(38,80);
+        const coat=()=>d('cat-body',19,-82,174,{sx:-1});
+        g.save();g.clip(new Path2D('M-74 -137H44L64 -94L70 -36H-74Z'));coat();g.restore();
+        g.translate(55,-82);g.rotate(.49*lower-.36*a.away);g.translate(-55,82);
+        g.clip(new Path2D('M41 -145H121V-53L60 -50Q33 -65 41 -145Z'));coat();g.restore();
+      }
+      for(const front of [false,true]){
+        const [dx,lift]=foot(a,front===(side===1)?.5:0),up=front&&side===1?lick:0;
+        const h=front?74.7:73.9;
+        g.save();g.translate((front?59:-40)+side*9,-h+(front?32*lower:0));
+        g.rotate(-1.26*up);
+        g.transform(1,0,dx/h,1+(lift-(front?32*lower:0)-21*up)/h,0,0);
+        d(front?'cat-arm':'cat-leg',0,0,front?37:42,{sx:-1,ay:0});g.restore();
+      }
+    }
+  }
   function farmPose(g,d,a,t){
-    const r=farm[a.name],air=Math.sin(a.stride*.196)*2+Math.sin(2*t)*.68;
+    const r=a.dining?grazers[a.name]:farm[a.name],air=Math.sin(a.stride*.196)*2+Math.sin(2*t)*.68;
+    const drop=(r.bow?.[1]||0)*(a.lower||0);
     const put=(part,x,y,b,o)=>d(a.name+'-'+part,x,y,b,o);
     for(const side of [-1,1]){
       if(side===1){
-        const [x,y,width,ax]=r.tail;
-        put('tail',x,y+air,width,{ax,ay:.06,rot:.22+a.wiggle*.74+.036*Math.sin(t*2)});
+        if(r.tail){
+          const [x,y,width,ax]=r.tail;
+          put('tail',x,y+air,width,{ax,ay:.06,rot:.22+a.wiggle*.74+.036*Math.sin(t*2)});
+        }
         const [cx,cy,b]=r.body;
-        put('body',cx,cy+air,b);
+        put('body',cx,cy+air+drop*.46,b,{rot:drop/109});
         const [hx,hy,hb,px,py]=r.head;
-        put('head',hx,hy+air,hb,{ax:px,ay:py,rot:(a.nod||0)+.014*Math.sin(t*2)});
+        put('head',hx,hy+air+drop,hb,{ax:px,ay:py,rot:(a.nod||0)+(r.bow?.[0]||0)*(a.lower||0)-.4*(a.away||0)+.014*Math.sin(t*2)});
       }
       for(const part of ['front','back']){
         const [x,y,b]=r[part],[dx,dy]=foot(a,(part==='front')===(side===1)?.5:0);
-        g.save();g.translate(x+side*7,y+air);g.transform(1,0,dx/-y,1+(dy-air)/-y,0,0);
+        const shift=air+(part==='front'?drop:0);
+        g.save();g.translate(x+side*7,y+shift);g.transform(1,0,dx/-y,1+(dy-shift)/-y,0,0);
         put(part,0,0,b,{ay:0});g.restore();
       }
     }
@@ -190,6 +229,37 @@ LivingScene.animals = (() => {
     const [x,y] = point[part] || [0,-65];
     return {x:a.x+x*a.size,y:a.y+y*a.size};
   }
+  // Use the original birds' paper. The bends are at the two narrow
+  // stretches of the S-shaped neck, under the feathers on the next piece.
+  function wade(g,d,a,time){
+    const bend=a.lower||0,drop=bend*17+Math.sin(a.stride*.196)*1.8;
+    for(const side of [-1,1]){
+      const [dx,lift]=foot(a,side===1?.5:0);
+      g.save();g.translate(-15+side*10,-102+drop);
+      g.transform(1,0,dx/100,1+(lift-drop)/101,0,0);
+      d('heron-leg',0,0,68,{ax:.7,ay:.06,sx:-1});g.restore();
+    }
+    const piece=path=>{
+      g.save();g.clip(new Path2D(path));
+      d('heron-body',-52,-239,127,{ax:1,ay:0,sx:-1});g.restore();
+    };
+    const hinge=(x,y,r)=>{g.translate(x,y);g.rotate(r);g.translate(-x,-y);};
+    g.save();g.translate(0,drop);
+    hinge(-14,-112,.73*bend);
+    piece('M-55 -165H2Q21 -193 36 -164V-84H-55Z');
+    d('heron-wing',-2,-143,134,{ax:.14,ay:.38,sx:-1,rot:-.36-.32*bend});
+    const joint=(x,y,r)=>{
+      g.save();g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.clip();
+      d('heron-body',x,y,157,{ax:(75-x)/127,ay:(y+239)/148,sx:-1});g.restore();
+    };
+    joint(18,-173,13);
+    hinge(18,-173,1.95*bend);
+    piece('M-25 -207Q-13 -216 1 -204L32 -184Q34 -163 16 -164Q4 -168 3 -178Z');
+    joint(-14,-207,9);
+    hinge(-14,-207,-1.21*bend-.42*(a.away||0)+.012*Math.sin(time*2));
+    piece('M-58 -244H82V-205H-1Q-13 -193 -26 -204H-58Z');
+    g.restore();
+  }
   function paint(ctx,draw,a,time=0) {
     const {name,flap,air,hop,tuck,wiggle,slide,missing} = a;
     const breathe = Math.sin(time*2.2), bird = birds[name];
@@ -204,8 +274,11 @@ LivingScene.animals = (() => {
       put(id,0,0,width,.5,0,0,sx); ctx.restore();
     }
     const rock = Math.sin(a.stride*(name==='tortoise'?.33:.196))*2;
-    if (a.rest) rest(ctx,draw,a,time);
-    else if (farm[name]) farmPose(ctx,draw,a,time);
+    if (a.dining&&name==='heron')wade(ctx,draw,a,time);
+    else if(a.dining&&name==='cat')catPose(ctx,draw,a,time);
+    else if(a.dining&&name==='seal')sealPose(draw,a);
+    else if (a.rest) rest(ctx,draw,a,time);
+    else if (farm[name]||a.dining&&grazers[name]) farmPose(ctx,draw,a,time);
     else if (runners[name]) { if(a.face===-1)ctx.scale(-1,1);runPose(ctx,a,time); }
     else if (rigs[name]) articulated(ctx,draw,a,time);
     else if (name==='crab') {
@@ -253,14 +326,17 @@ LivingScene.animals = (() => {
         step(cat?'arm':'leg',(cat?61:41)+d*9,cat?-74.7:-38.2,cat?37:29,d>0?.5:0,cat?-1:1);
       }
       if (!cat) {
-        put('head',36,-39+rock+breathe,67,.05,.6,-.08*breathe);
+        put('head',36,-39+rock+breathe,67,.05,.6,-.08*breathe+.54*(a.lower||0)-.4*(a.away||0));
         put('shell',-16,-18+rock,158,.5,1,wiggle*.09);
       }
     } else if (name==='rabbit') {
       const fold = a.fold || 0, push = a.stretch || 0;
       put('tail',-81,-46,44,.5,.5,.35*hop);
       for (const d of [-1,1]) {
-        if (d===1) put('body',6,-14+fold*9,181,.5,1,-.14*hop,-1,1-fold*.14);
+        if (d===1){
+          const tilt=a.dining?-.14+.22*a.lower-.35*a.away:0;
+          put('body',6,-14+fold*9,181,.5,1,tilt-.14*hop,-1,1-fold*.14);
+        }
         put('leg',-42+d*7,-66+fold*10,100,.32,.22,1.38*push,-1,1-.15*fold);
         put('arm',42+d*8,-59+fold*10,60,.26,.21,-.58*hop,-1,1-.16*fold);
       }

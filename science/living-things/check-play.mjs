@@ -292,6 +292,29 @@ async function sceneLesson(id,probe,errors) {
     }
   }
   const moving = n=>'[data-move="'+n+'"]';
+  async function dinnerTurn(){
+    const feed=async name=>{
+      await page.locator(item(name)).waitFor();await wait(190);
+      await put(name,tag('stone'),true);
+      await page.waitForFunction(n=>LivingThingsGame.scene.w.S.meal===n,name);
+    };
+
+    await speed(1.75);await tablet('turn');await feed('grass');
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.cast[0]?.x>-226);await pose('1   Hop',0,'hop',.45,2.4);
+    await pose('2   Rabbit nibbles',0,'lower',1,3);
+    await page.locator(item('grass')).waitFor({state:'detached'});
+    await feed('grass');await pose('3   Cow stepping',1,'stride',212,2);
+    await pose('4   Cow munching',1,'lower',.96,3);
+    await press(moving('cow'));await feed('fish');
+    await pose('5   From the stream',0,'stride',254,2);
+    await pose('6   Beak to the dish',0,'lower',1,3);
+    await feed('carrot');await pose('7   Turning away',1,'away',.93,3);
+    await feed('fish');await pose('8   Licking a paw',1,'lick',.94,3);
+    await press(moving('cat'));
+    await page.locator(tag('herbivore')).waitFor();await wait(470);
+    await tablet('names');
+    await hang(['carnivore','herbivore']);
+  }
   async function drawerTurn(){
     const pairs=[['goldfish','fish'],['frog','amphibian'],['sand-lizard','reptile'],['duck','bird'],['cat','mammal']];
     for(const [i,[n,group]] of pairs.entries()){
@@ -895,6 +918,7 @@ async function sceneLesson(id,probe,errors) {
       await blossomTurn();
     }else if(id==='tree-year')await yearTurn();
     else if(id==='tree-names')await rubbingTurn();
+    else if(id==="two-diets")await dinnerTurn();
     else if(id==="animal-parts")await drawerTurn();
     else if(id==="mammals")await barnTurn();
     else if(id==="reptiles")await wallTurn();
@@ -1005,6 +1029,31 @@ async function sceneLesson(id,probe,errors) {
         if(heard.changed)errors.push('Hearing the word affected the answer');
         if(heard.words.at(-1)!==q.read || heard.words.length!==spoken.length+1)errors.push('Speaker did not read '+q.read+' immediately');
       }
+      if(id==='two-diets'&&q.kind==='hungry'){
+        await speed(1.8);
+        await put(wrong,tag('stone'),true);
+        const rabbit=q.who==='rabbit';
+        const shot=async(label,test)=>{
+          if(flag('no-film'))return;
+          await page.waitForFunction(test);
+          await speed(0);await still(label,scene);
+          if(label.startsWith('7'))await page.locator(scene).screenshot({path:join(out,'beak.jpg')});
+          await speed(1.8);
+        };
+        if(rabbit){
+          await shot('1   In the air',()=>LivingThingsGame.scene.w.S.cast[0]?.x>-222&&LivingThingsGame.scene.w.S.cast[0]?.hop>.61);
+          await shot('2   Nose down',()=>LivingThingsGame.scene.w.S.cast[0]?.lower>.88);
+        }else if(q.who==='heron'){
+          await shot('5   Stepping',()=>LivingThingsGame.scene.w.S.cast[0]?.x<212);
+          await shot('6   Neck bending',()=>LivingThingsGame.scene.w.S.cast[0]?.lower>.46);
+        }
+        await page.waitForFunction(tip=>document.getElementById('feedback').textContent===tip,q.tip);
+        await wait(940);await put(right,tag('stone'));
+        if(!q.day){
+          await shot(rabbit?'3   Nibbling':'7   Taking the fish',()=>LivingThingsGame.scene.w.S.left<.99);
+          await shot(rabbit?'4   Last bite':'8   Last bite',()=>LivingThingsGame.scene.w.S.left<.45);
+        }
+      }else
       if(id==='animal-parts'){
         if(q.kind==='sort'){
           if(q.id==='drawer-five')await tablet('many');
