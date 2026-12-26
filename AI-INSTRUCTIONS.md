@@ -2,7 +2,7 @@
 
 Give this whole file to any AI that builds a game for the hub, with the idea. It is the technical contract: the page skeleton, the shared scripts, the calls a game makes, and what to hand back. How the game should look, teach, help and reward is in `RULES.md` (the 🔒 rules there are Kas's own; follow them exactly).
 
-The hub is a website of separate pages for an autistic / SEND learner in the UK, on a Chromebook (1366×650), tablet or phone. The hub already does the top bar, stars, saving, voice, the Sensory Profile, the grown-ups lock, the tap guard and levelling. Your job is only the game itself.
+The hub is a website of separate pages for an autistic / SEND learner in the UK, on a Chromebook (1366×650) or tablet. Don't design games for phones. The hub already does the top bar, stars, saving, voice, the Sensory Profile, the grown-ups lock, the tap guard and levelling. Your job is only the game itself.
 
 ## 1. The page
 
@@ -157,7 +157,7 @@ Claude then registers it: the hub's contents (`list.txt`), its place in the curr
 
 ## 7. Check it
 
-In the repo: `node tools/check-game.mjs <page>` then `node tools/check-all.mjs`. Without the repo: play it at 1366×650 and 390×844 (also sideways) with no console errors, and go through the checklist in `RULES.md` §12.
+In the repo: `node tools/check-game.mjs <page>` then `node tools/check-all.mjs`. Without the repo: play it at 1366×650, 1024×768 and 768×1024 with no console errors, and go through the checklist in `RULES.md` §12.
 
 ## Smallest possible example
 

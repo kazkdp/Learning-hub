@@ -102,7 +102,7 @@ When you change a shared file:
 ## Before it goes live
 
 - `node tools/check-game.mjs <your page>` and `node tools/check-all.mjs` pass (`check-all` runs every check, the unit tests included).
-- You have looked at screenshots and played it in a browser, clicking only what can be seen (a scripted click can press a button a child can't see), on a Chromebook size (1366×650) and a phone size (390×844), with no errors in the console.
+- You have looked at screenshots and played it in a browser, clicking only what can be seen (a scripted click can press a button a child can't see), on a Chromebook size (1366×650) and a tablet both ways (1024×768 and 768×1024), with no errors in the console. Games are not tested on phone sizes; the hub and section pages, `parent-report.html`, `my-stars.html`, the Library and Story Time still are (390×844).
 - Kas has said "publish" or "go live" (Library books are the one exception, above). Then push to `main`, wait up to 10 minutes, and check the live page.
 
 ## Good to know
