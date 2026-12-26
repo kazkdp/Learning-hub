@@ -167,19 +167,19 @@ LivingScene.lessons.amphibians=(()=>{
     else F.creature(g,d,n,x,y,k,t);
   }
   async function findLife(api,q,result){
-    const s=P.start(api,[],{line:-45,other:q.step===3});
+    const s=P.start(api,[],{line:q.before?-148:-45,other:q.step===3});
     const rows=F.row(q.order,q.before?82:42,q.choices.length===2?518:586);
     const cards=q.order.includes('robin');
     let chosen,scale=0;
     s.overlay=(g,d,t)=>{
       if(cards)F.cards(g,rows);
-      if(q.before)animal(g,d,q.before,-24,-99,.8,t);
+      if(q.before)animal(g,d,q.before,-24,-80,.8,t);
       for(const [n,x,y] of rows){
         const k=n===chosen?scale:0;
         animal(g,d,n,x,y-26*k,(q.order.length===2?1:.76)+.09*k,t);
       }
     };
-    chosen=await F.touch(api,q,result,rows,cards?'card':undefined);
+    chosen=await F.touch(api,q,result,rows,cards?'card':q.before?'ring':undefined);
     await api.w.tween(.85,k=>scale=Math.sin(k*Math.PI));
     if(q.climb){
       const x=rows.find(r=>r[0]===chosen)[1];

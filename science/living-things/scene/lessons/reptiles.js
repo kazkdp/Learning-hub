@@ -13,6 +13,18 @@ LivingScene.lessons.reptiles=(()=>{
       fill('#b0bd56','M0 53Q210 96 428 52T820 69V390H0Z');
       fill('#c6cb68','M0 146Q164 71 405 118T820 117V390H0Z');
     });
+    // Three courses at the scale of the grass, with light on the top edges.
+    LivingScene.year.paint(box,'low-wall',170,80,g=>{
+      for(const [row,ends] of [[0,[9,78,161]],[1,[3,46,114,167]],[2,[0,92,170]]]){
+        for(let i=1;i<ends.length;i++){
+          const x=ends[i-1]+1,y=2+row*26,b=ends[i]-x-1;
+          g.save();g.translate(x,y);
+          g.fillStyle=box.paper(['#d59975','#cd8761','#de9c76'][(i+row)%3],box.art.grain);
+          g.beginPath();g.roundRect(0,0,b,24,4);g.fill();
+          g.fillStyle='#ffdc94';g.fillRect(4,1,b-8,3);g.restore();
+        }
+      }
+    });
     LivingScene.year.paint(box,'cool-shade',240,240,g=>{
       const shade=g.createRadialGradient(120,120,0,120,120,120);
       shade.addColorStop(0,'#3d7db2ac');shade.addColorStop(.74,'#3d7db2ac');
@@ -211,10 +223,10 @@ LivingScene.lessons.reptiles=(()=>{
       sunshine(d,sun,-123,t);bank(d);
       for(const [name,x,y,b] of rows){
         if(name==='bush'||name==='shade')d('bush',x,y-47,b*.91);
-        if(name==='wall')d('cool-wall',x,y-49,b,{sy:2.55});
+        if(name==='wall')d('low-wall',x,y-35,b*.88);
         if(tort)d('grass',x,y+49,78,{ay:1});
         else d('stone',x,y,158);
-        if(name!=='sun')d('cool-shade',x,y,b*1.14,{sy:tort?.59:.49,a:.75});
+        if(name!=='sun')d('cool-shade',x,y+(tort?17:0),b*1.14,{sy:tort?.54:.49,a:.75});
       }
     };
     await F.touch(api,q,result,rows,'ring');
