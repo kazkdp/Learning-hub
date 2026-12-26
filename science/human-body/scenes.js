@@ -173,7 +173,7 @@
     ], end: 'Now you find more.', first: 'heel' },
 
     label: { beats: [
-      { enter: 'me' },
+      { enter: 'meSoft' },
       { say: 'A science book puts names on pictures.' },
       { label: ['shoulder', 'elbow', 'hand', 'knee', 'foot'] },
       { say: 'Each name points to its part.' },
