@@ -816,7 +816,7 @@
       aet: ['aet-learn', 'aet-comm'],
       summary: 'Pointing to, naming and labelling the parts of the body (big parts, face, hands, feet, back), the five senses, left and right, then what is missing and which label is wrong. Reception to Year 2.',
       stages: [
-        { id: 'big',       name: 'Big parts',             skill: 'Body parts',              band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'Play “touch your head, touch your feet” slowly, one part at a time.' },
+        { id: 'big',       name: 'Big parts',             skill: 'Body parts',              band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'In the bath, say “touch your tummy”, then let him say one for you to do.' },
         { id: 'face',      name: 'My face',               skill: 'Parts of the face',       band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'In a mirror, point to your eyes, nose, mouth and ears and name each one.' },
         { id: 'name',      name: 'What is it called?',    skill: 'Naming body parts',       band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'Point to a part of your own body and wait for him to say its name.' },
         { id: 'more',      name: 'More parts',            skill: 'Body parts',              band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Bend and name: elbows, knees and neck while getting dressed.' },
@@ -3354,7 +3354,7 @@
   }
 
   var api = {
-    version: 66,
+    version: 67,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
