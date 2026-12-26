@@ -712,6 +712,34 @@ async function sceneLesson(id,probe,errors) {
     await wait(220); await page.mouse.up();
     await page.locator('.cycle[data-settled="seed"]').waitFor();
   }
+  async function season(i,frames={}){
+    const ring=page.locator('.year-wheel .cycle.is-turning');
+    await ring.waitFor();
+    const b=await ring.boundingBox(),a=await page.evaluate(()=>LivingThingsGame.scene.w.S.at);
+    const point=t=>page.mouse.move(b.x+b.width*(.5+.375*Math.cos(t)),b.y+b.height*(.5-.375*Math.sin(t)));
+    await point(0);await page.mouse.down();
+    for(let j=1;j<=12;j++){
+      await point((i-a)*Math.PI*j/24);
+      if(frames[j])await still(frames[j],scene);
+    }
+    await page.mouse.up();
+    await page.locator('.cycle[data-settled="'+['summer','autumn','winter','spring'][i%4]+'"]').waitFor();
+  }
+  async function yearTurn(){
+    await speed(1.8);await tablet('turn');
+    await still('1   Two green crowns',scene);
+    await season(1,{7:'2   Changing colour',12:'3   First leaves loose'});
+    await page.waitForFunction(()=>document.querySelector('#line').innerText.trim()==='turn');
+    await wait(1800);
+    await season(2,{4:'4   Drifting down'});
+    await centre(tag('holly'));await still('5   Winter',scene);
+    await press(tag('holly'));await page.waitForFunction(()=>LivingThingsGame.scene.w.S.slide>.28);
+    await still('6   Sliding snow',scene);await wait(1900);
+    await season(3,{12:'7   New leaves'});
+    await press(tag('oak'));await page.locator('.year-prints canvas').nth(3).waitFor();await wait(2100);
+    await still('8   The oak’s year',scene);await season(2);
+    await centre(tag('evergreen'));await wait(620);await hang(['evergreen','deciduous']);
+  }
   async function roundTurn() {
     const width = (await page.locator(scene).boundingBox()).width;
     for (let day=1;day<=2;day++) {
@@ -773,7 +801,8 @@ async function sceneLesson(id,probe,errors) {
     // Dispatch on the first visible gesture, independently of the stage id.
     if(id!=='plant-tree')await page.waitForFunction(()=>document.querySelector('[data-door],[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch],[data-view]'));
     const album = await page.locator(item('seed')).count();
-    if(id==='tree-names')await rubbingTurn();
+    if(id==='tree-year')await yearTurn();
+    else if(id==='tree-names')await rubbingTurn();
     else if(id==="reptiles")await wallTurn();
     else if(id==="amphibians")await lifeTurn();
     else if(id==="fish-birds")await pondTurn();

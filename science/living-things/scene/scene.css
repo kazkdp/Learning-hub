@@ -133,3 +133,8 @@
 .scene-thing.long-word,.label-slot.long-word {font-size:20px;line-height:1.02;padding:7px 9px 2px;min-width:0;white-space:normal}
 .paper-scene .label-slot.long-word.filled {min-width:0;padding:7px 9px 2px}
 .long-word::before {top:2px!important;width:6px!important;height:6px!important}
+.year-wheel {position:absolute;bottom:2%;left:50%;translate:-50% 0;width:min(32cqw,45cqh)}
+.year-wheel .cycle {width:100%}
+.year-wheel .cycle-stop .scene-print {border-width:2px}
+.year-wheel+.paper-cue {--tag:68px;height:29px}
+.year-prints {position:absolute;bottom:3%;left:2%;display:grid;grid-template-columns:repeat(2,10cqw);gap:4px}
