@@ -306,7 +306,23 @@
         return P.to(shut, 450);
       } };
   }
+  function felt(C, part) {
+    const [x, y] = BodyArt.anchor('meSoft', part);
+    if (!C.a.feather) Object.assign(C.a, { featherX: x + 24, featherY: y });
+    C.touched(part);
+    return [[{ feather: 1, featherX: x + 18, featherY: y }, 750], [{ featherX: x + 6 }, 750]];
+  }
   const MOVES = {
+    armFelt: (_, C) => felt(C, 'arm'),
+    footFelt: (_, C) => felt(C, 'foot'),
+    tummyFelt: (_, C) => felt(C, 'tummy'),
+    allFelt: (still, C) => {
+      ['cheek', 'shoulder', 'arm', 'tummy', 'hand', 'leg', 'knee', 'foot'].forEach((n, i) => setTimeout(() => C.touched(n, 74), still ? 0 : i * 360));
+      return [[{}, 3200]];
+    },
+    armMoves: () => [[{ armL: 9, elbowL: 6 }, 750], [{ armL: 9 }, 450]],
+    footMoves: () => [[{ hipL: 8 }, 750], [{ hipL: 8 }, 450]],
+    no: () => again(1, [[{ head: 6 }, 650], [{ head: -6 }, 800]]),
     elbows: () => [[{ armR: 12, armL: 12, elbowR: 88, elbowL: 88 }, 1100], [{ elbowR: 88, elbowL: 88 }, 700]],
     knees: (_, C) => [[crouch(C, 18), 1000], [crouch(C, 18), 700]],
     swing: () => [[{ armR: 62 }, 1250], [{ armR: 62 }, 650]],

@@ -219,7 +219,7 @@
     ], end: 'Now you find more.', first: 'tongue' },
 
     skin: { beats: [
-      { enter: 'me' },
+      { enter: 'meSoft' },
       { does: 'armFelt', say: 'I feel with my skin.' },
       { does: 'allFelt', say: 'My skin covers all of me.' },
       { prop: 'feather', at: [0.7, 0.42], h: 150 },

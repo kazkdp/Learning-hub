@@ -264,7 +264,7 @@
       mid: () => who.parts.head.at[0], size,
       ground(o) { const low = (q) => Math.max(...SIDES.map((s) => through(places(who, q)['lowerLeg' + s], part(who, 'foot' + s).at)[1])); return Object.assign({}, o, { y: low({}) - low(Object.assign({}, o, { y: 0 })) }); },
       feel(x, y, r) { if (lastFelt && Math.hypot(lastFelt[0] - x, lastFelt[1] - y) < 26 * size) return; lastFelt = [x, y]; feel(x, y, 52 * size); },   // where the feather goes (theatre.js { brush, own: 'feel' })
-      touched: (n, r) => { const p = n === 'hand' ? C.point('handL') : A.anchor('me', n); feel(p[0], p[1], r || 60); },
+      touched: (n, r) => { const p = n === 'hand' ? C.point('handL') : A.anchor(soft ? 'meSoft' : 'me', n); feel(p[0], p[1], r || 60); },
       layer(n, k) { g.querySelectorAll('[data-layer="' + n + '"]').forEach((e) => e.setAttribute('opacity', k)); },
     });
     return C;
@@ -408,7 +408,11 @@
     A.addView('meRoom', { box: [x, y - 100, w, h + 100], hits, anchors, draw: () => svg('body') });
     softView('meRoom', 'body', { box: [x, y - 100, w, h + 100], hits, anchors });
     // the feather is on one place (my skin, Year 1)
-    [['meFeather', 'arm', 20, 0], ['footFeather', 'foot', 26, -30], ['tummyFeather', 'tummy', 150, 10]].forEach(([v, n, dx, dy]) => A.addView(v, { box: A.box('front'), hits, anchors, draw: () => '<g data-bright="' + (anchors[n][0] + dx - 30) + ' ' + (anchors[n][1] + dy - 70) + ' 90 100">' + svg('body', null, { feather: 1, featherX: anchors[n][0] + dx, featherY: anchors[n][1] + dy }) + '</g>' }));
+    [['meFeather', 'arm', 20, 0], ['footFeather', 'foot', 26, -30], ['tummyFeather', 'tummy', 150, 10]].forEach(([v, n, dx, dy]) => {
+      const [x, y] = A.anchor('meSoft', n), set = { feather: 1, featherX: x + dx, featherY: y + dy };
+      A.addView(v, { box: A.box('front'), hits: A.hits('meSoft'), anchors: Object.fromEntries(Object.keys(anchors).map((id) => [id, A.anchor('meSoft', id)])),
+        draw: () => '<g data-bright="' + (set.featherX - 30) + ' ' + (set.featherY - 70) + ' 90 100">' + svg('body', null, set, true) + '</g>' });
+    });
   }
   /* The figure as a card that turns over (Year 2, front and back): turn is 0 (my front) to 1 (my back). The card narrows to its edge,
      and its other side opens out. */
