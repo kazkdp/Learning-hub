@@ -1,51 +1,88 @@
+// One sitting tabby for the basket and the meadow. The strips are printed
+// straight, with their roots at the bottom and their ends under the next joint.
+LivingScene.tabby=(()=>{
+  const cream='#fff0ce',ginger='#e59443',stripe='#ad5125';
+  let neck,tail;
+  function prepare(box){
+    const paint=(name,w,h,fn)=>LivingScene.year.paint(box,'tabby-'+name,w,h,fn);
+    function strip(w,h,fn){
+      const c=box.sheet(w*4,h*4),g=c.getContext('2d');g.scale(4,4);
+      fn((colour,path)=>{g.fillStyle=box.paper(colour,box.art.grain);g.fill(new Path2D(path));});
+      return c;
+    }
+    tail=strip(22,124,f=>{
+      f(ginger,'M0 124L2 10C2 -2 20 -2 20 10L22 124Z');
+      for(let y=24;y<115;y+=24)f(stripe,'M2 '+y+'q9 4 18 0v10q-9 5 -18 0Z');
+      f(cream,'M2 17C0 -6 22 -6 20 17Q10 21 2 17');
+    });
+    neck=strip(51,78,f=>{
+      f(ginger,'M0 78L5 0H45L51 78Z');
+      f(cream,'M32 0H45L51 78H21Q36 52 32 0');
+      f(stripe,'M3 28Q11 36 23 33Q15 41 2 39Z');
+    });
+    paint('body',126,116,(g,f)=>{
+      f('#b45929','M83 49H108L115 100Q132 112 117 114H87Z');
+      f(ginger,'M5 105C-11 61 19 58 43 21C60 -6 109 -9 110 31Q111 56 89 86L49 111Z');
+      f(cream,'M103 13Q114 51 90 80L73 70Q94 36 103 13');
+      f(stripe,'M31 38Q45 36 58 56L24 46ZM49 15Q55 32 72 39L60 6Z');
+      f('#ed9f4b','M4 105C-17 48 76 33 60 100Q83 110 63 115H22Q8 114 4 105');
+      f(stripe,'M4 76Q21 69 31 80L2 84ZM14 65Q31 58 43 72Z');
+      f('#f2aa53','M66 46Q76 35 90 48L89 102Q112 114 92 115H73Z');
+      f(cream,'M72 102Q103 98 100 113Q96 116 73 115Z');
+      f('#ffd795','M9 74Q21 52 44 61Q25 47 9 74');
+    });
+    paint('head',90,86,(g,f)=>{
+      f(stripe,'M48 30Q64 -3 70 2L73 41Z');
+      f('#f5ac55','M12 34L5 2Q8 -2 37 21C68 15 74 36 79 50L88 55C87 85 23 97 7 62Q1 46 12 34');
+      f('#cf6942','M13 12L30 25L18 34Z');
+      f(stripe,'M40 21L49 20L45 36ZM53 20L62 22L56 34ZM7 43L30 48L6 51ZM8 57L31 55L13 65');
+      f(cream,'M34 78Q52 69 59 55Q67 51 86 55Q90 81 49 83Z');
+      f('#703822','M76 54Q95 49 85 60Q80 61 76 54');
+      f('#774126','M68 65Q78 69 82 59Q80 72 68 65');
+      for(const y of [60,65,70])f('#fff9e9','M65 '+y+'l-35 '+(y-65)+' 35 2');
+    });
+    paint('tuft',19,30,(g,f)=>{
+      f(ginger,'M1 30Q6 14 1 0L11 11L13 4Q22 17 16 30Z');
+      f('#fac071','M1 0L10 11L6 10Z');
+    });
+  }
+  function draw(g,d,a,t){
+    const {strip,follow}=LivingScene.motion,k=a.lower||0,h=a.fluff||0;
+    const p=follow(a,t,{base:.18+.97*k,middle:.34+1.58*k,top:.31+2.33*k,face:.85*k,
+      tip:-.51+.17*Math.sin(t*1.47)},{base:12,middle:10,top:9,face:8,tip:6});
+    g.save();g.translate(a.x,a.y);g.scale(a.size,a.size);
+    strip(g,tail,-45,-23,124,22,[-1.95,-1.67,-1.35,-1.13,p.tip]);
+    for(let i=0;i<12;i++){
+      const r=i/11;
+      d('tabby-tuft',-57+61*r,-29-61*r+3*Math.sin(r*6),24,{ay:1,rot:-1.43+.62*r+1.46*(1-h)});
+    }
+    const breath=.016*Math.sin(t*2);
+    const end=strip(g,neck,16,-79,65,51,[p.base,p.middle+breath,p.top]);
+    d('tabby-body',-72,0,126,{ax:0,ay:1});
+    g.translate(end.x,end.y);g.rotate(p.face+breath);
+    d('tabby-head',-32,-59,90,{ax:0,ay:0});
+    const blink=Math.max(a.shut||0,Math.max(0,1-Math.abs(t%4.6-3.9)*9));
+    g.translate(26,-15);
+    if(blink<.95){
+      g.fillStyle='#442820';g.beginPath();g.ellipse(0,0,6,7*(1-blink),0,0,7);g.fill();
+      g.fillStyle='#fff';g.beginPath();g.arc(2,-2,2*(1-blink),0,7);g.fill();
+    }else{
+      g.strokeStyle='#572d1b';g.lineWidth=2.4;g.beginPath();g.moveTo(-7,0);g.quadraticCurveTo(0,5,7,0);g.stroke();
+    }
+    g.restore();
+  }
+  return {draw,prepare};
+})();
 LivingScene.lessons.mammals=(()=>{
   const A=LivingScene.animals,F=LivingScene.wild,L=LivingScene.glass;
   const parts=(list,keys)=>Object.keys(list).flatMap(n=>keys.split(' ').map(k=>n+'-'+k));
-  const prints={};
-  const room='barnWall straw cradle quilt hutch hutchDoor stall halfDoor portrait';
+  const room='barnWall straw cradle pool portrait';
   const farm=parts(A.farm,'body head front back tail'),rest=parts(A.mothers,'rest mother young');
-  LivingScene.paper.barn={files:{...LivingScene.year.files('hen chick polarBear squirrel barnMouse',[room,...farm,...rest,'badgerFur dogFur squirrelFur puppy bearCub robinChick swan goldfish-body'].join(' ')),...LivingScene.pond.files('cat rabbit frog robin duck tortoise','catFur fur feathers sideFin tailFin backFin kitten baby duckling pigeon badger child','sand-lizard-body sand-lizard-front sand-lizard-back sand-lizard-tail')},prepare(box){
+  LivingScene.paper.barn={files:{wind:'scene/wind.svg',...LivingScene.year.files('hen chick polarBear squirrel barnMouse',[room,...farm,...rest,'badgerFur dogFur squirrelFur puppy bearCub robinChick swan goldfish-body'].join(' ')),...LivingScene.pond.files('cat rabbit frog robin duck tortoise','catFur fur feathers sideFin tailFin backFin kitten baby duckling pigeon badger child','sand-lizard-body sand-lizard-front sand-lizard-back sand-lizard-tail')},prepare(box){
     L.prepare(box);A.bind(box.art);
-    for(const key of [...rest,'quilt','cat-mother'])prints[key]=box.art[key];
+    Tabby.prepare(box);
   }};
 
-  // Cut short overlapping locks from the very same stripes. Their roots
-  // stay fixed. Only the tips fold, with a short independent recovery.
-  function coat(a,w){
-    const im=prints[a.name+'-rest'],scale=200/im.width;
-    const locks=[];
-    for(let j=0;j<7;j++)for(let i=0;i<27;i++){
-      const x=-57+i*5+(j%2)*2.5,y=-64+j*5+Math.sin(i*73)*1.4;
-      const path=new Path2D();
-      path.moveTo(-4,0);path.quadraticCurveTo(-2,7,5,11);
-      path.lineTo(4,7);path.lineTo(8,9);path.quadraticCurveTo(5,6,4,0);
-      path.closePath();locks.push({x,y,path,at:-10});
-    }
-    a.brush=(x,y,dir)=>{
-      for(const l of locks){
-        const r=Math.hypot(l.x-x,l.y+5-y);
-        if(r<20){l.at=w.clock;l.bend=(1-r/20)**.65*dir;}
-      }
-    };
-    a.coat=g=>{
-      for(const {x,y,path,at,bend} of locks){
-        if(w.clock-at>.64)continue;
-        const k=bend*(1-w.part(w.clock-at,0,.64));
-        g.save();g.translate(x,y);g.transform(1,0,k*1.1,1-.49*Math.abs(k),0,0);
-        g.clip(path);g.drawImage(im,-100-x,-im.height*scale-y,200,im.height*scale);
-        g.strokeStyle='rgba(103,47,13,'+Math.abs(k)*.78+')';g.lineWidth=1.12;g.stroke(path);g.restore();
-      }
-    };
-    a.blink=(g,b,ax,ay)=>{
-      if(a.name!=='cat'||!a.chin)return;
-      const im=prints['cat-mother'],k=a.chin;
-      g.save();g.scale(b/im.width,b/im.width);g.translate(-ax*im.width,-ay*im.height);
-      g.beginPath();g.ellipse(197,151,19,19,0,0,Math.PI*2);g.clip();
-      g.drawImage(im,150,118,41,25,176,131,41,k*40);
-      g.strokeStyle='#572c15';g.lineWidth=3;
-      g.beginPath();g.moveTo(181,135+15*k);g.quadraticCurveTo(197,141+25*k,213,142+10*k);g.stroke();g.restore();
-    };
-  }
   function mother(name,x=0,y=0,size=1){
     return {...A.animal(name,x,y,size),rest:true,chin:0,watch:0};
   }
@@ -55,12 +92,7 @@ LivingScene.lessons.mammals=(()=>{
     for(let i=0;i<count;i++){
       const x=3+(i-(count-1)/2)*36,y=13+3*Math.cos(i*3)+17*(1-settle);
       const sip=Math.sin(t*3.1+i*2)*settle;
-      const id=a.name+'-young',im=prints[id],h=38*im.height/im.width;
-      // Split at the shoulders. The rump stays on the straw.
-      g.save();g.translate(x,y);g.rotate((i-(count-1)/2)*.14);
-      g.save();g.beginPath();g.rect(-26,-h*.62,52,h);g.clip();d(id,0,0,38,{ay:1});g.restore();
-      g.save();g.translate(0,-h*.56);g.rotate(.043*sip);g.scale(1,1+.06*sip);
-      g.beginPath();g.rect(-25,-h,50,h+1);g.clip();d(id,0,h*.56,38,{ay:1});g.restore();g.restore();
+      d(a.name+'-young',x,y,38,{ay:1,rot:(i-(count-1)/2)*.14+.02*sip});
     }
     g.restore();
   }
@@ -73,148 +105,132 @@ LivingScene.lessons.mammals=(()=>{
   }
   function barn(g,d,s,t,W,H){
     const p=s.pan||0,width=Math.max(820,W+10),h=Math.max(360,H/2+72);
-    for(let i=-1;i<=3;i++){
+    for(let i=-1;i<=5;i++){
       const x=i*width-p*.69;
       if(Math.abs(x)<width)d('barnWall',x,72,width+1,{ay:1,sy:h/((width+1)*429/1213)});
     }
     const floor=Math.max(200,H/2-24);
-    for(let i=-1;i<=4;i++){
+    for(let i=-1;i<=6;i++){
       const x=i*width-p;
       if(Math.abs(x)<width)d('straw',x,26,width+2,{ay:0,sy:floor/((width+2)*166/1226)});
     }
     s.inside?.(g,d,s,t,W);
     s.overlay?.(g,d,t,s);L.paint(g,d,s.lens,t);
   }
-  function basket(g,d,a,t,lift){
-    d('cradle',0,73,464,{sy:.87});
-    A.paint(g,d,a,t);young(g,d,a,t);
-    // A curved fold travels from the lower left corner to the far side.
-    const im=prints.quilt;
-    for(let i=0;i<36;i++){
-      const u=i/36,v=(i+1)/36;
-      const edge=u=>-135+310*u+lift*(232*(1-u));
-      const top=u=>30-lift*(1-u)**2*67;
-      const b=edge(v)-edge(u);
-      g.save();g.translate(edge(u),top(u));g.transform(1,(top(v)-top(u))/b,0,1-.49*lift*(1-u),0,0);
-      g.drawImage(im,u*im.width,0,im.width/36,im.height,0,0,b+.55,129);g.restore();
+  const gap=880,Tabby=LivingScene.tabby;
+  function roomScene(demo=false){
+    const cast=demo?[mother('dog',-36,80,1.5)]:[A.animal('cat',-51,94,1.32),A.animal('cow',-63,103,1.57),A.animal('duck',-68,83,1.36)];
+    const babies=(demo?['puppy']:['kitten','calf','duckling']).map(name=>({name,x:201,y:99,drink:0}));
+    return LivingScene.places.scene(cast,{outside:barn,pan:0,wind:0,inside:stations,babies,demo,lit:new Set()});
+  }
+  function family(g,d,s,i,t){
+    const a=s.cast[i],b=s.babies[i],k=b.drink;
+    if(i===0)d('cradle',-49,68,389);
+    if(i===2){
+      d('pool',0,98,417);
+      if(k<1)d('weed',-5,110,56*(1-k),{ay:1});
+    }
+    if(s.demo){a.watch=k;A.paint(g,d,a,t);}
+    else if(!i){
+      a.fluff=s.wind;a.shut=Math.max(0,(s.wind-.64)/.36)*(1-k);a.lower=.57*k;
+      Tabby.draw(g,d,a,t);
+    }else{
+      a.nod=.29*k;A.paint(g,d,a,t);
+    }
+    if(i===1){
+      g.save();g.translate(b.x,b.y);g.scale(-1,1);
+      const calf=A.animal('calf',0,0,.86);
+      calf.nod=-.26*k+.034*k*Math.sin(t*3);A.paint(g,d,calf,t);g.restore();
+    }else{
+      const dip=i===2?Math.sin(Math.PI*k):0;
+      d(b.name,b.x,b.y+dip*24,s.demo?89:i===2?82:112,{ay:1,rot:-.88*dip+.024*k*Math.sin(t*3)});
+    }
+    if(!i&&s.wind<1){
+      const x=-239+493*s.wind;
+      d('wind',x,-36,126);
+      for(let j=0;j<12;j++){
+        const u=(s.wind+j/12)%1;
+        g.save();g.translate(x-155+u*197,68+36*Math.sin(j*37+5*u));
+        g.rotate(j+5*u);g.fillStyle='#d49135';g.fillRect(-11,-2,22,4);g.restore();
+      }
     }
   }
-  const gap=860;
+  const rows=F.row(['cat','cow','duck'],17);
   function stations(g,d,s,t,W){
-    for(let i=0;i<5;i++){
+    for(let i=0;i<6;i++){
       const x=i*gap-s.pan;if(Math.abs(x)>W/2+360)continue;
       g.save();g.translate(x,0);
-      const k=s.open[i];
-      if(i===4)s.display?.(g,d,t,s);
-      if(!i)basket(g,d,s.cast[0],t,k);
-      if(i===1){
-        d('hutch',-24,5,410,{sy:.96});
-        d('fur',0,74,239,{sy:.26});
-        A.paint(g,d,s.cast[1],t);young(g,d,s.cast[1],t);
-        d('hutchDoor',146,17,284,{ax:1,sy:.54,sx:Math.cos(k*1.94)});
-      }
-      if(i===2){
-        d('stall',0,-2,459);
-        g.save();g.translate(0,120);g.scale(1.66,1.66);milk(g,d,t,1,.21*Math.sin(t));g.restore();
-        d('halfDoor',-200,83,400,{ax:0,sy:.41,sx:Math.cos(k*1.79)});
-      }
+      if(i<s.cast.length)family(g,d,s,i,t);
       if(i===3){
-        const f=Math.cos(k*Math.PI);
-        d(f>=0?'hutchDoor':'portrait',0,-24,289,{sx:Math.abs(f),sy:f>=0?.655:1});
+        F.cards(g,rows);
+        for(const [j,[name,u,y]] of rows.entries()){
+          g.save();g.translate(u,y);
+          if(s.lit.has(name)){
+            g.fillStyle='#ffe182';g.beginPath();g.roundRect(-92,-77,184,154,22);g.fill();
+          }
+          g.scale(.4,.4);family(g,d,s,j,t);g.restore();
+        }
       }
+      if(i===4)d('portrait',0,-13,299);
+      if(i===5)s.display?.(g,d,t);
       g.restore();
     }
   }
-  function roomScene(name){
-    return LivingScene.places.scene([mother(name,0,76,1.84),mother('rabbit',6,85,1.14)],
-      {outside:barn,pan:0,open:[0,0,0,0],inside:stations});
-  }
-  function setup(api,name){
-    const s=LivingScene.places.start(api,[],roomScene(name));
-    coat(s.cast[0],api.w);return s;
-  }
-  function cover(){
-    const s=roomScene('cat');s.open[0]=1;s.cast[0].watch=1;return s;
-  }
-  function brush(a,x,y,dir=1){a.brush((x-a.x)/a.size,(y-a.y)/a.size,dir);}
-  function stroke(api,a){
-    const {w,c}=api,ui=LivingScene.gestures(api);
-    c.write('*stroke*');
-    const patch=ui.mark('stroke',()=>w.toPic(12,-10),'walker');
-    patch.dataset.pull='coat';
-    patch.style.width='55%';patch.style.height='24%';
-    let x=-80,held,busy;
-    const hint=ui.cue('stroke',()=>w.toPic(x,-14),()=>w.toPic(127,-14),
-      k=>{x=-80+k*75;if(k)brush(a,x,-14);},[85,-106]);
-    return new Promise(done=>{
-      async function finish(tap){
-        if(busy)return;
-        busy=true;hint.clear();ui.clear();
-        await w.tween(tap?1.4:.47,k=>{
-          if(tap)brush(a,-87+216*k,-15);
-          a.chin=Math.max(a.chin,w.part(k,0,.74));
-        });
-        await w.wait(.42);done();
-      }
-      for(const el of [patch,hint.tag]){
-        el.onpointerdown=e=>{
-          if(held)return;
-          hint.finish();c.stir();el.setPointerCapture(e.pointerId);
-          const p=w.toWorld(e.clientX,e.clientY);
-          held={id:e.pointerId,last:p.x,start:p.x,tag:el===hint.tag};
-        };
-        el.onpointermove=e=>{
-          if(e.pointerId!==held?.id)return;
-          c.stir();const p=w.toWorld(e.clientX,e.clientY);
-          const dx=p.x-held.last;
-          if(!dx)return;
-          held.drag||=Math.abs(p.x-held.start)>7;
-          if(held.drag){
-            for(let i=0;i<Math.abs(dx);i+=6)brush(a,held.last+i*Math.sign(dx)-(held.tag?held.start+80:0),held.tag?-14:p.y,Math.sign(dx));
-            a.chin=Math.max(a.chin,w.clamp(Math.abs(p.x-held.start)/116));
-          }
-          held.last=p.x;
-        };
-        el.onpointerup=e=>{if(e.pointerId===held?.id)finish(!held.drag);};
-        el.onpointercancel=()=>held=null;
-        el.onclick=e=>{if(!e.detail)finish(true);};
-      }
-      c.ready('stroke',()=>patch,null,()=>finish(true));
-    }).then(w.live(w.run));
-  }
-  const show={parts:2,set(api){setup(api,'dog');},async act(api,hand){
-    const {w}=api,s=w.S,a=s.cast[0],demo=LivingScene.field(api).demo(hand,-81,-12);
-    await demo.go(-81,-12);hand.hold(true);
-    await Promise.all([demo.tell('I stroke my dog. Her *fur* is soft.'),
-      demo.go(127,-12,1680,(x,y)=>brush(a,w.toWorld(x,y).x,-12))]);
-    hand.hold(false);hand.bead();await demo.go(-103,91);hand.hold(true);
-    await demo.go(159,11,1260,(x,y)=>{a.watch=s.open[0]=w.clamp((w.toWorld(x,y).x+103)/262);});
-    hand.hold(false);s.open[0]=1;
-    await demo.tell('Look, her puppies are drinking her *milk*!');hand.bead();demo.clear();
+  function setup(api,demo=false){return LivingScene.places.start(api,[],roomScene(demo));}
+  function cover(){return roomScene();}
+  const show={parts:2,set(api){setup(api,true);},async act(api,hand){
+    const {w}=api,s=w.S,b=s.babies[0],demo=LivingScene.field(api).demo(hand,-239,-36);
+    await demo.go(-239,-36);hand.hold(true);
+    await Promise.all([demo.tell('The wind is cold. My dog’s *fur* keeps her warm.'),
+      demo.go(254,-36,1700,(x,y)=>s.wind=w.clamp((w.toWorld(x,y).x+239)/493))]);
+    s.wind=1;hand.hold(false);hand.bead();await demo.go(b.x,53);hand.hold(true);
+    await Promise.all([demo.tell('Her puppy is hungry. I take it to her.'),
+      demo.go(34,54,1350,(x,y)=>b.x=w.toWorld(x,y).x)]);
+    hand.hold(false);await w.tween(.8,k=>b.drink=k);hand.bead();demo.clear();
   }};
-  async function turn(api){
-    const {w,c}=api,s=setup(api,'cat'),a=s.cast[0],f=LivingScene.field(api);
-    await stroke(api,a);await f.say('*Fur* keeps an animal warm.');
-    const actions=[
-      ['lift','quilt',-101,89,146,-13,'The kittens drink their mother’s *milk*.'],
-      ['open','hutch',-99,27,211,27,'Baby rabbits drink *milk* too.'],
-      ['open','stall',173,99,-264,99,'A *mammal* feeds its babies milk.'],
-      ['turn','picture',103,-23,-106,-23,'People are *mammals* too.']
-    ];
-    for(const [i,[word,name,x,y,u,v,line]] of actions.entries()){
-      if(i)await w.tween(1.56,k=>s.pan=(i-1+k)*gap);
-      c.write('*'+word+'*');
-      await LivingScene.stroke(api,{name,word,axis:i?'x':'y',line:word,size:116,point:k=>w.toPic(w.mix(x,u,k),w.mix(y,v,k)),
-        offset:i===0?[0,83]:i===2?[0,84]:[0,-108],set(k){
-          s.open[i]=k;
-          if(i<2)s.cast[i].watch=k;
-          if(!i)a.chin=1-k;
-        }});
-      await f.say(line);
+  async function bring(api,i){
+    const {w,c}=api,s=w.S,b=s.babies[i],a=s.cast[i],ui=LivingScene.gestures(api);
+    const el=ui.mark(b.name,()=>w.toPic(b.x,b.y-42),'field-spot');
+    el.dataset.item=b.name;el.style.width='21%';el.style.height='27%';
+    const spot=ui.mark(a.name,()=>w.toPic(a.x,12),'field-spot ring');
+    spot.dataset.part=a.name;spot.style.width='42%';spot.style.height='50%';
+    const help=F.cue(api,'drag');c.write('*drag*');
+    function glide(u,v){
+      const {x,y}=b;
+      return w.tween(.57,k=>{b.x=w.mix(x,u,k);b.y=w.mix(y,v,k);});
     }
-    const ask='Fur. Mammal.';c.write(ask);
-    await names(api,{ask,order:['mammal','fur'],turn:true},{wrong:t=>c.say(clues[t.name])});
-    await c.say(ask);
+    await LivingScene.year.carry(api,[{name:b.name,el}],[spot],{
+      line:'drag',fit:()=>true,done:()=>true,home:()=>glide(201,99),
+      move(_,p){b.x=p.x;b.y=p.y+42;},
+      async land(){
+        help.remove();ui.clear();
+        await glide([24,20,58][i],[104,112,107][i]);
+        await w.tween(i===2?1.75:.87,k=>b.drink=k);
+      }
+    });
+  }
+  async function turn(api){
+    const {w,c}=api,s=setup(api),f=LivingScene.field(api);
+    const pan=i=>w.tween(1.48,k=>s.pan=(i-1+k)*gap);
+    c.write('*pull*');
+    await LivingScene.stroke(api,{name:'wind',line:'pull',point:k=>w.toPic(-239+493*k,-36),
+      offset:[0,-85],size:113,set:k=>s.wind=k});
+    await f.say('*Fur* keeps an animal warm.');
+    for(const [i,line] of ['The kitten drinks its mother’s *milk*.','The calf drinks *milk* too.',
+      'A duckling doesn’t drink milk. It eats *weed*.'].entries()){
+      if(i)await pan(i);
+      await bring(api,i);await f.say(line);
+    }
+    await pan(3);
+    const ask='*tap*';c.write(ask);
+    const {spots,clear}=F.targets(api,rows,'card'),help=F.cue(api,'tap');
+    await F.findAll(api,{ask,choices:['cat','cow','duck']},{allow:()=>true,wrong:()=>{},assist:()=>{}},
+      spots,n=>n!=='duck',s.lit);
+    clear();help.remove();await f.say('A *mammal* feeds its babies milk.');
+    await pan(4);await f.say('People are *mammals* too.');
+    c.write('Fur. Mammal.');
+    await names(api,{ask:'Fur. Mammal.',order:['mammal','fur'],turn:true},{wrong:t=>c.say(clues[t.name])});
+    await c.say('Fur. Mammal.');
   }
   const {rows:questions,go}=LivingScene.year.questions('barn','milk');
   function paint(g,d,n,x,y,k,t){
@@ -352,7 +368,7 @@ LivingScene.lessons.mammals=(()=>{
   go(1,'review',names,'Hang up the *words*.',clues,['mammal','feather'],{day:true});
   async function names(api,q,result){
     const {w}=api,s=q.turn?w.S:start(api);
-    const cat=mother('cat',-50,32,.73);
+    const cat=A.animal('cat',-29,54,.63);
     const list=q.day?['mammal','feather']:q.step===3?['fur','mammal','feather']:['fur','mammal'];
     const rows=F.row(list,-19);
     const a=mother(q.day?'mouse':'dog',0,11,.83);
@@ -362,7 +378,7 @@ LivingScene.lessons.mammals=(()=>{
         g.save();g.translate(x,y);
         const move=Math.sin((s.react[name]||0)*Math.PI);
         if(name==='fur'&&q.turn){
-          cat.stretch=move;cat.chin=move;A.paint(g,d,cat,t);
+          cat.fluff=move;Tabby.draw(g,d,cat,t);
           F.close(g,d,'catFur',69,-6,49,t);
         }else if(name==='fur')F.close(g,d,q.step===3?'badgerFur':'fur',0,0,61+move*3,t);
         else if(name==='feather')d(q.day?'hen':'pigeon',0,0,q.day?118:163,{rot:move*.08});
@@ -371,7 +387,7 @@ LivingScene.lessons.mammals=(()=>{
         g.restore();
       }
     };
-    if(q.turn){s.display=display;await w.tween(1.4,k=>s.pan=(3+k)*gap);}
+    if(q.turn){s.display=display;await w.tween(1.4,k=>s.pan=(4+k)*gap);}
     else s.overlay=display;
     const tags=rows.map(([n,x])=>[n,x,n==='mammal'?9:-12,128]);
     if(q.turn)tags[0][1]+=69;

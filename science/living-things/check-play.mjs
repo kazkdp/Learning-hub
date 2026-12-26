@@ -377,24 +377,22 @@ async function sceneLesson(id,probe,errors) {
   }
   async function barnTurn(){
     await speed(1);
-    await tablet('turn');
-    await still('1   Ready to stroke',scene);
-    const p=await centre(pull('coat'));
-    await page.mouse.move(p.x-72,p.y);await page.mouse.down();
-    await page.mouse.move(p.x+22,p.y,{steps:13});
-    await still('2   The coat bends',scene);
-    await page.mouse.move(p.x+98,p.y,{steps:10});await page.mouse.up();
-    await wait(475);await still('3   Chin up, eyes closed',scene);
-    await speed(2.4);
-    for(const [i,n] of ['quilt','hutch','stall','picture'].entries()){
-      await page.locator(pull(n)).waitFor();
-      await speed(1);await press(pull(n));
-      if(!i){await wait(870);await still('4   Lifting the corner',scene);}
-      await page.locator(pull(n)).waitFor({state:'detached'});
-      await still((i+5)+'   '+['Three kittens','The nest','The calf','Turning the picture'][i],scene);
-      await speed(3);
+    await page.locator(pull('wind')).waitFor();
+    await still('1   Cold wind',scene);
+    const a=await centre(pull('wind')),b=await stagePoint(254,-36);
+    await page.mouse.move(a.x,a.y);await page.mouse.down();
+    await page.mouse.move((a.x+b.x)/2,b.y,{steps:8});await still('2   Fur rising',scene);
+    await page.mouse.move(b.x,b.y,{steps:8});await page.mouse.up();
+    for(const [i,n] of ['kitten','calf','duckling'].entries()){
+      await page.locator(item(n)).waitFor();
+      if(!i)await still('3   Warm cat',scene);
+      await put(n,tag(['cat','cow','duck'][i]),true);
+      await page.locator(item(n)).waitFor({state:'detached'});
+      await wait(i===2?1450:1710);await still((4+i)+'   '+n,scene);await speed(2);
     }
-    await page.locator(tag('fur')).waitFor();await wait(500);await hang(['mammal','fur']);
+    await press(item('cow'));await wait(770);await press(item('cat'));
+    await wait(430);await still('7   Both mothers',scene);
+    await page.locator(tag('fur')).waitFor();await wait(500);await still('8   Words',scene);await hang(['mammal','fur']);
   }
   async function travel(name) {
     const sel=moving(name);

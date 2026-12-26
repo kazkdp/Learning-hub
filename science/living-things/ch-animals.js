@@ -30,7 +30,7 @@ const Animals = (() => {
     ]
   }, {
     id: 'mammals', band: 'y1', ref: '14', name: 'Fur and milk',
-    line: 'Stroke the cat and find her kittens.', skill: 'Mammals',
+    line: 'Help the hungry babies find their mothers.', skill: 'Mammals',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
       { note: 'Find fur, and see babies drink milk' },
