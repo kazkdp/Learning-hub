@@ -1,6 +1,6 @@
-# Year 1 script: lessons 1 to 9
+# Year 1 script: lessons 1 to 12
 
-Lessons 1 to 6 are finished and live. **Lessons 7 to 9 are being built.** ChatGPT paints, builds, tests and fixes three lessons as one batch. Claude reads its list and publishes. Everything in “How every lesson runs” and “Who does what” in the Reception script still holds.
+Lessons 1 to 6 are finished and live. **Lessons 7 to 9 are being built.** Lessons 10 to 12 come after them. ChatGPT paints, builds, tests and fixes three lessons as one batch. Claude reads its list and publishes. Everything in “How every lesson runs” and “Who does what” in the Reception script still holds.
 
 ## What is new in Year 1
 
@@ -525,6 +525,170 @@ One long apple branch reaches across the picture, with a big sky behind it. The 
 | *fruit* | “A fruit has seeds inside.” |
 | *seed* | “A seed can grow into a plant.” |
 
+## Lesson 10: Fur and milk
+
+At the end he can find a mammal by its fur, and say that a mammal feeds its babies milk. The new words are *fur* and *mammal*.
+
+He is in a long, warm barn with straw on the floor and soft light from a window. The cat’s basket, the rabbits’ hutch and the cow’s stall stand far apart, with lots of empty wall between them. The view slides from one to the next.
+
+**How the stroking and the babies work**
+
+- He strokes the cat, and the fur bends under his finger and lies down again behind it. She lifts her chin and closes her eyes. The tag says *stroke*. One tap makes one stroke.
+- The babies are always behind something he opens: the corner of a blanket, the door of the hutch, the half door of the stall. The tag says *lift* or *open*.
+- The babies lie close against their mother and drink. Their heads move a little, and nothing more is shown. The mother looks round at them.
+- In practice he can stroke or open anything that has a tag. That is never wrong and never counted as help.
+
+**Ollie’s part:** “I stroke my dog. Her fur is soft.” “Look, her puppies are drinking her milk!”
+
+### His go
+
+| He does | What happens | Ollie says |
+|---|---|---|
+| Strokes the cat | Her fur bends and lies down again. She closes her eyes | “Fur keeps an animal warm.” |
+| Lifts the corner of the blanket | Three kittens lie close to her and drink | “The kittens drink their mother’s milk.” |
+| Opens the hutch | Little rabbits drink in a nest of soft fur | “Baby rabbits drink milk too.” |
+| Opens the half door of the stall | A calf stands by the cow and drinks | “A mammal feeds its babies milk.” |
+| Turns the picture on the wall round | A mother holds her baby in a blanket | “People are mammals too.” |
+| Hangs up both words: *fur* on a close-up of the cat’s coat, *mammal* where the calf drinks | The cat stretches, or the cow swings her tail | “Fur. Mammal.” |
+
+### Practice
+
+| Step | He is asked | Clue if it goes wrong |
+|---|---|---|
+| 1 | Which one has fur? (cat, duck) | “The duck has feathers.” |
+| 1 | Look closely. Which one is fur? (two round close-ups: the rabbit’s fur, the duck’s feathers) | “Look for lots of soft, thin hairs.” |
+| 1 | Who feeds her baby milk? (a cow with her calf drinking, a duck with a duckling beside her) | “Look for a baby that is drinking.” |
+| 1 | Which one is a mammal? (dog, goldfish) | “Look for fur.” |
+| 1 | Hang up the words. (*fur* on a close-up of the rabbit’s coat, *mammal* where the puppies drink) | The clue for the word he is holding |
+| 2 | Which one is a mammal? (rabbit, frog, robin) | For the frog: “A frog has smooth, wet skin.” For the robin: “A robin has feathers.” |
+| 2 | Look closely. Whose coat is this? (a close-up of brown fur: rabbit, duck, lizard) | “It is soft fur.” |
+| 2 | Take each baby to its mother. (a kitten, a calf and a puppy, for a cat, a cow and a dog. Each one lies down and drinks) | “Look for the mother with the same fur.” |
+| 2 | What shows us the dog is a mammal? (her fur, her legs, her eye) | “A frog has that too.” |
+| 2 | Put each animal on its card. (rabbit, dog, robin and duck. Two cards: *fur* and *feather*, each with its close-up) | For the rabbit or the dog: “It has soft fur.” For the robin or the duck: “It has feathers.” |
+| 3 | Which one is a mammal? (squirrel, lizard, pigeon) | For the lizard: “Its skin is dry and scaly.” For the pigeon: “A pigeon has feathers.” |
+| 3 | Who feeds her baby milk? (a polar bear with her cub, a duck with a duckling, a robin with its chick. Nobody is drinking) | “Look for the one with fur.” |
+| 3 | Read the word. Which one is it? (the word is *mammal*: cow, goldfish, tortoise) | “It says mammal.” |
+| 3 | Find both mammals. (badger, child, tortoise, swan) | For the tortoise: “Its skin is dry and scaly.” For the swan: “A swan has feathers.” If he has only the badger: “People are mammals too.” |
+| 3 | Hang up all three words. (*fur* on a close-up of the badger’s coat, *mammal* where the calf drinks, *feather* on the pigeon’s wing) | The clue for the word he is holding |
+
+**Another day:** A mouse sits in the straw with her babies, and a hen with her chicks. “Who feeds her babies milk?” (mouse, hen. Clue: “Look for the one with fur.”) The mouse lies down, and her babies drink. Then he hangs up *mammal* on the mouse and *feather* on the hen’s wing.
+
+### Clues for the words
+
+| Word | Clue |
+|---|---|
+| *fur* | “Fur is soft, thin hair.” |
+| *mammal* | “A mammal feeds its babies milk.” |
+| *feather* | “Only birds have feathers.” |
+
+## Lesson 11: Five drawers
+
+At the end he can put an animal in its group by looking closely at its body, and say what two animals both have. There are no new words. He uses *fish*, *amphibian*, *reptile*, *bird* and *mammal*.
+
+A tall paper cabinet stands against a quiet wall, with a table in front of it and light from a window. It has five wide drawers, one above the other. The animals are painted on cards, so nobody puts a real animal in a drawer.
+
+**How the drawers and the looking glass work**
+
+- He pulls a drawer by its round handle, and it slides out exactly as far as he pulls. The tag says *pull*.
+- He moves the looking glass over a card, and he sees that animal’s fur, feathers, scales or skin, close and big. The tag says *look*. Looking is never wrong and never counted as help.
+- When a card is right, it drops into its drawer and stands up behind the others. The drawer slides shut by itself.
+- In steps 1 and 2 each drawer shows its word and a close-up. In step 3 it shows only its word, and a tap says it.
+- He meets two drawers in step 1, three in step 2 and all five in step 3. The other drawers stay shut.
+
+**Ollie’s part:** “I look closely at my robin.” “It has feathers, so it goes in here.”
+
+### His go
+
+| He does | What happens | Ollie says |
+|---|---|---|
+| Looks at the goldfish, then drags its card to the open drawer | The card drops in, and the drawer closes | “A fish has scales and fins.” |
+| Looks at the frog, then drags its card | The second drawer | “An amphibian has smooth, wet skin.” |
+| Looks at the lizard, then drags its card | The third drawer | “A reptile has dry, scaly skin.” |
+| Looks at the duck, then drags its card | The fourth drawer | “A bird has feathers.” |
+| Looks at the cat, then drags its card | The fifth drawer | “A mammal has fur or hair.” |
+| Pulls the last two drawers open | The duck and the cat stand side by side on the table. Their legs light up | “They both have legs.” |
+| Moves the looking glass over both of them | Feathers, then fur | “But feathers and fur are different.” |
+
+### Practice
+
+| Step | He is asked | Clue if it goes wrong |
+|---|---|---|
+| 1 | Where does the rabbit go? (mammals, birds) | “It has soft fur.” |
+| 1 | This drawer is for birds. Which one goes in? (pigeon, goldfish) | “Look for feathers.” |
+| 1 | Where does the silver fish go? (fish, amphibians) | “It has scales and fins.” |
+| 1 | This drawer is for reptiles. Which one goes in? (tortoise, dog) | “Look for dry, scaly skin.” |
+| 1 | Where does the newt go? (amphibians, reptiles) | “Its skin is smooth and wet.” |
+| 2 | Put each one in its drawer. (robin, silver fish, dog, for birds, fish and mammals) | For the robin: “It has feathers.” For the fish: “It has scales and fins.” For the dog: “It has soft fur.” |
+| 2 | One is in the wrong drawer. Find it. (the mammals’ drawer: a lizard with a cat and a rabbit) | “Look for dry, scaly skin.” |
+| 2 | What do the robin and the duck both have? (feathers, webbed feet, a red breast) | “Look for it on both of them.” |
+| 2 | Look closely. Which drawer is it from? (only a close-up of the newt’s skin: amphibians, reptiles, fish) | “It is wet, and it has no scales.” |
+| 2 | What does the rabbit have that the tortoise doesn’t? (fur, four legs, eyes) | “The tortoise has that too.” |
+| 3 | Where does the crocodile go? (all five drawers: reptiles) | “Its skin is dry and scaly.” |
+| 3 | Which two go in the same drawer? (frog, newt, lizard, goldfish) | “Look for wet skin with no scales.” |
+| 3 | What do the frog and the tortoise both have? (four legs, a shell, smooth wet skin) | “Look for it on both of them.” |
+| 3 | One is in the wrong drawer. Find it. (the reptiles’ drawer: a newt with a lizard and a tortoise) | “Look for smooth, wet skin.” |
+| 3 | Put all five in their drawers. (trout, newt, grass snake, swan, squirrel) | For the trout: “It has scales and fins.” For the newt: “Its skin is smooth and wet.” For the snake: “Its skin is dry and scaly.” For the swan: “It has feathers.” For the squirrel: “It has soft fur.” |
+
+**Another day:** “The penguin can’t fly. Where does it go?” (birds, fish, mammals. Clue: “Look closely. It has feathers.”) “The bat can fly. Where does it go?” (mammals, birds, reptiles. Clue: “Look closely. It has fur.”) Then: “What do the penguin and the bat both have?” (eyes, feathers, fur. Clue: “Look for it on both of them.”)
+
+## Lesson 12: Dinner time
+
+At the end he can say what an animal eats, and whether that makes it a herbivore or a carnivore. The new words are *herbivore* and *carnivore*.
+
+A wide green meadow slopes down to a stream. In the middle is a big flat stone, and that is where he puts the food. A basket at the front holds it.
+
+**How dinner works**
+
+- He drags food from the basket onto the stone, and then he waits. The animal walks in from the side on its own legs, sniffs the food, and eats it. The food gets smaller, bite by bite.
+- If the food is wrong, the animal sniffs it, turns its head away and waits. There is no cross and no sad face. The animal is the answer.
+- The fish lie still in a dish. Nothing is chased, caught or hurt.
+- Two animals never fight over the food, and a cat and a rabbit are never on the stone together.
+
+**Ollie’s part:** “I put a leaf down for my tortoise.” “Look, it comes and eats the leaf!”
+
+### His go
+
+| He does | What happens | Ollie says |
+|---|---|---|
+| Puts grass on the stone | A rabbit hops in and nibbles it | “The rabbit eats grass.” |
+| Puts down more grass | A cow walks up on the other side and munches | “The cow eats grass too.” |
+| Taps the rabbit or the cow | Both look up, still chewing | “A herbivore eats plants.” |
+| Puts the dish of fish on the stone | The rabbit and the cow have gone. A heron steps out of the stream and takes a fish | “The heron eats fish. A fish is an animal.” |
+| Offers a carrot to the cat | The cat sniffs it and turns away | “The cat doesn’t want a carrot.” |
+| Gives the cat a fish | The cat eats it and licks its paw | “The cat eats fish.” |
+| Taps the cat or the heron | Both look up | “A carnivore eats other animals.” |
+| Hangs up both words, on the rabbit and the heron, each on its own side of the stream | The rabbit nibbles, or the heron takes a fish | “Herbivore. Carnivore.” |
+
+### Practice
+
+| Step | He is asked | Clue if it goes wrong |
+|---|---|---|
+| 1 | The rabbit is hungry. What does it eat? (grass, fish) | “A rabbit eats plants.” |
+| 1 | The heron is hungry. What does it eat? (fish, grass) | “A heron eats other animals.” |
+| 1 | Here is some grass. Who comes to eat it? (cow, cat) | “The cat eats fish.” |
+| 1 | Which one is a carnivore? (a cat with a dish of fish, a cow with grass) | “A carnivore eats other animals.” |
+| 1 | Hang up the words. (*herbivore* on the cow with grass, *carnivore* on the heron with fish) | The clue for the word he is holding |
+| 2 | Here is some fish. Who comes to eat it? (heron, rabbit, cow) | “That one eats plants.” |
+| 2 | The tortoise is eating leaves. Which word is right? (*herbivore*, *carnivore*) | “Leaves are part of a plant.” |
+| 2 | Give each animal its dinner. (two bunches of grass and two fish, for a cow, a rabbit, a cat and a heron, each at its own dish) | For the cow or the rabbit: “It eats plants.” For the cat or the heron: “It eats other animals.” |
+| 2 | Which dinner is for a carnivore? (a fish, a carrot, a lettuce) | “A carnivore eats other animals.” |
+| 2 | One animal has the wrong dinner. Find it. (a heron with grass, a cow with grass, a cat with fish) | “Look at the grass. Who doesn’t eat it?” |
+| 3 | The penguin eats fish. Which word is right? (*carnivore*, *herbivore*) | “A fish is an animal.” |
+| 3 | Read the word. Which food is it? (the word is *fish*: fish, grass, carrot. Then the heron comes and eats it) | “It says fish.” |
+| 3 | Find both herbivores. (a horse with hay, a caterpillar on a leaf, a frog with a worm, a penguin with a fish. Each on its own card) | “Look at what it is eating.” |
+| 3 | Put each animal on its card. (rabbit, tortoise, cat and heron, with no food. Two cards, each with its word) | For the rabbit or the tortoise: “It eats plants.” For the cat or the heron: “It eats other animals.” |
+| 3 | Hang up all three words. (*herbivore* on the horse with hay, *carnivore* on the cat with fish, *fin* on a fish in the stream) | The clue for the word he is holding |
+
+**Another day:** A field runs down to the sea. “The sheep is hungry. What does it eat?” (grass, fish. Clue: “A sheep eats plants.”) “The seal is hungry. What does it eat?” (fish, grass. Clue: “A seal eats other animals.”) Then he hangs up both words.
+
+### Clues for the words
+
+| Word | Clue |
+|---|---|
+| *herbivore* | “A herbivore eats plants.” |
+| *carnivore* | “A carnivore eats other animals.” |
+| *fin* | “A fish uses its fins to swim.” |
+
 ## Pictures for lessons 1 to 3
 
 We use what we have first. Everything new is thick layered paper with clean cut edges and soft light from the top left, like the pictures already there.
@@ -636,3 +800,45 @@ ChatGPT puts these in `ch-plants.js` and `kit/curriculum.js`. The stage ids stay
 - A holly drops old leaves too, a few at a time, so no line says that it never loses a leaf.
 - A carrot is a root and a lettuce is leaves. That is taught in “Make a picnic”, so here Ollie only says what a fruit has.
 - Holly berries and conkers are never shown as food.
+
+## Pictures for lessons 10 to 12
+
+**Use these.** In `scene/animals.js`: cat, rabbit, robin, frog, heron, duck, goldfish, both lizards, tortoise. In `art/reception/`: catFur, fur (the rabbit’s close-up), feathers, fishScales, dryScales, wetSkin, tortoiseLeg, kitten, baby (a little rabbit), duckling, pigeon, newt, fish (the silver fish), badger, child, worm. In `art/plants/`: barnMouse, hen, chick, polarBear, squirrel, hay, carrot, lettuce, caterpillar. In `art/scene/`: penguin, penguin-feathers, snake, snake-skin, swan, crocodile and the trout. The looking glass, the paper cards, the stream and the grassy bank are already in the new lessons.
+
+| Paint | What it needs |
+|---|---|
+| Barn | Back wall with a window, straw, a basket, a blanket whose corner lifts, a hutch with a door, a stall with a half door. In layers, with lots of empty space |
+| Lying mothers | The cat, the dog and the mouse, each lying on her side with her babies close against her. The rabbit in her nest. The babies are seen from behind, each alone so it can move |
+| Dog, in parts | Body, head, legs, tail, and one puppy. A real-looking dog, not the cloth one we have |
+| Cow and calf, in parts | Body, head, legs, tail. The calf has the same brown and white patches as the cow |
+| Mother with a baby | An everyday grown-up holding a baby in a blanket. A picture for the wall, not one of our characters |
+| Polar bear cub, robin’s chick, baby mouse | One of each |
+| Close-ups | The dog’s fur, the badger’s fur, the squirrel’s fur, the crocodile’s skin, the swan’s feathers, the trout’s scales, the bat’s fur |
+| Cabinet | A tall frame, one drawer with a round handle that is used five times, a table, a wall with light from a window |
+| Bat | With its wings open |
+| Meadow | A flat stone, a basket, a dish, a bunch of grass, a dish with a fish |
+| Horse, sheep and seal | Each can lower its head to eat. The sheep and the seal have a field that runs down to the sea |
+
+## Names for lessons 10 to 12
+
+ChatGPT puts these in `ch-animals.js` and `kit/curriculum.js`. The stage ids and their order stay. Then run `node tools/bump-versions.mjs kit/curriculum.js`.
+
+| | `mammals` | `animal-parts` | `two-diets` |
+|---|---|---|---|
+| name | Fur and milk | Five drawers | Dinner time |
+| line | Stroke the cat and find her kittens. | Look closely and find the right drawer. | Put the food down and see who comes. |
+| skill | Mammals | Sorting animals into groups | Herbivores and carnivores |
+| step 1 note | Find fur, and see babies drink milk | Choose between two groups | See who eats plants and who eats animals |
+| step 2 note | Tell a mammal from a frog and a bird | Choose between three groups, and compare two animals | Give each animal its dinner |
+| step 3 note | Find new mammals, and know that people are mammals | Use all five groups | Tell what new animals are by what they eat |
+| homeTip | Look at a pet or a picture of one together. Ask what covers its body. | Take two toy animals. Ask what is the same and what is different. | Look at animals in a field or a book. Ask what they are eating. |
+
+## For building lessons 10 to 12
+
+- A hen and a duck look after their babies too, so no clue says that a mammal is the one with babies. The clue is the milk or the fur.
+- Pigeons feed their chicks a kind of milk, so never show a pigeon with a chick in lesson 10.
+- Two animals from different places are each on their own cream card. A mother and her baby share one card.
+- No question asks about a toad’s skin, because it is bumpy and not smooth.
+- Cats sometimes chew grass, so the cat is only ever offered a carrot, never grass, as the wrong food.
+- The hen, the duck, the mouse, the robin, the dog, the squirrel and the badger eat both, so they are never in “Dinner time”.
+- No one is shown eating a rabbit, a mouse or any animal that he has met with its babies.
