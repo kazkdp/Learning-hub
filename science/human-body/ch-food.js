@@ -113,7 +113,7 @@
   // Answers that are not parts of the body.
   const O = (word, pic) => ({ word, pic });
   const OPTS = {
-    byMouth: { word: 'mouth', crop: { view: 'face', box: [214, 98, 72, 52] } }, byStomach: { word: 'stomach', prop: 'stomach' }, byLarge: { word: 'large intestine', prop: 'largeIntestine' }, byTube: { word: 'oesophagus', prop: 'oesophagus' },
+    byMouth: { word: 'mouth', crop: { view: 'face', box: [217, 92, 66, 66] } }, byStomach: { word: 'stomach', prop: 'stomach' }, byLarge: { word: 'large intestine', prop: 'largeIntestine' }, byTube: { word: 'oesophagus', prop: 'oesophagus' },
     leaves: O('It leaves when I go to the toilet.'), staysIn: O('It stays inside me.'),
     toilet: O('It leaves the body when you go to the toilet.'), 
     carb: O('carbohydrate', '🍞'), protein: O('protein', '🥚'), fat: O('fat', '🧈'),
@@ -141,7 +141,7 @@
     didApple: [did('bits of apple', 'soup', 'apple-then-soup', ...CHURNED), did('a big apple', 'little bits', 'apple-then-bits', ...CHEWED)],
     inout: [
       { q: 'Where does my food go in?', crop: IN_PIC, a: 'mouth', opts: ['mouth', 'stomach'], tip: 'I chew it there first.', after: 'My food goes in at my mouth.' },
-      { q: 'I swallow my food. Where does it go?', crop: IN_PIC, a: 'stomach', opts: ['stomach', 'mouth'], tip: 'It goes down, inside my tummy.', after: 'My food goes down to my stomach.' },
+      { q: 'I swallow my food. Where does it go?', crop: IN_PIC, a: 'byStomach', opts: ['byStomach', 'byMouth'], tip: 'It goes down, inside my tummy.', after: 'My food goes down to my stomach.' },
       { q: 'What happens to the food I don\u2019t use?', crop: IN_PIC, a: 'leaves', opts: ['leaves', 'staysIn'], tip: 'Think: why do I go to the toilet?', after: 'It leaves when I go to the toilet.' },
     ],
     bigSmall: [

@@ -404,7 +404,7 @@
   }
 
   /* ---------- the hands-on puzzles and the games (games.js): this file's own tools, handed over ---------- */
-  const GAMES = window.BodyGames ? BodyGames.create({ A, AT, CH, S, $, pick, shuffle, esc, coach, bySize, tip, sound, wobble, pacing, evidence, motorRetry, prioritise, canTap, glow, glowFor, svgPoint, choiceAt, screenAt, said: (ids) => ids.map((id) => asLine(AT.word(id))), addCard, setPrompt, right, answerCard,
+  const GAMES = window.BodyGames ? BodyGames.create({ A, AT, get CH() { return CH; }, S, $, pick, shuffle, esc, coach, bySize, tip, sound, wobble, pacing, evidence, motorRetry, prioritise, canTap, glow, glowFor, svgPoint, choiceAt, screenAt, said: (ids) => ids.map((id) => asLine(AT.word(id))), addCard, setPrompt, right, answerCard,
     optPic: (o) => optPic(o, S.tone), fig: () => fig(), svgEl: () => svgEl(), layer: (n) => layer(n), cardFor: (id) => cardFor(id), motionOK: () => motionOK(), current: () => current, redraw: (it) => drawFigure(it, true), miss: missed }) : {};
   const gameOf = (it) => GAMES[it.kind];
 
@@ -647,10 +647,13 @@
     if (small) d.classList.add('is-head');
     d.innerHTML = A.svg('front', { tone: 0 }).replace(/viewBox="[^"]*"/, 'viewBox="' + b.join(' ') + '"').replace('</svg>', '<circle class="where-ring" cx="' + P.at[0] + '" cy="' + P.at[1] + '" r="' + (small ? P.r : Math.max(P.r, 62)) + '"/></svg>');
     fig().appendChild(d);
-    if (it.labels && it.kind !== 'place') {              // in a corner where no name goes
-      const m = svgEl().getScreenCTM(), f = fig().getBoundingClientRect(), w = d.offsetWidth + 14, h = d.offsetHeight + 34;
-      const tags = it.labels.map((l) => [l.side, l.ty * m.d + m.f - f.top]);
-      const free = [['', 'L', 0], ['is-right', 'R', 0], ['is-low', 'L', 1], ['is-right is-low', 'R', 1]].find(([, side, low]) => w && !tags.some((t) => t[0] === side && (low ? t[1] > f.height - h : t[1] < h)));
+    // In a corner where no name goes. A wide picture (an arm, an ear, a lamp and a head) has something at its top left, and Ollie can be there too.
+    const wide = A.box(view)[2] > A.box(view)[3] * 1.3, m = svgEl() && svgEl().getScreenCTM(), named = it.labels && it.kind !== 'place';
+    if (m && (named || wide)) {
+      const f = fig().getBoundingClientRect(), w = d.offsetWidth + 14, h = d.offsetHeight + 34;
+      const tags = named ? it.labels.map((l) => [l.side, l.ty * m.d + m.f - f.top]) : [];
+      const corners = [['', 'L', 0], ['is-right', 'R', 0], ['is-low', 'L', 1], ['is-right is-low', 'R', 1]];
+      const free = (/^arm/.test(view) ? [3, 2, 1, 0] : wide ? [2, 3, 1, 0] : [0, 1, 2, 3]).map((i) => corners[i]).find(([, side, low]) => w && !tags.some((t) => t[0] === side && (low ? t[1] > f.height - h : t[1] < h)));
       if (free && free[0]) d.className += ' ' + free[0];
     }
     const pic = fig().querySelector('svg:not(.where svg), .big-pic');
@@ -1677,7 +1680,7 @@
   coach.updatePanel();
   $('startCard').classList.add('show');
   // test hook
-  window.myBodyGame = { ladder, coach, S, knows, showMeAgain, playScene, helpAfterMiss, right, gameOf, asLine, sentencesOf, idleClue, get current() { return current; }, makeItem, next, show, STAGES, STG, MET, get round() { return round; }, lookItem };
+  window.myBodyGame = { ladder, coach, S, knows, showMeAgain, playScene, helpAfterMiss, right, gameOf, asLine, sentencesOf, idleClue, get current() { return current; }, makeItem, next, show, askAgain: (ch, stage) => { round = { list: [{ ch, stage, id: CHAPTERS[ch].STAGES[stage].id }], i: 0 }; askRound(); }, canRemember: quickMix, STAGES, STG, MET, get round() { return round; }, lookItem };
 
   /* ======================================================================
      THE FRONT PAGE: one job (Kas, 21 and 22 Dec 2026). A big "Carry on" that follows the route, and nothing else to

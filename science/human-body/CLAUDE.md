@@ -9,6 +9,10 @@ How `science/human-body.html` and this directory work, and why. The hub's ladder
 - **`route.js` decides which chapter comes next:** lowest school year first, up to three stages of one chapter at a time, a stuck chapter rests until the day after tomorrow, and a game waits for what the other chapters teach (`after`).
 - 🔒 **No topic list for the child.** A grown-up chooses a topic, or the start year, in the press-and-hold panel on the front page.
 
+## Try this at home
+
+The Grown-ups corner on the front page has one card for each topic: the home tip (`kit/curriculum.js`) of the last lesson he finished, with a **He showed me** tick (`homeTips` in `game.js`).
+
 ## Teaching, Watch me and turns
 
 - The figure talks about its own body ("This is my knee."). Ollie does Watch me, and talks only about himself. One of them talks at a time.
@@ -18,7 +22,7 @@ How `science/human-body.html` and this directory work, and why. The hub's ladder
 
 ## The rebuild (26 Dec 2026)
 
-The lessons are being rebuilt from `plan/`: start with `plan/SECTIONS.md` and `plan/HOW-LESSONS-RUN.md`. New here: `person.js` (the paper person that moves), `hands.js` (pull, slide, turn, brush), `sounds.js`, `face.js` (faces that move), `wash.js` (washing hands), `mend.js` (the paper person in pieces), `grow.js` (one person from baby to adult, and a family), `breath.js` (breathing in and out), `close.js` (hands, feet and a mouth that move, close up), `sense.js` (the senses and the mystery box), `well.js` (food's jobs, running, germs and sleep), `moving.js` (tools for drawings that move), `frame.js` (skeleton, joints and big muscles at work), `light.js` (lamp, torch and the Sun), `plate.js` (the plate and its three jars), `eat.js` (food’s journey close up, teeth at work, brushing), `ages.js` (my whole life, marks on a door, a lens that ages), `blood.js` (what blood carries, plate to toe), `weeks.js` (weeks, nights and years; medicines and things that harm), the chapter `care` (`ch-care.js`, `scenes-care.js`), `tests/hands.cjs` and `tests/reception.cjs`. "I did it" has no timer: he moves his own body for as long as he likes.
+The lessons were rebuilt from `plan/`, Reception to Year 6. To change one, start with `plan/SECTIONS.md` and `plan/HOW-LESSONS-RUN.md`. New here: `person.js` (the paper person that moves), `hands.js` (pull, slide, turn, brush), `sounds.js`, `face.js` (faces that move), `wash.js` (washing hands), `mend.js` (the paper person in pieces), `grow.js` (one person from baby to adult, and a family), `breath.js` (breathing in and out), `close.js` (hands, feet and a mouth that move, close up), `sense.js` (the senses and the mystery box), `well.js` (food's jobs, running, germs and sleep), `moving.js` (tools for drawings that move), `frame.js` (skeleton, joints and big muscles at work), `light.js` (lamp, torch and the Sun), `plate.js` (the plate and its three jars), `eat.js` (food’s journey close up, teeth at work, brushing), `ages.js` (my whole life, marks on a door, a lens that ages), `blood.js` (what blood carries, plate to toe), `weeks.js` (weeks, nights and years; medicines and things that harm), the chapter `care` (`ch-care.js`, `scenes-care.js`), `oldsaves.js` (progress from before the rebuild), `tests/hands.cjs` and `tests/reception.cjs`. "I did it" has no timer: he moves his own body for as long as he likes.
 
 ## Pressing and answering (Kas, 23 Dec 2026)
 
@@ -38,11 +42,13 @@ The lessons are being rebuilt from `plan/`: start with `plan/SECTIONS.md` and `p
 
 ## Saved progress
 
-Keep stage ids as they are. The chapter save adds `practice` (part history) and `returnTo`; the program setting holds `startAt`, `last`, `from`, `topic`, `topicYear`, `remembered`, `layers` and `ways`. Saves without them still load.
+Keep stage ids as they are. The chapter save adds `practice` (part history) and `returnTo`; the program setting holds `startAt`, `last`, `from`, `topic`, `topicYear`, `remembered`, `layers`, `ways`, `leaveOut` and `home` (the days a grown-up ticked "He showed me"). Saves without them still load.
+
+**Saves from before the rebuild** (`oldsaves.js`): a chapter save without `rebuilt` is brought over once. What he finished stays finished by lesson id (`metBefore`), and his place is the first lesson he has never had. For him, the finished lessons then come first in the chapter. `seen` is emptied, so every scene plays before its questions, and the daily Remember round asks only about lessons whose scene he has seen. `skipped` tells the Parent Report which lessons are still to come.
 
 ## Checking future edits
 
-From the repository root run `node --test science/human-body/tests/practice.cjs`. Serve the hub with `python3 -m http.server 8765 --bind 127.0.0.1`, then run these (they can run at the same time):
+From the repository root run `node --test science/human-body/tests/practice.cjs science/human-body/tests/oldsaves.cjs`. Serve the hub with `python3 -m http.server 8765 --bind 127.0.0.1`, then run these (they can run at the same time):
 
 ```sh
 node science/human-body/tests/play.cjs
@@ -52,6 +58,8 @@ node science/human-body/tests/render.cjs
 node science/human-body/tests/watch.cjs
 node science/human-body/tests/hands.cjs
 node science/human-body/tests/reception.cjs
+node science/human-body/tests/oldsaves.cjs browser
+node science/human-body/tests/remember.cjs
 node science/human-body/tests/voice-lines.cjs --check
 ```
 
