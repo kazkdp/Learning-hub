@@ -326,6 +326,29 @@ async function sceneLesson(id,probe,errors) {
     const now=await page.evaluate(()=>LivingThingsGame.scene.w.clock);
     await page.waitForFunction(end=>LivingThingsGame.scene.w.clock>end,now+.85);
   }
+  async function visitorTurn(){
+    for(const sky of ['Sun','Moon']){
+      await put('berries',tag('right'),true);await settleCard('berries');
+      await put('worm',tag('left'),true);await settleCard('worm');
+      await page.locator(pull(sky)).waitFor();
+      await still(sky+' • full dishes',scene);
+      const a=await centre(pull(sky)),scale=await page.evaluate(()=>LivingThingsGame.scene.w.cam.s);
+      await page.mouse.move(a.x,a.y);await page.mouse.down();
+      await page.mouse.move(a.x+229*scale,a.y-35*scale,{steps:14});
+      await still(sky+' • shade',scene);
+      await page.mouse.move(a.x+440*scale,a.y,{steps:12});await page.mouse.up();
+      const guess=sky==='Sun'?'rabbit':'heron';
+      await page.locator(item(guess)).waitFor();
+      await still('Who came?',scene);await press(item(guess));
+      await page.waitForFunction(()=>LivingThingsGame.scene.w.S.photos[1]?.b>=214);
+      await still('Guess and photos',scene);
+      if(await page.evaluate(n=>LivingThingsGame.scene.w.S.choice!==n||
+        LivingThingsGame.scene.w.S.photos[0].name!==(n==='rabbit'?'robinBerry':'badgerBerry'),guess))
+        errors.push('Prediction did not lead to the two photos');
+    }
+    await page.locator(tag('omnivore')).waitFor();await wait(760);
+    await hang(['herbivore','omnivore']);
+  }
   async function picnicTurn(){
     const foods=['carrot','salad','peas','tomato'];
     for(const [i,n] of foods.entries()){
@@ -949,6 +972,7 @@ async function sceneLesson(id,probe,errors) {
     if(id!=='plant-tree')await page.waitForFunction(()=>document.querySelector('[data-look],[data-door],[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch]'));
     if(['new-leaf','leaf-flower','apple-branch','garden-animals','bird-close','pond-shore'].includes(id))await tablet('turn');
     const album = await page.locator(item('seed')).count();
+    if(id==='mixed-diet')await visitorTurn();else
     if(id==='food-parts')await picnicTurn();else
     if(id==='roots-stems'){
       await blossomTurn();
@@ -1084,6 +1108,21 @@ async function sceneLesson(id,probe,errors) {
         if(heard.changed)errors.push('Hearing the word affected the answer');
         if(heard.words.at(-1)!==q.read || heard.words.length!==spoken.length+1)errors.push('Speaker did not read '+q.read+' immediately');
       }
+      if(id==='mixed-diet'){
+        if(q.kind==='labels'){
+          await miss(wrong,tag(right));await hang(q.choices);
+        }else if(q.kind==='sort'){
+          await miss('rabbit',tag('carnivore'));
+          for(const n of q.choices){
+            await put(n,tag(n==='rabbit'?'herbivore':n==='heron'?'carnivore':'omnivore'),true);
+            await settleCard(n);
+          }
+        }else{
+          await miss(q.two?q.choices[2]:wrong);
+          await press(item(right));
+          if(q.two){await wait(870);await press(item(wrong));}
+        }
+      }else
       if(id==='food-parts'){
         if(q.kind==='sort'){
           await miss(right,tag('leaf'));
