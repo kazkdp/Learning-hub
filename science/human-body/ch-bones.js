@@ -50,11 +50,11 @@
     { id: 'build', name: 'Build my skeleton', short: 'Build it', band: 'y3', skill: 'Where the bones are', noJump: true,
       line: 'Every bone has its own place. My thigh bone is my longest bone.',
       steps: [
-        { note: '4 bones', mix: [{ k: 'place', pool: TRUNK, n: 4, views: SK, clues: HOMES, dance: true, ask: 'Put each bone in its place.' }] },
-        { note: '6 bones, with the thin ones', mix: [{ k: 'place', pool: LIMBS.concat('skull', 'pelvis'), n: 6, views: SK, clues: HOMES, dance: true, ask: 'Put each bone in its place.' }] },
-        { note: '6 bones, with hands and feet; then 6 names', mix: [{ k: 'place', pool: ['handBones', 'footBones', 'skull', 'upperArmBone', 'shinBones', 'thighBone'], n: 6, views: SK, clues: HOMES, dance: true, ask: 'Put each bone in its place.' }, { k: 'label', pool: TRUNK.concat('backbone', 'upperArmBone', 'shinBones', 'handBones', 'footBones'), n: 6, views: SK, clues: HOMES }] },
+        { note: '4 bones', mix: [{ k: 'place', pool: TRUNK, n: 4, views: SK, clues: HOMES, ask: 'Put each bone in its place.' }] },
+        { note: '6 bones, with the thin ones', mix: [{ k: 'place', pool: LIMBS.concat('skull', 'pelvis'), n: 6, views: SK, clues: HOMES, ask: 'Put each bone in its place.' }] },
+        { note: '6 bones, with hands and feet; then 6 names', mix: [{ k: 'place', pool: ['handBones', 'footBones', 'skull', 'upperArmBone', 'shinBones', 'thighBone'], n: 6, views: SK, clues: HOMES, ask: 'Put each bone in its place.' }, { k: 'label', pool: TRUNK.concat('backbone', 'upperArmBone', 'shinBones', 'handBones', 'footBones'), n: 6, views: ['boneMeSoft'], clues: HOMES }] },
       ],
-      another: [{ k: 'place', pool: LEGB, n: 5, all: true, views: SK, clues: HOMES, dance: true, ask: 'Build my leg.' }, { k: 'place', pool: ARMB, n: 3, all: true, views: SK, clues: HOMES, dance: true, ask: 'Build my arm.' }] },
+      another: [{ k: 'place', pool: LEGB, n: 5, all: true, views: SK, clues: HOMES, ask: 'Build my leg.' }, { k: 'place', pool: ARMB, n: 3, all: true, views: SK, clues: HOMES, ask: 'Build my arm.' }] },
     { id: 'joints', name: 'Joints', short: 'Joints', band: 'y3', skill: 'Joints',
       line: 'A joint is where two bones meet. It lets me bend. My shoulder, elbow, hip and knee are joints.',
       steps: [

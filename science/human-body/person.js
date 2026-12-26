@@ -396,10 +396,10 @@
      further out there, so the taps and names of the arm and the hand are turned out about the shoulder. */
   function softView(view, name, o) {
     const S = (root.BodySoftArt || {})[name], who = ART[name]; if (!S || !who) return;
-    const sh = who.parts.upperArmR.at, mid = who.parts.head.at[0], ARMS = ['arm', 'hand', 'elbow', 'wrist', 'finger', 'thumb'];
+    const sh = who.parts.upperArmR.at, mid = who.parts.head.at[0], ARMS = o.arms || ['arm', 'hand', 'elbow', 'wrist', 'finger', 'thumb'];
     const outward = ([x, y]) => { const left = x > mid, p = through(turn(S.wider, sh), [left ? 2 * mid - x : x, y]); return [left ? 2 * mid - p[0] : p[0], p[1]]; };
     const each = (all, f) => Object.fromEntries(Object.entries(all).map(([id, v]) => [id, ARMS.includes(id) ? f(v) : v]));
-    A.addView(view + 'Soft', { box: o.box, anchors: each(o.anchors, outward), draw: () => (o.under || '') + svg(name, null, null, true),
+    A.addView(view + 'Soft', { box: o.box, anchors: each(o.anchors, outward), draw: () => (o.under || '') + svg(name, o.layers || null, null, true),
       hits: each(o.hits, (L) => L.map((q) => Object.assign({}, q, q.c ? { c: outward(q.c) } : { p: q.p.map(outward) }))) });
   }
   if (A && ART.body) {   // 'front', and its ears can be tapped too
@@ -498,5 +498,5 @@
     hits: Object.assign(pairs(238.8, { arm: [[56, 122], [78, 146], [56, 176], [34, 204], [22, 200], [30, 178], [50, 150]], hand: { c: [21, 214], r: 21 }, leg: [[74, 240], [106, 240], [104, 346], [82, 346], [76, 290]], foot: { c: [93, 364], r: 19 } }),
       { head: one([[120, 0], [152, 14], [160, 50], [146, 82], [120, 93], [94, 82], [80, 50], [88, 14]]), tummy: one([[80, 150], [160, 150], [160, 206], [80, 206]]) }),
     anchors: { head: [120, 20], arm: [40, 180], hand: [21, 212], leg: [90, 290], foot: [93, 364], tummy: [120, 180] } });
-  root.BodyPerson = { svg, of, EXTRA, mix, SIT, places, order, more, numbers, lessMotion, MOVES, PULLS, THINGS, back, ARTS: { me: 'body', side: 'side', kid: 'child', babe: 'baby', elder: 'older' } };
+  root.BodyPerson = { svg, softView, of, EXTRA, mix, SIT, places, order, more, numbers, lessMotion, MOVES, PULLS, THINGS, back, ARTS: { me: 'body', side: 'side', kid: 'child', babe: 'baby', elder: 'older' } };
 })(window);

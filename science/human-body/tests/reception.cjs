@@ -16,7 +16,7 @@ const LESSONS = [['outside', 'face', '1024x768'], ['outside', 'name', '768x1024'
   ['food', 'place', '768x1024'], ['food', 'jobs', '1366x650'], ['teeth', 'jobs', '1024x768'], ['teeth', 'food', '768x1024'], ['teeth', 'brush', '1366x650'],
   ['growing', 'stages', '768x1024'], ['growing', 'fast', '1366x650'], ['growing', 'changes', '1024x768'], ['heart', 'carries', '1366x650'], ['breathing', 'airway', '768x1024'],
   ['heart', 'platetotoe', '1024x768'], ['care', 'weeks', '1366x650'], ['care', 'habits', '768x1024'], ['care', 'medicines', '1366x650']]
-  .filter(([, id]) => process.argv.length < 3 || process.argv.includes(id));
+  .filter(([ch, id]) => process.argv.length < 3 || process.argv.includes(id) || process.argv.includes(ch + '/' + id));
 
 async function run(browser, [ch, id, size]) {
   const [width, height] = (process.env.SIZE || size).split('x').map(Number);
@@ -60,7 +60,7 @@ async function run(browser, [ch, id, size]) {
       let x;
       for (let n = 0; n < 80; n++) { x = g.makeItem(plan, false, m); if (!go || x.ask === go.ask) break; }
       g.show(x, false);
-      return { kind: x.kind, sort: x.kind === 'sort' && { home: x.home, pieces: x.pieces, mats: x.groups.map((g) => g.id) }, dance: !!x.spec.dance, labels: ['label', 'place'].includes(x.kind) && x.labels.map((l) => l.id), target: x.kind === 'choose' ? x.q.a : x.target, choices: x.kind === 'tap' ? x.choices : x.options || x.choices, seq: x.seq, text: document.getElementById('promptText').textContent };
+      return { kind: x.kind, sort: x.kind === 'sort' && { home: x.home, pieces: x.pieces, mats: x.groups.map((g) => g.id) }, labels: ['label', 'place'].includes(x.kind) && x.labels.map((l) => l.id), target: x.kind === 'choose' ? x.q.a : x.target, choices: x.kind === 'tap' ? x.choices : x.options || x.choices, seq: x.seq, text: document.getElementById('promptText').textContent };
     }, [ch, id, at]);
     const name = id + ' ' + at + ' ' + it.text;
     assert(it.text, name);
@@ -70,11 +70,14 @@ async function run(browser, [ch, id, size]) {
     if (it.labels) {   // the first name on the wrong dot, then every name on its own
       const put = async (name, part) => { await card(name); await page.waitForTimeout(150); await page.click('.dot[data-part="' + part + '"] .dot-mark', { force: true }); };
       await put(it.labels[0], it.labels[1]); await page.waitForTimeout(1100);
-      assert.equal(await page.evaluate(() => myBodyGame.S.misses), 1, name + ': a name on the wrong part'); if (it.dance) assert((await now()).tip, name + ': its own clue');
+      assert.equal(await page.evaluate(() => myBodyGame.S.misses), 1, name + ': a name on the wrong part'); if (ch === 'bones' && it.kind === 'place') assert((await now()).tip, name + ': its own clue');
       for (const l of it.labels) { if (!await page.locator('#cards [data-id="' + l + '"].is-picked').count()) await put(l, l); else await page.click('.dot[data-part="' + l + '"] .dot-mark', { force: true }); await page.waitForTimeout(700); }
       assert((await now()).solved, name + ': all the names are on');
       if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + id + '-' + at.join('') + '-right.png' });
-      if (it.dance) { await page.waitForTimeout(1300); assert(await page.evaluate(() => { const a = BodyPerson.of(document.getElementById('figure')).a; return Object.values(a).some((v) => Math.abs(v) > 1); }), name + ': the skeleton dances'); }
+      if (ch === 'bones' && it.kind === 'place') {
+        await page.waitForTimeout(1300);
+        assert.equal(await page.locator('#figure .person').count(), 0, name + ': the assembled bones stay in place');
+      }
       continue;
     }
     if (it.sort) {   // a piece on the wrong mat glides back with its clue; then every piece is dragged to its own

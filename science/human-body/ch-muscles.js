@@ -43,7 +43,7 @@
       steps: [
         { note: 'Which muscle pulls? 2 glow', mix: [{ k: 'tap', goes: [TIPTOE, ARMOUT], views: ['muscleSide'] }] },
         { note: '3 glow', mix: [{ k: 'tap', goes: [SITUP, STANDUP], views: ['muscleMat'] }] },
-        { note: 'The stairs; 4 names in front, 3 behind', mix: [{ k: 'tap', goes: [STAIRS], views: ['muscleStairs'] }, { k: 'label', pool: FRONT, n: 4, views: ['muscles'] }, { k: 'label', pool: BACK, n: 3, views: ['musclesBack'] }] },
+        { note: 'The stairs; 4 names in front, 3 behind', mix: [{ k: 'tap', goes: [STAIRS], views: ['muscleStairs'] }, { k: 'label', pool: FRONT, n: 4, views: ['muscleMeSoft'] }, { k: 'label', pool: BACK, n: 3, views: ['musclesBack'] }] },
       ],
       another: [{ k: 'choose', bank: 'kidMoves' }] },
     { id: 'brain', name: 'My brain tells my muscles', short: 'Brain and muscles', band: 'y3', skill: 'The brain and the muscles',
