@@ -220,6 +220,19 @@
       "series": "The Comet Yard",
       "cover": "books/the-comet-yard/cover.webp",
       "book": "books/the-comet-yard/book.json"
+    },
+    {
+      "id": "where-is-cat",
+      "title": "Where Is Cat?",
+      "band": "eyfs",
+      "pageCount": 12,
+      "topic": "Everyday stories",
+      "cloth": "teal",
+      "ground": "#1C6569",
+      "ink": "#FFF0BE",
+      "endPage": 7,
+      "cover": "books/where-is-cat/cover.webp",
+      "book": "books/where-is-cat/book.json"
     }
   ]
 }

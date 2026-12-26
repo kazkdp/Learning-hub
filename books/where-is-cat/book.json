@@ -1,0 +1,864 @@
+{
+  "id": "where-is-cat",
+  "title": "Where Is Cat?",
+  "band": "eyfs",
+  "pageCount": 12,
+  "topic": "Everyday stories",
+  "cloth": "teal",
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    {
+      "page": 1,
+      "image": "art/p01.webp",
+      "layout": "right",
+      "audio": "audio/p01.mp3",
+      "text": "It is bedtime. Where is Cat?",
+      "words": [
+        {
+          "t": "It",
+          "k": "it",
+          "s": 310,
+          "e": 460
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 460,
+          "e": 630
+        },
+        {
+          "t": "bedtime.",
+          "k": "bedtime",
+          "s": 630,
+          "e": 1220
+        },
+        {
+          "t": "Where",
+          "k": "where",
+          "s": 1800,
+          "e": 2030
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 2030,
+          "e": 2170
+        },
+        {
+          "t": "Cat?",
+          "k": "cat",
+          "s": 2170,
+          "e": 2720
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "image": "art/p02.webp",
+      "layout": "centre",
+      "audio": "audio/p02.mp3",
+      "text": "Is she in the box? No.",
+      "words": [
+        {
+          "t": "Is",
+          "k": "is",
+          "s": 160,
+          "e": 270
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 270,
+          "e": 460
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 460,
+          "e": 560
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 560,
+          "e": 640
+        },
+        {
+          "t": "box?",
+          "k": "box",
+          "s": 640,
+          "e": 1220
+        },
+        {
+          "t": "No.",
+          "k": "no",
+          "s": 1220,
+          "e": 1640
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "image": "art/p03.webp",
+      "layout": "left",
+      "audio": "audio/p03.mp3",
+      "text": "Is she under the bed? No.",
+      "words": [
+        {
+          "t": "Is",
+          "k": "is",
+          "s": 650,
+          "e": 760
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 760,
+          "e": 950
+        },
+        {
+          "t": "under",
+          "k": "under",
+          "s": 950,
+          "e": 1180
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1180,
+          "e": 1280
+        },
+        {
+          "t": "bed?",
+          "k": "bed",
+          "s": 1280,
+          "e": 1630
+        },
+        {
+          "t": "No.",
+          "k": "no",
+          "s": 1860,
+          "e": 2360
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "image": "art/p04.webp",
+      "layout": "inset",
+      "audio": "audio/p04.mp3",
+      "text": "Is she in the bath? No. Just Duck.",
+      "words": [
+        {
+          "t": "Is",
+          "k": "is",
+          "s": 310,
+          "e": 410
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 410,
+          "e": 630
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 630,
+          "e": 720
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 720,
+          "e": 800
+        },
+        {
+          "t": "bath?",
+          "k": "bath",
+          "s": 800,
+          "e": 1260
+        },
+        {
+          "t": "No.",
+          "k": "no",
+          "s": 1830,
+          "e": 2140
+        },
+        {
+          "t": "Just",
+          "k": "just",
+          "s": 2430,
+          "e": 2690
+        },
+        {
+          "t": "Duck.",
+          "k": "duck",
+          "s": 2690,
+          "e": 3200
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "image": "art/p05.webp",
+      "layout": "right",
+      "audio": "audio/p05.mp3",
+      "text": "Dad looked in the big pan. He looked in the little pan. \"No Cat in here,\" said Dad.",
+      "words": [
+        {
+          "t": "Dad",
+          "k": "dad",
+          "s": 320,
+          "e": 570
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 570,
+          "e": 830
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 830,
+          "e": 940
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 940,
+          "e": 1020
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 1020,
+          "e": 1200
+        },
+        {
+          "t": "pan.",
+          "k": "pan",
+          "s": 1200,
+          "e": 1680
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 2500,
+          "e": 2630
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 2630,
+          "e": 2860
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 2860,
+          "e": 2950
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2950,
+          "e": 3020
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 3020,
+          "e": 3250
+        },
+        {
+          "t": "pan.",
+          "k": "pan",
+          "s": 3250,
+          "e": 3660
+        },
+        {
+          "t": "\"No",
+          "k": "no",
+          "s": 4790,
+          "e": 4980
+        },
+        {
+          "t": "Cat",
+          "k": "cat",
+          "s": 4980,
+          "e": 5260
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 5260,
+          "e": 5370
+        },
+        {
+          "t": "here,\"",
+          "k": "here",
+          "s": 5370,
+          "e": 5880
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 6170,
+          "e": 6410
+        },
+        {
+          "t": "Dad.",
+          "k": "dad",
+          "s": 6410,
+          "e": 6790
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "image": "art/p06.webp",
+      "layout": "inset-right",
+      "audio": "audio/p06.mp3",
+      "text": "Gran looked behind the chair. \"No Cat here,\" said Gran.",
+      "words": [
+        {
+          "t": "Gran",
+          "k": "gran",
+          "s": 660,
+          "e": 1000
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 1000,
+          "e": 1250
+        },
+        {
+          "t": "behind",
+          "k": "behind",
+          "s": 1250,
+          "e": 1620
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1620,
+          "e": 1700
+        },
+        {
+          "t": "chair.",
+          "k": "chair",
+          "s": 1700,
+          "e": 2140
+        },
+        {
+          "t": "\"No",
+          "k": "no",
+          "s": 3100,
+          "e": 3290
+        },
+        {
+          "t": "Cat",
+          "k": "cat",
+          "s": 3290,
+          "e": 3570
+        },
+        {
+          "t": "here,\"",
+          "k": "here",
+          "s": 3570,
+          "e": 3920
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 4100,
+          "e": 4320
+        },
+        {
+          "t": "Gran.",
+          "k": "gran",
+          "s": 4320,
+          "e": 4710
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "image": "art/p07.webp",
+      "layout": "centre",
+      "audio": "audio/p07.mp3",
+      "text": "Grandad put on his hat. It was warm. It was heavy. It said, \"Purr.\"\n\"No Cat here,\" said Grandad.",
+      "words": [
+        {
+          "t": "Grandad",
+          "k": "grandad",
+          "s": 180,
+          "e": 690
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 690,
+          "e": 900
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 900,
+          "e": 1010
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 1010,
+          "e": 1160
+        },
+        {
+          "t": "hat.",
+          "k": "hat",
+          "s": 1160,
+          "e": 1790
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 1790,
+          "e": 1910
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 1910,
+          "e": 2090
+        },
+        {
+          "t": "warm.",
+          "k": "warm",
+          "s": 2090,
+          "e": 2620
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 2820,
+          "e": 2880
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2880,
+          "e": 3040
+        },
+        {
+          "t": "heavy.",
+          "k": "heavy",
+          "s": 3040,
+          "e": 3550
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 3700,
+          "e": 3820
+        },
+        {
+          "t": "said,",
+          "k": "said",
+          "s": 3820,
+          "e": 4120
+        },
+        {
+          "t": "\"Purr.\"",
+          "k": "purr",
+          "s": 4330,
+          "e": 4480
+        },
+        {
+          "t": "\"No",
+          "k": "no",
+          "br": true,
+          "s": 4480,
+          "e": 4710
+        },
+        {
+          "t": "Cat",
+          "k": "cat",
+          "s": 6330,
+          "e": 6650
+        },
+        {
+          "t": "here,\"",
+          "k": "here",
+          "s": 6650,
+          "e": 6960
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 7040,
+          "e": 7250
+        },
+        {
+          "t": "Grandad.",
+          "k": "grandad",
+          "s": 7250,
+          "e": 7750
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "image": "art/p08.webp",
+      "layout": "corner-left",
+      "audio": "audio/p08.mp3",
+      "text": "They all looked under the table. \"Cat! Cat! Where are you?\"",
+      "words": [
+        {
+          "t": "They",
+          "k": "they",
+          "s": 650,
+          "e": 810
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 810,
+          "e": 1020
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 1020,
+          "e": 1260
+        },
+        {
+          "t": "under",
+          "k": "under",
+          "s": 1260,
+          "e": 1460
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1460,
+          "e": 1580
+        },
+        {
+          "t": "table.",
+          "k": "table",
+          "s": 1580,
+          "e": 2120
+        },
+        {
+          "t": "\"Cat!",
+          "k": "cat",
+          "s": 2410,
+          "e": 2970
+        },
+        {
+          "t": "Cat!",
+          "k": "cat",
+          "s": 2970,
+          "e": 3440
+        },
+        {
+          "t": "Where",
+          "k": "where",
+          "s": 3440,
+          "e": 3660
+        },
+        {
+          "t": "are",
+          "k": "are",
+          "s": 3660,
+          "e": 3840
+        },
+        {
+          "t": "you?\"",
+          "k": "you",
+          "s": 3840,
+          "e": 4140
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "image": "art/p09.webp",
+      "layout": "inset",
+      "audio": "audio/p09.mp3",
+      "text": "Cat looked at the bed. Nobody was in it. Cat looked at the chair. Nobody was on it.",
+      "words": [
+        {
+          "t": "Cat",
+          "k": "cat",
+          "s": 220,
+          "e": 500
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 500,
+          "e": 780
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 780,
+          "e": 860
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 860,
+          "e": 940
+        },
+        {
+          "t": "bed.",
+          "k": "bed",
+          "s": 940,
+          "e": 1340
+        },
+        {
+          "t": "Nobody",
+          "k": "nobody",
+          "s": 1660,
+          "e": 1990
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 1990,
+          "e": 2160
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 2160,
+          "e": 2280
+        },
+        {
+          "t": "it.",
+          "k": "it",
+          "s": 2280,
+          "e": 2540
+        },
+        {
+          "t": "Cat",
+          "k": "cat",
+          "s": 2750,
+          "e": 3010
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 3010,
+          "e": 3270
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 3270,
+          "e": 3350
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3350,
+          "e": 3430
+        },
+        {
+          "t": "chair.",
+          "k": "chair",
+          "s": 3430,
+          "e": 3910
+        },
+        {
+          "t": "Nobody",
+          "k": "nobody",
+          "s": 4400,
+          "e": 4800
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 4800,
+          "e": 5000
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 5000,
+          "e": 5130
+        },
+        {
+          "t": "it.",
+          "k": "it",
+          "s": 5130,
+          "e": 5560
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "image": "art/p10.webp",
+      "layout": "right",
+      "audio": "audio/p10.mp3",
+      "text": "Is Mia in the box? No. Is Dad in the pan? No.",
+      "words": [
+        {
+          "t": "Is",
+          "k": "is",
+          "s": 220,
+          "e": 510
+        },
+        {
+          "t": "Mia",
+          "k": "mia",
+          "s": 510,
+          "e": 700
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 700,
+          "e": 1100
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1100,
+          "e": 1170
+        },
+        {
+          "t": "box?",
+          "k": "box",
+          "s": 1170,
+          "e": 1780
+        },
+        {
+          "t": "No.",
+          "k": "no",
+          "s": 1990,
+          "e": 2420
+        },
+        {
+          "t": "Is",
+          "k": "is",
+          "s": 2850,
+          "e": 3040
+        },
+        {
+          "t": "Dad",
+          "k": "dad",
+          "s": 3040,
+          "e": 3300
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 3300,
+          "e": 3390
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3390,
+          "e": 3480
+        },
+        {
+          "t": "pan?",
+          "k": "pan",
+          "s": 3480,
+          "e": 3960
+        },
+        {
+          "t": "No.",
+          "k": "no",
+          "s": 4250,
+          "e": 4710
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "image": "art/p11.webp",
+      "layout": "left",
+      "audio": "audio/p11.mp3",
+      "text": "Cat looked under the table.",
+      "words": [
+        {
+          "t": "Cat",
+          "k": "cat",
+          "s": 0,
+          "e": 240
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 240,
+          "e": 480
+        },
+        {
+          "t": "under",
+          "k": "under",
+          "s": 480,
+          "e": 680
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 680,
+          "e": 790
+        },
+        {
+          "t": "table.",
+          "k": "table",
+          "s": 790,
+          "e": 1320
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "image": "art/p12.webp",
+      "layout": "centre",
+      "audio": "audio/p12.mp3",
+      "text": "\"There you are,\" said Cat.",
+      "words": [
+        {
+          "t": "\"There",
+          "k": "there",
+          "s": 650,
+          "e": 860
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 860,
+          "e": 1120
+        },
+        {
+          "t": "are,\"",
+          "k": "are",
+          "s": 1120,
+          "e": 1500
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 1900,
+          "e": 2160
+        },
+        {
+          "t": "Cat.",
+          "k": "cat",
+          "s": 2160,
+          "e": 2680
+        }
+      ]
+    }
+  ]
+}
