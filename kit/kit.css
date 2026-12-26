@@ -222,22 +222,6 @@ p { margin: 0; }
 }
 
 /* ---------- Sensory Profile Modes (set via 👪 panel, applied hub-wide) ---------- */
-html[data-calm="1"] {
-  --bg-1: #f4f2ec;
-  --bg-2: #f4f2ec;
-  --card: #fbfaf7;
-  --line: #dfe5e0;
-  --shadow: 0 2px 6px rgba(31, 41, 55, 0.04);
-}
-html[data-calm="1"] body {
-  background: #f4f2ec;
-}
-html[data-calm="1"] *,
-html[data-calm="1"] *::before,
-html[data-calm="1"] *::after {
-  animation: none !important;
-  transition: none !important;
-}
 
 html[data-spacious="1"] body {
   letter-spacing: 0.03em;

@@ -6,7 +6,7 @@ LivingScene.species = {
   poppy: { tall: 370, disc: 24, petals: 4, seed: .9, pairs: [{ g:.16, r:.23, w:115 }, { g:.33, r:.47, w:97 }, { g:.5, r:.68, w:72 }] },
   bean: { tall: 381, disc: 16, petals: 5, seed: .79, pairs: [{ g: .16, r: .28, w: 110 }, { g: .36, r: .6, w: 100 }] }
 };
-LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded, draw, spr, ink, calm }) {
+LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded, draw, spr, ink, still }) {
   let S, ctx, clock;
   let species;
   const height = (g, name = S.species) => mix(64, LivingScene.species[name].tall, 1 - Math.pow(1 - g, 1.25));
@@ -52,7 +52,7 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
   /* ---------- the stem: a line of points from the collar to the tip ---------- */
   function stemLine(age = S.age) {
     const L = Math.max(.01, S.len), n = 44, ds = L / n, hl = Math.min(L, 74), pts = [];
-    const lean = age != null ? 0 : (S.bend || 0) + (S.sway || 0) + part(S.G, .02, .3) * (S.night ? 0 : clamp(S.sun, 0, 1) - .5) * .2 + (calm ? 0 : Math.sin(clock * .9) * .012 * part(S.G, 0, .4)) + S.react.stem * Math.sin(clock * 8) * .09;
+    const lean = age != null ? 0 : (S.bend || 0) + (S.sway || 0) + part(S.G, .02, .3) * (S.night ? 0 : clamp(S.sun, 0, 1) - .5) * .2 + (still ? 0 : Math.sin(clock * .9) * .012 * part(S.G, 0, .4)) + S.react.stem * Math.sin(clock * 8) * .09;
     let x = 0, y = S.base ?? COLLAR;
     for (let i = 0; i <= n; i++) {
       const s = i * ds, a = (S.tilt || 0) + lean * Math.pow(s / L, 1.6) + .035 * Math.sin(s / 62) * part(L, 60, 200) + S.hook * 2.75 * part(s, L - hl, L);
@@ -82,7 +82,7 @@ LivingScene.plant = function({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded
   /* ---------- the leaves: each pair starts at the tip, then the stem below it stretches ---------- */
   function leavesOn(line) {
     const leaves = [], base = S.base ?? COLLAR;
-    const flap = S.react.leaf * Math.sin(clock * 9) * .2, breathe = (i,d) => calm ? 0 : Math.sin(clock * 1.1 + i * 1.7 + d) * .018;
+    const flap = S.react.leaf * Math.sin(clock * 9) * .2, breathe = (i,d) => still ? 0 : Math.sin(clock * 1.1 + i * 1.7 + d) * .018;
     function pair(i, place, size, tilt, first = false) {
       for (const d of [-1,1]) {
         const s = place - (!first && d < 0 ? 11 : 0), q = at(line,s);

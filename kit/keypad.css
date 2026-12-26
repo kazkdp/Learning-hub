@@ -42,4 +42,3 @@
 .kp-key:focus-visible { outline: 4px solid #3B76B8; outline-offset: 3px; }
 .kp-keys { transition: opacity .3s ease; } .kp.is-resting .kp-keys { opacity: .42; } .kp.is-resting .kp-key { cursor: default; }
 @media (prefers-reduced-motion: reduce) { .kp-key, .kp-digits, .kp { animation: none !important; transition: none !important; } .kp-key.is-glow { outline: 5px solid var(--glow); outline-offset: 3px; } }
-html[data-calm="1"] :is(.kp-key, .kp-digits, .kp) { animation: none !important; transition: none !important; } html[data-calm="1"] .kp-key.is-glow { outline: 5px solid var(--glow); outline-offset: 3px; }

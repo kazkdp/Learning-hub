@@ -67,11 +67,11 @@
     drag = null;
   }
 
-  const calm = () => document.body.classList.contains('calm') || Paper.calm();
+  const still = () => Paper.still();
 
   function putBack(item) {
     const { copy, source } = item;
-    if (calm() || !copy.animate) return;
+    if (still() || !copy.animate) return;
     const from = copy.getBoundingClientRect(), to = source.getBoundingClientRect();
     const dx = to.left + to.width / 2 - from.left - from.width / 2;
     const dy = to.top + to.height / 2 - from.top - from.height / 2;
@@ -96,7 +96,7 @@
     const item = flight = dropped || lift(button);
     const { source, copy, width } = item;
     try {
-      if (!calm() && !dropped) {
+      if (!still() && !dropped) {
         const r = source.getBoundingClientRect();
         position(item, r.left + width / 2, r.top + r.height / 2, width);
         const dest = target.getBoundingClientRect();

@@ -144,4 +144,3 @@ body.turn-on .desk .kp-key { min-height: 0; cursor: default; } body.turn-on .hea
   .sheet { padding: 8px 16px; gap: 4px; } .sheet h2 { font-size: 1.25rem; } .sheet p { font-size: .95rem; } .sheet .sheet .go { min-height: 44px; margin-top: 2px; } .sheet-owl svg { width: 60px; height: 60px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
-html[data-calm="1"] *, html[data-calm="1"] *::before, html[data-calm="1"] *::after { animation: none !important; transition: none !important; }

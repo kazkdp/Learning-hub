@@ -43,7 +43,6 @@ body[data-paper="library"]::before { opacity: .7; }
 .lib-empty-title { margin: 0; font-size: 1.2rem; font-weight: 700; }
 .lib-empty-copy { margin: 0; max-width: 40ch; line-height: 1.5; }
 
-html[data-calm="1"] .book, html[data-calm="1"] .book:hover { transition: none; transform: none; }
 @media (prefers-reduced-motion: reduce) { .book, .book:hover { transition: none; transform: none; } }
 @media (max-width: 700px) {
   .wall { padding: 0 4px; text-align: center; }

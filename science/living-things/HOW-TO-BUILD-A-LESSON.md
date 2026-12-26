@@ -102,7 +102,7 @@ Copy the save and wrong-answer behaviour from `board.js`, not its look. The "Ano
 
 After a fix, play again only what the fix touched.
 
-**Not needed, so don't:** make or test anything for calm mode (Kas, 26 Dec), test phone sizes (Kas, 25 Dec: the hub is not made for phones), film a movement you took from the example, play every go again on a tablet, look at a picture again when nothing changed, replay the old lessons, or add anything that isn't in the script.
+**Not needed, so don't:** test phone sizes (Kas, 25 Dec: the hub is not made for phones), film a movement you took from the example, play every go again on a tablet, look at a picture again when nothing changed, replay the old lessons, or add anything that isn't in the script.
 
 **Ollie's voice:** don't record anything. The device's own voice says the lines, and another model records them later. `VOICE-TO-RECORD.md` keeps the list.
 

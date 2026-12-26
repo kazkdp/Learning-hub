@@ -128,7 +128,7 @@ const Orbit=(()=>{
         drag.pulsed=true;return;
       }
       drag.angle+=diff;
-      if(!Paper.calm())paint(drag.angle);
+      if(!Paper.still())paint(drag.angle);
       drag.moved=true;
     };
     root.onpointercancel=()=>{if(drag)paint(drag.start);drag=null;};
@@ -141,7 +141,7 @@ const Orbit=(()=>{
       const distance=t=>mod(t-angle+slack);
       const next=stops.filter(s=>!s.node.disabled).sort((x,y)=>distance(x.t)-distance(y.t))[0];
       if(next){
-        if(!Paper.calm()&&distance(next.t)<slack)paint(next.t);
+        if(!Paper.still()&&distance(next.t)<slack)paint(next.t);
         next.node.click();
       }
     };

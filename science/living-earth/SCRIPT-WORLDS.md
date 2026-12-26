@@ -75,7 +75,6 @@ The valley uses `uplands` in every step, and is flipped from step 2.
 - **Stay in one world for at least three questions** when the ladder allows it. Then change.
 - **How it changes:** the last picture stays until the next is ready, then one melts into the other. Never go through home in between.
 - **The first time ever that he meets a world,** in a scene or a question, the view goes from home into the matching place (the mountain, the river or the coast), and the new world opens from there like a page in a pop-up book. The voice says "This is another place." Remember this in the game's own save. A child who is already past stage 16 gets it too, before his first review question in that world.
-- In calm mode it simply fades.
 
 ## 4. The scenes
 
@@ -122,7 +121,7 @@ Bring them alive in a small way, as home is: the app's clouds drift in the sky, 
 - **Every word tapped once in every world that has it,** normal and flipped, at the middle of the thing and near its edge. Every tag looked at once in every world.
 - Twelve questions in a row in stages 14 and 16, watching only the joins. No flash of home, no blank.
 - Stages 13 to 16 and 19 looked at with your own eyes at 1366×650 and 820×1180, with the four checks in `LEARNED.md`.
-- One old save that is already past stage 19, and one play in calm mode.
+- One old save that is already past stage 19.
 - The page is never wider than the window.
 - Don't test the rest again. Play one question in stages 1, 12, 17, 18 and 25 to see they still open.
 - Add a part called "Worlds" to `HANDOVER.md`: what you tested, what you didn't, and anything different from this script. No screenshots.

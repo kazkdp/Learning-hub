@@ -13,7 +13,7 @@ LivingScene.world = function(canvas) {
     ...Object.keys(LivingScene.species).flatMap(n => parts.map(part => n + '-' + part))]) {
     ART[name] = 'living-things/art/scene/' + name + '.svg';
   }
-  const calm = Kit.sensory().calmVisuals || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
   const part = (v, a, b) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   const pop = t => { t = clamp(t); return 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2); };       // lands a little past, then settles
@@ -166,7 +166,7 @@ LivingScene.world = function(canvas) {
   const aimS = () => Math.min(W / aim.w, Hh / aim.h);
   function moveCam(dt, now) {
     if (S.follow) { const top = -(plant.height(S.G, S.species) + mix(95, 225, part(S.G, .5, .8))), h = Math.max(380, 105 - top); look((top + 105) / 2, 330, h); }
-    const k = now ? 1 : 1 - Math.exp(-dt * (calm ? 6 : 2.7)); cam.y = mix(cam.y, aim.y, k); cam.s = Math.exp(mix(Math.log(cam.s), Math.log(aimS()), k));
+    const k = now ? 1 : 1 - Math.exp(-dt * (still ? 6 : 2.7)); cam.y = mix(cam.y, aim.y, k); cam.s = Math.exp(mix(Math.log(cam.s), Math.log(aimS()), k));
   }
   const toWorld = (x, y) => { const b = canvas.getBoundingClientRect(); return { x: (x - b.left - W / 2) / cam.s, y: (y - b.top - Hh / 2) / cam.s + cam.y }; };
   const toPic = (x, y) => ({ x: W / 2 + x * cam.s, y: Hh / 2 + (y - cam.y) * cam.s });
@@ -182,15 +182,15 @@ LivingScene.world = function(canvas) {
     ctx.drawImage(art.sky, 0, 0, W, Hh);
     ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = .24; ctx.fillStyle = ink.sky; ctx.fillRect(0, 0, W, Hh); ctx.restore();
     if (S.night > .02) {
-      const r = seeded(5); for (let i = 0; i < 16; i++) { const x = r() * W, y = r() * Hh * .42, s = 7 + r() * 11; draw('star', x, y, s, { a: clamp(S.night * 1.6 - r() * .6) * (calm ? 1 : .75 + .25 * Math.sin(clock * 2 + i)), rot: r() }); }
+      const r = seeded(5); for (let i = 0; i < 16; i++) { const x = r() * W, y = r() * Hh * .42, s = 7 + r() * 11; draw('star', x, y, s, { a: clamp(S.night * 1.6 - r() * .6) * (still ? 1 : .75 + .25 * Math.sin(clock * 2 + i)), rot: r() }); }
       const m = S.moon; draw('moon', W * mix(.2, .8, m), Hh * (.4 - .24 * Math.sin(m * Math.PI)), sunSize() * 1.6, { a: clamp(S.night * 1.5) });
     }
-    clouds.forEach((c2, i) => { const span = W + 300, k = clamp(W / 900, .55, 1), x = ((i * .55 + .3) * span + clock * (calm ? 0 : 5 + i * 3)) % span - 200; ctx.globalAlpha = 1 - S.night * .93; ctx.drawImage(c2, x, Hh * (.06 + i * .13), c2.width * k, c2.height * k); }); ctx.globalAlpha = 1;
+    clouds.forEach((c2, i) => { const span = W + 300, k = clamp(W / 900, .55, 1), x = ((i * .55 + .3) * span + clock * (still ? 0 : 5 + i * 3)) % span - 200; ctx.globalAlpha = 1 - S.night * .93; ctx.drawImage(c2, x, Hh * (.06 + i * .13), c2.width * k, c2.height * k); }); ctx.globalAlpha = 1;
     if (S.day) {
       const p = sunAt(S.sun), r = sunSize() * (1 + S.nudge * .12 * Math.sin(clock * 9));
       if (S.trail > .02) for (let i = 1; i < 15; i++) { const t = i / 15; if (t < S.sun + .06) continue; const q = sunAt(t), lit = .5 + .5 * Math.sin(clock * 4 - i * .7); ctx.globalAlpha = S.trail * (.5 + .5 * lit); ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.arc(q.x, q.y, 3.4 + lit * 1.8, 0, TAU); ctx.fill(); } ctx.globalAlpha = 1;
       const h = ctx.createRadialGradient(p.x, p.y, r * .6, p.x, p.y, r * 5); h.addColorStop(0, 'rgba(255,240,170,.75)'); h.addColorStop(.35, 'rgba(255,232,150,.24)'); h.addColorStop(1, 'rgba(255,232,150,0)'); ctx.fillStyle = h; ctx.fillRect(p.x - r * 5, p.y - r * 5, r * 10, r * 10);
-      draw('rays', p.x, p.y, r * 2.9, { rot: calm ? 0 : clock * .16 + S.sun * 2.4 }); draw('sun', p.x, p.y, r * 1.92);
+      draw('rays', p.x, p.y, r * 2.9, { rot: still ? 0 : clock * .16 + S.sun * 2.4 }); draw('sun', p.x, p.y, r * 1.92);
     }
   }
   function drawLayer(l, f, y0) { const s = Math.exp(mix(Math.log(Hh / 760), Math.log(cam.s), f)); ctx.save(); ctx.translate(W / 2, Hh / 2 - (cam.y * f + -150 * (1 - f)) * s); ctx.scale(s, s); ctx.drawImage(l.c, -l.w / 2, y0, l.w, l.h); ctx.restore(); }
@@ -206,7 +206,7 @@ LivingScene.world = function(canvas) {
       }
       ctx.drawImage(S.skyPaper,0,0,W,Hh);
       ctx.save(); ctx.translate(W/2,Hh/2-cam.y*cam.s); ctx.scale(cam.s,cam.s);
-      S.outside(ctx,draw,S,calm?0:clock,W/cam.s,Hh/cam.s);
+      S.outside(ctx,draw,S,still?0:clock,W/cam.s,Hh/cam.s);
       if (!printing && S.surfaceBits) drawBits();
       if (!printing) frame.threads?.(ctx);
       ctx.restore(); return;
@@ -293,7 +293,7 @@ LivingScene.world = function(canvas) {
     S.walker?.step(dt); for (const p of S.neighbours || []) p.walker?.step(dt); moveBits(dt); moveCam(dt); frame.step?.(dt);
   }
   const frame = {};
-  const plant = LivingScene.plant({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded, draw, spr, ink, calm });
+  const plant = LivingScene.plant({ TAU, COLLAR, part, clamp, pop, mix, blend, seeded, draw, spr, ink, still });
   let raf, loaded;
   function size() {
     W = canvas.clientWidth; Hh = canvas.clientHeight;
@@ -357,7 +357,7 @@ LivingScene.world = function(canvas) {
       const saved = ctx; ctx = g; draw(name,x,y,width,o); ctx = saved;
     };
   }
-  return { outdoors, stamp, sheet, adult, start, stop, ready, photo, print, S, fresh, frame, cam, plant, ART, COLLAR, TAU, calm, part, clamp, mix, pop,
+  return { outdoors, stamp, sheet, adult, start, stop, ready, photo, print, S, fresh, frame, cam, plant, ART, COLLAR, TAU, still, part, clamp, mix, pop,
     tween, until, wait, live, note, rustle, crumb, look, moveCam, toWorld, toPic, sunAt, sunSize,
     get run() { return run; }, get clock() { return clock; }, get width() { return W; },
     get speed() { return speed; }, set speed(v) { speed = v; } };

@@ -1,7 +1,6 @@
 /* ==========================================================================
    Learning Hub — Shared UI Kit (Warm Minimalist Bento)
    Activate on any page with <body data-mode="kid"> or <body data-mode="parent">
-   Optional sensory accommodation: data-calm="true"
    ========================================================================== */
 
 :root {
@@ -60,23 +59,6 @@ body[data-mode] *::after {
   box-sizing: border-box;
 }
 
-/* Extra-Calm Sensory Mode (applies globally to kid & parent screens) */
-body[data-calm="true"] {
-  background: var(--lh-bg) !important;
-}
-body[data-calm="true"] .lh-card,
-body[data-calm="true"] .lh-btn {
-  box-shadow: none !important;
-  transition: none !important;
-}
-body[data-calm="true"] .lh-card {
-  border-color: var(--lh-border-strong);
-  background: var(--lh-surface) !important;
-}
-body[data-calm="true"] .lh-card--link:hover,
-body[data-calm="true"] .lh-btn:hover {
-  transform: none !important;
-}
 
 /* Layout Shell */
 .lh-shell {
@@ -410,9 +392,6 @@ body[data-calm="true"] .lh-btn:hover {
 }
 .lh-card--link:hover .lh-art-panel.has-art .lh-art-panel__img {
   transform: scale(1.03);
-}
-body[data-calm="true"] .lh-card--link:hover .lh-art-panel.has-art .lh-art-panel__img {
-  transform: none;
 }
 
 .lh-art-card__copy {

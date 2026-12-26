@@ -3,7 +3,7 @@ const Bird = (() => {
   function set(value) {
     const top=desk.querySelector('.map');
     top.style.opacity=value;
-    if (!Paper.calm()) ['front','middle','mountain','far'].forEach((k,i)=>{
+    if (!Paper.still()) ['front','middle','mountain','far'].forEach((k,i)=>{
       Motion.layers[k].angle=-70*Math.max(0,Math.min(1,(value-i*.09)/.73));
     });
     Motion.invalidate();

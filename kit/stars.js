@@ -1033,9 +1033,6 @@
   }
   function reducedMotion() {
     try {
-      if (document.documentElement && document.documentElement.getAttribute('data-calm') === '1') return true;
-      var s = readStore().settings && readStore().settings.sensory;
-      if (s && s.calmVisuals) return true;
       return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     } catch (e) { return false; }
   }

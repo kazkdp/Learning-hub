@@ -23,7 +23,7 @@ const Garden = (() => {
   const wait = ms => new Promise(done => setTimeout(done, ms));
   async function motion(el, frames, ms = 700) {
     if (!el) return;
-    if (Paper.calm()) {
+    if (Paper.still()) {
       frames = [{
         opacity: .55
       }, {

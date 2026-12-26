@@ -24,7 +24,6 @@
   24%,70% {opacity:.92}
   100% {translate:100% -16%;opacity:0}
 }
-body[data-calm=true] .wind-curls img,html[data-calm="1"] .wind-curls img {animation:none}
 @media (prefers-reduced-motion:reduce) {.wind-curls img {animation:none}}
 .wind-leaf {position:absolute;top:0;left:0;width:3.4%;opacity:0}
 .wind-leaf img {display:block;width:100%}

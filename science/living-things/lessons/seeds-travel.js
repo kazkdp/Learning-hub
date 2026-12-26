@@ -110,7 +110,7 @@
     cover(w){
       w.remove('wild2');w.piece('puff',[155,388,38,51],'@seedBall');
       const seed=w.piece('drift',[195,339,22,26],'@parachute');
-      if(!Paper.calm())seed.animate([{translate:'-22% 8%'},{translate:'72% -29%'}],{duration:6300,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
+      if(!Paper.still())seed.animate([{translate:'-22% 8%'},{translate:'72% -29%'}],{duration:6300,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
     }
   },{
     'st-wind':windy,

@@ -1,13 +1,13 @@
 // What nature does in the garden, for every lesson: days and nights, water, soil and growing.
 // It is slow and real enough to watch, and it always shows the cause: water comes out of the can, falls,
-// goes into the soil and reaches the seed. With extra calm or reduce motion only the result is shown.
+// goes into the soil and reaches the seed. If the device asks for reduced motion, only the result is shown.
 //   Nature.days(w, speed)            the picture moves back, the Sun crosses the sky, a night passes, and it moves in again
 //   Nature.water(w, { x, top, to, soak })   the can tips over x; drops land on the soil at top and sink down to `to`
 //   Nature.grow(w, el, from)         a part grows out of the plant, from 'bottom' or 'top'
 //   Nature.crumbs(w, x, y)           a few crumbs of soil jump where something goes in or comes out
 const Nature = (() => {
   const { motion, wait, box, url, views } = Garden;
-  const calm = () => Paper.calm();
+  const still = () => Paper.still();
 
   function put(host, name, at, cls = '') {
     const el = new Image();
@@ -34,7 +34,7 @@ const Nature = (() => {
     w.home ||= w.view;
     w.pieces.style.transformOrigin = '0 0';
     w.pieces.style.transform = there;
-    await Promise.all([w.look(to, null, ms), calm() ? null : motion(w.pieces, [{ transform: old }, { transform: there }], ms)]);
+    await Promise.all([w.look(to, null, ms), still() ? null : motion(w.pieces, [{ transform: old }, { transform: there }], ms)]);
     if (to === w.home) {
       w.pieces.style.transform = '';
       w.home = '';
@@ -53,7 +53,7 @@ const Nature = (() => {
       const { left, top } = box(document.createElement('i'), at).style;
       return { left, top };
     });
-    await Promise.all([motion(sun, frames, ms), calm() ? null : motion(sun.firstChild, [{ rotate: '0deg' }, { rotate: '40deg' }], ms)]);
+    await Promise.all([motion(sun, frames, ms), still() ? null : motion(sun.firstChild, [{ rotate: '0deg' }, { rotate: '40deg' }], ms)]);
   }
   async function days(w, speed = 1, { from } = {}) {
     const t = ms => ms / speed;
@@ -80,7 +80,7 @@ const Nature = (() => {
     const fade = (el, on, ms) => {
       const old = getComputedStyle(el).opacity;
       el.style.opacity = on;
-      return calm() ? null : motion(el, [{ opacity: old }, { opacity: on }], ms);
+      return still() ? null : motion(el, [{ opacity: old }, { opacity: on }], ms);
     };
     await Promise.all([sun, moon].flatMap(el => el.decode ? el.decode() : [...el.children].map(i => i.decode())).map(p => p.catch(() => {})));
     if (!day.isConnected) return;
@@ -106,7 +106,7 @@ const Nature = (() => {
     glow.style.opacity = .85;
     await Promise.all([
       from ? null : cross(sun, 0, 1, t(2700)),
-      from || calm() ? null : motion(glow, [{ opacity: .1 }, { opacity: .75, offset: .1 }, { opacity: 0, offset: .35 }, { opacity: 0, offset: .7 }, { opacity: .85 }], t(2700))
+      from || still() ? null : motion(glow, [{ opacity: .1 }, { opacity: .75, offset: .1 }, { opacity: 0, offset: .35 }, { opacity: 0, offset: .7 }, { opacity: .85 }], t(2700))
     ]);
     if (!day.isConnected) return;
     await Promise.all([fade(glow, 0, t(700)), fade(dark, 1, t(700)), fade(night, 1, t(700)),
@@ -114,7 +114,7 @@ const Nature = (() => {
     await wait(t(700));
     box(sun, arc(0, 1)[0]);
     await Promise.all([fade(dark, 0, t(800)), fade(night, 0, t(600)), cross(sun, 0, .5, t(1700)),
-      calm() ? null : motion(glow, [{ opacity: .75 }, { opacity: 0 }], t(1300))]);
+      still() ? null : motion(glow, [{ opacity: .75 }, { opacity: 0 }], t(1300))]);
     if (!day.isConnected) return;
     await fade(day, 0, t(350));
     if (!day.isConnected) return;
@@ -150,7 +150,7 @@ const Nature = (() => {
     const at = [x + 88, top - 95, 190], can = w.piece('can', at);
     can.style.rotate = '-26deg';
     can.style.zIndex = 2;
-    if (calm()) {
+    if (still()) {
       await motion(can, []);
       await soak();
       can.remove();
@@ -177,7 +177,7 @@ const Nature = (() => {
 
   /* ---------- soil and growing ---------- */
   function crumbs(w, x, y) {
-    if (calm()) return;
+    if (still()) return;
     for (let i = 0; i < 9; i++) {
       const el = document.createElement('i'), size = between(6, 12), far = between(-46, 46);
       el.className = 'bit crumb';

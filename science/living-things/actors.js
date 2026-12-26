@@ -142,7 +142,7 @@ const Actors = (() => {
 (() => {
   const {motion,wait,url}=Garden;
   async function rings(b,x,y,r=165){
-    if(Paper.calm())return;
+    if(Paper.still())return;
     await Promise.all([0,1,2].map(async i=>{
       await wait(i*270);
       const ring=Garden.box(document.createElement('i'),[x,y,r,r*.27]);
@@ -164,7 +164,7 @@ const Actors = (() => {
     async rest(b){
       const head=b.world.get('head');
       await motion(head,[{rotate:'0deg'},{rotate:'-9deg',offset:.16},{rotate:'-9deg',offset:.61},{rotate:'5deg',offset:.74},{rotate:'0deg'}],1150);
-      if(!head || Paper.calm())return;
+      if(!head || Paper.still())return;
       // A small fold of feathers from below the painted eye closes over it.
       const lid=head.cloneNode();
       lid.removeAttribute('data-piece');
@@ -177,7 +177,7 @@ const Actors = (() => {
       b.world.pieces.replaceChildren();
       const el=b.add('flight',[446,304,485,425]);
       await Promise.all([motion(el,[{translate:'0 0'},{translate:'-34% -24%',rotate:'21deg',scale:'.74'},{translate:'-39% -39%',scale:'.43'},{translate:'0 -47%',scale:'.3'},{translate:'57% -28%',scale:'.52',rotate:'15deg'},{translate:'34% -20%',scale:'.78'},{translate:'0 0',scale:'1'}],3520),
-        (async()=>{for(let i=0;i<10;i++){el.src=url(i%2?'flight':'wings');await wait(Paper.calm()?15:335);}})()]);
+        (async()=>{for(let i=0;i<10;i++){el.src=url(i%2?'flight':'wings');await wait(Paper.still()?15:335);}})()]);
       el.remove();
       await b.draw(robin.parts);
       await motion(b.world.pieces,[{translate:'0 -6%'},{translate:'0 1%'},{translate:'0 0'}],620);
@@ -191,7 +191,7 @@ const Actors = (() => {
       const origin=parts.map(el=>el.style.transformOrigin);
       parts.forEach((el,i)=>el.style.transformOrigin=['29% 90%','26% 113%','87% 146%'][i]);
       await Promise.all([...parts.map(el=>motion(el,[{rotate:'0deg'},{rotate:'-29deg',offset:.41},{rotate:'-29deg',offset:.57},{rotate:'0deg'}],1650)),
-        (async()=>{await wait(Paper.calm()?50:620);berry.remove();const bend=b.add('bend',project([440,318,529,448]));parts.forEach(el=>el.hidden=true);b.world.get('feet').hidden=true;
+        (async()=>{await wait(Paper.still()?50:620);berry.remove();const bend=b.add('bend',project([440,318,529,448]));parts.forEach(el=>el.hidden=true);b.world.get('feet').hidden=true;
           await motion(bend,[{rotate:'0deg'},{rotate:'-4deg'},{rotate:'0deg'}],350);bend.remove();parts.forEach(el=>el.hidden=false);b.world.get('feet').hidden=false;})()]);
       parts.forEach((el,i)=>el.style.transformOrigin=origin[i]);
       await robin.rest(b);

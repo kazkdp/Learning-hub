@@ -26,7 +26,7 @@ function modal(name,body){
  if(!$('modal').open)$('modal').showModal()
 }
 function settings(){
- const rows=[['speed','Voice speed'],['cc','Captions'],['calm','Less motion'],['sound','Sound effects'],['music','Music'],['read','Read questions aloud']]
+ const rows=[['speed','Voice speed'],['cc','Captions'],['sound','Sound effects'],['music','Music'],['read','Read questions aloud']]
  modal('Story settings',rows.map(([id,name])=>'<div class="setting">'+name+'<button class="pp-key" aria-label="'+name+'" id="set-'+id+'"></button></div>').join('')+(reader()?'':'<p>For questions without a recording, read aloud needs an English voice installed on this device.</p>'))
  for(const [id] of rows){
   const el=$('set-'+id)

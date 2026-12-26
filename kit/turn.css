@@ -80,7 +80,6 @@ body.turn-on .app-shell, body.turn-on .turn-room { padding: calc(var(--turn-top-
 body.turn-on .topbar:not(.is-fixed) { position: sticky; top: 0; z-index: 201; }
 body.turn-on .turn-again { display: none; }
 @media (prefers-reduced-motion: reduce) { .turn *, .turn-again { transition-duration: .01s !important; animation: none !important; } }
-body[data-calm="true"] .turn-hand.is-offer img { animation-duration: 3.4s; }
 @media (max-width: 620px) { .turn-light { background: radial-gradient(ellipse 75% 62% at 50% 48%, transparent 66%, rgba(10, 7, 26, .4) 100%); } }
 /* a phone on its side: no room under the game, so the beads hang on the right-hand curtain */
 @media (max-height: 480px) and (min-width: 600px) {

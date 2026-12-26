@@ -64,7 +64,7 @@
     svg.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
     svg.innerHTML='<path d="'+backs[i]+'" fill="none" stroke="#fff9c9" stroke-width="8" stroke-dasharray="5 2" style="filter:drop-shadow(0 1px 2px #49331e)"/>';
     b.world.get('animal'+i).after(svg);
-    return motion(svg,[{opacity:0,clipPath:Paper.calm()?'none':'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0)'}],820);
+    return motion(svg,[{opacity:0,clipPath:Paper.still()?'none':'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0)'}],820);
   }
   const cards=['@riverFish','frog','lizard','robin','rabbit'].flatMap((art,i)=>{
     const x=98+i*176;

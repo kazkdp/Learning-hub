@@ -71,7 +71,7 @@ const RiverScene=(()=>{
     await Cycle.run({paint(t){
       const progress=a+t*(b-a),[x,y]=Cycle.location(route,progress);
       node.style.left=x+'%';node.style.top=y+'%';
-      const z=Paper.calm()?0:.88*Math.sin(Math.PI*progress);
+      const z=Paper.still()?0:.88*Math.sin(Math.PI*progress);
       sheet.style.transform='translate('+((50-x)*z)+'%,'+((50-y)*z)+'%) scale('+(1+z)+')';
     }},(b-a)*6900);
   }

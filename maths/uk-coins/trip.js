@@ -150,7 +150,7 @@
         if (!CT.backWorks(it, v)) { if (S.demo || !G.coach.guard || G.coach.guard.checkTap(v).allow) miss(el, 'It is still too much. Try another thing.', 'still-over'); return true; }
         const t = S.token; S.busy = true; S.back1 = v; el.classList.add('is-taken'); clink(1200);
         if (S.trip && !S.trip.copy) S.trip.parts = S.trip.parts.slice(0, S.trip.k + 1).concat(CT.finish(it, CT.without(it, v)));
-        setTimeout(() => { if (t !== S.token) return; S.busy = false; again(it); win(null); }, G.calm() ? 0 : 500);
+        setTimeout(() => { if (t !== S.token) return; S.busy = false; again(it); win(null); }, G.still() ? 0 : 500);
         return true;
       }
       if (a === 'swap') {

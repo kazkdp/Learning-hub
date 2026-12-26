@@ -78,7 +78,7 @@ const Keepsakes = (() => {
       ? available.filter((_,i)=>(day+i)%available.length<3)
       : available.filter(v=>v[0]!=='worm');
     guests.forEach(v=>add(...v));
-    if(!final && !Paper.calm()){
+    if(!final && !Paper.still()){
       let i=0;
       function schedule(){
         timer=setTimeout(async()=>{
@@ -235,7 +235,7 @@ Keepsakes.breeze=async (b,data)=>{
 // The same garden at the end of Year 4. The board clears dusk on leaving.
 Keepsakes.evening=async (b,data)=>{
   b.stop();
-  const w=b.world,calm=Paper.calm();
+  const w=b.world,still=Paper.still();
   w.clear();await w.look('garden','garden');
   Keepsakes.draw(w,10,data,true);
   await Promise.resolve(); // the animal covers follow the plants
@@ -247,11 +247,11 @@ Keepsakes.evening=async (b,data)=>{
   moon.style.filter='brightness(1.65)';
   const night='brightness(.56) saturate(.54) hue-rotate(12deg)';
   await Promise.all([w.land,w.pieces].map(el=>Garden.motion(el,[{filter:'none'},{filter:night}],1750))
-    .concat(Garden.motion(moon,[{opacity:0,translate:calm?'0 0':'0 90%'},{opacity:1,translate:'0 0'}],1750)));
+    .concat(Garden.motion(moon,[{opacity:0,translate:still?'0 0':'0 90%'},{opacity:1,translate:'0 0'}],1750)));
   w.frame.classList.add('dusk');
   w.remove('gardenButterfly');
   const hedgehog=w.piece('eveningWalk',[836,327,70,43],'@hedgehog');
-  await Garden.motion(hedgehog,calm?[{opacity:0},{opacity:1},{opacity:0}]:[
+  await Garden.motion(hedgehog,still?[{opacity:0},{opacity:1},{opacity:0}]:[
     {opacity:0,scale:'.4'},{opacity:1,scale:'.63',translate:'0 6%'},
     {translate:'-7% 37%',rotate:'4deg'},{translate:'-9% 54%',scale:'-1 1'},
     {translate:'49% 60%',scale:'-1 1'},{translate:'163% 63%',scale:'-1 1'}
@@ -260,7 +260,7 @@ Keepsakes.evening=async (b,data)=>{
   const head=w.piece('owlAtHome',[154,122,31,23],'@owlFace');
   head.style.clipPath='ellipse(48% 49%)';
   head.style.filter='brightness(1.45)';
-  await Garden.motion(head,[{opacity:0,scale:calm?'1':'.55'},{opacity:1,scale:'1'}],960);
-  if(!calm)await Garden.motion(head,[{rotate:'0deg'},{rotate:'-17deg'},{rotate:'9deg'},{rotate:'0deg'}],1370);
+  await Garden.motion(head,[{opacity:0,scale:still?'1':'.55'},{opacity:1,scale:'1'}],960);
+  if(!still)await Garden.motion(head,[{rotate:'0deg'},{rotate:'-17deg'},{rotate:'9deg'},{rotate:'0deg'}],1370);
   await Garden.wait(850);
 };

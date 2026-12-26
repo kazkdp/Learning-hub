@@ -35,7 +35,7 @@ const YearFive=(()=>{
         if(!node?.isConnected||Motion.epoch!==epoch)return resolve();
         start??=now;
         const t=Math.min(1,(now-start)/ms);
-        if(!Paper.calm())paint(t);
+        if(!Paper.still())paint(t);
         else if(shown<stills&&t*stills>=shown){
           const old=node.cloneNode(true);
           old.inert=true;node.after(old);

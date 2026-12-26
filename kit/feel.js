@@ -23,8 +23,7 @@
 (function (root) {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const calm = () => document.body.dataset.calm === 'true' || document.documentElement.dataset.calm === '1' ||
-    !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const still = () => !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   let audio;
   // A short knock: a burst of noise for the edge of it and a low tone for its weight.
@@ -69,7 +68,7 @@
       else await slide(el, target, opts);
       snap();
       const there = el.style.transform;
-      if (calm() || !el.isConnected) return;
+      if (still() || !el.isConnected) return;
       await el.animate([{ transform: there }, { transform: there + ' scale(.9)', offset: 0.45 }, { transform: there }], 190).finished.catch(() => {});
     };
   }
@@ -99,7 +98,7 @@
       btn.hidden = !(miss || next || (o.kind && kind === 'yes'));
       btn.textContent = miss ? 'Try again' : 'Next';
       box.hidden = !show;
-      if (show && !open && !calm() && box.animate)
+      if (show && !open && !still() && box.animate)
         box.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.3,1)' });
       open = show;
     }
@@ -119,5 +118,5 @@
     return { put, clear, draw, head };
   }
 
-  root.Feel = { press, snap, keys, clicks, near, strip, calm };
+  root.Feel = { press, snap, keys, clicks, near, strip, still };
 })(window);

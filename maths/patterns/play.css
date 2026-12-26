@@ -136,7 +136,7 @@ body[data-paper]:not(.turn-on) .stage { margin: 0; }
 .ln-train .car.right .box { outline: 4px solid #2e7d50; }
 .ln-train button.car:active .box { transform: translateY(3px); }
 @keyframes piece-fit { 0% { transform: scale(1.02); } 45% { transform: scale(.91); } 100% { transform: scale(1); } }
-html:not([data-calm="1"]) body:not(.calm) .ln-train .car:is(.just,.right,.fixed) .load { animation: piece-fit .19s ease-out; }
+:root:root body .ln-train .car:is(.just,.right,.fixed) .load { animation: piece-fit .19s ease-out; }
 
 /* Feedback uses the game's existing live region, voice and Next button. */
 [data-paper] #bar {
@@ -325,11 +325,11 @@ body .in-hand { position: fixed; pointer-events: none; z-index: 120; filter: dro
 .marrow::after, .aarrow::after { border-left-color: #955e31; }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-calm="1"]) body:not(.calm) #scene :is(.just > .pc,.just > .blocks,.bead.just > .box,.ln-stones .just .pc,.ln-cards .just .pc,.newest .order-n) { animation: piece-fit .19s ease-out; }
-  html:not([data-calm="1"]) body:not(.calm) #scene .ln-cards .just .p-turn { animation: pivot .34s ease-out; }
-  html:not([data-calm="1"]) body:not(.calm) #scene .ln-cards .just .p-flip { animation: flap .3s ease-out; }
-  html:not([data-calm="1"]) body:not(.calm) #scene .mach .just { animation: feed .28s ease-out; }
-  html:not([data-calm="1"]) body:not(.calm) .fold-layer {
+  :root:root body #scene :is(.just > .pc,.just > .blocks,.bead.just > .box,.ln-stones .just .pc,.ln-cards .just .pc,.newest .order-n) { animation: piece-fit .19s ease-out; }
+  :root:root body #scene .ln-cards .just .p-turn { animation: pivot .34s ease-out; }
+  :root:root body #scene .ln-cards .just .p-flip { animation: flap .3s ease-out; }
+  :root:root body #scene .mach .just { animation: feed .28s ease-out; }
+  :root:root body .fold-layer {
     display: grid; clip-path: inset(0 50% 0 0); animation: fold .85s ease-in-out forwards;
   }
   .fold-h .fold-layer { --axis: 1,0,0; clip-path: inset(0 0 50% 0); }
@@ -376,7 +376,6 @@ dialog.grown { border-radius: 12px; background: #fffaf0; font-family: var(--font
   .figs .fig.more { flex-direction: column; }
   .fig.more .far-gap { position: absolute; right: 100%; }
 }
-:is(html[data-calm="1"],body.calm) #scene *, body.calm .nudge { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   #scene *, #play .nudge { animation: none !important; }
 }
@@ -566,8 +565,8 @@ body[data-paper] {
 .ring .bead .pc {filter:drop-shadow(1px 2px 1px #70432464) drop-shadow(3px 6px 4px #5d361732)}
 .ring .ring-svg {filter:drop-shadow(1px 2px 1px #56312138)}
 @media(prefers-reduced-motion:no-preference) {
-  html:not([data-calm="1"]) body:not(.calm) .gk-num .cell.just {transform-origin:top;animation:open-flap .38s ease-out}
-  html:not([data-calm="1"]) body:not(.calm) .mach:has(.just) .mrule {animation:pass-rule .34s ease-out}
+  :root:root body .gk-num .cell.just {transform-origin:top;animation:open-flap .38s ease-out}
+  :root:root body .mach:has(.just) .mrule {animation:pass-rule .34s ease-out}
 }
 @keyframes open-flap {from{transform:perspective(500px) rotateX(-82deg)}}
 @keyframes pass-rule {from{transform:translateX(-6%)}60%{transform:translateX(3%)}}

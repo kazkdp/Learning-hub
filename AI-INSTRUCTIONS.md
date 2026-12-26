@@ -78,7 +78,7 @@ Plain static HTML, CSS and JavaScript: no build step, no server, nothing to inst
 - No links to other websites, no videos or pictures loaded from other sites, no `alert()`/`confirm()`/`prompt()`.
 - The 👪 button must have `data-grownups`; kit.js makes it open only with a press-and-hold.
 - Sitting length is `Kit.sittingLength()` (5, 8 or 10), not a number of your own.
-- Respect calm mode: when `<html data-calm="1">`, stop decorative animation.
+- 🔒 No calm mode, and no switch, script or test for one: every game is calm by default (`RULES.md` §3).
 
 ## 3. Stars: one call per item
 

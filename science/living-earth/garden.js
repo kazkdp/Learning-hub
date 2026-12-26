@@ -69,7 +69,7 @@ const Garden=(()=>{
   }
   function close(){
     const node=$('desk').querySelector(':scope > .garden');
-    if(!node||Paper.calm())return;
+    if(!node||Paper.still())return;
     node.inert=true;
     Object.assign(node.style,{position:'absolute',inset:0,zIndex:5,pointerEvents:'none'});
     $('frame').append(node);

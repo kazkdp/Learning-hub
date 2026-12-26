@@ -146,7 +146,7 @@
     family(w);
     w.piece('gardenBloom',[387,320,50,97],'daisy');
     const visitor=w.piece('gardenButterfly',[382,257,53,41],'@peacock');
-    if(!Kit.sensory().calmVisuals)visitor.animate(
+    if(!Paper.still())visitor.animate(
       [{translate:'-258% -129%',scale:'.42 1'},{translate:'-123% -57%',scale:'1'},
         {translate:'-47% -93%',scale:'.26 1'},{translate:'0 0',scale:'1'}],
       {duration:2310,easing:'ease-in-out'});
@@ -160,14 +160,14 @@
     for(const el of layer.querySelectorAll('[data-piece]')){
       if(previous.includes(el.dataset.piece))el.remove();
     }
-    const calm=Kit.sensory().calmVisuals;
-    if(!calm){
+    const still=Paper.still();
+    if(!still){
       const butterfly=w.piece('gardenButterfly',[382,247,35,40],'@wingsUp');
       butterfly.animate([{translate:'0 0'},{translate:'0 0',offset:.33},{translate:'110% -126%'},
         {translate:'210% -171%'},{translate:'401% -370%',opacity:0}],
         {duration:1680,easing:'ease-in-out',fill:'forwards'});
     }
-    family(w,!calm,true);
+    family(w,!still,true);
   }
   register('babies-grow',lines,{
     cover,flock,

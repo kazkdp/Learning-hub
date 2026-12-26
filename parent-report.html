@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
   <title>Grown-ups – Learning Hub</title>
-  <link rel="stylesheet" href="kit/ui.css?v=2">
+  <link rel="stylesheet" href="kit/ui.css?v=3">
   <style>
     /* Grown-ups pages: one sidebar of categories, one view at a time.
        Colour means the same thing everywhere: green = secure, amber = needs you, blue = information. */
@@ -821,10 +821,6 @@
             </div>
           </div>
           <div class="ctrl-row">
-            <div><div class="ctrl-label">Extra-calm look</div><div class="ctrl-sub">No flying stars or movement.</div></div>
-            <label class="lh-switch"><input type="checkbox" id="calmVisualsToggle" aria-label="Extra-calm look"><span class="lh-switch__track"><span class="lh-switch__thumb"></span></span></label>
-          </div>
-          <div class="ctrl-row">
             <div><div class="ctrl-label">Spacious text</div><div class="ctrl-sub">More space between letters, words and lines.</div></div>
             <label class="lh-switch"><input type="checkbox" id="spaciousTextToggle" aria-label="Spacious text"><span class="lh-switch__track"><span class="lh-switch__thumb"></span></span></label>
           </div>
@@ -894,9 +890,9 @@
   </div>
 
   <script src="kit/store.js?v=5"></script>
-  <script src="kit/hub-core.js?v=7"></script>
-  <script src="kit/kit.js?v=29"></script>
-  <script src="kit/curriculum.js?v=67"></script>
+  <script src="kit/hub-core.js?v=8"></script>
+  <script src="kit/kit.js?v=30"></script>
+  <script src="kit/curriculum.js?v=68"></script>
   <script>
     (function () {
       'use strict';
@@ -1907,7 +1903,6 @@
           btn.setAttribute('aria-pressed', on ? 'true' : 'false');
           btn.classList.toggle('is-active', on);
         });
-        document.getElementById('calmVisualsToggle').checked = !!s.calmVisuals;
         document.getElementById('spaciousTextToggle').checked = !!s.spaciousText;
         document.getElementById('readingRulerToggle').checked = !!s.readingRuler;
       }
@@ -2158,7 +2153,6 @@
         render();
       });
 
-      document.getElementById('calmVisualsToggle').addEventListener('change', function (e) { Kit.setSensory({ calmVisuals: !!e.target.checked }); renderSensoryControls(); });
       document.getElementById('spaciousTextToggle').addEventListener('change', function (e) { Kit.setSensory({ spaciousText: !!e.target.checked }); renderSensoryControls(); });
       document.getElementById('readingRulerToggle').addEventListener('change', function (e) { Kit.setSensory({ readingRuler: !!e.target.checked }); renderSensoryControls(); });
 

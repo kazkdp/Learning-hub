@@ -833,25 +833,17 @@
     if (len !== 5 && len !== 8 && len !== 10) len = 10;
     return {
       voiceRate: rate,
-      calmVisuals: !!s.calmVisuals,
       readingRuler: !!s.readingRuler,
       spaciousText: !!s.spaciousText,
       sittingLength: len
     };
   }
-  function syncBodyCalm(on) {
-    if (typeof document === 'undefined' || !document.body) return;
-    if (on) document.body.setAttribute('data-calm', 'true');
-    else document.body.removeAttribute('data-calm');
-  }
   function applySensory() {
     var s = sensory();
     if (typeof document === 'undefined' || !document.documentElement) return s;
     var el = document.documentElement;
-    if (s.calmVisuals) el.setAttribute('data-calm', '1'); else el.removeAttribute('data-calm');
     if (s.spaciousText) el.setAttribute('data-spacious', '1'); else el.removeAttribute('data-spacious');
     if (s.readingRuler) el.setAttribute('data-ruler', '1'); else el.removeAttribute('data-ruler');
-    syncBodyCalm(s.calmVisuals);
     return s;
   }
   function setSensory(patch) {

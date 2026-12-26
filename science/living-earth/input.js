@@ -62,7 +62,7 @@ function controls(main, getItem, choose, lift) {
     const at=getItem()?.q.dressing?null:Feel.place(e.clientX,e.clientY);
     drag.at=at;
     const node=drag.copy,fit=at?.w?Math.min(1,at.w/node.offsetWidth,at.h/node.offsetHeight):1;
-    const scale=at?fit:Paper.calm()?1:1.12,{x:cx,y:cy}=at||{x:e.clientX,y:e.clientY};
+    const scale=at?fit:Paper.still()?1:1.12,{x:cx,y:cy}=at||{x:e.clientX,y:e.clientY};
     node.classList.toggle('is-in',!!at);
     node.style.transform='translate('+(cx-parseFloat(node.style.left)-node.offsetWidth/2)+'px,'+
       (cy-parseFloat(node.style.top)-node.offsetHeight/2)+'px) scale('+scale+')';
@@ -136,7 +136,7 @@ function followPaper(t,frame,move,finish,begin,touch) {
     const from=path.progress||0;
     start={x,y,id:e.pointerId,from,dx:from*path.dx,dy:from*path.dy};
     begin();
-    if (path.rub&&!Paper.calm()) path.rub(x,y,true);
+    if (path.rub&&!Paper.still()) path.rub(x,y,true);
     touch();
   });
   on(frame,'pointermove',e=>{
@@ -146,7 +146,7 @@ function followPaper(t,frame,move,finish,begin,touch) {
     start.moved=true;
     touch();
     if (path.rub) {
-      if (!Paper.calm()) path.rub(x,y);
+      if (!Paper.still()) path.rub(x,y);
       if (Math.hypot(dx,dy)>440) finish();
       return;
     }
@@ -175,7 +175,7 @@ function followPaper(t,frame,move,finish,begin,touch) {
   on(frame,'pointerup',e=>{
     if (e.pointerId!==start?.id) return;
     if (path.pulling) { path.pulling=false;move(0,180); }
-    else if (!start.moved || Paper.calm() || path.grip && path.progress>=.5) finish();
+    else if (!start.moved || Paper.still() || path.grip && path.progress>=.5) finish();
     start=null;
   });
   on(frame,'pointercancel',e=>{ if (start?.id===e.pointerId) start=null; });
@@ -243,7 +243,7 @@ function listenWeather(t,frame,M,caught,idle,complete) {
     if (start?.id!==e.pointerId) return;
     const {moved}=start;
     start=null;
-    if (!moved || Paper.calm()) return complete(t,true);
+    if (!moved || Paper.still()) return complete(t,true);
     if (!carry) return;
     // Use the visible crown on the front sheet, not the cloud's parallax coordinates.
     const tree=M.part('tree').getBoundingClientRect();

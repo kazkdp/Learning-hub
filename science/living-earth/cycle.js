@@ -44,7 +44,7 @@ const Cycle=(()=>{
         cloud.style.opacity=Math.min(1,Math.max(0,1-(Math.abs(j-4)-1.5)));
         cloud.style.left=x+'%';
       }
-      if(!Paper.calm())film.style.transform='translate('+((50-x)*(scale-1))+'%,'+((50-y)*(scale-1))+'%) scale('+scale+')';
+      if(!Paper.still())film.style.transform='translate('+((50-x)*(scale-1))+'%,'+((50-y)*(scale-1))+'%) scale('+scale+')';
     }
     return follow(path,node,paint);
   }
@@ -56,7 +56,7 @@ const Cycle=(()=>{
     const start=performance.now(),epoch=Motion.epoch;
     for(;;){
       if(Motion.epoch!==epoch)return;
-      const t=Paper.calm()?1:Math.min(1,(performance.now()-start)/duration);
+      const t=Paper.still()?1:Math.min(1,(performance.now()-start)/duration);
       path.paint(t);if(t===1)return;
       await Seasons.wait(17);
     }

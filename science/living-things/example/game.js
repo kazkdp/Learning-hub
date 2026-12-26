@@ -3,7 +3,7 @@
    World points: x = 0 is the plant, y = 0 is the top of the soil, up is minus. */
 {
   const $ = s => document.querySelector(s), pic = $('#pic'), canvas = $('#c'), ctx = canvas.getContext('2d'), tray = $('#tray'), ask = $('#ask p');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
   const part = (v, a, b) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   const pop = t => { t = clamp(t); return 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2); };       // lands a little past, then settles
@@ -132,7 +132,7 @@
   /* ---------- the stem: a line of points from the collar to the tip ---------- */
   function stemLine() {
     const L = Math.max(.01, S.len), n = 44, ds = L / n, hl = Math.min(L, 74), pts = [];
-    const lean = part(S.G, .02, .3) * (S.night ? 0 : clamp(S.sun, 0, 1) - .5) * .2 + (calm ? 0 : Math.sin(clock * .9) * .012 * part(S.G, 0, .4)) + S.react.stem * Math.sin(clock * 8) * .09;
+    const lean = part(S.G, .02, .3) * (S.night ? 0 : clamp(S.sun, 0, 1) - .5) * .2 + (still ? 0 : Math.sin(clock * .9) * .012 * part(S.G, 0, .4)) + S.react.stem * Math.sin(clock * 8) * .09;
     let x = 0, y = COLLAR;
     for (let i = 0; i <= n; i++) {
       const s = i * ds, a = lean * Math.pow(s / L, 1.6) + .035 * Math.sin(s / 62) * part(L, 60, 200) + S.hook * 2.75 * part(s, L - hl, L);
@@ -160,7 +160,7 @@
   /* ---------- the leaves: each pair starts at the tip, then the stem below it stretches ---------- */
   const PAIRS = [{ g: .16, r: .23, w: 128 }, { g: .34, r: .44, w: 116 }, { g: .5, r: .64, w: 88 }];
   function drawLeaves(line) {
-    const flap = S.react.leaf * Math.sin(clock * 9) * .2, breathe = (i, d) => calm ? 0 : Math.sin(clock * 1.1 + i * 1.7 + d) * .018;
+    const flap = S.react.leaf * Math.sin(clock * 9) * .2, breathe = (i, d) => still ? 0 : Math.sin(clock * 1.1 + i * 1.7 + d) * .018;
     PAIRS.forEach((p, i) => {
       const t = clamp((S.G - p.g) / .3); if (t <= 0) return;
       const place = COLLAR + height() * mix(1, p.r, part(S.G, p.g, p.g + .5)), size = p.w * pop(t) * .5 + p.w * part(t, 0, 1) * .5, open = part(t, .1, 1);
@@ -279,7 +279,7 @@
   const aimS = () => Math.min(W / aim.w, Hh / aim.h);
   function moveCam(dt, now) {
     if (mode === 'grow') { const top = -(height() + mix(95, 225, part(S.G, .5, .8))), h = Math.max(380, 105 - top); look((top + 105) / 2, 330, h); }
-    const k = now ? 1 : 1 - Math.exp(-dt * (calm ? 6 : 2.7)); cam.y = mix(cam.y, aim.y, k); cam.s = Math.exp(mix(Math.log(cam.s), Math.log(aimS()), k));
+    const k = now ? 1 : 1 - Math.exp(-dt * (still ? 6 : 2.7)); cam.y = mix(cam.y, aim.y, k); cam.s = Math.exp(mix(Math.log(cam.s), Math.log(aimS()), k));
   }
   const toWorld = (x, y) => { const b = canvas.getBoundingClientRect(); return { x: (x - b.left - W / 2) / cam.s, y: (y - b.top - Hh / 2) / cam.s + cam.y }; };
   const toPic = (x, y) => ({ x: W / 2 + x * cam.s, y: Hh / 2 + (y - cam.y) * cam.s });
@@ -293,15 +293,15 @@
     const g = ctx.createLinearGradient(0, 0, 0, Hh * .75); g.addColorStop(0, blend(c(0), c(0), 0)); g.addColorStop(1, blend(c(1), c(1), 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hh);
     ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = .5; ctx.fillStyle = ink.sky; ctx.fillRect(0, 0, W, Hh); ctx.restore();
     if (S.night > .02) {
-      const r = seeded(5); for (let i = 0; i < 16; i++) { const x = r() * W, y = r() * Hh * .42, s = 7 + r() * 11; draw('star', x, y, s, { a: clamp(S.night * 1.6 - r() * .6) * (calm ? 1 : .75 + .25 * Math.sin(clock * 2 + i)), rot: r() }); }
+      const r = seeded(5); for (let i = 0; i < 16; i++) { const x = r() * W, y = r() * Hh * .42, s = 7 + r() * 11; draw('star', x, y, s, { a: clamp(S.night * 1.6 - r() * .6) * (still ? 1 : .75 + .25 * Math.sin(clock * 2 + i)), rot: r() }); }
       const m = S.moon; draw('moon', W * mix(.2, .8, m), Hh * (.4 - .24 * Math.sin(m * Math.PI)), sunSize() * 1.6, { a: clamp(S.night * 1.5) });
     }
-    clouds.forEach((c2, i) => { const span = W + 300, k = clamp(W / 900, .55, 1), x = ((i * .55 + .3) * span + clock * (calm ? 0 : 5 + i * 3)) % span - 200; ctx.globalAlpha = 1 - S.night * .93; ctx.drawImage(c2, x, Hh * (.06 + i * .13), c2.width * k, c2.height * k); }); ctx.globalAlpha = 1;
+    clouds.forEach((c2, i) => { const span = W + 300, k = clamp(W / 900, .55, 1), x = ((i * .55 + .3) * span + clock * (still ? 0 : 5 + i * 3)) % span - 200; ctx.globalAlpha = 1 - S.night * .93; ctx.drawImage(c2, x, Hh * (.06 + i * .13), c2.width * k, c2.height * k); }); ctx.globalAlpha = 1;
     if (S.day) {
       const p = sunAt(S.sun), r = sunSize() * (1 + S.nudge * .12 * Math.sin(clock * 9));
       if (S.trail > .02) for (let i = 1; i < 15; i++) { const t = i / 15; if (t < S.sun + .06) continue; const q = sunAt(t), lit = .5 + .5 * Math.sin(clock * 4 - i * .7); ctx.globalAlpha = S.trail * (.5 + .5 * lit); ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.arc(q.x, q.y, 3.4 + lit * 1.8, 0, TAU); ctx.fill(); } ctx.globalAlpha = 1;
       const h = ctx.createRadialGradient(p.x, p.y, r * .6, p.x, p.y, r * 5); h.addColorStop(0, 'rgba(255,240,170,.75)'); h.addColorStop(.35, 'rgba(255,232,150,.24)'); h.addColorStop(1, 'rgba(255,232,150,0)'); ctx.fillStyle = h; ctx.fillRect(p.x - r * 5, p.y - r * 5, r * 10, r * 10);
-      draw('rays', p.x, p.y, r * 2.9, { rot: calm ? 0 : clock * .16 + S.sun * 2.4 }); draw('sun', p.x, p.y, r * 1.92);
+      draw('rays', p.x, p.y, r * 2.9, { rot: still ? 0 : clock * .16 + S.sun * 2.4 }); draw('sun', p.x, p.y, r * 1.92);
     }
   }
   function drawLayer(l, f, y0) { const s = Math.exp(mix(Math.log(Hh / 760), Math.log(cam.s), f)); ctx.save(); ctx.translate(W / 2, Hh / 2 - (cam.y * f + -150 * (1 - f)) * s); ctx.scale(s, s); ctx.drawImage(l.c, -l.w / 2, y0, l.w, l.h); ctx.restore(); }
@@ -320,7 +320,7 @@
   function drawBee(line) {
     if (S.bee <= 0) return;
     const q = line[line.length - 1], t = part(S.bee, 0, 1), x = mix(W / 2 / cam.s + 90, q.x + 12, t), y = mix(q.y - 170, q.y - 20, t) - Math.sin(t * Math.PI * 2) * 40;
-    draw('bee', x, y + (S.bee < 1 && !calm ? Math.sin(clock * 22) * 2.5 : 0), 78);
+    draw('bee', x, y + (S.bee < 1 && !still ? Math.sin(clock * 22) * 2.5 : 0), 78);
   }
 
   function paint() {

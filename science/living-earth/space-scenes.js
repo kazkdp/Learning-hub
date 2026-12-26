@@ -64,9 +64,9 @@
   function turnPath(t,from,to){
     const route=v=>polar(t.p,t.d*.30,t.a+from+v*(to-from));
     const stop=add(put('',...route(1),t.d*.27,t.d*.27,'turn-stop spin-pad'),t.root);
-    const path=follow(t.earth,route,v=>{if(!Paper.calm())t.paint(from+v*(to-from));},()=>{
+    const path=follow(t.earth,route,v=>{if(!Paper.still())t.paint(from+v*(to-from));},()=>{
       stop.remove();
-      if(Paper.calm())return t.turn(to,700);
+      if(Paper.still())return t.turn(to,700);
     });
     path.tap=node=>node===stop;
     return path;
@@ -74,10 +74,10 @@
   function roundPath(t,moon){
     const key=moon?'month':'year';
     const path=follow(moon?t.moon:t.earth,v=>t.route(key,v),v=>{
-      if(!Paper.calm())t.paint(0,moon?0:v,moon?v:0);
-    },()=>Paper.calm()?t.action(key,3200):undefined);
+      if(!Paper.still())t.paint(0,moon?0:v,moon?v:0);
+    },()=>Paper.still()?t.action(key,3200):undefined);
     path.duration=moon?5100:8900;
-    if(Paper.calm())path.segments=1;
+    if(Paper.still())path.segments=1;
     return path;
   }
   teach(43,['night','day','which'],'Turn the Earth.','Now it is night at our house.',(q,demo)=>

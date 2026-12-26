@@ -14,10 +14,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../kit/kit.css?v=10">
+  <link rel="stylesheet" href="../kit/kit.css?v=11">
   <link rel="stylesheet" href="../kit/topbar.css?v=2">
-  <link rel="stylesheet" href="../kit/turn.css?v=5">
-  <link rel="stylesheet" href="../kit/paper.css?v=2">
+  <link rel="stylesheet" href="../kit/turn.css?v=6">
+  <link rel="stylesheet" href="../kit/paper.css?v=3">
   <style>
     /* The paper look (PAPER-LOOK.md): a paper day. Plum card for dusk, a flip clock made of card, a garden with a washing line,
        and paper windows on the sky. Every screen: the picture on the left, the question and the answers on the right. */
@@ -242,7 +242,6 @@
     /* while Ollie shows one on the paper stage there is less room */
     @media (orientation: landscape) and (min-width: 701px) { .scene:empty ~ .answers[data-n="3"]:not(.line) .opt { flex: 1 1 0; min-width: 0; } .turn-on .scene:empty ~ .answers[data-n="2"] .opt .win { width: min(20.5vw, 50vh); } .turn-on .scene:empty ~ .answers[data-n="2"] .opt :is(.ic, .disc, .clock), .turn-on .scene.slim ~ .answers[data-n="2"] .opt .ic { width: min(18vw, 40vh); height: min(18vw, 40vh); } .turn-on .scene:empty ~ .answers[data-n="3"] .opt :is(.ic, .disc, .clock), .turn-on .scene.slim ~ .answers[data-n="3"] .opt .ic { width: min(13vw, 32vh); height: min(13vw, 32vh); } }
     .turn-on .app { column-gap: 26px; } .turn-on .tag { margin-left: 0; } .turn-on #ask { font-size: clamp(17px, 1.7vw, 24px); } .turn-on .tip { margin-top: 12px; } .turn-on .answers { padding-top: 16px; gap: 12px; } .turn-on .answers:has(.pegcard) { padding: 10px; margin-top: 14px; }
-    html[data-calm="1"] .app *, html[data-calm="1"] .app *::before { animation: none !important; transition-duration: .01s !important; }
     @media (prefers-reduced-motion: reduce) { .app * { animation: none !important; transition-duration: .01s !important; } }
   </style>
 </head>
@@ -331,9 +330,9 @@
   <script src="../kit/store.js?v=5"></script>
   <script src="../kit/stars.js"></script>
   <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
-  <script src="../kit/hub-core.js?v=7"></script>
-  <script src="../kit/kit.js?v=29"></script>
-  <script src="../kit/curriculum.js?v=67"></script>
+  <script src="../kit/hub-core.js?v=8"></script>
+  <script src="../kit/kit.js?v=30"></script>
+  <script src="../kit/curriculum.js?v=68"></script>
   <script src="../kit/guard.js?v=1"></script>
   <script src="../kit/ladder.js?v=7"></script>
   <script src="../kit/turn.js?v=6"></script>
@@ -342,6 +341,6 @@
   <script src="time/content.js?v=4"></script>
   <script src="time/words.js?v=1"></script>
   <script src="time/plays.js?v=4"></script>
-  <script src="time/game.js?v=9"></script>
+  <script src="time/game.js?v=10"></script>
 </body>
 </html>

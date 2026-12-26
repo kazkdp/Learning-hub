@@ -76,7 +76,7 @@ const Rocks = (() => {
     const tool=desk.querySelector('.dig-tool:not([hidden])');
     const from=soil?45:0, distance=soil?80:45;
     Motion.fit();
-    const layer=Seasons.add('peel',img('ground'),[768,512,1536,1024],Paper.calm()?desk:Motion.out);
+    const layer=Seasons.add('peel',img('ground'),[768,512,1536,1024],Paper.still()?desk:Motion.out);
     layer.classList.add(soil?'soil':'grass');
     const start=tool?130:soil?535:70;
     return {node:tool||layer,control:true,point:v=>[tool?1152:768,start+(soil&&!tool?-425:365)*v],
@@ -84,9 +84,9 @@ const Rocks = (() => {
       next:soil||kind==='dig'&&!q.game?null:'soil',
       paint(v) {
         if (!layer.isConnected) return;
-        const progress=Paper.calm()?Math.round(v):v;
+        const progress=Paper.still()?Math.round(v):v;
         sheet.style.transform='translateY('+(-(from+distance*progress)/2.25)+'%)';
-        if (!Paper.calm()) {
+        if (!Paper.still()) {
           layer.style.transform='translateY('+((soil?-18:31)*v)+'%) scale('+(1+.32*v)+')';
           if (tool) tool.style.transform='rotate('+(-32*Math.sin(v*Math.PI))+'deg)';
         }
@@ -96,7 +96,7 @@ const Rocks = (() => {
   async function handful() {
     Boards.lay('handful',img('soil'));
     const soil=desk.firstChild;
-    if (Paper.calm()) return soil.animate({opacity:[0,1]},500).finished;
+    if (Paper.still()) return soil.animate({opacity:[0,1]},500).finished;
     Motion.fit();
     const lifted=Seasons.add('soil',img('soil'),[768,512,998,717],Motion.out);
     lifted.classList.add('raised');
@@ -172,7 +172,7 @@ const Rocks = (() => {
         await animate(rock.lastChild,[{scale:.2},{scale:1}],slow?1650:930);
       } else {
         await animate(tool,[drift(0,0),drift(.37,.1),drift(.58,.84)],slow?2100:1250);
-        if (Paper.calm()) { tool.style.left='100%'; tool.style.top='88%'; return; }
+        if (Paper.still()) { tool.style.left='100%'; tool.style.top='88%'; return; }
       }
     }
     tool.remove();

@@ -147,7 +147,7 @@ Variety is wanted too: two apps next to each other should not look the same. Sta
 - Paper is moved by a hand: it **lifts, slides, turns, and settles**. About half a second to one second, easing in and out. `Paper.glide` does it.
 - One thing moves at a time, once, and then the screen is still. Nothing loops, unless it is what is being taught (a heart beating).
 - The movement explains something: where a piece came from, where it belongs, what happens next. If it explains nothing, leave it out.
-- No bounce, spin, glow, confetti, flashing or typing effects. With "extra calm" or "reduce motion", things are simply in their place (`Paper.calm`).
+- No bounce, spin, glow, confetti, flashing or typing effects. That is how every app is, for everyone: there is no calm mode (`RULES.md` §3). If the device itself asks for reduced motion, things are simply in their place (`Paper.still`).
 
 ### Pressing, dragging and answering 🔒 (Kas chose it, 23 Dec 2026)
 
@@ -175,7 +175,7 @@ Variety is wanted too: two apps next to each other should not look the same. Sta
 - Never a cross, a buzzer or "Wrong!". He can press another answer without pressing Try again first.
 - Next is always there after a right answer, and play goes on by itself after about 5 seconds.
 - When only one answer is left and the app shows it itself, the yellow strip has only the clue, without Try again.
-- With "extra calm" or "reduce motion" the strip is simply there. The sounds follow the 🔔 button.
+- If the device itself asks for reduced motion, the strip is simply there. The sounds follow the 🔔 button.
 
 **To build it,** use `kit/feel.js` with `kit/feel.css`: the knock and click, keys that go down, pieces that are drawn into a place, and the strip. The calls are at the top of `kit/feel.js`, and the strip's HTML is in `science/living-earth.html`. `science/living-earth/feel.js` is a short example of using it. Don't copy it: a change in the kit then reaches every app.
 
