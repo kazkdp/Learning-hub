@@ -2,7 +2,7 @@
 
 Where the hub is going, what is decided, and what is known to need fixing. Rules are in `RULES.md`; this file is for direction and status only.
 
-Last updated: 21 Dec 2026.
+Last updated: 26 Dec 2026.
 
 ## Where it's going
 
@@ -23,6 +23,7 @@ Before other families use it: a privacy notice and the UK Children's Code. Befor
 - Keep it simple: no build step or publishing gate for now. A GitHub check that stops a broken change going live is one setting away, for the day other families use the hub.
 - Old progress doesn't need keeping while only his son uses the hub; rebuilt games needn't convert old saves.
 - Special-interest themes (his interests as worlds and topics): later, not now (20 Dec 2026).
+- 🔒 Games are no longer designed for or tested on phones (390×844, 844×390): My Body, Living Earth, Living Things and all the Maths and English games target the Chromebook or laptop (1366×650) and tablets, sideways and upright. The hub and section pages, `parent-report.html`, `my-stars.html`, the Library (`library/`) and Story Time (`story-time/`) keep normal phone support. Phone styles already in the games stay as they are, and there is no phone warning screen for now (Kas, 25 and 26 Dec 2026, `RULES.md` §3).
 - Solar System, Living Things & Habitats and World Explorer are Kas's unfinished tests, worked on separately: leave them alone until then (20 Dec 2026).
 
 ## Next to build

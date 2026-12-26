@@ -39,7 +39,7 @@ Test the finished app once, all together, clicking only what can be seen. Fix wh
 6. **Saving:** close and reopen in the middle of a stage. He carries on in the right place. Progress saved by the live version (stages 1 to 3) still works.
 7. **Scores:** one `Stars` call for each scored question. None for a hand movement, a first go or a game.
 8. **Calm mode**, sound off, and no speech voice on the device: the whole app can still be played.
-9. **Sizes:** 1366×650, 820×1180, 1180×820 and 390×844. Every tap area sits on its thing.
+9. **Sizes:** 1366×650, 820×1180 and 1180×820. Every tap area sits on its thing.
 10. **Speed:** a page slowed to a school Chromebook (4× CPU) stays above 30 frames a second, and pictures load only when their stage is near.
 11. No console errors anywhere.
 

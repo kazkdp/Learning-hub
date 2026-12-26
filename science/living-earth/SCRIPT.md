@@ -251,7 +251,7 @@ Rain, wind and snow may have a very quiet sound of 2 or 3 seconds, made in code 
 ## 9. Before you hand it back
 
 - `node tools/check-game.mjs science/living-earth.html` has no errors except that the app isn't registered yet, which is Claude's job.
-- Played from start to finish in a browser at 1366×650, 1024×768 and 390×844, clicking only what can be seen, with no console errors.
+- Played from start to finish in a browser at 1366×650, 1024×768 and 820×1180, clicking only what can be seen, with no console errors.
 - Each question in this script has been seen at least once, and each wrong choice has been tried.
 - One full play in calm mode, and one using only taps, with no dragging.
 - A child who taps at random stays in stage 1.

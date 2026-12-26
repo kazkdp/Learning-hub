@@ -158,7 +158,7 @@ The movement code goes in its own file, `motion.js`, with each hand movement in 
 ## 10. Before you hand it back
 
 - `node tools/check-game.mjs science/living-earth.html` and `node tools/check-all.mjs` pass.
-- Played at 1366×650, 820×1180 and 390×844 with no console errors: once with drags, once with taps only, once in calm mode, and once doing nothing at all.
+- Played at 1366×650, 1180×820 and 820×1180 with no console errors: once with drags, once with taps only, once in calm mode, and once doing nothing at all.
 - Twelve questions in a row, watching only the joins. The world never empties, never jumps, never goes back to the whole picture in between, and no edge of paper shows.
 - Every tap area still sits on its thing, in every place, after the camera has moved.
 - Scores are the same as before: one `Stars` call for each question, none for a hand movement.
