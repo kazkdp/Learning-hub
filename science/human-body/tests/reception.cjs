@@ -1,4 +1,4 @@
-// The rebuilt lessons from lesson 2 (Reception, and Year 1 so far): every question (another day's too), answered wrong once and then right, with real clicks on what can be
+// The rebuilt lessons from lesson 2 (Reception to Year 2 so far): every question (another day's too), answered wrong once and then right, with real clicks on what can be
 // seen. The wrong choice is really offered and gets its clue, the right one is accepted, and nothing covers a part.
 // node reception.cjs (each lesson at one size), SIZE=1366x650 node reception.cjs, or node reception.cjs feet mouth (only these; SHOTS=/tmp/x- keeps pictures)
 const { chromium } = require('playwright');
@@ -8,7 +8,8 @@ const known = require('./known.js');
 const LESSONS = [['outside', 'face', '1024x768'], ['outside', 'name', '768x1024'], ['outside', 'useit', '1024x768'],
   ['care', 'cleanhands', '768x1024'], ['care', 'foodwater', '1366x650'],
   ['outside', 'more', '768x1024'], ['outside', 'handsfeet', '1366x650'], ['outside', 'feet', '1024x768'], ['teeth', 'mouth', '768x1024'], ['outside', 'label', '1366x650'],
-  ['outside', 'senses', '1024x768'], ['outside', 'smelltaste', '768x1024'], ['outside', 'skin', '1366x650'], ['outside', 'scenes', '1024x768']]
+  ['outside', 'senses', '1024x768'], ['outside', 'smelltaste', '768x1024'], ['outside', 'skin', '1366x650'], ['outside', 'scenes', '1024x768'],
+  ['outside', 'back', '1366x650'], ['outside', 'missing', '768x1024']]
   .filter(([, id]) => process.argv.length < 3 || process.argv.includes(id));
 
 async function run(browser, [ch, id, size]) {
@@ -65,6 +66,31 @@ async function run(browser, [ch, id, size]) {
       assert.equal(await page.evaluate(() => myBodyGame.S.misses), 1, name + ': a name on the wrong part');
       for (const l of it.labels) { if (!await page.locator('#cards [data-id="' + l + '"].is-picked').count()) await put(l, l); else await page.click('.dot[data-part="' + l + '"] .dot-mark', { force: true }); await page.waitForTimeout(700); }
       assert((await now()).solved, name + ': all the names are on');
+      continue;
+    }
+    if (it.kind === 'mend') {   // a piece on the wrong joint glides back with its clue; then every piece, dragged (the first by two taps); then all of it dances
+      const spots = (from, to) => page.evaluate(([from, to]) => {
+        const I = myBodyGame.current, M = I.M, m = document.querySelector('#figure svg').getScreenCTM(), p = I.pieces.find((q) => !q.done && (!from || M.SLOTS[q.id].kind === from));
+        const kind = p && M.SLOTS[p.id].kind, open = Object.keys(M.SLOTS).find((id) => !M.isOn(id) && M.SLOTS[id].kind === (to || kind)), on = (q) => [q[0] * m.a + m.e, q[1] * m.d + m.f];
+        if (!p) return null;
+        const a = M.middle(p.id), b = to ? M.joint(open) : M.middle(open); return { from: on([a[0] + p.L.xy[0], a[1] + p.L.xy[1]]), to: on(b), n: I.pieces.filter((q) => q.done).length };
+      }, [from, to]);
+      const drag = async (t) => { await page.mouse.move(...t.from); await page.mouse.down(); await page.mouse.move(...t.to, { steps: 5 }); await page.mouse.up(); await page.waitForTimeout(650); };
+      const first = it.text.includes('arms') || it.text.includes('together') ? ['arm', 'leg'] : ['hand', 'foot'];
+      await drag(await spots(...first)); await page.waitForTimeout(300);
+      let s = await now(); assert(s.misses === 1 && s.tip, name + ': a piece on the wrong joint gets its clue');
+      if (it.text.includes('together')) { await drag(await spots('hand')); assert.equal((await now()).misses, 1, name + ': too early is not wrong'); }
+      await page.waitForTimeout(800);
+      for (let n = 0, t; (t = await spots()); n++) {
+        assert.equal(t.n, n, name + ': piece ' + n + ' is on');
+        if (n) await drag(t); else { await page.mouse.click(...t.from); await page.waitForTimeout(700); await page.mouse.click(...t.to); await page.waitForTimeout(650); }
+      }
+      assert((await now()).solved, name + ': the person is whole');
+      await page.waitForTimeout(2600);
+      const hand = await page.evaluate(() => { const m = document.querySelector('#figure svg').getScreenCTM(), q = myBodyGame.current.M.point('handR'); return [q[0] * m.a + m.e, q[1] * m.d + m.f, m.a]; });
+      await page.mouse.move(hand[0], hand[1]); await page.mouse.down(); await page.mouse.move(hand[0] - 60 * hand[2], hand[1] - 200 * hand[2], { steps: 5 });
+      if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + id + '-' + at.join('') + '-dance.png' });
+      assert(await page.evaluate(() => myBodyGame.current.M.a.armR > 60), name + ': the person dances with his hand'); await page.mouse.up();
       continue;
     }
     const act = it.kind === 'tap' ? tapPart : card;

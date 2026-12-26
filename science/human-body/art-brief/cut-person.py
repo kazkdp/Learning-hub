@@ -31,6 +31,13 @@ PEOPLE = {
                  gap=[(290, 440), (276, 500), (268, 560), (262, 640), (250, 720), (200, 780), (165, 850)], crotch=960, hem=755, box=(0, 0, 260.1, 420)),
     'older': dict(src='person-older.webp', mid=327, joints=dict(neck=(327, 262), shoulder=(166, 350), elbow=(134, 560), wrist=(84, 712), hip=(247, 760), knee=(240, 1005), ankle=(228, 1280)),
                   gap=[(166, 350), (197, 430), (195, 500), (182, 570), (150, 660), (130, 720), (120, 870)], crotch=800, hem=690, box=(0, 0, 196.5, 420)),
+    # the ages in between, for growing up (grow.js): the same pose and joints
+    'toddler': dict(src='person-toddler.webp', mid=374, joints=dict(neck=(374, 405), shoulder=(212, 480), elbow=(155, 630), wrist=(98, 768), hip=(270, 870), knee=(268, 1090), ankle=(250, 1290)),
+                    gap=[(212, 480), (236, 530), (236, 600), (215, 660), (180, 740), (150, 790), (145, 930)], crotch=935, hem=810, box=(0, 0, 224.4, 420)),
+    'teen': dict(src='person-teenager.webp', mid=289, joints=dict(neck=(289, 240), shoulder=(140, 320), elbow=(122, 530), wrist=(78, 690), hip=(218, 745), knee=(212, 980), ankle=(196, 1270)),
+                 gap=[(140, 320), (178, 400), (180, 440), (165, 520), (130, 620), (108, 700), (100, 860)], crotch=765, hem=655, box=(0, 0, 173.4, 420)),
+    'grown': dict(src='person-adult.webp', mid=318, joints=dict(neck=(318, 225), shoulder=(155, 320), elbow=(130, 520), wrist=(85, 690), hip=(240, 745), knee=(233, 980), ankle=(217, 1270)),
+                  gap=[(155, 320), (193, 390), (193, 440), (172, 530), (135, 620), (115, 700), (112, 860)], crotch=770, hem=660, box=(0, 0, 192.3, 420)),
 }
 ARM, LEG = ('upperArm', 'lowerArm', 'hand'), ('upperLeg', 'lowerLeg', 'foot')
 CHAIN = dict(upperArm=('shoulder', 'elbow'), lowerArm=('elbow', 'wrist'), hand=('wrist', None), upperLeg=('hip', 'knee'), lowerLeg=('knee', 'ankle'), foot=('ankle', None))

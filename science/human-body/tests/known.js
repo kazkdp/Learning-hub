@@ -2,7 +2,7 @@
 // (watch.cjs tests that), and what is said is only written down.
 module.exports = (page) => page.evaluate(() => {
   const key = BodyRoute.SETTING;
-  const ways = ['tap', 'card', 'label', 'place', 'sort', 'order', 'follow', 'slide', 'wrong', 'gap', 'mixed', 'who', 'brain', 'feed'];
+  const ways = ['tap', 'card', 'label', 'place', 'sort', 'order', 'follow', 'slide', 'wrong', 'gap', 'mixed', 'mend', 'pull', 'who', 'brain', 'feed'];
   Kit.setting(key, { ...Kit.setting(key), ways });
   window.lines = [];
   Kit.speak = (line, o) => { lines.push(String(line)); o?.onend?.(); };

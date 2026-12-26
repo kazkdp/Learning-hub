@@ -741,7 +741,7 @@
   }
   const WHOSE = { food: 'my food', blood: 'my blood', air: 'the air', message: 'the message', light: 'the light', sound: 'the sound' };
   function orderItem(it) {
-    shuffle(it.seq).forEach((id) => addCard({ word: optionInfo(id).word, pic: it.spec.build ? optPic(optionInfo(id), it.tone) : '', id, order: true, onTap: (b) => orderTap(id, b) }));
+    shuffle(it.seq).forEach((id) => addCard({ word: optionInfo(id).word, pic: it.spec.pics ? Theatre.picture(it.spec.pics[id]) : it.spec.build ? optPic(optionInfo(id), it.tone) : '', id, order: true, onTap: (b) => orderTap(id, b) }));
     if (it.seq.indexOf('out') >= 0) $('cards').classList.add('is-long');
     if (it.spec.ask) return { text: it.spec.ask };   // an order that is not a journey (smallest to biggest)
     const said = ['Put ' + WHOSE[it.spec.thing || 'food'] + '\u2019s journey in order.', 'Tap the parts, first to last.'];
@@ -1060,7 +1060,7 @@
     coach.updatePanel();
     const advance = () => {
       if (S.paused || current !== it) return;
-      if (window.Kit?.isSpeaking() && Date.now() - ended < 12000) S.nextTimer = setTimeout(advance, 200);
+      if (window.Kit?.isSpeaking() && Date.now() - ended < 12000 || it.held) S.nextTimer = setTimeout(advance, 200);
       else next();
     };
     const ended = Date.now();

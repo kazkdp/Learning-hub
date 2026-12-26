@@ -4,7 +4,7 @@
   'use strict';
 
   const purpose = {
-    outside: { naming: 'name', consolidation: 'label every', application: 'sides scenes', understanding: 'useit', assessment: 'missing wrong' },
+    outside: { naming: 'name', consolidation: 'label', application: 'sides scenes missing', understanding: 'useit' },
     care: { understanding: 'cleanhands foodwater' },
     growing: { application: 'order changes' },
     bones: { consolidation: 'label', application: 'build gameMixed', understanding: 'jobs animals', assessment: 'jointKinds' },

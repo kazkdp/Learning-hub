@@ -256,10 +256,12 @@
     });
     return C;
   }
+  const more = [];   // other files' moving pictures (grow.js, breath.js): each a function that finds its own in a page
   function of(el) {
+    if (el && el.querySelector && el.querySelector('.turner, .mender')) return more.reduce((C, f) => C || f(el), null);   // a person inside another moving picture
     const g = el && (el.matches && el.matches('.person') ? el : el.querySelector('.person'));
     if (g) return g.bodyPerson || (g.bodyPerson = control(g));
-    return (root.BodySense && BodySense.of(el)) || (root.BodyFace && BodyFace.of(el)) || (root.BodyWash && BodyWash.of(el)) || (root.BodyClose && BodyClose.of(el)) || null;
+    return (root.BodySense && BodySense.of(el)) || (root.BodyFace && BodyFace.of(el)) || (root.BodyWash && BodyWash.of(el)) || (root.BodyClose && BodyClose.of(el)) || more.reduce((C, f) => C || f(el), null);
   }
 
   // each step: [the numbers, how long, how it eases, a sound as it starts]. In calm mode (still) nothing goes to and fro.
@@ -303,6 +305,10 @@
     muddy: () => Object.assign([[{ mudR: 1, mudL: 1 }, 10], [{ mudR: 1, mudL: 1, armR: 34, armL: 34, elbowR: 64, elbowL: 64 }, 700]], { stay: true }),
     glow: () => [[{ energy: 1 }, 1500], [{ energy: 1 }, 700]],
     perk: (still, C) => [[{ energy: 1 }, 1100], ...(C.side ? MOVES.run(still, C) : MOVES.jump(still, C))],
+    // both arms and both legs, from side to side (the mended paper person)
+    dance: (still) => again(still, 2, [[{ armR: 100, elbowR: 40, armL: 24, elbowL: 50, hipL: 20, head: -10 }, 420], [{ armR: 24, elbowR: 50, armL: 100, elbowL: 40, hipL: 0, hipR: 20, head: 10 }, 520], [{ hipR: 0 }, 260]]),
+    armOnR: () => [[{ armR: 30 }, 260]], armOnL: () => [[{ armL: 30 }, 260]], legOnR: () => [[{ hipR: 16 }, 260]], legOnL: () => [[{ hipL: 16 }, 260]],
+    handOnR: () => [[{ wristR: 22 }, 220], [{ wristR: -16 }, 260]], handOnL: () => [[{ wristL: 22 }, 220], [{ wristL: -16 }, 260]], footOnR: () => [[{ ankleR: 16 }, 260]], footOnL: () => [[{ ankleL: 16 }, 260]],
     // no, thank you
     no: (still) => again(still, 3, [[{ head: 9 }, 190], [{ head: -9 }, 260]]),
     // what the feather touches moves a little (Year 1, my skin)
@@ -325,6 +331,8 @@
   const SIT = (C) => C.ground({ hipR: 88, kneeR: -88, hipL: 80, kneeL: -80, armR: 26, elbowR: 20, armL: 26, elbowL: 20, head: 14, chair: 1 });
   const mix = (from, to, k) => { const o = {}; for (const n in Object.assign({}, from, to)) o[n] = (from[n] || 0) + ((to[n] || 0) - (from[n] || 0)) * k; return o; };
   const jumpFrom = (C, v) => C.ground({ hipR: v, hipL: v, kneeR: -v * 1.92, kneeL: -v * 1.92, ankleR: v * 0.92, ankleL: v * 0.92, armR: v * 0.5, armL: v * 0.5 });
+  // dancing: one number, from side to side. The hand he holds goes up or down, and everything else goes with it
+  const danceAt = (v) => ({ armR: 55 + 50 * v, elbowR: 30, armL: 55 - 50 * v, elbowL: 30, hipR: Math.max(0, -v) * 20, hipL: Math.max(0, v) * 20, head: -9 * v });
   /* What he can pull. set(v): the numbers when he has pulled this far; point: the place he holds; goal: far enough (generous);
      after: what happens when he lets go (P, how far he pulled). A function gets the person, and the lesson's beat, first. */
   const PULLS = {
@@ -337,6 +345,8 @@
     swingArm: { from: 0, to: 350, goal: 210, point: 'handR', set: (v) => ({ armR: v }), hang: [0.9, 0.4], after: async (P, v) => { await P.to({ armR: 360 }, 260 + (360 - v) * 3.5); P.set({ armR: 0 }); return true; } },
     // three steps along the sand: he pulls the person, and the feet do the walking
     walk: { from: 0, to: 3, goal: 2.6, point: 'tummy', set: (v) => ({ walk: v, prints: 1 }), hang: [1.2, 0.2], after: async (P, v) => { P.base = { walk: 4.3, prints: 1 }; return P.to({ walk: 4.3 }, 600 + (4 - v) * 450, (t) => t); } },
+    // he moves my hand, and all of me dances with it
+    dance: { from: -1, to: 1, start: 0, goal: 0.55, point: 'handR', set: (v) => danceAt(v), hang: [-1.1, 0], after: (P) => P.play('dance') },
     // from the side: the foot goes back, and the ball rolls as far as he pulled it
     kickBall: { from: 0, to: 60, goal: 22, point: 'footR', set: (v) => ({ ball: 1, hipR: -v * 0.7, kneeR: -v * 0.8, armR: v * 0.4, armL: -v * 0.3 }), hang: [-1, -1],
       after: async (P, v) => await P.to({ hipR: 24, kneeR: -8 }, 150, (t) => t * t) && (root.BodySounds && BodySounds.play('stamp'), P.to({ hipR: 44, kneeR: 0, ballX: 50, ballR: 40 }, 110, (t) => t)) && P.to({ hipR: 0, armR: 0, armL: 0, ballX: 60 + v * 8, ballR: 60 + v * 8 }, 700 + v * 14, (t) => 1 - (1 - t) * (1 - t)) },
@@ -374,6 +384,25 @@
     A.addView('meRoom', { box: [x, y - 100, w, h + 100], hits, anchors, draw: () => svg('body') });
     // the feather is on one place (my skin, Year 1)
     [['meFeather', 'arm', 20, 0], ['footFeather', 'foot', 26, -30], ['tummyFeather', 'tummy', 150, 10]].forEach(([v, n, dx, dy]) => A.addView(v, { box: A.box('front'), hits, anchors, draw: () => svg('body', null, { feather: 1, featherX: anchors[n][0] + dx, featherY: anchors[n][1] + dy }) }));
+  }
+  /* The figure as a card that turns over (Year 2, front and back): turn is 0 (my front) to 1 (my back). The card narrows to its edge,
+     and its other side opens out. */
+  const BACK = (root.BodyPlates || {}).back;
+  if (A && ART.body && BACK) {
+    const b = A.box('front'), m = b[0] + b[2] / 2;
+    const turned = (set) => '<g class="turner" data-set=\'' + JSON.stringify(set || {}) + "'><g data-side=\"front\">" + svg('body') + '</g><g data-side="back"><image href="' + BACK.src + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" preserveAspectRatio="none"/></g><rect data-side="edge" x="' + (m - 3) + '" y="30" width="6" height="850" rx="3" fill="#E9D3B6"/></g>';
+    const at = (v) => [m + 172 * Math.cos(Math.PI * v), 500 + 46 * Math.sin(Math.PI * v)];
+    const flip = (from, to) => ({ from, to, goal: 0.62, point: 'edge', hang: [0.9, 0.5], at, set: (v) => ({ turn: v }), after: async (P) => { P.base = { turn: to }; return P.to({ turn: to }, 420); } });
+    const turnControl = (g) => {
+      const e = {}; g.querySelectorAll('[data-side]').forEach((x) => { e[x.dataset.side] = x; });
+      return numbers(g, (a) => {
+        const k = Math.cos(Math.PI * (a.turn || 0)), w = Math.max(0.012, Math.abs(k)), t = 'translate(' + m * (1 - w) + ' 0) scale(' + w.toFixed(4) + ' 1)';
+        ['front', 'back'].forEach((n) => { e[n].setAttribute('display', (n === 'front') === k >= 0 ? '' : 'none'); e[n].setAttribute('transform', t); });
+        e.edge.setAttribute('opacity', w < 0.05 ? 1 : 0);
+      }, { toBack: () => Object.assign([[{ turn: 1 }, 900]], { stay: true }) }, { PULLS: { turnRound: flip(0, 1), turnFront: flip(1, 0) }, point: () => at(0) });
+    };
+    A.addView('meTurn', { box: b, draw: () => turned(), hits: A.hits('front'), anchors: { head: [288, 40] } });
+    more.push((el) => { const g = el && (el.matches && el.matches('.turner') ? el : el.querySelector('.turner')); return g ? g.bodyTurn || (g.bodyTurn = turnControl(g)) : null; });
   }
   /* Taps on people of other ages: [left, top, width, height] of the picture's parts are too rough, so each has its own outlines, on the
      side at the left of the page; the other side is the mirror image. m: twice the middle. */
@@ -428,5 +457,5 @@
     hits: Object.assign(pairs(238.8, { arm: [[56, 122], [78, 146], [56, 176], [34, 204], [22, 200], [30, 178], [50, 150]], hand: { c: [21, 214], r: 21 }, leg: [[74, 240], [106, 240], [104, 346], [82, 346], [76, 290]], foot: { c: [93, 364], r: 19 } }),
       { head: one([[120, 0], [152, 14], [160, 50], [146, 82], [120, 93], [94, 82], [80, 50], [88, 14]]), tummy: one([[80, 150], [160, 150], [160, 206], [80, 206]]) }),
     anchors: { head: [120, 20], arm: [40, 180], hand: [21, 212], leg: [90, 290], foot: [93, 364], tummy: [120, 180] } });
-  root.BodyPerson = { svg, of, numbers, calm, MOVES, PULLS, THINGS, back, ARTS: { me: 'body', side: 'side', kid: 'child', babe: 'baby', elder: 'older' } };
+  root.BodyPerson = { svg, of, places, order, more, numbers, calm, MOVES, PULLS, THINGS, back, ARTS: { me: 'body', side: 'side', kid: 'child', babe: 'baby', elder: 'older' } };
 })(window);

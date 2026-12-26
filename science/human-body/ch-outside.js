@@ -1,12 +1,12 @@
-/* My Body – chapter 1: the outside of my body (ch-outside.js). 18 stages, Reception to Year 2.
+/* My Body – chapter 1: the outside of my body (ch-outside.js). 28 stages, Reception to Year 2.
    What each stage teaches, shows and asks is Kas's lesson plan (wave 1, agreed 21 Dec 2026); its scene is in scenes.js.
    Moving on is the hub's shared ladder (kit/ladder.js, RULES.md §4). Stage ids never change: the saved
    progress and kit/curriculum.js ("science/human-body/outside.html") use them.
 
    Each step lists the puzzles it can give; the app takes them in turn. A puzzle is
      { k: kind, pool: [part ids], n: how many to choose from (0 = the whole picture), views: [...] }
-   Kinds: tap (tap the part), name (a part glows: pick its word), label (put the words on the picture), missing (which word is
-   missing), wrong (which label is wrong), side (left and right, always seen from behind, the same way round as him).
+   Kinds: tap (tap the part), name (a part glows: pick its word), label (put the words on the picture), choose (pick a
+   picture), mend (put the paper person together, games.js), side (left and right, always seen from behind, the same way round as him).
    A rebuilt lesson writes its questions out (goes) and has its own ones for another day (another).
    At most 6 things to pick or drag at once: a whole body is labelled in two rounds.
    Autism first (the plan): point before name, name before labelling a whole picture; parts that are alike
@@ -14,18 +14,11 @@
 (function () {
   'use strict';
 
-  const BIG = ['head', 'arm', 'hand', 'leg', 'foot', 'tummy'];
-  const FACE = ['eye', 'nose', 'mouth', 'ear'];
-  const MORE = ['neck', 'shoulder', 'elbow', 'knee', 'chest'];
   // the first body to label, in two rounds of 5 and 6 (far enough apart to tap)
   const ROUND_A = ['head', 'shoulder', 'elbow', 'tummy', 'knee'];
   const ROUND_B = ['neck', 'chest', 'arm', 'hand', 'leg', 'foot'];
   const LABEL1 = ['head', 'neck', 'shoulder', 'arm', 'elbow', 'hand', 'chest', 'tummy', 'leg', 'knee', 'foot'];
-  const HAND = ['finger', 'thumb', 'nail', 'knuckle', 'wrist'];
-  const FOOT = ['toe', 'toenail', 'heel', 'ankle', 'sole'];
-  const FACE2 = ['chin', 'cheek', 'forehead', 'eyebrow', 'eyelash', 'lips'];
   const BACKV = ['head', 'neck', 'shoulder', 'back', 'elbow', 'bottom', 'knee', 'calf', 'heel', 'hand', 'arm', 'leg'];
-  const EVERY = ['hip', 'thigh', 'shin', 'ankle', 'wrist'];
   const PAIRS = ['hand', 'foot', 'arm', 'leg', 'knee', 'elbow', 'shoulder'];
 
   /* The rebuilt lessons (plan/, 26 Dec 2026) write each question out: { id: the right part, with: the wrong ones, ask, clue,
@@ -92,6 +85,9 @@
     { id: 'heel', with: ['toe', 'ankle'], ask: 'Tap my heel.', clue: HEELAT, do: 'land', then: 'This is my heel.' },
     { id: 'toe', with: ['heel', 'ankle'], ask: 'Tap my toes.', clue: TOESAT, do: 'push', then: 'These are my toes.' },
     { id: 'ankle', with: ['heel', 'toe'], ask: 'Tap my ankle.', clue: ANKLEAT, do: 'flex', then: 'This is my ankle.' }];
+  // from behind (Year 2)
+  const NOSEE = { id: 'back', with: ['knee', 'hand'], ask: 'Which part can\u2019t I see without a mirror?', clue: 'It is behind me.', then: 'My back is behind me.' };
+  const SITON = { id: 'bottom', with: ['calf', 'heel'], ask: 'What do I sit on?', clue: 'It is below my back.', then: 'I sit on my bottom.' };
   const BANKS = { hand: [
     { q: 'What bends to wave my hand?', view: 'myHand', a: 'wrist', opts: ['wrist', 'nail', 'palm'], tip: 'It joins my hand to my arm.', after: 'My wrist bends my hand.', do: 'wave' },
     { q: 'What protects my fingertip?', view: 'myHand', a: 'nail', opts: ['nail', 'palm', 'wrist'], tip: 'It is hard, at the end of my finger.', after: 'My nail protects my fingertip.' },
@@ -242,27 +238,12 @@
         { note: 'All five parts', mix: [{ k: 'choose', bank: 'boxAll' }] },
       ],
       another: [{ k: 'choose', bank: 'boxDay' }] },
-    { id: 'facesmall', name: 'The whole face', short: 'The whole face', band: 'y2', skill: 'Parts of the face', same: true,
-      line: 'Smaller parts of my face: chin, cheeks, forehead, eyebrows, eyelashes and lips.',
-      steps: [
-        { note: 'Tap it, 2 parts glow', mix: [{ k: 'tap', pool: FACE2, n: 2, far: true, views: ['face'] }] },
-        { note: 'Tap it from 3; name it from 3', mix: [{ k: 'tap', pool: FACE2.concat(FACE), n: 3, views: ['face'] }, { k: 'name', pool: FACE2, n: 3, views: ['face'] }] },
-        { note: 'Label 4', mix: [{ k: 'label', pool: FACE2.concat(FACE), n: 4, views: ['face'] }, { k: 'name', pool: FACE2.concat(FACE), n: 3, views: ['face'] }] },
-      ] },
     { id: 'back', name: 'Front and back', short: 'Front and back', band: 'y2', skill: 'Body parts', same: true,
-      line: 'Me from behind: my back, bottom, calves and heels.',
+      line: 'I sit on my bottom. My calves lift my heels. My back is behind me.',
       steps: [
         { note: 'Tap it, 2 parts glow', mix: [{ k: 'tap', pool: BACKV, n: 2, far: true, views: ['back'] }] },
-        { note: 'Tap it from 3; name it from 3', mix: [{ k: 'tap', pool: BACKV, n: 3, views: ['back'] }, { k: 'name', pool: BACKV, n: 3, views: ['back'] }] },
-        { note: 'Label 4', mix: [{ k: 'label', pool: BACKV, n: 4, views: ['back'] }, { k: 'tap', pool: BACKV, n: 0, views: ['back'] }] },
-      ] },
-    { id: 'every', name: 'Every part', short: 'Every part', band: 'y2', skill: 'Labelling the body', same: true,
-      line: 'My hips, thighs, shins, ankles and wrists.',
-      steps: [
-        { note: 'Tap it from 3', mix: [{ k: 'tap', pool: EVERY.concat(MORE), n: 3, views: ['front'] }] },
-        { note: 'Name it from 3', mix: [{ k: 'name', pool: EVERY.concat(MORE), n: 3, views: ['front'] }, { k: 'tap', pool: EVERY.concat(MORE, BIG), n: 0, views: ['front'] }] },
-        { note: 'Label 6', mix: [{ k: 'label', pool: EVERY.concat(LABEL1), n: 6, views: ['front'] }] },
-        { note: 'The whole body, in two rounds, front and back', mix: [{ k: 'label', pool: EVERY.concat(['head', 'shoulder']), n: 6, views: ['front'] }, { k: 'label', pool: ROUND_B, n: 6, views: ['front'] }, { k: 'label', pool: BACKV, n: 5, views: ['back'] }] },
+        { note: 'Tap it from 3; name it from 3', mix: [{ k: 'tap', goes: [NOSEE], views: ['back'] }, { k: 'tap', pool: BACKV, n: 3, views: ['back'] }, { k: 'name', pool: BACKV, n: 3, views: ['back'] }] },
+        { note: 'Label 4', mix: [{ k: 'tap', goes: [SITON], views: ['back'] }, { k: 'label', pool: BACKV, n: 4, views: ['back'] }, { k: 'tap', pool: BACKV, n: 0, views: ['back'] }] },
       ] },
     { id: 'sides', name: 'Left and right', short: 'Left and right', band: 'y2', skill: 'Left and right', fluent: true, sidetrackable: true, gateNeed: 9,
       line: 'My own left and right. You see me from behind, so my left is on your left.',
@@ -270,18 +251,15 @@
         { note: 'Hands and feet', mix: [{ k: 'side', pool: ['hand', 'foot'], views: ['back'] }] },
         { note: 'Any pair', mix: [{ k: 'side', pool: PAIRS, views: ['back'] }] },
       ] },
-    { id: 'missing', name: 'What is missing?', short: 'What\u2019s missing?', band: 'y2', skill: 'Finding what is missing', fluent: true,
-      line: 'One name is missing. Which word goes there?',
+    // (the id 'missing' is from the word game that was here before: ids never change)
+    { id: 'missing', name: 'Game: Mend the paper person', short: 'Mend the person', band: 'y2', skill: 'How the body fits together', fluent: true, same: true,
+      line: 'My arms go at my shoulders. My legs go under my body. My hands and feet go at the ends.',
       steps: [
-        { note: '1 gap in 4 labels', mix: [{ k: 'missing', pool: LABEL1, n: 4, views: ['front'] }, { k: 'missing', pool: FACE.concat(['chin']), n: 4, views: ['face'] }] },
-        { note: '1 gap in 6 labels, every picture', mix: [{ k: 'missing', pool: EVERY.concat(LABEL1), n: 6, views: ['front'] }, { k: 'missing', pool: HAND, n: 4, views: ['hand'] }, { k: 'missing', pool: BACKV, n: 5, views: ['back'] }, { k: 'missing', pool: FACE2.concat(FACE), n: 6, views: ['face'] }] },
-      ] },
-    { id: 'wrong', name: 'Spot the wrong label', short: 'Wrong label', band: 'y2', skill: 'Spotting the wrong one', fluent: true,
-      line: 'One name is wrong. Can you find it?',
-      steps: [
-        { note: 'Big parts, 4 labels', mix: [{ k: 'wrong', pool: LABEL1, n: 4, views: ['front'] }, { k: 'wrong', pool: FACE.concat(['chin']), n: 4, views: ['face'] }] },
-        { note: 'Small parts, 6 labels', mix: [{ k: 'wrong', pool: EVERY.concat(LABEL1), n: 6, views: ['front'] }, { k: 'wrong', pool: FOOT, n: 4, views: ['foot'] }, { k: 'wrong', pool: FACE2.concat(FACE), n: 5, views: ['face'] }] },
-      ] },
+        { note: '2 arms and 2 legs', mix: [{ k: 'mend', kinds: ['arm', 'leg'] }] },
+        { note: '2 hands and 2 feet', mix: [{ k: 'mend', kinds: ['hand', 'foot'] }] },
+        { note: 'All 8 pieces; hang 3 names', mix: [{ k: 'mend', kinds: ['arm', 'leg', 'hand', 'foot'] }, { k: 'label', pool: LABEL1, n: 3, views: ['me'], moves: true }] },
+      ],
+      another: [{ k: 'mend', kinds: ['arm', 'leg', 'hand', 'foot'], view: 'mendKid' }] },
   ];
 
   window.BodyChapters = window.BodyChapters || {};
