@@ -1435,11 +1435,11 @@
       appOf: 'science/living-things.html', range: ['y1', 'y4'], ukCode: 'DfE-Y1-S-Plants',
       aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Name wild and garden plants, open the soil and a fruit, follow trees through a year, sort living things, then grow bulbs and seeds, find out what plants need, see how water, leaves, flowers and seeds do their jobs, and meet plants that never flower.',
       stages: [
-        { id: 'wild-flowers', name: 'Wild flowers nearby', skill: 'Naming wild flowers', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-comm', 'aet-learn'], homeTip: 'Spot a wild flower in a familiar photo.' },
-        { id: 'garden-flowers', name: 'Flowers people grow', skill: 'Garden flowers', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look for a rose or a sunflower in a garden or a shop.' },
+        { id: 'wild-flowers', name: 'My flower book', skill: 'Naming wild flowers', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-comm', 'aet-learn'], homeTip: 'Press a daisy between two heavy books. Look at it together a week later.' },
+        { id: 'garden-flowers', name: 'A bunch of flowers', skill: 'Garden flowers', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look at the flowers in a shop or a garden. Ask which one has a trumpet.' },
+        { id: 'plant-tree', name: 'Hide and seek in a tree', skill: 'Parts of a tree', band: 'y1', ukCode: 'DfE-Y1-S-PlantParts', aet: ['aet-flex', 'aet-learn'], homeTip: 'Put your hands round a tree trunk together. Then look up and point to a branch.' },
         { id: 'tree-names', name: 'Names of trees', skill: 'Naming trees', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-comm', 'aet-learn'], homeTip: 'Compare an oak leaf and a holly leaf in a book.' },
         { id: 'roots-stems', name: 'Roots and stems', skill: 'Plant parts', band: 'y1', ukCode: 'DfE-Y1-S-PlantParts', aet: ['aet-comm', 'aet-learn'], homeTip: 'Trace the stem and roots in a picture.' },
-        { id: 'plant-tree', name: 'Flowers, leaves and trunks', skill: 'Comparing plants', band: 'y1', ukCode: 'DfE-Y1-S-PlantParts', aet: ['aet-flex', 'aet-learn'], homeTip: 'Find blossom on a tree.' },
         { id: 'food-parts', name: 'Fruit, seeds and parts we eat', skill: 'Edible plant parts', band: 'y1', ukCode: 'DfE-Y1-S-PlantParts', aet: ['aet-comm', 'aet-learn'], homeTip: 'Find seeds in a cut tomato with a grown-up.' },
         { id: 'tree-year', name: 'Trees through the year', skill: 'Deciduous and evergreen trees', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-flex', 'aet-learn'], homeTip: 'Compare two pictures of the same tree in summer and winter.' },
         { id: 'living-or-not', name: 'Living or not living', skill: 'Living and not living', band: 'y1', ukCode: 'DfE-Y2-S-Living', aet: ['aet-flex', 'aet-learn'], homeTip: 'Sort a few things at home: a plant, a spoon, a pet, a toy. Which ones grow?' },
@@ -3354,7 +3354,7 @@
   }
 
   var api = {
-    version: 66,
+    version: 67,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
