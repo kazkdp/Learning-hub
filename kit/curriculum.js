@@ -816,7 +816,7 @@
       range: ['eyfs', 'y2'],
       ukCode: 'DfE-Y1-S-Body',
       aet: ['aet-learn', 'aet-comm'],
-      summary: 'Pointing to, naming and labelling the parts of the body (big parts, face, hands, feet, back), the five senses, left and right, then what is missing and which label is wrong. Reception to Year 2.',
+      summary: 'Pointing to, naming and labelling the parts of the body (big parts, face, hands, feet, back), the five senses, left and right, and mending a paper person from its pieces. Reception to Year 2.',
       stages: [
         { id: 'big',       name: 'Big parts',             skill: 'Body parts',              band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'In the bath, say “touch your tummy”, then let him say one for you to do.' },
         { id: 'face',      name: 'My face',               skill: 'Parts of the face',       band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'In the mirror, touch your nose together.' },
@@ -830,12 +830,9 @@
         { id: 'smelltaste', name: 'I smell and I taste',  skill: 'Senses',                  band: 'y1',   ukCode: 'DfE-Y1-S-Sense', aet: ['aet-sensory'], homeTip: 'Smell four things in the kitchen together. He doesn’t have to taste any.' },
         { id: 'skin',      name: 'I feel with my skin',   skill: 'Senses',                  band: 'y1',   ukCode: 'DfE-Y1-S-Sense', aet: ['aet-sensory'], homeTip: 'Put a few things to feel in a bag. He chooses, and he can stop.' },
         { id: 'scenes',    name: 'Which sense?',          skill: 'Senses',                  band: 'y1',   ukCode: 'DfE-Y1-S-Sense', aet: ['aet-sensory'], homeTip: 'When something happens (a doorbell, a smell of toast), ask “Which part told you?”' },
-        { id: 'facesmall', name: 'The whole face',        skill: 'Parts of the face',       band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Name chin, cheeks, forehead and eyebrows while washing his face.' },
-        { id: 'back',      name: 'Front and back',        skill: 'Body parts',              band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Look at a back view of a doll or a photo: where is the back, the bottom, the heel?' },
-        { id: 'every',     name: 'Every part',            skill: 'Labelling the body',      band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Label a drawing of a body together, then cover one label and ask which it was.' },
+        { id: 'back',      name: 'Front and back',        skill: 'Body parts',              band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Use two mirrors, or a photo, to see your own backs. Which parts can you only see that way?' },
         { id: 'sides',     name: 'Left and right',        skill: 'Left and right',          band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-flex'],    homeTip: 'Stand side by side (not facing him) and raise your left hand together.' },
-        { id: 'missing',   name: 'What is missing?',      skill: 'Finding what is missing', band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Cover one label on a labelled body picture and ask which word goes there.' },
-        { id: 'wrong',     name: 'Spot the wrong label',  skill: 'Spotting the wrong one',  band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Put one sticky-note label on the wrong part on purpose and let him find it.' }
+        { id: 'missing',   name: 'Mend the paper person', skill: 'How the body fits together', band: 'y2', ukCode: 'DfE-Y1-S-Body', aet: ['aet-learn'],   homeTip: 'Cut a paper person into pieces and put it together again. Ask where each piece goes.' }
       ]
     },
     'science/human-body/growing.html': {
@@ -850,10 +847,10 @@
       range: ['y2', 'y5'],
       ukCode: 'DfE-Y2-S-Grow',
       aet: ['aet-learn'],
-      summary: 'Babies grow into children and adults; putting people in order from the youngest to the oldest; the six stages of a life; how the body changes as it grows and grows old (no puberty).',
+      summary: 'One person grows from a baby to an adult; what a baby, a toddler, a child and an adult can do, and who comes first; the six stages of a life; how the body changes as it grows and grows old (no puberty).',
       stages: [
-        { id: 'grow',    name: 'Babies grow up',        skill: 'Growing up',                     band: 'y2', ukCode: 'DfE-Y2-S-Grow', aet: ['aet-learn'], homeTip: 'Look at a photo of him as a baby together, and talk about how he has grown.' },
-        { id: 'order',   name: 'From baby to adult',    skill: 'Growing up in order',            band: 'y2', ukCode: 'DfE-Y2-S-Grow', aet: ['aet-flex'],  homeTip: 'Put family photos in order from the youngest to the oldest.' },
+        { id: 'grow',    name: 'Babies grow up',        skill: 'Growing up',                     band: 'y2', ukCode: 'DfE-Y2-S-Grow', aet: ['aet-learn'], homeTip: 'Put three photos of him in order: a baby, a toddler, and now.' },
+        { id: 'order',   name: 'From baby to adult',    skill: 'Growing up in order',            band: 'y2', ukCode: 'DfE-Y2-S-Grow', aet: ['aet-flex'],  homeTip: 'Ask who in the family drinks milk, reads, and drives a car.' },
         { id: 'stages',  name: 'The stages of life',    skill: 'The stages of a human life',     band: 'y5', ukCode: 'DfE-Y5-S-Age',  aet: ['aet-learn'], homeTip: 'Name the stage for people you know: a baby, a toddler, a child, a teenager, an adult, an older adult.' },
         { id: 'changes', name: 'How the body changes',  skill: 'How the body changes with age', band: 'y5', ukCode: 'DfE-Y5-S-Age',  aet: ['aet-learn'], homeTip: 'Measure his height against a door frame and mark it, to see the bones growing over the months.' }
       ]
@@ -1020,7 +1017,7 @@
       range: ['y2', 'y8'],
       ukCode: 'DfE-Y2-S-Needs',
       aet: ['aet-learn'],
-      summary: 'Breathing air in through the nose and mouth, the air going down the windpipe to the lungs, then KS3: the bronchi and diaphragm, how the chest moves to breathe in and out, the air sacs swapping oxygen and carbon dioxide, exercise and asthma, and the bell-jar model.',
+      summary: 'Breathing in and out: the lungs get bigger and smaller, all day and all night; the air going down the windpipe to the lungs; then KS3: the bronchi and diaphragm, how the chest moves to breathe in and out, the air sacs swapping oxygen and carbon dioxide, exercise and asthma, and the bell-jar model.',
       stages: [
         { id: 'air',      name: 'You breathe air',         skill: 'Breathing',               band: 'y2', ukCode: 'DfE-Y2-S-Needs', aet: ['aet-sensory'], homeTip: 'Breathe in slowly together with a hand on the chest: feel it get bigger.' },
         { id: 'airway',   name: 'Where the air goes',      skill: 'The air’s journey',       band: 'y6', ukCode: 'DfE-Y6-S-Circ',  aet: ['aet-learn'],   homeTip: 'Trace the path on his body with one finger: nose, down the neck (windpipe), into the chest (lungs).' },
@@ -3377,7 +3374,7 @@
   }
 
   var api = {
-    version: 70,
+    version: 71,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
