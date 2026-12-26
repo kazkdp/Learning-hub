@@ -6,8 +6,19 @@ LivingScene.lessons.reptiles=(()=>{
   for(const name of Object.keys(A.runners))for(const part of ['body','tail','front','back']){
     const id=name+'-'+part;files[id]='scene/'+id+'.webp';
   }
-  LivingScene.paper.wall={files,prepare(box){
+  LivingScene.paper.wall={files:{...files,...LivingScene.year.files("tuft1 tuft2 tuft3")},prepare(box){
     A.bind(box.art);L.prepare(box);P.prepare(box);
+    LivingScene.year.paint(box,'sun-bank',820,390,(g,fill)=>{
+      fill('#92ad57','M0 40Q111 -21 270 24T562 31T820 19V390H0Z');
+      fill('#b0bd56','M0 53Q210 96 428 52T820 69V390H0Z');
+      fill('#c6cb68','M0 146Q164 71 405 118T820 117V390H0Z');
+    });
+    LivingScene.year.paint(box,'cool-shade',240,240,g=>{
+      const shade=g.createRadialGradient(120,120,0,120,120,120);
+      shade.addColorStop(0,'#3d7db2ac');shade.addColorStop(.74,'#3d7db2ac');
+      shade.addColorStop(1,'#3d7db200');
+      g.fillStyle=shade;g.fillRect(0,0,240,240);
+    });
     // Two paper prints of exactly the same courses of stone. Reveal the
     // warmer print up to the moving edge instead of tinting a whole frame.
     LivingScene.lawn.edges({...box,cutout(id,im,size){
@@ -32,12 +43,20 @@ LivingScene.lessons.reptiles=(()=>{
     g.save();g.beginPath();g.rect(-500,-80,500+edge,360);g.clip();
     d('cool-wall',0,-52,831,{ay:0,sy:1.64});g.restore();
   }
+  function bank(d,y=-96){
+    d('sun-bank',0,y,820,{ay:0});
+    d('tuft1',-307,y+117,85,{ay:1});d('tuft3',298,y+152,93,{ay:1});
+    d('tuft2',-253,234,123,{ay:1});d('tuft1',279,240,103,{ay:1});
+  }
   function wall(g,d,s,t){
-    const x=sunX-way*s.cloud;
-    sunshine(d,sunX,cloudY-8,t);
-    if(!s.clearSky)d('wind',x,cloudY,182);
-    stones(g,d,x);
-    d('pool',315,186,345,{sy:1.8});d('grass',293,171,86,{ay:1});
+    if(s.place)s.place(g,d,t);
+    else{
+      const x=sunX-way*s.cloud;
+      sunshine(d,sunX,cloudY-8,t);
+      if(!s.clearSky)d('wind',x,cloudY,182);
+      stones(g,d,x);
+      d('pool',315,186,345,{sy:1.8});d('grass',293,171,86,{ay:1});
+    }
     s.behind?.(g,d,t);
     for(const a of s.cast)A.paint(g,d,a,t);
     s.overlay?.(g,d,t,s);L.paint(g,d,s.lens,t);
@@ -174,19 +193,14 @@ LivingScene.lessons.reptiles=(()=>{
     const rows=F.row(q.order,110,566);
     const sun=rows.find(r=>r[0]==='sun')[1];
     const s=start(api,[a],{clearSky:true,cloud:1.5});
-    s.behind=(g,d,t)=>{
-      g.fillStyle='#a3bb61';g.fillRect(-440,-53,880,388);
-      g.fillStyle='#b1d1df';g.fillRect(-420,-210,840,157);
-      sunshine(d,sun,-138,t);
+    s.place=(g,d,t)=>{
+      sunshine(d,sun,-138,t);bank(d);
       for(const [name,x,y,b] of rows){
-        if(tort){
-          if(name==='bush')d('bush',x,y-23,177);
-          if(name==='wall')d('cool-wall',x,y-32,b,{sy:2.9});
-          d('grass',x,y+56,81,{ay:1});
-        }else d('stone',x,y,158);
-        if(name!=='sun'){
-          g.fillStyle='#34588688';g.beginPath();g.roundRect(x-b/2,y-77,b,154,18);g.fill();
-        }
+        if(name==='bush'||name==='shade')d('bush',x,y-53,b*.97);
+        if(name==='wall')d('cool-wall',x,y-55,b,{sy:2.8});
+        if(tort)d('grass',x,y+49,78,{ay:1});
+        else d('stone',x,y,158);
+        if(name!=='sun')d('cool-shade',x,y,b*1.14,{sy:tort?.66:.51});
       }
     };
     await F.touch(api,q,result,rows);
@@ -221,11 +235,11 @@ LivingScene.lessons.reptiles=(()=>{
     });
     const runner=cast[q.order.indexOf('sun')];
     const s=start(api,cast,{clearSky:true,cloud:1.5});
-    s.behind=(g,d,t)=>{
-      g.fillStyle='#b1d1df';g.fillRect(-420,-210,840,157);
+    s.place=(g,d,t)=>{
+      sunshine(d,runner.x,-137,t);bank(d);
       for(const [name,x,y] of rows){
-        if(name==='sun')sunshine(d,x,-137,t);
-        else {g.fillStyle='#24477078';g.fillRect(x-96,-52,192,253);}
+        if(name==='stone')d('bush',x,y,186);
+        if(name!=='sun')d('cool-shade',x,y,221,{sy:.49});
         if(name==='leaf')d('leaf',x,y-53,104,{rot:1.26});
       }
     };
