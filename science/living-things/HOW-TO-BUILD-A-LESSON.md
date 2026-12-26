@@ -65,6 +65,9 @@ Copy the save and wrong-answer behaviour from `board.js`, not its look. The "Ano
 | Year 1, 1. My flower book | `wild-flowers` |
 | Year 1, 2. A bunch of flowers | `garden-flowers` |
 | Year 1, 3. Hide and seek in a tree | `plant-tree` |
+| Year 1, 4. Above and below | `fish-birds` |
+| Year 1, 5. A frog grows up | `amphibians` |
+| Year 1, 6. The lizard warms up | `reptiles` |
 
 ## 3. The screen
 
