@@ -224,6 +224,7 @@
     'DfE-Y2-S-Living': { code: 'DfE-Y2-S-Living', framework: 'DfE NC', band: 'y2', title: 'Living things and their habitats: explore and compare the differences between things that are living, dead, and things that have never been alive' },
     'DfE-Y2-S-Needs': { code: 'DfE-Y2-S-Needs', framework: 'DfE NC',  band: 'y2',     title: 'Animals including humans: find out about and describe the basic needs of animals, including humans, for survival (water, food and air)' },
     'DfE-Y2-S-Healthy': { code: 'DfE-Y2-S-Healthy', framework: 'DfE NC', band: 'y2', title: 'Animals including humans: describe the importance for humans of exercise, eating the right amounts of different types of food, and hygiene' },
+    'DfE-Y6-S-Life': { code: 'DfE-Y6-S-Life', framework: 'DfE NC', band: 'y6', title: 'Animals including humans: recognise the impact of diet, exercise, drugs and lifestyle on the way their bodies function' },
     'DfE-Y6-S-Circ': { code: 'DfE-Y6-S-Circ', framework: 'DfE NC',    band: 'y6',     title: 'Animals including humans: identify and name the main parts of the human circulatory system, and describe the functions of the heart, blood vessels and blood; describe how nutrients and water are transported within the body' },
     'KS3-S-Gas':    { code: 'KS3-S-Gas',    framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: the structure and functions of the gas exchange system, the mechanism of breathing (a pressure model), and the impact of exercise and asthma' },
     'DfE-Y3-S-Light': { code: 'DfE-Y3-S-Light', framework: 'DfE NC', band: 'y3',     title: 'Light: recognise that they need light in order to see things' },
@@ -350,7 +351,7 @@
         { activity: 'science/human-body/senses.html', title: 'My Body: seeing and hearing', range: ['y3', 'y8'], live: true },
         { activity: 'science/human-body/cells.html', title: 'My Body: cells', range: ['y7', 'y8'], live: true },
         { activity: 'science/human-body/growing.html', title: 'My Body: growing up', range: ['y2', 'y5'], live: true },
-        { activity: 'science/human-body/care.html', title: 'My Body: keeping my body well', range: ['eyfs', 'y3'], live: true },
+        { activity: 'science/human-body/care.html', title: 'My Body: keeping my body well', range: ['eyfs', 'y6'], live: true },
         { activity: 'science/human-body/body.html', title: 'My Body: the whole body', range: ['y7', 'y9'], live: true },
         { activity: 'science/living-earth/weather.html', title: 'Living Earth: the weather', range: ['eyfs', 'y3'], live: true },
         { activity: 'science/living-earth/sky.html', title: 'Living Earth: day, night and space', range: ['eyfs', 'y5'], live: true },
@@ -848,12 +849,13 @@
       range: ['y2', 'y5'],
       ukCode: 'DfE-Y2-S-Grow',
       aet: ['aet-learn'],
-      summary: 'One person grows from a baby to an adult; what a baby, a toddler, a child and an adult can do, and who comes first; the six stages of a life; how the body changes as it grows and grows old (no puberty).',
+      summary: 'One person grows from a baby to an adult; what a baby, a toddler, a child and an adult can do, and who comes first; the six stages of a life; how fast people grow, from marks on a door frame; how the body changes as it grows and grows old (no puberty).',
       stages: [
         { id: 'grow',    name: 'Babies grow up',        skill: 'Growing up',                     band: 'y2', ukCode: 'DfE-Y2-S-Grow', aet: ['aet-learn'], homeTip: 'Put three photos of him in order: a baby, a toddler, and now.' },
         { id: 'order',   name: 'From baby to adult',    skill: 'Growing up in order',            band: 'y2', ukCode: 'DfE-Y2-S-Grow', aet: ['aet-flex'],  homeTip: 'Ask who in the family drinks milk, reads, and drives a car.' },
         { id: 'stages',  name: 'The stages of life',    skill: 'The stages of a human life',     band: 'y5', ukCode: 'DfE-Y5-S-Age',  aet: ['aet-learn'], homeTip: 'Name the stage for people you know: a baby, a toddler, a child, a teenager, an adult, an older adult.' },
-        { id: 'changes', name: 'How the body changes',  skill: 'How the body changes with age', band: 'y5', ukCode: 'DfE-Y5-S-Age',  aet: ['aet-learn'], homeTip: 'Measure his height against a door frame and mark it, to see the bones growing over the months.' }
+        { id: 'fast',    name: 'How fast do I grow?',    skill: 'How fast people grow',           band: 'y5', ukCode: 'DfE-Y5-S-Age',  aet: ['aet-learn'], homeTip: 'Mark his height on a door frame, and put the date by it.' },
+        { id: 'changes', name: 'How the body changes',  skill: 'How the body changes with age', band: 'y5', ukCode: 'DfE-Y5-S-Age',  aet: ['aet-learn'], homeTip: 'Look at photos of one grown-up as a child and now. Ask what changed, and what stayed the same.' }
       ]
     },
 
@@ -866,10 +868,10 @@
       stageSource: 'science/human-body/ch-care.js',
       href: 'science/human-body.html?ch=care',
       appOf: 'science/human-body.html',
-      range: ['eyfs', 'y2'],
+      range: ['eyfs', 'y6'],
       ukCode: 'EYFS-S-Care',
       aet: ['aet-indep', 'aet-learn'],
-      summary: 'The basics of looking after my body: washing hands step by step and when to do it, and what being thirsty, hungry and tired is telling me; then what everybody needs, the jobs food does, how moving makes me strong, how germs travel and stop, and what my body does asleep. Reception to Year 2.',
+      summary: 'The basics of looking after my body: washing hands step by step and when to do it, and what being thirsty, hungry and tired is telling me; then what everybody needs, the jobs food does, how moving makes me strong, how germs travel and stop, and what my body does asleep; the Sun, and enough of each food; then what weeks of moving, food and sleep do over time, and medicines, smoke, vapes and alcohol (a grown-up can leave that last one out in the app). Reception to Year 6.',
       stages: [
         { id: 'cleanhands', name: 'Clean hands',    skill: 'Washing hands',      band: 'eyfs', ukCode: 'EYFS-S-Care', aet: ['aet-indep'], homeTip: 'Wash hands side by side, and let him choose the soap.' },
         { id: 'foodwater',  name: 'Food and water', skill: 'What my body needs', band: 'eyfs', ukCode: 'EYFS-S-Care', aet: ['aet-indep'], homeTip: 'When he drinks, say “You were thirsty.”' },
@@ -880,6 +882,9 @@
         { id: 'sleep', name: 'Sleep', skill: 'What my body does while I sleep', band: 'y2', ukCode: 'DfE-Y2-S-Healthy', aet: ['aet-indep'], homeTip: 'Dim the light a while before bed. If he can’t sleep, resting quietly helps too.' },
         { id: 'suncare', name: 'Sun and my eyes and skin', skill: 'Protecting eyes and skin from the Sun', band: 'y3', ukCode: 'DfE-Y3-S-Light', aet: ['aet-indep'], homeTip: 'Before a sunny walk, let him choose: hat, long sleeves or sun cream. If he hates the feel of cream, long sleeves work too.' },
         { id: 'plate', name: 'Enough of each food', skill: 'Nutrition: different foods in the right amounts', band: 'y3', ukCode: 'DfE-Y3-S-Nutrition', aet: ['aet-learn'], homeTip: 'Look at a meal in a book or a shop and ask which jar each food fills. Some people eat only a few foods. Please don’t use this lesson to ask him to eat more.' },
+        { id: 'weeks', name: 'Weeks of moving', skill: 'What exercise does over time', band: 'y6', ukCode: 'DfE-Y6-S-Life', aet: ['aet-learn'], homeTip: 'Pick one kind of moving he likes, and do it together most days for a few weeks.' },
+        { id: 'habits', name: 'Food and sleep over time', skill: 'What food and sleep do over time', band: 'y6', ukCode: 'DfE-Y6-S-Life', aet: ['aet-indep'], homeTip: 'Talk about how you both feel after a good sleep. If he sleeps badly, say “One bad night is fine. Resting helps too.”' },
+        { id: 'medicines', name: 'Medicines and things that harm', skill: 'What drugs do to the body', band: 'y6', ukCode: 'DfE-Y6-S-Life', aet: ['aet-indep'], homeTip: 'Show him where medicines are kept, and who gives them. If he takes medicine himself, tell him it helps him.' },
       ]
     },
     'science/human-body/teeth.html': {
@@ -993,7 +998,7 @@
       range: ['y6', 'y8'],
       ukCode: 'DfE-Y6-S-Circ',
       aet: ['aet-learn'],
-      summary: 'Where the heart is and what it does, the arteries and veins (red and blue in pictures; real blood is always red), what the blood carries, the blood going round, the pulse, a fill-the-gaps game, then KS3: what blood is made of, the four chambers and valves, and the two loops.',
+      summary: 'Where the heart is and what it does, the arteries and veins (red and blue in pictures; real blood is always red), what the blood carries, the blood going round, the pulse, a fill-the-gaps game, one bite of food followed from the plate to a toe, then KS3: what blood is made of, the four chambers and valves, and the two loops.',
       stages: [
         { id: 'myheart', name: 'My heart',              skill: 'The heart',                          band: 'y6', ukCode: 'DfE-Y6-S-Circ', aet: ['aet-sensory'], homeTip: 'Put his hand flat on the left of his chest, then on yours: feel the heart beating.' },
         { id: 'vessels', name: 'Tubes for my blood',      skill: 'The circulatory system',             band: 'y6', ukCode: 'DfE-Y6-S-Circ', aet: ['aet-learn'],   homeTip: 'Look at the blue lines on the inside of a wrist together: those are veins. Real blood is red.' },
@@ -1001,6 +1006,7 @@
         { id: 'journey', name: 'Round and round',       skill: 'The blood’s journey',                band: 'y6', ukCode: 'DfE-Y6-S-Circ', aet: ['aet-learn'],   homeTip: 'Draw a loop together: heart, arteries, body, veins, back to the heart.' },
         { id: 'pulse',   name: 'My pulse',              skill: 'The pulse',                          band: 'y6', ukCode: 'DfE-Y6-S-Circ', aet: ['aet-sensory'], homeTip: 'Find the pulse on the inside of his wrist with two fingers, before and after jumping 20 times.' },
         { id: 'gameFill', name: 'Game: Fill the two gaps', skill: 'How the parts of the body work together', band: 'y6', ukCode: 'DfE-Y6-S-Circ', aet: ['aet-flex'], homeTip: 'Say a sentence with a gap and let him finish it: “My heart pumps blood to my…”' },
+        { id: 'platetotoe', name: 'From my plate to my toe', skill: 'How food and water travel in my body', band: 'y6', ukCode: 'DfE-Y6-S-Circ', aet: ['aet-learn'], homeTip: 'At a meal, follow one bite with a finger: mouth, stomach, small intestine, blood, toe.' },
         { id: 'blood',   name: 'What blood is made of', skill: 'Blood cells',                        band: 'y7', ukCode: 'KS3-S-Blood',   aet: ['aet-learn'],   homeTip: 'Name one part at a time and its job: red cells carry oxygen, white cells fight germs, platelets stop a cut bleeding.' },
         { id: 'inside',  name: 'Inside the heart',      skill: 'The heart’s chambers',               band: 'y8', ukCode: 'KS3-S-Blood',   aet: ['aet-learn'],   homeTip: 'Remind him that a picture of the heart faces you, so its right side is on your left.' },
         { id: 'tubes',   name: 'The heart’s tubes and valves', skill: 'The heart’s blood vessels and valves', band: 'y8', ukCode: 'KS3-S-Blood', aet: ['aet-learn'], homeTip: 'Trace the path with a finger: body, vena cava, heart, pulmonary artery, lungs, pulmonary vein, heart, aorta, body.' },
@@ -3377,7 +3383,7 @@
   }
 
   var api = {
-    version: 75,
+    version: 76,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
