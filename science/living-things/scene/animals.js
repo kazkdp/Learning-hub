@@ -70,13 +70,61 @@ LivingScene.animals = (() => {
       draw(id,x,y,b,pose);
     }
   }
+  // The same joints serve both colourways. Shoulders, ankles and the two
+  // lengths of spine are all in the animal's local 200-unit frame.
+  const runners=Object.fromEntries(['sand-lizard','green-lizard'].map(name=>[name,{
+    spine:[['tail',-104,92,-31.9,1.19],['body',-16,120,-44,1]],
+    limbs:[['front',58,-23,44,.19,.21,.69],['back',-6,-21,32,.81,.18,.73]]
+  }]));
+  const skins={};
+  function bind(art){
+    for(const name of Object.keys(runners))for(const part of ['tail','body','front','back']){
+      const id=name+'-'+part;skins[id]=art[id];
+    }
+  }
+  function runPose(g,a,t){
+    const rig=runners[a.name],lift=a.lift||0,stretch=a.stretch||0;
+    const phase=a.stride*Math.PI/11,amp=(a.running||0);
+    // A wave travels nose to tail. The tail keeps following on the last stride.
+    const spine=x=>amp*(2.7+Math.max(-x,0)*.061)*Math.sin(phase+x*.044)
+      -lift*Math.max(0,x-50)*.159-stretch*2+.62*Math.sin(2.3*t+x*.024);
+    const reach=x=>x+stretch*Math.max(0,x+8)*.066;
+    const im=part=>skins[a.name+'-'+part];
+    function limb([id,x,y,width,px,py,ankle],side){
+      const front=id==='front',image=im(id),h=width*image.height/image.width;
+      x+=side*5;
+      const sx=reach(x),sy=y+spine(x),end=h*(ankle-py);
+      const [dx,up]=foot(a,(front===(side===1))?0:.5);
+      const slow=front&&side===1?a.cold||0:0;
+      const ax=x+dx+slow*5,ay=y+end+up-slow*4-(side<0?5:0);
+      // Shear only above the ankle. All the toes share one rigid planted
+      // transform until the next swing, even while the shoulder moves.
+      g.save();g.translate(sx,sy);
+      g.transform(1,0,(ax-sx)/end,(ay-sy)/end,0,0);
+      g.drawImage(image,0,0,image.width,image.height*ankle,-px*width,-py*h,width,h*ankle);
+      g.restore();
+      g.drawImage(image,0,image.height*ankle,image.width,image.height*(1-ankle),ax-px*width,ay-.25,width,h*(1-ankle)+.25);
+    }
+    for(const part of rig.limbs)limb(part,-1);
+    for(const [id,left,width,y,scale] of rig.spine){
+      const image=im(id),h=width*image.height/image.width*scale;
+      const count=12,step=width/count;
+      for(let i=0;i<count;i++){
+        const x=left+step*i,dx=reach(x+step)-reach(x),dy=spine(x+step)-spine(x);
+        g.save();g.translate(reach(x),y+spine(x));g.transform(1,dy/dx,0,1,0,0);
+        g.drawImage(image,image.width*i/count,0,image.width/count,image.height,0,0,dx+.36,h);
+        g.restore();
+      }
+    }
+    for(const part of rig.limbs)limb(part,1);
+  }
   const animal = (name,x=0,y=0,size=1) => ({name,x,y,size,flap:0,hop:0,tuck:0,
     stride:0,wiggle:0,bite:0,slide:0,air:0});
   // Compute foot positions in ground coordinates. A foot stays at its
   // last foothold until swing, then reaches the next one before taking load.
   function foot(a,phase) {
     const {stride,distance=0} = a;
-    const pitch = a.name==='tortoise'?38:a.name==='crab'?33:64;
+    const pitch = runners[a.name]?22:a.name==='tortoise'?38:a.name==='crab'?33:64;
     // End on a whole pair of strides. The first and last swings are shorter.
     const span = distance ? distance/Math.max(1,Math.round(distance/pitch)) : pitch;
     const cycle = Math.floor(stride/span-phase);
@@ -115,7 +163,8 @@ LivingScene.animals = (() => {
       put(id,0,0,width,.5,0,0,sx); ctx.restore();
     }
     const rock = Math.sin(a.stride*(name==='tortoise'?.33:.196))*2;
-    if (rigs[name]) articulated(ctx,draw,a,time);
+    if (runners[name]) runPose(ctx,a,time);
+    else if (rigs[name]) articulated(ctx,draw,a,time);
     else if (name==='crab') {
       // Four walking legs on each side. The two front claws hinge separately.
       for (const d of [-1,1]) for (let i=0;i<4;i++) {
@@ -241,5 +290,5 @@ LivingScene.animals = (() => {
     a.slide += Math.abs(x-a.x)/a.size*.091;
     a.x = x;
   }
-  return {rigs,pieces,birds,animal,at,paint,beat,fly,leap,hide,glide,walk};
+  return {bind,runners,rigs,pieces,birds,animal,at,paint,beat,fly,leap,hide,glide,walk};
 })();
