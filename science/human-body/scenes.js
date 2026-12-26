@@ -258,7 +258,7 @@
     ], end: 'Now you find more.', first: 'foot', firstSide: 'right' },
 
     scenes: { beats: [
-      { enter: 'me' },
+      { enter: 'meSoft' },
       { close: 'boxShut', from: 'head', say: 'What is in my box?' },
       { say: 'It is shut, so I can’t see.' },
       { does: 'boxRing', say: 'I can listen.' },
