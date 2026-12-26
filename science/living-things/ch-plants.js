@@ -56,13 +56,13 @@ const Plants = (() => {
       { note: 'Do the same with a pear' }
     ]
   }, {
-    id: 'food-parts', band: 'y1', ref: '11b', name: 'Fruit, seeds and parts we eat',
-    line: 'Open a tomato', skill: 'Edible plant parts',
+    id: 'food-parts', band: 'y1', ref: '11b', name: 'Make a picnic',
+    line: 'Pull, pick and open food for a picnic.', skill: 'Parts of plants we eat',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Seeds inside a tomato' },
-      { note: 'Peas in a pod' },
-      { note: 'Roots and leaves we eat' }
+      { note: 'Choose between two parts of a plant' },
+      { note: 'Put a picnic on its four cards' },
+      { note: 'Do the same with new foods' }
     ]
   }, {
     id: 'living-or-not', band: 'y1', ref: '12b', name: 'Living or not living',

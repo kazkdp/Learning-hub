@@ -56,13 +56,13 @@ const Animals = (() => {
       { note: 'Tell what new animals are by what they eat' }
     ]
   }, {
-    id: 'mixed-diet', band: 'y1', ref: '18', name: 'Eating both',
-    line: 'Feed the robin', skill: 'Omnivores',
+    id: 'mixed-diet', band: 'y1', ref: '18', name: 'Who ate it?',
+    line: 'Put out food and see who came.', skill: 'Omnivores',
     branch: 'aet-flex', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'The robin eats worms and berries' },
-      { note: 'Herbivore, carnivore or omnivore' },
-      { note: 'Meet the badger' }
+      { note: 'Find an animal that eats plants and animals' },
+      { note: 'Work out who came to eat' },
+      { note: 'Tell omnivores, herbivores and carnivores apart' }
     ]
   }, {
     id: 'animal-needs', band: 'y2', ref: '28', name: 'What animals need',

@@ -1471,7 +1471,7 @@
         { id: 'tree-names', name: 'Leaf rubbing', skill: 'Naming trees', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-comm', 'aet-learn'], homeTip: 'Put a leaf under thin paper. Rub a crayon over it together.' },
         { id: 'tree-year', name: 'Who keeps their leaves?', skill: 'Deciduous and evergreen trees', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-flex', 'aet-learn'], homeTip: 'Find a tree with green leaves in winter.' },
         { id: 'roots-stems', name: 'From flower to fruit', skill: 'Flowers, fruit and seeds', band: 'y1', ukCode: 'DfE-Y1-S-PlantParts', aet: ['aet-comm', 'aet-learn'], homeTip: 'Cut an apple in half together. Count the seeds.' },
-        { id: 'food-parts', name: 'Fruit, seeds and parts we eat', skill: 'Edible plant parts', band: 'y1', ukCode: 'DfE-Y1-S-PlantParts', aet: ['aet-comm', 'aet-learn'], homeTip: 'Find seeds in a cut tomato with a grown-up.' },
+        { id: 'food-parts', name: 'Make a picnic', skill: 'Parts of plants we eat', band: 'y1', ukCode: 'DfE-Y1-S-PlantParts', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look at a vegetable together. Ask which part of the plant it is.' },
         { id: 'living-or-not', name: 'Living or not living', skill: 'Living and not living', band: 'y1', ukCode: 'DfE-Y2-S-Living', aet: ['aet-flex', 'aet-learn'], homeTip: 'Sort a few things at home: a plant, a spoon, a pet, a toy. Which ones grow?' },
         { id: 'seeds-bulbs', name: 'Seeds and bulbs', skill: 'Plants from bulbs', band: 'y2', ukCode: 'DfE-Y2-S-PlantGrow', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look at an onion together. It is a bulb. Which end is the point?' },
         { id: 'plant-needs', name: 'What a plant needs', skill: 'What plants need', band: 'y2', ukCode: 'DfE-Y2-S-PlantNeeds', aet: ['aet-flex', 'aet-learn'], homeTip: 'Water a house plant together. Is it in the light?' },
@@ -1496,7 +1496,7 @@
         { id: 'mammals', name: 'Fur and milk', skill: 'Mammals', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look at a pet or a picture of one together. Ask what covers its body.' },
         { id: 'animal-parts', name: 'Five drawers', skill: 'Sorting animals into groups', band: 'y1', ukCode: 'DfE-Y1-S-AnimalParts', aet: ['aet-flex', 'aet-learn'], homeTip: 'Take two toy animals. Ask what is the same and what is different.' },
         { id: 'two-diets', name: 'Dinner time', skill: 'Herbivores and carnivores', band: 'y1', ukCode: 'DfE-Y1-S-Diets', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look at animals in a field or a book. Ask what they are eating.' },
-        { id: 'mixed-diet', name: 'Eating both', skill: 'Omnivores', band: 'y1', ukCode: 'DfE-Y1-S-Diets', aet: ['aet-flex', 'aet-learn'], homeTip: 'Watch a bird in the garden. Does it eat worms, berries or seeds?' },
+        { id: 'mixed-diet', name: 'Who ate it?', skill: 'Omnivores', band: 'y1', ukCode: 'DfE-Y1-S-Diets', aet: ['aet-flex', 'aet-learn'], homeTip: 'Put out food for the birds. Watch who comes.' },
         { id: 'animal-needs', name: 'What animals need', skill: 'What animals need to live', band: 'y2', ukCode: 'DfE-Y2-S-Needs', aet: ['aet-comm', 'aet-learn'], homeTip: 'Put out a dish of water for the birds together.' },
         { id: 'babies-grow', name: 'Babies grow up', skill: 'Young animals and adults', band: 'y2', ukCode: 'DfE-Y2-S-Grow', aet: ['aet-learn', 'aet-comm'], homeTip: 'Look at a photo of a young animal and its mother. The eggs we eat have no chick inside.' },
         { id: 'right-food', name: 'The right food', skill: 'What animals eat, and how much', band: 'y3', ukCode: 'DfE-Y3-S-Nutrition', aet: ['aet-learn', 'aet-comm'], homeTip: 'Measure out food for a pet, or put seeds out for the birds. Just talk about food here: nobody has to taste anything.' },
@@ -3383,7 +3383,7 @@
   }
 
   var api = {
-    version: 79,
+    version: 80,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

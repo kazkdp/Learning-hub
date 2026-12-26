@@ -6,7 +6,7 @@ For the next Claude thread. Written 26 Dec 2026.
 
 - The app is being rebuilt from Reception up, then Years 1 to 4 again. The old lessons were crowded, looked less like paper than Living Earth, and gave him things to do that taught nothing.
 - **Live:** all six Reception lessons, and Year 1 lessons 1 to 12. Everything after that is still an old lesson, and stays live until its new one is ready. No new old-style lessons, and no Years 5 and 6 yet.
-- **Written, waiting for Kas’s yes:** the scripts for lessons 13 and 14 (Make a picnic, Who ate it?), in `SCRIPT-YEAR-1.md`.
+- **Agreed by Kas on 26 Dec, ChatGPT builds them next:** lessons 13 and 14 (Make a picnic, Who ate it?), in `SCRIPT-YEAR-1.md`, on the branch `living-things-year-1-lessons-13-14`.
 - After lesson 14, Year 1 is finished. “Living or not living” (`living-or-not`) then comes out of Year 1, because Year 2 teaches it. Then the Year 2 plan comes next, made the same way.
 
 - **Better movement (26 Dec):** Kas found the animals flat (folded paintings, turning round) and too much brushing and hiding. Every lesson from Reception to Year 1 lesson 12 was changed and is live. `FIX-MOVEMENT.md` lists what changed; the rules for new lessons are in `HOW-TO-BUILD-A-LESSON.md`, section 1b, with the heron in `example-animal/`.
