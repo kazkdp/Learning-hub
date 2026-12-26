@@ -1,4 +1,4 @@
-/* My Body – chapter: my heart and blood (ch-heart.js). 10 stages, Year 6 to KS3.
+/* My Body – chapter: my heart and blood (ch-heart.js). 11 stages, Year 6 to KS3.
    Year 6 (National Curriculum, Animals including humans): "identify and name the main parts of the human
    circulatory system, and describe the functions of the heart, blood vessels and blood" and "describe the ways in
    which nutrients and water are transported within animals, including humans".
@@ -25,6 +25,8 @@
   const BLOOD_PARTS = ['redBloodCell', 'whiteBloodCell', 'platelet', 'plasma'];
   const ROUND = ['heart', 'arteries', 'bodyBox', 'veins', 'heart'];              // one loop (Year 6)
   const follow = (n) => ({ k: 'follow', path: ROUND, thing: 'blood', n, views: BL, ask: 'Where does my blood go next? Tap each part.', hint: 'Follow the arrows.' });
+  // from my plate to my toe, in order (Year 6)
+  const trip = (n, clue) => ({ k: 'order', path: ['mouth', 'stomach', 'smallIntestine', 'blood', 'muscle'], n, views: ['order' + n], pics: (window.BodyBlood || {}).PLACE, build: true, ask: 'Where does food go? Tap the first place.', askFirst: 'I chew it first.', askHint: clue });
   const TWO_LOOPS = ['rightSide', 'lungs', 'leftSide', 'bodyBox'];               // the double loop (KS3)
 
   const STAGES = [
@@ -43,12 +45,15 @@
         { note: '3 names on the picture', mix: [{ k: 'label', pool: ['heart', 'arteries', 'veins'], n: 3, views: BL }, { k: 'choose', bank: 'colours', n: 3 }] },
       ] },
     { id: 'carries', name: 'What my blood carries', short: 'Blood carries', band: 'y6', skill: 'What the heart, blood vessels and blood do',
-      line: 'My blood carries oxygen, food and water to every part of me. Oxygen comes from my lungs, food from my small intestine.',
+      line: 'My blood carries oxygen, tiny bits of food and water to every part of me. Oxygen gets in at my lungs. Food and water get in at my small intestine.',
       steps: [
-        { note: 'Where it picks things up', mix: [{ k: 'press', bank: 'pickUp', n: 2 }] },
-        { note: 'What goes in the blood? 3 pieces', mix: [{ k: 'sort', bank: 'carries', n: 3 }, { k: 'press', bank: 'pickUp', n: 3 }] },
-        { note: 'Sort 4; why', mix: [{ k: 'sort', bank: 'carries', n: 4 }, { k: 'choose', bank: 'carries', n: 3 }] },
-      ] },
+        { note: 'Where things get in', mix: [{ k: 'tap', goes: [
+          { id: 'lungs', view: 'bloodMap', with: ['stomach'], ask: 'Where does oxygen get into my blood?', clue: 'It comes from the air I breathe.', do: 'oxIn', then: 'Oxygen gets in at my lungs.' },
+          { id: 'smallIntestine', view: 'bloodMap', with: ['lungs'], ask: 'Where do tiny bits of food get in?', clue: 'It comes after my stomach.', do: 'foodIn', then: 'Food gets in at my small intestine.' }] }] },
+        { note: 'Can it travel in my blood? Sort 4; what pushes it', mix: [{ k: 'sort', bank: 'travel', n: 4 }, { k: 'tap', goes: [{ id: 'heart', view: 'bloodMap', with: ['lungs', 'stomach'], ask: 'What pushes the blood round?', clue: 'It beats.', do: 'pulse', then: 'My heart pushes it.' }] }] },
+        { note: 'Sort 6; my legs run', mix: [{ k: 'sort', bank: 'travel6', n: 6 }, { k: 'choose', bank: 'legsRun' }] },
+      ],
+      another: [{ k: 'choose', bank: 'swim' }] },
     { id: 'journey', name: 'Round and round', short: 'Round', band: 'y6', skill: 'The blood\u2019s journey', fluent: true,
       line: 'My heart pumps blood into my arteries. They take it round my body. My veins bring it back to my heart. Round and round!',
       steps: [
@@ -69,6 +74,23 @@
         { note: '1 real one that does not fit', mix: [{ k: 'gap', bank: 'two', level: 'far', extra: 1 }] },
         { note: '2 real ones that do not fit', mix: [{ k: 'gap', bank: 'two', level: 'far', extra: 2 }] },
       ] },
+    { id: 'platetotoe', name: 'From my plate to my toe', short: 'Plate to toe', band: 'y6', skill: 'How food and water travel in my body',
+      line: 'I chew my food. It goes to my stomach, then my small intestine. The goodness goes into my blood. My heart pushes it to my muscles.',
+      steps: [
+        { note: 'What comes next?', mix: [{ k: 'tap', goes: [
+          { id: 'smallIntestine', view: 'soupMap', with: ['mouth'], ask: 'The food is soup now. Where next?', clue: 'It comes after the stomach.', do: 'soupOn', then: 'Next is my small intestine.' },
+          { id: 'heart', view: 'goldMap', with: ['stomach'], ask: 'The goodness is in my blood. What pushes it round?', clue: 'It beats.', do: 'beatIt', then: 'My heart pushes it round.' }] }] },
+        { note: '4 in order; where water gets in', mix: [trip(4, 'I chew it first.'), { k: 'tap', goes: [{ id: 'smallIntestine', view: 'plateMap', with: ['lungs', 'mouth'], ask: 'I drink water. Where does it get into my blood?', clue: 'It goes down the same way as food.', do: 'foodIn', then: 'It gets in at my intestines.' }] }] },
+        { note: '5 in order; what can\u2019t be used', mix: [trip(5, 'The muscle uses it last.'), { k: 'choose', bank: 'cantUse' }] },
+      ],
+      // another day: a pea goes to a finger, and a glass of water to an arm
+      another: [{ k: 'tap', goes: [
+        { id: 'smallIntestine', view: 'soupMap', with: ['mouth'], ask: 'I ate one pea. It is soup in my stomach. What comes next?', clue: 'It comes after the stomach.', do: 'soupOn', then: 'Next is my small intestine.' },
+        { id: 'heart', view: 'goldMap', with: ['lungs'], ask: 'The pea\u2019s goodness is in my blood. What pushes it to my finger?', clue: 'It beats.', do: 'armIt', then: 'My heart pushes it to my finger.' }] },
+      { k: 'tap', goes: [
+        { id: 'stomach', view: 'plateMap', with: ['lungs'], ask: 'I drink a glass of water. It leaves my mouth. What comes next?', clue: 'It goes down the same way as food.', then: 'Water goes to my stomach.' },
+        { id: 'smallIntestine', view: 'plateMap', with: ['lungs'], ask: 'The water leaves my stomach. What comes next?', clue: 'It comes after the stomach.', do: 'foodIn', then: 'It gets into my blood here.' },
+        { id: 'heart', view: 'bloodMap', with: ['stomach'], ask: 'The water is in my blood. What pushes it to my arm?', clue: 'It beats.', do: 'armIt', then: 'My heart pushes it to my arm.' }] }] },
     // ---------- KS3 ----------
     { id: 'blood', name: 'What blood is made of', short: 'Blood', band: 'y7', skill: 'Blood cells', noJump: true, fluent: true,
       line: 'Under a microscope, blood has red blood cells, white blood cells and tiny platelets, floating in a yellow liquid called plasma. Red blood cells carry oxygen. White blood cells fight germs. Platelets help a cut to stop bleeding. Plasma carries the cells, food and water.',
@@ -107,9 +129,12 @@
     allTime: O('Yes. It pumps all the time.'), restsNight: O('No. It stops at night.'),
     muscle: { word: 'muscle', prop: 'muscle-strong' }, bone: { word: 'bone', prop: 'bone-adult' }, skin: { word: 'skin', prop: 'hand-young' },
     red: { word: 'red', prop: 'blood-drop' }, blue: { word: 'blue', prop: 'drop-blue' }, green: { word: 'green', prop: 'drop-green' },
-    oxygen: { word: 'oxygen', prop: 'oxygen' }, 'food-bit': { word: 'tiny bits of food', prop: 'food-bit' },
+    oxygenFood: { word: 'oxygen and tiny bits of food', prop: 'oxygen-food' }, chewedLumps: { word: 'chewed lumps of bread', prop: 'bread-bits' },
+    inLungs: { word: 'lungs', prop: 'lungs-big' }, inStomach: { word: 'stomach', prop: 'stomach' }, theBlood: { word: 'blood', prop: 'blood-drop' }, theBones: { word: 'bones', prop: 'bones-all' },
+    outToilet: { word: 'out, when I go to the toilet', prop: 'toilet' }, toToe: { word: 'to my toe', prop: 'foot-card' },
+    // the places food goes, in order
+    mouth: O('mouth'), stomach: O('stomach'), smallIntestine: O('small intestine'), blood: O('blood'),
     awayHeart: O('away from my heart'), toHeart: O('back to my heart'),
-    reason: O('to take oxygen and food to every part'), cool: O('to keep my skin clean'), pushAir: O('to push air out of my lungs'),
     beat: O('the beat of my heart'), breath: O('the air in my lungs'), rumble: O('my tummy rumbling'),
     needOxygen: O('My muscles need more oxygen.'), bonesLonger: O('My bones are getting longer.'),
     perMinute: O('beats in one minute'), stepsMinute: O('steps in one minute'),
@@ -117,19 +142,20 @@
   };
   // Tap the part, and what comes out of it is named (the same help as any other tap).
   const PRESS = {
-    pickUp: [
-      { view: 'bloodFig', a: 'lungs', from: ['lungs', 'smallIntestine', 'head'], ask: 'Where does my blood pick up oxygen? Tap it.', tip: 'Oxygen is in the air I breathe.', then: 'My blood picks up oxygen in my lungs.' },
-      { view: 'bloodFig', a: 'smallIntestine', from: ['smallIntestine', 'lungs', 'head'], ask: 'Where does my blood pick up tiny bits of food? Tap it.', tip: 'Think where my food goes, after my stomach.', then: 'My blood picks up food in my small intestine.' },
-    ],
     feel: [
       { view: 'front', a: 'wrist', from: ['wrist', 'shoulder', 'tummy', 'shin'], ask: 'Where can I feel my pulse? Tap it.', tip: 'Look where my hand joins my arm.', then: 'I can feel my pulse in my wrist.' },
       { view: 'front', a: 'neck', from: ['neck', 'shoulder', 'tummy', 'shin'], ask: 'Where can I feel my pulse, near my head? Tap it.', tip: 'Look just under my head.', then: 'I can feel my pulse in my neck.' },
     ],
   };
+  const SMALL = 'Is it small enough for the tubes?';
   const SORTS = {
-    carries: { ask: 'What goes round in my blood? Drag each one.', groups: [
-      { id: 'in', word: 'in my blood', of: ['oxygen', 'food-bit', 'water-drop'], tip: 'My blood carries this to every part of me.' },
-      { id: 'out', word: 'not in my blood', of: ['shoe', 'spoon', 'ball'], tip: 'This can\u2019t go in my blood.' },
+    travel: { ask: 'Can this travel in my blood? Drag each one.', groups: [
+      { id: 'in', word: 'yes', of: ['oxygen', 'water-drop'], tip: SMALL },
+      { id: 'out', word: 'no', of: ['bread-bite', 'bread-bits'], tip: SMALL },
+    ] },
+    travel6: { ask: 'Can this travel in my blood? Drag each one.', groups: [
+      { id: 'in', word: 'yes', of: ['oxygen', 'water-drop', 'tiny-food'], tip: SMALL },
+      { id: 'out', word: 'no', of: ['bread-bite', 'bread-bits', 'pea'], tip: SMALL },
     ] },
   };
   const CAUSE = {
@@ -159,11 +185,12 @@
       { q: 'Arteries carry blood\u2026', view: 'bloodLoop', glow: ['arteries'], a: 'awayHeart', opts: ['awayHeart', 'toHeart'], tip: 'Look at the arrows on the red tube.', after: 'Arteries carry blood away from my heart.' },
       { q: 'Veins carry blood\u2026', view: 'bloodLoop', glow: ['veins'], a: 'toHeart', opts: ['toHeart', 'awayHeart'], tip: 'Look at the arrows on the blue tube.', after: 'Veins carry blood back to my heart.' },
     ],
-    carries: [
-      { q: 'Why does my heart pump blood round my body?', view: 'bloodFig', a: 'reason', opts: ['reason', 'cool', 'pushAir'], tip: 'Think of what my blood carries.', after: 'Every part of me needs oxygen and food.' },
-      { q: 'What does my blood get from my lungs?', view: 'bloodFig', glow: ['lungs'], a: 'oxygen', opts: ['oxygen', 'food-bit'], tip: 'My lungs are full of air.', after: 'My blood gets oxygen from my lungs.' },
-      { q: 'What does my blood get from my small intestine?', view: 'bloodFig', glow: ['smallIntestine'], a: 'food-bit', opts: ['food-bit', 'oxygen'], tip: 'My small intestine is full of my dinner.', after: 'My blood gets food from my small intestine.' },
+    legsRun: [{ q: 'My legs run. What do they need more of?', say: ['My legs run.', 'What do they need more of?'], prop: 'running', a: 'oxygenFood', opts: ['oxygenFood', 'chewedLumps'], tip: 'What does the blood bring them?', after: 'My legs need oxygen and tiny bits of food.' }],
+    swim: [
+      { q: 'The child swims. Where does the oxygen get in?', say: ['The child swims.', 'Where does the oxygen get in?'], prop: 'swimming', a: 'inLungs', opts: ['inLungs', 'inStomach'], tip: 'It comes from the air we breathe.', after: 'Oxygen gets in at the lungs.' },
+      { q: 'The child swims. What brings oxygen to the arms?', say: ['The child swims.', 'What brings oxygen to the arms?'], prop: 'swimming', a: 'theBlood', opts: ['theBlood', 'theBones'], tip: 'It goes round in tubes.', after: 'Blood brings it to the arms.' },
     ],
+    cantUse: [{ q: 'Some food can\u2019t be used. Where does it go?', say: ['Some food can\u2019t be used.', 'Where does it go?'], view: 'plateMap', a: 'outToilet', opts: ['outToilet', 'toToe'], tip: 'It never gets into the blood.', after: 'It goes out when I go to the toilet.' }],
     pulse: [
       { q: 'What is my pulse?', prop: 'heart', a: 'beat', opts: ['beat', 'breath', 'rumble'], tip: 'I can feel it in my wrist.', after: 'My pulse is the beat of my heart.' },
       { q: 'Why does my heart beat faster when I run?', prop: 'running', a: 'needOxygen', opts: ['needOxygen', 'bonesLonger'], tip: 'My muscles are working hard.', after: 'My muscles need more oxygen.' },

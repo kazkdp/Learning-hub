@@ -529,11 +529,11 @@
     return b.say ? say(b.say) : wait(200);
   }
   /* ---------- the line of life: six stops, from a baby to an older adult; the person above it changes as the handle slides ----------
-     lifeLine(host, { ids, start, names, stop }) is used here and by the "slide" puzzle (games.js). stop(id, from) is called
+     lifeLine(host, { ids, start, names, pics, stop }) is used here and by the "slide" puzzle (games.js). stop(id, from) is called
      when he lets go. It returns { go(id, ms), at(), knob, stopEl(id), open, off }. */
   function lifeLine(host, o) {
     const ids = o.ids, n = ids.length, L0 = 9, LW = 81, pct = (k) => L0 + LW * k / (n - 1);   // room for a whole person at each end
-    host.innerHTML = '<div class="life' + (o.names ? ' with-names' : '') + '"><div class="life-people">' + ids.map((id) => '<span data-who="' + id + '" style="left:' + pct(ids.indexOf(id)) + '%;height:' + Math.round((TALLNESS[id] || 0.5) / 0.62 * 100) + '%">' + picture(id) + '</span>').join('') +
+    host.innerHTML = '<div class="life' + (o.names ? ' with-names' : '') + '"><div class="life-people">' + ids.map((id) => '<span data-who="' + id + '" style="left:' + pct(ids.indexOf(id)) + '%;height:' + Math.round((TALLNESS[id] || 0.5) / 0.62 * 100) + '%">' + picture((o.pics || {})[id] || id) + '</span>').join('') +
       '</div><div class="life-track">' + ids.map((id, k) => '<i data-stop="' + id + '" style="left:' + pct(k) + '%"></i>').join('') + '<b class="life-knob"></b></div><div class="life-name"></div></div>';
     const track = host.querySelector('.life-track'), knob = host.querySelector('.life-knob'), name = host.querySelector('.life-name');
     let k = ids.indexOf(o.start), x = k, from = k, held = null;

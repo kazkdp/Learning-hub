@@ -103,6 +103,9 @@
   const R = window.BodyRoute, CHAPTERS = window.BodyChapters || {};
   // The route on the saved record (kit/route.js). A chapter a grown-up has hidden or retired (Parent Report) is left out.
   const route = R.live(CHAPTERS), settings = route.settings, program = route.program, saveProgram = route.save, isShown = route.shown;
+  // One lesson a grown-up can leave out: medicines, smoke, vapes and alcohol. It is the last in its chapter, so no other lesson moves.
+  const LEAVE = 'medicines', leftOut = () => (program().leaveOut || []).includes(LEAVE);
+  if (leftOut() && CHAPTERS.care) { const L = CHAPTERS.care.STAGES; if (L[L.length - 1].id === LEAVE) L.pop(); }
   const shows = {};   // front page: how many times each layer's scenes have been watched on this visit
   if (!CH) { home(); return; }
 
@@ -1734,6 +1737,17 @@
       if (t.year != null) topic(t.title + ' (' + Route.yearName(t.year) + ', ' + t.stage + ' of ' + t.of + ' done)', t.chosen, () => route.choose(t.ch));
       else topic(t.title + ' (all done: practise again)', false, () => { location.href = '?ch=' + encodeURIComponent(t.ch); });
     });
+    const keep = $('gpLeave'), choice = (words, out) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'gp-btn' + (out === leftOut() ? ' active' : '');
+      b.setAttribute('aria-pressed', String(out === leftOut()));
+      b.textContent = words;
+      b.onclick = () => { if (out !== leftOut()) { saveProgram({ leaveOut: out ? [LEAVE] : [] }); location.reload(); } };
+      keep.appendChild(b);
+    };
+    keep.innerHTML = '';
+    choice('Teach it', false); choice('Leave it out', true);
     const show = (on) => { dock.classList.toggle('open', on); open.setAttribute('aria-expanded', String(on)); };
     open.onclick = (e) => { e.stopPropagation(); show(!dock.classList.contains('open')); };
     document.onclick = (e) => { if (document.contains(e.target) && !dock.contains(e.target)) show(false); };

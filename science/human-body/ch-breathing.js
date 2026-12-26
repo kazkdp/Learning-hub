@@ -36,10 +36,11 @@
       ],
       another: [{ k: 'tap', goes: [['blowBubble', 'I blow a bubble.'], ['blowBalloon', 'I blow up a balloon.']].map(([view, says]) => ({ id: 'lungs', view, with: ['ear'], ask: says + ' Where did the air come from?', clue: 'It was inside my chest.', do: 'blow', then: 'The air came from my lungs.' })) }] },
     { id: 'airway', name: 'Where the air goes', short: 'The airway', band: 'y6', skill: 'The air\u2019s journey',
-      line: 'Air goes in through my nose. It goes down my windpipe, a tube in my neck. Then it goes into my lungs.',
+      line: 'Air goes in through my nose. It goes down my windpipe, a tube in my neck. Then it goes into my lungs. Oxygen goes from my lungs into my blood.',
       steps: [
         { note: 'Move the air: 2 glow', mix: [{ k: 'follow', path: AIR, thing: 'air', n: 2, views: OC, others: ['heart'], small: 0.7 }] },
         { note: 'Move the air; 3 names', mix: [{ k: 'follow', path: AIR, thing: 'air', n: 0, views: OC, others: ['heart'], small: 0.7 }, { k: 'label', pool: AIR, n: 3, views: OC }] },
+        { note: 'Where the oxygen goes next', mix: [{ k: 'choose', bank: 'oxygenNext' }, { k: 'follow', path: AIR, thing: 'air', n: 0, views: OC, others: ['heart'], small: 0.7 }] },
       ] },
     // ---------- KS3 ----------
     { id: 'label', name: 'The parts for breathing', short: 'Labels', band: 'y7', skill: 'The gas exchange system', noJump: true, fluent: true,
@@ -85,6 +86,7 @@
 
   const O = (word, pic) => ({ word, pic });
   const OPTS = {
+    theBlood: { word: 'blood', prop: 'blood-drop' }, theStomach: { word: 'stomach', prop: 'stomach' }, theEar: { word: 'ear', crop: 'ear' },
     lungsGrow: { word: 'get bigger', prop: 'lungs-big' }, lungsShrink: { word: 'get smaller', prop: 'lungs-small' }, airOut: { word: 'out', prop: 'air-out' }, airIn: { word: 'in', prop: 'air-in' },
     allTime: { word: 'all the time', prop: 'all-day' }, onlyRun: { word: 'only when I run', prop: 'running' },
     // (the paper pictures are the scenes' own props: theatre.js)
@@ -108,6 +110,7 @@
     highToLow: O('from high pressure to low pressure'), lowToHigh: O('from low pressure to high pressure'),
   };
   const BANKS = {
+    oxygenNext: [{ q: 'Air is in my lungs. Where does the oxygen go next?', say: ['Air is in my lungs.', 'Where does the oxygen go next?'], view: 'openChest', glow: ['lungs'], a: 'theBlood', opts: ['theBlood', 'theStomach', 'theEar'], tip: 'It has to travel to all of me.', after: 'Oxygen goes into my blood.' }],
     // Year 2 (breath.js moves the pictures)
     air: [
       { q: 'Air is going in. What do my lungs do?', say: ['Air is going in.', 'What do my lungs do?'], view: 'breatheNow', a: 'lungsGrow', opts: ['lungsGrow', 'lungsShrink'], tip: 'Think of a balloon filling up.', after: 'My lungs get bigger.', do: 'breathIn' },

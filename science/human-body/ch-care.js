@@ -1,5 +1,6 @@
 /* My Body – chapter: keeping my body well (ch-care.js). Reception: clean hands, food and water. Year 2: what I need, food's
-   jobs, moving, germs, sleep (pictures: well.js). Year 3: the Sun (light.js) and enough of each food (plate.js). More comes in Year 6.
+   jobs, moving, germs, sleep (pictures: well.js). Year 3: the Sun (light.js) and enough of each food (plate.js). Year 6: weeks of moving, food and sleep over
+   time, medicines and things that harm (weeks.js). A grown-up can leave the last one out (game.js, the Grown-ups corner), so it stays the last.
    The basics only (Kas, 25 Dec 2026): Self-care and Food will be their own apps. No food is ever good, bad or healthy here, and one good
    wash is enough. Stage ids never change (kit/curriculum.js "science/human-body/care.html"). The hands are wash.js, the person person.js;
    a right answer makes the thing happen in the picture (do). */
@@ -187,7 +188,54 @@
         { note: 'Fill all three jars from 6 foods', mix: [{ k: 'plate', ...PLATE }] },
       ],
       another: [{ k: 'choose', bank: 'lunch' }] },
+    // ---------- Year 6 ----------
+    { id: 'weeks', name: 'Weeks of moving', short: 'Weeks', band: 'y6', skill: 'What exercise does over time', after: ['heart/platetotoe'],
+      line: 'Weeks of moving make my muscles and my heart stronger. If I don\u2019t use a muscle, it gets weaker. It can get strong again.',
+      steps: [
+        { note: 'The arm in the cast; my heart', mix: [{ k: 'choose', bank: 'weeksOne' }] },
+        { note: 'The stairs; one run', mix: [{ k: 'choose', bank: 'weeksTwo' }] },
+        { note: 'Strong again; two hearts at rest', mix: [{ k: 'choose', bank: 'weeksThree' }] },
+      ],
+      another: [{ k: 'choose', bank: 'wheelsDay' }] },
+    { id: 'habits', name: 'Food and sleep over time', short: 'Most days', band: 'y6', skill: 'What food and sleep do over time', after: ['heart/platetotoe'],
+      line: 'What I do most days adds up. One different day is fine. Sleep, moving and different foods help my body.',
+      steps: [
+        { note: 'A week of short sleep; one party', mix: [{ k: 'choose', bank: 'habitsOne' }] },
+        { note: 'My teeth; thinking at school', mix: [{ k: 'choose', bank: 'habitsTwo' }] },
+        { note: 'Which week helps most?', mix: [{ k: 'choose', bank: 'habitsThree' }] },
+      ],
+      another: [{ k: 'choose', bank: 'teenDay' }] },
+    { id: 'medicines', name: 'Medicines and things that harm', short: 'Medicines', band: 'y6', skill: 'What drugs do to the body', after: ['heart/platetotoe'],
+      line: 'Medicine helps when a grown-up I trust gives it to me. Smoke, vapes and alcohol can harm my body. I tell a grown-up.',
+      steps: [
+        { note: 'A tablet; who gives me medicine', mix: [{ k: 'choose', bank: 'medOne' }] },
+        { note: 'Smoke, a vape, alcohol', mix: [{ k: 'choose', bank: 'medTwo' }] },
+        { note: 'It looks like sweets; medicine can help', mix: [{ k: 'choose', bank: 'medThree' }] },
+      ],
+      another: [{ k: 'choose', bank: 'medDay' }] },
   ];
+  // ---------- Year 6 (the pictures are weeks.js) ----------
+  const TELL = 'leaveTell', BEAT = 'A strong heart needs fewer beats.', USE = 'Muscles get stronger when I use them.', NOTMINE = 'It is not mine. Tell a grown-up.';
+  Object.assign(BANKS, {
+    weeksOne: [which('Which arm was in the cast?', 'arm-thin', 'arm-thick', ['this arm', 'this arm'], 'It wasn\u2019t used for weeks.', 'This arm got thinner in the cast.'), ask('What makes my heart stronger?', 'mostDays', ['sitStill'], USE, 'Moving most days makes my heart stronger.', { prop: 'heart' })],
+    weeksTwo: [ask('Who climbs the stairs without puffing?', 'weeksMove', ['weeksSit'], 'Whose heart is stronger?', '8 weeks of moving made my heart stronger.', { view: 'stairsRoom', do: 'goUp' }), ask('I ran once. Are my muscles bigger today?', 'no', ['yes'], 'It takes weeks.', 'No. It takes weeks of moving.', { prop: 'running' })],
+    weeksThree: [ask('My arm got weaker. Can it get strong again?', 'yesUse', ['no'], 'Watch the weeks after the cast.', 'Yes. I use it, and it gets strong again.', { view: 'castWeak', do: 'growsBack' }), ask('I am resting. Which heart has had weeks of moving?', 'slowBeat', ['fastBeat'], BEAT, 'The slower, stronger beat. ' + BEAT, { view: 'twoHearts' })],
+    wheelsDay: [ask('The child pushes the wheels every day. Which muscles get stronger?', 'arms', ['legs'], 'Which ones do the work?', 'The arm muscles get stronger.', { prop: 'wheelchair-basketball' })],
+    habitsOne: [ask('I slept too little for a week. How do I feel?', 'tired', ['energy'], 'My body wanted more rest.', 'I feel tired. It is hard to think.', { view: 'nightsShort' }), ask('I had cake at a party. Did it harm me?', 'no', ['yes'], 'It was only one day.', 'No. One party is fine!', { prop: 'cake' })],
+    habitsTwo: [ask('My teeth got holes. What happened most days?', 'sweetDrinks', ['justWater'], 'What leaves sugar on teeth?', 'Sweet drinks leave sugar on my teeth.', { view: 'toothHole' }), ask('What helps me think well at school?', 'goodNight', ['lateNight'], 'Look at the two weeks.', 'A good night\u2019s sleep helps me think.', { prop: 'two-weeks' })],
+    habitsThree: [ask('Which week helps my body most?', 'week-all', ['week-sleep', 'week-food'], 'Look for all three.', 'Moving, sleep and different foods all help.', { look: 'find', names: { 'week-all': 'this week', 'week-sleep': 'this week', 'week-food': 'this week' } })],
+    teenDay: [ask('The teenager can\u2019t concentrate. What might help first?', 'moreSleep', ['louderDrum'], 'Look at the nights.', 'More sleep might help first.', { view: 'teenNights' })],
+    medOne: [ask('I found a tablet. What do I do?', 'tellGrown', ['tasteIt'], 'I don\u2019t know what it is.', 'I don\u2019t touch it. I tell a grown-up.', { view: 'medRoom', do: 'tellThem' }), ask('Who can give me medicine?', 'myGrown', ['aFriend'], 'It has to be the right one, and the right amount.', 'A grown-up who looks after me can.', { prop: 'medicine-bottle' })],
+    medTwo: [which('Which lung breathed smoke for years?', 'lung-smoky', 'lung-clean', ['this lung', 'this lung'], 'Smoke leaves dirt behind.', 'Smoke harms my lungs.'), ask('Someone at school offers me a vape. What do I do?', 'sayNo', ['tryIt', 'hideIt'], 'It can harm my lungs.', 'I say no, and I tell a grown-up.', { prop: 'vape' }), ask('Why is alcohol not for children?', 'harmsBody', ['tooCold'], 'Think of what it does inside me.', 'It harms a growing body.', { view: 'glassRoom', do: 'putBack' })],
+    medThree: [ask('The bottle looks like sweets. What do I do?', TELL, ['eatOne', 'shareThem'], 'It might be medicine.', 'I leave it, and I tell a grown-up.', { prop: 'sweet-bottle' }), ask('The doctor gave me medicine. Can it help?', 'yesGrown', ['no'], 'The right amount helps.', 'Yes. A grown-up gives me the right amount.', { prop: 'medicine-bottle' })],
+    medDay: [ask('Gran\u2019s tablets are on the table. What do I do?', 'leaveTell', ['tasteOne'], NOTMINE, 'I leave them, and I tell a grown-up.', { prop: 'gran-table' }), ask('A drink smells strange at a party. What do I do?', 'leaveTell', ['tryIt'], NOTMINE, 'I leave it, and I tell a grown-up.', { prop: 'strange-drink' })],
+  });
+  Object.assign(OPTS, {
+    mostDays: P('moving most days', 'dancing'), sitStill: P('sitting still every day', 'sitting-day'), weeksMove: P('8 weeks of moving', 'cycling'), weeksSit: P('8 weeks of sitting', 'sitting-day'), yesUse: P('Yes, if I use it'), slowBeat: P('slower, stronger beat', 'heart-slow'), fastBeat: P('faster beat', 'heart-fast'),
+    sweetDrinks: P('sweet drinks', 'cola'), justWater: P('water', 'glass-water'), goodNight: P('a good night\u2019s sleep', 'night-long'), lateNight: P('a late night', 'night-short'), moreSleep: P('more sleep', 'bed'), louderDrum: P('a louder drum', 'drum'),
+    tellGrown: P('tell a grown-up', 'tell-adult'), tasteIt: P('taste it', 'mouth-child'), myGrown: P('a grown-up who looks after me', 'tell-adult'), aFriend: P('a friend at school', 'school-friend'), sayNo: P('say no and tell a grown-up', 'tell-adult'), tryIt: P('try it', 'mouth-child'), hideIt: P('hide it', 'under-book'),
+    harmsBody: P('It harms a growing body', 'person-child'), tooCold: P('It is too cold', 'too-cold'), leaveTell: P('leave it and tell a grown-up', 'tell-adult'), eatOne: P('eat one', 'mouth-child'), shareThem: P('share them', 'school-friend'), tasteOne: P('taste one', 'mouth-child'), yesGrown: P('Yes, if a grown-up gives it to me'),
+  });
   window.BodyChapters = window.BodyChapters || {};
   window.BodyChapters.care = {
     id: 'care', title: 'Keeping my body well', short: 'Keeping well', emoji: '🧼', STAGES, BANKS, OPTS, SORTS,

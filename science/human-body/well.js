@@ -60,9 +60,10 @@
   const GIVE = {
     energy: async (P) => { P.base = Object.assign({}, P.base, { energy: 1 }); return await P.to({ energy: 1 }, 1300) && await P.play('run') && (P.base = {}, true); },
     mend: async (P) => { P.base = { lens: 1 }; return await P.to({ graze: 0 }, 2400) && wait(900).then(() => { P.base = {}; return true; }); },
+    party: async (P) => (P.base = {}, await P.play('nod')) && wait(500).then(() => true),   // one party: nothing changes
     well: async (P) => await P.to({ lights: 1 }, 1500) && wait(1300).then(() => true),
   };
-  const FOOD = { bread: 50, egg: 40, orange: 40, sandwich: 50 };
+  const FOOD = { bread: 50, egg: 40, orange: 40, sandwich: 50, cake: 40 };
   const feedAt = (P, f) => { const m = P.point('mouth', {}), z = P.size; return [P.reach('handR', [m[0] + 100 * z, m[1] + 200 * z]), P.reach('handR', [m[0] + 28 * z, m[1] + FOOD[f] * z])]; };
   const eaten = async (P, f, up) => { await P.to(up, 140); await P.to({ nod: 1 }, 180); await P.to({ nod: 0, [f + 'Bite']: 0.45 }, 200); await P.to({ nod: 1 }, 180); await P.to({ nod: 0, [f]: 0 }, 260); return P.to({ armR: P.base.armR || 0, elbowR: P.base.elbowR || 0 }, 500); };
   PULLS.feed = (P, b) => { const f = b.food, [low, up] = feedAt(P, f);

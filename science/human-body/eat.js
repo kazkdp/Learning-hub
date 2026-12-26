@@ -231,6 +231,7 @@
     }, { point: () => GUM(0), PULLS: { daysOn: days(0, 1, 0), daysBack: days(1, 0.5, 0), brushGum: along, daysCare: days(0.5, 1, 1) } });
   });
   A.addView('toothDays', { box: [30, 0, 700, 670], hits: {}, anchors: {}, draw: () => ready(toothSvg({}, 1)) }); A.addWhere('toothDays', [251, 118], 26);
+  A.addView('toothHole', { box: [30, 0, 700, 670], hits: {}, anchors: {}, draw: () => ready(toothSvg({ days: 1 })) });
   const TV = [120, 0, 520, 520]; [['filmTooth', { film: 1 }], ['germTooth', { film: 1, germs: 1 }], ['cleanTooth', {}]].forEach(([n, set]) => { A.addView(n, { box: TV, hits: {}, anchors: {}, draw: () => lit(ready(toothSvg(set))) }); A.addWhere(n, [251, 118], 26); });
 
   /* ---------- a child's teeth at bedtime ---------- */

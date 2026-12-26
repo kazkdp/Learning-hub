@@ -123,6 +123,12 @@
   /* ---------- answer pictures ---------- */
   const P = A.props = A.props || {}, hw = 255, hh = tall('hand-young', hw);
   [['hand-one', 0], ['hand-two', 0.42], ['hand-three', 1]].forEach(([n, o]) => { P[n] = [hw, hh, pic('hand-young', 0, 0, hw) + '<g opacity="' + o + '">' + pic('hand-old', 0, 0, hw) + '</g>']; });
+  // two marks on a door, and one of them picked out; the marks for 6 and 8, and where 7 could go
+  const post = (L) => [190, 260, '<rect x="60" y="8" width="70" height="244" rx="8" fill="#FBF6EA" stroke="#D9CDB6" stroke-width="4"/>' + L.map(([y, on, t]) => '<path d="M' + (on ? 40 : 52) + ' ' + y + 'H' + (on ? 150 : 138) + '" stroke="' + (on ? '#C0762B' : '#6B5A44') + '" stroke-width="' + (on ? 12 : 6) + '" stroke-linecap="round"/>' + (t ? words(t, 168, y + 10, 30) : '')).join('')];
+  P['mark-low'] = post([[70, 0], [190, 1]]); P['mark-high'] = post([[70, 1], [190, 0]]); P['mark-between'] = post([[80, 0, '8'], [140, 1], [200, 0, '6']]); P['mark-above'] = post([[36, 1], [110, 0, '8'], [200, 0, '6']]);
+  P['eye-colour'] = [240, 160, '<g transform="translate(120 80)">' + glass(eyeArt(74), M.id('eyep'), 74) + '<circle r="76" fill="none" stroke="#7F9170" stroke-width="7"/></g>'];
+  P['my-height'] = [200, 260, (() => { const c = C['person-adult'], h = 240; return pic('person-adult', 20, 12, h * c.px[0] / c.px[1]); })() + '<path d="M168 14V250M152 14h32M152 250h32" stroke="#7A5C22" stroke-width="7" stroke-linecap="round"/>'];
+  P['older-walks'] = [280, 260, pic('person-older', 10, 8, 244 * C['person-older'].px[0] / C['person-older'].px[1]) + '<path d="M160 190h84M222 166l24 24-24 24" fill="none" stroke="#7C9A5C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>'];
   P['sitting-day'] = [300, 300, pic('resting', 20, 10, 260)];
   const eye2 = (x, c) => '<circle cx="' + x + '" cy="296" r="38" fill="#F6EFE0" stroke="#7F9170" stroke-width="6"/><path d="M' + (x - 28) + ' 296Q' + x + ' 270 ' + (x + 28) + ' 296Q' + x + ' 322 ' + (x - 28) + ' 296Z" fill="#fff" stroke="#8C6E55" stroke-width="3"/><circle cx="' + x + '" cy="296" r="12" fill="' + c + '"/><circle cx="' + x + '" cy="296" r="5" fill="#2a2420"/>';
   const print = (n, h, x) => '<rect x="' + (x - 104) + '" y="8" width="208" height="244" rx="6" fill="#FDFAF3" stroke="#DDD0B8" stroke-width="2"/><rect x="' + (x - 92) + '" y="20" width="184" height="212" rx="3" fill="#DDE3CF"/>' + pic(n, x - h * C[n].px[0] / C[n].px[1] / 2, 230 - h, h * C[n].px[0] / C[n].px[1]);

@@ -221,7 +221,8 @@
   // Things in the pictures and on the cards that are not parts of the body (flow-art.js).
   const THINGS = { 'blood-drop': 'blood', 'water-drop': 'water', oxygen: 'oxygen', 'food-bit': 'tiny bits of food', running: 'running', resting: 'resting', asleep: 'sleeping',
     'bones-longer': 'longer bones', 'teeth-adult': 'adult teeth', 'hand-old': 'wrinkled skin', 'muscle-weak': 'weaker muscles', 'lamp-on': 'bright light', 'lamp-off': 'dim light',
-    'glass-water': 'water', 'need-food': 'food', 'fish-food': 'fish', 'child-reading': 'reading', 'desk-lamp': 'lamp', 'the-sun': 'Sun' };
+    'glass-water': 'water', 'need-food': 'food', 'fish-food': 'fish', 'child-reading': 'reading', 'desk-lamp': 'lamp', 'the-sun': 'Sun',
+    'bread-bite': 'a whole bite of bread', 'bread-bits': 'a chewed lump', 'tiny-food': 'tiny bits of food', pea: 'a whole pea' };
   const word = id => (BY[id] && (BY[id].plural || BY[id].name)) || THINGS[id] || id;
   // "Which part churns the food…?" / "Which teeth tear food?"
   const jobQuestion = id => { const p = BY[id]; return 'Which ' + (p.teeth ? 'teeth' : (p.noun || 'part') + (p.many ? 's' : '')) + ' ' + p.job + '?'; };

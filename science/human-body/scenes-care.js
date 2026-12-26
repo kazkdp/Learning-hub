@@ -141,5 +141,68 @@
       { does: 'grow', say: 'Some beans, fish, eggs or meat.' },
       { does: 'milk', say: 'Some milk, cheese or yoghurt. They help me grow too.' },
     ], end: 'Now you tell me.' } } },
+
+    // ---------- Year 6 (the pictures are weeks.js) ----------
+    weeks: { beats: [
+      { enter: 'weeksRoom', say: 'One run doesn\u2019t change me much.' }, { say: 'Weeks of moving do.' }, { say: 'My heart is a muscle too.' },
+      { pull: 'weeksOn', tag: 'weeks', rest: false, ask: 'I move most days. Pull the 8 weeks.', then: 'My heart is stronger. It needs fewer beats.' },
+      { say: 'My muscles are stronger too.' },
+      { enter: 'castArms', say: 'This arm was hurt. The cast keeps it still.' },
+      { pull: 'sixWeeks', tag: 'weeks', rest: false, ask: 'Pull the 6 weeks.', then: 'I couldn\u2019t use it.' },
+      { pull: 'castOff', tag: 'pull', rest: false, ask: 'Take the cast off.', then: 'It got weaker, and thinner.' },
+    ], end: 'Now you tell me.', before: { 1: { beats: [
+      { enter: 'stairsRoom', say: 'I moved most days for 8 weeks.' },
+      { pull: 'climb', tag: 'climb', rest: false, ask: 'Send me up the stairs.', then: 'Easy! I am not puffed.' },
+      { say: 'One run is not enough. It takes weeks.' },
+    ], end: 'Now you tell me.' }, 2: { beats: [
+      { enter: 'castBack', say: 'My arm got weaker in the cast.' },
+      { pull: 'eightWeeks', tag: 'weeks', rest: false, ask: 'Now I use it. Pull the 8 weeks.', then: 'Now it is strong again.' },
+      { say: 'My heart got stronger too.' }, { say: 'At rest, a strong heart needs fewer beats.' },
+    ], end: 'Now you tell me.' } } },
+
+    habits: { beats: [
+      { enter: 'side' }, { stand: [0.4, 1], tall: [0.4, 0.9] }, { say: 'What I do most days adds up.' }, { say: 'One different day is fine.' },
+      { pull: 'feed', food: 'cake', gives: 'party', late: 1500, tag: 'eat', ask: 'I am at a party. Give me the cake.', then: 'One party is fine!' },
+      { enter: 'nights', say: 'This is a week of short sleep.' },
+      { pull: 'shortNights', tag: 'nights', rest: false, ask: 'Pull the 7 nights.', then: 'I am so tired. It is hard to think.' },
+      { does: 'again', say: 'Now a week of long sleep.' },
+      { pull: 'longNights', tag: 'nights', rest: false, ask: 'Pull the 7 nights.', then: 'I can think again.' },
+      { does: 'catchIt' }, { say: 'One bad night is fine. Resting helps too.' },
+    ], end: 'Now you tell me.', before: { 1: { beats: [
+      { enter: 'front' }, { close: 'toothDays', from: 'mouth', say: 'This is one of my teeth.' },
+      { prop: 'cola', off: [0, 0], at: [0.9, 0.3], tallAt: [0.86, 0.16], h: 190, say: 'I have sweet drinks all day, most days.' },
+      { pull: 'daysOn', tag: 'weeks', rest: false, ask: 'Pull the weeks along.', then: 'Oh! A hole. That is a lot of sugar for my teeth.' },
+    ], end: 'Now you tell me.' }, 2: { beats: [
+      { enter: 'jarDays', say: 'These jars show what food does for me.' },
+      { pull: 'daysOfFood', tag: 'days', rest: false, ask: 'Give me different foods. Pull the 7 days.', then: 'My body has what it needs.' },
+      { say: 'Moving, sleep and different foods all help me.' },
+    ], end: 'Now you tell me.' } } },
+
+    medicines: { beats: [
+      { enter: 'front' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
+      { prop: 'medicine-bottle', off: [0, 0], at: [0.7, 0.45], tallAt: [0.7, 0.4], h: 300, say: 'Medicine can help me get well.' }, { clear: 'all' },
+      { prop: 'tell-adult', off: [0, 0], at: [0.7, 0.45], tallAt: [0.7, 0.4], h: 380, say: 'A grown-up I trust gives it to me.' },
+      { say: 'Some children take medicine every day. That helps them.' }, { say: 'I only take it the way my grown-up showed me.' }, { clear: 'all' },
+      { enter: 'medRoom', say: 'Here is a tablet, on the floor.' },
+      { does: 'shake', say: 'I don\u2019t touch it.' },
+      { pull: 'toGrownup', tag: 'walk', rest: false, ask: 'Lead me to the grown-up.', then: 'I don\u2019t touch it. I tell a grown-up.' },
+      { say: 'The high cupboard keeps it safe.' },
+    ], end: 'Now you tell me.', before: { 1: { beats: [
+      { enter: 'lungYears', say: 'A drug changes how my body works.' }, { say: 'Medicines are drugs that help. Other drugs can harm.' },
+      { say: 'Here are two lungs.' },
+      { pull: 'yearsOn', tag: 'years', rest: false, ask: 'Pull the years along.', then: 'Smoke harms my lungs.' },
+      { say: 'Grown-ups can get help to stop.' },
+      { enter: 'glassRoom' }, { does: 'shake', say: 'This drink has alcohol in it.' },
+      { pull: 'glassAway', tag: 'move', rest: false, ask: 'Move the glass to the adults\u2019 shelf.', then: 'Alcohol is not for children.' },
+      { say: 'It harms a growing body.' },
+      { enter: 'front' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
+      { prop: 'vape', off: [0, 0], at: [0.7, 0.45], tallAt: [0.7, 0.4], h: 260, say: 'This is a vape. It can harm my lungs.' },
+      { say: 'I say no, and I tell a grown-up.' }, { clear: 'all' },
+    ], end: 'Now you tell me.' }, 2: { beats: [
+      { enter: 'front' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
+      { prop: 'medicine-bottle', off: [0, 0], at: [0.7, 0.45], tallAt: [0.7, 0.4], h: 300, say: 'Some medicine looks like sweets.' },
+      { say: 'If it is not mine, I leave it.' }, { say: 'I tell a grown-up.' },
+      { say: 'My own medicine helps me. The right amount helps.' }, { clear: 'all' },
+    ], end: 'Now you tell me.' } } },
   };
 })();

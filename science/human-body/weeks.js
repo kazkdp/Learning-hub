@@ -63,7 +63,7 @@
       const w = 5 * on01(a.up), h = Math.min(4, w * 0.86), hx = X0 + TREAD * h, hy = -RISE * h + 10 * Math.sin(Math.PI * (w % 1)), o = { x: hx, y: ST.y - 884 + hy, armR: -20 * Math.sin(w * Math.PI), armL: 20 * Math.sin(w * Math.PI), elbowR: 24, elbowL: 24, lean: 5 * Math.sin(Math.PI * on01(w / 5)) };
       ['R', 'L'].forEach((S) => { const [n, up] = step(S, w); Object.assign(o, legTo(S, foot[0] - hip[0] + TREAD * (n - h), foot[1] - hip[1] + high(n) - hy - up)); }); if (w >= 5 || w <= 0) { ['armR', 'armL', 'elbowR', 'elbowL', 'lean'].forEach((n) => { o[n] = 0; }); }
       who.set(o);
-    }, {}, { point: () => [X0 + 200, 900], PULLS: { climb: { from: 0, to: 1, goal: 0.85, at: (v) => [X0 + 230 + 3.9 * TREAD * v, ST.y - 520 - 3.9 * RISE * v], hang: [1.1, 0.5], set: (v) => ({ up: v }), after: async (P) => { keep(P, { up: 1 }); return P.to({ up: 1 }, 600); } } } });
+    }, { goUp: () => stay([[{ up: 1 }, 3200]]) }, { point: () => [X0 + 200, 900], PULLS: { climb: { from: 0, to: 1, goal: 0.85, at: (v) => [X0 + 230 + 3.9 * TREAD * v, ST.y - 520 - 3.9 * RISE * v], hang: [1.1, 0.5], set: (v) => ({ up: v }), after: async (P) => { keep(P, { up: 1 }); return P.to({ up: 1 }, 600); } } } });
     return K;
   }, true);
   A.addView('stairsRoom', { box: [80, 60, 1180, 1350], hits: {}, anchors: { head: [420, 520] }, draw: () => ready(wrap('stairs-room', {}, floor(120, ST.y - 4, 1100) + pic('stairs', ST.x, ST.y - SH, ST.w) + '<rect x="' + (ST.x + ST.w - 4) + '" y="' + (ST.y - SH + 4) + '" width="150" height="' + (SH - 4) + '" fill="#E7D3B2"/><rect x="' + (ST.x + ST.w - 40) + '" y="' + (ST.y - SH) + '" width="196" height="20" rx="4" fill="#EBD9BA"/><g data-m="who">' + BP.svg('side') + '</g>')) });
@@ -85,6 +85,8 @@
   const cast = (set) => ready(wrap('cast-arms', set, armPic(130, 20, 1) + m('arm', pic('side-arm', -AW / 2, 0, AW)) + m('cast', pic('arm-cast', -castW / 2, 0, castW)) + m('rowA', words('6 weeks in the cast', CX(3), CY - 26, 28) + cells(6, 560, CY, 66, 56, 'c', (w, h) => '<rect x="4" width="' + (w - 8) + '" height="' + h + '" rx="9" fill="#D9CBB0"/>')) + m('rowB', words('8 weeks of moving', CX(4), CY - 26, 28) + cells(8, 560, CY, 66, 56, 'd')) + '<path d="M560 ' + (CY + 100) + 'H1088" stroke="#8FA383" stroke-width="26" stroke-linecap="round"/>' + m('knob', KNOB)));
   A.addView('castArms', { box: [0, 0, 1130, 860], hits: {}, anchors: { head: [330, 40] }, draw: () => cast({}) });
   A.addView('castWeak', { box: [0, 0, 1130, 860], hits: {}, anchors: {}, draw: () => lit(cast({ off: 6, away: 1 }).replace(/<path d="M560[^>]*>/, '').replace('data-m="knob"', 'data-m="knob" display="none"')) });
+
+  A.addView('castBack', { box: [0, 0, 1130, 860], hits: {}, anchors: { head: [330, 40] }, draw: () => cast({ off: 6, away: 1, next: 1 }) });
 
   /* ---------- two hearts at rest ---------- */
   add('two-hearts', (g) => {
@@ -178,5 +180,11 @@
   P['tell-adult'] = hugOf([['person-child', 78, 170], ['person-adult', 186, 246]], 270); P['school-friend'] = hugOf([['person-child', 80, 170], ['person-child', 186, 176]], 270);
   P['gran-table'] = [420, 320, pic('person-older', 0, 10, 300 * C['person-older'].px[0] / C['person-older'].px[1]) + '<rect x="190" y="210" width="220" height="18" rx="6" fill="#D2B283"/><path d="M206 228h18v84h-18zM376 228h18v84h-18z" fill="#C09D6A"/>' + pic('medicine-bottle', 214, 96, 64) + mid('tablet', 326, 194, 46) + mid('tablet', 370, 198, 46)];
   P['sweet-bottle'] = [300, 330, pic('medicine-bottle', 10, 40, 160) + [['#D98A7B', 200, 270], ['#8FAE62', 246, 292], ['#E9B44C', 214, 306], ['#8FC0DC', 262, 254]].map(([c, x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="21" fill="' + c + '" stroke="#FFF8EA" stroke-width="4"/>').join('')];
-  P['bright-lungs'] = [300, 300, mid('lung-clean', 150, 150, 170)];
+  const moon = (h) => '<rect width="78" height="96" rx="10" fill="#FBF6EA" stroke="#CDBE9E" stroke-width="3"/><rect x="5" y="' + (92 - h) + '" width="68" height="' + h + '" rx="8" fill="#54688A"/><g transform="translate(39 ' + (92 - h / 2) + ') scale(' + (h > 50 ? 1 : 0.7) + ')">' + ZZ + '</g>';
+  P['night-long'] = [78, 96, moon(84)]; P['night-short'] = [78, 96, moon(28)];
+  const face = (n, y) => { const p = P[n]; return p ? '<svg x="640" y="' + y + '" width="150" height="150" viewBox="0 0 ' + p[0] + ' ' + p[1] + '">' + p[2] + '</svg>' : ''; };
+  P['two-weeks'] = [800, 330, [28, 84].map((h, r) => Array.from({ length: 7 }, (_, i) => '<g transform="translate(' + (10 + i * 88) + ' ' + (34 + r * 170) + ')">' + moon(h) + '</g>').join('')).join('') + face('kid-tired', 6) + face('kid-energy', 176)];
+  P['under-book'] = [260, 240, mid('vape', 150, 100, 60) + mid('book', 130, 160, 210)];
+  P['too-cold'] = [240, 240, '<g stroke="#8FB9D2" stroke-width="11" stroke-linecap="round" fill="none">' + [0, 60, 120, 180, 240, 300].map((r) => '<path transform="rotate(' + r + ' 120 120)" d="M120 120V24M120 60l-22-20M120 60l22-20"/>').join('') + '</g>'];
+  P['strange-drink'] = [260, 280, mid('cup', 130, 186, 150) + '<path d="M96 96q-20-22 0-42t0-40M136 90q-20-22 0-42t0-40M176 96q-20-22 0-42t0-40" fill="none" stroke="#A8A76B" stroke-width="8" stroke-linecap="round" opacity=".8"/>'];
 })(window);

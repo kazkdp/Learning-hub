@@ -8,7 +8,7 @@
      follow  move a thing along its path, on the picture { path, n, thing, views }
      mixed   some bones are in silly places: drag them home          { pool, n }
      cause   what makes it happen? the right card changes the picture { bank, n }   CAUSE
-     slide   slide along the line of life to a stage     { pool }
+     slide   slide along the line of life to a stage     { pool, pics }
      who     a hidden piece gives clues, one at a time   { bank, n }          CLUES
      brain   send a message from the brain to the part that must move { n }
      mend    the paper person's loose pieces: drag each one to its joint { kinds: ['arm', 'leg'], view }   mend.js
@@ -328,7 +328,7 @@
       draw(it) {
         G.fig().className = 'is-mats';
         G.fig().innerHTML = '<div class="life-fig"></div>';
-        it.line = Theatre.lifeLine(G.fig().firstChild, { ids: it.ids, start: it.start, stop: (id, from) => slide.stop(it, id, from) });
+        it.line = Theatre.lifeLine(G.fig().firstChild, { ids: it.ids, start: it.start, pics: it.spec.pics, stop: (id, from) => slide.stop(it, id, from) });
       },
       show(it) {
         it.line.open = !S.demo;

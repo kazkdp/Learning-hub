@@ -98,7 +98,7 @@
   });
   const dots = Array.from({ length: 6 }, (_, i) => m('x' + i, '<circle r="7" fill="#8FC0DC" stroke="#F2FAFD" stroke-width="2.5"/>') + m('y' + i, '<circle r="6" fill="#F2B632" stroke="#FFF3CC" stroke-width="2.5"/>')).join('') + m('soup', mid('food-soup', 0, 0, 40));
   const mapView = (n, set, food, box) => A.addView(n, { box: box || [90, 0, 320, 500], hits, anchors, draw: () => ready(wrap('blood-map', set || {}, fixed(food) + dots)) });
-  mapView('bloodMap', {}, false, [40, 8, 420, 900]); mapView('soupMap', { soupy: 1 }, true); mapView('goldMap', { gold: 1 }, true, [40, 8, 420, 900]); mapView('plateMap', {}, true);
+  mapView('bloodMap', {}, false); mapView('soupMap', { soupy: 1 }, true); mapView('goldMap', { gold: 1 }, true); mapView('plateMap', {}, true);
 
   /* ---------- 4. from my plate to my toe ---------- */
   const TRIP = [MOUTH, [254, 236], [304, 350], [250, 408]], eats = line([MOUTH, [250, 210], [262, 262], [292, 318], [306, 352], [286, 376], [232, 392], [230, 412], [262, 420]]);

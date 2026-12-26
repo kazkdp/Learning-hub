@@ -13,7 +13,9 @@ const LESSONS = [['outside', 'face', '1024x768'], ['outside', 'name', '768x1024'
   ['care', 'needs', '1366x650'], ['care', 'foodjobs', '1024x768'], ['care', 'moving', '768x1024'], ['care', 'germs', '1366x650'], ['care', 'sleep', '1024x768'],
   ['bones', 'jobs', '1366x650'], ['bones', 'feel', '768x1024'], ['bones', 'build', '1024x768'], ['bones', 'joints', '1366x650'], ['muscles', 'label', '768x1024'],
   ['senses', 'myeye', '1366x650'], ['senses', 'light', '768x1024'], ['care', 'suncare', '1024x768'], ['care', 'plate', '1366x650'],
-  ['food', 'place', '768x1024'], ['food', 'jobs', '1366x650'], ['teeth', 'jobs', '1024x768'], ['teeth', 'food', '768x1024'], ['teeth', 'brush', '1366x650']]
+  ['food', 'place', '768x1024'], ['food', 'jobs', '1366x650'], ['teeth', 'jobs', '1024x768'], ['teeth', 'food', '768x1024'], ['teeth', 'brush', '1366x650'],
+  ['growing', 'stages', '768x1024'], ['growing', 'fast', '1366x650'], ['growing', 'changes', '1024x768'], ['heart', 'carries', '1366x650'], ['breathing', 'airway', '768x1024'],
+  ['heart', 'platetotoe', '1024x768'], ['care', 'weeks', '1366x650'], ['care', 'habits', '768x1024'], ['care', 'medicines', '1366x650']]
   .filter(([, id]) => process.argv.length < 3 || process.argv.includes(id));
 
 async function run(browser, [ch, id, size]) {
@@ -64,6 +66,7 @@ async function run(browser, [ch, id, size]) {
     assert(it.text, name);
     await page.waitForTimeout(800);
     if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + id + '-' + at.join('') + '.png' });
+    if (['slide', 'follow'].includes(it.kind)) continue;   // (played in play.cjs and watch.cjs)
     if (it.labels) {   // the first name on the wrong dot, then every name on its own
       const put = async (name, part) => { await card(name); await page.waitForTimeout(150); await page.click('.dot[data-part="' + part + '"] .dot-mark', { force: true }); };
       await put(it.labels[0], it.labels[1]); await page.waitForTimeout(1100);
