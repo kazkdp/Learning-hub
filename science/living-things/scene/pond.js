@@ -15,7 +15,7 @@ LivingScene.pond=(()=>{
       fill(sea,'M0 8H800V540H0Z');
       for(let i=0;i<8;i++){
         const x=i*116;
-        fill('#ffffff0b','M'+x+' 8l-120 370h35l115 -370Z');
+        fill('rgba(255,255,255,.065)','M'+x+' 8l-120 370h35l115 -370Z');
       }
     });
     paint('surface',840,30,(g,fill)=>{
@@ -43,6 +43,10 @@ LivingScene.pond=(()=>{
     return LivingScene.places.scene(cast,{outside(g,draw,s,t,W,H){
       water(g,draw,s.line,t,s.other,W,H);
       for(const a of s.cast)A.paint(g,draw,a,t);
+      for(const a of s.cast)if(a.name==="duck" && a.y>s.line && a.y-s.line<32){
+        g.save();g.beginPath();g.rect(a.x-93,s.line,186,31);g.clip();
+        g.globalAlpha=.77;draw("deep",0,s.line-6,800,{ay:0});draw("surface",0,s.line-7,840,{ay:0});g.restore();
+      }
       s.overlay?.(g,draw,t,s);
       L.paint(g,draw,s.lens,t);
     },line:0,...props});

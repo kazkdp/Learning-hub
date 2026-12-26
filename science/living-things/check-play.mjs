@@ -489,6 +489,44 @@ async function sceneLesson(id,probe,errors) {
     await page.mouse.move(end.x-dx,end.y-25,{steps:8});await page.mouse.up();
     await wait(240);await still('8   Tied bow',scene);
   }
+  async function pullTo(sel,x,y){
+    const a=await centre(sel),b=await stagePoint(x,y);
+    await page.mouse.move(a.x,a.y);await page.mouse.down();
+    await page.mouse.move(b.x,b.y,{steps:16});await page.mouse.up();
+  }
+  async function inspect(x,y,label){
+    await page.locator('[data-look]').waitFor();await wait(180);
+    await pullTo('[data-look]',x,y);
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.lens?.key);
+    await still(label,scene);
+    await page.locator('[data-look]').waitFor({state:'detached'});
+  }
+  async function pondTurn(){
+    await speed(1);await tablet('turn');
+    const window=pull('window'),a=await centre(window),b=await stagePoint(-260,72);
+    await still('1   At the surface',scene);
+    await page.mouse.move(a.x,a.y);await page.mouse.down();
+    await page.mouse.move(a.x,(a.y+b.y)/2,{steps:9});
+    const depth=await page.evaluate(()=>LivingThingsGame.scene.w.S.depth);
+    if(Math.abs(depth-.5)>.02)errors.push('Window lost the hand at '+depth);
+    await still('2   Halfway down',scene);
+    await page.mouse.move(a.x,b.y,{steps:9});await page.mouse.up();
+    await still('3   Below the surface',scene);
+    await speed(2);
+    await inspect(-62,-124,'4   Feathers');
+    await inspect(8,8,'5   Scales');
+    const tail=await centre('[data-swish]');await speed(1);
+    await page.mouse.move(tail.x,tail.y);await page.mouse.down();
+    await page.mouse.move(tail.x+62,tail.y,{steps:7});await wait(80);
+    await still('6   First push',scene);
+    await page.mouse.move(tail.x-41,tail.y,{steps:8});await page.mouse.up();
+    await wait(160);await still('7   Return stroke',scene);
+    await wait(820);await still('8   Gliding',scene);await speed(3);
+    await page.locator(tag('fin')).waitFor();await wait(600);
+    await hang(['scales','feather','fin']);
+    await page.locator('.label-slot').first().waitFor({state:'detached'});await wait(580);
+    await pullTo(window,-260,-74);
+  }
   async function treeTurn(){
     async function frame(label,condition){
       if(flag('no-film'))return;
@@ -648,7 +686,8 @@ async function sceneLesson(id,probe,errors) {
     // Dispatch on the first visible gesture, independently of the stage id.
     if(id!=='plant-tree')await page.waitForFunction(()=>document.querySelector('[data-door],[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch],[data-view]'));
     const album = await page.locator(item('seed')).count();
-    if(id==='plant-tree')await treeTurn();
+    if(id==="fish-birds")await pondTurn();
+    else if(id==="plant-tree")await treeTurn();
     else if (await page.locator('[data-door]').count()) await shopTurn();
     else if (await page.locator('[data-brush]').count()) await flowerTurn();
     else if (await page.locator('[data-view]').count()) await placesTurn();
@@ -748,7 +787,21 @@ async function sceneLesson(id,probe,errors) {
         if(heard.changed)errors.push('Hearing the word affected the answer');
         if(heard.words.at(-1)!==q.read || heard.words.length!==spoken.length+1)errors.push('Speaker did not read '+q.read+' immediately');
       }
-      if(q.kind==='seekTree'){
+      if(q.kind==='pondNames'){
+        if(q.id==='pond-all')await tablet('many');
+        await miss(wrong,tag(right));await hang(q.choices);
+      }else if(q.kind==='sortFish'){
+        await miss(right,tag('fish'));
+        for(const n of q.choices){
+          await put(n,tag(['heron','pigeon'].includes(n)?'bird':'fish'),true);await wait(960);
+        }
+      }else if(q.kind==='missingFin'){
+        await miss(wrong,tag(right));await put(right,tag(right),true);
+      }else if(id==='fish-birds'){
+        if(q.kind==='penguin')await pullTo('[data-look]',50,18);
+        await miss(wrong);await press(item(right));
+        if(q.id==='pond-swim')await press('[data-swish]');
+      }else if(q.kind==='seekTree'){
         await miss(wrong,null,tag(wrong));await press(tag(right));
         if(q.day){
           await page.locator(tag('branch')).waitFor({state:'detached'});

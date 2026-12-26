@@ -108,8 +108,8 @@ LivingScene.rail=function(api,{name,axis='x',from,to,read,set,size=76,offset,wor
   const at=k=>w.toPic(w.mix(from[0],to[0],k),w.mix(from[1],to[1],k));
   const handle=ui.mark(name,()=>at(read()),'walker');
   handle.dataset.pull=name;
+  let target=1,held,resolve,hint,busy;
   const goal=ui.mark(name+' end',()=>at(target),'rail-end');
-  let target,held,resolve,hint,busy;
   function layout(){
     ui.layout();handle.style.width=handle.style.height=size*w.cam.s+'px';
     goal.hidden=!resolve||Math.abs(target-read())<.15;
@@ -153,6 +153,6 @@ LivingScene.rail=function(api,{name,axis='x',from,to,read,set,size=76,offset,wor
     bind(hint.tag);c.ready(word,()=>handle,()=>goal,tap);
     return new Promise(end=>{resolve=end;layout();}).then(w.live(w.run));
   }
-  target=1;layout();
+  layout();
   return {pull,layout,clear:ui.clear,handle};
 };
