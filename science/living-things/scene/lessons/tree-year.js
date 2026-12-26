@@ -80,31 +80,18 @@ LivingScene.lessons['tree-year']=(()=>{
     const many=s.list.length===3;
     return [n,s.xs[i],many?-41:-55,many?175:226,many?166:204];
   }
-  async function tap(api,i,dial){
-    const {w,c}=api,s=w.S,field=LivingScene.field(api);
-    c.write('*tap*');
-    const ui=LivingScene.gestures(api),[name,x,y,b,h]=row(s,s.list[i],i);
-    const el=ui.mark(name,()=>w.toPic(x,y),'field-spot ring');
-    el.dataset.part=name;
-    const cue=field.cue('tap');
-    w.frame.layout=()=>{dial.layout();ui.layout();el.style.width=b*w.cam.s+'px';el.style.height=h*w.cam.s+'px';};
-    await new Promise(done=>{el.onclick=done;c.ready('tap',()=>el,null,done);}).then(w.live(w.run));
-    c.quiet();cue.remove();ui.remove(el);w.frame.layout=dial.layout;
-  }
   function tags(s,words){
     s.labels=words;
     return words.map((n,i)=>[n,s.xs[i]+(n===branch?47:0),n===branch?-47:32,151]);
   }
   async function turn(api){
     const {w,c}=api,s=start(api,[oak,holly]),field=LivingScene.field(api);
-    const {dial,seek,away}=await wheel(api);
+    const {seek,away}=await wheel(api);
     await seek(1);await field.say('The oak’s leaves turn *brown* and fall.');
     await seek(2);await field.say('The holly is still *green*.');
-    await tap(api,1,dial);
     await Promise.all([field.say('An *evergreen* tree has green leaves all year.'),
       w.tween(1.4,k=>{s.slide=k;s.shine=k;})]);
     await seek(3);await field.say('New leaves grow on the *oak*.');
-    await tap(api,0,dial);
     const photos=api.add(api.pic,'year-prints');
     for(const [i,name] of seasons.entries()){
       const el=api.photo(photos,shot(w,oak,i),name);

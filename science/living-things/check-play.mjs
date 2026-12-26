@@ -837,11 +837,13 @@ async function sceneLesson(id,probe,errors) {
     await page.waitForFunction(()=>document.querySelector('#line').innerText.trim()==='turn');
     await wait(1800);
     await season(2,{4:'4   Drifting down'});
-    await centre(tag('holly'));await still('5   Winter',scene);
-    await press(tag('holly'));await page.waitForFunction(()=>LivingThingsGame.scene.w.S.slide>.28);
-    await still('6   Sliding snow',scene);await wait(1900);
+    await still('5   Winter',scene);
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.slide>.28);
+    await still('6   Sliding snow',scene);
+    await page.waitForFunction(()=>document.querySelector('#line').innerText.trim()==='turn');
     await season(3,{12:'7   New leaves'});
-    await press(tag('oak'));await page.locator('.year-prints canvas').nth(3).waitFor();await wait(2100);
+    await page.locator('.year-prints canvas').nth(3).waitFor();
+    await page.waitForFunction(()=>document.querySelector('#line').innerText.trim()==='turn');
     await still('8   The oak’s year',scene);await season(2);
     await centre(tag('evergreen'));await wait(620);await hang(['evergreen','deciduous']);
   }
