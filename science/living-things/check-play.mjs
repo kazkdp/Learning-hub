@@ -318,6 +318,41 @@ async function sceneLesson(id,probe,errors) {
     }
   }
   const moving = n=>'[data-move="'+n+'"]';
+  async function settleCard(name){
+    await page.locator(item(name)).waitFor({state:'hidden'});
+    await page.waitForFunction(()=>document.querySelectorAll('.scene-home:not([hidden])').length===
+      document.querySelectorAll('.scene-thing:not([hidden])').length);
+    // The remaining cards move to their new homes on the scene clock.
+    const now=await page.evaluate(()=>LivingThingsGame.scene.w.clock);
+    await page.waitForFunction(end=>LivingThingsGame.scene.w.clock>end,now+.85);
+  }
+  async function picnicTurn(){
+    const foods=['carrot','salad','peas','tomato'];
+    for(const [i,n] of foods.entries()){
+      await page.locator(pull(n)).waitFor();
+      await wait(700);
+      const scale=await page.evaluate(()=>LivingThingsGame.scene.w.cam.s);
+      if(!i&&flag('movement')){
+        await page.setViewportSize({width:768,height:1024});await wait(700);
+        await page.screenshot({path:join(out,'picnic-upright.jpg')});
+        await page.setViewportSize(size);await wait(700);
+      }
+      const a=await centre(pull(n)),[dx,dy]=[[0,-139],[76,0],[180,0],[0,71]][i];
+      if(!i)await still('In the soil',scene);
+      await page.mouse.move(a.x,a.y);await page.mouse.down();
+      for(const k of [.5,1]){
+        await page.mouse.move(a.x+dx*k*scale,a.y+dy*k*scale,{steps:9});
+        if(k===.5)await still(n,scene);
+      }
+      await page.mouse.up();
+      if(i===2){await wait(425);await still('Peas rolling out',scene);}
+      if(i===3)await drag(pull('tomatoInside'),112*scale,0);
+      await page.locator(item(n)).waitFor();
+      if(!i||i===3)await still(i?'Seeds inside':'Pulled up',scene);
+      await put(n,tag(['root','leaf','seed','fruit'][i]),true);
+      await page.locator(item(n)).waitFor({state:'detached'});
+    }
+  }
   async function dinnerTurn(){
     async function feed(name){
       await page.locator(item(name)).waitFor();await wait(200);
@@ -914,6 +949,7 @@ async function sceneLesson(id,probe,errors) {
     if(id!=='plant-tree')await page.waitForFunction(()=>document.querySelector('[data-look],[data-door],[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch]'));
     if(['new-leaf','leaf-flower','apple-branch','garden-animals','bird-close','pond-shore'].includes(id))await tablet('turn');
     const album = await page.locator(item('seed')).count();
+    if(id==='food-parts')await picnicTurn();else
     if(id==='roots-stems'){
       await blossomTurn();
     }else if(id==='tree-year')await yearTurn();
@@ -1048,6 +1084,21 @@ async function sceneLesson(id,probe,errors) {
         if(heard.changed)errors.push('Hearing the word affected the answer');
         if(heard.words.at(-1)!==q.read || heard.words.length!==spoken.length+1)errors.push('Speaker did not read '+q.read+' immediately');
       }
+      if(id==='food-parts'){
+        if(q.kind==='sort'){
+          await miss(right,tag('leaf'));
+          for(const [i,n] of q.choices.entries()){
+            await put(n,tag(['root','leaf','seed','fruit'][i]),true);
+            await settleCard(n);
+          }
+        }else{
+          for(const n of q.tabs||(q.food==='tomato'?['tomato']:[])){
+            await press('[data-open="'+n+'"]');await wait(n==='pod'?1250:490);
+          }
+          await miss(q.pair?q.choices[2]:wrong);await press(item(right));
+          if(q.pair){await wait(860);await press(item(wrong));}
+        }
+      }else
       if(id==='two-diets'&&q.kind==='hungry'){
         await speed(1.8);
         await put(wrong,tag('stone'),true);
