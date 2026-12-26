@@ -1720,6 +1720,29 @@
     back.onclick = () => { Theatre.stop(); end(); };
     Theatre.play(scene, { clothed: PLAIN.includes(ch) }).then(end, end);
   }
+  // "Try this at home": the tip of the last lesson he finished in each topic (kit/curriculum.js), with a tick for "He showed me".
+  // Kept with the program as home: { 'care/germs': the day }.
+  function homeTips() {
+    const list = $('gpHomeList'), games = (window.Curriculum || {}).GAMES || {}, shown = program().home || {};
+    list.innerHTML = '';
+    R.ORDER.filter((ch) => CHAPTERS[ch] && isShown(ch)).forEach((ch) => {
+      const d = R.savedOf(settings(), ch), seen = (d && d.seen) || [], tips = (games['science/human-body/' + ch + '.html'] || {}).stages || [];
+      const st = CHAPTERS[ch].STAGES.slice(0, R.doneCount(CHAPTERS[ch].STAGES, d)).filter((s) => seen.includes(s.id)).reverse().find((s) => tips.some((t) => t.id === s.id && t.homeTip));
+      if (!st) return;
+      const key = ch + '/' + st.id, li = document.createElement('li'), b = document.createElement('button'), text = document.createElement('span');
+      text.innerHTML = '<b>' + esc(CHAPTERS[ch].title + ': ' + st.name) + '</b>' + esc(tips.find((t) => t.id === st.id).homeTip);
+      b.type = 'button';
+      const draw = (on) => { b.className = 'gp-btn' + (on ? ' active' : ''); b.setAttribute('aria-pressed', String(on)); b.textContent = (on ? '\u2713 ' : '') + 'He showed me'; };
+      draw(!!shown[key]);
+      b.onclick = () => {
+        const now = Object.assign({}, program().home), on = !now[key];
+        if (on) now[key] = R.isoDay(); else delete now[key];
+        saveProgram({ home: now }); draw(on);
+      };
+      li.append(text, b); list.appendChild(li);
+    });
+    $('gpHome').hidden = !list.children.length;
+  }
   // The front page's own grown-ups corner (press and hold, kit.js).
   function homePanel() {
     const dock = $('homeDock'), open = $('homeGrownups'), row = $('startAround'), now = program().startAt || 'eyfs';
@@ -1761,6 +1784,7 @@
     };
     keep.innerHTML = '';
     choice('Teach it', false); choice('Leave it out', true);
+    homeTips();
     const show = (on) => { dock.classList.toggle('open', on); open.setAttribute('aria-expanded', String(on)); };
     open.onclick = (e) => { e.stopPropagation(); show(!dock.classList.contains('open')); };
     document.onclick = (e) => { if (document.contains(e.target) && !dock.contains(e.target)) show(false); };
