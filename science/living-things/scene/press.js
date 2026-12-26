@@ -29,11 +29,11 @@ LivingScene.press = (() => {
       const y=f.y-14*Math.sin((s.react?.[name]||0)*Math.PI);
       if(name==='poppy'){
         for(let i=1;i<8;i++)draw('poppy-petal',f.x,y,46,{ay:1,rot:i*Math.PI/4});
-        draw('poppy-disc',f.x,y,27);
       }else draw(name+'Head',f.x,y,105,{rot:f.held||f.laid?0:.035*Math.sin(time+page)});
-      const width=widths[name];
+      const width=widths[name],fit={daisy:8,dandelion:5,buttercup:29,poppy:46}[name];
       draw(name+'-petal',page,150*(1-k)+(y-(name==='poppy'?0:12))*k,
-        width*(1-k)+k*(name==='poppy'?46:width*.38),{ay:1});
+        width*(1-k)+fit*k,{ay:1});
+      if(name==='poppy')draw('poppy-disc',f.x,y,27);
       if(f.glint){
         g.save();g.translate(page,y);
         for(let i=0;i<5;i++){

@@ -78,7 +78,15 @@ LivingScene.animals = (() => {
   function bind(art){
     skins.neck=art['heron-neck']||skins.neck;
     for(const name of Object.keys(runners))for(const part of ['tail','body','front','back']){
-      const id=name+'-'+part;if(art[id])skins[id]=art[id];
+      const id=name+'-'+part,im=art[id];
+      if(!im)continue;
+      if(part!=='tail'){skins[id]=im;continue;}
+      // Register the whole print tip-up once for motion.strip.
+      const paper=document.createElement('canvas');
+      paper.width=im.height;paper.height=im.width;
+      const g=paper.getContext('2d');
+      g.translate(im.height,0);g.rotate(Math.PI/2);g.drawImage(im,0,0);
+      skins[id]=paper;
     }
   }
   function runPose(g,a,t){
@@ -86,9 +94,10 @@ LivingScene.animals = (() => {
     const wave=(a.running||0)*Math.sin(phase);
     const pose=LivingScene.motion.follow(a,t,{
       chest:-.069*(a.lift||0)+.009*wave,
-      tail:.105*wave+.011*Math.sin(t*2),
+      ...Array.from({length:6},(_,i)=>-Math.PI/2+
+        (.08+.031*i)*(a.running||0)*Math.sin(phase-i*.83)+.013*Math.sin(t*2-i*.55)),
       forefoot:a.cold||0
-    },{chest:22,tail:18,forefoot:12});
+    },{chest:22,0:32,1:32,2:32,3:32,4:32,5:32,forefoot:12});
     const im=part=>skins[a.name+'-'+part];
     // Pivot each intact foot and leg at the contact point. The upper
     // end swings under the body while the planted foot stays put.
@@ -104,8 +113,8 @@ LivingScene.animals = (() => {
     }
     for(const part of rig.limbs)limb(part,-1);
     const tail=im('tail'),body=im('body');
-    g.save();g.translate(-11,-23);g.rotate(pose.tail);
-    g.drawImage(tail,-93,-8,99,99*tail.height/tail.width);g.restore();
+    LivingScene.motion.strip(g,tail,-5,-23,99,99*tail.width/tail.height,
+      Array.from({length:6},(_,i)=>pose[i]));
     g.save();g.translate(-11,-23+.55*Math.sin(t*2.3)-1.6*(a.stretch||0));
     g.rotate(pose.chest);g.drawImage(body,-5,-21,120,120*body.height/body.width);g.restore();
     for(const part of rig.limbs)limb(part,1);
