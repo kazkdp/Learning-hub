@@ -101,10 +101,6 @@
 
     useit: { beats: [
       { enter: 'me' },
-      { stand: [0.5, 0.86] },   // room to jump: the head stays on the page
-      { does: 'punt', say: 'My foot kicks.' },
-      { does: 'clap', say: 'My hands clap.' },
-      { does: 'jump', say: 'My legs jump.' },
       { does: 'eat', say: 'My mouth eats.' },
       { does: 'wave', say: 'My hand waves.' },
       { does: 'hug', say: 'My arms hug.' },
@@ -114,7 +110,7 @@
       { stand: [0.5, 0.86] },
       { pull: 'handsIn', tag: 'push', ask: 'Push my hands together.', then: 'My hands clap.' },
       { pull: 'down', tag: 'pull', ask: 'Pull me down, then let go.', then: 'My legs jump!' },
-      { move: 'Now you. Clap your hands.', does: 'clap' },
+      { move: 'Now you. Clap your hands.' },
     ], end: 'Now you find more.', first: 'leg' },
 
     more: { beats: [
