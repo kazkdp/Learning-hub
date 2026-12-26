@@ -224,6 +224,18 @@ LivingScene.lessons['wild-flowers'] = (() => {
     }
     g.restore();
   }
+  function rooted(g,draw,a,dy,time) {
+    // Only the bloom lifts. The stalk flexes down to a fixed point in the turf.
+    const {x,y,width,name}=a;
+    const foot=x-18,base=y+width*.79;
+    g.save();
+    g.beginPath();g.moveTo(x,dy);g.quadraticCurveTo(foot-9,dy+width*.48,foot,base);
+    g.strokeStyle='#627933';g.lineWidth=width*.058;g.stroke();
+    g.strokeStyle='#91a744';g.lineWidth=width*.027;g.stroke();
+    g.restore();
+    draw('tuft2',foot,base+4,width*.48,{ay:1,sy:.55});
+    draw(name+'Head',x,dy,width,{rot:.06*Math.sin(time+x)});
+  }
   function practice(g,draw,s,time) {
     lawn.ground(draw,-151);
     lawn.border(draw,s.edge);
@@ -233,7 +245,7 @@ LivingScene.lessons['wild-flowers'] = (() => {
       const dy=y-lift+Math.sin(time*1.4+x)*1.5;
       if(s.side)side(g,draw,name,x,dy,width);
       else if(s.whole || a.closed) draw(name+(a.closed?'Closed':''),x,dy,width*.83,{rot:.028*Math.sin(time+x)});
-      else draw(name+'Head',x,dy,width,{rot:.06*Math.sin(time+x)});
+      else rooted(g,draw,a,dy,time);
       if(s.bee && name==='dandelion')draw('bee',x+22,dy-24,51,{rot:.24});
     }
     if(s.sample==='closed')draw('daisyClosed',0,-117,74);
@@ -247,7 +259,7 @@ LivingScene.lessons['wild-flowers'] = (() => {
     const list=q.single?[q.choices[0]]:q.order, many=list.length>3;
     const row=list.map((name,i)=>({name,
       x:many?(i<4?i-1.5:i-5)*145:(i-(list.length-1)/2)*187,
-      y:many?(i<4?-109:21):q.sample?25:q.tags?-47:-24,
+      y:many?(i<4?-109:21):q.sample?20:q.tags&&!q.whole&&!q.closed?-66:q.tags?-47:-24,
       width:many?105:q.whole?136:128,closed:q.closed}));
     LivingScene.places.start(api,[],{outside:practice,row,edge:q.edge,side:q.side,whole:q.whole,bee:q.bee,sample:q.sample});
     guide(api,q,result);
