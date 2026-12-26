@@ -12,8 +12,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## Being made now
 
-- Where Is Cat? · Reception · Everyday stories · Antigravity, 25 Dec 2026
-
 ## Story ready
 
 - Wobbleton · Year 1 · Strange and funny
@@ -122,3 +120,4 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - Juno and the Lift · Year 2 · Strange and funny · Juno and the Lift · Antigravity, 24 Dec 2026
 - Slow Street · Year 3 · Strange and funny · Slow Street · Antigravity, 24 Dec 2026
 - The Comet Yard · Year 3 · Strange and funny · The Comet Yard · Antigravity, 25 Dec 2026
+- Where Is Cat? · Reception · Everyday stories · Antigravity, 25 Dec 2026

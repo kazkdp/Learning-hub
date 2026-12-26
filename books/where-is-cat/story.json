@@ -5,6 +5,26 @@
   "topic": "Everyday stories",
   "cloth": "teal",
   "coverPage": 2,
+  "cover": {
+    "page": 2,
+    "ground": "#1C6569",
+    "ink": "#FFF0BE",
+    "title": [
+      "Where Is",
+      "Cat?"
+    ],
+    "letters": "playful",
+    "zoom": 1.24,
+    "x": 0.5,
+    "y": 0.42,
+    "holes": [
+      [
+        0.52,
+        0.5
+      ]
+    ]
+  },
+  "endPage": 7,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "It is bedtime. Where is Cat?",
