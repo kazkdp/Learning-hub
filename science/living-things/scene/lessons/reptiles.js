@@ -198,7 +198,7 @@ LivingScene.lessons.reptiles=(()=>{
         }else paint(g,d,name,x,y-lift,rows.length===2?1.06:.78,t);
       }
     };
-    pick=await F.touch(api,q,result,rows);
+    pick=await F.touch(api,q,result,rows,river?'ring':'card');
     await api.w.tween(.88,k=>move=Math.sin(k*Math.PI));
   }
   async function sunny(api,q,result){
@@ -217,7 +217,7 @@ LivingScene.lessons.reptiles=(()=>{
         if(name!=='sun')d('cool-shade',x,y,b*1.14,{sy:tort?.59:.49,a:.75});
       }
     };
-    await F.touch(api,q,result,rows);
+    await F.touch(api,q,result,rows,'ring');
     const from=a.x;
     a.distance=(sun-from)/a.size;
     await api.w.tween(1.5,k=>{
@@ -264,7 +264,7 @@ LivingScene.lessons.reptiles=(()=>{
         if(name==='leaf')d('leaf',x-33*side,y-24,107,{rot:.88*side});
       }
     };
-    await F.touch(api,q,result,rows);
+    await F.touch(api,q,result,rows,'ring');
     await api.w.tween(.65,k=>{runner.lift=runner.stretch=k;});
     await run(api.w,runner,runner.x+(runner.face===-1?-173:173));
   }
@@ -296,7 +296,7 @@ LivingScene.lessons.reptiles=(()=>{
       F.cards(g,rows);
       for(const [n,x,y] of rows)paint(g,d,n,x,y-10*chosen.has(n),.94,t);
     };
-    const {spots,clear}=LivingScene.field(api).targets(rows,'ring'),help=F.cue(api,'tap');
+    const {spots,clear}=F.targets(api,rows,'card'),help=F.cue(api,'tap');
     await F.findAll(api,q,result,spots,n=>n==='tortoise'||n===green,chosen);
     clear();help.remove();
   }

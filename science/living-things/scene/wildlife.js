@@ -4,8 +4,15 @@ LivingScene.wild=(()=>{
   function cue(api,word){
     const el=LivingScene.field(api).cue(word);el.style.left=api.w.S.cueLeft||'78%';return el;
   }
-  async function touch(api,q,result,rows){
-    const f=LivingScene.field(api),{spots,clear}=f.targets(rows,'ring'),help=cue(api,'tap');
+  function targets(api,rows,style){
+    // A cream card already shows its edges. Keep its hit area (or the
+    // dashed ring around a place) with the picture when the tablet turns.
+    const group=LivingScene.field(api).targets(rows,style==='card'?'':'ring');
+    if(style)fit(api,[],group.spots);
+    return group;
+  }
+  async function touch(api,q,result,rows,style){
+    const {spots,clear}=targets(api,rows,style),help=cue(api,'tap');
     const items=spots.map(el=>{
       el.dataset.item=el.dataset.part;
       const t={name:el.dataset.part,el};el.onclick=()=>t.tap();return t;
@@ -50,7 +57,7 @@ LivingScene.wild=(()=>{
       layout?.();
       if(scale===w.cam.s)return;
       scale=w.cam.s;
-      const side=size(api,items.length);
+      const side=items.length&&size(api,items.length);
       for(const t of items){
         t.w=t.h=side;
         for(const el of [t.el,t.home])el.style.width=el.style.height=side+'px';
@@ -97,10 +104,15 @@ LivingScene.wild=(()=>{
       }
     }
   }
-  function creature(g,d,n,x,y,scale,t){
+  function centred(n,x,y,scale){
     const h={heron:119,duck:66,robin:82,pigeon:74,fish:40,trout:40,goldfish:44,tortoise:53,
       penguin:35,swan:78,snail:51,frog:65,newt:48};
-    A.paint(g,d,A.animal(n,x,y+(h[n]??50)*scale,scale),t);
+    // The snail's shell is set behind its foot, so centre the whole silhouette.
+    if(n==='snail'){scale*=.86;x+=12;}
+    return A.animal(n,x,y+(h[n]??50)*scale,scale);
+  }
+  function creature(g,d,n,x,y,scale,t){
+    A.paint(g,d,centred(n,x,y,scale),t);
   }
   // Both sorts keep their subjects on the cards after a successful drop.
   async function sort(api,q,result,groups,paint,skins){
@@ -135,5 +147,5 @@ LivingScene.wild=(()=>{
     });
     lens?.clear();clear();help.remove();await w.wait(.6);
   }
-  return {cue,touch,findAll,fit,print,size,words,labels,close,compare,row,cards,creature,sort};
+  return {cue,targets,touch,findAll,fit,print,size,words,labels,close,compare,row,cards,centred,creature,sort};
 })();

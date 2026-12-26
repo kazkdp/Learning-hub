@@ -169,16 +169,17 @@ LivingScene.lessons.amphibians=(()=>{
   async function findLife(api,q,result){
     const s=P.start(api,[],{line:-45,other:q.step===3});
     const rows=F.row(q.order,q.before?82:42,q.choices.length===2?518:586);
+    const cards=q.order.includes('robin');
     let chosen,scale=0;
     s.overlay=(g,d,t)=>{
-      if(q.order.includes('robin'))F.cards(g,rows);
+      if(cards)F.cards(g,rows);
       if(q.before)animal(g,d,q.before,-24,-99,.8,t);
       for(const [n,x,y] of rows){
         const k=n===chosen?scale:0;
         animal(g,d,n,x,y-26*k,(q.order.length===2?1:.76)+.09*k,t);
       }
     };
-    chosen=await F.touch(api,q,result,rows);
+    chosen=await F.touch(api,q,result,rows,cards?'card':undefined);
     await api.w.tween(.85,k=>scale=Math.sin(k*Math.PI));
     if(q.climb){
       const x=rows.find(r=>r[0]===chosen)[1];
@@ -217,7 +218,7 @@ LivingScene.lessons.amphibians=(()=>{
       }
       if(over)eggs(g,d,api.w.mix(-14,over[1],fall),api.w.mix(-93,60,fall),95,t);
     };
-    await F.touch(api,q,result,rows);over=rows.find(r=>r[0]==='pond');
+    await F.touch(api,q,result,rows,'card');over=rows.find(r=>r[0]==='pond');
     await api.w.tween(.94,k=>fall=k);
   }
   async function orderLife(api,q,result){

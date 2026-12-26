@@ -139,24 +139,20 @@ LivingScene.lessons['fish-birds']=(()=>{
     const rows=F.row(q.order,0,585);
     const cast=rows.map(r=>{
       const [name,x]=r,water=['goldfish','fish','trout'].includes(name);
-      r[2]=water?90:name==='heron'?-82:-47;
+      r[2]=q.patch?67:water?90:name==='heron'?-82:-47;
       r[4]=name==='heron'?191:140;
+      if(q.patch)return F.centred(name,x,r[2],.76);
       return A.animal(name,x,water?127:16,name==='heron'?.79:.83);
     });
     const s=P.start(api,q.patch?[]:cast,{other:q.day||q.step===3});
     if(q.patch){
-      rows.forEach((r,i)=>{
-        r[2]=67;
-        const a=cast[i];
-        a.y=r[2]+a.size*(a.name==='duck'?66:a.name==='snail'?51:44);
-      });
       s.overlay=(g,d,t)=>{
         F.close(g,d,'feathers',0,-110,70,t);
         F.cards(g,rows);
         for(const a of cast)A.paint(g,d,a,t);
       };
     }
-    const n=await F.touch(api,q,result,rows),a=cast.find(v=>v.name===n);
+    const n=await F.touch(api,q,result,rows,q.patch?'card':undefined),a=cast.find(v=>v.name===n);
     await api.w.tween(1.22,k=>{
       a.flap=a.wiggle=.62*Math.sin(k*12)*Math.sin(k*Math.PI);
     });
