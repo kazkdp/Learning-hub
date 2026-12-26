@@ -308,7 +308,10 @@
   }
   function felt(C, part) {
     const [x, y] = BodyArt.anchor('meSoft', part);
-    if (!C.a.feather) Object.assign(C.a, { featherX: x + 24, featherY: y });
+    if (!C.a.feather) {
+      Object.assign(C.base, { featherX: x + 24, featherY: y });
+      Object.assign(C.a, C.base);
+    }
     C.touched(part);
     return [[{ feather: 1, featherX: x + 18, featherY: y }, 750], [{ featherX: x + 6 }, 750]];
   }
