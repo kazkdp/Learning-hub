@@ -978,13 +978,13 @@
       },
       stop(it) {
         const y = it.Q.a.years;
-        if (y >= 3 && y < 13) { if (G.canTap('y' + Math.round(y))) { G.evidence(it, 'child', true); it.Q.base = { years: y }; G.right(); } return; }
-        if (!G.canTap('y' + (y < 3 ? 'soon' : 'far') + Math.round(y))) return;
+        if (y >= 4 && y < 13) { if (G.canTap('y' + Math.round(y))) { G.evidence(it, 'child', true); it.Q.base = { years: 8 }; it.Q.to({ years: 8 }, 500); G.right(); } return; }
+        if (!G.canTap('y' + (y < 4 ? 'soon' : 'far') + Math.round(y))) return;
         G.evidence(it, 'child', false); G.miss('stopped at ' + Math.round(y), 'y' + Math.round(y)); it.start = y;
         years.help(it, ++it.now);
       },
       help(it, m) {
-        const y = it.Q.a.years, line = y < 3 ? 'I am still a baby. Pull on.' : y < 17 ? 'I am nearly an adult. Go back a little.' : 'Now I am an adult. Go back a little.';
+        const y = it.Q.a.years, line = y < 2 ? 'I am still a baby. Pull on.' : y < 4 ? 'I am still very little. Pull on.' : y < 17 ? 'I am nearly an adult. Go back a little.' : 'Now I am an adult. Go back a little.';
         if (m >= 2) it.Q.set({ zone: 1 });
         if (m >= 3) { S.support = 'assisted'; it.busy = true; it.Q.to({ years: 8 }, 1300).then(() => { it.busy = false; if (G.current() === it) { it.Q.base = { years: 8, zone: 1 }; G.right(); } }); return; }
         G.tip(line, line.match(/[^.]+\./g).map((x) => x.trim()));

@@ -201,11 +201,11 @@
     P('organism', 'organism', 'an', ['levels'], 'Look at the box with a whole person in it.', 'y7'),
     // growing up (Year 2: "animals, including humans, have offspring which grow into adults"; Year 5: "the changes as
     // humans develop to old age"). Life stages only: puberty is left out (Kas, 21 Dec 2026).
-    P('baby', 'baby', 'the', ['lifeStages', 'lifeMixed', 'lifeThree'], 'Look at the smallest person, sitting on the floor.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
-    P('toddler', 'toddler', 'the', ['lifeStages', 'lifeMixed'], 'Look at the very small person who can stand up.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
-    P('child', 'child', 'the', ['lifeStages', 'lifeMixed', 'lifeThree'], 'Look for bigger than the toddler, but smaller than the adults.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('baby', 'baby', 'the', ['lifeStages', 'lifeMixed', 'lifeFour'], 'Look at the smallest person, sitting on the floor.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('toddler', 'toddler', 'the', ['lifeStages', 'lifeMixed', 'lifeFour'], 'Look at the very small person who can stand up.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('child', 'child', 'the', ['lifeStages', 'lifeMixed', 'lifeFour'], 'Look for bigger than the toddler, but smaller than the adults.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
     P('teenager', 'teenager', 'the', ['lifeStages', 'lifeMixed'], 'Look at the thin person, nearly as tall as an adult.', 'y5', { nameAsk: 'Which stage of life is this person at?' }),
-    P('adult', 'adult', 'the', ['lifeStages', 'lifeMixed', 'lifeThree'], 'Look at the tallest person.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('adult', 'adult', 'the', ['lifeStages', 'lifeMixed', 'lifeFour'], 'Look at the tallest person.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
     P('olderAdult', 'older adult', 'the', ['lifeStages', 'lifeMixed'], 'Look at the person with a walking stick.', 'y5', { nameAsk: 'Which stage of life is this person at?' }),
   ];
   const BY = {}; PARTS.forEach(p => { BY[p.id] = p; });

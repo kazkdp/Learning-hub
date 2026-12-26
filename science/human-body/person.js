@@ -258,7 +258,7 @@
   }
   const more = [];   // other files' moving pictures (grow.js, breath.js): each a function that finds its own in a page
   function of(el) {
-    if (el && el.querySelector && el.querySelector('.turner, .mender')) return more.reduce((C, f) => C || f(el), null);   // a person inside another moving picture
+    if (el && el.querySelector && el.querySelector('.turner, .mender, .family, .album')) return more.reduce((C, f) => C || f(el), null);   // a person inside another moving picture
     const g = el && (el.matches && el.matches('.person') ? el : el.querySelector('.person'));
     if (g) return g.bodyPerson || (g.bodyPerson = control(g));
     return (root.BodySense && BodySense.of(el)) || (root.BodyFace && BodyFace.of(el)) || (root.BodyWash && BodyWash.of(el)) || (root.BodyClose && BodyClose.of(el)) || more.reduce((C, f) => C || f(el), null);

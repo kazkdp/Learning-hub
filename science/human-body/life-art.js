@@ -1,7 +1,7 @@
 /* My Body – growing up (life-art.js). Adds views to BodyArt (body-art.js loads first).
    'lifeStages'  six people, from a baby to an older adult, in order from the youngest (left) to the oldest (right).
    'lifeMixed'   the same six people, mixed up (for putting them in order: the picture must not give the order away).
-   'lifeThree'   the three he learns first (Year 2): a baby, a child and an adult.
+   'lifeFour'    another family for Year 2: a baby, a toddler, a child and an adult (another day).
    Like the main body: no hair, nothing private, so a person is not a boy or a girl (Kas, 21 Dec 2026). The size and
    the shape of the body show the age: a baby's head is big for its body; an older adult walks with a stick. */
 (function () {
@@ -97,8 +97,8 @@
   }
   A.addView('lifeStages', make(ORDER));
   A.addView('lifeMixed', make(MIXED));
-  // Year 2: only the three he learns, far apart. A person in opts.hide is left out until it is put in its place.
-  A.addView('lifeThree', make(['baby', 'child', 'adult'], [90, 250, 410], 500));
+  // another day in Year 2: a different family
+  A.addView('lifeFour', make(['baby', 'toddler', 'child', 'adult'], [80, 220, 370, 530], 620));
   // One person alone on a see-through page, for the scenes and the answer cards ('asleep' lies down).
   A.person = (id) => {
     const T = A.TONES[0];

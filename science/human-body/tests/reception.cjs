@@ -9,7 +9,7 @@ const LESSONS = [['outside', 'face', '1024x768'], ['outside', 'name', '768x1024'
   ['care', 'cleanhands', '768x1024'], ['care', 'foodwater', '1366x650'],
   ['outside', 'more', '768x1024'], ['outside', 'handsfeet', '1366x650'], ['outside', 'feet', '1024x768'], ['teeth', 'mouth', '768x1024'], ['outside', 'label', '1366x650'],
   ['outside', 'senses', '1024x768'], ['outside', 'smelltaste', '768x1024'], ['outside', 'skin', '1366x650'], ['outside', 'scenes', '1024x768'],
-  ['outside', 'back', '1366x650'], ['outside', 'missing', '768x1024']]
+  ['outside', 'back', '1366x650'], ['outside', 'missing', '768x1024'], ['growing', 'grow', '1366x650'], ['growing', 'order', '1024x768']]
   .filter(([, id]) => process.argv.length < 3 || process.argv.includes(id));
 
 async function run(browser, [ch, id, size]) {
@@ -91,6 +91,17 @@ async function run(browser, [ch, id, size]) {
       await page.mouse.move(hand[0], hand[1]); await page.mouse.down(); await page.mouse.move(hand[0] - 60 * hand[2], hand[1] - 200 * hand[2], { steps: 5 });
       if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + id + '-' + at.join('') + '-dance.png' });
       assert(await page.evaluate(() => myBodyGame.current.M.a.armR > 60), name + ': the person dances with his hand'); await page.mouse.up();
+      continue;
+    }
+    if (it.kind === 'years') {   // too far and too soon get their own clue; then he stops at the child
+      const pullTo = async (y) => {
+        const t = await page.evaluate((y) => { const Q = myBodyGame.current.Q, m = document.querySelector('#figure svg').getScreenCTM(), on = (x) => [x * m.a + m.e, Q.knobY * m.d + m.f]; return [on(Q.knobX()), on(Q.xAt(y))]; }, y);
+        await page.mouse.move(...t[0]); await page.mouse.down(); await page.mouse.move(...t[1], { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(400); return now();
+      };
+      const from = await page.evaluate(() => myBodyGame.current.start);
+      let s = await pullTo(from ? 16 : 1.5); assert.equal(s.tip, from ? 'I am nearly an adult. Go back a little.' : 'I am still a baby. Pull on.'); assert(!s.solved);
+      await page.waitForTimeout(900); s = await pullTo(from ? 2.6 : 19); assert.equal(s.tip, from ? 'I am still very little. Pull on.' : 'Now I am an adult. Go back a little.');
+      await page.waitForTimeout(900); s = await pullTo(7); assert(s.solved, name + ': he stops at the child');
       continue;
     }
     const act = it.kind === 'tap' ? tapPart : card;

@@ -111,6 +111,20 @@ def cut(name):
     return dict(box=c['box'], under=bool(c.get('hem')), **write(name, c, parts, np.asarray(img), M, k))
 
 
+def biggest(m, s=8):
+    """The piece without its crumbs: only the biggest patch of m stays (found on a small copy)."""
+    H, W = m.shape; small = m[:H // s * s, :W // s * s].reshape(H // s, s, W // s, s).any(axis=(1, 3)); left = small.copy(); best = []
+    while left.any():
+        todo = [tuple(int(v[0]) for v in np.nonzero(left))]; left[todo[0]] = False; patch = []
+        while todo:
+            y, x = todo.pop(); patch.append((y, x))
+            for q in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= q[0] < left.shape[0] and 0 <= q[1] < left.shape[1] and left[q]: left[q] = False; todo.append(q)
+        if len(patch) > len(best): best = patch
+    keep = np.zeros_like(small); keep[tuple(np.array(best).T)] = True
+    return m & np.pad(keep.repeat(s, 0).repeat(s, 1), ((0, H % s), (0, W % s)), mode='edge')
+
+
 def write(name, c, parts, px, M, k=1):
     """The pictures of each piece, and where it is. parts: { piece: (its shape, its joint) }, in the pixels of px; M: the whole outline."""
     H, W = M.shape
@@ -119,7 +133,7 @@ def write(name, c, parts, px, M, k=1):
     for n, (m, at) in parts.items():
         # two pixels over the cut, so no hair line shows between two pieces that stand still
         grown = np.asarray(L(m).filter(ImageFilter.MaxFilter(5))) > 128
-        whole = grown & M
+        whole = biggest(grown & M)
         # (only its own corner of the picture from here on: much quicker)
         ys, xs = np.nonzero(whole); pad = 26
         x0, x1, y0, y1 = max(0, xs.min() - pad), min(W, xs.max() + pad), max(0, ys.min() - pad), min(H, ys.max() + pad)
