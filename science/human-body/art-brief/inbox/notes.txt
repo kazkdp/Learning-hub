@@ -30,3 +30,13 @@ OK   sheet-wash: outline matches 100%, 106 KB, green background
 OK   sheet-food-1: outline matches 100%, 143 KB, green background
 OK   sheet-food-2: outline matches 100%, 175 KB, green background
 
+Part 6 group C - sheets 6 to 10
+All 30 cut-outs have separate boxes. The three molars line up closely.
+sheet-drinks - The lid is about 421 px wide and the pot rim is 364 px across. For a close fit, start at 86% of the painted lid size.
+sheet-tooth-food - Some larger nut pieces remain among the crumbs.
+OK   sheet-food-3: outline matches 100%, 128 KB, green background
+OK   sheet-drinks: outline matches 100%, 105 KB, green background
+OK   sheet-food-steps: outline matches 100%, 91 KB, green background
+OK   sheet-tooth-care: outline matches 100%, 98 KB, green background
+OK   sheet-tooth-food: outline matches 100%, 156 KB, green background
+
