@@ -206,7 +206,7 @@ function Reception({
         program.save({
           plots: [...new Set([...(program.program().plots || []), stageId(n)])]
         });
-        if (page?.gift) {
+        if (!paperLesson(n) && page?.gift) {
           board.lesson = page;
           await new Promise(done => board.question({
             ...page.gift,
