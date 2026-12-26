@@ -231,3 +231,157 @@ LivingScene.trees=(()=>{
   function start(api,props){return LivingScene.places.start(api,[],scene(api.w,props));}
   return {scene,start,X,Y,sunX,parts,centres,holes,glow,oak};
 })();
+
+// The same leaf supplies the veins on the paper and the leaf on the twig.
+LivingScene.wood=(()=>{
+  const chestnut='horse chestnut',names=['oak','holly',chestnut];
+  const species={
+    oak:{leaf:'oakLeaf',foot:.34,fruit:'acorn',brown:'autumnLeaf'},
+    holly:{leaf:'hollyLeaf',foot:.5,fruit:'berries',frame:'hollyFrame'},
+    [chestnut]:{leaf:'chestnutLeaf',foot:.5,fruit:'conker',brown:'brownChestnut',frame:'chestnutFrame'},
+    apple:{leaf:'appleLeaf',foot:.26},
+    birch:{brown:'brownBirch'}
+  };
+  const files=LivingScene.year.files('oakLeaf appleLeaf chestnutLeaf hollyLeaf tuft1 tuft2 lawn',
+    'frontFork hollyFrame chestnutFrame berries');
+  // Equalise the leaf papers, retaining changes in light across the veins.
+  function prepare(box){
+    for(const [key,{leaf}] of Object.entries(species)){
+      if(!leaf)continue;
+      const im=box.art[leaf],c=box.sheet(400,400),g=c.getContext('2d');
+      const k=390/Math.max(im.width,im.height);
+      g.drawImage(im,200-im.width*k/2,5,im.width*k,390);
+      const frame=g.getImageData(0,0,400,400),d=frame.data;
+      let sum=0,count=0;
+      for(let j=0;j<d.length;j+=4)if(d[j+3]>190){sum+=d[j+1];count++;}
+      for(let j=0;j<d.length;j+=4){
+        const l=d[j+1]-sum/count;
+        d[j]=110+l*1.15;d[j+1]=131+l;d[j+2]=50+l*.88;
+      }
+      g.putImageData(frame,0,0);box.art['pressed-'+key]=c;
+      box.cutout('pressed-'+key,c,400);
+    }
+  }
+  function fork(draw,name,x,y,size,shake=0){
+    draw('frontFork',x,y,size,{ax:.08,ay:.94});
+    for(const [i,[u,v,a]] of [[.63,-.7,.65],[.76,-.56,1.7],[.39,-.38,-.7],[.72,-.33,1.46]].entries()){
+      draw('pressed-'+name,x+u*size,y+v*size,size*.61,{ax:species[name].foot,ay:.97,rot:a+shake*(i%2?1:-1)});
+    }
+  }
+  return {files,species,names,prepare,fork};
+})();
+
+// A winter skeleton and fixed leaf joints. Coordinates below are relative
+// to the foot of a tree on a 300-unit square of paper.
+LivingScene.seasons=(()=>{
+  const {names:[oak,holly,chestnut],species}=LivingScene.wood;
+  const plans={
+    oak:{parts:[['oak-trunk',0,2,154,.5,1],['oak-bough0',7,-103,126,.05,.87,-.14],
+      ['oak-bough1',0,-104,126,.05,.87,.22,-1],['oak-bough2',0,-119,125,.05,.9,-.91],
+      ...[[-81,-160,-.48],[-46,-142,-.38],[1,-141,-.1],[46,-149,.29],[88,-164,.64]]
+        .map(([x,y,r])=>['oakTwig',x,y,78,.49,1,r])],size:50},
+    birch:{parts:[['birch-trunk',0,0,59,.5,1],...[1,-1].flatMap(d=>[
+      ['birch-bough0',0,-108,111,.05,.86,-.15*d,d],['birch-bough1',0,-144,107,.05,.88,-.64*d,d]])],size:45},
+    apple:{parts:[['appleFrame',0,0,218,.5,1]],size:51},
+    [chestnut]:{parts:[['chestnutFrame',0,0,255,.5,1]],size:57},
+    holly:{parts:[['hollyFrame',0,0,186,.54,1]],size:55,green:true},
+    fir:{parts:[['hillFir',0,0,182,.5,1]],green:true,ice:[[0,-241],[-24,-196],[38,-156],[-49,-118],[51,-75]]},
+    pine:{parts:[['hillPine',0,0,202,.5,1]],green:true,ice:[[3,-267],[-38,-240],[-73,-216],[61,-211],[35,-172]]}
+  };
+  const foliage={};
+  function prepare(box){
+    const {sheet,art,seeded,cutout}=box,parts={};
+    // Use the existing painted oak and birch parts, without a second set
+    // of shadows on the overlaps between a trunk and a fork.
+    LivingScene.paper.trees.prepare({...box,cutout:(key,c)=>parts[key]=c});
+    const rand=seeded(117);
+    for(const [name,plan] of Object.entries(plans)){
+      const c=sheet(640,600),g=c.getContext('2d');g.scale(2,2);g.translate(160,300);
+      for(const [key,x,y,width,ax,ay,rot=0,d=1] of plan.parts){
+        const im=parts[key]||art[key],height=width*im.height/im.width;
+        // Embed each twig base in the nearest solid part of its own bough.
+        let baseX=x,baseY=y;
+        if(key==='oakTwig'){
+          const r=32,patch=g.getImageData(320+x*2-r,600+y*2-r,2*r,2*r).data;
+          let best=Infinity;
+          for(let v=-r;v<r;v++)for(let u=-r;u<r;u++){
+            const d=u*u+v*v;
+            if(d<best&&patch[((v+r)*r*2+u+r)*4+3]>225){baseX=x+u/2;baseY=y+v/2;best=d;}
+          }
+        }
+        g.save();g.translate(baseX,baseY);g.rotate(rot);g.scale(d,1);
+        g.drawImage(im,-ax*width,-ay*height,width,height);g.restore();
+      }
+      cutout('winter-'+name,c,640);
+      if(plan.ice)continue;
+      const pixels=g.getImageData(0,0,640,600).data,points=foliage[name]=[];
+      // Find solid paper close to each intended joint, even on fine forks.
+      for(let y=45;y<210;y+=29)for(let x=38;x<300;x+=32){
+        let best=22,point;
+        for(let j=-21;j<=21;j++)for(let i=-21;i<=21;i++){
+          const p=((y+j)*1280+2*(x+i))*4+3;
+          if(pixels[p]<192||pixels[p+4]<164)continue;
+          const distance=Math.hypot(i,j);
+          if(distance<best){best=distance;point={x:x+i-160,y:y+j-300};}
+        }
+        if(!point||points.some(p=>Math.hypot(p.x-point.x,p.y-point.y)<20))continue;
+        const u=rand();
+        if(y<168)points.push({...point,u:rand(),angle:Math.atan2(point.x,-point.y-148)-1.03,
+          size:plan.size*.75,land:rand()*20-5,drift:28*(rand()-.5)});
+        points.push({...point,u,angle:Math.atan2(point.x,-point.y-148)+(rand()-.5)*1.66,
+          size:plan.size*(.85+.25*rand()),land:rand()*20-6,drift:40*(rand()-.5)});
+      }
+      const leaf=art[species[name]?.leaf||'appleLeaf'];
+      for(let i=-4;i<=10;i++){
+        const page=sheet(134,172),ctx=page.getContext('2d');
+        ctx.drawImage(leaf,0,0,134,172);
+        ctx.globalCompositeOperation='source-atop';
+        ctx.fillStyle=i<0?'#c9e553':i<6?'#eda322':'#c15c19';
+        ctx.globalAlpha=i<0?-i*.12:Math.min(i*.118,.8);ctx.fillRect(0,0,134,172);
+        cutout(name+'-season'+i,page,172);
+      }
+    }
+  }
+  LivingScene.paper.hill={files:{...LivingScene.paper.trees.files,...LivingScene.wood.files,
+    ...LivingScene.year.files('leafPile autumnLeaf hollyFruit','tabletop hillFir hillPine snowCap oakTwig budLeaf appleFrame')},prepare};
+  function tree(g,draw,w,name,x,y,scale,year,t=0,s={}){
+    const plan=plans[name],a=((year%4)+4)%4,ever=plan.green&&!s.bare;
+    const snow=w.part(a,1.43,1.98)*(1-w.part(a,2.12,2.67));
+    g.save();g.translate(x,y);g.scale(scale,scale);
+    g.rotate((s.sway||0)*.08*Math.sin(t*17));
+    draw('winter-'+name,0,0,320,{ay:1});
+    const cap=(x,y,width)=>{
+      if(snow)draw('snowCap',x,y,width,{ay:.87,sy:snow});
+    };
+    plan.ice?.forEach(([x,y])=>cap(x,y,58));
+    for(const [i,p] of (foliage[name]||[]).entries()){
+      const {u,size}=p,start=.67+.65*u;
+      const fall=ever?0:w.part(a,start,start+.49);
+      const newLeaf=w.part(a,2.5+.28*u,3.84+.12*u);
+      const grow=fall===1?newLeaf:1;
+      const tone=ever?0:fall===1?Math.round(-4*(1-newLeaf)):Math.round(10*w.part(a,.22+u*.41,start));
+      const ax=species[name]?.foot??.26;
+      const paint=(tone,x,y,k,r,sy=1)=>draw(name+'-season'+tone,x,y,size*k*.78,{ax,ay:.962,rot:r,sy});
+      if(fall>0){
+        const sway=Math.sin(fall*Math.PI),k=1-w.part(a,2.41+u*.47,3.49+u*.33);
+        const dx=fall*p.drift+Math.sin(10*fall+u*7)*sway*25;
+        const rot=w.mix(p.angle,Math.sign(p.x||1)*1.55,fall)+sway*Math.sin(12*fall)*1.2;
+        if(k)paint(10,p.x+dx,w.mix(p.y,p.land,fall),k,rot,1-.4*fall);
+      }
+      if((!fall||fall===1)&&grow){
+        const r=p.angle+.035*Math.sin(1.7*t+i)+.5*(1-grow);
+        paint(tone,p.x,p.y,grow,r);
+        if(ever&&i%5===1)draw('berries',p.x,p.y,23,{ay:.05,rot:.18*Math.sin(t+i)});
+        if(ever&&i%3===0){
+          const slide=s.slide||0;
+          cap(p.x+Math.sin(r)*size*.5+slide*15,
+            w.mix(p.y-Math.cos(r)*size*.5-9,p.land,slide*slide),44);
+        }
+      }
+    }
+    if(s.shine)draw('star',-66+130*s.shine,-193,39*Math.sin(s.shine*Math.PI));
+    draw('tuft2',-21,8,56,{ay:1});
+    g.restore();
+  }
+  return {tree,plans};
+})();

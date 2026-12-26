@@ -130,3 +130,21 @@
 #room[data-screen="board"] #actions:has(.skin-tile) {
   display:grid;grid-template-columns:repeat(2,max-content);justify-items:center;
 }
+.scene-thing.long-word,.label-slot.long-word {font-size:20px;line-height:1.02;padding:7px 9px 2px;min-width:0;white-space:normal}
+.paper-scene .label-slot.long-word.filled {min-width:0;padding:7px 9px 2px}
+.long-word::before {top:2px!important;width:6px!important;height:6px!important}
+.year-wheel {position:absolute;bottom:2%;left:50%;translate:-50% 0;width:min(32cqw,45cqh)}
+.year-wheel .cycle {width:100%}
+.year-wheel .cycle-stop .scene-print {border-width:2px}
+.year-wheel+.paper-cue {--tag:68px;height:29px}
+.year-prints {position:absolute;bottom:3%;left:2%;display:grid;grid-template-columns:repeat(2,10cqw);gap:4px}
+.photo-choices,.tree-cards {display:flex;width:96%;gap:2%;justify-content:center}
+.photo-choices button {width:30%;min-width:0;border:none;padding:0;background:none;rotate:-2deg}
+.photo-choices button:nth-child(even){rotate:2deg}
+.photo-choices .chosen {outline:5px solid #41815d}
+.tree-cards>button {border:0;box-shadow:1px 5px 7px #4932186b;background:#fffaeb;border-radius:12px;color:#433a22;
+  width:45%;padding:3%;font-weight:bold;font-size:clamp(19px,4cqw,32px)}
+.tree-cards>button div {display:flex;gap:4%;height:22cqw;align-items:center}
+.tree-cards .scene-print {width:48%}
+.open-tab.flip-tag {--tag:83px;height:36px;top:81%;translate:-50% 0;touch-action:none;pointer-events:auto;border:none;cursor:grab}
+.sorting-paper .paper-album.three-prints {background:#f8ebcb url(../../../kit/art/paper-linen.webp) center/256px;background-blend-mode:multiply;border-radius:12px}

@@ -63,6 +63,16 @@ async function open(id, faults) {
   await page.goto(page0 + '?ch=' + at.ch + '&move=' + at.move);
   await page.waitForFunction(() => window.LivingThingsGame?.board);
   await page.waitForTimeout(500);
+  if (flag('goes') && ['tree-names','tree-year','roots-stems'].includes(id)) {
+    await page.waitForFunction(()=>document.querySelector('.scene-cover')?.width>300);
+    const cover = await page.evaluate(([key,move])=>{
+      const stage=Plants.STAGES[move-1],title=LivingScene.lessons[key].title;
+      return stage.id===key && stage.name===title && document.getElementById('line').textContent===title &&
+        document.getElementById('stageLine').textContent.includes(title);
+    },[id,at.move]);
+    if(!cover)faults.push('Cover, chapter and stage title disagree');
+    await page.screenshot({path:join(out,id+'-cover.jpg')});
+  }
   return { page, scene:at.scene, close: () => context.close() };
 }
 
@@ -415,6 +425,41 @@ async function sceneLesson(id,probe,errors) {
     const {w,c}=LivingThingsGame.scene;
     return c.inPage(w.toPic(x,y));
   },[x,y]);
+  async function rubbing(film=false){
+    const paper='[data-brush="paper"]';
+    await centre(paper);
+    if(film)await tablet('turn');
+    if(film)await press('[aria-label="crayon 1"]');
+    await press(paper);await wait(350);
+    for(let i=0;i<6&&await page.locator(paper).count();i++){
+      const at=await stagePoint(i%2?105:-105,-20+i*40),to=await stagePoint(i%2?-105:105,-17+i*40);
+      await page.mouse.move(at.x,at.y);await page.mouse.down();
+      await page.mouse.move(to.x,to.y,{steps:2});await page.mouse.up();
+      if(film&&i===1)await still('1   Fast strokes',scene);
+    }
+    await page.locator(paper).waitFor({state:'detached'});
+  }
+  async function rubbingTurn(){
+    page.setDefaultTimeout(26000);
+    const names=['oak','holly','horse chestnut'];
+    for(const [i,n] of names.entries()){
+      await rubbing(!i);
+      if(i===0)await still('2   Edge and veins',scene);
+      const a=await centre(pull('paper'));
+      await page.mouse.move(a.x,a.y);await page.mouse.down();
+      const to=await stagePoint(25,-59);
+      await page.mouse.move(to.x,(to.y+a.y)/2,{steps:6});
+      if(!i)await still('3   Lifting the corner',scene);
+      await page.mouse.move(to.x,to.y,{steps:6});await page.mouse.up();
+      await centre(item(n));if(i===1)await still('5   Holly leaf',scene);
+      await put(n,tag(n),i!==1);
+      if(i===2)await page.waitForFunction(()=>LivingThingsGame.scene.w.S.split>.6);
+      else await page.waitForFunction(()=>LivingThingsGame.scene.w.S.drop===1);
+      await still(['4   Acorn','6   Berries','7   Inside the case'][i],scene);
+    }
+    await centre(tag('oak'));await wait(440);
+    await still('8   Pegged prints',scene);await hang(names);
+  }
   async function flowerTurn(){
     await speed(1);
     for(const [i,name] of ['daisy','dandelion','buttercup'].entries()){
@@ -677,6 +722,59 @@ async function sceneLesson(id,probe,errors) {
     await wait(220); await page.mouse.up();
     await page.locator('.cycle[data-settled="seed"]').waitFor();
   }
+  async function season(i,frames={}){
+    const ring=page.locator('.year-wheel .cycle.is-turning');
+    await ring.waitFor();
+    const b=await ring.boundingBox(),a=await page.evaluate(()=>LivingThingsGame.scene.w.S.at);
+    const point=t=>page.mouse.move(b.x+b.width*(.5+.375*Math.cos(t)),b.y+b.height*(.5-.375*Math.sin(t)));
+    await point(0);await page.mouse.down();
+    for(let j=1;j<=12;j++){
+      await point((i-a)*Math.PI*j/24);
+      if(frames[j])await still(frames[j],scene);
+    }
+    await page.mouse.up();
+    await page.locator('.cycle[data-settled="'+['summer','autumn','winter','spring'][i%4]+'"]').waitFor();
+  }
+  async function blossomTurn(){
+    const sun=pull('Sun');
+    for(let i=0;i<3;i++){
+      await centre(sun);await wait(630);
+      if(!i)await tablet('turn');
+      const a=await stagePoint(-265,-148);
+      await page.mouse.move(a.x,a.y);await page.mouse.down();
+      const frames=[{6:'1   Petals unfold'},{4:'3   Loose petals',11:'4   Small green fruit'},{4:'5   Swelling',9:'6   Ripening'}][i];
+      for(let j=1;j<=12;j++){
+        const b=await stagePoint(-265+530*j/12,-148-28*Math.sin(j*Math.PI/12));
+        await page.mouse.move(b.x,b.y);
+        if(frames[j])await still(frames[j],scene);
+      }
+      await page.mouse.up();await page.locator(sun).waitFor({state:'detached'});
+      if(!i){await centre(tag('petal2'));await still('2   Blossom',scene);await press(tag('petal2'));}
+    }
+    await centre(tag('apple'));await still('7   Ripe',scene);await press(tag('apple'));
+    await centre(pull('apple'));await wait(650);
+    const a=await centre(pull('apple')),b=await stagePoint(195,9);
+    await page.mouse.move(a.x,a.y);await page.mouse.down();
+    await page.mouse.move(b.x,b.y,{steps:12});await page.mouse.up();
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.photos?.[5]?.y===171);
+    await still('8   Seeds inside',scene);
+    await centre(tag('fruit'));await wait(550);await hang(['fruit','petal']);
+  }
+  async function yearTurn(){
+    await speed(1.8);await tablet('turn');
+    await still('1   Two green crowns',scene);
+    await season(1,{7:'2   Changing colour',12:'3   First leaves loose'});
+    await page.waitForFunction(()=>document.querySelector('#line').innerText.trim()==='turn');
+    await wait(1800);
+    await season(2,{4:'4   Drifting down'});
+    await centre(tag('holly'));await still('5   Winter',scene);
+    await press(tag('holly'));await page.waitForFunction(()=>LivingThingsGame.scene.w.S.slide>.28);
+    await still('6   Sliding snow',scene);await wait(1900);
+    await season(3,{12:'7   New leaves'});
+    await press(tag('oak'));await page.locator('.year-prints canvas').nth(3).waitFor();await wait(2100);
+    await still('8   The oak’s year',scene);await season(2);
+    await centre(tag('evergreen'));await wait(620);await hang(['evergreen','deciduous']);
+  }
   async function roundTurn() {
     const width = (await page.locator(scene).boundingBox()).width;
     for (let day=1;day<=2;day++) {
@@ -738,7 +836,11 @@ async function sceneLesson(id,probe,errors) {
     // Dispatch on the first visible gesture, independently of the stage id.
     if(id!=='plant-tree')await page.waitForFunction(()=>document.querySelector('[data-door],[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch],[data-view]'));
     const album = await page.locator(item('seed')).count();
-    if(id==="reptiles")await wallTurn();
+    if(id==='roots-stems'){
+      await blossomTurn();
+    }else if(id==='tree-year')await yearTurn();
+    else if(id==='tree-names')await rubbingTurn();
+    else if(id==="reptiles")await wallTurn();
     else if(id==="amphibians")await lifeTurn();
     else if(id==="fish-birds")await pondTurn();
     else if(id==="plant-tree")await treeTurn();
@@ -846,7 +948,73 @@ async function sceneLesson(id,probe,errors) {
         if(heard.changed)errors.push('Hearing the word affected the answer');
         if(heard.words.at(-1)!==q.read || heard.words.length!==spoken.length+1)errors.push('Speaker did not read '+q.read+' immediately');
       }
-      if(q.kind==='wallWords'){
+      if(q.kind==='point'&&id==='roots-stems'){
+        await miss(wrong);await press(item(right));
+      }else if(q.kind==='inspect'&&id==='roots-stems'){
+        if(q.tabs){
+          for(const n of ['carrot',right]){
+            const button='[data-open="'+n+'"]';
+            if(n===right)await drag(button,106,0);else await press(button);
+            await page.locator(button).waitFor({state:'detached'});
+            if(await page.evaluate(()=>sceneRecords.length||document.querySelector('.scene-glow')))errors.push('Opening counted as an answer');
+          }
+        }
+        await miss(wrong);await press(item(right));
+        if(!q.tabs)await press(pull(right));
+      }else if(q.kind==='words'&&id==='roots-stems'){
+        if(q.step===3)await tablet('many');
+        await miss(wrong,tag(right));await hang(q.choices);
+      }else if(q.kind==='sequence'&&id==='roots-stems'){
+        await miss(wrong,slot(q.gap??0));
+        if(q.gap==null)await ordered(q.sequence);else await put(right,slot(q.gap),true);
+        if(q.day){
+          await centre(item('pumpkin'));await wait(760);await press(item('leaf'));
+          await page.waitForFunction(()=>document.querySelector('#feedback').textContent==='Seeds grow inside the fruit.');
+          await wait(910);await press(item('pumpkin'));await press(pull('pumpkin'));
+          await centre(tag('petal'));await wait(750);await hang(['fruit','petal']);
+        }
+      }else if(q.kind==='stopYear'){
+        await season(1);
+        await page.waitForFunction(t=>document.querySelector('#line').textContent===t,q.tip);
+        if(await page.evaluate(()=>sceneRecords.length))errors.push('A turn counted as an answer');
+        await season(2);
+      }else if(q.kind==='seasonWords'){
+        await miss(wrong,tag(right));await hang(q.choices);
+      }else if(q.kind==='compare'&&id==='tree-year'){
+        if(q.wheel){
+          await season(q.day?4:2);
+          if(await page.evaluate(()=>sceneRecords.length))errors.push('Turning was scored');
+          await wait(q.day?1250:500);
+        }
+        await miss(wrong);await press(item(right));
+        if(q.day){await wait(1400);await press(item(wrong));await wait(1150);await hang(['evergreen','deciduous']);}
+      }else if(q.kind==='sortTrees'){
+        await tablet('many');
+        await miss(right,tag('deciduous'));
+        for(const n of q.choices){await put(n,tag(['fir','holly'].includes(n)?'evergreen':'deciduous'),true);await wait(900);}
+      }else if(q.kind==='pictures'&&q.sequence){
+        const first=q.fixed?1:0;
+        await miss(wrong,slot(first));
+        for(const [i,n] of q.sequence.entries()){
+          if(i<first)continue;
+          await put(n,slot(i),true);await page.locator(slot(i)+' canvas').waitFor();await wait(820);
+        }
+      }else if(q.kind==='pictures'){
+        await miss(wrong);if(q.id==='year-why')await miss('berry');
+        await press(item(right));
+      }else if(q.kind==='findLeaf'){
+        if(q.rubbing&&!q.half)await rubbing();
+        await miss(q.both?q.choices[2]:wrong);
+        await press(item(q.both?"small":right));
+        if(q.both){await wait(850);await press(item(right));}
+      }else if(q.kind==='returnLeaves'){
+        if(!q.day)await tablet('many');
+        await miss(wrong,tag(right));
+        for(const n of q.choices){await put(n,tag(n),true);await wait(920);}
+        if(q.day)await hang(q.choices);
+      }else if(q.kind==='rubWords'){
+        await miss(wrong,tag(right));await hang(q.choices);
+      }else if(q.kind==='wallWords'){
         if(q.step===3)await tablet('labels');
         await miss(wrong,tag(right));await hang(q.choices);
       }else if(q.kind==='sortSkin'){
@@ -1038,9 +1206,9 @@ async function sceneLesson(id,probe,errors) {
       await page.waitForFunction(() => sceneRecords.length > 0);
       if (q.id === 'grow-marigold-next') await still('8   First leaves','.paper-scene');
       if (await page.evaluate(looking => sceneRecords.length !== 1 || sceneRecords[0].clean!==looking ||
-          sceneRecords[0].support !== (looking?'none':'prompted'),q.kind==='seek'))
+          sceneRecords[0].support !== (looking?'none':'prompted'),q.kind==='seek'||q.kind==='stopYear'))
         errors.push('The corrected answer was not recorded exactly once as helped');
-      if (q.sequence && !q.gap && await page.locator('.photo-slot canvas').count() !== q.sequence.length) errors.push('The album is incomplete');
+      if (q.sequence && !q.gap && q.id!=='fruit-tomato' && await page.locator('.photo-slot canvas').count() !== q.sequence.length) errors.push('The album is incomplete');
       await press('#stripBtn');
     });
   }

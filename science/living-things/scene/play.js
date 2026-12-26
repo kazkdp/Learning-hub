@@ -177,7 +177,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
   frame.threads = function(ctx) {
     if (S.threads <= 0) return;
     for (const n in SLOTS) {
-      const s = SLOTS[n], t = part(S.threads, 0, 1), side = Math.abs(slotX(s) - s.px) < 9 ? 0 : Math.sign(s.x), x = mix(s.px, slotX(s) - side * tagSize().w / 2 / cam.s, t), y = mix(s.py, s.y, t);
+      const s = SLOTS[n], t = part(S.threads, 0, 1), side = tagSize().fit || Math.abs(slotX(s) - s.px) < 9 ? 0 : Math.sign(s.x), x = mix(s.px, slotX(s) - side * tagSize().w / 2 / cam.s, t), y = mix(s.py, s.y, t);
       for (const [c, w, d] of [['rgba(40,30,8,.32)', 4, 3], ['#fff8e4', 3, 0]]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(s.px, s.py + d); ctx.quadraticCurveTo((s.px + x) / 2, (s.py + y) / 2 + 12 + d, x, y + d); ctx.stroke(); }
       ctx.fillStyle = '#d9822b'; ctx.beginPath(); ctx.arc(s.px, s.py, 6.5, 0, TAU); ctx.fill(); ctx.strokeStyle = '#fff8e4'; ctx.lineWidth = 2.5; ctx.stroke();
     }
@@ -419,14 +419,14 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     photo(t.el, shot, name); t.el.dataset.photo = name;
     return t;
   }
-  async function order(shots, names, shuffled, line, result = {}, missing) {
+  async function order(shots, names, shuffled, line, result = {}, missing, fixed) {
     const desk = add(pic, 'sorting-paper');
     const old = album, origins = old && Array.from(old.children,centre);
-    album = page(desk, missing == null ? names.length : names.length-1); old?.remove();
+    album = page(desk, missing == null ? names.length : fixed?.count || names.length-1); old?.remove();
     const slots = [...album.children];
     slots.forEach((el,i) => {
       el.dataset.index = i;
-      el.disabled = missing != null && missing !== i;
+      el.disabled = missing != null ? missing !== i : !!fixed?.includes(i);
       if (el.disabled) photo(el,shots[i],names[i]);
     });
     const size = Math.min(134, (tray.clientWidth-60)/2, (tray.clientHeight-(S.guided?90:48))/(shuffled.length>2?2:1));
@@ -569,7 +569,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
       async function take(t,shown = false) {
         if (busy || t.locked || (!shown && !result.allow(t))) return;
         quiet(); strip.clear();
-        if (t !== answer && !(S.outside && t.name === answer.name)) {
+        if (t !== answer && !q.accept?.(t.name) && !(S.outside && t.name === answer.name)) {
           t.locked = true; t.el.disabled = true; t.el.classList.add('scene-used');
           result.wrong(t); arm();
           if (result.misses >= 2) answer.el.classList.add('scene-glow');
@@ -624,6 +624,7 @@ LivingScene.labels = async function({w,c,pic,add,match},q,result,tags) {
     const { S,frame,toPic } = w;
     const z = c.tagSize(), places = [];
     const words = q.order.map(name => c.thing(name,z.w,z.h,name,{tag:true}));
+    if(z.fit) for(const t of words)t.el.classList.add('long-word');
     const threads = {};
     for (const [id,t] of Object.entries(tags)) {
       const label = q.order.includes(id);
@@ -631,6 +632,7 @@ LivingScene.labels = async function({w,c,pic,add,match},q,result,tags) {
       el.dataset.part = id; el.setAttribute('aria-label',label?'Empty tag':'Seed');
       if (label) {
         threads[id] = t;
+        if(z.fit)el.classList.add("long-word");
         el.style.width = z.w+'px'; el.style.height = z.h+'px';
       }
       places.push(el);

@@ -58,7 +58,7 @@ LivingScene.gestures = function({w,c,pic,add}) {
 };
 
 // A pull stays where he leaves it. Tapping or pressing Enter completes the stroke.
-LivingScene.stroke = async function(api,{name,line,point,set,result,offset,preview,axis = 'x',size = 84}) {
+LivingScene.stroke = async function(api,{name,line,point,set,result,offset,preview,word='pull',axis = 'x',size = 84}) {
   const {w,c,pic} = api, ui = LivingScene.gestures(api);
   let at = 0, hold, busy = false;
   const move = n => { at = w.clamp(n); set(at); };
@@ -66,7 +66,7 @@ LivingScene.stroke = async function(api,{name,line,point,set,result,offset,previ
   const el = ui.mark(name,from,'walker');
   el.style.width = size+'px'; el.style.height = Math.min(size,80)+'px';
   el.dataset.pull = name;
-  const hint = ui.cue('pull',from,()=>point(1),k=>{ at = .13*k; (preview || set)(at); },offset);
+  const hint = ui.cue(word,from,()=>point(1),k=>{ at = .13*k; (preview || set)(at); },offset);
   await new Promise(done => {
     async function finish(shown = false) {
       if (busy) return;

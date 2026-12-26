@@ -9,10 +9,10 @@ LivingScene.exposures = function(w,species) {
   head.span = LivingScene.species[species].disc*4.3;
   return [seed,little,flower,head];
 };
-LivingScene.wheel = async function(api,missing = [],start = 0) {
+LivingScene.wheel = async function(api,missing = [],start = 0,year) {
   const {w,pic,add,photo} = api;
-  const pictures = LivingScene.exposures(w,w.S.species);
-  const names = LivingScene.cycle, desk = add(pic,'sorting-paper'), plate = add(desk,'cycle');
+  const pictures = year?.pictures || LivingScene.exposures(w,w.S.species);
+  const names = year?.names || LivingScene.cycle, desk = add(pic,year?'year-wheel':'sorting-paper'), plate = add(desk,'cycle');
   const disc = add(plate,'cycle-disc');
   const stops = names.map((name,i)=>{
     const el = add(disc,'cycle-stop','button');
@@ -25,7 +25,7 @@ LivingScene.wheel = async function(api,missing = [],start = 0) {
   const step = Math.PI/2;
   let index, angle = -start*step;
   function draw(a,quiet = false) {
-    angle = a; plate.style.setProperty('--angle',a+'rad');
+    angle = a; year?.turn(-a/step); plate.style.setProperty('--angle',a+'rad');
     const next = Math.round(-a/step);
     if (next === index || (index!=null && Math.abs(a+next*step)>.17 &&
       Math.abs(a+index*step)<step)) return;
@@ -35,12 +35,12 @@ LivingScene.wheel = async function(api,missing = [],start = 0) {
     stops.forEach((el,i)=>el.classList.toggle('is-top',!missing.length && el.dataset.index == (index%4+4)%4));
   }
   draw(angle);
-  await w.tween(.82,k=>desk.style.translate = '0 '+(1-k)*100+'%');
-  return {desk,plate,pictures,stops,draw,get angle(){return angle;}};
+  await w.tween(.82,k=>desk.style.translate = (year?'-50% ':'0 ')+(1-k)*100+'%');
+  return {desk,plate,pictures,stops,draw,year,get angle(){return angle;}};
 };
 
 LivingScene.spin = async function(api,wheel,line,goal,result,onRound) {
-  const {w,c,pic} = api, {plate,stops,draw} = wheel;
+  const {w,c,pic} = api, {plate,stops,draw,year} = wheel;
   const step = Math.PI/2, wrap = a=>Math.atan2(Math.sin(a),Math.cos(a));
   const ui = LivingScene.gestures(api);
   plate.classList.add('is-turning');
@@ -50,8 +50,11 @@ LivingScene.spin = async function(api,wheel,line,goal,result,onRound) {
     return {x:r.left-b.left-pic.clientLeft+r.width*(.5+.234*Math.cos(a)),
       y:r.top-b.top-pic.clientTop+r.height*(.5+.234*Math.sin(a))};
   };
-  const from = () => local(wheel.angle+.79);
-  const preview = ui.cue('turn',from,()=>local(wheel.angle+1.33),k=>draw(.54*k,true),[0,0]);
+  const from = () => local(year?.79:wheel.angle+.79);
+  const initial=wheel.angle;
+  const preview = ui.cue('turn',from,()=>local(year?.24:wheel.angle+1.33),
+    k=>draw(year?initial-.38*k:.54*k,true),year?[62,24]:[0,0]);
+  if(year){wheel.layout=ui.layout;preview.tag.dataset.move='wheel';}
   const theta = e=>{
     const p = c.centre(plate);
     return Math.atan2(e.clientY-p.y,e.clientX-p.x);
@@ -64,7 +67,12 @@ LivingScene.spin = async function(api,wheel,line,goal,result,onRound) {
     }
   };
   await new Promise(done=>{
+    if(year)wheel.close=()=>{
+      glide++;preview.clear();ui.clear();plate.classList.remove('is-turning');
+      stops.forEach(el=>el.disabled=true);done();
+    };
     function arm() {
+      if(year)return;
       const wanted = stops[LivingScene.cycle.indexOf(goal)] || stops[0];
       c.ready(line,()=>preview.tag,()=>wanted,()=>{
         used(); result?.assist();
@@ -74,16 +82,17 @@ LivingScene.spin = async function(api,wheel,line,goal,result,onRound) {
     async function settle(to,v=0,shown=false) {
       const mine = ++glide;
       const start = wheel.angle;
-      const target = Math.round((to+v*.14)/step)*step;
+      const target = Math.round((to+(year?0:v*.14))/step)*step;
       // The release velocity decays, followed by a short spring into the detent.
-      const coast = w.clamp(v*.1,-.58,.58);
+      const coast = year?0:w.clamp(v*.1,-.58,.58);
       if (coast) await w.tween(.18,k=>{if (mine===glide) advance(start+coast*k);},t=>1-(1-t)**2);
       const a = wheel.angle;
       await w.tween(.34+Math.abs(target-a)*.36,k=>{
         if (mine===glide) advance(w.mix(a,target,k));
-      },w.still ? undefined : w.pop);
+      },w.still || year ? undefined : w.pop);
       if (mine!==glide) return;
       plate.dataset.settled = plate.dataset.top;
+      if(year){year.stop(plate.dataset.top,-wheel.angle/step);return;}
       if (!goal) {
         if (rounds>=2) { c.quiet(); done(); }
         else arm();
@@ -101,6 +110,7 @@ LivingScene.spin = async function(api,wheel,line,goal,result,onRound) {
       stops.forEach(el=>el.disabled=true);
       done();
     }
+    if(year)wheel.help=to=>{used();settle(-to*step);};
     pic.onpointerdown = e=>{
       if (hold || !(plate.contains(e.target) || preview.tag.contains(e.target))) return;
       used(); pic.setPointerCapture(e.pointerId);
