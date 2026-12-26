@@ -10,6 +10,8 @@ For the next Claude thread. Written 26 Dec 2026.
 - **Written, waiting for Kas’s yes:** the scripts for lessons 13 and 14 (Make a picnic, Who ate it?), in `SCRIPT-YEAR-1.md`.
 - After lesson 14, Year 1 is finished. “Living or not living” (`living-or-not`) then comes out of Year 1, because Year 2 teaches it. Then the Year 2 plan comes next, made the same way.
 
+- **Now (26 Dec, afternoon): better movement first.** Kas found the animals flat (folded paintings, turning round) and too much brushing and hiding. He said yes to the heron in `example-animal/`. `FIX-MOVEMENT.md` lists what changes in every lesson. ChatGPT does it in three parts on `living-things-better-movement`, which starts from its lessons 10 to 12. Those three are not live and wait for this. Lessons 13 and 14 come after.
+
 ## How a batch goes
 
 1. Claude writes the script for two or three lessons, in the same shape as the ones before. Check every go: a real wrong answer, every choice named, a clue that points to the right one, true facts, everything shown before it is asked, and pictures that exist.
