@@ -602,14 +602,13 @@ ChatGPT puts these in `ch-animals.js` and `kit/curriculum.js`. The stage ids and
 
 ## Pictures for lessons 7 to 9
 
-**Use these.** In `art/plants/`: oakLeaf, hollyLeaf, chestnutLeaf, appleLeaf, acorn, conker, hollyFruit, autumnLeaf, leafPile, appleInside, appleFlower, silkPetal, fruitlet, ripeApple, carrot, carrotCut, lettuce, tomato, tomatoInside. The oak and the birch in parts are in `scene/trees.js`, the wheel in `scene/wheel.js`, and the Sun and the photos in `scene/`. holly, pine, birchBare and tomatoPlant show what the new parts must look like.
+**Use these.** In `art/plants/`: oakLeaf, hollyLeaf, chestnutLeaf, appleLeaf, acorn, conker, case and openCase (the conker’s case, shut and open), hollyFruit, autumnLeaf, leafPile, appleInside, appleFlower, silkPetal, fruitlet, ripeApple, carrot, carrotCut, lettuce, tomato, tomatoInside. The oak and the birch in parts are in `scene/trees.js`, the wheel in `scene/wheel.js`, and the Sun and the photos in `scene/`. holly, pine, birchBare and tomatoPlant show what the new parts must look like.
 
 | Paint | What it needs |
 |---|---|
 | Table and string | A wooden table top, a sheet of paper, four crayons, a string with pegs |
 | The rubbings | None. The code makes them from the edge and the lines of the leaf pictures |
 | Horse chestnut and birch leaf | Both brown, to lie on the ground |
-| The conker’s case | Green and spiky, in two halves that open |
 | Holly, in parts | Trunk, branches and bunches of leaves with a few berries. Snow to lie on them |
 | Horse chestnut and apple tree, in parts | Trunk with bare branches, and bunches of leaves that can fall |
 | Fir and pine | Evergreen, with snow to lie on them |
