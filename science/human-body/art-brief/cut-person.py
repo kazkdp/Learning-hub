@@ -24,10 +24,15 @@ PEOPLE = {
     'body': dict(ADULT, src='body-front-clothed.webp', guide='body-front-v2.png'),
     'bones': dict(ADULT, src='skeleton.webp', of='body', guide='body-front-v2.png'),
     'muscles': dict(ADULT, src='muscles-front.webp', of='body', guide='body-front-v2.png'),
-    # stand-in until `person-child` is painted: the small child of the "life" sheet, three times its size
-    'child': dict(src='child.webp', scale=3, mid=82, joints=dict(neck=(81.5, 77), shoulder=(48.5, 98), elbow=(39, 148), wrist=(27, 188), hip=(63.5, 201), knee=(64, 262), ankle=(66, 325)),
-                  gap=[(48.5, 98), (48.5, 118), (48.8, 146), (46, 170), (41, 190), (38, 236)], crotch=215, hem=192, box=(0, 0, 164, 363)),
+    # the same person at other ages (ChatGPT, 26 Dec 2026)
+    'child': dict(src='person-child.webp', mid=313, joints=dict(neck=(313, 262), shoulder=(157, 347), elbow=(125, 560), wrist=(84, 706), hip=(237, 760), knee=(232, 1010), ankle=(212, 1280)),
+                  gap=[(157, 347), (191, 420), (193, 480), (180, 560), (150, 650), (130, 720), (120, 870)], crotch=800, hem=690, box=(0, 0, 189, 420)),
+    'baby': dict(src='person-baby.webp', mid=433, joints=dict(neck=(433, 380), shoulder=(290, 440), elbow=(195, 580), wrist=(118, 668), hip=(330, 850), knee=(265, 1010), ankle=(235, 1245)),
+                 gap=[(290, 440), (276, 500), (268, 560), (262, 640), (250, 720), (200, 780), (165, 850)], crotch=960, hem=755, box=(0, 0, 260.1, 420)),
+    'older': dict(src='person-older.webp', mid=327, joints=dict(neck=(327, 262), shoulder=(166, 350), elbow=(134, 560), wrist=(84, 712), hip=(247, 760), knee=(240, 1005), ankle=(228, 1280)),
+                  gap=[(166, 350), (197, 430), (195, 500), (182, 570), (150, 660), (130, 720), (120, 870)], crotch=800, hem=690, box=(0, 0, 196.5, 420)),
 }
+ARM, LEG = ('upperArm', 'lowerArm', 'hand'), ('upperLeg', 'lowerLeg', 'foot')
 CHAIN = dict(upperArm=('shoulder', 'elbow'), lowerArm=('elbow', 'wrist'), hand=('wrist', None), upperLeg=('hip', 'knee'), lowerLeg=('knee', 'ankle'), foot=('ankle', None))
 EDGE, SHADOW = (252, 248, 240), (58, 40, 20)
 
@@ -46,10 +51,10 @@ def matte(c):
             ImageDraw.floodfill(f, (0, 0), 90)
             m = np.asarray(ImageOps.crop(f, 2).point(lambda v: 0 if v == 90 else 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))) > 128
         return im.convert('RGB'), m
-    im = im.convert('RGBA'); im = im.resize((im.width * c['scale'], im.height * c['scale']), Image.LANCZOS)
+    im = im.convert('RGBA')
     a = im.getchannel('A').filter(ImageFilter.GaussianBlur(1.6))
     m = np.asarray(a) > 212
-    m &= ~((np.asarray(im.convert('RGB')).min(-1) > 205) & (np.arange(im.height)[:, None] > c['joints']['neck'][1] * c['scale']))   # scraps of white page beside the clothes
+    m &= ~((np.asarray(im.convert('RGB')).min(-1) > 205) & (np.arange(im.height)[:, None] > c['joints']['neck'][1]))   # scraps of white page beside the clothes
     # the colour of the edge comes from a little further in, so no pale or green rim is cut out with it
     rgb = im.convert('RGB'); solid = np.asarray(im.getchannel('A').filter(ImageFilter.MinFilter(7))) > 200
     px, w = np.asarray(rgb).astype('float32') * solid[..., None], solid.astype('float32')
@@ -96,7 +101,12 @@ def cut(name):
     for n, m in side.items():
         a = J[CHAIN[n][0]]
         parts[n + 'R'] = (m & M, a); parts[n + 'L'] = (flip(m) & M, mirror(a))
-    px = np.asarray(img).copy()
+    return dict(box=c['box'], under=bool(c.get('hem')), **write(name, c, parts, np.asarray(img), M, k))
+
+
+def write(name, c, parts, px, M, k=1):
+    """The pictures of each piece, and where it is. parts: { piece: (its shape, its joint) }, in the pixels of px; M: the whole outline."""
+    H, W = M.shape
     unit = c['box'][2] / W; bx, by = c['box'][:2]; data = {}
     L = lambda a: Image.fromarray((a * 255).clip(0, 255).astype('uint8'))
     for n, (m, at) in parts.items():
@@ -134,12 +144,42 @@ def cut(name):
             f = OUT / f"{name}-{n}{'' if key == 'src' else '-' + key}.webp"
             pic.save(f, quality=q, method=6)
             d[key] = f'human-body/art/person/{f.name}?v=' + hashlib.md5(f.read_bytes()).hexdigest()[:8]
-    return dict(box=c['box'], pad=round(40 * unit, 2), under=bool(c.get('hem')), parts=data)
+    return dict(pad=round(40 * unit, 2), parts=data)
+
+
+# The grown-up from the side, facing right (sheet-side: five loose pieces, each painted at its own size). [scale, x, y] puts a piece on
+# the page, in units; the joints are in the pixels of the piece. The far arm and leg are the same pictures, a little darker (person.js).
+SIDE = dict(box=(0, 0, 420, 900), per=1.75, pieces=dict(
+    head=dict(src='side-head.webp', at=(.475, 157, 8), joints=[(108, 385)]),
+    body=dict(src='side-body.webp', at=(.47, 149, 150), joints=[]),
+    arm=dict(src='side-arm.webp', at=(.455, 166, 188), joints=[(72, 62), (52, 345), (52, 608)], names=ARM),
+    leg=dict(src='side-leg.webp', at=(.565, 153, 393), joints=[(98, 105), (92, 440), (60, 808)], names=LEG)))
+
+
+def cut_side():
+    k = SIDE['per']; W, H = int(SIDE['box'][2] * k), int(SIDE['box'][3] * k); out = dict(box=SIDE['box'], side=True, under=False, pad=0, parts={})
+    yy, xx = np.mgrid[:H, :W]
+    for part, c in SIDE['pieces'].items():
+        s, x, y = c['at']; im = Image.open(HB / 'art' / c['src']).convert('RGBA')
+        if part == 'leg':   # the bare round end above the waistband becomes shorts, so a lifted leg shows no skin there
+            q = np.asarray(im).copy(); n = 104; q[:n, :, :3] = q[2 * n - np.arange(n), :, :3]; im = Image.fromarray(q)
+        im = im.resize((round(im.width * s * k), round(im.height * s * k)), Image.LANCZOS)
+        page = Image.new('RGBA', (W, H)); page.paste(im, (round(x * k), round(y * k)))
+        M = np.asarray(page.getchannel('A')) > 128; J = [np.array([(x + p[0] * s) * k, (y + p[1] * s) * k]) for p in c['joints']]
+        ey, ex = np.nonzero(M & ~(np.asarray(Image.fromarray((M * 255).astype('uint8')).filter(ImageFilter.MinFilter(3))) > 128))
+        R = [float(np.sqrt(((ex - p[0]) ** 2 + (ey - p[1]) ** 2).min())) - 1 for p in J]
+        disc = lambda i: (xx - J[i][0]) ** 2 + (yy - J[i][1]) ** 2 <= R[i] ** 2
+        if 'names' in c:
+            u, l, e = c['names']; a, b = yy > J[1][1], yy > J[2][1]
+            parts = {u: ((~a | disc(1)) & M, J[0]), l: ((a & ~b | disc(1) | disc(2)) & M, J[1]), e: ((b | disc(2)) & M, J[2])}
+        else: parts = {part: (M, J[0] if J else None)}
+        w = write('side', dict(box=SIDE['box']), parts, np.asarray(page.convert('RGB')), M); out['pad'] = w['pad']; out['parts'].update(w['parts'])
+    return out
 
 
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
     f = HB / 'person-art.js'; head = '/* Made by art-brief/cut-person.py: do not change by hand. */\nwindow.BodyPersonArt = '
     have = json.loads(f.read_text()[len(head):-2]) if f.exists() else {}
-    for n in sys.argv[1:] or PEOPLE: have[n] = cut(n); print(n, 'cut')
+    for n in sys.argv[1:] or [*PEOPLE, 'side']: have[n] = cut_side() if n == 'side' else cut(n); print(n, 'cut')
     f.write_text(head + json.dumps(have, separators=(',', ':')) + ';\n')

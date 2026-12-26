@@ -651,7 +651,7 @@ def check():
     for f in ART.glob('*'):
         if f.suffix == '.webp' and f.stem not in listed and f.stem not in cut_files:
             problems.append(f'{f.name}: in art/ but not in the manifest')
-        if f.name != 'parts' and f.suffix not in ('.webp', '.js', '.json'):   # parts/: made by cut-parts.py
+        if f.name not in ('parts', 'person', 'face') and f.suffix not in ('.webp', '.js', '.json'):   # made by cut-parts.py, cut-person.py, cut-face.py
             problems.append(f'{f.name}: only .webp pictures and the manifest belong in art/')
     total = sum(f.stat().st_size for f in ART.glob('*.webp')) / 1024
     print(f'{len(listed)} pictures and {len(man["cutouts"])} cut-outs, {total:.0f} KB in all')
