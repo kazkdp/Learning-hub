@@ -103,7 +103,7 @@ LivingScene.stroke = async function(api,{name,line,point,set,result,offset,previ
 
 // A reversible pull. Its position survives release, including a partial pull.
 // Keep the handle live between instructions without taking over frame.layout.
-LivingScene.rail=function(api,{name,axis='x',from,to,read,set,size=76,offset,word='pull'}){
+LivingScene.rail=function(api,{name,axis='x',from,to,read,set,size=76,offset,word='pull',reached}){
   const {w,c,pic}=api,ui=LivingScene.gestures(api);
   const at=k=>w.toPic(w.mix(from[0],to[0],k),w.mix(from[1],to[1],k));
   const handle=ui.mark(name,()=>at(read()),'walker');
@@ -116,7 +116,7 @@ LivingScene.rail=function(api,{name,axis='x',from,to,read,set,size=76,offset,wor
   }
   function move(k){set(w.clamp(k));layout();}
   function release(){
-    if(!resolve||Math.abs(read()-target)>.065)return;
+    if(!resolve || !(reached?reached(read(),target):Math.abs(read()-target)<=.065))return;
     hint.clear();c.quiet();const end=resolve;resolve=null;layout();end();
   }
   async function tap(){

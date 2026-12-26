@@ -13,6 +13,21 @@ LivingScene.wild=(()=>{
     const a=await api.choose(items,q,result);
     clear();help.remove();return a.name;
   }
+  async function findAll(api,q,result,spots,belongs,selected){
+    // A shared answer lets him pick the group in any order. The guard still
+    // sees the individual position of every tap.
+    const items=spots.map(el=>{
+      const key=el.dataset.item=el.dataset.part;
+      const t={el,key,name:belongs(key)?q.choices[0]:key};
+      el.onclick=()=>t.tap();return t;
+    });
+    while(selected.size<q.choices.filter(belongs).length){
+      const t=await api.choose(items.filter(v=>!v.locked),q,{
+        ...result,allow:item=>result.allow({name:item.key}),get misses(){return result.misses;}
+      });
+      t.el.disabled=true;selected.add(t.key);
+    }
+  }
   function print(api,name,size,paint,action){
     const t=api.c.thing(name,size,size,'',{action});
     const canvas=api.add(t.el,'field-print','canvas');
@@ -24,6 +39,27 @@ LivingScene.wild=(()=>{
     const {tray}=api;
     const cols=count>3?Math.ceil(count/2):count;
     return Math.min(146,(tray.clientWidth-35)/cols-16,(tray.clientHeight-25)/Math.ceil(count/cols)-34);
+  }
+  // Keep tray homes, floating buttons and their drop areas in the same
+  // coordinate system across a rotation (the buttons live outside the tray).
+  function fit(api,items,spots){
+    const {w}=api,layout=w.frame.layout,base=w.cam.s;
+    const sizes=spots.map(el=>[parseFloat(el.style.width),parseFloat(el.style.height)]);
+    let scale;
+    w.frame.layout=()=>{
+      layout?.();
+      if(scale===w.cam.s)return;
+      scale=w.cam.s;
+      const side=size(api,items.length);
+      for(const t of items){
+        t.w=t.h=side;
+        for(const el of [t.el,t.home])el.style.width=el.style.height=side+'px';
+      }
+      spots.forEach((el,i)=>{
+        el.style.width=sizes[i][0]*scale/base+'px';
+        el.style.height=sizes[i][1]*scale/base+'px';
+      });
+    };
   }
   async function words(api,q,result){
     const help=cue(api,'tap');
@@ -63,6 +99,7 @@ LivingScene.wild=(()=>{
     const {spots,clear}=field.targets(rows,'socket'),placed=[[],[]];
     for(const el of spots)el.style.background='transparent';
     const items=q.order.map(n=>print(api,n,size(api,4),(g,d)=>paint(g,d,n,0,0,1.29,0)));
+    fit(api,items,spots);
     w.S.overlay=(g,d,t)=>{
       for(const [i,[name,x,y]] of rows.entries()){
         g.fillStyle='#fff7d9';g.beginPath();g.roundRect(x-137,y-85,274,170,22);g.fill();
@@ -80,5 +117,5 @@ LivingScene.wild=(()=>{
     });
     clear();help.remove();await w.wait(.6);
   }
-  return {cue,touch,print,size,words,labels,close,compare,row,creature,sort};
+  return {cue,touch,findAll,fit,print,size,words,labels,close,compare,row,creature,sort};
 })();

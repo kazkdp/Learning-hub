@@ -1,8 +1,9 @@
 LivingScene.lessons.amphibians=(()=>{
   const P=LivingScene.pond,A=LivingScene.animals,F=LivingScene.wild;
   const files=P.files('robin','frogspawn stone fish newt nest sideFin tailFin backFin',
-    'brown-head brown-body brown-tail brown-front brown-back goldfish-body');
-  LivingScene.paper.life={files,prepare(box){P.prepare(box);LivingScene.lawn.edges(box);}};
+    'brown-head brown-body brown-tail brown-front brown-back goldfish-body toad-tadpole toad-eggs toad-back toad-frog');
+  LivingScene.paper.life={files,prepare(box){P.prepare(box);LivingScene.lawn.edges(box);
+    for(const id of ['toad-tadpole','toad-back'])box.cutout(id,box.art[id],520,'rgba(8,10,14,.7)');}};
   const steps=['eggs','tadpole','back','four','frog'];
   const clues={tadpole:'A tadpole has a long tail.',amphibian:'It lives in water, then on land.',leg:'A frog hops with its legs.'};
   const lines=['These eggs are called *frogspawn*.','A *tadpole* grows into a frog.',
@@ -40,7 +41,7 @@ LivingScene.lessons.amphibians=(()=>{
       light.addColorStop(0,'#764a2444');light.addColorStop(.13,'#764a2400');
       light.addColorStop(1,'rgba(100,65,30,'+(.04+.35*(1-fold))+')');
       g.fillStyle=light;g.fillRect(0,-44,106,88);
-      sample(g,d,i+1,53,0,.444,i===1&&s.react.tadpole?t:0);
+      sample(g,d,i+1,53,0,.444,i===1&&s.react?.tadpole?t:0);
       g.restore();
     }
     if(n<5){
@@ -66,7 +67,7 @@ LivingScene.lessons.amphibians=(()=>{
     g.save();g.translate(0,-245*s.lift);
     eggs(g,d,-130-277*hatch,-7,128*ease(age,0,.97),t);
     if(hatch){
-      const x=-132+111*hatch+16*ease(age,2,4)+118*land+114*leap;
+      const x=-132+65*hatch+178*land+114*leap;
       const y=-9+63*hatch-116*land-44*hop;
       const k=(.09+1.09*hatch-.42*land);
       const a=A.animal('brown',x,y,k);
@@ -129,7 +130,7 @@ LivingScene.lessons.amphibians=(()=>{
     const s=api.w.S;
     s.nameTag={w:160,h:54};
     await F.labels(api,q,result,{
-      tadpole:{px:-106,py:-30,x:-116,y:-146},
+      tadpole:{px:-106,py:-30,x:-106,y:-146},
       amphibian:{px:0,py:35,x:0,y:134},
       leg:{px:195,py:-20,x:204,y:-146}
     });
@@ -137,10 +138,17 @@ LivingScene.lessons.amphibians=(()=>{
   async function turn(api){
     const {w,c}=api,s=start(api,0),f=LivingScene.field(api);
     for(let i=0;i<4;i++){
-      const rail=LivingScene.rail(api,{name:'strip',from:[end(i),131],to:[end(i+1),131],
-        read:()=>s.open-i,set:k=>s.age=s.open=i+k,offset:[0,-70*w.cam.s]});
-      await rail.pull(1);rail.clear();
-      const from=s.open;await w.tween(.13,k=>s.age=s.open=w.mix(from,i+1,k));
+      // A long stroke can unfold several panels. Keep the strip where the
+      // hand left it and tell the story of each completed panel in order.
+      if(s.open<i+1-.045){
+        const rail=LivingScene.rail(api,{name:'strip',from:[end(0),131],to:[end(4),131],
+          read:()=>s.open/4,set:k=>s.age=s.open=4*k,offset:[0,-70*w.cam.s],
+          reached:(at,goal)=>at>=goal-.011});
+        await rail.pull((i+1)/4);rail.clear();
+      }
+      if(s.open<i+1){
+        const from=s.open;await w.tween(.13,k=>s.age=s.open=w.mix(from,i+1,k));
+      }
       await f.say(lines[i]);
     }
     await stone(api);await f.say(lines[4]);await slide(api);
@@ -150,5 +158,134 @@ LivingScene.lessons.amphibians=(()=>{
     await c.say(ask);
   }
   const {rows:questions,go}=LivingScene.year.questions('life','life');
+  async function lifeWords(api,q,result){
+    const s=start(api,5);s.lift=1;
+    await nameLife(api,q,result);
+  }
+  function animal(g,d,n,x,y,k,t){
+    if(steps.includes(n))sample(g,d,steps.indexOf(n)+1,x,y,k,t);
+    else F.creature(g,d,n,x,y,k,t);
+  }
+  async function findLife(api,q,result){
+    const s=P.start(api,[],{line:-45,other:q.step===3});
+    const rows=F.row(q.order,q.before?82:42,q.choices.length===2?518:586);
+    let chosen,scale=0;
+    s.overlay=(g,d,t)=>{
+      if(q.before)animal(g,d,q.before,-24,-99,.8,t);
+      for(const [n,x,y] of rows){
+        const k=n===chosen?scale:0;
+        animal(g,d,n,x,y-26*k,(q.order.length===2?1:.76)+.09*k,t);
+      }
+    };
+    chosen=await F.touch(api,q,result,rows);
+    await api.w.tween(.85,k=>scale=Math.sin(k*Math.PI));
+    if(q.climb){
+      const x=rows.find(r=>r[0]===chosen)[1];
+      // Bring the selected frog and its strip to the bank.
+      await api.w.tween(.87,k=>{
+        s.line=-45-20*k;
+        s.overlay=(g,d,t)=>{
+          sample(g,d,4,api.w.mix(x,-67,k),api.w.mix(42,-15.62,k),1+.18*k,t);
+          const other=rows.find(r=>r[0]!==chosen);
+          sample(g,d,2,other[1]+Math.sign(other[1])*365*k,42,1,t);
+          strip(g,d,{age:4,open:4*k,lift:0,react:{}},t);
+        };
+      });
+      Object.assign(s,{overlay:life,age:4,open:4,lift:0});await stone(api);
+    }
+  }
+  async function whereEggs(api,q,result){
+    const s=P.start(api),rows=F.row(q.order,52,574);
+    let over,fall=0;
+    s.overlay=(g,d,t)=>{
+      if(q.step===3)sample(g,d,5,-14,-93,.85,t);
+      else if(!over)eggs(g,d,-14,-93,108,t);
+      for(const [name,x,y,width] of rows){
+        g.save();g.beginPath();g.roundRect(x-width/2,y-75,width,150,26);g.clip();
+        g.translate(x,y);
+        if(name==='pond')P.water(g,d,-32,t,false,700,420);
+        if(name==='grass'){d('pond-bank',0,77,821,{ay:1,sy:1.9});d('grass',0,55,96,{ay:1});}
+        if(name==='nest')d('nest',0,5,155);
+        if(name==='wall'){d('wall',0,24,610);d('sun',-29,-53,52);}
+        g.restore();
+      }
+      if(over)eggs(g,d,api.w.mix(-14,over[1],fall),api.w.mix(-93,60,fall),95,t);
+    };
+    await F.touch(api,q,result,rows);over=rows.find(r=>r[0]==='pond');
+    await api.w.tween(.94,k=>fall=k);
+  }
+  async function orderLife(api,q,result){
+    const {w,c,add,pic}=api,field=LivingScene.field(api),order=q.sequence;
+    P.start(api);const rows=F.row(order,38,578);
+    const {spots}=field.targets(rows.map(([n,x,y,b])=>[n,x,y,b,112]),'socket photo-slot');
+    function draw(g,d,n){
+      if(q.day)d('toad-'+n,0,0,270);
+      else animal(g,d,n,0,0,1.32,0);
+    }
+    function photo(el,name){
+      const im=add(el,'field-print','canvas');im.width=im.height=320;
+      const g=im.getContext('2d');g.translate(160,160);draw(g,w.stamp(g),name);
+    }
+    spots.forEach((el,i)=>{
+      el.dataset.index=i;
+      if(q.gap!=null&&i!==q.gap){el.disabled=true;photo(el,order[i]);}
+    });
+    const items=q.order.map(n=>F.print(api,n,F.size(api,q.order.length),draw));
+    F.fit(api,items,spots);
+    const help=F.cue(api,'drag');
+    if(q.gap==null)q.clue=(n,el)=>order.indexOf(n)>+el.dataset.index?'That one comes later.':'That one comes sooner.';
+    await api.match(items,spots,(t,el)=>t.name===el.dataset.part,q.ask,{
+      ...result,single:q.gap!=null,get misses(){return result.misses;},
+      land(t,el){photo(el,t.name);}
+    });
+    help.remove();
+    for(const el of spots)await w.tween(.32,k=>el.style.translate='-50% '+(-50-9*Math.sin(k*Math.PI))+'%');
+  }
+  async function pointLife(api,q,result){
+    const s=P.start(api,[],{line:-122});
+    s.overlay=(g,d,t)=>sample(g,d,2,0,22,2.37,t);
+    await F.touch(api,q,result,[['tail',-129,36,165,91],['eyes',190,-6,52,48],['mouth',222,49,50,46]]);
+    await api.w.tween(.95,k=>s.overlay=(g,d,t)=>sample(g,d,2,k*53,22,2.37,t));
+  }
+  async function shoal(api,q,result){
+    const s=P.start(api,[],{line:-133,other:true}),f=LivingScene.field(api);
+    const rows=q.order.map((n,i)=>[n,(i%3-1)*192,i<3?-53:96,165,117]);
+    const {spots,clear}=f.targets(rows,'ring'),help=F.cue(api,'tap');
+    const selected=new Set();
+    s.overlay=(g,d,t)=>{
+      for(const [name,x,y] of rows){
+        const n=name.split('-')[0];
+        animal(g,d,n,x+4*Math.sin(t+x),y-8*selected.has(name),.69,t);
+      }
+    };
+    await F.findAll(api,q,result,spots,n=>n.startsWith('tadpole'),selected);
+    clear();help.remove();await api.w.wait(.6);
+  }
+  async function newt(api,q,result){
+    const s=P.start(api,[A.animal('newt',0,78,2.28)],{line:-43});
+    await api.w.wait(3.7);await api.w.until(()=>!Kit.isSpeaking(),6500);await LivingScene.field(api).say('Which *word* is right?');
+    await F.words(api,q,result);
+    await api.w.tween(1,k=>s.cast[0].x=72*k);
+  }
+  const four=['eggs','tadpole','back','frog'],later='That one comes later.',water='Tadpoles need water to swim.';
+  go(1,'tail',findLife,'Find the *tadpole*.','Look for a long tail.',['tadpole','frog']);
+  go(1,'next',findLife,'First come the eggs. What comes *next*?','Something tiny comes out of the egg.',['tadpole','frog'],{before:'eggs'});
+  go(1,'eggs',whereEggs,'Where do the frog’s *eggs* go?',water,['pond','grass']);
+  go(1,'climb',findLife,'Who is ready to *climb out*?','It needs legs to climb.',['four','tadpole'],{climb:true});
+  go(1,'words',lifeWords,'Hang up the *words*.',clues,['tadpole','amphibian']);
+  go(2,'back',findLife,'Here is a tadpole. What comes *next*?','Its back legs grow first.',['back','frog','eggs'],{before:'tadpole'});
+  go(2,'order',orderLife,'Put the pictures in *order*.',later,four,{sequence:four});
+  go(2,'missing',orderLife,'One picture is *missing*. Find it.','It has a tail and no legs yet.',['tadpole','frog','eggs'],{sequence:four,gap:1});
+  go(2,'has',pointLife,'What does a *tadpole* have that a frog doesn’t?','A frog has that too.',['tail','eyes','mouth']);
+  go(2,'which',findLife,'Which one is an *amphibian*?',{goldfish:'A goldfish always stays in the water.',robin:'A robin starts life in a nest.'},['frog','goldfish','robin']);
+  go(3,'pond',shoal,'A new pond. Find all three *tadpoles*.',
+    {'fish-1':'That one has fins and scales.','fish-2':'That one has fins and scales.',frog:'That one has four legs.'},
+    ['tadpole-1','fish-1','tadpole-2','frog','tadpole-3','fish-2']);
+  go(3,'read',findLife,'Read the word. Which one is it?','It says tadpole.',['tadpole','fish','frog'],{read:'tadpole'});
+  go(3,'five',orderLife,'Put all five pictures in *order*.',later,steps,{sequence:steps});
+  go(3,'lay',whereEggs,'Where will this frog lay her *eggs*?',water,['pond','nest','wall']);
+  go(3,'all',lifeWords,'Hang up all three *words*.',clues,['tadpole','leg','amphibian']);
+  go(1,'toad',orderLife,'Put the pictures in *order*.',later,four,{sequence:four,day:true});
+  go(1,'newt',newt,'A newt starts life in *water*. Later it can live on *land*.',clues.amphibian,['amphibian','bird','fish'],{day:true});
   return {title:'A frog grows up',outside:'life',guided:true,cover:()=>picture(3.7),show,turn,questions};
 })();

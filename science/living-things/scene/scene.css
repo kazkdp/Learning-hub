@@ -124,3 +124,6 @@
 .paper-scene .joint.bloom {border-radius:48%}
 .paper-scene .joint.bloom.scene-picked {outline:3px solid #fff1a9;outline-offset:2px}
 .joint.rail-end {border:4px dashed #fff9db;background:#fff9db44;box-shadow:0 2px 4px #43381944}
+.joint.photo-slot {background:#fff8dc;border-radius:10px;box-shadow:1px 4px 7px #573a2044}
+.joint.photo-slot canvas {object-fit:contain}
+.scene-thing.is-tag[data-item="amphibian"],.label-slot[data-part="amphibian"] {font-size:21px}

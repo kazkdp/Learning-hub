@@ -527,6 +527,32 @@ async function sceneLesson(id,probe,errors) {
     await page.locator('.label-slot').first().waitFor({state:'detached'});await wait(580);
     await pullTo(window,-260,-74);
   }
+  async function lifeTurn(){
+    for(let i=0;i<4;i++){
+      await page.locator(pull('strip')).waitFor();await wait(660);
+      const a=await centre(pull('strip')),b=await stagePoint(-265+(i+1)*106,131);
+      await page.mouse.move(a.x,a.y);await page.mouse.down();
+      await page.mouse.move((a.x+b.x)/2,b.y,{steps:7});
+      const age=await page.evaluate(()=>LivingThingsGame.scene.w.S.age);
+      if(Math.abs(age-i-.5)>.05)errors.push('Fold lost the finger at '+age);
+      if(i===2)await still('3   Legs growing',scene);
+      await page.mouse.move(b.x,b.y,{steps:8});await page.mouse.up();
+      await still(['1   Eggs','2   Tadpole','4   Back legs','5   Front legs'][i],scene);
+    }
+    await page.locator(item('stone')).waitFor();await wait(520);await tablet('turn');await speed(.7);
+    await put('stone',tag('stone'),true);
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.age>4.43);
+    await still('6   Climbing out',scene);
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.age>4.76);
+    await still('7   Hop',scene);await speed(3);
+    await page.locator('[data-slide]').waitFor();await wait(700);
+    const a=await stagePoint(212,131),b=await stagePoint(-106,131);
+    await page.mouse.move(a.x,a.y);await page.mouse.down();await page.mouse.move(b.x,b.y,{steps:18});
+    if(Math.abs(await page.evaluate(()=>LivingThingsGame.scene.w.S.age)-2)>.04)errors.push('Could not return to tadpole');
+    await still('8   Back to tadpole',scene);
+    await page.mouse.move(a.x,a.y,{steps:16});await page.mouse.up();await press('#stripBtn');
+    await page.locator(tag('amphibian')).waitFor();await wait(700);await hang(['tadpole','amphibian']);
+  }
   async function treeTurn(){
     async function frame(label,condition){
       if(flag('no-film'))return;
@@ -686,7 +712,8 @@ async function sceneLesson(id,probe,errors) {
     // Dispatch on the first visible gesture, independently of the stage id.
     if(id!=='plant-tree')await page.waitForFunction(()=>document.querySelector('[data-door],[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch],[data-view]'));
     const album = await page.locator(item('seed')).count();
-    if(id==="fish-birds")await pondTurn();
+    if(id==="amphibians")await lifeTurn();
+    else if(id==="fish-birds")await pondTurn();
     else if(id==="plant-tree")await treeTurn();
     else if (await page.locator('[data-door]').count()) await shopTurn();
     else if (await page.locator('[data-brush]').count()) await flowerTurn();
@@ -787,7 +814,21 @@ async function sceneLesson(id,probe,errors) {
         if(heard.changed)errors.push('Hearing the word affected the answer');
         if(heard.words.at(-1)!==q.read || heard.words.length!==spoken.length+1)errors.push('Speaker did not read '+q.read+' immediately');
       }
-      if(q.kind==='pondNames'){
+      if(q.kind==='lifeWords'){
+        if(q.id==='life-all')await tablet('labels');
+        await miss(wrong,tag(right));await hang(q.choices);
+      }else if(q.kind==='orderLife'){
+        if(q.id==='life-five')await tablet('many');
+        await miss(wrong,slot(q.gap??0));
+        if(q.gap==null)await ordered(q.sequence);else await put(right,slot(q.gap),true);
+      }else if(q.kind==='shoal'){
+        await miss(wrong);
+        for(const n of ['tadpole-3','tadpole-1','tadpole-2']){await press(item(n));await wait(960);}
+      }else if(id==='amphibians'){
+        if(q.day){await page.locator(item(right)).waitFor();await wait(750);}
+        await miss(wrong);await press(item(right));
+        if(q.climb){await page.locator(item('stone')).waitFor();await wait(650);await put('stone',tag('stone'));}
+      }else if(q.kind==='pondNames'){
         if(q.id==='pond-all')await tablet('many');
         await miss(wrong,tag(right));await hang(q.choices);
       }else if(q.kind==='sortFish'){
