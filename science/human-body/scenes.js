@@ -103,6 +103,7 @@
 
     useit: { beats: [
       { enter: 'me' },
+      { stand: [0.5, 0.86] },   // room to jump: the head stays on the page
       { does: 'punt', say: 'My foot kicks.' },
       { does: 'clap', say: 'My hands clap.' },
       { does: 'jump', say: 'My legs jump.' },
@@ -112,6 +113,7 @@
       { become: 'side', which: 'body' },
       { pull: 'kickBall', tag: 'pull', ask: 'Pull my foot back, then let go.', then: 'My foot kicks the ball.' },
       { become: 'me', which: 'body' },
+      { stand: [0.5, 0.86] },
       { pull: 'handsIn', tag: 'push', ask: 'Push my hands together.', then: 'My hands clap.' },
       { pull: 'down', tag: 'pull', ask: 'Pull me down, then let go.', then: 'My legs jump!' },
       { move: 'Now you. Clap your hands.', does: 'clap' },

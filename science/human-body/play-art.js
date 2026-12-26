@@ -168,7 +168,7 @@
     spark: [60, 60, '<circle cx="30" cy="30" r="27" fill="#F3D67A" opacity=".45"/><circle cx="30" cy="30" r="17" fill="#EBB83A"/><circle cx="26" cy="26" r="6" fill="#FFF3CC"/>'],
     brain: [176, 124, brainSide],
   };
-  A.props = PROPS;
+  A.props = Object.assign(PROPS, A.props);   // (person.js, loaded before this, has two answer cards of its own)
   // A loose thing drawn inside another picture (x, y: its top left; w: how wide).
   A.propSvg = (name, x, y, w) => {
     const C = (window.BodyCutouts || {})[name], P = PROPS[name] || (A.moreProps || {})[name];

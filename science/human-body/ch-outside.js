@@ -57,7 +57,7 @@
   const USE = {
     foot: { id: 'foot', view: 'me', with: ['hand'], ask: 'What kicks the ball?', pic: 'ball', clue: 'The ball is on the ground.', do: 'punt', then: 'My foot kicks the ball.' },
     clap: { id: 'hand', view: 'me', with: ['foot'], ask: 'What claps?', clue: 'They are at the ends of my arms.', do: 'clap', then: 'My hands clap.' },
-    leg: { id: 'leg', view: 'me', with: ['arm'], ask: 'What jumps?', clue: 'They go down to my feet.', do: 'jump', then: 'My legs jump!' },
+    leg: { id: 'leg', view: 'meRoom', with: ['arm'], ask: 'What jumps?', clue: 'They go down to my feet.', do: 'jump', then: 'My legs jump!' },
     cup: { id: 'hand', view: 'me', with: ['ear', 'foot'], ask: 'What picks up the cup?', pic: 'cup', clue: 'It has fingers to hold with.', do: 'cup', then: 'My hand picks up the cup.' },
     head: { id: 'head', view: 'me', with: ['hand', 'foot'], ask: 'What nods to say yes?', clue: 'It is at the top.', do: 'nod', then: 'My head nods. Yes!' },
     mouth: { id: 'mouth', view: 'myFace', with: ['ear', 'nose'], ask: 'What eats the apple?', pic: 'apple', clue: 'It has teeth inside.', do: 'chew', then: 'My mouth eats the apple.' },

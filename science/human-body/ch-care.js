@@ -28,7 +28,7 @@
       { q: 'I have food. Where does it go in?', view: 'side', a: 'mouth', opts: ['mouth', 'ear', 'tummy'], tip: 'I chew it first.', after: 'Food goes in at my mouth.', do: 'munch' },
       { q: 'I ate my lunch. How do I feel?', view: 'side', a: 'full', opts: ['full', 'hungry'], tip: 'The food is inside me now.', after: 'Food gives me energy.', do: 'perk' },
     ],
-    picnic: [thirsty('I am thirsty. What do I need?', 'kid', 'Thirsty means I need a drink.', 'bread'), hungry('I am hungry. What do I need?', 'kid', 'Hungry means I need to eat.', 'hat'), energy('kid')],
+    picnic: [thirsty('I am thirsty. What do I need?', 'kid', 'Thirsty means I need a drink.', 'bread'), hungry('I am hungry. What do I need?', 'kid', 'Hungry means I need to eat.', 'hat'), energy('kidRoom')],
   };
   const P = (word, prop) => ({ word, prop });
   const OPTS = {
@@ -36,7 +36,7 @@
     wetIt: P('wet', 'step-wet'), soapIt: P('soap', 'step-soap'), rinseIt: P('rinse', 'step-rinse'), towelIt: P('towel', 'step-towel'),
     bread: P('bread', 'bread'), sandwich: P('sandwich', 'sandwich'), hat: P('hat', 'sunhat'), banana: P('banana', 'banana'), ball: P('ball', 'ball'), shoe: P('shoe', 'shoe'), umbrella: P('umbrella', 'umbrella'),
     tummy: { word: 'tummy', crop: { view: 'front', box: [150, 300, 200, 145] } },
-    full: P('full of energy', 'running'), hungry: P('still hungry', 'plate'),
+    full: P('full of energy', 'full-of-energy'), hungry: P('still hungry', 'still-hungry'),
   };
   const WASH = ['wetIt', 'soapIt', 'rinseIt', 'towelIt'];
 

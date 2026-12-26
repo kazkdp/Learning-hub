@@ -23,6 +23,7 @@ If usage runs out in the middle: the next session starts at the first line that 
 | 1 | **The moving person.** Cut the figure, its skeleton and muscles into pieces. The beats to pull, turn, slide and brush, with tags and the paper hand. "I did it" in place of the short pause. Real soft sounds: bell, drum, clap, water, heartbeat. "Another day" goes. Lesson 1 finished as the model | 1 | **done** 26 Dec, branch `claude/project-thread-d2tqka` |
 | 2 | **Reception** | 2 to 6. Starts the new chapter `care` | **done** 26 Dec, branch `claude/project-thread-6g4n6i` |
 | 3 | **Year 1, parts** | 7 to 11, with the side view | **done** 26 Dec, branch `claude/project-thread-39o0oc` |
+| | **Fresh check of sections 1 to 3** | 1 to 11, every scene and question played | **done** 26 Dec, branch `claude/project-thread-w27a7j`. Section 4 starts here |
 | 4 | **Year 1, senses** | 12 to 15 | not started |
 | 5 | **Year 2, growing and breathing** | 16, 18 to 21, and take out `facesmall`, `every`, `wrong` | not started |
 | 6 | **Year 2, keeping well** | 22 to 26 | not started |
@@ -48,6 +49,13 @@ Look at these five when you first use them:
 | `sheet-hold-up` | the tent is 486 px wide and its poles 459 px |
 
 **Section 3, two pictures that don't exist:** no baby holds a finger, so "another day" for the hand uses the child's hand and an older person's hand. The child's mouth shows no clear tongue, so "another day" there finds the teeth and the lips.
+
+## Found by the fresh check: watch for these in new lessons
+
+- **Nothing goes behind the bar at the top.** A person standing at full size has almost no room above the head. Before a jump use `{ stand: [0.5, 0.86] }` in a scene (`become` puts the size back, so say it again after one), and the view `meRoom` or `kidRoom` in a question. An arm straight up needs the same.
+- **Look at the end of every move, not only the start.** From the side, a thing in the hand can be hidden by the hand: give it its own place with `side` in `THINGS`.
+- **Every place that is truly the answer counts.** A child who taps the bottom teeth has found the teeth.
+- **A wrong card must not show something true.** An empty plate for "still hungry" was also right after lunch.
 
 ## Known faults
 

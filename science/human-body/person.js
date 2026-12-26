@@ -101,7 +101,7 @@
      fingers), or none: it stands on the page at x, y (+ the numbers ballX, ballY). back: behind the person. */
   const THINGS = {
     ball: { w: 92, x: 372, y: 846, own: true }, chair: { w: 330, x: 188, y: 690, back: true },
-    apple: { w: 70, at: 'handR', off: [4, -14] }, cup: { w: 66, at: 'handR', off: [0, 0] },
+    apple: { w: 70, at: 'handR', off: [4, -14] }, cup: { w: 66, at: 'handR', off: [0, 0], side: [-22, -34] },
     glass: { src: 'glass-water', w: 74, at: 'handR', off: [0, 0], turns: true }, banana: { w: 98, at: 'handR', off: [2, -46] }, sandwich: { w: 104, at: 'handR', off: [6, -30] },
     mudR: { src: 'mud', w: 50, at: 'handR', off: [0, 0] }, mudL: { src: 'mud', w: 50, at: 'handL', off: [0, 0] },
     friend: { src: 'person-child', w: 268, x: 250, y: 600 },
@@ -164,7 +164,7 @@
         if (before) before.before(e); else g.querySelector('[data-things="' + (Q.back ? 'back' : 'front') + '"]').appendChild(e);
       }
       let x = n === 'ball' && !who.side ? who.parts.head.at[0] - 150 * size : Q.x * size + who.box[0] * (who.side ? 1 : 0), y = Q.y * size, r = 0;
-      if (Q.at) { const m = T[Q.at], p = through(m, where(n, spotOf(Q.at))); x = p[0] + Q.off[0] * size; y = p[1] + Q.off[1] * size; if (Q.turns) r = a[n + 'R'] || 0; } else { x += a[n + 'X'] || 0; y += a[n + 'Y'] || 0; r = a[n + 'R'] || 0; }
+      if (Q.at) { const m = T[Q.at], p = through(m, where(n, spotOf(Q.at))); const off = (who.side && Q.side) || Q.off; x = p[0] + off[0] * size; y = p[1] + off[1] * size; if (Q.turns) r = a[n + 'R'] || 0; } else { x += a[n + 'X'] || 0; y += a[n + 'Y'] || 0; r = a[n + 'R'] || 0; }
       e.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + r.toFixed(1) + ')'); e.setAttribute('opacity', Math.max(0, Math.min(1, k)));
       if (e.bite !== (a[n + 'Bite'] || 0)) {   // eaten from the top, a bite at a time
         e.bite = a[n + 'Bite'] || 0; const im = e.firstChild, w = Q.w * size, h = e.big, y0 = -h / 2 + h * e.bite;
@@ -278,9 +278,10 @@
     // the parts that bend (Year 1)
     elbows: (still, C) => again(still, 2, C.side ? [[{ elbowR: 138, armR: 14 }, 620], [{ elbowR: 0, armR: 0 }, 560]] : [[{ armR: 22, armL: 22, elbowR: 138, elbowL: 138 }, 620], [{ armR: 0, armL: 0, elbowR: 0, elbowL: 0 }, 560]]),
     knees: (still, C) => again(still, 2, C.side ? [[{ kneeR: -96, hipR: 6 }, 620], [{ kneeR: 0, hipR: 0 }, 560]] : [[C.ground({ hipR: 24, hipL: 24, kneeR: -47, kneeL: -47, ankleR: 23, ankleL: 23 }), 600], [{ hipR: 0, hipL: 0, kneeR: 0, kneeL: 0, ankleR: 0, ankleL: 0, y: 0 }, 520]]),
-    swing: (still, C) => (still ? [[{ armR: 150 }, 220]] : C.side ? [[{ armR: 90 }, 480], [{ armR: 270 }, 620, (t) => t], [{ armR: 360 }, 460], [{ armR: 0 }, 1]] : [[{ armR: 150 }, 700], [{ armR: 0 }, 620], [{ armR: 150 }, 700]]),
+    // (never over the head: there the hand would go behind the bar at the top of the page)
+    swing: (still, C) => (still ? [[{ armR: 100 }, 220]] : C.side ? [[{ armR: 100 }, 560], [{ armR: -45 }, 760], [{ armR: 100 }, 760], [{ armR: 0 }, 560]] : [[{ armR: 105 }, 700], [{ armR: 0 }, 620], [{ armR: 105 }, 700]]),
     // the cup comes to the mouth: only the elbow folds much
-    cupUp: (still, C) => { const m = C.point('mouth', {}), to = C.reach('handR', [m[0] + (C.side ? 44 : -10) * C.size, m[1] + 34 * C.size]); return [[{ cup: 1 }, 280], [to, 900], [to, 900]]; },
+    cupUp: (still, C) => { const m = C.point('mouth', {}), to = C.reach('handR', [m[0] + (C.side ? 58 : -10) * C.size, m[1] + (C.side ? 48 : 34) * C.size]); return [[{ cup: 1 }, 280], [to, 900], [to, 900]]; },
     // round somebody: a child comes, and the arms go round them
     hug: (still, C) => { const y = C.point('tummy', {})[1] + 112 * C.size; return [[Object.assign({ friend: 1 }, C.both([C.mid() - 150 * C.size, y])), 600], [C.both([C.mid() - 46 * C.size, y]), 650], [C.both([C.mid() - 46 * C.size, y]), 900]]; },
     // the ball is there first; the leg swings back, then through it
@@ -347,6 +348,8 @@
     const hits = Object.assign({}, A.hits('front'), { ear: [{ c: [197, 91], r: 17 }, { c: [304, 91], r: 17 }] });
     const anchors = Object.fromEntries(Object.keys(hits).map((id) => [id, id === 'ear' ? [304, 91] : A.anchor('front', id)]).filter((x) => x[1]));
     A.addView('me', { box: A.box('front'), hits, anchors, draw: (T, o) => svg('body', o.layers) });
+    const [x, y, w, h] = A.box('front');   // the same person with room to jump: the head stays on the page
+    A.addView('meRoom', { box: [x, y - 100, w, h + 100], hits, anchors, draw: () => svg('body') });
   }
   /* Taps on people of other ages: [left, top, width, height] of the picture's parts are too rough, so each has its own outlines, on the
      side at the left of the page; the other side is the mirror image. m: twice the middle. */
@@ -364,6 +367,7 @@
       own: { head: one([[98, 0], [122, 14], [130, 42], [120, 72], [98, 80], [76, 72], [66, 42], [74, 14]]), tummy: one([[62, 140], [134, 140], [137, 200], [59, 200]]) },
       at: { head: [98, 20], arm: [36, 160], hand: [20, 228], tummy: [98, 172], leg: [68, 320], foot: [62, 402] } },
   };
+  VIEWS.kidRoom = Object.assign({}, VIEWS.kid, { box: [-14, -58, 217, 488] });   // with room to jump
   if (A) for (const [v, o] of Object.entries(VIEWS)) if (ART[o.art]) A.addView(v, { box: o.box, draw: () => (o.under || '') + svg(o.art), hits: Object.assign(pairs(o.m, o.hits), o.own), anchors: o.at });
   if (A && ART.side) {
     A.addView('side', { box: [-60, 0, 560, 900], draw: () => svg('side'),
@@ -381,6 +385,11 @@
     // the same picture, sitting on the chair, tired (the questions about food and water)
     const probe = document.createElementNS(NSVG, 'g'); probe.innerHTML = svg('side'); const seat = SIT(control(probe.firstChild));
     A.addView('seated', { box: [-60, 0, 560, 900], draw: () => svg('side', null, seat), hits: {}, anchors: {} });
+    // two answer cards, the same person in both: still hungry (sitting, a hand on the tummy) and full of energy (running, with the warm light)
+    const card = (set, at) => { const g = document.createElementNS(NSVG, 'g'); g.innerHTML = svg('side'); const P = control(g.firstChild); P.set(set(P)); return [700, 700, '<g transform="' + at + '">' + g.innerHTML + '</g>']; };
+    A.props = A.props || {};
+    A.props['still-hungry'] = card((P) => { P.base = seat; const p = P.point('tummy', seat); return Object.assign({}, seat, P.reach('handR', [p[0] + 6, p[1] + 4])); }, 'translate(150 -215)');
+    A.props['full-of-energy'] = card(() => Object.assign({ energy: 1 }, stride(1)[0]), 'translate(175 12) scale(.75)');
   }
   // three people together: an older person, me, and a baby on a mat. hand, handElder and handBabe are the hands on the page's left
   if (A && ART.baby && ART.older) {
