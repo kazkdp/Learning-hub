@@ -104,6 +104,7 @@
     apple: { w: 70, at: 'handR', off: [4, -14] }, cup: { w: 66, at: 'handR', off: [0, 0], side: [-22, -34] },
     glass: { src: 'glass-water', w: 74, at: 'handR', off: [0, 0], turns: true }, banana: { w: 98, at: 'handR', off: [2, -46] }, sandwich: { w: 104, at: 'handR', off: [6, -30] },
     mudR: { src: 'mud', w: 50, at: 'handR', off: [0, 0] }, mudL: { src: 'mud', w: 50, at: 'handL', off: [0, 0] },
+    feather: { w: 104, x: 0, y: 0, front: true },   // (its place is featherX, featherY)
     friend: { src: 'person-child', w: 268, x: 250, y: 600 },
   };
   // a control: the numbers of one drawing (a), and draw() that makes the drawing true to them. face.js uses it too.
@@ -227,6 +228,12 @@
       if ('drink' in a) drink(a.drink, T);
       if ('prints' in a) footprints(a.prints ? a.walk || 0 : 0);
     }
+    /* My skin feels it: soft rings go out from the place on it that is touched, and are gone. */
+    function feel(x, y, r) {
+      const e = node('circle', { cx: x, cy: y, r: (r || 40) * 0.5, fill: 'none', stroke: '#C98A5E', 'stroke-width': 5 * size, opacity: 0 }); g.querySelector('[data-things="front"]').before(e);
+      const a = e.animate([{ opacity: 0.75, r: (r || 40) * 0.4 + 'px' }, { opacity: 0, r: (r || 40) * (calm() ? 0.5 : 1.5) + 'px' }], { duration: 1100, easing: 'ease-out' }); a.onfinish = a.oncancel = () => e.remove();
+    }
+    let lastFelt = null;
     const known = {};
     const C = numbers(g, draw, MOVES, { who: name, side: !!who.side,
       // where a point of the person is, in the picture's units (o: with these numbers instead of the ones now)
@@ -243,6 +250,8 @@
       both(at, o) { const mid = 2 * who.parts.head.at[0]; return Object.assign({}, C.reach('handR', at, o), C.reach('handL', [mid - at[0], at[1]], o)); },
       mid: () => who.parts.head.at[0], size,
       ground(o) { const low = (q) => Math.max(...SIDES.map((s) => through(places(who, q)['lowerLeg' + s], part(who, 'foot' + s).at)[1])); return Object.assign({}, o, { y: low({}) - low(Object.assign({}, o, { y: 0 })) }); },
+      feel(x, y, r) { if (lastFelt && Math.hypot(lastFelt[0] - x, lastFelt[1] - y) < 26 * size) return; lastFelt = [x, y]; feel(x, y, 52 * size); },   // where the feather goes (theatre.js { brush, own: 'feel' })
+      touched: (n, r) => { const p = A.anchor('me', n); feel(p[0], p[1], r || 60); },
       layer(n, k) { g.querySelectorAll('[data-layer="' + n + '"]').forEach((e) => e.setAttribute('opacity', k)); },
     });
     return C;
@@ -250,7 +259,7 @@
   function of(el) {
     const g = el && (el.matches && el.matches('.person') ? el : el.querySelector('.person'));
     if (g) return g.bodyPerson || (g.bodyPerson = control(g));
-    return (root.BodyFace && BodyFace.of(el)) || (root.BodyWash && BodyWash.of(el)) || (root.BodyClose && BodyClose.of(el)) || null;
+    return (root.BodySense && BodySense.of(el)) || (root.BodyFace && BodyFace.of(el)) || (root.BodyWash && BodyWash.of(el)) || (root.BodyClose && BodyClose.of(el)) || null;
   }
 
   // each step: [the numbers, how long, how it eases, a sound as it starts]. In calm mode (still) nothing goes to and fro.
@@ -294,8 +303,20 @@
     muddy: () => Object.assign([[{ mudR: 1, mudL: 1 }, 10], [{ mudR: 1, mudL: 1, armR: 34, armL: 34, elbowR: 64, elbowL: 64 }, 700]], { stay: true }),
     glow: () => [[{ energy: 1 }, 1500], [{ energy: 1 }, 700]],
     perk: (still, C) => [[{ energy: 1 }, 1100], ...(C.side ? MOVES.run(still, C) : MOVES.jump(still, C))],
+    // no, thank you
+    no: (still) => again(still, 3, [[{ head: 9 }, 190], [{ head: -9 }, 260]]),
+    // what the feather touches moves a little (Year 1, my skin)
+    armFelt: (still, C) => felt(still, C, 'arm', { armL: 22, elbowL: 20 }), footFelt: (still, C) => felt(still, C, 'foot', { hipL: 12, kneeL: 16 }), tummyFelt: (still, C) => felt(still, C, 'tummy', { nod: 1 }), cheekFelt: (still, C) => felt(still, C, 'cheek', { head: -12 }),
+    armMoves: () => [[{ armL: 22, elbowL: 20 }, 420], [{ armL: 22 }, 300]], footMoves: () => [[{ hipL: 12, kneeL: 16 }, 420], [{ hipL: 12 }, 300]], cheekMoves: () => [[{ head: -12 }, 420], [{ head: -12 }, 300]],
+    // all of me: from my face down to my feet
+    allFelt: (still, C) => { C.a.head = C.a.head || 0; const list = ['cheek', 'shoulder', 'arm', 'tummy', 'hand', 'leg', 'knee', 'foot']; list.forEach((n, i) => setTimeout(() => C.touched(n, 74), still ? 0 : i * 230)); return [[{ armR: 24, armL: 24 }, 700], [{ armR: 24, armL: 24 }, 1500]]; },
     stamp: (still) => (still ? [[{ hipR: 20, kneeR: 34 }, 200, ease, 'stamp']] : [[{ hipR: 20, kneeR: 34, ankleR: -10 }, 460], [{ hipR: 0, kneeR: 0, ankleR: 0 }, 150, ease], [{ y: 3 }, 60, ease, 'stamp'], [{ y: 0 }, 160]]),
   };
+  function felt(still, C, n, o) {
+    const p = A.anchor('me', n), at = { featherX: p[0] + 26, featherY: p[1] };
+    [0, 420, 840].forEach((t) => setTimeout(() => C.touched(n), t));
+    return [[Object.assign({ feather: 1 }, at), 240], [Object.assign({}, at, { featherX: p[0] - 4 }, o), 420], [Object.assign({}, at, o), 460], [Object.assign({}, at, o), 300]];
+  }
   const stride = (s) => { const [f, b] = s > 0 ? ['R', 'L'] : ['L', 'R']; return [{ ['hip' + f]: 46, ['knee' + f]: -62, ['hip' + b]: -20, ['knee' + b]: -34, ['arm' + f]: -32, ['arm' + b]: 36, elbowR: 74, elbowL: 74, lean: 7, y: -8 }, 260]; };
   function bring(still, C, what) {
     const m = C.point('mouth', {}), to = C.reach('handR', [m[0] + (C.side ? 26 : -6) * C.size, m[1] + (what === 'banana' ? 100 : what === 'sandwich' ? 50 : 34) * C.size]);
@@ -347,9 +368,12 @@
   if (A && ART.body) {   // 'front', and its ears can be tapped too
     const hits = Object.assign({}, A.hits('front'), { ear: [{ c: [197, 91], r: 17 }, { c: [304, 91], r: 17 }] });
     const anchors = Object.fromEntries(Object.keys(hits).map((id) => [id, id === 'ear' ? [304, 91] : A.anchor('front', id)]).filter((x) => x[1]));
+    anchors.cheek = [272, 112];
     A.addView('me', { box: A.box('front'), hits, anchors, draw: (T, o) => svg('body', o.layers) });
     const [x, y, w, h] = A.box('front');   // the same person with room to jump: the head stays on the page
     A.addView('meRoom', { box: [x, y - 100, w, h + 100], hits, anchors, draw: () => svg('body') });
+    // the feather is on one place (my skin, Year 1)
+    [['meFeather', 'arm', 20, 0], ['footFeather', 'foot', 26, -30], ['tummyFeather', 'tummy', 150, 10]].forEach(([v, n, dx, dy]) => A.addView(v, { box: A.box('front'), hits, anchors, draw: () => svg('body', null, { feather: 1, featherX: anchors[n][0] + dx, featherY: anchors[n][1] + dy }) }));
   }
   /* Taps on people of other ages: [left, top, width, height] of the picture's parts are too rough, so each has its own outlines, on the
      side at the left of the page; the other side is the mirror image. m: twice the middle. */

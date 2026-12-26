@@ -963,6 +963,7 @@
      { slide: thing, to: [x, y], tag, … }     a thing on the page along a straight line
      { twist: thing, to: degrees, tag, … }    a thing turns (a tap, a lamp's knob): up to three quarters of the way round
      { brush: thing, on: part or thing, rub: thing, … }   a tool goes over a place; what it rubs away (rub) goes only where it was
+     A pull inside a close-up can have body: 'no', what the whole figure beside it does; a brush can have does, what the figure does after.
      drives: a name in Theatre.drives: drives[name](0 to 1, the beat) makes something else follow it. rest: false leaves it there. */
   // the person in a picture (who: one of several)
   const whoOf = (f, who) => f && window.BodyPerson && BodyPerson.of(who ? f.el.querySelector('[data-who="' + who + '"]') : f.el);
@@ -987,7 +988,8 @@
     if (typeof M === 'function') M = M(P, b);
     if (!P || !M) return true;
     if (!await pull(b, Object.assign({}, M, { at: (v) => figPoint(f, M.at ? M.at(v) : P.point(M.point, M.set(v))), set: (v) => { far = v; P.set(M.set(v)); } }))) return false;
-    const said = b.then ? say(b.then) : wait(700);
+    const said = b.then ? say(b.then) : wait(700), whole = b.body && body && BodyPerson.of(body.el);
+    if (whole) whole.play(b.body);   // the whole of me, beside the close-up, does something too
     if (M.after) await M.after(P, far);
     if (!await said) return false;
     return b.rest === false || P.rest(700);
@@ -1027,6 +1029,7 @@
     if (!ok) return false;
     if (rub) { await rub.to({ o: 0 }, 350); rub.el.remove(); props = props.filter((q) => q !== rub); }   // the last crumbs
     if (own && P[b.own + 'Done']) await P[b.own + 'Done']();
+    if (P && b.does) P.play(b.does);
     if (b.putAway) { await tool.to({ o: 0 }, 300); tool.el.remove(); props = props.filter((q) => q !== tool); }
     return b.then ? say(b.then) : wait(700);
   }

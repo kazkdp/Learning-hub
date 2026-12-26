@@ -7,7 +7,8 @@ const url = process.env.BODY_URL || 'http://127.0.0.1:8765/science/human-body.ht
 const known = require('./known.js');
 const LESSONS = [['outside', 'face', '1024x768'], ['outside', 'name', '768x1024'], ['outside', 'useit', '1024x768'],
   ['care', 'cleanhands', '768x1024'], ['care', 'foodwater', '1366x650'],
-  ['outside', 'more', '768x1024'], ['outside', 'handsfeet', '1366x650'], ['outside', 'feet', '1024x768'], ['teeth', 'mouth', '768x1024'], ['outside', 'label', '1366x650']]
+  ['outside', 'more', '768x1024'], ['outside', 'handsfeet', '1366x650'], ['outside', 'feet', '1024x768'], ['teeth', 'mouth', '768x1024'], ['outside', 'label', '1366x650'],
+  ['outside', 'senses', '1024x768'], ['outside', 'smelltaste', '768x1024'], ['outside', 'skin', '1366x650'], ['outside', 'scenes', '1024x768']]
   .filter(([, id]) => process.argv.length < 3 || process.argv.includes(id));
 
 async function run(browser, [ch, id, size]) {

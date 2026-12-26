@@ -3,6 +3,7 @@
    truth and everything is drawn from it:
      eyes (0 open, 1 shut), mouth (0 shut, 1 wide open), nose, ears (0 to 1: how far they come forward), messy (the child: 1 is messy
      hair), brush (0 to 1: the hairbrush goes over the hair)
+     the grown-up only: tongue (0 in, 1 out over the lip), lick (-1 to 1: the tongue goes from side to side), smile, sour (0 to 1)
      BodyFace.svg(name)   BodyFace.of(root): { a, set, to, rest, play, point }   BodyFace.PULLS (theatre.js { pull })
    Pictures made here: 'myFace' (the grown-up), 'kidFace', 'babeFace' and 'elderFace'. */
 (function (root) {
@@ -12,14 +13,14 @@
   let count = 0;
   function svg(name) {
     const F = ART[name], P = F.parts, id = 'face' + ++count, lids = F.eyes.map((e, i) => '<linearGradient id="' + id + 'l' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + e.lid + '"/><stop offset="1" stop-color="' + e.low + '"/></linearGradient>').join('');
-    return '<defs><filter id="' + id + 'b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="' + (F.eyes[0].w * 0.07).toFixed(2) + '"/></filter><clipPath id="' + id + 'm"><path/></clipPath>' + lids + '</defs><g class="face" data-face-of="' + name + '">' + img(P.base) +
-      '<g data-face="open" display="none">' + img(P.skin) + '<g clip-path="url(#' + id + 'm)"><path data-face="dark" fill="#7A332F"/><path data-face="tongue" fill="#D98282"/><path data-face="teeth" fill="#FFFBF0"/></g>' + img(P.jaw, 'jaw') + '</g>' +
+    return '<defs><filter id="' + id + 'b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="' + (F.eyes[0].w * 0.07).toFixed(2) + '"/></filter><clipPath id="' + id + 'm"><path/></clipPath>' + lids + '</defs><g class="face" data-face-of="' + name + '">' + img(P.base) + ['smile', 'sour'].map((n) => (P[n] ? img(P[n], n).replace('<image', '<image display="none"') : '')).join('') +
+      '<g data-face="open" display="none">' + img(P.skin) + '<g clip-path="url(#' + id + 'm)"><path data-face="dark" fill="#7A332F"/><path data-face="tongue" fill="#D98282"/><path data-face="teeth" fill="#FFFBF0"/></g>' + img(P.jaw, 'jaw') + '</g>' + (F.tongue ? '<clipPath id="' + id + 't"><rect x="' + n2(F.mouth.at[0] - F.mouth.w * 2) + '" y="' + n2(F.mouth.at[1] + F.mouth.w * 0.1) + '" width="' + n2(F.mouth.w * 4) + '" height="60"/></clipPath><g clip-path="url(#' + id + 't)"><g data-face="out" display="none">' + img({ src: F.tongue.src, x: -F.tongue.w / 2, y: 0, w: F.tongue.w, h: F.tongue.h }) + '</g></g>' : '') +
       F.eyes.map((e, i) => '<path data-face="lid" fill="url(#' + id + 'l' + i + ')" filter="url(#' + id + 'b)" display="none"/><path data-face="lash" fill="none" stroke="#4A3526" stroke-linecap="round" display="none"/>').join('') +
       ['nose', 'earR', 'earL'].map((p) => img(P[p], p).replace('<image', '<image display="none"')).join('') + (P.messy ? img(P.messy, 'messy').replace('<image', '<image display="none"') : '') + '<g data-face="brush" display="none"></g></g>';
   }
   const n2 = (v) => v.toFixed(2);
   function control(g) {
-    const F = ART[g.dataset.faceOf], all = (n) => [...g.querySelectorAll('[data-face="' + n + '"]')], one = (n) => all(n)[0], M = F.mouth, clip = g.parentNode.querySelector('clipPath path'), base = g.querySelector('image');
+    const F = ART[g.dataset.faceOf], all = (n) => [...g.querySelectorAll('[data-face="' + n + '"]')], one = (n) => all(n)[0], M = F.mouth, clip = g.parentNode.querySelector('clipPath[id$="m"] path'), base = g.querySelector('image');
     const lids = all('lid'), lash = all('lash'), show = (e, on) => { if (e) { if (on) e.removeAttribute('display'); else e.setAttribute('display', 'none'); } };
     let holes = null, C = null;
     const drop = (a) => (a.mouth || 0) * M.w * 0.62;
@@ -39,6 +40,12 @@
         one('teeth').setAttribute('d', 'M' + [x - w * 0.8, y - w * 0.1].map(n2) + 'H' + n2(x + w * 0.8) + 'Q' + [x + w * 0.7, y + w * 0.19].map(n2) + ' ' + [x, y + w * 0.2].map(n2) + 'Q' + [x - w * 0.7, y + w * 0.19].map(n2) + ' ' + [x - w * 0.8, y - w * 0.1].map(n2) + 'Z');
         const ty = y + d * 1.15; one('tongue').setAttribute('d', 'M' + [x - w * 0.62, ty].map(n2) + 'Q' + [x - w * 0.5, ty - w * 0.42].map(n2) + ' ' + [x, ty - w * 0.34].map(n2) + 'Q' + [x + w * 0.5, ty - w * 0.42].map(n2) + ' ' + [x + w * 0.62, ty].map(n2) + 'Z');
         one('jaw').setAttribute('transform', 'translate(0 ' + n2(d) + ')');
+      }
+      const out = one('out');
+      if (out) {   // it slides out from under the top teeth, over the bottom lip
+        const t = Math.min(a.tongue || 0, 1), high = F.tongue.h; show(out, t > 0.02);
+        out.setAttribute('transform', 'translate(' + n2(x + (a.lick || 0) * w * 0.5) + ' ' + n2(y + w * 0.12 - high * (1 - t) * 0.75) + ')');
+        ['smile', 'sour'].forEach((n) => { show(one(n), a[n] > 0.01); one(n).setAttribute('opacity', Math.min(1, a[n] || 0)); });
       }
       [['nose', a.nose], ['earR', a.ears], ['earL', a.ears]].forEach(([p, v]) => {
         const e = one(p), at = F.parts[p].at, k = 1 + 0.22 * (v || 0); show(e, v > 0.01);
@@ -65,7 +72,7 @@
       }
       const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r); holes.appendChild(c);
     }
-    const POINT = { eyes: (a) => { const e = F.eyes[0]; return [e.at[0], e.at[1] - e.up + (a.eyes || 0) * (e.up + e.down)]; }, chin: (a) => [M.chin[0], M.chin[1] + drop(a) - M.w * 0.12] };
+    const POINT = { tongue: (a) => [M.at[0], M.at[1] + (F.tongue ? F.tongue.h * (a.tongue || 0) * 0.6 : 0)],  eyes: (a) => { const e = F.eyes[0]; return [e.at[0], e.at[1] - e.up + (a.eyes || 0) * (e.up + e.down)]; }, chin: (a) => [M.chin[0], M.chin[1] + drop(a) - M.w * 0.12] };
     C = N(g, draw, MOVES, { who: g.dataset.faceOf, face: true, PULLS, comb, combDone: () => C.to({ messy: 0 }, 400), point(n, o) { return (POINT[n] || POINT.chin)(Object.assign({}, this.a, o)); } });
     return C;
   }

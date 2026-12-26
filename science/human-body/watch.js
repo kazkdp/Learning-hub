@@ -7,7 +7,7 @@
    Ollie talks about himself, in lines of a few words, and never asks or tells the child anything while he has the hand. */
 (function () {
   'use strict';
-  const TAP = ['tap', 'jobTap', 'side', 'sense', 'scene', 'press', 'touch'], CARD = ['name', 'job', 'choose', 'missing', 'next', 'cause'];
+  const TAP = ['tap', 'jobTap', 'side', 'press', 'touch'], CARD = ['name', 'job', 'choose', 'missing', 'next', 'cause'];
   const wayOf = (kind) => TAP.indexOf(kind) >= 0 ? 'tap' : CARD.indexOf(kind) >= 0 ? 'card' : kind;
   // [what he is going to do, what he says as he does it]
   const DOING = {

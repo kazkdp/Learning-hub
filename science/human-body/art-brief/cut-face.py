@@ -5,6 +5,8 @@ art/face/ and face-art.js. Run it again after changing a number or when a new pi
 
 The numbers are in the pixels of each picture: eyes (middle of each, half as wide, how far up and down), mouth (the middle of the line
 between the lips, half as wide, how low the bottom lip ends), chin (its lowest point), nose and ears (middle, size), hair (its outline).
+The grown-up also gets a tongue (out of head-tongue.webp), and two looks: a smile and a sour face. A look is the same painting with its skin
+pulled a little (LOOKS: where, how far, over what width), laid over the face with soft edges.
 The jaw is one soft-edged piece: everything below the line between the lips. It moves down over the neck, and the open mouth shows above it."""
 import hashlib, json
 from pathlib import Path
@@ -21,6 +23,30 @@ FACES = {
     'elder': dict(src='head-older.webp', eyes=[(157, 186), (243.5, 186)], eye=(20, 9, 11), mouth=(202, 269, 45, 281), chin=333, nose=(201, 232, 34, 34), ears=[(87, 236, 21, 42), (311, 236, 21, 42)],
                   hair=[(52, 190), (50, 130), (70, 60), (120, 16), (190, 2), (270, 30), (320, 80), (340, 150), (330, 200), (308, 200), (296, 120), (262, 68), (200, 74), (150, 98), (100, 110), (90, 180)]),
 }
+
+# where the skin is pulled, in pixels of the face: (x, y, how far across, how far down, how wide)
+TONGUE = [(166, 262), (780, 262), (776, 420), (742, 620), (690, 760), (640, 830), (570, 876), (480, 890), (390, 876), (320, 826), (262, 750), (208, 600), (176, 430)]   # its outline in head-tongue.webp: tenths of a pixel, from (140, 240)
+LOOKS = {
+    'smile': [(357, 762, -20, -34, 62), (605, 762, 20, -34, 62), (481, 790, 0, 8, 60), (300, 690, -4, -16, 70), (662, 690, 4, -16, 70)],
+    'sour': [(357, 762, 44, 6, 66), (605, 762, -44, 6, 66), (481, 740, 0, -10, 50), (330, 400, 16, 26, 74), (630, 400, -16, 26, 74), (420, 400, 18, 16, 50), (545, 400, -18, 16, 50), (320, 560, 6, -20, 70), (642, 560, -6, -20, 70)],
+}
+
+
+def pulled(im, pulls):
+    a = np.asarray(im).astype('float32'); H, W = a.shape[:2]; y, x = np.mgrid[0:H, 0:W].astype('float32'); sx, sy = x.copy(), y.copy()
+    for cx, cy, dx, dy, r in pulls:
+        k = np.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * r * r)); sx -= dx * k; sy -= dy * k
+    x0, y0 = np.clip(sx, 0, W - 2).astype(int), np.clip(sy, 0, H - 2).astype(int); u, v = (np.clip(sx, 0, W - 1) - x0)[..., None], (np.clip(sy, 0, H - 1) - y0)[..., None]
+    out = (a[y0, x0] * (1 - u) + a[y0, x0 + 1] * u) * (1 - v) + (a[y0 + 1, x0] * (1 - u) + a[y0 + 1, x0 + 1] * u) * v
+    return Image.fromarray(out.clip(0, 255).astype('uint8'), 'RGBA')
+
+
+def tongue():
+    """The tongue on its own: the pink below the top lip, down to its tip."""
+    im = Image.open(HB / 'art/head-tongue.webp').convert('RGBA').crop((140, 240, 230, 340)).resize((360, 400), Image.LANCZOS)
+    m = Image.new('L', (1440, 1600)); ImageDraw.Draw(m).polygon([(x * 1.6, y * 1.6) for x, y in TONGUE], fill=255)
+    a = np.asarray(im).astype('float32') * [.97, .93, 1.08, 1]; im = Image.fromarray(a.clip(0, 255).astype('uint8'), 'RGBA')   # as pink as the lips
+    im.putalpha(m.filter(ImageFilter.GaussianBlur(5)).resize(im.size, Image.LANCZOS)); return im.crop((64, 102, 314, 360))
 
 
 def clean(im):
@@ -71,6 +97,11 @@ def cut(name, c):
     mix = lambda p, q: '#' + ''.join('%02x' % round(int(p[i:i + 2], 16) * .35 + int(q[i:i + 2], 16) * .65) for i in (1, 3, 5))   # (the skin just above an eye is in shadow)
     out['eyes'] = [dict(at=P(x, y), w=U(ew), up=U(up), down=U(dn), lid=mix(tone(x, y - up - 6 * u), tone(x, y + dn + 6 * u)), low=tone(x, y + dn + 6 * u)) for x, y in c['eyes']]
     out['mouth'] = dict(at=P(cx, my), w=U(hw), lip=U(lip - my), chin=P(cx, chin))
+    if name == 'me':
+        for look, pulls in LOOKS.items():
+            piece(look, (190, 300, 772, 960), soft((W, H), lambda d: d.rounded_rectangle([225, 330, 737, 925] if look == 'sour' else [225, 560, 737, 925], 150, fill=255), 9 * u), pulled(im, pulls))
+        t = tongue(); t.save(OUT / 'me-tongue.webp', quality=90, method=6)
+        out['tongue'] = dict(src='human-body/art/face/me-tongue.webp?v=' + hashlib.md5((OUT / 'me-tongue.webp').read_bytes()).hexdigest()[:8], w=U(hw * 1.02), h=U(hw * 1.02 * t.height / t.width))
     if c.get('hair'): out['hair'] = [P(x, y) for x, y in c['hair']]
     if name == 'kid':   # the messy head, moved and sized so that its eyes are exactly on these eyes
         q = clean(Image.open(HB / 'art/head-child-messy.webp').convert('RGBA')); e = [(136.5, 205), (228, 205)]; s = (c['eyes'][1][0] - c['eyes'][0][0]) / (e[1][0] - e[0][0]); pad = 30

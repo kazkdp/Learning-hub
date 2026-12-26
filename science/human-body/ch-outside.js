@@ -1,12 +1,11 @@
-/* My Body – chapter 1: the outside of my body (ch-outside.js). 16 stages, Reception to Year 2.
+/* My Body – chapter 1: the outside of my body (ch-outside.js). 18 stages, Reception to Year 2.
    What each stage teaches, shows and asks is Kas's lesson plan (wave 1, agreed 21 Dec 2026); its scene is in scenes.js.
    Moving on is the hub's shared ladder (kit/ladder.js, RULES.md §4). Stage ids never change: the saved
    progress and kit/curriculum.js ("science/human-body/outside.html") use them.
 
    Each step lists the puzzles it can give; the app takes them in turn. A puzzle is
      { k: kind, pool: [part ids], n: how many to choose from (0 = the whole picture), views: [...] }
-   Kinds: tap (tap the part), name (a part glows: pick its word), sense (tap the part you smell with), scene
-   (something happens: tap the part that tells you), label (put the words on the picture), missing (which word is
+   Kinds: tap (tap the part), name (a part glows: pick its word), label (put the words on the picture), missing (which word is
    missing), wrong (which label is wrong), side (left and right, always seen from behind, the same way round as him).
    A rebuilt lesson writes its questions out (goes) and has its own ones for another day (another).
    At most 6 things to pick or drag at once: a whole body is labelled in two rounds.
@@ -101,6 +100,41 @@
     { q: 'Which one is a foot?', look: 'find', a: 'foot', opts: ['foot', 'hand-close-young', 'ear'], names: { 'hand-close-young': 'hand', foot: 'foot', ear: 'ear' }, tip: 'Look for toes.', after: 'This is a foot.' },
   ] };
 
+  /* My senses (sense.js moves the pictures). In every question only one part can tell, and the clue says why. */
+  const sees = (view, act, ask, clue, then, ...wrong) => ({ id: 'eye', view, with: wrong, ask, clue, do: act, then }), hears = (...a) => ({ ...sees(...a), id: 'ear' }), smells = (...a) => ({ ...sees(...a), id: 'nose' }), tastes = (...a) => ({ ...sees(...a), id: 'tongue' });
+  const SILENT = 'It makes no sound. Look.';
+  const SEE1 = [sees('senseSee', 'peek', 'What do I see with?', 'When these shut, it goes dark.', 'I see with my eyes.', 'ear'), hears('senseBell', 'ring', 'What do I hear with?', 'When I cover these, it goes quiet.', 'I hear with my ears.', 'eye')];
+  const SEE2 = [hears('senseDrum', 'drum', 'My eyes are shut and a drum plays. Which part tells me?', 'My eyes are shut. Listen.', 'My ears hear the drum.', 'eye', 'mouth'), sees('senseKite', 'fly', 'A kite flies past with no sound. Which part tells me?', SILENT, 'My eyes see the kite.', 'ear', 'mouth')];
+  const SEE3 = [hears('senseDark', 'ring', 'It is dark. The bell rings. Which part tells me?', 'There is no light to see with.', 'My ears hear the bell.', 'eye'), hears('senseWall', 'sing', 'A bird sings behind a wall. Which part tells me?', 'The wall hides it.', 'My ears hear the bird.', 'eye', 'nose')];
+  const SEEDAY = [hears('sensePhone', 'phone', 'A phone rings in a bag. Which part tells me?', 'I can\u2019t see it. Listen.', 'My ears hear the phone.', 'eye', 'nose'), sees('senseRainbow', 'grow', 'A silent rainbow appears. Which part tells me?', SILENT, 'My eyes see the rainbow.', 'ear', 'mouth')];
+  const SMELL1 = [smells('senseSoup', 'sniff', 'What do I smell with?', 'The smell goes in when I breathe.', 'I smell with my nose.', 'ear'), tastes('senseTongue', 'sweet', 'What do I taste with?', 'It is inside my mouth.', 'I taste with my tongue.', 'eye')];
+  const SMELL2 = [smells('senseRoom', 'dinner', 'Dinner is cooking in the next room. Which part tells me?', 'I can\u2019t see it or eat it yet.', 'My nose smells the dinner.', 'eye', 'tongue'), tastes('senseCrisp', 'salty', 'Is the crisp salty? What do I use?', 'I have to put it in my mouth.', 'My tongue tells me. It is salty.', 'ear', 'hand')];
+  const SMELLDAY = [smells('senseOrange', 'orangeHere', 'An orange is peeled behind me. Which part tells me?', 'It is behind me. Breathe in.', 'My nose smells the orange.', 'eye', 'tongue'), tastes('senseLolly', 'lolly', 'An ice lolly is in my mouth. Which part tells me it is sweet?', 'It is in my mouth.', 'My tongue tells me. It is sweet.', 'ear', 'nose')];
+  // what I feel, smell and taste: { q, view, a, opts, tip, after, do }
+  const feel = (q, a, wrong, tip, after) => ({ q, view: 'feelHand', a, opts: [a].concat(wrong), tip, after, do: 'feel' + a[0].toUpperCase() + a.slice(1) });
+  Object.assign(BANKS, {
+    smell: [
+      { q: 'Which one tastes sour?', view: 'senseTongueOnly', a: 'lemon', opts: ['lemon', 'strawberry', 'bread'], tip: 'It made me screw up my eyes.', after: 'The lemon tastes sour.', do: 'sour' },
+      { q: 'Which one can I smell?', look: 'find', a: 'pot-off', opts: ['pot-off', 'pot-on'], names: { 'pot-off': 'lid off', 'pot-on': 'lid on' }, tip: 'Look for the steam.', after: 'The lid is off. I can smell it.' }],
+    skin: [{ q: 'What do I feel with?', view: 'meFeather', a: 'skin', opts: ['skin', 'eye'], tip: 'It covers all of me.', after: 'I feel with my skin.', do: 'allFelt' }],
+    feel: [feel('Which one feels cold?', 'ice', ['feather', 'mug'], 'It is frozen water.', 'The ice feels cold.'), feel('Which one feels soft?', 'feather', ['stone', 'ice'], 'It bends when I touch it.', 'The feather feels soft.')],
+    feelMore: [{ ...feel('My eyes are shut. I feel something hard and warm. Which one is it?', 'mug', ['ice', 'feather'], 'It has a hot drink in it.', 'The mug is hard and warm.'), say: ['My eyes are shut.', 'I feel something hard and warm.', 'Which one is it?'] },
+      { q: 'Can my tummy feel the feather?', view: 'tummyFeather', a: 'yes', opts: ['yes', 'no'], tip: 'Skin covers all of me.', after: 'Yes. My tummy has skin too.', do: 'tummyFelt' }],
+    feelDay: [feel('Which one is soft?', 'cat', ['bark'], 'Think how it feels to stroke it.', 'The cat is soft.'), feel('Which one is rough?', 'bark', ['cat'], 'Think how it feels to stroke it.', 'The bark is rough.'), feel('Which one is wet?', 'sponge', ['stone', 'feather'], 'Look for the drops of water.', 'The sponge is wet.')],
+  });
+  // the mystery box: only one part can tell, and then the lid opens and shows if he was right
+  const WHICH = 'Which part tells me what it is?', FIVE = ['eye', 'ear', 'nose', 'tongue', 'skin'];
+  const inBox = (a, view, act, says, tip, after, ...wrong) => ({ q: says.concat(WHICH).join(' '), say: says.concat(WHICH), view, a, opts: [a].concat(wrong), tip, after, do: act });
+  const SHUT = 'I can\u2019t see in. Listen.', SNIFF = 'I can\u2019t see what it is. Sniff the steam.', LOOKIN = 'Look in at the window.', TOUCHING = 'My hand is touching it.', ONTONGUE = 'It is on my tongue.', SPOON = ['My eyes are shut.', 'A spoon is in my mouth.'];
+  BANKS.box = [inBox('ear', 'boxRing', 'hearBell', ['The box is shut and it rings.'], SHUT, 'My ears tell me. It is a bell!', 'eye'), inBox('nose', 'boxSteam', 'smellBox', ['The box is shut and steam comes out.'], SNIFF, 'My nose tells me. It is bread!', 'eye'), inBox('eye', 'boxWindow', 'seeBox', ['The box has a window and makes no sound.'], LOOKIN, 'My eyes tell me. It is a ball!', 'ear')];
+  BANKS.boxMore = [inBox('skin', 'boxHand', 'feelBox', ['My hand is in the hole.', 'It is soft.'], TOUCHING, 'My skin tells me. It is a feather!', 'nose', 'ear'), inBox('tongue', 'boxSpoon', 'tasteSpoon', SPOON, ONTONGUE, 'My tongue tells me. It is a strawberry!', 'eye', 'ear')];
+  BANKS.boxAll = BANKS.box.concat(BANKS.boxMore).map((q) => ({ ...q, opts: FIVE }));
+  BANKS.boxDay = [inBox('ear', 'boxDrum', 'hearDrum', ['The box is shut and it goes bang.'], SHUT, 'My ears tell me. It is a drum!', 'eye', 'nose'), inBox('nose', 'boxOrange', 'smellBox', ['The box is shut and steam comes out.'], SNIFF, 'My nose tells me. It is an orange!', 'eye', 'tongue'), inBox('eye', 'boxKite', 'seeBox', ['The box has a window and makes no sound.'], LOOKIN, 'My eyes tell me. It is a kite!', 'ear', 'tongue'),
+    inBox('skin', 'boxSponge', 'feelBox', ['My hand is in the hole.', 'It is wet.'], TOUCHING, 'My skin tells me. It is a sponge!', 'nose', 'ear'), inBox('tongue', 'boxSpoon', 'sourSpoon', SPOON, ONTONGUE, 'My tongue tells me. It is a lemon!', 'eye', 'ear')];
+  const pic = (word, prop) => ({ word, prop: prop || word });
+  const OPTS = { eye: { word: 'eyes', crop: 'eye' }, ear: { word: 'ears', crop: 'ear' }, nose: { word: 'nose', crop: 'nose' }, tongue: { word: 'tongue', crop: { view: 'senseTongueOnly', box: [289, 476, 180, 112] } }, skin: pic('skin', 'skin-arm'), yes: { word: 'yes' }, no: { word: 'no' },
+    ...Object.fromEntries(['lemon', 'strawberry', 'bread', 'ice', 'feather', 'mug', 'stone', 'cat', 'bark', 'sponge'].map((n) => [n, pic(n)])) };
+
   const STAGES = [
     { id: 'big', name: 'Big parts', short: 'Big parts', band: 'eyfs', skill: 'Body parts',
       line: 'My big parts: head, arms, hands, legs, feet and tummy.',
@@ -176,13 +210,38 @@
         { note: 'Two rounds of 5 and 6, then shorter checks', mix: [{ k: 'label', pool: ROUND_B, n: 6, views: ['me'], moves: true }, { k: 'label', pool: ROUND_A, n: 5, views: ['me'], moves: true }] },
       ],
       another: [{ k: 'label', pool: ROUND_A, n: 5, all: true, views: ['kid'], moves: true }] },
-    { id: 'senses', name: 'My senses', short: 'Senses', band: 'y1', skill: 'Senses', same: true,
-      line: 'I see with my eyes. I hear with my ears. I smell with my nose. I taste with my tongue. I feel with my skin.',
+    { id: 'senses', name: 'I see and I hear', short: 'See and hear', band: 'y1', skill: 'Senses', same: true,
+      line: 'I see with my eyes. I hear with my ears.',
       steps: [
-        { note: 'Tap it on the face, 2 parts glow', mix: [{ k: 'sense', n: 2 }] },
-        { note: '3 parts glow', mix: [{ k: 'sense', n: 3 }] },
-        { note: 'The whole face', mix: [{ k: 'sense', n: 0 }] },
-      ] },
+        { note: '2 parts glow', mix: [{ k: 'tap', goes: SEE1 }] },
+        { note: '3 parts glow; the other one cannot help', mix: [{ k: 'tap', goes: SEE2 }] },
+        { note: 'In the dark, and behind a wall', mix: [{ k: 'tap', goes: SEE3 }] },
+      ],
+      another: [{ k: 'tap', goes: SEEDAY }] },
+    { id: 'smelltaste', name: 'I smell and I taste', short: 'Smell and taste', band: 'y1', skill: 'Senses', same: true,
+      line: 'I smell with my nose. I taste with my tongue.',
+      steps: [
+        { note: '2 parts glow', mix: [{ k: 'tap', goes: SMELL1 }] },
+        { note: '3 parts glow', mix: [{ k: 'tap', goes: SMELL2 }] },
+        { note: 'What tastes sour? What can I smell?', mix: [{ k: 'choose', bank: 'smell' }] },
+      ],
+      another: [{ k: 'tap', goes: SMELLDAY }] },
+    { id: 'skin', name: 'I feel with my skin', short: 'My skin', band: 'y1', skill: 'Senses', same: true,
+      line: 'I feel with my skin. My skin covers all of me.',
+      steps: [
+        { note: '2 choices', mix: [{ k: 'choose', bank: 'skin' }, { k: 'tap', goes: [{ id: 'foot', view: 'footFeather', with: ['hand'], ask: 'The feather is on my foot. Tap the place that feels it.', clue: 'Look where the feather is.', do: 'footFelt', then: 'My foot feels it.' }] }] },
+        { note: 'Cold or soft? 3 pictures', mix: [{ k: 'choose', bank: 'feel' }] },
+        { note: 'Hard and warm; my tummy too', mix: [{ k: 'choose', bank: 'feelMore' }] },
+      ],
+      another: [{ k: 'choose', bank: 'feelDay' }] },
+    { id: 'scenes', name: 'Which sense?', short: 'Which sense?', band: 'y1', skill: 'Senses', same: true,
+      line: 'My box is shut. Which part of me tells me what is in it?',
+      steps: [
+        { note: '2 parts to choose from', mix: [{ k: 'choose', bank: 'box' }] },
+        { note: '3 parts', mix: [{ k: 'choose', bank: 'boxMore' }] },
+        { note: 'All five parts', mix: [{ k: 'choose', bank: 'boxAll' }] },
+      ],
+      another: [{ k: 'choose', bank: 'boxDay' }] },
     { id: 'facesmall', name: 'The whole face', short: 'The whole face', band: 'y2', skill: 'Parts of the face', same: true,
       line: 'Smaller parts of my face: chin, cheeks, forehead, eyebrows, eyelashes and lips.',
       steps: [
@@ -211,12 +270,6 @@
         { note: 'Hands and feet', mix: [{ k: 'side', pool: ['hand', 'foot'], views: ['back'] }] },
         { note: 'Any pair', mix: [{ k: 'side', pool: PAIRS, views: ['back'] }] },
       ] },
-    { id: 'scenes', name: 'Which sense?', short: 'Which sense?', band: 'y2', skill: 'Senses', same: true,
-      line: 'Something happens. Which part of me tells me?',
-      steps: [
-        { note: 'Tap it on the face, 3 parts glow', mix: [{ k: 'scene', n: 3 }] },
-        { note: 'The whole face', mix: [{ k: 'scene', n: 0 }] },
-      ] },
     { id: 'missing', name: 'What is missing?', short: 'What\u2019s missing?', band: 'y2', skill: 'Finding what is missing', fluent: true,
       line: 'One name is missing. Which word goes there?',
       steps: [
@@ -233,7 +286,7 @@
 
   window.BodyChapters = window.BodyChapters || {};
   window.BodyChapters.outside = {
-    id: 'outside', title: 'The outside of my body', short: 'Outside', emoji: '🧍', STAGES, BANKS,
+    id: 'outside', title: 'The outside of my body', short: 'Outside', emoji: '🧍', STAGES, BANKS, OPTS,
     words: { item: 'question', items: 'questions', expert: 'Body expert', expertLine: 'You know every part on the outside of the body.' },
   };
 })();

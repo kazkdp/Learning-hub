@@ -229,24 +229,6 @@
   const jobWord = id => BY[id].jobCard || BY[id].job;
   const jobAsk = id => { const p = BY[id]; if (p.jobCard) return 'What is the job of ' + (p.many ? 'these ' + (p.noun || 'part') + 's' : 'this ' + (p.noun || 'part')) + '?'; return p.teeth ? 'What do these teeth do?' : p.many ? 'What do these ' + (p.noun || 'part') + 's do?' : 'What does this ' + (p.noun || 'part') + ' do?'; };
 
-  /* The senses (Year 1): the part for each, and the question. Plain words only. */
-  // Four of them are tapped on the face. We feel with the skin, all over the body, so that one is asked as "which
-  // part felt it?", with three small pictures to choose from.
-  const SENSES = [
-    { id: 'see', part: 'eye', ask: 'Tap the part I see with.' },
-    { id: 'hear', part: 'ear', ask: 'Tap the part I hear with.' },
-    { id: 'smell', part: 'nose', ask: 'Tap the part I smell with.' },
-    { id: 'taste', part: 'mouth', ask: 'Tap the part I taste with.' },
-    { id: 'touch', part: 'hand', ask: 'I pick up a feather. Which part feels it?', prop: 'feather' },
-  ];
-  // Things that happen, for "Which sense?" (Year 2): each needs one sense only. For touch the hand is what touches.
-  const SCENES = [
-    { text: 'The music is loud.', sense: 'hear' }, { text: 'The dog is barking.', sense: 'hear' }, { text: 'The bell rings.', sense: 'hear' },
-    { text: 'The bread smells nice.', sense: 'smell' }, { text: 'The soap smells of flowers.', sense: 'smell' },
-    { text: 'The rainbow has lots of colours.', sense: 'see' }, { text: 'The red car is far away.', sense: 'see' },
-    { text: 'The apple is sweet.', sense: 'taste' }, { text: 'The chips are salty.', sense: 'taste' },
-    { text: 'I hold some ice. It is cold.', sense: 'touch' }, { text: 'I stroke a cat. Its fur is soft.', sense: 'touch' },
-  ];
   // Close-up crops of the face and hand for the senses cards (viewBox in body-art.js coordinates).
   const CROPS = {
     eye: { view: 'face', box: [214, 66, 72, 40] }, ear: { view: 'face', box: [278, 62, 46, 56] },
@@ -264,5 +246,5 @@
 
   // the hint for a part in one picture ('whereBy' when the part sits somewhere else in that picture)
   const whereIn = (id, view) => { const p = BY[id]; return (p.whereBy && p.whereBy[view]) || p.where; };
-  window.BodyAtlas = { PARTS, BY, phrase, plural, word, jobQuestion, jobAsk, jobWord, whereIn, SENSES, SCENES, CROPS, isMine, part: id => BY[id] };
+  window.BodyAtlas = { PARTS, BY, phrase, plural, word, jobQuestion, jobAsk, jobWord, whereIn, CROPS, isMine, part: id => BY[id] };
 })();

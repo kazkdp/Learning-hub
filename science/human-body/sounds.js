@@ -1,11 +1,11 @@
 /* My Body – real, soft sounds (sounds.js), made here so there is nothing to load.
-     BodySounds.play('bell' | 'drum' | 'clap' | 'water' | 'heartbeat' | 'stamp')
+     BodySounds.play('bell' | 'drum' | 'clap' | 'water' | 'heartbeat' | 'stamp' | 'bird' | 'phone', loud)   loud: 0 to 1, for a sound heard through covered ears
      BodySounds.level('water', 0 to 1)   a tap that is being turned: louder the further he turns it; 0, or two seconds alone, stops it
    Every sound starts softly and is over in under two seconds. Silent when the 🔔 button is off. A go that uses a sound also
    shows it (HOW-LESSONS-RUN.md), so nothing here is ever the only sign. */
 (function (root) {
   'use strict';
-  let ctx = null, out = null, noise = null;
+  let ctx = null, out = null, noise = null, loud = 1;
   const off = () => root.Kit && Kit.setting && Kit.setting('sounds') === false;
   function ready() {
     if (off()) return false;
@@ -24,7 +24,7 @@
   // up to vol in `rise` seconds, then away in `len`
   function shape(t, rise, len, vol) {
     const g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + rise); g.gain.exponentialRampToValueAtTime(0.0001, t + rise + len);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol * loud, t + rise); g.gain.exponentialRampToValueAtTime(0.0001, t + rise + len);
     g.connect(out); return g;
   }
   function tone(at, f, to, rise, len, vol) {
@@ -47,8 +47,12 @@
     // one beat, lub-dub, as it sounds through a stethoscope
     heartbeat() { tone(0, 78, 46, 0.03, 0.17, 0.6); tone(0.24, 96, 58, 0.025, 0.12, 0.42); },
     stamp() { tone(0, 120, 60, 0.01, 0.2, 0.42); hiss(0, 'lowpass', 420, 0.7, 0.008, 0.1, 0.22); },
+    // three little calls, each one sliding up and down
+    bird() { [0, 0.34, 0.6].forEach((t, i) => { tone(t, 1900 + i * 160, 2700, 0.03, 0.13, 0.14); tone(t + 0.13, 2600, 1900, 0.02, 0.12, 0.1); }); },
+    // an old telephone's two small bells, far away in a bag
+    phone() { for (let i = 0; i < 12; i++) { tone((i > 5 ? 0.3 : 0) + i * 0.075, i % 2 ? 1060 : 940, 0, 0.012, 0.16, 0.09 * Math.min(1, 0.4 + i * 0.2)); } },
   };
-  function play(name) { if (SOUNDS[name] && ready()) try { SOUNDS[name](); } catch (e) { /* no sound: carry on */ } }
+  function play(name, v) { loud = v == null ? 1 : v; if (SOUNDS[name] && ready()) try { SOUNDS[name](); } catch (e) { /* no sound: carry on */ } }
 
   let run = null;
   function level(name, v) {

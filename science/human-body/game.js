@@ -260,7 +260,7 @@
      The first chapter opened each day starts with three short questions from the OTHER chapters he has finished stages
      in (route.js chooses which), then "Touch your own knee", then today's chapter. While it runs, CH and STG are the
      other chapter's, so the same question makers are used; the answer is kept in that chapter's own record. */
-  const QUICK = ['tap', 'name', 'job', 'jobTap', 'choose', 'sense', 'scene', 'side'];
+  const QUICK = ['tap', 'name', 'job', 'jobTap', 'choose', 'side'];
   const quickMix = (st) => st.steps.map((sp) => sp.mix.filter((m) => QUICK.indexOf(m.k) >= 0)).filter((m) => m.length).pop() || null;
   const OWN = { CH, STG };
   let round = null;   // { list, i, body } while it runs
@@ -410,7 +410,7 @@
     if (day) return { ...day[turn % day.length] };
     const st = STG[stageN], step = st.steps[Math.min(stepN, st.steps.length - 1)];
     if (firstOf(stageN)) {   // straight after the scene: the last thing he saw
-      const f = firstOf(stageN), m = step.mix.find((x) => x.k === 'sense' || x.k === 'scene' || (x.pool && x.pool.indexOf(f.first) >= 0) || (x.goes && x.goes.some((g) => g.id === f.first)));
+      const f = firstOf(stageN), m = step.mix.find((x) => (x.pool && x.pool.indexOf(f.first) >= 0) || (x.goes && x.goes.some((g) => g.id === f.first)));
       if (m) return Object.assign({}, m);
     }
     return { ...step.mix[turn % step.mix.length] };
@@ -439,7 +439,6 @@
     const it = { spec, stageId, turnKey, turn, demo: !!forDemo, stage: plan.stage, kind: spec.k, tone: S.tone };
     const view = it.view = pick(spec.views || ['front']);
     if (GAMES[spec.k]) return GAMES[spec.k].make(it);
-    if (spec.k === 'sense' || spec.k === 'scene') return makeSense(it, first && first.first);
     if (spec.k === 'choose') return makeChoose(it);
     if (spec.k === 'next') return makeNext(it);
     if (spec.k === 'order') { it.seq = spec.path.slice(0, spec.n || spec.path.length); it.done = 0; it.stepMisses = 0; return it; }
@@ -480,6 +479,7 @@
     S.lastTarget = key(g);
     if (g.view) it.view = g.view;   // on this person
     it.pic = g.pic || '';
+    const said = g.ask.match(/[^.?!]+[.?!]/g); if (said.length > 1) it.askSaid = said.map((x) => x.trim());   // said a sentence at a time
     it.target = g.id; it.ask = g.ask; it.hint = g.clue; it.does = g.do; it.then = g.then;
     it.spec = { ...it.spec, n: it.spec.n === 0 ? 0 : g.with.length + 1 };
     it.choices = it.spec.n ? shuffle([g.id].concat(g.with)) : [...new Set(list.map((x) => x.id))];
@@ -515,29 +515,6 @@
   }
   const optPic = (o, tone) => o.crop ? cropSvg(o.crop, tone) : o.prop ? Theatre.picture(o.prop) : (o.pic ? '<span class="emoji-pic small" aria-hidden="true">' + o.pic + '</span>' : '');
 
-  // The senses: tap the part on the face ("Tap the part you smell with."), or, for "which sense?", the part that
-  // tells you what happened. Touch is felt with the skin, all over: that one is picked from three small pictures.
-  const FACE_SENSES = AT.SENSES.filter((s) => s.id !== 'touch').map((s) => s.part);
-  function makeSense(it, first) {
-    const spec = it.spec, scene = spec.k === 'scene';
-    const list = scene ? AT.SCENES : AT.SENSES;
-    const idOf = (x) => scene ? x.sense : x.id, keyOfIt = (x) => scene ? x.text : x.id;
-    const x = prioritise(it, list.filter((q) => first ? idOf(q) === first : keyOfIt(q) !== S.lastTarget), q => scene ? q.text : q.part)[0];
-    S.lastTarget = keyOfIt(x);
-    const sense = scene ? AT.SENSES.find((s) => s.id === x.sense) : x;
-    it.sense = sense; it.concept = scene ? x.text : sense.part;
-    if (sense.id === 'touch') {
-      it.kind = 'choose';
-      it.q = { q: scene ? x.text + ' Which part feels it?' : sense.ask, prop: scene ? '' : sense.prop, view: scene ? 'front' : '', a: 'hand', opts: ['hand', 'ear', 'eye'], tip: 'Which part is touching it?', say: scene ? [x.text, 'Which part feels it?'] : '' };
-      it.options = shuffle(it.q.opts);
-      return it;
-    }
-    it.kind = 'tap'; it.view = 'face'; it.target = sense.part;
-    it.ask = scene ? x.text + ' Tap the part that tells me.' : sense.ask;
-    if (scene) { it.askSaid = [x.text, 'Tap the part that tells me.']; it.hint = 'Do I see it, hear it, smell it or taste it?'; }
-    it.choices = spec.n > 0 ? shuffle([sense.part].concat(shuffle(FACE_SENSES.filter((p) => p !== sense.part)).slice(0, spec.n - 1))) : FACE_SENSES.slice();
-    return it;
-  }
   // Pick parts for labels whose label dots are far enough apart to tap.
   function spread(view, pool, n) {
     const minD = 64 * U(view);
@@ -698,6 +675,7 @@
     svg.setAttribute('viewBox', vb.join(' '));
     svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     svg.addEventListener('pointerdown', onFigureTap);
+    if (window.BodyPerson) BodyPerson.of(fig());   // (a pose of its own is put on)
     P.light(svg);
   }
   // A layer of the picture (a spare one when the puzzle has no body picture, like the senses).
