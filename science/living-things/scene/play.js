@@ -569,7 +569,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
       async function take(t,shown = false) {
         if (busy || t.locked || (!shown && !result.allow(t))) return;
         quiet(); strip.clear();
-        if (t !== answer && !(S.outside && t.name === answer.name)) {
+        if (t !== answer && !q.accept?.(t.name) && !(S.outside && t.name === answer.name)) {
           t.locked = true; t.el.disabled = true; t.el.classList.add('scene-used');
           result.wrong(t); arm();
           if (result.misses >= 2) answer.el.classList.add('scene-glow');

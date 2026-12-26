@@ -53,35 +53,35 @@ LivingScene.lessons['tree-names']=(()=>{
         if((x-dx*k)**2+(y-dy*k)**2<43**2)left.delete(p);
       }
     }
-    return {page,name,stroke,left,ready:()=>left.size<samples.length*.18};
+    return {page,name,stroke,left,ready:()=>left.size<samples.length*.09};
   }
-  const peg=i=>[(i-1)*186,i===1?-96:-109];
+  const peg=i=>[(i-1)*186,i===1?-106:-117];
   const crayons=i=>[-281+i*45,65+(i%2)*13];
   function sheet(g,draw,p,x,y,size){
     draw('leafPaper',x,y,size);
     const d=size*.87;g.drawImage(p.page,x-d/2,y-d/2,d,d);
   }
-  function wood(draw){
-    LivingScene.lawn.ground(draw,86);
+  function wood(draw,slide){
+    LivingScene.lawn.ground(draw,86-132*slide);
     for(const side of [-1,1]){
-      draw('chestnutFrame',side*304,14,616,{ay:1,sx:side});
-      draw('tuft2',side*278,16,98,{ay:1});
+      draw('chestnutFrame',side*304,41,616,{ay:1,sx:side});
+      draw('tuft2',side*290,44,90,{ay:1});
     }
   }
   function picture(g,draw,s,t){
-    wood(draw);
-    draw('tabletop',0,-66,900,{ay:0,sy:1.17});
+    const slide=s.branch||0;wood(draw,slide);s.behind?.(draw,t);
+    draw('tabletop',-311*slide,-66,900,{ay:0,sy:1.17});
     const {p,lift,tip,taken,placed,drop}=s;
     if(s.practice)s.practice(g,draw,s,t);
-    if(s.gallery || p){
+    if(s.gallery || p || s.prints.length){
       for(const [i,print] of s.prints.entries()){
-        const [x,y]=peg(i);sheet(g,draw,print,x,y,118);
+        if(!print)continue;const [x,y]=peg(i);sheet(g,draw,print,x,y,118);
       }
     }
     if(p){
-      const [x,y]=peg(s.prints.length),a=s.arrival||0;
+      const [x,y]=peg(s.asking?1:s.prints.length),a=s.arrival||0;
       const dx=330*a;
-      if(!taken)draw('pressed-'+p.name,dx,70,208);
+      if(!taken&&(!s.asking||!lift))draw('pressed-'+p.name,dx,70,208);
       if(s.carry)draw('pressed-'+p.name,s.carry.x,s.carry.y,s.carry.size,{rot:s.carry.rot});
       if(!s.prints.includes(p)){
         g.save();g.translate(dx+x*lift,70+(y-70)*lift-32*Math.sin(Math.PI*lift));
@@ -90,13 +90,15 @@ LivingScene.lessons['tree-names']=(()=>{
       }
       if(s.shine)draw('star',-41+82*s.shine,46,34*Math.sin(Math.PI*s.shine));
       if(s.branch){
-        const x=395-207*s.branch;
+        const base=507-192*s.branch,x=base-129;
+        g.save();g.translate(base,0);g.scale(-1,1);g.translate(-x,0);
         fork(draw,p.name,x,2,132,.065*Math.sin(t*14)*s.react[p.name]||0);
-        if(placed)draw('pressed-'+p.name,x+64,-60,91,{ax:species[p.name].foot,ay:.96,rot:-1.08});
+        g.restore();
+        if(placed)draw('pressed-'+p.name,x+64,-60,91,{ax:species[p.name].foot,ay:.96,rot:1.08});
         if(s.fruit){
           const h=drop*drop;
-          if(p.name===holly)draw('berries',x+65,-61,49,{ay:0,rot:.56*Math.sin(drop*11)*(1-drop)});
-          else if(p.name===oak)draw('acorn',x+65,-68+83*h,38,{ay:1,rot:.6*drop});
+          if(p.name===holly)draw('berries',x+65,-61,60,{ay:0,rot:.56*Math.sin(drop*11)*(1-drop)});
+          else if(p.name===oak)draw('acorn',x+65-37*drop,-68+104*h,49,{ay:1,rot:-.55*drop});
           else{
             const split=s.split||0;
             // Hinge the two sides of the husk around the bottom.
@@ -105,11 +107,11 @@ LivingScene.lessons['tree-names']=(()=>{
               g.beginPath();g.rect(-side,-78,side*62,86);g.clip();
               draw('case',0,0,62,{ay:1});g.restore();
             }
-            if(split)draw('conker',x+58-92*split,-5+6*split,37,{rot:-split*5});
+            if(split)draw('conker',x+58-70*split,-5+6*split,37,{rot:-split*5});
           }
         }
       }
-      if(!lift){
+      if(!s.prints.includes(p)){
         for(let i=0;i<4;i++){
           if(i===s.colour && tip)continue;
           const [u,v]=crayons(i);
@@ -118,8 +120,8 @@ LivingScene.lessons['tree-names']=(()=>{
         if(tip)draw('crayon'+s.colour,...tip,26,{ay:0,rot:-2.41});
       }
     }
-    if(s.gallery||p)draw('pegline',0,-190,683);
-    if(s.gallery)names.forEach((n,i)=>fork(draw,n,peg(i)[0]-55,205,119,(s.react[n]||0)*.2*Math.sin(19*t)));
+    if(s.gallery||p||s.prints.length)draw('pegline',0,-190,683);
+    if(s.gallery&&!s.asking)names.forEach((n,i)=>fork(draw,n,peg(i)[0]-55,362-133*s.rise,119,(s.react[n]||0)*.2*Math.sin(19*t)));
   }
   const scene=props=>LivingScene.places.scene([],{outside:picture,wide:680,span:442,prints:[],colour:1,lift:0,react:{},...props});
   const start=(api,props)=>LivingScene.places.start(api,[],scene(props));
@@ -157,6 +159,7 @@ LivingScene.lessons['tree-names']=(()=>{
       el.onclick=()=>{if(!busy&&!held){hint.finish();c.stir();s.colour=i;w.rustle();}};
       return el;
     });
+    const tap=LivingScene.field(api).cue('tap');tap.style.left='11%';tap.style.top='26%';
     w.frame.layout=()=>{
       ui.layout();surface.style.width=surface.style.height=254*w.cam.s+'px';
       tools.forEach(el=>{el.style.width=44*w.cam.s+'px';el.style.height=192*w.cam.s+'px';});
@@ -169,7 +172,7 @@ LivingScene.lessons['tree-names']=(()=>{
       function check(){
         busy=false;s.tip=null;
         if(!s.p.ready())return;
-        busy=true;hint.clear();ui.clear();w.frame.layout=null;done();
+        busy=true;tap.remove();hint.clear();ui.clear();w.frame.layout=null;done();
       }
       async function strip(all=false){
         if(busy||held)return;
@@ -225,7 +228,7 @@ LivingScene.lessons['tree-names']=(()=>{
       async home(){await glide(0,70,208,0);s.taken=false;},
       async land(){
         const u=(.5-species[name].foot)*91;
-        await glide(252+u*.47-37,-60-u*.88-20,91,-1.08);s.placed=true;
+        await glide(250+u*.47+37,-60+u*.88-20,91,1.08);s.placed=true;
       },done:()=>s.placed});
     leaf.remove();
     clear();cue.remove();s.fruit=true;s.drop=0;
@@ -235,7 +238,7 @@ LivingScene.lessons['tree-names']=(()=>{
   async function turn(api){
     const {w,c}=api,s=start(api),field=LivingScene.field(api);
     for(const [i,name] of names.entries()){
-      Object.assign(s,{p:paper(w,name),taken:false,lift:0,placed:false,fruit:false,branch:0,shine:0});
+      Object.assign(s,{p:paper(w,name),taken:false,lift:0,placed:false,fruit:false,branch:0,shine:0,drop:0});
       if(i)await w.tween(.7,k=>s.arrival=1-k);
       c.write('*rub*');await rub(api);c.write('*lift*');
       await LivingScene.stroke(api,{name:'paper',word:'lift',line:'lift',axis:'y',offset:[70,0],
@@ -246,12 +249,120 @@ LivingScene.lessons['tree-names']=(()=>{
       c.write('*drag*');await take(api,name);await field.say(fruit[i]);
       await w.tween(.73,k=>s.branch=1-k);s.p=null;
     }
-    s.gallery=true;
+    s.gallery=true;await w.tween(.7,k=>s.rise=k);
     const ask='Oak. Holly. Horse chestnut.';c.write(ask);
     await LivingScene.hang(api,{ask,order:[holly,chestnut,oak]},{wrong:t=>c.say(tips[t.name])},
       names.map((n,i)=>[n,peg(i)[0],peg(i)[1]+45,23]));
     await c.say(ask);
   }
   const {rows:questions,go}=LivingScene.year.questions('rubbing','rub');
+  const centres=list=>list.map((_,i)=>(i-(list.length-1)/2)*Math.min(223,636/list.length));
+  function branches(draw,list,s,t){
+    list.forEach((n,i)=>{
+      const x=centres(list)[i];
+      draw('frontFork',x-81,15,126,{ax:.08,ay:1,sy:1.18});
+      fork(draw,n,x-66,-50,125,.018*Math.sin(t+i)+(s.react[n]||0)*.16*Math.sin(22*t));
+      if(s.returned?.has(n))draw('pressed-'+n,x,-103,83,{ay:.97,ax:species[n].foot,rot:-1.27});
+    });
+  }
+  async function rubWords(api,q,result){
+    const list=q.choices,s=start(api,{gallery:!q.branches});
+    if(q.branches)s.behind=(draw,t)=>branches(draw,list,s,t);
+    else list.forEach((n,i)=>{
+      const p=paper(api.w,n);
+      for(let x=37;x<400;x+=76)p.stroke([x,0],[x,400],i);
+      s.prints[i===1&&list.length===2?2:i]=p;
+    });
+    await LivingScene.hang(api,q,result,list.map((n,i)=>[n,q.branches?centres(list)[i]:peg(i===1&&list.length===2?2:i)[0],-58,55]));
+  }
+  async function findLeaf(api,q,result){
+    const {w}=api,s=start(api),field=LivingScene.field(api),list=q.order;
+    const xs=centres(list),width=list.length===2?203:list.length===3?178:141;
+    if(q.rubbing){
+      s.p=paper(w,q.choices[0]);
+      if(q.half){
+        for(let y=37;y<190;y+=72)s.p.stroke([0,y],[400,y],0);
+      }else await rub(api);
+      await w.tween(.63,k=>s.lift=k);
+      s.prints[1]=s.p;s.p=null;
+    }
+    if(q.from)s.behind=(draw,t)=>branches(draw,list,s,t);
+    s.practice=(g,draw,s,t)=>{
+      if(q.from){draw('pressed-'+chestnut,0,72,202,{rot:Math.PI});return;}
+      if(q.feature){draw('pressed-holly',0,68,265);return;}
+      list.forEach((n,i)=>{
+        const leaf=n==='small'?oak:n;
+        const key=q.brown?species[leaf].brown:'pressed-'+leaf;
+        draw(key,xs[i],76,(n==='small'?.56:1)*width*(s.found===n?1.09:1),
+          {sy:q.brown?({oak:185/216,[chestnut]:420/422,birch:297/433})[n]:1,rot:(s.react[n]||0)*.14*Math.sin(19*t)});
+      });
+    };
+    const areas={prickles:[58,30,53,59],colour:[-14,76,54,55],stalk:[0,175,53,47]};
+    const choices=list.map((n,i)=>[n,...(q.feature?areas[n]:[xs[i],q.from?-122:76,width-8,q.from?128:width+10])]);
+    const first=await field.touch(q.both?{...q,accept:n=>n==='small'}:q,result,choices,'ring');
+    s.react[first]=1;
+    if(q.both){
+      s.found=first;
+      await field.touch({...q,choices:[first===oak?'small':oak]},result,choices.filter(([n])=>n!==first),'ring');
+      s.react[oak]=s.react.small=1;
+    }
+    await w.wait(.73);
+  }
+  async function returnLeaves(api,q,result){
+    const {w}=api,s=start(api,{returned:new Set()}),field=LivingScene.field(api);
+    const list=[chestnut,oak,holly],xs=centres(list);
+    if(!q.day)s.behind=(draw,t)=>branches(draw,list,s,t);
+    const items=q.order.map((name,i)=>({name,x:xs[i],y:127,home:xs[i]}));
+    const dest=n=>({x:xs[list.indexOf(n)],y:q.day?12:-115});
+    s.practice=(g,draw,s)=>{
+      if(q.day)list.forEach((n,i)=>draw('pressed-'+n,xs[i],13,141));
+      for(const item of items){
+        const {name,x,y}=item;
+        if(!q.day&&s.returned.has(name))continue;
+        draw(q.day?species[name].fruit:'pressed-'+name,x,y,q.day?(name===oak?54:68):133);
+      }
+    };
+    const {spots,clear}=field.targets([...list.map(n=>[n,dest(n).x,dest(n).y,154,132]),
+      ...items.map(t=>[t.name,t.x,t.y,135,q.day?91:135])],'ring');
+    items.forEach((t,i)=>{
+      t.el=spots[3+i];t.el.dataset.item=t.name;delete t.el.dataset.part;
+    });
+    const help=field.cue('drag');help.style.top='43%';
+    async function glide(t,b){
+      const {x,y}=t;await w.tween(.44,k=>{t.x=w.mix(x,b.x,k);t.y=w.mix(y,b.y,k);});
+    }
+    await LivingScene.year.carry(api,items,spots.slice(0,3),{line:q.ask,result,
+      move:(t,p)=>Object.assign(t,p),home:t=>glide(t,{x:t.home,y:127}),
+      fit:(t,el)=>t.name===el.dataset.part,
+      async land(t,el){
+        const b=dest(t.name);if(q.day)b.y+=50;
+        await glide(t,b);s.returned.add(t.name);s.react[t.name]=1;
+        t.el.disabled=t.el.hidden=el.hidden=true;
+      },done:()=>s.returned.size===3});
+    clear();help.remove();
+    if(q.day){
+      q.tip=tips;const ask='Hang up all three *names*.';field.say(ask);
+      await LivingScene.hang(api,{...q,ask},result,list.map((n,i)=>[n,xs[i],83,158]));
+    }
+  }
+  const wavy='Look for a wavy edge.',prickles='Look for prickles.',hand='Look for a shape like a hand.';
+  const which='Rub the *paper*. Which leaf is it?',all='Hang up all three *names*.';
+  go(1,'oak',findLeaf,'Find the *oak* leaf.',wavy,[oak,holly]);
+  go(1,'holly',findLeaf,'Find the *holly* leaf.',prickles,[holly,chestnut]);
+  go(1,'hand',findLeaf,'Find the *horse chestnut* leaf.',hand,[chestnut,oak]);
+  go(1,'which',findLeaf,which,prickles,[holly,oak],{rubbing:true});
+  go(1,'pair',rubWords,'Hang up the *names*.',tips,[oak,chestnut]);
+  go(2,'print',findLeaf,which,wavy,names,{rubbing:true});
+  go(2,'half',findLeaf,'Only a *bit* shows. Which leaf is it?','Look for long parts, like fingers.',[chestnut,oak,holly],{rubbing:true,half:true});
+  go(2,'return',returnLeaves,'Take each *leaf* back to its tree.',tips,names);
+  go(2,'why',findLeaf,'What shows us this is *holly*?','An oak leaf has that too.',['prickles','colour','stalk'],{feature:true});
+  go(2,'names',rubWords,all,tips,names);
+  go(3,'brown',findLeaf,'These leaves fell down. Find the *oak* leaf.',wavy,[oak,chestnut,'birch'],{brown:true});
+  go(3,'read',findLeaf,'Read the *word*. Which leaf is it?','It says oak.',names,{read:oak});
+  go(3,'both',findLeaf,'Find *both* oak leaves.',wavy,[oak,'small',holly,chestnut],{both:true});
+  go(3,'from',findLeaf,'Which *tree* did this leaf fall from?','Look for leaves like a hand.',[chestnut,oak,holly],{from:true});
+  go(3,'branches',rubWords,all,tips,names,{branches:true});
+  go(1,'fruit',returnLeaves,'Take each one to the *leaf* it grows with.',
+    Object.fromEntries(names.map((n,i)=>[n,fruit[i].replaceAll('*','')])),names,{day:true});
   return {title:'Leaf rubbing',outside:'rubbing',guided:true,show,turn,questions,cover};
 })();

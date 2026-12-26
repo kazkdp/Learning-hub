@@ -92,7 +92,8 @@ LivingScene.year = (() => {
 // each thread. The tags stay directly below their pins in both orientations.
 LivingScene.hang=async function(api,q,result,rows){
   const {w,pic}=api;
-  const width=Math.min(rows.length===3?Math.floor(pic.clientWidth/3)-18:210,
+  const gap=rows.map(r=>r[1]).sort((a,b)=>a-b);
+  const width=Math.min(...gap.slice(1).map((x,i)=>Math.floor((x-gap[i])*w.cam.s)-14),
     q.order.includes('horse chestnut')?204:160);
   w.S.nameTag={w:width,h:56,fit:true};
   const tags=Object.fromEntries(rows.map(([name,x,py,y])=>[name,{x,y,px:x,py}]));

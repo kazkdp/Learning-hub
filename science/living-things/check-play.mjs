@@ -415,6 +415,41 @@ async function sceneLesson(id,probe,errors) {
     const {w,c}=LivingThingsGame.scene;
     return c.inPage(w.toPic(x,y));
   },[x,y]);
+  async function rubbing(film=false){
+    const paper='[data-brush="paper"]';
+    await centre(paper);
+    if(film)await tablet('turn');
+    if(film)await press('[aria-label="crayon 1"]');
+    await press(paper);await wait(350);
+    for(let i=0;i<6&&await page.locator(paper).count();i++){
+      const at=await stagePoint(i%2?105:-105,-20+i*40),to=await stagePoint(i%2?-105:105,-17+i*40);
+      await page.mouse.move(at.x,at.y);await page.mouse.down();
+      await page.mouse.move(to.x,to.y,{steps:2});await page.mouse.up();
+      if(film&&i===1)await still('1   Fast strokes',scene);
+    }
+    await page.locator(paper).waitFor({state:'detached'});
+  }
+  async function rubbingTurn(){
+    page.setDefaultTimeout(26000);
+    const names=['oak','holly','horse chestnut'];
+    for(const [i,n] of names.entries()){
+      await rubbing(!i);
+      if(i===0)await still('2   Edge and veins',scene);
+      const a=await centre(pull('paper'));
+      await page.mouse.move(a.x,a.y);await page.mouse.down();
+      const to=await stagePoint(25,-59);
+      await page.mouse.move(to.x,(to.y+a.y)/2,{steps:6});
+      if(!i)await still('3   Lifting the corner',scene);
+      await page.mouse.move(to.x,to.y,{steps:6});await page.mouse.up();
+      await centre(item(n));if(i===1)await still('5   Holly leaf',scene);
+      await put(n,tag(n),i!==1);
+      if(i===2)await page.waitForFunction(()=>LivingThingsGame.scene.w.S.split>.6);
+      else await page.waitForFunction(()=>LivingThingsGame.scene.w.S.drop===1);
+      await still(['4   Acorn','6   Berries','7   Inside the case'][i],scene);
+    }
+    await centre(tag('oak'));await wait(440);
+    await still('8   Pegged prints',scene);await hang(names);
+  }
   async function flowerTurn(){
     await speed(1);
     for(const [i,name] of ['daisy','dandelion','buttercup'].entries()){
@@ -738,7 +773,8 @@ async function sceneLesson(id,probe,errors) {
     // Dispatch on the first visible gesture, independently of the stage id.
     if(id!=='plant-tree')await page.waitForFunction(()=>document.querySelector('[data-door],[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch],[data-view]'));
     const album = await page.locator(item('seed')).count();
-    if(id==="reptiles")await wallTurn();
+    if(id==='tree-names')await rubbingTurn();
+    else if(id==="reptiles")await wallTurn();
     else if(id==="amphibians")await lifeTurn();
     else if(id==="fish-birds")await pondTurn();
     else if(id==="plant-tree")await treeTurn();
@@ -846,7 +882,19 @@ async function sceneLesson(id,probe,errors) {
         if(heard.changed)errors.push('Hearing the word affected the answer');
         if(heard.words.at(-1)!==q.read || heard.words.length!==spoken.length+1)errors.push('Speaker did not read '+q.read+' immediately');
       }
-      if(q.kind==='wallWords'){
+      if(q.kind==='findLeaf'){
+        if(q.rubbing&&!q.half)await rubbing();
+        await miss(q.both?q.choices[2]:wrong);
+        await press(item(q.both?"small":right));
+        if(q.both){await wait(850);await press(item(right));}
+      }else if(q.kind==='returnLeaves'){
+        if(!q.day)await tablet('many');
+        await miss(wrong,tag(right));
+        for(const n of q.choices){await put(n,tag(n),true);await wait(920);}
+        if(q.day)await hang(q.choices);
+      }else if(q.kind==='rubWords'){
+        await miss(wrong,tag(right));await hang(q.choices);
+      }else if(q.kind==='wallWords'){
         if(q.step===3)await tablet('labels');
         await miss(wrong,tag(right));await hang(q.choices);
       }else if(q.kind==='sortSkin'){
