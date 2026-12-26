@@ -68,6 +68,9 @@ Copy the save and wrong-answer behaviour from `board.js`, not its look. The "Ano
 | Year 1, 4. Above and below | `fish-birds` |
 | Year 1, 5. A frog grows up | `amphibians` |
 | Year 1, 6. The lizard warms up | `reptiles` |
+| Year 1, 7. Leaf rubbing | `tree-names` |
+| Year 1, 8. Who keeps their leaves? | `tree-year` |
+| Year 1, 9. From flower to fruit | `roots-stems` |
 
 ## 3. The screen
 
