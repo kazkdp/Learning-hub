@@ -172,14 +172,14 @@ They are in the order he meets them. Plants and animals take turns, three at a t
 - **Words:** None. He uses root, leaf, seed and fruit in a new place.
 - **What he does:** He pulls a carrot out of the soil, picks a lettuce leaf, pops the peas out of a pod and picks a tomato. Each one goes on the picnic cloth, on the card that says which part it is.
 - **Why this way:** Pulling, picking and popping show him which part of the plant it was.
-- **Another day:** He does it with beetroot, spinach, sweetcorn and cucumber.
+- **Another day:** He does it with beetroot, spinach, broad beans and cucumber.
 - **Watch out:** We leave out potatoes, onions and broccoli, because they are not simply a root, a leaf or a fruit. We never call a food good or bad, or ask him what he eats himself.
 
 ### 14. Who ate it?
 
 - **Idea:** Some animals eat both plants and animals.
 - **Words:** *omnivore*.
-- **What he does:** He leaves berries and worms for the animals in two dishes in the garden and sets a camera. In the morning both dishes are empty, and the photos show who came. The robin ate both. That night a badger does too.
+- **What he does:** He puts berries and worms in two dishes in the garden, beside a camera, and pulls the Sun across the sky. Both dishes are empty. He says who he thinks came, and the photos show him: the robin ate both. That night a badger does too.
 - **Why this way:** Two empty dishes and one animal make him work it out for himself.
 - **Another day:** He finds out about a hen, and then about people.
 - **Watch out:** Some people don’t eat animals, so Ollie says people *can* eat both.
