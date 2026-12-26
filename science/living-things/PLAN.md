@@ -119,7 +119,7 @@ This is the [Natural World goal](https://help-for-early-years-providers.educatio
 | Beak | A beak is a bird’s mouth. |
 | Tail | A tail is at the back of an animal. |
 | Seashore | The seashore is where the land meets the sea. |
-| Crab | A crab has a hard shell and ten legs. |
+| Crab | A crab has a hard shell and ten legs. Two are claws. |
 | Seaweed | Seaweed grows in the sea. |
 
 ## What waits for later

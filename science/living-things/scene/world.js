@@ -197,6 +197,19 @@ LivingScene.world = function(canvas) {
 
   function paint(printing = false) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (S.outside) {
+      if (!S.skyPaper || S.skyPaper.width !== Math.ceil(W*dpr) || S.skyPaper.height !== Math.ceil(Hh*dpr)) {
+        const screen = ctx;
+        S.skyPaper = sheet(W*dpr,Hh*dpr);
+        ctx = S.skyPaper.getContext('2d');
+        ctx.scale(dpr,dpr); drawSky(); ctx = screen;
+      }
+      ctx.drawImage(S.skyPaper,0,0,W,Hh);
+      ctx.save(); ctx.translate(W/2,Hh/2-cam.y*cam.s); ctx.scale(cam.s,cam.s);
+      S.outside(ctx,draw,S,calm?0:clock,W/cam.s,Hh/cam.s);
+      if (!printing) frame.threads?.(ctx);
+      ctx.restore(); return;
+    }
     if (S.sample) {
       const [span,cy] = {stem:[S.len+20,-S.len/2],leaf:[152,0],flower:[238,-S.len],root:[236,82]}[S.sample];
       ctx.translate(W/2,Hh/2); ctx.scale(W/span,W/span); ctx.translate(0,-cy);
@@ -236,7 +249,7 @@ LivingScene.world = function(canvas) {
     try {
       ctx = target.getContext('2d'); S = shot; clock = shot.time;
       W = target.width; Hh = target.height; dpr = 1;
-      cam.y = shot.y; cam.s = Hh / shot.span;
+      cam.y = shot.y; cam.s = Math.min(Hh / shot.span,shot.wide ? W/shot.wide : Infinity);
       paint(true);
     } finally {
       [ctx, S, clock, cam.y, cam.s, W, Hh, dpr] = saved;
@@ -308,7 +321,27 @@ LivingScene.world = function(canvas) {
     return {...fresh(),species,len,base:0,open:1,root:1,G:1,Gto:1,hole:0,sun:.5,sunTo:.5,
       y:-len/2,span:len+266,time:0};
   }
-  return { adult, start, stop, ready, photo, print, S, fresh, frame, cam, plant, ART, COLLAR, TAU, calm, part, clamp, mix, pop,
+  // Only the animal lessons load this second box of cut-outs.
+  let loadedPaper;
+  function outdoors() {
+    return loadedPaper ||= ready().then(()=>Promise.all(Object.entries(LivingScene.places.art()).map(async ([name,path])=>{
+      const im = new Image();
+      im.src = ART[name] = 'living-things/art/'+path;
+      await im.decode(); art[name] = im;
+      cutout(name,im,Math.min(1650,Math.max(200,im.width)));
+    })));
+  }
+  function stamp(g,raw=false) {
+    return (name,x,y,width,o={})=>{
+      if (raw) {
+        const im = art[name], h = width*im.height/im.width;
+        g.save(); g.translate(x,y); g.rotate(o.rot||0); g.scale(o.sx??1,o.sy??1);
+        g.drawImage(im,-width*(o.ax??.5),-h*(o.ay??.5),width,h); g.restore();
+      }
+      const saved = ctx; ctx = g; draw(name,x,y,width,o); ctx = saved;
+    };
+  }
+  return { outdoors, stamp, sheet, adult, start, stop, ready, photo, print, S, fresh, frame, cam, plant, ART, COLLAR, TAU, calm, part, clamp, mix, pop,
     tween, until, wait, live, note, rustle, crumb, look, moveCam, toWorld, toPic, sunAt, sunSize,
     get run() { return run; }, get clock() { return clock; }, get width() { return W; },
     get speed() { return speed; }, set speed(v) { speed = v; } };

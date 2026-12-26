@@ -22,6 +22,6 @@ The old lessons stay live until the new ones take their place, so don't change o
 
 ## Rules
 
-- Claude writes the plan and the scripts and makes the last check. ChatGPT paints, builds and tests. Nothing goes live until Kas says so.
-- Work only in `science/living-things.html` and `science/living-things/`. If you need something in `kit/`, ask Claude.
-- A stage id never changes, because children's progress is saved under it. Claude changes the names in `ch-*.js` and `kit/curriculum.js`.
+- Claude writes the plan and the scripts. ChatGPT paints, builds, tests and fixes. Claude reads its list and publishes. Nothing goes live until Kas says so.
+- Work only in `science/living-things.html` and `science/living-things/`. The one exception is the names of the lesson you are building (next rule). If you need anything else in `kit/`, ask Claude.
+- A stage id never changes, because children's progress is saved under it. The names in the script's "Names" table are yours to put in `ch-first-look.js` and `kit/curriculum.js` (Kas, 25 Dec). Change nothing else in those two files.

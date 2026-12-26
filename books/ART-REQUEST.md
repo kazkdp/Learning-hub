@@ -4,15 +4,28 @@ For ChatGPT, Antigravity, or any AI that paints for the Library. **This file is 
 
 Painting is step 4 of `books/HOW-TO-MAKE-A-BOOK.md`, which has the rest: the voice, the build and the checks. If Kas asked you **only for pictures**, change nothing in the repository and give him one zip instead.
 
-Paint with your built-in image generation (in Antigravity, Nano Banana). Don't draw the pictures with code. If you can't make images, stop and say so. Don't make a stand-in.
+## Which image tool to use (Kas, 26 Dec 2026)
+
+**Antigravity**, the main maker of Library books:
+
+1. **Always try Nano Banana first**, at the start of every book.
+2. **When Nano Banana's usage runs out, carry on with OpenAI**, using Kas's own API key and the model `gpt-image-2.6-sunburst`. Don't stop to ask: he has agreed to it. Busy or slow is not run out: wait a minute and try again first.
+   - Kas has already given you the key. Never write it in a file in this repository, a commit or a chat: the repository is public. Keep any script that calls OpenAI outside the repository too.
+   - Give `hero.png` and the closest finished pages as reference pictures (the `v1/images/edits` address takes them), so that the characters and the painting style match the pages Nano Banana made.
+   - Ask for `1536x1152`, which is 4:3, and paint one page at a time, not a grid.
+3. **If both have run out,** do everything that needs no pictures, then tell Kas which pages are left.
+
+**ChatGPT / Codex:** your built-in image generation.
+
+Never draw the pictures with code (shapes, SVG, canvas), and never make a stand-in. If you can't make images at all, stop and say so.
 
 ## Every picture costs Kas credits (his rules, 22 Dec 2026)
 
-1. **Keep going until the book is finished.** If the image tool is busy, times out or gives an error, wait a minute and ask again. If one picture keeps failing, carry on with the others and come back to it. If the credits run out, do everything that needs no pictures, then tell Kas which ones are left.
+1. **Keep going until the book is finished.** If the image tool is busy, times out or gives an error, wait a minute and ask again. If one picture keeps failing, carry on with the others and come back to it. If the usage runs out, see "Which image tool to use" above.
    If a finished picture is plainly wrong (it doesn't match the words, or a character has changed), paint it once more. If it is still wrong, use the better one, carry on, and tell Kas at the end.
 2. **No separate cover.** The front cover is made from one of the pages ("Designing the cover" in `HOW-TO-MAKE-A-BOOK.md`), so paint at least one page with the main character big, whole and clear on plain cream.
 3. **One character sheet for a whole series.** Save it as `raw/hero.png` in the first book. `bake` keeps a small copy, `hero.webp`, in git, so use that in every later book with the same characters.
-4. **Four pages in one picture** (Antigravity), to save credits. Ask for one landscape picture, as large as your tool makes, holding four separate 4:3 scenes in a 2×2 layout: equal sizes, meeting exactly at the middle lines, with no borders, gaps or labels, and nothing crossing from one scene into the next. Save it as `raw/grid-1.png` and cut it with `python3 tools/bake-book.py split <slug> grid-1.png p01 p02 p03 p04`. If the tool says a scene is too small, paint those pages one at a time. ChatGPT paints one page at a time anyway.
+4. **Four pages in one picture** (Nano Banana), to save credits. Ask for one landscape picture, as large as your tool makes, holding four separate 4:3 scenes in a 2×2 layout: equal sizes, meeting exactly at the middle lines, with no borders, gaps or labels, and nothing crossing from one scene into the next. Save it as `raw/grid-1.png` and cut it with `python3 tools/bake-book.py split <slug> grid-1.png p01 p02 p03 p04`. If the tool says a scene is too small, paint those pages one at a time. ChatGPT paints one page at a time anyway.
    **Use grids for the small layouts only** (`inset`, `inset-right`, `classic`): a quarter of a grid is too small to fill an opening without blurring. Paint each page with a larger layout on its own.
 
 ## How to paint a book

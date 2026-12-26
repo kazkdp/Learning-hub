@@ -1,0 +1,7 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="2048" height="302" viewBox="0 0 1024 151">
+<defs><linearGradient id="wave" x2="0" y2="1"><stop stop-color="#70c5c5"/><stop offset="1" stop-color="#9edcd0"/></linearGradient>
+<path id="lip" d="M0 16C100 40 135 2 213 11S320 37 394 15S520 35 581 18S677 8 738 21S832 11 868 9Q917 4 1024 28V108C980 124 922 141 862 126S733 124 688 136C574 164 559 110 449 130S290 112 215 132S92 106 0 129Z"/>
+</defs>
+<use xlink:href="#lip" fill="#fffbea" y="7"/><use xlink:href="#lip" fill="url(#wave)"/>
+<path fill="#e4f6ed" d="M167 111Q195 121 238 111Q198 129 167 111M427 112Q461 100 502 113Q462 104 427 112M681 120Q718 98 774 103Q727 105 681 120"/>
+</svg>

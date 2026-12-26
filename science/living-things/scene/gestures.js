@@ -39,6 +39,10 @@ LivingScene.gestures = function({w,c,pic,add}) {
       if (!hand.isConnected) return;
       preview(Math.sin(Math.PI*k)**2);
       const a = c.inPage(from());
+      if (w.S.outside && a.y>pic.getBoundingClientRect().bottom-110) {
+        hand.style.transformOrigin = '28px 8px';
+        hand.style.transform = 'rotate('+(a.x<c.inPage({x:w.width/2,y:0}).x?-90:90)+'deg) scale(.72)';
+      }
       hand.style.left = a.x-28+'px'; hand.style.top = a.y-8+'px';
     },t=>t).then(finish);
     return {tag,finish,clear(){finish(); remove(tag);}};
@@ -50,7 +54,7 @@ LivingScene.gestures = function({w,c,pic,add}) {
     pic.onpointerdown = pic.onpointermove = pic.onpointerup = pic.onpointercancel = null;
   }
   frame.layout = layout;
-  return {mark,cue,remove,clear};
+  return {mark,cue,remove,clear,layout};
 };
 
 // A pull stays where he leaves it. Tapping or pressing Enter completes the stroke.

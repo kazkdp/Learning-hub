@@ -38,6 +38,8 @@ Take the example apart into parts that every lesson can use, in `scene/`. Don't 
 | `scene/world.js` | Paper, layers, cut-outs, camera, soil, water, sky, small moving bits, sounds, time |
 | `scene/plant.js` | One plant from a list: its parts, joints, height and colours. A sunflower, a marigold and a poppy are three lists, not three programs |
 | `scene/play.js` | Things to pick up, words on threads, photos and cards in a row, clues, the quiet reminder, dragging, tapping and the keyboard |
+| `scene/animals.js` | One animal from a list of parts and joints: how it flaps, hops, walks and slides. A robin and a heron are two lists, not two programs. Its shadow is drawn from the same parts |
+| `scene/places.js` | The animals' own places, in paper layers, and looking around them |
 | `scene/lessons/<stage id>.js` | One lesson: its front picture (`cover`), Ollie's part, his go, the practice and the "Another day" goes. `new-leaf.js` is the finished model |
 
 **The app around it stays.** Stars, saving, levels, Ollie's curtain and the grown-ups' panel already work in `reception.js`. It only asks the board for three things, so give `scene/play.js` the same three and let `reception.js` choose by lesson:
@@ -63,9 +65,10 @@ Copy the save and wrong-answer behaviour from `board.js`, not its look. The "Ano
 
 ## 3. The screen
 
-- The picture is on the left. The instruction card is top right, with the key word in yellow. The tray is under it, and disappears when it is empty. On a phone they go from top to bottom.
+- The picture is on the left. The instruction card is top right, with the key word in yellow. The tray is under it, and disappears when it is empty.
 - Ollie in the top left corner is "Show me again". There is no other help button.
 - **He can always see what to do** (Kas, 25 Dec, after getting stuck on the flip book). Anything he pulls, drags, turns or slides carries a paper tag with that one word on it (*drag*, *turn*, *pull*) and an arrow, and it ends at a picture of where it goes. The card says the same thing. The first time, the paper hand moves it a little way and back. A plain slider or a bare handle is never enough. Copy `flip-track` in `scene/scene.css` and `book()` in `scene/play.js`.
+- **The hand shows how, never the answer.** In a question, the hand that shows how to drag must not point at the right choice.
 - Things he uses wait in the tray. He can drag, or tap the thing and then the place, or use the keyboard.
 - When words are to be hung up, all of them are there at once and go in any order. Never two empty tags with one word.
 - He can do everything without reading or speaking. Every line can be heard. 12 words at most.
@@ -81,17 +84,25 @@ Copy the save and wrong-answer behaviour from `board.js`, not its look. The "Ano
 - Cut out every gap. Look at a new picture once on a coloured background.
 - Paint only what the script's "Pictures" lists for your lesson. Never repaint or re-save a picture that is fine.
 
-## 5. Checking: each thing once, by one of us
+## 5. Checking: ChatGPT tests and fixes, Claude publishes
 
-**ChatGPT:**
+(Kas, 25 Dec: Claude has little usage, ChatGPT has plenty. So a lesson is finished when ChatGPT hands it over.)
 
-1. Extend `check-play.mjs` so it can also play the new lessons: every go once, right and wrong, with a real mouse, saying in words what is broken. Don't write another tool.
-2. For each movement that is new, film it once: about 8 small stills on one sheet. Look at it once with section 1 beside you.
-3. `node tools/check-game.mjs science/living-things.html` and `node tools/check-all.mjs`, before each push.
-4. Ollie's part once at phone size (`check-play.mjs <id> --ollie --phone --no-film`): in lesson 1 it got stuck there. The rest at phone size and calm mode: once, after lesson 6.
+**ChatGPT,** and it fixes what it finds before handing over:
 
-**Not needed, so don't:** film a movement you took from the example, test every screen size for each lesson, look at a picture again when nothing changed, replay the old lessons, or add anything that isn't in the script.
+1. `node science/living-things/check-play.mjs <ids>`: every go, right and wrong, and Ollie's part, with a real mouse. If it can't play a new kind of go, extend it. Don't write another tool.
+2. The same with `--calm --no-film`, once, when the whole batch is built.
+3. Each movement that is new: about 8 small stills on one sheet for each lesson. Look at it once with section 1 beside you.
+4. The names in the script's "Names" table.
+5. If a shared file in `scene/` changed: `check-play` on the finished lessons that use it, once, at the very end.
+6. `node tools/check-game.mjs science/living-things.html` and `node tools/check-all.mjs`, before the last push.
 
-**Claude,** once, at the end: does it follow the script, is it true, does it teach, does it look right. Claude also records Ollie's lines. Until then the device's voice says them, and that is fine.
+After a fix, play again only what the fix touched.
 
-**Hand back:** the branch name, what `check-play` said, the sheets, and a short, honest list of what is different from the script, what you couldn't test and what you aren't sure of. That list is what Claude checks from, so a missing line costs more than a fault you admit.
+**Not needed, so don't:** test phone sizes (Kas, 25 Dec: the hub is not made for phones), film a movement you took from the example, test other screen sizes, look at a picture again when nothing changed, replay the old lessons, or add anything that isn't in the script.
+
+**Ollie's voice:** don't record anything. The device's own voice says the lines, and another model records them later. `VOICE-TO-RECORD.md` keeps the list.
+
+**Hand back:** the branch name, the last lines `check-play` said each time (mouse, calm), the sheets joined into one picture, and a short, honest list of what is different from the script, what you couldn't test and what you aren't sure of. A missing line costs more than a fault you admit.
+
+**Claude,** once: reads that list, looks at that one sheet, runs `check-all` and publishes when Kas says so. Claude doesn't play it again and doesn't fix it. A fault goes back to ChatGPT as one short list.

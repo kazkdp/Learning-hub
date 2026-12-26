@@ -1,0 +1,189 @@
+// All poses use the same 200-unit frame, anchored on the ground between the feet.
+// Parts, hit points and the silhouette share that frame.
+LivingScene.animals = (() => {
+  const pieces = {
+    robin:'body wing tail leg jaw', frog:'body arm thigh foot', snail:'body shell feeler',
+    heron:'body wing leg', duck:'body wing leg jaw', tortoise:'shell head leg',
+    cat:'body arm leg tail', rabbit:'body arm leg tail', gull:'body wing', crab:'body leg claw'
+  };
+  const birds = {
+    gull:{body:[-102,-93,204],shoulder:[24,-56,139],wing:[-34,-48],beak:[83,-68],tip:[-91,-50]},
+    robin:{body:[-54,-163,150], shoulder:[6,-104,116], tail:[-25,-91,86],
+      leg:[-8,-49,44], jaw:[73,-132,26], wing:[-23,-90], beak:[89,-131], tip:[-91,-70]},
+    heron:{body:[-52,-239,127],shoulder:[-2,-143,134],leg:[-18,-99,67],
+      wing:[-45,-114],beak:[64,-211],tip:[-93,-90]},
+    duck:{body:[-100,-133,200],shoulder:[24,-76,128],leg:[-4,-37,48],jaw:[62,-96,39],
+      wing:[-24,-64],beak:[86,-94],tip:[-85,-62]}
+  };
+  const animal = (name,x=0,y=0,size=1) => ({name,x,y,size,flap:0,hop:0,tuck:0,
+    stride:0,wiggle:0,bite:0,slide:0,air:0});
+  // Compute foot positions in ground coordinates. A foot stays at its
+  // last foothold until swing, then reaches the next one before taking load.
+  function foot(a,phase) {
+    const {stride,distance=0} = a;
+    const pitch = a.name==='tortoise'?38:a.name==='crab'?33:64;
+    // End on a whole pair of strides. The first and last swings are shorter.
+    const span = distance ? distance/Math.max(1,Math.round(distance/pitch)) : pitch;
+    const cycle = Math.floor(stride/span-phase);
+    const t = Math.min(1,(stride/span-phase-cycle)/.46);
+    const contact = i => i<0?0:i+phase+1>=Math.round(distance/span)?distance:(i+phase+.73)*span;
+    const dx = contact(cycle-1), step = contact(cycle)-dx;
+    return [dx+step*t*t*(3-2*t)-stride,-Math.min(11,step*.21)*Math.sin(t*Math.PI)];
+  }
+  function walk(w,a,x) {
+    const from = a.x;
+    a.distance = (x-from)/a.size;
+    return w.tween(.5+a.distance/(a.name==='tortoise'?57:104),k=>{
+      a.x = w.mix(from,x,k); a.stride = a.distance*k;
+    }).then(()=>{ a.distance = a.stride = 0; });
+  }
+  function at(a,part) {
+    const bird = birds[a.name];
+    const point = a.name==='hen'?{beak:[-95,-177],tail:[77,-147]} : bird ? {wing:bird.wing,beak:bird.beak,tail:bird.tip,leg:[0,-19]} :
+      a.name==='cat'?{tail:[-95,-80],leg:[40,-24],ears:[68,-115]} :
+      a.name==='tortoise'?{leg:[43,-16],shell:[-16,-65]}:
+      {leg:[-47,-34],shell:[-24,-70],feeler:[79,-83]};
+    const [x,y] = point[part] || [0,-65];
+    return {x:a.x+x*a.size,y:a.y+y*a.size};
+  }
+  function paint(ctx,draw,a,time=0) {
+    const {name,flap,air,hop,tuck,wiggle,slide,missing} = a;
+    const breathe = Math.sin(time*2.2), bird = birds[name];
+    ctx.save(); ctx.translate(a.x,a.y); ctx.scale(a.size,a.size);
+    const put = (id,x,y,width,ax=.5,ay=.5,rot=0,sx=1,sy=1) =>
+      draw(name+'-'+id,x,y,width,{ax,ay,rot,sx,sy});
+    // Shear the cut-out between its covered shoulder and planted sole.
+    function step(id,x,y,width,phase,sx=-1) {
+      const [dx,lift] = foot(a,phase);
+      ctx.save(); ctx.translate(x,y);
+      ctx.transform(1,0,dx/-y,1+lift/-y,0,0);
+      put(id,0,0,width,.5,0,0,sx); ctx.restore();
+    }
+    const rock = Math.sin(a.stride*(name==='tortoise'?.33:.196))*2;
+    if (name==='crab') {
+      // Four walking legs on each side. The two front claws hinge separately.
+      for (const d of [-1,1]) for (let i=0;i<4;i++) {
+        const [dx,lift] = foot(a,((i+(d>0?1:0))%2)*.5);
+        const reach = 78-i*8, drop = 35+i*3;
+        ctx.save(); ctx.translate(d*(39-i*4),-79+i*10+rock);
+        // The tip is (.97,.99) and the hip (.07,.22) in the painted leg.
+        ctx.transform(d,0,dx/drop,1+(lift-rock)/drop,0,0);
+        put('leg',0,0,reach,.07,.22,0,1,drop/(.515*reach));
+        ctx.restore();
+      }
+      put('body',0,-72+rock+breathe,119);
+      for (const d of [-1,1]) put('claw',d*42,-57+rock,46,.87,.17,
+        d*(-.1-wiggle*.46+.07*breathe),d);
+    } else if (!pieces[name]) {
+      draw(name,0,0,200,{ay:1});
+    } else if (bird) {
+      const {body,shoulder:[x,y,width],leg,jaw,tail} = bird;
+      const sweep = -.36 + 1.53*flap;
+      function wing(far) {
+        if (missing==='wing') return;
+        put('wing',x+(far?9*Math.abs(flap):0),y,width,.14,.38,sweep+(far?.21*Math.abs(flap):0),
+          -(1+Math.abs(flap)*.21),1-.21*Math.abs(flap));
+      }
+      if (name==='duck' && !air) {
+        for (const d of [-1,1]) step('leg',leg[0]+d*16,-39.8,48,d>0?.5:0);
+      } else if (leg) for (const d of [-1,1])
+        put('leg',leg[0]+d*12,leg[1],leg[2],.9,.06,air*.93+d*.13,-1);
+      if (!missing) wing(true);
+      ctx.translate(0,breathe*1.1-air*4+rock);
+      if (tail) put('tail',...tail,.05,.5,-.17+wiggle*.46+.07*flap,-1);
+      put('body',...body,1,0,0,-1);
+      if (jaw) put('jaw',...jaw,.95,.42,.55*a.bite,-1);
+      wing(false);
+    } else if (name==='tortoise' || name==='cat') {
+      const cat = name==='cat';
+      for (const d of [-1,1]) {
+        if (d===1 && cat) {
+          put('tail',-52,-77,83,.09,.67,.08+wiggle*.76+.035*breathe,-1);
+          put('body',19,-82+rock+breathe,174,.5,.5,0,-1);
+        }
+        step('leg',-40-d*9,cat?-73.9:-38.2,cat?42:29,d>0?0:.5,cat?-1:1);
+        step(cat?'arm':'leg',(cat?61:41)+d*9,cat?-74.7:-38.2,cat?37:29,d>0?.5:0,cat?-1:1);
+      }
+      if (!cat) {
+        put('head',36,-39+rock+breathe,67,.05,.6,-.08*breathe);
+        put('shell',-16,-18+rock,158,.5,1,wiggle*.09);
+      }
+    } else if (name==='rabbit') {
+      const fold = a.fold || 0, push = a.stretch || 0;
+      put('tail',-81,-46,44,.5,.5,.35*hop);
+      for (const d of [-1,1]) {
+        if (d===1) put('body',6,-14+fold*9,181,.5,1,-.14*hop,-1,1-fold*.14);
+        put('leg',-42+d*7,-66+fold*10,100,.32,.22,1.38*push,-1,1-.15*fold);
+        put('arm',42+d*8,-59+fold*10,60,.26,.21,-.58*hop,-1,1-.16*fold);
+      }
+    } else if (name==='frog') {
+      // The same knee is the end of the thigh and the root of the shank.
+      const fold = a.fold || 0, stretch = a.stretch || 0;
+      const hipY = -37+fold*14;
+      const angle = 2.91-1.31*stretch+.19*fold;
+      for (const d of [-1,1]) {
+        const hip = -18+d*7;
+        const kneeX = hip+56*Math.cos(angle), kneeY = hipY+56*Math.sin(angle);
+        if (missing!=='leg') put('foot',kneeX,kneeY,100,.095,.5,.085+2.28*stretch+.08*fold);
+        if (d===1) put('body',0,-75+fold*15+breathe,185,.5,.5,-.18*stretch,1,1.1-fold*.13);
+        if (missing!=='leg') put('thigh',hip,hipY,93,.18,.5,angle+.09,1,-1);
+        put('arm',41-d*12,-71+fold*12,76,.4,.09,-.55*hop+.23*fold,1,1-.17*fold);
+      }
+    } else if (name==='snail') {
+      const hide = Math.min(1,Math.max(0,(tuck-.24)/.76));
+      const foot = 1-.94*hide+.068*Math.sin(slide);
+      const neck = 1-.8*hide-.055*Math.sin(slide);
+      // Scale the foot about the mouth of the shell. The feelers retract first.
+      ctx.save(); ctx.translate(-19,-35*hide); ctx.scale(foot,neck);
+      const reach = Math.max(.01,1-tuck*2.45);
+      for (const d of [-1,1]) put('feeler',88+d*5,-42,14,.5,.95,
+        d*.34+.07*Math.sin(time*2+d)+d*tuck*.54,1,reach);
+      put('body',0,0,192,.39,1,0,-1);
+      ctx.restore();
+      if (missing!=='shell') put('shell',-30,-17+18*hide,139,.5,1,
+        wiggle*.13+.027*Math.sin(slide-.6),-1);
+    }
+    ctx.restore();
+  }
+  // One beat has a recovery, a downstroke and a soft catch. Never lose
+  // the height already gained while waiting for the next stroke.
+  function beat(w,a,t) {
+    const up = w.part(t,0,.32), down = w.part(t,.32,.74), rest = w.part(t,.74,1);
+    a.flap = up-1.55*down+.55*rest;
+    return .12*up+.88*down;
+  }
+  async function fly(w,a,x,y,n=3) {
+    const start = {...a};
+    for (let i=0;i<n;i++) {
+      w.rustle(860,.33,.035);
+      await w.tween(.87,(_,t)=>{
+        const lift = beat(w,a,t);
+        a.air = Math.min(1,(i+t)*3,(n-i-t)*4);
+        a.x = w.mix(start.x,x,(i+w.part(t,0,1))/n);
+        a.y = w.mix(start.y,y,(i+lift)/n)-Math.sin(Math.PI*t)*a.size*12;
+      });
+    }
+  }
+  async function leap(w,a,x,y) {
+    const start = {...a};
+    await w.tween(1.52,(_,t)=>{
+      const flight = w.clamp((t-.26)/.51);
+      a.fold = w.part(t,0,.21)-w.part(t,.21,.33)+w.part(t,.72,.83)-w.part(t,.83,1);
+      a.stretch = w.part(t,.23,.39)-w.part(t,.46,.7);
+      a.hop = 4*flight*(1-flight);
+      a.x = w.mix(start.x,x,flight);
+      a.y = w.mix(start.y,y,flight)-a.hop*135*a.size;
+    });
+    w.rustle(410,.14);
+  }
+  async function hide(w,a) {
+    await w.tween(1.24,k=>a.tuck=k);
+    await w.wait(.75);
+    await w.tween(1.6,k=>a.tuck=1-k);
+  }
+  function glide(a,x) {
+    a.slide += Math.abs(x-a.x)/a.size*.091;
+    a.x = x;
+  }
+  return {pieces,birds,animal,at,paint,beat,fly,leap,hide,glide,walk};
+})();

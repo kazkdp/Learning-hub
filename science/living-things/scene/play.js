@@ -15,7 +15,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
     if (S.guided && !show.on) {
       const tag = document.createElement('span');
       home.classList.add('guided');
-      tag.className = 'flip-tag tray-cue'; tag.innerHTML = '<b>drag</b><i></i>';
+      tag.className = 'flip-tag tray-cue'; tag.innerHTML = '<b>'+(o.action || 'drag')+'</b><i></i>';
       el.append(tag);
     }
     const h0 = homeOf(t); t.x = t.tx = h0.x; t.y = t.ty = h0.y;
@@ -31,7 +31,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
   const clearTray = () => { things.forEach(t => t.el.remove()); things = []; tray.textContent = ''; };
   function moveThings(dt) {
     for (const t of things) {
-      if (!t.held) { const p = t.away ? t.away() : homeOf(t); t.tx = p.x; t.ty = p.y; }
+      if (!t.held) { const p = t.away ? t.away() : t.rest ? t.rest() : homeOf(t); t.tx = p.x; t.ty = p.y; }
       const k = 1 - Math.exp(-dt * (t.held ? 26 : 9)); t.x = mix(t.x, t.tx, k); t.y = mix(t.y, t.ty, k); t.rot = mix(t.rot, t.trot, 1 - Math.exp(-dt * 9));
       const wig = S.nudge && t.nudge ? Math.sin(w.clock * 9) * S.nudge : 0;
       t.el.style.transform = `translate(${(t.x - t.w / 2).toFixed(1)}px,${(t.y - t.h / 2 - Math.abs(wig) * 8).toFixed(1)}px) rotate(${(t.rot + wig * 5).toFixed(1)}deg)`;
@@ -53,7 +53,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
   function guideTray() {
     const item = things.find(t=>!t.locked && !t.el.hidden);
     // Only in his first go: in a question the hand could point at a wrong answer, or give the right one away.
-    if (S.asking || !item || item.previewed || !item.el.querySelector('.tray-cue')) return;
+    if (S.outside || S.asking || !item || item.previewed || !item.el.querySelector('.tray-cue')) return;
     things.forEach(t=>t.previewed = true);
     const hand = new Image(); hand.src = '../kit/art/turn/hand.webp'; hand.alt = '';
     hand.className = 'scene-hand'; document.body.append(hand);
@@ -87,6 +87,9 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
     } else if (from && perform) {
       const token = help;
       quiet();
+      // His unmarked turn can contain a choice too. Even a late reminder
+      // must never steer the hand to one of the answers.
+      if (S.outside && (S.asking || from.hasAttribute('data-item'))) { perform(); return; }
       const hand = new Image(); hand.src = '../kit/art/turn/hand.webp'; hand.alt = '';
       hand.className = 'scene-hand'; document.body.append(hand);
       const a = centre(from), b = centre(to);
@@ -265,6 +268,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     front?.remove();
     const print = front = add(host, 'scene-cover', 'canvas');
     await w.ready();
+    if (lesson.outside) await w.outdoors();
     if (print !== front) return;
     const scale = Math.min(2, devicePixelRatio || 1);
     print.width = host.clientWidth * scale; print.height = host.clientHeight * scale;
@@ -276,10 +280,11 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     active = false; ollie.stop(); w.stop(); reset(); helper(null);
     pic.remove(); room.classList.remove('in-scene');
   }
-  async function start(species = 'sunflower') {
+  async function start(species = 'sunflower', outside) {
     reset(); active = true;
     room.dataset.screen = 'board'; room.classList.add('in-scene');
     stage.append(pic); write('');
+    if (outside) await w.outdoors().then(live(w.run));
     await w.start();
     S.species = species;
   }
@@ -290,14 +295,14 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     ollie.run({
       again, parts: demo.parts || 3,
       set() {
-        prepared = start().then(() => {
+        prepared = start(undefined,lesson.outside).then(() => {
           room.classList.add('is-ollie');
           return demo.set(api);
         });
       },
       async act(s) { await prepared; await demo.act(api, s); },
       async yours() {
-        await start();
+        await start(undefined,lesson.outside);
         helper(() => show(lesson, { again: true, yours }));
         S.guided = !!lesson.guided; S.asking = false;
         await lesson.turn(api);
@@ -352,15 +357,15 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     const remaining = () => items.filter(t => !t.locked);
     const free = () => spots.filter(el => !el.disabled);
     const aim = t => free().find(el => fits(t,el));
-    function arm() {
-      const t = remaining().find(aim);
-      ready(line, () => t.el, () => aim(t), () => place(t,aim(t),true), result.noteHelp);
-    }
     function select(t) {
       picked = t;
       for (const item of items) item.el.classList.toggle('scene-picked', item === t);
     }
     return new Promise(done => {
+      function arm() {
+        const t = remaining().find(aim);
+        ready(line, () => t.el, () => aim(t), () => place(t,aim(t),true), result.noteHelp);
+      }
       async function place(t, el, shown = false) {
         if (!t || !el || busy || t.locked || el.disabled || (!shown && result.allow && !result.allow(t))) return;
         busy = true; quiet(); select(null); strip.clear();
@@ -378,7 +383,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
           if (result.misses >= 4) place(next,aim(next),true);
           return;
         }
-        Feel.snap(); el.disabled = true; el.classList.add('filled');
+        Feel.snap(); if (!result.reuse) { el.disabled = true; el.classList.add('filled'); }
         if (shown) result.assist?.();
         await result.land?.(t,el);
         if (t.el.isConnected) { t.el.hidden = true; t.home.hidden = true; }
@@ -501,7 +506,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
   }
   // A question may have several placements. Only the whole answer counts.
   async function question(q, { free, done, again }) {
-    stop(); await start(q.species);
+    stop(); await start(q.species,q.outside);
     S.guided = !!q.guided; S.asking = true;
     guard.startItem();
     let shown = !!q.progress?.assisted, recorded = false;
@@ -549,7 +554,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
       async function take(t,shown = false) {
         if (busy || t.locked || (!shown && !result.allow(t))) return;
         quiet(); strip.clear();
-        if (t !== answer) {
+        if (t !== answer && !(S.outside && t.name === answer.name)) {
           t.locked = true; t.el.disabled = true; t.el.classList.add('scene-used');
           result.wrong(t); arm();
           if (result.misses >= 2) answer.el.classList.add('scene-glow');
