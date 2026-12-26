@@ -470,12 +470,12 @@
   }
   // three people together: an older person, me, and a baby on a mat. hand, handElder and handBabe are the hands on the page's left
   if (A && ART.baby && ART.older) {
-    const G = { elder: [0, 8, 2.1], me: [420, 0, 1], babe: [905, 356, 1.17] }, at = (who, p) => [G[who][0] + p[0] * G[who][2], G[who][1] + p[1] * G[who][2]];
     // (soft: the same three as whole paintings that bend, soft.js)
     const three = (soft) => {
-      const handOf = (w, p) => at(w, soft ? A.hits(w + 'Soft').hand[0].c : p);
+      const G = { elder: [0, 8, 2.1], me: [soft ? 450 : 420, 0, 1], babe: [soft ? 960 : 905, 356, 1.17] }, at = (who, p) => [G[who][0] + p[0] * G[who][2], G[who][1] + p[1] * G[who][2]];
+      const handOf = (w, p) => at(w, soft ? A.hits(w + 'Soft').hand.map((h) => h.c).reduce((a, b) => a[0] < b[0] ? a : b) : p);
       const spot = { hand: handOf('me', [500 - A.anchor('front', 'hand')[0], A.anchor('front', 'hand')[1]]), handElder: handOf('elder', [20, 230]), handBabe: handOf('babe', [24, 218]) };
-      A.addView(soft ? 'threeSoft' : 'three', { box: [-20, 0, 1240, 916], draw: () => Object.keys(G).map((w) => '<g data-who="' + w + '" transform="translate(' + G[w][0] + ' ' + G[w][1] + ') scale(' + G[w][2] + ')">' + (w === 'babe' ? VIEWS.babe.under : '') + svg({ me: 'body', elder: 'older', babe: 'baby' }[w], null, null, soft) + '</g>').join(''),
+      A.addView(soft ? 'threeSoft' : 'three', { box: [-20, 0, soft ? 1320 : 1240, 916], draw: () => Object.keys(G).map((w) => '<g data-who="' + w + '" transform="translate(' + G[w][0] + ' ' + G[w][1] + ') scale(' + G[w][2] + ')">' + (w === 'babe' ? VIEWS.babe.under : '') + svg({ me: 'body', elder: 'older', babe: 'baby' }[w], null, null, soft) + '</g>').join(''),
         hits: { hand: [{ c: spot.hand, r: 46 }], handElder: [{ c: spot.handElder, r: 46 }], handBabe: [{ c: spot.handBabe, r: 38 }] }, anchors: Object.assign({ head: at('me', [250, 40]) }, spot) });
     };
     three(false); if (['body', 'older', 'baby'].every((n) => (root.BodySoftArt || {})[n])) three(true);
