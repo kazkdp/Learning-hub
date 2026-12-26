@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Learning Hub — Shared UI Kit</title>
-  <link rel="stylesheet" href="../kit/ui.css?v=2">
+  <link rel="stylesheet" href="../kit/ui.css?v=3">
   <style>
     /* Page layout grids only — all chrome & controls come from kit/ui.css */
     .kit-stack { display: grid; gap: 20px; }
@@ -20,7 +20,6 @@
     .kit-hero__copy { max-width: 62ch; display: grid; gap: 6px; }
     .kit-hero__copy p { margin: 0; }
     .kit-hero__controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .kit-calm-label { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 700; }
     .kit-section-head {
       display: flex;
       align-items: baseline;
@@ -106,7 +105,7 @@
         <h1 class="lh-title" id="kitTitle">Warm Minimalist Bento</h1>
         <p class="lh-muted">
           Living reference for every hub page, book player, game frame, and parent screen.
-          Switch between Kid and Parent density or test Extra-Calm Sensory Mode here.
+          Switch between Kid and Parent density here.
         </p>
       </div>
       <div class="kit-hero__controls">
@@ -114,13 +113,6 @@
           <button type="button" class="lh-tab is-active" role="tab" aria-selected="true" data-set-mode="kid">Kid mode</button>
           <button type="button" class="lh-tab" role="tab" aria-selected="false" data-set-mode="parent">Parent mode</button>
         </div>
-        <label class="kit-calm-label" for="heroCalmToggle">
-          <span>Extra-Calm mode</span>
-          <span class="lh-switch">
-            <input type="checkbox" id="heroCalmToggle" data-calm-toggle>
-            <span class="lh-switch__track" aria-hidden="true"><span class="lh-switch__thumb"></span></span>
-          </span>
-        </label>
         <a class="lh-btn lh-btn--secondary" href="../index.html">Back to Hub</a>
       </div>
     </section>
@@ -205,7 +197,7 @@
           <span class="lh-eyebrow">Surfaces</span>
           <h2 class="lh-title" id="cardsHeading">Cards &amp; Soft Corner Tints</h2>
         </div>
-        <p class="lh-muted" id="tileFeedback" role="status" aria-live="polite">Six gentle tints that flatten to pure white in Extra-Calm mode.</p>
+        <p class="lh-muted" id="tileFeedback" role="status" aria-live="polite">Six gentle tints.</p>
       </div>
       <div class="kit-bento">
         <button type="button" class="lh-card lh-card--link lh-tint--blue kit-tile" data-demo-tile="Maths · Blue tint">
@@ -275,16 +267,6 @@
         <div>
           <div class="kit-setting-row">
             <div>
-              <strong>Extra-Calm visuals</strong>
-              <span class="lh-muted">Flat canvas, zero shadows, no hover lift</span>
-            </div>
-            <label class="lh-switch">
-              <input type="checkbox" data-calm-toggle aria-label="Toggle Extra-Calm visuals">
-              <span class="lh-switch__track" aria-hidden="true"><span class="lh-switch__thumb"></span></span>
-            </label>
-          </div>
-          <div class="kit-setting-row">
-            <div>
               <strong>Read questions aloud</strong>
               <span class="lh-muted">Warm British voice at steady pace</span>
             </div>
@@ -305,7 +287,7 @@
           </div>
         </div>
         <p class="lh-muted kit-feedback" id="switchFeedback" role="status" aria-live="polite">
-          Extra-Calm mode is currently off.
+          Tap a switch to try it.
         </p>
       </section>
 
@@ -362,11 +344,10 @@
   </main>
 
   <script src="../kit/store.js?v=5"></script>
-  <script src="../kit/kit.js?v=29"></script>
+  <script src="../kit/kit.js?v=30"></script>
   <script>
     (function () {
       var modeButtons = document.querySelectorAll('[data-set-mode]');
-      var calmInputs = document.querySelectorAll('[data-calm-toggle]');
       var buttonFeedback = document.getElementById('buttonFeedback');
       var switchFeedback = document.getElementById('switchFeedback');
       var tileFeedback = document.getElementById('tileFeedback');
@@ -388,23 +369,9 @@
         },
         sensory: {
           title: 'Sensory',
-          body: 'Voice pace, sitting length, spacious text, and Extra-Calm visuals apply hub-wide.'
+          body: 'Voice pace, sitting length, and spacious text apply hub-wide.'
         }
       };
-
-      function syncCalmUI(on) {
-        if (on) document.body.setAttribute('data-calm', 'true');
-        else document.body.removeAttribute('data-calm');
-        calmInputs.forEach(function (inp) { inp.checked = !!on; });
-        switchFeedback.textContent = on
-          ? 'Extra-Calm mode is on (body[data-calm="true"]).'
-          : 'Extra-Calm mode is currently off.';
-      }
-
-      // Reflect existing hub sensory setting if enabled
-      if (document.body.getAttribute('data-calm') === 'true') {
-        syncCalmUI(true);
-      }
 
       modeButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -415,12 +382,6 @@
             b.classList.toggle('is-active', active);
             b.setAttribute('aria-selected', active ? 'true' : 'false');
           });
-        });
-      });
-
-      calmInputs.forEach(function (inp) {
-        inp.addEventListener('change', function () {
-          syncCalmUI(inp.checked);
         });
       });
 

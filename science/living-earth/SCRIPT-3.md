@@ -1,6 +1,6 @@
 # Living Earth: the script for phases 4, 5 and 6
 
-For the AI that builds this app (Kas has chosen ChatGPT). Claude wrote this script and checks the result. It carries on from `SCRIPT.md` and `SCRIPT-2.md`: the world, help, truth rules, sounds, calm mode and kinds of question there still hold.
+For the AI that builds this app (Kas has chosen ChatGPT). Claude wrote this script and checks the result. It carries on from `SCRIPT.md` and `SCRIPT-2.md`: the world, help, truth rules, sounds and kinds of question there still hold.
 
 - **Phase 4, Year 2, the land:** stages 13 to 19 and the game Mixed-up world.
 - **Phase 5, Year 2, weather and places:** stages 20 to 24 and the game Weather reporter.
@@ -201,7 +201,7 @@ First question: `s17-island`.
 
 `{ id: 'from-above', name: 'From the side and from above', skill: 'Looking from above', line: 'See the world like a bird.', noJump: true }`
 
-**Bird's view.** A paper handle on a short track lies under the picture. As it moves from "side" to "above", `world` tips back (a CSS 3D turn, about 70 degrees) and fades, while `world-above` comes up flat. In calm mode one simply fades into the other. The two words are always on the track.
+**Bird's view.** A paper handle on a short track lies under the picture. As it moves from "side" to "above", `world` tips back (a CSS 3D turn, about 70 degrees) and fades, while `world-above` comes up flat. The two words are always on the track.
 
 **Scene**
 
@@ -659,7 +659,7 @@ The thermometer, rain gauge, tracks, handles, signs, week strip, shadows and all
 
 - `node tools/check-game.mjs science/living-earth.html` passes. `check-all` will say that the new stages aren't in `kit/curriculum.js` yet: that one message is expected, because Claude adds them. Nothing else may fail.
 - Played in a browser at 1366×650 and 820×1180, clicking only what can be seen, with no console errors. Every new question seen once, with one wrong answer for each kind.
-- One play in calm mode, and one with taps only, for each new kind of question and each game.
+- One play with taps only, for each new kind of question and each game.
 - Stages 1 to 12 still work.
 - Commit and push the phase, then start the next.
 

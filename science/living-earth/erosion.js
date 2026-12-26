@@ -74,7 +74,7 @@ const Slope=(()=>{
     if(i===1){
       const root=slice(q);Banks.time(desk);
       add(repeat(4,j=>pic('sand',24+j*2,37+j*2,7,7,'bank-bits')),root);
-      if(!Paper.calm())Banks.zoom(root,32,40,1.6);
+      if(!Paper.still())Banks.zoom(root,32,40,1.6);
     }
     if(i===2){
       const root=desk.firstChild;
@@ -88,7 +88,7 @@ const Slope=(()=>{
       one('.wt')?.remove();one('.elapsed')?.remove();
       await run(desk.firstChild,3500,t=>{
         q.grains.paint(.62+.38*t);
-        if(!Paper.calm())Banks.zoom(desk.firstChild,32+74*t,40+t*15,1.6);
+        if(!Paper.still())Banks.zoom(desk.firstChild,32+74*t,40+t*15,1.6);
       });
     }
     if(i===4)await Hands.demo(s,'lesson48',q);

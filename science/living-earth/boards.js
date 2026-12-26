@@ -83,7 +83,7 @@ const Boards = (() => {
     if (hand) {
       hand.hold(true);
       const box=copy.getBoundingClientRect(),to=dest.getBoundingClientRect();
-      const grow=dest.dataset.part?.startsWith('land-')&&!Paper.calm();
+      const grow=dest.dataset.part?.startsWith('land-')&&!Paper.still();
       const distance=Math.hypot(to.left+to.width/2-box.left-box.width/2,to.top+to.height/2-box.top-box.height/2);
       await hand.go(dest,{low:.5,ms:1100,move(x,y) {
         const dx=x-box.left-box.width/2,dy=y-box.top-box.height/2;

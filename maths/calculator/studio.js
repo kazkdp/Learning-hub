@@ -7,7 +7,7 @@
   const CHAPTER = (new URLSearchParams(location.search).get('ch') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   const setting = (k, v) => { try { return window.Kit ? (v === undefined ? Kit.setting(k) : Kit.setting(k, v)) : undefined; } catch (e) { return undefined; } };
   const soundsOn = () => setting('sounds') !== false, voiceOn = () => setting('voice') !== false;
-  const calm = () => document.documentElement.getAttribute('data-calm') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* soft clicks (the hub plays the star's chime) */
   let ac = null;
@@ -40,8 +40,8 @@
     accept: (k) => hooks.accept(k), onChange: (v, ev) => hooks.change(v, ev), onEquals: (ev, v) => hooks.equals(ev, v),
     onBlocked: (k, why) => { if (why !== 'locked') blip(200, 0.14, 0.05); hooks.blocked(k, why); }
   });
-  const dots = Dots.create($('dots'), { calm: calm, onCount: (i) => blip(420 + i * 45, 0.10) });
-  const scene = Scenes.create($('scene'), { calm: calm, pads: (el, o) => Keypad.create(el, o) });
+  const dots = Dots.create($('dots'), { still: still, onCount: (i) => blip(420 + i * 45, 0.10) });
+  const scene = Scenes.create($('scene'), { still: still, pads: (el, o) => Keypad.create(el, o) });
 
   /* a picture of the calculator, for the front page and the start card: nothing on it can be pressed */
   function picture(box) {
@@ -50,5 +50,5 @@
     box.querySelectorAll('.kp button').forEach((x) => { const s = document.createElement('span'); s.className = x.className; s.innerHTML = x.innerHTML; x.replaceWith(s); });
   }
 
-  window.Studio = { $: $, chapter: CHAPTER, setting: setting, soundsOn: soundsOn, voiceOn: voiceOn, calm: calm, blip: blip, say: say, pad: pad, dots: dots, scene: scene, hooks: hooks, picture: picture };
+  window.Studio = { $: $, chapter: CHAPTER, setting: setting, soundsOn: soundsOn, voiceOn: voiceOn, still: still, blip: blip, say: say, pad: pad, dots: dots, scene: scene, hooks: hooks, picture: picture };
 })();

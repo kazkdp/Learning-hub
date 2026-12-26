@@ -73,7 +73,7 @@
         stroke.style.strokeDashoffset=length*(1-t);
         Orbit.move(leaf,[p.x,p.y]);
         const zoom=1+1.1*Math.min(1,t*9,(1-t)*9);
-        if(!Paper.calm())Banks.zoom(root,p.x,p.y,zoom);
+        if(!Paper.still())Banks.zoom(root,p.x,p.y,zoom);
       },5);
       leaf.remove();
     }

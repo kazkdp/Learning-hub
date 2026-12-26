@@ -1374,7 +1374,7 @@
     const fill = () => { g.querySelector('text').textContent = AT.BY[it.target].name; g.setAttribute('class', 'tag set'); sound('tick'); };
     if (motionOK()) P.glide(cardFor(it.target), g.querySelector('.tag-box')).then(fill); else fill();
   }
-  const motionOK = () => document.documentElement.dataset.calm !== '1' && document.body.dataset.calm !== 'true' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const motionOK = () => !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   let actx = null;
   function sound(kind) {

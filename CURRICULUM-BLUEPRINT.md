@@ -41,7 +41,7 @@ Mapped alongside the 4 statutory **Preparing for Adulthood (PfA)** pillars (*Ind
 | `aet-social` | **Social Interaction & Perspective** | Community Inclusion | *Reading Detective* (feelings/motives), *Story Time*, *School Work* |
 | `aet-flex` | **Flexibility & Information Processing** | Employment & Study | *Today's Plan* visual schedule, mixed-rule switching (*More or Less*, *Patterns*, *Time Studio* quarter-to/elapsed) |
 | `aet-reg` | **Emotional Regulation & Pacing** | Good Health | Calm pacing metrics & non-punitive anti-rapid-tap pauses (`kit/guard.js`) across all games |
-| `aet-sensory` | **Sensory Processing & Access** | Good Health | *Sensory Profile* adjustments (0.85× voice, extra-calm visuals, shorter sittings, spacious text, Reading Ruler) |
+| `aet-sensory` | **Sensory Processing & Access** | Good Health | *Sensory Profile* adjustments (0.85× voice, shorter sittings, spacious text, Reading Ruler) |
 | `aet-indep` | **Independence & Community Life** | Independent Living | *UK Coins & Shopping*, *Time Studio* (analogue, digital, 24h), exact fetching/counting |
 | `aet-pfa` | **Preparing for Adulthood (Functional)** | Employment & Study | Functional money, time duration, data reading, reading evidence & world knowledge |
 | `aet-learn` | **Learning & Cognition (Access)** | Employment & Study | Multi-step visual models (*Place Value*, *Bar Models*), editing, spaced retention across days |

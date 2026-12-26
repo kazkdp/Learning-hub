@@ -93,7 +93,7 @@
       }
     }
     const C = BP.numbers(g, draw, MOVES, { PULLS, point: () => along(C.a.air || 0) });
-    if (g.dataset.auto) (async () => { await new Promise((r) => setTimeout(r, 700)); while (g.isConnected && await C.play(g.dataset.auto)) if (BP.calm()) break; })();
+    if (g.dataset.auto) (async () => { await new Promise((r) => setTimeout(r, 700)); while (g.isConnected && await C.play(g.dataset.auto)) if (BP.lessMotion()) break; })();
     return C;
   }
 
@@ -120,7 +120,7 @@
       e.air.setAttribute('opacity', Math.abs(a.way || 0).toFixed(2)); e.air.setAttribute('stroke-dashoffset', (-v * 140).toFixed(1));
       if (!e.air.firstChild) e.air.innerHTML = '<path d="M118 60C96 84 142 96 126 134"/><path d="M160 70C146 92 172 106 140 138"/>';
     }, { sleep: () => [[{ air: 1 }, 1700], [{ air: 0 }, 1900], [{ air: 0 }, 500]], sleepAir: () => [[{ way: 1 }, 250], [{ air: 1 }, 1500], [{ air: 0 }, 1600], [{ way: 0 }, 300]] });
-    (async () => { await new Promise((r) => setTimeout(r, 900)); while (g.isConnected && await C.play('sleep')) if (BP.calm()) break; })();
+    (async () => { await new Promise((r) => setTimeout(r, 900)); while (g.isConnected && await C.play('sleep')) if (BP.lessMotion()) break; })();
     return C;
   };
 

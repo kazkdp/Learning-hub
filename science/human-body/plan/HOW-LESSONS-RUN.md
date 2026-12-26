@@ -20,7 +20,7 @@ He knows it when he can find it, say what it does, find it on another person and
 - Choices are shuffled. Every wrong choice is really offered. Pictures in one question are the same size and kind, so the answer never stands out.
 - He can be early, late or rough: a pull stays where he leaves it, and a stop zone is generous.
 - Every sound starts soft and lasts under two seconds. Nothing flashes. Dark only comes when he turns it down.
-- Calm mode: the same lesson with no bounce, sway or camera travel.
+- No calm mode: only the device's own reduce motion setting is followed: the same lesson with no bounce, sway or camera travel (`BodyPerson.lessMotion()`).
 - No food is good, bad, healthy, unhealthy or junk. Nothing about weight or looks.
 - Laptop, Chromebook and tablet sizes. No phones (Kas, 25 Dec 2026).
 

@@ -117,7 +117,7 @@
     K.over = true; el.classList.add('is-right');
     const d = Math.abs(sum(K.pay) - K.price);
     say(k === 'right' ? 'Just right. Here you are!' : (k === 'less' ? 'You need ' + fm(d) + ' more, please.' : 'Here is ' + fm(d) + ' change.'));
-    const f = document.querySelector('#playMain .forsale'); X.glide(f, document.querySelector('.khand'), 800); if (!X.calm()) f.style.opacity = 0;
+    const f = document.querySelector('#playMain .forsale'); X.glide(f, document.querySelector('.khand'), 800); if (!X.still()) f.style.opacity = 0;
     later(2600, customer);
   }
 

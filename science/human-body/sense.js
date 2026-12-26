@@ -92,7 +92,7 @@
       }).join('');
     }
     function flow() {
-      if (flowing || BodyPerson.calm()) return;
+      if (flowing || BodyPerson.lessMotion()) return;
       flowing = requestAnimationFrame(function step(now) { flowing = 0; if (!el.isConnected || !ME || !(ME.a.steam > 0.01)) return; steam(ME.a, now); flowing = requestAnimationFrame(step); });
     }
     const heard = (a) => (a.drum ? [810, 500] : a.wall ? [860, 400] : a.bag ? [830, 420] : a.box ? [MB.x - 130, 330] : [BELL.x - 70, 200]);
@@ -223,13 +223,13 @@
   const PULLS = {
     lids: { from: 0, to: 1, goal: 0.7, point: 'eyes', hang: [1.2, -0.6], at: (v) => { const q = FACE.eyes[1]; return P([q.at[0], q.at[1] - q.up + v * 26]); }, set: (v) => ({ eyes: v, night: v }), after: (Q) => { keep(Q, { eyes: 1, night: 1 }); return Q.to({ eyes: 1, night: 1 }, 200); } },
     lidsOpen: { from: 1, to: 0, goal: 0.7, point: 'eyes', hang: [1.2, -0.6], at: (v) => { const q = FACE.eyes[1]; return P([q.at[0], q.at[1] - q.up + v * 26]); }, set: (v) => ({ eyes: v, night: v }), after: (Q) => { keep(Q, { eyes: 0, night: 0 }); return Q.to({ eyes: 0, night: 0 }, 200); } },
-    ribbon: { from: 0, to: 24, goal: 9, point: 'bell', hang: [1.1, 0.4], set: (v) => ({ bellR: v }), after: (Q) => run(Q, BodyPerson.calm() ? [[{ bellR: 0, wave: 1 }, 220, undefined, 'bell'], [{ wave: 2 }, 220]] : (Q.a.hands || 0) > 0.7 ? ring : ring.concat(ears)) },
+    ribbon: { from: 0, to: 24, goal: 9, point: 'bell', hang: [1.1, 0.4], set: (v) => ({ bellR: v }), after: (Q) => run(Q, BodyPerson.lessMotion() ? [[{ bellR: 0, wave: 1 }, 220, undefined, 'bell'], [{ wave: 2 }, 220]] : (Q.a.hands || 0) > 0.7 ? ring : ring.concat(ears)) },
     cover: { from: 0.34, to: 1, goal: 0.45, point: 'hand', hang: [1.1, 0.2], set: (v) => ({ hands: v }), after: (Q) => { keep(Q, { hands: 1 }); return Q.to({ hands: 1 }, 220); } },
     lidUp: { from: 0, to: 1, goal: 0.7, point: 'lid', hang: [1.1, 0], set: (v) => ({ lid: v, steam: clamp((v - 0.08) * 1.2) }), after: async (Q) => { keep(Q, { lid: 1, steam: 1 }); await Q.to({ lid: 1, steam: 1 }, 700); return run(Q, [[{ nose: 1 }, 260], [{ nose: 0 }, 260]]); } },
     lidBack: { from: 1, to: 0, goal: 0.7, point: 'lid', hang: [1.1, 0], set: (v) => ({ lid: v, steam: v }), after: (Q) => { keep(Q, { lid: 0, steam: 0 }); return Q.to({ lid: 0, steam: 0 }, 300); } },
     taste: (Q, b) => { const base = { food: at(b.food), carry: 1, eaten: 0, mouth: 0.5, tongue: 1, smile: 0, sour: 0, eyes: 0 };
       return { from: 0, to: 1, goal: 0.8, point: 'food', hang: [1.1, -0.5], set: (v) => Object.assign({ bring: v }, base), after: async (W) => { const L = taste(LOOK[b.food]); W.base = {}; return run(W, L); } }; },
-    shakeBox: { from: -46, to: 46, start: 0, goal: 20, point: 'box', hang: [-1.6, 0.6], set: (v) => ({ shake: v }), after: (Q) => run(Q, BodyPerson.calm() ? [[{ shake: 0, wave: 1 }, 220, undefined, 'bell'], [{ wave: 2 }, 220]] : boxShakes('bell')) },
+    shakeBox: { from: -46, to: 46, start: 0, goal: 20, point: 'box', hang: [-1.6, 0.6], set: (v) => ({ shake: v }), after: (Q) => run(Q, BodyPerson.lessMotion() ? [[{ shake: 0, wave: 1 }, 220, undefined, 'bell'], [{ wave: 2 }, 220]] : boxShakes('bell')) },
     handIn: { from: 0.55, to: 1, goal: 0.32, point: 'reach', hang: [-1.6, 0], set: (v) => ({ reach: v }), at: (v) => [MB.x + 6, mix(680, 560, (v - 0.55) / 0.45)], after: async (Q) => { await Q.to({ reach: 1 }, 200); await run(Q, [[{ reach: 0.94 }, 220], [{ reach: 1 }, 220]]); await wait(500); await Q.to({ reach: 0 }, 600); return true; } },
     lidOff: { from: 0, to: 1, goal: 0.65, point: 'boxLid', hang: [1.1, 0], set: (v) => ({ open: v }), after: async (Q) => { keep(Q, { open: 1 }); await Q.to({ open: 1 }, 300); return true; } },
     touch: (Q, b) => ({ from: 0, to: 1, goal: 0.8, point: 'it', hang: [1.1, -0.5], set: (v) => ({ thing: at(b.thing), go: v }), after: (W) => { W.base = { thing: at(b.thing) }; return run(W, FEEL[b.thing]); } }),

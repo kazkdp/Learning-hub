@@ -204,7 +204,6 @@ body.is-home .app-shell { padding-bottom: 0; }
   .answer-card.lh-btn, .cards.is-labels .answer-card.lh-btn { min-height: 48px; }
 }
 
-body[data-calm="true"] .tag *, body[data-calm="true"] .light, body[data-calm="true"] .carry-on { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .tag *, .light, .answer-card.lh-btn, .carry-on { animation: none !important; transition: none !important; } }
 
 /* ---------- telling and asking: two cards that never look alike (Kas, 22 Dec 2026) ----------
@@ -224,7 +223,6 @@ body.his-turn .prompt .turn-mark { display: block; }
 .th-turn .turn-mark { width: 84px; height: 84px; }
 .th-turn .turn-mark img { width: 52px; top: 8px; animation: markHand 2.4s ease-in-out infinite; }
 @keyframes markHand { 50% { transform: translate(-46%, -5px) rotate(-3deg); } }
-body[data-calm="true"] .th-turn .turn-mark img { animation: none; }
 @media (prefers-reduced-motion: reduce) { .th-turn .turn-mark img { animation: none; } }
 /* the hand that comes to help on his own puzzle, after three misses */
 .help-hand { position: fixed; z-index: 190; width: 0; height: 0; pointer-events: none; transform-origin: 0 0; }
@@ -311,7 +309,6 @@ body[data-calm="true"] .th-turn .turn-mark img { animation: none; }
 .answer-card.look-pic.lh-btn.is-right { box-shadow: var(--dug), 0 0 0 4px var(--green); }
 .answer-card.look-pic.lh-btn.is-hint { box-shadow: var(--dug), 0 0 0 5px var(--amber); }
 
-body[data-calm="true"] .gap-goes { animation: none; }
 @media (prefers-reduced-motion: reduce) { .gap-goes { animation: none !important; } }
 
 @media (min-aspect-ratio: 5/4) {
@@ -458,7 +455,6 @@ body.is-answered #hearQuestion { opacity: .3; pointer-events: none; }
   .cards .answer-card.lh-btn, .cards.is-long .answer-card.lh-btn { padding: 4px 12px; margin-bottom: 5px; }
   .cards .answer-card.has-pic.lh-btn { justify-content: center; }
 }
-body[data-calm="true"] :is(.mat-piece, .gap-hole.is-full .paper-pic, .tag.placed .tag-card) { animation: none; }
 @media (prefers-reduced-motion: reduce) { .mat-piece, .gap-hole.is-full .paper-pic, .tag.placed .tag-card { animation: none !important; } }
 
 /* Ollie has the top left corner (kit/turn.css). Wide screen: the small body that shows where we are hangs under him.

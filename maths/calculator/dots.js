@@ -2,7 +2,7 @@
    One canvas. Every number is real dots: ones, long tens (10 dots) and hundreds (10 × 10),.
    The first number is always blue and the second always orange.
 
-   const dots = Dots.create(canvas, { calm: () => bool, onCount: (n) => {} });
+   const dots = Dots.create(canvas, { still: () => bool, onCount: (n) => {} });
      dots.look({ wells })           how this puzzle is drawn
      dots.follow(calc.view())        after every key: show the numbers typed so far (returns a promise)
      dots.equals(ev)                 after = : act the sum out (returns a promise)
@@ -25,7 +25,7 @@
     let W = 0, H = 0, dpr = 1, raf = 0, run = 0, uid = 0, look = {}, last = null, custom = null, busy = null, speed = 1;
     let pieces = new Map();
     const sprites = new Map(), waiting = [];
-    const calm = () => !!(o.calm && o.calm());
+    const still = () => !!(o.still && o.still());
 
     /* ---------- painting ---------- */
     function sprite(color, d) {
@@ -121,12 +121,12 @@
     function go(p, to, dur, delay, more) {
       const from = {};
       for (const q of PROPS) if (to[q] !== undefined) from[q] = p[q];
-      const fast = calm();
+      const fast = still();
       p.m = Object.assign({ from: from, to: to, dur: fast ? 1 : Math.max(1, dur / speed), delay: fast ? 0 : (delay || 0) / speed, t0: 0 }, more || {});
       kick();
     }
     const settle = () => new Promise((res) => { if (!raf) return res(); waiting.push(res); });
-    const wait = (ms) => new Promise((res) => setTimeout(res, calm() ? Math.min(ms, 350) : ms / speed));
+    const wait = (ms) => new Promise((res) => setTimeout(res, still() ? Math.min(ms, 350) : ms / speed));
     function add(id, props) {
       const p = Object.assign({ id: id, type: 'dot', x: 0, y: 0, u: 20, rows: 1, cols: 1, alpha: 1, scale: 1, frac: 1, w: 1, h: 1, color: BLUE, hollow: 0, z: 0, m: null }, props);
       pieces.set(id, p);

@@ -510,7 +510,7 @@ After each phase:
 - **Twelve questions in a row in stages 44, 48 and 52, watching only the joins.** The last picture stays until the next is ready. Nothing flashes back to the main world.
 - **Each stage looked at with your own eyes** at 1366×650 and 820×1180, with the five checks in `LEARNED.md`. Say every wrong answer aloud as if it were right. If it could be, tell Kas.
 - Tags clear of arrows and rings, on both sizes, before and after a tap.
-- One play in calm mode: the year as four still pictures, the turn as a melt from light to dark. One play with sound off and no speech voice.
+- One play with sound off and no speech voice.
 - Turning the Earth and the flood at 4 times slowed CPU: they stay smooth enough to follow.
 - The page is never wider than the window.
 - A saved game at stage 41 goes on to stage 42. Then one question in stages 5, 11, 32 and 41. Don't test the older stages again.

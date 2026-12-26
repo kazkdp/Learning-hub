@@ -4,7 +4,7 @@
 
 🔒 **No phones** (Kas, 26 Dec 2026): never design for or test a phone size. Check 1366 x 650 and a tablet both ways (1024 x 768, 768 x 1024).
 
-**No calm mode** (Kas, 26 Dec 2026): don't build for it or test it any more. Leave the calm-mode code that is already there alone.
+**No calm mode** (Kas, 26 Dec 2026): it is gone from the whole hub, and `tools/check-docs.mjs` fails if it comes back.
 
 ## Every session
 

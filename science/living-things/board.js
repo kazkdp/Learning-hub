@@ -469,7 +469,7 @@ const Board = (() => {
           called = true;
           say(q.ask);
           const all = opening ? Object.values(controls).map(c => c.button) : q.tap ? open().map(s => s.el) : Object.values(items);
-          if (!Paper.calm()) all.forEach(b => motion(b, [{ scale: '1' }, { scale: '1.08' }, { scale: '1' }], 800));
+          if (!Paper.still()) all.forEach(b => motion(b, [{ scale: '1' }, { scale: '1.08' }, { scale: '1' }], 800));
         } else if (!document.querySelector('#desk .is-hint')) {
           hint();
           say(q.ask);
@@ -733,7 +733,7 @@ Board.places = (items, names, land = Field.grow) => {
 (() => {
   const clamp=t=>Math.min(1,Math.max(0,t));
   const ease=t=>t*t*(3-2*t);
-  const calm=()=>typeof Kit!=='undefined'&&Kit.sensory().calmVisuals;
+  const still=()=>Paper.still();
   const change=(b,id,styles)=>{
     const el=b.world.get(id);
     if(el){delete el.dataset.sign;Object.assign(el.style,styles);}
@@ -762,8 +762,8 @@ Board.places = (items, names, land = Field.grow) => {
         const angle=loose?Math.sin(u*7)*(1-u)*34:wave*10;
         const removed=take===i;
         change(b,'link'+i,{
-          transformOrigin:'50% -12%',rotate:(calm()||removed?0:angle)+'deg',
-          translate:'0 '+(calm()?0:removed?135*t:loose?12*u:-12*wave)+'%',
+          transformOrigin:'50% -12%',rotate:(still()||removed?0:angle)+'deg',
+          translate:'0 '+(still()?0:removed?135*t:loose?12*u:-12*wave)+'%',
           opacity:removed?1-t:1,filter:'brightness('+(1+.32*wave)+')'
         });
         if(take>=0&&i>take)change(b,'arrow'+i,{opacity:1-t});
@@ -792,8 +792,8 @@ Board.places = (items, names, land = Field.grow) => {
       const u=clamp((t*3.8-i)/1.8),s=ease(u);
       const hinge=(600-p.at[1])/(p.at[3]||p.at[2])*100+50;
       const angle=89*(1-s)-Math.sin(Math.PI*u)*u**5*74;
-      return {transformOrigin:'50% '+hinge+'%',opacity:calm()?s:clamp(8*u),
-        transform:calm()?'none':'perspective(1400px) rotateX('+angle+'deg)'};
+      return {transformOrigin:'50% '+hinge+'%',opacity:still()?s:clamp(8*u),
+        transform:still()?'none':'perspective(1400px) rotateX('+angle+'deg)'};
     }
     function paint(b,t){
       groups.forEach((g,i)=>g.forEach(p=>change(b,p.id,style(p,i,down?1-t:t))));
@@ -845,7 +845,7 @@ Board.landscape=(id,art,middle,front)=>{
     const card=w.piece('postcard'+index,[622+index*70,266,65,48],art);
     Object.assign(card.style,{objectFit:'cover',border:'2px solid ivory',boxShadow:'0 2px 3px #533a2455',
       transformOrigin:'50% 0',rotate:(index%2?4:-4)+'deg'});
-    if(swing&&!Kit.sensory().calmVisuals)card.animate([{rotate:'-4deg'},{rotate:'14deg'},{rotate:'-10deg'},{rotate:'3deg'}],{delay:index*370,duration:1070});
+    if(swing&&!Paper.still())card.animate([{rotate:'-4deg'},{rotate:'14deg'},{rotate:'-10deg'},{rotate:'3deg'}],{delay:index*370,duration:1070});
     return card;
   }
   return {scene,closed,turn,windowAt,postcard,open:Book.open(closed,{page:up.tab})};
@@ -868,7 +868,7 @@ Board.hatch=(shell,inside,vertical=false)=>{
   function paint(b,t){
     const n=Math.min(10,Math.floor(t*16)),trace=seam.slice(0,n+1);
     const u=Math.max(0,(t-.625)/.375),open=u*u*(3-2*u);
-    const still=Kit.sensory().calmVisuals;
+    const still=Paper.still();
     const crack=b.world.get(line);
     if(!crack)return;
     const offset=([a,c])=>vertical?[a+1.8,c]:[a,c+1.8];
@@ -1029,7 +1029,7 @@ Board.turnAway=id=>b=>{
     await Garden.wait(450);
     const turn=opening=>Promise.all([...b.world.targets.querySelectorAll('.sortSign')].map(el=>{
       el.style.transformOrigin='top';
-      const frames=[{opacity:1},{opacity:0,transform:Paper.calm()?'none':'perspective(400px) rotateX(89deg)'}];
+      const frames=[{opacity:1},{opacity:0,transform:Paper.still()?'none':'perspective(400px) rotateX(89deg)'}];
       return motion(el,opening?frames.reverse():frames,465);
     }));
     await turn(false);b.clearSpots();
@@ -1048,7 +1048,7 @@ Board.turnAway=id=>b=>{
       copy.style.cssText='position:fixed;pointer-events:none;object-fit:contain;z-index:99';
       Object.assign(copy.style,{left:a.x+'px',top:a.y+'px',width:a.width+'px',height:a.height+'px'});
       document.body.append(copy);el.remove();
-      await motion(copy,[{opacity:1},{translate:Paper.calm()?'none':dx+'px '+dy+'px',opacity:Paper.calm()?0:1}],465);
+      await motion(copy,[{opacity:1},{translate:Paper.still()?'none':dx+'px '+dy+'px',opacity:Paper.still()?0:1}],465);
       copy.remove();dest.style.opacity=1;
     }
     targets.forEach(el=>el.style.opacity=1);
@@ -1075,8 +1075,8 @@ Board.turnAway=id=>b=>{
       scene.forEach(({id},i)=>{
         const progress=Math.min(1,Math.max(0,t*pairs.length-Math.floor(i/2)));
         const el=b.world.get(id);delete el.dataset.sign;
-        el.style.opacity=Math.min(1,progress*(Paper.calm()?1:4));
-        if(!Paper.calm()){
+        el.style.opacity=Math.min(1,progress*(Paper.still()?1:4));
+        if(!Paper.still()){
           el.style.rotate=(i%2?1:-1)*(1-progress)*62+'deg';
           el.style.scale=(.22+.78*progress)+' 1';
         }
@@ -1114,7 +1114,7 @@ Board.turnAway=id=>b=>{
       const {x,y,art}=ends[path],back=b.world.get('end'+path);
       const face=b.add('face'+path,[x,y,196,110],'@keyFace');
       const picture=b.add('find'+path,[x,y,155,82],art);
-      const edge={opacity:0,transform:Paper.calm()?'none':'perspective(500px) rotateY(90deg)'};
+      const edge={opacity:0,transform:Paper.still()?'none':'perspective(500px) rotateY(90deg)'};
       back.style.opacity=0;
       return Promise.all([motion(back,[{opacity:1},{...edge,offset:.5},{opacity:0}],1050),
         ...[face,picture].map(el=>motion(el,[{opacity:0},{...edge,offset:.5},{opacity:1}],1050))]);
@@ -1148,7 +1148,7 @@ Board.turnAway=id=>b=>{
     }
     function unfold(b){
       return Promise.all(scene.map(item=>motion(b.world.get(item.id),
-        [{opacity:0,transform:Paper.calm()?'none':'perspective(500px) rotateX(-80deg)'},{opacity:1,transform:'none'}],850)));
+        [{opacity:0,transform:Paper.still()?'none':'perspective(500px) rotateX(-80deg)'},{opacity:1,transform:'none'}],850)));
     }
     return {scene,choice,follow,flip,point,unfold};
   }
@@ -1224,7 +1224,7 @@ Board.crowd=({from,to,places,art,size,id='visitor',rail=[[110,520],[774,520]],an
 // The same rain fills a dry pool or a newly dug one.
 Board.fillPond=async b=>{
     const water=b.world.get('pool'),cloud=b.world.get('cloud')||b.add('cloud',[450,116,299,169],'@rainCloud');
-    if(!Paper.calm())for(let i=0;i<16;i++){
+    if(!Paper.still())for(let i=0;i<16;i++){
       const drop=b.add('shower'+i,[323+i*47%260,162,16,24],'drop');
       Garden.motion(drop,[{opacity:0},{opacity:1},{translate:'0 960%',opacity:0}],670+i*63).then(()=>drop.remove());
     }

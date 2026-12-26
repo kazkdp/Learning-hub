@@ -29,7 +29,7 @@
   const SIDES = ['R', 'L'], ARM = ['upperArm', 'lowerArm', 'hand'], LEG = ['upperLeg', 'lowerLeg', 'foot'];
   const JOINT = { upperArm: 'arm', lowerArm: 'elbow', hand: 'wrist', upperLeg: 'hip', lowerLeg: 'knee', foot: 'ankle' };
   const PARENT = { upperArm: 'body', lowerArm: 'upperArm', hand: 'lowerArm', upperLeg: 'root', lowerLeg: 'upperLeg', foot: 'lowerLeg' };
-  const calm = () => document.documentElement.dataset.calm === '1' || document.body.dataset.calm === 'true' || !!(root.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const lessMotion = () => !!(root.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const order = (who) => {
     const both = (list) => SIDES.flatMap((s) => list.map((p) => p + s)), legs = both(LEG), of = (list, s) => list.map((p) => p + s);
     if (who.side) return [...of(ARM, 'L'), ...of(LEG, 'L'), 'head', 'body', ...of(LEG, 'R'), ...of(ARM, 'R')];
@@ -114,7 +114,7 @@
       set(o) { run++; Object.assign(a, o); draw(a); },
       to(o, ms, ez) {
         const my = ++run, from = {}; for (const k in o) from[k] = a[k] || 0;
-        if (calm()) { ms = Math.min(ms, 220); ez = ease; }
+        if (lessMotion()) { ms = Math.min(ms, 220); ez = ease; }
         return new Promise((res) => {
           const t0 = performance.now();
           const step = (now) => {
@@ -129,11 +129,11 @@
       },
       rest(ms, ez) { const o = {}; for (const k in Object.assign({}, a, C.base)) if ((a[k] || 0) !== (C.base[k] || 0)) o[k] = C.base[k] || 0; return Object.keys(o).length ? C.to(o, ms || 450, ez) : Promise.resolve(true); },
       async play(name) {
-        const M = moves[name], still = calm();
+        const M = moves[name], still = lessMotion();
         if (!M) return true;
         const L = M(still, C);
         for (const [o, ms, ez, sound] of L) { if (sound && root.BodySounds) BodySounds.play(sound); if (!await C.to(o, ms, ez)) return false; }
-        if (still) { const my = run; await new Promise((r) => setTimeout(r, 900)); if (my !== run) return false; }   // calm: one quick change, held long enough to see
+        if (still) { const my = run; await new Promise((r) => setTimeout(r, 900)); if (my !== run) return false; }   // reduce motion: one quick change, held long enough to see
         return L.stay ? true : C.rest(420);
       },
     }, extra);
@@ -231,7 +231,7 @@
     /* My skin feels it: soft rings go out from the place on it that is touched, and are gone. */
     function feel(x, y, r) {
       const e = node('circle', { cx: x, cy: y, r: (r || 40) * 0.5, fill: 'none', stroke: '#C98A5E', 'stroke-width': 5 * size, opacity: 0 }); g.querySelector('[data-things="front"]').before(e);
-      const a = e.animate([{ opacity: 0.75, r: (r || 40) * 0.4 + 'px' }, { opacity: 0, r: (r || 40) * (calm() ? 0.5 : 1.5) + 'px' }], { duration: 1100, easing: 'ease-out' }); a.onfinish = a.oncancel = () => e.remove();
+      const a = e.animate([{ opacity: 0.75, r: (r || 40) * 0.4 + 'px' }, { opacity: 0, r: (r || 40) * (lessMotion() ? 0.5 : 1.5) + 'px' }], { duration: 1100, easing: 'ease-out' }); a.onfinish = a.oncancel = () => e.remove();
     }
     let lastFelt = null;
     const known = {};
@@ -264,7 +264,7 @@
     return (root.BodySense && BodySense.of(el)) || (root.BodyFace && BodyFace.of(el)) || (root.BodyWash && BodyWash.of(el)) || (root.BodyClose && BodyClose.of(el)) || more.reduce((C, f) => C || f(el), null);
   }
 
-  // each step: [the numbers, how long, how it eases, a sound as it starts]. In calm mode (still) nothing goes to and fro.
+  // each step: [the numbers, how long, how it eases, a sound as it starts]. With the device's reduce motion on (still) nothing goes to and fro.
   const again = (still, n, list) => (still ? list.slice(0, 1) : Array.from({ length: n }, () => list).flat());
   const MOVES = {
     nod: (still) => again(still, 2, [[{ nod: 1 }, 260], [{ nod: 0 }, 260]]),
@@ -457,5 +457,5 @@
     hits: Object.assign(pairs(238.8, { arm: [[56, 122], [78, 146], [56, 176], [34, 204], [22, 200], [30, 178], [50, 150]], hand: { c: [21, 214], r: 21 }, leg: [[74, 240], [106, 240], [104, 346], [82, 346], [76, 290]], foot: { c: [93, 364], r: 19 } }),
       { head: one([[120, 0], [152, 14], [160, 50], [146, 82], [120, 93], [94, 82], [80, 50], [88, 14]]), tummy: one([[80, 150], [160, 150], [160, 206], [80, 206]]) }),
     anchors: { head: [120, 20], arm: [40, 180], hand: [21, 212], leg: [90, 290], foot: [93, 364], tummy: [120, 180] } });
-  root.BodyPerson = { svg, of, places, order, more, numbers, calm, MOVES, PULLS, THINGS, back, ARTS: { me: 'body', side: 'side', kid: 'child', babe: 'baby', elder: 'older' } };
+  root.BodyPerson = { svg, of, places, order, more, numbers, lessMotion, MOVES, PULLS, THINGS, back, ARTS: { me: 'body', side: 'side', kid: 'child', babe: 'baby', elder: 'older' } };
 })(window);

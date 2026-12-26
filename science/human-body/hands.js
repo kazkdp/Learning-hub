@@ -12,7 +12,7 @@
    arrow keys move it a little at a time. The paper hand goes along the way once, and again after ten quiet seconds. */
 (function (root) {
   'use strict';
-  const calm = () => document.documentElement.dataset.calm === '1' || document.body.dataset.calm === 'true' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lessMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const swing = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
   const mark = { turn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13a7 7 0 1 1 3 5M5 13l-3-3M5 13l4-2"/></svg>' };
@@ -29,10 +29,10 @@
   function showWay(H, at, ms) {
     const h = H.el('div', 'th-hand'); let gone = false;
     h.innerHTML = '<img src="../kit/art/turn/hand.webp" alt="">'; h.setAttribute('aria-hidden', 'true');
-    const all = calm() ? 1200 : ms || 1700;
+    const all = lessMotion() ? 1200 : ms || 1700;
     frames(H, (t) => {
       if (gone || t > all + 700) { h.remove(); return false; }
-      const p = at(calm() ? (t < 600 ? 0 : 1) : swing(clamp((t - 350) / all, 0, 1)));
+      const p = at(lessMotion() ? (t < 600 ? 0 : 1) : swing(clamp((t - 350) / all, 0, 1)));
       h.classList.toggle('from-side', p[1] > H.H - 190);   // near the bottom of the page it comes from the side, so it is all there
       h.style.left = p[0] + 'px'; h.style.top = p[1] + 'px';
       h.style.opacity = Math.min(1, t / 250, (all + 700 - t) / 300);
@@ -76,7 +76,7 @@
       function finish(ok) { ev.abort(); clearInterval(chk); idle.stop(); if (hide) hide(); b.remove(); line.remove(); res(ok); }
       async function byItself() {   // a tap or Enter: it goes all the way, slowly enough to see
         if (busy) return; busy = true; if (hide) hide();
-        const v0 = v, v1 = there() ? v : end(1.35), ms = calm() ? 250 : 1100;
+        const v0 = v, v1 = there() ? v : end(1.35), ms = lessMotion() ? 250 : 1100;
         if (!await frames(H, (t) => { put(v0 + (v1 - v0) * swing(Math.min(1, t / ms))); return t < ms; })) return finish(false);
         finish(true);
       }
@@ -142,7 +142,7 @@
       function finish(ok) { ev.abort(); clearInterval(chk); idle.stop(); if (hide) hide(); b.remove(); res(ok); }
       async function byItself() {
         if (busy) return; busy = true; if (hide) hide();
-        const p0 = at, ms = calm() ? 500 : 2400;
+        const p0 = at, ms = lessMotion() ? 500 : 2400;
         if (!await frames(H, (t) => { const k = t / ms; go(k < 0.15 ? [p0[0] + (zig[0][0] - p0[0]) * k / 0.15, p0[1] + (zig[0][1] - p0[1]) * k / 0.15] : along(Math.min(1, (k - 0.15) / 0.85))); return t < ms; })) return finish(false);
         finish(true);
       }

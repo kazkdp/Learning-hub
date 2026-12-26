@@ -206,7 +206,7 @@ function Reception({
         program.save({
           plots: [...new Set([...(program.program().plots || []), stageId(n)])]
         });
-        if (page?.gift) {
+        if (!paperLesson(n) && page?.gift) {
           board.lesson = page;
           await new Promise(done => board.question({
             ...page.gift,
@@ -221,7 +221,7 @@ function Reception({
       if (here === "habitats" && stageId(n) === "people-help") await Keepsakes.evening(board,program.program());
       else if (plants && stageId(n) === "seeds-travel") await Keepsakes.breeze(board,program.program());
       else if (plants && n === 8) await Keepsakes.finish(board,program.program(),8);
-      else if (!plants && !animals && n === 6) await Keepsakes.finish(board,program.program(),6);
+      else if (here === 'habitats' && n === 6) await Keepsakes.finish(board,program.program(),6);
       return end(n === chapters[here].STAGES.length, n);
     }
     if (state.turns >= Math.min(9,ladder.RULES.sitting) && !first) return end(false);
@@ -487,7 +487,7 @@ function Reception({
     Kit.setting('voice', !voiceOn());
     soundLabels();
   };
-  $('hear').onclick = () => speak($('line').textContent);
+  $('hear').onclick = () => scene.hear() || speak($('line').textContent);
   $('gpBtn').onclick = panel;
   $('go').onclick = () => move(+$('jump').value);
   $('show').onclick = () => {

@@ -63,7 +63,7 @@
     function flow() {
       t = requestAnimationFrame(function step(now) {
         t = 0; if (!g.isConnected || !(K && K.a.tap > 0.03)) return;
-        if (!BodyPerson.calm()) { const v = -(now * 0.32 % 1320); e.run.setAttribute('stroke-dashoffset', v); e.fan.lastChild.setAttribute('stroke-dashoffset', v); }
+        if (!BodyPerson.lessMotion()) { const v = -(now * 0.32 % 1320); e.run.setAttribute('stroke-dashoffset', v); e.fan.lastChild.setAttribute('stroke-dashoffset', v); }
         t = requestAnimationFrame(step);
       });
     }

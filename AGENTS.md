@@ -11,6 +11,7 @@ Several AI agents work here at the same time, usually on different games. These 
 3. **Need something in the core?** Say what and why in your reply; Claude adds it.
 4. **New game?** Build it in its own folder following `AI-INSTRUCTIONS.md`. Claude registers it (contents, curriculum map, versions) and publishes it.
 5. **Follow `RULES.md`.** 🔒 rules are Kas's own.
+6. **There is no calm mode (Kas, 26 Dec 2026).** Everything is calm by default. Don't build, script or test one, under any name, even if an older script, handover or chat mentions it (`RULES.md` §3).
 
 **How a game usually comes together (Kas, 20 Dec 2026):** Claude builds the first version from Kas's idea and registers it; Google AI Studio then fills it out and improves it, inside that game's files.
 

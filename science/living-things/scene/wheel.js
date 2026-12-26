@@ -81,7 +81,7 @@ LivingScene.spin = async function(api,wheel,line,goal,result,onRound) {
       const a = wheel.angle;
       await w.tween(.34+Math.abs(target-a)*.36,k=>{
         if (mine===glide) advance(w.mix(a,target,k));
-      },w.calm ? undefined : w.pop);
+      },w.still ? undefined : w.pop);
       if (mine!==glide) return;
       plate.dataset.settled = plate.dataset.top;
       if (!goal) {

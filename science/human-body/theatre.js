@@ -34,8 +34,7 @@
   let root = null, stage = null, ink = null, K = 1, run = 0, opts = {};
   let body = null, close = null, props = [], labels = [], sayEl = null;
 
-  const calm = () => document.body.dataset.calm === 'true' || document.documentElement.dataset.calm === '1' ||
-    (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const still = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const lerp = (a, b, t) => a + (b - a) * t;
   const ease = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
@@ -45,7 +44,7 @@
   /* ---------- time: everything waits on the scene's own run, so Stop ends it at once ---------- */
   function tween(ms, fn, ez) {
     const my = run; ez = ez || ease;
-    if (calm()) ms = Math.min(ms, 90);
+    if (still()) ms = Math.min(ms, 90);
     return new Promise((res) => {
       const t0 = performance.now();
       const step = (now) => {
@@ -547,7 +546,7 @@
     L.names = (on) => host.firstChild.classList.toggle('with-names', on);
     L.go = (id, ms) => new Promise((res) => {
       const a = x, z = ids.indexOf(id), t0 = performance.now();
-      if (calm()) ms = Math.min(ms, 90);
+      if (still()) ms = Math.min(ms, 90);
       const step = (t) => { if (!host.isConnected) { res(false); return; } const q = Math.min(1, (t - t0) / ms); set(a + (z - a) * ease(Math.max(0, q))); if (q < 1) requestAnimationFrame(step); else res(true); };
       requestAnimationFrame(step);
     });

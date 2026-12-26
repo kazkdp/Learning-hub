@@ -2,7 +2,7 @@
    show + − × ÷ and squares; everything else is a real thing cut out of paper:
      door · bus · card (longer numbers)   bars (tenths)   receipt (prices, the shop, change)   penny (rounding)
      pizzas · eggs · cars (what is left over)   line (below zero)   expr (which part first)   twin (two calculators)   percent
-   const scene = Scenes.create(element, { calm: () => bool, pads: (el, options) => a calculator });
+   const scene = Scenes.create(element, { still: () => bool, pads: (el, options) => a calculator });
      scene.set({ type, … })   draw it          scene.typing(view)   after every key: the picture follows what he types
      scene.equals(ev)         after =          scene.answered(phase) a card or a number was right.   Both return a promise.
    Every picture is drawn on the same 640 × 380 sheet, made to fit the window; each piece is its own cut-out, so it can move. */

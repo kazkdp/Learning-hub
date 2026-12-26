@@ -56,7 +56,7 @@
       p.className='local-fall';
       p.style.left=(i*23%87+5)+'%';
       p.style.top=(i*13%75+4)+'%';
-      if (!Paper.calm()) p.animate([{transform:'translateY(-150%)'},{transform:snow?'translate(180%,390%)':'translateY(390%)',opacity:0}],
+      if (!Paper.still()) p.animate([{transform:'translateY(-150%)'},{transform:snow?'translate(180%,390%)':'translateY(390%)',opacity:0}],
         {duration:snow?2630:1400,delay:i*90,fill:'both'});
     }
   }

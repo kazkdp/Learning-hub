@@ -33,7 +33,7 @@
   function keyOf(raw) { return String(raw || '').toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ''); }
   function url(path) { return base + String(path || '').replace(/^\/+/, ''); }
   function still() {
-    return document.documentElement.getAttribute('data-calm') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   function today() {
     var d = new Date();

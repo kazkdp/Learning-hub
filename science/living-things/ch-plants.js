@@ -2,22 +2,31 @@
 const Plants = (() => {
   'use strict';
   const STAGES = [{
-    id: 'wild-flowers', band: 'y1', ref: '7', name: 'Wild flowers nearby',
-    line: 'Pull the Sun up', skill: 'Naming wild flowers',
+    id: 'wild-flowers', band: 'y1', ref: '7', name: 'My flower book',
+    line: 'Press wild flowers for your own book.', skill: 'Naming wild flowers',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Meet the daisy and the dandelion' },
-      { note: 'Dandelion seeds and leaves' },
-      { note: 'Meet the buttercup' }
+      { note: 'Find a daisy, a dandelion and a buttercup' },
+      { note: 'Tell them apart by their petals' },
+      { note: 'Find them by a wall, from the side or closed' }
     ]
   }, {
-    id: 'garden-flowers', band: 'y1', ref: '8', name: 'Flowers people grow',
-    line: 'Open the greenhouse', skill: 'Garden flowers',
+    id: 'garden-flowers', band: 'y1', ref: '8', name: 'A bunch of flowers',
+    line: 'Make a bunch in the flower shop.', skill: 'Garden flowers',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Meet lavender and plant it' },
-      { note: 'Meet the rose' },
-      { note: 'What people plant and what grows by itself' }
+      { note: 'Find a tulip, a daffodil and a rose' },
+      { note: 'Make a bunch, and tell flowers of one colour apart' },
+      { note: 'Find the same flowers in new colours' }
+    ]
+  }, {
+    id: 'plant-tree', band: 'y1', ref: '11', name: 'Hide and seek in a tree',
+    line: 'Find the squirrel in the tree.', skill: 'Parts of a tree',
+    branch: 'aet-flex', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'Find the trunk, a branch, the leaves and the roots' },
+      { note: 'Say how a trunk is different from a thin stem, and build a tree' },
+      { note: 'Find the same parts on a birch' }
     ]
   }, {
     id: 'tree-names', band: 'y1', ref: '9', name: 'Names of trees',
@@ -36,15 +45,6 @@ const Plants = (() => {
       { note: 'Roots and stem of a sunflower' },
       { note: 'Dandelion root and bean stem' },
       { note: 'Meet the poppy' }
-    ]
-  }, {
-    id: 'plant-tree', band: 'y1', ref: '11', name: 'Flowers, leaves and trunks',
-    line: 'Climb a tree with the snail', skill: 'Comparing plants',
-    branch: 'aet-flex', noJump: true, gateNeed: 9,
-    steps: [
-      { note: 'Trunk and branches' },
-      { note: 'Tree roots and blossom' },
-      { note: 'Compare a stem and a trunk' }
     ]
   }, {
     id: 'food-parts', band: 'y1', ref: '11b', name: 'Fruit, seeds and parts we eat',

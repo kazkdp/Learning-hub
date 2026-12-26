@@ -7,7 +7,7 @@ The one rulebook for how every page on the hub looks, teaches, helps, rewards an
 - Where this file and the code disagree, the code is wrong or this file is out of date: fix one of them in the same commit.
 - The research behind these rules is in Kas's project notes (`claude/research.md`). Don't research autism, SEND or learning design again unless it isn't covered there.
 
-Last updated: 21 Dec 2026.
+Last updated: 26 Dec 2026.
 
 ## 1. Who it's for
 
@@ -32,7 +32,7 @@ A child who has played one game already knows how every other game starts, shows
 4. **The same feedback.** Right first time: the hub's star or charge flies and chimes (no fanfare of the game's own when the hub plays one). Wrong: a soft sound, a small wobble, and the wrong choice greys out. New and redesigned apps say how it went on the strip along the bottom, yellow or green (🔒 Kas, 23 Dec 2026; `PAPER-LOOK.md` section 7). No buzzer, no "Wrong!", no red crosses.
 5. **The same help** (§6).
 6. **The same grown-ups button 👪** in a corner away from the play area. It opens only with a press-and-hold of about a second (`data-grownups`), so a child can't change his stage with one tap (22 Nov 2026: that is how Addition's stage 5 was reached). Contents in §10.
-7. **The same voice and sound.** One warm en-GB voice (pre-recorded clips, with the browser's en-GB voice as fallback), played through `Kit.speak()` so the Sensory Profile's voice speed applies. Soft sounds; the bar's 🔔 Sound button switches sounds (and voice, where the game has one) on or off through the shared `sounds` / `readAloud` settings; "reduce motion" is respected.
+7. **The same voice and sound.** One warm en-GB voice (pre-recorded clips, with the browser's en-GB voice as fallback), played through `Kit.speak()` so the Sensory Profile's voice speed applies. Soft sounds; the bar's 🔔 Sound button switches sounds (and voice, where the game has one) on or off through the shared `sounds` / `readAloud` settings; the device's own "reduce motion" setting is respected (§3).
    - 🔒 **Ollie has his own voice in every app** (Kas, 22 Dec 2026): one male Google Chirp 3 HD voice (`en-GB-Chirp3-HD-Iapetus`) says everything in an app; the Library books keep their own reader. 🔒 A line without a recording never stops an app going live: the browser's voice says it, and it is noted in `VOICE-TO-RECORD.md`. The guide is `VOICE.md`.
 8. 🔒 **The same characters** (Kas, 28 Nov 2026: one Ollie). Ollie the owl is the guide in every game: he does the demos, introduces new kinds and celebrates at the end. There is one Ollie, drawn once in `kit/ollie.js`; never draw a new one. Leo, Maya, Milo the cat and Rex the dog are the cast for scenes, drawn once in `kit/art/`. 🔒 The cast is for reading and helping around (stories, sentences, scenes); they are never the subject of what is taught (Kas, 21 Dec 2026). An app about a real thing, such as the human body, draws its own proper, accurate pictures (science-book style) in its own folder.
 9. **The same saving.** Only through `Stars.*` and the ladder (§11).
@@ -44,6 +44,7 @@ A child who has played one game already knows how every other game starts, shows
 
 - 🔒 Premium but calm: plain backgrounds, few colours, not much happening at once, and the objects themselves drawn really well. Too bright or busy distracts.
 - 🔒 Only one thing on screen telling the child what to do, placed where they are looking.
+- 🔒 **There is no calm mode** (Kas, 26 Dec 2026). Everything is calm by default, for every child, so each app has one version only. Never add a calm, extra-calm, quiet or "less motion" mode, switch, setting, script or test, under any name. If something is too busy, make it calmer for everyone. The one thing left is the device's own "reduce motion" setting (`Paper.still()`): the piece just appears in its place. Don't write, draw or test a second version for it. `tools/check-docs.mjs` fails if a calm mode comes back.
 - One thing moving at a time. Movement slow and smooth enough to follow; nothing whizzing or flashing.
 - Big targets: at least 48px; keypads and main buttons 52px or more. Works with touch, mouse and keyboard.
 - Chromebook first (1366×650), and it must also work on tablets, upright and sideways. Laptop and tablet fit without scrolling; buttons are never out of reach.
@@ -219,7 +220,7 @@ Every live page is registered in `kit/curriculum.js` (rules for that in `CURRICU
 - **Progress:** every started game by subject (tap one for its full report: stages, week by week, what comes after), Started vs Now, and the UK curriculum rail to Year 6.
 - **School report:** the only page that prints: summary, strong and focus areas, Started vs Now, the full UK rail to Year 9 with codes, and the autism (AET) profile. The child's name is typed for printing only, never stored.
 - **Show or hide games:** Automatic, Always show, Retired or Locked for each game (§9).
-- **Comfort settings** (Sensory Profile): voice speed (0.85× or 1×), sitting length (5, 8 or 10), extra-calm visuals (no flying stars or animations), spacious text, reading ruler. Supports are reported as access supports, never as a lower level.
+- **Comfort settings** (Sensory Profile): voice speed (0.85× or 1×), sitting length (5, 8 or 10), spacious text, reading ruler. Supports are reported as access supports, never as a lower level.
 - **Backup & devices:** backups, Sync Codes to move progress between devices, 🧪 Testing on this device (3 hours where nothing is saved; the bar says "Testing"), and removing a sitting that slipped through.
 
 ## 11. Saving, privacy and later accounts
@@ -241,7 +242,7 @@ Every live page is registered in `kit/curriculum.js` (rules for that in `CURRICU
 - [ ] Every new kind has its card and a demo that plays by itself; the harder kinds come near the end.
 - [ ] Wrong answers: no buzzer, greyed out, help steps up, the answer is never the first help; tap guard on.
 - [ ] The frame (§2): same words, 👪 panel, end card, `Stars.done()`.
-- [ ] Calm: one thing moving, one instruction, no scores on the child's screen.
+- [ ] Calm by default, with no calm mode (§3): one thing moving, one instruction, no scores on the child's screen.
 - [ ] Screen sizes, clicking only what can be seen: 1366×650, 1024×768, 1920×1080, 768×1024. Phone sizes (390×844, 844×390) only for the hub and section pages, `parent-report.html`, `my-stars.html`, the Library and Story Time, not for games. No console errors.
 - [ ] Works in practice mode, and works when stars.js can't load.
 - [ ] No links off the site; facts checked.

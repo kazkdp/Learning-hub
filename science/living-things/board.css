@@ -22,7 +22,6 @@
 #room[data-screen="board"] #actions.is-off {background:none;box-shadow:none}
 #actions.is-off img {height:min(62cqh,44cqw);rotate:-72deg;filter:drop-shadow(3px 6px 4px #50230944);animation:pointThere 2.6s ease-in-out infinite}
 @keyframes pointThere {50% {translate:-16px 0}}
-body[data-calm="true"] #actions.is-off img {animation:none}
 @media (prefers-reduced-motion:reduce) {#actions.is-off img {animation:none}}
 .thing {display:grid;place-items:center;padding:4px;border:0;border-radius:14px;background:none;touch-action:none;cursor:grab;min-width:64px;min-height:64px;transition:translate .15s}
 .thing > img {width:min(44cqw,74cqh);height:min(44cqw,74cqh);object-fit:contain;filter:drop-shadow(3px 7px 4px #50230955);pointer-events:none}

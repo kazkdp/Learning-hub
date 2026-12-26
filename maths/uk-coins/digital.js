@@ -112,7 +112,7 @@
       return null;
     }
     // coins (or a coin) fly from one place to another
-    const fly = (from, to, n) => Promise.all(Array(n).fill(0).map((_, i) => new Promise((r) => setTimeout(() => glide(from[i] || from[0], to, 640).then(r), G.calm() ? 0 : i * 170))));
+    const fly = (from, to, n) => Promise.all(Array(n).fill(0).map((_, i) => new Promise((r) => setTimeout(() => glide(from[i] || from[0], to, 640).then(r), G.still() ? 0 : i * 170))));
     function pay(it, then) {
       const t = S.token, mine = [...scene.querySelectorAll(`[data-jar="${it.answer}"] .blocks > span .coin`)].reverse(), shop = scene.querySelector('[data-jar="shop"] .glass') || tray.querySelector('.reader,.bigpay');
       return fly(mine, shop, it.price / 100).then(() => { if (t === S.token) then(); });
@@ -173,7 +173,7 @@
     const glowKey = (it) => { const e = document.querySelector(solve(it)[0].sel); if (e) e.classList.add('is-glow'); };
     function react(it) {
       if (it.kind === 'pin') { scene.querySelector('.pscr').innerHTML = G.APPROVED; clink(900); return true; }
-      if (it.kind === 'inout') { const t = S.token; clink(it.answer ? 1700 : 900); again(it); setTimeout(() => { if (t === S.token && scene.querySelector('.jnum')) scene.querySelector('.jnum').classList.add('is-look'); }, G.calm() ? 0 : 200); }
+      if (it.kind === 'inout') { const t = S.token; clink(it.answer ? 1700 : 900); again(it); setTimeout(() => { if (t === S.token && scene.querySelector('.jnum')) scene.querySelector('.jnum').classList.add('is-look'); }, G.still() ? 0 : 200); }
       if (it.kind === 'save') { again(it); scene.querySelector('.mjar').outerHTML = jar({ from: it.price, spent: it.price, see: 0, name: 'My bank', cls: 'one' }); scene.querySelector('.buy').classList.add('is-mine'); clink(1900); if (!S.demo && !S.copy) S.bought.push({ id: it.item, price: it.price }); fit(); return true; }
       if (it.why && $('aid')) { $('aid').innerHTML = `<p class="note-line">${it.why}</p>`; fit(); }
       return true;

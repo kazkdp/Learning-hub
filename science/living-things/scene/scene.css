@@ -45,7 +45,7 @@
 .scene-thing.is-tag::before,.label-slot.filled::before {content:"";position:absolute;width:9px;height:9px;top:5px;left:47%;border-radius:50%;background:#886f50}
 .label-slot,.seed-spot {position:absolute;translate:-50% -50%;padding:0}
 .label-slot {background:#fff8e94d;border:3px dashed #fff9e6}
-.label-slot.filled {border:0}
+.label-slot.filled {border:0;min-width:max-content;padding:0 11px}
 .seed-spot {background:none;border:0;width:66px;height:92px}
 .scene-used {filter:grayscale(1);opacity:.46;cursor:default}
 .scene-thing.chosen {outline:5px solid #43895e;outline-offset:3px}
@@ -108,3 +108,18 @@
 .paper-scene .joint.view-arrow {background:#ffedbb;color:#356753;font-size:38px;font-weight:700;line-height:40px;box-shadow:0 4px #c69d5d,2px 6px 9px #583e2140}
 .joint.field-spot.window-place {border:3px dashed #fff7db;border-radius:14px}
 .scene-thing>img.field-print {width:88%;height:88%;object-fit:contain}
+.read-word {display:table;margin:.3em auto 0;padding:.06em .45em;border-radius:9px;font-size:1.22em;background:#ffe39c;color:#2b3b30}
+.flower-guide {position:absolute;bottom:2%;left:50%;translate:-50% 0;display:flex;justify-content:center;align-items:center;width:65%;height:23%;border:0;padding:0;background:none;perspective:600px}
+.flower-guide span {display:grid;place-items:center;width:33%;height:100%;background:url(../art/scene/book.svg) center/100% 100%;font-size:clamp(16px,3cqw,22px);font-weight:700;color:#463422;padding:1% 0}
+.flower-guide img {height:12cqh;max-width:80%;object-fit:contain}
+.flower-guide:not(.open) {width:20%;height:17%;cursor:pointer}
+.flower-guide:not(.open) span {display:none}
+.flower-guide:not(.open)::before {content:"";width:100%;height:100%;background:#40765e url(../art/plants/daisyHead.webp) center/auto 70% no-repeat;border-left:7px solid #2c5548;border-radius:7px;box-shadow:0 4px #fff8d8,0 7px #2c5548}
+.flower-guide .field-cue.flip-tag {left:110%;top:24%}
+.flower-guide.open .field-cue {display:none}
+.flower-guide.open span {transform-origin:left;animation:open-page .45s ease-out}
+@keyframes open-page {from{transform:rotateY(-86deg)}}
+@media(prefers-reduced-motion:reduce){.flower-guide.open span{animation:none}}
+.joint.flower-goal {border:3px dashed #fff5cd;border-radius:38% 38% 46% 46%;touch-action:none}
+.paper-scene .joint.bloom {border-radius:48%}
+.paper-scene .joint.bloom.scene-picked {outline:3px solid #fff1a9;outline-offset:2px}

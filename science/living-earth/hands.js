@@ -58,7 +58,7 @@ const Hands = (() => {
     idle(t);
   }
   function wander() {
-    if (Paper.calm()) return;
+    if (Paper.still()) return;
     const cloud=M.pieces.cloud,start=cloud.x,y=cloud.y;
     const [x,,w]=Earth.views[M.place];
     let phase=0,time=0;
@@ -148,7 +148,7 @@ const Hands = (() => {
     const target=M.destination('rain',{place:'world'});
     Object.assign(target.style,Earth.position([335,400,20,20]));
     await s.go(target,{ms:1650,low:.5,move(x,y){
-      if (!Paper.calm()) M.move(M.pieces.cloud,...M.local(x,y),120);
+      if (!Paper.still()) M.move(M.pieces.cloud,...M.local(x,y),120);
     }});
     target.remove();
     s.hold(false);
@@ -297,7 +297,7 @@ const Hands = (() => {
   async function finishPath(t,manual) {
     const p=t.path;
     if (manual && !t.grabbed) grab(t);
-    if (Paper.calm()) M.soften();
+    if (Paper.still()) M.soften();
     if (p.rub) p.auto=true;
     if (p.swipe && manual) noise(420,2,.1);
     const steps=p.steps||1;

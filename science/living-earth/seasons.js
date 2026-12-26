@@ -8,7 +8,7 @@ const Seasons = (() => {
   const colours={}, variants={}, stars=[];
   let noLine=false, names=[], tagKey, night, holder;
   function animate(el,frames,duration,delay=0) {
-    if (!el || Paper.calm()) return Promise.resolve();
+    if (!el || Paper.still()) return Promise.resolve();
     return el.animate(frames,{duration,delay,easing:'ease-in-out',fill:'backwards'}).finished.catch(()=>{});
   }
   function mount(layer,piece) {
@@ -219,7 +219,7 @@ const Seasons = (() => {
   }
   function clearTags() { tagKey=null; names=[]; $('paper-tags')?.replaceChildren(); }
   async function unfold(next) {
-    if (Paper.calm()) return;
+    if (Paper.still()) return;
     next.style.visibility = 'hidden';
     const pieces = [];
     // Let the blossom extend beyond the tips of the bare branches.
@@ -269,7 +269,7 @@ const Seasons = (() => {
     before.remove();
   }
   function leaves(n,orange=false,petals=false,fly=false) {
-    if (Paper.calm()) return;
+    if (Paper.still()) return;
     const parent=fly&&!petals?Motion.out:$('desk').classList.contains('dressing')?$('desk'):$('paper');
     Motion.fit();
     for (let i=0;i<n;i++) {

@@ -51,7 +51,7 @@ const Blocks=(()=>{
     desk.querySelectorAll('.quake-wave').forEach(el=>el.remove());
   }
   async function shake(){
-    if(Paper.calm())return waves();
+    if(Paper.still())return waves();
     await tween(one('.rock-block'),[0,2,-2,2,-1,1,0].map(x=>({transform:'translateX('+x+'px)'})),900);
   }
   async function move(t=1,slip=false,from=0,left=false,ms=1450){
@@ -76,11 +76,11 @@ const Blocks=(()=>{
       trace(start,dx,dy){
         const value=start.from+(left?-1:1)*(slip?dy/235:-dx/285);
         this.pulling=!slip&&value<0;
-        if(this.pulling&&!Paper.calm())paint(Math.max(-1,value));
+        if(this.pulling&&!Paper.still())paint(Math.max(-1,value));
         return value;
       },
       paint(t){
-        if(Paper.calm()||this.pulling)return;
+        if(Paper.still()||this.pulling)return;
         paint(slip?t*.96:t);
         handles.forEach((g,i)=>{
           if(slip)g.style.transform='translateY('+(i?1:-1)*t*70+'%)';
@@ -89,7 +89,7 @@ const Blocks=(()=>{
       },
       end:async()=>{
         handles.forEach(g=>g.remove());
-        if(Paper.calm())await move(1,slip,0,left);
+        if(Paper.still())await move(1,slip,0,left);
         else if(slip){paint(1);await shake();}
       }};
   }
@@ -114,7 +114,7 @@ const Blocks=(()=>{
         if(start==null)return;
         delta=(q.left?1:-1)*(e.clientX-start)/(desk.clientWidth*.26);
         amount=Math.max(-1,Math.min(1,previous+delta));
-        if(!Paper.calm()){
+        if(!Paper.still()){
           paint(amount);
           grip.style.transform='translateX('+(q.left?1:-1)*amount*89+'%)';
         }

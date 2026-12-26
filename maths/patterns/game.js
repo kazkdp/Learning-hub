@@ -26,12 +26,12 @@
 
   /* ---------- settings ---------- */
   const savedSet = Kit.setting('patterns') || {};
-  const SET = { watch: savedSet.watch !== false, calm: !!savedSet.calm, themes: savedSet.themes && typeof savedSet.themes === 'object' ? savedSet.themes : {} };
+  const SET = { watch: savedSet.watch !== false, themes: savedSet.themes && typeof savedSet.themes === 'object' ? savedSet.themes : {} };
   const saveSet = () => Kit.setting('patterns', SET);
   const themesOn = () => PW.ALL_THEMES.filter(t => SET.themes[t] !== false);
   PW.setThemes(themesOn());
   const autoRead = () => Kit.setting('readAloud') === true;
-  const motionOK = () => !SET.calm && document.documentElement.dataset.calm !== '1' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const motionOK = () => !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---------- sounds: soft tones, notes from one friendly scale ---------- */
   let actx = null;
@@ -53,7 +53,7 @@
     if (kind === 'tick') tone(660, 0, 0.09, 0.05);
     else if (kind === 'soft') tone(233, 0, 0.25, 0.06, 'triangle');
     else if (kind === 'right') { tone(783.99, 0, 0.35, 0.09); tone(1046.5, 0.12, 0.5, 0.08); }
-    else if (kind === 'note') { if (!SET.calm) tone(NOTES[(i || 0) % NOTES.length], 0, 0.45, 0.06); }
+    else if (kind === 'note') tone(NOTES[(i || 0) % NOTES.length], 0, 0.45, 0.06);
     else if (kind === 'level') [523.25, 659.25, 783.99, 1046.5].forEach((f, k) => tone(f, k * 0.14, 0.55, 0.08));
   }
   function speak(text) {
@@ -780,7 +780,7 @@
       `<p class="g-label">Move to a stage:</p><div class="g-stages">${lp.stages.map(st => `<button type="button" class="tool${st.current ? ' is-current' : ''}" data-g="stage" data-n="${st.n}"${st.current ? ' aria-current="true"' : ''}>${st.n}. ${esc(st.name)}</button>`).join('')}</div>` +
       `<div class="g-row"><button type="button" class="tool" data-g="easier">− Easier step</button><button type="button" class="tool" data-g="harder">Harder step +</button><button type="button" class="tool" data-g="show">👀 Show how to play</button></div></section>` +
       `<section><h3>Settings</h3>${tog('watch', 'Ollie shows each new kind of puzzle first (“Watch me”)', SET.watch)}${tog('read', 'Read questions out loud (all games)', autoRead())}` +
-      `${tog('sounds', 'Sounds and chimes', Kit.soundsOn())}${tog('calm', 'Calm mode: less movement, no chimes', SET.calm)}</section>` +
+      `${tog('sounds', 'Sounds and chimes', Kit.soundsOn())}</section>` +
       `<section><h3>Pieces he likes</h3><p>Repeating patterns use only the pieces switched on. Keep at least two on.</p><div class="g-themes">${themes}</div></section>` +
       `<section><h3>Right first time</h3>${rows ? `<table class="g-table"><tbody>${rows}</tbody></table>` : '<p>Nothing yet.</p>'}` +
       `${recent ? `<p class="g-label">Recent puzzles:</p><ul class="g-recent">${recent}</ul>` : ''}</section>` +
@@ -824,7 +824,6 @@
     const t = ev.target, k = t.dataset.set;
     if (!k) return;
     if (k === 'watch') { SET.watch = t.checked; saveSet(); }
-    if (k === 'calm') { SET.calm = t.checked; saveSet(); document.body.classList.toggle('calm', SET.calm); }
     if (k === 'read') Kit.setting('readAloud', t.checked);
     if (k === 'sounds') { Kit.setting('sounds', t.checked); drawTop(); }
   }
@@ -845,7 +844,6 @@
   /* ---------- start ---------- */
   function init() {
     document.body.insertAdjacentHTML('afterbegin', A.defs());
-    document.body.classList.toggle('calm', SET.calm);
     $('#say-btn').innerHTML = A.icon('speak', 22);
     $('#hint-btn').innerHTML = `${A.icon('bulb', 22)}Hint`;
     if (Kit.loadVoicePack) Kit.loadVoicePack(Kit.url('maths/patterns/audio'));

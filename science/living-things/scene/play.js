@@ -81,7 +81,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
     stir(); prompted?.();
     if (++level === 1) {
       S.nudge = 1; say(hint);
-      if (!w.calm) from?.animate([{translate:'0 0'}, {translate:'0 -9px'}, {translate:'0 0'}], 750);
+      if (!w.still) from?.animate([{translate:'0 0'}, {translate:'0 -9px'}, {translate:'0 0'}], 750);
     } else if (level === 2) {
       from?.classList.add('scene-glow'); to?.classList.add('scene-glow');
     } else if (from && perform) {
@@ -177,7 +177,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
   frame.threads = function(ctx) {
     if (S.threads <= 0) return;
     for (const n in SLOTS) {
-      const s = SLOTS[n], t = part(S.threads, 0, 1), x = mix(s.px, slotX(s) - Math.sign(s.x) * tagSize().w / 2 / cam.s, t), y = mix(s.py, s.y, t);
+      const s = SLOTS[n], t = part(S.threads, 0, 1), side = Math.abs(slotX(s) - s.px) < 9 ? 0 : Math.sign(s.x), x = mix(s.px, slotX(s) - side * tagSize().w / 2 / cam.s, t), y = mix(s.py, s.y, t);
       for (const [c, w, d] of [['rgba(40,30,8,.32)', 4, 3], ['#fff8e4', 3, 0]]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(s.px, s.py + d); ctx.quadraticCurveTo((s.px + x) / 2, (s.py + y) / 2 + 12 + d, x, y + d); ctx.stroke(); }
       ctx.fillStyle = '#d9822b'; ctx.beginPath(); ctx.arc(s.px, s.py, 6.5, 0, TAU); ctx.fill(); ctx.strokeStyle = '#fff8e4'; ctx.lineWidth = 2.5; ctx.stroke();
     }
@@ -255,9 +255,18 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
   const add = (host, name, tag = 'div') => {
     const el = document.createElement(tag); el.className = name; host.append(el); return el;
   };
-  let album, active = false;
+  let album, active = false, reading;
+  function stopReading() {
+    clearTimeout(reading?.timer);
+    reading = null;
+  }
+  function hear() {
+    if (!reading) return false;
+    clearTimeout(reading.timer);
+    c.stir(); say(reading.word); return true;
+  }
   function reset() {
-    c.clear(); strip.clear(); Kit.stopSpeaking();
+    stopReading(); c.clear(); strip.clear(); Kit.stopSpeaking();
     album?.remove(); album = null;
     pic.querySelectorAll(':scope > :not(canvas,.sun-spot)').forEach(el => el.remove());
     room.classList.remove('is-ollie');
@@ -268,7 +277,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     front?.remove();
     const print = front = add(host, 'scene-cover', 'canvas');
     await w.ready();
-    if (lesson.outside) await w.outdoors();
+    if (lesson.outside) await w.outdoors(lesson.outside);
     if (print !== front) return;
     const scale = Math.min(2, devicePixelRatio || 1);
     print.width = host.clientWidth * scale; print.height = host.clientHeight * scale;
@@ -284,7 +293,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     reset(); active = true;
     room.dataset.screen = 'board'; room.classList.add('in-scene');
     stage.append(pic); write('');
-    if (outside) await w.outdoors().then(live(w.run));
+    if (outside) await w.outdoors(outside).then(live(w.run));
     await w.start();
     S.species = species;
   }
@@ -520,6 +529,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
       noteHelp,
       assist() { shown = true; q.progress = { ...q.progress, assisted:true }; noteHelp(); },
       wrong(t,el) {
+        if (reading) clearTimeout(reading.timer);
         q.misses = (q.misses || 0) + 1;
         guard.recordMiss(slot(t)); noteHelp();
         const clue = q.clue ? q.clue(t.name,el) : typeof q.tip === 'string' ? q.tip : q.tip[t.name];
@@ -528,7 +538,12 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     };
     helper(again ? () => { if (!recorded) { noteHelp(); again(); } } : null);
     write(q.ask); say(q.ask);
+    if (q.read) {
+      if (!q.card) add(document.getElementById('line'),'read-word','span').textContent=q.read;
+      reading={word:q.read,timer:setTimeout(hear,4000)};
+    }
     await q.play(api,q,result);
+    stopReading();
     quiet(); strip.clear(); helper(null);
     const clean = !shown && !q.misses, info = guard.finishItem(clean);
     if (free) return done();
@@ -579,7 +594,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     await new Promise(done => strip.put('clue',line.replaceAll('*',''),done)).then(live(w.run));
     strip.clear();
   }
-  const api = { next, cover, question, choose, w, c, pic, tray, add, camera, order, book, match, photoThing, photo, show, stop,
+  const api = { hear, next, cover, question, choose, w, c, pic, tray, add, camera, order, book, match, photoThing, photo, show, stop,
     get world() { return w; }, get ollie() { return ollie.on; },
     set speed(value) { ollie.speed = w.speed = value; } };
   return api;

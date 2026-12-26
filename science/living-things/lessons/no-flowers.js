@@ -32,8 +32,8 @@
         const el=b.world.get(id);delete el.dataset.sign;
         const front=id==='leaf';
         el.style.transform='none';
-        el.style.opacity=Paper.calm()?(front?1-t:t):Number(front?t<.5:t>=.5);
-        el.style.scale=Paper.calm()?'1':Math.max(.02,Math.abs(1-2*t))+' 1';
+        el.style.opacity=Paper.still()?(front?1-t:t):Number(front?t<.5:t>=.5);
+        el.style.scale=Paper.still()?'1':Math.max(.02,Math.abs(1-2*t))+' 1';
       }
     }});
   }
@@ -62,7 +62,7 @@
     for(const [from,to] of [[tip,middle],[middle,end]]){
       to.style.transformOrigin='bottom';
       await Promise.all([motion(from,[{opacity:1},{opacity:0}],875),
-        motion(to,[{opacity:0,scale:Paper.calm()?'1':'1 .6'},{opacity:1,scale:'1'}],875)]);
+        motion(to,[{opacity:0,scale:Paper.still()?'1':'1 .6'},{opacity:1,scale:'1'}],875)]);
       from.remove();to.style.opacity=1;
     }
   }
