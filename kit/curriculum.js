@@ -223,6 +223,7 @@
     'KS3-S-Muscle': { code: 'KS3-S-Muscle', framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: biomechanics, the function of muscles and examples of antagonistic muscles, and measuring the force muscles exert' },
     'DfE-Y2-S-Living': { code: 'DfE-Y2-S-Living', framework: 'DfE NC', band: 'y2', title: 'Living things and their habitats: explore and compare the differences between things that are living, dead, and things that have never been alive' },
     'DfE-Y2-S-Needs': { code: 'DfE-Y2-S-Needs', framework: 'DfE NC',  band: 'y2',     title: 'Animals including humans: find out about and describe the basic needs of animals, including humans, for survival (water, food and air)' },
+    'DfE-Y2-S-Healthy': { code: 'DfE-Y2-S-Healthy', framework: 'DfE NC', band: 'y2', title: 'Animals including humans: describe the importance for humans of exercise, eating the right amounts of different types of food, and hygiene' },
     'DfE-Y6-S-Circ': { code: 'DfE-Y6-S-Circ', framework: 'DfE NC',    band: 'y6',     title: 'Animals including humans: identify and name the main parts of the human circulatory system, and describe the functions of the heart, blood vessels and blood; describe how nutrients and water are transported within the body' },
     'KS3-S-Gas':    { code: 'KS3-S-Gas',    framework: 'DfE NC',      band: 'y7',     title: 'KS3 Biology: the structure and functions of the gas exchange system, the mechanism of breathing (a pressure model), and the impact of exercise and asthma' },
     'DfE-Y3-S-Light': { code: 'DfE-Y3-S-Light', framework: 'DfE NC', band: 'y3',     title: 'Light: recognise that they need light in order to see things' },
@@ -349,7 +350,7 @@
         { activity: 'science/human-body/senses.html', title: 'My Body: seeing and hearing', range: ['y3', 'y8'], live: true },
         { activity: 'science/human-body/cells.html', title: 'My Body: cells', range: ['y7', 'y8'], live: true },
         { activity: 'science/human-body/growing.html', title: 'My Body: growing up', range: ['y2', 'y5'], live: true },
-        { activity: 'science/human-body/care.html', title: 'My Body: keeping my body well', range: ['eyfs', 'eyfs'], live: true },
+        { activity: 'science/human-body/care.html', title: 'My Body: keeping my body well', range: ['eyfs', 'y2'], live: true },
         { activity: 'science/human-body/body.html', title: 'My Body: the whole body', range: ['y7', 'y9'], live: true },
         { activity: 'science/living-earth/weather.html', title: 'Living Earth: the weather', range: ['eyfs', 'y2'], live: true },
         { activity: 'science/living-earth/sky.html', title: 'Living Earth: day, night and space', range: ['eyfs', 'y5'], live: true },
@@ -865,13 +866,18 @@
       stageSource: 'science/human-body/ch-care.js',
       href: 'science/human-body.html?ch=care',
       appOf: 'science/human-body.html',
-      range: ['eyfs', 'eyfs'],
+      range: ['eyfs', 'y2'],
       ukCode: 'EYFS-S-Care',
       aet: ['aet-indep', 'aet-learn'],
-      summary: 'The basics of looking after my body: washing hands step by step and when to do it, and what being thirsty, hungry and tired is telling me. Reception.',
+      summary: 'The basics of looking after my body: washing hands step by step and when to do it, and what being thirsty, hungry and tired is telling me; then what everybody needs, the jobs food does, how moving makes me strong, how germs travel and stop, and what my body does asleep. Reception to Year 2.',
       stages: [
         { id: 'cleanhands', name: 'Clean hands',    skill: 'Washing hands',      band: 'eyfs', ukCode: 'EYFS-S-Care', aet: ['aet-indep'], homeTip: 'Wash hands side by side, and let him choose the soap.' },
         { id: 'foodwater',  name: 'Food and water', skill: 'What my body needs', band: 'eyfs', ukCode: 'EYFS-S-Care', aet: ['aet-indep'], homeTip: 'When he drinks, say “You were thirsty.”' },
+        { id: 'needs', name: 'What my body needs', skill: 'Water, food and air', band: 'y2', ukCode: 'DfE-Y2-S-Needs', aet: ['aet-learn'], homeTip: 'Pack a bag for a walk together. Ask “Do we need it, or do we like it?”' },
+        { id: 'foodjobs', name: 'Different foods, different jobs', skill: 'What food does in my body', band: 'y2', ukCode: 'DfE-Y2-S-Healthy', aet: ['aet-learn'], homeTip: 'Look at a meal and ask “What job does this do?” Never ask him to eat it.' },
+        { id: 'moving', name: 'Moving makes me strong', skill: 'Exercise, heart and breathing', band: 'y2', ukCode: 'DfE-Y2-S-Healthy', aet: ['aet-sensory'], homeTip: 'Have a kitchen dance, then feel your hearts.' },
+        { id: 'germs', name: 'Germs', skill: 'How germs move, and what stops them', band: 'y2', ukCode: 'DfE-Y2-S-Healthy', aet: ['aet-indep'], homeTip: 'Wash hands together before you eat. One good wash is enough.' },
+        { id: 'sleep', name: 'Sleep', skill: 'What my body does while I sleep', band: 'y2', ukCode: 'DfE-Y2-S-Healthy', aet: ['aet-indep'], homeTip: 'Dim the light a while before bed. If he can’t sleep, resting quietly helps too.' },
       ]
     },
     'science/human-body/teeth.html': {
@@ -3373,7 +3379,7 @@
   }
 
   var api = {
-    version: 72,
+    version: 73,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

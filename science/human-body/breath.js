@@ -32,6 +32,8 @@
   const MOVES = {
     breathIn: () => stay([[{ way: 1 }, 220], [{ air: 1 }, 1700], [{ way: 0 }, 300]]), breathOut: () => stay([[{ way: -1 }, 220], [{ air: 0 }, 1700], [{ way: 0 }, 300]]),
     breath: (still) => breaths(still, 1), breaths: (still) => breaths(still, 2),
+    // after a run: small, quick breaths
+    puff: (still) => Array.from({ length: still ? 1 : 4 }, () => [[{ way: 1 }, 60], [{ air: 0.8 }, 380], [{ way: -1 }, 60], [{ air: 0.1 }, 380]]).flat(),
     yawn: () => [[{ mouth: 1, eyes: 0.7 }, 500], [{ way: 1 }, 150], [{ air: 1 }, 1500], [{ way: 0 }, 250], [{ way: -1 }, 150], [{ air: 0 }, 1200], [{ way: 0, mouth: 0, eyes: 0 }, 450]],
     blow: () => stay([[{ air: 1 }, 900], [{ way: -1 }, 200], [{ air: 0.05, toy: 1 }, 1900], [{ way: 0 }, 300]]),
     sink: () => [[{ air: 1 }, 1200], [{ air: 1 }, 700], [{ air: 0 }, 1700], [{ air: 0 }, 900]],

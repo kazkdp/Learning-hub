@@ -106,7 +106,11 @@
     mudR: { src: 'mud', w: 50, at: 'handR', off: [0, 0] }, mudL: { src: 'mud', w: 50, at: 'handL', off: [0, 0] },
     feather: { w: 104, x: 0, y: 0, front: true },   // (its place is featherX, featherY)
     friend: { src: 'person-child', w: 268, x: 250, y: 600 },
+    bread: { w: 104, at: 'handR', off: [6, -30] }, egg: { w: 92, at: 'handR', off: [4, -28] }, orange: { w: 84, at: 'handR', off: [4, -26] }, tissue: { w: 132, at: 'handR', off: [14, -50], turns: true }, bin: { w: 170, x: 470, y: 790 },
   };
+  /* More that can be drawn on a person, by other files (well.js): EXTRA.graze(k, tools) and so on. k is the number of that name; tools: what is
+     needed to draw it (the pieces, where they are, and keep: an object of its own for this person). */
+  const EXTRA = {};
   // a control: the numbers of one drawing (a), and draw() that makes the drawing true to them. face.js uses it too.
   function numbers(g, draw, moves, extra) {
     const a = {}; let run = 0;
@@ -165,7 +169,7 @@
         if (before) before.before(e); else g.querySelector('[data-things="' + (Q.back ? 'back' : 'front') + '"]').appendChild(e);
       }
       let x = n === 'ball' && !who.side ? who.parts.head.at[0] - 150 * size : Q.x * size + who.box[0] * (who.side ? 1 : 0), y = Q.y * size, r = 0;
-      if (Q.at) { const m = T[Q.at], p = through(m, where(n, spotOf(Q.at))); const off = (who.side && Q.side) || Q.off; x = p[0] + off[0] * size; y = p[1] + off[1] * size; if (Q.turns) r = a[n + 'R'] || 0; } else { x += a[n + 'X'] || 0; y += a[n + 'Y'] || 0; r = a[n + 'R'] || 0; }
+      if (Q.at) { const m = T[Q.at], p = through(m, where(n, spotOf(Q.at))); const off = (who.side && Q.side) || Q.off; x = p[0] + off[0] * size; y = p[1] + off[1] * size + (a[n + 'Y'] || 0); if (Q.turns) r = a[n + 'R'] || 0; } else { x += a[n + 'X'] || 0; y += a[n + 'Y'] || 0; r = a[n + 'R'] || 0; }
       e.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + r.toFixed(1) + ')'); e.setAttribute('opacity', Math.max(0, Math.min(1, k)));
       if (e.bite !== (a[n + 'Bite'] || 0)) {   // eaten from the top, a bite at a time
         e.bite = a[n + 'Bite'] || 0; const im = e.firstChild, w = Q.w * size, h = e.big, y0 = -h / 2 + h * e.bite;
@@ -174,7 +178,7 @@
       }
     }
     /* The warm light: a soft gold line inside each piece, from joint to joint; it reaches the tummy first and the hands and feet last. */
-    let light = null, water = null;
+    let light = null, water = null; const extra = {};
     const NEXT = { upperArm: 'lowerArm', lowerArm: 'hand', upperLeg: 'lowerLeg', lowerLeg: 'foot' }, WHEN = { body: 0, upperArm: 0.3, upperLeg: 0.3, head: 0.45, lowerArm: 0.5, lowerLeg: 0.5, hand: 0.75, foot: 0.75 };
     function energy(k) {
       if (!light) {
@@ -226,6 +230,7 @@
       for (const n in THINGS) if (n in a || things[n]) thing(n, a[n] || 0, T, a);
       if ('energy' in a) energy(a.energy);
       if ('drink' in a) drink(a.drink, T);
+      for (const n in EXTRA) if (n in a) EXTRA[n](a[n] || 0, { g, a, T, piece, who, size, part: (p) => part(who, p), node, keep: extra[n] = extra[n] || {} });
       if ('prints' in a) footprints(a.prints ? a.walk || 0 : 0);
     }
     /* My skin feels it: soft rings go out from the place on it that is touched, and are gone. */
@@ -258,7 +263,7 @@
   }
   const more = [];   // other files' moving pictures (grow.js, breath.js): each a function that finds its own in a page
   function of(el) {
-    if (el && el.querySelector && el.querySelector('.turner, .mender, .family, .album, .breather')) return more.reduce((C, f) => C || f(el), null);   // a person inside another moving picture
+    if (el && el.querySelector && el.querySelector('.turner, .mender, .family, .album, .breather, .runner, .dry-face, .sleep-room, .sleep-baby, .germ-room')) return more.reduce((C, f) => C || f(el), null);   // a person inside another moving picture
     const g = el && (el.matches && el.matches('.person') ? el : el.querySelector('.person'));
     if (g) return g.bodyPerson || (g.bodyPerson = control(g));
     return (root.BodySense && BodySense.of(el)) || (root.BodyFace && BodyFace.of(el)) || (root.BodyWash && BodyWash.of(el)) || (root.BodyClose && BodyClose.of(el)) || more.reduce((C, f) => C || f(el), null);
@@ -457,5 +462,5 @@
     hits: Object.assign(pairs(238.8, { arm: [[56, 122], [78, 146], [56, 176], [34, 204], [22, 200], [30, 178], [50, 150]], hand: { c: [21, 214], r: 21 }, leg: [[74, 240], [106, 240], [104, 346], [82, 346], [76, 290]], foot: { c: [93, 364], r: 19 } }),
       { head: one([[120, 0], [152, 14], [160, 50], [146, 82], [120, 93], [94, 82], [80, 50], [88, 14]]), tummy: one([[80, 150], [160, 150], [160, 206], [80, 206]]) }),
     anchors: { head: [120, 20], arm: [40, 180], hand: [21, 212], leg: [90, 290], foot: [93, 364], tummy: [120, 180] } });
-  root.BodyPerson = { svg, of, places, order, more, numbers, lessMotion, MOVES, PULLS, THINGS, back, ARTS: { me: 'body', side: 'side', kid: 'child', babe: 'baby', elder: 'older' } };
+  root.BodyPerson = { svg, of, EXTRA, mix, SIT, places, order, more, numbers, lessMotion, MOVES, PULLS, THINGS, back, ARTS: { me: 'body', side: 'side', kid: 'child', babe: 'baby', elder: 'older' } };
 })(window);

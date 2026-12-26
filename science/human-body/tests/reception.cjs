@@ -9,7 +9,8 @@ const LESSONS = [['outside', 'face', '1024x768'], ['outside', 'name', '768x1024'
   ['care', 'cleanhands', '768x1024'], ['care', 'foodwater', '1366x650'],
   ['outside', 'more', '768x1024'], ['outside', 'handsfeet', '1366x650'], ['outside', 'feet', '1024x768'], ['teeth', 'mouth', '768x1024'], ['outside', 'label', '1366x650'],
   ['outside', 'senses', '1024x768'], ['outside', 'smelltaste', '768x1024'], ['outside', 'skin', '1366x650'], ['outside', 'scenes', '1024x768'],
-  ['outside', 'back', '1366x650'], ['outside', 'missing', '768x1024'], ['growing', 'grow', '1366x650'], ['growing', 'order', '1024x768'], ['breathing', 'air', '768x1024']]
+  ['outside', 'back', '1366x650'], ['outside', 'missing', '768x1024'], ['growing', 'grow', '1366x650'], ['growing', 'order', '1024x768'], ['breathing', 'air', '768x1024'],
+  ['care', 'needs', '1366x650'], ['care', 'foodjobs', '1024x768'], ['care', 'moving', '768x1024'], ['care', 'germs', '1366x650'], ['care', 'sleep', '1024x768']]
   .filter(([, id]) => process.argv.length < 3 || process.argv.includes(id));
 
 async function run(browser, [ch, id, size]) {
@@ -24,7 +25,7 @@ async function run(browser, [ch, id, size]) {
   const list = await page.evaluate(([ch, id]) => {
     const st = myBodyGame.STAGES.find((s) => s.id === id), bank = BodyChapters[ch].BANKS;
     return [...st.steps.map((s) => s.mix), st.another || []].flatMap((mix, k) => mix.flatMap((m, j) =>
-      (m.goes || (m.bank ? bank[m.bank] : [0])).map((_, i) => [k, j, i])));
+      (m.goes || (m.k === 'sort' ? [0] : m.bank ? bank[m.bank] : [0])).map((_, i) => [k, j, i])));
   }, [ch, id]);
   // every part a question offers can be tapped on every picture it is asked on
   assert.deepEqual(await page.evaluate((id) => {
@@ -49,12 +50,12 @@ async function run(browser, [ch, id, size]) {
       const m = { ...(k < st.steps.length ? st.steps[k].mix : st.another)[j] };
       const go = m.goes?.[i];
       if (go && m.n !== 0) m.goes = [go];   // (n: 0 is chosen from all of them, so the others stay)
-      if (m.bank) { bank.one = [bank[m.bank][i]]; m.bank = 'one'; }
+      if (m.bank && m.k !== 'sort') { bank.one = [bank[m.bank][i]]; m.bank = 'one'; }
       clearTimeout(g.S.nextTimer); g.S.started = true; g.S.lastTarget = ''; g.S.plan = plan; g.coach.hideAllCards();
       let x;
       for (let n = 0; n < 80; n++) { x = g.makeItem(plan, false, m); if (!go || x.ask === go.ask) break; }
       g.show(x, false);
-      return { kind: x.kind, labels: x.kind === 'label' && x.labels.map((l) => l.id), target: x.kind === 'choose' ? x.q.a : x.target, choices: x.kind === 'tap' ? x.choices : x.options || x.choices, seq: x.seq, text: document.getElementById('promptText').textContent };
+      return { kind: x.kind, sort: x.kind === 'sort' && { home: x.home, pieces: x.pieces, mats: x.groups.map((g) => g.id) }, labels: x.kind === 'label' && x.labels.map((l) => l.id), target: x.kind === 'choose' ? x.q.a : x.target, choices: x.kind === 'tap' ? x.choices : x.options || x.choices, seq: x.seq, text: document.getElementById('promptText').textContent };
     }, [ch, id, at]);
     const name = id + ' ' + at + ' ' + it.text;
     assert(it.text, name);
@@ -66,6 +67,18 @@ async function run(browser, [ch, id, size]) {
       assert.equal(await page.evaluate(() => myBodyGame.S.misses), 1, name + ': a name on the wrong part');
       for (const l of it.labels) { if (!await page.locator('#cards [data-id="' + l + '"].is-picked').count()) await put(l, l); else await page.click('.dot[data-part="' + l + '"] .dot-mark', { force: true }); await page.waitForTimeout(700); }
       assert((await now()).solved, name + ': all the names are on');
+      continue;
+    }
+    if (it.sort) {   // a piece on the wrong mat glides back with its clue; then every piece is dragged to its own
+      const drag = async (id, z) => {
+        const at = async (q) => { const b = await page.locator(q).boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+        await page.mouse.move(...await at('#cards [data-id="' + id + '"]')); await page.mouse.down(); await page.mouse.move(...await at('.mat[data-zone="' + z + '"]'), { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(700);
+      };
+      const { home, pieces, mats } = it.sort;
+      await drag(pieces[0], mats.find((z) => z !== home[pieces[0]])); const s = await now(); assert(s.misses === 1 && s.tip, name + ': a piece on the wrong mat gets its clue'); await page.waitForTimeout(600);
+      for (const id of pieces) await drag(id, home[id]);
+      if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + id + '-' + at.join('') + '-right.png' });
+      assert((await now()).solved, name + ': everything is sorted'); assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), name + ': too wide');
       continue;
     }
     if (it.kind === 'mend') {   // a piece on the wrong joint glides back with its clue; then every piece, dragged (the first by two taps); then all of it dances
