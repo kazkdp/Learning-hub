@@ -2,7 +2,7 @@
 LivingScene.wild=(()=>{
   const A=LivingScene.animals,L=LivingScene.glass;
   function cue(api,word){
-    const el=LivingScene.field(api).cue(word);el.style.left='78%';return el;
+    const el=LivingScene.field(api).cue(word);el.style.left=api.w.S.cueLeft||'78%';return el;
   }
   async function touch(api,q,result,rows){
     const f=LivingScene.field(api),{spots,clear}=f.targets(rows,'ring'),help=cue(api,'tap');

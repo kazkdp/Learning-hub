@@ -184,7 +184,7 @@ LivingScene.lessons.reptiles=(()=>{
   }
   async function reptiles(api,q,result){
     const river=q.day,rows=river?riverBank(q.order):F.row(q.order,48,590);
-    const s=river?P.start(api,[],{line:100,other:true}):start(api,[],{clearSky:true,cloud:1.5});
+    const s=river?P.start(api,[],{line:100,other:true}):start(api,[],{clearSky:true,cloud:1.5,cueLeft:q.patch?'8%':null});
     let pick,move=0;
     s.overlay=(g,d,t)=>{
       if(river)sunshine(d,-226,-136,t);
@@ -205,9 +205,10 @@ LivingScene.lessons.reptiles=(()=>{
     const tort=q.step===3,a=A.animal(tort?'tortoise':lizard,-191,-4,.95);
     const rows=F.row(q.order,110,566);
     const sun=rows.find(r=>r[0]==='sun')[1];
-    const s=start(api,[a],{clearSky:true,cloud:1.5});
+    // Centre the instruction in the gap between possible Sun positions.
+    const s=start(api,[a],{cueLeft:tort?'calc(65% - 39px)':'calc(50% - 39px)'});
     s.place=(g,d,t)=>{
-      sunshine(d,sun,-138,t);bank(d);
+      sunshine(d,sun,-123,t);bank(d);
       for(const [name,x,y,b] of rows){
         if(name==='bush'||name==='shade')d('bush',x,y-47,b*.91);
         if(name==='wall')d('cool-wall',x,y-49,b,{sy:2.55});
@@ -248,9 +249,9 @@ LivingScene.lessons.reptiles=(()=>{
       return a;
     });
     const runner=cast[q.order.indexOf('sun')],sun=runner.x;
-    const s=start(api,cast);
+    const s=start(api,cast,{cueLeft:'calc(65% - 39px)'});
     s.place=(g,d,t)=>{
-      sunshine(d,sun,-137,t);bank(d);
+      sunshine(d,sun,-123,t);bank(d);
       d('stone',sun,39,185,{sy:.53});
       for(const [name,x,y] of rows){
         if(name!=='sun')d('cool-shade',x,y+7,220,{sy:.51});
@@ -274,7 +275,7 @@ LivingScene.lessons.reptiles=(()=>{
     await api.w.tween(1.1,k=>a.lift=k);
   }
   async function sortSkin(api,q,result){
-    start(api,[],{cloud:1,clearSky:true});
+    start(api,[],{cloud:1,clearSky:true,cueLeft:'70%'});
     await F.sort(api,q,result,{reptile:[lizard,green],amphibian:[frog,'newt']},paint,
       {reptile:'dryScales',amphibian:'frog-skin',newt:'wetSkin'});
   }
