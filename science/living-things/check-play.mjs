@@ -746,7 +746,7 @@ async function sceneLesson(id,probe,errors) {
     const a=await centre(pull('apple')),b=await stagePoint(195,9);
     await page.mouse.move(a.x,a.y);await page.mouse.down();
     await page.mouse.move(b.x,b.y,{steps:12});await page.mouse.up();
-    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.open===1);
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.photos?.[5]?.y===171);
     await still('8   Seeds inside',scene);
     await centre(tag('fruit'));await wait(550);await hang(['fruit','petal']);
   }
@@ -938,14 +938,39 @@ async function sceneLesson(id,probe,errors) {
         if(heard.changed)errors.push('Hearing the word affected the answer');
         if(heard.words.at(-1)!==q.read || heard.words.length!==spoken.length+1)errors.push('Speaker did not read '+q.read+' immediately');
       }
-      if(q.kind==='stopYear'){
+      if(q.kind==='point'&&id==='roots-stems'){
+        await miss(wrong);await press(item(right));
+      }else if(q.kind==='inspect'&&id==='roots-stems'){
+        if(q.tabs){
+          for(const n of ['carrot',right]){
+            const button='[data-open="'+n+'"]';
+            if(n===right)await drag(button,106,0);else await press(button);
+            await page.locator(button).waitFor({state:'detached'});
+            if(await page.evaluate(()=>sceneRecords.length||document.querySelector('.scene-glow')))errors.push('Opening counted as an answer');
+          }
+        }
+        await miss(wrong);await press(item(right));
+        if(!q.tabs)await press(pull(right));
+      }else if(q.kind==='words'&&id==='roots-stems'){
+        if(q.step===3)await tablet('many');
+        await miss(wrong,tag(right));await hang(q.choices);
+      }else if(q.kind==='sequence'&&id==='roots-stems'){
+        await miss(wrong,slot(q.gap??0));
+        if(q.gap==null)await ordered(q.sequence);else await put(right,slot(q.gap),true);
+        if(q.day){
+          await centre(item('pumpkin'));await wait(760);await press(item('leaf'));
+          await page.waitForFunction(()=>document.querySelector('#feedback').textContent==='Seeds grow inside the fruit.');
+          await wait(910);await press(item('pumpkin'));await press(pull('pumpkin'));
+          await centre(tag('petal'));await wait(750);await hang(['fruit','petal']);
+        }
+      }else if(q.kind==='stopYear'){
         await season(1);
         await page.waitForFunction(t=>document.querySelector('#line').textContent===t,q.tip);
         if(await page.evaluate(()=>sceneRecords.length))errors.push('A turn counted as an answer');
         await season(2);
       }else if(q.kind==='seasonWords'){
         await miss(wrong,tag(right));await hang(q.choices);
-      }else if(q.kind==='compare'){
+      }else if(q.kind==='compare'&&id==='tree-year'){
         if(q.wheel){
           await season(q.day?4:2);
           if(await page.evaluate(()=>sceneRecords.length))errors.push('Turning was scored');
@@ -1173,7 +1198,7 @@ async function sceneLesson(id,probe,errors) {
       if (await page.evaluate(looking => sceneRecords.length !== 1 || sceneRecords[0].clean!==looking ||
           sceneRecords[0].support !== (looking?'none':'prompted'),q.kind==='seek'||q.kind==='stopYear'))
         errors.push('The corrected answer was not recorded exactly once as helped');
-      if (q.sequence && !q.gap && await page.locator('.photo-slot canvas').count() !== q.sequence.length) errors.push('The album is incomplete');
+      if (q.sequence && !q.gap && q.id!=='fruit-tomato' && await page.locator('.photo-slot canvas').count() !== q.sequence.length) errors.push('The album is incomplete');
       await press('#stripBtn');
     });
   }

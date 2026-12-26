@@ -422,7 +422,7 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
   async function order(shots, names, shuffled, line, result = {}, missing, fixed) {
     const desk = add(pic, 'sorting-paper');
     const old = album, origins = old && Array.from(old.children,centre);
-    album = page(desk, missing == null ? names.length : fixed?.length || names.length-1); old?.remove();
+    album = page(desk, missing == null ? names.length : fixed?.count || names.length-1); old?.remove();
     const slots = [...album.children];
     slots.forEach((el,i) => {
       el.dataset.index = i;

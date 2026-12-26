@@ -146,3 +146,5 @@
   width:45%;padding:3%;font-weight:bold;font-size:clamp(19px,4cqw,32px)}
 .tree-cards>button div {display:flex;gap:4%;height:22cqw;align-items:center}
 .tree-cards .scene-print {width:48%}
+.open-tab.flip-tag {--tag:83px;height:36px;top:81%;translate:-50% 0;touch-action:none;pointer-events:auto;border:none;cursor:grab}
+.sorting-paper .paper-album.three-prints {background:#f8ebcb url(../../../kit/art/paper-linen.webp) center/256px;background-blend-mode:multiply;border-radius:12px}

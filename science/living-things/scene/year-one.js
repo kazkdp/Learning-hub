@@ -94,7 +94,7 @@ LivingScene.hang=async function(api,q,result,rows){
   const {w,pic}=api;
   const gap=rows.map(r=>r[1]).sort((a,b)=>a-b);
   const width=Math.min(...gap.slice(1).map((x,i)=>Math.floor((x-gap[i])*w.cam.s)-14),
-    q.order.includes('horse chestnut')?204:160);
+    q.order.includes('horse chestnut')?204:q.order.includes('petal')?116:160);
   w.S.nameTag={w:width,h:56,fit:true};
   const tags=Object.fromEntries(rows.map(([name,x,py,y])=>[name,{x,y,px:x,py}]));
   await LivingScene.field(api).labels(q,result,tags);
@@ -117,7 +117,8 @@ LivingScene.sequence=async function(api,q,result,shot){
   const {sequence,order,ask,gap}=q;
   const keys=gap==null?sequence:[...sequence,...order.filter(n=>!sequence.includes(n))];
   if(gap==null)q.clue=(n,el)=>sequence.indexOf(n)>+el.dataset.index?'That one comes later.':'That one comes sooner.';
-  const task=api.order(keys.map(shot),keys,order,ask,result,gap,q.fixed);
+  const task=api.order(keys.map(shot),keys,order,ask,result,gap,gap==null?q.fixed:{count:sequence.length});
+  if(sequence.length===3)api.pic.querySelector('.paper-album').classList.add('three-prints');
   const cue=LivingScene.field(api).cue('drag',api.pic.querySelector('.sorting-paper'));
-  await task;cue.remove();
+  const desk=await task;cue.remove();return desk;
 };

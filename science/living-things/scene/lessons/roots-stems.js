@@ -1,12 +1,12 @@
 LivingScene.lessons['roots-stems']=(()=>{
-  const bud=0,flower=1,tiny=2,big=2.58,ripe=3;
+  const bud=0,flower=1,tiny=2,big=2.51,ripe=3;
   const petal='petal',fruit='fruit',seed='seed';
   const facts=['Apple flowers are called *blossom*.','*Petals* are the colourful parts of a flower.',
     'Now a tiny *apple* starts to grow.','The flower has grown into a *fruit*.',
     'You picked the *apple*.','A fruit has *seeds* inside.'];
   const clues={petal:'Petals are part of the flower.',fruit:'A fruit has seeds inside.',seed:'A seed can grow into a plant.'};
-  LivingScene.paper.orchard={files:LivingScene.year.files('appleLeaf fruitlet ripeApple appleInside lawn',
-    'tabletop leafPaper fruitBranch fruitStem appleBud blossomHeart pinkPetal'),prepare};
+  LivingScene.paper.orchard={files:LivingScene.year.files('appleLeaf fruitlet ripeApple appleInside lawn carrot carrotCut lettuce tomato tomatoPlant',
+    'tabletop leafPaper fruitBranch fruitStem appleBud blossomHeart pinkPetal pearBud pearBloom pearSmall ripePear pearInside tomatoBloom tomatoSmall pumpkin pumpkinInside'),prepare};
   // The two pigments have the same cut edge. Only the colour channels
   // change, first on the sunlit cheek, then across the rest of the apple.
   function prepare({art,sheet,cutout}){
@@ -32,7 +32,7 @@ LivingScene.lessons['roots-stems']=(()=>{
   // The fruit load is independent of ripeness so the picked branch rebounds.
   function joint(w,s){
     const load=w.part(s.age,1.92,2.74),bend=.069*load*(1-s.picked);
-    const angle=-.94*(1-load)+.035*Math.sin(s.time*2)*load;
+    const angle=-.94*(1-load)+(.035*Math.sin(s.time*2)+(s.swing||0))*load;
     const x=-399+435*Math.cos(bend)+47*Math.sin(bend),y=-29+435*Math.sin(bend)-47*Math.cos(bend);
     const u=x-5*Math.cos(angle)-44*Math.sin(angle),v=y-5*Math.sin(angle)+44*Math.cos(angle);
     return {bend,angle,x,y,u,v};
@@ -50,6 +50,14 @@ LivingScene.lessons['roots-stems']=(()=>{
     }
     g.restore();
     if(s.bare||s.noFlower||s.picked>=.999)return;
+    if(s.kind===pear){
+      draw('fruitStem',x,y,14,{ax:.8,ay:.056,rot:angle});
+      if(age===bud)draw('pearBud',u,v,53,{ay:.95,rot:Math.PI+angle});
+      if(age===flower)draw('pearBloom',u,v+18,151,{rot:(s.react?.petal||0)*.19*Math.sin(t*14)});
+      if(age===tiny)draw('pearSmall',u,v,39,{ay:.04,ax:.73});
+      if(age===ripe)draw('ripePear',u,v,109,{ay:.05,ax:.66});
+      return;
+    }
     draw('fruitStem',x,y,14,{ax:.8,ay:.056,rot:angle});
     const open=part(age,0,.94),swell=part(age,1.12,2),heavy=part(age,1.96,2.73);
     const size=21+swell*33+heavy*86,blush=Math.round(part(age,2.4,3)*36);
@@ -61,7 +69,7 @@ LivingScene.lessons['roots-stems']=(()=>{
       const wave=Math.sin(Math.PI*fall);
       if(fall<1&&k){
         const dx=wave*Math.sin(fall*8+i)*31+fall*(i-2)*31;
-        draw('pinkPetal',cx+dx,cy+fall*324,56*k,{ay:.97,rot:a+1.08*(1-k)+wave*.77+fall*3,sy:1-.41*wave,sx:.58+.42*k});
+        draw('pinkPetal',cx+dx,cy+fall*324,56*k,{ay:.97,rot:a+(i===0?s.flutter||0:0)+1.08*(1-k)+wave*.77+fall*3,sy:1-.41*wave,sx:.58+.42*k});
       }
     }
     const heart=open*(1-part(age,1.45,1.98));
@@ -101,17 +109,23 @@ LivingScene.lessons['roots-stems']=(()=>{
     const {w}=api,s=w.S,print=w.sheet(266,266);
     const shot=index<4?closeUp(w,{age:s.age,touched:s.touched,fall:s.fall}):pickedPhoto(w,s.open);
     w.print(print,shot);w.rustle(1900,.15);
-    const card={print,x:photoX(index),y:171,size:86};
+    const card={print,shot,x:photoX(index),y:171,size:86};
     s.photos.push(card);
     await w.tween(.76,k=>{
       card.y=w.mix(53,171,k);card.size=86*k+84*Math.sin(Math.PI*k);
     });
   }
-  function album(g,draw,s,t){
+  function album(w,g,draw,s,t){
     for(const [i,p] of s.photos.entries()){
       const pulse=s.react[i===0?petal:i===3?fruit:'']||0;
+      if(pulse||p.moving){
+        p.moving=pulse>0;
+        p.shot.flutter=pulse*.58*Math.sin(t*19);
+        p.shot.swing=pulse*.41*Math.sin(t*13);
+        w.print(p.print,p.shot);
+      }
       g.save();g.translate(p.x,p.y-s.raise*134);
-      g.rotate(.024*(i%2?1:-1)+pulse*.12*Math.sin(t*17));
+      g.rotate(.024*(i%2?1:-1));
       draw('leafPaper',0,0,p.size);
       const d=p.size*.89;g.drawImage(p.print,-d/2,-d/2-2,d,d);g.restore();
     }
@@ -131,8 +145,8 @@ LivingScene.lessons['roots-stems']=(()=>{
   }
   async function open(api,name,x,y,set){
     api.c.write('*open*');
-    await LivingScene.stroke(api,{name,word:'open',line:'open',point:k=>api.w.toPic(x+85+99*k,y),
-      offset:[28,0],set,preview:set});
+    await LivingScene.stroke(api,{name,word:'open',line:'open',point:k=>api.w.toPic(x+(x>0?-1:1)*(85+99*k),y),
+      offset:[x>0?-55:55,0],set,preview:set});
   }
   function paint(w,g,draw,s,t){
     draw('lawn',0,207,951,{ay:.4});
@@ -140,10 +154,11 @@ LivingScene.lessons['roots-stems']=(()=>{
       const [x,y]=sun(s.sunlight.at);
       draw('rays',x,y,99,{rot:t*.12});draw('sun',x,y,66);
     }
-    branch(g,draw,w,s,t);
+    if(!s.tableOnly)branch(g,draw,w,s,t);
     if(s.table)desk(draw,245-s.table*347);
     if(s.card)openCard(g,draw,apple,s.card.x,s.card.y,s.card.size,s.open);
-    if(s.photos)album(g,draw,s,t);
+    s.objects?.(g,draw,s,t);
+    if(s.photos)album(w,g,draw,s,t);
   }
   const scene=(w,props={})=>LivingScene.places.scene([],{wide:680,span:450,age:0,picked:0,fall:0,
     sunlight:{at:0},outside:(g,draw,s,t)=>paint(w,g,draw,s,t),...props});
@@ -195,5 +210,149 @@ LivingScene.lessons['roots-stems']=(()=>{
     await c.say(ask);
   }
   const {rows:questions,go}=LivingScene.year.questions('orchard','fruit');
+  async function point(api,q,result){
+    const {w}=api,s=start(api,{age:flower,sunlight:null,kind:q.plant});
+    const {u,v}=joint(w,s);
+    const parts={petal:[u+34,v-14,53,49],leaf:[-205,7,81,95],twig:[-39,-77,81,49]};
+    const n=await LivingScene.field(api).touch(q,result,q.order.map(key=>[key,...parts[key]]),'ring');
+    if(q.plant===pear){s.react[n]=1;await w.wait(.73);}
+    else{s.touched=0;await w.tween(1.24,k=>s.fall=k);}
+  }
+  go(1,'part',point,'Find a *petal*.',clues.petal,[petal,'leaf']);
+  const ages={bud,flower,tiny,big,ripe,twig:bud,leaves:bud};
+  function photoOf(w,n,kind=apple){
+    if(kind==='tomato'){
+      return scene(w,{wide:245,span:245,outside(g,draw){
+        draw('lawn',0,122,625,{ay:.4});
+        // Follow the same side shoot on the painted tomato plant.
+        g.save();g.translate(-268,-136);g.scale(1.28,1.28);
+        g.clip(new Path2D('M0 0H202L193 56L218 76L204 85L202 107L179 141V285H150V122L132 115H0Z'));
+        draw('tomatoPlant',0,0,331,{ax:0,ay:0});
+        g.restore();
+        if(n==='flower')draw('tomatoBloom',32,-11,98);
+        if(n==='tiny')draw('tomatoSmall',32,7,60,{ay:.38});
+        if(n==='ripe')draw('tomato',32,21,136,{ay:.38});
+      }});
+    }
+    if(n==='leaf')return scene(w,{wide:245,span:245,outside(g,draw){
+      desk(draw,-152);draw('appleLeaf',0,0,113);
+    }});
+    if(n==='leaves'||n==='twig')return scene(w,{age:0,wide:484,span:484,y:-20,sunlight:null,
+      bare:n==='twig',noFlower:true});
+    return closeUp(w,{age:ages[n],kind});
+  }
+  function table(api){
+    return start(api,{tableOnly:true,sunlight:null,table:1.23});
+  }
+  async function pictures(api,q,result){
+    table(api);
+    await LivingScene.photos(api,q,result,n=>photoOf(api.w,n,q.plant));
+  }
+  function offsets(n){return n===2?[-151,151]:[-215,0,215];}
+  async function words(api,q,result,existing){
+    const {w}=api,s=existing||table(api),xs=offsets(q.choices.length),kind=q.plant||apple;
+    const list=q.choices,photos=list.map(n=>{
+      const print=w.sheet(350,350);
+      if(n!==seed)w.print(print,photoOf(w,n===petal?'flower':'ripe',kind));
+      return print;
+    });
+    s.objects=(g,draw,s,t)=>{
+      list.forEach((n,i)=>{
+        const x=xs[i],swing=(s.react[n]||0)*Math.sin(t*15);
+        if(kind===pear){
+          if(n===seed)openCard(g,draw,pear,x,0,124,1);
+          else draw(n===petal?'pearBloom':'ripePear',x,0,n===petal?162:124,{rot:swing*.15});
+        }else{
+          g.save();g.translate(x,-4);g.rotate(.04*(i?1:-1)+swing*.15);
+          draw('leafPaper',0,0,232);g.drawImage(photos[i],-104,-108,208,208);g.restore();
+        }
+      });
+    };
+    await LivingScene.hang(api,q,result,list.map((n,i)=>[n,xs[i]+(n===seed?-22:n===petal?30:0),n===seed?26:n===petal?-44:30,160]));
+  }
+  // A tab is independent of the choice. Opening either specimen leaves
+  // the question, the guard and the reminder level untouched.
+  function tab(api,name,x,states){
+    const {w,c,add,pic}=api;
+    const button=add(pic,'flip-tag open-tab','button');
+    button.dataset.open=name;button.innerHTML='<b>open</b><i></i>';
+    button.style.left=(50+100*x/680)+'%';
+    let held,done;
+    function clear(){done=true;button.remove();}
+    async function finish(){
+      if(done)return;
+      done=true;c.stir();const a=states[name];
+      await w.tween(.77,k=>states[name]=w.mix(a,1,k));clear();
+    }
+    button.onpointerdown=e=>{
+      if(done)return;c.stir();button.setPointerCapture(e.pointerId);
+      held={x:e.clientX,k:states[name]};
+    };
+    button.onpointermove=e=>{
+      if(!held)return;c.stir();const d=e.clientX-held.x;
+      if(Math.abs(d)>4)held.drag=true;
+      if(held.drag)states[name]=w.clamp(held.k+d/(80*w.cam.s));
+    };
+    button.onpointercancel=()=>held=null;
+    button.onpointerup=()=>{if(held&&(!held.drag||states[name]>.88))finish();held=null;};
+    button.onclick=e=>{if(!e.detail)finish();};
+    return clear;
+  }
+  async function inspect(api,q,result){
+    const {w}=api,s=table(api),xs=offsets(q.order.length),states={},field=LivingScene.field(api);
+    const clears=[];
+    s.objects=(g,draw)=>{
+      q.order.forEach((name,i)=>{
+        const x=xs[i],k=states[name]||0;
+        if(name==='leaf'||name==='lettuce')draw(name==='leaf'?'appleLeaf':name,x,20,name==='leaf'?110:171);
+        else openCard(g,draw,name,x,20,name===carrot?137:name===pear?125:155,k);
+      });
+    };
+    if(q.tabs)q.order.forEach((n,i)=>{
+      if(!inside[n])return;states[n]=0;clears.push(tab(api,n,xs[i],states));
+    });
+    const help=q.tabs?field.cue('open'):null;
+    if(help)help.style.left='15%';
+    const answer=await field.touch(q,result,q.order.map((n,i)=>[n,xs[i],19,177,203]),'ring');
+    clears.forEach(clear=>clear());help?.remove();
+    if(!q.tabs){
+      await open(api,answer,xs[q.order.indexOf(answer)],20,k=>states[answer]=k);
+    }
+    await w.wait(.75);
+  }
+  async function sequence(api,q,result){
+    const {w}=api,s=table(api);
+    const deskEl=await LivingScene.sequence(api,q,result,n=>photoOf(w,n,q.plant));
+    if(!q.day)return;
+    const field=LivingScene.field(api);
+    const ask='Where are the pumpkin’s *seeds*?';
+    q.tip='Seeds grow inside the fruit.';q.clue=null;
+    q.order=[pumpkin,'leaf','stalk'];
+    s.objects=(g,draw,s)=>openCard(g,draw,pumpkin,0,14,284,s.open);
+    await w.tween(.63,k=>deskEl.style.translate='0 '+100*k+'%');deskEl.remove();
+    await field.say(ask);
+    await field.touch({...q,ask,choices:q.order},result,[[pumpkin,19,58,147,137],['leaf',-79,-55,84,72],['stalk',52,-71,62,68]],'ring');
+    await open(api,pumpkin,0,14,k=>s.open=k);await w.wait(.88);
+    const line='Hang up the *words*.';field.say(line);q.tip=clues;
+    await words(api,{ask:line,order:[fruit,petal],choices:[petal,fruit],plant:'tomato'},result,s);
+  }
+  go(1,'fruit',pictures,'Find the *fruit*.',clues.fruit,['ripe','flower']);
+  go(1,'inside',inspect,'Where are the *seeds*?','Seeds grow inside the fruit.',[apple,'leaf']);
+  go(1,'first',pictures,'Which one came *first*?','The apple grew from it.',['flower','ripe']);
+  go(1,'words',words,'Hang up the *words*.',clues,[petal,fruit]);
+  go(2,'next',pictures,'The petals are falling. What comes *next*?','The apple starts very small.',['tiny','ripe','bud']);
+  const later='That one comes later.';
+  const stages=['flower','tiny','big','ripe'],pearStages=['bud','flower','tiny','ripe'],tomatoStages=['flower','tiny','ripe'];
+  go(2,'order',sequence,'Put the pictures in *order*.',later,stages,{sequence:stages});
+  go(2,'gap',sequence,'One picture is *missing*. Find it.','Look for something small and green.',
+    ['tiny','bud','twig'],{sequence:tomatoStages,gap:1});
+  go(2,'grow',pictures,'Which one can grow into an *apple*?','A fruit grows from a flower.',['flower','leaf','twig']);
+  go(2,'seeds',inspect,'Which one has *seeds* inside?','Open it and look.',[apple,carrot,'leaf'],{tabs:true});
+  go(3,'pear',inspect,'Which one is a *fruit*?',clues.fruit,[pear,carrot,'lettuce'],{tabs:true});
+  go(3,'read',point,'Read the word. Find it on the *pear tree*.','It says petal.',[petal,'leaf','twig'],{read:petal,plant:pear});
+  go(3,'pear-order',sequence,'Put the pear’s pictures in *order*.',later,pearStages,{sequence:pearStages,plant:pear});
+  go(3,'branches',pictures,'Which branch will grow *pears*?','A fruit grows from a flower.',['flower','leaves','twig'],{plant:pear});
+  go(3,'three',words,'Hang up all three *words*.',clues,[petal,fruit,seed],{plant:pear});
+  go(1,'tomato',sequence,'Put the tomato’s pictures in *order*.',later,tomatoStages,{sequence:tomatoStages,plant:'tomato',day:true});
   return {title:'From flower to fruit',guided:true,outside:'orchard',questions,cover,show,turn};
 })();
