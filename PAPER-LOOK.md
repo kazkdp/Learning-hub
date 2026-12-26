@@ -79,7 +79,7 @@ One screen, one question, one place to look. The layout is the same in every app
 - **What just happened** is on a strip along the bottom of the screen (section 7). Its place, about 90px, is always kept free, so it never covers the picture or an answer.
 - **Empty page is part of the design.** Don't fill the space under the answers.
 
-**iPad upright, phone:** question at the top, picture in the middle, answers at the bottom near the thumbs. Make the picture and pieces bigger when there is room.
+**iPad upright:** question at the top, picture in the middle, answers at the bottom near the thumbs. Make the picture and pieces bigger when there is room.
 
 **Sizes that work on a laptop**
 
@@ -233,7 +233,7 @@ Look at a screenshot and answer honestly. One "no" means it isn't finished.
 - [ ] Is anything on screen that could go?
 - [ ] Are the pieces big enough to enjoy, not small icons in a big tray?
 - [ ] Does it look like its own app, not a copy of another one in new colours?
-- [ ] Can every word be read easily, and does it all fit at 1366×650, 1024×768, 768×1024 and 390×844?
+- [ ] Can every word be read easily, and does it all fit at 1366×650, 1024×768 and 768×1024? (No phone sizes for games: `RULES.md` §3.)
 - [ ] Is only one thing moving, and does it stop?
 - [ ] Does every key go down and click, does a dragged piece feel as if it fits, and does the strip say how it went?
 - [ ] Are the colours soft and warm, and would they look right beside the hub's front page?

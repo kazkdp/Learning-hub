@@ -14,7 +14,7 @@ Several AI agents work here at the same time, usually on different games. These 
 
 **How a game usually comes together (Kas, 20 Dec 2026):** Claude builds the first version from Kas's idea and registers it; Google AI Studio then fills it out and improves it, inside that game's files.
 
-**Library books (Kas, 22 Dec 2026):** ChatGPT/Codex or Antigravity makes the Library's picture books, whichever Kas asks, following `books/HOW-TO-MAKE-A-BOOK.md` and `books/LIBRARY-RULES.md`. It only writes `books/<slug>/`, the shared word bank in `books/_words/` and `books/catalog.json`, and never touches the Library pages (`library/`), `list.txt`, `kit/`, `tools/` or anything else. **A finished book goes straight live** with `python3 tools/bake-book.py publish <slug>`, without waiting for Claude or for Kas to say publish: Kas reads it on the site and says if something needs fixing. The books still to make are in `books/WAITING-LIST.md`: take one with `start` before making it. Only a book under "Story ready", with its whole story written and agreed by Kas, can be taken (Kas, 24 Dec 2026). That tool is the only way it may change `main`.
+**Library books (Kas, 22 Dec 2026):** **Antigravity is the main maker of the Library's picture books from now on (Kas, 26 Dec 2026)**; ChatGPT/Codex makes one when Kas asks. Before every book, get the latest `main` and read `books/HOW-TO-MAKE-A-BOOK.md`, `books/ART-REQUEST.md` and `books/LIBRARY-RULES.md` again, because they change. **Pictures in Antigravity: always Nano Banana first; when its usage runs out, carry on with OpenAI's `gpt-image-2.6-sunburst` and Kas's API key** (how: `books/ART-REQUEST.md`). It only writes `books/<slug>/`, the shared word bank in `books/_words/` and `books/catalog.json`, and never touches the Library pages (`library/`), `list.txt`, `kit/`, `tools/` or anything else. **A finished book goes straight live** with `python3 tools/bake-book.py publish <slug>`, without waiting for Claude or for Kas to say publish: Kas reads it on the site and says if something needs fixing. The books still to make are in `books/WAITING-LIST.md`: take one with `start` before making it. Only a book under "Story ready", with its whole story written and agreed by Kas, can be taken (Kas, 24 Dec 2026). That tool is the only way it may change `main`.
 
 **Story Time (separate from Library books):** Kas selects finished Library books. ChatGPT/Codex and Antigravity use `tools/bake-story.py` and `story-time/AI-INSTRUCTIONS.md`. The only shared reservation list for these productions is `story-time/WAITING-LIST.md`. Use add on request and start with your own maker name on production day. Only a confirmed claim grants the assignment. For an authorised story release use the tool's publish command, which also updates the Story Time catalogue and its lines in `list.txt`. Never use the Library waiting list for this.
 
@@ -73,7 +73,7 @@ Pull from GitHub into AI Studio before every editing session. If the sync shows 
 | Living Earth (one app, a ladder per topic; Claude writes the scripts in its folder; ChatGPT paints and builds) | `science/living-earth.html`, `science/living-earth/` |
 | Story Time | `story-time/` |
 | School Work (the Crayons books) | `school/` |
-| Library books (ChatGPT/Codex) | `books/` |
+| Library books (Antigravity; ChatGPT/Codex when Kas asks) | `books/` |
 | Library reader | `library/` |
 
 Add a row when you add a game.
@@ -102,7 +102,7 @@ When you change a shared file:
 ## Before it goes live
 
 - `node tools/check-game.mjs <your page>` and `node tools/check-all.mjs` pass (`check-all` runs every check, the unit tests included).
-- You have looked at screenshots and played it in a browser, clicking only what can be seen (a scripted click can press a button a child can't see), on a Chromebook size (1366×650) and a phone size (390×844), with no errors in the console.
+- You have looked at screenshots and played it in a browser, clicking only what can be seen (a scripted click can press a button a child can't see), on a Chromebook size (1366×650) and a tablet both ways (1024×768 and 768×1024), with no errors in the console. Games are not tested on phone sizes; the hub and section pages, `parent-report.html`, `my-stars.html`, the Library and Story Time still are (390×844).
 - Kas has said "publish" or "go live" (Library books are the one exception, above). Then push to `main`, wait up to 10 minutes, and check the live page.
 
 ## Good to know

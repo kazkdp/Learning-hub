@@ -236,7 +236,7 @@ After two makes comes `s45-long`, in every step. The wrong arrow still does what
 | `s46-see` | 2 | say its name; a plain sky, the Moon not shown | When can we see the Moon? | at night, and sometimes in the day | only at night, only in the day | "Think of the blue sky." | "Yes! Sometimes in the day too." |
 | `s46-times` | 3 | label it: three empty tags, on the small arrow, the Moon's ring and the Earth's ring | How long does it take? | one day · about four weeks · one year | the other two | "The Earth turns once." · "The Moon goes round the Earth." · "The Earth goes round the Sun." | "Yes! One day." · "Yes! About four weeks." · "Yes! One year." |
 
-Never ask "What does the Moon go round?", because it goes round the Sun with the Earth too. After `s46-round` the thing goes round once, so he sees that it is true. After `s46-see` the day sky and the night sky open with the Moon in both. Tags keep clear of the rings and arrows: check it on the phone. Notes: 1 "What goes round what, and its light" · 2 "When we see it" · 3 "One day, four weeks, one year". First question: `s46-round` with the Moon.
+Never ask "What does the Moon go round?", because it goes round the Sun with the Earth too. After `s46-round` the thing goes round once, so he sees that it is true. After `s46-see` the day sky and the night sky open with the Moon in both. Tags keep clear of the rings and arrows: check it on an upright tablet. Notes: 1 "What goes round what, and its light" · 2 "When we see it" · 3 "One day, four weeks, one year". First question: `s46-round` with the Moon.
 
 ## 11. The game: Space controller
 
@@ -508,7 +508,7 @@ After each phase:
 - Every new question seen once at 1366×650, with one wrong answer for each kind and one full set of misses in each stage. Both games played to the end, once by drag and once by tap.
 - **The Earth turns the right way:** in stages 43 to 46 and the game, with the Sun on the left, the right and at the top. Morning is where the house comes out of the dark. The dark half faces away from the Sun at every point of the year.
 - **Twelve questions in a row in stages 44, 48 and 52, watching only the joins.** The last picture stays until the next is ready. Nothing flashes back to the main world.
-- **Each stage looked at with your own eyes** at 1366×650 and 390×844, with the five checks in `LEARNED.md`. Say every wrong answer aloud as if it were right. If it could be, tell Kas.
+- **Each stage looked at with your own eyes** at 1366×650 and 820×1180, with the five checks in `LEARNED.md`. Say every wrong answer aloud as if it were right. If it could be, tell Kas.
 - Tags clear of arrows and rings, on both sizes, before and after a tap.
 - One play in calm mode: the year as four still pictures, the turn as a melt from light to dark. One play with sound off and no speech voice.
 - Turning the Earth and the flood at 4 times slowed CPU: they stay smooth enough to follow.

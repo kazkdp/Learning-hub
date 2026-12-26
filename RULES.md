@@ -11,7 +11,7 @@ Last updated: 21 Dec 2026.
 
 ## 1. Who it's for
 
-Built for autistic and SEND learners: Kas's son first (10, Chromebook), then his class and other children, and 🔒 a paid product one day (Kas, 20 Dec 2026). Children may be on a Chromebook, tablet or phone. School order, UK curriculum, British English.
+Built for autistic and SEND learners: Kas's son first (10, Chromebook), then his class and other children, and 🔒 a paid product one day (Kas, 20 Dec 2026). Children play the games on a Chromebook, laptop or tablet; the hub pages, the Library and Story Time also work on a phone (§3). School order, UK curriculum, British English.
 
 🔒 **The hub ends at Year 9**, the end of Key Stage 3 (Kas, 21 Dec 2026). Its school bands run from below Reception to Year 9 (`kit/curriculum.js`); there is no Entry Level, Functional Skills or GCSE, and no page is built above Year 9.
 
@@ -46,7 +46,8 @@ A child who has played one game already knows how every other game starts, shows
 - 🔒 Only one thing on screen telling the child what to do, placed where they are looking.
 - One thing moving at a time. Movement slow and smooth enough to follow; nothing whizzing or flashing.
 - Big targets: at least 48px; keypads and main buttons 52px or more. Works with touch, mouse and keyboard.
-- Chromebook first (1366×650), and it must also work on tablets and phones, upright and sideways. Laptop and tablet fit without scrolling; a phone held upright fits one screen where possible; buttons are never out of reach.
+- Chromebook first (1366×650), and it must also work on tablets, upright and sideways. Laptop and tablet fit without scrolling; buttons are never out of reach.
+- 🔒 Games are not designed for or tested on phones (Kas, 25 Dec 2026). Only the hub and section pages, `parent-report.html`, `my-stars.html`, the Library (`library/`) and Story Time (`story-time/`) keep normal phone support: held upright, they fit one screen where possible. Leave the phone styles already in a game alone.
 - Plain words, British spelling.
 - Scores, percentages, school years and skill numbers are for grown-ups only, never on the child's screen.
 
@@ -241,7 +242,7 @@ Every live page is registered in `kit/curriculum.js` (rules for that in `CURRICU
 - [ ] Wrong answers: no buzzer, greyed out, help steps up, the answer is never the first help; tap guard on.
 - [ ] The frame (§2): same words, 👪 panel, end card, `Stars.done()`.
 - [ ] Calm: one thing moving, one instruction, no scores on the child's screen.
-- [ ] Screen sizes, clicking only what can be seen: 1366×650, 1024×768, 1920×1080, 768×1024, 390×844, 844×390. No console errors.
+- [ ] Screen sizes, clicking only what can be seen: 1366×650, 1024×768, 1920×1080, 768×1024. Phone sizes (390×844, 844×390) only for the hub and section pages, `parent-report.html`, `my-stars.html`, the Library and Story Time, not for games. No console errors.
 - [ ] Works in practice mode, and works when stars.js can't load.
 - [ ] No links off the site; facts checked.
 - [ ] One line in `list.txt`; checked live after publishing (the bar shows the section and a star or charge flies).

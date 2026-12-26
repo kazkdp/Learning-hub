@@ -396,7 +396,7 @@ After each phase:
 - `check-game` passes. `check-all` will only say that the new stages aren't in `kit/curriculum.js` yet, because Claude adds them.
 - Every new question seen once at 1366×650, with one wrong answer for each kind and one full set of misses in each stage. Both games played to the end, once by drag and once by tap.
 - **Twelve questions in a row in stages 35, 38 and 41, watching only the joins.** The last picture stays until the next is ready. Nothing flashes back to the main world.
-- **Each stage looked at with your own eyes** at 1366×650 and 390×844, with the four checks in `LEARNED.md`. Automatic tests missed a black square behind the globe and shadows too small to see.
+- **Each stage looked at with your own eyes** at 1366×650 and 820×1180, with the four checks in `LEARNED.md`. Automatic tests missed a black square behind the globe and shadows too small to see.
 - One play in calm mode, and one with sound off and no speech voice.
 - The page is never wider than the window.
 - A saved game at stage 32 goes on to stage 33. Then play one question in stages 1, 11, 20 and 32. Don't test the older stages again.

@@ -30,7 +30,7 @@ Read this before you write or build anything here. It comes from Kas and his son
 15. **A comparison left something out of the picture.** The right answer and everything that is compared must be there to see. A wrong word may name something that isn't there, but he must not be able to win just by spotting what is missing.
 16. **He met a question about something he had never been shown,** because his save was older than the new lesson. Show at most two new things before a question, the right answer first, and save what he has met.
 17. **An answer had no line of its own.** Every gap, card and place needs a first-miss tip and a "Yes!" line that is about that one.
-18. **A name tag lay on top of the arrow it named,** and brown arrows vanished on brown land. Tags lie clear of arrows, and arrows stand out from every background. Check on the phone size too.
+18. **A name tag lay on top of the arrow it named,** and brown arrows vanished on brown land. Tags lie clear of arrows, and arrows stand out from every background. Check on an upright tablet too.
 19. **A piece behind another one stuck out,** and tapping drew a box round a river. Look at each scene after a tap, not only before it.
 20. **"Included" was said about work that wasn't there.** Go through the script section by section and look for each part in the running app before you call it finished.
 21. **The question gave its own answer away.** "Which star shines on the Moon?" can only be the Sun, so he needn't know anything about the Moon. Never name the group that only the right answer belongs to.
