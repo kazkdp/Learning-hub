@@ -1,6 +1,6 @@
 # Year 1 script: lessons 1 to 12
 
-Lessons 1 to 9 are finished and live. **Lessons 10 to 12 are written and wait for Kas’s yes.** Don’t build them before that. ChatGPT paints, builds, tests and fixes three lessons as one batch. Claude reads its list and publishes. Everything in “How every lesson runs” and “Who does what” in the Reception script still holds.
+Lessons 1 to 9 are finished and live. **Lessons 10 to 12 are agreed (Kas, 26 Dec 2026) and ready to build.** ChatGPT paints, builds, tests and fixes three lessons as one batch. Claude reads its list and publishes. Everything in “How every lesson runs” and “Who does what” in the Reception script still holds.
 
 ## What is new in Year 1
 

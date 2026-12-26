@@ -6,7 +6,7 @@ For the next Claude thread. Written 26 Dec 2026.
 
 - The app is being rebuilt from Reception up, then Years 1 to 4 again. The old lessons were crowded, looked less like paper than Living Earth, and gave him things to do that taught nothing.
 - **Live:** all six Reception lessons, and Year 1 lessons 1 to 9. Everything after that is still an old lesson, and stays live until its new one is ready. No new old-style lessons, and no Years 5 and 6 yet.
-- **Written, waiting for Kas’s yes:** the script for Year 1 lessons 10 to 12 (Fur and milk, Five drawers, Dinner time), in `SCRIPT-YEAR-1.md`.
+- **Agreed by Kas on 26 Dec, ChatGPT builds them next:** Year 1 lessons 10 to 12 (Fur and milk, Five drawers, Dinner time), in `SCRIPT-YEAR-1.md`, on the branch `living-things-year-1-lessons-10-12`.
 - **Not written yet:** the scripts for lessons 13 and 14 (Make a picnic, Who ate it?). Their plan is in `PLAN-YEAR-1.md`, and Kas agreed it on 26 Dec.
 - After lesson 14, Year 1 is finished. “Living or not living” (`living-or-not`) then comes out of Year 1, because Year 2 teaches it. Then the Year 2 plan comes next, made the same way.
 
