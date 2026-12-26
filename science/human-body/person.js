@@ -168,11 +168,12 @@
         const w = Q.w * size, h = w * cut.px[1] / cut.px[0];
         e = things[n] = node('g', {}, '<image href="' + cut.src + '" x="' + -w / 2 + '" y="' + -h / 2 + '" width="' + w + '" height="' + h + '"/>'); e.big = h;
         // in a hand it is under the fingers from the side, and on the open palm from the front; a friend stands inside the arms
+        if (soft && n === 'friend') { e.setAttribute('data-layer', 'friend'); soft.hug(e.firstChild, Q.x, Q.y, w, h); }
         const before = Q.back ? null : n === 'friend' ? piece.upperArmR : Q.at && who.side ? piece[Q.at] : null;
         if (before) before.before(e); else g.querySelector('[data-things="' + (Q.back ? 'back' : 'front') + '"]').appendChild(e);
       }
       let x = n === 'ball' && !who.side ? who.parts.head.at[0] - 150 * size : Q.x * size + who.box[0] * (who.side ? 1 : 0), y = Q.y * size, r = 0;
-      if (Q.at) { const m = T[Q.at], p = soft ? soft.point(Q.at, a) : through(m, where(n, spotOf(Q.at))); const off = (who.side && Q.side) || Q.off; x = p[0] + off[0] * size; y = p[1] + off[1] * size + (a[n + 'Y'] || 0); if (Q.turns) r = a[n + 'R'] || 0; } else { x += a[n + 'X'] || 0; y += a[n + 'Y'] || 0; r = a[n + 'R'] || 0; }
+      if (Q.at) { const m = T[Q.at], p = soft ? soft.current(Q.at) : through(m, where(n, spotOf(Q.at))); const off = (who.side && Q.side) || Q.off; x = p[0] + off[0] * size; y = p[1] + off[1] * size + (a[n + 'Y'] || 0); if (Q.turns) r = a[n + 'R'] || 0; } else { x += a[n + 'X'] || 0; y += a[n + 'Y'] || 0; r = a[n + 'R'] || 0; }
       e.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + r.toFixed(1) + ')'); e.setAttribute('opacity', Math.max(0, Math.min(1, k)));
       if (e.bite !== (a[n + 'Bite'] || 0)) {   // eaten from the top, a bite at a time
         e.bite = a[n + 'Bite'] || 0; const im = e.firstChild, w = Q.w * size, h = e.big, y0 = -h / 2 + h * e.bite;
@@ -235,7 +236,9 @@
       if ('drink' in a) drink(a.drink, T);
       for (const n in EXTRA) if (n in a) EXTRA[n](a[n] || 0, { g, a, T, piece, who, size, part: (p) => part(who, p), node, keep: extra[n] = extra[n] || {} });
       if ('prints' in a) footprints(a.prints ? a.walk || 0 : 0);
-      if (soft) soft.goal(a);
+      if (soft) soft.goal(a, () => {
+        for (const n in things) if (THINGS[n].at && a[n]) thing(n, a[n], T, a);
+      });
     }
     /* My skin feels it: soft rings go out from the place on it that is touched, and are gone. */
     function feel(x, y, r) {
@@ -403,6 +406,7 @@
     softView('me', 'body', { box: A.box('front'), hits, anchors });
     const [x, y, w, h] = A.box('front');   // the same person with room to jump: the head stays on the page
     A.addView('meRoom', { box: [x, y - 100, w, h + 100], hits, anchors, draw: () => svg('body') });
+    softView('meRoom', 'body', { box: [x, y - 100, w, h + 100], hits, anchors });
     // the feather is on one place (my skin, Year 1)
     [['meFeather', 'arm', 20, 0], ['footFeather', 'foot', 26, -30], ['tummyFeather', 'tummy', 150, 10]].forEach(([v, n, dx, dy]) => A.addView(v, { box: A.box('front'), hits, anchors, draw: () => '<g data-bright="' + (anchors[n][0] + dx - 30) + ' ' + (anchors[n][1] + dy - 70) + ' 90 100">' + svg('body', null, { feather: 1, featherX: anchors[n][0] + dx, featherY: anchors[n][1] + dy }) + '</g>' }));
   }

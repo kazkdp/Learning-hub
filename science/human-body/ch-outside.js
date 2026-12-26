@@ -47,14 +47,14 @@
   const find = (id, view, ask, clue, ...wrong) => ({ id, view, with: wrong, ask, clue, then: 'This is ' + (/^[aeiou]/.test(id) ? 'an ' : 'a ') + id + '.' });
   // what each part can do; the right answer does it
   const USE = {
-    foot: { id: 'foot', view: 'me', with: ['hand'], ask: 'What kicks the ball?', pic: 'ball', clue: 'The ball is on the ground.', do: 'punt', then: 'My foot kicks the ball.' },
-    clap: { id: 'hand', view: 'me', with: ['foot'], ask: 'What claps?', clue: 'They are at the ends of my arms.', do: 'clap', then: 'My hands clap.' },
-    leg: { id: 'leg', view: 'meRoom', with: ['arm'], ask: 'What jumps?', clue: 'They go down to my feet.', do: 'jump', then: 'My legs jump!' },
-    cup: { id: 'hand', view: 'me', with: ['ear', 'foot'], ask: 'What picks up the cup?', pic: 'cup', clue: 'It has fingers to hold with.', do: 'cup', then: 'My hand picks up the cup.' },
-    head: { id: 'head', view: 'me', with: ['hand', 'foot'], ask: 'What nods to say yes?', clue: 'It is at the top.', do: 'nod', then: 'My head nods. Yes!' },
+    foot: { id: 'foot', view: 'meSoft', with: ['hand'], ask: 'What kicks the ball?', pic: 'ball', clue: 'The ball is on the ground.', do: 'punt', then: 'My foot kicks the ball.' },
+    clap: { id: 'hand', view: 'meSoft', with: ['foot'], ask: 'What claps?', clue: 'They are at the ends of my arms.', do: 'clap', then: 'My hands clap.' },
+    leg: { id: 'leg', view: 'meRoomSoft', with: ['arm'], ask: 'What jumps?', clue: 'They go down to my feet.', do: 'jump', then: 'My legs jump!' },
+    cup: { id: 'hand', view: 'meSoft', with: ['ear', 'foot'], ask: 'What picks up the cup?', pic: 'cup', clue: 'It has fingers to hold with.', do: 'cup', then: 'My hand picks up the cup.' },
+    head: { id: 'head', view: 'meSoft', with: ['hand', 'foot'], ask: 'What nods to say yes?', clue: 'It is at the top.', do: 'nod', then: 'My head nods. Yes!' },
     mouth: { id: 'mouth', view: 'myFace', with: ['ear', 'nose'], ask: 'What eats the apple?', pic: 'apple', clue: 'It has teeth inside.', do: 'chew', then: 'My mouth eats the apple.' },
-    hug: { id: 'arm', view: 'me', with: ['leg', 'head'], ask: 'What gives a hug?', clue: 'They go round somebody.', do: 'hug', then: 'My arms hug.' },
-    wave: { id: 'hand', view: 'me', with: ['foot', 'tummy'], ask: 'What waves goodbye?', clue: 'It is at the end of my arm.', do: 'wave', then: 'My hand waves goodbye.' },
+    hug: { id: 'arm', view: 'meSoft', with: ['leg', 'head'], ask: 'What gives a hug?', clue: 'They go round somebody.', do: 'hug', then: 'My arms hug.' },
+    wave: { id: 'hand', view: 'meSoft', with: ['foot', 'tummy'], ask: 'What waves goodbye?', clue: 'It is at the end of my arm.', do: 'wave', then: 'My hand waves goodbye.' },
   };
   // the parts that bend, and what they move
   const ELBOW = 'It is in the middle of my arm.', KNEE = 'It is in the middle of my leg.', NECK = 'It is between my head and my shoulders.', SHOULDER = 'It is at the top of my arm.', CHEST = 'It is at the front, above my tummy.';
@@ -167,7 +167,7 @@
         { note: '3 parts glow', mix: [{ k: 'tap', goes: [USE.cup, USE.head, USE.mouth] }] },
         { note: 'Hug and wave', mix: [{ k: 'tap', goes: [USE.hug, USE.wave] }] },
       ],
-      another: [{ k: 'tap', goes: [{ ...USE.foot, view: 'kid' }, { ...USE.clap, view: 'kid' }, { ...USE.mouth, view: 'kidFace' }, { ...USE.wave, view: 'kid' }] }] },
+      another: [{ k: 'tap', goes: [{ ...USE.foot, view: 'kidSoft' }, { ...USE.clap, view: 'kidSoft' }, { ...USE.mouth, view: 'kidFace' }, { ...USE.wave, view: 'kidSoft' }] }] },
     { id: 'more', name: 'Parts that bend', short: 'Parts that bend', band: 'y1', skill: 'Body parts', same: true,
       line: 'My elbow bends my arm. My knee bends my leg. My neck moves my head. My shoulder moves my whole arm.',
       steps: [

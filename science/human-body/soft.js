@@ -145,7 +145,7 @@
   // a bone doesn't bend: under the skin the thigh turns at the hip and nowhere else
   const bony = (N) => N.bony || (N.bony = N.w.map((v, i) => (i % 7 === 2 || i % 7 === 6 ? ease((v - 0.08) / 0.38) : v)));
   const tmp = [0, 0];
-  function drawNet(N, layers, g, b, pen, w, h) {   // layers: [which painting, how solid]
+  function drawNet(N, layers, g, b, pen, w, h, friend) {   // layers: [which painting, how solid]
     const SPARE = N.spare;
     if (sheet.width < w || sheet.height < h) { sheet.width = Math.max(w, sheet.width); sheet.height = Math.max(h, sheet.height); }
     gl.bindBuffer(gl.ARRAY_BUFFER, N.uv); gl.vertexAttribPointer(G.u, 2, gl.FLOAT, false, 0, 0);
@@ -175,6 +175,25 @@
     pen.globalAlpha = 1;
     seen.forEach(([n, solid], i) => { if (i) use(n); draw(w, h, 0, 1); pen.globalAlpha = solid; pen.drawImage(sheet, 0, 0, w, h, 0, 0, w, h); });
     pen.globalAlpha = 1;
+    // The child goes between the body and the arms. The net stores the arms last.
+    if (friend) {
+      const { image, x, y, width, height, opacity } = friend;
+      pen.globalAlpha = opacity;
+      pen.drawImage(image, (x - width / 2 - SPARE[0]) * w / SPARE[2], (y - height / 2 - SPARE[1]) * h / SPARE[3], width * w / SPARE[2], height * h / SPARE[3]);
+      pen.globalAlpha = 1;
+      if (N.arms == null) {
+        let start = N.tris.length;
+        while (start > 0) {
+          const i = N.tris[start - 1] * 7;
+          if (N.w[i] + N.w[i + 4] < 0.9) break;
+          start -= 6;
+        }
+        N.arms = start;
+      }
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawElements(gl.TRIANGLES, N.tris.length - N.arms, gl.UNSIGNED_SHORT, N.arms * 2);
+      pen.drawImage(sheet, 0, 0, w, h, 0, 0, w, h);
+    }
   }
 
   /* ---------- one person on the page ----------
@@ -203,7 +222,9 @@
       for (let i = 0; i < N.n; i++) { const e = (N.at[i * 2] - p[0]) ** 2 + (N.at[i * 2 + 1] - p[1]) ** 2; if (e < d) { d = e; best = i; } }
       return (held[n] = [p[0], p[1], best * 7]);
     }
-    function point(n, a) { const [x, y, i] = hold(n), o = goals(a, scratch), p = N.out(place(N, x, y, N.w, i, o, 0, [0, 0])); return [p[0] + o.x, p[1] + o.y]; }
+    function position(n, o) { const [x, y, i] = hold(n), p = N.out(place(N, x, y, N.w, i, o, 0, [0, 0])); return [p[0] + o.x, p[1] + o.y]; }
+    const point = (n, a) => position(n, goals(a, scratch));
+    let carry, friend;
     // the canvas lies under the picture's own svg, so taps, glows, names and things in the hand stay as they are
     function lay() {
       const svg = g.ownerSVGElement, page = svg && svg.parentElement; if (!page) return false;
@@ -248,23 +269,63 @@
       if (first) { Object.assign(now, want); for (const k of KEYS) last[k] = want[k]; } else follow(dt);
       clock += dt;
       if (!list.every((l) => N.tex[l].t && N.tex[l + ' edge'].t)) return;
-      const L = layers(), look = L.join(), busy = look !== looks || KEYS.some((k) => Math.abs(speed[k]) > 0.05);
+      const L = layers(), look = L.join() + (friend?.opacity || 0), busy = look !== looks || KEYS.some((k) => Math.abs(speed[k]) > 0.05);
       if (!first && !busy && t - drawn < (calm ? 200 : 45)) return;   // only breathing: fewer drawings do
       if (!lay()) return;
       drawn = t; looks = look;
-      drawNet(N, L, now, calm ? 0 : Math.sin(clock * 1.6), pen, canvas.width, canvas.height);
+      drawNet(N, L, now, calm ? 0 : Math.sin(clock * 1.6), pen, canvas.width, canvas.height, friend?.opacity ? friend : null);
+      if (carry) carry();
       if (first) { first = false; g.classList.add('is-soft'); }
     }
     requestAnimationFrame(frame);
     // when it has come to rest: names and rings wait for this (never longer than a second)
     const settled = async () => { for (let i = 0; i < 20 && !first && !broken; i++) { if (KEYS.every((k) => Math.abs(want[k] - now[k]) < 0.7)) return; await new Promise((r) => setTimeout(r, 50)); } };
-    return { goal(a) { goals(a, want); }, point, settled };
+    return {
+      goal(a, followHand) { goals(a, want); carry = followHand; if (friend) friend.opacity = a.friend || 0; },
+      current: (n) => first || broken ? position(n, want) : position(n, now),
+      hug(image, x, y, width, height) { friend = { image, x, y, width, height }; },
+      point, settled,
+    };
   }
 
   /* ---------- its own moves: slow, small, and one thing at a time ---------- */
   const again = (n, list) => (still() ? list.slice(0, 1) : Array.from({ length: n }, () => list).flat());
   const drop = (t) => t * t;
+  const rise = (t) => 1 - drop(1 - t);
+  const crouch = (C, v) => C.ground({ hipR: v, hipL: v, kneeR: -2 * v, kneeL: -2 * v, ankleR: v, ankleL: v });
+  const jump = (C, v) => [[{ ...crouch(C, 0), y: -(24 + v) * C.size }, 450, rise], [crouch(C, 0), 420, drop], [{ dip: 1 }, 120, ease, 'stamp'], [{ dip: 0 }, 300]];
+  function clap(C) {
+    const y = C.point('chest')[1] + 144 * C.size;
+    const hands = (gap) => C.both([C.mid() - gap * C.size, y]);
+    const out = hands(72), shut = hands(C.who === 'child' ? 22 : 0);
+    return { from: 0, to: 1, goal: 0.75, point: 'handR', hang: [-1.2, 0.4],
+      set: (v) => Object.fromEntries(Object.keys(out).map((k) => [k, mix(out[k], shut[k], v)])),
+      after: async (P) => {
+        if (!await P.to(shut, 300)) return false;
+        await P.settled(); root.BodySounds?.play('clap');
+        return P.to(shut, 450);
+      } };
+  }
   const MOVES = {
+    eat: (_, C) => {
+      const [x, y] = C.point('mouth'), bite = C.reach('handR', [x - 4, y + 42]);
+      return [[{ apple: 1 }, 400], [bite, 1550], [bite, 650], [{ appleBite: 0.42 }, 300]];
+    },
+    cup: () => {
+      const up = { armR: 29, elbowR: -110 };
+      return [[{ cup: 1 }, 400], [up, 1250], [up, 800]];
+    },
+    hug: (_, C) => {
+      const around = C.both([C.mid() - 52, C.point('tummy')[1] + 98]);
+      return [[{ friend: 1 }, 600], [around, 1250], [around, 900]];
+    },
+    clap: (_, C) => {
+      const hands = clap(C), shut = hands.set(1);
+      return [[hands.set(0), 1100], [shut, 650], [shut, 240], [shut, 450, ease, 'clap']];
+    },
+    jump: (still, C) => [[crouch(C, 18), 800], ...(still ? [[crouch(C, 0), 220]] : jump(C, 18))],
+    punt: (_, C) => [[{ ball: 1 }, 450], [{ hipR: 10 }, 650], [{ hipR: 18, ballX: -104 * C.size, ballR: -120 }, 900, rise]],
+
     nod: () => again(2, [[{ nod: 1 }, 520], [{ nod: 0 }, 560]]),
     tip: () => again(1, [[{ head: 13 }, 800], [{ head: -13 }, 1200]]),
     lift: () => [[{ armR: 91, armL: 91, elbowR: 6, elbowL: 6 }, 1300], [{ armR: 93, armL: 93 }, 800]],   // (higher, and the hands would leave the picture)
@@ -277,6 +338,15 @@
     stamp: () => [[{ hipR: 20, ankleR: -5 }, 850], [{ hipR: 20 }, 180], [{ hipR: 0, ankleR: 0 }, 230, drop], [{ dip: 1 }, 100, ease, 'stamp'], [{ dip: 0 }, 260]],
   };
   const PULLS = {
+    handsIn: clap,
+    down: (C) => ({ from: 0, to: 23, goal: 11, point: 'tummy', set: (v) => crouch(C, v), hang: [1.6, 0],
+      after: async (P, v) => {
+        for (const [pose, ms, curve, sound] of jump(P, v)) {
+          if (sound) root.BodySounds?.play(sound);
+          if (!await P.to(pose, ms, curve)) return false;
+        }
+        return true;
+      } }),
     armUp: { from: 0, to: 120, goal: 62, point: 'handR', set: (v) => ({ armR: v }), hang: [-0.4, 1.1] },
     headTip: { from: -22, to: 22, goal: 11, start: 0, point: 'headTop', set: (v) => ({ head: v }), hang: [-1.1, -0.2], after: (P) => P.rest(1000) },
     footOut: { from: 0, to: 30, goal: 13, point: 'footR', set: (v) => ({ hipR: v, kneeR: -v * 0.1, ankleR: -v * 0.25 }), hang: [-1, -1.2],

@@ -100,13 +100,13 @@
     ], end: 'Now you name more.', first: 'hand' },
 
     useit: { beats: [
-      { enter: 'me' },
+      { enter: 'meSoft' },
       { does: 'eat', say: 'My mouth eats.' },
       { does: 'wave', say: 'My hand waves.' },
       { does: 'hug', say: 'My arms hug.' },
       { become: 'side', which: 'body' },
       { pull: 'kickBall', tag: 'pull', ask: 'Pull my foot back, then let go.', then: 'My foot kicks the ball.' },
-      { become: 'me', which: 'body' },
+      { become: 'meSoft', which: 'body' },
       { stand: [0.5, 0.86] },
       { pull: 'handsIn', tag: 'push', ask: 'Push my hands together.', then: 'My hands clap.' },
       { pull: 'down', tag: 'pull', ask: 'Pull me down, then let go.', then: 'My legs jump!' },
