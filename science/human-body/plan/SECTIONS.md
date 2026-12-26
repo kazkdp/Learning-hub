@@ -32,7 +32,8 @@ If usage runs out in the middle: the next session starts at the first line that 
 | | **Fresh check of sections 4 to 6** | 12 to 26, every scene and question played | **done** 26 Dec, branch `claude/project-thread-6lfb1r`. Section 7 starts here |
 | 7 | **Year 3** | 27 to 30, 35, 37, 40 to 42, and take out `armbones`, `legbones`, bones `label`, muscles `back` | **done** 26 Dec, branch `claude/project-thread-96vemu`. Section 8 starts here |
 | 8 | **Year 4** | 45, 46, 51, 52, 54, and take out food `label` and `check` | **done** 26 Dec, branch `claude/project-thread-2zun8t`. Section 9 starts here |
-| 9 | **Years 5 and 6** | 58 to 60, 63, 67, 71 to 74 | not started |
+| 9 | **Years 5 and 6** | 58 to 60, 63, 67, 71 to 74 | **done** 26 Dec, branch `claude/project-thread-e5wgh0` |
+| | **Fresh check of sections 7 to 9** | 27 to 74 where rebuilt, every scene and question played | next: start from section 9's branch |
 | 10 | **Finish.** Swap every stand-in picture. Play the whole route once from Reception to Year 6. Old saves load. Grown-ups pages, home cards and the "he showed me" tick (say what `kit/` needs, and ask Kas). Update `CLAUDE.md`, the review's seven faults ticked off, a short list for Kas to play | all | not started |
 
 Sections 1 and 7 are the biggest. If one is too big for a sitting, push what is done, write the exact next step here, and stop.
@@ -61,6 +62,8 @@ Look at these five when you first use them:
 
 **Section 8, small changes from the plan:** chewing is two pulls of the jaw (letting go closes it). "Which part did this?" and "Which tooth did it?" show one big picture with the answers as cards. In `brush` the hole never mends: he pulls the days back to before it, and the person says that a dentist mends holes. The drinks, and toothpaste, brush, spit, are taught in a short scene just before step 3.
 
+**Section 9, small changes from the plan:** the heights in lesson 59 are the middle line of the UK charts for boys, rounded, 0 to 18 (`HEIGHT` in `ages.js`). Long lessons teach in two or three parts: the later part comes just before the step that asks it (`before`). In lesson 72 the arm is asked before the stairs, and the leg muscle is said but not drawn. In lesson 73 the cake comes first and the teeth and jars come before steps 2 and 3. In lesson 74 the vape, and sweets that may be medicine, are taught in a line each, because both are asked. Gran's tablets are shown on the table without Gran. The Grown-ups corner has "Teach it" and "Leave it out" for lesson 74: it must stay the last lesson in `care`, because leaving it out must not move any other.
+
 ## Found by the fresh check: watch for these in new lessons
 
 - **Nothing goes behind the bar at the top.** A person standing at full size has almost no room above the head. Before a jump use `{ stand: [0.5, 0.86] }` in a scene (`become` puts the size back, so say it again after one), and the view `meRoom` or `kidRoom` in a question. An arm straight up needs the same.
@@ -74,6 +77,8 @@ Look at these five when you first use them:
 
 ## Known faults
 
+- The two hearts at rest (`weeks`) beat one after the other with a sound for each. Nobody has listened to them yet.
+- On a tablet held upright, the wide rooms (`nights`, `medRoom`, `glassRoom`) fill the width but leave space above and below.
 - `scenes.cjs` doesn't play the short scenes before a later step (`before`). Section 7's were played by hand.
 - The heartbeat that speeds up and slows down in `moving` is made in code and nobody has listened to it yet.
 - On a tablet held upright the family (`order`) is small, because four people stand side by side.

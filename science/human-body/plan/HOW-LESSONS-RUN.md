@@ -114,6 +114,15 @@ Lesson 1 (`big`) is the model: its scene in `scenes.js`, its questions in `ch-ou
 - After a `tap` in a scene, add `{ clear: true }` before the next thing, or the green ring stays on the old answer.
 - Hang a pull's tag away from the paper hand (above it, not below), or the hand covers the word.
 
+**Added in section 9** (models: `scenes-y56.js` `fast`, `changes`, `platetotoe`; `scenes-care.js` `weeks`, `habits`, `medicines`):
+
+- `ages.js`: six people, a door with real marks, a lens that ages with me. `blood.js`: a map of me with a round window, for blood and food. `weeks.js`: weeks, nights and years on a ribbon he pulls.
+- A pull along a ribbon: hang its tag to the left (`hang: [-1.4, -0.2]`), so it never covers the weeks or the names.
+- Leave about 90 units of empty room above a room's tallest thing (`box`), or the question card covers it in the scene.
+- `add(cls, control, true)` in `moving.js`: for a picture with other moving pictures inside it.
+- Four or more pictures to put in order: keep the question on one or two lines, or the cards run under the strip at 1366 x 650.
+- The pictures of every room in a scene are now fetched when it starts.
+
 ## How it fits the app
 
 - New scenes stay in the scene lists that `theatre.js` plays. The person and the pulls are new beats in it. Questions use the kinds that `game.js` and `games.js` already have wherever they fit (tap, name, jobTap, choose, sort, order, place, label, press).

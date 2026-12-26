@@ -172,7 +172,8 @@
 
   /* ---------- answer pictures ---------- */
   const P = A.props = A.props || {};
-  const slim = (k) => [190, 420, '<g transform="translate(95 4) scale(' + k + ' 1)">' + pic('side-arm', -AW * 0.3, 0, AW * 0.6) + '</g>'];
+  // my arm below the elbow, large enough to see that one is thinner
+  const slim = (k) => { const id = M.id('slim'), h = 470, w = h * AW / AH; return [230, 290, '<clipPath id="' + id + '"><rect width="230" height="290"/></clipPath><g clip-path="url(#' + id + ')"><g transform="translate(115 ' + (284 - h) + ') scale(' + k + ' 1)">' + pic('side-arm', -w / 2, 0, w) + '</g></g>']; };
   P['arm-thin'] = slim(0.62); P['arm-thick'] = slim(1);
   const three = (on) => [250, 560, [['dancing', 0], ['bed', 1], ['foods-well', 2]].map(([n, i]) => { const y = 94 + i * 186, p = P[n], c = C[n], x = 125; return '<circle cx="' + x + '" cy="' + y + '" r="88" fill="' + (on.includes(i) ? '#FBF6EA' : 'none') + '" stroke="#CDBE9E" stroke-width="4"' + (on.includes(i) ? '' : ' stroke-dasharray="10 9"') + '/>' + (!on.includes(i) ? '' : c ? mid(n, x, y, Math.min(140, 142 * c.px[0] / c.px[1])) : '<svg x="' + (x - 62) + '" y="' + (y - 62 * p[1] / p[0]) + '" width="124" height="' + 124 * p[1] / p[0] + '" viewBox="0 0 ' + p[0] + ' ' + p[1] + '">' + p[2] + '</svg>'); }).join('')];
   P['week-all'] = three([0, 1, 2]); P['week-sleep'] = three([1]); P['week-food'] = three([2]);
