@@ -7,7 +7,7 @@
    Ollie talks about himself, in lines of a few words, and never asks or tells the child anything while he has the hand. */
 (function () {
   'use strict';
-  const TAP = ['tap', 'jobTap', 'side', 'press', 'touch'], CARD = ['name', 'job', 'choose', 'missing', 'next', 'cause'];
+  const TAP = ['tap', 'jobTap', 'side', 'press', 'touch'], CARD = ['name', 'job', 'choose', 'missing', 'next', 'cause', 'plate'];
   const wayOf = (kind) => TAP.indexOf(kind) >= 0 ? 'tap' : CARD.indexOf(kind) >= 0 ? 'card' : kind === 'years' ? 'pull' : kind;
   // [what he is going to do, what he says as he does it]
   const DOING = {
@@ -27,6 +27,7 @@
     brain: ['I tap the brain first.', 'Now I tap the part that moves.'],
     mend: ['I put each piece at its joint.'],
     years: ['I pull the years along.'],
+    plate: ['I fill all three jars.'],
     feed: ['I pick the teeth.', 'Now I move the food along.'],
   };
   const doing = (kind) => DOING[kind] || DOING[wayOf(kind)] || ['I do this one.'];
@@ -39,6 +40,7 @@
     if (it.kind === 'follow') return it.path.length - 1;
     if (it.kind === 'gap') return it.answers.length;
     if (it.kind === 'feed') return 5;
+    if (it.kind === 'plate') return 3;
     return 2;
   }
   // The same puzzle again, as it was before it was put on the screen: Ollie's example is also the child's first go.

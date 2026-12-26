@@ -13,6 +13,7 @@
      brain   send a message from the brain to the part that must move { n }
      mend    the paper person's loose pieces: drag each one to its joint { kinds: ['arm', 'leg'], view }   mend.js
      years   pull the ribbon of years, and stop where the person is a child { from: [0, 20] }                grow.js
+     plate   put foods on a plate until three jars are full { foods, tips }                plate.js
      feed    pick the teeth, then move the food all the way through   { n }
 
    The games never have a timer, a score or a way to lose (Kas). A piece in the wrong place glides back, and a wrong
@@ -998,6 +999,40 @@
       },
     };
 
-    return { sort, gap, press, cause, slide, follow, mixed, who, brain, feed, mend, years };
+    /* ======================================================================
+       MAKE A PLATE (Year 3, plate.js): any food that fills an empty jar goes on; done when all three jars are full
+       ====================================================================== */
+    const plate = {
+      make(it) { it.view = 'plateEmpty'; it.foods = shuffle(it.spec.foods); it.on = []; return it; },
+      empty: (it) => BodyPlate.JARS.filter((j) => !it.on.some((f) => BodyPlate.JOB[f] === j)),
+      show(it) {
+        it.P = BodyPerson.of(G.fig());
+        it.foods.forEach((id) => G.addCard({ word: AT.BY[id] ? AT.word(id) : (G.CH.OPTS[id] || { word: id }).word, pic: pic(id), id, onTap: () => plate.pick(it, id) }));
+        return { text: 'Make a plate that fills all three jars.' };
+      },
+      pick(it, id) {
+        if (it.busy || it.on.includes(id)) return;
+        if (!plate.empty(it).includes(BodyPlate.JOB[id])) { G.miss('plate: ' + id, 'c' + id); G.wobble(G.cardFor(id)); plate.help(it, S.misses); return; }   // that jar is full already
+        return plate.add(it, id);
+      },
+      async add(it, id) {
+        const b = G.cardFor(id); it.on.push(id); it.busy = true; b.classList.add('is-used'); b.disabled = true;
+        if (!S.demo) { G.sound('tick'); $('tip').textContent = ''; }
+        it.P.play('add-' + id); await wait(G.motionOK() ? 1500 : 500);
+        it.busy = false; if (G.current() === it && !S.demo && !plate.empty(it).length) G.right();
+      },
+      help(it, m) {
+        const j = plate.empty(it)[0], fits = it.foods.find((f) => BodyPlate.JOB[f] === j), line = it.spec.tips[j];
+        if (m <= 1) { G.tip(line, line.match(/[^.?]+[.?]/g).map((x) => x.trim())); return; }
+        if (m === 2) { G.cardFor(fits).classList.add('is-hint'); G.tip('Look at the one that glows.'); return; }
+        S.support = 'assisted'; plate.add(it, fits);
+      },
+      said: () => 'Now my body has what it needs.',
+      async demo(it, o) {
+        for (const j of BodyPlate.JARS) { const f = it.foods.find((x) => BodyPlate.JOB[x] === j); await o.tap(G.cardFor(f)); await plate.add(it, f); o.bead(); await o.wait(300); }
+      },
+    };
+
+    return { plate, sort, gap, press, cause, slide, follow, mixed, who, brain, feed, mend, years };
   }
 })();

@@ -206,11 +206,16 @@
   S.senses = {
     myeye: { beats: [
       { enter: 'front' },
-      { close: 'eye', from: 'eye', say: 'Let\u2019s look closely at my eye.' },
+      { close: 'eyeBlink', from: 'eye', say: 'Let\u2019s look closely at my eye.' },
       { label: 'iris', place: 'left', say: 'The coloured ring is called the iris.' },
       { label: 'eyeWhite', say: 'This is the white of my eye.' },
       { label: 'eyelid', say: 'This is my eyelid.' },
-      { move: 'Close your eyelids. Now open them!' },
+      { clear: true },
+      { does: 'dusty', say: 'Look, a tiny bit of dust.' },
+      { pull: 'lidDown', tag: 'pull', rest: false, ask: 'Pull my eyelid down.' },
+      { pull: 'lidUp', tag: 'pull', rest: false, ask: 'Now pull it up.', then: 'The dust has gone.' },
+      { say: 'Blinking keeps my eye clean and wet.' },
+      { move: 'Now you. Close your eyelids. Now open them.' },
       { label: 'pupil', place: 'left', say: 'The black circle is my pupil. It lets light in.' },
       { clear: true },
       { tap: 'pupil', ask: 'Tap my pupil.', then: 'Yes! My pupil.' },
@@ -228,6 +233,25 @@
       { clear: 'all' },
       { tap: 'brain', ask: 'Tap where the message goes.', then: 'Yes! To my brain.' },
     ], end: 'Now you send the message.' },
+
+    light: { beats: [
+      { enter: 'lightRoom' },
+      { say: 'The lamp gives light. I see the ball.' },
+      { pull: 'lampDown', tag: 'turn', rest: false, ask: 'Turn the lamp down.', then: 'No light. I can\u2019t see the ball.' },
+      { say: 'Dark means there is no light.' },
+      { pull: 'lampUp', tag: 'turn', rest: false, ask: 'Turn it up again.', then: 'The ball was there all the time.' },
+      { pull: 'lampDown', tag: 'turn', rest: false, ask: 'And down once more.' },
+      { does: 'torchComes', say: 'A torch gives light too.' },
+      { pull: 'torchFind', tag: 'move', rest: false, ask: 'Move the light. Find my shoe.', then: 'There is my shoe!' },
+      { say: 'I see only what the light touches.' },
+    ], end: 'Now you tell me about light.', before: { 1: { beats: [
+      { prop: 'sun', at: [0.3, 0.44], tallAt: [0.3, 0.36], h: 260, say: 'The Sun gives light.' },
+      { prop: 'candle', at: [0.7, 0.44], tallAt: [0.7, 0.36], h: 260, say: 'A candle gives light too.' },
+      { clear: 'all' },
+      { prop: 'ball', at: [0.3, 0.44], tallAt: [0.3, 0.36], h: 220, say: 'A ball does not give light.' },
+      { prop: 'book', at: [0.7, 0.44], tallAt: [0.7, 0.36], h: 220, say: 'A book does not. They need light to be seen.' },
+      { clear: 'all' },
+    ], end: 'Now you tell me.' } } },
 
     hear: { beats: [
       { enter: 'front' },

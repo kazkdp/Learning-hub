@@ -11,7 +11,8 @@ const LESSONS = [['outside', 'face', '1024x768'], ['outside', 'name', '768x1024'
   ['outside', 'senses', '1024x768'], ['outside', 'smelltaste', '768x1024'], ['outside', 'skin', '1366x650'], ['outside', 'scenes', '1024x768'],
   ['outside', 'back', '1366x650'], ['outside', 'missing', '768x1024'], ['growing', 'grow', '1366x650'], ['growing', 'order', '1024x768'], ['breathing', 'air', '768x1024'],
   ['care', 'needs', '1366x650'], ['care', 'foodjobs', '1024x768'], ['care', 'moving', '768x1024'], ['care', 'germs', '1366x650'], ['care', 'sleep', '1024x768'],
-  ['bones', 'jobs', '1366x650'], ['bones', 'feel', '768x1024'], ['bones', 'build', '1024x768'], ['bones', 'joints', '1366x650'], ['muscles', 'label', '768x1024']]
+  ['bones', 'jobs', '1366x650'], ['bones', 'feel', '768x1024'], ['bones', 'build', '1024x768'], ['bones', 'joints', '1366x650'], ['muscles', 'label', '768x1024'],
+  ['senses', 'myeye', '1366x650'], ['senses', 'light', '768x1024'], ['care', 'suncare', '1024x768'], ['care', 'plate', '1366x650']]
   .filter(([, id]) => process.argv.length < 3 || process.argv.includes(id));
 
 async function run(browser, [ch, id, size]) {
@@ -107,6 +108,15 @@ async function run(browser, [ch, id, size]) {
       await page.mouse.move(hand[0], hand[1]); await page.mouse.down(); await page.mouse.move(hand[0] - 60 * hand[2], hand[1] - 200 * hand[2], { steps: 5 });
       if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + id + '-' + at.join('') + '-dance.png' });
       assert(await page.evaluate(() => myBodyGame.current.M.a.armR > 60), name + ': the person dances with his hand'); await page.mouse.up();
+      continue;
+    }
+    if (it.kind === 'plate') {   // a second food for a full jar gets its clue; then one food for each jar
+      const two = await page.evaluate(() => { const by = {}; myBodyGame.current.foods.forEach((f) => (by[BodyPlate.JOB[f]] = by[BodyPlate.JOB[f]] || []).push(f)); return Object.values(by); });
+      await card(two[0][0]); await page.waitForTimeout(1900); await card(two[0][1]); await page.waitForTimeout(300);
+      const s = await now(); assert(s.misses === 1 && s.tip && !s.solved, name + ': a food for a full jar gets its clue'); await page.waitForTimeout(900);
+      for (const q of two.slice(1)) { await card(q[1]); await page.waitForTimeout(1900); }
+      if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + id + '-' + at.join('') + '-right.png' });
+      assert((await now()).solved, name + ': all three jars are full');
       continue;
     }
     if (it.kind === 'years') {   // too far and too soon get their own clue; then he stops at the child

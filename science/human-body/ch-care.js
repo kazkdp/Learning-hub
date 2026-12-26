@@ -1,5 +1,5 @@
 /* My Body – chapter: keeping my body well (ch-care.js). Reception: clean hands, food and water. Year 2: what I need, food's
-   jobs, moving, germs, sleep (pictures: well.js). More comes in Years 3 and 6.
+   jobs, moving, germs, sleep (pictures: well.js). Year 3: the Sun (light.js) and enough of each food (plate.js). More comes in Year 6.
    The basics only (Kas, 25 Dec 2026): Self-care and Food will be their own apps. No food is ever good, bad or healthy here, and one good
    wash is enough. Stage ids never change (kit/curriculum.js "science/human-body/care.html"). The hands are wash.js, the person person.js;
    a right answer makes the thing happen in the picture (do). */
@@ -92,6 +92,24 @@
     heart: P('heart', 'heart'), feet: P('feet', 'foot-card'), energy: P('full of energy', 'kid-energy'), tired: P('tired', 'kid-tired'), mends: P('it mends', 'knee-mended'), bigger: P('it gets bigger', 'knee-bigger'),
     dimLight: P('dim light', 'lamp-dim'), loudDrum: P('loud drum', 'drum'), growing: P('growing', 'grows'), nothing: P('nothing', 'nothing'),
   };
+  // ---------- Year 3 (the pictures are light.js and plate.js) ----------
+  const which = (q, a, b, names, tip, after) => ask(q, a, [b], tip, after, { look: 'find', names: { [a]: names[0], [b]: names[1] } });
+  const jar = (q, a, wrong, tip, after, view, food) => ask(q, a, wrong, tip, after, { view, do: 'add-' + food });
+  const NOJAR = 'Which jar is empty?';
+  Object.assign(BANKS, {
+    offMe: [ask('What keeps the Sun off my face?', 'sunhat', ['oneSock'], 'It goes on my head.', 'My face is in the shade.', { view: 'beachNoon', do: 'hatOn' }), which('It is midday. Where is it safer?', 'in-shade', 'on-sand', ['under the tree', 'on the open sand'], 'Look for the shade.', 'The shade keeps me cool.')],
+    eyes: [ask('What helps protect my eyes?', 'sunglasses', ['spoon', 'drum'], 'They go in front of my eyes.', 'Sunglasses help protect my eyes.', { view: 'beachNoon', do: 'glassesOn' }), ask('I have sunglasses on. Can I look at the Sun?', 'no', ['yes'], 'Never, not even with sunglasses.', 'No. I never look at the Sun.', { view: 'beachGlasses' })],
+    ready: [which('Who is ready for the beach?', 'sun-ready', 'sun-not', ['this one', 'this one'], 'Look what keeps the Sun off.', 'A hat, long sleeves and shade keep the Sun off.')],
+    match: [ask('This is a sunny football match. What keeps the Sun off my face?', 'sunhat', ['drum'], 'It goes on my head.', 'My face is in the shade.', { view: 'match', do: 'hatOn' }), ask('This is a sunny football match. What helps protect my legs?', 'suncream', ['oneBook'], 'It goes on my skin.', 'Sun cream helps protect my skin.', { view: 'match', do: 'creamOn' })],
+    getFood: [ask('How does my body get its food?', 'eatIt', ['makeIt'], 'Only plants make their own food.', 'I eat it.', { view: 'side', do: 'munch' }), jar('The grow jar is empty. Which food helps me grow?', 'egg', ['bread'], 'Eggs, beans and fish help me grow.', 'An egg helps me grow.', 'noGrow', 'egg'), jar('The energy jar is empty. Which food gives me energy?', 'potato', ['orange'], 'Bread, rice, potatoes and pasta give me energy.', 'A potato gives me energy.', 'noEnergy', 'potato')],
+    missing: [jar('My plate has pasta and fish. What is missing?', 'broccoli', ['rice', 'chicken'], NOJAR + ' What keeps me well?', 'Broccoli helps keep me well.', 'noWell', 'broccoli'), ask('Which foods do I need lots of?', 'fruitVeg', ['butter'], 'They fill a big part of the plate.', 'I need lots of fruit and vegetables.', { view: 'plateFull' })],
+    lunch: [jar('My lunch has bread and a strawberry. What is missing?', 'cheese', ['pasta', 'orange'], NOJAR + ' What helps me grow?', 'Cheese helps me grow.', 'lunchJars', 'cheese')],
+  });
+  Object.assign(OPTS, {
+    sunhat: P('sunhat', 'sunhat'), oneBook: P('book', 'book'), oneSock: P('sock', 'sock'), sunglasses: P('sunglasses', 'sunglasses'), spoon: P('spoon', 'spoon'), suncream: P('sun cream', 'suncream'), eatIt: P('I eat it', 'need-food'), makeIt: P('I make it from sunlight', 'sun'),
+    potato: P('potato', 'potato'), rice: P('rice', 'rice'), chicken: P('chicken', 'chicken'), fruitVeg: P('fruit and vegetables', 'foods-well'), butter: P('butter', 'butter'), cheese: P('cheese', 'cheese'),
+  });
+  const PLATE = { foods: ['pasta', 'bread', 'egg', 'beans', 'carrot', 'orange'], tips: { energy: 'Which jar is empty? Bread and pasta give me energy.', grow: 'Which jar is empty? Eggs and beans help me grow.', well: 'Which jar is empty? Fruit and vegetables keep me well.' } };
   const WASH = ['wetIt', 'soapIt', 'rinseIt', 'towelIt'];
 
   const STAGES = [
@@ -152,6 +170,23 @@
         { note: 'What helps; who needs sleep?', mix: [{ k: 'choose', bank: 'sleepy' }] },
       ],
       another: [{ k: 'choose', bank: 'noon' }] },
+    // ---------- Year 3 ----------
+    { id: 'suncare', name: 'Sun and my eyes and skin', short: 'The Sun', band: 'y3', skill: 'Protecting eyes and skin from the Sun',
+      line: 'Too much Sun can burn my skin. A hat, long sleeves, sun cream and shade help. I never look at the Sun.',
+      steps: [
+        { note: 'What keeps the Sun off? Where is it safer?', mix: [{ k: 'choose', bank: 'offMe' }] },
+        { note: 'My eyes', mix: [{ k: 'choose', bank: 'eyes' }] },
+        { note: 'Who is ready?', mix: [{ k: 'choose', bank: 'ready' }] },
+      ],
+      another: [{ k: 'choose', bank: 'match' }] },
+    { id: 'plate', name: 'Enough of each food', short: 'My plate', band: 'y3', skill: 'Nutrition: different foods in the right amounts',
+      line: 'I have to eat. The goodness in food is called nutrition. My body needs different foods, some more than others.',
+      steps: [
+        { note: 'Which food fills the empty jar?', mix: [{ k: 'choose', bank: 'getFood' }] },
+        { note: 'What is missing? What do I need lots of?', mix: [{ k: 'choose', bank: 'missing' }] },
+        { note: 'Fill all three jars from 6 foods', mix: [{ k: 'plate', ...PLATE }] },
+      ],
+      another: [{ k: 'choose', bank: 'lunch' }] },
   ];
   window.BodyChapters = window.BodyChapters || {};
   window.BodyChapters.care = {

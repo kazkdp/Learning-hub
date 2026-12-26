@@ -105,5 +105,41 @@
       { enter: 'kidRoom' }, { does: 'jump' },
       { say: 'If I sleep only a little, I feel tired.' }, { say: 'If I can’t sleep, I rest quietly. That helps too.' }, { say: 'Everybody needs sleep.' },
     ], end: 'Now you tell me about sleep.' },
+
+    // ---------- Year 3 (the pictures are light.js and plate.js) ----------
+    suncare: { beats: [
+      { enter: 'beach' },
+      { say: 'The Sun gives me light and warmth.' },
+      { pull: 'sunUp', tag: 'lift', rest: false, ask: 'Pull the Sun up to midday.', then: 'It is strong now. My skin is a little pink.' },
+      { say: 'Too much Sun can burn my skin.' },
+      { does: 'hatWaits' }, { pull: 'giveHat', tag: 'wear', rest: false, ask: 'Give me the sunhat.', then: 'My face is in the shade.' },
+      { does: 'sleevesWait' }, { pull: 'giveSleeves', tag: 'wear', rest: false, ask: 'Give me the long sleeves.', then: 'My arms are covered.' },
+      { does: 'creamWaits' }, { pull: 'giveCream', tag: 'rub', rest: false, ask: 'Put sun cream on my legs.', then: 'Sun cream helps protect my skin.' },
+      { say: 'I don\u2019t like the feel of cream? Long sleeves work too.' },
+      { pull: 'toShade', tag: 'pull', rest: false, ask: 'Pull me under the tree.', then: 'The shade keeps me cool.' },
+    ], end: 'Now you tell me what helps.', before: { 1: { beats: [
+      { enter: 'beachNoon' },
+      { say: 'Sunlight can hurt my eyes.' }, { say: 'I never look at the Sun.' },
+      { does: 'glassesWait' }, { pull: 'giveGlasses', tag: 'wear', rest: false, ask: 'Give me the sunglasses.', then: 'They help protect my eyes.' },
+      { say: 'I still never look at the Sun.' },
+    ], end: 'Now you tell me.' } } },
+
+    plate: { beats: [
+      { enter: 'side' }, { stand: [0.3, 1], tall: [0.3, 0.9] },
+      { prop: 'tree', off: [0, 0], at: [0.7, 0.55], tallAt: [0.72, 0.5], h: 460, say: 'Plants make their own food.' }, { say: 'I can\u2019t. I have to eat.' }, { clear: 'all' },
+      { say: 'The goodness in food is called nutrition.' },
+      { enter: 'plateJars' }, { say: 'These jars show what food does for me.' },
+      { does: 'wait-pasta' }, { pull: 'add-pasta', tag: 'move', rest: false, ask: 'Put the pasta on my plate.', then: 'Pasta gives me energy.' },
+      { say: 'Lots of energy. But what helps me grow?' },
+      { does: 'wait-beans' }, { pull: 'add-beans', tag: 'move', rest: false, ask: 'Now put the beans on.', then: 'Beans help me grow.' },
+      { does: 'wait-carrot' }, { pull: 'add-carrot', tag: 'move', rest: false, ask: 'And the carrot.', then: 'Carrots help keep me well.' },
+      { say: 'All three jars are full. My body has what it needs.' },
+    ], end: 'Now you tell me about food.', before: { 1: { beats: [
+      { enter: 'plateGroups' }, { stand: [0.36, 1], tall: [0.5, 1] },
+      { does: 'well', say: 'I need lots of fruit and vegetables.' },
+      { does: 'energy', say: 'Lots of bread, rice, potatoes or pasta.' },
+      { does: 'grow', say: 'Some beans, fish, eggs or meat.' },
+      { does: 'milk', say: 'Some milk, cheese or yoghurt. They help me grow too.' },
+    ], end: 'Now you tell me.' } } },
   };
 })();
