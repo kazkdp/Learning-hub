@@ -86,6 +86,16 @@ Lesson 1 (`big`) is the model: its scene in `scenes.js`, its questions in `ch-ou
 - **Breathing** (`breath.js`): one number, `air`, fills the lungs, lifts the chest and moves the blue air. Pulls `airIn`, `airOut`, `breathe`. Use it for lessons 24, 26 and 67. `asleepBreath` is someone asleep, breathing.
 - **An order puzzle** can have its own pictures: `pics: { baby: 'person-baby', … }`.
 
+**Added in section 6** (models: `scenes-care.js` `needs` to `sleep`; all in `well.js`):
+
+- **`BodyPerson.EXTRA`**: a file can give a person something extra (a graze, body lights, a sneeze) without changing `person.js`.
+- **Food and its jobs:** pull `feed` with `food` and `gives` (`energy`, `mend` or `well`). Moves `grazed`, `mended`, `lit`. Reuse for `plate` and `platetotoe`.
+- **Moving:** `runner`, `runnerFast`, `runnerRests`. Pulls `run`, `slow`; moves `runNow`, `march`, `calm`. The heart follows a little behind the legs. Reuse for lesson 67.
+- **Germs:** `germsRoom` and its other views. Pulls `toHandle`, `toApple`, `toTap`; moves `sneeze`, `tissue`, `binIt`, `washIt`, `eatClean`.
+- **Sleep:** `sleepRoom` and its other views, all from the number `night` (0 to 3). Pulls `moonIn`, `nightOn`, `sunUp`.
+- **A path for a pull must keep moving all the way along.** If it stays in one place for part of the way, his hand gets stuck there.
+- **`tests/reception.cjs` also plays `sort` questions**: one piece on the wrong mat, then every piece right. `tests/voice-lines.cjs` reads a sort kept for another day.
+
 ## How it fits the app
 
 - New scenes stay in the scene lists that `theatre.js` plays. The person and the pulls are new beats in it. Questions use the kinds that `game.js` and `games.js` already have wherever they fit (tap, name, jobTap, choose, sort, order, place, label, press).

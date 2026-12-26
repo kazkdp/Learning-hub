@@ -37,7 +37,8 @@ async function chapter(browser, ch) {
     on.forEach((st) => g.sentencesOf(st.line).forEach(add));
     on.forEach((st) => st.steps.flatMap((s) => s.mix).concat(st.another || []).forEach((m) => (m.goes || []).forEach((q) => [q.ask, q.clue, q.then].forEach(add))));
     // the questions kept for another day are not in the steps below
-    on.forEach((st) => (st.another || []).forEach((m) => (m.bank ? CH.BANKS[m.bank] : []).forEach((q) => { [].concat(q.say || q.q, q.tip, q.after).forEach(add); q.opts.forEach((id) => add(g.asLine(((CH.OPTS || {})[id] || { word: AT.word(id) }).word))); })));
+    on.forEach((st) => (st.another || []).forEach((m) => (m.bank && m.k !== 'sort' ? CH.BANKS[m.bank] : []).forEach((q) => { [].concat(q.say || q.q, q.tip, q.after).forEach(add); q.opts.forEach((id) => add(g.asLine(((CH.OPTS || {})[id] || { word: AT.word(id) }).word))); })));
+    on.forEach((st) => (st.another || []).filter((m) => m.k === 'sort').forEach((m) => { const b = CH.SORTS[m.bank]; add(b.ask); Object.values(b.tips || {}).forEach(add); b.groups.forEach((x) => { add(x.tip); x.of.forEach((id) => add(g.asLine(AT.word(id)))); }); }));
     const scenes = Object.fromEntries(Object.entries(BodyScenes[ch] || {}).filter(([id]) => on.some((s) => s.id === id)));
     Theatre.lines({ [ch]: scenes }).forEach(add);
 

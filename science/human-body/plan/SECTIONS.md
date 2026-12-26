@@ -27,8 +27,9 @@ If usage runs out in the middle: the next session starts at the first line that 
 | 3 | **Year 1, parts** | 7 to 11, with the side view | **done** 26 Dec, branch `claude/project-thread-39o0oc` |
 | | **Fresh check of sections 1 to 3** | 1 to 11, every scene and question played | **done** 26 Dec, branch `claude/project-thread-w27a7j`. Section 4 starts here |
 | 4 | **Year 1, senses** | 12 to 15 | **done** 26 Dec, branch `claude/project-thread-vdusqp` |
-| 5 | **Year 2, growing and breathing** | 16, 18 to 21, and take out `facesmall`, `every`, `wrong` | **done** 26 Dec, branch `claude/project-thread-g49bps`. Section 6 starts here |
-| 6 | **Year 2, keeping well** | 22 to 26 | not started |
+| 5 | **Year 2, growing and breathing** | 16, 18 to 21, and take out `facesmall`, `every`, `wrong` | **done** 26 Dec, branch `claude/project-thread-g49bps` |
+| 6 | **Year 2, keeping well** | 22 to 26 | **done** 26 Dec, branch `claude/project-thread-ua9jlm` |
+| | **Fresh check of sections 4 to 6** | 12 to 26, every scene and question played | not started. Starts from section 6's branch; section 7 starts from the check's branch |
 | 7 | **Year 3** | 27 to 30, 35, 37, 40 to 42, and take out `armbones`, `legbones`, bones `label`, muscles `back` | not started |
 | 8 | **Year 4** | 45, 46, 51, 52, 54, and take out food `label` and `check` | not started |
 | 9 | **Years 5 and 6** | 58 to 60, 63, 67, 71 to 74 | not started |
@@ -54,6 +55,8 @@ Look at these five when you first use them:
 
 **Section 5, small changes from the plan:** in lesson 19 the baby's and the adult's photos go into the album by themselves, and he puts the child's photo between them. In lesson 21 the lungs get their name first and the yawn is shown, because both are asked later. The bottle of milk is drawn in code (`baby-bottle` in `grow.js`).
 
+**Section 6, small changes from the plan:** the sleeper is the child, because only a child's bones grow. The "which two do I need" questions are sorts (in my bag or leave at home, must take or leave at home). A few teaching lines were added so that everything asked is shown first, such as "I breathe faster too." and "Dim light helps me get sleepy."
+
 ## Found by the fresh check: watch for these in new lessons
 
 - **Nothing goes behind the bar at the top.** A person standing at full size has almost no room above the head. Before a jump use `{ stand: [0.5, 0.86] }` in a scene (`become` puts the size back, so say it again after one), and the view `meRoom` or `kidRoom` in a question. An arm straight up needs the same.
@@ -63,6 +66,8 @@ Look at these five when you first use them:
 
 ## Known faults
 
+- On a tablet held upright the pictures in `germs` and `sleep` are small.
+- The heartbeat that speeds up and slows down in `moving` is made in code and nobody has listened to it yet.
 - On a tablet held upright the family (`order`) is small, because four people stand side by side.
 - While the person grows, one painting fades into the next, so a face looks a little soft half way between two ages. It never rests there by itself.
 - The new sounds (`bird`, `phone`, and the bell heard through covered ears) are made in code and nobody has listened to them yet.

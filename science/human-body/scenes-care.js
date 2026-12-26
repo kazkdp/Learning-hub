@@ -102,6 +102,7 @@
       { say: 'My body grows and mends while I sleep.' },
       { pull: 'sunUp', tag: 'pull', rest: false, ask: 'Pull the Sun up.', then: 'Good morning! I have energy.' },
       { does: 'stretch' },
+      { enter: 'kidRoom' }, { does: 'jump' },
       { say: 'If I can’t sleep, I rest quietly. That helps too.' }, { say: 'Everybody needs sleep.' },
     ], end: 'Now you tell me about sleep.' },
   };
