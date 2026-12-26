@@ -29,22 +29,31 @@ const Plants = (() => {
       { note: 'Find the same parts on a birch' }
     ]
   }, {
-    id: 'tree-names', band: 'y1', ref: '9', name: 'Names of trees',
-    line: 'Look behind the leaves', skill: 'Naming trees',
+    id: 'tree-names', band: 'y1', ref: '9', name: 'Leaf rubbing',
+    line: 'Rub the crayon and find the leaf.', skill: 'Naming trees',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Oak and horse chestnut leaves' },
-      { note: 'Acorns and conkers' },
-      { note: 'Meet the holly' }
+      { note: 'Find an oak, a holly and a horse chestnut leaf' },
+      { note: 'Tell a leaf from its rubbing' },
+      { note: 'Know the leaves when they are brown, small or upside down' }
     ]
   }, {
-    id: 'roots-stems', band: 'y1', ref: '10', name: 'Roots and stems',
-    line: 'Open the soil', skill: 'Plant parts',
+    id: 'tree-year', band: 'y1', ref: '12', name: 'Who keeps their leaves?',
+    line: 'Turn the year for two trees.', skill: 'Deciduous and evergreen trees',
+    branch: 'aet-flex', noJump: true, gateNeed: 9,
+    steps: [
+      { note: 'See which tree is green in winter' },
+      { note: 'Follow both trees through the year' },
+      { note: 'Tell other trees apart in winter' }
+    ]
+  }, {
+    id: 'roots-stems', band: 'y1', ref: '10', name: 'From flower to fruit',
+    line: 'Watch a flower turn into an apple.', skill: 'Flowers, fruit and seeds',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Roots and stem of a sunflower' },
-      { note: 'Dandelion root and bean stem' },
-      { note: 'Meet the poppy' }
+      { note: 'Find a petal, a fruit and its seeds' },
+      { note: 'Put a flower and its fruit in order' },
+      { note: 'Do the same with a pear' }
     ]
   }, {
     id: 'food-parts', band: 'y1', ref: '11b', name: 'Fruit, seeds and parts we eat',
@@ -54,15 +63,6 @@ const Plants = (() => {
       { note: 'Seeds inside a tomato' },
       { note: 'Peas in a pod' },
       { note: 'Roots and leaves we eat' }
-    ]
-  }, {
-    id: 'tree-year', band: 'y1', ref: '12', name: 'Trees through the year',
-    line: 'Turn the wheel of the year', skill: 'Deciduous and evergreen trees',
-    branch: 'aet-flex', noJump: true, gateNeed: 9,
-    steps: [
-      { note: 'An oak through one year' },
-      { note: 'A tree that stays green' },
-      { note: 'Evergreen and deciduous trees' }
     ]
   }, {
     id: 'living-or-not', band: 'y1', ref: '12b', name: 'Living or not living',
