@@ -1,7 +1,7 @@
 LivingScene.lessons['two-diets']=(()=>{
   const A=LivingScene.animals,F=LivingScene.wild,P=LivingScene.pond,Y=LivingScene.year;
   const files=P.files('rabbit heron cat tortoise frog','fish leaf worm','cow-body cow-front cow-back cow-head cow-tail sheep-front sheep-back sheep-body sheep-head horse-front horse-back horse-body horse-head seal-body seal-head seal-flipper penguin dinnerRock sheaf hamper fishDish dish');
-  Object.assign(files,Y.files('carrot lettuce tuft1 tuft2 caterpillar hay'),{bank:'scene/bank.svg',hedgerow:'scene/hedgerow.svg'});
+  Object.assign(files,Y.files('carrot lettuce tuft1 tuft2 caterpillar hay'),{coast:'scene/sea-band.svg',bank:'scene/bank.svg',hedgerow:'scene/hedgerow.svg'});
   LivingScene.paper.meadows={files,prepare:P.prepare};
   const sizes={rabbit:.94,heron:.92,cow:1.13,cat:1.03,tortoise:1.07,sheep:1.04,seal:1.12};
   const reach={rabbit:99,heron:108,cow:69,cat:86,tortoise:92,sheep:67,seal:93,horse:62};
@@ -29,11 +29,19 @@ LivingScene.lessons['two-diets']=(()=>{
     }
   }
   function field(g,d,s,t,W,H){
-    LivingScene.places.garden(d);
+    if(s.sea){
+      d('coast',0,-101,1000,{ay:0,sy:1.5});
+      g.save();g.beginPath();g.moveTo(-640,-380);g.lineTo(73,-380);
+      g.bezierCurveTo(58,-103,41,-29,99,5);
+      g.bezierCurveTo(212,71,68,151,195,325);
+      g.lineTo(-640,325);g.closePath();g.clip();
+      LivingScene.places.garden(d);g.restore();
+    }else LivingScene.places.garden(d);
     // The same bank, water and torn edge run down the right side.
     const k=s.split||0;
-    const top=19,left=(238+(s.dry||0)*142)*(1-k)-12*k;
-    const slope=.35-.19*k,right=left+219-195*k;
+    const top=19,left=(238+(s.dry||0)*142)*(1-k)-(s.wideWater?73:12)*k;
+    const slope=.35-.19*k,right=left+219-(s.wideWater?73:195)*k;
+    if(!s.sea){
     g.save();g.beginPath();g.moveTo(left,top);g.lineTo(right,top);
     g.lineTo(right+320*.16,top+320);g.lineTo(left-320*slope,top+320);g.closePath();g.clip();
     d('deep',0,top-9,1210,{ay:0});
@@ -42,14 +50,17 @@ LivingScene.lessons['two-diets']=(()=>{
     }
     d('surface',6*Math.sin(t),top-7,1120,{ay:0,sy:.55});
     g.restore();
-    d('tuft1',167+88*k,35,64,{ay:1});d('tuft2',114+175*k,167,68,{ay:1});
+    }
+    d('tuft1',s.sea?74:167+88*k,35,64,{ay:1});
+    d('tuft2',s.sea?101:114+175*k,167,68,{ay:1});
     d('tuft1',-276,148,81,{ay:1});
     if(s.rock)d('dinnerRock',0,68+k*224,184,{sy:.9});
     if(s.meal)food(g,d,s.meal,0,47,98,s.left);
     s.back?.(g,d);
     for(const a of s.cast)animal(g,d,a,t);
     if(s.basket){
-      d('hamper',0,157,232,{sy:.85});
+      const b=s.basket.length===3?343:232;
+      d('hamper',0,157,b,{sy:197/b});
       for(const a of s.basket)if(!a.held)food(g,d,a.n,a.x,a.y,a.b);
       for(const a of s.basket)if(a.held)food(g,d,a.n,a.x,a.y,a.b);
     }
@@ -75,6 +86,7 @@ LivingScene.lessons['two-diets']=(()=>{
         const from=a.x;
         await w.tween(.97,k=>{
           a.press=Math.sin(k*Math.PI);
+          a.push=w.part(k,0,.25)-w.part(k,.23,.92);
           a.x=w.mix(from,goal(a),w.part(k,.23,.92)/j);
         });
       }
@@ -102,7 +114,7 @@ LivingScene.lessons['two-diets']=(()=>{
     });
   }
   async function serve(api,q,result,n,side){
-    const {w}=api,s=w.S,a=s.cast.find(v=>v.name===n)||diner(n,side);
+    const {w}=api,s=w.S,a=n&&(s.cast.find(v=>v.name===n)||diner(n,side));
     s.basket=q.order.map((n,i)=>({n,x:(i-(q.order.length-1)/2)*101,y:146,b:91}));
     const ui=LivingScene.gestures(api),help=F.cue(api,'drag');
     const spot=ui.mark('stone',()=>w.toPic(0,63),'field-spot ring');spot.dataset.part='stone';
@@ -116,7 +128,7 @@ LivingScene.lessons['two-diets']=(()=>{
       const p=t.piece,{x,y}=p;
       await w.tween(.56,k=>{p.x=w.mix(x,0,k);p.y=w.mix(y,47,k);});
       p.held=false;p.x=800;s.meal=t.name;s.left=1;
-      if(!s.cast.includes(a))await arrive(w,a);
+      if(a&&(!q.read||t.name==='fish')&&!s.cast.includes(a))await arrive(w,a);
     };
     await Y.carry(api,items,[spot],{
       line:q.ask,result:{...result,wrong(t){t.refused=true;}},select:t=>t.piece.held=true,
@@ -125,14 +137,14 @@ LivingScene.lessons['two-diets']=(()=>{
         const p=t.piece;
         if(t.refused){
           t.refused=false;
-          await table(t);await taste(w,a,false);result.wrong(t);
+          await table(t);if(a&&!q.read)await taste(w,a,false);result.wrong(t);
           s.meal=null;p.x=0;p.y=43;
         }
         const {x,y}=p;await w.tween(.44,k=>{p.x=w.mix(x,t.x,k);p.y=w.mix(y,t.y,k);});p.held=false;
       },
       async land(t){
         help.remove();spot.hidden=true;
-        await table(t);await taste(w,a,t.name!=='carrot'||n!=='cat');
+        await table(t);if(a)await taste(w,a,t.name!=='carrot'||n!=='cat');
       },done:()=>true
     });
     help.remove();ui.clear();s.basket=null;return a;
@@ -199,7 +211,7 @@ LivingScene.lessons['two-diets']=(()=>{
     await c.say(ask);
   }
   async function labels(api,q,result){
-    const {w}=api,s=q.turn?w.S:start(api,{rock:false});
+    const {w}=api,s=q.turn?w.S:start(api,{rock:false,sea:q.day});
     const pair=q.day?['sheep','seal']:q.turn?['rabbit','heron']:['cow','heron'];
     const actors=pair.map((n,i)=>{
       const a=diner(n,i?-1:1);a.size=n==='heron'?.71:.93;a.y=47;return a;
@@ -222,9 +234,165 @@ LivingScene.lessons['two-diets']=(()=>{
     await LivingScene.hang(api,q,result,words.map((n,i)=>[n,actors[i].x,-2,132]));
   }
   const {rows:questions,go}=Y.questions('meadows','eat');
-  async function hungry(api,q,result){start(api);await serve(api,q,result,q.who,q.who==='rabbit'?1:-1);}
+  async function hungry(api,q,result){
+    start(api,{sea:q.day});await serve(api,q,result,q.who,['rabbit','sheep'].includes(q.who)?1:-1);
+  }
   go(1,'rabbit',hungry,'The rabbit is *hungry*. What does it eat?','A rabbit eats plants.',['grass','fish'],{who:'rabbit'});
   go(1,'heron',hungry,'The heron is *hungry*. What does it eat?','A heron eats other animals.',['fish','grass'],{who:'heron'});
+  // A small cream print keeps animals from different places apart.
+  const menus={cow:'grass',rabbit:'grass',horse:'hay',cat:'fish',heron:'fish',penguin:'fish',frog:'worm',caterpillar:'leaf',tortoise:'leaf'};
+  function print(g,d,n,x,y,k,t,meal,lower=.2,left=1){
+    if(n==='frog'||n==='penguin'||n==='caterpillar'){
+      if(n==='caterpillar'){
+        d('leaf',x,y+24*k,148*k,{rot:1.31,sy:.89,sx:.55});
+        d(n,x,y,120*k,{rot:.08*Math.sin(t*2)});
+      }else{
+        const a=F.centred(n,x-24*k,y-8*k,k*.85);
+        A.paint(g,d,a,t);
+        if(meal)food(g,d,meal,x+76*k,y+41*k,83*k,left);
+      }
+      return;
+    }
+    const a=diner(n);
+    const tall=n==='heron';
+    a.size=k*(tall?.77:1);a.x=x-(meal?19*k:0);
+    a.y=y+(tall?89:n==='tortoise'?47:n==='horse'?86:65)*k;
+    a.lower=lower;
+    if(meal){
+      const fx=a.x+reach[n]*a.size,fy=a.y-11*k;
+      if(meal==='empty')d('dish',fx,fy,80*k);
+      else{
+        if(meal==='carrot')d('dish',fx,fy,80*k);
+        food(g,d,meal,fx,fy,79*k,left);
+      }
+    }
+    animal(g,d,a,t);
+  }
+  async function comes(api,q,result){
+    const s=start(api,{meal:q.food,dry:q.food==='grass'?1:0});
+    const items=q.order.map(n=>F.print(api,n,F.size(api,q.order.length),(g,d)=>{
+      F.cards(g,[['',0,0,302,289]]);print(g,d,n,0,0,1.26,0);
+    },'tap'));
+    const cue=F.cue(api,'tap');
+    const chosen=await api.choose(items,q,result);cue.remove();api.c.clearTray();
+    const a=diner(chosen.name,chosen.name==='cow'?1:-1);
+    await arrive(api.w,a);await taste(api.w,a);
+  }
+  const grid=order=>order.map((n,i)=>[n,i%2?144:-144,i<2?-35:119,260,142]);
+  async function cards(api,q,result){
+    const s=start(api,{rock:false}),both=q.step===3,rows=both?grid(q.order):F.row(q.order,36);
+    const picked=new Set();
+    let pulse=0;
+    s.overlay=(g,d,t)=>{
+      F.cards(g,rows);
+      for(const [n,x,y,b] of rows){
+        const m=n==='heron'?'grass':menus[n];
+        const k=Math.min(b/258,n==='heron'||both?.66:.83);
+        print(g,d,n,x,y-(picked.has(n)?7:0),k,t,m,.18+(picked.has(n)?pulse*.65:0));
+      }
+    };
+    if(both){
+      const {spots,clear}=F.targets(api,rows,'card'),help=F.cue(api,'tap');
+      await F.findAll(api,q,result,spots,n=>n==='horse'||n==='caterpillar',picked);
+      clear();help.remove();
+    }else picked.add(await F.touch(api,q,result,rows,'card'));
+    await api.w.tween(1.16,k=>pulse=Math.sin(k*Math.PI));
+  }
+  async function word(api,q,result){
+    const {w}=api,s=start(api,{rock:false});
+    const penguin=q.who==='penguin';
+    let left=1;
+    s.overlay=(g,d,t)=>{
+      if(penguin)F.cards(g,[['',0,31,428,240]]);
+      else d('dinnerRock',110,109,187);
+      print(g,d,q.who,-12,18,1.69,t,menus[q.who],.91+.13*Math.sin(t*6),left);
+    };
+    const cue=F.cue(api,'tap');
+    const items=q.order.map(n=>api.c.thing(n,164,55,n,{tag:true,action:'tap'}));
+    for(const t of items)t.el.classList.add('long-word');
+    await api.choose(items,q,result);api.c.clearTray();cue.remove();
+    for(let i=0;i<3;i++)await w.tween(.48,k=>left=1-(i+w.part(k,.22,.74))/3);
+  }
+  async function dinners(api,q,result){
+    const {w}=api,s=start(api,{rock:false});
+    const rows=grid(['cow','rabbit','cat','heron']),plates={};
+    s.overlay=(g,d,t)=>{
+      F.cards(g,rows);
+      for(const [n,x,y] of rows){
+        const plate=plates[n];
+        print(g,d,n,x,y,n==='heron'?.66:.77,t,plate?.food||'empty',plate?.lower,plate?.left);
+      }
+    };
+    const items=q.order.map(n=>F.print(api,n,F.size(api,4),(g,d)=>food(g,d,n,0,8,264)));
+    const {spots,clear}=F.targets(api,rows,'card'),help=F.cue(api,'drag');
+    F.fit(api,items,spots);
+    await api.match(items,spots,(t,el)=>(t.name==='fish')===(menus[el.dataset.part]==='fish'),q.ask,{
+      ...result,get misses(){return result.misses;},
+      async land(t,el){
+        t.el.hidden=true;
+        const plate=plates[el.dataset.part]={food:t.name,lower:.15,left:1};
+        await w.tween(.61,k=>plate.lower=.15+.8*k);
+        for(let i=0;i<3;i++)await w.tween(.4,k=>{
+          plate.left=1-(i+w.part(k,.36,.58))/3;
+          plate.lower=.95+.07*Math.sin(k*Math.PI);
+        });
+        await w.tween(.42,k=>plate.lower=.95-.8*k);
+      }
+    });
+    clear();help.remove();
+  }
+  async function dish(api,q,result){
+    start(api);await serve(api,q,result,q.read?'heron':null,-1);
+  }
+  async function sortDiet(api,q,result){
+    const s=start(api,{rock:false}),groups={herbivore:['rabbit','tortoise'],carnivore:['cat','heron']};
+    const rows=Object.keys(groups).map((n,i)=>[n,i?146:-146,40,275,190]);
+    const items=q.order.map(n=>F.print(api,n,F.size(api,4),(g,d)=>print(g,d,n,0,0,1.31,0)));
+    const {spots,clear}=F.targets(api,rows,'card'),help=F.cue(api,'drag'),piles=[[],[]];
+    F.fit(api,items,spots);
+    const letters='700 25px '+getComputedStyle(api.pic).fontFamily;
+    s.overlay=(g,d,t)=>{
+      F.cards(g,rows);
+      for(const [i,[n,x]] of rows.entries()){
+        g.textAlign='center';g.font=letters;g.fillStyle='#433621';g.fillText(n,x,-12);
+        piles[i].forEach((a,j)=>print(g,d,a,x-61+j*122,62,.54,t));
+      }
+    };
+    await api.match(items,spots,(t,el)=>groups[el.dataset.part].includes(t.name),q.ask,{
+      ...result,reuse:true,get misses(){return result.misses;},
+      land(t,el){piles[spots.indexOf(el)].push(t.name);}
+    });
+    clear();help.remove();await api.w.wait(.58);
+  }
+  async function three(api,q,result){
+    const s=start(api,{rock:false,split:1,wideWater:true});
+    s.overlay=(g,d,t)=>{
+      print(g,d,'horse',-201,-2,.8,t,'hay',.44+.52*(s.react.herbivore||0));
+      print(g,d,'cat',197,4,.91,t,'fish',.55+.45*(s.react.carnivore||0));
+      d('fish',0,76,115,{rot:.08*Math.sin(3*t)});
+    };
+    await LivingScene.hang(api,q,result,[['herbivore',-191,1,146],['fin',8,63,-98],['carnivore',192,3,146]]);
+  }
+  const words=['herbivore','carnivore'],hang='Hang up the *words*.';
+  const plant='It eats plants.',meat='It eats other animals.',fish='A fish is an animal.';
+  go(1,'grass',comes,'Here is some *grass*. Who comes to eat it?','The heron eats fish.',['cow','heron'],{food:'grass'});
+  go(1,'cat',cards,'Which one is a *carnivore*?',carn,['cat','cow']);
+  go(1,'names',labels,hang,clues,words);
+  go(2,'fish',comes,'Here is some *fish*. Who comes to eat it?','That one eats plants.',['heron','rabbit','cow'],{food:'fish'});
+  go(2,'leaves',word,'The tortoise is eating leaves. Which *word* is right?','Leaves are part of a plant.',words,{who:'tortoise'});
+  go(2,'four',dinners,'Give each animal its *dinner*.','',['carrot','fish','carrot','fish'],{
+    clue:(n,el)=>['cow','rabbit'].includes(el.dataset.part)?plant:meat
+  });
+  go(2,'which',dish,'Which dinner is for a *carnivore*?',carn,['fish','carrot','lettuce']);
+  go(2,'wrong',cards,'One animal has the wrong *dinner*. Find it.','Look at the grass. Who doesn’t eat it?',['heron','cow','cat']);
+  go(3,'penguin',word,'The penguin eats fish. Which *word* is right?',fish,['carnivore','herbivore'],{who:'penguin'});
+  go(3,'read',dish,'Read the word. Which food is it?','It says fish.',['fish','grass','carrot'],{read:'fish'});
+  go(3,'both',cards,'Find both *herbivores*.','Look at what it is eating.',['horse','caterpillar','frog','penguin']);
+  go(3,'sort',sortDiet,'Put each animal on its *card*.',{rabbit:plant,tortoise:plant,cat:meat,heron:meat},['rabbit','tortoise','cat','heron']);
+  go(3,'all',three,'Hang up all three *words*.',clues,[...words,'fin']);
+  go(1,'sheep',hungry,'The sheep is *hungry*. What does it eat?','A sheep eats plants.',['grass','fish'],{day:true,who:'sheep'});
+  go(1,'seal',hungry,'The seal is *hungry*. What does it eat?','A seal eats other animals.',['fish','grass'],{day:true,who:'seal'});
+  go(1,'review',labels,hang,clues,words,{day:true});
   function cover(){
     const a=diner('rabbit');a.x=goal(a);a.lower=.87;return scene([a],{meal:'grass'});
   }

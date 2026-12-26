@@ -136,8 +136,9 @@ LivingScene.animals = (() => {
   function sealPose(d,a){
     for(const [id,x,y,b,ax,ay] of seal){
       const press=a.press||0,head=id.endsWith('head'),fin=id.endsWith('flipper');
-      d(id,x,y-(head?6:0)*press,b,{ax,ay,sy:fin?1:1+.17*press,
-        rot:head?.46*a.lower-.43*a.away:fin?.79*press:0});
+      const push=a.push||0;
+      d(id,x+(fin?9*push:0),y-(head?6:0)*press,b,{ax,ay,sy:fin?1:1+.17*press,
+        rot:head?.46*a.lower-.43*a.away:fin?-.67*push:0});
     }
   }
   function catPose(g,d,a,t){

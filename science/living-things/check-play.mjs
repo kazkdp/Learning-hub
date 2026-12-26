@@ -1049,9 +1049,36 @@ async function sceneLesson(id,probe,errors) {
         }
         await page.waitForFunction(tip=>document.getElementById('feedback').textContent===tip,q.tip);
         await wait(940);await put(right,tag('stone'));
+        if(q.day)await shot(q.who+' eating',()=>LivingThingsGame.scene.w.S.left<.96);
         if(!q.day){
+          // Both halves of each bite use the same moving animal.
           await shot(rabbit?'3   Nibbling':'7   Taking the fish',()=>LivingThingsGame.scene.w.S.left<.99);
           await shot(rabbit?'4   Last bite':'8   Last bite',()=>LivingThingsGame.scene.w.S.left<.45);
+        }
+      }else
+      if(id==='two-diets'){
+        if(q.kind==='labels'||q.kind==='three'){
+          if(q.step===3)await tablet('labels');
+          await miss(wrong,tag(right));await hang(q.choices);
+        }else if(q.kind==='dinners'){
+          await tablet('many');
+          await put('fish',tag('cow'));
+          await page.waitForFunction(()=>document.querySelector('#feedback').textContent==='It eats plants.');
+          await wait(1070);
+          for(const n of ['rabbit','cat','heron','cow']){
+            await put(['rabbit','cow'].includes(n)?'carrot':'fish',tag(n),true);await wait(1710);
+          }
+        }else if(q.kind==='sortDiet'){
+          await miss('rabbit',tag('carnivore'));
+          for(const n of q.choices){
+            await put(n,tag(['rabbit','tortoise'].includes(n)?'herbivore':'carnivore'),true);await wait(1020);
+          }
+        }else if(q.kind==='dish'){
+          await miss(wrong,tag('stone'));await put(right,tag('stone'),true);
+        }else if(q.id==='eat-both'){
+          await miss('frog');await press(item('horse'));await wait(1040);await press(item('caterpillar'));
+        }else{
+          await miss(wrong);await press(item(right));
         }
       }else
       if(id==='animal-parts'){
