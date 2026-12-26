@@ -2,7 +2,7 @@
 
 Each age starts as a lesson plan. Its script is written only when Kas agrees the plan, and nothing is built until Kas agrees the script. Reception: agreed 25 Dec 2026, script in `SCRIPT-RECEPTION.md`.
 
-Reception is built. Kas tries each age himself, and we carry on with the next one (Kas, 26 Dec 2026). Year 1 is in `PLAN-YEAR-1.md`.
+Reception is built. Kas tries each age himself, and we carry on with the next one (Kas, 26 Dec 2026). Year 1 is in `PLAN-YEAR-1.md`, and it is built. `PLAN-YEAR-2.md` is a first draft, not agreed. Work is paused; `CARRY-ON.md` says how to start again.
 
 The app is not a child’s whole education. It gives the idea, the word and a short meaning, and leaves the rest to school, books and real life.
 
