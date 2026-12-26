@@ -302,7 +302,10 @@
     CH = CHAPTERS[x.ch];
     STG = [null].concat(CH.STAGES.map((st) => Object.assign({ full: st.line }, st)));
     S.plan = { stage: x.stage + 1, step: 0, review: true };
-    show(round.item && round.item.of === x ? round.item.it : (round.item = { of: x, it: lookItem(x) || quickItem(x) }).it, false);
+    let it = null;
+    try { it = round.item && round.item.of === x ? round.item.it : (round.item = { of: x, it: lookItem(x) || quickItem(x) }).it; }
+    catch (e) { console.warn('Remember:', x.ch, x.id, e); round.i++; askRound(); return; }   // one question less; he is never left waiting
+    show(it, false);
   }
   function quickItem(x) {
     const st = CH.STAGES[x.stage], mix = pick(quickMix(st)), was = STG[x.stage + 1];

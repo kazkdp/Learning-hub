@@ -34,7 +34,7 @@ If usage runs out in the middle: the next session starts at the first line that 
 | 8 | **Year 4** | 45, 46, 51, 52, 54, and take out food `label` and `check` | **done** 26 Dec, branch `claude/project-thread-2zun8t`. Section 9 starts here |
 | 9 | **Years 5 and 6** | 58 to 60, 63, 67, 71 to 74 | **done** 26 Dec, branch `claude/project-thread-e5wgh0` |
 | | **Fresh check of sections 7 to 9** | 27 to 74 where rebuilt, every scene and question played | **done** 26 Dec, branch `claude/project-thread-9upsp9`. Section 10 starts here |
-| 10 | **Finish.** Swap every stand-in picture. Play the whole route once from Reception to Year 6. Old saves load. Grown-ups pages, home cards and the "he showed me" tick (say what `kit/` needs, and ask Kas). Update `CLAUDE.md`, the review's seven faults ticked off, a short list for Kas to play | all | not started |
+| 10 | **Finish.** Old saves, the whole route played once from Reception to Year 6, the lessons that were kept checked again, Try this at home with He showed me, the review's seven faults, notes | all | **done** 26 Dec, branch `claude/project-thread-3sfltd`. **All ten sections are done. Not live: Kas says publish** |
 
 Sections 1 and 7 are the biggest. If one is too big for a sitting, push what is done, write the exact next step here, and stop.
 
@@ -63,6 +63,22 @@ Look at these five when you first use them:
 **Section 8, small changes from the plan:** chewing is two pulls of the jaw (letting go closes it). "Which part did this?" and "Which tooth did it?" show one big picture with the answers as cards. In `brush` the hole never mends: he pulls the days back to before it, and the person says that a dentist mends holes. The drinks, and toothpaste, brush, spit, are taught in a short scene just before step 3.
 
 **Section 9, small changes from the plan:** the heights in lesson 59 are the middle line of the UK charts for boys, rounded, 0 to 18 (`HEIGHT` in `ages.js`). Long lessons teach in two or three parts: the later part comes just before the step that asks it (`before`). In lesson 72 the arm is asked before the stairs, and the leg muscle is said but not drawn. In lesson 73 the cake comes first and the teeth and jars come before steps 2 and 3. In lesson 74 the vape, and sweets that may be medicine, are taught in a line each, because both are asked. Gran's tablets are shown on the table without Gran. The Grown-ups corner has "Teach it" and "Leave it out" for lesson 74: it must stay the last lesson in `care`, because leaving it out must not move any other.
+
+**Section 10:**
+
+- **Stand-ins:** none is left where a painting exists. Every loose thing drawn in code was looked at on one sheet: what is left is put together from the paintings, or is a simple sign (an arrow, a drop, a mark on a door). A lamp, a tap handle or a table drawn in code is meant to be.
+- **Old saves** (`oldsaves.js`): the plan only asked that they load. But the route counts everything before his place as done, so a child half way through would never have met `useit`, `smelltaste`, `skin`, `light`, `fast`, `brush` or `platetotoe`. Now Carry on goes to the first lesson he has not had, and what he had stays done.
+- **He showed me:** it is in My Body's own Grown-ups corner, saved with the program (`home`). Showing it in the Parent Report too would need `kit/curriculum.js` and `parent-report.html`: ask Kas first.
+- **The whole route** was played by a script that presses only what can be seen, from an empty save: Reception to Year 2 and Years 3 and 4 at 1366 x 650, Years 5 and 6 at 1366 x 650 and 768 x 1024. It found one fault that stopped the page: a sorting question from another chapter in the daily Remember round. `tests/remember.cjs` now asks every lesson there.
+- **The lessons that were kept** (26 of them) were looked at step by step on both sizes: the small corner body no longer covers a name, an apple or a drum, and the stomach has its picture beside the mouth.
+- **The review's seven faults** are gone: food on the gums, shoe and spoon in the blood sort, senses in words only, touch asked as a hand, no food in what each part does, the 1.4 second pause, wrinkles too small.
+
+## Kas: play these before publishing
+
+1. **Listen to the sounds** on the Chromebook: https://claude.ai/artifact/QLjFKChjGVxPSLc8MGpQFG
+2. Lesson 1, Big parts (Reception), from a fresh start: pulling, tapping, I did it.
+3. Clean hands (Reception), Moving (Year 2), What if I had no bones? (Year 3), What each part does (Year 4), My whole life (Year 5), Medicines (Year 6).
+4. The Grown-ups corner: Try this at home, and whether Medicines is taught or left out.
 
 ## Found by the fresh check: watch for these in new lessons
 

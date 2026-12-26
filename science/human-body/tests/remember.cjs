@@ -19,7 +19,7 @@ const known = require('./known.js');
           if (BodyRoute.yearOf(st) > 6 || !g.canRemember(st)) return;
           for (let i = 0; i < 12; i++) try {
             g.askAgain(ch, stage); n++;
-            const it = g.current; kinds[it.kind] = (kinds[it.kind] || 0) + 1;
+            const it = g.current; if (g.round.i) throw Error('it was passed over'); kinds[it.kind] = (kinds[it.kind] || 0) + 1;
             if (!document.getElementById('promptText').textContent) throw Error('no question');
             if (it.q && !document.querySelector('#cards [data-id="' + it.q.a + '"], #figure .look-row [data-id="' + it.q.a + '"]')) throw Error('the answer is not there: ' + it.q.a);
             for (const b of document.querySelectorAll('#cards button')) { const r = b.getBoundingClientRect(); if (!r.width || r.bottom > innerHeight) throw Error('cannot be seen: ' + b.dataset.id); }
