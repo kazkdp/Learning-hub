@@ -207,6 +207,7 @@ LivingScene.world = function(canvas) {
       ctx.drawImage(S.skyPaper,0,0,W,Hh);
       ctx.save(); ctx.translate(W/2,Hh/2-cam.y*cam.s); ctx.scale(cam.s,cam.s);
       S.outside(ctx,draw,S,calm?0:clock,W/cam.s,Hh/cam.s);
+      if (!printing && S.surfaceBits) drawBits();
       if (!printing) frame.threads?.(ctx);
       ctx.restore(); return;
     }
