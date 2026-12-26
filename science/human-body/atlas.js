@@ -252,6 +252,7 @@
     eye: { view: 'face', box: [214, 66, 72, 40] }, ear: { view: 'face', box: [278, 62, 46, 56] },
     nose: { view: 'face', box: [228, 86, 44, 34] }, mouth: { view: 'face', box: [226, 110, 48, 28] },
     hand: { view: 'palm', box: [40, 30, 340, 440] },
+    wrist: { view: 'hand', box: [110, 356, 200, 112] }, nail: { view: 'hand', box: [180, 38, 84, 84] }, palm: { view: 'palm', box: [122, 218, 176, 176] },
     // people of every age, all to the same scale
     baby: { view: 'lifeStages', box: [10, 80, 100, 226] }, toddler: { view: 'lifeStages', box: [110, 80, 100, 226] },
     child: { view: 'lifeStages', box: [220, 80, 100, 226] }, teenager: { view: 'lifeStages', box: [340, 80, 100, 226] },

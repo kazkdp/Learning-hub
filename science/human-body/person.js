@@ -20,7 +20,9 @@
    lean tips the body at the hips. Moves and pulls can be a function of the person, C: C.reach(hand, [x, y]) gives the arm's numbers that
    put a hand there, C.ground(numbers) adds the y that keeps the feet on the ground.
    Things (THINGS) are numbers too: { ball: 1 } shows the ball, { apple: 1 } puts an apple in the near hand. drink and energy (0 to 1)
-   are the water going down and the warm light that spreads from the tummy. */
+   are the water going down and the warm light that spreads from the tummy.
+   walk (from the side only): how many steps have been walked. The hips, knees, ankles and arms follow from it, a foot on the ground stays
+   where it is, and prints (0 to 1) shows the footprints left behind. */
 (function (root) {
   'use strict';
   const ART = root.BodyPersonArt || {}, A = root.BodyArt;
@@ -51,7 +53,34 @@
     return [a, b, -b * k, a * k, c[0] - a * c[0] + b * k * c[1], c[1] - b * c[0] - a * k * c[1]];
   }
   const through = (m, p) => [m[0] * p[0] + m[2] * p[1] + m[4], m[1] * p[0] + m[3] * p[1] + m[5]];
+  /* Walking: the hips go along, each foot is either on the ground or swinging to its next place, and the knees and ankles are worked out
+     from that (two bones between the hip and the ankle). STEPS: when each foot swings, and where to, in steps. */
+  const STEP = 126, STEPS = { R: [[0, 1.5], [2, 3.3]], L: [[1, 2.5], [3, 3.3]] };
+  function gait(who, w) {
+    const o = { walk: w }, hipX = w < 3 ? w : 3 + (Math.min(w, 4) - 3) * 0.3, along = Math.min(1, w / 0.3, Math.max(0, (4 - w) / 0.3)), R = Math.PI / 180;
+    const hip = part(who, 'upperLegR').at, knee = part(who, 'lowerLegR').at, ankle = part(who, 'footR').at, t = [knee[0] - hip[0], knee[1] - hip[1]], s = [ankle[0] - knee[0], ankle[1] - knee[1]], l1 = Math.hypot(...t), l2 = Math.hypot(...s);
+    o.x = hipX * STEP; o.y = 7 * along + 5 * along * Math.cos(2 * Math.PI * w);
+    SIDES.forEach((S) => {
+      let at = 0, pitch = 0, up = 0;   // where the foot is, in steps; toes up (+) or heel up (-); off the ground
+      for (const [from, to] of STEPS[S]) {
+        const k = w - from;
+        if (k <= 0) { pitch = Math.min(pitch, -26 * Math.max(0, (hipX - at - 0.42) / 0.6)); break; }   // about to leave: the heel comes up
+        if (k < 1) { const e = ease(k); pitch = k < 0.25 ? -26 - 12 * k * 4 : -38 + 54 * Math.min(1, (k - 0.25) / 0.6); up = Math.sin(Math.PI * k) * 30; at += (to - at) * e; if (from === 0) pitch = pitch * Math.min(1, k * 4); break; }
+        at = to; pitch = k < 1.25 ? 16 * (1 - (k - 1) * 4) : 0;
+      }
+      // turning on the heel or on the ball of the foot lifts the ankle a little
+      const p = pitch * R, lift = up + (pitch < 0 ? 74 * Math.sin(-p) : 22 * Math.sin(p)), fwd = pitch < 0 ? 74 * (1 - Math.cos(p)) + 40 * Math.sin(-p) * 0.4 : 0;
+      const dx = ankle[0] - hip[0] + (at - hipX) * STEP + fwd, dy = ankle[1] - hip[1] - o.y - lift, d = Math.min(Math.hypot(dx, dy), (l1 + l2) * 0.9995);
+      const thigh = Math.atan2(dy, dx) - Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))), q = Math.atan2(dy, dx), shin = Math.atan2(d * Math.sin(q) - l1 * Math.sin(thigh), d * Math.cos(q) - l1 * Math.cos(thigh));
+      const h = (Math.atan2(t[1], t[0]) - thigh) / R, n = (Math.atan2(s[1], s[0]) - shin) / R - h;
+      o['hip' + S] = h; o['knee' + S] = n; o['ankle' + S] = pitch - h - n;
+    });
+    const swing = 24 * along * Math.sin(Math.PI * (w - 0.5)); o.armR = swing; o.armL = -swing; o.elbowR = 16 * along + Math.max(0, swing) * 0.5; o.elbowL = 16 * along + Math.max(0, -swing) * 0.5; o.lean = 2.5 * along;
+    return o;
+  }
+  const walked = (who, a) => (a.walk && who.side ? Object.assign({}, a, gait(who, a.walk)) : a);
   function places(who, a) {
+    a = walked(who, a);
     const root = [1, 0, 0, 1, a.x || 0, a.y || 0], nod = a.nod || 0, hip = part(who, 'upperLegR').at;
     const T = { root, body: a.lean ? times(root, turn(a.lean, hip)) : root };
     T.head = times(T.body, times([1, 0, 0, 1, 0, who.box[3] * 0.008 * nod], turn(a.head || 0, who.parts.head.at, 1 - 0.05 * nod)));
@@ -158,6 +187,19 @@
       }
       light.forEach(([t, e]) => e.setAttribute('opacity', Math.max(0, Math.min(1, (k - t) / 0.25)).toFixed(2)));
     }
+    // the footprints he leaves, lying on the sand: each one shows when its foot has gone on
+    let sand = null;
+    function footprints(w) {
+      if (!sand) {
+        const P = (root.BodyCutouts || {}).footprint; if (!P || !who.side) return;
+        const y = part(who, 'footR').y + part(who, 'footR').h - 6, x0 = part(who, 'footR').x + part(who, 'footR').w * 0.52, h = 116, long = h * 0.94;
+        const all = [['R', 0, 0], ['L', 0, 1], ['R', 1.5, 2], ['L', 2.5, 3]].map(([s, at, gone]) => [gone, x0 + at * STEP, y + (s === 'R' ? 15 : 3)]);
+        sand = node('g', {}, '<path d="M-150 ' + (y - 9) + 'q420 -16 860 -2 20 26 -6 40 -420 18 -850 2 -26 -16 -4 -40z" fill="#DEBF85"/>' +
+          all.map(([, x, v]) => '<g opacity="0" transform="translate(' + x.toFixed(1) + ' ' + v.toFixed(1) + ') scale(1 .3) rotate(90)"><image href="' + P.src + '" x="' + -h / 2 * P.px[0] / P.px[1] + '" y="' + -long / 2 + '" width="' + h * P.px[0] / P.px[1] + '" height="' + long + '"/></g>').join(''));
+        sand.gone = all.map((q) => q[0]); g.querySelector('[data-things="back"]').appendChild(sand);
+      }
+      [...sand.children].slice(1).forEach((e, i) => e.setAttribute('opacity', Math.max(0, Math.min(1, (w - sand.gone[i]) * 4)).toFixed(2)));
+    }
     function drink(k, T) {
       if (!water) {
         if (!k) return;
@@ -171,6 +213,7 @@
       water.setAttribute('opacity', k > 0.02 ? 1 : 0);
     }
     function draw(a) {
+      a = walked(who, a);
       const T = places(who, a);
       for (const p in piece) {
         const m = matrix(T[p]);
@@ -182,6 +225,7 @@
       for (const n in THINGS) if (n in a || things[n]) thing(n, a[n] || 0, T, a);
       if ('energy' in a) energy(a.energy);
       if ('drink' in a) drink(a.drink, T);
+      if ('prints' in a) footprints(a.prints ? a.walk || 0 : 0);
     }
     const known = {};
     const C = numbers(g, draw, MOVES, { who: name, side: !!who.side,
@@ -206,7 +250,7 @@
   function of(el) {
     const g = el && (el.matches && el.matches('.person') ? el : el.querySelector('.person'));
     if (g) return g.bodyPerson || (g.bodyPerson = control(g));
-    return (root.BodyFace && BodyFace.of(el)) || (root.BodyWash && BodyWash.of(el)) || null;
+    return (root.BodyFace && BodyFace.of(el)) || (root.BodyWash && BodyWash.of(el)) || (root.BodyClose && BodyClose.of(el)) || null;
   }
 
   // each step: [the numbers, how long, how it eases, a sound as it starts]. In calm mode (still) nothing goes to and fro.
@@ -231,6 +275,12 @@
     sip: (still, C) => { const m = C.point('mouth', {}), to = C.reach('handR', [m[0] + (C.side ? 34 : -8) * C.size, m[1] + 14 * C.size]);
       return [[{ glass: 1 }, 260], [Object.assign({ glassR: C.side ? -20 : 12 }, to), 700], [{ glassR: C.side ? -62 : 50, drink: 1, head: C.side ? -8 : 0 }, 1300], [{ drink: 1 }, 700]]; },
     cup: (still, C) => { const c = C.point('chest', {}), up = C.reach('handR', [C.side ? c[0] + 150 * C.size : c[0] - 150 * C.size, c[1]]); return [[{ cup: 1 }, 280], [up, 700], [up, 700]]; },
+    // the parts that bend (Year 1)
+    elbows: (still, C) => again(still, 2, C.side ? [[{ elbowR: 138, armR: 14 }, 620], [{ elbowR: 0, armR: 0 }, 560]] : [[{ armR: 22, armL: 22, elbowR: 138, elbowL: 138 }, 620], [{ armR: 0, armL: 0, elbowR: 0, elbowL: 0 }, 560]]),
+    knees: (still, C) => again(still, 2, C.side ? [[{ kneeR: -96, hipR: 6 }, 620], [{ kneeR: 0, hipR: 0 }, 560]] : [[C.ground({ hipR: 24, hipL: 24, kneeR: -47, kneeL: -47, ankleR: 23, ankleL: 23 }), 600], [{ hipR: 0, hipL: 0, kneeR: 0, kneeL: 0, ankleR: 0, ankleL: 0, y: 0 }, 520]]),
+    swing: (still, C) => (still ? [[{ armR: 150 }, 220]] : C.side ? [[{ armR: 90 }, 480], [{ armR: 270 }, 620, (t) => t], [{ armR: 360 }, 460], [{ armR: 0 }, 1]] : [[{ armR: 150 }, 700], [{ armR: 0 }, 620], [{ armR: 150 }, 700]]),
+    // the cup comes to the mouth: only the elbow folds much
+    cupUp: (still, C) => { const m = C.point('mouth', {}), to = C.reach('handR', [m[0] + (C.side ? 44 : -10) * C.size, m[1] + 34 * C.size]); return [[{ cup: 1 }, 280], [to, 900], [to, 900]]; },
     // round somebody: a child comes, and the arms go round them
     hug: (still, C) => { const y = C.point('tummy', {})[1] + 112 * C.size; return [[Object.assign({ friend: 1 }, C.both([C.mid() - 150 * C.size, y])), 600], [C.both([C.mid() - 46 * C.size, y]), 650], [C.both([C.mid() - 46 * C.size, y]), 900]]; },
     // the ball is there first; the leg swings back, then through it
@@ -259,6 +309,12 @@
     armUp: { from: 0, to: 128, goal: 62, point: 'handR', set: (v) => ({ armR: v }), hang: [-0.4, 1.1] },
     headTip: { from: -26, to: 26, goal: 11, start: 0, point: 'headTop', set: (v) => ({ head: v }), hang: [-1.1, -0.2], after: (P) => P.rest(700) },
     footOut: { from: 0, to: 36, goal: 13, point: 'footR', set: (v) => ({ hipR: v }), hang: [-1, -1.2], after: async (P) => await P.to({ hipR: 0 }, 260, (t) => t * t) && (root.BodySounds && BodySounds.play('stamp'), P.to({ y: 3 }, 60)) && P.to({ y: 0 }, 160) },
+    // the parts that bend, from the side: the hand to the shoulder, the heel back, the whole arm round
+    bendArm: { from: 0, to: 146, goal: 82, point: 'handR', set: (v) => ({ elbowR: v, armR: v * 0.1 }), hang: [1.2, 0.2], after: async (P) => { await P.to({ elbowR: 140, armR: 14 }, 220); return P.to({ elbowR: 140 }, 500); } },
+    bendLeg: { from: 0, to: 112, goal: 58, point: 'footR', set: (v) => ({ kneeR: -v, hipR: v * 0.06 }), hang: [-1, -0.6] },
+    swingArm: { from: 0, to: 350, goal: 210, point: 'handR', set: (v) => ({ armR: v }), hang: [0.9, 0.4], after: async (P, v) => { await P.to({ armR: 360 }, 260 + (360 - v) * 3.5); P.set({ armR: 0 }); return true; } },
+    // three steps along the sand: he pulls the person, and the feet do the walking
+    walk: { from: 0, to: 3, goal: 2.6, point: 'tummy', set: (v) => ({ walk: v, prints: 1 }), hang: [1.2, 0.2], after: async (P, v) => { P.base = { walk: 4.3, prints: 1 }; return P.to({ walk: 4.3 }, 600 + (4 - v) * 450, (t) => t); } },
     // from the side: the foot goes back, and the ball rolls as far as he pulled it
     kickBall: { from: 0, to: 60, goal: 22, point: 'footR', set: (v) => ({ ball: 1, hipR: -v * 0.7, kneeR: -v * 0.8, armR: v * 0.4, armL: -v * 0.3 }), hang: [-1, -1],
       after: async (P, v) => await P.to({ hipR: 24, kneeR: -8 }, 150, (t) => t * t) && (root.BodySounds && BodySounds.play('stamp'), P.to({ hipR: 44, kneeR: 0, ballX: 50, ballR: 40 }, 110, (t) => t)) && P.to({ hipR: 0, armR: 0, armL: 0, ballX: 60 + v * 8, ballR: 60 + v * 8 }, 700 + v * 14, (t) => 1 - (1 - t) * (1 - t)) },
@@ -297,9 +353,9 @@
   const pairs = (m, L) => Object.fromEntries(Object.entries(L).map(([id, p]) => [id, p.c ? [{ c: p.c, r: p.r }, { c: [m - p.c[0], p.c[1]], r: p.r }] : [{ p }, { p: p.map(([x, y]) => [m - x, y]) }]]));
   const one = (p) => [{ p }];
   const VIEWS = {
-    kid: { art: 'child', box: [-14, -10, 217, 440], m: 187.8, hits: { arm: [[40, 88], [58, 104], [57, 146], [46, 182], [36, 210], [18, 208], [22, 176], [28, 142], [24, 134]], hand: { c: [16, 234], r: 23 }, leg: [[50, 226], [90, 226], [86, 268], [80, 330], [74, 376], [56, 376], [54, 330], [54, 290], [50, 262]], foot: { c: [58, 402], r: 21 } },
-      own: { head: one([[94, 0], [120, 14], [128, 46], [118, 76], [94, 84], [70, 76], [60, 46], [68, 14]]), tummy: one([[60, 140], [128, 140], [131, 200], [57, 200]]) },
-      at: { head: [94, 22], arm: [34, 160], hand: [18, 228], tummy: [94, 172], leg: [66, 320], foot: [58, 402] } },
+    kid: { art: 'child', box: [-14, -10, 217, 440], m: 187.8, hits: { arm: [[40, 88], [58, 104], [57, 146], [46, 182], [36, 210], [18, 208], [22, 176], [28, 142], [24, 134]], hand: { c: [16, 234], r: 23 }, leg: [[50, 226], [90, 226], [86, 268], [80, 330], [74, 376], [56, 376], [54, 330], [54, 290], [50, 262]], foot: { c: [58, 402], r: 21 }, shoulder: { c: [50, 106], r: 17 }, elbow: { c: [38, 166], r: 17 }, knee: { c: [69, 302], r: 19 } },
+      own: { neck: [{ c: [94, 86], r: 14 }], chest: [{ c: [94, 120], r: 22 }], head: one([[94, 0], [120, 14], [128, 46], [118, 76], [94, 84], [70, 76], [60, 46], [68, 14]]), tummy: one([[60, 140], [128, 140], [131, 200], [57, 200]]) },
+      at: { head: [94, 22], arm: [34, 160], hand: [18, 228], tummy: [94, 172], leg: [66, 320], foot: [58, 402], neck: [94, 86], shoulder: [50, 106], elbow: [38, 166], knee: [69, 302], chest: [104, 122] } },
     babe: { art: 'baby', box: [-30, -24, 320, 468], m: 259.8, hits: { arm: [[74, 124], [84, 150], [76, 176], [48, 206], [30, 194], [50, 160], [58, 146]], hand: { c: [22, 220], r: 26 }, leg: [[60, 276], [108, 292], [98, 326], [84, 368], [56, 372], [52, 324]], foot: { c: [58, 396], r: 25 } },
       own: { head: one([[130, 0], [168, 14], [184, 60], [170, 108], [130, 118], [90, 108], [76, 60], [92, 14]]), tummy: one([[82, 160], [178, 160], [182, 220], [78, 220]]) },
       at: { head: [130, 24], arm: [58, 176], hand: [24, 216], tummy: [130, 190], leg: [74, 330], foot: [58, 396] },
@@ -317,8 +373,9 @@
         arm: one([[172, 206], [204, 192], [222, 222], [212, 300], [210, 420], [206, 462], [180, 462], [174, 370], [168, 290]]), hand: [{ c: [196, 498], r: 40 }],
         leg: one([[158, 448], [252, 448], [246, 570], [234, 660], [214, 780], [212, 836], [172, 836], [158, 730], [164, 620]]), foot: one([[160, 838], [214, 832], [282, 880], [276, 902], [160, 902]]),
         tummy: one([[214, 320], [256, 320], [258, 400], [214, 400]]),
+        neck: [{ c: [214, 172], r: 26 }], shoulder: [{ c: [198, 218], r: 32 }], elbow: [{ c: [190, 345], r: 31 }], knee: [{ c: [208, 640], r: 36 }],
       },
-      anchors: { head: [222, 30], mouth: [288, 122], ear: [212, 90], arm: [192, 320], hand: [196, 498], leg: [204, 640], foot: [230, 876], tummy: [246, 360] } });
+      anchors: { head: [222, 30], mouth: [288, 122], ear: [212, 90], arm: [192, 320], hand: [196, 498], leg: [204, 640], foot: [230, 876], tummy: [246, 360], neck: [214, 172], shoulder: [198, 218], elbow: [190, 345], knee: [212, 640] } });
   }
   if (A && ART.side) {
     // the same picture, sitting on the chair, tired (the questions about food and water)

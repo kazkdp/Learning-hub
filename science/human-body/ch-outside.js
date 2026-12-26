@@ -1,4 +1,4 @@
-/* My Body – chapter 1: the outside of my body (ch-outside.js). 16 stages, Reception to Year 2.
+/* My Body – chapter 1: the outside of my body (ch-outside.js). 17 stages, Reception to Year 2.
    What each stage teaches, shows and asks is Kas's lesson plan (wave 1, agreed 21 Dec 2026); its scene is in scenes.js.
    Moving on is the hub's shared ladder (kit/ladder.js, RULES.md §4). Stage ids never change: the saved
    progress and kit/curriculum.js ("science/human-body/outside.html") use them.
@@ -23,7 +23,6 @@
   const ROUND_B = ['neck', 'chest', 'arm', 'hand', 'leg', 'foot'];
   const LABEL1 = ['head', 'neck', 'shoulder', 'arm', 'elbow', 'hand', 'chest', 'tummy', 'leg', 'knee', 'foot'];
   const HAND = ['finger', 'thumb', 'nail', 'knuckle', 'wrist'];
-  const PALM = ['finger', 'thumb', 'palm', 'wrist'];
   const FOOT = ['toe', 'toenail', 'heel', 'ankle', 'sole'];
   const FACE2 = ['chin', 'cheek', 'forehead', 'eyebrow', 'eyelash', 'lips'];
   const BACKV = ['head', 'neck', 'shoulder', 'back', 'elbow', 'bottom', 'knee', 'calf', 'heel', 'hand', 'arm', 'leg'];
@@ -65,7 +64,39 @@
     hug: { id: 'arm', view: 'me', with: ['leg', 'head'], ask: 'What gives a hug?', clue: 'They go round somebody.', do: 'hug', then: 'My arms hug.' },
     wave: { id: 'hand', view: 'me', with: ['foot', 'tummy'], ask: 'What waves goodbye?', clue: 'It is at the end of my arm.', do: 'wave', then: 'My hand waves goodbye.' },
   };
-  const BANKS = { close: [
+  // the parts that bend, and what they move
+  const ELBOW = 'It is in the middle of my arm.', KNEE = 'It is in the middle of my leg.', NECK = 'It is between my head and my shoulders.', SHOULDER = 'It is at the top of my arm.', CHEST = 'It is at the front, above my tummy.';
+  const BEND = {
+    elbow: { id: 'elbow', view: 'side', with: ['knee'], ask: 'Bend my arm. Which part bends?', clue: ELBOW, do: 'elbows', then: 'My elbow bends.' },
+    knee: { id: 'knee', view: 'side', with: ['elbow'], ask: 'Bend my leg. Which part bends?', clue: KNEE, do: 'knees', then: 'My knee bends.' },
+    neck: { id: 'neck', view: 'me', with: ['knee'], ask: 'Tip my head. Which part bends?', clue: NECK, do: 'tip', then: 'My neck bends.' },
+    shoulder: { id: 'shoulder', view: 'side', with: ['elbow', 'knee'], ask: 'Swing my whole arm. Which part moves it?', clue: SHOULDER, do: 'swing', then: 'My shoulder moves my whole arm.' },
+    sit: { id: 'knee', view: 'side', with: ['elbow', 'neck'], ask: 'I want to sit on a chair. What bends?', pic: 'chair', clue: 'They are in the middle of my legs.', do: 'sit', then: 'My knees bend, and I sit.' },
+    cup: { id: 'elbow', view: 'side', with: ['knee', 'neck'], ask: 'I bring a cup to my mouth. What bends?', pic: 'cup', clue: ELBOW, do: 'cupUp', then: 'My elbow bends.' },
+    chest: { id: 'chest', view: 'me', with: ['elbow', 'knee'], ask: 'Which one does not bend?', clue: 'Try to bend each one on yourself.', then: 'My chest does not bend.' },
+  };
+  const BEND1 = [BEND.elbow, BEND.knee, BEND.neck];
+  const called = (id, clue, act, ...wrong) => ({ id, view: 'me', with: wrong, ask: 'What is this called?', clue, do: act, then: 'This is my ' + id + '.' });
+  const BENDNAMES = [called('elbow', ELBOW, 'elbows', 'knee', 'neck'), called('knee', KNEE, 'knees', 'elbow', 'shoulder'), called('neck', NECK, 'tip', 'chest', 'elbow'), called('shoulder', SHOULDER, 'swing', 'knee', 'neck'), called('chest', CHEST, '', 'neck', 'shoulder')];
+  // my hand: what each part does (close.js moves it)
+  const HAND1 = [
+    { id: 'thumb', view: 'gripSlip', with: ['nail'], ask: 'The cup slips. What helps me hold it?', clue: 'It goes round the other side.', do: 'hold', then: 'My thumb holds on.' },
+    { id: 'wrist', view: 'myHand', with: ['thumb'], ask: 'Tap my wrist.', clue: 'It joins my hand to my arm.', do: 'bend', then: 'My wrist bends my hand.' },
+    { id: 'palm', view: 'myPalm', with: ['finger'], ask: 'Tap my palm.', clue: 'It is the flat middle.', then: 'This is my palm.' }];
+  const HEELAT = 'It is at the back of my foot.', TOESAT = 'They are at the front.', ANKLEAT = 'It is above my heel.';
+  const STEP1 = [
+    { id: 'heel', with: ['toe'], ask: 'I take a step. What lands first?', clue: HEELAT, do: 'land', then: 'My heel lands first.' },
+    { id: 'toe', with: ['heel'], ask: 'What pushes me on?', clue: TOESAT, do: 'push', then: 'My toes push me on.' },
+    { id: 'ankle', with: ['toe'], ask: 'What joins my foot to my leg?', clue: ANKLEAT, do: 'flex', then: 'My ankle bends my foot.' }];
+  const STEP2 = [
+    { id: 'sole', with: ['ankle', 'toenail'], ask: 'I stand still. What is flat on the ground?', clue: 'It is underneath.', then: 'My sole is flat on the ground.' },
+    { id: 'heel', with: ['toe', 'ankle'], ask: 'Tap my heel.', clue: HEELAT, do: 'land', then: 'This is my heel.' },
+    { id: 'toe', with: ['heel', 'ankle'], ask: 'Tap my toes.', clue: TOESAT, do: 'push', then: 'These are my toes.' },
+    { id: 'ankle', with: ['heel', 'toe'], ask: 'Tap my ankle.', clue: ANKLEAT, do: 'flex', then: 'This is my ankle.' }];
+  const BANKS = { hand: [
+    { q: 'What bends to wave my hand?', view: 'myHand', a: 'wrist', opts: ['wrist', 'nail', 'palm'], tip: 'It joins my hand to my arm.', after: 'My wrist bends my hand.', do: 'wave' },
+    { q: 'What protects my fingertip?', view: 'myHand', a: 'nail', opts: ['nail', 'palm', 'wrist'], tip: 'It is hard, at the end of my finger.', after: 'My nail protects my fingertip.' },
+  ], close: [
     { q: 'Which one is a hand?', look: 'find', a: 'hand-close-old', opts: ['hand-close-old', 'foot', 'ear'], names: { 'hand-close-old': 'hand', foot: 'foot', ear: 'ear' }, tip: 'Look for fingers.', after: 'This is a hand.' },
     { q: 'Which one is a foot?', look: 'find', a: 'foot', opts: ['foot', 'hand-close-young', 'ear'], names: { 'hand-close-young': 'hand', foot: 'foot', ear: 'ear' }, tip: 'Look for toes.', after: 'This is a foot.' },
   ] };
@@ -107,41 +138,50 @@
         { note: 'Hug and wave', mix: [{ k: 'tap', goes: [USE.hug, USE.wave] }] },
       ],
       another: [{ k: 'tap', goes: [{ ...USE.foot, view: 'kid' }, { ...USE.clap, view: 'kid' }, { ...USE.mouth, view: 'kidFace' }, { ...USE.wave, view: 'kid' }] }] },
-    { id: 'more', name: 'More parts', short: 'More parts', band: 'y1', skill: 'Body parts', same: true,
-      line: 'More of me: neck, shoulders, elbows, knees and chest.',
+    { id: 'more', name: 'Parts that bend', short: 'Parts that bend', band: 'y1', skill: 'Body parts', same: true,
+      line: 'My elbow bends my arm. My knee bends my leg. My neck moves my head. My shoulder moves my whole arm.',
       steps: [
-        { note: 'Tap it, 2 parts glow', mix: [{ k: 'tap', pool: MORE, n: 2, far: true, views: ['front'] }] },
-        { note: 'Tap it from 3; name it from 2', mix: [{ k: 'tap', pool: MORE.concat(BIG), n: 3, views: ['front'] }, { k: 'name', pool: MORE, n: 2, views: ['front'] }] },
-        { note: 'The whole body; name it from 3', mix: [{ k: 'tap', pool: MORE.concat(BIG), n: 0, views: ['front'] }, { k: 'name', pool: MORE, n: 3, views: ['front'] }] },
-      ] },
+        { note: '2 parts glow', mix: [{ k: 'tap', goes: BEND1 }] },
+        { note: '3 parts glow; pick its name from 3', mix: [{ k: 'tap', goes: [BEND.shoulder] }, { k: 'name', goes: BENDNAMES }] },
+        { note: 'What bends to sit, or to drink?', mix: [{ k: 'tap', goes: [BEND.sit, BEND.cup, BEND.chest] }] },
+      ],
+      another: [{ k: 'tap', goes: [
+        find('elbow', 'kid', 'Find the elbow.', 'It is in the middle of the arm.', 'knee', 'neck'), find('knee', 'kid', 'Find the knee.', 'It is in the middle of the leg.', 'elbow', 'chest'),
+        find('neck', 'kid', 'Find the neck.', 'It is between the head and the shoulders.', 'knee', 'elbow'), find('shoulder', 'kid', 'Find the shoulder.', 'It is at the top of the arm.', 'elbow', 'knee'),
+        find('chest', 'kid', 'Find the chest.', 'It is at the front, above the tummy.', 'elbow', 'knee')] }] },
+    // (the id 'handsfeet' is from when the hand and the foot were one stage: ids never change)
+    { id: 'handsfeet', name: 'My hands', short: 'My hands', band: 'y1', skill: 'Parts of the hand', same: true,
+      line: 'My thumb helps my hand hold things. My nails protect my fingertips. My wrist bends my hand.',
+      steps: [
+        { note: '2 parts glow', mix: [{ k: 'tap', goes: HAND1 }] },
+        { note: 'What does it do? 3 pictures', mix: [{ k: 'choose', bank: 'hand' }] },
+        { note: '4 names', mix: [{ k: 'label', pool: ['finger', 'thumb', 'wrist', 'nail'], n: 4, views: ['myHand'] }] },
+      ],
+      another: [{ k: 'tap', goes: [
+        find('thumb', 'youngHand', 'This is a child\u2019s hand. Find the thumb.', 'It is at the side.', 'wrist'), { ...find('finger', 'youngHand', 'This is a child\u2019s hand. Find a finger.', 'Fingers are long and thin.', 'wrist'), then: 'This is a finger.' },
+        find('nail', 'youngHand', 'This is a child\u2019s hand. Find a nail.', 'It is hard, at the end of a finger.', 'wrist'), find('wrist', 'oldHand', 'This is an older person\u2019s hand. Find the wrist.', 'It joins the hand to the arm.', 'finger', 'thumb')] }] },
+    { id: 'feet', name: 'My feet', short: 'My feet', band: 'y1', skill: 'Parts of the foot', same: true,
+      line: 'My heel lands first. My toes push me on. My ankle bends my foot. The sole is underneath.',
+      steps: [
+        { note: '2 parts glow', mix: [{ k: 'tap', goes: STEP1, views: ['myFoot'] }] },
+        { note: '3 parts glow', mix: [{ k: 'tap', goes: STEP2, views: ['myFoot'] }] },
+        { note: '4 names', mix: [{ k: 'label', pool: ['toe', 'heel', 'ankle', 'sole'], n: 4, views: ['myFoot'] }] },
+      ],
+      another: [{ k: 'tap', goes: ['footprint', 'footprintSide', 'footprintDown'].map((view) => ({ id: 'heel', view, with: ['toe'], ask: 'A footprint in the sand. Which end is the heel?', clue: 'Toes make the little dots.', then: 'The heel is the round end.' })) }] },
+    { id: 'label', name: 'Label the body', short: 'Labels', band: 'y1', skill: 'Labelling the body',
+      line: 'Put the names on the picture, like a science book.',
+      steps: [
+        { note: '2 labels, with faint guides', mix: [{ k: 'label', pool: LABEL1, n: 2, guide: true, views: ['me'], moves: true }] },
+        { note: '4 labels', mix: [{ k: 'label', pool: LABEL1, n: 4, views: ['me'], moves: true }] },
+        { note: 'Two rounds of 5 and 6, then shorter checks', mix: [{ k: 'label', pool: ROUND_B, n: 6, views: ['me'], moves: true }, { k: 'label', pool: ROUND_A, n: 5, views: ['me'], moves: true }] },
+      ],
+      another: [{ k: 'label', pool: ROUND_A, n: 5, all: true, views: ['kid'], moves: true }] },
     { id: 'senses', name: 'My senses', short: 'Senses', band: 'y1', skill: 'Senses', same: true,
       line: 'I see with my eyes. I hear with my ears. I smell with my nose. I taste with my tongue. I feel with my skin.',
       steps: [
         { note: 'Tap it on the face, 2 parts glow', mix: [{ k: 'sense', n: 2 }] },
         { note: '3 parts glow', mix: [{ k: 'sense', n: 3 }] },
         { note: 'The whole face', mix: [{ k: 'sense', n: 0 }] },
-      ] },
-    { id: 'label', name: 'Label the body', short: 'Labels', band: 'y1', skill: 'Labelling the body',
-      line: 'Put the names on the picture, like a science book.',
-      steps: [
-        { note: '2 labels, with faint guides', mix: [{ k: 'label', pool: LABEL1, n: 2, guide: true, views: ['front'] }] },
-        { note: '4 labels', mix: [{ k: 'label', pool: LABEL1, n: 4, views: ['front'] }] },
-        { note: 'Two rounds of 5 and 6, then shorter checks', mix: [{ k: 'label', pool: ROUND_B, n: 6, views: ['front'] }, { k: 'label', pool: ROUND_A, n: 5, views: ['front'] }] },
-      ] },
-    // (the id 'handsfeet' is from when the hand and the foot were one stage: ids never change)
-    { id: 'handsfeet', name: 'My hands', short: 'My hands', band: 'y1', skill: 'Parts of the hand', same: true,
-      line: 'My hand has fingers, a thumb, nails and knuckles. It has a wrist and a palm.',
-      steps: [
-        { note: 'Tap it, 2 parts glow', mix: [{ k: 'tap', pool: HAND, n: 2, far: true, views: ['hand'] }, { k: 'tap', pool: PALM, n: 2, far: true, views: ['palm'] }] },
-        { note: 'Tap it from 3; name it from 2', mix: [{ k: 'tap', pool: HAND, n: 3, views: ['hand'] }, { k: 'tap', pool: PALM, n: 3, views: ['palm'] }, { k: 'name', pool: HAND, n: 2, views: ['hand'] }] },
-        { note: 'Label 3; name it from 3', mix: [{ k: 'label', pool: HAND, n: 3, views: ['hand'] }, { k: 'name', pool: PALM, n: 3, views: ['palm'] }, { k: 'tap', pool: HAND, n: 0, views: ['hand'] }] },
-      ] },
-    { id: 'feet', name: 'My feet', short: 'My feet', band: 'y1', skill: 'Parts of the foot', same: true,
-      line: 'My foot has toes, toenails, a heel, an ankle and a sole.',
-      steps: [
-        { note: 'Tap it, 2 parts glow', mix: [{ k: 'tap', pool: FOOT, n: 2, far: true, views: ['foot'] }] },
-        { note: 'Tap it from 3; name it from 2', mix: [{ k: 'tap', pool: FOOT, n: 3, views: ['foot'] }, { k: 'name', pool: FOOT, n: 2, views: ['foot'] }] },
-        { note: 'Label 3; name it from 3', mix: [{ k: 'label', pool: FOOT, n: 3, views: ['foot'] }, { k: 'name', pool: FOOT, n: 3, views: ['foot'] }] },
       ] },
     { id: 'facesmall', name: 'The whole face', short: 'The whole face', band: 'y2', skill: 'Parts of the face', same: true,
       line: 'Smaller parts of my face: chin, cheeks, forehead, eyebrows, eyelashes and lips.',

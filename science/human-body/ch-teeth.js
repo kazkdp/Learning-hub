@@ -13,14 +13,25 @@
   const KINDS3 = ['incisor', 'canine', 'molar'];
   const KINDS4 = ['incisor', 'canine', 'premolar', 'molar'];
 
+  // what each part of the mouth does
+  const JOB = {
+    chew: { id: 'teeth', with: ['lips', 'tongue'], ask: 'What chews the apple?', pic: 'apple', clue: 'They are hard.', then: 'My teeth chew my food.' },
+    keep: { id: 'lips', with: ['gums', 'teeth'], ask: 'What keeps the food in?', clue: 'They close at the front.', then: 'My lips keep it in.' },
+    taste: { id: 'tongue', with: ['teeth', 'gums'], ask: 'What tells me the apple is sweet?', pic: 'apple', clue: 'It is soft and it can lick.', then: 'My tongue tastes it.' },
+  };
+  const BANKS = { gap: [{ q: 'This is a child’s mouth. What came out here?', view: 'mouthChild', glow: ['gap'], a: 'oneTooth', opts: ['oneTooth', 'aTongue'], tip: 'Look at the ones beside the gap.', after: 'A tooth came out. A new one will grow.' }] };
+  const OPTS = { oneTooth: { word: 'a tooth', prop: 'incisor' }, aTongue: { word: 'the tongue', crop: { view: 'mouth', box: [130, 152, 140, 46] } } };
+
   const STAGES = [
     { id: 'mouth', name: 'Inside my mouth', short: 'My mouth', band: 'y1', skill: 'Parts of the mouth', same: true,
-      line: 'Inside my mouth: my lips, tongue, gums and teeth.',
+      line: 'My teeth chew my food. My tongue tastes it and moves it round. My lips keep it in.',
       steps: [
         { note: '2 parts glow, far apart', mix: [{ k: 'tap', pool: MOUTH, n: 2, far: true, views: ['mouth'] }] },
-        { note: '3 parts glow', mix: [{ k: 'tap', pool: MOUTH, n: 3, views: ['mouth'] }] },
-        { note: 'Name it from 3; the whole mouth', mix: [{ k: 'name', pool: MOUTH, n: 3, views: ['mouth'] }, { k: 'tap', pool: MOUTH, n: 0, views: ['mouth'] }] },
-      ] },
+        { note: '3 parts glow', mix: [{ k: 'tap', pool: MOUTH, n: 3, views: ['mouth'] }, { k: 'tap', goes: [JOB.chew, JOB.keep], views: ['mouth'] }] },
+        { note: 'What does it do? Name it from 3; the whole mouth', mix: [{ k: 'tap', goes: [JOB.taste], views: ['mouth'] }, { k: 'name', pool: MOUTH, n: 3, views: ['mouth'] }, { k: 'tap', pool: MOUTH, n: 0, views: ['mouth'] }] },
+      ],
+      // another day: a child’s mouth
+      another: [{ k: 'choose', bank: 'gap' }, { k: 'tap', goes: ['teeth', 'lips'].map((id) => ({ id, view: 'mouthChild', with: [id === 'teeth' ? 'lips' : 'teeth'], ask: 'This is a child’s mouth. Find the ' + id + '.', clue: id === 'teeth' ? 'They are hard and white.' : 'They go round the outside.', then: 'These are the ' + id + '.' })) }] },
     { id: 'kinds', name: 'Kinds of teeth', short: 'Kinds of teeth', band: 'y4', skill: 'Kinds of teeth', noJump: true,
       line: 'My incisors are at the front. Next to them are my pointed canines. Then my premolars. My big molars are at the back.',
       steps: [
@@ -66,6 +77,7 @@
   window.BodyChapters = window.BodyChapters || {};
   window.BodyChapters.teeth = {
     id: 'teeth', title: 'My teeth', short: 'Teeth', emoji: '🦷', STAGES, SORTS,
+    BANKS, OPTS,
     words: { item: 'question', items: 'questions', expert: 'Teeth expert', expertLine: 'You know every kind of tooth and its job.' },
   };
 })();

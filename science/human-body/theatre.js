@@ -200,7 +200,8 @@
   async function say(text) {
     if (!sayEl) sayEl = el('div', 'th-say');
     const f = body;
-    const head = f ? partPoint(f, 'head') : [W / 2, 120];
+    const head = f ? partPoint(f, 'head') : [W / 2, 120], P = head && whoOf(f);
+    if (P && P.side && P.a.walk) head[0] = figPoint(f, P.point('headTop'))[0];   // he has walked along the page
     sayEl.textContent = text;
     if (LAY.say) {   // the tall stage: the words sit top left, clear of the small figure
       sayEl.style.left = LAY.say.x + 'px'; sayEl.style.top = LAY.say.y + 'px'; sayEl.style.maxWidth = (W / 2 - 100) + 'px';
@@ -612,7 +613,7 @@
   async function closeUp(view, fromId, bare) {
     if (close) await closeBack();
     await clearLabels();
-    const c = makeClose(view, bare), P = body && A.where(view);
+    const c = makeClose(view, bare), P = whereOn(body, view, fromId);
     c.set({ o: 0 });   // not seen until it lifts off the body
     // first a pencil ring shows where on the body it is; the ring stays there while the close-up is on the page
     if (P) { ringOn(body, P); if (!await wait(650)) return false; }
@@ -627,6 +628,11 @@
     const ok = (await Promise.all([bodyGo, cardGo])).every(Boolean);
     await c.to({ lift: 0 }, 260, easeOut);
     return ok;
+  }
+  // Where on this body the close-up belongs. The places are measured on the figure from the front; from the side it is the part itself.
+  function whereOn(f, view, id) {
+    const P = f && A.where(view), at = P && f.view === 'side' && A.anchor('side', id || (/foot/i.test(view) ? 'foot' : 'hand'));
+    return at ? { at, r: P.r } : P;
   }
   // Somebody else's picture, on its own card: it comes in from the side of the page, never out of my body.
   async function guest(b) {
@@ -653,7 +659,7 @@
     close = null;
     if (c.guest) { const ok = await c.to({ x: W + c.w / 2 + 40 }, 600); c.el.remove(); return ok; }
     await c.to({ lift: 1 }, 200);
-    const P = body && A.where(c.view);
+    const P = whereOn(body, c.view, to);
     const back = (P && figPoint(body, P.at)) || (body && partPoint(body, to || 'head')) || [W / 2, H / 2];
     const ok = await c.to({ x: back[0], y: back[1], s: Math.max(0.08, (P ? 2 * P.r * body.k * body.s : 120) / c.w), o: 0.2 }, 700, ease, 50);
     c.el.remove(); unring(body);
@@ -1090,6 +1096,11 @@
     if (b.slideTo) return slideTo(b);
     if (b.air) return airWay(b);
     if (b.putBack) return placeBack(b);
+    if (b.stand) {   // the figure stands somewhere else, or smaller, with its feet on the same ground ([across, size]; tall: on an iPad held upright)
+      const [x, s] = (LAY === TALL && b.tall) || b.stand; if (!body) return true;
+      hush();
+      const ok = await body.to({ x: x * W, s, y: LAY.bodyY + LAY.bodyH - body.h * s / 2 }, 700); return ok && b.say ? say(b.say) : ok;
+    }
     if (b.aside) { if (!body) return true; const ok = await body.to(Object.assign({ y: body.y }, LAY.aside), 800); if (b.say) return say(b.say); return ok; }
     if (b.fix) {   // a label's word changes: a missing word arrives, a wrong one is put right
       const L = labels.find((l) => l.id === b.fix && l.el);
