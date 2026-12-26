@@ -1,6 +1,6 @@
-# Year 1 script: lessons 1 to 12
+# Year 1 script: lessons 1 to 14
 
-Lessons 1 to 9 are finished and live. **Lessons 10 to 12 are agreed (Kas, 26 Dec 2026) and ready to build.** ChatGPT paints, builds, tests and fixes three lessons as one batch. Claude reads its list and publishes. Everything in “How every lesson runs” and “Who does what” in the Reception script still holds.
+Lessons 1 to 9 are finished and live. **Lessons 10 to 12 are agreed (Kas, 26 Dec 2026) and ready to build.** **Lessons 13 and 14 are written and wait for Kas’s yes.** Don’t build those two before that. ChatGPT paints, builds, tests and fixes three lessons as one batch. Claude reads its list and publishes. Everything in “How every lesson runs” and “Who does what” in the Reception script still holds.
 
 ## What is new in Year 1
 
@@ -689,6 +689,118 @@ A wide green meadow slopes down to a stream. In the middle is a big flat stone, 
 | *carnivore* | “A carnivore eats other animals.” |
 | *fin* | “A fish uses its fins to swim.” |
 
+## Lesson 13: Make a picnic
+
+At the end he can say which part of a plant a food is: a root, a leaf, a seed or a fruit. There are no new words. He uses the four he has in a new place.
+
+He is in a small vegetable garden. A soil bed runs across the front, cut open so he can see a little way down. Far apart in it stand a row of carrots, a lettuce, a pea plant on a stick and a tomato plant. The view slides from one to the next. Beside the bed lies a picnic cloth with four cards.
+
+**How the garden and the cards work**
+
+- He pulls a carrot up by its leaves. The soil bulges and cracks, and the carrot comes up exactly as far as he pulls. Crumbs fall off it. The tag says *pull*.
+- A lettuce leaf bends back and comes off the lettuce. The tag says *pick*.
+- He slides his finger along the pea pod, and it opens like a paper card. The peas roll out one after another. The tag says *open*.
+- A tomato comes off its stalk, and the stalk springs up. It opens in two halves with the seeds inside, as in “From flower to fruit”. Nobody uses a knife.
+- Each card shows one small plant with only that part in colour, and the word under it. In step 3 it shows only the word, and a tap says it.
+- In practice he can open anything that has a tab. Opening is never wrong and never counted as help.
+
+**Ollie’s part:** “I pull my radish out of the soil.” “It is a root, so it goes here.”
+
+### His go
+
+| He does | What happens | Ollie says |
+|---|---|---|
+| Pulls the carrot up | The soil cracks, and the long orange root comes out | “The carrot is a root.” |
+| Puts it on the *root* card | The root on the card lights up | “It grew under the ground.” |
+| Picks a lettuce leaf and puts it on its card | The leaf on the card lights up | “Lettuce leaves are leaves we eat.” |
+| Opens the pea pod | Five round peas roll out, one after another | “Peas are seeds. They grow in a pod.” |
+| Puts the peas on their card | The seed on the card lights up | “A pea can grow into a new plant.” |
+| Picks the tomato and opens it | Two halves, full of little seeds | “A tomato is a fruit. It has seeds inside.” |
+| Puts the tomato on its card | All four cards light up, one after another | “We eat different parts of plants.” |
+
+### Practice
+
+| Step | He is asked | Clue if it goes wrong |
+|---|---|---|
+| 1 | Which one is a root? (carrot, lettuce leaf) | “A root grows under the ground.” |
+| 1 | Where do the peas go? (*seed*, *leaf*) | “A pea can grow into a new plant.” |
+| 1 | Which one is a leaf? (lettuce leaf, tomato) | “Look for something thin and flat.” |
+| 1 | Where does the tomato go? (*fruit*, *root*. The tomato has a tab) | “Open it. It has seeds inside.” |
+| 1 | Find some seeds in the garden. (pea pod, lettuce. The pod has a tab, and the peas roll out) | “Seeds can grow inside a pod.” |
+| 2 | Where does the carrot go? (*root*, *leaf*, *seed*) | “It grew under the ground.” |
+| 2 | Which one is a seed? (a pea, a lettuce leaf, a carrot) | “A seed can grow into a new plant.” |
+| 2 | Put the picnic on its cards. (carrot, lettuce leaf, peas and tomato, on *root*, *leaf*, *seed* and *fruit*) | For the carrot: “It grew under the ground.” For the leaf: “It is thin and flat.” For the peas: “They can grow into new plants.” For the tomato: “It has seeds inside.” |
+| 2 | One is on the wrong card. Find it. (the *root* card: a carrot, a radish, a tomato) | “That one grew under the ground.” |
+| 2 | How can you tell the tomato is a fruit? (it has seeds inside, it is red, it is round. Three small pictures, and Ollie says each one) | “A radish is red and round too.” |
+| 3 | Which one is a root? (parsnip, pepper, cabbage leaf) | “A root grows under the ground.” |
+| 3 | Where do these go? (three striped sunflower seeds: *seed*, *leaf*, *root*) | “They can grow into sunflowers.” |
+| 3 | Which one is a fruit? (pepper, parsnip, cabbage leaf. The pepper and the parsnip have a tab) | “Open it and look for seeds.” |
+| 3 | Which two are the same part of a plant? (pea, sunflower seed, parsnip, cabbage leaf) | “Look for two that can grow into plants.” |
+| 3 | Put the picnic on its cards. (parsnip, cabbage leaf, sunflower seeds and pepper. The cards show only their words) | For the parsnip: “It grew under the ground.” For the leaf: “It is thin and flat.” For the seeds: “They can grow into sunflowers.” For the pepper: “It has seeds inside.” |
+
+**Another day:** “Which one is a root?” (beetroot, cucumber, spinach leaf. Clue: “A root grows under the ground.”) “Where do the beans go?” (broad beans out of their pod: *seed*, *leaf*, *root*. Clue: “They can grow into new plants.”) “Which one is a fruit?” (cucumber, beetroot, spinach leaf. The cucumber and the beetroot have a tab. Clue: “Open it and look for seeds.”)
+
+## Lesson 14: Who ate it?
+
+At the end he can say that some animals eat both plants and animals, and work out who came to dinner. The new word is *omnivore*.
+
+He looks out of a window at a quiet garden. Two dishes stand on the grass, one on each side, with a hedge far behind them. A small camera sits on a post. The window has a paper blind.
+
+**How the window and the camera work**
+
+- He puts food in the dishes, then pulls the blind down. The tag says *pull*. While it is down he hears small feet, and the camera clicks twice. He can’t see who it is.
+- He pulls the blind up again. The dishes are empty, and nobody is there.
+- Two photos wait in the camera. He pulls them out one at a time, and each one shows who ate what. The animal in the photo is made from the same parts as the real one.
+- The worms and the beetles lie still in their dish. Nothing is chased, caught or hurt. A photo shows the animal with its food in its mouth or in front of it, and nothing more.
+- The robin comes in the day and the badger comes at night. The sky behind the blind shows which it is.
+- In practice each animal has two small photos beside it that show what it eats, unless the go says “no photos”.
+
+**Ollie’s part:** “I put out berries and worms.” “Click! Look, a blackbird ate both!”
+
+### His go
+
+| He does | What happens | Ollie says |
+|---|---|---|
+| Puts the berries in one dish and the worms in the other | Each dish rocks a little and settles | “Berries are from a plant. Worms are animals.” |
+| Pulls the blind down | Small feet, and two clicks | “Shh. Somebody is coming.” |
+| Pulls the blind up | Both dishes are empty | “Both are empty! Who ate it?” |
+| Pulls out the first photo | A robin with a berry | “The robin ate the berries.” |
+| Pulls out the second photo | The same robin with a worm | “The robin ate the worms too.” |
+| Taps the robin in a photo | It looks up and flicks its tail | “An omnivore eats plants and animals.” |
+| Fills the dishes again and pulls the blind down | The Moon is out. Heavier feet, and two clicks | “Now it is night. Who will come?” |
+| Pulls the blind up, then pulls out both photos | It is morning. A badger with the berries, then with the worms | “The badger ate both. It is an omnivore too.” |
+| Hangs up two words: *omnivore* on the badger’s photos, *herbivore* on a photo of a rabbit with grass | The badger sniffs, or the rabbit nibbles | “Omnivore. Herbivore.” |
+
+### Practice
+
+| Step | He is asked | Clue if it goes wrong |
+|---|---|---|
+| 1 | Who eats both plants and animals? (a robin with berries and a worm, a rabbit with grass and a leaf) | “Grass and leaves are both plants.” |
+| 1 | The badger is an omnivore. It ate the berries. What else does it eat? (worms, a stone) | “An omnivore eats animals too.” |
+| 1 | The robin eats berries and worms. Which word is right? (*omnivore*, *herbivore*) | “A worm is an animal.” |
+| 1 | Which one is an omnivore? (a badger with berries and worms, a heron with two fish) | “Look for a plant and an animal.” |
+| 1 | Hang up the words. (*omnivore* on the robin with berries and a worm, *herbivore* on the cow with grass) | The clue for the word he is holding |
+| 2 | The berries and the worms are gone. Who came? (robin, rabbit, heron. No photos) | For the rabbit: “A rabbit doesn’t eat worms.” For the heron: “A heron doesn’t eat berries.” |
+| 2 | Only the leaves are gone. The worms are still there. Who came? (rabbit, heron, frog. No photos) | “Look for the one that eats plants.” |
+| 2 | Which two photos show that the robin is an omnivore? (with a berry, with a worm, sitting on a post) | “Look at what it is eating.” |
+| 2 | Put each animal on its card. (rabbit, heron, robin and badger, on *herbivore*, *carnivore* and *omnivore*) | For the rabbit: “It eats only plants.” For the heron: “It eats only animals.” For the robin or the badger: “It eats plants and animals.” |
+| 2 | One is on the wrong card. Find it. (the *omnivore* card: a robin, a badger, a cow with grass) | “Look for the one that eats only plants.” |
+| 3 | The duck eats weed and snails. Which word is right? (*omnivore*, *herbivore*, *carnivore*) | “Weed is a plant. A snail is an animal.” |
+| 3 | Read the word. Which one is it? (the word is *omnivore*: a mouse with seeds and a beetle, a horse with hay, a penguin with a fish) | “It says omnivore.” |
+| 3 | The seeds and the beetles are gone. Who came? (mouse, cow, heron. No photos) | For the cow: “A cow doesn’t eat beetles.” For the heron: “A heron doesn’t eat seeds.” |
+| 3 | Find both omnivores. (a duck with weed and a snail, a mouse with seeds and a beetle, a sheep with grass, a seal with a fish) | “Look for a plant and an animal.” |
+| 3 | Hang up all three words. (*omnivore* on the duck with weed and a snail, *herbivore* on the horse with hay, *carnivore* on the penguin with a fish) | The clue for the word he is holding |
+
+**Another day:** “The hen eats seeds and worms. Which word is right?” (*omnivore*, *herbivore*, *carnivore*. Clue: “A worm is an animal.”) Then a table with a tomato and a cooked fish on two plates. “People can eat plants and animals. Which word is right?” (*omnivore*, *herbivore*, *carnivore*. Clue: “Look for the word that means both.”) Ollie says: “Some people don’t eat animals.” Then he hangs up *omnivore* on the hen and *herbivore* on a rabbit with grass.
+
+### Clues for the words
+
+| Word | Clue |
+|---|---|
+| *omnivore* | “An omnivore eats plants and animals.” |
+| *herbivore* | “A herbivore eats only plants.” |
+| *carnivore* | “A carnivore eats only animals.” |
+
 ## Pictures for lessons 1 to 3
 
 We use what we have first. Everything new is thick layered paper with clean cut edges and soft light from the top left, like the pictures already there.
@@ -842,3 +954,48 @@ ChatGPT puts these in `ch-animals.js` and `kit/curriculum.js`. The stage ids and
 - Cats sometimes chew grass, so the cat is only ever offered a carrot, never grass, as the wrong food.
 - The hen, the duck, the mouse, the robin, the dog, the squirrel and the badger eat both, so they are never in “Dinner time”.
 - No one is shown eating a rabbit, a mouse or any animal that he has met with its babies.
+
+## Pictures for lessons 13 and 14
+
+**Use these.** In `art/plants/`: carrot, lettuce, peaPod, pea, peas, tomato, tomatoInside, tomatoPlant, beans, hay, barnMouse, hen, groundBeetle. In `art/reception/`: worm, weed, sunflowerSeed, stone, badger. In `art/scene/`: berries, penguin, moon, sun, tabletop. In `scene/animals.js`: robin, rabbit, heron, frog, duck, snail, and from lessons 10 to 12 the cow, the horse, the sheep and the seal. The photos, the cream cards, the opening tomato and the soil are already in the lessons. badger shows what the badger’s parts must look like.
+
+| Paint | What it needs |
+|---|---|
+| Vegetable garden | A soil bed cut open at the front, a low fence and sky behind it, in layers with lots of empty space |
+| Plants to pick from | A row of carrot tops, a lettuce with one leaf that comes off, a pea plant on a stick, a tomato plant with one tomato that comes off |
+| Pea pod, in parts | Two halves that open like a card, with five peas, each alone |
+| Radish | Whole, with its leaves. Red and round |
+| Parsnip, beetroot | Whole, with their leaves, and each one open. No seeds inside |
+| Pepper, cucumber | Whole and open, with their seeds |
+| Leaves | One cabbage leaf, one spinach leaf |
+| Broad beans | Three, out of their pod |
+| Picnic | A cloth, and one small plant that shows root, leaf, seed and fruit, so each card can colour one part |
+| Window | A window frame, a paper blind, a garden with a hedge in layers, by day and by night |
+| Camera and dishes | A small camera on a post with a slot for photos. Two dishes. Berries, worms, seeds and beetles to lie in them |
+| Badger, in parts | Body, head, legs, tail |
+| Blackbird, in parts | Body, wing, tail, leg, beak. Black, with a yellow beak |
+| Two plates | A tomato on one, a cooked fish on the other |
+
+## Names for lessons 13 and 14
+
+ChatGPT puts these in `ch-plants.js`, `ch-animals.js` and `kit/curriculum.js`. The stage ids and their order stay. Then run `node tools/bump-versions.mjs kit/curriculum.js`.
+
+| | `food-parts` (plants) | `mixed-diet` (animals) |
+|---|---|---|
+| name | Make a picnic | Who ate it? |
+| line | Pull, pick and open food for a picnic. | Put out food and see who came. |
+| skill | Parts of plants we eat | Omnivores |
+| step 1 note | Choose between two parts of a plant | Find an animal that eats plants and animals |
+| step 2 note | Put a picnic on its four cards | Work out who came to eat |
+| step 3 note | Do the same with new foods | Tell omnivores, herbivores and carnivores apart |
+| homeTip | Look at a vegetable together. Ask which part of the plant it is. | Put out food for the birds. Watch who comes. |
+
+## For building lessons 13 and 14
+
+- A pea pod is a fruit too, so no question asks where the pod goes. Only the peas go on a card.
+- No potato, onion or broccoli. No sweetcorn either: each yellow piece is a seed and a fruit in one. Broad beans take its place.
+- Never call a food good or bad, never ask what he eats, and never show a person eating.
+- The berries in the dish are for the animals. Ollie never offers them to him.
+- A robin is awake in the day and a badger at night, so they never come at the same time.
+- The cat is not in lesson 14, because cats sometimes chew grass.
+- “Living or not living” (`living-or-not`) comes out when lesson 13 goes live. Claude does that, not ChatGPT.
