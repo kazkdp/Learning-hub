@@ -61,14 +61,14 @@
   const BEND = {
     elbow: { id: 'elbow', view: 'side', with: ['knee'], ask: 'Bend my arm. Which part bends?', clue: ELBOW, do: 'elbows', then: 'My elbow bends.' },
     knee: { id: 'knee', view: 'side', with: ['elbow'], ask: 'Bend my leg. Which part bends?', clue: KNEE, do: 'knees', then: 'My knee bends.' },
-    neck: { id: 'neck', view: 'me', with: ['knee'], ask: 'Tip my head. Which part bends?', clue: NECK, do: 'tip', then: 'My neck bends.' },
+    neck: { id: 'neck', view: 'meSoft', with: ['knee'], ask: 'Tip my head. Which part bends?', clue: NECK, do: 'tip', then: 'My neck bends.' },
     shoulder: { id: 'shoulder', view: 'side', with: ['elbow', 'knee'], ask: 'Swing my whole arm. Which part moves it?', clue: SHOULDER, do: 'swing', then: 'My shoulder moves my whole arm.' },
     sit: { id: 'knee', view: 'side', with: ['elbow', 'neck'], ask: 'I want to sit on a chair. What bends?', pic: 'chair', clue: 'They are in the middle of my legs.', do: 'sit', then: 'My knees bend, and I sit.' },
     cup: { id: 'elbow', view: 'side', with: ['knee', 'neck'], ask: 'I bring a cup to my mouth. What bends?', pic: 'cup', clue: ELBOW, do: 'cupUp', then: 'My elbow bends.' },
-    chest: { id: 'chest', view: 'me', with: ['elbow', 'knee'], ask: 'Which one does not bend?', clue: 'Try to bend each one on yourself.', then: 'My chest does not bend.' },
+    chest: { id: 'chest', view: 'meSoft', with: ['elbow', 'knee'], ask: 'Which one does not bend?', clue: 'Try to bend each one on yourself.', then: 'My chest does not bend.' },
   };
   const BEND1 = [BEND.elbow, BEND.knee, BEND.neck];
-  const called = (id, clue, act, ...wrong) => ({ id, view: 'me', with: wrong, ask: 'What is this called?', clue, do: act, then: 'This is my ' + id + '.' });
+  const called = (id, clue, act, ...wrong) => ({ id, view: 'meSoft', with: wrong, ask: 'What is this called?', clue, do: act, then: 'This is my ' + id + '.' });
   const BENDNAMES = [called('elbow', ELBOW, 'elbows', 'knee', 'neck'), called('knee', KNEE, 'knees', 'elbow', 'shoulder'), called('neck', NECK, 'tip', 'chest', 'elbow'), called('shoulder', SHOULDER, 'swing', 'knee', 'neck'), called('chest', CHEST, '', 'neck', 'shoulder')];
   // my hand: what each part does (close.js moves it)
   const HAND1 = [
@@ -176,9 +176,9 @@
         { note: 'What bends to sit, or to drink?', mix: [{ k: 'tap', goes: [BEND.sit, BEND.cup, BEND.chest] }] },
       ],
       another: [{ k: 'tap', goes: [
-        find('elbow', 'kid', 'Find the elbow.', 'It is in the middle of the arm.', 'knee', 'neck'), find('knee', 'kid', 'Find the knee.', 'It is in the middle of the leg.', 'elbow', 'chest'),
-        find('neck', 'kid', 'Find the neck.', 'It is between the head and the shoulders.', 'knee', 'elbow'), find('shoulder', 'kid', 'Find the shoulder.', 'It is at the top of the arm.', 'elbow', 'knee'),
-        find('chest', 'kid', 'Find the chest.', 'It is at the front, above the tummy.', 'elbow', 'knee')] }] },
+        find('elbow', 'kidSoft', 'Find the elbow.', 'It is in the middle of the arm.', 'knee', 'neck'), find('knee', 'kidSoft', 'Find the knee.', 'It is in the middle of the leg.', 'elbow', 'chest'),
+        find('neck', 'kidSoft', 'Find the neck.', 'It is between the head and the shoulders.', 'knee', 'elbow'), find('shoulder', 'kidSoft', 'Find the shoulder.', 'It is at the top of the arm.', 'elbow', 'knee'),
+        find('chest', 'kidSoft', 'Find the chest.', 'It is at the front, above the tummy.', 'elbow', 'knee')] }] },
     // (the id 'handsfeet' is from when the hand and the foot were one stage: ids never change)
     { id: 'handsfeet', name: 'My hands', short: 'My hands', band: 'y1', skill: 'Parts of the hand', same: true,
       line: 'My thumb helps my hand hold things. My nails protect my fingertips. My wrist bends my hand.',

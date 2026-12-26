@@ -114,7 +114,7 @@
     ], end: 'Now you find more.', first: 'leg' },
 
     more: { beats: [
-      { enter: 'me' },
+      { enter: 'meSoft' },
       { say: 'Some parts of me bend.' },
       { label: 'elbow', say: 'This is my elbow. It bends my arm.' },
       { clear: true },
@@ -131,7 +131,7 @@
       { stand: [0.42, 0.7], tall: [0.5, 0.72] },
       { pull: 'swingArm', tag: 'swing', ask: 'Swing my whole arm round.', then: 'My shoulder moves my whole arm.' },
       { stand: [0.5, 1] },
-      { become: 'me', which: 'body' },
+      { become: 'meSoft', which: 'body' },
       { pull: 'headTip', tag: 'tip', ask: 'Tip my head.', then: 'My neck bends.' },
       { move: 'Now you. Bend your elbows.' },
     ], end: 'Now you find more.', first: 'neck' },

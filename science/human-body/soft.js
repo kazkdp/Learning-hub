@@ -307,6 +307,9 @@
       } };
   }
   const MOVES = {
+    elbows: () => [[{ armR: 12, armL: 12, elbowR: 88, elbowL: 88 }, 1100], [{ elbowR: 88, elbowL: 88 }, 700]],
+    knees: (_, C) => [[crouch(C, 18), 1000], [crouch(C, 18), 700]],
+    swing: () => [[{ armR: 62 }, 1250], [{ armR: 62 }, 650]],
     eat: (_, C) => {
       const [x, y] = C.point('mouth'), bite = C.reach('handR', [x - 4, y + 42]);
       return [[{ apple: 1 }, 400], [bite, 1550], [bite, 650], [{ appleBite: 0.42 }, 300]];
