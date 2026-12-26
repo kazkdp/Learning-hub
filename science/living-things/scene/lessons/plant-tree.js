@@ -23,12 +23,12 @@ LivingScene.lessons['plant-tree']=(()=>{
   async function hide(w,first=false){
     const s=w.S,a=s.animal;
     if(s.show)await retreat(w,s);
-    await w.tween(.85,k=>s.shake=Math.sin(k*Math.PI));
     a.acorn=false;
     if(!first){
       const open=places.find(n=>s.fold[n]);
       if(open)await w.tween(.44,k=>s.fold[open]=1-k);
     }
+    await w.tween(.85,k=>s.shake=Math.sin(k*Math.PI));
     call(w);
   }
   async function pop(w,name){
@@ -36,14 +36,13 @@ LivingScene.lessons['plant-tree']=(()=>{
     s.at=name;s.show=.001;
     Object.assign(a,{x,y:y+96,scale:name==='branch'?.225:.255,acorn:name==='leaf'||name==='root'});
     w.rustle(1250,.22);
-    await w.tween(.86,(k,t)=>{
-      s.show=k;a.y=y+96*(1-w.pop(t));
-    });
+    // Ease the whole squirrel out of cover and keep it planted while the acorn moves.
+    await w.tween(.86,k=>{s.show=k;a.y=y+96*(1-k);});
     if(name==='root'){
-      await w.tween(.82,k=>{a.reach=k;a.y=y+17*k;});
+      await w.tween(.82,k=>{a.reach=k;});
       for(let i=0;i<7;i++)w.crumb(x-32,y+2,i*20-60,-65-i*11,y+8);
       a.acorn=false;
-      await w.tween(.56,k=>{a.reach=1-k;a.y=y+17*(1-k);});
+      await w.tween(.56,k=>{a.reach=1-k;});
     }
   }
   async function fold(w,name,from=0){
