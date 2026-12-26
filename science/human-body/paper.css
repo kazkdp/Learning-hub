@@ -513,3 +513,7 @@ body.is-answered #hearQuestion { opacity: .3; pointer-events: none; }
   #cards.is-order .answer-card.has-pic.lh-btn { padding: 5px 6px; gap: 2px; min-height: 0; }
   #cards.is-order { gap: 9px; }
 }
+
+/* The person who bends with no cuts (soft.js): its canvas lies under the picture, and the stiff pieces step back once it is drawn. */
+.soft-person { position: absolute; pointer-events: none; }
+.person.is-soft [data-layer], .person.is-soft [data-shade], .person.is-soft .person-edge { visibility: hidden; }

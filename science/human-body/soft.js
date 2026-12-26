@@ -1,0 +1,245 @@
+/* My Body: a person who bends with no cuts (Kas, 26 Dec 2026: "simple, slow, tiny movements that add so much more").
+   ------------------------------------------------------------------
+   person.js turns stiff pieces. Here the person is ONE whole painting (arms held out) with a fine net over it. Every knot of the
+   net knows how much it follows each joint: a hand follows the shoulder fully, the chest not at all, and the skin between them a
+   little less with every step. So a shoulder or a hip stretches and folds, and there is no edge anywhere.
+
+     A picture uses it with data-soft on the person: the view 'meSoft' is 'me' drawn this way (person.js).
+     The numbers are person.js's own (armR, elbowR, hipR, head, nod …), and so are play, to, set, rest, point, reach and PULLS.
+     BodySoft.MOVES, BodySoft.PULLS   the moves that are slower or smaller here than in person.js
+     soft-art.js                      the net, made by art-brief/soft-net.py from art-brief/arms-out/
+
+   What makes it look alive, and has to stay that way:
+     - nothing starts or stops together: each joint follows its number on a spring of its own, the shoulder before the elbow,
+       the elbow before the hand;
+     - one part moving is answered by the rest: a lifted foot sends the body over the other foot, a lifted arm brings the collar
+       bone up with it;
+     - it always breathes, very little.
+   Until its painting has loaded, or where the browser can't draw it (no WebGL), the person made of pieces is shown instead. */
+(function (root) {
+  'use strict';
+  const ART = root.BodySoftArt || {}, D = Math.PI / 180;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  const still = () => !!(root.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ---------- the net of one person, unpacked once ---------- */
+  const nets = {};
+  function net(name) {
+    if (nets[name]) return nets[name];
+    const Q = ART[name]; if (!Q) return null;
+    const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)), raw = bytes(Q.knots), n = Q.n, at = new Float32Array(n * 2), w = new Float32Array(n * 7);
+    for (let i = 0; i < n; i++) {
+      at[i * 2] = raw[i * 9] * Q.grid; at[i * 2 + 1] = raw[i * 9 + 1] * Q.grid;
+      for (let k = 0; k < 7; k++) w[i * 7 + k] = raw[i * 9 + 2 + k] / 255;
+    }
+    const flip = (p) => [2 * Q.mid - p[0], p[1]], J = Q.J;
+    const side = [1, -1].map((f) => { const q = (p) => (f > 0 ? J[p] : flip(J[p])); return { f, sh: q('shoulder'), el: q('elbow'), wr: q('wrist'), hip: q('hip'), kn: q('knee'), an: q('ankle'), col: [Q.mid - f * 0.24 * (Q.mid - J.shoulder[0]), J.shoulder[1] - 0.15 * (J.shoulder[1] - J.neck[1]) * 2] }; });
+    return (nets[name] = { Q, n, at, w, side, J, mid: Q.mid, u: Q.W / 2048, tris: new Uint16Array(bytes(Q.tris).buffer),
+      out: ([x, y]) => [Q.to[0] + (x - Q.mid) * Q.to[2], Q.to[1] + y * Q.to[2]], into: ([x, y]) => [(x - Q.to[0]) / Q.to[2] + Q.mid, (y - Q.to[1]) / Q.to[2]] });
+  }
+
+  /* ---------- the numbers: person.js's, and what the rest of the body does about them ---------- */
+  const KEYS = ['armR', 'elbowR', 'wristR', 'armL', 'elbowL', 'wristL', 'hipR', 'kneeR', 'ankleR', 'hipL', 'kneeL', 'ankleL', 'head', 'nod', 'lean', 'sway', 'dip', 'x', 'y'];
+  // how quickly each one follows (a spring), and how fast a move has to be before its spring hurries too
+  const SPEED = { armR: 7.5, armL: 7, elbowR: 6.2, elbowL: 5.8, wristR: 5.4, wristL: 5, hipR: 7.5, hipL: 7.5, kneeR: 6.5, kneeL: 6.5, ankleR: 6, ankleL: 6, head: 6, nod: 8, lean: 5, sway: 7, dip: 16, x: 12, y: 14 };
+  const HURRY = { nod: 3, dip: 20, sway: 60, x: 200, y: 160, hipR: 45, hipL: 45, kneeR: 90, kneeL: 90, ankleR: 60, ankleL: 60, head: 60, lean: 20 };
+  function goals(a, o) {
+    for (const k of KEYS) o[k] = a[k] || 0;
+    const legs = Math.abs(o.hipR) > Math.abs(o.hipL) ? o.hipR : -o.hipL, one = clamp(o.hipR - o.hipL, -30, 30), up = Math.abs(one);
+    o.sway += 1.15 * one + 0.05 * (o.armR - o.armL);                          // over the foot that stands
+    o.lean += 0.09 * one + 0.022 * (o.armR - o.armL) + 0.06 * o.head;
+    o.head += 0.035 * (o.armR - o.armL) - 0.05 * one;
+    if (up) {                                                                 // the arms keep the balance, if they are free
+      const free = (s) => 1 - ease(Math.abs(a['arm' + s] || 0) / 20);
+      o.armR += up * 0.44 * free('R'); o.elbowR += up * 0.2 * free('R'); o.armL += up * 0.44 * free('L'); o.elbowL += up * 0.2 * free('L');
+    }
+    if (!a.elbowR) o.elbowR += Math.max(0, a.armR || 0) * 0.09;               // an arm that is lifted is never quite straight
+    if (!a.elbowL) o.elbowL += Math.max(0, a.armL || 0) * 0.09;
+    o.leg = legs;
+    return o;
+  }
+
+  /* ---------- where one knot of the net is now ---------- */
+  const turn = (p, c, deg) => { if (!deg) return; const a = deg * D, x = p[0] - c[0], y = p[1] - c[1], m = Math.cos(a), n = Math.sin(a); p[0] = c[0] + x * m - y * n; p[1] = c[1] + x * n + y * m; };
+  // 0 before a joint, 1 past it, and a soft bend in between (band: how long the bend is)
+  const past = (x, y, a, bx, by, band) => { const dx = bx - a[0], dy = by - a[1]; return ease((((x - a[0]) * dx + (y - a[1]) * dy) / Math.hypot(dx, dy) + band) / (2 * band)); };
+  const collar = (a) => 0.03 * a + 0.26 * Math.max(0, a - 28) * ease((a - 20) / 60);   // the collar bone's share of a lift, as in a real shoulder
+  // w, i: where this knot's weights start; g: the numbers; b: the breath, -1 to 1
+  function place(N, x, y, w, i, g, b, p) {
+    const u = N.u, J = N.J, OUT = N.Q.out;
+    p[0] = x; p[1] = y;
+    for (let s = 0; s < 2; s++) {
+      const q = N.side[s], f = q.f, L = s ? 'L' : 'R', arm = w[i + (s ? 4 : 0)], col = w[i + (s ? 5 : 1)], hip = w[i + (s ? 6 : 2)];
+      if (arm + col > 0) {
+        const all = g['arm' + L], up = collar(all) - collar(OUT);
+        if (arm > 0.9) {
+          turn(p, q.wr, f * g['wrist' + L] * past(x, y, q.wr, q.wr[0] * 2 - q.el[0], q.wr[1] * 2 - q.el[1], 34 * u));
+          turn(p, q.el, f * g['elbow' + L] * past(x, y, q.el, q.wr[0], q.wr[1], 62 * u));
+        }
+        turn(p, q.sh, f * (all - OUT - up) * arm); turn(p, q.col, f * up * col);
+      }
+      if (hip > 0) {
+        turn(p, q.an, f * g['ankle' + L] * past(x, y, q.an, q.an[0], q.an[1] + 90, 30 * u));
+        turn(p, q.kn, f * g['knee' + L] * past(x, y, q.kn, q.an[0], q.an[1], 60 * u));
+        turn(p, q.hip, f * g['hip' + L] * hip);
+      }
+    }
+    const hd = w[i + 3];
+    if (hd > 0) { p[1] = J.neck[1] + (p[1] - J.neck[1]) * (1 - 0.05 * g.nod * hd) + 16 * u * g.nod * hd; turn(p, J.neck, (g.head + 0.4 * b) * hd); }
+    // breathing: the chest fills and the shoulders come up a little
+    if (b) { p[0] += (x - N.mid) * 0.011 * b * ease((y - 330 * u) / (160 * u)) * ease((930 * u - y) / (260 * u)) * (1 - w[i]) * (1 - w[i + 4]); p[1] -= 4.2 * u * b * ease((880 * u - y) / (420 * u)); }
+    // the upper body tips from the waist, and the body goes over the foot that stands; the lifted leg goes with it
+    turn(p, [N.mid, J.hip[1]], g.lean * ease((J.hip[1] - y) / (260 * u)));
+    const high = clamp((J.ankle[1] - y) / (J.ankle[1] - J.hip[1]), 0, 1), lifted = w[i + (g.leg > 0 ? 2 : 6)] * clamp(Math.abs(g.leg) / 5, 0, 1);
+    p[0] += g.sway * u * mix(high, 1, lifted); p[1] += g.dip * 7 * u * high;
+    return p;
+  }
+
+  /* ---------- drawing: one shared WebGL canvas, copied to each person's own ---------- */
+  const SPARE = [-190, -50, 880, 990];                      // the room round the person, in the picture's units: arms go wide
+  const SOFT = [[2, 12], [10, 8], [18, 12], [6, 18], [14, 18], [2, 25], [10, 28], [18, 25], [10, 35]];   // the shadow: the same shape, small and faint, laid down a few times
+  let gl = null, G = null, sheet = null, shade = null, ink = null, broken = false;
+  function start() {
+    if (gl || broken) return !broken;
+    sheet = document.createElement('canvas'); shade = document.createElement('canvas'); ink = shade.getContext('2d');
+    gl = sheet.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true, preserveDrawingBuffer: true });
+    if (!gl) { broken = true; return false; }
+    sheet.addEventListener('webglcontextlost', () => { broken = true; });
+    const shader = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, p = gl.createProgram();
+    gl.attachShader(p, shader(gl.VERTEX_SHADER, 'attribute vec2 a,u;uniform vec4 k;uniform vec2 o;varying vec2 v;void main(){v=u;vec2 q=(a+o)*k.xy+k.zw;gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,0.,1.);}'));
+    gl.attachShader(p, shader(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 v;uniform sampler2D c,m;uniform vec3 l;uniform vec4 s;void main(){float a=dot(texture2D(m,v).rgb,l);gl_FragColor=s.a>0.?vec4(s.rgb,1.)*(a*s.a):vec4(texture2D(c,v).rgb,1.)*a;}'));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { broken = true; return false; }
+    gl.useProgram(p); G = { a: gl.getAttribLocation(p, 'a'), u: gl.getAttribLocation(p, 'u') };
+    for (const n of 'kolscm') G[n] = gl.getUniformLocation(p, n);
+    gl.uniform1i(G.c, 0); gl.uniform1i(G.m, 1); gl.enableVertexAttribArray(G.a); gl.enableVertexAttribArray(G.u);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    return true;
+  }
+  // the painting and its outline, once for each person; N.ready says when it can be drawn
+  function load(N) {
+    if (N.loading) return; N.loading = true;
+    const get = (src) => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
+    Promise.all([get(N.Q.src), get(N.Q.mask)]).then((both) => {
+      if (broken) return;
+      N.tex = both.map((im) => {
+        const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+        for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+        return t;
+      });
+      const buf = (kind, data) => { const b = gl.createBuffer(); gl.bindBuffer(kind, b); gl.bufferData(kind, data, gl.STATIC_DRAW); return b; };
+      N.uv = buf(gl.ARRAY_BUFFER, N.at.map((v) => v / N.Q.W)); N.ix = buf(gl.ELEMENT_ARRAY_BUFFER, N.tris);
+      N.pos = gl.createBuffer(); N.now = new Float32Array(N.n * 2); N.ready = true;
+    }).catch(() => { N.loading = false; });
+  }
+  const tmp = [0, 0];
+  function drawNet(N, g, b, pen, w, h) {
+    for (let i = 0; i < N.n; i++) { place(N, N.at[i * 2], N.at[i * 2 + 1], N.w, i * 7, g, b, tmp); N.now[i * 2] = tmp[0]; N.now[i * 2 + 1] = tmp[1]; }
+    if (sheet.width < w || sheet.height < h) { sheet.width = Math.max(w, sheet.width); sheet.height = Math.max(h, sheet.height); }
+    N.tex.forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
+    gl.bindBuffer(gl.ARRAY_BUFFER, N.uv); gl.vertexAttribPointer(G.u, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, N.pos); gl.bufferData(gl.ARRAY_BUFFER, N.now, gl.DYNAMIC_DRAW); gl.vertexAttribPointer(G.a, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, N.ix);
+    const [x0, y0, k] = N.Q.to; gl.uniform4f(G.k, k / SPARE[2], k / SPARE[3], (x0 + g.x - N.mid * k - SPARE[0]) / SPARE[2], (y0 + g.y - SPARE[1]) / SPARE[3]);
+    gl.uniform2f(G.o, 0, 0); gl.clearColor(0, 0, 0, 0);
+    const draw = (W, H, tint) => {
+      gl.viewport(0, sheet.height - H, W, H); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform4f(G.s, 0.16, 0.14, 0.08, tint);      // (the top left corner, so that it can be copied from there)
+      N.Q.layers.forEach(([from, n], i) => { gl.uniform3f(G.l, i ? 0 : 1, i ? 1 : 0, 0); gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_SHORT, from * 2); });
+    };
+    // its shadow, drawn small so that it comes out soft
+    const sw = Math.round(w / 2.5), sh = Math.round(h / 2.5), z = w / SPARE[2] * k * N.u;
+    if (shade.width !== sw || shade.height !== sh) { shade.width = sw; shade.height = sh; }
+    draw(sw, sh, 1); ink.clearRect(0, 0, sw, sh); ink.drawImage(sheet, 0, 0, sw, sh, 0, 0, sw, sh);
+    pen.clearRect(0, 0, w, h); pen.globalAlpha = 0.058; for (const [x, y] of SOFT) pen.drawImage(shade, x * z, y * z, w, h);
+    draw(w, h, 0); pen.globalAlpha = 1; pen.drawImage(sheet, 0, 0, w, h, 0, 0, w, h);
+  }
+
+  /* ---------- one person on the page ----------
+     g: the <g class="person" data-soft>; spot(n): the piece and the place of a named point, on the person made of pieces */
+  function join(g, name, spot) {
+    const N = net(name);
+    if (!N || !start()) return null;
+    load(N);
+    const now = goals({}, {}), want = goals({}, {}), speed = {}, last = {}, hurry = {}, calm = still(), scratch = {}, held = {};
+    for (const k of KEYS) { speed[k] = 0; last[k] = now[k]; hurry[k] = 1; }
+    let canvas = null, pen = null, then = 0, clock = 0, first = true, drawn = 0;
+    // the named point, on the painting, with the weights of the knot nearest to it
+    function hold(n) {
+      if (held[n]) return held[n];
+      const { piece, at } = spot(n), s = piece.slice(-1), q = N.side[s === 'L' ? 1 : 0], beyond = (a, b, k) => [mix(a[0], b[0], k), mix(a[1], b[1], k)];
+      const p = /^hand/.test(piece) ? beyond(q.el, q.wr, 1.4) : /^lowerArm/.test(piece) ? q.el : /^upperArm/.test(piece) ? q.sh : N.into(at);
+      let best = 0, d = 1e12;
+      for (let i = 0; i < N.n; i++) { const e = (N.at[i * 2] - p[0]) ** 2 + (N.at[i * 2 + 1] - p[1]) ** 2; if (e < d) { d = e; best = i; } }
+      return (held[n] = [p[0], p[1], best * 7]);
+    }
+    function point(n, a) { const [x, y, i] = hold(n), o = goals(a, scratch), p = N.out(place(N, x, y, N.w, i, o, 0, [0, 0])); return [p[0] + o.x, p[1] + o.y]; }
+    // the canvas lies under the picture's own svg, so taps, glows, names and things in the hand stay as they are
+    function lay() {
+      const svg = g.ownerSVGElement, page = svg && svg.parentElement; if (!page) return false;
+      if (!canvas) {
+        canvas = document.createElement('canvas'); canvas.className = 'soft-person'; canvas.setAttribute('aria-hidden', 'true'); pen = canvas.getContext('2d');
+        svg.before(canvas); if (getComputedStyle(svg).position === 'static') svg.style.position = 'relative';
+      }
+      const v = svg.viewBox.baseVal, r = svg.getBoundingClientRect(), q = page.getBoundingClientRect(), z = q.width / page.offsetWidth || 1, k = Math.min(r.width / v.width, r.height / v.height);
+      if (!k) return false;
+      const left = (r.left - q.left + (r.width - v.width * k) / 2 + (SPARE[0] - v.x) * k) / z - page.clientLeft, top = (r.top - q.top + (r.height - v.height * k) / 2 + (SPARE[1] - v.y) * k) / z - page.clientTop;
+      const at = [left, top, SPARE[2] * k / z, SPARE[3] * k / z].map((n) => n.toFixed(1) + 'px').join(' ');
+      if (canvas.at !== at) { canvas.at = at; [canvas.style.left, canvas.style.top, canvas.style.width, canvas.style.height] = at.split(' '); }
+      const dots = Math.min(2, root.devicePixelRatio || 1) * k, w = Math.min(1800, Math.round(SPARE[2] * dots));
+      if (Math.abs(canvas.width - w) > w * 0.06) { canvas.width = w; canvas.height = Math.round(w * SPARE[3] / SPARE[2]); }   // (not at every step while it grows)
+      return true;
+    }
+    function follow(dt) {
+      for (const k of KEYS) {
+        const rate = Math.abs(want[k] - last[k]) / Math.max(dt, 0.004) / (HURRY[k] || 110); last[k] = want[k];
+        hurry[k] = clamp(rate, Math.max(1, hurry[k] * Math.exp(-dt * 2.5)), 3);
+        const w = SPEED[k] * hurry[k] * (calm ? 3 : 1);
+        for (let i = 0; i < 4; i++) { speed[k] += ((want[k] - now[k]) * w * w - 2 * w * 0.86 * speed[k]) * dt / 4; now[k] += speed[k] * dt / 4; }
+      }
+      now.leg = Math.abs(now.hipR) > Math.abs(now.hipL) ? now.hipR : -now.hipL;
+    }
+    function frame(t) {
+      if (!g.isConnected) { if (canvas) canvas.remove(); return; }
+      if (broken) { g.classList.remove('is-soft'); if (canvas) canvas.remove(); return; }   // the pieces take over
+      requestAnimationFrame(frame);
+      const dt = Math.min(0.05, (t - (then || t)) / 1000); then = t;
+      if (first) { Object.assign(now, want); for (const k of KEYS) last[k] = want[k]; } else follow(dt);
+      clock += dt;
+      if (!N.ready) return;
+      const busy = KEYS.some((k) => Math.abs(speed[k]) > 0.05);
+      if (!first && !busy && t - drawn < (calm ? 200 : 45)) return;   // only breathing: fewer drawings do
+      if (!lay()) return;
+      drawn = t;
+      drawNet(N, now, calm ? 0 : Math.sin(clock * 1.6), pen, canvas.width, canvas.height);
+      if (first) { first = false; g.classList.add('is-soft'); }
+    }
+    requestAnimationFrame(frame);
+    // when it has come to rest: names and rings wait for this (never longer than a second)
+    const settled = async () => { for (let i = 0; i < 20 && N.ready && !broken; i++) { if (KEYS.every((k) => Math.abs(want[k] - now[k]) < 0.7)) return; await new Promise((r) => setTimeout(r, 50)); } };
+    return { goal(a) { goals(a, want); }, point, settled };
+  }
+
+  /* ---------- its own moves: slow, small, and one thing at a time ---------- */
+  const again = (n, list) => (still() ? list.slice(0, 1) : Array.from({ length: n }, () => list).flat());
+  const drop = (t) => t * t;
+  const MOVES = {
+    nod: () => again(2, [[{ nod: 1 }, 520], [{ nod: 0 }, 560]]),
+    tip: () => again(1, [[{ head: 13 }, 800], [{ head: -13 }, 1200]]),
+    lift: () => [[{ armR: 91, armL: 91, elbowR: 6, elbowL: 6 }, 1300], [{ armR: 93, armL: 93 }, 800]],   // (higher, and the hands would leave the picture)
+    arms: () => [[{ armR: 80, armL: 80 }, 1300], [{ armR: 80, armL: 80 }, 700]],
+    hands: () => [[{ armR: 30, armL: 30, elbowR: 62, elbowL: 62 }, 1000], ...again(2, [[{ wristR: 9, wristL: 9 }, 420], [{ wristR: -7, wristL: -7 }, 460]])],
+    wave: () => [[{ armR: 74, elbowR: 58 }, 1000], ...again(2, [[{ elbowR: 72, wristR: 7 }, 420], [{ elbowR: 52, wristR: -7 }, 460]])],
+    pat: () => [[{ armR: 10, elbowR: -88, wristR: -6 }, 1000], ...again(2, [[{ elbowR: -78 }, 340], [{ elbowR: -89 }, 320]])],
+    kick: () => [[{ hipR: 22 }, 1000], [{ hipR: 22 }, 600]],
+    legs: () => (still() ? [[{ hipR: 15 }, 400]] : [[{ hipR: 15 }, 850], [{ hipR: 0 }, 850], [{ hipL: 15 }, 850]]),
+    stamp: () => [[{ hipR: 20, ankleR: -5 }, 850], [{ hipR: 20 }, 180], [{ hipR: 0, ankleR: 0 }, 230, drop], [{ dip: 1 }, 100, ease, 'stamp'], [{ dip: 0 }, 260]],
+  };
+  const PULLS = {
+    armUp: { from: 0, to: 120, goal: 62, point: 'handR', set: (v) => ({ armR: v }), hang: [-0.4, 1.1] },
+    headTip: { from: -22, to: 22, goal: 11, start: 0, point: 'headTop', set: (v) => ({ head: v }), hang: [-1.1, -0.2], after: (P) => P.rest(1000) },
+    footOut: { from: 0, to: 30, goal: 13, point: 'footR', set: (v) => ({ hipR: v, kneeR: -v * 0.1, ankleR: -v * 0.25 }), hang: [-1, -1.2],
+      after: async (P) => await P.to({ hipR: 0, kneeR: 0, ankleR: 0 }, 260, drop) && (root.BodySounds && BodySounds.play('stamp'), P.to({ dip: 1 }, 100)) && P.to({ dip: 0 }, 260) },
+  };
+  root.BodySoft = { join, MOVES, PULLS };
+})(window);

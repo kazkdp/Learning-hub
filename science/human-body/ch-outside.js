@@ -135,9 +135,9 @@
     { id: 'big', name: 'Big parts', short: 'Big parts', band: 'eyfs', skill: 'Body parts',
       line: 'My big parts: head, arms, hands, legs, feet and tummy.',
       steps: [
-        { note: '2 parts glow, far apart', mix: [{ k: 'tap', goes: BIG1, views: ['me'] }] },
-        { note: '3 parts glow', mix: [{ k: 'tap', goes: BIG2, views: ['me'] }] },
-        { note: 'The whole body, nothing glows', mix: [{ k: 'tap', goes: BIG1.concat(BIG2), n: 0, views: ['me'] }] },
+        { note: '2 parts glow, far apart', mix: [{ k: 'tap', goes: BIG1, views: ['meSoft'] }] },
+        { note: '3 parts glow', mix: [{ k: 'tap', goes: BIG2, views: ['meSoft'] }] },
+        { note: 'The whole body, nothing glows', mix: [{ k: 'tap', goes: BIG1.concat(BIG2), n: 0, views: ['meSoft'] }] },
       ],
       // another day: the same questions on the child (when the lesson comes back as a review)
       another: [{ k: 'tap', goes: BIG1.concat(BIG2), views: ['kid'] }] },

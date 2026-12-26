@@ -52,11 +52,11 @@
 
   S.outside = {
     big: { beats: [
-      { enter: 'me' },
+      { enter: 'meSoft' },
       { say: 'Hello! This is my body.' },
       { label: 'head', does: 'nod', say: 'This is my head.' },
       { clear: true },
-      { label: 'arm', does: 'lift', side: 'right', place: 'left', say: 'These are my arms.' },
+      { label: 'arm', does: 'arms', side: 'right', place: 'left', say: 'These are my arms.' },
       { clear: true },
       { label: 'hand', does: 'hands', say: 'These are my hands.' },
       { clear: true },

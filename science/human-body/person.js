@@ -138,7 +138,9 @@
         const L = M(still, C);
         for (const [o, ms, ez, sound] of L) { if (sound && root.BodySounds) BodySounds.play(sound); if (!await C.to(o, ms, ez)) return false; }
         if (still) { const my = run; await new Promise((r) => setTimeout(r, 900)); if (my !== run) return false; }   // reduce motion: one quick change, held long enough to see
-        return L.stay ? true : C.rest(420);
+        const ok = L.stay ? true : await C.rest(C.home || 420);
+        if (ok && C.settled) await C.settled();
+        return ok;
       },
     }, extra);
     // a picture that starts in its own pose: data-set holds its numbers
@@ -149,6 +151,7 @@
   const node = (tag, at, html) => { const e = document.createElementNS(NSVG, tag); for (const k in at) e.setAttribute(k, at[k]); if (html) e.innerHTML = html; return e; };
   function control(g) {
     const name = g.dataset.person, who = ART[name], piece = {}, shade = {}, edge = {}, things = {}, size = who.box[3] / 900;
+    let soft = null;   // the same person as one whole painting that bends (soft.js): it follows the same numbers, and says where its points are
     g.querySelectorAll('[data-piece]').forEach((e) => { piece[e.dataset.piece] = e; edge[e.dataset.piece] = e.querySelector('.person-edge'); });
     g.querySelectorAll('[data-shade]').forEach((e) => { shade[e.dataset.shade] = e; });
     const matrix = (m) => 'matrix(' + m.map((v) => v.toFixed(4)).join(' ') + ')';
@@ -169,7 +172,7 @@
         if (before) before.before(e); else g.querySelector('[data-things="' + (Q.back ? 'back' : 'front') + '"]').appendChild(e);
       }
       let x = n === 'ball' && !who.side ? who.parts.head.at[0] - 150 * size : Q.x * size + who.box[0] * (who.side ? 1 : 0), y = Q.y * size, r = 0;
-      if (Q.at) { const m = T[Q.at], p = through(m, where(n, spotOf(Q.at))); const off = (who.side && Q.side) || Q.off; x = p[0] + off[0] * size; y = p[1] + off[1] * size + (a[n + 'Y'] || 0); if (Q.turns) r = a[n + 'R'] || 0; } else { x += a[n + 'X'] || 0; y += a[n + 'Y'] || 0; r = a[n + 'R'] || 0; }
+      if (Q.at) { const m = T[Q.at], p = soft ? soft.point(Q.at, a) : through(m, where(n, spotOf(Q.at))); const off = (who.side && Q.side) || Q.off; x = p[0] + off[0] * size; y = p[1] + off[1] * size + (a[n + 'Y'] || 0); if (Q.turns) r = a[n + 'R'] || 0; } else { x += a[n + 'X'] || 0; y += a[n + 'Y'] || 0; r = a[n + 'R'] || 0; }
       e.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + r.toFixed(1) + ')'); e.setAttribute('opacity', Math.max(0, Math.min(1, k)));
       if (e.bite !== (a[n + 'Bite'] || 0)) {   // eaten from the top, a bite at a time
         e.bite = a[n + 'Bite'] || 0; const im = e.firstChild, w = Q.w * size, h = e.big, y0 = -h / 2 + h * e.bite;
@@ -232,6 +235,7 @@
       if ('drink' in a) drink(a.drink, T);
       for (const n in EXTRA) if (n in a) EXTRA[n](a[n] || 0, { g, a, T, piece, who, size, part: (p) => part(who, p), node, keep: extra[n] = extra[n] || {} });
       if ('prints' in a) footprints(a.prints ? a.walk || 0 : 0);
+      if (soft) soft.goal(a);
     }
     /* My skin feels it: soft rings go out from the place on it that is touched, and are gone. */
     function feel(x, y, r) {
@@ -240,9 +244,10 @@
     }
     let lastFelt = null;
     const known = {};
-    const C = numbers(g, draw, MOVES, { who: name, side: !!who.side,
+    if (root.BodySoft && g.hasAttribute('data-soft')) soft = BodySoft.join(g, name, (n) => { const q = spotOf(n); return { piece: q[0], at: where(n, q) }; });
+    const C = numbers(g, draw, soft ? Object.assign({}, MOVES, BodySoft.MOVES) : MOVES, { who: name, side: !!who.side, home: soft ? 900 : 420, settled: soft ? soft.settled : null, PULLS: soft ? Object.assign({}, PULLS, BodySoft.PULLS) : undefined,
       // where a point of the person is, in the picture's units (o: with these numbers instead of the ones now)
-      point(n, o) { const q = spotOf(n); return through(places(who, o ? Object.assign({}, C.a, o) : C.a)[q[0]], where(n, q)); },
+      point(n, o) { if (soft) return soft.point(n, o ? Object.assign({}, C.a, o) : C.a); const q = spotOf(n); return through(places(who, o ? Object.assign({}, C.a, o) : C.a)[q[0]], where(n, q)); },
       // the arm's numbers that put a hand at a place: { armR, elbowR }. Tried in steps, so it always looks like an arm; o: with these numbers
       reach(hand, at, o) {
         const key = hand + at.map(Math.round) + JSON.stringify([o || 0, C.base]); if (known[key]) return known[key];
@@ -385,6 +390,12 @@
     const anchors = Object.fromEntries(Object.keys(hits).map((id) => [id, id === 'ear' ? [304, 91] : A.anchor('front', id)]).filter((x) => x[1]));
     anchors.cheek = [272, 112];
     A.addView('me', { box: A.box('front'), hits, anchors, draw: (T, o) => svg('body', o.layers) });
+    // the same person as one whole painting that bends (soft.js): lesson 1 first, then the others
+    // (its arms hang a little further out, so the taps and names of the arm and the hand are turned out about the shoulder)
+    const SH = ART.body.parts.upperArmR.at, OUT = 7.5, outward = ([x, y]) => { const left = x > 250, p = through(turn(OUT, SH), [left ? 500 - x : x, y]); return [left ? 500 - p[0] : p[0], p[1]]; }, ARMS = ['arm', 'hand', 'elbow', 'wrist', 'finger', 'thumb'];
+    const softHits = Object.fromEntries(Object.entries(hits).map(([id, L]) => [id, ARMS.includes(id) ? L.map((q) => (q.c ? Object.assign({}, q, { c: outward(q.c) }) : Object.assign({}, q, { p: q.p.map(outward) }))) : L]));
+    const softAnchors = Object.fromEntries(Object.entries(anchors).map(([id, p]) => [id, ARMS.includes(id) ? outward(p) : p]));
+    A.addView('meSoft', { box: A.box('front'), hits: softHits, anchors: softAnchors, draw: () => svg('body').replace('class="person"', 'class="person" data-soft') });
     const [x, y, w, h] = A.box('front');   // the same person with room to jump: the head stays on the page
     A.addView('meRoom', { box: [x, y - 100, w, h + 100], hits, anchors, draw: () => svg('body') });
     // the feather is on one place (my skin, Year 1)

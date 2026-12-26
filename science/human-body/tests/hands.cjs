@@ -22,7 +22,7 @@ async function run(browser, width, height, calm) {
   const armOf = () => page.evaluate(() => BodyPerson.of(document.querySelector('.th-fig')).a.armR || 0);
 
   const arm = { pull: 'armUp', tag: 'lift', ask: 'Lift my arm.', then: 'My arm goes up!', rest: false };
-  await scene([{ enter: 'me' }, arm]);
+  await scene([{ enter: 'meSoft' }, arm]);
   let t = await at();
   await page.mouse.move(...t.from); await page.mouse.down(); await page.mouse.move(...t.via[1], { steps: 5 });
   const part = await armOf(); assert(part > 15 && part < 60, 'the arm follows his hand: ' + part);
@@ -33,15 +33,15 @@ async function run(browser, width, height, calm) {
   await over();
   assert(await page.evaluate(() => lines.includes('My arm goes up!')));
   // a tap does it for him; so does Enter; the arrow keys move it bit by bit
-  await scene([{ enter: 'me' }, arm]); t = await at(); await page.mouse.click(...t.from); await over();
-  await scene([{ enter: 'me' }, arm]); await page.locator('.th-pull').focus(); await page.keyboard.press('Enter'); await over();
-  await scene([{ enter: 'me' }, arm]); await page.locator('.th-pull').focus();
+  await scene([{ enter: 'meSoft' }, arm]); t = await at(); await page.mouse.click(...t.from); await over();
+  await scene([{ enter: 'meSoft' }, arm]); await page.locator('.th-pull').focus(); await page.keyboard.press('Enter'); await over();
+  await scene([{ enter: 'meSoft' }, arm]); await page.locator('.th-pull').focus();
   for (let i = 0; i < 14 && !(await page.evaluate(() => window.done)) && await page.locator('.th-pull').count(); i++) await page.keyboard.press('ArrowUp');
   await over();
   // both ways, and the stamp has its sound
-  await scene([{ enter: 'me' }, { pull: 'headTip', tag: 'move', ask: 'Move my head.' }]); t = await at();
+  await scene([{ enter: 'meSoft' }, { pull: 'headTip', tag: 'move', ask: 'Move my head.' }]); t = await at();
   await page.mouse.move(...t.from); await page.mouse.down(); await page.mouse.move(2 * t.from[0] - t.to[0], t.to[1], { steps: 6 }); await page.mouse.up(); await over();
-  await scene([{ enter: 'me' }, { pull: 'footOut', tag: 'stamp', ask: 'Pull my foot, then let go.' }]); t = await at();
+  await scene([{ enter: 'meSoft' }, { pull: 'footOut', tag: 'stamp', ask: 'Pull my foot, then let go.' }]); t = await at();
   await page.mouse.move(...t.from); await page.mouse.down(); await page.mouse.move(...t.to, { steps: 6 }); await page.mouse.up(); await over();
   assert(await page.evaluate(() => sounds.includes('stamp')));
 
@@ -58,8 +58,15 @@ async function run(browser, width, height, calm) {
   await drag(); await over();
   assert(await page.evaluate(() => window.driven >= 0.75));
 
+  // the person bends with no cuts (soft.js), and the other lessons keep the person made of pieces
+  await scene([{ enter: 'meSoft' }, arm]);
+  await until(() => document.querySelector('.th-fig .person.is-soft') && document.querySelector('.th-fig canvas.soft-person'));
+  await page.locator('.th-pull').focus(); await page.keyboard.press('Enter'); await over();
+  await scene([{ enter: 'me' }, arm]); assert.equal(await page.locator('.th-fig canvas').count(), 0);
+  await page.locator('.th-pull').focus(); await page.keyboard.press('Enter'); await over();
+
   // his own body: no timer
-  await scene([{ enter: 'me' }, { move: 'Now you. Put your arms up.', does: 'lift' }]);
+  await scene([{ enter: 'meSoft' }, { move: 'Now you. Put your arms up.', does: 'lift' }]);
   await page.waitForTimeout(2500); assert.equal(await page.evaluate(() => window.done), null);
   await page.click('.th-did'); await over();
 
@@ -74,7 +81,7 @@ async function run(browser, width, height, calm) {
   const day = width < 1200;   // the laptop does the steps, the tablet does another day
   for (const [step, id] of [[0, 'arm'], [0, 'head'], [0, 'foot'], [1, 'tummy'], [1, 'hand'], [1, 'leg']]) {
     const q = await ask(step, id, day);
-    assert.equal(q.view, day ? 'kid' : 'me'); assert.deepEqual([...q.choices].sort(), [id, ...q.with].sort());
+    assert.equal(q.view, day ? 'kid' : 'meSoft'); assert.deepEqual([...q.choices].sort(), [id, ...q.with].sort());
     await page.waitForTimeout(750); await tap(q.with[0]); await page.waitForTimeout(500);
     assert.equal(await page.textContent('#tip'), q.clue);
     await page.waitForTimeout(900); await tap(id); await page.waitForTimeout(450);
@@ -82,7 +89,7 @@ async function run(browser, width, height, calm) {
     assert(await page.evaluate(() => Object.values(BodyPerson.of(document.getElementById('figure')).a).some((v) => v)), id + ' moves');
   }
   // a review, a warm-up and the daily round ask about the child; ordinary questions never do
-  assert.deepEqual(await page.evaluate(() => { const g = myBodyGame; g.ladder.moveTo(2); return [{ review: true }, { warm: true }, {}].map((p) => g.makeItem({ stage: 1, step: 0, ...p }).view); }), ['kid', 'kid', 'me']);
+  assert.deepEqual(await page.evaluate(() => { const g = myBodyGame; g.ladder.moveTo(2); return [{ review: true }, { warm: true }, {}].map((p) => g.makeItem({ stage: 1, step: 0, ...p }).view); }), ['kid', 'kid', 'meSoft']);
   console.log(width, 'pull, slide, twist, brush, I did it, and lesson 1' + (day ? ' on another day' : ''));
   await page.close();
 }
