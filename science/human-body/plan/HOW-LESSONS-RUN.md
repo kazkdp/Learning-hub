@@ -1,0 +1,59 @@
+# How the rebuilt My Body lessons run
+
+For Claude, building from the lesson plans in this folder. Kas agreed the plan on 26 Dec 2026: https://claude.ai/artifact/V4bqSR3RZifJaRFSSQkWWa. It takes over from the older rule that My Body leaves out healthy habits: the basics are here, and the detail goes in two later apps, Self-care and Food.
+
+## Every lesson
+
+1. **Show.** The person says and does it. Under 30 seconds, one new thing at a time.
+2. **He does.** The table called "He does". Nothing is marked. What he moves is the real cause: the arm rises exactly as far as he pulls. It is never a button that plays a film.
+3. **Your body.** Where a lesson has it: the line is said, then a big key says **I did it**. No timer. This also replaces the 1.4 second pause after every "Bend your knees!" (`theatre.js`, the `move` beat).
+4. **Questions.** Three steps, mixed and repeated by the hub's ladder. A right answer makes the thing happen in the picture. A wrong one goes back, with the clue written beside it.
+5. **Another day.** When the ladder or the daily round brings the lesson back as a review, it uses only the "Another day" goes, with new pictures.
+
+He knows it when he can find it, say what it does, find it on another person and do it another day, without help. He is never stuck: the ladder steps a hard lesson aside.
+
+## Rules for every line and question
+
+- Use the words in the plan exactly. 12 words or fewer a sentence. The person speaks about their own body; Ollie does Watch me.
+- Everything can be heard, and done without reading or speaking.
+- Anything he pulls, turns or drags carries a paper tag with that word on it, and the paper hand shows it once. He can also tap it, or use the keyboard.
+- Choices are shuffled. Every wrong choice is really offered. Pictures in one question are the same size and kind, so the answer never stands out.
+- He can be early, late or rough: a pull stays where he leaves it, and a stop zone is generous.
+- Every sound starts soft and lasts under two seconds. Nothing flashes. Dark only comes when he turns it down.
+- Calm mode: the same lesson with no bounce, sway or camera travel.
+- No food is good, bad, healthy, unhealthy or junk. Nothing about weight or looks.
+- Laptop, Chromebook and tablet sizes. No phones (Kas, 25 Dec 2026).
+
+## The moving person
+
+- `plan/person/` has a working trial. `cut.py` cuts the figure we already have at the neck, shoulders, elbows, wrists, hips, knees and ankles, with a round end on both sides of each joint, and `pose.py` turns the joints. `poses.jpg` shows it waving, squatting and leaning. The skeleton and the muscles are in the same frame (953 x 2042), so they can be cut with the same shapes and laid on top.
+- To polish: smaller round ends at the shoulder and neck, the join between shorts and hips, and the thin white line at each joint, which should fade while the person stands still.
+- A front view can lift, wave, squat, tip and dance. Walking, running, kicking, sitting down and steps need the side view (`sheet-side`).
+- One small set of numbers is the truth (the angles, breath, years, weeks), and everything is drawn from it each frame, as in `science/living-things/HOW-TO-BUILD-A-LESSON.md` section 1. Copy the way that moves. **Never import from or edit Living Things' files:** another AI is working there.
+- **Growing:** the six ages have the same pose and joints. Between two ages, both people's pieces are stretched to the size in between and blended piece by piece, so nobody is swapped for somebody else.
+- Until a picture has arrived, use a plain paper shape of the same name and size, and list it in `SECTIONS.md`. A missing picture never stops a section.
+
+## How it fits the app
+
+- New scenes stay in the scene lists that `theatre.js` plays. The person and the pulls are new beats in it. Questions use the kinds that `game.js` and `games.js` already have wherever they fit (tap, name, jobTap, choose, sort, order, place, label, press).
+- **Stage ids never change.** A rebuilt lesson keeps its id. The nine that go leave the route but their ids are never used again: `facesmall`, `every`, `wrong` (outside), `armbones`, `legbones`, `label` (bones), `back` (muscles), `label`, `check` (food). Old saves that hold them must still load. Look for each id in every `after` list, `games.js`, `practice.js`, `remembers.js` and the tests.
+- **New ids:**
+
+| Chapter | New stages |
+|---|---|
+| Outside (`ch-outside.js`) | `useit`, `smelltaste`, `skin`. `scenes` moves to Year 1, after `skin` |
+| Keeping my body well (new: `ch-care.js`, id `care`) | `cleanhands`, `foodwater` (Reception) · `needs`, `foodjobs`, `moving`, `germs`, `sleep` (Year 2) · `suncare`, `plate` (Year 3) · `weeks`, `habits`, `medicines` (Year 6) |
+| Seeing and hearing | `light` (Year 3) |
+| Teeth | `brush` (Year 4) |
+| Growing up | `fast` (Year 5) |
+| Heart | `platetotoe` (Year 6) |
+
+- Bones order: `jobs`, `feel`, `build`, `joints`, `animals`, `gameMixed`. `care` goes after `growing` in `route.js`. Order inside a year follows the lesson numbers as closely as the route's rules allow.
+- Each section registers its own stages in `kit/curriculum.js` with a home tip (the "At home" line). Kas's yes to this plan covers My Body's lines there and nothing else in `kit/`. Add the three goals the map doesn't have: Reception managing own needs, Year 2 exercise, food and hygiene, Year 6 diet, exercise, drugs and lifestyle.
+- **Voice:** no recording for now. New lines use the device's voice. Keep `VOICE-TO-RECORD.md` up to date with the repo's own tool.
+
+## Facts to keep right
+
+- Hands: soap and running water. Teeth: twice a day for about two minutes, spit and don't rinse, a grown-up helps ([NHS](https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/)).
+- Growing: about 25 cm in the first year, 12 cm in the second and 8 cm in the third ([Infant and Toddler Forum](https://infantandtoddlerforum.org/media/upload/pdf-downloads/3.1_Growth_and_its_Measurement.pdf)). For older ages read the middle line of the [UK-WHO charts](https://www.rcpch.ac.uk/resources/uk-who-growth-charts-2-18-years) before building lesson 59. That hasn't been done yet.
+- Food words: the [National Autistic Society](https://www.autism.org.uk/advice-and-guidance/topics/behaviour/eating/all-audiences) says not to sort foods into healthy and unhealthy, or good and bad.

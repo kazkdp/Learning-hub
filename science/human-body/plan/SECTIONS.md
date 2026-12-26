@@ -1,0 +1,43 @@
+# My Body rebuild: the 10 sections
+
+**This is the only list of where the work is.** One session does one section, then stops. Kas agreed this way of working on 26 Dec 2026: the main chat starts the next section as soon as one is finished, and again when usage comes back.
+
+## Every session
+
+1. `git fetch origin && git checkout claude/project-thread-v3on31 && git pull`. Merge `origin/main` if it has moved. Work and push only on this branch.
+2. Read this file, `HOW-LESSONS-RUN.md`, `../CLAUDE.md` and only your lessons in the lesson plans.
+3. Look for new pictures: `git fetch origin chatgpt-art`, copy what is new from `science/human-body/art-brief/inbox/` to `art-brief/incoming/`, run `prepare.py <name>`, and look once at each review sheet. Don't merge that branch: the big files stay out of the repo.
+4. Build the lessons one at a time. Commit and push after each one, so that nothing is lost if usage runs out in the middle.
+5. Check each new lesson once in a real browser at 1366 x 650: play the scene and the "He does" part with a real mouse, answer each question once right and once wrong, look at a few stills, and see no errors. Then run the My Body tests once at the end of the section, and `node tools/check-all.mjs`.
+6. Update the table below: what is done, stand-in pictures, faults you know about. Push.
+7. Say in the thread, in a few lines, what is new and what to look at. **Never publish.** `main` changes only when Kas says publish.
+
+If usage runs out in the middle: the next session starts at the first line that isn't done.
+
+## The sections
+
+| # | Section | Lessons | State |
+|---|---|---|---|
+| 1 | **The moving person.** Cut the figure, its skeleton and muscles into pieces. The beats to pull, turn, slide and brush, with tags and the paper hand. "I did it" in place of the short pause. Real soft sounds: bell, drum, clap, water, heartbeat. "Another day" goes. Lesson 1 finished as the model | 1 | not started |
+| 2 | **Reception** | 2 to 6. Starts the new chapter `care` | not started |
+| 3 | **Year 1, parts** | 7 to 11, with the side view | not started |
+| 4 | **Year 1, senses** | 12 to 15 | not started |
+| 5 | **Year 2, growing and breathing** | 16, 18 to 21, and take out `facesmall`, `every`, `wrong` | not started |
+| 6 | **Year 2, keeping well** | 22 to 26 | not started |
+| 7 | **Year 3** | 27 to 30, 35, 37, 40 to 42, and take out `armbones`, `legbones`, bones `label`, muscles `back` | not started |
+| 8 | **Year 4** | 45, 46, 51, 52, 54, and take out food `label` and `check` | not started |
+| 9 | **Years 5 and 6** | 58 to 60, 63, 67, 71 to 74 | not started |
+| 10 | **Finish.** Swap every stand-in picture. Play the whole route once from Reception to Year 6. Old saves load. Grown-ups pages, home cards and the "he showed me" tick (say what `kit/` needs, and ask Kas). Update `CLAUDE.md`, the review's seven faults ticked off, a short list for Kas to play | all | not started |
+
+Sections 1 and 7 are the biggest. If one is too big for a sitting, push what is done, write the exact next step here, and stop.
+
+## Pictures
+
+ChatGPT paints 29 files from `art-brief/REQUEST.md`. The list comes from `pictures.py`: change it there, then run `python3 plan/pictures.py --write`. Section 1 needs none of them. Section 2 needs groups A and B and the sheets for heads, hands, washing and food.
+
+| Stand-in now in the app | Lesson |
+|---|---|
+
+## Known faults
+
+None yet.
