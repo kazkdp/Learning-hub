@@ -87,6 +87,16 @@ LivingScene.wild=(()=>{
     const span=width/names.length;
     return names.map((name,i)=>[name,(i-(names.length-1)/2)*span,y,span-14,155]);
   }
+  // The paper and its touch area use the same edges, even after a shuffle.
+  function cards(g,rows){
+    for(const [,x,y,b,h] of rows){
+      const paper=g.createLinearGradient(0,y-h/2,0,y+h/2);
+      paper.addColorStop(0,'#fffdf1');paper.addColorStop(1,'#fff3cf');
+      for(const [dy,colour] of [[6,'#412c1633'],[3,'#d9bc86'],[0,paper]]){
+        g.fillStyle=colour;g.beginPath();g.roundRect(x-b/2,y-h/2+dy,b,h,22);g.fill();
+      }
+    }
+  }
   function creature(g,d,n,x,y,scale,t){
     const h={heron:119,duck:66,robin:82,pigeon:74,fish:40,trout:40,goldfish:44,tortoise:53,
       penguin:35,swan:78,snail:51,frog:65,newt:48};
@@ -124,5 +134,5 @@ LivingScene.wild=(()=>{
     });
     lens?.clear();clear();help.remove();await w.wait(.6);
   }
-  return {cue,touch,findAll,fit,print,size,words,labels,close,compare,row,creature,sort};
+  return {cue,touch,findAll,fit,print,size,words,labels,close,compare,row,cards,creature,sort};
 })();

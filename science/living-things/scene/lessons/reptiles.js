@@ -48,6 +48,7 @@ LivingScene.lessons.reptiles=(()=>{
     d('tuft1',-307,y+117,85,{ay:1});d('tuft3',298,y+152,93,{ay:1});
     d('tuft2',-253,234,123,{ay:1});d('tuft1',279,240,103,{ay:1});
   }
+  function verge(g,d){bank(d,5);}
   function wall(g,d,s,t){
     if(s.place)s.place(g,d,t);
     else{
@@ -179,9 +180,10 @@ LivingScene.lessons.reptiles=(()=>{
     let pick,move=0;
     s.overlay=(g,d,t)=>{
       if(river)sunshine(d,-226,-136,t);
+      else F.cards(g,rows);
       if(q.patch)F.close(g,d,'dryScales',142,-116,72,t);
       for(const [name,x,y] of rows){
-        const size=rows.length===2?1.19:.8;
+        const size=rows.length===2?1.06:.78;
         paint(g,d,name,x,y-(pick===name?18*move:0),size,t);
       }
     };
@@ -215,13 +217,13 @@ LivingScene.lessons.reptiles=(()=>{
   async function wallWords(api,q,result){
     if(q.step===1){
       const cast=[A.animal(lizard,-102,40,1.38),A.animal(frog,186,145,.92)];
-      start(api,cast,{cloud:1});await names(api,q,result,pairTags(cast));
+      start(api,cast,{cloud:1,behind:verge});await names(api,q,result,pairTags(cast));
     }else{
-      const cast=[A.animal('tortoise',-189,68,.89),A.animal('newt',-2,111,.9),A.animal('robin',192,54,.82)];
-      start(api,cast,{cloud:1.45,clearSky:true});
+      const cast=[A.animal('tortoise',-189,100,.89),A.animal('newt',-2,107,.9),A.animal('robin',192,-52,.74)];
+      start(api,cast,{cloud:1.45,clearSky:true,behind:verge});
       await names(api,q,result,{
-        reptile:{x:-194,y:152,px:-198,py:23},amphibian:{x:0,y:-52,px:8,py:76},
-        feather:{x:180,y:142,px:180,py:-12}
+        reptile:{x:-194,y:158,px:-198,py:55},amphibian:{x:0,y:-22,px:8,py:82},
+        feather:{x:192,y:118,px:192,py:-119}
       });
     }
   }
@@ -266,8 +268,8 @@ LivingScene.lessons.reptiles=(()=>{
       {reptile:'dryScales',amphibian:'frog-skin',newt:'wetSkin'});
   }
   async function whichWord(api,q,result){
-    const a=A.animal(q.day?'snake':'tortoise',78,100,1.83);
-    const s=start(api,[a],{cloud:1,clearSky:true});
+    const a=A.animal(q.day?'snake':'tortoise',78,128,1.83);
+    const s=start(api,[a],{cloud:1,clearSky:true,behind:verge});
     s.overlay=(g,d,t)=>F.close(g,d,q.day?'snake-skin':'tortoiseLeg',-195,19,93,t);
     if(q.day){
       await api.w.wait(3.2);await api.w.until(()=>!Kit.isSpeaking(),6500);
@@ -276,9 +278,12 @@ LivingScene.lessons.reptiles=(()=>{
     await F.words(api,q,result);await api.w.tween(.92,k=>a.wiggle=Math.sin(k*6.28));
   }
   async function both(api,q,result){
-    const rows=q.order.map((n,i)=>[n,i%2?136:-136,i<2?-49:114,229,129]);
+    const rows=q.order.map((n,i)=>[n,i%2?136:-136,i<2?-20:129,229,129]);
     const s=start(api,[],{cloud:1.5,clearSky:true}),chosen=new Set();
-    s.overlay=(g,d,t)=>rows.forEach(([n,x,y])=>paint(g,d,n,x,y-10*chosen.has(n),.94,t));
+    s.overlay=(g,d,t)=>{
+      F.cards(g,rows);
+      for(const [n,x,y] of rows)paint(g,d,n,x,y-10*chosen.has(n),.94,t);
+    };
     const {spots,clear}=LivingScene.field(api).targets(rows,'ring'),help=F.cue(api,'tap');
     await F.findAll(api,q,result,spots,n=>n==='tortoise'||n===green,chosen);
     clear();help.remove();
