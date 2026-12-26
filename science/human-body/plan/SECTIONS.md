@@ -6,6 +6,8 @@
 
 **No calm mode** (Kas, 26 Dec 2026): it is gone from the whole hub, and `tools/check-docs.mjs` fails if it comes back.
 
+**Years 7 to 9:** a new plan was written on 26 Dec 2026 (`PLAN-YEARS-7-9.md`, with sections 11 to 20). Nothing is built, and it waits for Kas's yes.
+
 ## Every session
 
 1. Start from the branch of the last finished section (it is in the table), and merge `origin/main` if it has moved. Work on your own session's branch, push it, and write its name in the table when you are done.
