@@ -149,6 +149,10 @@ LivingScene.lessons['wild-flowers'] = (() => {
       await Promise.all([demo.go(x,knob(1),1500),w.tween(1.5,k=>screw(s,k,1))]);
       hand.hold(false);hand.bead();await release(w);demo.clear();
     }};
+  function flowerTags(api){
+    // Reserve the same margin in the tray and on the thread as the lettering grows.
+    api.w.S.nameTag={w:Math.min(154,Math.max(136,Math.ceil(innerWidth*.12))),h:58};
+  }
   async function turn(api) {
     const {w,c}=api,s=start(api,names[0]);
     for(const [i,name] of names.entries()){
@@ -174,7 +178,7 @@ LivingScene.lessons['wild-flowers'] = (() => {
     }
     w.look(254,399,272);await w.tween(1.32,k=>s.shift=122*k);
     const line='Daisy. Dandelion. Buttercup.';
-    c.write(line);
+    c.write(line);flowerTags(api);
     await LivingScene.field(api).labels({ask:line,order:[names[2],names[0],names[1]]},
       {wrong:t=>c.say(clues[t.name])},Object.fromEntries(names.map((n,i)=>
         [n,{x:(i-1)*109,y:326,px:(i-1)*109,py:254}])));
@@ -283,7 +287,7 @@ LivingScene.lessons['wild-flowers'] = (() => {
     }
   }
   async function wildWords(api,q,result) {
-    const row=field(api,q,result);
+    const row=field(api,q,result);flowerTags(api);
     const tags=Object.fromEntries(row.map(a=>[a.name,{x:a.x,y:74,px:a.x,py:a.y+43}]));
     await LivingScene.field(api).labels(q,result,tags);
   }
