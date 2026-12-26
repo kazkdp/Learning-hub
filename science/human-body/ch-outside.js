@@ -201,11 +201,11 @@
     { id: 'label', name: 'Label the body', short: 'Labels', band: 'y1', skill: 'Labelling the body',
       line: 'Put the names on the picture, like a science book.',
       steps: [
-        { note: '2 labels, with faint guides', mix: [{ k: 'label', pool: LABEL1, n: 2, guide: true, views: ['me'], moves: true }] },
-        { note: '4 labels', mix: [{ k: 'label', pool: LABEL1, n: 4, views: ['me'], moves: true }] },
-        { note: 'Two rounds of 5 and 6, then shorter checks', mix: [{ k: 'label', pool: ROUND_B, n: 6, views: ['me'], moves: true }, { k: 'label', pool: ROUND_A, n: 5, views: ['me'], moves: true }] },
+        { note: '2 labels, with faint guides', mix: [{ k: 'label', pool: LABEL1, n: 2, guide: true, views: ['me'] }] },
+        { note: '4 labels', mix: [{ k: 'label', pool: LABEL1, n: 4, views: ['me'] }] },
+        { note: 'Two rounds of 5 and 6, then shorter checks', mix: [{ k: 'label', pool: ROUND_B, n: 6, views: ['me'] }, { k: 'label', pool: ROUND_A, n: 5, views: ['me'] }] },
       ],
-      another: [{ k: 'label', pool: ROUND_A, n: 5, all: true, views: ['kid'], moves: true }] },
+      another: [{ k: 'label', pool: ROUND_A, n: 5, all: true, views: ['kid'] }] },
     { id: 'senses', name: 'I see and I hear', short: 'See and hear', band: 'y1', skill: 'Senses', same: true,
       line: 'I see with my eyes. I hear with my ears.',
       steps: [

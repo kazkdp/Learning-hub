@@ -1075,7 +1075,6 @@
     if (gameOf(it) && gameOf(it).done) gameOf(it).done(it);
     if (it.does && window.BodyPerson) { const P = BodyPerson.of(fig()); if (P) { layer('glows').innerHTML = ''; P.play(it.does); } }   // the answer is the reward: the part he found moves
     if (it.spec.dance && !S.demo) boneDance(it);
-    const moving = it.kind === 'label' && it.spec.moves ? theyMove(it) : 0;
     if (it.after) it.after(it);   // "press and watch": what happens next is the answer
     if (S.demo) return;
     const res = coach.guard ? coach.guard.finishItem(!S.missed) : { ms: null, impulsive: false };
@@ -1099,15 +1098,7 @@
     const ended = Date.now();
     // Next is there straight away; left alone, it moves on by itself
     S.go = () => { if (!S.paused && current === it) { pacing.stop(); BodyPacing.hush(); next(); } };
-    S.nextTimer = setTimeout(advance, own ? 6000 : 5000 + moving);
-  }
-  // All the names are on: up to three of the parts he named move, one after another. Gives back the extra time that takes.
-  const NAMED = { elbow: 'elbows', knee: 'knees', hand: 'wave', neck: 'tip', head: 'nod', shoulder: 'swing', arm: 'lift', foot: 'stamp', leg: 'legs', tummy: 'pat' };
-  function theyMove(it) {
-    const P = window.BodyPerson && BodyPerson.of(fig()), list = Object.keys(NAMED).filter((id) => it.labels.some((l) => l.id === id)).slice(0, 3);
-    if (!P || !list.length) return 0;
-    (async () => { for (const id of list) if (current !== it || !await P.play(NAMED[id])) return; })();
-    return list.length * 900;
+    S.nextTimer = setTimeout(advance, own ? 6000 : 5000);
   }
   function firstMiss(what) {
     if (S.missed) return;
