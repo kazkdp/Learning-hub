@@ -319,26 +319,35 @@ async function sceneLesson(id,probe,errors) {
   }
   const moving = n=>'[data-move="'+n+'"]';
   async function dinnerTurn(){
-    const feed=async name=>{
-      await page.locator(item(name)).waitFor();await wait(190);
+    async function feed(name){
+      await page.locator(item(name)).waitFor();await wait(200);
       await put(name,tag('stone'),true);
-      await page.waitForFunction(n=>LivingThingsGame.scene.w.S.meal===n,name);
-    };
-
-    await speed(1.75);await tablet('turn');await feed('grass');
-    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.cast[0]?.x>-226);await pose('1   Hop',0,'hop',.45,2.4);
-    await pose('2   Rabbit nibbles',0,'lower',1,3);
+    }
+    async function frame(label,i,key,value){
+      if(flag('no-film')&&!flag('movement'))return;
+      await page.waitForFunction(([i,key,value])=>{
+        const scene=LivingThingsGame.scene,v=scene.w.S.cast[i][key];
+        if(typeof value==='string'?v===value:v!=null&&v>=value){scene.speed=0;return true;}
+      },[i,key,value]);
+      await still(label,scene);await speed(2);
+    }
+    await speed(2);
+    await still('1   Rabbit waiting',scene);await feed('grass');
+    await frame('2   Nibbling',0,'lower',.95);
     await page.locator(item('grass')).waitFor({state:'detached'});
-    await feed('grass');await pose('3   Cow stepping',1,'stride',212,2);
-    await pose('4   Cow munching',1,'lower',.96,3);
-    await press(moving('cow'));await feed('fish');
-    await pose('5   From the stream',0,'stride',254,2);
-    await pose('6   Beak to the dish',0,'lower',1,3);
-    await feed('carrot');await pose('7   Turning away',1,'away',.93,3);
-    await feed('fish');await pose('8   Licking a paw',1,'lick',.94,3);
-    await press(moving('cat'));
+    await feed('grass');await frame('3   Munching',1,'lower',.96);
+    await page.locator(item('fish')).waitFor();
+    if(flag('movement')){
+      await page.setViewportSize({width:768,height:1024});await wait(550);
+      await page.screenshot({path:join(out,id+'-turn-768.jpg')});
+      await page.setViewportSize(size);await wait(550);
+    }
+    await feed('fish');await frame('4   Reaching',3,'pose','over');
+    await frame('5   Taking the fish',3,'carry',0);
+    await frame('6   Swallowing',3,'gulp',.5);
+    await feed('carrot');await frame('7   Blink',2,'shut',.88);
+    await feed('fish');await frame('8   Eating',2,'lower',.96);
     await page.locator(tag('herbivore')).waitFor();await wait(470);
-    await tablet('names');
     await hang(['carnivore','herbivore']);
   }
   async function drawerTurn(){
@@ -1042,28 +1051,8 @@ async function sceneLesson(id,probe,errors) {
       if(id==='two-diets'&&q.kind==='hungry'){
         await speed(1.8);
         await put(wrong,tag('stone'),true);
-        const rabbit=q.who==='rabbit';
-        const shot=async(label,test)=>{
-          if(flag('no-film')||!flag('questions'))return;
-          await page.waitForFunction(test);
-          await speed(0);await still(label,scene);
-          if(label.startsWith('7'))await page.locator(scene).screenshot({path:join(out,'beak.jpg')});
-          await speed(1.8);
-        };
-        if(rabbit){
-          await shot('1   In the air',()=>LivingThingsGame.scene.w.S.cast[0]?.x>-222&&LivingThingsGame.scene.w.S.cast[0]?.hop>.61);
-          await shot('2   Nose down',()=>LivingThingsGame.scene.w.S.cast[0]?.lower>.88);
-        }else if(q.who==='heron'){
-          await shot('5   Stepping',()=>LivingThingsGame.scene.w.S.cast[0]?.x<212);
-          await shot('6   Neck bending',()=>LivingThingsGame.scene.w.S.cast[0]?.lower>.46);
-        }
         await page.waitForFunction(tip=>document.getElementById('feedback').textContent===tip,q.tip);
         await wait(940);await put(right,tag('stone'));
-        if(q.day)await shot(q.who+' eating',()=>LivingThingsGame.scene.w.S.left<.96);
-        if(!q.day){
-          await shot(rabbit?'3   Nibbling':'7   Taking the fish',()=>LivingThingsGame.scene.w.S.left<.99);
-          await shot(rabbit?'4   Last bite':'8   Last bite',()=>LivingThingsGame.scene.w.S.left<.45);
-        }
       }else if(id==='two-diets'){
         if(q.kind==='labels'||q.kind==='three'){
           if(q.step===3)await tablet('labels');
@@ -1074,7 +1063,12 @@ async function sceneLesson(id,probe,errors) {
           await page.waitForFunction(()=>document.querySelector('#feedback').textContent==='It eats plants.');
           await wait(1070);
           for(const n of ['rabbit','cat','heron','cow']){
-            await put(['rabbit','cow'].includes(n)?'carrot':'fish',tag(n),true);await wait(1710);
+            await put(['rabbit','cow'].includes(n)?'carrot':'fish',tag(n),true);
+            await page.waitForFunction(n=>document.querySelector('[data-part="'+n+'"]').disabled,n);
+            if(n!=='cow'){
+              const now=await page.evaluate(()=>LivingThingsGame.scene.w.clock);
+              await page.waitForFunction(end=>LivingThingsGame.scene.w.clock>end,now+(n==='heron'?7.8:4.8));
+            }
           }
         }else if(q.kind==='sortDiet'){
           await miss('rabbit',tag('carnivore'));

@@ -48,7 +48,7 @@ const Animals = (() => {
     ]
   }, {
     id: 'two-diets', band: 'y1', ref: '17', name: 'Dinner time',
-    line: 'Put the food down and see who comes.', skill: 'Herbivores and carnivores',
+    line: 'Give each animal its dinner.', skill: 'Herbivores and carnivores',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
       { note: 'See who eats plants and who eats animals' },
