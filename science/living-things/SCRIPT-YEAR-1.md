@@ -665,12 +665,12 @@ A wide green meadow slopes down to a stream. In the middle is a big flat stone, 
 |---|---|---|
 | 1 | The rabbit is hungry. What does it eat? (grass, fish) | “A rabbit eats plants.” |
 | 1 | The heron is hungry. What does it eat? (fish, grass) | “A heron eats other animals.” |
-| 1 | Here is some grass. Who comes to eat it? (cow, cat) | “The cat eats fish.” |
+| 1 | Here is some grass. Who comes to eat it? (cow, heron) | “The heron eats fish.” |
 | 1 | Which one is a carnivore? (a cat with a dish of fish, a cow with grass) | “A carnivore eats other animals.” |
 | 1 | Hang up the words. (*herbivore* on the cow with grass, *carnivore* on the heron with fish) | The clue for the word he is holding |
 | 2 | Here is some fish. Who comes to eat it? (heron, rabbit, cow) | “That one eats plants.” |
 | 2 | The tortoise is eating leaves. Which word is right? (*herbivore*, *carnivore*) | “Leaves are part of a plant.” |
-| 2 | Give each animal its dinner. (two bunches of grass and two fish, for a cow, a rabbit, a cat and a heron, each at its own dish) | For the cow or the rabbit: “It eats plants.” For the cat or the heron: “It eats other animals.” |
+| 2 | Give each animal its dinner. (two carrots and two fish, for a cow, a rabbit, a cat and a heron, each at its own dish) | For the cow or the rabbit: “It eats plants.” For the cat or the heron: “It eats other animals.” |
 | 2 | Which dinner is for a carnivore? (a fish, a carrot, a lettuce) | “A carnivore eats other animals.” |
 | 2 | One animal has the wrong dinner. Find it. (a heron with grass, a cow with grass, a cat with fish) | “Look at the grass. Who doesn’t eat it?” |
 | 3 | The penguin eats fish. Which word is right? (*carnivore*, *herbivore*) | “A fish is an animal.” |
