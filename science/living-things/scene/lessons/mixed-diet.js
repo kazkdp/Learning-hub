@@ -71,7 +71,7 @@ LivingScene.lessons['mixed-diet']=(()=>{
     d(s.moon?'moon':'sun',x,y,65);
     d('photoPost',-248,67,114,{ay:1});
     for(const [i,[,u,v]] of bowls.entries())dish(d,s.meals[i],u,v,144,s.rock[i]);
-    if(s.shade!=null)d('passingShade',s.shade,115,415,{rot:1.23,a:.56});
+    if(s.shade!=null)d('passingShade',s.shade,118,172,{rot:1.23,a:.5});
     if(s.demoFood)for(const a of s.demoFood)if(!a.down)food(d,a.n,a.x,a.y,101);
     if(s.choice)print(g,d,s.choice,-248,128,118,103);
     if(s.options)for(const row of s.options)print(g,d,...row);

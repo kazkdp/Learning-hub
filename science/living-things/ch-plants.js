@@ -65,15 +65,6 @@ const Plants = (() => {
       { note: 'Do the same with new foods' }
     ]
   }, {
-    id: 'living-or-not', band: 'y1', ref: '12b', name: 'Living or not living',
-    line: 'Sort living things', skill: 'Living and not living',
-    branch: 'aet-flex', noJump: true, gateNeed: 9,
-    steps: [
-      { note: 'A plant grows and a stone does not' },
-      { note: 'A still snail and a toy car' },
-      { note: 'Sort living and not living things' }
-    ]
-  }, {
     id: 'seeds-bulbs', band: 'y2', ref: '19', name: 'Seeds and bulbs',
     line: 'Open the side of the pot', skill: 'Plants from bulbs',
     branch: 'aet-comm', noJump: true, gateNeed: 9,

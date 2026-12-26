@@ -1472,7 +1472,6 @@
         { id: 'tree-year', name: 'Who keeps their leaves?', skill: 'Deciduous and evergreen trees', band: 'y1', ukCode: 'DfE-Y1-S-Plants', aet: ['aet-flex', 'aet-learn'], homeTip: 'Find a tree with green leaves in winter.' },
         { id: 'roots-stems', name: 'From flower to fruit', skill: 'Flowers, fruit and seeds', band: 'y1', ukCode: 'DfE-Y1-S-PlantParts', aet: ['aet-comm', 'aet-learn'], homeTip: 'Cut an apple in half together. Count the seeds.' },
         { id: 'food-parts', name: 'Make a picnic', skill: 'Parts of plants we eat', band: 'y1', ukCode: 'DfE-Y1-S-PlantParts', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look at a vegetable together. Ask which part of the plant it is.' },
-        { id: 'living-or-not', name: 'Living or not living', skill: 'Living and not living', band: 'y1', ukCode: 'DfE-Y2-S-Living', aet: ['aet-flex', 'aet-learn'], homeTip: 'Sort a few things at home: a plant, a spoon, a pet, a toy. Which ones grow?' },
         { id: 'seeds-bulbs', name: 'Seeds and bulbs', skill: 'Plants from bulbs', band: 'y2', ukCode: 'DfE-Y2-S-PlantGrow', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look at an onion together. It is a bulb. Which end is the point?' },
         { id: 'plant-needs', name: 'What a plant needs', skill: 'What plants need', band: 'y2', ukCode: 'DfE-Y2-S-PlantNeeds', aet: ['aet-flex', 'aet-learn'], homeTip: 'Water a house plant together. Is it in the light?' },
         { id: 'grow-big', name: 'From seed to grown plant', skill: 'How a plant grows up', band: 'y2', ukCode: 'DfE-Y2-S-PlantGrow', aet: ['aet-learn', 'aet-comm'], homeTip: 'Find a seedling and a big plant of the same kind in a book or outside.' },
@@ -3383,7 +3382,7 @@
   }
 
   var api = {
-    version: 80,
+    version: 81,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
