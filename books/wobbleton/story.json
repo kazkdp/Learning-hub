@@ -5,6 +5,25 @@
   "topic": "Strange and funny",
   "cloth": "clay",
   "coverPage": 1,
+  "cover": {
+    "page": 4,
+    "ground": "#9C2452",
+    "ink": "#FFF2B8",
+    "title": [
+      "Wobbleton"
+    ],
+    "letters": "bubble",
+    "zoom": 1.62,
+    "x": 0.49,
+    "y": 0.53,
+    "holes": [
+      [
+        0.385,
+        0.72
+      ]
+    ]
+  },
+  "endPage": 6,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "Wobbleton is a town made of jelly. The houses are jelly. The hill is jelly. The bridge is jelly too.",

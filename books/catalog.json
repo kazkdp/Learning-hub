@@ -233,6 +233,19 @@
       "endPage": 7,
       "cover": "books/where-is-cat/cover.webp",
       "book": "books/where-is-cat/book.json"
+    },
+    {
+      "id": "wobbleton",
+      "title": "Wobbleton",
+      "band": "y1",
+      "pageCount": 15,
+      "topic": "Strange and funny",
+      "cloth": "clay",
+      "ground": "#9C2452",
+      "ink": "#FFF2B8",
+      "endPage": 6,
+      "cover": "books/wobbleton/cover.webp",
+      "book": "books/wobbleton/book.json"
     }
   ]
 }
