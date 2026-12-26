@@ -154,8 +154,6 @@
       { pull: 'thumbRound', tag: 'round', rest: false, ask: 'Pull my thumb round the cup.', then: 'My thumb holds on.' },
       { pull: 'liftHeld', tag: 'lift', rest: false, ask: 'Lift the cup again.', then: 'Now I can lift it.' },
       { clear: true },
-      { close: 'myHand', from: 'hand' },
-      { pull: 'turnOver', tag: 'turn', ask: 'Turn my hand over.', then: 'This side is my palm.' },
       { move: 'Now you. Pick something up, and look at your thumb.' },
     ], end: 'Now you find more.', first: 'thumb' },
 
