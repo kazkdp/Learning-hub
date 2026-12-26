@@ -202,7 +202,7 @@
     ], end: 'Now you find more.', first: 'ear' },
 
     smelltaste: { beats: [
-      { enter: 'me' },
+      { enter: 'meSoft' },
       { close: 'sensePot', from: 'head' },
       { label: 'nose', does: 'noseNow', say: 'I smell with my nose.' },
       { become: 'senseTongueOnly' },
