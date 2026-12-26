@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>The heron eats a fish</title>
+<meta name="claude:search" content="A paper heron stands in a stream. A child gives it grass or a fish. It looks at the grass and waits. It stretches its neck down, takes the fish and swallows it. A short sample of paper animal movement for a children’s science game.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light;--paper:#fffaf0;--ink:#2d2a1f;--card:#2f6b4c;--gold:#ffd766;--gap:16px}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{overflow:hidden;background:#a9bfa4;color:var(--ink);font:600 18px/1.3 Lexend,"Trebuchet MS",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+main{height:100%;padding:var(--gap);display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,26vw,340px);grid-template-rows:auto minmax(0,1fr) auto;gap:var(--gap)}
+#pic{position:relative;grid-row:1/4;border-radius:20px;overflow:hidden;border:7px solid var(--paper);background:#cfe3ea;box-shadow:0 2px 0 #d8cdb2,0 12px 22px -6px rgba(40,50,30,.5)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ask{display:flex;align-items:center;min-height:128px;padding:20px 24px;border-radius:18px;background:var(--card);color:#fff;font-size:clamp(21px,2.2vw,29px);line-height:1.22;box-shadow:0 5px 0 #214d37,0 14px 20px -6px rgba(40,50,30,.5)}
+#ask p{margin:0;text-wrap:balance}#ask b{color:var(--gold)}
+#tray{position:relative;display:flex;align-items:center;justify-content:space-evenly;padding:14px;border-radius:18px;background:#dfd3b6;box-shadow:inset 0 4px 9px rgba(70,50,20,.34),0 1px 0 #fff8}
+.food{width:44%;height:100%;padding:0;background:none;touch-action:none;cursor:grab;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;border-radius:14px;min-height:0}
+.food img{max-width:100%;max-height:92%;object-fit:contain;pointer-events:none;filter:drop-shadow(1px 5px 4px rgba(50,35,10,.4))}
+.food[data-food=fish] img{width:min(94%,190px)}.food.is-out img{visibility:hidden}.food.is-picked{outline:5px solid var(--gold)}
+#held{position:fixed;left:0;top:0;z-index:9;pointer-events:none;filter:drop-shadow(2px 12px 8px rgba(50,35,10,.4))}
+#tag{position:absolute;padding:7px 14px 8px;border-radius:10px;background:#ffe9a8;box-shadow:0 3px 0 #d9bd6b,0 8px 10px -2px rgba(50,35,10,.4);font-size:18px;transform:translate(-50%,0);transition:opacity .4s;pointer-events:none}
+#bar{display:flex;gap:10px}#bar button{flex:1;min-height:48px;border-radius:14px;background:var(--paper);box-shadow:0 4px 0 #d8cdb2}
+#bar button:active{transform:translateY(3px);box-shadow:0 1px 0 #d8cdb2}
+:focus-visible{outline:4px solid #2f6fc4;outline-offset:3px}[hidden]{display:none!important}
+@media(orientation:portrait){main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto 190px auto}#pic{grid-row:1}#ask{min-height:80px}}
+</style></head><body><main>
+<div id="pic"><canvas id="c" aria-label="A heron standing in a stream beside a stone with a dish"></canvas><span id="tag">drag here</span></div>
+<div id="ask" aria-live="polite"><p></p></div>
+<div id="tray"><button class="food" data-food="grass" aria-label="grass"><img alt="" src="@grass@"></button><button class="food" data-food="fish" aria-label="fish"><img alt="" src="@fish@"></button></div>
+<div id="bar"><button id="again">Again</button><button id="sound" aria-pressed="true">Sound on</button></div>
+</main>
+<script>
+const SRC={@all@};
+const $=s=>document.querySelector(s),cv=$('#c'),g=cv.getContext('2d'),D=Math.PI/180;
+const mix=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>{t=clamp(t);return t*t*(3-2*t)};
+const art={};
+/* ---------- the heron: seven painted parts, one set of numbers ----------
+   Every part is measured in the units of the painted sheet (u). A part never bends except the neck. */
+const S=.52,HIP=[930,470],AT=[688,402];                 // size, hip on the sheet, hip in the picture
+const BOX={head:[34.5,153.5],crest:[34.5,153.5],jaw:[53,384.5],neck:[541,61],body:[702,197],leg:[1123.5,168.5]};
+const N=90,LONG=470,WIDE=.74,HEAD=.8;
+// neck: which way it points at five places from the shoulder to the head. 0 is up, minus is towards the water.
+const POSE={
+  rest: {n:[-80,-22,46,34,-26],head:0,tilt:0},
+  look: {n:[-88,-40,26,14,-44],head:-22,tilt:-4},
+  over: {n:[-94,-88,-62,-62,-78],head:-46,tilt:-12},
+  take: {n:[-108,-140,-142,-112,-86],head:-58,tilt:-21},
+  lift: {n:[-78,-28,34,26,-14],head:6,tilt:-1},
+  up:   {n:[-80,-30,34,24,10],head:27,tilt:2}
+};
+// How quickly each part follows. The shoulder leads and the head arrives last, so nothing stops dead.
+const SPEED={n:[7.2,6.6,6,5.6,5.6],head:5.8,tilt:5};
+const now={n:[...POSE.rest.n],head:0,tilt:0,jaw:0},vel={n:[0,0,0,0,0],head:0,tilt:0,jaw:0};
+let goal=POSE.rest,jawTo=0,pace=1,gulp=-1,fluff=0,lid=0,gaze=0,gazeTo=0,clock=0,food=null,carry=null;
+let ripples=[];
+function follow(o,v,k,to,w,dt){v[k]+=((to-o[k])*w*w-2*w*.86*v[k])*dt;o[k]+=v[k]*dt;}
+function curve(a,s){const x=clamp(s)*4,i=Math.min(3,x|0),t=x-i,p=j=>a[clamp(j,0,4)],m0=(p(i+1)-p(i-1))/2,m1=(p(i+2)-p(i))/2,t2=t*t,t3=t2*t;
+  return (2*t3-3*t2+1)*p(i)+(t3-2*t2+t)*m0+(-2*t3+3*t2)*p(i+1)+(t3-t2)*m1;}
+const breath=()=>Math.sin(clock*1.9);
+function neckLine(){                                     // the length never changes, so it can't stretch
+  const pts=[],d=LONG/N;let x=768,y=292;
+  for(let i=0;i<=N;i++){const s=i/N,a=(curve(now.n,s)-now.tilt+gaze*9*s*(1-s)*4+breath()*1.1*s+Math.sin(clock*.7+s*3)*.8)*D;
+    pts.push([x,y,a]);x+=Math.sin(a)*d;y-=Math.cos(a)*d;}
+  return pts;}
+function sheet(name,px,py,x,y,rot=0,sx=1,sy=sx){const i=art[name],b=BOX[name];g.save();g.translate(x,y);g.rotate(rot);g.scale(sx,sy);
+  g.drawImage(i,b[0]-px,b[1]-py,i.width/1.24,i.height/1.24);g.restore();}
+const headTurn=()=>(now.head-now.tilt+gaze*7+breath()*.7)*D;
+function onHead(p,q){const e=neckLine()[N],r=headTurn(),x=(p-366)*HEAD,y=(q-318)*HEAD;                       // a place on the head, in the picture
+  const bx=e[0]+x*Math.cos(r)-y*Math.sin(r)-HIP[0],by=e[1]+x*Math.sin(r)+y*Math.cos(r)-HIP[1],t=now.tilt*D;
+  return [AT[0]+S*(bx*Math.cos(t)-by*Math.sin(t)),AT[1]+S*(bx*Math.sin(t)+by*Math.cos(t))];}
+const WATER=602;
+function legs(){
+  for(const [x,dark] of [[948,1],[893,0]]){const px=AT[0]+(x-HIP[0])*S,py=AT[1]-24*S;
+    for(const under of [0,1]){g.save();g.beginPath();g.rect(0,under?WATER+dark*-9:0,1376,under?200:WATER-dark*9);g.clip();
+      if(under)g.globalAlpha=.26;g.translate(px,py);g.scale(S,S);g.drawImage(art[dark?'legFar':'leg'],1123.5-1245,168.5-190,art.leg.width/1.24,art.leg.height/1.24);g.restore();}
+    ring(px+4,WATER-dark*9,26+3*Math.sin(clock*1.3+x),.75);}
+}
+function ring(x,y,r,a){g.save();g.globalAlpha=a;g.strokeStyle='#e4f5f3';g.lineWidth=3;g.beginPath();g.ellipse(x,y,r,r*.24,0,.15,Math.PI-.15);g.stroke();
+  g.globalAlpha=a*.45;g.beginPath();g.ellipse(x,y+3,r*1.7,r*.38,0,.4,Math.PI-.5);g.stroke();g.restore();}
+function heron(){
+  legs();
+  g.save();g.translate(AT[0],AT[1]);g.scale(S,S);g.rotate(now.tilt*D);g.translate(-HIP[0],-HIP[1]);
+  const p=neckLine(),e=p[N],r=headTurn();
+  const head=f=>{g.save();g.translate(e[0],e[1]);g.rotate(r);g.scale(HEAD,HEAD);f();g.restore();};
+  // a soft shadow of the neck on the paper behind it
+  g.save();g.translate(7,11);g.lineCap='round';g.strokeStyle='rgba(40,50,40,.022)';for(const w of [72,68,64,60,56,52,48,44]){g.lineWidth=w;g.beginPath();p.forEach(([x,y],i)=>i>10&&(i===11?g.moveTo(x,y):g.lineTo(x,y)));g.stroke();}g.restore();
+  head(()=>{sheet('crest',392,196,392-366,196-318,(Math.sin(clock*1.7)*1.6-vel.head*.05)*D);
+    sheet('jaw',258,394,249-366,251-318,(13.5-25*now.jaw)*D,.97);});
+  if(carry){g.restore();fishAt(carry);g.save();g.translate(AT[0],AT[1]);g.scale(S,S);g.rotate(now.tilt*D);g.translate(-HIP[0],-HIP[1]);}
+  // the neck is one painted strip laid along the line, in slices far too thin to see
+  const im=art.neck,h=im.height/N,w=im.width/1.24;
+  for(let i=0;i<N;i++){const [x,y,a]=p[i],s=i/N,fat=WIDE*(1+(gulp>=0?.3*Math.exp(-(((s-gulp)/.07)**2)):0)+.02*fluff);
+    g.save();g.translate(x,y);g.rotate(a);const step=LONG/N,top=Math.max(0,im.height-h*(i+2.2)),tall=im.height-h*i-top;
+    g.drawImage(im,0,top,im.width,tall,-w*fat/2,-tall*step/h,w*fat,tall*step/h);g.restore();}
+  const puff=1+.006*breath()+.035*fluff;
+  sheet('body',HIP[0],HIP[1],HIP[0],HIP[1],0,1+.02*fluff,puff);
+  head(()=>{sheet('head',366,318,0,0);
+    if(lid>.02){g.save();g.beginPath();g.ellipse(272-366,209-318,17,16,0,0,7);g.clip();g.fillStyle='#e9e6dc';g.fillRect(254-366,192-318,38,35*lid);g.fillStyle='#8d8a80';g.fillRect(254-366,192-318+35*lid-2.5,38,2.5);g.restore();}});
+  g.restore();
+}
+/* ---------- food ---------- */
+const DISH=[@dish@];
+function fishAt(f){const i=art.fish;g.save();g.translate(f.x,f.y);g.rotate(f.r);g.scale(-f.k,f.k*(f.thin??1));g.shadowColor='rgba(40,40,30,.35)';g.shadowBlur=6;g.shadowOffsetY=4;g.drawImage(i,-i.width/2,-i.height/2);g.restore();}
+function dish(){const i=art.dish,w=196,h=w*i.height/i.width;g.save();g.shadowColor='rgba(40,40,25,.5)';g.shadowBlur=9;g.shadowOffsetY=6;g.drawImage(i,DISH[0]-w/2,DISH[1]-h*.42,w,h);g.restore();
+  if(food?.name==='fish')fishAt(food);
+  if(food?.name==='grass'){const q=art.grass;g.save();g.translate(food.x,food.y);g.rotate(1.35);g.scale(food.k,food.k);g.shadowColor='rgba(40,40,30,.4)';g.shadowBlur=6;g.shadowOffsetY=4;g.drawImage(q,-q.width/2,-q.height/2);g.restore();}}
+let scale=1,ox=0,oy=0;
+function paint(){const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);
+  if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d);}
+  // always keep the stone and the whole heron in the picture
+  scale=Math.max(W/1376,H/768);let left=ox;const need=[80,1010];
+  if(W/scale<need[1]-need[0]){scale=W/(need[1]-need[0]);}
+  left=clamp((need[0]+need[1])/2-W/scale/2,0,Math.max(0,1376-W/scale));const topY=H/scale>768?-(H/scale-768):clamp(768-H/scale,0,30);
+  ox=left;oy=topY;g.setTransform(d*scale,0,0,d*scale,-left*scale*d,-topY*scale*d);
+  g.fillStyle='#d5e2e2';g.fillRect(left,topY,W/scale+1,H/scale+1);if(topY<0)g.drawImage(art.place,0,0,art.place.width,40,0,topY-1,1376,2-topY);g.drawImage(art.place,0,0,1376,768);
+  const cl=(clock*5+930)%1700-200;g.save();g.shadowColor='rgba(60,80,90,.28)';g.shadowBlur=9;g.shadowOffsetY=6;g.drawImage(art.cloud,cl,38,205,104);g.restore();
+  g.save();g.strokeStyle='#cfeeee';g.lineCap='round';for(const [y,l,v,o] of [[531,90,13,100],[560,60,9,620],[596,110,16,900],[672,120,12,330]]){const x=1376-((clock*v+o)%1500);if(y===672&&x<760)continue;if(x<560)continue;g.globalAlpha=.55;g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+l/2,y+5+2*Math.sin(clock+o),x+l,y+1);g.stroke();}g.restore();
+  dish();heron();
+  const t=$('#tag');t.style.left=(DISH[0]-ox)*scale+'px';t.style.top=(DISH[1]+62-oy)*scale+'px';}
+/* ---------- time ---------- */
+let timers=[];const wait=s=>new Promise(r=>timers.push([clock+s,r]));
+let nextBlink=2.2,tween=[];
+const run=(s,f)=>new Promise(r=>tween.push({a:clock,s,f,r}));
+function step(dt){clock+=dt;
+  for(let k=0;k<4;k++){const q=dt/4;now.n.forEach((_,i)=>follow(now.n,vel.n,i,goal.n[i],SPEED.n[i]*pace,q));
+    follow(now,vel,'head',goal.head,SPEED.head*pace,q);follow(now,vel,'tilt',goal.tilt,SPEED.tilt*pace,q);follow(now,vel,'jaw',jawTo,13,q);}
+  gaze+=(gazeTo-gaze)*(1-Math.exp(-dt*4));fluff*=Math.exp(-dt*2.2);
+  if(clock>nextBlink){const t=(clock-nextBlink)/.26;lid=t<1?Math.sin(t*Math.PI):0;if(t>=1)nextBlink=clock+2.4+((clock*7.3)%1)*2.8;}
+  timers=timers.filter(t=>t[0]>clock||(t[1](),false));
+  tween=tween.filter(t=>{const k=clamp((clock-t.a)/t.s);t.f(k);if(k===1){t.r();return false;}return true;});}
+/* ---------- voice and small sounds ---------- */
+let on=true,ac;
+function say(html){$('#ask p').innerHTML=html;if(!on||!window.speechSynthesis||window.HOLD)return wait(1.6);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('#ask p').textContent);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u);return wait(.9+$('#ask p').textContent.length*.055);}
+function tone(f,to,s,v,type='sine'){if(!on||!ac)return;const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+s);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+s);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+s);}
+/* ---------- the task ---------- */
+let busy=false,round=0;
+const rest=()=>{goal=POSE.rest;pace=.8;gazeTo=0;};
+async function give(name){
+  busy=true;const mine=++round;$('#tag').style.opacity=0;const btn=$(`[data-food=${name}]`);btn.classList.add('is-out');
+  food={name,x:DISH[0]-4,y:DISH[1]-4,r:0,k:name==='fish'?.62:.42};tone(240,170,.12,.12);
+  goal=POSE.look;pace=.75;gazeTo=0;await wait(.9);if(mine!==round)return;
+  if(name==='grass'){                                     // the wrong food: it looks, it waits, and nothing happens
+    nextBlink=clock+.35;await wait(1);if(mine!==round)return;await say('The heron doesn’t eat <b>grass</b>.');if(mine!==round)return;rest();await wait(.8);if(mine!==round)return;
+    food=null;btn.classList.remove('is-out');busy=false;say('What does the heron eat?');return;}
+  goal=POSE.over;pace=.7;await wait(.95);if(mine!==round)return;
+  goal=POSE.take;pace=1.05;jawTo=.55;await wait(1.05);if(mine!==round)return;
+  jawTo=.2;tone(420,300,.07,.1,'triangle');await wait(.16);if(mine!==round)return;
+  const [bx,by]=onHead(84,247),offX=food.x-bx,offY=food.y-by;food=null;
+  // from here the fish belongs to the beak: the small gap closes while both are moving
+  const held=(p,q,j)=>{if(!carry)return;const [x,y]=onHead(p,q);carry.x=x+offX*(1-j);carry.y=y+offY*(1-j);carry.r=(headTurn()+now.tilt*D-.12)*j;};
+  carry={x:0,y:0,r:0,k:.62};held(84,247,0);
+  goal=POSE.lift;pace=.62;await run(1.25,k=>held(84,247,ease(k*1.5)));if(mine!==round)return;
+  goal=POSE.up;pace=.72;
+  await run(.75,k=>{if(!carry)return;[carry.x,carry.y]=onHead(84,247);carry.r=headTurn()+now.tilt*D-.12;});if(mine!==round)return;
+  jawTo=.62;
+  await run(.95,k=>{if(!carry)return;const j=k*k*(1.6-.6*k);[carry.x,carry.y]=onHead(mix(84,322,j),mix(247,262,j));carry.r=headTurn()+now.tilt*D-.12;carry.k=mix(.62,.4,j);carry.thin=mix(1,.6,j);});if(mine!==round)return;
+  carry=null;jawTo=0;tone(190,120,.16,.13);
+  run(1.35,k=>{gulp=mix(1.02,.02,k);}).then(()=>gulp=-1);await wait(.55);if(mine!==round)return;
+  rest();await wait(.75);fluff=1;if(mine!==round)return;
+  await say('The heron eats <b>fish</b>.');if(mine!==round)return;await say('A fish is an animal.');if(mine!==round)return;
+  btn.classList.remove('is-out');busy=false;}
+function begin(){round++;busy=false;food=carry=null;gulp=-1;jawTo=0;timers=[];tween=[];rest();document.querySelectorAll('.food').forEach(b=>b.classList.remove('is-out','is-picked'));$('#tag').style.opacity=1;say('The heron is hungry. What does it eat?');}
+/* ---------- his hand: the heron watches the food he is holding ---------- */
+let hold=null;
+document.querySelectorAll('.food').forEach(b=>{
+  b.onpointerdown=e=>{if(busy)return;ac??=new (window.AudioContext||webkitAudioContext)();b.setPointerCapture(e.pointerId);const im=b.firstChild,r=im.getBoundingClientRect(),c=im.cloneNode();c.id='held';c.style.width=r.width+'px';document.body.append(c);hold={b,c,r,sx:e.clientX,sy:e.clientY,moved:0};put(e);b.classList.add('is-out');};
+  b.onpointermove=e=>hold&&put(e);
+  b.onpointerup=b.onpointercancel=e=>{if(!hold)return;const h=hold;hold=null;h.c.remove();b.classList.remove('is-out');gazeTo=0;goal=POSE.rest;
+    const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/scale+ox,y=(e.clientY-r.top)/scale+oy;
+    if(h.moved<12||(Math.abs(x-DISH[0])<190&&Math.abs(y-DISH[1])<170))give(b.dataset.food);};
+  b.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!busy){e.preventDefault();give(b.dataset.food);}};
+  function put(e){const h=hold;h.moved=Math.max(h.moved,Math.hypot(e.clientX-h.sx,e.clientY-h.sy));h.c.style.transform=`translate(${h.r.left+e.clientX-h.sx}px,${h.r.top+e.clientY-h.sy}px)`;
+    const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/scale+ox,y=(e.clientY-r.top)/scale+oy;if(x<560&&x>0){goal=POSE.look;pace=.7;gazeTo=clamp((420-y)/300,-1,1)*.8;}else{goal=POSE.rest;gazeTo=0;}}
+});
+$('#again').onclick=begin;$('#sound').onclick=e=>{on=!on;e.target.textContent=on?'Sound on':'Sound off';e.target.setAttribute('aria-pressed',on);if(!on)window.speechSynthesis?.cancel();};
+Promise.all(Object.entries(SRC).map(([n,s])=>{const i=new Image();i.src=s;return i.decode().then(()=>art[n]=i);})).then(()=>{
+  const c=document.createElement('canvas');c.width=art.leg.width;c.height=art.leg.height;const k=c.getContext('2d');k.drawImage(art.leg,0,0);k.globalCompositeOperation='source-atop';k.fillStyle='rgba(50,45,50,.3)';k.fillRect(0,0,c.width,c.height);art.legFar=c;
+  begin();window.READY=1;let last;const loop=t=>{if(window.HOLD)return;const dt=Math.min(.05,(t-(last??t))/1000);last=t;step(dt);paint();requestAnimationFrame(loop);};requestAnimationFrame(loop);});
+</script></body></html>

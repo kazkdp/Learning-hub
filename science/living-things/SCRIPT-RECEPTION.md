@@ -9,6 +9,8 @@ ChatGPT paints, builds, tests and fixes these six lessons. Claude reads its list
 3. **Practice.** Three steps of five short goes. Step 1 is what he just did. In step 2 he has to think. Step 3 uses new plants or animals.
 4. **Another day.** The hub already brings back an old lesson after 1, 3, 7 and 21 days. When it does, it uses only the “Another day” goes.
 
+In the “His go” tables, **Looks** means there is nothing for him to do: it happens by itself while Ollie says the line.
+
 In the practice tables, the words in brackets are for building: the choices, the answer and what happens. Ollie doesn’t say them.
 
 When he gets one right, the thing really happens in the picture. When he gets one wrong, the piece goes back and Ollie gives the clue written here.
@@ -40,16 +42,15 @@ At the end he can say what comes first and what comes next when a seed grows. Th
 
 ### His go
 
+The photos take themselves: when a step is finished, a small photo lands in his album.
+
 | He does | What happens | Ollie says |
 |---|---|---|
 | Drops the seed in the soil | It falls down its hole and the soil closes over it | “A seed can grow into a plant.” |
-| Presses the camera | A small photo lands in his album | “Take a photo.” |
 | Waters it | Water sinks down, and the seed swells and opens | “The seed drinks the water. It opens!” |
-| Watches, then presses the camera | The root pushes down | “The root holds the plant in the ground.” |
+| Watches | The root pushes down | “The root holds the plant in the ground.” |
 | Pulls the Sun across the sky | The stem straightens and two leaves open | “The Sun helps the plant grow.” |
-| Presses the camera | The third photo lands | “Take a photo.” |
 | Pulls the Sun again, for two more days | More leaves, then a bud, then the petals fold out | “The flower opens!” |
-| Presses the camera | The last photo lands | “Take a photo.” |
 | Puts his four photos in order | They become a flip book | “What came first?” |
 | Drags the seed tag along the book to the flower. The paper hand shows him first | His sunflower grows again, as fast or slowly as he likes | “Drag the seed to the flower.” Then “You grew a sunflower!” |
 
@@ -130,7 +131,7 @@ The wheel is a big paper circle with four pictures: seed, little plant, flower, 
 | He does | What happens | Ollie says |
 |---|---|---|
 | Pulls the Sun for two days | The petals drop and the flower head hangs down | “The petals drop.” |
-| Pulls a paper tab on the flower | It opens, and it is full of seeds | “A flower makes new seeds.” |
+| Pulls the Sun once more | The flower head dries and opens as he pulls, and it is full of seeds | “A flower makes new seeds.” |
 | Gives a seed to the bird | The bird cracks it open and eats it | “The bird eats some seeds.” |
 | Plants another seed and waters it | The root goes down and a new shoot comes up | “This seed can grow too.” |
 | Turns the wheel all the way round | Each picture lights up as it reaches the top | “Seed. Little plant. Flower. New seeds.” |
@@ -168,9 +169,9 @@ Each animal answers to one simple hand movement. Too fast or too slow is never w
 
 **How the movements work**
 
-- **Flap** (robin, heron, duck): each stroke down beats the wings and lifts the bird a little. It hovers between strokes and never falls, so a slow child gets there too. One tap is one flap.
-- **Hop** (frog, rabbit): one tap is one hop. The legs fold, push off and land.
-- **Walk** (tortoise, cat): one tap is a few steps, and the legs really step.
+- **Flap** (robin, heron): each stroke down beats the wings and lifts the bird a little. It hovers between strokes and never falls, so a slow child gets there too. One tap is one flap.
+- **Hop** (frog): one tap is one hop. The legs fold, push off and land.
+- **Nobody else travels.** The tortoise, the cat, the duck and the rabbit stay where they are. When he chooses one, it makes one small movement: it lifts its head, its tail or its wing.
 - **Slide** (snail): it follows his finger along the ground at its own slow pace. A tap ahead of it sends it there.
 - The tags say *flap*, *tap* and *slide*.
 - In practice, choosing the animal or the part is what is marked. Moving it afterwards is the reward: it can’t go wrong, and it isn’t marked.
@@ -205,9 +206,9 @@ Each animal answers to one simple hand movement. Too fast or too slow is never w
 | 3 | Find the tortoise’s shell and hang up its word. | “A shell is hard.” |
 | 3 | The tortoise has a shell. Does it have legs too? Find one. | “Look under the shell.” |
 | 3 | Who has wings? (heron, tortoise, cat) | “Wings are for flapping.” |
-| 3 | Who flies over the pond, and who walks round it? (he puts each animal on its way: the heron over, the tortoise and the cat round. Then they all go) | For the heron: “It has wings. It can fly.” For the others: “It has no wings. It walks.” |
+| 3 | Who flies over the pond, and who walks round it? (he puts each animal on its path: the heron in the sky, the tortoise and the cat on the ground. Then the heron beats its wings, and the other two stand on their legs) | For the heron: “It has wings. It can fly.” For the others: “It has no wings. It walks.” |
 
-**Another day:** He meets a duck and a rabbit. He finds the one with wings, hangs up *wing* and *leg* (either animal’s leg is right), then flies the duck and hops the rabbit.
+**Another day:** He meets a duck and a rabbit. He finds the one with wings, hangs up *wing* and *leg* (either animal’s leg is right), and each one makes one small movement.
 
 ### Clues for the words
 
@@ -240,9 +241,9 @@ A sheet of paper hangs across the picture with a soft evening light behind it. E
 |---|---|---|
 | Moves the torch over a new shadow | A tail comes into the light, and it moves | “A tail is at the back of an animal.” |
 | Moves it along | Four legs, then two pointed ears | “It has four legs.” |
-| Chooses who it is, from three pictures (cat, robin, snail) | The paper lifts, and the cat walks out | “It’s a cat!” |
+| Chooses who it is, from three pictures (cat, robin, snail) | The paper lifts, and the cat stands there and moves its tail | “It’s a cat!” |
 | Moves the torch over the next shadow | A beak comes into the light | “A beak is a bird’s mouth.” |
-| Chooses who it is, from three pictures (duck, cat, snail) | The paper lifts, and the duck steps into the pond and swims off | “It’s a duck!” |
+| Chooses who it is, from three pictures (duck, cat, snail) | The paper lifts, and the duck floats there and opens its beak | “It’s a duck!” |
 | Hangs up both words | The beak opens and the tail moves | “Beak. Tail.” |
 
 ### Practice
@@ -283,28 +284,28 @@ Say the clue for the word or part he is holding.
 
 At the end he can say what lives in the garden, what lives at the seashore, and one thing that is the same in both. The new words are *seashore*, *crab* and *seaweed*.
 
-Each place is one wide, roomy picture in four or five paper layers. He slides it sideways to look around, and the near layers move more than the far ones. Only two or three things can be touched at a time.
+The garden and the seashore are side by side all the time, each one a roomy picture in four or five paper layers. Only two or three things can be touched at a time.
 
 **How the places work**
 
-- He slides the picture with his finger, or taps an arrow at its edge. The tag says *slide*. It glides on a little, then settles, and stops softly at each end.
+- There is nothing to slide, open or lift. What he does is take each thing to the place where it lives.
 - What he needs for a question is on the screen when the question starts. He never has to hunt off the edge for an answer.
-- For taking things home, both places are there side by side, each a window with a little of its place in it.
-- Each thing arrives in its own way: the crab walks sideways, the snail slides, the gull flies.
+- Both places are always there, so he can look from one to the other before he chooses.
+- When a thing is home, it settles and makes one small movement: the crab opens a claw, the snail puts out its feelers, the gull lifts its wings.
 
-**Ollie’s part:** “I look around my garden.” “I open the doors. This is the seashore.”
+**Ollie’s part:** “This is my bee. It needs a home.” “It lives in the garden.”
 
 ### His go
 
 | He does | What happens | Ollie says |
 |---|---|---|
-| Slides the garden | He finds a sunflower like the one he grew, the snail and the ladybird | “This is the garden.” |
-| Opens two paper doors | Waves roll in over the sand | “The seashore is where the land meets the sea.” |
-| Lifts the seaweed in the shallow water at the edge of the sand | A crab walks out sideways | “A crab has a hard shell and ten legs. Two are claws.” |
-| Lets the seaweed go | It floats back down in the water | “Seaweed grows in the sea.” |
-| Takes the crab and the snail home | Each one goes to its own place and settles | “The crab lives at the seashore.” “The snail lives in the garden.” |
-| Hangs up the three words | Each thing moves when its word is right | “Seashore. Crab. Seaweed.” |
-| Looks at both places side by side and finds something in both | A robin and a gull both flap | “Both places have birds.” |
+| Looks | The garden lights up, and the leaves move a little | “This is the garden.” |
+| Looks | The seashore lights up, and waves roll in over the sand | “The seashore is where the land meets the sea.” |
+| Takes the crab home | It settles on the wet sand and opens a claw | “The crab lives at the seashore.” “It has a hard shell and ten legs. Two are claws.” |
+| Takes the seaweed home | The water lifts it, and it sways | “Seaweed grows in the sea.” |
+| Takes the snail home | It settles under a leaf and puts out its feelers | “The snail lives in the garden.” |
+| Hangs up the three words | Each thing moves a little when its word is right | “Seashore. Crab. Seaweed.” |
+| Finds something that is in both places | The robin and the gull both lift their wings | “Both places have birds.” |
 
 ### Practice
 
@@ -314,7 +315,7 @@ Each place is one wide, roomy picture in four or five paper layers. He slides it
 | 1 | Take the ladybird home. | “The ladybird lives in the garden.” |
 | 1 | Hang up the words. (*crab*, *seaweed*) | The clue for the word he is holding |
 | 1 | Which one is the seashore? | “Look for the sea.” |
-| 1 | Find the seaweed and lift it. (seaweed, rock. The crab walks out from under it) | “Seaweed is green and soft.” |
+| 1 | Find the seaweed. (seaweed, rock. It sways in the water) | “Seaweed is green and soft.” |
 | 2 | One thing is in the wrong place. Take it home. (the crab is in the garden, with the snail and the ladybird) | “That lives in the garden. Look again.” |
 | 2 | Take four things home. (crab, seaweed, snail, sunflower) | The clue for the thing he is holding |
 | 2 | Find something that is the same in both. (bird, sand, grass) | “Is it in the other place too?” |

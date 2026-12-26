@@ -1,6 +1,6 @@
-# Year 1 script: lessons 1 to 12
+# Year 1 script: lessons 1 to 14
 
-Lessons 1 to 9 are finished and live. **Lessons 10 to 12 are agreed (Kas, 26 Dec 2026) and ready to build.** ChatGPT paints, builds, tests and fixes three lessons as one batch. Claude reads its list and publishes. Everything in “How every lesson runs” and “Who does what” in the Reception script still holds.
+Lessons 1 to 9 are finished and live. **Lessons 10 to 12 are agreed (Kas, 26 Dec 2026) and ready to build.** **Lessons 13 and 14 are written and wait for Kas’s yes.** Don’t build those two before that. ChatGPT paints, builds, tests and fixes three lessons as one batch. Claude reads its list and publishes. Everything in “How every lesson runs” and “Who does what” in the Reception script still holds.
 
 ## What is new in Year 1
 
@@ -15,28 +15,24 @@ In the practice tables, the words in brackets are for building: the choices, the
 
 At the end he can find a daisy, a dandelion and a buttercup, and say what tells him. The new words are *daisy*, *dandelion* and *buttercup*.
 
-He is on a wide, quiet lawn. At the front lies a blanket with a wooden flower press and his flower book. The view only slides between the grass and the blanket. It never jumps to another picture.
+He is on a wide, quiet lawn. The flowers stand in the open, far apart. At the front lies his flower book. Each empty page shows one petal, big and close.
 
-**How the press and the book work**
+**How the book works**
 
-- He brushes the grass aside with his finger, and it bends and springs back. The tag says *brush*.
-- He drags the flower into the press. Then he turns the wooden screw, and the top board comes down exactly as far as he turns it. The tag says *turn*. A tap turns it too.
-- When the board lifts, the flower is flat, like paper. It slides onto its page.
+- He looks at the petal on the page and finds the flower it belongs to. The tag says *drag*.
+- The flower lies down flat on its page, and the petal joins it.
+- In his go, a flower on another page just goes back. Nothing is marked.
 - In step 1 the book lies open. In steps 2 and 3 it is closed, and he can open it whenever he likes. Opening it is never wrong, but that go counts as helped.
 
-**Ollie’s part:** “I find a poppy in the grass.” “I press it flat for my flower book.”
+**Ollie’s part:** “This petal is big and red.” “It is from the poppy!”
 
 ### His go
 
 | He does | What happens | Ollie says |
 |---|---|---|
-| Brushes the grass aside | A daisy stands there, and it nods | “A daisy has white petals and a yellow middle.” |
-| Drags the daisy into the press | It lies down on the paper | “Lay it in the press.” |
-| Turns the screw | The boards close, then lift. The flat daisy slides onto the first page | “Your daisy is in your book.” |
-| Brushes the grass in a new place | A dandelion | “A dandelion has lots of thin yellow petals.” |
-| Presses it, with one turn this time | It slides onto the second page | “Your dandelion is in your book.” |
-| Brushes the grass once more | A buttercup. The light runs over its petals | “A buttercup has five shiny yellow petals.” |
-| Presses it | It slides onto the third page | “Your buttercup is in your book.” |
+| Takes the daisy to the page with the thin white petal | It lies down flat, and the petal joins it | “A daisy has white petals and a yellow middle.” |
+| Takes the dandelion to the page with the thin yellow petal | It lies down flat, and the petal joins the others | “A dandelion has lots of thin yellow petals.” |
+| Takes the buttercup to the page with the round shiny petal | It lies down flat, and light runs over its petals | “A buttercup has five shiny yellow petals.” |
 | Hangs up the three names, in any order | Each flower lifts a little off its page when its name is right | “Daisy. Dandelion. Buttercup.” |
 
 ### Practice
@@ -81,7 +77,7 @@ He is in a small paper flower shop: a counter, three buckets of flowers and one 
 - He lifts a flower out of a bucket, and drops fall from its stem. In the vase it leans, sways and settles beside the others.
 - A bunch is right when every flower on the card is in the vase. A flower too many slides back to its bucket: “The card says two.” or “The card says one.” That is not marked wrong.
 - The card has the words on it, never a picture of the flower.
-- When a bunch is finished, the ribbon ties itself round it. Only in his own go does he pull the ribbon.
+- When a bunch is finished, the ribbon ties itself round it.
 
 **Ollie’s part:** “My card says one tulip.” “I put my tulip in the vase.”
 
@@ -89,13 +85,13 @@ He is in a small paper flower shop: a counter, three buckets of flowers and one 
 
 | He does | What happens | Ollie says |
 |---|---|---|
-| Opens the back door | Rows of flowers sway in a garden, and three full buckets slide in | “People grow these flowers in gardens.” |
+| Looks | The back door is open. Rows of flowers sway in the garden behind three full buckets | “People grow these flowers in gardens.” |
 | Puts a tulip in the vase | It leans and settles | “A tulip’s petals make a cup.” |
 | Puts a daffodil in the vase | Its trumpet turns towards him | “A daffodil has a trumpet in the middle.” |
 | Puts a rose in the vase | Its petals open a little | “A rose has lots of petals and a prickly stem.” |
 | Hangs up the three names on the buckets, in any order | The flowers in that bucket nod | “Tulip. Daffodil. Rose.” |
-| Makes a bunch of his own | Any flowers he likes, up to five. Nothing he picks is wrong | “Now make your own bunch.” |
-| Pulls the ribbon | It ties in a bow as he pulls | “You made a bunch of flowers!” |
+| Makes a bunch of his own | Any flowers he likes, up to five. Nothing he picks is wrong. Ollie says the name of each one as it goes in | “Now make your own bunch.” |
+| Taps the vase when he has finished | The ribbon ties itself in a bow | “You made a bunch of flowers!” |
 
 ### Practice
 
@@ -135,9 +131,9 @@ One big oak fills the picture, with plenty of sky and grass around it. His sunfl
 
 **How hide and seek works**
 
-- The squirrel runs to its place while the leaves shake, then it calls. He doesn’t see where it goes.
+- The leaves shake, and the squirrel calls. He doesn’t see where it is.
 - Each hiding place is a paper flap in the tree. The trunk swings open like a tall door, a branch lifts, the leaves fold back, and the grass by the roots bends down.
-- When he finds the squirrel, it pops up, flicks its tail and runs off to hide again.
+- When he finds the squirrel, it looks out, flicks its tail and goes back in. It always faces the same way, and nobody sees it run. The leaves shake, and it is in a new place.
 - In his go, looking anywhere is fine. In practice the squirrel has said which part it is at, so the part he picks is his answer. An empty place just closes again.
 - In his go, the tip of its tail shows for a moment if he waits. In practice it never shows, because it would give the answer away.
 
@@ -147,7 +143,7 @@ One big oak fills the picture, with plenty of sky and grass around it. His sunfl
 
 | He does | What happens | Ollie says |
 |---|---|---|
-| Opens the trunk | The squirrel looks out, then runs up | “A trunk is a tree’s thick stem.” |
+| Opens the trunk | The squirrel looks out and flicks its tail | “A trunk is a tree’s thick stem.” |
 | Lifts a branch | There it is, lying flat along the branch | “Branches grow out from the trunk.” |
 | Folds back the leaves | It has an acorn | “Leaves grow on the branches.” |
 | Bends down the grass by the roots | It is burying the acorn | “The roots hold the tree in the ground.” |
@@ -192,11 +188,11 @@ At the end he can tell a bird from a fish, and say what shows him. The new words
 
 He is at a deep, quiet pond, seen from the side, with the line of the water across the middle. There is plenty of empty sky above it and plenty of empty water below.
 
-**How the window, the looking glass and the fish work**
+**How the looking glass and the fish work**
 
-- A round paper window hangs on a cord. He pulls it down, and the view sinks with it, exactly as far as he pulls. The tag says *pull*. He can pull it up again as often as he likes.
+- He sees above and below the water at the same time. There is no window to pull.
 - The looking glass is a round paper lens. He drags it over an animal, and inside it he sees the animal’s covering up close. The tag says *look*. Looking is never wrong and never counted as help.
-- He moves his finger from side to side on the fish’s tail. Each swish pushes the fish forward a little, and then it glides. One tap is one swish. The tag says *swish*.
+- He moves his finger from side to side on the fish’s tail. Each swish pushes the fish forward a little, and then it glides. One tap is one swish. The tag says *swish*. It always swims the way it faces, and it stops before the edge.
 
 **Ollie’s part:** “I look closely at my robin.” “I can see its feathers!”
 
@@ -204,12 +200,12 @@ He is at a deep, quiet pond, seen from the side, with the line of the water acro
 
 | He does | What happens | Ollie says |
 |---|---|---|
-| Pulls the window down | A duck floats on top. The water line slides past, and there is a goldfish below | “A duck swims on top. A goldfish swims under the water.” |
+| Looks | A duck floats on top of the water, and a goldfish swims below | “A duck swims on top. A goldfish swims under the water.” |
 | Moves the looking glass over the duck | Its feathers show up close and lift in the wind | “Only birds have feathers.” |
 | Moves the looking glass over the goldfish | Its scales lie in rows, and light runs over them | “Scales cover a fish’s skin.” |
 | Swishes its tail | The fish swims along, and its other fins steer | “A fish uses its fins to swim.” |
 | Hangs up the three words, in any order | The part moves when its word is right | “Feather. Fin. Scales.” |
-| Pulls the window up once more | The duck shakes its feathers, and the fish flicks its fins | “Birds have feathers. Fish have fins and scales.” |
+| Looks | The duck shakes its feathers, and the fish flicks its fins | “Birds have feathers. Fish have fins and scales.” |
 
 ### Practice
 
@@ -264,7 +260,7 @@ The same pond, close to the bank. In front of it lies a long strip of paper, fol
 | Opens the second fold | A tadpole wriggles out of its egg and swishes its tail | “A tadpole grows into a frog.” |
 | Opens the third fold | Two back legs grow out | “First it grows back legs.” |
 | Opens the fourth fold | Two front legs grow out, and the tail gets shorter | “Then it grows front legs.” |
-| Puts a stone at the edge of the water | The little frog climbs onto it, sits, and hops into the grass. Its tail is gone, and the last fold opens | “Now it can live on land.” |
+| Puts a stone at the edge of the water | The little frog climbs onto it and sits in the Sun. Its tail is gone, and the last fold opens | “Now it can live on land.” |
 | Slides his finger along the strip | The frog grows up again under his finger | “An amphibian starts life in water. Later it can live on land.” |
 | Hangs up both words. One thread goes to the tadpole. The other goes to a ribbon under the whole strip, from the water to the land | The tadpole wriggles, or the whole strip lights up | “Tadpole. Amphibian.” |
 
@@ -308,6 +304,7 @@ An old stone wall stretches across the picture, with a big sky above it. A cloud
 
 - He pulls the cloud, and the edge of the shade moves along the wall exactly as far as he pulls. The stones turn from cool blue to warm honey as the light reaches them. The tag says *pull*.
 - The lizard warms up slowly. First it lifts its head, then it stretches, and then it can run. Its legs really step, and its tail follows its body.
+- The lizard always runs the way it faces, out of the picture. It never turns round and never comes back the other way.
 - If he pulls the cloud back, the lizard slows down again. That is never wrong.
 - The looking glass is the same one as in “Above and below”.
 
@@ -319,7 +316,7 @@ An old stone wall stretches across the picture, with a big sky above it. A cloud
 |---|---|---|
 | Taps the lizard in the shade | It moves one foot very slowly, and stops | “The lizard is cold. It moves slowly.” |
 | Pulls the cloud away | Sunlight creeps along the wall until it reaches the lizard | “The Sun warms the lizard.” |
-| Taps the lizard again | It runs along the wall | “Now it is warm and fast.” |
+| Taps the lizard again | It runs along the wall and out of the picture. The next time we see it, it is already lying in the Sun | “Now it is warm and fast.” |
 | Moves the looking glass over the lizard | Dry scales lie in rows, like tiles on a roof | “A reptile has dry, scaly skin.” |
 | Moves the looking glass over a frog by the pond | Its skin is smooth, and a drop of water runs down it | “A frog has smooth, wet skin.” |
 | Hangs up *reptile* and *amphibian* | The lizard runs, or the frog hops | “Reptile. Amphibian.” |
@@ -364,7 +361,8 @@ He is at a wooden table at the edge of a wood. On it are a sheet of white paper 
 
 - A leaf lies hidden under the paper. He rubs the crayon to and fro, and the leaf’s edge and lines appear only where he has rubbed. The tag says *rub*. One tap rubs one strip.
 - He can choose any crayon. The colour never matters.
-- When most of the leaf shows, he lifts the paper by its corner, and the real leaf lies there. The rubbing goes up on the string.
+- He rubs only one leaf, the first. When most of it shows, the rubbing goes up on the string by itself. The other two rubbings already hang there.
+- Then the edge does the teaching: he lays a real leaf on a rubbing, and it fits only if the edge is the same.
 - All the leaves in one go are the same size and the same colour, so only the shape can help him.
 
 **Ollie’s part:** “I rub my crayon over the paper.” “Look, I can see a leaf!” (an apple leaf)
@@ -373,13 +371,11 @@ He is at a wooden table at the edge of a wood. On it are a sheet of white paper 
 
 | He does | What happens | Ollie says |
 |---|---|---|
-| Rubs until the first leaf shows, then lifts the paper | A green oak leaf lies there | “An oak leaf has a wavy edge.” |
-| Drags the leaf to its tree | It sits on its branch again, and an acorn drops into the grass | “Acorns grow on the oak.” |
-| Rubs the next one and lifts the paper | A holly leaf. Light runs over it | “A holly leaf is shiny and prickly.” |
-| Drags the leaf to its tree | Red berries swing beside it | “Red berries grow on the holly.” |
-| Rubs the last one and lifts the paper | A horse chestnut leaf | “A horse chestnut leaf looks like a big hand.” |
-| Drags the leaf to its tree | A green case falls, splits open, and a conker rolls out | “Conkers grow on the horse chestnut.” |
-| Hangs up the three names under his rubbings, in any order | That tree’s leaves shake when its name is right | “Oak. Holly. Horse chestnut.” |
+| Rubs the crayon over the paper until the leaf shows | The edge and the lines of an oak leaf appear, and the rubbing goes up on the string | “An oak leaf has a wavy edge.” |
+| Lays the oak leaf on the rubbing that fits | The edges meet. An oak branch comes down beside it, and an acorn swings on it | “Acorns grow on the oak.” |
+| Lays the holly leaf on the rubbing that fits | The edges meet, and light runs over the leaf. A holly branch comes down with red berries | “A holly leaf is shiny and prickly.” “Red berries grow on the holly.” |
+| Lays the horse chestnut leaf on the rubbing that fits | The edges meet. Its branch comes down, a green case opens, and there is a conker | “A horse chestnut leaf looks like a big hand.” “Conkers grow on the horse chestnut.” |
+| Hangs up the three names under the rubbings, in any order | That branch shakes when its name is right | “Oak. Holly. Horse chestnut.” |
 
 ### Practice
 
@@ -388,9 +384,9 @@ He is at a wooden table at the edge of a wood. On it are a sheet of white paper 
 | 1 | Find the oak leaf. (oak, holly) | “Look for a wavy edge.” |
 | 1 | Find the holly leaf. (holly, horse chestnut) | “Look for prickles.” |
 | 1 | Find the horse chestnut leaf. (horse chestnut, oak) | “Look for a shape like a hand.” |
-| 1 | Rub the paper. Which leaf is it? (he rubs a holly leaf, then chooses: holly, oak) | “Look for prickles.” |
+| 1 | Look at this rubbing. Which leaf is it? (the rubbing is of a holly leaf: holly, oak) | “Look for prickles.” |
 | 1 | Hang up the names. (*oak*, *horse chestnut*) | The clue for the word he is holding |
-| 2 | Rub the paper. Which leaf is it? (he rubs an oak leaf, then chooses: oak, holly, horse chestnut) | “Look for a wavy edge.” |
+| 2 | Look at this rubbing. Which leaf is it? (the rubbing is of an oak leaf: oak, holly, horse chestnut) | “Look for a wavy edge.” |
 | 2 | Only a bit shows. Which leaf is it? (half a rubbing of a horse chestnut leaf: horse chestnut, oak, holly) | “Look for long parts, like fingers.” |
 | 2 | Take each leaf back to its tree. (three leaves, three trees with a big branch at the front) | The clue for the leaf he is holding |
 | 2 | What shows us this is holly? (its prickles, its colour, its stalk) | “An oak leaf has that too.” |
@@ -432,9 +428,9 @@ An oak and a holly stand side by side on a wide green hill, with lots of sky. In
 |---|---|---|
 | Turns the wheel to the falling leaves | The oak’s leaves turn brown and float down | “The oak’s leaves turn brown and fall.” |
 | Turns it to the snow | The oak is bare. The holly has snow on its green leaves | “The holly is still green.” |
-| Taps the holly | The snow slides off, and the leaves shine | “An evergreen tree has green leaves all year.” |
+| Looks | The snow slides off the holly, and the leaves shine | “An evergreen tree has green leaves all year.” |
 | Turns it to the new leaves | Tiny leaves open on the oak | “New leaves grow on the oak.” |
-| Taps the oak | Four small pictures of its year come up beside it | “A deciduous tree drops its leaves in autumn.” |
+| Looks | Four small pictures of its year come up beside it | “A deciduous tree drops its leaves in autumn.” |
 | Turns it back to the snow and hangs up both words | That tree sways when its word is right | “Evergreen. Deciduous.” |
 
 ### Practice
@@ -529,27 +525,29 @@ One long apple branch reaches across the picture, with a big sky behind it. The 
 
 At the end he can find a mammal by its fur, and say that a mammal feeds its babies milk. The new words are *fur* and *mammal*.
 
-He is in a long, warm barn with straw on the floor and soft light from a window. The cat’s basket, the rabbits’ hutch and the cow’s stall stand far apart, with lots of empty wall between them. The view slides from one to the next.
+He is in a long, warm barn with straw on the floor and soft light from a window. The cat, the cow and the duck each have their own place, far apart: a basket, some straw, and a little pond by the open door. The view slides from one to the next.
 
-**How the stroking and the babies work**
+**How the wind and the babies work**
 
-- He strokes the cat, and the fur bends under his finger and lies down again behind it. She lifts her chin and closes her eyes. The tag says *stroke*. One tap makes one stroke.
-- The babies are always behind something he opens: the corner of a blanket, the door of the hutch, the half door of the stall. The tag says *lift* or *open*.
-- The babies lie close against their mother and drink. Their heads move a little, and nothing more is shown. The mother looks round at them.
-- In practice he can stroke or open anything that has a tag. That is never wrong and never counted as help.
+- He pulls a cold wind over the cat, and her fur stands up, thick and fluffy, exactly as far as he pulls. She stays warm. The tag says *pull*.
+- He takes each hungry baby to its mother. The mothers lie or stand still. They lower their heads a little and look at the baby.
+- The kitten and the calf drink. Their heads move a little, and nothing more is shown.
+- The duckling doesn’t drink. It dips its beak in the water beside its mother and eats some weed. That is how he sees what is special about a mammal.
+- Nothing is stroked, lifted or opened, in his go or in practice.
 
-**Ollie’s part:** “I stroke my dog. Her fur is soft.” “Look, her puppies are drinking her milk!”
+**Ollie’s part:** “The wind is cold. My dog’s fur keeps her warm.” “Her puppy is hungry. I take it to her.”
 
 ### His go
 
 | He does | What happens | Ollie says |
 |---|---|---|
-| Strokes the cat | Her fur bends and lies down again. She closes her eyes | “Fur keeps an animal warm.” |
-| Lifts the corner of the blanket | Three kittens lie close to her and drink | “The kittens drink their mother’s milk.” |
-| Opens the hutch | Little rabbits drink in a nest of soft fur | “Baby rabbits drink milk too.” |
-| Opens the half door of the stall | A calf stands by the cow and drinks | “A mammal feeds its babies milk.” |
-| Turns the picture on the wall round | A mother holds her baby in a blanket | “People are mammals too.” |
-| Hangs up both words: *fur* on a close-up of the cat’s coat, *mammal* where the calf drinks | The cat stretches, or the cow swings her tail | “Fur. Mammal.” |
+| Pulls the cold wind over the cat | Straw blows past. Her fur stands up, thick and fluffy, and she closes her eyes | “Fur keeps an animal warm.” |
+| Takes the hungry kitten to its mother | It lies down close to her and drinks | “The kitten drinks its mother’s milk.” |
+| Takes the hungry calf to its mother | It stands by her and drinks | “The calf drinks milk too.” |
+| Takes the hungry duckling to its mother | It dips its beak in the water and eats some weed | “A duckling doesn’t drink milk. It eats weed.” |
+| Finds the two mothers who give milk (cat, cow, duck) | The cat and the cow light up with their babies | “A mammal feeds its babies milk.” |
+| Looks at the picture on the wall | A mother holds her baby in a blanket | “People are mammals too.” |
+| Hangs up both words: *fur* on a close-up of the cat’s coat, *mammal* where the calf drinks | The cat’s fur stands up, or the cow swings her tail | “Fur. Mammal.” |
 
 ### Practice
 
@@ -589,7 +587,7 @@ A tall paper cabinet stands against a quiet wall, with a table in front of it an
 
 **How the drawers and the looking glass work**
 
-- He pulls a drawer by its round handle, and it slides out exactly as far as he pulls. The tag says *pull*.
+- The drawers open and close by themselves. His part is to look closely and choose.
 - He moves the looking glass over a card, and he sees that animal’s fur, feathers, scales or skin, close and big. The tag says *look*. Looking is never wrong and never counted as help.
 - When a card is right, it drops into its drawer and stands up behind the others. The drawer slides shut by itself.
 - In steps 1 and 2 each drawer shows its word and a close-up. In step 3 it shows only its word, and a tap says it.
@@ -606,7 +604,7 @@ A tall paper cabinet stands against a quiet wall, with a table in front of it an
 | Looks at the lizard, then drags its card | The third drawer | “A reptile has dry, scaly skin.” |
 | Looks at the duck, then drags its card | The fourth drawer | “A bird has feathers.” |
 | Looks at the cat, then drags its card | The fifth drawer | “A mammal has fur or hair.” |
-| Pulls the last two drawers open | The duck and the cat stand side by side on the table. Their legs light up | “They both have legs.” |
+| Looks | The last two drawers open. The duck and the cat stand side by side on the table. Their legs light up | “They both have legs.” |
 | Moves the looking glass over both of them | Feathers, then fur | “But feathers and fur are different.” |
 
 ### Practice
@@ -635,29 +633,30 @@ A tall paper cabinet stands against a quiet wall, with a table in front of it an
 
 At the end he can say what an animal eats, and whether that makes it a herbivore or a carnivore. The new words are *herbivore* and *carnivore*.
 
-A wide green meadow slopes down to a stream. In the middle is a big flat stone, and that is where he puts the food. A basket at the front holds it.
+A wide green meadow slopes down to a stream. The rabbit, the cow, the heron and the cat each have their own place in it, far apart, with a flat stone in front of them. The view slides from one to the next. A basket holds the food.
 
 **How dinner works**
 
-- He drags food from the basket onto the stone, and then he waits. The animal walks in from the side on its own legs, sniffs the food, and eats it. The food gets smaller, bite by bite.
-- If the food is wrong, the animal sniffs it, turns its head away and waits. There is no cross and no sad face. The animal is the answer.
+- The animal is already there, and it watches the food in his hand. He puts the food on the stone. The animal lowers its head and eats, and the food gets smaller, bite by bite. Nobody walks in.
+- The heron moves exactly like the one in `example-animal/`.
+- If the food is wrong, the animal looks at it, blinks and stays still. There is no cross and no sad face. The animal is the answer.
 - The fish lie still in a dish. Nothing is chased, caught or hurt.
-- Two animals never fight over the food, and a cat and a rabbit are never on the stone together.
+- Each animal has its own stone, so two animals never share one.
 
-**Ollie’s part:** “I put a leaf down for my tortoise.” “Look, it comes and eats the leaf!”
+**Ollie’s part:** “I put a leaf down for my tortoise.” “Look, it eats the leaf!”
 
 ### His go
 
 | He does | What happens | Ollie says |
 |---|---|---|
-| Puts grass on the stone | A rabbit hops in and nibbles it | “The rabbit eats grass.” |
-| Puts down more grass | A cow walks up on the other side and munches | “The cow eats grass too.” |
-| Taps the rabbit or the cow | Both look up, still chewing | “A herbivore eats plants.” |
-| Puts the dish of fish on the stone | The rabbit and the cow have gone. A heron steps out of the stream and takes a fish | “The heron eats fish. A fish is an animal.” |
-| Offers a carrot to the cat | The cat sniffs it and turns away | “The cat doesn’t want a carrot.” |
-| Gives the cat a fish | The cat eats it and licks its paw | “The cat eats fish.” |
-| Taps the cat or the heron | Both look up | “A carnivore eats other animals.” |
-| Hangs up both words, on the rabbit and the heron, each on its own side of the stream | The rabbit nibbles, or the heron takes a fish | “Herbivore. Carnivore.” |
+| Gives the rabbit some grass | It lowers its head and nibbles | “The rabbit eats grass.” |
+| Gives the cow some grass | She lowers her head and munches | “The cow eats grass too.” |
+| Looks | The rabbit and the cow light up, still chewing | “A herbivore eats plants.” |
+| Gives the heron a fish | It stretches its neck down, takes the fish and swallows it | “The heron eats fish. A fish is an animal.” |
+| Offers the cat a carrot | She looks at it, blinks and stays still | “The cat doesn’t want a carrot.” |
+| Gives the cat a fish | She lowers her head and eats it | “The cat eats fish.” |
+| Looks | The heron and the cat light up | “A carnivore eats other animals.” |
+| Hangs up both words, on the rabbit and the heron | The rabbit nibbles, or the heron lifts its head | “Herbivore. Carnivore.” |
 
 ### Practice
 
@@ -665,16 +664,16 @@ A wide green meadow slopes down to a stream. In the middle is a big flat stone, 
 |---|---|---|
 | 1 | The rabbit is hungry. What does it eat? (grass, fish) | “A rabbit eats plants.” |
 | 1 | The heron is hungry. What does it eat? (fish, grass) | “A heron eats other animals.” |
-| 1 | Here is some grass. Who comes to eat it? (cow, heron) | “The heron eats fish.” |
+| 1 | Here is some grass. Who eats it? (cow, heron) | “The heron eats fish.” |
 | 1 | Which one is a carnivore? (a cat with a dish of fish, a cow with grass) | “A carnivore eats other animals.” |
 | 1 | Hang up the words. (*herbivore* on the cow with grass, *carnivore* on the heron with fish) | The clue for the word he is holding |
-| 2 | Here is some fish. Who comes to eat it? (heron, rabbit, cow) | “That one eats plants.” |
+| 2 | Here is some fish. Who eats it? (heron, rabbit, cow) | “That one eats plants.” |
 | 2 | The tortoise is eating leaves. Which word is right? (*herbivore*, *carnivore*) | “Leaves are part of a plant.” |
 | 2 | Give each animal its dinner. (two carrots and two fish, for a cow, a rabbit, a cat and a heron, each at its own dish) | For the cow or the rabbit: “It eats plants.” For the cat or the heron: “It eats other animals.” |
 | 2 | Which dinner is for a carnivore? (a fish, a carrot, a lettuce) | “A carnivore eats other animals.” |
 | 2 | One animal has the wrong dinner. Find it. (a heron with grass, a cow with grass, a cat with fish) | “Look at the grass. Who doesn’t eat it?” |
 | 3 | The penguin eats fish. Which word is right? (*carnivore*, *herbivore*) | “A fish is an animal.” |
-| 3 | Read the word. Which food is it? (the word is *fish*: fish, grass, carrot. Then the heron comes and eats it) | “It says fish.” |
+| 3 | Read the word. Which food is it? (the word is *fish*: fish, grass, carrot. Then the heron eats it) | “It says fish.” |
 | 3 | Find both herbivores. (a horse with hay, a caterpillar on a leaf, a frog with a worm, a penguin with a fish. Each on its own card) | “Look at what it is eating.” |
 | 3 | Put each animal on its card. (rabbit, tortoise, cat and heron, with no food. Two cards, each with its word) | For the rabbit or the tortoise: “It eats plants.” For the cat or the heron: “It eats other animals.” |
 | 3 | Hang up all three words. (*herbivore* on the horse with hay, *carnivore* on the cat with fish, *fin* on a fish in the stream) | The clue for the word he is holding |
@@ -688,6 +687,117 @@ A wide green meadow slopes down to a stream. In the middle is a big flat stone, 
 | *herbivore* | “A herbivore eats plants.” |
 | *carnivore* | “A carnivore eats other animals.” |
 | *fin* | “A fish uses its fins to swim.” |
+
+## Lesson 13: Make a picnic
+
+At the end he can say which part of a plant a food is: a root, a leaf, a seed or a fruit. There are no new words. He uses the four he has in a new place.
+
+He is in a small vegetable garden. A soil bed runs across the front, cut open so he can see a little way down. Far apart in it stand a row of carrots, a lettuce, a pea plant on a stick and a tomato plant. The view slides from one to the next. Beside the bed lies a picnic cloth with four cards.
+
+**How the garden and the cards work**
+
+- He pulls a carrot up by its leaves. The soil bulges and cracks, and the carrot comes up exactly as far as he pulls. Crumbs fall off it. The tag says *pull*.
+- A lettuce leaf bends back and comes off the lettuce. The tag says *pick*.
+- He slides his finger along the pea pod, and it opens like a paper card. The peas roll out one after another. The tag says *open*.
+- A tomato comes off its stalk, and the stalk springs up. It opens in two halves with the seeds inside, as in “From flower to fruit”. Nobody uses a knife.
+- Each card shows one small plant with only that part in colour, and the word under it. In step 3 it shows only the word, and a tap says it.
+- In practice he can open anything that has a tab. Opening is never wrong and never counted as help.
+
+**Ollie’s part:** “I pull my radish out of the soil.” “It is a root, so it goes here.”
+
+### His go
+
+| He does | What happens | Ollie says |
+|---|---|---|
+| Pulls the carrot up | The soil cracks, and the long orange root comes out | “The carrot is a root.” |
+| Puts it on the *root* card | The root on the card lights up | “It grew under the ground.” |
+| Picks a lettuce leaf and puts it on its card | The leaf on the card lights up | “Lettuce leaves are leaves we eat.” |
+| Opens the pea pod | Five round peas roll out, one after another | “Peas are seeds. They grow in a pod.” |
+| Puts the peas on their card | The seed on the card lights up | “A pea can grow into a new plant.” |
+| Picks the tomato and opens it | Two halves, full of little seeds | “A tomato is a fruit. It has seeds inside.” |
+| Puts the tomato on its card | All four cards light up, one after another | “We eat different parts of plants.” |
+
+### Practice
+
+| Step | He is asked | Clue if it goes wrong |
+|---|---|---|
+| 1 | Which one is a root? (carrot, lettuce leaf) | “A root grows under the ground.” |
+| 1 | Where do the peas go? (*seed*, *leaf*) | “A pea can grow into a new plant.” |
+| 1 | Which one is a leaf? (lettuce leaf, tomato) | “Look for something thin and flat.” |
+| 1 | Where does the tomato go? (*fruit*, *root*. The tomato has a tab) | “Open it. It has seeds inside.” |
+| 1 | Find some seeds in the garden. (pea pod, lettuce. The pod has a tab, and the peas roll out) | “Seeds can grow inside a pod.” |
+| 2 | Where does the carrot go? (*root*, *leaf*, *seed*) | “It grew under the ground.” |
+| 2 | Which one is a seed? (a pea, a lettuce leaf, a carrot) | “A seed can grow into a new plant.” |
+| 2 | Put the picnic on its cards. (carrot, lettuce leaf, peas and tomato, on *root*, *leaf*, *seed* and *fruit*) | For the carrot: “It grew under the ground.” For the leaf: “It is thin and flat.” For the peas: “They can grow into new plants.” For the tomato: “It has seeds inside.” |
+| 2 | One is on the wrong card. Find it. (the *root* card: a carrot, a radish, a tomato) | “That one grew under the ground.” |
+| 2 | How can you tell the tomato is a fruit? (it has seeds inside, it is red, it is round. Three small pictures, and Ollie says each one) | “A radish is red and round too.” |
+| 3 | Which one is a root? (parsnip, pepper, cabbage leaf) | “A root grows under the ground.” |
+| 3 | Where do these go? (three striped sunflower seeds: *seed*, *leaf*, *root*) | “They can grow into sunflowers.” |
+| 3 | Which one is a fruit? (pepper, parsnip, cabbage leaf. The pepper and the parsnip have a tab) | “Open it and look for seeds.” |
+| 3 | Which two are the same part of a plant? (pea, sunflower seed, parsnip, cabbage leaf) | “Look for two that can grow into plants.” |
+| 3 | Put the picnic on its cards. (parsnip, cabbage leaf, sunflower seeds and pepper. The cards show only their words) | For the parsnip: “It grew under the ground.” For the leaf: “It is thin and flat.” For the seeds: “They can grow into sunflowers.” For the pepper: “It has seeds inside.” |
+
+**Another day:** “Which one is a root?” (beetroot, cucumber, spinach leaf. Clue: “A root grows under the ground.”) “Where do the beans go?” (broad beans out of their pod: *seed*, *leaf*, *root*. Clue: “They can grow into new plants.”) “Which one is a fruit?” (cucumber, beetroot, spinach leaf. The cucumber and the beetroot have a tab. Clue: “Open it and look for seeds.”)
+
+## Lesson 14: Who ate it?
+
+At the end he can say that some animals eat both plants and animals, and work out who came to dinner. The new word is *omnivore*.
+
+He is in a quiet garden. Two dishes stand on the grass, with a hedge far behind them. A small camera sits on a post.
+
+**How the camera works**
+
+- He puts food in the dishes, then pulls the Sun across the sky. The tag says *pull*. The camera clicks twice while the shade of a leaf passes over the dishes. Then both are empty, and nobody is there.
+- He says who he thinks came, by choosing a picture. Then two photos slide out of the camera by themselves and show who ate what. That is how he finds out if he was right.
+- The photos are still pictures. No animal walks, runs or flies in this lesson.
+- The worms and the beetles lie still in their dish. Nothing is chased, caught or hurt.
+- The robin comes in the day and the badger comes at night, when he pulls the Moon across.
+- In practice each animal has two small photos beside it that show what it eats, unless the go says “no photos”.
+
+**Ollie’s part:** “I put out berries and worms.” “Click! Look, a blackbird ate both!”
+
+### His go
+
+| He does | What happens | Ollie says |
+|---|---|---|
+| Puts the berries in one dish and the worms in the other | Each dish rocks a little and settles | “Berries are from a plant. Worms are animals.” |
+| Pulls the Sun across the sky | Two clicks. Both dishes are empty | “Both are empty! Who ate it?” |
+| Chooses who he thinks came (robin, rabbit) | His picture waits beside the camera | “Let’s look at the photos.” |
+| Looks | Two photos slide out: a robin with a berry, and the same robin with a worm | “The robin ate the berries and the worms.” |
+| Looks | The robin and both foods light up | “An omnivore eats plants and animals.” |
+| Fills the dishes again and pulls the Moon across | Two clicks. Both dishes are empty again | “Now it is night. Who came?” |
+| Chooses who he thinks came (badger, heron) | Two photos slide out: a badger with the berries, then with the worms | “The badger ate both. It is an omnivore too.” |
+| Hangs up two words: *omnivore* on the badger’s photos, *herbivore* on a photo of a rabbit with grass | The photo lifts a little when its word is right | “Omnivore. Herbivore.” |
+
+### Practice
+
+| Step | He is asked | Clue if it goes wrong |
+|---|---|---|
+| 1 | Who eats both plants and animals? (a robin with berries and a worm, a rabbit with grass and a leaf) | “Grass and leaves are both plants.” |
+| 1 | The badger is an omnivore. It ate the berries. What else does it eat? (worms, a stone) | “An omnivore eats animals too.” |
+| 1 | The robin eats berries and worms. Which word is right? (*omnivore*, *herbivore*) | “A worm is an animal.” |
+| 1 | Which one is an omnivore? (a badger with berries and worms, a heron with two fish) | “Look for a plant and an animal.” |
+| 1 | Hang up the words. (*omnivore* on the robin with berries and a worm, *herbivore* on the cow with grass) | The clue for the word he is holding |
+| 2 | The berries and the worms are gone. Who came? (robin, rabbit, heron. No photos) | For the rabbit: “A rabbit doesn’t eat worms.” For the heron: “A heron doesn’t eat berries.” |
+| 2 | Only the leaves are gone. The worms are still there. Who came? (rabbit, heron, frog. No photos) | “Look for the one that eats plants.” |
+| 2 | Which two photos show that the robin is an omnivore? (with a berry, with a worm, sitting on a post) | “Look at what it is eating.” |
+| 2 | Put each animal on its card. (rabbit, heron, robin and badger, on *herbivore*, *carnivore* and *omnivore*) | For the rabbit: “It eats only plants.” For the heron: “It eats only animals.” For the robin or the badger: “It eats plants and animals.” |
+| 2 | One is on the wrong card. Find it. (the *omnivore* card: a robin, a badger, a cow with grass) | “Look for the one that eats only plants.” |
+| 3 | The duck eats weed and snails. Which word is right? (*omnivore*, *herbivore*, *carnivore*) | “Weed is a plant. A snail is an animal.” |
+| 3 | Read the word. Which one is it? (the word is *omnivore*: a mouse with seeds and a beetle, a horse with hay, a penguin with a fish) | “It says omnivore.” |
+| 3 | The seeds and the beetles are gone. Who came? (mouse, cow, heron. No photos) | For the cow: “A cow doesn’t eat beetles.” For the heron: “A heron doesn’t eat seeds.” |
+| 3 | Find both omnivores. (a duck with weed and a snail, a mouse with seeds and a beetle, a sheep with grass, a seal with a fish) | “Look for a plant and an animal.” |
+| 3 | Hang up all three words. (*omnivore* on the duck with weed and a snail, *herbivore* on the horse with hay, *carnivore* on the penguin with a fish) | The clue for the word he is holding |
+
+**Another day:** “The hen eats seeds and worms. Which word is right?” (*omnivore*, *herbivore*, *carnivore*. Clue: “A worm is an animal.”) Then a table with a tomato and a cooked fish on two plates. “People can eat plants and animals. Which word is right?” (*omnivore*, *herbivore*, *carnivore*. Clue: “Look for the word that means both.”) Ollie says: “Some people don’t eat animals.” Then he hangs up *omnivore* on the hen and *herbivore* on a rabbit with grass.
+
+### Clues for the words
+
+| Word | Clue |
+|---|---|
+| *omnivore* | “An omnivore eats plants and animals.” |
+| *herbivore* | “A herbivore eats only plants.” |
+| *carnivore* | “A carnivore eats only animals.” |
 
 ## Pictures for lessons 1 to 3
 
@@ -715,7 +825,7 @@ ChatGPT puts these in `ch-plants.js` and `kit/curriculum.js`. The stage ids stay
 | | `wild-flowers` | `garden-flowers` | `plant-tree` |
 |---|---|---|---|
 | name | My flower book | A bunch of flowers | Hide and seek in a tree |
-| line | Press wild flowers for your own book. | Make a bunch in the flower shop. | Find the squirrel in the tree. |
+| line | Find wild flowers for your own book. | Make a bunch in the flower shop. | Find the squirrel in the tree. |
 | skill | Naming wild flowers | Garden flowers | Parts of a tree |
 | step 1 note | Find a daisy, a dandelion and a buttercup | Find a tulip, a daffodil and a rose | Find the trunk, a branch, the leaves and the roots |
 | step 2 note | Tell them apart by their petals | Make a bunch, and tell flowers of one colour apart | Say how a trunk is different from a thin stem, and build a tree |
@@ -788,7 +898,7 @@ ChatGPT puts these in `ch-plants.js` and `kit/curriculum.js`. The stage ids stay
 | | `tree-names` | `tree-year` | `roots-stems` |
 |---|---|---|---|
 | name | Leaf rubbing | Who keeps their leaves? | From flower to fruit |
-| line | Rub the crayon and find the leaf. | Turn the year for two trees. | Watch a flower turn into an apple. |
+| line | Find the leaf that fits. | Turn the year for two trees. | Watch a flower turn into an apple. |
 | skill | Naming trees | Deciduous and evergreen trees | Flowers, fruit and seeds |
 | step 1 note | Find an oak, a holly and a horse chestnut leaf | See which tree is green in winter | Find a petal, a fruit and its seeds |
 | step 2 note | Tell a leaf from its rubbing | Follow both trees through the year | Put a flower and its fruit in order |
@@ -826,7 +936,7 @@ ChatGPT puts these in `ch-animals.js` and `kit/curriculum.js`. The stage ids and
 | | `mammals` | `animal-parts` | `two-diets` |
 |---|---|---|---|
 | name | Fur and milk | Five drawers | Dinner time |
-| line | Stroke the cat and find her kittens. | Look closely and find the right drawer. | Put the food down and see who comes. |
+| line | Help the hungry babies find their mothers. | Look closely and find the right drawer. | Give each animal its dinner. |
 | skill | Mammals | Sorting animals into groups | Herbivores and carnivores |
 | step 1 note | Find fur, and see babies drink milk | Choose between two groups | See who eats plants and who eats animals |
 | step 2 note | Tell a mammal from a frog and a bird | Choose between three groups, and compare two animals | Give each animal its dinner |
@@ -842,3 +952,47 @@ ChatGPT puts these in `ch-animals.js` and `kit/curriculum.js`. The stage ids and
 - Cats sometimes chew grass, so the cat is only ever offered a carrot, never grass, as the wrong food.
 - The hen, the duck, the mouse, the robin, the dog, the squirrel and the badger eat both, so they are never in “Dinner time”.
 - No one is shown eating a rabbit, a mouse or any animal that he has met with its babies.
+
+## Pictures for lessons 13 and 14
+
+**Use these.** In `art/plants/`: carrot, lettuce, peaPod, pea, peas, tomato, tomatoInside, tomatoPlant, beans, hay, barnMouse, hen, groundBeetle. In `art/reception/`: worm, weed, sunflowerSeed, stone, badger. In `art/scene/`: berries, penguin, moon, sun, tabletop. In `scene/animals.js`: robin, rabbit, heron, frog, duck, snail, and from lessons 10 to 12 the cow, the horse, the sheep and the seal. The photos, the cream cards, the opening tomato and the soil are already in the lessons. badger shows what the badger in the photos must look like.
+
+| Paint | What it needs |
+|---|---|
+| Vegetable garden | A soil bed cut open at the front, a low fence and sky behind it, in layers with lots of empty space |
+| Plants to pick from | A row of carrot tops, a lettuce with one leaf that comes off, a pea plant on a stick, a tomato plant with one tomato that comes off |
+| Pea pod, in parts | Two halves that open like a card, with five peas, each alone |
+| Radish | Whole, with its leaves. Red and round |
+| Parsnip, beetroot | Whole, with their leaves, and each one open. No seeds inside |
+| Pepper, cucumber | Whole and open, with their seeds |
+| Leaves | One cabbage leaf, one spinach leaf |
+| Broad beans | Three, out of their pod |
+| Picnic | A cloth, and one small plant that shows root, leaf, seed and fruit, so each card can colour one part |
+| Garden | A garden with a hedge in layers, by day and by night |
+| Camera and dishes | A small camera on a post with a slot for photos. Two dishes. Berries, worms, seeds and beetles to lie in them |
+| Photos | The robin with a berry, the robin with a worm, the badger with berries, the badger with worms, a blackbird with both foods |
+| Two plates | A tomato on one, a cooked fish on the other |
+
+## Names for lessons 13 and 14
+
+ChatGPT puts these in `ch-plants.js`, `ch-animals.js` and `kit/curriculum.js`. The stage ids and their order stay. Then run `node tools/bump-versions.mjs kit/curriculum.js`.
+
+| | `food-parts` (plants) | `mixed-diet` (animals) |
+|---|---|---|
+| name | Make a picnic | Who ate it? |
+| line | Pull, pick and open food for a picnic. | Put out food and see who came. |
+| skill | Parts of plants we eat | Omnivores |
+| step 1 note | Choose between two parts of a plant | Find an animal that eats plants and animals |
+| step 2 note | Put a picnic on its four cards | Work out who came to eat |
+| step 3 note | Do the same with new foods | Tell omnivores, herbivores and carnivores apart |
+| homeTip | Look at a vegetable together. Ask which part of the plant it is. | Put out food for the birds. Watch who comes. |
+
+## For building lessons 13 and 14
+
+- A pea pod is a fruit too, so no question asks where the pod goes. Only the peas go on a card.
+- No potato, onion or broccoli. No sweetcorn either: each yellow piece is a seed and a fruit in one. Broad beans take its place.
+- Never call a food good or bad, never ask what he eats, and never show a person eating.
+- The berries in the dish are for the animals. Ollie never offers them to him.
+- A robin is awake in the day and a badger at night, so they never come at the same time.
+- The cat is not in lesson 14, because cats sometimes chew grass.
+- “Living or not living” (`living-or-not`) comes out when lesson 13 goes live. Claude does that, not ChatGPT.

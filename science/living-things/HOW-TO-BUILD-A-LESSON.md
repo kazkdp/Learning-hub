@@ -31,6 +31,32 @@ Never:
 - put an animal where it couldn’t be: a tortoise on the side of a wall, a robin under water. If animals from different places are side by side, each one is on its own cream paper card
 - fill a picture up. Most of it is empty paper. If something needs more room, it gets its own place
 
+## 1b. Animals, and what his hand does (Kas, 26 Dec 2026)
+
+`example-animal/` is the bar: a heron that eats a fish. Open `example-animal/index.html`, feed it, then read `page.html`.
+
+**His hand**
+
+- What his hand does must be the thing he is learning. If we could take the movement away and he would learn just as much, it goes.
+- Nothing is brushed, lifted, opened or pulled only to show what is behind it. It is simply there, or it opens by itself.
+- Good: he brings the Sun and the lizard warms up. He gives the heron a fish and it eats.
+
+**Animals**
+
+1. **An animal never turns round.** It faces one way for the whole scene. No mirroring while it is on the screen. If it must leave, it goes the way it faces.
+2. **Never cut or fold a finished painting.** Paint the head, neck, body, tail and leg alone, with every joint hidden under the next part.
+3. **A neck or a tail is one straight painted strip laid along a curve** (`neckLine()` and the slices in `heron()`). Its length never changes.
+4. **Poses, not steps.** A few poses, each a short list of angles (`POSE`). Every part follows on its own spring (`SPEED`, `follow()`): the shoulder leads, the head arrives last.
+5. **Feet stay where they are.** The body leans, and the legs don't stretch or slant.
+6. **Small and alive:** breathing, a blink now and then, eyes that follow his hand. One small movement at a time.
+7. **If it can't look good, it stays still.** A beautiful still animal is better than a bad moving one.
+
+**Few new animals**
+
+- Only these make a big movement: the robin flies, the frog hops, the snail slides, the lizard runs, the goldfish swims, the heron eats. No others without asking Kas.
+- Every other animal we have stays in use for dragging, sorting and homes. It keeps still, or breathes, blinks, nods its head or moves its tail a little.
+- Paint a new animal only when the script's list names it.
+
 ## 2. The code
 
 Take the example apart into parts that every lesson can use, in `scene/`. Don't copy `game.js` into each lesson.
