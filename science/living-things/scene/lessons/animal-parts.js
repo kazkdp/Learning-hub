@@ -14,7 +14,7 @@ LivingScene.lessons['animal-parts']=(()=>{
   const paper={};
   LivingScene.paper.study={files:{...files,...Y.files('squirrel')},prepare(box){
     A.bind(box.art);L.prepare(box);
-    for(const n of ['drawerSide','robin-body','duck-leg','rabbit-body','tortoise-shell'])paper[n]=box.art[n];
+    for(const n of ['drawerSide','robin-body','rabbit-body'])paper[n]=box.art[n];
   }};
   const lessons=members.map(m=>m[0]);
   const facts=['A *fish* has scales and fins.','An *amphibian* has smooth, wet skin.',
@@ -31,7 +31,7 @@ LivingScene.lessons['animal-parts']=(()=>{
     const {x,y,n,b}=a;
     g.save();g.translate(x,y);g.rotate(a.tilt||0);g.scale(b/200,b/200);
     F.cards(g,[['',0,0,200,155]]);
-    if(n==='patch')F.close(g,d,'wetSkin',0,0,61,t);
+    if(a.patch)F.close(g,d,'wetSkin',0,0,61,t);
     else creature(g,d,n,0,0,n==='robin'?.76:.85,t);
     if(a.light){
       const glow=g.createRadialGradient(0,45,1,0,45,53);
@@ -70,6 +70,11 @@ LivingScene.lessons['animal-parts']=(()=>{
       g.restore();
     }
     if(s.flying?.index===i)card(g,d,s.flying,t);
+    if(k){
+      g.save();g.beginPath();g.rect(x-109,y-24-depth*k,218,depth*k);g.clip();
+      F.cards(g,[['',x-48,y-24,64,43],['',x-12,y-19,64,43]]);
+      g.restore();
+    }
     d('drawer',x,y,224,{sy:1.01});
     if(!s.active.includes(name))return;
     if(!s.words)F.close(g,d,samples[i],x-85,y,18,t);
@@ -91,7 +96,11 @@ LivingScene.lessons['animal-parts']=(()=>{
     for(const a of s.cards)if(a!==s.picked)card(g,d,a,t);
     if(s.picked)card(g,d,s.picked,t);
     s.overlay?.(g,d,t);
-    L.paint(g,d,s.lens,t);
+    if(s.lens){
+      const l=s.lens;
+      g.save();g.translate(l.x,l.y);g.scale(s.zoom||1,s.zoom||1);
+      L.paint(g,d,{...l,x:0,y:0},t);g.restore();
+    }
   }
   const tile=(n,x=-160,y=91,b=184)=>({n,x,y,b});
   function scene(active=groups,cards=[]){
@@ -108,8 +117,11 @@ LivingScene.lessons['animal-parts']=(()=>{
   }
   const target=a=>[skin(a.n),a.x,a.y,a.b*.49,a.b*.39];
   function glass(api,cards,goal,home=[-204,-100]){
-    const targets=cards.map(target);
-    return L.mount(api,targets,targets[goal],null,{home,offset:[107*api.w.cam.s,-13],park:goal==null});
+    const targets=cards.map(target),many=cards.length>2;
+    const scale=api.w.S.zoom=many?.64:1;
+    const offset=many?[0,-77*api.w.cam.s]:[103*api.w.cam.s,0];
+    if(many&&home[1]<-80){home=[-207,-107];offset[0]=127*api.w.cam.s;offset[1]=-3;}
+    return L.mount(api,targets,targets[goal],null,{home,offset,scale,park:goal==null});
   }
   async function look(api,cards,index,line){
     api.c.write('*look*');
@@ -124,13 +136,14 @@ LivingScene.lessons['animal-parts']=(()=>{
   }
   async function file(api,a,i){
     const {w}=api,s=w.S;
+    for(const j of s.drawers.keys())if(j!==i&&s.drawers[j])await slide(w,j,0);
     if(s.drawers[i]<1)await slide(w,i,1);
     const {x,y}=front(s,i),u=x+52-s.stacks[i].length*53;
-    const from={...a},top=y-99;
+    const from={...a},top=y-77;
     s.picked=a;
     await w.tween(.76,k=>{
-      a.x=w.mix(from.x,u,k);a.y=w.mix(from.y,top,k)-40*Math.sin(k*Math.PI);
-      a.b=w.mix(from.b,66,k);a.tilt=-.16*Math.sin(k*Math.PI);
+      a.x=w.mix(from.x,u,k);a.y=w.mix(from.y,top,k)-16*Math.sin(k*Math.PI);
+      a.b=w.mix(from.b,66,w.part(k,0,.76));a.tilt=-.16*Math.sin(k*Math.PI);
     });
     s.cards.splice(s.cards.indexOf(a),1);s.picked=null;
     s.flying=a;a.index=i;
@@ -183,8 +196,12 @@ LivingScene.lessons['animal-parts']=(()=>{
       });
     };
     w.frame.layout=layout;layout();
+    let guide,tap;
+    if(s.words){
+      tap=F.cue(api,'tap');tap.style.left='29%';tap.style.top='35%';
+    }
     const destination=el=>indices[spots.indexOf(el)];
-    await Y.carry(api,items,spots,{
+    const complete=Y.carry(api,items,spots,{
       line:q.ask,result,select:t=>s.picked=t.a,
       move(t,p){Object.assign(t.a,p);},
       async home(t){
@@ -194,10 +211,12 @@ LivingScene.lessons['animal-parts']=(()=>{
       },
       fit:(t,el)=>group(t.name)===el.dataset.part,
       async land(t,el){
-        t.el.disabled=true;ui.remove(t.el);await file(api,t.a,destination(el));
+        lens?.forget(s.cards.indexOf(t.a));t.el.disabled=true;ui.remove(t.el);await file(api,t.a,destination(el));
       },
       done:()=>!s.cards.length||q.one
     });
+    if(inspect&&!q.one)guide=handles(api,ui,s,indices,spots);
+    await complete;guide?.remove();tap?.remove();
     lens?.clear();cue.remove();ui.clear();w.frame.layout=null;
   }
   async function turn(api){
@@ -226,5 +245,135 @@ LivingScene.lessons['animal-parts']=(()=>{
     await look(api,s.cards,0);await look(api,s.cards,1,'But *feathers* and *fur* are different.');
   }
   const {rows:questions,go}=Y.questions('study','drawer');
+  const soft='It has soft fur.',wet='Its skin is smooth and wet.',dry='Its skin is dry and scaly.';
+  const fins='It has scales and fins.',feather='It has feathers.',both='Look for it on both of them.';
+  function layout(names){
+    return names.map((n,i)=>{
+      if(names.length===1)return tile(n);
+      if(names.length===2)return tile(n,i?-80:-233,89,137);
+      if(names.length===3)return tile(n,i===2?-154:i?-78:-232,i===2?145:27,130);
+      return tile(n,i===4?-157:i%2?-79:-229,2+Math.floor(i/2)*81,94);
+    });
+  }
+  async function sort(api,q,result){
+    const names=q.animal?[q.animal]:q.order,indices=q.groups.map(n=>groups.indexOf(n));
+    const s=start(api,q.groups,layout(names));s.words=q.step===3;
+    if(q.id==="drawer-skin")s.cards[0].patch=true;
+    if(q.one)s.drawers[indices[0]]=1;
+    const scoring=q.animal?{...result,
+      allow:(t,el)=>result.allow({name:el.dataset.part}),
+      wrong:(t,el)=>result.wrong({name:el.dataset.part},el)}:result;
+    await carry(api,q,scoring,indices,true);
+  }
+  function handles(api,ui,s,indices,spots){
+    const {w,c}=api;
+    let held,moving;
+    const guide=F.cue(api,'pull');guide.style.left="29%";
+    function set(i,k){
+      for(const j of indices)s.drawers[j]=i===j?w.clamp(k):0;
+    }
+    for(const [j,i] of indices.entries()){
+      const handle=ui.mark('pull '+groups[i],()=>knob(w,s,i),'walker');
+      handle.dataset.pull=groups[i];
+      const drop=spots[j].onclick;
+      spots[j].onclick=()=>{
+        if(s.picked)drop();
+        else c.say(groups[i]);
+      };
+      async function toggle(){
+        if(moving||s.flying)return;
+        moving=true;
+        const from=s.drawers[i],end=from>.9?0:1;
+        await w.tween(.65,k=>set(i,w.mix(from,end,k)));moving=false;
+      }
+      handle.onpointerdown=e=>{
+        if(held||moving||s.flying)return;
+        c.stir();handle.setPointerCapture(e.pointerId);
+        held={id:e.pointerId,x:e.clientX,k:s.drawers[i]};
+      };
+      handle.onpointermove=e=>{
+        if(held?.id!==e.pointerId)return;
+        const dx=e.clientX-held.x;c.stir();
+        if(Math.abs(dx)>3)held.drag=true;
+        if(held.drag)set(i,held.k-dx/(travel*w.cam.s));
+      };
+      handle.onpointerup=e=>{
+        if(held?.id!==e.pointerId)return;
+        if(!held.drag)toggle();held=null;
+      };
+      handle.onpointercancel=()=>held=null;
+      handle.onclick=e=>{if(!e.detail)toggle();};
+    }
+    return guide;
+  }
+  const where=(step,id,n,ask,tip,options,day=false)=>go(step,id,sort,ask,tip,options,{animal:n,groups:options,day});
+  where(1,'rabbit','rabbit','Where does the *rabbit* go?',soft,['mammal','bird']);
+  // In the odd-one-out questions the lip belongs in front of the prints.
+  async function compare(api,q,result){
+    const {w}=api,odd=q.drawer,pair=q.pair;
+    const cards=pair?pair.map((n,i)=>tile(n,i?174:-27,46,185)):
+      q.order.map((n,i)=>odd?tile(n,(i-1)*185,44,165):tile(n,(i%2?197:3),i<2?-48:111,173));
+    const s=start(api,[],cards);s.table=true;
+    if(odd){
+      s.back=(g,d)=>d('drawerSide',0,94,599,{sy:1.21});
+      s.overlay=(g,d)=>{
+        d('drawer',0,148,585,{sy:.64});g.fillStyle='#43210e';g.font='700 27px '+s.font;
+        g.textAlign='center';g.fillText(odd,0,157);
+      };
+    }
+    const lens=glass(api,cards,undefined,odd||pair?[-210,-104]:[-207,-36]);
+    const help=F.cue(api,'tap');
+    if(pair){
+      const items=q.order.map(n=>F.print(api,n,F.size(api,3),(g,d)=>{
+        if(n==='feet')d('duck-leg',0,0,252);
+        else if(n==='shell')d('tortoise-shell',0,0,262);
+        else if(n==='legs')for(let i=0;i<4;i++)d('tortoise-leg',-100+67*i,0,58);
+        else if(n==='breast'||n==='eyes'){
+          const eye=n==='eyes',im=paper[eye?'rabbit-body':'robin-body'];
+          g.beginPath();g.arc(0,0,125,0,Math.PI*2);g.clip();
+          const width=im.width*(eye?.25:.39);
+          g.drawImage(im,im.width*(eye?.01:.09),im.height*(eye?.56:.29),width,width,-128,-128,256,256);
+        }else F.close(g,d,{feathers:'feathers',fur:'fur',skin:'wetSkin'}[n],0,0,119,0);
+      },'tap'));
+      w.frame.layout=lens.layout;
+      await api.choose(items,q,result);api.c.clearTray();
+      await w.tween(1,k=>cards.forEach(a=>a.tilt=.065*Math.sin(Math.PI*2*k)));
+    }else{
+      const {spots,clear}=F.targets(api,cards.map(a=>[a.n,a.x,a.y,a.b,a.b*.76]),'card');
+      const layout=w.frame.layout;
+      w.frame.layout=()=>{layout();lens.layout();};
+      if(odd){
+        const items=spots.map(el=>{
+          const t={name:el.dataset.part,el};el.dataset.item=t.name;el.onclick=()=>t.tap();return t;
+        });
+        const chosen=await api.choose(items,q,result),a=cards.find(v=>v.n===chosen.name);
+        await w.tween(.84,k=>a.y=44-83*k);
+      }else{
+        const selected=new Set();
+        await F.findAll(api,q,result,spots,n=>group(n)==='amphibian',selected);
+        await w.tween(.76,k=>cards.forEach(a=>{if(selected.has(a.n))a.y-=k*13;}));
+      }
+      clear();
+    }
+    help.remove();lens.clear();w.frame.layout=null;
+  }
+  go(1,'bird',sort,'This drawer is for *birds*. Which one goes in?','Look for feathers.',['pigeon','goldfish'],{groups:['bird'],one:true});
+  where(1,'silver','fish','Where does the *silver fish* go?',fins,['fish','amphibian']);
+  go(1,'tortoise',sort,'This drawer is for *reptiles*. Which one goes in?','Look for dry, scaly skin.',['tortoise','dog'],{groups:['reptile'],one:true});
+  where(1,'newt','newt','Where does the *newt* go?',wet,['amphibian','reptile']);
+  go(2,'three',sort,'Put each one in its *drawer*.',{robin:feather,fish:fins,dog:soft},['robin','fish','dog'],{groups:['bird','fish','mammal']});
+  const wrong='One is in the wrong drawer. *Find* it.';
+  go(2,'lizard',compare,wrong,'Look for dry, scaly skin.',['sand-lizard','cat','rabbit'],{drawer:'mammal'});
+  go(2,'both',compare,'What do the robin and the duck *both* have?',both,['feathers','feet','breast'],{pair:['robin','duck']});
+  where(2,'skin','newt','Look closely. Which *drawer* is it from?','It is wet, and it has no scales.',['amphibian','reptile','fish']);
+  go(2,'fur',compare,'What does the *rabbit* have that the tortoise doesn’t?','The tortoise has that too.',['fur','legs','eyes'],{pair:['rabbit','tortoise']});
+  where(3,'croc','crocodile','Where does the *crocodile* go?',dry,['reptile','fish','amphibian','bird','mammal']);
+  go(3,'same',compare,'Which two go in the *same drawer*?','Look for wet skin with no scales.',['frog','newt','sand-lizard','goldfish']);
+  go(3,'legs',compare,'What do the frog and the tortoise *both* have?',both,['legs','shell','skin'],{pair:['frog','tortoise']});
+  go(3,'odd',compare,wrong,'Look for smooth, wet skin.',['newt','sand-lizard','tortoise'],{drawer:'reptile'});
+  go(3,'five',sort,'Put all *five* in their drawers.',{trout:fins,newt:wet,snake:dry,swan:feather,squirrel:soft},['trout','newt','snake','swan','squirrel'],{groups});
+  where(3,'penguin','penguin','The penguin can’t fly. Where does it *go*?','Look closely. It has feathers.',['bird','fish','mammal'],true);
+  where(3,'bat','bat','The bat can fly. Where does it *go*?','Look closely. It has fur.',['mammal','bird','reptile'],true);
+  go(3,'wings',compare,'What do the penguin and the bat *both* have?',both,['eyes','feathers','fur'],{pair:['penguin','bat'],day:true});
   return {title:'Five drawers',guided:true,outside:'study',cover,show,turn,questions};
 })();

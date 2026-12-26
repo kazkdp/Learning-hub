@@ -40,11 +40,12 @@ LivingScene.glass=(()=>{
     const handle=ui.mark('look',point,'walker');
     handle.dataset.look='';handle.style.borderRadius='50%';
     function layout(){
-      ui.layout();handle.style.width=handle.style.height=184*w.cam.s+'px';
+      ui.layout();handle.style.width=handle.style.height=184*(options.scale||1)*w.cam.s+'px';
     }
     const hit=()=>targets.find(([,x,y,rx,ry])=>Math.hypot((l.x-x)/rx,(l.y-y)/ry)<=1);
     function move(x,y){
       l.x=w.clamp(x,-239,239);l.y=w.clamp(y,-131,131);l.key=hit()?.[0];layout();
+      if(options.home)hint.tag.style.visibility=Math.hypot(l.x-left,l.y-home)>40?'hidden':'';
     }
     const hint=ui.cue('look',point,()=>w.toPic(0,0),k=>move(left+k*35,home),options.offset||(tiles?[112*w.cam.s,45*w.cam.s]:[0,93*w.cam.s]));
     // Only the tray sort reaches outside the picture. The same ring follows
@@ -137,7 +138,7 @@ LivingScene.glass=(()=>{
     }
     layout();
     if(goal)c.ready('look',()=>handle,()=>taps[targets.indexOf(goal)],()=>go(goal));
-    return {done,clear,layout};
+    return {done,clear,layout,forget(i){targets.splice(i,1);}};
   }
   async function inspect(api,targets,index,line){
     api.c.write('*look*');

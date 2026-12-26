@@ -292,6 +292,40 @@ async function sceneLesson(id,probe,errors) {
     }
   }
   const moving = n=>'[data-move="'+n+'"]';
+  async function drawerTurn(){
+    const pairs=[['goldfish','fish'],['frog','amphibian'],['sand-lizard','reptile'],['duck','bird'],['cat','mammal']];
+    for(const [i,[n,group]] of pairs.entries()){
+      await page.locator('[data-look]').waitFor();
+      await speed(1);
+      if(!i)await tablet('turn');
+      await pullTo('[data-look]',-160,91);
+      if(!i)await still('1   Scales under the glass',scene);
+      await page.locator(tag(group)).waitFor();
+      await put(n,tag(group),i%2===0);
+      if(!i){
+        await wait(360);await still('2   Card over the lip',scene);
+        await wait(932);await still('3   Standing in the drawer',scene);
+        await wait(770);await still('4   Closing',scene);
+      }
+      await speed(3);
+    }
+    for(const n of ['bird','mammal']){
+      await page.locator(pull(n)).waitFor();await wait(770);await speed(1);
+      const a=await centre(pull(n)),s=await page.evaluate(()=>LivingThingsGame.scene.w.cam.s);
+      await page.mouse.move(a.x,a.y);await page.mouse.down();await page.mouse.move(a.x-40*s,a.y+28*s,{steps:9});
+      await page.mouse.up();
+      const k=await page.evaluate(i=>LivingThingsGame.scene.w.S.drawers[i],n==='bird'?3:4);
+      if(Math.abs(k-.5)>.035)errors.push('Half pull stopped at '+k);
+      if(n==='bird')await still('5   Halfway out',scene);
+      await press(pull(n));await wait(1150);
+      if(n==='mammal')await still('6   Out onto the table',scene);
+      await speed(2);
+    }
+    await page.locator('[data-look]').waitFor();await speed(1);
+    await still('7   Both have legs',scene);
+    await pullTo('[data-look]',-127,97);await wait(820);
+    await pullTo('[data-look]',121,97);await wait(220);await still('8   Fur',scene);await speed(3);
+  }
   async function barnTurn(){
     await speed(1);
     await tablet('turn');
@@ -855,12 +889,13 @@ async function sceneLesson(id,probe,errors) {
       await page.waitForFunction(()=>LivingThingsGame.scene.w.S.animal?.x<-280);
     } else {await speed(3);await wait(1550);}
     // Dispatch on the first visible gesture, independently of the stage id.
-    if(id!=='plant-tree')await page.waitForFunction(()=>document.querySelector('[data-door],[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch],[data-view]'));
+    if(id!=='plant-tree')await page.waitForFunction(()=>document.querySelector('[data-look],[data-door],[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch],[data-view]'));
     const album = await page.locator(item('seed')).count();
     if(id==='roots-stems'){
       await blossomTurn();
     }else if(id==='tree-year')await yearTurn();
     else if(id==='tree-names')await rubbingTurn();
+    else if(id==="animal-parts")await drawerTurn();
     else if(id==="mammals")await barnTurn();
     else if(id==="reptiles")await wallTurn();
     else if(id==="amphibians")await lifeTurn();
@@ -970,6 +1005,28 @@ async function sceneLesson(id,probe,errors) {
         if(heard.changed)errors.push('Hearing the word affected the answer');
         if(heard.words.at(-1)!==q.read || heard.words.length!==spoken.length+1)errors.push('Speaker did not read '+q.read+' immediately');
       }
+      if(id==='animal-parts'){
+        if(q.kind==='sort'){
+          if(q.id==='drawer-five')await tablet('many');
+          const dest=n=>q.animal?right:q.one?q.groups[0]:({
+            trout:'fish',newt:'amphibian',snake:'reptile',swan:'bird',squirrel:'mammal',
+            robin:'bird',fish:'fish',dog:'mammal'
+          })[n];
+          if(q.animal){
+            await press('[data-look]');await wait(1520);
+            if(await page.evaluate(()=>sceneRecords.length||document.querySelector('.scene-glow')))errors.push('Looking counted as help');
+            if(q.step===3)await press(tag(wrong));
+            await miss(q.animal,tag(wrong));
+          }else if(q.one)await miss(wrong,tag(q.groups[0]));
+          else await miss(right,tag(q.groups[1]));
+          for(const n of q.animal?[q.animal]:q.one?[right]:q.choices){
+            await put(n,tag(dest(n)),true);
+            if(!q.animal&&!q.one)await wait(2070);
+          }
+        }else if(q.id==='drawer-same'){
+          await miss('sand-lizard');await press(item('newt'));await wait(950);await press(item('frog'));
+        }else{await miss(wrong);await press(item(right));}
+      }else
       if(id==='mammals'){
         if(q.kind==='names'){
           if(q.step===3)await tablet('labels');
