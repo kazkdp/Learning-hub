@@ -5,12 +5,11 @@ For the next Claude thread. Written 26 Dec 2026.
 ## Where it stands
 
 - The app is being rebuilt from Reception up, then Years 1 to 4 again. The old lessons were crowded, looked less like paper than Living Earth, and gave him things to do that taught nothing.
-- **Live:** all six Reception lessons, and Year 1 lessons 1 to 9. Everything after that is still an old lesson, and stays live until its new one is ready. No new old-style lessons, and no Years 5 and 6 yet.
-- **Agreed by Kas on 26 Dec, ChatGPT builds them next:** Year 1 lessons 10 to 12 (Fur and milk, Five drawers, Dinner time), in `SCRIPT-YEAR-1.md`, on the branch `living-things-year-1-lessons-10-12`.
+- **Live:** all six Reception lessons, and Year 1 lessons 1 to 12. Everything after that is still an old lesson, and stays live until its new one is ready. No new old-style lessons, and no Years 5 and 6 yet.
 - **Written, waiting for Kas’s yes:** the scripts for lessons 13 and 14 (Make a picnic, Who ate it?), in `SCRIPT-YEAR-1.md`.
 - After lesson 14, Year 1 is finished. “Living or not living” (`living-or-not`) then comes out of Year 1, because Year 2 teaches it. Then the Year 2 plan comes next, made the same way.
 
-- **Now (26 Dec, afternoon): better movement first.** Kas found the animals flat (folded paintings, turning round) and too much brushing and hiding. He said yes to the heron in `example-animal/`. `FIX-MOVEMENT.md` lists what changes in every lesson. ChatGPT does it in three parts on `living-things-better-movement`, which starts from its lessons 10 to 12. Those three are not live and wait for this. Lessons 13 and 14 come after.
+- **Better movement (26 Dec):** Kas found the animals flat (folded paintings, turning round) and too much brushing and hiding. Every lesson from Reception to Year 1 lesson 12 was changed and is live. `FIX-MOVEMENT.md` lists what changed; the rules for new lessons are in `HOW-TO-BUILD-A-LESSON.md`, section 1b, with the heron in `example-animal/`.
 
 ## How a batch goes
 
@@ -32,6 +31,8 @@ Ollie’s lines are not recorded for now: the device’s voice says them. When t
 - When code changes a painted picture’s colour, keep its light and its lines. A flat colour on top makes a flat shape.
 - A long name needs room in its tag, and its thread must meet the tag.
 - `check-play` can click faster than a person and set off “Slow down”. That is the test, not the lesson.
+
+- Animals are painted pictures, never shapes drawn in code. ChatGPT drew a cat and a rabbit’s head that way, and they looked flat beside the painted animals. Say so in every prompt. The cat in `scene/lessons/mammals.js` (`LivingScene.tabby`) shows how it’s done.
 
 ## Can be deleted one day
 
