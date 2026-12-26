@@ -73,6 +73,9 @@ Copy the save and wrong-answer behaviour from `board.js`, not its look. The "Ano
 | Year 1, 7. Leaf rubbing | `tree-names` |
 | Year 1, 8. Who keeps their leaves? | `tree-year` |
 | Year 1, 9. From flower to fruit | `roots-stems` |
+| Year 1, 10. Fur and milk | `mammals` |
+| Year 1, 11. Five drawers | `animal-parts` |
+| Year 1, 12. Dinner time | `two-diets` |
 
 ## 3. The screen
 

@@ -335,9 +335,16 @@ LivingScene.seasons=(()=>{
       for(let i=-4;i<=10;i++){
         const page=sheet(134,172),ctx=page.getContext('2d');
         ctx.drawImage(leaf,0,0,134,172);
+        // Change the colour and keep the painted light, so the veins still show when it is brown.
+        if(i>0){
+          ctx.globalCompositeOperation='color';ctx.globalAlpha=Math.min(i*.13,1);
+          ctx.fillStyle=i<6?'#eda322':'#b9682a';ctx.fillRect(0,0,134,172);
+          ctx.globalCompositeOperation='multiply';ctx.globalAlpha=Math.max(0,i-5)*.2;
+          ctx.fillStyle=['#e3b070','#c98f5c','#a9714a'][Math.max(0,i-8)];ctx.fillRect(0,0,134,172);
+        }
         ctx.globalCompositeOperation='source-atop';
-        ctx.fillStyle=i<0?'#c9e553':i<6?'#eda322':'#c15c19';
-        ctx.globalAlpha=i<0?-i*.12:Math.min(i*.118,.8);ctx.fillRect(0,0,134,172);
+        ctx.fillStyle='#c9e553';ctx.globalAlpha=Math.max(0,-i*.12);ctx.fillRect(0,0,134,172);
+        ctx.globalCompositeOperation='destination-in';ctx.globalAlpha=1;ctx.drawImage(leaf,0,0,134,172);
         cutout(name+'-season'+i,page,172);
       }
     }
@@ -355,18 +362,19 @@ LivingScene.seasons=(()=>{
     };
     plan.ice?.forEach(([x,y])=>cap(x,y,58));
     for(const [i,p] of (foliage[name]||[]).entries()){
-      const {u,size}=p,start=.67+.65*u;
+      // Three browns, so the leaves on the ground stay separate leaves.
+      const {u,size}=p,start=.67+.65*u,ripe=8+i%3;
       const fall=ever?0:w.part(a,start,start+.49);
       const newLeaf=w.part(a,2.5+.28*u,3.84+.12*u);
       const grow=fall===1?newLeaf:1;
-      const tone=ever?0:fall===1?Math.round(-4*(1-newLeaf)):Math.round(10*w.part(a,.22+u*.41,start));
+      const tone=ever?0:fall===1?Math.round(-4*(1-newLeaf)):Math.round(ripe*w.part(a,.22+u*.41,start));
       const ax=species[name]?.foot??.26;
       const paint=(tone,x,y,k,r,sy=1)=>draw(name+'-season'+tone,x,y,size*k*.78,{ax,ay:.962,rot:r,sy});
       if(fall>0){
         const sway=Math.sin(fall*Math.PI),k=1-w.part(a,2.41+u*.47,3.49+u*.33);
         const dx=fall*p.drift+Math.sin(10*fall+u*7)*sway*25;
         const rot=w.mix(p.angle,Math.sign(p.x||1)*1.55,fall)+sway*Math.sin(12*fall)*1.2;
-        if(k)paint(10,p.x+dx,w.mix(p.y,p.land,fall),k,rot,1-.4*fall);
+        if(k)paint(ripe,p.x+dx,w.mix(p.y,p.land,fall),k,rot,1-.4*fall);
       }
       if((!fall||fall===1)&&grow){
         const r=p.angle+.035*Math.sin(1.7*t+i)+.5*(1-grow);
