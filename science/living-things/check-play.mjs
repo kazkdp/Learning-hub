@@ -725,6 +725,31 @@ async function sceneLesson(id,probe,errors) {
     await page.mouse.up();
     await page.locator('.cycle[data-settled="'+['summer','autumn','winter','spring'][i%4]+'"]').waitFor();
   }
+  async function blossomTurn(){
+    const sun=pull('Sun');
+    for(let i=0;i<3;i++){
+      await centre(sun);await wait(630);
+      if(!i)await tablet('turn');
+      const a=await stagePoint(-265,-148);
+      await page.mouse.move(a.x,a.y);await page.mouse.down();
+      const frames=[{6:'1   Petals unfold'},{4:'3   Loose petals',11:'4   Small green fruit'},{4:'5   Swelling',9:'6   Ripening'}][i];
+      for(let j=1;j<=12;j++){
+        const b=await stagePoint(-265+530*j/12,-148-28*Math.sin(j*Math.PI/12));
+        await page.mouse.move(b.x,b.y);
+        if(frames[j])await still(frames[j],scene);
+      }
+      await page.mouse.up();await page.locator(sun).waitFor({state:'detached'});
+      if(!i){await centre(tag('petal2'));await still('2   Blossom',scene);await press(tag('petal2'));}
+    }
+    await centre(tag('apple'));await still('7   Ripe',scene);await press(tag('apple'));
+    await centre(pull('apple'));await wait(650);
+    const a=await centre(pull('apple')),b=await stagePoint(195,9);
+    await page.mouse.move(a.x,a.y);await page.mouse.down();
+    await page.mouse.move(b.x,b.y,{steps:12});await page.mouse.up();
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.open===1);
+    await still('8   Seeds inside',scene);
+    await centre(tag('fruit'));await wait(550);await hang(['fruit','petal']);
+  }
   async function yearTurn(){
     await speed(1.8);await tablet('turn');
     await still('1   Two green crowns',scene);
@@ -801,7 +826,9 @@ async function sceneLesson(id,probe,errors) {
     // Dispatch on the first visible gesture, independently of the stage id.
     if(id!=='plant-tree')await page.waitForFunction(()=>document.querySelector('[data-door],[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch],[data-view]'));
     const album = await page.locator(item('seed')).count();
-    if(id==='tree-year')await yearTurn();
+    if(id==='roots-stems'){
+      await blossomTurn();
+    }else if(id==='tree-year')await yearTurn();
     else if(id==='tree-names')await rubbingTurn();
     else if(id==="reptiles")await wallTurn();
     else if(id==="amphibians")await lifeTurn();
