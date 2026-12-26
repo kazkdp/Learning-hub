@@ -11,7 +11,16 @@
 | Year 8 | 92 to 110 (`LESSONS-YEAR-8.md`) | Planned. Not built |
 | Year 9 | 111 to 122 (`LESSONS-YEAR-9.md`) | Planned. Not built |
 
-**Next:** Kas plays Reception to Year 6 and reports back. **Build nothing new until he says so** (Kas, 26 Dec 2026). Before Year 7 is built, a fresh Claude checks its lesson plans and Kas agrees them.
+**Now (26 Dec 2026, evening): paused.** Kas is playing Reception to Year 6. **Build nothing new until he says so.** The better movement is live in those lessons: movement that taught nothing is gone, and the people seen from the front bend softly (`MOVE-THE-LESSONS.md`; `../CLAUDE.md`, "Only movement that teaches" and "The person who bends").
+
+## When work starts again, in this order
+
+1. **What Kas found while playing.** Put it in one list, and fix it first.
+2. **The people who still move stiffly:** seen from the side (kicking, walking, sitting, stairs, squats), the child in the wheelchair, and the close-ups. Start with the side view, as one sample of one move, such as kicking the ball. Kas says yes to the sample before anything else is changed. It needs a new painting of the person from the side, with the arm and leg clear of the body, and a net of its own (`art-brief/soft-net.py` only knows the front).
+3. **Years 7 to 9.** First go through `LESSONS-YEAR-7.md`, `-8.md` and `-9.md` with the six rules in `MOVE-THE-LESSONS.md`: they were written before those rules, so some pulls, taps and tags to turn over may have to go. Then a fresh Claude checks the plans, Kas agrees them, and the pictures are asked for (`art-brief/year-7/`).
+4. **Ollie's voice** for the lines that aren't recorded (`VOICE-TO-RECORD.md`), once the words have settled.
+
+**Who does what (Kas, 26 Dec 2026):** Claude plans, makes the one example and writes the prompt. ChatGPT paints, moves the lessons over, and tests only the lessons it changed (`reception.cjs <ids>`, `ONLY=<ids> scenes.cjs`). Claude looks once at the end and runs the checks that must pass. Nobody runs the whole app's tests for a change to a few lessons.
 
 `HOW-LESSONS-RUN.md` is how every lesson works, and the ready-made pieces. `../CLAUDE.md` is how the app works.
 
@@ -21,7 +30,7 @@
 2. Read this file, `HOW-LESSONS-RUN.md`, `../CLAUDE.md` and only your lessons in the lesson plans.
 3. Look for new pictures: `git fetch origin chatgpt-art`, copy what is new from `science/human-body/art-brief/inbox/` to `art-brief/incoming/`, run `prepare.py <name>`, and look once at each review sheet. Don't merge that branch: the big files stay out of the repo.
 4. Build the lessons one at a time. Commit and push after each one, so that nothing is lost if usage runs out in the middle.
-5. Check each new lesson once in a real browser at 1366 x 650: play the scene and the "He does" part with a real mouse, answer each question once right and once wrong, look at a few stills, and see no errors. Then run the My Body tests once at the end of the section, and `node tools/check-all.mjs`.
+5. Check each new lesson once in a real browser at 1366 x 650: play the scene and the "He does" part with a real mouse, answer each question once right and once wrong, look at a few stills, and see no errors. At the end of the section run the tests for its own lessons, and `node tools/check-all.mjs`.
 6. Update this file: what is done, stand-in pictures, faults you know about. Push.
 7. Say in the thread, in a few lines, what is new and what to look at. **Never publish.** `main` changes only when Kas says publish.
 
@@ -29,6 +38,8 @@ One session does one section, then stops. Never two at the same time. After ever
 
 ## Known faults
 
+- The new people have not been tried on a real Chromebook or tablet yet. If they are jerky there, look at how often `soft.js` draws (`frame`).
+- In Safari, people with other things round them (three people together, the baby on the mat) stay in stiff pieces.
 - On a tablet held upright, the wide rooms (`nights`, `medRoom`, `glassRoom`) fill the width but leave space above and below.
 - `scenes.cjs` doesn't play the short scenes before a later step (`before`). Section 7's were played by hand.
 - On a tablet held upright the family (`order`) is small, because four people stand side by side.

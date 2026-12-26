@@ -1,6 +1,8 @@
 # Better movement in My Body: what changes in each lesson
 
-For ChatGPT (Codex). Claude went through every lesson from Reception to Year 6 on 26 Dec 2026. This is the whole list. What is not listed stays as it is.
+**Done and live, 26 Dec 2026: parts A, B and C.** The rules below hold for every lesson from now on. The lists show what was changed, and are the example for the next time.
+
+Claude went through every lesson from Reception to Year 6. This is the whole list. What is not listed stayed as it was.
 
 ## The rules (Kas, 26 Dec 2026)
 
