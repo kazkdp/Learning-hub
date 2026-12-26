@@ -2,9 +2,11 @@
 
 **This is the only list of where the work is.** One session does one section, then stops. Kas agreed this way of working on 26 Dec 2026: the main chat starts the next section as soon as one is finished, and again when usage comes back.
 
+🔒 **No phones** (Kas, 26 Dec 2026): never design for or test a phone size. Check 1366 x 650 and a tablet both ways (1024 x 768, 768 x 1024).
+
 ## Every session
 
-1. `git fetch origin && git checkout claude/project-thread-v3on31 && git pull`. Merge `origin/main` if it has moved. Work and push only on this branch.
+1. Start from the branch of the last finished section (it is in the table), and merge `origin/main` if it has moved. Work on your own session's branch, push it, and write its name in the table when you are done.
 2. Read this file, `HOW-LESSONS-RUN.md`, `../CLAUDE.md` and only your lessons in the lesson plans.
 3. Look for new pictures: `git fetch origin chatgpt-art`, copy what is new from `science/human-body/art-brief/inbox/` to `art-brief/incoming/`, run `prepare.py <name>`, and look once at each review sheet. Don't merge that branch: the big files stay out of the repo.
 4. Build the lessons one at a time. Commit and push after each one, so that nothing is lost if usage runs out in the middle.
@@ -18,7 +20,7 @@ If usage runs out in the middle: the next session starts at the first line that 
 
 | # | Section | Lessons | State |
 |---|---|---|---|
-| 1 | **The moving person.** Cut the figure, its skeleton and muscles into pieces. The beats to pull, turn, slide and brush, with tags and the paper hand. "I did it" in place of the short pause. Real soft sounds: bell, drum, clap, water, heartbeat. "Another day" goes. Lesson 1 finished as the model | 1 | not started |
+| 1 | **The moving person.** Cut the figure, its skeleton and muscles into pieces. The beats to pull, turn, slide and brush, with tags and the paper hand. "I did it" in place of the short pause. Real soft sounds: bell, drum, clap, water, heartbeat. "Another day" goes. Lesson 1 finished as the model | 1 | **done** 26 Dec, branch `claude/project-thread-d2tqka` |
 | 2 | **Reception** | 2 to 6. Starts the new chapter `care` | not started |
 | 3 | **Year 1, parts** | 7 to 11, with the side view | not started |
 | 4 | **Year 1, senses** | 12 to 15 | not started |
@@ -37,7 +39,9 @@ ChatGPT paints 29 files from `art-brief/REQUEST.md`. The list comes from `pictur
 
 | Stand-in now in the app | Lesson |
 |---|---|
+| The small child of the "life" sheet, enlarged, for `person-child` (`PEOPLE['child']` in `cut-person.py`): a little soft, bald, rough finger tips | 1, another day |
 
 ## Known faults
 
-None yet.
+- With both arms high, the round end of the upper arm shows a little below the shoulder.
+- `tests/scenes.cjs` plays every scene, so it takes nearly two minutes. Run all the tests side by side.

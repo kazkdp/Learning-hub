@@ -6,7 +6,7 @@ For Claude, building from the lesson plans in this folder. Kas agreed the plan o
 
 1. **Show.** The person says and does it. Under 30 seconds, one new thing at a time.
 2. **He does.** The table called "He does". Nothing is marked. What he moves is the real cause: the arm rises exactly as far as he pulls. It is never a button that plays a film.
-3. **Your body.** Where a lesson has it: the line is said, then a big key says **I did it**. No timer. This also replaces the 1.4 second pause after every "Bend your knees!" (`theatre.js`, the `move` beat).
+3. **Your body.** Where a lesson has it: the line is said, then a big key says **I did it**. No timer. Every older "Bend your knees!" has it too.
 4. **Questions.** Three steps, mixed and repeated by the hub's ladder. A right answer makes the thing happen in the picture. A wrong one goes back, with the clue written beside it.
 5. **Another day.** When the ladder or the daily round brings the lesson back as a review, it uses only the "Another day" goes, with new pictures.
 
@@ -32,12 +32,22 @@ He knows it when he can find it, say what it does, find it on another person and
 
 ## The moving person
 
-- `plan/person/` has a working trial. `cut.py` cuts the figure we already have at the neck, shoulders, elbows, wrists, hips, knees and ankles, with a round end on both sides of each joint, and `pose.py` turns the joints. `poses.jpg` shows it waving, squatting and leaning. The skeleton and the muscles are in the same frame (953 x 2042), so they can be cut with the same shapes and laid on top.
-- To polish: smaller round ends at the shoulder and neck, the join between shorts and hips, and the thin white line at each joint, which should fade while the person stands still.
+- It is built (section 1): `person.js` moves it, `art-brief/cut-person.py` cuts it, `person-art.js` and `art/person/` are what comes out. The head of `person.js` lists the numbers. The pictures are `me` (the grown-up, with the taps and labels of `front`; its bones and muscles are layers in the same place) and `kid` (the child).
+- **A new person** (`person-child` and the other ages): put its picture in, add its joints to `PEOPLE` in `cut-person.py`, run it, and give it a picture at the end of `person.js`. Standing still it is exactly the painting; the cut edges show only while a joint is bent.
+- **A new move** (kick, clap, jump) is one line in `MOVES`; something new to pull is one line in `PULLS`.
 - A front view can lift, wave, squat, tip and dance. Walking, running, kicking, sitting down and steps need the side view (`sheet-side`).
 - One small set of numbers is the truth (the angles, breath, years, weeks), and everything is drawn from it each frame, as in `science/living-things/HOW-TO-BUILD-A-LESSON.md` section 1. Copy the way that moves. **Never import from or edit Living Things' files:** another AI is working there.
 - **Growing:** the six ages have the same pose and joints. Between two ages, both people's pieces are stretched to the size in between and blended piece by piece, so nobody is swapped for somebody else.
 - Until a picture has arrived, use a plain paper shape of the same name and size, and list it in `SECTIONS.md`. A missing picture never stops a section.
+
+## The beats and questions, ready to use
+
+Lesson 1 (`big`) is the model: its scene in `scenes.js`, its questions in `ch-outside.js`.
+
+- **He does:** `{ pull }` for the person, `{ slide }`, `{ twist }` and `{ brush }` for things on the page (top of `scenes.js`, `theatre.js` "his hand moves it", `hands.js`). Something else can follow his hand: `drives: 'name'`, with the function in `Theatre.drives`. `rub` is a picture that goes away only where he brushes (foam, mud, messy hair).
+- **Your body:** `{ move: 'Now you. …', does: 'lift' }` says it, does it too, and waits for **I did it**.
+- **Questions:** `goes: [{ id, with, ask, clue, do, then }]` in a `tap` puzzle writes one out in the plan's words. `another: [ … ]` on the stage holds its goes for another day: reviews, warm-ups of an earlier stage and the daily round then use only those.
+- **Sounds:** `BodySounds.play('bell' | 'drum' | 'clap' | 'water' | 'heartbeat' | 'stamp')`, and `BodySounds.level('water', 0 to 1)` for a tap.
 
 ## How it fits the app
 

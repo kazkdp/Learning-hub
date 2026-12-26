@@ -30,7 +30,7 @@ const known = require('./known.js');
     for (const id of await page.evaluate(() => myBodyGame.current.labels.map(l => l.id))) {
       await click('#cards [data-id="'+id+'"]'); await click('.dot[data-part="'+id+'"] .dot-mark'); await wait(1500);
     }
-    await wait(35000);
+    for (let i = 0; i < 7; i++) { await wait(5000); if (await page.locator('.th-did').count()) await click('.th-did'); }   // "I did it" waits for him
     const hand = await page.evaluate(() => ({ lines, turn: Theatre.turnAt, stage: myBodyGame.ladder.stage }));
     assert.equal(hand.stage, 7); assert(hand.turn?.to);
     assert(hand.lines.includes('This is my wrist.'));

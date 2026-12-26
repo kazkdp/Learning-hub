@@ -16,6 +16,10 @@ How `science/human-body.html` and this directory work, and why. The hub's ladder
 - `watch.js`: Ollie shows each WAY of answering once (tap, pick a card, put names on…), the first time it comes up, inside the scene if there is one. The ways he has met are kept with the program (`ways`). His first go is Ollie's example again: no star, no record. A tap on Ollie in the corner shows one again, then the same puzzle comes back.
 - Help steps up: a clue, then a glow, then the paper hand does it with him.
 
+## The rebuild (26 Dec 2026)
+
+The lessons are being rebuilt from `plan/`: start with `plan/SECTIONS.md` and `plan/HOW-LESSONS-RUN.md`. New here: `person.js` (the paper person that moves), `hands.js` (pull, slide, turn, brush), `sounds.js`, and `tests/hands.cjs`. "I did it" has no timer: he moves his own body for as long as he likes.
+
 ## Pressing and answering (Kas, 23 Dec 2026)
 
 - 🔒 Answers and buttons are thick sand or sage keys that go down with a small knock; never a different colour for each answer. A dragged piece clicks into a place cut into the page. A part to choose on the picture has a raised card ring.
@@ -46,6 +50,7 @@ node science/human-body/tests/scenes.cjs
 node science/human-body/tests/formats.cjs
 node science/human-body/tests/render.cjs
 node science/human-body/tests/watch.cjs
+node science/human-body/tests/hands.cjs
 node science/human-body/tests/voice-lines.cjs --check
 ```
 
