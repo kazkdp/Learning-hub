@@ -4,7 +4,8 @@ LivingScene.lessons.mammals=(()=>{
   const prints={};
   const room='barnWall straw cradle quilt hutch hutchDoor stall halfDoor portrait';
   const farm=parts(A.farm,'body head front back tail'),rest=parts(A.mothers,'rest mother young');
-  LivingScene.paper.barn={files:LivingScene.year.files('',[room,...farm,...rest].join(' ')),prepare(box){
+  LivingScene.paper.barn={files:{...LivingScene.year.files('hen chick polarBear squirrel barnMouse',[room,...farm,...rest,'badgerFur dogFur squirrelFur puppy bearCub robinChick swan goldfish-body'].join(' ')),...LivingScene.pond.files('cat rabbit frog robin duck tortoise','catFur fur feathers sideFin tailFin backFin kitten baby duckling pigeon badger child','sand-lizard-body sand-lizard-front sand-lizard-back sand-lizard-tail')},prepare(box){
+    L.prepare(box);A.bind(box.art);
     for(const key of [...rest,'quilt','cat-mother'])prints[key]=box.art[key];
   }};
 
@@ -30,9 +31,9 @@ LivingScene.lessons.mammals=(()=>{
       for(const {x,y,path,at,bend} of locks){
         if(w.clock-at>.64)continue;
         const k=bend*(1-w.part(w.clock-at,0,.64));
-        g.save();g.translate(x,y);g.transform(1,0,k*.72,1-.46*Math.abs(k),0,0);
+        g.save();g.translate(x,y);g.transform(1,0,k*1.1,1-.49*Math.abs(k),0,0);
         g.clip(path);g.drawImage(im,-100-x,-im.height*scale-y,200,im.height*scale);
-        g.strokeStyle='rgba(103,47,13,'+Math.abs(k)*.48+')';g.lineWidth=.7;g.stroke(path);g.restore();
+        g.strokeStyle='rgba(103,47,13,'+Math.abs(k)*.78+')';g.lineWidth=1.12;g.stroke(path);g.restore();
       }
     };
     a.blink=(g,b,ax,ay)=>{
@@ -91,8 +92,8 @@ LivingScene.lessons.mammals=(()=>{
     const im=prints.quilt;
     for(let i=0;i<36;i++){
       const u=i/36,v=(i+1)/36;
-      const edge=u=>-135+310*u+lift*(265*(1-u));
-      const top=u=>30-lift*(1-u)**2*91;
+      const edge=u=>-135+310*u+lift*(232*(1-u));
+      const top=u=>30-lift*(1-u)**2*67;
       const b=edge(v)-edge(u);
       g.save();g.translate(edge(u),top(u));g.transform(1,(top(v)-top(u))/b,0,1-.49*lift*(1-u),0,0);
       g.drawImage(im,u*im.width,0,im.width/36,im.height,0,0,b+.55,129);g.restore();
@@ -202,8 +203,8 @@ LivingScene.lessons.mammals=(()=>{
     for(const [i,[word,name,x,y,u,v,line]] of actions.entries()){
       if(i)await w.tween(1.56,k=>s.pan=(i-1+k)*gap);
       c.write('*'+word+'*');
-      await LivingScene.stroke(api,{name,word,line:word,size:116,point:k=>w.toPic(w.mix(x,u,k),w.mix(y,v,k)),
-        offset:i===0?[0,77]:[0,-108],set(k){
+      await LivingScene.stroke(api,{name,word,axis:i?'x':'y',line:word,size:116,point:k=>w.toPic(w.mix(x,u,k),w.mix(y,v,k)),
+        offset:i===0?[0,83]:i===2?[0,84]:[0,-108],set(k){
           s.open[i]=k;
           if(i<2)s.cast[i].watch=k;
           if(!i)a.chin=1-k;
@@ -215,9 +216,140 @@ LivingScene.lessons.mammals=(()=>{
     await c.say(ask);
   }
   const {rows:questions,go}=LivingScene.year.questions('barn','milk');
+  function paint(g,d,n,x,y,k,t){
+    if(['child','squirrel','polarBear','badger','hen','pigeon','duckling','robinChick','bearCub'].includes(n)){
+      d(n,x,y,({child:91,squirrel:141,hen:131,duckling:131,bearCub:122,robinChick:137}[n]||196)*k);
+    }else{
+      const h={rabbit:71,dog:71,cat:64,cow:76,'sand-lizard':24};
+      if(h[n])A.paint(g,d,A.animal(n,x,y+h[n]*k,k),t);
+      else F.creature(g,d,n,x,y,k,t);
+    }
+  }
+  async function pick(api,q,result){
+    const s=start(api),rows=F.row(q.order,q.patch?79:23);
+    let chosen,pulse=0;
+    s.overlay=(g,d,t)=>{
+      F.cards(g,rows);
+      if(q.patch)F.close(g,d,'fur',0,-96,69,t);
+      for(const [n,x,y] of rows){
+        const k=(rows.length===2?.91:.78)*(1+(chosen===n?.07*pulse:0));
+        if(!q.pair)paint(g,d,n,x,y,k,t);
+        else if(n==='cow'){
+          g.save();g.translate(x,y+58);g.scale(.82,.82);milk(g,d,t,1,pulse);g.restore();
+        }else{
+          paint(g,d,n,x-22,y,k*.78,t);
+          paint(g,d,{duck:'duckling',robin:'robinChick',polarBear:'bearCub'}[n],x+48,y+25,k*.43,t);
+        }
+      }
+    };
+    chosen=await F.touch(api,q,result,rows,'card');
+    await api.w.tween(.85,k=>pulse=Math.sin(Math.PI*k));
+  }
+  function start(api){return LivingScene.places.start(api,[],{outside:barn});}
   const clues={fur:'Fur is soft, thin hair.',mammal:'A mammal feeds its babies milk.',feather:'Only birds have feathers.'};
+  async function coats(api,q,result){
+    start(api);await F.compare(api,q,result,{fur:'fur',feather:'feathers'});
+  }
+  async function babies(api,q,result){
+    const {w}=api,s=start(api),rows=F.row(['dog','cat','cow'],26);
+    const baby={puppy:'dog',kitten:'cat',calf:'cow'},settled={};
+    s.overlay=(g,d,t)=>{
+      F.cards(g,rows);
+      for(const [n,x,y] of rows){
+        g.save();g.translate(x,y+34);
+        if(n==='cow'){
+          g.scale(.74,.74);
+          if(settled.cow==null)A.paint(g,d,A.animal('cow'),t);
+          else milk(g,d,t,settled.cow);
+        }else{
+          const a=mother(n,0,0,.77);a.watch=settled[n]||0;A.paint(g,d,a,t);
+          if(settled[n]!=null)young(g,d,a,t,1,settled[n]);
+        }
+        g.restore();
+      }
+    };
+    const items=q.order.map(n=>F.print(api,n,F.size(api,3),(g,d)=>{
+      if(n==='calf')A.paint(g,d,A.animal(n,0,94,1.33));
+      else d(n,0,0,n==='puppy'?199:271);
+    }));
+    const {spots,clear}=F.targets(api,rows,'card'),help=F.cue(api,'drag');
+    F.fit(api,items,spots);
+    await api.match(items,spots,(t,el)=>baby[t.name]===el.dataset.part,q.ask,{
+      ...result,get misses(){return result.misses;},async land(t,el){
+        t.el.hidden=true;await w.tween(.71,k=>settled[el.dataset.part]=k);
+      }
+    });
+    clear();help.remove();await w.wait(.7);
+  }
+  async function pointDog(api,q,result){
+    const s=start(api),dog=A.animal('dog',-7,161,2.1);
+    s.overlay=(g,d,t)=>A.paint(g,d,dog,t);
+    await F.touch(api,q,result,[['fur',-35,-17,121,85],['legs',71,123,94,66],['eye',158,-94,53,54]],'ring');
+    await api.w.tween(1,k=>dog.wiggle=Math.sin(k*6.28));
+  }
+  async function sortFur(api,q,result){
+    start(api);
+    await F.sort(api,q,result,{fur:['rabbit','dog'],feather:['robin','duck']},paint,
+      {fur:'fur',dog:'dogFur',feather:'feathers'});
+  }
+  async function find(api,q,result){
+    const s=start(api),chosen=new Set(),rows=q.order.map((n,i)=>[n,i%2?136:-136,i<2?-28:121,239,135]);
+    s.overlay=(g,d,t)=>{
+      F.cards(g,rows);
+      for(const [n,x,y] of rows)paint(g,d,n,x,y-6*chosen.has(n),.76,t);
+    };
+    const {spots,clear}=F.targets(api,rows,'card'),help=F.cue(api,'tap');
+    const previous=s.walker;
+    let clue;
+    s.walker={step(){
+      if(chosen.has('badger')&&!chosen.has('child')&&!clue){
+        clue=true;api.c.say('People are mammals too.');
+      }
+    }};
+    await F.findAll(api,q,result,spots,n=>n==='badger'||n==='child',chosen);
+    s.walker=previous;clear();help.remove();
+  }
+  async function litter(api,q,result){
+    const s=start(api),rows=F.row(q.order,65);
+    let k=0;
+    s.overlay=(g,d,t)=>{
+      for(const [n,x] of rows){
+        if(n==='hen'){
+          d('hen',x,113,141,{ay:1});
+          for(const i of [-1,1])d('chick',x+83*i,134,45,{ay:1,sx:i});
+        }else{
+          const a=mother(n,x,121,.96);
+          a.watch=k;
+          g.save();g.translate(x,121);g.rotate((1-k)*.24);g.scale(1-.26*(1-k),1+.18*(1-k));g.translate(-x,-121);
+          A.paint(g,d,a,t);g.restore();young(g,d,a,t,3,k);
+        }
+      }
+    };
+    await F.touch(api,q,result,rows,'ring');await api.w.tween(1.24,v=>k=v);await api.w.wait(.8);
+  }
+  const mammal='Which one is a *mammal*?',feeds='Who feeds her baby *milk*?',words=['fur','mammal'];
+  const look='Look for the one with fur.',dry='Its skin is dry and scaly.';
+  go(1,'cat',pick,'Which one has *fur*?','The duck has feathers.',['cat','duck']);
+  go(1,'fur',coats,'Look closely. Which one is *fur*?','Look for lots of soft, thin hairs.',['fur','feather']);
+  go(1,'calf',pick,feeds,'Look for a baby that is drinking.',['cow','duck'],{pair:true});
+  go(1,'dog',pick,mammal,'Look for fur.',['dog','goldfish']);
+  go(1,'tags',names,'Hang up the *words*.',clues,words);
+  go(2,'rabbit',pick,mammal,{frog:'A frog has smooth, wet skin.',robin:'A robin has feathers.'},['rabbit','frog','robin']);
+  go(2,'coat',pick,'Look closely. Whose *coat* is this?','It is soft fur.',['rabbit','duck','sand-lizard'],{patch:true});
+  go(2,'babies',babies,'Take each baby to its *mother*.','Look for the mother with the same fur.',['kitten','calf','puppy']);
+  go(2,'shows',pointDog,'What shows us the dog is a *mammal*?','A frog has that too.',['fur','legs','eye']);
+  const soft='It has soft fur.',feathers='It has feathers.';
+  go(2,'sort',sortFur,'Put each animal on its *card*.',{rabbit:soft,dog:soft,robin:feathers,duck:feathers},['rabbit','dog','robin','duck']);
+  go(3,'squirrel',pick,mammal,{'sand-lizard':dry,pigeon:'A pigeon has feathers.'},['squirrel','sand-lizard','pigeon']);
+  go(3,'cub',pick,feeds,look,['polarBear','duck','robin'],{pair:true});
+  go(3,'read',pick,'Read the word. Which one is it?','It says mammal.',['cow','goldfish','tortoise'],{read:'mammal'});
+  go(3,'both',find,'Find both *mammals*.',{tortoise:dry,swan:'A swan has feathers.'},['badger','child','tortoise','swan']);
+  go(3,'all',names,'Hang up all three *words*.',clues,[...words,'feather']);
+  go(1,'mouse',litter,'Who feeds her babies *milk*?',look,['mouse','hen'],{day:true});
+  go(1,'review',names,'Hang up the *words*.',clues,['mammal','feather'],{day:true});
   async function names(api,q,result){
     const {w}=api,s=q.turn?w.S:start(api);
+    const cat=mother('cat',-50,32,.73);
     const list=q.day?['mammal','feather']:q.step===3?['fur','mammal','feather']:['fur','mammal'];
     const rows=F.row(list,-19);
     const a=mother(q.day?'mouse':'dog',0,11,.83);
@@ -226,16 +358,21 @@ LivingScene.lessons.mammals=(()=>{
       for(const [name,x,y] of rows){
         g.save();g.translate(x,y);
         const move=Math.sin((s.react[name]||0)*Math.PI);
-        if(name==='fur')F.close(g,d,q.turn?'catFur':q.step===3?'badgerFur':'fur',0,0,61+move*3,t);
+        if(name==='fur'&&q.turn){
+          cat.stretch=move;cat.chin=move;A.paint(g,d,cat,t);
+          F.close(g,d,'catFur',69,-6,49,t);
+        }else if(name==='fur')F.close(g,d,q.step===3?'badgerFur':'fur',0,0,61+move*3,t);
         else if(name==='feather')d(q.day?'hen':'pigeon',0,0,q.day?118:163,{rot:move*.08});
-        else if(q.step===1&&!q.day||q.day){A.paint(g,d,a,t);young(g,d,a,t);}
+        else if(q.step===1||q.day){A.paint(g,d,a,t);young(g,d,a,t);}
         else {g.translate(0,54);g.scale(.77,.77);milk(g,d,t,1,move);}
         g.restore();
       }
     };
     if(q.turn){s.display=display;await w.tween(1.4,k=>s.pan=(3+k)*gap);}
     else s.overlay=display;
-    await LivingScene.hang(api,q,result,rows.map(([n,x])=>[n,x,n==='mammal'?9:-12,128]));
+    const tags=rows.map(([n,x])=>[n,x,n==='mammal'?9:-12,128]);
+    if(q.turn)tags[0][1]+=69;
+    await LivingScene.hang(api,q,result,tags);
   }
   return {title:'Fur and milk',guided:true,outside:'barn',show,cover,turn,questions};
 })();

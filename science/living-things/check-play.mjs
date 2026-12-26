@@ -292,6 +292,27 @@ async function sceneLesson(id,probe,errors) {
     }
   }
   const moving = n=>'[data-move="'+n+'"]';
+  async function barnTurn(){
+    await speed(1);
+    await tablet('turn');
+    await still('1   Ready to stroke',scene);
+    const p=await centre(pull('coat'));
+    await page.mouse.move(p.x-72,p.y);await page.mouse.down();
+    await page.mouse.move(p.x+22,p.y,{steps:13});
+    await still('2   The coat bends',scene);
+    await page.mouse.move(p.x+98,p.y,{steps:10});await page.mouse.up();
+    await wait(475);await still('3   Chin up, eyes closed',scene);
+    await speed(2.4);
+    for(const [i,n] of ['quilt','hutch','stall','picture'].entries()){
+      await page.locator(pull(n)).waitFor();
+      await speed(1);await press(pull(n));
+      if(!i){await wait(870);await still('4   Lifting the corner',scene);}
+      await page.locator(pull(n)).waitFor({state:'detached'});
+      await still((i+5)+'   '+['Three kittens','The nest','The calf','Turning the picture'][i],scene);
+      await speed(3);
+    }
+    await page.locator(tag('fur')).waitFor();await wait(500);await hang(['mammal','fur']);
+  }
   async function travel(name) {
     const sel=moving(name);
     await page.locator(sel).waitFor();
@@ -840,6 +861,7 @@ async function sceneLesson(id,probe,errors) {
       await blossomTurn();
     }else if(id==='tree-year')await yearTurn();
     else if(id==='tree-names')await rubbingTurn();
+    else if(id==="mammals")await barnTurn();
     else if(id==="reptiles")await wallTurn();
     else if(id==="amphibians")await lifeTurn();
     else if(id==="fish-birds")await pondTurn();
@@ -948,6 +970,20 @@ async function sceneLesson(id,probe,errors) {
         if(heard.changed)errors.push('Hearing the word affected the answer');
         if(heard.words.at(-1)!==q.read || heard.words.length!==spoken.length+1)errors.push('Speaker did not read '+q.read+' immediately');
       }
+      if(id==='mammals'){
+        if(q.kind==='names'){
+          if(q.step===3)await tablet('labels');
+          await miss(wrong,tag(right));await hang(q.choices);
+        }else if(q.kind==='babies'||q.kind==='sortFur'){
+          const babies=q.kind==='babies';
+          if(!babies)await tablet('many');
+          const dest=n=>babies?{kitten:'cat',calf:'cow',puppy:'dog'}[n]:['dog','rabbit'].includes(n)?'fur':'feather';
+          await miss(right,tag(babies?'dog':'feather'));
+          for(const n of q.choices){await put(n,tag(dest(n)),true);await wait(1100);}
+        }else if(q.kind==='find'){
+          await miss('swan');await press(item(right));await wait(1100);await press(item('child'));
+        }else{await miss(wrong);await press(item(right));}
+      }else
       if(q.kind==='point'&&id==='roots-stems'){
         await miss(wrong);await press(item(right));
       }else if(q.kind==='inspect'&&id==='roots-stems'){
