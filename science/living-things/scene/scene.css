@@ -123,3 +123,5 @@
 .joint.flower-goal {border:3px dashed #fff5cd;border-radius:38% 38% 46% 46%;touch-action:none}
 .paper-scene .joint.bloom {border-radius:48%}
 .paper-scene .joint.bloom.scene-picked {outline:3px solid #fff1a9;outline-offset:2px}
+.joint.rail-end {border:4px dashed #fff9db;background:#fff9db44;box-shadow:0 2px 4px #43381944}
+.paper-scene:has(.wild-guide) .field-cue {left:76%}

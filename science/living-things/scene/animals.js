@@ -15,6 +15,34 @@ LivingScene.animals = (() => {
     duck:{body:[-100,-133,200],shoulder:[24,-76,128],leg:[-4,-37,48],jaw:[62,-96,39],
       wing:[-24,-64],beak:[86,-94],tip:[-85,-62]}
   };
+  // Extra cut-outs are loaded per Year 1 scene. Positions are in the
+  // same local frame as the older animals, with the joint under the body.
+  const rigs={
+    goldfish:[
+      ['tailFin',-31,-44,77,.91,.5,'tail'],
+      ['backFin',27,-65,65,.5,.84,'fin'],
+      ['sideFin',4,-25,34,.9,.23,'ventral'],
+      ['goldfish-body',35,-44,139,.5,.5,'body'],
+      ['sideFin',61,-32,41,.91,.19,'side']
+    ],
+    penguin:[['penguin',0,-35,200]],swan:[['swan',0,-78,200]],
+    trout:[['trout',0,-40,200]],fish:[['fish',0,-40,200]]
+  };
+  function articulated(ctx,draw,a,t){
+    for(const [id,x,y,b,ax=.5,ay=.5,part] of rigs[a.name]){
+      if(part && a.missing===part)continue;
+      const pose={ax,ay};
+      const fin=Math.sin(t*4.5)+2*a.wiggle;
+      if(part==='tail'){
+        pose.rot=.42*a.wiggle+.038*Math.sin(t*3);
+        pose.sx=1-.31*Math.abs(a.wiggle);
+      }else if(part==='fin'){pose.rot=.057*fin;pose.sy=1+.09*fin;}
+      else if(part==='side')pose.rot=.19*Math.sin(t*4)+.37*a.wiggle;
+      else if(part==='ventral')pose.rot=.31+.12*Math.sin(t*4-.8);
+      else if(!part)pose.rot=a.wiggle*.13+.015*Math.sin(t*2);
+      draw(id,x,y,b,pose);
+    }
+  }
   const animal = (name,x=0,y=0,size=1) => ({name,x,y,size,flap:0,hop:0,tuck:0,
     stride:0,wiggle:0,bite:0,slide:0,air:0});
   // Compute foot positions in ground coordinates. A foot stays at its
@@ -60,7 +88,8 @@ LivingScene.animals = (() => {
       put(id,0,0,width,.5,0,0,sx); ctx.restore();
     }
     const rock = Math.sin(a.stride*(name==='tortoise'?.33:.196))*2;
-    if (name==='crab') {
+    if (rigs[name]) articulated(ctx,draw,a,time);
+    else if (name==='crab') {
       // Four walking legs on each side. The two front claws hinge separately.
       for (const d of [-1,1]) for (let i=0;i<4;i++) {
         const [dx,lift] = foot(a,((i+(d>0?1:0))%2)*.5);
@@ -185,5 +214,5 @@ LivingScene.animals = (() => {
     a.slide += Math.abs(x-a.x)/a.size*.091;
     a.x = x;
   }
-  return {pieces,birds,animal,at,paint,beat,fly,leap,hide,glide,walk};
+  return {rigs,pieces,birds,animal,at,paint,beat,fly,leap,hide,glide,walk};
 })();

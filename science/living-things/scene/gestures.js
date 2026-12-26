@@ -100,3 +100,59 @@ LivingScene.stroke = async function(api,{name,line,point,set,result,offset,previ
     c.ready(line,()=>el,()=>hint.tag,()=>finish(true),result?.noteHelp);
   }).then(w.live(w.run));
 };
+
+// A reversible pull. Its position survives release, including a partial pull.
+// Keep the handle live between instructions without taking over frame.layout.
+LivingScene.rail=function(api,{name,axis='x',from,to,read,set,size=76,offset,word='pull'}){
+  const {w,c,pic}=api,ui=LivingScene.gestures(api);
+  const at=k=>w.toPic(w.mix(from[0],to[0],k),w.mix(from[1],to[1],k));
+  const handle=ui.mark(name,()=>at(read()),'walker');
+  handle.dataset.pull=name;
+  const goal=ui.mark(name+' end',()=>at(target),'rail-end');
+  let target,held,resolve,hint,busy;
+  function layout(){
+    ui.layout();handle.style.width=handle.style.height=size*w.cam.s+'px';
+    goal.hidden=!resolve||Math.abs(target-read())<.15;
+  }
+  function move(k){set(w.clamp(k));layout();}
+  function release(){
+    if(!resolve||Math.abs(read()-target)>.065)return;
+    hint.clear();c.quiet();const end=resolve;resolve=null;layout();end();
+  }
+  async function tap(){
+    if(busy)return;
+    c.stir();hint?.finish();busy=true;
+    const start=read(),end=resolve?target:+(start<.5);
+    await w.tween(.25+1.28*Math.abs(start-end),k=>move(w.mix(start,end,k)));
+    busy=false;release();
+  }
+  function bind(el){
+    el.onpointerdown=e=>{
+      if(busy||held)return;
+      c.stir();hint?.finish();el.setPointerCapture(e.pointerId);
+      held={id:e.pointerId,x:e.clientX,y:e.clientY,k:read()};
+    };
+    el.onpointermove=e=>{
+      if(e.pointerId!==held?.id)return;
+      const d=(axis==='x'?e.clientX:e.clientY)-held[axis];
+      c.stir();if(Math.abs(d)>3)held.drag=true;
+      if(held.drag)move(held.k+d/(at(1)[axis]-at(0)[axis]));
+    };
+    el.onpointerup=e=>{
+      if(e.pointerId!==held?.id)return;
+      const drag=held.drag;held=null;if(drag)release();else tap();
+    };
+    el.onpointercancel=()=>held=null;
+    el.onclick=e=>{if(!e.detail)tap();};
+  }
+  bind(handle);goal.onclick=tap;
+  function pull(k){
+    target=k;c.write('*'+word+'*');
+    const start=read();
+    hint=ui.cue(word,()=>at(read()),()=>at(k),v=>move(w.mix(start,k,.16*v)),offset);
+    bind(hint.tag);c.ready(word,()=>handle,()=>goal,tap);
+    return new Promise(end=>{resolve=end;layout();}).then(w.live(w.run));
+  }
+  target=1;layout();
+  return {pull,layout,clear:ui.clear,handle};
+};
