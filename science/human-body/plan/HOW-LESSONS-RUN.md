@@ -24,6 +24,12 @@ He knows it when he can find it, say what it does, find it on another person and
 - No food is good, bad, healthy, unhealthy or junk. Nothing about weight or looks.
 - Laptop, Chromebook and tablet sizes. No phones (Kas, 25 Dec 2026).
 
+- **Teach first.** A question never uses a word or an idea that no Show, He does or earlier lesson has given him.
+- **Another day** goes always offer wrong choices too. Where the plan says "the same questions" or "the same clues", keep the wrong choices of the step it repeats.
+- A choice that means *skin* is a picture of a bare arm with a feather on it, never a hand, so it can't be mixed up with hands.
+- A go that uses sound also shows it (the heart moves, rings leave the bell), so it works with the sound off. Only "what do I hear with" needs the sound itself.
+- Two or more science words that are new come a few at a time: show a step's words just before that step.
+
 ## The moving person
 
 - `plan/person/` has a working trial. `cut.py` cuts the figure we already have at the neck, shoulders, elbows, wrists, hips, knees and ankles, with a round end on both sides of each joint, and `pose.py` turns the joints. `poses.jpg` shows it waving, squatting and leaning. The skeleton and the muscles are in the same frame (953 x 2042), so they can be cut with the same shapes and laid on top.

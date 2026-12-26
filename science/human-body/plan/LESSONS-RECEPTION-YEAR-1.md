@@ -20,7 +20,7 @@ He can find his head, arms, hands, tummy, legs and feet, and move each one.
 
 | Step | Question | Clue |
 |---|---|---|
-| 1 | Lift my arm. (**arm**, leg) | "My arms are next to my chest." |
+| 1 | Lift my arm. (**arm**, leg) | "My arms are at my sides." |
 | 1 | Move my head. (**head**, foot) | "My head is at the top." |
 | 1 | Stamp my foot. (**foot**, hand) | "My feet are at the bottom." |
 | 2 | Pat my tummy. (**tummy**, head, leg) | "My tummy is in the middle." |
@@ -90,7 +90,7 @@ He knows a hand is a hand on everybody, and can pick its name.
 
 He knows which part does the job: kick, clap, jump, wave, eat, hug.
 
-**Show:** "My foot kicks." "My hands clap." "My legs jump."
+**Show:** "My foot kicks." "My hands clap." "My legs jump." "My mouth eats." "My hand waves." "My arms hug."
 
 | He does | What happens | The person says |
 |---|---|---|
@@ -104,7 +104,7 @@ He knows which part does the job: kick, clap, jump, wave, eat, hug.
 |---|---|---|
 | 1 | What kicks the ball? (**foot**, hand) | "The ball is on the ground." |
 | 1 | What claps? (**hands**, feet) | "They are at the ends of my arms." |
-| 1 | What jumps? (**legs**, arms) | "They bend, then they push." |
+| 1 | What jumps? (**legs**, arms) | "They go down to my feet." |
 | 2 | What picks up the cup? (**hand**, ear, foot) | "It has fingers to hold with." |
 | 2 | What nods to say yes? (**head**, hand, foot) | "It is at the top." |
 | 2 | What eats the apple? (**mouth**, ear, nose) | "It has teeth inside." |
@@ -119,7 +119,7 @@ He knows which part does the job: kick, clap, jump, wave, eat, hug.
 
 He knows washing with soap takes dirt and germs off. The full routine belongs to the Self-care app.
 
-**Show:** "I played outside. My hands are dirty." "Tiny germs are on them too." (a lens shows plain dots) "Some germs can make me ill." "Soap and water take them off."
+**Show:** "I played outside. My hands are dirty." "Tiny germs are on them too." (a lens shows plain dots) "Some germs can make me ill." "Soap and water take them off." "I wash before I eat, and after the toilet."
 
 | He does | What happens | The person says |
 |---|---|---|
@@ -137,7 +137,7 @@ He knows washing with soap takes dirt and germs off. The full routine belongs to
 | 2 | I am going to eat. What do I do first? (**wash my hands**, eat the apple) | "Look, there are germs on my hands." |
 | 2 | I have been to the toilet. What now? (**wash my hands**, play with the ball) | "Hands need a wash after the toilet." |
 | 2 | Look with the lens. Which hand needs a wash? (**looks clean but has dots**, no dots) | "Look for the tiny dots." |
-| 3 | Put 4 pictures in order. (**wet, soap, rinse, towel**) | "First, make the hands wet." |
+| 3 | Put 4 pictures in order. (**wet, soap, rinse, towel**) | "First, make the hands wet. Last, dry them." |
 | Another day | The child has paint on their hands: what comes next, and which hand needs a wash | The same clues |
 
 **Take care:** plain dots, no monster faces. Never say germs are everywhere. Say "One good wash is enough."
@@ -148,7 +148,7 @@ He knows washing with soap takes dirt and germs off. The full routine belongs to
 
 He knows a thirsty body needs a drink, a hungry body needs food, and food gives energy.
 
-**Show:** I sit down slowly, shoulders low. "I ran and ran. Now I am tired." "I am thirsty. I am hungry too."
+**Show:** I sit down slowly, shoulders low. "I ran and ran. Now I am tired." "My mouth is dry. I am thirsty." "My tummy rumbles. I am hungry."
 
 | He does | What happens | The person says |
 |---|---|---|
@@ -300,11 +300,11 @@ He knows eyes see and ears hear, because he has turned each one off.
 |---|---|---|
 | 1 | What do I see with? (**eyes**, ears) | "When these shut, it goes dark." |
 | 1 | What do I hear with? (**ears**, eyes) | "When I cover these, it goes quiet." |
-| 2 | My eyes are shut and a drum plays. What tells me? (**ears**, eyes, mouth) | "My eyes are shut. Listen." |
-| 2 | A kite flies past with no sound. What tells me? (**eyes**, ears, mouth) | "It makes no sound. Look." |
-| 3 | It is dark. The bell rings. What tells me? (**ears**, eyes) | "There is no light to see with." |
-| 3 | A bird sings behind a wall. What tells me? (**ears**, eyes, nose) | "The wall hides it." |
-| Another day | A phone rings in a bag. A silent rainbow appears | "I can't see it. Listen." / "It makes no sound. Look." |
+| 2 | My eyes are shut and a drum plays. Which part tells me? (**ears**, eyes, mouth) | "My eyes are shut. Listen." |
+| 2 | A kite flies past with no sound. Which part tells me? (**eyes**, ears, mouth) | "It makes no sound. Look." |
+| 3 | It is dark. The bell rings. Which part tells me? (**ears**, eyes) | "There is no light to see with." |
+| 3 | A bird sings behind a wall. Which part tells me? (**ears**, eyes, nose) | "The wall hides it." |
+| Another day | A phone rings in a bag. (**ears**, eyes, nose) A silent rainbow appears. (**eyes**, ears, mouth) | "I can't see it. Listen." / "It makes no sound. Look." |
 
 **Take care:** every sound starts soft, only when he starts it, and never more than two seconds.
 **At home:** shut your eyes together and say what you hear.
@@ -322,16 +322,17 @@ He knows the nose smells and the tongue tastes.
 | Puts the lid back | The steam stops | "Now I can't smell it." |
 | Brings the strawberry to my tongue | My face smiles | "It is sweet." |
 | Brings the lemon | My eyes screw up | "It is sour!" |
+| Brings a crisp | I lick my lips | "It is salty." |
 
 | Step | Question | Clue |
 |---|---|---|
 | 1 | What do I smell with? (**nose**, ears) | "The smell goes in when I breathe." |
 | 1 | What do I taste with? (**tongue**, eyes) | "It is inside my mouth." |
-| 2 | Dinner is cooking in the next room. What tells me? (**nose**, eyes, tongue) | "I can't see it or eat it yet." |
+| 2 | Dinner is cooking in the next room. Which part tells me? (**nose**, eyes, tongue) | "I can't see it or eat it yet." |
 | 2 | Is the crisp salty? What do I use? (**tongue**, ears, hand) | "I have to put it in my mouth." |
 | 3 | Which one tastes sour? (**lemon**, strawberry, bread) | "It made me screw up my eyes." |
 | 3 | Which one can I smell? (**pot with its lid off**, pot with its lid on) | "Look for the steam." |
-| Another day | An orange is peeled behind me. An ice lolly touches my tongue | "It is behind me. Breathe in." / "It is in my mouth." |
+| Another day | An orange is peeled behind me. Which part tells me? (**nose**, eyes, tongue) An ice lolly is in my mouth. Which part tells me it is sweet? (**tongue**, ears, nose) | "It is behind me. Breathe in." / "It is in my mouth." |
 
 **Take care:** the questions are about the person's taste, never his. Nobody is told they should like a food.
 **At home:** smell four things in the kitchen. He doesn't have to taste any.
@@ -349,6 +350,7 @@ He knows skin feels, and skin is all over him, not only on his hands.
 | Brushes it on my foot, my tummy, my cheek | Each place answers | "My foot feels it too." |
 | Touches the ice to my hand | I pull my hand back a little | "Cold!" |
 | Touches the stone to my hand | My fingers close on it | "Hard." |
+| Touches the bark to my hand | I pull my hand away and shake my head | "Rough. I don't like that one. I can stop." |
 
 | Step | Question | Clue |
 |---|---|---|
@@ -358,9 +360,9 @@ He knows skin feels, and skin is all over him, not only on his hands.
 | 2 | Which one feels soft? (**feather**, stone, ice) | "It bends when I touch it." |
 | 3 | My eyes are shut. I feel something hard and warm. (**warm mug**, ice, feather) | "It has a hot drink in it." |
 | 3 | Can my tummy feel the feather? (**yes**, no) | "Skin covers all of me." |
-| Another day | Cat, bark, wet sponge: which is soft, rough, wet? | "Think how it feels to stroke it." |
+| Another day | Which is soft? (**cat**, bark) Which is rough? (**bark**, cat) Which is wet? (**wet sponge**, stone, feather) | "Think how it feels to stroke it." / "Look for the drops of water." |
 
-**Take care:** many autistic children dislike some touches. The person says: "I don't like that one. I can stop." and pulls away from one of them.
+**Take care:** many autistic children dislike some touches. The person pulls away from the bark, and nobody makes them touch it again.
 **At home:** a bag of things to feel. He chooses, and he can stop.
 **Pictures:** `ice`, `stone`, `mug`, `bark`, `sponge`, `cat`. We have `feather`.
 
@@ -376,16 +378,16 @@ He can work out which sense will tell him.
 | Puts my hand in the hole | I feel it | "It is hard and cold." |
 | Opens the lid | The bell | "Now I see it. A bell!" |
 
-In every question only one sense can work, and opening the box afterwards shows if he was right.
+Every question asks "Which part tells me what it is?" Only one sense can work, and opening the box afterwards shows if he was right. Steam always looks the same, so eyes can't tell what is making it.
 
 | Step | Question | Clue |
 |---|---|---|
 | 1 | The box is shut and it rings. (**ears**, eyes) | "I can't see in. Listen." |
-| 1 | The box is shut and steam comes out. (**nose**, eyes) | "A smell is coming out." |
+| 1 | The box is shut and steam comes out. (**nose**, eyes) | "I can't see what it is. Sniff the steam." |
 | 1 | The box has a window and makes no sound. (**eyes**, ears) | "Look in at the window." |
 | 2 | My hand is in the hole. It is soft. (**skin**, nose, ears) | "My hand is touching it." |
 | 2 | My eyes are shut. A spoon is in my mouth. (**tongue**, eyes, ears) | "It is on my tongue." |
 | 3 | All five, with all five parts to choose from | The same clues |
-| Another day | New things: drum, orange, kite, sponge, lemon | The same clues |
+| Another day | New things: drum in the shut box (**ears**), orange in the shut box (**nose**), kite behind the window (**eyes**), sponge through the hole (**skin**), lemon on my tongue (**tongue**). 3 parts to choose from | The same clues |
 
 **Pictures:** `box`, `box-lid`, `box-window`, `bell-ribbon`, and things from lessons 12 to 14.
