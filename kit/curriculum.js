@@ -822,11 +822,11 @@
         { id: 'face',      name: 'My face',               skill: 'Parts of the face',       band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'In the mirror, touch your nose together.' },
         { id: 'name',      name: 'What is it called?',    skill: 'Naming body parts',       band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'In a family photo, find everybody’s nose.' },
         { id: 'useit',     name: 'What my body can do',   skill: 'What body parts do',      band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'Ask “What do you kick with?” while you play.' },
-        { id: 'more',      name: 'More parts',            skill: 'Body parts',              band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Bend and name: elbows, knees and neck while getting dressed.' },
+        { id: 'more',      name: 'Parts that bend',       skill: 'Body parts',              band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Walk with stiff legs together, then with knees that bend. Which is easier?' },
+        { id: 'handsfeet', name: 'My hands',              skill: 'Parts of the hand',       band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Try to pick up a sock without using your thumbs.' },
+        { id: 'feet',      name: 'My feet',               skill: 'Parts of the foot',       band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Make wet footprints on the floor and find the heel.' },
+        { id: 'label',     name: 'Label the body',        skill: 'Labelling the body',      band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Draw round him on a big sheet of paper and write the names on it together.' },
         { id: 'senses',    name: 'My senses',             skill: 'Senses',                  band: 'y1',   ukCode: 'DfE-Y1-S-Sense', aet: ['aet-sensory'], homeTip: 'At snack time ask one question at a time: “Which part tells you it is crunchy? It is sweet?”' },
-        { id: 'label',     name: 'Label the body',        skill: 'Labelling the body',      band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Draw round him on a big sheet of paper and stick on sticky-note labels together.' },
-        { id: 'handsfeet', name: 'My hands',              skill: 'Parts of the hand',       band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Name thumb, fingers, nails and palm while washing hands together.' },
-        { id: 'feet',      name: 'My feet',               skill: 'Parts of the foot',       band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Name toes, heel and ankle while putting on socks.' },
         { id: 'facesmall', name: 'The whole face',        skill: 'Parts of the face',       band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Name chin, cheeks, forehead and eyebrows while washing his face.' },
         { id: 'back',      name: 'Front and back',        skill: 'Body parts',              band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Look at a back view of a doll or a photo: where is the back, the bottom, the heel?' },
         { id: 'every',     name: 'Every part',            skill: 'Labelling the body',      band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Label a drawing of a body together, then cover one label and ask which it was.' },
@@ -3375,7 +3375,7 @@
   }
 
   var api = {
-    version: 68,
+    version: 69,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
