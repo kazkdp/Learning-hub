@@ -1493,9 +1493,9 @@
         { id: 'fish-birds', name: 'Above and below', skill: 'Fish and birds', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look for a feather on a walk. Ask which kind of animal it came from.' },
         { id: 'amphibians', name: 'A frog grows up', skill: 'Amphibians', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look for frogspawn in a pond in spring. Look, but leave it there.' },
         { id: 'reptiles', name: 'The lizard warms up', skill: 'Reptiles', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Feel a stone in the Sun and a stone in the shade. Ask which one a lizard would like.' },
-        { id: 'mammals', name: 'Fur and milk', skill: 'Mammals', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Name a pet with fur.' },
-        { id: 'animal-parts', name: 'What is it covered in?', skill: 'Animal body comparison', band: 'y1', ukCode: 'DfE-Y1-S-AnimalParts', aet: ['aet-flex', 'aet-learn'], homeTip: 'Look at two animals in a book. Find one part that is the same.' },
-        { id: 'two-diets', name: 'Plant eaters and meat eaters', skill: 'Herbivores and carnivores', band: 'y1', ukCode: 'DfE-Y1-S-Diets', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look at a pet or a bird. What does it eat?' },
+        { id: 'mammals', name: 'Fur and milk', skill: 'Mammals', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look at a pet or a picture of one together. Ask what covers its body.' },
+        { id: 'animal-parts', name: 'Five drawers', skill: 'Sorting animals into groups', band: 'y1', ukCode: 'DfE-Y1-S-AnimalParts', aet: ['aet-flex', 'aet-learn'], homeTip: 'Take two toy animals. Ask what is the same and what is different.' },
+        { id: 'two-diets', name: 'Dinner time', skill: 'Herbivores and carnivores', band: 'y1', ukCode: 'DfE-Y1-S-Diets', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look at animals in a field or a book. Ask what they are eating.' },
         { id: 'mixed-diet', name: 'Eating both', skill: 'Omnivores', band: 'y1', ukCode: 'DfE-Y1-S-Diets', aet: ['aet-flex', 'aet-learn'], homeTip: 'Watch a bird in the garden. Does it eat worms, berries or seeds?' },
         { id: 'animal-needs', name: 'What animals need', skill: 'What animals need to live', band: 'y2', ukCode: 'DfE-Y2-S-Needs', aet: ['aet-comm', 'aet-learn'], homeTip: 'Put out a dish of water for the birds together.' },
         { id: 'babies-grow', name: 'Babies grow up', skill: 'Young animals and adults', band: 'y2', ukCode: 'DfE-Y2-S-Grow', aet: ['aet-learn', 'aet-comm'], homeTip: 'Look at a photo of a young animal and its mother. The eggs we eat have no chick inside.' },
@@ -3383,7 +3383,7 @@
   }
 
   var api = {
-    version: 78,
+    version: 79,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,

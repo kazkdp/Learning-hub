@@ -30,30 +30,30 @@ const Animals = (() => {
     ]
   }, {
     id: 'mammals', band: 'y1', ref: '14', name: 'Fur and milk',
-    line: 'Open the burrow', skill: 'Mammals',
+    line: 'Stroke the cat and find her kittens.', skill: 'Mammals',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Fur, and milk for the babies' },
-      { note: 'Pets are mammals too' },
-      { note: 'People are mammals too' }
+      { note: 'Find fur, and see babies drink milk' },
+      { note: 'Tell a mammal from a frog and a bird' },
+      { note: 'Find new mammals, and know that people are mammals' }
     ]
   }, {
-    id: 'animal-parts', band: 'y1', ref: '16', name: 'What is it covered in?',
-    line: 'Peep through the card', skill: 'Animal body comparison',
+    id: 'animal-parts', band: 'y1', ref: '16', name: 'Five drawers',
+    line: 'Look closely and find the right drawer.', skill: 'Sorting animals into groups',
     branch: 'aet-flex', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Tell the group from the coat' },
-      { note: 'Same parts and different parts' },
-      { note: 'Sort every group he has met' }
+      { note: 'Choose between two groups' },
+      { note: 'Choose between three groups, and compare two animals' },
+      { note: 'Use all five groups' }
     ]
   }, {
-    id: 'two-diets', band: 'y1', ref: '17', name: 'Plant eaters and meat eaters',
-    line: 'Feed the animals', skill: 'Herbivores and carnivores',
+    id: 'two-diets', band: 'y1', ref: '17', name: 'Dinner time',
+    line: 'Put the food down and see who comes.', skill: 'Herbivores and carnivores',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Feed the rabbit and the heron' },
-      { note: 'Garden animals and their food' },
-      { note: 'Sort herbivores and carnivores' }
+      { note: 'See who eats plants and who eats animals' },
+      { note: 'Give each animal its dinner' },
+      { note: 'Tell what new animals are by what they eat' }
     ]
   }, {
     id: 'mixed-diet', band: 'y1', ref: '18', name: 'Eating both',
