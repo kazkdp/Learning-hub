@@ -121,7 +121,7 @@ Bring them alive in a small way, as home is: the app's clouds drift in the sky, 
 - `check-game` and `check-all` pass.
 - **Every word tapped once in every world that has it,** normal and flipped, at the middle of the thing and near its edge. Every tag looked at once in every world.
 - Twelve questions in a row in stages 14 and 16, watching only the joins. No flash of home, no blank.
-- Stages 13 to 16 and 19 looked at with your own eyes at 1366×650 and 390×844, with the four checks in `LEARNED.md`.
+- Stages 13 to 16 and 19 looked at with your own eyes at 1366×650 and 820×1180, with the four checks in `LEARNED.md`.
 - One old save that is already past stage 19, and one play in calm mode.
 - The page is never wider than the window.
 - Don't test the rest again. Play one question in stages 1, 12, 17, 18 and 25 to see they still open.

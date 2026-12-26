@@ -658,7 +658,7 @@ The thermometer, rain gauge, tracks, handles, signs, week strip, shadows and all
 ## 29. After each phase
 
 - `node tools/check-game.mjs science/living-earth.html` passes. `check-all` will say that the new stages aren't in `kit/curriculum.js` yet: that one message is expected, because Claude adds them. Nothing else may fail.
-- Played in a browser at 1366×650 and 390×844, clicking only what can be seen, with no console errors. Every new question seen once, with one wrong answer for each kind.
+- Played in a browser at 1366×650 and 820×1180, clicking only what can be seen, with no console errors. Every new question seen once, with one wrong answer for each kind.
 - One play in calm mode, and one with taps only, for each new kind of question and each game.
 - Stages 1 to 12 still work.
 - Commit and push the phase, then start the next.

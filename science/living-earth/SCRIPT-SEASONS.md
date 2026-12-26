@@ -142,6 +142,6 @@ The rules in `SCRIPT-2.md` section 14 hold: no text, faces, people or animals, p
 - Change only `science/living-earth.html` and files inside `science/living-earth/`. Raise `?v=` for every file you change. Never push to `main`.
 - `check-game` and `check-all` pass.
 - Every changed or new question has been seen once, with one wrong answer for each kind. Every "Meet it first" line has been heard once on an old save that is already at stage 11.
-- Stages 6 and 8 to 12 have been looked at with your own eyes at 1366×650 and 390×844, using the four checks in `LEARNED.md`.
+- Stages 6 and 8 to 12 have been looked at with your own eyes at 1366×650 and 820×1180, using the four checks in `LEARNED.md`.
 - Don't test the rest of the app again. Play one question in stages 1, 7, 13 and 25 to see they still open.
 - Add a short part to `HANDOVER.md` called "Seasons": what you tested, what you didn't, and anything different from this script. No screenshots.
