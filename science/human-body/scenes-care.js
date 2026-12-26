@@ -4,7 +4,7 @@
   const S = window.BodyScenes = window.BodyScenes || {};
   S.care = {
     cleanhands: { beats: [
-      { enter: 'me' },
+      { enter: 'meSoft' },
       { does: 'muddy', say: 'I played outside. My hands are dirty.' },
       { enter: 'wash' },
       { does: 'lens', say: 'Tiny germs are on them too.' },
@@ -25,31 +25,28 @@
     foodwater: { beats: [
       { enter: 'side' },
       { does: 'sit', say: 'I ran and ran. Now I am tired.' },
-      { does: 'nod', say: 'My mouth is dry. I am thirsty.' },
+      { say: 'My mouth is dry. I am thirsty.' },
       { does: 'tummy', say: 'My tummy rumbles. I am hungry.' },
       { pull: 'tipGlass', tag: 'drink', ask: 'Bring me the water, and tip it.', then: 'Water! I needed that.' },
-      { pull: 'bite', bite: 1, tag: 'eat', rest: false, ask: 'Bring the banana to my mouth.' },
-      { pull: 'bite', bite: 2, tag: 'eat', rest: false, ask: 'One more bite.' },
-      { pull: 'bite', bite: 3, tag: 'eat', ask: 'And one more.', then: 'Food gives me energy.' },
-      { pull: 'standUp', tag: 'pull', ask: 'Pull me up.', then: 'Now I can run again!' },
+      { pull: 'bite', tag: 'eat', ask: 'Bring the banana to my mouth.', then: 'Food gives me energy.' },
+      { auto: 'standUp', then: 'Now I can run again!' },
     ], end: 'Now you tell me what I need.' },
 
     // ---------- Year 2 (the pictures are well.js) ----------
     needs: { beats: [
-      { enter: 'me' }, { stand: [0.3, 1], tall: [0.3, 0.9] },
+      { enter: 'meSoft' }, { stand: [0.3, 1], tall: [0.3, 0.9] },
       { prop: 'ball', off: [0, 0], at: [0.62, 0.46], tallAt: [0.72, 0.36], h: 170 }, { prop: 'drum', off: [0, 0], at: [0.84, 0.46], tallAt: [0.72, 0.56], h: 190, say: 'There are things I like, and things I need.' },
       { clear: 'all' },
       { prop: 'glass-water', off: [0, 0], at: [0.56, 0.5], tallAt: [0.72, 0.3], h: 200, say: 'I need water.' }, { prop: 'need-food', off: [0, 0], at: [0.73, 0.5], tallAt: [0.72, 0.5], h: 170, say: 'I need food.' }, { prop: 'air', off: [0, 0], at: [0.9, 0.5], tallAt: [0.72, 0.68], h: 130, say: 'I need air.' },
       { clear: 'all' }, { stand: [0.5, 1] },
       { close: 'breathe', from: 'chest' }, { does: 'puff', say: 'I ran fast. Now I puff.' },
       { pull: 'airIn', tag: 'in', rest: false, ask: 'Pull the air in.' }, { pull: 'airOut', tag: 'out', ask: 'Let the air out.' },
-      { does: 'breath', say: 'Slower now.' },
-      { pull: 'airIn', tag: 'in', rest: false, ask: 'Pull it in again.' }, { pull: 'airOut', tag: 'out', ask: 'Let it out slowly.', then: 'I need air, all the time.' },
+      { say: 'Slower now.' }, { say: 'I need air, all the time.' },
       { close: 'dryFace', from: 'head', say: 'My lips are dry.' },
       { pull: 'sipWater', tag: 'drink', rest: false, ask: 'Bring me the water.', then: 'I needed water.' },
       { back: 'head' }, { enter: 'side' }, { does: 'tummy', say: 'My tummy rumbles.' },
       { pull: 'feed', food: 'sandwich', gives: 'energy', late: 1200, tag: 'eat', ask: 'Bring me the sandwich.', then: 'I needed food.' },
-      { enter: 'three' }, { does: 'wave', who: 'all', say: 'Everybody needs water, food and air.' },
+      { enter: 'threeSoft' }, { say: 'Everybody needs water, food and air.' },
     ], end: 'Now you tell me what I need.' },
 
     foodjobs: { beats: [
@@ -69,9 +66,8 @@
     moving: { beats: [
       { enter: 'runner' },
       { say: 'I am resting. My heart beats slowly.' },
-      { does: 'runNow', say: 'I run. My heart beats faster.' },
       { pull: 'run', tag: 'run', rest: false, ask: 'Pull me along, and look at my heart.', then: 'Boom, boom! Faster.' },
-      { say: 'I breathe faster too.' }, { say: 'A fast heart is fine. It is working.' },
+      { say: 'I run. My heart beats faster.' }, { say: 'I breathe faster too.' }, { say: 'A fast heart is fine. It is working.' },
       { pull: 'slow', tag: 'slow', rest: false, ask: 'Now pull it back.', then: 'Now it slows down.' },
       { say: 'Moving often makes my heart and muscles strong.' }, { say: 'Rest is good for me too.' },
       { move: 'Now you. March ten steps. Feel your chest.', does: 'march' },
@@ -96,13 +92,12 @@
       { enter: 'sleepRoom' },
       { does: 'yawn', say: 'I am tired. My eyes close.' }, { does: 'dim', say: 'Dim light helps me get sleepy.' },
       { does: 'hearts', say: 'Look at my heart, and my chest.' },
-      { pull: 'moonIn', tag: 'pull', rest: false, ask: 'Pull the Moon up.', then: 'Good night.' },
+      { auto: 'moonIn', rest: false, then: 'Good night.' },
       { say: 'My heart still beats. I still breathe.' },
       { pull: 'nightOn', tag: 'pull', rest: false, ask: 'Pull the Moon on. Look at my knee.', then: 'I am mending. My bones grow a tiny bit.' },
       { say: 'My body grows and mends while I sleep.' },
-      { pull: 'sunUp', tag: 'pull', rest: false, ask: 'Pull the Sun up.', then: 'Good morning! I have energy.' },
-      { does: 'stretch' },
-      { enter: 'kidRoom' }, { does: 'jump' },
+      { auto: 'sunUp', rest: false, then: 'Good morning! I have energy.' },
+      { enter: 'kidRoomSoft' },
       { say: 'If I sleep only a little, I feel tired.' }, { say: 'If I can’t sleep, I rest quietly. That helps too.' }, { say: 'Everybody needs sleep.' },
     ], end: 'Now you tell me about sleep.' },
 
@@ -149,7 +144,7 @@
       { say: 'My muscles are stronger too.' },
       { enter: 'castArms', say: 'This arm was hurt. The cast keeps it still.' },
       { pull: 'sixWeeks', tag: 'weeks', rest: false, ask: 'Pull the 6 weeks.', then: 'I couldn\u2019t use it.' },
-      { pull: 'castOff', tag: 'pull', rest: false, ask: 'Take the cast off.', then: 'It got weaker, and thinner.' },
+      { auto: 'castOff', rest: false, then: 'It got weaker, and thinner.' },
     ], end: 'Now you tell me.', before: { 1: { beats: [
       { enter: 'stairsRoom', say: 'I moved most days for 8 weeks.' },
       { pull: 'climb', tag: 'climb', rest: false, ask: 'Send me up the stairs.', then: 'Easy! I am not puffed.' },
@@ -162,7 +157,8 @@
 
     habits: { beats: [
       { enter: 'side' }, { stand: [0.4, 1], tall: [0.4, 0.9] }, { say: 'What I do most days adds up.' }, { say: 'One different day is fine.' },
-      { pull: 'feed', food: 'cake', gives: 'party', late: 1500, tag: 'eat', ask: 'I am at a party. Give me the cake.', then: 'One party is fine!' },
+      { say: 'I am at a party.' },
+      { auto: 'feed', food: 'cake', gives: 'party', late: 1500, then: 'One party is fine!' },
       { enter: 'nights', say: 'This is a week of short sleep.' },
       { pull: 'shortNights', tag: 'nights', rest: false, ask: 'Pull the 7 nights.', then: 'I am so tired. It is hard to think.' },
       { does: 'again', say: 'Now a week of long sleep.' },
@@ -179,7 +175,7 @@
     ], end: 'Now you tell me.' } } },
 
     medicines: { beats: [
-      { enter: 'kid' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
+      { enter: 'kidSoft' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
       { prop: 'medicine-bottle', off: [0, 0], at: [0.7, 0.45], tallAt: [0.7, 0.4], h: 300, say: 'Medicine can help me get well.' }, { clear: 'all' },
       { prop: 'tell-adult', off: [0, 0], at: [0.7, 0.45], tallAt: [0.7, 0.4], h: 380, say: 'A grown-up I trust gives it to me.' },
       { say: 'Some children take medicine every day. That helps them.' }, { say: 'I only take it the way my grown-up showed me.' }, { clear: 'all' },
@@ -195,11 +191,11 @@
       { enter: 'glassRoom' }, { does: 'shake', say: 'This drink has alcohol in it.' },
       { pull: 'glassAway', tag: 'move', rest: false, ask: 'Move the glass to the adults\u2019 shelf.', then: 'Alcohol is not for children.' },
       { say: 'It harms a growing body.' },
-      { enter: 'kid' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
+      { enter: 'kidSoft' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
       { prop: 'vape', off: [0, 0], at: [0.7, 0.45], tallAt: [0.7, 0.4], h: 260, say: 'This is a vape. It can harm my lungs.' },
       { say: 'I say no, and I tell a grown-up.' },
     ], end: 'Now you tell me.' }, 2: { beats: [
-      { enter: 'kid' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
+      { enter: 'kidSoft' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
       { prop: 'sweet-bottle', off: [0, 0], at: [0.7, 0.45], tallAt: [0.7, 0.4], h: 300, say: 'Some medicine looks like sweets.' },
       { say: 'If it is not mine, I leave it.' }, { say: 'I tell a grown-up.' },
       { say: 'My own medicine helps me. The right amount helps.' },

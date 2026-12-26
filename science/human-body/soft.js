@@ -293,7 +293,9 @@
   const drop = (t) => t * t;
   const rise = (t) => 1 - drop(1 - t);
   const crouch = (C, v) => C.ground({ hipR: v, hipL: v, kneeR: -2 * v, kneeL: -2 * v, ankleR: v, ankleL: v });
-  const jump = (C, v) => [[{ ...crouch(C, 0), y: -(24 + v) * C.size }, 450, rise], [crouch(C, 0), 420, drop], [{ dip: 1 }, 120, ease, 'stamp'], [{ dip: 0 }, 300]];
+  // Keep the handle travel independent of the small, flat-footed bend.
+  const ready = (C, v) => ({ ...crouch(C, v * 5), dip: v });
+  const jump = (C, v) => [[{ ...ready(C, 0), y: -(24 + v) * C.size }, 450, rise], [crouch(C, 0), 420, drop], [{ dip: 1 }, 120, ease, 'stamp'], [{ dip: 0 }, 300]];
   function clap(C) {
     const y = C.point('chest')[1] + 144 * C.size;
     const hands = (gap) => C.both([C.mid() - gap * C.size, y]);
@@ -316,6 +318,15 @@
     return [[{ feather: 1, featherX: x + 18, featherY: y }, 750], [{ featherX: x + 6 }, 750]];
   }
   const MOVES = {
+    muddy: () => Object.assign([[{ mudR: 1, mudL: 1 }, 350], [{ armR: 14, armL: 14, elbowR: 48, elbowL: 48 }, 1200]], { stay: true }),
+    sip: (_, C) => {
+      const [x, y] = C.point('mouth'), up = C.reach('handR', [x - 12 * C.size, y + 36 * C.size]);
+      return [[{ glass: 1 }, 400], [up, 1550], [{ glassR: 32, drink: 1 }, 1150]];
+    },
+    munch: (_, C) => {
+      const [x, y] = C.point('mouth'), up = C.reach('handR', [x - 6 * C.size, y + 52 * C.size]);
+      return [[{ sandwich: 1 }, 400], [up, 1550], [up, 500], [{ sandwichBite: 0.4 }, 350]];
+    },
     armFelt: (_, C) => felt(C, 'arm'),
     footFelt: (_, C) => felt(C, 'foot'),
     tummyFelt: (_, C) => felt(C, 'tummy'),
@@ -345,7 +356,7 @@
       const hands = clap(C), shut = hands.set(1);
       return [[hands.set(0), 1100], [shut, 650], [shut, 240], [shut, 450, ease, 'clap']];
     },
-    jump: (still, C) => [[crouch(C, 18), 800], ...(still ? [[crouch(C, 0), 220]] : jump(C, 18))],
+    jump: (still, C) => [[ready(C, 1), 800], ...(still ? [[ready(C, 0), 220]] : jump(C, 18))],
     punt: (_, C) => [[{ ball: 1 }, 450], [{ hipR: 10 }, 650], [{ hipR: 18, ballX: -104 * C.size, ballR: -120 }, 900, rise]],
 
     nod: () => again(2, [[{ nod: 1 }, 520], [{ nod: 0 }, 560]]),
@@ -361,7 +372,8 @@
   };
   const PULLS = {
     handsIn: clap,
-    down: (C) => ({ from: 0, to: 23, goal: 11, point: 'tummy', set: (v) => crouch(C, v), hang: [1.6, 0],
+    down: (C) => ({ from: 0, to: 23, goal: 11, at: (v) => C.point('tummy', crouch(C, v)),
+      set: (v) => ready(C, v / 23), hang: [1.6, 0],
       after: async (P, v) => {
         for (const [pose, ms, curve, sound] of jump(P, v)) {
           if (sound) root.BodySounds?.play(sound);

@@ -376,15 +376,19 @@
       return { from: 0, to: 1, goal: 0.85, point: 'handR', hang: [1.2, 0.4], set: (v) => Object.assign(mix(low, up, k(v, 0, 0.55)), { glass: 1, glassR: -62 * k(v, 0.5, 1), drink: k(v, 0.55, 1), head: 14 - 22 * k(v, 0.4, 1) }),
         at: (v) => { const p = C.point('handR', mix(low, up, k(v, 0, 0.55))); return [p[0] + 20, p[1] - 70 * k(v, 0.5, 1)]; },
         after: async (P) => { P.base = Object.assign({}, P.base, { head: 0 }); await P.to({ drink: 1 }, 700); return P.to(Object.assign({ glass: 0, glassR: 0, head: 0 }, { armR: P.base.armR, elbowR: P.base.elbowR }), 700); } }; },
-    // one bite of the banana (bite: which one, of three): the warm light spreads a little further each time
-    bite: (C, b) => { const n = b.bite || 1, m = C.point('mouth', {}), low = C.reach('handR', [m[0] + 100, m[1] + 200]), up = C.reach('handR', [m[0] + 26, m[1] + 118 - n * 20]);
-      return { from: 0, to: 1, goal: 0.8, point: 'handR', hang: [1.2, 0.4], set: (v) => Object.assign(mix(low, up, v), { banana: 1, bananaBite: (n - 1) * 0.17, energy: (n - 1) * 0.34 }),
-        after: async (P) => { await P.to(up, 140); await P.to({ bananaBite: n * 0.17 }, 80); await P.to({ nod: 1 }, 180); await P.to({ nod: 0 }, 220); await P.to({ energy: n * 0.34 }, 900); P.base = Object.assign({}, P.base, { energy: n * 0.34 });
-          return n < 3 ? P.to(low, 420) : P.to({ banana: 0, armR: P.base.armR, elbowR: P.base.elbowR }, 500); } }; },
-    // up off the chair, and then a run on the spot
+    // One bite lights the whole body.
+    bite: (C) => {
+      const m = C.point('mouth', {}), low = C.reach('handR', [m[0] + 100, m[1] + 200]), up = C.reach('handR', [m[0] + 26, m[1] + 98]);
+      return { from: 0, to: 1, goal: 0.8, point: 'handR', hang: [1.2, 0.4], set: (v) => ({ ...mix(low, up, v), banana: 1 }),
+        after: async (P) => {
+          await P.to(up, 250); await P.to({ bananaBite: 0.17 }, 250);
+          P.base.energy = 1;
+          return P.to({ energy: 1, banana: 0, armR: P.base.armR, elbowR: P.base.elbowR }, 1100);
+        } };
+    },
     standUp: (C) => { const sat = Object.assign({}, C.base), up = Object.fromEntries(Object.keys(sat).map((k) => [k, k === 'chair' ? 1 : 0]));
       return { from: 0, to: 1, goal: 0.7, point: 'headTop', hang: [1.3, 0], set: (v) => { const o = mix(sat, up, v); delete o.y; return Object.assign(C.ground(o), { energy: 1 }); },
-        after: async (P) => { P.base = {}; await P.to(Object.assign({}, up, { energy: 1 }), 300); await P.to({ chair: 0 }, 300); await P.play('run'); return true; } }; },
+        after: async (P) => { P.base = {}; await P.to(Object.assign({}, up, { energy: 1 }), 300); return P.to({ chair: 0 }, 500); } }; },
   };
 
   /* ---------- the two pictures ---------- */

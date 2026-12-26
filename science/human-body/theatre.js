@@ -987,10 +987,14 @@
     return BodyHands.follow(HOST(), way);
   });
   async function pullPerson(b) {
-    const f = current(), P = whoOf(f); let M = P && (P.PULLS || BodyPerson.PULLS)[b.pull], far = 0;
+    const f = current(), P = whoOf(f); let M = P && (P.PULLS || BodyPerson.PULLS)[b.pull || b.auto], far = 0;
     if (typeof M === 'function') M = M(P, b);
     if (!P || !M) return true;
-    if (!await pull(b, Object.assign({}, M, { at: (v) => figPoint(f, M.at ? M.at(v) : P.point(M.point, M.set(v))), set: (v) => { far = v; P.set(M.set(v)); } }))) return false;
+    // Follow the same path and finish in the same state, without asking for a turn.
+    if (b.auto) {
+      far = M.to;
+      if (!await tween(b.ms || 1500, (t) => P.set(M.set(M.from + (M.to - M.from) * t)))) return false;
+    } else if (!await pull(b, Object.assign({}, M, { at: (v) => figPoint(f, M.at ? M.at(v) : P.point(M.point, M.set(v))), set: (v) => { far = v; P.set(M.set(v)); } }))) return false;
     // (late: how long until his words come, when what happens has to be seen first, such as food reaching my mouth)
     const said = b.then ? (b.late ? wait(b.late).then((ok) => ok && say(b.then)) : say(b.then)) : wait(700), whole = b.body && body && BodyPerson.of(body.el);
     if (whole) whole.play(b.body);   // the whole of me, beside the close-up, does something too
@@ -1089,7 +1093,7 @@
     if (b.lift) { const ok = await lift(b); return ok && b.say ? say(b.say) : ok; }
     if (b.home) return home(b);
     if (b.send) { const ok = await send(b); return ok && b.say ? say(b.say) : ok; }
-    if (b.pull) return pullPerson(b);
+    if (b.pull || b.auto) return pullPerson(b);
     if (b.slide || b.twist) return pullThing(b);
     if (b.brush) return brushBeat(b);
     if (b.zones) return layZones(b);

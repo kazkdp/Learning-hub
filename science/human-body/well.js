@@ -60,7 +60,7 @@
   const GIVE = {
     energy: async (P) => { P.base = Object.assign({}, P.base, { energy: 1 }); return await P.to({ energy: 1 }, 1300) && await P.play('run') && (P.base = {}, true); },
     mend: async (P) => { P.base = { lens: 1 }; return await P.to({ graze: 0 }, 2400) && wait(900).then(() => { P.base = {}; return true; }); },
-    party: async (P) => (P.base = {}, await P.play('nod')) && wait(500).then(() => true),   // one party: nothing changes
+    party: async () => true,   // one party: nothing changes
     well: async (P) => await P.to({ lights: 1 }, 1500) && wait(1300).then(() => true),
   };
   const FOOD = { bread: 50, egg: 40, orange: 40, sandwich: 50, cake: 40 };

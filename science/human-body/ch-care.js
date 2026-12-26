@@ -30,7 +30,7 @@
       { q: 'I have food. Where does it go in?', view: 'side', a: 'mouth', opts: ['mouth', 'ear', 'tummy'], tip: 'I chew it first.', after: 'Food goes in at my mouth.', do: 'munch' },
       { q: 'I ate my lunch. How do I feel?', view: 'side', a: 'full', opts: ['full', 'hungry'], tip: 'The food is inside me now.', after: 'Food gives me energy.', do: 'perk' },
     ],
-    picnic: [thirsty('I am thirsty. What do I need?', 'kid', 'Thirsty means I need a drink.', 'bread'), hungry('I am hungry. What do I need?', 'kid', 'Hungry means I need to eat.', 'hat'), energy('kidRoom')],
+    picnic: [thirsty('I am thirsty. What do I need?', 'kidSoft', 'Thirsty means I need a drink.', 'bread'), hungry('I am hungry. What do I need?', 'kidSoft', 'Hungry means I need to eat.', 'hat'), { ...energy('kidRoomSoft'), do: null }],
   };
   // Year 2: a question with its wrong answers, clue and what is said after; o: view or prop, do, say
   const ask = (q, a, wrong, tip, after, o) => Object.assign({ q, a, opts: [a].concat(wrong), tip, after }, q.split(/(?<=[.?!]) /).length > 1 ? { say: q.split(/(?<=[.?!]) /) } : {}, o);
@@ -41,7 +41,7 @@
   Object.assign(BANKS, {
     // what my body needs
     needNow: [ask('My lips are dry. What do I need?', 'water', ['ball'], 'I need a drink.', 'I needed water.', { view: 'dryFace', do: 'sipIt' }), ask('My tummy rumbles. What do I need?', 'food', ['hat'], 'It is empty.', 'I needed food.', { view: 'side', do: 'munch' })],
-    likeIt: [ask('Which one do I like, but not need?', 'drum', ['water', 'food'], 'My body doesn’t need it. It is for fun.', 'I like my drum. My body doesn’t need it.', { view: 'me', do: 'nod' })],
+    likeIt: [ask('Which one do I like, but not need?', 'drum', ['water', 'food'], 'My body doesn’t need it. It is for fun.', 'I like my drum. My body doesn’t need it.', { view: 'meSoft' })],
     air: [ask('Who needs air?', 'everybody', ['onlyRunners'], 'I breathe when I sleep too.', 'Everybody needs air.', { view: 'asleepBreath', do: 'sleepAir' })],
     // different foods, different jobs
     job: [ask('I want energy to run. Which food?', 'bread', ['orange'], ENERGY, 'Bread gives me energy.', { view: 'side', do: 'perk' }), ask('I want food that helps me mend. Which one?', 'egg', ['pasta'], MEND, 'An egg helps me mend.', { view: 'grazed', do: 'mended' }), ask('What helps keep me well?', 'orange', ['bread'], WELL, 'Oranges help keep me well.', { view: 'side', do: 'lit' })],
@@ -59,7 +59,7 @@
     clean: [ask('The hand is washed. Can germs go from it to the apple?', 'no', ['yes'], 'Look for the dots.', 'No. The germs stop here.', { view: 'germsClean', do: 'eatClean' })],
     germsDay: [touched('This is a cup at school. I touched it. Where are the germs?', 'germsCup', 'cup', 'Some stay on the cup.'), soapy('germsCup')].map((g, i) => (i ? g : { ...g, opts: ['cup', 'onBook'] })),
     // sleep
-    asleep: [ask('I am asleep. What still works?', 'heart', ['feet'], 'It never stops.', 'My heart still beats.', { view: 'sleepNight', do: 'hearts' }), ask('I slept well. How do I feel?', 'energy', ['tired'], 'Sleep rests my body.', 'I have energy.', { view: 'sleepMorning', do: 'stretch' })],
+    asleep: [ask('I am asleep. What still works?', 'heart', ['feet'], 'It never stops.', 'My heart still beats.', { view: 'sleepNight', do: 'hearts' }), ask('I slept well. How do I feel?', 'energy', ['tired'], 'Sleep rests my body.', 'I have energy.', { view: 'sleepMorning' })],
     graze: [ask('What happens to my graze while I sleep?', 'mends', ['bigger'], 'My body mends itself.', 'It mends.', { view: 'sleepGraze', do: 'mending' }), ask('I slept only a little. How do I feel?', 'tired', ['energy'], 'My body wanted more rest.', 'I am tired. I need more sleep.', { view: 'sleepLittle', do: 'yawn' })],
     sleepy: [ask('Which helps me get sleepy?', 'dimLight', ['loudDrum', 'running'], 'It is calm and quiet.', 'Dim light helps me get sleepy.', { view: 'sleepEvening', do: 'dim' }), ask('Who needs sleep?', 'everybody', ['onlyBabies'], 'Every body needs rest.', 'Everybody needs sleep.', { view: 'sleepNight' })],
     noon: [ask('The baby is asleep at noon. What is its body doing?', 'growing', ['nothing'], 'Babies grow very fast.', 'The baby is growing.', { view: 'babyNoon', do: 'babyGrow' })],
