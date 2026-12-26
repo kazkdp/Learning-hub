@@ -60,7 +60,7 @@
         { note: 'Move the sound', mix: [{ k: 'follow', path: ['drum'].concat(EAR3), thing: 'sound', n: 2, views: ['earSound'] }, { k: 'tap', pool: EAR3, n: 3, views: ['earSound'] }] },
         { note: '3 labels', mix: [{ k: 'label', pool: EAR3, n: 3, views: ['earSection'] }, { k: 'follow', path: ['drum'].concat(EAR3), thing: 'sound', n: 0, views: ['earSound'] }] },
       ] },
-    { id: 'gameWho', name: 'Game: Who am I?', short: 'Who am I?', band: 'y4', skill: 'Bones, muscles, teeth and food', noJump: true, sidetrackable: true, gateNeed: 6, after: ['food/label', 'teeth/jobs'],
+    { id: 'gameWho', name: 'Game: Who am I?', short: 'Who am I?', band: 'y4', skill: 'Bones, muscles, teeth and food', noJump: true, sidetrackable: true, gateNeed: 6, after: ['food/place', 'teeth/jobs'],
       line: 'I am hiding! Listen to my clues, then pick who I am.',
       steps: [
         { note: '3 to choose from', mix: [{ k: 'who', bank: 'y34', n: 3 }] },

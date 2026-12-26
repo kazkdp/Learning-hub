@@ -499,6 +499,7 @@ body.is-answered #hearQuestion { opacity: .3; pointer-events: none; }
   .cards:has(> .has-pic:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
   .cards:has(> .has-pic:nth-child(5):last-child) .answer-card.has-pic { padding: 8px 4px; }
   .cards:has(> .has-pic:nth-child(5):last-child) .card-pic :is(.crop-svg, .paper-pic) { max-width: 100%; }
+  .cards.is-labels:has(> .has-pic:nth-child(5):last-child) .answer-card.has-pic.lh-btn { font-size: clamp(.78rem, 1.02vw, 1.1rem); padding: 8px 0; }   /* a whole word, never cut (oesophagus) */
 }
 /* The Year 3 pictures with a whole room, beach or plate in them fill the place for the picture on every screen. */
 .big-pic .crop-svg.wide:has(.light-room, .den, .sunny, .plate-jars, .plate-groups, .rib-case, .tent-up) { width: min(96%, 760px); }

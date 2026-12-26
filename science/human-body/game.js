@@ -1170,7 +1170,8 @@
       sound('tick');
       const l = it.labels.find((x) => x.id === id), u = it.u;
       if (it.kind === 'place') unGhost(id);
-      else { const g = document.createElementNS(NS, 'g'); g.innerHTML = tagSvg(l, AT.BY[id].name, u, 'placed'); layer('marks').appendChild(g.firstChild); }
+      if (it.kind !== 'place' || it.spec.names) {   // (names: a part that goes back in gets its name hung on it)
+        const g = document.createElementNS(NS, 'g'); g.innerHTML = tagSvg(l, AT.BY[id].name, u, 'placed'); layer('marks').appendChild(g.firstChild); }
       const d = layer('marks').querySelector('.dot[data-part="' + id + '"]'); if (d) d.classList.add('done');
       clearSlot(id);
       if (btn) { btn.classList.add('is-used'); btn.disabled = true; }   // its place stays: the other names don't move
