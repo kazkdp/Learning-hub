@@ -19,3 +19,14 @@ All five pieces have separate boxes. Check the leg overlay at the hip and toes.
 The bones start a little lower and the bony foot is slightly longer. The hand shows most of its palm.
 OK   sheet-side: outline matches 100%, 74 KB, green background
 
+Part 6 group C - sheets 1 to 5
+Original landscape sheets are 1536 x 1024 PNGs. The painted greens vary slightly around #00FF00 across the set. The script keys them out.
+All 30 named cut-outs have their own boxes. The lens centre is clear.
+sheet-hands - Only three curled fingertips are distinct in profile. Check the grip and scale the separate thumb to the hand.
+sheet-heads - Align by eyes when swapping hair. The messy hair extends beyond the tidy silhouette.
+OK   sheet-heads: outline matches 100%, 151 KB, green background
+OK   sheet-hands: outline matches 100%, 102 KB, green background
+OK   sheet-wash: outline matches 100%, 106 KB, green background
+OK   sheet-food-1: outline matches 100%, 143 KB, green background
+OK   sheet-food-2: outline matches 100%, 175 KB, green background
+
