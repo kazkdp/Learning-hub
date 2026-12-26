@@ -13,8 +13,58 @@ const known = require('./known.js');
     await page.clock.pauseAt(new Date('2026-10-02T12:00:03Z'));
     await known.open(page);
     const wait = ms => page.clock.runFor(ms);
-    await page.goto(url + '?ch=outside');
+    // ONLY=sleep,weeks or ONLY=bones/jobs,food/jobs skips the outside integration checks.
+    const only = process.env.ONLY?.split(',').map(id => id.trim());
+    await page.goto(url + (only ? '?ch=care' : '?ch=outside'));
     await known(page);
+    if (!only) await checkOutside(page, wait);
+    await page.evaluate(() => { myBodyGame.S.paused = true; });
+    // (PART=1/4 node scenes.cjs plays every fourth one: run the four parts side by side)
+    const [part, parts] = (process.env.PART || '1/1').split('/').map(Number);
+    const all = (await page.evaluate(() =>
+      Object.entries(BodyScenes).flatMap(([ch, scenes]) => Object.keys(scenes).map(k => [ch, k]))));
+    const matches = ([ch, key], id) => id === key || id === ch + '/' + key;
+    if (only) for (const id of only) {
+      const found = all.filter(pair => matches(pair, id));
+      assert(found.length, 'Unknown scene ' + id);
+      assert.equal(found.length, 1, 'Use chapter/id for ' + id);
+    }
+    const scenes = all.filter((pair, i) => only ? only.some(id => matches(pair, id)) : i % parts === part - 1);
+    // Exercise each complete animation and its interactive turns in isolation.
+    for (const pair of scenes) {
+      await page.evaluate(([ch, key]) => {
+        window.complete = null;
+        Theatre.play(BodyScenes[ch][key], { clothed: ch === 'outside' || ch === 'care' }).then(result => { window.complete = result; });
+      }, pair);
+      let completed = false;
+      for (let tries = 0; tries < 25; tries++) {
+        // WebP pose decoding runs in real time even with an accelerated lesson clock.
+        if (await page.evaluate(([ch, key]) => BodyScenes[ch][key].beats.some(b => b.pose), pair)) await page.waitForTimeout(80);
+        await wait(12000);
+        const state = await page.evaluate(() => ({
+          done: window.complete, turn: document.querySelector('.th-turn') && Theatre.turnAt
+        }));
+        if (state.done) { completed = true; break; }
+        if (!state.turn) continue;
+        if (state.turn.from) {
+          await page.mouse.move(...state.turn.from); await page.mouse.down();
+          await wait(300);
+          for (const p of state.turn.via || []) await page.mouse.move(...p, { steps: 4 });
+          await page.mouse.move(...state.turn.to, { steps: 6 }); await page.mouse.up();
+        } else await page.mouse.click(...state.turn.to);
+      }
+      if (!completed) {
+        errors.push(pair);
+        await page.screenshot({ path: '/tmp/body-scene-' + pair.join('-') + '.png' });
+        console.log('Incomplete', pair);
+      }
+    }
+    console.log('Checked', scenes.length, 'teaching scenes');
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exitCode = 1; });
+
+async function checkOutside(page, wait) {
     await page.evaluate(() => {
       const g = myBodyGame;
       g.coach.hideAllCards(); g.S.started = true;
@@ -87,41 +137,4 @@ const known = require('./known.js');
     await click('#hearQuestion');
     assert.equal(await page.evaluate(() => lines.filter(t => t === 'Put the names on the picture.').length), 1);
     console.log('Two taps complete the teaching drag, full instructions only on request');
-    await page.evaluate(() => { myBodyGame.S.paused = true; });
-    // (PART=1/4 node scenes.cjs plays every fourth one: run the four parts side by side)
-    const [part, parts] = (process.env.PART || '1/1').split('/').map(Number);
-    const scenes = (await page.evaluate(() =>
-      Object.entries(BodyScenes).flatMap(([ch, scenes]) => Object.keys(scenes).map(k => [ch, k])))).filter((_, i) => i % parts === part - 1);
-    // Exercise each complete animation and its interactive turns in isolation.
-    for (const pair of scenes) {
-      await page.evaluate(([ch, key]) => {
-        window.complete = null;
-        Theatre.play(BodyScenes[ch][key], { clothed: ch === 'outside' || ch === 'care' }).then(result => { window.complete = result; });
-      }, pair);
-      let completed = false;
-      for (let tries = 0; tries < 25; tries++) {
-        // WebP pose decoding runs in real time even with an accelerated lesson clock.
-        if (await page.evaluate(([ch, key]) => BodyScenes[ch][key].beats.some(b => b.pose), pair)) await page.waitForTimeout(80);
-        await wait(12000);
-        const state = await page.evaluate(() => ({
-          done: window.complete, turn: document.querySelector('.th-turn') && Theatre.turnAt
-        }));
-        if (state.done) { completed = true; break; }
-        if (!state.turn) continue;
-        if (state.turn.from) {
-          await page.mouse.move(...state.turn.from); await page.mouse.down();
-          await wait(300);
-          for (const p of state.turn.via || []) await page.mouse.move(...p, { steps: 4 });
-          await page.mouse.move(...state.turn.to, { steps: 6 }); await page.mouse.up();
-        } else await page.mouse.click(...state.turn.to);
-      }
-      if (!completed) {
-        errors.push(pair);
-        await page.screenshot({ path: '/tmp/body-scene-' + pair.join('-') + '.png' });
-        console.log('Incomplete', pair);
-      }
-    }
-    console.log('Checked', scenes.length, 'teaching scenes');
-    assert.deepEqual(errors, []);
-  } finally { await browser.close(); }
-})().catch(e => { console.error(e); process.exitCode = 1; });
+}

@@ -35,8 +35,10 @@
       const j = on01(a.jaw), b = a.bits || 0; put(e.low, 300, 640 + 96 * j); put(e.food, 300, 366 + 60 * j, [1, 1 - 0.12 * (1 - j)]);
       see(e.big, 1 - on01(b)); see(e.some, on01(b) - on01(b - 1)); see(e.small, on01(b - 1));
     }, {}, { point: () => [300, 560], PULLS: { jawDown: { from: 0, to: 1, goal: 0.6, at: (v) => [300, 590 + 96 * v], hang: [1.7, 0.2], set: (v) => ({ jaw: v }), after: async (K) => {
-      const b = Math.min(2, (K.a.bits || 0) + 1); K.base = { bits: b }; if (!await K.to({ jaw: 1 }, 160) || !await K.to({ jaw: 0 }, 260)) return false; sound('stamp', 0.5);
-      return await K.to({ bits: b, jaw: 0.3 }, 240) && await K.to({ jaw: 0 }, 220) && await K.to({ jaw: 0.25 }, 220) && K.to({ jaw: 0 }, 200); } } } });
+      K.base = { bits: 2 };
+      if (!await K.to({ jaw: 1 }, 250) || !await K.to({ jaw: 0 }, 550)) return false;
+      sound('stamp', 0.5);
+      return K.to({ bits: 2 }, 700); } } } });
   });
   A.addView('chewing', { box: [0, 0, 600, 760], hits: { teeth: [{ p: [[80, 200], [520, 200], [520, 520], [80, 520]] }] }, anchors: { teeth: [300, 300] }, draw: () => ready(wrap('chewer', {}, '<rect x="24" y="20" width="552" height="720" rx="120" fill="#A9524F"/><rect x="24" y="20" width="552" height="720" rx="120" fill="none" stroke="#E3A79C" stroke-width="26"/>' +
     '<g transform="translate(300 100) scale(1 -1)">' + jawRow() + '</g>' + m('low', jawRow()) + m('food', m('big', mid('bread-bite', 0, 0, 200)) + m('some', mid('bread-bits', -56, 6, 124) + mid('bread-bits', 62, 12, 110)) + m('small', mid('bread-bits', -70, 16, 92) + mid('bread-bits', 8, 20, 88) + mid('bread-bits', 82, 16, 84)))) , { chews: 1 }) });

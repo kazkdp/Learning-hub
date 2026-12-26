@@ -6,7 +6,7 @@
      'tentUp'       poles (0 not shown, 1 shown through the cloth)
      'hingeDoor'    door (0 shut, 1 open)
      'dogBones'     a dog's skeleton, to find its skull and its ribs
-     'boneMe'       me with my bones showing, who can dance
+     'boneMe'       me with my bones showing
    On the person from the side (BodyPerson.EXTRA): legBones (0 to 1: my leg's own bones), longBone (0 to 1: one long bone, with no knee),
      joint (0 far away, 1 in my knee), steps (0 or 1). Views 'legSide' (bones showing), 'stiffSide' (one long bone), 'climbSide' (on the stairs).
    Muscles (EXTRA.muscles, 0 or 1: they show): shoulderM, thighM, calfM, tummyM, bottomM, backM, chestM (0 long and thin, 1 short, fat and
@@ -204,6 +204,18 @@
   A.addView('muscleStairs', { box: [-60, -84, 680, 986], hits: sideHits, anchors: sideAt, draw: () => lit(BP.svg('side', null, { muscles: 1, steps: 1 })) });
   const frontAt = Object.assign({}, Object.fromEntries(Object.keys(A.hits('muscles')).map((id) => [id, A.anchor('muscles', id)])), { head: [288, 40], hand: A.anchor('front', 'hand') });
   A.addView('muscleMe', { box: bb, hits: A.hits('muscles'), anchors: frontAt, draw: () => lit(BP.svg('body', null, SHOW)) });
+
+  // Whole-body labels only. Keep the separate pieces for placement and individual muscle lights.
+  const boneHits = A.hits('skeleton');
+  BP.softView('boneMe', 'body', {
+    box: bb, hits: boneHits, layers: ['skin', 'bones'],
+    anchors: Object.fromEntries(Object.keys(boneHits).map(id => [id, A.anchor('skeleton', id)])),
+    arms: ['shoulder', 'humerus', 'upperArmBone', 'elbow', 'forearm', 'forearmBones', 'handBones'],
+  });
+  BP.softView('muscleMe', 'body', {
+    box: bb, hits: A.hits('muscles'), anchors: frontAt, layers: ['skin', 'muscles'],
+    arms: ['shoulderMuscle', 'biceps', 'forearmMuscles', 'hand'],
+  });
 
   /* ---------- answer cards ---------- */
   const P = A.props = A.props || {}, still = ready;

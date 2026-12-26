@@ -1041,15 +1041,6 @@
     return ladder.result(S.plan, !S.missed, { support: S.support, impulsive: !!res.impulsive });
   }
   // Right first time (or right after help): the star, a few words, then on.
-  // My skeleton is whole: it stands up on its own feet and dances, and it dances with his hand.
-  function boneDance(it) {
-    it.then = 'I am ready! Pull my hand, and I dance.';
-    setTimeout(() => {
-      if (current !== it) return;
-      const svg = svgEl(), g = document.createElementNS(NS, 'g'); g.innerHTML = BodyPerson.svg('body', ['skin', 'bones']);
-      svg.innerHTML = ''; svg.appendChild(g); it.M = BodyPerson.of(g); GAMES.mend.dance(it);
-    }, motionOK() ? 900 : 0);
-  }
   function right(at) {
     if (S.solved || (S.paused && !S.demo)) return;
     S.solved = true;
@@ -1074,7 +1065,6 @@
     putName(it);
     if (gameOf(it) && gameOf(it).done) gameOf(it).done(it);
     if (it.does && window.BodyPerson) { const P = BodyPerson.of(fig()); if (P) { layer('glows').innerHTML = ''; P.play(it.does); } }   // the answer is the reward: the part he found moves
-    if (it.spec.dance && !S.demo) boneDance(it);
     if (it.after) it.after(it);   // "press and watch": what happens next is the answer
     if (S.demo) return;
     const res = coach.guard ? coach.guard.finishItem(!S.missed) : { ms: null, impulsive: false };

@@ -376,15 +376,19 @@
       return { from: 0, to: 1, goal: 0.85, point: 'handR', hang: [1.2, 0.4], set: (v) => Object.assign(mix(low, up, k(v, 0, 0.55)), { glass: 1, glassR: -62 * k(v, 0.5, 1), drink: k(v, 0.55, 1), head: 14 - 22 * k(v, 0.4, 1) }),
         at: (v) => { const p = C.point('handR', mix(low, up, k(v, 0, 0.55))); return [p[0] + 20, p[1] - 70 * k(v, 0.5, 1)]; },
         after: async (P) => { P.base = Object.assign({}, P.base, { head: 0 }); await P.to({ drink: 1 }, 700); return P.to(Object.assign({ glass: 0, glassR: 0, head: 0 }, { armR: P.base.armR, elbowR: P.base.elbowR }), 700); } }; },
-    // one bite of the banana (bite: which one, of three): the warm light spreads a little further each time
-    bite: (C, b) => { const n = b.bite || 1, m = C.point('mouth', {}), low = C.reach('handR', [m[0] + 100, m[1] + 200]), up = C.reach('handR', [m[0] + 26, m[1] + 118 - n * 20]);
-      return { from: 0, to: 1, goal: 0.8, point: 'handR', hang: [1.2, 0.4], set: (v) => Object.assign(mix(low, up, v), { banana: 1, bananaBite: (n - 1) * 0.17, energy: (n - 1) * 0.34 }),
-        after: async (P) => { await P.to(up, 140); await P.to({ bananaBite: n * 0.17 }, 80); await P.to({ nod: 1 }, 180); await P.to({ nod: 0 }, 220); await P.to({ energy: n * 0.34 }, 900); P.base = Object.assign({}, P.base, { energy: n * 0.34 });
-          return n < 3 ? P.to(low, 420) : P.to({ banana: 0, armR: P.base.armR, elbowR: P.base.elbowR }, 500); } }; },
-    // up off the chair, and then a run on the spot
+    // One bite lights the whole body.
+    bite: (C) => {
+      const m = C.point('mouth', {}), low = C.reach('handR', [m[0] + 100, m[1] + 200]), up = C.reach('handR', [m[0] + 26, m[1] + 98]);
+      return { from: 0, to: 1, goal: 0.8, point: 'handR', hang: [1.2, 0.4], set: (v) => ({ ...mix(low, up, v), banana: 1 }),
+        after: async (P) => {
+          await P.to(up, 250); await P.to({ bananaBite: 0.17 }, 250);
+          P.base.energy = 1;
+          return P.to({ energy: 1, banana: 0, armR: P.base.armR, elbowR: P.base.elbowR }, 1100);
+        } };
+    },
     standUp: (C) => { const sat = Object.assign({}, C.base), up = Object.fromEntries(Object.keys(sat).map((k) => [k, k === 'chair' ? 1 : 0]));
       return { from: 0, to: 1, goal: 0.7, point: 'headTop', hang: [1.3, 0], set: (v) => { const o = mix(sat, up, v); delete o.y; return Object.assign(C.ground(o), { energy: 1 }); },
-        after: async (P) => { P.base = {}; await P.to(Object.assign({}, up, { energy: 1 }), 300); await P.to({ chair: 0 }, 300); await P.play('run'); return true; } }; },
+        after: async (P) => { P.base = {}; await P.to(Object.assign({}, up, { energy: 1 }), 300); return P.to({ chair: 0 }, 500); } }; },
   };
 
   /* ---------- the two pictures ---------- */
@@ -392,10 +396,10 @@
      further out there, so the taps and names of the arm and the hand are turned out about the shoulder. */
   function softView(view, name, o) {
     const S = (root.BodySoftArt || {})[name], who = ART[name]; if (!S || !who) return;
-    const sh = who.parts.upperArmR.at, mid = who.parts.head.at[0], ARMS = ['arm', 'hand', 'elbow', 'wrist', 'finger', 'thumb'];
+    const sh = who.parts.upperArmR.at, mid = who.parts.head.at[0], ARMS = o.arms || ['arm', 'hand', 'elbow', 'wrist', 'finger', 'thumb'];
     const outward = ([x, y]) => { const left = x > mid, p = through(turn(S.wider, sh), [left ? 2 * mid - x : x, y]); return [left ? 2 * mid - p[0] : p[0], p[1]]; };
     const each = (all, f) => Object.fromEntries(Object.entries(all).map(([id, v]) => [id, ARMS.includes(id) ? f(v) : v]));
-    A.addView(view + 'Soft', { box: o.box, anchors: each(o.anchors, outward), draw: () => (o.under || '') + svg(name, null, null, true),
+    A.addView(view + 'Soft', { box: o.box, anchors: each(o.anchors, outward), draw: () => (o.under || '') + svg(name, o.layers || null, null, true),
       hits: each(o.hits, (L) => L.map((q) => Object.assign({}, q, q.c ? { c: outward(q.c) } : { p: q.p.map(outward) }))) });
   }
   if (A && ART.body) {   // 'front', and its ears can be tapped too
@@ -494,5 +498,5 @@
     hits: Object.assign(pairs(238.8, { arm: [[56, 122], [78, 146], [56, 176], [34, 204], [22, 200], [30, 178], [50, 150]], hand: { c: [21, 214], r: 21 }, leg: [[74, 240], [106, 240], [104, 346], [82, 346], [76, 290]], foot: { c: [93, 364], r: 19 } }),
       { head: one([[120, 0], [152, 14], [160, 50], [146, 82], [120, 93], [94, 82], [80, 50], [88, 14]]), tummy: one([[80, 150], [160, 150], [160, 206], [80, 206]]) }),
     anchors: { head: [120, 20], arm: [40, 180], hand: [21, 212], leg: [90, 290], foot: [93, 364], tummy: [120, 180] } });
-  root.BodyPerson = { svg, of, EXTRA, mix, SIT, places, order, more, numbers, lessMotion, MOVES, PULLS, THINGS, back, ARTS: { me: 'body', side: 'side', kid: 'child', babe: 'baby', elder: 'older' } };
+  root.BodyPerson = { svg, softView, of, EXTRA, mix, SIT, places, order, more, numbers, lessMotion, MOVES, PULLS, THINGS, back, ARTS: { me: 'body', side: 'side', kid: 'child', babe: 'baby', elder: 'older' } };
 })(window);

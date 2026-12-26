@@ -925,20 +925,6 @@
         const hit = mend.open(it).find((id) => it.M.SLOTS[id].kind === kind && (!it.M.SLOTS[id].needs || it.M.isOn(it.M.SLOTS[id].needs)));
         if (hit) { S.support = 'assisted'; mend.home(it, p, hit); } else G.tip(MENDCLUE[kind]);
       },
-      // Used by the skeleton puzzle only.
-      dance(it) {
-        const M = it.M, svg = G.svgEl(); let d = null; M.play('dance');
-        if (S.demo) return;
-        const near = (q) => ['handR', 'handL', 'footR', 'footL'].map((n) => { const x = M.point(n); return [Math.hypot(x[0] - q.x, x[1] - q.y), n]; }).sort((a, b) => a[0] - b[0])[0];
-        svg.addEventListener('pointerdown', (e) => { const q = G.svgPoint(e), n = near(q); if (G.current() !== it || n[0] > 90 * M.size) return; d = { id: e.pointerId, n: n[1], x: q.x, y: q.y }; it.held = true; svg.setPointerCapture(e.pointerId); });
-        svg.addEventListener('pointermove', (e) => {
-          if (!d || e.pointerId !== d.id) return;
-          const q = G.svgPoint(e), s = d.n.endsWith('R') ? 1 : -1, v = Math.max(-1, Math.min(1, (d.n.startsWith('hand') ? (d.y - q.y) / (260 * M.size) : s * (d.x - q.x) / (130 * M.size)) * s));
-          M.set(BodyPerson.PULLS.dance.set(v));
-        });
-        const up = (e) => { if (!d || e.pointerId !== d.id) return; d = null; M.play('dance').then(() => { if (!d) it.held = false; }); };
-        svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
-      },
       said: () => 'I am ready.',
       async demo(it, o) {
         const M = it.M, on = (xy) => () => { const m = G.svgEl().getScreenCTM(); return [xy[0] * m.a + m.e, xy[1] * m.d + m.f]; };
