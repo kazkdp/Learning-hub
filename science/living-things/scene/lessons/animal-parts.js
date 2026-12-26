@@ -46,9 +46,6 @@ LivingScene.lessons['animal-parts']=(()=>{
     const k=s.drawers[i];
     return {x:centre-travel*k,y:base(i)+depth*k};
   }
-  function knob(w,s,i){
-    const {x,y}=front(s,i);return w.toPic(x+90,y);
-  }
   function drawer(g,d,s,i,t){
     const {x,y}=front(s,i),k=s.drawers[i],name=groups[i];
     if(k>0){
@@ -196,7 +193,7 @@ LivingScene.lessons['animal-parts']=(()=>{
       });
     };
     w.frame.layout=layout;layout();
-    let guide,tap;
+    let tap;
     if(s.words){
       tap=F.cue(api,'tap');tap.style.left='29%';tap.style.top='35%';
     }
@@ -215,8 +212,11 @@ LivingScene.lessons['animal-parts']=(()=>{
       },
       done:()=>!s.cards.length||q.one
     });
-    if(inspect&&!q.one)guide=handles(api,ui,s,indices,spots);
-    await complete;guide?.remove();tap?.remove();
+    if(s.words)for(const el of spots){
+      const drop=el.onclick;
+      el.onclick=()=>s.picked?drop():c.say(el.dataset.part);
+    }
+    await complete;tap?.remove();
     lens?.clear();cue.remove();ui.clear();w.frame.layout=null;
   }
   async function turn(api){
@@ -228,9 +228,7 @@ LivingScene.lessons['animal-parts']=(()=>{
       await f.say(facts[i]);
     }
     for(const i of [3,4]){
-      const name=groups[i];c.write('*pull*');
-      await LivingScene.stroke(api,{name,line:'pull',point:k=>w.toPic(centre+90-travel*k,base(i)+depth*k),
-        set:k=>s.drawers[i]=k,offset:[-218,0],size:59});
+      await slide(w,i,1);
       const {x,y}=front(s,i),a=tile(s.stacks[i].pop(),x+52,y-42,66);
       s.cards.push(a);
       await w.tween(1.25,k=>{
@@ -259,52 +257,11 @@ LivingScene.lessons['animal-parts']=(()=>{
     const names=q.animal?[q.animal]:q.order,indices=q.groups.map(n=>groups.indexOf(n));
     const s=start(api,q.groups,layout(names));s.words=q.step===3;
     if(q.id==="drawer-skin")s.cards[0].patch=true;
-    if(q.one)s.drawers[indices[0]]=1;
+    if(q.one)await slide(api.w,indices[0],1);
     const scoring=q.animal?{...result,
       allow:(t,el)=>result.allow({name:el.dataset.part}),
       wrong:(t,el)=>result.wrong({name:el.dataset.part},el)}:result;
     await carry(api,q,scoring,indices,true);
-  }
-  function handles(api,ui,s,indices,spots){
-    const {w,c}=api;
-    let held,moving;
-    const guide=F.cue(api,'pull');guide.style.left="29%";
-    function set(i,k){
-      for(const j of indices)s.drawers[j]=i===j?w.clamp(k):0;
-    }
-    for(const [j,i] of indices.entries()){
-      const handle=ui.mark('pull '+groups[i],()=>knob(w,s,i),'walker');
-      handle.dataset.pull=groups[i];
-      const drop=spots[j].onclick;
-      spots[j].onclick=()=>{
-        if(s.picked)drop();
-        else c.say(groups[i]);
-      };
-      async function toggle(){
-        if(moving||s.flying)return;
-        moving=true;
-        const from=s.drawers[i],end=from>.9?0:1;
-        await w.tween(.65,k=>set(i,w.mix(from,end,k)));moving=false;
-      }
-      handle.onpointerdown=e=>{
-        if(held||moving||s.flying)return;
-        c.stir();handle.setPointerCapture(e.pointerId);
-        held={id:e.pointerId,x:e.clientX,k:s.drawers[i]};
-      };
-      handle.onpointermove=e=>{
-        if(held?.id!==e.pointerId)return;
-        const dx=e.clientX-held.x;c.stir();
-        if(Math.abs(dx)>3)held.drag=true;
-        if(held.drag)set(i,held.k-dx/(travel*w.cam.s));
-      };
-      handle.onpointerup=e=>{
-        if(held?.id!==e.pointerId)return;
-        if(!held.drag)toggle();held=null;
-      };
-      handle.onpointercancel=()=>held=null;
-      handle.onclick=e=>{if(!e.detail)toggle();};
-    }
-    return guide;
   }
   const where=(step,id,n,ask,tip,options,day=false)=>go(step,id,sort,ask,tip,options,{animal:n,groups:options,day});
   where(1,'rabbit','rabbit','Where does the *rabbit* go?',soft,['mammal','bird']);

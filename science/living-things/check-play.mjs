@@ -358,18 +358,11 @@ async function sceneLesson(id,probe,errors) {
       }
       await speed(3);
     }
-    for(const n of ['bird','mammal']){
-      await page.locator(pull(n)).waitFor();await wait(770);await speed(1);
-      const a=await centre(pull(n)),s=await page.evaluate(()=>LivingThingsGame.scene.w.cam.s);
-      await page.mouse.move(a.x,a.y);await page.mouse.down();await page.mouse.move(a.x-40*s,a.y+28*s,{steps:9});
-      await page.mouse.up();
-      const k=await page.evaluate(i=>LivingThingsGame.scene.w.S.drawers[i],n==='bird'?3:4);
-      if(Math.abs(k-.5)>.035)errors.push('Half pull stopped at '+k);
-      if(n==='bird')await still('5   Halfway out',scene);
-      await press(pull(n));await wait(1150);
-      if(n==='mammal')await still('6   Out onto the table',scene);
-      await speed(2);
-    }
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.drawers[3]>.4);
+    await speed(1);await still('5   Bird drawer opening',scene);
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.cards.length===2);
+    await wait(580);await still('6   Out onto the table',scene);
+    await speed(2);
     await page.locator('[data-look]').waitFor();await speed(1);
     await still('7   Both have legs',scene);
     await pullTo('[data-look]',-127,97);await wait(820);
