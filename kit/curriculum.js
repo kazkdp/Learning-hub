@@ -894,13 +894,14 @@
       range: ['y1', 'y4'],
       ukCode: 'DfE-Y4-S-Teeth',
       aet: ['aet-learn', 'aet-comm'],
-      summary: 'The parts of the mouth, then the four kinds of teeth (incisors, canines, premolars, molars), what each kind does, which teeth suit which food, and the teeth of meat-eaters and plant-eaters. Year 1 to Year 4.',
+      summary: 'The parts of the mouth, then the four kinds of teeth (incisors, canines, premolars, molars), what each kind does, which teeth suit which food, the teeth of meat-eaters and plant-eaters, and how brushing keeps teeth strong. Year 1 to Year 4.',
       stages: [
         { id: 'mouth',   name: 'Inside my mouth',              skill: 'Parts of the mouth',        band: 'y1', ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],  homeTip: 'In a mirror, point to your lips, teeth, tongue and gums and name each one.' },
         { id: 'kinds',   name: 'Kinds of teeth',               skill: 'Kinds of teeth',            band: 'y4', ukCode: 'DfE-Y4-S-Teeth', aet: ['aet-learn'], homeTip: 'In a mirror, find the flat front teeth (incisors) and the pointed ones (canines).' },
         { id: 'jobs',    name: 'What teeth do',                skill: 'What teeth do',             band: 'y4', ukCode: 'DfE-Y4-S-Teeth', aet: ['aet-learn'], homeTip: 'At a meal, name the teeth you use: “I bite with my incisors, I chew with my molars.”' },
         { id: 'food',    name: 'Which teeth for this food?',   skill: 'Which teeth for this food', band: 'y4', ukCode: 'DfE-Y4-S-Teeth', aet: ['aet-learn'], homeTip: 'Bite an apple slowly together: which teeth bite, and which teeth chew?' },
-        { id: 'animals', name: 'Meat-eaters and plant-eaters', skill: 'Animal teeth',              band: 'y4', ukCode: 'DfE-Y4-S-Teeth', aet: ['aet-flex'],  homeTip: 'Look at a picture of a dog’s or cat’s teeth and find the long pointed canines.' }
+        { id: 'animals', name: 'Meat-eaters and plant-eaters', skill: 'Animal teeth',              band: 'y4', ukCode: 'DfE-Y4-S-Teeth', aet: ['aet-flex'],  homeTip: 'Look at a picture of a dog’s or cat’s teeth and find the long pointed canines.' },
+        { id: 'brush',   name: 'Keep my teeth strong',         skill: 'Looking after teeth',       band: 'y4', ukCode: 'DfE-Y4-S-Teeth', aet: ['aet-indep'], homeTip: 'Brush together, and let him brush along the gums, where the sticky film grows. If brushing feels horrible, a softer brush or a milder toothpaste can help.' }
       ]
     },
     'science/human-body/food.html': {
@@ -915,16 +916,14 @@
       range: ['y4', 'y8'],
       ukCode: 'DfE-Y4-S-Digest',
       aet: ['aet-learn'],
-      summary: 'Where food goes in and how it leaves the body, the journey from the mouth to the large intestine, labelling the organs and their jobs, then KS3: big and small molecules, enzymes, villi and the blood, gut bacteria, and explaining digestion. Year 4 to Year 8.',
+      summary: 'Where food goes in and how it leaves the body, the journey from the mouth to the large intestine, where each organ sits, and what each one does to the food, then KS3: big and small molecules, enzymes, villi and the blood, gut bacteria, and explaining digestion. Year 4 to Year 8.',
       stages: [
         { id: 'inout',    name: 'In and out',                          skill: 'The food’s journey',             band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'After a meal, ask: “Where did the food go in? Where is it now?” and point to the tummy.' },
         { id: 'journey',  name: 'The food’s journey',                  skill: 'The food’s journey',             band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Trace the journey on his body with a finger: mouth, down the food pipe, stomach, intestines.' },
-        { id: 'label',    name: 'Label the inside',                    skill: 'Labelling the digestive system', band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Draw a simple body outline together and add the stomach and food pipe.' },
         { id: 'place',    name: 'Put the parts in place',              skill: 'Where the organs are',           band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Ask him to point to where his stomach is on his own body (under the ribs, a little to the left).' },
-        { id: 'jobs',     name: 'What each part does',                 skill: 'What each part does',            band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Name one part and ask for its one job: “The stomach…?” “Churns the food.”' },
+        { id: 'jobs',     name: 'What each part does',                 skill: 'What each part does',            band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Name one part and ask for its one job: “The stomach…?” “Churns the food.” Chew a bite together and say “Smaller bits!”' },
         { id: 'gameGap', name: 'Game: Fill the gap', skill: 'What each part does', band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-comm'], homeTip: 'Say “My … churns my food” and offer a silly answer: he puts you right.' },
         { id: 'order',    name: 'The whole journey in order',           skill: 'The food’s journey',             band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'Write the parts on cards and lay them out in order from the mouth.' },
-        { id: 'check',    name: 'What’s missing? Which is wrong?',     skill: 'Spotting the wrong one',         band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-flex'],  homeTip: 'Swap two of the cards on purpose and let him find the mistake.' },
         { id: 'gameFeed', name: 'Game: Feed the body', skill: 'The food’s journey', band: 'y4', ukCode: 'DfE-Y4-S-Digest', aet: ['aet-learn'], homeTip: 'At a snack, ask which teeth he is using, then where the food goes next.' },
         { id: 'broken',   name: 'Big molecules, small molecules',      skill: 'Digesting food',                 band: 'y7', ukCode: 'KS3-S-Digest',    aet: ['aet-learn'], homeTip: 'Use a chain of beads: the whole chain is starch, one bead is a sugar. Digestion breaks the chain.' },
         { id: 'enzymes',  name: 'Enzymes',                             skill: 'Enzymes',                        band: 'y7', ukCode: 'KS3-S-Digest',    aet: ['aet-learn'], homeTip: 'Cut a bead chain with scissors: the scissors are the enzyme, and they are not used up.' },
@@ -3378,7 +3377,7 @@
   }
 
   var api = {
-    version: 74,
+    version: 75,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
