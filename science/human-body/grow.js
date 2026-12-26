@@ -23,11 +23,31 @@
 
   /* ---------- the person who grows ---------- */
   const PIECES = BP.order(ART.child);
-  function between(years) {
-    let i = 0; while (i < AGES.length - 2 && years > AGES[i + 1][0]) i++;
-    const [y0, a, h0] = AGES[i], [y1, b, h1] = AGES[i + 1], t = part01(years, y0, y1), P = ART[a], Q = ART[b], m = P.parts.head.at[0], n = Q.parts.head.at[0], parts = {};
+  function between(years, L) {
+    L = L || AGES; let i = 0; while (i < L.length - 2 && years > L[i + 1][0]) i++;
+    const [y0, a, h0] = L[i], [y1, b, h1] = L[i + 1], t = part01(years, y0, y1), P = ART[a], Q = ART[b], m = P.parts.head.at[0], n = Q.parts.head.at[0], parts = {};
     PIECES.forEach((p) => { const u = P.parts[p], v = Q.parts[p]; parts[p] = { x: lerp(u.x - m, v.x - n, t), y: lerp(u.y, v.y, t) - 420, w: lerp(u.w, v.w, t), h: lerp(u.h, v.h, t), at: u.at && v.at ? [lerp(u.at[0] - m, v.at[0] - n, t), lerp(u.at[1], v.at[1], t) - 420] : u.at }; });
     return { a, b, t, tall: lerp(h0, h1, t), who: { box: [0, 0, 0, 420], pad: P.pad, parts } };
+  }
+  /* The same person anywhere else (ages.js), up to old age: BodyGrow.html(), then BodyGrow.painter(its <g>)(years, x, ground, units to a
+     centimetre, centimetres, numbers of the person). The feet stand on the ground at x. */
+  const LIFE = ART.older ? AGES.concat([[45, 'grown', 175], [75, 'older', 170]]) : AGES;
+  const allPieces = (names) => (f) => PIECES.map((p) => '<g data-p="' + p + '">' + names.map((n) => '<g data-age="' + n + '" display="none">' + f(ART[n].parts[p], ART[n]) + '</g>').join('') + '</g>').join('');
+  const html = () => { const all = allPieces([...new Set(LIFE.map((l) => l[1]))]); return '<g>' + all((o, P) => (o.shade ? image(o, o.shade, P.pad) : '')) + '</g><g>' + all((o) => image(o, o.src)) + '</g>'; };
+  function painter(who) {
+    const bits = PIECES.map((p) => [p, [...who.querySelectorAll('[data-p="' + p + '"]')].map((x) => [x, Object.fromEntries([...x.children].map((c) => [c.dataset.age, c]))])]);
+    return (years, x, ground, unit, cm, a) => {
+      const n = between(years, LIFE), T = BP.places(n.who, a || {}), same = n.a === n.b, young = same ? 1 : 1 - part01(n.t, 0.5, 0.72), old = same ? 1 : part01(n.t, 0.28, 0.55);
+      who.setAttribute('transform', 'translate(' + x + ' ' + ground + ') scale(' + ((cm || n.tall) * unit / 420).toFixed(4) + ')');
+      bits.forEach(([p, groups]) => groups.forEach(([g, by]) => {
+        g.setAttribute('transform', 'matrix(' + T[p].map((v) => v.toFixed(4)).join(' ') + ')');
+        for (const age in by) {
+          const c = by[age], o = age === n.a ? young : age === n.b ? old : 0; if (!o) { c.setAttribute('display', 'none'); continue; }
+          c.removeAttribute('display'); c.setAttribute('opacity', o.toFixed(3)); const i = c.firstChild, r = n.who.parts[p]; if (!i) continue; const q = +i.dataset.pad || 0;
+          i.setAttribute('x', r.x - q); i.setAttribute('y', r.y - q); i.setAttribute('width', r.w + 2 * q); i.setAttribute('height', r.h + 2 * q);
+        }
+      }));
+    };
   }
   const image = (o, src, pad) => '<image href="' + src + '" preserveAspectRatio="none"' + (pad ? ' data-pad="' + pad + '"' : '') + '/>';
   const grower = (set, book) => {
@@ -157,6 +177,7 @@
       PULLS: { putIn: { from: 0, to: 1, goal: 0.65, at: (v) => at(v).map((x, i) => x + [116, 215][i]), set: (v) => ({ give: v }), hang: [-1.1, 0.3], after: (P) => { P.base = { give: 1 }; return P.to({ give: 1 }, 260); } } } });
   };
 
+  root.BodyGrow = { html, painter, personAt, mat };
   BP.more.push((el) => {
     const find = (c) => el && el.querySelector && (el.matches(c) ? el : el.querySelector(c));
     let g = find('.grower'); if (g) return g.bodyGrow || (g.bodyGrow = growControl(g));
