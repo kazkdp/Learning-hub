@@ -826,12 +826,14 @@
         { id: 'handsfeet', name: 'My hands',              skill: 'Parts of the hand',       band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Try to pick up a sock without using your thumbs.' },
         { id: 'feet',      name: 'My feet',               skill: 'Parts of the foot',       band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Make wet footprints on the floor and find the heel.' },
         { id: 'label',     name: 'Label the body',        skill: 'Labelling the body',      band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Draw round him on a big sheet of paper and write the names on it together.' },
-        { id: 'senses',    name: 'My senses',             skill: 'Senses',                  band: 'y1',   ukCode: 'DfE-Y1-S-Sense', aet: ['aet-sensory'], homeTip: 'At snack time ask one question at a time: “Which part tells you it is crunchy? It is sweet?”' },
+        { id: 'senses',    name: 'I see and I hear',      skill: 'Senses',                  band: 'y1',   ukCode: 'DfE-Y1-S-Sense', aet: ['aet-sensory'], homeTip: 'Shut your eyes together and say what you hear.' },
+        { id: 'smelltaste', name: 'I smell and I taste',  skill: 'Senses',                  band: 'y1',   ukCode: 'DfE-Y1-S-Sense', aet: ['aet-sensory'], homeTip: 'Smell four things in the kitchen together. He doesn’t have to taste any.' },
+        { id: 'skin',      name: 'I feel with my skin',   skill: 'Senses',                  band: 'y1',   ukCode: 'DfE-Y1-S-Sense', aet: ['aet-sensory'], homeTip: 'Put a few things to feel in a bag. He chooses, and he can stop.' },
+        { id: 'scenes',    name: 'Which sense?',          skill: 'Senses',                  band: 'y1',   ukCode: 'DfE-Y1-S-Sense', aet: ['aet-sensory'], homeTip: 'When something happens (a doorbell, a smell of toast), ask “Which part told you?”' },
         { id: 'facesmall', name: 'The whole face',        skill: 'Parts of the face',       band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Name chin, cheeks, forehead and eyebrows while washing his face.' },
         { id: 'back',      name: 'Front and back',        skill: 'Body parts',              band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Look at a back view of a doll or a photo: where is the back, the bottom, the heel?' },
         { id: 'every',     name: 'Every part',            skill: 'Labelling the body',      band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Label a drawing of a body together, then cover one label and ask which it was.' },
         { id: 'sides',     name: 'Left and right',        skill: 'Left and right',          band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-flex'],    homeTip: 'Stand side by side (not facing him) and raise your left hand together.' },
-        { id: 'scenes',    name: 'Which sense?',          skill: 'Senses',                  band: 'y2',   ukCode: 'DfE-Y1-S-Sense', aet: ['aet-sensory'], homeTip: 'When something happens (a doorbell, a smell of toast), ask “Which part told you?”' },
         { id: 'missing',   name: 'What is missing?',      skill: 'Finding what is missing', band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Cover one label on a labelled body picture and ask which word goes there.' },
         { id: 'wrong',     name: 'Spot the wrong label',  skill: 'Spotting the wrong one',  band: 'y2',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Put one sticky-note label on the wrong part on purpose and let him find it.' }
       ]
@@ -3375,7 +3377,7 @@
   }
 
   var api = {
-    version: 69,
+    version: 70,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
