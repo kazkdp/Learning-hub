@@ -42,7 +42,7 @@ Everything from Reception to Year 2, as play. "I am made of paper. Let's put me 
 
 He knows every baby grows into a child, and every child grows into an adult.
 
-**Show:** "I was a baby once." "I got bigger, little by little."
+**Show:** "I was a baby once." "Then I was a child." "Now I am an adult." "I grew little by little."
 
 | He does | What happens | The person says |
 |---|---|---|
@@ -68,7 +68,7 @@ He knows every baby grows into a child, and every child grows into an adult.
 
 He can put baby, toddler, child and adult in order, and knows people learn to do more as they grow.
 
-**Show:** "A baby drinks milk." "A toddler learns to walk." "A child learns to read." "An adult can drive a car." "Everybody learns at their own speed."
+**Show:** "A baby drinks milk." "A toddler learns to walk." "A child learns to read." "An adult can drive a car." "Adults can have babies. Babies grow into adults too." "Everybody learns at their own speed."
 
 | He does | What happens | The person says |
 |---|---|---|
@@ -77,7 +77,7 @@ He can put baby, toddler, child and adult in order, and knows people learn to do
 | Step | Question | Clue |
 |---|---|---|
 | 1 | Put 3 in order, youngest first: **baby, child, adult** | "Start with the smallest." |
-| 1 | Who drinks only milk? (**baby**, child) | "They have no teeth yet." |
+| 1 | Who drinks only milk? (**baby**, child) | "The youngest one drinks only milk." |
 | 2 | Put 4 in order: **baby, toddler, child, adult** | "A toddler is between a baby and a child." |
 | 2 | Who drives the car? (**adult**, child, toddler) | "You must be grown up." |
 | 2 | Who is learning to walk? (**toddler**, child, adult) | "They are only a little older than a baby." |
@@ -121,7 +121,7 @@ He knows everybody needs water, food and air to stay alive.
 
 | He does | What happens | The person says |
 |---|---|---|
-| I puff after running. He opens the window | I take slow breaths and stand tall | "I needed air." |
+| I puff after running. He pulls the tags *in* and *out*, as in lesson 21 | My chest fills and sinks, slower each time | "I need air, all the time." |
 | My lips are dry. He gives water | My lips and face brighten | "I needed water." |
 | My tummy rumbles. He gives food | The warm light spreads | "I needed food." |
 
@@ -129,36 +129,37 @@ He knows everybody needs water, food and air to stay alive.
 |---|---|---|
 | 1 | My lips are dry. (**water**, ball) | "I need a drink." |
 | 1 | My tummy rumbles. (**food**, hat) | "It is empty." |
-| 1 | Need it, or like it? Sort 3: **water, food** need, **ball** like | "Could I live without it?" |
-| 2 | Sort 5: **water, food, air** need, **ball, drum** like | "It is fun, but my body can live without it." |
-| 2 | Which one could I live without? (**drum**, water, food) | "My body doesn't need it. It is for fun." |
+| 1 | Need it, or like it? Sort 3: **water, food** need, **ball** like | "Does my body need it, or do I just like it?" |
+| 2 | Sort 5: **water, food, air** need, **ball, drum** like | "Fun things are for playing. My body doesn't run on them." |
+| 2 | Which one do I like, but not need? (**drum**, water, food) | "My body doesn't need it. It is for fun." |
 | 3 | I am packing for a long walk. Which two do I need? (**water, sandwich**, drum, kite) | "What does my body need?" |
 | 3 | Who needs air? (**everybody**, only runners) | "I breathe when I sleep too." |
-| Another day | An older person and a child on a boat: what must they take? | The same clues |
+| Another day | An older person and a child on a boat. Which two must they take? (**water, food**, ball, kite) | "What do their bodies need?" |
 
 **Never say** what happens when someone has no air.
-**Pictures:** `window`, and `glass-water`, `sandwich` from lesson 6.
+**Pictures:** `glass-water`, `sandwich` from lesson 6.
 
 ### 23. Different foods, different jobs (`foodjobs`, new)
 
 He knows foods do different jobs: energy, growing and mending, keeping well. The Food app has the detail.
 
-**Show:** "Food does three jobs in me." "Bread, rice and pasta give me energy." "Eggs, beans and fish help me grow and mend." "Fruit and vegetables help keep me well."
+**Show:** "Food does three jobs in me." "Bread, rice, pasta and potato give me energy." "Eggs, beans, fish and chicken help me grow and mend." "Fruit and vegetables help keep me well." "Carrots and broccoli are vegetables." "I need some of each."
 
 | He does | What happens inside | The person says |
 |---|---|---|
 | Gives me bread | Light runs to my legs, and I skip | "Energy!" |
 | Gives me egg | A small graze on my knee closes | "It helps me mend." |
-| Gives me an orange | Germ dots meet a guard and stop | "It helps keep me well." |
+| Gives me an orange | Small soft lights go to my eyes, my skin and my tummy | "It helps keep me well." |
 
 | Step | Question | Clue |
 |---|---|---|
-| 1 | I want energy to run. (**bread**, orange) | "Bread, rice and pasta give energy." |
+| 1 | I want energy to run. (**bread**, orange) | "Bread, rice, pasta and potato give energy." |
 | 1 | I want food that helps me mend. (**egg**, pasta) | "Eggs, beans and fish help me mend." |
 | 1 | What helps keep me well? (**orange**, bread) | "Look for a fruit or a vegetable." |
 | 2 | Sort 4: energy **bread, rice**; grow **egg, beans** | "Is it like bread, or like egg?" |
 | 2 | Same job as an egg? (**fish**, broccoli, pasta) | "It helps me grow and mend." |
 | 3 | Sort 6 into three: energy **pasta, potato**; grow **beans, chicken**; well **carrot, broccoli** | The line for each group |
+| 3 | I have only bread. What else does my body need? (**egg and carrot**, more bread) | "Bread does one job. I need all three." |
 | Another day | Rice, fish, strawberry: which job? | The same clues |
 
 **🔒 for this lesson:** no food is ever called good, bad, healthy, unhealthy or junk. The questions are about the person's body, never what the child should eat. If cake comes up: "Cake is nice. A little is fine."
@@ -169,7 +170,7 @@ He knows foods do different jobs: energy, growing and mending, keeping well. The
 
 He knows moving makes the heart and breathing faster, and moving often makes the body stronger.
 
-**Show:** "I am resting. My heart beats slowly." "I run. My heart beats faster." "Moving often makes my heart and muscles strong."
+**Show:** "I am resting. My heart beats slowly." "I run. My heart beats faster." "Moving often makes my heart and muscles strong." "A fast heart is fine. It is working."
 
 | He does | What happens | The person says |
 |---|---|---|
@@ -180,14 +181,14 @@ He knows moving makes the heart and breathing faster, and moving often makes the
 
 | Step | Question | Clue |
 |---|---|---|
-| 1 | I am running. How does my heart beat? (**fast**, slowly) He hears both | "My muscles are working hard." |
+| 1 | I am running. How does my heart beat? (**fast**, slowly) He hears and sees both | "My muscles are working hard." |
 | 1 | What made it slow down? (**resting**, running) | "I sat down." |
 | 1 | What else gets faster when I run? (**breathing**, my hair growing) | "Look at my chest." |
 | 2 | Which one gets my heart going? (**dancing**, reading) | "Which one moves my whole body?" |
 | 2 | Which one is a rest? (**reading**, cycling, swimming) | "My body is still." |
 | 3 | Sort 4: moving **swimming, cycling**; resting **reading, asleep** | "Is the heart going fast?" |
-| 3 | What does moving often make stronger? (**muscles and heart**, hair) | "What was working hard?" |
-| Another day | Wheelchair basketball: is this moving? (**yes**, no) What works hard? (**arms and heart**, hair) | "Look how fast the arms push." |
+| 3 | What does moving often make stronger? (**muscles and heart**, eyes) | "What was working hard?" |
+| Another day | Wheelchair basketball: is this moving? (**yes**, no) Which part pushes? (**arms**, legs) | "Look how fast the arms push." |
 
 Say it once: "Rest is good for me too."
 **At home:** a kitchen dance, then feel your hearts.
@@ -197,7 +198,7 @@ Say it once: "Rest is good for me too."
 
 He knows germs move from hand to thing to mouth, and soap or a tissue stops them.
 
-**Show:** "Germs are too small to see." "These dots show us where they go." "Most germs don't hurt me. Some can make me ill."
+**Show:** "Germs are too small to see." "These dots show us where they go." "Most germs don't hurt me. Some can make me ill." "A sneeze has germs too." "I catch it in a tissue, then bin it."
 
 | He does | What happens | The person says |
 |---|---|---|
@@ -213,7 +214,7 @@ He knows germs move from hand to thing to mouth, and soap or a tissue stops them
 | 2 | My tissue is used. Where does it go? (**bin**, table) | "Germs are on it." |
 | 3 | Put in order: **wash hands, dry hands, eat apple** | "Clean hands come before eating." |
 | 3 | The hand is washed. Can germs go from it to the apple? (**no**, yes) | "Look for the dots." |
-| Another day | A cup at school: where did the germs go, and what stops them | The same clues |
+| Another day | A cup at school. I touched it. Where are the germs? (**on the cup**, on the book) What takes them off my hand? (**soap and water**, a sock) | The same clues |
 
 **Take care:** no faces on germs, no illness shown worse than a runny nose. End with "One good wash is enough."
 **Pictures:** `door-handle`, `tissue`, `bin`, `soap`, `cup`, `hands-open`.
@@ -265,8 +266,8 @@ He knows bones are hard, are inside, and hold him up.
 | 1 | What holds me up? (**bones**, skin) | "They are hard." |
 | 2 | What holds the tent up? (**poles**, cloth) | "The cloth is soft. It would flop." |
 | 2 | What in me is like the poles? (**bones**, hair, skin) | "They are hard and long." |
-| 3 | Which bone holds my back up straight? (**backbone**, skull, hand bones) | "It goes down my back." |
-| Another day | An umbrella: which part is like bones? (**metal ribs**, cloth) | "Which part is hard?" |
+| 3 | Where are my bones? (**all through my body**, only in my legs) | "The lens found bones in my arm too." |
+| Another day | An umbrella: which part is like bones? (**metal rods**, cloth) | "Which part is hard?" |
 
 **Pictures:** `tent`, `tent-poles`. We have the skeleton in pieces and `umbrella`.
 
@@ -279,7 +280,7 @@ He knows the skull protects the brain, the ribs protect the heart and lungs, and
 | He does | What happens | The person says |
 |---|---|---|
 | Closes the skull round the brain | It shuts like a case | "Now my brain is safe." |
-| Rolls a soft ball at my head | It bumps the skull and rolls off | "Bump! My brain is fine." |
+| Drops a leaf on my head | It lands on the skull and slides off | "My skull is in the way. My brain is safe." |
 | Closes the ribs round the heart and lungs | They go on beating and breathing inside | "My ribs keep them safe." |
 
 **Your body:** "Feel your ribs, at the sides of your chest."
@@ -294,13 +295,14 @@ He knows the skull protects the brain, the ribs protect the heart and lungs, and
 | 3 | Skull, ribs or backbone: tap each with nothing glowing | Where each one is |
 | Another day | The dog's skeleton: find the bone that protects its brain, then its heart | "It is in its head." / "They go round its chest." |
 
-**Pictures:** `helmet`, `gloves`. We have `brain`, `heart`, `lungs`, `dog-bones`.
+**Take care:** many autistic children bump their heads when upset. Nothing ever hits the head, and nobody says a bump is fine. The person says once: "My skull is hard, but I still look after my head."
+**Pictures:** `helmet`, `gloves`. The leaf is a plain paper shape. We have `brain`, `heart`, `lungs`, `dog-bones`.
 
 ### 29. Build my skeleton (`build`, rebuild)
 
 It takes over from The bones in my arm, The bones in my leg and Label the skeleton. He knows where the main bones go: skull, ribs, backbone, pelvis, arm bones, thigh bone, kneecap, shin bones, hand bones, foot bones.
 
-**Show:** "Let's build my skeleton." Each bone lights as it is named, three at a time, with a lens on the body part it belongs to: "This is my thigh bone. It is my longest bone."
+**Show:** "Let's build my skeleton." Before each step, only that step's bones are shown. Each lights as it is named, with a lens on the body part it belongs to: "This is my thigh bone. It is my longest bone."
 
 | He does | What happens |
 |---|---|
@@ -309,7 +311,7 @@ It takes over from The bones in my arm, The bones in my leg and Label the skelet
 
 | Step | Pieces | Clue |
 |---|---|---|
-| 1 | Skull, ribs, pelvis, thigh bone | "It goes in my head." / "They go round my chest." / "It is at my hips." / "It is at the top of my leg." |
+| 1 | Skull, ribs, pelvis, thigh bone | "It goes in my head." / "They go round my chest." / "It is wide. My legs join on to it." / "It is at the top of my leg." |
 | 2 | Add upper arm bone, forearm bones, shin bones, kneecap | "Two thin bones, below my elbow." and so on |
 | 3 | Add hand and foot bones, then put on 6 names | Where each one is |
 | Another day | Only a leg, or only an arm, mixed up: build it | The same clues |
@@ -320,13 +322,14 @@ It takes over from The bones in my arm, The bones in my leg and Label the skelet
 
 He knows a joint is where two bones meet, and it lets him bend.
 
-**Show:** "A joint is where two bones meet." "It is like the hinge on a door."
+**Show:** "A joint is where two bones meet." "My knee is like the hinge on a door." "My elbow, hip and shoulder are joints too." (each one glows and moves)
 
 | He does | What happens | The person says |
 |---|---|---|
 | Pulls my heel back while my leg is one long bone | It won't bend, and I tip a little and come back | "It is stiff. I can't bend." |
 | Puts the knee joint in | One bone becomes two that meet | "Now there is a joint." |
 | Pulls my heel again | The leg folds at the knee | "It bends!" |
+| Lifts my whole leg | It turns at the top | "My hip lifts my whole leg." |
 | Swings my arm from the shoulder | It goes all the way round | "My shoulder goes round and round." |
 
 | Step | Question | Clue |
@@ -337,7 +340,7 @@ He knows a joint is where two bones meet, and it lets him bend.
 | 2 | Swing my whole arm. (**shoulder**, elbow, knee) | "It is at the top of my arm." |
 | 3 | Which joint goes round and round? (**shoulder**, knee) | "The knee bends one way, like a door." |
 | 3 | Where is a joint? (**where two bones meet**, the middle of a bone) | "The middle of a bone can't bend." |
-| Another day | The child climbs steps. Which joints bend? (**knee**, then **hip**) | The same clues |
+| Another day | The child climbs steps. What bends in the middle of the leg? (**knee**, elbow) What lifts the whole leg? (**hip**, knee) | The same clues |
 
 **Pictures:** `side-leg-bones`, `door-hinge`, the side person.
 
@@ -349,7 +352,7 @@ He knows a joint is where two bones meet, and it lets him bend.
 
 It takes over from Muscles at my back. He knows where the big muscles are by what they do. First four words: shoulder, tummy, thigh, calf. Step 3 adds chest, back and bottom.
 
-**Show:** the person moves, and the muscle that pulls turns red, short and fat.
+**Show:** the person moves, and the muscle that pulls turns red, short and fat. Just before step 3 the person turns round and shows three more: "My bottom muscles push me up the stairs." "My back muscles hold me up straight." "My chest muscles push a door."
 
 | He does | What happens | The person says |
 |---|---|---|
@@ -368,7 +371,7 @@ It takes over from Muscles at my back. He knows where the big muscles are by wha
 | 2 | I stand up from a squat. (**thigh**, shoulder, chest) | "It is the big one above my knee." |
 | 3 | I climb the stairs. (**bottom muscle**, chest, shoulder) | "It is at the back, where I sit." |
 | 3 | Front: put on 4 names. Then the back: put on 3 names | Where each one is |
-| Another day | The child swims, cycles, reaches up: which muscle? | The same clues |
+| Another day | The child reaches up. (**shoulder**, calf) The child pedals. (**thigh**, chest, shoulder) The child stands on tiptoe. (**calf**, tummy) | The same clues |
 
 **Pictures:** none new.
 
@@ -392,7 +395,7 @@ It takes over from Muscles at my back. He knows where the big muscles are by wha
 
 He knows he needs light to see, and dark means there is no light. The way light travels stays in Year 6.
 
-**Show:** "The lamp gives light. I see the ball." "Now I turn the light down."
+**Show:** "The lamp gives light. I see the ball." "Now I turn the light down." "Dark means there is no light."
 
 | He does | What happens | The person says |
 |---|---|---|
@@ -416,7 +419,7 @@ He knows he needs light to see, and dark means there is no light. The way light 
 
 He knows never to look at the Sun, and how to protect skin and eyes.
 
-**Show:** "The Sun gives me light and warmth." "Too much Sun can burn my skin." "I never look straight at the Sun."
+**Show:** "The Sun gives me light and warmth." "Too much Sun can burn my skin." "Sunlight can hurt my eyes. I never look at the Sun."
 
 | He does | What happens | The person says |
 |---|---|---|
@@ -430,17 +433,17 @@ He knows never to look at the Sun, and how to protect skin and eyes.
 | 1 | Where is it safer at midday? (**under the tree**, on the open sand) | "Look for the shade." |
 | 2 | What helps protect my eyes? (**sunglasses**, spoon, drum) | "They go in front of my eyes." |
 | 2 | I have sunglasses on. Can I look at the Sun? (**no**, yes) | "Never, not even with sunglasses." |
-| 3 | Who is ready for the beach? (**hat, sleeves and shade**, nothing on) | "Look what covers the skin." |
-| Another day | The child at a sunny football match: choose two things that help (**sunhat, sun cream**, drum, scarf) | "What keeps the Sun off my skin?" |
+| 3 | Who is ready for the beach? (**hat, long sleeves and shade**, no hat and no shade) | "Look what keeps the Sun off." |
+| Another day | The child at a sunny football match: choose two things that help (**sunhat, sun cream**, drum, book) | "What keeps the Sun off my skin?" |
 
 If he hates the feel of cream: "Long sleeves work too."
-**Pictures:** `sun`, `sunhat`, `sunglasses`, `suncream`, `long-sleeves`, `tree`, `scarf`.
+**Pictures:** `sun`, `sunhat`, `sunglasses`, `suncream`, `long-sleeves`, `tree`.
 
 ### 42. Enough of each food (`plate`, new)
 
-He knows the body needs different foods, some more than others.
+He knows the body gets what it needs by eating, and needs different foods, some more than others. The word: nutrition.
 
-**Show:** "My body needs different foods." "Lots of fruit and vegetables." "Lots of bread, rice, potatoes or pasta." "Some beans, fish, eggs or meat." "Some milk, cheese or yoghurt."
+**Show:** "Plants make their own food. I can't. I have to eat." "The goodness in food is called nutrition." "My body needs different foods." "Lots of fruit and vegetables." "Lots of bread, rice, potatoes or pasta." "Some beans, fish, eggs or meat." "Some milk, cheese or yoghurt. They help me grow too."
 
 | He does | What happens | The person says |
 |---|---|---|
@@ -450,12 +453,13 @@ He knows the body needs different foods, some more than others.
 
 | Step | Question | Clue |
 |---|---|---|
+| 1 | How does my body get its food? (**I eat it**, I make it from sunlight) | "Only plants make their own food." |
 | 1 | The *grow* jar is empty. (**egg**, bread) | "Eggs, beans and fish help me grow." |
 | 1 | The *energy* jar is empty. (**potato**, orange) | "Bread, rice, potatoes and pasta." |
 | 2 | My plate has pasta and fish. What is missing? (**broccoli**, rice, chicken) | "Which jar is empty?" |
 | 2 | Which foods do I need lots of? (**fruit and vegetables**, butter) | "They fill the biggest part of the plate." |
 | 3 | Make a plate that fills all three jars, from 6 foods | The line for the empty jar |
-| Another day | A packed lunch with bread and a strawberry: what is missing? (**cheese**, pasta, apple) | "What helps me grow?" |
+| Another day | A packed lunch with bread and a strawberry: what is missing? (**cheese**, pasta, orange) | "Which jar is empty? What helps me grow?" |
 
 The same 🔒 as lesson 23. The grown-up card says: "Some people eat only a few foods. Please don't use this lesson to ask him to eat more."
 **Pictures:** `plate`, `lunchbox`, `cheese`, `milk`, `butter`, the foods from lesson 23, `jars`.
