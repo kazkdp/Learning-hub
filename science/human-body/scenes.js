@@ -82,11 +82,9 @@
       { pull: 'eyelids', tag: 'pull', ask: 'Pull my eyes shut.', then: 'My eyes close.' },
       { pull: 'chin', tag: 'pull', ask: 'Pull my chin down.', then: 'My mouth opens wide.' },
       { move: 'Now you. Shut your eyes, then open them.', does: 'shut' },
-      { guest: 'kidFace', set: { messy: 1 }, say: 'I have no hair on my head. This child has hair.' },
+      { guest: 'kidFace', say: 'I have no hair on my head. This child has hair.' },
       { label: 'hair', place: 'left' },
       { clear: true },
-      { prop: 'hairbrush', to: 'hair', off: [1.3, 0.2], h: 210 },
-      { brush: 'hairbrush', on: 'hair', own: 'comb', w: 380, h: 150, r: 95, need: 0.6, putAway: true, tag: 'brush', ask: 'Brush the child’s hair.', then: 'Now the hair is smooth.' },
     ], end: 'Now you find more.', first: 'ear' },
 
     name: { beats: [
