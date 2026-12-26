@@ -27,6 +27,8 @@ Never:
 - let a part float away from its joint, stick out sideways or sit on a stick
 - jump the view, empty the picture or start again between two steps
 - put more than one new thing on the screen at a time
+- fill the sky, the grass or a wall with one flat colour, or show shade as a grey box. Every practice go is a real place in paper layers, as good as his first go
+- put an animal where it couldn’t be: a tortoise on the side of a wall, a robin under water. If animals from different places are side by side, each one is on its own cream paper card
 - fill a picture up. Most of it is empty paper. If something needs more room, it gets its own place
 
 ## 2. The code
@@ -102,9 +104,10 @@ Copy the save and wrong-answer behaviour from `board.js`, not its look. The "Ano
 1. `node science/living-things/check-play.mjs <ids>`: every go, right and wrong, and Ollie's part, with a real mouse. If it can't play a new kind of go, extend it. Don't write another tool.
 2. One look at each lesson on a tablet, sideways (1024×768) and upright (768×1024): his go and the go with the most things on the screen. Everything must fit, be readable and be easy to reach.
 3. Each movement that is new: about 8 small stills on one sheet for each lesson. Look at it once with section 1 beside you.
-4. The names in the script's "Names" table.
-5. If a shared file in `scene/` changed: `check-play` on the finished lessons that use it, once, at the very end.
-6. `node tools/check-game.mjs science/living-things.html` and `node tools/check-all.mjs`, before the last push.
+4. Every practice go: `node science/living-things/check-play.mjs <ids> --goes` makes one sheet for each lesson. Look at it once. Every go must look as good as the first one, make sense as a place, and match its question and its clue.
+5. The names in the script's "Names" table.
+6. If a shared file in `scene/` changed: `check-play` on the finished lessons that use it, once, at the very end.
+7. `node tools/check-game.mjs science/living-things.html` and `node tools/check-all.mjs`, before the last push.
 
 After a fix, play again only what the fix touched.
 
@@ -112,6 +115,6 @@ After a fix, play again only what the fix touched.
 
 **Ollie's voice:** don't record anything. The device's own voice says the lines, and another model records them later. `VOICE-TO-RECORD.md` keeps the list.
 
-**Hand back:** the branch name, the last lines `check-play` said, what you saw on a tablet, the sheets joined into one picture, and a short, honest list of what is different from the script, what you couldn't test and what you aren't sure of. A missing line costs more than a fault you admit.
+**Hand back:** the branch name, the last lines `check-play` said, what you saw on a tablet, the movement sheets and the practice sheets, and a short, honest list of what is different from the script, what you couldn't test and what you aren't sure of. A missing line costs more than a fault you admit.
 
-**Claude,** once: reads that list, looks at that one sheet, runs `check-all` and publishes when Kas says so. Claude doesn't play it again and doesn't fix it. A fault goes back to ChatGPT as one short list.
+**Claude,** once: reads that list, looks at the sheets, runs `check-all` and publishes when Kas says so. Claude doesn't play it again and doesn't fix it. A fault goes back to ChatGPT as one short list.

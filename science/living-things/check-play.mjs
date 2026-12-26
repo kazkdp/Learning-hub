@@ -1,6 +1,7 @@
 // Plays lessons with a real mouse, the way a child does, and says in words what is wrong.
 //   node science/living-things/check-play.mjs leaf-flower apple-branch        all questions and Ollie's turn
 //   options: --questions or --ollie (only that part), --phone (390 x 844)
+//   --goes plays nothing. It makes one sheet with a picture of every practice go as he first sees it.
 // --reminder --no-film with GO=turn waits for help on the first unmarked
 // choice in the animal lessons instead of supplying that answer by mouse.
 // Needs Playwright. Every question starts on a fresh page, so one can't disturb the next.
@@ -721,7 +722,7 @@ async function sceneLesson(id,probe,errors) {
     }
     return list.map(({play,variant,...q}) => q);
   },id);
-  if (!flag('questions')) await run(flag('ollie') ? "Ollie's turn" : "Ollie's turn, unmarked go and handover to practice",async () => {
+  if (!flag('questions') && !flag('goes')) await run(flag('ollie') ? "Ollie's turn" : "Ollie's turn, unmarked go and handover to practice",async () => {
     await press('#actions button');
     const started = Date.now();
     await page.locator('.turn.is-offer').waitFor({timeout:45000});
@@ -816,6 +817,11 @@ async function sceneLesson(id,probe,errors) {
           record(clean,info) { sceneRecords.push({clean,...info}); }},{done(){}});
       },[id,q.id]);
       await page.waitForFunction(line => document.getElementById('line').textContent === line,q.ask.replaceAll('*','')+(q.card?'':q.read||''));
+      if (flag('goes')) {
+        await wait(1700);
+        shots.push({label:q.id+(q.day?' (Another day)':''),image:await page.screenshot({type:'jpeg',quality:85})});
+        return;
+      }
       await wait(880);
       if (q.water) await water();
       if (q.only && !flag('no-film')) await page.locator(scene).screenshot({path:join(out,q.id+'.jpg')});
@@ -1039,7 +1045,7 @@ async function sceneLesson(id,probe,errors) {
     });
   }
   await close();
-  await sheet(id+'-movement.jpg',shots,4);
+  await sheet(id+(flag('goes')?'-goes.jpg':'-movement.jpg'),shots,4);
 }
 
 const report = r => {
