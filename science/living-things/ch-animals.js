@@ -2,31 +2,31 @@
 const Animals = (() => {
   'use strict';
   const STAGES = [{
-    id: 'fish-birds', band: 'y1', ref: '13', name: 'Above and under the water',
-    line: 'Look under the water', skill: 'Fish and birds',
+    id: 'fish-birds', band: 'y1', ref: '13', name: 'Above and below',
+    line: 'Look above the water and below it.', skill: 'Fish and birds',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'Meet a fish and a duck: fins and feathers' },
-      { note: 'Fish have scales, birds have feathers' },
-      { note: 'Tell birds and fish apart' }
+      { note: 'Find a feather, a fin and scales' },
+      { note: 'Tell a bird from a fish, and say what shows it' },
+      { note: 'Tell new birds and fish apart, even a penguin' }
     ]
   }, {
     id: 'amphibians', band: 'y1', ref: '15', name: 'A frog grows up',
-    line: 'Open the folds', skill: 'Amphibians',
+    line: 'Open the strip and watch the frog grow.', skill: 'Amphibians',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'From frogspawn to tadpole' },
-      { note: 'Legs grow and the frog climbs out' },
-      { note: 'Meet the newt, another amphibian' }
+      { note: 'Find the tadpole, and see where a frog starts its life' },
+      { note: 'Put a frog’s life in order' },
+      { note: 'Find tadpoles in a new pond, and order five pictures' }
     ]
   }, {
-    id: 'reptiles', band: 'y1', ref: '15b', name: 'The lizard on the wall',
-    line: 'Warm up the lizard', skill: 'Reptiles',
+    id: 'reptiles', band: 'y1', ref: '15b', name: 'The lizard warms up',
+    line: 'Bring the Sun to the lizard.', skill: 'Reptiles',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
-      { note: 'A lizard warms up in the Sun' },
-      { note: 'Dry scales, not smooth wet skin' },
-      { note: 'Meet a tortoise, another reptile' }
+      { note: 'Find dry, scaly skin, and see how a lizard gets warm' },
+      { note: 'Tell a reptile from a frog and a fish' },
+      { note: 'Find other reptiles, such as a tortoise' }
     ]
   }, {
     id: 'mammals', band: 'y1', ref: '14', name: 'Fur and milk',

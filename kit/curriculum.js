@@ -1460,9 +1460,9 @@
       appOf: 'science/living-things.html', range: ['y1', 'y4'], ukCode: 'DfE-Y1-S-Animals',
       aet: ['aet-learn', 'aet-comm', 'aet-flex'], summary: 'Compare familiar animals by their bodies and food, look after them, see how bones and muscles hold them up and move them, and find their names with yes or no questions.',
       stages: [
-        { id: 'fish-birds', name: 'Above and under the water', skill: 'Fish and birds', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Find a swimming bird in a book.' },
-        { id: 'amphibians', name: 'A frog grows up', skill: 'Amphibians', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Match a tadpole to a frog in a book.' },
-        { id: 'reptiles', name: 'The lizard on the wall', skill: 'Reptiles', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look for a lizard picture. Is its skin dry or wet?' },
+        { id: 'fish-birds', name: 'Above and below', skill: 'Fish and birds', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look for a feather on a walk. Ask which kind of animal it came from.' },
+        { id: 'amphibians', name: 'A frog grows up', skill: 'Amphibians', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look for frogspawn in a pond in spring. Look, but leave it there.' },
+        { id: 'reptiles', name: 'The lizard warms up', skill: 'Reptiles', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Feel a stone in the Sun and a stone in the shade. Ask which one a lizard would like.' },
         { id: 'mammals', name: 'Fur and milk', skill: 'Mammals', band: 'y1', ukCode: 'DfE-Y1-S-Animals', aet: ['aet-comm', 'aet-learn'], homeTip: 'Name a pet with fur.' },
         { id: 'animal-parts', name: 'What is it covered in?', skill: 'Animal body comparison', band: 'y1', ukCode: 'DfE-Y1-S-AnimalParts', aet: ['aet-flex', 'aet-learn'], homeTip: 'Look at two animals in a book. Find one part that is the same.' },
         { id: 'two-diets', name: 'Plant eaters and meat eaters', skill: 'Herbivores and carnivores', band: 'y1', ukCode: 'DfE-Y1-S-Diets', aet: ['aet-comm', 'aet-learn'], homeTip: 'Look at a pet or a bird. What does it eat?' },
@@ -3353,7 +3353,7 @@
   }
 
   var api = {
-    version: 68,
+    version: 69,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
