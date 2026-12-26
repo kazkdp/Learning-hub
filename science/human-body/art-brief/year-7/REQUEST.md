@@ -1,0 +1,46 @@
+# Year 7 pictures: written, NOT asked for yet
+
+**ChatGPT: don't paint these.** Wait until this text is in `../REQUEST.md`.
+
+This part was written on 22 Dec 2026, before the new plan. When Kas says to build Year 7: check it against the pictures in `../../plan/LESSONS-YEAR-7.md`, add what is missing (the list is in `../../plan/PLAN.md`), then move this part into `../REQUEST.md`, its guides into `../guides/`, and `pieces.json` here into `../pieces.json`, under `batches`, with a number that is free (9).
+
+## Part 5: Year 7 (cells, bones and muscles)
+
+Parts 1 to 4 are done and live in the app. Thank you, they are lovely.
+
+Paint picture 1 first, show it to Kas, then do the rest and hand them over. For the pictures with a guide, the guide's bright green is empty page: paint it as cream paper.
+
+### 1. `cell` (3:2 wide) + green copy
+References: `refs/figure-front-original.jpg` (style only), `guides/cell.png` (exact shapes).
+
+> Paint a model of one human cell, cut open, in the same physical paper-relief papercraft style as the first picture, on the same cream paper page. Follow the second picture exactly for the shape, size and place of everything. One rounded shape of pale honey-cream card, with a thin raised edge of golden-brown card all the way round it. In the middle lies one big round soft violet paper disc with a smaller, darker violet disc on it. Round it lie four small orange paper beans, each with one wavy fold line inside, exactly where the second picture has them. A few tiny pale dots on the cream card. Clean and calm, like a museum model. ABSOLUTELY NO text, letters or labels.
+
+### 2. `leg` (3:2 wide) + green copy
+References: `refs/figure-front-original.jpg` (style and skin), your finished-style `../art/arm.webp` (how bones and muscles look), `guides/leg.png` (exact shapes).
+
+> Paint one leg seen from the side, held out straight, as if the person is sitting and kicking, in the same physical paper-relief papercraft style as the first two pictures, on the same cream paper page. Follow the third picture exactly for the shape, size and place of everything. The leg is one smooth layer of the same sand-coloured skin card. On it lie cream paper bones: a long thigh bone with a round top end, a small separate kneecap, two shin bones side by side and one simple foot bone. Two muted brick-red paper muscles: the one on top of the thigh bone is short and fat, the one under it is long and thin. Short white paper strips join the muscles to the bones. The thigh ends in a clean, smooth paper edge. No blood. ABSOLUTELY NO text, letters or labels.
+
+### 3. `leg-bent` (3:2 wide) + green copy
+References: your finished `leg` first, `guides/leg-bent.png` second.
+
+> Paint the SAME leg as in the first picture, with the same colours, card and style, but now the knee is bent and the lower leg and foot point straight down. Follow the second picture exactly for the shape, size and place of everything. The thigh stays where it is. Now the muscle on top of the thigh bone is long and thin, and the one under it is short and fat. ABSOLUTELY NO text, letters or labels.
+
+### 4. `joint-kinds` (3:2 wide) + green copy
+References: `refs/figure-front-original.jpg` (style only), `guides/joint-kinds.png` (exact shapes).
+
+> Paint two joints between bones, side by side and well apart, in the same physical paper-relief papercraft style as the first picture, on the same cream paper page. Follow the second picture exactly for the shape, size and place of everything. On the left: a bone with a round ball at its top sits in the hollow of a wide flat bone. On the right: the rounded end of an upper bone sits in the hollow end of a lower bone, like a hinge. All the bones are cream card. Where the bones meet lies a smooth, thin, curved layer of blue-grey card. Across each joint goes one strong pale strap of off-white card, from bone to bone. Clean and calm, like a museum model. ABSOLUTELY NO text, letters or labels.
+
+### 5. `bone-open` (3:2 wide) + green copy
+References: `refs/figure-front-original.jpg` (style only), `guides/bone-open.png` (exact shapes).
+
+> Paint one cream paper thigh bone lying on its side, in the same physical paper-relief papercraft style as the first picture, on the same cream paper page. Follow the second picture exactly for the shape, size and place of everything. In the middle of the bone a long window with rounded ends is cut into the card, like a shallow tray. In the tray lies a soft, spongy layer of muted brick-red paper with small paler red paper dots on it. No blood, nothing wet. ABSOLUTELY NO text, letters or labels.
+
+### 6. `sheet-cells` (3:2 wide, no cream version)
+References: `refs/figure-front-original.jpg` (style only), your finished `cell` (colours).
+
+> A specimen sheet of separate paper cut-outs in the same physical paper-relief papercraft style as the reference pictures. Lay them out in a grid of 3 across and 2 down, one cut-out in the middle of each cell, well apart and not touching. Top row, left to right: one round, smooth, muted red paper disc with a soft dip in the middle, like a cushion; one golden-yellow star-shaped cell with a round body, a few short branches, a small violet disc in its middle, and one long thin tail to the right that ends in three little branches; one tall soft-pink box-shaped cell with rounded corners, a violet disc low inside it, and a row of eight short thin upright paper hairs along its top edge. Bottom row, left to right: one long, muted coral-red cell like a smooth sausage lying on its side, with many thin darker stripes across it and one small violet oval in its middle; five of those same striped cells lying neatly one above the other, touching each other; a neat patch of soft sand-coloured skin cells fitted together like tiles, four rows of six, each with one small violet dot. No green things. The background is flat plain #00FF00 green everywhere, with no shadows, texture or paper on it. ABSOLUTELY NO text.
+
+### 7. `sheet-lab` (3:2 wide, no cream version)
+Reference: `refs/figure-front-original.jpg` (style only).
+
+> A specimen sheet of separate paper cut-outs in the same physical paper-relief papercraft style as the reference picture. Lay them out in a grid of 3 across and 2 down, one cut-out in the middle of each cell, well apart and not touching. Top row, left to right: one simple school microscope from the side, in slate blue-grey card, with its eyepiece leaning to the upper left and one round golden wheel on its right side, two thirds of the way down; one plain mid-blue mug with its handle on the right; one tall golden spring balance standing upright, with a grey ring at the top, a grey hook at the bottom and a long plain cream window down its front with six short brown lines, evenly spaced, on its left edge and NO numbers. Bottom row, left to right: one clear pale-blue glass, a little wider at the top, three quarters full of pale blue water; one thin glass dropper standing upright, with a blue rubber top and deep blue colour inside; one seesaw from the side, a long level wooden plank resting on a slate-blue triangle in the middle. No green things. The background is flat plain #00FF00 green everywhere, with no shadows, texture or paper on it. ABSOLUTELY NO text, no numbers.

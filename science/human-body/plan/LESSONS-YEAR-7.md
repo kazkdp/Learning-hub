@@ -1,6 +1,6 @@
 # My Body lesson plans: Year 7
 
-Read `HOW-LESSONS-RUN.md` and `PLAN-YEARS-7-9.md` first. In the questions, the right answer is in **bold** and everything else is really offered. The name in brackets after a title is the lesson's id.
+Read `HOW-LESSONS-RUN.md` and `PLAN.md` first. In the questions, the right answer is in **bold** and everything else is really offered. The name in brackets after a title is the lesson's id.
 
 Year 7 answers two questions: what am I made of, and how do I move?
 

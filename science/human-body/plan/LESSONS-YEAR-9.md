@@ -1,6 +1,6 @@
 # My Body lesson plans: Year 9
 
-Read `HOW-LESSONS-RUN.md` and `PLAN-YEARS-7-9.md` first. In the questions, the right answer is in **bold** and everything else is really offered. The name in brackets after a title is the lesson's id.
+Read `HOW-LESSONS-RUN.md` and `PLAN.md` first. In the questions, the right answer is in **bold** and everything else is really offered. The name in brackets after a title is the lesson's id.
 
 Year 9 brings it together: the heart, energy, the eye and the ear, and one whole body working.
 

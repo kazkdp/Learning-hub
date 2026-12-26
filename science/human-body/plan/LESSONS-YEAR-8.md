@@ -1,6 +1,6 @@
 # My Body lesson plans: Year 8
 
-Read `HOW-LESSONS-RUN.md` and `PLAN-YEARS-7-9.md` first. In the questions, the right answer is in **bold** and everything else is really offered. The name in brackets after a title is the lesson's id.
+Read `HOW-LESSONS-RUN.md` and `PLAN.md` first. In the questions, the right answer is in **bold** and everything else is really offered. The name in brackets after a title is the lesson's id.
 
 Year 8 answers: how do air and food get into my blood, and how does my body look after itself?
 

@@ -1,6 +1,6 @@
 # How the rebuilt My Body lessons run
 
-For Claude, building from the lesson plans in this folder. Kas agreed the plan on 26 Dec 2026: https://claude.ai/artifact/V4bqSR3RZifJaRFSSQkWWa. It takes over from the older rule that My Body leaves out healthy habits: the basics are here, and the detail goes in two later apps, Self-care and Food.
+For Claude, building from the lesson plans in this folder. What is done and what comes next: `PLAN.md`. Kas agreed the plan on 26 Dec 2026: https://claude.ai/artifact/V4bqSR3RZifJaRFSSQkWWa. It takes over from the older rule that My Body leaves out healthy habits: the basics are here, and the detail goes in two later apps, Self-care and Food.
 
 ## Every lesson
 
@@ -38,7 +38,7 @@ He knows it when he can find it, say what it does, find it on another person and
 - A front view can lift, wave, squat, tip and dance. Walking, running, kicking, sitting down and steps need the side view (`sheet-side`).
 - One small set of numbers is the truth (the angles, breath, years, weeks), and everything is drawn from it each frame, as in `science/living-things/HOW-TO-BUILD-A-LESSON.md` section 1. Copy the way that moves. **Never import from or edit Living Things' files:** another AI is working there.
 - **Growing:** the six ages have the same pose and joints. Between two ages, both people's pieces are stretched to the size in between and blended piece by piece, so nobody is swapped for somebody else.
-- Until a picture has arrived, use a plain paper shape of the same name and size, and list it in `SECTIONS.md`. A missing picture never stops a section.
+- Until a picture has arrived, use a plain paper shape of the same name and size, and list it in `PLAN.md`. A missing picture never stops a section.
 
 ## The beats and questions, ready to use
 
@@ -122,6 +122,22 @@ Lesson 1 (`big`) is the model: its scene in `scenes.js`, its questions in `ch-ou
 - `add(cls, control, true)` in `moving.js`: for a picture with other moving pictures inside it.
 - Four or more pictures to put in order: keep the question on one or two lines, or the cards run under the strip at 1366 x 650.
 - The pictures of every room in a scene are now fetched when it starts.
+
+## Watch for these in new lessons (found by the fresh checks)
+
+- **Nothing goes behind the bar at the top.** A person standing at full size has almost no room above the head. Before a jump use `{ stand: [0.5, 0.86] }` in a scene (`become` puts the size back, so say it again after one), and the view `meRoom` or `kidRoom` in a question. An arm straight up needs the same.
+- **Look at the end of every move, not only the start.** From the side, a thing in the hand can be hidden by the hand: give it its own place with `side` in `THINGS`.
+- **Every place that is truly the answer counts.** A child who taps the bottom teeth has found the teeth.
+- **A wrong card must not show something true.** An empty plate for "still hungry" was also right after lunch.
+- **His words come with what happens, not before it.** When food has to reach my mouth first, give the pull `late: 1500` (milliseconds), so "It is sour!" comes with the sour face.
+- **The thing the clue talks about stays bright** in a tap question (`data-bright`): "Look where the feather is" needs a feather he can see.
+- **All the answers are worded alike.** "On the cup" beside "the book" gave the answer away.
+- **Five picture answers under a long question** ran under the strip at 1366 x 650. They now stand in one row there; look at any lesson with five or more.
+- Point at every part and say its name before a pull or question uses it (hip and shoulder were not).
+- Look at the pull tag with the paper hand on it: the hand can hide the word. Move the tag with `hang`.
+- A question picture must not show a different problem from the one asked (burnt skin while asking about eyes).
+- When the child is speaking, show the child (`enter: 'kid'`), not the adult figure.
+- Long questions with six cards push "Watch again" off a 1366x650 screen: shorten the question.
 
 ## How it fits the app
 

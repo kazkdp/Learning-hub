@@ -1,0 +1,243 @@
+{
+ "name": "Year 7: cells, bones and muscles (ChatGPT, REQUEST.md part 5)",
+ "pieces": [
+  {
+   "file": "cell",
+   "view": "cell",
+   "kind": "plate",
+   "guide": "guides/cell.png",
+   "canvas": [
+    1536,
+    1024
+   ],
+   "frame": {
+    "x": 96,
+    "y": 32,
+    "w": 1344,
+    "h": 960,
+    "scale": 3.2,
+    "box": [
+     0,
+     0,
+     420,
+     300
+    ]
+   },
+   "shows": "One human cell: a thin outer edge, a pale jelly, one big round nucleus and four small mitochondria.",
+   "check": [
+    "the nucleus is in the middle and the four small orange shapes are where the outline has them",
+    "no text, letters or labels"
+   ]
+  },
+  {
+   "file": "leg",
+   "view": "leg",
+   "kind": "plate",
+   "guide": "guides/leg.png",
+   "canvas": [
+    1536,
+    1024
+   ],
+   "frame": {
+    "x": 64,
+    "y": 32,
+    "w": 1408,
+    "h": 960,
+    "scale": 3.2,
+    "box": [
+     0,
+     40,
+     440,
+     300
+    ]
+   },
+   "shows": "A leg from the side, sitting, with the knee straight: bones and two thigh muscles.",
+   "check": [
+    "top muscle short and fat, bottom muscle long and thin",
+    "the kneecap is a small separate piece",
+    "no text, letters or labels"
+   ]
+  },
+  {
+   "file": "leg-bent",
+   "view": "legBent",
+   "kind": "plate",
+   "guide": "guides/leg-bent.png",
+   "canvas": [
+    1536,
+    1024
+   ],
+   "frame": {
+    "x": 64,
+    "y": 32,
+    "w": 1408,
+    "h": 960,
+    "scale": 3.2,
+    "box": [
+     0,
+     40,
+     440,
+     300
+    ]
+   },
+   "shows": "The same leg with the knee bent and the foot down.",
+   "check": [
+    "the same leg as the picture before",
+    "top muscle long and thin, bottom muscle short and fat",
+    "no text, letters or labels"
+   ]
+  },
+  {
+   "file": "joint-kinds",
+   "view": "jointKinds",
+   "kind": "plate",
+   "guide": "guides/joint-kinds.png",
+   "canvas": [
+    1536,
+    1024
+   ],
+   "frame": {
+    "x": 40,
+    "y": 122,
+    "w": 1456,
+    "h": 780,
+    "scale": 2.6,
+    "box": [
+     0,
+     0,
+     560,
+     300
+    ]
+   },
+   "shows": "A ball and socket joint and a hinge joint, cut open, side by side.",
+   "check": [
+    "blue-grey cartilage where the bones meet",
+    "one pale strap across each joint",
+    "no text, letters or labels"
+   ]
+  },
+  {
+   "file": "bone-open",
+   "view": "boneOpen",
+   "kind": "plate",
+   "guide": "guides/bone-open.png",
+   "canvas": [
+    1536,
+    1024
+   ],
+   "frame": {
+    "x": 24,
+    "y": 16,
+    "w": 1488,
+    "h": 992,
+    "scale": 3.1,
+    "box": [
+     0,
+     0,
+     480,
+     320
+    ]
+   },
+   "shows": "A thigh bone lying on its side, with a window cut in it that shows the marrow.",
+   "check": [
+    "soft brick-red marrow inside the middle",
+    "no blood",
+    "no text, letters or labels"
+   ]
+  },
+  {
+   "file": "sheet-cells",
+   "kind": "sheet",
+   "canvas": [
+    1536,
+    1024
+   ],
+   "edgePx": 2,
+   "grid": [
+    [
+     "cell-red",
+     "cell-nerve",
+     "cell-cilia"
+    ],
+    [
+     "cell-muscle",
+     "muscle-tissue",
+     "skin-cells"
+    ]
+   ],
+   "shows": "Special cells and two tissues.",
+   "sizes": {
+    "cell-red": {
+     "w": 170
+    },
+    "cell-nerve": {
+     "w": 330
+    },
+    "cell-cilia": {
+     "w": 150
+    },
+    "cell-muscle": {
+     "w": 330
+    },
+    "muscle-tissue": {
+     "w": 260
+    },
+    "skin-cells": {
+     "w": 300
+    }
+   },
+   "check": [
+    "each cut-out alone in its own cell, well apart",
+    "flat #00FF00 green everywhere else, no shadows on the green",
+    "no text"
+   ]
+  },
+  {
+   "file": "sheet-lab",
+   "kind": "sheet",
+   "canvas": [
+    1536,
+    1024
+   ],
+   "edgePx": 2,
+   "grid": [
+    [
+     "microscope",
+     "mug",
+     "force-meter"
+    ],
+    [
+     "glass",
+     "dropper",
+     "seesaw"
+    ]
+   ],
+   "shows": "Things from a science room.",
+   "sizes": {
+    "microscope": {
+     "w": 200
+    },
+    "mug": {
+     "w": 150
+    },
+    "force-meter": {
+     "w": 100
+    },
+    "glass": {
+     "w": 170
+    },
+    "dropper": {
+     "w": 70
+    },
+    "seesaw": {
+     "w": 380
+    }
+   },
+   "check": [
+    "each cut-out alone in its own cell, well apart",
+    "flat #00FF00 green everywhere else, no shadows on the green",
+    "no text"
+   ]
+  }
+ ]
+}
