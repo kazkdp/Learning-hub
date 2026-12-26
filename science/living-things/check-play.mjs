@@ -663,7 +663,7 @@ async function sceneLesson(id,probe,errors) {
     await page.waitForFunction(()=>LivingThingsGame.scene.w.S.age>4.43);
     await still('6   Climbing out',scene);
     await page.waitForFunction(()=>LivingThingsGame.scene.w.S.age>4.76);
-    await still('7   Hop',scene);await speed(3);
+    await still('7   Resting on the stone',scene);await speed(3);
     await page.locator('[data-slide]').waitFor();await wait(700);
     const a=await stagePoint(212,131),b=await stagePoint(-106,131);
     await page.mouse.move(a.x,a.y);await page.mouse.down();await page.mouse.move(b.x,b.y,{steps:18});
