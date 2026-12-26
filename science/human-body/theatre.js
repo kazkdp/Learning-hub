@@ -1066,6 +1066,7 @@
     if (b.pose) { if (!await pose(b.pose)) return false; return b.say ? say(b.say) : wait(350); }
     if (b.journey) return journey(b);   // (before prop and tap: a journey has its own thing, and tap: true when he moves it)
     if (b.prop) { const ok = await prop(b); if (!ok) return false; if (b.say) return say(b.say); return true; }
+    if (b.touch) return tapThing(b);   // (before act: the thing moves when he taps it)
     if (b.act) { const said = b.act !== 'shine' && b.say && b.on ? say(b.say) : null; const ok = await act(b.act, b.on && propOf(b.on), b.fast); if (said) return said; if (b.say) return say(b.say); return ok; }
     if (b.label) {
       const ids = [].concat(b.label), P = b.does && whoOf(current(), b.who);
@@ -1076,7 +1077,6 @@
       return sayP ? sayP : wait(400);
     }
     if (b.tap) return tapPart(b);
-    if (b.touch) return tapThing(b);
     if (b.become) { const ok = await become(b.become, b.which); return ok && b.say ? say(b.say) : ok; }
     if (b.shake || b.squeeze || b.breathe) { const said = b.say ? say(b.say) : null; const ok = await partAct(b.shake || b.squeeze || b.breathe, b.shake ? 'shake' : b.squeeze ? 'squeeze' : 'breathe'); return ok && said ? said : ok; }
     if (b.lift) { const ok = await lift(b); return ok && b.say ? say(b.say) : ok; }

@@ -22,7 +22,7 @@ If usage runs out in the middle: the next session starts at the first line that 
 |---|---|---|---|
 | 1 | **The moving person.** Cut the figure, its skeleton and muscles into pieces. The beats to pull, turn, slide and brush, with tags and the paper hand. "I did it" in place of the short pause. Real soft sounds: bell, drum, clap, water, heartbeat. "Another day" goes. Lesson 1 finished as the model | 1 | **done** 26 Dec, branch `claude/project-thread-d2tqka` |
 | 2 | **Reception** | 2 to 6. Starts the new chapter `care` | **done** 26 Dec, branch `claude/project-thread-6g4n6i` |
-| 3 | **Year 1, parts** | 7 to 11, with the side view | not started |
+| 3 | **Year 1, parts** | 7 to 11, with the side view | **done** 26 Dec, branch `claude/project-thread-39o0oc` |
 | 4 | **Year 1, senses** | 12 to 15 | not started |
 | 5 | **Year 2, growing and breathing** | 16, 18 to 21, and take out `facesmall`, `every`, `wrong` | not started |
 | 6 | **Year 2, keeping well** | 22 to 26 | not started |
@@ -47,8 +47,13 @@ Look at these five when you first use them:
 | `sheet-box` | the lid faces open side up, 452 px wide for a 414 px box |
 | `sheet-hold-up` | the tent is 486 px wide and its poles 459 px |
 
+**Section 3, two pictures that don't exist:** no baby holds a finger, so "another day" for the hand uses the child's hand and an older person's hand. The child's mouth shows no clear tongue, so "another day" there finds the teeth and the lips.
+
 ## Known faults
 
+- `senses` (section 4 rebuilds it) still says "taste with my tongue" but asks for the mouth.
+- In step 2 of `mouth` the rings for lips, gums and teeth sit close together. The taps are told apart, but it looks busy.
+- On a tablet held sideways the foot to label (`feet`, step 3) is small.
 - With both arms high, the round end of the upper arm shows a little below the shoulder.
 - `tests/scenes.cjs` plays every scene, so it takes nearly two minutes. Run all the tests side by side.
 - On the baby's face the nose and mouth are close: a tap between them says "Tap again, in the middle of the part." It is not a miss.

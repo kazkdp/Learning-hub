@@ -62,7 +62,7 @@ async function run(browser, width, height, touch) {
     else await drag(id, await point(dot(id)));
   };
   try {
-    await start(7, 2);
+    await start(8, 2);
     await page.screenshot({ path: '/tmp/body-' + width + '.png' });
     let a = await state();
     const ids = a.labels;
@@ -114,7 +114,7 @@ async function run(browser, width, height, touch) {
     await click(card(await evaluate(() => myBodyGame.current.target)));
     assert.equal((await state()).top, 4);
     console.log(width, 'saved top-step resume after warm-up');
-    await start(7, 1);
+    await start(8, 1);
     a = await state();
     const [bad, other] = a.labels;
     for (let m = 1; m <= 4; m++) {

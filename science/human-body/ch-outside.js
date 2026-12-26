@@ -1,4 +1,4 @@
-/* My Body – chapter 1: the outside of my body (ch-outside.js). 17 stages, Reception to Year 2.
+/* My Body – chapter 1: the outside of my body (ch-outside.js). 16 stages, Reception to Year 2.
    What each stage teaches, shows and asks is Kas's lesson plan (wave 1, agreed 21 Dec 2026); its scene is in scenes.js.
    Moving on is the hub's shared ladder (kit/ladder.js, RULES.md §4). Stage ids never change: the saved
    progress and kit/curriculum.js ("science/human-body/outside.html") use them.

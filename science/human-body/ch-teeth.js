@@ -20,7 +20,7 @@
     taste: { id: 'tongue', with: ['teeth', 'gums'], ask: 'What tells me the apple is sweet?', pic: 'apple', clue: 'It is soft and it can lick.', then: 'My tongue tastes it.' },
   };
   const BANKS = { gap: [{ q: 'This is a child’s mouth. What came out here?', view: 'mouthChild', glow: ['gap'], a: 'oneTooth', opts: ['oneTooth', 'aTongue'], tip: 'Look at the ones beside the gap.', after: 'A tooth came out. A new one will grow.' }] };
-  const OPTS = { oneTooth: { word: 'a tooth', prop: 'incisor' }, aTongue: { word: 'the tongue', crop: { view: 'mouth', box: [130, 152, 140, 46] } } };
+  const OPTS = { oneTooth: { word: 'a tooth', prop: 'incisor' }, aTongue: { word: 'the tongue', prop: 'head-tongue' } };
 
   const STAGES = [
     { id: 'mouth', name: 'Inside my mouth', short: 'My mouth', band: 'y1', skill: 'Parts of the mouth', same: true,

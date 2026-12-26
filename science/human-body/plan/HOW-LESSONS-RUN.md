@@ -58,6 +58,14 @@ Lesson 1 (`big`) is the model: its scene in `scenes.js`, its questions in `ch-ou
 - **Questions:** a go can have its own `view` and `pic`; a bank question can have `do`, and `look: 'find'` with `names`. Two choices show as two big pictures.
 - **A chapter where the figure wears shorts** goes in `PLAIN` in `game.js`.
 
+**Added in section 3** (models: `scenes.js` `more`, `handsfeet`, `feet`; `ch-outside.js` `label`):
+
+- **From the side:** the person `side` bends an arm or a leg, swings an arm and walks. One number, `walk`, drives the whole walk (0 to 4.3, one step each), with `prints` for footprints in the sand. Pulls: `bendArm`, `bendLeg`, `swingArm`, `walk`. Moves: `elbows`, `knees`, `swing`, `cupUp`.
+- **Close-ups that move** (`close.js`, cut by `cut-close.py`): `myHand`, `myPalm`, `grip`, `gripSlip`, `myFoot`, `youngHand`, `oldHand`, `mouthChild` and three footprints. Pulls: `liftCup`, `thumbRound`, `liftHeld`, `turnOver`, `footDown`, `footPush`. Reuse the hand and the foot for `skin` and Year 3.
+- **`{ stand: [across, size], tall }`** moves the speaker, or makes it smaller, with its feet on the same ground. Use it before a walk or a wide swing.
+- **Labels:** `moves: true` makes up to three named parts move once the picture is labelled. `all: true` keeps every name in a review instead of three.
+- **`touch` with `act`:** he taps the thing, then it moves. Until section 3 the tap was left out by mistake.
+
 ## How it fits the app
 
 - New scenes stay in the scene lists that `theatre.js` plays. The person and the pulls are new beats in it. Questions use the kinds that `game.js` and `games.js` already have wherever they fit (tap, name, jobTap, choose, sort, order, place, label, press).
