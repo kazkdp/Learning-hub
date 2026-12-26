@@ -30,7 +30,7 @@ If usage runs out in the middle: the next session starts at the first line that 
 | 5 | **Year 2, growing and breathing** | 16, 18 to 21, and take out `facesmall`, `every`, `wrong` | **done** 26 Dec, branch `claude/project-thread-g49bps` |
 | 6 | **Year 2, keeping well** | 22 to 26 | **done** 26 Dec, branch `claude/project-thread-ua9jlm` |
 | | **Fresh check of sections 4 to 6** | 12 to 26, every scene and question played | **done** 26 Dec, branch `claude/project-thread-6lfb1r`. Section 7 starts here |
-| 7 | **Year 3** | 27 to 30, 35, 37, 40 to 42, and take out `armbones`, `legbones`, bones `label`, muscles `back` | not started |
+| 7 | **Year 3** | 27 to 30, 35, 37, 40 to 42, and take out `armbones`, `legbones`, bones `label`, muscles `back` | **done** 26 Dec, branch `claude/project-thread-96vemu`. Section 8 starts here |
 | 8 | **Year 4** | 45, 46, 51, 52, 54, and take out food `label` and `check` | not started |
 | 9 | **Years 5 and 6** | 58 to 60, 63, 67, 71 to 74 | not started |
 | 10 | **Finish.** Swap every stand-in picture. Play the whole route once from Reception to Year 6. Old saves load. Grown-ups pages, home cards and the "he showed me" tick (say what `kit/` needs, and ask Kas). Update `CLAUDE.md`, the review's seven faults ticked off, a short list for Kas to play | all | not started |
@@ -57,6 +57,8 @@ Look at these five when you first use them:
 
 **Section 6, small changes from the plan:** the sleeper is the child, because only a child's bones grow. The "which two do I need" questions are sorts (in my bag or leave at home, must take or leave at home). A few teaching lines were added so that everything asked is shown first, such as "I breathe faster too." and "Dim light helps me get sleepy."
 
+**Section 7, small changes from the plan:** on another day the stairs and the tiptoes use the grown-up from the side, because the child has no side view. The sunny football match is two questions, not one "choose two". `build` puts six bones in (hands and feet too), then asks the six names. The door for the chest muscles is seen from its edge.
+
 ## Found by the fresh check: watch for these in new lessons
 
 - **Nothing goes behind the bar at the top.** A person standing at full size has almost no room above the head. Before a jump use `{ stand: [0.5, 0.86] }` in a scene (`become` puts the size back, so say it again after one), and the view `meRoom` or `kidRoom` in a question. An arm straight up needs the same.
@@ -70,7 +72,7 @@ Look at these five when you first use them:
 
 ## Known faults
 
-- On a tablet held upright the pictures in the scenes of `germs` and `sleep` are a little small (in the questions they now fill the width).
+- `scenes.cjs` doesn't play the short scenes before a later step (`before`). Section 7's were played by hand.
 - The heartbeat that speeds up and slows down in `moving` is made in code and nobody has listened to it yet.
 - On a tablet held upright the family (`order`) is small, because four people stand side by side.
 - While the person grows, one painting fades into the next, so a face looks a little soft half way between two ages. It never rests there by itself.

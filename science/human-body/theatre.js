@@ -137,7 +137,8 @@
   // the whole body, standing in the middle of the page
   function makeBody(view) {
     // (a wide picture, like the ear from the side, is as wide as the page allows, a little below the speech card)
-    const b = A.box(view), k = Math.min(LAY.bodyH / b[3], W * 0.86 / b[2]), w = b[2] * k, h = b[3] * k, low = h < LAY.bodyH * 0.9;
+    const b = A.box(view), across = LAY === TALL && b[2] / b[3] >= 1.3 ? Math.max(W * 0.86, root.clientWidth / K * 0.94) : W * 0.86,   // a wide picture uses the tall page's side margins too
+      k = Math.min(LAY.bodyH / b[3], across / b[2]), w = b[2] * k, h = b[3] * k, low = h < LAY.bodyH * 0.9;
     const d = el('div', 'th-fig'); d.innerHTML = figureInner(view); if (window.BodyPerson) BodyPerson.of(d);   // (a pose of its own is put on)
     const f = mover(d, w, h);
     Object.assign(f, { view, b, k, kind: 'body', home: W / 2, homeY: LAY.bodyY + LAY.bodyH / 2 + (low ? 30 : 0) });

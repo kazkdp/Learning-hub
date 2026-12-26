@@ -97,6 +97,15 @@ Lesson 1 (`big`) is the model: its scene in `scenes.js`, its questions in `ch-ou
 - **A path for a pull must keep moving all the way along.** If it stays in one place for part of the way, his hand gets stuck there.
 - **`tests/reception.cjs` also plays `sort` questions**: one piece on the wrong mat, then every piece right. `tests/voice-lines.cjs` reads a sort kept for another day.
 
+**Added in section 7** (models: `scenes-y34.js` `jobs`, `feel`, `joints`, `build`, muscles `label`, `light`; `scenes-care.js` `suncare`, `plate`):
+
+- `moving.js` (`BodyMoving`): the tools for a drawing with numbers that move (`wrap`, `add`, `ready`). Use `ready` so that a picture is true to its numbers before anything moves.
+- `frame.js`: the body with and without its frame, the tent, umbrella and door, a skull and ribs that close, joints, and the big muscles at work. `light.js`: the lamp and torch room, the den, the beach. `plate.js`: the plate and three jars.
+- `before: { 1: { beats, end } }` on a scene: a short scene played once, just before the first question of that step. Use it when a later step asks something new.
+- `clues` on a question set: a lesson's own clue for each part on the first miss. `dance: true`: the finished skeleton dances. Kind `plate`: a food for each jar.
+- `data-bright="all"` round a drawing keeps the whole picture bright in a question.
+- On a tablet held upright a wide picture in a scene now fills the page's width.
+
 ## How it fits the app
 
 - New scenes stay in the scene lists that `theatre.js` plays. The person and the pulls are new beats in it. Questions use the kinds that `game.js` and `games.js` already have wherever they fit (tap, name, jobTap, choose, sort, order, place, label, press).

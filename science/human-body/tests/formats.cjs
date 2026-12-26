@@ -82,6 +82,7 @@ const known = require('./known.js');
                 const id = it.pieces.find(id => !document.querySelector('#cards [data-id="'+id+'"]').disabled);
                 return { card: id, dest: '.mat[data-zone="'+it.home[id]+'"]' };
               }
+              if (it.kind === 'plate') return { card: it.foods.find(id => !it.on.includes(id) && !it.on.some(f => BodyPlate.JOB[f] === BodyPlate.JOB[id])) };
               if (it.kind === 'gap') return { card: it.answers[it.filled], dest: '.gap-hole[data-hole="'+it.filled+'"]' };
               if (it.kind === 'slide') return { dest: '[data-stop="'+it.target+'"]' };
               if (it.kind === 'wrong') return { dest: '.tag[data-part="'+it.wrongAt+'"] .tag-box' };
@@ -119,6 +120,6 @@ const known = require('./known.js');
     }
     console.log(played.size, 'formats');
     assert.deepEqual(errors, []);
-    assert.equal(played.size, 23);
+    assert.equal(played.size, 24);
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });
