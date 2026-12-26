@@ -169,9 +169,6 @@
       { pull: 'footDown', tag: 'step', rest: false, ask: 'Pull my foot forward, and down.', then: 'My heel lands first.' },
       { pull: 'footPush', tag: 'push', ask: 'Now pull my heel up.', then: 'My toes push me on.' },
       { clear: true },
-      { back: 'foot' },
-      { stand: [0.3, 1], tall: [0.3, 0.9] },
-      { pull: 'walk', tag: 'walk', rest: false, ask: 'Pull me along. Three more steps.', then: 'I am walking!' },
       { move: 'Now you. Take one slow step.' },
     ], end: 'Now you find more.', first: 'heel' },
 
