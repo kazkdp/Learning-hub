@@ -105,6 +105,7 @@ LivingScene.wild=(()=>{
   // Both sorts keep their subjects on the cards after a successful drop.
   async function sort(api,q,result,groups,paint,skins){
     const {w}=api,field=LivingScene.field(api);
+    const letters='700 21px '+getComputedStyle(api.pic).fontFamily;
     const bins=Object.keys(groups),rows=bins.map((n,i)=>[n,i?149:-149,101,274,171]);
     const {spots,clear}=field.targets(rows,'socket'),placed=[[],[]];
     for(const el of spots)el.style.background='transparent';
@@ -115,7 +116,7 @@ LivingScene.wild=(()=>{
         g.fillStyle='#fff7d9';g.beginPath();g.roundRect(x-137,y-85,274,170,22);g.fill();
         if(skins){
           close(g,d,skins[name],x-83,60,30,t);
-          g.font='bold 21px sans-serif';g.fillStyle='#453728';g.fillText(name,x-39,68);
+          g.font=letters;g.fillStyle='#413926';g.fillText(name,x-39,68);
         }else d(name==='bird'?'feather':'sideFin',x,55,65);
         placed[i].forEach((n,j)=>paint(g,d,n,x-60+j*120,136,n==='heron'?.37:.5,t));
       }
