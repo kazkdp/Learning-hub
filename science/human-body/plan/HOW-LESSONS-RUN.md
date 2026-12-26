@@ -1,5 +1,7 @@
 # How the rebuilt My Body lessons run
 
+**Changed 26 Dec 2026:** only movement that teaches, and nothing done twice for the sake of it. The rules are in `MOVE-THE-LESSONS.md` and win over anything below.
+
 For Claude, building from the lesson plans in this folder. What is done and what comes next: `PLAN.md`. Kas agreed the plan on 26 Dec 2026: https://claude.ai/artifact/V4bqSR3RZifJaRFSSQkWWa. It takes over from the older rule that My Body leaves out healthy habits: the basics are here, and the detail goes in two later apps, Self-care and Food.
 
 ## Every lesson

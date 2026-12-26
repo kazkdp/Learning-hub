@@ -24,6 +24,11 @@ The Grown-ups corner on the front page has one card for each topic: the home tip
 
 The lessons were rebuilt from `plan/`, Reception to Year 6. To change one, start with `plan/PLAN.md` (what is done, what comes next, Years 7 to 9) and `plan/HOW-LESSONS-RUN.md`. New here: `person.js` (the paper person that moves), `hands.js` (pull, slide, turn, brush), `sounds.js`, `face.js` (faces that move), `wash.js` (washing hands), `mend.js` (the paper person in pieces), `grow.js` (one person from baby to adult, and a family), `breath.js` (breathing in and out), `close.js` (hands, feet and a mouth that move, close up), `sense.js` (the senses and the mystery box), `well.js` (food's jobs, running, germs and sleep), `moving.js` (tools for drawings that move), `frame.js` (skeleton, joints and big muscles at work), `light.js` (lamp, torch and the Sun), `plate.js` (the plate and its three jars), `eat.js` (food’s journey close up, teeth at work, brushing), `ages.js` (my whole life, marks on a door, a lens that ages), `blood.js` (what blood carries, plate to toe), `weeks.js` (weeks, nights and years; medicines and things that harm), the chapter `care` (`ch-care.js`, `scenes-care.js`), `oldsaves.js` (progress from before the rebuild), `tests/hands.cjs` and `tests/reception.cjs`. "I did it" has no timer: he moves his own body for as long as he likes.
 
+## Only movement that teaches (Kas, 26 Dec 2026)
+
+- 🔒 Every movement shows something, and every tap or pull teaches something. "Clicking for the sake of clicking is not a thing we should do." If it could go and he would learn just as much, it goes.
+- The six rules, and what comes out of each lesson: `plan/MOVE-THE-LESSONS.md`. They hold for every new lesson too, Years 7 to 9 included, and win over an older plan or lesson file that asks for more movement.
+
 ## The person who bends (`soft.js`, 26 Dec 2026)
 
 - 🔒 Kas: "Simple, slow, tiny movements that add so much more." This is how every person moves from now on. `person.js` turned stiff pieces cut from a painting, which showed as rings at the joints and a shoulder that nothing moved with.
