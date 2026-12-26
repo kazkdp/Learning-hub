@@ -177,7 +177,7 @@ LivingScene.controls = function(w, canvas, tray, ask, show) {
   frame.threads = function(ctx) {
     if (S.threads <= 0) return;
     for (const n in SLOTS) {
-      const s = SLOTS[n], t = part(S.threads, 0, 1), x = mix(s.px, slotX(s) - Math.sign(s.x) * tagSize().w / 2 / cam.s, t), y = mix(s.py, s.y, t);
+      const s = SLOTS[n], t = part(S.threads, 0, 1), side = Math.abs(slotX(s) - s.px) < 9 ? 0 : Math.sign(s.x), x = mix(s.px, slotX(s) - side * tagSize().w / 2 / cam.s, t), y = mix(s.py, s.y, t);
       for (const [c, w, d] of [['rgba(40,30,8,.32)', 4, 3], ['#fff8e4', 3, 0]]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(s.px, s.py + d); ctx.quadraticCurveTo((s.px + x) / 2, (s.py + y) / 2 + 12 + d, x, y + d); ctx.stroke(); }
       ctx.fillStyle = '#d9822b'; ctx.beginPath(); ctx.arc(s.px, s.py, 6.5, 0, TAU); ctx.fill(); ctx.strokeStyle = '#fff8e4'; ctx.lineWidth = 2.5; ctx.stroke();
     }

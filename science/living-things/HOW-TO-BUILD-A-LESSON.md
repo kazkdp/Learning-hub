@@ -94,19 +94,18 @@ Copy the save and wrong-answer behaviour from `board.js`, not its look. The "Ano
 **ChatGPT,** and it fixes what it finds before handing over:
 
 1. `node science/living-things/check-play.mjs <ids>`: every go, right and wrong, and Ollie's part, with a real mouse. If it can't play a new kind of go, extend it. Don't write another tool.
-2. The same with `--calm --no-film`, once, when the whole batch is built.
-3. One look at each lesson on a tablet, sideways (1024×768) and upright (768×1024): his go and the go with the most things on the screen. Everything must fit, be readable and be easy to reach.
-4. Each movement that is new: about 8 small stills on one sheet for each lesson. Look at it once with section 1 beside you.
-5. The names in the script's "Names" table.
-6. If a shared file in `scene/` changed: `check-play` on the finished lessons that use it, once, at the very end.
-7. `node tools/check-game.mjs science/living-things.html` and `node tools/check-all.mjs`, before the last push.
+2. One look at each lesson on a tablet, sideways (1024×768) and upright (768×1024): his go and the go with the most things on the screen. Everything must fit, be readable and be easy to reach.
+3. Each movement that is new: about 8 small stills on one sheet for each lesson. Look at it once with section 1 beside you.
+4. The names in the script's "Names" table.
+5. If a shared file in `scene/` changed: `check-play` on the finished lessons that use it, once, at the very end.
+6. `node tools/check-game.mjs science/living-things.html` and `node tools/check-all.mjs`, before the last push.
 
 After a fix, play again only what the fix touched.
 
-**Not needed, so don't:** test phone sizes (Kas, 25 Dec: the hub is not made for phones), film a movement you took from the example, play every go again on a tablet, look at a picture again when nothing changed, replay the old lessons, or add anything that isn't in the script.
+**Not needed, so don't:** make or test anything for calm mode (Kas, 26 Dec), test phone sizes (Kas, 25 Dec: the hub is not made for phones), film a movement you took from the example, play every go again on a tablet, look at a picture again when nothing changed, replay the old lessons, or add anything that isn't in the script.
 
 **Ollie's voice:** don't record anything. The device's own voice says the lines, and another model records them later. `VOICE-TO-RECORD.md` keeps the list.
 
-**Hand back:** the branch name, the last lines `check-play` said each time (mouse, calm), what you saw on a tablet, the sheets joined into one picture, and a short, honest list of what is different from the script, what you couldn't test and what you aren't sure of. A missing line costs more than a fault you admit.
+**Hand back:** the branch name, the last lines `check-play` said, what you saw on a tablet, the sheets joined into one picture, and a short, honest list of what is different from the script, what you couldn't test and what you aren't sure of. A missing line costs more than a fault you admit.
 
 **Claude,** once: reads that list, looks at that one sheet, runs `check-all` and publishes when Kas says so. Claude doesn't play it again and doesn't fix it. A fault goes back to ChatGPT as one short list.

@@ -23,7 +23,6 @@ He moves on by the hub’s usual rule, about 8 right out of 10. If he needs more
 | Painting and building | ChatGPT |
 | Plays every go once, right and wrong, with a script that reports in words | ChatGPT |
 | Looks once at each new movement, about 8 small pictures | ChatGPT |
-| Plays every go once in calm mode | ChatGPT |
 | Fixes everything those checks find | ChatGPT |
 | Puts in the names from the “Names” table at the end | ChatGPT |
 | Lists what it changed, what it couldn’t test and what it isn’t sure of | ChatGPT |

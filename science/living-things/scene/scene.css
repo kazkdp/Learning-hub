@@ -45,7 +45,7 @@
 .scene-thing.is-tag::before,.label-slot.filled::before {content:"";position:absolute;width:9px;height:9px;top:5px;left:47%;border-radius:50%;background:#886f50}
 .label-slot,.seed-spot {position:absolute;translate:-50% -50%;padding:0}
 .label-slot {background:#fff8e94d;border:3px dashed #fff9e6}
-.label-slot.filled {border:0}
+.label-slot.filled {border:0;min-width:max-content;padding:0 11px}
 .seed-spot {background:none;border:0;width:66px;height:92px}
 .scene-used {filter:grayscale(1);opacity:.46;cursor:default}
 .scene-thing.chosen {outline:5px solid #43895e;outline-offset:3px}
