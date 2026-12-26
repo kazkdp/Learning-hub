@@ -115,7 +115,9 @@
   });
   const headAt = [HOME.body, 130], sunView = (n, set, who) => A.addView(n, { box: RB, hits: {}, anchors: { head: headAt }, draw: () => lit(ready(sunny(set, who || 'body'))) });
   const NOON = { sun: 1, pink: 1 }, ALLON = { sun: 1, pink: 1, hat: 1, sleeves: 1, glasses: 1 };
-  sunView('beach', {}); sunView('beachNoon', NOON); sunView('beachGlasses', { sun: 1, glasses: 1 }); sunView('match', NOON, 'child');
+  // (for my eyes: everything else is covered already, so that nobody stands and burns)
+  const COVERED = { sun: 1, pink: 1, hat: 1, sleeves: 1, cream: 1, creamed: 1, creamGone: 1 };
+  sunView('beach', {}); sunView('beachReady', COVERED); sunView('beachNoon', NOON); sunView('beachGlasses', { ...COVERED, glasses: 1 }); sunView('match', NOON, 'child');
 
   /* ---------- answer cards ---------- */
   const P = A.props = A.props || {}, card = (n, html, b) => { P[n] = [b[2], b[3], '<svg x="0" y="0" width="' + b[2] + '" height="' + b[3] + '" viewBox="' + b.join(' ') + '">' + ready(html) + '</svg>']; };

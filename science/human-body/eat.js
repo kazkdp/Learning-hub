@@ -200,7 +200,7 @@
   });
   P['seed-crumbs'] = [100, 60, Array.from({ length: 34 }, (_, i) => { const t = i * 2.4, r = 5.4 * Math.sqrt(i); return '<path transform="translate(' + (r * Math.cos(t)).toFixed(1) + ' ' + (r * 0.42 * Math.sin(t) + 4).toFixed(1) + ') rotate(' + i * 47 + ')" d="M-4 2L0 -4L5 1Z" fill="' + ['#8D8375', '#D9CDB4', '#6E665B', '#EFE4CB'][i % 4] + '"/>'; }).join('')];
   P['seeds-crushed'] = [260, 170, '<g transform="translate(130 84) scale(2.9)">' + P['seed-crumbs'][2] + '</g>' + mid('seeds', 130, 60, 96)];
-  const TJ = [-10, -74, 420, 232], kindsOf = () => A.svg('toothkinds', { tone: 0 }).replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<g class="(glows|marks)"><\/g>/g, '');
+  const TJ = [-45, -74, 455, 232], kindsOf = () => A.svg('toothkinds', { tone: 0 }).replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<g class="(glows|marks)"><\/g>/g, '');
   A.addView('toothJobs', { box: TJ, hits: A.hits('toothkinds'), anchors: Object.fromEntries(Object.keys(TX).map((id) => [id, A.anchor('toothkinds', id)])), draw: () => ready(wrap('tooth-meals', {}, kindsOf() + m('meal', m('crumbs', '') + m('L', '') + m('R', '')))) });
 
   /* ---------- keeping a tooth strong ---------- */

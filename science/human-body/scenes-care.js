@@ -118,7 +118,7 @@
       { say: 'I don\u2019t like the feel of cream? Long sleeves work too.' },
       { pull: 'toShade', tag: 'pull', rest: false, ask: 'Pull me under the tree.', then: 'The shade keeps me cool.' },
     ], end: 'Now you tell me what helps.', before: { 1: { beats: [
-      { enter: 'beachNoon' },
+      { enter: 'beachReady' },
       { say: 'Sunlight can hurt my eyes.' }, { say: 'I never look at the Sun.' },
       { does: 'glassesWait' }, { pull: 'giveGlasses', tag: 'wear', rest: false, ask: 'Give me the sunglasses.', then: 'They help protect my eyes.' },
       { say: 'I still never look at the Sun.' },
@@ -179,7 +179,7 @@
     ], end: 'Now you tell me.' } } },
 
     medicines: { beats: [
-      { enter: 'front' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
+      { enter: 'kid' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
       { prop: 'medicine-bottle', off: [0, 0], at: [0.7, 0.45], tallAt: [0.7, 0.4], h: 300, say: 'Medicine can help me get well.' }, { clear: 'all' },
       { prop: 'tell-adult', off: [0, 0], at: [0.7, 0.45], tallAt: [0.7, 0.4], h: 380, say: 'A grown-up I trust gives it to me.' },
       { say: 'Some children take medicine every day. That helps them.' }, { say: 'I only take it the way my grown-up showed me.' }, { clear: 'all' },
@@ -195,12 +195,12 @@
       { enter: 'glassRoom' }, { does: 'shake', say: 'This drink has alcohol in it.' },
       { pull: 'glassAway', tag: 'move', rest: false, ask: 'Move the glass to the adults\u2019 shelf.', then: 'Alcohol is not for children.' },
       { say: 'It harms a growing body.' },
-      { enter: 'front' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
+      { enter: 'kid' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
       { prop: 'vape', off: [0, 0], at: [0.7, 0.45], tallAt: [0.7, 0.4], h: 260, say: 'This is a vape. It can harm my lungs.' },
       { say: 'I say no, and I tell a grown-up.' },
     ], end: 'Now you tell me.' }, 2: { beats: [
-      { enter: 'front' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
-      { prop: 'medicine-bottle', off: [0, 0], at: [0.7, 0.45], tallAt: [0.7, 0.4], h: 300, say: 'Some medicine looks like sweets.' },
+      { enter: 'kid' }, { stand: [0.3, 1], tall: [0.3, 0.8] },
+      { prop: 'sweet-bottle', off: [0, 0], at: [0.7, 0.45], tallAt: [0.7, 0.4], h: 300, say: 'Some medicine looks like sweets.' },
       { say: 'If it is not mine, I leave it.' }, { say: 'I tell a grown-up.' },
       { say: 'My own medicine helps me. The right amount helps.' },
     ], end: 'Now you tell me.' } } },

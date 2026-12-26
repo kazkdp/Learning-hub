@@ -122,7 +122,7 @@
 
   /* ---------- answer pictures ---------- */
   const P = A.props = A.props || {}, hw = 255, hh = tall('hand-young', hw);
-  [['hand-one', 0], ['hand-two', 0.42], ['hand-three', 1]].forEach(([n, o]) => { P[n] = [hw, hh, pic('hand-young', 0, 0, hw) + '<g opacity="' + o + '">' + pic('hand-old', 0, 0, hw) + '</g>']; });
+  [['hand-one', 0], ['hand-two', 0.42], ['hand-three', 1]].forEach(([n, o]) => { P[n] = [hw, hh, pic('hand-young', 0, 0, hw) + '<g opacity="' + o + '" style="filter:brightness(' + (1 - 0.12 * o) + ') contrast(' + (1 + 0.35 * o) + ')">' + pic('hand-old', 0, 0, hw) + '</g>']; });
   // two marks on a door, and one of them picked out; the marks for 6 and 8, and where 7 could go
   const post = (L) => [190, 260, '<rect x="60" y="8" width="70" height="244" rx="8" fill="#FBF6EA" stroke="#D9CDB6" stroke-width="4"/>' + L.map(([y, on, t]) => '<path d="M' + (on ? 40 : 52) + ' ' + y + 'H' + (on ? 150 : 138) + '" stroke="' + (on ? '#C0762B' : '#6B5A44') + '" stroke-width="' + (on ? 12 : 6) + '" stroke-linecap="round"/>' + (t ? words(t, 168, y + 10, 30) : '')).join('')];
   P['mark-low'] = post([[70, 0], [190, 1]]); P['mark-high'] = post([[70, 1], [190, 0]]); P['mark-between'] = post([[80, 0, '8'], [140, 1], [200, 0, '6']]); P['mark-above'] = post([[36, 1], [110, 0, '8'], [200, 0, '6']]);

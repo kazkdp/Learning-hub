@@ -57,6 +57,7 @@ body::after {
   .cards:empty { display: none; }
   .answer-card:not(.has-pic).lh-btn { justify-self: start; width: min(100%, 330px); align-items: flex-start; text-align: left; }
   .cards.is-long .answer-card.lh-btn { width: 100%; text-align: left; }
+  .cards.is-long .answer-card.has-pic.lh-btn { text-align: center; }
   .cards:not(.is-long):has(> :nth-child(4)), .cards:has(> .has-pic) { grid-template-columns: 1fr 1fr; }
   .cards:has(> .has-pic:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cards:has(> .has-pic:nth-child(3)) .answer-card { padding: 10px 6px; font-size: clamp(.98rem, 1.35vw, 1.2rem); }

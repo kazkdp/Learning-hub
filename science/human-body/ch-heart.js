@@ -149,11 +149,11 @@
   };
   const SMALL = 'Is it small enough for the tubes?';
   const SORTS = {
-    travel: { ask: 'Can this travel in my blood? Drag each one.', groups: [
+    travel: { ask: 'Can this travel in my blood?', groups: [
       { id: 'in', word: 'yes', of: ['oxygen', 'water-drop'], tip: SMALL },
       { id: 'out', word: 'no', of: ['bread-bite', 'bread-bits'], tip: SMALL },
     ] },
-    travel6: { ask: 'Can this travel in my blood? Drag each one.', groups: [
+    travel6: { ask: 'Can this travel in my blood?', groups: [
       { id: 'in', word: 'yes', of: ['oxygen', 'water-drop', 'tiny-food'], tip: SMALL },
       { id: 'out', word: 'no', of: ['bread-bite', 'bread-bits', 'pea'], tip: SMALL },
     ] },

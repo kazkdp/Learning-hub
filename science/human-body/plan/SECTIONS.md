@@ -33,7 +33,7 @@ If usage runs out in the middle: the next session starts at the first line that 
 | 7 | **Year 3** | 27 to 30, 35, 37, 40 to 42, and take out `armbones`, `legbones`, bones `label`, muscles `back` | **done** 26 Dec, branch `claude/project-thread-96vemu`. Section 8 starts here |
 | 8 | **Year 4** | 45, 46, 51, 52, 54, and take out food `label` and `check` | **done** 26 Dec, branch `claude/project-thread-2zun8t`. Section 9 starts here |
 | 9 | **Years 5 and 6** | 58 to 60, 63, 67, 71 to 74 | **done** 26 Dec, branch `claude/project-thread-e5wgh0` |
-| | **Fresh check of sections 7 to 9** | 27 to 74 where rebuilt, every scene and question played | next: start from section 9's branch |
+| | **Fresh check of sections 7 to 9** | 27 to 74 where rebuilt, every scene and question played | **done** 26 Dec, branch `claude/project-thread-9upsp9`. Section 10 starts here |
 | 10 | **Finish.** Swap every stand-in picture. Play the whole route once from Reception to Year 6. Old saves load. Grown-ups pages, home cards and the "he showed me" tick (say what `kit/` needs, and ask Kas). Update `CLAUDE.md`, the review's seven faults ticked off, a short list for Kas to play | all | not started |
 
 Sections 1 and 7 are the biggest. If one is too big for a sitting, push what is done, write the exact next step here, and stop.
@@ -74,6 +74,11 @@ Look at these five when you first use them:
 - **The thing the clue talks about stays bright** in a tap question (`data-bright`): "Look where the feather is" needs a feather he can see.
 - **All the answers are worded alike.** "On the cup" beside "the book" gave the answer away.
 - **Five picture answers under a long question** ran under the strip at 1366 x 650. They now stand in one row there; look at any lesson with five or more.
+- (7 to 9) Point at every part and say its name before a pull or question uses it (hip and shoulder were not).
+- (7 to 9) Look at the pull tag with the paper hand on it: the hand can hide the word. Move the tag with `hang`.
+- (7 to 9) A question picture must not show a different problem from the one asked (burnt skin while asking about eyes).
+- (7 to 9) When the child is speaking, show the child (`enter: 'kid'`), not the adult figure.
+- (7 to 9) Long questions with six cards push "Watch again" off a 1366x650 screen: shorten the question.
 
 ## Known faults
 

@@ -23,7 +23,7 @@
     const e = named(g), place = ON[g.dataset.box ? 'box' : 'plate'], w = g.dataset.box ? 100 : 150;
     // (a second food for the same jar lies beside the first)
     const at = (n, v) => { const q = place[JOB[n]]; return [lerp(WAIT[0], q[0], v), lerp(WAIT[1], q[1], v) - 50 * Math.sin(Math.PI * on01(v))]; };
-    const adds = (n) => ({ from: 0, to: 1, goal: 0.8, at: (v) => at(n, v), hang: [1.2, 0.2], set: (v) => ({ [n]: v }), after: (K) => { K.base = Object.assign({}, K.base, { [n]: 1, ['j' + JOB[n]]: 1 }); return K.to({ [n]: 1 }, 200).then((ok) => { if (root.BodyFeel) BodyFeel.snap(); return ok && K.to({ ['j' + JOB[n]]: 1 }, 1000); }); } });
+    const adds = (n) => ({ from: 0, to: 1, goal: 0.8, at: (v) => at(n, v), hang: [1.2, n === 'carrot' ? 1 : 0.2], set: (v) => ({ [n]: v }), after: (K) => { K.base = Object.assign({}, K.base, { [n]: 1, ['j' + JOB[n]]: 1 }); return K.to({ [n]: 1 }, 200).then((ok) => { if (root.BodyFeel) BodyFeel.snap(); return ok && K.to({ ['j' + JOB[n]]: 1 }, 1000); }); } });
     const moves = {}, PULLS = {};
     foods.forEach((n) => {
       moves['add-' + n] = (still, K) => { const j = 'j' + JOB[n]; if (!e[n].firstChild) e[n].innerHTML = mid(n, 0, 0, 100); K.base = Object.assign({}, K.base, { [n]: 1, [j]: 1 }); return stay([[{ [n]: K.a[n] || 0 }, 10], [{ [n]: 1 }, 700], [{ [j]: 1 }, 900]]); };

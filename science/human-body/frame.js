@@ -167,14 +167,15 @@
   const drawn = (P) => Math.max(0, Math.min(1, P || 0));
   BP.EXTRA.muscles = (k, o) => {
     const K = o.keep;
-    if (!K.list) K.list = (o.who.side ? ON_SIDE : ON_FRONT).map(([n, p, x, y, w, h, r, half]) => { const q = of(n, half || 1), e = o.node('g', {}, '<g transform="scale(' + w / q.w + ' ' + h / q.h + ')">' + img(q, -q.w / 2, -q.h / 2, q.w, q.h) + '</g>'); o.piece[p].appendChild(e); return { n, x, y, r, e }; });
-    K.list.forEach(({ n, x, y, r, e }) => { const v = drawn(o.a[n]); see(e, k); put(e, x, y, [1 + 0.42 * v, 1 - 0.2 * v], r); e.style.filter = 'saturate(' + (0.5 + 0.75 * v).toFixed(2) + ') brightness(' + (1.16 - 0.14 * v).toFixed(2) + ')'; });
+    if (!K.list) K.list = (o.who.side ? ON_SIDE : ON_FRONT).map(([n, p, x, y, w, h, r, half]) => { const q = of(n, half || 1), e = o.node('g', {}, '<g transform="scale(' + w / q.w + ' ' + h / q.h + ')">' + img(q, -q.w / 2, -q.h / 2, q.w, q.h) + '</g>'); o.piece[p].appendChild(e); return { n, x, y, r, e, half }; });
+    K.list.forEach(({ n, x, y, r, e, half }) => { const v = n === 'shoulderM' && half === 1 ? 0 : drawn(o.a[n]);   // (only the arm that lifts has its shoulder muscle at work)
+      see(e, k); put(e, x, y, [1 + 0.42 * v, 1 - 0.2 * v], r); e.style.filter = 'saturate(' + (0.5 + 0.75 * v).toFixed(2) + ') brightness(' + (1.16 - 0.14 * v).toFixed(2) + ')'; });
   };
   const SHOW = { muscles: 1 }, tip = (v) => { const p = 34 * v * Math.PI / 180; return { ankleR: -34 * v, ankleL: -34 * v, y: -74 * Math.sin(p), x: 12 * v, calfM: v }; };
   const SQ = { hipR: 88, hipL: 88, kneeR: -112, kneeL: -112, ankleR: 24, ankleL: 24, lean: 28, armR: 22, armL: 22, elbowR: 30, elbowL: 30 };
   const LIE = { hipR: 126, hipL: 118, kneeR: -78, kneeL: -84, lean: -88, armR: 4, armL: 4, y: 386 }, SAT = { hipR: 126, hipL: 118, kneeR: -78, kneeL: -84, lean: -2, armR: 72, armL: 72, elbowR: 10, elbowL: 10, y: 386, tummyM: 1 };
   Object.assign(PULLS, {
-    armOut: { from: 0, to: 92, goal: 52, point: 'handR', hang: [-0.3, 1.1], set: (v) => ({ muscles: 1, armR: v, shoulderM: v / 80 }) },
+    armOut: { from: 0, to: 92, goal: 52, point: 'handR', hang: [-0.2, 2], set: (v) => ({ muscles: 1, armR: v, shoulderM: v / 80 }) },
     upFromSquat: (P) => { const low = P.ground(SQ); return { from: 0, to: 1, goal: 0.75, point: 'headTop', hang: [1.3, 0.2], set: (v) => Object.assign(P.ground(mix(SQ, {}, v)), { muscles: 1, thighM: v }), start: 0, after: async (Q) => { Q.base = { muscles: 1 }; await Q.to(Object.assign(Object.fromEntries(Object.keys(low).map((n) => [n, 0])), { thighM: 1 }), 300); return wait(600).then(() => true); } }; },
     toTiptoe: { from: 0, to: 1, goal: 0.7, point: 'headTop', hang: [1.3, 0.2], set: (v) => Object.assign({ muscles: 1 }, tip(v)), after: (P) => P.to(tip(1), 250).then(() => wait(900)).then(() => true) },
     sitUp: { from: 0, to: 1, goal: 0.75, point: 'headTop', hang: [0.4, 1.3], set: (v) => Object.assign({ muscles: 1 }, mix(LIE, SAT, v)), after: (P) => { P.base = Object.assign({ muscles: 1 }, SAT); return P.to(SAT, 300); } },
@@ -197,7 +198,7 @@
     an.head = at('head', 222, 60); return [hits, an];
   }
   view('muscleSquat', [-60, -56, 560, 960], sq, ...posed(sq));
-  view('muscleMat', [-300, 330, 900, 590], LIE, ...posed(LIE));
+  view('muscleMat', [-300, 330, 900, 640], LIE, ...posed(LIE));
   view('tipSide', [-60, -56, 560, 960], Object.assign(tip(1), { muscles: 0 }), sideHits, sideAt);
   { const kid = A.box('kid'); A.addView('kidReach', { box: [kid[0] - 20, kid[1] - 40, kid[2] + 40, kid[3] + 40], hits: {}, anchors: {}, draw: () => BP.svg('child', null, { armR: 150, armL: 14 }) }); }
   A.addView('muscleStairs', { box: [-60, -84, 680, 986], hits: sideHits, anchors: sideAt, draw: () => lit(BP.svg('side', null, { muscles: 1, steps: 1 })) });

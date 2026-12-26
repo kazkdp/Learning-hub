@@ -63,10 +63,10 @@
       const w = 5 * on01(a.up), h = Math.min(4, w * 0.86), hx = X0 + TREAD * h, hy = -RISE * h + 10 * Math.sin(Math.PI * (w % 1)), o = { x: hx, y: ST.y - 884 + hy, armR: -20 * Math.sin(w * Math.PI), armL: 20 * Math.sin(w * Math.PI), elbowR: 24, elbowL: 24, lean: 5 * Math.sin(Math.PI * on01(w / 5)) };
       ['R', 'L'].forEach((S) => { const [n, up] = step(S, w); Object.assign(o, legTo(S, foot[0] - hip[0] + TREAD * (n - h), foot[1] - hip[1] + high(n) - hy - up)); }); if (w >= 5 || w <= 0) { ['armR', 'armL', 'elbowR', 'elbowL', 'lean'].forEach((n) => { o[n] = 0; }); }
       who.set(o);
-    }, { goUp: () => stay([[{ up: 1 }, 3200]]) }, { point: () => [X0 + 200, 900], PULLS: { climb: { from: 0, to: 1, goal: 0.85, at: (v) => [X0 + 230 + 3.9 * TREAD * v, ST.y - 520 - 3.9 * RISE * v], hang: [1.1, 0.5], set: (v) => ({ up: v }), after: async (P) => { keep(P, { up: 1 }); return P.to({ up: 1 }, 600); } } } });
+    }, { goUp: () => stay([[{ up: 1 }, 3200]]) }, { point: () => [X0 + 200, 900], PULLS: { climb: { from: 0, to: 1, goal: 0.85, at: (v) => [X0 + 230 + 3.9 * TREAD * v, ST.y - 520 - 3.9 * RISE * v], hang: [-1.3, 0.2], set: (v) => ({ up: v }), after: async (P) => { keep(P, { up: 1 }); return P.to({ up: 1 }, 600); } } } });
     return K;
   }, true);
-  A.addView('stairsRoom', { box: [80, -40, 1180, 1450], hits: {}, anchors: { head: [420, 520] }, draw: () => ready(wrap('stairs-room', {}, floor(120, ST.y - 4, 1100) + pic('stairs', ST.x, ST.y - SH, ST.w) + '<rect x="' + (ST.x + ST.w - 4) + '" y="' + (ST.y - SH + 4) + '" width="150" height="' + (SH - 4) + '" fill="#E7D3B2"/><rect x="' + (ST.x + ST.w - 40) + '" y="' + (ST.y - SH) + '" width="196" height="20" rx="4" fill="#EBD9BA"/><g data-m="who">' + BP.svg('side') + '</g>')) });
+  A.addView('stairsRoom', { box: [80, -190, 1180, 1600], hits: {}, anchors: { head: [420, 520] }, draw: () => ready(wrap('stairs-room', {}, floor(120, ST.y - 4, 1100) + pic('stairs', ST.x, ST.y - SH, ST.w) + '<rect x="' + (ST.x + ST.w - 4) + '" y="' + (ST.y - SH + 4) + '" width="150" height="' + (SH - 4) + '" fill="#E7D3B2"/><rect x="' + (ST.x + ST.w - 40) + '" y="' + (ST.y - SH) + '" width="196" height="20" rx="4" fill="#EBD9BA"/><g data-m="who">' + BP.svg('side') + '</g>')) });
 
   /* ---------- an arm in a cast ---------- */
   const CX = (v) => 560 + 66 * v, CY = 720, AH = 690, AW = AH * C['side-arm'].px[0] / C['side-arm'].px[1], armPic = (x, y, k) => '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ' 1)">' + pic('side-arm', -AW / 2, 0, AW) + '</g>';
