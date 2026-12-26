@@ -586,11 +586,12 @@ def prepare_sheet(name, spec):
         piece = Image.fromarray(edged, 'RGBA').crop(box)
         a = np.array(piece)[..., 3]
         piece = piece.crop(bbox(a > 8))                  # trim to the shape and its edge
-        if max(piece.size) > 900:                        # plenty for an iPad at its biggest
-            k = 900 / max(piece.size); piece = piece.resize((round(piece.width * k), round(piece.height * k)), Image.LANCZOS)
+        most = spec.get('maxPx', 900)                    # 900 is plenty for an iPad; a whole person is cut again at the joints
+        if max(piece.size) > most:
+            k = most / max(piece.size); piece = piece.resize((round(piece.width * k), round(piece.height * k)), Image.LANCZOS)
         sh, spad = shadow_of(piece)
         out, sout = ART / f'{n}.webp', ART / f'{n}-shadow.webp'
-        kb = save_webp(piece, out, PIECE_KB_WARN, PIECE_KB_FAIL, notes)
+        kb = save_webp(piece, out, *((PLATE_KB_WARN, PLATE_KB_FAIL) if 'maxPx' in spec else (PIECE_KB_WARN, PIECE_KB_FAIL)), notes)
         sh.save(sout, 'WEBP', quality=70, method=6)
         total += kb
         v = hashlib.sha1(out.read_bytes()).hexdigest()[:8]
@@ -650,7 +651,7 @@ def check():
     for f in ART.glob('*'):
         if f.suffix == '.webp' and f.stem not in listed and f.stem not in cut_files:
             problems.append(f'{f.name}: in art/ but not in the manifest')
-        if f.name != 'parts' and f.suffix not in ('.webp', '.js', '.json'):   # parts/: made by cut-parts.py
+        if f.name not in ('parts', 'person', 'face') and f.suffix not in ('.webp', '.js', '.json'):   # made by cut-parts.py, cut-person.py, cut-face.py
             problems.append(f'{f.name}: only .webp pictures and the manifest belong in art/')
     total = sum(f.stat().st_size for f in ART.glob('*.webp')) / 1024
     print(f'{len(listed)} pictures and {len(man["cutouts"])} cut-outs, {total:.0f} KB in all')

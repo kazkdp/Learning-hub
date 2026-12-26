@@ -272,6 +272,10 @@
   .gp-btn.active { background: #EAF6EE; border-color: var(--green); color: #1F6B43; }
   .gp-btn.armed { background: #FDECEC; border-color: #E08A8A; color: #8A1F1F; }
   .gp-note { margin: 0; font-size: 0.84rem; color: var(--soft); }
+  #gpHome:not([hidden]) { display: grid; gap: 6px; }
+  .home-tips { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .home-tips li { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; background: #FBF7EC; border: 1px solid #E3D9C2; border-radius: 10px; padding: 8px 10px; font-size: 0.9rem; }
+  .home-tips b { display: block; font-size: 0.84rem; color: var(--soft); }
   .gp-skills { margin: 0; padding-left: 1.2em; }
 
   /* ---------- the front page (no chapter chosen): one big "Carry on", and nothing else to choose ---------- */
@@ -443,6 +447,7 @@
   body.is-watching .home, body.is-watching .home-only { visibility: hidden; }
   .remember { width: 100%; }
   .look-row { pointer-events: auto; width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); align-items: center; }
+  .look-row.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .answer-card.look-pic.lh-btn { width: 100%; height: min(100%, 340px); max-width: none; min-width: 0; padding: 14px 8px 10px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
   .look-pic .card-pic { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
   .look-pic .card-pic .paper-pic { width: 100%; height: 100%; max-width: 100%; object-fit: contain; }
@@ -450,7 +455,7 @@
   .look-pic.is-right .card-word { visibility: visible; }
 </style>
 <link rel="stylesheet" href="../kit/turn.css?v=6">
-<link rel="stylesheet" href="human-body/paper.css?v=9">
+<link rel="stylesheet" href="human-body/paper.css?v=17">
 </head>
 <body data-mode="kid">
 <header class="topbar" id="topbar">
@@ -496,6 +501,14 @@
       <p class="gp-label">Work on one topic</p>
       <div class="gp-row" id="gpTopics"></div>
       <p class="gp-note">“Carry on” stays with it until that school year’s part is done, then goes back to the path. Your child never sees this list.</p>
+      <div id="gpHome" hidden>
+        <p class="gp-label">Try this at home</p>
+        <p class="gp-note">One small thing for each topic, from the last lesson finished. Tick it when you have seen it away from the screen. Your child never sees this, and nothing is lost if you leave it.</p>
+        <ul class="home-tips" id="gpHomeList"></ul>
+      </div>
+      <p class="gp-label">Medicines and things that harm (Year 6)</p>
+      <div class="gp-row" id="gpLeave"></div>
+      <p class="gp-note">It covers: medicine only from a trusted grown-up, telling a grown-up about a tablet on the floor, and how smoke, vapes and alcohol can harm the body. It never shows how to smoke or drink.</p>
       <div class="gp-row"><a class="gp-btn" style="text-decoration:none" href="../parent-report.html">Open the parent report &rarr;</a></div>
     </div>
   </div>
@@ -556,48 +569,73 @@
 <script>window.Stars = window.Stars || { win() {}, miss() {}, done() {}, save() {}, load() { return null; }, total() { return 0; } };</script>
 <script src="../kit/hub-core.js?v=8"></script>
 <script src="../kit/kit.js?v=30"></script>
-<script src="../kit/curriculum.js?v=69"></script>
+<script src="../kit/curriculum.js?v=77"></script>
 <script src="../kit/guard.js?v=1"></script>
 <script src="../kit/ladder.js?v=7"></script>
 <script src="../kit/turn.js?v=6"></script>
 <script src="../kit/coach.js?v=11"></script>
-<script src="human-body/art/manifest.js?v=10"></script>
+<script src="human-body/art/manifest.js?v=11"></script>
 <script src="human-body/art/parts.js?v=2"></script>
 <script src="human-body/body-art.js?v=10"></script>
+<script src="human-body/person-art.js?v=3"></script>
+<script src="human-body/person.js?v=10"></script>
+<script src="human-body/mend.js?v=1"></script>
+<script src="human-body/face-art.js?v=2"></script>
+<script src="human-body/face.js?v=2"></script>
 <script src="human-body/inside-art.js?v=3"></script>
 <script src="human-body/frame-art.js?v=2"></script>
 <script src="human-body/heart-art.js?v=2"></script>
 <script src="human-body/senses-art.js?v=3"></script>
 <script src="human-body/cells-art.js?v=2"></script>
-<script src="human-body/life-art.js?v=3"></script>
-<script src="human-body/play-art.js?v=4"></script>
+<script src="human-body/life-art.js?v=4"></script>
+<script src="human-body/play-art.js?v=5"></script>
 <script src="human-body/flow-art.js?v=4"></script>
-<script src="human-body/atlas.js?v=11"></script>
-<script src="human-body/ch-outside.js?v=6"></script>
-<script src="human-body/ch-growing.js?v=4"></script>
-<script src="human-body/ch-teeth.js?v=6"></script>
-<script src="human-body/ch-food.js?v=6"></script>
-<script src="human-body/ch-bones.js?v=6"></script>
-<script src="human-body/ch-muscles.js?v=6"></script>
-<script src="human-body/ch-heart.js?v=6"></script>
-<script src="human-body/ch-breathing.js?v=8"></script>
-<script src="human-body/ch-senses.js?v=5"></script>
+<script src="human-body/grow.js?v=2"></script>
+<script src="human-body/breath.js?v=4"></script>
+<script src="human-body/wash.js?v=2"></script>
+<script src="human-body/well.js?v=4"></script>
+<script src="human-body/moving.js?v=2"></script>
+<script src="human-body/frame.js?v=3"></script>
+<script src="human-body/light.js?v=2"></script>
+<script src="human-body/plate.js?v=2"></script>
+<script src="human-body/eat.js?v=4"></script>
+<script src="human-body/ages.js?v=2"></script>
+<script src="human-body/close-art.js?v=1"></script>
+<script src="human-body/close.js?v=2"></script>
+<script src="human-body/blood.js?v=2"></script>
+<script src="human-body/weeks.js?v=3"></script>
+<script src="human-body/sense.js?v=3"></script>
+<script src="human-body/atlas.js?v=18"></script>
+<script src="human-body/ch-outside.js?v=13"></script>
+<script src="human-body/ch-growing.js?v=6"></script>
+<script src="human-body/ch-care.js?v=7"></script>
+<script src="human-body/ch-teeth.js?v=8"></script>
+<script src="human-body/ch-food.js?v=7"></script>
+<script src="human-body/ch-bones.js?v=7"></script>
+<script src="human-body/ch-muscles.js?v=7"></script>
+<script src="human-body/ch-heart.js?v=8"></script>
+<script src="human-body/ch-breathing.js?v=10"></script>
+<script src="human-body/ch-senses.js?v=7"></script>
 <script src="human-body/ch-cells.js?v=4"></script>
 <script src="human-body/ch-body.js?v=2"></script>
 <script src="../kit/route.js?v=1"></script>
-<script src="human-body/route.js?v=4"></script>
-<script src="human-body/scenes.js?v=9"></script>
-<script src="human-body/scenes-y34.js?v=2"></script>
-<script src="human-body/scenes-y56.js?v=4"></script>
+<script src="human-body/route.js?v=5"></script>
+<script src="human-body/oldsaves.js?v=1"></script>
+<script src="human-body/scenes.js?v=16"></script>
+<script src="human-body/scenes-care.js?v=6"></script>
+<script src="human-body/scenes-y34.js?v=6"></script>
+<script src="human-body/scenes-y56.js?v=7"></script>
 <script src="human-body/pacing.js?v=3"></script>
-<script src="human-body/practice.js?v=2"></script>
-<script src="human-body/watch.js?v=1"></script>
-<script src="human-body/theatre.js?v=17"></script>
-<script src="human-body/games.js?v=7"></script>
-<script src="human-body/paper.js?v=2"></script>
-<script src="human-body/remembers.js?v=1"></script>
+<script src="human-body/practice.js?v=8"></script>
+<script src="human-body/watch.js?v=4"></script>
+<script src="human-body/sounds.js?v=3"></script>
+<script src="human-body/hands.js?v=2"></script>
+<script src="human-body/theatre.js?v=25"></script>
+<script src="human-body/games.js?v=10"></script>
+<script src="human-body/paper.js?v=3"></script>
+<script src="human-body/remembers.js?v=2"></script>
 <script src="../kit/feel.js?v=2"></script>
 <script src="human-body/feel.js?v=2"></script>
-<script src="human-body/game.js?v=25"></script>
+<script src="human-body/game.js?v=34"></script>
 </body>
 </html>

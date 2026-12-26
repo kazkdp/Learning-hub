@@ -43,6 +43,7 @@ Found 20 Dec 2026. Each is a small job; tick it off here when done.
 
 **Games that don't yet follow `RULES.md`:**
 - Living Earth: all 63 stages (Reception to Year 6) are built, in nine topics on one route like My Body. Still to do: play it on a real tablet and Chromebook, record Ollie's voice, and later Years 7 to 9. How to carry on: `science/living-earth/CARRY-ON.md`.
+- My Body: all 74 lessons, Reception to Year 6, were rebuilt and went live on 26 Dec 2026. Kas plays it and reports back before anything new is built. Years 7 to 9 are planned, not built: `science/human-body/plan/PLAN.md`.
 - Describing Studio's demo banner uses its own words (§2).
 - Games still use `kit/kit.css`, not the shared UI kit (§3).
 - My Body, Living Earth, Calculator Studio, UK Coins, Sentence Studio and Time Studio have the paper look (§3). The others move over when they are next worked on; My Body still has its own copy of the styles (`science/human-body/paper.css`).

@@ -8,7 +8,7 @@
    hub's health pages.
    The chest picture shows the air as an arrow only when a question needs it (q.art = { air: true }).
    Stage ids never change (kit/curriculum.js "science/human-body/breathing.html").
-   Pictures: 'openChest', 'chest' (breathing out) and 'chestIn' (breathing in), 'alveoli' (the air sacs), 'belljar' and
+   Pictures: breath.js for Year 2; 'openChest', 'chest' (breathing out) and 'chestIn' (breathing in), 'alveoli' (the air sacs), 'belljar' and
    'belljarIn' (the bell-jar model). */
 (function () {
   'use strict';
@@ -26,17 +26,21 @@
 
   const STAGES = [
     { id: 'air', name: 'I breathe air', short: 'Air', band: 'y2', skill: 'Breathing', same: true,
-      line: 'I breathe air in through my nose and my mouth. It goes down to my lungs. I need air all the time, even asleep.',
+      line: 'I breathe in and my lungs get bigger. I breathe out and they get smaller. I breathe all day and all night.',
       steps: [
-        { note: '2 parts glow', mix: [{ k: 'tap', pool: ['nose', 'mouth', 'lungs'], n: 2, far: true, views: CH }] },
-        { note: '3 parts glow', mix: [{ k: 'tap', pool: ['nose', 'mouth', 'lungs'], n: 3, views: CH }, { k: 'choose', bank: 'air', n: 2 }] },
-        { note: 'The whole picture', mix: [{ k: 'choose', bank: 'air', n: 3 }, { k: 'tap', pool: ['nose', 'mouth', 'lungs'], n: 0, views: CH }] },
-      ] },
+        { note: '2 parts glow', mix: [{ k: 'tap', goes: [
+          { id: 'nose', view: 'breathe', with: ['ear'], ask: 'Where can air go in?', clue: 'I sniff with it.', do: 'breath', then: 'Air goes in at my nose.' },
+          { id: 'lungs', view: 'breatheAll', with: ['foot'], ask: 'Where does the air go?', clue: 'They are in my chest.', do: 'breath', then: 'The air goes into my lungs.' }] }] },
+        { note: 'Bigger or smaller? In or out?', mix: [{ k: 'choose', bank: 'air' }] },
+        { note: 'All the time; by my mouth too', mix: [{ k: 'choose', bank: 'always' }, { k: 'tap', goes: [{ id: 'mouth', view: 'breathe', with: ['ear', 'tummy'], ask: 'Where else can air go in?', clue: 'It opens wide when I yawn.', do: 'yawn', then: 'Air can go in at my mouth too.' }] }] },
+      ],
+      another: [{ k: 'tap', goes: [['blowBubble', 'I blow a bubble.'], ['blowBalloon', 'I blow up a balloon.']].map(([view, says]) => ({ id: 'lungs', view, with: ['ear'], ask: says + ' Where did the air come from?', clue: 'It was inside my chest.', do: 'blow', then: 'The air came from my lungs.' })) }] },
     { id: 'airway', name: 'Where the air goes', short: 'The airway', band: 'y6', skill: 'The air\u2019s journey',
-      line: 'Air goes in through my nose. It goes down my windpipe, a tube in my neck. Then it goes into my lungs.',
+      line: 'Air goes in through my nose. It goes down my windpipe, a tube in my neck. Then it goes into my lungs. Oxygen goes from my lungs into my blood.',
       steps: [
         { note: 'Move the air: 2 glow', mix: [{ k: 'follow', path: AIR, thing: 'air', n: 2, views: OC, others: ['heart'], small: 0.7 }] },
         { note: 'Move the air; 3 names', mix: [{ k: 'follow', path: AIR, thing: 'air', n: 0, views: OC, others: ['heart'], small: 0.7 }, { k: 'label', pool: AIR, n: 3, views: OC }] },
+        { note: 'Where the oxygen goes next', mix: [{ k: 'choose', bank: 'oxygenNext' }, { k: 'follow', path: AIR, thing: 'air', n: 0, views: OC, others: ['heart'], small: 0.7 }] },
       ] },
     // ---------- KS3 ----------
     { id: 'label', name: 'The parts for breathing', short: 'Labels', band: 'y7', skill: 'The gas exchange system', noJump: true, fluent: true,
@@ -82,6 +86,9 @@
 
   const O = (word, pic) => ({ word, pic });
   const OPTS = {
+    theBlood: { word: 'blood', prop: 'blood-drop' }, theStomach: { word: 'stomach', prop: 'stomach' }, theEar: { word: 'ear', crop: 'ear' },
+    lungsGrow: { word: 'get bigger', prop: 'lungs-big' }, lungsShrink: { word: 'get smaller', prop: 'lungs-small' }, airOut: { word: 'out', prop: 'air-out' }, airIn: { word: 'in', prop: 'air-in' },
+    allTime: { word: 'all the time', prop: 'all-day' }, onlyRun: { word: 'only when I run', prop: 'running' },
     // (the paper pictures are the scenes' own props: theatre.js)
     air: { word: 'air', prop: 'air' }, water: { word: 'water', prop: 'water' }, food: { word: 'food', prop: 'apple' },
     yes: O('Yes'), no: O('No'),
@@ -103,10 +110,13 @@
     highToLow: O('from high pressure to low pressure'), lowToHigh: O('from low pressure to high pressure'),
   };
   const BANKS = {
+    oxygenNext: [{ q: 'Air is in my lungs. Where does the oxygen go next?', say: ['Air is in my lungs.', 'Where does the oxygen go next?'], view: 'openChest', glow: ['lungs'], a: 'theBlood', opts: ['theBlood', 'theStomach', 'theEar'], tip: 'It has to travel to all of me.', after: 'Oxygen goes into my blood.' }],
+    // Year 2 (breath.js moves the pictures)
     air: [
-      { q: 'What do I breathe in?', view: 'openChest', a: 'air', opts: ['air', 'water', 'food'] },
-      { q: 'I am asleep. Am I still breathing?', prop: 'asleep', a: 'yes', opts: ['yes', 'no'], after: 'I breathe all day and all night.' },
+      { q: 'Air is going in. What do my lungs do?', say: ['Air is going in.', 'What do my lungs do?'], view: 'breatheNow', a: 'lungsGrow', opts: ['lungsGrow', 'lungsShrink'], tip: 'Think of a balloon filling up.', after: 'My lungs get bigger.', do: 'breathIn' },
+      { q: 'My chest sinks. Where is the air going?', say: ['My chest sinks.', 'Where is the air going?'], view: 'chestSinks', a: 'airOut', opts: ['airOut', 'airIn'], tip: 'My lungs are getting smaller.', after: 'The air is going out.', do: 'sinkOut' },
     ],
+    always: [{ q: 'When do I breathe?', view: 'asleepBreath', a: 'allTime', opts: ['allTime', 'onlyRun'], tip: 'Look, I breathe when I sleep.', after: 'I breathe all the time.', do: 'sleepAir' }],
     // the picture shows the arrow, and the child looks at what the diaphragm and lungs do
     inOut: [
       { q: 'Look at the arrow by the nose. Is this body breathing in or breathing out?', view: 'chestIn', art: IN, a: 'breathIn', opts: ['breathIn', 'breathOut'] },

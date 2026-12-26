@@ -24,7 +24,7 @@ const known = require('./known.js');
       return [b.x + b.width / 2, b.y + b.height / 2];
     };
     const click = async sel => page.mouse.click(...await point(sel));
-    const card = id => '#cards [data-id="' + id + '"]';
+    const card = id => '#cards [data-id="' + id + '"], #figure .look-row [data-id="' + id + '"]';   // picture answers stand in the picture's place
     await page.goto(url);
     for (const ch of await page.evaluate(() => Object.keys(BodyChapters))) {
       await page.goto(url + '?ch=' + ch);
@@ -64,6 +64,11 @@ const known = require('./known.js');
                 const p = it.pieces.find(x => !x.done);
                 return { drag: screen(p.xy), to: screen(p.home) };
               }
+              if (it.kind === 'mend') {   // (any open place of its kind takes it)
+                const M = it.M, p = it.pieces.find(x => !x.done), id = Object.keys(M.SLOTS).find(s => !M.isOn(s) && M.SLOTS[s].kind === M.SLOTS[p.id].kind), a = M.middle(p.id);
+                return { drag: screen([a[0] + p.L.xy[0], a[1] + p.L.xy[1]]), to: screen(M.middle(id)) };
+              }
+              if (it.kind === 'years') return { drag: screen([it.Q.knobX(), it.Q.knobY]), to: screen([it.Q.xAt(8), it.Q.knobY]), pull: true };
               if (['tap','side','jobTap','feed','brain','follow'].includes(it.kind)) {
                 const A = BodyArt;
                 const hit = A.hits(it.view)[it.target].find(h => {
@@ -77,6 +82,7 @@ const known = require('./known.js');
                 const id = it.pieces.find(id => !document.querySelector('#cards [data-id="'+id+'"]').disabled);
                 return { card: id, dest: '.mat[data-zone="'+it.home[id]+'"]' };
               }
+              if (it.kind === 'plate') return { card: it.foods.find(id => !it.on.includes(id) && !it.on.some(f => BodyPlate.JOB[f] === BodyPlate.JOB[id])) };
               if (it.kind === 'gap') return { card: it.answers[it.filled], dest: '.gap-hole[data-hole="'+it.filled+'"]' };
               if (it.kind === 'slide') return { dest: '[data-stop="'+it.target+'"]' };
               if (it.kind === 'wrong') return { dest: '.tag[data-part="'+it.wrongAt+'"] .tag-box' };
@@ -90,7 +96,7 @@ const known = require('./known.js');
             if (q.solved) { assert.equal(q.errors, 0); break; }
             assert(n < 11, 'Unsolved ' + JSON.stringify(q));
             if (q.drag) {
-              if (n === 0) { await page.mouse.click(...q.drag); await page.mouse.click(...q.to); }
+              if (n === 0 && !q.pull) { await page.mouse.click(...q.drag); await page.mouse.click(...q.to); }
               else {
                 await page.mouse.move(...q.drag); await page.mouse.down();
                 await page.mouse.move(...q.to, { steps: 5 }); await page.mouse.up();
@@ -114,6 +120,6 @@ const known = require('./known.js');
     }
     console.log(played.size, 'formats');
     assert.deepEqual(errors, []);
-    assert.equal(played.size, 23);
+    assert.equal(played.size, 24);
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

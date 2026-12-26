@@ -57,6 +57,7 @@ body::after {
   .cards:empty { display: none; }
   .answer-card:not(.has-pic).lh-btn { justify-self: start; width: min(100%, 330px); align-items: flex-start; text-align: left; }
   .cards.is-long .answer-card.lh-btn { width: 100%; text-align: left; }
+  .cards.is-long .answer-card.has-pic.lh-btn { text-align: center; }
   .cards:not(.is-long):has(> :nth-child(4)), .cards:has(> .has-pic) { grid-template-columns: 1fr 1fr; }
   .cards:has(> .has-pic:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cards:has(> .has-pic:nth-child(3)) .answer-card { padding: 10px 6px; font-size: clamp(.98rem, 1.35vw, 1.2rem); }
@@ -259,7 +260,7 @@ body.his-turn .prompt .turn-mark { display: block; }
 .mat.is-ready, .gap-hole.is-ready { box-shadow: var(--dug), 0 0 0 3px var(--blue); }
 .mat.is-over, .gap-hole.is-over { background: #F6EEDD; box-shadow: var(--dug), 0 0 0 5px var(--blue); }
 .mat.is-hint, .gap-hole.is-hint { box-shadow: var(--dug), 0 0 0 5px var(--amber); }
-.mat-piece .paper-pic { filter: var(--drop); height: min(128px, 17vh); max-width: 150px; }
+.mat-piece .paper-pic { filter: var(--drop); height: min(128px, 17vh); max-width: 150px; object-fit: contain; }
 
 /* a gap is a round place cut out of the page, waiting for its piece */
 .gap-line { font-weight: 600; font-size: clamp(1.5rem, 3.1vw, 2.5rem); letter-spacing: -.01em; }
@@ -461,3 +462,54 @@ body.is-answered #hearQuestion { opacity: .3; pointer-events: none; }
    Upright screen: the question moves along. */
 @media (min-aspect-ratio: 5/4) { body:has(.turn-again:not([hidden])) .where:not(.is-right, .is-low) { top: calc(var(--again) - 4px); } }
 @media (max-aspect-ratio: 5/4) { body:has(.turn-again:not([hidden])) .prompt { margin-left: calc(var(--again) - 12px); } }
+
+/* ---------- what his hand can move (hands.js): the place to hold, its paper tag on a thread, the way it goes ---------- */
+.th-pull { position: absolute; z-index: 9; width: 0; height: 0; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; outline: none; }
+.th-pull.held { cursor: grabbing; }
+.th-hold { position: absolute; left: -62px; top: -62px; width: 124px; height: 124px; border-radius: 50%; }
+.th-hold::after { content: ""; position: absolute; left: 45px; top: 45px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 50%; background: var(--card); border: 5px solid var(--cream); box-shadow: var(--lift-1); }
+.th-string { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.th-string path { fill: none; stroke: #8A7350; stroke-width: 4; stroke-linecap: round; }
+.th-pull-tag { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 12px; padding: 14px 30px 17px; border-radius: 12px; background: var(--card) url("paper-linen.webp") 0 0 / 256px; box-shadow: var(--lift-2); color: var(--ink); white-space: nowrap; }
+.th-pull-tag b { font: 600 38px/1.1 var(--read); }
+.th-pull-tag svg { width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.th-pull.held .th-pull-tag { box-shadow: var(--lift-1); }
+.th-pull:focus-visible .th-pull-tag { outline: 5px solid var(--blue); outline-offset: 4px; }
+.th-way { stroke-dasharray: 3 17; stroke-width: 6; opacity: .6; }
+.th-hand { position: absolute; z-index: 10; width: 0; height: 0; pointer-events: none; opacity: 0; }
+.th-hand img { position: absolute; width: 128px; max-width: none; left: -52px; top: -6px; filter: drop-shadow(4px 8px 6px rgba(40, 30, 20, .35)); }
+/* a moving person reaches past its picture */
+.th-fig > svg, .th-card-face > svg:has(.person), #figure > svg:has(.person), .big-pic > svg:has(.person) { overflow: visible; }
+.th-hand.from-side img { transform: rotate(62deg); transform-origin: 52px 6px; }
+/* "I did it": his turn to move his own body, for as long as he likes */
+.th-did { position: absolute; white-space: nowrap; z-index: 9; transform: translate(-50%, 0); padding: 24px 54px 28px; border: 0; border-radius: 16px; background: var(--card) url("paper-linen.webp") 0 0 / 256px; color: var(--ink); font: 600 44px/1.1 var(--read); cursor: pointer; opacity: 0;
+  box-shadow: inset 0 2px 0 rgba(255, 252, 240, .6), 0 10px 0 var(--card-edge), 6px 20px 22px -4px rgba(74, 52, 28, .32); transition: transform .08s, box-shadow .08s; }
+.th-did:active { transform: translate(-50%, 8px); box-shadow: inset 0 2px 0 rgba(255, 252, 240, .6), 0 2px 0 var(--card-edge), 2px 5px 6px rgba(74, 52, 28, .3); }
+.th-did:focus-visible { outline: 6px solid var(--blue); outline-offset: 6px; }
+
+/* The two hearts on the answer cards (Moving, Year 2): one beats fast, one slowly. */
+.beats-quick, .beats-slowly { transform-box: fill-box; transform-origin: center; animation: heartCard .5s ease infinite; }
+.beats-slowly { animation-duration: 1.5s; }
+@keyframes heartCard { 30% { transform: scale(1.13); } 60%, 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .beats-quick, .beats-slowly { animation: none; } }
+
+/* The picture of a question with cards: as wide as an upright tablet has room for (germs, sleep and the box were small there). */
+@media (max-aspect-ratio: 5/4) and (min-width: 641px) { .big-pic .crop-svg.wide { width: min(96%, 760px); } }
+/* Five picture cards on a low laptop: all in one row, so the strip along the bottom never covers an answer. */
+@media (min-width: 1200px) and (max-height: 720px) and (min-aspect-ratio: 5/4) {
+  .cards:has(> .has-pic:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .cards:has(> .has-pic:nth-child(5):last-child) .answer-card.has-pic { padding: 8px 4px; }
+  .cards:has(> .has-pic:nth-child(5):last-child) .card-pic :is(.crop-svg, .paper-pic) { max-width: 100%; }
+  .cards.is-labels:has(> .has-pic:nth-child(5):last-child) .answer-card.has-pic.lh-btn { font-size: clamp(.78rem, 1.02vw, 1.1rem); padding: 8px 0; }   /* a whole word, never cut (oesophagus) */
+}
+/* The Year 3 pictures with a whole room, beach or plate in them fill the place for the picture on every screen. */
+.big-pic .crop-svg.wide:has(.light-room, .den, .sunny, .plate-jars, .plate-groups, .rib-case, .tent-up) { width: min(96%, 760px); }
+/* a very wide thing on a card (sunglasses) keeps its shape */
+.answer-card .card-pic img.paper-pic { object-fit: contain; }
+
+/* Four or more pictures to put in order, on a Chromebook: small enough that the strip at the bottom never covers them. */
+@media (orientation: landscape) and (max-height: 720px) {
+  #cards.is-order .card-pic .paper-pic { height: 46px; }
+  #cards.is-order .answer-card.has-pic.lh-btn { padding: 5px 6px; gap: 2px; min-height: 0; }
+  #cards.is-order { gap: 9px; }
+}

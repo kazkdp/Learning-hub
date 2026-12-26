@@ -31,12 +31,13 @@
     senses: () => cut('brain', 250, 41, 60),
     teeth: () => cut('molar', 408, 498, 30),                // a tooth in the open hand (teeth on this small face look fierce)
     growing: () => cut('baby', 30, 846, 110) + cut('child', 530, 728, 160),
+    care: () => cut('foam', 64, 448, 84),                 // clean hands: soap on the other hand
     outside: () => [['head', 'R', 330, 60], ['elbow', 'R', 430, 300], ['hand', 'L', -40, 430]].map(([id, side, x, y]) => {
       const w = P.widthOf(id, 1), at = id === 'head' ? [288, 92] : A.anchor('front', id), mine = side === 'L' ? [500 - at[0], at[1]] : at;
       return P.tag({ id, side, at: mine, tx: side === 'L' ? x : x + w, ty: y }, id, 1, w, '');
     }).join(''),
   };
-  const ORDER = ['growing', 'bones', 'muscles', 'breathing', 'food', 'heart', 'teeth', 'senses', 'outside'];
+  const ORDER = ['growing', 'bones', 'muscles', 'breathing', 'food', 'heart', 'teeth', 'senses', 'care', 'outside'];
 
   // done: the finished chapters. Returns the whole picture; each layer is <g class="mem" data-ch="bones">.
   function svg(done, fresh) {

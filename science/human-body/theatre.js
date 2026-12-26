@@ -137,8 +137,9 @@
   // the whole body, standing in the middle of the page
   function makeBody(view) {
     // (a wide picture, like the ear from the side, is as wide as the page allows, a little below the speech card)
-    const b = A.box(view), k = Math.min(LAY.bodyH / b[3], W * 0.86 / b[2]), w = b[2] * k, h = b[3] * k, low = h < LAY.bodyH * 0.9;
-    const d = el('div', 'th-fig'); d.innerHTML = figureInner(view);
+    const b = A.box(view), across = LAY === TALL && b[2] / b[3] >= 1.15 ? Math.max(W * 0.86, root.clientWidth / K * 0.94) : W * 0.86,   // a wide picture uses the tall page's side margins too
+      k = Math.min(LAY.bodyH / b[3], across / b[2]), w = b[2] * k, h = b[3] * k, low = h < LAY.bodyH * 0.9;
+    const d = el('div', 'th-fig'); d.innerHTML = figureInner(view); if (window.BodyPerson) BodyPerson.of(d);   // (a pose of its own is put on)
     const f = mover(d, w, h);
     Object.assign(f, { view, b, k, kind: 'body', home: W / 2, homeY: LAY.bodyY + LAY.bodyH / 2 + (low ? 30 : 0) });
     f.set({ x: W / 2, y: f.homeY });
@@ -173,7 +174,7 @@
   }
   // does a front, back or face picture have this part on both sides?
   function pairOf(f, id) {
-    if (!/^(front|back|face|skeletonFig|muscles)/.test(f.view)) return false;
+    if (!/^(front|back|face|myFace|kidFace|babeFace|elderFace|me$|kid$|babe$|elder$|chairKid$|skeletonFig|muscles)/.test(f.view)) return false;
     const mid = f.b[0] + f.b[2] / 2, far = f.b[2] * 0.03;
     const xs = (A.hits(f.view)[id] || []).map((sh) => (sh.c ? sh.c[0] : sh.p.reduce((t, q) => t + q[0], 0) / sh.p.length) - mid);
     return xs.some((x) => x < -far) && xs.some((x) => x > far);
@@ -199,7 +200,8 @@
   async function say(text) {
     if (!sayEl) sayEl = el('div', 'th-say');
     const f = body;
-    const head = f ? partPoint(f, 'head') : [W / 2, 120];
+    const head = f ? partPoint(f, 'head') : [W / 2, 120], P = head && whoOf(f);
+    if (P && P.side && P.a.walk) head[0] = figPoint(f, P.point('headTop'))[0];   // he has walked along the page
     sayEl.textContent = text;
     if (LAY.say) {   // the tall stage: the words sit top left, clear of the small figure
       sayEl.style.left = LAY.say.x + 'px'; sayEl.style.top = LAY.say.y + 'px'; sayEl.style.maxWidth = (W / 2 - 100) + 'px';
@@ -281,7 +283,8 @@
     // a part he has two of (hips, thighs, eyebrows): the pointer goes to the one on the tag's side, not across the body
     if (beat.place && !beat.side && (p[0] < f.x) !== (beat.place === 'left') && pairOf(f, id)) p = [2 * f.x - p[0], p[1]];
     const text = beat.tag || (AT.BY[id] ? AT.BY[id].name : id);
-    const at = tagPlace(f, p, text, beat.place, beat.dx);
+    // tied: the tag hangs from the part on a short thread (one of several people, so that nobody else is in the way)
+    const at = beat.tie ? { x: p[0], y: Math.min(H - 40, p[1] + 92), tw: 40 + text.length * 19, side: 'below' } : tagPlace(f, p, text, beat.place, beat.dx);
     const t = tagEl(text, at.x, at.y);
     const L = { id, el: t, x: at.x, y: at.y, tw: at.tw, side: at.side };
     labels.push(L);
@@ -289,6 +292,7 @@
     await tween(300, (k) => { t.style.opacity = k; t.style.transform = 'translate(-50%,-50%) rotate(' + t.dataset.r + 'deg) scale(' + lerp(0.86, 1, k) + ')'; }, easeOut);
     const up = { above: 34, below: -34 }[at.side] || 0;
     const sx = up ? at.x : at.side === 'left' ? at.x + at.tw / 2 + 6 : at.x - at.tw / 2 - 6;
+    if (beat.tie) { L.g = pathEl('M' + sx + ' ' + (at.y - 30) + 'L' + p[0] + ' ' + (p[1] + 14)); return drawOn(L.g, 220); }
     const ptr = pointer(sx, at.y + up, p[0], p[1]); L.g = ptr.g;
     return ptr.draw();
   }
@@ -415,16 +419,17 @@
     if (kind === 'beat') {   // the close-up (or the loose heart) beats: three soft squeezes
       const c = on || close, s0 = c && c.s; if (!c) return true;
       const q = fast ? [6, 120, 190, 40] : [3, 170, 330, 160];
-      for (let i = 0; i < q[0]; i++) { if (!await c.to({ s: 1.07 * s0 }, q[1], easeOut)) return false; await c.to({ s: s0 }, q[2]); await wait(q[3]); }
+      for (let i = 0; i < q[0]; i++) { BodySounds.play('heartbeat'); if (!await c.to({ s: 1.07 * s0 }, q[1], easeOut)) return false; await c.to({ s: s0 }, q[2]); await wait(q[3]); }
       return true;
     }
     const m = on || props[props.length - 1];
     if (!m) return true;
+    if (kind === 'knock' && /drum/.test(m.name)) BodySounds.play('drum');
     if (kind === 'grind') { for (let i = 0; i < 3; i++) { if (!await m.to({ x: m.x - 14, s: m.s * 0.92 }, 190)) return false; await m.to({ x: m.x + 14 }, 190); } return true; }
     if (kind === 'tear') { for (let i = 0; i < 2; i++) { if (!await m.to({ y: m.y + 20, r: 10 }, 220)) return false; await m.to({ y: m.y - 20, r: -8 }, 160); } return m.to({ r: 0 }, 160); }
     if (kind === 'knock') { for (let i = 0; i < 2; i++) { if (!await m.to({ s: m.s * 0.94 }, 110)) return false; await m.to({ s: m.s / 0.94 }, 140); await wait(120); } return true; }
     if (kind === 'wiggle') { for (let i = 0; i < 3; i++) { if (!await m.to({ r: 7, sx: 0.93 }, 200)) return false; await m.to({ r: -7, sx: 1.05 }, 200); } return m.to({ r: 0, sx: 1 }, 160); }
-    if (kind === 'ring') { for (let i = 0; i < 3; i++) { await m.to({ r: 14 }, 140); await m.to({ r: -14 }, 220); } return m.to({ r: 0 }, 140); }
+    if (kind === 'ring') { BodySounds.play('bell'); for (let i = 0; i < 3; i++) { await m.to({ r: 14 }, 140); await m.to({ r: -14 }, 220); } return m.to({ r: 0 }, 140); }
     if (kind === 'bite') { await m.to({ x: m.x - 18 }, 160); m.swap(m.name + '-bitten', 'right'); return m.to({ x: m.x + 18 }, 220); }
     if (kind === 'sniff') { for (let i = 0; i < 2; i++) { await m.to({ y: m.y - 10 }, 260); await m.to({ y: m.y + 10 }, 260); } return true; }
     if (kind === 'land') { await m.to({ r: -8, y: m.y + 14 }, 420, easeOut); return m.to({ lift: 0, r: -4 }, 300); }
@@ -524,11 +529,11 @@
     return b.say ? say(b.say) : wait(200);
   }
   /* ---------- the line of life: six stops, from a baby to an older adult; the person above it changes as the handle slides ----------
-     lifeLine(host, { ids, start, names, stop }) is used here and by the "slide" puzzle (games.js). stop(id, from) is called
+     lifeLine(host, { ids, start, names, pics, stop }) is used here and by the "slide" puzzle (games.js). stop(id, from) is called
      when he lets go. It returns { go(id, ms), at(), knob, stopEl(id), open, off }. */
   function lifeLine(host, o) {
     const ids = o.ids, n = ids.length, L0 = 9, LW = 81, pct = (k) => L0 + LW * k / (n - 1);   // room for a whole person at each end
-    host.innerHTML = '<div class="life' + (o.names ? ' with-names' : '') + '"><div class="life-people">' + ids.map((id) => '<span data-who="' + id + '" style="left:' + pct(ids.indexOf(id)) + '%;height:' + Math.round((TALLNESS[id] || 0.5) / 0.62 * 100) + '%">' + picture(id) + '</span>').join('') +
+    host.innerHTML = '<div class="life' + (o.names ? ' with-names' : '') + '"><div class="life-people">' + ids.map((id) => '<span data-who="' + id + '" style="left:' + pct(ids.indexOf(id)) + '%;height:' + Math.round((TALLNESS[id] || 0.5) / 0.62 * 100) + '%">' + picture((o.pics || {})[id] || id) + '</span>').join('') +
       '</div><div class="life-track">' + ids.map((id, k) => '<i data-stop="' + id + '" style="left:' + pct(k) + '%"></i>').join('') + '<b class="life-knob"></b></div><div class="life-name"></div></div>';
     const track = host.querySelector('.life-track'), knob = host.querySelector('.life-knob'), name = host.querySelector('.life-name');
     let k = ids.indexOf(o.start), x = k, from = k, held = null;
@@ -608,7 +613,7 @@
   async function closeUp(view, fromId, bare) {
     if (close) await closeBack();
     await clearLabels();
-    const c = makeClose(view, bare), P = body && A.where(view);
+    const c = makeClose(view, bare), P = whereOn(body, view, fromId);
     c.set({ o: 0 });   // not seen until it lifts off the body
     // first a pencil ring shows where on the body it is; the ring stays there while the close-up is on the page
     if (P) { ringOn(body, P); if (!await wait(650)) return false; }
@@ -624,6 +629,20 @@
     await c.to({ lift: 0 }, 260, easeOut);
     return ok;
   }
+  // Where on this body the close-up belongs. The places are measured on the figure from the front; from the side it is the part itself.
+  function whereOn(f, view, id) {
+    const P = f && A.where(view), at = P && f.view === 'side' && A.anchor('side', id || (/foot/i.test(view) ? 'foot' : 'hand'));
+    return at ? { at, r: P.r } : P;
+  }
+  // Somebody else's picture, on its own card: it comes in from the side of the page, never out of my body.
+  async function guest(b) {
+    if (close) await closeBack();
+    await clearLabels();
+    const c = makeClose(b.guest); c.guest = true; close = c;
+    const P = window.BodyPerson && BodyPerson.of(c.el); if (P && b.set) P.set(b.set);
+    c.set({ x: W + c.w / 2 + 40, y: c.at.top + c.h / 2 });
+    return (await Promise.all([body ? body.to(Object.assign({ y: body.y }, LAY.aside), 800) : true, c.to({ x: c.at.x }, 900, easeOut)])).every(Boolean);
+  }
   // The pencil ring round a place on the body. It is part of the figure, so it moves with it.
   function ringOn(f, P) {
     unring(f);
@@ -638,8 +657,9 @@
     const c = close; if (!c) return true;
     await clearLabels();
     close = null;
+    if (c.guest) { const ok = await c.to({ x: W + c.w / 2 + 40 }, 600); c.el.remove(); return ok; }
     await c.to({ lift: 1 }, 200);
-    const P = body && A.where(c.view);
+    const P = whereOn(body, c.view, to);
     const back = (P && figPoint(body, P.at)) || (body && partPoint(body, to || 'head')) || [W / 2, H / 2];
     const ok = await c.to({ x: back[0], y: back[1], s: Math.max(0.08, (P ? 2 * P.r * body.k * body.s : 120) / c.w), o: 0.2 }, 700, ease, 50);
     c.el.remove(); unring(body);
@@ -686,8 +706,12 @@
   // The scene's poses are fetched while it starts, so each one is ready in time.
   function fetchPoses(scene) {
     scene.beats.forEach((b) => { const P = b.pose && posesOf('front')[b.pose]; if (P) new Image().src = P.src; });
+    // the pictures of every room and close-up in the scene, so that none is empty when he gets there
+    scene.beats.forEach((b) => { const v = b.enter || b.close; if (v && A.box(v)) for (const m of A.svg(v).matchAll(/href="([^"]+\.webp[^"]*)"/g)) new Image().src = m[1]; });
   }
   async function enter(view, out) {
+    const was = body;
+    if (was) { await clearLabels(); await was.to({ o: 0 }, 350); was.el.remove(); }   // somebody else, or another place
     body = makeBody(view || 'front');
     if (out && propOf(out[0])) {                         // it comes out of the things on the page (an animal's jaw, out of the animal)
       const P = out.map(propOf).filter(Boolean), mid = (k) => P.reduce((t, m) => t + m[k], 0) / P.length, y = body.y;
@@ -810,7 +834,7 @@
   const good = (g) => { if (g) g.classList.add('good'); if (window.Kit && Kit.chime) Kit.chime(); };
   /* ---------- Ollie's go, inside the scene ----------
      a: { at: [x, y], to: [x, y] (a drag), move(x, y), done(), undo() (put back, behind the curtain, for the child's go) } */
-  const wayOf = (b) => b.tap || b.touch ? 'tap' : b.words ? 'card' : b.dragTag ? 'label' : b.home || b.putBack ? 'place' : b.sort ? 'sort' : b.tapTag ? 'wrong' : b.journey ? 'follow' : b.slideTo ? 'slide' : '';
+  const wayOf = (b) => b.pull || b.slide || b.twist || b.brush ? 'pull' : b.tap || b.touch ? 'tap' : b.words ? 'card' : b.dragTag ? 'label' : b.home || b.putBack ? 'place' : b.sort ? 'sort' : b.tapTag ? 'wrong' : b.journey ? 'follow' : b.slideTo ? 'slide' : '';
   const did = (b, ok) => { if (ok && opts.did) opts.did(wayOf(b)); return ok; };
   async function olliesGo(b, a) {
     const my = run;
@@ -926,13 +950,111 @@
   }
   // Put a name on the picture: he drags the paper word to its part (the same as in the puzzles).
   async function dragTag(b) {
-    const f = current(), id = b.dragTag, word = AT.BY[id].name, target = partPoint(f, id);
+    const f = current(), id = b.dragTag, word = b.word || AT.BY[id].name, target = partPoint(f, id);
     const d = el('div', 'th-prop th-loose'); d.innerHTML = '<div class="th-word">' + esc(word) + '</div>';
     const m = mover(d, 60 + word.length * 22, 84);
-    m.set({ x: LAY === TALL ? W - 140 : W * 0.8, y: H * 0.5, o: 0 });
+    const from = b.start && (LAY === TALL ? b.start[1] : b.start[0]);
+    m.set({ x: from ? W * from[0] : LAY === TALL ? W - 140 : W * 0.8, y: H * (from ? from[1] : 0.5), o: 0 });
     await m.to({ o: 1 }, 300);
-    const put = async () => { await m.to({ o: 0 }, 160); d.remove(); return label(id, { glow: false }); };
+    const put = async () => { await m.to({ o: 0 }, 160); d.remove(); const P = b.does && whoOf(f, b.who); await label(id, { glow: false, tie: b.tie, tag: b.word }); if (P) P.play(b.does); };
     return dragBeat(b, m, target, { placed: put });
+  }
+
+  /* ---------- his hand moves it (hands.js) ----------
+     { pull: 'armUp', tag, ask, then }        the person: BodyPerson.PULLS says what follows his hand
+     { slide: thing, to: [x, y], tag, … }     a thing on the page along a straight line
+     { twist: thing, to: degrees, tag, … }    a thing turns (a tap, a lamp's knob): up to three quarters of the way round
+     { brush: thing, on: part or thing, rub: thing, … }   a tool goes over a place; what it rubs away (rub) goes only where it was
+     A pull inside a close-up can have body: 'no', what the whole figure beside it does; a brush can have does, what the figure does after.
+     drives: a name in Theatre.drives: drives[name](0 to 1, the beat) makes something else follow it. rest: false leaves it there. */
+  // the person in a picture (who: one of several)
+  const whoOf = (f, who) => f && window.BodyPerson && BodyPerson.of(who ? f.el.querySelector('[data-who="' + who + '"]') : f.el);
+  const drives = { water: (v) => BodySounds.level('water', v) };
+  const HOST = () => { const my = run; return { root, W, H, el, spot, live: () => live(my), ink: (d) => pathEl(d) }; };
+  async function byHand(b, act) {
+    const t = turnCard(b.ask); speak(b.ask);
+    const ok = await act();
+    t.remove(); turnAt = null;
+    if (!did(b, ok)) return false;
+    good();
+    return true;
+  }
+  const pull = (b, o) => byHand(b, () => {
+    const way = { from: o.from, to: o.to, start: o.start, goal: o.goal, at: o.at, set: o.set, tag: b.tag, hang: b.hang || o.hang, way: b.twist ? 'turn' : '' };
+    const s = o.start == null ? o.from : o.start, all = [0, 0.3, 0.6, 0.9, 1.2, 1.5].map((k) => o.at(Math.min(Math.max(o.from, o.to), s + Math.sign(o.to - o.from) * o.goal * k)));
+    turnAt = { from: all[0], via: all.slice(1, -1), to: all[5] };
+    return BodyHands.follow(HOST(), way);
+  });
+  async function pullPerson(b) {
+    const f = current(), P = whoOf(f); let M = P && (P.PULLS || BodyPerson.PULLS)[b.pull], far = 0;
+    if (typeof M === 'function') M = M(P, b);
+    if (!P || !M) return true;
+    if (!await pull(b, Object.assign({}, M, { at: (v) => figPoint(f, M.at ? M.at(v) : P.point(M.point, M.set(v))), set: (v) => { far = v; P.set(M.set(v)); } }))) return false;
+    // (late: how long until his words come, when what happens has to be seen first, such as food reaching my mouth)
+    const said = b.then ? (b.late ? wait(b.late).then((ok) => ok && say(b.then)) : say(b.then)) : wait(700), whole = b.body && body && BodyPerson.of(body.el);
+    if (whole) whole.play(b.body);   // the whole of me, beside the close-up, does something too
+    if (M.after) await M.after(P, far);
+    if (!await said) return false;
+    return b.rest === false || P.rest(700);
+  }
+  async function pullThing(b) {
+    const m = propOf(b.slide || b.twist); if (!m) return true;
+    const x0 = m.x, y0 = m.y, r0 = m.r, drive = drives[b.drives] || (() => {});
+    const to = b.slide ? placeOf(b.to) : null, turned = b.twist ? b.to || 200 : 1, R = Math.max(m.w, m.h) * m.s / 2 + 34;
+    const ok = await pull(b, { from: 0, to: turned, goal: turned * (b.goal || 0.6), hang: b.slide ? [0, -1] : [1, 0],
+      at: (v) => { if (b.slide) return [lerp(x0, to[0], v), lerp(y0, to[1], v)]; const a = (v - 90) * Math.PI / 180; return [x0 + R * Math.cos(a), y0 + R * Math.sin(a)]; },
+      set: (v) => { m.set(b.slide ? { x: lerp(x0, to[0], v), y: lerp(y0, to[1], v) } : { r: r0 + v }); drive(v / turned, b); } });
+    return ok && (b.then ? say(b.then) : wait(700));
+  }
+  // a thing whose picture can be rubbed away, bit by bit
+  async function rubber(m) {
+    const im = new Image(), pic = m.face.querySelector('img'), svg = m.face.querySelector('svg');
+    im.src = pic ? pic.src : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.outerHTML);
+    try { await im.decode(); } catch (e) { return null; }
+    const c = document.createElement('canvas'), g = c.getContext('2d'), k = 2; c.width = m.w * k; c.height = m.h * k; c.style.cssText = 'width:100%;height:100%;display:block';
+    g.drawImage(im, 0, 0, c.width, c.height); g.globalCompositeOperation = 'destination-out';
+    m.face.innerHTML = ''; m.face.appendChild(c); m.shadowEl.style.display = 'none';
+    return (x, y, r) => { const px = ((x - m.x) / m.s + m.w / 2) * k, py = ((y - m.y) / m.s + m.h / 2) * k, q = r / m.s * k, s = g.createRadialGradient(px, py, q * 0.55, px, py, q); s.addColorStop(0, '#000'); s.addColorStop(1, 'transparent'); g.fillStyle = s; g.beginPath(); g.arc(px, py, q, 0, 7); g.fill(); };
+  }
+  async function brushBeat(b) {
+    const tool = propOf(b.brush), on = propOf(b.on), rub = b.rub && propOf(b.rub), f = current();
+    if (!tool) return true;
+    const p = on ? [on.x, on.y] : partPoint(f, b.on), w = on ? on.w * on.s * 0.7 : b.w || 160, h = on ? on.h * on.s * 0.6 : b.h || 90, r = b.r || 62;
+    const n = Math.max(1, Math.round(h / (r * 1.1))), rows = Array.from({ length: n + 1 }, (_, i) => [p[0] - w / 2, p[0] + w / 2, p[1] - h / 2 + h * i / n]);
+    // what it changes, only where it has been: a loose thing that is rubbed away, or the figure's own way (comb: hair; rub: soap on hands)
+    const P = whoOf(f), own = b.own && P && P[b.own], stagePoint = (x, y) => [f.b[0] + (x - f.x + f.w * f.s / 2) / (f.k * f.s), f.b[1] + (y - f.y + f.h * f.s / 2) / (f.k * f.s)];
+    const wipe = own ? (x, y, q) => own(...stagePoint(x, y), q / (f.k * f.s)) : rub && await rubber(rub), drive = drives[b.drives] || (() => {});
+    tool.el.style.zIndex = 8;
+    const ok = await byHand(b, () => {
+      turnAt = { from: [tool.x, tool.y], via: rows.flatMap(([x0, x1, y], i) => (i % 2 ? [[x1, y], [x0, y]] : [[x0, y], [x1, y]])), to: [rows[n][0], rows[n][2]] };
+      return BodyHands.brush(HOST(), { rows, r, tool, tag: b.tag, hang: b.hang || [1, 0], need: b.need, wipe, done: (v) => drive(v, b) });
+    });
+    if (!ok) return false;
+    if (rub) { await rub.to({ o: 0 }, 350); rub.el.remove(); props = props.filter((q) => q !== rub); }   // the last crumbs
+    if (own && P[b.own + 'Done']) await P[b.own + 'Done']();
+    if (P && b.does) P.play(b.does);
+    if (b.putAway) { await tool.to({ o: 0 }, 300); tool.el.remove(); props = props.filter((q) => q !== tool); }
+    return b.then ? say(b.then) : wait(700);
+  }
+  /* The figure asks him to move his own body. He takes as long as he likes, and then says so himself. */
+  async function yourBody(b) {
+    const t = turnCard(b.move), my = run, P = b.does && BodyPerson.of(current().el);
+    const f = P && LAY === WIDE && !close ? body : null;
+    if (f) await f.to({ x: W * 0.4 }, 500);   // room for its arms beside the card
+    if (P) P.play(b.does);   // the figure does it too
+    if (!await speak(b.move)) return false;
+    const k = el('button', 'th-did'); k.type = 'button'; k.textContent = 'I did it';
+    k.style.left = (LAY === TALL ? W / 2 : W * (close ? 0.91 : 0.8)) + 'px'; k.style.top = (LAY === TALL ? H - 190 : H * 0.46) + 'px';
+    tween(250, (v) => { k.style.opacity = v; }, easeOut);
+    turnAt = { to: [parseFloat(k.style.left), parseFloat(k.style.top) + 45] };
+    const ok = await new Promise((res) => {
+      const chk = setInterval(() => { if (!live(my)) { clearInterval(chk); res(false); } }, 300);
+      k.onclick = () => { clearInterval(chk); if (window.BodyFeel) BodyFeel.press(); res(live(my)); };
+    });
+    turnAt = null; t.remove(); k.remove();
+    if (ok) good();
+    if (ok && f) await f.to({ x: f.home }, 500);
+    return ok && wait(350);
   }
 
   /* ---------- one scene: its beats in order ---------- */
@@ -943,26 +1065,32 @@
       b = Object.assign({}, b, { watch: false, ask: '', say: b.tell || '' });
     }
     if (b.enter) { const ok = await enter(b.enter, b.out); return ok && b.say ? say(b.say) : ok; }
+    if (b.guest) { const ok = await guest(b); return ok && b.say ? say(b.say) : ok; }
     if (b.close) { const ok = await closeUp(b.close, b.from, b.bare); if (b.say) return say(b.say); return ok; }
     if (b.back) return closeBack(b.back === true ? null : b.back);
     if (b.turn) { const ok = await turnTo(b.turn, b.which); if (b.say) return say(b.say); return ok; }
     if (b.pose) { if (!await pose(b.pose)) return false; return b.say ? say(b.say) : wait(350); }
     if (b.journey) return journey(b);   // (before prop and tap: a journey has its own thing, and tap: true when he moves it)
     if (b.prop) { const ok = await prop(b); if (!ok) return false; if (b.say) return say(b.say); return true; }
+    if (b.touch) return tapThing(b);   // (before act: the thing moves when he taps it)
     if (b.act) { const said = b.act !== 'shine' && b.say && b.on ? say(b.say) : null; const ok = await act(b.act, b.on && propOf(b.on), b.fast); if (said) return said; if (b.say) return say(b.say); return ok; }
     if (b.label) {
-      const ids = [].concat(b.label);
+      const ids = [].concat(b.label), P = b.does && whoOf(current(), b.who);
       const sayP = b.say ? say(b.say) : null;
+      if (P && !await P.play(b.does)) return false;   // the part moves as it is named; its tag comes when it is still again
       for (const id of ids) if (!await label(id, b)) return false;
+      if (P) return await sayP !== false && wait(900);   // it came late: time to read it
       return sayP ? sayP : wait(400);
     }
     if (b.tap) return tapPart(b);
-    if (b.touch) return tapThing(b);
     if (b.become) { const ok = await become(b.become, b.which); return ok && b.say ? say(b.say) : ok; }
     if (b.shake || b.squeeze || b.breathe) { const said = b.say ? say(b.say) : null; const ok = await partAct(b.shake || b.squeeze || b.breathe, b.shake ? 'shake' : b.squeeze ? 'squeeze' : 'breathe'); return ok && said ? said : ok; }
     if (b.lift) { const ok = await lift(b); return ok && b.say ? say(b.say) : ok; }
     if (b.home) return home(b);
     if (b.send) { const ok = await send(b); return ok && b.say ? say(b.say) : ok; }
+    if (b.pull) return pullPerson(b);
+    if (b.slide || b.twist) return pullThing(b);
+    if (b.brush) return brushBeat(b);
     if (b.zones) return layZones(b);
     if (b.sort) return sortBeat(b);
     if (b.swap) { const m = propOf(b.swap); if (m) { m.id = m.id || b.swap; m.swap(b.with); } return b.say ? say(b.say) : wait(400); }
@@ -974,6 +1102,11 @@
     if (b.slideTo) return slideTo(b);
     if (b.air) return airWay(b);
     if (b.putBack) return placeBack(b);
+    if (b.stand) {   // the figure stands somewhere else, or smaller, with its feet on the same ground ([across, size]; tall: on an iPad held upright)
+      const [x, s] = (LAY === TALL && b.tall) || b.stand; if (!body) return true;
+      hush();
+      const ok = await body.to({ x: x * W, s, y: LAY.bodyY + LAY.bodyH - body.h * s / 2 }, 700); return ok && b.say ? say(b.say) : ok;
+    }
     if (b.aside) { if (!body) return true; const ok = await body.to(Object.assign({ y: body.y }, LAY.aside), 800); if (b.say) return say(b.say); return ok; }
     if (b.fix) {   // a label's word changes: a missing word arrives, a wrong one is put right
       const L = labels.find((l) => l.id === b.fix && l.el);
@@ -987,9 +1120,11 @@
     }
     if (b.glow) { const f = current(); if (f) glow(f, b.glow, b.side); if (b.say) return say(b.say); return wait(500); }
     if (b.clear) { hush(); await Promise.all([clearLabels(), b.clear === 'all' ? clearProps() : Promise.resolve()]); return true; }
-    if (b.move) {   // the figure moves itself: say it, then a moment to copy it
-      const ok = await say(b.move);
-      return ok && wait(b.hold || 1400);
+    if (b.move) return yourBody(b);
+    if (b.does) {   // the figure does it while it says so (who: one, or 'all', of several people)
+      const f = current(), P = b.who === 'all' ? [...f.el.querySelectorAll('[data-who]')].map((e) => BodyPerson.of(e)) : [whoOf(f, b.who)], said = b.say ? say(b.say) : null;
+      const ok = (await Promise.all(P.filter(Boolean).map((q) => q.play(b.does)))).every((x) => x !== false);
+      return ok && (said || wait(300));
     }
     if (b.say) return say(b.say);
     if (b.pause) return wait(b.pause);
@@ -1047,18 +1182,18 @@
     const out = [];
     Object.keys(scenes || {}).forEach((ch) => Object.keys(scenes[ch]).forEach((st) => {
       const s = scenes[ch][st];
-      (s.beats || []).forEach((b) => {
+      [s].concat(Object.values(s.before || {})).flatMap((x) => x.beats || []).forEach((b) => {
         ['say', 'move', 'then', 'out'].forEach((k) => { if (b[k]) out.push(b[k]); });
         if (b.ask) out.push(b.ask);
         if (b.tell) out.push(b.tell);
         if (b.words) b.words.forEach((w) => out.push(cap(w) + '.'));
         Object.keys(b.says || {}).forEach((k) => out.push(b.says[k]));
       });
-      out.push(s.end || s.turn || 'Your turn!');
+      out.push(s.end || s.turn || 'Your turn!'); Object.values(s.before || {}).forEach((x) => out.push(x.end));
     }));
     return out.filter((x, i) => /[.!?]$/.test(x) && out.indexOf(x) === i);   // (a beat's `move` can also be the name of a piece)
   }
 
   const onScreen = (p) => { const r = stage.getBoundingClientRect(); return p && [r.left + p[0] * K, r.top + p[1] * K]; };
-  window.Theatre = { play, stop, finish, leave, lines, picture, lifeLine, get turnAt() { return turnAt && { from: onScreen(turnAt.from), to: onScreen(turnAt.to) }; }, get playing() { return !!(root && root.classList.contains('show')); } };
+  window.Theatre = { play, stop, finish, leave, lines, picture, lifeLine, drives, get turnAt() { return turnAt && { from: onScreen(turnAt.from), to: onScreen(turnAt.to), via: turnAt.via && turnAt.via.map(onScreen) }; }, get playing() { return !!(root && root.classList.contains('show')); } };
 })();

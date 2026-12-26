@@ -26,9 +26,9 @@ Physical paper-relief papercraft: heavy linen-textured card in layers, matte wat
 
 ## Nothing to paint now
 
-**Parts 1 to 4 are done, and every picture for Reception to Year 6 is in the app. There is no part 5. Please stop here and tell Kas so.**
+**Parts 1 to 4 and part 6 are done, and every picture for Reception to Year 6 is in the app. Please stop here and tell Kas so.**
 
-The next pictures will be for Years 7 to 9. Claude writes that part here only after Kas has agreed the lesson plan for those years. (Old requests are in this file's git history.)
+The next pictures will be for Year 7. A first version waits in `year-7/`: it is not asked for until Kas says to build Year 7. (Old requests are in this file's git history.)
 
 ## Check each picture before you save it
 

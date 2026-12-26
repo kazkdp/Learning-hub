@@ -4,14 +4,15 @@
   'use strict';
 
   const purpose = {
-    outside: { naming: 'name', consolidation: 'label every', application: 'sides scenes', assessment: 'missing wrong' },
-    growing: { application: 'order changes' },
-    bones: { consolidation: 'label', application: 'build gameMixed', understanding: 'jobs animals', assessment: 'jointKinds' },
-    teeth: { understanding: 'jobs food animals' },
+    outside: { naming: 'name', consolidation: 'label', application: 'sides scenes missing', understanding: 'useit' },
+    care: { understanding: 'cleanhands foodwater needs foodjobs moving germs sleep suncare plate weeks habits medicines' },
+    growing: { application: 'order changes', understanding: 'fast' },
+    bones: { application: 'build gameMixed', understanding: 'jobs feel animals', assessment: 'jointKinds' },
+    teeth: { understanding: 'jobs food animals brush' },
     muscles: { understanding: 'pull brain byself pairs', application: 'levers' },
-    food: { consolidation: 'label place', understanding: 'jobs', application: 'gameGap order gameFeed', assessment: 'check explain' },
+    food: { consolidation: 'place', understanding: 'jobs', application: 'gameGap order gameFeed', assessment: 'explain' },
     breathing: { understanding: 'how gas exercise', application: 'model', assessment: 'check' },
-    heart: { understanding: 'carries pulse', application: 'journey gameFill loops' },
+    heart: { understanding: 'carries pulse', application: 'journey gameFill platetotoe loops' },
     senses: { understanding: 'eyebrain pupil range', application: 'gameBrain gameWho gameWhoAll' },
     cells: { understanding: 'jobs special levels respire', assessment: 'check' },
     body: { application: 'together', assessment: 'check' }

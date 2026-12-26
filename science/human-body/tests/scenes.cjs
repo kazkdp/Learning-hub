@@ -11,14 +11,15 @@ const known = require('./known.js');
     page.on('pageerror', e => errors.push(e.stack));
     await page.clock.install({ time: new Date('2026-10-02T12:00:00Z') });
     await page.clock.pauseAt(new Date('2026-10-02T12:00:03Z'));
+    await known.open(page);
     const wait = ms => page.clock.runFor(ms);
     await page.goto(url + '?ch=outside');
     await known(page);
     await page.evaluate(() => {
       const g = myBodyGame;
       g.coach.hideAllCards(); g.S.started = true;
-      g.ladder.moveTo(6);
-      for (let i = 1; i <= 6; i++) g.ladder.shown({ card:'new', stage:i });
+      g.ladder.moveTo(8);
+      for (let i = 1; i <= 8; i++) g.ladder.shown({ card:'new', stage:i });
       Object.assign(g.ladder.state, { step: 2, topCount: 4, topHist: [1,1,1,1], sinceReview: 3 });
       g.next();
     });
@@ -30,19 +31,35 @@ const known = require('./known.js');
     for (const id of await page.evaluate(() => myBodyGame.current.labels.map(l => l.id))) {
       await click('#cards [data-id="'+id+'"]'); await click('.dot[data-part="'+id+'"] .dot-mark'); await wait(1500);
     }
-    await wait(35000);
-    const hand = await page.evaluate(() => ({ lines, turn: Theatre.turnAt, stage: myBodyGame.ladder.stage }));
-    assert.equal(hand.stage, 7); assert(hand.turn?.to);
-    assert(hand.lines.includes('This is my wrist.'));
-    assert.equal(hand.lines.filter(t => t === 'Tap my thumb.').length, 1);
-    await page.mouse.click(...hand.turn.to);
-    await wait(5500);
+    // His turns in the senses scene, with a real drag each: eyes shut, eyes open, the bell, hands over ears, the bell again, his own ears.
+    const turnNow = () => page.evaluate(() => document.querySelector('.th-turn') && Theatre.turnAt);
+    let turns = 0;
+    for (let i = 0; i < 90 && turns < 6; i++) {
+      await page.waitForTimeout(80); await wait(1000);
+      const turn = await turnNow(); if (!turn?.to) continue;
+      turns++;
+      if (turn.from) {
+        await page.mouse.move(...turn.from); await page.mouse.down(); await wait(200);
+        await page.mouse.move(...turn.to, { steps: 6 }); await page.mouse.up();
+      } else await page.mouse.click(...turn.to);
+      await wait(1500);
+    }
+    assert.equal(turns, 6);
+    for (let i = 0; i < 20 && await page.evaluate(() => Theatre.playing); i++) await wait(1000);
+    const scene = await page.evaluate(() => ({ lines, stage: myBodyGame.ladder.stage }));
+    assert.equal(scene.stage, 9);
+    assert(['I see with my eyes.', 'My eyes are shut. I can’t see.', 'I hear the bell.', 'It is quiet.'].every((t) => scene.lines.some((l) => l.replace(/'/g, '’') === t)), scene.lines.join(' | '));
     const first = await page.evaluate(() => [myBodyGame.current.target, myBodyGame.S.plan.stage, myBodyGame.S.plan.step, Theatre.playing]);
-    assert.deepEqual(first, ['thumb',7,0,false]);
-    console.log('Stage 6 completion → hand teaching → thumb first');
+    assert.deepEqual(first, ['ear', 9, 0, false]);
+    console.log('Stage 8 completion → senses teaching → its first question');
     await page.evaluate(() => {
       window.lines = [];
-      Theatre.play(BodyScenes.outside.name);
+      Theatre.play({ beats: [
+        { enter: 'front' },
+        { glow: 'leg', side: 'left', say: 'Leg!' },
+        { words: ['arm', 'leg'], answer: 'leg', ask: 'What is it called?', then: 'Yes! Leg.' },
+        { clear: true },
+      ], end: 'Now you name more.' });
     });
     for (let i = 0; i < 50 && !(await page.evaluate(() => lines.includes('What is it called?'))); i++) await wait(500);
     assert.equal(await page.evaluate(() => lines.at(-1)), 'What is it called?');
@@ -59,7 +76,7 @@ const known = require('./known.js');
     await page.evaluate(() => {
       window.lines = [];
       const g = myBodyGame;
-      g.ladder.restart(); g.ladder.moveTo(6); g.next();
+      g.ladder.restart(); g.ladder.moveTo(8); g.next();
     });
     await wait(24000);
     const move = await page.evaluate(() => Theatre.turnAt);
@@ -71,13 +88,15 @@ const known = require('./known.js');
     assert.equal(await page.evaluate(() => lines.filter(t => t === 'Put the names on the picture.').length), 1);
     console.log('Two taps complete the teaching drag, full instructions only on request');
     await page.evaluate(() => { myBodyGame.S.paused = true; });
-    const scenes = await page.evaluate(() =>
-      Object.entries(BodyScenes).flatMap(([ch, scenes]) => Object.keys(scenes).map(k => [ch, k])));
+    // (PART=1/4 node scenes.cjs plays every fourth one: run the four parts side by side)
+    const [part, parts] = (process.env.PART || '1/1').split('/').map(Number);
+    const scenes = (await page.evaluate(() =>
+      Object.entries(BodyScenes).flatMap(([ch, scenes]) => Object.keys(scenes).map(k => [ch, k])))).filter((_, i) => i % parts === part - 1);
     // Exercise each complete animation and its interactive turns in isolation.
     for (const pair of scenes) {
       await page.evaluate(([ch, key]) => {
         window.complete = null;
-        Theatre.play(BodyScenes[ch][key], { clothed: ch === 'outside' }).then(result => { window.complete = result; });
+        Theatre.play(BodyScenes[ch][key], { clothed: ch === 'outside' || ch === 'care' }).then(result => { window.complete = result; });
       }, pair);
       let completed = false;
       for (let tries = 0; tries < 25; tries++) {
@@ -92,6 +111,7 @@ const known = require('./known.js');
         if (state.turn.from) {
           await page.mouse.move(...state.turn.from); await page.mouse.down();
           await wait(300);
+          for (const p of state.turn.via || []) await page.mouse.move(...p, { steps: 4 });
           await page.mouse.move(...state.turn.to, { steps: 6 }); await page.mouse.up();
         } else await page.mouse.click(...state.turn.to);
       }

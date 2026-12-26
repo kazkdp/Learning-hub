@@ -8,9 +8,12 @@
      follow  move a thing along its path, on the picture { path, n, thing, views }
      mixed   some bones are in silly places: drag them home          { pool, n }
      cause   what makes it happen? the right card changes the picture { bank, n }   CAUSE
-     slide   slide along the line of life to a stage     { pool }
+     slide   slide along the line of life to a stage     { pool, pics }
      who     a hidden piece gives clues, one at a time   { bank, n }          CLUES
      brain   send a message from the brain to the part that must move { n }
+     mend    the paper person's loose pieces: drag each one to its joint { kinds: ['arm', 'leg'], view }   mend.js
+     years   pull the ribbon of years, and stop where the person is a child { from: [0, 20] }                grow.js
+     plate   put foods on a plate until three jars are full { foods, tips }                plate.js
      feed    pick the teeth, then move the food all the way through   { n }
 
    The games never have a timer, a score or a way to lose (Kas). A piece in the wrong place glides back, and a wrong
@@ -325,7 +328,7 @@
       draw(it) {
         G.fig().className = 'is-mats';
         G.fig().innerHTML = '<div class="life-fig"></div>';
-        it.line = Theatre.lifeLine(G.fig().firstChild, { ids: it.ids, start: it.start, stop: (id, from) => slide.stop(it, id, from) });
+        it.line = Theatre.lifeLine(G.fig().firstChild, { ids: it.ids, start: it.start, pics: it.spec.pics, stop: (id, from) => slide.stop(it, id, from) });
       },
       show(it) {
         it.line.open = !S.demo;
@@ -824,6 +827,212 @@
       },
     };
 
-    return { sort, gap, press, cause, slide, follow, mixed, who, brain, feed };
+    /* ======================================================================
+       MEND THE PAPER PERSON (Year 2, mend.js)
+       ====================================================================== */
+    const MENDCLUE = { arm: 'Arms go at my shoulders.', leg: 'Legs go under my body.', hand: 'It has fingers. It goes at the end of an arm.', foot: 'It has toes. It goes at the end of a leg.' };
+    const MENDASK = { 4: 'Put my arms and legs on.', 8: 'Put me together.' };
+    const mend = {
+      make(it) {
+        it.kinds = it.spec.kinds; it.view = it.spec.view || 'mendMe';
+        // left and right are mixed up on the mats, so the side of the page never gives it away
+        it.pieces = it.kinds.flatMap((k) => { const s = shuffle(['R', 'L']); return [{ id: k + 'R', mat: s[0] }, { id: k + 'L', mat: s[1] }]; });
+        it.placed = 0; it.now = {};
+        return it;
+      },
+      show(it) {
+        const M = it.M = BodyPerson.of(G.fig()), ids = it.pieces.map((p) => p.id);
+        if (!it.kinds.includes('hand')) M.whole();
+        M.off(ids);
+        it.pieces.forEach((p) => { p.at = M.lie(p.id, p.mat); p.L = M.loose(p.id, p.at.slice()); mend.grab(it, p); });
+        M.rings();
+        // tap a piece, then tap where it goes
+        G.svgEl().addEventListener('pointerdown', (e) => {
+          const p = it.selected;
+          if (!p || S.paused || S.solved || S.demo) return;
+          const q = G.svgPoint(e), hit = mend.slotAt(it, p, [q.x, q.y]);
+          p.L.el.classList.remove('is-held'); it.selected = null;
+          if (!hit) return;
+          e.stopImmediatePropagation(); mend.place(it, p, hit);
+        }, true);
+        const ask = it.kinds[0] === 'hand' ? 'Put my hands and feet on.' : MENDASK[it.pieces.length];
+        return { text: ask, voice: ask };
+      },
+      open: (it) => Object.keys(it.M.SLOTS).filter((id) => !it.M.isOn(id)),
+      // the place nearest to a tap, or to a piece that was let go (p.L.xy), if it is near enough
+      slotAt(it, p, at) {
+        const M = it.M, scale = G.svgEl().getScreenCTM().a, kind = M.SLOTS[p.id].kind, mid = M.middle(p.id), j = M.joint(p.id), xy = p.L.xy;
+        const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) * scale;
+        const list = mend.open(it).map((id) => {
+          const same = M.SLOTS[id].kind === kind;
+          const d = at ? Math.min(far(at, M.joint(id)), same ? far(at, M.middle(id)) : 1e9) : Math.min(far([j[0] + xy[0], j[1] + xy[1]], M.joint(id)), far([mid[0] + xy[0], mid[1] + xy[1]], same ? M.middle(id) : M.joint(id)));
+          return { id, same, d: same ? d - 14 : d };
+        }).sort((a, b) => a.d - b.d);
+        return list[0] && list[0].d < (list[0].same ? 74 : 44) ? list[0].id : '';
+      },
+      place(it, p, hit) {
+        const M = it.M, slot = M.SLOTS[hit], kind = M.SLOTS[p.id].kind;
+        if (slot.kind === kind) {
+          if (slot.needs && !M.isOn(slot.needs)) { mend.glide(p, p.at); G.tip(slot.needs.slice(0, 3) === 'arm' ? 'My arm goes on first.' : 'My leg goes on first.'); return; }   // too early is not wrong
+          if (G.canTap('m' + hit)) { G.evidence(it, kind, true); mend.home(it, p, hit); } else mend.glide(p, p.at);
+          return;
+        }
+        mend.glide(p, p.at);
+        if ((slot.needs && !M.isOn(slot.needs)) || !G.canTap('m' + hit)) return;
+        G.evidence(it, kind, false); G.miss(kind + ' at ' + slot.kind, 'm' + hit);
+        it.now[kind] = (it.now[kind] || 0) + 1; it.stuck = p;
+        mend.help(it, it.now[kind]);
+      },
+      glide(p, to, ms) { const a = p.L.xy; return animate(ms || 420, (k) => p.L.put([a[0] + (to[0] - a[0]) * k, a[1] + (to[1] - a[1]) * k])); },
+      grab(it, p) {
+        let d = null; const e = p.L.el, held = (on) => e.classList.toggle('is-held', on);
+        e.addEventListener('pointerdown', (ev) => {
+          if (S.paused || S.solved || S.demo || p.done) return;
+          ev.stopPropagation(); ev.preventDefault();
+          const q = G.svgPoint(ev); d = { id: ev.pointerId, dx: q.x - p.L.xy[0], dy: q.y - p.L.xy[1], moved: 0 };
+          if (e.nextSibling) e.parentNode.appendChild(e);
+          e.setPointerCapture(ev.pointerId); held(true); BodyFeel.press();
+        });
+        e.addEventListener('pointermove', (ev) => {
+          if (!d || ev.pointerId !== d.id) return;
+          const q = G.svgPoint(ev), to = [q.x - d.dx, q.y - d.dy];
+          d.moved = Math.max(d.moved, Math.hypot(to[0] - p.at[0], to[1] - p.at[1])); p.L.put(to);
+        });
+        const end = (ev) => {
+          if (!d || ev.pointerId !== d.id) return;
+          const moved = d.moved; d = null; held(false);
+          if (ev.type === 'pointercancel') { mend.glide(p, p.at); return; }
+          if (moved < 12 / G.svgEl().getScreenCTM().a) { p.L.put(p.at); it.selected = p; held(true); $('tip').textContent = 'Tap where it goes.'; return; }
+          const hit = mend.slotAt(it, p); if (hit) mend.place(it, p, hit); else mend.glide(p, p.at);
+        };
+        e.addEventListener('pointerup', end); e.addEventListener('pointercancel', end);
+      },
+      async home(it, p, hit) {
+        p.done = true;
+        const M = it.M, a = M.middle(p.id), b = M.middle(hit);
+        await mend.glide(p, [b[0] - a[0], b[1] - a[1]], 240);
+        if (G.current() !== it) return;
+        p.L.gone(); M.on(hit); M.rings();
+        it.placed++;
+        if (!S.demo) { G.sound('tick'); $('tip').textContent = ''; }
+        if (it.placed === it.pieces.length) { if (!S.demo) G.right(); mend.dance(it); return; }
+        M.play(hit.slice(0, -1) + 'On' + hit.slice(-1));
+      },
+      help(it, m) {
+        const p = it.stuck && !it.stuck.done ? it.stuck : it.pieces.find((q) => !q.done), kind = it.M.SLOTS[p.id].kind;
+        if (m <= 1) { G.tip(MENDCLUE[kind], MENDCLUE[kind].match(/[^.]+\./g).map((x) => x.trim())); return; }
+        if (m === 2) { it.M.rings(kind); G.tip('Look at the ring that glows.'); return; }
+        const hit = mend.open(it).find((id) => it.M.SLOTS[id].kind === kind && (!it.M.SLOTS[id].needs || it.M.isOn(it.M.SLOTS[id].needs)));
+        if (hit) { S.support = 'assisted'; mend.home(it, p, hit); } else G.tip(MENDCLUE[kind]);
+      },
+      // all of me is on: I dance, and any hand or foot he pulls dances with him
+      dance(it) {
+        const M = it.M, svg = G.svgEl(); let d = null; M.play('dance');
+        if (S.demo) return;
+        const near = (q) => ['handR', 'handL', 'footR', 'footL'].map((n) => { const x = M.point(n); return [Math.hypot(x[0] - q.x, x[1] - q.y), n]; }).sort((a, b) => a[0] - b[0])[0];
+        svg.addEventListener('pointerdown', (e) => { const q = G.svgPoint(e), n = near(q); if (G.current() !== it || n[0] > 90 * M.size) return; d = { id: e.pointerId, n: n[1], x: q.x, y: q.y }; it.held = true; svg.setPointerCapture(e.pointerId); });
+        svg.addEventListener('pointermove', (e) => {
+          if (!d || e.pointerId !== d.id) return;
+          const q = G.svgPoint(e), s = d.n.endsWith('R') ? 1 : -1, v = Math.max(-1, Math.min(1, (d.n.startsWith('hand') ? (d.y - q.y) / (260 * M.size) : s * (d.x - q.x) / (130 * M.size)) * s));
+          M.set(BodyPerson.PULLS.dance.set(v));
+        });
+        const up = (e) => { if (!d || e.pointerId !== d.id) return; d = null; M.play('dance').then(() => { if (!d) it.held = false; }); };
+        svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+      },
+      said: () => 'I am ready. Pull my hand, and I dance!',
+      async demo(it, o) {
+        const M = it.M, on = (xy) => () => { const m = G.svgEl().getScreenCTM(); return [xy[0] * m.a + m.e, xy[1] * m.d + m.f]; };
+        for (const p of it.pieces) {
+          const a = M.middle(p.id);
+          await o.tap(on([a[0] + p.at[0], a[1] + p.at[1]])); coach.holdFinger(true);
+          await o.go(on(a), 900, (x, y) => { const m = G.svgEl().getScreenCTM(); p.L.put([(x - m.e) / m.a - a[0], (y - m.f) / m.d - a[1]]); });
+          coach.holdFinger(false); await mend.home(it, p, p.id); o.bead(); await o.wait(350);
+        }
+      },
+    };
+
+    /* ======================================================================
+       PULL THE YEARS (Year 2, grow.js): he stops the ribbon where the person is a child
+       ====================================================================== */
+    const years = {
+      make(it) { it.start = it.spec.from ? pick(it.spec.from) : 0; it.view = it.start ? 'growAdult' : 'growBaby'; it.target = 'child'; it.now = 0; return it; },
+      show(it) {
+        const Q = it.Q = BodyPerson.of(G.fig()), svg = G.svgEl(), knob = Q.knob(); let d = null;
+        const judge = () => { if (Math.abs(Q.a.years - it.start) > 0.6) years.stop(it); };
+        const to = (e) => Q.yearAt(G.svgPoint(e).x + (d ? d.dx : 0));
+        svg.addEventListener('pointerdown', (e) => {
+          if (S.paused || S.solved || S.demo || it.busy || d) return;
+          const q = G.svgPoint(e); if (!Q.near(q.x, q.y)) return;
+          e.preventDefault(); d = { id: e.pointerId, x: q.x, dx: Q.knobX() - q.x, moved: false }; svg.setPointerCapture(e.pointerId); BodyFeel.press();
+        });
+        svg.addEventListener('pointermove', (e) => { if (!d || e.pointerId !== d.id) return; if (Math.abs(G.svgPoint(e).x - d.x) > 8) d.moved = true; if (d.moved) Q.set({ years: to(e) }); });
+        const up = (e) => {
+          if (!d || e.pointerId !== d.id) return;
+          const was = d; d = null; if (e.type === 'pointercancel') return;
+          if (was.moved) { judge(); return; }
+          d = null; it.busy = true; Q.to({ years: Q.yearAt(was.x) }, 900).then(() => { it.busy = false; if (G.current() === it) judge(); });   // a tap on the ribbon goes there
+        };
+        svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+        knob.setAttribute('tabindex', 0); knob.setAttribute('role', 'slider'); knob.setAttribute('aria-label', 'years');
+        knob.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (S.paused || S.solved || S.demo) return; if (k) { e.preventDefault(); Q.set({ years: Math.max(0, Math.min(20, Q.a.years + k)) }); } else if (e.key === 'Enter') judge(); });
+        return { text: 'Pull the years until I am a child.', voice: 'Pull the years until I am a child.' };
+      },
+      stop(it) {
+        const y = it.Q.a.years;
+        if (y >= 4 && y < 13) { if (G.canTap('y' + Math.round(y))) { G.evidence(it, 'child', true); it.Q.base = { years: 8 }; it.Q.to({ years: 8 }, 500); G.right(); } return; }
+        if (!G.canTap('y' + (y < 4 ? 'soon' : 'far') + Math.round(y))) return;
+        G.evidence(it, 'child', false); G.miss('stopped at ' + Math.round(y), 'y' + Math.round(y)); it.start = y;
+        years.help(it, ++it.now);
+      },
+      help(it, m) {
+        const y = it.Q.a.years, line = y < 2 ? 'I am still a baby. Pull on.' : y < 4 ? 'I am still very little. Pull on.' : y < 17 ? 'I am nearly an adult. Go back a little.' : 'Now I am an adult. Go back a little.';
+        if (m >= 2) it.Q.set({ zone: 1 });
+        if (m >= 3) { S.support = 'assisted'; it.busy = true; it.Q.to({ years: 8 }, 1300).then(() => { it.busy = false; if (G.current() === it) { it.Q.base = { years: 8, zone: 1 }; G.right(); } }); return; }
+        G.tip(line, line.match(/[^.]+\./g).map((x) => x.trim()));
+      },
+      said: () => 'Now I am a child.',
+      async demo(it, o) {
+        const Q = it.Q, at = (y) => () => { const m = G.svgEl().getScreenCTM(); return [Q.xAt(y) * m.a + m.e, Q.knobY * m.d + m.f]; };
+        await o.tap(at(it.start)); coach.holdFinger(true);
+        await o.go(at(8), 1600, (x) => { const m = G.svgEl().getScreenCTM(); Q.set({ years: Q.yearAt((x - m.e) / m.a) }); });
+        coach.holdFinger(false); o.bead(); await o.wait(800);
+      },
+    };
+
+    /* ======================================================================
+       MAKE A PLATE (Year 3, plate.js): any food that fills an empty jar goes on; done when all three jars are full
+       ====================================================================== */
+    const plate = {
+      make(it) { it.view = 'plateEmpty'; it.foods = shuffle(it.spec.foods); it.on = []; return it; },
+      empty: (it) => BodyPlate.JARS.filter((j) => !it.on.some((f) => BodyPlate.JOB[f] === j)),
+      show(it) {
+        it.P = BodyPerson.of(G.fig());
+        it.foods.forEach((id) => G.addCard({ word: AT.BY[id] ? AT.word(id) : (G.CH.OPTS[id] || { word: id }).word, pic: pic(id), id, onTap: () => plate.pick(it, id) }));
+        return { text: 'Make a plate that fills all three jars.' };
+      },
+      pick(it, id) {
+        if (it.busy || it.on.includes(id)) return;
+        if (!plate.empty(it).includes(BodyPlate.JOB[id])) { G.miss('plate: ' + id, 'c' + id); G.wobble(G.cardFor(id)); plate.help(it, S.misses); return; }   // that jar is full already
+        return plate.add(it, id);
+      },
+      async add(it, id) {
+        const b = G.cardFor(id); it.on.push(id); it.busy = true; b.classList.add('is-used'); b.disabled = true;
+        if (!S.demo) { G.sound('tick'); $('tip').textContent = ''; }
+        it.P.play('add-' + id); await wait(G.motionOK() ? 1500 : 500);
+        it.busy = false; if (G.current() === it && !S.demo && !plate.empty(it).length) G.right();
+      },
+      help(it, m) {
+        const j = plate.empty(it)[0], fits = it.foods.find((f) => BodyPlate.JOB[f] === j), line = it.spec.tips[j];
+        if (m <= 1) { G.tip(line, line.match(/[^.?]+[.?]/g).map((x) => x.trim())); return; }
+        if (m === 2) { G.cardFor(fits).classList.add('is-hint'); G.tip('Look at the one that glows.'); return; }
+        S.support = 'assisted'; plate.add(it, fits);
+      },
+      said: () => 'Now my body has what it needs.',
+      async demo(it, o) {
+        for (const j of BodyPlate.JARS) { const f = it.foods.find((x) => BodyPlate.JOB[x] === j); await o.tap(G.cardFor(f)); await plate.add(it, f); o.bead(); await o.wait(300); }
+      },
+    };
+
+    return { plate, sort, gap, press, cause, slide, follow, mixed, who, brain, feed, mend, years };
   }
 })();

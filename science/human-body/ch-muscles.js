@@ -1,4 +1,4 @@
-/* My Body – chapter: my muscles (ch-muscles.js). 8 stages, Year 3 to KS3.
+/* My Body – chapter: my muscles (ch-muscles.js). 7 stages, Year 3 to KS3.
    Year 3 (National Curriculum, Animals including humans): "identify that humans and some other animals have
    skeletons and muscles for support, protection and movement". KS3: "the function of muscles and examples of
    antagonistic muscles" and "biomechanics: the interaction between skeleton and muscles, including the measurement
@@ -15,6 +15,14 @@
   const BACK = ['backMuscles', 'bottomMuscle', 'calfMuscle'];
   const KS3F = ['biceps', 'quadriceps', 'chestMuscle', 'tummyMuscles'];
 
+  const go = (id, wrong, view, ask, clue, then, act) => ({ id, with: wrong, view, ask, clue, then, do: act });
+  const CALF = 'It is at the back of my leg.', SHOULDER = 'It is at the top of my arm.', THIGH = 'It is the big one above my knee.';
+  const TIPTOE = go('calfMuscle', ['shoulderMuscle'], 'muscleSide', 'I stand on my toes. Which muscle pulls?', CALF, 'My calf muscle lifts my heel.', 'tiptoe');
+  const ARMOUT = go('shoulderMuscle', ['thighMuscle'], 'muscleMe', 'I lift my arm to the side. Which muscle pulls?', SHOULDER, 'My shoulder muscle lifts my arm.', 'armSide');
+  const SITUP = go('tummyMuscles', ['calfMuscle', 'shoulderMuscle'], 'muscleMat', 'I sit up. Which muscles pull?', 'They are at the front, in the middle.', 'My tummy muscles sit me up.', 'sitsUp');
+  const STANDUP = go('thighMuscle', ['shoulderMuscle', 'chestMuscle'], 'muscleSquat', 'I stand up. Which muscle pulls?', THIGH, 'My thigh muscles straighten my legs.', 'squatUp');
+  const STAIRS = go('bottomMuscle', ['chestMuscle', 'shoulderMuscle'], 'muscleStairs', 'I climb the stairs. Which muscle pushes me up?', 'It is at the back, where I sit.', 'My bottom muscles push me up.', 'stepUp');
+
   const STAGES = [
     { id: 'move', name: 'Muscles move bones', short: 'Muscles move', band: 'y3', skill: 'Muscles',
       line: 'A muscle pulls my bone, and I move. My biceps bends my arm. Then it is short and fat.',
@@ -30,20 +38,14 @@
         { note: 'Bend it, straighten it', mix: [{ k: 'press', bank: 'both', n: 2 }, { k: 'tap', pool: ['tendon', 'triceps', 'biceps'], n: 3, views: ARM }] },
         { note: 'Which part does this job?', mix: [{ k: 'press', bank: 'both', n: 2 }, { k: 'jobTap', pool: ['tendon', 'biceps', 'triceps'], n: 3, views: ARM }] },
       ] },
-    { id: 'label', name: 'Muscles at my front', short: 'Front muscles', band: 'y3', skill: 'Labelling the muscles', same: true,
-      line: 'At my front: shoulder muscles, chest muscles, tummy muscles and thigh muscles.',
+    { id: 'label', name: 'My big muscles', short: 'Big muscles', band: 'y3', skill: 'Where the big muscles are',
+      line: 'My shoulder muscle lifts my arm. My thigh muscles straighten my legs. My tummy muscles sit me up. My calf muscle lifts my heel.',
       steps: [
-        { note: '2 muscles glow', mix: [{ k: 'tap', pool: FRONT, n: 2, views: ['muscles'] }] },
-        { note: '4 muscles glow', mix: [{ k: 'tap', pool: FRONT, n: 4, views: ['muscles'] }] },
-        { note: '4 labels', mix: [{ k: 'label', pool: FRONT, n: 4, views: ['muscles'] }, { k: 'tap', pool: FRONT, n: 0, views: ['muscles'] }] },
-      ] },
-    { id: 'back', name: 'Muscles at my back', short: 'Back muscles', band: 'y3', skill: 'Labelling the muscles', same: true,
-      line: 'At my back: back muscles and a bottom muscle. My calf muscles are in my legs.',
-      steps: [
-        { note: '2 muscles glow', mix: [{ k: 'tap', pool: BACK, n: 2, views: ['musclesBack'] }] },
-        { note: '3 muscles glow', mix: [{ k: 'tap', pool: BACK, n: 3, views: ['musclesBack'] }] },
-        { note: '3 labels, and the front again', mix: [{ k: 'label', pool: BACK, n: 3, views: ['musclesBack'] }, { k: 'tap', pool: FRONT, n: 4, views: ['muscles'] }] },
-      ] },
+        { note: 'Which muscle pulls? 2 glow', mix: [{ k: 'tap', goes: [TIPTOE, ARMOUT], views: ['muscleSide'] }] },
+        { note: '3 glow', mix: [{ k: 'tap', goes: [SITUP, STANDUP], views: ['muscleMat'] }] },
+        { note: 'The stairs; 4 names in front, 3 behind', mix: [{ k: 'tap', goes: [STAIRS], views: ['muscleStairs'] }, { k: 'label', pool: FRONT, n: 4, views: ['muscles'] }, { k: 'label', pool: BACK, n: 3, views: ['musclesBack'] }] },
+      ],
+      another: [{ k: 'choose', bank: 'kidMoves' }] },
     { id: 'brain', name: 'My brain tells my muscles', short: 'Brain and muscles', band: 'y3', skill: 'The brain and the muscles',
       line: 'My brain sends a message to my muscles. The message tells them to pull.',
       steps: [
@@ -83,7 +85,11 @@
     forceMeter: O('pull on a force meter (newton meter)'), ruler: O('measure the arm with a ruler'), thermo: O('measure how warm it is with a thermometer'),
     newtons: O('newtons'), metres: O('metres'), litres: O('litres'),
   };
+  const muscle = (word, id) => ({ word, prop: 'card-' + id });
+  Object.assign(OPTS, { shoulderM: muscle('shoulder muscle', 'shoulderMuscle'), calfM: muscle('calf muscle', 'calfMuscle'), thighM: muscle('thigh muscle', 'thighMuscle'), chestM: muscle('chest muscle', 'chestMuscle'), tummyM: muscle('tummy muscles', 'tummyMuscles') });
+  const pulls = (q, a, wrong, tip, after, o) => Object.assign({ q, say: q.split(/(?<=[.?]) /), a, opts: [a].concat(wrong), tip, after }, o);
   const BANKS = {
+    kidMoves: [pulls('I reach up. Which muscle pulls?', 'shoulderM', ['calfM'], SHOULDER, 'My shoulder muscle lifts my arm.', { view: 'kidReach', do: 'nod' }), pulls('I push the pedals. Which muscle pulls?', 'thighM', ['chestM', 'shoulderM'], THIGH, 'My thigh muscles push the pedals.', { prop: 'cycling' }), pulls('I stand on my toes. Which muscle pulls?', 'calfM', ['tummyM'], CALF, 'My calf muscle lifts my heel.', { view: 'tipSide' })],
     pairs: [
       { q: 'To bend the arm, the biceps contracts. What does the triceps do?', view: 'armBent', glow: ['triceps'], a: 'relaxes', opts: ['relaxes', 'contractsToo', 'breaks'] },
       { q: 'What happens to a muscle when it contracts?', view: 'armBent', glow: ['biceps'], a: 'shorter', opts: ['shorter', 'longer', 'still'] },

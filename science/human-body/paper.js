@@ -88,6 +88,7 @@
 
   /* ---------- the light ---------- */
   // Follows the app's own glows: any part marked choice, target, hint or found stays bright; the rest fades to the page.
+  // A picture can keep more of itself bright: data-bright="x y w h" (the thing the question is about), or "all".
   let seq = 0;
   function light(svg) {
     const glows = svg.querySelector('.glows'); if (!glows) return;
@@ -99,14 +100,16 @@
     g.innerHTML = '<defs><filter id="' + id + 'f"><feGaussianBlur stdDeviation="' + 5 * b + '"/></filter><mask id="' + id + '" maskUnits="userSpaceOnUse" ' + box + '><rect ' + box + ' fill="#fff"/><g class="holes" filter="url(#' + id + 'f)" fill="#000" stroke="#000" stroke-width="' + 10 * b + '"></g></mask></defs>' +
       '<rect ' + box + ' class="veil" mask="url(#' + id + ')"/>';
     svg.insertBefore(g, glows);
-    const holes = g.querySelector('.holes');
+    const holes = g.querySelector('.holes'), more = (svg.querySelector('[data-bright]') || { dataset: {} }).dataset.bright || '';
+    if (more === 'all') g.querySelector('.veil').remove();
+    const q = more.split(' '), keep = q.length === 4 ? '<rect x="' + q[0] + '" y="' + q[1] + '" width="' + q[2] + '" height="' + q[3] + '"/>' : '';
     const draw = () => {
       const all = Array.from(glows.children).filter((x) => x.classList.contains('glow'));
       const has = (x, c) => x.classList.contains(c);
       const one = all.filter((x) => has(x, 'found') || has(x, 'hint'));
       const lit = one.length ? one : all.filter((x) => has(x, 'choice') || has(x, 'target'));
       g.classList.toggle('on', lit.length > 0);
-      if (lit.length) holes.innerHTML = lit.map((x) => x.innerHTML.replace(/ (class|vector-effect)="[^"]*"/g, '')).join('');
+      if (lit.length) holes.innerHTML = lit.map((x) => x.innerHTML.replace(/ (class|vector-effect)="[^"]*"/g, '')).join('') + keep;
     };
     new MutationObserver(draw).observe(glows, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     draw();

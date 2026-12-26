@@ -1600,6 +1600,604 @@
      ]
     }
    ]
+  },
+  "8": {
+   "name": "The rebuilt lessons, Reception to Year 6 (ChatGPT, REQUEST.md)",
+   "pieces": [
+    {
+     "file": "person-baby",
+     "kind": "sheet",
+     "canvas": [
+      1024,
+      1536
+     ],
+     "edgePx": 2,
+     "maxPx": 1400,
+     "grid": [
+      [
+       "person-baby"
+      ]
+     ],
+     "shows": "A baby about 6 months old: light brown skin, brown eyes and short, wavy, dark brown hair, in a plain sage-green T-shirt and shorts (the hair is thin). The baby lies on its back, seen from straight above, arms and legs out in the same pose as the others."
+    },
+    {
+     "file": "person-toddler",
+     "kind": "sheet",
+     "canvas": [
+      1024,
+      1536
+     ],
+     "edgePx": 2,
+     "maxPx": 1400,
+     "grid": [
+      [
+       "person-toddler"
+      ]
+     ],
+     "shows": "The same person at about 18 months: light brown skin, brown eyes and short, wavy, dark brown hair, in a plain sage-green T-shirt and shorts. Standing straight and facing us, arms hanging a little away from the body with the palms to us, legs a little apart, bare feet, calm face. There must be green between each arm and the body and between the legs, because the app cuts this person at the joints and moves them."
+    },
+    {
+     "file": "person-child",
+     "kind": "sheet",
+     "canvas": [
+      1024,
+      1536
+     ],
+     "edgePx": 2,
+     "maxPx": 1400,
+     "grid": [
+      [
+       "person-child"
+      ]
+     ],
+     "shows": "The same person at about 7: light brown skin, brown eyes and short, wavy, dark brown hair, in a plain sage-green T-shirt and shorts. Standing straight and facing us, arms hanging a little away from the body with the palms to us, legs a little apart, bare feet, calm face. There must be green between each arm and the body and between the legs, because the app cuts this person at the joints and moves them."
+    },
+    {
+     "file": "person-teenager",
+     "kind": "sheet",
+     "canvas": [
+      1024,
+      1536
+     ],
+     "edgePx": 2,
+     "maxPx": 1400,
+     "grid": [
+      [
+       "person-teenager"
+      ]
+     ],
+     "shows": "The same person at about 15: light brown skin, brown eyes and short, wavy, dark brown hair, in a plain sage-green T-shirt and shorts. Standing straight and facing us, arms hanging a little away from the body with the palms to us, legs a little apart, bare feet, calm face. There must be green between each arm and the body and between the legs, because the app cuts this person at the joints and moves them."
+    },
+    {
+     "file": "person-adult",
+     "kind": "sheet",
+     "canvas": [
+      1024,
+      1536
+     ],
+     "edgePx": 2,
+     "maxPx": 1400,
+     "grid": [
+      [
+       "person-adult"
+      ]
+     ],
+     "shows": "The same person at about 30: light brown skin, brown eyes and short, wavy, dark brown hair, in a plain sage-green T-shirt and shorts. Standing straight and facing us, arms hanging a little away from the body with the palms to us, legs a little apart, bare feet, calm face. There must be green between each arm and the body and between the legs, because the app cuts this person at the joints and moves them."
+    },
+    {
+     "file": "person-older",
+     "kind": "sheet",
+     "canvas": [
+      1024,
+      1536
+     ],
+     "edgePx": 2,
+     "maxPx": 1400,
+     "grid": [
+      [
+       "person-older"
+      ]
+     ],
+     "shows": "The same person at about 75: the same face with soft wrinkles, grey hair, the same clothes. Standing straight, no stick. Standing straight and facing us, arms hanging a little away from the body with the palms to us, legs a little apart, bare feet, calm face. There must be green between each arm and the body and between the legs, because the app cuts this person at the joints and moves them."
+    },
+    {
+     "file": "person-chair",
+     "kind": "sheet",
+     "canvas": [
+      1024,
+      1536
+     ],
+     "edgePx": 2,
+     "maxPx": 1400,
+     "grid": [
+      [
+       "person-chair"
+      ]
+     ],
+     "shows": "A different child of about 8, with dark brown skin, short curly black hair and round glasses, in a plain dusty-blue T-shirt and sage shorts, sitting in a simple wheelchair and facing us, hands resting on the wheels, both feet on the footrest. A calm, happy face."
+    },
+    {
+     "file": "sheet-side",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "side-head",
+       "side-body",
+       "side-arm",
+       "side-leg",
+       "side-leg-bones"
+      ]
+     ],
+     "shows": "The person of the reference picture (`body-front-clothed`: bald, sand skin, bare top, sage shorts), seen exactly from the side and facing RIGHT, in separate pieces. The app joins them and bends them, so each piece stands upright, is whole, and has a smooth, rounded end where it joins the next one."
+    },
+    {
+     "file": "sheet-heads",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "head-child",
+       "head-child-messy",
+       "head-baby"
+      ],
+      [
+       "head-older",
+       "head-tongue",
+       "mouth-child"
+      ]
+     ],
+     "shows": "Heads, each with the neck and a little of the shoulders, facing us."
+    },
+    {
+     "file": "sheet-hands",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "hands-open",
+       "grip-fingers",
+       "grip-thumb"
+      ],
+      [
+       "mud",
+       "paint-marks",
+       "foam"
+      ]
+     ],
+     "shows": "Hands with the sand skin of the reference picture, and marks that the app lays on them."
+    },
+    {
+     "file": "sheet-wash",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "tap",
+       "soap",
+       "towel"
+      ],
+      [
+       "sink",
+       "lens",
+       "hairbrush"
+      ]
+     ],
+     "shows": "Things for washing, and two tools."
+    },
+    {
+     "file": "sheet-food-1",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "bread",
+       "rice",
+       "pasta"
+      ],
+      [
+       "potato",
+       "egg",
+       "beans"
+      ]
+     ],
+     "shows": "Foods, each on its own with no plate unless it says so."
+    },
+    {
+     "file": "sheet-food-2",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "fish-food",
+       "orange",
+       "broccoli"
+      ],
+      [
+       "banana",
+       "sandwich",
+       "strawberry"
+      ]
+     ],
+     "shows": "Foods, each on its own."
+    },
+    {
+     "file": "sheet-food-3",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "lemon",
+       "crisps",
+       "cheese"
+      ],
+      [
+       "milk",
+       "butter",
+       "cake"
+      ]
+     ],
+     "shows": "Foods, each on its own."
+    },
+    {
+     "file": "sheet-drinks",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "glass-water",
+       "juice",
+       "cola"
+      ],
+      [
+       "cup",
+       "soup-pot",
+       "pot-lid"
+      ]
+     ],
+     "shows": "Drinks and kitchen things."
+    },
+    {
+     "file": "sheet-food-steps",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "bread-bite",
+       "bread-bits",
+       "food-soup"
+      ],
+      [
+       "food-goodness",
+       "food-left",
+       "pea"
+      ]
+     ],
+     "shows": "What happens to one bite of bread inside the body. Clean and simple, never disgusting."
+    },
+    {
+     "file": "sheet-tooth-care",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "tooth-clean",
+       "tooth-film",
+       "tooth-hole"
+      ],
+      [
+       "toothbrush",
+       "toothpaste",
+       "corn"
+      ]
+     ],
+     "shows": "Looking after teeth. The three teeth are the same tooth in the same place and size."
+    },
+    {
+     "file": "sheet-tooth-food",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "carrot-cut",
+       "chicken-torn",
+       "nuts-ground"
+      ],
+      [
+       "seeds",
+       "plate",
+       "lunchbox"
+      ]
+     ],
+     "shows": "Food after it was bitten, and lunch things."
+    },
+    {
+     "file": "sheet-senses-2",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "bell-ribbon",
+       "kite",
+       "phone"
+      ],
+      [
+       "bag",
+       "rainbow",
+       "ice-lolly"
+      ]
+     ],
+     "shows": "Things to see, hear and taste."
+    },
+    {
+     "file": "sheet-box",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "box",
+       "box-lid",
+       "box-window"
+      ],
+      [
+       "ice",
+       "stone",
+       "mug"
+      ]
+     ],
+     "shows": "A mystery box, and things to touch."
+    },
+    {
+     "file": "sheet-touch",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "bark",
+       "sponge",
+       "cat"
+      ],
+      [
+       "wall",
+       "footprint",
+       "sand"
+      ]
+     ],
+     "shows": "More things to touch, and three pieces of scenery."
+    },
+    {
+     "file": "sheet-ages",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "baby-milk",
+       "toddler-walking",
+       "child-reading"
+      ],
+      [
+       "adult-driving",
+       "adult-with-baby",
+       "camera"
+      ]
+     ],
+     "shows": "What people do at different ages. The person is the one of `person-baby` to `person-adult` each time."
+    },
+    {
+     "file": "sheet-moving",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "swimming",
+       "dancing",
+       "cycling"
+      ],
+      [
+       "wheelchair-basketball",
+       "balloon",
+       "bubble"
+      ]
+     ],
+     "shows": "Ways to move, and air."
+    },
+    {
+     "file": "sheet-home",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "door-handle",
+       "tissue",
+       "bin"
+      ],
+      [
+       "window",
+       "bed",
+       "blanket"
+      ]
+     ],
+     "shows": "Things at home."
+    },
+    {
+     "file": "sheet-light",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "torch",
+       "candle",
+       "sun"
+      ],
+      [
+       "moon",
+       "book",
+       "tree"
+      ]
+     ],
+     "shows": "Light, sky and a tree."
+    },
+    {
+     "file": "sheet-sun-care",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "sunhat",
+       "sunglasses",
+       "suncream"
+      ],
+      [
+       "long-sleeves",
+       "scarf",
+       "gloves"
+      ]
+     ],
+     "shows": "Things to wear. The front of each, laid flat."
+    },
+    {
+     "file": "sheet-hold-up",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "helmet",
+       "tent",
+       "tent-poles"
+      ],
+      [
+       "door-hinge",
+       "chair",
+       "stairs"
+      ]
+     ],
+     "shows": "Things that hold up, bend or protect."
+    },
+    {
+     "file": "sheet-care-1",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "arm-cast",
+       "lung-clean",
+       "lung-smoky"
+      ],
+      [
+       "vape",
+       "wine-glass",
+       "cupboard"
+      ]
+     ],
+     "shows": "For the Year 6 lessons. Calm and plain, never frightening. No brand names."
+    },
+    {
+     "file": "sheet-care-2",
+     "kind": "sheet",
+     "canvas": [
+      1536,
+      1024
+     ],
+     "edgePx": 2,
+     "grid": [
+      [
+       "medicine-bottle",
+       "tablet",
+       "doorframe"
+      ],
+      [
+       "plaster-knee",
+       "jars",
+       ""
+      ]
+     ],
+     "shows": "The last things."
+    }
+   ]
   }
  },
  "pageColour": "#F6F0E4"

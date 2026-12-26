@@ -11,6 +11,7 @@ async function run(browser, width, height, touch) {
   page.on('pageerror', e => { errors.push(e.stack); console.error(e.stack); });
   await page.clock.install({ time: new Date('2026-10-02T10:00:00Z') });
   await page.clock.pauseAt(new Date('2026-10-02T10:00:03Z'));
+  await known.open(page);
   const wait = ms => page.clock.runFor(ms);
   const evaluate = fn => page.evaluate(fn);
   const point = async selector => {
@@ -61,7 +62,7 @@ async function run(browser, width, height, touch) {
     else await drag(id, await point(dot(id)));
   };
   try {
-    await start(6, 2);
+    await start(8, 2);
     await page.screenshot({ path: '/tmp/body-' + width + '.png' });
     let a = await state();
     const ids = a.labels;
@@ -113,7 +114,7 @@ async function run(browser, width, height, touch) {
     await click(card(await evaluate(() => myBodyGame.current.target)));
     assert.equal((await state()).top, 4);
     console.log(width, 'saved top-step resume after warm-up');
-    await start(6, 1);
+    await start(8, 1);
     a = await state();
     const [bad, other] = a.labels;
     for (let m = 1; m <= 4; m++) {
@@ -187,7 +188,7 @@ async function run(browser, width, height, touch) {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' });
   try {
     await run(browser, 1366, 650, false);
-    await run(browser, 390, 844, true);
+    await run(browser, 768, 1024, true);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

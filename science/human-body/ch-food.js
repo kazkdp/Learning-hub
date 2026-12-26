@@ -1,11 +1,12 @@
-/* My Body – chapter: the food's journey (ch-food.js). 14 stages, Year 4 to Year 8.
+/* My Body – chapter: the food's journey (ch-food.js). 12 stages, Year 4 to Year 8.
    Year 4 (National Curriculum): "describe the simple functions of the basic parts of the digestive system in
    humans". KS3: "the tissues and organs of the human digestive system, including adaptations to function and
    how the digestive system digests food (enzymes simply as biological catalysts)" and "the importance of
    bacteria in the human digestive system". Healthy eating and diet are NOT taught here (Kas, 21 Dec 2026).
    The end of the journey (Kas): until KS3 the food "leaves your body when you go to the toilet"; the rectum
    and anus are named only at KS3, and only as labels inside the body.
-   Stage ids never change (kit/curriculum.js "science/human-body/food.html").
+   Stage ids never change (kit/curriculum.js "science/human-body/food.html"). label and check have gone (26 Dec 2026):
+   never use those ids again. The close-ups he works, and the parts at work in the questions, are in eat.js.
    One name for each part, always the same: the oesophagus is called the oesophagus from the start, and the
    card that brings it in says it is the food pipe. */
 (function () {
@@ -16,6 +17,16 @@
   const KS3 = ORGANS.concat(['rectum', 'anus']);
   const IN = ['inside'];
   const IN_PIC = { view: 'inside', box: [136, 12, 228, 496] };   // the inside of the body, as a picture for a question
+
+  const BIG4 = ['stomach', 'liver', 'smallIntestine', 'largeIntestine'];
+  const HOMES = { stomach: 'It is next to my liver.', liver: 'It is high up, under my ribs.', smallIntestine: 'It is in the middle, all folded.', largeIntestine: 'It goes round my small intestine.', oesophagus: 'It is the tube down from my mouth.' };
+  // what each part does, on the picture of the inside; the part does it when he is right (eat.js)
+  const go = (id, wrong, ask, clue, then, act, pic) => ({ id, with: wrong, ask, clue, then, do: act, pic });
+  const CHEW = (f) => go('mouth', ['stomach'], 'The ' + f + ' is in one big piece. Where is it chewed?', 'I have teeth there.', 'My mouth chews it.', 'chewIt', f === 'bread' ? 'bread-bite' : 'apple-bitten');
+  const SQUEEZE = (f) => go('oesophagus', ['largeIntestine'], f === 'it' ? 'What squeezes food down?' : 'What squeezes ' + f + ' down?', 'It is the tube from my mouth to my stomach.', 'My oesophagus squeezes it down.', 'squeezeIt', f === 'it' ? 'bread-bits' : 'apple-bits');
+  const CHURN = (f) => go('stomach', ['liver', 'mouth'], f + ' is lumpy. What churns it into soup?', 'It comes after the tube.', 'My stomach churns it into soup.', 'churnIt', f === 'It' ? 'bread-bits' : 'apple-bits');
+  const GOOD = go('smallIntestine', ['stomach', 'mouth'], 'Where does the goodness go into my blood?', 'It is long and folded, after my stomach.', 'The goodness goes into my blood.', 'goodnessIt', 'food-goodness');
+  const WATER = go('largeIntestine', ['smallIntestine', 'oesophagus'], 'What takes water back?', 'It is the last part.', 'My large intestine takes water back.', 'waterIt', 'water-drop');
 
   const STAGES = [
     { id: 'inout', name: 'In and out', short: 'In and out', band: 'y4', skill: 'The food\u2019s journey',
@@ -31,28 +42,24 @@
         { note: '3 parts glow', mix: [{ k: 'follow', path: TUBE, n: 3, views: IN }, { k: 'tap', pool: TUBE, n: 3, views: IN }] },
         { note: 'No glows', mix: [{ k: 'follow', path: TUBE, n: 0, views: IN }, { k: 'tap', pool: TUBE, n: 0, views: IN }] },
       ] },
-    { id: 'label', name: 'Label the inside', short: 'Labels', band: 'y4', skill: 'Labelling the digestive system',
-      line: 'My liver is the big part next to my stomach. Put the names on.',
-      steps: [
-        { note: '3 labels, with faint guides', mix: [{ k: 'label', pool: ['liver', 'stomach', 'mouth'], n: 3, guide: true, views: IN }] },
-        { note: '4 labels', mix: [{ k: 'label', pool: ORGANS, n: 4, views: IN }] },
-        { note: '6 labels', mix: [{ k: 'label', pool: ORGANS, n: 6, views: IN }] },
-      ] },
     { id: 'place', name: 'Put the parts in place', short: 'In place', band: 'y4', skill: 'Where the organs are', same: true,
-      line: 'Every part has its own place. Put each one back.',
+      line: 'Every part has its own place. My liver is high up, under my ribs.',
       steps: [
-        { note: '2 parts', mix: [{ k: 'place', pool: ['stomach', 'liver', 'smallIntestine', 'largeIntestine'], n: 2, views: IN }] },
-        { note: '3 parts', mix: [{ k: 'place', pool: ['stomach', 'liver', 'smallIntestine', 'largeIntestine', 'oesophagus'], n: 3, views: IN }] },
-        { note: '5 parts', mix: [{ k: 'place', pool: ['stomach', 'liver', 'smallIntestine', 'largeIntestine', 'oesophagus'], n: 5, views: IN }] },
-      ] },
-    { id: 'jobs', name: 'What each part does', short: 'Jobs', band: 'y4', skill: 'What each part does', same: true,
+        { note: '2 parts', mix: [{ k: 'place', pool: BIG4, n: 2, views: IN, names: true, clues: HOMES }] },
+        { note: '3 parts', mix: [{ k: 'place', pool: BIG4.concat('oesophagus'), n: 3, views: IN, names: true, clues: HOMES }] },
+        { note: '5 parts; then 4 names', mix: [{ k: 'place', pool: BIG4.concat('oesophagus'), n: 5, views: IN, names: true, clues: HOMES }, { k: 'label', pool: BIG4, n: 4, views: IN, clues: HOMES }] },
+      ],
+      another: [{ k: 'place', pool: ['stomach', 'liver', 'largeIntestine'], n: 3, all: true, views: ['insideKid'], names: true, clues: HOMES, ask: 'This is the child. Put each part in its place.' }] },
+    { id: 'jobs', name: 'What each part does', short: 'Jobs', band: 'y4', skill: 'What each part does',
       line: 'My mouth chews. My oesophagus squeezes. My stomach churns. My small intestine takes in the goodness. My large intestine takes water back.',
       steps: [
-        { note: 'Which part does this job? 2 glow', mix: [{ k: 'jobTap', pool: TUBE, n: 2, views: IN }] },
-        { note: '4 glow', mix: [{ k: 'jobTap', pool: TUBE, n: 4, views: IN }] },
-        { note: 'No glows', mix: [{ k: 'jobTap', pool: TUBE, n: 0, views: IN }] },
-      ] },
-    { id: 'gameGap', name: 'Game: Fill the gap', short: 'Fill the gap', band: 'y4', skill: 'What each part does', noJump: true, sidetrackable: true, gateNeed: 6, after: ['bones/jobs'],
+        { note: 'What chews it? What squeezes it down? 2 glow', mix: [{ k: 'tap', goes: [CHEW('bread'), SQUEEZE('it')], views: ['gutBread'] }] },
+        { note: 'Soup, goodness and water; 3 glow', mix: [{ k: 'tap', goes: [CHURN('It'), GOOD, WATER], views: ['gutBread'] }] },
+        { note: 'Before and after: which part did this?', mix: [{ k: 'choose', bank: 'didIt' }] },
+      ],
+      // another day: an apple
+      another: [{ k: 'tap', goes: [CHEW('apple'), SQUEEZE('the apple'), CHURN('The apple'), GOOD, WATER], views: ['gutApple'] }, { k: 'choose', bank: 'didApple' }] },
+    { id: 'gameGap', name: 'Game: Fill the gap', short: 'Fill the gap', band: 'y4', skill: 'What each part does', noJump: true, sidetrackable: true, gateNeed: 6, after: ['bones/feel'],
       line: 'A piece of the sentence is missing. Find the part that fits.',
       steps: [
         { note: 'Silly things that can\u2019t fit', mix: [{ k: 'gap', bank: 'parts', level: 'silly' }] },
@@ -64,12 +71,6 @@
       steps: [
         { note: '3 parts', mix: [{ k: 'order', path: TUBE, n: 3, views: IN }] },
         { note: '5 parts', mix: [{ k: 'order', path: TUBE, n: 5, views: IN }] },
-      ] },
-    { id: 'check', name: 'What\u2019s missing? Which is wrong?', short: 'Missing or wrong', band: 'y4', skill: 'Spotting the wrong one', fluent: true,
-      line: 'One name is missing, or one is wrong. Can you find it?',
-      steps: [
-        { note: 'The wrong label', mix: [{ k: 'wrong', pool: ORGANS, n: 4, views: IN }] },
-        { note: 'A missing label too', mix: [{ k: 'missing', pool: ORGANS, n: 5, views: IN }, { k: 'wrong', pool: ORGANS, n: 5, views: IN }] },
       ] },
     { id: 'gameFeed', name: 'Game: Feed the body', short: 'Feed the body', band: 'y4', skill: 'The food\u2019s journey', noJump: true, sidetrackable: true, gateNeed: 6, after: ['teeth/jobs'],
       line: 'Pick the teeth for my food. Then move it all the way through.',
@@ -112,6 +113,7 @@
   // Answers that are not parts of the body.
   const O = (word, pic) => ({ word, pic });
   const OPTS = {
+    byMouth: { word: 'mouth', crop: { view: 'face', box: [217, 92, 66, 66] } }, byStomach: { word: 'stomach', prop: 'stomach' }, byLarge: { word: 'large intestine', prop: 'largeIntestine' }, byTube: { word: 'oesophagus', prop: 'oesophagus' },
     leaves: O('It leaves when I go to the toilet.'), staysIn: O('It stays inside me.'),
     toilet: O('It leaves the body when you go to the toilet.'), 
     carb: O('carbohydrate', '🍞'), protein: O('protein', '🥚'), fat: O('fat', '🧈'),
@@ -132,10 +134,14 @@
     germs: O('It kills germs and helps the protein enzyme work.'), colourFood: O('It makes the food a different colour.'), sweet: O('It makes the food sweeter.'),
     less: O('Much less digested food would get into the blood.'), more: O('More food would get into the blood.'), same: O('Nothing would change.'),
   };
+  const did = (first, last, prop, a, wrong, tip, after) => ({ q: 'First ' + first + ', then ' + last + '. Which part did this?', say: ['First ' + first + ', then ' + last + '.', 'Which part did this?'], prop, a, opts: [a].concat(wrong), tip, after });
+  const CHURNED = ['byStomach', ['byMouth', 'byLarge'], 'Something churned it.', 'My stomach churned it into soup.'], CHEWED = ['byMouth', ['byStomach', 'byTube'], 'Something chewed it.', 'My mouth chewed it.'];
   const BANKS = {
+    didIt: [did('little bits', 'soup', 'bits-then-soup', ...CHURNED), did('one big bite', 'little bits', 'bite-then-bits', ...CHEWED)],
+    didApple: [did('bits of apple', 'soup', 'apple-then-soup', ...CHURNED), did('a big apple', 'little bits', 'apple-then-bits', ...CHEWED)],
     inout: [
       { q: 'Where does my food go in?', crop: IN_PIC, a: 'mouth', opts: ['mouth', 'stomach'], tip: 'I chew it there first.', after: 'My food goes in at my mouth.' },
-      { q: 'I swallow my food. Where does it go?', crop: IN_PIC, a: 'stomach', opts: ['stomach', 'mouth'], tip: 'It goes down, inside my tummy.', after: 'My food goes down to my stomach.' },
+      { q: 'I swallow my food. Where does it go?', crop: IN_PIC, a: 'byStomach', opts: ['byStomach', 'byMouth'], tip: 'It goes down, inside my tummy.', after: 'My food goes down to my stomach.' },
       { q: 'What happens to the food I don\u2019t use?', crop: IN_PIC, a: 'leaves', opts: ['leaves', 'staysIn'], tip: 'Think: why do I go to the toilet?', after: 'It leaves when I go to the toilet.' },
     ],
     bigSmall: [

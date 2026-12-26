@@ -15,8 +15,8 @@ const url = process.env.BODY_URL || 'http://127.0.0.1:8765/science/human-body.ht
     });
     await page.goto(url);
     const chapters = await page.evaluate(() => Object.keys(BodyChapters));
-    assert.equal(chapters.length, 11);
-    for (const [width, height] of [[1366, 650], [390, 844]]) {
+    assert.equal(chapters.length, 12);
+    for (const [width, height] of [[1366, 650], [768, 1024]]) {
       await page.setViewportSize({ width, height });
       let count = 0, stages = 0;
       for (const ch of chapters) {

@@ -7,8 +7,8 @@
    Ollie talks about himself, in lines of a few words, and never asks or tells the child anything while he has the hand. */
 (function () {
   'use strict';
-  const TAP = ['tap', 'jobTap', 'side', 'sense', 'scene', 'press', 'touch'], CARD = ['name', 'job', 'choose', 'missing', 'next', 'cause'];
-  const wayOf = (kind) => TAP.indexOf(kind) >= 0 ? 'tap' : CARD.indexOf(kind) >= 0 ? 'card' : kind;
+  const TAP = ['tap', 'jobTap', 'side', 'press', 'touch'], CARD = ['name', 'job', 'choose', 'missing', 'next', 'cause', 'plate'];
+  const wayOf = (kind) => TAP.indexOf(kind) >= 0 ? 'tap' : CARD.indexOf(kind) >= 0 ? 'card' : kind === 'years' ? 'pull' : kind;
   // [what he is going to do, what he says as he does it]
   const DOING = {
     tap: ['I look for the part.', 'I tap it.'],
@@ -25,6 +25,9 @@
     mixed: ['Some bones are in the wrong place.', 'I put them back.'],
     who: ['I listen to the clues.', 'I pick this one.'],
     brain: ['I tap the brain first.', 'Now I tap the part that moves.'],
+    mend: ['I put each piece at its joint.'],
+    years: ['I pull the years along.'],
+    plate: ['I fill all three jars.'],
     feed: ['I pick the teeth.', 'Now I move the food along.'],
   };
   const doing = (kind) => DOING[kind] || DOING[wayOf(kind)] || ['I do this one.'];
@@ -32,10 +35,12 @@
   function beads(it) {
     if (it.labels && (it.kind === 'label' || it.kind === 'place')) return it.labels.length;
     if (it.kind === 'order') return it.seq.length;
-    if (it.kind === 'sort' || it.kind === 'mixed') return it.pieces.length;
+    if (it.kind === 'sort' || it.kind === 'mixed' || it.kind === 'mend') return it.pieces.length;
+    if (it.kind === 'years') return 1;
     if (it.kind === 'follow') return it.path.length - 1;
     if (it.kind === 'gap') return it.answers.length;
     if (it.kind === 'feed') return 5;
+    if (it.kind === 'plate') return 3;
     return 2;
   }
   // The same puzzle again, as it was before it was put on the screen: Ollie's example is also the child's first go.

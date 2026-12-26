@@ -13,32 +13,43 @@
      ====================================================================== */
   add('growing', {
     stages: { beats: [
-      { say: 'This is my whole life.' },
-      { person: 'baby', at: 0.07, row: true, say: 'First I am a baby.' },
-      { person: 'toddler', at: 0.21, row: true, say: 'Then a toddler. I learn to walk.' },
-      { person: 'child', at: 0.36, row: true, say: 'Then a child.' },
-      { person: 'teenager', at: 0.53, row: true, say: 'Then a teenager.' },
-      { person: 'adult', at: 0.71, row: true, say: 'Then an adult.' },
-      { person: 'olderAdult', at: 0.9, row: true, say: 'And then an older adult.' },
-      { touch: 'teenager', ask: 'Tap the teenager.', then: 'Yes! The teenager.' },
+      { enter: 'lifeSixEmpty', say: 'This is my whole life.' },
+      { does: 'come-baby', say: 'First I am a baby.' },
+      { does: 'come-toddler', say: 'Then a toddler. I learn to walk.' },
+      { does: 'come-child', say: 'Then a child.' },
+      { does: 'come-teenager', say: 'Then a teenager.' },
+      { does: 'come-adult', say: 'Then an adult.' },
+      { does: 'come-olderAdult', say: 'And then an older adult.' },
+      { tap: 'teenager', ask: 'Tap the teenager.', then: 'Yes! The teenager.' }, { clear: true },
     ], end: 'Now you find more.', first: 'teenager' },
 
+    // (the pictures for the next two are ages.js; the heights are real)
+    fast: { beats: [
+      { enter: 'doorMarks', say: 'Every birthday, I stand by the door.' }, { say: 'We make a mark.' },
+      { pull: 'toOne', tag: 'pull', rest: false, ask: 'Pull the years to my first birthday.', then: 'One year old. Look how much!' },
+      { pull: 'toTen', tag: 'pull', rest: false, ask: 'Pull the years on, to 10.', then: 'Now I grow a little each year.' },
+      { pull: 'toTeen', tag: 'pull', rest: false, ask: 'Pull the years on, to 18.', then: 'As a teenager I grow quickly again.' },
+      { pull: 'toEnd', tag: 'pull', rest: false, ask: 'Pull the years on, to 30.', then: 'I have stopped growing.' },
+      { say: 'Everybody grows at their own speed.' },
+    ], end: 'Now you look at the marks.' },
+
     changes: { beats: [
-      { life: LIFE, start: 'baby', say: 'This line is my whole life.' },
-      { slideTo: 'child', say: 'I grow, and grow.' },
-      { prop: 'bone-child', at: [0.77, 0.32], h: 150, say: 'This is a child\u2019s bone.' },
-      { prop: 'bone-adult', at: [0.9, 0.32], h: 300, say: 'My bones get longer.' },
-      { clear: 'all' },
-      { prop: 'teeth-child', at: [0.82, 0.3], h: 200, say: 'My baby teeth fall out.' },
-      { swap: 'teeth-child', with: 'teeth-adult', say: 'Adult teeth grow in their place.' },
-      { clear: 'all' },
-      { slideTo: 'adult', say: 'Now I am an adult.' },
-      { slideTo: 'olderAdult', ask: 'Slide me to the older adult.', then: 'Now I am old.' },
-      { prop: 'hand-young', at: [0.77, 0.3], h: 250 },
-      { swap: 'hand-young', with: 'hand-old', say: 'My skin gets wrinkles.' },
-      { prop: 'muscle-strong', at: [0.89, 0.62], h: 120 },
-      { swap: 'muscle-strong', with: 'muscle-weak', say: 'My muscles and bones often get weaker.' },
-    ], end: 'Now you slide me.' },
+      { enter: 'lifeLens', say: 'Let\u2019s look closely.' },
+      { does: 'teeth', say: 'Look at my teeth. I am a child.' },
+      { pull: 'years', a: 2, z: 3, tag: 'pull', rest: false, ask: 'Pull the years on.', then: 'My adult teeth grow.' },
+      { say: 'My body slowly changes into an adult\u2019s body.' },
+      { does: 'to2' }, { does: 'arm', say: 'Look inside my arm. Here is a bone.' },
+      { pull: 'years', a: 2, z: 4, tag: 'pull', rest: false, ask: 'Pull the years on. Look at the bone.', then: 'My bones get longer.' },
+      { pull: 'years', a: 4, z: 5, tag: 'pull', rest: false, ask: 'Pull me on to old age.', then: 'Older muscles often get weaker.' },
+      { does: 'to2' }, { does: 'hands', say: 'Now look at my hand.' },
+      { pull: 'years', a: 2, z: 5, tag: 'pull', rest: false, ask: 'Pull the years, and look at my skin.', then: 'My skin gets wrinkles.' },
+    ], end: 'Now you tell me what changes.', before: { 1: { beats: [
+      { enter: 'lifeLens' }, { does: 'eye', say: 'Now look at my eye.' },
+      { pull: 'years', a: 2, z: 5, tag: 'pull', rest: false, ask: 'Pull the years, and look at the colour.', then: 'My eyes are the same colour. I am still me.' },
+    ], end: 'Now you tell me.' }, 2: { beats: [
+      { enter: 'lifeLens' }, { does: 'arm' }, { does: 'to5', say: 'Older muscles often get weaker.' },
+      { say: 'Walking and moving help them stay stronger.' },
+    ], end: 'Now you tell me.' } } },
   });
 
   /* ======================================================================
@@ -48,7 +59,7 @@
     myheart: { beats: [
       { enter: 'front' },
       { pose: 'chest', say: 'Put your hand on your chest.' },
-      { move: 'Can you feel a beat?', hold: 2200 },
+      { move: 'Can you feel a beat?' },
       { pose: 'rest' },
       { close: 'openChest', from: 'chest', say: 'Look inside my chest.' },
       { label: 'lungs', place: 'left', say: 'These are my lungs.' },
@@ -72,20 +83,31 @@
       { tap: 'arteries', ask: 'Tap an artery. It goes away from my heart.', then: 'Yes! An artery.' },
     ], end: 'Now you find more.', first: 'arteries' },
 
+    // (the pictures for this one and for platetotoe are blood.js)
     carries: { beats: [
-      { enter: 'bloodFig' },
-      { say: 'My blood carries things to every part of me.' },
-      { glow: 'smallIntestine', say: 'This is my small intestine.' },
-      { prop: 'food-bit', out: 'smallIntestine', at: [0.7, 0.55], h: 130, say: 'Here my blood picks up tiny bits of food.' },
-      { prop: 'water-drop', out: 'smallIntestine', at: [0.81, 0.55], h: 140, say: 'And water.' },
-      { glow: 'lungs', say: 'These are my lungs.' },
-      { prop: 'oxygen', out: 'lungs', at: [0.75, 0.32], h: 130, say: 'Here my blood picks up oxygen, from the air.' },
-      { send: 'oxygen', to: 'head', h: 60, say: 'It takes them to my head.' },
-      { send: 'food-bit', to: 'wrist', h: 60 },
-      { send: 'water-drop', to: [0.52, 0.86], h: 60, say: 'And to my hands and my feet.' },
-      { clear: 'all' },
-      { tap: 'lungs', ask: 'Tap where my blood picks up oxygen.', then: 'Yes! In my lungs.' },
+      { enter: 'bloodRide', say: 'My blood is always moving.' }, { say: 'It carries what my body needs.' },
+      { pull: 'pump', tag: 'press', rest: false, ask: 'Press my heart.', then: 'My heart pushes it.' },
+      { pull: 'toLungs', tag: 'push', rest: false, ask: 'Push the blood to my lungs.', then: 'Oxygen gets in here, from the air.' },
+      { pull: 'toGut', tag: 'push', rest: false, ask: 'Push it to my small intestine.', then: 'Tiny bits of food and water get in here.' },
+      { say: 'Only very small things go into my blood.' },
+      { pull: 'toFoot', tag: 'push', rest: false, ask: 'Push the blood to my foot.', then: 'My toes use them.' },
+      { enter: 'bloodMap' },
+      { tap: 'lungs', ask: 'Tap where oxygen gets in.', then: 'Yes! In my lungs.' }, { clear: true },
     ], end: 'Now you find more.', first: 'lungs' },
+
+    platetotoe: { beats: [
+      { enter: 'plateTrip', say: 'How does my lunch reach my toe?' }, { say: 'Let\u2019s follow one bite.' },
+      { pull: 'lead', tag: 'pull', rest: false, ask: 'Lead the bite down to my small intestine.', then: 'Chewed. Squeezed. Churned.' },
+      { pull: 'dotsIn', tag: 'push', rest: false, ask: 'Push the tiny bits through the wall.', then: 'Now it is in my blood.' },
+      { pull: 'pump', tag: 'press', rest: false, ask: 'Press my heart.', then: 'Down to my toe.' },
+      { pull: 'toe', tag: 'lift', rest: false, ask: 'Lift my toe.', then: 'My lunch moves my toe!' },
+      { enter: 'soupMap', say: 'After my stomach, food goes to my small intestine.' },
+    ], end: 'Now you tell me what comes next.', first: 'smallIntestine', before: { 1: { beats: [
+      { enter: 'plateMap', say: 'Water goes down the same way as food.' }, { does: 'foodIn', say: 'It gets into my blood at my intestines.' },
+    ], end: 'Now you tell me.' }, 2: { beats: [
+      { enter: 'plateMap', say: 'My muscles use the goodness last.' },
+      { prop: 'toilet', off: [0, 0], at: [0.76, 0.5], tallAt: [0.76, 0.5], h: 300, say: 'Food I can\u2019t use goes out, at the toilet.' }, { clear: 'all' },
+    ], end: 'Now you tell me.' } } },
 
     journey: { beats: [
       { enter: 'bloodFig' },
@@ -104,7 +126,7 @@
       { label: 'neck', say: 'And in my neck. It is called my pulse.' },
       { clear: true },
       { pose: 'pulse', say: 'Two fingers on my wrist. Like this.' },
-      { move: 'Find your own pulse!', hold: 4200 },
+      { move: 'Find your own pulse!' },
       { pose: 'rest' },
       { aside: true },
       { prop: 'resting', at: [0.55, 0.45], tallAt: [0.29, 0.62], h: 420 },
@@ -122,7 +144,7 @@
   add('breathing', {
     airway: { beats: [
       { enter: 'front' },
-      { move: 'Breathe in, slowly.', hold: 2600 },
+      { move: 'Breathe in, slowly.' },
       { close: 'openChest', from: 'chest', say: 'Where does the air go?' },
       { label: 'nose', say: 'In through my nose.' },
       { label: 'windpipe', place: 'left', say: 'Down this tube. It is my windpipe.' },
@@ -130,7 +152,11 @@
       { clear: true },
       { breathe: 'lungs', say: 'My lungs fill with air.' },
       { journey: ['nose', 'windpipe', 'lungs'], prop: 'oxygen', size: 0.45, tap: true, ask: 'Tap where the air goes next.' },
-    ], end: 'Now you move the air.' },
+    ], end: 'Now you move the air.', before: { 2: { beats: [
+      { enter: 'openChest', say: 'Air is in my lungs.' },
+      { close: 'lungWindow', from: 'lungs', say: 'Here is my blood, next to my lungs.' },
+      { does: 'oxHop', say: 'Oxygen goes from my lungs into my blood.' },
+    ], end: 'Now you tell me.' } } },
   });
 
   /* ======================================================================

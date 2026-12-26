@@ -23,6 +23,7 @@
     P('eye', 'eye', 'an', ['face', 'seeing'], 'Look at the top half of the face.', 'eyfs', { whereBy: { seeing: 'Look at the face on the right.', seeingDark: 'Look at the face on the right.' } }),
     P('nose', 'nose', 'the', ['face', 'chest', 'chestIn', 'openChest'], 'Look at the middle of the face.', 'eyfs'),
     P('ear', 'ear', 'an', ['face', 'front', 'back'], 'Look at the sides of the head.', 'eyfs'),
+    P('hair', 'hair', 'the', ['kidFace', 'babeFace', 'elderFace'], 'Look on top of the head.', 'eyfs'),
     // Year 1 (the National Curriculum's own list: neck, elbows, knees, teeth…)
     P('neck', 'neck', 'the', ['front', 'back', 'face', 'bloodFig'], 'Look between the head and the shoulders.', 'y1'),
     P('shoulder', 'shoulder', 'a', ['front', 'back', 'skeleton'], 'Look at the top of an arm.', 'y1'),
@@ -200,11 +201,11 @@
     P('organism', 'organism', 'an', ['levels'], 'Look at the box with a whole person in it.', 'y7'),
     // growing up (Year 2: "animals, including humans, have offspring which grow into adults"; Year 5: "the changes as
     // humans develop to old age"). Life stages only: puberty is left out (Kas, 21 Dec 2026).
-    P('baby', 'baby', 'the', ['lifeStages', 'lifeMixed', 'lifeThree'], 'Look at the smallest person, sitting on the floor.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
-    P('toddler', 'toddler', 'the', ['lifeStages', 'lifeMixed'], 'Look at the very small person who can stand up.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
-    P('child', 'child', 'the', ['lifeStages', 'lifeMixed', 'lifeThree'], 'Look for bigger than the toddler, but smaller than the adults.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('baby', 'baby', 'the', ['lifeStages', 'lifeMixed', 'lifeFour'], 'Look at the smallest person, sitting on the floor.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('toddler', 'toddler', 'the', ['lifeStages', 'lifeMixed', 'lifeFour'], 'Look at the very small person who can stand up.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('child', 'child', 'the', ['lifeStages', 'lifeMixed', 'lifeFour'], 'Look for bigger than the toddler, but smaller than the adults.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
     P('teenager', 'teenager', 'the', ['lifeStages', 'lifeMixed'], 'Look at the thin person, nearly as tall as an adult.', 'y5', { nameAsk: 'Which stage of life is this person at?' }),
-    P('adult', 'adult', 'the', ['lifeStages', 'lifeMixed', 'lifeThree'], 'Look at the tallest person.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
+    P('adult', 'adult', 'the', ['lifeStages', 'lifeMixed', 'lifeFour'], 'Look at the tallest person.', 'y2', { nameAsk: 'Which stage of life is this person at?' }),
     P('olderAdult', 'older adult', 'the', ['lifeStages', 'lifeMixed'], 'Look at the person with a walking stick.', 'y5', { nameAsk: 'Which stage of life is this person at?' }),
   ];
   const BY = {}; PARTS.forEach(p => { BY[p.id] = p; });
@@ -219,7 +220,9 @@
   // The word for a card: "incisors" for kinds of teeth, the part's name for everything else.
   // Things in the pictures and on the cards that are not parts of the body (flow-art.js).
   const THINGS = { 'blood-drop': 'blood', 'water-drop': 'water', oxygen: 'oxygen', 'food-bit': 'tiny bits of food', running: 'running', resting: 'resting', asleep: 'sleeping',
-    'bones-longer': 'longer bones', 'teeth-adult': 'adult teeth', 'hand-old': 'wrinkled skin', 'muscle-weak': 'weaker muscles', 'lamp-on': 'bright light', 'lamp-off': 'dim light' };
+    'bones-longer': 'longer bones', 'teeth-adult': 'adult teeth', 'hand-old': 'wrinkled skin', 'muscle-weak': 'weaker muscles', 'lamp-on': 'bright light', 'lamp-off': 'dim light',
+    'glass-water': 'water', 'need-food': 'food', 'fish-food': 'fish', 'child-reading': 'reading', 'desk-lamp': 'lamp', 'the-sun': 'Sun',
+    'bread-bite': 'a whole bite of bread', 'bread-bits': 'a chewed lump', 'tiny-food': 'tiny bits of food', pea: 'a whole pea' };
   const word = id => (BY[id] && (BY[id].plural || BY[id].name)) || THINGS[id] || id;
   // "Which part churns the food…?" / "Which teeth tear food?"
   const jobQuestion = id => { const p = BY[id]; return 'Which ' + (p.teeth ? 'teeth' : (p.noun || 'part') + (p.many ? 's' : '')) + ' ' + p.job + '?'; };
@@ -228,29 +231,12 @@
   const jobWord = id => BY[id].jobCard || BY[id].job;
   const jobAsk = id => { const p = BY[id]; if (p.jobCard) return 'What is the job of ' + (p.many ? 'these ' + (p.noun || 'part') + 's' : 'this ' + (p.noun || 'part')) + '?'; return p.teeth ? 'What do these teeth do?' : p.many ? 'What do these ' + (p.noun || 'part') + 's do?' : 'What does this ' + (p.noun || 'part') + ' do?'; };
 
-  /* The senses (Year 1): the part for each, and the question. Plain words only. */
-  // Four of them are tapped on the face. We feel with the skin, all over the body, so that one is asked as "which
-  // part felt it?", with three small pictures to choose from.
-  const SENSES = [
-    { id: 'see', part: 'eye', ask: 'Tap the part I see with.' },
-    { id: 'hear', part: 'ear', ask: 'Tap the part I hear with.' },
-    { id: 'smell', part: 'nose', ask: 'Tap the part I smell with.' },
-    { id: 'taste', part: 'mouth', ask: 'Tap the part I taste with.' },
-    { id: 'touch', part: 'hand', ask: 'I pick up a feather. Which part feels it?', prop: 'feather' },
-  ];
-  // Things that happen, for "Which sense?" (Year 2): each needs one sense only. For touch the hand is what touches.
-  const SCENES = [
-    { text: 'The music is loud.', sense: 'hear' }, { text: 'The dog is barking.', sense: 'hear' }, { text: 'The bell rings.', sense: 'hear' },
-    { text: 'The bread smells nice.', sense: 'smell' }, { text: 'The soap smells of flowers.', sense: 'smell' },
-    { text: 'The rainbow has lots of colours.', sense: 'see' }, { text: 'The red car is far away.', sense: 'see' },
-    { text: 'The apple is sweet.', sense: 'taste' }, { text: 'The chips are salty.', sense: 'taste' },
-    { text: 'I hold some ice. It is cold.', sense: 'touch' }, { text: 'I stroke a cat. Its fur is soft.', sense: 'touch' },
-  ];
   // Close-up crops of the face and hand for the senses cards (viewBox in body-art.js coordinates).
   const CROPS = {
     eye: { view: 'face', box: [214, 66, 72, 40] }, ear: { view: 'face', box: [278, 62, 46, 56] },
     nose: { view: 'face', box: [228, 86, 44, 34] }, mouth: { view: 'face', box: [226, 110, 48, 28] },
     hand: { view: 'palm', box: [40, 30, 340, 440] },
+    wrist: { view: 'hand', box: [110, 356, 200, 112] }, nail: { view: 'hand', box: [180, 38, 84, 84] }, palm: { view: 'palm', box: [122, 218, 176, 176] },
     // people of every age, all to the same scale
     baby: { view: 'lifeStages', box: [10, 80, 100, 226] }, toddler: { view: 'lifeStages', box: [110, 80, 100, 226] },
     child: { view: 'lifeStages', box: [220, 80, 100, 226] }, teenager: { view: 'lifeStages', box: [340, 80, 100, 226] },
@@ -262,5 +248,5 @@
 
   // the hint for a part in one picture ('whereBy' when the part sits somewhere else in that picture)
   const whereIn = (id, view) => { const p = BY[id]; return (p.whereBy && p.whereBy[view]) || p.where; };
-  window.BodyAtlas = { PARTS, BY, phrase, plural, word, jobQuestion, jobAsk, jobWord, whereIn, SENSES, SCENES, CROPS, isMine, part: id => BY[id] };
+  window.BodyAtlas = { PARTS, BY, phrase, plural, word, jobQuestion, jobAsk, jobWord, whereIn, CROPS, isMine, part: id => BY[id] };
 })();

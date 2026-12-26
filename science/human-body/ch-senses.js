@@ -23,12 +23,14 @@
   const EAR_IN = ['outerEar', 'earCanal', 'eardrum', 'earBones', 'cochlea', 'hearingNerve'];
   const light = (n) => ({ k: 'follow', path: ['lamp', 'ball', 'eye'], thing: 'light', n, views: SEE, ask: 'Where does the light go next? Tap each part.', hint: 'Follow the straight line.' });
 
+  const CLEAN = { id: 'eyelid', with: ['pupil', 'iris'], ask: 'What keeps my eye clean?', clue: 'It opens and shuts.', then: 'My eyelid keeps my eye clean and wet.', do: 'blink' };
+
   const STAGES = [
     { id: 'myeye', name: 'My eye', short: 'The eye', band: 'y3', skill: 'The eye',
-      line: 'The black circle is my pupil. The coloured ring is my iris. Round it is the white of my eye. My eyelid closes over it.',
+      line: 'The black circle is my pupil. The coloured ring is my iris. Round it is the white of my eye. My eyelid closes over it, and keeps it clean and wet.',
       steps: [
         { note: '2 parts glow', mix: [{ k: 'tap', pool: OUT, n: 2, views: EYE }] },
-        { note: '4 parts glow', mix: [{ k: 'tap', pool: OUT, n: 4, views: EYE }] },
+        { note: '4 parts glow', mix: [{ k: 'tap', pool: OUT, n: 4, views: EYE }, { k: 'tap', goes: [CLEAN], views: ['eyeBlink'] }] },
         { note: '4 labels', mix: [{ k: 'label', pool: OUT, n: 4, views: EYE }, { k: 'tap', pool: OUT, n: 0, views: EYE }] },
       ] },
     { id: 'eyebrain', name: 'My eye and my brain', short: 'Eye and brain', band: 'y3', skill: 'The eye and the brain',
@@ -43,6 +45,14 @@
         { note: '2 parts to choose from', mix: [{ k: 'brain', n: 2 }] },
         { note: '4 parts to choose from', mix: [{ k: 'brain', n: 4 }] },
       ] },
+    { id: 'light', name: 'No light, no seeing', short: 'Light', band: 'y3', skill: 'Light and seeing',
+      line: 'I need light to see. Dark means there is no light. A lamp, a torch, a candle and the Sun give light.',
+      steps: [
+        { note: 'Why can’t I see? What helps?', mix: [{ k: 'choose', bank: 'dark' }] },
+        { note: 'What gives light', mix: [{ k: 'choose', bank: 'gives' }] },
+        { note: 'Sort 5: gives light, or needs light', mix: [{ k: 'sort', bank: 'light', n: 5 }] },
+      ],
+      another: [{ k: 'choose', bank: 'den' }] },
     { id: 'hear', name: 'How I hear', short: 'Hearing', band: 'y4', skill: 'How we hear',
       line: 'A sound is a shake called a vibration. It goes in at my outer ear. It goes down my ear canal to my eardrum.',
       steps: [
@@ -50,7 +60,7 @@
         { note: 'Move the sound', mix: [{ k: 'follow', path: ['drum'].concat(EAR3), thing: 'sound', n: 2, views: ['earSound'] }, { k: 'tap', pool: EAR3, n: 3, views: ['earSound'] }] },
         { note: '3 labels', mix: [{ k: 'label', pool: EAR3, n: 3, views: ['earSection'] }, { k: 'follow', path: ['drum'].concat(EAR3), thing: 'sound', n: 0, views: ['earSound'] }] },
       ] },
-    { id: 'gameWho', name: 'Game: Who am I?', short: 'Who am I?', band: 'y4', skill: 'Bones, muscles, teeth and food', noJump: true, sidetrackable: true, gateNeed: 6, after: ['food/label', 'teeth/jobs'],
+    { id: 'gameWho', name: 'Game: Who am I?', short: 'Who am I?', band: 'y4', skill: 'Bones, muscles, teeth and food', noJump: true, sidetrackable: true, gateNeed: 6, after: ['food/place', 'teeth/jobs'],
       line: 'I am hiding! Listen to my clues, then pick who I am.',
       steps: [
         { note: '3 to choose from', mix: [{ k: 'who', bank: 'y34', n: 3 }] },
@@ -118,7 +128,15 @@
     range: O('20 to 20,000 hertz'), tooLow: O('1 to 10 hertz'), tooHigh: O('1 million to 2 million hertz'),
     stillSound: O('Yes. Something is still vibrating.'), notSound: O('No. It is not a sound any more.'),
   };
+  const ask = (q, a, wrong, tip, after, o) => Object.assign({ q, a, opts: [a].concat(wrong), tip, after }, q.split(/(?<=[.?!]) /).length > 1 ? { say: q.split(/(?<=[.?!]) /) } : {}, o);
+  const card = (word, prop) => ({ word, prop });
+  Object.assign(OPTS, { notLit: card('there is no light', 'lamp-off'), ballGone: card('the ball has gone', 'nothing'), torch: card('torch', 'torch'), sock: card('sock', 'sock'), candle: card('candle', 'candle'), aBall: card('ball', 'ball'), book: card('book', 'book'), touched: card('what the light touches', 'den-spot'), allThings: card('everything', 'den-all') });
+  const SORTS = { light: { ask: 'Does it give light? Drag each one.', groups: [
+    { id: 'gives', word: 'gives light', of: ['desk-lamp', 'torch', 'the-sun'], tip: 'Would it shine in a dark room?' }, { id: 'needs', word: 'needs light', of: ['ball', 'shoe'], tip: 'Would it shine in a dark room?' }] } };
   const BANKS = {
+    dark: [ask('Why can’t I see the ball?', 'notLit', ['ballGone'], 'Turn the lamp up and look.', 'There was no light. The ball was there all the time.', { view: 'lightDark', do: 'lampOn' }), ask('It is dark. What will help me see?', 'torch', ['sock'], 'I need something that gives light.', 'A torch gives light. Now I can see.', { view: 'lightDark', do: 'toBall' })],
+    gives: [ask('Which one gives light?', 'candle', ['aBall', 'book'], 'It shines by itself.', 'A candle gives light.', { view: 'lightRoom' }), ask('Where is the light on?', 'room-bright', ['room-dark'], 'Where can I see everything?', 'The light is on. I can see everything.', { look: 'find', names: { 'room-bright': 'this room', 'room-dark': 'this room' } })],
+    den: [ask('I am under a blanket with a torch. What can I see?', 'touched', ['allThings'], 'Look where the torch points.', 'I see only what the light touches.', { view: 'blanketDen', do: 'moves' })],
     see: [
       { q: 'The room is dark. There is no light at all. Can I see the ball?', view: 'seeingDark', a: 'noLight', opts: ['noLight', 'seeDark'], tip: 'What do I need, to see?', after: 'I need light to see.' },
       { q: 'How does light travel?', view: 'seeing', a: 'straight', opts: ['straight', 'curly'], tip: 'Look at the light in the picture.', after: 'Light travels in straight lines.' },
@@ -179,7 +197,7 @@
 
   window.BodyChapters = window.BodyChapters || {};
   window.BodyChapters.senses = {
-    id: 'senses', title: 'Seeing and hearing', short: 'Senses', emoji: '\uD83D\uDC41\uFE0F', STAGES, BANKS, OPTS, CLUES, CAUSE,
+    id: 'senses', title: 'Seeing and hearing', short: 'Senses', emoji: '\uD83D\uDC41\uFE0F', STAGES, BANKS, OPTS, SORTS, CLUES, CAUSE,
     words: { item: 'question', items: 'questions', expert: 'Eye and ear expert', expertLine: 'You know the parts of the eye and the ear, and how light and sound get to them.' },
   };
 })();

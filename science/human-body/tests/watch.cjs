@@ -4,7 +4,8 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const url = process.env.BODY_URL || 'http://127.0.0.1:8765/science/human-body.html';
-const sizes = process.env.SIZE ? [process.env.SIZE] : ['1366x650', '1180x820', '820x1180', '390x844'];
+const known = require('./known.js');
+const sizes = process.env.SIZE ? [process.env.SIZE] : ['1366x650', '1180x820', '820x1180'];
 
 async function run(browser, size) {
   const [width, height] = size.split('x').map(Number);
@@ -12,6 +13,7 @@ async function run(browser, size) {
   page.setDefaultTimeout(45000);
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.stack));
+  await known.open(page);
   const until = (fn, arg) => page.waitForFunction(fn, arg, { timeout: 45000, polling: 60 });
   // begin: a stage and step of a chapter, with only these ways of answering met
   const begin = async (ch, stage, step, ways) => {
