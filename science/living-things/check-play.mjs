@@ -1,5 +1,6 @@
 // Plays lessons with a real mouse, the way a child does, and says in words what is wrong.
 //   node science/living-things/check-play.mjs leaf-flower apple-branch        all questions and Ollie's turn
+//   --with-goes adds the practice sheet during a mouse run.
 //   options: --questions or --ollie (only that part), --phone (390 x 844)
 //   --goes plays nothing. It makes one sheet with a picture of every practice go as he first sees it.
 // --reminder --no-film with GO=turn waits for help on the first unmarked
@@ -217,7 +218,7 @@ async function ollie(id, step) {
 // Scene lessons use real pointer gestures on the visible pieces, including the
 // unmarked turn. Keep the few new movements together on one contact sheet.
 async function sceneLesson(id,probe,errors) {
-  const shots = [];
+  const shots = [],practice=[];
   const { page, close } = probe;
   page.setDefaultTimeout(12000);
   const wait = ms => page.waitForTimeout(ms);
@@ -251,6 +252,30 @@ async function sceneLesson(id,probe,errors) {
     if (flag("no-film")) return;
     const clip = await page.locator(sel).boundingBox();
     shots.push({label,image:await page.screenshot({clip,type:'jpeg',quality:90})});
+  }
+  // Sample the actual scene clock so rendering a sheet never drives a pose.
+  async function frames(name,seconds,action,waitForHome=false){
+    if(flag('no-film'))return action();
+    await page.evaluate(([duration,home])=>{
+      const {w}=LivingThingsGame.scene,canvas=document.querySelector('.paper-scene canvas');
+      const small=document.createElement('canvas');small.width=648;
+      small.height=Math.round(small.width*canvas.height/canvas.width);
+      const g=small.getContext('2d'),images=window.captured=[];
+      let start;
+      function take(){
+        if(start===undefined&&(!home||w.S.cast.some(a=>a.name===home)))start=w.clock;
+        if(w.clock-start>=duration*images.length/7){
+          g.drawImage(canvas,0,0,small.width,small.height);
+          images.push(small.toDataURL('image/jpeg',.9).split(',')[1]);
+        }
+        if(images.length<8)requestAnimationFrame(take);
+      }
+      take();
+    },[seconds,waitForHome?name:null]);
+    await action();
+    await page.waitForFunction(()=>captured.length===8);
+    const images=await page.evaluate(()=>captured);
+    await sheet(id+'-'+name+'.jpg',images.map((im,i)=>({image:Buffer.from(im,'base64'),label:name+' '+(i+1)})),4);
   }
   async function water() {
     await page.locator('[data-tool="water"]').waitFor();
@@ -374,7 +399,7 @@ async function sceneLesson(id,probe,errors) {
   async function travel(name) {
     const sel=moving(name);
     await page.locator(sel).waitFor();
-    if (['robin','heron','duck'].includes(name)) {
+    if (['robin','heron'].includes(name)) {
       for (let i=0;i<3;i++) { await press(sel); await wait(180); }
     } else await press(sel);
     await page.locator(sel).waitFor({state:'detached'});
@@ -409,17 +434,25 @@ async function sceneLesson(id,probe,errors) {
   async function animalTurn() {
     await speed(.48);
     const bird=moving('robin');
-    await drag(bird,0,54,6);
-    await pose('1   Shoulder lifts',0,'flap',.9,.5); await pose('2   Downstroke',0,'flap',-.45);
-    await speed(2); await press(bird); await wait(340); await press(bird);
+    await frames('robin',1.14,()=>drag(bird,0,54,6));
+    await still('1   First flap',scene);
+    await speed(1); await press(bird); await wait(400);await still('2   In flight',scene); await press(bird);
     await page.locator(moving('frog')).waitFor(); await wait(480);
-    await speed(.65); await press(moving('frog')); await pose('3   Folding',1,'fold',.91,.5);
-    await pose('4   Pushing off',1,'stretch',.96); await speed(1);
+    await speed(.65);
+    await frames('frog',1.59,async()=>{
+      await press(moving('frog'));await pose('3   Folding',1,'fold',.91,.5);
+      await pose('4   Pushing off',1,'stretch',.96);
+    });await speed(1);
     await page.locator(moving('snail')).waitFor(); await wait(530);
     await phoneView('garden-animals');
     const box=await page.locator(scene).boundingBox();
-    await drag(moving('snail'),box.width*.61,0); await pose('5   Silver trail',2,'slide',19);
-    await press(moving('feeler')); await pose('6   Tucking in',2,'tuck',.94);
+    await frames('glide',3.05,async()=>{
+      await drag(moving('snail'),box.width*.61,0);await pose('5   Silver trail',2,'slide',19);
+    });
+    await page.locator(moving('feeler')).waitFor();
+    await frames('snail',3.65,async()=>{
+      await press(moving('feeler'));await pose('6   Tucking in',2,'tuck',.94);
+    });
     await speed(2.5);
     await page.locator(tag('leg')).waitFor(); await wait(600);
     if (flag('reminder')) { await lateReminder('leg'); await wait(640); await hang(['shell','wing']); }
@@ -445,15 +478,18 @@ async function sceneLesson(id,probe,errors) {
     await shine('ears',114,-92,true);
     await page.locator(item('cat')).waitFor(); await wait(620); await phoneView('bird-close');
     await still('4   Pointed ears',scene);
-    if (flag('reminder')) await lateReminder('cat'); else await press(item('cat'));
-    await pose('5   Walking out',0,'stride',17,2);
+    if (flag('reminder')) await lateReminder('cat');
+    else await frames('cat',3.1,async()=>{
+      await press(item('cat'));await pose('5   Tail lifts',0,'wiggle',.65,1);
+    });
     await shine('beak',141,-56); await wait(380); await still('6   A beak',scene);
-    await page.locator(item('duck')).waitFor(); await wait(500); await press(item('duck'));
-    await pose('7   Stepping in',0,'stride',8,1);
-    await pose('8   Swimming',0,'x',131,2.5);
+    await page.locator(item('duck')).waitFor();await wait(500);
+    await frames('duck',3.1,async()=>{
+      await press(item('duck'));await pose('7   Open beak',0,'bite',.67,1);
+      await wait(600);await still('8   After the beak opens',scene);
+    });
     await page.locator(tag('beak')).waitFor(); await wait(650); await hang(['beak','tail']);
   }
-  const view=n=>'[data-view="'+n+'"]', lifting=n=>'[data-lift="'+n+'"]';
   const homeFor=n=>({crab:'seashore',gull:'seashore',seaweed:'seashore',squirrel:'garden',frog:'pond',duck:'pond',acorn:'wood'})[n]||'garden';
   async function home(n,day=false) {
     const id=day&&n==='squirrel'?'wood':homeFor(n);
@@ -465,32 +501,25 @@ async function sceneLesson(id,probe,errors) {
   }
   async function placesTurn() {
     await speed(1);
-    const box=await page.locator(scene).boundingBox();
-    await still('1   Far hedge and near bank',scene);
-    await drag('.paper-cue',-box.width*.51,0);
-    await page.locator(view('doors')).first().waitFor();
-    await still('2   Across the garden',scene);
-    await press(view('doors')); await wait(640); await still('3   Opening the doors',scene);
-    await page.locator(lifting('seaweed')).waitFor(); await wait(680);
-    await press('[data-coast="1"]'); await wait(790);
-    await still('4   Rolling waves',scene);
-    const start=await centre(lifting('seaweed'));
-    await page.mouse.move(start.x,start.y); await page.mouse.down();
-    await page.mouse.move(start.x,start.y-box.height*.27,{steps:11});
-    await pose('5   Under the seaweed',0,'stride',53);
-    await pose('6   Sideways on eight feet',0,'stride',237);
-    await page.mouse.up(); await wait(280); await speed(2);
-    await page.locator(item('crab')).waitFor(); await wait(530);
-    await phoneView('pond-shore');
-    if (flag('reminder')) { await lateReminder('snail'); await wait(1480); }
-    else await home('snail');
-    await home('crab');
-    await page.locator(tag('seashore')).waitFor(); await wait(380);
-    await still('7   Three word tags',scene);
-    await page.locator(tag('crab')).waitFor(); await wait(620);
+    await still('1   Two places',scene);
+    for(const [i,n] of ['crab','seaweed','snail'].entries()){
+      await page.locator(item(n)).waitFor();await wait(550);
+      await still((2*i+2)+'   '+n,scene);
+      await speed(.65);
+      await frames(n,1.32,async()=>{
+        await put(n,tag(homeFor(n)),true);
+        await page.waitForFunction(n=>LivingThingsGame.scene.w.S.cast.some(a=>a.name===n),n);
+        await wait(930);await still((2*i+3)+'   At home',scene);
+      },true);
+      await speed(1.5);
+    }
+    await page.locator(tag('seashore')).waitFor();await wait(580);await tablet('labels');
     await hang(['crab','seaweed','seashore']);
-    await page.locator(item('bird')).waitFor(); await wait(580);
-    await speed(.7); await press(item('bird')); await pose('8   Birds in both',1,'flap',.83,3);
+    await page.locator(item('bird')).waitFor();await wait(580);
+    await speed(.8);
+    await frames('birds',2.3,async()=>{
+      await press(item('bird'));await pose('8   Birds in both',5,'flap',.58,1);
+    });
   }
   async function tablet(label) {
     if(flag('no-film'))return;
@@ -709,10 +738,7 @@ async function sceneLesson(id,probe,errors) {
       await page.waitForFunction(condition);
       await still(label,scene);await speed(1);
     }
-    await frame('1   Running to hide',()=>{
-      const a=LivingThingsGame.scene.w.S.animal;
-      if(a.x>-268&&a.y>80){LivingThingsGame.scene.speed=0;return true;}
-    });
+    await still('1   Behind the tree',scene);
     await page.locator(tag('trunk')).waitFor();
     await tablet('turn');
     await press(tag('leaf'));await wait(1800);
@@ -723,9 +749,9 @@ async function sceneLesson(id,probe,errors) {
       const {scene}=LivingThingsGame;
       if(scene.w.S.show>.54){scene.speed=0;return true;}
     });
-    await frame('3   Climbing with the tail behind',()=>{
+    await frame('3   Hiding again',()=>{
       const {scene}=LivingThingsGame;
-      if(scene.w.S.animal.run>.45&&scene.w.S.animal.y<46){scene.speed=0;return true;}
+      if(!scene.w.S.show){scene.speed=0;return true;}
     });
     await speed(2.5);
     for(const [n,caption] of [['branch','4   Along the lifted branch'],['leaf','5   An acorn under the leaves'],['root','6   Burying it by the roots']]){
@@ -864,12 +890,17 @@ async function sceneLesson(id,probe,errors) {
       await still(day===1?'1   Drying and curling':'2   Dropping and bending',scene);
       await page.mouse.move(sun.x+width*.77,sun.y,{steps:9}); await page.mouse.up();
     }
-    await page.locator(pull('tab')).waitFor(); await wait(750);
-    const tab = await centre('.paper-cue');
-    await page.mouse.move(tab.x,tab.y); await page.mouse.down();
-    const distance = await page.evaluate(()=>78*LivingThingsGame.scene.w.cam.s);
-    await page.mouse.move(tab.x,tab.y+distance*.47,{steps:7}); await still('3   Pulling the tab',scene);
-    await page.mouse.move(tab.x,tab.y+distance,{steps:8}); await page.mouse.up();
+    await page.waitForFunction(()=>LivingThingsGame.scene.w.S.day===3&&document.querySelector('[data-pull=Sun]'));await wait(650);
+    const third=await centre(pull('Sun'));
+    await page.mouse.move(third.x,third.y);await page.mouse.down();
+    const opening=[];
+    for(let i=0;i<=7;i++){
+      await page.mouse.move(third.x+width*.76*i/7,third.y,{steps:3});
+      if(!flag('no-film'))opening.push({image:await page.locator(scene).screenshot({type:'jpeg'}),label:'Opening '+(i+1)});
+      if(i===4)await still('3   Opening in the Sun',scene);
+    }
+    await sheet('apple-branch-opening.jpg',opening,4);
+    await page.mouse.move(third.x+width*.78,third.y,{steps:10});await page.mouse.up();
     await still('4   New seeds',scene);
     const beak = '[aria-label="bird"]';
     await page.locator(beak).waitFor(); await speed(.68);
@@ -910,10 +941,11 @@ async function sceneLesson(id,probe,errors) {
     await wait(750); await press('.turn-pad');
     if(id==='plant-tree'){
       await speed(1);
-      await page.waitForFunction(()=>LivingThingsGame.scene.w.S.animal?.x<-280);
+      await page.locator(tag('trunk')).waitFor();
     } else {await speed(3);await wait(1550);}
     // Dispatch on the first visible gesture, independently of the stage id.
-    if(id!=='plant-tree')await page.waitForFunction(()=>document.querySelector('[data-look],[data-door],[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch],[data-view]'));
+    if(id!=='plant-tree')await page.waitForFunction(()=>document.querySelector('[data-look],[data-door],[data-brush],[data-walk],[data-pull],[data-item],[data-move],[data-torch]'));
+    if(['new-leaf','leaf-flower','apple-branch','garden-animals','bird-close','pond-shore'].includes(id))await tablet('turn');
     const album = await page.locator(item('seed')).count();
     if(id==='roots-stems'){
       await blossomTurn();
@@ -928,7 +960,7 @@ async function sceneLesson(id,probe,errors) {
     else if(id==="plant-tree")await treeTurn();
     else if (await page.locator('[data-door]').count()) await shopTurn();
     else if (await page.locator('[data-brush]').count()) await flowerTurn();
-    else if (await page.locator('[data-view]').count()) await placesTurn();
+    else if (id==='pond-shore') await placesTurn();
     else if (await page.locator('[data-torch]').count()) await torchTurn();
     else if (await page.locator('[data-move]').count()) await animalTurn();
     else if (await page.locator('[data-walk]').count()) await ladyTurn();
@@ -936,10 +968,27 @@ async function sceneLesson(id,probe,errors) {
     else if (album) {
       await put('seed','.scene-target',true);
       async function snap(n) {
-        await page.locator('.scene-camera:enabled').waitFor();
-        if (n===2) { await speed(1); await still('1   Press the camera','#side'); }
-        await press('.scene-camera:enabled');
-        if (n===2) { await wait(430); await still('2   Into the album','#side'); await speed(3); }
+        if(n===2&&!flag('no-film')){
+          await page.waitForFunction(()=>{
+            if(document.querySelector('.flying-print')){
+              const {scene}=LivingThingsGame;scene.speed=0;window.printStart=scene.w.clock;return true;
+            }
+          });
+          const photos=[];
+          for(let i=0;i<8;i++){
+            if(i){
+              await speed(.7);
+              await page.waitForFunction(i=>{
+                const {scene}=LivingThingsGame;
+                if(scene.w.clock-printStart>=.15*i){scene.speed=0;return true;}
+              },i);
+            }
+            photos.push({label:'Root photo '+(i+1),image:await page.screenshot({type:'jpeg'})});
+            if(!i)await still('1   The root appears',scene);
+            if(i===7)await still('2   Into the album','#side');
+          }
+          await speed(3);await sheet('new-leaf-photo.jpg',photos,4);
+        }
         await page.waitForFunction(n => document.querySelectorAll('#side .photo-slot canvas').length === n,n);
       }
       await snap(1); await water(); await snap(2);
@@ -1007,6 +1056,8 @@ async function sceneLesson(id,probe,errors) {
         return;
       }
       await wait(880);
+      if(flag('with-goes'))practice.push({label:q.id,image:await page.screenshot({type:'jpeg',quality:86})});
+      if(['grow-day-bean','walk-four','round-whole','move-ways','light-three','places-four'].includes(q.id))await tablet('many');
       if (q.water) await water();
       if (q.only && !flag('no-film')) await page.locator(scene).screenshot({path:join(out,q.id+'.jpg')});
       const [right,wrong] = q.choices;
@@ -1276,8 +1327,8 @@ async function sceneLesson(id,probe,errors) {
         }
       } else if (q.kind==='label') {
         await miss(wrong,tag(right)); await hang(q.choices);
-      } else if (q.kind==='lift') {
-        await miss(wrong,null,lifting(wrong)); await press(lifting(right));
+      } else if (q.kind==='findWeed') {
+        await miss(wrong);await press(item(right));
       } else if (q.kind==='seek') {
         const blank=await page.locator(scene).boundingBox();
         await page.mouse.click(blank.x+blank.width*.51,blank.y+blank.height*.17);
@@ -1285,7 +1336,11 @@ async function sceneLesson(id,probe,errors) {
         if (await page.evaluate(()=>sceneRecords.length)) errors.push('Looking in empty space was scored');
         await shine(right,right==='beak'?121:-152,right==='beak'?-87:-34,right==='tail');
       } else if (q.kind==='identify' || q.kind==='shared' || q.kind==='compare' || q.kind==='another') {
-        await miss(wrong); await press(item(right));
+        await miss(wrong);
+        if(['light-rabbit','light-shell-legs'].includes(q.id)){
+          await speed(1);
+          await frames(right,3.14,()=>press(item(right)));
+        }else await press(item(right));
         if (q.day) {
           await wait(920); await press(item('squirrel')); await wait(920); await press(item('tail'));
         }
@@ -1296,13 +1351,23 @@ async function sceneLesson(id,probe,errors) {
         if (q.id==='move-tortoise') {
           await miss(right,tag(wrong)); await put(right,tag(right),true);
         } else {
-          await miss(wrong); await press(item(right));
+          await miss(wrong);
+          if(q.id==='move-feet'){
+            await speed(.7);
+            await frames('tortoise',1,()=>press(item(right)));
+          }else await press(item(right));
         }
-        if (q.reward || q.id==='move-heron') await travel(q.reward?right:'heron');
+        if(q.reward)await travel(right);
+        if(q.id==='move-heron'){
+          await page.locator(moving('heron')).waitFor();await speed(.8);
+          await frames('heron',2.72,()=>travel('heron'));await speed(2.5);
+        }
         if (q.day) {
           await page.locator(tag('rabbit')).waitFor(); await wait(870);
-          await put('leg',tag('rabbit'),true); await wait(900); await put('wing',tag('wing'));
-          await travel('duck'); await travel('rabbit');
+          await put('leg',tag('rabbit'),true); await wait(900);
+          await speed(.8);await put('wing',tag('wing'));
+          await page.locator(tag('wing')+'.filled').waitFor();
+          await frames('duck-and-rabbit',1.95,()=>wait(100));
         }
       } else if (q.kind==='leg') {
         await miss('leg',tag(wrong)); await put('leg',tag(right),true);
@@ -1311,8 +1376,14 @@ async function sceneLesson(id,probe,errors) {
         for (const n of q.single?[right]:q.choices) { await put(n,tag(n),true); await wait(900); }
       } else if (q.kind==='routes') {
         await miss(right,tag('round'));
-        for (const n of q.choices) { await put(n,tag(n===right?'over':'round'),true); await wait(800); }
-        await still('7   First steps',scene); await wait(500); await still('8   Round the pond',scene);
+        for (const n of q.choices) {
+          await put(n,tag(n===right?'over':'round'),true);
+          await page.waitForFunction(n=>LivingThingsGame.scene.w.S.cast.some(a=>a.name===n),n);
+        }
+        await speed(.65);
+        await frames('paths',.92,async()=>{
+          await still('7   On their paths',scene);await wait(450);await still('8   Heron lifts its wing',scene);
+        });
       } else if (q.kind==='spin') {
         const cycle = ['seed','leaves','flower','seeds'];
         await page.locator('.cycle.is-turning').waitFor(); await wait(700);
@@ -1379,8 +1450,10 @@ async function sceneLesson(id,probe,errors) {
   }
   await close();
   if(errors.length)report({text:id+" cover",faults:errors.splice(0)});
+  await sheet(id+'-goes.jpg',practice,4);
   const detail=id==='two-diets'&&flag('questions');
-  await sheet(id+(flag('goes')?'-goes.jpg':detail?'-bites.jpg':'-movement.jpg'),shots,4);
+  const partial=process.env.GO&&shots.length<7;
+  await sheet(id+(flag('goes')?'-goes.jpg':detail?'-bites.jpg':partial?'-selected.jpg':'-movement.jpg'),shots,4);
 }
 
 const report = r => {

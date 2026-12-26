@@ -91,7 +91,6 @@ LivingScene.lessons.reptiles=(()=>{
   }
   async function run(w,a,x,temperature=()=>1){
     const start=a.x;
-    a.face=x<start?-1:1;
     a.distance=Math.abs(x-start)/a.size;
     let p=0;
     const recent=w.S.walker;
@@ -258,7 +257,6 @@ LivingScene.lessons.reptiles=(()=>{
       // Leave the sunny course clear for the run, whichever way the choices shuffle.
       row[2]=row[0]==='sun'?0:107;row[4]=107;
       const a=A.animal(lizard,row[1],row[2]+20,.8);
-      if(i===2)a.face=-1;
       return a;
     });
     const runner=cast[q.order.indexOf('sun')],sun=runner.x;
@@ -272,14 +270,13 @@ LivingScene.lessons.reptiles=(()=>{
     };
     s.overlay=(g,d)=>{
       for(const [i,[name,x,y]] of rows.entries()){
-        const side=cast[i].face===-1?-1:1;
-        if(name==='stone')d('stone',x-42*side,y+6,106);
-        if(name==='leaf')d('leaf',x-33*side,y-24,107,{rot:.88*side});
+        if(name==='stone')d('stone',x-42,y+6,106);
+        if(name==='leaf')d('leaf',x-33,y-24,107,{rot:.88});
       }
     };
     await F.touch(api,q,result,rows,'ring');
     await api.w.tween(.65,k=>{runner.lift=runner.stretch=k;});
-    await run(api.w,runner,runner.x+(runner.face===-1?-173:173));
+    await run(api.w,runner,460);
   }
   async function pointSkin(api,q,result){
     const a=A.animal(lizard,-7,121,2.64);

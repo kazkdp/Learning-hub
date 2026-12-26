@@ -3,7 +3,6 @@ LivingScene.trees=(()=>{
   const X=-65,Y=123,sunX=193;
   const parts=['root','trunk','branch','leaf'];
   function prepare(box){
-    red.prepare(box);
     otherTrees(box);
     function bark(id,name,x,y,w,h,path){
       const c=box.sheet(w,h),g=c.getContext('2d');
@@ -202,13 +201,11 @@ LivingScene.trees=(()=>{
     draw('tuft1',273,139,70,{ay:.95,rot:-s.wind*.97});
     if(s.hintTail){
       const [x,y]=holes[s.at];
-      draw('red-tail',x+27,y-14,46,{ax:.3,ay:.9,rot:.71,sx:s.hintTail*.6,sy:s.hintTail*.8});
+      g.save();g.beginPath();g.rect(x-55,y-100,110,100);g.clip();
+      draw('squirrel',x,y-24*s.hintTail,73,{ay:0});g.restore();
     }
     if(show){
       g.save();
-      if(s.cover){
-        g.beginPath();g.rect(-600,-44+s.cover*112,1200,400);g.clip();
-      }
       if(show<1){
         const [x,y]=holes[s.at];
         g.beginPath();g.rect(x-82,y-128,164,128);g.clip();
@@ -225,7 +222,7 @@ LivingScene.trees=(()=>{
   }
   function scene(w,props={}){
     const animal=red.animal(X,80);
-    return LivingScene.places.scene([],{outside:picture,surfaceBits:true,animal,walker:animal,react:{root:0,trunk:0,branch:0,leaf:0},show:0,wind:0,shake:0,
+    return LivingScene.places.scene([],{outside:picture,surfaceBits:true,animal,react:{root:0,trunk:0,branch:0,leaf:0},show:0,wind:0,shake:0,
       lid:0,hidden:{},fit:{},fold:{root:0,trunk:0,branch:0,leaf:0},sunflower:w.adult(),paintSun:w.plant.paint,...props});
   }
   function start(api,props){return LivingScene.places.start(api,[],scene(api.w,props));}

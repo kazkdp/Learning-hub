@@ -18,8 +18,9 @@ LivingScene.field = function(api) {
   }
   const pictures = {wing:'robin-wing',leg:'frog-thigh',shell:'snail-shell',tail:'cat-tail',beak:'robin-jaw'};
   function tile(name,n,action='drag') {
-    const size = Math.min(158,(tray.clientWidth-(w.width<500?42:78))/n,tray.clientHeight-58);
-    const t = c.thing(name,size,size,'',{action});
+    const fit=()=>Math.min(158,(tray.clientWidth-24-20*(n-1))/n,tray.clientHeight-58);
+    const size=fit();
+    const t = c.thing(name,size,size,'',{action,fitTray:fit});
     const print = add(t.el,'field-print','canvas');
     print.width = print.height = 360;
     const g = print.getContext('2d'), draw = w.stamp(g);

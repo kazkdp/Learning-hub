@@ -3,15 +3,14 @@
 LivingScene.animals = (() => {
   const pieces = {
     robin:'body wing tail leg jaw', frog:'body arm thigh foot', snail:'body shell feeler',
-    heron:'body wing leg', duck:'body wing leg jaw', tortoise:'shell head leg',
+    heron:'body wing leg head crest jaw neck', duck:'body wing leg jaw', tortoise:'shell head leg',
     cat:'body arm leg tail', rabbit:'body arm leg tail', gull:'body wing', crab:'body leg claw'
   };
   const birds = {
     gull:{body:[-102,-93,204],shoulder:[24,-56,139],wing:[-34,-48],beak:[83,-68],tip:[-91,-50]},
     robin:{body:[-54,-163,150], shoulder:[6,-104,116], tail:[-25,-91,86],
       leg:[-8,-49,44], jaw:[73,-132,26], wing:[-23,-90], beak:[89,-131], tip:[-91,-70]},
-    heron:{body:[-52,-239,127],shoulder:[-2,-143,134],leg:[-18,-99,67],
-      wing:[-45,-114],beak:[64,-211],tip:[-93,-90]},
+    heron:{wing:[-45,-114],beak:[64,-211],tip:[-93,-90]},
     duck:{body:[-100,-133,200],shoulder:[24,-76,128],leg:[-4,-37,48],jaw:[62,-96,39],
       wing:[-24,-64],beak:[86,-94],tip:[-85,-62]}
   };
@@ -79,8 +78,9 @@ LivingScene.animals = (() => {
   }]));
   const skins={};
   function bind(art){
+    skins.neck=art['heron-neck']||skins.neck;
     for(const name of Object.keys(runners))for(const part of ['tail','body','front','back']){
-      const id=name+'-'+part;skins[id]=art[id];
+      const id=name+'-'+part;if(art[id])skins[id]=art[id];
     }
   }
   function runPose(g,a,t){
@@ -119,8 +119,7 @@ LivingScene.animals = (() => {
     }
     for(const part of rig.limbs)limb(part,1);
   }
-  // The shoulder is under the top of the foreleg. The sole stays on
-  // the ground while the shoulder moves to the next foothold.
+  // Positions in the standing animal’s frame.
   const farm={
     cow:  {body:[-14,-92,142],head:[39,-102,82,.19,.61],back:[-54,-102,68],front:[34,-94,37],tail:[-74,-125,27,.72]},
     calf: {body:[-14,-93,140],head:[39,-103,82,.19,.62],back:[-54,-102,66],front:[34,-96,33],tail:[-74,-124,26,.76]},
@@ -132,36 +131,6 @@ LivingScene.animals = (() => {
     horse:{body:[-24,-100,159],head:[33,-105,109,.22,.78],bow:[1.04,17],front:[31,-107,32],back:[-45,-114,74]},
     sheep:{body:[-17,-79,151],head:[39,-82,79,.24,.68],bow:[1.07,22],front:[32,-81,40],back:[-52,-87,54]}
   };
-  const seal=[['seal-body',-20,-2,166,.5,1],['seal-head',36,-24,77,.24,.72],['seal-flipper',27,-26,52,.16,.28]];
-  function sealPose(d,a){
-    for(const [id,x,y,b,ax,ay] of seal){
-      const press=a.press||0,head=id.endsWith('head'),fin=id.endsWith('flipper');
-      const push=a.push||0;
-      d(id,x+(fin?9*push:0),y-(head?6:0)*press,b,{ax,ay,sy:fin?1:1+.17*press,
-        rot:head?.46*a.lower-.43*a.away:fin?-.67*push:0});
-    }
-  }
-  function catPose(g,d,a,t){
-    const lower=a.lower,lick=a.lick||0;
-    for(const side of [-1,1]){
-      if(side>0){
-        d('cat-tail',-52,-77,83,{ax:.09,ay:.67,sx:-1,rot:.1+.12*Math.sin(t*3)});
-        g.save();g.translate(-38,-80);g.rotate(.39*lower);g.translate(38,80);
-        const coat=()=>d('cat-body',19,-82,174,{sx:-1});
-        g.save();g.clip(new Path2D('M-74 -137H44L64 -94L70 -36H-74Z'));coat();g.restore();
-        g.translate(55,-82);g.rotate(.49*lower-.36*a.away);g.translate(-55,82);
-        g.clip(new Path2D('M41 -145H121V-53L60 -50Q33 -65 41 -145Z'));coat();g.restore();
-      }
-      for(const front of [false,true]){
-        const [dx,lift]=foot(a,front===(side===1)?.5:0),up=front&&side===1?lick:0;
-        const h=front?74.7:73.9;
-        g.save();g.translate((front?59:-40)+side*9,-h+(front?32*lower:0));
-        g.rotate(-1.26*up);
-        g.transform(1,0,dx/h,1+(lift-(front?32*lower:0)-21*up)/h,0,0);
-        d(front?'cat-arm':'cat-leg',0,0,front?37:42,{sx:-1,ay:0});g.restore();
-      }
-    }
-  }
   function farmPose(g,d,a,t){
     const r=a.dining?grazers[a.name]:farm[a.name],air=Math.sin(a.stride*.196)*2+Math.sin(2*t)*.68;
     const drop=(r.bow?.[1]||0)*(a.lower||0);
@@ -178,10 +147,8 @@ LivingScene.animals = (() => {
         put('head',hx,hy+air+drop,hb,{ax:px,ay:py,rot:(a.nod||0)+(r.bow?.[0]||0)*(a.lower||0)-.4*(a.away||0)+.014*Math.sin(t*2)});
       }
       for(const part of ['front','back']){
-        const [x,y,b]=r[part],[dx,dy]=foot(a,(part==='front')===(side===1)?.5:0);
-        const shift=air+(part==='front'?drop:0);
-        g.save();g.translate(x+side*7,y+shift);g.transform(1,0,dx/-y,1+(dy-shift)/-y,0,0);
-        put(part,0,0,b,{ay:0});g.restore();
+        const [x,y,b]=r[part];
+        put(part,x+side*7,y,b,{ay:0});
       }
     }
   }
@@ -205,7 +172,7 @@ LivingScene.animals = (() => {
   // last foothold until swing, then reaches the next one before taking load.
   function foot(a,phase) {
     const {stride,distance=0} = a;
-    const pitch = runners[a.name]?22:a.name==='tortoise'?38:a.name==='crab'?33:64;
+    const pitch = 22;
     // End on a whole pair of strides. The first and last swings are shorter.
     const span = distance ? distance/Math.max(1,Math.round(distance/pitch)) : pitch;
     const cycle = Math.floor(stride/span-phase);
@@ -213,13 +180,6 @@ LivingScene.animals = (() => {
     const contact = i => i<0?0:i+phase+1>=Math.round(distance/span)?distance:(i+phase+.73)*span;
     const dx = contact(cycle-1), step = contact(cycle)-dx;
     return [dx+step*t*t*(3-2*t)-stride,-Math.min(11,step*.21)*Math.sin(t*Math.PI)];
-  }
-  function walk(w,a,x) {
-    const from = a.x;
-    a.distance = (x-from)/a.size;
-    return w.tween(.5+a.distance/(a.name==='tortoise'?57:104),k=>{
-      a.x = w.mix(from,x,k); a.stride = a.distance*k;
-    }).then(()=>{ a.distance = a.stride = 0; });
   }
   function at(a,part) {
     const bird = birds[a.name];
@@ -230,71 +190,34 @@ LivingScene.animals = (() => {
     const [x,y] = point[part] || [0,-65];
     return {x:a.x+x*a.size,y:a.y+y*a.size};
   }
-  // Use the original birds' paper. The bends are at the two narrow
-  // stretches of the S-shaped neck, under the feathers on the next piece.
-  function wade(g,d,a,time){
-    const bend=a.lower||0,drop=bend*17+Math.sin(a.stride*.196)*1.8;
-    for(const side of [-1,1]){
-      const [dx,lift]=foot(a,side===1?.5:0);
-      g.save();g.translate(-15+side*10,-102+drop);
-      g.transform(1,0,dx/100,1+(lift-drop)/101,0,0);
-      d('heron-leg',0,0,68,{ax:.7,ay:.06,sx:-1});g.restore();
-    }
-    const piece=path=>{
-      g.save();g.clip(new Path2D(path));
-      d('heron-body',-52,-239,127,{ax:1,ay:0,sx:-1});g.restore();
-    };
-    const hinge=(x,y,r)=>{g.translate(x,y);g.rotate(r);g.translate(-x,-y);};
-    g.save();g.translate(0,drop);
-    hinge(-14,-112,.73*bend);
-    piece('M-55 -165H2Q21 -193 36 -164V-84H-55Z');
-    d('heron-wing',-2,-143,134,{ax:.14,ay:.38,sx:-1,rot:-.36-.32*bend});
-    const joint=(x,y,r)=>{
-      g.save();g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.clip();
-      d('heron-body',x,y,157,{ax:(75-x)/127,ay:(y+239)/148,sx:-1});g.restore();
-    };
-    joint(18,-173,13);
-    hinge(18,-173,1.95*bend);
-    piece('M-25 -207Q-13 -216 1 -204L32 -184Q34 -163 16 -164Q4 -168 3 -178Z');
-    joint(-14,-207,9);
-    hinge(-14,-207,-1.21*bend-.42*(a.away||0)+.012*Math.sin(time*2));
-    piece('M-58 -244H82V-205H-1Q-13 -193 -26 -204H-58Z');
-    g.restore();
+  function file(id,part){
+    return id==='heron'&&part!=='wing'?'../example-animal/parts/'+part+'.webp':'scene/'+id+'-'+part+'.webp';
   }
   function paint(ctx,draw,a,time=0) {
-    const {name,flap,air,hop,tuck,wiggle,slide,missing} = a;
+    const {name,air,hop,slide,missing} = a;
+    const {flap,wiggle,tuck}=LivingScene.motion.follow(a,time,{flap:a.flap||0,wiggle:a.wiggle||0,tuck:a.tuck||0},{flap:32,wiggle:18,tuck:20});
     const breathe = Math.sin(time*2.2), bird = birds[name];
     ctx.save(); ctx.translate(a.x,a.y); ctx.scale(a.size,a.size);
     const put = (id,x,y,width,ax=.5,ay=.5,rot=0,sx=1,sy=1) =>
       draw(name+'-'+id,x,y,width,{ax,ay,rot,sx,sy});
-    // Shear the cut-out between its covered shoulder and planted sole.
-    function step(id,x,y,width,phase,sx=-1) {
-      const [dx,lift] = foot(a,phase);
-      ctx.save(); ctx.translate(x,y);
-      ctx.transform(1,0,dx/-y,1+lift/-y,0,0);
-      put(id,0,0,width,.5,0,0,sx); ctx.restore();
+    if(name==='heron') LivingScene.motion.heron(ctx,draw,a,time,skins.neck);
+    else if(a.dining&&name==='seal'){
+      draw('seal-flipper',27,-26,52,{ax:.16,ay:.28});
+      draw('seal-head',36,-24,77,{ax:.24,ay:.72});
+      draw('seal-body',-20,-2,166,{ay:1});
     }
-    const rock = Math.sin(a.stride*(name==='tortoise'?.33:.196))*2;
-    if (a.dining&&name==='heron')wade(ctx,draw,a,time);
-    else if(a.dining&&name==='cat')catPose(ctx,draw,a,time);
-    else if(a.dining&&name==='seal')sealPose(draw,a);
     else if (a.rest) rest(ctx,draw,a,time);
     else if (farm[name]||a.dining&&grazers[name]) farmPose(ctx,draw,a,time);
-    else if (runners[name]) { if(a.face===-1)ctx.scale(-1,1);runPose(ctx,a,time); }
+    else if (runners[name]) { runPose(ctx,a,time); }
     else if (rigs[name]) articulated(ctx,draw,a,time);
     else if (name==='crab') {
-      // Four walking legs on each side. The two front claws hinge separately.
+      // Four fixed legs on each side. The two front claws hinge separately.
       for (const d of [-1,1]) for (let i=0;i<4;i++) {
-        const [dx,lift] = foot(a,((i+(d>0?1:0))%2)*.5);
-        const reach = 78-i*8, drop = 35+i*3;
-        ctx.save(); ctx.translate(d*(39-i*4),-79+i*10+rock);
-        // The tip is (.97,.99) and the hip (.07,.22) in the painted leg.
-        ctx.transform(d,0,dx/drop,1+(lift-rock)/drop,0,0);
-        put('leg',0,0,reach,.07,.22,0,1,drop/(.515*reach));
-        ctx.restore();
+        const reach = 78-i*8;
+        put('leg',d*(39-i*4),-79+i*10,reach,.07,.22,0,d);
       }
-      put('body',0,-72+rock+breathe,119);
-      for (const d of [-1,1]) put('claw',d*42,-57+rock,46,.87,.17,
+      put('body',0,-72+breathe,119);
+      for (const d of [-1,1]) put('claw',d*42,-57,46,.87,.17,
         d*(-.1-wiggle*.46+.07*breathe),d);
     } else if (!pieces[name]) {
       draw(name,0,0,200,{ay:1});
@@ -304,14 +227,14 @@ LivingScene.animals = (() => {
       function wing(far) {
         if (missing==='wing') return;
         put('wing',x+(far?9*Math.abs(flap):0),y,width,.14,.38,sweep+(far?.21*Math.abs(flap):0),
-          -(1+Math.abs(flap)*.21),1-.21*Math.abs(flap));
+          -1);
       }
       if (name==='duck' && !air) {
-        for (const d of [-1,1]) step('leg',leg[0]+d*16,-39.8,48,d>0?.5:0);
+        for (const d of [-1,1]) put('leg',leg[0]+d*16,-39.8,48,.5,0,0,-1);
       } else if (leg) for (const d of [-1,1])
         put('leg',leg[0]+d*12,leg[1],leg[2],.9,.06,air*.93+d*.13,-1);
       if (!missing) wing(true);
-      ctx.translate(0,breathe*1.1-air*4+rock);
+      ctx.translate(0,breathe*1.1-air*4);
       if (tail) put('tail',...tail,.05,.5,-.17+wiggle*.46+.07*flap,-1);
       put('body',...body,1,0,0,-1);
       if (jaw) put('jaw',...jaw,.95,.42,.55*a.bite,-1);
@@ -321,18 +244,18 @@ LivingScene.animals = (() => {
       for (const d of [-1,1]) {
         if (d===1 && cat) {
           put('tail',-52,-77,83,.09,.67,.08+wiggle*.76+.035*breathe,-1);
-          put('body',19,-82+rock+breathe,174,.5,.5,0,-1);
+          put('body',19,-82+breathe,174,.5,.5,0,-1);
         }
-        step('leg',-40-d*9,cat?-73.9:-38.2,cat?42:29,d>0?0:.5,cat?-1:1);
-        step(cat?'arm':'leg',(cat?61:41)+d*9,cat?-74.7:-38.2,cat?37:29,d>0?.5:0,cat?-1:1);
+        put('leg',-40-d*9,cat?-73.9:-38.2,cat?42:29,.5,0,0,cat?-1:1);
+        put(cat?'arm':'leg',(cat?61:41)+d*9,cat?-74.7:-38.2,cat?37:29,.5,0,0,cat?-1:1);
       }
       if (!cat) {
-        put('head',36,-39+rock+breathe,67,.05,.6,-.08*breathe+.54*(a.lower||0)-.4*(a.away||0));
-        put('shell',-16,-18+rock,158,.5,1,wiggle*.09);
+        put('head',36,-39+breathe,67,.05,.6,-.08*breathe+.54*(a.lower||0)-.4*(a.away||0));
+        put('shell',-16,-18,158,.5,1,wiggle*.09);
       }
     } else if (name==='rabbit') {
       const fold = a.fold || 0, push = a.stretch || 0;
-      put('tail',-81,-46,44,.5,.5,.35*hop);
+      put('tail',-96,-51,38,.22,.78,.35*hop+.68*wiggle,-1);
       for (const d of [-1,1]) {
         if (d===1){
           const tilt=a.dining?-.14+.22*a.lower-.35*a.away:0;
@@ -343,29 +266,33 @@ LivingScene.animals = (() => {
       }
     } else if (name==='frog') {
       // The same knee is the end of the thigh and the root of the shank.
-      const fold = a.fold || 0, stretch = a.stretch || 0;
+      const {fold,stretch}=LivingScene.motion.follow(a,time,{fold:a.fold||0,stretch:a.stretch||0},{fold:38,stretch:40});
       const hipY = -37+fold*14;
       const angle = 2.91-1.31*stretch+.19*fold;
       for (const d of [-1,1]) {
         const hip = -18+d*7;
         const kneeX = hip+56*Math.cos(angle), kneeY = hipY+56*Math.sin(angle);
         if (missing!=='leg') put('foot',kneeX,kneeY,100,.095,.5,.085+2.28*stretch+.08*fold);
-        if (d===1) put('body',0,-75+fold*15+breathe,185,.5,.5,-.18*stretch,1,1.1-fold*.13);
+        if (d===1) put('body',0,-75+fold*15+breathe,185,.5,.5,-.18*stretch,1);
         if (missing!=='leg') put('thigh',hip,hipY,93,.18,.5,angle+.09,1,-1);
-        put('arm',41-d*12,-71+fold*12,76,.4,.09,-.55*hop+.23*fold,1,1-.17*fold);
+        put('arm',41-d*12,-71+fold*12,76,.4,.09,-.55*hop+.23*fold,1);
       }
     } else if (name==='snail') {
       const hide = Math.min(1,Math.max(0,(tuck-.24)/.76));
-      const foot = 1-.94*hide+.068*Math.sin(slide);
-      const neck = 1-.8*hide-.055*Math.sin(slide);
-      // Scale the foot about the mouth of the shell. The feelers retract first.
-      ctx.save(); ctx.translate(-19,-35*hide); ctx.scale(foot,neck);
-      const reach = Math.max(.01,1-tuck*2.45);
-      for (const d of [-1,1]) put('feeler',88+d*5,-42,14,.5,.95,
-        d*.34+.07*Math.sin(time*2+d)+d*tuck*.54,1,reach);
-      put('body',0,0,192,.39,1,0,-1);
+      // Draw the entire foot at rest. It lifts behind the shell before
+      // sliding through the opening, whose back edge is hidden inside.
+      const lift=Math.min(1,hide*3),inside=Math.max(0,(hide-.33)/.67);
+      const retract=Math.min(1,tuck*3.8);
+      ctx.save();
+      if(inside>0){
+        ctx.beginPath();ctx.rect(-58,-130,185,150);ctx.clip();
+      }
+      ctx.translate(-111*inside,-29*lift);
+      for (const d of [-1,1]) put('feeler',79+d*5,-40,14,.5,.95,
+        d*.29+.07*Math.sin(time*2+d)-retract*1.69);
+      put('body',0,0,192,.55,1,0,-1);
       ctx.restore();
-      if (missing!=='shell') put('shell',-30,-17+18*hide,139,.5,1,
+      if (missing!=='shell') put('shell',-26,-8+8*hide,139,.5,1,
         wiggle*.13+.027*Math.sin(slide-.6),-1);
     }
     ctx.restore();
@@ -377,13 +304,14 @@ LivingScene.animals = (() => {
     a.flap = up-1.55*down+.55*rest;
     return .12*up+.88*down;
   }
-  async function fly(w,a,x,y,n=3) {
+  async function fly(w,a,x,y,n=3,landing=true) {
     const start = {...a};
     for (let i=0;i<n;i++) {
       w.rustle(860,.33,.035);
       await w.tween(.87,(_,t)=>{
         const lift = beat(w,a,t);
-        a.air = Math.min(1,(i+t)*3,(n-i-t)*4);
+        const rise=w.part(i+t,0,.38),settle=landing?w.part(i+t,n-.34,n):0;
+        a.air = (start.air+(1-start.air)*rise)*(1-settle);
         a.x = w.mix(start.x,x,(i+w.part(t,0,1))/n);
         a.y = w.mix(start.y,y,(i+lift)/n)-Math.sin(Math.PI*t)*a.size*12;
       });
@@ -410,5 +338,5 @@ LivingScene.animals = (() => {
     a.slide += Math.abs(x-a.x)/a.size*.091;
     a.x = x;
   }
-  return {farm,mothers,bind,runners,rigs,pieces,birds,animal,at,paint,beat,fly,leap,hide,glide,walk};
+  return {farm,mothers,bind,runners,rigs,pieces,birds,animal,at,paint,beat,fly,leap,hide,glide,file};
 })();

@@ -3,7 +3,7 @@ LivingScene.pond=(()=>{
   function files(names,extras='',newArt=''){
     const result=LivingScene.year.files('',newArt);
     for(const id of names.split(' ').filter(Boolean))
-      for(const part of A.pieces[id].split(' '))result[id+'-'+part]='scene/'+id+'-'+part+'.webp';
+      for(const part of A.pieces[id].split(' '))result[id+'-'+part]=A.file(id,part);
     for(const id of ('weed reeds grass '+extras).trim().split(' '))result[id]='reception/'+id+'.webp';
     return result;
   }

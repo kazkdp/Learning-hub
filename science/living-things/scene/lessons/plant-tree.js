@@ -1,6 +1,6 @@
 LivingScene.lessons['plant-tree']=(()=>{
-  const tree=LivingScene.trees,red=LivingScene.squirrel;
-  const {centres,holes,X,Y,parts,sunX}=tree;
+  const tree=LivingScene.trees;
+  const {centres,holes,X,parts,sunX}=tree;
   function cover(w){
     const s=tree.scene(w,{show:1});
     Object.assign(s.animal,{x:X+89,y:-26,scale:.31});
@@ -16,24 +16,14 @@ LivingScene.lessons['plant-tree']=(()=>{
   function call(w){
     w.note(1280,0,.12,.024);w.note(1190,.14,.15,.026);
   }
+  async function retreat(w,s){
+    const y=s.animal.y;
+    await w.tween(.6,k=>{s.show=1-k;s.animal.y=y+96*k;});
+  }
   async function hide(w,first=false){
     const s=w.S,a=s.animal;
-    if(first){
-      Object.assign(a,{x:-395,y:133,scale:.23,face:-1,angle:0});s.show=1;
-      await red.run(w,a,X-70,Y,-.64,1.33);
-    }
-    // Every route goes behind the same fork. Nothing travels from the fork
-    // to the answer in sight of the child.
-    const climb=a.y>43;
-    if(climb){
-      a.face=-1;
-      await red.run(w,a,X-28,a.y,0,.43);
-    }
-    await Promise.all([
-      red.run(w,a,X,-42,climb?.42:.33,1.03),
-      w.tween(1.21,k=>{s.shake=Math.sin(k*Math.PI);s.cover=w.part(k,.53,.9);})
-    ]);
-    s.show=s.cover=0;
+    if(s.show)await retreat(w,s);
+    await w.tween(.85,k=>s.shake=Math.sin(k*Math.PI));
     a.acorn=false;
     if(!first){
       const open=places.find(n=>s.fold[n]);
@@ -44,18 +34,16 @@ LivingScene.lessons['plant-tree']=(()=>{
   async function pop(w,name){
     const s=w.S,a=s.animal,[x,y]=holes[name];
     s.at=name;s.show=.001;
-    Object.assign(a,{x,y:y+96,angle:name==='branch'?-.68:0,face:name==='leaf'?-1:1,
-      scale:name==='branch'?.225:.255,acorn:name==='leaf'||name==='root'});
+    Object.assign(a,{x,y:y+96,scale:name==='branch'?.225:.255,acorn:name==='leaf'||name==='root'});
     w.rustle(1250,.22);
     await w.tween(.86,(k,t)=>{
-      s.show=k;a.y=y+96*(1-w.pop(t));a.flick=.34*Math.sin(t*8);
+      s.show=k;a.y=y+96*(1-w.pop(t));
     });
-    a.flick=0;
     if(name==='root'){
-      await w.tween(.82,k=>{a.reach=k;a.angle=-k*.54;a.y=y+17*k;});
+      await w.tween(.82,k=>{a.reach=k;a.y=y+17*k;});
       for(let i=0;i<7;i++)w.crumb(x-32,y+2,i*20-60,-65-i*11,y+8);
       a.acorn=false;
-      await w.tween(.56,k=>{a.reach=1-k;a.angle=-(1-k)*.54;a.y=y+17*(1-k);});
+      await w.tween(.56,k=>{a.reach=1-k;a.y=y+17*(1-k);});
     }
   }
   async function fold(w,name,from=0){
@@ -163,7 +151,7 @@ LivingScene.lessons['plant-tree']=(()=>{
       await seekFlap(api,places,n,facts[n]);
       await field.say(facts[n]);
     }
-    await red.run(w,s.animal,-390,Y,-.61,1.5);s.show=0;
+    await retreat(w,s);
     await w.tween(.45,k=>s.fold.root=1-k);
     c.write('*pull*');await wind(api,false);await field.say(windLine);
     const ask='Trunk. Branch.';
@@ -191,9 +179,7 @@ LivingScene.lessons['plant-tree']=(()=>{
       await hide(api.w);
       LivingScene.field(api).say(along);
       await seekFlap(api,q.order,branch,along,result);
-      await red.run(api.w,s.animal,X,42,.53,.93);
-      await red.run(api.w,s.animal,-390,Y,-.55,1.64);
-      s.show=0;
+      await retreat(api.w,s);
       await api.w.tween(.54,k=>s.fold.branch=1-k);
       api.w.look(47,710,524);
       const ask='Lift the *soil*. What is under there? Hang up its word.';

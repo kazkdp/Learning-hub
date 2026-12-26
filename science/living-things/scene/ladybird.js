@@ -50,8 +50,9 @@ LivingScene.ladybird = function(w, plant) {
       velocity = mix(velocity, Math.min(220,50+Math.abs(delta)*6),1-Math.exp(-dt*12));
       const travel = Math.sign(delta)*Math.min(Math.abs(delta),velocity*dt);
       bug[key] += travel; bug.stride += Math.abs(travel)*.21;
-      const a = point(bug,g).a + (travel < 0 ? Math.PI:0);
-      if (travel) bug.angle += Math.atan2(Math.sin(a-bug.angle),Math.cos(a-bug.angle))*(1-Math.exp(-dt*22));
+      // She keeps her heading even when the finger retraces a leaf.
+      const a = point(bug,g).a;
+      bug.angle=LivingScene.motion.follow(bug,w.clock,{heading:a},{heading:18}).heading;
       if (bug[key] === end) {
         if (back) bug.branch = null;
         else if (key === 'd' || target.branch == null) stop();
@@ -79,11 +80,9 @@ LivingScene.ladybird = function(w, plant) {
     plant.react.flower = 1; await w.wait(.48);
     w.rustle(1800,.4);
     await w.tween(.52,k => bug.wings = k);
-    const from = position(), heading = bug.angle;
+    const from = position();
     await w.tween(2.35,k => {
       bug.air = {x:mix(from.x,end.x,k)+177*Math.sin(Math.PI*k), y:mix(from.y,end.y,k)-61*Math.sin(TAU*k)};
-      const a = Math.atan2(end.x-from.x+177*Math.PI*Math.cos(k*Math.PI),from.y-end.y+61*TAU*Math.cos(TAU*k));
-      bug.angle = heading + Math.atan2(Math.sin(a-heading),Math.cos(a-heading))*w.part(k,0,.12);
       bug.flutter = Math.sin(w.clock*44)*.47;
     });
     await w.tween(.42,k => bug.wings = 1-k);

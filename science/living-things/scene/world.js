@@ -336,6 +336,7 @@ LivingScene.world = function(canvas) {
           await im.decode(); art[id] = im;
           cutout(id,im,im.width);
         }));
+        LivingScene.animals.bind(art);
         prepare?.({sheet,cutout,art,paper,seeded});
       }));
       return loadedSets.get(set);
@@ -345,7 +346,7 @@ LivingScene.world = function(canvas) {
       im.src = ART[name] = 'living-things/art/'+path;
       await im.decode(); art[name] = im;
       cutout(name,im,Math.min(1650,Math.max(200,im.width)));
-    })));
+    })).then(()=>LivingScene.animals.bind(art)));
   }
   function stamp(g,raw=false) {
     return (name,x,y,width,o={})=>{
