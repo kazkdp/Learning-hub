@@ -199,6 +199,7 @@
     'DfE-S-Space':  { code: 'DfE-S-Space',  framework: 'DfE NC',      band: 'y3',     title: 'Earth & Space: name and order the Sun, Moon and 8 planets and identify key features' },
     'DfE-S-Hab':    { code: 'DfE-S-Hab',    framework: 'DfE NC',      band: 'y4',     title: 'Living Things & Habitats: identify UK/world habitats, adaptations and simple food chains' },
     'EYFS-S-Body':  { code: 'EYFS-S-Body',  framework: 'DfE EYFS',    band: 'eyfs',   title: 'Understanding the World / Physical Development: name the main parts of the body and face' },
+    'EYFS-S-Care':  { code: 'EYFS-S-Care',  framework: 'DfE EYFS',    band: 'eyfs',   title: 'Managing Self: manage their own basic hygiene and personal needs, and understand why food and drink matter' },
     'EYFS-S-Nature': { code: 'EYFS-S-Nature', framework: 'DfE EYFS', band: 'eyfs', title: 'The Natural World: explore the natural world around them, making observations and drawing pictures of animals and plants' },
     'EYFS-S-Seasons': { code: 'EYFS-S-Seasons', framework: 'DfE EYFS', band: 'eyfs', title: 'The Natural World: understand important processes and changes in the natural world, including the seasons and changing states of matter' },
     'DfE-Y1-S-Plants': { code: 'DfE-Y1-S-Plants', framework: 'DfE NC', band: 'y1', title: 'Identify and name common wild and garden plants, including deciduous and evergreen trees' },
@@ -348,6 +349,7 @@
         { activity: 'science/human-body/senses.html', title: 'My Body: seeing and hearing', range: ['y3', 'y8'], live: true },
         { activity: 'science/human-body/cells.html', title: 'My Body: cells', range: ['y7', 'y8'], live: true },
         { activity: 'science/human-body/growing.html', title: 'My Body: growing up', range: ['y2', 'y5'], live: true },
+        { activity: 'science/human-body/care.html', title: 'My Body: keeping my body well', range: ['eyfs', 'eyfs'], live: true },
         { activity: 'science/human-body/body.html', title: 'My Body: the whole body', range: ['y7', 'y9'], live: true },
         { activity: 'science/living-earth/weather.html', title: 'Living Earth: the weather', range: ['eyfs', 'y2'], live: true },
         { activity: 'science/living-earth/sky.html', title: 'Living Earth: day, night and space', range: ['eyfs', 'y5'], live: true },
@@ -817,8 +819,9 @@
       summary: 'Pointing to, naming and labelling the parts of the body (big parts, face, hands, feet, back), the five senses, left and right, then what is missing and which label is wrong. Reception to Year 2.',
       stages: [
         { id: 'big',       name: 'Big parts',             skill: 'Body parts',              band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'In the bath, say “touch your tummy”, then let him say one for you to do.' },
-        { id: 'face',      name: 'My face',               skill: 'Parts of the face',       band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'In a mirror, point to your eyes, nose, mouth and ears and name each one.' },
-        { id: 'name',      name: 'What is it called?',    skill: 'Naming body parts',       band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'Point to a part of your own body and wait for him to say its name.' },
+        { id: 'face',      name: 'My face',               skill: 'Parts of the face',       band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'In the mirror, touch your nose together.' },
+        { id: 'name',      name: 'What is it called?',    skill: 'Naming body parts',       band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'In a family photo, find everybody’s nose.' },
+        { id: 'useit',     name: 'What my body can do',   skill: 'What body parts do',      band: 'eyfs', ukCode: 'EYFS-S-Body',    aet: ['aet-comm'],    homeTip: 'Ask “What do you kick with?” while you play.' },
         { id: 'more',      name: 'More parts',            skill: 'Body parts',              band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-comm'],    homeTip: 'Bend and name: elbows, knees and neck while getting dressed.' },
         { id: 'senses',    name: 'My senses',             skill: 'Senses',                  band: 'y1',   ukCode: 'DfE-Y1-S-Sense', aet: ['aet-sensory'], homeTip: 'At snack time ask one question at a time: “Which part tells you it is crunchy? It is sweet?”' },
         { id: 'label',     name: 'Label the body',        skill: 'Labelling the body',      band: 'y1',   ukCode: 'DfE-Y1-S-Body',  aet: ['aet-learn'],   homeTip: 'Draw round him on a big sheet of paper and stick on sticky-note labels together.' },
@@ -854,6 +857,24 @@
       ]
     },
 
+    'science/human-body/care.html': {
+      title: 'My Body: keeping my body well',
+      emoji: '🧼',
+      section: 'Science',
+      pathway: 'science',
+      kind: 'ladder',
+      stageSource: 'science/human-body/ch-care.js',
+      href: 'science/human-body.html?ch=care',
+      appOf: 'science/human-body.html',
+      range: ['eyfs', 'eyfs'],
+      ukCode: 'EYFS-S-Care',
+      aet: ['aet-indep', 'aet-learn'],
+      summary: 'The basics of looking after my body: washing hands step by step and when to do it, and what being thirsty, hungry and tired is telling me. Reception.',
+      stages: [
+        { id: 'cleanhands', name: 'Clean hands',    skill: 'Washing hands',      band: 'eyfs', ukCode: 'EYFS-S-Care', aet: ['aet-indep'], homeTip: 'Wash hands side by side, and let him choose the soap.' },
+        { id: 'foodwater',  name: 'Food and water', skill: 'What my body needs', band: 'eyfs', ukCode: 'EYFS-S-Care', aet: ['aet-indep'], homeTip: 'When he drinks, say “You were thirsty.”' },
+      ]
+    },
     'science/human-body/teeth.html': {
       title: 'My Body: my teeth',
       emoji: '🦷',
@@ -3354,7 +3375,7 @@
   }
 
   var api = {
-    version: 67,
+    version: 68,
     BANDS: BANDS,
     PRE_KS_STANDARDS: PRE_KS_STANDARDS,
     AET_BRANCHES: AET_BRANCHES,
