@@ -37,6 +37,7 @@
 
   const chId = (new URLSearchParams(location.search).get('ch') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   let CH = (window.BodyChapters || {})[chId];             // (the "Remember" round borrows other chapters' questions)
+  const PLAIN = ['outside', 'care'];   // chapters about the outside of the body: the figure in shorts
   const SCENES = (window.BodyScenes || {})[chId] || {};
 
   /* ---------- the picture box for each view: wide enough for labels on both sides ---------- */
@@ -324,7 +325,7 @@
   // give it away: it comes with the answer).
   function lookCards(it) {
     const q = it.q, find = it.look === 'find', row = document.createElement('div');
-    row.className = 'look-row';
+    row.className = 'look-row' + (it.options.length === 2 ? ' is-two' : '');
     it.options.forEach((id, i) => {
       const b = addCard({ word: q.names[id], pic: find ? Theatre.picture(id) : '', id, onTap: () => answerCard(id === q.a, id) });
       if (find) { b.classList.add('look-pic'); b.setAttribute('aria-label', 'Picture ' + (i + 1)); row.appendChild(b); }
@@ -474,9 +475,11 @@
   }
   // A question the lesson plan wrote out: its own words, wrong answers, clue, and what the person does when he is right.
   function makeGo(it, first) {
-    const list = it.spec.goes, others = list.filter((g) => g.id !== S.lastTarget);
+    const list = it.spec.goes, key = (g) => g.id + '|' + (g.view || ''), others = list.filter((g) => key(g) !== S.lastTarget);
     const g = (first && list.find((x) => x.id === first)) || prioritise(it, others.length ? others : list, (x) => x.id)[0];
-    S.lastTarget = g.id;
+    S.lastTarget = key(g);
+    if (g.view) it.view = g.view;   // on this person
+    it.pic = g.pic || '';
     it.target = g.id; it.ask = g.ask; it.hint = g.clue; it.does = g.do; it.then = g.then;
     it.spec = { ...it.spec, n: it.spec.n === 0 ? 0 : g.with.length + 1 };
     it.choices = it.spec.n ? shuffle([g.id].concat(g.with)) : [...new Set(list.map((x) => x.id))];
@@ -488,7 +491,8 @@
     const others = bank.filter((q) => q.q !== S.lastTarget);
     const q = prioritise(it, others.length ? others : bank, q => q.q)[0];
     S.lastTarget = q.q;
-    it.q = q;
+    it.q = q; it.does = q.do;
+    if (q.look) it.look = q.look;
     const n = Math.min(it.spec.n || q.opts.length, q.opts.length);
     it.options = shuffle([q.a].concat(shuffle(q.opts.filter((o) => o !== q.a)).slice(0, n - 1)));
     return it;
@@ -681,6 +685,7 @@
           // a part the question is about can glow in the picture ("Look at the biceps…")
           .replace('<g class="glows"></g>', '<g class="glows">' + (q.glow || []).map((id) => '<g class="glow target">' + A.shapeSvg(q.view, id, 'vector-effect="non-scaling-stroke"') + '</g>').join('') + '</g>')
           : q.prop ? Theatre.picture(q.prop) : '<span class="big-emoji">' + (q.pic || '') + '</span>') + '</div>';
+      if (window.BodyPerson) BodyPerson.of(fig());   // (a pose of its own is put on)
       return;
     }
     const vb = viewBox(it.view, it.kind);
@@ -717,7 +722,7 @@
   function tapItem(it) {
     if (it.spec.n > 0) it.choices.forEach((id) => glow(id, 'choice'));
     const t = it.ask || 'Tap ' + AT.phrase(it.target) + '.';
-    return { text: t, voice: it.askSaid };
+    return { text: t, voice: it.askSaid, pic: it.pic && Theatre.picture(it.pic) };
   }
   function sideItem(it) {
     glow(it.target, 'choice');
@@ -730,7 +735,7 @@
     const w = (id) => teeth ? AT.word(id) : AT.BY[id].name;
     it.choices.forEach((id) => addCard({ word: w(id), id, onTap: () => answerCard(id === it.target, id) }));
     const p = AT.BY[it.target], noun = p.noun || 'part';
-    const q = p.nameAsk ? p.nameAsk : teeth ? 'What are these teeth called?' : p.many ? 'What are these ' + noun + 's called?' : 'What is this ' + noun + ' called?';
+    const q = it.ask ? it.ask : p.nameAsk ? p.nameAsk : teeth ? 'What are these teeth called?' : p.many ? 'What are these ' + noun + 's called?' : 'What is this ' + noun + ' called?';
     return { text: q, options: it.choices.map((id) => asLine(w(id))) };
   }
   // What does it do? The part glows; the cards are jobs.
@@ -1438,7 +1443,7 @@
       await coach.tell('Let’s try a harder one.', tok);
       await coach.wait(700, tok);
     }
-    const scene = sceneOf(plan.stage), playing = Theatre.play(scene, { clothed: chId === 'outside', keep: true, knows, did: met, demo: ollieInScene });
+    const scene = sceneOf(plan.stage), playing = Theatre.play(scene, { clothed: PLAIN.includes(chId), keep: true, knows, did: met, demo: ollieInScene });
     coach.hideAllCards();
     const ok = await playing;
     if (!ok || tok !== coach.demo.token) return;
@@ -1455,7 +1460,7 @@
     const previous = current;
     clearTimers(); S.paused = true;
     $('sceneBtn').hidden = true;
-    Theatre.play(sceneOf(plan.stage), { clothed: chId === 'outside' }).then((ok) => {
+    Theatre.play(sceneOf(plan.stage), { clothed: PLAIN.includes(chId) }).then((ok) => {
       if (!ok || tok !== coach.demo.token) return;
       // A requested demonstration is support. Never erase an earlier miss
       // or manufacture a second first attempt for the same board.
@@ -1685,7 +1690,7 @@
     document.body.classList.add('is-watching');
     back.hidden = false;
     back.onclick = () => { Theatre.stop(); end(); };
-    Theatre.play(scene, { clothed: ch === 'outside' }).then(end, end);
+    Theatre.play(scene, { clothed: PLAIN.includes(ch) }).then(end, end);
   }
   // The front page's own grown-ups corner (press and hold, kit.js).
   function homePanel() {

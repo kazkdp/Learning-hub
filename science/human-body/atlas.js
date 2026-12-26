@@ -23,6 +23,7 @@
     P('eye', 'eye', 'an', ['face', 'seeing'], 'Look at the top half of the face.', 'eyfs', { whereBy: { seeing: 'Look at the face on the right.', seeingDark: 'Look at the face on the right.' } }),
     P('nose', 'nose', 'the', ['face', 'chest', 'chestIn', 'openChest'], 'Look at the middle of the face.', 'eyfs'),
     P('ear', 'ear', 'an', ['face', 'front', 'back'], 'Look at the sides of the head.', 'eyfs'),
+    P('hair', 'hair', 'the', ['kidFace', 'babeFace', 'elderFace'], 'Look on top of the head.', 'eyfs'),
     // Year 1 (the National Curriculum's own list: neck, elbows, knees, teeth…)
     P('neck', 'neck', 'the', ['front', 'back', 'face', 'bloodFig'], 'Look between the head and the shoulders.', 'y1'),
     P('shoulder', 'shoulder', 'a', ['front', 'back', 'skeleton'], 'Look at the top of an arm.', 'y1'),

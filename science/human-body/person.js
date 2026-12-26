@@ -36,11 +36,11 @@
   const part = (who, p) => who.parts[p] || who.parts[p.slice(0, -1)];   // (from the side both arms and both legs are one picture)
   const img = (o, src, pad, cls) => '<image' + (cls ? ' class="' + cls + '"' : '') + ' href="' + src + '" x="' + (o.x - pad) + '" y="' + (o.y - pad) + '" width="' + (o.w + 2 * pad) + '" height="' + (o.h + 2 * pad) + '" preserveAspectRatio="none"/>';
 
-  function svg(name, layers) {
+  function svg(name, layers, set) {
     const who = ART[name], list = order(who), on = layers || ['skin'];
     const drawn = (p) => on.map((l) => { const W = l === 'skin' ? who : ART[l]; return W ? '<g data-layer="' + l + '">' + img(part(W, p), part(W, p).src, 0) + '</g>' : ''; }).join('');
     const far = (p) => (who.side && p.endsWith('L') ? ' style="filter:brightness(.9)"' : '');
-    return '<g class="person" data-person="' + name + '"><g data-things="back"></g><g>' + list.map((p) => '<g data-shade="' + p + '">' + img(part(who, p), part(who, p).shade, who.pad) + '</g>').join('') + '</g>' +
+    return '<g class="person" data-person="' + name + '"' + (set ? " data-set='" + JSON.stringify(set) + "'" : '') + '><g data-things="back"></g><g>' + list.map((p) => '<g data-shade="' + p + '">' + img(part(who, p), part(who, p).shade, who.pad) + '</g>').join('') + '</g>' +
       list.map((p) => '<g data-piece="' + p + '"' + far(p) + '>' + drawn(p) + (part(who, p).edge ? img(part(who, p), part(who, p).edge, 0, 'person-edge').replace('<image', '<image opacity="0"') : '') + '</g>').join('') + '<g data-things="front"></g></g>';
   }
 
@@ -72,14 +72,15 @@
      fingers), or none: it stands on the page at x, y (+ the numbers ballX, ballY). back: behind the person. */
   const THINGS = {
     ball: { w: 92, x: 372, y: 846, own: true }, chair: { w: 330, x: 188, y: 690, back: true },
-    apple: { w: 62, at: 'handR', off: [0, 0] }, cup: { w: 66, at: 'handR', off: [0, 0] },
-    glass: { src: 'glass-water', w: 62, at: 'handR', off: [0, 0], turns: true }, banana: { w: 66, at: 'handR', off: [0, 0] }, sandwich: { w: 88, at: 'handR', off: [0, 0] },
+    apple: { w: 70, at: 'handR', off: [4, -14] }, cup: { w: 66, at: 'handR', off: [0, 0] },
+    glass: { src: 'glass-water', w: 74, at: 'handR', off: [0, 0], turns: true }, banana: { w: 98, at: 'handR', off: [2, -46] }, sandwich: { w: 104, at: 'handR', off: [6, -30] },
+    mudR: { src: 'mud', w: 50, at: 'handR', off: [0, 0] }, mudL: { src: 'mud', w: 50, at: 'handL', off: [0, 0] },
     friend: { src: 'person-child', w: 268, x: 250, y: 600 },
   };
   // a control: the numbers of one drawing (a), and draw() that makes the drawing true to them. face.js uses it too.
   function numbers(g, draw, moves, extra) {
     const a = {}; let run = 0;
-    const C = Object.assign({ a,
+    const C = Object.assign({ a, base: {},   // base: the numbers it goes back to (sitting on a chair, for one)
       set(o) { run++; Object.assign(a, o); draw(a); },
       to(o, ms, ez) {
         const my = ++run, from = {}; for (const k in o) from[k] = a[k] || 0;
@@ -96,7 +97,7 @@
           requestAnimationFrame(step);
         });
       },
-      rest(ms, ez) { const o = {}; for (const k in a) if (a[k]) o[k] = 0; return Object.keys(o).length ? C.to(o, ms || 450, ez) : Promise.resolve(true); },
+      rest(ms, ez) { const o = {}; for (const k in Object.assign({}, a, C.base)) if ((a[k] || 0) !== (C.base[k] || 0)) o[k] = C.base[k] || 0; return Object.keys(o).length ? C.to(o, ms || 450, ez) : Promise.resolve(true); },
       async play(name) {
         const M = moves[name], still = calm();
         if (!M) return true;
@@ -106,6 +107,8 @@
         return L.stay ? true : C.rest(420);
       },
     }, extra);
+    // a picture that starts in its own pose: data-set holds its numbers
+    if (g.dataset.set) { C.base = JSON.parse(g.dataset.set); Object.assign(a, C.base); draw(a); }
     return C;
   }
   const NSVG = 'http://www.w3.org/2000/svg';
@@ -131,8 +134,8 @@
         const before = Q.back ? null : n === 'friend' ? piece.upperArmR : Q.at && who.side ? piece[Q.at] : null;
         if (before) before.before(e); else g.querySelector('[data-things="' + (Q.back ? 'back' : 'front') + '"]').appendChild(e);
       }
-      let x = Q.x * size + who.box[0] * (who.side ? 1 : 0), y = Q.y * size, r = 0;
-      if (Q.at) { const m = T[Q.at], p = through(m, where(n, spotOf(Q.at))); [x, y] = p; if (Q.turns) r = a[n + 'R'] || 0; } else { x += a[n + 'X'] || 0; y += a[n + 'Y'] || 0; r = a[n + 'R'] || 0; }
+      let x = n === 'ball' && !who.side ? who.parts.head.at[0] - 150 * size : Q.x * size + who.box[0] * (who.side ? 1 : 0), y = Q.y * size, r = 0;
+      if (Q.at) { const m = T[Q.at], p = through(m, where(n, spotOf(Q.at))); x = p[0] + Q.off[0] * size; y = p[1] + Q.off[1] * size; if (Q.turns) r = a[n + 'R'] || 0; } else { x += a[n + 'X'] || 0; y += a[n + 'Y'] || 0; r = a[n + 'R'] || 0; }
       e.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + r.toFixed(1) + ')'); e.setAttribute('opacity', Math.max(0, Math.min(1, k)));
       if (e.bite !== (a[n + 'Bite'] || 0)) {   // eaten from the top, a bite at a time
         e.bite = a[n + 'Bite'] || 0; const im = e.firstChild, w = Q.w * size, h = e.big, y0 = -h / 2 + h * e.bite;
@@ -186,9 +189,9 @@
       point(n, o) { const q = spotOf(n); return through(places(who, o ? Object.assign({}, C.a, o) : C.a)[q[0]], where(n, q)); },
       // the arm's numbers that put a hand at a place: { armR, elbowR }. Tried in steps, so it always looks like an arm; o: with these numbers
       reach(hand, at, o) {
-        const key = hand + at.map(Math.round) + JSON.stringify(o || 0); if (known[key]) return known[key];
-        const s = hand.slice(-1), base = Object.assign({ x: 0, y: 0, head: 0, lean: 0 }, o); let best = null, d = 1e9;
-        const tryAt = (u, v) => { const p = C.point(hand, Object.assign({}, base, { ['arm' + s]: u, ['elbow' + s]: v })), k = Math.hypot(p[0] - at[0], p[1] - at[1]) + Math.abs(u) * 0.12 * size; if (k < d) { d = k; best = [u, v]; } };
+        const key = hand + at.map(Math.round) + JSON.stringify([o || 0, C.base]); if (known[key]) return known[key];
+        const s = hand.slice(-1), base = Object.assign({ x: 0, y: 0, head: 0, lean: 0 }, C.base, o); let best = null, d = 1e9;
+        const tryAt = (u, v) => { const p = C.point(hand, Object.assign({}, base, { ['arm' + s]: u, ['elbow' + s]: v })), k = Math.hypot(p[0] - at[0], p[1] - at[1]) + Math.abs(u) * (who.side ? 0.12 : 0.3) * size; if (k < d) { d = k; best = [u, v]; } };
         for (let u = who.side ? -30 : -35; u <= 150; u += 6) for (let v = who.side ? 0 : -165; v <= (who.side ? 155 : 165); v += 6) tryAt(u, v);
         const [u0, v0] = best; for (let u = u0 - 5; u <= u0 + 5; u++) for (let v = v0 - 5; v <= v0 + 5; v++) tryAt(u, v);
         return (known[key] = { ['arm' + s]: best[0], ['elbow' + s]: best[1] });
@@ -202,7 +205,8 @@
   }
   function of(el) {
     const g = el && (el.matches && el.matches('.person') ? el : el.querySelector('.person'));
-    return g ? g.bodyPerson || (g.bodyPerson = control(g)) : root.BodyFace ? BodyFace.of(el) : null;
+    if (g) return g.bodyPerson || (g.bodyPerson = control(g));
+    return (root.BodyFace && BodyFace.of(el)) || (root.BodyWash && BodyWash.of(el)) || null;
   }
 
   // each step: [the numbers, how long, how it eases, a sound as it starts]. In calm mode (still) nothing goes to and fro.
@@ -217,10 +221,10 @@
     kick: () => [[{ hipR: 32 }, 620], [{ hipR: 32 }, 350]],
     legs: (still) => (still ? [[{ hipR: 20 }, 400]] : [[{ hipR: 20 }, 380], [{ hipR: 0 }, 360], [{ hipL: 20 }, 380]]),
     // the hands start apart, meet, and part again
-    clap: (still, C) => { const y = C.point('chest', {})[1], n = C.mid(), out = C.both([n - 105 * C.size, y]), shut = C.both([n - 26 * C.size, y]);
+    clap: (still, C) => { const y = C.point('chest', {})[1] + 85 * C.size, n = C.mid(), out = C.both([n - 105 * C.size, y]), shut = C.both([n - 26 * C.size, y]);
       return [[out, 520], ...again(still, 3, [[shut, 170, ease, 'clap'], [out, 230]])]; },
     jump: (still, C) => { const low = C.ground(C.side ? { hipR: 52, hipL: 52, kneeR: -104, kneeL: -104, ankleR: 52, ankleL: 52, armR: -28, armL: -28, lean: 16 } : { hipR: 26, hipL: 26, kneeR: -50, kneeL: -50, ankleR: 24, ankleL: 24, armR: 12, armL: 12 });
-      const flat = Object.fromEntries(Object.keys(low).map((k) => [k, 0])), up = Object.assign({}, flat, { y: -110 * C.size, armR: C.side ? 70 : 60, armL: C.side ? 70 : 60 });
+      const flat = Object.fromEntries(Object.keys(low).map((k) => [k, 0])), up = Object.assign({}, flat, { y: -80 * C.size, armR: C.side ? 70 : 60, armL: C.side ? 70 : 60 });
       return still ? [[low, 220], [flat, 220]] : [[low, 420], [up, 330, (t) => 1 - (1 - t) * (1 - t)], [flat, 300, (t) => t * t], [{ y: 5 * C.size }, 70, ease, 'stamp'], [{ y: 0 }, 160]]; },
     // it comes to the mouth, and goes in a bite at a time
     eat: (still, C) => bring(still, C, 'apple'), munch: (still, C) => bring(still, C, 'sandwich'), banana: (still, C) => bring(still, C, 'banana'),
@@ -233,21 +237,53 @@
     shoot: (still) => (still ? [[{ ball: 1, hipR: 40 }, 220], [{ ballX: 200 }, 220]] : [[{ ball: 1, hipR: -34, kneeR: -46, armR: 22, armL: -18 }, 520], [{ hipR: 26, kneeR: -8 }, 170, (t) => t * t], [{ hipR: 52, kneeR: 0, ballX: 60, ballR: 60 }, 110, (t) => t, 'stamp'], [{ ballX: 300, ballR: 330 }, 800, (t) => 1 - (1 - t) * (1 - t)]]),
     punt: (still) => [[{ ball: 1, hipR: -8, kneeR: -10 }, 420], [{ hipR: 30, kneeR: 0, ballX: -20 }, 200, ease, 'stamp'], [{ ballX: -170, ballR: -260 }, 700, (t) => 1 - (1 - t) * (1 - t)]],
     run: (still) => (still ? [[{ hipR: 44, kneeR: -60, hipL: -22, kneeL: -30, armR: -30, armL: 34, elbowR: 70, elbowL: 70, lean: 6 }, 300]] : again(still, 4, [stride(1), stride(-1)])),
+    // sits down slowly, shoulders low, and stays there
+    sit: (still, C) => { C.base = SIT(C); return Object.assign([[C.base, 1700]], { stay: true }); },
+    tummy: (still, C) => { const p = C.point('tummy', {}), to = C.reach('handR', [p[0] + 6, p[1] + 4]); return [[to, 700], ...again(still, 2, [[{ nod: 0.6 }, 260], [{ nod: 0 }, 260]]), [to, 500]]; },
+    muddy: () => Object.assign([[{ mudR: 1, mudL: 1 }, 10], [{ mudR: 1, mudL: 1, armR: 34, armL: 34, elbowR: 64, elbowL: 64 }, 700]], { stay: true }),
     glow: () => [[{ energy: 1 }, 1500], [{ energy: 1 }, 700]],
     perk: (still, C) => [[{ energy: 1 }, 1100], ...(C.side ? MOVES.run(still, C) : MOVES.jump(still, C))],
     stamp: (still) => (still ? [[{ hipR: 20, kneeR: 34 }, 200, ease, 'stamp']] : [[{ hipR: 20, kneeR: 34, ankleR: -10 }, 460], [{ hipR: 0, kneeR: 0, ankleR: 0 }, 150, ease], [{ y: 3 }, 60, ease, 'stamp'], [{ y: 0 }, 160]]),
   };
   const stride = (s) => { const [f, b] = s > 0 ? ['R', 'L'] : ['L', 'R']; return [{ ['hip' + f]: 46, ['knee' + f]: -62, ['hip' + b]: -20, ['knee' + b]: -34, ['arm' + f]: -32, ['arm' + b]: 36, elbowR: 74, elbowL: 74, lean: 7, y: -8 }, 260]; };
   function bring(still, C, what) {
-    const m = C.point('mouth', {}), to = C.reach('handR', [m[0] + (C.side ? 26 : -6) * C.size, m[1] + (what === 'banana' ? 62 : 26) * C.size]);
+    const m = C.point('mouth', {}), to = C.reach('handR', [m[0] + (C.side ? 26 : -6) * C.size, m[1] + (what === 'banana' ? 100 : what === 'sandwich' ? 50 : 34) * C.size]);
     return [[{ [what]: 1 }, 260], [to, 720], ...again(still, 2, [[{ nod: 1 }, 200], [{ nod: 0 }, 200]]), [{ [what + 'Bite']: 0.42 }, 60], [{ nod: 1 }, 200], [{ nod: 0 }, 260]];
   }
+  const SIT = (C) => C.ground({ hipR: 88, kneeR: -88, hipL: 80, kneeL: -80, armR: 26, elbowR: 20, armL: 26, elbowL: 20, head: 14, chair: 1 });
+  const mix = (from, to, k) => { const o = {}; for (const n in Object.assign({}, from, to)) o[n] = (from[n] || 0) + ((to[n] || 0) - (from[n] || 0)) * k; return o; };
+  const jumpFrom = (C, v) => C.ground({ hipR: v, hipL: v, kneeR: -v * 1.92, kneeL: -v * 1.92, ankleR: v * 0.92, ankleL: v * 0.92, armR: v * 0.5, armL: v * 0.5 });
   /* What he can pull. set(v): the numbers when he has pulled this far; point: the place he holds; goal: far enough (generous);
-     after: what happens when he lets go (P, how far he pulled). A function gets the person first. */
+     after: what happens when he lets go (P, how far he pulled). A function gets the person, and the lesson's beat, first. */
   const PULLS = {
     armUp: { from: 0, to: 128, goal: 62, point: 'handR', set: (v) => ({ armR: v }), hang: [-0.4, 1.1] },
     headTip: { from: -26, to: 26, goal: 11, start: 0, point: 'headTop', set: (v) => ({ head: v }), hang: [-1.1, -0.2], after: (P) => P.rest(700) },
     footOut: { from: 0, to: 36, goal: 13, point: 'footR', set: (v) => ({ hipR: v }), hang: [-1, -1.2], after: async (P) => await P.to({ hipR: 0 }, 260, (t) => t * t) && (root.BodySounds && BodySounds.play('stamp'), P.to({ y: 3 }, 60)) && P.to({ y: 0 }, 160) },
+    // from the side: the foot goes back, and the ball rolls as far as he pulled it
+    kickBall: { from: 0, to: 60, goal: 22, point: 'footR', set: (v) => ({ ball: 1, hipR: -v * 0.7, kneeR: -v * 0.8, armR: v * 0.4, armL: -v * 0.3 }), hang: [-1, -1],
+      after: async (P, v) => await P.to({ hipR: 24, kneeR: -8 }, 150, (t) => t * t) && (root.BodySounds && BodySounds.play('stamp'), P.to({ hipR: 44, kneeR: 0, ballX: 50, ballR: 40 }, 110, (t) => t)) && P.to({ hipR: 0, armR: 0, armL: 0, ballX: 60 + v * 8, ballR: 60 + v * 8 }, 700 + v * 14, (t) => 1 - (1 - t) * (1 - t)) },
+    // both hands come together: he moves one, the other does the same
+    handsIn: (C) => { const y = C.point('chest', {})[1] + 85 * C.size, n = C.mid(), out = C.both([n - 125 * C.size, y]), shut = C.both([n - 26 * C.size, y]);
+      return { from: 0, to: 1, goal: 0.75, point: 'handR', set: (v) => mix(out, shut, v), hang: [-1.2, 0.4],
+        after: async (P) => { await P.to(shut, 120); if (root.BodySounds) BodySounds.play('clap'); await P.to(mix(out, shut, 0.4), 220); await P.to(shut, 150); if (root.BodySounds) BodySounds.play('clap'); return P.to(shut, 500); } }; },
+    // down, and let go: the lower he pulls, the higher the jump
+    down: (C) => ({ from: 0, to: 34, goal: 13, point: 'tummy', set: (v) => jumpFrom(C, v), hang: [1.6, 0],
+      after: async (P, v) => { const flat = Object.fromEntries(Object.keys(jumpFrom(P, v)).map((k) => [k, 0]));
+        return await P.to(Object.assign({}, flat, { y: -(30 + v * 1.7) * P.size, armR: 60, armL: 60 }), 330, (t) => 1 - (1 - t) * (1 - t)) && await P.to(flat, 300, (t) => t * t) && (root.BodySounds && BodySounds.play('stamp'), P.to({ y: 4 }, 70)) && P.to({ y: 0 }, 160); } }),
+    // the glass comes up and tips: the water goes down as far as he tips it, and the head comes up
+    tipGlass: (C) => { const m = C.point('mouth', Object.assign({}, C.base, { head: 0 })), low = C.reach('handR', [m[0] + 90, m[1] + 210]), up = C.reach('handR', [m[0] + 34, m[1] + 14]), k = (v, a, b) => Math.max(0, Math.min(1, (v - a) / (b - a)));
+      return { from: 0, to: 1, goal: 0.85, point: 'handR', hang: [1.2, 0.4], set: (v) => Object.assign(mix(low, up, k(v, 0, 0.55)), { glass: 1, glassR: -62 * k(v, 0.5, 1), drink: k(v, 0.55, 1), head: 14 - 22 * k(v, 0.4, 1) }),
+        at: (v) => { const p = C.point('handR', mix(low, up, k(v, 0, 0.55))); return [p[0] + 20, p[1] - 70 * k(v, 0.5, 1)]; },
+        after: async (P) => { P.base = Object.assign({}, P.base, { head: 0 }); await P.to({ drink: 1 }, 700); return P.to(Object.assign({ glass: 0, glassR: 0, head: 0 }, { armR: P.base.armR, elbowR: P.base.elbowR }), 700); } }; },
+    // one bite of the banana (bite: which one, of three): the warm light spreads a little further each time
+    bite: (C, b) => { const n = b.bite || 1, m = C.point('mouth', {}), low = C.reach('handR', [m[0] + 100, m[1] + 200]), up = C.reach('handR', [m[0] + 26, m[1] + 118 - n * 20]);
+      return { from: 0, to: 1, goal: 0.8, point: 'handR', hang: [1.2, 0.4], set: (v) => Object.assign(mix(low, up, v), { banana: 1, bananaBite: (n - 1) * 0.17, energy: (n - 1) * 0.34 }),
+        after: async (P) => { await P.to(up, 140); await P.to({ bananaBite: n * 0.17 }, 80); await P.to({ nod: 1 }, 180); await P.to({ nod: 0 }, 220); await P.to({ energy: n * 0.34 }, 900); P.base = Object.assign({}, P.base, { energy: n * 0.34 });
+          return n < 3 ? P.to(low, 420) : P.to({ banana: 0, armR: P.base.armR, elbowR: P.base.elbowR }, 500); } }; },
+    // up off the chair, and then a run on the spot
+    standUp: (C) => { const sat = Object.assign({}, C.base), up = Object.fromEntries(Object.keys(sat).map((k) => [k, k === 'chair' ? 1 : 0]));
+      return { from: 0, to: 1, goal: 0.7, point: 'headTop', hang: [1.3, 0], set: (v) => { const o = mix(sat, up, v); delete o.y; return Object.assign(C.ground(o), { energy: 1 }); },
+        after: async (P) => { P.base = {}; await P.to(Object.assign({}, up, { energy: 1 }), 300); await P.to({ chair: 0 }, 300); await P.play('run'); return true; } }; },
   };
 
   /* ---------- the two pictures ---------- */
@@ -279,6 +315,18 @@
         tummy: one([[214, 320], [256, 320], [258, 400], [214, 400]]),
       },
       anchors: { head: [222, 30], mouth: [288, 122], ear: [212, 90], arm: [192, 320], hand: [196, 498], leg: [204, 640], foot: [230, 876], tummy: [246, 360] } });
+  }
+  if (A && ART.side) {
+    // the same picture, sitting on the chair, tired (the questions about food and water)
+    const probe = document.createElementNS(NSVG, 'g'); probe.innerHTML = svg('side'); const seat = SIT(control(probe.firstChild));
+    A.addView('seated', { box: [-60, 0, 560, 900], draw: () => svg('side', null, seat), hits: {}, anchors: {} });
+  }
+  // three people together: an older person, me, and a baby on a mat. hand, handElder and handBabe are the hands on the page's left
+  if (A && ART.baby && ART.older) {
+    const G = { elder: [0, 8, 2.1], me: [420, 0, 1], babe: [905, 356, 1.17] }, at = (who, p) => [G[who][0] + p[0] * G[who][2], G[who][1] + p[1] * G[who][2]];
+    const spot = { hand: at('me', [500 - A.anchor('front', 'hand')[0], A.anchor('front', 'hand')[1]]), handElder: at('elder', [20, 230]), handBabe: at('babe', [24, 218]) };
+    A.addView('three', { box: [-20, 0, 1240, 916], draw: () => Object.keys(G).map((w) => '<g data-who="' + w + '" transform="translate(' + G[w][0] + ' ' + G[w][1] + ') scale(' + G[w][2] + ')">' + (w === 'babe' ? VIEWS.babe.under : '') + svg({ me: 'body', elder: 'older', babe: 'baby' }[w]) + '</g>').join(''),
+      hits: { hand: [{ c: spot.hand, r: 46 }], handElder: [{ c: spot.handElder, r: 46 }], handBabe: [{ c: spot.handBabe, r: 38 }] }, anchors: Object.assign({ head: at('me', [250, 40]) }, spot) });
   }
   // a child who uses a wheelchair: one still picture
   const chair = (root.BodyCutouts || {})['person-chair'];

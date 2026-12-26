@@ -12,7 +12,8 @@
                                           body's own left/right; place: put the tag left/right of the picture)
      { move: 'Wave your hands!' }         the figure asks the child to move his own body; then a big key, "I did it". No timer
      { enter: 'me' }                      the paper person that can move (person.js); 'kid' is the child
-     { does: 'nod' }                      with a label, or a move: the person does it (BodyPerson.MOVES)
+     { guest: 'kidFace', set, say }        somebody else's picture comes in on its own card (set: the numbers it starts with)
+     { does: 'nod', who }                 with a label, a move or a line: the person does it (BodyPerson.MOVES)
      { close: view, from: id, say }       a close-up lifts off the body and glides across; a pencil ring stays where it came from
                                              (BodyArt.where), so he always knows what it is (Kas)
      { prop: name, out: id }                 an organ on its own comes out of that part (or out of a thing on the page)
@@ -30,7 +31,8 @@
    His hand moves it, with a paper tag and the paper hand showing the way once (hands.js; more in theatre.js):
      { pull: 'armUp', tag: 'lift', ask, then }        the person: BodyPerson.PULLS
      { slide: thing, to: place, tag, ask, then }, { twist: thing, to: degrees, tag, ask, then }     things on the page
-     { brush: thing, on: part or thing, rub: thing, tag, ask, then }                                 over a place, stroke by stroke
+     { brush: thing, on: part or thing, rub: thing, tag, ask, then }                                 over a place, stroke by stroke (own: 'comb': the figure's own way of changing where he has been; putAway: the tool goes)
+     { dragTag: id, word, tie: true, does, who, start }    a word he hangs on one of several people ('three'), who then moves
    Moves added for Years 3 and 4 (scenes-y34.js):
      { become: view, which: 'body' }      the figure (or close-up) turns into another picture of itself: its skeleton
                                           shows, its arm bends. { tap: id, becomes: view }: he does it by tapping
@@ -69,27 +71,50 @@
     ], end: 'Now you find more.', first: 'foot' },
 
     face: { beats: [
-      { enter: 'front' },
-      { close: 'face', from: 'head', say: 'Let’s look closely at my face.' },
-      { label: 'eye', say: 'These are my eyes.' },
-      { move: 'Blink your eyes!' },
-      { label: 'nose', place: 'left', say: 'This is my nose.' },
-      { label: 'mouth', say: 'This is my mouth.' },
-      { label: 'ear', say: 'These are my ears.' },
+      { enter: 'me' },
+      { close: 'myFace', from: 'head', say: 'Let’s look closely at my face.' },
+      { label: 'eye', does: 'blink', say: 'These are my eyes.' },
+      { label: 'nose', does: 'nose', place: 'left', say: 'This is my nose.' },
+      { label: 'mouth', does: 'open', say: 'This is my mouth.' },
+      { label: 'ear', does: 'ears', say: 'These are my ears.' },
       { clear: true },
-      { tap: 'ear', ask: 'Tap my ears.', then: 'Yes! My ears.' },
+      { pull: 'eyelids', tag: 'pull', ask: 'Pull my eyes shut.', then: 'My eyes close.' },
+      { pull: 'chin', tag: 'pull', ask: 'Pull my chin down.', then: 'My mouth opens wide.' },
+      { move: 'Now you. Shut your eyes, then open them.', does: 'shut' },
+      { guest: 'kidFace', set: { messy: 1 }, say: 'I have no hair on my head. This child has hair.' },
+      { label: 'hair', place: 'left' },
+      { clear: true },
+      { prop: 'hairbrush', to: 'hair', off: [1.3, 0.2], h: 210 },
+      { brush: 'hairbrush', on: 'hair', own: 'comb', w: 380, h: 150, r: 95, need: 0.6, putAway: true, tag: 'brush', ask: 'Brush the child’s hair.', then: 'Now the hair is smooth.' },
     ], end: 'Now you find more.', first: 'ear' },
 
     name: { beats: [
-      { enter: 'front' },
-      { say: 'When a part glows, I say its name.' },
-      { glow: 'head', say: 'Head!' },
-      { words: ['head', 'foot'], answer: 'head', watch: true, say: 'I pick its name.', ask: 'What is it called?', then: 'Yes! Head.' },
-      { clear: true },
-      { glow: 'leg', side: 'left', say: 'Leg!' },
-      { words: ['arm', 'leg'], answer: 'leg', ask: 'What is it called?', then: 'Yes! Leg.' },
-      { clear: true },
-    ], end: 'Now you name more.', first: 'leg' },
+      { enter: 'three' },
+      { does: 'wave', who: 'me', say: 'This is my hand.' },
+      { does: 'wave', who: 'babe', say: 'This is a baby’s hand. It is small.' },
+      { does: 'wave', who: 'elder', say: 'This is an older person’s hand. It has wrinkles.' },
+      { say: 'They are all hands.' },
+      { dragTag: 'hand', word: 'hand', does: 'wave', who: 'me', tie: true, start: [[0.94, 0.36], [0.8, 0.25]], ask: 'Hang the word on my hand.', then: 'This is a hand.' },
+      { dragTag: 'handBabe', word: 'hand', does: 'wave', who: 'babe', tie: true, start: [[0.94, 0.36], [0.8, 0.25]], ask: 'Hang it on the baby’s hand.', then: 'This is a hand too.' },
+      { dragTag: 'handElder', word: 'hand', does: 'wave', who: 'elder', tie: true, start: [[0.94, 0.36], [0.8, 0.25]], ask: 'Hang it on the older person’s hand.', then: 'This is a hand too.' },
+      { does: 'wave', who: 'all', say: 'Big or small, they are all hands.' },
+    ], end: 'Now you name more.', first: 'hand' },
+
+    useit: { beats: [
+      { enter: 'me' },
+      { does: 'punt', say: 'My foot kicks.' },
+      { does: 'clap', say: 'My hands clap.' },
+      { does: 'jump', say: 'My legs jump.' },
+      { does: 'eat', say: 'My mouth eats.' },
+      { does: 'wave', say: 'My hand waves.' },
+      { does: 'hug', say: 'My arms hug.' },
+      { become: 'side', which: 'body' },
+      { pull: 'kickBall', tag: 'pull', ask: 'Pull my foot back, then let go.', then: 'My foot kicks the ball.' },
+      { become: 'me', which: 'body' },
+      { pull: 'handsIn', tag: 'push', ask: 'Push my hands together.', then: 'My hands clap.' },
+      { pull: 'down', tag: 'pull', ask: 'Pull me down, then let go.', then: 'My legs jump!' },
+      { move: 'Now you. Clap your hands.', does: 'clap' },
+    ], end: 'Now you find more.', first: 'leg' },
 
     more: { beats: [
       { enter: 'front' },

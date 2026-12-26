@@ -21,6 +21,7 @@
   function control(g) {
     const F = ART[g.dataset.faceOf], all = (n) => [...g.querySelectorAll('[data-face="' + n + '"]')], one = (n) => all(n)[0], M = F.mouth, clip = g.parentNode.querySelector('clipPath path'), base = g.querySelector('image');
     const lids = all('lid'), lash = all('lash'), show = (e, on) => { if (e) { if (on) e.removeAttribute('display'); else e.setAttribute('display', 'none'); } };
+    let holes = null, C = null;
     const drop = (a) => (a.mouth || 0) * M.w * 0.62;
     function draw(a) {
       F.eyes.forEach((e, i) => {
@@ -43,7 +44,7 @@
         const e = one(p), at = F.parts[p].at, k = 1 + 0.22 * (v || 0); show(e, v > 0.01);
         e.setAttribute('transform', 'translate(' + n2(at[0] * (1 - k)) + ' ' + n2(at[1] * (1 - k)) + ') scale(' + k.toFixed(3) + ')');
       });
-      const messy = one('messy'); if (messy) { show(messy, a.messy > 0.01); messy.setAttribute('opacity', Math.min(1, a.messy || 0)); if (base) base.style.opacity = a.messy > 0.98 ? 0 : 1; }
+      const messy = one('messy'); if (messy) { show(messy, a.messy > 0.01); messy.setAttribute('opacity', Math.min(1, a.messy || 0)); if (base) base.style.opacity = a.messy > 0.98 && !holes ? 0 : 1; }
       const b = one('brush'), cut = (root.BodyCutouts || {}).hairbrush;
       show(b, a.brush > 0.01 && a.brush < 0.99);
       if (a.brush && cut && F.hair) {
@@ -53,8 +54,20 @@
         b.setAttribute('transform', 'translate(' + n2(x0 + (i - 1) * -f * 8) + ' ' + n2(y0 + F.box[3] * 0.24 * f) + ')');
       }
     }
+    // the brush goes over it: the hair is tidy only where it has been
+    function comb(x, y, r) {
+      if (!holes) {
+        const id = 'comb' + ++count, messy = one('messy'); if (!messy) return;
+        const m = document.createElementNS('http://www.w3.org/2000/svg', 'mask'), b = F.box, big = 'x="' + (b[0] - b[2]) + '" y="' + (b[1] - b[3]) + '" width="' + b[2] * 3 + '" height="' + b[3] * 3 + '"';
+        m.id = id; m.setAttribute('maskUnits', 'userSpaceOnUse'); ['x', 'y', 'width', 'height'].forEach((k, i) => m.setAttribute(k, [b[0] - b[2], b[1] - b[3], b[2] * 3, b[3] * 3][i]));
+        m.innerHTML = '<rect ' + big + ' fill="#fff"/><g filter="url(#' + id + 'f)"></g><filter id="' + id + 'f"><feGaussianBlur stdDeviation="3"/></filter>'; g.prepend(m);
+        messy.setAttribute('mask', 'url(#' + id + ')'); holes = m.querySelector('g'); draw(C.a);
+      }
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r); holes.appendChild(c);
+    }
     const POINT = { eyes: (a) => { const e = F.eyes[0]; return [e.at[0], e.at[1] - e.up + (a.eyes || 0) * (e.up + e.down)]; }, chin: (a) => [M.chin[0], M.chin[1] + drop(a) - M.w * 0.12] };
-    return N(g, draw, MOVES, { who: g.dataset.faceOf, face: true, PULLS, point(n, o) { return (POINT[n] || POINT.chin)(Object.assign({}, this.a, o)); } });
+    C = N(g, draw, MOVES, { who: g.dataset.faceOf, face: true, PULLS, comb, combDone: () => C.to({ messy: 0 }, 400), point(n, o) { return (POINT[n] || POINT.chin)(Object.assign({}, this.a, o)); } });
+    return C;
   }
   function of(el) { const g = el && (el.matches && el.matches('.face') ? el : el.querySelector('.face')); return g ? g.bodyFace || (g.bodyFace = control(g)) : null; }
 
@@ -72,10 +85,11 @@
     chin: { from: 0, to: 1, goal: 0.6, point: 'chin', set: (v) => ({ mouth: v }), hang: [1.1, 0.3], after: async (P) => { await new Promise((r) => setTimeout(r, 700)); return P.to({ mouth: 0 }, 420); } },
   };
   /* ---------- the pictures ---------- */
+  const oval = ([x, y], w, h) => ({ p: Array.from({ length: 18 }, (_, i) => [x + w * Math.cos(i * Math.PI / 9), y + h * Math.sin(i * Math.PI / 9)]) });
   if (A) for (const [name, F] of Object.entries(ART)) {
     const c = (p, k) => ({ c: p.at, r: Math.max(p.r[0], p.r[1]) * (k || 1) }), P = F.parts, view = name === 'me' ? 'myFace' : name + 'Face', b = F.box;
     const hits = Object.assign(name === 'me' ? Object.assign({}, A.hits('face')) : {}, {
-      eye: F.eyes.map((e) => ({ c: e.at, r: e.w * 1.2 })), nose: [c(P.nose, 0.95)], mouth: [{ c: [F.mouth.at[0], F.mouth.at[1] + F.mouth.lip * 0.3], r: F.mouth.w * 0.95 }], ear: [c(P.earR, 0.95), c(P.earL, 0.95)],
+      eye: F.eyes.map((e) => ({ c: e.at, r: e.w * 1.2 })), nose: [c(P.nose, 0.95)], mouth: [oval([F.mouth.at[0], F.mouth.at[1] + F.mouth.lip * 0.35], F.mouth.w * 1.08, F.mouth.w * 0.5)], ear: [c(P.earR, 0.95), c(P.earL, 0.95)],
     });
     if (F.hair) hits.hair = [{ p: F.hair }];
     const anchors = { eye: F.eyes[1].at, nose: P.nose.at, mouth: F.mouth.at, ear: P.earL.at }; if (F.hair) anchors.hair = [b[0] + b[2] * 0.42, b[1] + b[3] * 0.12];

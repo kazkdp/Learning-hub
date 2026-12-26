@@ -1,4 +1,4 @@
-/* My Body – chapter 1: the outside of my body (ch-outside.js). 15 stages, Reception to Year 2.
+/* My Body – chapter 1: the outside of my body (ch-outside.js). 16 stages, Reception to Year 2.
    What each stage teaches, shows and asks is Kas's lesson plan (wave 1, agreed 21 Dec 2026); its scene is in scenes.js.
    Moving on is the hub's shared ladder (kit/ladder.js, RULES.md §4). Stage ids never change: the saved
    progress and kit/curriculum.js ("science/human-body/outside.html") use them.
@@ -44,6 +44,32 @@
   const BIG1 = [go('arm', 'leg'), go('head', 'foot'), go('foot', 'hand')];
   const BIG2 = [go('tummy', 'head', 'leg'), go('hand', 'foot', 'head'), go('leg', 'arm', 'tummy')];
 
+  const on = (view, list) => list.map((g) => ({ ...g, view }));
+  const FACE1 = [
+    { id: 'eye', with: ['mouth'], ask: 'Close my eyes.', clue: 'My eyes are above my nose.', do: 'shut', then: 'My eyes close.' },
+    { id: 'mouth', with: ['nose'], ask: 'Open my mouth.', clue: 'My mouth is under my nose.', do: 'open', then: 'My mouth opens wide.' },
+    { id: 'ear', with: ['eye'], ask: 'Touch my ears.', clue: 'My ears are at the sides.', do: 'ears', then: 'These are my ears.' }];
+  const FACE2A = { id: 'nose', with: ['ear', 'mouth'], ask: 'Touch my nose.', clue: 'My nose is in the middle.', do: 'nose', then: 'This is my nose.' };
+  const HAIR = { id: 'hair', with: ['ear', 'nose'], ask: 'Brush the child\u2019s hair.', clue: 'Hair grows on top of the head.', do: 'hair', then: 'Now the hair is smooth.' };
+  // the same parts on people of every age: a part glows and he picks its name, or he finds it
+  const named = (id, view, clue, ...wrong) => ({ id, view, with: wrong, ask: 'What is this called?', clue, then: 'This is a ' + id + '.' });
+  const find = (id, view, ask, clue, ...wrong) => ({ id, view, with: wrong, ask, clue, then: 'This is ' + (/^[aeiou]/.test(id) ? 'an ' : 'a ') + id + '.' });
+  // what each part can do; the right answer does it
+  const USE = {
+    foot: { id: 'foot', view: 'me', with: ['hand'], ask: 'What kicks the ball?', pic: 'ball', clue: 'The ball is on the ground.', do: 'punt', then: 'My foot kicks the ball.' },
+    clap: { id: 'hand', view: 'me', with: ['foot'], ask: 'What claps?', clue: 'They are at the ends of my arms.', do: 'clap', then: 'My hands clap.' },
+    leg: { id: 'leg', view: 'me', with: ['arm'], ask: 'What jumps?', clue: 'They go down to my feet.', do: 'jump', then: 'My legs jump!' },
+    cup: { id: 'hand', view: 'me', with: ['ear', 'foot'], ask: 'What picks up the cup?', pic: 'cup', clue: 'It has fingers to hold with.', do: 'cup', then: 'My hand picks up the cup.' },
+    head: { id: 'head', view: 'me', with: ['hand', 'foot'], ask: 'What nods to say yes?', clue: 'It is at the top.', do: 'nod', then: 'My head nods. Yes!' },
+    mouth: { id: 'mouth', view: 'myFace', with: ['ear', 'nose'], ask: 'What eats the apple?', pic: 'apple', clue: 'It has teeth inside.', do: 'chew', then: 'My mouth eats the apple.' },
+    hug: { id: 'arm', view: 'me', with: ['leg', 'head'], ask: 'What gives a hug?', clue: 'They go round somebody.', do: 'hug', then: 'My arms hug.' },
+    wave: { id: 'hand', view: 'me', with: ['foot', 'tummy'], ask: 'What waves goodbye?', clue: 'It is at the end of my arm.', do: 'wave', then: 'My hand waves goodbye.' },
+  };
+  const BANKS = { close: [
+    { q: 'Which one is a hand?', look: 'find', a: 'hand-close-old', opts: ['hand-close-old', 'foot', 'ear'], names: { 'hand-close-old': 'hand', foot: 'foot', ear: 'ear' }, tip: 'Look for fingers.', after: 'This is a hand.' },
+    { q: 'Which one is a foot?', look: 'find', a: 'foot', opts: ['foot', 'hand-close-young', 'ear'], names: { 'hand-close-young': 'hand', foot: 'foot', ear: 'ear' }, tip: 'Look for toes.', after: 'This is a foot.' },
+  ] };
+
   const STAGES = [
     { id: 'big', name: 'Big parts', short: 'Big parts', band: 'eyfs', skill: 'Body parts',
       line: 'My big parts: head, arms, hands, legs, feet and tummy.',
@@ -54,20 +80,33 @@
       ],
       // another day: the same questions on the child (when the lesson comes back as a review)
       another: [{ k: 'tap', goes: BIG1.concat(BIG2), views: ['kid'] }] },
-    { id: 'face', name: 'My face', short: 'My face', band: 'eyfs', skill: 'Parts of the face', same: true,
-      line: 'My face has eyes, a nose, a mouth and ears.',
+    { id: 'face', name: 'My face', short: 'My face', band: 'eyfs', skill: 'Parts of the face',
+      line: 'My face has eyes, a nose, a mouth and ears. Hair grows on top of the head.',
       steps: [
-        { note: '2 parts glow', mix: [{ k: 'tap', pool: FACE, n: 2, views: ['face'] }] },
-        { note: '3 parts glow', mix: [{ k: 'tap', pool: FACE, n: 3, views: ['face'] }] },
-        { note: 'The whole face', mix: [{ k: 'tap', pool: FACE, n: 0, views: ['face'] }] },
-      ] },
+        { note: '2 parts glow', mix: [{ k: 'tap', goes: on('myFace', FACE1) }] },
+        { note: '3 parts glow', mix: [{ k: 'tap', goes: on('myFace', [FACE2A]).concat(on('kidFace', [HAIR])) }] },
+        { note: 'The whole face, nothing glows', mix: [{ k: 'tap', goes: on('kidFace', FACE1.concat(FACE2A, HAIR)), n: 0 }] },
+      ],
+      another: [{ k: 'tap', goes: on('babeFace', FACE1.concat(FACE2A)).concat(on('elderFace', FACE1.concat(FACE2A))) }] },
     { id: 'name', name: 'What is it called?', short: 'Names', band: 'eyfs', skill: 'Naming body parts',
-      line: 'A part glows. Pick its name.',
+      line: 'Big or small, young or old, everybody has the same parts.',
       steps: [
-        { note: '2 names, read after a pause', mix: [{ k: 'name', pool: BIG, n: 2, views: ['front'] }, { k: 'name', pool: FACE, n: 2, views: ['face'] }] },
-        { note: '3 names', mix: [{ k: 'name', pool: BIG, n: 3, views: ['front'] }, { k: 'name', pool: FACE, n: 3, views: ['face'] }] },
-        { note: '3 names, parts close together', mix: [{ k: 'name', pool: BIG, n: 3, near: true, views: ['front'] }, { k: 'name', pool: FACE, n: 3, views: ['face'] }] },
-      ] },
+        { note: 'It glows: 2 names', mix: [{ k: 'name', goes: [
+          named('foot', 'kid', 'It is at the end of the leg.', 'hand'), named('hand', 'babe', 'It is at the end of the arm.', 'head'), { ...named('mouth', 'myFace', 'I eat with it.', 'ear'), do: 'open', then: 'This is my mouth.' }] }] },
+        { note: 'Find it on other people; name it from 3', mix: [
+          { k: 'tap', goes: [find('foot', 'babe', 'Find the baby\u2019s foot.', 'Feet are at the ends of legs.', 'hand', 'tummy'), { ...find('ear', 'elderFace', 'Find the older person\u2019s ear.', 'It is at the side of the head.', 'nose', 'mouth'), do: 'ears' }] },
+          { k: 'name', goes: [named('leg', 'kid', 'It goes from the body down to the foot.', 'arm', 'foot')] }] },
+        { note: 'Three close-ups, no words', mix: [{ k: 'choose', bank: 'close' }] },
+      ],
+      another: [{ k: 'tap', goes: [find('hand', 'chairKid', 'Find the hand.', 'Hands are at the ends of arms.', 'foot', 'head'), find('foot', 'chairKid', 'Find the foot.', 'Feet are at the ends of legs.', 'hand', 'head'), { ...find('head', 'chairKid', 'Find the head.', 'The head is at the top.', 'hand', 'foot'), then: 'This is the head.' }] }] },
+    { id: 'useit', name: 'What my body can do', short: 'What I can do', band: 'eyfs', skill: 'What body parts do',
+      line: 'I kick with my foot. I clap with my hands. I jump with my legs. I eat with my mouth.',
+      steps: [
+        { note: '2 parts glow', mix: [{ k: 'tap', goes: [USE.foot, USE.clap, USE.leg] }] },
+        { note: '3 parts glow', mix: [{ k: 'tap', goes: [USE.cup, USE.head, USE.mouth] }] },
+        { note: 'Hug and wave', mix: [{ k: 'tap', goes: [USE.hug, USE.wave] }] },
+      ],
+      another: [{ k: 'tap', goes: [{ ...USE.foot, view: 'kid' }, { ...USE.clap, view: 'kid' }, { ...USE.mouth, view: 'kidFace' }, { ...USE.wave, view: 'kid' }] }] },
     { id: 'more', name: 'More parts', short: 'More parts', band: 'y1', skill: 'Body parts', same: true,
       line: 'More of me: neck, shoulders, elbows, knees and chest.',
       steps: [
@@ -154,7 +193,7 @@
 
   window.BodyChapters = window.BodyChapters || {};
   window.BodyChapters.outside = {
-    id: 'outside', title: 'The outside of my body', short: 'Outside', emoji: '🧍', STAGES,
+    id: 'outside', title: 'The outside of my body', short: 'Outside', emoji: '🧍', STAGES, BANKS,
     words: { item: 'question', items: 'questions', expert: 'Body expert', expertLine: 'You know every part on the outside of the body.' },
   };
 })();

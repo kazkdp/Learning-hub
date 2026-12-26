@@ -139,7 +139,7 @@
   function makeBody(view) {
     // (a wide picture, like the ear from the side, is as wide as the page allows, a little below the speech card)
     const b = A.box(view), k = Math.min(LAY.bodyH / b[3], W * 0.86 / b[2]), w = b[2] * k, h = b[3] * k, low = h < LAY.bodyH * 0.9;
-    const d = el('div', 'th-fig'); d.innerHTML = figureInner(view);
+    const d = el('div', 'th-fig'); d.innerHTML = figureInner(view); if (window.BodyPerson) BodyPerson.of(d);   // (a pose of its own is put on)
     const f = mover(d, w, h);
     Object.assign(f, { view, b, k, kind: 'body', home: W / 2, homeY: LAY.bodyY + LAY.bodyH / 2 + (low ? 30 : 0) });
     f.set({ x: W / 2, y: f.homeY });
@@ -174,7 +174,7 @@
   }
   // does a front, back or face picture have this part on both sides?
   function pairOf(f, id) {
-    if (!/^(front|back|face|me$|kid$|skeletonFig|muscles)/.test(f.view)) return false;
+    if (!/^(front|back|face|myFace|kidFace|babeFace|elderFace|me$|kid$|babe$|elder$|chairKid$|skeletonFig|muscles)/.test(f.view)) return false;
     const mid = f.b[0] + f.b[2] / 2, far = f.b[2] * 0.03;
     const xs = (A.hits(f.view)[id] || []).map((sh) => (sh.c ? sh.c[0] : sh.p.reduce((t, q) => t + q[0], 0) / sh.p.length) - mid);
     return xs.some((x) => x < -far) && xs.some((x) => x > far);
@@ -282,7 +282,8 @@
     // a part he has two of (hips, thighs, eyebrows): the pointer goes to the one on the tag's side, not across the body
     if (beat.place && !beat.side && (p[0] < f.x) !== (beat.place === 'left') && pairOf(f, id)) p = [2 * f.x - p[0], p[1]];
     const text = beat.tag || (AT.BY[id] ? AT.BY[id].name : id);
-    const at = tagPlace(f, p, text, beat.place, beat.dx);
+    // tied: the tag hangs from the part on a short thread (one of several people, so that nobody else is in the way)
+    const at = beat.tie ? { x: p[0], y: Math.min(H - 40, p[1] + 92), tw: 40 + text.length * 19, side: 'below' } : tagPlace(f, p, text, beat.place, beat.dx);
     const t = tagEl(text, at.x, at.y);
     const L = { id, el: t, x: at.x, y: at.y, tw: at.tw, side: at.side };
     labels.push(L);
@@ -290,6 +291,7 @@
     await tween(300, (k) => { t.style.opacity = k; t.style.transform = 'translate(-50%,-50%) rotate(' + t.dataset.r + 'deg) scale(' + lerp(0.86, 1, k) + ')'; }, easeOut);
     const up = { above: 34, below: -34 }[at.side] || 0;
     const sx = up ? at.x : at.side === 'left' ? at.x + at.tw / 2 + 6 : at.x - at.tw / 2 - 6;
+    if (beat.tie) { L.g = pathEl('M' + sx + ' ' + (at.y - 30) + 'L' + p[0] + ' ' + (p[1] + 14)); return drawOn(L.g, 220); }
     const ptr = pointer(sx, at.y + up, p[0], p[1]); L.g = ptr.g;
     return ptr.draw();
   }
@@ -626,6 +628,15 @@
     await c.to({ lift: 0 }, 260, easeOut);
     return ok;
   }
+  // Somebody else's picture, on its own card: it comes in from the side of the page, never out of my body.
+  async function guest(b) {
+    if (close) await closeBack();
+    await clearLabels();
+    const c = makeClose(b.guest); c.guest = true; close = c;
+    const P = window.BodyPerson && BodyPerson.of(c.el); if (P && b.set) P.set(b.set);
+    c.set({ x: W + c.w / 2 + 40, y: c.at.top + c.h / 2 });
+    return (await Promise.all([body ? body.to(Object.assign({ y: body.y }, LAY.aside), 800) : true, c.to({ x: c.at.x }, 900, easeOut)])).every(Boolean);
+  }
   // The pencil ring round a place on the body. It is part of the figure, so it moves with it.
   function ringOn(f, P) {
     unring(f);
@@ -640,6 +651,7 @@
     const c = close; if (!c) return true;
     await clearLabels();
     close = null;
+    if (c.guest) { const ok = await c.to({ x: W + c.w / 2 + 40 }, 600); c.el.remove(); return ok; }
     await c.to({ lift: 1 }, 200);
     const P = body && A.where(c.view);
     const back = (P && figPoint(body, P.at)) || (body && partPoint(body, to || 'head')) || [W / 2, H / 2];
@@ -690,6 +702,8 @@
     scene.beats.forEach((b) => { const P = b.pose && posesOf('front')[b.pose]; if (P) new Image().src = P.src; });
   }
   async function enter(view, out) {
+    const was = body;
+    if (was) { await clearLabels(); await was.to({ o: 0 }, 350); was.el.remove(); }   // somebody else, or another place
     body = makeBody(view || 'front');
     if (out && propOf(out[0])) {                         // it comes out of the things on the page (an animal's jaw, out of the animal)
       const P = out.map(propOf).filter(Boolean), mid = (k) => P.reduce((t, m) => t + m[k], 0) / P.length, y = body.y;
@@ -928,12 +942,13 @@
   }
   // Put a name on the picture: he drags the paper word to its part (the same as in the puzzles).
   async function dragTag(b) {
-    const f = current(), id = b.dragTag, word = AT.BY[id].name, target = partPoint(f, id);
+    const f = current(), id = b.dragTag, word = b.word || AT.BY[id].name, target = partPoint(f, id);
     const d = el('div', 'th-prop th-loose'); d.innerHTML = '<div class="th-word">' + esc(word) + '</div>';
     const m = mover(d, 60 + word.length * 22, 84);
-    m.set({ x: LAY === TALL ? W - 140 : W * 0.8, y: H * 0.5, o: 0 });
+    const from = b.start && (LAY === TALL ? b.start[1] : b.start[0]);
+    m.set({ x: from ? W * from[0] : LAY === TALL ? W - 140 : W * 0.8, y: H * (from ? from[1] : 0.5), o: 0 });
     await m.to({ o: 1 }, 300);
-    const put = async () => { await m.to({ o: 0 }, 160); d.remove(); return label(id, { glow: false }); };
+    const put = async () => { await m.to({ o: 0 }, 160); d.remove(); const P = b.does && whoOf(f, b.who); await label(id, { glow: false, tie: b.tie, tag: b.word }); if (P) P.play(b.does); };
     return dragBeat(b, m, target, { placed: put });
   }
 
@@ -943,6 +958,8 @@
      { twist: thing, to: degrees, tag, … }    a thing turns (a tap, a lamp's knob): up to three quarters of the way round
      { brush: thing, on: part or thing, rub: thing, … }   a tool goes over a place; what it rubs away (rub) goes only where it was
      drives: a name in Theatre.drives: drives[name](0 to 1, the beat) makes something else follow it. rest: false leaves it there. */
+  // the person in a picture (who: one of several)
+  const whoOf = (f, who) => f && window.BodyPerson && BodyPerson.of(who ? f.el.querySelector('[data-who="' + who + '"]') : f.el);
   const drives = { water: (v) => BodySounds.level('water', v) };
   const HOST = () => { const my = run; return { root, W, H, el, spot, live: () => live(my), ink: (d) => pathEl(d) }; };
   async function byHand(b, act) {
@@ -960,11 +977,12 @@
     return BodyHands.follow(HOST(), way);
   });
   async function pullPerson(b) {
-    const f = current(), P = BodyPerson.of(f && f.el), M = BodyPerson.PULLS[b.pull];
+    const f = current(), P = whoOf(f); let M = P && (P.PULLS || BodyPerson.PULLS)[b.pull], far = 0;
+    if (typeof M === 'function') M = M(P, b);
     if (!P || !M) return true;
-    if (!await pull(b, Object.assign({}, M, { at: (v) => figPoint(f, P.point(M.point, M.set(v))), set: (v) => P.set(M.set(v)) }))) return false;
+    if (!await pull(b, Object.assign({}, M, { at: (v) => figPoint(f, M.at ? M.at(v) : P.point(M.point, M.set(v))), set: (v) => { far = v; P.set(M.set(v)); } }))) return false;
     const said = b.then ? say(b.then) : wait(700);
-    if (M.after) await M.after(P);
+    if (M.after) await M.after(P, far);
     if (!await said) return false;
     return b.rest === false || P.rest(700);
   }
@@ -992,7 +1010,9 @@
     if (!tool) return true;
     const p = on ? [on.x, on.y] : partPoint(f, b.on), w = on ? on.w * on.s * 0.7 : b.w || 160, h = on ? on.h * on.s * 0.6 : b.h || 90, r = b.r || 62;
     const n = Math.max(1, Math.round(h / (r * 1.1))), rows = Array.from({ length: n + 1 }, (_, i) => [p[0] - w / 2, p[0] + w / 2, p[1] - h / 2 + h * i / n]);
-    const wipe = rub && await rubber(rub), drive = drives[b.drives] || (() => {});
+    // what it changes, only where it has been: a loose thing that is rubbed away, or the figure's own way (comb: hair; rub: soap on hands)
+    const P = whoOf(f), own = b.own && P && P[b.own], stagePoint = (x, y) => [f.b[0] + (x - f.x + f.w * f.s / 2) / (f.k * f.s), f.b[1] + (y - f.y + f.h * f.s / 2) / (f.k * f.s)];
+    const wipe = own ? (x, y, q) => own(...stagePoint(x, y), q / (f.k * f.s)) : rub && await rubber(rub), drive = drives[b.drives] || (() => {});
     tool.el.style.zIndex = 8;
     const ok = await byHand(b, () => {
       turnAt = { from: [tool.x, tool.y], via: rows.flatMap(([x0, x1, y], i) => (i % 2 ? [[x1, y], [x0, y]] : [[x0, y], [x1, y]])), to: [rows[n][0], rows[n][2]] };
@@ -1000,6 +1020,8 @@
     });
     if (!ok) return false;
     if (rub) { await rub.to({ o: 0 }, 350); rub.el.remove(); props = props.filter((q) => q !== rub); }   // the last crumbs
+    if (own && P[b.own + 'Done']) await P[b.own + 'Done']();
+    if (b.putAway) { await tool.to({ o: 0 }, 300); tool.el.remove(); props = props.filter((q) => q !== tool); }
     return b.then ? say(b.then) : wait(700);
   }
   /* The figure asks him to move his own body. He takes as long as he likes, and then says so himself. */
@@ -1010,7 +1032,7 @@
     if (P) P.play(b.does);   // the figure does it too
     if (!await speak(b.move)) return false;
     const k = el('button', 'th-did'); k.type = 'button'; k.textContent = 'I did it';
-    k.style.left = (LAY === TALL ? W / 2 : W * 0.8) + 'px'; k.style.top = (LAY === TALL ? H - 190 : H * 0.46) + 'px';
+    k.style.left = (LAY === TALL ? W / 2 : W * (close ? 0.91 : 0.8)) + 'px'; k.style.top = (LAY === TALL ? H - 190 : H * 0.46) + 'px';
     tween(250, (v) => { k.style.opacity = v; }, easeOut);
     turnAt = { to: [parseFloat(k.style.left), parseFloat(k.style.top) + 45] };
     const ok = await new Promise((res) => {
@@ -1031,6 +1053,7 @@
       b = Object.assign({}, b, { watch: false, ask: '', say: b.tell || '' });
     }
     if (b.enter) { const ok = await enter(b.enter, b.out); return ok && b.say ? say(b.say) : ok; }
+    if (b.guest) { const ok = await guest(b); return ok && b.say ? say(b.say) : ok; }
     if (b.close) { const ok = await closeUp(b.close, b.from, b.bare); if (b.say) return say(b.say); return ok; }
     if (b.back) return closeBack(b.back === true ? null : b.back);
     if (b.turn) { const ok = await turnTo(b.turn, b.which); if (b.say) return say(b.say); return ok; }
@@ -1039,7 +1062,7 @@
     if (b.prop) { const ok = await prop(b); if (!ok) return false; if (b.say) return say(b.say); return true; }
     if (b.act) { const said = b.act !== 'shine' && b.say && b.on ? say(b.say) : null; const ok = await act(b.act, b.on && propOf(b.on), b.fast); if (said) return said; if (b.say) return say(b.say); return ok; }
     if (b.label) {
-      const ids = [].concat(b.label), P = b.does && BodyPerson.of(current().el);
+      const ids = [].concat(b.label), P = b.does && whoOf(current(), b.who);
       const sayP = b.say ? say(b.say) : null;
       if (P && !await P.play(b.does)) return false;   // the part moves as it is named; its tag comes when it is still again
       for (const id of ids) if (!await label(id, b)) return false;
@@ -1081,6 +1104,11 @@
     if (b.glow) { const f = current(); if (f) glow(f, b.glow, b.side); if (b.say) return say(b.say); return wait(500); }
     if (b.clear) { hush(); await Promise.all([clearLabels(), b.clear === 'all' ? clearProps() : Promise.resolve()]); return true; }
     if (b.move) return yourBody(b);
+    if (b.does) {   // the figure does it while it says so (who: one, or 'all', of several people)
+      const f = current(), P = b.who === 'all' ? [...f.el.querySelectorAll('[data-who]')].map((e) => BodyPerson.of(e)) : [whoOf(f, b.who)], said = b.say ? say(b.say) : null;
+      const ok = (await Promise.all(P.filter(Boolean).map((q) => q.play(b.does)))).every((x) => x !== false);
+      return ok && (said || wait(300));
+    }
     if (b.say) return say(b.say);
     if (b.pause) return wait(b.pause);
     return true;
