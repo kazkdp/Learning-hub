@@ -55,6 +55,7 @@ LivingScene.lessons['garden-flowers']=(()=>{
     const extra=t=>q.orderCard && q.need.includes(t.name) && !need.includes(t.name);
     let n=0;
     if(options.full)help.remove();
+    let settling=false;
     const picking=items.length?LivingScene.year.carry(api,items,spots,{
       line:q.ask,fit,
       result:{...result,
@@ -72,7 +73,7 @@ LivingScene.lessons['garden-flowers']=(()=>{
         f.held=false;if(s.held===f)s.held=null;
       },
       async land(t,el){
-        t.el.disabled=true;t.el.hidden=true;
+        settling=true;t.el.disabled=true;t.el.hidden=true;
         if(options.land)await options.land(t.f,el.dataset.part);
         else await settle(w,t.f);
         if(options.once && n===0){
@@ -85,55 +86,24 @@ LivingScene.lessons['garden-flowers']=(()=>{
       },
       done:()=>options.once?n===1:!need.length
     }):new Promise(()=>{});
-    if(options.ribbon){
-      const tail=()=>w.toPic(vase+98-56*s.tie,119-14*s.tie);
-      const el=ui.mark('ribbon',tail,'walker');el.dataset.pull='ribbon';
-      const cue=ui.cue('pull',tail,()=>w.toPic(vase,59),k=>s.tie=k*.16,[-7,55]);
-      const tied=new Promise(done=>{
-        let held,busy=false;
-        async function finish(){
-          if(busy || s.held)return;
-          busy=true;cue.clear();const from=s.tie;
-          await w.tween(.18+.86*(1-from),k=>s.tie=w.mix(from,1,k));done(true);
-        }
-        for(const b of [el,cue.tag]){
-          b.onpointerdown=e=>{
-            if(s.held||busy)return;
-            cue.finish();c.stir();b.setPointerCapture(e.pointerId);
-            held={x:e.clientX,at:s.tie};
-          };
-          b.onpointermove=e=>{
-            if(!held)return;
-            c.stir();const dx=held.x-e.clientX;
-            if(Math.abs(dx)>5)held.drag=true;
-            if(held.drag)s.tie=w.clamp(held.at+dx/(56*w.cam.s));
-          };
-          b.onpointerup=()=>{if(held&&(!held.drag||s.tie>.94))finish();held=null;};
-          b.onpointercancel=()=>held=null;
-          b.onclick=e=>{if(!e.detail)finish();};
-        }
-        if(!items.length)c.ready(q.ask,()=>el,null,finish);
+    if(options.finish){
+      const vaseSpot=spots[0],place=vaseSpot.onclick;
+      const finish=new Promise(done=>{
+        vaseSpot.onclick=()=>{
+          if(settling)return;
+          if(s.held)return place?.();
+          s.finished=true;done();
+        };
+        if(options.full)c.ready(q.ask,()=>vaseSpot,null,vaseSpot.onclick);
       });
-      const end=await Promise.race([picking,tied]).then(w.live(w.run));
-      cue.clear();s.finished=!!end;
+      await Promise.race([picking,finish]).then(w.live(w.run));
     }else await picking;
     help.remove();ui.clear();
   }
   async function turn(api){
-    const {w,c}=api,s=start(api,names,{}, {door:0,enter:390});
+    const {w,c}=api,s=start(api);
     const field=LivingScene.field(api);
-    c.write('*open*');
-    const ui=LivingScene.gestures(api),point=()=>w.toPic(-53,-66);
-    const el=ui.mark('door',point);
-    el.dataset.door='shop';el.style.width='31%';el.style.height='54%';el.style.marginLeft='-10%';
-    const cue=ui.cue('open',point,()=>w.toPic(-220,-66),k=>s.door=.18*k,[57,-21]);
-    await new Promise(done=>{
-      el.onclick=cue.tag.onclick=done;c.ready('open',()=>el,null,done);
-    }).then(w.live(w.run));
-    cue.clear();ui.clear();
-    await w.tween(1.13,k=>s.door=k);
-    await Promise.all([field.say('People grow these flowers in *gardens*.'),
-      w.tween(1.32,k=>s.enter=390*(1-k))]);
+    await field.say('People grow these flowers in *gardens*.');
     for(const [i,name] of names.entries()){
       c.write('*'+name+'*');
       await pick(api,{ask:facts[i],choices:[name]},{});
@@ -152,11 +122,15 @@ LivingScene.lessons['garden-flowers']=(()=>{
     await w.tween(.74,k=>s.enter=s.lower=361*(1-k));
     await field.say(free);
     while(!s.finished){
-      if(s.bunch.length)s.tie=0;
       const full=s.bunch.length===5;
-      if(full)c.write('*pull*');
-      await pick(api,{ask:free,choices:[]},{},{ribbon:s.bunch.length>0,once:true,full});
+      c.write(full?'*tap*':free);
+      await pick(api,{ask:free,choices:[]},{},{finish:s.bunch.length>0,once:true,full});
+      if(!s.finished){
+        const name=s.bunch.at(-1).name;
+        await field.say('*'+name[0].toUpperCase()+name.slice(1)+'*.');
+      }
     }
+    await bow(w);
     await field.say('You made a *bunch* of flowers!');
   }
   function cover(){

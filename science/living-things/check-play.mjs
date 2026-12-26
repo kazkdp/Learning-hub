@@ -590,8 +590,7 @@ async function sceneLesson(id,probe,errors) {
   }
   async function shopTurn(){
     await speed(1);
-    await press('[data-door]');
-    await wait(520);await still('1   Hinged garden door',scene);
+    await still('1   Open garden door',scene);
     await page.locator(item('tulip')).first().waitFor();
     await tablet('turn');
     const a=await centre(item('tulip')),b=await centre(tag('vase'));
@@ -615,11 +614,8 @@ async function sceneLesson(id,probe,errors) {
     await page.waitForFunction(()=>LivingThingsGame.scene.w.S.bunch.length===5&&!document.querySelector('[data-item]'));
     await wait(900);
     await still('6   Five separate flowers',scene);
-    const end=await centre(pull('ribbon')),dx=await page.evaluate(()=>56*LivingThingsGame.scene.w.cam.s);
-    await page.mouse.move(end.x,end.y);await page.mouse.down();
-    await page.mouse.move(end.x-dx*.56,end.y-16,{steps:10});
-    await still('7   Pulling the ribbon',scene);
-    await page.mouse.move(end.x-dx,end.y-25,{steps:8});await page.mouse.up();
+    await page.waitForFunction(()=>document.querySelector('[data-part="vase"]')&&!document.querySelector('[data-item]'));
+    await press(tag('vase'));
     await wait(240);await still('8   Tied bow',scene);
   }
   async function pullTo(sel,x,y){
@@ -937,7 +933,7 @@ async function sceneLesson(id,probe,errors) {
     else if(id==="amphibians")await lifeTurn();
     else if(id==="fish-birds")await pondTurn();
     else if(id==="plant-tree")await treeTurn();
-    else if (await page.locator('[data-door]').count()) await shopTurn();
+    else if (id==='garden-flowers') await shopTurn();
     else if (id==='wild-flowers') await flowerTurn();
     else if (id==='pond-shore') await placesTurn();
     else if (await page.locator('[data-torch]').count()) await torchTurn();
