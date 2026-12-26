@@ -911,7 +911,36 @@ async function sceneLesson(id,probe,errors) {
         if(heard.changed)errors.push('Hearing the word affected the answer');
         if(heard.words.at(-1)!==q.read || heard.words.length!==spoken.length+1)errors.push('Speaker did not read '+q.read+' immediately');
       }
-      if(q.kind==='findLeaf'){
+      if(q.kind==='stopYear'){
+        await season(1);
+        await page.waitForFunction(t=>document.querySelector('#line').textContent===t,q.tip);
+        if(await page.evaluate(()=>sceneRecords.length))errors.push('A turn counted as an answer');
+        await season(2);
+      }else if(q.kind==='seasonWords'){
+        await miss(wrong,tag(right));await hang(q.choices);
+      }else if(q.kind==='compare'){
+        if(q.wheel){
+          await season(q.day?4:2);
+          if(await page.evaluate(()=>sceneRecords.length))errors.push('Turning was scored');
+          await wait(q.day?1250:500);
+        }
+        await miss(wrong);await press(item(right));
+        if(q.day){await wait(1400);await press(item(wrong));await wait(1150);await hang(['evergreen','deciduous']);}
+      }else if(q.kind==='sortTrees'){
+        await tablet('many');
+        await miss(right,tag('deciduous'));
+        for(const n of q.choices){await put(n,tag(['fir','holly'].includes(n)?'evergreen':'deciduous'),true);await wait(900);}
+      }else if(q.kind==='pictures'&&q.sequence){
+        const first=q.fixed?1:0;
+        await miss(wrong,slot(first));
+        for(const [i,n] of q.sequence.entries()){
+          if(i<first)continue;
+          await put(n,slot(i),true);await page.locator(slot(i)+' canvas').waitFor();await wait(820);
+        }
+      }else if(q.kind==='pictures'){
+        await miss(wrong);if(q.id==='year-why')await miss('berry');
+        await press(item(right));
+      }else if(q.kind==='findLeaf'){
         if(q.rubbing&&!q.half)await rubbing();
         await miss(q.both?q.choices[2]:wrong);
         await press(item(q.both?"small":right));
@@ -1115,7 +1144,7 @@ async function sceneLesson(id,probe,errors) {
       await page.waitForFunction(() => sceneRecords.length > 0);
       if (q.id === 'grow-marigold-next') await still('8   First leaves','.paper-scene');
       if (await page.evaluate(looking => sceneRecords.length !== 1 || sceneRecords[0].clean!==looking ||
-          sceneRecords[0].support !== (looking?'none':'prompted'),q.kind==='seek'))
+          sceneRecords[0].support !== (looking?'none':'prompted'),q.kind==='seek'||q.kind==='stopYear'))
         errors.push('The corrected answer was not recorded exactly once as helped');
       if (q.sequence && !q.gap && await page.locator('.photo-slot canvas').count() !== q.sequence.length) errors.push('The album is incomplete');
       await press('#stripBtn');

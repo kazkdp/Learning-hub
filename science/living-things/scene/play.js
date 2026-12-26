@@ -419,14 +419,14 @@ LivingScene.create = function({ stage, strip, guard, ollie, helper }) {
     photo(t.el, shot, name); t.el.dataset.photo = name;
     return t;
   }
-  async function order(shots, names, shuffled, line, result = {}, missing) {
+  async function order(shots, names, shuffled, line, result = {}, missing, fixed) {
     const desk = add(pic, 'sorting-paper');
     const old = album, origins = old && Array.from(old.children,centre);
-    album = page(desk, missing == null ? names.length : names.length-1); old?.remove();
+    album = page(desk, missing == null ? names.length : fixed?.length || names.length-1); old?.remove();
     const slots = [...album.children];
     slots.forEach((el,i) => {
       el.dataset.index = i;
-      el.disabled = missing != null && missing !== i;
+      el.disabled = missing != null ? missing !== i : !!fixed?.includes(i);
       if (el.disabled) photo(el,shots[i],names[i]);
     });
     const size = Math.min(134, (tray.clientWidth-60)/2, (tray.clientHeight-(S.guided?90:48))/(shuffled.length>2?2:1));

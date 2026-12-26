@@ -125,5 +125,84 @@ LivingScene.lessons['tree-year']=(()=>{
     await away();
   }
   go(1,'stop',stopYear,'Turn the wheel until the oak is *bare*.','Look for branches with no leaves.',seasons);
+  async function compare(api,q,result){
+    const list=q.order,s=start(api,list,q.wheel?0:2);
+    if(q.pile)s.extra=(g,draw)=>draw('leafPile',0,149,176);
+    const field=LivingScene.field(api),rows=list.map((n,i)=>row(s,n,i));
+    const control=q.wheel?await wheel(api):null;
+    if(q.day){
+      await control.seek(4,q.ask);
+      await field.say('Which one is *deciduous*?');
+    }
+    async function choose(question){
+      const round=field.touch(question,result,rows,'ring');
+      if(control){
+        const layout=api.w.frame.layout;
+        api.w.frame.layout=()=>{layout();control.dial.layout();};
+      }
+      const n=await round;s.react[n]=1;
+    }
+    await choose(q);
+    if(control)await control.away();
+    if(q.day){
+      const ask='Which one is *evergreen*?';q.tip='Look for green leaves.';
+      await field.say(ask);
+      await choose({...q,ask,choices:['pine',birch]});
+      q.tip=clues;
+      const words='Hang up the *words*.';field.say(words);
+      await LivingScene.hang(api,{ask:words,order:[green,bare]},result,tags(s,list.map(n=>n===birch?bare:green)));
+    }
+    await api.w.wait(.72);
+  }
+  async function seasonWords(api,q,result){
+    const list=q.choices.length===3?[fir,apple,oak]:[oak,holly];
+    const s=start(api,list,2);
+    await LivingScene.hang(api,q,result,tags(s,list.map(n=>n===fir||n===holly?green:n===oak&&list.length===3?branch:bare)));
+  }
+  async function pictures(api,q,result){
+    start(api,[]);
+    const photo=n=>{
+      if(n==='berry')return LivingScene.places.scene([],{outside(g,draw){hill(draw);draw('tabletop',0,-146,877,{ay:0,sy:1.43});draw('hollyFruit',0,22,298);}});
+      return shot(api.w,q.tree,n==='bare'?2:n==='spring'?3.24:seasons.indexOf(n),n==='bare');
+    };
+    await (q.sequence?LivingScene.sequence:LivingScene.photos)(api,q,result,photo);
+  }
+  async function sortTrees(api,q,result){
+    const {w,add,pic,tray}=api;
+    start(api,[]);
+    const paper=add(pic,'sorting-paper'),cards=add(paper,'tree-cards');
+    const spots=[green,bare].map(n=>{
+      const el=add(cards,'','button');el.textContent=n;el.dataset.part=n;add(el,'');return el;
+    });
+    const size=Math.min(99,(tray.clientWidth-62)/2,(tray.clientHeight-104)/2);
+    const items=q.order.map(n=>api.photoThing(n,shot(w,n,2),size));
+    const cue=LivingScene.field(api).cue('drag',paper);
+    await api.match(items,spots,(t,el)=>group(t.name)===el.dataset.part,q.ask,{
+      ...result,reuse:true,get misses(){return result.misses;},
+      land(t,el){el.querySelector('div').append(t.el.querySelector('canvas'));}
+    });
+    cue.remove();await w.wait(.66);
+  }
+  const group=n=>[holly,fir].includes(n)?green:bare;
+  const leaves='Look for green leaves.',twigs='Look for bare branches.',snow='Turn the wheel to the snow.';
+  go(1,'green',compare,'It is winter. Which tree is *evergreen*?',leaves,[holly,oak]);
+  go(1,'bare',compare,'It is winter. Which tree is *deciduous*?',twigs,[oak,holly]);
+  go(1,'pile',compare,'Which tree did these *leaves* fall from?','Look for the tree with no leaves.',[oak,holly],{pile:true});
+  go(1,'words',seasonWords,'Hang up the *words*.',clues,[green,bare]);
+  go(2,'next',pictures,'The oak’s leaves are falling. What comes *next*?','Soon all its leaves are on the ground.',
+    ['winter','summer','spring'],{tree:oak});
+  go(2,'summer',compare,'Both trees are green now. Which one is *evergreen*?',snow,[holly,oak],{wheel:true});
+  go(2,'order',pictures,'Put the oak’s year in *order*.','That one comes later.',seasons.slice(1),{sequence:seasons,tree:oak,fixed:[0]});
+  go(2,'wrong',pictures,'One picture of the holly’s year is *wrong*. Find it.','A holly stays green all year.',
+    ['bare','summer','winter','spring'],{tree:holly});
+  go(2,'why',pictures,'What shows us the holly is *evergreen*?',
+    {summer:'The oak is green in summer too.',berry:'Look at its leaves.'},['winter','summer','berry'],{tree:holly});
+  go(3,'fir',compare,'It is winter. Find the *evergreen* tree.',leaves,[fir,horse,apple]);
+  go(3,'read',compare,'Read the *word*. Which tree is it?','It says evergreen.',[holly,birch,apple],{read:green});
+  const four=[fir,holly,apple,horse];
+  go(3,'cards',sortTrees,'Put each tree on its *card*.',Object.fromEntries(four.map(n=>[n,group(n)===green?'It still has green leaves.':'Its branches are bare.'])),four);
+  go(3,'coming',compare,'Winter is coming. Which tree will stay *green*?',snow,[holly,oak,horse],{wheel:true});
+  go(3,'three',seasonWords,'Hang up all three *words*.',clues,[green,bare,branch]);
+  go(1,'pine',compare,'Turn the *wheel* right round once.',twigs,[birch,'pine'],{day:true,wheel:true});
   return {title:'Who keeps their leaves?',guided:true,outside:'hill',questions,cover,show,turn};
 })();

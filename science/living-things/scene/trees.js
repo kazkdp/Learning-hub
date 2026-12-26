@@ -343,7 +343,7 @@ LivingScene.seasons=(()=>{
     }
   }
   LivingScene.paper.hill={files:{...LivingScene.paper.trees.files,...LivingScene.wood.files,
-    ...LivingScene.year.files('leafPile autumnLeaf hollyFruit','hillFir hillPine snowCap oakTwig budLeaf appleFrame')},prepare};
+    ...LivingScene.year.files('leafPile autumnLeaf hollyFruit','tabletop hillFir hillPine snowCap oakTwig budLeaf appleFrame')},prepare};
   function tree(g,draw,w,name,x,y,scale,year,t=0,s={}){
     const plan=plans[name],a=((year%4)+4)%4,ever=plan.green&&!s.bare;
     const snow=w.part(a,1.43,1.98)*(1-w.part(a,2.12,2.67));

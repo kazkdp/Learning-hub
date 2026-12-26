@@ -99,3 +99,25 @@ LivingScene.hang=async function(api,q,result,rows){
   const tags=Object.fromEntries(rows.map(([name,x,py,y])=>[name,{x,y,px:x,py}]));
   await LivingScene.field(api).labels(q,result,tags);
 };
+
+// Photos on the table, printed from the same states as the moving picture.
+LivingScene.photos=async function(api,q,result,shot){
+  const {w,c,add,pic}=api,field=LivingScene.field(api);
+  const table=add(pic,'sorting-paper photo-table');
+  const strip=add(table,'photo-choices');
+  const items=q.order.map(name=>{
+    const el=add(strip,'','button');el.dataset.item=name;
+    el.setAttribute('aria-label',name);api.photo(el,shot(name),name);
+    const t={name,el};el.onclick=()=>t.tap();return t;
+  });
+  const cue=field.cue('tap',table);
+  await api.choose(items,q,result);cue.remove();await w.wait(.43);
+};
+LivingScene.sequence=async function(api,q,result,shot){
+  const {sequence,order,ask,gap}=q;
+  const keys=gap==null?sequence:[...sequence,...order.filter(n=>!sequence.includes(n))];
+  if(gap==null)q.clue=(n,el)=>sequence.indexOf(n)>+el.dataset.index?'That one comes later.':'That one comes sooner.';
+  const task=api.order(keys.map(shot),keys,order,ask,result,gap,q.fixed);
+  const cue=LivingScene.field(api).cue('drag',api.pic.querySelector('.sorting-paper'));
+  await task;cue.remove();
+};
