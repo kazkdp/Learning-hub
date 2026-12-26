@@ -48,7 +48,7 @@
       { close: 'dryFace', from: 'head', say: 'My lips are dry.' },
       { pull: 'sipWater', tag: 'drink', rest: false, ask: 'Bring me the water.', then: 'I needed water.' },
       { back: 'head' }, { enter: 'side' }, { does: 'tummy', say: 'My tummy rumbles.' },
-      { pull: 'feed', food: 'sandwich', gives: 'energy', tag: 'eat', ask: 'Bring me the sandwich.', then: 'I needed food.' },
+      { pull: 'feed', food: 'sandwich', gives: 'energy', late: 1200, tag: 'eat', ask: 'Bring me the sandwich.', then: 'I needed food.' },
       { enter: 'three' }, { does: 'wave', who: 'all', say: 'Everybody needs water, food and air.' },
     ], end: 'Now you tell me what I need.' },
 
@@ -59,10 +59,10 @@
       { prop: 'foods-mend', off: [0, 0], at: [0.72, 0.52], tallAt: [0.7, 0.45], h: 430, say: 'Eggs, beans, fish and chicken help me grow and mend.' }, { clear: 'all' },
       { prop: 'foods-well', off: [0, 0], at: [0.72, 0.52], tallAt: [0.7, 0.45], h: 430, say: 'Fruit and vegetables help keep me well.' }, { say: 'Carrots and broccoli are vegetables.' }, { clear: 'all' },
       { stand: [0.45, 1] },
-      { pull: 'feed', food: 'bread', gives: 'energy', tag: 'eat', ask: 'Give me the bread.', then: 'Energy!' },
+      { pull: 'feed', food: 'bread', gives: 'energy', late: 1500, tag: 'eat', ask: 'Give me the bread.', then: 'Energy!' },
       { does: 'grazed', say: 'I have a small graze on my knee.' },
-      { pull: 'feed', food: 'egg', gives: 'mend', tag: 'eat', ask: 'Give me the egg.', then: 'It helps me mend.' },
-      { pull: 'feed', food: 'orange', gives: 'well', tag: 'eat', ask: 'Give me the orange.', then: 'It helps keep me well.' },
+      { pull: 'feed', food: 'egg', gives: 'mend', late: 1500, tag: 'eat', ask: 'Give me the egg.', then: 'It helps me mend.' },
+      { pull: 'feed', food: 'orange', gives: 'well', late: 1500, tag: 'eat', ask: 'Give me the orange.', then: 'It helps keep me well.' },
       { say: 'I need some of each.' },
     ], end: 'Now you tell me the jobs.' },
 
@@ -103,7 +103,7 @@
       { pull: 'sunUp', tag: 'pull', rest: false, ask: 'Pull the Sun up.', then: 'Good morning! I have energy.' },
       { does: 'stretch' },
       { enter: 'kidRoom' }, { does: 'jump' },
-      { say: 'If I can’t sleep, I rest quietly. That helps too.' }, { say: 'Everybody needs sleep.' },
+      { say: 'If I sleep only a little, I feel tired.' }, { say: 'If I can’t sleep, I rest quietly. That helps too.' }, { say: 'Everybody needs sleep.' },
     ], end: 'Now you tell me about sleep.' },
   };
 })();

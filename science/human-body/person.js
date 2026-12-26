@@ -388,7 +388,7 @@
     const [x, y, w, h] = A.box('front');   // the same person with room to jump: the head stays on the page
     A.addView('meRoom', { box: [x, y - 100, w, h + 100], hits, anchors, draw: () => svg('body') });
     // the feather is on one place (my skin, Year 1)
-    [['meFeather', 'arm', 20, 0], ['footFeather', 'foot', 26, -30], ['tummyFeather', 'tummy', 150, 10]].forEach(([v, n, dx, dy]) => A.addView(v, { box: A.box('front'), hits, anchors, draw: () => svg('body', null, { feather: 1, featherX: anchors[n][0] + dx, featherY: anchors[n][1] + dy }) }));
+    [['meFeather', 'arm', 20, 0], ['footFeather', 'foot', 26, -30], ['tummyFeather', 'tummy', 150, 10]].forEach(([v, n, dx, dy]) => A.addView(v, { box: A.box('front'), hits, anchors, draw: () => '<g data-bright="' + (anchors[n][0] + dx - 30) + ' ' + (anchors[n][1] + dy - 70) + ' 90 100">' + svg('body', null, { feather: 1, featherX: anchors[n][0] + dx, featherY: anchors[n][1] + dy }) + '</g>' }));
   }
   /* The figure as a card that turns over (Year 2, front and back): turn is 0 (my front) to 1 (my back). The card narrows to its edge,
      and its other side opens out. */

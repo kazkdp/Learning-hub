@@ -491,3 +491,12 @@ body.is-answered #hearQuestion { opacity: .3; pointer-events: none; }
 .beats-slowly { animation-duration: 1.5s; }
 @keyframes heartCard { 30% { transform: scale(1.13); } 60%, 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .beats-quick, .beats-slowly { animation: none; } }
+
+/* The picture of a question with cards: as wide as an upright tablet has room for (germs, sleep and the box were small there). */
+@media (max-aspect-ratio: 5/4) and (min-width: 641px) { .big-pic .crop-svg.wide { width: min(96%, 760px); } }
+/* Five picture cards on a low laptop: all in one row, so the strip along the bottom never covers an answer. */
+@media (min-width: 1200px) and (max-height: 720px) and (min-aspect-ratio: 5/4) {
+  .cards:has(> .has-pic:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .cards:has(> .has-pic:nth-child(5):last-child) .answer-card.has-pic { padding: 8px 4px; }
+  .cards:has(> .has-pic:nth-child(5):last-child) .card-pic :is(.crop-svg, .paper-pic) { max-width: 100%; }
+}

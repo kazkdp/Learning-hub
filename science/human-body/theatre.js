@@ -987,7 +987,8 @@
     if (typeof M === 'function') M = M(P, b);
     if (!P || !M) return true;
     if (!await pull(b, Object.assign({}, M, { at: (v) => figPoint(f, M.at ? M.at(v) : P.point(M.point, M.set(v))), set: (v) => { far = v; P.set(M.set(v)); } }))) return false;
-    const said = b.then ? say(b.then) : wait(700), whole = b.body && body && BodyPerson.of(body.el);
+    // (late: how long until his words come, when what happens has to be seen first, such as food reaching my mouth)
+    const said = b.then ? (b.late ? wait(b.late).then((ok) => ok && say(b.then)) : say(b.then)) : wait(700), whole = b.body && body && BodyPerson.of(body.el);
     if (whole) whole.play(b.body);   // the whole of me, beside the close-up, does something too
     if (M.after) await M.after(P, far);
     if (!await said) return false;

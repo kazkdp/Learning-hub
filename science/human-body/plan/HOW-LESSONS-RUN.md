@@ -93,6 +93,7 @@ Lesson 1 (`big`) is the model: its scene in `scenes.js`, its questions in `ch-ou
 - **Moving:** `runner`, `runnerFast`, `runnerRests`. Pulls `run`, `slow`; moves `runNow`, `march`, `calm`. The heart follows a little behind the legs. Reuse for lesson 67.
 - **Germs:** `germsRoom` and its other views. Pulls `toHandle`, `toApple`, `toTap`; moves `sneeze`, `tissue`, `binIt`, `washIt`, `eatClean`.
 - **Sleep:** `sleepRoom` and its other views, all from the number `night` (0 to 3). Pulls `moonIn`, `nightOn`, `sunUp`.
+- **`late`** on a pull: how long until the person's words come (food first, then "Energy!").
 - **A path for a pull must keep moving all the way along.** If it stays in one place for part of the way, his hand gets stuck there.
 - **`tests/reception.cjs` also plays `sort` questions**: one piece on the wrong mat, then every piece right. `tests/voice-lines.cjs` reads a sort kept for another day.
 

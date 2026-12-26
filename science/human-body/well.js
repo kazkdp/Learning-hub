@@ -266,6 +266,6 @@
     M['kid-energy'] = card({ armR: 122, armL: 122, elbowR: 10, elbowL: 10, hipR: 12, hipL: 12, energy: 1 }, 0, 0, 44); M['kid-tired'] = card({ armR: 2, armL: 2, elbowR: -6, elbowL: -6 }, 0.8, 0.6, 26);
   }
   // I wash, I dry, I eat: each in its place when it is tapped (the order puzzle)
-  const ROW = [['wash', 'clean-hands'], ['towelIt', 'step-towel'], ['eatApple', 'apple']];
+  const ROW = [['wash', 'clean-hands'], ['dryHands', 'step-towel'], ['eatApple', 'apple']];
   A.addView('cleanSteps', { box: [0, 0, 930, 400], hits: {}, anchors: {}, draw: (T, o) => ROW.map(([id, p], i) => '<rect x="' + (10 + i * 310) + '" y="10" width="290" height="320" rx="18" fill="#EFE5D0" stroke="#CDBB98" stroke-width="3" stroke-dasharray="10 9"/><text x="' + (155 + i * 310) + '" y="380" font-size="40" font-weight="700" text-anchor="middle" fill="#8a7d6b">' + (i + 1) + '</text><g class="organ' + (o && (o.hide || []).indexOf(id) >= 0 ? ' unseen' : '') + '" data-organ="' + id + '"><g transform="translate(' + (20 + i * 310) + ' 28) scale(.9)">' + (M[p] ? M[p][2] : mid(p, 150, 160, 210)) + '</g></g>').join('') });
 })(window);

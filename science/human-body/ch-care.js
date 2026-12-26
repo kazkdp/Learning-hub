@@ -56,7 +56,7 @@
     germs: [touched('My hand touched the handle. Where are the germs now?', 'germsTouched', 'handle', 'Some stay on the handle.'), soapy('germsKid')],
     tissue: [ask('I need to sneeze. What do I use?', 'tissue', ['myHand', 'book'], 'It catches the germs, and then it goes in the bin.', 'I catch it in a tissue.', { view: 'sideRoom', do: 'tissue' }), ask('My tissue is used. Where does it go?', 'bin', ['table'], 'Germs are on it.', 'It goes in the bin.', { view: 'tissueUsed', do: 'binIt' })],
     clean: [ask('The hand is washed. Can germs go from it to the apple?', 'no', ['yes'], 'Look for the dots.', 'No. The germs stop here.', { view: 'germsClean', do: 'eatClean' })],
-    germsDay: [touched('This is a cup at school. I touched it. Where are the germs?', 'germsCup', 'cup', 'Some stay on the cup.'), soapy('germsCup')].map((g, i) => (i ? g : { ...g, opts: ['cup', 'book'] })),
+    germsDay: [touched('This is a cup at school. I touched it. Where are the germs?', 'germsCup', 'cup', 'Some stay on the cup.'), soapy('germsCup')].map((g, i) => (i ? g : { ...g, opts: ['cup', 'onBook'] })),
     // sleep
     asleep: [ask('I am asleep. What still works?', 'heart', ['feet'], 'It never stops.', 'My heart still beats.', { view: 'sleepNight', do: 'hearts' }), ask('I slept well. How do I feel?', 'energy', ['tired'], 'Sleep rests my body.', 'I have energy.', { view: 'sleepMorning', do: 'stretch' })],
     graze: [ask('What happens to my graze while I sleep?', 'mends', ['bigger'], 'My body mends itself.', 'It mends.', { view: 'sleepGraze', do: 'mending' }), ask('I slept only a little. How do I feel?', 'tired', ['energy'], 'My body wanted more rest.', 'I am tired. I need more sleep.', { view: 'sleepLittle', do: 'yawn' })],
@@ -76,7 +76,7 @@
   const P = (word, prop) => ({ word, prop });
   const OPTS = {
     soap: P('soap', 'soap'), towel: P('towel', 'towel'), water: P('water', 'glass-water'), wash: P('wash my hands', 'clean-hands'), eatApple: P('eat the apple', 'apple'), playBall: P('play with the ball', 'ball'),
-    wetIt: P('wet', 'step-wet'), soapIt: P('soap', 'step-soap'), rinseIt: P('rinse', 'step-rinse'), towelIt: P('towel', 'step-towel'),
+    wetIt: P('wet', 'step-wet'), soapIt: P('soap', 'step-soap'), rinseIt: P('rinse', 'step-rinse'), towelIt: P('towel', 'step-towel'), dryHands: P('dry my hands', 'step-towel'),
     bread: P('bread', 'bread'), sandwich: P('sandwich', 'sandwich'), hat: P('hat', 'sunhat'), banana: P('banana', 'banana'), ball: P('ball', 'ball'), shoe: P('shoe', 'shoe'), umbrella: P('umbrella', 'umbrella'),
     tummy: { word: 'tummy', crop: { view: 'front', box: [150, 300, 200, 145] } },
     full: P('full of energy', 'full-of-energy'), hungry: P('still hungry', 'still-hungry'),
@@ -87,7 +87,7 @@
     fast: P('fast', 'heart-fast'), slowly: P('slowly', 'heart-slow'), resting: P('resting', 'resting'), running: P('running', 'running'), breathing: P('my breathing', 'air-in'), hairGrows: P('my hair growing', 'head-child'),
     dancing: P('dancing', 'dancing'), reading: P('reading', 'child-reading'), cycling: P('cycling', 'cycling'), swimming: P('swimming', 'swimming'), muscleHeart: P('muscles and heart', 'muscles-heart'), eyes: { word: 'eyes', crop: 'eye' },
     yes: P('Yes'), no: P('No'), arms: { word: 'arms', crop: { view: 'front', box: [70, 170, 120, 380] } }, legs: { word: 'legs', crop: { view: 'front', box: [140, 500, 220, 390] } },
-    handle: P('on the handle', 'door-handle'), lamp: P('on the lamp', 'lamp-off'), cup: P('on the cup', 'cup'), book: P('the book', 'book'), soapWater: P('soap and water', 'step-soap'), sock: P('a sock', 'sock'),
+    handle: P('on the handle', 'door-handle'), lamp: P('on the lamp', 'lamp-off'), cup: P('on the cup', 'cup'), book: P('the book', 'book'), onBook: P('on the book', 'book'), soapWater: P('soap and water', 'step-soap'), sock: P('a sock', 'sock'),
     tissue: P('tissue', 'tissue'), myHand: P('my hand', 'hand-young'), bin: P('bin', 'bin'), table: P('table', 'table'),
     heart: P('heart', 'heart'), feet: P('feet', 'foot-card'), energy: P('full of energy', 'kid-energy'), tired: P('tired', 'kid-tired'), mends: P('it mends', 'knee-mended'), bigger: P('it gets bigger', 'knee-bigger'),
     dimLight: P('dim light', 'lamp-dim'), loudDrum: P('loud drum', 'drum'), growing: P('growing', 'grows'), nothing: P('nothing', 'nothing'),
@@ -141,7 +141,7 @@
       steps: [
         { note: 'Where are the germs now?', mix: [{ k: 'choose', bank: 'germs' }] },
         { note: 'A sneeze, a tissue and the bin', mix: [{ k: 'choose', bank: 'tissue' }] },
-        { note: 'Wash, dry, eat in order', mix: [{ k: 'order', path: ['wash', 'towelIt', 'eatApple'], views: ['cleanSteps'], build: true, ask: 'Put them in order. Tap the first.', askFirst: 'Clean hands come before eating.', askHint: 'Clean hands come before eating.' }, { k: 'choose', bank: 'clean' }] },
+        { note: 'Wash, dry, eat in order', mix: [{ k: 'order', path: ['wash', 'dryHands', 'eatApple'], views: ['cleanSteps'], build: true, ask: 'Put them in order. Tap the first.', askFirst: 'Clean hands come before eating.', askHint: 'Clean hands come before eating.' }, { k: 'choose', bank: 'clean' }] },
       ],
       another: [{ k: 'choose', bank: 'germsDay' }] },
     { id: 'sleep', name: 'Sleep', short: 'Sleep', band: 'y2', skill: 'What my body does while I sleep',

@@ -222,11 +222,11 @@
       { pull: 'lidUp', tag: 'lift', rest: false, ask: 'Lift the lid.', then: 'Mmm. I smell soup.' },
       { pull: 'lidBack', tag: 'put back', rest: false, ask: 'Put the lid back.', then: 'Now I can’t smell it.' },
       { become: 'senseTongueOnly' },
-      { pull: 'taste', food: 'strawberry', tag: 'taste', ask: 'Bring the strawberry to my tongue.', then: 'It is sweet.' },
+      { pull: 'taste', food: 'strawberry', late: 1000, tag: 'taste', ask: 'Bring the strawberry to my tongue.', then: 'It is sweet.' },
       { does: 'tongueOut' },
-      { pull: 'taste', food: 'lemon', tag: 'taste', ask: 'Now the lemon.', then: 'It is sour!' },
+      { pull: 'taste', food: 'lemon', late: 1000, tag: 'taste', ask: 'Now the lemon.', then: 'It is sour!' },
       { does: 'tongueOut' },
-      { pull: 'taste', food: 'crisps', tag: 'taste', ask: 'Now a crisp.', then: 'It is salty.' },
+      { pull: 'taste', food: 'crisps', late: 1000, tag: 'taste', ask: 'Now a crisp.', then: 'It is salty.' },
     ], end: 'Now you find more.', first: 'tongue' },
 
     skin: { beats: [
@@ -335,6 +335,7 @@
       { does: 'read', say: 'A child learns to read.' },
       { does: 'drive', say: 'An adult can drive a car.' },
       { does: 'hold', say: 'Adults can have babies.' },
+      { does: 'hold', say: 'An adult looks after the baby.' },
       { say: 'Babies grow into adults too.' },
       { say: 'Everybody learns at their own speed.' },
       { pull: 'bring', thing: 'milk', tag: 'bring', ask: 'Bring the milk to the baby.', then: 'The baby drinks milk.' },

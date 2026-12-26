@@ -29,7 +29,7 @@ If usage runs out in the middle: the next session starts at the first line that 
 | 4 | **Year 1, senses** | 12 to 15 | **done** 26 Dec, branch `claude/project-thread-vdusqp` |
 | 5 | **Year 2, growing and breathing** | 16, 18 to 21, and take out `facesmall`, `every`, `wrong` | **done** 26 Dec, branch `claude/project-thread-g49bps` |
 | 6 | **Year 2, keeping well** | 22 to 26 | **done** 26 Dec, branch `claude/project-thread-ua9jlm` |
-| | **Fresh check of sections 4 to 6** | 12 to 26, every scene and question played | not started. Starts from section 6's branch; section 7 starts from the check's branch |
+| | **Fresh check of sections 4 to 6** | 12 to 26, every scene and question played | **done** 26 Dec, branch `claude/project-thread-6lfb1r`. Section 7 starts here |
 | 7 | **Year 3** | 27 to 30, 35, 37, 40 to 42, and take out `armbones`, `legbones`, bones `label`, muscles `back` | not started |
 | 8 | **Year 4** | 45, 46, 51, 52, 54, and take out food `label` and `check` | not started |
 | 9 | **Years 5 and 6** | 58 to 60, 63, 67, 71 to 74 | not started |
@@ -63,10 +63,14 @@ Look at these five when you first use them:
 - **Look at the end of every move, not only the start.** From the side, a thing in the hand can be hidden by the hand: give it its own place with `side` in `THINGS`.
 - **Every place that is truly the answer counts.** A child who taps the bottom teeth has found the teeth.
 - **A wrong card must not show something true.** An empty plate for "still hungry" was also right after lunch.
+- **His words come with what happens, not before it.** When food has to reach my mouth first, give the pull `late: 1500` (milliseconds), so "It is sour!" comes with the sour face.
+- **The thing the clue talks about stays bright** in a tap question (`data-bright`): "Look where the feather is" needs a feather he can see.
+- **All the answers are worded alike.** "On the cup" beside "the book" gave the answer away.
+- **Five picture answers under a long question** ran under the strip at 1366 x 650. They now stand in one row there; look at any lesson with five or more.
 
 ## Known faults
 
-- On a tablet held upright the pictures in `germs` and `sleep` are small.
+- On a tablet held upright the pictures in the scenes of `germs` and `sleep` are a little small (in the questions they now fill the width).
 - The heartbeat that speeds up and slows down in `moving` is made in code and nobody has listened to it yet.
 - On a tablet held upright the family (`order`) is small, because four people stand side by side.
 - While the person grows, one painting fades into the next, so a face looks a little soft half way between two ages. It never rests there by itself.

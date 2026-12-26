@@ -103,7 +103,7 @@
   const LUNGS = P([[208, 222], [240, 214], [260, 214], [292, 222], [312, 280], [308, 336], [192, 336], [188, 280]]);
   const hits = { nose: [{ c: [250, 104], r: 13 }], ear: [{ c: [194, 92], r: 15 }, { c: [306, 92], r: 15 }], mouth: [{ c: [250, 127], r: 13 }], lungs: LUNGS, tummy: P([[204, 372], [296, 372], [300, 424], [200, 424]]), foot: front.foot };
   const anchors = { head: [288, 40], nose: [250, 104], ear: [306, 92], mouth: [250, 127], lungs: [280, 285], tummy: [250, 398], foot: A.anchor('front', 'foot') };
-  const box = [70, 0, 360, 445], view = (name, set, o, b) => A.addView(name, { box: b || box, hits, anchors, draw: () => (o && o.toy ? '<g data-toy="' + o.toy + '">' : '<g>') + drawing(set, o) + '</g>' });
+  const box = [70, 0, 360, 445], view = (name, set, o, b) => A.addView(name, { box: b || box, hits, anchors, draw: () => (o && o.toy ? '<g data-toy="' + o.toy + '" data-bright="' + (o.toy === 'bubble' ? '225 95 90 115' : '262 95 75 75') + '">' : '<g>') + drawing(set, o) + '</g>' });
   view('breathe', {}); view('breatheNow', { air: 0.35, way: 1 }); view('breatheAll', {}, null, A.box('front'));
   view('chestSinks', {}, { shut: true, ghost: true, auto: 'sink' });
   view('blowBubble', {}, { toy: 'bubble' }, [70, 0, 400, 445]); view('blowBalloon', {}, { toy: 'balloon' }, [70, 0, 400, 445]);
