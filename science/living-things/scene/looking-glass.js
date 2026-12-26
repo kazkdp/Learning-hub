@@ -33,10 +33,10 @@ LivingScene.glass=(()=>{
     draw('glass',x,y,210);
   }
   // Targets are [covering, centre x, centre y, horizontal and vertical radii].
-  function mount(api,targets,goal,tiles){
+  function mount(api,targets,goal,tiles,options={}){
     const {w,c,pic}=api,ui=LivingScene.gestures(api),s=w.S;
-    const home=tiles?-98:0;
-    const l=s.lens={x:-207,y:home},point=()=>w.toPic(l.x,l.y);
+    const [left,home]=options.home||[-207,tiles?-98:0];
+    const l=s.lens={x:left,y:home},point=()=>w.toPic(l.x,l.y);
     const handle=ui.mark('look',point,'walker');
     handle.dataset.look='';handle.style.borderRadius='50%';
     function layout(){
@@ -46,7 +46,7 @@ LivingScene.glass=(()=>{
     function move(x,y){
       l.x=w.clamp(x,-239,239);l.y=w.clamp(y,-131,131);l.key=hit()?.[0];layout();
     }
-    const hint=ui.cue('look',point,()=>w.toPic(0,0),k=>move(-207+k*35,home),tiles?[112*w.cam.s,45*w.cam.s]:[0,93*w.cam.s]);
+    const hint=ui.cue('look',point,()=>w.toPic(0,0),k=>move(left+k*35,home),options.offset||(tiles?[112*w.cam.s,45*w.cam.s]:[0,93*w.cam.s]));
     // Only the tray sort reaches outside the picture. The same ring follows
     // the captured pointer there, in a small transparent canvas above the tiles.
     let floating,examined=0;
@@ -66,7 +66,7 @@ LivingScene.glass=(()=>{
       s.lens=null;
     }
     function park(){
-      floating?.remove();floating=null;s.lens=l;move(-207,home);
+      floating?.remove();floating=null;s.lens=l;move(left,home);
     }
     const taps=goal?targets.map((a,i)=>{
       const el=ui.mark('look '+(i+1),()=>w.toPic(a[1],a[2]),'field-spot ring');
@@ -76,7 +76,18 @@ LivingScene.glass=(()=>{
     let held,busy=false,resolve;
     const done=new Promise(end=>resolve=end).then(w.live(w.run));
     const clear=()=>{floating?.remove();hint.clear();ui.clear();s.lens=null;};
+    let visit=0;
     async function arrive(){
+      if(options.park){
+        const key=++visit;
+        await w.wait(1.25);
+        if(key!==visit||held||!handle.isConnected)return;
+        const {x,y}=l;
+        await w.tween(.48,k=>{
+          if(visit===key&&!held&&handle.isConnected)move(w.mix(x,left,k),w.mix(y,home,k));
+        });
+        return;
+      }
       if(!goal||hit()!==goal||busy)return;
       busy=true;c.quiet();hint.clear();taps.forEach(ui.remove);ui.remove(handle);
       await w.wait(.4);resolve();
@@ -91,7 +102,7 @@ LivingScene.glass=(()=>{
     for(const el of [handle,hint.tag]){
       el.onpointerdown=e=>{
         if(busy||held)return;
-        hint.finish();c.stir();el.setPointerCapture(e.pointerId);
+        visit++;hint.finish();c.stir();el.setPointerCapture(e.pointerId);
         const p=w.toWorld(e.clientX,e.clientY);
         held={id:e.pointerId,x:p.x-l.x,y:p.y-l.y};
       };
@@ -120,8 +131,9 @@ LivingScene.glass=(()=>{
         }
         return;
       }
+      if(options.park){go(targets[examined++%targets.length]);return;}
       const next=targets[targets.indexOf(hit())+1];
-      if(goal)go(goal);else if(next)go(next);else move(-207,home);
+      if(goal)go(goal);else if(next)go(next);else move(left,home);
     }
     layout();
     if(goal)c.ready('look',()=>handle,()=>taps[targets.indexOf(goal)],()=>go(goal));
