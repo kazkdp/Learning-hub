@@ -187,7 +187,7 @@ async function run(browser, width, height, touch) {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' });
   try {
     await run(browser, 1366, 650, false);
-    await run(browser, 390, 844, true);
+    await run(browser, 768, 1024, true);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

@@ -92,6 +92,7 @@ const known = require('./known.js');
         if (state.turn.from) {
           await page.mouse.move(...state.turn.from); await page.mouse.down();
           await wait(300);
+          for (const p of state.turn.via || []) await page.mouse.move(...p, { steps: 4 });
           await page.mouse.move(...state.turn.to, { steps: 6 }); await page.mouse.up();
         } else await page.mouse.click(...state.turn.to);
       }

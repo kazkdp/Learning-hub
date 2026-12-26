@@ -465,3 +465,27 @@ body[data-calm="true"] :is(.mat-piece, .gap-hole.is-full .paper-pic, .tag.placed
    Upright screen: the question moves along. */
 @media (min-aspect-ratio: 5/4) { body:has(.turn-again:not([hidden])) .where:not(.is-right, .is-low) { top: calc(var(--again) - 4px); } }
 @media (max-aspect-ratio: 5/4) { body:has(.turn-again:not([hidden])) .prompt { margin-left: calc(var(--again) - 12px); } }
+
+/* ---------- what his hand can move (hands.js): the place to hold, its paper tag on a thread, the way it goes ---------- */
+.th-pull { position: absolute; z-index: 9; width: 0; height: 0; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; outline: none; }
+.th-pull.held { cursor: grabbing; }
+.th-hold { position: absolute; left: -62px; top: -62px; width: 124px; height: 124px; border-radius: 50%; }
+.th-hold::after { content: ""; position: absolute; left: 45px; top: 45px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 50%; background: var(--card); border: 5px solid var(--cream); box-shadow: var(--lift-1); }
+.th-string { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.th-string path { fill: none; stroke: #8A7350; stroke-width: 4; stroke-linecap: round; }
+.th-pull-tag { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 12px; padding: 14px 30px 17px; border-radius: 12px; background: var(--card) url("paper-linen.webp") 0 0 / 256px; box-shadow: var(--lift-2); color: var(--ink); white-space: nowrap; }
+.th-pull-tag b { font: 600 38px/1.1 var(--read); }
+.th-pull-tag svg { width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.th-pull.held .th-pull-tag { box-shadow: var(--lift-1); }
+.th-pull:focus-visible .th-pull-tag { outline: 5px solid var(--blue); outline-offset: 4px; }
+.th-way { stroke-dasharray: 3 17; stroke-width: 6; opacity: .6; }
+.th-hand { position: absolute; z-index: 10; width: 0; height: 0; pointer-events: none; opacity: 0; }
+.th-hand img { position: absolute; width: 128px; max-width: none; left: -52px; top: -6px; filter: drop-shadow(4px 8px 6px rgba(40, 30, 20, .35)); }
+/* a moving person reaches past its picture */
+.th-fig > svg, .th-card-face > svg:has(.person), #figure > svg:has(.person) { overflow: visible; }
+.th-hand.from-side img { transform: rotate(62deg); transform-origin: 52px 6px; }
+/* "I did it": his turn to move his own body, for as long as he likes */
+.th-did { position: absolute; z-index: 9; transform: translate(-50%, 0); padding: 24px 54px 28px; border: 0; border-radius: 16px; background: var(--card) url("paper-linen.webp") 0 0 / 256px; color: var(--ink); font: 600 44px/1.1 var(--read); cursor: pointer; opacity: 0;
+  box-shadow: inset 0 2px 0 rgba(255, 252, 240, .6), 0 10px 0 var(--card-edge), 6px 20px 22px -4px rgba(74, 52, 28, .32); transition: transform .08s, box-shadow .08s; }
+.th-did:active { transform: translate(-50%, 8px); box-shadow: inset 0 2px 0 rgba(255, 252, 240, .6), 0 2px 0 var(--card-edge), 2px 5px 6px rgba(74, 52, 28, .3); }
+.th-did:focus-visible { outline: 6px solid var(--blue); outline-offset: 6px; }

@@ -35,6 +35,7 @@ async function chapter(browser, ch) {
     if (on.length === CH.STAGES.length) add((CH.words.expert || 'Expert') + '! ' + (CH.words.expertLine || ''));   // said when nothing is left to open
     ['knee', 'nose', 'elbow', 'ear', 'shoulder', 'chin', 'tummy', 'foot'].forEach((id) => add('Touch your own ' + AT.BY[id].name + '.'));
     on.forEach((st) => g.sentencesOf(st.line).forEach(add));
+    on.forEach((st) => st.steps.flatMap((s) => s.mix).concat(st.another || []).forEach((m) => (m.goes || []).forEach((q) => [q.ask, q.clue, q.then].forEach(add))));
     const scenes = Object.fromEntries(Object.entries(BodyScenes[ch] || {}).filter(([id]) => on.some((s) => s.id === id)));
     Theatre.lines({ [ch]: scenes }).forEach(add);
 

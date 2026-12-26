@@ -10,7 +10,9 @@
      { say }                              the figure speaks (12 words or fewer)
      { label: id | [ids], say, side, place, tag, on }   a pencil line and a paper tag to a part (side: the
                                           body's own left/right; place: put the tag left/right of the picture)
-     { move: 'Wave your hands!' }         the figure asks the child to move: a moment to copy it
+     { move: 'Wave your hands!' }         the figure asks the child to move his own body; then a big key, "I did it". No timer
+     { enter: 'me' }                      the paper person that can move (person.js); 'kid' is the child
+     { does: 'nod' }                      with a label, or a move: the person does it (BodyPerson.MOVES)
      { close: view, from: id, say }       a close-up lifts off the body and glides across; a pencil ring stays where it came from
                                              (BodyArt.where), so he always knows what it is (Kas)
      { prop: name, out: id }                 an organ on its own comes out of that part (or out of a thing on the page)
@@ -25,6 +27,10 @@
    His turn (with ask: the words on the amber card; then: what the figure says after):
      { tap: id, side }, { touch: prop, act, at }, { words: [..], answer }, { tapTag: id }, { dragTag: id },
      { putBack: id, say }, { journey: [ids], tap: true }
+   His hand moves it, with a paper tag and the paper hand showing the way once (hands.js; more in theatre.js):
+     { pull: 'armUp', tag: 'lift', ask, then }        the person: BodyPerson.PULLS
+     { slide: thing, to: place, tag, ask, then }, { twist: thing, to: degrees, tag, ask, then }     things on the page
+     { brush: thing, on: part or thing, rub: thing, tag, ask, then }                                 over a place, stroke by stroke
    Moves added for Years 3 and 4 (scenes-y34.js):
      { become: view, which: 'body' }      the figure (or close-up) turns into another picture of itself: its skeleton
                                           shows, its arm bends. { tap: id, becomes: view }: he does it by tapping
@@ -43,23 +49,23 @@
 
   S.outside = {
     big: { beats: [
-      { enter: 'front' },
+      { enter: 'me' },
       { say: 'Hello! This is my body.' },
-      { label: 'head', say: 'This is my head.' },
-      { label: 'arm', side: 'right', place: 'left', say: 'These are my arms.' },
-      { label: 'hand', say: 'These are my hands.' },
+      { label: 'head', does: 'nod', say: 'This is my head.' },
       { clear: true },
-      { pose: 'wave' },
-      { move: 'Wave your hands!' },
-      { pose: 'rest' },
+      { label: 'arm', does: 'lift', side: 'right', place: 'left', say: 'These are my arms.' },
+      { clear: true },
+      { label: 'hand', does: 'hands', say: 'These are my hands.' },
+      { clear: true },
       { label: 'tummy', place: 'left', say: 'This is my tummy.' },
-      { label: 'leg', side: 'right', place: 'left', say: 'These are my legs.' },
+      { clear: true },
+      { label: 'leg', does: 'legs', side: 'right', place: 'left', say: 'These are my legs.' },
       { label: 'foot', say: 'These are my feet.' },
-      { move: 'Stamp your feet!' },
       { clear: true },
-      { tap: 'head', watch: true, say: 'I tap the head.', ask: 'Tap my head.', then: 'Yes! My head.' },
-      { clear: true },
-      { tap: 'foot', ask: 'Tap my feet.', then: 'Yes! My feet.' },
+      { pull: 'armUp', tag: 'lift', ask: 'Lift my arm.', then: 'My arm goes up!' },
+      { pull: 'headTip', tag: 'move', ask: 'Move my head.', then: 'My head moves.' },
+      { pull: 'footOut', tag: 'stamp', ask: 'Pull my foot, then let go.', then: 'Stamp! My foot.' },
+      { move: 'Now you. Put your arms up.', does: 'lift' },
     ], end: 'Now you find more.', first: 'foot' },
 
     face: { beats: [
@@ -211,9 +217,9 @@
       { say: 'I turn around, so we face the same way.' },
       { turn: 'back', which: 'body' },
       { label: 'hand', side: 'left', tag: 'left hand', say: 'This is my left hand.' },
-      { move: 'Hold up your left hand!', hold: 2200 },
+      { move: 'Hold up your left hand!' },
       { label: 'hand', side: 'right', tag: 'right hand', say: 'This is my right hand.' },
-      { move: 'Hold up your right hand!', hold: 2200 },
+      { move: 'Hold up your right hand!' },
       { tap: 'foot', side: 'left', ask: 'Tap my left foot.', then: 'Yes! My left foot.' },
       { clear: true },
       { tap: 'foot', side: 'right', ask: 'Tap my right foot.', then: 'Yes! My right foot.' },
@@ -306,7 +312,7 @@
   S.breathing = {
     air: { beats: [
       { enter: 'front' },
-      { move: 'Take a big breath in!', hold: 2600 },
+      { move: 'Take a big breath in!' },
       { close: 'chest', from: 'chest', say: 'I breathe in air. Where does it go?' },
       { label: 'nose', say: 'In through my nose.' },
       { label: 'mouth', place: 'left', say: 'Or in through my mouth.' },

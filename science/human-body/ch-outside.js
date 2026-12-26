@@ -8,6 +8,7 @@
    Kinds: tap (tap the part), name (a part glows: pick its word), sense (tap the part you smell with), scene
    (something happens: tap the part that tells you), label (put the words on the picture), missing (which word is
    missing), wrong (which label is wrong), side (left and right, always seen from behind, the same way round as him).
+   A rebuilt lesson writes its questions out (goes) and has its own ones for another day (another).
    At most 6 things to pick or drag at once: a whole body is labelled in two rounds.
    Autism first (the plan): point before name, name before labelling a whole picture; parts that are alike
    or close together are mixed only late; left and right come late and can be skipped by the ladder. */
@@ -29,14 +30,30 @@
   const EVERY = ['hip', 'thigh', 'shin', 'ankle', 'wrist'];
   const PAIRS = ['hand', 'foot', 'arm', 'leg', 'knee', 'elbow', 'shoulder'];
 
+  /* The rebuilt lessons (plan/, 26 Dec 2026) write each question out: { id: the right part, with: the wrong ones, ask, clue,
+     do: what the person does when he is right (BodyPerson.MOVES), then: what the person says }. */
+  const DO = {
+    arm: { ask: 'Lift my arm.', clue: 'My arms are at my sides.', do: 'lift', then: 'My arm goes up!' },
+    head: { ask: 'Move my head.', clue: 'My head is at the top.', do: 'tip', then: 'My head moves.' },
+    foot: { ask: 'Stamp my foot.', clue: 'My feet are at the bottom.', do: 'stamp', then: 'Stamp! My foot.' },
+    tummy: { ask: 'Pat my tummy.', clue: 'My tummy is in the middle.', do: 'pat', then: 'Pat, pat. My tummy.' },
+    hand: { ask: 'Wave my hand.', clue: 'My hands are at the ends of my arms.', do: 'wave', then: 'Hello! My hand waves.' },
+    leg: { ask: 'Move my leg.', clue: 'My legs go down to my feet.', do: 'kick', then: 'My leg moves.' },
+  };
+  const go = (id, ...wrong) => ({ id, with: wrong, ...DO[id] });
+  const BIG1 = [go('arm', 'leg'), go('head', 'foot'), go('foot', 'hand')];
+  const BIG2 = [go('tummy', 'head', 'leg'), go('hand', 'foot', 'head'), go('leg', 'arm', 'tummy')];
+
   const STAGES = [
     { id: 'big', name: 'Big parts', short: 'Big parts', band: 'eyfs', skill: 'Body parts',
       line: 'My big parts: head, arms, hands, legs, feet and tummy.',
       steps: [
-        { note: '2 parts glow, far apart', mix: [{ k: 'tap', pool: BIG, n: 2, far: true, views: ['front'] }] },
-        { note: '3 parts glow', mix: [{ k: 'tap', pool: BIG, n: 3, views: ['front'] }] },
-        { note: 'The whole body', mix: [{ k: 'tap', pool: BIG, n: 0, views: ['front'] }] },
-      ] },
+        { note: '2 parts glow, far apart', mix: [{ k: 'tap', goes: BIG1, views: ['me'] }] },
+        { note: '3 parts glow', mix: [{ k: 'tap', goes: BIG2, views: ['me'] }] },
+        { note: 'The whole body, nothing glows', mix: [{ k: 'tap', goes: BIG1.concat(BIG2), n: 0, views: ['me'] }] },
+      ],
+      // another day: the same questions on the child (when the lesson comes back as a review)
+      another: [{ k: 'tap', goes: BIG1.concat(BIG2), views: ['kid'] }] },
     { id: 'face', name: 'My face', short: 'My face', band: 'eyfs', skill: 'Parts of the face', same: true,
       line: 'My face has eyes, a nose, a mouth and ears.',
       steps: [

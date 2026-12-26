@@ -303,9 +303,9 @@
   const CLUE = { eye: 'Think: I see with it.', ear: 'Think: I hear with it.', nose: 'Think: I smell with it.', mouth: 'Think: I eat and talk with it.', hand: 'Think: it is at the end of an arm.',
     foot: 'Think: it is at the end of a leg.', baby: 'Think: the smallest person.', child: 'Think: bigger than a baby, smaller than an adult.', olderAdult: 'Think: a person who has lived a long time.' };
   function lookItem(x) {
-    if (!window.Theatre) return null;
+    if (!window.Theatre || CH.STAGES[x.stage].another) return null;   // (it has its own pictures for another day)
     const st = CH.STAGES[x.stage], met = {};
-    CH.STAGES.slice(0, x.stage + 1).forEach((s) => s.steps.forEach((sp) => sp.mix.forEach((m) => (m.pool || m.path || []).forEach((id) => { met[id] = 1; }))));
+    CH.STAGES.slice(0, x.stage + 1).forEach((s) => s.steps.forEach((sp) => sp.mix.forEach((m) => (m.pool || m.path || (m.goes || []).map((g) => g.id)).forEach((id) => { met[id] = 1; }))));
     const pool = {}; quickMix(st).forEach((m) => (m.pool || []).forEach((id) => { pool[id] = 1; }));
     const sets = LOOKS.map((L) => ({ here: L.filter((id) => pool[id] && Theatre.picture(id)), all: L.filter((id) => met[id] && Theatre.picture(id)) })).filter((q) => q.here.length && q.all.length >= 3);
     if (!sets.length || Math.random() < 0.35) return null;   // the picture he learned it in still comes too
@@ -402,10 +402,14 @@
     practice.result(it, id, clean && !it.clues.has(id));
     if (clean) pacing.progress();
   }
-  function specFor(stageN, stepN, turn) {
+  // Another day: a lesson that comes back, in the ladder's reviews, the warm-up or the daily round, uses its own goes.
+  const anotherDay = (plan) => (plan.review || (plan.warm && plan.stage !== ladder.stage)) && STG[plan.stage].another;
+  function specFor(plan, stepN, turn) {
+    const stageN = plan.stage, day = anotherDay(plan);
+    if (day) return { ...day[turn % day.length] };
     const st = STG[stageN], step = st.steps[Math.min(stepN, st.steps.length - 1)];
     if (firstOf(stageN)) {   // straight after the scene: the last thing he saw
-      const f = firstOf(stageN), m = step.mix.find((x) => x.k === 'sense' || x.k === 'scene' || (x.pool && x.pool.indexOf(f.first) >= 0));
+      const f = firstOf(stageN), m = step.mix.find((x) => x.k === 'sense' || x.k === 'scene' || (x.pool && x.pool.indexOf(f.first) >= 0) || (x.goes && x.goes.some((g) => g.id === f.first)));
       if (m) return Object.assign({}, m);
     }
     return { ...step.mix[turn % step.mix.length] };
@@ -414,7 +418,7 @@
     const stageId = STG[plan.stage].id, step = forDemo ? 0 : plan.step;
     const turnKey = stageId + ':' + step + (plan.warm || plan.review ? ':review' : plan.peek ? ':peek' : '');
     const turn = practice.turn(turnKey);
-    const spec = only ? { ...only } : specFor(plan.stage, step, turn);
+    const spec = only ? { ...only } : specFor(plan, step, turn);
     const first = firstOf(plan.stage);
     if (first && !forDemo) S.after = null;
     // Keep the first two complementary boards, then check individual parts.
@@ -438,6 +442,7 @@
     if (spec.k === 'choose') return makeChoose(it);
     if (spec.k === 'next') return makeNext(it);
     if (spec.k === 'order') { it.seq = spec.path.slice(0, spec.n || spec.path.length); it.done = 0; it.stepMisses = 0; return it; }
+    if (spec.goes) return makeGo(it, first && first.first);
     let pool = inView(view, spec.pool);
     if (spec.k === 'side') {
       const available = pool.filter(p => p !== S.lastTarget);
@@ -465,6 +470,16 @@
       for (const p of rest) { if (chosen.length >= spec.n) break; if (chosen.indexOf(p) < 0) chosen.push(p); }
       it.choices = shuffle(chosen);
     } else it.choices = pool.slice();
+    return it;
+  }
+  // A question the lesson plan wrote out: its own words, wrong answers, clue, and what the person does when he is right.
+  function makeGo(it, first) {
+    const list = it.spec.goes, others = list.filter((g) => g.id !== S.lastTarget);
+    const g = (first && list.find((x) => x.id === first)) || prioritise(it, others.length ? others : list, (x) => x.id)[0];
+    S.lastTarget = g.id;
+    it.target = g.id; it.ask = g.ask; it.hint = g.clue; it.does = g.do; it.then = g.then;
+    it.spec = { ...it.spec, n: it.spec.n === 0 ? 0 : g.with.length + 1 };
+    it.choices = it.spec.n ? shuffle([g.id].concat(g.with)) : [...new Set(list.map((x) => x.id))];
     return it;
   }
   // A question from the chapter's question bank (CH.BANKS): a picture, a question, 2 to 4 answers.
@@ -1043,6 +1058,7 @@
     if (it.kind === 'next') moveFood(it.target);
     putName(it);
     if (gameOf(it) && gameOf(it).done) gameOf(it).done(it);
+    if (it.does && window.BodyPerson) { const P = BodyPerson.of(fig()); if (P) { layer('glows').innerHTML = ''; P.play(it.does); } }   // the answer is the reward: the part he found moves
     if (it.after) it.after(it);   // "press and watch": what happens next is the answer
     if (S.demo) return;
     const res = coach.guard ? coach.guard.finishItem(!S.missed) : { ms: null, impulsive: false };
@@ -1052,7 +1068,7 @@
     $('tip').textContent = (out && out.note) ? out.note : words;
     // what it was, in his picture's words ("Yes!" and "My heel."), unless the question has its own sentence for it
     if (['tap', 'name', 'job', 'jobTap', 'missing'].includes(it.kind) && AT.BY[it.target] && !(out && out.note)) $('tip').textContent = cap(AT.phrase(it.target)) + '.';
-    const own = it.said || (gameOf(it) && gameOf(it).said && gameOf(it).said(it));
+    const own = it.then || it.said || (gameOf(it) && gameOf(it).said && gameOf(it).said(it));
     if (it.kind === 'choose' && it.q.after) $('tip').textContent = it.q.after;
     if (own) $('tip').textContent = own;
     strip.right(words);
@@ -1496,7 +1512,7 @@
       o.bead();
       await o.go(() => screenAt(it.target, it.side)); await o.say(lines[1]); await o.press();
       right(); o.bead();
-      await o.wait(it.after ? 1500 : 800);
+      await o.wait(it.after || it.does ? 1500 : 800);
     } else if (it.kind === 'order') {
       for (const id of it.seq) { const b = cardFor(id); await o.tap(b); orderTapDemo(id, b); o.bead(); await o.wait(350); }
     } else if (it.kind === 'label' || it.kind === 'place') {

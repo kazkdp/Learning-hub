@@ -48,7 +48,7 @@
     myheart: { beats: [
       { enter: 'front' },
       { pose: 'chest', say: 'Put your hand on your chest.' },
-      { move: 'Can you feel a beat?', hold: 2200 },
+      { move: 'Can you feel a beat?' },
       { pose: 'rest' },
       { close: 'openChest', from: 'chest', say: 'Look inside my chest.' },
       { label: 'lungs', place: 'left', say: 'These are my lungs.' },
@@ -104,7 +104,7 @@
       { label: 'neck', say: 'And in my neck. It is called my pulse.' },
       { clear: true },
       { pose: 'pulse', say: 'Two fingers on my wrist. Like this.' },
-      { move: 'Find your own pulse!', hold: 4200 },
+      { move: 'Find your own pulse!' },
       { pose: 'rest' },
       { aside: true },
       { prop: 'resting', at: [0.55, 0.45], tallAt: [0.29, 0.62], h: 420 },
@@ -122,7 +122,7 @@
   add('breathing', {
     airway: { beats: [
       { enter: 'front' },
-      { move: 'Breathe in, slowly.', hold: 2600 },
+      { move: 'Breathe in, slowly.' },
       { close: 'openChest', from: 'chest', say: 'Where does the air go?' },
       { label: 'nose', say: 'In through my nose.' },
       { label: 'windpipe', place: 'left', say: 'Down this tube. It is my windpipe.' },
