@@ -40,3 +40,15 @@ OK   sheet-food-steps: outline matches 100%, 91 KB, green background
 OK   sheet-tooth-care: outline matches 100%, 98 KB, green background
 OK   sheet-tooth-food: outline matches 100%, 156 KB, green background
 
+Part 6 group C - sheets 11 to 15
+sheet-box - The separate lid faces open side up. The prepared lid is 452 px wide for a 414 px box. The window is pale blue paper.
+First movement sheet, excluded after visual review
+OK   sheet-moving: outline matches 100%, 136 KB, green background
+Visual check failed because the balloon was a hot-air balloon. The replacement shows a blow-up balloon for the breathing lesson.
+Delivered results
+OK   sheet-senses-2: outline matches 100%, 142 KB, green background
+OK   sheet-box: outline matches 100%, 154 KB, green background
+OK   sheet-touch: outline matches 100%, 184 KB, green background
+OK   sheet-ages: outline matches 100%, 142 KB, green background
+OK   sheet-moving: outline matches 100%, 130 KB, green background
+
