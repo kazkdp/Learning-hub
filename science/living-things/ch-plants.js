@@ -30,7 +30,7 @@ const Plants = (() => {
     ]
   }, {
     id: 'tree-names', band: 'y1', ref: '9', name: 'Leaf rubbing',
-    line: 'Rub the crayon and find the leaf.', skill: 'Naming trees',
+    line: 'Find the leaf that fits.', skill: 'Naming trees',
     branch: 'aet-comm', noJump: true, gateNeed: 9,
     steps: [
       { note: 'Find an oak, a holly and a horse chestnut leaf' },

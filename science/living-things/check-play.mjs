@@ -550,20 +550,20 @@ async function sceneLesson(id,probe,errors) {
   async function rubbingTurn(){
     page.setDefaultTimeout(26000);
     const names=['oak','holly','horse chestnut'];
+    await rubbing(true);
+    await still('2   Edge and veins',scene);
     for(const [i,n] of names.entries()){
-      await rubbing(!i);
-      if(i===0)await still('2   Edge and veins',scene);
-      const a=await centre(pull('paper'));
-      await page.mouse.move(a.x,a.y);await page.mouse.down();
-      const to=await stagePoint(25,-59);
-      await page.mouse.move(to.x,(to.y+a.y)/2,{steps:6});
-      if(!i)await still('3   Lifting the corner',scene);
-      await page.mouse.move(to.x,to.y,{steps:6});await page.mouse.up();
-      await centre(item(n));if(i===1)await still('5   Holly leaf',scene);
+      await centre(item(n));
+      if(!i){
+        await put(n,tag('holly'),true);await wait(650);
+        await still('3   Matching the edge',scene);
+      }
       await put(n,tag(n),i!==1);
-      if(i===2)await page.waitForFunction(()=>LivingThingsGame.scene.w.S.split>.6);
-      else await page.waitForFunction(()=>LivingThingsGame.scene.w.S.drop===1);
-      await still(['4   Acorn','6   Berries','7   Inside the case'][i],scene);
+      await page.waitForFunction(i=>{
+        const s=LivingThingsGame.scene.w.S;
+        return s.index===i&&s.branch===1&&s.drop>.52;
+      },i);
+      await still(['4   Acorn','5   Berries','6   Inside the case'][i],scene);
     }
     await centre(tag('oak'));await wait(440);
     await still('8   Pegged prints',scene);await hang(names);
@@ -1184,7 +1184,6 @@ async function sceneLesson(id,probe,errors) {
         await miss(wrong);if(q.id==='year-why')await miss('berry');
         await press(item(right));
       }else if(q.kind==='findLeaf'){
-        if(q.rubbing&&!q.half)await rubbing();
         await miss(q.both?q.choices[2]:wrong);
         await press(item(q.both?"small":right));
         if(q.both){await wait(850);await press(item(right));}

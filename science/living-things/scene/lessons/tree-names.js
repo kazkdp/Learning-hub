@@ -69,49 +69,41 @@ LivingScene.lessons['tree-names']=(()=>{
     }
   }
   function picture(g,draw,s,t){
-    const slide=s.branch||0;wood(draw,slide);s.behind?.(draw,t);
-    draw('tabletop',-311*slide,-66,900,{ay:0,sy:1.17});
-    const {p,lift,tip,taken,placed,drop}=s;
+    wood(draw,0);s.behind?.(draw,t);
+    draw('tabletop',0,-66,900,{ay:0,sy:1.17});
+    const {p,lift,tip,drop}=s;
     if(s.practice)s.practice(g,draw,s,t);
     if(s.gallery || p || s.prints.length){
       for(const [i,print] of s.prints.entries()){
         if(!print)continue;const [x,y]=peg(i);sheet(g,draw,print,x,y,118);
       }
     }
+    const size=118*.87;
+    for(const i of s.matched||[]){
+      const [x,y]=peg(i);
+      draw('pressed-'+names[i],x,y,size);
+      if(i===1&&s.shine)draw('star',x-18+36*s.shine,y-22,23*Math.sin(Math.PI*s.shine));
+    }
+    if(s.carry){
+      const {name,x,y,width}=s.carry;
+      draw('pressed-'+name,x,y,width);
+    }
+    if(s.branch){
+      const i=s.index,x=peg(i)[0]+(i===2?-90:82),y=65-350*(1-s.branch);
+      fork(draw,names[i],x-65,y,112);
+      if(i===0)draw('acorn',x+7,y-70,47,{ay:0,rot:.56*Math.sin(drop*11)*(1-drop)});
+      if(i===1)draw('berries',x+7,y-68,61,{ay:0});
+      if(i===2){
+        // Pivot the whole outer case away from the nut.
+        draw('openCase',x+7,y-37,61);
+        draw('case',x+7,y-70,74,{ay:0,rot:-1.48*s.split});
+      }
+    }
     if(p){
-      const [x,y]=peg(s.asking?1:s.prints.length),a=s.arrival||0;
-      const dx=330*a;
-      if(!taken&&(!s.asking||!lift))draw('pressed-'+p.name,dx,70,208);
-      if(s.carry)draw('pressed-'+p.name,s.carry.x,s.carry.y,s.carry.size,{rot:s.carry.rot});
-      if(!s.prints.includes(p)){
-        g.save();g.translate(dx+x*lift,70+(y-70)*lift-32*Math.sin(Math.PI*lift));
-        g.transform(1,-.16*Math.sin(lift*Math.PI),0,1-.3*Math.sin(lift*Math.PI),0,0);
-        sheet(g,draw,p,0,0,256-138*lift);g.restore();
-      }
-      if(s.shine)draw('star',-41+82*s.shine,46,34*Math.sin(Math.PI*s.shine));
-      if(s.branch){
-        const base=507-192*s.branch,x=base-129;
-        g.save();g.translate(base,0);g.scale(-1,1);g.translate(-x,0);
-        fork(draw,p.name,x,2,132,.065*Math.sin(t*14)*s.react[p.name]||0);
-        g.restore();
-        if(placed)draw('pressed-'+p.name,x+64,-60,91,{ax:species[p.name].foot,ay:.96,rot:1.08});
-        if(s.fruit){
-          const h=drop*drop;
-          if(p.name===holly)draw('berries',x+65,-61,60,{ay:0,rot:.56*Math.sin(drop*11)*(1-drop)});
-          else if(p.name===oak)draw('acorn',x+65-37*drop,-68+104*h,49,{ay:1,rot:-.55*drop});
-          else{
-            const split=s.split||0;
-            // Hinge the two sides of the husk around the bottom.
-            for(const side of [-1,1]){
-              g.save();g.translate(x+58,-58+76*h);g.rotate(side*split*.95);
-              g.beginPath();g.rect(-side,-78,side*62,86);g.clip();
-              draw('case',0,0,62,{ay:1});g.restore();
-            }
-            if(split)draw('conker',x+58-70*split,-5+6*split,37,{rot:-split*5});
-          }
-        }
-      }
-      if(!s.prints.includes(p)){
+      const [x,y]=peg(0);
+      draw('pressed-'+p.name,0,70,208);
+      sheet(g,draw,p,x*lift,70+(y-70)*lift-32*Math.sin(Math.PI*lift),256-138*lift);
+      if(!lift){
         for(let i=0;i<4;i++){
           if(i===s.colour && tip)continue;
           const [u,v]=crayons(i);
@@ -210,44 +202,48 @@ LivingScene.lessons['tree-names']=(()=>{
   const facts=['An *oak* leaf has a wavy edge.','A *holly* leaf is shiny and prickly.','A *horse chestnut* leaf looks like a big hand.'];
   const fruit=['Acorns grow on the *oak*.','Red berries grow on the *holly*.','Conkers grow on the *horse chestnut*.'];
   const tips={oak:facts[0].replaceAll('*',''),holly:'A holly leaf is prickly.',[chestnut]:'It looks like a big hand.'};
-  async function take(api,name){
-    const {w,c}=api,s=w.S,field=LivingScene.field(api);
-    const {spots,clear}=field.targets([[name,253,-79,154,154],[name,0,70,175,191]],'ring');
+  function rubbing(w,name,half=false){
+    const p=paper(w,name);
+    for(let y=37;y<(half?190:400);y+=72)p.stroke([0,y],[400,y],1);
+    return p;
+  }
+  async function take(api,i){
+    const {w}=api,s=w.S,field=LivingScene.field(api),name=names[i];
+    const [x,y]=peg(i);
+    const {spots,clear}=field.targets([...names.map((n,j)=>[n,...peg(j),126,119]),
+      [name,0,70,194,201]],'ring');
     const leaf=spots.pop();leaf.classList.remove('ring');
     leaf.dataset.item=name;delete leaf.dataset.part;
-    const t={name,el:leaf},cue=field.cue('drag');
-    const move=(_,p)=>{s.taken=true;s.carry={...p,rot:0,size:208};};
-    async function glide(x,y,size,rot){
-      const a=s.carry||{x:0,y:70};
-      await w.tween(.56,k=>{
-        s.taken=true;s.carry={x:w.mix(a.x,x,k),y:w.mix(a.y,y,k),size:w.mix(208,size,k),rot:k*rot};
+    const cue=field.cue('drag');cue.style.top='43%';
+    async function glide(x,y,width){
+      const a={...s.carry};
+      await w.tween(.5,k=>{
+        s.carry.x=w.mix(a.x,x,k);s.carry.y=w.mix(a.y,y,k);s.carry.width=w.mix(a.width,width,k);
       });
-      s.carry=null;
     }
-    await LivingScene.year.carry(api,[t],spots,{line:'drag',fit:()=>true,move,
-      async home(){await glide(0,70,208,0);s.taken=false;},
-      async land(){
-        const u=(.5-species[name].foot)*91;
-        await glide(250+u*.47+37,-60+u*.88-20,91,1.08);s.placed=true;
-      },done:()=>s.placed});
-    leaf.remove();
-    clear();cue.remove();s.fruit=true;s.drop=0;
-    await w.tween(name===holly?1.5:.67,k=>s.drop=k);
-    if(name===chestnut)await w.tween(1.15,k=>s.split=k);
+    await LivingScene.year.carry(api,[{name,el:leaf}],spots,{
+      line:'drag',fit:(t,el)=>t.name===el.dataset.part,
+      move:(_,p)=>Object.assign(s.carry,p),home:()=>glide(0,70,208),
+      async land(){await glide(x,y,118*.87);s.matched.push(i);s.carry=null;},
+      done:()=>true
+    });
+    clear();cue.remove();
   }
   async function turn(api){
-    const {w,c}=api,s=start(api),field=LivingScene.field(api);
+    const {w,c}=api,field=LivingScene.field(api);
+    const s=start(api,{p:paper(w,oak),prints:[null,rubbing(w,holly),rubbing(w,chestnut)],matched:[]});
+    c.write('*rub*');await rub(api);
+    await Promise.all([field.say(facts[0]),w.tween(.96,k=>s.lift=k)]);
+    s.prints[0]=s.p;s.p=null;
     for(const [i,name] of names.entries()){
-      Object.assign(s,{p:paper(w,name),taken:false,lift:0,placed:false,fruit:false,branch:0,shine:0,drop:0});
-      if(i)await w.tween(.7,k=>s.arrival=1-k);
-      c.write('*rub*');await rub(api);c.write('*lift*');
-      await LivingScene.stroke(api,{name:'paper',word:'lift',line:'lift',axis:'y',offset:[70,0],
-        point:k=>w.toPic(111-85*k,180-236*k),set:k=>s.lift=k});
-      s.prints.push(s.p);
-      if(name===holly)await w.tween(.86,k=>s.shine=k);
-      await Promise.all([field.say(facts[i]),w.tween(.84,k=>s.branch=k)]);
-      c.write('*drag*');await take(api,name);await field.say(fruit[i]);
-      await w.tween(.73,k=>s.branch=1-k);s.p=null;
+      s.carry={name,x:0,y:70,width:208};
+      if(i)await w.tween(.72,k=>s.carry.x=471*(1-k));
+      c.write('*drag*');await take(api,i);
+      Object.assign(s,{index:i,drop:0,split:0});
+      if(i)await Promise.all([field.say(facts[i]),w.tween(.94,k=>{if(i===1)s.shine=k;})]);
+      await w.tween(.88,k=>s.branch=k);
+      await Promise.all([field.say(fruit[i]),w.tween(1.35,k=>s.drop=s.split=k)]);
+      await w.tween(.73,k=>s.branch=1-k);
     }
     s.gallery=true;await w.tween(.7,k=>s.rise=k);
     const ask='Oak. Holly. Horse chestnut.';c.write(ask);
@@ -278,14 +274,7 @@ LivingScene.lessons['tree-names']=(()=>{
   async function findLeaf(api,q,result){
     const {w}=api,s=start(api),field=LivingScene.field(api),list=q.order;
     const xs=centres(list),width=list.length===2?203:list.length===3?178:141;
-    if(q.rubbing){
-      s.p=paper(w,q.choices[0]);
-      if(q.half){
-        for(let y=37;y<190;y+=72)s.p.stroke([0,y],[400,y],0);
-      }else await rub(api);
-      await w.tween(.63,k=>s.lift=k);
-      s.prints[1]=s.p;s.p=null;
-    }
+    if(q.rubbing)s.prints[1]=rubbing(w,q.choices[0],q.half);
     if(q.from)s.behind=(draw,t)=>branches(draw,list,s,t);
     s.practice=(g,draw,s,t)=>{
       if(q.from){draw('pressed-'+chestnut,0,72,202,{rot:Math.PI});return;}
@@ -346,7 +335,7 @@ LivingScene.lessons['tree-names']=(()=>{
     }
   }
   const wavy='Look for a wavy edge.',prickles='Look for prickles.',hand='Look for a shape like a hand.';
-  const which='Rub the *paper*. Which leaf is it?',all='Hang up all three *names*.';
+  const which='Look at this *rubbing*. Which leaf is it?',all='Hang up all three *names*.';
   go(1,'oak',findLeaf,'Find the *oak* leaf.',wavy,[oak,holly]);
   go(1,'holly',findLeaf,'Find the *holly* leaf.',prickles,[holly,chestnut]);
   go(1,'hand',findLeaf,'Find the *horse chestnut* leaf.',hand,[chestnut,oak]);
