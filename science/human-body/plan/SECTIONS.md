@@ -26,8 +26,8 @@ If usage runs out in the middle: the next session starts at the first line that 
 | 2 | **Reception** | 2 to 6. Starts the new chapter `care` | **done** 26 Dec, branch `claude/project-thread-6g4n6i` |
 | 3 | **Year 1, parts** | 7 to 11, with the side view | **done** 26 Dec, branch `claude/project-thread-39o0oc` |
 | | **Fresh check of sections 1 to 3** | 1 to 11, every scene and question played | **done** 26 Dec, branch `claude/project-thread-w27a7j`. Section 4 starts here |
-| 4 | **Year 1, senses** | 12 to 15 | **done** 26 Dec, branch `claude/project-thread-vdusqp`. Section 5 starts here |
-| 5 | **Year 2, growing and breathing** | 16, 18 to 21, and take out `facesmall`, `every`, `wrong` | not started |
+| 4 | **Year 1, senses** | 12 to 15 | **done** 26 Dec, branch `claude/project-thread-vdusqp` |
+| 5 | **Year 2, growing and breathing** | 16, 18 to 21, and take out `facesmall`, `every`, `wrong` | **done** 26 Dec, branch `claude/project-thread-g49bps`. Section 6 starts here |
 | 6 | **Year 2, keeping well** | 22 to 26 | not started |
 | 7 | **Year 3** | 27 to 30, 35, 37, 40 to 42, and take out `armbones`, `legbones`, bones `label`, muscles `back` | not started |
 | 8 | **Year 4** | 45, 46, 51, 52, 54, and take out food `label` and `check` | not started |
@@ -52,6 +52,8 @@ Look at these five when you first use them:
 
 **Section 3, two pictures that don't exist:** no baby holds a finger, so "another day" for the hand uses the child's hand and an older person's hand. The child's mouth shows no clear tongue, so "another day" there finds the teeth and the lips.
 
+**Section 5, small changes from the plan:** in lesson 19 the baby's and the adult's photos go into the album by themselves, and he puts the child's photo between them. In lesson 21 the lungs get their name first and the yawn is shown, because both are asked later. The bottle of milk is drawn in code (`baby-bottle` in `grow.js`).
+
 ## Found by the fresh check: watch for these in new lessons
 
 - **Nothing goes behind the bar at the top.** A person standing at full size has almost no room above the head. Before a jump use `{ stand: [0.5, 0.86] }` in a scene (`become` puts the size back, so say it again after one), and the view `meRoom` or `kidRoom` in a question. An arm straight up needs the same.
@@ -61,11 +63,13 @@ Look at these five when you first use them:
 
 ## Known faults
 
+- On a tablet held upright the family (`order`) is small, because four people stand side by side.
+- While the person grows, one painting fades into the next, so a face looks a little soft half way between two ages. It never rests there by itself.
 - The new sounds (`bird`, `phone`, and the bell heard through covered ears) are made in code and nobody has listened to them yet.
 - In "Is the crisp salty?" the ring for the hand is on the hand that holds the crisp, so it sits away from the face.
 - Running all the tests side by side can make one time out while a page loads (`reception.cjs` did once). Run that one again by itself.
 - In step 2 of `mouth` the rings for lips, gums and teeth sit close together. The taps are told apart, but it looks busy.
 - On a tablet held sideways the foot to label (`feet`, step 3) is small.
 - With both arms high, the round end of the upper arm shows a little below the shoulder.
-- `tests/scenes.cjs` plays every scene, so it takes nearly two minutes. Run all the tests side by side.
+- `tests/scenes.cjs` plays every scene, so it takes several minutes. Run it in parts side by side: `PART=1/4 node scenes.cjs` to `PART=4/4`.
 - On the baby's face the nose and mouth are close: a tap between them says "Tap again, in the middle of the part." It is not a miss.

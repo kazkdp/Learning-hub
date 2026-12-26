@@ -88,8 +88,10 @@ const known = require('./known.js');
     assert.equal(await page.evaluate(() => lines.filter(t => t === 'Put the names on the picture.').length), 1);
     console.log('Two taps complete the teaching drag, full instructions only on request');
     await page.evaluate(() => { myBodyGame.S.paused = true; });
-    const scenes = await page.evaluate(() =>
-      Object.entries(BodyScenes).flatMap(([ch, scenes]) => Object.keys(scenes).map(k => [ch, k])));
+    // (PART=1/4 node scenes.cjs plays every fourth one: run the four parts side by side)
+    const [part, parts] = (process.env.PART || '1/1').split('/').map(Number);
+    const scenes = (await page.evaluate(() =>
+      Object.entries(BodyScenes).flatMap(([ch, scenes]) => Object.keys(scenes).map(k => [ch, k])))).filter((_, i) => i % parts === part - 1);
     // Exercise each complete animation and its interactive turns in isolation.
     for (const pair of scenes) {
       await page.evaluate(([ch, key]) => {

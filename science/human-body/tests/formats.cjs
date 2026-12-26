@@ -64,6 +64,11 @@ const known = require('./known.js');
                 const p = it.pieces.find(x => !x.done);
                 return { drag: screen(p.xy), to: screen(p.home) };
               }
+              if (it.kind === 'mend') {   // (any open place of its kind takes it)
+                const M = it.M, p = it.pieces.find(x => !x.done), id = Object.keys(M.SLOTS).find(s => !M.isOn(s) && M.SLOTS[s].kind === M.SLOTS[p.id].kind), a = M.middle(p.id);
+                return { drag: screen([a[0] + p.L.xy[0], a[1] + p.L.xy[1]]), to: screen(M.middle(id)) };
+              }
+              if (it.kind === 'years') return { drag: screen([it.Q.knobX(), it.Q.knobY]), to: screen([it.Q.xAt(8), it.Q.knobY]), pull: true };
               if (['tap','side','jobTap','feed','brain','follow'].includes(it.kind)) {
                 const A = BodyArt;
                 const hit = A.hits(it.view)[it.target].find(h => {
@@ -90,7 +95,7 @@ const known = require('./known.js');
             if (q.solved) { assert.equal(q.errors, 0); break; }
             assert(n < 11, 'Unsolved ' + JSON.stringify(q));
             if (q.drag) {
-              if (n === 0) { await page.mouse.click(...q.drag); await page.mouse.click(...q.to); }
+              if (n === 0 && !q.pull) { await page.mouse.click(...q.drag); await page.mouse.click(...q.to); }
               else {
                 await page.mouse.move(...q.drag); await page.mouse.down();
                 await page.mouse.move(...q.to, { steps: 5 }); await page.mouse.up();
@@ -114,6 +119,6 @@ const known = require('./known.js');
     }
     console.log(played.size, 'formats');
     assert.deepEqual(errors, []);
-    assert.equal(played.size, 21);
+    assert.equal(played.size, 23);
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

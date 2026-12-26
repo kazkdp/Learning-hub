@@ -76,6 +76,16 @@ Lesson 1 (`big`) is the model: its scene in `scenes.js`, its questions in `ch-ou
 - **Picture answers** for words that are not a part: `OPTS` in `ch-outside.js`. Give a `crop`, so that all the cards are the same size. Skin is always a bare arm with a feather, never a hand.
 - A question of two or three sentences is said one sentence at a time.
 
+**Added in section 5** (models: `scenes.js` `back`, `missing`, `grow`, `order`, `air`):
+
+- **A new file with its own moving picture** joins with `BodyPerson.more.push(find)`: `find(el)` gives back its control, made with `BodyPerson.numbers`. Then `does`, `pull` and a question's `do` work on it. If a person (`.person`) is drawn inside it, add its class to the first line of `of` in `person.js`.
+- **What shows before the first move must be right in the drawing itself.** A close-up is on the page before its numbers are set.
+- **Turning over** (`meTurn`): pull `turnRound` or `turnFront`, then `become: 'back'`.
+- **The paper person in pieces** (`mend.js`), and the game kind `mend`: `{ k: 'mend', kinds: ['arm', 'leg', 'hand', 'foot'], view: 'mendMe' or 'mendKid' }`. Pull `dance`: the whole person dances with his hand.
+- **A person of any age** (`grow.js`): `growing` and `flipBook` with the number `years` (0 to 20); the painted toddler, teenager and adult are cut into pieces like the others (`person-art.js`: `toddler`, `teen`, `grown`). Puzzle kind `years`: he stops the ribbon at the child. `family` has a pull, `bring`, that takes a thing to the right person.
+- **Breathing** (`breath.js`): one number, `air`, fills the lungs, lifts the chest and moves the blue air. Pulls `airIn`, `airOut`, `breathe`. Use it for lessons 24, 26 and 67. `asleepBreath` is someone asleep, breathing.
+- **An order puzzle** can have its own pictures: `pics: { baby: 'person-baby', … }`.
+
 ## How it fits the app
 
 - New scenes stay in the scene lists that `theatre.js` plays. The person and the pulls are new beats in it. Questions use the kinds that `game.js` and `games.js` already have wherever they fit (tap, name, jobTap, choose, sort, order, place, label, press).

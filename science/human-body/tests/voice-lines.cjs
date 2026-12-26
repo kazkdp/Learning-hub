@@ -36,6 +36,8 @@ async function chapter(browser, ch) {
     ['knee', 'nose', 'elbow', 'ear', 'shoulder', 'chin', 'tummy', 'foot'].forEach((id) => add('Touch your own ' + AT.BY[id].name + '.'));
     on.forEach((st) => g.sentencesOf(st.line).forEach(add));
     on.forEach((st) => st.steps.flatMap((s) => s.mix).concat(st.another || []).forEach((m) => (m.goes || []).forEach((q) => [q.ask, q.clue, q.then].forEach(add))));
+    // the questions kept for another day are not in the steps below
+    on.forEach((st) => (st.another || []).forEach((m) => (m.bank ? CH.BANKS[m.bank] : []).forEach((q) => { [].concat(q.say || q.q, q.tip, q.after).forEach(add); q.opts.forEach((id) => add(g.asLine(((CH.OPTS || {})[id] || { word: AT.word(id) }).word))); })));
     const scenes = Object.fromEntries(Object.entries(BodyScenes[ch] || {}).filter(([id]) => on.some((s) => s.id === id)));
     Theatre.lines({ [ch]: scenes }).forEach(add);
 
@@ -58,6 +60,10 @@ async function chapter(browser, ch) {
         for (const n of it.answers.keys()) for (let m = 1; m <= 2; m++) { G.help(it, m, n); await settle(); }
       } else if (it.kind === 'who') { it.q.clues.forEach(add); await help(it);
       } else if (it.kind === 'sort') { for (const p of it.pieces) { it.stuck = p.id || p; await help(it); }
+      } else if (it.kind === 'mend') {
+        for (const p of it.pieces) { it.stuck = p; await help(it); }
+        ['arm', 'leg'].forEach((k) => add('My ' + k + ' goes on first.'));
+      } else if (it.kind === 'years') { for (const y of [1, 3, 15, 20]) { it.Q.set({ years: y }); G.help(it, 1); await settle(); }
       } else if (it.kind === 'mixed') { for (const p of it.pieces) { it.pieces.forEach((x) => { x.done = x !== p; }); await help(it); }
       } else if (it.kind === 'follow' || it.kind === 'feed') {
         await help(it);
