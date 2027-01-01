@@ -17,6 +17,7 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - Exactly Makes Breakfast · Year 2 · Strange and funny · Exactly
 - The Missing Key · Year 2 · Mysteries · Ben
 - The Floor of Odd Socks · Year 2 · Strange and funny · Juno and the Lift
+- Mrs Puddock's Midnight Customer · Year 2 · Strange and funny · Mrs Puddock's Mud Shop
 
 ## Kas's ideas
 
@@ -70,7 +71,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - The Moon · Year 4 · The real world
 - Oddle in the Rain · Reception · Strange and funny · Oddle
 - Oddle and the Fork · Year 1 · Strange and funny · Oddle
-- Mrs Puddock's Midnight Customer · Year 2 · Strange and funny · Mrs Puddock's Mud Shop
 - The Hump That Took a Week · Year 3 · Strange and funny · Slow Street
 - The Drum Under Slow Street · Year 4 · Strange and funny · Slow Street
 - The Night Number Nine Drifted Away · Year 5 · Strange and funny · Slow Street

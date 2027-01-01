@@ -1,0 +1,232 @@
+{
+  "id": "mrs-puddocks-midnight-customer",
+  "title": "Mrs Puddock's Midnight Customer",
+  "band": "y2",
+  "topic": "Strange and funny",
+  "series": "Mrs Puddock's Mud Shop",
+  "cloth": "blue",
+  "coverPage": 12,
+  "endPage": 14,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "It had rained for nine days, and Mrs Puddock was very happy.\nMud had come in at the back door. There was so much of it that all her pots were full.\nNib put one more dry leaf on his dry shelf.",
+    "In the middle of the night, somebody knocked.\nBOOM.\nAll the pots jumped.\n\"We are shut,\" called Mrs Puddock. \"But do come in.\"",
+    "Nobody came in. So Mrs Puddock opened the door.\nShe looked to the left. She looked to the right.\nThen she looked up.",
+    "\"Good evening,\" said a voice from very high up. It was deep, and slow, and a little bit wet.\n\"I'm sorry that it's so late. I walk very slowly. May I have some mud, please?\"",
+    "\"Certainly,\" said Mrs Puddock. \"Would you like it thick or runny?\"\n\"Both, please,\" said the voice.\n\"And how much would you like?\"\n\"All of it, please,\" said the voice.",
+    "Out went the thick mud. PLOP!\nOut went the runny mud. Splish, splash!\nOut went the very best mud, that Mrs Puddock was keeping for Sunday.\nPLOP! PLOP! PLOP!",
+    "The somebody put all of it on its head.\nFor a moment, it looked taller.\nThen, very slowly, it all slid down again.\nShhhlup.",
+    "\"Oh dear,\" said the voice. It sounded very sad.\nMrs Puddock put down her pot.\n\"Who are you, dear?\" she said. \"And what is it all for?\"",
+    "\"I'm the hill,\" said the hill. \"I come from the other side of the wood. I had a beautiful top, and the rain washed it off.\nNow I'm flat. Nobody runs up me, because there isn't any up.\"",
+    "Mrs Puddock looked at the mud. She thought about the nine days of rain, and the mud that had come in at the back door.\n\"Nib,\" she said quietly, \"I think this is the hill's own top. We've been selling it to Pig.\"",
+    "They put it back, and it slid down. They put it back again, and it slid down again.\nIt was lovely mud, but there was nothing in it to hold on to.\nNib looked at the mud. Then he looked at his shelf.",
+    "\"It needs something dry in it,\" said Nib.\nHe took down all his leaves. He took down his twigs, and his roots, and his moss.\nNib did not like mud. He did not like it at all.\nHe shut his eyes, and he put one foot in it.",
+    "All night long, they worked.\nA bit of mud. A bit of dry. Pat, pat, pat.\nA bit of mud. A bit of dry. Pat, pat, pat.\nSlowly, the hill grew a top. And this time, it stayed.",
+    "In the morning, there was a hill behind the shop.\n\"It's a long way home,\" said the hill. \"May I stay here?\"\n\"Certainly,\" said Mrs Puddock.\n\"How much do I owe you?\"\n\"Nothing at all, dear,\" said Mrs Puddock. \"It was yours.\"",
+    "Soon the grass grew. Pig ran up, and Duck rolled down. Worm moved in near the top, because of the view.\nBut Nib's dry shelf was empty. And then it began to rain.",
+    "The hill felt the rain. It let all the water run down its sides, and it kept one small place dry, right at the top.\nIt was just big enough for a hedgehog.\n\"Nib,\" said the hill, \"this one is for you.\""
+  ],
+  "layouts": [
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left",
+    "inset",
+    "right",
+    "inset-right",
+    "left",
+    "right"
+  ],
+  "newWords": {
+    "rained": {
+      "phonics": [
+        "r",
+        "ai",
+        "n",
+        "ed"
+      ]
+    },
+    "pots": {
+      "phonics": [
+        "p",
+        "o",
+        "t",
+        "s"
+      ]
+    },
+    "deep": {
+      "phonics": [
+        "d",
+        "ee",
+        "p"
+      ]
+    },
+    "certainly": {
+      "phonics": [
+        "cer",
+        "tain",
+        "ly"
+      ]
+    },
+    "keeping": {
+      "phonics": [
+        "keep",
+        "ing"
+      ]
+    },
+    "sunday": {
+      "phonics": [
+        "sun",
+        "day"
+      ]
+    },
+    "shhhlup": {
+      "phonics": [
+        "sh",
+        "hh",
+        "l",
+        "u",
+        "p"
+      ]
+    },
+    "sounded": {
+      "phonics": [
+        "sound",
+        "ed"
+      ]
+    },
+    "washed": {
+      "phonics": [
+        "w",
+        "a",
+        "sh",
+        "ed"
+      ]
+    },
+    "runs": {
+      "phonics": [
+        "r",
+        "u",
+        "n",
+        "s"
+      ]
+    },
+    "hill's": {
+      "phonics": [
+        "h",
+        "i",
+        "ll",
+        "'s"
+      ]
+    },
+    "we've": {
+      "phonics": [
+        "we",
+        "'ve"
+      ]
+    },
+    "selling": {
+      "phonics": [
+        "sell",
+        "ing"
+      ]
+    },
+    "twigs": {
+      "phonics": [
+        "t",
+        "w",
+        "i",
+        "g",
+        "s"
+      ]
+    },
+    "roots": {
+      "phonics": [
+        "r",
+        "oo",
+        "t",
+        "s"
+      ]
+    },
+    "moss": {
+      "phonics": [
+        "m",
+        "o",
+        "ss"
+      ]
+    },
+    "stayed": {
+      "phonics": [
+        "s",
+        "t",
+        "ay",
+        "ed"
+      ]
+    },
+    "owe": {
+      "phonics": [
+        "owe"
+      ]
+    },
+    "yours": {
+      "phonics": [
+        "y",
+        "our",
+        "s"
+      ]
+    },
+    "soon": {
+      "phonics": [
+        "s",
+        "oo",
+        "n"
+      ]
+    },
+    "view": {
+      "phonics": [
+        "v",
+        "iew"
+      ]
+    },
+    "nib's": {
+      "phonics": [
+        "n",
+        "i",
+        "b",
+        "'s"
+      ]
+    },
+    "hedgehog": {
+      "phonics": [
+        "hedge",
+        "hog"
+      ]
+    }
+  },
+  "look": "Soft watercolour and pencil, few objects, simple backgrounds, no letters or numbers anywhere. Use the same characters and shop as Mrs Puddock's Mud Shop (see `books/mrs-puddocks-mud-shop/hero.webp` and its pictures): Mrs Puddock is a very proper olive toad in a plum apron and tiny round spectacles; Nib is a little brown hedgehog with a dry wooden shelf of leaves; the pink pig, the white duck with orange feet and the small rose-pink worm are her customers. The shop is under a tree in a wood, with plain terracotta pots. It is night from page 2 to page 13: deep blue outside and warm lamplight inside, soft and never frightening. The hill is a real hill, round, huge and brown, with a few tufts of grass and one small, thin tree on its side. It has no face, no arms and no legs. Until page 9 we only see parts of it, going up out of the picture. At first its top is flat, as if somebody had cut it off. Nib hates mud and is always clean, until page 12. Nobody eats the mud.",
+  "pictures": {
+    "p01": "Mrs Puddock stands among rows and rows of pots, all full to the top with shining mud, and holds her hands together with joy. Nib, on a stool, puts a leaf on his very neat shelf. Rain runs down the window.",
+    "p02": "Mrs Puddock sits up in a small bed in a frilly nightcap and her spectacles. Nib has rolled into a ball. All the pots are a little way off the floor.",
+    "p03": "Mrs Puddock, tiny, in the lit doorway with a lamp, leans back and looks up, and up. In front of her is only a huge, dark, round shape that goes out of the top of the picture.",
+    "p04": "Seen from high up, looking down: Mrs Puddock and her small gold lamp on the doorstep, and Nib behind her skirt. The edge of something enormous is at the side, with tufts of wet grass on it.",
+    "p05": "Mrs Puddock with her pencil stopped above her small order pad and her eyes very round behind her spectacles. Nib's prickles all stand up.",
+    "p06": "Mrs Puddock tips up pot after pot over the dark brown side of the enormous visitor. Mud flies. She is having a lovely time. Nib hides under a pot lid.",
+    "p07": "A smooth, heavy slide of shining mud comes slowly down the side of the huge dark shape in the lamplight, and folds up like a blanket at the bottom. Mrs Puddock watches with an empty pot in her arms.",
+    "p08": "Mrs Puddock puts one small green hand flat on the big brown side, very kindly, and looks up.",
+    "p09": "At last, the whole visitor, in the moonlight: a great round hill, standing in front of the tiny shop. Its top is quite flat. One thin little tree on its side leans over sadly.",
+    "p10": "Mrs Puddock with one hand over her mouth, looking from her empty pots to the open back door, where a little stream of mud still runs in from the wood. Nib looks too.",
+    "p11": "Nib on his stool, thinking hard, between his neat shelf of dry leaves, twigs, roots and moss on one side and the sliding mud outside the window on the other.",
+    "p12": "Nib, big and whole, on plain cream: he carries an enormous bundle of dry leaves, twigs and roots on his back, with his eyes shut tight, and puts one tiny foot into a small puddle of mud. This is the title page picture too.",
+    "p13": "High on the hill in the moonlight. Mrs Puddock puts on a layer of mud, and Nib, muddy to the nose, puts a layer of twigs and roots on it. The top is already round.",
+    "p14": "Golden morning. The little shop under its tree, with a fine, round hill right behind it, like a friend looking over its shoulder. Mrs Puddock, in the doorway, gives it a polite bow.",
+    "p15": "Pig runs up the green hill and Duck rolls down it with her feet in the air. Worm looks out of a hole with a tiny leaf door. In the front, Nib stands by his empty shelf and looks out at the first drops.",
+    "p16": "A wide, soft, rainy view over the wood. On the very top of the green hill, under the little tree, which now stands up straight, is one small round dry place, and Nib sits in it with one new dry leaf, perfectly happy. "
+  }
+}
