@@ -260,6 +260,19 @@
       "series": "Ben",
       "cover": "books/ben-and-the-snowy-kitchen/cover.webp",
       "book": "books/ben-and-the-snowy-kitchen/book.json"
+    },
+    {
+      "id": "the-longest-marble-run-in-the-world",
+      "title": "The Longest Marble Run in the World",
+      "band": "y2",
+      "pageCount": 16,
+      "topic": "Strange and funny",
+      "cloth": "clay",
+      "ground": "#245942",
+      "ink": "#FFF2C2",
+      "endPage": 7,
+      "cover": "books/the-longest-marble-run-in-the-world/cover.webp",
+      "book": "books/the-longest-marble-run-in-the-world/book.json"
     }
   ]
 }

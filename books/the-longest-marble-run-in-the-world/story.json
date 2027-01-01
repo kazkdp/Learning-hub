@@ -5,6 +5,22 @@
   "topic": "Strange and funny",
   "cloth": "clay",
   "coverPage": 8,
+  "cover": {
+    "page": 9,
+    "ground": "#245942",
+    "ink": "#FFF2C2",
+    "title": [
+      "The Longest",
+      "Marble Run",
+      "in the World"
+    ],
+    "letters": "storybook",
+    "zoom": 1.45,
+    "x": 0.39,
+    "y": 0.48,
+    "floor": 0.59
+  },
+  "endPage": 7,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "Nell lived at the top of the hill. Grandpa lived at the bottom, on a boat. Every night he came to Nell's house for tea. Every night he was late, and the tea was cold.",

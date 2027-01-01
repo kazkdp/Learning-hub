@@ -12,8 +12,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## Being made now
 
-- The Longest Marble Run in the World · Year 2 · Strange and funny · Antigravity, 1 Jan 2027
-
 ## Story ready
 
 - The Thing in Locker Nineteen · Year 4 · Strange and funny
@@ -122,3 +120,4 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - Where Is Cat? · Reception · Everyday stories · Antigravity, 25 Dec 2026
 - Wobbleton · Year 1 · Strange and funny · Antigravity, 26 Dec 2026
 - Ben and the Snowy Kitchen · Year 1 · Mysteries · Ben · Antigravity, 26 Dec 2026
+- The Longest Marble Run in the World · Year 2 · Strange and funny · Antigravity, 1 Jan 2027
