@@ -19,6 +19,7 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - The Floor of Odd Socks · Year 2 · Strange and funny · Juno and the Lift
 - Mrs Puddock's Midnight Customer · Year 2 · Strange and funny · Mrs Puddock's Mud Shop
 - The Emperor's New Clothes · Year 2 · Tales everyone knows
+- Exactly Plays Hide and Seek · Year 3 · Strange and funny · Exactly
 
 ## Kas's ideas
 
@@ -78,7 +79,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - Oddle Goes Under the Door · Reception · Strange and funny · Oddle
 - Oddle Stays a Star · Year 1 · Strange and funny · Oddle
 - Nib and the Crunchiest Leaf · Year 2 · Strange and funny · Mrs Puddock's Mud Shop
-- Exactly Plays Hide and Seek · Year 3 · Strange and funny · Exactly
 - Exactly Tells the Truth · Year 4 · Strange and funny · Exactly
 - Two Comets, One Track · Year 5 · Strange and funny · The Comet Yard
 - Exactly for Mayor · Year 6 · Strange and funny · Exactly

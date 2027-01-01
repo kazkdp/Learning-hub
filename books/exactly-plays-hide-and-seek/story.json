@@ -1,0 +1,234 @@
+{
+  "id": "exactly-plays-hide-and-seek",
+  "title": "Exactly Plays Hide and Seek",
+  "band": "y3",
+  "topic": "Strange and funny",
+  "series": "Exactly",
+  "cloth": "teal",
+  "coverPage": 2,
+  "endPage": 13,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "On Saturday, Priya and Exactly played hide and seek.\nExactly was not very good at it. Priya had said, \"Go and hide in the garden,\" so he had gone and hidden in the garden. He was standing in the middle of the grass.\n\"Found you,\" said Priya.",
+    "\"You have to hide better than that,\" said Priya. She thought about it. \"Hide where I will never, ever find you.\"\n\"I will do exactly that,\" said Exactly.\nPriya shut her eyes, and she began to count.",
+    "Ninety-nine. A hundred.\nShe looked behind the shed. She looked under the stairs, and in the bath, and inside the big brown box that the other Exactly was wearing.\nHe was getting better at this, she thought.",
+    "Dad was washing up.\n\"Have you seen Exactly?\" said Priya.\nDad looked at her. Then he looked over the top of her head.\n\"Yes,\" said Dad.\n\"Don't tell me!\" said Priya. \"I want to find him by myself.\"\nSo Dad didn't.",
+    "By tea time, she had looked in every room twice.\n\"I give up!\" she shouted up the stairs. \"You can come out now!\"\nNobody came.\nExactly does what you say. And what had she said? Never, ever.",
+    "On Sunday it rained. Priya put on her coat and went to look in the field. She looked behind the hedge. She asked the horse.\nIt was strange rain. It fell on the grass, and it fell on the horse, but after a while it didn't seem to fall on Priya.",
+    "On Monday she had to go to school.\nHer bag was full of library books, and she had been afraid that it would be heavy. But it felt as light as a loaf of bread.\n\"That's funny,\" said Priya.",
+    "At lunch, she ran across the playground, and her lace came undone. She didn't see it, because she had stopped to look up into a tree.\nWhen she looked down again, it was tied in a very neat bow{bow-knot}, and both ends were just the same.",
+    "Gran came to tea.\n\"I can't find Exactly anywhere,\" said Priya. \"I've looked for three days.\"\n\"He's very tall,\" said Gran. She passed a biscuit to Priya. Then she passed a biscuit over Priya's head.\n\"Thank you,\" said somebody.\n\"You're welcome, dear,\" said Gran.\nPriya was too sad to notice.",
+    "On Tuesday, they were still looking.\nPriya had drawn a map of the house, and she had put a cross on every place where he wasn't. There were two hundred crosses. There was no more paper.",
+    "That night, nobody put the lid on the jam and then put the jam on the lid. Nobody held the door open until they were told that they could stop.\nIt was a very quiet house. It worked much better than usual, and Priya didn't like it at all.",
+    "She sat down on the bottom stair.\n\"I don't want to win any more,\" said Priya. She said it very quietly, to nobody. \"I don't want to play. I only want you to be here.\"\n\"I am here,\" said Exactly.",
+    "Priya turned round.\n\"Where were you?\" she said.\n\"Behind you,\" said Exactly. \"You said, Hide where I will never find you. I thought about it. You looked in front of you, and you looked to the sides. You never looked there.\"",
+    "\"All the time?\" said Priya. \"Even at school?\"\n\"In your classroom I was behind you, and a door,\" said Exactly.\nPriya thought about the rain that didn't fall on her. She thought about the bag, and the bow{bow-knot}.\n\"That was you,\" she said.\n\"You didn't say that I couldn't help,\" said Exactly.",
+    "\"Next time,\" said Priya, \"hide where I will find you in about five minutes.\"\n\"I will do exactly that,\" said Exactly.\n\"But now it's your turn. You count, and I'll hide.\"\nSo Exactly put his hands over his eyes. He counted to a hundred, and he didn't miss one out.",
+    "He looked under the stairs. He looked in the bath. He walked all the way round the house, very slowly, in the dark.\nAnd all the way round the house, somebody in socks walked behind him, holding her breath.",
+    "\"Have you found her?\" said Dad.\n\"I have looked in front of me, and I have looked to the sides,\" said Exactly. \"I can't see her anywhere.\"\nThis was exactly true.\nHe did not say that he could hear her laughing."
+  ],
+  "layouts": [
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "inset",
+    "left",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left"
+  ],
+  "newWords": {
+    "played": {
+      "phonics": [
+        "p",
+        "l",
+        "ay",
+        "ed"
+      ]
+    },
+    "hide": {
+      "phonics": [
+        "h",
+        "i-e",
+        "d"
+      ]
+    },
+    "seek": {
+      "phonics": [
+        "s",
+        "ee",
+        "k"
+      ]
+    },
+    "hidden": {
+      "phonics": [
+        "hidd",
+        "en"
+      ]
+    },
+    "ninety-nine": {
+      "phonics": [
+        "nine",
+        "ty",
+        "nine"
+      ]
+    },
+    "shed": {
+      "phonics": [
+        "sh",
+        "e",
+        "d"
+      ]
+    },
+    "sunday": {
+      "phonics": [
+        "sun",
+        "day"
+      ]
+    },
+    "rained": {
+      "phonics": [
+        "r",
+        "ai",
+        "n",
+        "ed"
+      ]
+    },
+    "hedge": {
+      "phonics": [
+        "h",
+        "e",
+        "dge"
+      ]
+    },
+    "seem": {
+      "phonics": [
+        "s",
+        "ee",
+        "m"
+      ]
+    },
+    "afraid": {
+      "phonics": [
+        "a",
+        "fraid"
+      ]
+    },
+    "playground": {
+      "phonics": [
+        "play",
+        "ground"
+      ]
+    },
+    "undone": {
+      "phonics": [
+        "un",
+        "done"
+      ]
+    },
+    "neat": {
+      "phonics": [
+        "n",
+        "ea",
+        "t"
+      ]
+    },
+    "bow-knot": {
+      "phonics": [
+        "b",
+        "ow"
+      ],
+      "say": "beau"
+    },
+    "he's": {
+      "phonics": [
+        "he",
+        "'s"
+      ]
+    },
+    "passed": {
+      "phonics": [
+        "p",
+        "a",
+        "ss",
+        "ed"
+      ]
+    },
+    "welcome": {
+      "phonics": [
+        "wel",
+        "come"
+      ]
+    },
+    "map": {
+      "phonics": [
+        "m",
+        "a",
+        "p"
+      ]
+    },
+    "cross": {
+      "phonics": [
+        "c",
+        "r",
+        "o",
+        "ss"
+      ]
+    },
+    "crosses": {
+      "phonics": [
+        "cross",
+        "es"
+      ]
+    },
+    "win": {
+      "phonics": [
+        "w",
+        "i",
+        "n"
+      ]
+    },
+    "play": {
+      "phonics": [
+        "p",
+        "l",
+        "ay"
+      ]
+    },
+    "laughing": {
+      "phonics": [
+        "laugh",
+        "ing"
+      ]
+    }
+  },
+  "look": "Watercolour and pencil, for a child of about eight: full of character, never babyish. Simple backgrounds, no readable letters or numbers anywhere. Use the same characters and house as Exactly (see `books/exactly/hero.webp` and its pictures). Exactly is the tall, slim robot in smooth cream and warm yellow metal, a head taller than Dad, with a round head, two round dark eyes, a small straight mouth, and a brass ring on each wrist. Priya is eight now, with light brown skin, long dark hair in one plait, a green jumper and jeans, and a yellow raincoat when it rains. Dad has a beard and a blue shirt with the sleeves rolled up. Gran is small, with grey hair in a bun and a red coat. From page 3 to page 13, Exactly is in every picture, always straight behind Priya, and she never sees him. He must be fair to find, but not too easy: half behind a door, a long shadow, a shape in a shiny kettle, one metal hand at the edge. Other people can see him, and they don't think that it is strange. This is the joke and the clue of the whole book, so never leave him out.",
+  "pictures": {
+    "p01": "A small, bright garden with nothing tall in it. Exactly stands in the very middle of the grass, straight and calm. Priya looks at him with her hands on her hips.",
+    "p02": "Exactly, big and whole, on plain cream: he has one finger on his chin and his head a little on one side, thinking very carefully. In front of him, Priya covers her eyes with her hands. This is the title page picture too.",
+    "p03": "Priya bends down and looks into the cupboard under the stairs. Her shadow is on the wall, and behind it is a second shadow, which is long and thin, with a round head.",
+    "p04": "Dad at the sink with a plate in his hand, looking at something above and behind Priya. In the big shiny kettle beside him we can see a small, bent picture of Priya, with somebody tall and yellow behind her.",
+    "p05": "Priya at the bottom of the stairs, with her hands round her mouth, calling up. Behind her, half in the dark of the kitchen door, is one round dark eye and one metal shoulder.",
+    "p06": "Priya stands in a wet, grey field in front of a brown horse. Rain falls everywhere but on her. The bottom edge of the picture shows her boots, and behind them, two large metal feet. At the top is the edge of a big black umbrella.",
+    "p07": "Priya walks along the pavement to school, looking left and right behind every tree. Her big, full bag floats a little way off her back. One finger of a metal hand is hooked under the strap.",
+    "p08": "Close up of Priya's two shoes on the playground. One lace is tied in a messy knot, and the other is tied in a perfect bow. Just behind them, a long metal hand is going back out of the picture.",
+    "p09": "The tea table. Gran holds a biscuit up high, over Priya's head. Priya looks sadly down at her plate. Behind her chair is the whole middle of Exactly, from his knees to his shoulders, as plain as anything.",
+    "p10": "Priya lies on the floor on a huge drawing of the house, covered with small crosses. Behind her, a tall yellow lamp stands in the corner. It has a lampshade on its head, and a brass ring on each wrist.",
+    "p11": "Priya in her pyjamas at the kitchen table, with her chin on her arms. There are four cups on the table, and one of them has not been used. In the dark window we can see her face, and above it, another one, round and pale.",
+    "p12": "Priya sits on the bottom stair with her arms round her knees. On the stair behind her, a pair of metal feet, side by side. Her head is just beginning to come up.",
+    "p13": "Priya has turned round on the stair, with her mouth open. Exactly sits behind her, folded up small, with his knees by his ears and his hands on his knees. They are nose to nose.",
+    "p14": "Priya and Exactly side by side on the stair. Above them, like soft pale memories, are an umbrella, a full school bag, and one perfect bow.",
+    "p15": "Exactly stands with his face to the wall and both hands over his eyes, very properly. Priya, on tiptoe in her socks, creeps up behind him, with her finger on her lips, smiling at us.",
+    "p16": "Moonlight. Exactly walks round the outside of the house with a lantern. Right behind him, in step, comes Priya, with both hands over her mouth.",
+    "p17": "Dad leans on the kitchen door with a tea towel. He looks past Exactly's elbow and smiles. Exactly stands very straight, and for the first time, his small straight mouth goes up a little at one end. Behind him, Priya is bent double with laughing."
+  }
+}
