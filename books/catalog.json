@@ -300,6 +300,19 @@
       "series": "Idris",
       "cover": "books/the-last-train-north/cover.webp",
       "book": "books/the-last-train-north/book.json"
+    },
+    {
+      "id": "the-keeper-of-slow-things",
+      "title": "The Keeper of Slow Things",
+      "band": "y5",
+      "pageCount": 20,
+      "topic": "Strange and funny",
+      "cloth": "teal",
+      "ground": "#185463",
+      "ink": "#FFF2C8",
+      "endPage": 18,
+      "cover": "books/the-keeper-of-slow-things/cover.webp",
+      "book": "books/the-keeper-of-slow-things/book.json"
     }
   ]
 }

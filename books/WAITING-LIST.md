@@ -12,8 +12,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## Being made now
 
-- The Keeper of Slow Things · Year 5 · Strange and funny · Antigravity, 1 Jan 2027
-
 ## Story ready
 
 - Ten Minutes to Space · Year 5 · The real world
@@ -122,3 +120,4 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - The Longest Marble Run in the World · Year 2 · Strange and funny · Antigravity, 1 Jan 2027
 - The Thing in Locker Nineteen · Year 4 · Strange and funny · Antigravity, 1 Jan 2027
 - The Last Train North · Year 4 · Mysteries · Idris · Antigravity, 1 Jan 2027
+- The Keeper of Slow Things · Year 5 · Strange and funny · Antigravity, 1 Jan 2027

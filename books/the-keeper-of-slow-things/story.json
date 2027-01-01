@@ -5,6 +5,22 @@
   "topic": "Strange and funny",
   "cloth": "teal",
   "coverPage": 5,
+  "cover": {
+    "page": 5,
+    "ground": "#185463",
+    "ink": "#FFF2C8",
+    "title": [
+      "The Keeper of",
+      "Slow Things"
+    ],
+    "letters": "classic",
+    "zoom": 1.22,
+    "x": 0.5,
+    "y": 0.43,
+    "wash": 0.25,
+    "floor": 0.78
+  },
+  "endPage": 18,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "The card in the window said, \"Wanted: somebody who is good at doing nothing.\"\nWren read{read-past} it twice. It wasn't quite right, she thought. She wasn't good at doing nothing. She was good at looking, and people were always mixing up the two.\nShe went in anyway, and Gran came in after her.",
