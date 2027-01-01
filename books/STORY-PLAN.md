@@ -38,9 +38,9 @@ The worlds can be as strange as you like. The words that describe them stay plai
 | Year 5 | 1,000 to 1,200 |
 | Year 6 | 1,100 to 1,300 |
 
-Keep every page to about 65 words, or the reader makes the letters smaller all through the book. Older books are also harder to follow: hints, feelings nobody names, and endings the child works out.
+Keep every page to about 65 words, or the reader makes the letters smaller all through the book. Up to Year 2, every sentence gets its own line, so a Year 2 page also needs 10 sentences or fewer, however short they are. Older books are also harder to follow: hints, feelings nobody names, and endings the child works out.
 
-**The stories stop here for now** (Kas, 24 Dec 2026). The books under "Story ready" in the waiting list are the last ones to make. Every other title below is only an idea until Kas asks for more.
+**The stories stop here for now** (ten more for Years 2 and 3 were written on 1 January 2027). The books under "Story ready" in the waiting list are the last ones to make. Every other title below is only an idea until Kas asks for more.
 
 ## The worlds and who lives in them
 
