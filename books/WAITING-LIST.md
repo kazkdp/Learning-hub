@@ -12,9 +12,10 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## Being made now
 
+- Exactly Makes Breakfast · Year 2 · Strange and funny · Exactly · Antigravity, 1 Jan 2027
+
 ## Story ready
 
-- Exactly Makes Breakfast · Year 2 · Strange and funny · Exactly
 - The Missing Key · Year 2 · Mysteries · Ben
 - The Floor of Odd Socks · Year 2 · Strange and funny · Juno and the Lift
 - Mrs Puddock's Midnight Customer · Year 2 · Strange and funny · Mrs Puddock's Mud Shop
