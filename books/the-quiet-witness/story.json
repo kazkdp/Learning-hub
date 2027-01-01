@@ -6,6 +6,21 @@
   "series": "Idris",
   "cloth": "sage",
   "coverPage": 5,
+  "cover": {
+    "page": 5,
+    "ground": "#264D3E",
+    "ink": "#FFF0C2",
+    "title": [
+      "The Quiet",
+      "Witness"
+    ],
+    "letters": "classic",
+    "zoom": 1.38,
+    "x": 0.34,
+    "y": 0.44,
+    "paper": true
+  },
+  "endPage": 20,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "The ship had gone.\nShe was called the Marigold. A sailor had made her, two hundred years ago, out of four thousand pieces of wood, and she had stood in the hall of the library ever since. Now there was only the glass case, shut and shining, with nothing in it.",

@@ -339,6 +339,20 @@
       "endPage": 18,
       "cover": "books/the-baker-who-raised-a-city/cover.webp",
       "book": "books/the-baker-who-raised-a-city/book.json"
+    },
+    {
+      "id": "the-quiet-witness",
+      "title": "The Quiet Witness",
+      "band": "y6",
+      "pageCount": 22,
+      "topic": "Mysteries",
+      "cloth": "sage",
+      "ground": "#264D3E",
+      "ink": "#FFF0C2",
+      "endPage": 20,
+      "series": "Idris",
+      "cover": "books/the-quiet-witness/cover.webp",
+      "book": "books/the-quiet-witness/book.json"
     }
   ]
 }
