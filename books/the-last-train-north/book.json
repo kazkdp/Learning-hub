@@ -1,0 +1,5255 @@
+{
+  "id": "the-last-train-north",
+  "title": "The Last Train North",
+  "band": "y4",
+  "pageCount": 17,
+  "topic": "Mysteries",
+  "cloth": "blue",
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    {
+      "page": 1,
+      "image": "art/p01.webp",
+      "layout": "left",
+      "audio": "audio/p01.mp3",
+      "text": "The last train north left the city at nine o'clock, with only two carriages and hardly anybody in them. Idris had the window seat. Mum had the seat beside him, and was asleep before the first bridge.\nIdris was much too busy to sleep. He had a timetable.",
+      "words": [
+        {
+          "t": "The",
+          "k": "the",
+          "s": 310,
+          "e": 420
+        },
+        {
+          "t": "last",
+          "k": "last",
+          "s": 420,
+          "e": 710
+        },
+        {
+          "t": "train",
+          "k": "train",
+          "s": 710,
+          "e": 1020
+        },
+        {
+          "t": "north",
+          "k": "north",
+          "s": 1020,
+          "e": 1320
+        },
+        {
+          "t": "left",
+          "k": "left",
+          "s": 1320,
+          "e": 1550
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1550,
+          "e": 1630
+        },
+        {
+          "t": "city",
+          "k": "city",
+          "s": 1630,
+          "e": 1950
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 1950,
+          "e": 2020
+        },
+        {
+          "t": "nine",
+          "k": "nine",
+          "s": 2020,
+          "e": 2240
+        },
+        {
+          "t": "o'clock,",
+          "k": "o'clock",
+          "s": 2240,
+          "e": 2680
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 2970,
+          "e": 3100
+        },
+        {
+          "t": "only",
+          "k": "only",
+          "s": 3100,
+          "e": 3290
+        },
+        {
+          "t": "two",
+          "k": "two",
+          "s": 3290,
+          "e": 3490
+        },
+        {
+          "t": "carriages",
+          "k": "carriages",
+          "s": 3490,
+          "e": 4010
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 4010,
+          "e": 4100
+        },
+        {
+          "t": "hardly",
+          "k": "hardly",
+          "s": 4100,
+          "e": 4400
+        },
+        {
+          "t": "anybody",
+          "k": "anybody",
+          "s": 4400,
+          "e": 4820
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 4820,
+          "e": 4980
+        },
+        {
+          "t": "them.",
+          "k": "them",
+          "s": 4980,
+          "e": 5240
+        },
+        {
+          "t": "Idris",
+          "k": "idris",
+          "s": 6060,
+          "e": 6380
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 6380,
+          "e": 6550
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6550,
+          "e": 6630
+        },
+        {
+          "t": "window",
+          "k": "window",
+          "s": 6630,
+          "e": 6920
+        },
+        {
+          "t": "seat.",
+          "k": "seat",
+          "s": 6920,
+          "e": 7320
+        },
+        {
+          "t": "Mum",
+          "k": "mum",
+          "s": 7790,
+          "e": 8180
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 8180,
+          "e": 8360
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8360,
+          "e": 8430
+        },
+        {
+          "t": "seat",
+          "k": "seat",
+          "s": 8430,
+          "e": 8680
+        },
+        {
+          "t": "beside",
+          "k": "beside",
+          "s": 8680,
+          "e": 9070
+        },
+        {
+          "t": "him,",
+          "k": "him",
+          "s": 9070,
+          "e": 9320
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 9580,
+          "e": 9760
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 9760,
+          "e": 9900
+        },
+        {
+          "t": "asleep",
+          "k": "asleep",
+          "s": 9900,
+          "e": 10290
+        },
+        {
+          "t": "before",
+          "k": "before",
+          "s": 10290,
+          "e": 10590
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 10590,
+          "e": 10680
+        },
+        {
+          "t": "first",
+          "k": "first",
+          "s": 10680,
+          "e": 11040
+        },
+        {
+          "t": "bridge.",
+          "k": "bridge",
+          "s": 11040,
+          "e": 11470
+        },
+        {
+          "t": "Idris",
+          "k": "idris",
+          "br": true,
+          "s": 12240,
+          "e": 12590
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 12590,
+          "e": 12740
+        },
+        {
+          "t": "much",
+          "k": "much",
+          "s": 12740,
+          "e": 12990
+        },
+        {
+          "t": "too",
+          "k": "too",
+          "s": 12990,
+          "e": 13130
+        },
+        {
+          "t": "busy",
+          "k": "busy",
+          "s": 13130,
+          "e": 13390
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 13390,
+          "e": 13500
+        },
+        {
+          "t": "sleep.",
+          "k": "sleep",
+          "s": 13500,
+          "e": 13920
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 14380,
+          "e": 14490
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 14490,
+          "e": 14650
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 14650,
+          "e": 14720
+        },
+        {
+          "t": "timetable.",
+          "k": "timetable",
+          "s": 14720,
+          "e": 15430
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "image": "art/p02.webp",
+      "layout": "right",
+      "audio": "audio/p02.mp3",
+      "text": "There were eight stops, and he wrote them in his notebook, because they were good names, and he wanted to have them.\nFallow. Kelling. Elmsby. Orrin. Thornby. Larkhill. Oakley. Lowick.\nAfter that there was nothing but the sea, and then Skerry Head, where Grandad would be waiting with the van.",
+      "words": [
+        {
+          "t": "There",
+          "k": "there",
+          "s": 720,
+          "e": 850
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 850,
+          "e": 940
+        },
+        {
+          "t": "eight",
+          "k": "eight",
+          "s": 940,
+          "e": 1200
+        },
+        {
+          "t": "stops,",
+          "k": "stops",
+          "s": 1200,
+          "e": 1750
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 1750,
+          "e": 2010
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 2010,
+          "e": 2120
+        },
+        {
+          "t": "wrote",
+          "k": "wrote",
+          "s": 2120,
+          "e": 2350
+        },
+        {
+          "t": "them",
+          "k": "them",
+          "s": 2350,
+          "e": 2520
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 2520,
+          "e": 2600
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 2600,
+          "e": 2770
+        },
+        {
+          "t": "notebook,",
+          "k": "notebook",
+          "s": 2770,
+          "e": 3330
+        },
+        {
+          "t": "because",
+          "k": "because",
+          "s": 3810,
+          "e": 4060
+        },
+        {
+          "t": "they",
+          "k": "they",
+          "s": 4060,
+          "e": 4170
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 4170,
+          "e": 4270
+        },
+        {
+          "t": "good",
+          "k": "good",
+          "s": 4270,
+          "e": 4490
+        },
+        {
+          "t": "names,",
+          "k": "names",
+          "s": 4490,
+          "e": 5150
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 5150,
+          "e": 5310
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 5310,
+          "e": 5410
+        },
+        {
+          "t": "wanted",
+          "k": "wanted",
+          "s": 5410,
+          "e": 5760
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 5760,
+          "e": 5830
+        },
+        {
+          "t": "have",
+          "k": "have",
+          "s": 5830,
+          "e": 6100
+        },
+        {
+          "t": "them.",
+          "k": "them",
+          "s": 6100,
+          "e": 6400
+        },
+        {
+          "t": "Fallow.",
+          "k": "fallow",
+          "br": true,
+          "s": 7670,
+          "e": 8250
+        },
+        {
+          "t": "Kelling.",
+          "k": "kelling",
+          "s": 9100,
+          "e": 9590
+        },
+        {
+          "t": "Elmsby.",
+          "k": "elmsby",
+          "s": 10180,
+          "e": 10850
+        },
+        {
+          "t": "Orrin.",
+          "k": "orrin",
+          "s": 11120,
+          "e": 11610
+        },
+        {
+          "t": "Thornby.",
+          "k": "thornby",
+          "s": 12200,
+          "e": 12880
+        },
+        {
+          "t": "Larkhill.",
+          "k": "larkhill",
+          "s": 13250,
+          "e": 13910
+        },
+        {
+          "t": "Oakley.",
+          "k": "oakley",
+          "s": 14340,
+          "e": 14840
+        },
+        {
+          "t": "Lowick.",
+          "k": "lowick",
+          "s": 15770,
+          "e": 16300
+        },
+        {
+          "t": "After",
+          "k": "after",
+          "br": true,
+          "s": 17290,
+          "e": 17530
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 17530,
+          "e": 17780
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 17780,
+          "e": 17910
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 17910,
+          "e": 18060
+        },
+        {
+          "t": "nothing",
+          "k": "nothing",
+          "s": 18060,
+          "e": 18420
+        },
+        {
+          "t": "but",
+          "k": "but",
+          "s": 18420,
+          "e": 18540
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 18540,
+          "e": 18620
+        },
+        {
+          "t": "sea,",
+          "k": "sea",
+          "s": 18620,
+          "e": 19080
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 19960,
+          "e": 20110
+        },
+        {
+          "t": "then",
+          "k": "then",
+          "s": 20110,
+          "e": 20320
+        },
+        {
+          "t": "Skerry",
+          "k": "skerry",
+          "s": 20320,
+          "e": 20700
+        },
+        {
+          "t": "Head,",
+          "k": "head",
+          "s": 20700,
+          "e": 21060
+        },
+        {
+          "t": "where",
+          "k": "where",
+          "s": 21530,
+          "e": 21660
+        },
+        {
+          "t": "Grandad",
+          "k": "grandad",
+          "s": 21660,
+          "e": 22140
+        },
+        {
+          "t": "would",
+          "k": "would",
+          "s": 22140,
+          "e": 22270
+        },
+        {
+          "t": "be",
+          "k": "be",
+          "s": 22270,
+          "e": 22390
+        },
+        {
+          "t": "waiting",
+          "k": "waiting",
+          "s": 22390,
+          "e": 22800
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 22800,
+          "e": 22950
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 22950,
+          "e": 23040
+        },
+        {
+          "t": "van.",
+          "k": "van",
+          "s": 23040,
+          "e": 23510
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "image": "art/p03.webp",
+      "layout": "inset",
+      "audio": "audio/p03.mp3",
+      "text": "The guard came down the train to look at the tickets. Her name was Mrs Penrose.\n\"Forty years I've worked on this line,\" she told Idris. \"Tonight's my last night. Forty years, and never one station called out wrong.\"\nAbove the door, the loudspeaker crackled.\n\"The next stop,\" it said, \"is Larkhill.\"",
+      "words": [
+        {
+          "t": "The",
+          "k": "the",
+          "s": 0,
+          "e": 90
+        },
+        {
+          "t": "guard",
+          "k": "guard",
+          "s": 90,
+          "e": 370
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 370,
+          "e": 620
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 620,
+          "e": 810
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 810,
+          "e": 880
+        },
+        {
+          "t": "train",
+          "k": "train",
+          "s": 880,
+          "e": 1200
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 1200,
+          "e": 1310
+        },
+        {
+          "t": "look",
+          "k": "look",
+          "s": 1310,
+          "e": 1480
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 1480,
+          "e": 1550
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1550,
+          "e": 1630
+        },
+        {
+          "t": "tickets.",
+          "k": "tickets",
+          "s": 1630,
+          "e": 2210
+        },
+        {
+          "t": "Her",
+          "k": "her",
+          "s": 2460,
+          "e": 2580
+        },
+        {
+          "t": "name",
+          "k": "name",
+          "s": 2580,
+          "e": 2860
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2860,
+          "e": 3020
+        },
+        {
+          "t": "Mrs",
+          "k": "mrs",
+          "s": 3020,
+          "e": 3310
+        },
+        {
+          "t": "Penrose.",
+          "k": "penrose",
+          "s": 3310,
+          "e": 3950
+        },
+        {
+          "t": "\"Forty",
+          "k": "forty",
+          "br": true,
+          "s": 4650,
+          "e": 5120
+        },
+        {
+          "t": "years",
+          "k": "years",
+          "s": 5120,
+          "e": 5440
+        },
+        {
+          "t": "I've",
+          "k": "i've",
+          "s": 5440,
+          "e": 5620
+        },
+        {
+          "t": "worked",
+          "k": "worked",
+          "s": 5620,
+          "e": 5930
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 5930,
+          "e": 6050
+        },
+        {
+          "t": "this",
+          "k": "this",
+          "s": 6050,
+          "e": 6220
+        },
+        {
+          "t": "line,\"",
+          "k": "line",
+          "s": 6220,
+          "e": 6580
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 6890,
+          "e": 7060
+        },
+        {
+          "t": "told",
+          "k": "told",
+          "s": 7060,
+          "e": 7300
+        },
+        {
+          "t": "Idris.",
+          "k": "idris",
+          "s": 7300,
+          "e": 7760
+        },
+        {
+          "t": "\"Tonight's",
+          "k": "tonight's",
+          "s": 8080,
+          "e": 8490
+        },
+        {
+          "t": "my",
+          "k": "my",
+          "s": 8490,
+          "e": 8640
+        },
+        {
+          "t": "last",
+          "k": "last",
+          "s": 8640,
+          "e": 9050
+        },
+        {
+          "t": "night.",
+          "k": "night",
+          "s": 9050,
+          "e": 9500
+        },
+        {
+          "t": "Forty",
+          "k": "forty",
+          "s": 9670,
+          "e": 10120
+        },
+        {
+          "t": "years,",
+          "k": "years",
+          "s": 10120,
+          "e": 10600
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 10830,
+          "e": 11000
+        },
+        {
+          "t": "never",
+          "k": "never",
+          "s": 11000,
+          "e": 11200
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 11200,
+          "e": 11450
+        },
+        {
+          "t": "station",
+          "k": "station",
+          "s": 11450,
+          "e": 11900
+        },
+        {
+          "t": "called",
+          "k": "called",
+          "s": 11900,
+          "e": 12150
+        },
+        {
+          "t": "out",
+          "k": "out",
+          "s": 12150,
+          "e": 12320
+        },
+        {
+          "t": "wrong.\"",
+          "k": "wrong",
+          "s": 12320,
+          "e": 12650
+        },
+        {
+          "t": "Above",
+          "k": "above",
+          "br": true,
+          "s": 13600,
+          "e": 13860
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 13860,
+          "e": 13970
+        },
+        {
+          "t": "door,",
+          "k": "door",
+          "s": 13970,
+          "e": 14240
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 14240,
+          "e": 14340
+        },
+        {
+          "t": "loudspeaker",
+          "k": "loudspeaker",
+          "s": 14340,
+          "e": 14950
+        },
+        {
+          "t": "crackled.",
+          "k": "crackled",
+          "s": 14950,
+          "e": 15420
+        },
+        {
+          "t": "\"The",
+          "k": "the",
+          "br": true,
+          "s": 15920,
+          "e": 15990
+        },
+        {
+          "t": "next",
+          "k": "next",
+          "s": 15990,
+          "e": 16240
+        },
+        {
+          "t": "stop,\"",
+          "k": "stop",
+          "s": 16240,
+          "e": 16490
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 16490,
+          "e": 16620
+        },
+        {
+          "t": "said,",
+          "k": "said",
+          "s": 16620,
+          "e": 16930
+        },
+        {
+          "t": "\"is",
+          "k": "is",
+          "s": 17270,
+          "e": 17400
+        },
+        {
+          "t": "Larkhill.\"",
+          "k": "larkhill",
+          "s": 17400,
+          "e": 17930
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "image": "art/p04.webp",
+      "layout": "left",
+      "audio": "audio/p04.mp3",
+      "text": "Mrs Penrose went quite white.\n\"It isn't Larkhill,\" said Idris, looking at his list. \"It's Fallow. Larkhill is number six.\"\n\"I know it is,\" said Mrs Penrose. And she hurried off to stop a man with a cello from getting out in the wrong place.",
+      "words": [
+        {
+          "t": "Mrs",
+          "k": "mrs",
+          "s": 400,
+          "e": 650
+        },
+        {
+          "t": "Penrose",
+          "k": "penrose",
+          "s": 650,
+          "e": 1160
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 1160,
+          "e": 1360
+        },
+        {
+          "t": "quite",
+          "k": "quite",
+          "s": 1360,
+          "e": 1650
+        },
+        {
+          "t": "white.",
+          "k": "white",
+          "s": 1650,
+          "e": 2080
+        },
+        {
+          "t": "\"It",
+          "k": "it",
+          "br": true,
+          "s": 2880,
+          "e": 3010
+        },
+        {
+          "t": "isn't",
+          "k": "isn't",
+          "s": 3010,
+          "e": 3250
+        },
+        {
+          "t": "Larkhill,\"",
+          "k": "larkhill",
+          "s": 3250,
+          "e": 3880
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 4110,
+          "e": 4350
+        },
+        {
+          "t": "Idris,",
+          "k": "idris",
+          "s": 4350,
+          "e": 4850
+        },
+        {
+          "t": "looking",
+          "k": "looking",
+          "s": 5030,
+          "e": 5330
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 5330,
+          "e": 5410
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 5410,
+          "e": 5550
+        },
+        {
+          "t": "list.",
+          "k": "list",
+          "s": 5550,
+          "e": 5950
+        },
+        {
+          "t": "\"It's",
+          "k": "it's",
+          "s": 6340,
+          "e": 6580
+        },
+        {
+          "t": "Fallow.",
+          "k": "fallow",
+          "s": 6580,
+          "e": 7110
+        },
+        {
+          "t": "Larkhill",
+          "k": "larkhill",
+          "s": 7460,
+          "e": 7890
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 7890,
+          "e": 8000
+        },
+        {
+          "t": "number",
+          "k": "number",
+          "s": 8000,
+          "e": 8230
+        },
+        {
+          "t": "six.\"",
+          "k": "six",
+          "s": 8230,
+          "e": 8750
+        },
+        {
+          "t": "\"I",
+          "k": "i",
+          "br": true,
+          "s": 9560,
+          "e": 9740
+        },
+        {
+          "t": "know",
+          "k": "know",
+          "s": 9740,
+          "e": 9920
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 9920,
+          "e": 10100
+        },
+        {
+          "t": "is,\"",
+          "k": "is",
+          "s": 10100,
+          "e": 10470
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 10680,
+          "e": 10920
+        },
+        {
+          "t": "Mrs",
+          "k": "mrs",
+          "s": 10920,
+          "e": 11210
+        },
+        {
+          "t": "Penrose.",
+          "k": "penrose",
+          "s": 11210,
+          "e": 11860
+        },
+        {
+          "t": "And",
+          "k": "and",
+          "s": 12600,
+          "e": 12770
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 12770,
+          "e": 12900
+        },
+        {
+          "t": "hurried",
+          "k": "hurried",
+          "s": 12900,
+          "e": 13200
+        },
+        {
+          "t": "off",
+          "k": "off",
+          "s": 13200,
+          "e": 13370
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 13370,
+          "e": 13470
+        },
+        {
+          "t": "stop",
+          "k": "stop",
+          "s": 13470,
+          "e": 13730
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 13730,
+          "e": 13770
+        },
+        {
+          "t": "man",
+          "k": "man",
+          "s": 13770,
+          "e": 14030
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 14030,
+          "e": 14160
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 14160,
+          "e": 14200
+        },
+        {
+          "t": "cello",
+          "k": "cello",
+          "s": 14200,
+          "e": 14720
+        },
+        {
+          "t": "from",
+          "k": "from",
+          "s": 15010,
+          "e": 15170
+        },
+        {
+          "t": "getting",
+          "k": "getting",
+          "s": 15170,
+          "e": 15450
+        },
+        {
+          "t": "out",
+          "k": "out",
+          "s": 15450,
+          "e": 15680
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 15680,
+          "e": 15770
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 15770,
+          "e": 15860
+        },
+        {
+          "t": "wrong",
+          "k": "wrong",
+          "s": 15860,
+          "e": 16150
+        },
+        {
+          "t": "place.",
+          "k": "place",
+          "s": 16150,
+          "e": 16620
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "image": "art/p05.webp",
+      "layout": "right",
+      "audio": "audio/p05.mp3",
+      "text": "Twelve minutes later, the train slowed down again.\n\"The next stop is Oakley.\"\nIt was Kelling.\n\"The next stop is Orrin.\"\nIt was Elmsby. The lady with the hen got off, looked at the sign, and got back on.",
+      "words": [
+        {
+          "t": "Twelve",
+          "k": "twelve",
+          "s": 620,
+          "e": 970
+        },
+        {
+          "t": "minutes",
+          "k": "minutes",
+          "s": 970,
+          "e": 1280
+        },
+        {
+          "t": "later,",
+          "k": "later",
+          "s": 1280,
+          "e": 1910
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1910,
+          "e": 2010
+        },
+        {
+          "t": "train",
+          "k": "train",
+          "s": 2010,
+          "e": 2390
+        },
+        {
+          "t": "slowed",
+          "k": "slowed",
+          "s": 2390,
+          "e": 2720
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 2720,
+          "e": 3000
+        },
+        {
+          "t": "again.",
+          "k": "again",
+          "s": 3000,
+          "e": 3340
+        },
+        {
+          "t": "\"The",
+          "k": "the",
+          "br": true,
+          "s": 4270,
+          "e": 4360
+        },
+        {
+          "t": "next",
+          "k": "next",
+          "s": 4360,
+          "e": 4600
+        },
+        {
+          "t": "stop",
+          "k": "stop",
+          "s": 4600,
+          "e": 4850
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 4850,
+          "e": 4990
+        },
+        {
+          "t": "Oakley.\"",
+          "k": "oakley",
+          "s": 4990,
+          "e": 5460
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "br": true,
+          "s": 5830,
+          "e": 5930
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 5930,
+          "e": 6080
+        },
+        {
+          "t": "Kelling.",
+          "k": "kelling",
+          "s": 6080,
+          "e": 6470
+        },
+        {
+          "t": "\"The",
+          "k": "the",
+          "br": true,
+          "s": 6970,
+          "e": 7050
+        },
+        {
+          "t": "next",
+          "k": "next",
+          "s": 7050,
+          "e": 7310
+        },
+        {
+          "t": "stop",
+          "k": "stop",
+          "s": 7310,
+          "e": 7580
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 7580,
+          "e": 7730
+        },
+        {
+          "t": "Orrin.\"",
+          "k": "orrin",
+          "s": 7730,
+          "e": 8140
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "br": true,
+          "s": 8510,
+          "e": 8630
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 8630,
+          "e": 8780
+        },
+        {
+          "t": "Elmsby.",
+          "k": "elmsby",
+          "s": 8780,
+          "e": 9400
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 9400,
+          "e": 9510
+        },
+        {
+          "t": "lady",
+          "k": "lady",
+          "s": 9510,
+          "e": 9820
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 9820,
+          "e": 9940
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9940,
+          "e": 10020
+        },
+        {
+          "t": "hen",
+          "k": "hen",
+          "s": 10020,
+          "e": 10430
+        },
+        {
+          "t": "got",
+          "k": "got",
+          "s": 10610,
+          "e": 10810
+        },
+        {
+          "t": "off,",
+          "k": "off",
+          "s": 10810,
+          "e": 11120
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 11640,
+          "e": 11860
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 11860,
+          "e": 11940
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 11940,
+          "e": 12010
+        },
+        {
+          "t": "sign,",
+          "k": "sign",
+          "s": 12010,
+          "e": 12510
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 12750,
+          "e": 12910
+        },
+        {
+          "t": "got",
+          "k": "got",
+          "s": 12910,
+          "e": 13070
+        },
+        {
+          "t": "back",
+          "k": "back",
+          "s": 13070,
+          "e": 13290
+        },
+        {
+          "t": "on.",
+          "k": "on",
+          "s": 13290,
+          "e": 13560
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "image": "art/p06.webp",
+      "layout": "inset-right",
+      "audio": "audio/p06.mp3",
+      "text": "\"It must be broken,\" said Mrs Penrose. She sat down on the seat across from Idris. She folded her hands to keep them still. \"I did so want it to be right,\" she said. \"Tonight of all nights.\"\nIdris didn't know what to say, so he looked at his notebook instead.",
+      "words": [
+        {
+          "t": "\"It",
+          "k": "it",
+          "s": 690,
+          "e": 830
+        },
+        {
+          "t": "must",
+          "k": "must",
+          "s": 830,
+          "e": 1060
+        },
+        {
+          "t": "be",
+          "k": "be",
+          "s": 1060,
+          "e": 1180
+        },
+        {
+          "t": "broken,\"",
+          "k": "broken",
+          "s": 1180,
+          "e": 1800
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 2060,
+          "e": 2270
+        },
+        {
+          "t": "Mrs",
+          "k": "mrs",
+          "s": 2270,
+          "e": 2540
+        },
+        {
+          "t": "Penrose.",
+          "k": "penrose",
+          "s": 2540,
+          "e": 3150
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 3760,
+          "e": 3950
+        },
+        {
+          "t": "sat",
+          "k": "sat",
+          "s": 3950,
+          "e": 4200
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 4200,
+          "e": 4500
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 4500,
+          "e": 4600
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4600,
+          "e": 4660
+        },
+        {
+          "t": "seat",
+          "k": "seat",
+          "s": 4660,
+          "e": 4940
+        },
+        {
+          "t": "across",
+          "k": "across",
+          "s": 4940,
+          "e": 5240
+        },
+        {
+          "t": "from",
+          "k": "from",
+          "s": 5240,
+          "e": 5360
+        },
+        {
+          "t": "Idris.",
+          "k": "idris",
+          "s": 5360,
+          "e": 5890
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 6370,
+          "e": 6520
+        },
+        {
+          "t": "folded",
+          "k": "folded",
+          "s": 6520,
+          "e": 6880
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 6880,
+          "e": 7030
+        },
+        {
+          "t": "hands",
+          "k": "hands",
+          "s": 7030,
+          "e": 7320
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 7320,
+          "e": 7410
+        },
+        {
+          "t": "keep",
+          "k": "keep",
+          "s": 7410,
+          "e": 7640
+        },
+        {
+          "t": "them",
+          "k": "them",
+          "s": 7640,
+          "e": 7760
+        },
+        {
+          "t": "still.",
+          "k": "still",
+          "s": 7760,
+          "e": 8230
+        },
+        {
+          "t": "\"I",
+          "k": "i",
+          "s": 8990,
+          "e": 9150
+        },
+        {
+          "t": "did",
+          "k": "did",
+          "s": 9150,
+          "e": 9440
+        },
+        {
+          "t": "so",
+          "k": "so",
+          "s": 9440,
+          "e": 9760
+        },
+        {
+          "t": "want",
+          "k": "want",
+          "s": 9760,
+          "e": 10020
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 10020,
+          "e": 10100
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 10100,
+          "e": 10180
+        },
+        {
+          "t": "be",
+          "k": "be",
+          "s": 10180,
+          "e": 10290
+        },
+        {
+          "t": "right,\"",
+          "k": "right",
+          "s": 10290,
+          "e": 10780
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 11230,
+          "e": 11420
+        },
+        {
+          "t": "said.",
+          "k": "said",
+          "s": 11420,
+          "e": 11800
+        },
+        {
+          "t": "\"Tonight",
+          "k": "tonight",
+          "s": 12140,
+          "e": 12540
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 12540,
+          "e": 12620
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 12620,
+          "e": 12780
+        },
+        {
+          "t": "nights.\"",
+          "k": "nights",
+          "s": 12780,
+          "e": 13300
+        },
+        {
+          "t": "Idris",
+          "k": "idris",
+          "br": true,
+          "s": 13930,
+          "e": 14290
+        },
+        {
+          "t": "didn't",
+          "k": "didn't",
+          "s": 14290,
+          "e": 14520
+        },
+        {
+          "t": "know",
+          "k": "know",
+          "s": 14520,
+          "e": 14680
+        },
+        {
+          "t": "what",
+          "k": "what",
+          "s": 14680,
+          "e": 14840
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 14840,
+          "e": 14940
+        },
+        {
+          "t": "say,",
+          "k": "say",
+          "s": 14940,
+          "e": 15310
+        },
+        {
+          "t": "so",
+          "k": "so",
+          "s": 15480,
+          "e": 15630
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 15630,
+          "e": 15760
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 15760,
+          "e": 16010
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 16010,
+          "e": 16100
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 16100,
+          "e": 16260
+        },
+        {
+          "t": "notebook",
+          "k": "notebook",
+          "s": 16260,
+          "e": 16640
+        },
+        {
+          "t": "instead.",
+          "k": "instead",
+          "s": 16640,
+          "e": 17360
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "image": "art/p07.webp",
+      "layout": "left",
+      "audio": "audio/p07.mp3",
+      "text": "Broken things go wrong in a messy way. Idris knew that. When his clock was broken, it was wrong by a different amount each day.\nBut this was tidy. Every name it called was a real stop on this line. And it had never called the same one twice.\nThat wasn't broken. That was somebody choosing.",
+      "words": [
+        {
+          "t": "Broken",
+          "k": "broken",
+          "s": 0,
+          "e": 380
+        },
+        {
+          "t": "things",
+          "k": "things",
+          "s": 380,
+          "e": 690
+        },
+        {
+          "t": "go",
+          "k": "go",
+          "s": 690,
+          "e": 860
+        },
+        {
+          "t": "wrong",
+          "k": "wrong",
+          "s": 860,
+          "e": 1190
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 1190,
+          "e": 1280
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 1280,
+          "e": 1310
+        },
+        {
+          "t": "messy",
+          "k": "messy",
+          "s": 1310,
+          "e": 1620
+        },
+        {
+          "t": "way.",
+          "k": "way",
+          "s": 1620,
+          "e": 1940
+        },
+        {
+          "t": "Idris",
+          "k": "idris",
+          "s": 2660,
+          "e": 3010
+        },
+        {
+          "t": "knew",
+          "k": "knew",
+          "s": 3010,
+          "e": 3220
+        },
+        {
+          "t": "that.",
+          "k": "that",
+          "s": 3220,
+          "e": 3550
+        },
+        {
+          "t": "When",
+          "k": "when",
+          "s": 3800,
+          "e": 3950
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 3950,
+          "e": 4110
+        },
+        {
+          "t": "clock",
+          "k": "clock",
+          "s": 4110,
+          "e": 4370
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 4370,
+          "e": 4520
+        },
+        {
+          "t": "broken,",
+          "k": "broken",
+          "s": 4520,
+          "e": 5000
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 5220,
+          "e": 5300
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 5300,
+          "e": 5460
+        },
+        {
+          "t": "wrong",
+          "k": "wrong",
+          "s": 5460,
+          "e": 5690
+        },
+        {
+          "t": "by",
+          "k": "by",
+          "s": 5690,
+          "e": 5830
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 5830,
+          "e": 5880
+        },
+        {
+          "t": "different",
+          "k": "different",
+          "s": 5880,
+          "e": 6210
+        },
+        {
+          "t": "amount",
+          "k": "amount",
+          "s": 6210,
+          "e": 6520
+        },
+        {
+          "t": "each",
+          "k": "each",
+          "s": 6520,
+          "e": 6790
+        },
+        {
+          "t": "day.",
+          "k": "day",
+          "s": 6790,
+          "e": 7120
+        },
+        {
+          "t": "But",
+          "k": "but",
+          "br": true,
+          "s": 7720,
+          "e": 7880
+        },
+        {
+          "t": "this",
+          "k": "this",
+          "s": 7880,
+          "e": 8100
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 8100,
+          "e": 8260
+        },
+        {
+          "t": "tidy.",
+          "k": "tidy",
+          "s": 8260,
+          "e": 8770
+        },
+        {
+          "t": "Every",
+          "k": "every",
+          "s": 9170,
+          "e": 9420
+        },
+        {
+          "t": "name",
+          "k": "name",
+          "s": 9420,
+          "e": 9660
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 9660,
+          "e": 9760
+        },
+        {
+          "t": "called",
+          "k": "called",
+          "s": 9760,
+          "e": 10120
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 10120,
+          "e": 10280
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 10280,
+          "e": 10320
+        },
+        {
+          "t": "real",
+          "k": "real",
+          "s": 10320,
+          "e": 10570
+        },
+        {
+          "t": "stop",
+          "k": "stop",
+          "s": 10570,
+          "e": 10840
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 10840,
+          "e": 10950
+        },
+        {
+          "t": "this",
+          "k": "this",
+          "s": 10950,
+          "e": 11120
+        },
+        {
+          "t": "line.",
+          "k": "line",
+          "s": 11120,
+          "e": 11470
+        },
+        {
+          "t": "And",
+          "k": "and",
+          "s": 12110,
+          "e": 12240
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 12240,
+          "e": 12320
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 12320,
+          "e": 12440
+        },
+        {
+          "t": "never",
+          "k": "never",
+          "s": 12440,
+          "e": 12720
+        },
+        {
+          "t": "called",
+          "k": "called",
+          "s": 12720,
+          "e": 12990
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 12990,
+          "e": 13060
+        },
+        {
+          "t": "same",
+          "k": "same",
+          "s": 13060,
+          "e": 13320
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 13320,
+          "e": 13500
+        },
+        {
+          "t": "twice.",
+          "k": "twice",
+          "s": 13500,
+          "e": 14000
+        },
+        {
+          "t": "That",
+          "k": "that",
+          "br": true,
+          "s": 14220,
+          "e": 14380
+        },
+        {
+          "t": "wasn't",
+          "k": "wasn't",
+          "s": 14380,
+          "e": 14690
+        },
+        {
+          "t": "broken.",
+          "k": "broken",
+          "s": 14690,
+          "e": 15180
+        },
+        {
+          "t": "That",
+          "k": "that",
+          "s": 15470,
+          "e": 15620
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 15620,
+          "e": 15730
+        },
+        {
+          "t": "somebody",
+          "k": "somebody",
+          "s": 15730,
+          "e": 16040
+        },
+        {
+          "t": "choosing.",
+          "k": "choosing",
+          "s": 16040,
+          "e": 16590
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "image": "art/p08.webp",
+      "layout": "right",
+      "audio": "audio/p08.mp3",
+      "text": "\"The next stop is Kelling,\" said the loudspeaker. It was Orrin.\nIdris wrote it down under the other three. Then he looked at the four names, one on top of the other, and the back of his neck went cold.\nLarkhill. Oakley. Orrin. Kelling.\nHe drew a ring round every first letter.",
+      "words": [
+        {
+          "t": "\"The",
+          "k": "the",
+          "s": 820,
+          "e": 950
+        },
+        {
+          "t": "next",
+          "k": "next",
+          "s": 950,
+          "e": 1240
+        },
+        {
+          "t": "stop",
+          "k": "stop",
+          "s": 1240,
+          "e": 1500
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 1500,
+          "e": 1660
+        },
+        {
+          "t": "Kelling,\"",
+          "k": "kelling",
+          "s": 1660,
+          "e": 2150
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 2430,
+          "e": 2640
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2640,
+          "e": 2710
+        },
+        {
+          "t": "loudspeaker.",
+          "k": "loudspeaker",
+          "s": 2710,
+          "e": 3460
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 3640,
+          "e": 3780
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 3780,
+          "e": 4010
+        },
+        {
+          "t": "Orrin.",
+          "k": "orrin",
+          "s": 4010,
+          "e": 4390
+        },
+        {
+          "t": "Idris",
+          "k": "idris",
+          "br": true,
+          "s": 4820,
+          "e": 5170
+        },
+        {
+          "t": "wrote",
+          "k": "wrote",
+          "s": 5170,
+          "e": 5390
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 5390,
+          "e": 5490
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 5490,
+          "e": 5780
+        },
+        {
+          "t": "under",
+          "k": "under",
+          "s": 5780,
+          "e": 5970
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5970,
+          "e": 6120
+        },
+        {
+          "t": "other",
+          "k": "other",
+          "s": 6120,
+          "e": 6290
+        },
+        {
+          "t": "three.",
+          "k": "three",
+          "s": 6290,
+          "e": 6700
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 7650,
+          "e": 7780
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 7780,
+          "e": 7900
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 7900,
+          "e": 8100
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 8100,
+          "e": 8160
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8160,
+          "e": 8220
+        },
+        {
+          "t": "four",
+          "k": "four",
+          "s": 8220,
+          "e": 8480
+        },
+        {
+          "t": "names,",
+          "k": "names",
+          "s": 8480,
+          "e": 8950
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 9130,
+          "e": 9310
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 9310,
+          "e": 9430
+        },
+        {
+          "t": "top",
+          "k": "top",
+          "s": 9430,
+          "e": 9600
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 9600,
+          "e": 9690
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9690,
+          "e": 9820
+        },
+        {
+          "t": "other,",
+          "k": "other",
+          "s": 9820,
+          "e": 10140
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 10320,
+          "e": 10460
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 10460,
+          "e": 10520
+        },
+        {
+          "t": "back",
+          "k": "back",
+          "s": 10520,
+          "e": 10720
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 10720,
+          "e": 10790
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 10790,
+          "e": 10950
+        },
+        {
+          "t": "neck",
+          "k": "neck",
+          "s": 10950,
+          "e": 11210
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 11210,
+          "e": 11410
+        },
+        {
+          "t": "cold.",
+          "k": "cold",
+          "s": 11410,
+          "e": 11870
+        },
+        {
+          "t": "Larkhill.",
+          "k": "larkhill",
+          "br": true,
+          "s": 12720,
+          "e": 13300
+        },
+        {
+          "t": "Oakley.",
+          "k": "oakley",
+          "s": 13770,
+          "e": 14200
+        },
+        {
+          "t": "Orrin.",
+          "k": "orrin",
+          "s": 14420,
+          "e": 14870
+        },
+        {
+          "t": "Kelling.",
+          "k": "kelling",
+          "s": 15310,
+          "e": 15790
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "br": true,
+          "s": 16890,
+          "e": 17010
+        },
+        {
+          "t": "drew",
+          "k": "drew",
+          "s": 17010,
+          "e": 17230
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 17230,
+          "e": 17290
+        },
+        {
+          "t": "ring",
+          "k": "ring",
+          "s": 17290,
+          "e": 17540
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 17540,
+          "e": 17800
+        },
+        {
+          "t": "every",
+          "k": "every",
+          "s": 17800,
+          "e": 18120
+        },
+        {
+          "t": "first",
+          "k": "first",
+          "s": 18120,
+          "e": 18430
+        },
+        {
+          "t": "letter.",
+          "k": "letter",
+          "s": 18430,
+          "e": 18880
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "image": "art/p09.webp",
+      "layout": "inset",
+      "audio": "audio/p09.mp3",
+      "text": "Look.\n\"It's telling you to look!\" said Idris.\n\"Look at what?\" said Mrs Penrose.\nHe didn't know. But there were eight stops, so there were eight letters, and there were only four names that it hadn't used. Fallow. Elmsby. Thornby. Lowick. He didn't need to wait. He could work it out now.",
+      "words": [
+        {
+          "t": "Look.",
+          "k": "look",
+          "s": 670,
+          "e": 1080
+        },
+        {
+          "t": "\"It's",
+          "k": "it's",
+          "br": true,
+          "s": 1550,
+          "e": 1740
+        },
+        {
+          "t": "telling",
+          "k": "telling",
+          "s": 1740,
+          "e": 2010
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 2010,
+          "e": 2120
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 2120,
+          "e": 2260
+        },
+        {
+          "t": "look!\"",
+          "k": "look",
+          "s": 2260,
+          "e": 2600
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 3260,
+          "e": 3470
+        },
+        {
+          "t": "Idris.",
+          "k": "idris",
+          "s": 3470,
+          "e": 3990
+        },
+        {
+          "t": "\"Look",
+          "k": "look",
+          "br": true,
+          "s": 4220,
+          "e": 4370
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 4370,
+          "e": 4460
+        },
+        {
+          "t": "what?\"",
+          "k": "what",
+          "s": 4460,
+          "e": 4950
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 5490,
+          "e": 5700
+        },
+        {
+          "t": "Mrs",
+          "k": "mrs",
+          "s": 5700,
+          "e": 6000
+        },
+        {
+          "t": "Penrose.",
+          "k": "penrose",
+          "s": 6000,
+          "e": 6590
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "br": true,
+          "s": 7000,
+          "e": 7140
+        },
+        {
+          "t": "didn't",
+          "k": "didn't",
+          "s": 7140,
+          "e": 7400
+        },
+        {
+          "t": "know.",
+          "k": "know",
+          "s": 7400,
+          "e": 7760
+        },
+        {
+          "t": "But",
+          "k": "but",
+          "s": 8050,
+          "e": 8200
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 8200,
+          "e": 8320
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 8320,
+          "e": 8430
+        },
+        {
+          "t": "eight",
+          "k": "eight",
+          "s": 8430,
+          "e": 8630
+        },
+        {
+          "t": "stops,",
+          "k": "stops",
+          "s": 8630,
+          "e": 9220
+        },
+        {
+          "t": "so",
+          "k": "so",
+          "s": 9350,
+          "e": 9500
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 9500,
+          "e": 9640
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 9640,
+          "e": 9750
+        },
+        {
+          "t": "eight",
+          "k": "eight",
+          "s": 9750,
+          "e": 9970
+        },
+        {
+          "t": "letters,",
+          "k": "letters",
+          "s": 9970,
+          "e": 10460
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 10750,
+          "e": 10900
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 10900,
+          "e": 10990
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 10990,
+          "e": 11090
+        },
+        {
+          "t": "only",
+          "k": "only",
+          "s": 11090,
+          "e": 11330
+        },
+        {
+          "t": "four",
+          "k": "four",
+          "s": 11330,
+          "e": 11600
+        },
+        {
+          "t": "names",
+          "k": "names",
+          "s": 11600,
+          "e": 11970
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 11970,
+          "e": 12100
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 12100,
+          "e": 12170
+        },
+        {
+          "t": "hadn't",
+          "k": "hadn't",
+          "s": 12170,
+          "e": 12440
+        },
+        {
+          "t": "used.",
+          "k": "used",
+          "s": 12440,
+          "e": 12970
+        },
+        {
+          "t": "Fallow.",
+          "k": "fallow",
+          "s": 13420,
+          "e": 13850
+        },
+        {
+          "t": "Elmsby.",
+          "k": "elmsby",
+          "s": 14670,
+          "e": 15220
+        },
+        {
+          "t": "Thornby.",
+          "k": "thornby",
+          "s": 15690,
+          "e": 16290
+        },
+        {
+          "t": "Lowick.",
+          "k": "lowick",
+          "s": 16960,
+          "e": 17450
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 18120,
+          "e": 18240
+        },
+        {
+          "t": "didn't",
+          "k": "didn't",
+          "s": 18240,
+          "e": 18470
+        },
+        {
+          "t": "need",
+          "k": "need",
+          "s": 18470,
+          "e": 18640
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 18640,
+          "e": 18750
+        },
+        {
+          "t": "wait.",
+          "k": "wait",
+          "s": 18750,
+          "e": 19170
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 19980,
+          "e": 20130
+        },
+        {
+          "t": "could",
+          "k": "could",
+          "s": 20130,
+          "e": 20300
+        },
+        {
+          "t": "work",
+          "k": "work",
+          "s": 20300,
+          "e": 20540
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 20540,
+          "e": 20640
+        },
+        {
+          "t": "out",
+          "k": "out",
+          "s": 20640,
+          "e": 20790
+        },
+        {
+          "t": "now.",
+          "k": "now",
+          "s": 20790,
+          "e": 21190
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "image": "art/p10.webp",
+      "layout": "left",
+      "audio": "audio/p10.mp3",
+      "text": "F, E, T and L. Felt? No. \"Look felt\" didn't mean anything.\nIdris pushed the letters round in his head, like coins on a table. Then they fell into place.\n\"Left,\" he said. \"Look left.\"\nThe loudspeaker crackled. \"The next stop,\" it said, \"is Lowick.\"\nIt was Thornby, of course.",
+      "words": [
+        {
+          "t": "F,",
+          "k": "f",
+          "s": 350,
+          "e": 760
+        },
+        {
+          "t": "E,",
+          "k": "e",
+          "s": 870,
+          "e": 1170
+        },
+        {
+          "t": "T",
+          "k": "t",
+          "s": 1500,
+          "e": 1910
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 1910,
+          "e": 2290
+        },
+        {
+          "t": "L.",
+          "k": "l",
+          "s": 2290,
+          "e": 2680
+        },
+        {
+          "t": "Felt?",
+          "k": "felt",
+          "s": 3340,
+          "e": 3890
+        },
+        {
+          "t": "No.",
+          "k": "no",
+          "s": 4290,
+          "e": 4720
+        },
+        {
+          "t": "\"Look",
+          "k": "look",
+          "s": 5000,
+          "e": 5250
+        },
+        {
+          "t": "felt\"",
+          "k": "felt",
+          "s": 5250,
+          "e": 5850
+        },
+        {
+          "t": "didn't",
+          "k": "didn't",
+          "s": 5850,
+          "e": 6130
+        },
+        {
+          "t": "mean",
+          "k": "mean",
+          "s": 6130,
+          "e": 6330
+        },
+        {
+          "t": "anything.",
+          "k": "anything",
+          "s": 6330,
+          "e": 6900
+        },
+        {
+          "t": "Idris",
+          "k": "idris",
+          "br": true,
+          "s": 7450,
+          "e": 7850
+        },
+        {
+          "t": "pushed",
+          "k": "pushed",
+          "s": 7850,
+          "e": 8120
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8120,
+          "e": 8190
+        },
+        {
+          "t": "letters",
+          "k": "letters",
+          "s": 8190,
+          "e": 8560
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 8560,
+          "e": 8830
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 8830,
+          "e": 8910
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 8910,
+          "e": 9050
+        },
+        {
+          "t": "head,",
+          "k": "head",
+          "s": 9050,
+          "e": 9520
+        },
+        {
+          "t": "like",
+          "k": "like",
+          "s": 9520,
+          "e": 9730
+        },
+        {
+          "t": "coins",
+          "k": "coins",
+          "s": 9730,
+          "e": 10150
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 10150,
+          "e": 10230
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 10230,
+          "e": 10290
+        },
+        {
+          "t": "table.",
+          "k": "table",
+          "s": 10290,
+          "e": 10790
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 11130,
+          "e": 11310
+        },
+        {
+          "t": "they",
+          "k": "they",
+          "s": 11310,
+          "e": 11430
+        },
+        {
+          "t": "fell",
+          "k": "fell",
+          "s": 11430,
+          "e": 11650
+        },
+        {
+          "t": "into",
+          "k": "into",
+          "s": 11650,
+          "e": 11850
+        },
+        {
+          "t": "place.",
+          "k": "place",
+          "s": 11850,
+          "e": 12420
+        },
+        {
+          "t": "\"Left,\"",
+          "k": "left",
+          "br": true,
+          "s": 13120,
+          "e": 13660
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 13870,
+          "e": 14010
+        },
+        {
+          "t": "said.",
+          "k": "said",
+          "s": 14010,
+          "e": 14390
+        },
+        {
+          "t": "\"Look",
+          "k": "look",
+          "s": 14680,
+          "e": 14980
+        },
+        {
+          "t": "left.\"",
+          "k": "left",
+          "s": 14980,
+          "e": 15530
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "br": true,
+          "s": 16080,
+          "e": 16180
+        },
+        {
+          "t": "loudspeaker",
+          "k": "loudspeaker",
+          "s": 16180,
+          "e": 16760
+        },
+        {
+          "t": "crackled.",
+          "k": "crackled",
+          "s": 16760,
+          "e": 17350
+        },
+        {
+          "t": "\"The",
+          "k": "the",
+          "s": 17800,
+          "e": 17890
+        },
+        {
+          "t": "next",
+          "k": "next",
+          "s": 17890,
+          "e": 18200
+        },
+        {
+          "t": "stop,\"",
+          "k": "stop",
+          "s": 18200,
+          "e": 18630
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 18820,
+          "e": 18970
+        },
+        {
+          "t": "said,",
+          "k": "said",
+          "s": 18970,
+          "e": 19380
+        },
+        {
+          "t": "\"is",
+          "k": "is",
+          "s": 19640,
+          "e": 19790
+        },
+        {
+          "t": "Lowick.\"",
+          "k": "lowick",
+          "s": 19790,
+          "e": 20290
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "br": true,
+          "s": 21090,
+          "e": 21230
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 21230,
+          "e": 21380
+        },
+        {
+          "t": "Thornby,",
+          "k": "thornby",
+          "s": 21380,
+          "e": 21820
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 21820,
+          "e": 21910
+        },
+        {
+          "t": "course.",
+          "k": "course",
+          "s": 21910,
+          "e": 22470
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "image": "art/p11.webp",
+      "layout": "right",
+      "audio": "audio/p11.mp3",
+      "text": "\"But there's nothing on the left,\" said Mrs Penrose. \"Not until after the last stop. Then the line goes round the bay. And at night you can't see a thing. The lamps are on in here, and all you see in the window is yourself.\"\nShe stopped.\nShe looked at the big brass key on her belt.",
+      "words": [
+        {
+          "t": "\"But",
+          "k": "but",
+          "s": 460,
+          "e": 630
+        },
+        {
+          "t": "there's",
+          "k": "there's",
+          "s": 630,
+          "e": 940
+        },
+        {
+          "t": "nothing",
+          "k": "nothing",
+          "s": 940,
+          "e": 1260
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 1260,
+          "e": 1380
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1380,
+          "e": 1460
+        },
+        {
+          "t": "left,\"",
+          "k": "left",
+          "s": 1460,
+          "e": 1940
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 2630,
+          "e": 2860
+        },
+        {
+          "t": "Mrs",
+          "k": "mrs",
+          "s": 2860,
+          "e": 3130
+        },
+        {
+          "t": "Penrose.",
+          "k": "penrose",
+          "s": 3130,
+          "e": 3700
+        },
+        {
+          "t": "\"Not",
+          "k": "not",
+          "s": 4270,
+          "e": 4510
+        },
+        {
+          "t": "until",
+          "k": "until",
+          "s": 4510,
+          "e": 4880
+        },
+        {
+          "t": "after",
+          "k": "after",
+          "s": 4880,
+          "e": 5070
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5070,
+          "e": 5170
+        },
+        {
+          "t": "last",
+          "k": "last",
+          "s": 5170,
+          "e": 5550
+        },
+        {
+          "t": "stop.",
+          "k": "stop",
+          "s": 5550,
+          "e": 5970
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 6530,
+          "e": 6690
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6690,
+          "e": 6770
+        },
+        {
+          "t": "line",
+          "k": "line",
+          "s": 6770,
+          "e": 7090
+        },
+        {
+          "t": "goes",
+          "k": "goes",
+          "s": 7090,
+          "e": 7310
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 7310,
+          "e": 7550
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7550,
+          "e": 7610
+        },
+        {
+          "t": "bay.",
+          "k": "bay",
+          "s": 7610,
+          "e": 8020
+        },
+        {
+          "t": "And",
+          "k": "and",
+          "s": 8360,
+          "e": 8550
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 8550,
+          "e": 8630
+        },
+        {
+          "t": "night",
+          "k": "night",
+          "s": 8630,
+          "e": 9120
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 9350,
+          "e": 9500
+        },
+        {
+          "t": "can't",
+          "k": "can't",
+          "s": 9500,
+          "e": 9800
+        },
+        {
+          "t": "see",
+          "k": "see",
+          "s": 9800,
+          "e": 9990
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 9990,
+          "e": 10020
+        },
+        {
+          "t": "thing.",
+          "k": "thing",
+          "s": 10020,
+          "e": 10490
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 10490,
+          "e": 10790
+        },
+        {
+          "t": "lamps",
+          "k": "lamps",
+          "s": 10790,
+          "e": 11250
+        },
+        {
+          "t": "are",
+          "k": "are",
+          "s": 11250,
+          "e": 11360
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 11360,
+          "e": 11520
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 11520,
+          "e": 11670
+        },
+        {
+          "t": "here,",
+          "k": "here",
+          "s": 11670,
+          "e": 12000
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 12290,
+          "e": 12470
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 12470,
+          "e": 12590
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 12590,
+          "e": 12710
+        },
+        {
+          "t": "see",
+          "k": "see",
+          "s": 12710,
+          "e": 12910
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 12910,
+          "e": 13000
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 13000,
+          "e": 13080
+        },
+        {
+          "t": "window",
+          "k": "window",
+          "s": 13080,
+          "e": 13430
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 13430,
+          "e": 13570
+        },
+        {
+          "t": "yourself.\"",
+          "k": "yourself",
+          "s": 13570,
+          "e": 14130
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "br": true,
+          "s": 14850,
+          "e": 15000
+        },
+        {
+          "t": "stopped.",
+          "k": "stopped",
+          "s": 15000,
+          "e": 15590
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "br": true,
+          "s": 15960,
+          "e": 16190
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 16190,
+          "e": 16490
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 16490,
+          "e": 16580
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 16580,
+          "e": 16670
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 16670,
+          "e": 16920
+        },
+        {
+          "t": "brass",
+          "k": "brass",
+          "s": 16920,
+          "e": 17280
+        },
+        {
+          "t": "key",
+          "k": "key",
+          "s": 17280,
+          "e": 17500
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 17500,
+          "e": 17600
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 17600,
+          "e": 17730
+        },
+        {
+          "t": "belt.",
+          "k": "belt",
+          "s": 17730,
+          "e": 18200
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "image": "art/p12.webp",
+      "layout": "inset-right",
+      "audio": "audio/p12.mp3",
+      "text": "Elmsby. Fallow. Thornby. The loudspeaker called the last three, all of them wrong. The train left the houses behind and began to lean, slowly, round the bend.\nMrs Penrose put her key in the little box by the door.\n\"Forty years,\" she said, \"and I've never once done this.\"\nShe turned out all the lamps.",
+      "words": [
+        {
+          "t": "Elmsby.",
+          "k": "elmsby",
+          "s": 650,
+          "e": 1420
+        },
+        {
+          "t": "Fallow.",
+          "k": "fallow",
+          "s": 2020,
+          "e": 2560
+        },
+        {
+          "t": "Thornby.",
+          "k": "thornby",
+          "s": 3230,
+          "e": 3970
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 5040,
+          "e": 5120
+        },
+        {
+          "t": "loudspeaker",
+          "k": "loudspeaker",
+          "s": 5120,
+          "e": 5700
+        },
+        {
+          "t": "called",
+          "k": "called",
+          "s": 5700,
+          "e": 5980
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5980,
+          "e": 6070
+        },
+        {
+          "t": "last",
+          "k": "last",
+          "s": 6070,
+          "e": 6400
+        },
+        {
+          "t": "three,",
+          "k": "three",
+          "s": 6400,
+          "e": 6810
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 7020,
+          "e": 7210
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 7210,
+          "e": 7300
+        },
+        {
+          "t": "them",
+          "k": "them",
+          "s": 7300,
+          "e": 7430
+        },
+        {
+          "t": "wrong.",
+          "k": "wrong",
+          "s": 7430,
+          "e": 7820
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 8840,
+          "e": 8920
+        },
+        {
+          "t": "train",
+          "k": "train",
+          "s": 8920,
+          "e": 9260
+        },
+        {
+          "t": "left",
+          "k": "left",
+          "s": 9260,
+          "e": 9470
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9470,
+          "e": 9540
+        },
+        {
+          "t": "houses",
+          "k": "houses",
+          "s": 9540,
+          "e": 9920
+        },
+        {
+          "t": "behind",
+          "k": "behind",
+          "s": 9920,
+          "e": 10330
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 10330,
+          "e": 10430
+        },
+        {
+          "t": "began",
+          "k": "began",
+          "s": 10430,
+          "e": 10750
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 10750,
+          "e": 10850
+        },
+        {
+          "t": "lean,",
+          "k": "lean",
+          "s": 10850,
+          "e": 11330
+        },
+        {
+          "t": "slowly,",
+          "k": "slowly",
+          "s": 11620,
+          "e": 12240
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 12620,
+          "e": 12920
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 12920,
+          "e": 12990
+        },
+        {
+          "t": "bend.",
+          "k": "bend",
+          "s": 12990,
+          "e": 13500
+        },
+        {
+          "t": "Mrs",
+          "k": "mrs",
+          "br": true,
+          "s": 14560,
+          "e": 14890
+        },
+        {
+          "t": "Penrose",
+          "k": "penrose",
+          "s": 14890,
+          "e": 15360
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 15360,
+          "e": 15570
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 15570,
+          "e": 15660
+        },
+        {
+          "t": "key",
+          "k": "key",
+          "s": 15660,
+          "e": 15990
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 15990,
+          "e": 16090
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 16090,
+          "e": 16160
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 16160,
+          "e": 16390
+        },
+        {
+          "t": "box",
+          "k": "box",
+          "s": 16390,
+          "e": 16720
+        },
+        {
+          "t": "by",
+          "k": "by",
+          "s": 16720,
+          "e": 16890
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 16890,
+          "e": 16990
+        },
+        {
+          "t": "door.",
+          "k": "door",
+          "s": 16990,
+          "e": 17390
+        },
+        {
+          "t": "\"Forty",
+          "k": "forty",
+          "br": true,
+          "s": 18230,
+          "e": 18730
+        },
+        {
+          "t": "years,\"",
+          "k": "years",
+          "s": 18730,
+          "e": 19360
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 19490,
+          "e": 19730
+        },
+        {
+          "t": "said,",
+          "k": "said",
+          "s": 19730,
+          "e": 20090
+        },
+        {
+          "t": "\"and",
+          "k": "and",
+          "s": 20350,
+          "e": 20510
+        },
+        {
+          "t": "I've",
+          "k": "i've",
+          "s": 20510,
+          "e": 20680
+        },
+        {
+          "t": "never",
+          "k": "never",
+          "s": 20680,
+          "e": 21000
+        },
+        {
+          "t": "once",
+          "k": "once",
+          "s": 21000,
+          "e": 21440
+        },
+        {
+          "t": "done",
+          "k": "done",
+          "s": 21440,
+          "e": 21660
+        },
+        {
+          "t": "this.\"",
+          "k": "this",
+          "s": 21660,
+          "e": 22070
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "br": true,
+          "s": 23100,
+          "e": 23260
+        },
+        {
+          "t": "turned",
+          "k": "turned",
+          "s": 23260,
+          "e": 23540
+        },
+        {
+          "t": "out",
+          "k": "out",
+          "s": 23540,
+          "e": 23800
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 23800,
+          "e": 24080
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 24080,
+          "e": 24180
+        },
+        {
+          "t": "lamps.",
+          "k": "lamps",
+          "s": 24180,
+          "e": 24770
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "image": "art/p13.webp",
+      "layout": "right",
+      "audio": "audio/p13.mp3",
+      "text": "At first it was only dark. Then Idris saw one light, low down by the water. Then there was another. Then the whole shore was shining.\nThere were lamps and lanterns and torches, all the way round the bay, and a person was holding up every one.",
+      "words": [
+        {
+          "t": "At",
+          "k": "at",
+          "s": 760,
+          "e": 910
+        },
+        {
+          "t": "first",
+          "k": "first",
+          "s": 910,
+          "e": 1380
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 1380,
+          "e": 1460
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 1460,
+          "e": 1610
+        },
+        {
+          "t": "only",
+          "k": "only",
+          "s": 1610,
+          "e": 1890
+        },
+        {
+          "t": "dark.",
+          "k": "dark",
+          "s": 1890,
+          "e": 2370
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 3280,
+          "e": 3460
+        },
+        {
+          "t": "Idris",
+          "k": "idris",
+          "s": 3460,
+          "e": 3880
+        },
+        {
+          "t": "saw",
+          "k": "saw",
+          "s": 3880,
+          "e": 4050
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 4050,
+          "e": 4370
+        },
+        {
+          "t": "light,",
+          "k": "light",
+          "s": 4370,
+          "e": 4770
+        },
+        {
+          "t": "low",
+          "k": "low",
+          "s": 5020,
+          "e": 5250
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 5250,
+          "e": 5530
+        },
+        {
+          "t": "by",
+          "k": "by",
+          "s": 5530,
+          "e": 5660
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5660,
+          "e": 5750
+        },
+        {
+          "t": "water.",
+          "k": "water",
+          "s": 5750,
+          "e": 6210
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 6770,
+          "e": 6970
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 6970,
+          "e": 7100
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 7100,
+          "e": 7250
+        },
+        {
+          "t": "another.",
+          "k": "another",
+          "s": 7250,
+          "e": 7660
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 8440,
+          "e": 8600
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8600,
+          "e": 8680
+        },
+        {
+          "t": "whole",
+          "k": "whole",
+          "s": 8680,
+          "e": 9010
+        },
+        {
+          "t": "shore",
+          "k": "shore",
+          "s": 9010,
+          "e": 9300
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 9300,
+          "e": 9440
+        },
+        {
+          "t": "shining.",
+          "k": "shining",
+          "s": 9440,
+          "e": 10000
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "br": true,
+          "s": 10890,
+          "e": 11010
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 11010,
+          "e": 11110
+        },
+        {
+          "t": "lamps",
+          "k": "lamps",
+          "s": 11110,
+          "e": 11620
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 11620,
+          "e": 11760
+        },
+        {
+          "t": "lanterns",
+          "k": "lanterns",
+          "s": 11760,
+          "e": 12340
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 12340,
+          "e": 12470
+        },
+        {
+          "t": "torches,",
+          "k": "torches",
+          "s": 12470,
+          "e": 13110
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 13320,
+          "e": 13550
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 13550,
+          "e": 13630
+        },
+        {
+          "t": "way",
+          "k": "way",
+          "s": 13630,
+          "e": 13860
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 13860,
+          "e": 14140
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 14140,
+          "e": 14220
+        },
+        {
+          "t": "bay,",
+          "k": "bay",
+          "s": 14220,
+          "e": 14590
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 14880,
+          "e": 15010
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 15010,
+          "e": 15060
+        },
+        {
+          "t": "person",
+          "k": "person",
+          "s": 15060,
+          "e": 15550
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 15550,
+          "e": 15710
+        },
+        {
+          "t": "holding",
+          "k": "holding",
+          "s": 15710,
+          "e": 16070
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 16070,
+          "e": 16220
+        },
+        {
+          "t": "every",
+          "k": "every",
+          "s": 16220,
+          "e": 16550
+        },
+        {
+          "t": "one.",
+          "k": "one",
+          "s": 16550,
+          "e": 16840
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "image": "art/p14.webp",
+      "layout": "left",
+      "audio": "audio/p14.mp3",
+      "text": "They had come from all eight stations. There were porters and painters, and the man who sold the tea. There were grown men who had been babies in prams on her train.\nMrs Penrose put her hand flat on the glass. She didn't say anything. Idris didn't look at her, because he thought she might like that.",
+      "words": [
+        {
+          "t": "They",
+          "k": "they",
+          "s": 530,
+          "e": 660
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 660,
+          "e": 780
+        },
+        {
+          "t": "come",
+          "k": "come",
+          "s": 780,
+          "e": 1060
+        },
+        {
+          "t": "from",
+          "k": "from",
+          "s": 1060,
+          "e": 1220
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 1220,
+          "e": 1520
+        },
+        {
+          "t": "eight",
+          "k": "eight",
+          "s": 1520,
+          "e": 1770
+        },
+        {
+          "t": "stations.",
+          "k": "stations",
+          "s": 1770,
+          "e": 2450
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "s": 2780,
+          "e": 2910
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 2910,
+          "e": 2990
+        },
+        {
+          "t": "porters",
+          "k": "porters",
+          "s": 2990,
+          "e": 3530
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 3530,
+          "e": 3650
+        },
+        {
+          "t": "painters,",
+          "k": "painters",
+          "s": 3650,
+          "e": 4180
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 4290,
+          "e": 4410
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4410,
+          "e": 4470
+        },
+        {
+          "t": "man",
+          "k": "man",
+          "s": 4470,
+          "e": 4690
+        },
+        {
+          "t": "who",
+          "k": "who",
+          "s": 4690,
+          "e": 4780
+        },
+        {
+          "t": "sold",
+          "k": "sold",
+          "s": 4780,
+          "e": 5050
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5050,
+          "e": 5130
+        },
+        {
+          "t": "tea.",
+          "k": "tea",
+          "s": 5130,
+          "e": 5530
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "s": 5980,
+          "e": 6090
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 6090,
+          "e": 6170
+        },
+        {
+          "t": "grown",
+          "k": "grown",
+          "s": 6170,
+          "e": 6510
+        },
+        {
+          "t": "men",
+          "k": "men",
+          "s": 6510,
+          "e": 6770
+        },
+        {
+          "t": "who",
+          "k": "who",
+          "s": 6770,
+          "e": 6850
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 6850,
+          "e": 6960
+        },
+        {
+          "t": "been",
+          "k": "been",
+          "s": 6960,
+          "e": 7140
+        },
+        {
+          "t": "babies",
+          "k": "babies",
+          "s": 7140,
+          "e": 7530
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 7530,
+          "e": 7660
+        },
+        {
+          "t": "prams",
+          "k": "prams",
+          "s": 7660,
+          "e": 8050
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 8050,
+          "e": 8150
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 8150,
+          "e": 8260
+        },
+        {
+          "t": "train.",
+          "k": "train",
+          "s": 8260,
+          "e": 8680
+        },
+        {
+          "t": "Mrs",
+          "k": "mrs",
+          "br": true,
+          "s": 9480,
+          "e": 9780
+        },
+        {
+          "t": "Penrose",
+          "k": "penrose",
+          "s": 9780,
+          "e": 10260
+        },
+        {
+          "t": "put",
+          "k": "put",
+          "s": 10260,
+          "e": 10470
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 10470,
+          "e": 10590
+        },
+        {
+          "t": "hand",
+          "k": "hand",
+          "s": 10590,
+          "e": 10900
+        },
+        {
+          "t": "flat",
+          "k": "flat",
+          "s": 10900,
+          "e": 11230
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 11230,
+          "e": 11320
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 11320,
+          "e": 11400
+        },
+        {
+          "t": "glass.",
+          "k": "glass",
+          "s": 11400,
+          "e": 11940
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 12230,
+          "e": 12360
+        },
+        {
+          "t": "didn't",
+          "k": "didn't",
+          "s": 12360,
+          "e": 12600
+        },
+        {
+          "t": "say",
+          "k": "say",
+          "s": 12600,
+          "e": 12840
+        },
+        {
+          "t": "anything.",
+          "k": "anything",
+          "s": 12840,
+          "e": 13300
+        },
+        {
+          "t": "Idris",
+          "k": "idris",
+          "s": 13970,
+          "e": 14330
+        },
+        {
+          "t": "didn't",
+          "k": "didn't",
+          "s": 14330,
+          "e": 14560
+        },
+        {
+          "t": "look",
+          "k": "look",
+          "s": 14560,
+          "e": 14760
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 14760,
+          "e": 14860
+        },
+        {
+          "t": "her,",
+          "k": "her",
+          "s": 14860,
+          "e": 15030
+        },
+        {
+          "t": "because",
+          "k": "because",
+          "s": 15390,
+          "e": 15680
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 15680,
+          "e": 15790
+        },
+        {
+          "t": "thought",
+          "k": "thought",
+          "s": 15790,
+          "e": 16030
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 16030,
+          "e": 16180
+        },
+        {
+          "t": "might",
+          "k": "might",
+          "s": 16180,
+          "e": 16400
+        },
+        {
+          "t": "like",
+          "k": "like",
+          "s": 16400,
+          "e": 16660
+        },
+        {
+          "t": "that.",
+          "k": "that",
+          "s": 16660,
+          "e": 17200
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "image": "art/p15.webp",
+      "layout": "inset",
+      "audio": "audio/p15.mp3",
+      "text": "The loudspeaker crackled. This time it was only the driver, and you could hear that he was smiling.\n\"The next stop,\" he said, \"is Skerry Head. Sorry about the others, Rose. It was the only way we could think of to make you look up.\"",
+      "words": [
+        {
+          "t": "The",
+          "k": "the",
+          "s": 0,
+          "e": 100
+        },
+        {
+          "t": "loudspeaker",
+          "k": "loudspeaker",
+          "s": 100,
+          "e": 730
+        },
+        {
+          "t": "crackled.",
+          "k": "crackled",
+          "s": 730,
+          "e": 1300
+        },
+        {
+          "t": "This",
+          "k": "this",
+          "s": 1600,
+          "e": 1760
+        },
+        {
+          "t": "time",
+          "k": "time",
+          "s": 1760,
+          "e": 1990
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 1990,
+          "e": 2070
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2070,
+          "e": 2210
+        },
+        {
+          "t": "only",
+          "k": "only",
+          "s": 2210,
+          "e": 2420
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2420,
+          "e": 2500
+        },
+        {
+          "t": "driver,",
+          "k": "driver",
+          "s": 2500,
+          "e": 2970
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 3200,
+          "e": 3330
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 3330,
+          "e": 3410
+        },
+        {
+          "t": "could",
+          "k": "could",
+          "s": 3410,
+          "e": 3530
+        },
+        {
+          "t": "hear",
+          "k": "hear",
+          "s": 3530,
+          "e": 3710
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 3710,
+          "e": 3870
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 3870,
+          "e": 3970
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 3970,
+          "e": 4080
+        },
+        {
+          "t": "smiling.",
+          "k": "smiling",
+          "s": 4080,
+          "e": 4650
+        },
+        {
+          "t": "\"The",
+          "k": "the",
+          "br": true,
+          "s": 5950,
+          "e": 6030
+        },
+        {
+          "t": "next",
+          "k": "next",
+          "s": 6030,
+          "e": 6440
+        },
+        {
+          "t": "stop,\"",
+          "k": "stop",
+          "s": 6440,
+          "e": 6830
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 7050,
+          "e": 7190
+        },
+        {
+          "t": "said,",
+          "k": "said",
+          "s": 7190,
+          "e": 7550
+        },
+        {
+          "t": "\"is",
+          "k": "is",
+          "s": 7790,
+          "e": 7890
+        },
+        {
+          "t": "Skerry",
+          "k": "skerry",
+          "s": 7890,
+          "e": 8260
+        },
+        {
+          "t": "Head.",
+          "k": "head",
+          "s": 8260,
+          "e": 8570
+        },
+        {
+          "t": "Sorry",
+          "k": "sorry",
+          "s": 8930,
+          "e": 9240
+        },
+        {
+          "t": "about",
+          "k": "about",
+          "s": 9240,
+          "e": 9470
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9470,
+          "e": 9590
+        },
+        {
+          "t": "others,",
+          "k": "others",
+          "s": 9590,
+          "e": 9870
+        },
+        {
+          "t": "Rose.",
+          "k": "rose",
+          "s": 9870,
+          "e": 10300
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 10470,
+          "e": 10620
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 10620,
+          "e": 10740
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 10740,
+          "e": 10920
+        },
+        {
+          "t": "only",
+          "k": "only",
+          "s": 10920,
+          "e": 11170
+        },
+        {
+          "t": "way",
+          "k": "way",
+          "s": 11170,
+          "e": 11370
+        },
+        {
+          "t": "we",
+          "k": "we",
+          "s": 11370,
+          "e": 11480
+        },
+        {
+          "t": "could",
+          "k": "could",
+          "s": 11480,
+          "e": 11630
+        },
+        {
+          "t": "think",
+          "k": "think",
+          "s": 11630,
+          "e": 11890
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 11890,
+          "e": 12050
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 12050,
+          "e": 12160
+        },
+        {
+          "t": "make",
+          "k": "make",
+          "s": 12160,
+          "e": 12370
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 12370,
+          "e": 12450
+        },
+        {
+          "t": "look",
+          "k": "look",
+          "s": 12450,
+          "e": 12630
+        },
+        {
+          "t": "up.\"",
+          "k": "up",
+          "s": 12630,
+          "e": 13040
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "image": "art/p16.webp",
+      "layout": "right",
+      "audio": "audio/p16.mp3",
+      "text": "At Skerry Head, Grandad was waiting with the van.\n\"Was it a good trip?\" he said. \"Did anything happen?\"\n\"Yes,\" said Idris, and he gave him the notebook, and showed him where to look.\nAfter that night, Idris always looked at the first letters of things. You never knew.",
+      "words": [
+        {
+          "t": "At",
+          "k": "at",
+          "s": 380,
+          "e": 510
+        },
+        {
+          "t": "Skerry",
+          "k": "skerry",
+          "s": 510,
+          "e": 880
+        },
+        {
+          "t": "Head,",
+          "k": "head",
+          "s": 880,
+          "e": 1150
+        },
+        {
+          "t": "Grandad",
+          "k": "grandad",
+          "s": 1150,
+          "e": 1620
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 1620,
+          "e": 1760
+        },
+        {
+          "t": "waiting",
+          "k": "waiting",
+          "s": 1760,
+          "e": 2060
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 2060,
+          "e": 2190
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2190,
+          "e": 2260
+        },
+        {
+          "t": "van.",
+          "k": "van",
+          "s": 2260,
+          "e": 2630
+        },
+        {
+          "t": "\"Was",
+          "k": "was",
+          "br": true,
+          "s": 3370,
+          "e": 3510
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 3510,
+          "e": 3630
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3630,
+          "e": 3670
+        },
+        {
+          "t": "good",
+          "k": "good",
+          "s": 3670,
+          "e": 3820
+        },
+        {
+          "t": "trip?\"",
+          "k": "trip",
+          "s": 3820,
+          "e": 4130
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 4130,
+          "e": 4250
+        },
+        {
+          "t": "said.",
+          "k": "said",
+          "s": 4250,
+          "e": 4590
+        },
+        {
+          "t": "\"Did",
+          "k": "did",
+          "s": 4880,
+          "e": 5020
+        },
+        {
+          "t": "anything",
+          "k": "anything",
+          "s": 5020,
+          "e": 5350
+        },
+        {
+          "t": "happen?\"",
+          "k": "happen",
+          "s": 5350,
+          "e": 5800
+        },
+        {
+          "t": "\"Yes,\"",
+          "k": "yes",
+          "br": true,
+          "s": 6540,
+          "e": 7000
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 7170,
+          "e": 7410
+        },
+        {
+          "t": "Idris,",
+          "k": "idris",
+          "s": 7410,
+          "e": 7930
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 8090,
+          "e": 8240
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 8240,
+          "e": 8350
+        },
+        {
+          "t": "gave",
+          "k": "gave",
+          "s": 8350,
+          "e": 8590
+        },
+        {
+          "t": "him",
+          "k": "him",
+          "s": 8590,
+          "e": 8740
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8740,
+          "e": 8800
+        },
+        {
+          "t": "notebook,",
+          "k": "notebook",
+          "s": 8800,
+          "e": 9280
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 9280,
+          "e": 9540
+        },
+        {
+          "t": "showed",
+          "k": "showed",
+          "s": 9540,
+          "e": 9850
+        },
+        {
+          "t": "him",
+          "k": "him",
+          "s": 9850,
+          "e": 10000
+        },
+        {
+          "t": "where",
+          "k": "where",
+          "s": 10000,
+          "e": 10130
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 10130,
+          "e": 10260
+        },
+        {
+          "t": "look.",
+          "k": "look",
+          "s": 10260,
+          "e": 10640
+        },
+        {
+          "t": "After",
+          "k": "after",
+          "br": true,
+          "s": 11420,
+          "e": 11680
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 11680,
+          "e": 11860
+        },
+        {
+          "t": "night,",
+          "k": "night",
+          "s": 11860,
+          "e": 12220
+        },
+        {
+          "t": "Idris",
+          "k": "idris",
+          "s": 12220,
+          "e": 12630
+        },
+        {
+          "t": "always",
+          "k": "always",
+          "s": 12630,
+          "e": 12960
+        },
+        {
+          "t": "looked",
+          "k": "looked",
+          "s": 12960,
+          "e": 13210
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 13210,
+          "e": 13280
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 13280,
+          "e": 13360
+        },
+        {
+          "t": "first",
+          "k": "first",
+          "s": 13360,
+          "e": 13660
+        },
+        {
+          "t": "letters",
+          "k": "letters",
+          "s": 13660,
+          "e": 13950
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 13950,
+          "e": 14020
+        },
+        {
+          "t": "things.",
+          "k": "things",
+          "s": 14020,
+          "e": 14480
+        },
+        {
+          "t": "You",
+          "k": "you",
+          "s": 14790,
+          "e": 14950
+        },
+        {
+          "t": "never",
+          "k": "never",
+          "s": 14950,
+          "e": 15160
+        },
+        {
+          "t": "knew.",
+          "k": "knew",
+          "s": 15160,
+          "e": 15570
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "image": "art/p17.webp",
+      "layout": "left",
+      "audio": "audio/p17.mp3",
+      "text": "Her train stood empty at the end of the line.\nOne by one, the lights went out along the shore.\nMrs Penrose hung up her whistle, and turned to look back.\nEverything was in its right place.",
+      "words": [
+        {
+          "t": "Her",
+          "k": "her",
+          "s": 0,
+          "e": 130
+        },
+        {
+          "t": "train",
+          "k": "train",
+          "s": 130,
+          "e": 480
+        },
+        {
+          "t": "stood",
+          "k": "stood",
+          "s": 480,
+          "e": 690
+        },
+        {
+          "t": "empty",
+          "k": "empty",
+          "s": 690,
+          "e": 1000
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 1000,
+          "e": 1080
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1080,
+          "e": 1180
+        },
+        {
+          "t": "end",
+          "k": "end",
+          "s": 1180,
+          "e": 1370
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 1370,
+          "e": 1440
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1440,
+          "e": 1540
+        },
+        {
+          "t": "line.",
+          "k": "line",
+          "s": 1540,
+          "e": 2000
+        },
+        {
+          "t": "One",
+          "k": "one",
+          "br": true,
+          "s": 2680,
+          "e": 2870
+        },
+        {
+          "t": "by",
+          "k": "by",
+          "s": 2870,
+          "e": 3010
+        },
+        {
+          "t": "one,",
+          "k": "one",
+          "s": 3010,
+          "e": 3380
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3380,
+          "e": 3540
+        },
+        {
+          "t": "lights",
+          "k": "lights",
+          "s": 3540,
+          "e": 3860
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 3860,
+          "e": 4050
+        },
+        {
+          "t": "out",
+          "k": "out",
+          "s": 4050,
+          "e": 4280
+        },
+        {
+          "t": "along",
+          "k": "along",
+          "s": 4280,
+          "e": 4480
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4480,
+          "e": 4540
+        },
+        {
+          "t": "shore.",
+          "k": "shore",
+          "s": 4540,
+          "e": 4960
+        },
+        {
+          "t": "Mrs",
+          "k": "mrs",
+          "br": true,
+          "s": 5480,
+          "e": 5770
+        },
+        {
+          "t": "Penrose",
+          "k": "penrose",
+          "s": 5770,
+          "e": 6220
+        },
+        {
+          "t": "hung",
+          "k": "hung",
+          "s": 6220,
+          "e": 6400
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 6400,
+          "e": 6530
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 6530,
+          "e": 6610
+        },
+        {
+          "t": "whistle,",
+          "k": "whistle",
+          "s": 6610,
+          "e": 7030
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 7190,
+          "e": 7360
+        },
+        {
+          "t": "turned",
+          "k": "turned",
+          "s": 7360,
+          "e": 7760
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 7760,
+          "e": 7890
+        },
+        {
+          "t": "look",
+          "k": "look",
+          "s": 7890,
+          "e": 8050
+        },
+        {
+          "t": "back.",
+          "k": "back",
+          "s": 8050,
+          "e": 8450
+        },
+        {
+          "t": "Everything",
+          "k": "everything",
+          "br": true,
+          "s": 8960,
+          "e": 9470
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 9470,
+          "e": 9610
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 9610,
+          "e": 9700
+        },
+        {
+          "t": "its",
+          "k": "its",
+          "s": 9700,
+          "e": 9860
+        },
+        {
+          "t": "right",
+          "k": "right",
+          "s": 9860,
+          "e": 10140
+        },
+        {
+          "t": "place.",
+          "k": "place",
+          "s": 10140,
+          "e": 10690
+        }
+      ]
+    }
+  ]
+}

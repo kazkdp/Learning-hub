@@ -286,6 +286,20 @@
       "endPage": 14,
       "cover": "books/the-thing-in-locker-nineteen/cover.webp",
       "book": "books/the-thing-in-locker-nineteen/book.json"
+    },
+    {
+      "id": "the-last-train-north",
+      "title": "The Last Train North",
+      "band": "y4",
+      "pageCount": 17,
+      "topic": "Mysteries",
+      "cloth": "blue",
+      "ground": "#203356",
+      "ink": "#FFE294",
+      "endPage": 13,
+      "series": "Idris",
+      "cover": "books/the-last-train-north/cover.webp",
+      "book": "books/the-last-train-north/book.json"
     }
   ]
 }

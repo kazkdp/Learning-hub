@@ -6,6 +6,20 @@
   "series": "Idris",
   "cloth": "blue",
   "coverPage": 1,
+  "cover": {
+    "page": 1,
+    "ground": "#203356",
+    "ink": "#FFE294",
+    "title": [
+      "The Last",
+      "Train North"
+    ],
+    "letters": "classic",
+    "zoom": 1.68,
+    "x": 0.34,
+    "y": 0.42
+  },
+  "endPage": 13,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "The last train north left the city at nine o'clock, with only two carriages and hardly anybody in them. Idris had the window seat. Mum had the seat beside him, and was asleep before the first bridge.\nIdris was much too busy to sleep. He had a timetable.",
