@@ -12,9 +12,10 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## Being made now
 
+- The Keeper of Slow Things · Year 5 · Strange and funny · Antigravity, 1 Jan 2027
+
 ## Story ready
 
-- The Keeper of Slow Things · Year 5 · Strange and funny
 - Ten Minutes to Space · Year 5 · The real world
 - The Baker Who Raised a City · Year 6 · Strange and funny
 - The Quiet Witness · Year 6 · Mysteries · Idris
